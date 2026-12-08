@@ -49,7 +49,6 @@ library
     , wai               >= 3.0     && < 3.3
     , wai-extra         >= 3.0     && < 3.2
     , xml-conduit       >= 1.0     && < 1.11
-    , xml-types         >= 0.3     && < 0.4
     , yesod-core        >= 1.6.17  && < 1.8
 
   exposed-modules:

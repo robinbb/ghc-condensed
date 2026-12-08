@@ -29,7 +29,6 @@ Library
   Build-Depends:
       base >= 4.16 && < 5
     , directory
-    , filepath
     , time
 
   if os(windows)

@@ -2,7 +2,7 @@ test('T24265',
     [ extra_run_opts('"' + config.libdir + '"')
     , extra_files(['ghc-install-folder/']) ]
     , compile_and_run
-    , ['-package ghc -package directory -package containers -package transformers -package filepath'])
+    , ['-package ghc -package directory -package transformers'])
 test('T25204',
     [ extra_run_opts('"' + config.libdir + '"')
     , extra_files(['T25204_C.c', 'ghc-install-folder/'])
@@ -10,4 +10,4 @@ test('T25204',
     , when(arch('wasm32'), skip)
     ]
     , compile_and_run
-    , ['-package ghc -package directory -package containers -package transformers -package filepath'])
+    , ['-package ghc -package directory -package filepath'])

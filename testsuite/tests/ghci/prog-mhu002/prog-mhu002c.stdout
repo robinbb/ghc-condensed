@@ -6,6 +6,7 @@ GHCi-specific dynamic flag settings:
 other dynamic, non-language, flag settings:
   -fno-diagnostics-show-caret
   -fno-dump-with-ways
+  -fexternal-dynamic-refs
   -fignore-optim-changes
   -fignore-hpc-changes
   -fno-ghci-history
@@ -16,6 +17,7 @@ other dynamic, non-language, flag settings:
   -finteractive-error-hints
   -fbreak-points
 warning settings:
+  -Wno-unused-packages
   -Wpattern-namespace-specifier
 === :set
 options currently set: none.
@@ -26,6 +28,7 @@ GHCi-specific dynamic flag settings:
 other dynamic, non-language, flag settings:
   -fno-diagnostics-show-caret
   -fno-dump-with-ways
+  -fexternal-dynamic-refs
   -fignore-optim-changes
   -fignore-hpc-changes
   -fno-ghci-history
@@ -36,6 +39,7 @@ other dynamic, non-language, flag settings:
   -finteractive-error-hints
   -fbreak-points
 warning settings:
+  -Wno-unused-packages
   -Wpattern-namespace-specifier
 Unit ID: b-0.0.0
 base language is: GHC2021
@@ -44,6 +48,7 @@ GHCi-specific dynamic flag settings:
 other dynamic, non-language, flag settings:
   -fno-diagnostics-show-caret
   -fno-dump-with-ways
+  -fexternal-dynamic-refs
   -fignore-optim-changes
   -fignore-hpc-changes
   -fno-ghci-history
@@ -54,6 +59,7 @@ other dynamic, non-language, flag settings:
   -finteractive-error-hints
   -fbreak-points
 warning settings:
+  -Wno-unused-packages
   -Wpattern-namespace-specifier
 Unit ID: c-0.0.0
 base language is: GHC2021
@@ -62,6 +68,7 @@ GHCi-specific dynamic flag settings:
 other dynamic, non-language, flag settings:
   -fno-diagnostics-show-caret
   -fno-dump-with-ways
+  -fexternal-dynamic-refs
   -fignore-optim-changes
   -fignore-hpc-changes
   -fno-ghci-history
@@ -72,6 +79,7 @@ other dynamic, non-language, flag settings:
   -finteractive-error-hints
   -fbreak-points
 warning settings:
+  -Wno-unused-packages
   -Wpattern-namespace-specifier
 Unit ID: d-0.0.0
 base language is: GHC2021
@@ -80,6 +88,7 @@ GHCi-specific dynamic flag settings:
 other dynamic, non-language, flag settings:
   -fno-diagnostics-show-caret
   -fno-dump-with-ways
+  -fexternal-dynamic-refs
   -fignore-optim-changes
   -fignore-hpc-changes
   -fno-ghci-history
@@ -90,4 +99,5 @@ other dynamic, non-language, flag settings:
   -finteractive-error-hints
   -fbreak-points
 warning settings:
+  -Wno-unused-packages
   -Wpattern-namespace-specifier

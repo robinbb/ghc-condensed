@@ -30,4 +30,3 @@ library
   build-depends:
       base == 4.*
   if !os(windows)
-    build-depends: unix

@@ -69,7 +69,6 @@ test-suite test
       , transformers
       , random
       , time
-      , HUnit              >= 1.2.5.2
       , tasty
       , tasty-hunit
       , tasty-hedgehog

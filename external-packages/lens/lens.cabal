@@ -366,8 +366,7 @@ test-suite properties
       lens,
       QuickCheck >= 2.4,
       tasty >= 1.4 && < 1.6,
-      tasty-quickcheck >= 0.10 && < 0.12,
-      transformers
+      tasty-quickcheck >= 0.10 && < 0.12
 
 test-suite hunit
   type: exitcode-stdio-1.0
@@ -399,7 +398,7 @@ test-suite doctests
   hs-source-dirs:    tests
   default-language:  Haskell2010
 
-  build-depends: base <5, deepseq, simple-reflect >= 0.3.1
+  build-depends: base <5
 
 -- Basic benchmarks for the uniplate-style combinators
 benchmark plated

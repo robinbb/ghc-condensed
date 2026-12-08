@@ -42,9 +42,7 @@ Library
   Build-Tools:          happy >= 1.19
   Build-Depends:        array >= 0.1 && < 0.6,
                         pretty >= 1.0 && < 1.2,
-                        base >= 4.5 && < 5,
-                        -- this is needed to access GHC.Generics on GHC 7.4
-                        ghc-prim < 0.14
+                        base >= 4.5 && < 5
   -- this is needed to access Data.Semigroup and Control.Monad.Fail on GHCs
   -- before 8.0
   if !impl(ghc >= 8.0)
@@ -88,12 +86,10 @@ Test-Suite test
   Default-language:    Haskell2010
   Build-depends:       base,
                        mtl,
-                       containers,
                        haskell-src-exts,
                        smallcheck >= 1.0,
                        tasty >= 0.3,
                        tasty-smallcheck,
                        tasty-golden >= 2.2.2,
                        filepath,
-                       directory,
                        pretty-show >= 1.6.16

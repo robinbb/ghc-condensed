@@ -31,7 +31,10 @@ a pattern binding that binds no variable (see
 :ref:`unused pattern bindings <unused-pattern-binds>`) and a pattern
 match that can fail (see :ref:`incomplete patterns <incomplete-patterns>`).
 A module that fails to compile still reports its warnings, beside the
-errors; GHC used to drop them.
+errors; GHC used to drop them. One warning keeps its flag but is an
+error unless told otherwise: :ghc-flag:`-Wunused-packages` is on and
+fatal by default, ``-Wwarn=unused-packages`` (or a bare ``-Wwarn``)
+makes it a warning and ``-Wno-unused-packages`` turns it off.
 
 .. note::
    In GHC < 8 the syntax for ``-W⟨wflag⟩`` was ``-fwarn-⟨wflag⟩``
@@ -94,6 +97,7 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wnoncanonical-monad-instances`
         * :ghc-flag:`-Wimplicit-rhs-quantification`
         * :ghc-flag:`-Wunusable-unpack-pragmas`
+        * :ghc-flag:`-Wunused-packages`
 
 .. ghc-flag:: -W
     :shortdesc: enable normal warnings
@@ -2107,11 +2111,19 @@ declarations, which are anonymous in Haskell, and neither is
 
     :since: 8.10
 
-    The option :ghc-flag:`-Wunused-packages` warns about packages, specified on
-    command line via :ghc-flag:`-package ⟨pkg⟩` or
-    :ghc-flag:`-package-id ⟨unit-id⟩`, but were not needed during compilation.
-    If the warning fires it means the specified package wasn't needed for
-    compilation.
+    The option :ghc-flag:`-Wunused-packages` reports packages, specified on
+    the command line via :ghc-flag:`-package ⟨pkg⟩` or
+    :ghc-flag:`-package-id ⟨unit-id⟩`, that no module of the compilation
+    imports a module of (a package loaded as a plugin with
+    :ghc-flag:`-fplugin=⟨module⟩` counts as imported). In this compiler it
+    is on by default and an error: a ``cabal`` component whose
+    ``build-depends`` names a package none of its modules import fails to
+    build, as does a package whose Hadrian dependency step (``ghc -M``)
+    names one. ``-Wwarn=unused-packages`` (or a bare ``-Wwarn``) makes it a
+    warning, ``-Wno-unused-packages`` turns it off. The check runs in
+    ``--make`` and ``-M`` mode only, so a module compiled on its own is
+    never checked, and a package a package environment file exposes is
+    never reported, since such a file lists a whole project's packages.
 
     This warning interacts poorly with GHCi because most invocations will pass
     a large number of ``-package`` arguments on the initial load. Therefore if

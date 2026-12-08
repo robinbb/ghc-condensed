@@ -203,7 +203,6 @@ Library
     cpp-options: -DNO_C_SEARCH -DPORTABLE
 
   if !flag(portable) && flag(unsafe-tricks) && impl(ghc)
-    build-depends: ghc-prim
     cpp-options: -DUNSAFETRICKS
 
   if flag(debug)
@@ -264,7 +263,6 @@ test-suite testsuite
 
   if !flag(portable) && flag(unsafe-tricks) && impl(ghc)
     cpp-options: -DUNSAFETRICKS
-    build-depends: ghc-prim
 
   if flag(debug)
     cpp-options: -DDEBUG

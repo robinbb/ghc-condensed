@@ -136,10 +136,8 @@ library
     , blaze-html
     , blaze-markup >=0.5.1
     , bytestring
-    , call-stack
     , cassava
     , cassava-megaparsec
-    , cmdargs >=0.10
     , colour >=2.3.6
     , containers >=0.5.9
     , data-default >=0.5
@@ -169,11 +167,9 @@ library
     , text >=1.2.4.1
     , these >=1.0.0
     , time >=1.5
-    , timeit
     , transformers >=0.2
     , uglymemo
     , unordered-containers >=0.2
-    , utf8-string >=0.3.5
   default-language: GHC2021
   if (flag(debug))
     cpp-options: -DDEBUG

@@ -155,23 +155,17 @@ library
       ./
   ghc-options: -Wall -Wno-missing-signatures -Wno-orphans -Wno-type-defaults -Wno-unused-do-bind -threaded
   cpp-options: -DVERSION="1.52.4"
-  build-depends:
-      Decimal >=0.5.1
-    , aeson >=2.2.5.1 && <2.4
+  build-depends: aeson >=2.2.5.1 && <2.4
     , base >=4.18 && <4.23
     , base64
     , blaze-html
     , blaze-markup
     , bytestring
-    , case-insensitive
-    , clientsession
-    , cmdargs >=0.10
     , conduit
     , conduit-extra >=1.1
     , containers >=0.5.9
     , data-default
     , directory >=1.2.3.0
-    , extra >=1.7.11
     , file-embed >=0.0.16.0
     , filepath
     , githash >=0.1.6.2
@@ -189,9 +183,7 @@ library
     , template-haskell
     , text >=1.2.4.1
     , time >=1.5
-    , transformers
     , unix-compat
-    , unordered-containers
     , utf8-string
     , wai
     , wai-app-static >=3.1
@@ -202,7 +194,6 @@ library
     , yaml
     , yesod >=1.4 && <1.7
     , yesod-core >=1.4 && <1.8
-    , yesod-form >=1.4 && <1.8
     , yesod-test
   default-language: GHC2021
   if (flag(dev)) || (flag(library-only))

@@ -49,12 +49,9 @@ Library
                      , async
                      , attoparsec               >= 0.10
                      , directory
-                     , filepath
                      , network                  >= 2.3
                      , primitive                >= 0.5
-                     , process
                      , resourcet                >= 1.1
-                     , stm
                      , streaming-commons        >= 0.2.3.0
                      , unliftio-core
                      , typed-process            >= 0.2.6
@@ -77,14 +74,10 @@ test-suite test
                    , attoparsec
                    , bytestring
                    , exceptions
-                   , process
                    , resourcet
                    , QuickCheck
-                   , stm
-                   , streaming-commons
                    , text
                    , transformers
-                   , transformers-base
                    , directory
                    , filepath
     build-tool-depends: hspec-discover:hspec-discover

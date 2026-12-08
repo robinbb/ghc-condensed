@@ -158,7 +158,7 @@ import GHC.Tuple (Solo (..))
 #endif
 
 -- filepath >=1.4.100 && <1.5 has System.OsString.Internal.Types module
-#if MIN_VERSION_filepath(1,4,100) && !(MIN_VERSION_filepath(1,5,0))
+#if 1 && !(1)
 #define HAS_OS_STRING_filepath 1
 #else
 #define HAS_OS_STRING_filepath 0

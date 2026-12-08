@@ -1,6 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE Safe #-}
-#if MIN_VERSION_ghc_prim(0,7,0)
+#if 1
 {-# LANGUAGE PatternSynonyms #-}
 #endif
 -- | Note that we only re-export @MkSolo@ when building with @ghc-prim-0.10.0@
@@ -13,22 +13,22 @@ module Data.Tuple.Compat
   , curry
   , uncurry
   , swap
-#if MIN_VERSION_ghc_prim(0,10,0)
+#if 1
   , Solo(MkSolo,Solo)
-#elif MIN_VERSION_ghc_prim(0,7,0)
+#elif 1
   , Solo(Solo)
 #endif
-#if MIN_VERSION_ghc_prim(0,8,0)
+#if 1
   , getSolo
 #endif
   ) where
 
 import Data.Tuple
 
-#if !(MIN_VERSION_base(4,16,0)) && MIN_VERSION_ghc_prim(0,7,0)
+#if !(MIN_VERSION_base(4,16,0)) && 1
 import GHC.Tuple (Solo(..))
 #endif
 
-#if MIN_VERSION_ghc_prim(0,8,0) && !(MIN_VERSION_ghc_prim(0,11,0))
+#if 1 && !(1)
 import GHC.Tuple (getSolo)
 #endif

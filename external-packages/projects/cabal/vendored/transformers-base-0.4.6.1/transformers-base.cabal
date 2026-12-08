@@ -45,13 +45,10 @@ Library
   Build-Depends:
     base                >= 3 && < 5 && (< 4.4 || >= 4.5),
     stm                 >= 2.3,
-    transformers        >= 0.2,
-    transformers-compat >= 0.6.1
+    transformers        >= 0.2
   Hs-Source-Dirs: src
   GHC-Options: -Wall
   if flag(OrphanInstances)
-    Build-Depends:
-      base-orphans >= 0.3
     CPP-Options: -DHS_TRANSFORMERS_BASE__ORPHANS=1
   else
     CPP-Options: -DHS_TRANSFORMERS_BASE__ORPHANS=0

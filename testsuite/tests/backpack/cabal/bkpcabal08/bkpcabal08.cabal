@@ -28,3 +28,5 @@ library r
   exposed-modules: R
   build-depends: base, q, impl
   default-language:    Haskell2010
+  -- q is depended on for its instantiation with impl, not imported
+  ghc-options: -Wno-unused-packages

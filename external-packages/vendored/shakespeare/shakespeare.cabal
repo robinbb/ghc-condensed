@@ -43,7 +43,6 @@ library
                    , parsec           >= 2       && < 4
                    , text             >= 0.7
                    , process          >= 1.0
-                   , ghc-prim
                    , bytestring       >= 0.11.2
                    , directory        >= 1.2
                    , aeson            < 3
@@ -132,22 +131,15 @@ test-suite test
     build-tool-depends: hspec-discover:hspec-discover
     build-depends: base             >= 4.9     && < 5
                  , shakespeare
-                 , time             >= 1
                  , containers
                  , parsec           >= 2       && < 4
                  , hspec            == 2.*
                  , text             >= 0.7
-                 , process
                  , template-haskell >= 2.7
-                 , ghc-prim
                  , HUnit
-                 , bytestring
-                 , directory
                  , aeson
-                 , transformers
                  , blaze-markup
                  , blaze-html
-                 , exceptions
 
 
 source-repository head

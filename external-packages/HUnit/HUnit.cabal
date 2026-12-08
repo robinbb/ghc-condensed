@@ -52,10 +52,7 @@ test-suite tests
     examples
   build-depends:
     HUnit,
-    base ==4.*,
-    call-stack >=0.3.0,
-    deepseq,
-    filepath
+    base ==4.*
   other-modules:
     HUnitTestBase
     HUnitTestExtended

@@ -64,8 +64,6 @@ test-suite spec
         base >=4.16 && <5,
         hspec,
         QuickCheck,
-        appar,
         bytestring,
-        network,
         safe,
         iproute

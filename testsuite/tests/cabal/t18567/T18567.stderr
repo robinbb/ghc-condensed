@@ -1,5 +1,5 @@
 
-<no location info>: warning: [GHC-42258] [-Wunused-packages]
+<no location info>: error: [GHC-42258] [-Wunused-packages (in -Wdefault), Werror=unused-packages]
     The following packages were specified via -package or -package-id flags,
-    but were not needed for compilation:
+    but were not needed for compilation of ‘internal-lib-0.1.0.0-1v10MAkotpbGWvaODnEeBc’:
       - internal-lib-0.1.0.0 (exposed by flag -package-id internal-lib-0.1.0.0-1v10MAkotpbGWvaODnEeBc-sublib-unused)

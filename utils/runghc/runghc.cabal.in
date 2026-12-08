@@ -29,8 +29,10 @@ Executable runghc
 
     Build-Depends: base       >= 3   && < 5,
                    directory  >= 1   && < 1.4,
-                   process    >= 1   && < 1.7,
                    filepath
 
     if !os(windows)
       build-depends: unix
+    else
+      -- rawSystem is used on Windows alone
+      build-depends: process    >= 1   && < 1.7

@@ -4,9 +4,9 @@
 -- versions of GHC.
 module Data.Tuple.Compat
   (
-#if MIN_VERSION_ghc_prim(0,10,0)
+#if 1
     Solo(MkSolo, Solo)
-#elif MIN_VERSION_ghc_prim(0,7,0)
+#elif 1
     Solo(Solo)
   , pattern MkSolo
 #else
@@ -21,13 +21,13 @@ module Data.Tuple.Compat
   ) where
 
 
-#if MIN_VERSION_ghc_prim(0,10,0)
+#if 1
 
 import "base-compat" Data.Tuple.Compat
-#elif MIN_VERSION_ghc_prim(0,8,0)
+#elif 1
 import "base-compat" Data.Tuple.Compat
 import "OneTuple" Data.Tuple.Solo (pattern MkSolo)
-#elif MIN_VERSION_ghc_prim(0,7,0)
+#elif 1
 import "base-compat" Data.Tuple.Compat
 import "OneTuple" Data.Tuple.Solo (pattern MkSolo, getSolo)
 #else

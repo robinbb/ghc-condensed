@@ -70,13 +70,11 @@ test-suite extra-test
     default-language: Haskell2010
     build-depends:
         base == 4.*,
-        directory,
         filepath,
         extra,
         QuickCheck >= 2.10,
         quickcheck-instances >= 0.3.17
     if !os(windows)
-        build-depends: unix
     hs-source-dirs: test
     ghc-options: -main-is Test -threaded "-with-rtsopts=-N4 -K1K"
     main-is:        Test.hs

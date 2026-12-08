@@ -45,7 +45,7 @@ test('T2615',
        # Add current directory to dlopen search path
        cmd_prefix('LD_LIBRARY_PATH=$LD_LIBRARY_PATH:. ')],
      compile_and_run,
-     ['-package ghc'])
+     ['-package ghci'])
 
 ######################################
 # Workaround bug #8458: old dlopen opens sections in the wrong order,
@@ -143,7 +143,7 @@ test('rdynamic', [ unless(opsys('linux') or opsys('mingw32'), skip)
                  # RTS linker doesn't work on non-dyn ways on wasm32
                  , when(arch('wasm32'), skip)
                  ],
-     compile_and_run, ['-rdynamic -package ghc'])
+     compile_and_run, ['-rdynamic'])
 
 
 test('T7072',

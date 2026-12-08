@@ -398,6 +398,72 @@ recompiles an unchanged library module, since GHC's recompilation check
 ignores the compiler binary: wipe `_build-lateccs/stage1` before
 trusting a library count for a new flagless error.
 
+An unused package is an error by default (`-Wunused-packages`, kept as a
+flag: `-Wwarn=unused-packages` makes it a warning, `-Wno-` turns it off;
+`DELETED-WARNINGS.md`, "Changed defaults"): a `-package` or `-package-id`
+flag naming a package no module of the `--make` or `-M` invocation imports a
+module of stops the run at dependency analysis, before any module compiles.
+That is every cabal component (cabal passes `-hide-all-packages` and one
+`-package-id` per `build-depends` entry) and every stage-1 package's Hadrian
+dependency step (`FindHsDependencies`, `ghc -M`); a one-shot compilation is
+never checked, nor the stage-0 copies the bootstrap compiler builds. A
+package loaded with `-fplugin` counts as used (`warnUnusedPackages` in
+GHC.Driver.Make, the fork's addition); one needed only for a cabal
+`reexported-modules` field does not, and its library imports a re-exported
+module empty (template-haskell's `import GHC.Internal.TH.Syntax ()`, whose
+ghc-internal dependency is a Hadrian workaround; neither a cabal
+`ghc-options` nor `ghcWarningsArgs` reaches the `-M` step, so no in-tree
+component can opt down there; `runghc` and `ghc-pkg` are edited in their
+`.cabal.in`). The message names the home unit (the fork's addition), so
+`build-warnings/unused-packages.rb` can attribute each diagnostic in a log
+of parallel builds (Hadrian's and the corpus's `-j` interleave jobs); run it
+over the build log and the corpus dist's `logs/` after a run and commit the
+report `build-warnings/unused-packages.md`, the record that no component
+carries one (no component opts down), which `warnings.rb` never sees (no
+source location). GHCi turns the check off at every `:load`, the startup
+load included, and whenever `:set -package` changes the package flags
+(upstream's #21110); only `:set -Wunused-packages` followed by `:reload`
+checks, so no ghci test is affected but T21110. Cabal's `Setup` passes
+`-w -v0` to the compiler below its normal verbosity, so a `Setup -v0` build
+checks nothing unless the cabal file's `ghc-options` turn the warning back
+on (t18567's `-Wunused-packages`, or a `-Wall`, which now contains it);
+cabal-install at its default verbosity passes no `-w`, and a custom
+`Setup.hs` is compiled with every package of its `setup-depends` (the home
+unit is then `main`), so that stanza must name only what the script imports.
+A home unit's `-reexported-module` counts the module's package as used, and
+an indefinite Backpack dependency instantiated on the fly (a `VirtUnit`) is
+exempt; a dependency on a definite instantiated unit still has to be
+imported (bkpcabal08 opts out), as does one used only for a C header in its
+`include-dirs` (T16521's process) or only through a same-name re-export of
+another dependency (T22333's my-exe). A package a GHC environment file
+exposes is never reported (`exposeEnvPackageId` names its flag
+`-package-env`): the corpus writes `.ghc.environment.*` for the tests that
+run `ghc` themselves (alex's), and such a file lists every package of the
+plan. The in-tree sites are measured without a build from
+`_build-lateccs/stage1/**/.dependencies.mk` (the `.hi` paths
+`-include-pkg-deps` writes, after CPP) against the `/* package */` blocks of
+the component's `cabal_macros.h`
+(`build-warnings/intree-unused-packages.rb`); a platform-conditional use
+(haskeline's and runghc's `process`, process's `directory` and `filepath`,
+Windows only) gets an `if os(windows)` guard, not a removal. The testsuite's
+sites are the tests whose all.T or Makefile names a package; the corpus's
+are found by a build only: a warning-mode build through a wrapper root whose
+`ghc` appends `-Wwarn -Wunused-packages` (`check.rb --all --no-tests`, one
+pass, since the check precedes compilation and nothing fails), then
+`external-packages/trim-deps.rb` on its logs and the dist's plan.json files,
+which drops the entries from the component's stanza and resolves the three
+kinds the check cannot see: a dependency used only through its version
+macros has every `MIN_VERSION_x(..)` resolved for the version the corpus
+pins and is then dropped, one in a shared `common` stanza moves into the
+stanzas of the components that import it, one kept for `reexported-modules`
+gets `import M ()` of a re-exported module in the library's first module; no
+component opts down. It writes the actions for the manifest notes. A custom
+`Setup.hs` (unit `main`) and a dependency a test fixture needs at run time
+(cabal-testsuite's test-runtime-deps, imported empty) are hand edits.
+Cabal's `-w` under `Setup -v0` and the parallel build's interleaving are why
+the message names the home unit, and the interleaving can also cut into a
+block, so both readers take a block's parts from anywhere on a line.
+
 ## Removing an extension
 
 The inventory of sites, from the removals done so far:

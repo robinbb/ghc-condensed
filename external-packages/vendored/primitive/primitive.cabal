@@ -93,9 +93,6 @@ test-suite test-qc
                , QuickCheck >= 2.13 && < 2.16
                , tasty >= 1.2 && < 1.6
                , tasty-quickcheck
-               , tagged
-               , transformers >= 0.5
-               , transformers-compat
 
   cpp-options: -DHAVE_UNARY_LAWS
   ghc-options: -O2

@@ -148,8 +148,6 @@ test-suite hashable-tests
   build-depends:
     , base
     , bytestring
-    , filepath
-    , ghc-prim
     , hashable
     , QuickCheck        >=2.15
     , tasty             ^>=1.5
@@ -197,7 +195,6 @@ test-suite hashable-examples
   type:             exitcode-stdio-1.0
   build-depends:
     , base
-    , ghc-prim
     , hashable
 
   hs-source-dirs:   examples

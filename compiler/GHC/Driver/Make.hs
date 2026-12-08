@@ -109,7 +109,7 @@ import Control.Monad
 import qualified Control.Monad.Catch as MC
 import Data.IORef
 import Data.Maybe
-import Data.List (sort, sortOn, groupBy, sortBy)
+import Data.List (sort, sortOn, groupBy, sortBy, isPrefixOf)
 import qualified Data.List as List
 import System.FilePath
 
@@ -462,11 +462,33 @@ warnUnusedPackages us dflags mod_graph =
             $ filter ((NotBoot ==) . ui_boot) -- Only need non-source imports here because SOURCE imports are always HPT
             $ concatMap ms_imps home_mod_sum
 
-        used_args = Set.fromList (map unitId loadedPackages)
+        -- A plugin's package is used through -fplugin, not through an
+        -- import; cabal passes it with -package-id like any dependency.
+        pluginPackages =
+          [ ui | mn <- pluginModNames dflags
+               , LookupFound _ (ui, _) <- [lookupPluginModuleWithSuggestions us LookupUser mn NoPkgQual] ]
+
+        -- A module the home unit re-exports (-reexported-module) is used
+        -- without an import.
+        reexportPackages =
+          [ ui | r <- reexportedModules dflags
+               , LookupFound _ (ui, _) <- [lookupModuleWithSuggestions us LookupUser (reexportFrom r) NoPkgQual] ]
+
+        used_args = Set.fromList (map unitId (loadedPackages ++ pluginPackages ++ reexportPackages))
+
+        -- A package environment file exposes a whole project's packages;
+        -- they are not this invocation's request (exposeEnvPackageId in
+        -- GHC.Driver.Session names their flag after the file).
+        env_args = Set.fromList [ arg | ExposePackage flag arg _ <- packageFlags dflags
+                                      , "-package-env" `isPrefixOf` flag ]
 
         resolve (u,mflag) = do
                   -- The units which we depend on via the command line explicitly
                   flag <- mflag
+                  guard (Set.notMember flag env_args)
+                  -- An indefinite unit instantiated on the fly (a Backpack
+                  -- dependency with holes) serves its requirements, not imports.
+                  guard (not (isVirtUnit u))
                   -- Which we can find the UnitInfo for (should be all of them)
                   ui <- lookupUnit us u
                   -- Which are not explicitly used
@@ -479,7 +501,10 @@ warnUnusedPackages us dflags mod_graph =
 
         unusedArgs = sortOn (\(u,_,_,_) -> u) $ mapMaybe resolve (explicitUnits us)
 
-        warn = singleMessage $ mkPlainMsgEnvelope diag_opts noSrcSpan (DriverUnusedPackages unusedArgs)
+        warn = singleMessage $ mkPlainMsgEnvelope diag_opts noSrcSpan (DriverUnusedPackages (homeUnitId_ dflags) unusedArgs)
+
+        isVirtUnit VirtUnit{} = True
+        isVirtUnit _          = False
 
     in if null unusedArgs
         then emptyMessages

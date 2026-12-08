@@ -75,9 +75,6 @@ library
                      , vector
                      , megaparsec >= 7.0 && <9.9
                      , containers
-                     , optparse-applicative
-                     , directory
-                     , xdg-basedir
                      , unordered-containers
                      , free >= 4.12.4
   ghc-options:         -Wall -fdefer-typed-holes -fno-warn-name-shadowing
@@ -98,13 +95,10 @@ executable hledger-iadd
                      , microlens-mtl
                      , text-zipper >= 0.10
                      , transformers >= 0.3
-                     , time >= 1.5
                      , vector
                      , optparse-applicative
                      , directory
                      , xdg-basedir
-                     , unordered-containers
-                     , free >= 4.12.4
                      , megaparsec >= 7.0 && <9.9
   ghc-options:         -threaded -Wall -fdefer-typed-holes -fno-warn-name-shadowing
 
@@ -123,12 +117,9 @@ test-suite spec
                     , text
                     , transformers >= 0.3
                     , time >= 1.5
-                    , vector
                     , hspec
                     , QuickCheck
                     , quickcheck-instances
-                    , free >= 4.12.4
                     , megaparsec >= 7.0 && <9.9
-                    , text-zipper >= 0.10
   build-tool-depends: hspec-discover:hspec-discover ==2.*
   ghc-options:        -threaded -Wall -fdefer-typed-holes -fno-warn-name-shadowing

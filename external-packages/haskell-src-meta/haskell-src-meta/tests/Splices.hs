@@ -7,7 +7,7 @@
 {-# LANGUAGE TemplateHaskell       #-}
 {-# LANGUAGE TypeApplications      #-}
 
-#if MIN_VERSION_template_haskell(2,14,0)
+#if 1
 {-# LANGUAGE QuantifiedConstraints #-}
 #endif
 
@@ -53,7 +53,7 @@ $(either error return $ Meta.parseDecsWithMode (Parser.defaultParseMode { Parser
    ["tenStr :: String"
    ,"tenStr = show @Int 10"])
 
-#if MIN_VERSION_template_haskell(2,14,0)
+#if 1
 $(either error return $ Meta.parseDecsWithMode
   (Parser.defaultParseMode { Parser.extensions = [Extension.EnableExtension Extension.QuantifiedConstraints, Extension.EnableExtension Extension.ExplicitForAll] })
   $ unlines

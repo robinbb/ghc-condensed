@@ -65,9 +65,7 @@ library
     OverloadedStrings
 
   ghc-options:        -Wall
-  build-depends:
-      array                >=0.4  && <0.6
-    , async                >=2.0  && <2.3
+  build-depends: async                >=2.0  && <2.3
     , base                 >=4.6  && <4.22
     , bytestring           >=0.10 && <0.13
     , containers           >=0.5  && <0.8
@@ -79,7 +77,6 @@ library
     , stm                  >=2.4  && <2.6
     , text                 >=1.2  && <2.2
     , transformers         >=0.2  && <0.7
-    , transformers-compat  >=0.4  && <0.8
 
   if !impl(ghc >=8.0)
     build-depends: fail ==4.9.*

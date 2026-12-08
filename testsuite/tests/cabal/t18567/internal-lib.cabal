@@ -9,8 +9,9 @@ library
   hs-source-dirs:      src
   exposed-modules:     TestLib
   build-depends:       base, sublib, sublib-unused
-  default-language:    Haskell2010
+  -- Setup -v0 passes -w; the flag turns the check back on
   ghc-options: -Wunused-packages
+  default-language:    Haskell2010
 
 library sublib-unused
   hs-source-dirs: sublib-unused

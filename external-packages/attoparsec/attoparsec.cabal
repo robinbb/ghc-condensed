@@ -52,15 +52,12 @@ library attoparsec-internal
   default-language: Haskell2010
 
 library
-  build-depends: array,
+  build-depends:
                  base >= 4.3 && < 5,
                  bytestring <0.12,
-                 containers,
                  deepseq,
                  scientific >= 0.3.1 && < 0.4,
-                 transformers >= 0.2 && (< 0.4 || >= 0.4.1.0) && < 0.7,
                  text >= 1.1.1.3,
-                 ghc-prim <0.9,
                  attoparsec-internal
   if impl(ghc < 7.4)
     build-depends:
@@ -118,19 +115,15 @@ test-suite attoparsec-tests
     ghc-options: -Werror
 
   build-depends:
-    array,
     attoparsec,
     attoparsec-internal,
     base,
     bytestring,
-    deepseq >= 1.1,
     QuickCheck >= 2.13.2 && < 2.15,
     quickcheck-unicode,
-    scientific,
     tasty >= 0.11,
     tasty-quickcheck >= 0.8,
     text,
-    transformers,
     vector
 
   default-language: Haskell2010

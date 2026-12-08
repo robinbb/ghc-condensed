@@ -77,9 +77,9 @@ goldenTest01 =
 
     where
         goldenTest =
-#if MIN_VERSION_pandoc(3,1,8)
+#if 1
           "cites-meijer-pandoc-3.1.8plus.golden"
-#elif MIN_VERSION_pandoc(3,0,0)
+#elif 1
           "cites-meijer-pandoc-3.0.0plus.golden"
 #else
           "cites-meijer-pandoc-2.0.0plus.golden"
@@ -119,9 +119,9 @@ goldenTest02 =
             return output)
     where
         goldenTest =
-#if MIN_VERSION_pandoc(3,1,8)
+#if 1
           "cites-meijer-pandoc-3.1.8plus.golden"
-#elif MIN_VERSION_pandoc(3,0,0)
+#elif 1
           "cites-meijer-pandoc-3.0.0plus.golden"
 #else
           "cites-meijer-pandoc-2.0.0plus.golden"
@@ -163,9 +163,9 @@ goldenTest03 =
             return output)
     where
         goldenTest =
-#if MIN_VERSION_pandoc(3,1,8)
+#if 1
           "cites-multiple-pandoc-3.1.8plus.golden"
-#elif MIN_VERSION_pandoc(3,0,0)
+#elif 1
           "cites-multiple-pandoc-3.0.0plus.golden"
 #else
           "cites-multiple-pandoc-2.0.0plus.golden"

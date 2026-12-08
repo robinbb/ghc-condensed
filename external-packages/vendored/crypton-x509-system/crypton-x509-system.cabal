@@ -33,10 +33,6 @@ library
     build-depends:
         base >=3 && <5,
         bytestring,
-        mtl,
-        containers,
-        directory,
-        filepath,
         process,
         crypton-pem >=0.2.4 && <0.4,
         crypton-x509 >=1.10 && <1.11,

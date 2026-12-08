@@ -75,13 +75,11 @@ test-suite qc
     base-orphans >=0.8.1 && <0.9,
     binary,
     bytestring >= 0.10.4,
-    random>=1.0.1.0,
     test-framework,
     test-framework-quickcheck2 >= 0.3,
     QuickCheck >= 2.9
 
   -- build dependencies from using binary source rather than depending on the library
-  build-depends: array, containers
   ghc-options: -Wall -O2 -threaded
   if impl(ghc <= 7.6)
     -- prior to ghc-7.4 generics lived in ghc-prim
@@ -96,14 +94,12 @@ test-suite read-write-file
   build-depends:
     base >= 4.5.0.0 && < 5,
     binary,
-    bytestring >= 0.10.4,
     Cabal,
     directory,
     filepath,
     HUnit
 
   -- build dependencies from using binary source rather than depending on the library
-  build-depends: array, containers
   ghc-options: -Wall
   if impl(ghc <= 7.6)
     -- prior to ghc-7.4 generics lived in ghc-prim
@@ -122,7 +118,6 @@ benchmark bench
     binary,
     bytestring >= 0.10.4
   -- build dependencies from using binary source rather than depending on the library
-  build-depends: array, containers
   c-sources: benchmarks/CBenchmark.c
   include-dirs: benchmarks
   ghc-options: -O2
@@ -143,10 +138,8 @@ benchmark get
     bytestring >= 0.10.4,
     cereal,
     criterion == 1.*,
-    deepseq,
-    mtl
+    deepseq
   -- build dependencies from using binary source rather than depending on the library
-  build-depends: array, containers
   ghc-options: -O2 -Wall
   if impl(ghc <= 7.6)
     -- prior to ghc-7.4 generics lived in ghc-prim
@@ -165,7 +158,6 @@ benchmark put
     criterion == 1.*,
     deepseq
   -- build dependencies from using binary source rather than depending on the library
-  build-depends: array, containers
   ghc-options: -O2 -Wall
   if impl(ghc <= 7.6)
     -- prior to ghc-7.4 generics lived in ghc-prim
@@ -185,8 +177,6 @@ benchmark generics-bench
     -- 'GenericsBenchTypes' used to define 'instance Generic Version'.
     generic-deriving >= 0.10,
     directory,
-    filepath,
-    unordered-containers,
     zlib,
     criterion
     
@@ -195,7 +185,7 @@ benchmark generics-bench
     GenericsBenchCache
     GenericsBenchTypes
   -- build dependencies from using binary source rather than depending on the library
-  build-depends: array, containers
+  build-depends: containers
   ghc-options: -O2 -Wall
   if impl(ghc <= 7.6)
     -- prior to ghc-7.4 generics lived in ghc-prim
@@ -211,10 +201,8 @@ benchmark builder
     binary,
     bytestring >= 0.10.4,
     criterion == 1.*,
-    deepseq,
-    mtl
+    deepseq
   -- build dependencies from using binary source rather than depending on the library
-  build-depends: array, containers
   ghc-options: -O2
   if impl(ghc <= 7.6)
     -- prior to ghc-7.4 generics lived in ghc-prim

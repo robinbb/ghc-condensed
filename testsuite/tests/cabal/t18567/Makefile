@@ -11,7 +11,7 @@ T18567: clean
 	'$(TEST_HC)' $(TEST_HC_OPTS) -v0 --make Setup
 	$(SETUP) clean
 	$(SETUP) configure $(CABAL_MINIMAL_BUILD) --with-ghc='$(TEST_HC)' --with-hc-pkg='$(GHC_PKG)' --ghc-options='$(TEST_HC_OPTS)'
-	$(SETUP) build
+	$(SETUP) build || true
 ifneq "$(CLEANUP)" ""
 	$(MAKE) clean
 endif

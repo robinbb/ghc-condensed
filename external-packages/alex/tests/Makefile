@@ -125,8 +125,30 @@ ALL_TESTS   = $(BASIC_TESTS) $(DEBUG_TESTS)
 %.run : %$(HS_PROG_EXT)
 	./$<
 
+# An unused package is an error in this compiler, so a test is given
+# -package bytestring or -package text only when its lexer imports them:
+# the tests of the bytestring and strict-text wrappers, and issue_119,
+# whose own code imports Data.ByteString.
+BYTESTRING_TESTS = \
+        basic_typeclass_bytestring.x \
+        issue_119.x \
+        monad_typeclass_bytestring.x \
+        monadUserState_typeclass_bytestring.x \
+        posn_typeclass_bytestring.x \
+        strict_typeclass.x \
+        tokens_bytestring.x \
+        tokens_bytestring_unicode.x \
+        tokens_monad_bytestring.x \
+        tokens_monadUserState_bytestring.x \
+        tokens_posn_bytestring.x \
+        tokens_strict_bytestring.x
+
+PKG_OPTS = -package array \
+        $(if $(filter $(basename $*).x,$(BYTESTRING_TESTS)),-package bytestring) \
+        $(if $(filter $(basename $*).x,$(TEXT_TESTS)),$(TEXT_DEP))
+
 %$(HS_PROG_EXT) : %.hs
-	$(HC) $(HC_OPTS) -package array -package bytestring $(TEXT_DEP) $($*_LD_OPTS) $< -o $@
+	$(HC) $(HC_OPTS) $(PKG_OPTS) $($*_LD_OPTS) $< -o $@
 
 all :: $(ALL_TESTS)
 
@@ -138,6 +160,19 @@ tests-debug :: $(DEBUG_TESTS)
 
 clean:
 	rm -f $(CLEAN_FILES)
+
+# cabal runs the two test suites concurrently in this directory, and a
+# clean of everything by one suite deleted the lexers the other was
+# compiling: each suite cleans its own generated files (the drivers
+# test.hs and test-debug.hs make these targets, not clean).
+CLEAN_FILES_BASIC = $(foreach v,n g i,*.$(v).hs *.$(v).hi *.$(v).o *.$(v)$(HS_PROG_EXT))
+CLEAN_FILES_DEBUG = *.d.hs *.d.hi *.d.o *.d$(HS_PROG_EXT)
+
+clean-basic:
+	rm -f $(CLEAN_FILES_BASIC)
+
+clean-debug:
+	rm -f $(CLEAN_FILES_DEBUG)
 
 debug :
 	@echo ALEX      = $(ALEX)

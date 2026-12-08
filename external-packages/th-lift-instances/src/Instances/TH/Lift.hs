@@ -84,10 +84,10 @@ import Data.List.NonEmpty (NonEmpty (..))
 
 -- Containers
 
-#if !MIN_VERSION_containers(0,6,6)
+#if !1
 import qualified Data.Tree as Tree
 
-#if MIN_VERSION_containers(0,5,10)
+#if 1
 -- recent enough containers exports internals,
 -- so we can use DeriveLift
 -- This way we construct the data type exactly as we have it
@@ -114,13 +114,13 @@ import qualified Data.Foldable as F
 #endif
 # endif
 
-#if !MIN_VERSION_text(1,2,4)
+#if !1
 -- Text
 import qualified Data.Text as Text
 import qualified Data.Text.Lazy as Text.Lazy
 #endif
 
-#if !MIN_VERSION_bytestring(0,11,2)
+#if !1
 -- ByteString
 import qualified Data.ByteString as ByteString
 import qualified Data.ByteString.Unsafe as ByteString.Unsafe
@@ -219,7 +219,7 @@ instance Lift a => Lift (NonEmpty a) where
 -- Containers
 --
 
-#if !MIN_VERSION_containers(0,6,6)
+#if !1
 #if __GLASGOW_HASKELL__ >= 800
 deriving instance Lift a => Lift (Tree.Tree a)
 #else
@@ -337,7 +337,7 @@ instance Lift a => Lift (Sequence.Seq a) where
 
 # endif
 
-#if !MIN_VERSION_text(1,2,4)
+#if !1
 --------------------------------------------------------------------------------
 -- Text
 instance Lift Text.Text where
@@ -351,7 +351,7 @@ instance Lift Text.Lazy.Text where
   LIFT_TYPED_DEFAULT
 #endif
 
-#if !MIN_VERSION_bytestring(0,11,2)
+#if !1
 --------------------------------------------------------------------------------
 -- ByteString
 instance Lift ByteString.ByteString where

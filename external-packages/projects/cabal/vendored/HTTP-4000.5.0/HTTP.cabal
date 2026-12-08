@@ -124,10 +124,6 @@ Library
     , bytestring    >= 0.9.1.5   && < 0.13
     , parsec        >= 2.0       && < 3.2
     , time          >= 1.1.2.3   && < 1.16
-    , transformers  >= 0.2.0.0   && < 0.7
-        -- transformers-0.2.0.0 is the first to have Control.Monad.IO.Class
-    -- The following dependencies are refined by flags, but they should
-    -- still be mentioned here on the top-level.
     , mtl           >= 2.0.0.0   && < 2.4
     , network       >= 2.6       && < 3.3
     , network-uri   >= 2.6       && < 2.7

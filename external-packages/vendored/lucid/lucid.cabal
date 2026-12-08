@@ -36,7 +36,6 @@ library
   build-depends:     base                   >=4.8      && <5
                    , bytestring             >=0.10.6.0
                    , containers             >=0.5.6.2
-                   , transformers           >=0.4.2.0
 
   -- GHC boot libraries since 8.4.
   build-depends:     mtl                    >=2.2
@@ -65,8 +64,6 @@ test-suite test
                    lucid,
                    HUnit,
                    hspec,
-                   parsec,
-                   bifunctors,
                    text,
                    mtl
 

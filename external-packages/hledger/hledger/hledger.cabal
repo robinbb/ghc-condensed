@@ -155,8 +155,6 @@ library
   build-depends:
       Decimal >=0.5.1
     , Diff >=0.2
-    , aeson >=1 && <2.4
-    , ansi-terminal >=0.9
     , base >=4.18 && <4.23
     , bytestring
     , cmdargs >=0.10
@@ -181,19 +179,14 @@ library
     , regex-tdfa
     , req
     , safe >=0.3.20
-    , shakespeare >=2.0.2.2
     , split >=0.1
-    , tabular >=0.2
     , tasty >=1.2.3
     , temporary
     , text >=1.2.4.1
     , text-ansi >=0.2.1
     , time >=1.5
-    , timeit
     , transformers
     , unordered-containers
-    , utf8-string >=0.3.5
-    , utility-ht >=0.0.13
     , wizards >=1.0
   default-language: GHC2021
   if (flag(debug))
@@ -209,46 +202,8 @@ executable hledger
       app
   ghc-options: -Wall -Wno-missing-signatures -Wno-orphans -Wno-type-defaults -Wno-unused-do-bind -optP-Wno-nonportable-include-path -threaded -with-rtsopts=-T
   cpp-options: -DVERSION="1.52.4"
-  build-depends:
-      Decimal >=0.5.1
-    , aeson >=1 && <2.4
-    , ansi-terminal >=0.9
-    , base >=4.18 && <4.23
-    , bytestring
-    , cmdargs >=0.10
-    , containers >=0.5.9
-    , data-default >=0.5
-    , directory
-    , extra >=1.7.11
-    , filepath
-    , githash >=0.1.6.2
-    , haskeline >=0.6
+  build-depends: base >=4.18 && <4.23
     , hledger
-    , hledger-lib >=1.52.4 && <1.53
-    , http-client
-    , http-types
-    , math-functions >=0.3.3.0
-    , megaparsec >=7.0.0 && <9.8 || >=9.8.1 && <9.9
-    , microlens >=0.4
-    , mtl >=2.2.1
-    , process
-    , regex-tdfa
-    , req
-    , safe >=0.3.20
-    , shakespeare >=2.0.2.2
-    , split >=0.1
-    , tabular >=0.2
-    , tasty >=1.2.3
-    , temporary
-    , text >=1.2.4.1
-    , text-ansi >=0.2.1
-    , time >=1.5
-    , timeit
-    , transformers
-    , unordered-containers
-    , utf8-string >=0.3.5
-    , utility-ht >=0.0.13
-    , wizards >=1.0
   default-language: GHC2021
   if (flag(debug))
     cpp-options: -DDEBUG
@@ -260,46 +215,9 @@ test-suite unittest
       test
   ghc-options: -Wall -Wno-missing-signatures -Wno-orphans -Wno-type-defaults -Wno-unused-do-bind -optP-Wno-nonportable-include-path
   cpp-options: -DVERSION="1.52.4"
-  build-depends:
-      Decimal >=0.5.1
-    , aeson >=1 && <2.4
-    , ansi-terminal >=0.9
-    , base >=4.18 && <4.23
-    , bytestring
-    , cmdargs >=0.10
-    , containers >=0.5.9
-    , data-default >=0.5
-    , directory
-    , extra >=1.7.11
-    , filepath
-    , githash >=0.1.6.2
-    , haskeline >=0.6
+  build-depends: base >=4.18 && <4.23
     , hledger
-    , hledger-lib >=1.52.4 && <1.53
-    , http-client
-    , http-types
-    , math-functions >=0.3.3.0
-    , megaparsec >=7.0.0 && <9.8 || >=9.8.1 && <9.9
-    , microlens >=0.4
-    , mtl >=2.2.1
-    , process
-    , regex-tdfa
-    , req
-    , safe >=0.3.20
-    , shakespeare >=2.0.2.2
-    , split >=0.1
-    , tabular >=0.2
     , tasty >=1.2.3
-    , temporary
-    , text >=1.2.4.1
-    , text-ansi >=0.2.1
-    , time >=1.5
-    , timeit
-    , transformers
-    , unordered-containers
-    , utf8-string >=0.3.5
-    , utility-ht >=0.0.13
-    , wizards >=1.0
   default-language: GHC2021
   if (flag(debug))
     cpp-options: -DDEBUG

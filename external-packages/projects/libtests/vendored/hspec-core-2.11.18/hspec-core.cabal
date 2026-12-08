@@ -50,7 +50,6 @@ library
     , process
     , quickcheck-io >=0.2.0
     , random
-    , time
     , transformers >=0.2.2.0
   exposed-modules:
       Test.Hspec.Core.Extension

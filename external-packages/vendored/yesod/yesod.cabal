@@ -31,7 +31,6 @@ library
                    , streaming-commons
                    , template-haskell
                    , text
-                   , unordered-containers
                    , wai                       >= 1.3
                    , wai-extra                 >= 1.3
                    , wai-logger

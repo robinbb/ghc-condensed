@@ -11,6 +11,6 @@ Synopsis:       Anaphoric and miscellaneous useful control-flow
 Build-Type:     Simple
 
 Library
-   Build-Depends: base, mtl
+   Build-Depends: base
    Exposed-Modules: 
        Control.Monad.IfElse

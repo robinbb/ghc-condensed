@@ -174,7 +174,7 @@ newtype MonoidalMap k a = MonoidalMap { getMonoidalMap :: M.Map k a }
              , Foldable, Traversable
              , FromJSON, ToJSON, FromJSON1, ToJSON1
              , Data, Typeable, Align
-#if MIN_VERSION_these(0,8,0)
+#if 1
 #if MIN_VERSION_semialign(1,4,0)
              , Unzip
 #endif

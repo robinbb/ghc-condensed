@@ -5,7 +5,7 @@
 # of the th/ directory; this way, we can test it on the stage 1 compiler too!
 
 def f(name, opts):
-    opts.extra_hc_opts = '-XTemplateHaskell -package template-haskell'
+    opts.extra_hc_opts = '-XTemplateHaskell'
 setTestOpts(f)
 setTestOpts(req_th)
 
@@ -498,7 +498,7 @@ test('T16180',
       # Except the failure is in compilation so skip seems the best we can do.
       when(opsys('openbsd') or opsys('freebsd'), skip),
       expect_broken_for(16541, ghci_ways)],
-     compile_and_run, ['-package ghc'])
+     compile_and_run, [''])
 test('T16183', normal, compile, ['-v0 -ddump-splices -dsuppress-uniques'])
 test('T16195', normal, multimod_compile, ['T16195.hs', '-v0'])
 test('T16293b', normal, compile, [''])

@@ -1,5 +1,5 @@
-<no location info>: warning: [GHC-42258] [-Wunused-packages]
+<no location info>: error: [GHC-42258] [-Wunused-packages (in -Wdefault), Werror=unused-packages]
     The following packages were specified via -package or -package-id flags,
-    but were not needed for compilation:
+    but were not needed for compilation of ‘main’:
       - containers-<VERSION>-<HASH> (exposed by flag -package containers)
 

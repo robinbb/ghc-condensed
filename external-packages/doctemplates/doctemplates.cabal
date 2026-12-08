@@ -28,7 +28,6 @@ library
                        Text.DocTemplates.Parser
                        Text.DocTemplates.Internal
   build-depends:       base >= 4.9 && < 5,
-                       safe,
                        text-conversions,
                        aeson,
                        text,

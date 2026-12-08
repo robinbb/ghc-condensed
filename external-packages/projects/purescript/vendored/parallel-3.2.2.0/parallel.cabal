@@ -77,4 +77,3 @@ library
         ghc-options: -feager-blackholing
 
     if impl(ghc >= 7.2.1)
-        build-depends: ghc-prim

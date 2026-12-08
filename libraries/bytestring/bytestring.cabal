@@ -212,7 +212,6 @@ test-suite bytestring-tests
                     tests/builder
   build-depends:    base,
                     bytestring,
-                    deepseq,
                     QuickCheck,
                     tasty,
                     tasty-quickcheck >= 0.8.1,

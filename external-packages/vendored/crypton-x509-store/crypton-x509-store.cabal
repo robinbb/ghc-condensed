@@ -39,8 +39,7 @@ library
         crypton-pem >=0.2.4 && <0.4,
         crypton-x509 >=1.10 && <1.11,
         directory,
-        filepath,
-        mtl
+        filepath
 
     if !os(windows)
         build-depends: unix

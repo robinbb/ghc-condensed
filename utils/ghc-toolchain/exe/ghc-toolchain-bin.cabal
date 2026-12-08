@@ -12,10 +12,7 @@ executable ghc-toolchain-bin
     main-is:          Main.hs
     ghc-options:      -Wall
     build-depends:    base,
-                      directory,
                       filepath,
-                      process,
-                      transformers,
                       ghc-platform,
                       ghc-toolchain
     default-language: Haskell2010

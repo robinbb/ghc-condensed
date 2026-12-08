@@ -32,7 +32,6 @@ Library
                 , dlist               >= 0.4
                 , filepath            >= 1.1
                 , transformers        >= 0.2
-                , transformers-compat >= 0.3
 
    if impl(ghc < 8.0)
       Build-Depends: semigroups >= 0.18

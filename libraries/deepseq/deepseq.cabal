@@ -70,8 +70,7 @@ test-suite test
   type: exitcode-stdio-1.0
   build-depends:
     base,
-    deepseq,
-    ghc-prim
+    deepseq
   ghc-options: -Wall
   other-extensions:
     CPP

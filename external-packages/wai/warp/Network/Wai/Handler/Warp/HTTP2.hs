@@ -45,7 +45,7 @@ import Network.Wai.Handler.Warp.Types
 
 -- Early Hints wiring needs both the http-semantics 'auxSendInformational' field
 -- (0.4.1) and the http2 sender support that actually emits it (5.4.2).
-#define HAS_EARLY_HINTS_SUPPORT (MIN_VERSION_http_semantics(0,4,1) && MIN_VERSION_http2(5,4,2))
+#define HAS_EARLY_HINTS_SUPPORT (1 && MIN_VERSION_http2(5,4,2))
 
 #if HAS_EARLY_HINTS_SUPPORT
 import qualified Network.HTTP.Types as H

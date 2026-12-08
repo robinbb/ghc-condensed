@@ -41,7 +41,6 @@ library
                      , lens >= 3.0
                      , transformers >= 0.3
                      , transformers-base
-                     , transformers-compat >= 0.3
                      , utf8-string
                      , xml-conduit >= 1.0
                      , xml-hamlet >= 0.4

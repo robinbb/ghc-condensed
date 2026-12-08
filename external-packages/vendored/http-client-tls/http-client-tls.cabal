@@ -25,7 +25,6 @@ library
                      , tls >= 2.1.2
                      , bytestring
                      , case-insensitive
-                     , transformers
                      , http-types
                      , exceptions
                      , containers

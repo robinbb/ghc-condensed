@@ -159,11 +159,14 @@ data DriverMessage where
   DriverUnknownHiddenModules :: UnitId -> [ModuleName] -> DriverMessage
 
   {-| DriverUnusedPackages occurs when when package is requested on command line,
-      but was never needed during compilation. Activated by -Wunused-packages.
+      but was never needed during compilation. Activated by -Wunused-packages,
+      an error by default in this fork. The first field is the home unit
+      whose modules were checked, so that a log of parallel builds still
+      attributes the message (the corpus's cabal -j, Hadrian's -j).
 
      Test cases: warnings/should_compile/UnusedPackages
   -}
-  DriverUnusedPackages :: [(UnitId, PackageName, Version, PackageArg)] -> DriverMessage
+  DriverUnusedPackages :: UnitId -> [(UnitId, PackageName, Version, PackageArg)] -> DriverMessage
 
   {-| DriverUnnecessarySourceImports (a warning no flag controls, since this
       fork has no -Wunused-imports) occurs if there

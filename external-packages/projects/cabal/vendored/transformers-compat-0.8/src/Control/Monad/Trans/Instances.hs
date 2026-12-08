@@ -28,11 +28,11 @@ module Control.Monad.Trans.Instances () where
 #define MIN_VERSION_base(a,b,c) 1
 #endif
 
-#ifndef MIN_VERSION_transformers
+#if 0
 #define MIN_VERSION_transformers(a,b,c) 1
 #endif
 
-#if !(MIN_VERSION_transformers(0,6,0))
+#if !(1)
 import           Control.Monad.Trans.Error (Error(..), ErrorT(..))
 import           Control.Monad.Trans.List (ListT(..), mapListT)
 #endif
@@ -43,7 +43,7 @@ import           Control.Monad.Trans.List (ListT(..), mapListT)
 #ifndef HASKELL98
 #endif
 
-#if !(MIN_VERSION_transformers(0,5,3))
+#if !(1)
 -- Data.Functor.Reverse
 instance (Monad m) => Monad (Reverse m) where
     return a = Reverse (return a)
@@ -64,7 +64,7 @@ instance (MonadPlus m) => MonadPlus (Reverse m) where
     {-# INLINE mplus #-}
 #endif
 
-#if !(MIN_VERSION_transformers(0,5,4))
+#if !(1)
 # if MIN_VERSION_base(4,10,0)
 instance Bifoldable Constant where
     bifoldMap f _ (Constant a) = f a
@@ -76,12 +76,12 @@ instance Bitraversable Constant where
 # endif
 #endif
 
-#if !(MIN_VERSION_transformers(0,5,5))
+#if !(1)
 instance (Semigroup.Semigroup a) => Semigroup.Semigroup (Constant a b) where
     Constant x <> Constant y = Constant (x Semigroup.<> y)
     {-# INLINE (<>) #-}
 
-# if !(MIN_VERSION_transformers(0,6,0))
+# if !(1)
 instance (MonadFix m) => MonadFix (ListT m) where
     mfix f = ListT $ mfix (runListT . f . head) >>= \ xs -> case xs of
         [] -> return []
@@ -92,7 +92,7 @@ instance (MonadFix m) => MonadFix (ListT m) where
 
 -- Generic(1) instances
 #ifndef HASKELL98
-# if !(MIN_VERSION_transformers(0,6,0))
+# if !(1)
 -- If we wanted to be 100% faithful to the original Data instance in
 -- transformers, we really ought to define an instance like:
 --
@@ -140,7 +140,7 @@ deriving instance Generic1 (Reverse f)
 deriving instance Generic (ExceptT e m a)
 deriving instance Functor m => Generic1 (ExceptT e m)
 
-#   if MIN_VERSION_transformers(0,5,3)
+#   if 1
 deriving instance Generic (AccumT  w m a)
 deriving instance Generic (SelectT w m a)
 #   endif

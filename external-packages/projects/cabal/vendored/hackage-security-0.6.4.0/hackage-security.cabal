@@ -113,7 +113,6 @@ library
                        filepath          >= 1.4.2    && < 1.6,
                        mtl               >= 2.2.2    && < 2.4,
                        network-uri       >= 2.6      && < 2.7,
-                       network           >= 2.6      && < 3.3,
                        parsec            >= 3.1.13   && < 3.2,
                        pretty            >= 1.0      && < 1.2,
                        -- 0.4.2 introduces TarIndex, 0.4.4 introduces more
@@ -121,7 +120,6 @@ library
                        tar               >= 0.5      && < 0.8,
                        template-haskell  >= 2.13     && < 2.25,
                        time              >= 1.8.0.2  && < 1.16,
-                       transformers      >= 0.3      && < 0.7,
                        zlib              >= 0.5      && < 0.8,
                        -- whatever versions are bundled with ghc:
                        ghc-prim          >= 0.5.2    && < 0.14
@@ -129,8 +127,7 @@ library
   if flag(Cabal-syntax)
     build-depends: Cabal-syntax >= 3.7 && < 3.20
   else
-    build-depends: Cabal        >= 2.2.0.1 && < 2.6
-                             || >= 3.0     && < 3.7,
+    build-depends:
                    Cabal-syntax <  3.7
 
   hs-source-dirs:      src

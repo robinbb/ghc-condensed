@@ -96,7 +96,6 @@ test-suite semaphore-compat-test
       , process
           >= 1.6.16 && < 1.8
       , tasty
-      , tasty-expected-failure
       , tasty-hunit
     if !os(windows)
       build-depends:

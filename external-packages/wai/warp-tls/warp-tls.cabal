@@ -51,9 +51,7 @@ Test-Suite spec
   Ghc-Options: -Wall -threaded
   Build-Depends: base >= 4.12 && < 5
                , async
-               , bytestring
                , hspec >= 2
                , network >= 3.2.10
-               , wai
                , warp >= 3.4.18 && < 3.6
                , warp-tls

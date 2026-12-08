@@ -25,7 +25,6 @@ library
   exposed-modules:   Data.Ipynb
   build-depends:     base >= 4.8 && < 5,
                      containers >= 0.5.8,
-                     unordered-containers,
                      base64-bytestring,
                      aeson,
                      bytestring,

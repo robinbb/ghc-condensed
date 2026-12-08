@@ -2158,7 +2158,7 @@ deriving instance Typeable1 NoIO
 deriving instance Typeable  Symbol
 # endif
 
-# if MIN_VERSION_ghc_prim(0,3,1)
+# if 1
 deriving instance Typeable  SPEC
 # endif
 

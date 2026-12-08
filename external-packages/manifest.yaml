@@ -122,7 +122,8 @@ packages:
     an unused local binding is an error in this compiler, so
     tests/QC/IPv6/Internal.hs drops its unused tok1. Later hunk: a pattern
     match that can fail is an error in this compiler, so the case on
-    readText in tests/QC/IPv6/Internal.hs gets a catch-all alternative
+    readText in tests/QC/IPv6/Internal.hs gets a catch-all alternative.
+    Later hunk: an unused package is an error in this compiler, so the library loses array, containers, ghc-prim, transformers, which no module of it imports; the test-suite 'attoparsec-tests' loses array, deepseq, scientific, transformers, which no module of it imports; the cabal, libtests, PureScript copies carry the same edit
 - name: base-compat
   version: 0.15.0
   tier: 1
@@ -133,6 +134,8 @@ packages:
     git: https://github.com/haskell-compat/base-compat.git
     tag: 0.15.0
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses ghc-prim, whose version macros alone its sources used (resolved for ghc-prim-0.14.0 in src/Data/Tuple/Compat.hs); the cabal, libtests, PureScript copies carry the same edit
 - name: base-orphans
   version: 0.9.4
   tier: 1
@@ -235,7 +238,8 @@ packages:
     monomorphic fromString beside the class method made every string literal ambiguous.
     Later hunk: the one tight or prefix dot (f.g, (.f)) of one file takes
     spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
+    OverloadedRecordDot.
+    Later hunk: an unused package is an error in this compiler, so the test-suite 'blaze-markup-tests' loses containers, which no module of it imports
 - name: boring
   version: 0.2.2.1
   tier: 1
@@ -285,6 +289,8 @@ packages:
     sdist: case-insensitive-1.2.2.0
   note: no tag for 1.2.2.0 in https://github.com/basvandijk/case-insensitive.git
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the test-suite 'test-case-insensitive' loses HUnit, which no module of it imports
 - name: character-ps
   version: '0.1'
   tier: 1
@@ -389,6 +395,8 @@ packages:
   source:
     tree: libraries/containers/containers-tests
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the test-suite 'listutils-properties' loses ChasingBottoms, which no module of it imports; array leaves the common stanza deps (moves into library, benchmark 'graph-benchmarks', test-suite 'seq-properties', test-suite 'graph-properties', which import it); template-haskell-lift leaves the common stanza deps (moves into library, test-suite 'seq-properties', which import it); deepseq leaves the common stanza deps (moves into library, benchmark 'intmap-benchmarks', benchmark 'intset-benchmarks', benchmark 'map-benchmarks', benchmark 'tree-benchmarks', benchmark 'sequence-benchmarks', benchmark 'set-benchmarks', benchmark 'graph-benchmarks', benchmark 'listutils-benchmarks', benchmark 'lookupge-intmap', benchmark 'lookupge-map', test-suite 'seq-properties', which import it); QuickCheck leaves the common stanza test-deps (moves into test-suite 'map-lazy-properties', test-suite 'map-strict-properties', test-suite 'set-properties', test-suite 'intmap-lazy-properties', test-suite 'intmap-strict-properties', test-suite 'seq-properties', test-suite 'tree-properties', test-suite 'map-strictness-properties', test-suite 'intmap-strictness-properties', test-suite 'set-strictness-properties', test-suite 'intset-strictness-properties', test-suite 'listutils-properties', which import it); quickcheck-classes-base leaves the common stanza test-deps (moves into test-suite 'map-lazy-properties', test-suite 'map-strict-properties', test-suite 'set-properties', test-suite 'intmap-lazy-properties', test-suite 'intmap-strict-properties', test-suite 'intset-properties', test-suite 'seq-properties', test-suite 'tree-properties', which import it); transformers leaves the common stanza test-deps (moves into test-suite 'map-lazy-properties', test-suite 'map-strict-properties', test-suite 'set-properties', test-suite 'intmap-lazy-properties', test-suite 'intmap-strict-properties', test-suite 'seq-properties', which import it); tasty-hunit leaves the common stanza test-deps (moves into test-suite 'map-lazy-properties', test-suite 'map-strict-properties', test-suite 'set-properties', test-suite 'intmap-lazy-properties', test-suite 'intmap-strict-properties', test-suite 'intset-properties', test-suite 'seq-properties', test-suite 'tree-properties', test-suite 'graph-properties', which import it); tasty-bench leaves the common stanza benchmark-deps (moves into benchmark 'intmap-benchmarks', benchmark 'intset-benchmarks', benchmark 'map-benchmarks', benchmark 'tree-benchmarks', benchmark 'sequence-benchmarks', benchmark 'set-benchmarks', benchmark 'graph-benchmarks', benchmark 'listutils-benchmarks', benchmark 'lookupge-intmap', benchmark 'lookupge-map', which import it)
   benchmarks: true
   note: in-tree test package, linked by intree.rb
   reason: >-
@@ -498,6 +506,8 @@ packages:
     git: https://github.com/jcristovao/enclosed-exceptions.git
     tag: enclosed-exceptions-1.0.3
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports
 - name: exceptions-tests
   version: 0.10.12
   tier: 1
@@ -525,7 +535,8 @@ packages:
     prefix dot (f.g, (.f)) of one file takes spaces, since this compiler
     rejects a prefix or tight infix dot outside OverloadedRecordDot. Later
     hunk: a pattern match that can fail is an error in this compiler, so
-    Data.List.Extra's split and headErr get a catch-all equation
+    Data.List.Extra's split and headErr get a catch-all equation.
+    Later hunk: an unused package is an error in this compiler, so the test-suite 'extra-test' loses directory, unix, which no module of it imports
 - name: fgl
   version: 5.8.3.1
   tier: 1
@@ -823,7 +834,8 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: adds ghc-bignum to build-depends
     for GHC >= 9.13, whose base no longer re-exports GHC.Num.BigNat, GHC.Num.Integer
-    and GHC.Num.Natural
+    and GHC.Num.Natural.
+    Later hunk: an unused package is an error in this compiler, so the test-suite 'hashable-examples' loses ghc-prim, which no module of it imports; the test-suite 'hashable-tests' loses ghc-prim, which no module of it imports; the test-suite 'hashable-tests' loses filepath, whose version macros alone its sources used (resolved for filepath-1.5.4.0 in tests/Properties.hs); the libtests copy carries the same edit
 - name: haskeline-tests
   version: 0.8.4.1
   tier: 1
@@ -874,7 +886,8 @@ packages:
     actions of InternalParser.ly that bind a token's payload with `let Loc l
     (Con x) = $n` and the role rule's `let (VarId v) = unLoc $1` match it
     through a case with an error alternative, since the generated parser is
-    compiled under -w and a pattern binding that can fail is an error
+    compiled under -w and a pattern binding that can fail is an error.
+    Later hunk: an unused package is an error in this compiler, so the library loses ghc-prim, which no module of it imports; the test-suite 'test' loses containers, directory, which no module of it imports
 - name: haskell-src-meta
   version: 0.8.16
   tier: 1
@@ -909,7 +922,8 @@ packages:
     error in this compiler, so Language.Haskell.Meta.Extensions maps
     Exts.ImpredicativeTypes, whose template-haskell constructor this
     compiler lacks, and template-haskell's Modifiers and
-    LazyFieldAnnotations, which haskell-src-exts lacks, to Nothing
+    LazyFieldAnnotations, which haskell-src-exts lacks, to Nothing.
+    Later hunk: an unused package is an error in this compiler, so the test-suite 'unit' loses pretty, which no module of it imports; the test-suite 'splices' loses template-haskell, whose version macros alone its sources used (resolved for template-haskell-2.25.0.0 in tests/Splices.hs)
 - name: heaps
   version: 0.4.1
   tier: 1
@@ -944,7 +958,8 @@ packages:
     a pattern binding or a lambda whose pattern can fail is an error in this
     compiler: the private parsers-0.12.12 copy's src/Text/Parser/Token.hs
     get an error alternative and its cabal file loses
-    -Wincomplete-uni-patterns
+    -Wincomplete-uni-patterns.
+    Later hunk: an unused package is an error in this compiler, so the test-suite 'hpc-test' loses text, which no module of it imports
   note: >-
     in-tree test package, linked by intree.rb; its harness takes the compiler
     and the hpc binary from GHC and HPC
@@ -997,7 +1012,8 @@ packages:
   tests: true
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
-    lacks
+    lacks.
+    Later hunk: an unused package is an error in this compiler, so src/HsLua.hs imports HsLua.Typing () so that hslua-typing, whose modules the library only re-exports, counts as used
 - name: hslua-aeson
   version: 2.3.2
   tier: 1
@@ -1106,7 +1122,8 @@ packages:
     this module alone, holds string literals that a package with
     OverloadedStrings in its default-extensions resolves through the scope.
     Later hunk: the cabal file loses -Wincomplete-uni-patterns, a flag this
-    compiler lacks
+    compiler lacks.
+    Later hunk: an unused package is an error in this compiler, so the library loses hspec-discover, which no module of it imports; the libtests copy carries the same edit
 - name: hspec-contrib
   version: 0.5.2
   tier: 1
@@ -1142,7 +1159,8 @@ packages:
     test/Test/Hspec/Core/QuickCheck/UtilSpec.hs,
     vendor/Data/Algorithm/Diff.hs get an error alternative; the cabal file
     loses -Wincomplete-uni-patterns, a flag this compiler lacks; the
-    libtests copy carries the same edit
+    libtests copy carries the same edit.
+    Later hunk: an unused package is an error in this compiler, so the library loses time, which no module of it imports; the libtests copy carries the same edit
 - name: hspec-discover
   version: 2.11.18
   tier: 1
@@ -1157,7 +1175,8 @@ packages:
     a pattern binding or a lambda whose pattern can fail is an error in this
     compiler, so the matches of src/Test/Hspec/Discover/Run.hs get an error
     alternative; the cabal file loses -Wincomplete-uni-patterns, a flag this
-    compiler lacks; the libtests copy carries the same edit
+    compiler lacks; the libtests copy carries the same edit.
+    Later hunk: an unused package is an error in this compiler, so the executable 'hspec-discover' loses directory, filepath, which no module of it imports; the libtests copy carries the same edit
 - name: hspec-expectations
   version: 0.8.4
   tier: 1
@@ -1202,6 +1221,8 @@ packages:
     git: https://github.com/hspec/HUnit.git
     tag: 1.6.2.0
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the test-suite 'tests' loses call-stack, deepseq, filepath, which no module of it imports
 - name: indexed-traversable
   version: 0.1.5
   tier: 1
@@ -1242,6 +1263,8 @@ packages:
     git: https://github.com/haskellari/integer-logarithms.git
     tag: v1.0.5
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the test-suite 'spec' loses QuickCheck, whose version macros alone its sources used (resolved for QuickCheck-2.19.0.0 in test-suite/Orphans.hs)
 - name: invariant
   version: 0.6.5
   tier: 1
@@ -1319,7 +1342,8 @@ packages:
     those constructors and DoE's module qualifier with this compiler.
     Later hunk: the 100 tight or prefix dots (f.g, (.f)) of 10 files take
     spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
+    OverloadedRecordDot.
+    Later hunk: an unused package is an error in this compiler, so the test-suite 'doctests' loses deepseq, simple-reflect, which no module of it imports; the test-suite 'properties' loses transformers, which no module of it imports
 - name: lifted-async
   version: 0.11.0
   tier: 1
@@ -1372,7 +1396,8 @@ packages:
   patched: >-
     a pattern binding or a lambda whose pattern can fail is an error in this
     compiler, so the matches of test/Test.hs get an error alternative; the
-    cabal file loses -Wincomplete-uni-patterns, a flag this compiler lacks
+    cabal file loses -Wincomplete-uni-patterns, a flag this compiler lacks.
+    Later hunk: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports
 - name: lua
   version: 2.3.4
   tier: 1
@@ -1415,7 +1440,8 @@ packages:
   tests: false
   patched: >-
     deliberate exception to the no-modification rule: kind annotations written
-    with * are spelt Type, since this compiler no longer reads * as a kind
+    with * are spelt Type, since this compiler no longer reads * as a kind.
+    Later hunk: an unused package is an error in this compiler, so the library loses transformers-compat, which no module of it imports; the PureScript copy carries the same edit
 - name: network
   version: 3.2.12.0
   tier: 1
@@ -1426,6 +1452,8 @@ packages:
     sdist: network-3.2.12.0
   note: 'not a git repository: https://github.com/haskell/network.git'
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the test-suite 'spec' loses HUnit, which no module of it imports
 - name: network-bsd
   version: 2.8.1.0
   tier: 1
@@ -1595,7 +1623,8 @@ packages:
   patched: >-
     a pattern binding or a lambda whose pattern can fail is an error in this
     compiler, so the matches of Text/Show/Value.hs get an error alternative;
-    the cabal copy carries the same edit
+    the cabal copy carries the same edit.
+    Later hunk: an unused package is an error in this compiler, so the library loses filepath, ghc-prim, which no module of it imports; the cabal copy carries the same edit
 - name: pretty-tests
   version: 1.1.3.6
   tier: 1
@@ -1647,7 +1676,8 @@ packages:
   patched: >-
     test suite: its Arbitrary instances for ByteArray, Down and the Semigroup
     First, Last, Min and Max wrappers are guarded by #if !MIN_VERSION_QuickCheck(2,19,0),
-    since QuickCheck 2.19 provides them
+    since QuickCheck 2.19 provides them.
+    Later hunk: an unused package is an error in this compiler, so the test-suite 'test-qc' loses tagged, transformers, transformers-compat, which no module of it imports
 - name: process-tests
   version: 1.6.30.0
   tier: 1
@@ -1658,6 +1688,8 @@ packages:
   source:
     tree: libraries/process/test
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the component 'test' loses deepseq, which no module of it imports
   note: in-tree test package, linked by intree.rb
 - name: profunctors
   version: 5.6.3
@@ -1674,7 +1706,8 @@ packages:
     with * are spelt Type, since this compiler no longer reads * as a kind.
     Later hunk: the one tight or prefix dot (f.g, (.f)) of one file takes
     spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
+    OverloadedRecordDot.
+    Later hunk: an unused package is an error in this compiler, so the library loses contravariant, transformers, which no module of it imports; the cabal, PureScript copies carry the same edit
 - name: QuickCheck
   version: 2.19.0.0
   tier: 1
@@ -1991,7 +2024,8 @@ packages:
     pragma, a flag this compiler lacks. Later hunk: a pattern binding or a
     lambda whose pattern can fail is an error in this compiler, so the
     matches of Text/IndentToBrace.hs, Text/Internal/CssCommon.hs,
-    Text/Shakespeare/I18N.hs get an error alternative
+    Text/Shakespeare/I18N.hs get an error alternative.
+    Later hunk: an unused package is an error in this compiler, so the library loses ghc-prim, which no module of it imports; the test-suite 'test' loses bytestring, directory, exceptions, ghc-prim, process, time, transformers, which no module of it imports
 - name: ShellCheck
   version: 0.11.0
   tier: 1
@@ -2032,7 +2066,8 @@ packages:
     lambda whose pattern can fail is an error in this compiler, so the
     matches of src/ShellCheck/Analytics.hs,
     src/ShellCheck/Checks/Commands.hs, src/ShellCheck/Parser.hs get an error
-    alternative
+    alternative.
+    Later hunk: an unused package is an error in this compiler, so the library loses directory, process, transformers, which no module of it imports; the test-suite 'test-shellcheck' loses Diff, QuickCheck, aeson, array, bytestring, containers, deepseq, directory, fgl, filepath, mtl, parsec, regex-tdfa, transformers, which no module of it imports; the executable 'shellcheck' loses Diff, QuickCheck, aeson, array, bytestring, deepseq, fgl, parsec, regex-tdfa, which no module of it imports
 
 - name: shelly
   version: 1.12.1.1
@@ -2096,6 +2131,8 @@ packages:
     git: https://github.com/haskell-opengl/StateVar.git
     tag: v1.2.2
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports; the cabal, libtests, PureScript copies carry the same edit
 - name: stm-testsuite
   version: '0'
   tier: 1
@@ -2117,6 +2154,8 @@ packages:
     sdist: strict-0.5.1
   note: no source repository listed
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses ghc-prim, which no module of it imports; the cabal, libtests, PureScript copies carry the same edit
 - name: syb
   version: 0.7.4
   tier: 1
@@ -2138,7 +2177,8 @@ packages:
     the libtests and PureScript copies carry the same edit. Later hunk: a
     pattern match that can fail is an error in this compiler, so seven
     matches in the tests Bits, FreeNames, NestedDatatypes, Polymatch, Tree
-    and Twin get a catch-all
+    and Twin get a catch-all.
+    Later hunk: an unused package is an error in this compiler, so the test-suite 'unit-tests' loses mtl, which no module of it imports
 - name: system-filepath
   version: 0.4.14.1
   tier: 1
@@ -2246,6 +2286,8 @@ packages:
     sdist: tasty-quickcheck-0.11.1
   note: no tag for 0.11.1 in https://github.com/UnkindPartition/tasty.git
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses tagged, which no module of it imports; the cabal, libtests copies carry the same edit
 - name: tasty-smallcheck
   version: 0.8.2
   tier: 1
@@ -2256,6 +2298,8 @@ packages:
     sdist: tasty-smallcheck-0.8.2
   note: no tag for 0.8.2 in https://github.com/feuerbach/tasty.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses tagged, which no module of it imports
 - name: temporary
   version: '1.3'
   tier: 1
@@ -2266,6 +2310,8 @@ packages:
     git: https://github.com/feuerbach/temporary.git
     tag: v1.3
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports; the cabal, libtests copies carry the same edit
 - name: terminal-size
   version: 0.3.4
   tier: 1
@@ -2445,6 +2491,8 @@ packages:
     sdist: time-compat-1.9.9
   note: no tag for 1.9.9 in https://github.com/haskellari/time-compat.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses deepseq, which no module of it imports; the library loses template-haskell, whose version macros alone its sources used (resolved for template-haskell-2.25.0.0 in src/Data/Time/Orphans.hs); the cabal, libtests, PureScript copies carry the same edit
 - name: time-tests
   version: '1.15'
   tier: 1
@@ -2483,6 +2531,8 @@ packages:
     git: https://github.com/mvv/transformers-base.git
     tag: v0.4.6.1
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses base-orphans, transformers-compat, which no module of it imports; the cabal, PureScript copies carry the same edit
 - name: transformers-compat
   version: '0.8'
   tier: 1
@@ -2493,6 +2543,8 @@ packages:
     git: https://github.com/ekmett/transformers-compat.git
     tag: v0.8
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, whose version macros alone its sources used (resolved for transformers-0.6.3.0 in src/Control/Monad/Trans/Instances.hs); the libtests, PureScript, cabal copies carry the same edit
 - name: typed-process
   version: 0.2.13.0
   tier: 1
@@ -2503,6 +2555,8 @@ packages:
     sdist: typed-process-0.2.13.0
   note: no tag for 0.2.13.0 in https://github.com/fpco/typed-process.git
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports; the test-suite 'typed-process-test' loses process, text, transformers, unliftio-core, which no module of it imports; the test-suite 'typed-process-test-single-threaded' loses process, text, transformers, unliftio-core, which no module of it imports; the cabal, libtests, PureScript copies carry the same edit
 - name: unix-compat
   version: 0.7.4.1
   tier: 1
@@ -2624,7 +2678,8 @@ packages:
     and the four known-wrong outputs for literals, OverloadedStrings,
     OverloadedLists and enum ranges are empty, this compiler's HIE files
     recording the instance uses. Later hunk: the cabal file loses
-    -Wincomplete-uni-patterns, a flag this compiler lacks
+    -Wincomplete-uni-patterns, a flag this compiler lacks.
+    Later hunk: an unused package is an error in this compiler, so the library loses bytestring, which no module of it imports; the test-suite 'weeder-test' loses containers, process, which no module of it imports
 - name: wherefrom-compat
   version: 0.2.0.0
   tier: 1
@@ -2690,7 +2745,8 @@ packages:
     compiler, so the Prelude imports of Remote.hs and the examples
     Exceptions.hs and RemoveEvent.hs lose their hiding of catch, which
     Prelude does not export. Later hunk: an unused local binding is an error
-    in this compiler, so the test TemplateHaskellSpec drops its unused nameT
+    in this compiler, so the test TemplateHaskellSpec drops its unused nameT.
+    Later hunk: an unused package is an error in this compiler, so the test-suite 'examples' loses network, which no module of it imports
 - name: aeson-pretty
   version: 0.8.11
   tier: 2
@@ -2701,6 +2757,8 @@ packages:
     git: https://github.com/informatikr/aeson-pretty.git
     tag: v0.8.11
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses unordered-containers, which no module of it imports
 - name: alex
   version: 3.5.4.2
   tier: 2
@@ -2736,7 +2794,15 @@ packages:
     PureScript's 3.5.4.2 copy carries the edit in its Parser.y.boot and its
     checked-in Parser.hs; the test Makefile loses
     -fwarn-incomplete-uni-patterns from HC_OPTS, a flag this compiler lacks;
-    PureScript's 3.5.4.2 copy the same
+    PureScript's 3.5.4.2 copy the same. Later hunk: an unused package is an
+    error in this compiler, so the test Makefile passes -package bytestring
+    and -package text only to the tests whose lexer imports them (the
+    bytestring and strict-text wrappers, and issue_119), where every test
+    got both; and each test suite cleans only its own generated files
+    (clean-basic, clean-debug), since cabal runs the two suites
+    concurrently in the shared tests directory and a clean of everything
+    by one deleted the lexers the other was compiling; PureScript's
+    3.5.4.2 copy carries the same Makefile and drivers
 
 - name: ap-normalize
   version: 0.1.0.1
@@ -2791,6 +2857,8 @@ packages:
     git: https://github.com/vincenthz/hs-asn1.git
     tag: asn1-types-v0.3.4
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses bytestring, which no module of it imports
 - name: asn1-types
   version: 0.3.4
   tier: 2
@@ -2834,7 +2902,8 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the 2 tight or prefix
     dots (f.g, (.f)) of one file take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot
+    prefix or tight infix dot outside OverloadedRecordDot.
+    Later hunk: an unused package is an error in this compiler, so the library loses transformers-compat, which no module of it imports
 - name: auto-update
   version: 0.2.8
   tier: 2
@@ -2872,6 +2941,8 @@ packages:
     git: https://github.com/haskell-compat/base-compat.git
     tag: 0.15.0
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses ghc-prim, whose version macros alone its sources used (resolved for ghc-prim-0.14.0 in src/Data/Tuple/Compat.hs); the libtests copy carries the same edit
 - name: base-unicode-symbols
   version: 0.2.4.2
   tier: 2
@@ -3150,7 +3221,8 @@ packages:
     src/Text/Parser/Token.hs get an error alternative and its cabal file
     loses -Wincomplete-uni-patterns; the private rere-0.2.0.2 copy's
     src/RERE/CFG.hs get an error alternative; the private resolv-0.2.0.3
-    copy's src-test/Tests1.hs get an error alternative
+    copy's src-test/Tests1.hs get an error alternative.
+    Later hunk: an unused package is an error in this compiler, so the the private ed25519-0.0.5.0 copy's library loses ghc-prim, which no module of it imports
   flags: "-git-rev"
   note: >-
     git-rev off: the fork's Cabal is not a git checkout of its own; semaphore-compat
@@ -3205,6 +3277,8 @@ packages:
   source:
     tree: libraries/Cabal/cabal-testsuite
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the component 'test-runtime-deps' loses Cabal, Cabal-hooks, Cabal-syntax, bytestring, cabal-testsuite, containers, directory, exceptions, filepath, process, time, transformers, unix, which no module of it imports
   test_exec:
     exe: cabal-tests
     cwd: projects/cabal/cabal-testsuite
@@ -3293,6 +3367,8 @@ packages:
     git: https://github.com/well-typed/cborg.git
     tag: cborg-0.2.10.0
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses containers, which no module of it imports; the library loses ghc-prim, whose version macros alone its sources used (resolved for ghc-prim-0.14.0 in src/Codec/CBOR/Decoding.hs, src/Codec/CBOR/FlatTerm.hs, src/Codec/CBOR/Magic.hs); the PureScript copy carries the same edit
 - name: cereal
   version: 0.5.8.3
   tier: 2
@@ -3305,7 +3381,8 @@ packages:
   tests: false
   patched: >-
     deliberate exception to the no-modification rule: kind annotations written
-    with * are spelt Type, since this compiler no longer reads * as a kind
+    with * are spelt Type, since this compiler no longer reads * as a kind.
+    Later hunk: an unused package is an error in this compiler, so the library loses ghc-prim, which no module of it imports; the libtests copy carries the same edit
 - name: cgi
   version: 3001.5.2.0
   tier: 2
@@ -3352,7 +3429,8 @@ packages:
   tests: true
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
-    lacks
+    lacks.
+    Later hunk: an unused package is an error in this compiler, so the test-suite 'spec' loses mtl, which no module of it imports
 - name: clientsession
   version: 0.9.3.0
   tier: 2
@@ -3367,7 +3445,8 @@ packages:
     deliberate exception to the no-modification rule: Web.ClientSession.chaChaRNG
     annotates its generated bytes as (S.ByteString, ChaChaDRG), since the pattern-bound
     pair generalised into ByteArray ambiguity without the monomorphism restriction,
-    which this compiler no longer has
+    which this compiler no longer has.
+    Later hunk: an unused package is an error in this compiler, so the library loses setenv, tagged, which no module of it imports
 - name: cmdargs
   version: 0.10.22
   tier: 2
@@ -3448,6 +3527,8 @@ packages:
     sdist: concurrent-output-1.10.21
   note: no tag for 1.10.21 in https://git.joeyh.name/concurrent-output.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports
 - name: conduit
   version: 1.3.6.1
   tier: 2
@@ -3468,7 +3549,8 @@ packages:
     rejects a prefix or tight infix dot outside OverloadedRecordDot. Later
     hunk: a pattern binding or a lambda whose pattern can fail is an error
     in this compiler, so the matches of test/Data/Conduit/StreamSpec.hs get
-    an error alternative
+    an error alternative.
+    Later hunk: an unused package is an error in this compiler, so the test-suite 'conduit-test' loses directory, silently, which no module of it imports
 - name: conduit-extra
   version: 1.3.8
   tier: 2
@@ -3490,7 +3572,8 @@ packages:
     Later hunk: a pattern binding or a lambda whose pattern can fail is an
     error in this compiler, so the matches of Data/Conduit/Process.hs,
     test/Data/Conduit/AttoparsecSpec.hs, test/Data/Conduit/TextSpec.hs get
-    an error alternative; the PureScript copy carries the same edit
+    an error alternative; the PureScript copy carries the same edit.
+    Later hunk: an unused package is an error in this compiler, so the library loses filepath, process, stm, which no module of it imports; the test-suite 'test' loses process, stm, streaming-commons, transformers-base, which no module of it imports; the PureScript copy carries the same edit
 - name: config-ini
   version: 0.2.7.0
   tier: 2
@@ -3504,7 +3587,8 @@ packages:
   patched: >-
     a pattern binding or a lambda whose pattern can fail is an error in this
     compiler, so the matches of src/Data/Ini/Config/Bidir.hs get an error
-    alternative
+    alternative.
+    Later hunk: an unused package is an error in this compiler, so the library loses unordered-containers, which no module of it imports
 - name: control-monad-free
   version: 0.6.2
   tier: 2
@@ -3664,6 +3748,8 @@ packages:
     git: https://github.com/mpilgrem/crypton-asn1.git
     tag: crypton-asn1-types-v0.4.1
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses bytestring, which no module of it imports
 - name: crypton-asn1-types
   version: 0.4.1
   tier: 2
@@ -3720,7 +3806,8 @@ packages:
     of Data.X509.Signed.Signed and SignedExact, which this compiler no longer
     accepts. Later hunk: Data.X509.PublicKey.toPositive gives its where-bound
     byte list the type [Word8], since it generalised into Bits ambiguity without
-    the monomorphism restriction, which this compiler no longer has
+    the monomorphism restriction, which this compiler no longer has.
+    Later hunk: an unused package is an error in this compiler, so the library loses containers, crypton-pem, which no module of it imports; the test-suite 'test-x509' loses mtl, which no module of it imports
 - name: crypton-x509-store
   version: 1.10.0
   tier: 2
@@ -3732,6 +3819,8 @@ packages:
   note: >-
     no tag for 1.10.0 in https://github.com/kazu-yamamoto/crypton-certificate.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses mtl, which no module of it imports
 - name: crypton-x509-system
   version: 1.10.0
   tier: 2
@@ -3743,6 +3832,8 @@ packages:
   note: >-
     no tag for 1.10.0 in https://github.com/kazu-yamamoto/crypton-certificate.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses containers, directory, filepath, mtl, which no module of it imports
 - name: crypton-x509-validation
   version: 1.10.1
   tier: 2
@@ -3754,6 +3845,8 @@ packages:
   note: >-
     no tag for 1.10.1 in https://github.com/kazu-yamamoto/crypton-certificate.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses containers, crypton-pem, mtl, which no module of it imports
 - name: cryptonite
   version: '0.30'
   tier: 2
@@ -3815,6 +3908,8 @@ packages:
     sdist: csv-0.1.2
   note: no source repository listed
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses filepath, which no module of it imports
 - name: data-clist
   version: '0.2'
   tier: 2
@@ -3965,6 +4060,8 @@ packages:
     git: https://github.com/jgm/doctemplates.git
     tag: 0.11.1
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses safe, which no module of it imports
 - name: easy-file
   version: 0.2.6
   tier: 2
@@ -3975,6 +4072,8 @@ packages:
     sdist: easy-file-0.2.6
   note: no tag for 0.2.6 in https://github.com/kazu-yamamoto/easy-file.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses filepath, which no module of it imports; the PureScript copy carries the same edit
 - name: ech-config
   version: 0.0.2
   tier: 2
@@ -3995,6 +4094,8 @@ packages:
     git: https://github.com/ekmett/either.git
     tag: v5.0.3
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses bifunctors, which no module of it imports
 - name: email-validate
   version: 2.3.2.21
   tier: 2
@@ -4048,6 +4149,8 @@ packages:
     git: https://github.com/TomMD/entropy.git
     tag: v0.4.1.11
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the custom-setup loses directory, process, which no module of it imports
   note: >-
     custom Setup probes rdrand/getrandom/getentropy (all detected) and injects
     -D flags through the program db; in builds run with the driver environment
@@ -4124,6 +4227,8 @@ packages:
   note: >-
     no tag for 1.4.18 in https://github.com/Gabriella439/Haskell-Foldl-Library.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses contravariant, which no module of it imports
 - name: fsnotify
   version: 0.4.4.0
   tier: 2
@@ -4134,6 +4239,8 @@ packages:
     sdist: fsnotify-0.4.4.0
   note: no source repository listed
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses monad-control, which no module of it imports
 - name: generic-data
   version: 1.1.0.2
   tier: 2
@@ -4211,7 +4318,8 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the 11 tight or prefix
     dots (f.g, (.f)) of 3 files take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot
+    prefix or tight infix dot outside OverloadedRecordDot.
+    Later hunk: an unused package is an error in this compiler, so the library loses transformers-compat, which no module of it imports; the cabal, libtests, PureScript copies carry the same edit
 - name: gridtables
   version: 0.1.1.1
   tier: 2
@@ -4263,6 +4371,8 @@ packages:
     git: https://github.com/jaspervdj/hakyll.git
     tag: v4.17.0.0
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the test-suite 'hakyll-tests' loses pandoc, whose version macros alone its sources used (resolved for pandoc-3.13 in tests/Hakyll/Web/Pandoc/Biblio/Tests.hs), and pandoc-types, which no module of it imports
 - name: half
   version: 0.3.3
   tier: 2
@@ -4303,7 +4413,8 @@ packages:
     MVar in FastCGI.hs, the type being abstract.
     Later hunk: the one tight or prefix dot (f.g, (.f)) of one file takes
     spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
+    OverloadedRecordDot.
+    Later hunk: an unused package is an error in this compiler, so the library loses mtl, which no module of it imports
 - name: happstack-hamlet
   version: 7.0.4
   tier: 2
@@ -4324,6 +4435,8 @@ packages:
     sdist: happstack-jmacro-7.0.12.6
   note: no tag for 7.0.12.6 in https://github.com/Happstack/happstack-jmacro.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses utf8-string, which no module of it imports
 - name: happstack-server-tls
   version: 7.2.1.7
   tier: 2
@@ -4362,7 +4475,8 @@ packages:
     deliberate exception to the no-modification rule: Data.HashTable.ST.Linear.split
     gives its rehashing function the type (k, v) -> ST s Int, since it generalised
     into Hashable ambiguity without the monomorphism restriction, which this compiler
-    no longer has
+    no longer has.
+    Later hunk: an unused package is an error in this compiler, so the library loses ghc-prim, which no module of it imports; the test-suite 'testsuite' loses ghc-prim, which no module of it imports
 - name: haskell-src
   version: 1.0.4.2
   tier: 2
@@ -4397,7 +4511,8 @@ packages:
     since it generalised into Show ambiguity without the monomorphism
     restriction, which this compiler no longer has. Later hunk:
     Hedgehog.Internal.Tree loses -Wno-incomplete-patterns from its pragma, a
-    flag this compiler lacks
+    flag this compiler lacks.
+    Later hunk: an unused package is an error in this compiler, so the test-suite 'test' loses pretty-show, text, which no module of it imports
 - name: heist
   version: 1.1.1.2
   tier: 2
@@ -4418,6 +4533,8 @@ packages:
     git: https://github.com/kolmodin/hinotify.git
     tag: 0.4.2
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses bytestring, which no module of it imports
 - name: hledger
   version: 1.52.4
   tier: 2
@@ -4442,7 +4559,8 @@ packages:
     Hledger/Cli/CliOptions.hs, Hledger/Cli/Commands.hs,
     Hledger/Cli/Commands/Check.hs, Hledger/Cli/Commands/Help.hs,
     Hledger/Cli/Commands/Run.hs get an error alternative; the cabal file
-    loses -Wincomplete-uni-patterns, a flag this compiler lacks
+    loses -Wincomplete-uni-patterns, a flag this compiler lacks.
+    Later hunk: an unused package is an error in this compiler, so the library loses aeson, ansi-terminal, shakespeare, tabular, timeit, utf8-string, utility-ht, which no module of it imports; the test-suite 'unittest' loses Decimal, aeson, ansi-terminal, bytestring, cmdargs, containers, data-default, directory, extra, filepath, githash, haskeline, hledger-lib, http-client, http-types, math-functions, megaparsec, microlens, mtl, process, regex-tdfa, req, safe, shakespeare, split, tabular, temporary, text, text-ansi, time, timeit, transformers, unordered-containers, utf8-string, utility-ht, wizards, which no module of it imports; the executable 'hledger' loses Decimal, aeson, ansi-terminal, bytestring, cmdargs, containers, data-default, directory, extra, filepath, githash, haskeline, hledger-lib, http-client, http-types, math-functions, megaparsec, microlens, mtl, process, regex-tdfa, req, safe, shakespeare, split, tabular, tasty, temporary, text, text-ansi, time, timeit, transformers, unordered-containers, utf8-string, utility-ht, wizards, which no module of it imports
 - name: hledger-flow
   version: 0.18.0
   tier: 2
@@ -4476,7 +4594,8 @@ packages:
     this compiler no longer has.
     Later hunk: the 6 tight or prefix dots (f.g, (.f)) of 3 files take
     spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
+    OverloadedRecordDot.
+    Later hunk: an unused package is an error in this compiler, so the library loses directory, optparse-applicative, xdg-basedir, which no module of it imports; the executable 'hledger-iadd' loses free, time, unordered-containers, which no module of it imports; the test-suite 'spec' loses free, text-zipper, vector, which no module of it imports
 - name: hledger-interest
   version: 1.6.7
   tier: 2
@@ -4487,6 +4606,8 @@ packages:
     git: https://github.com/peti/hledger-interest.git
     tag: v1.6.7
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the executable 'hledger-interest' loses Cabal, which no module of it imports
 - name: hledger-lib
   version: 1.52.4
   tier: 2
@@ -4514,7 +4635,8 @@ packages:
     Hledger/Data/Transaction.hs, Hledger/Read/JournalReader.hs,
     Hledger/Reports/AccountTransactionsReport.hs,
     Hledger/Reports/BalanceReport.hs get an error alternative; the cabal
-    file loses -Wincomplete-uni-patterns, a flag this compiler lacks
+    file loses -Wincomplete-uni-patterns, a flag this compiler lacks.
+    Later hunk: an unused package is an error in this compiler, so the library loses call-stack, cmdargs, timeit, utf8-string, which no module of it imports
 - name: hledger-stockquotes
   version: 0.1.3.2
   tier: 2
@@ -4527,7 +4649,8 @@ packages:
   tests: true
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
-    lacks
+    lacks.
+    Later hunk: an unused package is an error in this compiler, so the test-suite 'hledger-stockquotes-test' loses hledger-stockquotes, which no module of it imports
 - name: hledger-ui
   version: 1.52.4
   tier: 2
@@ -4548,7 +4671,8 @@ packages:
     lambda whose pattern can fail is an error in this compiler, so the
     matches of Hledger/UI/Editor.hs, Hledger/UI/UIScreens.hs get an error
     alternative; the cabal file loses -Wincomplete-uni-patterns, a flag this
-    compiler lacks
+    compiler lacks.
+    Later hunk: an unused package is an error in this compiler, so the library loses cmdargs, mtl, split, transformers, which no module of it imports
 - name: hledger-web
   version: 1.52.4
   tier: 2
@@ -4566,7 +4690,8 @@ packages:
     restriction, which this compiler no longer has; WebOptions imports
     Data.ByteString.UTF8 qualified, since its unqualified fromString clashed
     with the Prelude's for the module's literals. Later hunk: the cabal file
-    loses -Wincomplete-uni-patterns, a flag this compiler lacks
+    loses -Wincomplete-uni-patterns, a flag this compiler lacks.
+    Later hunk: an unused package is an error in this compiler, so the library loses Decimal, case-insensitive, clientsession, cmdargs, extra, transformers, unordered-containers, yesod-form, which no module of it imports
 - name: hourglass
   version: 0.2.12
   tier: 2
@@ -4749,6 +4874,8 @@ packages:
     sdist: html-conduit-1.3.2.2
   note: no tag for 1.3.2.2 in https://github.com/snoyberg/xml.conduit.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports
 - name: HTTP
   version: 4000.5.0
   tier: 2
@@ -4797,7 +4924,8 @@ packages:
     hunk: a pattern binding or a lambda whose pattern can fail is an error
     in this compiler, so the matches of Network/HTTP/Client/Request.hs,
     test-nonet/Network/HTTP/Client/CookieSpec.hs,
-    test-nonet/Network/HTTP/Client/RequestSpec.hs get an error alternative
+    test-nonet/Network/HTTP/Client/RequestSpec.hs get an error alternative.
+    Later hunk: an unused package is an error in this compiler, so the library loses deepseq, ghc-prim, which no module of it imports; the test-suite 'spec-nonet' loses case-insensitive, deepseq, monad-control, text, transformers, which no module of it imports; the test-suite 'spec' loses async, blaze-builder, case-insensitive, containers, deepseq, monad-control, streaming-commons, text, time, transformers, zlib, which no module of it imports
 - name: http-client-tls
   version: 0.4.0
   tier: 2
@@ -4808,6 +4936,8 @@ packages:
     sdist: http-client-tls-0.4.0
   note: no source repository listed
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports
   reason: >-
     its examples fetch badssl.com hosts, which intermittently drop the TLS handshake
     (Error_EOF, connection reset by peer); on 2026-11-24 two then one example
@@ -4823,6 +4953,8 @@ packages:
     sdist: http-conduit-2.3.9.1
   note: no tag for 2.3.9.1 in https://github.com/snoyberg/http-client.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports
 - name: http-date
   version: 0.0.13
   tier: 2
@@ -4873,6 +5005,8 @@ packages:
     git: https://github.com/kazu-yamamoto/http2.git
     tag: v5.4.13
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses unix-time, which no module of it imports; the test-suite 'hpack' loses unordered-containers, which no module of it imports; the test-suite 'frame' loses aeson-pretty, directory, filepath, network-byte-order, unordered-containers, which no module of it imports; the test-suite 'spec' loses typed-process, which no module of it imports
 - name: iconv
   version: 0.4.1.3
   tier: 2
@@ -4923,6 +5057,8 @@ packages:
     git: https://github.com/kazu-yamamoto/iproute.git
     tag: v1.8.0
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the test-suite 'spec' loses appar, network, which no module of it imports
 - name: ipynb
   version: '0.2'
   tier: 2
@@ -4933,6 +5069,8 @@ packages:
     git: https://github.com/jgm/ipynb.git
     tag: '0.2'
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses unordered-containers, which no module of it imports
 - name: isocline
   version: 1.1.0
   tier: 2
@@ -4987,7 +5125,8 @@ packages:
     Language.Javascript.JMacro.TypeCheck's typecheck gets a catch-all
     equation. Later hunk: a pattern binding or a lambda whose pattern can
     fail is an error in this compiler, so the matches of
-    Language/Javascript/JMacro/Base.hs get an error alternative
+    Language/Javascript/JMacro/Base.hs get an error alternative.
+    Later hunk: an unused package is an error in this compiler, so the library loses bytestring, haskell-src-exts, unordered-containers, which no module of it imports
 - name: json
   version: '0.11'
   tier: 2
@@ -5078,7 +5217,8 @@ packages:
     reads * as a kind.
     Later hunk: the 12 tight or prefix dots (f.g, (.f)) of 3 files take
     spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
+    OverloadedRecordDot.
+    Later hunk: an unused package is an error in this compiler, so the test-suite 'doctests' loses simple-reflect, which no module of it imports; the test-suite 'test' loses reflection, which no module of it imports
 - name: lpeg
   version: 1.1.0.1
   tier: 2
@@ -5105,7 +5245,8 @@ packages:
   patched: >-
     a pattern binding or a lambda whose pattern can fail is an error in this
     compiler, so the matches of src/Data/Cache/LRU/Internal.hs get an error
-    alternative
+    alternative.
+    Later hunk: an unused package is an error in this compiler, so the library loses contravariant, which no module of it imports
 - name: lucid
   version: 2.11.20260427
   tier: 2
@@ -5121,7 +5262,8 @@ packages:
     knot with mfix rather than mdo, since this compiler has no recursive do-notation.
     Later hunk: the test suite gives its example documents the type Html (), since
     they generalised into ambiguity without the monomorphism restriction, which
-    this compiler no longer has
+    this compiler no longer has.
+    Later hunk: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports; the test-suite 'test' loses bifunctors, parsec, which no module of it imports
 - name: managed
   version: 1.0.11
   tier: 2
@@ -5161,7 +5303,8 @@ packages:
     binding or a lambda whose pattern can fail is an error in this compiler,
     so the matches of Numeric/SpecFunctions/Internal.hs,
     tests/Tests/RootFinding.hs, tests/Tests/SpecFunctions.hs get an error
-    alternative; the cabal, libtests copies carry the same edit
+    alternative; the cabal, libtests copies carry the same edit.
+    Later hunk: an unused package is an error in this compiler, so the test-suite 'math-function-tests' loses deepseq, erf, primitive, vector-th-unbox, which no module of it imports
 - name: memory
   version: 0.18.0
   tier: 2
@@ -5213,6 +5356,8 @@ packages:
     git: https://github.com/stevenfontanella/microlens.git
     tag: microlens-0.5.0.0
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers-compat, which no module of it imports
 - name: microlens-platform
   version: 0.4.4.2
   tier: 2
@@ -5239,7 +5384,8 @@ packages:
     is off.
     Later hunk: the one tight or prefix dot (f.g, (.f)) of one file takes
     spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
+    OverloadedRecordDot.
+    Later hunk: an unused package is an error in this compiler, so the test-suite 'templates' loses tagged, which no module of it imports
 - name: mime-mail
   version: 0.5.2
   tier: 2
@@ -5296,6 +5442,8 @@ packages:
   note: >-
     no tag for 1.2.2 in https://github.com/Gabriella439/Haskell-MMorph-Library.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers-compat, which no module of it imports
 - name: modern-uri
   version: 0.3.6.1
   tier: 2
@@ -5319,7 +5467,8 @@ packages:
   patched: >-
     an unused local binding is an error in this compiler, so
     Control.Monad.Logger drops the unused toBS of defaultLogStrBS;
-    PureScript's copy carries the same edit
+    PureScript's copy carries the same edit.
+    Later hunk: an unused package is an error in this compiler, so the library loses transformers-compat, which no module of it imports; the PureScript copy carries the same edit
 - name: monad-loops
   version: 0.4.3
   tier: 2
@@ -5576,7 +5725,8 @@ packages:
   tests: false
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
-    lacks
+    lacks.
+    Later hunk: an unused package is an error in this compiler, so the common stanza common-options loses bytestring, which no module of it imports
 - name: pandoc-server
   version: 0.1.4.2
   tier: 2
@@ -5600,6 +5750,8 @@ packages:
     git: https://github.com/jgm/pandoc-types.git
     tag: 1.23.1.2
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports
 - name: parseargs
   version: 0.2.0.9
   tier: 2
@@ -5715,7 +5867,8 @@ packages:
     test/Database/Persist/TH/SharedPrimaryKeyImportedSpec.hs,
     test/Database/Persist/TH/SharedPrimaryKeySpec.hs,
     test/Database/Persist/THSpec.hs get an error alternative; the cabal file
-    loses -Wincomplete-uni-patterns, a flag this compiler lacks
+    loses -Wincomplete-uni-patterns, a flag this compiler lacks.
+    Later hunk: an unused package is an error in this compiler, so the library loses fast-logger, replace-megaparsec, which no module of it imports; the test-suite 'test' loses attoparsec, base64-bytestring, blaze-html, conduit, deepseq, fast-logger, http-api-data, monad-logger, mtl, path-pieces, resource-pool, resourcet, scientific, silently, th-lift-instances, transformers, unliftio, unliftio-core, unordered-containers, vector, which no module of it imports
 - name: persistent-template
   version: 2.12.0.0
   tier: 2
@@ -5736,6 +5889,8 @@ packages:
     git: https://github.com/cdepillabout/pretty-simple.git
     tag: v4.1.4.0
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses containers, transformers, which no module of it imports
 - name: prettyprinter-compat-ansi-wl-pprint
   version: 1.1.1
   tier: 2
@@ -5852,7 +6007,8 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the 4 tight or prefix
     dots (f.g, (.f)) of 3 files take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot
+    prefix or tight infix dot outside OverloadedRecordDot.
+    Later hunk: an unused package is an error in this compiler, so the library loses parser-combinators, which no module of it imports
 - name: req
   version: 3.13.4
   tier: 2
@@ -5883,6 +6039,8 @@ packages:
     git: https://github.com/snoyberg/conduit.git
     tag: resourcet-1.3.0
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the test-suite 'test' loses transformers, which no module of it imports
 - name: retry
   version: 0.9.3.1
   tier: 2
@@ -5893,6 +6051,8 @@ packages:
     git: https://github.com/Soostone/retry.git
     tag: 0.9.3.1
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the test-suite 'test' loses HUnit, which no module of it imports
 - name: RSA
   version: 2.4.1
   tier: 2
@@ -5917,6 +6077,8 @@ packages:
     git: https://github.com/fpco/safe-exceptions.git
     tag: safe-exceptions-0.1.7.4
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports; the cabal copy carries the same edit
 - name: safecopy
   version: 0.10.4.3
   tier: 2
@@ -5977,6 +6139,7 @@ packages:
     The Fun equation of encodeTypeRep in Codec.Serialise.Class, which the
     App equation covers, goes, since this compiler rejects a redundant
     clause (the PureScript vendored copy the same).
+    Later hunk: an unused package is an error in this compiler, so the library loses array, ghc-prim, which no module of it imports; the PureScript copy carries the same edit
 - name: servant
   version: 0.20.3.0
   tier: 2
@@ -6026,6 +6189,8 @@ packages:
     git: https://github.com/sol/setenv.git
     tag: 0.1.1.3
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses unix, which no module of it imports
 - name: SHA
   version: 1.6.4.4
   tier: 2
@@ -6039,7 +6204,8 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: Data.Digest.Pure.SHA.generic_pad_chunks
     gives its bit length the type Word64, since it generalised into Bits ambiguity
-    without the monomorphism restriction, which this compiler no longer has
+    without the monomorphism restriction, which this compiler no longer has.
+    Later hunk: an unused package is an error in this compiler, so the library loses array, which no module of it imports
 - name: show-combinators
   version: 0.2.0.0
   tier: 2
@@ -6249,7 +6415,8 @@ packages:
     Later hunk: a pattern binding or a lambda whose pattern can fail is an
     error in this compiler, so the matches of Data/Streaming/Process.hs,
     Data/Streaming/Process/Internal.hs get an error alternative; the
-    PureScript copy carries the same edit
+    PureScript copy carries the same edit.
+    Later hunk: an unused package is an error in this compiler, so the library loses async, which no module of it imports; the PureScript copy carries the same edit
 - name: string-interpolate
   version: 1.0.0.0
   tier: 2
@@ -6373,6 +6540,8 @@ packages:
     git: https://github.com/qfpl/tasty-hedgehog.git
     tag: 1.4.0.2
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses tagged, which no module of it imports
 - name: texmath
   version: 0.13.3.4
   tier: 2
@@ -6386,7 +6555,8 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the 2 tight or prefix
     dots (f.g, (.f)) of 2 files take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot
+    prefix or tight infix dot outside OverloadedRecordDot.
+    Later hunk: an unused package is an error in this compiler, so the test-suite 'test-texmath' loses tagged, which no module of it imports
 - name: text-ansi
   version: 0.3.0.1
   tier: 2
@@ -6465,6 +6635,8 @@ packages:
     git: https://github.com/bennofs/th-lift-instances.git
     tag: v0.1.20
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses th-lift, transformers, which no module of it imports; the library loses bytestring, whose version macros alone its sources used (resolved for bytestring-0.12.2.0 in src/Instances/TH/Lift.hs); the library loses containers, whose version macros alone its sources used (resolved for containers-0.8.1 in src/Instances/TH/Lift.hs); the library loses text, whose version macros alone its sources used (resolved for text-2.1.4 in src/Instances/TH/Lift.hs)
 - name: time-hourglass
   version: 0.3.0
   tier: 2
@@ -6486,6 +6658,8 @@ packages:
   note: >-
     no tag for 0.1.1.5 in https://github.com/khibino/haskell-time-locale-compat.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses old-locale, which no module of it imports
 - name: time-manager
   version: 0.5.2
   tier: 2
@@ -6526,7 +6700,8 @@ packages:
     into ByteArray ambiguity without the monomorphism restriction, which
     this compiler no longer has. Later hunk: a pattern binding or a lambda
     whose pattern can fail is an error in this compiler, so the matches of
-    Network/TLS/Util.hs get an error alternative
+    Network/TLS/Util.hs get an error alternative.
+    Later hunk: an unused package is an error in this compiler, so the library loses base16-bytestring, which no module of it imports
 - name: toml-parser
   version: 2.0.2.0
   tier: 2
@@ -6657,7 +6832,8 @@ packages:
     Data/Generics/Uniplate/Internal/Data.hs,
     Data/Generics/Uniplate/Typeable.hs, Data/Generics/Uniplate/Zipper.hs,
     Data/Generics/UniplateOn.hs, Data/Generics/UniplateStrOn.hs get an error
-    alternative; the PureScript copy carries the same edit
+    alternative; the PureScript copy carries the same edit.
+    Later hunk: an unused package is an error in this compiler, so the library loses hashable, which no module of it imports; the PureScript copy carries the same edit
 - name: universe-base
   version: 1.1.4
   tier: 2
@@ -6695,7 +6871,8 @@ packages:
   tests: false
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
-    lacks
+    lacks.
+    Later hunk: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports
   reason: >-
     the hspec-discover preprocessor is expected on PATH and not declared as a
     build tool, so cabal does not provide it
@@ -6830,6 +7007,8 @@ packages:
     git: https://github.com/yesodweb/wai.git
     tag: warp-tls/3.4.18
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses old-locale, transformers, which no module of it imports
 - name: wai-cors
   version: 0.2.7
   tier: 2
@@ -6860,6 +7039,8 @@ packages:
     git: https://github.com/yesodweb/wai-handlers.git
     tag: wai-handler-launch/3.0.3.1
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports
 - name: wai-logger
   version: 2.5.1
   tier: 2
@@ -6880,6 +7061,8 @@ packages:
     git: https://github.com/yesodweb/wai.git
     tag: warp-tls/3.4.18
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses http-semantics, whose version macros alone its sources used (resolved for http-semantics-0.4.2 in ./Network/Wai/Handler/Warp/HTTP2.hs)
 - name: web-routes
   version: 0.27.16
   tier: 2
@@ -6890,6 +7073,8 @@ packages:
     sdist: web-routes-0.27.16
   note: no tag for 0.27.16 in https://github.com/Happstack/web-routes.git
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses ghc-prim, utf8-string, which no module of it imports
 - name: web-routes-boomerang
   version: 0.28.4.5
   tier: 2
@@ -7010,7 +7195,8 @@ packages:
     datatype contexts of Signed and SignedExact, since DatatypeContexts is removed.
     Later hunk: Data.X509.PublicKey.toPositive gives its where-bound byte list
     the type [Word8], since it generalised into Bits ambiguity without the monomorphism
-    restriction, which this compiler no longer has
+    restriction, which this compiler no longer has.
+    Later hunk: an unused package is an error in this compiler, so the library loses containers, pem, which no module of it imports; the test-suite 'test-x509' loses mtl, which no module of it imports
 - name: x509-store
   version: 1.6.9
   tier: 2
@@ -7054,7 +7240,8 @@ packages:
   patched: >-
     a pattern binding or a lambda whose pattern can fail is an error in this
     compiler, so the matches of src/Text/XML/Stream/Render/Internal.hs get
-    an error alternative
+    an error alternative.
+    Later hunk: an unused package is an error in this compiler, so the custom-setup loses Cabal, which no module of it imports
 - name: xml-types
   version: 0.3.8
   tier: 2
@@ -7078,7 +7265,8 @@ packages:
   patched: >-
     a pattern binding or a lambda whose pattern can fail is an error in this
     compiler, so the matches of test/src/Text/XmlHtml/CursorTests.hs,
-    test/src/Text/XmlHtml/OASISTest.hs get an error alternative
+    test/src/Text/XmlHtml/OASISTest.hs get an error alternative.
+    Later hunk: an unused package is an error in this compiler, so the test-suite 'testsuite' loses containers, unordered-containers, which no module of it imports
 - name: xss-sanitize
   version: 0.3.7.2
   tier: 2
@@ -7132,7 +7320,8 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: Yesod.Default.Util builds
     a DoE without the module qualifier field that template-haskell dropped with
-    QualifiedDo
+    QualifiedDo.
+    Later hunk: an unused package is an error in this compiler, so the library loses unordered-containers, which no module of it imports
 - name: yesod-core
   version: 1.7.0.0
   tier: 2
@@ -7153,7 +7342,8 @@ packages:
     FocusLeafConsSpec loses its -Wno-incomplete-patterns pragma, a flag this
     compiler lacks. Later hunk: a pattern binding or a lambda whose pattern
     can fail is an error in this compiler, so the matches of
-    test/YesodCoreTest/LiteApp.hs get an error alternative
+    test/YesodCoreTest/LiteApp.hs get an error alternative.
+    Later hunk: an unused package is an error in this compiler, so the library loses data-default, random, which no module of it imports
 - name: yesod-form
   version: 1.7.11
   tier: 2
@@ -7167,7 +7357,8 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the 4 tight or prefix
     dots (f.g, (.f)) of one file take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot
+    prefix or tight infix dot outside OverloadedRecordDot.
+    Later hunk: an unused package is an error in this compiler, so the library loses resourcet, which no module of it imports
 - name: yesod-persistent
   version: 1.6.0.9
   tier: 2
@@ -7188,6 +7379,8 @@ packages:
     sdist: yesod-test-1.7.0.3
   note: no tag for 1.7.0.3 in https://github.com/yesodweb/yesod.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses xml-types, which no module of it imports
 - name: zinza
   version: 0.2.1
   tier: 2
@@ -7243,7 +7436,8 @@ packages:
     prefix or tight infix dot outside OverloadedRecordDot. Later hunk: a
     pattern binding or a lambda whose pattern can fail is an error in this
     compiler, so the matches of Aws/DynamoDb/Commands/BatchGetItem.hs,
-    Aws/DynamoDb/Core.hs get an error alternative
+    Aws/DynamoDb/Core.hs get an error alternative.
+    Later hunk: an unused package is an error in this compiler, so the library loses byteable, lifted-base, monad-control, old-locale, transformers, which no module of it imports
 - name: bencode
   version: 0.6.1.1
   tier: 3
@@ -7254,6 +7448,8 @@ packages:
     git: https://github.com/creichert/bencode.git
     tag: v0.6.1.1
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers-compat, which no module of it imports
 - name: blake3
   version: 0.3.1
   tier: 3
@@ -7288,6 +7484,8 @@ packages:
     git: https://github.com/purescript/cheapskate.git
     commit: 633c69024e061ad956f1aecfc137fb99a7a7a20b
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses syb, which no module of it imports
   note: >-
     the fork purescript pins in its cabal.project; the Hackage release is unmaintained
 - name: code-page
@@ -7349,7 +7547,8 @@ packages:
     deliberate exception to the no-modification rule: Crypto.PubKey.ECIES.Conduit.getNonceKey
     gives its pattern-bound nonce the type ByteString, since the pair generalised
     into ByteArray ambiguity without the monomorphism restriction, which this
-    compiler no longer has
+    compiler no longer has.
+    Later hunk: an unused package is an error in this compiler, so the library loses resourcet, which no module of it imports
 - name: DAV
   version: 1.3.4
   tier: 3
@@ -7360,6 +7559,8 @@ packages:
     git: https://salsa.debian.org/clint/DAV.git
     tag: DAV/1.3.4
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers-compat, which no module of it imports
 - name: dbus
   version: 1.4.3
   tier: 3
@@ -7383,7 +7584,8 @@ packages:
     tests/DBusTests/Serialization.hs, tests/DBusTests/Signature.hs,
     tests/DBusTests/Socket.hs, tests/DBusTests/Transport.hs,
     tests/DBusTests/Util.hs, tests/DBusTests/Wire.hs get an error
-    alternative
+    alternative.
+    Later hunk: an unused package is an error in this compiler, so the test-suite 'dbus_tests' loses cereal, parsec, random, transformers, which no module of it imports
 - name: dense-linear-algebra
   version: 0.1.0.0
   tier: 3
@@ -7397,7 +7599,8 @@ packages:
   patched: >-
     a pattern binding or a lambda whose pattern can fail is an error in this
     compiler, so the matches of src/Statistics/Matrix.hs get an error
-    alternative; the cabal, libtests copies carry the same edit
+    alternative; the cabal, libtests copies carry the same edit.
+    Later hunk: an unused package is an error in this compiler, so the library loses primitive, vector-algorithms, vector-binary-instances, vector-th-unbox, which no module of it imports; the cabal, libtests copies carry the same edit
 - name: disk-free-space
   version: 0.1.0.1
   tier: 3
@@ -7423,7 +7626,8 @@ packages:
     clauses of foldl'3k and foldl'5k in Text.EditDistance.Bits become bang
     patterns on the live equations, since this compiler rejects a redundant
     clause (the vendored copies under projects/cabal and projects/purescript
-    the same)
+    the same).
+    Later hunk: an unused package is an error in this compiler, so the library loses random, which no module of it imports; the cabal, PureScript copies carry the same edit
 - name: fdo-notify
   version: 0.3.1
   tier: 3
@@ -7462,6 +7666,8 @@ packages:
     submodule add failed: git submodule add --depth 1 -- https://git.joeyh.name/git/haskell-filepath-bytestring.git
     external-packages/haskell-filepath-bytestring failed:
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses filepath, which no module of it imports
 - name: git-annex
   version: '10.20261026'
   tier: 3
@@ -7500,7 +7706,8 @@ packages:
     Remote.Bup import Data.ByteString.Lazy.UTF8 qualified, since its
     unqualified fromString clashed with the Prelude's for the modules'
     literals. Later hunk: the cabal file loses -Wincomplete-uni-patterns, a
-    flag this compiler lacks
+    flag this compiler lacks.
+    Later hunk: an unused package is an error in this compiler, so the component 'git-annex' loses monad-control, path-pieces, servant-client-core, yesod-core, which no module of it imports; the custom-setup loses utf8-string, which no module of it imports
 - name: git-lfs
   version: 1.2.5
   tier: 3
@@ -7511,6 +7718,8 @@ packages:
     sdist: git-lfs-1.2.5
   note: no tag for 1.2.5 in https://git.joeyh.name/haskell-git-lfs.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses http-types, which no module of it imports
 - name: hjsmin
   version: 0.2.1
   tier: 3
@@ -7546,6 +7755,8 @@ packages:
     sdist: IfElse-0.85
   note: no source repository listed
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses mtl, which no module of it imports
 - name: js-chart
   version: 2.9.4.1
   tier: 3
@@ -7566,6 +7777,8 @@ packages:
     sdist: language-javascript-0.7.1.0
   note: no tag for 0.7.1.0 in https://github.com/erikd/language-javascript.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses mtl, which no module of it imports; the PureScript copy carries the same edit
 - name: magic
   version: '1.1'
   tier: 3
@@ -7619,6 +7832,8 @@ packages:
     sdist: persistent-sqlite-2.13.3.1
   note: vendored on request
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses containers, unordered-containers, which no module of it imports
 - name: purescript
   version: 0.15.16
   tier: 3
@@ -7656,7 +7871,8 @@ packages:
     Later hunk: the cabal file loses -Wincomplete-uni-patterns, a flag this
     compiler lacks; a pattern binding or a lambda whose pattern can fail is
     an error in this compiler: the private alex-3.5.4.2 copy's src/Parser.hs
-    get an error alternative
+    get an error alternative.
+    Later hunk: an unused package is an error in this compiler, so the the private protolude-0.3.5 copy's library loses array, transformers-compat, which no module of it imports; the the private aeson-better-errors-0.9.1.4 copy's library loses transformers-compat, unordered-containers, void, which no module of it imports; the the private bower-json-1.1.0.0 copy's library loses ghc-prim, scientific, transformers, unordered-containers, vector, which no module of it imports; the the private monoidal-containers-0.6.8.0 copy's library loses these, whose version macros alone its sources used (resolved for these-1.2.1 in src/Data/HashMap/Monoidal.hs, src/Data/IntMap/Monoidal.hs, src/Data/IntMap/Monoidal/Strict.hs, src/Data/Map/Monoidal.hs, src/Data/Map/Monoidal/Strict.hs); Cabal leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); aeson-better-errors leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); array leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); bower-json leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); boxes leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); cborg leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); cheapskate leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); clock leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); cryptonite leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); data-ordlist leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); deepseq leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); dlist leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); edit-distance leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); file-embed leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); language-javascript leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); lens leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); lifted-async leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); lifted-base leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); memory leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); monad-control leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); monoidal-containers leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); mtl leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); parallel leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); parsec leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); process leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); regex-tdfa leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); safe leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); scientific leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); semialign leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); semigroups leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); serialise leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); sourcemap leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); stringsearch leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); template-haskell leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); these leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); transformers-base leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); vector leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); witherable leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); the executable 'purs' loses -Wno-unused-packages, so the check runs there; the test-suite 'tests' loses -Wno-unused-packages, so the check runs there
 - name: SafeSemaphore
   version: 0.10.1
   tier: 3
@@ -7757,6 +7973,8 @@ packages:
     sdist: tasty-rerun-1.1.20
   note: no tag for 1.1.20 in https://github.com/ocharles/tasty-rerun.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses tagged, which no module of it imports
 - name: tasty-tap
   version: 0.1.0
   tier: 3
@@ -7827,6 +8045,8 @@ packages:
     git: https://github.com/yesodweb/wai.git
     tag: warp-tls/3.4.18
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the test-suite 'spec' loses bytestring, wai, which no module of it imports
 - name: xml-hamlet
   version: 0.5.0.3
   tier: 3

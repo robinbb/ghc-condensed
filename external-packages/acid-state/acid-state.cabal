@@ -160,7 +160,6 @@ test-suite examples
                      , containers
                      , directory
                      , mtl
-                     , network
                      , safecopy
                      , text
                      , time

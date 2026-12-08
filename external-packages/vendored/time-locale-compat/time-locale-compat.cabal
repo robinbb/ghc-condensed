@@ -29,8 +29,7 @@ library
   build-depends:         base <5
 
   if flag(old-locale)
-    build-depends:       old-locale
-                       , time <1.5
+    build-depends: time <1.5
   else
     build-depends:       time >=1.5
 

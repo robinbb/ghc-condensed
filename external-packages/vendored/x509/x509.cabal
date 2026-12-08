@@ -20,9 +20,7 @@ Library
                    , bytestring
                    , memory
                    , transformers >= 0.4
-                   , containers
                    , hourglass
-                   , pem >= 0.1
                    , asn1-types >= 0.3.1 && < 0.4
                    , asn1-encoding >= 0.9 && < 0.10
                    , asn1-parse >= 0.9.3 && < 0.10
@@ -50,7 +48,6 @@ Test-Suite test-x509
   Main-is:           Tests.hs
   Build-Depends:     base >= 3 && < 5
                    , bytestring
-                   , mtl
                    , tasty
                    , tasty-quickcheck
                    , hourglass

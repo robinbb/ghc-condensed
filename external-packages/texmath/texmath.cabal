@@ -183,7 +183,6 @@ Test-Suite test-texmath
                          xml,
                          text,
                          tasty,
-                         tasty-golden,
-                         tagged
+                         tasty-golden
     Default-Language:    Haskell2010
     Ghc-Options:         -Wall -threaded -rtsopts "-with-rtsopts=-N -A64m"

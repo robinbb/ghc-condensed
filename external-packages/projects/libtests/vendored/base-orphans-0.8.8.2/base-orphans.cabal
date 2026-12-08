@@ -51,7 +51,6 @@ library
   ghc-options: -Wall
   build-depends:
       base >=4.3 && <5
-    , ghc-prim
   exposed-modules:
       Data.Orphans
   other-modules:

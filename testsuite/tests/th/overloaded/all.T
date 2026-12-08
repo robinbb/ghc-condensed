@@ -5,7 +5,7 @@
 # of the th/ directory; this way, we can test it on the stage 1 compiler too!
 
 def f(name, opts):
-    opts.extra_hc_opts = '-XTemplateHaskell -package template-haskell'
+    opts.extra_hc_opts = '-XTemplateHaskell'
 setTestOpts(f)
 setTestOpts(req_th)
 # TH should work with -fexternal-interpreter too

@@ -39,6 +39,5 @@ library
   ghc-options: -Wall
   build-depends:
       base >=4.13 && <5
-    , bytestring
     , crypton-asn1-types ==0.4.*
   default-language: Haskell98

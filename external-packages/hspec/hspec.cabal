@@ -47,7 +47,6 @@ library
       QuickCheck >=2.12
     , base ==4.*
     , hspec-core ==2.11.18
-    , hspec-discover ==2.11.18
     , hspec-expectations ==0.8.4.*
   exposed-modules:
       Test.Hspec

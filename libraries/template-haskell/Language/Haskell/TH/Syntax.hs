@@ -202,6 +202,10 @@ module Language.Haskell.TH.Syntax (
 )
 where
 
+-- ghc-internal is a dependency for the Hadrian workaround of #25705
+-- alone; this import keeps it a used one, which an unused package being
+-- an error in this compiler requires.
+import GHC.Internal.TH.Syntax ()
 import Control.Monad ((>>=), (>>))
 
 import Data.List (foldl, (++))

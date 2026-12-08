@@ -36,8 +36,8 @@ test('UnusedPackages', [ normalise_version('bytestring')
                        , normalise_version('base')
                        , normalise_version('ghc-internal')
                        , normalise_version('process')
-                       ], multimod_compile,
-    ['UnusedPackages.hs', '-package=bytestring -package=base -package=process -package=ghc -Wunused-packages'])
+                       ], multimod_compile_fail,
+    ['UnusedPackages.hs', '-package=bytestring -package=base -package=process -package=ghc'])
 
 test('T23212', [normalise_version('ghc-prim')
                ], multimod_compile,

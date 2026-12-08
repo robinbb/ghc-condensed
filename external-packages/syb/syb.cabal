@@ -76,7 +76,6 @@ test-suite unit-tests
                         , tasty
                         , tasty-hunit
                         , containers
-                        , mtl
   other-modules:          Bits
                           Builders
                           CompanyDatatypes

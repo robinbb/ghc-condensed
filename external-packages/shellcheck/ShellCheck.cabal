@@ -59,14 +59,7 @@ library
       mtl                  >= 2.2.2 && < 2.4,
       parsec               >= 3.1.14 && < 3.2,
       QuickCheck           >= 2.14.2 && < 2.17,
-      regex-tdfa           >= 1.2.0 && < 1.4,
-      transformers         >= 0.4.2 && < 0.7,
-
-      -- getXdgDirectory from 1.2.3.0
-      directory            >= 1.2.3 && < 1.4,
-
-      -- When cabal supports it, move this to setup-depends:
-      process
+      regex-tdfa           >= 1.2.0 && < 1.4
     exposed-modules:
       ShellCheck.AST
       ShellCheck.ASTLib
@@ -104,20 +97,11 @@ executable shellcheck
       build-depends:
         semigroups
     build-depends:
-      aeson,
-      array,
       base,
-      bytestring,
       containers,
-      deepseq,
-      Diff,
       directory,
-      fgl,
       mtl,
       filepath,
-      parsec,
-      QuickCheck,
-      regex-tdfa,
       transformers,
       ShellCheck
     default-language: Haskell98
@@ -126,21 +110,7 @@ executable shellcheck
 test-suite test-shellcheck
     type: exitcode-stdio-1.0
     build-depends:
-      aeson,
-      array,
       base,
-      bytestring,
-      containers,
-      deepseq,
-      Diff,
-      directory,
-      fgl,
-      filepath,
-      mtl,
-      parsec,
-      QuickCheck,
-      regex-tdfa,
-      transformers,
       ShellCheck
     default-language: Haskell98
     main-is: test/shellcheck.hs

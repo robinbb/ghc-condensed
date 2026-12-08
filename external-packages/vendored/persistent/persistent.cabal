@@ -33,14 +33,12 @@ library
     , conduit               >=1.3
     , containers            >=0.5
     , deepseq
-    , fast-logger           >=2.4
     , http-api-data         >=0.3
     , lift-type             >=0.1.0.0  && <0.2.0.0
     , megaparsec
     , monad-logger          >=0.3.28
     , mtl
     , path-pieces           >=0.2
-    , replace-megaparsec
     , resource-pool         >=0.2.3
     , resourcet             >=1.1.10
     , scientific
@@ -129,38 +127,18 @@ test-suite test
   main-is:            main.hs
   build-depends:
       aeson
-    , attoparsec
     , base                  >=4.9 && <5
-    , base64-bytestring
-    , blaze-html
     , bytestring
-    , conduit
     , containers
-    , deepseq
-    , fast-logger
     , hspec                 >=2.4
-    , http-api-data
     , megaparsec
-    , monad-logger
-    , mtl
-    , path-pieces
     , persistent
     , QuickCheck
     , quickcheck-instances  >=0.3
-    , resource-pool
-    , resourcet
-    , scientific
     , shakespeare
-    , silently
     , template-haskell      >=2.4
     , text
-    , th-lift-instances
     , time
-    , transformers
-    , unliftio
-    , unliftio-core
-    , unordered-containers
-    , vector
 
   hs-source-dirs:     test/
 

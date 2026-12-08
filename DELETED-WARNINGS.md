@@ -205,3 +205,27 @@ The entries below are alphabetical. For each flag it gives:
   levity-polymorphic where `panic` is not (the lexer). happy's `$$` token
   cases end with `_ -> notHappyAtAll` (hadrian, the corpus happy-lib
   copies).
+
+## Changed defaults
+
+A flag kept, with its default changed; the fields are as above, with
+**Changed** for the date and **Now** for the new default.
+
+`-Wunused-packages`
+
+- Changed: 2026-12-08.
+- Now: On, and an error, by default; `-Wwarn=unused-packages` (or a bare
+  `-Wwarn`) makes it a warning, `-Wno-unused-packages` turns it off.
+- Codes: GHC-42258, `DriverUnusedPackages`, kept; a package loaded with
+  `-fplugin`, re-exported with `-reexported-module` or exposed by a package
+  environment file is not reported, an indefinite Backpack dependency
+  neither, and the message names the home unit.
+- Groups: `-Wdefault`.
+- Files: compiler 6, libraries 19, utils 7, testsuite 22, docs 1,
+  build-warnings 3, README.md, CLAUDE.md; corpus 255 (253 package files,
+  `manifest.yaml`, `trim-deps.rb`).
+- Lines: +568 −143, net +425 (243 of the added lines are the two
+  measurement tools and the report under `build-warnings/`).
+- Notes: Checked in `--make` and `-M` only (cabal components, Hadrian's
+  dependency step), never one-shot. A re-export-only dependency is imported
+  empty, a macro-only one resolved; only three testsuite fixtures opt out.

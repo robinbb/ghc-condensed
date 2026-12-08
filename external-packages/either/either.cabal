@@ -40,7 +40,6 @@ source-repository head
 library
   build-depends:
     base              >= 4.9     && < 5,
-    bifunctors        >= 4       && < 6,
     mtl               >= 2.0     && < 2.4,
     profunctors       >= 4       && < 6,
     semigroupoids     >= 4       && < 7

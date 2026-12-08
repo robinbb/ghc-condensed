@@ -139,10 +139,11 @@ instance Diagnostic DriverMessage where
                      4
                      (sep (map ppr missing))
          in mkSimpleDecorated msg
-    DriverUnusedPackages unusedArgs
+    DriverUnusedPackages home_unit unusedArgs
       -> let msg = vcat [ text "The following packages were specified" <+>
                           text "via -package or -package-id flags,"
-                        , text "but were not needed for compilation:"
+                        , text "but were not needed for compilation of" <+>
+                          quotes (ppr home_unit) <> colon
                         , nest 2 (vcat (map (withDash . displayOneUnused) unusedArgs))
                         ]
          in mkSimpleDecorated msg

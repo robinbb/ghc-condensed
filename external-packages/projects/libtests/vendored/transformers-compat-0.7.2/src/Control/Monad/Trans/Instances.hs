@@ -40,7 +40,7 @@ module Control.Monad.Trans.Instances () where
 #define MIN_VERSION_base(a,b,c) 1
 #endif
 
-#ifndef MIN_VERSION_transformers
+#if 0
 #define MIN_VERSION_transformers(a,b,c) 1
 #endif
 
@@ -48,7 +48,7 @@ module Control.Monad.Trans.Instances () where
 import           Data.Complex (Complex (..))
 #endif
 
-#if !(MIN_VERSION_transformers(0,6,0))
+#if !(1)
 import           Control.Monad.Trans.Error (Error(..), ErrorT(..))
 import           Control.Monad.Trans.List (ListT(..), mapListT)
 #endif
@@ -76,7 +76,7 @@ import           Generics.Deriving.Base
 # endif
 #endif
 
-#if !(MIN_VERSION_transformers(0,3,0))
+#if !(1)
 -- Foldable/Traversable instances
 instance (Foldable f) => Foldable (IdentityT f) where
     foldMap f (IdentityT a) = foldMap f a
@@ -104,7 +104,7 @@ instance (Traversable f) => Traversable (Strict.WriterT w f) where
     traverse f = fmap Strict.WriterT . traverse f' . Strict.runWriterT where
        f' (a, b) = fmap (\ c -> (c, b)) (f a)
 
-# if !(MIN_VERSION_transformers(0,6,0))
+# if !(1)
 instance (Foldable f) => Foldable (ErrorT e f) where
     foldMap f (ErrorT a) = foldMap (either (const mempty) f) a
 
@@ -148,7 +148,7 @@ instance (MonadFix f, MonadFix g) => MonadFix (Product f g) where
 # endif
 #endif
 
-#if !(MIN_VERSION_transformers(0,4,0))
+#if !(1)
 -- Alternative IO instance
 # if !(MIN_VERSION_base(4,9,0))
 -- The version bounds of transformers prior to 0.4.0.0 should prevent this
@@ -160,7 +160,7 @@ instance Alternative IO where
 # endif
 #endif
 
-#if MIN_VERSION_transformers(0,4,0) && !(MIN_VERSION_transformers(0,4,3))
+#if 1 && !(1)
 -- transformers-0.4-specific Eq1, Ord1, Read1, and Show1 instances for Const
 instance (Eq a) => Eq1 (Const a) where
     eq1 (Const x) (Const y) = x == y
@@ -172,8 +172,8 @@ instance (Show a) => Show1 (Const a) where
     showsPrec1 d (Const x) = showsUnary "Const" d x
 #endif
 
-#if !(MIN_VERSION_transformers(0,5,0)) \
-  || (MIN_VERSION_transformers(0,5,0) && !(MIN_VERSION_base(4,9,0)))
+#if !(1) \
+  || (1 && !(MIN_VERSION_base(4,9,0)))
 -- MonadFail instances
 instance (Fail.MonadFail m) => Fail.MonadFail (ContT r m) where
     fail msg = ContT $ \ _ -> Fail.fail msg
@@ -215,7 +215,7 @@ instance (Monoid w, Fail.MonadFail m) => Fail.MonadFail (Strict.WriterT w m) whe
     fail msg = Strict.WriterT $ Fail.fail msg
     {-# INLINE fail #-}
 
-# if !(MIN_VERSION_transformers(0,6,0))
+# if !(1)
 instance (Monad m, Error e) => Fail.MonadFail (ErrorT e m) where
     fail msg = ErrorT $ return (Left (strMsg msg))
 
@@ -224,13 +224,13 @@ instance (Monad m) => Fail.MonadFail (ListT m) where
     {-# INLINE fail #-}
 # endif
 
-# if MIN_VERSION_transformers(0,4,0) && !(MIN_VERSION_base(4,9,0))
+# if 1 && !(MIN_VERSION_base(4,9,0))
 instance (Fail.MonadFail m) => Fail.MonadFail (ExceptT e m) where
     fail = ExceptT . Fail.fail
     {-# INLINE fail #-}
 # endif
 
-# if MIN_VERSION_transformers(0,5,3) && !(MIN_VERSION_base(4,9,0))
+# if 1 && !(MIN_VERSION_base(4,9,0))
 instance (Monoid w, Functor m, Fail.MonadFail m) => Fail.MonadFail (AccumT w m) where
     fail msg = AccumT $ const (Fail.fail msg)
     {-# INLINE fail #-}
@@ -241,7 +241,7 @@ instance (Fail.MonadFail m) => Fail.MonadFail (SelectT r m) where
 # endif
 #endif
 
-#if !(MIN_VERSION_transformers(0,5,0))
+#if !(1)
 -- Monoid Constant instance
 instance (Monoid a) => Monoid (Constant a b) where
     mempty = Constant mempty
@@ -267,7 +267,7 @@ instance (Monoid w, MonadZip m) => MonadZip (Strict.WriterT w m) where
     mzipWith f (Strict.WriterT x) (Strict.WriterT y) = Strict.WriterT $
         mzipWith (\ (a, w) (b, w') -> (f a b, w `mappend` w')) x y
 
-#  if !(MIN_VERSION_transformers(0,6,0))
+#  if !(1)
 instance (MonadZip m) => MonadZip (ListT m) where
     mzipWith f (ListT a) (ListT b) = ListT $ mzipWith (zipWith f) a b
 #  endif
@@ -311,7 +311,7 @@ deriving instance Typeable ReaderT
 deriving instance Typeable Reverse
 deriving instance Typeable Lazy.StateT
 deriving instance Typeable Strict.StateT
-#   if !(MIN_VERSION_transformers(0,6,0))
+#   if !(1)
 deriving instance Typeable ErrorT
 deriving instance Typeable ListT
 #   endif
@@ -340,7 +340,7 @@ deriving instance (Data (f (g a)), Typeable f, Typeable g, Typeable a)
 deriving instance (Data (f a), Data (g a), Typeable f, Typeable g, Typeable a)
                => Data (Product (f :: * -> *) (g :: * -> *) (a :: *))
 
-#    if MIN_VERSION_transformers(0,4,0)
+#    if 1
 -- Typeable/Data instances for Sum
 -- These are also present in Data.Functor.Sum in transformers-compat, but only
 -- these are reachable if using @transformers-0.4.0.0@
@@ -353,7 +353,7 @@ deriving instance (Data (f a), Data (g a), Typeable f, Typeable g, Typeable a)
 # endif
 #endif
 
-#if !(MIN_VERSION_transformers(0,5,1))
+#if !(1)
 # if !(MIN_VERSION_base(4,8,0))
 instance (Bounded a) => Bounded (Identity a) where
     minBound = Identity minBound
@@ -388,7 +388,7 @@ instance (Storable a) => Storable (Identity a) where
 # endif
 #endif
 
-#if !(MIN_VERSION_transformers(0,5,3))
+#if !(1)
 # if !(MIN_VERSION_base(4,9,0))
 #  if MIN_VERSION_base(4,7,0)
 -- Data.Proxy
@@ -405,7 +405,7 @@ instance Show1 Proxy where
 instance Read1 Proxy where
     readsPrec1 d =
         readParen (d > 10) (\r -> [(Proxy, s) | ("Proxy",s) <- lex r ])
-#   elif MIN_VERSION_transformers(0,5,0)
+#   elif 1
 instance Eq1 Proxy where
     liftEq _ _ _ = True
 
@@ -529,7 +529,7 @@ instance (RealFrac a) => RealFrac (Identity a) where
     floor          (Identity x) = floor    x
 # endif
 
-# if MIN_VERSION_transformers(0,3,0)
+# if 1
 -- Data.Functor.Reverse
 instance (Monad m) => Monad (Reverse m) where
     return a = Reverse (return a)
@@ -551,7 +551,7 @@ instance (MonadPlus m) => MonadPlus (Reverse m) where
 # endif
 #endif
 
-#if !(MIN_VERSION_transformers(0,5,4))
+#if !(1)
 # if MIN_VERSION_base(4,10,0)
 instance Bifoldable Constant where
     bifoldMap f _ (Constant a) = f a
@@ -563,14 +563,14 @@ instance Bitraversable Constant where
 # endif
 #endif
 
-#if !(MIN_VERSION_transformers(0,5,5))
+#if !(1)
 # if MIN_VERSION_base(4,9,0)
 instance (Semigroup.Semigroup a) => Semigroup.Semigroup (Constant a b) where
     Constant x <> Constant y = Constant (x Semigroup.<> y)
     {-# INLINE (<>) #-}
 # endif
 
-# if !(MIN_VERSION_transformers(0,6,0))
+# if !(1)
 instance (MonadFix m) => MonadFix (ListT m) where
     mfix f = ListT $ mfix (runListT . f . head) >>= \ xs -> case xs of
         [] -> return []
@@ -581,8 +581,8 @@ instance (MonadFix m) => MonadFix (ListT m) where
 
 -- Generic(1) instances
 #ifndef HASKELL98
-# if (!(MIN_VERSION_transformers(0,5,0)) && (__GLASGOW_HASKELL__ >= 702 || defined(GENERIC_DERIVING))) \
-    || (MIN_VERSION_transformers(0,5,0)  &&  __GLASGOW_HASKELL__ < 702  && defined(GENERIC_DERIVING))
+# if (!(1) && (__GLASGOW_HASKELL__ >= 702 || defined(GENERIC_DERIVING))) \
+    || (1  &&  __GLASGOW_HASKELL__ < 702  && defined(GENERIC_DERIVING))
 
 #  if !(MIN_VERSION_base(4,8,0))
 instance Generic (Identity a) where
@@ -677,7 +677,7 @@ instance Datatype MDProduct where
 instance Constructor MCPair where
     conName _ = "Pair"
 
-#   if MIN_VERSION_transformers(0,4,0)
+#   if 1
 -- Generic(1) instances for Sum
 -- These are also present in Data.Functor.Sum in transformers-compat, but only
 -- these are reachable if using @transformers-0.4.0.0@ or later
@@ -717,7 +717,7 @@ instance Constructor MCInR where
 
 # endif
 
-# if !(MIN_VERSION_transformers(0,6,0))
+# if !(1)
 #  if __GLASGOW_HASKELL__ >= 708
 -- If we wanted to be 100% faithful to the original Data instance in
 -- transformers, we really ought to define an instance like:
@@ -766,7 +766,7 @@ deriving instance Generic (Strict.StateT s m a)
 deriving instance Generic (Lazy.WriterT   w m a)
 deriving instance Generic (Strict.WriterT w m a)
 
-#   if MIN_VERSION_transformers(0,3,0)
+#   if 1
 deriving instance Generic  (Backwards f a)
 deriving instance Generic1 (Backwards f)
 
@@ -777,12 +777,12 @@ deriving instance Generic  (Reverse f a)
 deriving instance Generic1 (Reverse f)
 #   endif
 
-#   if MIN_VERSION_transformers(0,4,0)
+#   if 1
 deriving instance Generic (ExceptT e m a)
 deriving instance Functor m => Generic1 (ExceptT e m)
 #   endif
 
-#   if MIN_VERSION_transformers(0,5,3)
+#   if 1
 deriving instance Generic (AccumT  w m a)
 deriving instance Generic (SelectT w m a)
 #   endif
@@ -1041,7 +1041,7 @@ data D1'WriterTStrict
 data C1_0'WriterT
 data S1_0_0'WriterT
 
-#   if MIN_VERSION_transformers(0,3,0)
+#   if 1
 instance Generic (Backwards f a) where
   type Rep (Backwards f a) = D1 D1'Backwards (C1 C1_0'Backwards (S1 S1_0_0'Backwards (Rec0 (f a))))
   from (Backwards x) = M1 (M1 (M1 (K1 x)))
@@ -1131,7 +1131,7 @@ data C1_0'Lift
 data C1_1'Lift
 #   endif
 
-#   if MIN_VERSION_transformers(0,4,0)
+#   if 1
 instance Generic (ExceptT e m a) where
   type Rep (ExceptT e m a) = D1 D1'ExceptT (C1 C1_0'ExceptT (S1 NoSelector (Rec0 (m (Either e a)))))
   from (ExceptT x) = M1 (M1 (M1 (K1 x)))
@@ -1156,7 +1156,7 @@ data D1'ExceptT
 data C1_0'ExceptT
 #   endif
 
-#   if MIN_VERSION_transformers(0,5,3)
+#   if 1
 instance Generic (AccumT w m a) where
   type Rep (AccumT w m a) = D1 D1'AccumT (C1 C1_0'AccumT (S1 NoSelector (Rec0 (w -> m (a, w)))))
   from (AccumT x) = M1 (M1 (M1 (K1 x)))
@@ -1218,7 +1218,7 @@ instance (Eq a, Eq b, Eq c) => Eq1 ((,,,) a b c) where eq1 = (==)
 instance (Ord a, Ord b, Ord c) => Ord1 ((,,,) a b c) where compare1 = compare
 instance (Read a, Read b, Read c) => Read1 ((,,,) a b c) where readsPrec1 = readsPrec
 instance (Show a, Show b, Show c) => Show1 ((,,,) a b c) where showsPrec1 = showsPrec
-# elif MIN_VERSION_transformers(0,5,0)
+# elif 1
 
 #  if MIN_VERSION_base(4,4,0)
 instance Eq1 Complex where

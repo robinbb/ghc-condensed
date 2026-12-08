@@ -36,6 +36,7 @@ module HsLua (
   , module HsLua.Class.Util
   ) where
 
+import HsLua.Typing ()  -- re-exported: keeps its package used
 import Prelude hiding (compare, concat)
 
 import HsLua.Aeson

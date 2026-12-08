@@ -14,11 +14,8 @@ import Data.Maybe (Maybe)
 import System.IO (IO)
 
 import Data.Coerce (coerce)
-#if MIN_VERSION_filepath(1, 5, 0)
+-- filepath is 1.5 or later here, where the type lives in os-string
 import "os-string" System.OsString.Internal.Types (OsString(OsString))
-#else
-import "filepath" System.OsString.Internal.Types (OsString(OsString))
-#endif
 #if defined(mingw32_HOST_OS)
 import qualified System.Win32.WindowsString.Console as Platform
 #else

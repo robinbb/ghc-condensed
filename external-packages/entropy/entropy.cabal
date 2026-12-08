@@ -49,8 +49,6 @@ custom-setup
   setup-depends: Cabal >= 1.10 && < 3.15
                , base < 5
                , filepath < 1.6
-               , directory < 1.4
-               , process < 1.7
 
 library
   ghc-options:  -O2

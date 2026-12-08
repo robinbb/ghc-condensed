@@ -21,6 +21,7 @@ module GHC.Driver.Flags
    , smallestWarningGroupsForCategory
 
    , standardWarnings
+   , standardFatalWarnings
    , minusWOpts
    , minusWallOpts
    , minusWeverythingOpts
@@ -1218,8 +1219,16 @@ standardWarnings -- see Note [Documenting warning flags]
         Opt_WarnRuleLhsEqualities,
         Opt_WarnUnusableUnpackPragmas,
         Opt_WarnUnrecognisedModifiers,
-        Opt_WarnSemaphoreOpenFailure
+        Opt_WarnSemaphoreOpenFailure,
+        Opt_WarnUnusedPackages -- on, and an error, by default in this fork; see standardFatalWarnings
       ]
+
+-- | Warnings that are errors unless specified otherwise: @-Wwarn=⟨flag⟩@
+-- (or @-Wno-error=⟨flag⟩@, or a bare @-Wwarn@) makes one a warning again,
+-- @-Wno-⟨flag⟩@ turns it off.
+standardFatalWarnings :: [WarningFlag]
+standardFatalWarnings -- see Note [Documenting warning flags]
+    = [ Opt_WarnUnusedPackages ]
 
 -- | Things you get with @-W@.
 minusWOpts :: [WarningFlag]

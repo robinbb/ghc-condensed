@@ -18,3 +18,5 @@ executable my-exe
                     , my-package-b
     hs-source-dirs:   app
     default-language: Haskell2010
+    -- LibB is imported through my-package-a's re-export
+    ghc-options:      -Wno-unused-packages

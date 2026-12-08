@@ -25,7 +25,6 @@ Library
         Build-Depends:          tasty >= 0.8,
                                 smallcheck >= 1.0,
                                 base >= 4.8 && < 5,
-                                tagged,
                                 optparse-applicative
         ghc-options: -Wall -fno-warn-orphans
         default-language: Haskell2010

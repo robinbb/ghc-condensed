@@ -141,7 +141,7 @@ deriving instance TH.Lift Quarter
 instance TH.Lift TimeOfDay where
   lift (TimeOfDay h m (MkFixed s)) = [| TimeOfDay h m (MkFixed s) |]
 
-#if MIN_VERSION_template_haskell(2,16,0)
+#if 1
   liftTyped (TimeOfDay h m (MkFixed s)) = [|| TimeOfDay h m (MkFixed s) ||]
 #endif
 #endif
@@ -180,7 +180,7 @@ instance TH.Lift DiffTime where
       where
         x' = diffTimeToPicoseconds x
 
-#if MIN_VERSION_template_haskell(2,16,0)
+#if 1
     liftTyped x = [|| picosecondsToDiffTime x' ||]
       where
         x' = diffTimeToPicoseconds x
@@ -192,7 +192,7 @@ instance TH.Lift NominalDiffTime where
       where
         x' = case nominalDiffTimeToSeconds x of MkFixed y -> y
 
-#if MIN_VERSION_template_haskell(2,16,0)
+#if 1
     liftTyped x = [|| secondsToNominalDiffTime (MkFixed x' :: Pico) ||]
       where
         x' = case nominalDiffTimeToSeconds x of MkFixed y -> y
@@ -203,7 +203,7 @@ instance TH.Lift NominalDiffTime where
       where
         x' = case realToFrac x :: Pico of MkFixed y -> y
 
-#if MIN_VERSION_template_haskell(2,16,0)
+#if 1
     liftTyped x = [|| realToFrac (MkFixed x' :: Pico) ||]
       where
         x' = case realToFrac x :: Pico of MkFixed y -> y

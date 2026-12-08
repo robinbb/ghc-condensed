@@ -39,7 +39,6 @@ library
     , process >=1.2
     , stm
     , text
-    , transformers
     , unliftio-core
   default-language: Haskell2010
   if os(windows)
@@ -62,13 +61,9 @@ test-suite typed-process-test
     , base64-bytestring
     , bytestring
     , hspec ==2.*
-    , process >=1.2
     , stm
     , temporary
-    , text
-    , transformers
     , typed-process
-    , unliftio-core
   default-language: Haskell2010
 
 test-suite typed-process-test-single-threaded
@@ -87,11 +82,7 @@ test-suite typed-process-test-single-threaded
     , base64-bytestring
     , bytestring
     , hspec ==2.*
-    , process >=1.2
     , stm
     , temporary
-    , text
-    , transformers
     , typed-process
-    , unliftio-core
   default-language: Haskell2010

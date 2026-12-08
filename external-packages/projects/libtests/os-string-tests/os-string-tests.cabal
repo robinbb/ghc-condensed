@@ -75,7 +75,6 @@ test-suite encoding-tests
     , deepseq
     , os-string
     , QuickCheck  >=2.7      && <2.16
-    , quickcheck-classes-base ^>=0.6.2
 
 benchmark bench
   main-is:          Bench.hs

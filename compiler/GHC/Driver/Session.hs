@@ -3129,6 +3129,13 @@ exposePackage p = upd (exposePackage' p)
 exposePackageId p =
   upd (\s -> s{ packageFlags =
     parsePackageFlag "-package-id" parseUnitArg p : packageFlags s })
+-- A package environment file exposes every package of a project; the
+-- flag is named after the file so that the unused-package check can
+-- leave those packages alone (see warnUnusedPackages in GHC.Driver.Make).
+exposeEnvPackageId :: String -> DynP ()
+exposeEnvPackageId p =
+  upd (\s -> s{ packageFlags =
+    parsePackageFlag "-package-env" parseUnitArg p : packageFlags s })
 exposePluginPackage p =
   upd (\s -> s{ pluginPackageFlags =
     parsePackageFlag "-plugin-package" parsePackageArg p : pluginPackageFlags s })
@@ -3331,10 +3338,10 @@ parseEnvFile envfile = mapM_ parseEntry . lines
       ["hide-package", pkg]  -> hidePackage pkg
       ["global-package-db"] -> addPkgDbRef GlobalPkgDb
       ["user-package-db"]   -> addPkgDbRef UserPkgDb
-      ["package-id", pkgid] -> exposePackageId pkgid
+      ["package-id", pkgid] -> exposeEnvPackageId pkgid
       (('-':'-':_):_)       -> return () -- comments
       -- and the original syntax introduced in 7.10:
-      [pkgid]               -> exposePackageId pkgid
+      [pkgid]               -> exposeEnvPackageId pkgid
       []                    -> return ()
       _                     -> throwGhcException $ CmdLineError $
                                     "Can't parse environment file entry: "

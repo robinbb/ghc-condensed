@@ -94,11 +94,7 @@ flag generic-deriving
 
 library
   build-depends:
-    base >= 4.3 && < 5,
-    -- These are all transformers versions we support.
-    -- each flag below splits this interval into two parts.
-    -- flag-true parts are mutually exclusive, so at least one have to be on.
-    transformers >= 0.2 && <0.7
+    base >= 4.3 && < 5
   if !impl(ghc >= 8.0)
     build-depends: fail == 4.9.*
 
@@ -116,45 +112,34 @@ library
 
   -- automatic flags
   if flag(five-three)
-    build-depends: transformers >= 0.5.3
   else
-    build-depends: transformers < 0.5.3
 
   if flag(five)
     hs-source-dirs: 0.5
-    build-depends: transformers >= 0.5 && < 0.5.3
   else
-    build-depends: transformers < 0.5 || >= 0.5.3
 
   if flag(four)
     cpp-options: -DTRANSFORMERS_FOUR
     hs-source-dirs: 0.5
     -- Don't allow transformers-0.4.0.0
     -- See https://github.com/ekmett/transformers-compat/issues/35
-    build-depends: transformers >= 0.4.1 && < 0.5
   else
-    build-depends: transformers < 0.4 || >= 0.5
 
   if flag(three)
     hs-source-dirs: 0.3 0.5
-    build-depends: transformers >= 0.3 && < 0.4
     if flag(mtl)
       build-depends: mtl >= 2.1 && < 2.2
   else
-    build-depends: transformers < 0.3 || >= 0.4
 
   if flag(two)
     hs-source-dirs: 0.2 0.3 0.5
-    build-depends: transformers >= 0.2 && < 0.3
     if flag(mtl)
       build-depends: mtl >= 2.0 && < 2.1
   else
-    build-depends: transformers >= 0.3
 
   -- other flags
   if impl(ghc >= 7.2) || flag(generic-deriving)
     hs-source-dirs: generics
-    build-depends: ghc-prim
 
   if flag(mtl)
     cpp-options: -DMTL

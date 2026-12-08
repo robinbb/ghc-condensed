@@ -202,7 +202,6 @@ test-suite spec
         base,
         bytestring,
         directory,
-        HUnit,
         network,
         stm,
         temporary,

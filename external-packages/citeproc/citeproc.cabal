@@ -168,7 +168,6 @@ test-suite spec
                      , containers
                      , directory
                      , transformers
-                     , mtl
                      , timeit
                      , Diff >= 1.0
                      , pretty
