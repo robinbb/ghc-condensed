@@ -821,7 +821,7 @@ checkValDef l lhs optsig rhs whereBinds = do
             case optsig of -- only pattern bindings can have signatures
                 Nothing -> return (FunBind l $
                             if b then [Match l' f ps rhs whereBinds]
-                                 else let (a:bs) = ps
+                                 else let (a, bs) = case ps of { (a:bs) -> (a, bs); _ -> error "checkValDef: unexpected value" }
                                        in [InfixMatch l' a f bs rhs whereBinds])
                 Just _  -> fail "Cannot give an explicit type signature to a function binding"
      Nothing     -> do
@@ -853,7 +853,7 @@ isFunLhs (Var _ (UnQual _ f)) es@(_:_) = return $ Just (f, es, True, [])
 isFunLhs (Paren l f) es@(_:_) = do mlhs <- isFunLhs f es
                                    case mlhs of
                                     Just (f',es',b,pts) ->
-                                       let [x,y] = srcInfoPoints l
+                                       let (x, y) = case srcInfoPoints l of { [x,y] -> (x, y); _ -> error "isFunLhs: unexpected value" }
                                         in return $ Just (f',es',b,x:pts++[y])
                                     _ -> return Nothing
 isFunLhs _ _ = return Nothing
@@ -903,7 +903,7 @@ checkMethodDef _ = return ()
 
 checkDefSigDef :: Decl L -> P (Name L,S.Type L,S)
 checkDefSigDef (TypeSig loc [name] typ) =
-  let (b:_) = srcInfoPoints loc in return (name,typ,b)
+  let b = case srcInfoPoints loc of { (b:_) -> b; _ -> error "checkDefSigDef: unexpected value" } in return (name,typ,b)
 checkDefSigDef (TypeSig _ _ _) =
     fail "default signature must be for a single name"
 checkDefSigDef _ =
@@ -1286,7 +1286,8 @@ mkEThingWith loc qn mcns = do
 
     wc :: EWildcard L
     wc = maybe (NoWildcard noSrcSpan)
-               (\(n,Left s) -> EWildcard (noInfoSpan s) n)
+               (\case (n,Left s) -> EWildcard (noInfoSpan s) n
+                      _ -> error "wc: unexpected value")
                (findWithIndex 0 checkLeft mcns)
 
     checkLeft :: Either a b -> Bool

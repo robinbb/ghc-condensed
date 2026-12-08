@@ -48,7 +48,6 @@ ghcWarningsArgs = do
         , package directory    ? pure [ "-Wno-deprecations" -- https://gitlab.haskell.org/ghc/ghc/-/issues/24240
                                       ]
         , package ghc          ? pure [ "-Wcpp-undef"
-                                      , "-Wincomplete-uni-patterns"
                                       , "-Wincomplete-record-updates"
                                       ]
         , package haddockApi     ? pure [ "-Wno-deprecations"

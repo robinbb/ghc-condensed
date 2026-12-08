@@ -8,6 +8,7 @@ import System.IO (IO, print)
 
 import Type.Reflection
 import Data.Type.Equality
+import Prelude (error)
 
 data Proxy a
 type data X1 = T -- defines type constructor T
@@ -20,7 +21,7 @@ newtype instance F (Proxy 'T) = UC (forall a b. a -> b)
 
 -- This should fail at runtime because these are different types
 eq :: T :~~: 'T
-Just eq = eqTypeRep typeRep typeRep
+eq = case eqTypeRep typeRep typeRep of { Just eq -> eq; _ -> error "eq: unexpected value" }
 
 p :: a :~~: b -> F (Proxy a) :~: F (Proxy b)
 p HRefl = Refl

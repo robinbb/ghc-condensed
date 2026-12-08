@@ -4,7 +4,6 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE ViewPatterns #-}
 
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns   #-}
 
 {-
 (c) The University of Glasgow 2006
@@ -255,7 +254,7 @@ matchBangs (var :| vars) ty eqns
 matchCoercion :: NonEmpty MatchId -> Type -> NonEmpty EquationInfoNE -> DsM (MatchResult CoreExpr)
 -- Match against a coercion pattern (CoPat)
 matchCoercion (var :| vars) ty eqns@(eqn1 :| _)
-  = do  { let XPat (CoPat wrap pat _) = firstPat eqn1
+  = do  { let (wrap, pat) = case firstPat eqn1 of { XPat (CoPat wrap pat _) -> (wrap, pat); _ -> panic "matchCoercion: unexpected value" }
               inner_eqns = NE.toList $ decomposeFirstPat getCoPat <$> eqns
         ; case hsWrapperCast_maybe wrap of
             -- The wrapper is a cast: push it into the scrutinee.
@@ -274,7 +273,7 @@ matchView (var :| vars) ty eqns@(eqn1 :| _)
   = do  { -- we could pass in the expr from the PgView,
          -- but this needs to extract the pat anyway
          -- to figure out the type of the fresh variable
-         let TcViewPat viewExpr pat = firstPat eqn1
+         let (viewExpr, pat) = case firstPat eqn1 of { TcViewPat viewExpr pat -> (viewExpr, pat); _ -> panic "matchView: unexpected value" }
          -- do the rest of the compilation
         ; let pat_ty' = hsPatType pat
         ; var' <- newUniqueId (matchId var) (matchIdMult var) pat_ty'
@@ -547,7 +546,7 @@ tidy_bang_pat v g l p@(ConPat { pat_con = L _ (RealDataCon dc)
       then tidy1 v g (p { pat_args = push_bang_into_newtype_arg l (scaledThing ty) args })
       else tidy1 v g p  -- Data types: discard the bang
     where
-      (ty:_) = dataConInstArgTys dc arg_tys
+      ty = case dataConInstArgTys dc arg_tys of { (ty:_) -> ty; _ -> panic "tidy_bang_pat: unexpected value" }
 
 -------------------
 -- Default case, leave the bang there:

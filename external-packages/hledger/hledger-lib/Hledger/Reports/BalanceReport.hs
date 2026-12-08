@@ -20,6 +20,7 @@ where
 import Control.Monad ((>>))
 import Data.String (fromString)
 import Prelude (fromInteger, negate)
+import Prelude (error)
 
 import Data.List (map)
 import Data.Maybe (Maybe(Just))
@@ -88,7 +89,7 @@ balanceReport rspec j = (rows, total)
 
 -- tests
 
-Right samplejournal2 =
+samplejournal2 = (\case { Right samplejournal2 -> samplejournal2; _ -> error "samplejournal2: unexpected value" }) $
   journalBalanceTransactions defbalancingopts
     nulljournal{
       jtxns = [

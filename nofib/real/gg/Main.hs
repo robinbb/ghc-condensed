@@ -42,10 +42,10 @@ control input args = form (graph input)
 	    else if orderSp/=[] then sparkGraph orderSp processors stats
 		    else activityGraph orderAct processors stats
 
-    (A orderAct) = lookUp (A defaultAct) args
-    (S orderSp) = lookUp (S []) args
-    (E sizeX sizeY) = lookUp (E 0 0) args
-    (PS processors) = lookUp (PS []) args
+    orderAct = case lookUp (A defaultAct) args of { A orderAct -> orderAct; _ -> error "control: unexpected value" }
+    orderSp = case lookUp (S []) args of { S orderSp -> orderSp; _ -> error "control: unexpected value" }
+    (sizeX, sizeY) = case lookUp (E 0 0) args of { E sizeX sizeY -> (sizeX, sizeY); _ -> error "control: unexpected value" }
+    processors = case lookUp (PS []) args of { PS processors -> processors; _ -> error "control: unexpected value" }
 
 condenseArgs :: [String] -> [String]
 condenseArgs [] = []
@@ -100,7 +100,7 @@ instance Parse Args where
 		where
 		(x,y) = if (whiteSpace string) == "" then defaultSize
 				else (p,q)
-		(p,'x':a) = parse string
+		(p, a) = case parse string of { (p,'x':a) -> (p, a); _ -> error "parseType: unexpected value" }
 		(q,_) = parse a
 	parseType ('-':'F':string) = (F,string)
 	parseType ('-':'G':string) = (G,string)

@@ -550,8 +550,8 @@ hrk k v k2 v2 = PrimaryKey (attr k v) (Just (attr k2 v2))
 instance ToJSON PrimaryKey where
     toJSON (PrimaryKey h Nothing) = toJSON h
     toJSON (PrimaryKey h (Just r)) =
-      let Object p1 = toJSON h
-          Object p2 = toJSON r
+      let p1 = case toJSON h of { Object p1 -> p1; _ -> error "toJSON: unexpected value" }
+          p2 = case toJSON r of { Object p2 -> p2; _ -> error "toJSON: unexpected value" }
       in Object (p1 `KM.union` p2)
 
 instance FromJSON PrimaryKey where

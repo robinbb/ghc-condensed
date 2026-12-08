@@ -23,6 +23,7 @@ THE SOFTWARE.
 module Data.Colour.RGB where
 
 import Prelude (fromInteger, fromRational)
+import Prelude (error)
 
 import Data.List (dropWhile, map, maximum, minimum, take, zipWith)
 import Data.Maybe (Maybe(Just))
@@ -126,8 +127,8 @@ hslsv (RGB r g b) | mx == mn  = (0,0,mx,0 ,mx)
     | otherwise = (mx-mn)/(2-(mx+mn))
   s0 = (mx-mn)/mx
   -- hue calcuation
-  [_,y,z] = take 3 $ dropWhile (/=mx) [r,g,b,r,g]
-  Just o = elemIndex mx [r,g,b]
+  (y, z) = case take 3 $ dropWhile (/=mx) [r,g,b,r,g] of { [_,y,z] -> (y, z); _ -> error "hslsv: unexpected value" }
+  o = case elemIndex mx [r,g,b] of { Just o -> o; _ -> error "hslsv: unexpected value" }
   h0 = 60*(y-z)/(mx-mn) + 120*(fromIntegral o)
   h | h0 < 0 = h0 + 360
     | otherwise = h0

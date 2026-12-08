@@ -473,7 +473,8 @@ So is this.
 >                                             (tail l) ) .
 >                      groupBy (\x y -> (fst x) == (fst y)) .
 >                      sortBy  (\x y -> compare (fst x) (fst y)) .
->                      map     (\(SubAssign (i,id) toks) -> (i,(id,toks))) $ subRules
+>                      map     (\case (SubAssign (i,id) toks) -> (i,(id,toks))
+>                                     _ -> error "subRulesMap: unexpected value") $ subRules
 
 >        subProductionRules = concat $ map formatSubRules prods
 

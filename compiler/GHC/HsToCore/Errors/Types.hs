@@ -237,11 +237,11 @@ negLiteralExtEnabled dflags =
  if (xopt LangExt.NegativeLiterals dflags) then YesUsingNegLiterals else NotUsingNegLiterals
 
 -- | What a non-exhaustive match is in a context: an error with no flag
--- (a function's equations, a case, a multi-way if, a lambda-case or a
--- guarded pattern binding: the contexts of the former
--- -Wincomplete-patterns warning), a warning under a flag
--- (-Wincomplete-uni-patterns, -Wincomplete-record-updates), or not
--- checked at all.
+-- (a function's equations, a case, a multi-way if, a lambda, a
+-- lambda-case, a pattern binding or a lazy pattern: the contexts of
+-- the former -Wincomplete-patterns and -Wincomplete-uni-patterns
+-- warnings), a warning under a flag (-Wincomplete-record-updates), or
+-- not checked at all.
 data ExhaustivityCheckType
   = ExhaustivityError
   | ExhaustivityWarning !WarningFlag

@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 module YesodCoreTest.LiteApp (specs) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

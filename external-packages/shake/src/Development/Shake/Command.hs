@@ -376,7 +376,8 @@ commandExplicitIO params = removeOptionShell params $ \params -> removeOptionFSA
     let optCloseFds = CloseFileHandles `elem` opts
     let optProcessGroup = NoProcessGroup `notElem` opts
 
-    let bufLBS f = do (a,b) <- buf $ LBS LBS.empty; pure (a, (\(LBS x) -> f x) <$> b)
+    let bufLBS f = do (a,b) <- buf $ LBS LBS.empty; pure (a, (\case (LBS x) -> f x
+                                                                    _ -> error "commandExplicitIO: unexpected value") <$> b)
         buf Str{} | optBinary = bufLBS (Str . LBS.unpack)
         buf Str{} = do x <- newBuffer; pure ([DestString x | not optAsync], Str . concat <$> readBuffer x)
         buf LBS{} = do x <- newBuffer; pure ([DestBytes x | not optAsync], LBS . LBS.fromChunks <$> readBuffer x)
@@ -542,10 +543,14 @@ newtype CmdLine = CmdLine {fromCmdLine :: String}
 
 -- | The allowable 'String'-like values that can be captured.
 class CmdString a where cmdString :: (Str, Str -> a)
-instance CmdString () where cmdString = (Unit, \Unit -> ())
-instance CmdString String where cmdString = (Str "", \(Str x) -> x)
-instance CmdString BS.ByteString where cmdString = (BS BS.empty, \(BS x) -> x)
-instance CmdString LBS.ByteString where cmdString = (LBS LBS.empty, \(LBS x) -> x)
+instance CmdString () where cmdString = (Unit, \case Unit -> ()
+                                                     _ -> error "findExecutableWith: unexpected value")
+instance CmdString String where cmdString = (Str "", \case (Str x) -> x
+                                                           _ -> error "findExecutableWith: unexpected value")
+instance CmdString BS.ByteString where cmdString = (BS BS.empty, \case (BS x) -> x
+                                                                       _ -> error "findExecutableWith: unexpected value")
+instance CmdString LBS.ByteString where cmdString = (LBS LBS.empty, \case (LBS x) -> x
+                                                                          _ -> error "findExecutableWith: unexpected value")
 
 
 class Unit a
@@ -561,43 +566,56 @@ class CmdResult a where
     cmdResult :: ([Result], [Result] -> a)
 
 instance CmdResult Exit where
-    cmdResult = ([ResultCode ExitSuccess], \[ResultCode x] -> Exit x)
+    cmdResult = ([ResultCode ExitSuccess], \case [ResultCode x] -> Exit x
+                                                 _ -> error "cmdResult: unexpected value")
 
 instance CmdResult ExitCode where
-    cmdResult = ([ResultCode ExitSuccess], \[ResultCode x] -> x)
+    cmdResult = ([ResultCode ExitSuccess], \case [ResultCode x] -> x
+                                                 _ -> error "cmdResult: unexpected value")
 
 instance CmdResult Process where
-    cmdResult = ([ResultProcess PID0], \[ResultProcess (PID x)] -> Process x)
+    cmdResult = ([ResultProcess PID0], \case [ResultProcess (PID x)] -> Process x
+                                             _ -> error "cmdResult: unexpected value")
 
 instance CmdResult ProcessHandle where
-    cmdResult = ([ResultProcess PID0], \[ResultProcess (PID x)] -> x)
+    cmdResult = ([ResultProcess PID0], \case [ResultProcess (PID x)] -> x
+                                             _ -> error "cmdResult: unexpected value")
 
 instance CmdResult CmdLine where
-    cmdResult = ([ResultLine ""], \[ResultLine x] -> CmdLine x)
+    cmdResult = ([ResultLine ""], \case [ResultLine x] -> CmdLine x
+                                        _ -> error "cmdResult: unexpected value")
 
 instance CmdResult CmdTime where
-    cmdResult = ([ResultTime 0], \[ResultTime x] -> CmdTime x)
+    cmdResult = ([ResultTime 0], \case [ResultTime x] -> CmdTime x
+                                       _ -> error "cmdResult: unexpected value")
 
 instance CmdResult [FSATrace FilePath] where
-    cmdResult = ([ResultFSATrace []], \[ResultFSATrace x] -> x)
+    cmdResult = ([ResultFSATrace []], \case [ResultFSATrace x] -> x
+                                            _ -> error "cmdResult: unexpected value")
 
 instance CmdResult [FSATrace BS.ByteString] where
-    cmdResult = ([ResultFSATraceBS []], \[ResultFSATraceBS x] -> x)
+    cmdResult = ([ResultFSATraceBS []], \case [ResultFSATraceBS x] -> x
+                                              _ -> error "cmdResult: unexpected value")
 
 instance CmdString a => CmdResult (Stdout a) where
-    cmdResult = let (a,b) = (cmdString :: (Str, Str -> a)) in ([ResultStdout a], \[ResultStdout x] -> Stdout $ b x)
+    cmdResult = let (a,b) = (cmdString :: (Str, Str -> a)) in ([ResultStdout a], \case [ResultStdout x] -> Stdout $ b x
+                                                                                       _ -> error "cmdResult: unexpected value")
 
 instance CmdString a => CmdResult (StdoutTrim a) where
-    cmdResult = let (a,b) = (cmdString :: (Str, Str -> a)) in ([ResultStdout a], \[ResultStdout x] -> StdoutTrim $ b $ strTrim x)
+    cmdResult = let (a,b) = (cmdString :: (Str, Str -> a)) in ([ResultStdout a], \case [ResultStdout x] -> StdoutTrim $ b $ strTrim x
+                                                                                       _ -> error "cmdResult: unexpected value")
 
 instance CmdString a => CmdResult (Stderr a) where
-    cmdResult = let (a,b) = (cmdString :: (Str, Str -> a)) in ([ResultStderr a], \[ResultStderr x] -> Stderr $ b x)
+    cmdResult = let (a,b) = (cmdString :: (Str, Str -> a)) in ([ResultStderr a], \case [ResultStderr x] -> Stderr $ b x
+                                                                                       _ -> error "cmdResult: unexpected value")
 
 instance CmdString a => CmdResult (Stdouterr a) where
-    cmdResult = let (a,b) = (cmdString :: (Str, Str -> a)) in ([ResultStdouterr a], \[ResultStdouterr x] -> Stdouterr $ b x)
+    cmdResult = let (a,b) = (cmdString :: (Str, Str -> a)) in ([ResultStdouterr a], \case [ResultStdouterr x] -> Stdouterr $ b x
+                                                                                          _ -> error "cmdResult: unexpected value")
 
 instance CmdResult () where
-    cmdResult = ([], \[] -> ())
+    cmdResult = ([], \case [] -> ()
+                           _ -> error "cmdResult: unexpected value")
 
 instance (CmdResult x1, CmdResult x2) => CmdResult (x1,x2) where
     cmdResult = (a1++a2, \rs -> let (r1,r2) = splitAt (length a1) rs in (b1 r1, b2 r2))

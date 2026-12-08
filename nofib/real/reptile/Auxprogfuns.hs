@@ -192,7 +192,7 @@ wline = line .
 showoris :: [[Int]] -> Int -> [Char]
 showoris coords n = place x y (((orient xymax) n . map (map wscale)) coords)
                     where
-                    [x,y,_,_] = picbox n
+                    (x, y) = case picbox n of { [x,y,_,_] -> (x, y); _ -> error "showoris: unexpected value" }
 
 
 

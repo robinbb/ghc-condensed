@@ -37,7 +37,6 @@ common common-options
                        -Wcpp-undef
                        -Widentities
                        -Wincomplete-record-updates
-                       -Wincomplete-uni-patterns
                        -Wmissing-export-lists
                        -Wmissing-signatures
                        -Wnoncanonical-monad-instances

@@ -1,5 +1,4 @@
 
-{-# OPTIONS_GHC -fno-warn-incomplete-uni-patterns #-}
 -- Speeds up otherwise unoptimized ghcs by 5-25% (#27814)
 {-# OPTIONS_GHC -O2 #-}
 
@@ -679,7 +678,8 @@ unionWith f m1 m2
 
 unionWithKey :: (Key -> a -> a -> a) -> Word64Map a -> Word64Map a -> Word64Map a
 unionWithKey f m1 m2
-  = mergeWithKey' Bin (\(Tip k1 x1) (Tip _k2 x2) -> Tip k1 $! f k1 x1 x2) id id m1 m2
+  = mergeWithKey' Bin (\cases (Tip k1 x1) (Tip _k2 x2) -> Tip k1 $! f k1 x1 x2
+                              _ _ -> error "unionWithKey: unexpected value") id id m1 m2
 
 {--------------------------------------------------------------------
   Difference
@@ -727,7 +727,8 @@ intersectionWith f m1 m2
 
 intersectionWithKey :: (Key -> a -> b -> c) -> Word64Map a -> Word64Map b -> Word64Map c
 intersectionWithKey f m1 m2
-  = mergeWithKey' bin (\(Tip k1 x1) (Tip _k2 x2) -> Tip k1 $! f k1 x1 x2) (const Nil) (const Nil) m1 m2
+  = mergeWithKey' bin (\cases (Tip k1 x1) (Tip _k2 x2) -> Tip k1 $! f k1 x1 x2
+                              _ _ -> error "intersectionWithKey: unexpected value") (const Nil) (const Nil) m1 m2
 
 {--------------------------------------------------------------------
   MergeWithKey
@@ -773,8 +774,9 @@ mergeWithKey :: (Key -> a -> b -> Maybe c) -> (Word64Map a -> Word64Map c) -> (W
              -> Word64Map a -> Word64Map b -> Word64Map c
 mergeWithKey f g1 g2 = mergeWithKey' bin combine g1 g2
   where -- We use the lambda form to avoid non-exhaustive pattern matches warning.
-        combine = \(Tip k1 x1) (Tip _k2 x2) -> case f k1 x1 x2 of Nothing -> Nil
-                                                                  Just !x -> Tip k1 x
+        combine = \cases (Tip k1 x1) (Tip _k2 x2) -> case f k1 x1 x2 of Nothing -> Nil
+                                                                        Just !x -> Tip k1 x
+                         _ _ -> error "combine: unexpected value"
         {-# INLINE combine #-}
 {-# INLINE mergeWithKey #-}
 

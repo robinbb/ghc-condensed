@@ -15,6 +15,7 @@ module Database.Persist.TH.SharedPrimaryKeySpec where
 import Control.Monad ((>>))
 import Data.String (fromString)
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool(True))
@@ -122,7 +123,7 @@ spec = describe "Shared Primary Keys" $ do
 
     describe "RefDayKey" $ do
         let
-            [dayKeyField] =
+            dayKeyField = (\case { [dayKeyField] -> dayKeyField; _ -> error "testSqlTypeEquivalent: unexpected value" }) $
                 getEntityFields (entityDef (Proxy @RefDayKey))
         testSqlTypeEquivalent (Proxy @RefDayKey)
 

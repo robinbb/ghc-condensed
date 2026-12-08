@@ -3,5 +3,5 @@ T11601: Uncaught exception ghc-internal:GHC.Internal.Exception.ErrorCall:
 Prelude.undefined
 
 HasCallStack backtrace:
-  undefined, called at T11601.hs:11:35 in main:Main
+  undefined, called at T11601.hs:12:35 in main:Main
 

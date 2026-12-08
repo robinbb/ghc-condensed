@@ -14,6 +14,7 @@
 module Input_proc ( read_fs_cs, read_data ) where
 
 import Prelude (fromInteger)
+import Prelude (error, ($))
 
 import Data.List (drop, dropWhile, elem, head, length, map, null, take,
                   takeWhile, words)
@@ -110,8 +111,8 @@ read_fs_cs f =
 	start' = skip_lines (i+2) hed2
 	mon = (head (head (drop 9 (words start'))))=='t'
 	start = skip_lines (i+14) hed2
-	([m_iter,max_jcb_iter],rest1) = read_n_int 2 start
-	([m_toler,jcb_toler,relax],rest2) = read_n_flt 3 rest1
+	(m_iter, max_jcb_iter, rest1) = case read_n_int 2 start of { ([m_iter,max_jcb_iter],rest1) -> (m_iter, max_jcb_iter, rest1); _ -> error "read_fs_cs: unexpected value" }
+	(m_toler, jcb_toler, relax, rest2) = case read_n_flt 3 rest1 of { ([m_toler,jcb_toler,relax],rest2) -> (m_toler, jcb_toler, relax, rest2); _ -> error "read_fs_cs: unexpected value" }
 	rest3 = skip_lines 2 rest2
 	(dlt_t,rest4) = rd_flt rest3
 	rest5 = skip_lines 11 rest4
@@ -124,7 +125,7 @@ read_data f =
 	hed1 = skip_lines 1 f
 	(i,hed2) = rd_int hed1
 	start = skip_lines (i+4) hed2
-	((e_total:n_total:bnd_total:_:_:p_total:_),rest1) =
+	(e_total, n_total, bnd_total, p_total, rest1) = (\case { ((e_total:n_total:bnd_total:_:_:p_total:_),rest1) -> (e_total, n_total, bnd_total, p_total, rest1); _ -> error "read_data: unexpected value" }) $
 		read_n_int 6 start
 	rest2 = skip_lines 2 rest1
 	(v_vals,rest3) =
@@ -144,16 +145,20 @@ read_data f =
 		(rd_pair rd_int rd_flt) line_size)) bnd_total rest8
 	-- velocity steering vector
 	v_steer =
-		s_array (1,e_total) (map (\(i:_:rest)->i=:rest) v_vals)
+		s_array (1,e_total) (map (\case (i:_:rest)->i=:rest
+                                                _ -> error "v_steer: unexpected value") v_vals)
 	-- pressure steering vector
 	p_steer =
-		s_array (1,e_total) (map (\(i:_:rest)->i =: rest)
+		s_array (1,e_total) (map (\case (i:_:rest)->i =: rest
+                                                _ -> error "p_steer: unexpected value")
 		(map (take (p_nodel+2)) v_vals))
 	-- node coordinates
 	coord =
-		s_array (1,n_total) (map (\(i,(x:y:_))->i =: (x,y)) c_vals)
+		s_array (1,n_total) (map (\case (i,(x:y:_))->i =: (x,y)
+                                                _ -> error "coord: unexpected value") c_vals)
 	v_init =
-		map (\(i,(x:y:_))->(i,(x,y))) init_vals
+		map (\case (i,(x:y:_))->(i,(x,y))
+                           _ -> error "v_init: unexpected value") init_vals
 	-- velocity initial conditions
 	init_u =
 		(

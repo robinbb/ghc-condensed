@@ -49,9 +49,10 @@ main = testBuildArgs test optionsEnum $ \args -> do
         historyDisable
         writeFile' out =<< reader "In.txt"
 
-    ["OutFiles1.txt","OutFiles2.txt"] &%> \[out1, out2] -> die $ do
-        copyFile' "In.txt" out1
-        copyFile' "In.txt" out2
+    ["OutFiles1.txt","OutFiles2.txt"] &%> \case [out1, out2] -> die $ do
+                                                 copyFile' "In.txt" out1
+                                                 copyFile' "In.txt" out2
+                                                _ -> error "die: unexpected value"
 
 test build =
     forM_ [[],["--share-copy"]] $ \args -> do

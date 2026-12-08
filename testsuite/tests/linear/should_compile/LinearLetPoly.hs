@@ -4,8 +4,9 @@
 module LinearLet where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
-import Data.Maybe (Maybe(Just))
+import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))
 import Data.Int (Int)
 
@@ -16,7 +17,7 @@ import Data.Int (Int)
 -- Because the multiplicity annotation on the let, `y` is given a monomorphic
 -- type. Otherwise it would run afoul of Note [Non-variable pattern bindings aren't linear] in GHC.Tc.Gen.Bind
 f :: Maybe a %1 -> a
-f x = let %1 !(Just y) = x in y
+f x = let %1 !y = case x of { Just y' -> y'; Nothing -> error "f: unexpected value" } in y
 
 -- Variable pattern bindings can be generalised.
 g :: Bool -> Int

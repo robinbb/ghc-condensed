@@ -151,7 +151,8 @@ liftBounce :: Monad m => m x -> Trampoline m s x
 liftBounce = Trampoline . liftM Done
 
 fromTrampoline :: Monad m => Trampoline m s x -> m x
-fromTrampoline t = bounce t >>= \(Done x)-> return x
+fromTrampoline t = bounce t >>= \case (Done x)-> return x
+                                      _ -> error "fromTrampoline: unexpected value"
 
 runTrampoline :: Monad m => Trampoline m Maybe x -> m x
 runTrampoline = fromTrampoline

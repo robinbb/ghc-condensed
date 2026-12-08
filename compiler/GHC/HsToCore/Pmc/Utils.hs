@@ -73,27 +73,23 @@ redundantBang dflags = wopt Opt_WarnRedundantBangPatterns dflags
 
 -- | Denotes whether an exhaustiveness check is supported for a context
 -- and, if so, whether a non-exhaustive match there is an error with no
--- flag (it was the -Wincomplete-patterns warning) or a warning under a
--- flag.
+-- flag (the former -Wincomplete-patterns and -Wincomplete-uni-patterns
+-- warnings) or a warning under a flag (a record update).
 exhaustivityCheckType :: HsMatchContext fn -> ExhaustivityCheckType
 exhaustivityCheckType FunRhs{}           = ExhaustivityError
 exhaustivityCheckType CaseAlt            = ExhaustivityError
 exhaustivityCheckType IfAlt              = ExhaustivityError
-exhaustivityCheckType (LamAlt LamSingle) = uni_patterns
-exhaustivityCheckType (LamAlt _case)     = ExhaustivityError
-exhaustivityCheckType PatBindRhs         = uni_patterns
+exhaustivityCheckType (LamAlt _)         = ExhaustivityError
+exhaustivityCheckType PatBindRhs         = ExhaustivityError
 exhaustivityCheckType PatBindGuards      = ExhaustivityError
 exhaustivityCheckType RecUpd             = ExhaustivityWarning Opt_WarnIncompletePatternsRecUpd
-exhaustivityCheckType LazyPatCtx         = uni_patterns
+exhaustivityCheckType LazyPatCtx         = ExhaustivityError
 exhaustivityCheckType ThPatSplice        = NoExhaustivityCheck
 exhaustivityCheckType PatSynCtx          = NoExhaustivityCheck
 exhaustivityCheckType ThPatQuote         = NoExhaustivityCheck
 -- Don't check incomplete patterns in list comprehensions, pattern guards
 -- etc. They are often *supposed* to be incomplete
 exhaustivityCheckType StmtCtxt{}         = NoExhaustivityCheck
-
-uni_patterns :: ExhaustivityCheckType
-uni_patterns = ExhaustivityWarning Opt_WarnIncompleteUniPatterns
 
 -- | Check whether any part of pattern match checking is enabled for this
 -- 'HsMatchContext' (does not matter whether it is the redundancy check or the

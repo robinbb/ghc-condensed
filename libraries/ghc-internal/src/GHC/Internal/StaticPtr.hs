@@ -5,7 +5,6 @@
 {-# OPTIONS_GHC -fdefines-known-key-names #-}
     -- Defines IsStatic, etc
 
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  GHC.Internal.StaticPtr
@@ -52,6 +51,7 @@ module GHC.Internal.StaticPtr
   ) where
 
 import GHC.Internal.Base
+import GHC.Internal.Err (errorWithoutStackTrace)
 import GHC.Internal.Data.Typeable       (Typeable)
 import GHC.Internal.Foreign.C.Types     (CInt(..))
 import GHC.Internal.Foreign.Marshal.Array (allocaArray, peekArray, withArray)
@@ -135,7 +135,8 @@ staticPtrKeys = do
     allocaArray (fromIntegral keyCount) $ \p -> do
       count <- hs_spt_keys p keyCount
       peekArray (fromIntegral count) p >>=
-        mapM (\pa -> peekArray 2 pa >>= \[w1, w2] -> return $ Fingerprint w1 w2)
+        mapM (\pa -> peekArray 2 pa >>= \case { [w1, w2] -> return $ Fingerprint w1 w2
+                                            ; _ -> errorWithoutStackTrace "staticPtrKeys: unexpected value" })
 {-# NOINLINE staticPtrKeys #-}
 
 foreign import ccall unsafe hs_spt_key_count :: IO CInt

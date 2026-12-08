@@ -26,7 +26,6 @@ module Debug.SimpleReflect.Vars
 
 import Prelude (fromInteger)
 
-import Data.List ((++))
 
 import Debug.SimpleReflect.Expr
 
@@ -35,8 +34,29 @@ import Debug.SimpleReflect.Expr
 ------------------------------------------------------------------------------
 
 a,b,c,d,e,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z :: Expr
-[a,b,c,d,e,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z]
-   = [var [letter] | letter <- ['a'..'e']++['i'..'z']]
+a = var "a"
+b = var "b"
+c = var "c"
+d = var "d"
+e = var "e"
+i = var "i"
+j = var "j"
+k = var "k"
+l = var "l"
+m = var "m"
+n = var "n"
+o = var "o"
+p = var "p"
+q = var "q"
+r = var "r"
+s = var "s"
+t = var "t"
+u = var "u"
+v = var "v"
+w = var "w"
+x = var "x"
+y = var "y"
+z = var "z"
 
 f,f',f'',g,h :: FromExpr a => a
 f   = fun "f"

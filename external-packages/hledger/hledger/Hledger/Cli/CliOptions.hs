@@ -91,6 +91,7 @@ where
 
 import Data.String (fromString)
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (all, break, concat, drop, dropWhile, elem, filter, init,
                   lines, map, null, reverse, takeWhile, unlines, unwords,
@@ -164,7 +165,7 @@ prognameandversion =
   packageversion
 
 binaryinfo :: HledgerBinaryInfo
-Right binaryinfo = parseHledgerVersion prognameandversion
+binaryinfo = case parseHledgerVersion prognameandversion of { Right binaryinfo -> binaryinfo; _ -> error "binaryinfo: unexpected value" }
 -- ui and web use nullbinaryinfo for a parse failure here to silence an inexhaustive pattern warning.
 -- I can't reproduce that warning right now, so here I've stuck with the original approach,
 -- which will force a compile error if prognameandversion is ever malformed, eg from unexpected

@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 module Network.TLS.Util (
     sub,
@@ -17,6 +16,7 @@ module Network.TLS.Util (
 ) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Either (Either(Left, Right))
 import Data.Tuple (snd)
@@ -75,7 +75,7 @@ partition6 bytes (d1, d2, d3, d4, d5, d6) = if BA.length bytes < s then Nothing 
     s = sum lens
     begs = scanl (+) 0 lens
     ys = zip begs lens
-    [p1, p2, p3, p4, p5, p6] = map slice' ys
+    (p1, p2, p3, p4, p5, p6) = case map slice' ys of { [p1, p2, p3, p4, p5, p6] -> (p1, p2, p3, p4, p5, p6); _ -> error "partition6: unexpected value" }
 
 -- | This is a strict version of &&.
 (&&!) :: Bool -> Bool -> Bool

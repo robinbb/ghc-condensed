@@ -47,10 +47,11 @@ instance Show Any where
     show = show . typeOf
 
 fromAny :: Typeable a => Any -> a
-fromAny (Any x) = case D.cast x of
-    Just y -> y
-    ~(Just y) -> error $ "Data.Generics.Any.fromAny: Failed to extract any, got " ++
-                         show (D.typeOf x) ++ ", wanted " ++ show (D.typeOf y)
+fromAny (Any x) = res
+    where res = case D.cast x of
+            Just y -> y
+            Nothing -> error $ "Data.Generics.Any.fromAny: Failed to extract any, got " ++
+                               show (D.typeOf x) ++ ", wanted " ++ show (D.typeOf res)
 
 
 cast :: Typeable a => Any -> Maybe a
@@ -99,7 +100,7 @@ children (Any x) = gmapQ Any x
 compose0 :: Any -> CtorName -> Any
 compose0 x c | either (const False) (== c) $ try1 $ ctor x = x
 compose0 (Any x) c = Any $ fromConstrB err y `asTypeOf` x
-    where Just y = readConstr (D.dataTypeOf x) c
+    where y = case readConstr (D.dataTypeOf x) c of { Just y -> y; _ -> error "compose0: unexpected value" }
           err = error $ "Data.Generics.Any: Undefined field inside compose0, " ++ c ++ " :: " ++ show (Any x)
 
 

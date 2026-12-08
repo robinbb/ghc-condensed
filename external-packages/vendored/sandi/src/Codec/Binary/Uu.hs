@@ -28,6 +28,7 @@ module Codec.Binary.Uu
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)
@@ -183,7 +184,7 @@ encode :: BS.ByteString -> BS.ByteString
 encode bs = first `BS.append` final
     where
         (first, rest) = uuEncodePart bs
-        Just final = uuEncodeFinal rest
+        final = case uuEncodeFinal rest of { Just final -> final; _ -> error "encode: unexpected value" }
 
 -- | Convenience function that combines 'uu_decode_part' and
 -- 'uu_decode_final' to decode a complete string.

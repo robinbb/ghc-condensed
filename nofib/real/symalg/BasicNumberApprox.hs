@@ -2,6 +2,7 @@ module BasicNumberApprox (equ, lt, gt, lte, gte, ne, rabs, rsignum,
                           rtoRational, basicNumber2str) where
 
 import Prelude (negate)
+import Prelude (error)
 
 import Data.List (length, (++))
 import Data.Bool (Bool(False, True), not)
@@ -27,7 +28,7 @@ equ (BasRealC a) b n     = if (diff <= 2) then True
                                           else False
                            where
                              diff = abs ((evalReal a n) - (evalReal c n))
-                             (BasRealC c) = makeReal b
+                             c = case makeReal b of { BasRealC c -> c; _ -> error "equ: unexpected value" }
 equ a (b@(BasRealC _)) n = equ b a n
 equ a b _                = a == b
 -------------------------------------------------------------------------------
@@ -38,7 +39,7 @@ lt (BasRealC a) b n     = if (diff < -2) then True
                                          else False
                           where
                             diff = ((evalReal a n)  - (evalReal c n))
-                            (BasRealC c) = makeReal b
+                            c = case makeReal b of { BasRealC c -> c; _ -> error "lt: unexpected value" }
 lt a (b@(BasRealC _)) n = gt b a n
 lt a b _                = a < b
 -------------------------------------------------------------------------------
@@ -49,7 +50,7 @@ gt (BasRealC a) b n     = if (diff > 2) then True
                                         else False
                           where
                             diff = ((evalReal a n) - (evalReal c n))
-                            (BasRealC c) = makeReal b
+                            c = case makeReal b of { BasRealC c -> c; _ -> error "gt: unexpected value" }
 gt a (b@(BasRealC _)) n = lt b a n
 gt a b _                = b < a
 -------------------------------------------------------------------------------

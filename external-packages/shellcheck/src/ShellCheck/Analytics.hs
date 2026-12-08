@@ -575,36 +575,39 @@ prop_checkPipePitfalls22 = verifyNot checkPipePitfalls "foo | grep -B 1 --after-
 prop_checkPipePitfalls23 = verifyNot checkPipePitfalls "ps -o pid,args -p $(pgrep java) | grep -F net.shellcheck.Test"
 checkPipePitfalls _ (T_Pipeline id _ commands) = do
     for ["find", "xargs"] $
-        \(find:xargs:_) ->
-          let args = oversimplify xargs ++ oversimplify find
-          in
-            unless (any ($ args) [
-                hasShortParameter '0',
-                hasParameter "null",
-                hasParameter "print0",
-                hasParameter "printf"
-              ]) $ warn (getId find) 2038
-                      "Use 'find .. -print0 | xargs -0 ..' or 'find .. -exec .. +' to allow non-alphanumeric filenames."
+        \case (find:xargs:_) ->
+               let args = oversimplify xargs ++ oversimplify find
+               in
+                 unless (any ($ args) [
+                     hasShortParameter '0',
+                     hasParameter "null",
+                     hasParameter "print0",
+                     hasParameter "printf"
+                   ]) $ warn (getId find) 2038
+                           "Use 'find .. -print0 | xargs -0 ..' or 'find .. -exec .. +' to allow non-alphanumeric filenames."
+              _ -> error "checkPipePitfalls: unexpected value"
 
     for ["ps", "grep"] $
-        \(ps:grep:_) ->
-            let
-                psFlags = maybe [] (map snd . getAllFlags) $ getCommand ps
-            in
-                -- There are many ways to specify a pid: 1, -1, p 1, wup 1, -q 1, -p 1, --pid 1.
-                -- For simplicity we only deal with the most canonical looking flags:
-                unless (any (`elem` ["p", "pid", "q", "quick-pid"]) psFlags) $
-                    info (getId ps) 2009 "Consider using pgrep instead of grepping ps output."
+        \case (ps:grep:_) ->
+                 let
+                     psFlags = maybe [] (map snd . getAllFlags) $ getCommand ps
+                 in
+                     -- There are many ways to specify a pid: 1, -1, p 1, wup 1, -q 1, -p 1, --pid 1.
+                     -- For simplicity we only deal with the most canonical looking flags:
+                     unless (any (`elem` ["p", "pid", "q", "quick-pid"]) psFlags) $
+                         info (getId ps) 2009 "Consider using pgrep instead of grepping ps output."
+              _ -> error "checkPipePitfalls: unexpected value"
 
     for ["grep", "wc"] $
-        \(grep:wc:_) ->
-            let flagsGrep = maybe [] (map snd . getAllFlags) $ getCommand grep
-                flagsWc = maybe [] (map snd . getAllFlags) $ getCommand wc
-            in
-                unless (any (`elem` ["l", "files-with-matches", "L", "files-without-matches", "o", "only-matching", "r", "R", "recursive", "A", "after-context", "B", "before-context"]) flagsGrep
-                        || any (`elem` ["m", "chars", "w", "words", "c", "bytes", "L", "max-line-length"]) flagsWc
-                        || null flagsWc) $
-                    style (getId grep) 2126 "Consider using 'grep -c' instead of 'grep|wc -l'."
+        \case (grep:wc:_) ->
+                 let flagsGrep = maybe [] (map snd . getAllFlags) $ getCommand grep
+                     flagsWc = maybe [] (map snd . getAllFlags) $ getCommand wc
+                 in
+                     unless (any (`elem` ["l", "files-with-matches", "L", "files-without-matches", "o", "only-matching", "r", "R", "recursive", "A", "after-context", "B", "before-context"]) flagsGrep
+                             || any (`elem` ["m", "chars", "w", "words", "c", "bytes", "L", "max-line-length"]) flagsWc
+                             || null flagsWc) $
+                         style (getId grep) 2126 "Consider using 'grep -c' instead of 'grep|wc -l'."
+              _ -> error "checkPipePitfalls: unexpected value"
 
     didLs <- fmap or . sequence $ [
         for' ["ls", "grep"] $
@@ -614,8 +617,9 @@ checkPipePitfalls _ (T_Pipeline id _ commands) = do
         ]
     unless didLs $ void $
         for ["ls", "?"] $
-            \(ls:_) -> unless (hasShortParameter 'N' (oversimplify ls)) $
-                info (getId ls) 2012 "Use find instead of ls to better handle non-alphanumeric filenames."
+            \case (ls:_) -> unless (hasShortParameter 'N' (oversimplify ls)) $
+                     info (getId ls) 2012 "Use find instead of ls to better handle non-alphanumeric filenames."
+                  _ -> error "checkPipePitfalls: unexpected value"
   where
     for l f =
         let indices = indexOfSublists l (map (headOrDefault "" . oversimplify) commands)

@@ -345,27 +345,33 @@ happyMonadReduce to get polymorphic recursion.  Sigh.
 >               tokLets code''
 >                  | coerce && not (null cases)
 >                       = interleave ("\n"++indentStr) cases
->                       . code'' . str (replicate (length nt_cases) '}')
+>                       . code'' . foldr (.) id closes
 >                  | otherwise = code''
 >
->               -- A terminal's payload is bound by a strict pattern binding:
->               -- the pattern names the token the parse table matched, so
->               -- the match cannot fail, but the compiler this corpus is
->               -- built with rejects a non-exhaustive case alternative
->               -- while a pattern binding may be partial. A nonterminal's
->               -- HappyWrap case is complete and closes with the braces
->               -- after the code.
->               cases = [ if is_nt t
->                           then str "case " . extract t . strspace . mkDummyVar n
->                                . str " of { " . tokPattern n t . str " -> "
->                           else str "let { !(" . tokPattern n t . str ") = happyOutTok "
->                                . mkDummyVar n . str " } in "
+>               -- A terminal's payload is bound by a case on the token the
+>               -- parse table matched, so no other constructor can arrive,
+>               -- but a match that can fail is an error in the compiler
+>               -- this corpus is built with, so a case on a token with a
+>               -- $$ pattern ends with a notHappyAtAll alternative; a case
+>               -- on a plain token variable or on a nonterminal's
+>               -- HappyWrap is complete and closes with a bare brace,
+>               -- since a catch-all after it would be a redundant match,
+>               -- itself an error. The last case opened closes first.
+>               cases = [ str "case " . extract t . strspace . mkDummyVar n
+>                       . str " of { " . tokPattern n t . str " -> "
 >                       | (n,t) <- zip [1..] toks,
 >                         n `elem` vars_used ]
 >
->               nt_cases = [ t | (n,t) <- zip [1..] toks, n `elem` vars_used, is_nt t ]
+>               closes = reverse [ if is_nt t || not (has_value t)
+>                                    then char '}'
+>                                    else str "; _ -> notHappyAtAll}"
+>                                | (n,t) <- zip [1..] toks,
+>                                  n `elem` vars_used ]
 >
 >               is_nt t = t >= firstStartTok && t < fst_term
+>               has_value t = case lookup t token_rep of
+>                               Just (TokenWithValue _) -> True
+>                               _ -> False
 >
 >               extract t | t >= firstStartTok && t < fst_term = mkHappyOut t
 >                         | otherwise                     = str "happyOutTok"
@@ -1004,7 +1010,7 @@ and @check@ as the way to detect "collisions" (i.e., default entries).
 >                   length acts'',
 >                   acts'')
 >                | (state, acts) <- assocs action,
->                  let (err:catch:_dummy:vec) = assocs acts
+>                  let (err, catch, vec) = case assocs acts of { (e:c:_dummy:v) -> (e, c, v); _ -> error "produceActionTable: unexpected value" }
 >                      vec' = drop (n_starts+n_nonterminals) vec
 >                      acts' = filter notFail (err:catch:vec')
 >                      default_act = getDefault acts'
@@ -1014,7 +1020,7 @@ and @check@ as the way to detect "collisions" (i.e., default entries).
 >        shifted_catch_states :: [Int]
 >        shifted_catch_states = -- collect the states in which we have just shifted a catchTok
 >          nub [ to_state | (_from_state, acts) <- assocs action
->                         , let (_err:catch:_) = assocs acts
+>                         , let catch = case assocs acts of { (_err:c:_) -> c; _ -> error "shifted_catch_states: unexpected value" }
 >                         , (_tok, LR'Shift to_state _) <- return catch ]
 >
 >        -- adjust terminals by -(fst_term+2), so they start at 2 (error is 0, catch is 1).

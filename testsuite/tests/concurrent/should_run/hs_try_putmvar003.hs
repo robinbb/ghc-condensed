@@ -1,6 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 module Main where
 
+import Prelude (error)
 import Data.Bool (not)
 import Data.Function (($))
 import Data.Enum (Enum(fromEnum))
@@ -43,6 +44,7 @@ main = do
    case args of
      ["1",x,y,z] -> experiment False (read x) (read y) (read z)
      ["2",x,y,z] -> experiment True (read x) (read y) (read z)
+     _ -> error "main: unexpected arguments"
 
 makeExternalCall :: Ptr CallbackQueue -> IO CInt
 makeExternalCall q = mask_ $ do

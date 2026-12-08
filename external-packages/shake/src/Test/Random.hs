@@ -136,7 +136,7 @@ test build = do
 addBang :: [Logic] -> IO [Logic]
 addBang xs = do
     i <- randomRIO (0, length xs - 1)
-    let (before,now:after) = splitAt i xs
+    let (before, now, after) = case splitAt i xs of { (before,now:after) -> (before, now, after); _ -> error "addBang: unexpected value" }
     now <- f now
     pure $ before ++ now : after
     where

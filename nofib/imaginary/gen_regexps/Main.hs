@@ -53,8 +53,8 @@ numericRule x
 	| i <- if u < v then [u..v] else [u,u-1..v]
 	, z <- expand s ]
   where
-    (p,_:q) = span (/= '-') x
-    (r,_:s) = span (/= '>') q
+    (p, q) = case span (/= '-') x of { (p,_:q) -> (p, q); _ -> error "alphabeticRule: unexpected value" }
+    (r, s) = case span (/= '>') q of { (r,_:s) -> (r, s); _ -> error "alphabeticRule: unexpected value" }
     (u,v)   = (mknum p, mknum r)
     mknum s = foldl (\ u c -> u * 10 + (ord c - ord '0')) 0 s
     pad s   = [ '0' | i <- [1 .. (width-(length s))]] ++ s

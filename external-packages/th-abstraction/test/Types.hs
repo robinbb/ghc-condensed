@@ -13,7 +13,6 @@
 #endif
 
 -- We should aim to enable -Wincomplete-uni-patterns long-term. See #121.
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 {-|
 Module      : Types
@@ -29,6 +28,7 @@ on various versions of GHC.
 module Types where
 
 import Prelude (fromInteger)
+import Prelude (error, ($))
 
 import Data.List (map)
 import Data.Maybe (Maybe(Just))
@@ -190,8 +190,8 @@ gadtRecVanillaCI =
     , constructorVariant    = RecordConstructor ['gadtrec1a, 'gadtrec1b] }
   where
     a             = VarT (mkName "a")
-    names@[v1,v2] = map mkName ["v1","v2"]
-    [v1K,v2K]     = map (\n -> kindedTV n starK) names
+    (names, v1, v2) = case map mkName ["v1","v2"] of { names@[v1,v2] -> (names, v1, v2); _ -> error "names: unexpected value" }
+    (v1K, v2K) = (\case { [v1K,v2K] -> (v1K, v2K); _ -> error "gadtRecVanillaCI: unexpected value" }) $ map (\n -> kindedTV n starK) names
 
 gadtRecFamCI :: ConstructorInfo
 gadtRecFamCI =
@@ -205,4 +205,4 @@ gadtRecFamCI =
     , constructorStrictness = [notStrictAnnot, notStrictAnnot]
     , constructorVariant    = RecordConstructor ['famRec1, 'famRec2] }
   where
-    [cTy,dTy] = map (VarT . mkName) ["c", "d"]
+    (cTy, dTy) = case map (VarT . mkName) ["c", "d"] of { [cTy,dTy] -> (cTy, dTy); _ -> error "gadtRecFamCI: unexpected value" }

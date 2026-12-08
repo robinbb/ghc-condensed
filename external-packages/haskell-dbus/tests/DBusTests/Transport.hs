@@ -19,6 +19,7 @@ module DBusTests.Transport (test_Transport) where
 import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (and, elem)
 import Data.Maybe (Maybe(Just))
@@ -88,7 +89,7 @@ suite_TransportAccept = testGroup "transportAccept"
 
 test_OpenUnknown :: TestTree
 test_OpenUnknown = testCase "unknown" $ do
-    let Just addr = address "noexist" Map.empty
+    let addr = case address "noexist" Map.empty of { Just addr -> addr; _ -> error "test_OpenUnknown: unexpected value" }
     assertException
         ((transportError "Unknown address method: \"noexist\"")
             { transportErrorAddress = Just addr
@@ -130,7 +131,7 @@ test_OpenUnix_TooFew :: TestTree
 test_OpenUnix_TooFew = testCase "too-few" $ do
     fdcountBefore <- countFileDescriptors
 
-    let Just addr = address "unix" Map.empty
+    let addr = case address "unix" Map.empty of { Just addr -> addr; _ -> error "test_OpenUnix_TooFew: unexpected value" }
     assertException
         ((transportError "One of 'path' or 'abstract' must be specified for the 'unix' transport.")
             { transportErrorAddress = Just addr
@@ -144,7 +145,7 @@ test_OpenUnix_TooMany :: TestTree
 test_OpenUnix_TooMany = testCase "too-many" $ do
     fdcountBefore <- countFileDescriptors
 
-    let Just addr = address "unix" (Map.fromList
+    let addr = (\case { Just addr -> addr; _ -> error "test_OpenUnix_TooMany: unexpected value" }) $ address "unix" (Map.fromList
             [ ("path", "foo")
             , ("abstract", "bar")
             ])
@@ -211,7 +212,7 @@ test_OpenTcp_Unknown :: TestTree
 test_OpenTcp_Unknown = testCase "unknown-family" $ do
     fdcountBefore <- countFileDescriptors
 
-    let Just addr = address "tcp" (Map.fromList
+    let addr = (\case { Just addr -> addr; _ -> error "test_OpenTcp_Unknown: unexpected value" }) $ address "tcp" (Map.fromList
             [ ("family", "noexist")
             , ("port", "1234")
             ])
@@ -228,7 +229,7 @@ test_OpenTcp_NoPort :: TestTree
 test_OpenTcp_NoPort = testCase "no-port" $ do
     fdcountBefore <- countFileDescriptors
 
-    let Just addr = address "tcp" (Map.fromList
+    let addr = (\case { Just addr -> addr; _ -> error "test_OpenTcp_NoPort: unexpected value" }) $ address "tcp" (Map.fromList
             [ ("family", "ipv4")
             ])
     assertException
@@ -244,7 +245,7 @@ test_OpenTcp_InvalidPort :: TestTree
 test_OpenTcp_InvalidPort = testCase "invalid-port" $ do
     fdcountBefore <- countFileDescriptors
 
-    let Just addr = address "tcp" (Map.fromList
+    let addr = (\case { Just addr -> addr; _ -> error "test_OpenTcp_InvalidPort: unexpected value" }) $ address "tcp" (Map.fromList
             [ ("family", "ipv4")
             , ("port", "123456")
             ])
@@ -261,7 +262,7 @@ test_OpenTcp_NoUsableAddresses :: TestTree
 test_OpenTcp_NoUsableAddresses = testCase "no-usable-addresses" $ do
     fdcountBefore <- countFileDescriptors
 
-    let Just addr = address "tcp" (Map.fromList
+    let addr = (\case { Just addr -> addr; _ -> error "test_OpenTcp_NoUsableAddresses: unexpected value" }) $ address "tcp" (Map.fromList
             [ ("family", "ipv4")
             , ("port", "1234")
             , ("host", "256.256.256.256")
@@ -395,7 +396,7 @@ test_HandleLostConnection = testCase "handle-lost-connection" $ runResourceT $ d
 
 test_ListenUnknown :: TestTree
 test_ListenUnknown = testCase "unknown" $ do
-    let Just addr = address "noexist" Map.empty
+    let addr = case address "noexist" Map.empty of { Just addr -> addr; _ -> error "test_ListenUnknown: unexpected value" }
     assertException
         ((transportError "Unknown address method: \"noexist\"")
             { transportErrorAddress = Just addr
@@ -415,7 +416,7 @@ suite_ListenUnix = testGroup "unix"
 test_ListenUnix_Path :: TestTree
 test_ListenUnix_Path = testCase "path" $ runResourceT $ do
     (_, path) <- allocate getTempPath removeFile
-    let Just addr = address "unix" (Map.fromList
+    let addr = (\case { Just addr -> addr; _ -> error "test_ListenUnix_Path: unexpected value" }) $ address "unix" (Map.fromList
             [ ("path", path)
             ])
     (_, l) <- allocate
@@ -430,7 +431,7 @@ test_ListenUnix_Path = testCase "path" $ runResourceT $ do
 test_ListenUnix_Abstract :: TestTree
 test_ListenUnix_Abstract = testCase "abstract" $ runResourceT $ do
     path <- liftIO getTempPath
-    let Just addr = address "unix" (Map.fromList
+    let addr = (\case { Just addr -> addr; _ -> error "test_ListenUnix_Abstract: unexpected value" }) $ address "unix" (Map.fromList
             [ ("abstract", path)
             ])
     (_, l) <- allocate
@@ -445,7 +446,7 @@ test_ListenUnix_Abstract = testCase "abstract" $ runResourceT $ do
 test_ListenUnix_Tmpdir :: TestTree
 test_ListenUnix_Tmpdir = testCase "tmpdir" $ runResourceT $ do
     tmpdir <- liftIO getTemporaryDirectory
-    let Just addr = address "unix" (Map.fromList
+    let addr = (\case { Just addr -> addr; _ -> error "test_ListenUnix_Tmpdir: unexpected value" }) $ address "unix" (Map.fromList
             [ ("tmpdir", tmpdir)
             ])
     (_, l) <- allocate
@@ -459,7 +460,7 @@ test_ListenUnix_Tmpdir = testCase "tmpdir" $ runResourceT $ do
 
 test_ListenUnix_TooFew :: TestTree
 test_ListenUnix_TooFew = testCase "too-few" $ do
-    let Just addr = address "unix" Map.empty
+    let addr = case address "unix" Map.empty of { Just addr -> addr; _ -> error "test_ListenUnix_TooFew: unexpected value" }
     assertException
         ((transportError "One of 'abstract', 'path', or 'tmpdir' must be specified for the 'unix' transport.")
             { transportErrorAddress = Just addr
@@ -468,7 +469,7 @@ test_ListenUnix_TooFew = testCase "too-few" $ do
 
 test_ListenUnix_TooMany :: TestTree
 test_ListenUnix_TooMany = testCase "too-many" $ do
-    let Just addr = address "unix" (Map.fromList
+    let addr = (\case { Just addr -> addr; _ -> error "test_ListenUnix_TooMany: unexpected value" }) $ address "unix" (Map.fromList
             [ ("path", "foo")
             , ("abstract", "bar")
             ])
@@ -482,7 +483,7 @@ test_ListenUnix_InvalidBind :: TestTree
 test_ListenUnix_InvalidBind = testCase "invalid-bind" $ do
     fdcountBefore <- countFileDescriptors
 
-    let Just addr = address "unix" (Map.fromList
+    let addr = (\case { Just addr -> addr; _ -> error "test_ListenUnix_InvalidBind: unexpected value" }) $ address "unix" (Map.fromList
             [ ("path", "/")
             ])
     assertThrows
@@ -506,7 +507,7 @@ suite_ListenTcp = testGroup "tcp"
 
 test_ListenTcp_IPv4 :: TestTree
 test_ListenTcp_IPv4 = testCase "ipv4" $ runResourceT $ do
-    let Just addr = address "tcp" (Map.fromList
+    let addr = (\case { Just addr -> addr; _ -> error "test_ListenTcp_IPv4: unexpected value" }) $ address "tcp" (Map.fromList
             [ ("family", "ipv4")
             ])
     (_, l) <- allocate
@@ -519,7 +520,7 @@ test_ListenTcp_IPv4 = testCase "ipv4" $ runResourceT $ do
 
 test_ListenTcp_IPv6 :: TestTree
 test_ListenTcp_IPv6 = testCase "ipv6" $ unlessM noIPv6 $ runResourceT $ do
-    let Just addr = address "tcp" (Map.fromList
+    let addr = (\case { Just addr -> addr; _ -> error "test_ListenTcp_IPv6: unexpected value" }) $ address "tcp" (Map.fromList
             [ ("family", "ipv6")
             ])
     (_, l) <- allocate
@@ -532,7 +533,7 @@ test_ListenTcp_IPv6 = testCase "ipv6" $ unlessM noIPv6 $ runResourceT $ do
 
 test_ListenTcp_Unknown :: TestTree
 test_ListenTcp_Unknown = testCase "unknown-family" $ do
-    let Just addr = address "tcp" (Map.fromList
+    let addr = (\case { Just addr -> addr; _ -> error "test_ListenTcp_Unknown: unexpected value" }) $ address "tcp" (Map.fromList
             [ ("family", "noexist")
             , ("port", "1234")
             ])
@@ -544,7 +545,7 @@ test_ListenTcp_Unknown = testCase "unknown-family" $ do
 
 test_ListenTcp_InvalidPort :: TestTree
 test_ListenTcp_InvalidPort = testCase "invalid-port" $ do
-    let Just addr = address "tcp" (Map.fromList
+    let addr = (\case { Just addr -> addr; _ -> error "test_ListenTcp_InvalidPort: unexpected value" }) $ address "tcp" (Map.fromList
             [ ("family", "ipv4")
             , ("port", "123456")
             ])
@@ -558,7 +559,7 @@ test_ListenTcp_InvalidBind :: TestTree
 test_ListenTcp_InvalidBind = testCase "invalid-bind" $ do
     fdcountBefore <- countFileDescriptors
 
-    let Just addr = address "tcp" (Map.fromList
+    let addr = (\case { Just addr -> addr; _ -> error "test_ListenTcp_InvalidBind: unexpected value" }) $ address "tcp" (Map.fromList
             [ ("family", "ipv4")
             , ("port", "1")
             ])
@@ -575,7 +576,7 @@ test_ListenTcp_InvalidBind = testCase "invalid-bind" $ do
 test_AcceptSocket :: TestTree
 test_AcceptSocket = testCase "socket" $ runResourceT $ do
     path <- liftIO getTempPath
-    let Just addr = address "unix" (Map.fromList
+    let addr = (\case { Just addr -> addr; _ -> error "test_AcceptSocket: unexpected value" }) $ address "unix" (Map.fromList
             [ ("abstract", path)
             ])
     (_, listener) <- allocate
@@ -597,7 +598,7 @@ test_AcceptSocket = testCase "socket" $ runResourceT $ do
 test_AcceptSocketClosed :: TestTree
 test_AcceptSocketClosed = testCase "socket-closed" $ do
     path <- getTempPath
-    let Just addr = address "unix" (Map.fromList
+    let addr = (\case { Just addr -> addr; _ -> error "test_AcceptSocketClosed: unexpected value" }) $ address "unix" (Map.fromList
             [ ("abstract", path)
             ])
     listener <- transportListen socketTransportOptions addr

@@ -1,5 +1,4 @@
 -- | X.509 tests.
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 module X509.Tests (x509Tests) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

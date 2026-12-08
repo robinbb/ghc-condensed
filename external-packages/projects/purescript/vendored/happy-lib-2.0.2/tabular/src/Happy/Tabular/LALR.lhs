@@ -304,7 +304,7 @@ Finally, do some fiddling around to get this all in the form we want.
 
 >       intgotos :: [[(Name,Int)]]
 >       newNewSets  :: [Set Lr0Item]
->       (_, ([]:intgotos), newNewSets) =
+>       (intgotos, newNewSets) = (\case { (_, ([]:intgotos), newNewSets) -> (intgotos, newNewSets); _ -> error "addItems: unexpected value" }) $
 >               foldr numberSets (length newOldSets, [[]], []) gotos
 
 > indexInto :: Eq a => Int -> a -> [a] -> Maybe Int
@@ -452,7 +452,8 @@ the spontaneous lookaheads in the right form to begin with (ToDo).
 
 > fold_lookahead :: [(Int,Lr0Item,NameSet)] -> [(Int,Lr0Item,NameSet)]
 > fold_lookahead =
->     map (\cs@(((a,b),_):_) -> (a,b,NameSet.unions $ map snd cs)) .
+>     map (\case cs@(((a,b),_):_) -> (a,b,NameSet.unions $ map snd cs)
+>                _ -> error "fold_lookahead: unexpected value") .
 >     groupBy ((==) `on` fst) .
 >     sortBy (compare `on` fst) .
 >     map (\(a,b,c) -> ((a,b),c))

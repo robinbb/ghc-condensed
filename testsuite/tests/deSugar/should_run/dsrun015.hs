@@ -22,7 +22,7 @@ select :: T -> Int
 select = x
 
 f :: (T,T) -> Int
-f v = let (C {..}, d) = v in Main.x d
+f v = let d = case v of { (C {}, d') -> d'; _ -> error "f: unexpected value" } in Main.x d
 
 mkC a =
     let x = a + 1
@@ -37,8 +37,8 @@ foo x b =
     in  (C{..}, let x = 100 in D{..})
 
 bar a =
-    let (C{..}, d) = a
-    in  (x + y + Main.x d, let D{..} = d in b)
+    let (x, y, d) = case a of { (C{..}, d') -> (x, y, d'); _ -> error "bar: unexpected value" }
+    in  (x + y + Main.x d, let b = case d of { D{b = b'} -> b'; _ -> error "bar: unexpected value" } in b)
 
 main = do
     print $ sumC $ mkC 10

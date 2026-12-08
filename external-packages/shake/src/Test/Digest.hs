@@ -2,6 +2,7 @@
 module Test.Digest(main) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (replicate, (++))
 import Data.Function (($))
@@ -21,15 +22,17 @@ main = testBuild test $ do
         txt <- readFile' "In.txt"
         liftIO $ appendFile out txt
 
-    ["Out1.txt","Out2.txt"] &%> \[out1,out2] -> do
-        txt <- readFile' "In.txt"
-        liftIO $ appendFile out1 txt
-        liftIO $ appendFile out2 txt
+    ["Out1.txt","Out2.txt"] &%> \case [out1,out2] -> do
+                                       txt <- readFile' "In.txt"
+                                       liftIO $ appendFile out1 txt
+                                       liftIO $ appendFile out2 txt
+                                      _ -> error "main: unexpected value"
 
-    ["Bug1.txt","Bug2.txt"] &%> \[out1,out2] -> do
-        need ["Bug3.txt"]
-        writeFile' out1 "X"
-        writeFile' out2 "Y"
+    ["Bug1.txt","Bug2.txt"] &%> \case [out1,out2] -> do
+                                       need ["Bug3.txt"]
+                                       writeFile' out1 "X"
+                                       writeFile' out2 "Y"
+                                      _ -> error "main: unexpected value"
 
     "leaf" ~> pure ()
     "node1.txt" %> \file -> do need ["leaf"]; writeFile' file "x"

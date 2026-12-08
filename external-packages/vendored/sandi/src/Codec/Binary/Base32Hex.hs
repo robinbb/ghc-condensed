@@ -20,6 +20,7 @@ module Codec.Binary.Base32Hex
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)
@@ -161,7 +162,7 @@ encode :: BS.ByteString -> BS.ByteString
 encode bs = first `BS.append` final
     where
         (first, rest) = b32hEncodePart bs
-        Just final = b32hEncodeFinal rest
+        final = case b32hEncodeFinal rest of { Just final -> final; _ -> error "encode: unexpected value" }
 
 -- | Convenience function that combines 'b32h_decode_part' and
 -- 'b32h_decode_final' to decode a complete string.

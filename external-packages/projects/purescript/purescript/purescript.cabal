@@ -430,7 +430,7 @@ test-suite tests
   hs-source-dirs: tests
   main-is: Main.hs
   -- Not a problem for this warning to arise in tests
-  ghc-options: -Wno-incomplete-uni-patterns -Wno-unused-packages
+  ghc-options: -Wno-unused-packages
   build-depends:
     purescript,
     generic-random >=1.5.0.1 && <1.6,

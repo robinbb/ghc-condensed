@@ -84,7 +84,7 @@
     where
        aux_mvs = zip3 mvs (iterate incMove mv) (False:repeat True)
 
-       (QuantumMove _ _ _ brd,last_mv_num,_) = last aux_mvs
+       (brd, last_mv_num) = case last aux_mvs of { (QuantumMove _ _ _ brd,last_mv_num,_) -> (brd, last_mv_num); _ -> error "printTeXResult: unexpected value" }
        text = initText tl
            ++ concat (fst (mapAccumL (pntMove tl) (mv,False) mvs))
            ++ endText tl 

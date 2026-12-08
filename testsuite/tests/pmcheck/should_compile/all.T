@@ -98,7 +98,7 @@ test(
       when(js_arch(), skip) # javascript doesn't support -finfo-table-map yet and yields a warning we don't want to handle here
     ],
     compile,
-    ['-Wincomplete-uni-patterns -finfo-table-map']
+    ['-finfo-table-map']
 )
 
 # Other tests
@@ -129,7 +129,7 @@ test('T19271', [],  compile_fail, [''])
 test('T21761', [],  compile_fail, [''])
 test('T22964', [], compile, [''])
 test('T23445', [], compile, [''])
-test('T24234', [], compile_fail, ['-Wincomplete-uni-patterns'])
+test('T24234', [], compile_fail, [''])
 test('T26400', [], compile_fail, [''])
 test('T26400b', [], compile, [''])
 

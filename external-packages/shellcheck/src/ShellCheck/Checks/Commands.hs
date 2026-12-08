@@ -402,7 +402,8 @@ checkGrepRe = CommandCheck (Basename "grep") check where
         headOrDefault (c:"test") . filter ([c] `isPrefixOf`) $ candidates
       where
         candidates =
-            sampleWords ++ map (\(x:r) -> toUpper x : r) sampleWords
+            sampleWords ++ map (\case (x:r) -> toUpper x : r
+                                      _ -> error "candidates: unexpected value") sampleWords
 
     getSuspiciousRegexWildcard str = case matchRegex suspicious str of
         Just [[c]] | not (str `matches` contra) -> Just c

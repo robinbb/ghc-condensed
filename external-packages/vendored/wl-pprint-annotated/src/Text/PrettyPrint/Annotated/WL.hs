@@ -261,7 +261,8 @@ encloseSep left right sp ds0
 -- (If you want put the commas in front of their elements instead of
 -- at the end, you should use 'tupled' or, in general, 'encloseSep'.)
 punctuate :: Traversable f => Doc a -> f (Doc a) -> f (Doc a)
-punctuate p xs = snd $ mapAccumL (\(d:ds) _ -> (ds, if null ds then d else d <> p)) (toList xs) xs
+punctuate p xs = snd $ mapAccumL (\cases (d:ds) _ -> (ds, if null ds then d else d <> p)
+                                         _ _ -> error "punctuate: unexpected value") (toList xs) xs
 
 -----------------------------------------------------------
 -- high-level combinators

@@ -61,7 +61,6 @@ common common-options
                        -Wcompat
                        -Widentities
                        -Wincomplete-record-updates
-                       -Wincomplete-uni-patterns
                        -Wmissing-deriving-strategies
                        -Wmissing-export-lists
                        -Wpartial-fields

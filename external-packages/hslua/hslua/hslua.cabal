@@ -46,7 +46,6 @@ common common-options
                        -Werror=missing-home-modules
                        -Widentities
                        -Wincomplete-record-updates
-                       -Wincomplete-uni-patterns
                        -Wnoncanonical-monad-instances
                        -Wpartial-fields
                        -Wredundant-constraints

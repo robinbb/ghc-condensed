@@ -41,7 +41,7 @@ do
   ty1 <- [t| C True |]
   ty2 <- [t| C 'False |]
   ClassI _ insts <- reify ''C
-  let [ty2', ty1'] = map getType insts
+  let (ty2', ty1') = case map getType insts of { [ty2', ty1'] -> (ty2', ty1'); _ -> error "unexpected: unexpected value" }
 
   when (ty1 /= ty1') $ failMsg "A" ty1 ty1'
   when (ty2 /= ty2') $ failMsg "B" ty2 ty2'
@@ -51,7 +51,7 @@ do
   ty3 <- [t| D '(True, False) |]
   ty4 <- [t| D (False, True)  |]
   ClassI _ insts <- reify ''D
-  let [ty3', _] = map (withoutSig . getType) insts
+  let ty3' = case map (withoutSig . getType) insts of { [ty3', _] -> ty3'; _ -> error "unexpected: unexpected value" }
 
   when (ty3 /= ty3') $ failMsg "C" ty3 ty3'
   -- The following won't work. See https://gitlab.haskell.org/ghc/ghc/issues/12853
@@ -63,7 +63,7 @@ do
   ty6 <- [t| E [False, True]  |]
 
   ClassI _ insts <- reify ''E
-  let [ty5', ty6'] = map (withoutSig . getType) insts
+  let (ty5', ty6') = case map (withoutSig . getType) insts of { [ty5', ty6'] -> (ty5', ty6'); _ -> error "unexpected: unexpected value" }
 
   when (ty5 /= ty5') $ failMsg "C" ty5 ty5'
   when (ty6 /= ty6') $ failMsg "D" ty6 ty6'

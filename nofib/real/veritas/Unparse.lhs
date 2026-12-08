@@ -4,6 +4,7 @@ temorary unparser - Flagged_Itrms to strings
 
 > import Data.Eq ((==))
 > import Prelude (fromInteger, negate)
+> import Prelude (($))
 > import Prelude (error)
 > import Data.List (concat, map, reverse, (++))
 > import Data.Ord (Ord((>)))
@@ -207,7 +208,7 @@ N.B. Implies needs extended sg
 >	  u0 = Constant ( Univ 0 ) [] []
 >	  extend_sg sg' ( dc : dcl ) = extend_sg ( Extend dc sg' []) dcl
 >	  extend_sg sg' [] = sg'
->	  nm : nmL = case attval Name_Style attL of
+>	  (nm, nmL) = (\case { nm : nmL -> (nm, nmL); _ -> error "nm: unexpected value" }) $ case attval Name_Style attL of
 >		  	 Symbol_Name nm'    -> [ Name " Unexpected Symbol " ]
 >		   	 Datatype_Name nmL' -> nmL'
 >		  	 _ -> error "nm: unexpected value"

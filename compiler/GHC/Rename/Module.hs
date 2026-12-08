@@ -1,7 +1,6 @@
 {-# LANGUAGE MultiWayIf          #-}
 {-# LANGUAGE TypeFamilies        #-}
 
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns   #-}
 
 
 {-
@@ -277,7 +276,7 @@ rnSrcWarnDecls _ []
 
 rnSrcWarnDecls bndr_set decls'
   = do { -- check for duplicates
-       ; mapM_ (\ dups -> let ((L loc rdr) :| (lrdr':_)) = fmap snd dups
+       ; mapM_ (\ dups -> let (loc, rdr, lrdr') = case fmap snd dups of { (L loc rdr) :| (lrdr':_) -> (loc, rdr, lrdr'); _ -> panic "rnSrcWarnDecls: unexpected value" }
                           in addErrAt (locA loc) (TcRnDuplicateWarningDecls lrdr' rdr))
                warn_rdr_dups
        ; pairs_s <- mapM (addLocM rn_deprec) decls

@@ -15,7 +15,6 @@
 {-# LANGUAGE CPP #-}
 
 #if __GLASGOW_HASKELL__ >= 900
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 #endif
 
 module Language.Haskell.ParseMonad(

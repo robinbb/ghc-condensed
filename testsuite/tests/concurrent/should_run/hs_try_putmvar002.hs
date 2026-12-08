@@ -1,6 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 module Main where
 
+import Prelude (error)
 import Data.Function (($))
 import Text.Read (read)
 import System.IO (IO)
@@ -20,6 +21,7 @@ main = do
    case args of
      ["1",n,m] -> experiment2 (read m) (experiment1 (read n))
      ["2",n,m] -> experiment2 (read m) (experiment1FE (read n))
+     _ -> error "main: unexpected arguments"
 
 -- -----------------------------------------------------------------------------
 

@@ -3,5 +3,5 @@ Or5: Uncaught exception ghc-internal:GHC.Internal.Exception.ErrorCall:
 no backtracking
 
 HasCallStack backtrace:
-  error, called at Or5.hs:72:8 in main:Main
+  error, called at Or5.hs:76:8 in main:Main
 

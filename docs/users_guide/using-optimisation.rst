@@ -912,7 +912,7 @@ as such you shouldn't need to set any of them explicitly. A flag
 
     Maximum number of unmatched patterns to be shown in the error for a
     non-exhaustive match (see :ref:`incomplete patterns <incomplete-patterns>`)
-    and in the warnings of :ghc-flag:`-Wincomplete-uni-patterns`.
+    and in the warnings of :ghc-flag:`-Wincomplete-record-updates`.
 
 .. ghc-flag:: -fmax-simplifier-iterations=⟨n⟩
     :shortdesc: *default: 4.* Set the max iterations for the simplifier.

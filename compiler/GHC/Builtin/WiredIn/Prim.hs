@@ -6,7 +6,6 @@ Wired-in knowledge about primitive types
 -}
 
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 -- | This module defines TyCons that can't be expressed in Haskell.
 --   They are all, therefore, wired-in TyCons.  C.f module "GHC.Builtin.WiredIn.Types"
@@ -148,7 +147,7 @@ import GHC.Builtin.KnownKeys
 import GHC.Builtin.Modules( gHC_PRIM )
 
 import GHC.Utils.Misc ( changeLast )
-import GHC.Utils.Panic ( assertPpr )
+import GHC.Utils.Panic ( assertPpr, panic )
 import GHC.Utils.Outputable
 
 import GHC.Data.FastString
@@ -462,16 +461,16 @@ alphaTyVars :: [TyVar]
 alphaTyVars = mkTemplateTyVars $ repeat liftedTypeKind
 
 alphaTyVar, betaTyVar, gammaTyVar, deltaTyVar :: TyVar
-(alphaTyVar:betaTyVar:gammaTyVar:deltaTyVar:_) = alphaTyVars
+(alphaTyVar, betaTyVar, gammaTyVar, deltaTyVar) = case alphaTyVars of { alphaTyVar:betaTyVar:gammaTyVar:deltaTyVar:_ -> (alphaTyVar, betaTyVar, gammaTyVar, deltaTyVar); _ -> error "alphaTyVar: unexpected value" }
 
 alphaTyVarSpec, betaTyVarSpec, gammaTyVarSpec, deltaTyVarSpec :: TyVarBinder
-(alphaTyVarSpec:betaTyVarSpec:gammaTyVarSpec:deltaTyVarSpec:_) = mkTyVarBinders Specified alphaTyVars
+(alphaTyVarSpec, betaTyVarSpec, gammaTyVarSpec, deltaTyVarSpec) = case mkTyVarBinders Specified alphaTyVars of { alphaTyVarSpec:betaTyVarSpec:gammaTyVarSpec:deltaTyVarSpec:_ -> (alphaTyVarSpec, betaTyVarSpec, gammaTyVarSpec, deltaTyVarSpec); _ -> error "alphaTyVarSpec: unexpected value" }
 
 alphaConstraintTyVars :: [TyVar]
 alphaConstraintTyVars = mkTemplateTyVars $ repeat constraintKind
 
 alphaConstraintTyVar :: TyVar
-(alphaConstraintTyVar:_) = alphaConstraintTyVars
+alphaConstraintTyVar = case alphaConstraintTyVars of { alphaConstraintTyVar:_ -> alphaConstraintTyVar; _ -> error "alphaConstraintTyVar: unexpected value" }
 
 alphaConstraintTy :: Type
 alphaConstraintTy = mkTyVarTy alphaConstraintTyVar
@@ -479,22 +478,24 @@ alphaConstraintTy = mkTyVarTy alphaConstraintTyVar
 alphaTys :: [Type]
 alphaTys = mkTyVarTys alphaTyVars
 alphaTy, betaTy, gammaTy, deltaTy :: Type
-(alphaTy:betaTy:gammaTy:deltaTy:_) = alphaTys
+(alphaTy, betaTy, gammaTy, deltaTy) = case alphaTys of { alphaTy:betaTy:gammaTy:deltaTy:_ -> (alphaTy, betaTy, gammaTy, deltaTy); _ -> error "alphaTy: unexpected value" }
 
 alphaTyVarsUnliftedRep :: [TyVar]
 alphaTyVarsUnliftedRep = mkTemplateTyVars $ repeat unliftedTypeKind
 
 alphaTyVarUnliftedRep :: TyVar
-(alphaTyVarUnliftedRep:_) = alphaTyVarsUnliftedRep
+alphaTyVarUnliftedRep = case alphaTyVarsUnliftedRep of { alphaTyVarUnliftedRep:_ -> alphaTyVarUnliftedRep; _ -> error "alphaTyVarUnliftedRep: unexpected value" }
 
 alphaTysUnliftedRep :: [Type]
 alphaTysUnliftedRep = mkTyVarTys alphaTyVarsUnliftedRep
 alphaTyUnliftedRep :: Type
-(alphaTyUnliftedRep:_) = alphaTysUnliftedRep
+alphaTyUnliftedRep = case alphaTysUnliftedRep of { alphaTyUnliftedRep:_ -> alphaTyUnliftedRep; _ -> error "alphaTyUnliftedRep: unexpected value" }
 
 runtimeRep1TyVar, runtimeRep2TyVar, runtimeRep3TyVar :: TyVar
-(runtimeRep1TyVar : runtimeRep2TyVar : runtimeRep3TyVar : _)
-  = drop 16 (mkTemplateTyVars (repeat runtimeRepTy))  -- selects 'q','r'
+(runtimeRep1TyVar, runtimeRep2TyVar, runtimeRep3TyVar)
+  = case drop 16 (mkTemplateTyVars (repeat runtimeRepTy)) of  -- selects 'q','r'
+      q : r : s : _ -> (q, r, s)
+      _ -> panic "runtimeRepTyVars"
 
 runtimeRep1TyVarInf, runtimeRep2TyVarInf :: TyVarBinder
 runtimeRep1TyVarInf = mkTyVarBinder Inferred runtimeRep1TyVar
@@ -508,10 +509,12 @@ openAlphaTyVar, openBetaTyVar, openGammaTyVar :: TyVar
 -- alpha :: TYPE r1
 -- beta  :: TYPE r2
 -- gamma :: TYPE r3
-[openAlphaTyVar,openBetaTyVar,openGammaTyVar]
-  = mkTemplateTyVars [ mk_TYPE_app runtimeRep1Ty
-                     , mk_TYPE_app runtimeRep2Ty
-                     , mk_TYPE_app runtimeRep3Ty]
+(openAlphaTyVar, openBetaTyVar, openGammaTyVar)
+  = case mkTemplateTyVars [ mk_TYPE_app runtimeRep1Ty
+                          , mk_TYPE_app runtimeRep2Ty
+                          , mk_TYPE_app runtimeRep3Ty] of
+      [a, b, c] -> (a, b, c)
+      _ -> panic "openTyVars"
 
 openAlphaTyVarSpec, openBetaTyVarSpec, openGammaTyVarSpec :: TyVarBinder
 openAlphaTyVarSpec = mkTyVarBinder Specified openAlphaTyVar
@@ -524,8 +527,10 @@ openBetaTy  = mkTyVarTy openBetaTyVar
 openGammaTy = mkTyVarTy openGammaTyVar
 
 levity1TyVar, levity2TyVar :: TyVar
-(levity2TyVar : levity1TyVar : _) -- NB: levity2TyVar before levity1TyVar
-  = drop 10 (mkTemplateTyVars (repeat levityTy)) -- selects 'k', 'l'
+(levity2TyVar, levity1TyVar) -- NB: levity2TyVar before levity1TyVar
+  = case drop 10 (mkTemplateTyVars (repeat levityTy)) of -- selects 'k', 'l'
+      k : l : _ -> (k, l)
+      _ -> panic "levityTyVars"
 -- The ordering of levity2TyVar before levity1TyVar is chosen so that
 -- the more common levity1TyVar uses the levity variable 'l'.
 
@@ -538,7 +543,7 @@ levity1Ty = mkTyVarTy levity1TyVar
 levity2Ty = mkTyVarTy levity2TyVar
 
 levPolyAlphaTyVar, levPolyBetaTyVar :: TyVar
-[levPolyAlphaTyVar, levPolyBetaTyVar] =
+(levPolyAlphaTyVar, levPolyBetaTyVar) = (\case { [levPolyAlphaTyVar, levPolyBetaTyVar] -> (levPolyAlphaTyVar, levPolyBetaTyVar); _ -> error "levPolyAlphaTyVar: unexpected value" }) $
   mkTemplateTyVars
     [ mk_TYPE_app (mkTyConApp boxedRepDataConTyCon [levity1Ty])
     , mk_TYPE_app (mkTyConApp boxedRepDataConTyCon [levity2Ty])]
@@ -554,8 +559,10 @@ levPolyAlphaTy = mkTyVarTy levPolyAlphaTyVar
 levPolyBetaTy  = mkTyVarTy levPolyBetaTyVar
 
 multiplicityTyVar1, multiplicityTyVar2  :: TyVar
-(multiplicityTyVar1 : multiplicityTyVar2 : _)
-   = drop 13 (mkTemplateTyVars (repeat multiplicityTy))  -- selects 'n', 'm'
+(multiplicityTyVar1, multiplicityTyVar2)
+   = case drop 13 (mkTemplateTyVars (repeat multiplicityTy)) of  -- selects 'n', 'm'
+       n : m : _ -> (n, m)
+       _ -> panic "multiplicityTyVars"
 
 
 {-

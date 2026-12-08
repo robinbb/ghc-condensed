@@ -430,7 +430,8 @@ showThings a s z xs = a ++ intercalate ", " (map s xs) ++ z
 vectorToBytes :: Vector Value -> BS.ByteString
 vectorToBytes = BS.pack
               . Data.Vector.toList
-              . Data.Vector.map (\(ValueAtom (AtomWord8 x)) -> x)
+              . Data.Vector.map (\case (ValueAtom (AtomWord8 x)) -> x
+                                       _ -> error "vectorToBytes: unexpected value")
 
 instance Show Variant where
     showsPrec d (Variant x) = showParen (d > 10) $

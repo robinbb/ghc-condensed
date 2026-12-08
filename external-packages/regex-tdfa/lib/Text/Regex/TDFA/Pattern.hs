@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -fno-warn-incomplete-uni-patterns #-}
 
 -- | This "Text.Regex.TDFA.Pattern" module provides the 'Pattern' data
 -- type and its subtypes.  This 'Pattern' type is used to represent
@@ -20,7 +19,7 @@ module Text.Regex.TDFA.Pattern
     ,starTrans',simplify',dfsPattern
     ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
 import Data.List (all, concat, concatMap, elem, filter, foldl, foldr,
                   length, map, replicate, span, take, (++))
@@ -161,9 +160,11 @@ instance Show PatternSet where
     in shows charSpec
        . showsPrec i scc' . showsPrec i sce' . showsPrec i sec'
        . if '-' `elem` special then showChar '-' else id
-    where byRange xAll@(~(x:xs))
+    where byRange xAll
             | length xAll <=3 = xAll
-            | otherwise       = groupRange x 1 xs
+            | otherwise       = case xAll of
+                                  x:xs -> groupRange x 1 xs
+                                  _ -> error "byRange: unexpected value"
           groupRange x n (y:ys) = if (fromEnum y)-(fromEnum x) == n then groupRange x (succ n) ys
                                   else (if n <=3 then take n [x..]
                                         else x:'-':(toEnum (pred n+fromEnum x)):[]) ++ groupRange y 1 ys

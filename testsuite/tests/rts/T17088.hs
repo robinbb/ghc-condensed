@@ -6,6 +6,7 @@ module Main (main) where
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (head, map, reverse, take)
 import Data.Bool (otherwise)
@@ -83,7 +84,7 @@ publicKeyStream
 main :: IO ()
 main = do
   let !pubK = head publicKeyStream
-  let (!k1) : _ = [ pk
+  let k1 = (\case { (!k1) : _ -> k1; _ -> error "main: unexpected value" }) $ [ pk
                   | pk <- reverse publicKeyStream
                   , bytesEq pk pubK
                   ]

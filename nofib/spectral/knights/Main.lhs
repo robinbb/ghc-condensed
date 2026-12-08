@@ -11,6 +11,7 @@ module Main(main) where
 %%%%%%%%%%%%%%%%%% I M P O R T S  /  T Y P E   D E F S %%%%%%%%%%%%%%
 \begin{code}
 import Prelude (fromInteger, negate)
+import Prelude (error)
 import Data.List (foldr, length, map, take, zip, zipWith, (++))
 import Data.Bool (Bool(True), otherwise, (&&))
 import Data.Function (($), (.))
@@ -62,7 +63,7 @@ printTour::[[Char]] -> [Char]
 printTour ss
    = pp (take number (depthSearch (root size) grow isFinished))
      where
-        [size,number]     = map (strToInt 0) ss
+        (size, number) = case map (strToInt 0) ss of { [size,number] -> (size, number); _ -> error "printTour: unexpected value" }
 	strToInt y []     = y
 	strToInt y (x:xs) = strToInt (10*y+(fromEnum x - fromEnum '0')) xs
 	pp []		  = []

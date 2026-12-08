@@ -5,6 +5,7 @@ module Text.XmlHtml.CursorTests (cursorTests) where
 import Control.Monad ((>>), (>>=))
 import Data.String (fromString)
 import Prelude (fromInteger, negate)
+import Prelude (error)
 
 import Data.List (all, map)
 import Data.Bool (Bool(False, True), not)
@@ -118,9 +119,9 @@ cursorNavigation :: Assertion
 cursorNavigation = do
     let r = fromNode cursorTestTree
 
-    let Just e1 = firstChild r
-    let Just e2 = getChild 1 r
-    let Just e3 = lastChild r
+    let e1 = case firstChild r of { Just e1 -> e1; _ -> error "cursorNavigation: unexpected value" }
+    let e2 = case getChild 1 r of { Just e2 -> e2; _ -> error "cursorNavigation: unexpected value" }
+    let e3 = case lastChild r of { Just e3 -> e3; _ -> error "cursorNavigation: unexpected value" }
 
     assertBool "rootElem" $ isElement (current r)
     assertBool "parent of root" $ isNothing (parent r)
@@ -134,27 +135,27 @@ cursorNavigation = do
     assertBool "lastChild "      $
         getAttribute "name" (current e3) == Just "camille"
 
-    do let Just a = lastChild e2
+    do let a = case lastChild e2 of { Just a -> a; _ -> error "cursorNavigation: unexpected value" }
        assertBool "firstChild on empty element" $ isNothing (firstChild a)
        assertBool "getChild on empty element"   $ isNothing (getChild 0 a)
        assertBool "lastChild on empty element"  $ isNothing (lastChild a)
 
-    do let Just a = right e1
-       let Just b = right a
+    do let a = case right e1 of { Just a -> a; _ -> error "cursorNavigation: unexpected value" }
+       let b = case right a of { Just b -> b; _ -> error "cursorNavigation: unexpected value" }
        assertBool "two paths #1" $ a == e2
        assertBool "two paths #2" $ b == e3
        assertBool "right off end" $ isNothing (right b)
 
-       let Just c = left e3
-       let Just d = left e2
+       let c = case left e3 of { Just c -> c; _ -> error "cursorNavigation: unexpected value" }
+       let d = case left e2 of { Just d -> d; _ -> error "cursorNavigation: unexpected value" }
        assertBool "two paths #3" $ c == e2
        assertBool "two paths #4" $ d == e1
        assertBool  "left off end" $ isNothing (left d)
 
-    do let Just r1 = parent e2
+    do let r1 = case parent e2 of { Just r1 -> r1; _ -> error "cursorNavigation: unexpected value" }
        assertEqual "child -> parent" (current r) (current r1)
 
-    do let Just cmt = firstChild e2
+    do let cmt = case firstChild e2 of { Just cmt -> cmt; _ -> error "cursorNavigation: unexpected value" }
        assertBool  "topNode"  $ tagName (topNode cmt) == Just "department"
        assertBool  "topNodes" $ map tagName (topNodes cmt) == [ Just "department" ]
 
@@ -163,14 +164,14 @@ cursorNavigation = do
 
     do assertBool "nextDF down" $ nextDF r == Just e1
 
-       let Just cmt = firstChild e2
+       let cmt = case firstChild e2 of { Just cmt -> cmt; _ -> error "cursorNavigation: unexpected value" }
        assertBool "nextDF right" $ nextDF cmt == right cmt
 
-       let Just em = lastChild e2
+       let em = case lastChild e2 of { Just em -> em; _ -> error "cursorNavigation: unexpected value" }
        assertBool "nextDF up-right" $ nextDF em == Just e3
        
-       let Just pelem = lastChild e3
-       let Just ptext = lastChild pelem
+       let pelem = case lastChild e3 of { Just pelem -> pelem; _ -> error "cursorNavigation: unexpected value" }
+       let ptext = case lastChild pelem of { Just ptext -> ptext; _ -> error "cursorNavigation: unexpected value" }
        assertBool "nextDF end" $ isNothing (nextDF ptext)
 
 
@@ -178,9 +179,9 @@ cursorSearch :: Assertion
 cursorSearch = do
     let r = fromNode cursorTestTree
 
-    let Just e1 = findChild isFirst r
-    let Just e2 = findChild ((==(Just "bob")) . getAttribute "name" .  current) r
-    let Just e3 = findChild isLast r
+    let e1 = case findChild isFirst r of { Just e1 -> e1; _ -> error "cursorSearch: unexpected value" }
+    let e2 = case findChild ((==(Just "bob")) . getAttribute "name" .  current) r of { Just e2 -> e2; _ -> error "cursorSearch: unexpected value" }
+    let e3 = case findChild isLast r of { Just e3 -> e3; _ -> error "cursorSearch: unexpected value" }
 
     assertBool "findChild isFirst" $
         getAttribute "name" (current e1) == Just "alice"
@@ -204,13 +205,13 @@ cursorMutation :: Assertion
 cursorMutation = do
     let r = fromNode cursorTestTree
 
-    let Just e1 = firstChild r
-    let Just e2 = right e1
-    let Just e3 = lastChild r
+    let e1 = case firstChild r of { Just e1 -> e1; _ -> error "cursorMutation: unexpected value" }
+    let e2 = case right e1 of { Just e2 -> e2; _ -> error "cursorMutation: unexpected value" }
+    let e3 = case lastChild r of { Just e3 -> e3; _ -> error "cursorMutation: unexpected value" }
 
-    do let Just cmt = firstChild e2
+    do let cmt = case firstChild e2 of { Just cmt -> cmt; _ -> error "cursorMutation: unexpected value" }
        let cmt'     = setNode (Comment "Not my friend any more") cmt
-       let Just e2' = parent cmt'
+       let e2' = case parent cmt' of { Just e2' -> e2'; _ -> error "cursorMutation: unexpected value" }
        assertBool "setNode" $ current e2' ==
             Element "employee" [("name", "bob")] [
                 Comment "Not my friend any more",
@@ -233,9 +234,9 @@ cursorMutation = do
 cursorInsertion :: Assertion
 cursorInsertion = do
     let r            = fromNode cursorTestTree
-    let Just alice   = firstChild r
-    let Just bob     = getChild 1 r
-    let Just camille = lastChild r
+    let alice = case firstChild r of { Just alice -> alice; _ -> error "cursorInsertion: unexpected value" }
+    let bob = case getChild 1 r of { Just bob -> bob; _ -> error "cursorInsertion: unexpected value" }
+    let camille = case lastChild r of { Just camille -> camille; _ -> error "cursorInsertion: unexpected value" }
 
     let fred = Element "employee" [("name", "fred")] []
 
@@ -244,19 +245,19 @@ cursorInsertion = do
        assertBool "insertLeft leaves cursor" $
             getAttribute "name" (current ins) == Just "bob"
 
-       let Just a = findLeft isFirst ins
+       let a = case findLeft isFirst ins of { Just a -> a; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertLeft 1" $
             getAttribute "name" (current a) == Just "alice"
 
-       let Just b = right a
+       let b = case right a of { Just b -> b; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertLeft 2" $
             getAttribute "name" (current b) == Just "fred"
 
-       let Just c = right b
+       let c = case right b of { Just c -> c; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertLeft 3" $
             getAttribute "name" (current c) == Just "bob"
 
-       let Just d = right c
+       let d = case right c of { Just d -> d; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertLeft 4" $
             getAttribute "name" (current d) == Just "camille"
 
@@ -265,7 +266,7 @@ cursorInsertion = do
        assertBool "insertLeft firstChild" $
             getAttribute "name" (current ins) == Just "alice"
 
-       let Just a = findLeft isFirst ins
+       let a = case findLeft isFirst ins of { Just a -> a; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertLeft firstChild 1" $
             getAttribute "name" (current a) == Just "fred"
 
@@ -274,19 +275,19 @@ cursorInsertion = do
        assertBool "insertRight leaves cursor" $
             getAttribute "name" (current ins) == Just "alice"
 
-       let Just a = findRight isLast ins
+       let a = case findRight isLast ins of { Just a -> a; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertRight 1" $
             getAttribute "name" (current a) == Just "camille"
 
-       let Just b = left a
+       let b = case left a of { Just b -> b; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertRight 2" $
             getAttribute "name" (current b) == Just "bob"
 
-       let Just c = left b
+       let c = case left b of { Just c -> c; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertRight 3" $
             getAttribute "name" (current c) == Just "fred"
 
-       let Just d = left c
+       let d = case left c of { Just d -> d; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertRight 4" $
             getAttribute "name" (current d) == Just "alice"
 
@@ -295,7 +296,7 @@ cursorInsertion = do
        assertBool "insertRight lastChild" $
             getAttribute "name" (current ins) == Just "camille"
 
-       let Just a = findRight isLast ins
+       let a = case findRight isLast ins of { Just a -> a; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertRight lastChild 1" $
             getAttribute "name" (current a) == Just "fred"
 
@@ -307,15 +308,15 @@ cursorInsertion = do
        assertBool "insertManyLeft leaves cursor" $
             getAttribute "name" (current ins) == Just "camille"
 
-       let Just a = left ins
+       let a = case left ins of { Just a -> a; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertManyLeft 1" $
             getAttribute "name" (current a) == Just "mary"
 
-       let Just b = left a
+       let b = case left a of { Just b -> b; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertManyLeft 2" $
             getAttribute "name" (current b) == Just "fred"
 
-       let Just c = left b
+       let c = case left b of { Just c -> c; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertManyLeft 3" $
             getAttribute "name" (current c) == Just "bob"
 
@@ -324,45 +325,45 @@ cursorInsertion = do
        assertBool "insertManyRight leaves cursor" $
             getAttribute "name" (current ins) == Just "alice"
 
-       let Just a = right ins
+       let a = case right ins of { Just a -> a; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertManyRight 1" $
             getAttribute "name" (current a) == Just "fred"
 
-       let Just b = right a
+       let b = case right a of { Just b -> b; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertManyRight 2" $
             getAttribute "name" (current b) == Just "mary"
 
-       let Just c = right b
+       let c = case right b of { Just c -> c; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertManyRight 3" $
             getAttribute "name" (current c) == Just "bob"
 
     -- insertFirstChild and insertLastChild
-    do let Just ins1 = insertFirstChild fred r
-       let Just ins2 = insertLastChild mary ins1
+    do let ins1 = case insertFirstChild fred r of { Just ins1 -> ins1; _ -> error "cursorInsertion: unexpected value" }
+       let ins2 = case insertLastChild mary ins1 of { Just ins2 -> ins2; _ -> error "cursorInsertion: unexpected value" }
 
-       let Just a = firstChild ins2
+       let a = case firstChild ins2 of { Just a -> a; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insert children 1" $
             getAttribute "name" (current a) == Just "fred"
 
-       let Just b = right a
+       let b = case right a of { Just b -> b; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insert children 2" $
             getAttribute "name" (current b) == Just "alice"
 
-       let Just c = right b
+       let c = case right b of { Just c -> c; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insert children 3" $
             getAttribute "name" (current c) == Just "bob"
 
-       let Just d = right c
+       let d = case right c of { Just d -> d; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insert children 4" $
             getAttribute "name" (current d) == Just "camille"
 
-       let Just e = right d
+       let e = case right d of { Just e -> e; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insert children 5" $
             getAttribute "name" (current e) == Just "mary"
        assertBool "insert children 6" $ isLast e
 
     -- non-element insertFirstChild and insertLastChild
-    do let Just cmt = firstChild bob
+    do let cmt = case firstChild bob of { Just cmt -> cmt; _ -> error "cursorInsertion: unexpected value" }
        assertBool "non-elem insertFirstChild" $
             insertFirstChild fred cmt == Nothing
        assertBool "non-elem insertLastChild" $
@@ -373,57 +374,57 @@ cursorInsertion = do
             insertManyLastChild new cmt == Nothing
 
     -- insertManyFirstChild
-    do let Just ins = insertManyFirstChild new r
+    do let ins = case insertManyFirstChild new r of { Just ins -> ins; _ -> error "cursorInsertion: unexpected value" }
 
-       let Just a = firstChild ins
+       let a = case firstChild ins of { Just a -> a; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertManyFirstChild 1" $
             getAttribute "name" (current a) == Just "fred"
 
-       let Just b = right a
+       let b = case right a of { Just b -> b; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertManyFirstChild 2" $
             getAttribute "name" (current b) == Just "mary"
 
-       let Just c = right b
+       let c = case right b of { Just c -> c; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertManyFirstChild 3" $
             getAttribute "name" (current c) == Just "alice"
 
-       let Just d = right c
+       let d = case right c of { Just d -> d; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertManyFirstChild 4" $
             getAttribute "name" (current d) == Just "bob"
 
-       let Just e = right d
+       let e = case right d of { Just e -> e; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertManyFirstChild 5" $
             getAttribute "name" (current e) == Just "camille"
        assertBool "insertManyFirstChild 6" $ isLast e
 
 
     -- insertManyLastChild
-    do let Just ins = insertManyLastChild new r
+    do let ins = case insertManyLastChild new r of { Just ins -> ins; _ -> error "cursorInsertion: unexpected value" }
 
-       let Just a = firstChild ins
+       let a = case firstChild ins of { Just a -> a; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertManyFirstChild 1" $
             getAttribute "name" (current a) == Just "alice"
 
-       let Just b = right a
+       let b = case right a of { Just b -> b; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertManyFirstChild 2" $
             getAttribute "name" (current b) == Just "bob"
 
-       let Just c = right b
+       let c = case right b of { Just c -> c; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertManyFirstChild 3" $
             getAttribute "name" (current c) == Just "camille"
 
-       let Just d = right c
+       let d = case right c of { Just d -> d; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertManyFirstChild 4" $
             getAttribute "name" (current d) == Just "fred"
 
-       let Just e = right d
+       let e = case right d of { Just e -> e; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertManyFirstChild 5" $
             getAttribute "name" (current e) == Just "mary"
        assertBool "insertManyFirstChild 6" $ isLast e
 
     -- insertGoLeft from middle
     do let ins    = insertGoLeft fred bob
-       let Just a = right ins
+       let a = case right ins of { Just a -> a; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertGoLeft 1" $
             getAttribute "name" (current ins) == Just "fred"
        assertBool "insertGoLeft 2" $
@@ -431,7 +432,7 @@ cursorInsertion = do
 
     -- insertGoLeft from end
     do let ins    = insertGoLeft fred alice
-       let Just a = right ins
+       let a = case right ins of { Just a -> a; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertGoLeft 3" $
             getAttribute "name" (current ins) == Just "fred"
        assertBool "insertGoLeft 4" $
@@ -439,7 +440,7 @@ cursorInsertion = do
 
     -- insertGoRight from middle
     do let ins    = insertGoRight fred bob
-       let Just a = left ins
+       let a = case left ins of { Just a -> a; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertGoRight 1" $
             getAttribute "name" (current ins) == Just "fred"
        assertBool "insertGoRight 2" $
@@ -447,7 +448,7 @@ cursorInsertion = do
 
     -- insertGoRight from end
     do let ins    = insertGoRight fred camille
-       let Just a = left ins
+       let a = case left ins of { Just a -> a; _ -> error "cursorInsertion: unexpected value" }
        assertBool "insertGoRight 3" $
             getAttribute "name" (current ins) == Just "fred"
        assertBool "insertGoRight 4" $
@@ -457,13 +458,13 @@ cursorInsertion = do
 cursorDeletion :: Assertion
 cursorDeletion = do
     let r = fromNode cursorTestTree
-    let Just alice   = firstChild r
-    let Just bob     = getChild 1 r
-    let Just camille = lastChild r
+    let alice = case firstChild r of { Just alice -> alice; _ -> error "cursorDeletion: unexpected value" }
+    let bob = case getChild 1 r of { Just bob -> bob; _ -> error "cursorDeletion: unexpected value" }
+    let camille = case lastChild r of { Just camille -> camille; _ -> error "cursorDeletion: unexpected value" }
 
     -- removeLeft success
-    do let Just (n,del) = removeLeft bob
-       let [b,c] = siblings del
+    do let (n, del) = case removeLeft bob of { Just (n,del) -> (n, del); _ -> error "cursorDeletion: unexpected value" }
+       let (b, c) = case siblings del of { [b,c] -> (b, c); _ -> error "cursorDeletion: unexpected value" }
        assertBool "removeLeft node1" $ getAttribute "name" n == Just "alice"
        assertBool "removeLeft node2" $ getAttribute "name" b == Just "bob"
        assertBool "removeLeft node3" $ getAttribute "name" c == Just "camille"
@@ -472,8 +473,8 @@ cursorDeletion = do
     do assertBool "removeLeft failure" $ isNothing (removeLeft alice)
 
     -- removeRight success
-    do let Just (n,del) = removeRight bob
-       let [a,b] = siblings del
+    do let (n, del) = case removeRight bob of { Just (n,del) -> (n, del); _ -> error "cursorDeletion: unexpected value" }
+       let (a, b) = case siblings del of { [a,b] -> (a, b); _ -> error "cursorDeletion: unexpected value" }
        assertBool "removeLeft node1" $ getAttribute "name" a == Just "alice"
        assertBool "removeLeft node2" $ getAttribute "name" b == Just "bob"
        assertBool "removeLeft node3" $ getAttribute "name" n == Just "camille"
@@ -482,8 +483,8 @@ cursorDeletion = do
     do assertBool "removeLeft failure" $ isNothing (removeRight camille)
 
     -- removeGoLeft success
-    do let Just del = removeGoLeft bob
-       let Just c   = right del
+    do let del = case removeGoLeft bob of { Just del -> del; _ -> error "cursorDeletion: unexpected value" }
+       let c = case right del of { Just c -> c; _ -> error "cursorDeletion: unexpected value" }
        assertBool "removeGoLeft 1" $
             getAttribute "name" (current del) == Just "alice"
        assertBool "removeGoLeft 2" $
@@ -493,8 +494,8 @@ cursorDeletion = do
     do assertBool "removeGoLeft failure" $ isNothing (removeGoLeft alice)
 
     -- removeGoRight success
-    do let Just del = removeGoRight bob
-       let Just a   = left del
+    do let del = case removeGoRight bob of { Just del -> del; _ -> error "cursorDeletion: unexpected value" }
+       let a = case left del of { Just a -> a; _ -> error "cursorDeletion: unexpected value" }
        assertBool "removeGoRight 1" $
             getAttribute "name" (current del) == Just "camille"
        assertBool "removeGoRight 2" $
@@ -504,8 +505,8 @@ cursorDeletion = do
     do assertBool "removeGoRight failure" $ isNothing (removeGoRight camille)
 
     -- removeGoUp success
-    do let Just del = removeGoUp bob
-       let [a,c]    = childNodes (current del)
+    do let del = case removeGoUp bob of { Just del -> del; _ -> error "cursorDeletion: unexpected value" }
+       let (a, c) = case childNodes (current del) of { [a,c] -> (a, c); _ -> error "cursorDeletion: unexpected value" }
        assertBool "removeGoUp 1" $ getAttribute "name" a == Just "alice"
        assertBool "removeGoUp 2" $ getAttribute "name" c == Just "camille"
 

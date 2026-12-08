@@ -307,5 +307,6 @@ Testing...
 >test n = fibSort (randoms n) == fibSort' (randoms n)
 
 >--partain
->main = getArgs >>= \ [n] ->
->	putStr (show (test (read n)))
+>main = getArgs >>= \case [n] ->
+>                            putStr (show (test (read n)))
+>                         _ -> error "main: unexpected value"

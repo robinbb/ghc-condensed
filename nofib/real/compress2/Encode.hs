@@ -2,6 +2,7 @@ module Encode (CodeEvent(..), encode, maxBits)
 where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Bool (otherwise, (&&))
 import Data.Char (Char)
@@ -69,7 +70,7 @@ encode' c@(CS bo ci cp ra nx cg) t sizes input
        encode' (CS (bo+s) (ci+i) cp ra (nx+1) cg) t' ss input')
        (code_string_rw (input, 0, 0) nx t)
   where
-  (s:ss) = sizes
+  (s, ss) = case sizes of { s:ss -> (s, ss); _ -> error "encode': unexpected value" }
   cg' = let val = ((cg - 1) * 2) + 1 in
              if val == maxmaxCode then 0 else val
 

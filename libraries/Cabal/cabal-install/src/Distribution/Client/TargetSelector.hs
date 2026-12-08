@@ -3,7 +3,6 @@
 {-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE RecordWildCards #-}
 -- TODO
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 -----------------------------------------------------------------------------
 
@@ -763,7 +762,7 @@ disambiguateTargetSelectors matcher matchInput exactMatch matchResults =
             ( originalMatch
             , [ (forgetFileStatus rendering, matches)
               | rendering <- matchRenderings
-              , let Match m _ matches =
+              , let (m, matches) = (\case { Match m _ matches -> (m, matches); _ -> error "results: unexpected value" }) $
                       memoisedMatches Map.! rendering
               , m /= Inexact
               ]
@@ -1104,9 +1103,12 @@ syntaxForm1File ps =
   -- all the other forms we don't require that.
   syntaxForm1 render $ \str1 fstatus1 ->
     expecting "file" str1 $ do
-      (pkgfile, ~KnownPackage{pinfoId, pinfoComponents}) <-
+      (pkgfile, kpkg) <-
         -- always returns the KnownPackage case
         matchPackageDirectoryPrefix ps fstatus1
+      let (pinfoId, pinfoComponents) = case kpkg of
+            KnownPackage{pinfoId = i, pinfoComponents = c} -> (i, c)
+            _ -> error "syntaxForm1File: unexpected value"
       orNoThingIn "package" (prettyShow (packageName pinfoId)) $ do
         (filepath, c) <- matchComponentFile pinfoComponents pkgfile
         return (TargetComponent pinfoId (cinfoName c) (FileTarget filepath))
@@ -1722,20 +1724,23 @@ syntaxForm7 :: Renderer -> Match7 -> Syntax
 syntaxForm1 render f =
   Syntax QL1 match render
   where
-    match = \(TargetStringFileStatus1 str1 fstatus1) ->
-      f str1 fstatus1
+    match = \case (TargetStringFileStatus1 str1 fstatus1) ->
+                   f str1 fstatus1
+                  _ -> error "match: unexpected value"
 
 syntaxForm2 render f =
   Syntax QL2 match render
   where
-    match = \(TargetStringFileStatus2 str1 fstatus1 str2) ->
-      f str1 fstatus1 str2
+    match = \case (TargetStringFileStatus2 str1 fstatus1 str2) ->
+                   f str1 fstatus1 str2
+                  _ -> error "match: unexpected value"
 
 syntaxForm3 render f =
   Syntax QL3 match render
   where
-    match = \(TargetStringFileStatus3 str1 fstatus1 str2 str3) ->
-      f str1 fstatus1 str2 str3
+    match = \case (TargetStringFileStatus3 str1 fstatus1 str2 str3) ->
+                   f str1 fstatus1 str2 str3
+                  _ -> error "match: unexpected value"
 
 syntaxForm4 render f =
   Syntax QLFull match render

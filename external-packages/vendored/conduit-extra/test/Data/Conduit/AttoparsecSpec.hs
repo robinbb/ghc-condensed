@@ -181,13 +181,14 @@ spec = describe "Data.Conduit.AttoparsecSpec" $ do
             let input = ["aaa\n", "aaa\naaa\n", "aaa\n"]
                 parser = Data.Attoparsec.Text.string "aaa" <* Data.Attoparsec.Text.endOfLine
                 sink = conduitParserEither parser .| CL.consume
-                (Right !ea) = runConduit $ CL.sourceList input .| sink
+                ea = case runConduit $ CL.sourceList input .| sink of { (Right !ea) -> ea; _ -> error "spec: unexpected value" }
             let chk a = case a of
                           Left{} -> False
                           Right (_, xs) -> xs == "aaa"
                 chkp l = PositionRange (Position l 1 ((l - 1) * 4)) (Position (l+1) 1 (l * 4))
             forM_ ea $ \ a -> a `shouldSatisfy` chk :: Expectation
-            forM_ (zip ea [1..]) $ \ (Right (pos, _), l) -> pos `shouldBe` chkp l
+            forM_ (zip ea [1..]) $ \case (Right (pos, _), l) -> pos `shouldBe` chkp l
+                                         _ -> error "forM_: unexpected value"
             length ea `shouldBe` 4
 
         it "positions on first line" $ do

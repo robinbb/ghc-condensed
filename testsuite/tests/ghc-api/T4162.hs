@@ -24,6 +24,7 @@
 module Main (main) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -87,17 +88,18 @@ driver libdir = do
              , create_group = True
 #endif
              }
-  bracket (createProcess cp) kill $ \(_, Just out, _, ph) -> do
-    handshake <- timeout handshakeTimeout
-                   (try (hGetLine out) :: IO (Either IOException String))
-    case handshake of
-      Just (Right l) | l == ready -> return ()
-      _ -> die ("FAILED: worker never reached runGhc: " ++ show handshake)
-    interruptWorker ph
-    waitForExit ph >>= \case
-      Just code | code == expectedExit -> putStrLn "worker terminated promptly"
-      other -> die ("FAILED: expected " ++ show expectedExit
-                     ++ " from the worker, got " ++ show other)
+  bracket (createProcess cp) kill $ \case (_, Just out, _, ph) -> do
+                                           handshake <- timeout handshakeTimeout
+                                                          (try (hGetLine out) :: IO (Either IOException String))
+                                           case handshake of
+                                             Just (Right l) | l == ready -> return ()
+                                             _ -> die ("FAILED: worker never reached runGhc: " ++ show handshake)
+                                           interruptWorker ph
+                                           waitForExit ph >>= \case
+                                             Just code | code == expectedExit -> putStrLn "worker terminated promptly"
+                                             other -> die ("FAILED: expected " ++ show expectedExit
+                                                            ++ " from the worker, got " ++ show other)
+                                          _ -> error "driver: unexpected value"
 
 -- | Deliver the signal that the worker must not be able to swallow.
 interruptWorker :: ProcessHandle -> IO ()

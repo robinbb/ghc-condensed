@@ -455,8 +455,9 @@ How to compile (with ghc), run (with size 100), and view (with xv):
 
 > main :: IO ()
 > main = replicateM_ 100 $
->        getArgs >>= \[winsize_string] ->
->        run (read winsize_string)
+>        getArgs >>= \case [winsize_string] ->
+>                           run (read winsize_string)
+>                          _ -> error "main: unexpected value"
 >
 > run :: Int -> IO ()
 > run winsize = print (hash (map snd (ray winsize)))

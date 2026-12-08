@@ -2353,7 +2353,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
     -> depWarnSpec x "it is not used, and was never implemented"
   Opt_WarnImplicitKindVars -> depWarnSpec x "it is now an error"
   Opt_WarnIncompletePatternsRecUpd -> warnSpec x
-  Opt_WarnIncompleteUniPatterns -> warnSpec x
   Opt_WarnInconsistentFlags -> warnSpec x
   Opt_WarnInlineRuleShadowing -> warnSpec x
   Opt_WarnIdentities -> warnSpec x

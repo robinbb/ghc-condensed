@@ -2,7 +2,8 @@
 module ShouldCompile where
 
 import Data.Bool (Bool(True))
+import Prelude (error)
 
 pattern Id x = x
 
-Id x = True
+x = case True of { Id x -> x; _ -> error "x: unexpected value" }

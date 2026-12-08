@@ -41,7 +41,7 @@ main = testBuild test $ do
         writeFileLines out =<< getDirectoryDirs (readEsc $ dropExtension out)
     "*.files" %> \out -> do
         let pats = readEsc $ dropExtension out
-        let (x:xs) = ["" | " " `isPrefixOf` pats] ++ words pats
+        let (x, xs) = case ["" | " " `isPrefixOf` pats] ++ words pats of { (x:xs) -> (x, xs); _ -> error "main: unexpected value" }
         writeFileLines out . map toStandard =<< getDirectoryFiles x xs
 
     "*.exist" %> \out -> do

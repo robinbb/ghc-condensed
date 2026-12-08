@@ -42,9 +42,9 @@ avAdd :: Ord a  =>  ATree a b ->
 avAdd ALeaf xk xv = ABranch ALeaf xk [xv] ALeaf 1
 
 avAdd (ABranch l yk yv r hy) xk xv
-   | yk > xk = let (ABranch l1 zk zv l2 _) = avAdd l xk xv
+   | yk > xk = let (l1, zk, zv, l2) = case avAdd l xk xv of { ABranch l1 zk zv l2 _ -> (l1, zk, zv, l2); _ -> error "avAdd: unexpected value" }
                in avCombine l1 (f l1) l2 (f l2) r (f r) zk zv yk yv
-   | xk > yk = let (ABranch r1 zk zv r2 _) = avAdd r xk xv
+   | xk > yk = let (r1, zk, zv, r2) = case avAdd r xk xv of { ABranch r1 zk zv r2 _ -> (r1, zk, zv, r2); _ -> error "avAdd: unexpected value" }
                in avCombine l (f l) r1 (f r1) r2 (f r2) yk yv zk zv
    | otherwise  = ABranch l yk (xv:yv) r hy
    where
@@ -95,7 +95,7 @@ avCombine t1 h1 t2 h2 t3 h3 ak av ck cv
       = ABranch (ABranch t1 ak av t2 (max1 h1 h2)) ck cv t3 
                 (max1 (max1 h1 h2) h3)
    where
-      (ABranch t21 bk bv t22 _) = t2
+      (t21, bk, bv, t22) = case t2 of { ABranch t21 bk bv t22 _ -> (t21, bk, bv, t22); _ -> error "avCombine: unexpected value" }
       max1 :: Int -> Int -> Int
       max1 n m = 1 + (if n > m then n else m)
 avCombine _ _ _ _ _ _ _ _ _ _ = error "avCombine: unexpected arguments"

@@ -8,6 +8,7 @@ module Main where
 
 import Control.Monad ((>>))
 import Prelude (fromInteger, fromRational)
+import Prelude (error)
 
 import Data.List (all, (++))
 import Data.Function (($))
@@ -67,16 +68,16 @@ main = do
 testX :: (Eq a, Show a)
       => String -> (p -> a) -> (p -> a) -> f -> f -> (f -> p) -> IO ()
 testX msg a1 a2 b1 b2 ap =
-    let (r:rs) = [f (ap g) | f <- [a1,a2], g <- [b1,b2]]
+    let (r, rs) = case [f (ap g) | f <- [a1,a2], g <- [b1,b2]] of { r:rs -> (r, rs); _ -> error "testX: unexpected value" }
     in putStrLn (msg ++ " " ++ (show $ all (==r) rs) ++ " " ++ show r)
 
 testX' :: String -> (f -> String) -> (f -> String) -> f -> f -> IO ()
 testX' msg a1 a2 b1 b2 =
-    let (r:rs) = [f g | f <- [a1,a2], g <- [b1,b2]]
+    let (r, rs) = case [f g | f <- [a1,a2], g <- [b1,b2]] of { r:rs -> (r, rs); _ -> error "testX': unexpected value" }
     in putStrLn (msg ++ " " ++ (show $ all (==r) rs) ++ " " ++ show r)
 
 testX'' :: (Eq a, Show a)
         => String -> (p -> t) -> (p -> t) -> p -> p -> (t -> a) -> IO ()
 testX'' msg a1 a2 b1 b2 ap =
-    let (r:rs) = [ap (f g) | f <- [a1,a2], g <- [b1,b2]]
+    let (r, rs) = case [ap (f g) | f <- [a1,a2], g <- [b1,b2]] of { r:rs -> (r, rs); _ -> error "testX'': unexpected value" }
     in putStrLn (msg ++ " " ++ (show $ all (==r) rs) ++ " " ++ show r)

@@ -3,6 +3,7 @@
 module Main where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (all, and, any, break, concat, concatMap, drop, dropWhile,
                   elem, filter, head, init, last, length, lines, map,
@@ -403,7 +404,8 @@ prop_linesBy_lines s = lines s' == linesBy (== '\n') s'
   s' = map unEltWS s
 
 prop_chop_group :: [Elt] -> Bool
-prop_chop_group s = chop (\xs@(x : _) -> span (== x) xs) s == group s
+prop_chop_group s = chop (\case xs@(x : _) -> span (== x) xs
+                                _ -> error "prop_chop_group: unexpected value") s == group s
 
 prop_chop_words :: [EltWS] -> Bool
 prop_chop_words s = words s' == (filter (not . null) . chop (break isSpace . dropWhile isSpace) $ s')

@@ -1,5 +1,5 @@
 user exception caught
 error call caught
 no method error
-exceptionsrun001.hs:49:9-17: Non-exhaustive patterns in lambda
-exceptionsrun001.hs:55:10-18: Non-exhaustive patterns in lambda
+exceptionsrun001.hs:52:15-28: Non-exhaustive patterns in record update
+exceptionsrun001.hs:58:16-29: Non-exhaustive patterns in record update

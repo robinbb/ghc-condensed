@@ -3332,7 +3332,7 @@ readScriptFile sourced = do
     withAnnotations rcAnnotations $ do
         hasBom <- wasIncluded readUtf8Bom
         shebang <- readShebang <|> readEmptyLiteral
-        let (T_Literal _ shebangString) = shebang
+        let shebangString = case shebang of { (T_Literal _ shebangString) -> shebangString; _ -> error "readScriptFile: unexpected value" }
         allspacing
         annotationStart <- startSpan
         fileAnnotations <- readAnnotations

@@ -68,30 +68,31 @@ main = do
 
     -- These check if on-disk modules can import in-memory targets and
     -- vice-versa.
-    forM_ (words "DD MM DM MD") $ \sync@[a_sync, b_sync] -> do
-      dep <- return $ \y ->
-         [( "A"
-         , "{-# LANGUAGE CPP #-}"
-         , ["import B"]
-         , [("x", "y")]
-         , readSync a_sync
-         ),
-         ( "B"
-         , "{-# LANGUAGE CPP #-}"
-         , []
-         , [("y", y)]
-         , readSync b_sync
-         )
-        ]
-      go ("Dep_" ++ sync ++ "_AB")       ["A", "B"] (dep "()")
+    forM_ (words "DD MM DM MD") $ \case sync@[a_sync, b_sync] -> do
+                                         dep <- return $ \y ->
+                                            [( "A"
+                                            , "{-# LANGUAGE CPP #-}"
+                                            , ["import B"]
+                                            , [("x", "y")]
+                                            , readSync a_sync
+                                            ),
+                                            ( "B"
+                                            , "{-# LANGUAGE CPP #-}"
+                                            , []
+                                            , [("y", y)]
+                                            , readSync b_sync
+                                            )
+                                           ]
+                                         go ("Dep_" ++ sync ++ "_AB")       ["A", "B"] (dep "()")
 
-      -- This checks if error messages are correctly referring to the real
-      -- source file and not the temp preprocessor input file.
-      go ("Dep_Error_" ++ sync ++ "_AB") ["A", "B"] (dep "z")
+                                         -- This checks if error messages are correctly referring to the real
+                                         -- source file and not the temp preprocessor input file.
+                                         go ("Dep_Error_" ++ sync ++ "_AB") ["A", "B"] (dep "z")
 
-      -- Try with only one target, this is expected to fail with a module
-      -- not found error where module B is not OnDisk.
-      go ("Dep_Error_" ++ sync ++ "_A")  ["A"]      (dep "z")
+                                         -- Try with only one target, this is expected to fail with a module
+                                         -- not found error where module B is not OnDisk.
+                                         go ("Dep_Error_" ++ sync ++ "_A")  ["A"]      (dep "z")
+                                        _ -> error "main: unexpected value"
 
     return ()
 

@@ -605,7 +605,7 @@ largeRandomPrime :: CryptoRandomGen g =>
                     Either RSAError (Integer, g)
 largeRandomPrime g len =
   do (h_t, g')            <- randomBS g 2
-     let [startH, startT]  = BS.unpack h_t
+     let (startH, startT) = case BS.unpack h_t of { [startH, startT] -> (startH, startT); _ -> error "largeRandomPrime: unexpected value" }
      (startMids, g'')     <- randomBS g' (len - 2)
      let bstr              = BS.concat [BS.singleton (startH .|. 0xc0),
                                         startMids, BS.singleton (startT .|. 1)]

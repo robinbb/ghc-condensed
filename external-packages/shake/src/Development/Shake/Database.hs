@@ -46,6 +46,7 @@ import Development.Shake.Internal.Core.Rules
 import Development.Shake.Internal.Core.Run
 import Development.Shake.Internal.Core.Types
 import Development.Shake.Internal.Rules.Default
+import Prelude (error)
 
 
 data UseState
@@ -144,16 +145,17 @@ shakeErrorsDatabase (ShakeDatabase use s) =
 --   'Development.Shake.runAfter' and 'Development.Shake.removeFilesAfter'.
 shakeRunDatabase :: ShakeDatabase -> [Action a] -> IO ([a], [IO ()])
 shakeRunDatabase (ShakeDatabase use s) as =
-    withOpen use "shakeRunDatabase" (\o -> o{openRequiresReset=True}) $ \Open{..} -> do
-        when openRequiresReset $ do
-            when openOneShot $
-                throwM $ errorStructured "Error when calling shakeRunDatabase twice, after calling shakeOneShotDatabase" [] ""
-            reset s
-        (refs, as) <- fmap unzip $ forM as $ \a -> do
-            ref <- newIORef Nothing
-            pure (ref, liftIO . writeIORef ref . Just =<< a)
-        after <- run s openOneShot $ map void as
-        results <- mapM readIORef refs
-        case sequence results of
-            Just result -> pure (result, after)
-            Nothing -> throwM $ errorInternal "Expected all results were written, but some where not"
+    withOpen use "shakeRunDatabase" (\o -> o{openRequiresReset=True}) $ \case Open{..} -> do
+                                                                               when openRequiresReset $ do
+                                                                                   when openOneShot $
+                                                                                       throwM $ errorStructured "Error when calling shakeRunDatabase twice, after calling shakeOneShotDatabase" [] ""
+                                                                                   reset s
+                                                                               (refs, as) <- fmap unzip $ forM as $ \a -> do
+                                                                                   ref <- newIORef Nothing
+                                                                                   pure (ref, liftIO . writeIORef ref . Just =<< a)
+                                                                               after <- run s openOneShot $ map void as
+                                                                               results <- mapM readIORef refs
+                                                                               case sequence results of
+                                                                                   Just result -> pure (result, after)
+                                                                                   Nothing -> throwM $ errorInternal "Expected all results were written, but some where not"
+                                                                              _ -> error "shakeRunDatabase: unexpected value"

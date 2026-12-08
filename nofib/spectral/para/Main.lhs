@@ -938,8 +938,8 @@ In outline, the program now is
 >                   = (optw - wph) `min` rqh
 >       | single q  = rqh
 >       | otherwise = ceildiv (cost p - cost q) (2*(wqh-wph)) `min` rqh
->         where ph:pt = p
->               qh:_ = q
+>         where (ph, pt) = case p of { ph:pt -> (ph, pt); _ -> error "add: unexpected value" }
+>               qh = case q of { qh:_ -> qh; _ -> error "qh: unexpected value" }
 >               wph   = width ph
 >               wqh   = width qh
 >               rqh   = maxw - wqh + 1
@@ -1070,8 +1070,8 @@ satisfy predicate~\verb"p".
 >                   = (optw - wph) `min` rqh
 >       | single q  = rqh
 >       | otherwise = ceildiv (cost p - cost q) (2*(wqh-wph)) `min` rqh
->         where ph:pt = p
->               qh:_ = q
+>         where (ph, pt) = case p of { ph:pt -> (ph, pt); _ -> error "add: unexpected value" }
+>               qh = case q of { qh:_ -> qh; _ -> error "qh: unexpected value" }
 >               wph   = width ph
 >               wqh   = width qh
 >               rqh   = maxw - wqh + 1

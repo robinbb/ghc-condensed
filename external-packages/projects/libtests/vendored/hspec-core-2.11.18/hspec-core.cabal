@@ -33,7 +33,7 @@ library
   hs-source-dirs:
       src
       vendor
-  ghc-options: -Wall -fno-warn-incomplete-uni-patterns
+  ghc-options: -Wall
   build-depends:
       HUnit ==1.6.*
     , QuickCheck >=2.13.1 && <2.20
@@ -128,7 +128,7 @@ test-suite spec
       src
       vendor
       test
-  ghc-options: -Wall -fno-warn-incomplete-uni-patterns
+  ghc-options: -Wall
   cpp-options: -DTEST
   build-depends:
       HUnit ==1.6.*

@@ -1474,7 +1474,9 @@ happyMonadReduce k nt fn (1) tk st sts stk
      = happyFail (1) tk st sts stk
 happyMonadReduce k nt fn j tk st sts stk =
         happyThen1 (fn stk) (\r -> action nt j tk st1 sts1 (r `HappyStk` drop_stk))
-       where sts1@(((st1@(HappyState (action))):(_))) = happyDrop k ((st):(sts))
+       where (sts1, st1, action) = case happyDrop k ((st):(sts)) of
+               s@(((s1@(HappyState (a))):(_))) -> (s, s1, a)
+               _ -> error "happyMonadReduce: unexpected value"
              drop_stk = happyDropStk k stk
 
 happyDrop (0) l = l

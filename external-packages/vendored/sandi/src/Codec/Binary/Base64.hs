@@ -22,6 +22,7 @@ module Codec.Binary.Base64
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)
@@ -177,7 +178,7 @@ encode :: BS.ByteString -> BS.ByteString
 encode bs = first `BS.append` final
     where
         (first, rest) = b64EncodePart bs
-        Just final = b64EncodeFinal rest
+        final = case b64EncodeFinal rest of { Just final -> final; _ -> error "encode: unexpected value" }
 
 -- | Convenience function that combines 'b64_decode_part' and
 -- 'b64_decode_final' to decode a complete string.

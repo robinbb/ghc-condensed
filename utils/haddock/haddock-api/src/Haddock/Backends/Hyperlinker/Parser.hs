@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
 module Haddock.Backends.Hyperlinker.Parser (parse) where
@@ -7,6 +6,7 @@ module Haddock.Backends.Hyperlinker.Parser (parse) where
 import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -119,7 +119,7 @@ parse parserOpts fpath bs = case unP (go False []) initState of
     tryParse inPrag rsp bInit lInit sp tok = do
           (bEnd, _) <- lift getInput
           let typ = if inPrag then TkPragma else classify tok
-              RealSrcLoc lStart _ = srcSpanStart sp -- safe since @sp@ is real
+              lStart = case srcSpanStart sp of { RealSrcLoc l _ -> l; _ -> error "tryParse: unexpected value" } -- safe since @sp@ is real
               (spaceBStr, bStart) = spanPosition lInit lStart bInit
               inPragDef = inPragma inPrag tok
 

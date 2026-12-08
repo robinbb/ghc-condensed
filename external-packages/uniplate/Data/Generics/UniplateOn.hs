@@ -27,6 +27,7 @@ import Control.Monad (Monad, mapM)
 
 import Data.Generics.Uniplate
 import Control.Monad(liftM)
+import Prelude (error)
 
 -- * Types
 
@@ -106,7 +107,8 @@ contextsOn biplate x = f (holesOn biplate x)
 
 -- | Used for defining instances @UniplateFoo a => UniplateFoo [a]@
 uniplateOnList :: BiplateType a b -> BiplateType [a] b
-uniplateOnList f [] = ([], \[] -> [])
+uniplateOnList f [] = ([], \case [] -> []
+                                 _ -> error "uniplateOnList: unexpected value")
 uniplateOnList f (x:xs) =
         (a ++ as,
         \ns -> let (n1,n2) = splitAt (length a) ns in b n1 : bs n2)

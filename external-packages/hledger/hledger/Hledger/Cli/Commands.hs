@@ -57,6 +57,7 @@ where
 import Control.Monad ((>>=))
 import Data.String (fromString)
 import Prelude (fromInteger, fromRational, negate)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (fst)
@@ -329,7 +330,7 @@ commandsListExtractCommands addonsonly l =
   , prefixchar `elem` '+':[' '|not addonsonly]
   , isAlphaNum firstchar
   , not $ "https://" `isInfixOf` line
-  , let cmdname:_ = words line
+  , let cmdname = case words line of { cmdname:_ -> cmdname; _ -> error "commandsListExtractCommands: unexpected value" }
   ]
   -- Keep synced with commandsList.
 

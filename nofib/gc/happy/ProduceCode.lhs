@@ -951,7 +951,7 @@ See notes under "Action Tables" above for some subtleties in this function.
 >		    length acts'',
 >		    acts'')
 >		 | (state, acts) <- assocs action,
->		   let (err:_dummy:vec) = assocs acts
+>		   let (err, _dummy, vec) = case assocs acts of { err:_dummy:vec -> (err, _dummy, vec); _ -> error "actions: unexpected value" }
 >		       vec' = drop (n_starts+n_nonterminals) vec
 >		       acts' = filter (notFail) (err:vec')
 >		       default_act = getDefault acts'

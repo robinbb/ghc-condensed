@@ -66,7 +66,7 @@ canDiag eq as bs lena lenb = \ i j ->
 
 dstep :: (Int -> Int -> Bool) -> [DL] -> [DL]
 dstep cd dls = hd:pairMaxes rst
-  where (hd:rst) = nextDLs dls
+  where (hd, rst) = case nextDLs dls of { (hd:rst) -> (hd, rst); _ -> error "dstep: unexpected value" }
         nextDLs [] = []
         nextDLs (dl:rest) = dl':dl'':nextDLs rest
           where dl'  = addsnake cd $ dl {poi=poi dl + 1, path=(F : pdl)}

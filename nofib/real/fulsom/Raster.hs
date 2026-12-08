@@ -70,8 +70,8 @@ cout xy w       (Q_Full a ) = \ints -> (coutlines xy w a) ints
 -- cout xy@(x,y) w (Q_Sub a l) = (coutlines xy w a) . e . f . g . h
 cout (x,y) w (Q_Sub a l) = e . f . g . h
   where
-    (l0:ll1) = l   ; (l1:ll2) = ll1
-    (l2:ll3) = ll2 ; (l3:_) = ll3
+    (l0, ll1) = case l of { l0:ll1 -> (l0, ll1); _ -> error "cout: unexpected value" }   ; (l1, ll2) = case ll1 of { l1:ll2 -> (l1, ll2); _ -> error "cout: unexpected value" }
+    (l2, ll3) = case ll2 of { l2:ll3 -> (l2, ll3); _ -> error "cout: unexpected value" } ; l3 = case ll3 of { l3:_ -> l3; _ -> error "cout: unexpected value" }
     e = cout (x  ,y  ) n (l0)
     f = cout (x+n,y  ) n (l1)
     g = cout (x  ,y+n) n (l2)
@@ -98,8 +98,8 @@ out xy w       (Q_Full a ) = \ints -> (outlines xy w a) ints
 -- out xy@(x,y) w (Q_Sub a l) = (outlines xy w a) . e . f . g . h
 out (x,y) w (Q_Sub a l) = e . f . g . h
   where
-    (l0:ll1) = l   ; (l1:ll2) = ll1
-    (l2:ll3) = ll2 ; (l3:_) = ll3
+    (l0, ll1) = case l of { l0:ll1 -> (l0, ll1); _ -> error "out: unexpected value" }   ; (l1, ll2) = case ll1 of { l1:ll2 -> (l1, ll2); _ -> error "out: unexpected value" }
+    (l2, ll3) = case ll2 of { l2:ll3 -> (l2, ll3); _ -> error "out: unexpected value" } ; l3 = case ll3 of { l3:_ -> l3; _ -> error "out: unexpected value" }
     e = out (x  ,y  ) n (l0)
     f = out (x+n,y  ) n (l1)
     g = out (x  ,y+n) n (l2)

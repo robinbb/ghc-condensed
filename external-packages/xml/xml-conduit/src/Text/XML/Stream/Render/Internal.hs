@@ -207,7 +207,7 @@ eventToToken s _ _ (EventCDATA t) = (tokenToBuilder $ TokenCDATA t, s)
 eventToToken s _ _ (EventEndElement name) =
     (tokenToBuilder $ TokenEndElement $ nameToTName sl name, s')
   where
-    (sl:s') = s
+    (sl, s') = case s of { (sl:s') -> (sl, s'); _ -> error "eventToToken: unexpected value" }
 eventToToken s useCDATA _ (EventContent c)
     | useCDATA c =
         case c of

@@ -20,6 +20,7 @@ module DBusTests.Socket (test_Socket) where
 import Control.Monad ((>>), (>>=))
 import Data.String (fromString)
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(False, True))
@@ -57,7 +58,7 @@ test_Socket = testGroup "Socket"
 test_Listen :: TestTree
 test_Listen = testCase "listen" $ do
     uuid <- randomUUID
-    let Just addr = address "unix" (Map.singleton "abstract" (formatUUID uuid))
+    let addr = case address "unix" (Map.singleton "abstract" (formatUUID uuid)) of { Just addr -> addr; _ -> error "test_Listen: unexpected value" }
 
     bracket (listen addr) closeListener $ \listener -> do
         acceptedVar <- forkVar (accept listener)
@@ -71,7 +72,7 @@ test_Listen = testCase "listen" $ do
 test_ListenWith_CustomAuth :: TestTree
 test_ListenWith_CustomAuth = testCase "listenWith-custom-auth" $ do
     uuid <- randomUUID
-    let Just addr = address "unix" (Map.singleton "abstract" (formatUUID uuid))
+    let addr = case address "unix" (Map.singleton "abstract" (formatUUID uuid)) of { Just addr -> addr; _ -> error "test_ListenWith_CustomAuth: unexpected value" }
 
     bracket (listenWith (defaultSocketOptions
             { socketAuthenticator = dummyAuth
@@ -89,7 +90,7 @@ test_ListenWith_CustomAuth = testCase "listenWith-custom-auth" $ do
 test_SendReceive :: TestTree
 test_SendReceive = testCase "send-receive" $ do
     uuid <- randomUUID
-    let Just addr = address "unix" (Map.singleton "abstract" (formatUUID uuid))
+    let addr = case address "unix" (Map.singleton "abstract" (formatUUID uuid)) of { Just addr -> addr; _ -> error "test_SendReceive: unexpected value" }
 
     let msg = (methodCall "/" "org.example.iface" "Foo")
             { methodCallSender = Just "org.example.src"
@@ -134,7 +135,7 @@ test_SendReceive = testCase "send-receive" $ do
 test_SendReceive_FileDescriptors :: TestTree
 test_SendReceive_FileDescriptors = nonWindowsTestCase "send-receive-file-descriptors" $ do
     uuid <- randomUUID
-    let Just addr = address "unix" (Map.singleton "abstract" (formatUUID uuid))
+    let addr = case address "unix" (Map.singleton "abstract" (formatUUID uuid)) of { Just addr -> addr; _ -> error "test_SendReceive_FileDescriptors: unexpected value" }
     
     withTempFd $ \tmpFd -> do
 

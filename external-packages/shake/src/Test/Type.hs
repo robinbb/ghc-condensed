@@ -342,8 +342,10 @@ pat PatOrWildcard p act = [p] |%> act
 pat PatAndWildcard p act =
     -- single wildcard shortcircuits, so we use multiple to avoid that
     -- and thus have to fake writing an extra file
-    [p, p ++ "'"] &%> \[x,x'] -> do act x; writeFile' x' ""
-pat PatAndPredicate p act = (\x -> if p ?== x then Just [x] else Nothing) &?> \[x] -> act x
+    [p, p ++ "'"] &%> \case [x,x'] -> do act x; writeFile' x' ""
+                            _ -> error "pat: unexpected value"
+pat PatAndPredicate p act = (\x -> if p ?== x then Just [x] else Nothing) &?> \case [x] -> act x
+                                                                                    _ -> error "pat: unexpected value"
 
 
 ---------------------------------------------------------------------

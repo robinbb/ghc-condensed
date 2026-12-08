@@ -14,6 +14,7 @@ module Database.Persist.TH.ImplicitIdColSpec where
 import Control.Monad ((>>))
 import Data.String (fromString)
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Nothing))
 import Data.Function (id, ($))
@@ -60,7 +61,7 @@ spec = describe "ImplicitIdColSpec" $ do
 
     describe "getEntityId" $ do
         let
-            EntityIdField idField =
+            idField = (\case { EntityIdField idField -> idField; _ -> error "spec: unexpected value" }) $
                 getEntityId (entityDef (Nothing @User))
         it "has SqlString SqlType" $ asIO $ do
             fieldSqlType idField `shouldBe` SqlString

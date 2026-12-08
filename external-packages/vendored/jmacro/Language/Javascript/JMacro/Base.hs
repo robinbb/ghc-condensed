@@ -415,7 +415,7 @@ withHygiene_ un f x = jfromGADT $ case jtoGADT x of
     JMGVal  _ -> jtoGADT $ UnsatVal (jsUnsat_ is' x'')
     JMGId _ -> jtoGADT $ f x
     where
-        (x', (StrI l : _)) = runState (runIdentSupply $ jsSaturate_ x) is
+        (x', l) = case runState (runIdentSupply $ jsSaturate_ x) is of { (x', (StrI l : _)) -> (x', l); _ -> error "withHygiene_: unexpected value" }
         is' = take lastVal is
         x'' = f x'
         lastVal = readNote ("inSat" ++ un) (reverse . takeWhile (/= '_') . reverse $ l) :: Int

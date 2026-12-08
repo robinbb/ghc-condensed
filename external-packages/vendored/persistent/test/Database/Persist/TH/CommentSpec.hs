@@ -18,6 +18,7 @@ module Database.Persist.TH.CommentSpec
 import Control.Monad ((>>))
 import Data.String (fromString)
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (map)
 import Data.Maybe (Maybe(Just))
@@ -71,7 +72,7 @@ spec = describe "CommentSpec" $ do
 
     describe "fieldComments" $ do
         let
-            [nameComments] =
+            nameComments = (\case { [nameComments] -> nameComments; _ -> error "ed: unexpected value" }) $
                 map fieldComments $ entityFields ed
         it "has the right name comments" $ do
             nameComments

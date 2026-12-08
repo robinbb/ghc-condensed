@@ -4,6 +4,7 @@ import Control.Monad ((=<<))
 import Control.Exception
 import System.IO
 import System.Posix
+import Prelude (error)
 
 main = do
   (pout1, pin1) <- createPipe
@@ -11,7 +12,8 @@ main = do
   pid <- forkProcess $ do
            hdl <- fdToHandle pin1
            hSetBuffering hdl LineBuffering
-           handle (\UserInterrupt{} -> hPutStrLn hdl "caught")
+           handle (\case UserInterrupt{} -> hPutStrLn hdl "caught"
+                         _ -> error "main: unexpected value")
                   $ do hPutStrLn hdl "registered"
                        hdl2 <- fdToHandle pout2
                        putStrLn =<< hGetLine hdl2

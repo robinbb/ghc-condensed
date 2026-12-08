@@ -87,7 +87,7 @@ pathToModule :: FilePath -> String
 pathToModule f = toUpper m:ms
   where
     fileName = last $ splitDirectories f
-    m:ms = takeWhile (/= '.') fileName
+    (m, ms) = case takeWhile (/= '.') fileName of { m:ms -> (m, ms); _ -> error "m: unexpected value" }
 
 driverWithFormatter :: String -> ShowS
 driverWithFormatter f =

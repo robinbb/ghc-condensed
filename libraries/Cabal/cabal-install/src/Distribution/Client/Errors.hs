@@ -1,5 +1,4 @@
 {-# LANGUAGE ConstraintKinds #-}
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 -----------------------------------------------------------------------------
 
@@ -703,12 +702,13 @@ exceptionMessageCabalInstall e = case e of
       | (target, nosuch) <- targets
       , let groupByContainer =
               map
-                ( \g@((inside, _, _, _) : _) ->
-                    ( inside
-                    , [ (thing, got, alts)
-                      | (_, thing, got, alts) <- g
-                      ]
-                    )
+                ( \case g@((inside, _, _, _) : _) ->
+                         ( inside
+                         , [ (thing, got, alts)
+                           | (_, thing, got, alts) <- g
+                           ]
+                         )
+                        _ -> error "exceptionMessageCabalInstall: unexpected value"
                 )
                 . groupBy ((==) `on` (\(x, _, _, _) -> x))
                 . sortBy (compare `on` (\(x, _, _, _) -> x))

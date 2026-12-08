@@ -62,7 +62,7 @@ dependencyOrder shw status = f (map fst noDeps) $ Map.map Just $ Map.fromListWit
             where (bad,badOverflow) = splitAt 10 [shw i | (i, Just _) <- Map.toList mp]
 
         f (x:xs) mp = x : f (now++xs) later
-            where Just free = Map.lookupDefault (Just []) x mp
+            where free = case Map.lookupDefault (Just []) x mp of { Just free -> free; _ -> error "f: unexpected value" }
                   (now,later) = foldl' g ([], Map.insert x Nothing mp) free
 
         g (free, mp) (k, []) = (k:free, mp)
@@ -73,7 +73,7 @@ dependencyOrder shw status = f (map fst noDeps) $ Map.map Just $ Map.fromListWit
 
 -- | Eliminate all errors from the database, pretending they don't exist
 resultsOnly :: Map.HashMap Id (Key, Status) -> Map.HashMap Id (Key, Result (Either BS.ByteString Value))
-resultsOnly mp = Map.map (\(k, v) -> (k, let Just r = getResult v in r{depends = map (Depends . filter (isJust . flip Map.lookup keep) . fromDepends) $ depends r})) keep
+resultsOnly mp = Map.map (\(k, v) -> (k, let r = case getResult v of { Just r -> r; _ -> error "resultsOnly: unexpected value" } in r{depends = map (Depends . filter (isJust . flip Map.lookup keep) . fromDepends) $ depends r})) keep
     where keep = Map.filter (isJust . getResult . snd) mp
 
 removeStep :: Map.HashMap Id (Key, Result a) -> Map.HashMap Id (Key, Result a)

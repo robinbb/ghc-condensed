@@ -38,7 +38,7 @@ simulate circuit seed dt end_time temp rbc	= select trace
 		elements (i, p, m, Junction   _    )	= (i, s ! i)
 
 		random_offsets				= listArray (1, size) (map ((/ dt') . (* e). (* rbc) . (* 2) . (+ (-0.5))) r)
-		(1, size)				= bounds s
+		size = case bounds s of { (1, size) -> size; _ -> error "sources: unexpected value" }
 
 		t'					= circa t
 
@@ -74,7 +74,7 @@ simulate circuit seed dt end_time temp rbc	= select trace
 		select ((p', s') : zs)	| p < p'	= [(t, s, o, r'), (correct . solve) (t, s', o, r')]
 					| otherwise	= select zs
 
-		(p : r')				= r
+		(p, r') = case r of { p : r' -> (p, r'); _ -> error "tunnel: unexpected value" }
 
 		energy_state'  s   (i, p, m, Capacitor (c, _)   )	| c == 0	= error "capacitance must be nonzero"
 									| otherwise	= 1/2 * (s ! i) ^ 2 / circa c

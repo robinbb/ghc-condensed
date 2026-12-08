@@ -14,7 +14,6 @@ then discover that they aren't needed in the chosen branch.
 
 
 {-# OPTIONS_GHC -fprof-auto #-}
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 module GHC.Core.Opt.FloatIn ( floatInwards ) where
 
@@ -159,9 +158,11 @@ fiExpr platform to_drop (_, AnnCast expr (co_ann, co))
   = wrapFloats drop_here $
     Cast (fiExpr platform e_drop expr) co
   where
-    (drop_here, [e_drop])
-      = sepBindsByDropPoint platform False to_drop
-          (freeVarsOfAnn co_ann) [freeVarsOf expr]
+    (drop_here, e_drop)
+      = case sepBindsByDropPoint platform False to_drop
+               (freeVarsOfAnn co_ann) [freeVarsOf expr] of
+          (here, [drop]) -> (here, drop)
+          _ -> panic "fiExpr: Cast"
 
 {-
 Applications: we do float inside applications, mainly because we
@@ -180,9 +181,11 @@ fiExpr platform to_drop ann_expr@(_,AnnApp {})
     (ann_fun, ann_args, ticks) = collectAnnArgsTicks tickishFloatable ann_expr
     fun_fvs = freeVarsOf ann_fun
 
-    (drop_here, fun_drop : arg_drops)
-       = sepBindsByDropPoint platform False to_drop
-                             here_fvs (fun_fvs : arg_fvs)
+    (drop_here, fun_drop, arg_drops)
+       = case sepBindsByDropPoint platform False to_drop
+                                  here_fvs (fun_fvs : arg_fvs) of
+           (here, fun : args) -> (here, fun, args)
+           _ -> panic "fiExpr: App"
 
          -- Shortcut behaviour: if to_drop is empty,
          -- sepBindsByDropPoint returns a suitable bunch of empty
@@ -364,7 +367,7 @@ fiExpr platform to_drop lam@(_, AnnLam _ _)
 
     -- Why sepBindsByDropPoint? Because of potential capture
     -- See Note [Shadowing and name capture]
-    (drop_here, [body_drop]) = sepBindsByDropPoint platform False to_drop
+    (drop_here, body_drop) = (\case { (drop_here, [body_drop]) -> (drop_here, body_drop); _ -> panic "fiExpr: unexpected value" }) $ sepBindsByDropPoint platform False to_drop
                                   (mkDVarSet bndrs) [body_fvs]
 
 {-
@@ -536,9 +539,11 @@ fiExpr platform to_drop (_, AnnCase scrut case_bndr _ [AnnAlt con alt_bndrs rhs]
     scrut_fvs  = freeVarsOf scrut  -- See Note [Shadowing and name capture]
     all_bndrs  = mkDVarSet alt_bndrs `extendDVarSet` case_bndr
 
-    (shared_binds, [scrut_binds, rhs_binds])
-       = sepBindsByDropPoint platform False to_drop
-                     all_bndrs [scrut_fvs, rhs_fvs]
+    (shared_binds, scrut_binds, rhs_binds)
+       = case sepBindsByDropPoint platform False to_drop
+                          all_bndrs [scrut_fvs, rhs_fvs] of
+           (shared, [scrut, rhs]) -> (shared, scrut, rhs)
+           _ -> panic "fiExpr: Case of one alternative"
 
 fiExpr platform to_drop (_, AnnCase scrut case_bndr ty alts)
   = wrapFloats drop_here1 $
@@ -548,10 +553,12 @@ fiExpr platform to_drop (_, AnnCase scrut case_bndr ty alts)
          -- use zipWithEqual, we should have length alts_drops_s = length alts
   where
         -- Float into the scrut and alts-considered-together just like App
-    (drop_here1, [scrut_drops, alts_drops])
-       = sepBindsByDropPoint platform False to_drop
-             all_alt_bndrs [scrut_fvs, all_alt_fvs]
+    (drop_here1, scrut_drops, alts_drops)
+       = case sepBindsByDropPoint platform False to_drop
+                  all_alt_bndrs [scrut_fvs, all_alt_fvs] of
              -- all_alt_bndrs: see Note [Shadowing and name capture]
+           (here, [scrut, alts]) -> (here, scrut, alts)
+           _ -> panic "fiExpr: Case"
 
         -- Float into the alts with the is_case flag set
     (drop_here2, alts_drops_s)
@@ -602,9 +609,11 @@ fiBind platform to_drop (AnnNonRec id ann_rhs@(rhs_fvs, rhs)) body_fvs
         -- We *can't* float into ok-for-speculation unlifted RHSs
         -- But do float into join points
 
-    (shared_binds, [rhs_binds, body_binds])
-        = sepBindsByDropPoint platform False to_drop
-                      extra_fvs [rhs_fvs, body_fvs2]
+    (shared_binds, rhs_binds, body_binds)
+        = case sepBindsByDropPoint platform False to_drop
+                           extra_fvs [rhs_fvs, body_fvs2] of
+            (shared, [rhs, body]) -> (shared, rhs, body)
+            _ -> panic "fiBind: NonRec"
 
         -- Push rhs_binds into the right hand side of the binding
     rhs'     = fiRhs platform rhs_binds id ann_rhs
@@ -626,9 +635,11 @@ fiBind platform to_drop (AnnRec bindings) body_fvs
                 unionDVarSets [ rhs_fvs | (bndr, (rhs_fvs, rhs)) <- bindings
                               , noFloatIntoRhs Recursive bndr rhs ]
 
-    (shared_binds, body_binds:rhss_binds)
-        = sepBindsByDropPoint platform False to_drop
-                       extra_fvs (body_fvs:rhss_fvs)
+    (shared_binds, body_binds, rhss_binds)
+        = case sepBindsByDropPoint platform False to_drop
+                            extra_fvs (body_fvs:rhss_fvs) of
+            (shared, body : rhss) -> (shared, body, rhss)
+            _ -> panic "fiBind: Rec"
 
     rhs_fvs' = unionDVarSets rhss_fvs `unionDVarSet`
                unionDVarSets (map floatedBindsFVs rhss_binds) `unionDVarSet`

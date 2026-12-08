@@ -16,7 +16,7 @@ Use ``-W⟨wflag⟩`` to turn on an individual warning or a collection, or use
 Use ``-Werror`` to make all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to
 make a specific warning into an error. Reverse this with ``-Wwarn`` to make all
 warnings non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Nine former warnings are plain errors in this compiler and have no
+Ten former warnings are plain errors in this compiler and have no
 flag: an unused import (see :ref:`unused imports <unused-imports>`), a
 dodgy import (see :ref:`dodgy imports <dodgy-imports>`), an operator
 spelling that some extension reads as syntax (see
@@ -134,7 +134,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Whi-shadowing`
         * :ghc-flag:`-Wincomplete-record-updates`
         * :ghc-flag:`-Wincomplete-record-selectors`
-        * :ghc-flag:`-Wincomplete-uni-patterns`
         * :ghc-flag:`-Wmissing-pattern-synonym-signatures`
         * :ghc-flag:`-Wmissing-signatures`
         * :ghc-flag:`-Wname-shadowing`
@@ -1017,39 +1016,23 @@ so the module does not compile: ::
 
     g [] = 2
 
-The error covers the constructs that allow several alternatives: the
-equations of a function, a ``case`` expression, ``\case`` and
-``\cases`` and a multi-way if, and the guards of a pattern binding. A
-construct with a single pattern, a lambda, a pattern binding or a lazy
-pattern, may still fail at runtime; :ghc-flag:`-Wincomplete-uni-patterns`
-warns about those, and :ghc-flag:`-Wincomplete-record-updates` about a
-record update that can fail. A match that is complete only by an
-invariant the compiler cannot see gets a final alternative that calls
-``error``, or a ``COMPLETE`` pragma (see :ref:`complete-pragma`) when
-pattern synonyms cover the type.
+The error covers every construct that matches a pattern: the equations
+of a function, a ``case`` expression, ``\case`` and ``\cases`` and a
+multi-way if, the guards of a pattern binding, and the constructs with
+a single pattern, a lambda, a pattern binding and a lazy pattern, which
+``-Wincomplete-uni-patterns`` used to warn about; that flag and its
+``-Wno-``, ``-Werror=`` and ``-Wwarn=`` forms no longer exist either.
+Only a record update that can fail is still a warning, under
+:ghc-flag:`-Wincomplete-record-updates`. A match that is complete only
+by an invariant the compiler cannot see gets a final alternative that
+calls ``error``, or a ``COMPLETE`` pragma (see :ref:`complete-pragma`)
+when pattern synonyms cover the type; a pattern binding or a lambda
+whose pattern can fail is written as a ``case`` with such an
+alternative: ::
 
+    k = case f y of { Just k -> k; _ -> error "no k" }
+    h = \case { [] -> 2; _ -> error "h: unexpected value" }
 
-.. ghc-flag:: -Wincomplete-uni-patterns
-    :shortdesc: warn when a pattern match in a lambda expression,
-        pattern binding or a lazy pattern could fail
-    :type: dynamic
-    :reverse: -Wno-incomplete-uni-patterns
-    :category:
-
-    :since: 7.2
-
-    The flag :ghc-flag:`-Wincomplete-uni-patterns` warns about a
-    pattern match that might fail at runtime in a lambda-expression or a
-    pattern binding, the constructs that only allow a single pattern (a
-    match with several alternatives that can fail is an error, see
-    :ref:`incomplete patterns <incomplete-patterns>`): ::
-
-        h = \[] -> 2
-        Just k = f y
-
-    Furthermore, this flag also applies to lazy patterns, since they are
-    syntactic sugar for pattern bindings. For example, ``f ~(Just x) = (x,x)``
-    is equivalent to ``f y = let Just x = y in (x,x)``.
 
 .. ghc-flag:: -fmax-pmcheck-models=⟨n⟩
     :shortdesc: soft limit on the number of parallel models the pattern match

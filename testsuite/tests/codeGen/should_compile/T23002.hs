@@ -67,7 +67,7 @@ string2Pbox k = array (0,17) [(fromIntegral i,xtext!!i) | i <- [0..17]]
 procKey :: [Word32] -> BF -> Word32 -> BF
 procKey (l:r:[]) tpbf@(BF p s0 s1 s2 s3) 1042 = tpbf
 procKey (l:r:[]) tpbf@(BF p s0 s1 s2 s3)    i = procKey [nl,nr] (newbf i) (i+2)
-  where [nl,nr] = bfEnc tpbf [l,r]
+  where (nl, nr) = case bfEnc tpbf [l,r] of { [nl,nr] -> (nl, nr); _ -> error "procKey: unexpected value" }
         newbf x | x <   18 = (BF (p//[(x,nl),(x+1,nr)]) s0 s1 s2 s3)
                 | x <  274 = (BF p (s0//[(x-18,nl),(x-17,nr)]) s1 s2 s3)
                 | x <  530 = (BF p s0 (s1//[(x-274,nl),(x-273,nr)]) s2 s3)

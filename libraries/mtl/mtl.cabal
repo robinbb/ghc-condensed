@@ -62,7 +62,7 @@ Library
 
   ghc-options:
     -Wall -Wcompat -Wincomplete-record-updates
-    -Wincomplete-uni-patterns -Wredundant-constraints
+    -Wredundant-constraints
     -Wmissing-export-lists
 
   default-language: Haskell2010

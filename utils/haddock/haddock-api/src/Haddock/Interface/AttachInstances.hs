@@ -3,7 +3,6 @@
 {-# LANGUAGE TupleSections #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# OPTIONS_GHC -Wno-incomplete-record-updates #-}
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 -----------------------------------------------------------------------------
 
@@ -381,7 +380,7 @@ simplify (FunTy _ _ t1 t2) = SimpleType (SName unrestrictedFunTyConName) [simpli
 simplify (ForAllTy _ t) = simplify t
 simplify (AppTy t1 t2) = SimpleType s (ts ++ maybeToList (simplify_maybe t2))
   where
-    (SimpleType s ts) = simplify t1
+    (s, ts) = case simplify t1 of { (SimpleType s' ts') -> (s', ts'); _ -> error "simplify: unexpected value" }
 simplify (TyVarTy v) = SimpleType (SName (tyVarName v)) []
 simplify (TyConApp tc ts) =
   SimpleType

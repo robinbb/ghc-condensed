@@ -82,8 +82,8 @@ instance Parse Line where
 		((Ln pe (Act bucket idle redn gc (flush+read) (idle+redn+gc+flush+read+io))
 				(Sp bucket sprkd sused resum lost)),more)
 			where
-			(pe,':':p) = parse string
-			(bucket,':':a) = parse p
+			(pe, p) = case parse string of { (pe,':':p) -> (pe, p); _ -> error "parseType: unexpected value" }
+			(bucket, a) = case parse p of { (bucket,':':a) -> (bucket, a); _ -> error "parseType: unexpected value" }
 			(idle,b) = parse a
 			(redn,c) = parse b
 			(gc,d) = parse c
@@ -114,6 +114,6 @@ data PElement = PE String Int deriving (Eq,Show{-was:Text-})
 instance Parse PElement where
 	parseType string = (PE name no,more)
 		where
-		(name,'.':a) = span ((/=) '.') string
+		(name, a) = case span ((/=) '.') string of { (name,'.':a) -> (name, a); _ -> error "parseType: unexpected value" }
 		(no,more) = parse a
 

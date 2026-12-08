@@ -57,7 +57,7 @@ warningSpecs =
       describe "psTabErrorLevel parser setting" $ do
           let
               definitions = T.pack "User\n\tId Text\n\tname String"
-              (warnings, [_user]) =
+              (warnings, _user) = (\case { (warnings, [_user]) -> (warnings, _user); _ -> error "warningSpecs: unexpected value" }) $
                 defsWithWarnings lowerCaseSettings { psTabErrorLevel = Just LevelWarning
                                                    }
                                  definitions
@@ -69,7 +69,7 @@ warningSpecs =
       describe "psQuotedArgumentErrorLevel parser setting" $ do
           let
               definitions = T.pack "User\n Id \"Text\"\n name String\n deriving \"Eq\""
-              (warnings, [_user]) =
+              (warnings, _user) = (\case { (warnings, [_user]) -> (warnings, _user); _ -> error "warningSpecs: unexpected value" }) $
                 defsWithWarnings lowerCaseSettings { psQuotedArgumentErrorLevel = Just LevelWarning
                                                    }
                                  definitions
@@ -145,7 +145,7 @@ spec = describe "Quasi" $ do
 
             isType typeStr expectedTypeExpr = do
                 let
-                    (_warnings, Right te) = parseType typeStr
+                    (_warnings, te) = case parseType typeStr of { (_warnings, Right te) -> (_warnings, te); _ -> error "isType: unexpected value" }
                 te `shouldBe` expectedTypeExpr
                 typeExprContent te `shouldBe` T.pack typeStr
 
@@ -494,14 +494,14 @@ spec = describe "Quasi" $ do
 
         describe "when configured to permit tabs" $ do
             let
-                (_warnings, [user]) = defsWithWarnings lowerCaseSettings{psTabErrorLevel = Nothing} definitions
+                (_warnings, user) = case defsWithWarnings lowerCaseSettings{psTabErrorLevel = Nothing} definitions of { (_warnings, [user]) -> (_warnings, user); _ -> error "definitions: unexpected value" }
 
             it "permits tab indentation" $
                 getUnboundEntityNameHS user `shouldBe` EntityNameHS "User"
 
         describe "when configured to warn on tabs" $ do
             let
-                (_warnings, [user]) =
+                (_warnings, user) = (\case { (_warnings, [user]) -> (_warnings, user); _ -> error "definitions: unexpected value" }) $
                     defsWithWarnings
                         lowerCaseSettings{psTabErrorLevel = Just LevelWarning}
                         definitions
@@ -511,7 +511,7 @@ spec = describe "Quasi" $ do
 
         describe "when configured to disallow tabs" $ do
             let
-                [user] =
+                user = (\case { [user] -> user; _ -> error "definitions: unexpected value" }) $
                     defsWithSettings
                         lowerCaseSettings{psTabErrorLevel = Just LevelError}
                         definitions
@@ -526,7 +526,7 @@ spec = describe "Quasi" $ do
 
         describe "when configured to warn on quoted attributes" $ do
             let
-                (_warnings, [user]) =
+                (_warnings, user) = (\case { (_warnings, [user]) -> (_warnings, user); _ -> error "definitions: unexpected value" }) $
                     defsWithWarnings
                         lowerCaseSettings{psQuotedArgumentErrorLevel = Just LevelWarning}
                         definitions
@@ -536,7 +536,7 @@ spec = describe "Quasi" $ do
 
         describe "when configured to disallow quoted attributes" $ do
             let
-                (_warnings, [user]) =
+                (_warnings, user) = (\case { (_warnings, [user]) -> (_warnings, user); _ -> error "definitions: unexpected value" }) $
                     defsWithWarnings
                         lowerCaseSettings{psQuotedArgumentErrorLevel = Just LevelError}
                         definitions
@@ -548,7 +548,7 @@ spec = describe "Quasi" $ do
             describe "and the definition has quotation marks in the type" $ do
                 let
                     definitionsWithTypeLevelString = T.pack "User\n name \"String\"\n deriving Show"
-                    (_warnings2, [user]) =
+                    (_warnings2, user) = (\case { (_warnings2, [user]) -> (_warnings2, user); _ -> error "definitions: unexpected value" }) $
                         defsWithWarnings
                             lowerCaseSettings{psQuotedArgumentErrorLevel = Just LevelError}
                             definitionsWithTypeLevelString
@@ -561,7 +561,7 @@ spec = describe "Quasi" $ do
 
         describe "when configured to warn on quoted arguments" $ do
             let
-                (_warnings, [user]) =
+                (_warnings, user) = (\case { (_warnings, [user]) -> (_warnings, user); _ -> error "definitions: unexpected value" }) $
                     defsWithWarnings
                         lowerCaseSettings{psQuotedArgumentErrorLevel = Just LevelWarning}
                         definitions
@@ -571,7 +571,7 @@ spec = describe "Quasi" $ do
 
         describe "when configured to disallow quoted arguments" $ do
             let
-                (_warnings, [user]) =
+                (_warnings, user) = (\case { (_warnings, [user]) -> (_warnings, user); _ -> error "definitions: unexpected value" }) $
                     defsWithWarnings
                         lowerCaseSettings{psQuotedArgumentErrorLevel = Just LevelError}
                         definitions
@@ -604,7 +604,7 @@ Car
 
                     |]
         let
-            [bicycle, car, vehicle] = defs subject
+            (bicycle, car, vehicle) = case defs subject of { [bicycle, car, vehicle] -> (bicycle, car, vehicle); _ -> error "spec: unexpected value" }
 
         it "should parse the `entityHaskell` field" $ do
             getUnboundEntityNameHS bicycle `shouldBe` EntityNameHS "Bicycle"
@@ -649,7 +649,7 @@ Car
 
         it "should parse quoted attributes" $ do
             let
-                [precompiledCacheParent] =
+                precompiledCacheParent = (\case { [precompiledCacheParent] -> precompiledCacheParent; _ -> error "subject: unexpected value" }) $
                     defs
                         [st|
                                                    PrecompiledCacheParent sql="precompiled_cache"
@@ -661,7 +661,7 @@ Car
 
         it "should parse entity block attributes with nested parens on equality rhs" $ do
             let
-                [precompiledCacheParent] =
+                precompiledCacheParent = (\case { [precompiledCacheParent] -> precompiledCacheParent; _ -> error "subject: unexpected value" }) $
                     defs
                         [st|
                                                    PrecompiledCacheParent sql="precompiled_cache"
@@ -672,7 +672,7 @@ Car
 
         it "should parse the `entityForeigns` field" $ do
             let
-                [user, notification] =
+                (user, notification) = (\case { [user, notification] -> (user, notification); _ -> error "subject: unexpected value" }) $
                     defs
                         [st|
 User
@@ -739,7 +739,7 @@ User
     age  (Maybe Int
 |]
             let
-                [user] = defs definitions
+                user = case defs definitions of { [user] -> user; _ -> error "subject: unexpected value" }
             evaluate (unboundEntityDef user)
                 `shouldErrorWithMessage` "4:20:\n  |\n4 |     age  (Maybe Int\n  |                    ^\nunexpected newline\nexpecting ''', ')', '.', alphanumeric character, type expression, or white space\n"
 
@@ -751,7 +751,7 @@ User
     age  Int OnUpdateCascade OnUpdateCascade
 |]
             let
-                [user] = defs definitions
+                user = case defs definitions of { [user] -> user; _ -> error "subject: unexpected value" }
             mapM (evaluate . unboundFieldCascade) (unboundEntityFields user)
                 `shouldErrorWithMessage` "found more than one OnUpdate action, tokens: [\"OnUpdateCascade\",\"OnUpdateCascade\"]"
 
@@ -763,7 +763,7 @@ User
     age  Int OnDeleteCascade OnDeleteCascade
 |]
             let
-                [user] = defs definitions
+                user = case defs definitions of { [user] -> user; _ -> error "subject: unexpected value" }
             mapM (evaluate . unboundFieldCascade) (unboundEntityFields user)
                 `shouldErrorWithMessage` "found more than one OnDelete action, tokens: [\"OnDeleteCascade\",\"OnDeleteCascade\"]"
 
@@ -778,7 +778,7 @@ User
     age  Int
 |]
                 let
-                    [user] = defs definitions
+                    user = case defs definitions of { [user] -> user; _ -> error "definitions: unexpected value" }
                 getUnboundEntityNameHS user `shouldBe` EntityNameHS "User"
                 entityDB (unboundEntityDef user) `shouldBe` EntityNameDB "user"
                 let
@@ -802,7 +802,7 @@ User
     age  Int
 |]
                 let
-                    [user] = defs definitions
+                    user = case defs definitions of { [user] -> user; _ -> error "definitions: unexpected value" }
                     errMsg = [st|expected only one Id declaration per entity|]
                 evaluate (unboundEntityDef user)
                     `shouldErrorWithMessage` (T.unpack errMsg)
@@ -819,7 +819,7 @@ User
     Primary ref
 |]
                 let
-                    [user] = defs definitions
+                    user = case defs definitions of { [user] -> user; _ -> error "definitions: unexpected value" }
                 getUnboundEntityNameHS user `shouldBe` EntityNameHS "User"
                 entityDB (unboundEntityDef user) `shouldBe` EntityNameDB "user"
                 let
@@ -857,7 +857,7 @@ User
     Primary name
 |]
                 let
-                    [user] = defs definitions
+                    user = case defs definitions of { [user] -> user; _ -> error "definitions: unexpected value" }
                     errMsg = "expected only one Primary declaration per entity"
                 evaluate (unboundEntityDef user)
                     `shouldErrorWithMessage` errMsg
@@ -874,7 +874,7 @@ User
     Primary ref
 |]
                 let
-                    [user] = defs definitions
+                    user = case defs definitions of { [user] -> user; _ -> error "definitions: unexpected value" }
                     errMsg = [st|Specified both an ID field and a Primary field|]
                 evaluate (unboundEntityDef user)
                     `shouldErrorWithMessage` (T.unpack errMsg)
@@ -888,7 +888,7 @@ User
     Primary ref
 |]
                 let
-                    [user] = defs definitions
+                    user = case defs definitions of { [user] -> user; _ -> error "definitions: unexpected value" }
                 case unboundPrimarySpec user of
                     NaturalKey ucd -> do
                         evaluate (NEL.head $ unboundCompositeCols ucd)
@@ -908,9 +908,9 @@ User
     UniqueEmail emailFirst emailSecond
 |]
                 let
-                    [user] = defs definitions
+                    user = case defs definitions of { [user] -> user; _ -> error "definitions: unexpected value" }
                     uniques = entityUniques (unboundEntityDef user)
-                    [dbNames] = fmap snd . uniqueFields <$> uniques
+                    dbNames = case fmap snd . uniqueFields <$> uniques of { [dbNames] -> dbNames; _ -> error "definitions: unexpected value" }
                     errMsg =
                         unwords
                             [ "Unknown column in \"UniqueEmail\" constraint: \"emailSecond\""
@@ -928,7 +928,7 @@ User
     Unique some
 |]
                 let
-                    [user] = defs definitions
+                    user = case defs definitions of { [user] -> user; _ -> error "definitions: unexpected value" }
                 evaluate (unboundPrimarySpec user)
                     `shouldErrorWithMessage` "invalid unique constraint on table[\"User\"] expecting an uppercase constraint name xs=[\"some\"]"
 
@@ -955,8 +955,8 @@ Notification
                 let
                     flippedFK (EntityNameHS entName) (ConstraintNameHS conName) =
                         conName <> entName
-                    [_user, notification] = defsWithSettings (setPsToFKName flippedFK lowerCaseSettings) validDefinitions
-                    [notificationForeignDef] =
+                    (_user, notification) = case defsWithSettings (setPsToFKName flippedFK lowerCaseSettings) validDefinitions of { [_user, notification] -> (_user, notification); _ -> error "validDefinitions: unexpected value" }
+                    notificationForeignDef = (\case { [notificationForeignDef] -> notificationForeignDef; _ -> error "validDefinitions: unexpected value" }) $
                         unboundForeignDef <$> unboundForeignDefs notification
                 foreignConstraintNameDBName notificationForeignDef
                     `shouldBe` ConstraintNameDB "fk_noti_user_notification"
@@ -979,7 +979,7 @@ Notification
     Foreign User
 |]
                 let
-                    [_user, notification] = defsSnake definitions
+                    (_user, notification) = case defsSnake definitions of { [_user, notification] -> (_user, notification); _ -> error "validDefinitions: unexpected value" }
                 mapM (evaluate . unboundForeignFields) (unboundForeignDefs notification)
                     `shouldErrorWithMessage` "invalid foreign key constraint on table[\"Notification\"] expecting a lower case constraint name or a cascading action xs=[]"
 
@@ -1001,7 +1001,7 @@ Notification
     Foreign User fk_noti_user
 |]
                 let
-                    [_user, notification] = defsSnake definitions
+                    (_user, notification) = case defsSnake definitions of { [_user, notification] -> (_user, notification); _ -> error "validDefinitions: unexpected value" }
                 mapM (evaluate . unboundForeignFields) (unboundForeignDefs notification)
                     `shouldErrorWithMessage` "No fields on foreign reference."
 
@@ -1023,7 +1023,7 @@ Notification
     Foreign User fk_noti_user sentToFirst sentToSecond References emailFirst
 |]
                 let
-                    [_user, notification] = defsSnake definitions
+                    (_user, notification) = case defsSnake definitions of { [_user, notification] -> (_user, notification); _ -> error "validDefinitions: unexpected value" }
                 mapM (evaluate . unboundForeignFields) (unboundForeignDefs notification)
                     `shouldErrorWithMessage` "invalid foreign key constraint on table[\"Notification\"] Found 2 foreign fields but 1 parent fields"
 
@@ -1047,7 +1047,7 @@ Notification
     Foreign User OnDeleteCascade OnDeleteCascade
 |]
                     let
-                        [_user, notification] = defsSnake definitions
+                        (_user, notification) = case defsSnake definitions of { [_user, notification] -> (_user, notification); _ -> error "definitions: unexpected value" }
                     mapM (evaluate . unboundForeignFields) (unboundForeignDefs notification)
                         `shouldErrorWithMessage` "invalid foreign key constraint on table[\"Notification\"] found more than one OnDelete actions"
 
@@ -1071,7 +1071,7 @@ Notification
     Foreign User OnUpdateCascade OnUpdateCascade
 |]
                     let
-                        [_user, notification] = defsSnake definitions
+                        (_user, notification) = case defsSnake definitions of { [_user, notification] -> (_user, notification); _ -> error "definitions: unexpected value" }
                     mapM (evaluate . unboundForeignFields) (unboundForeignDefs notification)
                         `shouldErrorWithMessage` "invalid foreign key constraint on table[\"Notification\"] found more than one OnUpdate actions"
 
@@ -1079,9 +1079,9 @@ Notification
                 "should allow you to enable snake cased foriegn keys via a preset configuration function"
                 $ do
                     let
-                        [_user, notification] =
+                        (_user, notification) = (\case { [_user, notification] -> (_user, notification); _ -> error "definitions: unexpected value" }) $
                             defsSnake validDefinitions
-                        [notificationForeignDef] =
+                        notificationForeignDef = (\case { [notificationForeignDef] -> notificationForeignDef; _ -> error "definitions: unexpected value" }) $
                             unboundForeignDef <$> unboundForeignDefs notification
                     foreignConstraintNameDBName notificationForeignDef
                         `shouldBe` ConstraintNameDB "notification_fk_noti_user"
@@ -1101,7 +1101,7 @@ CustomerTransfer
     uuid TransferUuid
 |]
                 let
-                    [customerTransfer] = defs tickedDefinition
+                    customerTransfer = case defs tickedDefinition of { [customerTransfer] -> customerTransfer; _ -> error "validDefinitions: unexpected value" }
                 let
                     expectedType =
                         FTTypeCon Nothing "MoneyAmount"
@@ -1128,7 +1128,7 @@ WithFinite
     twenty (Labelled "twenty")
 |]
                 let
-                    [withFinite] = defs tickedDefinition
+                    withFinite = case defs tickedDefinition of { [withFinite] -> withFinite; _ -> error "validDefinitions: unexpected value" }
 
                 (simplifyField <$> unboundEntityFields withFinite)
                     `shouldBe` [ (FieldNameHS "one", FTApp (FTTypeCon Nothing "Finite") (FTLit (IntTypeLit 1)))

@@ -14,7 +14,6 @@
 
 {-# OPTIONS_GHC -Wno-orphans #-}
 {-# OPTIONS_HADDOCK not-home #-}
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 -- For init in formatRealFloatAlt
 {-# OPTIONS_GHC -Wno-x-partial #-}
@@ -1092,7 +1091,7 @@ formatRealFloatAlt fmt decs alt x
           _ ->
            let
              (ei,is') = roundTo base 1 is
-             n:_ = map intToDigit (if ei > 0 then init is' else is')
+             n = (\case { n':_ -> n'; _ -> errorWithoutStackTrace "n: unexpected value" }) $ map intToDigit (if ei > 0 then init is' else is')
            in n : 'e' : show (e-1+ei)
        Just dec ->
         let dec' = max dec 1 in
@@ -1101,7 +1100,7 @@ formatRealFloatAlt fmt decs alt x
          _ ->
           let
            (ei,is') = roundTo base (dec'+1) is
-           (d:ds') = map intToDigit (if ei > 0 then init is' else is')
+           (d, ds') = (\case { (d':ds'') -> (d', ds''); _ -> errorWithoutStackTrace "doFmt: unexpected value" }) $ map intToDigit (if ei > 0 then init is' else is')
           in
           d:'.':ds' ++ 'e':show (e-1+ei)
      FFFixed ->
@@ -1129,7 +1128,7 @@ formatRealFloatAlt fmt decs alt x
         else
          let
           (ei,is') = roundTo base dec' (replicate (-e) 0 ++ is)
-          d:ds' = map intToDigit (if ei > 0 then is' else 0:is')
+          (d, ds') = (\case { d':ds'' -> (d', ds''); _ -> errorWithoutStackTrace "d: unexpected value" }) $ map intToDigit (if ei > 0 then is' else 0:is')
          in
          d : (if null ds' && not alt then "" else '.':ds')
 

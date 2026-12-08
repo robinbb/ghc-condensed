@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}   -- See calls to mkTemplateTyVars
 
 module GHC.Builtin.WiredIn.TypeLits
   ( tryInteractInertFam, tryInteractTopFam, tryMatchFam
@@ -416,7 +415,7 @@ typeNatAddTyCon = mkTypeNatFunTyCon2 name
 
 
 sn,tn :: TyVar  -- Of kind Natural
-(sn: tn: _) = mkTemplateTyVars (repeat typeSymbolKind)
+(sn, tn) = case mkTemplateTyVars (repeat typeSymbolKind) of { sn: tn: _ -> (sn, tn); _ -> panic "sn: unexpected value" }
 
 axAddRewrites :: [BuiltInFamRewrite]
 axAddRewrites
@@ -721,7 +720,7 @@ typeSymbolCmpTyCon =
   bndrs = mkTemplateAnonTyConBinders [typeSymbolKind, typeSymbolKind]
 
 ss,ts :: TyVar  -- Of kind Symbol
-(ss: ts: _) = mkTemplateTyVars (repeat typeSymbolKind)
+(ss, ts) = case mkTemplateTyVars (repeat typeSymbolKind) of { ss: ts: _ -> (ss, ts); _ -> panic "ss: unexpected value" }
 
 axSymbolCmpRewrites :: [BuiltInFamRewrite]
 axSymbolCmpRewrites
@@ -970,7 +969,7 @@ typeCharCmpTyCon =
   bndrs = mkTemplateAnonTyConBinders [ charTy, charTy ]
 
 sc :: TyVar  -- Of kind Char
-(sc: _) = mkTemplateTyVars (repeat charTy)
+sc = case mkTemplateTyVars (repeat charTy) of { sc: _ -> sc; _ -> panic "sc: unexpected value" }
 
 axCharCmpRewrites :: [BuiltInFamRewrite]
 axCharCmpRewrites

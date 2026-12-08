@@ -33,7 +33,6 @@ library
   ghc-options:
     -Wall
     -Wincomplete-record-updates
-    -Wincomplete-uni-patterns
   build-depends:
       base >=4.7 && <5
     , HUnit <1.7

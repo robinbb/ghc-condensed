@@ -39,25 +39,25 @@ f (x:xs) (0,0)
             |x==(-1)    = 0:f xs (0,0)
             |x==0       = c:1:ds
             |x==1       = 1:f xs (1,0)
-            where c:ds = f xs (0,1)
+            where (c, ds) = case f xs (0,1) of { c:ds -> (c, ds); _ -> error "f: unexpected value" }
 
 f (x:xs) (0,1)
             |x==(-1)    = 0:f xs (1,0)
             |x==0       = c:0:ds
             |x==1       = 1:f xs (0,0)
-            where c:ds = f xs (0,1)
+            where (c, ds) = case f xs (0,1) of { c:ds -> (c, ds); _ -> error "f: unexpected value" }
 
 f (x:xs) (1,0)
             |x==(-1)    = 1:f xs (0,0)
             |x==0       = c:1:ds
             |x==1       = 0:f xs (1,0)
-            where c:ds = f xs (1,1)
+            where (c, ds) = case f xs (1,1) of { c:ds -> (c, ds); _ -> error "f: unexpected value" }
 
 f (x:xs) (1,1)
             |x==(-1)    = 1:f xs (1,0)
             |x==0       = c:0:ds
             |x==1       = 0:f xs (0,0)
-            where c:ds = f xs (1,1)
+            where (c, ds) = case f xs (1,1) of { c:ds -> (c, ds); _ -> error "f: unexpected value" }
 f _ _ = error "f: unexpected arguments"
 
 
@@ -77,7 +77,7 @@ signToGray :: Stream -> Stream
 signToGray (1:xs)       = 1:f'(signToGray xs)
 signToGray ((-1):xs)    = 0:signToGray xs
 signToGray (0:xs)       = c:1:(f' ds)
-                        where c:ds = signToGray xs
+                        where (c, ds) = case signToGray xs of { c:ds -> (c, ds); _ -> error "signToGray: unexpected value" }
 signToGray _ = error "signToGray: unexpected argument"
 
 

@@ -1,9 +1,8 @@
-{-# OPTIONS_GHC -fwarn-incomplete-uni-patterns #-}
 {-# LANGUAGE Strict #-}
 module DsStrictWarn where
 
 import Data.String (String)
 
--- should warn about non-exhaustive pattern match
+-- the non-exhaustive pattern match is an error
 w :: String -> String
 w x = let (_:_) = x in "1"

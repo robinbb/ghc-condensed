@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE TypeOperators #-}
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 -----------------------------------------------------------------------------
 -- |
@@ -721,7 +720,7 @@ fmti prec i
 fmtu :: Integer -> Maybe String -> Maybe Int -> Maybe Integer -> Integer
      -> (String, String)
 fmtu b (Just pre) prec m i =
-  let ("", s) = fmtu b Nothing prec m i in
+  let s = case fmtu b Nothing prec m i of { ("", s') -> s'; _ -> error "fmtu: unexpected value" } in
   case pre of
     "0" -> case s of
       '0' : _ -> ("", s)

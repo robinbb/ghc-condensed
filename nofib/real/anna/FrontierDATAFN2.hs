@@ -284,8 +284,8 @@ fdFs_aux s_or_l hexpr small_argds big_argds
          coerce trial_max_yy trial_min_xx fromTop memo rands
    = let edgez
             = fmSelect (head rands) trial_min_xx trial_max_yy fromTop
-         Just (MkFrel args)
-            = edgez
+         args
+            = case edgez of { Just (MkFrel as) -> as; _ -> error "fdFind: unexpected value" }
          args_at_proper_sizes
             = myZipWith3 (acConc s_or_l) big_argds small_argds args
          evald_app

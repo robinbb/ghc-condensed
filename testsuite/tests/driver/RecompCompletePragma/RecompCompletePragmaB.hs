@@ -3,13 +3,13 @@ module RecompCompletePragmaB where
 import Prelude (fromInteger)
 
 import Data.Bool (Bool(True))
-import Data.Int (Int)
 
 import RecompCompletePragmaA
 
--- Use the pattern from A
-usePattern :: Int -> Bool
-usePattern = \P -> True
+-- Update through the pattern synonyms' fields from A: the update can
+-- fail unless a COMPLETE pragma says the synonym covers T
+usePattern :: T -> T
+usePattern r = r { pf = 0 }
 
-usePattern2 :: Bool -> Int
-usePattern2 = \Q -> 0
+usePattern2 :: T -> T
+usePattern2 r = r { qf = True }

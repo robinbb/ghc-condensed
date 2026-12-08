@@ -1,6 +1,5 @@
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE BangPatterns #-}
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 -----------------------------------------------------------------------------
 -- |
@@ -735,7 +734,9 @@ foldr1 f = go
 scanr                   :: (a -> b -> b) -> b -> [a] -> [b]
 scanr _ q0 []           =  [q0]
 scanr f q0 (x:xs)       =  f x q : qs
-                           where qs@(q:_) = scanr f q0 xs
+                           where (qs, q) = case scanr f q0 xs of
+                                             r@(q':_) -> (r, q')
+                                             [] -> errorEmptyList "scanr"
 
 {-# INLINE [0] strictUncurryScanr #-}
 strictUncurryScanr :: (a -> b -> c) -> (a, b) -> c
@@ -809,7 +810,9 @@ scanr1                  :: (a -> a -> a) -> [a] -> [a]
 scanr1 _ []             =  []
 scanr1 _ [x]            =  [x]
 scanr1 f (x:xs)         =  f x q : qs
-                           where qs@(q:_) = scanr1 f xs
+                           where (qs, q) = case scanr1 f xs of
+                                             r@(q':_) -> (r, q')
+                                             [] -> errorEmptyList "scanr1"
 
 -- | 'maximum' returns the maximum value from a list,
 -- which must be non-empty, finite, and of an ordered type.

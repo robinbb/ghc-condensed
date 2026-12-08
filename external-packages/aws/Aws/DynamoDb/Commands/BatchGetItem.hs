@@ -68,10 +68,11 @@ toBatchGet gs = BatchGetItem (convert gs) def
     convert gs' = let l = HM.toList $ groupItems gs' HM.empty
                     -- Uses one GetItem to specify ProjectionExpression
                     -- and ConsistentRead for the entire batch
-                    in map (\(table,items@(i:_)) ->(table,GetRequestItem 
-                                                    (T.intercalate "," <$> giAttrs i)
-                                                    (giConsistent i)
-                                                    (map giKey items)) ) l
+                    in map (\case (table,items@(i:_)) ->(table,GetRequestItem
+                                                         (T.intercalate "," <$> giAttrs i)
+                                                         (giConsistent i)
+                                                         (map giKey items))
+                                  _ -> error "convert: unexpected value" ) l
 
 -- | Construct a BatchGetItem
 batchGetItem :: [(T.Text, GetRequestItem)]

@@ -33,6 +33,7 @@ import Data.Semigroup (Semigroup((<>)))
 import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
 import Prelude (IOError)
+import Prelude (error)
 
 import Data.List.NonEmpty qualified as NE
 import Data.Map.Strict qualified as Map
@@ -206,7 +207,8 @@ runREPL defaultJournalOverride findBuiltinCommand addons = do
                   [Handler (\(e::ErrorCall) -> putStrLn $ rstrip $ show e)
                   ,Handler (\(e::IOError)   -> putStrLn $ rstrip $ show e)
                   ,Handler (\(_::ExitCode)  -> return ())
-                  ,Handler (\UserInterrupt  -> return ())
+                  ,Handler (\case UserInterrupt  -> return ()
+                                  _ -> error "loop: unexpected value")
                   ]
           else cmd
         loop interactive prompt

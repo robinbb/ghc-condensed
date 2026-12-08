@@ -3,6 +3,7 @@ module Main where
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Function (($))
 import Control.Monad (Monad((>>)))
@@ -27,7 +28,8 @@ main = do
 
   tid <- forkIO $ do
      putStrLn "newThread started"
-     (sleep 2 >> putStrLn "fail") `catch` (\ThreadKilled -> putStrLn "pass")
+     (sleep 2 >> putStrLn "fail") `catch` (\case ThreadKilled -> putStrLn "pass"
+                                                 _ -> error "main: unexpected value")
      putMVar th "child"
 
   -- if the killThread below gets blocked for more than a second, then

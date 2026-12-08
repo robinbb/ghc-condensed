@@ -180,7 +180,7 @@ extraFlags p = p{progModes = map f $ progModes p}
                         | Just v <- [progNumericVersionOutput p]] ++
                   changeBuiltin_ (fst $ progVerbosityArgs p) (wrap loud) ++
                   changeBuiltin_ (snd $ progVerbosityArgs p) (wrap quiet)
-          [loud,quiet] = flagsVerbosity verb
+          (loud, quiet) = case flagsVerbosity verb of { [loud,quiet] -> (loud, quiet); _ -> error "extraFlags: unexpected value" }
           vers x = x{cmdArgsVersion = Just $ unlines $ progVersionOutput p}
           verb v x = x{cmdArgsVerbosity = Just v}
 

@@ -25,12 +25,12 @@ fails with:
 -}
 --module Main(main) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 import Data.Int (Int)
 import System.IO (print)
 data X = A {a :: Int} | B {a :: Int}
 
-f x = let A {a=a} = x
-      in a
+f x = let v = case x of { A {a=a} -> a; _ -> error "f: unexpected value" }
+      in v
 
 main = print (f (A {a = 3}))

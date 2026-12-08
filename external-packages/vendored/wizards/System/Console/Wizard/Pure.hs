@@ -15,6 +15,7 @@ import Data.Functor ((<$>))
 import Data.String (String)
 import Text.Show (Show)
 import Prelude (seq)
+import Prelude (error)
 
 import System.Console.Wizard
 import System.Console.Wizard.Internal 
@@ -56,7 +57,8 @@ getPureChar = do crashIfNull
                     return '\n'
                  else do
                     r <- head . head . fst <$> get
-                    modify (first (\ (x : r) -> tail x : r))
+                    modify (first (\case (x : r) -> tail x : r
+                                         _ -> error "getPureChar: unexpected value"))
                     return r
                     
 outputPure :: String -> State PureState ()                    

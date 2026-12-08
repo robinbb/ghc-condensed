@@ -223,7 +223,7 @@ generateClientMethod GenerationParams
         buildOutputNames = mapM (newNameDef . I.methodArgName) outputArgs
         takeBusArg = isNothing busNameM
         takeObjectPathArg = isNothing objectPathM
-        functionNameFirst:functionNameRest = coerce methodNameMN
+        (functionNameFirst, functionNameRest) = case coerce methodNameMN of { functionNameFirst:functionNameRest -> (functionNameFirst, functionNameRest); _ -> error "functionNameFirst: unexpected value" }
         functionName = Char.toLower functionNameFirst:functionNameRest
         functionN = mkName $ Char.toLower functionNameFirst:functionNameRest
         methodCallDefN = mkName $ functionName ++ "MethodCall"

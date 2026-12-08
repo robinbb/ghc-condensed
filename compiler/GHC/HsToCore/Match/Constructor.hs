@@ -1,7 +1,6 @@
 
 {-# LANGUAGE TypeFamilies #-}
 
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 {-# OPTIONS_GHC -Wno-x-data-list-nonempty-unzip #-}
 
 {-
@@ -118,7 +117,9 @@ matchConFamily (var :| vars) ty groups@(group1 :| other_groups)
        alts <- mapM (fmap toRealAlt . matchOneConLike vars ty mult) groups
        return (mkDataConCase var ty alts)
   where
-    ConPat { pat_con = L _ con1 } = firstPat (NE.head group1)
+    con1 = case firstPat (NE.head group1) of
+      ConPat { pat_con = L _ con } -> con
+      p -> pprPanic "matchConFamily" (ppr p)
 
     toRealAlt alt = case alt_pat alt of
         RealDataCon dcon -> alt{ alt_pat = dcon }
@@ -138,9 +139,11 @@ matchNewtypeCon var vars ty eqns
     match (var `castMatchId` MCo nt_co : vars) ty
           (NE.toList (field_pat <$> eqns))
   where
-    ConPat { pat_con = L _ con1
-           , pat_con_ext = ConPatTc { cpt_arg_tys = arg_tys } }
-      = firstPat (NE.head eqns)
+    (con1, arg_tys)
+      = case firstPat (NE.head eqns) of
+          ConPat { pat_con = L _ con
+                 , pat_con_ext = ConPatTc { cpt_arg_tys = tys } } -> (con, tys)
+          p -> pprPanic "matchPatSyn" (ppr p)
     dc = case con1 of
       RealDataCon dc' -> dc'
       PatSynCon {}    -> pprPanic "matchNewtypeCon" (ppr con1)
@@ -260,15 +263,18 @@ matchOneConLike vars ty mult (eqn1 :| eqns)   -- All eqns for a single construct
     con_pat_args (ConPat { pat_args = args }) = args
     con_pat_args p = pprPanic "matchOneConLike" (ppr p)  -- All patterns are ConPats
 
-    ConPat { pat_con = L _ con1
-           , pat_args = args1
-           , pat_con_ext = ConPatTc
-             { cpt_arg_tys = arg_tys
-             , cpt_wrap = wrapper1
-             , cpt_tvs = tvs1
-             , cpt_dicts = dicts1
-             }
-           } = firstPat eqn1
+    (con1, args1, arg_tys, wrapper1, tvs1, dicts1)
+      = case firstPat eqn1 of
+          ConPat { pat_con = L _ con
+                 , pat_args = args
+                 , pat_con_ext = ConPatTc
+                   { cpt_arg_tys = tys
+                   , cpt_wrap = wrapper
+                   , cpt_tvs = tvs
+                   , cpt_dicts = dicts
+                   }
+                 } -> (con, args, tys, wrapper, tvs, dicts)
+          p -> pprPanic "matchOneConLike" (ppr p)
     fields1 = map flSelector (conLikeFieldLabels con1)
 
     ex_tvs = conLikeExTyCoVars con1

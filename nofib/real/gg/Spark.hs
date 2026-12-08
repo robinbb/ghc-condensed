@@ -39,7 +39,7 @@ processSparks extractors ((c,u,r,l),graphmax,_) s@(Sp n c' u' r' l')
                         = (trace,
 				((c'+c,u'+u,r'+r,l'+l),max graphmax m,n))
 		where
-		trace@(T _ (m:_)) = makeTrace extractors n s
+		(trace, m) = case makeTrace extractors n s of { trace@(T _ (m:_)) -> (trace, m); _ -> error "trace: unexpected value" }
 
 makeTrace fs n s = T n (f fs)
 	where

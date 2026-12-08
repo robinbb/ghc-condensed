@@ -1,5 +1,4 @@
 -- | PKCS #8 tests.
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 module PKCS8.Tests (pkcs8Tests) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

@@ -41,7 +41,6 @@ common common-options
                        -Wcompat
                        -Widentities
                        -Wincomplete-record-updates
-                       -Wincomplete-uni-patterns
                        -Wmissing-export-lists
                        -Wpartial-fields
                        -Wredundant-constraints

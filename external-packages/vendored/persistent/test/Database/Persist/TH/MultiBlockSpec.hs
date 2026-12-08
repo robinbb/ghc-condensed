@@ -15,6 +15,7 @@ module Database.Persist.TH.MultiBlockSpec where
 import Control.Monad ((>>))
 import Data.String (fromString)
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Function (($))
 
@@ -53,7 +54,7 @@ spec = describe "MultiBlockSpec" $ do
                 entityDef $ Proxy @MBBar
         describe "Foreign Key Works" $ do
             let
-                [_n, _a, userRef, thingRef, thingAutoRef, profileRef] =
+                (_n, _a, userRef, thingRef, thingAutoRef, profileRef) = (\case { [_n, _a, userRef, thingRef, thingAutoRef, profileRef] -> (_n, _a, userRef, thingRef, thingAutoRef, profileRef); _ -> error "edef: unexpected value" }) $
                     getEntityFields edef
             it "User reference works" $ do
                 fieldReference userRef

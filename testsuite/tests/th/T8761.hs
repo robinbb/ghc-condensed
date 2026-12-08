@@ -4,6 +4,7 @@ module T8761 where
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (map, (++))
 import Data.Bool (Bool(True))
@@ -35,7 +36,7 @@ do
         (tupP [tupP [varP qx2, varP qy2]])
 
   let nm3           = mkName "Q3"
-      [qx3,qy3,qz3] = map mkName ["qx3", "qy3", "qz3"]
+      (qx3, qy3, qz3) = case map mkName ["qx3", "qy3", "qz3"] of { [qx3,qy3,qz3] -> (qx3, qy3, qz3); _ -> error "unexpected: unexpected value" }
       patP          = tupP [tupP [varP qx3, varP qy3], listP [varP qz3]]
       patE          = tupE [tupE [varE qx3, varE qy3], listE [varE qz3]]
       cls           = clause ([varP qx3, varP qy3, varP qz3]) (normalB patE) []

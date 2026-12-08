@@ -7,6 +7,7 @@ module OsPathSpec where
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (map, (++))
 import Data.Either (Either(Right))
@@ -72,7 +73,8 @@ tests = testGroup "Abstract filepath" [
         , ("decodeUtf . encodeUtf == id",
           property $ \(NonNullString str) -> (Windows.decodeUtf . fromJust . Windows.encodeUtf) str == Just str)
         , ("encodeWith ucs2le . decodeWith ucs2le == id",
-          property $ \(padEven -> bs) -> (Windows.encodeWith ucs2le . (\(Right r) -> r) . Windows.decodeWith ucs2le . OS.WS . toShort) bs
+          property $ \(padEven -> bs) -> (Windows.encodeWith ucs2le . (\case (Right r) -> r
+                                                                             _ -> error "tests: unexpected value") . Windows.decodeWith ucs2le . OS.WS . toShort) bs
                  === Right (OS.WS . toShort $ bs))
         , ("decodeFS . encodeFS == id (Windows)",
           property $ \(NonNullString str) -> ioProperty $ do
@@ -144,7 +146,8 @@ tests = testGroup "Abstract filepath" [
       [ ("decodeUtf . encodeUtf == id",
           property $ \(NonNullString str) -> (Posix.decodeUtf . fromJust . Posix.encodeUtf) str == Just str)
       , ("encodeWith ucs2le . decodeWith ucs2le == id (Posix)",
-          property $ \(padEven -> bs) -> (Posix.encodeWith ucs2le . (\(Right r) -> r) . Posix.decodeWith ucs2le . OS.PS . toShort) bs === Right (OS.PS . toShort $ bs))
+          property $ \(padEven -> bs) -> (Posix.encodeWith ucs2le . (\case (Right r) -> r
+                                                                           _ -> error "tests: unexpected value") . Posix.decodeWith ucs2le . OS.PS . toShort) bs === Right (OS.PS . toShort $ bs))
       , ("decodeFS . encodeFS == id",
           property $ \(NonNullString str) -> ioProperty $ do
             setFileSystemEncoding (mkUTF8 TransliterateCodingFailure)

@@ -6,11 +6,14 @@ import GHC.Num.BigNat
 import GHC.Num.Primitives
 import GHC.Exts
 import Control.Exception
+import Prelude (error)
 
 main :: IO ()
 main = do
-   foo  `catch` \DivideByZero -> putStrLn "Caught DivideByZero exception in foo"
-   foo2 `catch` \DivideByZero -> putStrLn "Caught DivideByZero exception in foo2"
+   foo  `catch` \case DivideByZero -> putStrLn "Caught DivideByZero exception in foo"
+                      _ -> error "main: unexpected value"
+   foo2 `catch` \case DivideByZero -> putStrLn "Caught DivideByZero exception in foo2"
+                      _ -> error "main: unexpected value"
 
 foo2 = case raiseDivZero of
    I# _ -> print "NOPE"

@@ -28,7 +28,7 @@ alt (Plt _ (l1:l2:_)) p =
 	z( sl1 + lambda `mulv` hl1 + mu `mulv` hl2)
 	where
 	sl1 = s(l1) ; hl1 = h(l1) ; hl2 = h(l2)
-	[(lambda,mu)] = solve hl1 hl2 (p-sl1)
+	(lambda, mu) = case solve hl1 hl2 (p-sl1) of { [(lambda,mu)] -> (lambda, mu); _ -> error "alt: unexpected value" }
 alt _ _ = error "alt: unexpected arguments"
 	-- this is always solvable
 

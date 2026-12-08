@@ -2,6 +2,7 @@
 module Main where
 
 import Prelude (fromInteger)
+import Prelude (error, ($))
 
 import Data.Bool (Bool(False))
 import Data.Function (id)
@@ -11,7 +12,7 @@ import Data.Int (Int)
 
 import Debug.Trace
 
-main = let False = trace "no binders" False -- evaluated
+main = let !() = (\case { False -> (); _ -> error "main: unexpected value" }) $ trace "no binders" False -- evaluated
 
            _a :: a -> a
            _a = trace "polymorphic" id -- evaluated

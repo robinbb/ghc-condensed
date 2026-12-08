@@ -67,7 +67,6 @@ library
     -Wall
     -fno-ignore-asserts
     -Wtabs
-    -Wincomplete-uni-patterns
     -Wincomplete-record-updates
     -Wno-unticked-promoted-constructors
 

@@ -18,6 +18,7 @@ module Test.ChasingBottoms.ApproxShow
   ) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (foldr, null)
 import Data.Bool (Bool(False, True), not, otherwise, (&&))
@@ -113,7 +114,7 @@ gShowsPrec insideList n p (a :: a)
   | isInfix a    = showParen (not (isAtom a) && p > appPrec) $
                        -- We know that we have at least two args,
                        -- because otherwise we would have a function.
-                   let (arg1:arg2:rest) =
+                   let (arg1, arg2, rest) = (\case { (arg1:arg2:rest) -> (arg1, arg2, rest); _ -> error "gShowsPrec: unexpected value" }) $
                           continueR (:) [] (succ appPrec) a
                    in (showParen (not (null rest)) $
                        arg1 .^. showCon a .^. arg2

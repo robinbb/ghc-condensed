@@ -41,16 +41,19 @@ noMethodTest = do r <- try (evaluate (Just () + Just ()))
                       Left (NoMethodError err) -> putStrLn "no method error"
                       Right _                  -> error "help!"
 
+-- A record update is the one match that may still fail at runtime
+data R = R1 { fld :: () } | R2
+
 patMatchTest :: IO ()
-patMatchTest = catch (case test1 [1..10] of () -> return ())
+patMatchTest = catch (case test1 R2 of { R2 -> return (); R1 {} -> return () })
   (\ex -> case ex of
           PatternMatchFail err -> putStr err)
 
-test1 = \[] -> ()
+test1 = \r -> r { fld = () }
 
-guardTest = catch (case test2 of () -> return ())
+guardTest = catch (case test2 of { R2 -> return (); R1 {} -> return () })
                   (\ex -> case ex of
                           PatternMatchFail err -> putStr err)
 
-test2 = (\[] -> ()) [all (==0) [1]]
+test2 = (\r -> r { fld = () }) (if all (==0) [1] then R1 { fld = () } else R2)
 

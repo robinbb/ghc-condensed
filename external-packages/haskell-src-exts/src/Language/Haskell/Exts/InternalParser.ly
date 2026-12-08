@@ -367,7 +367,7 @@ TODO: Yuck, this is messy, needs fixing in the AST!
 
 > toppragma :: { ModulePragma L }
 >           : '{-# LANGUAGE' conids optsemis '#-}'   { LanguagePragma ($1 <^^> $4 <** ($1:snd $2 ++ reverse $3 ++ [$4])) (fst $2) }
->           | '{-# OPTIONS' optsemis '#-}'           { let Loc l (OPTIONS (mc, s)) = $1
+>           | '{-# OPTIONS' optsemis '#-}'           { let (l, mc, s) = case $1 of { Loc l (OPTIONS (mc, s)) -> (l, mc, s); _ -> error "InternalParser: unexpected token" }
 >                                                       in OptionsPragma (l <^^> $3 <** (l:reverse $2 ++ [$3])) (readTool mc) s }
 >           | '{-# ANN' annotation '#-}'             { AnnModulePragma ($1 <^^> $3 <** [$1,$3]) $2 }
 
@@ -389,8 +389,8 @@ Module Header
 >       | {- empty -}                                           { Nothing }
 
 > maybemodwarning ::  { Maybe (WarningText L) }
->       : '{-# DEPRECATED' STRING '#-}'         { let Loc l (StringTok (s,_)) = $2 in Just $ DeprText ($1 <^^> $3 <** [$1,l,$3]) s }
->       | '{-# WARNING'    STRING '#-}'         { let Loc l (StringTok (s,_)) = $2 in Just $ WarnText ($1 <^^> $3 <** [$1,l,$3]) s }
+>       : '{-# DEPRECATED' STRING '#-}'         { let (l, s) = case $2 of { Loc l (StringTok (s,_)) -> (l, s); _ -> error "InternalParser: unexpected token" } in Just $ DeprText ($1 <^^> $3 <** [$1,l,$3]) s }
+>       | '{-# WARNING'    STRING '#-}'         { let (l, s) = case $2 of { Loc l (StringTok (s,_)) -> (l, s); _ -> error "InternalParser: unexpected token" } in Just $ WarnText ($1 <^^> $3 <** [$1,l,$3]) s }
 >       | {- empty -}                           { Nothing }
 
 > body :: { ([ImportDecl L],[Decl L],[S],L) }
@@ -492,7 +492,7 @@ Import Declarations
 Requires the PackageImports extension enabled.
 > maybepkg :: { (Maybe String,[S]) }
 >       : STRING                                {% do { checkEnabled PackageImports ;
->                                                       let { Loc l (StringTok (s,_)) = $1 } ;
+>                                                       let { (l, s) = case $1 of { Loc l (StringTok (s,_)) -> (l, s); _ -> error "InternalParser: unexpected token" } } ;
 >                                                       return $ (Just s,[l]) } }
 >       | {- empty -}                           { (Nothing,[]) }
 
@@ -548,7 +548,7 @@ Fixity Declarations
 
 > prec :: { (Maybe Int, [S]) }
 >       : {- empty -}                           { (Nothing, []) }
->       | INT                                   {% let Loc l (IntTok (i,_)) = $1 in checkPrec i >>= \i -> return (Just i, [l]) }
+>       | INT                                   {% let (l, i) = case $1 of { Loc l (IntTok (i,_)) -> (l, i); _ -> error "InternalParser: unexpected token" } in checkPrec i >>= \i -> return (Just i, [l]) }
 
 > infix :: { Assoc L }
 >       : 'infix'                               { AssocNone  $ nIS $1 }
@@ -732,7 +732,7 @@ Role annotations
 
 > -- read it in as a varid for better error messages
 > role :: { (Maybe String, L) }
-> role : VARID             { let (VarId v) = unLoc $1 in (Just v, nIS $ loc $1) }
+> role : VARID             { let v = case unLoc $1 of { VarId v -> v; _ -> error "InternalParser: unexpected token" } in (Just v, nIS $ loc $1) }
 >      | '_'               { (Nothing, nIS $1) }
 
 
@@ -808,12 +808,12 @@ Parsing the body of a closed type family, partially stolen from the source of GH
 >                                                                return $ TypeSig l (v : reverse vs) $5 } }
 
 > specinldecl :: { Decl L }
->       : '{-# INLINE' activation qvar '#-}'             { let Loc l (INLINE s) = $1 in InlineSig (l <^^> $4 <** [l,$4]) s $2 $3 }
+>       : '{-# INLINE' activation qvar '#-}'             { let (l, s) = case $1 of { Loc l (INLINE s) -> (l, s); _ -> error "InternalParser: unexpected token" } in InlineSig (l <^^> $4 <** [l,$4]) s $2 $3 }
 >       | '{-# INLINE CONLIKE' activation qvar '#-}'     { InlineConlikeSig ($1 <^^> $4 <** [$1,$4]) $2 $3 }
 >       | '{-# SPECIALISE' activation qvar '::' sigtypes '#-}'
 >             { SpecSig ($1 <^^> $6 <** ($1: $4 : snd $5 ++ [$6])) $2 $3 (fst $5) }
 >       | '{-# SPECIALISE INLINE' activation qvar '::' sigtypes '#-}'
->             { let Loc l (SPECIALISE_INLINE s) = $1
+>             { let (l, s) = case $1 of { Loc l (SPECIALISE_INLINE s) -> (l, s); _ -> error "InternalParser: unexpected token" }
 >                in SpecInlineSig (l <^^> $6 <** (l:$4:snd $5++[$6])) s $2 $3 (fst $5) }
 >       | '{-# SPECIALISE' 'instance' ctype '#-}'        {% do { ih <- checkInstHeader $3;
 >                                                                let {l = $1 <^^> $4 <** [$1,$2,$4]};
@@ -894,7 +894,7 @@ so no need to check for extensions.
 >        | {- empty -}                  { Nothing }
 
 > fspec :: { (Maybe String, Name L, Type L, [S]) }
->       : STRING var_no_safety '::' truedtype               { let Loc l (StringTok (s,_)) = $1 in (Just s, $2, $4, [l,$3]) }
+>       : STRING var_no_safety '::' truedtype               { let (l, s) = case $1 of { Loc l (StringTok (s,_)) -> (l, s); _ -> error "InternalParser: unexpected token" } in (Just s, $2, $4, [l,$3]) }
 >       |        var_no_safety '::' truedtype               { (Nothing, $1, $3, [$2]) }
 
 -----------------------------------------------------------------------------
@@ -907,14 +907,14 @@ Pragmas
 >       | {- empty -}           { [] }
 
 > rule :: { Rule L }
->      : STRING activation ruleforall exp0 '=' trueexp      {% do { let {Loc l (StringTok (s,_)) = $1};
+>      : STRING activation ruleforall exp0 '=' trueexp      {% do { let {(l, s) = case $1 of { Loc l (StringTok (s,_)) -> (l, s); _ -> error "InternalParser: unexpected token" }};
 >                                                                   e <- checkRuleExpr $4;
 >                                                                   return $ Rule (nIS l <++> ann $6 <** l:snd $3 ++ [$5]) s $2 (fst $3) e $6 } }
 
 > activation :: { Maybe (Activation L) }
 >        : {- empty -}          { Nothing }
->        | '[' INT ']'          { let Loc l (IntTok (i,_)) = $2 in Just $ ActiveFrom  ($1 <^^> $3 <** [$1,l,$3])    (fromInteger i) }
->        | '[' '~' INT ']'      { let Loc l (IntTok (i,_)) = $3 in Just $ ActiveUntil ($1 <^^> $4 <** [$1,$2,l,$4]) (fromInteger i) }
+>        | '[' INT ']'          { let (l, i) = case $2 of { Loc l (IntTok (i,_)) -> (l, i); _ -> error "InternalParser: unexpected token" } in Just $ ActiveFrom  ($1 <^^> $3 <** [$1,l,$3])    (fromInteger i) }
+>        | '[' '~' INT ']'      { let (l, i) = case $3 of { Loc l (IntTok (i,_)) -> (l, i); _ -> error "InternalParser: unexpected token" } in Just $ ActiveUntil ($1 <^^> $4 <** [$1,$2,l,$4]) (fromInteger i) }
 
 > ruleforall :: { (Maybe [RuleVar L],[S]) }
 >       : {- empty -}                           { (Nothing,[]) }
@@ -935,7 +935,7 @@ Pragmas
 >   | {- empty -}                       { ([],[]) }
 
 > warndepr :: { (([Name L], String),[S]) }
->       : namevars STRING               { let Loc l (StringTok (s,_)) = $2 in ((fst $1,s),snd $1 ++ [l]) }
+>       : namevars STRING               { let (l, s) = case $2 of { Loc l (StringTok (s,_)) -> (l, s); _ -> error "InternalParser: unexpected token" } in ((fst $1,s),snd $1 ++ [l]) }
 
 > namevars :: { ([Name L],[S]) }
 >           : namevar                   { ([$1],[]) }
@@ -1015,10 +1015,10 @@ the (# and #) lexemes. Kinds will be handled at the kind rule.
 >       | '(' ctype_(ostar,kstar) '::' kind ')'         { TyKind  ($1 <^^> $5 <** [$1,$3,$5]) $2 $4 }
 >       | '$(' trueexp ')'              { let l = ($1 <^^> $3 <** [$1,$3]) in TySplice l $ ParenSplice l $2 }
 >       | '$$(' trueexp ')'             { let l = ($1 <^^> $3 <** [$1,$3]) in TySplice l $ TParenSplice l $2 }
->       | IDSPLICE                      { let Loc l (THIdEscape s) = $1 in TySplice (nIS l) $ IdSplice (nIS l) s }
->       | TIDSPLICE                     { let Loc l (THTIdEscape s) = $1 in TySplice (nIS l) $ TIdSplice (nIS l) s }
+>       | IDSPLICE                      { let (l, s) = case $1 of { Loc l (THIdEscape s) -> (l, s); _ -> error "InternalParser: unexpected token" } in TySplice (nIS l) $ IdSplice (nIS l) s }
+>       | TIDSPLICE                     { let (l, s) = case $1 of { Loc l (THTIdEscape s) -> (l, s); _ -> error "InternalParser: unexpected token" } in TySplice (nIS l) $ TIdSplice (nIS l) s }
 >       | '_'                           { TyWildCard (nIS $1) Nothing }
->       | QUASIQUOTE                    { let Loc l (THQuasiQuote (n,q)) = $1 in TyQuasiQuote (nIS l) n q }
+>       | QUASIQUOTE                    { let (l, n, q) = case $1 of { Loc l (THQuasiQuote (n,q)) -> (l, n, q); _ -> error "InternalParser: unexpected token" } in TyQuasiQuote (nIS l) n q }
 >       | ptype_(ostar,kstar)           { % checkEnabled DataKinds >> return (TyPromoted (ann $1) $1) }
 
 > ptype_(ostar,kstar) :: { Promoted L }
@@ -1028,8 +1028,8 @@ the (# and #) lexemes. Kinds will be handled at the kind rule.
 >       | VARQUOTE '[' ']'              { PromotedList  ($1 <^^> $3 <** [$1, $3]) True [] }
        | '[' ']'                       {% PromotedList  ($1 <^^> $2 <** [$1, $2]) False [] }
 >       | VARQUOTE '(' types1 ')'       {% PromotedTuple ($1 <^^> $4 <** ($1:reverse($4:snd $3))) . reverse <\$> mapM checkType (fst $3) }
->       | INT                           { let Loc l (IntTok  (i,raw)) = $1 in PromotedInteger (nIS l) i raw }
->       | STRING                        { let Loc l (StringTok (s,raw)) = $1 in PromotedString (nIS l) s raw }
+>       | INT                           { let (l, i, raw) = case $1 of { Loc l (IntTok  (i,raw)) -> (l, i, raw); _ -> error "InternalParser: unexpected token" } in PromotedInteger (nIS l) i raw }
+>       | STRING                        { let (l, s, raw) = case $1 of { Loc l (StringTok (s,raw)) -> (l, s, raw); _ -> error "InternalParser: unexpected token" } in PromotedString (nIS l) s raw }
 
 
 > strict_mark :: { (Maybe (L -> BangType L,S), Maybe (Unpackedness L)) }
@@ -1347,7 +1347,7 @@ Associated types require the TypeFamilies extension enabled.
 >       | signdecl0                     {% checkEnabled InstanceSigs >> return (InsDecl (ann $1) $1) }
 
  inlinst :: { InstDecl L }
-       : '{-# INLINE' activation qvar '#-}'     { let Loc l (INLINE s) = $1 in InsInline (l <^^> $4 <** [l,$4]) s $2 $3 }
+       : '{-# INLINE' activation qvar '#-}'     { let (l, s) = case $1 of { Loc l (INLINE s) -> (l, s); _ -> error "InternalParser: unexpected token" } in InsInline (l <^^> $4 <** [l,$4]) s $2 $3 }
 
 > atinst :: { InstDecl L }
 >       : 'type' truedtype '=' truectype
@@ -1482,14 +1482,14 @@ mdo blocks require the RecursiveDo extension enabled, but the lexer handles that
 >       | 'mdo' stmtlist                { let (sts, inf, ss) = $2 in MDo  (nIS $1 <++> inf <** $1:ss) sts }
 
 > exppragma :: { PExp L }
->       : '{-# CORE' STRING '#-}' exp   { let Loc l (StringTok (s,_)) = $2 in CorePragma (nIS $1 <++> ann $4 <** [l,$3]) s $4 }
->       | '{-# SCC'  STRING '#-}' exp   { let Loc l (StringTok (s,_)) = $2 in SCCPragma  (nIS $1 <++> ann $4 <** [l,$3]) s $4 }
+>       : '{-# CORE' STRING '#-}' exp   { let (l, s) = case $2 of { Loc l (StringTok (s,_)) -> (l, s); _ -> error "InternalParser: unexpected token" } in CorePragma (nIS $1 <++> ann $4 <** [l,$3]) s $4 }
+>       | '{-# SCC'  STRING '#-}' exp   { let (l, s) = case $2 of { Loc l (StringTok (s,_)) -> (l, s); _ -> error "InternalParser: unexpected token" } in SCCPragma  (nIS $1 <++> ann $4 <** [l,$3]) s $4 }
 >       | '{-# GENERATED' STRING INT ':' INT '-' INT ':' INT '#-}' exp
->                                           { let { Loc l0 (StringTok (s,_)) = $2;
->                                                   Loc l1 (IntTok (i1,_))   = $3;
->                                                   Loc l2 (IntTok (i2,_))   = $5;
->                                                   Loc l3 (IntTok (i3,_))   = $7;
->                                                   Loc l4 (IntTok (i4,_))   = $9}
+>                                           { let { (l0, s) = case $2 of { Loc l0 (StringTok (s,_)) -> (l0, s); _ -> error "InternalParser: unexpected token" };
+>                                                   (l1, i1) = case $3 of { Loc l1 (IntTok (i1,_)) -> (l1, i1); _ -> error "InternalParser: unexpected token" };
+>                                                   (l2, i2) = case $5 of { Loc l2 (IntTok (i2,_)) -> (l2, i2); _ -> error "InternalParser: unexpected token" };
+>                                                   (l3, i3) = case $7 of { Loc l3 (IntTok (i3,_)) -> (l3, i3); _ -> error "InternalParser: unexpected token" };
+>                                                   (l4, i4) = case $9 of { Loc l4 (IntTok (i4,_)) -> (l4, i4); _ -> error "InternalParser: unexpected token" }}
 >                                              in GenPragma (nIS $1 <++> ann $11 <** [$1,l0,l1,$4,l2,$6,l3,$8,l4,$10])
 >                                                       s (fromInteger i1, fromInteger i2)
 >                                                         (fromInteger i3, fromInteger i4) $11 }
@@ -1564,8 +1564,8 @@ thing we need to look at here is the erpats that use no non-standard lexemes.
 
 
 Template Haskell - all this is enabled in the lexer.
->       | IDSPLICE                      { let Loc l (THIdEscape s) = $1 in SpliceExp (nIS l) $ IdSplice (nIS l) s }
->       | TIDSPLICE                     { let Loc l (THTIdEscape s) = $1 in SpliceExp (nIS l) $ TIdSplice (nIS l) s }
+>       | IDSPLICE                      { let (l, s) = case $1 of { Loc l (THIdEscape s) -> (l, s); _ -> error "InternalParser: unexpected token" } in SpliceExp (nIS l) $ IdSplice (nIS l) s }
+>       | TIDSPLICE                     { let (l, s) = case $1 of { Loc l (THTIdEscape s) -> (l, s); _ -> error "InternalParser: unexpected token" } in SpliceExp (nIS l) $ TIdSplice (nIS l) s }
 >       | '$(' trueexp ')'              { let l = ($1 <^^> $3 <** [$1,$3]) in SpliceExp l $ ParenSplice l $2 }
 >       | '$$(' trueexp ')'             { let l = ($1 <^^> $3 <** [$1,$3]) in SpliceExp l $ TParenSplice l $2 }
 >       | '[|' trueexp '|]'             { let l = ($1 <^^> $3 <** [$1,$3]) in BracketExp l $ ExpBracket l $2 }
@@ -1586,7 +1586,7 @@ Template Haskell - all this is enabled in the lexer.
 >       | VARQUOTE qcon                 { VarQuote (nIS $1 <++> ann $2 <** [$1]) $2 }
 >       | TYPQUOTE tyvar                { TypQuote (nIS $1 <++> ann $2 <** [$1]) (UnQual (ann $2) $2) }
 >       | TYPQUOTE gtycon               { TypQuote (nIS $1 <++> ann $2 <** [$1]) $2 }
->       | QUASIQUOTE                    { let Loc l (THQuasiQuote (n,q)) = $1 in QuasiQuote (nIS l) n q }
+>       | QUASIQUOTE                    { let (l, n, q) = case $1 of { Loc l (THQuasiQuote (n,q)) -> (l, n, q); _ -> error "InternalParser: unexpected token" } in QuasiQuote (nIS l) n q }
 End Template Haskell
 
 > tup_exprs :: { ([S], SumOrTuple L) }
@@ -1652,7 +1652,7 @@ Hsx Extensions - requires XmlSyntax, but the lexer handles all that.
 >       | {- empty -}                   { [] }
 
 > child :: { PExp L }
->       : PCDATA                        { let Loc l (XPCDATA pcd) = $1 in XPcdata (nIS l) pcd }
+>       : PCDATA                        { let (l, pcd) = case $1 of { Loc l (XPCDATA pcd) -> (l, pcd); _ -> error "InternalParser: unexpected token" } in XPcdata (nIS l) pcd }
 >       | '<[' sexps ']>'               { XRPats ($1 <^^> $3 <** (snd $2 ++ [$1,$3])) $ reverse (fst $2) }
 >       | xml                           { $1 }
 
@@ -1662,9 +1662,9 @@ Hsx Extensions - requires XmlSyntax, but the lexer handles all that.
 >       | xmlname                       { let Loc l str = $1 in XName (nIS l) str }
 
 > xmlname :: { Loc String }
->       : VARID                         { let Loc l (VarId  s) = $1 in Loc l s }
->       | CONID                         { let Loc l (ConId  s) = $1 in Loc l s }
->       | DVARID                        { let Loc l (DVarId s) = $1 in Loc l $ mkDVar s }
+>       : VARID                         { let (l, s) = case $1 of { Loc l (VarId  s) -> (l, s); _ -> error "InternalParser: unexpected token" } in Loc l s }
+>       | CONID                         { let (l, s) = case $1 of { Loc l (ConId  s) -> (l, s); _ -> error "InternalParser: unexpected token" } in Loc l s }
+>       | DVARID                        { let (l, s) = case $1 of { Loc l (DVarId s) -> (l, s); _ -> error "InternalParser: unexpected token" } in Loc l $ mkDVar s }
 >       | xmlkeyword                    { $1 }
 
 > xmlkeyword :: { Loc String }
@@ -1991,7 +1991,7 @@ Implicit parameter
 >       | qconsym               { $1 }
 
 > overloaded_label :: { PExp L }
->       : LABELVARID            { let Loc l (LabelVarId v) = $1 in OverloadedLabel
+>       : LABELVARID            { let (l, v) = case $1 of { Loc l (LabelVarId v) -> (l, v); _ -> error "InternalParser: unexpected token" } in OverloadedLabel
 >                                                                      (nIS l) v }
 
 -----------------------------------------------------------------------------
@@ -1999,12 +1999,12 @@ Identifiers and Symbols
 
 > qvarid :: { QName L }
 >       : varid                 { UnQual (ann $1) $1 }
->       | QVARID                { let {Loc l (QVarId q) = $1; nis = nIS l}
+>       | QVARID                { let {(l, q) = case $1 of { Loc l (QVarId q) -> (l, q); _ -> error "InternalParser: unexpected token" }; nis = nIS l}
 >                                  in Qual nis (ModuleName nis (fst q)) (Ident nis (snd q)) }
 >       | '_'                   { hole_name       (nIS $1) }
 
 > varid_no_safety :: { Name L }
->       : VARID                 { let Loc l (VarId v) = $1 in Ident (nIS l) v }
+>       : VARID                 { let (l, v) = case $1 of { Loc l (VarId v) -> (l, v); _ -> error "InternalParser: unexpected token" } in Ident (nIS l) v }
 >       | 'as'                  { as_name         (nIS $1) }
 >       | 'qualified'           { qualified_name  (nIS $1) }
 >       | 'hiding'              { hiding_name     (nIS $1) }
@@ -2033,22 +2033,22 @@ Identifiers and Symbols
 
 Implicit parameter
 > ivarid :: { IPName L }
->       : IDUPID                { let Loc l (IDupVarId i) = $1 in IPDup (nIS l) i }
->       | ILINID                { let Loc l (ILinVarId i) = $1 in IPLin (nIS l) i }
+>       : IDUPID                { let (l, i) = case $1 of { Loc l (IDupVarId i) -> (l, i); _ -> error "InternalParser: unexpected token" } in IPDup (nIS l) i }
+>       | ILINID                { let (l, i) = case $1 of { Loc l (ILinVarId i) -> (l, i); _ -> error "InternalParser: unexpected token" } in IPLin (nIS l) i }
 
 > qconid :: { QName L }
 >       : conid                 { UnQual (ann $1) $1 }
->       | QCONID                { let {Loc l (QConId q) = $1; nis = nIS l} in Qual nis (ModuleName nis (fst q)) (Ident nis (snd q)) }
+>       | QCONID                { let {(l, q) = case $1 of { Loc l (QConId q) -> (l, q); _ -> error "InternalParser: unexpected token" }; nis = nIS l} in Qual nis (ModuleName nis (fst q)) (Ident nis (snd q)) }
 
 > conid :: { Name L }
->       : CONID                 { let Loc l (ConId c) = $1 in Ident (nIS l) c }
+>       : CONID                 { let (l, c) = case $1 of { Loc l (ConId c) -> (l, c); _ -> error "InternalParser: unexpected token" } in Ident (nIS l) c }
 
 > qconsym :: { QName L }
 >       : consym                { UnQual (ann $1) $1 }
->       | QCONSYM               { let {Loc l (QConSym q) = $1; nis = nIS l} in Qual nis (ModuleName nis (fst q)) (Symbol nis (snd q)) }
+>       | QCONSYM               { let {(l, q) = case $1 of { Loc l (QConSym q) -> (l, q); _ -> error "InternalParser: unexpected token" }; nis = nIS l} in Qual nis (ModuleName nis (fst q)) (Symbol nis (snd q)) }
 
 > consym :: { Name L }
->       : CONSYM                { let Loc l (ConSym c) = $1 in Symbol (nIS l) c }
+>       : CONSYM                { let (l, c) = case $1 of { Loc l (ConSym c) -> (l, c); _ -> error "InternalParser: unexpected token" } in Symbol (nIS l) c }
 
 > qvarsym :: { QName L }
 >       : qvarsym_('*')         { $1 }
@@ -2072,25 +2072,25 @@ Implicit parameter
 >       : varsymm_('*')         { $1 }
 
 > varsymm_(ostar) :: { Name L } -- varsym not including '-'
->       : VARSYM                { let Loc l (VarSym v) = $1 in Symbol (nIS l) v }
+>       : VARSYM                { let (l, v) = case $1 of { Loc l (VarSym v) -> (l, v); _ -> error "InternalParser: unexpected token" } in Symbol (nIS l) v }
 >       | '!'                   { bang_name (nIS $1) }
 >       | '.'                   { dot_name  (nIS $1) }
 >       | ostar                 { star_name (nIS $1) }
 
 > qvarsym1 :: { QName L }
->       : QVARSYM               { let {Loc l (QVarSym q) = $1; nis = nIS l} in Qual nis (ModuleName nis (fst q)) (Symbol nis (snd q)) }
+>       : QVARSYM               { let {(l, q) = case $1 of { Loc l (QVarSym q) -> (l, q); _ -> error "InternalParser: unexpected token" }; nis = nIS l} in Qual nis (ModuleName nis (fst q)) (Symbol nis (snd q)) }
 
 > literal :: { Literal L }
->       : INT                   { let Loc l (IntTok        (i,raw)) = $1 in Int        (nIS l) i raw }
->       | CHAR                  { let Loc l (Character     (c,raw)) = $1 in Char       (nIS l) c raw }
->       | RATIONAL              { let Loc l (FloatTok      (r,raw)) = $1 in Frac       (nIS l) r raw }
->       | STRING                { let Loc l (StringTok     (s,raw)) = $1 in String     (nIS l) s raw }
->       | PRIMINT               { let Loc l (IntTokHash    (i,raw)) = $1 in PrimInt    (nIS l) i raw }
->       | PRIMWORD              { let Loc l (WordTokHash   (w,raw)) = $1 in PrimWord   (nIS l) w raw }
->       | PRIMFLOAT             { let Loc l (FloatTokHash  (f,raw)) = $1 in PrimFloat  (nIS l) f raw }
->       | PRIMDOUBLE            { let Loc l (DoubleTokHash (d,raw)) = $1 in PrimDouble (nIS l) d raw }
->       | PRIMCHAR              { let Loc l (CharacterHash (c,raw)) = $1 in PrimChar   (nIS l) c raw }
->       | PRIMSTRING            { let Loc l (StringHash    (s,raw)) = $1 in PrimString (nIS l) s raw }
+>       : INT                   { let (l, i, raw) = case $1 of { Loc l (IntTok        (i,raw)) -> (l, i, raw); _ -> error "InternalParser: unexpected token" } in Int        (nIS l) i raw }
+>       | CHAR                  { let (l, c, raw) = case $1 of { Loc l (Character     (c,raw)) -> (l, c, raw); _ -> error "InternalParser: unexpected token" } in Char       (nIS l) c raw }
+>       | RATIONAL              { let (l, r, raw) = case $1 of { Loc l (FloatTok      (r,raw)) -> (l, r, raw); _ -> error "InternalParser: unexpected token" } in Frac       (nIS l) r raw }
+>       | STRING                { let (l, s, raw) = case $1 of { Loc l (StringTok     (s,raw)) -> (l, s, raw); _ -> error "InternalParser: unexpected token" } in String     (nIS l) s raw }
+>       | PRIMINT               { let (l, i, raw) = case $1 of { Loc l (IntTokHash    (i,raw)) -> (l, i, raw); _ -> error "InternalParser: unexpected token" } in PrimInt    (nIS l) i raw }
+>       | PRIMWORD              { let (l, w, raw) = case $1 of { Loc l (WordTokHash   (w,raw)) -> (l, w, raw); _ -> error "InternalParser: unexpected token" } in PrimWord   (nIS l) w raw }
+>       | PRIMFLOAT             { let (l, f, raw) = case $1 of { Loc l (FloatTokHash  (f,raw)) -> (l, f, raw); _ -> error "InternalParser: unexpected token" } in PrimFloat  (nIS l) f raw }
+>       | PRIMDOUBLE            { let (l, d, raw) = case $1 of { Loc l (DoubleTokHash (d,raw)) -> (l, d, raw); _ -> error "InternalParser: unexpected token" } in PrimDouble (nIS l) d raw }
+>       | PRIMCHAR              { let (l, c, raw) = case $1 of { Loc l (CharacterHash (c,raw)) -> (l, c, raw); _ -> error "InternalParser: unexpected token" } in PrimChar   (nIS l) c raw }
+>       | PRIMSTRING            { let (l, s, raw) = case $1 of { Loc l (StringHash    (s,raw)) -> (l, s, raw); _ -> error "InternalParser: unexpected token" } in PrimString (nIS l) s raw }
 
 -----------------------------------------------------------------------------
 Layout
@@ -2201,8 +2201,8 @@ Deriving strategies
 Miscellaneous (mostly renamings)
 
 > modid :: { ModuleName L }
->       : CONID                 { let Loc l (ConId  n) = $1 in ModuleName (nIS l) n }
->       | QCONID                { let Loc l (QConId n) = $1 in ModuleName (nIS l) (fst n ++ '.':snd n) }
+>       : CONID                 { let (l, n) = case $1 of { Loc l (ConId  n) -> (l, n); _ -> error "InternalParser: unexpected token" } in ModuleName (nIS l) n }
+>       | QCONID                { let (l, n) = case $1 of { Loc l (QConId n) -> (l, n); _ -> error "InternalParser: unexpected token" } in ModuleName (nIS l) (fst n ++ '.':snd n) }
 
 > tyconorcls :: { Name L }
 >       : con                   { $1 }
@@ -2226,7 +2226,7 @@ Miscellaneous (mostly renamings)
 >          | tyvarsym_(ostar)   { UnQual (ann $1) $1 }
 
 > tyvarsym_(ostar) :: { Name L }
-> tyvarsym : VARSYM              { let Loc l (VarSym x) = $1 in Symbol (nIS l) x }
+> tyvarsym : VARSYM              { let (l, x) = case $1 of { Loc l (VarSym x) -> (l, x); _ -> error "InternalParser: unexpected token" } in Symbol (nIS l) x }
 >          | '-'                 { Symbol (nIS $1) "-" }
 >          | ostar                   { Symbol (nIS $1) "*" }
 

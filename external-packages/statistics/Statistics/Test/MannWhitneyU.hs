@@ -161,7 +161,7 @@ alookup = gen 2 [1 : repeat 2]
                              + if u < n then 0 else predmList !! (u-n)
           where
             n = bigN - m
-            (predmList : mList : _) = drop (m-2) predBigNList
+            (predmList, mList) = case drop (m-2) predBigNList of { (predmList : mList : _) -> (predmList, mList); _ -> error "amemoed: unexpected value" }
             -- Lists for m-1 and m respectively. i-th list correspond to m=i+1
             --
             -- We know that predBigNList has bigN - 2 elements

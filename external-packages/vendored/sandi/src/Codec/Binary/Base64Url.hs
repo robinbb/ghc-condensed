@@ -24,6 +24,7 @@ module Codec.Binary.Base64Url
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)
@@ -120,7 +121,7 @@ encode :: BS.ByteString -> BS.ByteString
 encode bs = first `BS.append` final
     where
         (first, rest) = b64uEncodePart bs
-        Just final = b64uEncodeFinal rest
+        final = case b64uEncodeFinal rest of { Just final -> final; _ -> error "encode: unexpected value" }
 
 decode :: BS.ByteString -> Either (BS.ByteString, BS.ByteString) BS.ByteString
 decode bs = either

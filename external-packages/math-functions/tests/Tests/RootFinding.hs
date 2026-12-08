@@ -2,6 +2,7 @@
 module Tests.RootFinding ( tests ) where
 
 import Prelude (fromInteger, fromRational, negate)
+import Prelude (error)
 
 import Data.Function (($))
 import Data.Eq (Eq((==)))
@@ -29,7 +30,7 @@ tests = testGroup "Root finding"
     , testAssertion "sin x - 0.525 [abs 1e-12]" $ testNewtonSin0_525 (AbsTol 1e-12)
     , testAssertion "sin x - 0.525 [abs 1e-6]"  $ testNewtonSin0_525 (AbsTol 1e-6)
     , testAssertion "1/x - 0.5     [0]"         $
-        let Root r = newtonRaphson def{newtonTol=RelTol 0} (1,1000,1000)
+        let r = (\case { Root r -> r; _ -> error "tests: unexpected value" }) $ newtonRaphson def{newtonTol=RelTol 0} (1,1000,1000)
                        (\x -> (1/x - 0.5, -1/(x*x)))
         in  r == 2
     ]
@@ -41,9 +42,9 @@ tests = testGroup "Root finding"
     testRiddersSin0_525 tol
       = withinTolerance tol r exactRoot
       where
-        Root r = ridders def{riddersTol = tol} (0, pi/2) (\x -> sin x - 0.525)
+        r = (\case { Root r -> r; _ -> error "exactRoot: unexpected value" }) $ ridders def{riddersTol = tol} (0, pi/2) (\x -> sin x - 0.525)
     --
     testNewtonSin0_525 tol
       = withinTolerance tol r exactRoot
       where
-        Root r = newtonRaphson def{newtonTol=tol} (0, pi/4, pi/2) (\x -> (sin x - 0.525, cos x))
+        r = (\case { Root r -> r; _ -> error "exactRoot: unexpected value" }) $ newtonRaphson def{newtonTol=tol} (0, pi/4, pi/2) (\x -> (sin x - 0.525, cos x))

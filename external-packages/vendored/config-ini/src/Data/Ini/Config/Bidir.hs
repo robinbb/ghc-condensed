@@ -940,7 +940,7 @@ updateFields s values fields pol = go (Seq.viewl values) fields
             -- where it returns Nothing, because we already know
             -- that we've matched a Field!)
 
-              let Just nv = mkValue t f (vDelimiter val)
+              let nv = case mkValue t f (vDelimiter val) of { Just nv -> nv; _ -> error "go: unexpected value" }
                in ((t, nv) <|) `fmap` go (Seq.viewl vs) (rmv t fs)
         -- And we have to replicate the logic for the FieldMb
         -- case, because (as an existential) it doesn't really

@@ -153,7 +153,8 @@ canYield :: forall m x. Monad m => Trampoline (TryYield x) m Bool
 canYield = suspend (RightF (Await return))
 
 fromTrampoline :: Monad m => Trampoline s m x -> m x
-fromTrampoline t = bounce t >>= \(Done x)-> return x
+fromTrampoline t = bounce t >>= \case (Done x)-> return x
+                                      _ -> error "fromTrampoline: unexpected value"
 
 runTrampoline :: Monad m => Trampoline Identity m x -> m x
 runTrampoline = fromTrampoline

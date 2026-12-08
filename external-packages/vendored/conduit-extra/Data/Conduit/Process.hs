@@ -36,6 +36,7 @@ import Control.Applicative (Applicative(pure, (<*>)))
 import Data.Eq (Eq((==)))
 import Data.String (String)
 import Prelude (IOError, type (~))
+import Prelude (error)
 
 import Data.Streaming.Process
 import Data.Streaming.Process.Internal
@@ -55,9 +56,11 @@ import Control.Applicative ((<$>), (<*>))
 #endif
 
 instance (r ~ (), MonadIO m, i ~ ByteString) => InputSource (ConduitM i o m r) where
-    isStdStream = (\(Just h) -> hSetBuffering h NoBuffering $> sinkHandle h, Just CreatePipe)
+    isStdStream = (\case (Just h) -> hSetBuffering h NoBuffering $> sinkHandle h
+                         _ -> error "isStdStream: unexpected value", Just CreatePipe)
 instance (r ~ (), r' ~ (), MonadIO m, MonadIO n, i ~ ByteString) => InputSource (ConduitM i o m r, n r') where
-    isStdStream = (\(Just h) -> hSetBuffering h NoBuffering $> (sinkHandle h, liftIO $ hClose h), Just CreatePipe)
+    isStdStream = (\case (Just h) -> hSetBuffering h NoBuffering $> (sinkHandle h, liftIO $ hClose h)
+                         _ -> error "isStdStream: unexpected value", Just CreatePipe)
 
 -- | Wrapper for input source which accepts 'Data.ByteString.Builder.Builder's.
 -- You can pass 'Data.ByteString.Builder.Extra.flush' to flush the input. Note
@@ -73,18 +76,24 @@ newtype BuilderInput o m r = BuilderInput (ConduitM Builder o m r)
 newtype FlushInput o m r = FlushInput (ConduitM (Flush ByteString) o m r)
 
 instance (MonadIO m, r ~ ()) => InputSource (BuilderInput o m r) where
-  isStdStream = (\(Just h) -> return $ BuilderInput $ sinkHandleBuilder h, Just CreatePipe)
+  isStdStream = (\case (Just h) -> return $ BuilderInput $ sinkHandleBuilder h
+                       _ -> error "isStdStream: unexpected value", Just CreatePipe)
 instance (MonadIO m, MonadIO n, r ~ (), r' ~ ()) => InputSource (BuilderInput o m r, n r') where
-  isStdStream = (\(Just h) -> return (BuilderInput $ sinkHandleBuilder h, liftIO $ hClose h), Just CreatePipe)
+  isStdStream = (\case (Just h) -> return (BuilderInput $ sinkHandleBuilder h, liftIO $ hClose h)
+                       _ -> error "isStdStream: unexpected value", Just CreatePipe)
 instance (MonadIO m, r ~ ()) => InputSource (FlushInput o m r) where
-  isStdStream = (\(Just h) -> return $ FlushInput $ sinkHandleFlush h, Just CreatePipe)
+  isStdStream = (\case (Just h) -> return $ FlushInput $ sinkHandleFlush h
+                       _ -> error "isStdStream: unexpected value", Just CreatePipe)
 instance (MonadIO m, MonadIO n, r ~ (), r' ~ ()) => InputSource (FlushInput o m r, n r') where
-  isStdStream = (\(Just h) -> return (FlushInput $ sinkHandleFlush h, liftIO $ hClose h), Just CreatePipe)
+  isStdStream = (\case (Just h) -> return (FlushInput $ sinkHandleFlush h, liftIO $ hClose h)
+                       _ -> error "isStdStream: unexpected value", Just CreatePipe)
 
 instance (r ~ (), MonadIO m, o ~ ByteString) => OutputSink (ConduitM i o m r) where
-    osStdStream = (\(Just h) -> hSetBuffering h NoBuffering $> sourceHandle h, Just CreatePipe)
+    osStdStream = (\case (Just h) -> hSetBuffering h NoBuffering $> sourceHandle h
+                         _ -> error "osStdStream: unexpected value", Just CreatePipe)
 instance (r ~ (), r' ~ (), MonadIO m, MonadIO n, o ~ ByteString) => OutputSink (ConduitM i o m r, n r') where
-    osStdStream = (\(Just h) -> hSetBuffering h NoBuffering $> (sourceHandle h, liftIO $ hClose h), Just CreatePipe)
+    osStdStream = (\case (Just h) -> hSetBuffering h NoBuffering $> (sourceHandle h, liftIO $ hClose h)
+                         _ -> error "osStdStream: unexpected value", Just CreatePipe)
 
 -- | Given a @CreateProcess@, run the process, with its output being used as a
 -- @Source@ to feed the provided @Consumer@. Once the process has completed,

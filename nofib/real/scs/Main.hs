@@ -25,7 +25,7 @@ main = do
 	if (length args < 4 || length args > 6)
 	  then putStr (unlines ["Set Circuit Simulator", "scs <file> <seed> <dt> <end time> [<temperature>] [<random background charge>]"])
 	  else do
-	  	let [file, seed', dt', end_time', temperature', rbc'] = take 6 (args ++ ["0", "0"])
+	  	let (file, seed', dt', end_time', temperature', rbc') = case take 6 (args ++ ["0", "0"]) of { [file, seed', dt', end_time', temperature', rbc'] -> (file, seed', dt', end_time', temperature', rbc'); _ -> error "main: unexpected value" }
 
   		input <- readFile (file ++ ".in")
 		let

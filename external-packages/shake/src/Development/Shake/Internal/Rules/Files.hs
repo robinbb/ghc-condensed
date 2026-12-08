@@ -224,7 +224,7 @@ ps &%> act
             FilesA res <- apply1 $ FilesQ $ map (FileQ . fileNameFromString) ys
             pure $ if null res then Nothing else Just $ res !! fromJust (elemIndex x ys)
 
-    addUserRule $ FilesRule ("&?> " ++ callStackTop) $ \(FilesQ xs_) -> let xs@(x:_) = map (fileNameToString . fromFileQ) xs_ in
+    addUserRule $ FilesRule ("&?> " ++ callStackTop) $ \(FilesQ xs_) -> let (xs, x) = case map (fileNameToString . fromFileQ) xs_ of { xs@(x:_) -> (xs, x); _ -> error "addUserRule: unexpected value" } in
         case checkedTest x of
             Just ys | ys == xs -> Just $ do
                 liftIO $ mapM_ createDirectoryRecursive $ nubOrd $ map takeDirectory xs

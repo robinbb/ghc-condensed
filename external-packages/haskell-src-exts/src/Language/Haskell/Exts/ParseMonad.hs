@@ -374,7 +374,7 @@ getInput = Lex $ \cont -> P $ \r -> runP (cont r) r
 
 discard :: Int -> Lex r ()
 discard n = Lex $ \cont -> P $ \r x y loc ch
-                        -> let (newCh:rest)= if n > 0 then drop (n-1) r else (ch:r)
+                        -> let (newCh, rest) = (\case { (newCh:rest) -> (newCh, rest); _ -> error "discard: unexpected value" }) $ if n > 0 then drop (n-1) r else (ch:r)
                            in runP (cont ()) rest (x+n) y loc newCh
 
 -- | Get the last discarded character.
@@ -395,7 +395,8 @@ lexNewline = Lex $ \cont -> P $ \rs _x y loc  ->
 -- | Discard the next character, which must be a tab.
 
 lexTab :: Lex a ()
-lexTab = Lex $ \cont -> P $ \(_:r) x -> runP (cont ()) r (nextTab x)
+lexTab = Lex $ \cont -> P $ \cases (_:r) x -> runP (cont ()) r (nextTab x)
+                                   _ _ -> error "lexTab: unexpected value"
 
 nextTab :: Int -> Int
 nextTab x = x + (tAB_LENGTH - (x-1) `mod` tAB_LENGTH)

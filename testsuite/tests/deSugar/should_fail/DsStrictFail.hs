@@ -3,6 +3,7 @@ module Main where
 
 import Data.Bool (Bool(False), not)
 import Control.Monad (Monad(return))
+import Prelude (error)
 
-main = let False = not False
+main = let !() = case not False of { False -> (); _ -> error "main: unexpected value" }
        in return ()

@@ -19,6 +19,7 @@ module DBusTests.Wire (test_Wire) where
 import Control.Monad ((>>))
 import Data.String (fromString)
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Function (($))
 import Data.Functor ((<$>))
@@ -50,7 +51,7 @@ test_UnmarshalUnexpectedEof = testCase "unexpected-eof" $ do
     let unmarshaled = unmarshalWithFds "0" []
     assertBool "invalid unmarshalled parse" (isLeft unmarshaled)
 
-    let Left err = unmarshaled
+    let err = case unmarshaled of { Left err -> err; _ -> error "test_UnmarshalUnexpectedEof: unexpected value" }
     unmarshalErrorMessage err
         @=? "Unexpected end of input while parsing message header."
 
@@ -66,7 +67,7 @@ test_FileDescriptors_Marshal = testCaseSteps "(un)marshal round trip" $ \step ->
     
     step "marshal"
     let msg = baseMsg { methodCallBody = [toVariant [Fd 2, Fd 1, Fd 2, Fd 3, Fd 1]] }
-        Right (bytes, fds) = marshalWithFds LittleEndian firstSerial msg
+        (bytes, fds) = case marshalWithFds LittleEndian firstSerial msg of { Right (bytes, fds) -> (bytes, fds); _ -> error "test_FileDescriptors_Marshal: unexpected value" }
     fds @?= [Fd 2, Fd 1, Fd 3]
 
     step "unmarshal"
@@ -77,7 +78,7 @@ test_FileDescriptors_UnmarshalHeaderError :: TestTree
 test_FileDescriptors_UnmarshalHeaderError = testCase "UnixFdHeader mismatch" $ do
     let msg = (methodCall "/" "org.example.iface" "Foo")
             { methodCallBody = [toVariant [Fd 1, Fd 2, Fd 3]] }
-        Right (bytes, _fds) = marshalWithFds LittleEndian firstSerial msg
+        (bytes, _fds) = case marshalWithFds LittleEndian firstSerial msg of { Right (bytes, _fds) -> (bytes, _fds); _ -> error "test_FileDescriptors_UnmarshalHeaderError: unexpected value" }
         
     let result = first unmarshalErrorMessage (unmarshalWithFds bytes [Fd 4, Fd 6])
     result @?= Left ("File descriptor count in message header (3)"

@@ -4,7 +4,6 @@
   #-}
 {-# OPTIONS_GHC -Wno-unused-matches #-}
 {-# OPTIONS_GHC -Wno-name-shadowing #-}
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 {-# OPTIONS_HADDOCK not-home #-}
 
 -----------------------------------------------------------------------------
@@ -1047,7 +1046,7 @@ readTextDevice' h_@Handle__{..} bbuf0 cbuf0 = do
 
   -- readTextDevice only calls us if we got some bytes but not some characters.
   -- This can't occur if haDecoder is Nothing because latin1_decode accepts all bytes.
-  let Just decoder = haDecoder
+  let decoder = case haDecoder of { Just decoder -> decoder; _ -> errorWithoutStackTrace "readTextDevice': unexpected value" }
 
   (r,bbuf2) <- Buffered.fillReadBuffer haDevice bbuf1
   if r == 0

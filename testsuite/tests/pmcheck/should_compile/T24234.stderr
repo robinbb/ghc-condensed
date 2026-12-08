@@ -1,4 +1,4 @@
-T24234.hs:6:6: warning: [GHC-62161] [-Wincomplete-uni-patterns (in -Wall)]
+T24234.hs:6:6: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In an irrefutable pattern: Patterns of type ‘[()]’ not matched: []
 

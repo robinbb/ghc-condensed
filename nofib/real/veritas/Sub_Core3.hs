@@ -202,15 +202,15 @@ typ_of_bnd sg Pi dc tm
 	= Constant (Univ (max i j)) [] []
 	  where
 	  sg1 = Extend dc sg []
-	  (Constant (Univ i) _ _) = typ_of_trm sg1 tm
-	  (Constant (Univ j) _ _) = typ_of_trm sg (typ_of_dec dc)
+	  i = case typ_of_trm sg1 tm of { Constant (Univ i) _ _ -> i; _ -> error "other_typ: unexpected value" }
+	  j = case typ_of_trm sg (typ_of_dec dc) of { Constant (Univ j) _ _ -> j; _ -> error "other_typ: unexpected value" }
 
 typ_of_bnd sg Sigma dc tm
 	= Constant (Univ (max i j)) [] []
 	  where
 	  sg1 = Extend dc sg []
-	  (Constant (Univ i) _ _) = typ_of_trm sg1 tm
-	  (Constant (Univ j) _ _) = typ_of_trm sg (typ_of_dec dc)
+	  i = case typ_of_trm sg1 tm of { Constant (Univ i) _ _ -> i; _ -> error "other_typ: unexpected value" }
+	  j = case typ_of_trm sg (typ_of_dec dc) of { Constant (Univ j) _ _ -> j; _ -> error "other_typ: unexpected value" }
 
 typ_of_bnd sg Subtype dc tm
 	= Constant (Univ 0) [] []

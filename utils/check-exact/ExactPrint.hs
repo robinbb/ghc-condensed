@@ -11,7 +11,7 @@
 {-# LANGUAGE TypeOperators        #-}
 {-# LANGUAGE ViewPatterns         #-}
 {-# LANGUAGE UndecidableInstances #-} -- For the (StmtLR GhcPs GhcPs (LocatedA (body GhcPs))) ExactPrint instance
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns -Wno-incomplete-record-updates #-}
+{-# OPTIONS_GHC -Wno-incomplete-record-updates #-}
 
 -- We switch off specialisation in this module. Otherwise we get lots of functions
 -- specialised on lots of (GHC syntax tree) data types.  Compilation time allocation

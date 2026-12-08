@@ -251,9 +251,10 @@ expectSizeOverflow :: a -> Property
 expectSizeOverflow val = ioProperty $ do
   isLeft <$> try @P.SizeOverflowException (evaluate val)
 
-prop_checkedAdd = forAll (vectorOf 2 nonNeg) $ \[x, y] -> if oflo x y
-  then expectSizeOverflow (P.checkedAdd "" x y)
-  else property $ P.checkedAdd "" x y == x + y
+prop_checkedAdd = forAll (vectorOf 2 nonNeg) $ \case [x, y] -> if oflo x y
+                                                      then expectSizeOverflow (P.checkedAdd "" x y)
+                                                      else property $ P.checkedAdd "" x y == x + y
+                                                     _ -> error "prop_checkedAdd: unexpected value"
   where nonNeg = choose (0, (maxBound @Int))
         oflo x y = toInteger x + toInteger y /= toInteger @Int (x + y)
 

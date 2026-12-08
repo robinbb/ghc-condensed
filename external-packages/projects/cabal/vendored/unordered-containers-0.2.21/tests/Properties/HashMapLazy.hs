@@ -2,7 +2,7 @@
 {-# LANGUAGE PatternSynonyms           #-}
 
 {-# OPTIONS_GHC -fno-warn-orphans            #-} -- because of Arbitrary (HashMap k v)
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-} -- https://github.com/nick8325/quickcheck/issues/344
+ -- https://github.com/nick8325/quickcheck/issues/344
 
 -- | Tests for "Data.HashMap.Lazy" and "Data.HashMap.Strict".  We test functions by
 -- comparing them to @Map@ from @containers@. @Map@ is referred to as the /model/

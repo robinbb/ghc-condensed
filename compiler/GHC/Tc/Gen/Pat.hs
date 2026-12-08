@@ -1,6 +1,5 @@
 {-# LANGUAGE TypeFamilies #-}
 
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 {-
 (c) The University of Glasgow 2006
@@ -896,16 +895,18 @@ Another example is #26331.
       ; ((lit', mb_neg'), eq')
           <- tcSyntaxOp orig eq [SynType exp_pat_ty, SynAny]
                         (mkCheckExpType boolTy) $
-             \ [neg_lit_ty] _ ->
-             let new_over_lit lit_ty = newOverloadedLit over_lit
-                                         (mkCheckExpType lit_ty)
-             in case mb_neg of
-               Nothing  -> (, Nothing) <$> new_over_lit neg_lit_ty
-               Just neg -> -- Negative literal
-                           -- The 'negate' is re-mappable syntax
-                 second Just <$>
-                 (tcSyntaxOp orig neg [SynRho] (mkCheckExpType neg_lit_ty) $
-                  \ [lit_ty] _ -> new_over_lit lit_ty)
+             \cases [neg_lit_ty] _ ->
+                     let new_over_lit lit_ty = newOverloadedLit over_lit
+                                                 (mkCheckExpType lit_ty)
+                     in case mb_neg of
+                       Nothing  -> (, Nothing) <$> new_over_lit neg_lit_ty
+                       Just neg -> -- Negative literal
+                                   -- The 'negate' is re-mappable syntax
+                         second Just <$>
+                         (tcSyntaxOp orig neg [SynRho] (mkCheckExpType neg_lit_ty) $
+                          \cases [lit_ty] _ -> new_over_lit lit_ty
+                                 _ _ -> panic "isBoxed: unexpected value")
+                    _ _ -> panic "unmangled_result: unexpected value"
                    -- applied to a closed literal: linearity doesn't matter as
                    -- literals are typed in an empty environment, hence have
                    -- all multiplicities.
@@ -1630,7 +1631,7 @@ tcConValArgs con_like arg_tys penv con_args thing_inside = case con_args of
           unless (null bad_ps) failM
 
   InfixCon x p1 p2 -> do
-        { let [arg_ty1,arg_ty2] = arg_tys       -- This can't fail after splitConTyArgs
+        { let (arg_ty1, arg_ty2) = case arg_tys of { [arg_ty1,arg_ty2] -> (arg_ty1, arg_ty2); _ -> panic "report_invis_arg_pats: unexpected value" }       -- This can't fail after splitConTyArgs
         ; ([p1',p2'], res) <- tcMultiple (tcConArg con_like) penv
                                                   [(1,p1,arg_ty1),(2,p2,arg_ty2)]
                                                   thing_inside

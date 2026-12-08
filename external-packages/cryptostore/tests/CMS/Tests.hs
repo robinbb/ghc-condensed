@@ -1,5 +1,5 @@
 -- | CMS tests.
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns -Wno-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 module CMS.Tests (cmsTests) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

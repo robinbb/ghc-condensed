@@ -69,7 +69,7 @@ olsRegress preds@(_:_) resps
     mxpreds   = transpose .
                 fromVector (length lss + 1) n .
                 G.concat $ preds ++ [G.replicate n 1]
-    lss@(n:ls) = map G.length preds
+    (lss, n, ls) = case map G.length preds of { lss@(n:ls) -> (lss, n, ls); _ -> error "lss: unexpected value" }
 olsRegress _ _ = error "no predictors given"
 
 -- | Compute the ordinary least-squares solution to overdetermined

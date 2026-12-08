@@ -39,6 +39,7 @@ module Network.HTTP.Client.Request
     ) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (all, break, elem, filter, foldr, lookup, map, null,
                   takeWhile)
@@ -241,7 +242,7 @@ extractBasicAuthInfo :: URI -> Maybe (S8.ByteString, S8.ByteString)
 extractBasicAuthInfo uri = do
     userInfo <- uriUserInfo A.<$> uriAuthority uri
     guard (':' `elem` userInfo)
-    let (username, ':':password) = break (==':') . takeWhile (/='@') $ userInfo
+    let (username, password) = case break (==':') . takeWhile (/='@') $ userInfo of { (username, ':':password) -> (username, password); _ -> error "extractBasicAuthInfo: unexpected value" }
     return (toLiteral username, toLiteral password)
   where
     toLiteral = S8.pack . unEscapeString

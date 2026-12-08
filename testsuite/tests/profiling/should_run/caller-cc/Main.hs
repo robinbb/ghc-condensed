@@ -136,14 +136,14 @@ opri '~' = 5
 opri _ = error "opri: unexpected argument"
 
 -- parsing a propositional formula
-parse t = f where [Ast f] = parse' t []
+parse t = f where f = case parse' t [] of { [Ast f] -> f; _ -> error "parse: unexpected value" }
 
 parse' [] s = redstar s
 parse' (' ':t) s = parse' t s
 parse' ('(':t) s = parse' t (Lex '(' : s)
 parse' (')':t) s = parse' t (x:s')
                    where
-                   (x : Lex '(' : s') = redstar s
+                   (x, s') = case redstar s of { x : Lex '(' : s' -> (x, s'); _ -> error "parse': unexpected value" }
 parse' (c:t) s = if inRange ('a','z') c then parse' t (Ast (Sym c) : s)
                  else if spri s > opri c then parse' (c:t) (red s)
                  else parse' t (Lex c : s)

@@ -1,19 +1,18 @@
 {-# LANGUAGE PatternSynonyms #-}
 module RecompCompletePragmaA where
 
-import Data.Eq ((==))
-import Prelude (fromInteger)
-
-import Data.Bool (Bool(True))
+import Data.Bool (Bool)
 import Data.Int (Int)
 import Data.String (String)
 
--- Define a pattern synonym
-pattern P :: Int
-pattern P = 42
+data T = MkT Int | MkU Bool
 
-pattern Q :: Bool
-pattern Q = True
+-- Record pattern synonyms, so a record update goes through them
+pattern P :: Int -> T
+pattern P{pf} = MkT pf
+
+pattern Q :: Bool -> T
+pattern Q{qf} = MkU qf
 
 pattern Z :: String
 pattern Z = ""

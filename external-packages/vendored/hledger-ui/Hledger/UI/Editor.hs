@@ -9,6 +9,7 @@ module Hledger.UI.Editor (
 where
 
 import Prelude (fromInteger, negate)
+import Prelude (error)
 
 import Data.List (elem, unwords, (++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -153,6 +154,6 @@ getEditCommand = do
   hledger_ui_editor_env <- lookupEnv "HLEDGER_UI_EDITOR"
   editor_env            <- lookupEnv "EDITOR"
   let defaultEditor = Just $ if os == "mingw32" then "notepad.exe" else "emacsclient -a '' -nw"
-  let Just cmd = hledger_ui_editor_env <|> editor_env <|> defaultEditor
+  let cmd = case hledger_ui_editor_env <|> editor_env <|> defaultEditor of { Just cmd -> cmd; _ -> error "getEditCommand: unexpected value" }
   return cmd
 

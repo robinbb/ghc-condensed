@@ -6,6 +6,7 @@ module Data.Conduit.StreamSpec where
 import Data.Eq ((==))
 import Control.Monad ((>>=), (>>))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import           Control.Applicative
 import qualified Control.Monad
@@ -571,7 +572,8 @@ mapFoldableML f = concatMapML (liftM F.toList . f)
 
 groupOn1L :: Eq b => (a -> b) -> [a] -> [(a, [a])]
 groupOn1L f =
-    Data.List.map (\(x:xs) -> (x, xs)) . Data.List.groupBy ((==) `on` f)
+    Data.List.map (\case (x:xs) -> (x, xs)
+                         _ -> error "groupOn1L: unexpected value") . Data.List.groupBy ((==) `on` f)
 
 mapAccumML :: Monad m => (a -> s -> m (s, b)) -> s -> [a] -> m ([b], s)
 mapAccumML f s0 = go s0

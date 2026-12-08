@@ -80,7 +80,7 @@ library
   other-modules:
       Data.Unicode.Internal.NormalizeStream
   hs-source-dirs: .
-  ghc-options: -Wall -fwarn-identities -fwarn-incomplete-record-updates -fwarn-incomplete-uni-patterns -fwarn-tabs
+  ghc-options: -Wall -fwarn-identities -fwarn-incomplete-record-updates -fwarn-tabs
   build-depends:
       base         >= 4.8 && < 4.17
     , unicode-data >= 0.2 && < 0.4
@@ -105,7 +105,7 @@ test-suite extras
       QuickCheckUtils
   hs-source-dirs:
       test
-  ghc-options: -Wall -fwarn-identities -fwarn-incomplete-record-updates -fwarn-incomplete-uni-patterns -fwarn-tabs
+  ghc-options: -Wall -fwarn-identities -fwarn-incomplete-record-updates -fwarn-tabs
   build-depends:
       QuickCheck >=2.1 && <2.15
     , base
@@ -127,7 +127,7 @@ test-suite quickcheck
       QuickCheckUtils
   hs-source-dirs:
       test
-  ghc-options: -Wall -fwarn-identities -fwarn-incomplete-record-updates -fwarn-incomplete-uni-patterns -fwarn-tabs
+  ghc-options: -Wall -fwarn-identities -fwarn-incomplete-record-updates -fwarn-tabs
   build-depends:
       QuickCheck
     , unicode-data
@@ -153,7 +153,7 @@ test-suite ucd
   main-is: NormalizationTest.hs
   hs-source-dirs:
       test
-  ghc-options: -Wall -fwarn-identities -fwarn-incomplete-record-updates -fwarn-incomplete-uni-patterns -fwarn-tabs
+  ghc-options: -Wall -fwarn-identities -fwarn-incomplete-record-updates -fwarn-tabs
   build-depends:
       base
     , bytestring
@@ -173,7 +173,7 @@ benchmark bench
   main-is: Benchmark.hs
   hs-source-dirs:
       benchmark
-  ghc-options: -Wall -fwarn-identities -fwarn-incomplete-record-updates -fwarn-incomplete-uni-patterns -fwarn-tabs
+  ghc-options: -Wall -fwarn-identities -fwarn-incomplete-record-updates -fwarn-tabs
   build-depends:
       base
     , deepseq

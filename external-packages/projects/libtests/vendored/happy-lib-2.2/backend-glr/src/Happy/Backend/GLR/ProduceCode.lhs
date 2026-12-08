@@ -221,7 +221,7 @@ Extract the string that comes before the module declaration...
 >     . table_text
 
 >   lib_content lib_text
->    = let (pre,_drop_me : post) = break (== "fakeimport DATA") $ lines lib_text
+>    = let (pre, _drop_me, post) = case break (== "fakeimport DATA") $ lines lib_text of { (pre,_drop_me : post) -> (pre, _drop_me, post); _ -> error "header_parts: unexpected value" }
 >      in
 >      unlines [ "{-# LANGUAGE CPP #-}"
 >              , unlines

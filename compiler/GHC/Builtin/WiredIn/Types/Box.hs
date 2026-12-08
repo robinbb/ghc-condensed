@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 -- | Wired-in types and type families for boxing values of any representation.
 --
@@ -500,7 +499,8 @@ listIndexTyCon =
     NotInjective
   where
     binders  = mkTemplateTyConBinders [liftedTypeKind]
-                 (\ ~[k] -> [mkListTy k, naturalTy])
+                 (\ks -> let k = case ks of { [k'] -> k'; _ -> panic "listTyConBinders" }
+                         in [mkListTy k, naturalTy])
     res_kind = mkTyVarTy (head (binderVars binders))  -- k
     kind     = mkTyConKind binders res_kind
     ops      = trivialBuiltInClosedTyFam { bctfMatchFam = [axListIndex] }
@@ -555,7 +555,7 @@ boxSumTyCon :: TyCon
 boxSumTyCon = tc
   where
     bndrs = mkTemplateAnonTyConBinders [mkListTy runtimeRepTy]  -- rs :: [RuntimeRep]
-    [rs]  = binderVars bndrs
+    rs = case binderVars bndrs of { [rs] -> rs; _ -> panic "boxSumTyCon: unexpected value" }
     rs_ty = mkTyVarTy rs
 
     tc = mkAlgTyCon boxSumTyConName

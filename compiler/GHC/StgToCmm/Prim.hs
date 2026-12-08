@@ -1,6 +1,5 @@
 {-# LANGUAGE MultiWayIf #-}
 
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 ----------------------------------------------------------------------------
 --
@@ -163,13 +162,13 @@ emitPrimOp cfg primop =
   NewByteArrayOp_Char -> \case
     [(CmmLit (CmmInt n w))]
       | asUnsigned w n <= max_inl_alloc_size
-      -> inlinePrimop  $ \ [res] -> doNewByteArrayOp res (fromInteger n)
+      -> inlinePrimop1 $ \res -> doNewByteArrayOp res (fromInteger n)
     args -> externalPrimop primop args
 
   NewArrayOp -> \case
     [(CmmLit (CmmInt n w)), init]
       | wordsToBytes platform (asUnsigned w n) <= max_inl_alloc_size
-      -> inlinePrimop $ \[res] -> doNewArrayOp res (arrPtrsRep platform (fromInteger n)) mkMAP_DIRTY_infoLabel
+      -> inlinePrimop1 $ \res -> doNewArrayOp res (arrPtrsRep platform (fromInteger n)) mkMAP_DIRTY_infoLabel
         [ (mkIntExpr platform (fromInteger n),
            fixedHdrSize profile + pc_OFFSET_StgMutArrPtrs_ptrs (platformConstants platform))
         , (mkIntExpr platform (toTargetInt (nonHdrSizeW (arrPtrsRep platform (fromInteger n)))),
@@ -180,7 +179,7 @@ emitPrimOp cfg primop =
 
   CopyArrayOp -> \case
     [src, src_off, dst, dst_off, (CmmLit (CmmInt n _))] ->
-      inlinePrimop $ \ [] -> doCopyArrayOp src src_off dst dst_off (fromInteger n)
+      inlinePrimop0 $ doCopyArrayOp src src_off dst dst_off (fromInteger n)
     [src, src_off, dst, dst_off, n] ->
       outOfLinePrimop $ do
         profile  <- getProfile
@@ -193,7 +192,7 @@ emitPrimOp cfg primop =
 
   CopyMutableArrayOp -> \case
     [src, src_off, dst, dst_off, (CmmLit (CmmInt n _))] ->
-      inlinePrimop $ \ [] -> doCopyMutableArrayOp src src_off dst dst_off (fromInteger n)
+      inlinePrimop0 $ doCopyMutableArrayOp src src_off dst dst_off (fromInteger n)
     [src, src_off, dst, dst_off, n] ->
       outOfLinePrimop $ do
         profile  <- getProfile
@@ -207,31 +206,31 @@ emitPrimOp cfg primop =
   CloneArrayOp -> \case
     [src, src_off, (CmmLit (CmmInt n w))]
       | wordsToBytes platform (asUnsigned w n) <= max_inl_alloc_size
-      -> inlinePrimop $ \ [res] -> emitCloneArray mkMAP_FROZEN_CLEAN_infoLabel res src src_off (fromInteger n)
+      -> inlinePrimop1 $ \res -> emitCloneArray mkMAP_FROZEN_CLEAN_infoLabel res src src_off (fromInteger n)
     args -> externalPrimop primop args
 
   CloneMutableArrayOp -> \case
     [src, src_off, (CmmLit (CmmInt n w))]
       | wordsToBytes platform (asUnsigned w n) <= max_inl_alloc_size
-      -> inlinePrimop $ \ [res] -> emitCloneArray mkMAP_DIRTY_infoLabel res src src_off (fromInteger n)
+      -> inlinePrimop1 $ \res -> emitCloneArray mkMAP_DIRTY_infoLabel res src src_off (fromInteger n)
     args -> externalPrimop primop args
 
   FreezeArrayOp -> \case
     [src, src_off, (CmmLit (CmmInt n w))]
       | wordsToBytes platform (asUnsigned w n) <= max_inl_alloc_size
-      -> inlinePrimop $ \ [res] -> emitCloneArray mkMAP_FROZEN_CLEAN_infoLabel res src src_off (fromInteger n)
+      -> inlinePrimop1 $ \res -> emitCloneArray mkMAP_FROZEN_CLEAN_infoLabel res src src_off (fromInteger n)
     args -> externalPrimop primop args
 
   ThawArrayOp -> \case
     [src, src_off, (CmmLit (CmmInt n w))]
       | wordsToBytes platform (asUnsigned w n) <= max_inl_alloc_size
-      -> inlinePrimop $ \ [res] -> emitCloneArray mkMAP_DIRTY_infoLabel res src src_off (fromInteger n)
+      -> inlinePrimop1 $ \res -> emitCloneArray mkMAP_DIRTY_infoLabel res src src_off (fromInteger n)
     args -> externalPrimop primop args
 
   NewSmallArrayOp -> \case
     [(CmmLit (CmmInt n w)), init]
       | wordsToBytes platform (asUnsigned w n) <= max_inl_alloc_size
-      -> inlinePrimop $ \ [res] ->
+      -> inlinePrimop1 $ \res ->
         doNewArrayOp res (smallArrPtrsRep (fromInteger n)) mkSMAP_DIRTY_infoLabel
         [ (mkIntExpr platform (fromInteger n),
            fixedHdrSize profile + pc_OFFSET_StgSmallMutArrPtrs_ptrs (platformConstants platform))
@@ -241,7 +240,7 @@ emitPrimOp cfg primop =
 
   CopySmallArrayOp -> \case
     [src, src_off, dst, dst_off, (CmmLit (CmmInt n _))] ->
-      inlinePrimop $ \ [] -> doCopySmallArrayOp src src_off dst dst_off (fromInteger n)
+      inlinePrimop0 $ doCopySmallArrayOp src src_off dst dst_off (fromInteger n)
     [src, src_off, dst, dst_off, n] ->
       outOfLinePrimop $ do
         profile  <- getProfile
@@ -254,7 +253,7 @@ emitPrimOp cfg primop =
 
   CopySmallMutableArrayOp -> \case
     [src, src_off, dst, dst_off, (CmmLit (CmmInt n _))] ->
-      inlinePrimop $ \ [] -> doCopySmallMutableArrayOp src src_off dst dst_off (fromInteger n)
+      inlinePrimop0 $ doCopySmallMutableArrayOp src src_off dst dst_off (fromInteger n)
     [src, src_off, dst, dst_off, n] ->
       outOfLinePrimop $ do
         profile  <- getProfile
@@ -268,30 +267,30 @@ emitPrimOp cfg primop =
   CloneSmallArrayOp -> \case
     [src, src_off, (CmmLit (CmmInt n w))]
       | wordsToBytes platform (asUnsigned w n) <= max_inl_alloc_size
-      -> inlinePrimop $ \ [res] -> emitCloneSmallArray mkSMAP_FROZEN_CLEAN_infoLabel res src src_off (fromInteger n)
+      -> inlinePrimop1 $ \res -> emitCloneSmallArray mkSMAP_FROZEN_CLEAN_infoLabel res src src_off (fromInteger n)
     args -> externalPrimop primop args
 
   CloneSmallMutableArrayOp -> \case
     [src, src_off, (CmmLit (CmmInt n w))]
       | wordsToBytes platform (asUnsigned w n) <= max_inl_alloc_size
-      -> inlinePrimop $ \ [res] -> emitCloneSmallArray mkSMAP_DIRTY_infoLabel res src src_off (fromInteger n)
+      -> inlinePrimop1 $ \res -> emitCloneSmallArray mkSMAP_DIRTY_infoLabel res src src_off (fromInteger n)
     args -> externalPrimop primop args
 
   FreezeSmallArrayOp -> \case
     [src, src_off, (CmmLit (CmmInt n w))]
       | wordsToBytes platform (asUnsigned w n) <= max_inl_alloc_size
-      -> inlinePrimop $ \ [res] -> emitCloneSmallArray mkSMAP_FROZEN_CLEAN_infoLabel res src src_off (fromInteger n)
+      -> inlinePrimop1 $ \res -> emitCloneSmallArray mkSMAP_FROZEN_CLEAN_infoLabel res src src_off (fromInteger n)
     args -> externalPrimop primop args
 
   ThawSmallArrayOp -> \case
     [src, src_off, (CmmLit (CmmInt n w))]
       | wordsToBytes platform (asUnsigned w n) <= max_inl_alloc_size
-      -> inlinePrimop $ \ [res] -> emitCloneSmallArray mkSMAP_DIRTY_infoLabel res src src_off (fromInteger n)
+      -> inlinePrimop1 $ \res -> emitCloneSmallArray mkSMAP_DIRTY_infoLabel res src src_off (fromInteger n)
     args -> externalPrimop primop args
 
 -- First we handle various awkward cases specially.
 
-  ParOp -> \[arg] -> inlinePrimop $ \[res] ->
+  ParOp -> args1 $ \arg -> inlinePrimop1 $ \res ->
     -- for now, just implement this in a C function
     -- later, we might want to inline it.
     emitCCall
@@ -299,7 +298,7 @@ emitPrimOp cfg primop =
         (CmmLit (CmmLabel (mkForeignLabel (fsLit "newSpark") ForeignLabelInExternalPackage IsFunction)))
         [(baseExpr platform, AddrHint), (arg,AddrHint)]
 
-  SparkOp -> \[arg] -> inlinePrimop $ \[res] -> do
+  SparkOp -> args1 $ \arg -> inlinePrimop1 $ \res -> do
     -- returns the value of arg in res.  We're going to therefore
     -- refer to arg twice (once to pass to newSpark(), and once to
     -- assign to res), so put it in a temporary.
@@ -311,24 +310,24 @@ emitPrimOp cfg primop =
         [(baseExpr platform, AddrHint), ((CmmReg (CmmLocal tmp)), AddrHint)]
     emitAssign (CmmLocal res) (CmmReg (CmmLocal tmp))
 
-  GetCCSOfOp -> \[arg] -> inlinePrimop $ \[res] -> do
+  GetCCSOfOp -> args1 $ \arg -> inlinePrimop1 $ \res -> do
     let
       val
        | profileIsProfiling profile = costCentreFrom platform (cmmUntag platform arg)
        | otherwise                  = CmmLit (zeroCLit platform)
     emitAssign (CmmLocal res) val
 
-  GetCurrentCCSOp -> \[_] -> inlinePrimop $ \[res] ->
+  GetCurrentCCSOp -> args1 $ \_ -> inlinePrimop1 $ \res ->
     emitAssign (CmmLocal res) (cccsExpr platform)
 
-  MyThreadIdOp -> \[] -> inlinePrimop $ \[res] ->
+  MyThreadIdOp -> args0 $ inlinePrimop1 $ \res ->
     emitAssign (CmmLocal res) (currentTSOExpr platform)
 
-  ReadMutVarOp -> \[mutv] -> inlinePrimop $ \[res] ->
+  ReadMutVarOp -> args1 $ \mutv -> inlinePrimop1 $ \res ->
     emitPrimCall [res] (MO_AtomicRead (wordWidth platform) MemOrderAcquire)
         [ cmmOffsetW platform mutv (fixedHdrSizeW profile) ]
 
-  WriteMutVarOp -> \[mutv, var] -> inlinePrimop $ \[] -> do
+  WriteMutVarOp -> args2 $ \mutv var -> inlinePrimop0 $ do
     old_val <- CmmLocal <$> newTemp (cmmExprType platform var)
     emitAssign old_val (cmmLoadIndexW platform mutv (fixedHdrSizeW profile) (gcWord platform))
 
@@ -341,12 +340,12 @@ emitPrimOp cfg primop =
         [ cmmOffsetW platform mutv (fixedHdrSizeW profile), var ]
     emitDirtyMutVar mutv (CmmReg old_val)
 
-  AtomicSwapMutVarOp -> \[mutv, val] -> inlinePrimop $ \[res] -> do
+  AtomicSwapMutVarOp -> args2 $ \mutv val -> inlinePrimop1 $ \res -> do
     let dst = cmmOffsetW platform mutv (fixedHdrSizeW profile)
     emitPrimCall [res] (MO_Xchg (wordWidth platform)) [dst, val]
     emitDirtyMutVar mutv (CmmReg (CmmLocal res))
 
-  TryPutMVarOp -> \[mvar, val] -> inlinePrimop $ \[res] -> do
+  TryPutMVarOp -> args2 $ \mvar val -> inlinePrimop1 $ \res -> do
     cres <- newTemp b8
     emitCCall
       [(cres, NoHint)]
@@ -367,7 +366,7 @@ emitPrimOp cfg primop =
 
 --  #define sizzeofByteArrayzh(r,a) \
 --     r = ((StgArrBytes *)(a))->bytes
-  SizeofByteArrayOp -> \[arg] -> inlinePrimop $ \[res] ->
+  SizeofByteArrayOp -> args1 $ \arg -> inlinePrimop1 $ \res ->
     emitAssign (CmmLocal res) (byteArraySize platform profile arg)
 
 --  #define sizzeofMutableByteArrayzh(r,a) \
@@ -376,37 +375,37 @@ emitPrimOp cfg primop =
 
 --  #define getSizzeofMutableByteArrayzh(r,a) \
 --      r = ((StgArrBytes *)(a))->bytes
-  GetSizeofMutableByteArrayOp -> \[arg] -> inlinePrimop $ \[res] ->
+  GetSizeofMutableByteArrayOp -> args1 $ \arg -> inlinePrimop1 $ \res ->
     emitAssign (CmmLocal res) (byteArraySize platform profile arg)
 
 
 --  #define touchzh(o)                  /* nothing */
-  TouchOp -> \args@[_] -> inlinePrimop $ \res@[] ->
+  TouchOp -> \args -> inlinePrimop $ \res ->
     emitPrimCall res MO_Touch args
 
 --  #define byteArrayContentszh(r,a) r = BYTE_ARR_CTS(a)
-  ByteArrayContents_Char -> \[arg] -> inlinePrimop $ \[res] ->
+  ByteArrayContents_Char -> args1 $ \arg -> inlinePrimop1 $ \res ->
     emitAssign (CmmLocal res) (cmmOffsetB platform arg (arrWordsHdrSize profile))
 
 --  #define mutableByteArrayContentszh(r,a) r = BYTE_ARR_CTS(a)
-  MutableByteArrayContents_Char -> \[arg] -> inlinePrimop $ \[res] ->
+  MutableByteArrayContents_Char -> args1 $ \arg -> inlinePrimop1 $ \res ->
     emitAssign (CmmLocal res) (cmmOffsetB platform arg (arrWordsHdrSize profile))
 
 --  #define stableNameToIntzh(r,s)   (r = ((StgStableName *)s)->sn)
-  StableNameToIntOp -> \[arg] -> inlinePrimop $ \[res] ->
+  StableNameToIntOp -> args1 $ \arg -> inlinePrimop1 $ \res ->
     emitAssign (CmmLocal res) (cmmLoadIndexW platform arg (fixedHdrSizeW profile) (bWord platform))
 
   EqStablePtrOp -> opTranslate (mo_wordEq platform)
 
-  ReallyUnsafePtrEqualityOp -> \[arg1, arg2] -> inlinePrimop $ \[res] ->
+  ReallyUnsafePtrEqualityOp -> args2 $ \arg1 arg2 -> inlinePrimop1 $ \res ->
     emitAssign (CmmLocal res) (CmmMachOp (mo_wordEq platform) [arg1,arg2])
 
 --  #define addrToHValuezh(r,a) r=(P_)a
-  AddrToAnyOp -> \[arg] -> inlinePrimop $ \[res] ->
+  AddrToAnyOp -> args1 $ \arg -> inlinePrimop1 $ \res ->
     emitAssign (CmmLocal res) arg
 
 --  #define hvalueToAddrzh(r, a) r=(W_)a
-  AnyToAddrOp -> \[arg] -> inlinePrimop $ \[res] ->
+  AnyToAddrOp -> args1 $ \arg -> inlinePrimop1 $ \res ->
     emitAssign (CmmLocal res) arg
 
 {- Freezing arrays-of-ptrs requires changing an info table, for the
@@ -419,45 +418,45 @@ emitPrimOp cfg primop =
 --        SET_INFO((StgClosure *)a,&stg_MUT_ARR_PTRS_FROZEN_DIRTY_info);
 --        r = a;
 --      }
-  UnsafeFreezeArrayOp -> \[arg] -> inlinePrimop $ \[res] ->
+  UnsafeFreezeArrayOp -> args1 $ \arg -> inlinePrimop1 $ \res ->
     emit $ catAGraphs
       [ setInfo arg (CmmLit (CmmLabel mkMAP_FROZEN_DIRTY_infoLabel)),
         mkAssign (CmmLocal res) arg ]
-  UnsafeFreezeSmallArrayOp -> \[arg] -> inlinePrimop $ \[res] ->
+  UnsafeFreezeSmallArrayOp -> args1 $ \arg -> inlinePrimop1 $ \res ->
     emit $ catAGraphs
       [ setInfo arg (CmmLit (CmmLabel mkSMAP_FROZEN_DIRTY_infoLabel)),
         mkAssign (CmmLocal res) arg ]
 
 --  #define unsafeFreezzeByteArrayzh(r,a)       r=(a)
-  UnsafeFreezeByteArrayOp -> \[arg] -> inlinePrimop $ \[res] ->
+  UnsafeFreezeByteArrayOp -> args1 $ \arg -> inlinePrimop1 $ \res ->
     emitAssign (CmmLocal res) arg
 
 --  #define unsafeThawByteArrayzh(r,a)       r=(a)
-  UnsafeThawByteArrayOp -> \[arg] -> inlinePrimop $ \[res] ->
+  UnsafeThawByteArrayOp -> args1 $ \arg -> inlinePrimop1 $ \res ->
     emitAssign (CmmLocal res) arg
 
 -- Reading/writing pointer arrays
 
-  ReadArrayOp -> \[obj, ix] -> inlinePrimop $ \[res] ->
+  ReadArrayOp -> args2 $ \obj ix -> inlinePrimop1 $ \res ->
     doReadPtrArrayOp res obj ix
-  IndexArrayOp -> \[obj, ix] -> inlinePrimop $ \[res] ->
+  IndexArrayOp -> args2 $ \obj ix -> inlinePrimop1 $ \res ->
     doReadPtrArrayOp res obj ix
-  WriteArrayOp -> \[obj, ix, v] -> inlinePrimop $ \[] ->
+  WriteArrayOp -> args3 $ \obj ix v -> inlinePrimop0 $
     doWritePtrArrayOp obj ix v
 
-  ReadSmallArrayOp -> \[obj, ix] -> inlinePrimop $ \[res] ->
+  ReadSmallArrayOp -> args2 $ \obj ix -> inlinePrimop1 $ \res ->
     doReadSmallPtrArrayOp res obj ix
-  IndexSmallArrayOp -> \[obj, ix] -> inlinePrimop $ \[res] ->
+  IndexSmallArrayOp -> args2 $ \obj ix -> inlinePrimop1 $ \res ->
     doReadSmallPtrArrayOp res obj ix
-  WriteSmallArrayOp -> \[obj,ix,v] -> inlinePrimop $ \[] ->
+  WriteSmallArrayOp -> args3 $ \obj ix v -> inlinePrimop0 $
     doWriteSmallPtrArrayOp obj ix v
 
 -- Getting the size of pointer arrays
 
-  SizeofArrayOp -> \[arg] -> inlinePrimop $ \[res] ->
+  SizeofArrayOp -> args1 $ \arg -> inlinePrimop1 $ \res ->
     emitAssign (CmmLocal res) (ptrArraySize platform profile arg)
   SizeofMutableArrayOp      -> emitPrimOp cfg SizeofArrayOp
-  SizeofSmallArrayOp -> \[arg] -> inlinePrimop $ \[res] ->
+  SizeofSmallArrayOp -> args1 $ \arg -> inlinePrimop1 $ \res ->
     emitAssign (CmmLocal res) (smallPtrArraySize platform profile arg)
 
   SizeofSmallMutableArrayOp    -> emitPrimOp cfg SizeofSmallArrayOp
@@ -859,156 +858,156 @@ emitPrimOp cfg primop =
     doWriteByteArrayOp Nothing b8 res args
 
 -- Copying and setting byte arrays
-  CopyByteArrayOp -> \[src,src_off,dst,dst_off,n] -> inlinePrimop $ \[] ->
+  CopyByteArrayOp -> args5 $ \src src_off dst dst_off n -> inlinePrimop0 $
     doCopyByteArrayOp src src_off dst dst_off n
-  CopyMutableByteArrayOp -> \[src,src_off,dst,dst_off,n] -> inlinePrimop $ \[] ->
+  CopyMutableByteArrayOp -> args5 $ \src src_off dst dst_off n -> inlinePrimop0 $
     doCopyMutableByteArrayOp src src_off dst dst_off n
-  CopyMutableByteArrayNonOverlappingOp -> \[src,src_off,dst,dst_off,n] -> inlinePrimop $ \[] ->
+  CopyMutableByteArrayNonOverlappingOp -> args5 $ \src src_off dst dst_off n -> inlinePrimop0 $
     doCopyMutableByteArrayNonOverlappingOp src src_off dst dst_off n
-  CopyByteArrayToAddrOp -> \[src,src_off,dst,n] -> inlinePrimop $ \[] ->
+  CopyByteArrayToAddrOp -> args4 $ \src src_off dst n -> inlinePrimop0 $
     doCopyByteArrayToAddrOp src src_off dst n
-  CopyMutableByteArrayToAddrOp -> \[src,src_off,dst,n] -> inlinePrimop $ \[] ->
+  CopyMutableByteArrayToAddrOp -> args4 $ \src src_off dst n -> inlinePrimop0 $
     doCopyMutableByteArrayToAddrOp src src_off dst n
-  CopyAddrToByteArrayOp -> \[src,dst,dst_off,n] -> inlinePrimop $ \[] ->
+  CopyAddrToByteArrayOp -> args4 $ \src dst dst_off n -> inlinePrimop0 $
     doCopyAddrToByteArrayOp src dst dst_off n
-  CopyAddrToAddrOp -> \[src,dst,n] -> inlinePrimop $ \[] ->
+  CopyAddrToAddrOp -> args3 $ \src dst n -> inlinePrimop0 $
     doCopyAddrToAddrOp src dst n
-  CopyAddrToAddrNonOverlappingOp -> \[src,dst,n] -> inlinePrimop $ \[] ->
+  CopyAddrToAddrNonOverlappingOp -> args3 $ \src dst n -> inlinePrimop0 $
     doCopyAddrToAddrNonOverlappingOp src dst n
-  SetByteArrayOp -> \[ba,off,len,c] -> inlinePrimop $ \[] ->
+  SetByteArrayOp -> args4 $ \ba off len c -> inlinePrimop0 $
     doSetByteArrayOp ba off len c
-  SetAddrRangeOp -> \[dst,len,c] -> inlinePrimop $ \[] ->
+  SetAddrRangeOp -> args3 $ \dst len c -> inlinePrimop0 $
     doSetAddrRangeOp dst len c
 
 -- Comparing byte arrays
-  CompareByteArraysOp -> \[ba1,ba1_off,ba2,ba2_off,n] -> inlinePrimop $ \[res] ->
+  CompareByteArraysOp -> args5 $ \ba1 ba1_off ba2 ba2_off n -> inlinePrimop1 $ \res ->
     doCompareByteArraysOp res ba1 ba1_off ba2 ba2_off n
 
-  BSwap16Op -> \[w] -> inlinePrimop $ \[res] ->
+  BSwap16Op -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitBSwapCall res w W16
-  BSwap32Op -> \[w] -> inlinePrimop $ \[res] ->
+  BSwap32Op -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitBSwapCall res w W32
-  BSwap64Op -> \[w] -> inlinePrimop $ \[res] ->
+  BSwap64Op -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitBSwapCall res w W64
-  BSwapOp -> \[w] -> inlinePrimop $ \[res] ->
+  BSwapOp -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitBSwapCall res w (wordWidth platform)
 
-  BRev8Op -> \[w] -> inlinePrimop $ \[res] ->
+  BRev8Op -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitBRevCall res w W8
-  BRev16Op -> \[w] -> inlinePrimop $ \[res] ->
+  BRev16Op -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitBRevCall res w W16
-  BRev32Op -> \[w] -> inlinePrimop $ \[res] ->
+  BRev32Op -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitBRevCall res w W32
-  BRev64Op -> \[w] -> inlinePrimop $ \[res] ->
+  BRev64Op -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitBRevCall res w W64
-  BRevOp -> \[w] -> inlinePrimop $ \[res] ->
+  BRevOp -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitBRevCall res w (wordWidth platform)
 
 -- Population count
-  PopCnt8Op -> \[w] -> inlinePrimop $ \[res] ->
+  PopCnt8Op -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitPopCntCall res w W8
-  PopCnt16Op -> \[w] -> inlinePrimop $ \[res] ->
+  PopCnt16Op -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitPopCntCall res w W16
-  PopCnt32Op -> \[w] -> inlinePrimop $ \[res] ->
+  PopCnt32Op -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitPopCntCall res w W32
-  PopCnt64Op -> \[w] -> inlinePrimop $ \[res] ->
+  PopCnt64Op -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitPopCntCall res w W64
-  PopCntOp -> \[w] -> inlinePrimop $ \[res] ->
+  PopCntOp -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitPopCntCall res w (wordWidth platform)
 
 -- Parallel bit deposit
-  Pdep8Op -> \[src, mask] -> inlinePrimop $ \[res] ->
+  Pdep8Op -> args2 $ \src mask -> inlinePrimop1 $ \res ->
     emitPdepCall res src mask W8
-  Pdep16Op -> \[src, mask] -> inlinePrimop $ \[res] ->
+  Pdep16Op -> args2 $ \src mask -> inlinePrimop1 $ \res ->
     emitPdepCall res src mask W16
-  Pdep32Op -> \[src, mask] -> inlinePrimop $ \[res] ->
+  Pdep32Op -> args2 $ \src mask -> inlinePrimop1 $ \res ->
     emitPdepCall res src mask W32
-  Pdep64Op -> \[src, mask] -> inlinePrimop $ \[res] ->
+  Pdep64Op -> args2 $ \src mask -> inlinePrimop1 $ \res ->
     emitPdepCall res src mask W64
-  PdepOp -> \[src, mask] -> inlinePrimop $ \[res] ->
+  PdepOp -> args2 $ \src mask -> inlinePrimop1 $ \res ->
     emitPdepCall res src mask (wordWidth platform)
 
 -- Parallel bit extract
-  Pext8Op -> \[src, mask] -> inlinePrimop $ \[res] ->
+  Pext8Op -> args2 $ \src mask -> inlinePrimop1 $ \res ->
     emitPextCall res src mask W8
-  Pext16Op -> \[src, mask] -> inlinePrimop $ \[res] ->
+  Pext16Op -> args2 $ \src mask -> inlinePrimop1 $ \res ->
     emitPextCall res src mask W16
-  Pext32Op -> \[src, mask] -> inlinePrimop $ \[res] ->
+  Pext32Op -> args2 $ \src mask -> inlinePrimop1 $ \res ->
     emitPextCall res src mask W32
-  Pext64Op -> \[src, mask] -> inlinePrimop $ \[res] ->
+  Pext64Op -> args2 $ \src mask -> inlinePrimop1 $ \res ->
     emitPextCall res src mask W64
-  PextOp -> \[src, mask] -> inlinePrimop $ \[res] ->
+  PextOp -> args2 $ \src mask -> inlinePrimop1 $ \res ->
     emitPextCall res src mask (wordWidth platform)
 
 -- count leading zeros
-  Clz8Op -> \[w] -> inlinePrimop $ \[res] ->
+  Clz8Op -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitClzCall res w W8
-  Clz16Op -> \[w] -> inlinePrimop $ \[res] ->
+  Clz16Op -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitClzCall res w W16
-  Clz32Op -> \[w] -> inlinePrimop $ \[res] ->
+  Clz32Op -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitClzCall res w W32
-  Clz64Op -> \[w] -> inlinePrimop $ \[res] ->
+  Clz64Op -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitClzCall res w W64
-  ClzOp -> \[w] -> inlinePrimop $ \[res] ->
+  ClzOp -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitClzCall res w (wordWidth platform)
 
 -- count trailing zeros
-  Ctz8Op -> \[w] -> inlinePrimop $ \[res] ->
+  Ctz8Op -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitCtzCall res w W8
-  Ctz16Op -> \[w] -> inlinePrimop $ \[res] ->
+  Ctz16Op -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitCtzCall res w W16
-  Ctz32Op -> \[w] -> inlinePrimop $ \[res] ->
+  Ctz32Op -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitCtzCall res w W32
-  Ctz64Op -> \[w] -> inlinePrimop $ \[res] ->
+  Ctz64Op -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitCtzCall res w W64
-  CtzOp -> \[w] -> inlinePrimop $ \[res] ->
+  CtzOp -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitCtzCall res w (wordWidth platform)
 
 -- Unsigned int to floating point conversions
-  WordToFloatOp -> \[w] -> inlinePrimop $ \[res] ->
+  WordToFloatOp -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitPrimCall [res] (MO_UF_Conv W32) [w]
-  WordToDoubleOp -> \[w] -> inlinePrimop $ \[res] ->
+  WordToDoubleOp -> args1 $ \w -> inlinePrimop1 $ \res ->
     emitPrimCall [res] (MO_UF_Conv W64) [w]
 
 -- Atomic operations
-  InterlockedExchange_Addr -> \[src, value] -> inlinePrimop $ \[res] ->
+  InterlockedExchange_Addr -> args2 $ \src value -> inlinePrimop1 $ \res ->
     emitPrimCall [res] (MO_Xchg (wordWidth platform)) [src, value]
-  InterlockedExchange_Word -> \[src, value] -> inlinePrimop $ \[res] ->
+  InterlockedExchange_Word -> args2 $ \src value -> inlinePrimop1 $ \res ->
     emitPrimCall [res] (MO_Xchg (wordWidth platform)) [src, value]
 
-  FetchAddAddrOp_Word -> \[addr, n] -> inlinePrimop $ \[res] ->
+  FetchAddAddrOp_Word -> args2 $ \addr n -> inlinePrimop1 $ \res ->
     doAtomicAddrRMW res AMO_Add addr (bWord platform) n
-  FetchSubAddrOp_Word -> \[addr, n] -> inlinePrimop $ \[res] ->
+  FetchSubAddrOp_Word -> args2 $ \addr n -> inlinePrimop1 $ \res ->
     doAtomicAddrRMW res AMO_Sub addr (bWord platform) n
-  FetchAndAddrOp_Word -> \[addr, n] -> inlinePrimop $ \[res] ->
+  FetchAndAddrOp_Word -> args2 $ \addr n -> inlinePrimop1 $ \res ->
     doAtomicAddrRMW res AMO_And addr (bWord platform) n
-  FetchNandAddrOp_Word -> \[addr, n] -> inlinePrimop $ \[res] ->
+  FetchNandAddrOp_Word -> args2 $ \addr n -> inlinePrimop1 $ \res ->
     doAtomicAddrRMW res AMO_Nand addr (bWord platform) n
-  FetchOrAddrOp_Word -> \[addr, n] -> inlinePrimop $ \[res] ->
+  FetchOrAddrOp_Word -> args2 $ \addr n -> inlinePrimop1 $ \res ->
     doAtomicAddrRMW res AMO_Or addr (bWord platform) n
-  FetchXorAddrOp_Word -> \[addr, n] -> inlinePrimop $ \[res] ->
+  FetchXorAddrOp_Word -> args2 $ \addr n -> inlinePrimop1 $ \res ->
     doAtomicAddrRMW res AMO_Xor addr (bWord platform) n
 
-  AtomicReadAddrOp_Word -> \[addr] -> inlinePrimop $ \[res] ->
+  AtomicReadAddrOp_Word -> args1 $ \addr -> inlinePrimop1 $ \res ->
     doAtomicReadAddr res addr (bWord platform)
-  AtomicWriteAddrOp_Word -> \[addr, val] -> inlinePrimop $ \[] ->
+  AtomicWriteAddrOp_Word -> args2 $ \addr val -> inlinePrimop0 $
     doAtomicWriteAddr addr (bWord platform) val
 
-  CasAddrOp_Addr -> \[dst, expected, new] -> inlinePrimop $ \[res] ->
+  CasAddrOp_Addr -> args3 $ \dst expected new -> inlinePrimop1 $ \res ->
     emitPrimCall [res] (MO_Cmpxchg (wordWidth platform)) [dst, expected, new]
-  CasAddrOp_Word -> \[dst, expected, new] -> inlinePrimop $ \[res] ->
+  CasAddrOp_Word -> args3 $ \dst expected new -> inlinePrimop1 $ \res ->
     emitPrimCall [res] (MO_Cmpxchg (wordWidth platform)) [dst, expected, new]
-  CasAddrOp_Word8 -> \[dst, expected, new] -> inlinePrimop $ \[res] ->
+  CasAddrOp_Word8 -> args3 $ \dst expected new -> inlinePrimop1 $ \res ->
     emitPrimCall [res] (MO_Cmpxchg W8) [dst, expected, new]
-  CasAddrOp_Word16 -> \[dst, expected, new] -> inlinePrimop $ \[res] ->
+  CasAddrOp_Word16 -> args3 $ \dst expected new -> inlinePrimop1 $ \res ->
     emitPrimCall [res] (MO_Cmpxchg W16) [dst, expected, new]
-  CasAddrOp_Word32 -> \[dst, expected, new] -> inlinePrimop $ \[res] ->
+  CasAddrOp_Word32 -> args3 $ \dst expected new -> inlinePrimop1 $ \res ->
     emitPrimCall [res] (MO_Cmpxchg W32) [dst, expected, new]
-  CasAddrOp_Word64 -> \[dst, expected, new] -> inlinePrimop $ \[res] ->
+  CasAddrOp_Word64 -> args3 $ \dst expected new -> inlinePrimop1 $ \res ->
     emitPrimCall [res] (MO_Cmpxchg W64) [dst, expected, new]
 
 -- SIMD primops
-  (VecBroadcastOp vcat n w) -> \[e] -> inlinePrimop $ \[res] -> do
+  (VecBroadcastOp vcat n w) -> args1 $ \e -> inlinePrimop1 $ \res -> do
     checkVecCompatibility cfg vcat n w
     doVecBroadcastOp ty e res
    where
@@ -1016,7 +1015,7 @@ emitPrimOp cfg primop =
     ty :: CmmType
     ty = vecCmmType vcat n w
 
-  (VecPackOp vcat n w) -> \es -> inlinePrimop $ \[res] -> do
+  (VecPackOp vcat n w) -> \es -> inlinePrimop1 $ \res -> do
     checkVecCompatibility cfg vcat n w
     when (es `lengthIsNot` n) $
         panic "emitPrimOp: VecPackOp has wrong number of arguments"
@@ -1025,7 +1024,7 @@ emitPrimOp cfg primop =
     ty :: CmmType
     ty = vecCmmType vcat n w
 
-  (VecUnpackOp vcat n w) -> \[arg] -> inlinePrimop $ \res -> do
+  (VecUnpackOp vcat n w) -> args1 $ \arg -> inlinePrimop $ \res -> do
     checkVecCompatibility cfg vcat n w
     when (res `lengthIsNot` n) $
         panic "emitPrimOp: VecUnpackOp has wrong number of results"
@@ -1034,7 +1033,7 @@ emitPrimOp cfg primop =
     ty :: CmmType
     ty = vecCmmType vcat n w
 
-  (VecInsertOp vcat n w) -> \[v,e,i] -> inlinePrimop $ \[res] -> do
+  (VecInsertOp vcat n w) -> args3 $ \v e i -> inlinePrimop1 $ \res -> do
     checkVecCompatibility cfg vcat n w
     doVecInsertOp ty v e i res
    where
@@ -1137,72 +1136,72 @@ emitPrimOp cfg primop =
     ty :: CmmType
     ty = vecCmmCat vcat w
 
-  VecShuffleOp vcat n w -> \ args -> inlinePrimop $ \ [res] -> do
+  VecShuffleOp vcat n w -> \ args -> inlinePrimop1 $ \res -> do
     checkVecCompatibility cfg vcat n w
     doShuffleOp (vecCmmType vcat n w) args res
 
 -- Prefetch
-  PrefetchByteArrayOp3         -> \args -> inlinePrimop $ \[] ->
+  PrefetchByteArrayOp3         -> \args -> inlinePrimop0 $
     doPrefetchByteArrayOp 3  args
-  PrefetchMutableByteArrayOp3  -> \args -> inlinePrimop $ \[] ->
+  PrefetchMutableByteArrayOp3  -> \args -> inlinePrimop0 $
     doPrefetchMutableByteArrayOp 3  args
-  PrefetchAddrOp3              -> \args -> inlinePrimop $ \[] ->
+  PrefetchAddrOp3              -> \args -> inlinePrimop0 $
     doPrefetchAddrOp  3  args
-  PrefetchValueOp3             -> \args -> inlinePrimop $ \[] ->
+  PrefetchValueOp3             -> \args -> inlinePrimop0 $
     doPrefetchValueOp 3 args
 
-  PrefetchByteArrayOp2         -> \args -> inlinePrimop $ \[] ->
+  PrefetchByteArrayOp2         -> \args -> inlinePrimop0 $
     doPrefetchByteArrayOp 2  args
-  PrefetchMutableByteArrayOp2  -> \args -> inlinePrimop $ \[] ->
+  PrefetchMutableByteArrayOp2  -> \args -> inlinePrimop0 $
     doPrefetchMutableByteArrayOp 2  args
-  PrefetchAddrOp2              -> \args -> inlinePrimop $ \[] ->
+  PrefetchAddrOp2              -> \args -> inlinePrimop0 $
     doPrefetchAddrOp 2  args
-  PrefetchValueOp2             -> \args -> inlinePrimop $ \[] ->
+  PrefetchValueOp2             -> \args -> inlinePrimop0 $
     doPrefetchValueOp 2 args
-  PrefetchByteArrayOp1         -> \args -> inlinePrimop $ \[] ->
+  PrefetchByteArrayOp1         -> \args -> inlinePrimop0 $
     doPrefetchByteArrayOp 1  args
-  PrefetchMutableByteArrayOp1  -> \args -> inlinePrimop $ \[] ->
+  PrefetchMutableByteArrayOp1  -> \args -> inlinePrimop0 $
     doPrefetchMutableByteArrayOp 1  args
-  PrefetchAddrOp1              -> \args -> inlinePrimop $ \[] ->
+  PrefetchAddrOp1              -> \args -> inlinePrimop0 $
     doPrefetchAddrOp 1  args
-  PrefetchValueOp1             -> \args -> inlinePrimop $ \[] ->
+  PrefetchValueOp1             -> \args -> inlinePrimop0 $
     doPrefetchValueOp 1 args
 
-  PrefetchByteArrayOp0         -> \args -> inlinePrimop $ \[] ->
+  PrefetchByteArrayOp0         -> \args -> inlinePrimop0 $
     doPrefetchByteArrayOp 0  args
-  PrefetchMutableByteArrayOp0  -> \args -> inlinePrimop $ \[] ->
+  PrefetchMutableByteArrayOp0  -> \args -> inlinePrimop0 $
     doPrefetchMutableByteArrayOp 0  args
-  PrefetchAddrOp0              -> \args -> inlinePrimop $ \[] ->
+  PrefetchAddrOp0              -> \args -> inlinePrimop0 $
     doPrefetchAddrOp 0  args
-  PrefetchValueOp0             -> \args -> inlinePrimop $ \[] ->
+  PrefetchValueOp0             -> \args -> inlinePrimop0 $
     doPrefetchValueOp 0 args
 
 -- Atomic read-modify-write
-  FetchAddByteArrayOp_Int -> \[mba, ix, n] -> inlinePrimop $ \[res] ->
+  FetchAddByteArrayOp_Int -> args3 $ \mba ix n -> inlinePrimop1 $ \res ->
     doAtomicByteArrayRMW res AMO_Add mba ix (bWord platform) n
-  FetchSubByteArrayOp_Int -> \[mba, ix, n] -> inlinePrimop $ \[res] ->
+  FetchSubByteArrayOp_Int -> args3 $ \mba ix n -> inlinePrimop1 $ \res ->
     doAtomicByteArrayRMW res AMO_Sub mba ix (bWord platform) n
-  FetchAndByteArrayOp_Int -> \[mba, ix, n] -> inlinePrimop $ \[res] ->
+  FetchAndByteArrayOp_Int -> args3 $ \mba ix n -> inlinePrimop1 $ \res ->
     doAtomicByteArrayRMW res AMO_And mba ix (bWord platform) n
-  FetchNandByteArrayOp_Int -> \[mba, ix, n] -> inlinePrimop $ \[res] ->
+  FetchNandByteArrayOp_Int -> args3 $ \mba ix n -> inlinePrimop1 $ \res ->
     doAtomicByteArrayRMW res AMO_Nand mba ix (bWord platform) n
-  FetchOrByteArrayOp_Int -> \[mba, ix, n] -> inlinePrimop $ \[res] ->
+  FetchOrByteArrayOp_Int -> args3 $ \mba ix n -> inlinePrimop1 $ \res ->
     doAtomicByteArrayRMW res AMO_Or mba ix (bWord platform) n
-  FetchXorByteArrayOp_Int -> \[mba, ix, n] -> inlinePrimop $ \[res] ->
+  FetchXorByteArrayOp_Int -> args3 $ \mba ix n -> inlinePrimop1 $ \res ->
     doAtomicByteArrayRMW res AMO_Xor mba ix (bWord platform) n
-  AtomicReadByteArrayOp_Int -> \[mba, ix] -> inlinePrimop $ \[res] ->
+  AtomicReadByteArrayOp_Int -> args2 $ \mba ix -> inlinePrimop1 $ \res ->
     doAtomicReadByteArray res mba ix (bWord platform)
-  AtomicWriteByteArrayOp_Int -> \[mba, ix, val] -> inlinePrimop $ \[] ->
+  AtomicWriteByteArrayOp_Int -> args3 $ \mba ix val -> inlinePrimop0 $
     doAtomicWriteByteArray mba ix (bWord platform) val
-  CasByteArrayOp_Int -> \[mba, ix, old, new] -> inlinePrimop $ \[res] ->
+  CasByteArrayOp_Int -> args4 $ \mba ix old new -> inlinePrimop1 $ \res ->
     doCasByteArray res mba ix (bWord platform) old new
-  CasByteArrayOp_Int8 -> \[mba, ix, old, new] -> inlinePrimop $ \[res] ->
+  CasByteArrayOp_Int8 -> args4 $ \mba ix old new -> inlinePrimop1 $ \res ->
     doCasByteArray res mba ix b8 old new
-  CasByteArrayOp_Int16 -> \[mba, ix, old, new] -> inlinePrimop $ \[res] ->
+  CasByteArrayOp_Int16 -> args4 $ \mba ix old new -> inlinePrimop1 $ \res ->
     doCasByteArray res mba ix b16 old new
-  CasByteArrayOp_Int32 -> \[mba, ix, old, new] -> inlinePrimop $ \[res] ->
+  CasByteArrayOp_Int32 -> args4 $ \mba ix old new -> inlinePrimop1 $ \res ->
     doCasByteArray res mba ix b32 old new
-  CasByteArrayOp_Int64 -> \[mba, ix, old, new] -> inlinePrimop $ \[res] ->
+  CasByteArrayOp_Int64 -> args4 $ \mba ix old new -> inlinePrimop1 $ \res ->
     doCasByteArray res mba ix b64 old new
 
 -- The rest just translate straightforwardly
@@ -1738,12 +1737,13 @@ emitPrimOp cfg primop =
 
   -- tagToEnum# is special: we need to pull the constructor
   -- out of the table, and perform an appropriate return.
-  TagToEnumOp -> \[amode] -> PrimopCmmEmit True $ \res_ty -> do
+  TagToEnumOp -> \args -> PrimopCmmEmit True $ \res_ty -> do
     -- If you're reading this code in the attempt to figure
     -- out why the compiler panic'ed here, it is probably because
     -- you used tagToEnum# in a non-monomorphic setting, e.g.,
     --         intToTg :: Enum a => Int -> a ; intToTg (I# x#) = tagToEnum# x#
     -- That won't work.
+    let amode = case args of { [a] -> a; _ -> badArgs args }
     let tycon = fromMaybe (pprPanic "tagToEnum#: Applied to non-concrete type" (ppr res_ty)) (tyConAppTyCon_maybe res_ty)
     massert (isEnumerationTyCon tycon)
     platform <- getPlatform
@@ -1858,24 +1858,24 @@ emitPrimOp cfg primop =
   result_info = getPrimOpResultInfo primop
 
   opNop :: [CmmExpr] -> PrimopCmmEmit
-  opNop args = inlinePrimop $ \[res] -> emitAssign (CmmLocal res) arg
-    where [arg] = args
+  opNop args = inlinePrimop1 $ \res -> emitAssign (CmmLocal res) arg
+    where arg = case args of { [a] -> a; _ -> badArgs args }
 
   opNarrow
     :: [CmmExpr]
     -> (Width -> Width -> MachOp, Width)
     -> PrimopCmmEmit
-  opNarrow args (mop, rep) = inlinePrimop $ \[res] -> emitAssign (CmmLocal res) $
+  opNarrow args (mop, rep) = inlinePrimop1 $ \res -> emitAssign (CmmLocal res) $
     CmmMachOp (mop rep (wordWidth platform)) [CmmMachOp (mop (wordWidth platform) rep) [arg]]
-    where [arg] = args
+    where arg = case args of { [a] -> a; _ -> badArgs args }
 
   -- These primops are implemented by CallishMachOps, because they sometimes
   -- turn into foreign calls depending on the backend.
   opCallish :: CallishMachOp -> [CmmExpr] -> PrimopCmmEmit
-  opCallish prim args = inlinePrimop $ \[res] -> emitPrimCall [res] prim args
+  opCallish prim args = inlinePrimop1 $ \res -> emitPrimCall [res] prim args
 
   opTranslate :: MachOp -> [CmmExpr] -> PrimopCmmEmit
-  opTranslate mop args = inlinePrimop $ \[res] -> do
+  opTranslate mop args = inlinePrimop1 $ \res -> do
     let stmt = mkAssign (CmmLocal res) (CmmMachOp mop args)
     emit stmt
 
@@ -1925,6 +1925,41 @@ emitPrimOp cfg primop =
   inlinePrimop :: ([LocalReg] -> FCode ()) -> PrimopCmmEmit
   inlinePrimop f = inlinePrimopWithReturnType (const f)
 
+  -- The primop's type fixes the number of results, so an implementation
+  -- takes them through the combinator for that number (none or one), which
+  -- panics on any other (a match that can fail is an error in this
+  -- compiler).
+  inlinePrimop0 :: FCode () -> PrimopCmmEmit
+  inlinePrimop0 f = inlinePrimop $ \case { [] -> f; rs -> badResults rs }
+  inlinePrimop1 :: (LocalReg -> FCode ()) -> PrimopCmmEmit
+  inlinePrimop1 f = inlinePrimop $ \case { [r1] -> f r1; rs -> badResults rs }
+
+  badResults :: [LocalReg] -> FCode ()
+  badResults rs = pprPanic "emitPrimOp: unexpected number of results" (ppr primop <+> ppr (length rs))
+
+  -- The same for the arguments an alternative of the case takes as a list.
+  args0 :: PrimopCmmEmit -> [CmmExpr] -> PrimopCmmEmit
+  args0 f [] = f
+  args0 _ as = badArgs as
+  args1 :: (CmmExpr -> PrimopCmmEmit) -> [CmmExpr] -> PrimopCmmEmit
+  args1 f [a1] = f a1
+  args1 _ as = badArgs as
+  args2 :: (CmmExpr -> CmmExpr -> PrimopCmmEmit) -> [CmmExpr] -> PrimopCmmEmit
+  args2 f [a1, a2] = f a1 a2
+  args2 _ as = badArgs as
+  args3 :: (CmmExpr -> CmmExpr -> CmmExpr -> PrimopCmmEmit) -> [CmmExpr] -> PrimopCmmEmit
+  args3 f [a1, a2, a3] = f a1 a2 a3
+  args3 _ as = badArgs as
+  args4 :: (CmmExpr -> CmmExpr -> CmmExpr -> CmmExpr -> PrimopCmmEmit) -> [CmmExpr] -> PrimopCmmEmit
+  args4 f [a1, a2, a3, a4] = f a1 a2 a3 a4
+  args4 _ as = badArgs as
+  args5 :: (CmmExpr -> CmmExpr -> CmmExpr -> CmmExpr -> CmmExpr -> PrimopCmmEmit) -> [CmmExpr] -> PrimopCmmEmit
+  args5 f [a1, a2, a3, a4, a5] = f a1 a2 a3 a4 a5
+  args5 _ as = badArgs as
+
+  badArgs :: [CmmExpr] -> a
+  badArgs as = pprPanic "emitPrimOp: unexpected number of arguments" (ppr primop <+> ppr (length as))
+
   alwaysExternal = externalPrimop primop
 
   -- Note [QuotRem optimization]
@@ -1973,7 +2008,7 @@ emitPrimOp cfg primop =
     = case signs of
 
         -- For fused multiply-add x * y + z, we fall back to the C implementation.
-        FMAdd -> inlinePrimop $ \ [res] -> fmaCCall w res arg_x arg_y arg_z
+        FMAdd -> inlinePrimop1 $ \res -> fmaCCall w res arg_x arg_y arg_z
 
         -- Other fused multiply-add operations are implemented in terms of fmadd
         -- This is sound: it does not lose any precision.

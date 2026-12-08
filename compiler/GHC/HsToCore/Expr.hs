@@ -2,7 +2,6 @@
 {-# LANGUAGE ViewPatterns #-}
 {-# LANGUAGE MultiWayIf #-}
 
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns   #-}
 
 {-
 (c) The University of Glasgow 2006
@@ -483,7 +482,7 @@ dsExpr (HsStatic (static_ptr_ty, from_static_fun) expr@(L loc _))
        -- The static expression can have free type variables,
        -- which we should quantify.  We can also have free Ids,
        -- but they will be bound at top level
-       ; let (_, [ty]) = splitTyConApp static_ptr_ty
+       ; let ty = case splitTyConApp static_ptr_ty of { (_, [ty]) -> ty; _ -> panic "dsExpr: unexpected value" }
 
              static_fvs :: [Var]
              static_fvs = scopedSort $

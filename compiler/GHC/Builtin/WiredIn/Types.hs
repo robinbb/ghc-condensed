@@ -7,7 +7,6 @@ Wired-in knowledge about {\em non-primitive} types
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE MultiWayIf #-}
 
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 -- | This module is about types that can be defined in Haskell, but which
 --   must be wired into the compiler nonetheless.  C.f module "GHC.Builtin.WiredIn.Prim"
@@ -558,7 +557,7 @@ anyTyCon = mkFamilyTyCon anyTyConName kind binders 0 res_kind Nothing
                          Nothing
                          NotInjective
   where
-    binders@[kv] = mkTemplateKindTyConBinders [liftedTypeKind]
+    (binders, kv) = case mkTemplateKindTyConBinders [liftedTypeKind] of { binders@[kv] -> (binders, kv); _ -> panic "binders: unexpected value" }
     res_kind = mkTyVarTy (binderVar kv)
     kind = mkTyConKind binders res_kind
 
@@ -581,7 +580,7 @@ unusedTypeTyCon = mkFamilyTyCon unusedTypeTyConName kind bndrs 0 res_kind
                          Nothing
                          NotInjective
   where
-    [kv,sym_kv] = mkTemplateKindVars [liftedTypeKind, typeSymbolKind]
+    (kv, sym_kv) = case mkTemplateKindVars [liftedTypeKind, typeSymbolKind] of { [kv,sym_kv] -> (kv, sym_kv); _ -> panic "unusedTypeTyCon: unexpected value" }
     bndrs = [ mkNamedTyConBinder Specified kv
             , mkAnonTyConBinder sym_kv ]
     res_kind = mkTyVarTy kv
@@ -598,7 +597,7 @@ makeRecoveryTyCon tc
               flavour          -- Keep old flavour
   where
     flavour = tyConFlavour tc
-    [kv] = mkTemplateKindVars [liftedTypeKind]
+    kv = case mkTemplateKindVars [liftedTypeKind] of { [kv] -> kv; _ -> panic "makeRecoveryTyCon: unexpected value" }
     (bndrs, res_kind)
        = case flavour of
            PromotedDataConFlavour -> ([mkNamedTyConBinder Inferred kv], mkTyVarTy kv)
@@ -1763,7 +1762,8 @@ eqSCSelId, heqSCSelId, coercibleSCSelId :: Id
     datacon   = pcDataConConstraint eqDataConName tvs [sc_pred] tycon
 
     -- Kind: forall k. k -> k -> Constraint
-    binders   = mkTemplateTyConBinders [liftedTypeKind] (\[k] -> [k,k])
+    binders   = mkTemplateTyConBinders [liftedTypeKind]
+                  (\case { [k] -> [k,k]; _ -> panic "mkTemplateTyConBinders: one kind" })
     kind      = mkTyConKind binders constraintKind
     roles     = [Nominal, Nominal, Nominal]
     rhs       = mkDataTyConRhs [datacon]
@@ -1771,7 +1771,7 @@ eqSCSelId, heqSCSelId, coercibleSCSelId :: Id
                 --      field, but it has unboxed type (a ~# b),
                 --      so the class must provide the box.
 
-    tvs@[k,a,b] = binderVars binders
+    (tvs, k, a, b) = case binderVars binders of { tvs@[k,a,b] -> (tvs, k, a, b); _ -> panic "tvs: unexpected value" }
     sc_pred     = mkTyConApp eqPrimTyCon (mkTyVarTys [k,k,a,b])
     sc_sel_id   = mkDictSelId eqSCSelIdName klass
 
@@ -1804,12 +1804,13 @@ eqSCSelId, heqSCSelId, coercibleSCSelId :: Id
     datacon   = pcDataConConstraint coercibleDataConName tvs [sc_pred] tycon
 
     -- Kind: forall k. k -> k -> Constraint
-    binders   = mkTemplateTyConBinders [liftedTypeKind] (\[k] -> [k,k])
+    binders   = mkTemplateTyConBinders [liftedTypeKind]
+                  (\case { [k] -> [k,k]; _ -> panic "mkTemplateTyConBinders: one kind" })
     kind      = mkTyConKind binders constraintKind
     roles     = [Nominal, Representational, Representational]
     rhs       = mkDataTyConRhs [datacon]
 
-    tvs@[k,a,b] = binderVars binders
+    (tvs, k, a, b) = case binderVars binders of { tvs@[k,a,b] -> (tvs, k, a, b); _ -> panic "tvs: unexpected value" }
     sc_pred     = mkTyConApp eqReprPrimTyCon (mkTyVarTys [k, k, a, b])
     sc_sel_id   = mkDictSelId coercibleSCSelIdName klass
 
@@ -2138,14 +2139,23 @@ intRepDataConTy,
   word8RepDataConTy, word16RepDataConTy, word32RepDataConTy, word64RepDataConTy,
   addrRepDataConTy,
   floatRepDataConTy, doubleRepDataConTy :: RuntimeRepType
-[intRepDataConTy,
-   int8RepDataConTy, int16RepDataConTy, int32RepDataConTy, int64RepDataConTy,
-   wordRepDataConTy,
-   word8RepDataConTy, word16RepDataConTy, word32RepDataConTy, word64RepDataConTy,
-   addrRepDataConTy,
-   floatRepDataConTy, doubleRepDataConTy
-   ]
-  = map (mkTyConTy . promoteDataCon) runtimeRepSimpleDataCons
+(intRepDataConTy, int8RepDataConTy, int16RepDataConTy,
+   int32RepDataConTy, int64RepDataConTy, wordRepDataConTy,
+   word8RepDataConTy, word16RepDataConTy, word32RepDataConTy,
+   word64RepDataConTy, addrRepDataConTy, floatRepDataConTy,
+   doubleRepDataConTy)
+  = case map (mkTyConTy . promoteDataCon) runtimeRepSimpleDataCons of
+      [intRepDataConTy', int8RepDataConTy', int16RepDataConTy',
+        int32RepDataConTy', int64RepDataConTy', wordRepDataConTy',
+        word8RepDataConTy', word16RepDataConTy', word32RepDataConTy',
+        word64RepDataConTy', addrRepDataConTy', floatRepDataConTy',
+        doubleRepDataConTy']
+        -> (intRepDataConTy', int8RepDataConTy', int16RepDataConTy',
+            int32RepDataConTy', int64RepDataConTy', wordRepDataConTy',
+            word8RepDataConTy', word16RepDataConTy', word32RepDataConTy',
+            word64RepDataConTy', addrRepDataConTy', floatRepDataConTy',
+            doubleRepDataConTy')
+      _ -> panic "runtimeRepDataConTys"
 
 ----------------------
 -- | @type ZeroBitRep = 'Tuple '[]
@@ -2252,8 +2262,11 @@ vecCountDataCons = zipWith mk_vec_count_dc [1..6] vecCountDataConKeys
 -- See Note [Wiring in RuntimeRep]
 vec2DataConTy, vec4DataConTy, vec8DataConTy, vec16DataConTy, vec32DataConTy,
   vec64DataConTy :: Type
-[vec2DataConTy, vec4DataConTy, vec8DataConTy, vec16DataConTy, vec32DataConTy,
-  vec64DataConTy] = map (mkTyConTy . promoteDataCon) vecCountDataCons
+(vec2DataConTy, vec4DataConTy, vec8DataConTy, vec16DataConTy, vec32DataConTy, vec64DataConTy)
+  = case map (mkTyConTy . promoteDataCon) vecCountDataCons of
+      [vec2DataConTy', vec4DataConTy', vec8DataConTy', vec16DataConTy', vec32DataConTy', vec64DataConTy']
+       -> (vec2DataConTy', vec4DataConTy', vec8DataConTy', vec16DataConTy', vec32DataConTy', vec64DataConTy')
+      _ -> panic "vecCountDataConTys"
 
 vecElemTyCon :: TyCon
 vecElemTyCon = pcTyCon vecElemTyConName Nothing [] vecElemDataCons
@@ -2279,11 +2292,20 @@ int8ElemRepDataConTy, int16ElemRepDataConTy, int32ElemRepDataConTy,
   int64ElemRepDataConTy, word8ElemRepDataConTy, word16ElemRepDataConTy,
   word32ElemRepDataConTy, word64ElemRepDataConTy, floatElemRepDataConTy,
   doubleElemRepDataConTy :: Type
-[int8ElemRepDataConTy, int16ElemRepDataConTy, int32ElemRepDataConTy,
+(int8ElemRepDataConTy, int16ElemRepDataConTy, int32ElemRepDataConTy,
   int64ElemRepDataConTy, word8ElemRepDataConTy, word16ElemRepDataConTy,
   word32ElemRepDataConTy, word64ElemRepDataConTy, floatElemRepDataConTy,
-  doubleElemRepDataConTy] = map (mkTyConTy . promoteDataCon)
-                                vecElemDataCons
+  doubleElemRepDataConTy)
+  = case map (mkTyConTy . promoteDataCon) vecElemDataCons of
+      [int8ElemRepDataConTy', int16ElemRepDataConTy', int32ElemRepDataConTy',
+       int64ElemRepDataConTy', word8ElemRepDataConTy', word16ElemRepDataConTy',
+       word32ElemRepDataConTy', word64ElemRepDataConTy', floatElemRepDataConTy',
+       doubleElemRepDataConTy']
+       -> (int8ElemRepDataConTy', int16ElemRepDataConTy', int32ElemRepDataConTy',
+           int64ElemRepDataConTy', word8ElemRepDataConTy', word16ElemRepDataConTy',
+           word32ElemRepDataConTy', word64ElemRepDataConTy', floatElemRepDataConTy',
+           doubleElemRepDataConTy')
+      _ -> panic "vecElemRepDataConTys"
 
 {- *********************************************************************
 *                                                                      *

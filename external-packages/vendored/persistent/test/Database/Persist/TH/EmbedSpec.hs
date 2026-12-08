@@ -14,6 +14,7 @@ module Database.Persist.TH.EmbedSpec where
 import Control.Monad ((>>))
 import Data.String (fromString)
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (length)
 import Data.Maybe (Maybe(Just, Nothing))
@@ -84,7 +85,7 @@ spec = describe "EmbedSpec" $ do
         let
             edef =
                 entityDef $ Proxy @ModelWithList
-            [fieldDef] =
+            fieldDef = (\case { [fieldDef] -> fieldDef; _ -> error "spec: unexpected value" }) $
                 getEntityFields edef
         it "has the right type" $ do
             fieldType fieldDef
@@ -96,7 +97,7 @@ spec = describe "EmbedSpec" $ do
         let
             edef =
                 entityDef $ Proxy @MapIdValue
-            [fieldDef] =
+            fieldDef = (\case { [fieldDef] -> fieldDef; _ -> error "spec: unexpected value" }) $
                 getEntityFields edef
         it "has the right type" $ do
             fieldType fieldDef
@@ -113,7 +114,7 @@ spec = describe "EmbedSpec" $ do
         let
             edef =
                 entityDef $ Proxy @HasMap
-            [fieldDef] =
+            fieldDef = (\case { [fieldDef] -> fieldDef; _ -> error "spec: unexpected value" }) $
                 getEntityFields edef
         it "has the right type" $ do
             fieldType fieldDef
@@ -150,7 +151,7 @@ spec = describe "EmbedSpec" $ do
                 entityDef $ Proxy @SelfEmbed
         describe "fieldReference" $ do
             let
-                [_nameField, selfField] = getEntityFields edef
+                (_nameField, selfField) = case getEntityFields edef of { [_nameField, selfField] -> (_nameField, selfField); _ -> error "edef: unexpected value" }
             it "has self reference" $ do
                 fieldReference selfField
                     `shouldBe` NoReference

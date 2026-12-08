@@ -48,7 +48,8 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the 2 tight or prefix
     dots (f.g, (.f)) of one file take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot
+    prefix or tight infix dot outside OverloadedRecordDot. Later hunk: the
+    cabal file loses -Wincomplete-uni-patterns, a flag this compiler lacks
 - name: ansi-terminal
   version: 1.1.5
   tier: 1
@@ -310,7 +311,10 @@ packages:
     IsBottom.hs loses its hiding of catch, which Prelude no longer exports.
     Later hunk: an unused local binding is an error in this compiler, so
     Test.ChasingBottoms.ContinuousFunctions drops its unused noArgs; the
-    libtests copy carries the same edit
+    libtests copy carries the same edit. Later hunk: a pattern binding or a
+    lambda whose pattern can fail is an error in this compiler, so the
+    matches of Test/ChasingBottoms/ApproxShow.hs get an error alternative;
+    the libtests copy carries the same edit
 - name: clock
   version: 0.8.4
   tier: 1
@@ -347,7 +351,11 @@ packages:
     carry the same edit. Later hunk: a pattern match that can fail is an
     error in this compiler, so Data.Colour.Matrix's inverse and determinant
     and the case of Data.Colour.RGBSpace.HSV get a catch-all; the three
-    private copies carry the same edit
+    private copies carry the same edit. Later hunk: a pattern binding or a
+    lambda whose pattern can fail is an error in this compiler, so the
+    matches of Data/Colour/CIE.hs, Data/Colour/Ok.hs, Data/Colour/RGB.hs,
+    Data/Colour/RGBSpace.hs get an error alternative; the cabal, libtests,
+    PureScript copies carry the same edit
 - name: comonad
   version: 5.0.10
   tier: 1
@@ -413,6 +421,9 @@ packages:
     git: https://github.com/spell-music/data-fix.git
     tag: v0.3.4
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks; the cabal, libtests, PureScript copies carry the same edit
 - name: deepseq-tests
   version: 1.5.2.0
   tier: 1
@@ -472,9 +483,11 @@ packages:
   note: vendored on request
   tests: true
   patched: >-
-    test suite: its Arbitrary1 NonEmpty and Arbitrary (NonEmpty a) instances are
-    guarded by #if !MIN_VERSION_QuickCheck(2,19,0), since QuickCheck 2.19 provides
-    them
+    test suite: its Arbitrary1 NonEmpty and Arbitrary (NonEmpty a) instances
+    are guarded by #if !MIN_VERSION_QuickCheck(2,19,0), since QuickCheck
+    2.19 provides them. Later hunk: the cabal file loses
+    -Wincomplete-uni-patterns, a flag this compiler lacks; the cabal,
+    libtests, PureScript copies carry the same edit
 - name: enclosed-exceptions
   version: 1.0.3
   tier: 1
@@ -686,6 +699,9 @@ packages:
     tree: utils/haddock/haddock-library
     wrapper: true
   tests: true
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
   note: >-
     cabal test suites of the in-tree haddock-library (wrapper written by intree.rb)
   reason: >-
@@ -715,13 +731,16 @@ packages:
   note: no tag for 7.9.5 in https://github.com/Happstack/happstack-server.git
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: Happstack.Server.Internal.Cookie.cookiesParser
-    gives its six where-bound sub-parsers GenParser signatures, since they generalised
-    into Stream constraints without the monomorphism restriction, which this compiler
-    no longer has;
-    a dodgy import is an error in this compiler, so FormatTime(..) is
-    imported as FormatTime in LogFormat.hs and Types.hs, the class method
-    not being exported
+    deliberate exception to the no-modification rule:
+    Happstack.Server.Internal.Cookie.cookiesParser gives its six where-bound
+    sub-parsers GenParser signatures, since they generalised into Stream
+    constraints without the monomorphism restriction, which this compiler no
+    longer has; a dodgy import is an error in this compiler, so
+    FormatTime(..) is imported as FormatTime in LogFormat.hs and Types.hs,
+    the class method not being exported. Later hunk: a pattern binding or a
+    lambda whose pattern can fail is an error in this compiler, so the
+    matches of src/Happstack/Server/Internal/Handler.hs,
+    tests/Happstack/Server/Tests.hs get an error alternative
 - name: happstack-static-routing
   version: 0.7.0.1
   tier: 1
@@ -742,6 +761,9 @@ packages:
     sdist: happy-2.2
   note: no tag for 2.2 in https://github.com/haskell/happy.git
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks; the cabal, libtests, PureScript copies carry the same edit
   reason: >-
     the Makefile harness runs the happy found on PATH, which is the Nix shell's
     2.1.7 rather than the built 2.2, so its golden outputs cannot match; not this
@@ -780,7 +802,14 @@ packages:
     payload with a strict pattern binding (a uni-pattern, still a warning)
     instead of a one-alternative case; the two checked-in parsers of the
     frontend carry that shape, and the copies of the cabal, libtests and
-    PureScript projects the same edit
+    PureScript projects the same edit. Later hunk: a pattern binding or a
+    lambda whose pattern can fail is an error in this compiler, so the
+    matches of backend-glr/src/Happy/Backend/GLR/ProduceCode.lhs,
+    backend-lalr/src/Happy/Backend/LALR/ProduceCode.lhs,
+    frontend/src/Happy/Frontend/Parser.hs,
+    tabular/src/Happy/Tabular/LALR.lhs get an error alternative; the cabal
+    file loses -Wincomplete-uni-patterns, a flag this compiler lacks; the
+    cabal, libtests, PureScript copies carry the same edit
 - name: hashable
   version: 1.5.1.0
   tier: 1
@@ -834,10 +863,18 @@ packages:
   note: >-
     needs happy 2.2; happy 2.2.1 (deprecated on Hackage) rejects its %expect directive
   patched: >-
-    an unused local binding is an error in this compiler, so the
-    toppragmas action of InternalParser.ly drops the unused component of
-    its tuple pattern: happy regenerates the parser at build time under an
-    OPTIONS_GHC -w that no longer hides it
+    an unused local binding is an error in this compiler, so the toppragmas
+    action of InternalParser.ly drops the unused component of its tuple
+    pattern: happy regenerates the parser at build time under an OPTIONS_GHC
+    -w that no longer hides it. Later hunk: a pattern binding or a lambda
+    whose pattern can fail is an error in this compiler, so the matches of
+    src/Language/Haskell/Exts/ExactPrint.hs,
+    src/Language/Haskell/Exts/ParseMonad.hs,
+    src/Language/Haskell/Exts/ParseUtils.hs get an error alternative; the 56
+    actions of InternalParser.ly that bind a token's payload with `let Loc l
+    (Con x) = $n` and the role rule's `let (VarId v) = unLoc $1` match it
+    through a case with an error alternative, since the generated parser is
+    compiled under -w and a pattern binding that can fail is an error
 - name: haskell-src-meta
   version: 0.8.16
   tier: 1
@@ -903,6 +940,11 @@ packages:
   source:
     tree: utils/hpc
   tests: true
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler: the private parsers-0.12.12 copy's src/Text/Parser/Token.hs
+    get an error alternative and its cabal file loses
+    -Wincomplete-uni-patterns
   note: >-
     in-tree test package, linked by intree.rb; its harness takes the compiler
     and the hpc binary from GHC and HPC
@@ -953,6 +995,9 @@ packages:
     git: https://github.com/hslua/hslua.git
     tag: hslua-packaging-2.4.1
   tests: true
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: hslua-aeson
   version: 2.3.2
   tier: 1
@@ -963,6 +1008,9 @@ packages:
     git: https://github.com/hslua/hslua.git
     tag: hslua-packaging-2.4.1
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: hslua-classes
   version: 2.3.2
   tier: 1
@@ -973,6 +1021,9 @@ packages:
     git: https://github.com/hslua/hslua.git
     tag: hslua-packaging-2.4.1
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: hslua-core
   version: 2.3.2.1
   tier: 1
@@ -983,6 +1034,9 @@ packages:
     git: https://github.com/hslua/hslua.git
     tag: hslua-packaging-2.4.1
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: hslua-marshalling
   version: 2.3.2
   tier: 1
@@ -993,6 +1047,9 @@ packages:
     git: https://github.com/hslua/hslua.git
     tag: hslua-packaging-2.4.1
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: hslua-objectorientation
   version: 2.5.0
   tier: 1
@@ -1003,6 +1060,9 @@ packages:
     git: https://github.com/hslua/hslua.git
     tag: hslua-packaging-2.4.1
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: hslua-packaging
   version: 2.4.1
   tier: 1
@@ -1013,6 +1073,9 @@ packages:
     git: https://github.com/hslua/hslua.git
     tag: hslua-packaging-2.4.1
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: hslua-typing
   version: 0.2.0
   tier: 1
@@ -1023,6 +1086,9 @@ packages:
     git: https://github.com/hslua/hslua.git
     tag: hslua-packaging-2.4.1
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: hspec
   version: 2.11.18
   tier: 1
@@ -1034,11 +1100,13 @@ packages:
     tag: 2.11.18
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Test.Hspec.Discover re-exports
-    fromString beside the Prelude, since the syntax is now rebindable and the
-    Main that hspec-discover generates, which imports this module alone, holds
-    string literals that a package with OverloadedStrings in its default-extensions
-    resolves through the scope
+    deliberate exception to the no-modification rule: Test.Hspec.Discover
+    re-exports fromString beside the Prelude, since the syntax is now
+    rebindable and the Main that hspec-discover generates, which imports
+    this module alone, holds string literals that a package with
+    OverloadedStrings in its default-extensions resolves through the scope.
+    Later hunk: the cabal file loses -Wincomplete-uni-patterns, a flag this
+    compiler lacks
 - name: hspec-contrib
   version: 0.5.2
   tier: 1
@@ -1066,7 +1134,15 @@ packages:
     without the monomorphism restriction, which this compiler no longer has.
     Later hunk: the test LocationSpec loses its -Wno-incomplete-patterns
     pragma, a flag this compiler lacks; the libtests copy carries the same
-    edit
+    edit. Later hunk: a pattern binding or a lambda whose pattern can fail
+    is an error in this compiler, so the matches of
+    test/GetOpt/Declarative/EnvironmentSpec.hs,
+    test/Test/Hspec/Core/Config/OptionsSpec.hs,
+    test/Test/Hspec/Core/Example/LocationSpec.hs,
+    test/Test/Hspec/Core/QuickCheck/UtilSpec.hs,
+    vendor/Data/Algorithm/Diff.hs get an error alternative; the cabal file
+    loses -Wincomplete-uni-patterns, a flag this compiler lacks; the
+    libtests copy carries the same edit
 - name: hspec-discover
   version: 2.11.18
   tier: 1
@@ -1077,6 +1153,11 @@ packages:
     git: https://github.com/hspec/hspec.git
     tag: 2.11.18
   tests: false
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of src/Test/Hspec/Discover/Run.hs get an error
+    alternative; the cabal file loses -Wincomplete-uni-patterns, a flag this
+    compiler lacks; the libtests copy carries the same edit
 - name: hspec-expectations
   version: 0.8.4
   tier: 1
@@ -1288,6 +1369,10 @@ packages:
     git: https://github.com/Bodigrim/logict.git
     tag: 0.8.2.0
   tests: true
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of test/Test.hs get an error alternative; the
+    cabal file loses -Wincomplete-uni-patterns, a flag this compiler lacks
 - name: lua
   version: 2.3.4
   tier: 1
@@ -1298,6 +1383,9 @@ packages:
     git: https://github.com/hslua/hslua.git
     tag: hslua-packaging-2.4.1
   tests: true
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: megaparsec
   version: 9.8.3
   tier: 1
@@ -1363,6 +1451,9 @@ packages:
     git: https://github.com/haskell/network-uri.git
     tag: v2.6.4.2
   tests: true
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of tests/uri001.hs get an error alternative
 - name: nothunks
   version: 0.3.2
   tier: 1
@@ -1428,16 +1519,18 @@ packages:
     no tag for 0.19.0.0 in https://github.com/pcapriotti/optparse-applicative.git
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the proc blocks of tests/Examples/Cabal.hs
-    are written with the arrow combinators of the package's own Options.Applicative.Arrows,
-    since this compiler has no arrow notation. Later hunk: the test suite's subparser
-    test gives its let-bound parser the type Parser [String], since it generalised
-    over IsString into ambiguity without the monomorphism restriction, which this
-    compiler no longer has;
-    a dodgy import is an error in this compiler, so the Data.Semigroup
-    imports hiding Option (Types.hs, Builder/Internal.hs) and option
-    (tests/test.hs) lose their hiding clauses, Data.Semigroup exporting
-    neither name
+    deliberate exception to the no-modification rule: the proc blocks of
+    tests/Examples/Cabal.hs are written with the arrow combinators of the
+    package's own Options.Applicative.Arrows, since this compiler has no
+    arrow notation. Later hunk: the test suite's subparser test gives its
+    let-bound parser the type Parser [String], since it generalised over
+    IsString into ambiguity without the monomorphism restriction, which this
+    compiler no longer has; a dodgy import is an error in this compiler, so
+    the Data.Semigroup imports hiding Option (Types.hs, Builder/Internal.hs)
+    and option (tests/test.hs) lose their hiding clauses, Data.Semigroup
+    exporting neither name. Later hunk: a pattern binding or a lambda whose
+    pattern can fail is an error in this compiler, so the matches of
+    tests/test.hs get an error alternative
 - name: os-string-tests
   version: 2.0.8
   tier: 1
@@ -1499,6 +1592,10 @@ packages:
     sdist: pretty-show-1.10
   note: no tag for 1.10 in https://github.com/yav/pretty-show.git
   tests: false
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of Text/Show/Value.hs get an error alternative;
+    the cabal copy carries the same edit
 - name: pretty-tests
   version: 1.1.3.6
   tier: 1
@@ -1510,6 +1607,9 @@ packages:
     tree: libraries/pretty
     wrapper: true
   tests: true
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
   benchmarks: true
   note: >-
     cabal test suites and benchmarks of the in-tree pretty (wrapper written by
@@ -1646,6 +1746,9 @@ packages:
   source:
     sdist: random-1.3.1
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks; the cabal, libtests, PureScript copies carry the same edit
   reason: >-
     test suite spec creates a dependency cycle: it needs tasty-smallcheck and
     tasty, tasty needs optparse-applicative, whose tests need QuickCheck, which
@@ -1676,6 +1779,10 @@ packages:
     git: https://github.com/haskell-hvr/regex-base.git
     tag: v0.94.0.3
   tests: false
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of src/Text/Regex/Base/Context.hs get an error
+    alternative; the cabal, libtests, PureScript copies carry the same edit
 - name: regex-posix
   version: 0.96.0.2
   tier: 1
@@ -1701,17 +1808,23 @@ packages:
     tag: v1.3.2.7
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: three do blocks that began
-    at the indentation of their enclosing block are indented further, as the Haskell
-    2010 layout rule requires; the package enabled NondecreasingIndentation, which
-    this compiler no longer has; the five mdo blocks of Text.Regex.TDFA.CorePattern
-    and .TNFA tie their knots with mfix, since this compiler has no recursive
-    do-notation. Later hunks: Text.Regex.TDFA.ReadRegex reads its bound counts
-    at Int, since the let-bound reads generalised into Read ambiguity without
-    the monomorphism restriction, which this compiler no longer has.
-    Later hunk: the 9 tight or prefix dots (f.g, (.f)) of 5 files take
-    spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
+    deliberate exception to the no-modification rule: three do blocks that
+    began at the indentation of their enclosing block are indented further,
+    as the Haskell 2010 layout rule requires; the package enabled
+    NondecreasingIndentation, which this compiler no longer has; the five
+    mdo blocks of Text.Regex.TDFA.CorePattern and .TNFA tie their knots with
+    mfix, since this compiler has no recursive do-notation. Later hunks:
+    Text.Regex.TDFA.ReadRegex reads its bound counts at Int, since the
+    let-bound reads generalised into Read ambiguity without the monomorphism
+    restriction, which this compiler no longer has. Later hunk: the 9 tight
+    or prefix dots (f.g, (.f)) of 5 files take spaces, since this compiler
+    rejects a prefix or tight infix dot outside OverloadedRecordDot. Later
+    hunk: a pattern binding or a lambda whose pattern can fail is an error
+    in this compiler, so the matches of
+    lib/Text/Regex/TDFA/NewDFA/Engine.hs,
+    lib/Text/Regex/TDFA/NewDFA/Engine_FA.hs, lib/Text/Regex/TDFA/Pattern.hs,
+    test/Main.hs get an error alternative; the cabal, PureScript copies
+    carry the same edit
 - name: safe
   version: 0.3.21
   tier: 1
@@ -1835,7 +1948,17 @@ packages:
     hunk: a pattern match that can fail is an error in this compiler, so the
     local functions of Development.Shake.Internal.Profile,
     Development.Shake.Internal.Progress and General.ListBuilder get a
-    catch-all equation
+    catch-all equation. Later hunk: a pattern binding or a lambda whose
+    pattern can fail is an error in this compiler, so the matches of
+    src/Development/Shake/Command.hs, src/Development/Shake/Database.hs,
+    src/Development/Shake/Internal/Core/Build.hs,
+    src/Development/Shake/Internal/Derived.hs,
+    src/Development/Shake/Internal/Profile.hs,
+    src/Development/Shake/Internal/Rules/Files.hs, src/General/Binary.hs,
+    src/Test/Digest.hs, src/Test/Directory.hs, src/Test/FilePattern.hs,
+    src/Test/Files.hs, src/Test/History.hs, src/Test/Random.hs,
+    src/Test/Self.hs, src/Test/Type.hs, src/Test/Unicode.hs get an error
+    alternative
 - name: shakespeare
   version: 2.2.0
   tier: 1
@@ -1865,7 +1988,10 @@ packages:
     this compiler, so the test BaseSpec drops its six unused parser helpers
     and the import items they alone used, and HamletSpec two unused lets.
     Later hunk: Text.Shakespeare loses -Wno-incomplete-patterns from its
-    pragma, a flag this compiler lacks
+    pragma, a flag this compiler lacks. Later hunk: a pattern binding or a
+    lambda whose pattern can fail is an error in this compiler, so the
+    matches of Text/IndentToBrace.hs, Text/Internal/CssCommon.hs,
+    Text/Shakespeare/I18N.hs get an error alternative
 - name: ShellCheck
   version: 0.11.0
   tier: 1
@@ -1902,7 +2028,11 @@ packages:
     pattern match that can fail is an error in this compiler, so 30 matches
     in Analytics, AnalyzerLib, ASTLib, CFG, CFGAnalysis, Checker,
     Checks.Commands, Debug, Formatter.Diff, Parser and Prelude get a
-    catch-all equation or alternative
+    catch-all equation or alternative. Later hunk: a pattern binding or a
+    lambda whose pattern can fail is an error in this compiler, so the
+    matches of src/ShellCheck/Analytics.hs,
+    src/ShellCheck/Checks/Commands.hs, src/ShellCheck/Parser.hs get an error
+    alternative
 
 - name: shelly
   version: 1.12.1.1
@@ -1928,6 +2058,10 @@ packages:
     sdist: simple-reflect-0.3.3
   note: test dependency of lens
   tests: false
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of Debug/SimpleReflect/Vars.hs get an error
+    alternative
 - name: smallcheck
   version: 1.2.2
   tier: 1
@@ -1938,6 +2072,10 @@ packages:
     sdist: smallcheck-1.2.2
   note: no tag for 1.2.2 in https://github.com/Bodigrim/smallcheck.git
   tests: false
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of Test/SmallCheck/Series.hs get an error
+    alternative
 - name: splitmix
   version: 0.1.3.2
   tier: 1
@@ -2031,6 +2169,12 @@ packages:
     sdist: tasty-1.5.5
   note: no tag for 1.5.5 in https://github.com/UnkindPartition/tasty.git
   tests: false
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of Test/Tasty/Ingredients/ConsoleReporter.hs
+    get an error alternative; the cabal file loses
+    -Wincomplete-uni-patterns, a flag this compiler lacks; the cabal,
+    libtests, PureScript copies carry the same edit
 - name: tasty-bench
   version: 0.5.1
   tier: 1
@@ -2066,6 +2210,9 @@ packages:
     git: https://github.com/hslua/hslua.git
     tag: hslua-packaging-2.4.1
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: tasty-hunit
   version: 0.10.2
   tier: 1
@@ -2086,6 +2233,9 @@ packages:
     sdist: tasty-hunit-compat-0.2.0.1
   note: no tag for 0.2.0.1 in https://github.com/serokell/tasty-hunit-compat.git
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: tasty-quickcheck
   version: 0.11.1
   tier: 1
@@ -2199,7 +2349,10 @@ packages:
     normalizeDataInstDPreTH2'15 and subst_tvbs, and the test suite spells
     four unused list-pattern binders with a leading underscore and drops an
     unused vars@; the cabal, libtests and PureScript copies of the library
-    carry the same edit
+    carry the same edit. Later hunk: a pattern binding or a lambda whose
+    pattern can fail is an error in this compiler, so the matches of
+    test/Main.hs, test/Types.hs get an error alternative; the cabal,
+    libtests, PureScript copies carry the same edit
 - name: th-compat
   version: 0.1.7
   tier: 1
@@ -2316,6 +2469,9 @@ packages:
     git: https://github.com/brandonchinn178/toml-reader.git
     tag: v0.3.0.0
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
   reason: test suite needs skeletest, whose dependency closure (recover-rtti, sop-core) is outside the corpus
 - name: transformers-base
   version: 0.4.6.1
@@ -2392,6 +2548,11 @@ packages:
     git: https://github.com/haskell-unordered-containers/unordered-containers.git
     tag: v0.2.21
   tests: true
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of tests/Properties/HashMapLazy.hs,
+    tests/Properties/HashSet.hs get an error alternative; the cabal,
+    libtests, PureScript copies carry the same edit
 - name: utf8-string
   version: 1.0.2
   tier: 1
@@ -2452,16 +2613,18 @@ packages:
     tag: 2.11.0
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: Weeder.Main builds its name
-    cache with newNameCache, since GHC 10.1 re-engineered the known-key names and
-    has no GHC.Builtin.Utils.knownKeyNames; its option parser is written with <$>
-    and <*>, since ApplicativeDo is gone and the Parser has no Monad; the
-    ApplicativeDo fixture gets a Monad instance for the same reason; the Types
-    fixture's root modulo1Usage gets its signature, since without the monomorphism
-    restriction it generalised away from Modulo1; the expected outputs carry the
-    positions the fixtures' imports moved, and the four known-wrong outputs for
-    literals, OverloadedStrings, OverloadedLists and enum ranges are empty, this
-    compiler's HIE files recording the instance uses
+    deliberate exception to the no-modification rule: Weeder.Main builds its
+    name cache with newNameCache, since GHC 10.1 re-engineered the known-key
+    names and has no GHC.Builtin.Utils.knownKeyNames; its option parser is
+    written with <$> and <*>, since ApplicativeDo is gone and the Parser has
+    no Monad; the ApplicativeDo fixture gets a Monad instance for the same
+    reason; the Types fixture's root modulo1Usage gets its signature, since
+    without the monomorphism restriction it generalised away from Modulo1;
+    the expected outputs carry the positions the fixtures' imports moved,
+    and the four known-wrong outputs for literals, OverloadedStrings,
+    OverloadedLists and enum ranges are empty, this compiler's HIE files
+    recording the instance uses. Later hunk: the cabal file loses
+    -Wincomplete-uni-patterns, a flag this compiler lacks
 - name: wherefrom-compat
   version: 0.2.0.0
   tier: 1
@@ -2571,7 +2734,9 @@ packages:
     so the four actions of src/Parser.y that match a token's payload with a
     one-alternative case get a catch-all through unexpectedToken;
     PureScript's 3.5.4.2 copy carries the edit in its Parser.y.boot and its
-    checked-in Parser.hs
+    checked-in Parser.hs; the test Makefile loses
+    -fwarn-incomplete-uni-patterns from HC_OPTS, a flag this compiler lacks;
+    PureScript's 3.5.4.2 copy the same
 
 - name: ap-normalize
   version: 0.1.0.1
@@ -2613,6 +2778,9 @@ packages:
     git: https://github.com/vincenthz/hs-asn1.git
     tag: asn1-types-v0.3.4
   tests: false
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of Data/ASN1/Prim.hs get an error alternative
 - name: asn1-parse
   version: 0.9.5
   tier: 2
@@ -2975,7 +3143,14 @@ packages:
     an error in this compiler, so the private tasty-expected-failure-0.12.3
     copy's go gets a catch-all equation (the libtests copy carries the same
     edit); the private resolv-0.2.0.3 copy's cabal file loses
-    -Wno-incomplete-patterns, a flag this compiler lacks
+    -Wno-incomplete-patterns, a flag this compiler lacks. Later hunk: a
+    pattern binding or a lambda whose pattern can fail is an error in this
+    compiler: the private Diff-0.5 copy's src/Data/Algorithm/Diff.hs get an
+    error alternative; the private parsers-0.12.12 copy's
+    src/Text/Parser/Token.hs get an error alternative and its cabal file
+    loses -Wincomplete-uni-patterns; the private rere-0.2.0.2 copy's
+    src/RERE/CFG.hs get an error alternative; the private resolv-0.2.0.3
+    copy's src-test/Tests1.hs get an error alternative
   flags: "-git-rev"
   note: >-
     git-rev off: the fork's Cabal is not a git checkout of its own; semaphore-compat
@@ -3102,10 +3277,12 @@ packages:
     tag: 2.1.1
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Data.Csv.Parser.Megaparsec.Internals
-    gives normalChar and escapedDq the type Parser Word8, since they generalised
-    into Num (Token s) and IsString (Tokens s) constraints without the monomorphism
-    restriction, which this compiler no longer has
+    deliberate exception to the no-modification rule:
+    Data.Csv.Parser.Megaparsec.Internals gives normalChar and escapedDq the
+    type Parser Word8, since they generalised into Num (Token s) and
+    IsString (Tokens s) constraints without the monomorphism restriction,
+    which this compiler no longer has. Later hunk: the cabal file loses
+    -Wincomplete-uni-patterns, a flag this compiler lacks
 - name: cborg
   version: 0.2.10.0
   tier: 2
@@ -3173,6 +3350,9 @@ packages:
     git: https://github.com/jgm/citeproc.git
     tag: 0.14.2
   tests: true
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: clientsession
   version: 0.9.3.0
   tier: 2
@@ -3206,7 +3386,11 @@ packages:
     longer has. Later hunk: a pattern match that can fail is an error in
     this compiler, so 14 matches in Data.Generics.Any.Prelude,
     System.Console.CmdArgs.Annotate, Explicit.Help, Explicit.Process,
-    Explicit.Type, Helper, Implicit.Local and Quote get a catch-all
+    Explicit.Type, Helper, Implicit.Local and Quote get a catch-all. Later
+    hunk: a pattern binding or a lambda whose pattern can fail is an error
+    in this compiler, so the matches of Data/Generics/Any.hs,
+    System/Console/CmdArgs/Implicit/Global.hs,
+    System/Console/CmdArgs/Text.hs get an error alternative
 - name: commonmark
   version: 0.3.1
   tier: 2
@@ -3275,14 +3459,16 @@ packages:
   note: no tag for 1.3.6.1 in https://github.com/snoyberg/conduit.git
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the test suite gives the
-    mtl-instance conduits of main their monads, ConduitT () Int (Either DummyError)
-    () and ConduitT () Void (W.Writer [Int]) (), since the let-bound conduits
-    generalised into ambiguity without the monomorphism restriction, which this
-    compiler no longer has.
-    Later hunk: the 2 tight or prefix dots (f.g, (.f)) of one file take
-    spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
+    deliberate exception to the no-modification rule: the test suite gives
+    the mtl-instance conduits of main their monads, ConduitT () Int (Either
+    DummyError) () and ConduitT () Void (W.Writer [Int]) (), since the
+    let-bound conduits generalised into ambiguity without the monomorphism
+    restriction, which this compiler no longer has. Later hunk: the 2 tight
+    or prefix dots (f.g, (.f)) of one file take spaces, since this compiler
+    rejects a prefix or tight infix dot outside OverloadedRecordDot. Later
+    hunk: a pattern binding or a lambda whose pattern can fail is an error
+    in this compiler, so the matches of test/Data/Conduit/StreamSpec.hs get
+    an error alternative
 - name: conduit-extra
   version: 1.3.8
   tier: 2
@@ -3300,7 +3486,11 @@ packages:
     hunk: a pattern match that can fail is an error in this compiler, so the
     21 case expressions of the test AttoparsecSpec get a catch-all
     alternative, and the module loses its -Wno-incomplete-patterns pragma, a
-    flag this compiler lacks; PureScript's 1.3.8 copy carries the same edit
+    flag this compiler lacks; PureScript's 1.3.8 copy carries the same edit.
+    Later hunk: a pattern binding or a lambda whose pattern can fail is an
+    error in this compiler, so the matches of Data/Conduit/Process.hs,
+    test/Data/Conduit/AttoparsecSpec.hs, test/Data/Conduit/TextSpec.hs get
+    an error alternative; the PureScript copy carries the same edit
 - name: config-ini
   version: 0.2.7.0
   tier: 2
@@ -3311,6 +3501,10 @@ packages:
     sdist: config-ini-0.2.7.0
   note: no tag for 0.2.7.0 in https://github.com/aisamanra/config-ini.git
   tests: false
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of src/Data/Ini/Config/Bidir.hs get an error
+    alternative
 - name: control-monad-free
   version: 0.6.2
   tier: 2
@@ -3335,6 +3529,9 @@ packages:
     git: https://github.com/hdbc/convertible.git
     tag: convertible-1.1.1.1
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: cookie
   version: 0.5.1
   tier: 2
@@ -3390,7 +3587,9 @@ packages:
     items they alone used, and Crypto.Modes two unused bSizeb. Later hunk: a
     pattern match that can fail is an error in this compiler, so
     Crypto.Classes' fromRight, Crypto.Modes' xorend and its two takel and
-    Crypto.Util's collect get a catch-all equation
+    Crypto.Util's collect get a catch-all equation. Later hunk: a pattern
+    binding or a lambda whose pattern can fail is an error in this compiler,
+    so the matches of Crypto/Classes.hs get an error alternative
 - name: crypto-pubkey-types
   version: 0.4.3
   tier: 2
@@ -3427,20 +3626,24 @@ packages:
     tag: crypton-v2.2.6
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: Crypto.Cipher.Types.Block.IV
-    declares its phantom cipher parameter at kind Type; generalised, a local binding
-    over IV picked up an unresolvable ByteArrayAccess (IV c) constraint;
-    tests/PubKey/MLKEMSpec.hs and MLDSASpec.hs fix the p quantified in withSet
-    at kind Type, which PolyKinds, always on in this compiler, would otherwise
-    generalise. Later hunk: where- and let-bound byte arrays and digests get their
-    types (polyKey, ti and bytes, the CCM tag, the ChaCha output, the HMAC DRG
-    digests), since they generalised into ByteArray or HashAlgorithm ambiguity
-    without the monomorphism restriction, which this compiler no longer has. Later
-    hunk: withRandomBytes gives its pattern-bound bytes the type ba deriveKeys
-    its derived key the type ScrubbedBytes, and the Salsa and ChaCha test suites
-    annotate their generated chunks as (ByteString, State), since the pair generalised
-    into ByteArray ambiguity without the monomorphism restriction, which this
-    compiler no longer has
+    deliberate exception to the no-modification rule:
+    Crypto.Cipher.Types.Block.IV declares its phantom cipher parameter at
+    kind Type; generalised, a local binding over IV picked up an
+    unresolvable ByteArrayAccess (IV c) constraint;
+    tests/PubKey/MLKEMSpec.hs and MLDSASpec.hs fix the p quantified in
+    withSet at kind Type, which PolyKinds, always on in this compiler, would
+    otherwise generalise. Later hunk: where- and let-bound byte arrays and
+    digests get their types (polyKey, ti and bytes, the CCM tag, the ChaCha
+    output, the HMAC DRG digests), since they generalised into ByteArray or
+    HashAlgorithm ambiguity without the monomorphism restriction, which this
+    compiler no longer has. Later hunk: withRandomBytes gives its
+    pattern-bound bytes the type ba deriveKeys its derived key the type
+    ScrubbedBytes, and the Salsa and ChaCha test suites annotate their
+    generated chunks as (ByteString, State), since the pair generalised into
+    ByteArray ambiguity without the monomorphism restriction, which this
+    compiler no longer has. Later hunk: a pattern binding or a lambda whose
+    pattern can fail is an error in this compiler, so the matches of
+    Crypto/Cipher/Twofish/Primitive.hs get an error alternative
 - name: crypton-asn1-encoding
   version: 0.10.0
   tier: 2
@@ -3562,17 +3765,22 @@ packages:
     tag: cryptonite-v0.30
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Crypto.Cipher.Types.Block
-    fixes the phantom parameter of IV at kind Type, which PolyKinds, always on
-    in this compiler, would otherwise generalise in the inferred types of doEnc
-    and doDec. Later hunk: where- and let-bound byte arrays get their types (polyKey,
-    ti, bytes, the ChaCha output) and the CBC and CFB blocks are pinned with asTypeOf
-    input as crypton does, since they generalised into ByteArray ambiguity without
-    the monomorphism restriction, which this compiler no longer has. Later hunk:
-    withRandomBytes gives its pattern-bound bytes the type ba and deriveKeys its
-    derived key the type ScrubbedBytes, since the pair generalised into ByteArray
-    ambiguity without the monomorphism restriction, which this compiler no longer
-    has
+    deliberate exception to the no-modification rule:
+    Crypto.Cipher.Types.Block fixes the phantom parameter of IV at kind
+    Type, which PolyKinds, always on in this compiler, would otherwise
+    generalise in the inferred types of doEnc and doDec. Later hunk: where-
+    and let-bound byte arrays get their types (polyKey, ti, bytes, the
+    ChaCha output) and the CBC and CFB blocks are pinned with asTypeOf input
+    as crypton does, since they generalised into ByteArray ambiguity without
+    the monomorphism restriction, which this compiler no longer has. Later
+    hunk: withRandomBytes gives its pattern-bound bytes the type ba and
+    deriveKeys its derived key the type ScrubbedBytes, since the pair
+    generalised into ByteArray ambiguity without the monomorphism
+    restriction, which this compiler no longer has. Later hunk: a pattern
+    binding or a lambda whose pattern can fail is an error in this compiler,
+    so the matches of Crypto/Cipher/AESGCMSIV.hs,
+    Crypto/Cipher/Twofish/Primitive.hs, Crypto/PubKey/ECC/DH.hs get an error
+    alternative; the PureScript copy carries the same edit
 - name: cryptostore
   version: 0.6.0.0
   tier: 2
@@ -3583,6 +3791,10 @@ packages:
     git: https://codeberg.org/ocheron/cryptostore.git
     tag: cryptostore-0.6.0.0
   tests: false
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of tests/CMS/Tests.hs, tests/PKCS8/Tests.hs,
+    tests/X509/Tests.hs get an error alternative
 - name: css-text
   version: 0.1.3.0
   tier: 2
@@ -3613,6 +3825,10 @@ packages:
     sdist: data-clist-0.2
   note: no tag for 0.2 in https://github.com/sw17ch/data-clist.git
   tests: false
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of src/Data/CircularList/Internal.hs get an
+    error alternative
 - name: data-default
   version: 0.8.0.2
   tier: 2
@@ -4006,6 +4222,9 @@ packages:
     git: https://github.com/tarleb/gridtables.git
     tag: v0.1.1.1
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: hackage-security
   version: 0.6.4.0
   tier: 2
@@ -4154,6 +4373,10 @@ packages:
     git: https://github.com/haskell-pkg-janitors/haskell-src.git
     tag: v1.0.4.2
   tests: false
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of Language/Haskell/ParseMonad.hs get an error
+    alternative
 - name: hedgehog
   version: '1.7'
   tier: 2
@@ -4206,15 +4429,20 @@ packages:
     tag: 1.52.4
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the setup command's failure
-    action and message, the rewrite command's diff counts and the compound balance
-    report's header row get their types (IO () and String, (Int, Int), [Spr.Cell
-    Spr.NumLines T.Text]), since the pattern-bound pairs and the shared row generalised
-    into ambiguity without the monomorphism restriction, which this compiler no
-    longer has.
-    Later hunk: the 22 tight or prefix dots (f.g, (.f)) of 13 files take
-    spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
+    deliberate exception to the no-modification rule: the setup command's
+    failure action and message, the rewrite command's diff counts and the
+    compound balance report's header row get their types (IO () and String,
+    (Int, Int), [Spr.Cell Spr.NumLines T.Text]), since the pattern-bound
+    pairs and the shared row generalised into ambiguity without the
+    monomorphism restriction, which this compiler no longer has. Later hunk:
+    the 22 tight or prefix dots (f.g, (.f)) of 13 files take spaces, since
+    this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot. Later hunk: a pattern binding or a lambda whose
+    pattern can fail is an error in this compiler, so the matches of
+    Hledger/Cli/CliOptions.hs, Hledger/Cli/Commands.hs,
+    Hledger/Cli/Commands/Check.hs, Hledger/Cli/Commands/Help.hs,
+    Hledger/Cli/Commands/Run.hs get an error alternative; the cabal file
+    loses -Wincomplete-uni-patterns, a flag this compiler lacks
 - name: hledger-flow
   version: 0.18.0
   tier: 2
@@ -4271,16 +4499,22 @@ packages:
   tests: false
   reason: test suite doctest needs doctest
   patched: >-
-    deliberate exception to the no-modification rule: Hledger.Data.JournalChecks
-    gives maxlag the type Integer and Hledger.Read.JournalReader its let-bound
-    reader the type Reader m, since the top-level constant generalised into PrintfArg
-    ambiguity without the monomorphism restriction, which this compiler no longer
-    Text.Tabular.AsciiWide imports Data.Text.Lazy.Builder without its monomorphic
-    fromString, for the same reason under OverloadedStrings: the class method
-    gives the same Builder. has.
-    Later hunk: the 89 tight or prefix dots (f.g, (.f)) of 28 files take
-    spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
+    deliberate exception to the no-modification rule:
+    Hledger.Data.JournalChecks gives maxlag the type Integer and
+    Hledger.Read.JournalReader its let-bound reader the type Reader m, since
+    the top-level constant generalised into PrintfArg ambiguity without the
+    monomorphism restriction, which this compiler no longer
+    Text.Tabular.AsciiWide imports Data.Text.Lazy.Builder without its
+    monomorphic fromString, for the same reason under OverloadedStrings: the
+    class method gives the same Builder. has. Later hunk: the 89 tight or
+    prefix dots (f.g, (.f)) of 28 files take spaces, since this compiler
+    rejects a prefix or tight infix dot outside OverloadedRecordDot. Later
+    hunk: a pattern binding or a lambda whose pattern can fail is an error
+    in this compiler, so the matches of Hledger/Data/StringFormat.hs,
+    Hledger/Data/Transaction.hs, Hledger/Read/JournalReader.hs,
+    Hledger/Reports/AccountTransactionsReport.hs,
+    Hledger/Reports/BalanceReport.hs get an error alternative; the cabal
+    file loses -Wincomplete-uni-patterns, a flag this compiler lacks
 - name: hledger-stockquotes
   version: 0.1.3.2
   tier: 2
@@ -4291,6 +4525,9 @@ packages:
     git: https://github.com/prikhi/hledger-stockquotes.git
     tag: 0.1.3.2
   tests: true
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: hledger-ui
   version: 1.52.4
   tier: 2
@@ -4302,12 +4539,16 @@ packages:
   note: vendored on request
   tests: false
   patched: >-
-    Hledger/UI/ErrorScreen.hs imports Brick hiding (char): brick 3.0 added a char
-    widget that clashes with the megaparsec char the module uses; hledger-ui 1.52.4
-    bounds brick below 3 while hledger-iadd 1.3.23 requires 3.
-    Later hunk: the 15 tight or prefix dots (f.g, (.f)) of 5 files take
-    spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
+    Hledger/UI/ErrorScreen.hs imports Brick hiding (char): brick 3.0 added a
+    char widget that clashes with the megaparsec char the module uses;
+    hledger-ui 1.52.4 bounds brick below 3 while hledger-iadd 1.3.23
+    requires 3. Later hunk: the 15 tight or prefix dots (f.g, (.f)) of 5
+    files take spaces, since this compiler rejects a prefix or tight infix
+    dot outside OverloadedRecordDot. Later hunk: a pattern binding or a
+    lambda whose pattern can fail is an error in this compiler, so the
+    matches of Hledger/UI/Editor.hs, Hledger/UI/UIScreens.hs get an error
+    alternative; the cabal file loses -Wincomplete-uni-patterns, a flag this
+    compiler lacks
 - name: hledger-web
   version: 1.52.4
   tier: 2
@@ -4319,11 +4560,13 @@ packages:
     tag: 1.52.4
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the register handler gives
-    balancelabel the type String, since the overloaded string literal generalised
-    into ToMarkup ambiguity without the monomorphism restriction, which this compiler
-    no longer has; WebOptions imports Data.ByteString.UTF8 qualified, since its
-    unqualified fromString clashed with the Prelude's for the module's literals
+    deliberate exception to the no-modification rule: the register handler
+    gives balancelabel the type String, since the overloaded string literal
+    generalised into ToMarkup ambiguity without the monomorphism
+    restriction, which this compiler no longer has; WebOptions imports
+    Data.ByteString.UTF8 qualified, since its unqualified fromString clashed
+    with the Prelude's for the module's literals. Later hunk: the cabal file
+    loses -Wincomplete-uni-patterns, a flag this compiler lacks
 - name: hourglass
   version: 0.2.12
   tier: 2
@@ -4364,6 +4607,9 @@ packages:
     git: https://github.com/hslua/hslua.git
     tag: hslua-packaging-2.4.1
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: hslua-list
   version: 1.1.4
   tier: 2
@@ -4374,6 +4620,9 @@ packages:
     git: https://github.com/hslua/hslua.git
     tag: hslua-packaging-2.4.1
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: hslua-module-doclayout
   version: 1.2.1.1
   tier: 2
@@ -4384,6 +4633,9 @@ packages:
     git: https://github.com/hslua/hslua-module-doclayout.git
     tag: 1.2.1.1
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: hslua-module-path
   version: 1.2.0
   tier: 2
@@ -4394,6 +4646,9 @@ packages:
     git: https://github.com/hslua/hslua.git
     tag: hslua-packaging-2.4.1
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: hslua-module-system
   version: 1.3.0
   tier: 2
@@ -4404,6 +4659,9 @@ packages:
     git: https://github.com/hslua/hslua.git
     tag: hslua-packaging-2.4.1
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: hslua-module-text
   version: 1.2.0
   tier: 2
@@ -4414,6 +4672,9 @@ packages:
     git: https://github.com/hslua/hslua.git
     tag: hslua-packaging-2.4.1
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: hslua-module-version
   version: 1.2.0.1
   tier: 2
@@ -4424,6 +4685,9 @@ packages:
     git: https://github.com/hslua/hslua.git
     tag: hslua-packaging-2.4.1
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: hslua-module-zip
   version: 1.2.1
   tier: 2
@@ -4434,6 +4698,9 @@ packages:
     sdist: hslua-module-zip-1.2.1
   note: 'not a git repository: https://github.com/hslua/hslua'
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: hslua-repl
   version: 0.1.2
   tier: 2
@@ -4444,6 +4711,9 @@ packages:
     git: https://github.com/hslua/hslua.git
     tag: hslua-packaging-2.4.1
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: HsOpenSSL
   version: 0.11.7.11
   tier: 2
@@ -4523,7 +4793,11 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the one tight or
     prefix dot (f.g, (.f)) of one file takes spaces, since this compiler
-    rejects a prefix or tight infix dot outside OverloadedRecordDot
+    rejects a prefix or tight infix dot outside OverloadedRecordDot. Later
+    hunk: a pattern binding or a lambda whose pattern can fail is an error
+    in this compiler, so the matches of Network/HTTP/Client/Request.hs,
+    test-nonet/Network/HTTP/Client/CookieSpec.hs,
+    test-nonet/Network/HTTP/Client/RequestSpec.hs get an error alternative
 - name: http-client-tls
   version: 0.4.0
   tier: 2
@@ -4690,9 +4964,11 @@ packages:
   note: no tag for 1.5.1 in https://github.com/tarleb/jira-wiki-markup.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Text.Jira.Parser.Inline
-    gives blockEnd the type JiraParser String, since the where-bound parser generalised
-    without the monomorphism restriction, which this compiler no longer has
+    deliberate exception to the no-modification rule:
+    Text.Jira.Parser.Inline gives blockEnd the type JiraParser String, since
+    the where-bound parser generalised without the monomorphism restriction,
+    which this compiler no longer has. Later hunk: the cabal file loses
+    -Wincomplete-uni-patterns, a flag this compiler lacks
 - name: jmacro
   version: 0.6.18
   tier: 2
@@ -4709,7 +4985,9 @@ packages:
     since this compiler rejects a redundant clause. Later hunk: a pattern
     match that can fail is an error in this compiler, so
     Language.Javascript.JMacro.TypeCheck's typecheck gets a catch-all
-    equation
+    equation. Later hunk: a pattern binding or a lambda whose pattern can
+    fail is an error in this compiler, so the matches of
+    Language/Javascript/JMacro/Base.hs get an error alternative
 - name: json
   version: '0.11'
   tier: 2
@@ -4735,11 +5013,14 @@ packages:
   note: no tag for 3.3.9 in https://github.com/Twinside/Juicy.Pixels.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: kind annotations written
-    with * are spelt Type, since this compiler no longer reads * as a kind. Later
-    hunk: Codec.Picture.Types.integralRGBToCMYK gives maxVal the type a, since
-    it generalised into Bounded ambiguity without the monomorphism restriction,
-    which this compiler no longer has
+    deliberate exception to the no-modification rule: kind annotations
+    written with * are spelt Type, since this compiler no longer reads * as
+    a kind. Later hunk: Codec.Picture.Types.integralRGBToCMYK gives maxVal
+    the type a, since it generalised into Bounded ambiguity without the
+    monomorphism restriction, which this compiler no longer has. Later hunk:
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of src/Codec/Picture/Jpg.hs get an error
+    alternative
 - name: jwt
   version: 0.12.0
   tier: 2
@@ -4808,6 +5089,9 @@ packages:
     git: https://github.com/hslua/hslua.git
     tag: hslua-packaging-2.4.1
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: lrucache
   version: 1.2.0.1
   tier: 2
@@ -4818,6 +5102,10 @@ packages:
     git: https://github.com/chowells79/lrucache.git
     tag: 1.2.0.1
   tests: false
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of src/Data/Cache/LRU/Internal.hs get an error
+    alternative
 - name: lucid
   version: 2.11.20260427
   tier: 2
@@ -4869,7 +5157,11 @@ packages:
     fixes the phantom parameter of T at kind Type, which PolyKinds, always
     on in this compiler, would otherwise generalise. Later hunk: an unused
     local binding is an error in this compiler, so
-    tests/Tests/SpecFunctions.hs drops its unused ok
+    tests/Tests/SpecFunctions.hs drops its unused ok. Later hunk: a pattern
+    binding or a lambda whose pattern can fail is an error in this compiler,
+    so the matches of Numeric/SpecFunctions/Internal.hs,
+    tests/Tests/RootFinding.hs, tests/Tests/SpecFunctions.hs get an error
+    alternative; the cabal, libtests copies carry the same edit
 - name: memory
   version: 0.18.0
   tier: 2
@@ -4990,7 +5282,9 @@ packages:
     errorCallMsg, which the ErrorCall equation covers, goes, since this
     compiler rejects a redundant clause.. Later hunk: a pattern match that
     can fail is an error in this compiler, so Network.Utils' showSockAddr
-    gets a catch-all equation
+    gets a catch-all equation. Later hunk: a pattern binding or a lambda
+    whose pattern can fail is an error in this compiler, so the matches of
+    src/System/Path/NameManip.hs get an error alternative
 - name: mmorph
   version: 1.2.2
   tier: 2
@@ -5057,9 +5351,12 @@ packages:
   note: no tag for 1.0.21.0 in https://github.com/snoyberg/mono-traversable.git
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the 18 instances for Const
-    m a, K1 i c a, Proxy a, U1 a and V1 a in Data.MonoTraversable state the kind
-    of a, Type, which their Element instances fix
+    deliberate exception to the no-modification rule: the 18 instances for
+    Const m a, K1 i c a, Proxy a, U1 a and V1 a in Data.MonoTraversable
+    state the kind of a, Type, which their Element instances fix. Later
+    hunk: a pattern binding or a lambda whose pattern can fail is an error
+    in this compiler, so the matches of src/Data/MonoTraversable.hs get an
+    error alternative; the PureScript copy carries the same edit
   reason: >-
     test/Main.hs binds its Containers helper test with let and no signature and
     applies it at Map, IntMap and HashMap; this compiler infers it monomorphic
@@ -5221,21 +5518,23 @@ packages:
     2 of 4488 tests fail: citeproc punctuation placement (period inside versus
     outside quotes) differs with the newer citeproc that allow-newer admits
   patched: >-
-    deliberate exception to the no-modification rule: where-bound values of the
-    readers and writers get their types (the Docx style maps and relation ids,
-    DocBook's skip and admonition title, Pod's close, Creole's rowEnd and cellEnd,
-    Org's endOfCitation and include bounds, Shared's borderParts, ConTeXt's section
-    and chapter, AsciiDoc's spanFactor, ANSI's render and title block), since
-    the where-bound parsers and the pattern-bound pairs generalised into ambiguity
-    Text.Pandoc.UTF8 defines fromString as UTF-8 encoding: since the syntax is
-    now rebindable, its BOM test spells the three bytes as Chars rather than a
-    string literal the definition would re-encode, and the modules with OverloadedStrings
-    that imported it unqualified beside the class method (Readers.Ipynb, the Docx,
-    Pptx and Xlsx reader tests) hide or qualify it. without the monomorphism restriction,
-    which this compiler no longer has.
-    Later hunk: the 5 tight or prefix dots (f.g, (.f)) of 4 files take
-    spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
+    deliberate exception to the no-modification rule: where-bound values of
+    the readers and writers get their types (the Docx style maps and
+    relation ids, DocBook's skip and admonition title, Pod's close, Creole's
+    rowEnd and cellEnd, Org's endOfCitation and include bounds, Shared's
+    borderParts, ConTeXt's section and chapter, AsciiDoc's spanFactor,
+    ANSI's render and title block), since the where-bound parsers and the
+    pattern-bound pairs generalised into ambiguity Text.Pandoc.UTF8 defines
+    fromString as UTF-8 encoding: since the syntax is now rebindable, its
+    BOM test spells the three bytes as Chars rather than a string literal
+    the definition would re-encode, and the modules with OverloadedStrings
+    that imported it unqualified beside the class method (Readers.Ipynb, the
+    Docx, Pptx and Xlsx reader tests) hide or qualify it. without the
+    monomorphism restriction, which this compiler no longer has. Later hunk:
+    the 5 tight or prefix dots (f.g, (.f)) of 4 files take spaces, since
+    this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot. Later hunk: the cabal file loses
+    -Wincomplete-uni-patterns, a flag this compiler lacks
 - name: pandoc-cli
   version: '3.13'
   tier: 2
@@ -5246,6 +5545,9 @@ packages:
     git: https://github.com/jgm/pandoc.git
     tag: '3.13'
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: pandoc-lua-engine
   version: 0.5.4.2
   tier: 2
@@ -5257,9 +5559,11 @@ packages:
     tag: '3.13'
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Marshal.Template imports
-    HsLua.Core.Utf8 qualified, since the unqualified fromString it brought in
-    clashed with the Prelude's for the module's literals
+    deliberate exception to the no-modification rule: Marshal.Template
+    imports HsLua.Core.Utf8 qualified, since the unqualified fromString it
+    brought in clashed with the Prelude's for the module's literals. Later
+    hunk: the cabal file loses -Wincomplete-uni-patterns, a flag this
+    compiler lacks
 - name: pandoc-lua-marshal
   version: 0.3.2.1
   tier: 2
@@ -5270,6 +5574,9 @@ packages:
     git: https://github.com/pandoc/pandoc-lua-marshal.git
     tag: 0.3.2.1
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: pandoc-server
   version: 0.1.4.2
   tier: 2
@@ -5280,6 +5587,9 @@ packages:
     git: https://github.com/jgm/pandoc.git
     tag: '3.13'
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: pandoc-types
   version: 1.23.1.2
   tier: 2
@@ -5314,9 +5624,11 @@ packages:
   tests: false
   flags: "+os-string"
   patched: >-
-    deliberate exception to the no-modification rule: Path, in both Path.Internal
-    and OsPath.Internal, declares its two phantom parameters at kind Type, which
-    prjSomeBase's rank-2 argument relies on
+    deliberate exception to the no-modification rule: Path, in both
+    Path.Internal and OsPath.Internal, declares its two phantom parameters
+    at kind Type, which prjSomeBase's rank-2 argument relies on. Later hunk:
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: path-io
   version: 1.8.2
   tier: 2
@@ -5338,10 +5650,13 @@ packages:
     tag: path-pieces/0.2.1
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Web.PathPieces.parseIntegral
-    gives its where-bound result the type Maybe a, since the recursive where group
-    generalised into ambiguity without the monomorphism restriction, which this
-    compiler no longer has
+    deliberate exception to the no-modification rule:
+    Web.PathPieces.parseIntegral gives its where-bound result the type Maybe
+    a, since the recursive where group generalised into ambiguity without
+    the monomorphism restriction, which this compiler no longer has. Later
+    hunk: a pattern binding or a lambda whose pattern can fail is an error
+    in this compiler, so the matches of Web/PathPieces.hs get an error
+    alternative
 - name: pem
   version: 0.2.4
   tier: 2
@@ -5389,7 +5704,18 @@ packages:
     test suite's OverloadedLabelSpec, pattern bindings that bind nothing,
     get a bang, since this compiler rejects such a binding when it is lazy..
     Later hunk: the cabal file loses -Wno-incomplete-patterns, a flag this
-    compiler lacks
+    compiler lacks. Later hunk: a pattern binding or a lambda whose pattern
+    can fail is an error in this compiler, so the matches of
+    test/Database/Persist/QuasiSpec.hs,
+    test/Database/Persist/TH/CommentSpec.hs,
+    test/Database/Persist/TH/EmbedSpec.hs,
+    test/Database/Persist/TH/ForeignRefSpec.hs,
+    test/Database/Persist/TH/ImplicitIdColSpec.hs,
+    test/Database/Persist/TH/MultiBlockSpec.hs,
+    test/Database/Persist/TH/SharedPrimaryKeyImportedSpec.hs,
+    test/Database/Persist/TH/SharedPrimaryKeySpec.hs,
+    test/Database/Persist/THSpec.hs get an error alternative; the cabal file
+    loses -Wincomplete-uni-patterns, a flag this compiler lacks
 - name: persistent-template
   version: 2.12.0.0
   tier: 2
@@ -5577,6 +5903,10 @@ packages:
     sdist: RSA-2.4.1
   note: no tag for 2.4.1 in https://github.com/GaloisInc/RSA.git
   tests: false
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of src/Codec/Crypto/RSA/Pure.hs get an error
+    alternative
 - name: safe-exceptions
   version: 0.1.7.4
   tier: 2
@@ -5658,9 +5988,11 @@ packages:
     tag: servant-0.20.3.0
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the kind-indexed family
-    Arity' in Servant.API.TypeErrors gets a standalone kind signature, its complete
-    user-supplied kind no longer being detected
+    deliberate exception to the no-modification rule: the kind-indexed
+    family Arity' in Servant.API.TypeErrors gets a standalone kind
+    signature, its complete user-supplied kind no longer being detected.
+    Later hunk: the cabal file loses -Wincomplete-uni-patterns, a flag this
+    compiler lacks
 - name: servant-server
   version: 0.20.3.0
   tier: 2
@@ -5671,6 +6003,9 @@ packages:
     git: https://github.com/haskell-servant/servant.git
     tag: servant-server-0.20.3.0
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: servant-swagger
   version: 1.2.3
   tier: 2
@@ -5880,6 +6215,9 @@ packages:
     sdist: split-0.2.5.1
   note: no tag for 0.2.5.1 in https://github.com/byorgey/split.git
   tests: true
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of test/Properties.hs get an error alternative
 - name: stm-chans
   version: 3.0.0.11
   tier: 2
@@ -5901,13 +6239,17 @@ packages:
     tag: v0.2.3.1
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: Data.Streaming.Process.streamingProcess
-    gives its pattern-bound stream getters the types Maybe Handle -> IO stdin
-    and so on, since the class-method pairs generalised into ambiguity without
-    the monomorphism restriction, which this compiler no longer has
-    The unreachable `wbToInt _ = 15` of Data.Streaming.Zlib.Lowlevel goes,
-    since this compiler rejects a redundant clause (the PureScript vendored
-    copy the same).
+    deliberate exception to the no-modification rule:
+    Data.Streaming.Process.streamingProcess gives its pattern-bound stream
+    getters the types Maybe Handle -> IO stdin and so on, since the
+    class-method pairs generalised into ambiguity without the monomorphism
+    restriction, which this compiler no longer has The unreachable `wbToInt
+    _ = 15` of Data.Streaming.Zlib.Lowlevel goes, since this compiler
+    rejects a redundant clause (the PureScript vendored copy the same)..
+    Later hunk: a pattern binding or a lambda whose pattern can fail is an
+    error in this compiler, so the matches of Data/Streaming/Process.hs,
+    Data/Streaming/Process/Internal.hs get an error alternative; the
+    PureScript copy carries the same edit
 - name: string-interpolate
   version: 1.0.0.0
   tier: 2
@@ -5918,6 +6260,9 @@ packages:
     git: https://www.gitlab.com/williamyaoh/string-interpolate.git
     tag: v1.0.0.0
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: string-qq
   version: 0.0.6
   tier: 2
@@ -5938,6 +6283,11 @@ packages:
     sdist: stringsearch-0.3.6.6
   note: no tag for 0.3.6.6 in https://bitbucket.org/dafis/stringsearch.git
   tests: false
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of Data/ByteString/Lazy/Search/DFA.hs,
+    Data/ByteString/Lazy/Search/Internal/BoyerMoore.hs get an error
+    alternative; the PureScript copy carries the same edit
 - name: swagger2
   version: 2.9.1
   tier: 2
@@ -6006,10 +6356,13 @@ packages:
   note: no tag for 0.7.2.0 in https://github.com/haskell/tar.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: the three where-bound arrays
-    of the string table's finalise are annotated, since without the monomorphism
-    restriction, which this compiler no longer has, their array types generalise
-    and are ambiguous
+    deliberate exception to the no-modification rule: the three where-bound
+    arrays of the string table's finalise are annotated, since without the
+    monomorphism restriction, which this compiler no longer has, their array
+    types generalise and are ambiguous. Later hunk: a pattern binding or a
+    lambda whose pattern can fail is an error in this compiler, so the
+    matches of Codec/Archive/Tar/Index/StringTable.hs get an error
+    alternative; the cabal copy carries the same edit
 - name: tasty-hedgehog
   version: 1.4.0.2
   tier: 2
@@ -6089,6 +6442,9 @@ packages:
     sdist: text-conversions-0.3.1.1
   note: no tag for 0.3.1.1 in https://github.com/cjdev/text-conversions.git
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: text-zipper
   version: '0.13'
   tier: 2
@@ -6161,13 +6517,16 @@ packages:
     tag: tls-2.5.1
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the rank-2 arguments of
-    Network.TLS.Crypto.withPubKeyEC and withPrivKeyEC quantify their curve at
-    kind Type; generalised, the callers' concrete curves no longer fit. Later
-    hunk: Network.TLS.Record.State.computeDigest gives its pattern-bound MAC function
-    and input the types ScrubbedBytes -> ByteString -> ScrubbedBytes and ByteString,
-    since the pair generalised into ByteArray ambiguity without the monomorphism
-    restriction, which this compiler no longer has
+    deliberate exception to the no-modification rule: the rank-2 arguments
+    of Network.TLS.Crypto.withPubKeyEC and withPrivKeyEC quantify their
+    curve at kind Type; generalised, the callers' concrete curves no longer
+    fit. Later hunk: Network.TLS.Record.State.computeDigest gives its
+    pattern-bound MAC function and input the types ScrubbedBytes ->
+    ByteString -> ScrubbedBytes and ByteString, since the pair generalised
+    into ByteArray ambiguity without the monomorphism restriction, which
+    this compiler no longer has. Later hunk: a pattern binding or a lambda
+    whose pattern can fail is an error in this compiler, so the matches of
+    Network/TLS/Util.hs get an error alternative
 - name: toml-parser
   version: 2.0.2.0
   tier: 2
@@ -6247,6 +6606,9 @@ packages:
     git: https://github.com/jgm/unicode-collation.git
     tag: 0.1.3.7
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: unicode-data
   version: 0.9.0
   tier: 2
@@ -6257,6 +6619,9 @@ packages:
     git: https://github.com/composewell/unicode-data.git
     tag: v0.9.0
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: unicode-transforms
   version: 0.4.0.1
   tier: 2
@@ -6267,6 +6632,9 @@ packages:
     git: https://github.com/composewell/unicode-transforms.git
     tag: v0.4.0.1
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: uniplate
   version: 1.6.13
   tier: 2
@@ -6281,7 +6649,15 @@ packages:
     a pattern match that can fail is an error in this compiler, so the two
     local f of Data.Generics.Str and the one of
     Data.Generics.Uniplate.Internal.Data get a catch-all equation;
-    PureScript's 1.6.13 copy carries the same edit
+    PureScript's 1.6.13 copy carries the same edit. Later hunk: a pattern
+    binding or a lambda whose pattern can fail is an error in this compiler,
+    so the matches of Data/Generics/PlateData.hs,
+    Data/Generics/PlateDirect.hs, Data/Generics/PlateTypeable.hs,
+    Data/Generics/Uniplate/Direct.hs,
+    Data/Generics/Uniplate/Internal/Data.hs,
+    Data/Generics/Uniplate/Typeable.hs, Data/Generics/Uniplate/Zipper.hs,
+    Data/Generics/UniplateOn.hs, Data/Generics/UniplateStrOn.hs get an error
+    alternative; the PureScript copy carries the same edit
 - name: universe-base
   version: 1.1.4
   tier: 2
@@ -6317,6 +6693,9 @@ packages:
     sdist: unliftio-0.2.25.1
   note: no source repository listed
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
   reason: >-
     the hspec-discover preprocessor is expected on PATH and not declared as a
     build tool, so cabal does not provide it
@@ -6343,7 +6722,10 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the one tight or
     prefix dot (f.g, (.f)) of one file takes spaces, since this compiler
-    rejects a prefix or tight infix dot outside OverloadedRecordDot
+    rejects a prefix or tight infix dot outside OverloadedRecordDot. Later
+    hunk: a pattern binding or a lambda whose pattern can fail is an error
+    in this compiler, so the matches of src/Data/List/HT/Private.hs get an
+    error alternative
 - name: vault
   version: 0.3.2.0
   tier: 2
@@ -6560,12 +6942,15 @@ packages:
   note: no tag for 1.0.3 in https://github.com/liamoc/wizards.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: marks the one instance of
-    System.Console.Wizard.Internal that overlapped OVERLAPPING, since the cabal
-    file enabled OverlappingInstances, which this compiler no longer has. Later
-    hunk: System.Console.Wizard.Pure.runPure annotates its initial state as PureState,
-    since the pattern-bound result generalised into a Run constraint without the
-    monomorphism restriction, which this compiler no longer has
+    deliberate exception to the no-modification rule: marks the one instance
+    of System.Console.Wizard.Internal that overlapped OVERLAPPING, since the
+    cabal file enabled OverlappingInstances, which this compiler no longer
+    has. Later hunk: System.Console.Wizard.Pure.runPure annotates its
+    initial state as PureState, since the pattern-bound result generalised
+    into a Run constraint without the monomorphism restriction, which this
+    compiler no longer has. Later hunk: a pattern binding or a lambda whose
+    pattern can fail is an error in this compiler, so the matches of
+    System/Console/Wizard/Pure.hs get an error alternative
 - name: wl-pprint-annotated
   version: 0.1.0.2
   tier: 2
@@ -6576,6 +6961,10 @@ packages:
     sdist: wl-pprint-annotated-0.1.0.2
   note: no tag for 0.1.0.2 in https://github.com/minad/wl-pprint-annotated.git
   tests: false
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of src/Text/PrettyPrint/Annotated/WL.hs get an
+    error alternative
 - name: wl-pprint-text
   version: 1.2.0.2
   tier: 2
@@ -6662,6 +7051,10 @@ packages:
     git: https://github.com/snoyberg/xml.git
     tag: xml-conduit/1.10.1.0
   tests: false
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of src/Text/XML/Stream/Render/Internal.hs get
+    an error alternative
 - name: xml-types
   version: 0.3.8
   tier: 2
@@ -6682,6 +7075,10 @@ packages:
     git: https://github.com/snapframework/xmlhtml.git
     tag: 0.2.5.4
   tests: true
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of test/src/Text/XmlHtml/CursorTests.hs,
+    test/src/Text/XmlHtml/OASISTest.hs get an error alternative
 - name: xss-sanitize
   version: 0.3.7.2
   tier: 2
@@ -6754,7 +7151,9 @@ packages:
     compiler, so ParentSite(..) is imported as ParentSite in Handler.hs, an
     associated type with nothing to bring along. Later hunk: the test
     FocusLeafConsSpec loses its -Wno-incomplete-patterns pragma, a flag this
-    compiler lacks
+    compiler lacks. Later hunk: a pattern binding or a lambda whose pattern
+    can fail is an error in this compiler, so the matches of
+    test/YesodCoreTest/LiteApp.hs get an error alternative
 - name: yesod-form
   version: 1.7.11
   tier: 2
@@ -6832,16 +7231,19 @@ packages:
     tag: 0.25.3
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: in Aws.DynamoDb.Core the
-    Parser newtype, a copy of aeson's, quantifies its continuation at kinds Type
-    -> Type and Type, since a generalised kind variable would be existential in
-    a newtype constructor, and valErr's Typeable argument is quantified at kind
-    Aws.Ec2.InstanceMetadata imports Data.ByteString.Lazy.UTF8 qualified, since
-    the syntax is now rebindable and its monomorphic fromString stood beside the
-    class method for the module's string literals. Type.
-    Later hunk: the one tight or prefix dot (f.g, (.f)) of one file takes
-    spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
+    deliberate exception to the no-modification rule: in Aws.DynamoDb.Core
+    the Parser newtype, a copy of aeson's, quantifies its continuation at
+    kinds Type -> Type and Type, since a generalised kind variable would be
+    existential in a newtype constructor, and valErr's Typeable argument is
+    quantified at kind Aws.Ec2.InstanceMetadata imports
+    Data.ByteString.Lazy.UTF8 qualified, since the syntax is now rebindable
+    and its monomorphic fromString stood beside the class method for the
+    module's string literals. Type. Later hunk: the one tight or prefix dot
+    (f.g, (.f)) of one file takes spaces, since this compiler rejects a
+    prefix or tight infix dot outside OverloadedRecordDot. Later hunk: a
+    pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of Aws/DynamoDb/Commands/BatchGetItem.hs,
+    Aws/DynamoDb/Core.hs get an error alternative
 - name: bencode
   version: 0.6.1.1
   tier: 3
@@ -6969,9 +7371,19 @@ packages:
     tag: v1.4.3
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: marks the four instances
-    of DBus.Client and DBus.Internal.Types that overlapped OVERLAPPING, since
-    those modules enabled IncoherentInstances, which this compiler no longer has
+    deliberate exception to the no-modification rule: marks the four
+    instances of DBus.Client and DBus.Internal.Types that overlapped
+    OVERLAPPING, since those modules enabled IncoherentInstances, which this
+    compiler no longer has. Later hunk: a pattern binding or a lambda whose
+    pattern can fail is an error in this compiler, so the matches of
+    lib/DBus/Generation.hs, lib/DBus/Internal/Types.hs,
+    lib/DBus/Internal/Wire.hs, lib/DBus/Transport.hs,
+    tests/DBusTests/Address.hs, tests/DBusTests/Client.hs,
+    tests/DBusTests/Integration.hs, tests/DBusTests/Introspection.hs,
+    tests/DBusTests/Serialization.hs, tests/DBusTests/Signature.hs,
+    tests/DBusTests/Socket.hs, tests/DBusTests/Transport.hs,
+    tests/DBusTests/Util.hs, tests/DBusTests/Wire.hs get an error
+    alternative
 - name: dense-linear-algebra
   version: 0.1.0.0
   tier: 3
@@ -6982,6 +7394,10 @@ packages:
     sdist: dense-linear-algebra-0.1.0.0
   note: no tag for 0.1.0.0 in https://github.com/bos/statistics.git
   tests: false
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of src/Statistics/Matrix.hs get an error
+    alternative; the cabal, libtests copies carry the same edit
 - name: disk-free-space
   version: 0.1.0.1
   tier: 3
@@ -7060,27 +7476,31 @@ packages:
   tests: false
   flags: "-memory"
   patched: >-
-    adds memory to the build-depends of the ram branch (Memory flag off): Utility.IPAddress,
-    Utility.AuthToken and Utility.Hash.Types import from "memory" unconditionally
-    while Utility.Hash.Crypton switches to "ram" for crypton >= 1.1; magic is
-    pinned at 1.1 to honour its magic <= 1.1 bound; Command.Import.optParser builds
-    its options with <$> and <*> rather than do-notation, since this compiler
-    has no ApplicativeDo. Later hunk: Utility.ShellEscape, Git.Config.Url and
-    Git.Construct give their where-bound string constants the type String, Utility.Path.Tests
-    its path p the type Maybe FilePath, Utility.Url its content length the type
-    Maybe Integer, Git.AutoCorrect and Types.GitConfig their point-free config
-    readers the result type String, Messages the prompter's run and cleanup the
-    types m a -> m a and IO (), Remote.WebDAV.DavLocation its export path the
-    type String, Annex.Ssh its parsed port the type Maybe Integer, Logs.MetaData
-    its parsed log the type S.Set (LogEntry MetaData) and Logs.Transfer its logged
-    byte count the type Integer, Annex.Sim its coin flips and random words their
-    types, the webapp its sidebar, repository-list and dashboard idents and remote-setup
-    continuation theirs, and the test suite its sixteen where- and let-bound file
-    names the type FilePath, since the overloaded literals and the let-bound and
-    point-free values generalised into ambiguity without the monomorphism restriction,
-    which this compiler no longer has Remote.Tahoe and
-    Remote.Bup import Data.ByteString.Lazy.UTF8 qualified, since its unqualified
-    fromString clashed with the Prelude's for the modules' literals
+    adds memory to the build-depends of the ram branch (Memory flag off):
+    Utility.IPAddress, Utility.AuthToken and Utility.Hash.Types import from
+    "memory" unconditionally while Utility.Hash.Crypton switches to "ram"
+    for crypton >= 1.1; magic is pinned at 1.1 to honour its magic <= 1.1
+    bound; Command.Import.optParser builds its options with <$> and <*>
+    rather than do-notation, since this compiler has no ApplicativeDo. Later
+    hunk: Utility.ShellEscape, Git.Config.Url and Git.Construct give their
+    where-bound string constants the type String, Utility.Path.Tests its
+    path p the type Maybe FilePath, Utility.Url its content length the type
+    Maybe Integer, Git.AutoCorrect and Types.GitConfig their point-free
+    config readers the result type String, Messages the prompter's run and
+    cleanup the types m a -> m a and IO (), Remote.WebDAV.DavLocation its
+    export path the type String, Annex.Ssh its parsed port the type Maybe
+    Integer, Logs.MetaData its parsed log the type S.Set (LogEntry MetaData)
+    and Logs.Transfer its logged byte count the type Integer, Annex.Sim its
+    coin flips and random words their types, the webapp its sidebar,
+    repository-list and dashboard idents and remote-setup continuation
+    theirs, and the test suite its sixteen where- and let-bound file names
+    the type FilePath, since the overloaded literals and the let-bound and
+    point-free values generalised into ambiguity without the monomorphism
+    restriction, which this compiler no longer has Remote.Tahoe and
+    Remote.Bup import Data.ByteString.Lazy.UTF8 qualified, since its
+    unqualified fromString clashed with the Prelude's for the modules'
+    literals. Later hunk: the cabal file loses -Wincomplete-uni-patterns, a
+    flag this compiler lacks
 - name: git-lfs
   version: 1.2.5
   tier: 3
@@ -7232,7 +7652,11 @@ packages:
     compiler, so the private alex-3.5.4.2 copy carries alex's catch-alls
     (Parser.y.boot and the checked-in Parser.hs) and the private
     transformers-compat-0.7.2 copy's v1ShowsPrec matches its V1 argument
-    instead of its String one (the libtests copy carries the same edit)
+    instead of its String one (the libtests copy carries the same edit).
+    Later hunk: the cabal file loses -Wincomplete-uni-patterns, a flag this
+    compiler lacks; a pattern binding or a lambda whose pattern can fail is
+    an error in this compiler: the private alex-3.5.4.2 copy's src/Parser.hs
+    get an error alternative
 - name: SafeSemaphore
   version: 0.10.1
   tier: 3
@@ -7253,6 +7677,12 @@ packages:
     sdist: sandi-0.5
   note: sandi.cabal not found in sandi
   tests: false
+  patched: >-
+    a pattern binding or a lambda whose pattern can fail is an error in this
+    compiler, so the matches of src/Codec/Binary/Base32.hs,
+    src/Codec/Binary/Base32Hex.hs, src/Codec/Binary/Base64.hs,
+    src/Codec/Binary/Base64Url.hs, src/Codec/Binary/Base85.hs,
+    src/Codec/Binary/Uu.hs, src/Codec/Binary/Xx.hs get an error alternative
 - name: servant-client
   version: 0.20.3.0
   tier: 3
@@ -7263,6 +7693,9 @@ packages:
     git: https://github.com/haskell-servant/servant.git
     tag: servant-0.20.3.0
   tests: false
+  patched: >-
+    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
+    lacks
 - name: servant-client-core
   version: 0.20.3.0
   tier: 3
@@ -7274,9 +7707,11 @@ packages:
     tag: servant-0.20.3.0
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Servant.Client.Core.MultiVerb.ResponseUnrender.fromSomeClientResponse
-    maps over its Alternative with <$> rather than do-notation, since this compiler
-    has no ApplicativeDo
+    deliberate exception to the no-modification rule:
+    Servant.Client.Core.MultiVerb.ResponseUnrender.fromSomeClientResponse
+    maps over its Alternative with <$> rather than do-notation, since this
+    compiler has no ApplicativeDo. Later hunk: the cabal file loses
+    -Wincomplete-uni-patterns, a flag this compiler lacks
 - name: socks
   version: 0.6.1
   tier: 3
@@ -7302,13 +7737,16 @@ packages:
     tag: 0.16.5.0
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Statistics.Sample.KernelDensity
-    gives its where-bound histogram and transform the type v Double, since the
-    where-bound vectors generalised into ambiguity without the monomorphism restriction,
-    which this compiler no longer has.
-    Later hunk: the 3 tight or prefix dots (f.g, (.f)) of 3 files take
-    spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
+    deliberate exception to the no-modification rule:
+    Statistics.Sample.KernelDensity gives its where-bound histogram and
+    transform the type v Double, since the where-bound vectors generalised
+    into ambiguity without the monomorphism restriction, which this compiler
+    no longer has. Later hunk: the 3 tight or prefix dots (f.g, (.f)) of 3
+    files take spaces, since this compiler rejects a prefix or tight infix
+    dot outside OverloadedRecordDot. Later hunk: a pattern binding or a
+    lambda whose pattern can fail is an error in this compiler, so the
+    matches of Statistics/Regression.hs, Statistics/Test/MannWhitneyU.hs get
+    an error alternative; the cabal, libtests copies carry the same edit
 - name: tasty-rerun
   version: 1.1.20
   tier: 3

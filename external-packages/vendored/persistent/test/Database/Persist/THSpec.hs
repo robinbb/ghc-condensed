@@ -37,6 +37,7 @@ import Text.Read (read)
 import Text.Show (Show(show))
 import System.IO (IO)
 import Prelude (Num(fromInteger, (-)), subtract)
+import Prelude (error)
 
 import Control.Applicative (Const (..))
 import Data.Aeson (decode, encode)
@@ -248,15 +249,16 @@ spec = describe "THSpec" $ do
     it "QualifiedReference" $ do
         let
             ed = entityDef @QualifiedReference Proxy
-            [FieldDef{..}] = entityFields ed
+            FieldDef{..} = case entityFields ed of { [fd] -> fd; _ -> error "QualifiedReference: unexpected value" }
         fieldType `shouldBe` FTTypeCon (Just "JsonEncodingSpec") "JsonEncodingId"
         fieldSqlType `shouldBe` sqlType @JsonEncodingSpec.JsonEncodingId Proxy
         fieldReference `shouldBe` ForeignRef (EntityNameHS "JsonEncoding")
 
     describe "TestDefaultKeyCol" $ do
         let
-            EntityIdField FieldDef{..} =
-                entityId (entityDef (Proxy @TestDefaultKeyCol))
+            FieldDef{..} = case entityId (entityDef (Proxy @TestDefaultKeyCol)) of
+                EntityIdField fd -> fd
+                _ -> error "TestDefaultKeyCol: unexpected value"
         it "should be a BackendKey SqlBackend" $ do
             -- the purpose of this test is to verify that a custom Id column of
             -- the form:
@@ -268,8 +270,9 @@ spec = describe "THSpec" $ do
                 `shouldBe` (toSqlKey 32 :: Key TestDefaultKeyCol)
     describe "HasDefaultId" $ do
         let
-            EntityIdField FieldDef{..} =
-                entityId (entityDef (Proxy @HasDefaultId))
+            FieldDef{..} = case entityId (entityDef (Proxy @HasDefaultId)) of
+                EntityIdField fd -> fd
+                _ -> error "HasDefaultId: unexpected value"
         it "should have usual db name" $ do
             fieldDB `shouldBe` FieldNameDB "id"
         it "should have usual haskell name" $ do
@@ -283,8 +286,9 @@ spec = describe "THSpec" $ do
 
     describe "HasCustomSqlId" $ do
         let
-            EntityIdField FieldDef{..} =
-                entityId (entityDef (Proxy @HasCustomSqlId))
+            FieldDef{..} = case entityId (entityDef (Proxy @HasCustomSqlId)) of
+                EntityIdField fd -> fd
+                _ -> error "HasCustomSqlId: unexpected value"
         it "should have custom db name" $ do
             fieldDB `shouldBe` FieldNameDB "my_id"
         it "should have usual haskell name" $ do
@@ -295,8 +299,9 @@ spec = describe "THSpec" $ do
             fieldType `shouldBe` FTTypeCon Nothing "String"
     describe "HasIdDef" $ do
         let
-            EntityIdField FieldDef{..} =
-                entityId (entityDef (Proxy @HasIdDef))
+            FieldDef{..} = case entityId (entityDef (Proxy @HasIdDef)) of
+                EntityIdField fd -> fd
+                _ -> error "HasIdDef: unexpected value"
         it "should have usual db name" $ do
             fieldDB `shouldBe` FieldNameDB "id"
         it "should have usual haskell name" $ do
@@ -309,8 +314,9 @@ spec = describe "THSpec" $ do
     describe "SharedPrimaryKey" $ do
         let
             sharedDef = entityDef (Proxy @SharedPrimaryKey)
-            EntityIdField FieldDef{..} =
-                entityId sharedDef
+            FieldDef{..} = case entityId sharedDef of
+                EntityIdField fd -> fd
+                _ -> error "SharedPrimaryKey: unexpected value"
         it "should have usual db name" $ do
             fieldDB `shouldBe` FieldNameDB "id"
         it "should have usual haskell name" $ do
@@ -333,8 +339,9 @@ spec = describe "THSpec" $ do
 
     describe "SharedPrimaryKeyWithCascade" $ do
         let
-            EntityIdField FieldDef{..} =
-                entityId (entityDef (Proxy @SharedPrimaryKeyWithCascade))
+            FieldDef{..} = case entityId (entityDef (Proxy @SharedPrimaryKeyWithCascade)) of
+                EntityIdField fd -> fd
+                _ -> error "SharedPrimaryKeyWithCascade: unexpected value"
         it "should have usual db name" $ do
             fieldDB `shouldBe` FieldNameDB "id"
         it "should have usual haskell name" $ do
@@ -350,7 +357,7 @@ spec = describe "THSpec" $ do
     describe "OnCascadeDelete" $ do
         let
             subject :: FieldDef
-            Just subject =
+            subject = (\case { Just subject -> subject; _ -> error "spec: unexpected value" }) $
                 List.find ((FieldNameHS "person" ==) . fieldHaskell) $
                     entityFields $
                         simpleCascadeDef
@@ -364,7 +371,7 @@ spec = describe "THSpec" $ do
         describe "entityDef" $ do
             it "correct position" $ do
                 let
-                    Just theSpan = entitySpan simpleCascadeDef
+                    theSpan = case entitySpan simpleCascadeDef of { Just theSpan -> theSpan; _ -> error "expected: unexpected value" }
                 theSpan `shouldSatisfy` ((> locStartLine personDefBeforeLoc) . spanStartLine)
                 theSpan `shouldSatisfy` (\s -> spanStartLine s < spanEndLine s)
                 theSpan `shouldSatisfy` ((< locStartLine personDefAfterLoc) . spanEndLine)

@@ -128,7 +128,8 @@ join (Node k l r) t j = join l t (join r t j)
 -}
 
 main = replicateM_ 100 $ do
-      ~(f1 : ~(f2 : _ )) <- getArgs
+      args <- getArgs
+      let (f1, f2) = case args of { a : b : _ -> (a, b); _ -> error "main: unexpected value" }
       c1 <- readFile f1
       c2 <- readFile f2
       let a = readTree  (\(x,_,_)->x) c1 Empty

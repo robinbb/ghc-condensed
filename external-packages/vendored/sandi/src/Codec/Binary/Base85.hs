@@ -17,6 +17,7 @@ module Codec.Binary.Base85
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (reverse)
 import Data.Maybe (Maybe(Just, Nothing), maybe)
@@ -167,7 +168,7 @@ encode :: BS.ByteString -> BS.ByteString
 encode bs = first `BS.append` final
     where
         (first, rest) = b85EncodePart bs
-        Just final = b85EncodeFinal rest
+        final = case b85EncodeFinal rest of { Just final -> final; _ -> error "encode: unexpected value" }
 
 -- | Convenience function that combines 'b85_decode_part' and
 -- 'b85_decode_final' to decode a complete string.

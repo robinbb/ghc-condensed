@@ -38,7 +38,6 @@ common common-options
   ghc-options:         -Wall
                        -Widentities
                        -Wincomplete-record-updates
-                       -Wincomplete-uni-patterns
                        -Wmissing-export-lists
                        -Wredundant-constraints
                        -Wunused-type-patterns

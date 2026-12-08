@@ -24,11 +24,13 @@ import Data.Generics.Uniplate.Operations
 import Data.Generics.Str
 import Control.Monad
 import Data.Maybe
+import Prelude (error)
 
 
 -- | Create a zipper, focused on the top-left value.
 zipper :: Uniplate to => to -> Zipper to to
-zipper = fromJust . toZipper (\x -> (One x, \(One x) -> x))
+zipper = fromJust . toZipper (\x -> (One x, \case (One x) -> x
+                                                  _ -> error "zipper: unexpected value"))
 
 
 -- | Create a zipper with a different focus type from the outer type. Will return

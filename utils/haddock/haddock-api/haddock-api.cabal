@@ -56,7 +56,7 @@ common extensions
 common ghc-options
   ghc-options:
     -Wall -Wcompat -Widentities -Wincomplete-record-updates
-    -Wincomplete-uni-patterns -Wredundant-constraints
+    -Wredundant-constraints
     -fhide-source-paths -Wno-unused-do-bind -fshow-hole-constraints
     -Wno-unticked-promoted-constructors
     -fdicts-strict -Wunused-packages -funbox-strict-fields

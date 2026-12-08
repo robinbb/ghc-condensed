@@ -12,7 +12,6 @@ have a standard form, namely:
 - primitive operations
 -}
 
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 module GHC.Builtin.WiredIn.Ids (
         wiredInIds, ghcPrimIds,
@@ -209,7 +208,7 @@ proxyHashId
     --
     -- The visibility of the `k` binder is Inferred to match the type of the
     -- Proxy data constructor (#16293).
-    [kv,tv] = mkTemplateKiTyVar liftedTypeKind (\x -> [x])
+    (kv, tv) = (\case { [kv,tv] -> (kv, tv); _ -> error "proxyHashId: unexpected value" }) $ mkTemplateKiTyVar liftedTypeKind (\x -> [x])
     kv_ty   = mkTyVarTy kv
     tv_ty   = mkTyVarTy tv
     ty      = mkInfForAllTy kv $ mkSpecForAllTy tv $ mkProxyPrimTy kv_ty tv_ty
@@ -245,7 +244,7 @@ seqId = pcRepPolyId seqName ty concs info
       $ mkSpecForAllTys [alphaTyVar, openBetaTyVar]
       $ mkVisFunTyMany alphaTy (mkVisFunTyMany openBetaTy openBetaTy)
 
-    [x,y] = mkTemplateLocals [alphaTy, openBetaTy]
+    (x, y) = case mkTemplateLocals [alphaTy, openBetaTy] of { [x,y] -> (x, y); _ -> error "seqId: unexpected value" }
     rhs = mkLams ([runtimeRep2TyVar, alphaTyVar, openBetaTyVar, x, y]) $
           Case (Var x) x openBetaTy [Alt DEFAULT [] (Var y)]
 
@@ -300,7 +299,7 @@ oneShotId = pcRepPolyId oneShotName ty concs info
           mkSpecForAllTys [ openAlphaTyVar, openBetaTyVar ]      $
           mkVisFunTyMany fun_ty fun_ty
     fun_ty = mkVisFunTyMany openAlphaTy openBetaTy
-    [body, x] = mkTemplateLocals [fun_ty, openAlphaTy]
+    (body, x) = case mkTemplateLocals [fun_ty, openAlphaTy] of { [body, x] -> (body, x); _ -> error "oneShotId: unexpected value" }
     x' = setOneShotLambda x  -- Here is the magic bit!
     rhs = mkLams [ runtimeRep1TyVar, runtimeRep2TyVar
                  , openAlphaTyVar, openBetaTyVar
@@ -343,7 +342,7 @@ leftSectionId = pcRepPolyId leftSectionName ty concs info
     ty  = mkInfForAllTys  [runtimeRep1TyVar,runtimeRep2TyVar, multiplicityTyVar1] $
           mkSpecForAllTys [openAlphaTyVar,  openBetaTyVar]    $
           exprType body
-    [f,x] = mkTemplateLocals [mkVisFunTy mult openAlphaTy openBetaTy, openAlphaTy]
+    (f, x) = case mkTemplateLocals [mkVisFunTy mult openAlphaTy openBetaTy, openAlphaTy] of { [f,x] -> (f, x); _ -> error "leftSectionId: unexpected value" }
 
     mult = mkTyVarTy multiplicityTyVar1 :: Mult
     xmult = setIdMult x mult
@@ -375,7 +374,7 @@ rightSectionId = pcRepPolyId rightSectionName ty concs info
     mult1 = mkTyVarTy multiplicityTyVar1
     mult2 = mkTyVarTy multiplicityTyVar2
 
-    [f,x,y] = mkTemplateLocals [ mkScaledFunTys [ Scaled mult1 openAlphaTy
+    (f, x, y) = (\case { [f,x,y] -> (f, x, y); _ -> error "rightSectionId: unexpected value" }) $ mkTemplateLocals [ mkScaledFunTys [ Scaled mult1 openAlphaTy
                                                 , Scaled mult2 openBetaTy ] openGammaTy
                                , openAlphaTy, openBetaTy ]
     xmult = setIdMult x mult1
@@ -449,13 +448,13 @@ coerceId = pcRepPolyId coerceName ty concs info
                 mkInvisFunTy eqRTy $
                 mkVisFunTyMany a b
 
-    bndrs@[rv,av,bv] = mkTemplateKiTyVar runtimeRepTy
+    (bndrs, rv, av, bv) = (\case { bndrs@[rv,av,bv] -> (bndrs, rv, av, bv); _ -> error "bndrs: unexpected value" }) $ mkTemplateKiTyVar runtimeRepTy
                         (\r -> [mkTYPEapp r, mkTYPEapp r])
 
-    [r, a, b] = mkTyVarTys bndrs
+    (r, a, b) = case mkTyVarTys bndrs of { [r, a, b] -> (r, a, b); _ -> error "coerceId: unexpected value" }
     tYPE_r    = mkTYPEapp r
 
-    [eqR,x,eq] = mkTemplateLocals [eqRTy, a, eqRPrimTy]
+    (eqR, x, eq) = case mkTemplateLocals [eqRTy, a, eqRPrimTy] of { [eqR,x,eq] -> (eqR, x, eq); _ -> error "coerceId: unexpected value" }
     rhs = mkLams (bndrs ++ [eqR, x]) $
           mkWildCase (Var eqR) (unrestricted eqRTy) b $
           [Alt (DataAlt coercibleDataCon) [eq] (Cast (Var x) (mkCoVarCo eq))]

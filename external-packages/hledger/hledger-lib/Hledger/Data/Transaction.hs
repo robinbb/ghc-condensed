@@ -65,6 +65,7 @@ module Hledger.Data.Transaction
 import Control.Monad (fail, (>>=))
 import Data.String (fromString)
 import Prelude (fromInteger, fromRational, negate)
+import Prelude (error)
 
 import Data.List (any, concatMap, elem, filter, length, map, null, reverse,
                   unlines, zip, (++))
@@ -392,7 +393,7 @@ transactionTagCostsAndEquityAndMaybeInferCosts verbosetags1 addcosts conversiona
           dbg7With (label "matched costless postings" . show . length) $
           if addcosts'
           then mapMaybe (mapM $ addCostIfMatchesOneAmount ca1 ca2) otherps
-          else [(n,(p, a)) | (n,p) <- otherps, let Just a = postingSingleAmount p]
+          else [(n,(p, a)) | (n,p) <- otherps, let a = case postingSingleAmount p of { Just a -> a; _ -> error "matchingCostlessPs: unexpected value" }]
 
         -- A function that adds a cost and/or tag to a numbered posting if appropriate.
         postingAddCostAndOrTag np costp (n,p) =

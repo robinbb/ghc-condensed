@@ -11,6 +11,7 @@ import Data.Function (($))
 import Data.Bool (not)
 import System.IO (IO, putStrLn)
 import Prelude (Num, undefined)
+import Prelude (error)
 
 import Control.Exception
 import GHC.Exts
@@ -61,11 +62,11 @@ i = True
 
 -- bad
 j = True
-  where !True = not True
+  where !() = case not True of { True -> (); _ -> error "j: unexpected value" }
 
 -- bad
 m = True
-  where !3# = 4# +# 0#
+  where !() = case 4# +# 0# of { 3# -> (); _ -> error "m: unexpected value" }
 
 -- bad
 n = True
@@ -81,7 +82,7 @@ q = True
 
 -- OK
 r = True
-  where (# _x | #) = mkRightAny True -- generalised, so lazy
+  where _x = case mkRightAny True of { (# _x | #) -> _x; _ -> error "r: unexpected value" } -- generalised, so lazy
 
 -- bad
 s = True

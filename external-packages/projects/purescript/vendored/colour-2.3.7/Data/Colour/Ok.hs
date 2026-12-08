@@ -30,6 +30,7 @@ module Data.Colour.Ok
 where
 
 import Prelude (fromInteger, fromRational, negate)
+import Prelude (error)
 
 import Data.List (map, zipWith)
 import Data.Functor ((<$>))
@@ -56,7 +57,7 @@ okLabView colour = (l,a,b)
   lms = mult okM1 [x,y,z]
   cbrt v = signum v * (abs v)**(1/3)
   lms' = map cbrt lms
-  [l,a,b] = mult (inverse okM2inv) lms'
+  (l, a, b) = case mult (inverse okM2inv) lms' of { [l,a,b] -> (l, a, b); _ -> error "okLabView: unexpected value" }
 
 -- |Returns the colour for given Oklab coordinates, which
 -- is a perceptually uniform colour space inspired by
@@ -72,7 +73,7 @@ okLab l a b = cieXYZ x y z
  where
   lms' = mult okM2inv [l, a, b]
   lms = map (**3) lms'
-  [x,y,z] = mult (inverse okM1) lms
+  (x, y, z) = case mult (inverse okM1) lms of { [x,y,z] -> (x, y, z); _ -> error "okLab: unexpected value" }
 
 -- |Returns the Oklab LCh coordinates of a colour. The
 -- lightness coordinate is the same as in Oklab, while

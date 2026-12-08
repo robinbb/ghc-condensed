@@ -55,6 +55,7 @@ import           Data.Typeable                   (Typeable)
 import           System.Exit                     (ExitCode (ExitSuccess))
 import           System.IO                       (Handle, hClose)
 import           System.Process
+import Prelude (error)
 
 #if MIN_VERSION_process(1,2,0)
 import qualified System.Process.Internals        as PI
@@ -96,18 +97,24 @@ data Inherited = Inherited
 data ClosedStream = ClosedStream
 
 instance InputSource ClosedStream where
-    isStdStream = (\(Just h) -> hClose h >> return ClosedStream, Just CreatePipe)
+    isStdStream = (\case (Just h) -> hClose h >> return ClosedStream
+                         _ -> error "isStdStream: unexpected value", Just CreatePipe)
 instance InputSource Inherited where
-    isStdStream = (\Nothing -> return Inherited, Just Inherit)
+    isStdStream = (\case Nothing -> return Inherited
+                         _ -> error "isStdStream: unexpected value", Just Inherit)
 instance InputSource UseProvidedHandle where
-    isStdStream = (\Nothing -> return UseProvidedHandle, Nothing)
+    isStdStream = (\case Nothing -> return UseProvidedHandle
+                         _ -> error "isStdStream: unexpected value", Nothing)
 
 instance OutputSink ClosedStream where
-    osStdStream = (\(Just h) -> hClose h >> return ClosedStream, Just CreatePipe)
+    osStdStream = (\case (Just h) -> hClose h >> return ClosedStream
+                         _ -> error "osStdStream: unexpected value", Just CreatePipe)
 instance OutputSink Inherited where
-    osStdStream = (\Nothing -> return Inherited, Just Inherit)
+    osStdStream = (\case Nothing -> return Inherited
+                         _ -> error "osStdStream: unexpected value", Just Inherit)
 instance OutputSink UseProvidedHandle where
-    osStdStream = (\Nothing -> return UseProvidedHandle, Nothing)
+    osStdStream = (\case Nothing -> return UseProvidedHandle
+                         _ -> error "osStdStream: unexpected value", Nothing)
 
 -- | Blocking call to wait for a process to exit.
 --

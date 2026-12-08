@@ -52,14 +52,14 @@ tiletrans (dlist,sel,tilist) (('m':'s':'a':' ':rest):inpt) =
         else if inhelp    x y then doo tohelp'
         else tiletrans (dlist,sel,tilist) inpt
         where
-        [x,y]  = stoil rest
+        (x, y) = case stoil rest of { [x,y] -> (x, y); _ -> error "tiletrans: unexpected value" }
 	doo fun = fun rest (dlist,sel,tilist) inpt
 
 tiletrans (dlist,sel,tilist) (('m':'s':'b':' ':rest):inpt) =
 	if inbigtile x y then inv' rest (dlist,sel,tilist) inpt
         else tiletrans (dlist,sel,tilist) (('m':'s':'a':' ':rest):inpt)
 	where
-        [x,y]  = stoil rest
+        (x, y) = case stoil rest of { [x,y] -> (x, y); _ -> error "tiletrans: unexpected value" }
 
 tiletrans (dlist,sel,tilist) (('m':'s':'c':' ':rest):inpt) =
     if      indesign x y then doo rl
@@ -68,13 +68,13 @@ tiletrans (dlist,sel,tilist) (('m':'s':'c':' ':rest):inpt) =
     else if indget   x y then doo dget
     else tiletrans (dlist,sel,tilist) (('m':'s':'a':' ':rest):inpt)
     where
-    [x,y]  = stoil rest
+    (x, y) = case stoil rest of { [x,y] -> (x, y); _ -> error "tiletrans: unexpected value" }
     doo fun = fun rest (dlist,sel,tilist) inpt
 
 tiletrans state (('m':'s':'d':' ':rest):inpt) =
        (inithelp ++ out,state,inpt)
        where
-       [x,y] = stoil rest
+       (x, y) = case stoil rest of { [x,y] -> (x, y); _ -> error "tiletrans: unexpected value" }
        cf str = clear ++ str
        out = if      intodraw  x y then cf helpdraw
 	     else if intotile  x y then cf helptile
@@ -314,7 +314,7 @@ t4' _ (dlist,sel,tilist) inpt =
                 where
                 cr12 = concrep 4 [n1,n2]
                 cr34 = concrep 4 [n3,n4]
-                [n1,n2,n3,n4] = orilist
+                (n1, n2, n3, n4) = case orilist of { [n1,n2,n3,n4] -> (n1, n2, n3, n4); _ -> error "newtilist: unexpected value" }
     out = menumark "t4" ++
           cleara tilearea ++
           tile tpxorig tpyorig 4 4 pic ++

@@ -60,7 +60,6 @@ common common-options
   ghc-options:         -Wall
                        -Wcompat
                        -Widentities
-                       -Wincomplete-uni-patterns
                        -Wincomplete-record-updates
                        +RTS -A8m -RTS
   if impl(ghc >= 8.0)

@@ -1,7 +1,6 @@
 {-# LANGUAGE TypeFamilies        #-}
 {-# LANGUAGE UndecidableInstances #-} -- Wrinkle in Note [Trees That Grow]
                                       -- in module Language.Haskell.Syntax.Extension
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns   #-}
 
 {-
 %
@@ -335,8 +334,9 @@ tcExpr (HsPragE x prag expr) res_ty
 tcExpr (NegApp x expr neg_expr) res_ty
   = do  { (expr', neg_expr')
             <- tcSyntaxOp NegateOrigin neg_expr [SynAny] res_ty $
-               \[arg_ty] [arg_mult] ->
-               tcScalingUsage arg_mult $ tcCheckMonoExpr expr arg_ty
+               \cases [arg_ty] [arg_mult] ->
+                       tcScalingUsage arg_mult $ tcCheckMonoExpr expr arg_ty
+                      _ _ -> panic "tcExpr: unexpected value"
         ; return (NegApp x expr' neg_expr') }
 
 tcExpr e@(HsIPVar _ x) res_ty
@@ -646,7 +646,7 @@ tcExpr expr@(RecordCon { rcon_con = L loc qcon@(WithUserRdr _ con_name)
               -- a shallow instantiation should really be enough for
               -- a data constructor.
         ; let arity = conLikeArity con_like
-              Right (arg_tys, actual_res_ty) = tcSplitFunTysN arity con_tau
+              (arg_tys, actual_res_ty) = case tcSplitFunTysN arity con_tau of { Right (arg_tys, actual_res_ty) -> (arg_tys, actual_res_ty); _ -> panic "tcExpr: unexpected value" }
 
         ; checkTc (conLikeHasBuilder con_like) $
           nonBidirectionalErr (conLikeName con_like)
@@ -823,7 +823,8 @@ arithSeqEltType Nothing res_ty
 arithSeqEltType (Just fl) res_ty
   = do { ((elt_mult, elt_ty), fl')
            <- tcSyntaxOp ListOrigin fl [SynList] res_ty $
-              \ [elt_ty] [elt_mult] -> return (elt_mult, elt_ty)
+              \cases [elt_ty] [elt_mult] -> return (elt_mult, elt_ty)
+                     _ _ -> panic "arithSeqEltType: unexpected value"
        ; return (idHsWrapper, elt_mult, elt_ty, Just fl') }
 
 ----------------
@@ -960,25 +961,26 @@ tcSynArgE orig op sigma_ty syn_ty thing_inside
                  , res_wrapper )                     -- :: res_ty_out ~~> res_ty
                , arg_wrapper1, [], arg_wrapper2 ) )  -- :: arg_ty ~~> arg_ty_out
                <- matchExpectedFunTys herald GenSigCtxt 1 (mkCheckExpType rho_ty) $
-                  \ [ExpFunPatTy arg_ty] res_ty ->
-                  do { arg_tc_ty <- expTypeToType (scaledThing arg_ty)
-                     ; res_tc_ty <- expTypeToType res_ty
+                  \cases [ExpFunPatTy arg_ty] res_ty ->
+                          do { arg_tc_ty <- expTypeToType (scaledThing arg_ty)
+                             ; res_tc_ty <- expTypeToType res_ty
 
-                         -- another nested arrow is too much for now,
-                         -- but I bet we'll never need this
-                     ; massertPpr (case arg_shape of
-                                   SynFun {} -> False;
-                                   _         -> True)
-                                  (text "Too many nested arrows in SyntaxOpType" $$
-                                   pprCtOrigin orig)
+                                 -- another nested arrow is too much for now,
+                                 -- but I bet we'll never need this
+                             ; massertPpr (case arg_shape of
+                                           SynFun {} -> False;
+                                           _         -> True)
+                                          (text "Too many nested arrows in SyntaxOpType" $$
+                                           pprCtOrigin orig)
 
-                     ; let arg_mult = scaledMult arg_ty
-                     ; tcSynArgA orig op arg_tc_ty [] arg_shape $
-                       \ arg_results arg_res_mults ->
-                       tcSynArgE orig op res_tc_ty res_shape $
-                       \ res_results res_res_mults ->
-                       do { result <- thing_inside (arg_results ++ res_results) ([arg_mult] ++ arg_res_mults ++ res_res_mults)
-                          ; return (result, arg_tc_ty, res_tc_ty, arg_mult) }}
+                             ; let arg_mult = scaledMult arg_ty
+                             ; tcSynArgA orig op arg_tc_ty [] arg_shape $
+                               \ arg_results arg_res_mults ->
+                               tcSynArgE orig op res_tc_ty res_shape $
+                               \ res_results res_res_mults ->
+                               do { result <- thing_inside (arg_results ++ res_results) ([arg_mult] ++ arg_res_mults ++ res_res_mults)
+                                  ; return (result, arg_tc_ty, res_tc_ty, arg_mult) }}
+                         _ _ -> panic "tcSynArgE: unexpected value"
 
            ; let fun_wrap = mkWpFun (arg_wrapper2 <.> arg_wrapper1) res_wrapper
                               (EqMultCo $ mkNomReflCo op_mult, arg_ty) res_ty

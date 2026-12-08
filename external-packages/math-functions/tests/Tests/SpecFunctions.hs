@@ -7,6 +7,7 @@ module Tests.SpecFunctions (
   ) where
 
 import Prelude (fromRational, negate)
+import Prelude (error)
 
 import Data.Tuple (snd, uncurry)
 import Data.Bool (Bool(False), not, otherwise, (&&))
@@ -87,15 +88,18 @@ tests = testGroup "Special functions"
     [ -- implementation from numerical recipes loses precision for
       -- large arguments
       testCase "erfc table" $
-        forTable "tests/tables/erfc.dat" $ \[x, exact] ->
-          checkTabularPure erfcTol (show x) exact (erfc x)
+        forTable "tests/tables/erfc.dat" $ \case [x, exact] ->
+                                                  checkTabularPure erfcTol (show x) exact (erfc x)
+                                                 _ -> error "tests: unexpected value"
     , testCase "erfc table [large]" $
-        forTable "tests/tables/erfc-large.dat" $ \[x, exact] ->
-          checkTabularPure erfcLargeTol (show x) exact (erfc x)
+        forTable "tests/tables/erfc-large.dat" $ \case [x, exact] ->
+                                                        checkTabularPure erfcLargeTol (show x) exact (erfc x)
+                                                       _ -> error "tests: unexpected value"
       --
     , testCase "erf table" $
-        forTable "tests/tables/erf.dat" $ \[x, exact] -> do
-          checkTabularPure erfTol (show x) exact (erf x)
+        forTable "tests/tables/erf.dat" $ \case [x, exact] -> do
+                                                 checkTabularPure erfTol (show x) exact (erf x)
+                                                _ -> error "tests: unexpected value"
     , testProperty "id = erfc . invErfc" invErfcIsInverse
     , testProperty "id = invErfc . erfc" invErfcIsInverse2
     , testProperty "invErf  = erf^-1"    invErfIsInverse
@@ -103,17 +107,20 @@ tests = testGroup "Special functions"
   --
   , testGroup "log1p & Co"
     [ testCase "expm1 table" $
-        forTable "tests/tables/expm1.dat" $ \[x, exact] ->
-          checkTabularPure 2 (show x) exact (expm1 x)
+        forTable "tests/tables/expm1.dat" $ \case [x, exact] ->
+                                                   checkTabularPure 2 (show x) exact (expm1 x)
+                                                  _ -> error "tests: unexpected value"
     , testCase "log1p table" $
-        forTable "tests/tables/log1p.dat" $ \[x, exact] ->
-          checkTabularPure 1 (show x) exact (log1p x)
+        forTable "tests/tables/log1p.dat" $ \case [x, exact] ->
+                                                   checkTabularPure 1 (show x) exact (log1p x)
+                                                  _ -> error "tests: unexpected value"
     ]
   ----------------
   , testGroup "gamma function"
     [ testCase "logGamma table [fractional points" $
-        forTable "tests/tables/loggamma.dat" $ \[x, exact] -> do
-          checkTabularPure 2 (show x) exact (logGamma x)
+        forTable "tests/tables/loggamma.dat" $ \case [x, exact] -> do
+                                                      checkTabularPure 2 (show x) exact (logGamma x)
+                                                     _ -> error "tests: unexpected value"
     , testProperty "Gamma(x+1) = x*Gamma(x)" $ gammaReccurence
     , testCase     "logGamma is expected to be precise at 1e-15 level" $
         forM_ [3..10000::Int] $ \n -> do
@@ -124,15 +131,16 @@ tests = testGroup "Special functions"
   ----------------
   , testGroup "incomplete gamma"
     [ testCase "incompleteGamma table" $
-        forTable "tests/tables/igamma.dat" $ \[a,x,exact] -> do
-          let err | a < 10    = 16
-                  | a <= 101  = case () of
-                      _| isGHCJS   -> 64
-                       | isWindows -> 64
-                       | otherwise -> 32
-                  | a == 201  = 200
-                  | otherwise = 32
-          checkTabularPure err (show (a,x)) exact (incompleteGamma a x)
+        forTable "tests/tables/igamma.dat" $ \case [a,x,exact] -> do
+                                                    let err | a < 10    = 16
+                                                            | a <= 101  = case () of
+                                                                _| isGHCJS   -> 64
+                                                                 | isWindows -> 64
+                                                                 | otherwise -> 32
+                                                            | a == 201  = 200
+                                                            | otherwise = 32
+                                                    checkTabularPure err (show (a,x)) exact (incompleteGamma a x)
+                                                   _ -> error "val: unexpected value"
     , testProperty "incomplete gamma - increases" $
         \(abs -> s) (abs -> x) (abs -> y) -> s > 0 ==> monotonicallyIncreases (incompleteGamma s) x y
     , testProperty "0 <= gamma <= 1"               incompleteGammaInRange
@@ -142,27 +150,28 @@ tests = testGroup "Special functions"
   ----------------
   , testGroup "beta function"
     [ testCase "logBeta table" $
-        forTable "tests/tables/logbeta.dat" $ \[p,q,exact] ->
-          let errEst
-                -- For Stirling approx. errors are very good
-                | b > 10          = 2
-                -- Partial Stirling approx
-                | a > 10 = case () of
-                    _| b >= 1    -> 4
-                     | otherwise -> 2 * est
-                -- sum of logGamma
-                | otherwise = case () of
-                    _| a <= 1 && b <= 1 -> 8
-                     | a >= 1 && b >= 1 -> 8
-                     | otherwise        -> 2 * est
-                where
-                  a = max p q
-                  b = min p q
-                  --
-                  est = ceiling
-                      $ abs (logGamma a) + abs (logGamma b) + abs (logGamma (a + b))
-                      / abs (logBeta a b)
-          in checkTabularPure errEst (show (p,q)) exact (logBeta p q)
+        forTable "tests/tables/logbeta.dat" $ \case [p,q,exact] ->
+                                                     let errEst
+                                                           -- For Stirling approx. errors are very good
+                                                           | b > 10          = 2
+                                                           -- Partial Stirling approx
+                                                           | a > 10 = case () of
+                                                               _| b >= 1    -> 4
+                                                                | otherwise -> 2 * est
+                                                           -- sum of logGamma
+                                                           | otherwise = case () of
+                                                               _| a <= 1 && b <= 1 -> 8
+                                                                | a >= 1 && b >= 1 -> 8
+                                                                | otherwise        -> 2 * est
+                                                           where
+                                                             a = max p q
+                                                             b = min p q
+                                                             --
+                                                             est = ceiling
+                                                                 $ abs (logGamma a) + abs (logGamma b) + abs (logGamma (a + b))
+                                                                 / abs (logBeta a b)
+                                                     in checkTabularPure errEst (show (p,q)) exact (logBeta p q)
+                                                    _ -> error "val: unexpected value"
     , testCase "logBeta factorial" betaFactorial
     , testProperty "beta(1,p) = 1/p"   beta1p
     -- , testProperty "beta recurrence"   betaRecurrence
@@ -193,9 +202,10 @@ tests = testGroup "Special functions"
         $ digammaTestIntegers 1e-14
       -- Relative precision is lost when digamma(x) ≈ 0
     , testCase "digamma is expected to be precise at 1e-12" $
-      forTable "tests/tables/digamma.dat" $ \[x, exact] ->
-        checkTabularPure 2048
-          (show x) (digamma x) exact
+      forTable "tests/tables/digamma.dat" $ \case [x, exact] ->
+                                                   checkTabularPure 2048
+                                                     (show x) (digamma x) exact
+                                                  _ -> error "x: unexpected value"
     ]
   ----------------
   , testGroup "factorial"
@@ -215,9 +225,10 @@ tests = testGroup "Special functions"
     , testAssertion "Factorial table is OK"
     $ U.length factorialTable == 171
     , testCase "Log factorial table" $
-      forTable "tests/tables/factorial.dat" $ \[i,exact] ->
-        checkTabularPure 3
-          (show i) (logFactorial (round i :: Int)) exact
+      forTable "tests/tables/factorial.dat" $ \case [i,exact] ->
+                                                     checkTabularPure 3
+                                                       (show i) (logFactorial (round i :: Int)) exact
+                                                    _ -> error "x: unexpected value"
     ]
   ----------------
   , testGroup "combinatorics"

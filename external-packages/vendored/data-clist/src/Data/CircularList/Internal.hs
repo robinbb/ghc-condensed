@@ -87,7 +87,7 @@ removeL :: CList a -> CList a
 removeL Empty = Empty
 removeL (CList [] _ []) = Empty
 removeL (CList (l:ls) _ rs) = CList ls l rs
-removeL (CList [] _ rs) = let (f:ls) = reverse rs
+removeL (CList [] _ rs) = let (f, ls) = case reverse rs of { (f:ls) -> (f, ls); _ -> error "removeL: unexpected value" }
                           in CList ls f []
 
 -- |Remove the focus from the CList.
@@ -95,7 +95,7 @@ removeR :: CList a -> CList a
 removeR Empty = Empty
 removeR (CList [] _ []) = Empty
 removeR (CList l _ (r:rs)) = CList l r rs
-removeR (CList l _ []) = let (f:rs) = reverse l
+removeR (CList l _ []) = let (f, rs) = case reverse l of { (f:rs) -> (f, rs); _ -> error "removeR: unexpected value" }
                          in CList [] f rs
 
 {- Manipulating Rotation -}
@@ -114,7 +114,7 @@ rotL :: CList a -> CList a
 rotL Empty = Empty
 rotL r@(CList [] _ []) = r
 rotL (CList (l:ls) f rs) = CList ls l (f:rs)
-rotL (CList [] f rs) = let (l:ls) = reverse rs
+rotL (CList [] f rs) = let (l, ls) = case reverse rs of { (l:ls) -> (l, ls); _ -> error "rotL: unexpected value" }
                        in CList ls l [f]
 
 -- |A non-cyclic version of 'rotL'; that is, only rotate the focus if
@@ -128,7 +128,7 @@ rotR :: CList a -> CList a
 rotR Empty = Empty
 rotR r@(CList [] _ []) = r
 rotR (CList ls f (r:rs)) = CList (f:ls) r rs
-rotR (CList ls f []) = let (r:rs) = reverse ls
+rotR (CList ls f []) = let (r, rs) = case reverse ls of { (r:rs) -> (r, rs); _ -> error "rotR: unexpected value" }
                        in CList [f] r rs
 
 -- |A non-cyclic version of 'rotL'; that is, only rotate the focus if

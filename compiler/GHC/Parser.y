@@ -2436,7 +2436,7 @@ fds :: { Located (EpToken "|",[LHsFunDep GhcPs]) }
 
 fds1 :: { Located [LHsFunDep GhcPs] }
         : fds1 ',' fd   {%
-                           do { let (h:t) = unLoc $1 -- Safe from fds1 rules
+                           do { let (h, t) = case unLoc $1 of { h':t' -> (h', t'); [] -> panic "fds1: empty" } -- Safe from fds1 rules
                               ; h' <- addTrailingCommaA h (epTok $2)
                               ; return (sLL $1 $> ($3 : h' : t)) }}
         | fd            { sL1 $1 [$1] }
@@ -2535,7 +2535,7 @@ constrs :: { Located (EpToken "=",[LConDecl GhcPs]) }
 
 constrs1 :: { Located [LConDecl GhcPs] }
         : constrs1 '|' constr
-            {% do { let (h:t) = unLoc $1
+            {% do { let (h, t) = case unLoc $1 of { h':t' -> (h', t'); [] -> panic "constrs1: empty" }
                   ; h' <- addTrailingVbarA h (epTok $2)
                   ; return (sLL $1 $> ($3 : h' : t)) }}
         | constr                         { sL1 $1 [$1] }
@@ -2799,10 +2799,10 @@ explicit_activation :: { (ActivationAnn, ActivationGhc) }  -- In brackets
 -- Expressions
 
 quasiquote :: { Located (HsUntypedSplice GhcPs) }
-        : TH_QUASIQUOTE   { let { ITquasiQuote (quoter, quoterSpan, quote, quoteSpan) = unLoc $1
+        : TH_QUASIQUOTE   { let { (quoter, quoterSpan, quote, quoteSpan) = case unLoc $1 of { ITquasiQuote x -> x; _ -> unexpectedToken "quasiquote" $1 }
                                 ; quoterId = L (noAnnSrcSpan (mkSrcSpanPs quoterSpan)) (mkUnqual varName quoter) }
                             in sL1 $1 (HsQuasiQuote noExtField quoterId (L (noAnnSrcSpan (mkSrcSpanPs quoteSpan)) quote)) }
-        | TH_QQUASIQUOTE  { let { ITqQuasiQuote (qual, quoter, quoterSpan, quote, quoteSpan) = unLoc $1
+        | TH_QQUASIQUOTE  { let { (qual, quoter, quoterSpan, quote, quoteSpan) = case unLoc $1 of { ITqQuasiQuote x -> x; _ -> unexpectedToken "quasiquote" $1 }
                                 ; quoterId = L (noAnnSrcSpan (mkSrcSpanPs quoterSpan)) (mkQual varName (qual, quoter)) }
                             in sL1 $1 (HsQuasiQuote noExtField quoterId (L (noAnnSrcSpan (mkSrcSpanPs quoteSpan)) quote)) }
 
@@ -3598,7 +3598,7 @@ fbind   :: { forall b. DisambECP b => PV (Fbind b) }
         | field TIGHT_INFIX_PROJ fieldToUpdate '=' texp
                         { do
                             let top = sL1a $1 $ DotFieldOcc noAnn $1
-                                ((L lf (DotFieldOcc _ f)):t) = reverse (unLoc $3)
+                                (lf, f, t) = case reverse (unLoc $3) of { (L lf' (DotFieldOcc _ f')):t' -> (lf', f', t'); [] -> panic "fieldselector: empty" }
                                 lf' = comb2 $2 (L lf ())
                                 fields = top :| L (noAnnSrcSpan lf') (DotFieldOcc (AnnFieldLabel (Just $ epTok $2))  f) : t
                                 l = comb2 $1 $3
@@ -3613,7 +3613,7 @@ fbind   :: { forall b. DisambECP b => PV (Fbind b) }
         | field TIGHT_INFIX_PROJ fieldToUpdate
                         { do
                             let top =  sL1a $1 $ DotFieldOcc noAnn $1
-                                ((L lf (DotFieldOcc _ f)):t) = reverse (unLoc $3)
+                                (lf, f, t) = case reverse (unLoc $3) of { (L lf' (DotFieldOcc _ f')):t' -> (lf', f', t'); [] -> panic "fieldselector: empty" }
                                 lf' = comb2 $2 (L lf ())
                                 fields = top :| L (noAnnSrcSpan lf') (DotFieldOcc (AnnFieldLabel (Just $ epTok $2)) f) : t
                                 final = last fields

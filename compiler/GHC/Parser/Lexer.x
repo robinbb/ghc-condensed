@@ -51,7 +51,6 @@
 
 
 {-# OPTIONS_GHC -funbox-strict-fields #-}
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 module GHC.Parser.Lexer (
    Token(..), lexer, lexerDbg,
@@ -2507,10 +2506,14 @@ pushLexState :: Int -> P ()
 pushLexState ls = P $ \s@PState{ lex_state=l } -> POk s{lex_state=ls:l} ()
 
 popLexState :: P Int
-popLexState = P $ \s@PState{ lex_state=ls:l } -> POk s{ lex_state=l } ls
+popLexState = P $ \case
+  s@PState{ lex_state=ls:l } -> POk s{ lex_state=l } ls
+  _ -> error "popLexState: no lex state"
 
 getLexState :: P Int
-getLexState = P $ \s@PState{ lex_state=ls:_ } -> POk s ls
+getLexState = P $ \case
+  s@PState{ lex_state=ls:_ } -> POk s ls
+  _ -> error "getLexState: no lex state"
 
 -- | Is a layout context still open, or a layout keyword still waiting for
 -- its block? GHCi asks this at the end of a line of multiline input to

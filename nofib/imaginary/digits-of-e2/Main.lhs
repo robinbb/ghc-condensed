@@ -56,7 +56,7 @@ works.
 >       = (dCorrected `div` base) : (dCorrected `mod` base) : fraction
 >   where carryguess = d `div` base
 >         remainder = d `mod` base
-> 	  nextcarry:fraction = carryPropagate (base+1) ds
+> 	  (nextcarry, fraction) = case carryPropagate (base+1) ds of { nextcarry:fraction -> (nextcarry, fraction); _ -> error "nextcarry: unexpected value" }
 >         dCorrected = d + nextcarry
 > carryPropagate _ _ = error "carryPropagate: unexpected arguments"
 

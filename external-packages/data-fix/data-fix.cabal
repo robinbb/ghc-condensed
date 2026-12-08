@@ -44,8 +44,7 @@ library
   exposed-modules:  Data.Fix
 
   ghc-options: -Wno-trustworthy-safe
-  ghc-options:
-      -Wincomplete-uni-patterns -Wincomplete-record-updates
+  ghc-options: -Wincomplete-record-updates
       -Wredundant-constraints -Widentities -Wmissing-export-lists
 
   build-depends:

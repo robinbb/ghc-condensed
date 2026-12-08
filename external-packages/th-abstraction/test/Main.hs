@@ -16,7 +16,6 @@
 #endif
 
 -- We should aim to enable -Wincomplete-uni-patterns long-term. See #121.
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 {-|
 Module      : Main
@@ -34,6 +33,7 @@ module Main (main) where
 
 import Control.Monad ((>>=), (>>))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (length, map, null, unlines, (++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -148,9 +148,9 @@ adt1Test =
   $(do info <- reifyDatatype ''Adt1
 
        let names            = map mkName ["a","b"]
-           [aTvb,bTvb]      = map (\v -> kindedTV v starK) names
-           vars@[aVar,bVar] = map (VarT . mkName) ["a","b"]
-           [aSig,bSig]      = map (\v -> SigT v starK) vars
+           (aTvb, bTvb) = (\case { [aTvb,bTvb] -> (aTvb, bTvb); _ -> error "adt1Test: unexpected value" }) $ map (\v -> kindedTV v starK) names
+           (vars, aVar, bVar) = case map (VarT . mkName) ["a","b"] of { vars@[aVar,bVar] -> (vars, aVar, bVar); _ -> error "vars: unexpected value" }
+           (aSig, bSig) = (\case { [aSig,bSig] -> (aSig, bSig); _ -> error "adt1Test: unexpected value" }) $ map (\v -> SigT v starK) vars
 
        validateDI info
          DatatypeInfo
@@ -252,9 +252,9 @@ equalTest =
   $(do info <- reifyDatatype ''Equal
 
        let names                 = map mkName ["a","b","c"]
-           [aTvb,bTvb,cTvb]      = map (\v -> kindedTV v starK) names
-           vars@[aVar,bVar,cVar] = map VarT names
-           [aSig,bSig,cSig]      = map (\v -> SigT v starK) vars
+           (aTvb, bTvb, cTvb) = (\case { [aTvb,bTvb,cTvb] -> (aTvb, bTvb, cTvb); _ -> error "equalTest: unexpected value" }) $ map (\v -> kindedTV v starK) names
+           (vars, aVar, bVar, cVar) = case map VarT names of { vars@[aVar,bVar,cVar] -> (vars, aVar, bVar, cVar); _ -> error "vars: unexpected value" }
+           (aSig, bSig, cSig) = (\case { [aSig,bSig,cSig] -> (aSig, bSig, cSig); _ -> error "equalTest: unexpected value" }) $ map (\v -> SigT v starK) vars
 
        validateDI info
          DatatypeInfo
@@ -336,9 +336,9 @@ gadt2Test :: IO ()
 gadt2Test =
   $(do info <- reifyDatatype ''Gadt2
        let names            = map mkName ["a","b"]
-           [aTvb,bTvb]      = map (\v -> kindedTV v starK) names
-           vars@[aVar,bVar] = map VarT names
-           [aSig,bSig]      = map (\v -> SigT v starK) vars
+           (aTvb, bTvb) = (\case { [aTvb,bTvb] -> (aTvb, bTvb); _ -> error "gadt2Test: unexpected value" }) $ map (\v -> kindedTV v starK) names
+           (vars, aVar, bVar) = case map VarT names of { vars@[aVar,bVar] -> (vars, aVar, bVar); _ -> error "vars: unexpected value" }
+           (aSig, bSig) = (\case { [aSig,bSig] -> (aSig, bSig); _ -> error "gadt2Test: unexpected value" }) $ map (\v -> SigT v starK) vars
            x                = mkName "x"
 
            con = ConstructorInfo
@@ -558,7 +558,7 @@ quotedTest =
 polyTest :: IO ()
 polyTest =
   $(do info <- reifyDatatype 'MkPoly
-       let [a,k] = map mkName ["a","k"]
+       let (a, k) = case map mkName ["a","k"] of { [a,k] -> (a, k); _ -> error "polyTest: unexpected value" }
            kVar  = VarT k
        validateDI info
          DatatypeInfo
@@ -582,10 +582,10 @@ polyTest =
 gadtFamTest :: IO ()
 gadtFamTest =
   $(do info <- reifyDatatype 'MkGadtFam1
-       let names@[_c,_d,e,q]       = map mkName ["c","d","e","q"]
-           [cTvb,dTvb,_eTvb,_qTvb] = map (\v -> kindedTV v starK) names
-           [cTy,dTy,eTy,qTy]     = map VarT names
-           [cSig,dSig]           = map (\v -> SigT v starK) [cTy,dTy]
+       let (names, _c, _d, e, q) = case map mkName ["c","d","e","q"] of { names@[_c,_d,e,q] -> (names, _c, _d, e, q); _ -> error "gadtFamTest: unexpected value" }
+           (cTvb, dTvb, _eTvb, _qTvb) = (\case { [cTvb,dTvb,_eTvb,_qTvb] -> (cTvb, dTvb, _eTvb, _qTvb); _ -> error "gadtFamTest: unexpected value" }) $ map (\v -> kindedTV v starK) names
+           (cTy, dTy, eTy, qTy) = case map VarT names of { [cTy,dTy,eTy,qTy] -> (cTy, dTy, eTy, qTy); _ -> error "gadtFamTest: unexpected value" }
+           (cSig, dSig) = (\case { [cSig,dSig] -> (cSig, dSig); _ -> error "gadtFamTest: unexpected value" }) $ map (\v -> SigT v starK) [cTy,dTy]
        validateDI info
          DatatypeInfo
            { datatypeName      = ''GadtFam
@@ -669,8 +669,8 @@ famLocalDecTest2 =
   $(do [dec] <- [d| data instance FamLocalDec2 Int (a, b) a = FamLocalDec2Int { fm0 :: (b, a), fm1 :: Int } |]
        info <- normalizeDec dec
        let names            = map mkName ["a", "b"]
-           [aTvb,bTvb]      = map plainTV names
-           [aVar,bVar]      = map (VarT . mkName) ["a", "b"]
+           (aTvb, bTvb) = case map plainTV names of { [aTvb,bTvb] -> (aTvb, bTvb); _ -> error "famLocalDecTest2: unexpected value" }
+           (aVar, bVar) = case map (VarT . mkName) ["a", "b"] of { [aVar,bVar] -> (aVar, bVar); _ -> error "famLocalDecTest2: unexpected value" }
        validateDI info
          DatatypeInfo
            { datatypeName      = ''FamLocalDec2
@@ -805,8 +805,8 @@ reifyConstructorTest =
 importedEqualityTest :: IO ()
 importedEqualityTest =
   $(do info <- reifyDatatype ''(:~:)
-       let names@[a,b] = map mkName ["a","b"]
-           [aVar,bVar] = map VarT names
+       let (names, a, b) = case map mkName ["a","b"] of { names@[a,b] -> (names, a, b); _ -> error "importedEqualityTest: unexpected value" }
+           (aVar, bVar) = case map VarT names of { [aVar,bVar] -> (aVar, bVar); _ -> error "importedEqualityTest: unexpected value" }
            k           = mkName "k"
            kKind       = VarT k
        validateDI info
@@ -901,7 +901,7 @@ t66Test =
   $(do [dec] <- [d| data Foo a b :: (Type -> Type) -> Type -> Type where
                       MkFoo :: a -> b -> f x -> Foo a b f x |]
        info <- normalizeDec dec
-       let [a,b,f,x] = map mkName ["a","b","f","x"]
+       let (a, b, f, x) = case map mkName ["a","b","f","x"] of { [a,b,f,x] -> (a, b, f, x); _ -> error "t66Test: unexpected value" }
            fKind     = arrowKCompat starK starK
        validateDI info
          DatatypeInfo
@@ -926,7 +926,7 @@ t66Test =
 
 t80Test :: IO ()
 t80Test = do
-  let [k,a,b] = map mkName ["k","a","b"]
+  let (k, a, b) = case map mkName ["k","a","b"] of { [k,a,b] -> (k, a, b); _ -> error "t80Test: unexpected value" }
       -- forall k (a :: k) (b :: k). ()
       t = ForallT [ plainTVSpecified k
                   , kindedTVSpecified a (VarT k)
@@ -946,7 +946,7 @@ t80Test = do
 
 t79TestA :: IO ()
 t79TestA =
-  $(do let [a,b,c]  = map mkName ["a","b","c"]
+  $(do let (a, b, c) = case map mkName ["a","b","c"] of { [a,b,c] -> (a, b, c); _ -> error "t79TestA: unexpected value" }
            t        = ForallT [kindedTVSpecified a (UInfixT (VarT b) ''(:+:) (VarT c))] []
                               (ConT ''())
            expected = ForallT [kindedTVSpecified a (ConT ''(:+:) `AppT` VarT b `AppT` VarT c)] []
@@ -963,7 +963,7 @@ t79TestA =
 #if MIN_VERSION_template_haskell(2,19,0)
 t79TestB :: IO ()
 t79TestB =
-  $(do let [a,b,c]  = map mkName ["a","b","c"]
+  $(do let (a, b, c) = case map mkName ["a","b","c"] of { [a,b,c] -> (a, b, c); _ -> error "t79TestB: unexpected value" }
            t        = ForallT [kindedTVSpecified a (PromotedUInfixT (VarT b) '(:^:) (VarT c))] []
                               (ConT ''())
            expected = ForallT [kindedTVSpecified a (PromotedT '(:^:) `AppT` VarT b `AppT` VarT c)] []
@@ -981,8 +981,8 @@ t79TestB =
 t37Test :: IO ()
 t37Test =
   $(do infoA <- reifyDatatype ''T37a
-       let names@[k,a] = map mkName ["k","a"]
-           [kVar,aVar] = map VarT names
+       let (names, k, a) = case map mkName ["k","a"] of { names@[k,a] -> (names, k, a); _ -> error "t37Test: unexpected value" }
+           (kVar, aVar) = case map VarT names of { [kVar,aVar] -> (kVar, aVar); _ -> error "t37Test: unexpected value" }
            kSig        = SigT kVar starK
            aSig        = SigT aVar kVar
            kTvb        = kindedTV k starK
@@ -1047,7 +1047,7 @@ t37Test =
 polyKindedExTyvarTest :: IO ()
 polyKindedExTyvarTest =
   $(do info <- reifyDatatype ''T48
-       let [a,x] = map mkName ["a","x"]
+       let (a, x) = case map mkName ["a","x"] of { [a,x] -> (a, x); _ -> error "polyKindedExTyvarTest: unexpected value" }
            aVar  = VarT a
        validateDI info
          DatatypeInfo
@@ -1140,8 +1140,8 @@ t70Test :: IO ()
 t70Test =
   $(do a <- newName "a"
        b <- newName "b"
-       let [aVar, bVar] = map VarT    [a, b]
-           [aTvb, bTvb] = map plainTV [a, b]
+       let (aVar, bVar) = case map VarT    [a, b] of { [aVar, bVar] -> (aVar, bVar); _ -> error "t70Test: unexpected value" }
+           (aTvb, bTvb) = case map plainTV [a, b] of { [aTvb, bTvb] -> (aTvb, bTvb); _ -> error "t70Test: unexpected value" }
        let fvsABExpected = [aTvb, bTvb]
            fvsABActual   = freeVariablesWellScoped [aVar, bVar]
 

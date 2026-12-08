@@ -122,7 +122,7 @@ spec = do
 
     describe "requestBuilder" $ do
         it "sends the full request, combining headers and body in the non-streaming case" $ do
-            let Just req  = parseUrlThrow "http://localhost"
+            let req = case parseUrlThrow "http://localhost" of { Just req -> req; _ -> error "password: unexpected value" }
             let      req' = req { method = "PUT", path = "foo" }
             (conn, out, _) <- dummyConnection []
             forM_ (bodies `zip` out1) $ \(b, o) -> do
@@ -131,7 +131,7 @@ spec = do
                 out >>= (`shouldBe` o)
 
         it "sends only headers and returns an action for the body on 'Expect: 100-continue'" $ do
-            let Just req  = parseUrlThrow "http://localhost"
+            let req = case parseUrlThrow "http://localhost" of { Just req -> req; _ -> error "password: unexpected value" }
             let      req' = req { requestHeaders = [("Expect", "100-continue")]
                                 , method = "PUT"
                                 , path = "foo"

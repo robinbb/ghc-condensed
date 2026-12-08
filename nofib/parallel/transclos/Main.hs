@@ -64,7 +64,7 @@ main = do
 #else
          when (length args < 5) $
            error "Usage: Main <version> <buffer size> <chunk size> <value> <delay>"
-         let [v,n,_,m,d] = (map read args) :: [Int]
+         let (v, n, m, d) = case (map read args) :: [Int] of { [v,n,_,m,d] -> (v, n, m, d); _ -> error "main: unexpected value" }
 --         g <- newStdGen
          let seeds = [1..10] -- take 10 $ randomRs (0::Int,m) g
          let rel_list = \ n -> nfib ((d-1) `min` (n `max` d)) `pseq` [n+1..n+11]

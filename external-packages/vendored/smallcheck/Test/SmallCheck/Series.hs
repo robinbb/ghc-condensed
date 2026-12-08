@@ -215,6 +215,7 @@ import Data.Void (Void, absurd)
 import Data.Word (Word, Word8, Word16, Word32, Word64)
 import Numeric.Natural (Natural)
 import Prelude (Integer, Real, toRational, Enum, toEnum, fromEnum, Num, (+), (*), Integral, quotRem, toInteger, negate, abs, signum, fromInteger, Bounded, minBound, maxBound, Float, Double, (-), odd, encodeFloat, decodeFloat, realToFrac, seq, subtract)
+import Prelude (error)
 import Test.SmallCheck.SeriesMonad
 import Text.Show (Show, showsPrec, show)
 import Foreign.C.Types (CFloat(CFloat), CDouble(CDouble), CChar(CChar), CSChar(CSChar), CUChar(CUChar), CShort(CShort), CUShort(CUShort), CInt(CInt), CUInt(CUInt), CLong(CLong), CULong(CULong), CPtrdiff(CPtrdiff), CSize(CSize), CWchar(CWchar), CSigAtomic(CSigAtomic), CLLong(CLLong), CULLong(CULLong), CIntPtr(CIntPtr), CUIntPtr(CUIntPtr), CIntMax(CIntMax), CUIntMax(CUIntMax), CClock(CClock), CTime(CTime), CUSeconds(CUSeconds), CSUSeconds(CSUSeconds), CBool(CBool))
@@ -903,7 +904,8 @@ instance (Serial m a, CoSerial m a, Serial m b, CoSerial m b) => CoSerial m (a->
       _:rest -> do
         let sf = coseries $ nest rs rest
         f <- sf
-        return $ \(b:bs) -> f b bs
+        return $ \case (b:bs) -> f b bs
+                       _ -> error "nest: unexpected value"
 
 -- show the extension of a function (in part, bounded both by
 -- the number and depth of arguments)

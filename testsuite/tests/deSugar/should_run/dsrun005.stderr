@@ -1,8 +1,7 @@
-dsrun005: Uncaught exception ghc-internal:GHC.Internal.Control.Exception.Base.PatternMatchFail:
-
-dsrun005.hs:46:5-22: Non-exhaustive patterns in lambda
-
-
-HasCallStack backtrace:
-  throw, called at libraries/ghc-internal/src/GHC/Internal/Control/Exception/Base.hs:437:30 in ghc-internal:GHC.Internal.Control.Exception.Base
+dsrun005.hs:46:5: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In a lambda abstraction:
+        Patterns of type ‘a’, ‘[b]’, ‘[b]’ not matched:
+            _ (_:_) _
+            _ [] (_:_)
 

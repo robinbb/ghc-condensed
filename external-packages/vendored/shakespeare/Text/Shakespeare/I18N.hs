@@ -245,8 +245,9 @@ mkMessageOpts opts@(MkMakeMessageOpts {mmGenType = genType, mmTypeSuffix = postf
                                          (case parse parseName "" master of
                                             Left err  -> error $ show err
                                             Right x -> x)
-                 cxt = fmap (\(c:rest) -> foldl' (\acc v -> acc `AppT` nameToType v) 
-                                             (ConT $ mkName c) rest) cxt0
+                 cxt = fmap (\case (c:rest) -> foldl' (\acc v -> acc `AppT` nameToType v)
+                                                  (ConT $ mkName c) rest
+                                   _ -> error "cxt: unexpected value") cxt0
 
                  nameToType :: String -> Type  -- Is taken from the 
 -- https://hackage.haskell.org/package/yesod-core-1.6.26.0/docs/src/Yesod.Routes.Parse.html#nameToType

@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -fno-warn-name-shadowing #-}
-{-# OPTIONS_GHC -fno-warn-incomplete-uni-patterns #-}
 {-# LANGUAGE CPP #-}
 
 #if __GLASGOW_HASKELL__ >= 701
@@ -61,6 +60,7 @@ import System.IO (IO)
 import GHC.Conc
 import Control.Monad (unless)
 import Data.Typeable (Typeable)
+import Prelude (error)
 
 -- | 'TQueue' is an abstract type representing an unbounded FIFO channel.
 --
@@ -108,7 +108,7 @@ readTQueue (TQueue read write) = do
       case ys of
         [] -> retry
         _  -> do
-          let (z:zs) = reverse ys -- NB. lazy: we want the transaction to be
+          let (z, zs) = case reverse ys of { (z':zs') -> (z', zs'); _ -> error "readTQueue: unexpected value" } -- NB. lazy: we want the transaction to be
                                   -- short, otherwise it will conflict
           writeTVar write []
           writeTVar read zs
@@ -143,7 +143,7 @@ peekTQueue (TQueue read write) = do
       case ys of
         [] -> retry
         _  -> do
-          let (z:zs) = reverse ys -- NB. lazy: we want the transaction to be
+          let (z, zs) = case reverse ys of { (z':zs') -> (z', zs'); _ -> error "peekTQueue: unexpected value" } -- NB. lazy: we want the transaction to be
                                   -- short, otherwise it will conflict
           writeTVar write []
           writeTVar read (z:zs)

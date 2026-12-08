@@ -1,7 +1,6 @@
 {-# LANGUAGE MultiWayIf          #-}
 {-# LANGUAGE AllowAmbiguousTypes #-}
 
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 {-
 (c) The University of Glasgow 2006
@@ -628,7 +627,9 @@ matchLiterals (var :| vars) ty sub_groups
     match_group eqns
         = do { dflags <- getDynFlags
              ; let platform = targetPlatform dflags
-             ; let EqnMatch { eqn_pat = L _ (LitPat _ hs_lit) } = NEL.head eqns
+             ; let hs_lit = case NEL.head eqns of
+                     EqnMatch { eqn_pat = L _ (LitPat _ lit) } -> lit
+                     eqn -> pprPanic "matchLiterals" (ppr eqn)
              ; match_result <- match vars ty (NEL.toList $ shiftEqns eqns)
              ; return (hsLitKey platform hs_lit, match_result) }
 
@@ -684,7 +685,7 @@ hsLitKey _        l                   = pprPanic "hsLitKey" (ppr l)
 
 matchNPats :: NonEmpty MatchId -> Type -> NonEmpty EquationInfoNE -> DsM (MatchResult CoreExpr)
 matchNPats (var :| vars) ty (eqn1 :| eqns)    -- All for the same literal
-  = do  { let NPat _ (L _ lit) mb_neg eq_chk = firstPat eqn1
+  = do  { let (lit, mb_neg, eq_chk) = case firstPat eqn1 of { NPat _ (L _ lit) mb_neg eq_chk -> (lit, mb_neg, eq_chk); _ -> panic "matchNPats: unexpected value" }
         ; lit_expr <- dsOverLit lit
         ; neg_lit <- case mb_neg of
                             Nothing  -> return lit_expr

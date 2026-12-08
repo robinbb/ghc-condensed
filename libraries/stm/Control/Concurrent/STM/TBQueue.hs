@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -fno-warn-incomplete-uni-patterns #-}
 {-# LANGUAGE CPP                 #-}
 
 #if __GLASGOW_HASKELL__ >= 701
@@ -174,7 +173,7 @@ peekTBQueue (TBQueue _ read _ write _) = do
       case ys of
         [] -> retry
         _  -> do
-          let (z:zs) = reverse ys -- NB. lazy: we want the transaction to be
+          let (z, zs) = case reverse ys of { (z':zs') -> (z', zs'); _ -> error "peekTBQueue: unexpected value" } -- NB. lazy: we want the transaction to be
                                   -- short, otherwise it will conflict
           writeTVar write []
           writeTVar read (z:zs)

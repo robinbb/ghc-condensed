@@ -6,6 +6,7 @@ module Main where
 
 import Control.Monad ((>>))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Just))
 import Data.Function (($))
@@ -30,8 +31,8 @@ main = do
     let h = H "Hello World"
         g = G 1
 --        Just h' = (cast h) :: Maybe G
-        Just p' = (cast p) :: Maybe G
-        Just px = (cast $ incrG p') :: Maybe P
+        p' = case (cast p) :: Maybe G of { Just p' -> p'; _ -> error "main: unexpected value" }
+        px = case (cast $ incrG p') :: Maybe P of { Just px -> px; _ -> error "main: unexpected value" }
     putStrLn $ show h
     putStrLn $ show g
 --    putStrLn $ show h'

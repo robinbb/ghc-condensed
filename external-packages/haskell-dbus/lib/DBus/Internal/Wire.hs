@@ -276,7 +276,7 @@ unmarshalGet count be le = do
     skipPadding count
     bytes <- consume (fromIntegral count)
     get <- chooseEndian be le
-    let Right ret = Get.runGet get bytes
+    let ret = case Get.runGet get bytes of { Right ret -> ret; _ -> error "unmarshalGet: unexpected value" }
     return ret
 
 marshalWord8 :: Word8 -> Marshal ()
@@ -636,7 +636,7 @@ unmarshalMessageM getBytes' = runErrorT $ do
                 then throwErrorT (UnmarshalError "Unexpected end of input while parsing message header.")
                 else return (bytes, fds)
 
-    let Just fixedSig = parseSignature "yyyyuuu"
+    let fixedSig = case parseSignature "yyyyuuu" of { Just fixedSig -> fixedSig; _ -> error "unmarshalMessageM: unexpected value" }
     (fixedBytes, fixedFds) <- getBytes 16
 
     let messageVersion = Data.ByteString.index fixedBytes 3
@@ -665,7 +665,7 @@ unmarshalMessageM getBytes' = runErrorT $ do
     when (messageLength > messageMaximumLength) $
         throwErrorT (UnmarshalError ("Message size " ++ show messageLength ++ " exceeds limit of " ++ show messageMaximumLength))
 
-    let Just headerSig  = parseSignature "yyyyuua(yv)"
+    let headerSig = case parseSignature "yyyyuua(yv)" of { Just headerSig -> headerSig; _ -> error "unmarshalMessageM: unexpected value" }
     (fieldBytes, fieldFds) <- getBytes (fromIntegral fieldByteCount)
     let headerBytes = Data.ByteString.append fixedBytes fieldBytes
     header <- unmarshal' headerSig headerBytes []

@@ -144,10 +144,10 @@ draw (Node x ts) = grp (s1 ++ pad width x ++ "]") (space (width+3)) (stLoop ts)
        grp fst rst   = zipWith (++) (fst:repeat rst)
 
        -- Define the strings used to print tree diagrams:
-       [s1,s2,s3,s4,s5,s6] | pcGraphics = ["\196[", "\196\196", "\196\194",
-                                           " \179", " \192",    " \195"]
-                           | otherwise  = ["-[",    "--",       "-+",
-                                           " |",    " `",       " +"]
+       (s1,s2,s3,s4,s5,s6) | pcGraphics = ("96[", "9696", "9694",
+                                           " 79", " 92",    " 95")
+                           | otherwise  = ("-[",    "--",       "-+",
+                                           " |",    " `",       " +")
 
        pad n x    = take n (x ++ repeat ' ')
        width      = 4

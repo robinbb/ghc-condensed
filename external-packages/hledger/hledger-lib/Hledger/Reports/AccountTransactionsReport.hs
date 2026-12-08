@@ -24,6 +24,7 @@ where
 
 import Data.String (fromString)
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (concatMap, elem, filter, length, map, minimum, null,
                   reverse, unwords, (++))
@@ -284,7 +285,7 @@ filterAccountTransactionsReportByCommodity comm =
     fixTransactionsReportItemBalances [i] = [i]
     fixTransactionsReportItemBalances items = reverse $ i:(go startbal is)
       where
-        i:is = reverse items
+        (i, is) = case reverse items of { i:is -> (i, is); _ -> error "i: unexpected value" }
         startbal = filterMixedAmountByCommodity comm $ triBalance i
         go _ [] = []
         go bal ((t,t2,s,o,amt,_):is') = (t,t2,s,o,amt,bal'):go bal' is'

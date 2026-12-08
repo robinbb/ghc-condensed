@@ -256,7 +256,8 @@ type CC x a = (Str x, Str x -> a)
 
 biplateData :: (Data on, Data with) => (forall a . Typeable a => a -> Answer with) -> on -> CC with on
 biplateData oracle x = case oracle x of
-    Hit y -> (One y, \(One x) -> unsafeCoerce x)
+    Hit y -> (One y, \case (One x) -> unsafeCoerce x
+                           _ -> error "biplateData: unexpected value")
     Follow -> uniplateData oracle x
     Miss -> (Zero, \_ -> x)
 
@@ -266,7 +267,8 @@ uniplateData oracle item = fromC $ gfoldl combine create item
     where
         combine :: Data a => C with (a -> b) -> a -> C with b
         combine (C (c,g)) x = case biplateData oracle x of
-                                  (c2, g2) -> C (Two c c2, \(Two c' c2') -> g c' (g2 c2'))
+                                  (c2, g2) -> C (Two c c2, \case (Two c' c2') -> g c' (g2 c2')
+                                                                 _ -> error "combine: unexpected value")
 
         create :: g -> C with g
         create x = C (Zero, \_ -> x)

@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP #-}
 
 #if __GLASGOW_HASKELL__ >= 902
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 #endif
 
 -- | This is the code for the main engine.  This captures the posix
@@ -247,7 +246,7 @@ execMatch (Regex { regex_dfa =  DFA {d_id=didIn,d_dt=dtIn}
                       check <- comp offset x1 (newPos ins1) x2 (newPos ins2)
                       if check==LT then return x2 else return x1
                 first_rest <- mapM prep (IMap.toList sources)
-                let first:rest = first_rest
+                let (first, rest) = case first_rest of { first:rest -> (first, rest); _ -> error "findTrans: unexpected value" }
                 set which destIndex =<< foldM challenge first rest
           let dl = IMap.toList dtrans
           mapM_ findTransTo dl
@@ -427,7 +426,7 @@ orderOf post1 post2 =
 
 ditzyComp'3 :: forall s. Array Tag OP -> C s
 ditzyComp'3 aTagOP = comp0 where
-  (F comp1:compsRest) = allcomps 1
+  (comp1, compsRest) = case allcomps 1 of { (F comp1:compsRest) -> (comp1, compsRest); _ -> error "ditzyComp'3: unexpected value" }
 
   comp0 :: C s
   comp0 preTag x1@(_state1,pos1,_orbit1') np1 x2@(_state2,pos2,_orbit2') np2 = do

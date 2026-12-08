@@ -1,6 +1,7 @@
 module Main where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (foldr, length, null, take, zip, (++))
 import Data.Tuple (fst)
@@ -166,7 +167,7 @@ compileCmmForRegAllocStats logger home_unit dflags cmmFile ncgImplF us = do
                 $ zip [0.. (length collectedCmms)] collectedCmms
 
     where
-          [_, _, usc, usd] = take 4 . listSplitUniqSupply $ us
+          (usc, usd) = case take 4 . listSplitUniqSupply $ us of { [_, _, usc, usd] -> (usc, usd); _ -> error "dus: unexpected value" }
           -- don't need debugging information
           dwarfFileIds = emptyUFM
           dbgMap = debugToMap []

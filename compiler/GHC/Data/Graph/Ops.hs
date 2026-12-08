@@ -1,7 +1,6 @@
 -- | Basic operations on graphs.
 --
 
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 module GHC.Data.Graph.Ops
    ( addNode
@@ -109,11 +108,11 @@ delNode :: (Uniquable k)
 delNode k graph
         | Just node     <- lookupNode graph k
         = let   -- delete conflict edges from other nodes to this one.
-                graph1  = foldl' (\g k1 -> let Just g' = delConflict k1 k g in g') graph
+                graph1  = foldl' (\g k1 -> let g' = case delConflict k1 k g of { Just g' -> g'; _ -> panic "graph1: unexpected value" } in g') graph
                         $ nonDetEltsUniqSet (nodeConflicts node)
 
                 -- delete coalesce edge from other nodes to this one.
-                graph2  = foldl' (\g k1 -> let Just g' = delCoalesce k1 k g in g') graph1
+                graph2  = foldl' (\g k1 -> let g' = case delCoalesce k1 k g of { Just g' -> g'; _ -> panic "graph2: unexpected value" } in g') graph1
                         $ nonDetEltsUniqSet (nodeCoalesce node)
                         -- See Note [Unique Determinism and code generation]
 
@@ -138,7 +137,7 @@ modNode f k graph
         Just Node{}
          -> Just
          $  graphMapModify
-                 (\fm   -> let  Just node       = lookupUFM fm k
+                 (\fm   -> let  node = case lookupUFM fm k of { Just node -> node; _ -> panic "modNode: unexpected value" }
                                 node'           = f node
                            in   addToUFM fm k node')
                 graph
@@ -457,8 +456,8 @@ coalesceNodes_check aggressive triv graph kMin kMax node
 
         | otherwise
         = let -- delete the old nodes from the graph and add the new one
-                Just graph1     = delNode kMax graph
-                Just graph2     = delNode kMin graph1
+                graph1 = case delNode kMax graph of { Just graph1 -> graph1; _ -> panic "cList: unexpected value" }
+                graph2 = case delNode kMin graph1 of { Just graph2 -> graph2; _ -> panic "cList: unexpected value" }
                 graph3          = addNode kMin node graph2
 
           in    (graph3, Just (kMax, kMin))
@@ -480,7 +479,7 @@ freezeNode k
   = graphMapModify
   $ \fm ->
     let -- freeze all the edges in the node to be frozen
-        Just node = lookupUFM fm k
+        node = case lookupUFM fm k of { Just node -> node; _ -> panic "addConflictSet1: unexpected value" }
         node'   = node
                 { nodeCoalesce          = emptyUniqSet }
 

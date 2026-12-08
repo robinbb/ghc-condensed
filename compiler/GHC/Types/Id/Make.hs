@@ -12,7 +12,6 @@ have a standard form, namely:
 - primitive operations
 -}
 
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 module GHC.Types.Id.Make (
         mkDictFunId, mkDictSelId, mkDictSelRhs,
@@ -373,7 +372,7 @@ mkDictSelId name clas
   where
     tycon          = classTyCon clas
     sel_names      = map idName (classAllSelIds clas)
-    [data_con]     = tyConDataCons tycon
+    data_con = case tyConDataCons tycon of { [data_con] -> data_con; _ -> panic "mkDictSelId: unexpected value" }
     tyvars         = dataConUserTyVarBinders data_con
     n_ty_args      = length tyvars
     arg_tys        = dataConRepArgTys data_con  -- Includes the dictionary superclasses
@@ -423,7 +422,7 @@ mkDictSelRhs clas val_index
   = mkLams tyvars (Lam dict_id rhs_body)
   where
     tycon      = classTyCon clas
-    [data_con] = tyConDataCons tycon
+    data_con = case tyConDataCons tycon of { [data_con] -> data_con; _ -> panic "mkDictSelRhs: unexpected value" }
     tyvars     = dataConUnivTyVars data_con
     arg_tys    = dataConRepArgTys data_con  -- Includes the dictionary superclasses
 

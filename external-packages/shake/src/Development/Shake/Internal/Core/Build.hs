@@ -174,7 +174,8 @@ applyKeyValue callStack ks = do
             x <- firstJustWaitUnordered (fmap (either Just (const Nothing)) . lookupOne global stack database) $ nubOrd is
             case x of
                 Just e -> pure $ Left e
-                Nothing -> quickly $ Right <$> mapM (fmap (\(Just (_, Ready r)) -> fst $ result r) . liftIO . getKeyValueFromId database) is
+                Nothing -> quickly $ Right <$> mapM (fmap (\case (Just (_, Ready r)) -> fst $ result r
+                                                                 _ -> error "applyKeyValue: unexpected value") . liftIO . getKeyValueFromId database) is
         pure (is, wait)
     Action $ modifyRW $ \s -> s{localDepends = addDepends1 (localDepends s) $ Depends is}
 

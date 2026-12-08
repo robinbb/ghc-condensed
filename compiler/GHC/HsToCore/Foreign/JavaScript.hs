@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 -- | Handling of JavaScript foreign imports/exports
 module GHC.HsToCore.Foreign.JavaScript
@@ -267,7 +266,7 @@ dsJsFExportDynamic id co0 cconv = do
     let
       ty                            = coercionLKind co0
       (tvs,sans_foralls)            = tcSplitForAllTyVars ty
-      ([scaled_arg_ty], fn_res_ty)  = tcSplitFunTys sans_foralls
+      (scaled_arg_ty, fn_res_ty) = case tcSplitFunTys sans_foralls of { ([scaled_arg_ty], fn_res_ty) -> (scaled_arg_ty, fn_res_ty); _ -> panic "dsJsFExportDynamic: unexpected value" }
       arg_ty                        = scaledThing scaled_arg_ty
       (io_tc, res_ty)               = expectJust
                                         -- Must have an IO type; hence Just
@@ -447,11 +446,11 @@ unboxJsArg arg
     arg_ty                                      = exprType arg
     maybe_product_type                          = splitDataProductType_maybe arg_ty
     is_product_type                             = isJust maybe_product_type
-    Just (_, _, data_con, data_con_arg_tys)     = maybe_product_type
+    (data_con, data_con_arg_tys) = case maybe_product_type of { Just (_, _, data_con, data_con_arg_tys) -> (data_con, data_con_arg_tys); _ -> panic "unboxJsArg: unexpected value" }
     data_con_arity                              = dataConSourceArity data_con
-    (data_con_arg_ty1 : _)                      = data_con_arg_tys
+    data_con_arg_ty1 = case data_con_arg_tys of { data_con_arg_ty1 : _ -> data_con_arg_ty1; _ -> panic "unboxJsArg: unexpected value" }
 
-    (_ : _ : data_con_arg_ty3 : _) = data_con_arg_tys
+    data_con_arg_ty3 = case data_con_arg_tys of { _ : _ : data_con_arg_ty3 : _ -> data_con_arg_ty3; _ -> panic "unboxJsArg: unexpected value" }
     maybe_arg3_tycon               = tyConAppTyCon_maybe (scaledThing data_con_arg_ty3)
 
 
@@ -635,7 +634,7 @@ jsResultWrapper result_ty
   -- This includes types like Ptr and ForeignPtr
   | Just (_tycon, tycon_arg_tys, data_con, data_con_arg_tys) <- splitDataProductType_maybe result_ty,
     dataConSourceArity data_con == 1
-  = do let (unwrapped_res_ty : _) = data_con_arg_tys
+  = do let unwrapped_res_ty = case data_con_arg_tys of { unwrapped_res_ty : _ -> unwrapped_res_ty; _ -> panic "resWrap: unexpected value" }
        (maybe_ty, wrapper) <- jsResultWrapper (scaledThing unwrapped_res_ty)
        return
          (maybe_ty, \e -> mkApps (Var (dataConWrapId data_con))

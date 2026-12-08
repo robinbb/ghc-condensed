@@ -38,6 +38,7 @@ module Data.Colour.CIE
 where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (map, sum)
 import Data.Tuple (fst)
@@ -59,7 +60,7 @@ import Data.Colour.Matrix
 cieXYZ :: (Fractional a) => a -> a -> a -> Colour a
 cieXYZ x y z = rgb r g b
  where
-  [r,g,b] = mult matrix [x,y,z]
+  (r, g, b) = case mult matrix [x,y,z] of { [r,g,b] -> (r, g, b); _ -> error "cieXYZ: unexpected value" }
   matrix = map (map fromRational) xyz2rgb709
 
 -- |Returns the XYZ colour coordinates for the 2&#176; standard
@@ -68,7 +69,7 @@ cieXYZView :: (Fractional a) => Colour a -> (a,a,a)
 cieXYZView c = (x,y,z)
  where
   RGB r g b = toRGB c
-  [x,y,z] = mult matrix [r,g,b]
+  (x, y, z) = case mult matrix [r,g,b] of { [x,y,z] -> (x, y, z); _ -> error "cieXYZView: unexpected value" }
   matrix = map (map fromRational) rgb7092xyz
 
 {-# DEPRECATED toCIEXYZ "`toCIEXYZ' has been renamed `cieXYZView'" #-}

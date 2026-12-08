@@ -41,7 +41,6 @@ common language
     ghc-options:      -Wcompat
                       -Werror
                       -Wincomplete-record-updates
-                      -Wincomplete-uni-patterns
                       -Wnoncanonical-monad-instances
 
   default-language:  Haskell2010

@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 -- | Handling of C foreign imports/exports
 module GHC.HsToCore.Foreign.C
@@ -223,9 +222,9 @@ dsCFExportDynamic id co0 cconv = do
  where
   ty                           = coercionLKind co0
   (tvs,sans_foralls)           = tcSplitForAllInvisTyVars ty
-  ([scaled_arg_ty], fn_res_ty) = tcSplitFunTys sans_foralls
+  (scaled_arg_ty, fn_res_ty) = case tcSplitFunTys sans_foralls of { ([scaled_arg_ty], fn_res_ty) -> (scaled_arg_ty, fn_res_ty); _ -> panic "dsCFExportDynamic: unexpected value" }
   arg_ty                       = scaledThing scaled_arg_ty
-  Just (io_tc, res_ty)         = tcSplitIOType_maybe fn_res_ty
+  (io_tc, res_ty) = case tcSplitIOType_maybe fn_res_ty of { Just (io_tc, res_ty) -> (io_tc, res_ty); _ -> panic "dsCFExportDynamic: unexpected value" }
         -- Must have an IO type; hence Just
 
 

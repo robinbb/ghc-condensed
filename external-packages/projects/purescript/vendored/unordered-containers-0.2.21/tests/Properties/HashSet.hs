@@ -1,7 +1,7 @@
 {-# LANGUAGE PatternSynonyms     #-}
 
 {-# OPTIONS_GHC -fno-warn-orphans            #-} -- because of the Arbitrary instances
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-} -- https://github.com/nick8325/quickcheck/issues/344
+ -- https://github.com/nick8325/quickcheck/issues/344
 
 -- | Tests for the 'Data.HashSet' module.  We test functions by
 -- comparing them to @Set@ from @containers@. @Set@ is referred to as a

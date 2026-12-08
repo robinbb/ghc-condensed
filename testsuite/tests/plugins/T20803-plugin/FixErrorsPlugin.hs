@@ -41,9 +41,11 @@ parsedAction _ _ (ParsedResult (HsParsedModule lmod srcFiles) msgs) = do
   pure (ParsedResult (HsParsedModule newModule srcFiles) msgs{psErrors = otherErrs})
 
   where
-    PsErrBangPatWithoutSpace (L _ holeExpr) = errMsgDiagnostic noSpaceBang
-    (bagToList -> [noSpaceBang], mkMessages -> otherErrs) =
-      partitionBag (isNoSpaceBang . errMsgDiagnostic) . getMessages $ psErrors msgs
+    holeExpr = case errMsgDiagnostic noSpaceBang of { PsErrBangPatWithoutSpace (L _ holeExpr) -> holeExpr; _ -> error "pure: unexpected value" }
+    (noSpaceBang, otherErrs) =
+      case partitionBag (isNoSpaceBang . errMsgDiagnostic) . getMessages $ psErrors msgs of
+        (bagToList -> [b], mkMessages -> o) -> (b, o)
+        _ -> error "fixErrors: unexpected value"
 
     isNoSpaceBang (PsErrBangPatWithoutSpace _) = True
     isNoSpaceBang _ = False

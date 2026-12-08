@@ -26,6 +26,7 @@ import Data.String (String)
 import Text.Show (Show)
 
 import Data.Maybe(fromMaybe,isNothing)
+import Prelude (error)
 
 -- | A name.
 type Name     = String
@@ -92,7 +93,8 @@ hideCon collapse hidden = toVal . delMaybe
 
       InfixCons v ys
         | any hidden cs -> Nothing
-        | otherwise -> do ~(v1:vs1) <- delMany (v:vs)
+        | otherwise -> do vvs <- delMany (v:vs)
+                          let (v1, vs1) = case vvs of { v1':vs1' -> (v1', vs1'); _ -> error "delMaybe: unexpected value" }
                           Just (InfixCons v1 (zip cs vs1))
           where (cs,vs) = unzip ys
 
@@ -101,7 +103,8 @@ hideCon collapse hidden = toVal . delMaybe
       List vs  | null vs -> Just val
                | otherwise -> List `fmap` delMany vs
       Neg v       -> Neg `fmap` delMaybe v
-      Ratio v1 v2 -> do ~[a,b] <- delMany [v1,v2]
+      Ratio v1 v2 -> do ab <- delMany [v1,v2]
+                        let (a, b) = case ab of { [a', b'] -> (a', b'); _ -> error "delMaybe: unexpected value" }
                         Just (Ratio a b)
       Integer {}  -> Just val
       Float {}    -> Just val

@@ -19,6 +19,7 @@ module DBusTests.Integration (test_Integration) where
 import Control.Monad ((>>), (>>=))
 import Data.String (fromString)
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -61,7 +62,7 @@ test_Socket = withDaemon "socket" $ \addr -> do
     assertBool "invalid serial" $ serialValue serial >= 1
 
     received <- receive sock
-    let ReceivedMethodReturn _ ret = received
+    let ret = case received of { ReceivedMethodReturn _ ret -> ret; _ -> error "test_Socket: unexpected value" }
     methodReturnSerial ret @?= serial
     methodReturnSender ret @?= Just "org.freedesktop.DBus"
 
@@ -141,7 +142,7 @@ withDaemon name io = testCase name $ do
                 { std_out = CreatePipe
                 , close_fds = True
                 }
-            let (_, Just daemonStdout, _, daemonProc) = daemon
+            let (daemonStdout, daemonProc) = case daemon of { (_, Just daemonStdout, _, daemonProc) -> (daemonStdout, daemonProc); _ -> error "withDaemon: unexpected value" }
             finally
                 (do
                     addrString <- hGetLine daemonStdout

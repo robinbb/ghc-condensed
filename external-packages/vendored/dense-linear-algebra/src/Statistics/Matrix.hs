@@ -92,7 +92,7 @@ fromRows xs
   | nCol == 0       = error "Statistics.Matrix.fromRows: zero columns in matrix"
   | otherwise       = fromVector nRow nCol (U.concat xs)
   where
-    nCol:ns = U.length <$> xs
+    (nCol, ns) = case U.length <$> xs of { nCol:ns -> (nCol, ns); _ -> error "nCol: unexpected value" }
     nRow    = length xs
 
 

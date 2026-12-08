@@ -1,27 +1,105 @@
+ds020.hs:13:4: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In an irrefutable pattern:
+        Patterns of type ‘([a], [a1], [a2])’ not matched:
+            ((_:_), _, _)
+            ([], (_:_), _)
+            ([], [], (_:_))
+
 ds020.hs:14:1: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘a’: a ~(~[], ~[], ~[]) = ...
 
+ds020.hs:14:6: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In an irrefutable pattern:
+        Patterns of type ‘[a]’ not matched: (_:_)
+
+ds020.hs:14:10: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In an irrefutable pattern:
+        Patterns of type ‘[a]’ not matched: (_:_)
+
+ds020.hs:14:14: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In an irrefutable pattern:
+        Patterns of type ‘[a]’ not matched: (_:_)
+
+ds020.hs:16:4: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In an irrefutable pattern:
+        Patterns of type ‘[a]’ not matched:
+            []
+            [_]
+
 ds020.hs:17:1: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘b’: b ~(~x : ~xs : ~ys) = ...
+
+ds020.hs:17:4: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In an irrefutable pattern:
+        Patterns of type ‘[a]’ not matched:
+            []
+            [_]
+
+ds020.hs:19:10: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In an irrefutable pattern:
+        Patterns of type ‘a’ not matched: p where p is not one of {11111}
+
+ds020.hs:19:17: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In an irrefutable pattern:
+        Patterns of type ‘a’ not matched:
+            p where p is not one of {3.14159265}
 
 ds020.hs:21:1: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In an equation for ‘d’:
         Patterns of type ‘a’ not matched: p where p is not one of {11, 12}
 
+ds020.hs:24:4: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In an irrefutable pattern:
+        Patterns of type ‘[a]’ not matched: (_:_)
+
 ds020.hs:25:1: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘f’: f x@(~[]) = ...
+
+ds020.hs:25:7: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In an irrefutable pattern:
+        Patterns of type ‘[a]’ not matched: (_:_)
+
+ds020.hs:27:10: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In an irrefutable pattern:
+        Patterns of type ‘[a]’ not matched: (_:_)
+
+ds020.hs:31:1: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In a pattern binding: Patterns of type ‘[a]’ not matched: []
 
 ds020.hs:31:1: error: [GHC-53633]
     Pattern match is redundant
     In a pattern binding: (x1 : xs1 : ys1) = ...
 
+ds020.hs:32:1: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In a pattern binding: Patterns of type ‘[a]’ not matched: []
+
 ds020.hs:32:1: error: [GHC-53633]
     Pattern match is redundant
     In a pattern binding: (~x : ~xs : ~ys) = ...
+
+ds020.hs:34:1: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In a pattern binding:
+        Patterns of type ‘[a]’ not matched:
+            []
+            [_]
 
 ds020.hs:43:9: error: [GHC-62161]
     Pattern match(es) are non-exhaustive

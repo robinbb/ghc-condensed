@@ -1,6 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE Strict #-}
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 module GHC.CmmToAsm.Wasm (ncgWasm) where
 
@@ -77,7 +76,7 @@ streamCmmGroups ncg_config platform cmms = withDUS $ \us -> do
           CmmData {} -> decl
           CmmProc {} -> CmmProc info lbl live $ cmmCfgOpts False graph
             where
-              (CmmProc info lbl live graph, _) = cmmToCmm ncg_config decl
+              (info, lbl, live, graph) = case cmmToCmm ncg_config decl of { (CmmProc info lbl live graph, _) -> (info, lbl, live, graph); _ -> error "opt: unexpected value" }
 
 doTailCall :: ToolSettings -> Bool
 doTailCall ts = Option "-mtail-call" `elem` as_args

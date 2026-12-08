@@ -16,6 +16,7 @@ module Data.Generics.PlateData
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($))
 import Prelude (undefined)
+import Prelude (error)
 
 import Data.Generics.Biplate
 import Data.Generics.Uniplate.Internal.Utils
@@ -68,7 +69,8 @@ collect_generate_self :: (Data on, Data with, Typeable on, Typeable with) =>
 collect_generate_self oracle x = res
         where
             res = case oracle x of
-                       Hit y -> (One y, \(One x) -> unsafeCoerce x)
+                       Hit y -> (One y, \case (One x) -> unsafeCoerce x
+                                              _ -> error "res: unexpected value")
                        Follow -> collect_generate oracle x
                        Miss -> (Zero, \_ -> x)
 
@@ -79,7 +81,8 @@ collect_generate oracle item = fromC $ gfoldl combine create item
     where
         -- forall a b . Data a => C with (a -> b) -> a -> C with b
         combine (C (c,g)) x = case collect_generate_self oracle x of
-                                  (c2, g2) -> C (Two c c2, \(Two c' c2') -> g c' (g2 c2'))
+                                  (c2, g2) -> C (Two c c2, \case (Two c' c2') -> g c' (g2 c2')
+                                                                 _ -> error "combine: unexpected value")
 
         -- forall g . g -> C with g
         create x = C (Zero, \_ -> x)

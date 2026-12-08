@@ -296,7 +296,8 @@ segmentAfter p =
 
 segmentAfter' :: (a -> Bool) -> [a] -> [[a]]
 segmentAfter' p =
-   foldr (\ x ~yt@(y:ys) -> if p x then [x]:yt else (x:y):ys) [[]]
+   foldr (\ x yt -> let (y, ys) = case yt of { y':ys' -> (y', ys'); _ -> error "segmentAfter': unexpected value" }
+                    in if p x then [x]:yt else (x:y):ys) [[]]
 
 {- |
 Split the list before each occurence of a leading character.
@@ -341,9 +342,8 @@ segmentBefore' p =
 segmentBefore'' :: (a -> Bool) -> [a] -> [[a]]
 segmentBefore'' p =
    (\xst ->
-      case xst of
-         ~(xs:xss) ->
-            tail xs : xss) .
+      let (xs, xss) = case xst of { xs':xss' -> (xs', xss'); _ -> error "segmentBefore: unexpected value" }
+      in tail xs : xss) .
    groupBy (\_ x -> not $ p x) .
    (error "segmentBefore: dummy element" :)
 
@@ -709,7 +709,8 @@ sliceHorizontal' n =
 
 -- | prop> \(Positive n) xs -> sliceHorizontal n xs == sliceHorizontal'' n (xs::String)
 sliceHorizontal'' n =
-   reverse . foldr (\x ~(y:ys) -> ys ++ [x:y]) (replicate n [])
+   reverse . foldr (\x yys -> let (y, ys) = case yys of { y':ys' -> (y', ys'); _ -> error "sliceHorizontal'': unexpected value" }
+                              in ys ++ [x:y]) (replicate n [])
 
 sliceHorizontal''' n =
    take n . transpose . takeWhile (not . null) . iterate (drop n)
@@ -856,7 +857,7 @@ unzipConsSkew =
 
 shear' :: [[a]] -> [[a]]
 shear' xs@(_:_) =
-   let (y:ys,zs) = unzip (map (splitAt 1) xs)
+   let (y, ys, zs) = case unzip (map (splitAt 1) xs) of { (y:ys,zs) -> (y, ys, zs); _ -> error "shear': unexpected value" }
        zipConc (a:as) (b:bs) = (a++b) : zipConc as bs
        zipConc [] bs = bs
        zipConc as [] = as

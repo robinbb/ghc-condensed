@@ -62,10 +62,14 @@ f4 _        False = 3
 f4 _ _ = error "f4: unexpected arguments"
 {-# NOINLINE f4 #-}
 
-a3 = (\(1 ; 2) -> 3) 1
-a4 = (\(Left 0 ; Right 1) -> True) (Right 1)
-a5 = (\(([1] ; [2, _]) ; ([3, _, _] ; [4, _, _, _])) -> True) [4, undefined, undefined, undefined]
-a6 = (\(1 ; 2 ; 3) -> False) 3
+a3 = (\case (1 ; 2) -> 3
+            _ -> error "a3: unexpected value") 1
+a4 = (\case (Left 0 ; Right 1) -> True
+            _ -> error "a4: unexpected value") (Right 1)
+a5 = (\case (([1] ; [2, _]) ; ([3, _, _] ; [4, _, _, _])) -> True
+            _ -> error "a5: unexpected value") [4, undefined, undefined, undefined]
+a6 = (\case (1 ; 2 ; 3) -> False
+            _ -> error "a6: unexpected value") 3
 
 backtrack :: String
 backtrack = case (True, error "backtracking") of

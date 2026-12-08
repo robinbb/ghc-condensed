@@ -210,7 +210,8 @@ forP xs f = parallel $ map f xs
 
 -- | Execute two operations in parallel, based on 'parallel'.
 par :: Action a -> Action b -> Action (a,b)
-par a b = (\[Left a, Right b] -> (a,b)) <$> parallel [Left <$> a, Right <$> b]
+par a b = (\case [Left a, Right b] -> (a,b)
+                 _ -> error "par: unexpected value") <$> parallel [Left <$> a, Right <$> b]
 
 
 -- | Create a finite resource, given a name (for error messages) and a quantity of the resource that exists.

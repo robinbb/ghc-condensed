@@ -723,8 +723,7 @@ unsetPatternMatchWarnings dflags =
   List.foldl' wopt_unset dflags pattern_match_warnings
   where
     pattern_match_warnings =
-      [ Opt_WarnIncompleteUniPatterns
-      , Opt_WarnIncompletePatternsRecUpd
+      [ Opt_WarnIncompletePatternsRecUpd
       ]
 
 -------------------------------------------------------------------------------

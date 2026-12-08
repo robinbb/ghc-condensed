@@ -1,4 +1,5 @@
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (concat, drop, foldr, lines, map, splitAt, take, unlines,
                   (++))
 import Data.Bool (Bool)
@@ -24,7 +25,8 @@ i(n,e,d     )=if(n) then(e)              else  (d)    --23+3d4f
 j(o)=i(take(2)o==   "e=","e="++t        (drop(4-2)o),i(d>e,k,l)o)
 l=un . map (show . p      (e,n) . v . map(      fromIntegral{-g-}. fromEnum)) . h
 k=co . map(map(toEnum       . fromIntegral    ) . w . p(d,n).   read) . lines
-(t,y)=(\ (o:q)->              i(o=='-'  ,'1','-' ):   q,interact)
+(t,y)=(\case (o:q)->              i(o=='-'  ,'1','-' ):   q
+             _ -> error "p: unexpected value",interact)
 q(n,m)x=   mod(s(    p(        div(n)2, m{-jl-})x)    )m--hd&&gdb
 z::Integer->Bool;co::[String]->String
 (r,z,co)    =(\(n,   m)x->mod(x*p(n-1,  m)x)m,even    ,concat)--6

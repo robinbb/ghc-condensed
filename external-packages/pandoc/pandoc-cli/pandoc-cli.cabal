@@ -47,7 +47,6 @@ common common-options
                     -Wincomplete-record-updates
                     -Wnoncanonical-monad-instances
                     -Wcpp-undef
-                    -Wincomplete-uni-patterns
                     -Widentities
                     -Wpartial-fields
                     -Wmissing-signatures

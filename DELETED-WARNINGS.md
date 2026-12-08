@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**9 warning flags deleted.**
+**10 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -175,9 +175,9 @@ The entries below are alphabetical. For each flag it gives:
 - Codes: GHC-62161, `DsNonExhaustivePatterns`, an error with the warning's
   message in the contexts the flag covered: the equations of a function, the
   alternatives of a `case`, `\case`, `\cases` or multi-way if, and the
-  guards of a pattern binding. The same code stays a warning under
-  `-Wincomplete-uni-patterns` (a lambda, a pattern binding, a lazy pattern)
-  and `-Wincomplete-record-updates`.
+  guards of a pattern binding. The same code stayed a warning under
+  `-Wincomplete-uni-patterns` (deleted 2026-12-07) and stays one under
+  `-Wincomplete-record-updates`.
 - Groups: `-W` (`-Wextra`).
 - Files: compiler 8, libraries 16, utils 11, hadrian 1, nofib 184, testsuite
   559, docs 5, CLAUDE.md; corpus 108.
@@ -186,3 +186,22 @@ The entries below are alphabetical. For each flag it gives:
 - Notes: A catch-all after a bare variable pattern is a redundant match,
   itself an error. happy's `$$` token cases are strict bindings (hadrian,
   the corpus happy-lib copies). A warm Hadrian root hides library sites.
+
+`-Wincomplete-uni-patterns`
+
+- Deleted: 2026-12-07.
+- Now: Error, no flag.
+- Codes: GHC-62161, `DsNonExhaustivePatterns`, an error with the warning's
+  message in the contexts the flag covered: a lambda, a pattern binding and
+  a lazy pattern. The same code stays a warning only under
+  `-Wincomplete-record-updates`.
+- Groups: `-Wall`.
+- Files: compiler 45, libraries 29, utils 10, hadrian 2, nofib 61, testsuite
+  98, docs 3, CLAUDE.md; corpus 342.
+- Lines: +2,209 −1,816, net +393 (a `case` with an error alternative per
+  pattern binding, a `\case` with a catch-all per lambda; arity combinators
+  in the two primop modules).
+- Notes: `!(x, ())` keeps a strict binding's one binder lazy; `error` is
+  levity-polymorphic where `panic` is not (the lexer). happy's `$$` token
+  cases end with `_ -> notHappyAtAll` (hadrian, the corpus happy-lib
+  copies).

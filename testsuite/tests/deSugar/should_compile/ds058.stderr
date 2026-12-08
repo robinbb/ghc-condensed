@@ -1,4 +1,9 @@
+ds058.hs:11:16: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In an irrefutable pattern:
+        Patterns of type ‘a’ not matched: p where p is not one of {1}
 
 ds058.hs:12:9: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: Just _ -> ...
+

@@ -18,6 +18,7 @@ module Hledger.Data.StringFormat (
 import Control.Monad ((>>=))
 import Data.String (fromString)
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
@@ -152,7 +153,7 @@ formatfieldp = do
     return $ FormatField (isJust leftJustified) (parseDec minWidth <|> Just 0) (parseDec maxWidth) f
     where
       parseDec s = case s of
-        Just text -> Just m where ((m,_):_) = readDec text
+        Just text -> Just m where m = case readDec text of { ((m,_):_) -> m; _ -> error "parseDec: unexpected value" }
         _ -> Nothing
 
 fieldp :: SimpleTextParser ReportItemField

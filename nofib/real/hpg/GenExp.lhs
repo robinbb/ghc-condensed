@@ -218,10 +218,11 @@ environment.
 >     =  get_all_lambdas (\vvs ->
 >        case vvs of
 >            []    -> gen_plus_exp dp n' ec
->            (_:_) -> choose vvs (\(vn, Num_val Int_type n'') ->
->                     gen_exp (dp-one) (int_val (n-n'')) (\e ->
->                     ec (Apply_exp (Apply_exp (Id_exp plus_name) (Id_exp vn))
->                                   e))))
+>            (_:_) -> choose vvs (\case (vn, Num_val Int_type n'') ->
+>                                        gen_exp (dp-one) (int_val (n-n'')) (\e ->
+>                                        ec (Apply_exp (Apply_exp (Id_exp plus_name) (Id_exp vn))
+>                                                      e))
+>                                       _ -> error "gen_int_id_exp: unexpected value"))
 > gen_int_id_exp _ _ _ = error "gen_int_id_exp: unexpected arguments"
 
 \end{haskell}
@@ -480,16 +481,17 @@ an expression evaluating to \prog{v'}.
 
 > gen_lambda_exp :: Genfn Value
 > gen_lambda_exp dp v ec
->     = get_val_names one (\[vn] ->
->       gen_id_val (dp-one) (Basic_type (Num_type Int_type)) (\v' ->
->       push_lambda (vn, v') (
->       gen_exp (dp-one) v (\e ->
->       pop_lambda (\ _ ->
->       choose [extend_val_env [(vn,v')] (ec (Apply_exp (Lambda_exp vn e)
->                                                       (Id_exp vn))),
->               gen_exp (dp-one) v'
->                       (\e' -> ec (Apply_exp (Lambda_exp vn e) e'))]
->              id)))))
+>     = get_val_names one (\case [vn] ->
+>                                 gen_id_val (dp-one) (Basic_type (Num_type Int_type)) (\v' ->
+>                                 push_lambda (vn, v') (
+>                                 gen_exp (dp-one) v (\e ->
+>                                 pop_lambda (\ _ ->
+>                                 choose [extend_val_env [(vn,v')] (ec (Apply_exp (Lambda_exp vn e)
+>                                                                                 (Id_exp vn))),
+>                                         gen_exp (dp-one) v'
+>                                                 (\e' -> ec (Apply_exp (Lambda_exp vn e) e'))]
+>                                        id))))
+>                                _ -> error "gen_lambda_exp: unexpected value")
 
 \end{haskell}
 

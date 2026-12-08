@@ -1,7 +1,6 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 
 -- TODO: remove this
-{-# OPTIONS -Wno-incomplete-uni-patterns #-}
 module Distribution.Solver.Modular.Linking (
     validateLinking
   ) where
@@ -246,19 +245,24 @@ linkDeps target = \deps -> do
 
     go1 :: FlaggedDep QPN -> FlaggedDep QPN -> UpdateState ()
     go1 dep rdep = case (dep, rdep) of
-      (Simple (LDep dr1 (Dep (PkgComponent qpn _) _)) _, ~(Simple (LDep dr2 (Dep (PkgComponent qpn' _) _)) _)) -> do
+      (Simple (LDep dr1 (Dep (PkgComponent qpn _) _)) _, rdep') -> do
+        let (dr2, qpn') = case rdep' of
+              Simple (LDep dr2' (Dep (PkgComponent qpn'' _) _)) _ -> (dr2', qpn'')
+              _ -> error "go1: unexpected value"
         vs <- get
         let lg   = M.findWithDefault (lgSingleton qpn  Nothing) qpn  $ vsLinks vs
             lg'  = M.findWithDefault (lgSingleton qpn' Nothing) qpn' $ vsLinks vs
         lg'' <- lift' $ lgMerge ((CS.union `on` dependencyReasonToConflictSet) dr1 dr2) lg lg'
         updateLinkGroup lg''
-      (Flagged fn _ t f, ~(Flagged _ _ t' f')) -> do
+      (Flagged fn _ t f, rdep') -> do
+        let (t', f') = case rdep' of { Flagged _ _ t'' f'' -> (t'', f''); _ -> error "go1: unexpected value" }
         vs <- get
         case M.lookup fn (vsFlags vs) of
           Nothing    -> return () -- flag assignment not yet known
           Just True  -> go t t'
           Just False -> go f f'
-      (Stanza sn t, ~(Stanza _ t')) -> do
+      (Stanza sn t, rdep') -> do
+        let t' = case rdep' of { Stanza _ t'' -> t''; _ -> error "go1: unexpected value" }
         vs <- get
         case M.lookup sn (vsStanzas vs) of
           Nothing    -> return () -- stanza assignment not yet known

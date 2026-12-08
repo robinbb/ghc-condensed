@@ -1,8 +1,7 @@
-dsrun008: Uncaught exception ghc-internal:GHC.Internal.Control.Exception.Base.PatternMatchFail:
-
-dsrun008.hs:5:32-36: Non-exhaustive patterns in (2, x)
-
-
-HasCallStack backtrace:
-  throw, called at libraries/ghc-internal/src/GHC/Internal/Control/Exception/Base.hs:434:30 in ghc-internal:GHC.Internal.Control.Exception.Base
+dsrun008.hs:5:32: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In an irrefutable pattern:
+        Patterns of type ‘(GHC.Internal.Bignum.Integer.Integer,
+                           GHC.Internal.Bignum.Integer.Integer)’ not matched:
+            (p, _) where p is not one of {2}
 

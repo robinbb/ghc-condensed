@@ -38,7 +38,7 @@ library
   hs-source-dirs:   src-assertion
   ghc-options:
     -Wall -Wcompat -Wnoncanonical-monad-instances
-    -Wtabs -Wincomplete-uni-patterns
+    -Wtabs
 
   if impl(ghc < 8.8)
     ghc-options: -Wnoncanonical-monadfail-instances

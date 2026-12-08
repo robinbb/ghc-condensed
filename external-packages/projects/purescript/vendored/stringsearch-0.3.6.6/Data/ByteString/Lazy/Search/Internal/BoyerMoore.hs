@@ -722,7 +722,7 @@ lazySplitKeepFront pat = splitter'
                             (pt, rst) ->
                               if null rst
                                 then [pt]
-                                else let (h : t) = splitter rst
+                                else let (h, t) = case splitter rst of { (h : t) -> (h, t); _ -> error "splitter: unexpected value" }
                                      in (pt ++ h) : t
 
 -- non-empty pattern
@@ -735,7 +735,7 @@ lazySplitKeepEnd pat = splitter
     splitter strs =
       case breaker strs of
         (pre, mtch) ->
-            let (h : t) = if null mtch
+            let (h, t) = (\case { (h : t) -> (h, t); _ -> error "splitter: unexpected value" }) $ if null mtch
                             then [[]]
                             else case lsplit patLen mtch of
                                     (pt, rst) -> pt : splitter rst

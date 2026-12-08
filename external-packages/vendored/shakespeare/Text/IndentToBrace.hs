@@ -47,7 +47,7 @@ stripComments =
          in case T.stripPrefix "/*" after' of
                 Nothing -> l : go False ls
                 Just after ->
-                    let (x:xs) = go True $ after : ls
+                    let (x, xs) = case go True $ after : ls of { (x:xs) -> (x, xs); _ -> error "go: unexpected value" }
                      in before `T.append` x : xs
     go True (l:ls) =
         let (_, after') = T.breakOn "*/" l

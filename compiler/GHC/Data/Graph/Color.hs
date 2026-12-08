@@ -3,7 +3,6 @@
 --      the node keys, nodes and colors.
 --
 
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 module GHC.Data.Graph.Color (
         module GHC.Data.Graph.Base,
@@ -180,7 +179,7 @@ colorScan_spin iterative triv spill graph
                         $ graph
 
         , ksTrivFound   <- map nodeId nsTrivFound
-        , graph2        <- foldr (\k g -> let Just g' = delNode k g
+        , graph2        <- foldr (\k g -> let g' = case delNode k g of { Just g' -> g'; _ -> panic "unexpected: unexpected value" }
                                           in  g')
                                 graph ksTrivFound
 
@@ -247,7 +246,7 @@ colorScan_spill iterative triv spill graph
         ksTriv ksSpill kksCoalesce
 
  = let  kSpill          = spill graph
-        Just graph'     = delNode kSpill graph
+        graph' = case delNode kSpill graph of { Just graph' -> graph'; _ -> panic "unexpected: unexpected value" }
    in   colorScan_spin iterative triv spill graph'
                 ksTriv (kSpill : ksSpill) kksCoalesce
 
@@ -309,7 +308,7 @@ selectColor
 
 selectColor colors graph u
  = let  -- lookup the node
-        Just node       = lookupNode graph u
+        node = case lookupNode graph u of { Just node -> node; _ -> panic "unexpected: unexpected value" }
 
         -- lookup the available colors for the class of this node.
         colors_avail
@@ -319,8 +318,8 @@ selectColor colors graph u
 
         -- find colors we can't use because they're already being used
         --      by a node that conflicts with this one.
-        Just nsConflicts
-                        = sequence
+        nsConflicts     = (\case { Just ns -> ns; Nothing -> panic "selectColor: conflicts" })
+                        $ sequence
                         $ map (lookupNode graph)
                         $ nonDetEltsUniqSet
                         $ nodeConflicts node

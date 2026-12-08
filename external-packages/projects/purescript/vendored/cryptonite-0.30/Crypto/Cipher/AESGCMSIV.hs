@@ -206,4 +206,4 @@ buildTag mek ss iv = ecbEncrypt mek (tagInput ss iv)
 transformTag :: Bytes -> IV AES
 transformTag tag = toIV $ B.copyAndFreeze tag $ \ptr ->
     peekElemOff ptr 15 >>= pokeElemOff ptr 15 . (.|. (0x80 :: Word8))
-  where toIV bs = let Just iv = makeIV (bs :: Bytes) in iv
+  where toIV bs = let iv = case makeIV (bs :: Bytes) of { Just iv -> iv; _ -> error "peekElemOff: unexpected value" } in iv

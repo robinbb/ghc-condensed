@@ -27,6 +27,7 @@ import System.Environment
 import System.Exit
 import System.IO
 import System.IO.Unsafe (unsafePerformIO)
+import Prelude (error)
 
 any_failed :: IORef Bool
 any_failed = unsafePerformIO $ newIORef False
@@ -180,5 +181,5 @@ writeMod :: [String] -> IO ()
 writeMod src =
     writeFile (mod++".hs") $ unlines src
   where
-    Just modline = find ("module" `isPrefixOf`) src
-    Just (takeWhile (/=' ') -> mod) = stripPrefix "module " modline
+    modline = case find ("module" `isPrefixOf`) src of { Just modline -> modline; _ -> error "writeMod: unexpected value" }
+    mod = case stripPrefix "module " modline of { Just (takeWhile (/=' ') -> m) -> m; _ -> error "writeMod: unexpected value" }

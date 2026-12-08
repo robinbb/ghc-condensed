@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 module GHC.Cmm.Switch (
      SwitchTargets,
      mkSwitchTargets,
@@ -385,7 +384,7 @@ mkFlatSwitchPlan signed  Nothing _ (m:ms)
 
 -- If we have a default, we have to interleave segments that jump
 -- to the default between the maps
-mkFlatSwitchPlan signed (Just l) r ms = let ((_,p1):ps) = go r ms in (p1, ps)
+mkFlatSwitchPlan signed (Just l) r ms = let (p1, ps) = case go r ms of { (_,p1):ps -> (p1, ps); _ -> panic "mkFlatSwitchPlan: unexpected value" } in (p1, ps)
   where
     go (lo,hi) []
         | lo > hi = []
@@ -454,7 +453,7 @@ divideSL :: SeparatedList b a -> (SeparatedList b a, b, SeparatedList b a)
 divideSL (_,[]) = error "divideSL: Singleton SeparatedList"
 divideSL (p,xs) = ((p, xs1), m, (p', xs2))
   where
-    (xs1, (m,p'):xs2) = splitAt (length xs `div` 2) xs
+    (xs1, m, p', xs2) = case splitAt (length xs `div` 2) xs of { (xs1, (m,p'):xs2) -> (xs1, m, p', xs2); _ -> panic "divideSL: unexpected value" }
 
 --
 -- Other Utilities

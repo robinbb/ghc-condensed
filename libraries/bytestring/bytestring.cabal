@@ -143,7 +143,7 @@ library
                    Data.ByteString.Utils.ByteOrder
                    Data.ByteString.Utils.UnalignedAccess
 
-  ghc-options:     -Wall -fwarn-tabs -Wincomplete-uni-patterns
+  ghc-options:     -Wall -fwarn-tabs
                    -optP-Wall -optP-Werror=undef
                    -O2
                    -fmax-simplifier-iterations=10

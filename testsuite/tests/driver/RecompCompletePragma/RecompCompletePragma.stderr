@@ -1,31 +1,26 @@
-RecompCompletePragmaB.hs:12:14: warning: [GHC-62161] [-Wincomplete-uni-patterns (in -Wall)]
+RecompCompletePragmaB.hs:12:16: warning: [GHC-62161] [-Wincomplete-record-updates (in -Wall)]
     Pattern match(es) are non-exhaustive
-    In a lambda abstraction:
-        Patterns of type ‘Int’ not matched: p where p is not one of {P}
+    In a record update:
+        Patterns of type ‘T’ not matched:
+            MkT _
+            MkU _
 
-RecompCompletePragmaB.hs:15:15: warning: [GHC-62161] [-Wincomplete-uni-patterns (in -Wall)]
+RecompCompletePragmaB.hs:15:17: warning: [GHC-62161] [-Wincomplete-record-updates (in -Wall)]
     Pattern match(es) are non-exhaustive
-    In a lambda abstraction:
-        Patterns of type ‘Bool’ not matched:
-            GHC.Internal.Types.False
-            True
+    In a record update:
+        Patterns of type ‘T’ not matched:
+            MkT _
+            MkU _
 
-RecompCompletePragmaB.hs:15:15: warning: [GHC-62161] [-Wincomplete-uni-patterns (in -Wall)]
+RecompCompletePragmaB.hs:15:17: warning: [GHC-62161] [-Wincomplete-record-updates (in -Wall)]
     Pattern match(es) are non-exhaustive
-    In a lambda abstraction:
-        Patterns of type ‘Bool’ not matched:
-            GHC.Internal.Types.False
-            True
+    In a record update: Patterns of type ‘T’ not matched: P _
 
-RecompCompletePragmaB.hs:12:14: warning: [GHC-62161] [-Wincomplete-uni-patterns (in -Wall)]
+RecompCompletePragmaB.hs:12:16: warning: [GHC-62161] [-Wincomplete-record-updates (in -Wall)]
     Pattern match(es) are non-exhaustive
-    In a lambda abstraction:
-        Patterns of type ‘Int’ not matched: p where p is not one of {P}
+    In a record update: Patterns of type ‘T’ not matched: Q _
 
-RecompCompletePragmaB.hs:15:15: warning: [GHC-62161] [-Wincomplete-uni-patterns (in -Wall)]
+RecompCompletePragmaB.hs:15:17: warning: [GHC-62161] [-Wincomplete-record-updates (in -Wall)]
     Pattern match(es) are non-exhaustive
-    In a lambda abstraction:
-        Patterns of type ‘Bool’ not matched:
-            GHC.Internal.Types.False
-            True
+    In a record update: Patterns of type ‘T’ not matched: P _
 

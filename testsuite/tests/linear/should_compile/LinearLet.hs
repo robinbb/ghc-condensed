@@ -2,9 +2,10 @@
 
 module LinearLet where
 
-import Data.Maybe (Maybe(Just))
+import Data.Maybe (Maybe(Just, Nothing))
 
 import GHC.Types
+import Prelude (error)
 
 f :: a -> a
 f x = let %1 y = x in y
@@ -27,7 +28,7 @@ h' x = y
   where y = x
 
 i :: Maybe a %1 -> a
-i x = let %1 !(Just y) = x in y
+i x = let %1 !y = case x of { Just y' -> y'; Nothing -> error "i: unexpected value" } in y
 
 j :: (a, b) %1 -> (b, a)
 j x = let !(y, z) = x in (z, y)

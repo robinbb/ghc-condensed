@@ -1,5 +1,6 @@
 {-# LANGUAGE TupleSections #-}
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (map, words, zipWith3)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (flip, ($), (.))
@@ -28,19 +29,19 @@ import GHC.Data.FastString
 
 -- Build IDs. use mkTemplateLocal, more predictable than proper uniques
 go, go2, x, d, n, y, z, scrutf, scruta :: Id
-[go, go2, x,d, n, y, z, scrutf, scruta, f] = mkTestIds
-    (words "go go2 x d n y z scrutf scruta f")
-    [ mkVisFunTysMany [intTy, intTy] intTy
-    , mkVisFunTysMany [intTy, intTy] intTy
-    , intTy
-    , mkVisFunTysMany [intTy] intTy
-    , mkVisFunTysMany [intTy] intTy
-    , intTy
-    , intTy
-    , mkVisFunTysMany [boolTy] boolTy
-    , boolTy
-    , mkVisFunTysMany [intTy, intTy] intTy -- protoypical external function
-    ]
+(go, go2, x, d, n, y, z, scrutf, scruta, f) = (\case { [go, go2, x,d, n, y, z, scrutf, scruta, f] -> (go, go2, x, d, n, y, z, scrutf, scruta, f); _ -> error "go: unexpected value" }) $ mkTestIds
+                                                                                                                                                (words "go go2 x d n y z scrutf scruta f")
+                                                                                                                                                [ mkVisFunTysMany [intTy, intTy] intTy
+                                                                                                                                                , mkVisFunTysMany [intTy, intTy] intTy
+                                                                                                                                                , intTy
+                                                                                                                                                , mkVisFunTysMany [intTy] intTy
+                                                                                                                                                , mkVisFunTysMany [intTy] intTy
+                                                                                                                                                , intTy
+                                                                                                                                                , intTy
+                                                                                                                                                , mkVisFunTysMany [boolTy] boolTy
+                                                                                                                                                , boolTy
+                                                                                                                                                , mkVisFunTysMany [intTy, intTy] intTy -- protoypical external function
+                                                                                                                                                ]
 
 exprs :: [(String, CoreExpr)]
 exprs =

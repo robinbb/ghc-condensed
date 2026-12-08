@@ -26,7 +26,7 @@
 module Data.MonoTraversable where
 
 import Data.Eq ((==))
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
 import           Control.Applicative
 import           Control.Category
@@ -1352,25 +1352,27 @@ class MonoFunctor mono => MonoComonad mono where
 
 -- Not Comonad
 instance MonoComonad (ViewL a) where
-    oextract ~(x :< _) = x
+    oextract w = case w of { x :< _ -> x; _ -> error "oextract: unexpected value" }
     {-# INLINE oextract #-}
-    oextend f w@(~(_ :< xxs)) =
+    oextend f w =
         f w :< case Seq.viewl xxs of
                  EmptyL -> Seq.empty
                  xs     -> case oextend f xs of
                              EmptyL  -> Seq.empty
                              y :< ys -> y Seq.<| ys
+      where xxs = case w of { _ :< s -> s; _ -> error "oextend: unexpected value" }
 
 instance MonoComonad (ViewR a) where
-    oextract ~(_ :> x) = x
+    oextract w = case w of { _ :> x -> x; _ -> error "oextract: unexpected value" }
     {-# INLINE oextract #-}
-    oextend f w@(~(xxs :> _)) =
+    oextend f w =
         (case Seq.viewr xxs of
            EmptyR -> Seq.empty
            xs     -> case oextend f xs of
                        EmptyR  -> Seq.empty
                        ys :> y -> ys Seq.|> y
         ) :> f w
+      where xxs = case w of { s :> _ -> s; _ -> error "oextend: unexpected value" }
 
 -- | Containers which, when two values are combined, the combined length is no
 -- less than the larger of the two inputs. In code:

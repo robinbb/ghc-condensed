@@ -2,7 +2,6 @@
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE OverloadedStrings #-}
 
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 module Linters.Common where
 
@@ -188,9 +187,9 @@ gitDiffTree d ref = do
         sanityCheck = n > 0 && T.length k == n
 
         n = T.length cols
-        (mode',mode:tmp') = splitAt n $ T.split (==' ') l''
-        (oid',[oid,k]) = splitAt n tmp'
-        [l'',fp] = T.split (=='\t') l'
+        (mode', mode, tmp') = case splitAt n $ T.split (==' ') l'' of { (mode',mode:tmp') -> (mode', mode, tmp'); _ -> error "parseDtLine: unexpected value" }
+        (oid', oid, k) = case splitAt n tmp' of { (oid',[oid,k]) -> (oid', oid, k); _ -> error "parseDtLine: unexpected value" }
+        (l'', fp) = case T.split (=='\t') l' of { [l'',fp] -> (l'', fp); _ -> error "parseDtLine: unexpected value" }
         (cols,l') = T.span (==':') l
 
 gitDiffTreePatch :: FilePath -> GitRef -> Text -> Sh Text

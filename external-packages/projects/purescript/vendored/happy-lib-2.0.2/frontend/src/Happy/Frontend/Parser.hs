@@ -324,13 +324,13 @@ happyReduction_5 (happy_x_6 `HappyStk`
 	happy_x_2 `HappyStk`
 	happy_x_1 `HappyStk`
 	happyRest)
-	 = let { !((TokenInfo happy_var_1 TokId)) = happyOutTok happy_x_1 } in 
+	 = case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) ->
 	case happyOut8 happy_x_2 of { (HappyWrap8 happy_var_2) -> 
-	let { !((TokenInfo happy_var_4 TokCodeQuote)) = happyOutTok happy_x_4 } in 
+	case happyOutTok happy_x_4 of { (TokenInfo happy_var_4 TokCodeQuote) ->
 	case happyOut10 happy_x_6 of { (HappyWrap10 happy_var_6) -> 
 	happyIn7
 		 (Rule happy_var_1 happy_var_2 happy_var_6 (Just happy_var_4)
-	) `HappyStk` happyRest}}
+	) `HappyStk` happyRest}; _ -> notHappyAtAll}}; _ -> notHappyAtAll}
 
 happyReduce_6 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_6 = happyReduce 7# 3# happyReduction_6
@@ -342,13 +342,13 @@ happyReduction_6 (happy_x_7 `HappyStk`
 	happy_x_2 `HappyStk`
 	happy_x_1 `HappyStk`
 	happyRest)
-	 = let { !((TokenInfo happy_var_1 TokId)) = happyOutTok happy_x_1 } in 
+	 = case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) ->
 	case happyOut8 happy_x_2 of { (HappyWrap8 happy_var_2) -> 
-	let { !((TokenInfo happy_var_4 TokCodeQuote)) = happyOutTok happy_x_4 } in 
+	case happyOutTok happy_x_4 of { (TokenInfo happy_var_4 TokCodeQuote) ->
 	case happyOut10 happy_x_7 of { (HappyWrap10 happy_var_7) -> 
 	happyIn7
 		 (Rule happy_var_1 happy_var_2 happy_var_7 (Just happy_var_4)
-	) `HappyStk` happyRest}}
+	) `HappyStk` happyRest}; _ -> notHappyAtAll}}; _ -> notHappyAtAll}
 
 happyReduce_7 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_7 = happyReduce 4# 3# happyReduction_7
@@ -357,12 +357,12 @@ happyReduction_7 (happy_x_4 `HappyStk`
 	happy_x_2 `HappyStk`
 	happy_x_1 `HappyStk`
 	happyRest)
-	 = let { !((TokenInfo happy_var_1 TokId)) = happyOutTok happy_x_1 } in 
+	 = case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) ->
 	case happyOut8 happy_x_2 of { (HappyWrap8 happy_var_2) -> 
 	case happyOut10 happy_x_4 of { (HappyWrap10 happy_var_4) -> 
 	happyIn7
 		 (Rule happy_var_1 happy_var_2 happy_var_4 Nothing
-	) `HappyStk` happyRest}}
+	) `HappyStk` happyRest}}; _ -> notHappyAtAll}
 
 happyReduce_8 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_8 = happySpecReduce_3  4# happyReduction_8
@@ -383,10 +383,10 @@ happyReduction_9  =  happyIn8
 happyReduce_10 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_10 = happySpecReduce_1  5# happyReduction_10
 happyReduction_10 happy_x_1
-	 =  let { !((TokenInfo happy_var_1 TokId)) = happyOutTok happy_x_1 } in 
+	 =  case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) ->
 	happyIn9
 		 ([happy_var_1]
-	)
+	); _ -> notHappyAtAll}
 
 happyReduce_11 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_11 = happySpecReduce_3  5# happyReduction_11
@@ -394,10 +394,10 @@ happyReduction_11 happy_x_3
 	happy_x_2
 	happy_x_1
 	 =  case happyOut9 happy_x_1 of { (HappyWrap9 happy_var_1) -> 
-	let { !((TokenInfo happy_var_3 TokId)) = happyOutTok happy_x_3 } in 
+	case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokId) ->
 	happyIn9
 		 (happy_var_3 : happy_var_1
-	)}
+	); _ -> notHappyAtAll}}
 
 happyReduce_12 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_12 = happySpecReduce_3  6# happyReduction_12
@@ -427,8 +427,8 @@ happyReduction_14 (happy_x_4 `HappyStk`
 	happyRest) tk
 	 = happyThen ((case happyOut13 happy_x_1 of { (HappyWrap13 happy_var_1) -> 
 	case happyOut16 happy_x_2 of { (HappyWrap16 happy_var_2) -> 
-	let { !((TokenInfo happy_var_3 TokCodeQuote)) = happyOutTok happy_x_3 } in 
-	( lineP >>= \l -> return (Prod happy_var_1 happy_var_3 l happy_var_2))}})
+	case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokCodeQuote) ->
+	( lineP >>= \l -> return (Prod happy_var_1 happy_var_3 l happy_var_2)); _ -> notHappyAtAll}}})
 	) (\r -> happyReturn (happyIn11 r))
 
 happyReduce_15 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
@@ -439,17 +439,17 @@ happyReduction_15 (happy_x_3 `HappyStk`
 	happyRest) tk
 	 = happyThen ((case happyOut13 happy_x_1 of { (HappyWrap13 happy_var_1) -> 
 	case happyOut16 happy_x_2 of { (HappyWrap16 happy_var_2) -> 
-	let { !((TokenInfo happy_var_3 TokCodeQuote)) = happyOutTok happy_x_3 } in 
-	( lineP >>= \l -> return (Prod happy_var_1 happy_var_3 l happy_var_2))}})
+	case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokCodeQuote) ->
+	( lineP >>= \l -> return (Prod happy_var_1 happy_var_3 l happy_var_2)); _ -> notHappyAtAll}}})
 	) (\r -> happyReturn (happyIn11 r))
 
 happyReduce_16 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_16 = happySpecReduce_1  8# happyReduction_16
 happyReduction_16 happy_x_1
-	 =  let { !((TokenInfo happy_var_1 TokId)) = happyOutTok happy_x_1 } in 
+	 =  case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) ->
 	happyIn12
 		 (App happy_var_1 []
-	)
+	); _ -> notHappyAtAll}
 
 happyReduce_17 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_17 = happyReduce 4# 8# happyReduction_17
@@ -458,11 +458,11 @@ happyReduction_17 (happy_x_4 `HappyStk`
 	happy_x_2 `HappyStk`
 	happy_x_1 `HappyStk`
 	happyRest)
-	 = let { !((TokenInfo happy_var_1 TokId)) = happyOutTok happy_x_1 } in 
+	 = case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) ->
 	case happyOut15 happy_x_3 of { (HappyWrap15 happy_var_3) -> 
 	happyIn12
 		 (App happy_var_1 (reverse happy_var_3)
-	) `HappyStk` happyRest}
+	) `HappyStk` happyRest}; _ -> notHappyAtAll}
 
 happyReduce_18 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_18 = happySpecReduce_1  9# happyReduction_18
@@ -519,10 +519,10 @@ happyReduce_24 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> H
 happyReduce_24 = happySpecReduce_2  12# happyReduction_24
 happyReduction_24 happy_x_2
 	happy_x_1
-	 =  let { !((TokenInfo happy_var_2 TokId)) = happyOutTok happy_x_2 } in 
+	 =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokId) ->
 	happyIn16
 		 (PrecId happy_var_2
-	)
+	); _ -> notHappyAtAll}
 
 happyReduce_25 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_25 = happySpecReduce_1  12# happyReduction_25
@@ -559,10 +559,10 @@ happyReduce_29 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> H
 happyReduce_29 = happySpecReduce_2  14# happyReduction_29
 happyReduction_29 happy_x_2
 	happy_x_1
-	 =  let { !((TokenInfo happy_var_2 TokCodeQuote)) = happyOutTok happy_x_2 } in 
+	 =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) ->
 	happyIn18
 		 (TokenType happy_var_2
-	)
+	); _ -> notHappyAtAll}
 
 happyReduce_30 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_30 = happySpecReduce_2  14# happyReduction_30
@@ -578,22 +578,22 @@ happyReduce_31 = happySpecReduce_3  14# happyReduction_31
 happyReduction_31 happy_x_3
 	happy_x_2
 	happy_x_1
-	 =  let { !((TokenInfo happy_var_2 TokId)) = happyOutTok happy_x_2 } in 
+	 =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokId) ->
 	case happyOut19 happy_x_3 of { (HappyWrap19 happy_var_3) -> 
 	happyIn18
 		 (TokenName happy_var_2 happy_var_3 False
-	)}
+	)}; _ -> notHappyAtAll}
 
 happyReduce_32 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_32 = happySpecReduce_3  14# happyReduction_32
 happyReduction_32 happy_x_3
 	happy_x_2
 	happy_x_1
-	 =  let { !((TokenInfo happy_var_2 TokId)) = happyOutTok happy_x_2 } in 
+	 =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokId) ->
 	case happyOut19 happy_x_3 of { (HappyWrap19 happy_var_3) -> 
 	happyIn18
 		 (TokenName happy_var_2 happy_var_3 True
-	)}
+	)}; _ -> notHappyAtAll}
 
 happyReduce_33 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_33 = happySpecReduce_1  14# happyReduction_33
@@ -607,31 +607,31 @@ happyReduce_34 = happySpecReduce_3  14# happyReduction_34
 happyReduction_34 happy_x_3
 	happy_x_2
 	happy_x_1
-	 =  let { !((TokenInfo happy_var_2 TokCodeQuote)) = happyOutTok happy_x_2 } in 
-	let { !((TokenInfo happy_var_3 TokCodeQuote)) = happyOutTok happy_x_3 } in 
+	 =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) ->
+	case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokCodeQuote) ->
 	happyIn18
 		 (TokenLexer happy_var_2 happy_var_3
-	)
+	); _ -> notHappyAtAll}; _ -> notHappyAtAll}
 
 happyReduce_35 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_35 = happySpecReduce_2  14# happyReduction_35
 happyReduction_35 happy_x_2
 	happy_x_1
-	 =  let { !((TokenInfo happy_var_2 TokCodeQuote)) = happyOutTok happy_x_2 } in 
+	 =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) ->
 	happyIn18
 		 (TokenMonad "()" happy_var_2 "Prelude.>>=" "Prelude.return"
-	)
+	); _ -> notHappyAtAll}
 
 happyReduce_36 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_36 = happySpecReduce_3  14# happyReduction_36
 happyReduction_36 happy_x_3
 	happy_x_2
 	happy_x_1
-	 =  let { !((TokenInfo happy_var_2 TokCodeQuote)) = happyOutTok happy_x_2 } in 
-	let { !((TokenInfo happy_var_3 TokCodeQuote)) = happyOutTok happy_x_3 } in 
+	 =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) ->
+	case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokCodeQuote) ->
 	happyIn18
 		 (TokenMonad happy_var_2 happy_var_3 "Prelude.>>=" "Prelude.return"
-	)
+	); _ -> notHappyAtAll}; _ -> notHappyAtAll}
 
 happyReduce_37 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_37 = happyReduce 4# 14# happyReduction_37
@@ -640,12 +640,12 @@ happyReduction_37 (happy_x_4 `HappyStk`
 	happy_x_2 `HappyStk`
 	happy_x_1 `HappyStk`
 	happyRest)
-	 = let { !((TokenInfo happy_var_2 TokCodeQuote)) = happyOutTok happy_x_2 } in 
-	let { !((TokenInfo happy_var_3 TokCodeQuote)) = happyOutTok happy_x_3 } in 
-	let { !((TokenInfo happy_var_4 TokCodeQuote)) = happyOutTok happy_x_4 } in 
+	 = case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) ->
+	case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokCodeQuote) ->
+	case happyOutTok happy_x_4 of { (TokenInfo happy_var_4 TokCodeQuote) ->
 	happyIn18
 		 (TokenMonad "()" happy_var_2 happy_var_3 happy_var_4
-	) `HappyStk` happyRest
+	); _ -> notHappyAtAll}; _ -> notHappyAtAll}; _ -> notHappyAtAll} `HappyStk` happyRest
 
 happyReduce_38 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_38 = happyReduce 5# 14# happyReduction_38
@@ -655,13 +655,13 @@ happyReduction_38 (happy_x_5 `HappyStk`
 	happy_x_2 `HappyStk`
 	happy_x_1 `HappyStk`
 	happyRest)
-	 = let { !((TokenInfo happy_var_2 TokCodeQuote)) = happyOutTok happy_x_2 } in 
-	let { !((TokenInfo happy_var_3 TokCodeQuote)) = happyOutTok happy_x_3 } in 
-	let { !((TokenInfo happy_var_4 TokCodeQuote)) = happyOutTok happy_x_4 } in 
-	let { !((TokenInfo happy_var_5 TokCodeQuote)) = happyOutTok happy_x_5 } in 
+	 = case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) ->
+	case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokCodeQuote) ->
+	case happyOutTok happy_x_4 of { (TokenInfo happy_var_4 TokCodeQuote) ->
+	case happyOutTok happy_x_5 of { (TokenInfo happy_var_5 TokCodeQuote) ->
 	happyIn18
 		 (TokenMonad happy_var_2 happy_var_3 happy_var_4 happy_var_5
-	) `HappyStk` happyRest
+	); _ -> notHappyAtAll}; _ -> notHappyAtAll}; _ -> notHappyAtAll}; _ -> notHappyAtAll} `HappyStk` happyRest
 
 happyReduce_39 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_39 = happySpecReduce_2  14# happyReduction_39
@@ -694,56 +694,56 @@ happyReduce_42 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> H
 happyReduce_42 = happySpecReduce_2  14# happyReduction_42
 happyReduction_42 happy_x_2
 	happy_x_1
-	 =  let { !((TokenNum happy_var_2  TokNum)) = happyOutTok happy_x_2 } in 
+	 =  case happyOutTok happy_x_2 of { (TokenNum happy_var_2  TokNum) ->
 	happyIn18
 		 (TokenExpect happy_var_2
-	)
+	); _ -> notHappyAtAll}
 
 happyReduce_43 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_43 = happySpecReduce_2  14# happyReduction_43
 happyReduction_43 happy_x_2
 	happy_x_1
-	 =  let { !((TokenInfo happy_var_2 TokCodeQuote)) = happyOutTok happy_x_2 } in 
+	 =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) ->
 	happyIn18
 		 (TokenError happy_var_2
-	)
+	); _ -> notHappyAtAll}
 
 happyReduce_44 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_44 = happySpecReduce_2  14# happyReduction_44
 happyReduction_44 happy_x_2
 	happy_x_1
-	 =  let { !((TokenInfo happy_var_2 TokId)) = happyOutTok happy_x_2 } in 
+	 =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokId) ->
 	happyIn18
 		 (TokenErrorHandlerType happy_var_2
-	)
+	); _ -> notHappyAtAll}
 
 happyReduce_45 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_45 = happySpecReduce_2  14# happyReduction_45
 happyReduction_45 happy_x_2
 	happy_x_1
-	 =  let { !((TokenInfo happy_var_2 TokCodeQuote)) = happyOutTok happy_x_2 } in 
+	 =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) ->
 	happyIn18
 		 (TokenAttributetype happy_var_2
-	)
+	); _ -> notHappyAtAll}
 
 happyReduce_46 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_46 = happySpecReduce_3  14# happyReduction_46
 happyReduction_46 happy_x_3
 	happy_x_2
 	happy_x_1
-	 =  let { !((TokenInfo happy_var_2 TokId)) = happyOutTok happy_x_2 } in 
-	let { !((TokenInfo happy_var_3 TokCodeQuote)) = happyOutTok happy_x_3 } in 
+	 =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokId) ->
+	case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokCodeQuote) ->
 	happyIn18
 		 (TokenAttribute happy_var_2 happy_var_3
-	)
+	); _ -> notHappyAtAll}; _ -> notHappyAtAll}
 
 happyReduce_47 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_47 = happySpecReduce_1  15# happyReduction_47
 happyReduction_47 happy_x_1
-	 =  let { !((TokenInfo happy_var_1 TokId)) = happyOutTok happy_x_1 } in 
+	 =  case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) ->
 	happyIn19
 		 (Just happy_var_1
-	)
+	); _ -> notHappyAtAll}
 
 happyReduce_48 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_48 = happySpecReduce_0  15# happyReduction_48
@@ -773,21 +773,21 @@ happyReduce_51 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> H
 happyReduce_51 = happySpecReduce_2  17# happyReduction_51
 happyReduction_51 happy_x_2
 	happy_x_1
-	 =  let { !((TokenInfo happy_var_1 TokId)) = happyOutTok happy_x_1 } in 
-	let { !((TokenInfo happy_var_2 TokCodeQuote)) = happyOutTok happy_x_2 } in 
+	 =  case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) ->
+	case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) ->
 	happyIn21
 		 ((happy_var_1,happy_var_2)
-	)
+	); _ -> notHappyAtAll}; _ -> notHappyAtAll}
 
 happyReduce_52 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_52 = happySpecReduce_2  18# happyReduction_52
 happyReduction_52 happy_x_2
 	happy_x_1
-	 =  let { !((TokenInfo happy_var_1 TokId)) = happyOutTok happy_x_1 } in 
+	 =  case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) ->
 	case happyOut22 happy_x_2 of { (HappyWrap22 happy_var_2) -> 
 	happyIn22
 		 (happy_var_1 : happy_var_2
-	)}
+	)}; _ -> notHappyAtAll}
 
 happyReduce_53 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_53 = happySpecReduce_0  18# happyReduction_53
@@ -798,10 +798,10 @@ happyReduction_53  =  happyIn22
 happyReduce_54 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_54 = happySpecReduce_1  19# happyReduction_54
 happyReduction_54 happy_x_1
-	 =  let { !((TokenInfo happy_var_1 TokCodeQuote)) = happyOutTok happy_x_1 } in 
+	 =  case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokCodeQuote) ->
 	happyIn23
 		 (Just happy_var_1
-	)
+	); _ -> notHappyAtAll}
 
 happyReduce_55 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_55 = happySpecReduce_0  19# happyReduction_55

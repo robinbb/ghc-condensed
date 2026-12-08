@@ -142,7 +142,7 @@ spec = describe "Data.Conduit.Text" $ do
                     (inner .| CL.map Right)
                     (\e -> C.yield $ Left e)
 
-            let Right res = runIdentity $ runCatchT $ runConduit $ C.yield badBS .| (,)
+            let res = (\case { Right res -> res; _ -> error "spec: unexpected value" }) $ runIdentity $ runCatchT $ runConduit $ C.yield badBS .| (,)
                         <$> (grabExceptions (CT.decode CT.utf8) .| CL.consume)
                         <*> CL.consume
 
@@ -159,7 +159,7 @@ spec = describe "Data.Conduit.Text" $ do
                     (inner .| CL.map Right)
                     (\e -> C.yield $ Left e)
 
-            let Right res = runIdentity $ runCatchT $ runConduit $
+            let res = (\case { Right res -> res; _ -> error "spec: unexpected value" }) $ runIdentity $ runCatchT $ runConduit $
                   mapM_ C.yield badBS .| (,)
                         <$> (grabExceptions CT.decodeUtf8 .| CL.consume)
                         <*> CL.consume

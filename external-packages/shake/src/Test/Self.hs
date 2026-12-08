@@ -17,6 +17,7 @@ import Control.Monad.Extra
 import Data.Char
 import Data.List.Extra
 import System.Info.Extra
+import Prelude (error)
 
 
 newtype GhcPkg = GhcPkg () deriving (Show,Typeable,Eq,Hashable,Binary,NFData)
@@ -66,13 +67,14 @@ main = testBuild (notCI . defaultTest) $ do
         xs <- filterM (doesFileExist . (\x -> shakeRoot </> "src" </> x) . fixPaths . moduleToFile "hs") xs
         writeFileLines out xs
 
-    ["**/*.o","**/*.hi"] &%> \[out,_] -> do
-        deps <- readFileLines $ out -<.> "deps"
-        let hs = shakeRoot </> "src" </> fixPaths (out -<.> "hs")
-        need $ hs : map (moduleToFile "hi") deps
-        ghc ["-c",hs,"-i" ++ shakeRoot </> "src","-main-is","Run.main"
-            ,"-hide-all-packages","-outputdir=."
-            ,"-DPORTABLE"] -- to test one CPP branch
+    ["**/*.o","**/*.hi"] &%> \case [out,_] -> do
+                                    deps <- readFileLines $ out -<.> "deps"
+                                    let hs = shakeRoot </> "src" </> fixPaths (out -<.> "hs")
+                                    need $ hs : map (moduleToFile "hi") deps
+                                    ghc ["-c",hs,"-i" ++ shakeRoot </> "src","-main-is","Run.main"
+                                        ,"-hide-all-packages","-outputdir=."
+                                        ,"-DPORTABLE"]
+                                   _ -> error "main: unexpected value" -- to test one CPP branch
 
     ".pkgs" %> \out -> do
         src <- readFile' $ shakeRoot </> "shake.cabal"

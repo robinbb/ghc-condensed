@@ -26,10 +26,13 @@ f'' :: Eq b => (forall a. F (Eq a) => f a -> Bool) -> f b -> Bool
 f'' = f'
 
 -- checks
-test' y = f' (\ (Just x) -> x /= x) y
+test' y = f' (\case (Just x) -> x /= x
+                    _ -> error "test': unexpected value") y
 
 -- fails
-test y = f (\ (Just x) -> x /= x) y
+test y = f (\case (Just x) -> x /= x
+                  _ -> error "test: unexpected value") y
 
 -- fails too, unsurprisingly
-test'' y = f'' (\ (Just x) -> x /= x) y
+test'' y = f'' (\case (Just x) -> x /= x
+                      _ -> error "test'': unexpected value") y

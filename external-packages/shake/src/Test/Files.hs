@@ -2,6 +2,7 @@
 module Test.Files(main) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($), (.))
@@ -27,22 +28,25 @@ main = testBuild test $ do
         b  <- readFileLines "B"
         writeFileLines out $ a1 ++ b
 
-    ["A1", "A2"] &%> \[o1, o2] -> do
-        writeFileLines o1 ["This is", "A1"]
-        writeFileLines o2 ["This is", "A2"]
+    ["A1", "A2"] &%> \case [o1, o2] -> do
+                            writeFileLines o1 ["This is", "A1"]
+                            writeFileLines o2 ["This is", "A2"]
+                           _ -> error "main: unexpected value"
 
     "B" %> \out ->
         writeFileLines out ["This is", "B"]
 
-    ["even.txt","odd.txt"] &?%> \[evens,odds] -> do
-        src <- readFileLines "numbers.txt"
-        let (es,os) = partition even $ map read src
-        writeFileLines evens $ map show es
-        writeFileLines odds  $ map show os
+    ["even.txt","odd.txt"] &?%> \case [evens,odds] -> do
+                                       src <- readFileLines "numbers.txt"
+                                       let (es,os) = partition even $ map read src
+                                       writeFileLines evens $ map show es
+                                       writeFileLines odds  $ map show os
+                                      _ -> error "main: unexpected value"
 
-    ["dir1/out.txt","dir2/out.txt"] &?%> \[a,b] -> do
-        writeFile' a "a"
-        writeFile' b "b"
+    ["dir1/out.txt","dir2/out.txt"] &?%> \case [a,b] -> do
+                                                writeFile' a "a"
+                                                writeFile' b "b"
+                                               _ -> error "main: unexpected value"
 
     ["or1.txt","or2.txt","or*.txt"] |%> \x ->
         writeFile' x x

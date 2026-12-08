@@ -869,7 +869,6 @@ data WarningFlag =
    | Opt_WarnDuplicateConstraints
    | Opt_WarnRedundantConstraints
    | Opt_WarnHiShadows
-   | Opt_WarnIncompleteUniPatterns
    | Opt_WarnIncompletePatternsRecUpd
    | Opt_WarnOverflowedLiterals
    | Opt_WarnEmptyEnumerations
@@ -997,7 +996,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnHiShadows                               -> "hi-shadowing" :| []
   Opt_WarnImplicitKindVars                        -> "implicit-kind-vars" :| []
   Opt_WarnIncompletePatternsRecUpd                -> "incomplete-record-updates" :| []
-  Opt_WarnIncompleteUniPatterns                   -> "incomplete-uni-patterns" :| []
   Opt_WarnInlineRuleShadowing                     -> "inline-rule-shadowing" :| []
   Opt_WarnIdentities                              -> "identities" :| []
   Opt_WarnMissingFields                           -> "missing-fields" :| []
@@ -1248,7 +1246,6 @@ minusWallOpts
         Opt_WarnMissingPatternSynonymSignatures,
         Opt_WarnUnusedRecordWildcards,
         Opt_WarnRedundantRecordWildcards,
-        Opt_WarnIncompleteUniPatterns,
         Opt_WarnIncompletePatternsRecUpd,
         Opt_WarnIncompleteExportWarnings,
         Opt_WarnIncompleteRecordSelectors,

@@ -4,7 +4,7 @@
 
 module ShouldCompile where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
 import Data.Int (Int)
 import Prelude (Num((+)))
@@ -27,11 +27,11 @@ g  d1 = case d1 of
 -- These ones were from Neil Mitchell
 -- no warning
 ex1 x = ss
-    where (_s:ss) = x
+    where ss = case x of { _s:ss' -> ss'; _ -> error "ex1: unexpected value" }
 
 -- no warning
-ex2 x = let (_s:ss) = x in ss
+ex2 x = let ss = case x of { _s:ss' -> ss'; _ -> error "ex2: unexpected value" } in ss
 
---    Warning: Pattern match(es) are non-exhaustive
---             In a case alternative: Patterns not matched: []
-ex3 x = case x of ~(_s:ss) -> ss
+-- no warning: the lazy match is a binding in the where
+ex3 x = ss
+    where ss = case x of { _s:ss' -> ss'; _ -> error "ex3: unexpected value" }

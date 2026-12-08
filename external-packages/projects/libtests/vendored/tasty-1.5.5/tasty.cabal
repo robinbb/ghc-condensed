@@ -94,5 +94,4 @@ library
   default-extensions:  CPP
   ghc-options:
     -Wall
-    -Wno-incomplete-uni-patterns
     -Wcompat

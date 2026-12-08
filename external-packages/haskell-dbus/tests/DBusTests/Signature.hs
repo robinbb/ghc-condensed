@@ -16,6 +16,7 @@ module DBusTests.Signature (test_Signature) where
 
 import Control.Monad ((>>=), (>>))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (concat, length, replicate, unzip, (++))
 import Data.Bool (Bool(False))
@@ -92,12 +93,12 @@ test_FormatSignature :: TestTree
 test_FormatSignature = testProperty "formatSignature" prop where
     prop = forAll gen_SignatureString check
     check (s, _) = let
-        Just sig = parseSignature s
+        sig = case parseSignature s of { Just sig -> sig; _ -> error "check: unexpected value" }
         in formatSignature sig == s
 
 test_IsAtom :: TestTree
 test_IsAtom = testCase "IsAtom" $ do
-    let Just sig = signature []
+    let sig = case signature [] of { Just sig -> sig; _ -> error "test_IsAtom: unexpected value" }
     assertAtom TypeSignature sig
 
 test_ShowType :: TestTree
@@ -172,5 +173,5 @@ gen_SignatureString = gen where
 instance Arbitrary Signature where
     arbitrary = do
         ts <- gen_SignatureTypes
-        let Just sig = signature ts
+        let sig = case signature ts of { Just sig -> sig; _ -> error "arbitrary: unexpected value" }
         return sig

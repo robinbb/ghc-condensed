@@ -41,6 +41,7 @@
 module System.Console.CmdArgs.Text(TextFormat(..), defaultWrap, Text(..), showText) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Tuple (fst, snd)
 import Data.Eq (Eq((/=), (==)))
@@ -110,7 +111,7 @@ showWrap width xs = unlines $ concatMap f xs
         f (Cols xs) = concat (zipWith pad ys xs ++ [z1]) : map (replicate n ' '++) zs
             where ys = fromJust $ lookup (length xs) cs
                   n = sum ys + length (takeWhile isSpace $ last xs)
-                  z1:zs = wrap1 (width - n) (last xs)
+                  (z1, zs) = case wrap1 (width - n) (last xs) of { z1:zs -> (z1, zs); _ -> error "z1: unexpected value" }
 
 
 wrap1 width x = ["" | null res] ++ res

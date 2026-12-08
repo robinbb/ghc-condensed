@@ -1,6 +1,5 @@
 {-# LANGUAGE TypeFamilies        #-}
 
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 {-
 (c) The University of Glasgow 2011
@@ -682,8 +681,8 @@ mkComp comp k f g
     --    Reason for k2=*: see Note [Handling kinds in a Rep instance]
     -- But we need to know which way round!
     k1_first = k_first == p_kind_var
-    [k_first,_,_,_,p] = tyConTyVars comp
-    Just p_kind_var = getTyVar_maybe (tyVarKind p)
+    (k_first, p) = case tyConTyVars comp of { [k_first,_,_,_,p] -> (k_first, p); _ -> panic "mkComp: unexpected value" }
+    p_kind_var = case getTyVar_maybe (tyVarKind p) of { Just p_kind_var -> p_kind_var; _ -> panic "mkComp: unexpected value" }
 
 -- Given the TyCons for each URec-related type synonym, check to see if the
 -- given type is an unlifted type that generics understands. If so, return

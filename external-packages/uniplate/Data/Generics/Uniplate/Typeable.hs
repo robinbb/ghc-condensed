@@ -37,6 +37,7 @@ import Data.Char (Char)
 import Data.Function (($), (.))
 import Data.Int (Int)
 import Prelude (Double, Float, Integer, Integral, asTypeOf)
+import Prelude (error)
 
 import Control.Arrow
 import Data.Generics.Uniplate.Operations
@@ -61,7 +62,8 @@ plateMore x = res
     where
         res = case asTypeOf (cast x) (Just $ strType $ fst res) of
                   Nothing -> plateAll x
-                  Just y -> (One y, \(One y) -> unsafeCoerce y)
+                  Just y -> (One y, \case (One y) -> unsafeCoerce y
+                                          _ -> error "res: unexpected value")
 
 
 -- | This class should be defined for each data type of interest.
@@ -78,7 +80,8 @@ plate x = (Zero, \_ -> x)
 -- | The field to the right may contain the target.
 (|+) :: (Typeable item, Typeable to, PlateAll item to) => Type (item -> from) to -> item -> Type from to
 (|+) (xs,x_) y = case plateMore y of
-                      (ys,y_) -> (Two xs ys,\(Two xs ys) -> x_ xs (y_ ys))
+                      (ys,y_) -> (Two xs ys,\case (Two xs ys) -> x_ xs (y_ ys)
+                                                  _ -> error "|+: unexpected value")
 
 -- | The field to the right /does not/ contain the target.
 --   This can be used as either an optimisation, or more commonly for excluding

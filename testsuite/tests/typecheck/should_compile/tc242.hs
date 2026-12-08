@@ -9,7 +9,8 @@ f1 (x:xs) = xs ++ [ x :: a ]   -- OK
 f1 _ = error "f1: unexpected argument"
 
 f2 :: forall a. [a] -> [a]
-f2 = \(x:xs) -> xs ++ [ x :: a ]   -- OK
+f2 = \case (x:xs) -> xs ++ [ x :: a ]
+           _ -> error "f2: unexpected value"   -- OK
 
 -- This pair is a cut-down version of #2030
 isSafe alts = isSafeAlts alts

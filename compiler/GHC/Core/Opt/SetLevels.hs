@@ -1,6 +1,5 @@
 {-# LANGUAGE PatternSynonyms #-}
 
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 {-
 (c) The GRASP/AQUA Project, Glasgow University, 1992-1998
@@ -461,7 +460,7 @@ lvlCase env scrut_fvs scrut' case_bndr ty alts
        ; return (Case scrut' (TB case_bndr' (FloatMe dest_lvl)) ty' [alt']) }
 
   | otherwise     -- Stays put
-  = do { let (alts_env1, [case_bndr']) = substAndLvlBndrs NonRecursive env incd_lvl [case_bndr]
+  = do { let (alts_env1, case_bndr') = case substAndLvlBndrs NonRecursive env incd_lvl [case_bndr] of { (alts_env1, [case_bndr']) -> (alts_env1, case_bndr'); _ -> panic "lvlCase: unexpected value" }
              alts_env = extendCaseBndrEnv alts_env1 case_bndr scrut'
        ; alts' <- mapM (lvl_alt alts_env) alts
        ; return (Case scrut' case_bndr' ty' alts') }
@@ -720,7 +719,7 @@ lvlMFE env strict_ctxt ann_expr
                  -- cast using 'mkCanonicalCo'.
                  -- See Note [The canonical type of a RuntimeRep] in GHC.Core.Make.Box.
                  canon_co = mkCanonicalCo expr_ty  -- expr_ty ~R# fld_ty
-                 [bx_bndr, ubx_bndr, fld_bndr] = mkTemplateLocals [box_ty, expr_ty, fld_ty]
+                 (bx_bndr, ubx_bndr, fld_bndr) = case mkTemplateLocals [box_ty, expr_ty, fld_ty] of { [bx_bndr, ubx_bndr, fld_bndr] -> (bx_bndr, ubx_bndr, fld_bndr); _ -> panic "box_and_float: unexpected value" }
                  l1r       = incMinorLvlFrom rhs_env
                  float_rhs = mkLams abs_vars_w_lvls $
                              Case expr1 (stayPut l1r ubx_bndr) box_ty
@@ -1286,7 +1285,7 @@ lvlBind env (AnnNonRec bndr rhs)
   = -- No float
     do { rhs' <- lvlRhs env NonRecursive is_bot_lam mb_join_arity rhs
        ; let  bind_lvl        = incMinorLvl (le_ctxt_lvl env)
-              (env', [bndr']) = substAndLvlBndrs NonRecursive env bind_lvl [bndr]
+              (env', bndr') = case substAndLvlBndrs NonRecursive env bind_lvl [bndr] of { (env', [bndr']) -> (env', bndr'); _ -> panic "lvlBind: unexpected value" }
        ; return (NonRec bndr' rhs', env') }
 
   -- Otherwise we are going to float

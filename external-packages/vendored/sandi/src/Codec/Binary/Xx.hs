@@ -24,6 +24,7 @@ module Codec.Binary.Xx
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)
@@ -152,7 +153,7 @@ encode :: BS.ByteString -> BS.ByteString
 encode bs = first `BS.append` final
     where
         (first, rest) = xxEncodePart bs
-        Just final = xxEncodeFinal rest
+        final = case xxEncodeFinal rest of { Just final -> final; _ -> error "encode: unexpected value" }
 
 decode :: BS.ByteString -> Either (BS.ByteString, BS.ByteString) BS.ByteString
 decode bs = either

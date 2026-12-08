@@ -123,14 +123,15 @@ import Prelude (Num((*), (+)))
 import System.Environment (getArgs)
 import Control.Monad (forM_)
 
-main = getArgs >>= \[n] -> forM_ [1..read n] $ \i -> do
-  let
-    p0                              = take 10 [0..9+i] :: [Int]
-    condition [t,h,i,r,y,w,e,l,v,n] =
-      expand t h i r t y + 5 * expand t w e l v e ==
-      expand n i n e t y
-    condition _ = error "condition: unexpected argument"
-  putStr $ shows (filter condition $ permutations p0) "\n"
+main = getArgs >>= \case [n] -> forM_ [1..read n] $ \i -> do
+                          let
+                            p0                              = take 10 [0..9+i] :: [Int]
+                            condition [t,h,i,r,y,w,e,l,v,n] =
+                              expand t h i r t y + 5 * expand t w e l v e ==
+                              expand n i n e t y
+                            condition _ = error "condition: unexpected argument"
+                          putStr $ shows (filter condition $ permutations p0) "\n"
+                         _ -> error "main: unexpected value"
 
 expand a b c d e f = f + e*10 + d*100 + c*1000 + b*10000 + a*100000
                      :: Int

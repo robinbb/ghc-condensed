@@ -29,6 +29,7 @@ module Main where
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (all, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
@@ -1291,13 +1292,13 @@ testUriIsAbsolute :: String -> Assertion
 testUriIsAbsolute str =
     assertBool str (uriIsAbsolute uri)
     where
-    Just uri = parseURIReference str
+    uri = case parseURIReference str of { Just uri -> uri; _ -> error "testUriIsAbsolute: unexpected value" }
 
 testUriIsRelative :: String -> Assertion
 testUriIsRelative str =
     assertBool str (uriIsRelative uri)
     where
-    Just uri = parseURIReference str
+    uri = case parseURIReference str of { Just uri -> uri; _ -> error "testUriIsRelative: unexpected value" }
 
 testIsAbsolute = TF.testGroup "testIsAbsolute"
   [ TF.testCase "testIsAbsolute01" $ testUriIsAbsolute "http://google.com"
@@ -1417,9 +1418,9 @@ rel  = testRelativeSuite
 rfc  = testRFC2396Suite
 oddb = testOddballSuite
 
-(Just bu02) = parseURIReference "http://example/x/y/z"
-(Just ou02) = parseURIReference "../abc"
-(Just ru02) = parseURIReference "http://example/x/abc"
+bu02 = case parseURIReference "http://example/x/y/z" of { (Just bu02) -> bu02; _ -> error "bu02: unexpected value" }
+ou02 = case parseURIReference "../abc" of { (Just ou02) -> ou02; _ -> error "ou02: unexpected value" }
+ru02 = case parseURIReference "http://example/x/abc" of { (Just ru02) -> ru02; _ -> error "ru02: unexpected value" }
 -- fileuri = testURIReference "file:///C:/DEV/Haskell/lib/HXmlToolbox-3.01/examples/"
 
 cu02 = ou02 `relativeTo` bu02

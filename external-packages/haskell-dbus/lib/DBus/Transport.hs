@@ -469,7 +469,7 @@ catchIOException addr io = do
 
 address_ :: String -> [(String, String)] -> Address
 address_ method params = addr where
-    Just addr = address method (Map.fromList params)
+    addr = case address method (Map.fromList params) of { Just addr -> addr; _ -> error "address_: unexpected value" }
 
 setPort :: PortNumber -> AddrInfo -> AddrInfo
 setPort port info = case addrAddress info of

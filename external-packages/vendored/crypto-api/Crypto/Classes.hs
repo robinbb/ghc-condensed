@@ -634,7 +634,7 @@ modeUnCtr' :: BlockCipher k => (IV k -> IV k) -> k -> IV k -> B.ByteString -> (B
 modeUnCtr' f k iv msg =
        let fa (st,IV iv) c 
               | B.null st = fa (encryptBlock k iv, f (IV iv)) c
-              | otherwise = let Just (s,nst) = B.uncons st in ((nst,IV iv),xor c s)
+              | otherwise = let (s, nst) = case B.uncons st of { Just (s,nst) -> (s, nst); _ -> error "modeUnCtr': unexpected value" } in ((nst,IV iv),xor c s)
            ((_,newIV),res) = B.mapAccumL fa (B.empty,iv) msg 
        in (res,newIV)
 {-# INLINEABLE modeUnCtr' #-}

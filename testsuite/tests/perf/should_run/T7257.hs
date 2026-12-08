@@ -3,6 +3,7 @@
 module Main where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (cycle, length, take)
 import Data.Function (($))
@@ -26,7 +27,8 @@ doStuff ref n = do
 
 undo :: IORef [S.ByteString] -> IO ()
 undo ref = do
-    h <- atomicModifyIORef ref (\(x:xs) -> (xs,x))
+    h <- atomicModifyIORef ref (\case (x:xs) -> (xs,x)
+                                      _ -> error "undo: unexpected value")
     S.length h `seq` return ()
 
 main = do

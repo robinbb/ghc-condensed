@@ -112,12 +112,12 @@ msNew =
 
 -- keep synced with items above.
 -- | Positions of menu screen items, so we can move selection to them.
-[
+(
   csItemIndex,
   bsItemIndex,
   isItemIndex,
   asItemIndex
-  ] = [0..3] :: [Int]
+  ) = (0, 1, 2, 3) :: (Int, Int, Int, Int)
 
 -- | Update a menu screen. Currently a no-op since menu screen
 -- has unchanging content.

@@ -357,27 +357,35 @@ happyMonadReduce to get polymorphic recursion.  Sigh.
 >               tokLets code''
 >                  | coerce && not (null cases)
 >                       = interleave ("\n"++indentStr) cases
->                       . code'' . str (replicate (length nt_cases) '}')
+>                       . code'' . foldr (.) id closes
 >                  | otherwise = code''
 >
->               -- A terminal's payload is bound by a strict pattern binding:
->               -- the pattern names the token the parse table matched, so
->               -- the match cannot fail, but the compiler this corpus is
->               -- built with rejects a non-exhaustive case alternative
->               -- while a pattern binding may be partial. A nonterminal's
->               -- HappyWrap case is complete and closes with the braces
->               -- after the code.
->               cases = [ if is_nt t
->                           then str "case " . extract t . strspace . mkDummyVar n
->                                . str " of { " . tokPattern n t . str " -> "
->                           else str "let { !(" . tokPattern n t . str ") = happyOutTok "
->                                . mkDummyVar n . str " } in "
+>               -- A terminal's payload is bound by a case on the token the
+>               -- parse table matched, so no other constructor can arrive,
+>               -- but a match that can fail is an error in the compiler
+>               -- this corpus is built with, so a case on a token with a
+>               -- $$ pattern ends with a notHappyAtAll alternative; a case
+>               -- on a plain token variable or on a nonterminal's
+>               -- HappyWrap is complete and closes with a bare brace,
+>               -- since a catch-all after it would be a redundant match,
+>               -- itself an error. The last case opened closes first.
+>               cases = [ str "case " . extract t . strspace . mkDummyVar n
+>                       . str " of { " . tokPattern n t . str " -> "
 >                       | (n,t) <- zip [1..] toks,
 >                         n `elem` vars_used ]
 >
->               nt_cases = [ t | (n,t) <- zip [1..] toks, n `elem` vars_used, is_nt t ]
+>               closes = reverse [ if is_nt t || not (has_value t)
+>                                    then char '}'
+>                                    else str "; _ -> notHappyAtAll}"
+>                                | (n,t) <- zip [1..] toks,
+>                                  n `elem` vars_used ]
 >
 >               is_nt t = t >= firstStartTok && t < fst_term
+>               has_value t = case lookup t token_rep of
+>                               Just str' -> case mapDollarDollar str' of
+>                                              Just _ -> True
+>                                              Nothing -> False
+>                               Nothing -> False
 >
 >               extract t | t >= firstStartTok && t < fst_term = mkHappyOut t
 >                         | otherwise                     = str "happyOutTok"
@@ -971,7 +979,7 @@ See notes under "Action Tables" above for some subtleties in this function.
 >                   length acts'',
 >                   acts'')
 >                | (state, acts) <- assocs action,
->                  let (err:_dummy:vec) = assocs acts
+>                  let (err, _dummy, vec) = case assocs acts of { (err:_dummy:vec) -> (err, _dummy, vec); _ -> error "actions: unexpected value" }
 >                      vec' = drop (n_starts+n_nonterminals) vec
 >                      acts' = filter notFail (err:vec')
 >                      default_act = getDefault acts'

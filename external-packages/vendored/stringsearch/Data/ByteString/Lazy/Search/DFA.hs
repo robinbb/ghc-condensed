@@ -319,7 +319,7 @@ splitKeepFront pat = map L.fromChunks . splitter . L.toChunks
                           (pt, rst) ->
                             if null rst
                               then [pt]
-                              else let (h : t) = splitter' rst
+                              else let (h, t) = case splitter' rst of { (h : t) -> (h, t); _ -> error "splitter': unexpected value" }
                                    in (pt ++ h) : t
 
 ------------------------------------------------------------------------------

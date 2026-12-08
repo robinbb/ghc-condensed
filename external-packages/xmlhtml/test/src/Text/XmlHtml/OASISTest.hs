@@ -111,8 +111,8 @@ oasisHR name = do
 getOASIS :: String -> String -> IO [(String, Bool)]
 getOASIS sub name = do
     testListSrc <- B.readFile ("test/resources/" ++ name)
-    let Right (XmlDocument _ _ ns) = parseXML name testListSrc
-    let Just c = listToMaybe (filter isElement ns)
+    let ns = case parseXML name testListSrc of { Right (XmlDocument _ _ ns) -> ns; _ -> error "getOASIS: unexpected value" }
+    let c = case listToMaybe (filter isElement ns) of { Just c -> c; _ -> error "getOASIS: unexpected value" }
     oasisTestCases sub name c
 
 
@@ -172,9 +172,9 @@ oasisWF name = do
 oasisRerender :: String -> Assertion
 oasisRerender name = do
     src         <- B.readFile name
-    let Right d  = parseXML "" src
+    let d = case parseXML "" src of { Right d -> d; _ -> error "oasisRerender: unexpected value" }
     let src2     = toStrict' . toLazyByteString $ render d
-    let Right d2 = parseXML "" src2
+    let d2 = case parseXML "" src2 of { Right d2 -> d2; _ -> error "oasisRerender: unexpected value" }
     assertEqual ("rerender " ++ name) d d2
 
 
@@ -199,7 +199,7 @@ hOasisWF name = do
 hOasisRerender :: String -> Assertion
 hOasisRerender name = do
     src         <- B.readFile name
-    let Right d  = parseHTML "" src
+    let d = case parseHTML "" src of { Right d -> d; _ -> error "hOasisRerender: unexpected value" }
     let src2     = toStrict' . toLazyByteString $ render d
-    let Right d2 = parseHTML "" src2
+    let d2 = case parseHTML "" src2 of { Right d2 -> d2; _ -> error "hOasisRerender: unexpected value" }
     assertEqual ("rerender " ++ name) d d2

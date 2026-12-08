@@ -292,8 +292,10 @@ bcMakeInstance
        -- Clean up the functors --
        ---------------------------
 
-       simplest@(DXFunc args_f_functors result_g_functor)
-          = bcClean simplest_dirty
+       (simplest, args_f_functors, result_g_functor)
+          = case bcClean simplest_dirty of
+              s@(DXFunc args_f result_g) -> (s, args_f, result_g)
+              _ -> error "bcMakeNewSets: unexpected value"
 
        -----------------------------------------
        -- The domain of the simplest instance --

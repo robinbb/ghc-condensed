@@ -2,6 +2,7 @@
 module Test.FilePattern(main) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (snd)
@@ -197,7 +198,7 @@ main = testSimple $ do
     (False, WalkTo ([], [("foo",Walk _)])) <- pure $ walk ["foo/**/*.xml"]
     (False, WalkTo ([], [("foo",WalkTo ([],[("bar",Walk _)]))])) <- pure $ walk ["foo/bar/*.xml"]
     (False, WalkTo (["a"],[("b",WalkTo (["c"],[]))])) <- pure $ walk ["a","b/c"]
-    ([], [("foo",WalkTo ([],[("bar",Walk _)]))]) <- let (False, Walk f) = walk ["*/bar/*.xml"] in pure $ f ["foo"]
+    ([], [("foo",WalkTo ([],[("bar",Walk _)]))]) <- let f = case walk ["*/bar/*.xml"] of { (False, Walk f) -> f; _ -> error "main: unexpected value" } in pure $ f ["foo"]
     (False, WalkTo ([],[("bar",Walk _),("baz",Walk _)])) <- pure $ walk ["bar/*.xml","baz//*.c"]
     (False, WalkTo ([],[("bar",Walk _),("baz",Walk _)])) <- pure $ walk ["bar/*.xml","baz/**/*.c"]
     (False, WalkTo ([], [])) <- pure $ walk []

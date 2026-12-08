@@ -1,5 +1,4 @@
 {-# LANGUAGE EmptyCase #-}
-{-# OPTIONS_GHC -Wincomplete-uni-patterns #-}
 
 module T20642 where
 

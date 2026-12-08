@@ -4,6 +4,7 @@
 module ShouldSucceed where
 
 import Prelude (fromInteger)
+import Prelude (($))
 import Prelude (error)
 
 import Data.List (all, dropWhile, length, map, null, tail, (++))
@@ -44,7 +45,7 @@ instance Parse Char where
 
 instance (Parse a) => Parse [a] where
         parseType more = (map parseLine (separatedBy ',' (l++",")),out)
-                       where    (l,']':out) = span' (\x->x/=']') (tail more)
+                       where    (l, out) = (\case { (l,']':out) -> (l, out); _ -> error "parseType: unexpected value" }) $ span' (\x->x/=']') (tail more)
         forced = all forced
 
 separatedBy :: Char -> String -> [String]

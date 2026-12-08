@@ -1,7 +1,6 @@
 {-# LANGUAGE MonadComprehensions #-}
 {-# LANGUAGE TypeFamilies #-}
 
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 {-
 (c) The University of Glasgow 2006
@@ -753,7 +752,7 @@ mkUnsafeCoercePrimPair _old_id old_expr
        ; unsafe_equality_tc       <- dsLookupKnownKeyTyCon unsafeEqualityTyConKey
        ; unsafeCoercePrimName     <- dsLookupKnownKeyName unsafeCoercePrimIdKey
 
-       ; let [unsafe_refl_data_con] = tyConDataCons unsafe_equality_tc
+       ; let unsafe_refl_data_con = case tyConDataCons unsafe_equality_tc of { [unsafe_refl_data_con] -> unsafe_refl_data_con; _ -> panic "mkUnsafeCoercePrimPair: unexpected value" }
 
              rhs = mkLams [ runtimeRep1TyVar, runtimeRep2TyVar
                           , openAlphaTyVar, openBetaTyVar
@@ -768,7 +767,7 @@ mkUnsafeCoercePrimPair _old_id old_expr
                                    [ab_cv] $
                    Var x `mkCast` x_co
 
-             [x, rr_cv, ab_cv] = mkTemplateLocals
+             (x, rr_cv, ab_cv) = (\case { [x, rr_cv, ab_cv] -> (x, rr_cv, ab_cv); _ -> panic "mkUnsafeCoercePrimPair: unexpected value" }) $ mkTemplateLocals
                [ openAlphaTy -- x :: a
                , rr_cv_ty    -- rr_cv :: r1 ~# r2
                , ab_cv_ty    -- ab_cv :: (alpha |> alpha_co ~# beta)

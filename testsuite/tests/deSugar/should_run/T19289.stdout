@@ -1,4 +1,4 @@
 No lines from within 'someAnnotatedValue' (i.e. line 24) will show up here:
 CallStack (from HasCallStack):
-  addCallStack, called at T19289.hs:19:25 in main:Main
-  Annotated, called at T19289.hs:31:26 in main:Main
+  addCallStack, called at T19289.hs:20:25 in main:Main
+  Annotated, called at T19289.hs:32:26 in main:Main

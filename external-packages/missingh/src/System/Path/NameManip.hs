@@ -27,6 +27,7 @@ import System.IO (IO)
 import           Data.List        (intercalate, unfoldr)
 import           System.Directory (getCurrentDirectory)
 import           System.FilePath  (isPathSeparator, pathSeparator, (</>))
+import Prelude (error)
 
 {- | Split a path in components. Repeated \"@\/@\" characters don\'t lead to empty
 components. \"@.@\" path components are removed. If the path is absolute, the first component
@@ -122,7 +123,7 @@ slice_filename path =
    in if comps == []
          then []
          else -- slice_filename' result not empty, because comps not empty
-              let (base:suffixes) = slice_filename' (last comps)
+              let (base, suffixes) = case slice_filename' (last comps) of { (base:suffixes) -> (base, suffixes); _ -> error "slice_filename: unexpected value" }
               in (unslice_path (init comps ++ [base]) : suffixes)
 
 

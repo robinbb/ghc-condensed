@@ -24,6 +24,7 @@ import Tags ()
 import Tree
 
 import Type_defs
+import Prelude (error)
 
 data TACTIC
 	= Tactic String		
@@ -52,7 +53,7 @@ lift_tactic (Tactic name arg_fn subgoal_fn)
 	  = arg_fn gst lt obj /./
 	    exp
 	    where
-	    (Goal NONE NONE com uid obj rw sg lt) = g
+	    (com, uid, obj, rw, sg, lt) = case g of { Goal NONE NONE com uid obj rw sg lt -> (com, uid, obj, rw, sg, lt); _ -> error "unexpected: unexpected value" }
 	    exp args
 		= return_val ( subgoal_fn gst sg lt args obj ) /./
 		  exp'
@@ -78,7 +79,7 @@ lift_ordtactic (OrdTactic name arg_fn subgoal_fn)
 	  = arg_fn gst lt obj /./
 	    exp
 	    where
-	    (Goal NONE NONE com uid obj rw sg lt) = g
+	    (com, uid, obj, rw, sg, lt) = case g of { Goal NONE NONE com uid obj rw sg lt -> (com, uid, obj, rw, sg, lt); _ -> error "lift: unexpected value" }
 	    exp args
 	        = return_val ( subgoal_fn gst sg lt args obj ) /./
 		  exp'

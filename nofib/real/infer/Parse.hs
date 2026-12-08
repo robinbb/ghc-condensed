@@ -15,6 +15,7 @@ import Data.List (head, null, tail, (++))
 import Data.Bool (Bool)
 import Data.Eq (Eq((==)))
 import Data.String (String)
+import Prelude (error)
 
 import Data.Char -- 1.3
 
@@ -48,7 +49,7 @@ starP xP      =  cutP (plusP xP `elseP` returnP [])
 plusP         :: Parse a x -> Parse a [x]
 plusP xP      =  xP `consP` starP xP
 cutP          :: Parse a x -> Parse a x
-cutP xP       =  \a -> case  xP a  of  { ~(~(x,b):_) -> [(x,b)] }
+cutP xP       =  \a -> let { (x,b) = case  xP a  of  { xb:_ -> xb; _ -> error "cutP: unexpected value" } } in [(x,b)]
 endP          :: Parse [x] ()
 endP          =  \xs -> if  null xs  then  returnP () xs  else  failP xs
 itemP         :: Parse [x] x

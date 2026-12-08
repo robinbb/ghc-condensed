@@ -1,6 +1,5 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE MagicHash #-}
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 module Crypto.Cipher.Twofish.Primitive (
     Twofish,
@@ -140,7 +139,7 @@ encryptBlock Twofish{s = (s1, s2, s3, s4), k = ks} message = store32ls ts
         :: (Word32, Word32, Word32, Word32) -> Int -> (Word32, Word32, Word32, Word32)
     shuffle (!retA, !retB, !retC, !retD) ind = (retA', retB', retC', retD')
       where
-        [k0, k1, k2, k3] = fmap (\offset -> arrayRead32 ks $ (8 + 4 * ind) + offset) [0 .. 3]
+        (k0, k1, k2, k3) = (\case { [k0, k1, k2, k3] -> (k0, k1, k2, k3); _ -> error "shuffle: unexpected value" }) $ fmap (\offset -> arrayRead32 ks $ (8 + 4 * ind) + offset) [0 .. 3]
         t2 =
             byteIndex s2 retB
                 `xor` byteIndex s3 (shiftR retB 8)
@@ -207,7 +206,7 @@ decryptBlock Twofish{s = (s1, s2, s3, s4), k = ks} message = store32ls ixs
         :: (Word32, Word32, Word32, Word32) -> Int -> (Word32, Word32, Word32, Word32)
     unshuffle (!retA, !retB, !retC, !retD) ind = (retA', retB', retC', retD')
       where
-        [k0, k1, k2, k3] = fmap (\offset -> arrayRead32 ks $ (4 + 4 * ind) + offset) [0 .. 3]
+        (k0, k1, k2, k3) = (\case { [k0, k1, k2, k3] -> (k0, k1, k2, k3); _ -> error "unshuffle: unexpected value" }) $ fmap (\offset -> arrayRead32 ks $ (4 + 4 * ind) + offset) [0 .. 3]
         t2 =
             byteIndex s2 retD
                 `xor` byteIndex s3 (shiftR retD 8)
@@ -317,7 +316,7 @@ genSboxes keyPackage ws = (mkArray b0', mkArray b1', mkArray b2', mkArray b3')
   where
     range = [0 .. 255]
     mkArray = array32 256
-    [w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15] = take 16 ws
+    (w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15) = case take 16 ws of { [w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15] -> (w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15); _ -> error "genSboxes: unexpected value" }
     (b0', b1', b2', b3') = sboxBySize $ byteSize keyPackage
 
     sboxBySize :: ByteSize -> ([Word32], [Word32], [Word32], [Word32])
@@ -461,7 +460,7 @@ h :: ByteArray ba => [Word8] -> KeyPackage ba -> Int -> Word32
 h input keyPackage offset = L.foldl' xorMdsColMult 0 $ zip [y0f, y1f, y2f, y3f] $ enumFrom Zero
   where
     key = rawKeyBytes keyPackage
-    [y0, y1, y2, y3] = take 4 input
+    (y0, y1, y2, y3) = case take 4 input of { [y0, y1, y2, y3] -> (y0, y1, y2, y3); _ -> error "h: unexpected value" }
     (!y0f, !y1f, !y2f, !y3f) = run (y0, y1, y2, y3) $ byteSize keyPackage
 
     run :: (Word8, Word8, Word8, Word8) -> ByteSize -> (Word8, Word8, Word8, Word8)

@@ -1033,18 +1033,41 @@ exprOp name args_code = do
         mo <- nameToMachOp name
         return $ mkMachOp mo args_code
 
+-- The macro tables take a macro's arguments as a list pattern of the
+-- arity the macro has; a match that can fail is an error in this
+-- compiler, so each entry goes through the combinator for its arity,
+-- which panics on any other number of arguments (what the pattern did).
+args0 :: r -> [CmmExpr] -> r
+args0 f [] = f
+args0 _ as = badMacroArgs as
+
+args1 :: (CmmExpr -> r) -> [CmmExpr] -> r
+args1 f [a1] = f a1
+args1 _ as = badMacroArgs as
+
+args2 :: (CmmExpr -> CmmExpr -> r) -> [CmmExpr] -> r
+args2 f [a1, a2] = f a1 a2
+args2 _ as = badMacroArgs as
+
+args3 :: (CmmExpr -> CmmExpr -> CmmExpr -> r) -> [CmmExpr] -> r
+args3 f [a1, a2, a3] = f a1 a2 a3
+args3 _ as = badMacroArgs as
+
+badMacroArgs :: [CmmExpr] -> a
+badMacroArgs as = panic ("C-- macro: unexpected number of arguments: " ++ show (length as))
+
 exprMacros :: Profile -> DoAlignSanitisation -> UniqFM FastString ([CmmExpr] -> CmmExpr)
 exprMacros profile align_check = listToUFM [
-  ( fsLit "ENTRY_CODE",   \ [x] -> entryCode platform x ),
-  ( fsLit "INFO_PTR",     \ [x] -> closureInfoPtr platform align_check x ),
-  ( fsLit "STD_INFO",     \ [x] -> infoTable    profile x ),
-  ( fsLit "FUN_INFO",     \ [x] -> funInfoTable profile x ),
-  ( fsLit "GET_ENTRY",    \ [x] -> entryCode platform   (closureInfoPtr platform align_check x) ),
-  ( fsLit "GET_STD_INFO", \ [x] -> infoTable profile    (closureInfoPtr platform align_check x) ),
-  ( fsLit "GET_FUN_INFO", \ [x] -> funInfoTable profile (closureInfoPtr platform align_check x) ),
-  ( fsLit "INFO_TYPE",    \ [x] -> infoTableClosureType profile x ),
-  ( fsLit "INFO_PTRS",    \ [x] -> infoTablePtrs profile x ),
-  ( fsLit "INFO_NPTRS",   \ [x] -> infoTableNonPtrs profile x )
+  ( fsLit "ENTRY_CODE",   args1 $ \x -> entryCode platform x ),
+  ( fsLit "INFO_PTR",     args1 $ \x -> closureInfoPtr platform align_check x ),
+  ( fsLit "STD_INFO",     args1 $ \x -> infoTable    profile x ),
+  ( fsLit "FUN_INFO",     args1 $ \x -> funInfoTable profile x ),
+  ( fsLit "GET_ENTRY",    args1 $ \x -> entryCode platform   (closureInfoPtr platform align_check x) ),
+  ( fsLit "GET_STD_INFO", args1 $ \x -> infoTable profile    (closureInfoPtr platform align_check x) ),
+  ( fsLit "GET_FUN_INFO", args1 $ \x -> funInfoTable profile (closureInfoPtr platform align_check x) ),
+  ( fsLit "INFO_TYPE",    args1 $ \x -> infoTableClosureType profile x ),
+  ( fsLit "INFO_PTRS",    args1 $ \x -> infoTablePtrs profile x ),
+  ( fsLit "INFO_NPTRS",   args1 $ \x -> infoTableNonPtrs profile x )
   ]
   where
     platform = profilePlatform profile
@@ -1295,57 +1318,57 @@ stmtMacro fun args_code = do
 
 stmtMacros :: UniqFM FastString ([CmmExpr] -> FCode ())
 stmtMacros = listToUFM [
-  ( fsLit "CCS_ALLOC",             \[words,ccs]  -> profAlloc words ccs ),
-  ( fsLit "ENTER_CCS_THUNK",       \[e] -> enterCostCentreThunk e ),
+  ( fsLit "CCS_ALLOC",             args2 $ \words ccs -> profAlloc words ccs ),
+  ( fsLit "ENTER_CCS_THUNK",       args1 $ \e -> enterCostCentreThunk e ),
 
-  ( fsLit "CLOSE_NURSERY",         \[]  -> emitCloseNursery ),
-  ( fsLit "OPEN_NURSERY",          \[]  -> emitOpenNursery ),
+  ( fsLit "CLOSE_NURSERY",         args0 $ emitCloseNursery ),
+  ( fsLit "OPEN_NURSERY",          args0 $ emitOpenNursery ),
 
   -- completely generic heap and stack checks, for use in high-level cmm.
-  ( fsLit "HP_CHK_GEN",            \[bytes] ->
+  ( fsLit "HP_CHK_GEN",            args1 $ \bytes ->
                                       heapStackCheckGen Nothing (Just bytes) ),
-  ( fsLit "STK_CHK_GEN",           \[] ->
+  ( fsLit "STK_CHK_GEN",           args0 $
                                       heapStackCheckGen (Just (CmmLit CmmHighStackMark)) Nothing ),
 
   -- A stack check for a fixed amount of stack.  Sounds a bit strange, but
   -- we use the stack for a bit of temporary storage in a couple of primops
-  ( fsLit "STK_CHK_GEN_N",         \[bytes] ->
+  ( fsLit "STK_CHK_GEN_N",         args1 $ \bytes ->
                                       heapStackCheckGen (Just bytes) Nothing ),
 
   -- A stack check on entry to a thunk, where the argument is the thunk pointer.
-  ( fsLit "STK_CHK_NP"   ,         \[node] -> entryHeapCheck' False node 0 [] (return ())),
+  ( fsLit "STK_CHK_NP"   ,         args1 $ \node -> entryHeapCheck' False node 0 [] (return ())),
 
-  ( fsLit "LOAD_THREAD_STATE",     \[] -> emitLoadThreadState ),
-  ( fsLit "SAVE_THREAD_STATE",     \[] -> emitSaveThreadState ),
+  ( fsLit "LOAD_THREAD_STATE",     args0 $ emitLoadThreadState ),
+  ( fsLit "SAVE_THREAD_STATE",     args0 $ emitSaveThreadState ),
 
-  ( fsLit "SAVE_GP_ARG_REGS",         \[] -> emitSaveRegs GP_ARG_REGS ),
-  ( fsLit "RESTORE_GP_ARG_REGS",      \[] -> emitRestoreRegs GP_ARG_REGS ),
-  ( fsLit "SAVE_SCALAR_ARG_REGS",     \[] -> emitSaveRegs SCALAR_ARG_REGS ),
-  ( fsLit "RESTORE_SCALAR_ARG_REGS",  \[] -> emitRestoreRegs SCALAR_ARG_REGS ),
-  ( fsLit "SAVE_V16_ARG_REGS",        \[] -> emitSaveRegs V16_ARG_REGS ),
-  ( fsLit "RESTORE_V16_ARG_REGS",     \[] -> emitRestoreRegs V16_ARG_REGS ),
-  ( fsLit "SAVE_V32_ARG_REGS",        \[] -> emitSaveRegs V32_ARG_REGS ),
-  ( fsLit "RESTORE_V32_ARG_REGS",     \[] -> emitRestoreRegs V32_ARG_REGS ),
-  ( fsLit "SAVE_V64_ARG_REGS",         \[] -> emitSaveRegs V64_ARG_REGS ),
-  ( fsLit "RESTORE_V64_ARG_REGS",      \[] -> emitRestoreRegs V64_ARG_REGS ),
+  ( fsLit "SAVE_GP_ARG_REGS",         args0 $ emitSaveRegs GP_ARG_REGS ),
+  ( fsLit "RESTORE_GP_ARG_REGS",      args0 $ emitRestoreRegs GP_ARG_REGS ),
+  ( fsLit "SAVE_SCALAR_ARG_REGS",     args0 $ emitSaveRegs SCALAR_ARG_REGS ),
+  ( fsLit "RESTORE_SCALAR_ARG_REGS",  args0 $ emitRestoreRegs SCALAR_ARG_REGS ),
+  ( fsLit "SAVE_V16_ARG_REGS",        args0 $ emitSaveRegs V16_ARG_REGS ),
+  ( fsLit "RESTORE_V16_ARG_REGS",     args0 $ emitRestoreRegs V16_ARG_REGS ),
+  ( fsLit "SAVE_V32_ARG_REGS",        args0 $ emitSaveRegs V32_ARG_REGS ),
+  ( fsLit "RESTORE_V32_ARG_REGS",     args0 $ emitRestoreRegs V32_ARG_REGS ),
+  ( fsLit "SAVE_V64_ARG_REGS",         args0 $ emitSaveRegs V64_ARG_REGS ),
+  ( fsLit "RESTORE_V64_ARG_REGS",      args0 $ emitRestoreRegs V64_ARG_REGS ),
 
-  ( fsLit "PUSH_SCALAR_ARG_REGS",     \[live_regs] -> emitPushArgRegs SCALAR_ARG_REGS live_regs ),
-  ( fsLit "POP_SCALAR_ARG_REGS",      \[live_regs] -> emitPopArgRegs SCALAR_ARG_REGS live_regs ),
+  ( fsLit "PUSH_SCALAR_ARG_REGS",     args1 $ \live_regs -> emitPushArgRegs SCALAR_ARG_REGS live_regs ),
+  ( fsLit "POP_SCALAR_ARG_REGS",      args1 $ \live_regs -> emitPopArgRegs SCALAR_ARG_REGS live_regs ),
 
-  ( fsLit "LDV_ENTER",             \[e] -> ldvEnter e ),
-  ( fsLit "PROF_HEADER_CREATE",     \[e] -> profHeaderCreate e ),
+  ( fsLit "LDV_ENTER",             args1 $ \e -> ldvEnter e ),
+  ( fsLit "PROF_HEADER_CREATE",     args1 $ \e -> profHeaderCreate e ),
 
-  ( fsLit "PUSH_UPD_FRAME",        \[sp,e] -> emitPushUpdateFrame sp e ),
-  ( fsLit "PUSH_BH_UPD_FRAME",     \[sp,e] -> emitPushBHUpdateFrame sp e ),
-  ( fsLit "SET_HDR",               \[ptr,info,ccs] ->
+  ( fsLit "PUSH_UPD_FRAME",        args2 $ \sp e -> emitPushUpdateFrame sp e ),
+  ( fsLit "PUSH_BH_UPD_FRAME",     args2 $ \sp e -> emitPushBHUpdateFrame sp e ),
+  ( fsLit "SET_HDR",               args3 $ \ptr info ccs ->
                                         emitSetDynHdr ptr info ccs ),
-  ( fsLit "TICK_ALLOC_PRIM",       \[hdr,goods,slop] ->
+  ( fsLit "TICK_ALLOC_PRIM",       args3 $ \hdr goods slop ->
                                         tickyAllocPrim hdr goods slop ),
-  ( fsLit "TICK_ALLOC_PAP",        \[goods,slop] ->
+  ( fsLit "TICK_ALLOC_PAP",        args2 $ \goods slop ->
                                         tickyAllocPAP goods slop ),
-  ( fsLit "TICK_ALLOC_UP_THK",     \[goods,slop] ->
+  ( fsLit "TICK_ALLOC_UP_THK",     args2 $ \goods slop ->
                                         tickyAllocThunk goods slop ),
-  ( fsLit "UPD_BH_UPDATABLE",      \[reg] -> emitBlackHoleCode reg )
+  ( fsLit "UPD_BH_UPDATABLE",      args1 $ \reg -> emitBlackHoleCode reg )
  ]
 
 emitPushUpdateFrame :: CmmExpr -> CmmExpr -> FCode ()

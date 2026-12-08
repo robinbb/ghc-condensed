@@ -4,7 +4,6 @@
 -}
 
 
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 module GHC.Tc.TyCl.Build (
         buildDataCon,
@@ -231,8 +230,8 @@ buildPatSyn src_name declared_infix matcher@(_, matcher_ty,_) builder
              arg_tys pat_ty
              matcher builder field_labels
   where
-    ((_:_:univ_tvs1), req_theta1, tau) = tcSplitSigmaTy $ matcher_ty
-    ([pat_ty1, cont_sigma, _], _)      = tcSplitFunTys tau
+    (univ_tvs1, req_theta1, tau) = case tcSplitSigmaTy $ matcher_ty of { ((_:_:univ_tvs1), req_theta1, tau) -> (univ_tvs1, req_theta1, tau); _ -> panic "buildPatSyn: unexpected value" }
+    (pat_ty1, cont_sigma) = case tcSplitFunTys tau of { ([pat_ty1, cont_sigma, _], _) -> (pat_ty1, cont_sigma); _ -> panic "buildPatSyn: unexpected value" }
     (ex_tvs1, prov_theta1, cont_tau)   = tcSplitSigmaTy (scaledThing cont_sigma)
     (arg_tys1, _) = (tcSplitFunTys cont_tau)
     twiddle = char '~'

@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 -----------------------------------------------------------------------------
 
@@ -91,7 +90,8 @@ storeAnonymous reports =
       :: [(BuildReport, Maybe Repo)]
       -> [(Repo, [BuildReport])]
     separate =
-      map (\rs@((_, repo, _) : _) -> (repo, [r | (r, _, _) <- rs]))
+      map (\case rs@((_, repo, _) : _) -> (repo, [r | (r, _, _) <- rs])
+                 _ -> error "map: unexpected value")
         . map (concatMap toList)
         . L.groupBy (equating (repoName' . head))
         . sortBy (comparing (repoName' . head))
@@ -148,7 +148,8 @@ storeLocal cinfo templates reports platform =
             platform
 
     groupByFileName =
-      map (\grp@((filename, _) : _) -> (filename, map snd grp))
+      map (\case grp@((filename, _) : _) -> (filename, map snd grp)
+                 _ -> error "groupByFileName: unexpected value")
         . L.groupBy (equating fst)
         . sortBy (comparing fst)
 

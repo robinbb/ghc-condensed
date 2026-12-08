@@ -634,7 +634,7 @@ decodeJpegWithMetadata file = case runGetStrict get file of
       decodeProgressive = runST $ do
         let (st, wrotten) =
                execRWS (mapM_ jpgMachineStep (jpgFrame img)) () emptyDecoderState
-            Just fHdr = currentFrame st
+            fHdr = case currentFrame st of { Just fHdr -> fHdr; _ -> error "decodeProgressive: unexpected value" }
         fimg <-
             progressiveUnpack
                 (maximumHorizontalResolution st, maximumVerticalResolution st)
@@ -648,7 +648,7 @@ decodeJpegWithMetadata file = case runGetStrict get file of
       decodeBaseline = runST $ do
         let (st, wrotten) =
               execRWS (mapM_ jpgMachineStep (jpgFrame img)) () emptyDecoderState
-            Just fHdr = currentFrame st
+            fHdr = case currentFrame st of { Just fHdr -> fHdr; _ -> error "decodeBaseline: unexpected value" }
         resultImage <- M.new imageSize
         let wrapped = MutableImage imgWidth imgHeight resultImage
         fImg <- decodeImage 

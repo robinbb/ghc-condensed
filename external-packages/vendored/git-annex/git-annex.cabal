@@ -299,7 +299,7 @@ Executable git-annex
    crypton-x509-store,
    aws (>= 0.24.1)
   CC-Options: -Wall
-  GHC-Options: -Wall -fno-warn-tabs  -Wincomplete-uni-patterns
+  GHC-Options: -Wall -fno-warn-tabs
   Default-Language: Haskell2010
   Other-Extensions: TemplateHaskell
   -- Some things don't work with the non-threaded RTS.

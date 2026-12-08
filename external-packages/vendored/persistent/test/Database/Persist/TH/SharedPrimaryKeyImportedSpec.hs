@@ -15,6 +15,7 @@ module Database.Persist.TH.SharedPrimaryKeyImportedSpec where
 import Control.Monad ((>>))
 import Data.String (fromString)
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Just))
 import Data.Function (($))
@@ -62,7 +63,7 @@ spec = describe "Shared Primary Keys Imported" $ do
         it "should have a foreign reference" $ do
             pendingWith "issue #1289"
             let
-                Just fd =
+                fd = (\case { Just fd -> fd; _ -> error "spec: unexpected value" }) $
                     getEntityIdField (entityDef (Proxy @ProfileX))
             fieldReference fd
                 `shouldBe` ForeignRef (EntityNameHS "User")

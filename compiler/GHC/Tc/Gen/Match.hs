@@ -4,7 +4,6 @@
 {-# LANGUAGE PartialTypeSignatures #-}
 
 {-# OPTIONS_GHC -Wno-partial-type-signatures   #-}
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns   #-}
 
 {-
 (c) The University of Glasgow 2006
@@ -691,8 +690,9 @@ tcMcStmt :: TcExprStmtChecker
 tcMcStmt _ (LastStmt x body return_op) res_ty thing_inside
   = do  { (body', return_op')
             <- tcSyntaxOp MCompOrigin return_op [SynRho] res_ty $
-               \ [a_ty] [mult]->
-               tcScalingUsage mult $ tcCheckMonoExprNC body a_ty
+               \cases [a_ty] [mult]->
+                       tcScalingUsage mult $ tcCheckMonoExprNC body a_ty
+                      _ _ -> panic "tcMcStmt: unexpected value"
         ; thing      <- thing_inside (panic "tcMcStmt: thing_inside")
         ; return (LastStmt x body' return_op', thing) }
 
@@ -707,11 +707,12 @@ tcMcStmt ctxt (BindStmt xbsrn pat rhs) res_ty thing_inside
   = do  { ((rhs_ty, rhs', pat_mult, pat', thing, new_res_ty), bind_op')
             <- tcSyntaxOp MCompOrigin (xbsrn_bindOp xbsrn)
                           [SynRho, SynFun SynAny SynRho] res_ty $
-               \ [rhs_ty, pat_ty, new_res_ty] [rhs_mult, fun_mult, pat_mult] ->
-               do { rhs' <- tcScalingUsage rhs_mult $ tcCheckMonoExprNC rhs rhs_ty
-                  ; (pat', thing) <- tcScalingUsage fun_mult $ tcCheckPat (StmtCtxt ctxt) pat (Scaled pat_mult pat_ty) $
-                                     thing_inside (mkCheckExpType new_res_ty)
-                  ; return (rhs_ty, rhs', pat_mult, pat', thing, new_res_ty) }
+               \cases [rhs_ty, pat_ty, new_res_ty] [rhs_mult, fun_mult, pat_mult] ->
+                       do { rhs' <- tcScalingUsage rhs_mult $ tcCheckMonoExprNC rhs rhs_ty
+                          ; (pat', thing) <- tcScalingUsage fun_mult $ tcCheckPat (StmtCtxt ctxt) pat (Scaled pat_mult pat_ty) $
+                                             thing_inside (mkCheckExpType new_res_ty)
+                          ; return (rhs_ty, rhs', pat_mult, pat', thing, new_res_ty) }
+                      _ _ -> panic "tcMcStmt: unexpected value"
 
         ; hasFixedRuntimeRep_syntactic (FRRBindStmt MonadComprehension) rhs_ty
 
@@ -738,16 +739,18 @@ tcMcStmt _ (BodyStmt _ rhs then_op guard_op) res_ty thing_inside
           -- Where test_ty is, for example, Bool
         ; ((thing, rhs', rhs_ty, new_res_ty, test_ty, guard_op'), then_op')
             <- tcSyntaxOp MCompOrigin then_op [SynRho, SynRho] res_ty $
-               \ [rhs_ty, new_res_ty] [rhs_mult, fun_mult] ->
-               do { ((rhs', test_ty), guard_op')
-                      <- tcScalingUsage rhs_mult $
-                         tcSyntaxOp MCompOrigin guard_op [SynAny]
-                                    (mkCheckExpType rhs_ty) $
-                         \ [test_ty] [test_mult] -> do
-                           rhs' <- tcScalingUsage test_mult $ tcCheckMonoExpr rhs test_ty
-                           return $ (rhs', test_ty)
-                  ; thing <- tcScalingUsage fun_mult $ thing_inside (mkCheckExpType new_res_ty)
-                  ; return (thing, rhs', rhs_ty, new_res_ty, test_ty, guard_op') }
+               \cases [rhs_ty, new_res_ty] [rhs_mult, fun_mult] ->
+                       do { ((rhs', test_ty), guard_op')
+                              <- tcScalingUsage rhs_mult $
+                                 tcSyntaxOp MCompOrigin guard_op [SynAny]
+                                            (mkCheckExpType rhs_ty) $
+                                 \cases [test_ty] [test_mult] -> do
+                                         rhs' <- tcScalingUsage test_mult $ tcCheckMonoExpr rhs test_ty
+                                         return $ (rhs', test_ty)
+                                        _ _ -> panic "tcMcStmt: unexpected value"
+                          ; thing <- tcScalingUsage fun_mult $ thing_inside (mkCheckExpType new_res_ty)
+                          ; return (thing, rhs', rhs_ty, new_res_ty, test_ty, guard_op') }
+                      _ _ -> panic "tcMcStmt: unexpected value"
 
         ; hasFixedRuntimeRep_syntactic FRRBodyStmtGuard test_ty
         ; hasFixedRuntimeRep_syntactic (FRRBodyStmt MonadComprehension 1) rhs_ty
@@ -921,9 +924,10 @@ tcMcStmt ctxt (ParStmt _ bndr_stmts_s mzip_op bind_op) res_ty thing_inside
            <- tcSyntaxOp MCompOrigin bind_op
                          [ synKnownType (m_ty `mkAppTy` tuple_ty)
                          , SynFun (synKnownType tuple_ty) SynRho ] res_ty $
-              \ [inner_res_ty] _ ->
-              do { stuff <- loop m_ty (mkCheckExpType inner_res_ty) tup_tys_and_bndr_stmts_s
-                 ; return (stuff, inner_res_ty) }
+              \cases [inner_res_ty] _ ->
+                      do { stuff <- loop m_ty (mkCheckExpType inner_res_ty) tup_tys_and_bndr_stmts_s
+                         ; return (stuff, inner_res_ty) }
+                     _ _ -> panic "bindersMap': unexpected value"
 
        ; return (ParStmt inner_res_ty blocks' mzip_op' bind_op', thing) }
 
@@ -978,11 +982,12 @@ tcDoStmt ctxt (BindStmt xbsrn pat rhs) res_ty thing_inside
 
           ((rhs_ty, rhs', pat_mult, pat', new_res_ty, thing), bind_op')
             <- tcSyntaxOp DoStmtOrigin (xbsrn_bindOp xbsrn) [SynRho, SynFun SynAny SynRho] res_ty $
-                \ [rhs_ty, pat_ty, new_res_ty] [rhs_mult,fun_mult,pat_mult] ->
-                do { rhs' <-tcScalingUsage rhs_mult $ tcCheckMonoExprNC rhs rhs_ty
-                   ; (pat', thing) <- tcScalingUsage fun_mult $ tcCheckPat (StmtCtxt ctxt) pat (Scaled pat_mult pat_ty) $
-                                      thing_inside (mkCheckExpType new_res_ty)
-                   ; return (rhs_ty, rhs', pat_mult, pat', new_res_ty, thing) }
+                \cases [rhs_ty, pat_ty, new_res_ty] [rhs_mult,fun_mult,pat_mult] ->
+                        do { rhs' <-tcScalingUsage rhs_mult $ tcCheckMonoExprNC rhs rhs_ty
+                           ; (pat', thing) <- tcScalingUsage fun_mult $ tcCheckPat (StmtCtxt ctxt) pat (Scaled pat_mult pat_ty) $
+                                              thing_inside (mkCheckExpType new_res_ty)
+                           ; return (rhs_ty, rhs', pat_mult, pat', new_res_ty, thing) }
+                       _ _ -> panic "tcDoStmt: unexpected value"
 
         ; hasFixedRuntimeRep_syntactic (FRRBindStmt DoNotation) rhs_ty
 
@@ -1002,10 +1007,11 @@ tcDoStmt _ (BodyStmt _ rhs then_op _) res_ty thing_inside
                 --   (>>) :: rhs_ty -> new_res_ty -> res_ty
         ; ((rhs', rhs_ty, new_res_ty, thing), then_op')
             <- tcSyntaxOp DoStmtOrigin then_op [SynRho, SynRho] res_ty $
-               \ [rhs_ty, new_res_ty] [rhs_mult,fun_mult] ->
-               do { rhs' <- tcScalingUsage rhs_mult $ tcCheckMonoExprNC rhs rhs_ty
-                  ; thing <- tcScalingUsage fun_mult $ thing_inside (mkCheckExpType new_res_ty)
-                  ; return (rhs', rhs_ty, new_res_ty, thing) }
+               \cases [rhs_ty, new_res_ty] [rhs_mult,fun_mult] ->
+                       do { rhs' <- tcScalingUsage rhs_mult $ tcCheckMonoExprNC rhs rhs_ty
+                          ; thing <- tcScalingUsage fun_mult $ thing_inside (mkCheckExpType new_res_ty)
+                          ; return (rhs', rhs_ty, new_res_ty, thing) }
+                      _ _ -> panic "tcDoStmt: unexpected value"
         ; hasFixedRuntimeRep_syntactic (FRRBodyStmt DoNotation 1) rhs_ty
         ; hasFixedRuntimeRep_syntactic (FRRBodyStmt DoNotation 2) new_res_ty
         ; return (BodyStmt rhs_ty rhs' then_op' noSyntaxExpr, thing) }

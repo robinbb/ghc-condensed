@@ -16,6 +16,7 @@ Main program for lambda lifter
 > import Control.Monad
 > import System.Environment
 > import NofibUtils
+> import Prelude (error)
 
 > main = do
 >   (n:_) <- getArgs
@@ -59,4 +60,4 @@ one list, possibly empty.
 
 > my_splitAt x [] = [[]]
 > my_splitAt x (y:ys) | y == x    =  [] : my_splitAt x ys
->                  | otherwise =  (y:ys1) : yss where (ys1:yss) = my_splitAt x ys
+>                  | otherwise =  (y:ys1) : yss where (ys1, yss) = case my_splitAt x ys of { ys1:yss -> (ys1, yss); _ -> error "my_splitAt: unexpected value" }

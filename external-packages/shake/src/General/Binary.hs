@@ -144,7 +144,7 @@ instance BinaryEx [String] where
 
 instance BinaryEx (String, [String]) where
     putEx (a,bs) = putEx $ a:bs
-    getEx x = let a:bs = getEx x :: [String] in (a,bs)
+    getEx x = let (a, bs) = case getEx x :: [String] of { a:bs -> (a, bs); _ -> error "getEx: unexpected value" } in (a,bs)
 
 instance BinaryEx Bool where
     putEx False = Builder 1 $ \ptr i -> pokeByteOff ptr i (0 :: Word8)

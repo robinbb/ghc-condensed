@@ -63,7 +63,7 @@ compositeness using @singleTestX@.
 
 > singleTestX n (k, q) x
 >  = t == 1 || t == n-1 || witness ts
->    where (t:ts)         = take (fromInteger k) (iterate square (powerMod x q n))
+>    where (t, ts) = case take (fromInteger k) (iterate square (powerMod x q n)) of { t:ts -> (t, ts); _ -> error "singleTest: unexpected value" }
 >          witness []     = False
 >          witness (t:ts) = if t == n-1 then True       else
 >                           if t == 1   then False      else

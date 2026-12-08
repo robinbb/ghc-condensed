@@ -313,7 +313,7 @@ getNull s
 getOID :: ByteString -> Either ASN1Error ASN1
 getOID s = Right $ OID $ (fromIntegral (x `div` 40) : fromIntegral (x `mod` 40) : groupOID xs)
   where
-        (x:xs) = B.unpack s
+        (x, xs) = case B.unpack s of { (x:xs) -> (x, xs); _ -> error "getOID: unexpected value" }
 
         groupOID :: [Word8] -> [Integer]
         groupOID = map (foldl (\acc n -> (acc `shiftL` 7) + fromIntegral n) 0) . groupSubOID

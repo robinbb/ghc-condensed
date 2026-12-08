@@ -70,6 +70,7 @@ module Hledger.Read.JournalReader (
 where
 
 import Prelude (fromInteger, fromRational)
+import Prelude (error)
 
 import Data.Either (Either(Left, Right), either)
 import Data.Tuple (fst, snd, uncurry)
@@ -1318,7 +1319,7 @@ tests_JournalReader = testGroup "JournalReader" [
    -- these are defined here rather than in Common so they can use journalp
   ,testCase "parseAndFinaliseJournal" $ do
       ej <- runExceptT $ parseAndFinaliseJournal (journalp definputopts) definputopts "" "2019-1-1\n"
-      let Right j = ej
+      let j = case ej of { Right j -> j; _ -> error "pdamount: unexpected value" }
       assertEqual "" [""] $ journalFilePaths j
 
   ]

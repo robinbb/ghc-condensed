@@ -161,7 +161,7 @@ x_get_arg ( c : ist , rsps , glno )
 	                 (\ str -> reTurn ( c : str ))
 			 where
 	                 mesg = "Bad argument escape"
-			 ( c' : ist2 ) = ist
+			 (c', ist2) = case ist of { c' : ist2 -> (c', ist2); _ -> error "x_get_arg: unexpected value" }
 
 x_get_arg ( [] , _ , _ ) = error "stdin empty"
 		
@@ -176,10 +176,10 @@ x_get_arg_no
 		| otherwise
 		         = return_err "Expected multiple arguments" xin
 	  		   where
-	  		   ( c : ist , rsps , glno )
+	  		   ( c , ist , rsps , glno )
 				   = case xin of
-					( [] , _ , _ ) -> error "xin empty"
-					otherwise      -> xin
+					( c' : ist' , rsps' , glno' ) -> ( c' , ist' , rsps' , glno' )
+					_                              -> error "xin empty"
 
 
 

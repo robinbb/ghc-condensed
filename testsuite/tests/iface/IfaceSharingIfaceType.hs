@@ -4,6 +4,7 @@ module IfaceSharingIfaceType (types) where
 
 import Data.String (fromString)
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (map)
 
@@ -16,9 +17,9 @@ import GHC.CoreToIface
 import GHC.Core.TyCo.Rep
 import GHC
 
-[f1,f2,f3,f4,f5] = map mkVarOcc ["a", "b","c","d","e"]
+(f1, f2, f3, f4, f5) = case map mkVarOcc ["a", "b","c","d","e"] of { [f1,f2,f3,f4,f5] -> (f1, f2, f3, f4, f5); _ -> error "f1: unexpected value" }
 
-[u1,u2,u3,u4,u5] = map mkPreludeMiscIdUnique [10000..10004]
+(u1, u2, u3, u4, u5) = case map mkPreludeMiscIdUnique [10000..10004] of { [u1,u2,u3,u4,u5] -> (u1, u2, u3, u4, u5); _ -> error "u1: unexpected value" }
 
 m = gHC_PRIM
 

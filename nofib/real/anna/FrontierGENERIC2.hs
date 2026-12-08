@@ -337,8 +337,8 @@ fsFs_aux
      let
          edges
             = fmSelect (head rands) trial_min_xx trial_max_yy fromTop
-         Just (MkFrel args)
-            = edges
+         args
+            = case edges of { Just (MkFrel as) -> as; _ -> error "fsMakeFrontierRep: unexpected value" }
          args_at_proper_sizes
             = makeBigger args small_argds big_argds
          evald_app

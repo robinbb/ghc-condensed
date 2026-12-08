@@ -15,6 +15,7 @@ import Data.List.Extra
 import General.GetOpt
 import Control.Monad
 import GHC.IO.Encoding
+import Prelude (error)
 
 
 -- | Decode a dull ASCII string to certain unicode points, necessary because
@@ -43,10 +44,11 @@ main = testBuildArgs test opts $ \xs -> do
         b <- readFile' $ pre <.> "multi1"
         writeFile' out $ a ++ b
 
-    ["*.multi1","*.multi2"] &%> \[m1,m2] -> do
-        b <- doesFileExist $ m1 -<.> "exist"
-        writeFile' m1 $ show b
-        writeFile' m2 $ show b
+    ["*.multi1","*.multi2"] &%> \case [m1,m2] -> do
+                                       b <- doesFileExist $ m1 -<.> "exist"
+                                       writeFile' m1 $ show b
+                                       writeFile' m2 $ show b
+                                      _ -> error "want: unexpected value"
 
 
 test build = do

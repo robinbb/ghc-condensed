@@ -1,5 +1,6 @@
 import Control.Monad ((>>))
 import Prelude (fromInteger, negate)
+import Prelude (error)
 import Data.Int (Int)
 import Data.Word (Word)
 import Text.Show (Show)
@@ -31,4 +32,5 @@ main = do
    test ((42 `unsafeShiftL` 2) :: Int)
 
 test :: Show a => a -> IO ()
-test a = print a `catch` (\Overflow -> putStrLn "Overflow!")
+test a = print a `catch` (\case Overflow -> putStrLn "Overflow!"
+                                _ -> error "test: unexpected value")

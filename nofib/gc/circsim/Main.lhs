@@ -507,7 +507,7 @@ Simulate all components at path depth "depth"
 
 > simulate_component :: Signal a => Int -> State a -> State a
 > simulate_component d state = if d == pathDepth state && new_value/=Nothing
->		  		 then let Just v = new_value
+>		  		 then let v = case new_value of { Just v -> v; _ -> error "simulate_component: unexpected value" }
 >				      in update_outports state v
 >				 else state
 >     where

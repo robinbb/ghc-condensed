@@ -123,7 +123,7 @@ library
       Paths_hledger_lib
   hs-source-dirs:
       ./
-  ghc-options: -Wall -Wno-incomplete-uni-patterns -Wno-missing-signatures -Wno-orphans -Wno-type-defaults -Wno-unused-do-bind
+  ghc-options: -Wall -Wno-missing-signatures -Wno-orphans -Wno-type-defaults -Wno-unused-do-bind
   cpp-options: -DVERSION="1.52.4"
   build-depends:
       Decimal >=0.5.1
@@ -183,7 +183,7 @@ test-suite doctest
   main-is: doctests.hs
   hs-source-dirs:
       test
-  ghc-options: -Wall -Wno-incomplete-uni-patterns -Wno-missing-signatures -Wno-orphans -Wno-type-defaults -Wno-unused-do-bind
+  ghc-options: -Wall -Wno-missing-signatures -Wno-orphans -Wno-type-defaults -Wno-unused-do-bind
   cpp-options: -DVERSION="1.52.4"
   build-depends:
       Decimal >=0.5.1
@@ -244,7 +244,7 @@ test-suite unittest
   main-is: unittest.hs
   hs-source-dirs:
       test
-  ghc-options: -Wall -Wno-incomplete-uni-patterns -Wno-missing-signatures -Wno-orphans -Wno-type-defaults -Wno-unused-do-bind
+  ghc-options: -Wall -Wno-missing-signatures -Wno-orphans -Wno-type-defaults -Wno-unused-do-bind
   cpp-options: -DVERSION="1.52.4"
   build-depends:
       Decimal >=0.5.1

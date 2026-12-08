@@ -30,6 +30,7 @@ import Data.String (String)
 import Text.Read (Read, reads)
 import Text.Show (Show(show))
 import Prelude (Integer, Integral(toInteger), Num(fromInteger), asTypeOf)
+import Prelude (error)
 
 import Data.Int (Int8, Int16, Int32, Int64)
 import Data.Word (Word8, Word16, Word32, Word64)
@@ -67,7 +68,7 @@ parseIntegral s = n
     n = case Data.Text.Read.signed Data.Text.Read.decimal s of
         Right (i, "") | i <= top && i >= bot -> Just (fromInteger i)
         _ -> Nothing
-    Just witness = n
+    witness = case n of { Just witness -> witness; _ -> error "parseIntegral: unexpected value" }
     top = toInteger (maxBound `asTypeOf` witness)
     bot = toInteger (minBound `asTypeOf` witness)
 

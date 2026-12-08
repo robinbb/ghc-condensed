@@ -1,8 +1,7 @@
-T22332a: Uncaught exception ghc-internal:GHC.Internal.Control.Exception.Base.PatternMatchFail:
+T22332a: Uncaught exception ghc-internal:GHC.Internal.Exception.ErrorCall:
 
-T22332a.hs:23:1-35: Non-exhaustive patterns in Just eq
-
+eq: unexpected value
 
 HasCallStack backtrace:
-  throw, called at libraries/ghc-internal/src/GHC/Internal/Control/Exception/Base.hs:434:30 in ghc-internal:GHC.Internal.Control.Exception.Base
+  error, called at T22332a.hs:24:62 in main:Main
 

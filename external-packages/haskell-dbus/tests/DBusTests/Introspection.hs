@@ -18,6 +18,7 @@ module DBusTests.Introspection (test_Introspection) where
 import Control.Monad ((>>))
 import Data.String (fromString)
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -59,7 +60,7 @@ test_Introspection = testGroup "Introspection"
 test_XmlPassthrough :: TestTree
 test_XmlPassthrough = testProperty "xml-passthrough" $ \obj -> let
     path = I.objectPath obj
-    Just xml = I.formatXML obj
+    xml = case I.formatXML obj of { Just xml -> xml; _ -> error "test_XmlPassthrough: unexpected value" }
     in I.parseXML path (T.pack xml) == Just obj
 
 buildEmptyObject :: String -> I.Object

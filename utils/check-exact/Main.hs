@@ -1,7 +1,6 @@
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE BangPatterns #-}
 {-# OPTIONS_GHC -Wno-x-internalDebugShowMessages #-}
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 {-# OPTIONS_GHC -Wno-x-partial #-}
 
@@ -454,8 +453,8 @@ changeLetIn1 _libdir parsed
     replace :: HsExpr GhcPs -> HsExpr GhcPs
     replace (HsLet (tkLet, _) localDecls expr)
       =
-         let (HsValBinds x (ValBinds xv bs)) = localDecls
-             [l2,_l1] = bs
+         let (x, xv, bs) = case localDecls of { (HsValBinds x (ValBinds xv bs)) -> (x, xv, bs); _ -> error "replace: unexpected value" }
+             (l2, _l1) = case bs of { [l2,_l1] -> (l2, _l1); _ -> error "replace: unexpected value" }
              decls' = [l2]
              (L _ e) = expr
              a = EpAnn (EpaDelta noSrcSpan (SameLine 1) []) noAnn emptyComments
@@ -527,9 +526,9 @@ changeLocalDecls libdir (L l p) = do
       replaceLocalBinds (L lm (Match an mln pats (GRHSs _ rhs (HsValBinds (van,w) (ValBinds _ bs))))) = do
         let oldDecls = map unWrapValBind bs
         let oldDecls' = captureLineSpacing oldDecls
-        let (VbSig o:oldBinds)  = map wrapValBind oldDecls'
+        let (o, oldBinds) = case map wrapValBind oldDecls' of { (VbSig o:oldBinds) -> (o, oldBinds); _ -> error "replaceLocalBinds: unexpected value" }
             o' = setEntryDP o (DifferentLine 2 0)
-        let (EpAnn anc (AnnList (AnnListLayout _) a b) cs) = van
+        let (anc, a, b, cs) = case van of { (EpAnn anc (AnnList (AnnListLayout _) a b) cs) -> (anc, a, b, cs); _ -> error "replaceLocalBinds: unexpected value" }
         let van' = (EpAnn anc (AnnList (AnnListLayout (EpaDelta noSrcSpan (DifferentLine 1 4) [])) a b) cs)
         let binds' = (HsValBinds (van',w)
                           (ValBinds noExtField (VbSig sig':VbBind decl':VbSig o':oldBinds)))
@@ -572,7 +571,7 @@ changeWhereIn3a :: Changer
 changeWhereIn3a _libdir (L l p) = do
   let decls0 = hsmodDecls p
       decls = balanceCommentsList decls0
-      (_de0:_:de1:_d2:_) = decls
+      (_de0, de1, _d2) = case decls of { (_de0:_:de1:_d2:_) -> (_de0, de1, _d2); _ -> error "changeWhereIn3a: unexpected value" }
   debugM $ "changeWhereIn3a:de1:" ++ showAst de1
   let p2 = p { hsmodDecls = decls}
   return (L l p2)
@@ -583,7 +582,7 @@ changeWhereIn3b :: Changer
 changeWhereIn3b _libdir (L l p) = do
   let decls0 = hsmodDecls p
       decls = balanceCommentsList decls0
-      (de0:tdecls@(_:de1:d2:_)) = decls
+      (de0, tdecls, de1, d2) = case decls of { (de0:tdecls@(_:de1:d2:_)) -> (de0, tdecls, de1, d2); _ -> error "changeWhereIn3b: unexpected value" }
       de0' = setEntryDP de0 (DifferentLine 2 0)
       de1' = setEntryDP de1 (DifferentLine 2 0)
       d2' = setEntryDP d2 (DifferentLine 2 0)
@@ -602,7 +601,7 @@ addLocaLDecl1 libdir top = do
       doAddLocal = replaceDecls lp [de1', d2', d3]
         where
           lp = top
-          (de1:d2:d3:_) = hsDecls lp
+          (de1, d2, d3) = case hsDecls lp of { (de1:d2:d3:_) -> (de1, d2, d3); _ -> error "doAddLocal: unexpected value" }
           (de1'',d2') = balanceComments de1 d2
           (de1',_) = modifyValD (getLocA de1'') de1'' $ \_m d -> ((wrapDecl decl' : d),Nothing)
 
@@ -618,14 +617,15 @@ addLocaLDecl2 libdir lp = do
   let
       doAddLocal = replaceDecls lp [parent',d2']
         where
-         (de1:d2:_) = hsDecls lp
+         (de1, d2) = case hsDecls lp of { (de1:d2:_) -> (de1, d2); _ -> error "doAddLocal: unexpected value" }
          (de1'',d2') = balanceComments de1 d2
 
-         (parent',_) = modifyValD (getLocA de1) de1'' $ \_m (d:ds) ->
-             let
-               newDecl' = transferEntryDP' d (makeDeltaAst newDecl)
-               d' = setEntryDP d (DifferentLine 1 0)
-             in ((newDecl':d':ds),Nothing)
+         (parent',_) = modifyValD (getLocA de1) de1'' $ \cases _m (d:ds) ->
+                                                                let
+                                                                  newDecl' = transferEntryDP' d (makeDeltaAst newDecl)
+                                                                  d' = setEntryDP d (DifferentLine 1 0)
+                                                                in ((newDecl':d':ds),Nothing)
+                                                               _ _ -> error "doAddLocal: unexpected value"
 
 
       lp' = doAddLocal
@@ -640,13 +640,14 @@ addLocaLDecl3 libdir top = do
       doAddLocal = replaceDecls (addModuleCommentOrigDeltas lp) [parent',d2']
         where
          lp = top
-         (de1:d2:_) = hsDecls lp
+         (de1, d2) = case hsDecls lp of { (de1:d2:_) -> (de1, d2); _ -> error "doAddLocal: unexpected value" }
          (de1'',d2') = balanceComments de1 d2
 
-         (parent',_) = modifyValD (getLocA de1) de1'' $ \_m (d:ds) ->
-           let
-             newDecl' = setEntryDP newDecl (DifferentLine 1 0)
-           in (((d:ds) ++ [newDecl']),Nothing)
+         (parent',_) = modifyValD (getLocA de1) de1'' $ \cases _m (d:ds) ->
+                                                                let
+                                                                  newDecl' = setEntryDP newDecl (DifferentLine 1 0)
+                                                                in (((d:ds) ++ [newDecl']),Nothing)
+                                                               _ _ -> error "lp: unexpected value"
 
       lp' = doAddLocal
   return lp'
@@ -660,7 +661,7 @@ addLocaLDecl4 libdir lp = do
   let
       doAddLocal = replaceDecls (addModuleCommentOrigDeltas lp) (parent':ds)
         where
-          (parent:ds) = hsDecls (makeDeltaAst lp)
+          (parent, ds) = case hsDecls (makeDeltaAst lp) of { (parent:ds) -> (parent, ds); _ -> error "doAddLocal: unexpected value" }
 
           newDecl' = setEntryDP (makeDeltaAst newDecl) (DifferentLine 1 0)
           newSig'  = setEntryDP (makeDeltaAst newSig)  (DifferentLine 1 5)
@@ -680,7 +681,7 @@ addLocaLDecl5 _libdir lp = do
       doAddLocal = replaceDecls lp [s1,de1',d3']
         where
           decls = hsDecls lp
-          [s1,de1,d2,d3] = balanceCommentsList decls
+          (s1, de1, d2, d3) = case balanceCommentsList decls of { [s1,de1,d2,d3] -> (s1, de1, d2, d3); _ -> error "doAddLocal: unexpected value" }
 
           d3' = setEntryDP d3 (DifferentLine 2 0)
 
@@ -702,11 +703,11 @@ addLocaLDecl6 libdir lp = do
       doAddLocal = replaceDecls lp [de1', d2]
         where
           decls0 = hsDecls lp
-          [de1'',d2] = balanceCommentsList decls0
+          (de1'', d2) = case balanceCommentsList decls0 of { [de1'',d2] -> (de1'', d2); _ -> error "doAddLocal: unexpected value" }
 
           de1 = captureMatchLineSpacing de1''
-          L _ (ValD _ (FunBind _ _ (MG _ (L _ ms)))) = de1
-          [ma1,_ma2] = ms
+          ms = case de1 of { L _ (ValD _ (FunBind _ _ (MG _ (L _ ms)))) -> ms; _ -> error "doAddLocal: unexpected value" }
+          (ma1, _ma2) = case ms of { [ma1,_ma2] -> (ma1, _ma2); _ -> error "doAddLocal: unexpected value" }
 
           (de1',_) = modifyValD (getLocA ma1) de1 $ \_m decls ->
                        ((newDecl' : decls),Nothing)
@@ -723,7 +724,7 @@ rmDecl1 _libdir lp = do
         where
           tlDecs0 = hsDecls lp
           tlDecs = balanceCommentsList tlDecs0
-          (de1:_s1:_d2:d3:ds) = tlDecs
+          (de1, _s1, _d2, d3, ds) = case tlDecs of { (de1:_s1:_d2:d3:ds) -> (de1, _s1, _d2, d3, ds); _ -> error "doRmDecl: unexpected value" }
           d3' = setEntryDP d3 (DifferentLine 2 0)
 
 
@@ -758,11 +759,14 @@ rmDecl3 _libdir lp = do
   let
       doRmDecl = replaceDecls lp [de1',sd1,d2]
         where
-          [de1,d2] = hsDecls lp
-          (de1',Just sd1) = modifyValD (getLocA de1) de1 $ \_m [sd1a] ->
-                       let
-                           sd1' = setEntryDP sd1a (DifferentLine 2 0)
-                       in ([],Just sd1')
+          (de1, d2) = case hsDecls lp of { [de1,d2] -> (de1, d2); _ -> error "doRmDecl: unexpected value" }
+          (de1', sd1) = (\case { (de1',Just sd1) -> (de1', sd1); _ -> error "doRmDecl: unexpected value" }) $
+            modifyValD (getLocA de1) de1 $ \cases
+              _m [sd1a] ->
+                let
+                  sd1' = setEntryDP sd1a (DifferentLine 2 0)
+                in ([],Just sd1')
+              _ _ -> error "doRmDecl: unexpected value"
 
       lp' = doRmDecl
   return lp'
@@ -774,12 +778,15 @@ rmDecl4 _libdir lp = do
   let
       doRmDecl = replaceDecls (addModuleCommentOrigDeltas lp) [de1',sd1]
         where
-         [de1] = hsDecls lp
-         (de1',Just sd1) = modifyValD (getLocA de1) de1 $ \_m [sd1a,sd2] ->
-           let
-             sd2' = transferEntryDP' sd1a sd2
-             sd1' = setEntryDP sd1a (DifferentLine 2 0)
-           in ([sd2'],Just sd1')
+         de1 = case hsDecls lp of { [de1] -> de1; _ -> error "doRmDecl: unexpected value" }
+         (de1', sd1) = (\case { (de1',Just sd1) -> (de1', sd1); _ -> error "doRmDecl: unexpected value" }) $
+           modifyValD (getLocA de1) de1 $ \cases
+             _m [sd1a,sd2] ->
+               let
+                 sd2' = transferEntryDP' sd1a sd2
+                 sd1' = setEntryDP sd1a (DifferentLine 2 0)
+               in ([sd2'],Just sd1')
+             _ _ -> error "doRmDecl: unexpected value"
       lp' = doRmDecl
   return lp'
 
@@ -811,12 +818,12 @@ rmDecl6 _libdir lp = do
   let
       doRmDecl = replaceDecls lp [de1']
         where
-          [de1] = hsDecls lp
+          de1 = case hsDecls lp of { [de1] -> de1; _ -> error "doRmDecl: unexpected value" }
 
           (de1',_) = modifyValD (getLocA de1) de1 $ \_m subDecs ->
             let
               subDecs' = captureLineSpacing subDecs
-              (ss1:_sd1:sd2:sds) = subDecs'
+              (ss1, _sd1, sd2, sds) = case subDecs' of { (ss1:_sd1:sd2:sds) -> (ss1, _sd1, sd2, sds); _ -> error "doRmDecl: unexpected value" }
               sd2' = transferEntryDP' ss1 sd2
             in (sd2':sds,Nothing)
 
@@ -831,7 +838,7 @@ rmDecl7 _libdir lp = do
       doRmDecl = replaceDecls lp [s1,de1,d3']
         where
           tlDecs = hsDecls lp
-          [s1,de1,d2,d3] = balanceCommentsList tlDecs
+          (s1, de1, d2, d3) = case balanceCommentsList tlDecs of { [s1,de1,d2,d3] -> (s1, de1, d2, d3); _ -> error "doRmDecl: unexpected value" }
           d3' = transferEntryDP' d2 d3
 
       lp' = doRmDecl
@@ -844,9 +851,9 @@ rmTypeSig1 _libdir lp = do
   let doRmDecl = replaceDecls lp (s1':de1:d2)
         where
           tlDecs = hsDecls lp
-          (s0:de1:d2) = tlDecs
+          (s0, de1, d2) = case tlDecs of { (s0:de1:d2) -> (s0, de1, d2); _ -> error "rmTypeSig1: unexpected value" }
           s1 = captureTypeSigSpacing s0
-          (L l (SigD x1 (TypeSig x2 mods [n1,n2] typ))) = s1
+          (l, x1, x2, mods, n1, n2, typ) = case s1 of { (L l (SigD x1 (TypeSig x2 mods [n1,n2] typ))) -> (l, x1, x2, mods, n1, n2, typ); _ -> error "rmTypeSig1: unexpected value" }
           L ln n2' = transferEntryDP n1 n2
           s1' = (L l (SigD x1 (TypeSig x2 mods [L (noTrailingN ln) n2'] typ)))
 
@@ -860,8 +867,9 @@ rmTypeSig2 _libdir lp = do
   let doRmDecl = replaceDecls lp [de1']
         where
           tlDecs = hsDecls lp
-          [de1] = tlDecs
-          (de1',_) = modifyValD (getLocA de1) de1 $ \_m [_s,d] -> ([d],Nothing)
+          de1 = case tlDecs of { [de1] -> de1; _ -> error "rmTypeSig2: unexpected value" }
+          (de1',_) = modifyValD (getLocA de1) de1 $ \cases _m [_s,d] -> ([d],Nothing)
+                                                           _ _ -> error "tlDecs: unexpected value"
 
   let lp' = doRmDecl
   return lp'
@@ -872,7 +880,7 @@ addHiding1 :: Changer
 addHiding1 _libdir (L l p) = do
   let doTransform = do
         let
-          [L li imp1,imp2] = hsmodImports p
+          (li, imp1, imp2) = case hsmodImports p of { [L li imp1,imp2] -> (li, imp1, imp2); _ -> error "addHiding1: unexpected value" }
           n1 = L noAnnSrcSpanDP0 (mkVarUnqual (mkFastString "n1"))
           n2 = L noAnnSrcSpanDP0 (mkVarUnqual (mkFastString "n2"))
           v1 = L (addComma $ noAnnSrcSpanDP0) (IEVar Nothing (L noAnnSrcSpanDP0 (IEName noExtField n1)) Nothing)
@@ -898,8 +906,8 @@ addHiding2 _libdir top = do
   let doTransform = do
         let (L l p) = top
         let
-          [L li imp1] = hsmodImports p
-          Just (_, ns) = ideclImportList imp1
+          (li, imp1) = case hsmodImports p of { [L li imp1] -> (li, imp1); _ -> error "addHiding2: unexpected value" }
+          ns = case ideclImportList imp1 of { Just (_, ns) -> ns; _ -> error "addHiding2: unexpected value" }
           n1 = L (noAnnSrcSpanDP0) (mkVarUnqual (mkFastString "n1"))
           n2 = L (noAnnSrcSpanDP0) (mkVarUnqual (mkFastString "n2"))
           v1 = L (addComma $ noAnnSrcSpanDP0) (IEVar Nothing (L noAnnSrcSpanDP0 (IEName noExtField n1)) Nothing)
@@ -928,8 +936,8 @@ addClassMethod libdir lp = do
   let  sig' = setEntryDP sig  (DifferentLine 2 2)
   let doAddMethod = do
         let
-          [cd] = hsDecls lp
-          (f1:f2s:f2d:_) = hsDecls cd
+          cd = case hsDecls lp of { [cd] -> cd; _ -> error "addClassMethod: unexpected value" }
+          (f1, f2s, f2d) = case hsDecls cd of { (f1:f2s:f2d:_) -> (f1, f2s, f2d); _ -> error "addClassMethod: unexpected value" }
           f2s' = setEntryDP f2s  (DifferentLine 2 2)
           cd' = replaceDecls cd [f1, sig', decl', f2s', f2d]
           lp' = replaceDecls lp [cd']

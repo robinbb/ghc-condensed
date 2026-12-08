@@ -255,7 +255,7 @@ Finally, do some fiddling around to get this all in the form we want.
 
 >	intgotos :: [[(Name,Int)]]
 >	newNewSets  :: [Set Lr0Item]
->	(_, ([]:intgotos), newNewSets) =
+>	(intgotos, newNewSets) = (\case { (_, ([]:intgotos), newNewSets) -> (intgotos, newNewSets); _ -> error "addItems: unexpected value" }) $
 >		foldr numberSets (length newOldSets, [[]], []) gotos
 
 > indexInto :: Eq a => Int -> a -> [a] -> Maybe Int

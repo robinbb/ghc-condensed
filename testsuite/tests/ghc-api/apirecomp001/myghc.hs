@@ -50,9 +50,9 @@ main = do
 
     -- set context to module "A"
     mg <- getModuleGraph
-    let [mod] = [ ms_mod m
-                | m <- mgModSummaries mg
-                , moduleNameString (ms_mod_name m) == "A" ]
+    let mod = (\case { [mod] -> mod; _ -> error "setSessionDynFlags: unexpected value" }) $ [ ms_mod m
+                                                                                            | m <- mgModSummaries mg
+                                                                                            , moduleNameString (ms_mod_name m) == "A" ]
     setContext [IIModule mod]
     liftIO $ hFlush stdout  -- make sure things above are printed before
                             -- interactive output

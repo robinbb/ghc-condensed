@@ -70,7 +70,7 @@ source-repository head
 common common-stanza
   default-language:    Haskell98
   default-extensions:  CPP, MagicHash, NamedFieldPuns
-  ghc-options: -Wall -Wno-incomplete-uni-patterns
+  ghc-options: -Wall
 
 library grammar
   import: common-stanza

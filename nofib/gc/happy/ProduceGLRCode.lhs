@@ -204,7 +204,7 @@ the driver and data strs (large template).
 >     . table_text
 
 >   lib_content imps opts lib_text
->    = let (pre,_:post) = break (== "fakeimport DATA") $ lines lib_text
+>    = let (pre, post) = case break (== "fakeimport DATA") $ lines lib_text of { (pre,_:post) -> (pre, post); _ -> error "header_parts: unexpected value" }
 >      in
 >      unlines [ "{-# OPTIONS " ++ opts ++ " #-}\n"
 >	       , comment "driver" ++ "\n"

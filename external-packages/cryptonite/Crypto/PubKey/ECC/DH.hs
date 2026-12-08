@@ -19,6 +19,7 @@ module Crypto.PubKey.ECC.DH
     ) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Function (($))
 import Prelude (Integral(div), Num((+)))
@@ -49,5 +50,5 @@ calculatePublic curve d = q
 getShared :: Curve -> PrivateNumber -> PublicPoint -> SharedKey
 getShared curve db qa = SharedKey $ i2ospOf_ ((nbBits + 7) `div` 8) x
   where
-    Point x _ = pointMul curve db qa
+    x = case pointMul curve db qa of { Point x _ -> x; _ -> error "getShared: unexpected value" }
     nbBits    = curveSizeBits curve

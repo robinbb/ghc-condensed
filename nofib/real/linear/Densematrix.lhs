@@ -333,7 +333,7 @@ forward (l:ls) (p:ps) b
    = y1 : (forward ls ps y')
      where
         y'  = msub y (vouter y1 l)
-        (y1:y) = swaprow 0 p b
+        (y1, y) = case swaprow 0 p b of { y1:y -> (y1, y); _ -> error "forward: unexpected value" }
 forward _ _ _ = error "forward: unexpected arguments"
 
 

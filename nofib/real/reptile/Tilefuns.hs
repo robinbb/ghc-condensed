@@ -48,7 +48,7 @@ mark :: Int -> [Char]
 mark 0 = ""
 mark n = rectangle [x-3, y-3, x + w + 3, y + h + 3]  --CR why the 3's?
          where
-         [x,y,w,h] = picbox n
+         (x, y, w, h) = case picbox n of { [x,y,w,h] -> (x, y, w, h); _ -> error "mark: unexpected value" }
 
 -- to find the x of the top left corner of
 -- the square in which the middle button is pressed
@@ -132,7 +132,7 @@ inbox [xp,yp] = inbox' 1
 	          else if inrect x y w h xp yp then n
                   else inbox' (n+1)
                   where
-                  [x,y,w,h] = picbox n
+                  (x, y, w, h) = case picbox n of { [x,y,w,h] -> (x, y, w, h); _ -> error "inbox': unexpected value" }
 inbox _ = error "inbox: unexpected argument"
 
 tpatformat :: [[Int]] -> [Char]

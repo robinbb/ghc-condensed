@@ -89,7 +89,6 @@ common common-settings
     ghc-options:        -Wall
                         -Wcompat
                         -Wincomplete-record-updates
-                        -Wincomplete-uni-patterns
                         -Wredundant-constraints
                         -fno-warn-name-shadowing
                         -fspec-constr

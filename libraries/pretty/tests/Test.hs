@@ -249,7 +249,7 @@ prop_l2 sp k ps  = nest k (sep ps)        `deq` sep (map (nest k) ps)
 
 
 prop_l1' sp cps cqs =
-    let [ps,qs] = map buildDocList [cps,cqs] in 
+    let (ps, qs) = case map buildDocList [cps,cqs] of { [ps,qs] -> (ps, qs); _ -> error "prop_l1': unexpected value" } in
     layoutCountBounded maxLayouts (sp (ps++qs)) ==> prop_l1 sp ps qs
 prop_l2' sp k  ps = prop_l2 sp k (buildDocList ps)
 check_l = do

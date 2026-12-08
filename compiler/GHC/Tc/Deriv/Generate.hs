@@ -7,7 +7,6 @@
 
 {-# LANGUAGE TypeFamilies #-}
 
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 -- | Generating derived instance declarations
 --
@@ -429,8 +428,8 @@ gen_Ord_binds loc dit@(DerivInstTys{ dit_rep_tc = tycon
 
     tycon_data_cons = getPossibleDataCons tycon tycon_args
     single_con_type = isSingleton tycon_data_cons
-    (first_con : _) = tycon_data_cons
-    (last_con : _)  = reverse tycon_data_cons
+    first_con = case tycon_data_cons of { first_con : _ -> first_con; _ -> panic "gen_Ord_binds: unexpected value" }
+    last_con = case reverse tycon_data_cons of { last_con : _ -> last_con; _ -> panic "gen_Ord_binds: unexpected value" }
     first_tag       = get_tag first_con
     last_tag        = get_tag last_con
 
@@ -1109,7 +1108,7 @@ gen_Read_binds get_fixity loc dit@(DerivInstTys{dit_rep_tc = tycon})
         is_record    = labels `lengthExceeds` 0
         as_needed    = take con_arity as_RDRs
         read_args    = zipWithEqual read_arg as_needed (derivDataConInstArgTys data_con dit)
-        (read_a1:read_a2:_) = read_args
+        (read_a1, read_a2) = case read_args of { read_a1:read_a2:_ -> (read_a1, read_a2); _ -> panic "mk_pair: unexpected value" }
 
         prefix_prec = appPrecedence
         infix_prec  = getPrecedence get_fixity dc_nm
@@ -1253,7 +1252,7 @@ gen_Show_binds get_fixity loc dit@(DerivInstTys{ dit_rep_tc = tycon
                    nm       = wrapOpParens (unpackFS l)
 
              show_args               = zipWithEqual show_arg bs_needed arg_tys
-             (show_arg1:show_arg2:_) = show_args
+             (show_arg1, show_arg2) = case show_args of { show_arg1:show_arg2:_ -> (show_arg1, show_arg2); _ -> panic "comma_space: unexpected value" }
              show_prefix_args        = intersperse (nlHsVar showSpace_RDR) show_args
 
                 -- Assumption for record syntax: no of fields == no of

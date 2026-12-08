@@ -2,7 +2,6 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 #if __GLASGOW_HASKELL__ >= 900
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 #endif
 
 module Main where

@@ -113,7 +113,8 @@ uniplateOnList :: BiplateType a b -> BiplateType [a] b
 uniplateOnList f [] = (Zero, \_ -> [])
 uniplateOnList f (x:xs) =
         (Two a as,
-        \(Two n ns) -> b n : bs ns)
+        \case (Two n ns) -> b n : bs ns
+              _ -> error "uniplateOnList: unexpected value")
     where
         (a , b ) = f x
         (as, bs) = uniplateOnList f xs

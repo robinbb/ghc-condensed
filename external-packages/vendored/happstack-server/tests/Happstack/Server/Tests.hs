@@ -2,6 +2,7 @@
 module Happstack.Server.Tests (allTests) where
 
 import Prelude (fromInteger, fromRational)
+import Prelude (error)
 
 import Data.List (last, map, notElem, (++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -175,7 +176,7 @@ cookieHeaderOrderTest =
   "cookie header order test" ~:
     do req <- mkRequest GET "/" [] Map.empty L.empty
        res <- simpleHTTP'' cookieHeaderOrderTestHandler req
-       let Just pair = (Map.lookup (B.pack "set-cookie") (rsHeaders res))
+       let pair = case (Map.lookup (B.pack "set-cookie") (rsHeaders res)) of { Just pair -> pair; _ -> error "cookieHeaderOrderTest: unexpected value" }
        assertEqual "Add cookie wins" False $ B.isInfixOf (B.pack "Max-Age=0")
                                                          (last $ hValue pair)
 

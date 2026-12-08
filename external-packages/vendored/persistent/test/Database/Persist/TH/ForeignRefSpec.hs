@@ -231,8 +231,8 @@ spec = describe "ForeignRefSpec" $ do
                             , show as
                             ]
             let
-                [ForeignDef{..}] =
-                    childForeigns
+                ForeignDef{..} =
+                    case childForeigns of { [fd] -> fd; _ -> error "ChildExplicit: unexpected value" }
 
             describe "ChildExplicit" $ do
                 it "should have the right target table" $ do

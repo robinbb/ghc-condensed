@@ -535,7 +535,7 @@ consoleTestReporter = TestReporter consoleTestReporterOptions $ \opts tree ->
     TestPattern pattern = lookupOption opts
     tests = testsNames opts tree
     hook = (return .) . appendPatternIfTestFailed tests pattern
-    TestReporter _ cb = consoleTestReporterWithHook hook
+    cb = case consoleTestReporterWithHook hook of { TestReporter _ cb -> cb; _ -> error "consoleTestReporter: unexpected value" }
   in cb opts tree
 
 appendPatternIfTestFailed

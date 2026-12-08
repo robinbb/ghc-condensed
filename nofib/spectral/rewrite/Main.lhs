@@ -176,7 +176,7 @@ PARSING
 
 > parse                 = unExpr . fst . the . p_expr
 > parse_eqn s = (lhs, rhs)
->               where List [Expr lhs, Expr rhs] = fst (the (p_eqn s))
+>               where (lhs, rhs) = case fst (the (p_eqn s)) of { List [Expr lhs, Expr rhs] -> (lhs, rhs); _ -> error "parse_eqn: unexpected value" }
 
 Some parsing tools:
 

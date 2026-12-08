@@ -65,7 +65,7 @@ colorBlack = Color 0 0 0
 -- | Create a CSS size, e.g. $(mkSize "100px").
 mkSize :: String -> ExpQ
 mkSize s = appE nameE valueE
-  where [(value, unit)] = reads s :: [(Double, String)]
+  where (value, unit) = case reads s :: [(Double, String)] of { [(value, unit)] -> (value, unit); _ -> error "mkSize: unexpected value" }
         absoluteSizeE = varE $ mkName "absoluteSize"
         nameE = case unit of
           "cm" -> appE absoluteSizeE (conE $ mkName "Centimeter")

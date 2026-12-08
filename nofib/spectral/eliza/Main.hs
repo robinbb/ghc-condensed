@@ -46,7 +46,7 @@ answer st l            = (response, newKeyTab kt st)
        ans (e:es) | null rs   = e `cons` ans es
                   | otherwise = (makeResponse a (head rs), (key,as):es)
                          where rs           = replies key l
-                               (key,(a:as)) = e
+                               (key, a, as) = case e of { (key,(a:as)) -> (key, a, as); _ -> error "ans: unexpected value" }
        ans _ = error "ans: unexpected argument"
 
 -- Find all possible replies (without leading string for given key ------------

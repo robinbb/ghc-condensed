@@ -4,7 +4,6 @@
 {-# LANGUAGE TypeFamilies           #-}
 
 {-# OPTIONS_GHC -fno-warn-orphans #-}
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 #if __GLASGOW_HASKELL__ < 914
 -- In GHC 9.14, GHC.Desugar will be removed from base in favour of
@@ -2369,8 +2368,8 @@ reifyDataCon isGadtDataCon tys dc
                 -- See Note [Infix GADT constructors] in GHC.Tc.TyCl.
               | dataConIsInfix dc && not isGadtDataCon ->
                   assert (r_arg_tys `lengthIs` 2) $ do
-                  { let [r_a1, r_a2] = r_arg_tys
-                        [s1,   s2]   = dcdBangs
+                  { let (r_a1, r_a2) = case r_arg_tys of { [r_a1, r_a2] -> (r_a1, r_a2); _ -> panic "g_res_ty: unexpected value" }
+                        (s1, s2) = case dcdBangs of { [s1,   s2] -> (s1, s2); _ -> panic "g_res_ty: unexpected value" }
                   ; return $ TH.InfixC (s1,r_a1) name (s2,r_a2) }
               | isGadtDataCon -> do
                   { res_ty <- reifyType g_res_ty

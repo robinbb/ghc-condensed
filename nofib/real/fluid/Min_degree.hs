@@ -9,6 +9,7 @@
 module Min_degree (min_degree) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (elem, filter, foldl1, head, length, map, tail, (++))
 import Data.Bool (Bool(False, True), otherwise, (||))
@@ -49,7 +50,7 @@ min_degree old_rows = find_min init_counts [] [] []
 		updt = count_update new_cols []
 		-- counts of remaining rows
 		remaining = sparse_assocs counts
-		(_, (pivot_i:_)) = head remaining
+		pivot_i = case head remaining of { (_, (pivot_i:_)) -> pivot_i; _ -> error "find_min: unexpected value" }
 		-- (List of) cliques with the processed column removed.
 		-- Also, whole clique is removed if there is less
 		-- 2 entries in it.

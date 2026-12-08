@@ -13,6 +13,7 @@
 module Degrees( ndgrs, getndgr, degreesrlt ) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (concat, foldl, map, sum, take, (++), (!!))
 import Data.Tuple (fst, snd)
@@ -87,6 +88,6 @@ a_node s node =
 	"   bc = " ++ ( showrj 3 bc) ++ "\n"
         where
 	bc    = getnbc s node
-	[u,v,theta] = getndgr s node
+	(u, v, theta) = case getndgr s node of { [u,v,theta] -> (u, v, theta); _ -> error "a_node: unexpected value" }
 
 

@@ -8,7 +8,6 @@ Desugaring foreign calls
 
 
 
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 module GHC.HsToCore.Foreign.Call
    ( dsCCall
@@ -201,12 +200,12 @@ unboxArg arg
     arg_ty                                      = exprType arg
     maybe_product_type                          = splitDataProductType_maybe arg_ty
     is_product_type                             = isJust maybe_product_type
-    Just (_, _, data_con, scaled_data_con_arg_tys) = maybe_product_type
+    (data_con, scaled_data_con_arg_tys) = case maybe_product_type of { Just (_, _, data_con, scaled_data_con_arg_tys) -> (data_con, scaled_data_con_arg_tys); _ -> panic "unboxArg: unexpected value" }
     data_con_arg_tys                            = map scaledThing scaled_data_con_arg_tys
     data_con_arity                              = dataConSourceArity data_con
-    (data_con_arg_ty1 : _)                      = data_con_arg_tys
+    data_con_arg_ty1 = case data_con_arg_tys of { data_con_arg_ty1 : _ -> data_con_arg_ty1; _ -> panic "unboxArg: unexpected value" }
 
-    (_ : _ : data_con_arg_ty3 : _) = data_con_arg_tys
+    data_con_arg_ty3 = case data_con_arg_tys of { _ : _ : data_con_arg_ty3 : _ -> data_con_arg_ty3; _ -> panic "unboxArg: unexpected value" }
     maybe_arg3_tycon               = tyConAppTyCon_maybe data_con_arg_ty3
 
 boxResult :: Type

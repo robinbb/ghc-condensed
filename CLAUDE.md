@@ -368,21 +368,29 @@ the module shows none of its typechecker diagnostics.
 A pattern match that can fail is an error with no flag as well
 (GHC-62161): the equations of a function, the alternatives of a `case`,
 `\case`, `\cases` or multi-way if, and the guards of a pattern binding
-must cover every value the checker cannot rule out, under `-w` too. A
-lambda, a pattern binding and a lazy pattern keep the
-`-Wincomplete-uni-patterns` warning, a record update its
-`-Wincomplete-record-updates`; so a test of a runtime `PatternMatchFail`
-goes through a lambda or a pattern binding. The fix is a final
-alternative that calls `error` (what the match did at runtime), a
-`COMPLETE` pragma when pattern synonyms cover the type, or the real
-missing case; a catch-all after a bare variable pattern is a redundant
-match, itself an error. happy's coerce mode binds a token's payload
-with a one-alternative `case` (`$$`, or a plain `$n` on a token):
-`tokenCasesToStrictLets` in `hadrian/src/Rules/Generate.hs` and
-`tokLets` in the corpus happy-lib copies write it as a strict pattern
-binding instead, the nine checked-in happy outputs in the corpus carry
-that shape, and a grammar's own `case $1 of` on a token needs a
-catch-all (alex's Parser.y, GHC's Parser.y accessors through
+must cover every value the checker cannot rule out, under `-w` too, and
+so must a lambda, a pattern binding and a lazy pattern (the former
+`-Wincomplete-uni-patterns`, deleted 2026-12-07); only a record update
+keeps a flag, `-Wincomplete-record-updates`, so a runtime
+`PatternMatchFail` can only come from a record update and a test of one
+goes through that. The fix is a final alternative that calls `error`
+(what the match did at runtime), a `COMPLETE` pragma when pattern
+synonyms cover the type, or the real missing case; a catch-all after a
+bare variable pattern is a redundant match, itself an error. A pattern
+binding `Just x = e` becomes `x = case e of { Just x -> x; _ -> error
+".." }` (binders in a tuple when there are several, `!(x, ())` for a
+strict binding with one, `!()` for none), a lambda `\(Just x) -> e`
+becomes `\case` (`\cases` for several patterns) with a catch-all
+alternative on a new line, and a lazy pattern `f ~(Just x) = e` a
+variable with the match in a `where`; `fix-up.rb` of 2026-12-07 did the
+first two from the span the compiler reports. happy's coerce mode
+binds a token's payload with a one-alternative `case` (`$$`, or a plain
+`$n` on a token): `tokenCasesCatchAll` in
+`hadrian/src/Rules/Generate.hs` and `tokLets` in the corpus happy-lib
+copies add `_ -> notHappyAtAll` to a case on a `$$` pattern and leave
+a plain variable's case alone, the checked-in happy outputs in the
+corpus carry that shape, and a grammar's own `case $1 of` on a token
+needs a catch-all (alex's Parser.y, GHC's Parser.y accessors through
 `unexpectedToken`). The checker runs under `-fno-code`, so a sweep
 without a build finds the sites (`sweep-ip.rb` of 2026-12-06: 926 in
 the testsuite, nofib and library tests), but a warm Hadrian root never
