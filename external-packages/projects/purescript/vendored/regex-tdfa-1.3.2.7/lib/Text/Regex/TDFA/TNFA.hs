@@ -761,7 +761,18 @@ qToNFA compOpt qTop = (q_id startingQNFA
   -- 'acceptTrans' is the sole creator of QT/Simple and is only called by getTrans/OneChar/newTrans
   acceptTrans :: TagList -> Pattern -> TagList -> Index -> QT
   acceptTrans pre pIn post i =
-    let target = IMap.singleton i [(getDoPa pIn,pre++post)]
+    let target = IMap.singleton i [(dopa,pre++post)]
+        -- A selector of a field that not every pattern has is an error
+        -- in this compiler: the index of the simple patterns, written out.
+        dopa = case pIn of
+          PChar { getDoPa = d } -> d
+          PEscape { getDoPa = d } -> d
+          PDot { getDoPa = d } -> d
+          PAny { getDoPa = d } -> d
+          PAnyNot { getDoPa = d } -> d
+          PCarat { getDoPa = d } -> d
+          PDollar { getDoPa = d } -> d
+          _ -> err "No match in record selector getDoPa"
     in case pIn of
          PChar _ char ->
            let trans = toMap target [char]

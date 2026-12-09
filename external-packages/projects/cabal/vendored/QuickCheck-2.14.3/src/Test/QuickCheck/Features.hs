@@ -100,9 +100,9 @@ labelledExamplesWithResult args prop =
       loop :: Set String -> State -> IO Result
       loop feats state = withNullTerminal $ \nullterm -> do
         res <- test state{terminal = nullterm} (property (prop_noNewFeatures feats prop))
-        let feats' = features (failingLabels res) (failingClasses res)
         case res of
-          Failure{reason = "New feature found"} -> do
+          Failure{reason = "New feature found", failingLabels = ls, failingClasses = cs} -> do
+            let feats' = features ls cs
             putLine (terminal state) $
               "*** Found example of " ++
               concat (intersperse ", " (Set.toList (feats' Set.\\ feats)))

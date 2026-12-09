@@ -83,6 +83,16 @@ data LockKind = ReaderKind { unRK :: TSet }
               | WriterKind { unWK :: ThreadId }
   deriving (Eq,Ord,Show)
 
+-- A selector of a field that the other kind lacks is an error in this
+-- compiler: the two kinds' payloads, written out.
+unRK' :: LockKind -> TSet
+unRK' (ReaderKind s) = s
+unRK' (WriterKind _) = error "No match in record selector unRK"
+
+unWK' :: LockKind -> ThreadId
+unWK' (WriterKind t) = t
+unWK' (ReaderKind _) = error "No match in record selector unWK"
+
 -- LockQ may be empty
 -- No duplicate ThreadIds in LockKinds
 -- MVar () will be created empty, released once with putMVar
@@ -221,7 +231,7 @@ releaseRead' abandon me rwlVar = uninterruptibleMask_ . modifyMVar rwlVar $ \ rw
           EmptyL ->
             impossible "failure to abandon acquireRead, RWLock locked by other thread(s) and this thread is not in queue" me
           (myself,mblock) :< post -> do
-            let rcs' = Set.delete me (unRK myself) -- safe unRK call
+            let rcs' = Set.delete me (unRK' myself) -- safe unRK call
             evaluate $ if Set.null rcs' then pre >< post else pre >< ((ReaderKind rcs',mblock) <| post)
 
   case rwd of
@@ -388,10 +398,10 @@ releaseWrite' abandon me rwlVar = uninterruptibleMask_ . modifyMVar rwlVar $ \ r
   splitReaders qIn = do
     let (more'Readers,qTail) = Seq.spanl isReader qIn
         (rks,mblocks) = unzip (F.toList more'Readers)
-        rcs = Map.fromDistinctAscList . map (\k -> (k,1)) . F.toList . Set.unions . map unRK $ rks
+        rcs = Map.fromDistinctAscList . map (\k -> (k,1)) . F.toList . Set.unions . map unRK' $ rks
         qr = case Seq.viewl qTail of
               EmptyL -> Nothing
-              (wk,mblock) :< qOut -> Just ((unWK wk,mblock),qOut) -- unWK safe
+              (wk,mblock) :< qOut -> Just ((unWK' wk,mblock),qOut) -- unWK safe
     forM_ mblocks (\mblock -> putMVar mblock ())
     return (rcs,qr)
    where

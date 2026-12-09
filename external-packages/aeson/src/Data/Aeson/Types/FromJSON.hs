@@ -1398,8 +1398,13 @@ instance ( FieldNames f
         where
             knownFields :: KM.KeyMap ()
             knownFields = KM.fromList $ map ((,()) . Key.fromString) $
-                [tagFieldName (sumEncoding opts) | fromTaggedSum] <>
+                [tagFieldName' (sumEncoding opts) | fromTaggedSum] <>
                 (fieldLabelModifier opts <$> fieldNames (undefined :: f a) [])
+            -- A selector of a field that one encoding alone has is an
+            -- error in this compiler: the tag field name of a
+            -- TaggedObject, written out.
+            tagFieldName' (TaggedObject { tagFieldName = tfn }) = tfn
+            tagFieldName' _ = error "No match in record selector tagFieldName"
 
             checkUnknown =
                 if not (rejectUnknownFields opts)

@@ -951,7 +951,11 @@ parseRecord jc tvMap argTys opts tName conName fields obj inTaggedObject =
         | otherwise               = [| lookupFieldNoOmit |]
 
       tagFieldNameAppender =
-          if inTaggedObject then (tagFieldName (sumEncoding opts) :) else id
+          if inTaggedObject then (tagFieldName' (sumEncoding opts) :) else id
+      -- A selector of a field that one encoding alone has is an error in
+      -- this compiler: the tag field name of a TaggedObject, written out.
+      tagFieldName' (TaggedObject { tagFieldName = tfn }) = tfn
+      tagFieldName' _ = error "No match in record selector tagFieldName"
       knownFields = appE [|KM.fromList|] $ listE $
           map (\knownName -> tupE [appE [|Key.fromString|] $ litE $ stringL knownName, [|()|]]) $
               tagFieldNameAppender $ map (fieldLabel opts) fields

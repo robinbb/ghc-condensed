@@ -1,0 +1,4 @@
+T24891a.hs:15:12: error: [GHC-86894]
+    Selecting the record field ‘sel2’ may fail for the following constructors:
+      No
+

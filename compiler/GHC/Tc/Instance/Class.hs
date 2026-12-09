@@ -1256,8 +1256,8 @@ matchHasField dflags short_cut clas tys mb_ct_loc
                               addUsedGRE AllDeprecationWarnings gre
                             ; keepAlive sel_name
 
-                              -- Warn about incomplete record selection
-                           ; warnIncompleteRecSel dflags sel_id loc }
+                              -- Report an incomplete record selection
+                           ; checkIncompleteRecSel dflags sel_id loc }
 
                    ; return OneInst { cir_new_theta   = theta
                                     , cir_mk_ev       = mk_ev
@@ -1269,10 +1269,10 @@ matchHasField dflags short_cut clas tys mb_ct_loc
      -- See (HF1) in Note [HasField instances]
      try_user_instances = matchInstEnv dflags short_cut clas tys
 
-warnIncompleteRecSel :: DynFlags -> Id -> CtLoc -> TcM ()
--- Warn about incomplete record selectors
+checkIncompleteRecSel :: DynFlags -> Id -> CtLoc -> TcM ()
+-- Report an incomplete record selector: an error with no flag
 -- See (IRS6) in Note [Detecting incomplete record selectors] in GHC.HsToCore.Pmc
-warnIncompleteRecSel dflags sel_id ct_loc
+checkIncompleteRecSel dflags sel_id ct_loc
   | not $ isHasFieldOrigin (ctLocOrigin ct_loc)
       -- isHasFieldOrigin: see (IRS7) in
       -- Note [Detecting incomplete record selectors] in GHC.HsToCore.Pmc

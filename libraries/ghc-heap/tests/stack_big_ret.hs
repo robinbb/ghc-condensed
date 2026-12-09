@@ -10,7 +10,7 @@ import Prelude (fromInteger)
 import Data.List (filter, head, length, null, zip)
 import Data.Tuple (uncurry)
 import Data.Bool (Bool(False, True))
-import Data.Function (($), (.))
+import Data.Function (($))
 import Control.Monad (mapM_)
 import Control.Applicative (Applicative(pure))
 import Data.Eq (Eq((==)))
@@ -54,7 +54,10 @@ main = do
     "Stack contains one big return frame"
     (== 1)
     (length $ filter isBigReturnFrame stackFrames)
-  let cs = (stack_payload . head) $ filter isBigReturnFrame stackFrames
+  let cs = case head (filter isBigReturnFrame stackFrames) of
+             RetSmall { stack_payload = p } -> p
+             RetBig { stack_payload = p } -> p
+             _ -> error "No match in record selector stack_payload"
   let xs = zip [1 ..] cs
   mapM_ (uncurry checkArg) xs
 
@@ -64,12 +67,15 @@ checkArg w sf =
     StackWord _ -> error "Unexpected payload type from bitmap."
     StackBox b -> do
       c <- getBoxedClosureData b
-      assertEqual CONSTR_0_1 $ (tipe . info) c
-      assertEqual "I#" (name c)
-      assertEqual "ghc-internal" (pkg c)
-      assertEqual "GHC.Internal.Types" (modl c)
-      assertEqual True $ (null . ptrArgs) c
-      assertEqual [w] (dataArgs c)
+      case c of
+        ConstrClosure { info = i, ptrArgs = pa, dataArgs = da, pkg = p, modl = m, name = n } -> do
+          assertEqual CONSTR_0_1 (tipe i)
+          assertEqual "I#" n
+          assertEqual "ghc-internal" p
+          assertEqual "GHC.Internal.Types" m
+          assertEqual True (null pa)
+          assertEqual [w] da
+        _ -> error "checkArg: expected a constructor closure"
       pure ()
 
 isBigReturnFrame :: StackFrame -> Bool

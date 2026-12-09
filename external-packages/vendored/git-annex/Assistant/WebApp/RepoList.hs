@@ -20,6 +20,7 @@ import Data.Int (Int)
 import Data.String (String)
 import Text.Show (Show(show))
 import Prelude (Num((+), (-)))
+import Prelude (error)
 
 import Assistant.WebApp.Common
 import Assistant.DaemonStatus
@@ -65,6 +66,14 @@ data Actions
 		}
 	| UnwantedRepoActions
 		{ setupRepoLink :: Route WebApp }
+
+{- A selector of a field that only the syncing and not-syncing actions
+ - have is an error in this compiler, in the repolist template too: the
+ - sync toggle link, written out. -}
+syncToggleLink' :: Actions -> Route WebApp
+syncToggleLink' (SyncingRepoActions { syncToggleLink = l }) = l
+syncToggleLink' (NotSyncingRepoActions { syncToggleLink = l }) = l
+syncToggleLink' _ = error "No match in record selector syncToggleLink"
 
 mkSyncingRepoActions :: RepoId -> Actions
 mkSyncingRepoActions repoid = SyncingRepoActions

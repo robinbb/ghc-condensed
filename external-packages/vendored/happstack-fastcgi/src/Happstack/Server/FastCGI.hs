@@ -65,7 +65,7 @@ toCGIResponse r = do
   let c  = rsCode r'
   CGI.setStatus c (responseMessage c)
   mapM_ setHappstackHeader (M.elems $ rsHeaders r')
-  outputFPS (rsBody r')
+  outputFPS (rsBody' r')
 
 -- | Sets all the headers coming from Happstack
 setHappstackHeader :: HeaderPair -> CGI ()
@@ -238,3 +238,9 @@ split c cs = filter (not . null) $ worker [] cs
     where worker acc [] = [reverse acc]
           worker acc (c':cs) | c==c' = reverse acc:worker [] cs
           worker acc (c':cs) = worker (c':acc) cs
+
+-- A selector of a field that a file response lacks is an error in this
+-- compiler: the body of an in-memory response, written out.
+rsBody' :: Response -> BS.ByteString
+rsBody' (Response { rsBody = b }) = b
+rsBody' (SendFile {}) = error "No match in record selector rsBody"

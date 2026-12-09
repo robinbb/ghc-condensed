@@ -2402,7 +2402,7 @@ instance Diagnostic TcRnMessage where
     TcRnPartialFieldSelector{}
       -> WarningWithFlag Opt_WarnPartialFields
     TcRnHasFieldResolvedIncomplete{}
-      -> WarningWithFlag Opt_WarnIncompleteRecordSelectors
+      -> ErrorWithoutFlag
     TcRnBadFieldAnnotation _ _ LazyFieldsDisabled
       -> ErrorWithoutFlag
     TcRnBadFieldAnnotation _ _ UnusableUnpackPragma

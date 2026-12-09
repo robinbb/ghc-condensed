@@ -105,7 +105,7 @@ continueHTTP rq rs =
        (rsfLength (rsFlags rs) /= NoContentLength || isNoMessageBodyResponse rs))
   where
     isNoMessageBodyCode code = (code >= 100 && code <= 199) || code == 204 || code == 304
-    isNoMessageBodyResponse rs' = isNoMessageBodyCode (rsCode rs') && L.null (rsBody rs')
+    isNoMessageBodyResponse rs' = isNoMessageBodyCode (rsCode rs') && L.null (rsBody' rs')
 
 -- | function to log access requests (see also: 'logMAccess')
 -- type LogAccess time =
@@ -553,3 +553,9 @@ instance Exception EscapeHTTP
 
 instance Show EscapeHTTP where
   show (EscapeHTTP {})         = "<EscapeHTTP _>"
+
+-- A selector of a field that a file response lacks is an error in this
+-- compiler: the body of an in-memory response, written out.
+rsBody' :: Response -> L.ByteString
+rsBody' (Response { rsBody = b }) = b
+rsBody' (SendFile {}) = error "No match in record selector rsBody"

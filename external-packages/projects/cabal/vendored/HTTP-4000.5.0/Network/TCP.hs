@@ -123,6 +123,24 @@ connHooks' :: Conn a -> Maybe (StreamHooks a)
 connHooks' ConnClosed{} = Nothing
 connHooks' x = connHooks x
 
+-- A selector of a field that the closed connection lacks is an error in
+-- this compiler: the fields of an open connection, written out.
+connHandle' :: Conn a -> Handle
+connHandle' MkConn{connHandle = h} = h
+connHandle' ConnClosed = error "No match in record selector connHandle"
+
+connBuffer' :: Conn a -> BufferOp a
+connBuffer' MkConn{connBuffer = b} = b
+connBuffer' ConnClosed = error "No match in record selector connBuffer"
+
+connInput' :: Conn a -> Maybe a
+connInput' MkConn{connInput = i} = i
+connInput' ConnClosed = error "No match in record selector connInput"
+
+connCloseEOF' :: Conn a -> Bool
+connCloseEOF' MkConn{connCloseEOF = b} = b
+connCloseEOF' ConnClosed = error "No match in record selector connCloseEOF"
+
 -- all of these are post-op hooks
 data StreamHooks ty
  = StreamHooks
@@ -149,7 +167,7 @@ setStreamHooks :: HandleStream ty -> StreamHooks ty -> IO ()
 setStreamHooks h sh = modifyMVar_ (getRef h) (\ c -> return c{connHooks=Just sh})
 
 getStreamHooks :: HandleStream ty -> IO (Maybe (StreamHooks ty))
-getStreamHooks h = readMVar (getRef h) >>= return . connHooks
+getStreamHooks h = readMVar (getRef h) >>= return . connHooks'
 
 -- | @HStream@ overloads the use of 'HandleStream's, letting you
 -- overload the handle operations over the type that is communicated
@@ -362,7 +380,7 @@ readBlockBS :: HStream a => HandleStream a -> Int -> IO (Result a)
 readBlockBS ref n = onNonClosedDo ref $ \ conn -> do
    x <- bufferGetBlock ref n
    maybe (return ())
-         (\ h -> hook_readBlock h (buf_toStr $ connBuffer conn) n x)
+         (\ h -> hook_readBlock h (buf_toStr $ connBuffer' conn) n x)
          (connHooks' conn)
    return x
 
@@ -372,7 +390,7 @@ readLineBS :: HStream a => HandleStream a -> IO (Result a)
 readLineBS ref = onNonClosedDo ref $ \ conn -> do
    x <- bufferReadLine ref
    maybe (return ())
-         (\ h -> hook_readLine h (buf_toStr $ connBuffer conn) x)
+         (\ h -> hook_readLine h (buf_toStr $ connBuffer' conn) x)
          (connHooks' conn)
    return x
 
@@ -380,9 +398,9 @@ readLineBS ref = onNonClosedDo ref $ \ conn -> do
 -- since in general messages are serialised in their entirety.
 writeBlockBS :: HandleStream a -> a -> IO (Result ())
 writeBlockBS ref b = onNonClosedDo ref $ \ conn -> do
-  x    <- bufferPutBlock (connBuffer conn) (connHandle conn) b
+  x    <- bufferPutBlock (connBuffer' conn) (connHandle' conn) b
   maybe (return ())
-        (\ h -> hook_writeBlock h (buf_toStr $ connBuffer conn) b x)
+        (\ h -> hook_writeBlock h (buf_toStr $ connBuffer' conn) b x)
         (connHooks' conn)
   return x
 
@@ -401,18 +419,18 @@ closeEOF c flg = modifyMVar_ (getRef c) (\ co -> return co{connCloseEOF=flg})
 
 bufferGetBlock :: HStream a => HandleStream a -> Int -> IO (Result a)
 bufferGetBlock ref n = onNonClosedDo ref $ \ conn -> do
-   case connInput conn of
+   case connInput' conn of
     Just c -> do
-      let (a,b) = buf_splitAt (connBuffer conn) n c
+      let (a,b) = buf_splitAt (connBuffer' conn) n c
       modifyMVar_ (getRef ref) (\ co -> return co{connInput=Just b})
       return (return a)
     _ -> do
-      catchIO (buf_hGet (connBuffer conn) (connHandle conn) n >>= return . return)
+      catchIO (buf_hGet (connBuffer' conn) (connHandle' conn) n >>= return . return)
               (\ e ->
                        if isEOFError e
                         then do
-                          when (connCloseEOF conn) $ catchIO (closeQuick ref) (\ _ -> return ())
-                          return (return (buf_empty (connBuffer conn)))
+                          when (connCloseEOF' conn) $ catchIO (closeQuick ref) (\ _ -> return ())
+                          return (return (buf_empty (connBuffer' conn)))
                         else return (failMisc (show e)))
 
 bufferPutBlock :: BufferOp a -> Handle -> a -> IO (Result ())
@@ -422,20 +440,20 @@ bufferPutBlock ops h b =
 
 bufferReadLine :: HStream a => HandleStream a -> IO (Result a)
 bufferReadLine ref = onNonClosedDo ref $ \ conn -> do
-  case connInput conn of
+  case connInput' conn of
    Just c -> do
-    let (a,b0)  = buf_span (connBuffer conn) (/='\n') c
-    let (newl,b1) = buf_splitAt (connBuffer conn) 1 b0
+    let (a,b0)  = buf_span (connBuffer' conn) (/='\n') c
+    let (newl,b1) = buf_splitAt (connBuffer' conn) 1 b0
     modifyMVar_ (getRef ref) (\ co -> return co{connInput=Just b1})
-    return (return (buf_append (connBuffer conn) a newl))
+    return (return (buf_append (connBuffer' conn) a newl))
    _ -> catchIO
-              (buf_hGetLine (connBuffer conn) (connHandle conn) >>=
-                    return . return . appendNL (connBuffer conn))
+              (buf_hGetLine (connBuffer' conn) (connHandle' conn) >>=
+                    return . return . appendNL (connBuffer' conn))
               (\ e ->
                  if isEOFError e
                   then do
-                    when (connCloseEOF conn) $ catchIO (closeQuick ref) (\ _ -> return ())
-                    return (return   (buf_empty (connBuffer conn)))
+                    when (connCloseEOF' conn) $ catchIO (closeQuick ref) (\ _ -> return ())
+                    return (return   (buf_empty (connBuffer' conn)))
                   else return (failMisc (show e)))
  where
    -- yes, this s**ks.. _may_ have to be addressed if perf

@@ -31,30 +31,36 @@ main :: IO ()
 main = do
     (tso, stack) <- {-# SCC "MyCostCentre" #-} createAndUnpackTSOAndSTACKClosure
     assertEqual (getClosureType tso) TSO
-    assertEqual (what_next tso) ThreadRunGHC
-    assertEqual (why_blocked tso) NotBlocked
-    assertEqual (saved_errno tso) 0
-    forM_ (flags tso) $ \flag -> case flag of
-        TsoFlagsUnknownValue _ -> error $ "Unknown flag: " ++ show flag
-        _ | flag `elem`
-            [ TsoLocked
-            , TsoBlockx
-            , TsoStoppedOnBreakpoint
-            , TsoSqueezed
-            ] -> error $ "Unexpected flag: " ++ show flag
-        _ -> return ()
+    -- A selector of a field that only a TSO closure has is an error in
+    -- this compiler: the fields are matched.
+    case tso of
+      TSOClosure { what_next = next, why_blocked = blocked,
+                   saved_errno = errno, flags = tsoFlags } -> do
+        assertEqual next ThreadRunGHC
+        assertEqual blocked NotBlocked
+        assertEqual errno 0
+        forM_ tsoFlags $ \flag -> case flag of
+            TsoFlagsUnknownValue _ -> error $ "Unknown flag: " ++ show flag
+            _ | flag `elem`
+                [ TsoLocked
+                , TsoBlockx
+                , TsoStoppedOnBreakpoint
+                , TsoSqueezed
+                ] -> error $ "Unexpected flag: " ++ show flag
+            _ -> return ()
+      _ -> error $ "Not a TSO closure: " ++ show tso
 
     assertEqual (getClosureType stack) STACK
 
 #if defined(PROFILING)
-    let costCentre = ccs_cc <$> (cccs =<< prof tso)
+    let costCentre = ccs_cc <$> (cccs =<< prof' tso)
     case costCentre of
         Nothing -> error $ "No CostCentre found in TSO: " ++ show tso
         Just _ -> case findMyCostCentre (linkedCostCentres costCentre) of
                     Just myCostCentre -> do
                         assertEqual (cc_label myCostCentre) "MyCostCentre"
                         assertEqual (cc_module myCostCentre) "Main"
-                        assertEqual (cc_srcloc myCostCentre) (Just "tso_and_stack_closures.hs:33:48-80")
+                        assertEqual (cc_srcloc myCostCentre) (Just "tso_and_stack_closures.hs:32:48-80")
                         assertEqual (cc_is_caf myCostCentre) False
                     Nothing -> error "MyCostCentre not found"
                       -- Don't print all of 'linkedCostCentres costCentre',
@@ -69,7 +75,29 @@ findMyCostCentre:: [CostCentre] -> Maybe CostCentre
 findMyCostCentre ccs = find (\cc -> cc_label cc == "MyCostCentre") ccs
 
 getClosureType :: GenClosure b -> ClosureType
-getClosureType = tipe . info
+getClosureType = tipe . info'
+
+-- The selectors of fields that not every closure has, written out: a
+-- selector applied where it may fail is an error in this compiler.
+info' :: GenClosure b -> StgInfoTable
+info' c = case c of
+    IntClosure {} -> noInfo
+    WordClosure {} -> noInfo
+    Int64Closure {} -> noInfo
+    Word64Closure {} -> noInfo
+    AddrClosure {} -> noInfo
+    FloatClosure {} -> noInfo
+    DoubleClosure {} -> noInfo
+    UnknownTypeWordSizedPrimitive {} -> noInfo
+    _ -> info c
+  where
+    noInfo = error "No match in record selector info"
+
+#if defined(PROFILING)
+prof' :: GenClosure b -> Maybe StgTSOProfInfo
+prof' TSOClosure { prof = p } = p
+prof' _ = error "No match in record selector prof"
+#endif
 
 type StgTso = Any
 type StgStack = Any

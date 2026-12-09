@@ -33,6 +33,7 @@ import Data.Semigroup (Semigroup((<>)))
 import Data.Monoid (Monoid(mempty))
 import Text.Show (Show)
 import System.IO (IO)
+import Prelude (error)
 
 --------------------------------------------------------------------------------
 import           System.Environment        (getProgName)
@@ -79,13 +80,21 @@ hakyllWithArgs conf args rules =
     hakyllWithExitCodeAndArgs conf args rules >>= exitWith
 
 --------------------------------------------------------------------------------
+-- | A selector of a field that only the check command has is an error in
+-- this compiler: its option, written out.
+internal_links' :: Command -> Bool
+internal_links' (Check { internal_links = b }) = b
+internal_links' _ = error "No match in record selector internal_links"
+
+
+--------------------------------------------------------------------------------
 hakyllWithExitCodeAndArgs :: Config.Configuration ->
                               Options -> Rules a -> IO ExitCode
 hakyllWithExitCodeAndArgs conf args rules = do
     let args' = optCommand args
         verbosity' = if verbosity args then Logger.Debug else Logger.Message
         check     =
-            if internal_links args' then Check.InternalLinks else Check.All
+            if internal_links' args' then Check.InternalLinks else Check.All
 
     logger <- Logger.new verbosity'
     invokeCommands args' conf check logger rules

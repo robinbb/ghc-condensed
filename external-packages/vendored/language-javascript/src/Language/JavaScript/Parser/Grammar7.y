@@ -384,7 +384,7 @@ IdentifierName : Identifier {$1}
              | 'void'       { AST.JSIdentifier (mkJSAnnot $1) "void" }
              | 'while'      { AST.JSIdentifier (mkJSAnnot $1) "while" }
              | 'with'       { AST.JSIdentifier (mkJSAnnot $1) "with" }
-             | 'future'     { AST.JSIdentifier (mkJSAnnot $1) (tokenLiteral $1) }
+             | 'future'     { AST.JSIdentifier (mkJSAnnot $1) (tokenLiteral' $1) }
 
 Var :: { AST.JSAnnot }
 Var : 'var' { mkJSAnnot $1 }
@@ -503,16 +503,16 @@ BooleanLiteral : 'true'  { AST.JSLiteral (mkJSAnnot $1) "true" }
 --                     | HexIntegerLiteral
 --                     | OctalLiteral
 NumericLiteral :: { AST.JSExpression }
-NumericLiteral : 'decimal'    { AST.JSDecimal (mkJSAnnot $1) (tokenLiteral $1) }
-               | 'hexinteger' { AST.JSHexInteger (mkJSAnnot $1) (tokenLiteral $1) }
-               | 'octal'      { AST.JSOctal (mkJSAnnot $1) (tokenLiteral $1) }
+NumericLiteral : 'decimal'    { AST.JSDecimal (mkJSAnnot $1) (tokenLiteral' $1) }
+               | 'hexinteger' { AST.JSHexInteger (mkJSAnnot $1) (tokenLiteral' $1) }
+               | 'octal'      { AST.JSOctal (mkJSAnnot $1) (tokenLiteral' $1) }
 
 StringLiteral :: { AST.JSExpression }
-StringLiteral : 'string'  { AST.JSStringLiteral (mkJSAnnot $1) (tokenLiteral $1) }
+StringLiteral : 'string'  { AST.JSStringLiteral (mkJSAnnot $1) (tokenLiteral' $1) }
 
 -- <Regular Expression Literal> ::= RegExp
 RegularExpressionLiteral :: { AST.JSExpression }
-RegularExpressionLiteral : 'regex' { AST.JSRegEx (mkJSAnnot $1) (tokenLiteral $1) }
+RegularExpressionLiteral : 'regex' { AST.JSRegEx (mkJSAnnot $1) (tokenLiteral' $1) }
 
 -- PrimaryExpression :                                                   See 11.1
 --        this
@@ -535,7 +535,7 @@ PrimaryExpression : 'this'                   { AST.JSLiteral (mkJSAnnot $1) "thi
 -- Identifier ::                                                            See 7.6
 --         IdentifierName but not ReservedWord
 Identifier :: { AST.JSExpression }
-Identifier : 'ident' { AST.JSIdentifier (mkJSAnnot $1) (tokenLiteral $1) }
+Identifier : 'ident' { AST.JSIdentifier (mkJSAnnot $1) (tokenLiteral' $1) }
            | 'as'    { AST.JSIdentifier (mkJSAnnot $1) "as" }
            | 'get'   { AST.JSIdentifier (mkJSAnnot $1) "get" }
            | 'set'   { AST.JSIdentifier (mkJSAnnot $1) "set" }
@@ -552,12 +552,12 @@ SpreadExpression :: { AST.JSExpression }
 SpreadExpression : Spread AssignmentExpression  { AST.JSSpreadExpression $1 $2 {- 'SpreadExpression' -} }
 
 TemplateLiteral :: { JSUntaggedTemplate }
-TemplateLiteral : 'tmplnosub'              { JSUntaggedTemplate (mkJSAnnot $1) (tokenLiteral $1) [] }
-                | 'tmplhead' TemplateParts { JSUntaggedTemplate (mkJSAnnot $1) (tokenLiteral $1) $2 }
+TemplateLiteral : 'tmplnosub'              { JSUntaggedTemplate (mkJSAnnot $1) (tokenLiteral' $1) [] }
+                | 'tmplhead' TemplateParts { JSUntaggedTemplate (mkJSAnnot $1) (tokenLiteral' $1) $2 }
 
 TemplateParts :: { [AST.JSTemplatePart] }
-TemplateParts : TemplateExpression RBrace 'tmplmiddle' TemplateParts { AST.JSTemplatePart $1 $2 ('}' : tokenLiteral $3) : $4 }
-              | TemplateExpression RBrace 'tmpltail'                 { AST.JSTemplatePart $1 $2 ('}' : tokenLiteral $3) : [] }
+TemplateParts : TemplateExpression RBrace 'tmplmiddle' TemplateParts { AST.JSTemplatePart $1 $2 ('}' : tokenLiteral' $3) : $4 }
+              | TemplateExpression RBrace 'tmpltail'                 { AST.JSTemplatePart $1 $2 ('}' : tokenLiteral' $3) : [] }
 
 -- This production only exists to ensure that inTemplate is set to True before
 -- a tmplmiddle or tmpltail token is lexed. Since the lexer is always one token
@@ -1406,7 +1406,7 @@ ImportDeclaration :: { AST.JSImportDeclaration }
 ImportDeclaration : ImportClause FromClause AutoSemi
                           { AST.JSImportDeclaration $1 $2 $3 }
                   | 'string' AutoSemi
-                          { AST.JSImportDeclarationBare (mkJSAnnot $1) (tokenLiteral $1) $2 }
+                          { AST.JSImportDeclarationBare (mkJSAnnot $1) (tokenLiteral' $1) $2 }
 
 ImportClause :: { AST.JSImportClause }
 ImportClause : IdentifierName
@@ -1422,7 +1422,7 @@ ImportClause : IdentifierName
 
 FromClause :: { AST.JSFromClause }
 FromClause : From 'string'
-                  { AST.JSFromClause $1 (mkJSAnnot $2) (tokenLiteral $2) }
+                  { AST.JSFromClause $1 (mkJSAnnot $2) (tokenLiteral' $2) }
 
 NameSpaceImport :: { AST.JSImportNameSpace }
 NameSpaceImport : Mul As IdentifierName
@@ -1549,6 +1549,72 @@ parseError = alexError . show
 
 mkJSAnnot :: Token -> AST.JSAnnot
 mkJSAnnot a = AST.JSAnnot (tokenSpan a) (tokenComment a)
+
+-- A selector of a field that the punctuation tokens lack is an error in
+-- this compiler: the literal of a token, written out.
+tokenLiteral' :: Token -> String
+tokenLiteral' tok = case tok of
+    CommentToken { tokenLiteral = l } -> l
+    WsToken { tokenLiteral = l } -> l
+    IdentifierToken { tokenLiteral = l } -> l
+    DecimalToken { tokenLiteral = l } -> l
+    HexIntegerToken { tokenLiteral = l } -> l
+    OctalToken { tokenLiteral = l } -> l
+    StringToken { tokenLiteral = l } -> l
+    RegExToken { tokenLiteral = l } -> l
+    AsyncToken { tokenLiteral = l } -> l
+    AwaitToken { tokenLiteral = l } -> l
+    BreakToken { tokenLiteral = l } -> l
+    CaseToken { tokenLiteral = l } -> l
+    CatchToken { tokenLiteral = l } -> l
+    ClassToken { tokenLiteral = l } -> l
+    ConstToken { tokenLiteral = l } -> l
+    LetToken { tokenLiteral = l } -> l
+    ContinueToken { tokenLiteral = l } -> l
+    DebuggerToken { tokenLiteral = l } -> l
+    DefaultToken { tokenLiteral = l } -> l
+    DeleteToken { tokenLiteral = l } -> l
+    DoToken { tokenLiteral = l } -> l
+    ElseToken { tokenLiteral = l } -> l
+    EnumToken { tokenLiteral = l } -> l
+    ExtendsToken { tokenLiteral = l } -> l
+    FalseToken { tokenLiteral = l } -> l
+    FinallyToken { tokenLiteral = l } -> l
+    ForToken { tokenLiteral = l } -> l
+    FunctionToken { tokenLiteral = l } -> l
+    FromToken { tokenLiteral = l } -> l
+    IfToken { tokenLiteral = l } -> l
+    InToken { tokenLiteral = l } -> l
+    InstanceofToken { tokenLiteral = l } -> l
+    NewToken { tokenLiteral = l } -> l
+    NullToken { tokenLiteral = l } -> l
+    OfToken { tokenLiteral = l } -> l
+    ReturnToken { tokenLiteral = l } -> l
+    StaticToken { tokenLiteral = l } -> l
+    SuperToken { tokenLiteral = l } -> l
+    SwitchToken { tokenLiteral = l } -> l
+    ThisToken { tokenLiteral = l } -> l
+    ThrowToken { tokenLiteral = l } -> l
+    TrueToken { tokenLiteral = l } -> l
+    TryToken { tokenLiteral = l } -> l
+    TypeofToken { tokenLiteral = l } -> l
+    VarToken { tokenLiteral = l } -> l
+    VoidToken { tokenLiteral = l } -> l
+    WhileToken { tokenLiteral = l } -> l
+    YieldToken { tokenLiteral = l } -> l
+    ImportToken { tokenLiteral = l } -> l
+    WithToken { tokenLiteral = l } -> l
+    ExportToken { tokenLiteral = l } -> l
+    FutureToken { tokenLiteral = l } -> l
+    GetToken { tokenLiteral = l } -> l
+    SetToken { tokenLiteral = l } -> l
+    AutoSemiToken { tokenLiteral = l } -> l
+    NoSubstitutionTemplateToken { tokenLiteral = l } -> l
+    TemplateHeadToken { tokenLiteral = l } -> l
+    TemplateMiddleToken { tokenLiteral = l } -> l
+    TemplateTailToken { tokenLiteral = l } -> l
+    AsToken { tokenLiteral = l } -> l
+    _ -> error "No match in record selector tokenLiteral"
 
 mkJSTemplateLiteral :: Maybe AST.JSExpression -> JSUntaggedTemplate -> AST.JSExpression
 mkJSTemplateLiteral tag (JSUntaggedTemplate a h ps) = AST.JSTemplateLiteral tag a h ps

@@ -36,6 +36,7 @@ import Data.Enum (Enum(fromEnum))
 import Data.String (String)
 import Text.Show (Show(show))
 import Prelude (fromIntegral)
+import Prelude (error)
 
 import Network.URI
 import Network.HTTP.Base
@@ -129,7 +130,7 @@ withAuthority a rq = case a of
         a2 = show (rqMethod rq) ++ ":" ++ digesturi
 
         digesturi = show (rqURI rq)
-        noncevalue = auNonce a
+        noncevalue = auNonce' a
 
 type Octet = Word8
 
@@ -233,3 +234,9 @@ quotedstring =
        }
 
 word = many1 (satisfy (\x -> isAlphaNum x || x=='_' || x=='.' || x=='-' || x==':'))
+
+-- A selector of a field that basic authentication lacks is an error in
+-- this compiler: the digest's nonce, written out.
+auNonce' :: Authority -> String
+auNonce' AuthDigest{auNonce = n} = n
+auNonce' AuthBasic{} = error "No match in record selector auNonce"

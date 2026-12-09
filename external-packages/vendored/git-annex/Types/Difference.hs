@@ -22,9 +22,9 @@ module Types.Difference (
 
 import Data.String (fromString)
 
-import Data.List (all, filter, map)
-import Data.Tuple (snd)
-import Data.Bool (Bool(False, True), (||))
+import Data.List (filter, map)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), (&&), (||))
 import Data.Function (flip, ($), (.))
 import Control.Monad ((=<<))
 import Data.Eq (Eq((==)))
@@ -83,12 +83,10 @@ data Differences
 instance Eq Differences where
 	UnknownDifferences == _ = False
 	_ == UnknownDifferences = False
-	a == b = all (\f -> f a == f b)
-		[ objectHashLower
-		, oneLevelObjectHash
-		, oneLevelBranchHash
-		, simulation
-		]
+	a == b = objectHashLower a == objectHashLower b
+		&& oneLevelObjectHash a == oneLevelObjectHash b
+		&& oneLevelBranchHash a == oneLevelBranchHash b
+		&& simulation a == simulation b
 
 appendDifferences :: Differences -> Differences -> Differences
 appendDifferences a@(Differences {}) b@(Differences {}) = a
@@ -140,11 +138,11 @@ hasDifference Simulation ds = simulation ds
 
 listDifferences :: Differences -> [Difference]
 listDifferences d@(Differences {}) = map snd $
-	filter (\(f, _) -> f d)
-		[ (objectHashLower, ObjectHashLower)
-		, (oneLevelObjectHash, OneLevelObjectHash)
-		, (oneLevelBranchHash, OneLevelBranchHash)
-		, (simulation, Simulation)
+	filter fst
+		[ (objectHashLower d, ObjectHashLower)
+		, (oneLevelObjectHash d, OneLevelObjectHash)
+		, (oneLevelBranchHash d, OneLevelBranchHash)
+		, (simulation d, Simulation)
 		]
 listDifferences UnknownDifferences = []
 

@@ -875,13 +875,16 @@ ds_app_rec_sel :: Id             -- The record selector Id itself
 ds_app_rec_sel sel_id fun_id core_args
   | RecSelId{ sel_cons = rec_sel_info } <- idDetails sel_id
   , RSI { rsi_undef = cons_wo_field } <- rec_sel_info
-  = do { -- Record selectors are warned about if they are not present in all of the
-         -- parent data type's constructors, or always in case of pattern synonym record
-         -- selectors (regulated by a flag). However, this only produces a warning if
-         -- it's not a part of a record selector application. For example:
+  = do { -- A record selector that is not present in all of the parent data
+         -- type's constructors is an error (no flag; GHC's
+         -- -Wincomplete-record-selectors) unless the pattern-match checker
+         -- proves the application safe; an unsaturated selector is always
+         -- reported. For example:
          --         data T = T1 | T2 {s :: Bool}
-         --         g y = map s y   -- Warn here
-         --         f x = s x       -- No warning here
+         --         g y = map s y   -- Reported here
+         --         f x = s x       -- Reported here too: x may be T1
+         --         h T1 = False
+         --         h x  = s x      -- Not reported: x is T2
        ; let (fun_ty, val_args) = apply_invis_args fun_id core_args
 
        ; tracePm "ds_app_rec_sel" (ppr fun_ty $$ ppr val_args)

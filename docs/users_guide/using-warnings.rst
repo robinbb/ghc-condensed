@@ -16,7 +16,7 @@ Use ``-W⟨wflag⟩`` to turn on an individual warning or a collection, or use
 Use ``-Werror`` to make all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to
 make a specific warning into an error. Reverse this with ``-Wwarn`` to make all
 warnings non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Fourteen former warnings are plain errors in this compiler and have no
+Fifteen former warnings are plain errors in this compiler and have no
 flag: an unused import (see :ref:`unused imports <unused-imports>`), a
 dodgy import (see :ref:`dodgy imports <dodgy-imports>`), a dodgy export
 (see :ref:`dodgy exports <dodgy-exports>`), a duplicate export (see
@@ -33,8 +33,10 @@ a pattern binding that binds no variable (see
 :ref:`unused pattern bindings <unused-pattern-binds>`), a pattern
 match that can fail (see :ref:`incomplete patterns <incomplete-patterns>`),
 a record construction that leaves a field out (see
-:ref:`missing fields <missing-fields>`) and an instance that leaves out a
-method or an associated type (see :ref:`missing methods <missing-methods>`).
+:ref:`missing fields <missing-fields>`), an instance that leaves out a
+method or an associated type (see :ref:`missing methods <missing-methods>`)
+and a record selector applied where it may fail (see
+:ref:`incomplete record selectors <incomplete-record-selectors>`).
 A module that fails to compile still reports its warnings, beside the
 errors; GHC used to drop them. One warning keeps its flag but is an
 error unless told otherwise: :ghc-flag:`-Wunused-packages` is on and
@@ -138,7 +140,6 @@ as ``-Wno-...`` for every individual warning in the group.
 
         * :ghc-flag:`-Whi-shadowing`
         * :ghc-flag:`-Wincomplete-record-updates`
-        * :ghc-flag:`-Wincomplete-record-selectors`
         * :ghc-flag:`-Wmissing-pattern-synonym-signatures`
         * :ghc-flag:`-Wmissing-signatures`
         * :ghc-flag:`-Wname-shadowing`
@@ -1100,38 +1101,44 @@ alternative: ::
     This option isn't enabled by default because it can be very noisy,
     and it often doesn't indicate a bug in the program.
 
-.. ghc-flag:: -Wincomplete-record-selectors
-    :shortdesc: warn when a record selector application could fail
-    :type: dynamic
-    :reverse: -Wno-incomplete-record-selectors
-    :category:
+.. _incomplete-record-selectors:
 
-    :since: 9.10
+.. index::
+    single: incomplete record selectors
+    single: record selectors, incomplete
 
-    .. index::
-        single: incomplete record selectors, warning
-        single: record selectors, incomplete
+A record selector applied where it may fail is an error in this
+compiler, not a warning, and there is no flag for it:
+``-Wincomplete-record-selectors`` and its ``-Wno-``, ``-Werror=`` and
+``-Wwarn=`` forms no longer exist. The selector of a field that not every
+constructor of its type has fails at run time on the other constructors;
+an application of it that the pattern-match checker cannot prove safe
+stops the module, as does a ``HasField`` constraint (``getField @"x"``,
+``r.x``) solved for such a field, and a selector passed as a function
+rather than applied. For example ::
 
-    When a record selector is applied to a constructor that does not
-    contain that field, it will produce an error. For example ::
+    data T = T1 | T2 { x :: Int }
 
-        data T = T1 | T2 { x :: Int }
+    f :: T -> Int
+    f a = x a -- error: `f T1` would fail
 
-        f :: T -> Int
-        f a = x a -- `f T1` will fail
+    g1 :: HasField "x" t Int => t -> Int
+    g1 a = 1 + getField @"x" a
 
-        g1 :: HasField "x" t Int => t -> Int
-        g1 a = 1 + getField @"x" a
+    g2 :: T -> Int
+    g2 a = g1 a + 2 -- error: `g2 T1` would fail as well
 
-        g2 :: T -> Int
-        g2 a = g1 a + 2 -- `g2 T1` will fail as well
+The checker takes earlier pattern matches into account, so a use the
+program has already guarded is accepted ::
 
-    The warning warns about cases like that. It also takes into account
-    previously pattern-matched cases, for example ::
+    d :: T -> Int
+    d T1 = 0
+    d a = x a -- accepted: `a` cannot be `T1`
 
-        d :: T -> Int
-        d T1 = 0
-        d a = x a -- would not warn
+as is a use at a type whose constructors all have the field (a GADT
+whose other constructors have a different result type). The fix is such
+a match, or a ``case`` on the constructors that have the field with an
+alternative that calls ``error``, which is what the selector did.
 
 .. ghc-flag:: -Wmissing-deriving-strategies
     :shortdesc: warn when deriving without mentioning a deriving strategy
@@ -2112,9 +2119,11 @@ declarations, which are anonymous in Haskell, and neither is
 
         data Foo = Foo { _f :: Int } | Bar
 
-    Related warnings are :ghc-flag:`-Wincomplete-record-selectors` and
-    :ghc-flag:`-Wincomplete-record-updates`,
-    which warn at use sites rather than definition sites.
+    A use of such a field's selector that may fail is an error at the
+    use site (see :ref:`incomplete record selectors
+    <incomplete-record-selectors>`); the related warning
+    :ghc-flag:`-Wincomplete-record-updates` reports at update sites
+    rather than definition sites.
 
 .. ghc-flag:: -Wunused-packages
     :shortdesc: warn when package is requested on command line, but not needed.

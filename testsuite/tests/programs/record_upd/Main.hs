@@ -24,10 +24,12 @@ update1 x t = t { op1 = x }
 update2 :: a2 -> T a b c d -> T a2 b2 c2 d
 update2 x t = t { op4 = x }
 
-main = print (op4 $
-              update2 True $
-              MkT3 { op4 = op2 $
-                           update1 (1::Int) $
-                           MkT1 { op1 = True, op2 = error "op2" },
-                     op5 = error "op5"
-              })
+main = print (case update2 True $
+                   MkT3 { op4 = case update1 (1::Int) $
+                                     MkT1 { op1 = True, op2 = error "op2" } of
+                                  MkT1 { op2 = v } -> v
+                                  _ -> error "No match in record selector op2",
+                          op5 = error "op5"
+                   } of
+                MkT3 { op4 = v } -> v
+                _ -> error "No match in record selector op4")

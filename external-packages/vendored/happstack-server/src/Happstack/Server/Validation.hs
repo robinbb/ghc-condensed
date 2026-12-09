@@ -14,6 +14,7 @@ import Data.String (String)
 import Text.Show (Show(show))
 import System.IO (FilePath, IO)
 import Prelude (Integer)
+import Prelude (error)
 
 import Control.Concurrent                        (forkIO)
 import Control.Exception                         (evaluate)
@@ -126,7 +127,7 @@ lazyProcValidator exec args wd env mimeTypePred response
         do (inh, outh, errh, ph) <- runInteractiveProcess exec args wd env
            out <- hGetContents outh
            err <- hGetContents errh
-           void $ forkIO $ do L.hPut inh (rsBody response)
+           void $ forkIO $ do L.hPut inh (rsBody' response)
                               hClose inh
            void $ forkIO $ evaluate (length out) >> return ()
            void $ forkIO $ evaluate (length err) >> return ()
@@ -141,9 +142,15 @@ lazyProcValidator exec args wd env mimeTypePred response
                                                , err
                                                , "input:"
                                                ] ++
-                                               showLines (rsBody response)))
+                                               showLines (rsBody' response)))
     | otherwise = return response
     where
       column = "  " ++ (take 120 $ concatMap  (\n -> "         " ++ show n) (drop 1 $ cycle [0..9::Int]))
       showLines :: L.ByteString -> [String]
       showLines string = column : zipWith (\n -> \l  -> show n ++ " " ++ (L.unpack l)) [1::Integer ..] (L.lines string)
+      -- A selector of a field that a file response lacks is an error in
+      -- this compiler: the body of an in-memory response, written out.
+      -- Local, since this module exports everything it defines.
+      rsBody' :: Response -> L.ByteString
+      rsBody' (Response { rsBody = b }) = b
+      rsBody' (SendFile {}) = error "No match in record selector rsBody"

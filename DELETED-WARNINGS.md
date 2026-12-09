@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**14 warning flags deleted.**
+**15 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -279,6 +279,26 @@ The entries below are alphabetical. For each flag it gives:
 - Notes: A method the program never calls is written out as `error`, what
   the thunk was, and the binder must be visible (the import item names it).
   The runtime `NoMethodError` remains only through a loose `MINIMAL` pragma.
+
+`-Wincomplete-record-selectors`
+
+- Deleted: 2026-12-09.
+- Now: Error, no flag.
+- Codes: GHC-17335, `DsIncompleteRecordSelector` (a selector of a field that
+  not every constructor has, applied where the pattern-match checker cannot
+  rule the other constructors out, unsaturated, or reached through record
+  dot) and GHC-86894, `TcRnHasFieldResolvedIncomplete` (a `HasField`
+  constraint solved for such a field), errors with the warnings' messages; a
+  use after a match, or at a GADT result type, that rules the other
+  constructors out stays accepted.
+- Groups: `-Wall`.
+- Files: compiler 11, libraries 5, testsuite 16, docs 1, hadrian 1,
+  build-warnings 1, CLAUDE.md; corpus 44.
+- Lines: +359 −236, net +123 (ghc-heap's heap_all matches both closures per
+  constructor; T24891a is a new test).
+- Notes: An unsaturated selector is always reported. The fix is a match or
+  the selector written out as a total function with an error alternative; a
+  test of the selector's bottom cannot be written here.
 
 ## Changed defaults
 

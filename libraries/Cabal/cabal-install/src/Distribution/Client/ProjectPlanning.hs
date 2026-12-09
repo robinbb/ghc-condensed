@@ -1238,8 +1238,8 @@ getPackageSourceHashes verbosity withRepoCtx solverPlan = do
                       ]
                 | (repo, pkgids) <-
                     map (\grp@((repo, _) :| _) -> (repo, map snd (NE.toList grp)))
-                      . NE.groupBy ((==) `on` (remoteRepoName . repoRemote . fst))
-                      . sortBy (compare `on` (remoteRepoName . repoRemote . fst))
+                      . NE.groupBy ((==) `on` (remoteRepoName . repoRemote' . fst))
+                      . sortBy (compare `on` (remoteRepoName . repoRemote' . fst))
                       $ repoTarballPkgsWithMetadata
                 ]
 
@@ -4630,3 +4630,10 @@ determineCoverageFor configuredPkg plan =
 
     isIndefiniteOrInstantiation :: ModuleShape -> Bool
     isIndefiniteOrInstantiation = not . Set.null . modShapeRequires
+
+-- A selector of a field that a local repository lacks is an error in this
+-- compiler: the remote repository of a remote or secure one, written out.
+repoRemote' :: Repo -> RemoteRepo
+repoRemote' (RepoRemote { repoRemote = r }) = r
+repoRemote' (RepoSecure { repoRemote = r }) = r
+repoRemote' (RepoLocalNoIndex {}) = error "No match in record selector repoRemote"

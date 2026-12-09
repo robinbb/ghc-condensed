@@ -89,9 +89,9 @@ labelledExamplesWithResult args prop = loop Set.empty $ replay args
     loop :: Set String -> Maybe (QCGen, Int) -> IO Result
     loop feats replay = withNullTerminal $ \nullterm -> do
       res <- quickCheckWithResult args{chatty = False, replay = replay} (prop_noNewFeatures feats prop)
-      let feats' = features (failingLabels res) (failingClasses res)
       case res of
-        Failure{reason = "New feature found"} -> do
+        Failure{reason = "New feature found", failingLabels = ls, failingClasses = cs} -> do
+          let feats' = features ls cs
           putStrLn $
             "*** Found example of " ++
             concat (intersperse ", " (Set.toList (feats' Set.\\ feats)))

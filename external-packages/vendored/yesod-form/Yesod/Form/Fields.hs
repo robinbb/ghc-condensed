@@ -93,6 +93,7 @@ import Text.Show (Show(show))
 import Prelude (Double, Integer, Integral, Num(fromInteger, (+)),
                 RealFrac(floor), fromIntegral, type (~))
 import qualified Prelude (Foldable(null))
+import Prelude (error)
 
 import Yesod.Form.Types
 import Yesod.Form.I18n.English
@@ -510,13 +511,13 @@ multiSelectField ioptlist =
   where
     parse [] _ = return $ Right Nothing
     parse optlist _ = do
-        mapopt <- olReadExternal <$> ioptlist
+        mapopt <- olReadExternal' <$> ioptlist
         case mapM mapopt optlist of
              Nothing -> return $ Left "Error parsing values"
              Just res -> return $ Right $ Just res
 
     view theId name attrs val isReq = do
-        opts <- fmap olOptions $ handlerToWidget ioptlist
+        opts <- fmap olOptions' $ handlerToWidget ioptlist
         let selOpts = map (id &&& (optselected val)) opts
         [whamlet|
             <select ##{theId} name=#{name} :isReq:required multiple *{attrs}>
@@ -545,7 +546,7 @@ checkboxesField :: Eq a
 checkboxesField ioptlist = (multiSelectField ioptlist)
     { fieldView =
         \theId name attrs val _isReq -> do
-            opts <- fmap olOptions $ handlerToWidget ioptlist
+            opts <- fmap olOptions' $ handlerToWidget ioptlist
             let optselected (Left _) _ = False
                 optselected (Right vals) opt = (optionInternalValue opt) `elem` vals
             [whamlet|
@@ -564,7 +565,7 @@ checkboxesField' :: Eq a
 checkboxesField' ioptlist = (multiSelectField ioptlist)
     { fieldView =
         \theId name attrs val _isReq -> do
-            opts <- olOptions <$> handlerToWidget ioptlist
+            opts <- olOptions' <$> handlerToWidget ioptlist
             let optselected (Left _) _ = False
                 optselected (Right vals) opt = optionInternalValue opt `elem` vals
             [whamlet|
@@ -726,6 +727,16 @@ data OptionList a
     { olOptionsGrouped :: [(Text, [Option a])]
     , olReadExternalGrouped :: Text -> Maybe a -- ^ A function mapping from the form's value ('optionExternalValue') to the selected Haskell value ('optionInternalValue').
     }
+
+-- A selector of a field that the grouped list lacks is an error in this
+-- compiler: the ungrouped list's fields, written out.
+olOptions' :: OptionList a -> [Option a]
+olOptions' (OptionList { olOptions = os }) = os
+olOptions' (OptionListGrouped {}) = error "No match in record selector olOptions"
+
+olReadExternal' :: OptionList a -> Text -> Maybe a
+olReadExternal' (OptionList { olReadExternal = f }) = f
+olReadExternal' (OptionListGrouped {}) = error "No match in record selector olReadExternal"
 
 -- | Convert grouped 'OptionList' to a normal one.
 --
@@ -914,7 +925,7 @@ selectFieldHelper outside onOpt inside grpHdr opts' = Field
         return $ selectParser opts x
     , fieldView = \theId name attrs val isReq -> do
         outside theId name attrs $ do
-          optsFlat <- fmap (olOptions . flattenOptionList) $ handlerToWidget opts'
+          optsFlat <- fmap (olOptions' . flattenOptionList) $ handlerToWidget opts'
           unless isReq $ onOpt theId name $ render optsFlat val `notElem` map optionExternalValue optsFlat
           opts'' <- handlerToWidget opts'
           case opts'' of
@@ -934,7 +945,7 @@ selectFieldHelper outside onOpt inside grpHdr opts' = Field
     selectParser opts (s:_) = case s of
             "" -> Right Nothing
             "none" -> Right Nothing
-            x -> case olReadExternal opts x of
+            x -> case olReadExternal' opts x of
                     Nothing -> Left $ SomeMessage $ MsgInvalidEntry x
                     Just y -> Right $ Just y
     constructOptions theId name attrs val isReq opts =

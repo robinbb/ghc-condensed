@@ -9,7 +9,8 @@
 # modules) and the cabal file's library stanza (source dirs, extensions,
 # cpp options, include dirs, modules); a conditional is taken as true, an
 # `os`, `arch` or `impl(ghc ..)` one evaluated for this machine and the
-# plan's compiler, and a listed module without a source is dropped. Every warning and error
+# plan's compiler, a `flag(..)` one from the plan's flags for the package
+# (git-annex's botan), and a listed module without a source is dropped. Every warning and error
 # the compiler prints is listed with its first line of detail; under -w
 # the warnings are those of the forced flags. A module whose OPTIONS_GHC
 # pragma says `-w` or names a forced flag is typechecked through a copy
@@ -72,13 +73,11 @@ else
   stop = lines.index { |l| l =~ /\A(library|executable|test-suite|benchmark|flag|source-repository|common)\b/i } || lines.size
 end
 compiler_version = plan['compiler-id'].to_s[/\Aghc-([0-9.]+)/, 1].to_s.split('.').map(&:to_i)
-holds_here = lambda do |expr|
-  e = expr.strip
-  neg = e.start_with?('!')
-  e = e.sub(/\A!\s*/, '')
+cond_atom = lambda do |e|
   v = case e
       when /\Aos\s*\(\s*([A-Za-z0-9_-]+)\s*\)\z/i then Regexp.last_match(1).downcase == 'linux'
       when /\Aarch\s*\(\s*([A-Za-z0-9_-]+)\s*\)\z/i then Regexp.last_match(1).downcase == 'x86_64'
+      when /\Aflag\s*\(\s*([A-Za-z0-9_-]+)\s*\)\z/i then (unit['flags'] || {})[Regexp.last_match(1).downcase]
       when /\Aimpl\s*\(\s*ghc\s*(==|>=|<=|>|<|\^>=)\s*([0-9.]+)\s*\)\z/i
         op = Regexp.last_match(1)
         want = Regexp.last_match(2).split('.').map(&:to_i)
@@ -92,7 +91,57 @@ holds_here = lambda do |expr|
         else c >= 0 && (compiler_version <=> [want[0], want[1].to_i + 1]) < 0
         end
       end
-  v.nil? ? nil : (neg ? !v : v)
+  v
+end
+# A cabal condition: the atoms above, `true`, `false`, `!`, `&&`, `||` and
+# parentheses, in three-valued logic; nil (an atom this cannot decide) is
+# taken as true by the caller, as a bare unknown condition was.
+holds_here = lambda do |expr|
+  toks = expr.scan(/\|\||&&|!|\(|\)|[A-Za-z]+\s*\([^()]*\)|true|false/i)
+  pos = 0
+  parse_or = nil
+  parse_atom = lambda do
+    tok = toks[pos]
+    pos += 1
+    case tok
+    when '('
+      v = parse_or.call
+      pos += 1 # the closing parenthesis
+      v
+    when /\Atrue\z/i then true
+    when /\Afalse\z/i then false
+    when nil then nil
+    else cond_atom.call(tok)
+    end
+  end
+  parse_not = lambda do
+    if toks[pos] == '!'
+      pos += 1
+      v = parse_not.call
+      v.nil? ? nil : !v
+    else
+      parse_atom.call
+    end
+  end
+  parse_and = lambda do
+    v = parse_not.call
+    while toks[pos] == '&&'
+      pos += 1
+      w = parse_not.call
+      v = if v == false || w == false then false elsif v.nil? || w.nil? then nil else true end
+    end
+    v
+  end
+  parse_or = lambda do
+    v = parse_and.call
+    while toks[pos] == '||'
+      pos += 1
+      w = parse_and.call
+      v = if v == true || w == true then true elsif v.nil? || w.nil? then nil else false end
+    end
+    v
+  end
+  parse_or.call
 end
 fields = Hash.new { |h, k| h[k] = [] }
 i = start + 1

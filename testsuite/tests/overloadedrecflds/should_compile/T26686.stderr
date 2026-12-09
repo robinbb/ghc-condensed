@@ -1,16 +1,16 @@
-T26686.hs:33:13: warning: [GHC-17335] [-Wincomplete-record-selectors (in -Wall)]
+T26686.hs:31:13: error: [GHC-17335]
     Selecting the record field ‘ta’ may fail for the following constructors:
       TB
 
-T26686.hs:35:13: warning: [GHC-17335] [-Wincomplete-record-selectors (in -Wall)]
+T26686.hs:33:13: error: [GHC-17335]
     Selecting the record field ‘ta’ may fail for the following constructors:
       TB
 
-T26686.hs:37:13: warning: [GHC-17335] [-Wincomplete-record-selectors (in -Wall)]
+T26686.hs:35:13: error: [GHC-17335]
     Selecting the record field ‘ta’ may fail for the following constructors:
       TB
 
-T26686.hs:39:13: warning: [GHC-17335] [-Wincomplete-record-selectors (in -Wall)]
+T26686.hs:37:13: error: [GHC-17335]
     Selecting the record field ‘ta’ may fail for the following constructors:
       TB
 

@@ -86,33 +86,33 @@ applyFixups xs m = m{modeCheck = either Left (Right . fmap fix) . modeCheck m}
 collapseFlags :: [Flag_] -> Mode (CmdArgs Any) -> Mode (CmdArgs Any)
 collapseFlags xs x = x{modeGroupFlags = Group (pick Nothing) [] [(g, pick $ Just g) | g <- groups]}
     where
-        pick x = map flagFlag $ filter ((==) x . flagGroup) xs
-        groups = nub $ mapMaybe flagGroup xs
+        pick x = map flagFlag' $ filter ((==) x . flagGroup') xs
+        groups = nub $ mapMaybe flagGroup' xs
 
 
 collapseArgs :: [Flag_] -> Mode (CmdArgs Any) -> Mode (CmdArgs Any)
 collapseArgs [] x = x
 collapseArgs xs x = x{modeCheck=chk, modeArgs = ([], Just $ flagArg upd hlp)}
     where
-        argUpd = argValue . flagArg_
+        argUpd = argValue . flagArg_'
 
         (ord,rep) = orderArgs xs
-        mn = length $ dropWhile (isJust . flagArgOpt) $ reverse ord
+        mn = length $ dropWhile (isJust . flagArgOpt') $ reverse ord
 
         chk v | not $ cmdArgsHasValue v = Right v
               | n < mn = Left $ "Requires at least " ++ show mn ++ " arguments, got " ++ show n
               | otherwise = foldl f (addOptArgs n v) (drop n ord)
             where n = getArgsSeen v
-                  f (Right v) arg = argUpd arg (fromJust $ flagArgOpt arg) v
+                  f (Right v) arg = argUpd arg (fromJust $ flagArgOpt' arg) v
                   f x _ = x
 
         -- if we have repeating args which is also opt, translate that here
         addOptArgs n v
-            | Just x <- rep, Just o <- flagArgOpt x, Just n <= findIndex (isNothing . flagArgPos) (ord ++ [x]) = argUpd x o v
+            | Just x <- rep, Just o <- flagArgOpt' x, Just n <= findIndex (isNothing . flagArgPos') (ord ++ [x]) = argUpd x o v
             | otherwise = Right v
 
         hlp = unwords $ a ++ map (\x -> "["++x++"]") b
-            where (a,b) = splitAt mn $ map (argType . flagArg_) $ ord ++ maybeToList rep
+            where (a,b) = splitAt mn $ map (argType . flagArg_') $ ord ++ maybeToList rep
 
         upd s v | n < length ord = argUpd (ord !! n) s v2
                 | Just x <- rep = argUpd x s v2
@@ -125,9 +125,9 @@ collapseArgs xs x = x{modeCheck=chk, modeArgs = ([], Just $ flagArg upd hlp)}
 orderArgs :: [Flag_] -> ([Flag_], Maybe Flag_)
 orderArgs args = (f 0 ord, listToMaybe rep)
     where
-        (rep,ord) = span (isNothing . flagArgPos) $ sortBy (compare `on` flagArgPos) args
+        (rep,ord) = span (isNothing . flagArgPos') $ sortBy (compare `on` flagArgPos') args
         f i [] = []
-        f i (x:xs) = case fromJust (flagArgPos x) `compare` i of
+        f i (x:xs) = case fromJust (flagArgPos' x) `compare` i of
             LT -> f i xs
             EQ -> x : f (i+1) xs
             GT -> take 1 rep ++ f (i+1) (x:xs)
@@ -148,11 +148,11 @@ assignGroups p = assignCommon $ p{progModes = map (\m -> m{modeFlags_ = f Nothin
 assignCommon :: Prog_ -> Prog_
 assignCommon p =
     p{progModes = [m{modeFlags_ =
-        [if isFlag_ f && show (flagFlag f) `elem` com then f{flagGroup = Just commonGroup} else f | f <- modeFlags_ m]}
+        [if isFlag_ f && show (flagFlag' f) `elem` com then f{flagGroup = Just commonGroup} else f | f <- modeFlags_ m]}
     | m <- progModes p]}
     where
         com = map head $ filter ((== length (progModes p)) . length) $ group $ sort
-              [show $ flagFlag f | m <- progModes p, f@Flag_{flagGroup=Nothing} <- modeFlags_ m]
+              [show $ flagFlag' f | m <- progModes p, f@Flag_{flagGroup=Nothing} <- modeFlags_ m]
 
 
 commonGroup = "Common flags"
@@ -193,8 +193,8 @@ changeBuiltin (Just Builtin_{..}) x = [x
 
 changeBuiltin_ :: Maybe Builtin_ -> Flag_ -> [Flag_]
 changeBuiltin_ Nothing _ = []
-changeBuiltin_ (Just b) x = [x{flagFlag=y, flagGroup = builtinGroup b `mplus` flagGroup x}
-    | y <- changeBuiltin (Just b) $ flagFlag x]
+changeBuiltin_ (Just b) x = [x{flagFlag=y, flagGroup = builtinGroup b `mplus` flagGroup' x}
+    | y <- changeBuiltin (Just b) $ flagFlag' x]
 
 
 setHelp :: Prog_ -> Mode (CmdArgs Any) -> Mode (CmdArgs Any)
@@ -228,10 +228,10 @@ assignNames x = x{progModes = map f $ namesOn fromMode toMode $ progModes x}
         fromMode x = Names (modeNames $ modeMode x) [asName $ ctor $ cmdArgsValue $ modeValue $ modeMode x | not $ modeExplicit x]
         toMode xs x = x{modeMode = (modeMode x){modeNames=["["++head xs++"]" | modeDefault x] ++ xs}}
 
-        fromFlagLong x = Names (flagNames $ flagFlag x) [asName $ fromMaybe (flagField x) (flagEnum x) | not $ flagExplicit x]
-        fromFlagShort x = Names ns $ nub [take 1 s | not $ flagExplicit x, all ((/=) 1 . length) ns, s <- ns]
-            where ns = flagNames $ flagFlag x
-        toFlag xs x = x{flagFlag = (flagFlag x){flagNames=xs}}
+        fromFlagLong x = Names (flagNames $ flagFlag' x) [asName $ fromMaybe (flagField' x) (flagEnum' x) | not $ flagExplicit' x]
+        fromFlagShort x = Names ns $ nub [take 1 s | not $ flagExplicit' x, all ((/=) 1 . length) ns, s <- ns]
+            where ns = flagNames $ flagFlag' x
+        toFlag xs x = x{flagFlag = (flagFlag' x){flagNames=xs}}
 
         f x = x{modeFlags_ = rest ++ namesOn fromFlagShort toFlag (namesOn fromFlagLong toFlag flgs)}
             where (flgs,rest) = partition isFlag_ $ modeFlags_ x

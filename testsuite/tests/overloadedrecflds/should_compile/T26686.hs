@@ -1,8 +1,6 @@
 {-# LANGUAGE OverloadedRecordDot #-}
 {-# LANGUAGE GADTs #-}
 
-{-# OPTIONS_GHC -Wincomplete-record-selectors #-}
-
 module T26686 where
 
 import GHC.Records (getField)

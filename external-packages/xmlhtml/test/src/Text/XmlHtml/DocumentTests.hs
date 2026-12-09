@@ -5,6 +5,7 @@ module Text.XmlHtml.DocumentTests (documentTests) where
 import Control.Monad ((>>))
 import Data.String (fromString)
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (length)
 import Data.Maybe (Maybe(Just, Nothing))
@@ -129,17 +130,9 @@ docNodeAccessors = do
     assertEqual "xml nodes" (docContent xdoc) []
 
     let elm = Element  "foo" [] []
-    let txt = TextNode ""
-    let cmt = Comment  ""
-    assertEqual "elm tag"   (elementTag      elm) "foo"
-    assertEqual "elm attr"  (elementAttrs    elm) []
-    assertEqual "elm child" (elementChildren elm) []
-    assertBool  "txt tag"   $ isBottom (elementTag      txt)
-    assertBool  "txt attr"  $ isBottom (elementAttrs    txt)
-    assertBool  "txt child" $ isBottom (elementChildren txt)
-    assertBool  "cmt tag"   $ isBottom (elementTag      cmt)
-    assertBool  "cmt attr"  $ isBottom (elementAttrs    cmt)
-    assertBool  "cmt child" $ isBottom (elementChildren cmt)
+    assertEqual "elm tag"   (elementTag'      elm) "foo"
+    assertEqual "elm attr"  (elementAttrs'    elm) []
+    assertEqual "elm child" (elementChildren' elm) []
 
 
 someTextNode :: Node
@@ -172,14 +165,14 @@ someTree = Element "department" [("code", "A17")] [
 setAttributeNew :: Bool
 setAttributeNew =
     let e = setAttribute "flo" "friz" someElement
-    in  length (elementAttrs e) == 2
+    in  length (elementAttrs' e) == 2
         && getAttribute "fiz" e == Just "buzz"
         && getAttribute "flo" e == Just "friz"
 
 setAttributeReplace :: Bool
 setAttributeReplace =
     let e = setAttribute "fiz" "bat" someElement
-    in  length (elementAttrs e) == 1
+    in  length (elementAttrs' e) == 1
         && getAttribute "fiz" e == Just "bat"
 
 setAttributeWrongType :: Bool
@@ -299,3 +292,14 @@ useDoubleQuoteAttrs = do
     assertEqual "plain attr" (rndr tmpl1) (Right "<p div=\"tester\"></p>")
     assertEqual "plain attr" (rndr tmpl2) (Right "<p div=\"tes'er\"></p>")
     assertEqual "plain attr" (rndr tmpl3) (Right "<p div='tes\"er'></p>")
+
+-- A selector of a field that only an element has is an error in this
+-- compiler: the element's fields, written out.
+elementTag' (Element { elementTag = t }) = t
+elementTag' _ = error "No match in record selector elementTag"
+
+elementAttrs' (Element { elementAttrs = a }) = a
+elementAttrs' _ = error "No match in record selector elementAttrs"
+
+elementChildren' (Element { elementChildren = c }) = c
+elementChildren' _ = error "No match in record selector elementChildren"

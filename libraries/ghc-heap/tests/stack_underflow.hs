@@ -6,12 +6,12 @@ import Prelude (fromInteger)
 
 import Data.List (any, filter, length, map, null, (++))
 import Data.Bool (Bool(False), not)
-import Data.Function ((.))
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord((>=)))
 import Text.Show (Show(show))
 import System.IO (IO, print)
 import Prelude (Num((-)))
+import Prelude (error)
 
 import Control.Monad
 import Data.Bool (Bool (True))
@@ -48,9 +48,12 @@ assertStackChunksAreDecodable s = do
     ("Expect some underflow frames. Got " ++ show (length underflowFrames))
     (>= 2)
     (length underflowFrames)
-  let stackFrames = map (ssc_stack . nextChunk) underflowFrames
+  let stackFrames = map nextChunkFrames underflowFrames
   assertThat
     "No empty stack chunks"
     (== True)
     ( not (any null stackFrames)
     )
+  where
+    nextChunkFrames (UnderflowFrame { nextChunk = c }) = ssc_stack c
+    nextChunkFrames _ = error "No match in record selector nextChunk"

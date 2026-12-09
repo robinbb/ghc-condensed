@@ -21,6 +21,7 @@ import Data.String (String)
 import Text.Show (Show(show))
 import Prelude (Integral(div), Num((*), (-)), RealFrac(truncate),
                 fromIntegral)
+import Prelude (error)
 
 import Assistant.Common
 import Assistant.Changes
@@ -417,7 +418,7 @@ handleAdds lockdowndir havelsof largefilematcher annexdotfiles addunlockedmatche
 
 	fastadd :: Change -> Key -> Assistant (Maybe Change)
 	fastadd change key = do
-		let source = keySource $ lockedDown change
+		let source = keySource $ lockedDown' change
 		liftAnnex $ finishIngestUnlocked key source
 		done change True Nothing (keyFilename source) key
 
@@ -489,7 +490,7 @@ safeToAdd lockdowndir lockdownconfig havelsof delayadd pending inprocess = do
 		let inprocess' = inprocess ++ mapMaybe mkinprocess (zip pending lockeddown)
 		openfiles <- if havelsof
 			then S.fromList . map fst3 . filter openwrite <$>
-				findopenfiles (map (keySource . lockedDown) inprocess')
+				findopenfiles (map (keySource . lockedDown') inprocess')
 			else pure S.empty
 		let openfiles' = S.map toOsPath openfiles
 		let checked = map (check openfiles') inprocess'
@@ -564,3 +565,8 @@ checkChangeContent change@(Change { changeInfo = i }) =
 	f = changeFile change
 	af = AssociatedFile (Just f)
 checkChangeContent _ = noop
+
+{- A selector of a field that only an in-process add has is an error in
+ - this compiler: its locked-down state, written out. -}
+lockedDown' (InProcessAddChange { lockedDown = l }) = l
+lockedDown' _ = error "No match in record selector lockedDown"

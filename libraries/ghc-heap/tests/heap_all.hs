@@ -5,7 +5,7 @@
 import Prelude (fromInteger, fromRational)
 import Data.List (all, map, unlines, (++))
 import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (id, ($), (.))
+import Data.Function (id, ($))
 import Data.Eq (Eq((==)))
 import Data.Enum (Enum(toEnum))
 import Text.Show (Show(show))
@@ -360,70 +360,95 @@ main = do
 -- | Attempt to compare two closures
 compareClosures :: Closure -> Closure -> Bool
 compareClosures expected actual =
-    -- Determine which fields to compare based
-    -- upon expected closure type
-    let funcs = case expected of
-                    ConstrClosure{}         -> [ sEq (tipe . info)
-                                               , sEq (ptrs . info)
-                                               , sEq (nptrs . info)
-                                               , sEq dataArgs
-                                               , sEq name          ]
-                    FunClosure{}            -> [ sEq (tipe . info)
-                                               , sEq (ptrs . info)
-                                               , sEq (nptrs . info)
-                                               , sEq dataArgs      ]
-                    ThunkClosure{}          -> [ sEq (tipe . info)
-                                               , sEq (ptrs . info)
-                                               , sEq (nptrs . info)
-                                               , sEq dataArgs      ]
-                    SelectorClosure{}       -> [ sEq (tipe . info) ]
-                    PAPClosure{}            -> [ sEq (tipe . info)
-                                               , sEq arity
-                                               , sEq n_args        ]
-                    APClosure{}             -> [ sEq (tipe . info)
-                                               , sEq arity
-                                               , sEq n_args        ]
-                    APStackClosure{}        -> [ sEq (tipe . info) ]
-                    IndClosure{}            -> [ sEq (tipe . info) ]
-                    BCOClosure{}            -> [ sEq (tipe . info)
-                                               , sEq arity
-                                               , sEq bitmap        ]
-                    BlackholeClosure{}      -> [ sEq (tipe . info) ]
-                    ArrWordsClosure{}       -> [ sEq (tipe . info)
-                                               , sEq bytes
-                                               , sEq arrWords      ]
-                    MutArrClosure{}         -> [ sEq (tipe . info)
-                                               , sEq mccPtrs
-                                               , sEq mccSize       ]
-                    MVarClosure{}           -> [ sEq (tipe . info) ]
-                    MutVarClosure{}         -> [ sEq (tipe . info) ]
-                    BlockingQueueClosure{}  -> [ sEq (tipe . info) ]
-                    WeakClosure{}           -> [ sEq (tipe . info) ]
-                    IntClosure{}            -> [ sEq ptipe
-                                               , sEq intVal    ]
-                    WordClosure{}           -> [ sEq ptipe
-                                               , sEq wordVal   ]
-                    Int64Closure{}          -> [ sEq ptipe
-                                               , sEq int64Val  ]
-                    Word64Closure{}         -> [ sEq ptipe
-                                               , sEq word64Val ]
-                    AddrClosure{}           -> [ sEq ptipe
-                                               , sEq addrVal   ]
-                    FloatClosure{}          -> [ sEq ptipe
-                                               , sEq floatVal  ]
-                    DoubleClosure{}         -> [ sEq ptipe
-                                               , sEq doubleVal ]
-                    _ -> error $ "Don't know how to compare expected closure: "
-                                 ++ show expected
-    in compareWith funcs expected actual
+    -- Determine which fields to compare based upon the expected closure
+    -- type; a selector of a field that not every constructor has is an
+    -- error in this compiler, so the actual closure is matched as well
+    case expected of
+      ConstrClosure{ info = i1, dataArgs = d1, name = n1 } -> case actual of
+        ConstrClosure{ info = i2, dataArgs = d2, name = n2 }
+          -> all id [ itblEq i1 i2, d1 == d2, n1 == n2 ]
+        _ -> False
+      FunClosure{ info = i1, dataArgs = d1 } -> case actual of
+        FunClosure{ info = i2, dataArgs = d2 } -> all id [ itblEq i1 i2, d1 == d2 ]
+        _ -> False
+      ThunkClosure{ info = i1, dataArgs = d1 } -> case actual of
+        ThunkClosure{ info = i2, dataArgs = d2 } -> all id [ itblEq i1 i2, d1 == d2 ]
+        _ -> False
+      SelectorClosure{ info = i1 } -> case actual of
+        SelectorClosure{ info = i2 } -> tipeEq i1 i2
+        _ -> False
+      PAPClosure{ info = i1, arity = a1, n_args = n1 } -> case actual of
+        PAPClosure{ info = i2, arity = a2, n_args = n2 }
+          -> all id [ tipeEq i1 i2, a1 == a2, n1 == n2 ]
+        _ -> False
+      APClosure{ info = i1, arity = a1, n_args = n1 } -> case actual of
+        APClosure{ info = i2, arity = a2, n_args = n2 }
+          -> all id [ tipeEq i1 i2, a1 == a2, n1 == n2 ]
+        _ -> False
+      APStackClosure{ info = i1 } -> case actual of
+        APStackClosure{ info = i2 } -> tipeEq i1 i2
+        _ -> False
+      IndClosure{ info = i1 } -> case actual of
+        IndClosure{ info = i2 } -> tipeEq i1 i2
+        _ -> False
+      BCOClosure{ info = i1, arity = a1, bitmap = b1 } -> case actual of
+        BCOClosure{ info = i2, arity = a2, bitmap = b2 }
+          -> all id [ tipeEq i1 i2, a1 == a2, b1 == b2 ]
+        _ -> False
+      BlackholeClosure{ info = i1 } -> case actual of
+        BlackholeClosure{ info = i2 } -> tipeEq i1 i2
+        _ -> False
+      ArrWordsClosure{ info = i1, bytes = b1, arrWords = w1 } -> case actual of
+        ArrWordsClosure{ info = i2, bytes = b2, arrWords = w2 }
+          -> all id [ tipeEq i1 i2, b1 == b2, w1 == w2 ]
+        _ -> False
+      MutArrClosure{ info = i1, mccPtrs = p1, mccSize = s1 } -> case actual of
+        MutArrClosure{ info = i2, mccPtrs = p2, mccSize = s2 }
+          -> all id [ tipeEq i1 i2, p1 == p2, s1 == s2 ]
+        _ -> False
+      MVarClosure{ info = i1 } -> case actual of
+        MVarClosure{ info = i2 } -> tipeEq i1 i2
+        _ -> False
+      MutVarClosure{ info = i1 } -> case actual of
+        MutVarClosure{ info = i2 } -> tipeEq i1 i2
+        _ -> False
+      BlockingQueueClosure{ info = i1 } -> case actual of
+        BlockingQueueClosure{ info = i2 } -> tipeEq i1 i2
+        _ -> False
+      WeakClosure{ info = i1 } -> case actual of
+        WeakClosure{ info = i2 } -> tipeEq i1 i2
+        _ -> False
+      IntClosure{ ptipe = p1, intVal = v1 } -> case actual of
+        IntClosure{ ptipe = p2, intVal = v2 } -> all id [ p1 == p2, v1 == v2 ]
+        _ -> False
+      WordClosure{ ptipe = p1, wordVal = v1 } -> case actual of
+        WordClosure{ ptipe = p2, wordVal = v2 } -> all id [ p1 == p2, v1 == v2 ]
+        _ -> False
+      Int64Closure{ ptipe = p1, int64Val = v1 } -> case actual of
+        Int64Closure{ ptipe = p2, int64Val = v2 } -> all id [ p1 == p2, v1 == v2 ]
+        _ -> False
+      Word64Closure{ ptipe = p1, word64Val = v1 } -> case actual of
+        Word64Closure{ ptipe = p2, word64Val = v2 } -> all id [ p1 == p2, v1 == v2 ]
+        _ -> False
+      AddrClosure{ ptipe = p1, addrVal = v1 } -> case actual of
+        AddrClosure{ ptipe = p2, addrVal = v2 } -> all id [ p1 == p2, v1 == v2 ]
+        _ -> False
+      FloatClosure{ ptipe = p1, floatVal = v1 } -> case actual of
+        FloatClosure{ ptipe = p2, floatVal = v2 } -> all id [ p1 == p2, v1 == v2 ]
+        _ -> False
+      DoubleClosure{ ptipe = p1, doubleVal = v1 } -> case actual of
+        DoubleClosure{ ptipe = p2, doubleVal = v2 } -> all id [ p1 == p2, v1 == v2 ]
+        _ -> False
+      _ -> error $ "Don't know how to compare expected closure: "
+                   ++ show expected
   where
-    -- Take a list of closure comparisons and check all
-    compareWith :: [Closure -> Closure -> Bool] -> Closure -> Closure -> Bool
-    compareWith funcs c1 c2 = all (\f -> f c1 c2) funcs
+    -- The closure types agree
+    tipeEq :: StgInfoTable -> StgInfoTable -> Bool
+    tipeEq i1 i2 = tipe i1 == tipe i2
 
-    -- Create a comparison function from a selector
-    sEq :: Eq a => (Closure -> a) -> Closure -> Closure -> Bool
-    sEq select c1 c2 = select c1 == select c2
+    -- The closure types and layouts agree
+    itblEq :: StgInfoTable -> StgInfoTable -> Bool
+    itblEq i1 i2 = all id [ tipeEq i1 i2, ptrs i1 == ptrs i2, nptrs i1 == nptrs i2 ]
 
 -- | Assert two closures are equal, checking depending on closure type
 assertClosuresEq :: HasCallStack => Closure -> Closure -> IO ()

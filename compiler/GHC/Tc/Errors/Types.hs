@@ -3405,11 +3405,12 @@ data TcRnMessage where
   TcRnPartialFieldSelector :: !FieldLabel -- ^ The selector
                            -> TcRnMessage
 
-  {-| TcRnHasFieldResolvedIncomplete is a warning triggered when a HasField constraint
-      is resolved for a record field for which a `getField @"field"` application
-      might not be successful. Currently, this means that the warning is triggered when
-      the parent data type of that record field does not have that field in all
-      its constructors.
+  {-| TcRnHasFieldResolvedIncomplete is an error (no flag) reported when a HasField
+      constraint is resolved for a record field for which a `getField @"field"`
+      application might not be successful: the parent data type of that record
+      field does not have that field in all its constructors. GHC reported it
+      as a warning under -Wincomplete-record-selectors, a flag this compiler
+      lacks.
 
       Example(s):
       data T = T1 | T2 {x :: Bool}

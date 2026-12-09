@@ -1130,9 +1130,16 @@ getImportableContents r importtreeconfig ci matcher = do
 		<$> filterM (wanted dbhandle) (importableContents ic)
 		<*> mapM (filterunwanted dbhandle) (importableHistory ic)
 	
+	-- A selector of a field that the complete contents lack is an error
+	-- in this compiler: the chunked contents' fields, written out.
+	importableContentsChunk' (ImportableContentsChunked { importableContentsChunk = c }) = c
+	importableContentsChunk' (ImportableContentsComplete _) = error "No match in record selector importableContentsChunk"
+	importableHistoryComplete' (ImportableContentsChunked { importableHistoryComplete = h }) = h
+	importableHistoryComplete' (ImportableContentsComplete _) = error "No match in record selector importableHistoryComplete"
+
 	filterunwantedchunked dbhandle c = ImportableContentsChunked
-		<$> filterunwantedchunk dbhandle (importableContentsChunk c)
-		<*> mapM (filterunwanted dbhandle) (importableHistoryComplete c)
+		<$> filterunwantedchunk dbhandle (importableContentsChunk' c)
+		<*> mapM (filterunwanted dbhandle) (importableHistoryComplete' c)
 
 	filterunwantedchunk dbhandle c = ImportableContentsChunk
 		<$> pure (importableContentsSubDir c)

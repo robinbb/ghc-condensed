@@ -70,10 +70,7 @@ ghcWarningsArgs = do
 
         , package filepath     ? pure [ "-Wno-x-partial" ]
 
-        , package cabal        ? pure [ "-Wno-deriving-typeable", "-Wno-incomplete-record-selectors" ]
-             -- The -Wno-incomplete-record-selectors is due to
-             -- https://github.com/haskell/cabal/issues/10402
-             -- If that ticket is fixed, bwe can remove the flag again
+        , package cabal        ? pure [ "-Wno-deriving-typeable" ]
 
         , package cabalSyntax  ? pure [ "-Wno-deriving-typeable" ]
         , package time         ? pure [ "-Wno-deriving-typeable" ]

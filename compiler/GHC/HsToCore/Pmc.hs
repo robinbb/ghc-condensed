@@ -236,12 +236,13 @@ runtime:
     T1 -> error "no record field sel"
     T2 f -> f
 
-As such, it makes sense to warn about such potential crashes.
-We do so whenever -Wincomplete-record-selectors is present, and we utilise
-the pattern-match coverage checker for precise results, because there are many
-uses of selectors for partial fields which are in fact dynamically safe.
+As such, such a potential crash is an error in this compiler, with no flag
+(GHC reported it as a warning under -Wincomplete-record-selectors, a flag
+this compiler lacks), and we utilise the pattern-match coverage checker for
+precise results, because there are many uses of selectors for partial fields
+which are in fact dynamically safe.
 
-Pmc can detect two very common safe uses for which we will not warn:
+Pmc can detect two very common safe uses for which we will not report:
 
  (LDI) Ambient pattern-matches unleash Note [Long-distance information] that
        render a naively flagged partial selector occurrence safe, as in
@@ -292,7 +293,7 @@ Here is how we achieve all this in the implementation:
     (Remember, the same field may occur in several constructors of the data
     type; hence the selector may succeed on more than one constructor.)
 
-We generate warnings for incomplete record selectors in two places:
+We report incomplete record selectors in two places:
 * Mainly: in GHC.HsToCore.Expr.ds_app (see (IRS2-5) below)
 * Plus: in GHC.Tc.Instance.Class.matchHassField (see (IRS6-7) below)
 
@@ -390,14 +391,14 @@ pmcRecSel sel_id arg
        ; tracePm "}: " $ ppr uncov_nablas
 
        ; inhabited <- isInhabited uncov_nablas
-       ; when inhabited $ warn_incomplete arg_id uncov_nablas }
+       ; when inhabited $ report_incomplete arg_id uncov_nablas }
 
   | otherwise
   = return ()
 
   where
      sel_name = varName sel_id
-     warn_incomplete arg_id uncov_nablas = do
+     report_incomplete arg_id uncov_nablas = do
        dflags <- getDynFlags
        let maxPatterns = maxUncoveredPatterns dflags
        unc_examples <- getNFirstUncovered MinimalCover [arg_id] (maxPatterns + 1) uncov_nablas

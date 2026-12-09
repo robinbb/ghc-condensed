@@ -5,6 +5,8 @@
 module System.Console.CmdArgs.Implicit.Local(
     local, err,
     Prog_(..), Builtin_(..), Mode_(..), Flag_(..), Fixup(..), isFlag_,
+    flagField', flagFlag', flagExplicit', flagGroup', flagEnum',
+    flagArg_', flagArgPos', flagArgOpt',
     progHelpOutput, progVersionOutput, progNumericVersionOutput
     ) where
 
@@ -100,6 +102,40 @@ data Flag_
         ,flagFixup :: Fixup
         }
       deriving Show
+
+-- A selector of a field that the other constructor lacks is an error in
+-- this compiler: the fields of a flag and of an argument, written out.
+flagField' :: Flag_ -> String
+flagField' Flag_{flagField = x} = x
+flagField' _ = error "No match in record selector flagField"
+
+flagFlag' :: Flag_ -> Flag (CmdArgs Any)
+flagFlag' Flag_{flagFlag = x} = x
+flagFlag' _ = error "No match in record selector flagFlag"
+
+flagExplicit' :: Flag_ -> Bool
+flagExplicit' Flag_{flagExplicit = x} = x
+flagExplicit' _ = error "No match in record selector flagExplicit"
+
+flagGroup' :: Flag_ -> Maybe String
+flagGroup' Flag_{flagGroup = x} = x
+flagGroup' _ = error "No match in record selector flagGroup"
+
+flagEnum' :: Flag_ -> Maybe String
+flagEnum' Flag_{flagEnum = x} = x
+flagEnum' _ = error "No match in record selector flagEnum"
+
+flagArg_' :: Flag_ -> Arg (CmdArgs Any)
+flagArg_' Arg_{flagArg_ = x} = x
+flagArg_' _ = error "No match in record selector flagArg_"
+
+flagArgPos' :: Flag_ -> Maybe Int
+flagArgPos' Arg_{flagArgPos = x} = x
+flagArgPos' _ = error "No match in record selector flagArgPos"
+
+flagArgOpt' :: Flag_ -> Maybe String
+flagArgOpt' Arg_{flagArgOpt = x} = x
+flagArgOpt' _ = error "No match in record selector flagArgOpt"
 instance Default Flag_ where
     def = Flag_ "" (error "Flag_ undefined") def def def def
 
@@ -112,8 +148,8 @@ isFlag_ Flag_{} = True
 isFlag_ _ = False
 
 withMode x f = x{modeMode = f $ modeMode x}
-withFlagArg x f = x{flagArg_ = f $ flagArg_ x}
-withFlagFlag x f = x{flagFlag = f $ flagFlag x}
+withFlagArg x f = x{flagArg_ = f $ flagArg_' x}
+withFlagFlag x f = x{flagFlag = f $ flagFlag' x}
 
 err x y = error $ "System.Console.CmdArgs.Implicit, unexpected " ++ x ++ ": " ++ y
 errFlag x y = err ("flag (" ++ x ++ ")") y

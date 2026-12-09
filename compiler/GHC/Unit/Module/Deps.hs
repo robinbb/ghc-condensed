@@ -1,8 +1,6 @@
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE DerivingVia #-}
 
-{-# OPTIONS_GHC -Wwarn=incomplete-record-selectors #-}
-
 -- | Dependencies and Usage of a module
 module GHC.Unit.Module.Deps
    ( Dependencies(dep_direct_mods
@@ -492,27 +490,29 @@ stableUsageCmp :: Usage -> Usage -> Ordering
 stableUsageCmp
     usage1@UsagePackageModule {}
     usage2@UsagePackageModule {}
-    = (compare `on` usg_mod) usage1 usage2
+    = compare (usg_mod usage1) (usg_mod usage2)
 stableUsageCmp
     usage1@UsageHomeModule {}
     usage2@UsageHomeModule {}
-    = (compare `on` Module <$> usg_unit_id <*> usg_mod_name) usage1 usage2
+    = compare (Module (usg_unit_id usage1) (usg_mod_name usage1))
+              (Module (usg_unit_id usage2) (usg_mod_name usage2))
 stableUsageCmp
     usage1@UsageFile {}
     usage2@UsageFile {}
-    = (lexicalCompareFS `on` usg_file_path) usage1 usage2
+    = lexicalCompareFS (usg_file_path usage1) (usg_file_path usage2)
 stableUsageCmp
     usage1@UsageDirectory {}
     usage2@UsageDirectory {}
-    = (lexicalCompareFS `on` usg_dir_path) usage1 usage2
+    = lexicalCompareFS (usg_dir_path usage1) (usg_dir_path usage2)
 stableUsageCmp
     usage1@UsageHomeModuleBytecode {}
     usage2@UsageHomeModuleBytecode {}
-    = (compare `on` Module <$> usg_unit_id <*> usg_mod_name) usage1 usage2
+    = compare (Module (usg_unit_id usage1) (usg_mod_name usage1))
+              (Module (usg_unit_id usage2) (usg_mod_name usage2))
 stableUsageCmp
     usage1@UsageMergedRequirement {}
     usage2@UsageMergedRequirement {}
-    = (compare `on` usg_mod) usage1 usage2
+    = compare (usg_mod usage1) (usg_mod usage2)
 stableUsageCmp
     usage1
     usage2

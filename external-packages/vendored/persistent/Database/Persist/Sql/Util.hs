@@ -239,12 +239,18 @@ commaSeparated = T.intercalate ", "
 mkUpdateText :: (PersistEntity record) => SqlBackend -> Update record -> Text
 mkUpdateText conn = mkUpdateText' (connEscapeFieldName conn) id
 
+-- A selector of a field that a backend-specific update lacks is an error
+-- in this compiler: the update's operation, written out.
+updateUpdate' :: Update record -> PersistUpdate
+updateUpdate' (Update { updateUpdate = u }) = u
+updateUpdate' (BackendUpdate _) = error "No match in record selector updateUpdate"
+
 -- TODO: incorporate the table names into a sum type
 mkUpdateText'
     :: (PersistEntity record)
     => (FieldNameDB -> Text) -> (Text -> Text) -> Update record -> Text
 mkUpdateText' escapeName refColumn x =
-    case updateUpdate x of
+    case updateUpdate' x of
         Assign -> n <> "=?"
         Add -> T.concat [n, "=", refColumn n, "+?"]
         Subtract -> T.concat [n, "=", refColumn n, "-?"]

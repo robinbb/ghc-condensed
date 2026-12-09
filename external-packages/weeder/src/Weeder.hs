@@ -644,7 +644,9 @@ findEvInstBinds n = (\(d, ids, ast) -> (d, getClassNames ids, ids, ast)) <$>
 
     getClassNames :: IdentifierDetails a -> Set Name
     getClassNames =
-      Set.map cls
+      -- A selector of a field that only an instance binding has is an
+      -- error in this compiler: the class, written out
+      Set.map (\case { EvInstBind { cls = c } -> c; _ -> error "No match in record selector cls" })
       . getEvVarSources
       . identInfo
 

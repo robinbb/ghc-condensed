@@ -1,12 +1,8 @@
-T24891.hs:18:7: warning: [GHC-17335] [-Wincomplete-record-selectors (in -Wall)]
+T24891.hs:18:7: error: [GHC-17335]
     Selecting the record field ‘sel’ may fail for the following constructors:
       T3
 
-T24891.hs:30:12: warning: [GHC-86894] [-Wincomplete-record-selectors (in -Wall)]
-    Selecting the record field ‘sel2’ may fail for the following constructors:
-      No
-
-T24891.hs:35:16: warning: [GHC-17335] [-Wincomplete-record-selectors (in -Wall)]
+T24891.hs:32:16: error: [GHC-17335]
     Selecting the record field ‘sel3’ may fail for the following constructors:
       No2
 

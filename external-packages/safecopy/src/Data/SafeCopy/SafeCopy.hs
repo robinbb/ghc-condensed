@@ -181,7 +181,7 @@ type SafeCopy' a = SafeCopy a
 -- the fields and then run them in order.o
 instance (GPutFields a p, p ~ DatatypeInfo) => GPutCopy (M1 C c a) p where
     gputCopy p (M1 x) =
-      (when (_size p >= 2) (putWord8 (fromIntegral (_code p)))) *>
+      (when (_size p >= 2) (putWord8 (fromIntegral (_code' p)))) *>
         -- This is how I tried it first, and it works well but the
         -- result is not the same as deriveSafeCopy.
         -- mconcat (fmap join (gputFields p x))
@@ -250,9 +250,9 @@ instance (GGetCopy f p, GGetCopy g p, p ~ DatatypeInfo) => GGetCopy (f :+: g) p 
       -- remaining constructor count.
       let sizeL = _size p `shiftR` 1
           sizeR = _size p - sizeL
-      case _code p < sizeL of
-        True -> L1 <$> ggetCopy @f (ConstructorInfo sizeL (_code p))
-        False -> R1 <$> ggetCopy @g (ConstructorInfo sizeR (_code p - sizeL))
+      case _code' p < sizeL of
+        True -> L1 <$> ggetCopy @f (ConstructorInfo sizeL (_code' p))
+        False -> R1 <$> ggetCopy @g (ConstructorInfo sizeR (_code' p - sizeL))
     {-# INLINE ggetCopy #-}
 
 instance GGetFields f p => GGetCopy (M1 C c f) p where
@@ -295,6 +295,12 @@ data DatatypeInfo =
     ConstructorCount {_size :: Word8}
   | ConstructorInfo {_size :: Word8, _code :: Word8}
   deriving Show
+
+-- A selector of a field that the constructor count lacks is an error in
+-- this compiler: the constructor's code, written out.
+_code' :: DatatypeInfo -> Word8
+_code' (ConstructorInfo { _code = c }) = c
+_code' (ConstructorCount {}) = error "No match in record selector _code"
 
 -- | Whereas the other 'getSafeGet' is only run when we know we need a
 -- version, this one is run for every field and must decide whether to

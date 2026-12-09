@@ -41,13 +41,13 @@ spec = describe "Data.Conduit.AttoparsecSpec" $ do
                 Left e ->
                     case fromException e of
                         Just pe -> do
-                            errorPosition pe `shouldBe` Position badLine badCol badOff
+                            errorPosition' pe `shouldBe` Position badLine badCol badOff
                         _ -> error "ea: unexpected value"
                 _ -> error "spec: unexpected value"
             ea' <- runConduit $ CL.sourceList input .| sink'
             case ea' of
                 Left pe ->
-                    errorPosition pe `shouldBe` Position badLine badCol badOff
+                    errorPosition' pe `shouldBe` Position badLine badCol badOff
                 _ -> error "spec: unexpected value"
         it "works for bytestring" $ do
             let input = ["aaa\na", "aaa\n\n", "aaa", "aab\n\naaaa"]
@@ -62,13 +62,13 @@ spec = describe "Data.Conduit.AttoparsecSpec" $ do
                 Left e ->
                     case fromException e of
                         Just pe -> do
-                            errorPosition pe `shouldBe` Position badLine badCol badOff
+                            errorPosition' pe `shouldBe` Position badLine badCol badOff
                         _ -> error "ea: unexpected value"
                 _ -> error "spec: unexpected value"
             ea' <- runConduit $ CL.sourceList input .| sink'
             case ea' of
                 Left pe ->
-                    errorPosition pe `shouldBe` Position badLine badCol badOff
+                    errorPosition' pe `shouldBe` Position badLine badCol badOff
                 _ -> error "spec: unexpected value"
         it "works in last chunk" $ do
             let input = ["aaa\na", "aaa\n\n", "aaa", "aab\n\naaaa"]
@@ -83,13 +83,13 @@ spec = describe "Data.Conduit.AttoparsecSpec" $ do
                 Left e ->
                     case fromException e of
                         Just pe -> do
-                            errorPosition pe `shouldBe` Position badLine badCol badOff
+                            errorPosition' pe `shouldBe` Position badLine badCol badOff
                         _ -> error "ea: unexpected value"
                 _ -> error "spec: unexpected value"
             ea' <- runConduit $ CL.sourceList input .| sink'
             case ea' of
                 Left pe ->
-                    errorPosition pe `shouldBe` Position badLine badCol badOff
+                    errorPosition' pe `shouldBe` Position badLine badCol badOff
                 _ -> error "spec: unexpected value"
         it "works in last chunk" $ do
             let input = ["aaa\na", "aaa\n\n", "aaa", "aa\n\naaaab"]
@@ -104,13 +104,13 @@ spec = describe "Data.Conduit.AttoparsecSpec" $ do
                 Left e ->
                     case fromException e of
                         Just pe -> do
-                            errorPosition pe `shouldBe` Position badLine badCol badOff
+                            errorPosition' pe `shouldBe` Position badLine badCol badOff
                         _ -> error "ea: unexpected value"
                 _ -> error "spec: unexpected value"
             ea' <- runConduit $ CL.sourceList input .| sink'
             case ea' of
                 Left pe ->
-                    errorPosition pe `shouldBe` Position badLine badCol badOff
+                    errorPosition' pe `shouldBe` Position badLine badCol badOff
                 _ -> error "spec: unexpected value"
         it "works after new line in text" $ do
             let input = ["aaa\n", "aaa\n\n", "aaa", "aa\nb\naaaa"]
@@ -125,13 +125,13 @@ spec = describe "Data.Conduit.AttoparsecSpec" $ do
                 Left e ->
                     case fromException e of
                         Just pe -> do
-                            errorPosition pe `shouldBe` Position badLine badCol badOff
+                            errorPosition' pe `shouldBe` Position badLine badCol badOff
                         _ -> error "ea: unexpected value"
                 _ -> error "spec: unexpected value"
             ea' <- runConduit $ CL.sourceList input .| sink'
             case ea' of
                 Left pe ->
-                    errorPosition pe `shouldBe` Position badLine badCol badOff
+                    errorPosition' pe `shouldBe` Position badLine badCol badOff
                 _ -> error "spec: unexpected value"
         it "works after new line in bytestring" $ do
             let input = ["aaa\n", "aaa\n\n", "aaa", "aa\nb\naaaa"]
@@ -146,13 +146,13 @@ spec = describe "Data.Conduit.AttoparsecSpec" $ do
                 Left e ->
                     case fromException e of
                         Just pe -> do
-                            errorPosition pe `shouldBe` Position badLine badCol badOff
+                            errorPosition' pe `shouldBe` Position badLine badCol badOff
                         _ -> error "ea: unexpected value"
                 _ -> error "spec: unexpected value"
             ea' <- runConduit $ CL.sourceList input .| sink'
             case ea' of
                 Left pe ->
-                    errorPosition pe `shouldBe` Position badLine badCol badOff
+                    errorPosition' pe `shouldBe` Position badLine badCol badOff
                 _ -> error "spec: unexpected value"
         it "works for first line" $ do
             let input = ["aab\na", "aaa\n\n", "aaa", "aab\n\naaaa"]
@@ -167,13 +167,13 @@ spec = describe "Data.Conduit.AttoparsecSpec" $ do
                 Left e ->
                     case fromException e of
                         Just pe -> do
-                            errorPosition pe `shouldBe` Position badLine badCol badOff
+                            errorPosition' pe `shouldBe` Position badLine badCol badOff
                         _ -> error "ea: unexpected value"
                 _ -> error "spec: unexpected value"
             ea' <- runConduit $ CL.sourceList input .| sink'
             case ea' of
                 Left pe ->
-                    errorPosition pe `shouldBe` Position badLine badCol badOff
+                    errorPosition' pe `shouldBe` Position badLine badCol badOff
                 _ -> error "spec: unexpected value"
 
     describe "conduitParser" $ do
@@ -206,3 +206,9 @@ spec = describe "Data.Conduit.AttoparsecSpec" $ do
                 , (2, 1, 7, 2, 3, 9, "hi")
                 , (2, 3, 9, 2, 5, 11, "hi")
                 ]
+
+-- A selector of a field that a divergent parser's error lacks is an error
+-- in this compiler: the parse error's position, written out.
+errorPosition' :: ParseError -> Position
+errorPosition' (ParseError { errorPosition = p }) = p
+errorPosition' DivergentParser = error "No match in record selector errorPosition"

@@ -27,7 +27,7 @@
                 <span .glyphicon .glyphicon-trash>
                 \ cleaning out..
               $else
-                <a href="@{syncToggleLink actions}">
+                <a href="@{syncToggleLink' actions}">
                   $if currentlyconnected
                     <span title="connected; change notification enabled" .glyphicon .glyphicon-signal>
                   $else

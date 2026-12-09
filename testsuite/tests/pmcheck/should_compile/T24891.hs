@@ -15,22 +15,19 @@ data T a where
   T3 :: T Bool
 
 f :: T Bool -> Int
-f x = x.sel -- warn, but only once, suggesting to match on T3
+f x = x.sel -- error, but only once, suggesting to match on T3
 
 data Dot = No | Yes {sel2 :: Int}
 
 ldiDot :: Dot -> Int
 ldiDot No = 0
-ldiDot d  = d.sel2 -- do not warn
+ldiDot d  = d.sel2 -- accepted
 
 accessDot :: HasField "sel2" t Int => t -> Int
-accessDot x = x.sel2 -- do not warn
-
-solveDot :: Dot -> Int
-solveDot = accessDot -- warn
+accessDot x = x.sel2 -- accepted
 
 data Dot2 t = No2 | Yes2 {sel3 :: t}
 
 accessDot2 :: HasField "sel2" t Int => Dot2 t -> Int
-accessDot2 x = x.sel3.sel2 -- warn about x.sel3
+accessDot2 x = x.sel3.sel2 -- error about x.sel3
 

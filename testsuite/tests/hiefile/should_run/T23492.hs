@@ -26,21 +26,23 @@ data PartialFieldSelector
 --                 1
 
 f :: PartialFieldSelector -> Bool
+f NoFields = error "f: NoFields"
 f x = a x
 --    ^
 --    2
 
 g :: PartialFieldSelector -> Bool
+g NoFields = error "g: NoFields"
 g x = x.a
 --    ^^^
 --    345
 
 p1, p2, p3, p4, p5 :: (Int,Int)
 p1 = (24,20)
-p2 = (29,7)
-p3 = (34,7)
-p4 = (34,8)
-p5 = (34,9)
+p2 = (30,7)
+p3 = (36,7)
+p4 = (36,8)
+p5 = (36,9)
 
 selectPoint' :: HieFile -> (Int,Int) -> HieAST Int
 selectPoint' hf loc =

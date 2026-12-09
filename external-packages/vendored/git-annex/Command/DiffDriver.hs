@@ -12,6 +12,7 @@ import Data.Function (($), (.))
 import Data.Eq (Eq((==)))
 import Data.String (String)
 import System.IO (FilePath)
+import Prelude (error)
 
 import Command
 import Annex.Content
@@ -60,6 +61,24 @@ data Req
 	| UnmergedReq
 		{ rPath :: FilePath
 		}
+
+{- A selector of a field that an unmerged request lacks is an error in
+ - this compiler: the merged request's files and modes, written out. -}
+rOldFile' :: Req -> FilePath
+rOldFile' (Req { rOldFile = f }) = f
+rOldFile' (UnmergedReq {}) = error "No match in record selector rOldFile"
+
+rOldMode' :: Req -> String
+rOldMode' (Req { rOldMode = m }) = m
+rOldMode' (UnmergedReq {}) = error "No match in record selector rOldMode"
+
+rNewFile' :: Req -> FilePath
+rNewFile' (Req { rNewFile = f }) = f
+rNewFile' (UnmergedReq {}) = error "No match in record selector rNewFile"
+
+rNewMode' :: Req -> String
+rNewMode' (Req { rNewMode = m }) = m
+rNewMode' (UnmergedReq {}) = error "No match in record selector rNewMode"
 
 type Differ = Req -> IO Bool
 
@@ -116,8 +135,8 @@ parseReq opts
 fixupReq :: Req -> Options -> Annex Req
 fixupReq req@(UnmergedReq {}) _ = return req
 fixupReq req@(Req {}) opts = 
-	check rOldFile rOldMode setoldfile req
-		>>= check rNewFile rNewMode setnewfile
+	check rOldFile' rOldMode' setoldfile req
+		>>= check rNewFile' rNewMode' setnewfile
   where
 	setoldfile r@(Req {}) f = r { rOldFile = f }
 	setoldfile r@(UnmergedReq {}) _ = r
@@ -153,7 +172,7 @@ textDiffer diffopts req = do
 	-- diff exits nonzero on difference, so ignore exit status
 	void $ boolSystem "diff" $
 		[ Param "-u"
-		, Param (rOldFile req)
-		, Param (rNewFile req)
+		, Param (rOldFile' req)
+		, Param (rNewFile' req)
 		] ++ map Param diffopts
 	return True

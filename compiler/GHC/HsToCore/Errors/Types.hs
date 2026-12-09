@@ -156,10 +156,12 @@ data DsMessage
                                 !RuleName -- the \"bad\" rule
                                 !Var
 
-  {-| DsIncompleteRecordSelector is a warning triggered when we are not certain whether
-      a record selector application will be successful. Currently, this means that
-      the warning is triggered when there is a record selector of a data type that
-      does not have that field in all its constructors.
+  {-| DsIncompleteRecordSelector is an error (no flag) reported when we are not
+      certain whether a record selector application will be successful: the
+      selector's data type does not have that field in all its constructors,
+      and the pattern-match checker cannot rule those constructors out at the
+      application. GHC reported it as a warning under
+      -Wincomplete-record-selectors, a flag this compiler lacks.
 
       Example(s):
       data T = T1 | T2 {x :: Bool}

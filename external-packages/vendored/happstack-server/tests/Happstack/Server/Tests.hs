@@ -186,7 +186,7 @@ uncompressedResponse =
       do req <- mkRequest GET "/response" [] Map.empty L.empty
          res <- simpleHTTP'' compressPart req
          assertEqual "respone code"     (rsCode res) 200
-         assertEqual "body"             (unpack (rsBody res)) "compress Response"
+         assertEqual "body"             (unpack (rsBody' res)) "compress Response"
          assertEqual "Content-Encoding" ((hName &&& hValue) <$> Map.lookup (B.pack "content-encoding") (rsHeaders res)) Nothing
 
 uncompressedSendFile :: Test
@@ -195,7 +195,7 @@ uncompressedSendFile =
       do req <- mkRequest GET "/sendfile" [] Map.empty L.empty
          res <- simpleHTTP'' compressPart req
          assertEqual "respone code"     (rsCode res) 200
-         assertEqual "filepath"         (sfFilePath res) "/dev/null"
+         assertEqual "filepath"         (sfFilePath' res) "/dev/null"
          assertEqual "Content-Encoding" ((hName &&& hValue) <$> Map.lookup (B.pack "content-encoding") (rsHeaders res)) Nothing
 
 compressedResponseGZ :: Test
@@ -204,7 +204,7 @@ compressedResponseGZ =
       do req <- mkRequest GET "/response" [] (Map.singleton (B.pack "accept-encoding") (HeaderPair (B.pack "Accept-Encoding") [B.pack " gzip;q=1"])) L.empty
          res <- simpleHTTP'' compressPart req
          assertEqual "respone code"     (rsCode res) 200
-         assertEqual "body"             (unpack (GZ.decompress (rsBody res))) ("compress Response")
+         assertEqual "body"             (unpack (GZ.decompress (rsBody' res))) ("compress Response")
          assertEqual "Content-Encoding" ((hName &&& hValue) <$> Map.lookup (B.pack "content-encoding") (rsHeaders res)) (Just (B.pack "Content-Encoding", [B.pack "gzip"]))
 
 compressedResponseZ :: Test
@@ -213,7 +213,7 @@ compressedResponseZ =
       do req <- mkRequest GET "/response" [] (Map.singleton (B.pack "accept-encoding") (HeaderPair (B.pack "Accept-Encoding") [B.pack " deflate;q=1"])) L.empty
          res <- simpleHTTP'' compressPart req
          assertEqual "respone code"     (rsCode res) 200
-         assertEqual "body"             (unpack (Z.decompress (rsBody res))) ("compress Response")
+         assertEqual "body"             (unpack (Z.decompress (rsBody' res))) ("compress Response")
          assertEqual "Content-Encoding" ((hName &&& hValue) <$> Map.lookup (B.pack "content-encoding") (rsHeaders res)) (Just (B.pack "Content-Encoding", [B.pack "deflate"]))
 
 compressedSendFile :: Test
@@ -222,7 +222,7 @@ compressedSendFile =
       do req <- mkRequest GET "/sendfile" [] (Map.singleton (B.pack "accept-encoding") (HeaderPair (B.pack "Accept-Encoding") [B.pack " gzip;q=1"])) L.empty
          res <- simpleHTTP'' compressPart req
          assertEqual "respone code"     (rsCode res) 200
-         assertEqual "filepath"         (sfFilePath res) "/dev/null"
+         assertEqual "filepath"         (sfFilePath' res) "/dev/null"
          assertEqual "Content-Encoding" ((hName &&& hValue) <$> Map.lookup (B.pack "content-encoding") (rsHeaders res)) Nothing
 
 compressedSendFileNoIdentity :: Test
@@ -231,7 +231,7 @@ compressedSendFileNoIdentity =
       do req <- mkRequest GET "/sendfile" [] (Map.singleton (B.pack "accept-encoding") (HeaderPair (B.pack "Accept-Encoding") [B.pack " gzip;q=1, identity: q=0.0"])) L.empty
          res <- simpleHTTP'' compressPart req
          assertEqual "respone code"     (rsCode res) 406
-         assertEqual "body"             (unpack (rsBody res)) ""
+         assertEqual "body"             (unpack (rsBody' res)) ""
          assertEqual "Content-Encoding" ((hName &&& hValue) <$> Map.lookup (B.pack "content-encoding") (rsHeaders res)) Nothing
 
 matchMethodTest :: Test
@@ -309,4 +309,14 @@ applicativeTest =
          Left errors <- getDataFn $ (++) <$> look "a" <*> look "b"
          pure $ intercalate "," errors
        let ref = "Parameter not found: a,Parameter not found: b"
-       assertEqual "getDataFn/ReaderError doesn't short-circuit" ref (unpack (rsBody res))
+       assertEqual "getDataFn/ReaderError doesn't short-circuit" ref (unpack (rsBody' res))
+
+-- A selector of a field that the other kind of response lacks is an error
+-- in this compiler: the body and the file path, written out.
+rsBody' :: Response -> L.ByteString
+rsBody' (Response { rsBody = b }) = b
+rsBody' (SendFile {}) = error "No match in record selector rsBody"
+
+sfFilePath' :: Response -> String
+sfFilePath' (SendFile { sfFilePath = p }) = p
+sfFilePath' (Response {}) = error "No match in record selector sfFilePath"

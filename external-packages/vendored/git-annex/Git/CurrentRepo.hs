@@ -14,6 +14,7 @@ import Data.String (fromString)
 import Data.Bool (Bool(False, True), not, otherwise)
 import Data.Function (($))
 import Data.Eq (Eq((==)))
+import Prelude (error)
 
 import Common
 import Git
@@ -47,7 +48,7 @@ get = do
 	gd <- getpathenv "GIT_DIR"
 	r <- configure gd =<< fromCwd
 	prefix <- getpathenv "GIT_PREFIX"
-	wt <- maybe (worktree (location r)) Just
+	wt <- maybe (worktree' (location r)) Just
 		<$> getpathenvprefix "GIT_WORK_TREE" prefix
 	case wt of
 		Nothing -> relPath r
@@ -92,8 +93,16 @@ get = do
 	configure Nothing Nothing = giveup "Not in a git repository."
 
 	addworktree w r = changelocation r $ Local
-		{ gitdir = gitdir (location r)
+		{ gitdir = gitdir' (location r)
 		, worktree = w
 		}
 	
 	changelocation r l = r { location = l }
+
+{- A selector of a field that only a local repository location has is an
+ - error in this compiler: its git directory and work tree, written out. -}
+gitdir' (Local { gitdir = d }) = d
+gitdir' _ = error "No match in record selector gitdir"
+
+worktree' (Local { worktree = w }) = w
+worktree' _ = error "No match in record selector worktree"

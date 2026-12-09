@@ -28,6 +28,7 @@ import Data.String (String)
 import Data.Semigroup (Semigroup)
 import Text.Show (Show(show))
 import Prelude (Integer, Num((-)), fromIntegral)
+import Prelude (error)
 
 import Annex.Common
 import qualified Annex
@@ -111,6 +112,12 @@ data ServerMode
 		, authenticationAllowed :: Bool
 		}
 	| CannotServeRequests
+
+{- A selector of a field that the mode of a server that cannot serve
+ - requests lacks is an error in this compiler: the flag, written out. -}
+authenticationAllowed' :: ServerMode -> Bool
+authenticationAllowed' (ServerMode { authenticationAllowed = b }) = b
+authenticationAllowed' CannotServeRequests = error "No match in record selector authenticationAllowed"
 
 mkPerRepoServerState :: AcquireP2PConnection -> AnnexWorkerPool -> TMVar Annex.AnnexState -> Annex.AnnexRead -> GetServerMode -> LockedFilesQSem -> IO PerRepoServerState
 mkPerRepoServerState acquireconn annexworkerpool annexstate annexread getservermode lockedfilesqsem = PerRepoServerState
@@ -269,7 +276,7 @@ basicAuthRequired = err401 { errHeaders = [(h, v)] }
 
 forbiddenWithoutAuth :: ServerMode -> ServerError
 forbiddenWithoutAuth sm
-	| authenticationAllowed sm = basicAuthRequired
+	| authenticationAllowed' sm = basicAuthRequired
 	| otherwise = forbiddenAction
 
 data ConnectionParams = ConnectionParams
