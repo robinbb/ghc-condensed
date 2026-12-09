@@ -116,17 +116,11 @@ only when their own sources changed. Use the log of a plain build: a
 `hadrian/build test` run also runs haddock over every package, and its
 typecheck-only pass reports selector warnings the build never emits.
 
-An unused package is an error by default in this compiler, and a
-component allowed to warn instead (`-Wwarn=unused-packages`) is reported
-apart from the comparison above, since its diagnostic carries no source
-location: `build-warnings/unused-packages.rb` collects every such
-diagnostic from a build log or from the corpus logs, grouped by the home
-unit the message names, into `build-warnings/unused-packages.md`, so that
-the packages it lists can be investigated afterwards:
-
-    $ ruby build-warnings/unused-packages.rb build.log \
-        external-packages/dist/<digest>/logs \
-        > build-warnings/unused-packages.md
+An unused package is an error by default in this compiler, so a build with
+one fails; a component allowed to warn instead (`-Wwarn=unused-packages`) is
+outside the comparison above, since its diagnostic carries no source
+location, and is found by reading the log for GHC-42258, whose message names
+the home unit.
 
 A second check builds and tests a corpus of real-world Haskell packages
 (aeson, lens, pandoc, hledger, and several hundred more, vendored as git

@@ -477,26 +477,23 @@ module empty (template-haskell's `import GHC.Internal.TH.Syntax ()`, whose
 ghc-internal dependency is a Hadrian workaround; neither a cabal
 `ghc-options` nor `ghcWarningsArgs` reaches the `-M` step, so no in-tree
 component can opt down there; `runghc` and `ghc-pkg` are edited in their
-`.cabal.in`). The message names the home unit (the fork's addition), so
-`build-warnings/unused-packages.rb` can attribute each diagnostic in a log
-of parallel builds (Hadrian's and the corpus's `-j` interleave jobs); run it
-over the build log and the corpus dist's `logs/` after a run and commit the
-report `build-warnings/unused-packages.md`, the record that no component
-carries one (no component opts down), which `warnings.rb` never sees (no
-source location). GHCi turns the check off at every `:load`, the startup
-load included, and whenever `:set -package` changes the package flags
-(upstream's #21110); only `:set -Wunused-packages` followed by `:reload`
-checks, so no ghci test is affected but T21110. Cabal's `Setup` passes
-`-w -v0` to the compiler below its normal verbosity, so a `Setup -v0` build
-checks nothing unless the cabal file's `ghc-options` turn the warning back
-on (t18567's `-Wunused-packages`, or a `-Wall`, which now contains it);
-cabal-install at its default verbosity passes no `-w`, and a custom
-`Setup.hs` is compiled with every package of its `setup-depends` (the home
-unit is then `main`), so that stanza must name only what the script imports.
-A home unit's `-reexported-module` counts the module's package as used, and
-an indefinite Backpack dependency instantiated on the fly (a `VirtUnit`) is
-exempt; a dependency on a definite instantiated unit still has to be
-imported (bkpcabal08 opts out), as does one used only for a C header in its
+`.cabal.in`). The message names the home unit (the fork's addition), so a
+diagnostic in a log of parallel builds (Hadrian's and the corpus's `-j`
+interleave jobs) is attributable; `warnings.rb` never sees one (no source
+location). GHCi turns the check off at every `:load`, the startup load
+included, and whenever `:set -package` changes the package flags (upstream's
+#21110); only `:set -Wunused-packages` followed by `:reload` checks, so no
+ghci test is affected but T21110. Cabal's `Setup` passes `-w -v0` to the
+compiler below its normal verbosity, so a `Setup -v0` build checks nothing
+unless the cabal file's `ghc-options` turn the warning back on (t18567's
+`-Wunused-packages`, or a `-Wall`, which now contains it); cabal-install at
+its default verbosity passes no `-w`, and a custom `Setup.hs` is compiled
+with every package of its `setup-depends` (the home unit is then `main`), so
+that stanza must name only what the script imports. A home unit's
+`-reexported-module` counts the module's package as used, and an indefinite
+Backpack dependency instantiated on the fly (a `VirtUnit`) is exempt; a
+dependency on a definite instantiated unit still has to be imported
+(bkpcabal08 opts out), as does one used only for a C header in its
 `include-dirs` (T16521's process) or only through a same-name re-export of
 another dependency (T22333's my-exe). A package a GHC environment file
 exposes is never reported (`exposeEnvPackageId` names its flag
@@ -525,7 +522,7 @@ component opts down. It writes the actions for the manifest notes. A custom
 (cabal-testsuite's test-runtime-deps, imported empty) are hand edits.
 Cabal's `-w` under `Setup -v0` and the parallel build's interleaving are why
 the message names the home unit, and the interleaving can also cut into a
-block, so both readers take a block's parts from anywhere on a line.
+block, so `trim-deps.rb` takes a block's parts from anywhere on a line.
 
 ## Removing an extension
 
