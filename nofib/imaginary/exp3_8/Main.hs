@@ -24,7 +24,8 @@ import Data.Int (Int)
 import Text.Read (read)
 import Text.Show (Show)
 import System.IO (print)
-import Prelude (Num(fromInteger, (*), (+), (-)))
+import Prelude (Num(fromInteger, (*), (+), (-), abs, signum, negate))
+import Prelude (error)
 import System.Environment
 
 infix 8 ^^^
@@ -37,6 +38,9 @@ instance Num Nat where
     x   * Z   = Z
     x   * S y = x * y + x
     fromInteger x = if x < 1 then Z else S (fromInteger (x-1))
+    abs = error "abs: not implemented"
+    signum = error "signum: not implemented"
+    negate = error "negate: not implemented"
 
 -- partain:sig
 int :: Nat -> Int

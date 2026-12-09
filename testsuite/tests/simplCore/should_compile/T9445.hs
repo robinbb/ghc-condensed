@@ -1,6 +1,7 @@
 module T9445 (Transform) where
 
-import Prelude (Float, Num(abs))
+import Prelude (Float, Num(abs, (+), (*), signum, fromInteger, negate))
+import Prelude (error)
 
 data Transform = Transform
     { m00 :: !Float, m10 :: !Float, m20 :: !Float
@@ -12,4 +13,9 @@ instance Num Transform where
   abs (Transform a00 a01 a02 a03 a04 a05 a06 a07 a08) =
         (Transform (abs a00) (abs a01) (abs a02) (abs a03)
             (abs a04) (abs a05) (abs a06) (abs a07) (abs a08))
+  (+) = error "+: not implemented"
+  (*) = error "*: not implemented"
+  signum = error "signum: not implemented"
+  fromInteger = error "fromInteger: not implemented"
+  negate = error "negate: not implemented"
 

@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -fno-warn-missing-methods #-}
 {-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
 {-# LANGUAGE GADTs #-}
 
@@ -6,6 +5,7 @@ module T8848 where
 
 import qualified Control.Applicative as A
 import qualified Data.Functor as Fun
+import Prelude (error)
 
 data Nat = S Nat  | Z
 
@@ -14,9 +14,15 @@ data Shape (rank :: Nat) a where
     (:*) ::  a -> Shape r a -> Shape  (S r) a
 
 instance A.Applicative (Shape Z) where
+    pure = error "pure: not implemented"
+    (<*>) = error "<*>: not implemented"
 instance A.Applicative (Shape r)=> A.Applicative (Shape (S r)) where
+    pure = error "pure: not implemented"
+    (<*>) = error "<*>: not implemented"
 instance Fun.Functor (Shape Z) where
+    fmap = error "fmap: not implemented"
 instance (Fun.Functor (Shape r)) => Fun.Functor (Shape (S r)) where
+    fmap = error "fmap: not implemented"
 
 map2 :: (A.Applicative (Shape r))=> (a->b ->c) -> (Shape r a) -> (Shape r b) -> [Shape r c]
 -- Artificially made recursive so that it won't inline,

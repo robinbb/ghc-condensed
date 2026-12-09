@@ -18,4 +18,4 @@ unit r where
         import Prelude
         import A
         instance C Int where
-            -- Warns!
+            -- Fails: the merged pragmas require f or g

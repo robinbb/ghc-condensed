@@ -13,6 +13,7 @@ import Control.Applicative (Applicative(pure, (<*>)))
 import Data.String (String)
 import System.IO (IO)
 import Prelude (undefined)
+import Prelude (error)
 
 import Data.Kind (Type)
 import Control.Monad (foldM, liftM, ap)
@@ -53,6 +54,7 @@ class (Monad m) => MonadIO m
 
 class ToAbstract concrete abstract | concrete -> abstract where
     toAbstract :: concrete -> TCMT IO abstract
+    toAbstract = error "toAbstract: not implemented"
 
 class (MonadState TCState tcm) => MonadTCM tcm where
     liftTCM :: TCMT IO a -> tcm a

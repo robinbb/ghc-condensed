@@ -13,8 +13,8 @@ import Data.Eq (Eq((==)))
 import Data.Int (Int)
 import Text.Read (read)
 import Text.Show (Show(show, showsPrec))
-import Prelude (Double, Floating(sqrt), Fractional(recip, (/)), Integer,
-                Num(fromInteger, negate, (*), (+), (-)), error, (^))
+import Prelude (Double, Floating(sqrt, pi, exp, log, sin, cos, asin, acos, atan, sinh, cosh, asinh, acosh, atanh), Fractional(recip, (/), fromRational), Integer,
+                Num(fromInteger, negate, (*), (+), (-), abs, signum), error, (^))
 
 import System.IO
 import Data.Ratio
@@ -95,6 +95,8 @@ instance Num a => Num (Ps a) where
 
 	fromInteger 0 = Pz
 	fromInteger c = fromInteger c :+: Pz
+	abs = error "abs: not implemented"
+	signum = error "signum: not implemented"
 
 instance (Eq a, Fractional a) => Fractional (Ps a) where
 	recip fs = 1/fs
@@ -106,6 +108,7 @@ instance (Eq a, Fractional a) => Fractional (Ps a) where
 	(f :+: fs) / (g :+: gs) = let q = f/g in
 		q :+: (fs - q.*gs)/(g :+: gs)
 	_ / _ = error "/: unexpected arguments"
+	fromRational = error "fromRational: not implemented"
 
 compose Pz _ = Pz
 compose (f :+: _) Pz = f :+: Pz
@@ -132,6 +135,19 @@ instance (Eq a, Fractional a) => Floating (Ps a) where
 	sqrt (1 :+: fs) = qs where
 		qs = 1 + integral((deriv (1:+:fs))/(2.*qs))
 	sqrt _ = error "sqrt: unexpected argument"
+	pi = error "pi: not implemented"
+	exp = error "exp: not implemented"
+	log = error "log: not implemented"
+	sin = error "sin: not implemented"
+	cos = error "cos: not implemented"
+	asin = error "asin: not implemented"
+	acos = error "acos: not implemented"
+	atan = error "atan: not implemented"
+	sinh = error "sinh: not implemented"
+	cosh = error "cosh: not implemented"
+	asinh = error "asinh: not implemented"
+	acosh = error "acosh: not implemented"
+	atanh = error "atanh: not implemented"
 
 expx = 1 + (integral expx)
 sinx = integral cosx

@@ -9,6 +9,7 @@
 module ShouldCompile where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Function (id)
 import Data.Int (Int)
@@ -17,6 +18,7 @@ import Data.Int (Int)
 
 class Bug f a r | f a -> r where
    bug::f->a->r
+   bug = error "bug: not implemented"
 
 instance                Bug (Int->r) Int      r
 instance (Bug f a r) => Bug f        (c a)    (c r)

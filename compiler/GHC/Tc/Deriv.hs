@@ -2041,7 +2041,7 @@ genFamInsts spec@(DS { ds_tvs = tyvars, ds_mechanism = mechanism
           -- unless -XDeriveAnyClass is enabled.
           assertPpr (xopt LangExt.DeriveAnyClass dflags)
                     (text "genFamInsts: bad derived class" <+> ppr clas) $
-          mapM (tcATDefault loc mini_subst emptyNameSet)
+          mapM (tcATDefault loc False mini_subst emptyNameSet)
                (classATItems clas)
         pure $ concat tyfam_insts
 

@@ -126,7 +126,7 @@ import Prelude (type (~))
 import qualified Prelude (Read, Show)
 
 #if WITH_TEMPLATE_HASKELL
-import Language.Haskell.TH.Syntax (Lift (lift), Q, Exp, Loc (..), qLocation)
+import Language.Haskell.TH.Syntax (Lift (lift, liftTyped), Q, Exp, Loc (..), qLocation, unsafeCodeCoerce)
 #endif
 
 import Control.Applicative (Alternative (..), Applicative (..))
@@ -223,6 +223,7 @@ instance Lift LogLevel where
     lift LevelWarn  = [|LevelWarn|]
     lift LevelError = [|LevelError|]
     lift (LevelOther x) = [|LevelOther $ pack $(lift $ unpack x)|]
+    liftTyped x = unsafeCodeCoerce (lift x)
 
 #else
 

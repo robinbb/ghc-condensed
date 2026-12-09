@@ -1,6 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE TypeFamilies, TypeOperators #-}
-{-# OPTIONS_GHC -Wno-missing-methods -Wno-unused-matches #-}
+{-# OPTIONS_GHC -Wno-unused-matches #-}
 
 module LocalGivenEqs where
 
@@ -8,10 +8,11 @@ import Data.List (map, (++))
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool)
 import Data.Function (($))
-import Data.Functor (Functor)
+import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative)
+import Control.Applicative (Applicative(pure, (<*>)))
 import Prelude (undefined, type (~))
+import Prelude (error)
 
 -- See Note [Tracking Given equalities] in GHC.Tc.Solver.InertSet;
 -- this tests custom treatment for LocalGivenEqs
@@ -78,13 +79,21 @@ instance DisambECP (HsExpr GhcPs) where
   type Body (HsExpr GhcPs) = HsExpr
   mkHsIfPV = undefined
 
-instance Functor P
-instance Applicative P
-instance Monad P
+instance Functor P where
+  fmap = error "fmap: not implemented"
+instance Applicative P where
+  pure = error "pure: not implemented"
+  (<*>) = error "<*>: not implemented"
+instance Monad P where
+  (>>=) = error ">>=: not implemented"
 
-instance Functor PV
-instance Applicative PV
-instance Monad PV
+instance Functor PV where
+  fmap = error "fmap: not implemented"
+instance Applicative PV where
+  pure = error "pure: not implemented"
+  (<*>) = error "<*>: not implemented"
+instance Monad PV where
+  (>>=) = error ">>=: not implemented"
 
 mj :: AnnKeywordId -> Located e -> AddAnn
 mj = undefined

@@ -2421,9 +2421,11 @@ packages:
     tag: 0.1.7
   tests: true
   reason: >-
-    unsafeQToQuote fails at splice time with no instance for qRunQ: th-compat
-    0.1.7 predates the abstract Q of upstream GHC 10.1 (7bf9e3c51c), so this is
-    an upstream incompatibility, not this fork's
+    unsafeQToQuote fails at splice time on qRunQ, the method th-compat 0.1.7
+    predates (the abstract Q of upstream GHC 10.1, 7bf9e3c51c) and now defines as
+    its error call, so this is an upstream incompatibility, not this fork's
+  patched: >-
+    deliberate exception to the no-modification rule: an instance that leaves out a method is an error in this compiler, so the Quasi instance of QuoteToQuasi gets qRunQ, the qtqError call its other unsupported methods are; the cabal, libtests and PureScript copies carry the same edit
 - name: th-expand-syns
   version: 0.4.12.0
   tier: 1
@@ -2462,6 +2464,12 @@ packages:
     git: https://github.com/mgsloan/th-orphans.git
     tag: v0.13.17
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: an instance that leaves
+    out a method is an error in this compiler, so deriveQuasiTrans in
+    Instances/Internal.hs gives the Quasi instances it splices qRunQ, lifted
+    through the transformer, the method of template-haskell 2.25 that 0.13.17
+    predates
 - name: th-reify-many
   version: 0.1.10
   tier: 1
@@ -2691,6 +2699,7 @@ packages:
     recording the instance uses. Later hunk: the cabal file loses
     -Wincomplete-uni-patterns, a flag this compiler lacks.
     Later hunk: an unused package is an error in this compiler, so the library loses bytestring, which no module of it imports; the test-suite 'weeder-test' loses containers, process, which no module of it imports
+    Later hunk: an instance that leaves out a method is an error in this compiler, so the Num fixtures of the test suite, NumInstance and NumInstanceLiteral, define the methods they left undefined as error calls
 - name: wherefrom-compat
   version: 0.2.0.0
   tier: 1
@@ -3663,6 +3672,7 @@ packages:
     deliberate exception to the no-modification rule: the one tight or
     prefix dot (f.g, (.f)) of one file takes spaces, since this compiler
     rejects a prefix or tight infix dot outside OverloadedRecordDot
+    Later hunk: an instance that leaves out a method is an error in this compiler, so Codec.Encryption.DESAux's Num and Bits, Data.Digest.MD5Aux's Num and Data.LargeWord's Num, Bits, Integral, Real and Enum instances get the methods they left out, each an error call, and the cabal file loses -fno-warn-missing-methods
 - name: crypto-api
   version: 0.13.3
   tier: 2
@@ -5451,6 +5461,7 @@ packages:
     gets a catch-all equation. Later hunk: a pattern binding or a lambda
     whose pattern can fail is an error in this compiler, so the matches of
     src/System/Path/NameManip.hs get an error alternative
+    Later hunk: an instance that leaves out a method is an error in this compiler, so Data.Hash.MD5's Num ABCD and Data.Hash.MD5.Zord64_HARD's Show, Read, Num, Bits, Integral, Real and Enum instances get the methods they left out, each an error call, and the two modules lose their -fno-warn-missing-methods pragma
 - name: mmorph
   version: 1.2.2
   tier: 2
@@ -5489,6 +5500,7 @@ packages:
     Control.Monad.Logger drops the unused toBS of defaultLogStrBS;
     PureScript's copy carries the same edit.
     Later hunk: an unused package is an error in this compiler, so the library loses transformers-compat, which no module of it imports; the PureScript copy carries the same edit
+    Later hunk: an instance that leaves out a method is an error in this compiler, so Lift LogLevel gets liftTyped (through unsafeCodeCoerce); the PureScript copy carries the same edit
 - name: monad-loops
   version: 0.4.3
   tier: 2
@@ -6753,6 +6765,8 @@ packages:
     sdist: turtle-1.6.2
   note: no tag for 1.6.2 in https://github.com/Gabriella439/turtle.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: an instance that leaves out a method is an error in this compiler, so the Num instances of Turtle.Pattern and Turtle.Shell get abs, signum and negate as error calls and the two modules lose their -fno-warn-missing-methods pragma
 - name: typst
   version: 0.12.1
   tier: 2
@@ -7847,6 +7861,7 @@ packages:
   patched: >-
     a pattern match that can fail is an error in this compiler, so
     Network.Info's map2 gets a catch-all equation
+    Later hunk: an instance that leaves out a method is an error in this compiler, so Storable NetworkInterface gets poke as an error call
 - name: persistent-sqlite
   version: 2.13.3.1
   tier: 3

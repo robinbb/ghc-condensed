@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-missing-methods #-}
 {-# LANGUAGE GHC2021 #-}
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE DerivingStrategies #-}
@@ -11,13 +10,14 @@ import Prelude (fromInteger)
 
 import Data.Bool (otherwise)
 import Data.Function (id, ($), (.))
-import Data.Functor (Functor)
+import Data.Functor (Functor(fmap))
 import Control.Monad (Monad)
-import Control.Applicative (Applicative(pure))
+import Control.Applicative (Applicative(pure, (<*>)))
 import Data.Ord (Ord((<)))
 import Data.Int (Int)
 import System.IO (IO)
 import Prelude (Integer, Num((-)), undefined, type (~))
+import Prelude (error)
 
 import Control.Monad.IO.Class (MonadIO (liftIO))
 import Control.Monad.Trans.Class (MonadTrans (lift))
@@ -106,10 +106,15 @@ checkpointCallStack = id
 -----
 
 data ConduitT i o (m :: Type -> Type) r
-instance Functor (ConduitT i o m)
-instance Applicative (ConduitT i o m)
-instance Monad (ConduitT i o m)
-instance MonadTrans (ConduitT i o)
+instance Functor (ConduitT i o m) where
+  fmap = error "fmap: not implemented"
+instance Applicative (ConduitT i o m) where
+  pure = error "pure: not implemented"
+  (<*>) = error "<*>: not implemented"
+instance Monad (ConduitT i o m) where
+  (>>=) = error ">>=: not implemented"
+instance MonadTrans (ConduitT i o) where
+  lift = error "lift: not implemented"
 
 (.|) :: Monad m => ConduitT a b m () -> ConduitT b c m r -> ConduitT a c m r
 (.|) = undefined

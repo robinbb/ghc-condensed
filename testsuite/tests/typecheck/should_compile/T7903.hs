@@ -2,10 +2,13 @@
 
 module T7903 where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
+import Prelude (error)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
 
 import Data.Kind (Type)
 
-instance Eq (((->) a :: Type -> Type) b)
-instance (Ord b) => Ord (((->) a) b)
+instance Eq (((->) a :: Type -> Type) b) where
+  (==) = error "==: not implemented"
+instance (Ord b) => Ord (((->) a) b) where
+  compare = error "compare: not implemented"

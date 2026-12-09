@@ -10,10 +10,12 @@
 
 module ShouldCompile where
 
+import Prelude (error)
 import Data.Eq (Eq)
 import Data.Int (Int)
 
 class Foo a where
   op :: Eq c => c -> (forall b. Eq b => b->b) -> a -> a
+  op = error "op: not implemented"
 
 instance Foo Int

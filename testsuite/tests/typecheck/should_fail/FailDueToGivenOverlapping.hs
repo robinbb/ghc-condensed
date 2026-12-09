@@ -7,11 +7,13 @@ import Prelude (fromInteger, fromRational, negate)
 
 import Data.Int (Int)
 import Prelude (undefined)
+import Prelude (error)
 
 class C a where
 
 class D a where
  dop :: a -> ()
+ dop = error "dop: not implemented"
 
 
 instance C a => D [a]

@@ -6,6 +6,7 @@ module T4809_IdentityT
     , XML(..)
     ) where
 
+import Prelude (error)
 import Control.Monad ((>>=), (>>))
 
 import Data.List (concat, map)
@@ -34,6 +35,8 @@ newtype IdentityT m a = IdentityT { runIdentityT :: m a }
     deriving (Functor, Applicative, Monad, MonadIO, MonadPlus)
 
 instance Monad m => Alternative (IdentityT m) where
+  empty = error "empty: not implemented"
+  (<|>) = error "<|>: not implemented"
 
 instance MonadTrans IdentityT where
     lift = IdentityT

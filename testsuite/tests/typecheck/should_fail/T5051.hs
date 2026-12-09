@@ -3,12 +3,14 @@
 
 module T5051 where
 
+import Prelude (error)
 import Data.Bool (Bool)
-import Data.Eq (Eq)
+import Data.Eq (Eq((==)))
 import Data.Ord (Ord((>=)))
 
 data T = T deriving( Eq, Ord )
-instance {-# OVERLAPPING #-} Eq [T] 
+instance {-# OVERLAPPING #-} Eq [T]  where
+  (==) = error "==: not implemented"
 
 foo :: Ord a => [a] -> Bool
 foo x = x >= x

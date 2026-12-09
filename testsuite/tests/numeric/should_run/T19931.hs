@@ -3,6 +3,7 @@
 
 module Main where
 
+import Prelude (error)
 import Control.Monad ((>>=))
 
 import Data.Function (($))
@@ -17,6 +18,11 @@ data T = T Word8#
 
 instance Num T where
   fromInteger i = T (wordToWord8# (integerToWord# i))
+  (+) = error "+: not implemented"
+  (*) = error "*: not implemented"
+  abs = error "abs: not implemented"
+  signum = error "signum: not implemented"
+  negate = error "negate: not implemented"
 
 instance Eq T where
   (==) (T a) (T b) = isTrue# (a `eqWord8#` b)

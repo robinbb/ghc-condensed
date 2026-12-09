@@ -21,7 +21,6 @@ class C2 a where
   c21 = c22
   c22 :: a -> Int
   c22 = c21
-  {-# MINIMAL c21 | c22 #-}
 
 newtype D = D Int deriving C1
 

@@ -4,11 +4,14 @@
 --
 module ShouldFail where
 
-import Data.Eq (Eq)
-import Data.Ord (Ord)
+import Prelude (error)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
 import Data.Int (Int)
 
 data Bar a = MkBar Int a
 
-instance Eq a => Eq (Bar a)
-instance Ord a => Ord (Bar a)
+instance Eq a => Eq (Bar a) where
+  (==) = error "==: not implemented"
+instance Ord a => Ord (Bar a) where
+  compare = error "compare: not implemented"

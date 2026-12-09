@@ -1,7 +1,6 @@
 {-# LANGUAGE BangPatterns              #-}
 {-# LANGUAGE CPP                       #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# OPTIONS_GHC -fno-warn-missing-methods #-}
 
 {-| You can think of `Shell` as @[]@ + `IO` + `Managed`.  In fact, you can embed
     all three of them within a `Shell`:
@@ -234,6 +233,9 @@ instance Monoid a => Num (Shell a) where
 
     (+) = (<|>)
     (*) = (<>)
+    abs = error "abs: not implemented"
+    signum = error "signum: not implemented"
+    negate = error "negate: not implemented"
 
 instance IsString a => IsString (Shell a) where
     fromString str = pure (fromString str)

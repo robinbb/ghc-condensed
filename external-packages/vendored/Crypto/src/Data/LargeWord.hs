@@ -104,6 +104,10 @@ instance (Ord a, Bits a, LargeWord a, Bits b, LargeWord b) =>
    Num (LargeKey a b) where
       (+) = largeWordPlus
       fromInteger = integerToLargeWord
+      (*) = error "*: not implemented"
+      abs = error "abs: not implemented"
+      signum = error "signum: not implemented"
+      negate = error "negate: not implemented"
 
 -- Larger keys are instances of Bits provided their constituents are keys.
 
@@ -114,6 +118,13 @@ instance (Ord a, Bits a, LargeWord a, Bits b, LargeWord b) =>
       xor = largeWordXor
       shift = largeWordShift
       bitSize = largeBitSize
+      complement = error "complement: not implemented"
+      rotate = error "rotate: not implemented"
+      bitSizeMaybe = error "bitSizeMaybe: not implemented"
+      isSigned = error "isSigned: not implemented"
+      testBit = error "testBit: not implemented"
+      bit = error "bit: not implemented"
+      popCount = error "popCount: not implemented"
 
 instance (Ord a, Bits a, Bounded a, Integral a, LargeWord a,
                  Bits b, Bounded b, Integral b, LargeWord b) =>
@@ -134,11 +145,15 @@ boflk = undefined
 instance (Ord a, Bits a, LargeWord a, Ord b, Bits b, LargeWord b) =>
    Integral (LargeKey a b) where
       toInteger = largeWordToInteger
+      quotRem = error "quotRem: not implemented"
 
 instance (Ord a, Bits a, LargeWord a, Ord b, Bits b, LargeWord b) =>
-   Real (LargeKey a b)
+   Real (LargeKey a b) where
+  toRational = error "toRational: not implemented"
 
-instance Enum (LargeKey a b)
+instance Enum (LargeKey a b) where
+  toEnum = error "toEnum: not implemented"
+  fromEnum = error "fromEnum: not implemented"
 
 type Word96  = LargeKey Word32 Word64
 type Word128 = LargeKey Word64 Word64

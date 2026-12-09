@@ -1,6 +1,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module Simpl020_A where
 
+import Prelude (error)
 import Data.Int (Int)
 
 class GUIValue a
@@ -8,6 +9,8 @@ class GUIValue a
 class GUIObject w where
   toGUIObject     :: w -> ()
   cset            :: GUIValue a => a -> w
+  toGUIObject = error "toGUIObject: not implemented"
+  cset = error "cset: not implemented"
 
 instance GUIValue Int
 

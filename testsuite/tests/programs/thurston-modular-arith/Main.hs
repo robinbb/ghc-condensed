@@ -35,7 +35,8 @@ import Data.Eq (Eq)
 import Text.Show (Show)
 import System.IO (print)
 import Prelude (Integer, Integral(mod),
-                Num(fromInteger, negate, (*), (+), (-)), undefined, (^))
+                Num(fromInteger, negate, (*), (+), (-), abs, signum), undefined, (^))
+import Prelude (error)
 
 import TypeVal
 
@@ -66,3 +67,5 @@ instance (TypeVal a s, Integral a) => Num (Mod s a) where
     negate (Mod x) = normalize (negate x)
     Mod x * Mod y = normalize (x * y)
     fromInteger a = normalize (fromInteger a)
+    abs = error "abs: not implemented"
+    signum = error "signum: not implemented"

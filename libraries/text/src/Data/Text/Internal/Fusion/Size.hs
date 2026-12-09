@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -fno-warn-missing-methods #-}
 -- |
 -- Module      : Data.Text.Internal.Fusion.Internal
 -- Copyright   : (c) Roman Leshchinskiy 2008,
@@ -45,7 +44,7 @@ import Data.Eq (Eq((==)))
 import Data.Ord (Ord(max, min, (<), (<=), (>), (>=)), Ordering(EQ, GT, LT))
 import Data.Int (Int)
 import Text.Show (Show)
-import Prelude (Num(fromInteger, (*), (+), (-)), error)
+import Prelude (Num(abs, fromInteger, signum, (*), (+), (-)), error)
 
 import Data.Text.Internal.Encoding.Utf8 (utf8Length)
 import Data.Text.Internal (mul)
@@ -116,6 +115,8 @@ instance Num Size where
 
     fromInteger = f where f = exactSize . fromInteger
                           {-# INLINE f #-}
+    abs = error "Data.Text.Internal.Fusion.Size.abs: not implemented"
+    signum = error "Data.Text.Internal.Fusion.Size.signum: not implemented"
 
 add :: Int -> Int -> Int
 add m n | mn >=   0 = mn

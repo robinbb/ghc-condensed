@@ -29,23 +29,32 @@ instance C3 Int where
 
 instance C3 Char where
   data S3 Char = D3Char
+  data S3n Char = D3Charn
   foo3 _       = D3Char
+  foo3n = error "foo3n: not implemented"
   bar3 D3Char  = 'c'
+  bar3n = error "bar3n: not implemented"
 
 bar3' :: S3 Char -> Char
 bar3' D3Char = 'a'
 
 instance C3 Bool where
   data S3 Bool = S3_1 | S3_2
+  data S3n Bool = D3Booln
   foo3 False = S3_1
   foo3 True  = S3_2
+  foo3n = error "foo3n: not implemented"
   bar3 S3_1 = False
   bar3 S3_2 = True
+  bar3n = error "bar3n: not implemented"
 
--- It's ok to omit ATs in instances, as it is ok to omit method definitions,
--- but similar to methods, "undefined" is the only inhabitant of these types,
--- then.
+-- An omitted AT is an error, as an omitted method is: this instance
+-- defines them with constructors nothing uses.
 instance C3 Float where
+  data S3 Float = D3Float
+  data S3n Float = D3Floatn
   foo3 1.0 = undefined
   foo3 _ = error "foo3: unexpected argument"
+  foo3n = error "foo3n: not implemented"
   bar3 _   = 1.0
+  bar3n = error "bar3n: not implemented"

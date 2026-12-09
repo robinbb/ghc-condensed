@@ -5,13 +5,15 @@ module Main where
 import Prelude (fromRational)
 
 import Data.List ((++))
-import Data.Eq (Eq)
+import Data.Eq (Eq((==)))
 import Text.Show (Show(show))
 import System.IO (putStrLn)
 import Prelude (Float, Floating(cos, sin),
-                Num(fromInteger, negate, (*), (+)))
+                Num(fromInteger, negate, (*), (+), abs, signum))
+import Prelude (error)
 
-instance (Eq a, Eq b) => Eq (a->b)
+instance (Eq a, Eq b) => Eq (a->b) where
+  (==) = error "==: not implemented"
  
 
 instance Show (a->b) where
@@ -22,6 +24,8 @@ instance (Num a, Num b) => Num (a->b) where
     negate f = \x -> - (f x)
     f * g    = \x -> f x * g x
     fromInteger n = \x -> fromInteger n
+    abs = error "abs: not implemented"
+    signum = error "signum: not implemented"
 
 ss :: Float -> Float
 cc :: Float -> Float

@@ -10,6 +10,7 @@ data A a = A
 
 class MkA a b | a -> b where
    mkA :: a -> A b
+   mkA = error "mkA: not implemented"
 
 instance MkA a a where
 

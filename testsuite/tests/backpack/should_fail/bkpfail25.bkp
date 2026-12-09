@@ -5,7 +5,7 @@ unit p where
     module M where
         import Prelude
         import H
-        instance Functor T
+        instance Functor T where fmap = error "fmap: not implemented"
 
 unit q where
     module H where

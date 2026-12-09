@@ -28,6 +28,7 @@ instance Functor (Parser t) where
 
 instance Applicative (Parser t) where
    pure = Result mempty
+   (<*>) = error "<*>: not implemented"
 
 instance Monad (Parser t) where
    Result s r >>= f = feed s (f r)
@@ -35,7 +36,9 @@ instance Monad (Parser t) where
 
 data LeftBiasedLocal
 
-instance Alternative (Parser LeftBiasedLocal)
+instance Alternative (Parser LeftBiasedLocal) where
+  empty = error "empty: not implemented"
+  (<|>) = error "<|>: not implemented"
 
 instance (Alternative (Parser t)) => LookAheadParsing (Parser t)
 

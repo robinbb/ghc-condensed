@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-missing-methods #-}
 
 -- Pattern match checking is broken for overloaded rationals currently.
 
@@ -9,7 +8,7 @@ import Data.Eq ((==))
 
 import Data.Eq (Eq)
 import Data.Ratio (Rational)
-import Prelude (Fractional(fromRational), Num)
+import Prelude (Fractional(fromRational, recip), Num((+), (*), abs, signum, fromInteger, negate))
 import Prelude (error)
 
 foo_small :: ()
@@ -27,8 +26,15 @@ foo = case 2e102 :: Rational of
 -- Eg. (1.0 :: T) == MkT
 data T = MkT deriving Eq
 instance Num T where
+  (+) = error "+: not implemented"
+  (*) = error "*: not implemented"
+  abs = error "abs: not implemented"
+  signum = error "signum: not implemented"
+  fromInteger = error "fromInteger: not implemented"
+  negate = error "negate: not implemented"
 instance Fractional T where
   fromRational _ = MkT
+  recip = error "recip: not implemented"
 
 bar :: ()
 bar = case 2e102 :: T of

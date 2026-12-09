@@ -16,7 +16,7 @@ Use ``-W⟨wflag⟩`` to turn on an individual warning or a collection, or use
 Use ``-Werror`` to make all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to
 make a specific warning into an error. Reverse this with ``-Wwarn`` to make all
 warnings non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Thirteen former warnings are plain errors in this compiler and have no
+Fourteen former warnings are plain errors in this compiler and have no
 flag: an unused import (see :ref:`unused imports <unused-imports>`), a
 dodgy import (see :ref:`dodgy imports <dodgy-imports>`), a dodgy export
 (see :ref:`dodgy exports <dodgy-exports>`), a duplicate export (see
@@ -31,9 +31,10 @@ unused local binding (see
 pattern match (see :ref:`overlapping patterns <overlapping-patterns>`),
 a pattern binding that binds no variable (see
 :ref:`unused pattern bindings <unused-pattern-binds>`), a pattern
-match that can fail (see :ref:`incomplete patterns <incomplete-patterns>`)
-and a record construction that leaves a field out (see
-:ref:`missing fields <missing-fields>`).
+match that can fail (see :ref:`incomplete patterns <incomplete-patterns>`),
+a record construction that leaves a field out (see
+:ref:`missing fields <missing-fields>`) and an instance that leaves out a
+method or an associated type (see :ref:`missing methods <missing-methods>`).
 A module that fails to compile still reports its warnings, beside the
 errors; GHC used to drop them. One warning keeps its flag but is an
 error unless told otherwise: :ghc-flag:`-Wunused-packages` is on and
@@ -76,7 +77,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wderiving-defaults`
         * :ghc-flag:`-Woverflowed-literals`
         * :ghc-flag:`-Wempty-enumerations`
-        * :ghc-flag:`-Wmissing-methods`
         * :ghc-flag:`-Wwrong-do-bind`
         * :ghc-flag:`-Wsimplifiable-class-constraints`
         * :ghc-flag:`-Wtyped-holes`
@@ -1228,27 +1228,29 @@ was.
     produced for the import of ``Z`` because extending ``Z``\'s exports would be
     unlikely to produce ambiguity in ``M``.
 
-.. ghc-flag:: -Wmissing-methods
-    :shortdesc: warn when class methods are undefined
-    :type: dynamic
-    :reverse: -Wno-missing-methods
-    :category:
+.. _missing-methods:
 
-    :since: at least 5.04
+.. index::
+   single: missing methods
+   single: methods, missing
 
-    :default: on
-
-    .. index::
-       single: missing methods, warning
-       single: methods, missing
-
-    This option warns you whenever an instance declaration is missing
-    one or more methods, and the corresponding class declaration has no default
-    declaration for them.
-
-    The ``MINIMAL`` pragma can be used to change which combination of
-    methods will be required for instances of a particular class. See
-    :ref:`minimal-pragma`.
+An instance declaration that leaves out a method of the class's minimal
+complete definition, or an associated type that has no default, is an
+error in this compiler, not a warning, and there is no flag for it:
+``-Wmissing-methods`` and its ``-Wno-``, ``-Werror=`` and ``-Wwarn=``
+forms no longer exist. The minimal complete definition is every method
+without a default, or what the class's ``MINIMAL`` pragma names (see
+:ref:`minimal-pragma`). GHC filled a missing method with a thunk that
+raised ``NoMethodError`` when called; a method the program never calls
+is written out as ``error "..."``, which is what it was. Two kinds of
+instance are exempt, since neither can be used without a type error:
+one whose context has an ``Unsatisfiable`` constraint, whose methods
+are that constraint's error, and one whose context has a ``TypeError``
+constraint. An instance in an ``hs-boot`` file or a Backpack signature
+defines no methods and is not checked. A ``MINIMAL`` pragma that does
+not name a method without a default still warns on the class
+declaration (GHC-13511, no flag), and a call to such a method is still
+``NoMethodError`` at run time.
 
 .. ghc-flag:: -Wmissing-signatures
     :shortdesc: warn about top-level functions without signatures

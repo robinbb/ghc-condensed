@@ -7,9 +7,10 @@
 # and libraries/*/tests from its own directory, with the flags its all.T
 # names for a test of that name and the given flags forced on under -w,
 # and collect the diagnostics of the given codes. A module whose OPTIONS
-# pragma names one of the flags is typechecked through a mirror of its
-# directory with the pragma's mention dropped, since a pragma overrides
-# the command line. One file at a time: a source that needs a sibling
+# pragma names one of the flags, or says -w or -Wnot, is typechecked
+# through a mirror of its directory with that mention dropped, since a
+# pragma overrides the command line (a -w pragma hid five sites of
+# -Wmissing-methods). One file at a time: a source that needs a sibling
 # the all.T flags do not name, a parse error or a missing module hides a
 # file (OUTDIR/failures.txt counts them), so the run finds the rest.
 #
@@ -42,7 +43,7 @@ ghc, repo, out = ARGV.map { |a| File.expand_path(a) }
 abort 'sweep.rb --flag F... --code C... GHC REPO OUTDIR [--jobs N]' unless ghc && repo && out && !flags.empty? && !codes.empty?
 FileUtils.mkdir_p(out)
 alt = flags.join('|')
-HIDE = /(?<=\s|^)(?:-W(?:no-|error=|warn=|no-error=)?(?:#{alt})|-f(?:no-)?warn-(?:#{alt}))(?=\s|#|$)/
+HIDE = /(?<=\s|^)(?:-W(?:no-|error=|warn=|no-error=)?(?:#{alt})|-f(?:no-)?warn-(?:#{alt})|-w|-Wnot)(?=\s|#|$)/
 CODE = /\A(\S+?):(\d+):(\d+)(?:-\d+)?: (?:warning|error): \[GHC-(#{codes.join('|')})\]/
 DROP = /\A-(O\d?|rtsopts|threaded|fllvm|with-rtsopts.*|funbox-strict-fields|v0|c|o|fforce-recomp|fno-code|ddump-.*|dsuppress-.*|haddock|prof|fprof-.*|dynamic|static|shared|fPIC|no-link|outputdir|hidir|odir|osuf|hisuf|package-db|hide-all-packages|fplugin.*|W(?:no-|error=|warn=|no-error=)?(?:#{alt})|f(?:no-)?warn-(?:#{alt})|w|Werror|Wall|Wextra|W)\z/
 FORCED = ['-w'] + flags.map { |f| "-W#{f}" }
@@ -104,7 +105,7 @@ def mirror_task(repo, out, src, rel, extra, tasks, i)
   File.write(File.join(mirror, File.basename(src)), text)
   tasks << [mirror, ['--make', '-fno-code', '-fforce-recomp', *extra, *FORCED, File.basename(src)], "mirror:#{rel}"]
 end
-pragma_files = `cd #{repo.shellescape} && rg -l 'OPTIONS[^#]*(#{alt})' nofib testsuite libraries/*/tests --glob '*.hs' --glob '*.lhs'`.split("\n")
+pragma_files = `cd #{repo.shellescape} && rg -l 'OPTIONS[^#]*(#{alt}|-w([^-a-zA-Z0-9]|$)|-Wnot)' nofib testsuite libraries/*/tests --glob '*.hs' --glob '*.lhs'`.split("\n")
 pragma_files.each_with_index do |rel, i|
   dir = File.dirname(File.join(repo, rel))
   base = File.basename(rel).sub(/\.l?hs\z/, '')

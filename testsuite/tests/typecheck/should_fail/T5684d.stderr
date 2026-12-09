@@ -1,9 +1,4 @@
-T5684d.hs:17:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
-    • No explicit implementation for
-        ‘op’
-    • In the instance declaration for ‘B Bool b’
-
-T5684d.hs:19:12: error: [GHC-39999]
+T5684d.hs:21:12: error: [GHC-39999]
     • No instance for ‘B GHC.Internal.Types.Char b0’
         arising from a use of ‘op’
     • In the expression: op 'c' undefined
@@ -12,7 +7,7 @@ T5684d.hs:19:12: error: [GHC-39999]
       In an equation for ‘flop4’:
           flop4 = [op 'c' undefined, op False False, op True undefined]
 
-T5684d.hs:20:12: error: [GHC-39999]
+T5684d.hs:22:12: error: [GHC-39999]
     • No instance for ‘A Bool’ arising from a use of ‘op’
     • In the expression: op False False
       In the expression:

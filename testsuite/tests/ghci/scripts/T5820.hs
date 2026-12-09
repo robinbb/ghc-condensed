@@ -1,5 +1,7 @@
 {-# LANGUAGE Haskell2010 #-}
 module T5820 where
-import Data.Eq (Eq)
+import Prelude (error)
+import Data.Eq (Eq((==)))
 data Foo = Foo
-instance Eq Foo
+instance Eq Foo where
+  (==) = error "==: not implemented"

@@ -25,8 +25,8 @@ class Foo a where
   foo2 = foo1
   {-# MINIMAL foo1 | foo2 #-}
 
--- this should generate a warning
-instance Foo Int where  -- WARNING LINE
+-- this is an error
+instance Foo Int where  -- ERROR LINE
 
 -- this should generate no warning
 instance Foo Char where

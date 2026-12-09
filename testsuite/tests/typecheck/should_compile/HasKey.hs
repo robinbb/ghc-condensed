@@ -6,9 +6,10 @@
 
 module HasKey where
 
+import Prelude (error)
 import Data.Function (($), (.))
 import Data.Eq (Eq((==)))
-import Data.Ord (Ord)
+import Data.Ord (Ord(compare))
 
 class Ord key => HasKey x key | x -> key where
    toKey :: x -> key
@@ -22,4 +23,5 @@ lift f x1 x2 = f (toKey . unKey $ x1) (toKey . unKey $ x2)
 instance HasKey x key => Eq (Keyed x) where
    (==) = lift (==)
 
-instance HasKey x key => Ord (Keyed x)
+instance HasKey x key => Ord (Keyed x) where
+  compare = error "compare: not implemented"

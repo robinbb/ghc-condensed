@@ -3,11 +3,12 @@ module T22707 where
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))
 import Prelude (fromInteger, fromRational, negate)
+import Prelude (error)
 
 import Data.Function (id, ($), (.))
-import Data.Functor (Functor)
+import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative)
+import Control.Applicative (Applicative(pure, (<*>)))
 import System.IO (IO, putStrLn)
 
 newtype Cont o i a = Cont {runCont ::(a -> i) -> o }
@@ -53,7 +54,10 @@ evalCont:: Cont o a a -> o
 evalCont c = (runCont c)id
 
 instance Functor (Cont p p) where
+  fmap = error "fmap: not implemented"
 instance Applicative (Cont p p) where
+  pure = error "pure: not implemented"
+  (<*>) = error "<*>: not implemented"
 
 instance Monad (Cont p p) where
   return a = Cont ($ a)

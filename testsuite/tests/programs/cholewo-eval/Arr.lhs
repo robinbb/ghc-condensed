@@ -79,6 +79,8 @@ instance Num b => Num (Vector b) where
   negate = fmap negate
   abs = fmap abs
   signum = fmap signum
+  (*) = error "*: not implemented"
+  fromInteger = error "fromInteger: not implemented"
 --   (*) = matMult -- works only for matrices!
 --  fromInteger = fmap fromInteger
 \end{code}
@@ -151,6 +153,7 @@ instance Num b => Num (Matrix b) where
   abs = fmap abs
   signum = fmap signum
   x * y = toMatrix (matMult (fromMatrix x) (fromMatrix y)) -- works only for matrices!
+  fromInteger = error "fromInteger: not implemented"
 --  fromInteger = fmap fromInteger
 \end{code}
 
@@ -221,6 +224,8 @@ instance Num a => Num [a] where
   negate = fmap negate
   abs = fmap abs
   signum = fmap signum
+  (*) = error "*: not implemented"
+  fromInteger = error "fromInteger: not implemented"
 --   (*) = undefined
 --   fromInteger = undefined
 \end{code}
@@ -277,6 +282,8 @@ instance (Ix a, Show a, Num b) => Num (Array a b) where
   negate = fmap negate
   abs = fmap abs
   signum = fmap signum
+  (*) = error "*: not implemented"
+  fromInteger = error "fromInteger: not implemented"
 --   (*) = matMult -- works only for matrices!
 --   fromInteger = map fromInteger
 \end{code}

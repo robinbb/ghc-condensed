@@ -1,8 +1,9 @@
 > module Type_defs where
 
+> import Prelude (error)
 > import Data.Eq (Eq)
 > import Data.String (String)
-> import Text.Show (Show)
+> import Text.Show (Show(showsPrec))
 > import Core_datatype
 
 > import Kernel ()
@@ -13,7 +14,8 @@
 >	       IfxBdr String | IfxOp String | Scan_Err String
 >	         deriving ( Eq )
 >   -- partain:
-> instance Show Token
+> instance Show Token where
+> 	showsPrec = error "showsPrec: not implemented"
 
 
 >-- data Oprtype = Pre | Post | BinL | BinR deriving ( Eq )

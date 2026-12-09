@@ -19,12 +19,27 @@ type Bits48 = [Bool]
 type Bits56 = [Bool]
 type Bits64 = [Bool]
 
-instance Num [Bool]
+instance Num [Bool] where
+  (+) = error "+: not implemented"
+  (*) = error "*: not implemented"
+  abs = error "abs: not implemented"
+  signum = error "signum: not implemented"
+  fromInteger = error "fromInteger: not implemented"
+  negate = error "negate: not implemented"
 
 instance Bits [Bool] where
  a `xor` b = (zipWith (\x y -> (not x && y) || (x && not y)) a b)
  rotate bits rot = drop rot' bits ++ take rot' bits
   where rot' = rot `mod` (length bits)
+ (.&.) = error ".&.: not implemented"
+ (.|.) = error ".|.: not implemented"
+ complement = error "complement: not implemented"
+ shift = error "shift: not implemented"
+ bitSizeMaybe = error "bitSizeMaybe: not implemented"
+ isSigned = error "isSigned: not implemented"
+ testBit = error "testBit: not implemented"
+ bit = error "bit: not implemented"
+ popCount = error "popCount: not implemented"
 
 bitify :: Word64 -> Bits64
 bitify w = map (\b -> w .&. (shiftL 1 b) /= 0) [63,62..0]

@@ -8,7 +8,6 @@ import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Control.Monad (Monad(return))
 import Data.Eq (Eq((==)))
-import Text.Show (Show)
 import System.IO (IO, putStr, putStrLn)
 import Prelude (Num((+)), error)
 
@@ -33,10 +32,20 @@ errorTest = do r <- try (evaluate (1 + error "call to 'error'"))
                    Left (ErrorCall _) -> putStrLn "error call caught"
                    Right _            -> error "help!"
 
-instance (Show a, Eq a) => Num (Maybe a) where {}
+-- An instance that leaves out a required method does not compile, so the
+-- no-method-binding error is reached through a method the MINIMAL pragma
+-- does not require and that has no default (the class gets a warning
+-- about the pragma, which a run test does not compare).
+class Plus a where
+  plus :: a -> a -> a
+  plusUnit :: a
+  {-# MINIMAL plusUnit #-}
+
+instance Plus (Maybe a) where
+  plusUnit = Nothing
 
 noMethodTest :: IO ()
-noMethodTest = do r <- try (evaluate (Just () + Just ()))
+noMethodTest = do r <- try (evaluate (Just () `plus` Just ()))
                   case r of
                       Left (NoMethodError err) -> putStrLn "no method error"
                       Right _                  -> error "help!"

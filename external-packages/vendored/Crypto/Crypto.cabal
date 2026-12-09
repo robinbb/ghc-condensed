@@ -51,7 +51,7 @@ common defaults
 
   -- silence deprecation warnings for Haskell2010 compliant 'bitSize' method
   -- as well as all the missing typeclass methods warnings
-  ghc-options: -fno-warn-deprecations -fno-warn-missing-methods
+  ghc-options: -fno-warn-deprecations
 
 library
   import: defaults

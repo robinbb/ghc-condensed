@@ -357,6 +357,38 @@ on the PATH. A test of the missing field's bottom (hspec-core's
 written here; the corpus's are in test suites it does not build and keep
 their sites, as does ghc-hs-meta's fake Settings, a dependency never built.
 
+An instance that leaves out a method of its class's minimal complete
+definition, or an associated type with no default, is an error with no flag
+as well (`DELETED-WARNINGS.md`): GHC-06201 and GHC-08585, under `-w` too,
+for an anyclass-derived or a spliced instance as for a written one. Exempt
+are an instance whose context has an `Unsatisfiable` or a `TypeError`
+constraint, since neither can be used (`unusableCtxtPred` in
+GHC.Tc.TyCl.Instance and the Bool `tcATDefault` takes; the fork extends
+GHC's Unsatisfiable rule to TypeError and to the associated-type check, for
+servant's catch-all instances), and an instance in an hs-boot file or a
+signature. The method is written out as `error "..."`, what the thunk was: a
+class declared in the same file gets it as a default, an imported class's
+instance gets the binding, and a binder must be visible, so the method joins
+the import item that names the class (`Eq((==))`; GHC-54721 otherwise)
+unless another import lists it, since a name listed twice is a redundant
+import. `_build-work/fill-mm.rb` did that from the sweep's outputs (232
+sites in 115 files of the test roots) and from a direct typecheck of the
+corpus modules the strip touched (17 in 6 files; `typecheck.rb` needs the
+plan, which a `check.rb --only` run leaves covering that package alone). The
+testsuite run found nine more: five under a `-w` or `-Wnot` pragma, which
+overrides the sweep's forced flag (its mirror drops those two now), two in
+files that do not typecheck alone (T5462Yes2, T8848) and two haddock html
+fixtures, which are outside the roots (Bug294, HiddenInstances; a quoter the
+sweep cannot parse without its test's flags is the same case). A test whose
+point was the diagnostic is compile_fail (WarnMinimal, tc254, T14094,
+T9968a, bkp47); the error stops the method typecheck and the deriving pass,
+so a later type error or a derived instance's own errors leave the
+expectation (T13784, ghci050; T14094 keeps only its derived instance); the
+runtime `NoMethodError` is reachable only through a `MINIMAL` pragma that
+does not name a method without a default, which is how exceptionsrun001
+still raises it (the class gets the flagless GHC-13511 warning, which a run
+test does not compare); pragma001's canary is an unrecognised pragma now.
+
 An unused local binding is an error with no flag as well: a let- or
 where-bound function or variable, or a variable of a local pattern
 binding, that nothing uses stops the module, under `-w` too. A name

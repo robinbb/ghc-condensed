@@ -6,6 +6,7 @@ import Data.Eq (Eq((/=)))
 import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
 import Prelude (Num((-)))
+import Prelude (error)
 import Foreign
 import Control.Monad
 
@@ -30,21 +31,29 @@ data Align32 = Align32
 instance Storable Align32 where
   sizeOf    _ = 32
   alignment _ = 32
+  peek = error "peek: not implemented"
+  poke = error "poke: not implemented"
 
 data Align64 = Align64
 
 instance Storable Align64 where
   sizeOf    _ = 64
   alignment _ = 64
+  peek = error "peek: not implemented"
+  poke = error "poke: not implemented"
 
 data Align128 = Align128
 
 instance Storable Align128 where
   sizeOf    _ = 128
   alignment _ = 128
+  peek = error "peek: not implemented"
+  poke = error "poke: not implemented"
 
 data Align256 = Align256
 
 instance Storable Align256 where
   sizeOf    _ = 256
   alignment _ = 256
+  peek = error "peek: not implemented"
+  poke = error "poke: not implemented"

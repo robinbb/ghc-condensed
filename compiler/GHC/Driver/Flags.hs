@@ -873,7 +873,6 @@ data WarningFlag =
    | Opt_WarnOverflowedLiterals
    | Opt_WarnEmptyEnumerations
    | Opt_WarnMissingImportList
-   | Opt_WarnMissingMethods
    | Opt_WarnMissingSignatures
    | Opt_WarnMissingLocalSignatures
    | Opt_WarnNameShadowing
@@ -997,7 +996,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnMissingImportList                       -> "missing-import-lists" :| []
   Opt_WarnMissingExportList                       -> "missing-export-lists" :| []
   Opt_WarnMissingLocalSignatures                  -> "missing-local-signatures" :| []
-  Opt_WarnMissingMethods                          -> "missing-methods" :| []
   Opt_WarnMissingMonadFailInstances               -> "missing-monadfail-instances" :| []
   Opt_WarnSemigroup                               -> "semigroup" :| []
   Opt_WarnMissingSignatures                       -> "missing-signatures" :| []
@@ -1186,7 +1184,6 @@ standardWarnings -- see Note [Documenting warning flags]
         Opt_WarnOverflowedLiterals,
         Opt_WarnEmptyEnumerations,
         Opt_WarnAmbiguousFields,
-        Opt_WarnMissingMethods,
         Opt_WarnWrongDoBind,
         Opt_WarnUnsupportedCallingConventions,
         Opt_WarnDodgyForeignImports,

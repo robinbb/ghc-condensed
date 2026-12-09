@@ -7,9 +7,10 @@
 
 module Foo where
 
- import Data.Eq (Eq)
- import Data.Ord (Ord)
+ import Data.Eq (Eq((==)))
+ import Data.Ord (Ord(compare))
  import Prelude (Num)
+ import Prelude (error)
 
  import Data.Kind (Type)
  import Data.Data
@@ -19,11 +20,14 @@ module Foo where
 
  data T a = MkT (S a) deriving( Ord )
 
- instance Num a => Eq (T a)
+ instance Num a => Eq (T a) where
+   (==) = error "==: not implemented"
 
  data S (a :: Type) = S
- instance Eq (S a)
- instance Ord (S a)
+ instance Eq (S a) where
+   (==) = error "==: not implemented"
+ instance Ord (S a) where
+   compare = error "compare: not implemented"
 
 
  

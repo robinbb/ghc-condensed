@@ -4,8 +4,9 @@ import Control.Monad ((>>))
 import Data.Ratio (Rational)
 import Text.Show (Show)
 import System.IO (print)
-import Prelude (Fractional(fromRational), Integer,
-                Num(fromInteger, negate, (-)))
+import Prelude (Fractional(fromRational, recip), Integer,
+                Num(fromInteger, negate, (-), (+), (*), abs, signum))
+import Prelude (error)
 data FreeNum
   = FromInteger Integer
   | FromRational Rational
@@ -17,9 +18,14 @@ instance Num FreeNum where
   fromInteger = FromInteger
   negate = Negate
   (-) = Subtract
+  (+) = error "+: not implemented"
+  (*) = error "*: not implemented"
+  abs = error "abs: not implemented"
+  signum = error "signum: not implemented"
 
 instance Fractional FreeNum where
   fromRational = FromRational
+  recip = error "recip: not implemented"
 
 main = do
   print (-123 :: FreeNum)

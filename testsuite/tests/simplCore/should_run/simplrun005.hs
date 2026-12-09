@@ -8,7 +8,8 @@ import Data.Enum (Enum(fromEnum, pred, succ, toEnum))
 import Text.Show (Show)
 import System.IO (print)
 import Prelude (Integer, Integral(toInteger),
-                Num(fromInteger, (*), (+), (-)))
+                Num(fromInteger, (*), (+), (-), abs, signum))
+import Prelude (error)
 
 main = print (fib' 100)
         -- This will time out unless memoing works properly
@@ -46,6 +47,8 @@ instance Num Nat where
   Z - n                =  Z
   S m - Z              =  S m
   S m - S n            =  m - n
+  abs = error "abs: not implemented"
+  signum = error "signum: not implemented"
 
 instance Enum Nat where
   succ                 =  S

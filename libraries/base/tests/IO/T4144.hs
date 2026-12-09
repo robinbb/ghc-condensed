@@ -103,10 +103,14 @@ instance BufferedIO BSIODevice where
         = do
       (amount, buff') <- fillReadBuffer dev buff
       return (if amount == 0 then Nothing else Just amount, buff')
+    flushWriteBuffer = error "flushWriteBuffer: not implemented"
+    flushWriteBuffer0 = error "flushWriteBuffer0: not implemented"
 
 instance RawIO BSIODevice where
     read = readBS
     readNonBlocking dev buff offset n = Just `liftM` readBS dev buff offset n
+    write = error "write: not implemented"
+    writeNonBlocking = error "writeNonBlocking: not implemented"
 
 instance IODevice BSIODevice where
     ready _ True _ = return False -- read only

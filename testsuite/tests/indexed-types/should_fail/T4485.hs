@@ -20,12 +20,13 @@ import Control.Monad (fail, (>>=), (>>))
 import Prelude (fromInteger, fromRational, negate)
 
 import Data.Function (($))
-import Data.Functor (Functor)
+import Data.Functor (Functor(fmap))
 import Control.Monad (Monad)
-import Control.Applicative (Applicative)
+import Control.Applicative (Applicative(pure, (<*>)))
 import Data.String (String)
 import System.IO (IO)
 import Prelude (type (~))
+import Prelude (error)
 
 newtype XMLGenT m a = XMLGenT (m a)
    deriving (Functor, Applicative, Monad)
@@ -34,9 +35,11 @@ class Monad m => XMLGen m where
  type XML m
  data Child m
  genElement :: String -> XMLGenT m (XML m)
+ genElement = error "genElement: not implemented"
 
 class XMLGen m => EmbedAsChild m c where
     asChild :: c -> XMLGenT m [Child m]
+    asChild = error "asChild: not implemented"
 
 instance {-# OVERLAPPING #-} (EmbedAsChild m c, m1 ~ m) => EmbedAsChild m (XMLGenT m1 c)
 
@@ -44,16 +47,25 @@ instance {-# OVERLAPPABLE #-} (XMLGen m,  XML m ~ x) => EmbedAsChild m x
 
 data Xml = Xml
 data IdentityT m a = IdentityT (m a)
-instance Functor (IdentityT m)
-instance Applicative (IdentityT m)
-instance Monad (IdentityT m)
+instance Functor (IdentityT m) where
+  fmap = error "fmap: not implemented"
+instance Applicative (IdentityT m) where
+  pure = error "pure: not implemented"
+  (<*>) = error "<*>: not implemented"
+instance Monad (IdentityT m) where
+  (>>=) = error ">>=: not implemented"
 instance XMLGen (IdentityT m) where
     type XML (IdentityT m) = Xml
+    data Child (IdentityT m) = IdentityTChild
 
 data Identity a = Identity a
-instance Functor Identity
-instance Applicative Identity
-instance Monad Identity
+instance Functor Identity where
+  fmap = error "fmap: not implemented"
+instance Applicative Identity where
+  pure = error "pure: not implemented"
+  (<*>) = error "<*>: not implemented"
+instance Monad Identity where
+  (>>=) = error ">>=: not implemented"
 
 instance {-# OVERLAPPING #-} EmbedAsChild (IdentityT IO) (XMLGenT Identity ())
 

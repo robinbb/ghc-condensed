@@ -1,24 +1,24 @@
-WarnMinimal.hs:29:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+WarnMinimal.hs:29:10: error: [GHC-06201]
     • No explicit implementation for
         either ‘foo1’ or ‘foo2’
     • In the instance declaration for ‘Foo Int’
 
-WarnMinimal.hs:73:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+WarnMinimal.hs:73:10: error: [GHC-06201]
     • No explicit implementation for
         either ‘join'’ or ‘bind'’
     • In the instance declaration for ‘Monad' ((->) e)’
 
-WarnMinimal.hs:79:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+WarnMinimal.hs:79:10: error: [GHC-06201]
     • No explicit implementation for
         ‘return'’
     • In the instance declaration for ‘Monad' Id’
 
-WarnMinimal.hs:85:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+WarnMinimal.hs:85:10: error: [GHC-06201]
     • No explicit implementation for
         ‘return'’
     • In the instance declaration for ‘Monad' Id2’
 
-WarnMinimal.hs:92:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+WarnMinimal.hs:92:10: error: [GHC-06201]
     • No explicit implementation for
         ‘return'’ and (either (‘fmap'’ and ‘join'’) or ‘bind'’)
     • In the instance declaration for ‘Monad' Id3’
@@ -41,7 +41,7 @@ WarnMinimal.hs:105:1: warning: [GHC-13511]
       but there is no default implementation.
     • In the class declaration for ‘Cheater3’
 
-WarnMinimal.hs:112:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+WarnMinimal.hs:112:10: error: [GHC-06201]
     • No explicit implementation for
         ‘GHC.Internal.Num.+’, ‘GHC.Internal.Num.*’, ‘GHC.Internal.Num.abs’,
         ‘GHC.Internal.Num.signum’,
@@ -50,12 +50,12 @@ WarnMinimal.hs:112:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
                                    ‘GHC.Internal.Num.-’)
     • In the instance declaration for ‘Num Bool’
 
-WarnMinimal.hs:118:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+WarnMinimal.hs:118:10: error: [GHC-06201]
     • No explicit implementation for
         ‘needed’ and ‘_alsoNeeded’
     • In the instance declaration for ‘NoExplicit Int’
 
-WarnMinimal.hs:129:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+WarnMinimal.hs:129:10: error: [GHC-06201]
     • No explicit implementation for
         either ‘===’ or ‘/==’
     • In the instance declaration for ‘Eq' Blarg’

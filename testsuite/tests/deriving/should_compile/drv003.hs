@@ -4,9 +4,10 @@
 --
 module ShouldSucceed where
 
-import Data.Eq (Eq)
+import Data.Eq (Eq((==)))
 import Data.Int (Int)
 import Prelude (Double)
+import Prelude (error)
 
 data T a b
   = C1 (Foo a) (Bar b) 
@@ -15,9 +16,11 @@ data T a b
   deriving Eq
 
 data Foo a = MkFoo Double a deriving ()
-instance (Eq a) => Eq (Foo a)
+instance (Eq a) => Eq (Foo a) where
+  (==) = error "==: not implemented"
 
 data Bar a = MkBar Int Int deriving ()
-instance (Ping b) => Eq (Bar b)
+instance (Ping b) => Eq (Bar b) where
+  (==) = error "==: not implemented"
 
 class Ping a

@@ -2361,7 +2361,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
     -> subWarnSpec "missing-local-sigs" x
                    "it is replaced by -Wmissing-local-signatures"
        ++ warnSpec x
-  Opt_WarnMissingMethods -> warnSpec x
   Opt_WarnMissingMonadFailInstances
     -> depWarnSpec x "fail is no longer a method of Monad"
   Opt_WarnSemigroup -> depWarnSpec x "Semigroup is now a superclass of Monoid"

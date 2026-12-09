@@ -11,6 +11,7 @@ module Bug294 ( A, problemField, problemField', gadtField
               , TP(ProblemCtor), DP(ProblemCtor'), TO'(PolyCtor)) where
 
 import Data.Kind (Type)
+import Prelude (error)
 
 data A
 
@@ -23,6 +24,7 @@ class T t where
 instance T A where
   data TO A = TA { problemField :: A }
   data TP A = ProblemCtor A
+  t = error "t: not implemented"
 
 data family DO t :: Type
 data family DP t :: Type

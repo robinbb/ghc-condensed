@@ -1,8 +1,8 @@
 type Foo :: Type
 data Foo = Foo
-  	-- Defined at T5820.hs:4:1
-instance [safe] Eq Foo -- Defined at T5820.hs:5:10
+  	-- Defined at T5820.hs:5:1
+instance [safe] Eq Foo -- Defined at T5820.hs:6:10
 type Foo :: Type
 data Foo = Foo
-  	-- Defined at T5820.hs:4:1
-instance [safe] Eq Foo -- Defined at T5820.hs:5:10
+  	-- Defined at T5820.hs:5:1
+instance [safe] Eq Foo -- Defined at T5820.hs:6:10

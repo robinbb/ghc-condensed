@@ -23,8 +23,8 @@ module T15304 where
 
 import Data.Function (($))
 import Data.Ord (Ord((<)))
-import Prelude (Double, Floating(acos, asin, atan, cos, cosh, exp, log, pi,
-                  sin, sinh, sqrt, tan, tanh), Fractional(recip, (/)),
+import Prelude (Double, Floating(acos, acosh, asin, asinh, atan, atanh, cos, cosh, exp, log, pi,
+                  sin, sinh, sqrt, tan, tanh), Fractional(recip, (/), fromRational),
                 Num(abs, fromInteger, negate, signum, (*), (+), (-)),
                 RealFloat(atan2), ($!), (^))
 import Prelude (error)
@@ -681,6 +681,8 @@ instance Num Cl3 where
   negate x = x
 
 instance Fractional Cl3 where
+  fromRational = error "fromRational: not implemented"
+  recip = error "recip: not implemented"
 
 instance Floating Cl3 where
   pi = R pi
@@ -749,6 +751,9 @@ instance Floating Cl3 where
                               sinhx = sinh a0
                               coshx = cosh a0
   tanh cliffor = reduce $! spectraldcmp tanh cliffor
+  asinh = error "asinh: not implemented"
+  acosh = error "acosh: not implemented"
+  atanh = error "atanh: not implemented"
 
 
 

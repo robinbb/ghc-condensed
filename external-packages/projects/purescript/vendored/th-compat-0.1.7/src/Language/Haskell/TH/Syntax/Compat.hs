@@ -414,6 +414,7 @@ instance Quote m => Quasi (QuoteToQuasi m) where
   qReifyConStrictness = qtqError "qReifyConStrictness"
   qIsExtEnabled       = qtqError "qIsExtEnabled"
   qExtsEnabled        = qtqError "qExtsEnabled"
+  qRunQ               = qtqError "qRunQ"
 #if MIN_VERSION_template_haskell(2,13,0)
   qAddCorePlugin      = qtqError "qAddCorePlugin"
 #endif

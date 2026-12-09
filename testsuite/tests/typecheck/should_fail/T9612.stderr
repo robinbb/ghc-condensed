@@ -1,4 +1,4 @@
-T9612.hs:22:9: error: [GHC-39999]
+T9612.hs:27:9: error: [GHC-39999]
     • No instance for ‘MonadWriter
                          (Int, a) (WriterT [(Int, a)] Identity)’
         arising from a use of ‘tell’
@@ -11,9 +11,4 @@ T9612.hs:22:9: error: [GHC-39999]
           f y (n, x)
             = do tell (n, x)
                  return (1, y)
-
-T9612.hs:26:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
-    • No explicit implementation for
-        ‘writer’, ‘tell’, ‘listen’, and ‘pass’
-    • In the instance declaration for ‘MonadWriter w (WriterT w m)’
 

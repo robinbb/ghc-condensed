@@ -68,6 +68,8 @@ data EqCheck a b where
 class MyEq p => Invert p where
     invert :: p x y -> p y x
     identity :: p x x
+    invert = error "invert: not implemented"
+    identity = error "identity: not implemented"
 
 class MyEq p where
     unsafeCompare :: p a b -> p c d -> Bool
@@ -85,6 +87,7 @@ infix 4 =\/=, =/\=
 
 class Commute p where
     commute :: (p :> p) x y -> Maybe ((p :> p) x y)
+    commute = error "commute: not implemented"
 
 instance (MyEq p, Commute p) => MyEq (FL p) where
 instance (MyEq p, Commute p) => MyEq (RL p) where
@@ -92,6 +95,7 @@ instance Commute p => Commute (RL p) where
 instance (Commute p, Invert p) => Invert (RL p) where
 instance (Invert p, Commute p) => Invert (FL p) where
 instance Eq (EqCheck a b) where
+    (==) = error "==: not implemented"
 instance MyEq FilePatchType where
 instance Invert Patch where
 

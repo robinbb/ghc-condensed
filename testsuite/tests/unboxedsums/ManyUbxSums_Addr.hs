@@ -2,13 +2,12 @@
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UnboxedSums #-}
 
-{-# OPTIONS_GHC -Wno-missing-methods #-}
 
 module ManyUbxSums_Addr where
 
 import Data.Eq (Eq((==)))
 import Data.Bounded (Bounded(maxBound, minBound))
-import Prelude (Num(fromInteger), fromIntegral)
+import Prelude (Num(fromInteger, (+), (*), abs, signum, negate), fromIntegral)
 import Prelude (error)
 
 import GHC.Exts
@@ -26,6 +25,11 @@ instance Eq Addr where
 
 instance Num Addr where
   fromInteger x = case fromIntegral x of I# x1 -> Addr (int2Addr# x1)
+  (+) = error "+: not implemented"
+  (*) = error "*: not implemented"
+  abs = error "abs: not implemented"
+  signum = error "signum: not implemented"
+  negate = error "negate: not implemented"
 
 instance Bounded Addr where
   maxBound = fromIntegral (maxBound :: Word)

@@ -6,10 +6,12 @@
 
 module ShouldCompile where
 
+import Prelude (error)
 import Control.Monad (Monad)
 
 class Foo r a | r -> a where
     foo :: r -> a
+    foo = error "foo: not implemented"
 
 instance Foo [m a] (m a)
 

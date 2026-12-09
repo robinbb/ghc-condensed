@@ -6,6 +6,4 @@ module Pragma002 () where
 
 -- This will make a warning if the pragma isn't picked up
 
-class C a where
-  method :: a
-instance C ()
+{-# NOT_A_PRAGMA #-}

@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# OPTIONS_GHC -fno-warn-redundant-constraints -fno-warn-missing-methods #-}
+{-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
 {-# LANGUAGE ExistentialQuantification, FunctionalDependencies, PatternGuards #-}
 
 module T4355 where
@@ -9,7 +9,7 @@ import Data.Function (id, ($), (.))
 import Control.Monad (Monad(return))
 import Data.Eq (Eq((==)))
 import Data.Int (Int)
-import Text.Show (Show)
+import Text.Show (Show(showsPrec))
 import System.IO (IO)
 
 import Data.Kind (Type)
@@ -46,6 +46,7 @@ data MultiToggle ts l a = MultiToggle{
 }
 
 instance (Show ts, Show (l a), LayoutClass l a) => Show (MultiToggle ts l a) where
+  showsPrec = error "showsPrec: not implemented"
 
 class Show (layout a) => LayoutClass (layout :: Type -> Type) (a :: Type) where
     handleMessage :: layout a -> SomeMessage -> IO (Maybe (layout a))

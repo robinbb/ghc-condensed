@@ -1,22 +1,13 @@
-SimpleFail5a.hs:28:1: warning: [GHC-08585] [-Wmissing-methods (in -Wdefault)]
-    • No explicit associated type or default declaration for ‘S3n’
-    • In the instance declaration for ‘C3 Char’
-
-SimpleFail5a.hs:28:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
-    • No explicit implementation for
-        ‘foo3n’ and ‘bar3n’
-    • In the instance declaration for ‘C3 Char’
-
-SimpleFail5a.hs:38:11: error: [GHC-25897]
+SimpleFail5a.hs:42:11: error: [GHC-25897]
     • Couldn't match type ‘a’ with ‘Int’
       Expected: S3 a
         Actual: S3 Int
       ‘a’ is a rigid type variable bound by
         the type signature for:
           bar3wrong :: forall a. S3 a -> a
-        at SimpleFail5a.hs:37:1-22
+        at SimpleFail5a.hs:41:1-22
     • In the pattern: D3Int
       In an equation for ‘bar3wrong’: bar3wrong D3Int = 1
     • Relevant bindings include
-        bar3wrong :: S3 a -> a (bound at SimpleFail5a.hs:38:1)
+        bar3wrong :: S3 a -> a (bound at SimpleFail5a.hs:42:1)
 

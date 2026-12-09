@@ -61,6 +61,8 @@ class (Eq a, Show{-was:Text-} a, Num a) => Signal a where
   or4   a b c d = (a+b)+(c+d)
   nand4 a b c d = nand2 (nand2 a b) (nand2 c d)
   nor4  a b c d = nor2 (nor2 a b) (nor2 c d)
+  showSig = error "showSig: not implemented"
+  initial = error "initial: not implemented"
 
 class (Signal a) => Lattice a where
   bot, top, weakZero, weakOne :: a

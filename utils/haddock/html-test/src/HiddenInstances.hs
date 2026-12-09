@@ -23,7 +23,13 @@ instance VisibleClass Int
 instance VisibleClass VisibleData
 
 -- | Should be visible
-instance Num VisibleData
+instance Num VisibleData where
+  (+) = error "+: not implemented"
+  (*) = error "*: not implemented"
+  (-) = error "-: not implemented"
+  abs = error "abs: not implemented"
+  signum = error "signum: not implemented"
+  fromInteger = error "fromInteger: not implemented"
 
 -- | Should *not* be visible
 instance VisibleClass HiddenData

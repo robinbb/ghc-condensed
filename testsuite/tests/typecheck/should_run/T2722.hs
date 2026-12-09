@@ -16,9 +16,11 @@ newtype IOSLA a b = IOSLA { runIOSLA :: a -> IO [b] }
 
 instance Arrow IOSLA where
     arr f = IOSLA $ \ x -> return [f x]
+    first = error "first: not implemented"
 
 instance Category IOSLA where
     id = arr id
+    (.) = error ".: not implemented"
 
 -- arr :: Arrow m => (b->c) -> m b c
 -- id  :: Category m => m b b

@@ -6,10 +6,10 @@ module Telomare.Possible where
 import Data.Maybe (Maybe)
 import Data.Either (Either(Left, Right))
 import Data.Function (($))
-import Data.Functor (Functor, (<$>))
+import Data.Functor (Functor(fmap), (<$>))
 import Control.Applicative (Applicative(pure))
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
 import Data.Eq (Eq)
 import Data.Ord (Ord)
 import Text.Show (Show)
@@ -67,10 +67,13 @@ data AbortableF f
 newtype SplitFunctor g f x = SplitFunctor { unSplitF :: Either (g x) (f x) } deriving (Eq, Show)
 
 instance (Functor f, Functor g) => Functor (SplitFunctor g f) where
+  fmap = error "fmap: not implemented"
 
 instance (Foldable f, Foldable g) => Foldable (SplitFunctor g f) where
+  foldMap = error "foldMap: not implemented"
 
 instance (Traversable f, Traversable g) => Traversable (SplitFunctor g f) where
+  traverse = error "traverse: not implemented"
 
 type SuperExpr f = EnhancedExpr (SplitFunctor f SuperPositionF)
 

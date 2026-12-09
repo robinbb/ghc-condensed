@@ -8,12 +8,14 @@ import Prelude (fromInteger, fromRational, negate)
 
 import Data.Int (Int)
 import Prelude (undefined)
+import Prelude (error)
 
 import Data.Kind (Type)
 
 
 class C x y | x -> y where
  op :: x -> y -> ()
+ op = error "op: not implemented"
 
 instance C [a] [a]
 

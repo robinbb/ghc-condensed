@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wno-missing-methods -fforce-recomp #-}
+{-# OPTIONS_GHC -fforce-recomp #-}
 {-# LANGUAGE GADTs, TypeFamilies, PatternSynonyms #-}
 module Lib where
 

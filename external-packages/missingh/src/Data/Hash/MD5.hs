@@ -1,6 +1,5 @@
 {-# LANGUAGE Safe #-}
 
-{-# OPTIONS_GHC -fno-warn-missing-methods #-}
 
 {- |
    Module     : Data.Hash.MD5
@@ -39,7 +38,7 @@ import Data.Ord (Ord((<), (>), (>=)))
 import Data.Int (Int)
 import Data.String (String)
 import Text.Show (Show)
-import Prelude (Integer, Integral(mod, toInteger), Num((*), (+), (-)),
+import Prelude (Integer, Integral(mod, toInteger), Num((*), (+), (-), abs, signum, negate),
                 error, fromIntegral, (^))
 
 import safe Data.Bits (Bits (complement, rotateL, shiftL, shiftR, xor, (.&.), (.|.)))
@@ -125,6 +124,11 @@ instance MD5 WordList where
 -- | __WARNING__: This instance only defines the '+' operation
 instance Num ABCD where
   ABCD (a1, b1, c1, d1) + ABCD (a2, b2, c2, d2) = ABCD (a1 + a2, b1 + b2, c1 + c2, d1 + d2)
+  (*) = error "*: not implemented"
+  abs = error "abs: not implemented"
+  signum = error "signum: not implemented"
+  fromInteger = error "fromInteger: not implemented"
+  negate = error "negate: not implemented"
 
 -- ======================== EXPORTED FUNCTIONS ========================
 

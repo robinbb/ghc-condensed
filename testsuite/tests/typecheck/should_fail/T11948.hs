@@ -7,6 +7,7 @@ module T11948 where
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))
 import Prelude (fromInteger, fromRational, negate)
+import Prelude (error)
 
 type family F b
 
@@ -16,6 +17,7 @@ type instance F (Foo r) = Foo (F r)
 
 class Bar a b where
   bar :: a -> b
+  bar = error "bar: not implemented"
 
 instance (Bar a b) => Bar (Foo a) (Foo b)
 

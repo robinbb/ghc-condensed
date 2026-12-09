@@ -1,86 +1,27 @@
-T4485.hs:41:30: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
-    • No explicit implementation for
-        ‘asChild’
-    • In the instance declaration for ‘EmbedAsChild m (XMLGenT m1 c)’
-
-T4485.hs:41:52: warning: [GHC-58520] [-Wtype-equality-requires-operators (in -Wdefault)]
+T4485.hs:44:52: warning: [GHC-58520] [-Wtype-equality-requires-operators (in -Wdefault)]
     The use of ‘~’ without TypeOperators
     will become an error in a future GHC release.
     Suggested fix:
       Perhaps you intended to use the ‘TypeOperators’ extension
 
-T4485.hs:43:31: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
-    • No explicit implementation for
-        ‘asChild’
-    • In the instance declaration for ‘EmbedAsChild m x’
-
-T4485.hs:43:49: warning: [GHC-58520] [-Wtype-equality-requires-operators (in -Wdefault)]
+T4485.hs:46:49: warning: [GHC-58520] [-Wtype-equality-requires-operators (in -Wdefault)]
     The use of ‘~’ without TypeOperators
     will become an error in a future GHC release.
     Suggested fix:
       Perhaps you intended to use the ‘TypeOperators’ extension
 
-T4485.hs:47:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
-    • No explicit implementation for
-        ‘GHC.Internal.Base.fmap’
-    • In the instance declaration for ‘Functor (IdentityT m)’
-
-T4485.hs:48:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
-    • No explicit implementation for
-        ‘GHC.Internal.Base.pure’ and (either ‘GHC.Internal.Base.<*>’
-                                             or
-                                             ‘GHC.Internal.Base.liftA2’)
-    • In the instance declaration for ‘Applicative (IdentityT m)’
-
-T4485.hs:49:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
-    • No explicit implementation for
-        ‘>>=’
-    • In the instance declaration for ‘Monad (IdentityT m)’
-
-T4485.hs:50:1: warning: [GHC-08585] [-Wmissing-methods (in -Wdefault)]
-    • No explicit associated type or default declaration for ‘Child’
-    • In the instance declaration for ‘XMLGen (IdentityT m)’
-
-T4485.hs:50:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
-    • No explicit implementation for
-        ‘genElement’
-    • In the instance declaration for ‘XMLGen (IdentityT m)’
-
-T4485.hs:54:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
-    • No explicit implementation for
-        ‘GHC.Internal.Base.fmap’
-    • In the instance declaration for ‘Functor Identity’
-
-T4485.hs:55:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
-    • No explicit implementation for
-        ‘GHC.Internal.Base.pure’ and (either ‘GHC.Internal.Base.<*>’
-                                             or
-                                             ‘GHC.Internal.Base.liftA2’)
-    • In the instance declaration for ‘Applicative Identity’
-
-T4485.hs:56:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
-    • No explicit implementation for
-        ‘>>=’
-    • In the instance declaration for ‘Monad Identity’
-
-T4485.hs:58:30: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
-    • No explicit implementation for
-        ‘asChild’
-    • In the instance declaration for
-        ‘EmbedAsChild (IdentityT IO) (XMLGenT Identity ())’
-
-T4485.hs:63:15: error: [GHC-43085]
+T4485.hs:75:15: error: [GHC-43085]
     • Overlapping instances for EmbedAsChild
                                   (IdentityT IO) (XMLGenT m0 (XML m0))
         arising from a use of ‘asChild’
       Matching instance:
         instance [overlapping] (EmbedAsChild m c, m1 ~ m) =>
                                EmbedAsChild m (XMLGenT m1 c)
-          -- Defined at T4485.hs:41:30
+          -- Defined at T4485.hs:44:30
       Potentially matching instance:
         instance [overlapping] EmbedAsChild
                                  (IdentityT IO) (XMLGenT Identity ())
-          -- Defined at T4485.hs:58:30
+          -- Defined at T4485.hs:70:30
       (The choice depends on the instantiation of ‘m0’
        and the result of evaluating ‘XML’
        To pick the first instance above, mark the other
@@ -90,12 +31,12 @@ T4485.hs:63:15: error: [GHC-43085]
       In an equation for ‘asChild’:
           asChild b = asChild $ (genElement "foo")
 
-T4485.hs:63:26: error: [GHC-39999]
+T4485.hs:75:26: error: [GHC-39999]
     • Ambiguous type variable ‘m0’ arising from a use of ‘genElement’
       prevents the constraint ‘(XMLGen m0)’ from being solved.
       Probable fix: use a type annotation to specify what ‘m0’ should be.
       Potentially matching instance:
-        instance XMLGen (IdentityT m) -- Defined at T4485.hs:50:10
+        instance XMLGen (IdentityT m) -- Defined at T4485.hs:57:10
     • In the second argument of ‘($)’, namely ‘(genElement "foo")’
       In the expression: asChild $ (genElement "foo")
       In an equation for ‘asChild’:

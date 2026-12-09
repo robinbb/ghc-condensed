@@ -9,7 +9,7 @@ import Data.Eq (Eq)
 import Data.Int (Int)
 import Text.Show (Show)
 import System.IO (print)
-import Prelude (Num(fromInteger), error)
+import Prelude (Num(fromInteger, (+), (*), abs, signum, negate), error)
 import Data.String
 
 -- {{{ Num literals
@@ -19,6 +19,11 @@ instance Num N where
   fromInteger 0 = error "0"
   fromInteger 1 = N 0
   fromInteger _ = N 1
+  (+) = error "+: not implemented"
+  (*) = error "*: not implemented"
+  abs = error "abs: not implemented"
+  signum = error "signum: not implemented"
+  negate = error "negate: not implemented"
 
 f x = case x of
         1 -> False

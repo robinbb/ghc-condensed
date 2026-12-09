@@ -6,6 +6,7 @@ import Data.Bool (Bool)
 import Data.Char (Char)
 import Data.Int (Int)
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Kind (Type)
 
@@ -16,6 +17,8 @@ class C3 a where
   foo3n :: a -> S3n a
   bar3  :: S3 a -> a
   bar3n :: S3n a -> a
+  foo3n = error "foo3n: not implemented"
+  bar3n = error "bar3n: not implemented"
 
 instance C3 Int where
   data    S3  Int  = D3Int
@@ -27,6 +30,7 @@ instance C3 Int where
 
 instance C3 Char where
   data S3 Char = D3Char
+  data S3n Char = D3Charn
   foo3 _       = D3Char
   bar3 D3Char  = 'c'
 

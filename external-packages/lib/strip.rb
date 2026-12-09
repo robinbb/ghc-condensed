@@ -64,7 +64,8 @@ module Strip
                         inaccessible-code overlapping-patterns
                         unused-pattern-binds incomplete-patterns
                         incomplete-uni-patterns dodgy-exports
-                        duplicate-exports missing-fields].freeze
+                        duplicate-exports missing-fields
+                        missing-methods].freeze
   REMOVED_WARNING_FLAG = /\s*-(?:W(?:no-|error=|warn=|no-error=)?|f(?:no-)?warn-)(?:#{REMOVED_WARNINGS.join('|')})\b/
 
 

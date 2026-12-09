@@ -2,7 +2,6 @@
 {-# LANGUAGE OverloadedStrings          #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE TypeFamilies               #-}
-{-# OPTIONS_GHC -fno-warn-missing-methods #-}
 
 {-| Use this module to either:
 
@@ -138,6 +137,9 @@ instance Monoid a => Num (Pattern a) where
     fromInteger n = Pattern (lift (replicate (fromInteger n) mempty))
     (+) = (<|>)
     (*) = (<>)
+    abs = error "abs: not implemented"
+    signum = error "signum: not implemented"
+    negate = error "negate: not implemented"
 
 instance (a ~ Text) => IsString (Pattern a) where
     fromString str = text (Text.pack str)

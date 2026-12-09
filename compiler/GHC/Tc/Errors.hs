@@ -991,8 +991,10 @@ Its implementation consists of the following:
 
        due to the (Unsatisfiable Msg) constraint in the instance context.
 
-     We also switch off the "missing methods" warning in this situation.
-     See "checkMinimalDefinition" in GHC.Tc.TyCl.Instance.tcMethods.
+     We also switch off the missing-methods check (an error with no flag in
+     this fork) in this situation, as for a TypeError constraint; see
+     "checkMinimalDefinition" in GHC.Tc.TyCl.Instance.tcMethods and
+     Note [Instances that cannot be used] there.
 
      Note that we do this even when there is a default method available. This
      ensures we run into the unsatisfiable error message when deferring type

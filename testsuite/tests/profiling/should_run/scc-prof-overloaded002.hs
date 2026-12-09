@@ -11,23 +11,38 @@ module Main where
 import Control.Monad ((>>))
 
 import Data.Function (($))
-import Data.Eq (Eq)
-import Data.Ord (Ord)
-import Data.Enum (Enum)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Data.Enum (Enum(toEnum, fromEnum))
 import Data.String (String)
-import Text.Show (Show)
+import Text.Show (Show(showsPrec))
 import System.IO (IO, putStrLn)
-import Prelude (Integral, Num, Real)
+import Prelude (Integral(quotRem, toInteger), Num((+), (*), abs, signum, fromInteger, negate), Real(toRational))
+import Prelude (error)
 
 data X = X
 
 instance Show     X where
+  showsPrec = error "showsPrec: not implemented"
 instance Num      X where
+  (+) = error "+: not implemented"
+  (*) = error "*: not implemented"
+  abs = error "abs: not implemented"
+  signum = error "signum: not implemented"
+  fromInteger = error "fromInteger: not implemented"
+  negate = error "negate: not implemented"
 instance Eq       X where
+  (==) = error "==: not implemented"
 instance Enum     X where
+  toEnum = error "toEnum: not implemented"
+  fromEnum = error "fromEnum: not implemented"
 instance Ord      X where
+  compare = error "compare: not implemented"
 instance Real     X where
+  toRational = error "toRational: not implemented"
 instance Integral X where
+  quotRem = error "quotRem: not implemented"
+  toInteger = error "toInteger: not implemented"
 
 -- No overloaded call
 {-# NOINLINE invoke0 #-}

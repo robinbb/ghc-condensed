@@ -8,7 +8,7 @@ Stephanie Weirich, Richard Eisenberg, and Dimitrios Vytiniotis, 2016. -}
              GADTs,
              UndecidableInstances,
              MagicHash #-}
-{-# OPTIONS_GHC -Wno-missing-methods -Wno-redundant-constraints #-}
+{-# OPTIONS_GHC -Wno-redundant-constraints #-}
 {-# OPTIONS_GHC -Wno-simplifiable-class-constraints #-}
   -- Because we define a local Typeable class and have
   --   instance Data.Typeable.Typeable a => Typeable a
@@ -89,7 +89,8 @@ instance Typeable Int
 instance (Typeable a, Typeable b) => Typeable (a b)
 instance Typeable (,)
 
-instance Eq SomeTypeRep
+instance Eq SomeTypeRep where
+  (==) = error "==: not implemented"
 
 data Dynamic where
    Dyn :: TypeRep a -> a -> Dynamic
@@ -161,6 +162,7 @@ data TypeRepAbstract (a :: k)  --  primitive, indexed by type and kind
 
 class Typeable (a :: k) where
    typeRep :: TypeRep a
+   typeRep = error "typeRep: not implemented"
 
 data AppResult (t :: k) where
   App ::  forall k1 k (a :: k1 -> k) (b :: k1).
@@ -282,7 +284,10 @@ incS :: Float -> Salary -> Salary
 incS = undefined
 
 --  some impedance matching with SYB
-instance Data.Data.Data Company
+instance Data.Data.Data Company where
+  gunfold = error "gunfold: not implemented"
+  toConstr = error "toConstr: not implemented"
+  dataTypeOf = error "dataTypeOf: not implemented"
 instance {-#  INCOHERENT  #-} Data.Typeable.Typeable a => Typeable a
 
 mkT :: (Typeable a, Typeable b) => (b -> b) -> a -> a
@@ -308,8 +313,10 @@ mkTyCon3 = undefined
 boolTcOld = undefined
 tupleTc = undefined
 mkTyConApp = undefined
-instance Eq TypeRepOld
-instance Eq TyConOld
+instance Eq TypeRepOld where
+  (==) = error "==: not implemented"
+instance Eq TyConOld where
+  (==) = error "==: not implemented"
 
 data TypeRepOld       --  Abstract
 

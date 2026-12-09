@@ -19,6 +19,7 @@ import Prelude (const, String, ($), (.), Maybe(..),
                 Int, fromInteger, succ, pred, fromEnum, toEnum,
                 (+), Char, (==), Bool(..),
                 IO, getLine, putStrLn, read, show)
+import Prelude (error)
 import qualified Prelude
 import qualified Control.Monad.State as State
 import qualified Control.Monad.Identity as IdM
@@ -28,6 +29,7 @@ class Monadish m where
     return :: a -> m p p a
     fail   :: String -> m p p a
     (>>=)  :: m p q a -> (a -> m q r b) -> m p r b
+    fail = error "fail: not implemented"
 
 m1 >> m2 = m1 >>= (const m2)
 

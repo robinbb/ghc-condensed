@@ -2,6 +2,7 @@
 module UnsatClassMethods where
 
 import Data.Bool (Bool)
+import Data.Char (Char)
 import Data.Function ((.))
 import Data.Int (Int)
 import Prelude (error)
@@ -14,6 +15,10 @@ class Cls a where
   method :: a -> a -> a
 
 instance Unsatisfiable (Text "Not allowed for Bool") => (Cls Bool)
+
+-- An instance whose context has a TypeError constraint cannot be used
+-- either, so it need not define its methods (this fork's exemption).
+instance TypeError (Text "Not allowed for Char") => Cls Char
 
 
 -- Trickier version

@@ -15,6 +15,8 @@ deriving instance Typeable InstancesInWrongModule
 instance Data InstancesInWrongModule where
     gfoldl  k z = undefined
     gunfold k z = undefined
+    toConstr = error "toConstr: not implemented"
+    dataTypeOf = error "dataTypeOf: not implemented"
 
 {-# ANN module InstancesInWrongModule #-}
 

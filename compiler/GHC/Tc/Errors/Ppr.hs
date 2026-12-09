@@ -2312,7 +2312,7 @@ instance Diagnostic TcRnMessage where
     TcRnOrPatBindsVariables{}
       -> ErrorWithoutFlag
     TcRnUnsatisfiedMinimalDef{}
-      -> WarningWithFlag (Opt_WarnMissingMethods)
+      -> ErrorWithoutFlag
     TcRnNoFieldPunsRecordDot{}
       -> ErrorWithoutFlag
     TcRnListComprehensionDuplicateBinding{}
@@ -7033,7 +7033,7 @@ invalidAssocReason = \case
 
 invalidAssocInstanceReason :: InvalidAssocInstance -> DiagnosticReason
 invalidAssocInstanceReason = \case
-  AssocInstanceMissing {} -> WarningWithFlag (Opt_WarnMissingMethods)
+  AssocInstanceMissing {} -> ErrorWithoutFlag
   AssocInstanceNotInAClass {} -> ErrorWithoutFlag
   AssocNotInThisClass {} -> ErrorWithoutFlag
   AssocNoClassTyVar {} -> ErrorWithoutFlag

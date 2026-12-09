@@ -6,7 +6,8 @@
 
 module T7862 where
 
-import Prelude (Num, undefined)
+import Prelude (Num((+), (*), abs, signum, fromInteger, negate), undefined)
+import Prelude (error)
 
 type family Scalar t
 
@@ -23,3 +24,9 @@ instance Num a => Mode (Tower s a) where
         _ = (Tower as) <+> (Tower as)
 
 instance Num a => Num (Tower s a) where
+  (+) = error "+: not implemented"
+  (*) = error "*: not implemented"
+  abs = error "abs: not implemented"
+  signum = error "signum: not implemented"
+  fromInteger = error "fromInteger: not implemented"
+  negate = error "negate: not implemented"

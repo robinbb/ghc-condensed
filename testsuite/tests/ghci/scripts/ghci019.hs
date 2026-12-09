@@ -7,4 +7,5 @@ module Foo where
 import qualified Prelude
 
 data Foo = Foo
-instance Prelude.Eq Foo
+instance Prelude.Eq Foo where
+  (==) = Prelude.error "==: not implemented"

@@ -1,20 +1,10 @@
-tcfail121.hs:10:31: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
-    • No explicit implementation for
-        ‘op’
-    • In the instance declaration for ‘Foo [a]’
-
-tcfail121.hs:11:30: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
-    • No explicit implementation for
-        ‘op’
-    • In the instance declaration for ‘Foo [Int]’
-
-tcfail121.hs:14:9: error: [GHC-43085]
+tcfail121.hs:15:9: error: [GHC-43085]
     • Overlapping instances for Foo [a] arising from a use of ‘op’
       Matching instance:
         instance [overlappable] Foo a => Foo [a]
-          -- Defined at tcfail121.hs:10:31
+          -- Defined at tcfail121.hs:11:31
       Potentially matching instance:
-        instance [overlapping] Foo [Int] -- Defined at tcfail121.hs:11:30
+        instance [overlapping] Foo [Int] -- Defined at tcfail121.hs:12:30
       (The choice depends on the instantiation of ‘a’
        To pick the first instance above, mark the other
        instance declarations {-# INCOHERENT #-})

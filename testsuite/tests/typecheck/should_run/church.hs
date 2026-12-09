@@ -18,6 +18,8 @@ instance Num Ch where
   m + n = apply n succ m
   m - n = apply n pred m
   m * n = apply m (n +) zero
+  abs = error "abs: not implemented"
+  signum = error "signum: not implemented"
 
 zero :: Ch
 zero = Ch (\f z -> z)

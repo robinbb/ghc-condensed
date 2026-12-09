@@ -2698,8 +2698,12 @@ data TcRnMessage where
     :: NE.NonEmpty (IdP GhcRn) -- ^ List of binders
     -> TcRnMessage
 
-  {- | TcRnUnsatisfiedMinimalDef is a warning that occurs when a class instance
-       is missing methods that are required by the minimal definition.
+  {- | TcRnUnsatisfiedMinimalDef is an error with no flag (the warning of
+       -Wmissing-methods, a flag this fork deletes) that occurs when a class
+       instance is missing methods that are required by the minimal
+       definition, unless its context has an Unsatisfiable or a TypeError
+       constraint (see Note [Instances that cannot be used] in
+       GHC.Tc.TyCl.Instance).
 
        Example:
           class C a where
@@ -4736,7 +4740,11 @@ data InvalidAssoc
 
 -- | The reason that an associated family instance was invalid.
 data InvalidAssocInstance
-  -- | A class instance is missing its expected associated type/data instance.
+  -- | A class instance is missing its expected associated type/data instance:
+  -- an error with no flag (the warning of -Wmissing-methods, a flag this
+  -- fork deletes), unless the instance context has an Unsatisfiable or a
+  -- TypeError constraint (see Note [Instances that cannot be used] in
+  -- GHC.Tc.TyCl.Instance).
   --
   -- Test cases: deriving/should_compile/T14094
   --             indexed-types/should_compile/Simple2

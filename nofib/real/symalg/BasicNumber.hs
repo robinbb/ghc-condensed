@@ -4,7 +4,7 @@ import Data.List (drop, iterate, length, map, span, take, (++))
 import Data.Bool (Bool(False, True), (&&))
 import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord((<), (<=), (>=)))
-import Data.Enum (Enum(enumFrom, enumFromThen))
+import Data.Enum (Enum(enumFrom, enumFromThen, toEnum, fromEnum))
 import Text.Read (Read(readsPrec))
 import Text.Show (Show(show, showsPrec), shows)
 import Prelude (Floating(acos, acosh, asin, asinh, atan, atanh, cos, cosh,
@@ -135,6 +135,8 @@ instance Num BasicNumber where
 instance Enum BasicNumber where
     enumFrom n       = iterate (+1) n
     enumFromThen n m = iterate (+(m-n)) n
+    toEnum = error "toEnum: not implemented"
+    fromEnum = error "fromEnum: not implemented"
 
 instance Real BasicNumber where
 

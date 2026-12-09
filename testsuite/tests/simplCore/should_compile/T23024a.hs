@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fspecialize-aggressively -fexpose-all-unfoldings -Wno-missing-methods #-}
+{-# OPTIONS_GHC -fspecialize-aggressively -fexpose-all-unfoldings #-}
 {-# LANGUAGE UndecidableInstances,
              MonoLocalBinds #-}
 module T23024a where
@@ -8,6 +8,7 @@ import Prelude (fromInteger)
 import Data.Function (($))
 import Data.Eq (Eq((==)))
 import Prelude (Double, undefined)
+import Prelude (error)
 
 import System.IO.Unsafe
 import Control.Monad.ST ( ST, runST )
@@ -17,11 +18,13 @@ import GHC.ForeignPtr ( unsafeWithForeignPtr )
 
 class MyNum a where
   fi :: a
+  fi = error "fi: not implemented"
 
 class (MyNum a, Eq a) => MyReal a
 
 class (MyReal a) => MyRealFrac a  where
   fun :: a -> ()
+  fun = error "fun: not implemented"
 
 class (MyRealFrac a, MyNum a) => MyRealFloat a
 

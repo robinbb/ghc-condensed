@@ -7,7 +7,6 @@
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE Trustworthy #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
-{-# OPTIONS_GHC -Wno-missing-methods #-}
 ----------------------------------------------------------------------------
 -- |
 -- Module      :  Control.Lens.Fold
@@ -264,6 +263,7 @@ class Functor w => Comonad w where
   -- @
   extend :: (w a -> b) -> w a -> w b
   extend f = fmap f . duplicate
+  extract = error "extract: not implemented"
 
 -- | A 'Profunctor' @p@ is a 'Sieve' __on__ @f@ if it is a subprofunctor of @'Star' f@.
 --
@@ -718,10 +718,15 @@ instance Profunctor (->) where
 
 instance Comonad Identity
 instance Comonad ((,) i)
-instance Applicative (Tagged a)
-instance Functor (Tagged a)
-instance Profunctor Tagged
-instance Profunctor (Arrow.Kleisli m)
+instance Applicative (Tagged a) where
+  pure = error "pure: not implemented"
+  (<*>) = error "<*>: not implemented"
+instance Functor (Tagged a) where
+  fmap = error "fmap: not implemented"
+instance Profunctor Tagged where
+  dimap = error "dimap: not implemented"
+instance Profunctor (Arrow.Kleisli m) where
+  dimap = error "dimap: not implemented"
 instance Distributive (Compose f g)
 instance Distributive (Backwards f)
 instance Distributive Identity

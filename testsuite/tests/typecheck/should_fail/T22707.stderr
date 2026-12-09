@@ -1,4 +1,4 @@
-T22707.hs:16:59: error: [GHC-25897]
+T22707.hs:17:59: error: [GHC-25897]
     • Couldn't match expected type ‘m0
                                       GHC.Internal.Types.LiftedRep
                                       GHC.Internal.Types.LiftedRep
@@ -10,29 +10,17 @@ T22707.hs:16:59: error: [GHC-25897]
       ‘o’ is a rigid type variable bound by
         the type signature for:
           t1 :: forall i2 o i1 a. Cont (i2 -> o) i1 a -> Cont o i2 (a -> i1)
-        at T22707.hs:15:1-47
+        at T22707.hs:16:1-47
     • In the first argument of ‘(>>==)’, namely ‘evalCont (t1 c)’
       In the expression: evalCont (t1 c) >>== \ ati1 -> return ati1 xa
       In the second argument of ‘($)’, namely
         ‘\ xa -> evalCont (t1 c) >>== \ ati1 -> return ati1 xa’
     • Relevant bindings include
-        c :: Cont (i2 -> o) i1 a (bound at T22707.hs:16:4)
+        c :: Cont (i2 -> o) i1 a (bound at T22707.hs:17:4)
         t1 :: Cont (i2 -> o) i1 a -> Cont o i2 (a -> i1)
-          (bound at T22707.hs:16:1)
+          (bound at T22707.hs:17:1)
 
-T22707.hs:55:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
-    • No explicit implementation for
-        ‘GHC.Internal.Base.fmap’
-    • In the instance declaration for ‘Functor (Cont p p)’
-
-T22707.hs:56:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
-    • No explicit implementation for
-        ‘GHC.Internal.Base.pure’ and (either ‘GHC.Internal.Base.<*>’
-                                             or
-                                             ‘GHC.Internal.Base.liftA2’)
-    • In the instance declaration for ‘Applicative (Cont p p)’
-
-T22707.hs:59:3: warning: [GHC-22705] [-Wnoncanonical-monad-instances (in -Wdefault)]
+T22707.hs:63:3: warning: [GHC-22705] [-Wnoncanonical-monad-instances (in -Wdefault)]
     Noncanonical ‘return’ definition detected
     in the instance declaration for ‘Monad (Cont p p)’.
     ‘return’ will eventually be removed in favour of ‘pure’

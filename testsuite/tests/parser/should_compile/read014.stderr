@@ -1,16 +1,10 @@
-read014.hs:6:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
+read014.hs:7:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
     Top-level binding with no type signature:
       ng1 :: Num p1 => p2 -> p1 -> p1
 
-read014.hs:6:5: warning: [GHC-40910] [-Wunused-matches (in -Wextra)]
+read014.hs:7:5: warning: [GHC-40910] [-Wunused-matches (in -Wextra)]
     Defined but not used: ‘x’
 
-read014.hs:8:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
-    • No explicit implementation for
-        ‘GHC.Internal.Num.+’, ‘GHC.Internal.Num.*’, ‘GHC.Internal.Num.abs’,
-        ‘GHC.Internal.Num.signum’, and ‘GHC.Internal.Num.fromInteger’
-    • In the instance declaration for ‘Num (a, b)’
-
-read014.hs:10:53: warning: [GHC-40910] [-Wunused-matches (in -Wextra)]
+read014.hs:11:53: warning: [GHC-40910] [-Wunused-matches (in -Wextra)]
     Defined but not used: ‘x’
 

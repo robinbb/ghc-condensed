@@ -2,7 +2,7 @@
 -- actual implementation of (^) with the bracketing in the RHS of its
 -- rewrite rules for known small powers, and complains if they disagree.
 
-{-# OPTIONS_GHC -O -Wno-missing-methods #-}
+{-# OPTIONS_GHC -O #-}
 
 module Main where
 
@@ -12,7 +12,8 @@ import Data.Int (Int)
 import Data.Word (Word)
 import Text.Show (Show(show))
 import System.IO (IO)
-import Prelude (Integer, Integral, Num(fromInteger, (*)), (^))
+import Prelude (Integer, Integral, Num(fromInteger, (*), (+), abs, signum, negate), (^))
+import Prelude (error)
 
 import Control.Monad
 import Data.Typeable
@@ -25,6 +26,10 @@ data MulTree = X | FromInteger Integer | Mul MulTree MulTree
 instance Num MulTree where
   fromInteger = FromInteger
   (*) = Mul
+  (+) = error "+: not implemented"
+  abs = error "abs: not implemented"
+  signum = error "signum: not implemented"
+  negate = error "negate: not implemented"
 
 opaquePow :: (Num a, Integral b) => a -> b -> a
 {-# NOINLINE opaquePow #-}

@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**13 warning flags deleted.**
+**14 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -261,6 +261,24 @@ The entries below are alphabetical. For each flag it gives:
 - Notes: A field the program never forces is written out as `error`, what
   the thunk was (a `QuasiQuoter` with only `quoteExp`). A test of the
   missing field's bottom (`RecConError`) cannot be written here.
+
+`-Wmissing-methods`
+
+- Deleted: 2026-12-08.
+- Now: Error, no flag.
+- Codes: GHC-06201, `TcRnUnsatisfiedMinimalDef` (a method of the minimal
+  complete definition left out) and GHC-08585, `AssocInstanceMissing` (an
+  associated type without a default left out), errors with the warnings'
+  messages; an instance whose context has an `Unsatisfiable` or a
+  `TypeError` constraint is exempt, as is one in an hs-boot file or a
+  signature.
+- Groups: `-Wdefault`.
+- Files: compiler 8, libraries 5, nofib 10, testsuite 178, docs 2, haddock
+  fixtures 2, build-warnings 1, CLAUDE.md; corpus 28.
+- Lines: +889 −893, net −4.
+- Notes: A method the program never calls is written out as `error`, what
+  the thunk was, and the binder must be visible (the import item names it).
+  The runtime `NoMethodError` remains only through a loose `MINIMAL` pragma.
 
 ## Changed defaults
 

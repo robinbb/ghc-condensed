@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -O2 #-}
-{-# OPTIONS_GHC -fno-warn-missing-methods #-}
 -- {-# OPTIONS_GHC -fno-spec-constr #-} -- Makes the problem go away.
 -- {-# OPTIONS_GHC -fspec-constr-count=1 #-} -- Makes the problem go away.
 

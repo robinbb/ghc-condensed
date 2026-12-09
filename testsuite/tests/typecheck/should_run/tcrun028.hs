@@ -39,6 +39,7 @@ instance Reverse a (Push t b) c => Reverse (Push t a) b c
 
 class ConcatPS a b c | a b -> c where
     ccat :: a -> b -> c
+    ccat = error "ccat: not implemented"
 instance ConcatPS Id a a
 instance ConcatPS a b c => ConcatPS (Pop t a) b (Pop t c)
 instance ConcatPS a b c => ConcatPS (Push t a) b (Push t c)

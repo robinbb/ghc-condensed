@@ -16,7 +16,8 @@ import Data.Int (Int)
 import Data.String (String)
 import Text.Read (Read)
 import Text.Show (Show)
-import Prelude (Num((*), (+)))
+import Prelude (Num((*), (+), abs, signum, negate))
+import Prelude (error)
 
 ----------------------------------------------------------
 -- Useful polymorphic types                             --
@@ -114,6 +115,10 @@ instance (Show{-was:Text-} a, Ord a) => Num (ExceptionInt a) where
 
    (MkExInt i1 xs1) * (MkExInt i2 xs2)
       = MkExInt (i1 * i2) (xs1 ++ xs2)
+   abs = error "abs: not implemented"
+   signum = error "signum: not implemented"
+   fromInteger = error "fromInteger: not implemented"
+   negate = error "negate: not implemented"
 
 type DomainInt = ExceptionInt Domain
 

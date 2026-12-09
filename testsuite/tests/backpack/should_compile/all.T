@@ -38,7 +38,7 @@ test('bkp43', normal, backpack_compile, [''])
 # bkp44 moved to bkpcabal08
 test('bkp45', normal, backpack_compile, [''])
 test('bkp46', normal, backpack_compile, [''])
-test('bkp47', normal, backpack_compile, [''])
+test('bkp47', normal, backpack_compile_fail, [''])
 test('bkp48', normal, backpack_compile, [''])
 test('bkp49', normal, backpack_compile, [''])
 test('bkp50', normal, backpack_compile, [''])

@@ -1,5 +1,4 @@
 {-# LANGUAGE DerivingVia #-}
-{-# OPTIONS_GHC -Wno-missing-methods #-}
 module T26137 where
 
 import Data.Eq ((==))

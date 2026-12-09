@@ -52,7 +52,6 @@ import GHC.Core.Coercion ( pprCoAxiom )
 import GHC.Core.FamInstEnv
 import GHC.Core.TyCon
 
-import GHC.Driver.DynFlags
 
 import GHC.Types.Id
 import GHC.Types.Name
@@ -480,6 +479,11 @@ instDeclCtxt3 cls cls_tys
   = InstDeclErrCtxt (Right $ mkClassPred cls cls_tys)
 
 tcATDefault :: SrcSpan
+            -> Bool      -- ^ True if an omitted associated type is not an
+                         -- error: the instance context has an Unsatisfiable
+                         -- or a TypeError constraint, so it can never be
+                         -- used (see Note [Instances that cannot be used]
+                         -- in GHC.Tc.TyCl.Instance)
             -> Subst
             -> NameSet
             -> ClassATItem
@@ -487,7 +491,7 @@ tcATDefault :: SrcSpan
 -- ^ Construct default instances for any associated types that
 -- aren't given a user definition
 -- Returns [] or singleton
-tcATDefault loc inst_subst defined_ats (ATI fam_tc defs)
+tcATDefault loc unusable inst_subst defined_ats (ATI fam_tc defs)
   -- User supplied instances ==> everything is OK
   | tyConName fam_tc `elemNameSet` defined_ats
   = return []
@@ -516,9 +520,9 @@ tcATDefault loc inst_subst defined_ats (ATI fam_tc defs)
        ; fam_inst <- newFamInst SynFamilyInst axiom
        ; return [fam_inst] }
 
-   -- No defaults ==> generate a warning
+   -- No defaults ==> an error, unless the instance cannot be used
   | otherwise  -- defs = Nothing
-  = do { warnMissingAT (tyConName fam_tc)
+  = do { unless unusable $ errMissingAT (tyConName fam_tc)
        ; return [] }
 
 -- | Apply a substitution to the type variable binders of an associated type
@@ -588,16 +592,17 @@ substATBndrs = mapAccumL substATBndr
       where
         tc_tv' = updateTyVarKind (substTy subst) tc_tv
 
-warnMissingAT :: Name -> TcM ()
-warnMissingAT name
-  = do { warn <- woptM Opt_WarnMissingMethods
-       ; traceTc "warn" (ppr name <+> ppr warn)
-       ; hsc_src <- fmap tcg_src getGblEnv
+-- | An instance that leaves out an associated type with no default is an
+-- error with no flag (the warning of -Wmissing-methods, a flag this fork
+-- deletes); see Note [Instances that cannot be used] in GHC.Tc.TyCl.Instance.
+errMissingAT :: Name -> TcM ()
+errMissingAT name
+  = do { hsc_src <- fmap tcg_src getGblEnv
        -- hs-boot and signatures never need to provide complete "definitions"
        -- of any sort, as they aren't really defining anything, but just
        -- constraining items which are defined elsewhere.
-       ; let diag = TcRnIllegalInstance $ IllegalFamilyInstance
+       ; when (hsc_src == HsSrcFile) $
+         addErrTc $ TcRnIllegalInstance $ IllegalFamilyInstance
                   $ InvalidAssoc $ InvalidAssocInstance
                   $ AssocInstanceMissing name
-       ; diagnosticTc  (warn && hsc_src == HsSrcFile) diag
-                       }
+       }

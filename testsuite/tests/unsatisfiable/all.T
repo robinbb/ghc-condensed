@@ -6,7 +6,7 @@ test('UnsatisfiableFail2', normal, compile_fail, [''])
 test('UnsatisfiableFail3', normal, compile_fail, [''])
 test('UnsatisfiableFail4', normal, compile_fail, [''])
 
-test('UnsatClassMethods', normal, compile, ['-Werror=missing-methods'])
+test('UnsatClassMethods', normal, compile, [''])
 test('UnsatDefault', normal, compile_fail, [''])
 test('UnsatDefer', exit_code(1), compile_and_run, ['-fdefer-type-errors'])
 test('UnsatFunDeps', normal, compile, [''])

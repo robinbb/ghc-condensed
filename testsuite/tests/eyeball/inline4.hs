@@ -6,6 +6,7 @@ data TxRes a = TxRes Bool a
 
 instance Monad TxRes where
     return = TxRes False
+    (>>=) = error ">>=: not implemented"
 
 {-  Here you can get a simplifier loop thus:
 NOTE: Simplifier still going after 4 iterations; bailing out.  Size = 52

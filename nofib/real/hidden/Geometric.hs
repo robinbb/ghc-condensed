@@ -4,6 +4,7 @@ import Data.List (map)
 import Data.Bool (Bool)
 import Data.Eq (Eq((==)))
 import Prelude (Num((*), (-)))
+import Prelude (error)
 import Numbers
 import Vectors
 import EdgePlate
@@ -16,6 +17,9 @@ class Geom a where
 	proj :: a -> a				-- projection
 	scale :: Number -> Vector -> a -> a	-- scale the entity and
 						-- put it in the first quadrant
+	(|||) = error "|||: not implemented"
+	vertical = error "vertical: not implemented"
+	scale = error "scale: not implemented"
 
 
 instance Geom a => Geom [a] where

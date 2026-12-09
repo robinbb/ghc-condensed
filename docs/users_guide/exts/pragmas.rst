@@ -290,10 +290,8 @@ Conjunction binds stronger than disjunction.
 If no ``MINIMAL`` pragma is given in the class declaration, it is just as if
 a pragma ``{-# MINIMAL op1, op2, ..., opn #-}`` was given, where the
 ``opi`` are the methods that lack a default method in the class
-declaration (c.f. :ghc-flag:`-Wmissing-methods`, :ref:`options-sanity`).
-
-This warning can be turned off with the flag
-:ghc-flag:`-Wno-missing-methods <-Wmissing-methods>`.
+declaration. An instance that leaves out a method the pragma requires is
+an error in this compiler (see :ref:`missing methods <missing-methods>`).
 
 .. _inline-noinline-pragma:
 

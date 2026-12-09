@@ -1,15 +1,10 @@
-DoParamM.hs:148:25: error: [GHC-83865]
+DoParamM.hs:150:25: error: [GHC-83865]
     • Couldn't match expected type ‘Int’ with actual type ‘Char’
     • In the second argument of ‘(==)’, namely ‘v'’
       In the first argument of ‘return’, namely ‘(v == v')’
       In a stmt of a 'do' block: return (v == v')
 
-DoParamM.hs:190:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
-    • No explicit implementation for
-        ‘fail’
-    • In the instance declaration for ‘Monadish LIO’
-
-DoParamM.hs:288:28: error: [GHC-83865]
+DoParamM.hs:290:28: error: [GHC-83865]
     • Couldn't match type ‘Unlocked’ with ‘Locked’
       Expected: LIO Locked Locked ()
         Actual: LIO Unlocked Locked ()
@@ -22,7 +17,7 @@ DoParamM.hs:288:28: error: [GHC-83865]
             = do tlock2_do
                  tlock2_do
 
-DoParamM.hs:304:37: error: [GHC-83865]
+DoParamM.hs:306:37: error: [GHC-83865]
     • Couldn't match type ‘Locked’ with ‘Unlocked’
       Expected: LIO Unlocked Unlocked ()
         Actual: LIO Locked Unlocked ()

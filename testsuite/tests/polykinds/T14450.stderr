@@ -1,4 +1,4 @@
-T14450.hs:36:1: warning: [GHC-08585] [-Wmissing-methods (in -Wdefault)]
+T14450.hs:36:1: error: [GHC-08585]
     • No explicit associated type or default declaration for ‘Cod’
     • In the instance declaration for ‘Varpi (IddSym0 :: k ~> k)’
 

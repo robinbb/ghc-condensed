@@ -25,6 +25,7 @@ import Data.Int (Int)
 import Data.String (String)
 import System.IO (putStrLn)
 import Prelude (type (~))
+import Prelude (error)
 
 import Control.Applicative
 import Control.Monad
@@ -46,6 +47,8 @@ newtype XMLGenT m a = XMLGenT (m a)
             MonadError e)
 
 instance Monad m => Alternative (XMLGenT m) where
+  empty = error "empty: not implemented"
+  (<|>) = error "<|>: not implemented"
 
 -- | un-lift.
 unXMLGenT :: XMLGenT m a -> m a

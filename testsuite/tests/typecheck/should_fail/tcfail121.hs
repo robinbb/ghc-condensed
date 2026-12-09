@@ -6,6 +6,7 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 class Foo a where
   op :: a -> a
+  op = error "op: not implemented"
 
 instance {-# OVERLAPPABLE #-} Foo a => Foo [a] 
 instance {-# OVERLAPPING #-} Foo [Int]

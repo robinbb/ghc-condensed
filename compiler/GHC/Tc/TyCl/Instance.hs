@@ -540,7 +540,9 @@ tcClsInstDecl (L loc (ClsInstDecl { cid_poly_ty = hs_ty
                       -- from their defaults (if available)
                     ; is_boot <- tcIsHsBootOrSig
                     ; let atItems = classATItems clas
-                    ; tf_insts2 <- mapM (tcATDefault (locA loc) mini_subst defined_ats)
+                      -- See Note [Instances that cannot be used]
+                    ; let unusable = any unusableCtxtPred theta
+                    ; tf_insts2 <- mapM (tcATDefault (locA loc) unusable mini_subst defined_ats)
                                         (if is_boot then [] else atItems)
                       -- Don't default type family instances, but rather omit, in hsig/hs-boot.
                       -- Since hsig/hs-boot files are essentially large binders we want omission
@@ -1850,6 +1852,7 @@ tcMethods _skol_info dfun_id clas tyvars dfun_ev_vars inst_tys
 
     unsat_thetas =
       mapMaybe (\ id -> (id,) <$> isUnsatisfiableCt_maybe (idType id)) dfun_ev_vars
+    type_error_ctxt = any (isJust . userTypeError_maybe False . idType) dfun_ev_vars
 
     ----------------------
     tc_item :: ClassOpItem -> TcM (Id, LHsBind GhcTc, Maybe Implication)
@@ -1928,13 +1931,14 @@ tcMethods _skol_info dfun_id clas tyvars dfun_ev_vars inst_tys
     ----------------------
     -- Check if one of the minimal complete definitions is satisfied
     checkMinimalDefinition
-      = when (null unsat_thetas) $
-        -- Don't warn if there is an "Unsatisfiable" constraint in the context.
-        --
-        -- See Note [Implementation of Unsatisfiable constraints] in GHC.Tc.Errors,
-        -- point (D).
+      = when (null unsat_thetas && not type_error_ctxt) $
+        -- An instance whose context has an "Unsatisfiable" constraint gets
+        -- its methods from it (see Note [Implementation of Unsatisfiable
+        -- constraints] in GHC.Tc.Errors, point (D)), and one whose context
+        -- has a "TypeError" constraint can never be used; neither has to
+        -- define anything. See Note [Instances that cannot be used].
         whenIsJust (isUnsatisfied (methodExists . unLoc) (classMinimalDef clas)) $
-        warnUnsatisfiedMinimalDefinition
+        reportUnsatisfiedMinimalDefinition
 
     methodExists meth = isJust (findMethodBind meth binds prag_fn)
 
@@ -2340,12 +2344,40 @@ mkDefMethBind loc dfun_id clas sel_id dm_name dm_spec
 
 ----------------------
 
-warnUnsatisfiedMinimalDefinition :: ClassMinimalDef -> TcM ()
-warnUnsatisfiedMinimalDefinition mindef
-  = do { warn <- woptM Opt_WarnMissingMethods
-       ; let msg = TcRnUnsatisfiedMinimalDef mindef
-       ; diagnosticTc warn msg
-       }
+-- | An instance that leaves out a method of the class's minimal complete
+-- definition is an error with no flag (the warning of -Wmissing-methods,
+-- a flag this fork deletes). See Note [Instances that cannot be used].
+reportUnsatisfiedMinimalDefinition :: ClassMinimalDef -> TcM ()
+reportUnsatisfiedMinimalDefinition mindef
+  = addErrTc (TcRnUnsatisfiedMinimalDef mindef)
+
+-- | A constraint of an instance context that makes the instance
+-- unusable: an Unsatisfiable or a TypeError constraint.
+-- See Note [Instances that cannot be used].
+unusableCtxtPred :: PredType -> Bool
+unusableCtxtPred pred
+  = isJust (isUnsatisfiableCt_maybe pred) || isJust (userTypeError_maybe False pred)
+
+{-
+Note [Instances that cannot be used]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+An instance that leaves out a method of the class's minimal complete
+definition, or an associated type with no default, is an error with no
+flag in this fork (the warning of -Wmissing-methods, a flag it deletes;
+see checkMinimalDefinition in tcMethods and errMissingAT in
+GHC.Tc.TyCl.Class). Two kinds of instance are exempt from both checks:
+one whose context has an Unsatisfiable constraint, whose methods are
+"unsatisfiable @msg" (see Note [Implementation of Unsatisfiable
+constraints] in GHC.Tc.Errors, point (D)), and one whose context has a
+TypeError constraint, the older idiom for the same thing: a catch-all
+`instance TypeError (...) => C a` that exists only for its message
+(servant's HasServer). Neither can be used without a type error, so the
+methods and the associated types it would need are never looked at; a
+TypeError instance used under -fdefer-type-errors meets the
+no-method-binding error of old. An hs-boot file or a signature never
+needs complete definitions either (errMissingAT; tcInstDecls2 does not
+run on them).
+-}
 
 {-
 Note [Export helper functions]

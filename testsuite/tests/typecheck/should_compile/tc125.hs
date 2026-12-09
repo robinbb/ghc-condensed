@@ -9,15 +9,19 @@
 
 module ShouldCompile where
 
+import Prelude (error)
+
 data Z = Z
 data S a = S a
 
 class Add a b c | a b -> c where add :: a -> b -> c
+                                 add = error "add: not implemented"
 
 instance Add Z a a
 instance Add a b c => Add (S a) b (S c)
 
 class Mul a b c | a b -> c where mul :: a -> b -> c
+                                 mul = error "mul: not implemented"
 
 instance Mul Z a Z
 instance (Mul a b c, Add b c d) => Mul (S a) b d

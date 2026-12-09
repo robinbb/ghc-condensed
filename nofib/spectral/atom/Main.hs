@@ -27,7 +27,7 @@ import Data.Int (Int)
 import Text.Read (read)
 import Text.Show (Show(show, showList), showString)
 import System.IO (putStr)
-import Prelude (Float, Num(fromInteger, negate, (*), (+)))
+import Prelude (Float, Num(fromInteger, negate, (*), (+), abs, signum))
 
 import System.Environment
 
@@ -186,6 +186,8 @@ instance Num a => Num [a] where
 	[] * _	   = []
 	(f:fs) * (g:gs) = (f*g):(gs*gs)
 	fromInteger c = fromInteger c : [0]
+	abs = error "abs: not implemented"
+	signum = error "signum: not implemented"
 
 
 (.*):: Num a => a-> [a] -> [a]

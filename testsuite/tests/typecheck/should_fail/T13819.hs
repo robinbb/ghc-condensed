@@ -12,5 +12,7 @@ newtype A a = A (IO a)
 
 instance Applicative A where
   pure = pure @(_ -> WrappedMonad A _) @(_ -> A _) pure
+  (<*>) = error "<*>: not implemented"
 
 instance Monad A where
+  (>>=) = error ">>=: not implemented"

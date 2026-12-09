@@ -1,12 +1,4 @@
-T14546d.hs:7:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
-    • No explicit implementation for
-        ‘GHC.Internal.Num.+’, ‘GHC.Internal.Num.*’, ‘GHC.Internal.Num.abs’,
-        ‘GHC.Internal.Num.signum’, and (either ‘GHC.Internal.Num.negate’
-                                               or
-                                               ‘GHC.Internal.Num.-’)
-    • In the instance declaration for ‘Num D’
-
-T14546d.hs:11:5: error: [GHC-62161]
+T14546d.hs:17:5: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative: Patterns of type ‘D’ not matched: 3
 
