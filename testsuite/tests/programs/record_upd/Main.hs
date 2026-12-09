@@ -5,7 +5,7 @@
 
 module Main where
 
-import Prelude (fromInteger)
+import Prelude (error, fromInteger)
 
 import Data.Bool (Bool(True))
 import Data.Function (($))
@@ -28,5 +28,6 @@ main = print (op4 $
               update2 True $
               MkT3 { op4 = op2 $
                            update1 (1::Int) $
-                           MkT1 { op1 = True }
+                           MkT1 { op1 = True, op2 = error "op2" },
+                     op5 = error "op5"
               })

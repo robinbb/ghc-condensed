@@ -1,4 +1,4 @@
-T11283.hs:8:5: warning: [GHC-20125] [-Wmissing-fields (in -Wdefault)]
+T11283.hs:8:5: error: [GHC-20125]
     • Fields of ‘S’ not initialised:
         x :: Bool
     • In the expression: S {..}

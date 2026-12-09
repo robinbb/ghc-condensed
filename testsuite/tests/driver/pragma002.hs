@@ -6,5 +6,6 @@ module Pragma002 () where
 
 -- This will make a warning if the pragma isn't picked up
 
-data T = T { field :: () }
-foo = T {}
+class C a where
+  method :: a
+instance C ()

@@ -1,10 +1,10 @@
 
-T13870.hs:11:9: warning: [GHC-20125] [-Wmissing-fields (in -Wdefault)]
+T13870.hs:11:9: error: [GHC-20125]
     • Fields of ‘Just’ not initialised
     • In the expression: Just {}
       In an equation for ‘test1’: test1 = Just {}
 
-T13870.hs:17:9: warning: [GHC-20125] [-Wmissing-fields (in -Wdefault)]
+T13870.hs:17:9: error: [GHC-20125]
     • Fields of ‘Identity’ not initialised:
         runIdentity :: Int
     • In the expression: Identity {}

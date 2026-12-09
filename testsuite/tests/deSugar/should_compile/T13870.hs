@@ -1,4 +1,4 @@
--- !!! T13870 -- missing-fields warnings for record-construction
+-- !!! T13870 -- fields left out of a record construction, an error
 
 module ShouldCompile where
 

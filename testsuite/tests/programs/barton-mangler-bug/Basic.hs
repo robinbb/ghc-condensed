@@ -217,7 +217,7 @@ data {- (Physical indep, Physical dep) => -} BasicSignal indep dep =
 data {- (Eq a, Eq b) => -} Foo a b = Foo { x :: a, y :: b}
 
 foo :: (Eq a, Eq b) => Foo a b
-foo = Foo{}
+foo = Foo { x = error "foo: x", y = error "foo: y" }
 
 {-
 overshoot:: (Physical a, Physical b) => BasicSignal a b

@@ -1,7 +1,7 @@
 {-# LANGUAGE PatternGuards #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TupleSections #-}
-{-# OPTIONS_GHC -fno-warn-missing-fields #-} -- QuasiQuoter
+ -- QuasiQuoter
 
 module Yesod.Routes.Parse
     ( parseRoutes
@@ -53,7 +53,12 @@ import qualified Data.Set as Set
 -- overlapping routes, failing if present; use 'parseRoutesNoCheck' to skip the
 -- checking. See documentation site for details on syntax.
 parseRoutes :: QuasiQuoter
-parseRoutes = QuasiQuoter { quoteExp = x }
+parseRoutes = QuasiQuoter
+    { quoteExp = x
+    , quotePat = error "parseRoutes: not a pattern quoter"
+    , quoteType = error "parseRoutes: not a type quoter"
+    , quoteDec = error "parseRoutes: not a declaration quoter"
+    }
   where
     x s = do
         res <- resourcesFromString s
@@ -89,6 +94,9 @@ readUtf8File fp = do
 parseRoutesNoCheck :: QuasiQuoter
 parseRoutesNoCheck = QuasiQuoter
     { quoteExp = \s -> resourcesFromString s >>= lift
+    , quotePat = error "parseRoutesNoCheck: not a pattern quoter"
+    , quoteType = error "parseRoutesNoCheck: not a type quoter"
+    , quoteDec = error "parseRoutesNoCheck: not a declaration quoter"
     }
 
 -- | Converts a multi-line string to a set of resources. See documentation for

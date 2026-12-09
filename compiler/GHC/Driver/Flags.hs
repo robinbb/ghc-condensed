@@ -872,7 +872,6 @@ data WarningFlag =
    | Opt_WarnIncompletePatternsRecUpd
    | Opt_WarnOverflowedLiterals
    | Opt_WarnEmptyEnumerations
-   | Opt_WarnMissingFields
    | Opt_WarnMissingImportList
    | Opt_WarnMissingMethods
    | Opt_WarnMissingSignatures
@@ -995,7 +994,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnIncompletePatternsRecUpd                -> "incomplete-record-updates" :| []
   Opt_WarnInlineRuleShadowing                     -> "inline-rule-shadowing" :| []
   Opt_WarnIdentities                              -> "identities" :| []
-  Opt_WarnMissingFields                           -> "missing-fields" :| []
   Opt_WarnMissingImportList                       -> "missing-import-lists" :| []
   Opt_WarnMissingExportList                       -> "missing-export-lists" :| []
   Opt_WarnMissingLocalSignatures                  -> "missing-local-signatures" :| []
@@ -1188,7 +1186,6 @@ standardWarnings -- see Note [Documenting warning flags]
         Opt_WarnOverflowedLiterals,
         Opt_WarnEmptyEnumerations,
         Opt_WarnAmbiguousFields,
-        Opt_WarnMissingFields,
         Opt_WarnMissingMethods,
         Opt_WarnWrongDoBind,
         Opt_WarnUnsupportedCallingConventions,

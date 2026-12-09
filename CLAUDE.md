@@ -178,7 +178,7 @@ typecheck them against the built compiler's `ghc` package:
 
 ```
 _build-lateccs/stage1/bin/ghc --make -fno-code -package ghc -XGHC2024 \
-    -Wall -Wno-name-shadowing -Wno-missing-fields \
+    -Wall -Wno-name-shadowing \
     -i<dir> -Icompiler -Irts/include \
     -I_build-lateccs/stage1/compiler/build \
     -I_build-lateccs/stage1/rts/build/include <dir>/*.hs
@@ -328,6 +328,34 @@ dist's package database with the flags forced (base-compat's 83 names listed
 beside `module Base`, extra's 12). A name a `module` re-export already
 covers is deleted from the list, resolved for the base the corpus pins, not
 guarded.
+
+An uninitialised record field is an error with no flag as well
+(`DELETED-WARNINGS.md`): a construction `C { f = e }` that leaves a lazy
+field out, a `C {..}` under RecordWildCards with a field not in scope, or `C
+{}` of a constructor with fields stops the module, under `-w` too (a missing
+strict field was always an error, GHC-95909), so the desugarer's
+`recConError` thunk and the `RecConError` exception are never built (the
+code stays). The field is written out: its real value, or `error "..."`,
+what the thunk was, for a field the program never forces (a `QuasiQuoter`
+with only `quoteExp`, the common corpus shape; under OverloadedStrings the
+new literal needs `fromString` in scope, and under CPP the import goes in
+the branch that uses it). `build-warnings/sweep.rb --flag missing-fields
+--code 20125` found 19 of the testsuite's 23 sites in 16 files (its
+pragma-drop pattern now stops at `#` too, for a `flag#-}`); the testsuite
+run found the rest, in a quoter module that parses only under its test's
+`-XTemplateHaskell` and in pragma001/002, whose `-w` canary is now a missing
+method; WerrorFail2's `-Werror=` point moved to missing-signatures beside
+`-Wall`. The flag was in `-Wdefault`, so the corpus's last-run logs show
+every site of a package without a pragma or `-w` (3 in 2 packages), and
+`external-packages/typecheck.rb` the rest after the strip: it now takes
+`PKG:lib:NAME`, `PKG:test:NAME` or `PKG:exe:NAME`, typechecks a module whose
+pragma says `-w` through a copy without it, evaluates `os`, `arch` and
+`impl(ghc ..)` conditions (a cabal flag's is taken as true: shakespeare's
+TEST_COFFEE quoter), passes `-fkeep-going` and puts the plan's build tools
+on the PATH. A test of the missing field's bottom (hspec-core's
+`RecConError` location, ChasingBottoms' `isBottom (A2 {})`) cannot be
+written here; the corpus's are in test suites it does not build and keep
+their sites, as does ghc-hs-meta's fake Settings, a dependency never built.
 
 An unused local binding is an error with no flag as well: a let- or
 where-bound function or variable, or a variable of a local pattern

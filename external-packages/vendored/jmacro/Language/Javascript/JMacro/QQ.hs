@@ -51,11 +51,15 @@ import Numeric(readHex)
 
 -- | QuasiQuoter for a block of JMacro statements.
 jmacro :: QuasiQuoter
-jmacro = QuasiQuoter {quoteExp = quoteJMExp, quotePat = quoteJMPat}
+jmacro = QuasiQuoter {quoteExp = quoteJMExp, quotePat = quoteJMPat,
+                      quoteType = error "jmacro: not a type quoter",
+                      quoteDec = error "jmacro: not a declaration quoter"}
 
 -- | QuasiQuoter for a JMacro expression.
 jmacroE :: QuasiQuoter
-jmacroE = QuasiQuoter {quoteExp = quoteJMExpE, quotePat = quoteJMPatE}
+jmacroE = QuasiQuoter {quoteExp = quoteJMExpE, quotePat = quoteJMPatE,
+                       quoteType = error "jmacroE: not a type quoter",
+                       quoteDec = error "jmacroE: not a declaration quoter"}
 
 quoteJMPat :: String -> TH.PatQ
 quoteJMPat s = case parseJM s of

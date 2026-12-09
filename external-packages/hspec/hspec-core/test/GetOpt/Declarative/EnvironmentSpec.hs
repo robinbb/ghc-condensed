@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -fno-warn-missing-fields #-}
 module GetOpt.Declarative.EnvironmentSpec (spec) where
 
 import Data.Eq ((==))

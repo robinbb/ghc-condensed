@@ -1,7 +1,6 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell #-}
-{-# OPTIONS_GHC -fno-warn-missing-fields #-}
 
 -- | This module is the twin brother of module Text.Cassius.
 -- The difference is that these parsers preserv the given order of attributes and mixin blocks.
@@ -53,11 +52,12 @@ module Text.Cassius.Ordered
     , cassiusUsedIdentifiers
     ) where
 
+import Prelude (error)
 import Control.Monad ((>>=))
 
 import Data.Bool (Bool(True))
 import Data.Function ((.))
-import Data.String (String)
+import Data.String (String, fromString)
 import System.IO (FilePath)
 
 import Language.Haskell.TH.Quote (QuasiQuoter (..))
@@ -73,7 +73,12 @@ import Text.Shakespeare.Base
 
 -- | @since 2.0.30
 cassius :: QuasiQuoter
-cassius = QuasiQuoter { quoteExp = quoteExp Lucius.Ordered.lucius . i2b }
+cassius = QuasiQuoter
+    { quoteExp = quoteExp Lucius.Ordered.lucius . i2b
+    , quotePat = error "cassius: not a pattern quoter"
+    , quoteType = error "cassius: not a type quoter"
+    , quoteDec = error "cassius: not a declaration quoter"
+    }
 
 -- | @since 2.0.30
 cassiusFile :: FilePath -> Q Exp
@@ -101,4 +106,7 @@ cassiusUsedIdentifiers = cssUsedIdentifiers True (parseTopLevels Ordered)
 cassiusMixin :: QuasiQuoter
 cassiusMixin = QuasiQuoter
     { quoteExp = quoteExp Lucius.Ordered.luciusMixin . i2bMixin
+    , quotePat = error "cassiusMixin: not a pattern quoter"
+    , quoteType = error "cassiusMixin: not a type quoter"
+    , quoteDec = error "cassiusMixin: not a declaration quoter"
     }

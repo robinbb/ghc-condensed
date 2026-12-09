@@ -47,7 +47,7 @@ test('T10897', normal, multi_compile, ['T10897', [
 test('T11213', normal, compile, [''])
 test('T11224b', normal, compile, [''])
 test('MoreEx', normal, compile, [''])
-test('T11283', normal, compile, [''])
+test('T11283', normal, compile_fail, [''])
 test('T11336', normal, compile, [''])
 test('T11367', normal, compile, [''])
 test('T11351', normal, compile, [''])

@@ -80,7 +80,6 @@ import GHC.Builtin.KnownKeys
 import GHC.Builtin.KnownOccs
 import GHC.Builtin.Uniques ( mkBuiltinUnique )
 
-import GHC.Driver.DynFlags
 
 import GHC.Utils.Misc
 import GHC.Utils.Outputable as Outputable
@@ -1720,14 +1719,15 @@ tcRecordField con_like flds_w_tys (L loc (FieldOcc rdr (L l sel_name))) rhs
 checkMissingFields ::  ConLike -> HsRecordBinds GhcRn -> [Scaled TcType] -> TcM ()
 checkMissingFields con_like rbinds arg_tys
   | null field_labels   -- Not declared as a record;
-                        -- But C{} is still valid if no strict fields
+                        -- C{} is valid only if it has no fields at all
   = if any isBanged field_strs then
         -- Illegal if any arg is strict
         addErrTc (TcRnMissingStrictFields con_like [])
-    else do
-        when (notNull field_strs && null field_labels) $ do
-          let msg = TcRnMissingFields con_like []
-          (diagnosticTc True msg)
+    else
+        -- A lazy field is missing as well: an error with no flag (GHC's
+        -- -Wmissing-fields warning, which this fork deletes)
+        when (notNull field_strs) $
+          addErrTc (TcRnMissingFields con_like [])
 
   | otherwise = do              -- A record
     unless (null missing_s_fields) $ do
@@ -1736,14 +1736,12 @@ checkMissingFields con_like rbinds arg_tys
         -- we can't substitute it with (error "Missing field f")
         addErrTc (TcRnMissingStrictFields con_like fs)
 
-    warn <- woptM Opt_WarnMissingFields
-    when (warn && notNull missing_ns_fields) $ do
+    -- Omitting a lazy field is an error with no flag as well (GHC's
+    -- -Wmissing-fields warning, which this fork deletes), so the
+    -- desugarer's (error "Missing field f") is never built.
+    unless (null missing_ns_fields) $ do
         fs <- liftZonkM $ zonk_fields missing_ns_fields
-        -- It is not an error (though we may want) to omit a
-        -- lazy field, because we can always use
-        -- (error "Missing field f") instead.
-        let msg = TcRnMissingFields con_like fs
-        diagnosticTc True msg
+        addErrTc (TcRnMissingFields con_like fs)
 
   where
     -- we zonk the fields to get better types in error messages (#18869)

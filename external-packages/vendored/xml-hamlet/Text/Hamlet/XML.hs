@@ -1,6 +1,5 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -fno-warn-missing-fields #-}
 module Text.Hamlet.XML
     ( xml
     , xmlFile
@@ -231,7 +230,10 @@ liftName s = do
         Just ns -> [| X.Name (pack $(lift $ unpack local)) (Just $ pack $(lift $ unpack ns)) Nothing |]
 
 xml :: QuasiQuoter
-xml = QuasiQuoter { quoteExp = strToExp }
+xml = QuasiQuoter { quoteExp = strToExp
+                  , quotePat = error "xml: not a pattern quoter"
+                  , quoteType = error "xml: not a type quoter"
+                  , quoteDec = error "xml: not a declaration quoter" }
 
 xmlFile :: FilePath -> Q Exp
 xmlFile = strToExp . TL.unpack <=< qRunIO . readUtf8File

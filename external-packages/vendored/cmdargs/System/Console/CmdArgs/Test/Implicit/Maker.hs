@@ -1,5 +1,5 @@
 {-# LANGUAGE RecordWildCards #-}
-{-# OPTIONS_GHC -fno-cse -fno-warn-unused-binds -fno-warn-missing-fields #-}
+{-# OPTIONS_GHC -fno-cse -fno-warn-unused-binds #-}
 module System.Console.CmdArgs.Test.Implicit.Maker where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.Console.CmdArgs

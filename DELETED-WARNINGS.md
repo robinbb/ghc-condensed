@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**12 warning flags deleted.**
+**13 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -245,6 +245,22 @@ The entries below are alphabetical. For each flag it gives:
 - Notes: Two `module` items, `T(..)` beside `module M`, or a class beside
   its associated type still pass (`dupExport_ok`). A pragma or `-w` hides
   a site from the logs: `external-packages/typecheck.rb` forces the flags.
+
+`-Wmissing-fields`
+
+- Deleted: 2026-12-08.
+- Now: Error, no flag.
+- Codes: GHC-20125, `TcRnMissingFields` (a record construction that leaves a
+  lazy field uninitialised, `C {..}` with a field not in scope, `C {}` of a
+  constructor with fields), an error with the warning's message; a missing
+  strict field was already GHC-95909.
+- Groups: `-Wdefault`.
+- Files: compiler 5, testsuite 24, docs 1, `build-warnings/` 1, CLAUDE.md;
+  corpus 31.
+- Lines: +133 −116, net +17.
+- Notes: A field the program never forces is written out as `error`, what
+  the thunk was (a `QuasiQuoter` with only `quoteExp`). A test of the
+  missing field's bottom (`RecConError`) cannot be written here.
 
 ## Changed defaults
 

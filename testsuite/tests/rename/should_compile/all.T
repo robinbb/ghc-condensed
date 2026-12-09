@@ -117,7 +117,7 @@ test('mc11', normal, compile, [''])
 test('mc12', normal, compile, [''])
 test('T2436', [], multimod_compile, ['T2436', '-v0'])
 test('T5331', normal, compile, [''])   # Unused tyvar warnings
-test('T5334', normal, compile, [''])   # Unused tyvar warnings
+test('T5334', normal, compile_fail, [''])   # Unused tyvar warnings
 test('T5306', [], multimod_compile, ['T5306', '-v0'])
 test('T5592', [], multimod_compile_and_run, ['T5592', '-v0'])
 test('T5867', [], multimod_compile, ['T5867', '-v0'])

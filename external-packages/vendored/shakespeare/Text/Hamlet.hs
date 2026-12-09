@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE TemplateHaskell #-}
-{-# OPTIONS_GHC -fno-warn-missing-fields #-}
 module Text.Hamlet
     ( -- * Plain HTML
       Html
@@ -435,6 +434,9 @@ hamletWithSettings :: Q HamletRules -> HamletSettings -> QuasiQuoter
 hamletWithSettings hr set =
     QuasiQuoter
         { quoteExp = hamletFromString hr set
+        , quotePat = error "hamletWithSettings: not a pattern quoter"
+        , quoteType = error "hamletWithSettings: not a type quoter"
+        , quoteDec = error "hamletWithSettings: not a declaration quoter"
         }
 
 data HamletRules = HamletRules

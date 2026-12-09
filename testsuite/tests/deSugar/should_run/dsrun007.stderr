@@ -1,8 +1,6 @@
-dsrun007: Uncaught exception ghc-internal:GHC.Internal.Control.Exception.Base.RecConError:
-
-dsrun007.hs:9:23-25: Missing field in record construction 
-
-
-HasCallStack backtrace:
-  throw, called at libraries/ghc-internal/src/GHC/Internal/Control/Exception/Base.hs:432:30 in ghc-internal:GHC.Internal.Control.Exception.Base
+dsrun007.hs:9:23: error: [GHC-20125]
+    • Fields of ‘C’ not initialised
+    • In the first argument of ‘unpick’, namely ‘(C {})’
+      In the first argument of ‘print’, namely ‘(unpick (C {}))’
+      In the expression: print (unpick (C {}))
 

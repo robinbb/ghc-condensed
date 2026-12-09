@@ -2030,6 +2030,13 @@ packages:
     matches of Text/IndentToBrace.hs, Text/Internal/CssCommon.hs,
     Text/Shakespeare/I18N.hs get an error alternative.
     Later hunk: an unused package is an error in this compiler, so the library loses ghc-prim, which no module of it imports; the test-suite 'test' loses bytestring, directory, exceptions, ghc-prim, process, time, transformers, which no module of it imports
+    Later hunk: an uninitialised record field is an error in this compiler,
+    so the 21 quoters that gave only quoteExp (20 of the library, the test
+    suite's Quoter.hs) get pattern, type and declaration quoters that call
+    error, defaultShakespeareSettings sets toBuilder, wrap and unwrap to
+    error calls, the fields each language's settings fill, and the two
+    Cassius modules import fromString for the new literals under
+    OverloadedStrings.
 - name: ShellCheck
   version: 0.11.0
   tier: 1
@@ -4421,6 +4428,9 @@ packages:
     spaces, since this compiler rejects a prefix or tight infix dot outside
     OverloadedRecordDot.
     Later hunk: an unused package is an error in this compiler, so the library loses mtl, which no module of it imports
+    Later hunk: an uninitialised record field is an error in this compiler,
+    so toHappstackRequest in FastCGI.hs sets rqSecure to an error call, the
+    field a CGI request never had.
 - name: happstack-hamlet
   version: 7.0.4
   tier: 2
@@ -5134,6 +5144,9 @@ packages:
     fail is an error in this compiler, so the matches of
     Language/Javascript/JMacro/Base.hs get an error alternative.
     Later hunk: an unused package is an error in this compiler, so the library loses bytestring, haskell-src-exts, unordered-containers, which no module of it imports
+    Later hunk: an uninitialised record field is an error in this compiler,
+    so the jmacro and jmacroE quoters of Language.Javascript.JMacro.QQ get
+    type and declaration quoters that call error.
 - name: json
   version: '0.11'
   tier: 2
@@ -7353,6 +7366,9 @@ packages:
     can fail is an error in this compiler, so the matches of
     test/YesodCoreTest/LiteApp.hs get an error alternative.
     Later hunk: an unused package is an error in this compiler, so the library loses data-default, random, which no module of it imports
+    Later hunk: an uninitialised record field is an error in this compiler,
+    so parseRoutes and parseRoutesNoCheck in Yesod.Routes.Parse get pattern,
+    type and declaration quoters that call error.
 - name: yesod-form
   version: 1.7.11
   tier: 2
@@ -8066,6 +8082,10 @@ packages:
     sdist: xml-hamlet-0.5.0.3
   note: no source repository listed
   tests: false
+  patched: >-
+    an uninitialised record field is an error in this compiler, so the xml
+    quoter of Text.Hamlet.XML gets pattern, type and declaration quoters
+    that call error.
 - name: yesod-static
   version: 1.6.1.3
   tier: 3

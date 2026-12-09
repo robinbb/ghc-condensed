@@ -1,24 +1,14 @@
-{-# OPTIONS_GHC -Wall
-                -Werror=missing-fields #-}
+{-# OPTIONS_GHC -Wall -Werror=missing-signatures #-}
 
 module Werror03 where
 
 import Prelude (fromInteger)
 
 import Data.Int (Int)
-import Text.Show (Show)
-import System.IO (print)
 
-data Rec = Rec
-  { f1 :: Int
-  , f2 :: Int
-  } deriving (Show)
+-- unused argument: a -Wall warning, still a warning
+sInt :: Int -> Int
+sInt s = 1
 
-data S = C1 Int | C2 Int
-
--- incomplete pattern
-sInt s = case s of
-           C1 i -> i
-
--- missing field
-printRec = print Rec{ f1 = 1 }
+-- missing signature: a -Wall warning, fatal under -Werror=missing-signatures
+two = 2 :: Int

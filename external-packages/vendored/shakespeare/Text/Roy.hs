@@ -1,6 +1,5 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -fno-warn-missing-fields #-}
 -- | A Shakespearean module for Roy, introducing type-safe,
 -- compile-time variable and url interpolation. It is exactly the same as
 -- "Text.Julius", except that the template is first compiled to Javascript with
@@ -47,6 +46,7 @@ module Text.Roy
 #endif
     ) where
 
+import Prelude (error)
 import Control.Monad ((>>=))
 
 import Data.Maybe (Maybe(Just))
@@ -87,6 +87,9 @@ roy :: QuasiQuoter
 roy = QuasiQuoter { quoteExp = \s -> do
     rs <- roySettings
     quoteExp (shakespeare rs) s
+    , quotePat = error "roy: not a pattern quoter"
+    , quoteType = error "roy: not a type quoter"
+    , quoteDec = error "roy: not a declaration quoter"
     }
 
 -- | Read in a Roy template file. This function reads the file once, at

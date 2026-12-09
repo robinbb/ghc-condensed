@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -fno-warn-missing-fields #-}
 module Quoter (quote, quoteFile, quoteFileReload) where
 
 import System.IO (FilePath)
@@ -8,6 +7,7 @@ import Language.Haskell.TH.Syntax
 import Language.Haskell.TH.Quote (QuasiQuoter (..))
 
 #ifdef TEST_COFFEE
+import Prelude (error)
 import Text.Coffee
 import Text.Coffee (coffeeSettings)
 import Text.Shakespeare (shakespeare)
@@ -30,6 +30,9 @@ translate [] = []
 quote = QuasiQuoter { quoteExp = \s -> do
     rs <- coffeeSettings
     quoteExp (shakespeare rs) (translate s)
+    , quotePat = error "quote: not a pattern quoter"
+    , quoteType = error "quote: not a type quoter"
+    , quoteDec = error "quote: not a declaration quoter"
     }
 
 quoteFile = coffeeFile

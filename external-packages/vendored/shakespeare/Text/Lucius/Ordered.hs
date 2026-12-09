@@ -2,7 +2,6 @@
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE QuasiQuotes #-}
-{-# OPTIONS_GHC -fno-warn-missing-fields #-}
 
 -- | This module is the twin brother of module Text.Lucius.
 -- The difference is that these parsers preserv the given order of attributes and mixin blocks.

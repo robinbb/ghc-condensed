@@ -3,7 +3,6 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -fno-warn-missing-fields #-}
 -- | A Shakespearean module for Javascript templates, introducing type-safe,
 -- compile-time variable and url interpolation.--
 --
@@ -46,7 +45,7 @@ module Text.Julius
 
 import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (error, fromInteger)
 
 import Data.List (foldr, length, replicate, (++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -216,6 +215,9 @@ js, julius :: QuasiQuoter
 js = QuasiQuoter { quoteExp = \s -> do
     rs <- javascriptSettings
     quoteExp (shakespeare rs) s
+    , quotePat = error "js: not a pattern quoter"
+    , quoteType = error "js: not a type quoter"
+    , quoteDec = error "js: not a declaration quoter"
     }
 
 julius = js

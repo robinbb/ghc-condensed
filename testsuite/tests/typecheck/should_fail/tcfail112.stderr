@@ -1,4 +1,4 @@
-tcfail112.hs:13:6: warning: [GHC-20125] [-Wmissing-fields (in -Wdefault)]
+tcfail112.hs:13:6: error: [GHC-20125]
     • Fields of ‘S’ not initialised:
         x :: Int
     • In the expression: S {}
@@ -16,7 +16,7 @@ tcfail112.hs:14:6: error: [GHC-95909]
     • In the expression: S {x = 3}
       In an equation for ‘s2’: s2 = S {x = 3}
 
-tcfail112.hs:15:6: warning: [GHC-20125] [-Wmissing-fields (in -Wdefault)]
+tcfail112.hs:15:6: error: [GHC-20125]
     • Fields of ‘S’ not initialised:
         x :: Int
     • In the expression: S {y = 3}
@@ -27,7 +27,7 @@ tcfail112.hs:16:6: error: [GHC-95909]
     • In the expression: T {}
       In an equation for ‘t’: t = T {}
 
-tcfail112.hs:17:6: warning: [GHC-20125] [-Wmissing-fields (in -Wdefault)]
+tcfail112.hs:17:6: error: [GHC-20125]
     • Fields of ‘U’ not initialised
     • In the expression: U {}
       In an equation for ‘u’: u = U {}

@@ -1653,8 +1653,9 @@ data TcRnMessage where
     -> TyCon -- ^ Record type
     -> TcRnMessage
 
-  {-| TcRnMissingFields is a warning controlled by -Wmissing-fields occurring
-      when the intialisation of a record is missing one or more (lazy) fields.
+  {-| TcRnMissingFields is an error with no flag (the warning of
+      -Wmissing-fields, a flag this fork deletes) that occurs when the
+      initialisation of a record is missing one or more (lazy) fields.
 
       Example(s):
       data Rec = Rec { a :: Int, b :: String, c :: Bool }

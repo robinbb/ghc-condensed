@@ -1,6 +1,5 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -fno-warn-missing-fields #-}
 -- | A Shakespearean module for CoffeeScript, introducing type-safe,
 -- compile-time variable and url interpolation. It is exactly the same as
 -- "Text.Julius", except that the template is first compiled to Javascript with
@@ -60,6 +59,7 @@ module Text.Coffee
 #endif
     ) where
 
+import Prelude (error)
 import Control.Monad ((>>=))
 
 import Data.Maybe (Maybe(Just))
@@ -97,6 +97,9 @@ coffee :: QuasiQuoter
 coffee = QuasiQuoter { quoteExp = \s -> do
     rs <- coffeeSettings
     quoteExp (shakespeare rs) s
+    , quotePat = error "coffee: not a pattern quoter"
+    , quoteType = error "coffee: not a type quoter"
+    , quoteDec = error "coffee: not a declaration quoter"
     }
 
 -- | Read in a CoffeeScript template file. This function reads the file once, at

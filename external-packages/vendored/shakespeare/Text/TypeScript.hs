@@ -1,6 +1,5 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -fno-warn-missing-fields #-}
 -- | A Shakespearean module for TypeScript, introducing type-safe,
 -- compile-time variable and url interpolation. It is exactly the same as
 -- "Text.Julius", except that the template is first compiled to Javascript with
@@ -69,6 +68,7 @@ module Text.TypeScript
 #endif
     ) where
 
+import Prelude (error)
 import Control.Monad ((>>=))
 
 import Data.Maybe (Maybe(Just, Nothing))
@@ -121,6 +121,9 @@ tsc :: QuasiQuoter
 tsc = QuasiQuoter { quoteExp = \s -> do
     rs <- typeScriptSettings
     quoteExp (shakespeare rs) s
+    , quotePat = error "tsc: not a pattern quoter"
+    , quoteType = error "tsc: not a type quoter"
+    , quoteDec = error "tsc: not a declaration quoter"
     }
 
 -- | Read inline, quasiquoted TypeScript with jsx
@@ -128,6 +131,9 @@ tscJSX :: QuasiQuoter
 tscJSX = QuasiQuoter { quoteExp = \s -> do
     rs <- typeScriptJSXSettings
     quoteExp (shakespeare rs) s
+    , quotePat = error "tscJSX: not a pattern quoter"
+    , quoteType = error "tscJSX: not a type quoter"
+    , quoteDec = error "tscJSX: not a declaration quoter"
     }
 
 -- | Read in a TypeScript template file. This function reads the file once, at

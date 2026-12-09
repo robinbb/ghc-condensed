@@ -38,11 +38,11 @@ OptionParser.new do |o|
   o.on('--code C') { |c| codes << c }
   o.on('--jobs N', Integer) { |n| jobs = n }
 end.parse!(ARGV)
-ghc, repo, out = ARGV
+ghc, repo, out = ARGV.map { |a| File.expand_path(a) }
 abort 'sweep.rb --flag F... --code C... GHC REPO OUTDIR [--jobs N]' unless ghc && repo && out && !flags.empty? && !codes.empty?
 FileUtils.mkdir_p(out)
 alt = flags.join('|')
-HIDE = /(?<=\s|^)(?:-W(?:no-|error=|warn=|no-error=)?(?:#{alt})|-f(?:no-)?warn-(?:#{alt}))(?=\s|$)/
+HIDE = /(?<=\s|^)(?:-W(?:no-|error=|warn=|no-error=)?(?:#{alt})|-f(?:no-)?warn-(?:#{alt}))(?=\s|#|$)/
 CODE = /\A(\S+?):(\d+):(\d+)(?:-\d+)?: (?:warning|error): \[GHC-(#{codes.join('|')})\]/
 DROP = /\A-(O\d?|rtsopts|threaded|fllvm|with-rtsopts.*|funbox-strict-fields|v0|c|o|fforce-recomp|fno-code|ddump-.*|dsuppress-.*|haddock|prof|fprof-.*|dynamic|static|shared|fPIC|no-link|outputdir|hidir|odir|osuf|hisuf|package-db|hide-all-packages|fplugin.*|W(?:no-|error=|warn=|no-error=)?(?:#{alt})|f(?:no-)?warn-(?:#{alt})|w|Werror|Wall|Wextra|W)\z/
 FORCED = ['-w'] + flags.map { |f| "-W#{f}" }

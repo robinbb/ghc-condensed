@@ -2134,7 +2134,7 @@ instance Diagnostic TcRnMessage where
     TcRnAmbiguousRecordUpdate{}
       -> WarningWithFlag Opt_WarnAmbiguousFields
     TcRnMissingFields{}
-      -> WarningWithFlag Opt_WarnMissingFields
+      -> ErrorWithoutFlag
     TcRnFieldUpdateInvalidType{}
       -> ErrorWithoutFlag
     TcRnMissingStrictFields{}

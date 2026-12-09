@@ -1,7 +1,7 @@
 
 -- The code below intentionally triggers some GHC warnings, so these
 -- warnings are turned off.
-{-# OPTIONS_GHC -fno-warn-missing-methods -fno-warn-missing-fields #-}
+{-# OPTIONS_GHC -fno-warn-missing-methods #-}
 
 -- | Tests of the functions in "Test.ChasingBottoms.IsBottom".
 --

@@ -1,6 +1,5 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# OPTIONS_GHC -fno-warn-missing-fields #-}
 -- | A Shakespearean module for general text processing, introducing type-safe,
 -- compile-time variable interpolation.
 --
@@ -44,7 +43,7 @@ module Text.Shakespeare.Text
     ) where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger)
+import Prelude (error, fromInteger)
 
 import Data.List (drop, filter, map, reverse)
 import Data.Bool (Bool(True))
@@ -106,6 +105,9 @@ stext =
     render <- [|toLazyText|]
     rendered <- shakespeareFromString rs { justVarInterpolation = True } s
     return (render `AppE` rendered)
+    , quotePat = error "stext: not a pattern quoter"
+    , quoteType = error "stext: not a type quoter"
+    , quoteDec = error "stext: not a declaration quoter"
     }
 
 lt, st, text, lbt, sbt :: QuasiQuoter
@@ -117,11 +119,17 @@ st =
     render <- [|TL.toStrict . toLazyText|]
     rendered <- shakespeareFromString rs { justVarInterpolation = True } s
     return (render `AppE` rendered)
+    , quotePat = error "st: not a pattern quoter"
+    , quoteType = error "st: not a type quoter"
+    , quoteDec = error "st: not a declaration quoter"
     }
 
 text = QuasiQuoter { quoteExp = \s -> do
     rs <- settings
     quoteExp (shakespeare rs) $ filter (/='\r') s
+    , quotePat = error "text: not a pattern quoter"
+    , quoteType = error "text: not a type quoter"
+    , quoteDec = error "text: not a declaration quoter"
     }
 
 dropBar :: [TL.Text] -> [TL.Text]
@@ -136,6 +144,9 @@ lbt =
     render <- [|TL.unlines . dropBar . TL.lines . toLazyText|]
     rendered <- shakespeareFromString rs { justVarInterpolation = True } s
     return (render `AppE` rendered)
+    , quotePat = error "lbt: not a pattern quoter"
+    , quoteType = error "lbt: not a type quoter"
+    , quoteDec = error "lbt: not a declaration quoter"
     }
 
 sbt = 
@@ -144,6 +155,9 @@ sbt =
     render <- [|TL.toStrict . TL.unlines . dropBar . TL.lines . toLazyText|]
     rendered <- shakespeareFromString rs { justVarInterpolation = True } s
     return (render `AppE` rendered)
+    , quotePat = error "sbt: not a pattern quoter"
+    , quoteType = error "sbt: not a type quoter"
+    , quoteDec = error "sbt: not a declaration quoter"
     }
 
 textFile :: FilePath -> Q Exp
@@ -195,6 +209,9 @@ codegen =
     render <- [|toLazyText|]
     rendered <- shakespeareFromString rs { justVarInterpolation = True } s
     return (render `AppE` rendered)
+    , quotePat = error "codegen: not a pattern quoter"
+    , quoteType = error "codegen: not a type quoter"
+    , quoteDec = error "codegen: not a declaration quoter"
     }
 
 -- | Generates strict Text
@@ -207,6 +224,9 @@ codegenSt =
     render <- [|TL.toStrict . toLazyText|]
     rendered <- shakespeareFromString rs { justVarInterpolation = True } s
     return (render `AppE` rendered)
+    , quotePat = error "codegenSt: not a pattern quoter"
+    , quoteType = error "codegenSt: not a type quoter"
+    , quoteDec = error "codegenSt: not a declaration quoter"
     }
 
 codegenFileReload :: FilePath -> Q Exp

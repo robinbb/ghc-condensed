@@ -1,5 +1,4 @@
 {-# LANGUAGE ConstraintKinds, RecordWildCards #-}
-{-# OPTIONS_GHC -Wno-missing-fields #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module     : Algebra.Graph.Test.API

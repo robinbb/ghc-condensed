@@ -16,7 +16,7 @@ Use ``-W⟨wflag⟩`` to turn on an individual warning or a collection, or use
 Use ``-Werror`` to make all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to
 make a specific warning into an error. Reverse this with ``-Wwarn`` to make all
 warnings non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Twelve former warnings are plain errors in this compiler and have no
+Thirteen former warnings are plain errors in this compiler and have no
 flag: an unused import (see :ref:`unused imports <unused-imports>`), a
 dodgy import (see :ref:`dodgy imports <dodgy-imports>`), a dodgy export
 (see :ref:`dodgy exports <dodgy-exports>`), a duplicate export (see
@@ -30,8 +30,10 @@ unused local binding (see
 (see :ref:`inaccessible code <inaccessible-code>`), a redundant
 pattern match (see :ref:`overlapping patterns <overlapping-patterns>`),
 a pattern binding that binds no variable (see
-:ref:`unused pattern bindings <unused-pattern-binds>`) and a pattern
-match that can fail (see :ref:`incomplete patterns <incomplete-patterns>`).
+:ref:`unused pattern bindings <unused-pattern-binds>`), a pattern
+match that can fail (see :ref:`incomplete patterns <incomplete-patterns>`)
+and a record construction that leaves a field out (see
+:ref:`missing fields <missing-fields>`).
 A module that fails to compile still reports its warnings, beside the
 errors; GHC used to drop them. One warning keeps its flag but is an
 error unless told otherwise: :ghc-flag:`-Wunused-packages` is on and
@@ -74,7 +76,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wderiving-defaults`
         * :ghc-flag:`-Woverflowed-literals`
         * :ghc-flag:`-Wempty-enumerations`
-        * :ghc-flag:`-Wmissing-fields`
         * :ghc-flag:`-Wmissing-methods`
         * :ghc-flag:`-Wwrong-do-bind`
         * :ghc-flag:`-Wsimplifiable-class-constraints`
@@ -1156,23 +1157,22 @@ alternative: ::
     enabled, the compiler will suggest turning on the
     :extension:`DerivingStrategies` extension.
 
-.. ghc-flag:: -Wmissing-fields
-    :shortdesc: warn when fields of a record are uninitialised
-    :type: dynamic
-    :reverse: -Wno-missing-fields
-    :category:
+.. _missing-fields:
 
-    :since: at least 5.04
+.. index::
+   single: missing fields
+   single: fields, missing
 
-    .. index::
-       single: missing fields, warning
-       single: fields, missing
-
-    This option is on by default, and warns you whenever the
-    construction of a labelled field constructor isn't complete, missing
-    initialisers for one or more fields. While not an error (the missing
-    fields are initialised with bottoms), it is often an indication of a
-    programmer error.
+A record construction that leaves a field uninitialised is an error in
+this compiler, not a warning, and there is no flag for it:
+``-Wmissing-fields`` and its ``-Wno-``, ``-Werror=`` and ``-Wwarn=``
+forms no longer exist. ``C { f = e }`` must give every field of ``C``,
+``C {..}`` under :extension:`RecordWildCards` must have every field in
+scope, and ``C {}`` is accepted only for a constructor with no fields;
+omitting a strict field was always an error. GHC filled a missing lazy
+field with a thunk that raised ``RecConError`` when forced; a field the
+program never forces is written out as ``error "..."``, which is what it
+was.
 
 .. ghc-flag:: -Wmissing-export-lists
     :shortdesc: warn when a module declaration does not explicitly list all

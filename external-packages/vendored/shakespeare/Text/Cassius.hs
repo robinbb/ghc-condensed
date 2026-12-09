@@ -1,7 +1,6 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell #-}
-{-# OPTIONS_GHC -fno-warn-missing-fields #-}
 
 module Text.Cassius
     ( -- * Datatypes
@@ -39,11 +38,12 @@ module Text.Cassius
     , cassiusUsedIdentifiers
     ) where
 
+import Prelude (error)
 import Control.Monad ((>>=))
 
 import Data.Bool (Bool(True))
 import Data.Function ((.))
-import Data.String (String)
+import Data.String (String, fromString)
 import System.IO (FilePath)
 
 import Language.Haskell.TH.Quote (QuasiQuoter (..))
@@ -58,7 +58,12 @@ import Text.Shakespeare (VarType)
 import Text.Shakespeare.Base
 
 cassius :: QuasiQuoter
-cassius = QuasiQuoter { quoteExp = quoteExp Lucius.lucius . i2b }
+cassius = QuasiQuoter
+    { quoteExp = quoteExp Lucius.lucius . i2b
+    , quotePat = error "cassius: not a pattern quoter"
+    , quoteType = error "cassius: not a type quoter"
+    , quoteDec = error "cassius: not a declaration quoter"
+    }
 
 cassiusFile :: FilePath -> Q Exp
 cassiusFile fp = do
@@ -82,4 +87,7 @@ cassiusUsedIdentifiers = cssUsedIdentifiers True (parseTopLevels Unordered)
 cassiusMixin :: QuasiQuoter
 cassiusMixin = QuasiQuoter
     { quoteExp = quoteExp Lucius.luciusMixin . i2bMixin
+    , quotePat = error "cassiusMixin: not a pattern quoter"
+    , quoteType = error "cassiusMixin: not a type quoter"
+    , quoteDec = error "cassiusMixin: not a declaration quoter"
     }

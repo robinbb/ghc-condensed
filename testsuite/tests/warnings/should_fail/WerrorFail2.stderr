@@ -1,18 +1,6 @@
-WerrorFail2.hs:20:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
-    Top-level binding with no type signature: sInt :: S -> Int
+WerrorFail2.hs:11:6: warning: [GHC-40910] [-Wunused-matches (in -Wextra)]
+    Defined but not used: ‘s’
 
-WerrorFail2.hs:20:10: error: [GHC-62161]
-    Pattern match(es) are non-exhaustive
-    In a case alternative: Patterns of type ‘S’ not matched: C2 _
-
-WerrorFail2.hs:24:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
-    Top-level binding with no type signature:
-      printRec :: GHC.Internal.Types.IO ()
-
-WerrorFail2.hs:24:18: error: [GHC-20125] [-Wmissing-fields (in -Wdefault), Werror=missing-fields]
-    • Fields of ‘Rec’ not initialised:
-        f2 :: Int
-    • In the first argument of ‘print’, namely ‘Rec {f1 = 1}’
-      In the expression: print Rec {f1 = 1}
-      In an equation for ‘printRec’: printRec = print Rec {f1 = 1}
+WerrorFail2.hs:14:1: error: [GHC-38417] [-Wmissing-signatures (in -Wall), Werror=missing-signatures]
+    Top-level binding with no type signature: two :: Int
 

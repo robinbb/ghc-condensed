@@ -4,7 +4,6 @@
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DeriveLift #-}
-{-# OPTIONS_GHC -fno-warn-missing-fields #-}
 -- | NOTE: This module should be considered internal, and will be hidden in
 -- future releases.
 module Text.Shakespeare
@@ -155,6 +154,9 @@ defaultShakespeareSettings = ShakespeareSettings {
   , justVarInterpolation = False
   , preConversion = Nothing
   , modifyFinalValue = Nothing
+  , toBuilder = error "defaultShakespeareSettings: toBuilder is set per language"
+  , wrap = error "defaultShakespeareSettings: wrap is set per language"
+  , unwrap = error "defaultShakespeareSettings: unwrap is set per language"
 }
 
 instance Lift ShakespeareSettings where
@@ -370,7 +372,12 @@ contentsToShakespeare rs a = do
                 else derefToExp [] d `AppE` VarE r
 
 shakespeare :: ShakespeareSettings -> QuasiQuoter
-shakespeare r = QuasiQuoter { quoteExp = shakespeareFromString r }
+shakespeare r = QuasiQuoter
+    { quoteExp = shakespeareFromString r
+    , quotePat = error "shakespeare: not a pattern quoter"
+    , quoteType = error "shakespeare: not a type quoter"
+    , quoteDec = error "shakespeare: not a declaration quoter"
+    }
 
 shakespeareFromString :: ShakespeareSettings -> String -> Q Exp
 shakespeareFromString r str = do

@@ -7,16 +7,22 @@
 # strip then removes). The command is rebuilt from the plan (the
 # dependencies, by unit id), the dist (cabal_macros.h, the generated
 # modules) and the cabal file's library stanza (source dirs, extensions,
-# cpp options, include dirs, modules); conditionals are taken as true and
-# a listed module without a source is dropped. Every warning and error
+# cpp options, include dirs, modules); a conditional is taken as true, an
+# `os`, `arch` or `impl(ghc ..)` one evaluated for this machine and the
+# plan's compiler, and a listed module without a source is dropped. Every warning and error
 # the compiler prints is listed with its first line of detail; under -w
-# the warnings are those of the forced flags.
+# the warnings are those of the forced flags. A module whose OPTIONS_GHC
+# pragma says `-w` or names a forced flag is typechecked through a copy
+# with that mention dropped, in a directory searched before the sources,
+# since a pragma applies after the command line.
 #
-#   ruby external-packages/typecheck.rb DIST PROJECT|- PKG FLAG...
+#   ruby external-packages/typecheck.rb DIST PROJECT|- PKG[:COMP] FLAG...
 #
 # DIST is a corpus dist, PROJECT one of its projects (libtests, cabal,
 # purescript) or `-` for the main root, PKG the package name in that
-# plan, and FLAG a warning flag to force (`-Wdodgy-exports`). The
+# plan, COMP its library (the default), `lib:NAME` (a sub-library),
+# `test:NAME` or `exe:NAME` as the plan configured it, and FLAG a warning flag to force
+# (`-Wdodgy-exports`). The
 # compiler is the dist's (the built stage 1). Run from the repository
 # root; the output is kept under _build-work/typecheck/.
 require 'json'
@@ -25,32 +31,83 @@ require 'fileutils'
 
 R = File.expand_path('..', __dir__)
 GHC = File.join(R, '_build-lateccs/stage1/bin/ghc')
-dist, project, pkg, *flags = ARGV
-abort 'typecheck.rb DIST PROJECT|- PKG FLAG...' unless dist && project && pkg && !flags.empty?
+dist, project, spec, *flags = ARGV
+abort 'typecheck.rb DIST PROJECT|- PKG[:COMP] FLAG...' unless dist && project && spec && !flags.empty?
+pkg, comp = spec.split(':', 2)
+comp ||= 'lib'
 dist = File.expand_path(dist)
 root = project == '-' ? dist : File.join(dist, 'projects', project)
 plan = JSON.parse(File.read(File.join(root, 'cache', 'plan.json')))
 db = Dir.glob(File.join(root, 'packagedb', 'ghc-*')).first or abort 'no packagedb'
-unit = plan['install-plan'].find { |u| u['pkg-name'] == pkg && u['component-name'] == 'lib' && u['type'] == 'configured' }
-abort "no configured library for #{pkg} in #{root}" unless unit
+# a component is its own unit, or one entry of a per-package unit's
+# `components` (a package with a custom setup)
+unit = plan['install-plan'].find do |u|
+  u['pkg-name'] == pkg && u['type'] == 'configured' &&
+    (u['component-name'] == comp || (u['components'] || {}).key?(comp))
+end
+abort "no configured #{comp} for #{pkg} in #{root}" unless unit
+depends = unit['components'] ? unit['components'][comp]['depends'] : unit['depends']
+cname = comp == 'lib' ? nil : comp.split(':', 2)[1]
 src = unit['pkg-src']['path']
 distdir = unit['dist-dir']
 cabal = Dir.glob(File.join(src, '*.cabal')).first or abort "no cabal file in #{src}"
 
-# ---- the library stanza's fields, conditionals included --------------------
+# ---- the stanza's fields, conditionals included ---------------------------
 lines = File.read(cabal).lines.map(&:chomp)
-start = lines.index { |l| l =~ /\Alibrary\s*\z/i }
+stanza = case comp
+         when 'lib' then /\Alibrary\s*\z/i
+         when /\Alib:(.*)\z/ then /\Alibrary\s+#{Regexp.escape(Regexp.last_match(1))}\s*\z/i
+         when /\Atest:(.*)\z/ then /\Atest-suite\s+#{Regexp.escape(Regexp.last_match(1))}\s*\z/i
+         when /\Aexe:(.*)\z/ then /\Aexecutable\s+#{Regexp.escape(Regexp.last_match(1))}\s*\z/i
+         else abort "component #{comp}: lib, lib:NAME, test:NAME or exe:NAME"
+         end
+start = lines.index { |l| l =~ stanza }
 stop = lines.size
 if start
   stop = ((start + 1)...lines.size).find { |i| lines[i] =~ /\A[A-Za-z]/ && lines[i] !~ /\A[A-Za-z-]+\s*:/ } || lines.size
+elsif comp != 'lib'
+  abort "no #{comp} stanza in #{cabal}"
 else
   start = -1
   stop = lines.index { |l| l =~ /\A(library|executable|test-suite|benchmark|flag|source-repository|common)\b/i } || lines.size
+end
+compiler_version = plan['compiler-id'].to_s[/\Aghc-([0-9.]+)/, 1].to_s.split('.').map(&:to_i)
+holds_here = lambda do |expr|
+  e = expr.strip
+  neg = e.start_with?('!')
+  e = e.sub(/\A!\s*/, '')
+  v = case e
+      when /\Aos\s*\(\s*([A-Za-z0-9_-]+)\s*\)\z/i then Regexp.last_match(1).downcase == 'linux'
+      when /\Aarch\s*\(\s*([A-Za-z0-9_-]+)\s*\)\z/i then Regexp.last_match(1).downcase == 'x86_64'
+      when /\Aimpl\s*\(\s*ghc\s*(==|>=|<=|>|<|\^>=)\s*([0-9.]+)\s*\)\z/i
+        op = Regexp.last_match(1)
+        want = Regexp.last_match(2).split('.').map(&:to_i)
+        c = compiler_version <=> want
+        case op
+        when '==' then compiler_version.first(want.size) == want
+        when '>=' then c >= 0
+        when '>' then c > 0
+        when '<=' then c <= 0
+        when '<' then c < 0
+        else c >= 0 && (compiler_version <=> [want[0], want[1].to_i + 1]) < 0
+        end
+      end
+  v.nil? ? nil : (neg ? !v : v)
 end
 fields = Hash.new { |h, k| h[k] = [] }
 i = start + 1
 while i < stop
   l = lines[i]
+  # a condition on the os, the arch or the compiler version that does not
+  # hold here: skip its block (an else block after it is then read like
+  # any other lines); any other condition is taken as true
+  if (c = l.match(/\A(\s*)if\s+(.+?)\s*\z/)) && holds_here.call(c[2]) == false
+    ind = c[1].size
+    j = i + 1
+    j += 1 while j < stop && (lines[j].strip.empty? || lines[j][/\A\s*/].size > ind)
+    i = j
+    next
+  end
   if (m = l.match(/\A\s*([A-Za-z-]+)\s*:(.*)\z/)) && l !~ /\A\s*(if|else)\b/
     name = m[1].downcase
     val = +m[2]
@@ -66,7 +123,7 @@ while i < stop
     i += 1
   end
 end
-words = ->(k) { fields[k].flat_map { |v| v.split(/[\s,]+/) }.reject(&:empty?) }
+words = ->(k) { fields[k].flat_map { |v| v.split(/[\s,]+/) }.map { |w| w.delete('"') }.reject(&:empty?) }
 srcdirs = words.call('hs-source-dirs')
 srcdirs = ['.'] if srcdirs.empty?
 exts = (words.call('default-extensions') + words.call('extensions')).map { |e| "-X#{e}" }
@@ -76,23 +133,54 @@ exts += words.call('ghc-options').select { |o| o.start_with?('-X') }
 cpp = words.call('cpp-options').map { |o| "-optP#{o}" }
 incs = words.call('include-dirs').map { |d| "-I#{File.join(src, d)}" }
 mods = (words.call('exposed-modules') + words.call('other-modules')).uniq
-build = File.join(distdir, 'build')
-autogen = File.join(build, 'autogen')
+build = if cname.nil? then File.join(distdir, 'build')
+        elsif comp.start_with?('lib:') then File.join(distdir, 'build', cname)
+        else File.join(distdir, 'build', cname, "#{cname}-tmp")
+        end
+autogen = cname ? File.join(distdir, 'build', cname, 'autogen') : File.join(build, 'autogen')
+main_is = words.call('main-is').first
+main_file = main_is && srcdirs.map { |d| File.join(src, d, main_is) }.find { |p| File.file?(p) }
 present = mods.select do |m|
   rel = m.tr('.', '/')
   srcdirs.any? { |d| %w[hs lhs hsc].any? { |e| File.file?(File.join(src, d, "#{rel}.#{e}")) } } ||
     File.file?(File.join(build, "#{rel}.hs")) || File.file?(File.join(autogen, "#{rel}.hs"))
 end
-deps = unit['depends'].flat_map { |d| ['-package-id', d] }
-odir = File.join(R, '_build-work', 'typecheck', "#{project}-#{pkg}")
+deps = depends.flat_map { |d| ['-package-id', d] }
+odir = File.join(R, '_build-work', 'typecheck', "#{project}-#{spec.tr(':', '-')}")
 FileUtils.mkdir_p(odir)
-argv = ['--make', '-fno-code', '-fforce-recomp', '-hide-all-packages', '-package-db', db, *deps,
-        *srcdirs.map { |d| "-i#{File.join(src, d)}" }, "-i#{build}", "-i#{autogen}",
-        '-optP-include', "-optP#{File.join(autogen, 'cabal_macros.h')}", "-I#{autogen}", "-I#{build}", *incs,
-        *exts, *cpp, '-w', *flags, '-outputdir', odir, *present]
-o, s = Open3.capture2e(GHC, *argv, chdir: src)
+
+# ---- mirrors of the modules whose pragma would override the flags --------
+names = flags.map { |fl| Regexp.escape(fl.sub(/\A-(?:W|f)(?:no-|error=|warn=|no-error=|warn-|no-warn-)?/, '')) }
+hide = /\s*(?:-w(?=\s|#|$)|-(?:W(?:no-|error=|warn=|no-error=)?|f(?:no-)?warn-)(?:#{names.join('|')})(?=\s|#|$))/
+mirror = File.join(odir, 'mirror')
+abort "refusing to clear #{mirror}" unless mirror.start_with?(File.join(R, '_build-work', 'typecheck') + '/')
+FileUtils.rm_rf(mirror)
+mirrored = []
+present.each do |m|
+  rel = m.tr('.', '/')
+  file = (srcdirs.flat_map { |d| %w[hs lhs].map { |e| File.join(src, d, "#{rel}.#{e}") } } +
+          [File.join(build, "#{rel}.hs"), File.join(autogen, "#{rel}.hs")]).find { |p| File.file?(p) }
+  next unless file
+  lines = File.read(file, encoding: 'UTF-8', invalid: :replace, undef: :replace).lines
+  next unless lines.any? { |l| l =~ /OPTIONS/ && l =~ hide }
+  copy = File.join(mirror, "#{rel}#{File.extname(file)}")
+  FileUtils.mkdir_p(File.dirname(copy))
+  File.write(copy, lines.map { |l| l =~ /OPTIONS/ ? l.gsub(hide, '') : l }.join)
+  mirrored << m
+end
+macros = File.join(autogen, 'cabal_macros.h')
+argv = ['--make', '-fno-code', '-fforce-recomp', '-fkeep-going', '-hide-all-packages', '-package-db', db, *deps,
+        "-i#{mirror}", *srcdirs.map { |d| "-i#{File.join(src, d)}" }, "-i#{build}", "-i#{autogen}",
+        *(File.file?(macros) ? ['-optP-include', "-optP#{macros}"] : []), "-I#{autogen}", "-I#{build}", *incs,
+        *exts, *cpp, '-w', *flags, '-outputdir', odir, *present, *(main_file ? [main_file] : [])]
+# the build tools of the component (a preprocessor such as hspec-discover)
+# are executables the plan built: put their directories on the PATH
+exe_deps = unit["components"] ? unit["components"][comp]["exe-depends"] : unit["exe-depends"]
+bins = plan["install-plan"].select { |u| u["bin-file"] && (exe_deps || []).include?(u["id"]) }.map { |u| File.dirname(u["bin-file"]) }.uniq
+env = bins.empty? ? {} : { "PATH" => (bins + [ENV["PATH"]]).join(":") }
+o, s = Open3.capture2e(env, GHC, *argv, chdir: src)
 File.write(File.join(odir, 'output.txt'), o)
-puts "#{pkg} (#{project}): #{present.size} modules (#{mods.size - present.size} without a source), status #{s.exitstatus}"
+puts "#{spec} (#{project}): #{present.size} modules (#{mods.size - present.size} without a source, #{mirrored.size} mirrored), status #{s.exitstatus}"
 o.lines.each_with_index do |l, k|
   next unless l =~ /: (warning|error): /
   puts l.strip

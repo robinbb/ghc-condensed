@@ -89,6 +89,7 @@ toHappstackRequest rq = do
                    , rqHeaders = cgiHeaders rq
                    , rqBody    = b
                    , rqPeer    = cgiPeer    rq
+                   , rqSecure  = error "rqSecure: not known for a CGI request"
                    }
 
 -- | Lookup a variable in the cgiVars

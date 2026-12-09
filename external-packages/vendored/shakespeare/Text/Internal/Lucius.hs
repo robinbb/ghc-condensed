@@ -2,7 +2,6 @@
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE QuasiQuotes #-}
-{-# OPTIONS_GHC -fno-warn-missing-fields #-}
 
 module Text.Internal.Lucius where
 
@@ -40,7 +39,12 @@ import Control.Arrow (second)
 import Text.Shakespeare (VarType)
 
 luciusWithOrder :: Order -> QuasiQuoter
-luciusWithOrder order = QuasiQuoter { quoteExp = luciusFromString order}
+luciusWithOrder order = QuasiQuoter
+    { quoteExp = luciusFromString order
+    , quotePat = error "luciusWithOrder: not a pattern quoter"
+    , quoteType = error "luciusWithOrder: not a type quoter"
+    , quoteDec = error "luciusWithOrder: not a declaration quoter"
+    }
 
 luciusFromString :: Order -> String -> Q Exp
 luciusFromString order s =
@@ -360,7 +364,12 @@ luciusUsedIdentifiers :: Order -> String -> [(Deref, VarType)]
 luciusUsedIdentifiers order = cssUsedIdentifiers False (parseTopLevels order)
 
 luciusMixinWithOrder :: Order -> QuasiQuoter
-luciusMixinWithOrder order = QuasiQuoter { quoteExp = luciusMixinFromString order}
+luciusMixinWithOrder order = QuasiQuoter
+    { quoteExp = luciusMixinFromString order
+    , quotePat = error "luciusMixinWithOrder: not a pattern quoter"
+    , quoteType = error "luciusMixinWithOrder: not a type quoter"
+    , quoteDec = error "luciusMixinWithOrder: not a declaration quoter"
+    }
 
 luciusMixinFromString :: Order -> String -> Q Exp
 luciusMixinFromString order s' = do
