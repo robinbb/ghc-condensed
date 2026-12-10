@@ -1,26 +1,16 @@
-RecompCompletePragmaB.hs:12:16: warning: [GHC-62161] [-Wincomplete-record-updates (in -Wall)]
+RecompCompletePragmaB.hs:10:16: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a record update:
         Patterns of type ‘T’ not matched:
             MkT _
             MkU _
 
-RecompCompletePragmaB.hs:15:17: warning: [GHC-62161] [-Wincomplete-record-updates (in -Wall)]
-    Pattern match(es) are non-exhaustive
-    In a record update:
-        Patterns of type ‘T’ not matched:
-            MkT _
-            MkU _
+RecompCompletePragmaB.hs:14:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
+    Top-level binding with no type signature: canary :: ()
 
-RecompCompletePragmaB.hs:15:17: warning: [GHC-62161] [-Wincomplete-record-updates (in -Wall)]
-    Pattern match(es) are non-exhaustive
-    In a record update: Patterns of type ‘T’ not matched: P _
+RecompCompletePragmaB.hs:14:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
+    Top-level binding with no type signature: canary :: ()
 
-RecompCompletePragmaB.hs:12:16: warning: [GHC-62161] [-Wincomplete-record-updates (in -Wall)]
-    Pattern match(es) are non-exhaustive
-    In a record update: Patterns of type ‘T’ not matched: Q _
-
-RecompCompletePragmaB.hs:15:17: warning: [GHC-62161] [-Wincomplete-record-updates (in -Wall)]
-    Pattern match(es) are non-exhaustive
-    In a record update: Patterns of type ‘T’ not matched: P _
+RecompCompletePragmaB.hs:14:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
+    Top-level binding with no type signature: canary :: ()
 

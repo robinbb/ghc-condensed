@@ -6,7 +6,7 @@ import Prelude (fromInteger)
 
 import Data.Either (Either(Left, Right), either)
 import Data.Tuple (fst, snd)
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Bool (Bool(False, True), not, otherwise)
 import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord(compare, (<), (<=), (>)), Ordering(EQ, GT, LT))
 import Data.String (String)
@@ -148,7 +148,9 @@ assignGroups p = assignCommon $ p{progModes = map (\m -> m{modeFlags_ = f Nothin
 assignCommon :: Prog_ -> Prog_
 assignCommon p =
     p{progModes = [m{modeFlags_ =
-        [if isFlag_ f && show (flagFlag' f) `elem` com then f{flagGroup = Just commonGroup} else f | f <- modeFlags_ m]}
+        [case f of {Flag_{} | show (flagFlag' f) `elem` com -> f{flagGroup = Just commonGroup}; _ -> f} | f <- modeFlags_ m]}
+        -- the update after a match on Flag_: a record update that may fail
+        -- is an error in this compiler (so below, and in Local)
     | m <- progModes p]}
     where
         com = map head $ filter ((== length (progModes p)) . length) $ group $ sort
@@ -173,7 +175,7 @@ extraFlags :: Prog_ -> Prog_
 extraFlags p = p{progModes = map f $ progModes p}
     where f m = m{modeFlags_ = modeFlags_ m ++ flags}
           grp = if length (progModes p) > 1 then Just commonGroup else Nothing
-          wrap x = def{flagFlag=x, flagExplicit=True, flagGroup=grp}
+          wrap x = Flag_{flagField="", flagFlag=x, flagExplicit=True, flagGroup=grp, flagEnum=def, flagFixup=def}
           flags = changeBuiltin_ (progHelpArg p) (wrap $ flagHelpFormat $ error "flagHelpFormat undefined") ++
                   changeBuiltin_ (progVersionArg p) (wrap $ flagVersion vers) ++
                   [wrap $ flagNumericVersion $ \x -> x{cmdArgsVersion = Just $ unlines v}
@@ -193,8 +195,9 @@ changeBuiltin (Just Builtin_{..}) x = [x
 
 changeBuiltin_ :: Maybe Builtin_ -> Flag_ -> [Flag_]
 changeBuiltin_ Nothing _ = []
-changeBuiltin_ (Just b) x = [x{flagFlag=y, flagGroup = builtinGroup b `mplus` flagGroup' x}
+changeBuiltin_ (Just b) x@Flag_{} = [x{flagFlag=y, flagGroup = builtinGroup b `mplus` flagGroup' x}
     | y <- changeBuiltin (Just b) $ flagFlag' x]
+changeBuiltin_ (Just _) x = error $ "System.Console.CmdArgs.Implicit, unexpected flag: " ++ show x
 
 
 setHelp :: Prog_ -> Mode (CmdArgs Any) -> Mode (CmdArgs Any)
@@ -231,7 +234,8 @@ assignNames x = x{progModes = map f $ namesOn fromMode toMode $ progModes x}
         fromFlagLong x = Names (flagNames $ flagFlag' x) [asName $ fromMaybe (flagField' x) (flagEnum' x) | not $ flagExplicit' x]
         fromFlagShort x = Names ns $ nub [take 1 s | not $ flagExplicit' x, all ((/=) 1 . length) ns, s <- ns]
             where ns = flagNames $ flagFlag' x
-        toFlag xs x = x{flagFlag = (flagFlag' x){flagNames=xs}}
+        toFlag xs x@Flag_{} = x{flagFlag = (flagFlag' x){flagNames=xs}}
+        toFlag _ x = error $ "System.Console.CmdArgs.Implicit, unexpected flag: " ++ show x
 
         f x = x{modeFlags_ = rest ++ namesOn fromFlagShort toFlag (namesOn fromFlagLong toFlag flgs)}
             where (flgs,rest) = partition isFlag_ $ modeFlags_ x

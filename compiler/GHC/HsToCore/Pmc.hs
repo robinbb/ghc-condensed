@@ -616,12 +616,11 @@ reportWarnings dflags report_mode (DsMatchContext kind loc) vars
         maybePutSrcSpanDs l (diagnosticDs (DsInaccessibleRhs kind q))
 
       when exists_u $
-        maybePutSrcSpanDs loc (diagnosticDs (DsNonExhaustivePatterns kind check_type maxPatterns vars unc_examples))
+        maybePutSrcSpanDs loc (diagnosticDs (DsNonExhaustivePatterns kind maxPatterns vars unc_examples))
   where
     flag_i = overlapping kind
-    flag_u = exhaustive dflags kind
+    flag_u = exhaustive kind
     flag_b = redundantBang dflags
-    check_type = exhaustivityCheckType kind
     gen_mode = case report_mode of -- See Note [Case split inhabiting patterns]
       ReportEmptyCase -> CaseSplitTopLevel
       _               -> MinimalCover

@@ -148,8 +148,13 @@ isFlag_ Flag_{} = True
 isFlag_ _ = False
 
 withMode x f = x{modeMode = f $ modeMode x}
-withFlagArg x f = x{flagArg_ = f $ flagArg_' x}
-withFlagFlag x f = x{flagFlag = f $ flagFlag' x}
+-- A record update that may fail is an error in this compiler: each update
+-- below follows a match on the constructor that has the field, and a
+-- flag's default is a constructor application, not an update of def.
+withFlagArg x@Arg_{} f = x{flagArg_ = f $ flagArg_' x}
+withFlagArg x _ = err "flag" $ show x
+withFlagFlag x@Flag_{} f = x{flagFlag = f $ flagFlag' x}
+withFlagFlag x _ = err "flag" $ show x
 
 err x y = error $ "System.Console.CmdArgs.Implicit, unexpected " ++ x ++ ": " ++ y
 errFlag x y = err ("flag (" ++ x ++ ")") y
@@ -182,7 +187,7 @@ mode_ x = err "mode" $ show x
 flag_ :: String -> Capture Ann -> [Flag_]
 flag_ name (Ann Ignore _) = []
 flag_ name (Ann a b) = map (flagAnn a) $ flag_ name b
-flag_ name (Value x) = let (fix,flg) = value_ name x in [def{flagField=name, flagFlag=remap embed reembed flg, flagFixup=fix}]
+flag_ name (Value x) = let (fix,flg) = value_ name x in [Flag_{flagField=name, flagFlag=remap embed reembed flg, flagExplicit=def, flagGroup=def, flagEnum=def, flagFixup=fix}]
 flag_ name x@Ctor{} = flag_ name $ Value $ fromCapture x
 flag_ name (Many xs) = concatMap (enum_ name) xs
 flag_ name x = errFlag name $ show x
@@ -191,7 +196,7 @@ flag_ name x = errFlag name $ show x
 enum_ :: String -> Capture Ann -> [Flag_]
 enum_ name (Ann Ignore _) = []
 enum_ name (Ann a b) = map (flagAnn a) $ enum_ name b
-enum_ name (Value x) = [def{flagField=name, flagFlag = flagNone [] (fmap upd) "", flagEnum=Just $ ctor x}]
+enum_ name (Value x) = [Flag_{flagField=name, flagFlag = flagNone [] (fmap upd) "", flagExplicit=def, flagGroup=def, flagEnum=Just $ ctor x, flagFixup=def}]
     where upd v | not (A.isString x) && A.isList x = setField (name, getField name v `A.append` x) v
                 | otherwise = setField (name,x) v
 enum_ name x@Ctor{} = enum_ name $ Value $ fromCapture x

@@ -55,7 +55,7 @@ instance Diagnostic DsMessage where
       -> mkSimpleDecorated $
            text "Pattern match checker reached its limit of"
              <+> int limit <+> text "models on this match"
-    DsNonExhaustivePatterns kind _flag maxPatterns vars nablas
+    DsNonExhaustivePatterns kind maxPatterns vars nablas
       -> mkSimpleDecorated $
            pprContext False kind (text "are non-exhaustive") $ \_ ->
              case vars of -- See #11245
@@ -252,10 +252,7 @@ instance Diagnostic DsMessage where
     DsOverlappingPatterns{}     -> ErrorWithoutFlag
     DsInaccessibleRhs{}         -> ErrorWithoutFlag
     DsMaxPmCheckModelsReached{} -> ErrorWithoutFlag
-    DsNonExhaustivePatterns _ check_type _ _ _ -> case check_type of
-      ExhaustivityError     -> ErrorWithoutFlag
-      ExhaustivityWarning f -> WarningWithFlag f
-      NoExhaustivityCheck   -> WarningWithoutFlag
+    DsNonExhaustivePatterns{}   -> ErrorWithoutFlag
     DsTopLevelBindsNotAllowed{}                 -> ErrorWithoutFlag
     DsUselessSpecialisePragma{}                 -> WarningWithFlag Opt_WarnUselessSpecialisations
     DsOrphanRule{}                              -> WarningWithFlag Opt_WarnOrphans

@@ -671,9 +671,10 @@ withGhc' libDir needHieFiles flags ghcActs = runGhc (Just libDir) $ do
 
     dynflags' <- parseGhcFlags logger default_dflags
 
-    -- Disable pattern match warnings because they can be very expensive to
-    -- check, set optimization level to 0 for fastest compilation.
-    let dynflags'' = unsetPatternMatchWarnings $ updOptLevel 0 dynflags'
+    -- Set optimization level to 0 for fastest compilation. (The pattern
+    -- match checker's work cannot be turned off in this compiler, a
+    -- non-exhaustive match being an error.)
+    let dynflags'' = updOptLevel 0 dynflags'
 
     -- ignore the following return-value, which is a list of packages
     -- that may need to be re-linked: Haddock doesn't do any
@@ -717,14 +718,6 @@ withGhc' libDir needHieFiles flags ghcActs = runGhc (Just libDir) $ do
       if not (null rest)
         then throwE (T.pack ("Couldn't parse GHC options: " ++ unwords flags'))
         else return dynflags''
-
-unsetPatternMatchWarnings :: DynFlags -> DynFlags
-unsetPatternMatchWarnings dflags =
-  List.foldl' wopt_unset dflags pattern_match_warnings
-  where
-    pattern_match_warnings =
-      [ Opt_WarnIncompletePatternsRecUpd
-      ]
 
 -------------------------------------------------------------------------------
 -- * Misc

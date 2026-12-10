@@ -1,6 +1,6 @@
 {-# LANGUAGE ViewPatterns #-}
 
-{-# OPTIONS_GHC -cpp -Wno-incomplete-record-updates #-}
+{-# OPTIONS_GHC -cpp #-}
 
 {-# OPTIONS_GHC -fmax-worker-args=12 #-}
 -- The -fmax-worker-args=12 is there because the main functions
@@ -1567,7 +1567,10 @@ mk_loop_breaker :: Id -> Id
 mk_loop_breaker bndr
   = bndr `setIdOccInfo` occ'
   where
-    occ'      = strongLoopBreaker { occ_tail = tail_info }
+    occ'      = IAmALoopBreaker { occ_rules_only = False, occ_tail = tail_info }
+                -- strongLoopBreaker with the tail-call info (an update of
+                -- the constant would be a record update that may fail,
+                -- an error in this compiler)
     tail_info = tailCallInfo (idOccInfo bndr)
 
 mk_non_loop_breaker :: VarSet -> Id -> Id
@@ -1576,7 +1579,8 @@ mk_non_loop_breaker weak_fvs bndr
   | bndr `elemVarSet` weak_fvs = setIdOccInfo bndr occ'
   | otherwise                  = bndr
   where
-    occ'      = weakLoopBreaker { occ_tail = tail_info }
+    occ'      = IAmALoopBreaker { occ_rules_only = True, occ_tail = tail_info }
+                -- weakLoopBreaker with the tail-call info
     tail_info = tailCallInfo (idOccInfo bndr)
 
 ----------------------------------

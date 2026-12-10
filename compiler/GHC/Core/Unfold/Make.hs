@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-incomplete-record-updates #-}
 
 -- | Unfolding creation
 module GHC.Core.Unfold.Make
@@ -395,7 +394,7 @@ certainlyWillInline opts fn_info rhs'
              UnfWhen {} -> Just (fn_unf { uf_src = src', uf_tmpl = tmpl' })
                              -- INLINE functions have UnfWhen
              UnfIfGoodArgs { ug_size = size, ug_args = args }
-                        -> do_cunf size args src' tmpl'
+                        -> do_cunf fn_unf size args src' tmpl'
         where
           src' | isCompulsorySource src = src  -- Do not change InlineCompulsory!
                | otherwise              = StableSystemSrc
@@ -419,7 +418,9 @@ certainlyWillInline opts fn_info rhs'
         -- I'm not totally sure why.
         -- INLINABLE functions come via this path
         --    See Note [certainlyWillInline: INLINABLE]
-    do_cunf size args src' tmpl'
+    -- The unfolding is passed and matched, so its update below is total
+    -- (a record update that may fail is an error in this compiler)
+    do_cunf unf@(CoreUnfolding {}) size args src' tmpl'
       | arityInfo fn_info > 0  -- See Note [certainlyWillInline: be careful of thunks]
       , not (isDeadEndSig (dmdSigInfo fn_info))
               -- Do not unconditionally inline a bottoming functions even if
@@ -427,7 +428,7 @@ certainlyWillInline opts fn_info rhs'
               -- so we don't want to re-inline it.
       , let unf_arity = length args
       , size - (10 * (unf_arity + 1)) <= unfoldingUseThreshold opts
-      = Just (fn_unf { uf_src      = src'
+      = Just (unf { uf_src      = src'
                      , uf_tmpl     = tmpl'
                      , uf_guidance = UnfWhen { ug_arity     = unf_arity
                                              , ug_unsat_ok  = unSaturatedOk
@@ -437,6 +438,7 @@ certainlyWillInline opts fn_info rhs'
              -- better make sure that the transformed inlining has the same property
       | otherwise
       = Nothing
+    do_cunf unf _ _ _ _ = pprPanic "certainlyWillInline" (ppr unf)
 
 {- Note [certainlyWillInline: be careful of thunks]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -7,8 +7,6 @@
 
 {-# LANGUAGE TypeFamilies #-}
 
-{-# OPTIONS_GHC -Wno-incomplete-record-updates #-}
-
 -- | Typechecking class declarations
 module GHC.Tc.TyCl.Class
    ( tcClassSigs
@@ -280,9 +278,12 @@ tcDefMeth clas tyvars this_dict binds_in hs_sig_fn prag_fn
 
              local_dm_ty = instantiateMethod clas global_dm_id (mkTyVarTys tyvars)
 
-             lm_bind     = dm_bind { fun_id = L (l2l bind_loc) local_dm_name }
+             lm_bind     = case dm_bind of
+               FunBind {} -> dm_bind { fun_id = L (l2l bind_loc) local_dm_name }
+               _          -> pprPanic "tcDefMeth" (ppr dm_bind)
                              -- Substitute the local_meth_name for the binder
-                             -- NB: the binding is always a FunBind
+                             -- NB: the binding is always a FunBind, matched
+                             -- so the update is total (an error otherwise)
 
              warn_redundant = case dm_spec of
                                 GenericDM {} -> lhsSigTypeContextSpan hs_ty

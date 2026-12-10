@@ -3,7 +3,7 @@
 module ShouldCompile where
 
 import Data.Eq ((==))
-import Prelude (fromInteger)
+import Prelude (error, fromInteger)
 
 import Data.Bool (Bool(False, True))
 import Data.Eq (Eq)
@@ -24,11 +24,18 @@ pattern ExNumPat{x} = MkT 42 x
 
 data A = A | B deriving (Show, Eq)
 
+-- The updates through ExNumPat's field after a match on the synonym:
+-- ExNumPat does not cover MkT 43 _, so the update alone may fail, an
+-- error in this compiler
 f3 :: T Int A
-f3 = (MkT 42 A) { x = B }
+f3 = case MkT 42 A of
+  t@ExNumPat{} -> t { x = B }
+  _ -> error "f3: not an ExNumPat"
 
 f5 :: T Int A
-f5 = (ExNumPat A) { x = B }
+f5 = case ExNumPat A of
+  t@ExNumPat{} -> t { x = B }
+  _ -> error "f5: not an ExNumPat"
 
 
 f4 = (MkG 42 True) { y = False }

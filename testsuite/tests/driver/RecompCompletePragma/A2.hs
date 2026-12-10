@@ -1,7 +1,9 @@
 {-# LANGUAGE PatternSynonyms #-}
 module RecompCompletePragmaA where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Data.String (String)
 
 data T = MkT Int | MkU Bool
 

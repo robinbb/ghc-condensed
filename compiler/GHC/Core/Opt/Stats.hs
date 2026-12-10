@@ -5,8 +5,6 @@
 
 {-# LANGUAGE DerivingVia #-}
 
-{-# OPTIONS_GHC -Wno-incomplete-record-updates #-}
-
 module GHC.Core.Opt.Stats (
     SimplCount, doSimplTick, doFreeSimplTick, simplCountN,
     pprSimplCount, plusSimplCount, zeroSimplCount,
@@ -86,10 +84,13 @@ doFreeSimplTick _ sc = sc
 
 doSimplTick history_size tick
     sc@(SimplCount { ticks = tks, details = dts, n_log = nl, log1 = l1 })
-  | nl >= history_size = sc1 { n_log = 1, log1 = [tick], log2 = l1 }
-  | otherwise          = sc1 { n_log = nl+1, log1 = tick : l1 }
+  -- Updates of sc, matched above, not of an intermediate count: a record
+  -- update that may fail is an error in this compiler
+  | nl >= history_size = sc { ticks = tks', details = dts', n_log = 1, log1 = [tick], log2 = l1 }
+  | otherwise          = sc { ticks = tks', details = dts', n_log = nl+1, log1 = tick : l1 }
   where
-    sc1 = sc { ticks = tks+1, details = dts `addTick` tick }
+    tks' = tks+1
+    dts' = dts `addTick` tick
 
 doSimplTick _ _ (VerySimplCount n) = VerySimplCount (n+1)
 
@@ -99,13 +100,18 @@ addTick fm tick = MapStrict.insertWith (+) tick 1 fm
 
 plusSimplCount sc1@(SimplCount { ticks = tks1, details = dts1 })
                sc2@(SimplCount { ticks = tks2, details = dts2 })
-  = log_base { ticks = tks1 + tks2
-             , details = MapStrict.unionWith (+) dts1 dts2 }
+  = SimplCount { ticks = tks1 + tks2
+               , details = MapStrict.unionWith (+) dts1 dts2
+               , n_log = nl, log1 = l1, log2 = l2 }
   where
-        -- A hackish way of getting recent log info
-    log_base | null (log1 sc2) = sc1    -- Nothing at all in sc2
-             | null (log2 sc2) = sc2 { log2 = log1 sc1 }
-             | otherwise       = sc2
+        -- A hackish way of getting recent log info (the fields of the
+        -- count chosen, read from sc1 and sc2, which are matched: a
+        -- record update of a chosen count would be an update that may
+        -- fail, an error in this compiler)
+    (nl, l1, l2)
+      | null (log1 sc2) = (n_log sc1, log1 sc1, log2 sc1)    -- Nothing at all in sc2
+      | null (log2 sc2) = (n_log sc2, log1 sc2, log1 sc1)
+      | otherwise       = (n_log sc2, log1 sc2, log2 sc2)
 
 plusSimplCount (VerySimplCount n) (VerySimplCount m) = VerySimplCount (n+m)
 plusSimplCount lhs                rhs                =

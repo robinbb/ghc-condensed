@@ -1,7 +1,5 @@
 {-# LANGUAGE ViewPatterns #-}
 
-{-# OPTIONS_GHC -Wno-incomplete-record-updates #-}
-
 {-
 (c) Galois, 2006
 (c) University of Glasgow, 2007
@@ -428,7 +426,9 @@ addTickLHsBind (L pos (pat@(PatBind { pat_lhs = lhs
 
     let ext' = ext { patBindRHSTicks = rhs_ticks
                    , patBindVarsTicks = patvar_tickss }
-    return $ L pos $ pat' { pat_ext = ext' }
+    -- pat, matched above, not pat': a record update that may fail is an
+    -- error in this compiler
+    return $ L pos $ pat { pat_rhs = rhs', pat_ext = ext' }
 
 -- Only internal stuff, not from source, uses VarBind, so we ignore it.
 addTickLHsBind var_bind@(L _ (VarBind {})) = return var_bind

@@ -17,3 +17,7 @@ pattern Q2 { proj_y } = proj_y
 
 blah :: (Int, Int) -> (Int, Int)
 blah p = p { proj_x = 0, proj_y = 1 }
+
+-- P covers every pair; the pragma says so, since a record update that may
+-- fail is an error in this compiler
+{-# COMPLETE P #-}

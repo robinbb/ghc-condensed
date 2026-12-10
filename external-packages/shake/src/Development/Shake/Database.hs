@@ -60,6 +60,14 @@ data UseState
 --   on separate threads (it will raise an error).
 data ShakeDatabase = ShakeDatabase (Var UseState) RunState
 
+-- The state matched before its update: a record update that may fail is
+-- an error in this compiler
+setOneShot, setRequiresReset :: UseState -> UseState
+setOneShot o@Open{} = o{openOneShot=True}
+setOneShot o = o
+setRequiresReset o@Open{} = o{openRequiresReset=True}
+setRequiresReset o = o
+
 -- | Given some options and rules, return a pair. The first component opens the database,
 --   the second cleans it up. The creation /does not/ need to be run masked, because the
 --   cleanup is able to run at any point. Most users should prefer 'shakeWithDatabase'
@@ -93,7 +101,7 @@ withOpen var name final act = mask $ \restore -> do
 --   If so, an optimisation can be applied to retain less memory.
 shakeOneShotDatabase :: ShakeDatabase -> IO ()
 shakeOneShotDatabase (ShakeDatabase use _) =
-    withOpen use "shakeOneShotDatabase" (\o -> o{openOneShot=True}) $ \_ -> pure ()
+    withOpen use "shakeOneShotDatabase" setOneShot $ \_ -> pure ()
 
 -- | Given some options and rules, create a 'ShakeDatabase' that can be used to run
 --   executions.
@@ -145,7 +153,9 @@ shakeErrorsDatabase (ShakeDatabase use s) =
 --   'Development.Shake.runAfter' and 'Development.Shake.removeFilesAfter'.
 shakeRunDatabase :: ShakeDatabase -> [Action a] -> IO ([a], [IO ()])
 shakeRunDatabase (ShakeDatabase use s) as =
-    withOpen use "shakeRunDatabase" (\o -> o{openRequiresReset=True}) $ \case Open{..} -> do
+    -- (the spaces keep \case Open at its column: the alternatives below
+    -- and the final catch-all are laid out against it)
+    withOpen use "shakeRunDatabase" setRequiresReset                  $ \case Open{..} -> do
                                                                                when openRequiresReset $ do
                                                                                    when openOneShot $
                                                                                        throwM $ errorStructured "Error when calling shakeRunDatabase twice, after calling shakeOneShotDatabase" [] ""

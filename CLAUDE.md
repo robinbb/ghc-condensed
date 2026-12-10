@@ -533,38 +533,37 @@ reports (`isOkNoBindPattern` in GHC.Rename.Bind). Bang a binding kept as
 an assertion; delete one that was a no-op. The renamer reports it, so
 the module shows none of its typechecker diagnostics.
 
-A pattern match that can fail is an error with no flag as well
-(GHC-62161): the equations of a function, the alternatives of a `case`,
-`\case`, `\cases` or multi-way if, and the guards of a pattern binding
-must cover every value the checker cannot rule out, under `-w` too, and
-so must a lambda, a pattern binding and a lazy pattern (the former
-`-Wincomplete-uni-patterns`, deleted 2026-12-07); only a record update
-keeps a flag, `-Wincomplete-record-updates`, so a runtime
-`PatternMatchFail` can only come from a record update and a test of one
-goes through that. The fix is a final alternative that calls `error`
-(what the match did at runtime), a `COMPLETE` pragma when pattern
-synonyms cover the type, or the real missing case; a catch-all after a
-bare variable pattern is a redundant match, itself an error. A pattern
-binding `Just x = e` becomes `x = case e of { Just x -> x; _ -> error
-".." }` (binders in a tuple when there are several, `!(x, ())` for a
-strict binding with one, `!()` for none), a lambda `\(Just x) -> e`
-becomes `\case` (`\cases` for several patterns) with a catch-all
-alternative on a new line, and a lazy pattern `f ~(Just x) = e` a
-variable with the match in a `where`; `fix-up.rb` of 2026-12-07 did the
-first two from the span the compiler reports. happy's coerce mode
-binds a token's payload with a one-alternative `case` (`$$`, or a plain
-`$n` on a token): `tokenCasesCatchAll` in
-`hadrian/src/Rules/Generate.hs` and `tokLets` in the corpus happy-lib
-copies add `_ -> notHappyAtAll` to a case on a `$$` pattern and leave
-a plain variable's case alone, the checked-in happy outputs in the
-corpus carry that shape, and a grammar's own `case $1 of` on a token
-needs a catch-all (alex's Parser.y, GHC's Parser.y accessors through
-`unexpectedToken`). The checker runs under `-fno-code`, so a sweep
-without a build finds the sites (`sweep-ip.rb` of 2026-12-06: 926 in
-the testsuite, nofib and library tests), but a warm Hadrian root never
-recompiles an unchanged library module, since GHC's recompilation check
-ignores the compiler binary: wipe `_build-lateccs/stage1` before
-trusting a library count for a new flagless error.
+A pattern match that can fail is an error with no flag as well (GHC-62161):
+the equations of a function, the alternatives of a `case`, `\case`, `\cases`
+or multi-way if, and the guards of a pattern binding must cover every value
+the checker cannot rule out, under `-w` too, and so must a lambda, a pattern
+binding and a lazy pattern (the former `-Wincomplete-uni-patterns`, deleted
+2026-12-07), and so must a record update (the former
+`-Wincomplete-record-updates`, deleted 2026-12-09), so no match fails by its
+shape and a runtime `PatternMatchFail` needs a `COMPLETE` pragma that lies
+(exceptionsrun001's `IsR1`). The fix is a final alternative that calls
+`error` (what the match did at runtime), a `COMPLETE` pragma when pattern
+synonyms cover the type, or the real missing case; a catch-all after a bare
+variable pattern is a redundant match, itself an error. A pattern binding
+`Just x = e` becomes `x = case e of { Just x -> x; _ -> error ".." }`
+(binders in a tuple when there are several, `!(x, ())` for a strict binding
+with one, `!()` for none), a lambda `\(Just x) -> e` becomes `\case`
+(`\cases` for several patterns) with a catch-all alternative on a new line,
+and a lazy pattern `f ~(Just x) = e` a variable with the match in a `where`;
+`fix-up.rb` of 2026-12-07 did the first two from the span the compiler
+reports. happy's coerce mode binds a token's payload with a one-alternative
+`case` (`$$`, or a plain `$n` on a token): `tokenCasesCatchAll` in
+`hadrian/src/Rules/Generate.hs` and `tokLets` in the corpus happy-lib copies
+add `_ -> notHappyAtAll` to a case on a `$$` pattern and leave a plain
+variable's case alone, the checked-in happy outputs in the corpus carry that
+shape, and a grammar's own `case $1 of` on a token needs a catch-all (alex's
+Parser.y, GHC's Parser.y accessors through `unexpectedToken`). The checker
+runs under `-fno-code`, so a sweep without a build finds the sites
+(`sweep-ip.rb` of 2026-12-06: 926 in the testsuite, nofib and library
+tests), but a warm Hadrian root never recompiles an unchanged library
+module, since GHC's recompilation check ignores the compiler binary: wipe
+`_build-lateccs/stage1` before trusting a library count for a new flagless
+error.
 
 A record selector applied where it may fail is an error with no flag as
 well (GHC-17335 in the desugarer, GHC-86894 in the typechecker): the
@@ -608,6 +607,46 @@ parser's `-w` pragma overrides the flag the wrapper appends, as any module's
 `-w` does. A primed helper in a module without an export list is exported
 (happstack-server's Validation, re-exported by Happstack.Server, clashed
 with happstack-fastcgi's own), so it is where-bound there.
+
+A record update that may fail is an error with no flag as well (GHC-62161 in
+the record-update context, the code of every non-exhaustive match): an
+update `r { f = e }` of a field that not every constructor of its type has,
+where the checker cannot prove `r` is one of the constructors with the
+field, stops the module, under `-w` too. The typechecker expands the update
+into a case over those constructors (Note [Record Updates] in
+GHC.Tc.Gen.Expr) and the checker treats that case like any other, with
+long-distance information, so the fix is a match before the update: an
+as-pattern (`f r@C1{} = r { f = e }`), a case whose other alternatives take
+the constructors without the field (`case r of C2{} -> error ".."; _ -> r {
+f = e }`), a `COMPLETE` pragma for a pattern synonym that covers the type
+(the testsuite's `MyTuple`, `Bi` and T21898's `P`), or a constructor
+application in place of an update of a default or of a function's result
+(cmdargs's `Flag_` defaults, `mkTransStmt` in GHC.Hs.Utils, the `FunBind` in
+GHC.Tc.Module's `it` binding); the compiler's Var setters match `Id {}` or
+`TcTyVar {}` and panic otherwise, what the update did. The flag was in
+`-Wall`, so the tree's sites hid behind `-Wno-incomplete-record-updates`
+pragmas, found by grep (20 modules: 14 of the compiler with 23 sites in 11
+of them, the other three stale; haddock's four, check-exact's and
+ghc-internal's IntTable stale) and typechecked one-shot with the pragma
+dropped and the flag forced (`_build-work/scan-iru.rb`, the stage0 compiler
+and Hadrian's flags; `oneshot-iru.rb` chains modules whose interfaces
+changed through a private copy of the build's, which the home-unit cheap
+check cannot do for a DsMessage of the copy against the package's);
+`build-warnings/sweep.rb --flag incomplete-record-updates --code 62161` for
+the test roots (20 sites in 11 files, filtered on "In a record update", the
+code being shared); `_build-work/scan-corpus-iru.rb`, which runs
+`external-packages/typecheck.rb` over every component of the corpus with the
+flag forced (15 sites in 4 packages; about 50 components the tool cannot
+typecheck hide theirs, so the tier runs are the record); the testsuite run
+found three more: two updates typed at the GHCi prompt (T11985, T22125; a
+`.script` is outside the sweep) and one behind a `-Werror=` warning, which
+does not stop the desugarer (overloadedrecfldsfail06b). A `COMPLETE` pragma
+typed at the prompt is not carried to later statements (the interactive
+context holds no complete matches), so an update through a synonym there
+follows a positive match on it (`case e of { p@Point{} -> p { x = 3 }; _ ->
+error ".." }`). The recompilation test RecompCompletePragma shows
+recompilation through the error itself and a missing-signature canary, since
+no COMPLETE-dependent warning is left.
 
 An unused package is an error by default (`-Wunused-packages`, kept as a
 flag: `-Wwarn=unused-packages` makes it a warning, `-Wno-` turns it off;

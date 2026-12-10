@@ -1,3 +1,4 @@
+{-# LANGUAGE PatternSynonyms #-}
 module Main where
 
 import Control.Monad ((>>=), (>>))
@@ -50,19 +51,25 @@ noMethodTest = do r <- try (evaluate (Just () `plus` Just ()))
                       Left (NoMethodError err) -> putStrLn "no method error"
                       Right _                  -> error "help!"
 
--- A record update is the one match that may still fail at runtime
-data R = R1 { fld :: () } | R2
+-- No match may fail by its own shape in this compiler (a record update
+-- included); the one way left is a COMPLETE pragma that lies: IsR1 does
+-- not cover R2
+data R = R1 | R2
+
+pattern IsR1 :: R
+pattern IsR1 <- R1
+{-# COMPLETE IsR1 #-}
 
 patMatchTest :: IO ()
-patMatchTest = catch (case test1 R2 of { R2 -> return (); R1 {} -> return () })
+patMatchTest = catch (case test1 R2 of { R2 -> return (); R1 -> return () })
   (\ex -> case ex of
           PatternMatchFail err -> putStr err)
 
-test1 = \r -> r { fld = () }
+test1 = \r -> case r of IsR1 -> r
 
-guardTest = catch (case test2 of { R2 -> return (); R1 {} -> return () })
+guardTest = catch (case test2 of { R2 -> return (); R1 -> return () })
                   (\ex -> case ex of
                           PatternMatchFail err -> putStr err)
 
-test2 = (\r -> r { fld = () }) (if all (==0) [1] then R1 { fld = () } else R2)
+test2 = (\r -> case r of IsR1 -> r) (if all (==0) [1] then R1 else R2)
 

@@ -2,14 +2,13 @@ module RecompCompletePragmaB where
 
 import Prelude (fromInteger)
 
-import Data.Bool (Bool(True))
-
 import RecompCompletePragmaA
 
--- Update through the pattern synonyms' fields from A: the update can
--- fail unless a COMPLETE pragma says the synonym covers T
+-- An update through the pattern synonym's field from A: an error unless
+-- a COMPLETE pragma says the synonym covers T
 usePattern :: T -> T
 usePattern r = r { pf = 0 }
 
-usePattern2 :: T -> T
-usePattern2 r = r { qf = True }
+-- No signature: the missing-signature warning shows each time this
+-- module is recompiled
+canary = ()

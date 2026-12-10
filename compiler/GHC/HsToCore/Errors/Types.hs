@@ -9,7 +9,6 @@ import GHC.Core.DataCon
 import GHC.Core.ConLike
 import GHC.Core.Type
 import GHC.Driver.DynFlags (DynFlags, xopt)
-import GHC.Driver.Flags (WarningFlag)
 import GHC.Hs
 import GHC.HsToCore.Pmc.Solver.Types
 import GHC.Types.Error
@@ -102,7 +101,6 @@ data DsMessage
   | DsMaxPmCheckModelsReached !MaxPmCheckModels
 
   | DsNonExhaustivePatterns !HsMatchContextRn
-                            !ExhaustivityCheckType
                             !MaxUncoveredPatterns
                             [Id]
                             [Nabla]
@@ -240,17 +238,6 @@ data NegLiteralExtEnabled
 negLiteralExtEnabled :: DynFlags -> NegLiteralExtEnabled
 negLiteralExtEnabled dflags =
  if (xopt LangExt.NegativeLiterals dflags) then YesUsingNegLiterals else NotUsingNegLiterals
-
--- | What a non-exhaustive match is in a context: an error with no flag
--- (a function's equations, a case, a multi-way if, a lambda, a
--- lambda-case, a pattern binding or a lazy pattern: the contexts of
--- the former -Wincomplete-patterns and -Wincomplete-uni-patterns
--- warnings), a warning under a flag (-Wincomplete-record-updates), or
--- not checked at all.
-data ExhaustivityCheckType
-  = ExhaustivityError
-  | ExhaustivityWarning !WarningFlag
-  | NoExhaustivityCheck
 
 data BindsType
   = UnliftedTypeBinds

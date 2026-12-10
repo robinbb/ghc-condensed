@@ -59,7 +59,6 @@ common common-options
   ghc-options:         -Wall
                        -Wcompat
                        -Widentities
-                       -Wincomplete-record-updates
                        -Wmissing-deriving-strategies
                        -Wmissing-export-lists
                        -Wpartial-fields

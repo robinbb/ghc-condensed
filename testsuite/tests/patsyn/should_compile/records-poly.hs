@@ -19,3 +19,7 @@ expr3 a = a { msnd = 2}
 
 expr2 :: (a, b) -> a
 expr2 a = mfst a
+
+-- MyTuple covers every pair; the pragma says so, since a record update
+-- that may fail is an error in this compiler
+{-# COMPLETE MyTuple #-}

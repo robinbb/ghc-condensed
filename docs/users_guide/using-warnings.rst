@@ -16,7 +16,7 @@ Use ``-W⟨wflag⟩`` to turn on an individual warning or a collection, or use
 Use ``-Werror`` to make all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to
 make a specific warning into an error. Reverse this with ``-Wwarn`` to make all
 warnings non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Fifteen former warnings are plain errors in this compiler and have no
+Sixteen former warnings are plain errors in this compiler and have no
 flag: an unused import (see :ref:`unused imports <unused-imports>`), a
 dodgy import (see :ref:`dodgy imports <dodgy-imports>`), a dodgy export
 (see :ref:`dodgy exports <dodgy-exports>`), a duplicate export (see
@@ -34,9 +34,11 @@ a pattern binding that binds no variable (see
 match that can fail (see :ref:`incomplete patterns <incomplete-patterns>`),
 a record construction that leaves a field out (see
 :ref:`missing fields <missing-fields>`), an instance that leaves out a
-method or an associated type (see :ref:`missing methods <missing-methods>`)
-and a record selector applied where it may fail (see
-:ref:`incomplete record selectors <incomplete-record-selectors>`).
+method or an associated type (see :ref:`missing methods <missing-methods>`),
+a record selector applied where it may fail (see
+:ref:`incomplete record selectors <incomplete-record-selectors>`) and a
+record update that may fail (see
+:ref:`incomplete record updates <incomplete-record-updates>`).
 A module that fails to compile still reports its warnings, beside the
 errors; GHC used to drop them. One warning keeps its flag but is an
 error unless told otherwise: :ghc-flag:`-Wunused-packages` is on and
@@ -139,7 +141,6 @@ as ``-Wno-...`` for every individual warning in the group.
         :columns: 3
 
         * :ghc-flag:`-Whi-shadowing`
-        * :ghc-flag:`-Wincomplete-record-updates`
         * :ghc-flag:`-Wmissing-pattern-synonym-signatures`
         * :ghc-flag:`-Wmissing-signatures`
         * :ghc-flag:`-Wname-shadowing`
@@ -1039,9 +1040,10 @@ multi-way if, the guards of a pattern binding, and the constructs with
 a single pattern, a lambda, a pattern binding and a lazy pattern, which
 ``-Wincomplete-uni-patterns`` used to warn about; that flag and its
 ``-Wno-``, ``-Werror=`` and ``-Wwarn=`` forms no longer exist either.
-Only a record update that can fail is still a warning, under
-:ghc-flag:`-Wincomplete-record-updates`. A match that is complete only
-by an invariant the compiler cannot see gets a final alternative that
+A record update that can fail is an error too (see
+:ref:`incomplete record updates <incomplete-record-updates>`). A match
+that is complete only by an invariant the compiler cannot see gets a
+final alternative that
 calls ``error``, or a ``COMPLETE`` pragma (see :ref:`complete-pragma`)
 when pattern synonyms cover the type; a pattern binding or a lambda
 whose pattern can fail is written as a ``case`` with such an
@@ -1078,30 +1080,36 @@ alternative: ::
     miss a redundant clause, each an error in this compiler. Raise the limit
     for that module, or simplify the match.
 
-.. ghc-flag:: -Wincomplete-record-updates
-    :shortdesc: warn when a record update could fail
-    :type: dynamic
-    :reverse: -Wno-incomplete-record-updates
-    :category:
+.. _incomplete-record-updates:
 
-    :since: 6.4
+.. index::
+   single: incomplete record updates, error
+   single: record updates, incomplete
 
-    .. index::
-       single: incomplete record updates, warning
-       single: record updates, incomplete
+A record update that can fail at runtime is an error in this compiler,
+not a warning, and there is no flag for it:
+``-Wincomplete-record-updates`` and its ``-Wno-``, ``-Werror=`` and
+``-Wwarn=`` forms no longer exist. The function ``f`` below would fail
+when applied to ``Bar``, so the module does not compile: ::
 
-    The function ``f`` below will fail when applied to ``Bar``, so the
-    compiler will emit a warning about this when
-    :ghc-flag:`-Wincomplete-record-updates` is enabled. ::
+    data Foo = Foo { x :: Int }
+             | Bar
 
-        data Foo = Foo { x :: Int }
-                 | Bar
+    f :: Foo -> Foo
+    f foo = foo { x = 6 }
 
-        f :: Foo -> Foo
-        f foo = foo { x = 6 }
+An update after a match that rules the other constructors out is
+accepted, as is one through a pattern synonym that a ``COMPLETE`` pragma
+(see :ref:`complete-pragma`) says covers the type: ::
 
-    This option isn't enabled by default because it can be very noisy,
-    and it often doesn't indicate a bug in the program.
+    f :: Foo -> Foo
+    f foo@Foo{} = foo { x = 6 }
+    f Bar       = Bar
+
+    g :: Foo -> Foo
+    g foo = case foo of
+      Bar -> error "g: Bar has no x"
+      _   -> foo { x = 6 }
 
 .. _incomplete-record-selectors:
 
@@ -2124,9 +2132,10 @@ declarations, which are anonymous in Haskell, and neither is
 
     A use of such a field's selector that may fail is an error at the
     use site (see :ref:`incomplete record selectors
-    <incomplete-record-selectors>`); the related warning
-    :ghc-flag:`-Wincomplete-record-updates` reports at update sites
-    rather than definition sites.
+    <incomplete-record-selectors>`), as is an update through the field
+    that may fail (see :ref:`incomplete record updates
+    <incomplete-record-updates>`); this warning reports the definition
+    site.
 
 .. ghc-flag:: -Wunused-packages
     :shortdesc: warn when package is requested on command line, but not needed.

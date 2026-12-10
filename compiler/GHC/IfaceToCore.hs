@@ -7,8 +7,6 @@ Type checking of type signatures in interface files
 
 {-# LANGUAGE RecordWildCards #-}
 
-{-# OPTIONS_GHC -Wno-incomplete-record-updates #-}
-
 module GHC.IfaceToCore (
         importDecl, checkWiredInTyCon, tcHiBootIface, typecheckIface,
         typecheckWholeCoreBindings,
@@ -281,6 +279,16 @@ ifMaybeRoles IfaceSynonym { ifRoles = rs } = Just rs
 ifMaybeRoles IfaceClass   { ifRoles = rs } = Just rs
 ifMaybeRoles _ = Nothing
 
+-- | The roles of a declaration that has them (the ones 'ifMaybeRoles'
+-- reads); any other declaration is returned unchanged. A record update
+-- of an arbitrary declaration would be one that may fail, an error in
+-- this compiler.
+setIfRoles :: [Role] -> IfaceDecl -> IfaceDecl
+setIfRoles rs d@IfaceData{}    = d { ifRoles = rs }
+setIfRoles rs d@IfaceSynonym{} = d { ifRoles = rs }
+setIfRoles rs d@IfaceClass{}   = d { ifRoles = rs }
+setIfRoles _  d                = d
+
 -- | Merge two 'IfaceDecl's together, preferring a non-abstract one.  If
 -- both are non-abstract we pick one arbitrarily (and check for consistency
 -- later.)
@@ -288,14 +296,14 @@ mergeIfaceDecl :: IfaceDecl -> IfaceDecl -> IfaceDecl
 mergeIfaceDecl d1 d2
     | isAbstractIfaceDecl d1 = d2 `withRolesFrom` d1
     | isAbstractIfaceDecl d2 = d1 `withRolesFrom` d2
-    | IfaceClass{ ifBody = IfConcreteClass { ifSigs = ops1, ifMinDef = bf1 } } <- d1
+    | IfaceClass{ ifBody = body1@IfConcreteClass { ifSigs = ops1, ifMinDef = bf1 } } <- d1
     , IfaceClass{ ifBody = IfConcreteClass { ifSigs = ops2, ifMinDef = bf2 } } <- d2
     = let ops = nonDetNameEnvElts $
                   plusNameEnv_C mergeIfaceClassOp
                     (mkNameEnv [ (n, op) | op@(IfaceClassOp n _ _) <- ops1 ])
                     (mkNameEnv [ (n, op) | op@(IfaceClassOp n _ _) <- ops2 ])
 
-      in d1 { ifBody = (ifBody d1) {
+      in d1 { ifBody = body1 {   -- the matched body, so the update is total
                 ifSigs  = ops,
                 ifMinDef = mkOr [ bf1, bf2]
                 }
@@ -371,7 +379,7 @@ d1 `withRolesFrom` d2
     | Just roles1 <- ifMaybeRoles d1
     , Just roles2 <- ifMaybeRoles d2
     , not (isRepInjectiveIfaceDecl d1 || isRepInjectiveIfaceDecl d2)
-    = d1 { ifRoles = mergeRoles roles1 roles2 }
+    = setIfRoles (mergeRoles roles1 roles2) d1
     | otherwise = d1
   where
     mergeRoles roles1 roles2 = zipWithEqual max roles1 roles2

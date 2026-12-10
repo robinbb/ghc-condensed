@@ -13,8 +13,10 @@ RecompCompletePragma:
 	# First compilation
 	rm -f *.o *.hi RecompCompletePragmaA.hs.modified
 	'$(TEST_HC)' $(TEST_HC_OPTS) -c RecompCompletePragmaA.hs -Wall
-	# First time there are two warnings
-	'$(TEST_HC)' $(TEST_HC_OPTS) -c RecompCompletePragmaB.hs -Wall
+	# Without a COMPLETE pragma the update through P is an error (and the
+	# canary warning shows beside it)
+	-'$(TEST_HC)' $(TEST_HC_OPTS) -c RecompCompletePragmaB.hs -Wall && exit 1 \
+		|| echo "Test 0: Without COMPLETE the update is an error"
 
 	echo "Test 1: Adding COMPLETE causes recompilation"
 	cp A1.hs RecompCompletePragmaA.hs

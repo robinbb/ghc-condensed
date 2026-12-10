@@ -6,7 +6,6 @@
 -}
 
 {-# LANGUAGE MultiWayIf, PatternSynonyms #-}
-{-# OPTIONS_GHC -Wno-incomplete-record-updates #-}
 
 -- |
 -- #name_types#
@@ -1189,8 +1188,13 @@ tcTyVarDetails (TcTyVar { tc_tv_details = details }) = details
 tcTyVarDetails (TyVar {})                            = vanillaSkolemTvUnk
 tcTyVarDetails var = pprPanic "tcTyVarDetails" (ppr var <+> dcolon <+> pprKind (tyVarKind var))
 
+-- The setters below match the constructor that has the field: a record
+-- update that may fail is an error in this compiler, and the match makes
+-- each update total (another constructor is a panic, which the update's
+-- failure was at runtime).
 setTcTyVarDetails :: TyVar -> TcTyVarDetails -> TyVar
-setTcTyVarDetails tv details = tv { tc_tv_details = details }
+setTcTyVarDetails tv@(TcTyVar {}) details = tv { tc_tv_details = details }
+setTcTyVarDetails tv _ = pprPanic "setTcTyVarDetails" (ppr tv)
 
 {-
 %************************************************************************
@@ -1241,15 +1245,19 @@ mk_id name !w ty scope details info
          id_info    = info }
 
 -------------------
+-- Each setter matches Id: see the comment on setTcTyVarDetails.
 lazySetIdInfo :: Id -> IdInfo -> Var
-lazySetIdInfo id info = id { id_info = info }
+lazySetIdInfo id@(Id {}) info = id { id_info = info }
+lazySetIdInfo id _ = pprPanic "lazySetIdInfo" (ppr id)
 
 setIdDetails :: Id -> IdDetails -> Id
-setIdDetails id details = id { id_details = details }
+setIdDetails id@(Id {}) details = id { id_details = details }
+setIdDetails id _ = pprPanic "setIdDetails" (ppr id)
 
 globaliseId :: Id -> Id
 -- ^ If it's a local, make it global
-globaliseId id = id { idScope = GlobalId }
+globaliseId id@(Id {}) = id { idScope = GlobalId }
+globaliseId id = pprPanic "globaliseId" (ppr id)
 
 setIdExported :: Id -> Id
 -- ^ Exports the given local 'Id'. Can also be called on global 'Id's, such as data constructors
@@ -1260,8 +1268,9 @@ setIdExported tv                               = pprPanic "setIdExported" (ppr t
 
 setIdNotExported :: Id -> Id
 -- ^ We can only do this to LocalIds
-setIdNotExported id = assert (isLocalId id) $
-                      id { idScope = LocalId NotExported }
+setIdNotExported id@(Id {}) = assert (isLocalId id) $
+                              id { idScope = LocalId NotExported }
+setIdNotExported id = pprPanic "setIdNotExported" (ppr id)
 
 -----------------------
 updateIdTypeButNotMult :: (Type -> Type) -> Id -> Id
@@ -1287,8 +1296,8 @@ updateIdTypeAndMultM f id@(Id { varType = ty
 updateIdTypeAndMultM _ other = pprPanic "updateIdTypeAndMultM" (ppr other)
 
 setIdMult :: Id -> Mult -> Id
-setIdMult id !r | isId id = id { varMult = r }
-                | otherwise = pprPanic "setIdMult" (ppr id <+> ppr r)
+setIdMult id@(Id {}) !r = id { varMult = r }
+setIdMult id r          = pprPanic "setIdMult" (ppr id <+> ppr r)
 
 {-
 ************************************************************************

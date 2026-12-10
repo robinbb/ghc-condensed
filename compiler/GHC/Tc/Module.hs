@@ -3,8 +3,6 @@
 {-# LANGUAGE MultiWayIf #-}
 {-# LANGUAGE ViewPatterns #-}
 
-{-# OPTIONS_GHC -Wno-incomplete-record-updates #-}
-
 {-
 (c) The University of Glasgow 2006
 (c) The GRASP/AQUA Project, Glasgow University, 1992-1998
@@ -2339,9 +2337,12 @@ tcUserStmt (L loc (BodyStmt _ expr _ _))
               matches   = [mkMatch (mkPrefixFunRhs (L loc' fresh_it) noAnn) (noLocA []) rn_expr
                                    emptyLocalBinds]
               -- [it = expr]
-              the_bind  = L loc $ (mkTopFunBind FromSource
-                                     (L loc' fresh_it) matches)
-                                         { fun_ext = fvs }
+              the_bind  = L loc $ FunBind { fun_id      = L loc' fresh_it
+                                          , fun_matches = mkMatchGroup FromSource noAnn (noLocA matches)
+                                          , fun_ext     = fvs }
+                          -- mkTopFunBind with the fvs (an update of its
+                          -- result would be a record update that may
+                          -- fail, an error in this compiler)
               -- Care here!  In GHCi the expression might have
               -- free variables, and they in turn may have free type variables
               -- (if we are at a breakpoint, say).  We must put those free vars

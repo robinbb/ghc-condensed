@@ -80,7 +80,6 @@ library
      build-depends:    text-icu >= 0.7.1.0
 
   ghc-options:         -Wall
-                       -Wincomplete-record-updates
                        -Wcompat
                        -Widentities
                        -Wredundant-constraints
@@ -112,7 +111,6 @@ executable citeproc
                      , aeson-pretty
 
   ghc-options:         -Wall
-                       -Wincomplete-record-updates
                        -Wcompat
                        -Widentities
                        -Wredundant-constraints
@@ -179,7 +177,6 @@ test-suite spec
                        -threaded
                        -rtsopts
                        -with-rtsopts=-N
-                       -Wincomplete-record-updates
                        -Wcompat
                        -Widentities
                        -Wredundant-constraints

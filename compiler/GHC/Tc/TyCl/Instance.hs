@@ -7,8 +7,6 @@
 
 {-# LANGUAGE TypeFamilies #-}
 
-{-# OPTIONS_GHC -Wno-incomplete-record-updates #-}
-
 -- | Typechecking instance declarations
 module GHC.Tc.TyCl.Instance
    ( tcInstDecls1
@@ -2050,10 +2048,13 @@ tcMethodBody is_vanilla_dm dfun_id clas tyvars dfun_ev_vars inst_tys
                                             mkMethIds dfun_id clas tyvars dfun_ev_vars
                                                       inst_tys sel_id
 
-       ; let lm_bind = meth_bind { fun_id = L (noAnnSrcSpan bndr_loc)
-                                              (idName local_meth_id) }
+       ; let lm_bind = case meth_bind of
+               FunBind {} -> meth_bind { fun_id = L (noAnnSrcSpan bndr_loc)
+                                                    (idName local_meth_id) }
+               _          -> pprPanic "tcMethodBody" (ppr meth_bind)
                        -- Substitute the local_meth_name for the binder
-                       -- NB: the binding is always a FunBind
+                       -- NB: the binding is always a FunBind, matched so
+                       -- the update is total (an error otherwise)
 
             -- taking instance signature into account might change the type of
             -- the local_meth_id

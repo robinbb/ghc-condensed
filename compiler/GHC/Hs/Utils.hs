@@ -25,7 +25,6 @@ just attach noSrcSpan to everything.
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE ViewPatterns #-}
 
-{-# OPTIONS_GHC -Wno-incomplete-record-updates #-}
 {-# LANGUAGE RecordWildCards #-}
 
 module GHC.Hs.Utils(
@@ -74,7 +73,7 @@ module GHC.Hs.Utils(
   mkTransformStmt, mkTransformByStmt, mkBodyStmt,
   mkPsBindStmt, mkTcBindStmt,
   mkLastStmt,
-  emptyTransStmt, mkGroupUsingStmt, mkGroupByUsingStmt,
+  mkGroupUsingStmt, mkGroupByUsingStmt,
   mkLetStmt,
 
   -- * Collecting binders
@@ -383,17 +382,21 @@ mkGroupByUsingStmt :: AnnTransStmt -> [ExprLStmt GhcPs] -> LHsExpr GhcPs
                    -> LHsExpr GhcPs
                    -> StmtLR GhcPs GhcPs (LHsExpr GhcPs)
 
-emptyTransStmt :: AnnTransStmt -> StmtLR GhcPs GhcPs (LHsExpr GhcPs)
-emptyTransStmt anns = TransStmt { trS_ext = anns
-                                , trS_form = panic "emptyTransStmt: form"
-                                , trS_stmts = [], trS_bndrs = []
-                                , trS_by = Nothing, trS_using = noLocA noExpr
-                                , trS_ret = noSyntaxExpr, trS_bind = noSyntaxExpr
-                                , trS_fmap = noExpr }
-mkTransformStmt    a ss u   = (emptyTransStmt a) { trS_form = ThenForm,  trS_stmts = ss, trS_using = u }
-mkTransformByStmt  a ss u b = (emptyTransStmt a) { trS_form = ThenForm,  trS_stmts = ss, trS_using = u, trS_by = Just b }
-mkGroupUsingStmt   a ss u   = (emptyTransStmt a) { trS_form = GroupForm, trS_stmts = ss, trS_using = u }
-mkGroupByUsingStmt a ss b u = (emptyTransStmt a) { trS_form = GroupForm, trS_stmts = ss, trS_using = u, trS_by = Just b }
+-- The four statements below share this constructor application (an
+-- update of an empty statement's fields would be a record update that
+-- may fail, an error in this compiler).
+mkTransStmt :: AnnTransStmt -> TransForm -> [ExprLStmt GhcPs] -> LHsExpr GhcPs
+            -> Maybe (LHsExpr GhcPs) -> StmtLR GhcPs GhcPs (LHsExpr GhcPs)
+mkTransStmt anns form ss u by = TransStmt { trS_ext = anns
+                                          , trS_form = form
+                                          , trS_stmts = ss, trS_bndrs = []
+                                          , trS_by = by, trS_using = u
+                                          , trS_ret = noSyntaxExpr, trS_bind = noSyntaxExpr
+                                          , trS_fmap = noExpr }
+mkTransformStmt    a ss u   = mkTransStmt a ThenForm  ss u Nothing
+mkTransformByStmt  a ss u b = mkTransStmt a ThenForm  ss u (Just b)
+mkGroupUsingStmt   a ss u   = mkTransStmt a GroupForm ss u Nothing
+mkGroupByUsingStmt a ss b u = mkTransStmt a GroupForm ss u (Just b)
 
 mkLastStmt body = LastStmt noExtField body noSyntaxExpr
 mkBodyStmt body

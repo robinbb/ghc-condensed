@@ -768,8 +768,7 @@ JJQC 30-Nov-1997
 matchWrapper ctxt scrs (MG { mg_alts = L _ matches
                            , mg_ext = MatchGroupTc arg_tys rhs_ty origin
                            })
-  = do  { dflags <- getDynFlags
-        ; locn   <- getSrcSpanDs
+  = do  { locn   <- getSrcSpanDs
         ; new_vars    <- case matches of
                            []    -> newSysLocalsDs arg_tys
                            (m:_) ->
@@ -786,9 +785,9 @@ matchWrapper ctxt scrs (MG { mg_alts = L _ matches
                 , text "scrs" <+> ppr scrs
                 , text "matches group" <+> ppr matches
                 , text "new_vars" <+> ppr new_vars
-                , text "matchPmChecked" <+> ppr (isMatchContextPmChecked dflags origin ctxt)])
+                , text "matchPmChecked" <+> ppr (isMatchContextPmChecked origin ctxt)])
         ; matches_nablas <-
-            if isMatchContextPmChecked dflags origin ctxt
+            if isMatchContextPmChecked origin ctxt
                -- See Note [Expanding HsDo with XXExprGhcRn] Part 1. Wrinkle 1 for
                -- pmc for pattern synonyms
 
@@ -944,7 +943,7 @@ matchSinglePatVar var mb_scrut ctx pat ty match_result
        -- See Note [Long-distance information in matchWrapper] and
        -- Note [Long-distance information in do notation] in GHC.HsToCore.Expr.
        ; ldi_nablas <-
-         if  isMatchContextPmChecked_SinglePat dflags FromSource ctx pat
+         if  isMatchContextPmChecked_SinglePat FromSource ctx pat
          then addCoreScrutTmCs (maybeToList mb_scrut) [var] $
               pmcPatBind (DsMatchContext ctx locn) var (unLoc pat)
          else getLdiNablas

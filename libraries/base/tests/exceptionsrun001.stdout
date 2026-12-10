@@ -1,5 +1,5 @@
 user exception caught
 error call caught
 no method error
-exceptionsrun001.hs:61:15-28: Non-exhaustive patterns in record update
-exceptionsrun001.hs:67:16-29: Non-exhaustive patterns in record update
+exceptionsrun001.hs:68:15-33: Non-exhaustive patterns in case
+exceptionsrun001.hs:74:16-34: Non-exhaustive patterns in case

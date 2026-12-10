@@ -62,7 +62,6 @@ library
   ghc-options:          -Wall
   if impl(ghc >= 8.0)
     ghc-options:        -Wcompat
-                        -Wincomplete-record-updates
                         -Wnoncanonical-monad-instances
   if impl(ghc >= 8.2)
     ghc-options:        -Wmissing-home-modules
@@ -93,7 +92,6 @@ test-suite test
   ghc-options:          -Wall
   if impl(ghc >= 8.0)
     ghc-options:        -Wcompat
-                        -Wincomplete-record-updates
                         -Wnoncanonical-monad-instances
   if impl(ghc >= 8.2)
     ghc-options:        -Wmissing-home-modules

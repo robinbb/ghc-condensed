@@ -164,7 +164,10 @@ nullHooks = StreamHooks
      }
 
 setStreamHooks :: HandleStream ty -> StreamHooks ty -> IO ()
-setStreamHooks h sh = modifyMVar_ (getRef h) (\ c -> return c{connHooks=Just sh})
+-- Each update of a connection below follows a match on the open
+-- connection: a record update that may fail is an error in this compiler
+-- (the closed connection fails as the update did).
+setStreamHooks h sh = modifyMVar_ (getRef h) (\ c -> return (case c of { MkConn{} -> c{connHooks=Just sh}; ConnClosed -> error "setStreamHooks: No match in record update" }))
 
 getStreamHooks :: HandleStream ty -> IO (Maybe (StreamHooks ty))
 getStreamHooks h = readMVar (getRef h) >>= return . connHooks'
@@ -415,14 +418,14 @@ closeIt c p b = do
          (connHooks' conn)
 
 closeEOF :: HandleStream ty -> Bool -> IO ()
-closeEOF c flg = modifyMVar_ (getRef c) (\ co -> return co{connCloseEOF=flg})
+closeEOF c flg = modifyMVar_ (getRef c) (\ co -> return (case co of { MkConn{} -> co{connCloseEOF=flg}; ConnClosed -> error "closeEOF: No match in record update" }))
 
 bufferGetBlock :: HStream a => HandleStream a -> Int -> IO (Result a)
 bufferGetBlock ref n = onNonClosedDo ref $ \ conn -> do
    case connInput' conn of
     Just c -> do
       let (a,b) = buf_splitAt (connBuffer' conn) n c
-      modifyMVar_ (getRef ref) (\ co -> return co{connInput=Just b})
+      modifyMVar_ (getRef ref) (\ co -> return (case co of { MkConn{} -> co{connInput=Just b}; ConnClosed -> error "bufferReadBlock: No match in record update" }))
       return (return a)
     _ -> do
       catchIO (buf_hGet (connBuffer' conn) (connHandle' conn) n >>= return . return)
@@ -444,7 +447,7 @@ bufferReadLine ref = onNonClosedDo ref $ \ conn -> do
    Just c -> do
     let (a,b0)  = buf_span (connBuffer' conn) (/='\n') c
     let (newl,b1) = buf_splitAt (connBuffer' conn) 1 b0
-    modifyMVar_ (getRef ref) (\ co -> return co{connInput=Just b1})
+    modifyMVar_ (getRef ref) (\ co -> return (case co of { MkConn{} -> co{connInput=Just b1}; ConnClosed -> error "bufferReadLine: No match in record update" }))
     return (return (buf_append (connBuffer' conn) a newl))
    _ -> catchIO
               (buf_hGetLine (connBuffer' conn) (connHandle' conn) >>=

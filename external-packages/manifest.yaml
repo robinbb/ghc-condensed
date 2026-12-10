@@ -756,6 +756,9 @@ packages:
     matches of src/Happstack/Server/Internal/Handler.hs,
     tests/Happstack/Server/Tests.hs get an error alternative
     Later hunk: a record selector applied where it may fail is an error in this compiler, so Happstack.Server.Internal.Types, Happstack.Server.Validation and the test suite write rsBody (and the tests sfFilePath) out as primed total functions with an error alternative for the other kind of response, and the ten sites use them (where-bound in Validation, which has no export list and is re-exported by Happstack.Server, where it clashed with happstack-fastcgi's own)
+    Later hunk: a record update that may fail is an error in this
+    compiler, so Happstack.Server.Response.noContent updates a response
+    after matching Response (a SendFile has no body).
 - name: happstack-static-routing
   version: 0.7.0.1
   tier: 1
@@ -2000,6 +2003,9 @@ packages:
     src/Test/Self.hs, src/Test/Type.hs, src/Test/Unicode.hs get an error
     alternative.
     Later hunk: a dodgy export is an error in this compiler, so Development/Shake/Internal/Core/Types.hs exports DatabasePoly without (..), its constructor being out of scope there
+    Later hunk: a record update that may fail is an error in this
+    compiler, so the two state lambdas of Development.Shake.Database match
+    Open before updating it.
 - name: shakespeare
   version: 2.2.0
   tier: 1
@@ -3498,6 +3504,11 @@ packages:
     System/Console/CmdArgs/Implicit/Global.hs,
     System/Console/CmdArgs/Text.hs get an error alternative
     Later hunk: a record selector applied where it may fail is an error in this compiler, so System.Console.CmdArgs.Implicit.Local defines and exports the eight Flag_ fields the Implicit modules select as primed total functions with an error alternative for the other constructor, and the 25 sites use them
+    Later hunk: a record update that may fail is an error in this
+    compiler, so in Implicit.Local withFlagArg and withFlagFlag match the
+    constructor they update and the two flag defaults are Flag_
+    applications, and in Implicit.Global assignCommon, changeBuiltin_ and
+    toFlag update a flag after matching Flag_ and wrap builds one.
 - name: commonmark
   version: 0.3.1
   tier: 2
@@ -4709,6 +4720,10 @@ packages:
     alternative; the cabal file loses -Wincomplete-uni-patterns, a flag this
     compiler lacks.
     Later hunk: an unused package is an error in this compiler, so the library loses cmdargs, mtl, split, transformers, which no module of it imports
+    Later hunk: Hledger/UI/ErrorScreen.hs, RegisterScreen.hs and
+    TransactionScreen.hs lose their -Wno-incomplete-record-updates pragma,
+    a flag this compiler rejects (their updates are of one-constructor
+    records).
 - name: hledger-web
   version: 1.52.4
   tier: 2
@@ -4931,6 +4946,9 @@ packages:
     spaces, since this compiler rejects a prefix or tight infix dot outside
     OverloadedRecordDot
     Later hunk: a record selector applied where it may fail is an error in this compiler, so Network.TCP's connection fields (connHandle, connBuffer, connInput, connCloseEOF) and Network.HTTP.Auth's auNonce are written out as primed total functions with an error alternative for the other constructor, and the sites use them (the cabal project's copy)
+    Later hunk: a record update that may fail is an error in this
+    compiler, so the four connection updates of Network.TCP match the open
+    connection first (the cabal project's copy).
 - name: http-api-data
   version: '0.7'
   tier: 2

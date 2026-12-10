@@ -247,7 +247,12 @@ ok = resp 200
 --
 -- > main = simpleHTTP nullConf $ noContent "This will be ignored."
 noContent :: (FilterMonad Response m) => a -> m a
-noContent val = composeFilter (\r -> noContentLength (r { rsCode = 204, rsBody = L.empty })) >> return val
+noContent val = composeFilter (\r -> noContentLength (noBody r)) >> return val
+  where
+    -- the response matched before its update: a record update that may
+    -- fail is an error in this compiler, and a SendFile has no rsBody
+    noBody r@Response{} = r { rsCode = 204, rsBody = L.empty }
+    noBody _ = error "noContent: No match in record update"
 
 -- | Respond with @301 Moved Permanently@.
 --

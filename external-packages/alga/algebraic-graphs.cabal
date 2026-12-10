@@ -88,7 +88,6 @@ common common-settings
                         ViewPatterns
     ghc-options:        -Wall
                         -Wcompat
-                        -Wincomplete-record-updates
                         -Wredundant-constraints
                         -fno-warn-name-shadowing
                         -fspec-constr

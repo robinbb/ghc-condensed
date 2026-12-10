@@ -3,7 +3,6 @@ module GHC.HsToCore.Pmc.Utils (
 
         tracePm, traceWhenFailPm, mkPmId,
         overlapping, exhaustive, redundantBang,
-        exhaustivityCheckType,
         isMatchContextPmChecked, isMatchContextPmChecked_SinglePat,
         needToRunPmCheck
 
@@ -25,7 +24,6 @@ import GHC.Types.SrcLoc
 import GHC.Utils.Outputable
 import GHC.Utils.Logger
 import GHC.HsToCore.Monad
-import GHC.HsToCore.Errors.Types (ExhaustivityCheckType(..))
 
 import Control.Monad
 
@@ -59,50 +57,43 @@ overlapping :: HsMatchContext fn -> Bool
 overlapping RecUpd = False
 overlapping _      = True
 
--- | Check whether the exhaustiveness checker should run (exhaustiveness
--- only). It always does where a non-exhaustive match is an error.
-exhaustive :: DynFlags -> HsMatchContext fn -> Bool
-exhaustive dflags ctxt = case exhaustivityCheckType ctxt of
-  ExhaustivityError     -> True
-  ExhaustivityWarning f -> wopt f dflags
-  NoExhaustivityCheck   -> False
-
 -- | Check whether unnecessary bangs should be warned about
 redundantBang :: DynFlags -> Bool
 redundantBang dflags = wopt Opt_WarnRedundantBangPatterns dflags
 
--- | Denotes whether an exhaustiveness check is supported for a context
--- and, if so, whether a non-exhaustive match there is an error with no
--- flag (the former -Wincomplete-patterns and -Wincomplete-uni-patterns
--- warnings) or a warning under a flag (a record update).
-exhaustivityCheckType :: HsMatchContext fn -> ExhaustivityCheckType
-exhaustivityCheckType FunRhs{}           = ExhaustivityError
-exhaustivityCheckType CaseAlt            = ExhaustivityError
-exhaustivityCheckType IfAlt              = ExhaustivityError
-exhaustivityCheckType (LamAlt _)         = ExhaustivityError
-exhaustivityCheckType PatBindRhs         = ExhaustivityError
-exhaustivityCheckType PatBindGuards      = ExhaustivityError
-exhaustivityCheckType RecUpd             = ExhaustivityWarning Opt_WarnIncompletePatternsRecUpd
-exhaustivityCheckType LazyPatCtx         = ExhaustivityError
-exhaustivityCheckType ThPatSplice        = NoExhaustivityCheck
-exhaustivityCheckType PatSynCtx          = NoExhaustivityCheck
-exhaustivityCheckType ThPatQuote         = NoExhaustivityCheck
+-- | Check whether the exhaustiveness checker should run for a context
+-- (exhaustiveness only). It always does where GHC checked at all: a
+-- non-exhaustive match is an error with no flag in every such context
+-- (the former -Wincomplete-patterns, -Wincomplete-uni-patterns and
+-- -Wincomplete-record-updates warnings).
+exhaustive :: HsMatchContext fn -> Bool
+exhaustive FunRhs{}           = True
+exhaustive CaseAlt            = True
+exhaustive IfAlt              = True
+exhaustive (LamAlt _)         = True
+exhaustive PatBindRhs         = True
+exhaustive PatBindGuards      = True
+exhaustive RecUpd             = True
+exhaustive LazyPatCtx         = True
+exhaustive ThPatSplice        = False
+exhaustive PatSynCtx          = False
+exhaustive ThPatQuote         = False
 -- Don't check incomplete patterns in list comprehensions, pattern guards
 -- etc. They are often *supposed* to be incomplete
-exhaustivityCheckType StmtCtxt{}         = NoExhaustivityCheck
+exhaustive StmtCtxt{}         = False
 
 -- | Check whether any part of pattern match checking is enabled for this
 -- 'HsMatchContext' (does not matter whether it is the redundancy check or the
 -- exhaustiveness check).
-isMatchContextPmChecked :: DynFlags -> Origin -> HsMatchContext fn -> Bool
-isMatchContextPmChecked dflags origin ctxt
+isMatchContextPmChecked :: Origin -> HsMatchContext fn -> Bool
+isMatchContextPmChecked origin ctxt
   =  requiresPMC origin
-  && (overlapping ctxt || exhaustive dflags ctxt)
+  && (overlapping ctxt || exhaustive ctxt)
 
 -- | Check whether exhaustivity checks are enabled for this 'HsMatchContext',
 -- when dealing with a single pattern (using the 'matchSinglePatVar' function).
-isMatchContextPmChecked_SinglePat :: DynFlags -> Origin -> HsMatchContext fn -> LPat GhcTc -> Bool
-isMatchContextPmChecked_SinglePat dflags origin ctxt pat
+isMatchContextPmChecked_SinglePat :: Origin -> HsMatchContext fn -> LPat GhcTc -> Bool
+isMatchContextPmChecked_SinglePat origin ctxt pat
   | not (needToRunPmCheck origin)
   = False
   | StmtCtxt {} <- ctxt
@@ -112,7 +103,7 @@ isMatchContextPmChecked_SinglePat dflags origin ctxt pat
   -- (This is done purely for runtime performance.)
   = not (isBoringHsPat pat) -- See Note [Boring patterns] in GHC.Hs.Pat.
   | otherwise
-  = overlapping ctxt || exhaustive dflags ctxt
+  = overlapping ctxt || exhaustive ctxt
 
 -- | Return True when the pattern match checker must run: for every origin
 -- that requires it, since the redundancy check is always on.

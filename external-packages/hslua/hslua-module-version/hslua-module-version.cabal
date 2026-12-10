@@ -34,7 +34,6 @@ common common-options
                        -Wcpp-undef
                        -Werror=missing-home-modules
                        -Widentities
-                       -Wincomplete-record-updates
                        -Wnoncanonical-monad-instances
                        -Wpartial-fields
                        -Wredundant-constraints

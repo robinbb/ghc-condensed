@@ -1,3 +1,4 @@
+Test 0: Without COMPLETE the update is an error
 Test 1: Adding COMPLETE causes recompilation
 Test 2: Adding irrelevant COMPLETE does not cause recompilation
 compilation IS NOT required

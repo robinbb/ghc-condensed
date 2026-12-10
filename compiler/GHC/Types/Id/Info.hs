@@ -10,8 +10,6 @@ Haskell. [WDP 94/11])
 
 {-# LANGUAGE TypeFamilies #-}
 
-{-# OPTIONS_GHC -Wno-incomplete-record-updates #-}
-
 module GHC.Types.Id.Info (
         -- * The IdDetails type
         IdDetails(..), pprIdDetails, coVarDetails, isCoVarDetails,
@@ -959,7 +957,7 @@ zapTailCallInfo info
       occ | isAlwaysTailCalled occ -> Just (info `setOccInfo` safe_occ)
           | otherwise              -> Nothing
         where
-          safe_occ = occ { occ_tail = NoTailCallInfo }
+          safe_occ = zapOccTailCallInfo occ
 
 zapCallArityInfo :: IdInfo -> IdInfo
 zapCallArityInfo info = setCallArityInfo info 0

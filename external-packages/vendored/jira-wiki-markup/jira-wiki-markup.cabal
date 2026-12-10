@@ -37,7 +37,6 @@ common common-options
   default-extensions:  OverloadedStrings
   ghc-options:         -Wall
                        -Widentities
-                       -Wincomplete-record-updates
                        -Wmissing-export-lists
                        -Wredundant-constraints
                        -Wunused-type-patterns

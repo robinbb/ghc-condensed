@@ -12,6 +12,9 @@ import Text.Read (Read, read)
 import System.IO (print)
 
 pattern Bi{a, b} = (a, b)
+-- Bi covers every pair; the pragma says so, since a record update that
+-- may fail is an error in this compiler
+{-# COMPLETE Bi #-}
 
 foo = ("a","b")
 

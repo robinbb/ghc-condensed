@@ -27,7 +27,7 @@ common common
   default-extensions: OverloadedStrings
   ghc-options: -Wall
   if impl(ghc >= 8.0.1)
-    ghc-options: -Wcompat -Wincomplete-record-updates -Wredundant-constraints
+    ghc-options: -Wcompat -Wredundant-constraints
 
 library
   import: common
