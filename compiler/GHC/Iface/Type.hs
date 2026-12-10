@@ -8,6 +8,11 @@ This module defines interface types and binders
 
 
 {-# LANGUAGE MultiWayIf, OverloadedRecordDot #-}
+-- The pattern-match checker needs about 50000 models for defaultIfaceTyVarsOfKind's go: its guards
+-- multiply the uncovered set of the enclosing match.
+-- A match over -fmax-pmcheck-models is an error in this compiler (the
+-- default is 10,000), so the module raises the limit to what was measured.
+{-# OPTIONS_GHC -fmax-pmcheck-models=50000 #-}
 module GHC.Iface.Type (
         IfExtName,
         IfLclName(..), mkIfLclName, ifLclNameFS,

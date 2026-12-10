@@ -1,0 +1,5 @@
+pmcOrPatsLimit.hs:14:1: error: [GHC-61505]
+    Pattern match checker reached its limit of 10000 models on this match
+    Suggested fix:
+      Raise the limit with -fmax-pmcheck-models=N, or simplify the match.
+

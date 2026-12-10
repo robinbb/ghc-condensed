@@ -108,7 +108,6 @@ tcShowtExpr t
        pretty' b (TCons notArrow cl)
 	   = " (" ++ notArrow ++
 	      concat (map (pretty' True) cl) ++ ")"
-       pretty' _ _ = error "pretty': unexpected arguments"
        lookup tvname []
           = panic "tcShowtExpr: Type name lookup failed"
        lookup tvname (t:ts) | t==tvname = 1

@@ -52,16 +52,9 @@ instance Diagnostic DsMessage where
     DsInaccessibleRhs ctx q
       -> mkSimpleDecorated $ pprEqn ctx q "has inaccessible right hand side"
     DsMaxPmCheckModelsReached limit
-      -> mkSimpleDecorated $ vcat
-           [ hang
-               (text "Pattern match checker ran into -fmax-pmcheck-models="
-                 <> int limit
-                 <> text " limit, so")
-               2
-               (  bullet <+> text "Redundant clauses might not be reported at all"
-               $$ bullet <+> text "Redundant clauses might be reported as inaccessible"
-               $$ bullet <+> text "Patterns reported as unmatched might actually be matched")
-           ]
+      -> mkSimpleDecorated $
+           text "Pattern match checker reached its limit of"
+             <+> int limit <+> text "models on this match"
     DsNonExhaustivePatterns kind _flag maxPatterns vars nablas
       -> mkSimpleDecorated $
            pprContext False kind (text "are non-exhaustive") $ \_ ->
@@ -258,7 +251,7 @@ instance Diagnostic DsMessage where
     DsRedundantBangPatterns{}   -> WarningWithFlag Opt_WarnRedundantBangPatterns
     DsOverlappingPatterns{}     -> ErrorWithoutFlag
     DsInaccessibleRhs{}         -> ErrorWithoutFlag
-    DsMaxPmCheckModelsReached{} -> WarningWithoutFlag
+    DsMaxPmCheckModelsReached{} -> ErrorWithoutFlag
     DsNonExhaustivePatterns _ check_type _ _ _ -> case check_type of
       ExhaustivityError     -> ErrorWithoutFlag
       ExhaustivityWarning f -> WarningWithFlag f

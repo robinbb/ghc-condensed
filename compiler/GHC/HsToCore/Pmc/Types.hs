@@ -220,6 +220,10 @@ instance Outputable PmEmptyCase where
   ppr (PmEmptyCase { pe_var = var }) =
     text "<empty case on " <> ppr var <> text ">"
 
+-- | Whether the check stayed within -fmax-pmcheck-models. An 'Approximate'
+-- result continued with an unrefined model set after the limit; nothing of
+-- it is reported, the match is an error. See Note [Countering exponential
+-- blowup] in GHC.HsToCore.Pmc.Check.
 data Precision = Approximate | Precise
   deriving (Eq, Show)
 

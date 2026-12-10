@@ -583,8 +583,9 @@ formatReportWarnings report_mode ctx vars cr@CheckResult { cr_ret = ann } = do
   dflags <- getDynFlags
   reportWarnings dflags report_mode ctx vars cr{cr_ret=cov_info}
 
--- | Issue all the warnings
--- (redundancy, inaccessibility, exhaustiveness, redundant bangs).
+-- | Issue all the diagnostics
+-- (redundancy, inaccessibility, exhaustiveness, redundant bangs), or fail
+-- the module when the check reached -fmax-pmcheck-models.
 reportWarnings :: DynFlags -> FormatReportWarningsMode ann -> DsMatchContext -> [Id] -> CheckResult CIRB -> DsM ()
 reportWarnings dflags report_mode (DsMatchContext kind loc) vars
   CheckResult { cr_ret    = CIRB { cirb_inacc = inaccessible_rhss
@@ -592,16 +593,19 @@ reportWarnings dflags report_mode (DsMatchContext kind loc) vars
                                  , cirb_bangs = redundant_bangs }
               , cr_uncov  = uncovered
               , cr_approx = precision }
+  -- The check continued with an unrefined model set after the limit, so
+  -- nothing it found is reported: the match is an error and desugaring
+  -- stops here. See Note [Countering exponential blowup] in
+  -- GHC.HsToCore.Pmc.Check.
+  | precision == Approximate
+  = atLoc (failWithDs (DsMaxPmCheckModelsReached (maxPmCheckModels dflags)))
+  | otherwise
   = when (flag_i || flag_u || flag_b) $ do
       unc_examples <- getNFirstUncovered gen_mode vars (maxPatterns + 1) uncovered
       let exists_r = flag_i && notNull redundant_rhss
           exists_i = flag_i && notNull inaccessible_rhss
           exists_u = flag_u && notNull unc_examples
           exists_b = flag_b && notNull redundant_bangs
-          approx   = precision == Approximate
-
-      when (approx && (exists_u || exists_i)) $
-        maybePutSrcSpanDs loc (diagnosticDs (DsMaxPmCheckModelsReached (maxPmCheckModels dflags)))
 
       when exists_b $ forM_ redundant_bangs $ \(SrcInfo (L l q)) ->
         maybePutSrcSpanDs l (diagnosticDs (DsRedundantBangPatterns kind q))
@@ -631,6 +635,13 @@ reportWarnings dflags report_mode (DsMatchContext kind loc) vars
       if isGeneratedSrcSpan l
       then return ()
       else putSrcSpanDs l thing_inside
+
+    -- The error at the match's location, or at the enclosing one for a
+    -- generated match (a derived instance).
+    atLoc :: DsM a -> DsM a
+    atLoc thing_inside
+      | isGeneratedSrcSpan loc = thing_inside
+      | otherwise              = putSrcSpanDs loc thing_inside
 
 
 getNFirstUncovered :: GenerateInhabitingPatternsMode -> [Id] -> Int -> Nablas -> DsM [Nabla]

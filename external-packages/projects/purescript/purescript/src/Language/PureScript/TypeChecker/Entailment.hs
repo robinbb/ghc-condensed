@@ -1,6 +1,11 @@
 -- |
 -- Type class entailment
 --
+-- The pattern-match checker needs about 50,000 models for forClassName, a
+-- chain of equations with a pattern guard each. A match over
+-- -fmax-pmcheck-models is an error in this compiler (the default is
+-- 10,000), so the module raises the limit to what was measured.
+{-# OPTIONS_GHC -fmax-pmcheck-models=50000 #-}
 module Language.PureScript.TypeChecker.Entailment
   ( InstanceContext
   , SolverOptions(..)

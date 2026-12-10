@@ -114,7 +114,7 @@ instance Outputable GhcHint where
     SuggestParentheses
       -> text "Use parentheses."
     SuggestIncreaseMaxPmCheckModels
-      -> text "Increase the limit or resolve the warnings to suppress this message."
+      -> text "Raise the limit with -fmax-pmcheck-models=N, or simplify the match."
     SuggestAddTypeSignatures bindings
       -> case bindings of
           -- This might happen when we have bindings which are /too complicated/,

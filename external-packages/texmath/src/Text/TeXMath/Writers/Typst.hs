@@ -1,4 +1,9 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving, ViewPatterns, GADTs, OverloadedStrings #-}
+-- The pattern-match checker needs about 100,000 models for writeExp, whose
+-- equations match string literals (expanded per character) under nested
+-- constructors. A match over -fmax-pmcheck-models is an error in this
+-- compiler (the default is 10,000), so the module raises the limit.
+{-# OPTIONS_GHC -fmax-pmcheck-models=100000 #-}
 {-
 Copyright (C) 2023 John MacFarlane <jgm@berkeley.edu>
 
@@ -137,6 +142,15 @@ writeExpB e =
   case writeExp e of
     "" -> "zws"
     t -> t
+
+-- Top-level, not where-bound in writeExp's delimiter equation: there it
+-- inherited that equation's uncovered set, far over -fmax-pmcheck-models
+-- (an error in this compiler).
+matchedPair :: Text -> Text -> Bool
+matchedPair "(" ")" = True
+matchedPair "[" "]" = True
+matchedPair "{" "}" = True
+matchedPair _ _ = False
 
 writeExp :: Exp -> Text
 writeExp (ENumber s) = s
@@ -311,10 +325,6 @@ writeExp (EDelimited open close es) =
              then e
              else " " <> renderSymbol e
         renderSymbol e = fromMaybe (esc e) (M.lookup e typstSymbolMap)
-        matchedPair "(" ")" = True
-        matchedPair "[" "]" = True
-        matchedPair "{" "}" = True
-        matchedPair _ _ = False
         body = T.unwords (map fromDelimited es)
 writeExp (EArray _aligns rows)
   = T.intercalate "\\\n" $ map mkRow rows

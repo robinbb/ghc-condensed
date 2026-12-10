@@ -23,15 +23,17 @@
 # purescript) or `-` for the main root, PKG the package name in that
 # plan, COMP its library (the default), `lib:NAME` (a sub-library),
 # `test:NAME` or `exe:NAME` as the plan configured it, and FLAG a warning flag to force
-# (`-Wdodgy-exports`). The
-# compiler is the dist's (the built stage 1). Run from the repository
+# (`-Wdodgy-exports`), or any other option to pass. The
+# compiler is the dist's (the built stage 1), or the one TYPECHECK_GHC
+# names (the stage0 compiler of a build in progress, to scan the corpus for
+# a new error before the build completes). Run from the repository
 # root; the output is kept under _build-work/typecheck/.
 require 'json'
 require 'open3'
 require 'fileutils'
 
 R = File.expand_path('..', __dir__)
-GHC = File.join(R, '_build-lateccs/stage1/bin/ghc')
+GHC = ENV['TYPECHECK_GHC'] || File.join(R, '_build-lateccs/stage1/bin/ghc')
 dist, project, spec, *flags = ARGV
 abort 'typecheck.rb DIST PROJECT|- PKG[:COMP] FLAG...' unless dist && project && spec && !flags.empty?
 pkg, comp = spec.split(':', 2)
@@ -143,17 +145,26 @@ holds_here = lambda do |expr|
   end
   parse_or.call
 end
+# the stanza's lines, with the `common` stanzas it imports before them
+# (purescript's `common defaults` carries its default-extensions)
+seg = lines[(start + 1)...stop]
+seg.grep(/\A\s*import\s*:\s*(.+)\z/i) { Regexp.last_match(1) }.flat_map { |v| v.split(',').map(&:strip) }.reverse_each do |name|
+  ci = lines.index { |l| l =~ /\Acommon\s+#{Regexp.escape(name)}\s*\z/i } or abort "no common stanza #{name} in #{cabal}"
+  cstop = ((ci + 1)...lines.size).find { |k| lines[k] =~ /\A[A-Za-z]/ && lines[k] !~ /\A[A-Za-z-]+\s*:/ } || lines.size
+  seg = lines[(ci + 1)...cstop] + seg
+end
 fields = Hash.new { |h, k| h[k] = [] }
-i = start + 1
-while i < stop
-  l = lines[i]
+i = 0
+n = seg.size
+while i < n
+  l = seg[i]
   # a condition on the os, the arch or the compiler version that does not
   # hold here: skip its block (an else block after it is then read like
   # any other lines); any other condition is taken as true
   if (c = l.match(/\A(\s*)if\s+(.+?)\s*\z/)) && holds_here.call(c[2]) == false
     ind = c[1].size
     j = i + 1
-    j += 1 while j < stop && (lines[j].strip.empty? || lines[j][/\A\s*/].size > ind)
+    j += 1 while j < n && (seg[j].strip.empty? || seg[j][/\A\s*/].size > ind)
     i = j
     next
   end
@@ -162,8 +173,8 @@ while i < stop
     val = +m[2]
     ind = l[/\A\s*/].size
     j = i + 1
-    while j < stop && (lines[j].strip.empty? || lines[j][/\A\s*/].size > ind) && lines[j] !~ /\A\s*(if|else)\b/
-      val << ' ' << lines[j].strip
+    while j < n && (seg[j].strip.empty? || seg[j][/\A\s*/].size > ind) && seg[j] !~ /\A\s*(if|else)\b/
+      val << ' ' << seg[j].strip
       j += 1
     end
     fields[name] << val.gsub(/--.*\z/, '').strip

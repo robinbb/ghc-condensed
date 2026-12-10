@@ -237,7 +237,11 @@ checkBashisms = ForShell [Sh, Dash, BusyboxSh] $ \t -> do
     kludge params t
  where
   -- This code was copy-pasted from Analytics where params was a variable
-  kludge params = bashism
+  -- bashism's equations are in 3 groups tried in order, each
+  -- falling through to the next: the pattern-match checker's chain over
+  -- the whole table needed more models than -fmax-pmcheck-models allows,
+  -- an error in this compiler.
+  kludge params = bashism1
    where
     isBusyboxSh = shellType params == BusyboxSh
     isDash = shellType params == Dash || isBusyboxSh
@@ -247,54 +251,62 @@ checkBashisms = ForShell [Sh, Dash, BusyboxSh] $ \t -> do
         else warn id code $ "In POSIX sh, " ++ s ++ " undefined."
     asStr = getLiteralString
 
-    bashism (T_ProcSub id _ _) = warnMsg id 3001 "process substitution is"
-    bashism (T_Extglob id _ _) = warnMsg id 3002 "extglob is"
-    bashism (T_DollarSingleQuoted id _) =
+    -- The string literals of bashism's patterns are compared in guards:
+    -- the pattern-match checker expands a string literal pattern per
+    -- character, and under the view patterns the table needed more
+    -- models than -fmax-pmcheck-models allows, an error in this compiler.
+    bashism1 (T_ProcSub id _ _) = warnMsg id 3001 "process substitution is"
+    bashism1 (T_Extglob id _ _) = warnMsg id 3002 "extglob is"
+    bashism1 (T_DollarSingleQuoted id _) =
         unless isBusyboxSh $ warnMsg id 3003 "$'..' is"
-    bashism (T_DollarDoubleQuoted id _) = warnMsg id 3004 "$\"..\" is"
-    bashism (T_ForArithmetic id _ _ _ _) = warnMsg id 3005 "arithmetic for loops are"
-    bashism (T_Arithmetic id _) = warnMsg id 3006 "standalone ((..)) is"
-    bashism (T_DollarBracket id _) = warnMsg id 3007 "$[..] in place of $((..)) is"
-    bashism (T_SelectIn id _ _ _) = warnMsg id 3008 "select loops are"
-    bashism (T_BraceExpansion id _) = warnMsg id 3009 "brace expansion is"
-    bashism (T_Condition id DoubleBracket _) =
+    bashism1 (T_DollarDoubleQuoted id _) = warnMsg id 3004 "$\"..\" is"
+    bashism1 (T_ForArithmetic id _ _ _ _) = warnMsg id 3005 "arithmetic for loops are"
+    bashism1 (T_Arithmetic id _) = warnMsg id 3006 "standalone ((..)) is"
+    bashism1 (T_DollarBracket id _) = warnMsg id 3007 "$[..] in place of $((..)) is"
+    bashism1 (T_SelectIn id _ _ _) = warnMsg id 3008 "select loops are"
+    bashism1 (T_BraceExpansion id _) = warnMsg id 3009 "brace expansion is"
+    bashism1 (T_Condition id DoubleBracket _) =
         unless isBusyboxSh $ warnMsg id 3010 "[[ ]] is"
-    bashism (T_HereString id _) = warnMsg id 3011 "here-strings are"
+    bashism1 (T_HereString id _) = warnMsg id 3011 "here-strings are"
 
-    bashism (TC_Binary id _ op _ _) =
+    bashism1 (TC_Binary id _ op _ _) =
         checkTestOp bashismBinaryTestFlags op id
-    bashism (T_SimpleCommand id _ [asStr -> Just "test", lhs, asStr -> Just op, rhs]) =
+    bashism1 (T_SimpleCommand id _ [cmd, _, opw, _])
+        | asStr cmd == Just "test", Just op <- asStr opw =
         checkTestOp bashismBinaryTestFlags op id
-    bashism (TC_Unary id _ op _) =
+    bashism1 (TC_Unary id _ op _) =
         checkTestOp bashismUnaryTestFlags op id
-    bashism (T_SimpleCommand id _ [asStr -> Just "test", asStr -> Just op, _]) =
+    bashism1 (T_SimpleCommand id _ [cmd, opw, _])
+        | asStr cmd == Just "test", Just op <- asStr opw =
         checkTestOp bashismUnaryTestFlags op id
 
-    bashism (TA_Unary id op _)
+    bashism1 t = bashism2 t
+
+    bashism2 (TA_Unary id op _)
         | op `elem` [ "|++", "|--", "++|", "--|"] =
             warnMsg id 3018 $ filter (/= '|') op ++ " is"
-    bashism (TA_Binary id "**" _ _) = warnMsg id 3019 "exponentials are"
-    bashism (T_FdRedirect id "&" (T_IoFile _ (T_Greater _) _)) =
+    bashism2 (TA_Binary id op _ _) | op == "**" = warnMsg id 3019 "exponentials are"
+    bashism2 (T_FdRedirect id fd (T_IoFile _ (T_Greater _) _)) | fd == "&" =
         unless isBusyboxSh $ warnMsg id 3020 "&> is"
-    bashism (T_FdRedirect id "" (T_IoFile _ (T_GREATAND _) file)) =
+    bashism2 (T_FdRedirect id "" (T_IoFile _ (T_GREATAND _) file)) =
         unless (all isDigit $ onlyLiteralString file) $ warnMsg id 3021 ">& filename (as opposed to >& fd) is"
-    bashism (T_FdRedirect id ('{':_) _) = warnMsg id 3022 "named file descriptors are"
-    bashism (T_FdRedirect id num _)
+    bashism2 (T_FdRedirect id ('{':_) _) = warnMsg id 3022 "named file descriptors are"
+    bashism2 (T_FdRedirect id num _)
         | all isDigit num && length num > 1 = warnMsg id 3023 "FDs outside 0-9 are"
-    bashism (T_Assignment id Append _ _ _) =
+    bashism2 (T_Assignment id Append _ _ _) =
         warnMsg id 3024 "+= is"
-    bashism (T_IoFile id _ word) | isNetworked =
+    bashism2 (T_IoFile id _ word) | isNetworked =
             warnMsg id 3025 "/dev/{tcp,udp} is"
         where
             file = onlyLiteralString word
             isNetworked = any (`isPrefixOf` file) ["/dev/tcp", "/dev/udp"]
-    bashism (T_Glob id str) | "[^" `isInfixOf` str =
+    bashism2 (T_Glob id str) | "[^" `isInfixOf` str =
             warnMsg id 3026 "^ in place of ! in glob bracket expressions is"
 
-    bashism t@(TA_Variable id str _) | isBashVariable str =
+    bashism2 t@(TA_Variable id str _) | isBashVariable str =
         warnMsg id 3028 $ str ++ " is"
 
-    bashism t@(T_DollarBraced id _ token) = do
+    bashism2 t@(T_DollarBraced id _ token) = do
         unless isBusyboxSh $ mapM_ check simpleExpansions
         mapM_ check advancedExpansions
         when (isBashVariable var) $
@@ -305,24 +317,26 @@ checkBashisms = ForShell [Sh, Dash, BusyboxSh] $ \t -> do
         check (regex, code, feature) =
             when (isJust $ matchRegex regex str) $ warnMsg id code feature
 
-    bashism t@(T_Pipe id "|&") =
+    bashism2 t@(T_Pipe id p) | p == "|&" =
         warnMsg id 3029 "|& in place of 2>&1 | is"
-    bashism (T_Array id _) =
+    bashism2 (T_Array id _) =
         warnMsg id 3030 "arrays are"
-    bashism (T_IoFile id _ t) | isGlob t =
+    bashism2 (T_IoFile id _ t) | isGlob t =
         warnMsg id 3031 "redirecting to/from globs is"
-    bashism (T_CoProc id _ _) =
+    bashism2 (T_CoProc id _ _) =
         warnMsg id 3032 "coproc is"
 
-    bashism (T_Function id _ _ str _) | not (isVariableName str) =
+    bashism2 t = bashism3 t
+
+    bashism3 (T_Function id _ _ str _) | not (isVariableName str) =
         warnMsg id 3033 "naming functions outside [a-zA-Z_][a-zA-Z0-9_]* is"
 
-    bashism (T_DollarExpansion id [x]) | isOnlyRedirection x =
+    bashism3 (T_DollarExpansion id [x]) | isOnlyRedirection x =
         warnMsg id 3034 "$(<file) to read files is"
-    bashism (T_Backticked id [x]) | isOnlyRedirection x =
+    bashism3 (T_Backticked id [x]) | isOnlyRedirection x =
         warnMsg id 3035 "`<file` to read files is"
 
-    bashism t@(T_SimpleCommand _ _ (cmd:arg:_))
+    bashism3 t@(T_SimpleCommand _ _ (cmd:arg:_))
         | t `isCommand` "echo" && argString `matches` flagRegex =
             if isBusyboxSh
             then
@@ -339,12 +353,12 @@ checkBashisms = ForShell [Sh, Dash, BusyboxSh] $ \t -> do
           flagRegex = mkRegex "^-[eEsn]+$"
           busyboxFlagRegex = mkRegex "^-[en]+$"
 
-    bashism t@(T_SimpleCommand _ _ (cmd:arg:_))
+    bashism3 t@(T_SimpleCommand _ _ (cmd:arg:_))
         | getLiteralString cmd == Just "exec" && "-" `isPrefixOf` concat (oversimplify arg) =
             warnMsg (getId arg) 3038 "exec flags are"
-    bashism t@(T_SimpleCommand id _ _)
+    bashism3 t@(T_SimpleCommand id _ _)
         | t `isCommand` "let" = warnMsg id 3039 "'let' is"
-    bashism t@(T_SimpleCommand _ _ (cmd:args))
+    bashism3 t@(T_SimpleCommand _ _ (cmd:args))
         | t `isCommand` "set" = unless isDash $
             checkOptions $ getLiteralArgs args
       where
@@ -395,7 +409,7 @@ checkBashisms = ForShell [Sh, Dash, BusyboxSh] $ \t -> do
             , "noexec", "noglob", "nolog", "notify" , "nounset", "verbose"
             , "vi", "xtrace" ]
 
-    bashism t@(T_SimpleCommand id _ (cmd:rest)) =
+    bashism3 t@(T_SimpleCommand id _ (cmd:rest)) =
         let name = fromMaybe "" $ getCommandName t
             flags = getLeadingFlags t
         in do
@@ -460,15 +474,15 @@ checkBashisms = ForShell [Sh, Dash, BusyboxSh] $ \t -> do
             ("unset", Just ["f", "v"]),
             ("wait", Just [])
             ]
-    bashism t@(T_SourceCommand id src _)
+    bashism3 t@(T_SourceCommand id src _)
       | getCommandName src == Just "source" =
           unless isBusyboxSh $
             warnMsg id 3051 "'source' in place of '.' is"
-    bashism (TA_Expansion _ (T_Literal id str : _))
+    bashism3 (TA_Expansion _ (T_Literal id str : _))
         | str `matches` radix = warnMsg id 3052 "arithmetic base conversion is"
       where
         radix = mkRegex "^[0-9]+#"
-    bashism _ = return ()
+    bashism3 _ = return ()
 
     varChars="_0-9a-zA-Z"
     advancedExpansions = let re = mkRegex in [

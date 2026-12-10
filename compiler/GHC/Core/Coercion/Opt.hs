@@ -1,6 +1,11 @@
 -- (c) The University of Glasgow 2006
 
 {-# LANGUAGE CPP #-}
+-- The pattern-match checker needs about 50000 models for opt_trans_rule: a chain of alternatives
+-- with several guards each, which multiply the uncovered set.
+-- A match over -fmax-pmcheck-models is an error in this compiler (the
+-- default is 10,000), so the module raises the limit to what was measured.
+{-# OPTIONS_GHC -fmax-pmcheck-models=50000 #-}
 
 module GHC.Core.Coercion.Opt
    ( optCoercion, optTransCo

@@ -96,6 +96,9 @@ data DsMessage
   -- FIXME(adn) Use a proper type instead of 'SDoc'
   | DsInaccessibleRhs !HsMatchContextRn !SDoc
 
+  -- The check of a match needed more models than -fmax-pmcheck-models
+  -- allows: an error with no flag that stops desugaring (GHC continued
+  -- with an unrefined model set and warned).
   | DsMaxPmCheckModelsReached !MaxPmCheckModels
 
   | DsNonExhaustivePatterns !HsMatchContextRn

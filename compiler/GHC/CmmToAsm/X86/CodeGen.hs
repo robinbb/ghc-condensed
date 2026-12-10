@@ -1456,7 +1456,410 @@ getRegister' platform is32Bit (CmmMachOp (MO_Xor w) [x, y])
   , Just (opnd, ix) <- setBitArgs_maybe platform w x y
   = genBitTestCode (intFormat w) BTC opnd ix
 
-getRegister' platform is32Bit (CmmMachOp mop [x, y]) = do -- dyadic MachOps
+getRegister' platform is32Bit (CmmMachOp mop [x, y]) = getRegisterDyadic platform is32Bit mop x y
+
+getRegister' platform _is32Bit (CmmMachOp mop [x, y, z]) = do -- ternary MachOps
+  avx    <- avxEnabled
+  sse4_1 <- sse4_1Enabled
+  case mop of
+      -- Floating point fused multiply-add operations @ ± x*y ± z@
+      MO_FMA var l w
+        | l * widthInBits w > 256
+        -> sorry "Please use -fllvm for wide vector FMA support"
+        | otherwise
+        -> genFMA3Code l w var x y z
+
+      -- Ternary vector operations
+      MO_VF_Insert l W32  | l == 4 -> vector_floatx4_insert_sse sse4_1 x y z
+                          | otherwise ->
+         sorry $ "FloatX" ++ show l ++ "# insert operations require -fllvm"
+           -- SIMD NCG TODO:
+           --
+           --   - add support for FloatX8, FloatX16.
+      MO_VF_Insert l W64  -> vector_double_insert avx l x y z
+      MO_V_Insert 16 W8 | sse4_1 -> vector_int_insert_pinsr 16 W8 x y z
+                        | otherwise -> vector_int8x16_insert_sse2 x y z
+      MO_V_Insert 8 W16 -> vector_int_insert_pinsr 8 W16 x y z -- PINSRW (SSE2)
+      MO_V_Insert 4 W32 | sse4_1 -> vector_int_insert_pinsr 4 W32 x y z
+                        | otherwise -> vector_int32x4_insert_sse2 x y z
+      MO_V_Insert 2 W64 | sse4_1 -> vector_int_insert_pinsr 2 W64 x y z
+                        | otherwise -> vector_int64x2_insert_sse2 x y z
+      MO_V_Insert _ _ -> sorry "Unsupported integer vector insert operation; please use -fllvm"
+
+      _other -> pprPanic "getRegister(x86) - ternary CmmMachOp (1)"
+                  (pprMachOp mop)
+
+  where
+    -- SIMD NCG TODO:
+    --
+    --   - add support for FloatX8, FloatX16.
+    vector_floatx4_insert_sse :: Bool
+                              -> CmmExpr
+                              -> CmmExpr
+                              -> CmmExpr
+                              -> NatM Register
+    vector_floatx4_insert_sse sse4_1 vecExpr valExpr (CmmLit (CmmInt offset _))
+      | sse4_1 = do
+        (r, exp)    <- getNonClobberedReg valExpr
+        fn          <- getAnyReg vecExpr
+        let fmt      = VecFormat 4 FmtFloat
+            imm      = litToImm (CmmInt (offset `shiftL` 4) W32)
+            code dst = exp `appOL`
+                      (fn dst) `snocOL`
+                      (INSERTPS fmt imm (OpReg r) dst)
+         in return $ Any fmt code
+      | otherwise = do -- SSE <= 3
+        (r, exp)    <- getNonClobberedReg valExpr
+        fn          <- getAnyReg vecExpr
+        let fmt      = VecFormat 4 FmtFloat
+        tmp <- getNewRegNat fmt
+        let code dst
+              = case offset of
+                  0 -> exp `appOL`
+                      (fn dst) `snocOL`
+                      -- The following MOV compiles to MOVSS instruction and merges two vectors
+                      (MOV fmt (OpReg r) (OpReg dst))  -- dst <- (r[0],dst[1],dst[2],dst[3])
+                  1 -> exp `appOL`
+                      (fn dst) `snocOL`
+                      (MOVU fmt (OpReg dst) (OpReg tmp)) `snocOL`  -- tmp <- dst
+                      (UNPCKL fmt (OpReg r) dst) `snocOL`          -- dst <- (dst[0],r[0],dst[1],r[1])
+                      (SHUF fmt (ImmInt 0xe4) (OpReg tmp) dst)     -- dst <- (dst[0],dst[1],tmp[2],tmp[3])
+                  2 -> exp `appOL`
+                       (fn dst) `snocOL`
+                       (MOVU fmt (OpReg dst) (OpReg tmp)) `snocOL`  -- tmp <- dst
+                       (MOV fmt (OpReg r) (OpReg tmp)) `snocOL`     -- tmp <- (r[0],tmp[1],tmp[2],tmp[3]) with MOVSS
+                       (SHUF fmt (ImmInt 0xc4) (OpReg tmp) dst)     -- dst <- (dst[0],dst[1],tmp[0],tmp[3])
+                  3 -> exp `appOL`
+                       (fn dst) `snocOL`
+                       (MOVU fmt (OpReg dst) (OpReg tmp)) `snocOL`  -- tmp <- dst
+                       (MOV fmt (OpReg r) (OpReg tmp)) `snocOL`     -- tmp <- (r[0],tmp[1],tmp[2],tmp[3]) with MOVSS
+                       (SHUF fmt (ImmInt 0x24) (OpReg tmp) dst)     -- dst <- (dst[0],dst[1],tmp[2],tmp[0])
+                  _ -> panic "MO_VF_Insert FloatX4: unsupported offset"
+         in return $ Any fmt code
+    vector_floatx4_insert_sse _ _ _ offset
+      = pprPanic "Unsupported vector insert operation" $
+          vcat
+            [ text "FloatX4#"
+            , text "offset:" <+> pdoc platform offset ]
+
+
+    -- SIMD NCG TODO:
+    --
+    --   - add support for DoubleX4#, DoubleX8#.
+    vector_double_insert :: Bool
+                         -> Length
+                         -> CmmExpr
+                         -> CmmExpr
+                         -> CmmExpr
+                         -> NatM Register
+    -- DoubleX2
+    vector_double_insert avx len@2 vecExpr valExpr (CmmLit offset)
+      = do
+        (valReg, valExp) <- getNonClobberedReg valExpr
+        (vecReg, vecExp) <- getSomeReg vecExpr -- NB: vector regs never clobbered by instruction
+        let movu = if avx then VMOVU else MOVU
+            fmt = VecFormat len FmtDouble
+            code dst
+              = case offset of
+                  CmmInt 0 _ -> valExp `appOL`
+                                vecExp `snocOL`
+                                (movu (VecFormat 2 FmtDouble) (OpReg vecReg) (OpReg dst)) `snocOL`
+                                -- The following MOV compiles to MOVSD instruction and merges two vectors
+                                (MOV (VecFormat 2 FmtDouble) (OpReg valReg) (OpReg dst))
+                  CmmInt 1 _ -> valExp `appOL`
+                                vecExp `snocOL`
+                                (movu (VecFormat 2 FmtDouble) (OpReg vecReg) (OpReg dst)) `snocOL`
+                                (SHUF fmt (ImmInt 0b00) (OpReg valReg) dst)
+                  _ -> pprPanic "MO_VF_Insert DoubleX2: unsupported offset" (ppr offset)
+         in return $ Any fmt code
+    vector_double_insert _ _ _ _ _ =
+      sorry "Unsupported floating-point vector insert operation; please use -fllvm"
+    -- For DoubleX4: use VSHUFPD.
+    -- For DoubleX8: use something like vinsertf64x2 followed by vpblendd?
+
+    -- SIMD NCG TODO:
+    --
+    --   - only supports 128-bit vector types (Int64X2, Int32X4, Int16X8, Int8X16),
+    --     add support for 256-bit and 512-bit vector types.
+
+    -- PINSRW is an SSE2 instruction, whereas PINSR{B,D,Q} require SSE4.1.
+    vector_int_insert_pinsr :: HasCallStack => Length
+                            -> Width
+                            -> CmmExpr
+                            -> CmmExpr
+                            -> CmmExpr
+                            -> NatM Register
+    vector_int_insert_pinsr len w vecExpr valExpr (CmmLit (CmmInt offset _))
+      | 0 <= offset, offset < toInteger len
+      = do
+        (valReg, valExp) <- getNonClobberedReg valExpr
+        vecCode <- getAnyReg vecExpr
+        let (scalarFormat, vectorFormat) = case w of
+              W8 -> (II32, VecFormat len FmtInt8)
+              W16 -> (II32, VecFormat len FmtInt16)
+              W32 -> (II32, VecFormat len FmtInt32)
+              W64 -> (II64, VecFormat len FmtInt64)
+              _ -> sorry "Unsupported vector format"
+            code dst = valExp `appOL`
+                       (vecCode dst) `snocOL`
+                       (PINSR scalarFormat vectorFormat (ImmInteger offset) (OpReg valReg) dst)
+        return $ Any vectorFormat code
+    vector_int_insert_pinsr _ _ _ _ offset = pprPanic "MO_V_Insert: unsupported offset" (pdoc platform offset)
+
+    vector_int8x16_insert_sse2 :: CmmExpr
+                               -> CmmExpr
+                               -> CmmExpr
+                               -> NatM Register
+    vector_int8x16_insert_sse2 vecExpr valExpr (CmmLit (CmmInt offset _))
+      | 0 <= offset, offset < 16
+      = do
+        (valReg, valExp) <- getNonClobberedReg valExpr
+        vecCode <- getAnyReg vecExpr
+        tmp <- getNewRegNat II32
+        let vectorFormat = VecFormat 16 FmtInt8
+            code dst
+              = case offset `quotRem` 2 of
+                  (j, 0) -> valExp `appOL`
+                            (vecCode dst) `snocOL`
+                            (PEXTR II32 (VecFormat 8 FmtInt16) (ImmInteger j) dst (OpReg tmp)) `snocOL` -- PEXTRW
+                            (AND II32 (OpImm (ImmInt 0xff00)) (OpReg tmp)) `snocOL`
+                            (MOVZxL II8 (OpReg valReg) (OpReg valReg)) `snocOL`
+                            (OR II32 (OpReg valReg) (OpReg tmp)) `snocOL`
+                            (PINSR II32 (VecFormat 8 FmtInt16) (ImmInteger j) (OpReg tmp) dst) -- PINSRW
+                  (j, _) -> valExp `appOL`
+                            (vecCode dst) `snocOL`
+                            (PEXTR II32 (VecFormat 8 FmtInt16) (ImmInteger j) dst (OpReg tmp)) `snocOL` -- PEXTRW
+                            (MOVZxL II8 (OpReg tmp) (OpReg tmp)) `snocOL`
+                            (SHL II32 (OpImm (ImmInt 8)) (OpReg valReg)) `snocOL`
+                            (OR II32 (OpReg valReg) (OpReg tmp)) `snocOL`
+                            (PINSR II32 (VecFormat 8 FmtInt16) (ImmInteger j) (OpReg tmp) dst) -- PINSRW
+        return $ Any vectorFormat code
+    vector_int8x16_insert_sse2 _ _ offset = pprPanic "MO_V_Insert: unsupported offset" (pdoc platform offset)
+
+    vector_int32x4_insert_sse2 :: CmmExpr
+                               -> CmmExpr
+                               -> CmmExpr
+                               -> NatM Register
+    vector_int32x4_insert_sse2 vecExpr valExpr (CmmLit (CmmInt offset _))
+      | 0 <= offset, offset < 4
+      = do
+        (valReg, valExp) <- getNonClobberedReg valExpr
+        vecCode <- getAnyReg vecExpr
+        -- Since SSE2 does not have an integer vector instruction to achieve this,
+        -- we are forced to either use floating-point vector instructions
+        -- or lots of integer vector instructions. (sigh)
+        let floatVectorFormat = VecFormat 4 FmtFloat
+        tmp1 <- getNewRegNat floatVectorFormat
+        tmp2 <- getNewRegNat floatVectorFormat
+        let vectorFormat = VecFormat 4 FmtInt32
+            code dst
+              = case offset of
+                  0 -> valExp `appOL`
+                       (vecCode dst) `snocOL`
+                       (MOVD II32 vectorFormat (OpReg valReg) (OpReg tmp1)) `snocOL`
+                       (MOV floatVectorFormat (OpReg tmp1) (OpReg dst)) -- MOVSS; dst <- (tmp1[0],dst[1],dst[2],dst[3])
+                  1 -> valExp `appOL`
+                       (vecCode tmp1) `snocOL`
+                       (MOVD II32 vectorFormat (OpReg valReg) (OpReg dst)) `snocOL` -- dst <- (val,0,0,0)
+                       (PUNPCKLQDQ vectorFormat (OpReg tmp1) dst) `snocOL` -- dst <- (dst[0],dst[1],tmp1[0],tmp1[1])
+                       (SHUF floatVectorFormat (ImmInt 0b11_10_00_10) (OpReg tmp1) dst) -- SHUFPS; dst <- (dst[2],dst[0],tmp1[2],tmp1[3])
+                  2 -> valExp `appOL`
+                       (vecCode dst) `snocOL`
+                       (MOVD II32 vectorFormat (OpReg valReg) (OpReg tmp1)) `snocOL` -- tmp1 <- (val,0,0,0)
+                       (MOVU floatVectorFormat (OpReg dst) (OpReg tmp2)) `snocOL` -- MOVUPS; tmp2 <- dst
+                       (SHUF floatVectorFormat (ImmInt 0b01_00_01_11) (OpReg tmp1) tmp2) `snocOL` -- SHUFPS; tmp2 <- (tmp2[3],tmp2[1],tmp1[0],tmp1[1])
+                       (SHUF floatVectorFormat (ImmInt 0b00_10_01_00) (OpReg tmp2) dst) -- SHUFPS; dst <- (dst[0],dst[1],tmp2[2],tmp2[0])
+                  _ -> valExp `appOL`
+                       (vecCode dst) `snocOL`
+                       (MOVD II32 vectorFormat (OpReg valReg) (OpReg tmp1)) `snocOL` -- tmp1 <- (val,0,0,0)
+                       (SHUF floatVectorFormat (ImmInt 0b11_10_01_00) (OpReg dst) tmp1) `snocOL` -- SHUFPS; tmp1 <- (tmp1[0],tmp1[1],dst[2],dst[3])
+                       (SHUF floatVectorFormat (ImmInt 0b00_10_01_00) (OpReg tmp1) dst) -- SHUFPS; dst <- (dst[0],dst[1],tmp1[2],tmp1[0])
+        return $ Any vectorFormat code
+    vector_int32x4_insert_sse2 _ _ offset = pprPanic "MO_V_Insert: unsupported offset" (pdoc platform offset)
+
+    vector_int64x2_insert_sse2 :: CmmExpr
+                               -> CmmExpr
+                               -> CmmExpr
+                               -> NatM Register
+    vector_int64x2_insert_sse2 vecExpr valExpr (CmmLit offset)
+      = do
+        (valReg, valExp) <- getNonClobberedReg valExpr
+        (vecReg, vecExp) <- getSomeReg vecExpr -- NB: vector regs never clobbered by instruction
+        let fmt = VecFormat 2 FmtInt64
+        tmp <- getNewRegNat fmt
+        let code dst
+              = case offset of
+                  CmmInt 0 _ -> valExp `appOL`
+                                vecExp `snocOL`
+                                (MOVHLPS FF64 vecReg tmp) `snocOL`
+                                (MOVD II64 fmt (OpReg valReg) (OpReg dst)) `snocOL`
+                                (PUNPCKLQDQ fmt (OpReg tmp) dst)
+                  CmmInt 1 _ -> valExp `appOL`
+                                vecExp `snocOL`
+                                (MOVDQU fmt (OpReg vecReg) (OpReg dst)) `snocOL`
+                                (MOVD II64 fmt (OpReg valReg) (OpReg tmp)) `snocOL`
+                                (PUNPCKLQDQ fmt (OpReg tmp) dst)
+                  _ -> pprPanic "MO_V_Insert Int64X2: unsupported offset" (ppr offset)
+         in return $ Any fmt code
+    vector_int64x2_insert_sse2 _ _ offset = pprPanic "MO_V_Insert Int64X2: unsupported offset" (pdoc platform offset)
+
+getRegister' _ _ (CmmMachOp mop (_:_:_:_:_)) =
+  pprPanic "getRegister(x86): MachOp with >= 4 arguments" (text $ show mop)
+
+getRegister' platform is32Bit load@(CmmLoad mem ty _)
+  | isVecType ty
+  = do
+    config <- getConfig
+    Amode addr mem_code <- getAmode mem
+    let code dst =
+          mem_code `snocOL`
+            movInstr config format (OpAddr addr) (OpReg dst)
+    return (Any format code)
+  | isFloatType ty
+  = do
+    Amode addr mem_code <- getAmode mem
+    loadAmode (floatFormat width) addr mem_code
+
+  | is32Bit && not (isWord64 ty)
+  = do
+    let
+      instr = case width of
+                W8     -> MOVZxL II8
+                  -- We always zero-extend 8-bit loads, if we
+                  -- can't think of anything better.  This is because
+                  -- we can't guarantee access to an 8-bit variant of every register
+                  -- (esi and edi don't have 8-bit variants), so to make things
+                  -- simpler we do our 8-bit arithmetic with full 32-bit registers.
+                _other -> MOV format
+    code <- intLoadCode instr mem
+    return (Any format code)
+
+  | not is32Bit
+  -- Simpler memory load code on x86_64
+  = do
+    code <- intLoadCode (MOV format) mem
+    return (Any format code)
+
+  | otherwise
+  = pprPanic "getRegister(x86) CmmLoad" (pdoc platform load)
+  where
+    format = cmmTypeFormat ty
+    width = typeWidth ty
+
+-- Handle symbol references with LEA and %rip-relative addressing.
+-- See Note [%rip-relative addressing on x86-64].
+getRegister' platform is32Bit (CmmLit lit)
+  | is_label lit
+  , not is32Bit
+  = do let format = cmmTypeFormat (cmmLitType platform lit)
+           imm = litToImm lit
+           op = OpAddr (AddrBaseIndex EABaseRip EAIndexNone imm)
+           code dst = unitOL (LEA format op (OpReg dst))
+       return (Any format code)
+  where
+    is_label (CmmLabel {})        = True
+    is_label (CmmLabelOff {})     = True
+    is_label (CmmLabelDiffOff {}) = True
+    is_label _                    = False
+
+getRegister' platform is32Bit (CmmLit lit) = do
+  avx <- avxEnabled
+
+  -- NB: it is important that the code produced here (to load a literal into
+  -- a register) doesn't clobber any registers other than the destination
+  -- register; the code for generating C calls relies on this property.
+  --
+  -- In particular, we have:
+  --
+  -- > loadIntoRegMightClobberOtherReg (CmmLit _) = False
+  --
+  -- which means that we assume that loading a literal into a register
+  -- will not clobber any other registers.
+
+  if
+    -- Zero: use XOR.
+    | isZeroLit lit
+    -> let code dst
+             | isIntFormat fmt
+             = let fmt'
+                     | is32Bit
+                     = fmt
+                     | otherwise
+                     -- x86_64: 32-bit xor is one byte shorter,
+                     -- and zero-extends to 64 bits
+                     = case fmt of
+                         II64 -> II32
+                         _ -> fmt
+               in unitOL (XOR fmt' (OpReg dst) (OpReg dst))
+             | avx
+             = if float_or_floatvec
+               then unitOL (VXOR fmt (OpReg dst) dst dst)
+               else unitOL (VPXOR fmt (OpReg dst) dst dst)
+             | otherwise
+             = if float_or_floatvec
+               then unitOL (XOR fmt (OpReg dst) (OpReg dst))
+               else unitOL (PXOR fmt (OpReg dst) dst)
+       in return $ Any fmt code
+
+    -- Constant vector: use broadcast.
+    | VecFormat l sFmt <- fmt
+    , CmmVec (f:fs) <- lit
+    , all (== f) fs
+    -> do let w = scalarWidth sFmt
+              broadcast = if isFloatScalarFormat sFmt
+                          then MO_VF_Broadcast l w
+                          else MO_V_Broadcast l w
+          valCode <- getAnyReg (CmmMachOp broadcast [CmmLit f])
+          return $ Any fmt valCode
+
+    -- Optimisation for loading small literals on x86_64: take advantage
+    -- of the automatic zero-extension from 32 to 64 bits, because the 32-bit
+    -- instruction forms are shorter.
+    | not is32Bit, isWord64 cmmTy, not (isBigLit lit)
+    -> let
+          imm = litToImm lit
+          code dst = unitOL (MOV II32 (OpImm imm) (OpReg dst))
+      in
+          return (Any II64 code)
+
+    -- Scalar integer: use an immediate.
+    | isIntFormat fmt
+    -> let imm = litToImm lit
+           code dst = unitOL (MOV fmt (OpImm imm) (OpReg dst))
+       in return (Any fmt code)
+
+    -- General case: load literal from data address.
+    | otherwise
+    -> do let w = formatToWidth fmt
+          Amode addr addr_code <- memConstant (mkAlignment $ widthInBytes w) lit
+          loadAmode fmt addr addr_code
+
+    where
+      cmmTy = cmmLitType platform lit
+      fmt = cmmTypeFormat cmmTy
+      float_or_floatvec = isFloatOrFloatVecFormat fmt
+      isZeroLit (CmmInt i _) = i == 0
+      isZeroLit (CmmFloat f _) = isPositiveZeroLF f
+      isZeroLit (CmmVec fs) = all isZeroLit fs
+      isZeroLit _ = False
+
+      isBigLit (CmmInt i _) = i < 0 || i > 0xffffffff
+      isBigLit _ = False
+        -- note1: not the same as (not.is32BitLit), because that checks for
+        -- signed literals that fit in 32 bits, but we want unsigned
+        -- literals here.
+        -- note2: all labels are small, because we're assuming the
+        -- small memory model. See Note [%rip-relative addressing on x86-64].
+
+getRegister' platform _ slot@(CmmStackSlot {}) =
+  pprPanic "getRegister(x86) CmmStackSlot" (pdoc platform slot)
+
+-- The dyadic MachOps, a function of their own and not an equation of
+-- getRegister': the helpers in its where inherited the models the forty
+-- equations before it had left, far over -fmax-pmcheck-models (an error
+-- in this compiler); at the top level they start from one.
+getRegisterDyadic :: HasDebugCallStack => Platform -> Bool -> MachOp -> CmmExpr -> CmmExpr -> NatM Register
+getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
   sse4_1 <- sse4_1Enabled
   sse4_2 <- sse4_2Enabled
   avx <- avxEnabled
@@ -2670,11 +3073,12 @@ getRegister' platform is32Bit (CmmMachOp mop [x, y]) = do -- dyadic MachOps
               | even j0, j1 == j0 + 1 = (j0 `quot` 2 :) <$> tryInt16X8Mask js
             tryInt16X8Mask _ = Nothing
         if
-          -- PUNPCKLBW / PUNPCKHBW
-          | [0,16,1,17,2,18,3,19,4,20,5,21,6,22,7,23] <- is -> vector_op_sse PUNPCKLBW fmt v1 v2
-          | [16,0,17,1,18,2,19,3,20,4,21,5,22,6,23,7] <- is -> vector_op_sse PUNPCKLBW fmt v2 v1
-          | [8,24,9,25,10,26,11,27,12,28,13,29,14,30,15,31] <- is -> vector_op_sse PUNPCKHBW fmt v1 v2
-          | [24,8,25,9,26,10,27,11,28,12,29,13,30,14,31,15] <- is -> vector_op_sse PUNPCKHBW fmt v2 v1
+          -- PUNPCKLBW / PUNPCKHBW (the masks compared, not matched: the
+          -- pattern-match checker expands a list literal per element)
+          | is == [0,16,1,17,2,18,3,19,4,20,5,21,6,22,7,23] -> vector_op_sse PUNPCKLBW fmt v1 v2
+          | is == [16,0,17,1,18,2,19,3,20,4,21,5,22,6,23,7] -> vector_op_sse PUNPCKLBW fmt v2 v1
+          | is == [8,24,9,25,10,26,11,27,12,28,13,29,14,30,15,31] -> vector_op_sse PUNPCKHBW fmt v1 v2
+          | is == [24,8,25,9,26,10,27,11,28,12,29,13,30,14,31,15] -> vector_op_sse PUNPCKHBW fmt v2 v1
 
           -- PSHUFB (SSSE3)
           | ssse3, all (< 16) is || v2IsZero -> do
@@ -3017,402 +3421,6 @@ getRegister' platform is32Bit (CmmMachOp mop [x, y]) = do -- dyadic MachOps
       where fmt = VecFormat 2 FmtInt64
             doubleFormat = VecFormat 2 FmtDouble
 
-
-getRegister' platform _is32Bit (CmmMachOp mop [x, y, z]) = do -- ternary MachOps
-  avx    <- avxEnabled
-  sse4_1 <- sse4_1Enabled
-  case mop of
-      -- Floating point fused multiply-add operations @ ± x*y ± z@
-      MO_FMA var l w
-        | l * widthInBits w > 256
-        -> sorry "Please use -fllvm for wide vector FMA support"
-        | otherwise
-        -> genFMA3Code l w var x y z
-
-      -- Ternary vector operations
-      MO_VF_Insert l W32  | l == 4 -> vector_floatx4_insert_sse sse4_1 x y z
-                          | otherwise ->
-         sorry $ "FloatX" ++ show l ++ "# insert operations require -fllvm"
-           -- SIMD NCG TODO:
-           --
-           --   - add support for FloatX8, FloatX16.
-      MO_VF_Insert l W64  -> vector_double_insert avx l x y z
-      MO_V_Insert 16 W8 | sse4_1 -> vector_int_insert_pinsr 16 W8 x y z
-                        | otherwise -> vector_int8x16_insert_sse2 x y z
-      MO_V_Insert 8 W16 -> vector_int_insert_pinsr 8 W16 x y z -- PINSRW (SSE2)
-      MO_V_Insert 4 W32 | sse4_1 -> vector_int_insert_pinsr 4 W32 x y z
-                        | otherwise -> vector_int32x4_insert_sse2 x y z
-      MO_V_Insert 2 W64 | sse4_1 -> vector_int_insert_pinsr 2 W64 x y z
-                        | otherwise -> vector_int64x2_insert_sse2 x y z
-      MO_V_Insert _ _ -> sorry "Unsupported integer vector insert operation; please use -fllvm"
-
-      _other -> pprPanic "getRegister(x86) - ternary CmmMachOp (1)"
-                  (pprMachOp mop)
-
-  where
-    -- SIMD NCG TODO:
-    --
-    --   - add support for FloatX8, FloatX16.
-    vector_floatx4_insert_sse :: Bool
-                              -> CmmExpr
-                              -> CmmExpr
-                              -> CmmExpr
-                              -> NatM Register
-    vector_floatx4_insert_sse sse4_1 vecExpr valExpr (CmmLit (CmmInt offset _))
-      | sse4_1 = do
-        (r, exp)    <- getNonClobberedReg valExpr
-        fn          <- getAnyReg vecExpr
-        let fmt      = VecFormat 4 FmtFloat
-            imm      = litToImm (CmmInt (offset `shiftL` 4) W32)
-            code dst = exp `appOL`
-                      (fn dst) `snocOL`
-                      (INSERTPS fmt imm (OpReg r) dst)
-         in return $ Any fmt code
-      | otherwise = do -- SSE <= 3
-        (r, exp)    <- getNonClobberedReg valExpr
-        fn          <- getAnyReg vecExpr
-        let fmt      = VecFormat 4 FmtFloat
-        tmp <- getNewRegNat fmt
-        let code dst
-              = case offset of
-                  0 -> exp `appOL`
-                      (fn dst) `snocOL`
-                      -- The following MOV compiles to MOVSS instruction and merges two vectors
-                      (MOV fmt (OpReg r) (OpReg dst))  -- dst <- (r[0],dst[1],dst[2],dst[3])
-                  1 -> exp `appOL`
-                      (fn dst) `snocOL`
-                      (MOVU fmt (OpReg dst) (OpReg tmp)) `snocOL`  -- tmp <- dst
-                      (UNPCKL fmt (OpReg r) dst) `snocOL`          -- dst <- (dst[0],r[0],dst[1],r[1])
-                      (SHUF fmt (ImmInt 0xe4) (OpReg tmp) dst)     -- dst <- (dst[0],dst[1],tmp[2],tmp[3])
-                  2 -> exp `appOL`
-                       (fn dst) `snocOL`
-                       (MOVU fmt (OpReg dst) (OpReg tmp)) `snocOL`  -- tmp <- dst
-                       (MOV fmt (OpReg r) (OpReg tmp)) `snocOL`     -- tmp <- (r[0],tmp[1],tmp[2],tmp[3]) with MOVSS
-                       (SHUF fmt (ImmInt 0xc4) (OpReg tmp) dst)     -- dst <- (dst[0],dst[1],tmp[0],tmp[3])
-                  3 -> exp `appOL`
-                       (fn dst) `snocOL`
-                       (MOVU fmt (OpReg dst) (OpReg tmp)) `snocOL`  -- tmp <- dst
-                       (MOV fmt (OpReg r) (OpReg tmp)) `snocOL`     -- tmp <- (r[0],tmp[1],tmp[2],tmp[3]) with MOVSS
-                       (SHUF fmt (ImmInt 0x24) (OpReg tmp) dst)     -- dst <- (dst[0],dst[1],tmp[2],tmp[0])
-                  _ -> panic "MO_VF_Insert FloatX4: unsupported offset"
-         in return $ Any fmt code
-    vector_floatx4_insert_sse _ _ _ offset
-      = pprPanic "Unsupported vector insert operation" $
-          vcat
-            [ text "FloatX4#"
-            , text "offset:" <+> pdoc platform offset ]
-
-
-    -- SIMD NCG TODO:
-    --
-    --   - add support for DoubleX4#, DoubleX8#.
-    vector_double_insert :: Bool
-                         -> Length
-                         -> CmmExpr
-                         -> CmmExpr
-                         -> CmmExpr
-                         -> NatM Register
-    -- DoubleX2
-    vector_double_insert avx len@2 vecExpr valExpr (CmmLit offset)
-      = do
-        (valReg, valExp) <- getNonClobberedReg valExpr
-        (vecReg, vecExp) <- getSomeReg vecExpr -- NB: vector regs never clobbered by instruction
-        let movu = if avx then VMOVU else MOVU
-            fmt = VecFormat len FmtDouble
-            code dst
-              = case offset of
-                  CmmInt 0 _ -> valExp `appOL`
-                                vecExp `snocOL`
-                                (movu (VecFormat 2 FmtDouble) (OpReg vecReg) (OpReg dst)) `snocOL`
-                                -- The following MOV compiles to MOVSD instruction and merges two vectors
-                                (MOV (VecFormat 2 FmtDouble) (OpReg valReg) (OpReg dst))
-                  CmmInt 1 _ -> valExp `appOL`
-                                vecExp `snocOL`
-                                (movu (VecFormat 2 FmtDouble) (OpReg vecReg) (OpReg dst)) `snocOL`
-                                (SHUF fmt (ImmInt 0b00) (OpReg valReg) dst)
-                  _ -> pprPanic "MO_VF_Insert DoubleX2: unsupported offset" (ppr offset)
-         in return $ Any fmt code
-    vector_double_insert _ _ _ _ _ =
-      sorry "Unsupported floating-point vector insert operation; please use -fllvm"
-    -- For DoubleX4: use VSHUFPD.
-    -- For DoubleX8: use something like vinsertf64x2 followed by vpblendd?
-
-    -- SIMD NCG TODO:
-    --
-    --   - only supports 128-bit vector types (Int64X2, Int32X4, Int16X8, Int8X16),
-    --     add support for 256-bit and 512-bit vector types.
-
-    -- PINSRW is an SSE2 instruction, whereas PINSR{B,D,Q} require SSE4.1.
-    vector_int_insert_pinsr :: HasCallStack => Length
-                            -> Width
-                            -> CmmExpr
-                            -> CmmExpr
-                            -> CmmExpr
-                            -> NatM Register
-    vector_int_insert_pinsr len w vecExpr valExpr (CmmLit (CmmInt offset _))
-      | 0 <= offset, offset < toInteger len
-      = do
-        (valReg, valExp) <- getNonClobberedReg valExpr
-        vecCode <- getAnyReg vecExpr
-        let (scalarFormat, vectorFormat) = case w of
-              W8 -> (II32, VecFormat len FmtInt8)
-              W16 -> (II32, VecFormat len FmtInt16)
-              W32 -> (II32, VecFormat len FmtInt32)
-              W64 -> (II64, VecFormat len FmtInt64)
-              _ -> sorry "Unsupported vector format"
-            code dst = valExp `appOL`
-                       (vecCode dst) `snocOL`
-                       (PINSR scalarFormat vectorFormat (ImmInteger offset) (OpReg valReg) dst)
-        return $ Any vectorFormat code
-    vector_int_insert_pinsr _ _ _ _ offset = pprPanic "MO_V_Insert: unsupported offset" (pdoc platform offset)
-
-    vector_int8x16_insert_sse2 :: CmmExpr
-                               -> CmmExpr
-                               -> CmmExpr
-                               -> NatM Register
-    vector_int8x16_insert_sse2 vecExpr valExpr (CmmLit (CmmInt offset _))
-      | 0 <= offset, offset < 16
-      = do
-        (valReg, valExp) <- getNonClobberedReg valExpr
-        vecCode <- getAnyReg vecExpr
-        tmp <- getNewRegNat II32
-        let vectorFormat = VecFormat 16 FmtInt8
-            code dst
-              = case offset `quotRem` 2 of
-                  (j, 0) -> valExp `appOL`
-                            (vecCode dst) `snocOL`
-                            (PEXTR II32 (VecFormat 8 FmtInt16) (ImmInteger j) dst (OpReg tmp)) `snocOL` -- PEXTRW
-                            (AND II32 (OpImm (ImmInt 0xff00)) (OpReg tmp)) `snocOL`
-                            (MOVZxL II8 (OpReg valReg) (OpReg valReg)) `snocOL`
-                            (OR II32 (OpReg valReg) (OpReg tmp)) `snocOL`
-                            (PINSR II32 (VecFormat 8 FmtInt16) (ImmInteger j) (OpReg tmp) dst) -- PINSRW
-                  (j, _) -> valExp `appOL`
-                            (vecCode dst) `snocOL`
-                            (PEXTR II32 (VecFormat 8 FmtInt16) (ImmInteger j) dst (OpReg tmp)) `snocOL` -- PEXTRW
-                            (MOVZxL II8 (OpReg tmp) (OpReg tmp)) `snocOL`
-                            (SHL II32 (OpImm (ImmInt 8)) (OpReg valReg)) `snocOL`
-                            (OR II32 (OpReg valReg) (OpReg tmp)) `snocOL`
-                            (PINSR II32 (VecFormat 8 FmtInt16) (ImmInteger j) (OpReg tmp) dst) -- PINSRW
-        return $ Any vectorFormat code
-    vector_int8x16_insert_sse2 _ _ offset = pprPanic "MO_V_Insert: unsupported offset" (pdoc platform offset)
-
-    vector_int32x4_insert_sse2 :: CmmExpr
-                               -> CmmExpr
-                               -> CmmExpr
-                               -> NatM Register
-    vector_int32x4_insert_sse2 vecExpr valExpr (CmmLit (CmmInt offset _))
-      | 0 <= offset, offset < 4
-      = do
-        (valReg, valExp) <- getNonClobberedReg valExpr
-        vecCode <- getAnyReg vecExpr
-        -- Since SSE2 does not have an integer vector instruction to achieve this,
-        -- we are forced to either use floating-point vector instructions
-        -- or lots of integer vector instructions. (sigh)
-        let floatVectorFormat = VecFormat 4 FmtFloat
-        tmp1 <- getNewRegNat floatVectorFormat
-        tmp2 <- getNewRegNat floatVectorFormat
-        let vectorFormat = VecFormat 4 FmtInt32
-            code dst
-              = case offset of
-                  0 -> valExp `appOL`
-                       (vecCode dst) `snocOL`
-                       (MOVD II32 vectorFormat (OpReg valReg) (OpReg tmp1)) `snocOL`
-                       (MOV floatVectorFormat (OpReg tmp1) (OpReg dst)) -- MOVSS; dst <- (tmp1[0],dst[1],dst[2],dst[3])
-                  1 -> valExp `appOL`
-                       (vecCode tmp1) `snocOL`
-                       (MOVD II32 vectorFormat (OpReg valReg) (OpReg dst)) `snocOL` -- dst <- (val,0,0,0)
-                       (PUNPCKLQDQ vectorFormat (OpReg tmp1) dst) `snocOL` -- dst <- (dst[0],dst[1],tmp1[0],tmp1[1])
-                       (SHUF floatVectorFormat (ImmInt 0b11_10_00_10) (OpReg tmp1) dst) -- SHUFPS; dst <- (dst[2],dst[0],tmp1[2],tmp1[3])
-                  2 -> valExp `appOL`
-                       (vecCode dst) `snocOL`
-                       (MOVD II32 vectorFormat (OpReg valReg) (OpReg tmp1)) `snocOL` -- tmp1 <- (val,0,0,0)
-                       (MOVU floatVectorFormat (OpReg dst) (OpReg tmp2)) `snocOL` -- MOVUPS; tmp2 <- dst
-                       (SHUF floatVectorFormat (ImmInt 0b01_00_01_11) (OpReg tmp1) tmp2) `snocOL` -- SHUFPS; tmp2 <- (tmp2[3],tmp2[1],tmp1[0],tmp1[1])
-                       (SHUF floatVectorFormat (ImmInt 0b00_10_01_00) (OpReg tmp2) dst) -- SHUFPS; dst <- (dst[0],dst[1],tmp2[2],tmp2[0])
-                  _ -> valExp `appOL`
-                       (vecCode dst) `snocOL`
-                       (MOVD II32 vectorFormat (OpReg valReg) (OpReg tmp1)) `snocOL` -- tmp1 <- (val,0,0,0)
-                       (SHUF floatVectorFormat (ImmInt 0b11_10_01_00) (OpReg dst) tmp1) `snocOL` -- SHUFPS; tmp1 <- (tmp1[0],tmp1[1],dst[2],dst[3])
-                       (SHUF floatVectorFormat (ImmInt 0b00_10_01_00) (OpReg tmp1) dst) -- SHUFPS; dst <- (dst[0],dst[1],tmp1[2],tmp1[0])
-        return $ Any vectorFormat code
-    vector_int32x4_insert_sse2 _ _ offset = pprPanic "MO_V_Insert: unsupported offset" (pdoc platform offset)
-
-    vector_int64x2_insert_sse2 :: CmmExpr
-                               -> CmmExpr
-                               -> CmmExpr
-                               -> NatM Register
-    vector_int64x2_insert_sse2 vecExpr valExpr (CmmLit offset)
-      = do
-        (valReg, valExp) <- getNonClobberedReg valExpr
-        (vecReg, vecExp) <- getSomeReg vecExpr -- NB: vector regs never clobbered by instruction
-        let fmt = VecFormat 2 FmtInt64
-        tmp <- getNewRegNat fmt
-        let code dst
-              = case offset of
-                  CmmInt 0 _ -> valExp `appOL`
-                                vecExp `snocOL`
-                                (MOVHLPS FF64 vecReg tmp) `snocOL`
-                                (MOVD II64 fmt (OpReg valReg) (OpReg dst)) `snocOL`
-                                (PUNPCKLQDQ fmt (OpReg tmp) dst)
-                  CmmInt 1 _ -> valExp `appOL`
-                                vecExp `snocOL`
-                                (MOVDQU fmt (OpReg vecReg) (OpReg dst)) `snocOL`
-                                (MOVD II64 fmt (OpReg valReg) (OpReg tmp)) `snocOL`
-                                (PUNPCKLQDQ fmt (OpReg tmp) dst)
-                  _ -> pprPanic "MO_V_Insert Int64X2: unsupported offset" (ppr offset)
-         in return $ Any fmt code
-    vector_int64x2_insert_sse2 _ _ offset = pprPanic "MO_V_Insert Int64X2: unsupported offset" (pdoc platform offset)
-
-getRegister' _ _ (CmmMachOp mop (_:_:_:_:_)) =
-  pprPanic "getRegister(x86): MachOp with >= 4 arguments" (text $ show mop)
-
-getRegister' platform is32Bit load@(CmmLoad mem ty _)
-  | isVecType ty
-  = do
-    config <- getConfig
-    Amode addr mem_code <- getAmode mem
-    let code dst =
-          mem_code `snocOL`
-            movInstr config format (OpAddr addr) (OpReg dst)
-    return (Any format code)
-  | isFloatType ty
-  = do
-    Amode addr mem_code <- getAmode mem
-    loadAmode (floatFormat width) addr mem_code
-
-  | is32Bit && not (isWord64 ty)
-  = do
-    let
-      instr = case width of
-                W8     -> MOVZxL II8
-                  -- We always zero-extend 8-bit loads, if we
-                  -- can't think of anything better.  This is because
-                  -- we can't guarantee access to an 8-bit variant of every register
-                  -- (esi and edi don't have 8-bit variants), so to make things
-                  -- simpler we do our 8-bit arithmetic with full 32-bit registers.
-                _other -> MOV format
-    code <- intLoadCode instr mem
-    return (Any format code)
-
-  | not is32Bit
-  -- Simpler memory load code on x86_64
-  = do
-    code <- intLoadCode (MOV format) mem
-    return (Any format code)
-
-  | otherwise
-  = pprPanic "getRegister(x86) CmmLoad" (pdoc platform load)
-  where
-    format = cmmTypeFormat ty
-    width = typeWidth ty
-
--- Handle symbol references with LEA and %rip-relative addressing.
--- See Note [%rip-relative addressing on x86-64].
-getRegister' platform is32Bit (CmmLit lit)
-  | is_label lit
-  , not is32Bit
-  = do let format = cmmTypeFormat (cmmLitType platform lit)
-           imm = litToImm lit
-           op = OpAddr (AddrBaseIndex EABaseRip EAIndexNone imm)
-           code dst = unitOL (LEA format op (OpReg dst))
-       return (Any format code)
-  where
-    is_label (CmmLabel {})        = True
-    is_label (CmmLabelOff {})     = True
-    is_label (CmmLabelDiffOff {}) = True
-    is_label _                    = False
-
-getRegister' platform is32Bit (CmmLit lit) = do
-  avx <- avxEnabled
-
-  -- NB: it is important that the code produced here (to load a literal into
-  -- a register) doesn't clobber any registers other than the destination
-  -- register; the code for generating C calls relies on this property.
-  --
-  -- In particular, we have:
-  --
-  -- > loadIntoRegMightClobberOtherReg (CmmLit _) = False
-  --
-  -- which means that we assume that loading a literal into a register
-  -- will not clobber any other registers.
-
-  if
-    -- Zero: use XOR.
-    | isZeroLit lit
-    -> let code dst
-             | isIntFormat fmt
-             = let fmt'
-                     | is32Bit
-                     = fmt
-                     | otherwise
-                     -- x86_64: 32-bit xor is one byte shorter,
-                     -- and zero-extends to 64 bits
-                     = case fmt of
-                         II64 -> II32
-                         _ -> fmt
-               in unitOL (XOR fmt' (OpReg dst) (OpReg dst))
-             | avx
-             = if float_or_floatvec
-               then unitOL (VXOR fmt (OpReg dst) dst dst)
-               else unitOL (VPXOR fmt (OpReg dst) dst dst)
-             | otherwise
-             = if float_or_floatvec
-               then unitOL (XOR fmt (OpReg dst) (OpReg dst))
-               else unitOL (PXOR fmt (OpReg dst) dst)
-       in return $ Any fmt code
-
-    -- Constant vector: use broadcast.
-    | VecFormat l sFmt <- fmt
-    , CmmVec (f:fs) <- lit
-    , all (== f) fs
-    -> do let w = scalarWidth sFmt
-              broadcast = if isFloatScalarFormat sFmt
-                          then MO_VF_Broadcast l w
-                          else MO_V_Broadcast l w
-          valCode <- getAnyReg (CmmMachOp broadcast [CmmLit f])
-          return $ Any fmt valCode
-
-    -- Optimisation for loading small literals on x86_64: take advantage
-    -- of the automatic zero-extension from 32 to 64 bits, because the 32-bit
-    -- instruction forms are shorter.
-    | not is32Bit, isWord64 cmmTy, not (isBigLit lit)
-    -> let
-          imm = litToImm lit
-          code dst = unitOL (MOV II32 (OpImm imm) (OpReg dst))
-      in
-          return (Any II64 code)
-
-    -- Scalar integer: use an immediate.
-    | isIntFormat fmt
-    -> let imm = litToImm lit
-           code dst = unitOL (MOV fmt (OpImm imm) (OpReg dst))
-       in return (Any fmt code)
-
-    -- General case: load literal from data address.
-    | otherwise
-    -> do let w = formatToWidth fmt
-          Amode addr addr_code <- memConstant (mkAlignment $ widthInBytes w) lit
-          loadAmode fmt addr addr_code
-
-    where
-      cmmTy = cmmLitType platform lit
-      fmt = cmmTypeFormat cmmTy
-      float_or_floatvec = isFloatOrFloatVecFormat fmt
-      isZeroLit (CmmInt i _) = i == 0
-      isZeroLit (CmmFloat f _) = isPositiveZeroLF f
-      isZeroLit (CmmVec fs) = all isZeroLit fs
-      isZeroLit _ = False
-
-      isBigLit (CmmInt i _) = i < 0 || i > 0xffffffff
-      isBigLit _ = False
-        -- note1: not the same as (not.is32BitLit), because that checks for
-        -- signed literals that fit in 32 bits, but we want unsigned
-        -- literals here.
-        -- note2: all labels are small, because we're assuming the
-        -- small memory model. See Note [%rip-relative addressing on x86-64].
-
-getRegister' platform _ slot@(CmmStackSlot {}) =
-  pprPanic "getRegister(x86) CmmStackSlot" (pdoc platform slot)
 
 intLoadCode :: (Operand -> Operand -> Instr) -> CmmExpr
    -> NatM (Reg -> InstrBlock)

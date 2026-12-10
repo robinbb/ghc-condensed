@@ -49,7 +49,10 @@ Read first:
   the blast radius known: 44 corpus packages and the in-tree test suites
   carry annotations, and each new harness brings more), so a binding
   that generalises into ambiguity gets a signature or an annotation, as
-  a corpus patch or an in-tree edit, never a reconsideration.
+  a corpus patch or an in-tree edit, never a reconsideration. The
+  pattern-match checker never approximates (decided 2026-12-09): a match
+  over `-fmax-pmcheck-models` is an error, not a throttled check, and
+  the default limit is 10,000, measured the same day.
 
 ## Layout facts
 
@@ -432,24 +435,89 @@ typechecker: the branch goes, or the test becomes `compile_fail`.
 
 A redundant pattern match is an error with no flag as well: a clause that
 earlier clauses make unreachable, or a right-hand side the desugarer's
-checker proves inaccessible (GHC-94210, beside the typechecker's
-GHC-40564), stops the module, under `-w` too, and the checker now runs on
-every module (`needToRunPmCheck` is `requiresPMC`), which a generated
-parser under `-w` pays for (T20261, 5 percent more allocation). Never
-reach for `considerAccessible` to get code past the checker: correct the
-match (delete the dead clause, split the test, or scrutinise a parameter
-or a function result the checker cannot see). The checker sees literal
-scrutinees and bound values (`let [] = "a"`, `case True of`); a newtype
-cast in a scrutinee is opaque to the solver (`core_expr` in
-GHC.HsToCore.Pmc.Solver), since looking through it reported `case C "abc"
-of C v -> v` as redundant, upstream's TODO. A module that fails prints
-its warnings beside its errors (`throwErrorsWithWarnings` in
-GHC.Driver.Main.Hsc puts the logged warnings into the exception; GHC
-dropped them), so a warning test turned compile_fail keeps its other
-warnings. A run test's compile stderr is never compared, so its sites
-show only in the testsuite run. hpc reports and Core dumps regenerate
-with any compiler, since nothing in those passes changes; check hpc
-sources under `-fhpc`, whose ticks hide guards from the checker.
+checker proves inaccessible (GHC-94210, beside the typechecker's GHC-40564),
+stops the module, under `-w` too, and the checker now runs on every module
+(`needToRunPmCheck` is `requiresPMC`), which a generated parser under `-w`
+pays for (T20261, 5 percent more allocation). Never reach for
+`considerAccessible` to get code past the checker: correct the match (delete
+the dead clause, split the test, or scrutinise a parameter or a function
+result the checker cannot see). The checker sees literal scrutinees and
+bound values (`let [] = "a"`, `case True of`); a newtype cast in a scrutinee
+is opaque to the solver (`core_expr` in GHC.HsToCore.Pmc.Solver), since
+looking through it reported `case C "abc" of C v -> v` as redundant,
+upstream's TODO. A module that fails prints its warnings beside its errors
+(`throwErrorsWithWarnings` in GHC.Driver.Main.Hsc puts the logged warnings
+into the exception; GHC dropped them), so a warning test turned compile_fail
+keeps its other warnings. A run test's compile stderr is never compared, so
+its sites show only in the testsuite run. hpc reports and Core dumps
+regenerate with any compiler, since nothing in those passes changes; check
+hpc sources under `-fhpc`, whose ticks hide guards from the checker.
+
+The checker never approximates either: a match that needs more models than
+`-fmax-pmcheck-models` allows is an error with no flag, GHC-61505, naming
+the flag, and desugaring stops at it (the desugarer takes a module's
+top-level bindings last first, so the last such match is the one reported),
+since GHC's continuing with the unrefined model set could report a match as
+non-exhaustive that is not, an error here, or miss a redundant clause, which
+the precise check then finds (nofib's anna had one). The default is 10,000,
+not GHC's 30: at 30 the limit was reached in 41 compiler modules, 28 files
+of the test roots and 6 corpus packages, mostly by a nested or where-bound
+match inheriting a large uncovered set, at 10,000 in five compiler modules,
+one test and four corpus packages (three of them found only by the tier
+runs, pandoc behind texmath). The default's value costs nothing for a match
+under it (the compiler's modules allocate the same at 1,000 and 10,000);
+what costs is the precise check of a match GHC throttled at 30, fixed by the
+match, not the limit: the change added 12.9 GB to a one-shot typecheck of
+the compiler's sources against HEAD's compiler, 9.1 GB of it the three
+pragma modules' precise checks (Coercion/Opt 6.5), 3.8 the default's rise on
+the other modules (PrimOps 1.8), 0.3 the restructured X86 CodeGen, which
+cost 19 GB under its pragma before (haddock.compiler shows +21 percent
+against a baseline of 2026-11-27 that the previous round already sat 8.5
+above: the perf notes are written only on a clean tree, so a change's own
+delta is read from the previous round's test log), and the limit only caps
+what a pathological match spends before its error (ConstantFold took 25 GB
+at a million). Three shapes defeat any limit, and the fix for each: a guard
+chain or a table of view patterns multiplies the uncovered set by the number
+of guards of every alternative (ConstantFold's folding-rule tables are
+matched in chunks of five rules tried in order, ShellCheck's `bashism` in
+three groups of fifteen equations each falling through to the next, and
+`caseRules` has one guard per equation); a string literal in a pattern is
+expanded per character (ShellCheck's `asStr -> Just "test"`, pandoc's
+`closes` and texmath's delimiters: compare the literal in a guard, one
+boolean guard per rule, or raise the limit); a where-bound function inherits
+its equation's uncovered set as long-distance information (texmath's
+`matchedPair`, StgToCmm's `is_cmp_op`, and the vector helpers in the `where`
+of `getRegister'`'s dyadic-MachOp equation in X86 CodeGen, behind forty
+nested-pattern equations, which cost 19 GB under a 200,000 pragma: lift the
+helper to the top level, or the equation itself, as `getRegisterDyadic`, 1.8
+GB). A module whose need is sane carries an `OPTIONS_GHC
+-fmax-pmcheck-models` pragma with the measured limit: three compiler modules
+up to 50,000 (Pmc/Solver/Types, Coercion/Opt, Iface/Type), texmath's Typst
+writer 100,000, purescript's Entailment 50,000, pandoc's Docx reader 20,000.
+The measurement is a one-shot typecheck of every compiler module with the
+stage0 compiler of the failed build and Hadrian's flags
+(`_build-work/scan-compiler-pmc.rb`, `bucket-pmc.rb` for the limit each
+needs, `scan-alloc-pmc.rb` for the cost), `build-warnings/sweep.rb` with
+that compiler, and `external-packages/typecheck.rb` over every corpus
+component with `TYPECHECK_GHC` set to it (`_build-work/scan-corpus-pmc.rb`;
+the tool reads a component's `common` stanzas now, purescript's
+default-extensions being in one); the tier runs still found the four corpus
+packages that scan had missed (a tool failure, a false pass, a `common`
+stanza, a package blocked behind another), so a typecheck scan is a first
+pass, not the record. A restructuring of the native code generator or of a
+folding-rule table is verified against HEAD's compiler, built in the live
+root with `compiler/` stashed (`_build-work/build-head.rb`, 12 minutes; its
+binary and libHSghc snapshotted, the root rebuilt afterwards):
+`_build-work/asm-diff.rb` compiles the SIMD tests under two instruction sets
+and 100 compiler modules at -O2 to assembly with both compilers, the limit
+pinned, and compares byte for byte, with the compiler's allocation per
+compilation (the X86 and ConstantFold rewrites of 2026-12-09: 288 files
+identical, 171.9 GB on both sides); `scan-alloc-oldnew.rb` and
+`attrib-pmc.rb` attribute the typecheck cost per module. Every SIMD test is
+`module Main`, so each compilation needs its own output directory (a stray
+`Main.hi` read by a parallel compilation shifts the uniques, and so the
+labels, of everything after it), and a snapshot taken while a build runs can
+be the new library: `cmp` it.
 
 A pattern binding that binds no variable is an error with no flag as
 well (`Just _ = e`, `() = e`, `[] = e`): a lazy one is a no-op whatever

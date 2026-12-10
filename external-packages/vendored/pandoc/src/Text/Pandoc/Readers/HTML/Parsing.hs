@@ -182,45 +182,48 @@ isSpace _    = False
 -- taken from HXT and extended
 -- See http://www.w3.org/TR/html5/syntax.html sec 8.1.2.4 optional tags
 closes :: Text -> Text -> Bool
-_ `closes` "body" = False
-_ `closes` "html" = False
-"body" `closes` "head" = True
-"a" `closes` "a" = True
-"li" `closes` "li" = True
-"th" `closes` t | t `elem` ["th","td"] = True
-"td" `closes` t | t `elem` ["th","td"] = True
-"tr" `closes` t | t `elem` ["th","td","tr","colgroup"] = True
-"dd" `closes` t | t `elem` ["dt", "dd"] = True
-"dt" `closes` t | t `elem` ["dt","dd"] = True
-"rt" `closes` t | t `elem` ["rb", "rt", "rtc"] = True
-"col" `closes` "col" = True
-"colgroup" `closes` "col" = True
-"optgroup" `closes` "optgroup" = True
-"optgroup" `closes` "option" = True
-"option" `closes` "option" = True
--- https://html.spec.whatwg.org/multipage/syntax.html#optional-tags
-x `closes` "p" | x `elem` ["address", "article", "aside", "blockquote",
-   "dir", "div", "dl", "fieldset", "footer", "form", "h1", "h2", "h3", "h4",
-   "h5", "h6", "header", "hr", "main", "menu", "nav", "ol", "p", "pre", "section",
-   "table", "ul"] = True
-_ `closes` "meta" = True
-"form" `closes` "form" = True
-"label" `closes` "label" = True
-"map" `closes` "map" = True
-"object" `closes` "object" = True
-_ `closes` t | t `elem` ["option","style","script","textarea","title"] = True
-t `closes` "select" | t /= "option" = True
-"thead" `closes` "colgroup" = True
-"tfoot" `closes` t | t `elem` ["thead","colgroup"] = True
-"tbody" `closes` t | t `elem` ["tbody","tfoot","thead","colgroup"] = True
-t `closes` t2 |
-   t `elem` ["h1","h2","h3","h4","h5","h6","dl","ol","ul","table","div","main","p"] &&
-   t2 `elem` ["h1","h2","h3","h4","h5","h6","p" ] = True -- not "div" or "main"
-t1 `closes` t2 |
-   t1 `Set.member` blockTags &&
-   t2 `Set.notMember` blockTags &&
-   t2 `Set.notMember` eitherBlockOrInline = True
-_ `closes` _ = False
+-- One equation with a boolean guard per rule, the literals compared: the
+-- pattern-match checker expands a string literal pattern per character,
+-- and the rules as patterns needed more models than -fmax-pmcheck-models
+-- allows, an error in this compiler.
+t1 `closes` t2
+  | t2 == "body" = False
+  | t2 == "html" = False
+  | t1 == "body" && t2 == "head" = True
+  | t1 == "a" && t2 == "a" = True
+  | t1 == "li" && t2 == "li" = True
+  | t1 == "th" && t2 `elem` ["th","td"] = True
+  | t1 == "td" && t2 `elem` ["th","td"] = True
+  | t1 == "tr" && t2 `elem` ["th","td","tr","colgroup"] = True
+  | t1 == "dd" && t2 `elem` ["dt", "dd"] = True
+  | t1 == "dt" && t2 `elem` ["dt","dd"] = True
+  | t1 == "rt" && t2 `elem` ["rb", "rt", "rtc"] = True
+  | t1 == "col" && t2 == "col" = True
+  | t1 == "colgroup" && t2 == "col" = True
+  | t1 == "optgroup" && t2 == "optgroup" = True
+  | t1 == "optgroup" && t2 == "option" = True
+  | t1 == "option" && t2 == "option" = True
+  -- https://html.spec.whatwg.org/multipage/syntax.html#optional-tags
+  | t2 == "p" && t1 `elem` ["address", "article", "aside", "blockquote",
+     "dir", "div", "dl", "fieldset", "footer", "form", "h1", "h2", "h3", "h4",
+     "h5", "h6", "header", "hr", "main", "menu", "nav", "ol", "p", "pre", "section",
+     "table", "ul"] = True
+  | t2 == "meta" = True
+  | t1 == "form" && t2 == "form" = True
+  | t1 == "label" && t2 == "label" = True
+  | t1 == "map" && t2 == "map" = True
+  | t1 == "object" && t2 == "object" = True
+  | t2 `elem` ["option","style","script","textarea","title"] = True
+  | t2 == "select" && t1 /= "option" = True
+  | t1 == "thead" && t2 == "colgroup" = True
+  | t1 == "tfoot" && t2 `elem` ["thead","colgroup"] = True
+  | t1 == "tbody" && t2 `elem` ["tbody","tfoot","thead","colgroup"] = True
+  | t1 `elem` ["h1","h2","h3","h4","h5","h6","dl","ol","ul","table","div","main","p"] &&
+    t2 `elem` ["h1","h2","h3","h4","h5","h6","p" ] = True -- not "div" or "main"
+  | t1 `Set.member` blockTags &&
+    t2 `Set.notMember` blockTags &&
+    t2 `Set.notMember` eitherBlockOrInline = True
+  | otherwise = False
 
 toStringAttr :: [(Text, Text)] -> [(Text, Text)]
 toStringAttr = go mempty

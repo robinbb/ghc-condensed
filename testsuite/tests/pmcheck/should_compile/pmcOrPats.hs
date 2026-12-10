@@ -5,8 +5,6 @@ module PmcOrPats where
 import Data.Eq ((==))
 import Prelude (fromInteger)
 
-import Data.Bool (Bool(False, True))
-import Data.Ord (Ordering(EQ, GT, LT))
 import Data.Int (Int)
 
 data T = A | B
@@ -23,7 +21,3 @@ h (A;B) _ B = 2
 z (1;2;1) = 0
 z (3;2) = 1
 z 1 = 2
-
-careful (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) False = 1
-careful (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) (LT;GT) True  = 2
-careful EQ      EQ      EQ      EQ      EQ      EQ      EQ      EQ      EQ      EQ      EQ      EQ      EQ      _     = 3

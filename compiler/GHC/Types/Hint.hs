@@ -228,13 +228,14 @@ data GhcHint
         Test Case(s): None
     -}
   | SuggestParentheses
-    {-| Suggests to increase the -fmax-pmcheck-models limit for the pattern match checker.
+    {-| Suggests raising the -fmax-pmcheck-models limit of the pattern match
+        checker, or simplifying the match that reached it.
 
       Triggered by: 'GHC.HsToCore.Errors.Types.DsMaxPmCheckModelsReached'
 
       Test case(s): pmcheck/should_compile/TooManyDeltas
-                    pmcheck/should_compile/TooManyDeltas
-                    pmcheck/should_compile/T11822
+                    pmcheck/should_compile/pmcOrPats
+                    pmcheck/should_compile/PmSeriesS
     -}
   | SuggestIncreaseMaxPmCheckModels
     {-| Suggests adding a type signature, typically to resolve ambiguity or help GHC inferring types.

@@ -92,9 +92,10 @@ leftToRight f (CA left) (CA right) = CA $ \inc -> do
                    , cr_uncov = uncov'
                    , cr_approx = prec' Semi.<> cr_approx l Semi.<> cr_approx r }
 
--- | @throttle limit old new@ returns @old@ if the number of 'Nabla's in @new@
--- is exceeding the given @limit@ and the @old@ number of 'Nabla's.
--- See Note [Countering exponential blowup].
+-- | @throttle limit old new@ returns @new@, or @old@ marked 'Approximate' if
+-- the number of 'Nabla's in @new@ exceeds the given @limit@ and the @old@
+-- number of 'Nabla's. The match is an error then, and @old@ only bounds the
+-- work until it is reported. See Note [Countering exponential blowup].
 throttle :: Int -> Nablas -> Nablas -> (Precision, Nablas)
 throttle limit old@(MkNablas old_ds) new@(MkNablas new_ds)
   --- | pprTrace "PmCheck:throttle" (ppr (length old_ds) <+> ppr (length new_ds) <+> ppr limit) False = undefined
@@ -297,24 +298,22 @@ will be checked against the initial Nabla, {}. Doing so will produce an
 Uncovered set of size 2, containing the models {x≁True} and {x~True,y≁True}.
 Also we find the first clause to cover the model {x~True,y~True}.
 
-But the Uncovered set we get out of the match is too large! We somehow have to
-ensure not to make things worse than they are already, so we continue checking
-with a singleton Uncovered set of the initial Nabla {}. Why is this
-sound (wrt. the notion in GADTs Meet Their Match)? Well, it basically amounts
-to forgetting that we matched against the first clause. The values represented
-by {} are a superset of those represented by its two refinements {x≁True} and
-{x~True,y≁True}.
-
-This forgetfulness becomes very apparent in the example above: By continuing
-with {} we don't detect the second clause as redundant, as it again covers the
-same non-empty subset of {}. So we don't flag everything as redundant anymore,
-but still will never flag something as redundant that isn't.
-
-For exhaustivity, the converse applies: We will report @f@ as non-exhaustive
-and report @f _ _@ as missing, which is a superset of the actual missing
-matches. But soundness means we will never fail to report a missing match.
-
-This mechanism is implemented in 'throttle'.
+But the Uncovered set we get out of the match is too large! GHC continued
+checking with a singleton Uncovered set of the initial Nabla {}, which is
+sound (wrt. the notion in GADTs Meet Their Match): it amounts to forgetting
+that we matched against the first clause, and the values represented by {}
+are a superset of those represented by its two refinements {x≁True} and
+{x~True,y≁True}. But it is imprecise: the second clause is not detected as
+redundant, as it again covers the same non-empty subset of {}, and @f@ is
+reported as non-exhaustive with @f _ _@ missing, a superset of the actual
+missing matches. Here both reports are errors with no flag, so a spurious one
+would stop a module and a missed one would pass it. This compiler therefore
+reports nothing from such a check: 'throttle' still continues with the old
+set, marking the result 'Approximate', only so that the work until the match
+is reported stays bounded, and 'reportWarnings' in GHC.HsToCore.Pmc then
+fails the module with DsMaxPmCheckModelsReached, an error naming the flag,
+and desugaring stops there. The user raises the limit for that module, or
+simplifies the match.
 
 Guards are an extreme example in this regard, with #11195 being a particularly
 dreadful example: Since their RHS are often pretty much unique, we split on a

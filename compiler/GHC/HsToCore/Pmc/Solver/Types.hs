@@ -1,6 +1,12 @@
 {-# LANGUAGE ViewPatterns        #-}
 {-# LANGUAGE MultiWayIf          #-}
 {-# LANGUAGE TypeFamilies        #-}
+-- The pattern-match checker needs about 20000 models for coreExprAsPmLit: its case over
+-- collectArgs has alternatives with several guards, which multiply the
+-- uncovered set.
+-- A match over -fmax-pmcheck-models is an error in this compiler (the
+-- default is 10,000), so the module raises the limit to what was measured.
+{-# OPTIONS_GHC -fmax-pmcheck-models=20000 #-}
 
 -- | Domain types used in "GHC.HsToCore.Pmc.Solver".
 -- The ultimate goal is to define 'Nabla', which models normalised refinement

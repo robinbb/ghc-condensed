@@ -305,6 +305,27 @@ The entries below are alphabetical. For each flag it gives:
 A flag kept, with its default changed; the fields are as above, with
 **Changed** for the date and **Now** for the new default.
 
+`-fmax-pmcheck-models`
+
+- Changed: 2026-12-09.
+- Now: 10,000 by default (GHC's 30), and a match that needs more models
+  than the limit allows is an error with no flag: the pattern-match
+  checker never continues with an unrefined model set, which could report
+  a match as non-exhaustive that is not or miss a redundant clause, each
+  an error here.
+- Codes: GHC-61505, `DsMaxPmCheckModelsReached`, an error naming the flag
+  (it was a warning with no flag, printed only when the approximate check
+  found something to report).
+- Groups: none (an `-f` flag).
+- Files: compiler 13, testsuite 10, nofib 1, docs 1, CLAUDE.md;
+  corpus 7 (`typecheck.rb`, `manifest.yaml`, five package files).
+- Lines: +949 −783, net +166 (ConstantFold's folding tables in chunks
+  of five rules, X86 CodeGen's dyadic MachOps moved to a function of their
+  own; pmcOrPatsLimit is a new test).
+- Notes: Three shapes defeat any limit: a guard chain or view-pattern
+  table, a string literal pattern (expanded per character), a where-bound
+  match inheriting its equation's uncovered set; six modules carry a pragma.
+
 `-Wunused-packages`
 
 - Changed: 2026-12-08.

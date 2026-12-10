@@ -2885,7 +2885,18 @@ quotFoldingRules num_ops = do
    liftMaybe (quotFoldingRules' platform arg1 arg2 num_ops)
 
 addFoldingRules' :: Platform -> CoreExpr -> CoreExpr -> NumOps -> Maybe CoreExpr
-addFoldingRules' platform arg1 arg2 num_ops = case (arg1, arg2) of
+-- The rules are matched in chunks of 5, tried in order: the pattern-match
+-- checker multiplies the uncovered set by the view patterns of every
+-- alternative, and the whole table needed more models than
+-- -fmax-pmcheck-models allows, an error here.
+addFoldingRules' platform arg1 arg2 num_ops =
+   addFoldingRules1 platform arg1 arg2 num_ops <|>
+   addFoldingRules2 platform arg1 arg2 num_ops <|>
+   addFoldingRules3 platform arg1 arg2 num_ops <|>
+   addFoldingRules4 platform arg1 arg2 num_ops
+
+addFoldingRules1 :: Platform -> CoreExpr -> CoreExpr -> NumOps -> Maybe CoreExpr
+addFoldingRules1 platform arg1 arg2 num_ops = case (arg1, arg2) of
 
       -- x + (-y) ==> x-y
       (x, is_neg num_ops -> Just y)
@@ -2909,6 +2920,14 @@ addFoldingRules' platform arg1 arg2 num_ops = case (arg1, arg2) of
       (is_lit_add num_ops -> Just (l1,x), is_lit_add num_ops -> Just (l2,y))
          -> Just (mkL (l1+l2) `add` (x `add` y))
 
+      _ -> Nothing
+   where
+      mkL = Lit . mkNumLiteral platform num_ops
+      add x y = BinOpApp x (numAdd num_ops) y
+      sub x y = BinOpApp x (numSub num_ops) y
+
+addFoldingRules2 :: Platform -> CoreExpr -> CoreExpr -> NumOps -> Maybe CoreExpr
+addFoldingRules2 platform arg1 arg2 num_ops = case (arg1, arg2) of
       -- (l1 + x) + (l2 - y) ==> (l1+l2) + (x-y)
       (is_lit_add num_ops -> Just (l1,x), is_sub num_ops -> Just (L l2,y))
          -> Just (mkL (l1+l2) `add` (x `sub` y))
@@ -2929,6 +2948,14 @@ addFoldingRules' platform arg1 arg2 num_ops = case (arg1, arg2) of
       (is_sub num_ops -> Just (x,L l1), is_sub num_ops -> Just (y,L l2))
          -> Just (mkL (0-l1-l2) `add` (x `add` y))
 
+      _ -> Nothing
+   where
+      mkL = Lit . mkNumLiteral platform num_ops
+      add x y = BinOpApp x (numAdd num_ops) y
+      sub x y = BinOpApp x (numSub num_ops) y
+
+addFoldingRules3 :: Platform -> CoreExpr -> CoreExpr -> NumOps -> Maybe CoreExpr
+addFoldingRules3 platform arg1 arg2 num_ops = case (arg1, arg2) of
       -- R4) Simple factorization
 
       -- x + x ==> 2 * x
@@ -2958,20 +2985,40 @@ addFoldingRules' platform arg1 arg2 num_ops = case (arg1, arg2) of
       (_, is_sub num_ops -> Just (L l1,y))
          -> Just (mkL l1 `add` (arg1 `sub` y))
 
-      -- x + (y - l1) ==> (x + y) - l1
-      (_, is_sub num_ops -> Just (y,L l1))
-         -> Just ((arg1 `add` y) `sub` mkL l1)
-
       _ -> Nothing
-
    where
       mkL = Lit . mkNumLiteral platform num_ops
       add x y = BinOpApp x (numAdd num_ops) y
       sub x y = BinOpApp x (numSub num_ops) y
       mul x y = BinOpApp x (numMul num_ops) y
 
+addFoldingRules4 :: Platform -> CoreExpr -> CoreExpr -> NumOps -> Maybe CoreExpr
+addFoldingRules4 platform arg1 arg2 num_ops = case (arg1, arg2) of
+      -- x + (y - l1) ==> (x + y) - l1
+      (_, is_sub num_ops -> Just (y,L l1))
+         -> Just ((arg1 `add` y) `sub` mkL l1)
+
+      _ -> Nothing
+   where
+      mkL = Lit . mkNumLiteral platform num_ops
+      add x y = BinOpApp x (numAdd num_ops) y
+      sub x y = BinOpApp x (numSub num_ops) y
+
+
 subFoldingRules' :: Platform -> CoreExpr -> CoreExpr -> NumOps -> Maybe CoreExpr
-subFoldingRules' platform arg1 arg2 num_ops = case (arg1,arg2) of
+-- The rules are matched in chunks of 5, tried in order: the pattern-match
+-- checker multiplies the uncovered set by the view patterns of every
+-- alternative, and the whole table needed more models than
+-- -fmax-pmcheck-models allows, an error here.
+subFoldingRules' platform arg1 arg2 num_ops =
+   subFoldingRules1 platform arg1 arg2 num_ops <|>
+   subFoldingRules2 platform arg1 arg2 num_ops <|>
+   subFoldingRules3 platform arg1 arg2 num_ops <|>
+   subFoldingRules4 platform arg1 arg2 num_ops <|>
+   subFoldingRules5 platform arg1 arg2 num_ops
+
+subFoldingRules1 :: Platform -> CoreExpr -> CoreExpr -> NumOps -> Maybe CoreExpr
+subFoldingRules1 platform arg1 arg2 num_ops = case (arg1,arg2) of
       -- x - (-y) ==> x+y
       (x, is_neg num_ops -> Just y)
          -> Just (x `add` y)
@@ -2994,6 +3041,14 @@ subFoldingRules' platform arg1 arg2 num_ops = case (arg1,arg2) of
       (is_lit_add num_ops -> Just (l1,x), L l2)
          -> Just (mkL (l1-l2) `add` x)
 
+      _ -> Nothing
+   where
+      mkL = Lit . mkNumLiteral platform num_ops
+      add x y = BinOpApp x (numAdd num_ops) y
+      sub x y = BinOpApp x (numSub num_ops) y
+
+subFoldingRules2 :: Platform -> CoreExpr -> CoreExpr -> NumOps -> Maybe CoreExpr
+subFoldingRules2 platform arg1 arg2 num_ops = case (arg1,arg2) of
       -- (l1 - x) - l2 ==> (l1-l2) - x
       (is_sub num_ops -> Just (L l1,x), L l2)
          -> Just (mkL (l1-l2) `sub` x)
@@ -3001,7 +3056,6 @@ subFoldingRules' platform arg1 arg2 num_ops = case (arg1,arg2) of
       -- (x - l1) - l2 ==> x - (l1+l2)
       (is_sub num_ops -> Just (x,L l1), L l2)
          -> Just (x `sub` mkL (l1+l2))
-
 
       -- (l1 + x) - (l2 + y) ==> (l1-l2) + (x-y)
       (is_lit_add num_ops -> Just (l1,x), is_lit_add num_ops -> Just (l2,y))
@@ -3015,6 +3069,14 @@ subFoldingRules' platform arg1 arg2 num_ops = case (arg1,arg2) of
       (is_lit_add num_ops -> Just (l1,x), is_sub num_ops -> Just (y,L l2))
          -> Just (mkL (l1+l2) `add` (x `sub` y))
 
+      _ -> Nothing
+   where
+      mkL = Lit . mkNumLiteral platform num_ops
+      add x y = BinOpApp x (numAdd num_ops) y
+      sub x y = BinOpApp x (numSub num_ops) y
+
+subFoldingRules3 :: Platform -> CoreExpr -> CoreExpr -> NumOps -> Maybe CoreExpr
+subFoldingRules3 platform arg1 arg2 num_ops = case (arg1,arg2) of
       -- (l1 - x) - (l2 + y) ==> (l1-l2) - (x+y)
       (is_sub num_ops -> Just (L l1,x), is_lit_add num_ops -> Just (l2,y))
          -> Just (mkL (l1-l2) `sub` (x `add` y))
@@ -3035,6 +3097,14 @@ subFoldingRules' platform arg1 arg2 num_ops = case (arg1,arg2) of
       (is_sub num_ops -> Just (x,L l1), is_sub num_ops -> Just (L l2,y))
          -> Just (mkL (0-l1-l2) `add` (x `add` y))
 
+      _ -> Nothing
+   where
+      mkL = Lit . mkNumLiteral platform num_ops
+      add x y = BinOpApp x (numAdd num_ops) y
+      sub x y = BinOpApp x (numSub num_ops) y
+
+subFoldingRules4 :: Platform -> CoreExpr -> CoreExpr -> NumOps -> Maybe CoreExpr
+subFoldingRules4 platform arg1 arg2 num_ops = case (arg1,arg2) of
       -- (x - l1) - (y - l2) ==> (l2-l1) + (x-y)
       (is_sub num_ops -> Just (x,L l1), is_sub num_ops -> Just (y,L l2))
          -> Just (mkL (l2-l1) `add` (x `sub` y))
@@ -3064,6 +3134,15 @@ subFoldingRules' platform arg1 arg2 num_ops = case (arg1,arg2) of
       (_, is_lit_add num_ops -> Just (l1,y))
          -> Just ((arg1 `sub` y) `sub` mkL l1)
 
+      _ -> Nothing
+   where
+      mkL = Lit . mkNumLiteral platform num_ops
+      add x y = BinOpApp x (numAdd num_ops) y
+      sub x y = BinOpApp x (numSub num_ops) y
+      mul x y = BinOpApp x (numMul num_ops) y
+
+subFoldingRules5 :: Platform -> CoreExpr -> CoreExpr -> NumOps -> Maybe CoreExpr
+subFoldingRules5 platform arg1 arg2 num_ops = case (arg1,arg2) of
       -- (l1 + x) - y ==> l1 + (x - y)
       (is_lit_add num_ops -> Just (l1,x), _)
          -> Just (mkL l1 `add` (x `sub` arg2))
@@ -3089,10 +3168,19 @@ subFoldingRules' platform arg1 arg2 num_ops = case (arg1,arg2) of
       mkL = Lit . mkNumLiteral platform num_ops
       add x y = BinOpApp x (numAdd num_ops) y
       sub x y = BinOpApp x (numSub num_ops) y
-      mul x y = BinOpApp x (numMul num_ops) y
+
 
 mulFoldingRules' :: Platform -> CoreExpr -> CoreExpr -> NumOps -> Maybe CoreExpr
-mulFoldingRules' platform arg1 arg2 num_ops = case (arg1,arg2) of
+-- The rules are matched in chunks of 5, tried in order: the pattern-match
+-- checker multiplies the uncovered set by the view patterns of every
+-- alternative, and the whole table needed more models than
+-- -fmax-pmcheck-models allows, an error here.
+mulFoldingRules' platform arg1 arg2 num_ops =
+   mulFoldingRules1 platform arg1 arg2 num_ops <|>
+   mulFoldingRules2 platform arg1 arg2 num_ops
+
+mulFoldingRules1 :: Platform -> CoreExpr -> CoreExpr -> NumOps -> Maybe CoreExpr
+mulFoldingRules1 platform arg1 arg2 num_ops = case (arg1,arg2) of
    -- (-x) * (-y) ==> x*y
    (is_neg num_ops -> Just x, is_neg num_ops -> Just y)
       -> Just (x `mul` y)
@@ -3113,6 +3201,15 @@ mulFoldingRules' platform arg1 arg2 num_ops = case (arg1,arg2) of
    (L l1, is_sub num_ops -> Just (L l2,x))
       -> Just (mkL (l1*l2) `sub` (arg1 `mul` x))
 
+   _ -> Nothing
+   where
+      mkL = Lit . mkNumLiteral platform num_ops
+      add x y = BinOpApp x (numAdd num_ops) y
+      sub x y = BinOpApp x (numSub num_ops) y
+      mul x y = BinOpApp x (numMul num_ops) y
+
+mulFoldingRules2 :: Platform -> CoreExpr -> CoreExpr -> NumOps -> Maybe CoreExpr
+mulFoldingRules2 platform arg1 arg2 num_ops = case (arg1,arg2) of
    -- l1 * (x - l2) ==> (l1 * x) - (l1*l2)
    (L l1, is_sub num_ops -> Just (x, L l2))
       -> Just ((arg1 `mul` x) `sub` mkL (l1*l2))
@@ -3124,9 +3221,9 @@ mulFoldingRules' platform arg1 arg2 num_ops = case (arg1,arg2) of
    _ -> Nothing
    where
       mkL = Lit . mkNumLiteral platform num_ops
-      add x y = BinOpApp x (numAdd num_ops) y
       sub x y = BinOpApp x (numSub num_ops) y
       mul x y = BinOpApp x (numMul num_ops) y
+
 
 andFoldingRules' :: Platform -> CoreExpr -> CoreExpr -> NumOps -> Maybe CoreExpr
 andFoldingRules' platform arg1 arg2 num_ops = case (arg1, arg2) of
@@ -3452,24 +3549,24 @@ caseRules :: Platform
 --         fixup_altcon[con] bs -> let b = mk_orig[b] in rhs;
 --         ... }
 
+-- One pattern guard per equation (the chains are in the helpers below):
+-- the pattern-match checker multiplies the uncovered set by the number of
+-- guards of every equation, and the nested App patterns leave it many
+-- models already, so with the guards written out the function needed
+-- more models than -fmax-pmcheck-models allows, an error here.
 caseRules platform (App (App (Var f) v) (Lit l))   -- v `op` x#
-  | Just op <- isPrimOpId_maybe f
-  , LitNumber _ x <- l
-  , Just adjust_lit <- adjustDyadicRight op x
+  | Just adjust_lit <- adjustDyadicRightOf f l
   = Just (v, tx_lit_con platform adjust_lit
            , \v -> (App (App (Var f) (Var v)) (Lit l)))
 
 caseRules platform (App (App (Var f) (Lit l)) v)   -- x# `op` v
-  | Just op <- isPrimOpId_maybe f
-  , LitNumber _ x <- l
-  , Just adjust_lit <- adjustDyadicLeft x op
+  | Just adjust_lit <- adjustDyadicLeftOf f l
   = Just (v, tx_lit_con platform adjust_lit
            , \v -> (App (App (Var f) (Lit l)) (Var v)))
 
 
 caseRules platform (App (Var f) v              )   -- op v
-  | Just op <- isPrimOpId_maybe f
-  , Just adjust_lit <- adjustUnary op
+  | Just adjust_lit <- isPrimOpId_maybe f >>= adjustUnary
   = Just (v, tx_lit_con platform adjust_lit
            , \v -> App (Var f) (Var v))
 
@@ -3481,8 +3578,7 @@ caseRules platform (App (App (Var f) type_arg) v)
 
 -- See Note [caseRules for dataToTag]
 caseRules _ (Var f `App` Type lev `App` Type ty `App` v) -- dataToTag x
-  | Just op <- isPrimOpId_maybe f
-  , op == DataToTagSmallOp || op == DataToTagLargeOp
+  | isDataToTagId f
   = case splitTyConApp_maybe ty of
       Just (tc, _) | isValidDTT2TyCon tc
         -> Just (v, tx_con_dtt tc
@@ -3498,6 +3594,20 @@ caseRules _ (Var f `App` Type lev `App` Type ty `App` v) -- dataToTag x
       ]
 
 caseRules _ _ = Nothing
+
+-- The guard chains of caseRules's first, second and fifth equations.
+adjustDyadicRightOf :: Id -> Literal -> Maybe (Integer -> Integer)
+adjustDyadicRightOf f (LitNumber _ x) = isPrimOpId_maybe f >>= \op -> adjustDyadicRight op x
+adjustDyadicRightOf _ _               = Nothing
+
+adjustDyadicLeftOf :: Id -> Literal -> Maybe (Integer -> Integer)
+adjustDyadicLeftOf f (LitNumber _ x) = isPrimOpId_maybe f >>= adjustDyadicLeft x
+adjustDyadicLeftOf _ _               = Nothing
+
+isDataToTagId :: Id -> Bool
+isDataToTagId f = case isPrimOpId_maybe f of
+  Just op -> op == DataToTagSmallOp || op == DataToTagLargeOp
+  Nothing -> False
 
 
 -- | Case rules

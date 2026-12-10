@@ -1059,7 +1059,7 @@ alternative: ::
 
     :since: 8.10
 
-    :default: 30
+    :default: 10000
 
     The pattern match checker works by assigning symbolic values to each
     pattern. We call each such assignment a 'model'. Now, each pattern match
@@ -1070,11 +1070,13 @@ alternative: ::
     ``Just y`` but ``y`` is not ``4``.
 
     This can be exponential in the arity of the pattern and in the number of
-    guards in some cases. The :ghc-flag:`-fmax-pmcheck-models=⟨n⟩` limit makes sure
-    we scale polynomially in the number of patterns, by forgetting refined
-    information gained from a partially successful match. For the above example,
-    if we had a limit of 1, we would continue checking the next clause with the
-    original, unrefined model.
+    guards in some cases. The :ghc-flag:`-fmax-pmcheck-models=⟨n⟩` limit bounds
+    the number of models a clause may leave. A match that needs more is an
+    error with no flag, GHC-61505, which names the flag, and the module stops
+    there: the checker never continues with the original, unrefined model, as
+    GHC did, since that could report a match as non-exhaustive that is not, or
+    miss a redundant clause, each an error in this compiler. Raise the limit
+    for that module, or simplify the match.
 
 .. ghc-flag:: -Wincomplete-record-updates
     :shortdesc: warn when a record update could fail
@@ -1505,8 +1507,9 @@ proves inaccessible, stops the module, e.g., ::
 
 where the last pattern match in ``f`` won't ever be reached, as the
 second pattern overlaps it. The checker runs on every module, under
-``-w`` too, and it never reports a clause as redundant that is not, even
-when ``-fmax-pmcheck-models`` cuts it short.
+``-w`` too, and a match that needs more models than
+:ghc-flag:`-fmax-pmcheck-models=⟨n⟩` allows is an error rather than checked
+imprecisely.
 
 If the programmer is dead set on keeping a redundant clause, for example
 to prevent bitrot, they can make use of a guard scrutinising

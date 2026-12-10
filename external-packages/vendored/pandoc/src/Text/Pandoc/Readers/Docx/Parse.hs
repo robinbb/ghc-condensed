@@ -1,5 +1,10 @@
 {-# LANGUAGE TupleSections     #-}
 {-# LANGUAGE OverloadedStrings #-}
+-- The pattern-match checker needs about 20,000 models for elemToParPart',
+-- a chain of equations with several guards each. A match over
+-- -fmax-pmcheck-models is an error in this compiler (the default is
+-- 10,000), so the module raises the limit to what was measured.
+{-# OPTIONS_GHC -fmax-pmcheck-models=20000 #-}
 {- |
  Module : Text.Pandoc.Readers.Docx.Parse
  Copyright : Copyright (C) 2014-2020 Jesse Rosenthal
