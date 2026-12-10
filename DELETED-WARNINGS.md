@@ -324,7 +324,7 @@ A flag kept, with its default changed; the fields are as above, with
   own; pmcOrPatsLimit is a new test).
 - Notes: Three shapes defeat any limit: a guard chain or view-pattern
   table, a string literal pattern (expanded per character), a where-bound
-  match inheriting its equation's uncovered set; six modules carry a pragma.
+  match inheriting its equation's uncovered set; five modules carry pragmas.
 
 `-Wunused-packages`
 

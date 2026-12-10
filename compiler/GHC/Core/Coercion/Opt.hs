@@ -1,11 +1,6 @@
 -- (c) The University of Glasgow 2006
 
 {-# LANGUAGE CPP #-}
--- The pattern-match checker needs about 50000 models for opt_trans_rule: a chain of alternatives
--- with several guards each, which multiply the uncovered set.
--- A match over -fmax-pmcheck-models is an error in this compiler (the
--- default is 10,000), so the module raises the limit to what was measured.
-{-# OPTIONS_GHC -fmax-pmcheck-models=50000 #-}
 
 module GHC.Core.Coercion.Opt
    ( optCoercion, optTransCo
@@ -882,7 +877,13 @@ opt_trans2 _ _ co1 co2
 
 
 ------
--- Optimize coercions with a top-level use of transitivity.
+-- Optimize coercions with a top-level use of transitivity. The rules are
+-- tried in order, in five functions each falling through to the next:
+-- as one function they needed 50,000 models from the pattern-match
+-- checker (an error over -fmax-pmcheck-models in this compiler, whose
+-- default is 10,000), since every alternative's guards multiply the
+-- uncovered set the later equations inherit; a top-level function
+-- starts from one.
 opt_trans_rule :: HasDebugCallStack => OptCoercionOpts -> InScopeSet -> NormalNonIdCo -> NormalNonIdCo -> Maybe NormalCo
 
 opt_trans_rule _ _ in_co1 in_co2
@@ -895,33 +896,39 @@ opt_trans_rule _ _ in_co1 in_co2
     False
   = panic "opt_trans_rule"  -- This entire equation is purely assertion checking
 
-opt_trans_rule opts is in_co1@(GRefl r1 t1 (MCo co1)) in_co2@(GRefl r2 _t2 (MCo co2))
+opt_trans_rule opts is in_co1 in_co2 = opt_trans_rule_push opts is in_co1 in_co2
+
+-- Push transitivity through matching destructors, instantiations and
+-- universal coercions.
+opt_trans_rule_push :: HasDebugCallStack => OptCoercionOpts -> InScopeSet -> NormalNonIdCo -> NormalNonIdCo -> Maybe NormalCo
+
+opt_trans_rule_push opts is in_co1@(GRefl r1 t1 (MCo co1)) in_co2@(GRefl r2 _t2 (MCo co2))
   = assert (r1 == r2) $
     fireTransRule "GRefl" in_co1 in_co2 $
     mk_grefl_right_co r1 t1 (opt_trans opts is co1 co2)
 
 -- Push transitivity through matching destructors
-opt_trans_rule opts is in_co1@(SelCo d1 co1) in_co2@(SelCo d2 co2)
+opt_trans_rule_push opts is in_co1@(SelCo d1 co1) in_co2@(SelCo d2 co2)
   | d1 == d2
   , coercionRole co1 == coercionRole co2
   , co1 `compatible_co` co2
   = fireTransRule "PushNth" in_co1 in_co2 $
     mkSelCo d1 (opt_trans opts is co1 co2)
 
-opt_trans_rule opts is in_co1@(LRCo d1 co1) in_co2@(LRCo d2 co2)
+opt_trans_rule_push opts is in_co1@(LRCo d1 co1) in_co2@(LRCo d2 co2)
   | d1 == d2
   , co1 `compatible_co` co2
   = fireTransRule "PushLR" in_co1 in_co2 $
     mkLRCo d1 (opt_trans opts is co1 co2)
 
 -- Push transitivity inside instantiation
-opt_trans_rule opts is in_co1@(InstCo co1 ty1) in_co2@(InstCo co2 ty2)
+opt_trans_rule_push opts is in_co1@(InstCo co1 ty1) in_co2@(InstCo co2 ty2)
   | ty1 `eqCoercion` ty2
   , co1 `compatible_co` co2
   = fireTransRule "TrPushInst" in_co1 in_co2 $
     mkInstCo (opt_trans opts is co1 co2) ty1
 
-opt_trans_rule _ _
+opt_trans_rule_push _ _
     in_co1@(UnivCo { uco_prov = p1, uco_role = r1, uco_lty = tyl1, uco_deps = deps1 })
     in_co2@(UnivCo { uco_prov = p2, uco_role = r2, uco_rty = tyr2, uco_deps = deps2 })
   | p1 == p2    -- If the provenances are different, opt'ing will be very confusing
@@ -929,20 +936,26 @@ opt_trans_rule _ _
     fireTransRule "UnivCo" in_co1 in_co2 $
     mkUnivCoFromDeps p1 (deps1 `unionUnivCoDeps` deps2) r1 tyl1 tyr2
 
+opt_trans_rule_push opts is in_co1 in_co2 = opt_trans_rule_zap opts is in_co1 in_co2
+
+-- Collapse a zapped composition, then push transitivity through matching
+-- top-level constructors.
+opt_trans_rule_zap :: HasDebugCallStack => OptCoercionOpts -> InScopeSet -> NormalNonIdCo -> NormalNonIdCo -> Maybe NormalCo
+
 -- Collapse a transitive composition involving a zapped coercion.
 -- See Note [Propagating zappedness].
-opt_trans_rule opts is in_co1 in_co2
+opt_trans_rule_zap opts is in_co1 in_co2
   | Just co <- zapTransCo (optCoercionLint opts) is in_co1 in_co2
   = fireTransRule "Zapped" in_co1 in_co2 co
 
 -- Push transitivity down through matching top-level constructors.
-opt_trans_rule opts is in_co1@(TyConAppCo r1 tc1 cos1) in_co2@(TyConAppCo r2 tc2 cos2)
+opt_trans_rule_zap opts is in_co1@(TyConAppCo r1 tc1 cos1) in_co2@(TyConAppCo r2 tc2 cos2)
   | tc1 == tc2
   = assert (r1 == r2) $
     fireTransRule "PushTyConApp" in_co1 in_co2 $
     mkTyConAppCo r1 tc1 (opt_transList opts is cos1 cos2)
 
-opt_trans_rule opts is in_co1@(FunCo r1 afl1 afr1 w1 co1a co1b)
+opt_trans_rule_zap opts is in_co1@(FunCo r1 afl1 afr1 w1 co1a co1b)
                   in_co2@(FunCo r2 afl2 afr2 w2 co2a co2b)
   = assert (r1 == r2)     $     -- Just like the TyConAppCo/TyConAppCo case
     assert (afr1 == afl2) $
@@ -951,32 +964,40 @@ opt_trans_rule opts is in_co1@(FunCo r1 afl1 afr1 w1 co1a co1b)
                           (opt_trans opts is co1a co2a)
                           (opt_trans opts is co1b co2b)
 
-opt_trans_rule opts is in_co1@(AppCo co1a co1b) in_co2@(AppCo co2a co2b)
+opt_trans_rule_zap opts is in_co1@(AppCo co1a co1b) in_co2@(AppCo co2a co2b)
   -- Must call opt_trans_rule_app; see Note [EtaAppCo]
   = opt_trans_rule_app opts is in_co1 in_co2 co1a [co1b] co2a [co2b]
 
+opt_trans_rule_zap opts is in_co1 in_co2 = opt_trans_rule_eta opts is in_co1 in_co2
+
 -- Eta rules
-opt_trans_rule opts is co1@(TyConAppCo r tc cos1) co2
+opt_trans_rule_eta :: HasDebugCallStack => OptCoercionOpts -> InScopeSet -> NormalNonIdCo -> NormalNonIdCo -> Maybe NormalCo
+
+opt_trans_rule_eta opts is co1@(TyConAppCo r tc cos1) co2
   | Just cos2 <- etaTyConAppCo_maybe tc co2
   = fireTransRule "EtaCompL" co1 co2 $
     mkTyConAppCo r tc (opt_transList opts is cos1 cos2)
 
-opt_trans_rule opts is co1 co2@(TyConAppCo r tc cos2)
+opt_trans_rule_eta opts is co1 co2@(TyConAppCo r tc cos2)
   | Just cos1 <- etaTyConAppCo_maybe tc co1
   = fireTransRule "EtaCompR" co1 co2 $
     mkTyConAppCo r tc (opt_transList opts is cos1 cos2)
 
-opt_trans_rule opts is co1@(AppCo co1a co1b) co2
+opt_trans_rule_eta opts is co1@(AppCo co1a co1b) co2
   | Just (co2a,co2b) <- etaAppCo_maybe co2
   = opt_trans_rule_app opts is co1 co2 co1a [co1b] co2a [co2b]
 
-opt_trans_rule opts is co1 co2@(AppCo co2a co2b)
+opt_trans_rule_eta opts is co1 co2@(AppCo co2a co2b)
   | Just (co1a,co1b) <- etaAppCo_maybe co1
   = opt_trans_rule_app opts is co1 co2 co1a [co1b] co2a [co2b]
 
+opt_trans_rule_eta opts is in_co1 in_co2 = opt_trans_rule_forall opts is in_co1 in_co2
+
 -- Push transitivity inside forall
+opt_trans_rule_forall :: HasDebugCallStack => OptCoercionOpts -> InScopeSet -> NormalNonIdCo -> NormalNonIdCo -> Maybe NormalCo
+
 -- forall over types.
-opt_trans_rule opts is co1 co2
+opt_trans_rule_forall opts is co1 co2
   | Just (tv1, visL1, _visR1, kco1, r1) <- splitForAllCo_ty_maybe co1
   , Just (tv2, _visL2, visR2, kco2, r2) <- etaForAllCo_ty_maybe co2
   = push_trans tv1 kco1 r1 tv2 kco2 r2 visL1 visR2
@@ -1002,7 +1023,7 @@ opt_trans_rule opts is co1 co2
 
 -- Push transitivity inside forall
 -- forall over coercions.
-opt_trans_rule opts is co1 co2
+opt_trans_rule_forall opts is co1 co2
   | Just (cv1, visL1, _visR1, kco1, r1) <- splitForAllCo_co_maybe co1
   , Just (cv2, _visL2, visR2, kco2, r2) <- etaForAllCo_co_maybe co2
   = push_trans cv1 kco1 r1 cv2 kco2 r2 visL1 visR2
@@ -1033,8 +1054,13 @@ opt_trans_rule opts is co1 co2
                                         (mkCoVarCo cv1) `mk_trans_co` n2])
                     r2
 
+opt_trans_rule_forall opts is in_co1 in_co2 = opt_trans_rule_axiom opts is in_co1 in_co2
+
+-- Push transitivity inside axioms, then the identity rule.
+opt_trans_rule_axiom :: HasDebugCallStack => OptCoercionOpts -> InScopeSet -> NormalNonIdCo -> NormalNonIdCo -> Maybe NormalCo
+
 -- Push transitivity inside axioms
-opt_trans_rule opts is co1 co2
+opt_trans_rule_axiom opts is co1 co2
 
   -- TrPushAxSym/TrPushSymAx
   -- Put this first!  Otherwise (#23619) we get
@@ -1092,7 +1118,7 @@ opt_trans_rule opts is co1 co2
   = fireTransRule "TrPushAxL" co1 co2 newAxInst
 
 
-opt_trans_rule _ _ co1 co2        -- Identity rule
+opt_trans_rule_axiom _ _ co1 co2        -- Identity rule
   | let ty1 = coercionLKind co1
         r   = coercionRole co1
         ty2 = coercionRKind co2
@@ -1100,7 +1126,7 @@ opt_trans_rule _ _ co1 co2        -- Identity rule
   = fireTransRule "RedTypeDirRefl" co1 co2 $
     mkReflCo r ty2
 
-opt_trans_rule _ _ _ _ = Nothing
+opt_trans_rule_axiom _ _ _ _ = Nothing
 
 -- See Note [EtaAppCo]
 opt_trans_rule_app :: OptCoercionOpts -> InScopeSet

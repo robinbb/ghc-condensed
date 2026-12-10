@@ -468,21 +468,26 @@ runs, pandoc behind texmath). The default's value costs nothing for a match
 under it (the compiler's modules allocate the same at 1,000 and 10,000);
 what costs is the precise check of a match GHC throttled at 30, fixed by the
 match, not the limit: the change added 12.9 GB to a one-shot typecheck of
-the compiler's sources against HEAD's compiler, 9.1 GB of it the three
-pragma modules' precise checks (Coercion/Opt 6.5), 3.8 the default's rise on
-the other modules (PrimOps 1.8), 0.3 the restructured X86 CodeGen, which
-cost 19 GB under its pragma before (haddock.compiler shows +21 percent
-against a baseline of 2026-11-27 that the previous round already sat 8.5
-above: the perf notes are written only on a clean tree, so a change's own
-delta is read from the previous round's test log), and the limit only caps
-what a pathological match spends before its error (ConstantFold took 25 GB
-at a million). Three shapes defeat any limit, and the fix for each: a guard
-chain or a table of view patterns multiplies the uncovered set by the number
-of guards of every alternative (ConstantFold's folding-rule tables are
-matched in chunks of five rules tried in order, ShellCheck's `bashism` in
-three groups of fifteen equations each falling through to the next, and
-`caseRules` has one guard per equation); a string literal in a pattern is
-expanded per character (ShellCheck's `asStr -> Just "test"`, pandoc's
+the compiler's sources against HEAD's compiler, 9.1 GB of it three pragma
+modules' precise checks (Coercion/Opt 6.5, gone since its restructuring),
+3.8 the default's rise on the other modules (PrimOps 1.8), 0.3 the
+restructured X86 CodeGen, which cost 19 GB under its pragma before
+(haddock.compiler shows +14.8 percent against a baseline of 2026-11-27 that
+the previous round already sat 8.5 above, +21 before Coercion/Opt's
+restructuring: the perf notes are written only on a clean tree, so a
+change's own delta is read from the previous round's test log, and that pass
+costs about twice what a one-shot typecheck measures for the checker's work,
+in both rounds), and the limit only caps what a pathological match spends
+before its error (ConstantFold took 25 GB at a million). Three shapes defeat
+any limit, and the fix for each: a guard chain or a table of view patterns
+multiplies the uncovered set by the number of guards of every alternative
+(ConstantFold's folding-rule tables are matched in chunks of five rules
+tried in order, ShellCheck's `bashism` in three groups of fifteen equations
+each falling through to the next, Coercion/Opt's `opt_trans_rule` in five
+functions in rule order each falling through to the next, which needed
+50,000 models and 6.7 GB as one function and pass at 100 with 0.2 GB apart,
+and `caseRules` has one guard per equation); a string literal in a pattern
+is expanded per character (ShellCheck's `asStr -> Just "test"`, pandoc's
 `closes` and texmath's delimiters: compare the literal in a guard, one
 boolean guard per rule, or raise the limit); a where-bound function inherits
 its equation's uncovered set as long-distance information (texmath's
@@ -491,11 +496,11 @@ of `getRegister'`'s dyadic-MachOp equation in X86 CodeGen, behind forty
 nested-pattern equations, which cost 19 GB under a 200,000 pragma: lift the
 helper to the top level, or the equation itself, as `getRegisterDyadic`, 1.8
 GB). A module whose need is sane carries an `OPTIONS_GHC
--fmax-pmcheck-models` pragma with the measured limit: three compiler modules
-up to 50,000 (Pmc/Solver/Types, Coercion/Opt, Iface/Type), texmath's Typst
-writer 100,000, purescript's Entailment 50,000, pandoc's Docx reader 20,000.
-The measurement is a one-shot typecheck of every compiler module with the
-stage0 compiler of the failed build and Hadrian's flags
+-fmax-pmcheck-models` pragma with the measured limit: two compiler modules
+(Pmc/Solver/Types 20,000, Iface/Type 50,000), texmath's Typst writer
+100,000, purescript's Entailment 50,000, pandoc's Docx reader 20,000. The
+measurement is a one-shot typecheck of every compiler module with the stage0
+compiler of the failed build and Hadrian's flags
 (`_build-work/scan-compiler-pmc.rb`, `bucket-pmc.rb` for the limit each
 needs, `scan-alloc-pmc.rb` for the cost), `build-warnings/sweep.rb` with
 that compiler, and `external-packages/typecheck.rb` over every corpus
