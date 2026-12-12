@@ -53,13 +53,13 @@ points = [(28,1), (30,9), (32,1), (34,6), (36,6), (38,7), (40,2), (42,9), (44,13
 
 getIdentifierEntityInfo :: HieFile -> Identifier -> S.Set EntityInfo
 getIdentifierEntityInfo hf (Right ident) = M.findWithDefault S.empty ident (hie_entity_infos hf)
-getIdentifierEntityInfo hf (Left _) = S.empty
+getIdentifierEntityInfo _ (Left _) = S.empty
 
 isNotDerived :: (Identifier, a) -> Bool
 isNotDerived ((Right name), _) = not $ isDerivedOccName (nameOccName name)
 isNotDerived ((Left _), _) = True
 main = do
-  (df, hf) <- readTestHie "T24544.hie"
+  (_, hf) <- readTestHie "T24544.hie"
   let asts = fmap (fromMaybe (error "nothing") . selectPoint hf) points
       idents = concatMap (M.toList . sourcedNodeIdents . sourcedNodeInfo) asts
       names = map (\(x, _) -> (either hsModuleNameString (occNameString . nameOccName) x, getIdentifierEntityInfo hf x)) $ filter isNotDerived idents

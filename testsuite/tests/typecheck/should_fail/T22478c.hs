@@ -14,4 +14,4 @@ data T (a :: Type) = MkT
 
 
 fShadowing :: T a -> T b -> T a
-fShadowing (MkT @a) = \(MkT @a) -> MkT @a
+fShadowing (MkT @_a) = \(MkT @a) -> MkT @a

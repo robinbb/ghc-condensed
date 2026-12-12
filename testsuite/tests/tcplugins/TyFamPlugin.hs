@@ -87,4 +87,4 @@ solveCt ( PluginDefs {..} ) ct@( classifyPredType . ctPred -> EqPred NomEq lhs r
       evTerm = EvExpr . Coercion
              $ mkUnivCo ( PluginProv "TyFamPlugin") [] Nominal lhs rhs  -- Empty is fine. This plugin does not use "givens".
   = pure $ Just ( evTerm, ct )
-solveCt _ ct = pure Nothing
+solveCt _ _ = pure Nothing

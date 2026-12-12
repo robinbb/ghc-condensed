@@ -10,6 +10,6 @@ class (C a) => B a where
  op2 :: a -> a -> a
 
 instance (B a) => B [a] where
- op2 xs ys = xs
+ op2 xs _ = xs
 
 

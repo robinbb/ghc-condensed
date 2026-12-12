@@ -20,7 +20,7 @@ for exitification (or get rid of it).
 go 0 y = y
 go n y = innerGo n y
   where
-    innerGo 10 y = 0 -- we want to be lazy in thunk
+    innerGo 10 _ = 0 -- we want to be lazy in thunk
     innerGo 0 y = case thunk of
         Nothing -> error "dead code"
         Just y' -> go (n-1) (y + y')

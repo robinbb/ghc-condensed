@@ -188,8 +188,8 @@ $newline never
           mprof = Nothing :: Maybe Int
           m3 = Nothing :: Maybe String
       helper "justnothing" [hamlet|
-$maybe user <- muser
-    $maybe profile <- mprof
+$maybe _user <- muser
+    $maybe _profile <- mprof
         First two are Just
         $maybe desc <- m3
             \ and left us a description:
@@ -205,13 +205,13 @@ $nothing
 
     it "maybe with qualified constructor" $ do
         helper "5" [hamlet|
-            $maybe HamletTestTypes.ARecord x y <- Just $ ARecord 5 True
+            $maybe HamletTestTypes.ARecord x _y <- Just $ ARecord 5 True
                 \#{x}
         |]
 
     it "record with qualified constructor" $ do
         helper "5" [hamlet|
-            $maybe HamletTestTypes.ARecord {..} <- Just $ ARecord 5 True
+            $maybe HamletTestTypes.ARecord { field1 } <- Just $ ARecord 5 True
                 \#{field1}
         |]
 
@@ -328,7 +328,7 @@ $doctype strict
       in helper "<br><br><br><br>" [hamlet|
 $newline never
 $case nothing
-    $of Just val
+    $of Just _val
     $of Nothing
         <br>
 $case justTrue
@@ -342,7 +342,7 @@ $case (Just $ not False)
         $if val
             <br>
 $case Nothing
-    $of Just val
+    $of Just _val
     $of _
         <br>
 |]
@@ -484,7 +484,7 @@ $case num
     it "list syntax" $
         helper "123"
             [hamlet|
-                $forall x <- []
+                $forall _x <- []
                     ignored
                 $forall x <- [1, 2, 3]
                     #{show x}
@@ -1073,9 +1073,9 @@ caseTrailingSpaces = helper "" [hamlet|
 $if   True   
 $elseif   False   
 $else   
-$maybe x <-   Nothing    
+$maybe _x <-   Nothing    
 $nothing  
-$forall   x     <-   empty       
+$forall   _x     <-   empty       
 |]
   where
     empty = []
@@ -1086,11 +1086,11 @@ caseTuple :: Assertion
 caseTuple = do
    helper "(1,1)" [hamlet| #{("1","1")}|]
    helper "foo" [hamlet| 
-    $with (a,b) <- ("foo","bar")
+    $with (a,_b) <- ("foo","bar")
       #{a}
    |]
    helper "url" [hamlet| 
-    $with (a,b) <- (Home,Home)
+    $with (a,_b) <- (Home,Home)
       @{a}
    |]
    helper "url" [hamlet| 
@@ -1106,7 +1106,7 @@ caseComplex = do
       z = ((1,2),Just 3,(),True,[[4],[5,6]])
   helper "1 2 3 4 5 61 2 3 4 5 6" [hamlet|
     $with ((a,b),Just c, () ,True,d@[[e],[f,g]]) <- z
-      $forall h <- d
+      $forall _h <- d
         #{a} #{b} #{c} #{e} #{f} #{g}
     |]
 

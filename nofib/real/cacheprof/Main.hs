@@ -64,9 +64,9 @@ data PreLine
      deriving Show
 
 instance PP PreLine where
-   pp m (PrePseudo ln s)  = "preP: " ++ s
-   pp m (PreLabel  ln s)  = "preL: " ++ s
-   pp m (PreReal   ln s)  = "preR: " ++ s
+   pp _ (PrePseudo _ s)  = "preP: " ++ s
+   pp _ (PreLabel  _ s)  = "preL: " ++ s
+   pp _ (PreReal   _ s)  = "preR: " ++ s
 
 -- section-main
 preparse :: String -> [PreLine]
@@ -133,31 +133,31 @@ data Line
      deriving (Show, Eq)
 
 instance PP Line where
-   pp PPM_User  (Pseudo ln s)     = s
-   pp PPM_Debug (Pseudo ln s)     = "P: " ++ s
-   pp PPM_User  (Label ln s)      = s
-   pp PPM_Debug (Label ln s)      = "L: " ++ s
+   pp PPM_User  (Pseudo _ s)     = s
+   pp PPM_Debug (Pseudo _ s)     = "P: " ++ s
+   pp PPM_User  (Label _ s)      = s
+   pp PPM_Debug (Label _ s)      = "L: " ++ s
 
-   pp PPM_User  (Real ln cc insn)
+   pp PPM_User  (Real _ _ insn)
       = "\t" ++ pp PPM_User insn
-   pp PPM_Debug (Real ln cc insn)
+   pp PPM_Debug (Real _ cc insn)
       = "R:        " ++ pp PPM_Debug insn ++
        if   isNoCC cc
        then ""
        else "\n             CC = " ++ pp PPM_Debug cc
 
-getLineNo (Pseudo ln s)    = ln
-getLineNo (Label  ln s)    = ln
-getLineNo (Real   ln cc i) = ln
+getLineNo (Pseudo ln _)    = ln
+getLineNo (Label  ln _)    = ln
+getLineNo (Real   ln _ _) = ln
 
-insnOfLine (Real ln cc i) = i
-insnOfLine other          = internal "insnOfLine"
+insnOfLine (Real _ _ i) = i
+insnOfLine _          = internal "insnOfLine"
 
-isReal (Real ln cc i) = True
-isReal other          = False
+isReal (Real _ _ _) = True
+isReal _          = False
 
-isPseudo (Pseudo ln s) = True
-isPseudo other         = False
+isPseudo (Pseudo _ _) = True
+isPseudo _         = False
 
 data CC
    = NoCC
@@ -165,24 +165,24 @@ data CC
      deriving (Show, Eq)
 
 instance PP CC where
-   pp ppm NoCC = "NoCC"
-   pp ppm (CC filename lineno fnname)
+   pp _ NoCC = "NoCC"
+   pp _ (CC filename lineno fnname)
       = filename ++ ":" ++ show lineno ++ " " ++ fnname
 
-setCC (Real ln oldcc i) cc = Real ln cc i
-setCC other             cc = internal "setCC"
+setCC (Real ln _ i) cc = Real ln cc i
+setCC _             _ = internal "setCC"
 
-getCC (Real ln cc i) = cc
-getCC other          = NoCC
+getCC (Real _ cc _) = cc
+getCC _          = NoCC
 
 isNoCC NoCC       = True
 isNoCC (CC _ _ _) = False
 
-ccGetFileNm (CC filenm ln funcnm) = filenm
+ccGetFileNm (CC filenm _ _) = filenm
 ccGetFileNm _ = error "ccGetFileNm: unexpected argument"
-ccGetLineNo (CC filenm ln funcnm) = ln
+ccGetLineNo (CC _ ln _) = ln
 ccGetLineNo _ = error "ccGetLineNo: unexpected argument"
-ccGetFuncNm (CC filenm ln funcnm) = funcnm
+ccGetFuncNm (CC _ _ funcnm) = funcnm
 ccGetFuncNm _ = error "ccGetFuncNm: unexpected argument"
 
 
@@ -297,9 +297,9 @@ data Annot
    | AnnC String        -- just a comment
      deriving (Show, Eq)
 
-getAnnOp (AnnR w o) = o
-getAnnOp (AnnM w o) = o
-getAnnOp (AnnW w o) = o
+getAnnOp (AnnR _ o) = o
+getAnnOp (AnnM _ o) = o
+getAnnOp (AnnW _ o) = o
 getAnnOp _ = error "getAnnOp: unexpected argument"
 
 isAnnC (AnnC _) = True
@@ -326,8 +326,8 @@ data Insn
    = Insn Anns Opcode [Operand]
      deriving (Show, Eq)
 
-annsOfInsn   (Insn anns opcode operand) = anns
-opcodeOfInsn (Insn anns opcode operand) = opcode
+annsOfInsn   (Insn anns _ _) = anns
+opcodeOfInsn (Insn _ opcode _) = opcode
 
 data Operand
    = OP_REG   Reg
@@ -411,8 +411,8 @@ pUnsignedA
 pUnsignedF :: Parser UnsignedFactor
 pUnsignedF
    = pAlts [
-        p3 (\x times y -> UF_TIMES x y) pUnsignedA pLStar pUnsignedF,
-        p3 (\left x right -> x) pLLParen pUnsignedF pLRParen,
+        p3 (\x _ y -> UF_TIMES x y) pUnsignedA pLStar pUnsignedF,
+        p3 (\_ x _ -> x) pLLParen pUnsignedF pLRParen,
         pUnsignedA
      ]
 
@@ -491,7 +491,7 @@ instance PP Annot where
    pp ppm (AnnR w op) = "r" ++ show w ++ ": " ++ pp ppm op
    pp ppm (AnnM w op) = "m" ++ show w ++ ": " ++ pp ppm op
    pp ppm (AnnW w op) = "w" ++ show w ++ ": " ++ pp ppm op
-   pp ppm (AnnC comm) = comm
+   pp _ (AnnC comm) = comm
    ppl ppm = concat . intersperse "   " . map (pp ppm)
 
 instance PP Operand where
@@ -518,24 +518,24 @@ instance PP SignedFactor where
    pp ppm (Pos factor) = "+" ++ pp ppm factor
 
 instance PP UnsignedFactor where
-   pp ppm (UF_NUM n)     = n
-   pp ppm (UF_NAME n)    = n
-   pp ppm (UF_LABEL l)   = l
+   pp _ (UF_NUM n)     = n
+   pp _ (UF_NAME n)    = n
+   pp _ (UF_LABEL l)   = l
    pp ppm (UF_TIMES a b) = pp ppm a ++ "*" ++ pp ppm b
 
 instance PP Reg where
-   pp ppm ST_0 = "%st"
-   pp ppm ST_1 = "%st(1)"
-   pp ppm ST_2 = "%st(2)"
-   pp ppm ST_3 = "%st(3)"
-   pp ppm ST_4 = "%st(4)"
-   pp ppm ST_5 = "%st(5)"
-   pp ppm ST_6 = "%st(6)"
-   pp ppm ST_7 = "%st(7)"
-   pp ppm r    = "%" ++ map toLower (show r)
+   pp _ ST_0 = "%st"
+   pp _ ST_1 = "%st(1)"
+   pp _ ST_2 = "%st(2)"
+   pp _ ST_3 = "%st(3)"
+   pp _ ST_4 = "%st(4)"
+   pp _ ST_5 = "%st(5)"
+   pp _ ST_6 = "%st(6)"
+   pp _ ST_7 = "%st(7)"
+   pp _ r    = "%" ++ map toLower (show r)
 
 instance PP Opcode where
-   pp ppm o = (drop 2 . show) o
+   pp _ o = (drop 2 . show) o
 
 paren s = "(" ++ s ++ ")"
 
@@ -552,7 +552,7 @@ simplify :: [Line] -> [Line]
 simplify = simpl_wrk 0
 
 
-simpl_wrk lc []
+simpl_wrk _ []
    = []
 
 simpl_wrk lc ((Real ln cc (Insn (SomeAnns []) O_rep [])) :
@@ -725,12 +725,12 @@ use_bb (BB lines)
 --    insns created by simplify have DontAnnMe,
 --    whereas originals have SomeAnns [].
 
-isOriginalInsn (Real ln cc insn)
+isOriginalInsn (Real _ _ insn)
    = case annsOfInsn insn of
         DontAnnMe   -> False
         SomeAnns [] -> True
-        other       -> internal "isOriginalInsn"
-isOriginalInsn other
+        _       -> internal "isOriginalInsn"
+isOriginalInsn _
    = False
 
 {-----------------------------------------------------------}
@@ -755,12 +755,12 @@ annotate_insn insn@(Insn old_ann opcode operands)
                             (annsOf opcode operands)))
           opcode operands
 
-isMemOp (OP_REG r)  = False
-isMemOp (OP_LIT c)  = False
-isMemOp (OP_D d)    = True
-isMemOp (OP_DA d a) = True
-isMemOp (OP_A a)    = True
-isMemOp (OP_STAR o) = incomplete "isMemOp: not sure about *-form"
+isMemOp (OP_REG _)  = False
+isMemOp (OP_LIT _)  = False
+isMemOp (OP_D _)    = True
+isMemOp (OP_DA _ _) = True
+isMemOp (OP_A _)    = True
+isMemOp (OP_STAR _) = incomplete "isMemOp: not sure about *-form"
 
 the_edi       = OP_A (AM_B EDI)
 the_esi       = OP_A (AM_B ESI)
@@ -789,7 +789,7 @@ annsOf opcode operands
               -> case operands of
                     [op1] -> case op1 of
                                 { OP_STAR o -> [AnnR 4 o]; _ -> [] }
-                    other -> no_applicable_info
+                    _ -> no_applicable_info
 
            OI_NoEffect
               -> []
@@ -802,14 +802,14 @@ annsOf opcode operands
               |  opcode == O_pushl
               -> case operands of
                     [op1] -> [AnnR 4 op1, AnnW 4 the_sp_plus_4]
-                    other -> no_applicable_info
+                    _ -> no_applicable_info
 
               |  opcode == O_call
               -> case operands of
                     [op1] -> case op1 of
                        OP_STAR o -> [AnnR 4 o, AnnW 4 the_sp_plus_4]
-                       direct    -> [AnnW 4 the_sp_plus_4]
-                    other -> no_applicable_info
+                       _    -> [AnnW 4 the_sp_plus_4]
+                    _ -> no_applicable_info
 
               |  opcode == O_popl
               -> case operands of
@@ -835,7 +835,7 @@ annsOf opcode operands
               -> [AnnW 2 the_edi]  -- a guess
               |  opcode == O_stosb
               -> [AnnW 1 the_edi]  -- a guess
-           other
+           _
               -> incomplete ("\nunclassifiable opcode: "
                              ++ ppd (Insn mkNoAnns opcode operands) )
 
@@ -852,43 +852,43 @@ annsFromEffects effects operands
         OE_RR s1 s2
            -> case operands of
                  [op1, op2] -> Just [AnnR s1 op1, AnnR s2 op2]
-                 other      -> mismatch
+                 _      -> mismatch
 
         OE_RM s1 s2
            -> case operands of
                  [op1, op2] -> Just [AnnR s1 op1, AnnM s2 op2]
-                 other      -> mismatch
+                 _      -> mismatch
 
         OE_RW s1 s2
            -> case operands of
                  [op1, op2] -> Just [AnnR s1 op1, AnnW s2 op2]
-                 other      -> mismatch
+                 _      -> mismatch
 
         OE_R s1
            -> case operands of
                  [op1] -> Just [AnnR s1 op1]
-                 other -> mismatch
+                 _ -> mismatch
 
         OE_M s1
            -> case operands of
                  [op1] -> Just [AnnM s1 op1]
-                 other -> mismatch
+                 _ -> mismatch
 
         OE_W s1
            -> case operands of
                  [op1] -> Just [AnnW s1 op1]
-                 other -> mismatch
+                 _ -> mismatch
 
         OE_nW s2
            -> case operands of
-                 [op1,op2] -> Just [AnnW s2 op2]
-                 other     -> mismatch
+                 [_,op2] -> Just [AnnW s2 op2]
+                 _     -> mismatch
 
         OE_RRM s1 s2 s3
            -> case operands of
                  [op1,op2,op3] -> Just [AnnR s1 op1, AnnR s2 op2,
                                                      AnnM s3 op3]
-                 other         -> mismatch
+                 _         -> mismatch
 
 
 getOperandInfo :: Opcode -> OperandInfo
@@ -925,7 +925,7 @@ getTheString (Guessed s) = s
 -- file name, line number, function name
 addCCs_wrk :: PossiblyString -> Int -> PossiblyString
               -> [Line] -> [Line]
-addCCs_wrk inm lno fnm []
+addCCs_wrk _ _ _ []
    = []
 addCCs_wrk inm lno fnm (l:ls)
    = case l of
@@ -935,11 +935,11 @@ addCCs_wrk inm lno fnm (l:ls)
               : addCCs_wrk inm lno fnm ls
            |  otherwise
            -> l : addCCs_wrk inm lno fnm ls
-        Pseudo ln s
+        Pseudo _ s
            -> case updCC s of
                  (inm2, lno2, fnm2)
                     -> l : addCCs_wrk inm2 lno2 fnm2 ls
-        Label ln s
+        Label _ s
            -> case updL s of
                  (inm2, lno2, fnm2)
                     -> l : addCCs_wrk inm2 lno2 fnm2 ls
@@ -1050,7 +1050,7 @@ synth_2 ccd_assy
          -- insert calls to cache simulator (part 4)
          num_ccs_avail
             = case cc_descriptors of
-                 (dbg, file_names, fn_names, src_points)
+                 (_, _, _, src_points)
                     -> length src_points
          (num_ccs_used, synthd_assy_grps)
             = mapAccumL synthLine 0 ccd_assy
@@ -1112,7 +1112,7 @@ makeCCdescriptors allCcs
          indexOf xs y
             = f 0 xs
               where
-                 f n [] = internal ("indexOf: " ++ show y ++ "\n")
+                 f _ [] = internal ("indexOf: " ++ show y ++ "\n")
                  f n (z:zs) = if y == z then n else f (n+1) zs
      in
          (debugging_text,
@@ -1227,7 +1227,7 @@ synthLine nextcc (Real ln cc insn)
 
 
 synth_wrk :: Int -> Insn -> [Insn]
-synth_wrk ccid_to_use insn@(Insn ann opcode operands)
+synth_wrk ccid_to_use insn@(Insn ann _ _)
    = concatMap (useAnnot ccid_to_use) (getAnns ann)
      ++ [insn]
 
@@ -1242,7 +1242,7 @@ std_postamble
    = [insn_popl EBX, insn_popl EAX]
 
 useAnnot :: Int -> Annot -> [Insn]
-useAnnot ccid (AnnC c)
+useAnnot _ (AnnC _)
    = internal "useAnnot on comment annotation"
 
 useAnnot ccid (AnnR sz op)
@@ -1311,18 +1311,18 @@ synth_1_wrk (Pseudo ln stuff)
    = [Pseudo ln stuff]
 synth_1_wrk (Label ln stuff)
    = [Label ln stuff]
-synth_1_wrk line@(Real ln cc insn@(Insn ann opcode operands))
+synth_1_wrk line@(Real ln cc insn@(Insn ann _ _))
    | hasRealAnns insn
    = map (Real ln cc) (concatMap useIncAnns (getAnns ann))
      ++ [line]
    | otherwise
    = [Real ln cc insn]
      where
-        useIncAnns (AnnW sz op)
+        useIncAnns (AnnW _ _)
            = incSequence 1 "cacheprof_level1_writes"
-        useIncAnns (AnnR sz op)
+        useIncAnns (AnnR _ _)
            = incSequence 1 "cacheprof_level1_reads"
-        useIncAnns (AnnM sz op)
+        useIncAnns (AnnM _ _)
            = incSequence 1 "cacheprof_level1_reads" ++
              incSequence 1 "cacheprof_level1_writes"
         useIncAnns _ = error "useIncAnns: unexpected argument"
@@ -1368,12 +1368,12 @@ incSequence k name
 -- section-main
 peephole :: [Line] -> [Line]
 
-peephole ( line1@(Real ln1 cc1 insn1) :
-           line2@(Real ln2 cc2 insn2) :
-           line3@(Real ln3 cc3 (Insn anns3 O_popfl [])) :
-           line4@(Real ln4 cc4 (Insn anns4 O_pushfl [])) :
-           line5@(Real ln5 cc5 insn5) :
-           line6@(Real ln6 cc6 insn6) :
+peephole ( line1@(Real _ _ insn1) :
+           line2@(Real _ _ insn2) :
+           (Real _ _ (Insn _ O_popfl [])) :
+           (Real _ _ (Insn _ O_pushfl [])) :
+           line5@(Real _ _ insn5) :
+           line6@(Real _ _ insn6) :
            the_rest )
    | incs_a_counter insn1 insn2
      && incs_a_counter insn5 insn6
@@ -1386,10 +1386,10 @@ peephole []
 
 
 -- Say after me: We love pattern matching
-incs_a_counter (Insn anns1 O_addl
-                     [OP_LIT (Const [Pos (UF_NUM n)]),
+incs_a_counter (Insn _ O_addl
+                     [OP_LIT (Const [Pos (UF_NUM _)]),
                       OP_D   (Const [Pos (UF_NAME name1)])])
-               (Insn anns2 O_adcl
+               (Insn _ O_adcl
                      [OP_LIT (Const [Pos (UF_NUM zero)]),
                       OP_D   (Const [Pos (UF_NUM four),
                                      Pos (UF_NAME name2)])])
@@ -1397,7 +1397,7 @@ incs_a_counter (Insn anns1 O_addl
      && take 10 name2 == "cacheprof_"
      && zero == "0" && four == "4"
 
-incs_a_counter insn1 insn2
+incs_a_counter _ _
    = False
 
 
@@ -1410,9 +1410,9 @@ final_cleanup :: [Line] -> String
 final_cleanup
    = unlines . map ppu . filter (not . isStabLine)
      where
-        isStabLine (Pseudo ln s)
+        isStabLine (Pseudo _ s)
            = take 5 (dropWhile isSpace s) == ".stab"
-        isStabLine other
+        isStabLine _
            = False
 
 
@@ -1447,7 +1447,7 @@ main = do
        else return ()
 
       ifVerb args (hPutStr stderr "cacheann-0.01: annotating ...\n")
-      aux <- case prof_level of
+      _ <- case prof_level of
               0 -> return ""
               1 -> readFile "runtime_files/cacheprof_hooks1_x86.s"
               2 -> readFile "runtime_files/cacheprof_hooks2_x86.s"

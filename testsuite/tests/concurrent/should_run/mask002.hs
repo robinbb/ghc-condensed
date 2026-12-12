@@ -26,10 +26,10 @@ main = do
                                       print (e::SomeException)
                                       throwIO e
   killThread t2
-  t3 <- mask_ $ forkIOWithUnmask $ \unmask ->
+  _ <- mask_ $ forkIOWithUnmask $ \unmask ->
             unmask $ do stat 3 Unmasked; putMVar m ()
   takeMVar m
-  t4 <- uninterruptibleMask_ $ forkIOWithUnmask $ \unmask ->
+  _ <- uninterruptibleMask_ $ forkIOWithUnmask $ \unmask ->
             unmask $ do stat 4 Unmasked; putMVar m ()
   takeMVar m
 

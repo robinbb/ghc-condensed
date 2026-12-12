@@ -6,4 +6,4 @@ main = do
     let local = ()
     let null = 0## :: Word#
     let triple = (# local, null, null #)
-    IO (\s -> case mkWeakNoFinalizer# triple () s of (# s, r #) -> (# s, () #))
+    IO (\s -> case mkWeakNoFinalizer# triple () s of (# s, _ #) -> (# s, () #))

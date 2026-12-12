@@ -34,4 +34,4 @@ runProg (Foo (Bar run op)) = run (prog op)
 -- to instantiate functions on the left
 
 prog :: (MonadTrans t, Monad (t IO)) => a -> t IO ()
-prog x = error "urk"
+prog _ = error "urk"

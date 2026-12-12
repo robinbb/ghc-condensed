@@ -48,7 +48,7 @@ instance Plus (Maybe a) where
 noMethodTest :: IO ()
 noMethodTest = do r <- try (evaluate (Just () `plus` Just ()))
                   case r of
-                      Left (NoMethodError err) -> putStrLn "no method error"
+                      Left (NoMethodError _) -> putStrLn "no method error"
                       Right _                  -> error "help!"
 
 -- No match may fail by its own shape in this compiler (a record update

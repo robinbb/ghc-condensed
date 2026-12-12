@@ -112,7 +112,7 @@ data TCState = TCS {tc_env :: [Map Ident JType],
                     tc_context :: [TMonad String]}
 
 instance Show TCState where
-    show (TCS env vars stack frozen varCt cxt) =
+    show (TCS env vars stack frozen varCt _) =
         "env: " ++ show env ++ "\n" ++
         "vars: " ++ show vars ++ "\n" ++
         "stack: " ++ show stack ++ "\n" ++
@@ -300,7 +300,7 @@ partitionCs (Super t:cs) = (subs,t:sups)
 
 --add mutation
 lookupConstraintsList :: VarRef -> TMonad [Constraint]
-lookupConstraintsList vr@(_,ref) = do
+lookupConstraintsList (_,ref) = do
     vars <- tc_vars <$> get
     case M.lookup ref vars of
       (Just (SVConstrained cs)) -> filter notLoop . nub <$> mapM (mapConstraint resolveType) (S.toList cs)
@@ -343,7 +343,7 @@ addConstraint vr@(_,ref) c = case c of
        Sub t -> case t of
                   JTFree _ -> addC c
 
-                  JTForall vars t -> normalizeConstraints . (c : ) =<< lookupConstraintsList vr
+                  JTForall _ _ -> normalizeConstraints . (c : ) =<< lookupConstraintsList vr
 
                   JTFunc args res -> do
                          mapM_ (occursCheck ref) (res:args)
@@ -378,7 +378,7 @@ addConstraint vr@(_,ref) c = case c of
        Super t -> case t of
                   JTFree _ -> addC c
 
-                  JTForall vars t -> normalizeConstraints . (c : ) =<< lookupConstraintsList vr
+                  JTForall _ _ -> normalizeConstraints . (c : ) =<< lookupConstraintsList vr
 
                   JTFunc args res -> do
                          mapM_ (occursCheck ref) (res:args)
@@ -608,7 +608,7 @@ tryCloseFrozenVars = runReaderT (loop . tc_frozen =<< get) []
                | otherwise = go (either id id r : accum) rs
             go _ [] = Nothing
 
-      findLoop i [] = Nothing
+      findLoop _ [] = Nothing
 
       tryClose vr@(_,i) = do
         cl <- lift$ cannonicalizeConstraints =<< lookupConstraintsList vr
@@ -674,7 +674,7 @@ resolveTypeGen f typ = go typ
       checkRef x@(_, ref) = do
         vars <- tc_vars <$> get
         case M.lookup ref vars of
-          Just (SVType t) -> return Nothing
+          Just (SVType _) -> return Nothing
           _ -> return $ Just x
 
 resolveType = resolveTypeGen composOpM1
@@ -743,7 +743,7 @@ instantiateRigidScheme vrs t = evalStateT (go t) M.empty
     where
       schemeVars = S.fromList $ map snd vrs
       go :: JType -> StateT (Map Int JType) TMonad JType
-      go (JTFree vr@(mbName, ref))
+      go (JTFree vr@(_, ref))
           | ref `S.member` schemeVars = do
                        m <- get
                        case M.lookup ref m of
@@ -790,7 +790,7 @@ x <: y = do
     --above or below jtfrees ?
 
     -- v <: \/ a. t --> v <: t[a:=x], x not in conclusion
-    go xt yt@(JTForall vars t) = do
+    go xt (JTForall vars t) = do
            t' <- instantiateRigidScheme vars t
            go xt t'
            checkEscapedVars vars =<< resolveType xt
@@ -819,7 +819,7 @@ someUpperBound :: [JType] -> TMonad JType
 someUpperBound [] = return JTStat
 someUpperBound xs = do
   res <- newTyVar
-  b <- (mapM_ (<: res) xs >> return True) `catchError` \e -> return False
+  b <- (mapM_ (<: res) xs >> return True) `catchError` \_ -> return False
   if b then return res else return JTStat
 
 someLowerBound :: [JType] -> TMonad JType
@@ -844,7 +844,7 @@ instance JTypeCheck JExpr where
     typecheck (SelExpr e (StrI i)) =
         do et <- typecheck e
            case et of
-             (JTRecord t m) -> case M.lookup i m of
+             (JTRecord _ m) -> case M.lookup i m of
                                Just res -> return res
                                Nothing -> tyErr1 ("Record contains no field named " ++ show i) et -- record extension would go here
              (JTFree r) -> do
@@ -852,7 +852,7 @@ instance JTypeCheck JExpr where
                             addConstraint r (Sub (JTRecord res (M.singleton i res)))
                             return res
              _ -> tyErr1 "Cannot use record selector on this value" et
-    typecheck (IdxExpr e e1) = undefined --this is tricky
+    typecheck (IdxExpr _ _) = undefined --this is tricky
     typecheck (InfixExpr s e e1)
         | s `elem` ["-","/","*"] = setFixed JTNum >> return JTNum
         | s == "+" = setFixed JTNum >> return JTNum -- `orElse` setFixed JTStr --TODO: Intersection types
@@ -880,7 +880,7 @@ instance JTypeCheck JExpr where
                             typecheck e <<:> return JTBool
                             join $ liftA2 (\x y -> someUpperBound [x,y]) (typecheck e1) (typecheck e2)
 
-    typecheck (NewExpr e) = undefined --yipe
+    typecheck (NewExpr _) = undefined --yipe
 
     --when we instantiate a scheme, all the elements of the head
     --that are not in the tail are henceforth unreachable and can be closed
@@ -956,7 +956,7 @@ instance JTypeCheck JStat where
                             typecheck e <<:> return JTBool
                             typecheck s
     typecheck (ForInStat _ _ _ _) = undefined -- yipe!
-    typecheck (SwitchStat e xs d) = undefined -- check e, unify e with firsts, check seconds, take glb of seconds
+    typecheck (SwitchStat _ _ _) = undefined -- check e, unify e with firsts, check seconds, take glb of seconds
                                     --oh, hey, add typecase to language!?
     typecheck (TryStat _ _ _ _) = undefined -- should be easy
     typecheck (BlockStat xs) = do

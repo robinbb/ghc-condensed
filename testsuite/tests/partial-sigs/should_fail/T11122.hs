@@ -18,7 +18,7 @@ data Parser a
 instance Functor Parser where
   fmap = undefined
 
-many p = undefined
+many _ = undefined
 
 digit = undefined
 

@@ -43,7 +43,7 @@ AbsBinds [] []
                wrap: <>]
    Exported types: foo :: forall a b. C a b => a -> b -> a
                    [LclId]
-   Binds: foo x y
+   Binds: foo x _y
             = blah x
             where
                 AbsBinds [] []

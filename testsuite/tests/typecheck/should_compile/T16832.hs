@@ -28,7 +28,7 @@ class GDiff (gen :: Type -> Type)  where
 
 instance GDiff V1 where
   type GPatch V1 = V1
-  gdiff v1 _ = undefined
+  gdiff _ _ = undefined
 
 -- meta info, we simply tunnel through
 instance (GDiff f) => GDiff (M1 i t f)  where

@@ -41,7 +41,7 @@ main = do
       print $ sort [v0,v1,v2]
 
 swapN :: Word -> Word -> Ptr Word -> IO Word
-swapN 0 val ptr = return val
+swapN 0 val _ = return val
 swapN n val ptr = do
    val' <- swap ptr val
    swapN (n-1) val' ptr

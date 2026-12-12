@@ -22,7 +22,7 @@ modify :: (Unlift pattern) =>
    pattern ->
    (Unlifted pattern -> a) ->
    Exp (Tuple pattern) -> Exp (Plain a)
-modify p f = undefined
+modify _ _ = undefined
 
 
 data Atom a = Atom

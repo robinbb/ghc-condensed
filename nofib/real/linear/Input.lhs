@@ -106,7 +106,7 @@ file4 :: Int -> String
 file4  n = directory ++ "gcomp.mat" ++ (show n) ++ ".four"
 
 file5 :: Int -> String
-file5  n = directory ++ "gcomp.mat" ++ (show 2) ++ ".soln"
+file5  _ = directory ++ "gcomp.mat" ++ (show 2) ++ ".soln"
 
 file6 :: Int -> String
 file6  n = directory ++ "gcomp.mat" ++ (show n) ++ ".well"
@@ -118,7 +118,7 @@ resn = 11
 resm = 21
 resnm = resn * resm
 
-readmtx rtype x
+readmtx rtype _
       = map (map numval) (map f y)
         where
                y = if (rtype == 1) then drop 1 (lines ("abc"))
@@ -130,7 +130,7 @@ readmtx rtype x
                         take 15 (drop 16 y ) ,
                         take 15 (drop 31 y ) ,
                         take 15 (drop 46 y ) ]
-readsoln x
+readsoln _
       = map (map numval) (map f y)
         where  y = lines ("abc")
                f y   = [take 15 (drop 8  y ) ,
@@ -150,12 +150,12 @@ myreadmtx rtype x
                         take 15 (drop 31 y ) ,
                         take 15 (drop 46 y ) ]
 
-myread fname
+myread _
    = "abc"
 
 
 
-readsolnvect x
+readsolnvect _
     = collect_by4 (concat z)
       where z = map (map numval) (map f y)
             y = lines ("abc")
@@ -186,7 +186,7 @@ collect_by4 _ = error "collect_by4: unexpected argument"
 
 
 \begin{code}
-split m []        = []
+split _ []        = []
 split m xs        = (take m xs):(split m (drop m xs))
 splitmtx n m xs = split n (split m xs)
 \end{code}
@@ -309,7 +309,7 @@ wells :: Int -> Int
 wells 6 = 1
 wells 7 = 3
 wells 8 = 7
-wells n = 0
+wells _ = 0
 
 gvect :: Vector
 gvect = mkbigvec (rep resnm [1,1,1,1])
@@ -348,8 +348,8 @@ make_lmat lower ldiag mdiag udiag  upper
   ===========================================================
 
 \begin{code}
-x0 size = mkbigvec [ [0,0,0,0] | i<-[1..size*size]]
-x1 size = mkbigvec [ [1,1,1,1] | i<-[1..size*size]]
+x0 size = mkbigvec [ [0,0,0,0] | _<-[1..size*size]]
+x1 size = mkbigvec [ [1,1,1,1] | _<-[1..size*size]]
 
 a_easy size
    = if (size > 1) then blm size
@@ -435,7 +435,7 @@ blm_hard n
    = mksparse hard
      where
         hard = map (map f) (blm' n)
-        f (r,c,b) = if (r/=c) then (r,c,hard_off_block)
+        f (r,c,_) = if (r/=c) then (r,c,hard_off_block)
                     else  (r,c,hard_d_block)
 \end{code}
 

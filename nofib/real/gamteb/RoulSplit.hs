@@ -19,7 +19,7 @@ import Utils
 -- set new cell to 1 so next pass through tport is split, not roulet
 
 roulet :: Particle -> (Particle, [Stat], Bool)
-roulet (Part pos dir w e eIndx cell seed) =
+roulet (Part pos dir w e eIndx _ seed) =
 	if (r1 < 0.5)
 	    then -- not killed in russian roulette
 		(Part pos dir (2*w) e eIndx 1 seed',
@@ -36,7 +36,7 @@ roulet (Part pos dir w e eIndx cell seed) =
 -- set new cells to 2 so next pass through tport is roulet, not split
 
 split :: Particle -> (Particle, Particle)
-split (Part pos dir w e eIndx cell seed) =
+split (Part pos dir w e eIndx _ seed) =
 	(Part pos dir (0.5*w) e eIndx 2 seed1,
 	 Part pos dir (0.5*w) e eIndx 2 seed2)
 	where

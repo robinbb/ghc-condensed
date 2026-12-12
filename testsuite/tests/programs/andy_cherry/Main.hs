@@ -65,13 +65,13 @@
  interpArgs [] = interpArgs (words "-d pgn analgames.pgn")
  interpArgs files = interpArgs' OutputPGN (const True) files
 
- interpArgs' style fn ("-d":"pgn":xs)    = interpArgs' OutputPGN    fn xs
- interpArgs' style fn ("-d":"rawpgn":xs) = interpArgs' OutputRawPGN fn xs
- interpArgs' style fn ("-d":"play":xs)   = interpArgs' ViewGame     fn xs
- interpArgs' style fn ("-d":"parser":xs) = interpArgs' OutputParser fn xs
- interpArgs' style fn ("-d":"tex":xs)    = interpArgs' OutputTEX    fn xs
- interpArgs' style fn ("-d":"head":xs)   = interpArgs' OutputHeader fn xs
- interpArgs' style fn ("-g":range:xs) 
+ interpArgs' _ fn ("-d":"pgn":xs)    = interpArgs' OutputPGN    fn xs
+ interpArgs' _ fn ("-d":"rawpgn":xs) = interpArgs' OutputRawPGN fn xs
+ interpArgs' _ fn ("-d":"play":xs)   = interpArgs' ViewGame     fn xs
+ interpArgs' _ fn ("-d":"parser":xs) = interpArgs' OutputParser fn xs
+ interpArgs' _ fn ("-d":"tex":xs)    = interpArgs' OutputTEX    fn xs
+ interpArgs' _ fn ("-d":"head":xs)   = interpArgs' OutputHeader fn xs
+ interpArgs' style _ ("-g":range:xs) 
        = interpArgs' style (changeFn (parse range)) xs
     where
        changeFn (Digit n:Line:Digit m:r) x = moreChangeFn r x || x >= n && x <= m 
@@ -92,7 +92,7 @@
        rangeError = error ("incorrect -g option (" ++ range ++ ")\n")
 
  interpArgs' style fn [file] = (style,fn,file)
- interpArgs' style fn args = error ("bad args: " ++ unwords args)
+ interpArgs' _ _ args = error ("bad args: " ++ unwords args)
 
  data Tok 
        = Digit Int             -- n
@@ -162,22 +162,22 @@
        printQuantums ps = concat . fst . mapAccumL printQuantum ps
 
        printQuantum :: PrintState -> Quantum -> ([String],PrintState)
-       printQuantum (pnt,mv) (QuantumMove move ch an brd) =
+       printQuantum (pnt,mv) (QuantumMove move ch _ _) =
                ([printMoveNumber pnt mv ++ move ++ ch],(False,incMove mv))
-       printQuantum (pnt,mv) (QuantumNAG i) = 
+       printQuantum (_,mv) (QuantumNAG i) = 
                if detail
                then (["$" ++ show i],(False,mv))
                else ([],(False,mv))
-       printQuantum (pnt,mv) (QuantumComment comms) = 
+       printQuantum (_,mv) (QuantumComment comms) = 
                if detail
                then ("{" : comms ++ ["}"],(True,mv))
                else ([],(False,mv))
-       printQuantum (pnt,mv) (QuantumAnalysis anal) = 
+       printQuantum (_,mv) (QuantumAnalysis anal) = 
                if detail
                then ("(" : printQuantums (True,decMove mv) anal ++ [")"],
                        (True,mv))
                else ([],(False,mv))
-       printQuantum (pnt,mv) (QuantumResult str) = ([str],(True,mv))
+       printQuantum (_,mv) (QuantumResult str) = ([str],(True,mv))
        printQuantum _ _ = error "PANIC: strange Quantum"
 
        printGame :: RealGame -> [String]
@@ -188,7 +188,7 @@
 
 
  printHeadGame :: RealGame -> [String]
- printHeadGame (Game tags qu) = [
+ printHeadGame (Game tags _) = [
        rjustify 4 gameno ++ " " ++
        take 20 (rjustify 20 white) ++ " - " ++ 
        take 20 (ljustify 20 black) ++ " " ++ 
@@ -208,7 +208,7 @@
 
 
  interactViewer :: String -> RealGame -> String
- interactViewer stdin (Game tags qu) = replayQ qu (lines stdin)
+ interactViewer stdin (Game _ qu) = replayQ qu (lines stdin)
 
  replayQ (QuantumMove _ _ _ brd:rest) std_in 
        = "\027[H" ++ userFormat brd ++ waitQ rest std_in
@@ -218,6 +218,6 @@
  waitQ game std_in = ">>" ++ 
     (case std_in of
        [] -> ""
-       (q:qs) -> replayQ game qs)
+       (_:qs) -> replayQ game qs)
 
 

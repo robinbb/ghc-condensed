@@ -16,8 +16,8 @@ f2 = \case (x:xs) -> xs ++ [ x :: a ]
 isSafe alts = isSafeAlts alts
 
 isSafeAlts :: forall m . Int -> m Int
-isSafeAlts x = error "urk"
+isSafeAlts _ = error "urk"
   where
     _isSafeAlt :: Int -> m Int
-    _isSafeAlt alt = isSafe `seq` error "urk"
+    _isSafeAlt _ = isSafe `seq` error "urk"
 

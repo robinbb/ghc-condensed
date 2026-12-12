@@ -32,7 +32,7 @@ import BarakiMeet
 --
 bcEApp_d :: DRRSubst -> DExpr -> Domain
 
-bcEApp_d rho DXTwo
+bcEApp_d _ DXTwo
    = Two
 bcEApp_d rho (DXLift1 dxs)
    = Lift1 (map (bcEApp_d rho) dxs)
@@ -48,19 +48,19 @@ bcEApp_d rho (DXVar alpha)
 --
 bcEApp :: DRRSubst -> DExpr -> Route -> Route
 
-bcEApp rho DXTwo Zero
+bcEApp _ DXTwo Zero
    = Zero
-bcEApp rho DXTwo One
+bcEApp _ DXTwo One
    = One
 
-bcEApp rho (DXLift1 dxs) Stop1
+bcEApp _ (DXLift1 _) Stop1
    = Stop1
 bcEApp rho (DXLift1 dxs) (Up1 rs)
    = Up1 (myZipWith2 (bcEApp rho) dxs rs)
 
-bcEApp rho (DXLift2 dxs) Stop2
+bcEApp _ (DXLift2 _) Stop2
    = Stop2
-bcEApp rho (DXLift2 dxs) Up2
+bcEApp _ (DXLift2 _) Up2
    = Up2
 bcEApp rho (DXLift2 dxs) (UpUp2 rs)
    = UpUp2 (myZipWith2 (bcEApp rho) dxs rs)
@@ -92,9 +92,9 @@ bcEdotF :: DRRSubst ->   -- binds domain variables to Points
 
 
 bcEdotF
-     rho
+     _
      DXTwo
-   d@(Func _ Two)
+   (Func _ Two)
    f@(RepTwo _)
    = f
 
@@ -102,8 +102,8 @@ bcEdotF
 bcEdotF
      rho
      (DXLift1 dxs)
-   d@(Func dss (Lift1 dts))
-   f@(Rep1 lf hfs)
+   (Func dss (Lift1 dts))
+   (Rep1 lf hfs)
    = let hf_domains = map (avUncurry dss) dts
          new_hfs = myZipWith3 (bcEdotF rho) dxs hf_domains hfs
      in
@@ -113,8 +113,8 @@ bcEdotF
 bcEdotF
      rho
      (DXLift2 dxs)
-   d@(Func dss (Lift2 dts))
-   f@(Rep2 lf mf hfs)
+   (Func dss (Lift2 dts))
+   (Rep2 lf mf hfs)
    = let hf_domains = map (avUncurry dss) dts
          new_hfs = myZipWith3 (bcEdotF rho) dxs hf_domains hfs
      in
@@ -124,7 +124,7 @@ bcEdotF
 bcEdotF
      rho
      (DXVar alpha)
-   d@(Func ds2 Two)
+   (Func ds2 Two)
    f@(RepTwo f1f0)
    = let f_top      = avTopR_aux_2 ds2
          f_top_rep  = RepTwo f_top
@@ -169,7 +169,7 @@ bcFdotC :: DRRSubst ->   -- binds domain variables to Points
            Rep ->        -- representation of "f"
            Rep           -- representation of "f.[c1 ... cn]"
 
-bcFdotC rho dxs newDs (Func dss dt) rep
+bcFdotC rho dxs newDs (Func _ _) rep
    = let new_rep = bcApplyF0 eapp_pt newDs rep
          eapp_pt (MkFrel fels)
            = MkFrel (myZipWith2 (bcEApp rho) dxs fels)
@@ -212,7 +212,7 @@ bcApplyF0_2 :: (FrontierElem -> FrontierElem) ->
                Frontier ->
                Frontier
 
-bcApplyF0_2 f dss fr@(Min1Max0 ar f1 f0)
+bcApplyF0_2 f _ (Min1Max0 ar _ f0)
    = let new_f0 = map f f0
          new_f1 = []
      in
@@ -235,7 +235,7 @@ bcEdotFdotC :: DRRSubst ->  -- binds domain variables to Points
                [DExpr] ->   -- source domain functors, "F[c1 ... cn]"
                Route
 
-bcEdotFdotC rho g_e fDomain@(Func fds fdt) f f_cs
+bcEdotFdotC rho g_e fDomain@(Func _ fdt) f f_cs
    = let f_dot_c         = bcFdotC rho f_cs newDs fDomain f
          newDs           = map (bcEApp_d rho) f_cs
          fd_dot_c        = Func newDs fdt
@@ -247,9 +247,9 @@ bcEdotFdotC _ _ _ _ _ = error "bcEdotFdotC: unexpected arguments"
 
 -- ==========================================================--
 --
-bcGetR (d, r, t) = r
-bcGetD (d, r, t) = d
-bcGetT (d, r, t) = t
+bcGetR (_, r, _) = r
+bcGetD (d, _, _) = d
+bcGetT (_, _, t) = t
 
 
 -- =========================================================--
@@ -284,7 +284,7 @@ bcMakeInstance
       use_baraki
       threshold
       s_or_l
-      simplest_dirty@(DXFunc args_f_functors_dirty result_g_functor_dirty)
+      simplest_dirty@(DXFunc _ _)
       rho_d
       f@(Rep fRep)
   = let
@@ -409,8 +409,8 @@ bcMakeInstance
 -- is really worth bothering with.    --
 ----------------------------------------
 bcMakeInstance
-      use_baraki
-      threshold
+      _
+      _
       s_or_l
       simplest
       rho_d

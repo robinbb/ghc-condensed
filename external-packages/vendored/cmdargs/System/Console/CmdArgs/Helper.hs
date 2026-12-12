@@ -54,7 +54,7 @@ execute
     -> Mode a -- ^ Mode to run remotely
     -> [String] -- ^ Initial set of command line flags (not supported by all helpers)
     -> IO (Either String [String]) -- ^ Either an error message, or a list of flags to use
-execute cmd mode args
+execute cmd mode _
     | "echo" == takeWhile (not . isSpace) cmd = return $ Right $ splitArgs $ drop 4 cmd
     | otherwise = withBuffering stdout NoBuffering $ do
         (Just hin, Just hout, _, _) <- createProcess (shell cmd){std_in=CreatePipe, std_out=CreatePipe}

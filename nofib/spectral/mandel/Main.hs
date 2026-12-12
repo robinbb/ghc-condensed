@@ -37,7 +37,7 @@ instance NFData PixMap where
 main = replicateM_ 100 $ do
   hSetBinaryMode stdout True
   [minx,miny,maxx,maxy,_,_,_]     <- map read <$> getArgs
-  [_,_,_,_,screenX,screenY,limit] <- map read <$> getArgs
+  [_,_,_,_,screenX,screenY,_] <- map read <$> getArgs
   [_,_,_,_,_,_,limit]             <- map read <$> getArgs
   -- print (mandelset minx miny maxx maxy screenX screenY limit)
   rnf (mandelset minx miny maxx maxy screenX screenY limit) `seq` return ()

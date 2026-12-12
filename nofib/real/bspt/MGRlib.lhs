@@ -121,5 +121,5 @@
         writeVert: Print a String vertically downwards.
 
 > writeVert :: (Int,Int) -> [String] -> String
-> writeVert (x,y) [] = []
+> writeVert (_,_) [] = []
 > writeVert (x,y) (a:l) = printOver x y a ++ writeVert (x,(y+11)) l

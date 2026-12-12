@@ -11,10 +11,10 @@ class C a => B a where
   b :: a -> () 
 
 instance C [a] where 
-  c x = () 
+  c _ = () 
 
 instance {- silent: C [(a,b)] => -} B [(a,b)] where 
-  b x = c [(undefined,undefined)]
+  b _ = c [(undefined,undefined)]
   -- We get wanted: C [(gamma, delta)], 
   -- and gamma,delta are unconstrained
   -- We can apply the C [a] instance without difficulty, but

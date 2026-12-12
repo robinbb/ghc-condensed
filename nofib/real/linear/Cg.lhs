@@ -104,7 +104,7 @@ cgiters scale precond a0 b0
 
 
 showcg_state :: Vector -> Cg_state -> [Char]
-showcg_state soln (Cg_stateC x r p q cnt)
+showcg_state soln (Cg_stateC x r _ _ cnt)
    = rjustify  5 (show cnt) ++ (spaces 4) ++
      rjustify 25 (show (norm err)) ++ (spaces 3) ++
      rjustify 25 (show (norm r)) ++ "\n"

@@ -463,7 +463,7 @@ addCompletionPrim (CompletionEnv rpc) (Completion replacement display help) dele
 -- but if it returns 'False' an effort should be made to return from the completer
 -- callback without adding more completions.
 addCompletions :: CompletionEnv -> [Completion] -> IO Bool
-addCompletions compl [] = return True
+addCompletions _ [] = return True
 addCompletions compl (c:cs)
   = do continue <- addCompletion compl c
        if (continue) 
@@ -664,7 +664,7 @@ makeCHighlighter (Just highlighter)
   = ic_make_highlight_fun wrapper
   where 
     wrapper :: Ptr IcHighlightEnv -> CString -> Ptr () -> IO ()
-    wrapper henv cinput carg
+    wrapper henv cinput _
       = do input <- peekUTF8String0 cinput
            highlighter (HighlightEnv henv) input
 

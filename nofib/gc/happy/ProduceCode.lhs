@@ -43,12 +43,12 @@ Produce the complete output file.
 
 > produceParser (Grammar
 >		{ productions = prods
->		, lookupProdNo = lookupProd
->		, lookupProdsOfName = lookupProdNos
+>		, lookupProdNo = _
+>		, lookupProdsOfName = _
 >		, non_terminals = nonterms
 >		, terminals = terms
 >		, types = nt_types
->		, token_names = names
+>		, token_names = _
 >		, first_nonterm = first_nonterm
 >		, eof_term = eof
 >		, first_term = fst_term
@@ -203,14 +203,14 @@ based parsers -- types aren't as important there).
 >     . result
 >     . str "\n\n"
 >     . interleave' ",\n "
->             [ mkActionName i | (i,action) <- zip [ 0 :: Int .. ]
+>             [ mkActionName i | (i,_) <- zip [ 0 :: Int .. ]
 >                                             (assocs action) ]
 >     . str " :: " . str monad_context . str " => "
 >     . intMaybeHash
 >     . str " -> HappyReduction (" . str monad_tycon . str ")\n\n"
 >     . interleave' ",\n "
 >             [ mkReduceFun i |
->                     (i,action) <- zip [ n_starts :: Int .. ]
+>                     (i,_) <- zip [ n_starts :: Int .. ]
 >                                       (drop n_starts prods) ]
 >     . str " :: " . str monad_context . str " => HappyReduction (" . str monad_tycon . str ")\n\n"
 
@@ -496,7 +496,7 @@ machinery to discard states in the parser...
 >
 >	where gotos = goto ! state
 >
->	      produceActions (t, LR'Fail{-'-}) = id
+>	      produceActions (_, LR'Fail{-'-}) = id
 >	      produceActions (t, action@(LR'Reduce{-'-} _ _))
 >	      	 | action == default_act = id
 >		 | otherwise = actionFunction t
@@ -508,7 +508,7 @@ machinery to discard states in the parser...
 >	      produceGotos (t, Goto i)
 >	        = actionFunction t
 >		. str "happyGoto " . mkActionName i . str "\n"
->	      produceGotos (t, NoGoto) = id
+>	      produceGotos (_, NoGoto) = id
 >
 >	      actionFunction t
 >	      	= mkActionName state . strspace
@@ -631,7 +631,7 @@ outlaw them inside { }
 >			[ (a, fn a b) | (a, b) <- assocs nt_types ]
 >     where
 >	fn n Nothing = n
->	fn n (Just a) = case lookup a assoc_list of
+>	fn _ (Just a) = case lookup a assoc_list of
 >			  Just v -> v
 >			  Nothing -> error ("cant find an item in list")
 >	assoc_list = [ (b,a) | (a, Just b) <- assocs nt_types ]
@@ -736,7 +736,7 @@ compatibility) is not passed the current token.
 >	= interleave "\n\n" (map produceEntry (zip starts [0..]))
 >       . if null attributes then id else produceAttrEntries starts
 
->    produceEntry ((name, start_nonterm, accept_nonterm, _partial), no)
+>    produceEntry ((name, _, accept_nonterm, _partial), no)
 >       = (if null attributes then str name else str "do_" . str name)
 >	. maybe_tks
 >	. str " = "
@@ -842,7 +842,7 @@ vars used in this piece of code.
 > mkAction LR'Fail 	 	= str "happyFail"
 > mkAction LR'MustFail 	 	= str "happyFail"
 > mkAction (LR'Reduce i _) 	= str "happyReduce_" . shows i
-> mkAction (LR'Multiple as a)	= mkAction a
+> mkAction (LR'Multiple _ a)	= mkAction a
 
 > mkActionName i		= str "action_" . shows i
 
@@ -1047,7 +1047,7 @@ See notes under "Action Tables" above for some subtleties in this function.
 >	= fit_all entries 0 1
 >   where
 >
->	 fit_all [] max_off fst_zero = return max_off
+>	 fit_all [] max_off _ = return max_off
 >	 fit_all (s:ss) max_off fst_zero = do
 >	   (off, new_max_off, new_fst_zero) <- fit s max_off fst_zero
 >	   ss' <- same_states s ss off
@@ -1057,7 +1057,7 @@ See notes under "Action Tables" above for some subtleties in this function.
 >	 -- try to merge identical states.  We only try the next state(s)
 >	 -- in the list, but the list is kind-of sorted so we shouldn't
 >	 -- miss too many.
->	 same_states s [] off = return []
+>	 same_states _ [] _ = return []
 >	 same_states s@(_,_,_,_,_,acts) ss@((e,no,_,_,_,acts'):ss') off
 >	   | acts == acts' = do writeArray (which_off e) no off
 >				same_states s ss' off
@@ -1071,7 +1071,7 @@ See notes under "Action Tables" above for some subtleties in this function.
 >	 -- entry in the table (used to speed up the lookups a bit).
 >	 fit (_,_,_,_,_,[]) max_off fst_zero = return (0,max_off,fst_zero)
 >
->	 fit (act_or_goto, state_no, deflt, _, _, state@((t,_):_))
+>	 fit (act_or_goto, state_no, _, _, _, state@((t,_):_))
 >	    max_off fst_zero = do
 >		 -- start at offset 1 in the table: all the empty states
 >		 -- (states with just a default reduction) are mapped to
@@ -1114,19 +1114,19 @@ slot is free or not.
 
 
 > fits :: Int -> [(Int,Int)] -> STUArray s Int Int -> ST s Bool
-> fits off [] table = return True
+> fits _ [] _ = return True
 > fits off ((t,_):rest) table = do
 >   i <- readArray table (off+t)
 >   if i /= -1 then return False
 >	       else fits off rest table
 
-> addState off table check [] = return ()
+> addState _ _ _ [] = return ()
 > addState off table check ((t,val):state) = do
 >    writeArray table (off+t) val
 >    writeArray check (off+t) t
 >    addState off table check state
 
-> notFail (t,LR'Fail) = False
+> notFail (_,LR'Fail) = False
 > notFail _           = True
 
 > findFstFreeSlot :: STUArray s Int Int -> Int -> ST s Int
@@ -1151,7 +1151,7 @@ slot is free or not.
 
 > type_param :: Int -> Maybe String -> ShowS
 > type_param n Nothing   = char 't' . shows (n :: Int)
-> type_param n (Just ty) = brack ty
+> type_param _ (Just ty) = brack ty
 
 > specReduceFun 	= (<= (3 :: Int))
 

@@ -3,4 +3,4 @@ data LList t = Nill | Conss t (LList t)
 data BBool = TTrue | FFalse
 
 f Nill = TTrue
-f (Conss a as) = FFalse
+f (Conss _ _) = FFalse

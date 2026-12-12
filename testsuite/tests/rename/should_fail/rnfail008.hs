@@ -13,7 +13,7 @@ instance K Int where
         op2 x   = x
 
 instance K Bool where
-        op1 a b = a
+        op1 a _ = a
         -- Pick up the default decl for op2
 
 instance K [a] where

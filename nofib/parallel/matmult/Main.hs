@@ -95,7 +95,7 @@ prMM' (c,mt) = [[prVV f c | c <- mt]|f <-c]
 prVV :: Vector -> Vector -> Int
 prVV f c = sum (zipWith (*) f c)
 
-shiftRight c [] = []
+shiftRight _ [] = []
 shiftRight c (xs:xss) = (xs2++xs1):shiftRight (c-1) xss
  where (xs1,xs2) = splitAt c xs
 
@@ -183,7 +183,7 @@ foldl1' f (x:xs) = foldl' f x xs
 foldl1' _ _ = error "foldl1': unexpected arguments"
 
 foldl'           ::  NFData a => (a -> b -> a) -> a -> [b] -> a
-foldl' f a []     = a
+foldl' _ a []     = a
 foldl' f a (x:xs) = -- whnf, not enough( (foldl' f) $! (f a x)) xs
 		    let first = f a x
 		    in rnf first `seq` foldl' f first xs

@@ -13,7 +13,7 @@ import Data.Kind
 import Data.Proxy
 
 convert :: (AllEq xs ys) => Proxy xs -> Proxy ys
-convert p = Proxy
+convert _ = Proxy
 
 -- Works with ghc up to 9.0. Fails with ghc 9.2.
 test :: Proxy '[Char, Bool] -> ()

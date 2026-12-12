@@ -22,7 +22,7 @@ import System.Environment
 import Simple.SourcePlugin (plugin)
 
 main = do
-  libdir:args <- getArgs
+  libdir:_ <- getArgs
   defaultErrorHandler defaultFatalMessager defaultFlushOut $ do
     runGhc (Just libdir) $ do
       dflags <- getSessionDynFlags

@@ -746,61 +746,61 @@ readInt :: String -> Maybe (Int, String)
 readInt xs = case readInteger xs of
   Just (y, zs)
     | y' <- fromInteger y, toInteger y' == y -> Just (y', zs)
-  otherwise -> Nothing
+  _ -> Nothing
 
 readWord :: String -> Maybe (Word, String)
 readWord xs = case readIntegerUnsigned xs of
   Just (y, zs)
     | y' <- fromInteger y, toInteger y' == y -> Just (y', zs)
-  otherwise -> Nothing
+  _ -> Nothing
 
 readInt8 :: String -> Maybe (Int8, String)
 readInt8 xs = case readInteger xs of
   Just (y, zs)
     | y' <- fromInteger y, toInteger y' == y -> Just (y', zs)
-  otherwise -> Nothing
+  _ -> Nothing
 
 readWord8 :: String -> Maybe (Word8, String)
 readWord8 xs = case readIntegerUnsigned xs of
   Just (y, zs)
     | y' <- fromInteger y, toInteger y' == y -> Just (y', zs)
-  otherwise -> Nothing
+  _ -> Nothing
 
 readInt16 :: String -> Maybe (Int16, String)
 readInt16 xs = case readInteger xs of
   Just (y, zs)
     | y' <- fromInteger y, toInteger y' == y -> Just (y', zs)
-  otherwise -> Nothing
+  _ -> Nothing
 
 readWord16 :: String -> Maybe (Word16, String)
 readWord16 xs = case readIntegerUnsigned xs of
   Just (y, zs)
     | y' <- fromInteger y, toInteger y' == y -> Just (y', zs)
-  otherwise -> Nothing
+  _ -> Nothing
 
 readInt32 :: String -> Maybe (Int32, String)
 readInt32 xs = case readInteger xs of
   Just (y, zs)
     | y' <- fromInteger y, toInteger y' == y -> Just (y', zs)
-  otherwise -> Nothing
+  _ -> Nothing
 
 readWord32 :: String -> Maybe (Word32, String)
 readWord32 xs = case readIntegerUnsigned xs of
   Just (y, zs)
     | y' <- fromInteger y, toInteger y' == y -> Just (y', zs)
-  otherwise -> Nothing
+  _ -> Nothing
 
 readInt64 :: String -> Maybe (Int64, String)
 readInt64 xs = case readInteger xs of
   Just (y, zs)
     | y' <- fromInteger y, toInteger y' == y -> Just (y', zs)
-  otherwise -> Nothing
+  _ -> Nothing
 
 readWord64 :: String -> Maybe (Word64, String)
 readWord64 xs = case readIntegerUnsigned xs of
   Just (y, zs)
     | y' <- fromInteger y, toInteger y' == y -> Just (y', zs)
-  otherwise -> Nothing
+  _ -> Nothing
 
 readInteger :: String -> Maybe (Integer, String)
 readInteger ('+' : xs) = readIntegerUnsigned xs
@@ -816,7 +816,7 @@ readNatural xs = case readIntegerUnsigned xs of
 readIntegerUnsigned :: String -> Maybe (Integer, String)
 readIntegerUnsigned xs = case readMaybe ys of
   Just y -> Just (y, zs)
-  otherwise -> Nothing
+  _ -> Nothing
   where
     (ys, zs) = span isDigit xs
 #endif

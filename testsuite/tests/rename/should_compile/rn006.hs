@@ -10,5 +10,5 @@ i x = j x x
 g x y = h x x y
 j x y = k x x y
 
-h x y z = f z
-k x y z = i z
+h _ _ z = f z
+k _ _ z = i z

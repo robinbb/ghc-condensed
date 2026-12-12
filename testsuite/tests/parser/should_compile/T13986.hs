@@ -7,5 +7,5 @@ import Prelude (error)
 
 import Data.Bool (Bool(True))
 
-foo x₁@True = 10
+foo True = 10
 foo _ = error "foo: unexpected argument"

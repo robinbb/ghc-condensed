@@ -10,7 +10,7 @@ import Text.Show (Show(show))
 import Data.Proxy
 
 data T a
-instance Show (T a) where { show x = "no" }
+instance Show (T a) where { show _ = "no" }
 
 foo :: forall f c. (forall a. c a => Show (f a)) => Proxy c -> f Int -> Int
 foo = foo

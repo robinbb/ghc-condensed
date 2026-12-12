@@ -5,7 +5,7 @@ import Data.Int (Int)
 import Prelude (Num((+)), error)
 
 f :: forall a. a -> forall b. b -> Int
-f x = error "urk"
+f _ = error "urk"
 
 -- Both these should be ok, but an early GHC 6.6 failed
 

@@ -34,9 +34,9 @@ domEnv env            =   domFM (rep env)
 freeTVarEnv           ::  Env -> [TVarId]
 freeTVarEnv env       =   concat (map freeTVarPoly (ranFM (rep env)))
 instance  Read Env  where
-      readsPrec d  =  readsEnv
+      readsPrec _  =  readsEnv
 instance  Show Env  where
-      showsPrec d  =  showsEnv
+      showsPrec _  =  showsEnv
 readsEnv              :: Parses Env
 readsEnv              =  listP readsPair `eachP` makeEnv
 readsPair             :: Parses (VarId, PolyType)

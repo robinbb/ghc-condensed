@@ -29,15 +29,15 @@ f [InlPrag=[2]] :: Int -> (Int, Int) -> Bool
  Unf=Unf{Src=StableSystem, TopLvl=True,
          Value=True, ConLike=True, WorkFree=True, Expandable=True,
          Guidance=ALWAYS_IF(arity=2,unsat_ok=True,boring_ok=False)
-         Tmpl= \ (ds [Occ=Once1!] :: Int) (x [Occ=Once1!] :: (Int, Int)) ->
+         Tmpl= \ (ds [Occ=Once1!] :: Int) (_x [Occ=Once1!] :: (Int, Int)) ->
                  case ds of { I# ww [Occ=Once1!] ->
                  case ww of wild1 [Occ=Once1] {
                    __DEFAULT ->
-                     case x of { (a [Occ=Once1], b [Occ=Once1!]) ->
+                     case _x of { (_a [Occ=Once1], b [Occ=Once1!]) ->
                      case b of { I# ds1 [Occ=Once1!] ->
                      case ds1 of wild4 [Occ=Once1] {
                        __DEFAULT ->
-                         case T4908.f_$s$wf (-# wild1 1#) a wild4 of { (# #) ->
+                         case T4908.f_$s$wf (-# wild1 1#) _a wild4 of { (# #) ->
                          GHC.Internal.Types.True
                          };
                        0# -> GHC.Internal.Types.True
@@ -47,15 +47,15 @@ f [InlPrag=[2]] :: Int -> (Int, Int) -> Bool
                    0# -> GHC.Internal.Types.True
                  }
                  }}]
-f = \ (ds :: Int) (x :: (Int, Int)) ->
+f = \ (ds :: Int) (_x :: (Int, Int)) ->
       case ds of { I# ww ->
       case ww of wild1 {
         __DEFAULT ->
-          case x of { (a, b) ->
+          case _x of { (_a, b) ->
           case b of { I# ds1 ->
           case ds1 of wild4 {
             __DEFAULT ->
-              case T4908.f_$s$wf (-# wild1 1#) a wild4 of { (# #) ->
+              case T4908.f_$s$wf (-# wild1 1#) _a wild4 of { (# #) ->
               GHC.Internal.Types.True
               };
             0# -> GHC.Internal.Types.True

@@ -18,7 +18,7 @@ $(
         foo :: Int -> Int
         foo x
          | x == 5 = 6
-        foo x = 7
+        foo _ = 7
       |]
  )
 

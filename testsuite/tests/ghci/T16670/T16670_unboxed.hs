@@ -13,4 +13,4 @@ module T16670_unboxed where
 data UnboxedTupleData = MkUTD (# (),() #)
 
 doThings :: UnboxedTupleData -> ()
-doThings (MkUTD t) = ()
+doThings (MkUTD _) = ()

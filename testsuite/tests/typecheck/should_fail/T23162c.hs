@@ -12,7 +12,7 @@ type family Bak a = r | r -> a where
      Bak a    = a
 
 eq :: a -> a -> ()
-eq x y = ()
+eq _ _ = ()
 
 bar :: (c->()) -> ()
 bar =  bar

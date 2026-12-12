@@ -23,7 +23,7 @@ type instance TF A = Char
 type instance TF B = Bool
 
 tf :: forall a b. (b ~ TF a,C b) => a -> String
-tf a = c (undefined:: b) 
+tf _ = c (undefined:: b) 
 
 tfa = tf A
 tfb = tf B
@@ -34,7 +34,7 @@ instance FD A Char
 instance FD B Bool
 
 fd :: forall a b. (FD a b,C b) => a -> String
-fd a = c (undefined:: b) 
+fd _ = c (undefined:: b) 
 
 fda = fd A
 fdb = fd B

@@ -91,15 +91,15 @@ lazySort      l = lazyQsort (<=) l []
 
 -- lazyQsort is stable and does not concatenate.
 lazyQsort :: (a -> a -> Bool) -> [a] -> [a] -> [a]
-lazyQsort le []     r = r
-lazyQsort le [x]    r = x:r
+lazyQsort _ []     r = r
+lazyQsort _ [x]    r = x:r
 lazyQsort le (x:xs) r = qpart le x xs [] [] r
 
 -- rlazyQsort is as lazyQsort but anti-stable,
 -- i.e. reverses equal elements.
 rlazyQsort :: (a -> a -> Bool) -> [a] -> [a] -> [a]
-rlazyQsort  le []     r = r
-rlazyQsort le [x]    r = x:r
+rlazyQsort  _ []     r = r
+rlazyQsort _ [x]    r = x:r
 rlazyQsort  le (x:xs) r = rqpart le x xs [] [] r
 
 -- qpart partitions and sorts the sublists

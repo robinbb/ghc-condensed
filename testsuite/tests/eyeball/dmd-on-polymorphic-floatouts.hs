@@ -5,7 +5,7 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 foo ys = foldr (\x xs -> x : reverse xs) [] ys
 
-result xs =
+result _ =
     let stuff = [1, 1, 1, 1, 1, 1]
     in foo (reverse stuff)
 

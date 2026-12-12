@@ -18,11 +18,11 @@ data Dir = R | D | L | U deriving (Show, Eq, Enum)
 type Spiral = ([[Int]], Int, Dir) -- (rows, current row, next direction)
 
 rows :: Spiral -> [[Int]]
-rows (rs, i, d) = rs
+rows (rs, _, _) = rs
 currentrow :: Spiral -> Int
-currentrow (rs, i, d) = i
+currentrow (_, i, _) = i
 nextdir :: Spiral -> Dir
-nextdir (rs, i, d) = d
+nextdir (_, _, d) = d
 
 getrow :: Int -> [[Int]] -> Maybe [Int]
 getrow i sp = if i < 0 || i >= length sp then Nothing else Just (sp!!i)
@@ -69,10 +69,10 @@ insertrow i r rs = if i == -1 then r:rs else front++[r]++back
           back = if null rest then [] else maybe (error "tail: empty list") NE.tail (NE.nonEmpty rest)
 
 printSpiral :: Spiral -> IO ()
-printSpiral (sp, i, d) = putStrLn (concat $ intersperse "\n" (map show sp))
+printSpiral (sp, _, _) = putStrLn (concat $ intersperse "\n" (map show sp))
 
 sumdiags :: Spiral -> Int
-sumdiags (sp, i, d) = (sumdiags' 0 0 (+1)) + (sumdiags' 0 end (subtract 1)) - centre
+sumdiags (sp, _, _) = (sumdiags' 0 0 (+1)) + (sumdiags' 0 end (subtract 1)) - centre
     where row1 = sp!!0
           end = length row1 - 1
           halfx = (length row1 `div` 2)

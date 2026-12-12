@@ -201,7 +201,7 @@ x_multi_get_arg x_get_fn
 x_multi_get_i_args :: (Xin -> Xst ( MayBe b c )) -> Int -> Xin
 						-> Xst ( MayBe [b] c )
 
-x_multi_get_i_args x_get_fn 0 = reTurn []
+x_multi_get_i_args _ 0 = reTurn []
 
 x_multi_get_i_args x_get_fn i
 	= x_get_fn 			     /.:>/
@@ -481,7 +481,7 @@ x_get_num ( msc : lsc : ist , rsps )
 
 x_set_full :: [Int] -> String -> String -> Xio_fn
 
-x_set_full (i:int) title display
+x_set_full (i:_) title display
 	= x_send x_set_full_esc_seq                    ...
           x_send_argL [show i, title, display]
 x_set_full _ _ _ = error "x_set_full: unexpected arguments"

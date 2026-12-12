@@ -13,5 +13,5 @@ foo :: a
 foo = case Pair () () of
    -- this works:
 --   case Pair () () :: Pair ((), ()) of
-        Pair x y -> undefined
+        Pair _ _ -> undefined
 

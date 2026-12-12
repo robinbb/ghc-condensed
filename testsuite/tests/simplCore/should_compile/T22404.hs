@@ -6,7 +6,7 @@ import Prelude (error)
 {-# NOINLINE foo #-}
 foo :: [a] -> (a,a)
 foo [x,y]  = (x,y)
-foo (x:xs) = foo xs
+foo (_:xs) = foo xs
 foo _ = error "foo: unexpected argument"
 
 data T = A | B | C | D
@@ -21,12 +21,12 @@ data T = A | B | C | D
 f x xs = let v = foo xs in
 
          let {-# NOINLINE j #-}
-             j True  = case v of (a,b) -> a
-             j False = case v of (a,b) -> b
+             j True  = case v of (a,_) -> a
+             j False = case v of (_,b) -> b
          in
 
          case x of
             A -> j True
             B -> j False
-            C -> case v of (a,b) -> b
+            C -> case v of (_,b) -> b
             D -> x

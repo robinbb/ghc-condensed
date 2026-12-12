@@ -69,6 +69,6 @@ compear env p (Var x) =
 -- equal to `the animal eats X', then there would be no solution for X,
 -- indicating some sort of logical error.
 
-occurs v (Term x ps) = or [occurs v p | p<-ps]
+occurs v (Term _ ps) = or [occurs v p | p<-ps]
 occurs (Var y) (Var x) = y == x
-occurs p (Var x) = False
+occurs _ (Var _) = False

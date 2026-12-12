@@ -53,7 +53,7 @@ evaluateThunks arr idxs = do
     forever $ do
         yield
         -- putStr "." >> hFlush stdout
-        forM [0..5000::Int] $ \j -> do
+        forM [0..5000::Int] $ \_ -> do
             forM_ idxs $ \i -> do
                 !g <- readSmallArray arr i
                 seq (g i) (pure ())

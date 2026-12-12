@@ -41,7 +41,7 @@ shiftr x xs = [x] ++ maybe (error "init: empty list") NE.init (NE.nonEmpty xs)
 shiftl x xs = maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs) ++ [x]
 shift x xs = zip3 (shiftr x xs) xs (shiftl x xs)
 
-copy 0 x = []
+copy 0 _ = []
 copy n x = x : copy (n-1) x
 
 -- Displaying one generation

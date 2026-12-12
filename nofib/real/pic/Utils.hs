@@ -80,7 +80,7 @@ coarseMesh mesh n =
 -- h = .25(A+B+D+E), j = .25(B+C+E+F), l = .25(C+A+F+D) ...
 
 fineMesh :: Mesh -> Indx -> Mesh
-fineMesh mesh nHalf' =
+fineMesh _ nHalf' =
 	array ((0,0), (n,n))
 
 	(-- corners (nw, ne, sw, se)

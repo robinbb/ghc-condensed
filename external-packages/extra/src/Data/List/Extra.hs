@@ -62,7 +62,7 @@ import Data.List.NonEmpty (NonEmpty ((:|)))
 -- > \xs -> repeatedly word1 (trim xs) == words xs
 -- > \xs -> repeatedly line1 xs == lines xs
 repeatedly :: ([a] -> (b, [a])) -> [a] -> [b]
-repeatedly f [] = []
+repeatedly _ [] = []
 repeatedly f as = b : repeatedly f as'
     where (b, as') = f as
 
@@ -71,7 +71,7 @@ repeatedly f as = b : repeatedly f as'
 --
 -- Identical to 'repeatedly', but has a more precise type signature.
 repeatedlyNE :: (NonEmpty a -> (b, [a])) -> [a] -> [b]
-repeatedlyNE f [] = []
+repeatedlyNE _ [] = []
 repeatedlyNE f (a : as) = b : repeatedlyNE f as'
     where (b, as') = f (a :| as)
 
@@ -122,7 +122,7 @@ anySame :: Eq a => [a] -> Bool
 anySame = f []
     where
         f seen (x:xs) = x `elem` seen || f (x:seen) xs
-        f seen [] = False
+        f _ [] = False
 
 -- | Are all elements the same.
 --
@@ -186,8 +186,8 @@ notNull = not . null
 -- > list 1 (\v _ -> v - 2) []      == 1
 -- > \nil cons xs -> maybe nil (uncurry cons) (uncons xs) == list nil cons xs
 list :: b -> (a -> [a] -> b) -> [a] -> b
-list nil cons [] = nil
-list nil cons (x:xs) = cons x xs
+list nil _ [] = nil
+list _ cons (x:xs) = cons x xs
 
 #if __GLASGOW_HASKELL__ <= 906
 -- | If the list is empty returns 'Nothing', otherwise returns the 'init' and the 'last'.
@@ -234,7 +234,7 @@ takeEnd :: Int -> [a] -> [a]
 takeEnd i xs
     | i <= 0 = []
     | otherwise = f xs (drop i xs)
-    where f (x:xs) (y:ys) = f xs ys
+    where f (_:xs) (_:ys) = f xs ys
           f xs _ = xs
 
 -- | Drop a number of elements from the end of the list.
@@ -249,7 +249,7 @@ dropEnd :: Int -> [a] -> [a]
 dropEnd i xs
     | i <= 0 = xs
     | otherwise = f xs (drop i xs)
-    where f (x:xs) (y:ys) = x : f xs ys
+    where f (x:xs) (_:ys) = x : f xs ys
           f _ _ = []
 
 
@@ -264,7 +264,7 @@ splitAtEnd :: Int -> [a] -> ([a], [a])
 splitAtEnd i xs
     | i <= 0 = (xs, [])
     | otherwise = f xs (drop i xs)
-    where f (x:xs) (y:ys) = first (x:) $ f xs ys
+    where f (x:xs) (_:ys) = first (x:) $ f xs ys
           f xs _ = ([], xs)
 
 
@@ -466,10 +466,10 @@ nubOn f = map snd . nubBy ((==) `on` fst) . map (\x -> let y = f x in y `seq` (y
 -- > maximumOn id [] == undefined
 -- > maximumOn length ["test","extra","a"] == "extra"
 maximumOn :: (Partial, Ord b) => (a -> b) -> [a] -> a
-maximumOn f [] = error "Data.List.Extra.maximumOn: empty list"
+maximumOn _ [] = error "Data.List.Extra.maximumOn: empty list"
 maximumOn f (x:xs) = g x (f x) xs
     where
-        g v mv [] = v
+        g v _ [] = v
         g v mv (x:xs) | mx > mv = g x mx xs
                       | otherwise = g v mv xs
             where mx = f x
@@ -481,10 +481,10 @@ maximumOn f (x:xs) = g x (f x) xs
 -- > minimumOn id [] == undefined
 -- > minimumOn length ["test","extra","a"] == "a"
 minimumOn :: (Partial, Ord b) => (a -> b) -> [a] -> a
-minimumOn f [] = error "Data.List.Extra.minimumOn: empty list"
+minimumOn _ [] = error "Data.List.Extra.minimumOn: empty list"
 minimumOn f (x:xs) = g x (f x) xs
     where
-        g v mv [] = v
+        g v _ [] = v
         g v mv (x:xs) | mx < mv = g x mx xs
                       | otherwise = g v mv xs
             where mx = f x
@@ -548,8 +548,8 @@ merge = mergeBy compare
 
 -- | Like 'merge', but with a custom ordering function.
 mergeBy :: (a -> a -> Ordering) -> [a] -> [a] -> [a]
-mergeBy f xs [] = xs
-mergeBy f [] ys = ys
+mergeBy _ xs [] = xs
+mergeBy _ [] ys = ys
 mergeBy f (x:xs) (y:ys)
     | f x y /= GT = x : mergeBy f xs (y:ys)
     | otherwise = y : mergeBy f (x:xs) ys
@@ -568,7 +568,7 @@ replace [] to xs = go xs
           go (x:xs) = to ++ x : go xs
 replace from to xs | Just xs <- stripPrefix from xs = to ++ replace from to xs
 replace from to (x:xs) = x : replace from to xs
-replace from to [] = []
+replace _ _ [] = []
 
 
 -- | Break, but from the end.
@@ -608,7 +608,7 @@ wordsBy f s = case dropWhile f s of
 -- > \s -> linesBy (== '\n') s == lines s
 -- > linesBy (== ';') "my;list;here;" == ["my","list","here"]
 linesBy :: (a -> Bool) -> [a] -> [[a]]
-linesBy f [] = []
+linesBy _ [] = []
 linesBy f s = cons $ case break f s of
     (l, s) -> (l,) $ case s of
         [] -> []
@@ -634,7 +634,7 @@ firstJust f = listToMaybe . mapMaybe f
 -- > \xs -> drop 1 xs == drop1 xs
 drop1 :: [a] -> [a]
 drop1 [] = []
-drop1 (x:xs) = xs
+drop1 (_:xs) = xs
 
 
 -- | Equivalent to @dropEnd 1@, but likely to be faster and a single lexeme.
@@ -666,7 +666,7 @@ mconcatMap f = mconcat . map f
 -- > \needle haystack -> let (prefix,match) = breakOn needle haystack in prefix ++ match == haystack
 breakOn :: Eq a => [a] -> [a] -> ([a], [a])
 breakOn needle haystack | needle `isPrefixOf` haystack = ([], haystack)
-breakOn needle [] = ([], [])
+breakOn _ [] = ([], [])
 breakOn needle (x:xs) = first (x:) $ breakOn needle xs
 
 -- | Similar to 'breakOn', but searches from the end of the
@@ -708,7 +708,7 @@ splitOn needle haystack = a : if null b then [] else splitOn needle $ drop (leng
 -- > split (== ':') "::xyz:abc::123::" == ["","","xyz","abc","","123","",""]
 -- > split (== ',') "my,list,here" == ["my","list","here"]
 split :: (a -> Bool) -> [a] -> [[a]]
-split f [] = [[]]
+split _ [] = [[]]
 split f (x:xs) | f x = [] : split f xs
 split f (x:xs) | y:ys <- split f xs = (x:y) : ys
 split _ _ = error "split: unexpected arguments"
@@ -770,7 +770,7 @@ stripSuffix a b = reverse <$> stripPrefix (reverse a) (reverse b)
 -- > stripInfix "/" "foobar"   == Nothing
 stripInfix :: Eq a => [a] -> [a] -> Maybe ([a], [a])
 stripInfix needle haystack | Just rest <- stripPrefix needle haystack = Just ([], rest)
-stripInfix needle [] = Nothing
+stripInfix _ [] = Nothing
 stripInfix needle (x:xs) = first (x:) <$> stripInfix needle xs
 
 
@@ -790,7 +790,7 @@ stripInfixEnd needle haystack = both reverse . swap <$> stripInfix (reverse need
 -- > chunksOf 8 ""        == []
 -- > chunksOf 0 "test"    == undefined
 chunksOf :: Partial => Int -> [a] -> [[a]]
-chunksOf i xs | i <= 0 = error $ "chunksOf, number must be positive, got " ++ show i
+chunksOf i _ | i <= 0 = error $ "chunksOf, number must be positive, got " ++ show i
 chunksOf i xs = repeatedly (splitAt i) xs
 
 
@@ -871,7 +871,7 @@ insertRB cmp x s = case ins s of
         EQ -> s
 
 memberRB :: (a -> a -> Ordering) -> a -> RB a -> Bool
-memberRB cmp x E = False
+memberRB _ _ E = False
 memberRB cmp x (T_R a y b) = case cmp x y of
     LT -> memberRB cmp x a
     GT -> memberRB cmp x b
@@ -902,7 +902,7 @@ rbalance a x b = T_B a x b
 -- > zipWithLongest (,) "a" "x" == [(Just 'a', Just 'x')]
 -- > zipWithLongest (,) "" "x" == [(Nothing, Just 'x')]
 zipWithLongest :: (Maybe a -> Maybe b -> c) -> [a] -> [b] -> [c]
-zipWithLongest f [] [] = []
+zipWithLongest _ [] [] = []
 zipWithLongest f (x:xs) (y:ys) = f (Just x) (Just y) : zipWithLongest f xs ys
 zipWithLongest f [] ys = map (f Nothing . Just) ys
 zipWithLongest f xs [] = map ((`f` Nothing) . Just) xs

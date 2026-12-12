@@ -49,11 +49,11 @@ prove db gl = solve 1 nullSubst gl []
                     | otherwise = choose n s gs (alts db n (apply s g)) ow
 
    choose :: Int -> Subst -> [Term] -> [Alt] -> Stack -> [Subst]
-   choose n s gs []          ow = backtrack n ow
+   choose n _ _ []          ow = backtrack n ow
    choose n s gs ((tp,u):rs) ow = solve (n+1) (u@@s) (tp++gs) ((s,gs,rs):ow)
 
    backtrack                   :: Int -> Stack -> [Subst]
-   backtrack n []               = []
+   backtrack _ []               = []
    backtrack n ((s,gs,rs):ow)   = choose (n-1) s gs rs ow
 
 

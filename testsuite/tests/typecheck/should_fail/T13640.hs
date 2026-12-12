@@ -10,4 +10,4 @@ class Bifunctor' f where
   map2' :: (a -> b) -> f a c -> f b c
 
 bimap' :: Bifunctor' f => (a -> b) -> (c -> d) -> (f a c -> f b d)
-bimap' f g = map2' f . map'
+bimap' f _ = map2' f . map'

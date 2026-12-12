@@ -16,7 +16,7 @@ type family TArgKind n where
    TArgKind 2 = T2 Type Type
 
 eq :: a -> a -> ()
-eq x y = ()
+eq _ _ = ()
 
 bar :: (c->()) -> ()
 bar =  bar

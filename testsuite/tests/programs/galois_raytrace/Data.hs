@@ -60,19 +60,19 @@ data GMLToken
 
 
 instance Show GMLToken where
-   showsPrec p (TOp op)     = shows op
-   showsPrec p (TId id)     = showString id
-   showsPrec p (TBind id)   = showString ('/' : id)
-   showsPrec p (TBool bool) = shows bool
-   showsPrec p (TInt i)     = shows i
-   showsPrec p (TReal d)    = shows d
-   showsPrec p (TString s)  = shows s
-   showsPrec p (TBody code) = shows code
-   showsPrec p (TArray code) = showString "[ "
+   showsPrec _ (TOp op)     = shows op
+   showsPrec _ (TId id)     = showString id
+   showsPrec _ (TBind id)   = showString ('/' : id)
+   showsPrec _ (TBool bool) = shows bool
+   showsPrec _ (TInt i)     = shows i
+   showsPrec _ (TReal d)    = shows d
+   showsPrec _ (TString s)  = shows s
+   showsPrec _ (TBody code) = shows code
+   showsPrec _ (TArray code) = showString "[ "
                             . foldr (\ a b -> a . showChar ' ' . b) id (map shows code)
                             . showString "]"
-   showsPrec p (TApply)     = showString "apply"
-   showsPrec p (TIf)        = showString "if"
+   showsPrec _ (TApply)     = showString "apply"
+   showsPrec _ (TIf)        = showString "if"
 
    showList  code = showString "{ "
                   . foldr (\ a b -> a . showChar ' ' . b) id (map shows code)
@@ -112,7 +112,7 @@ data AbsObj
       deriving (Show)
 
 instance Show GMLValue where
-   showsPrec p value = showString (showStkEle value)
+   showsPrec _ value = showString (showStkEle value)
 
 showStkEle :: GMLValue -> String
 showStkEle (VBool b)      = show b ++ " :: Bool"
@@ -255,9 +255,9 @@ opcodes =
  , ("floor",      Op_floor,      Real_Int floor)
  , ("frac",       Op_frac,       Real_Real (snd . properFraction))
  , ("get",        Op_get,        Arr_Int_Value ixGet)
- , ("getx",       Op_getx,       Point_Real (\ x y z -> x))
- , ("gety",       Op_gety,       Point_Real (\ x y z -> y))
- , ("getz",       Op_getz,       Point_Real (\ x y z -> z))
+ , ("getx",       Op_getx,       Point_Real (\ x _ _ -> x))
+ , ("gety",       Op_gety,       Point_Real (\ _ y _ -> y))
+ , ("getz",       Op_getz,       Point_Real (\ _ _ z -> z))
  , ("intersect",  Op_intersect,  Obj_Obj_Obj intersect)
  , ("length",     Op_length,     Arr_Int (succ . snd . bounds))
  , ("lessi",      Op_lessi,      Int_Int_Bool (<))

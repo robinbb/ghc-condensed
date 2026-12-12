@@ -12,7 +12,7 @@ class M a where
   foo :: a -> Int
 
 instance M (ST s) where
-  foo x = 3
+  foo _ = 3
 
 wimwam :: M a => Bool -> a -> Int
 wimwam True  x = wimwam False x

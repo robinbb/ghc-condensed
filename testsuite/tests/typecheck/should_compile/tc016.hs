@@ -1,3 +1,3 @@
 module ShouldSucceed where
 
-f x@_ y@_ = x
+f x@_ _ = x

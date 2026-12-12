@@ -24,7 +24,7 @@ instance Exception e => Throws e IO where
     throwException = throw
 
 instance Throws e m => Throws e (StateT s m) where
-    throwException x = StateT (\s -> throwException x)
+    throwException x = StateT (\_ -> throwException x)
 
 instance Throws e m => Throws e (ReaderT s m) where
-    throwException x = ReaderT (\s -> throwException x)
+    throwException x = ReaderT (\_ -> throwException x)

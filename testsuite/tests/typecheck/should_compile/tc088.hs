@@ -12,7 +12,7 @@ instance Show (a->b) where
         show _ = error "attempt to show function"
 
 instance (Eq b) => Eq (a -> b) where
-        (==) f g = error "attempt to compare functions"
+        (==) _ _ = error "attempt to compare functions"
 
         -- Since Eval is a superclass of Num this fails
         -- unless -> is an instance of Eval
@@ -23,4 +23,4 @@ instance (Num b) => Num (a -> b) where
     negate f                  =  \a -> negate (f a)
     abs f                     =  \a -> abs (f a)
     signum f                  =  \a -> signum (f a)
-    fromInteger n             =  \a -> fromInteger n
+    fromInteger n             =  \_ -> fromInteger n

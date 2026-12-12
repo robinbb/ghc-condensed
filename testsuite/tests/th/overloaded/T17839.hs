@@ -44,7 +44,7 @@ newTypedName = do
 
 
 gen :: Quote m => Locus -> (MCode Identity (a -> b) -> LetCode m a -> LetCode m b) -> LetCode m (a -> b)
-gen l f = do
+gen _ f = do
   n <- newTypedName
   examineCode [|| \a -> $$(liftCode $ f (Identity n) (examineCode [|| a ||])) ||]
 

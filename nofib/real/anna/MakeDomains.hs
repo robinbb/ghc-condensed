@@ -20,14 +20,14 @@ import Prelude (error)
 mdFreeTVarsIn :: TypeDef ->  -- a type definition
                  [Naam]      -- variables free in it
 
-mdFreeTVarsIn (tn, tvl, cal)
+mdFreeTVarsIn (_, tvl, cal)
    = utSetToList
        (utSetSubtraction
           (utSetFromList allVars)
           (utSetFromList (tvl ++ ["int", "bool", "char"])))
      where
         allVars = concat (map f cal)
-        f (n, tel) = concat (map allTVs tel)
+        f (_, tel) = concat (map allTVs tel)
         allTVs (TDefVar n) = [n]
         allTVs (TDefCons n tel) = n:concat (map allTVs tel)
 
@@ -40,7 +40,7 @@ mdMakeEdges :: [TypeDef] ->    -- all type definitions
 mdMakeEdges tdl
    = concat (map mergeFromTo (zip froms tos))
      where
-        k13sel (a, b, c) = a
+        k13sel (a, _, _) = a
         froms = map k13sel tdl
         tos = map mdFreeTVarsIn tdl
         mergeFromTo (f, tol) = [(f, t) | t <- tol]
@@ -59,7 +59,7 @@ mdTypeDependancy tdl
         outs v = [w | (u, w) <- edges, v==u]
         roots = nub (map f tdl)
                 where
-                   f (a, b, c) = a
+                   f (a, _, _) = a
         singleRec (a:b:abs) = (True, a:b:abs)
         singleRec [a]
            = (a `elem` (mdFreeTVarsIn (findAIn tdl)), [a])

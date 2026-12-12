@@ -30,7 +30,7 @@ f1 i = (# i #)
 --  Expected kind `* -> *', but `(##)' has kind `? -> (#)'
 --  In the instance declaration for `Functor (##)'
 f1prefix :: Int# -> (# #)
-f1prefix i = (# #)
+f1prefix _ = (# #)
 --test that prefix and non-prefix versions
 --are the same type by switching the case-argument
 f1pat a = case f1prefix a of (# #) -> 1#

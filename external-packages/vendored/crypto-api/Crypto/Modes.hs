@@ -128,7 +128,7 @@ cMacStar' k s = go (lcmac (B.replicate bSize 0)) s
 
 -- |Generate the xor stream for the last step of the CMAC* algorithm
 xorend  :: Int -> (Int,[Word8]) -> Maybe (Word8,(Int,[Word8]))
-xorend bsize (0, []) = Nothing
+xorend _ (0, []) = Nothing
 xorend bsize (n, x:xs) | n <= bsize = Just (x,((n-1),xs))
                        | otherwise = Just (0,((n-1),(x:xs)))
 xorend _ _ = error "xorend: unexpected arguments"

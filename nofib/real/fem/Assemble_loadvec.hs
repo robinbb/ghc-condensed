@@ -26,7 +26,7 @@ loadvec :: (Array Int Int, Array Int Float) -> Vec Float
 loadvec s =
 	incrvec initial_value index_value_assoc_s
 	where
-	initial_value = makevec (ndgrs s) ( \ i -> 0.0 )
+	initial_value = makevec (ndgrs s) ( \ _ -> 0.0 )
 	index_value_assoc_s = index_value_assoc s
 
 index_value_assoc s =
@@ -38,7 +38,7 @@ assemble  s till_now_d ii =
 	till_now_d ++ d_this'
 	where
 	d_this' = filter valid_degree (azip degrees loads)
-	valid_degree (dgr , x) = (dgr /=0)
+	valid_degree (dgr , _) = (dgr /=0)
 	degrees = getndgr s node
 	loads   = [px,py,m]
 	(node,px,py,m) = getpld s ii

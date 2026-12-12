@@ -84,7 +84,7 @@ main = do
         (gopt_set dflags Opt_ForceRecomp) { verbosity = 1 }
       hsc_env <- getSession
       setSession $ hscSetActiveUnitId mainUnitId hsc_env
-      hsc_env <- getSession
+      _ <- getSession
 
       -- Create module names
       let mkModName name = mkModuleName name

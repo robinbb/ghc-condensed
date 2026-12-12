@@ -332,11 +332,11 @@ predTypeOccName ty = case classifyPredType ty of
 newImplication :: TcM Implication
 newImplication
   = do env <- getLclEnv
-       let report_inaccessible = lclEnvReportInaccessible env
+       let in_derived_code = lclEnvInDerivedCode env
            in_gen_code = lclEnvInGeneratedCode env
        return $
          (implicationPrototype (mkCtLocEnv env))
-           { ic_warn_inaccessible = report_inaccessible && not in_gen_code }
+           { ic_warn_inaccessible = not in_derived_code && not in_gen_code }
 
 newCoercionHole :: TcPredType -> TcM CoercionHole
 -- For the Bool, see (EIK2) in Note [Equalities with heterogeneous kinds]

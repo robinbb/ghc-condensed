@@ -200,7 +200,7 @@
        userFormat (TagStr tag str) = "[" ++ tag ++ " \"" ++ str ++ "\"]"
 
  getTagStr :: String -> String -> [TagStr] -> String
- getTagStr str def [] = def
+ getTagStr _ def [] = def
  getTagStr str def (TagStr st ans:rest) 
                | str == st = ans
                | otherwise = getTagStr str def rest
@@ -228,7 +228,7 @@
        date   = case getTagStr "Date" "?" tags of
                   [a,b,c,d,'.','?','?','.','?','?'] -> [a,b,c,d]
                   [a,b,c,d,'.',x,y,'.','?','?'] -> getMonth [x,y] ++ " " ++ [a,b,c,d]
-                  def -> "?"
+                  _ -> "?"
        site     = getTagStr "Site" "?" tags
        gameno   = case getTagStr "GameNumber" "" tags of
                        xs | all isDigit xs && not (null xs) -> Just (read xs)
@@ -272,7 +272,7 @@
  getOpening other = other
 
  getOpenName :: Int -> String
- getOpenName eco 
+ getOpenName _ 
        | otherwise = "Foo"
  {-
        | eco == 000 = "Irregular Openings"
@@ -432,7 +432,7 @@
        userFormat (LeftABToken)     = "<"
        userFormat (RightABToken)    = ">"
        userFormat (NAGToken i)      = "$" ++ show i
-       userFormat (NAGAnnToken i s) = "$" ++ show i
+       userFormat (NAGAnnToken i _) = "$" ++ show i
        userFormat (SymbolToken str) = str
        userFormat (CommentToken str) = "{" ++ unwords str ++ "}"
        userFormat (AnalToken toks) = "( " ++ unwords (map userFormat toks)
@@ -603,10 +603,10 @@
 
  lookupSquare :: Colour -> BoardSquare -> SquareContent
  lookupSquare _      VacantSq    = Vacant
- lookupSquare White (WhitesSq p) = Friendly
- lookupSquare Black (WhitesSq p) = Baddy
- lookupSquare White (BlacksSq p) = Baddy
- lookupSquare Black (BlacksSq p) = Friendly
+ lookupSquare White (WhitesSq _) = Friendly
+ lookupSquare Black (WhitesSq _) = Baddy
+ lookupSquare White (BlacksSq _) = Baddy
+ lookupSquare Black (BlacksSq _) = Friendly
 
  lookupBoard :: Board -> BoardPos -> SquareContent
  lookupBoard (Board arr col _) pos = 

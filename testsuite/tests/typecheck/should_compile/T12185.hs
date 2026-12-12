@@ -17,7 +17,7 @@ instance (Foo r) => Foo (Bar r)
 type family Ctx a where Ctx t = (Foo (Bar t), Eq (Bar t))
 
 run :: (forall t . (Ctx t) => t -> Int) -> Int
-run g = undefined
+run _ = undefined
 
 foo :: (Foo (Bar t)) => t -> Int
 foo = undefined

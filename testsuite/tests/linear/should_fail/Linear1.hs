@@ -14,4 +14,4 @@ incorrectDup x = (x,x)
 
 -- Must fail:
 incorrectDrop :: a ⊸ ()
-incorrectDrop x = ()
+incorrectDrop _x = ()

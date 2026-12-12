@@ -70,7 +70,7 @@ in_poly_range (p,q,r) Vs
          etc
 
 > in_poly_range :: Coord -> [Vector] -> (Bool,Bool,Bool,Bool,Bool,Bool)
-> in_poly_range (p,q,r) [] = (True,True,True,True,True,True)
+> in_poly_range (_,_,_) [] = (True,True,True,True,True,True)
 > in_poly_range (p,q,r) ((u,v,w):vs) =
 >	        (xbig && p>u+jot,xsmall && p<u-jot,
 >		 ybig && q>v+jot,ysmall && q<v-jot,
@@ -147,7 +147,7 @@ in_poly_test (p,q,r) (A,B,C) Vs
 > earlier i1@(Impact d1 _) i2@(Impact d2 _) = if d1 <= d2 then i1 else i2
 
 > insert :: (Impact -> Impact -> Impact) -> Impact -> [Impact] -> Impact
-> insert f d [] = d
+> insert _ d [] = d
 > insert f d (x:xs) = f x (insert f d xs)
 
 > firstImpact :: [Object] -> Ray -> Impact
@@ -212,7 +212,7 @@ in_poly_test (p,q,r) (A,B,C) Vs
 >	        rps = ray_points (0,0) det (p,q,r) (vxa',vxb',vxc') (vya',vyb',vyc')
 
 > show_imps :: Int -> Int -> [Impact] -> String
-> show_imps dv i [] = ""
+> show_imps _ _ [] = ""
 > show_imps dv 0 imps = '\n' : show_imps dv dv imps
 > show_imps dv i (imp:imps) = simp imp ++ ' ' :  show_imps dv (i-1) imps
 > 	where simp NoImpact = "."

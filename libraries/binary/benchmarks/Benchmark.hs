@@ -901,7 +901,7 @@ getWord8N16 = loop 0
           s5 <- getWord8
           s6 <- getWord8
           s7 <- getWord8
-          s8 <- getWord8
+          _ <- getWord8
           s9 <- getWord8
           s10 <- getWord8
           s11 <- getWord8
@@ -964,7 +964,7 @@ getWord16N16Big = loop 0
           s5 <- getWord16be
           s6 <- getWord16be
           s7 <- getWord16be
-          s8 <- getWord16be
+          _ <- getWord16be
           s9 <- getWord16be
           s10 <- getWord16be
           s11 <- getWord16be
@@ -1027,7 +1027,7 @@ getWord16N16Little = loop 0
           s5 <- getWord16le
           s6 <- getWord16le
           s7 <- getWord16le
-          s8 <- getWord16le
+          _ <- getWord16le
           s9 <- getWord16le
           s10 <- getWord16le
           s11 <- getWord16le
@@ -1090,7 +1090,7 @@ getWord16N16Host = loop 0
           s5 <- getWord16host
           s6 <- getWord16host
           s7 <- getWord16host
-          s8 <- getWord16host
+          _ <- getWord16host
           s9 <- getWord16host
           s10 <- getWord16host
           s11 <- getWord16host
@@ -1154,7 +1154,7 @@ getWord32N16Big = loop 0
           s5 <- getWord32be
           s6 <- getWord32be
           s7 <- getWord32be
-          s8 <- getWord32be
+          _ <- getWord32be
           s9 <- getWord32be
           s10 <- getWord32be
           s11 <- getWord32be
@@ -1218,7 +1218,7 @@ getWord32N16Little = loop 0
           s5 <- getWord32le
           s6 <- getWord32le
           s7 <- getWord32le
-          s8 <- getWord32le
+          _ <- getWord32le
           s9 <- getWord32le
           s10 <- getWord32le
           s11 <- getWord32le
@@ -1282,7 +1282,7 @@ getWord32N16Host = loop 0
           s5 <- getWord32host
           s6 <- getWord32host
           s7 <- getWord32host
-          s8 <- getWord32host
+          _ <- getWord32host
           s9 <- getWord32host
           s10 <- getWord32host
           s11 <- getWord32host
@@ -1345,7 +1345,7 @@ getWord64N16Big = loop 0
           s5 <- getWord64be
           s6 <- getWord64be
           s7 <- getWord64be
-          s8 <- getWord64be
+          _ <- getWord64be
           s9 <- getWord64be
           s10 <- getWord64be
           s11 <- getWord64be
@@ -1408,7 +1408,7 @@ getWord64N16Little = loop 0
           s5 <- getWord64le
           s6 <- getWord64le
           s7 <- getWord64le
-          s8 <- getWord64le
+          _ <- getWord64le
           s9 <- getWord64le
           s10 <- getWord64le
           s11 <- getWord64le
@@ -1471,7 +1471,7 @@ getWord64N16Host = loop 0
           s5 <- getWord64host
           s6 <- getWord64host
           s7 <- getWord64host
-          s8 <- getWord64host
+          _ <- getWord64host
           s9 <- getWord64host
           s10 <- getWord64host
           s11 <- getWord64host

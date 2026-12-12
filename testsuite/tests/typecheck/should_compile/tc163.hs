@@ -14,7 +14,7 @@ type M3 a = forall r. (forall b. M3' b -> (b -> M3' a) -> r) -> r
 newtype M3' a = M3' { mkM3' :: M3 a }
 
 flop :: forall a b. M3' b -> (b -> M3' a) -> Int
-flop = \m' k -> mkM3' m' (\bm k1 -> error "urk")
+flop = \m' _ -> mkM3' m' (\_ _ -> error "urk")
 
 -- Suppose mkM3' has the straightforward type: 
 --     mkM3' :: forall a. M3' a -> M3 a

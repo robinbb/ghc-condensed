@@ -16,7 +16,7 @@ data BA = ByteArray ByteArray#
 newByteArray :: Int -> IO BA
 newByteArray (I# sz) = IO $ \s -> case newByteArray# sz s of {
   (# s', arr# #) -> case unsafeFreezeByteArray# arr# s of {
-  (# s'', barr# #) -> (# s', ByteArray barr# #) }}
+  (# _, barr# #) -> (# s', ByteArray barr# #) }}
 
 -- Currently we expect large/compact regions not to count as pinned.
 -- See #22255 for the reasoning.

@@ -46,7 +46,7 @@ main = do
 newLargeObject :: IO LargeObject
 newLargeObject = IO $ \s ->
   case newByteArray# 4000# s of
-    (# s', arr #) -> case unsafeFreezeByteArray# arr s of
+    (# _, arr #) -> case unsafeFreezeByteArray# arr s of
       (# s'', frozenArr #) -> (# s'', LargeObject frozenArr #)
 
 data LargeObject = LargeObject ByteArray#

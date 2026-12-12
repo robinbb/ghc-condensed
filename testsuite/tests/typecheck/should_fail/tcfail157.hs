@@ -26,14 +26,14 @@ instance Foo m () where
     foo _ _ = True
 
 instance (E m a b, Foo m b) => Foo m (a->()) where
-    foo m f = undefined
+    foo _m _ = undefined
 
 class E m a b | m a -> b where
     tr :: m c -> a -> b
 
 -- There is only one instance of the class with functional dependencies
 instance E m (() -> ()) (m ()) where
-    tr x = undefined
+    tr _ = undefined
 
 -- GHC(i) loops
 

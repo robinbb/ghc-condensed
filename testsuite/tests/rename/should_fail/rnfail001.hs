@@ -2,4 +2,4 @@ module ShouldFail where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-f x x = 2
+f _x _x = 2

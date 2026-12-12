@@ -14,7 +14,7 @@ import Prelude (fromInteger)
 
 showEnv' env t = se 10 env t 
  where
-   se p env (Bind n b sc) = sb env n b
-   sb env n t             = se 10 env t
+   se _ env (Bind n b _) = sb env n b
+   sb env _ t             = se 10 env t
 
 data TT n = Bind n (TT n) (TT n)

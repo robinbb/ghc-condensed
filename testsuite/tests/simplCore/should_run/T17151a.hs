@@ -59,7 +59,7 @@ unsafeFreezeByteArray :: PrimMonad m => MutableByteArray (PrimState m) -> m Byte
 unsafeFreezeByteArray a = return (unsafeCoerce a)
 
 newByteArray :: PrimMonad m => Int -> m (MutableByteArray (PrimState m))
-newByteArray (I# n#)
+newByteArray (I# _)
   = primitive (\s# -> case newMutVar# 33 s# of
                         (# s'#, arr# #) -> (# s'#, STRef arr# #))
 

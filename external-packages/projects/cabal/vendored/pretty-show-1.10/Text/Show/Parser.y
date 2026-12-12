@@ -140,7 +140,7 @@ backtick :: String -> String
 backtick s = "`" ++ s ++ "`"
 
 happyError :: [PosToken] -> Maybe a
-happyError ((_,(p,_)) : _) = Nothing -- error ("Parser error at: " ++ show p)
+happyError ((_,(_,_)) : _) = Nothing -- error ("Parser error at: " ++ show p)
 happyError []              = Nothing -- error ("Parser error at EOF")
 
 mkDate :: String -> String -> String -> Value

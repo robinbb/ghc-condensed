@@ -22,19 +22,19 @@ queens :: Int -> [[Int]]
 queens n = valid n n
 
 valid :: Int -> Int -> [[Int]]
-valid 0 n = [[]]
+valid 0 _ = [[]]
 valid m n = filter safe (extend n (valid (m-1) n))
 
 extend n b = cp (fromTo 1 n) b
 
 cp :: [a] -> [[a]] -> [[a]]
-cp [] y = []
+cp [] _ = []
 cp (a:x) y = map (a:) y ++ cp x y
 
 safe (a:b) = no_threat a b 1
 safe _ = error "safe: unexpected argument"
 
-no_threat a [] m = True
+no_threat _ [] _ = True
 no_threat a (b:y) m =
     a /= b && a+m /= b && a-m /= b && no_threat a y (m+1)
 

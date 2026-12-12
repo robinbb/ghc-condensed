@@ -16,10 +16,10 @@ type family Id a where
   Id a = a
 
 k1 :: T -> ()
-k1 (MkT @(f :: forall k . k -> Type) (x :: f Int) (y :: f Maybe)) = ()
+k1 (MkT @(f :: forall k . k -> Type) (_ :: f Int) (_ :: f Maybe)) = ()
 
 k2 :: T -> ()
-k2 (MkT @f (x :: f Int) (y :: f Maybe)) = ()
+k2 (MkT @f (_ :: f Int) (_ :: f Maybe)) = ()
 
 k3 :: T -> ()
-k3 (MkT @(f :: forall k . k -> Type) (x :: Id f (Id Int)) (y :: f Maybe)) = ()
+k3 (MkT @(f :: forall k . k -> Type) (_ :: Id f (Id Int)) (_ :: f Maybe)) = ()

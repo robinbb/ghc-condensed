@@ -80,7 +80,7 @@ publicKeyStream
   $ map (go . fromIntegral) [1::Int ..]
   where
     go :: Word8 -> Bytes
-    go a = allocAndFreeze 1
+    go _ = allocAndFreeze 1
 
 main :: IO ()
 main = do

@@ -126,11 +126,11 @@ type Vector_type = [Vec]
 type Scalar = Float
 sadd       = (+)
 
-mmult m1 m2 = error "unsupported matrix operation"
+mmult _ _ = error "unsupported matrix operation"
 
-madd m1 m2 = error "unsupported matrix operation"
+madd _ _ = error "unsupported matrix operation"
 
-msub m1 m2 = error "unsupported matrix operation"
+msub _ _ = error "unsupported matrix operation"
 
 
 mneg m = map (map negtuple) m
@@ -144,7 +144,7 @@ vsub v1 v2   = map2 vecsub v1 v2
 
 vdot v1 v2   = foldl1 sadd (map2 vecdot v1 v2)
 
-vouter v1 v2   = error "unsupported vector operation"
+vouter _ _   = error "unsupported vector operation"
 
 norm v   = foldl1 sadd (map vecnorm v)
 
@@ -170,7 +170,7 @@ showmatrix m
 	   = if exist i j then "#"
 	     else "."
 	exist i j = j `elem` (row i)
-	row i = [ col | (r,col,b) <- (m!!i) ]
+	row i = [ col | (_,col,_) <- (m!!i) ]
 
 showvector vs =  concat (map showvec vs)
 
@@ -210,7 +210,7 @@ mvmult rows v
         ok = (length rows) == (length v)
 
 rvdot row v
-     = foldl1 vecadd [bvecmult b (vsubscript c v) | (r,c,b) <- row]
+     = foldl1 vecadd [bvecmult b (vsubscript c v) | (_,c,b) <- row]
 
 \end{code}
 
@@ -242,7 +242,7 @@ okindex n m = (0<=n) && (n<=((length m) - 1)) -- testing (irm)
 
 
 iscol :: Int -> Block_tuple -> Bool
-iscol k (r,c,b) = (k==c)
+iscol k (_,c,_) = (k==c)
 
 
 msubscript' r c m
@@ -274,7 +274,7 @@ vsize v = length v
 
 
 strip_block :: Block_tuple -> Block
-strip_block (r,c,b) = b
+strip_block (_,_,b) = b
 
 
 vsubscript n v
@@ -293,6 +293,6 @@ zero_block i j m
      where
        (nrows,_) = block_size (maybe (error "head: empty list") NE.head (NE.nonEmpty (getrow i m)))
        (_,ncols) = block_size (maybe (error "head: empty list") NE.head (NE.nonEmpty (getcol j m)))
-       block_size (r,c,b) = bsize b
+       block_size (_,_,b) = bsize b
 
 \end{code}

@@ -8,4 +8,4 @@ class Eq' a where
 instance (Eq' a) => Eq' [a] where
  deq []     [] = True
  deq (x:xs) (y:ys) = if (x `deq` y) then (deq xs ys) else False
- deq other1 other2 = False
+ deq _ _ = False

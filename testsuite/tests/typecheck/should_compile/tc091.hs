@@ -69,8 +69,8 @@ sort xs = s xs (length xs)
 
 -- Defns of merge and init_last are just dummies with the correct types
 merge :: Ord a => [a] -> [a] -> [a]
-merge xs ys = xs
+merge xs _ = xs
 
 init_last :: [a] -> Int -> ([a],[a])
-init_last a b = (a,a)
+init_last a _ = (a,a)
 

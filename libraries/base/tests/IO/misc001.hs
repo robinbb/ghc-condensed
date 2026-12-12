@@ -22,5 +22,5 @@ copyFile h1 h2 = do
         then return ()
         else do
     c <- hGetChar h1
-    c <- hPutChar h2 (toUpper c)
+    _ <- hPutChar h2 (toUpper c)
     copyFile h1 h2

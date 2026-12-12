@@ -26,7 +26,7 @@ runalltests
 	:: Integer -> Integer -> Integer
 	-> Integer -> Integer -> Integer
 	-> IO ()
-runalltests astart astep alim bstart bstep blim = do
+runalltests astart astep alim _ _ _ = do
   runbench (+) (+) "(+)" astart astep alim astart astep alim
   runbench (-) (-) "(-)" astart astep alim astart astep alim
   runbench (*) (*) "(*)" astart astep alim astart astep alim
@@ -52,7 +52,7 @@ runbench
 	-> Integer -> Integer -> Integer
 	-> Integer -> Integer -> Integer
 	-> IO ()
-runbench jop iop opstr astart astep alim bstart bstep blim = do
+runbench jop iop _ astart astep alim _ _ _ = do
  intbench iop astart astep alim astart astep alim
  integerbench jop astart astep alim astart astep alim
 

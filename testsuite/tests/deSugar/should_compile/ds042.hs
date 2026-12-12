@@ -12,5 +12,5 @@ import Prelude (Num((-)))
 f :: Int -> (Int,Int)
 f x = 
   case f x of
-    (a,b) | a > 0 -> f (x-1)
+    (a,_) | a > 0 -> f (x-1)
     _ -> error "f: unexpected value"

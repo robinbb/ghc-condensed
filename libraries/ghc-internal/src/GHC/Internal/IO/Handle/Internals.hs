@@ -2,7 +2,6 @@
 {-# LANGUAGE RecordWildCards
            , BangPatterns
   #-}
-{-# OPTIONS_GHC -Wno-unused-matches #-}
 {-# OPTIONS_GHC -Wno-name-shadowing #-}
 {-# OPTIONS_HADDOCK not-home #-}
 
@@ -442,7 +441,7 @@ recoveringEncode codec from to = go from to
 -- the program just prints "<<loop>>".
 
 handleFinalizer :: FilePath -> MVar Handle__ -> IO ()
-handleFinalizer fp m = do
+handleFinalizer _ m = do
   handle_ <- takeMVar m
   (handle_', mb_exc) <- hClose_help handle_
   putMVar m handle_'
@@ -549,7 +548,7 @@ flushWriteBuffer h_@Handle__{..} = do
   when (isWriteBuffer buf) $ flushByteWriteBuffer h_
 
 flushByteWriteBuffer :: Handle__ -> IO ()
-flushByteWriteBuffer h_@Handle__{..} = do
+flushByteWriteBuffer Handle__{..} = do
   bbuf <- readIORef haByteBuffer
   when (not (isEmptyBuffer bbuf)) $ do
     bbuf' <- Buffered.flushWriteBuffer haDevice bbuf
@@ -632,7 +631,7 @@ flushCharReadBuffer Handle__{..} = do
           -- restore the codec state
           setState decoder codec_state
 
-          (bbuf1,cbuf1) <- (streamEncode decoder) bbuf0
+          (bbuf1,_) <- (streamEncode decoder) bbuf0
                                    cbuf0{ bufL=0, bufR=0, bufSize = bufL cbuf0 }
 
           -- We should not need to update the offset here. The bytebuffer contains the
@@ -651,7 +650,7 @@ flushCharReadBuffer Handle__{..} = do
 -- handle is not allowed.
 
 flushByteReadBuffer :: Handle__ -> IO ()
-flushByteReadBuffer h_@Handle__{..} = do
+flushByteReadBuffer Handle__{..} = do
   bbuf <- readIORef haByteBuffer
 
   if isEmptyBuffer bbuf then return () else do
@@ -842,7 +841,7 @@ openTextEncoding
    -> (forall es ds . Maybe (TextEncoder es) -> Maybe (TextDecoder ds) -> IO a)
    -> IO a
 
-openTextEncoding Nothing   ha_type cont = cont Nothing Nothing
+openTextEncoding Nothing   _ cont = cont Nothing Nothing
 openTextEncoding (Just TextEncoding{..}) ha_type cont = do
     mb_decoder <- if isReadableHandleType ha_type then do
                      decoder <- mkTextDecoder
@@ -875,7 +874,7 @@ hClose_impl h@(DuplexHandle _ r w) = do
   hClose_maybethrow (listToMaybe (catMaybes excs)) h
 
 hClose_maybethrow :: Maybe SomeException -> Handle -> IO ()
-hClose_maybethrow Nothing  h = return ()
+hClose_maybethrow Nothing  _ = return ()
 hClose_maybethrow (Just e) h = hClose_rethrow e h
 
 hClose_rethrow :: SomeException -> Handle -> IO ()
@@ -1098,7 +1097,7 @@ readTextDeviceNonBlocking h_@Handle__{..} cbuf = do
 
 -- Decode bytes from the byte buffer into the supplied CharBuffer.
 decodeByteBuf :: Handle__ -> CharBuffer -> IO CharBuffer
-decodeByteBuf h_@Handle__{..} cbuf = do
+decodeByteBuf Handle__{..} cbuf = do
   --
   bbuf0 <- readIORef haByteBuffer
 

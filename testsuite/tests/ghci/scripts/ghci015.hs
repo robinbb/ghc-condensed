@@ -22,13 +22,13 @@ runTest loop = do
     return "done" 
  
  
-forked loop args@(tc1, tc2, tmv, hisTId) = catch ((loop args) >>= setTMV . Just) hndlr `finally` setTMV Nothing 
+forked loop args@(_, _, tmv, hisTId) = catch ((loop args) >>= setTMV . Just) hndlr `finally` setTMV Nothing 
         where 
             setTMV x = atomically (tryPutTMVar tmv x >> return ()) 
             hndlr ThreadKilled = return ()
             hndlr e            = throwTo hisTId e
  
-goodLoop args@(tc1, tc2, tmv, hisTId) = do 
+goodLoop args@(tc1, tc2, _, _) = do 
     x <- atomically (readTChan tc1) 
     x' <- return $ reverse x 
     atomically (writeTChan tc2 x') 
@@ -36,7 +36,7 @@ goodLoop args@(tc1, tc2, tmv, hisTId) = do
         then return () 
         else goodLoop args 
  
-badLoop args@(tc1, tc2, tmv, hisTId) = do 
+badLoop args@(tc1, tc2, _, _) = do 
     x <- atomically (readTChan tc1) 
     x' <- return $ reverse x 
     atomically (writeTChan tc2 x') 

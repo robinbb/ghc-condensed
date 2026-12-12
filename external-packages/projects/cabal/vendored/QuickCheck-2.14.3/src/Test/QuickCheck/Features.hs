@@ -114,6 +114,6 @@ labelledExamplesWithResult args prop =
             out <- terminalOutput nullterm
             putStr out
             return res
-      at0 f s 0 0 = s
-      at0 f s n d = f n d
+      at0 _ s 0 0 = s
+      at0 f _ n d = f n d
     loop Set.empty state

@@ -50,10 +50,10 @@ class WithSpine xs where
     r
 
 instance WithSpine '[] where
-  onSpine (type xs) onNil _ = onNil
+  onSpine (type _) onNil _ = onNil
 
 instance forall x xs. WithSpine xs => WithSpine (x : xs) where
-  onSpine (type xs') _ onCons = onCons (type x) (type xs)
+  onSpine (type _) _ onCons = onCons (type x) (type xs)
 
 type All :: (k -> Constraint) -> [k] -> Constraint
 type family All c xs where

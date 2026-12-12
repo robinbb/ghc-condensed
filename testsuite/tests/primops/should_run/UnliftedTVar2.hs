@@ -46,7 +46,7 @@ increment tvar = go
   where
     go :: State# RealWorld -> (# State# RealWorld, Int #)
     go s0 = case atomically# inc s0 of
-      (# s1, res #) -> go s1
+      (# s1, _ #) -> go s1
 
     inc :: State# RealWorld -> (# State# RealWorld, Int #)
     inc s0 =

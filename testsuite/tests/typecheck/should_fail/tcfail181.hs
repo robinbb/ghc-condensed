@@ -16,5 +16,5 @@ data Something d e = Something{ bar::  d, initializer::e   }
 foo :: (Monad m) => Something (m Bool) n
 foo = undefined
 
-wog x = foo{bar = return True}
+wog _x = foo{bar = return True}
 

@@ -99,11 +99,11 @@ treeSort2 = readTree . mkTree
 heapSort xs = clear (heap (0::Int) xs)
   where
     heap :: Ord a => Int -> [a] -> Tree a
-    heap k [] = Tip
+    heap _ [] = Tip
     heap k (x:xs) = to_heap k x (heap (k+(1::Int)) xs)
 
     to_heap :: Ord a => Int -> a -> Tree a -> Tree a
-    to_heap k x Tip				 = Branch x Tip Tip
+    to_heap _ x Tip				 = Branch x Tip Tip
     to_heap k x (Branch y l r) | x <= y && odd k = Branch x (to_heap (div2 k) y l) r
 			       | x <= y		 = Branch x l (to_heap (div2 k) y r)
 			       | odd k		 = Branch y (to_heap (div2 k) x l) r
@@ -132,7 +132,7 @@ mergeSort = merge_lists . (runsplit [])
     runsplit run    []	    = [run]
     runsplit []     (x:xs)  = runsplit [x] xs
     runsplit [r]       (x:xs) | x >  r = runsplit [r,x] xs
-    runsplit rl@(r:rs) (x:xs) | x <= r = runsplit (x:rl) xs
+    runsplit rl@(r:_) (x:xs) | x <= r = runsplit (x:rl) xs
 			      | True   = rl : (runsplit [x] xs)
 
     merge_lists :: Ord a => [[a]] -> [a]

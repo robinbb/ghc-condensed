@@ -26,13 +26,13 @@ main = putStr (shows true_or_false "\n")
 
 cmp_name :: Bool -> ProtoName -> ProtoName -> Int#
 
-cmp_name by_local (Unk n1) (Unk n2)        = cmpString n1 n2
-cmp_name by_local (Unk n1) (Imp m n2 _ o2) = cmpString n1 (if by_local then o2 else n2)
-cmp_name by_local (Unk n1) (Prel nm)
+cmp_name _ (Unk n1) (Unk n2)        = cmpString n1 n2
+cmp_name by_local (Unk n1) (Imp _ n2 _ o2) = cmpString n1 (if by_local then o2 else n2)
+cmp_name _ (Unk n1) (Prel nm)
   =  let  (_, n2) = getOrigName nm  in
      cmpString n1 n2
 
-cmp_name by_local (Prel n1) (Prel n2) = cmpName n1 n2
+cmp_name _ (Prel n1) (Prel n2) = cmpName n1 n2
 
 cmp_name True  (Imp _ _ _ o1) (Imp _ _ _ o2) = cmpString o1 o2
 
@@ -76,7 +76,7 @@ data ProtoName
   | Prel        String{-Name-}
 
 cmpString, cmpName :: String -> String -> Int#
-cmpString a b = 0#
+cmpString _ _ = 0#
 cmpName = cmpString
 
 getOrigName :: String -> (String, String)

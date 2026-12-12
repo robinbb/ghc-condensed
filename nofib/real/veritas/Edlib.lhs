@@ -88,7 +88,7 @@ utility to apply a list of functions to a state
 > ( Ok s ) ||| f
 > 	= f s
 
-> ( Bad mesg ) ||| f = Bad mesg
+> ( Bad mesg ) ||| _ = Bad mesg
 
 
 
@@ -110,7 +110,7 @@ vanilla Maybe composed with IO fn
 > ( Ok ( s , u )) |@| f
 > 	= f s u
 
-> ( Bad mesg ) |@| f = Bad mesg
+> ( Bad mesg ) |@| _ = Bad mesg
 
 
 
@@ -129,7 +129,7 @@ vanilla Maybe composed with IO fn
 
 > (///) :: Xst (MayBe a b) -> ( a -> Xin -> Xst (MayBe c b)) -> Xst (MayBe c b)
 
-> x@( xin , st , xout ) /// f
+> x@( xin , st , _ ) /// f
 >	= sendout x x'
 >	  where
 >	  x' = case st of
@@ -152,7 +152,7 @@ as above except second argument not fully evaluated
 
 > (/>/) :: Xst (MayBe a b) -> ( Xin -> Xst (MayBe c b)) -> Xst (MayBe (a,c) b)
 
-> x1@( xin , st , xout ) />/ f
+> x1@( xin , st , _ ) />/ f
 >	= sendout x1 x1'
 >	  where
 >	  x1' = case st of
@@ -180,7 +180,7 @@ as above except form list as state output rather than nested two tuples
 (note, first read, first in list)
 
 
-> x1@( xin , st , xout ) /:>/ f
+> x1@( xin , st , _ ) /:>/ f
 >	= sendout x1 x1'
 >	  where
 >	  x1' = case st of

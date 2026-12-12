@@ -35,7 +35,7 @@ trim   = foldr cons "" . dropWhile (`elem` punct)
 -- Read a line at a time, and produce some kind of response -------------------
 
 session               :: State -> Words -> [Words] -> String
-session rs prev []     = []
+session _ _ []     = []
 session rs prev (l:ls) = response ++ "\n\n" ++ session rs' l ls
                          where (response, rs') | prev == l = repeated rs
                                                | otherwise = answer rs l
@@ -58,8 +58,8 @@ replies key l            = ( map (conjug l . drop (length key))
                            . tails) l
 
 prefix                  :: Eq a => [a] -> [a] -> Bool
-[]     `prefix` xs       = True
-(x:xs) `prefix` []       = False
+[]     `prefix` _       = True
+(_:_) `prefix` []       = False
 (x:xs) `prefix` (y:ys)   = x==y && (xs `prefix` ys)
 
 tails                   :: [a] -> [[a]]          -- non-empty tails of list
@@ -102,15 +102,15 @@ repeated (kt, (r:rp))      = (r, (kt, rp))
 repeated _ = error "repeated: unexpected argument"
 
 newKeyTab                 :: KeyTable -> State -> State
-newKeyTab kt' (kt, rp)     = (kt', rp)
+newKeyTab kt' (_, rp)     = (kt', rp)
 
 keyTabOf                  :: State -> KeyTable
-keyTabOf (kt, rp)          = kt
+keyTabOf (kt, _)          = kt
 
 makeResponse             :: String -> String -> String
 makeResponse ('?':cs) us  = cs ++ " " ++ us ++ "?"
 makeResponse ('.':cs) us  = cs ++ " " ++ us ++ "."
-makeResponse cs       us  = cs
+makeResponse cs       _  = cs
 
 initial     :: State
 initial      = ([(words k, cycle rs) | (k,rs) <-respMsgs], cycle repeatMsgs)

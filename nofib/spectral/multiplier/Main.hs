@@ -172,8 +172,8 @@ multsys wordsize xs = (as,bs,ready,ra,rb,prod)
         f :: [Int] -> W
         f as = ntrans wordsize (map (ibits wordsize) (g start as))
         g :: B -> [Int] -> [Int]
-        g [] xs = []
-        g st [] = []
+        g [] _ = []
+        g _ [] = []
         g (0:sts) xs = 0 : g sts xs
         g (1:sts) (x:xs) = x : g sts xs
         g _ _ = error "g: unexpected arguments"
@@ -198,13 +198,13 @@ multiplier k start a b = (ready, regA, regB, regP)
 -- Comparator
 
 regIs0 :: Int -> W -> B
-regIs0 k xs = wideAnd (map inv xs)
+regIs0 _ xs = wideAnd (map inv xs)
 
 -------------------------------------------------------------------
 -- Combinational shifters
 
 shl :: Int -> W -> W
-shl k xs = drop 1 xs ++ [zerO]
+shl _ xs = drop 1 xs ++ [zerO]
 
 shr :: Int -> W -> W
 shr k xs = [zerO] ++ take (k-1) xs
@@ -213,7 +213,7 @@ shr k xs = [zerO] ++ take (k-1) xs
 -- Adder
 
 add :: Int -> W -> W -> B -> (B,W)
-add 0 xs ys cin = (cin,[])
+add 0 _ _ cin = (cin,[])
 --should be:add (k+1) (x:xs) (y:ys) cin = (cout,s:ss)
 add k (x:xs) (y:ys) cin
   | k < 0     = error "Main.add < 0"
@@ -260,13 +260,13 @@ breg sto a = x
   where x = latch (bmux1 sto x a)
 
 wreg :: Int -> B -> [B] -> [B]
-wreg 0 sto [] = []
+wreg 0 _ [] = []
 wreg n sto (x:xs) =
   breg sto x : wreg (n-1) sto xs
 wreg _ _ _ = error "wreg: unexpected arguments"
 
 wlat :: Int -> [B] -> [B]
-wlat 0 xs = []
+wlat 0 _ = []
 --should be:wlat (k+1) (x:xs) = latch x : wlat k xs
 wlat k (x:xs) | k < 0 = error "wlat"
 	      | otherwise = latch x : wlat (k-1) xs
@@ -343,7 +343,7 @@ xor = lift21 forceBit f
 -------------------------------------------------------------------
 -- Wide gates
 
-wideGate f [x] = x
+wideGate _ [x] = x
 wideGate f xs =
   f (wideGate f (take i xs))
     (wideGate f (drop i xs))
@@ -365,7 +365,7 @@ forceBit :: Bit->Bool
 forceBit x = (x==0)
 
 headstrict :: (a->Bool) -> [a] -> [a]
-headstrict force [] = []
+headstrict _ [] = []
 headstrict force xs = if force (maybe (error "head: empty list") NE.head (NE.nonEmpty xs)) then xs else xs
 
 pairstrict :: (a->Bool) -> (b->Bool) -> ([a],[b]) -> ([a],[b])
@@ -375,7 +375,7 @@ pairstrict force1 force2 p =
      else if force2 (maybe (error "head: empty list") NE.head (NE.nonEmpty y)) then p else p
   where (x,y) = p
 
-lift11 force f [] = []
+lift11 _ _ [] = []
 lift11 force f (x:xs) = headstrict force (f x : lift11 force f xs)
 
 {-
@@ -391,21 +391,21 @@ lift21 force f (y:ys) (z:zs) =
    (f y z : lift21 force f ys zs) -- ??? space leak here?
 lift21 _ _ _ _ = error "lift21: unexpected arguments"
 
-lift31 force f [] ys zs = []
-lift31 force f xs [] zs = []
-lift31 force f xs ys [] = []
+lift31 _ _ [] _ _ = []
+lift31 _ _ _ [] _ = []
+lift31 _ _ _ _ [] = []
 lift31 force f (x:xs) (y:ys) (z:zs) =
   headstrict force (f x y z : lift31 force f xs ys zs)
 
-lift41 force f [] xs ys zs = []
-lift41 force f ws [] ys zs = []
-lift41 force f ws xs [] zs = []
-lift41 force f ws xs ys [] = []
+lift41 _ _ [] _ _ _ = []
+lift41 _ _ _ [] _ _ = []
+lift41 _ _ _ _ [] _ = []
+lift41 _ _ _ _ _ [] = []
 lift41 force f (w:ws) (x:xs) (y:ys) (z:zs) =
   headstrict force (f w x y z : lift41 force f ws xs ys zs)
 
-lift22 force1 force2 f [] ys = ([],[])
-lift22 force1 force2 f xs [] = ([],[])
+lift22 _ _ _ [] _ = ([],[])
+lift22 _ _ _ _ [] = ([],[])
 lift22 force1 force2 f (x:xs) (y:ys) =
   pairstrict force1 force2 (a:as, b:bs)
   where (a,b) = f x y
@@ -415,28 +415,28 @@ lift22 force1 force2 f (x:xs) (y:ys) =
 -- Words
 
 word11 :: Int -> (a->b) -> [a] -> [b]
-word11 0 f as = []
+word11 0 _ _ = []
 word11 k f as = f (maybe (error "head: empty list") NE.head (NE.nonEmpty as)) : word11 (k-1) f (maybe (error "tail: empty list") NE.tail (NE.nonEmpty as))
 
 word21 :: Int -> (a->b->c) -> [a] -> [b] -> [c]
-word21 0 f as bs = []
+word21 0 _ _ _ = []
 word21 k f as bs =
   f (maybe (error "head: empty list") NE.head (NE.nonEmpty as)) (maybe (error "head: empty list") NE.head (NE.nonEmpty bs)) : word21 (k-1) f (maybe (error "tail: empty list") NE.tail (NE.nonEmpty as)) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty bs))
 
 word31 :: Int -> (a->b->c->d) -> [a] -> [b] -> [c] -> [d]
-word31 0 f as bs cs = []
+word31 0 _ _ _ _ = []
 word31 k f as bs cs =
   f (maybe (error "head: empty list") NE.head (NE.nonEmpty as)) (maybe (error "head: empty list") NE.head (NE.nonEmpty bs)) (maybe (error "head: empty list") NE.head (NE.nonEmpty cs)) :
     word31 (k-1) f (maybe (error "tail: empty list") NE.tail (NE.nonEmpty as)) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty bs)) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty cs))
 
 word12 :: Int -> (a->(b,c)) -> [a] -> ([b],[c])
-word12 0 f as = ([],[])
+word12 0 _ _ = ([],[])
 word12 k f as = (b:bs,c:cs)
   where (b,c) = f (maybe (error "head: empty list") NE.head (NE.nonEmpty as))
         (bs,cs) = word12 (k-1) f (maybe (error "tail: empty list") NE.tail (NE.nonEmpty as))
 
 word22 :: Int -> (a->b->(c,d)) -> [a] -> [b] -> ([c],[d])
-word22 0 f as bs = ([],[])
+word22 0 _ _ _ = ([],[])
 word22 k f as bs = (c:cs,d:ds)
   where (c,d) = f (maybe (error "head: empty list") NE.head (NE.nonEmpty as)) (maybe (error "head: empty list") NE.head (NE.nonEmpty bs))
         (cs,ds) = word22 (k-1) f (maybe (error "tail: empty list") NE.tail (NE.nonEmpty as)) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty bs))
@@ -453,7 +453,7 @@ trans xs =
     then []
     else map (maybe (error "head: empty list") NE.head . NE.nonEmpty) xs : trans (map (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) xs)
 
-ntrans 0 xs = []
+ntrans 0 _ = []
 ntrans i xs = map (maybe (error "head: empty list") NE.head . NE.nonEmpty) xs : ntrans (i-1) (map (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) xs)
 
 dec :: Int -> Int -> String
@@ -464,7 +464,7 @@ dec k n =
 
 ibits :: Int -> Int -> [Int]
 ibits n i = reverse (f_ibits n i)
-  where f_ibits 0 i = []
+  where f_ibits 0 _ = []
         f_ibits n i = i `mod` 2 : f_ibits (n-1) (i `div` 2)
 
 {- bitsi converts a binary number represented by a list of bits
@@ -487,7 +487,7 @@ bitrep n = ntrans n . map (ibits n)
 -- Formatting
 
 rept :: Int -> a -> [a]
-rept 0 x = []
+rept 0 _ = []
 rept i x = x : rept (i-1) x
 
 mksepline c = "\n" ++ rept 79 c ++ "\n"
@@ -526,7 +526,7 @@ returning the value on the ys signal at the first cycle that xs is
 
 when :: B -> W -> [Int]
 when (0:xs) w = when xs (map (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) w)
-when (1:xs) w = map (maybe (error "head: empty list") NE.head . NE.nonEmpty) w
+when (1:_) w = map (maybe (error "head: empty list") NE.head . NE.nonEmpty) w
 when _ _ = error "when: unexpected arguments"
 
 -------------------------------------------------------------------

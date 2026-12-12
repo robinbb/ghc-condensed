@@ -28,7 +28,7 @@ import Data.Function (const)
 class C a b | a -> b where op :: a -> b
 
 eq :: a -> a -> ()
-eq x y = ()
+eq _x _y = ()
 
 f :: forall a. C Bool a => a -> Bool
 f x = const True (\(y::b) ->                          -- y::beta

@@ -12,6 +12,6 @@ class C t where
 
 instance C X1 where
     type D X1 = Bool -> Bool
-    f _ h = ()
+    f _ _ = ()
 
 foo = f X1 (\x -> x)

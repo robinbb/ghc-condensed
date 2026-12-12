@@ -420,6 +420,111 @@ flags, before the run. The measurement of the testsuite with the flags in
 EXTRA_HC_OPTS under-counted this flag by half (66 tests of 109): the build
 and the testsuite run are the count.
 
+An unused pattern variable is an error with no flag as well
+(`DELETED-WARNINGS.md`): a variable bound by a term-level pattern (a
+function equation, a lambda, a case alternative, a `do` bind, a view or
+bang pattern, an invisible type pattern `@a`) that the right-hand side
+does not use stops the module, under `-w` too. A name beginning with an
+underscore is never reported; a bind statement at the GHCi prompt, a
+pattern quote and the fields a `{..}` wildcard binds are exempt, and so
+is derived code, through the `tcl_in_derived_code` bit of the local
+environment (the inaccessible-code bit, generalised: `renameDeriv` sets
+it as `tcMethods` does for a derived instance), since a derived `fmap`
+binds `f` in every equation and uses it only where the constructor
+mentions the last type variable. The renamer reports it, so a module
+with one shows none of its typechecker diagnostics, and a `[d| |]`
+quote's binders are reported at the quote, spliced code's at the splice
+(a generator writes `wildP`, or `mkName "_x"`). The fix is a wildcard,
+or `_name` where the name documents or a test's expectation names it;
+`x@p` loses its `x@`, a pun `C { x }` becomes `C { x = _ }`, and an
+operator binder (`f (+) x`) is used or renamed, since it cannot take an
+underscore. `_build-work/rewrite-um.rb` does the first four from a site
+list (`path<TAB>line<TAB>col[<TAB>name]`), right to left within a line,
+and verifies the name: the code is GHC-40910 for the top-level, imported
+and type-pattern provenances too, so a site list without names put 70 of
+those under the rewriter, and an as-pattern is `x@p` with nothing
+between, since `t1 @t2` is two invisible binders and `a @ b` an infix
+definition (both mangled before the rule was tightened). happy names
+every binder it generates: in coerce mode every stack slot, `happyRest`
+and `tk` of a monadic reduction, the error handler's three arguments,
+`happyReturn1`'s token list, the `$$` payload of the token dispatch, the
+token of the end-of-input action and report of a grammar without
+`%lexer`, and the template's `happyAccept`, `happyShift`, `happyDropStk`,
+`happyTcHack` and `happyDontSeq` arguments; `wildcardUnusedBinders` in
+`hadrian/src/Rules/Generate.hs` reads each reduction and lambda whole and
+wildcards what the body never mentions (the template lines are in
+`dropUnusedTemplateImports`'s table), the corpus happy-lib copies
+generate the shapes themselves (`ProduceCode.lhs`, `HappyTemplate.hs`;
+the purescript copy's older template ignores more) and their checked-in
+frontend parsers carry the template edit. alex's wrappers bind nothing
+unused. Measured with `build-warnings/sweep.rb --flag unused-matches
+--code 40910` (9,641 sites in the test roots; the old happy outputs of
+nofib/gc/happy, HappyTest, T20261, T5631 and joao-circular carry LINE
+pragmas into a template, so their sites come from copies with the
+pragmas blanked), `_build-work/scan-corpus-um.rb` over every corpus
+component (3,065, a third in parsers generated at build time) and the
+generated parsers of the compiler and hpc typechecked through copies
+with their `-w` dropped (667, all but five the generator's); haddock's
+fixtures are outside the sweep roots and were typechecked in a loop.
+
+The build and the testsuite run then found what the measurement could
+not. Cmm/Parser.y's five hand-written sites (three `other` catch-alls, the
+`op` of an empty-list equation, an unused `platform` bind), since only
+Parser.y's hand-written code had been checked; and `wildcardUnusedBinders`
+runs in the happy rule, so the generated parser of a grammar that did not
+change (Cmm/Parser.hs, hpc's) must be deleted for the pass to apply, as
+for any fix-up table. In the test roots, 131 sites in 84 files outside the
+sweep's reach: GHCi scripts (a `let` at the prompt reports its pattern
+variables, only a bind statement is exempt), the plugin packages a
+Makefile `pre_cmd` builds (cabal stops at the first failing module, so a
+loop over every plugin source with `-fno-code -package ghc` found the rest
+at once), ghc-api programs, the tcplugins, nofib's awards, haddock-test's
+own sources, a `.hs_1` template a Makefile copies, a
+`-fdiagnostics-as-json` test. Shapes that need more than a wildcard: a
+linear binder that an empty case or a hole leaves unused takes `_x`, since
+a wildcard is a non-linear pattern (LinearEmptyCase, LinearHole); a binder
+whose name is the point stays and is used through `const` or its own
+body, since an underscore name is never reported as shadowing (T1972), is
+not a hole-fit candidate by that name (T14273) and is not what a quote's
+`mkName "x"` captures (T5037); an invisible binder whose pun error is the
+typechecker's, which the renamer's error would pre-empt, gets a use in a
+pattern signature, `f2 @b (_ :: b)` (T23738_fail_pun); a conflict or
+shadowing test keeps its duplicated binder and accepts the unused errors
+beside its own (T14114, T22478b, T22478d, TyAppPat_Nonlinear*, qq006,
+TH_spliceD1); exactprint's `.expected.hs` files are parsed, never renamed,
+and the sweep's rewrite of them is reverted. The layout trap: a site on
+the line that opens a `do`, `let`, `where` or `of` block with the block's
+first item after it moves the block's column by the change in length
+(`xs` to `_`, `x` to `_x`, `x@` dropped), and the continuation lines at
+the old column then parse as something else (stm046, stm048, T14066;
+web-routes in the corpus); `_build-work/layout-shift-um.rb` finds such
+lines in the diff against HEAD and moves the block. 113 tests accepted
+cosmetic diffs (`_x` in a message, a shifted column, a source listing),
+and the hypsrc refs of the two haddock fixtures edited.
+The tier runs then found what `typecheck.rb` cannot typecheck (QuickCheck's
+Random.hs under its CPP, in all four copies: the sites of a module behind
+the first failing one show only in the next round, so a copy's remaining
+modules are fixed by text in every copy at once), a grammar's hand-written
+`happyError` (pretty-show), a layout slip of my own in the happy-lib
+generator edit (a `case` alternative one column short), bytestring's
+tests, which only libtests builds (`otherwise -> Nothing` as a case
+alternative binds a variable named `otherwise`), and hamlet templates:
+hamlet's `$maybe`, `$forall`, `$with` and `$of` bind pattern variables
+through the quasiquote, reported at the quote one template per round
+(each failed splice stops the module), and its `{..}` expands to a pun of
+every field, which the RecordWildCards exemption does not cover; an
+underscore name is a valid hamlet variable, so the binder a template
+never uses within its own block takes one, and a scan of every template
+body (inline and `.hamlet`) for a binder its block never mentions found
+them all at once.
+Tier 2 added test suites the scan never built (attoparsec, clock, encoding,
+persistent; a proxy argument that pins an instance type, `(s :: a)`, keeps
+its scope as `(_s :: a)`), uniplate's builder helpers, QuickCheck 2.14's
+own shapes, and a generator: persistent's TH binds the argument of
+`tabulateEntityA` and `tabulateEntityApply` for a sum entity whose body is
+an error, so the clause takes `WildP` there, as the splice is reported at
+every `share` of a sum entity.
+
 Inaccessible code is an error with no flag as well: a pattern match whose
 constructor brings a contradiction into scope, or an equation of a closed
 type family that earlier equations overlap, stops the module, under `-w`

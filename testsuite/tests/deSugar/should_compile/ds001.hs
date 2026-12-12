@@ -8,13 +8,13 @@ module ShouldCompile where
 
 f x = x
 
-g x y z = f z
+g _ _ z = f z
 
-j w x y z = g w x z
+j w x _ z = g w x z
 
-h x y = f y
+h _ y = f y
   where
-    f a b = a
+    f a _ = a
 
 -- simple pattern bindings
 

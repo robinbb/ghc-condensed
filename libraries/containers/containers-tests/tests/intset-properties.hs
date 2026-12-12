@@ -470,7 +470,7 @@ prop_splitRoot s = loop ls && (s == unions ls)
                           , x > y ]
 
 prop_partition :: IntSet -> Int -> Property
-prop_partition s i = case partition odd s of
+prop_partition s _ = case partition odd s of
     (s1,s2) -> valid s1 .&&.
                valid s2 .&&.
                all odd (toList s1) .&&.
@@ -478,7 +478,7 @@ prop_partition s i = case partition odd s of
                s === s1 `union` s2
 
 prop_filter :: IntSet -> Int -> Property
-prop_filter s i =
+prop_filter s _ =
   let parts = partition odd s
       odds = filter odd s
       evens = filter even s

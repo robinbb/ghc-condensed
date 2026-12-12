@@ -14,7 +14,7 @@ plugin :: Plugin
 plugin = defaultPlugin { driverPlugin = hooksP }
 
 hooksP :: [CommandLineOption] -> HscEnv -> IO HscEnv
-hooksP opts hsc_env = do
+hooksP _ hsc_env = do
   hSetBuffering stdout NoBuffering
   let hooks  = hsc_hooks hsc_env
       hooks' = hooks { runPhaseHook = Just fakeRunPhaseHook }

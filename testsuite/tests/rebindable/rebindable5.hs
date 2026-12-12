@@ -57,7 +57,7 @@ module Main where
 
         instance HasFail IO where
                 {
-                fail s = debugFunc "fail" (returnIO undefined);
+                fail _ = debugFunc "fail" (returnIO undefined);
         --      fail s = debugFunc "fail" (Prelude.fail s);
                 };
 
@@ -103,12 +103,12 @@ module Main where
 
         instance HasMinus Rational where
                 {
-                (-) x y = y; -- changed function
+                (-) _ y = y; -- changed function
                 };
 
         instance HasMinus Integer where
                 {
-                (-) x y = y; -- changed function
+                (-) _ y = y; -- changed function
                 };
 
 

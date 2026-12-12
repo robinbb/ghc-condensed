@@ -17,7 +17,7 @@ initEnv _ = [("$prec", (Numb 20))]
 
 -- environment lookup
 lookupEnv :: String -> Env -> BasicExp
-lookupEnv str []     = BSError
+lookupEnv _ []     = BSError
 lookupEnv str ((s,bexp):es) = if s==str then bexp
 					else lookupEnv str es
 
@@ -25,7 +25,7 @@ lookupEnv str ((s,bexp):es) = if s==str then bexp
 enterEnv :: String -> BasicExp -> Env -> Env
 enterEnv str bexp env = (str, bexp):env1
 			where
-				env1 = filter (\c@(s,e) -> s/=str) env
+				env1 = filter (\(s,_) -> s/=str) env
 
 
 

@@ -68,12 +68,12 @@ instance ToAbstract c a => ToAbstract (Named name c) (Named name a) where
 instance ToAbstract CPattern (APattern CExpr) where
 
 instance ToAbstract LetDef [ALetBinding] where
-    toAbstract (LetDef d) = do _ <- letToAbstract
+    toAbstract (LetDef _) = do _ <- letToAbstract
                                undefined
         where letToAbstract = do
-                  localToAbstract lhsArgs $ \args ->
+                  localToAbstract lhsArgs $ \_ ->
                           foldM lambda undefined (undefined :: [a])
-              lambda _ _ = do x <- freshNoName undefined
+              lambda _ _ = do _ <- freshNoName undefined
                               return undefined
 
 instance HasFresh NameId FreshThings where

@@ -242,7 +242,7 @@ diffFile :: Config c -> FilePath -> FilePath -> IO ()
 diffFile cfg diff file = do
   Just ref <- readRef cfg file
   out <- readOut cfg dcfgOutDir file
-  noCompilationOut <- readOut cfg dcfgNoCompilationOutDir file
+  _ <- readOut cfg dcfgNoCompilationOutDir file
   oneShotOut <- readOut cfg dcfgOneShotOutDir file
   writeFile (dumpFile "ref") $ ccfgDump ccfg ref
   writeFile (dumpFile "out") $ ccfgDump ccfg out

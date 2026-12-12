@@ -145,10 +145,10 @@ Report any conflicts in the grammar.
 
 >       (case expect g of
 >          Just n | n == sr && rr == 0 -> return ()
->          Just n | rr > 0 ->
+>          Just _ | rr > 0 ->
 >                  die ("The grammar has reduce/reduce conflicts.\n" ++
 >                       "This is not allowed when an expect directive is given\n")
->          Just n ->
+>          Just _ ->
 >                 die ("The grammar has " ++ show sr ++
 >                      " shift/reduce conflicts.\n" ++
 >                      "This is different from the number given in the " ++
@@ -350,7 +350,7 @@ selects what counts as a reduction when calculating used/unused
 > possDelit :: String -> String -> IO (String,String)
 > possDelit ('y':'l':'.':nm) fl = return (deLitify fl,reverse nm)
 > possDelit ('y':'.':nm) fl     = return (fl,reverse nm)
-> possDelit f            fl     =
+> possDelit f            _     =
 >	dieHappy ("`" ++ reverse f ++ "' does not end in `.y' or `.ly'\n")
 
 > deLitify :: String -> String
@@ -359,14 +359,14 @@ selects what counts as a reduction when calculating used/unused
 >       deLit ('>':' ':r)  = deLit1 r
 >       deLit ('>':'\t':r)  = '\t' : deLit1 r
 >       deLit ('>':'\n':r)  = deLit r
->       deLit ('>':r)  = error "Error when de-litify-ing"
+>       deLit ('>':_)  = error "Error when de-litify-ing"
 >       deLit ('\n':r) = '\n' : deLit r
 >       deLit r        = deLit2 r
 >       deLit1 ('\n':r) = '\n' : deLit r
 >       deLit1 (c:r)    = c : deLit1 r
 >       deLit1 []       = []
 >       deLit2 ('\n':r) = '\n' : deLit r
->       deLit2 (c:r)    = deLit2 r
+>       deLit2 (_:r)    = deLit2 r
 >       deLit2 []       = []
 
 ------------------------------------------------------------------------------
@@ -452,7 +452,7 @@ How would we like our code to be generated?
 > optToTarget OptArrayTarget 	= Just TargetArrayBased
 > optToTarget _			= Nothing
 
-> template_file temp_dir target cli coerce
+> template_file temp_dir target cli _
 >   = temp_dir ++ "/HappyTemplate" ++ array_extn ++ ghc_extn ++ debug_extn
 >  where
 >	 ghc_extn   | OptUseCoercions `elem` cli = "-coerce"
@@ -546,7 +546,7 @@ Extract various command-line options.
 >		[]	   -> return Nothing
 >		f:fs       -> return (Just (map toLower (maybe (error "last: empty list") NE.last (NE.nonEmpty (f:fs)))))
 
-> getCoerce target cli
+> getCoerce _ cli
 >	= if OptUseCoercions `elem` cli
 >	     then if OptGhcTarget `elem` cli
 >			then return True

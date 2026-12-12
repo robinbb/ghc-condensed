@@ -30,7 +30,7 @@ class FromStr a where
      fromStr :: String -> a
 
 typeError :: FromStr a => a -> a
-typeError t = error "type error"
+typeError _ = error "type error"
 
 instance {-# OVERLAPPABLE #-} FromStr [a] where
      fromStr _ = typeError undefined  -- line 8

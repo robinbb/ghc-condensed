@@ -65,4 +65,4 @@ solveCt ( PluginDefs {..} ) ct@( CDictCan (DictCt { di_cls } ))
       evTerm :: EvTerm
       evTerm = EvExpr $ mkCoreConApps ( classDataCon di_cls ) []
   = pure $ Just ( evTerm, ct )
-solveCt _ ct = pure Nothing
+solveCt _ _ = pure Nothing

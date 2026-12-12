@@ -37,7 +37,7 @@ class D c where
 instance D FooC where
   data D1 FooC = D1F { noo :: Int }
 
-  works x d = d  -- d unchanged, so OK
+  works _ d = d  -- d unchanged, so OK
 
   buggy x d@(D1F { noo = k }) =
     d { noo = k + x }

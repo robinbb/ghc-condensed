@@ -14,11 +14,11 @@ import Prelude (fromIntegral)
 import Language.Haskell.TH
 
 decls = [d|
-    f1 x = 1; f2 x = 2; f3 x = 3
+    f1 _ = 1; f2 _ = 2; f3 _ = 3
     {-# INLINE f1 #-} 
     {-# INLINE [2] f2 #-} 
     {-# INLINE CONLIKE [~2] f3 #-} 
-    g1 x = 1; g2 x = 2; g3 x = 3
+    g1 _ = 1; g2 _ = 2; g3 _ = 3
     {-# SPECIALISE g1 :: Int -> Int #-}
     {-# SPECIALISE [2] g2 :: Int -> Int #-}
     {-# SPECIALISE INLINE [~2] g3 :: Int -> Int #-}

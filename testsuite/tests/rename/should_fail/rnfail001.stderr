@@ -1,6 +1,6 @@
+rnfail001.hs:5:3: error: [GHC-10498]
+    • Conflicting definitions for ‘_x’
+      Bound at: rnfail001.hs:5:3-4
+                rnfail001.hs:5:6-7
+    • In an equation for ‘f’
 
-rnfail001.hs:5:3: [GHC-10498]
-    Conflicting definitions for ‘x’
-    Bound at: rnfail001.hs:5:3
-              rnfail001.hs:5:5
-    In an equation for ‘f’

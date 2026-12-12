@@ -18,7 +18,7 @@ foo x = g (bar (x,x))
 
 bar :: (Int,Int) -> Int
 {-# NOINLINE bar #-}
-bar (x,y) = x
+bar (x,_) = x
 
 baz :: Int -> Int
 {-# NOINLINE baz #-}

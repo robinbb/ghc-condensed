@@ -132,7 +132,7 @@ instance Functor ((:->) a) where
   fmap f (Pair p)    = Pair (fmap (fmap f) p)
   fmap f (p:+:q)     = fmap f p :+: fmap f q
   fmap f (Unit c)    = Unit (f c)
-  fmap f Nil         = Nil
+  fmap _ Nil         = Nil
   fmap f (Table xys) = Table [ (x,f y) | (x,y) <- xys ]
   fmap f (Map g h p) = Map g h (fmap f p)
 
@@ -659,13 +659,13 @@ shrinkFun shr (Table xys) =
   table []  = Nil
   table xys = Table xys
 
-shrinkFun shr Nil =
+shrinkFun _ Nil =
   []
 
 shrinkFun shr (Map g h p) =
   [ mapp g h p' | p' <- shrinkFun shr p ]
  where
-  mapp g h Nil = Nil
+  mapp _ _ Nil = Nil
   mapp g h p   = Map g h p
 
 --------------------------------------------------------------------------

@@ -36,4 +36,4 @@ joinPatches = id
 cleverNamedResolve :: (Conflict (OnPrim p)
                       ,PrimOf (OnPrim p) ~ WithName (PrimOf p))
                    => p -> FL (OnPrim p) -> WithName (PrimOf p)
-cleverNamedResolve x = resolveConflicts . joinPatches
+cleverNamedResolve _ = resolveConflicts . joinPatches

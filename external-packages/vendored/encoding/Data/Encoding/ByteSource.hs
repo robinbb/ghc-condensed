@@ -116,7 +116,7 @@ instance ByteSource Get where
         res <- act
         case res of
             Nothing -> A.empty
-            Just a  -> return res
+            Just _  -> return res
         ) <|> return Nothing
 #else
     fetchAhead act = do

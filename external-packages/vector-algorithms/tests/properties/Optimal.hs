@@ -31,7 +31,7 @@ interleavings xs@(x:xt) ys@(y:yt) =  map (x:) (interleavings xt ys)
 monotones :: Int -> Int -> [[Int]]
 monotones k = atLeastOne 0
  where
- atLeastOne i 0 = [[]]
+ atLeastOne _ 0 = [[]]
  atLeastOne i n = map (i:) $ picks i (n-1)
  picks _ 0             = [[]]
  picks i n | i >= k    = [replicate n k]

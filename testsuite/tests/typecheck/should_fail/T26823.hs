@@ -12,7 +12,7 @@ import System.IO (IO)
 import Prelude (Num((+), (-)), seq)
 
 allocArray :: Int -> IO ()
-allocArray n = do
+allocArray _ = do
   let
     !off    = 18
     !size   = 8

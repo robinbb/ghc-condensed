@@ -79,11 +79,11 @@ tx2dx td texpr
          then panic "tx2dx"
          else dxNormaliseDExpr (tx2dx_aux td dVarEnv texpr)
 
-tx2dx_aux td env (TVar v)
+tx2dx_aux _ env (TVar v)
    = DXVar (utSureLookup env "tx2dx_aux(1)" v)
-tx2dx_aux td env (TCons "int" [])
+tx2dx_aux _ _ (TCons "int" [])
    = DXTwo
-tx2dx_aux td env (TCons "char" [])
+tx2dx_aux _ _ (TCons "char" [])
    = DXTwo
 tx2dx_aux td env (TArr t1 t2)
    = DXFunc [tx2dx_aux td env t1] (tx2dx_aux td env t2)

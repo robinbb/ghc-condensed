@@ -57,10 +57,10 @@ The function @ppr@ does most of the work.
 >
 > ppr pb e = ppr_atomic pb e
 >
-> ppr_atomic pb (EConst (CNum n)) 	= i_num n
-> ppr_atomic pb (EConst (CFun name))	= i_str name
-> ppr_atomic pb (EConst (CBool b))	= i_str (show b)
-> ppr_atomic pb (EVar v) 		= i_str v
+> ppr_atomic _ (EConst (CNum n)) 	= i_num n
+> ppr_atomic _ (EConst (CFun name))	= i_str name
+> ppr_atomic _ (EConst (CBool b))	= i_str (show b)
+> ppr_atomic _ (EVar v) 		= i_str v
 > ppr_atomic pb e = i_concat [i_str "(", ppr pb e, i_str ")"]
 
 @ppr_def@ constructs the @iseq@ for a definition.  The only
@@ -120,10 +120,10 @@ above.
 @iseq@ between successive elements:
 
 > i_interleave :: Iseq -> [Iseq] -> Iseq
-> i_interleave is []  = i_nil
+> i_interleave _ []  = i_nil
 > i_interleave is iss = foldr1 glue iss
 >		    	where glue is1 is2 = is1 `i_append` (is `i_append` is2)
->                             foldr1 f [x] = x
+>                             foldr1 _ [x] = x
 >			      foldr1 f (x:xs) = f x (foldr1 f xs)
 >                             foldr1 _ _ = error "foldr1: unexpected arguments"
 
@@ -146,7 +146,7 @@ result a character string indented by the appropriate amount.
 Here are some useful defintions using @oseq@:
 
 > o_empty :: Oseq              -- An empty oseq
-> o_empty indent npend = []
+> o_empty _ _ = []
 >
 > o_mkstr :: Oseq -> [Char]
 > o_mkstr oseq = oseq 0 False
@@ -170,7 +170,7 @@ spit out the spaces for the indent and reset the flag; otherwise just
 return the character:
 
 > i_char :: Char -> Iseq
-> i_char '\n' rest indent npend = '\n' : rest indent True
+> i_char '\n' rest indent _ = '\n' : rest indent True
 > i_char c    rest indent False	= c    : rest indent False
 > i_char c    rest indent True	= pspaces indent (c : rest indent False)
 
@@ -180,7 +180,7 @@ component @Oseq@s:
 > i_indent n iseq oseq indent npend =
 >   iseq oseq' (indent+n) npend
 >   where
->   oseq' indent' npend' = oseq indent npend'
+>   oseq' _ npend' = oseq indent npend'
 >   -- Ignore the indent passed along to oseq;
 >   -- use the original indent instead.
 

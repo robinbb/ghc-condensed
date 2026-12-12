@@ -929,19 +929,19 @@ instance GShow1Con UWord where
   gliftShowsPrecCon _ _ _ = uWordShowsPrec
 
 uCharShowsPrec :: Int -> UChar p -> ShowS
-uCharShowsPrec p (UChar c) = shows (C# c) . oneHash
+uCharShowsPrec _ (UChar c) = shows (C# c) . oneHash
 
 uDoubleShowsPrec :: Int -> UDouble p -> ShowS
-uDoubleShowsPrec p (UDouble d) = shows (D# d) . twoHash
+uDoubleShowsPrec _ (UDouble d) = shows (D# d) . twoHash
 
 uFloatShowsPrec :: Int -> UFloat p -> ShowS
-uFloatShowsPrec p (UFloat f) = shows (F# f) . oneHash
+uFloatShowsPrec _ (UFloat f) = shows (F# f) . oneHash
 
 uIntShowsPrec :: Int -> UInt p -> ShowS
-uIntShowsPrec p (UInt i) = shows (I# i) . oneHash
+uIntShowsPrec _ (UInt i) = shows (I# i) . oneHash
 
 uWordShowsPrec :: Int -> UWord p -> ShowS
-uWordShowsPrec p (UWord w) = shows (W# w) . twoHash
+uWordShowsPrec _ (UWord w) = shows (W# w) . twoHash
 
 oneHash, twoHash :: ShowS
 oneHash = showChar '#'

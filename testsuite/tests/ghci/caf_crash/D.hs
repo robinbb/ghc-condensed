@@ -14,7 +14,7 @@ f1 :: MyFunc -> String
 f1 (MyFunc s _) = s
 
 f2 :: MyFunc -> IO Int
-f2 (MyFunc s d) = d
+f2 (MyFunc _ d) = d
 
 main :: IO ()
 main = do

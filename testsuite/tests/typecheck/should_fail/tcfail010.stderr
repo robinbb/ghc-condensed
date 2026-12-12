@@ -1,6 +1,6 @@
-tcfail010.hs:6:17: error: [GHC-39999]
+tcfail010.hs:6:18: error: [GHC-39999]
     • No instance for ‘Num [Int]’ arising from a use of ‘+’
     • In the expression: z + 2
-      In the expression: \ (y : z) -> z + 2
-      In an equation for ‘q’: q = \ (y : z) -> z + 2
+      In the expression: \ (_y : z) -> z + 2
+      In an equation for ‘q’: q = \ (_y : z) -> z + 2
 

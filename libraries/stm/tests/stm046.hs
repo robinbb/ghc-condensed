@@ -21,17 +21,17 @@ stmops v1 v2 = do s1 <- readTVar v1
                   return (s1 ++ s2)
 
 stmupdates :: TVar String -> TVar String -> STM ()
-stmupdates v1 v2 = do writeTVar v1 "About to throw exception"
-                      throw (ErrorCall "Exn holding string")
+stmupdates v1 _ = do writeTVar v1 "About to throw exception"
+                     throw (ErrorCall "Exn holding string")
 
 internalexn :: TVar String -> TVar String -> STM ()
-internalexn v1 v2 = catchSTM ( do writeTVar v1 "About to throw exception"
-                                  throw (ErrorCall "Exn holding string" ))
+internalexn v1 _ = catchSTM ( do writeTVar v1 "About to throw exception"
+                                 throw (ErrorCall "Exn holding string" ))
                              (\e -> let _ = e :: SomeException in
                                     writeTVar v1 "Reached handler ")
 
 internalexn2 :: TVar String -> TVar String -> STM ()
-internalexn2 v1 v2 = catchSTM ( do writeTVar v1 "Hello " )
+internalexn2 v1 _ = catchSTM ( do writeTVar v1 "Hello " )
                               (\e -> let _ = e :: SomeException in
                                      writeTVar v1 "Reached handler2 ")
 
@@ -45,7 +45,7 @@ main = do putStr "Before\n"
 
           putStr "Abandoning update with exception\n"
           Control.Exception.catch (atomically ( stmupdates sv1 sv2 ))
-                     (\(e::ErrorCall) -> putStr "Abandoned\n")
+                     (\(_::ErrorCall) -> putStr "Abandoned\n")
 
           putStr "Reading from svars:            "
           x <- atomically ( stmops sv1 sv2 )

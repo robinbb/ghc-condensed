@@ -55,7 +55,7 @@ hGetChars :: Int -> Handle -> IO String
 hGetChars n h = sequence (replicate n (hGetChar h))
 
 getFilePosns :: Int -> Handle -> IO [HandlePosn]
-getFilePosns 0 h = return []
+getFilePosns 0 _ = return []
 getFilePosns x h = do
    p <- hGetPosn h
    hGetChar h

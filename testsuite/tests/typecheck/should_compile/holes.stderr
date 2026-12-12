@@ -7,11 +7,11 @@ holes.hs:8:5: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Relevant bindings include f :: p (bound at holes.hs:8:1)
       Valid hole fits include f :: forall {p}. p
 
-holes.hs:11:7: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+holes.hs:11:8: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Char
-    • In an equation for ‘g’: g x = _
+    • In an equation for ‘g’: g _x = _
     • Relevant bindings include
-        x :: Int (bound at holes.hs:11:3)
+        _x :: Int (bound at holes.hs:11:3)
         g :: Int -> Char (bound at holes.hs:11:1)
       Valid hole fits include f :: forall {p}. p
 

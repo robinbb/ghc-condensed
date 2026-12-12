@@ -21,5 +21,5 @@ data instance T (Maybe a) where
 
 
 f :: a -> T (Maybe a) -> T (Maybe a)
-f x (T3 i) = T3 x
-f x (T4 p q) = T4 p (snd x)
+f x (T3 _) = T3 x
+f x (T4 p _) = T4 p (snd x)

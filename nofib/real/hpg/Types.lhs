@@ -298,7 +298,7 @@ printing the generated program.
 >     showsPrec _ (Id_exp vn)
 >         =  showParen (is_op vn) (showString vn)
 >            where
->            is_op (c:cs)  =  not (isAlpha c)
+>            is_op (c:_)  =  not (isAlpha c)
 >            is_op _ = error "is_op: unexpected argument"
 >     showsPrec d (Val_exp v)        =  showsPrec d v
 >     showsPrec d (Tagged_exp c es)
@@ -331,7 +331,7 @@ by the \prog{ShowS} function \prog{s}.
 \begin{haskell}
 
 > sep_list :: ShowS -> (a -> ShowS) -> [a] -> ShowS
-> sep_list s f []  =  empty_string
+> sep_list _ _ []  =  empty_string
 > sep_list s f xs  =  foldr1 g (map f xs)
 >                     where
 >                     g x y  =  x . s . y

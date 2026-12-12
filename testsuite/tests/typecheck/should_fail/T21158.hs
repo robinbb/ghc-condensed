@@ -18,4 +18,4 @@ foo1 :: [Int] -> T b
 foo1  newx = emptyT { x = newx }
 
 foo2 :: [Int] -> T b
-foo2  newx = case emptyT of MkT x y -> MkT newx y
+foo2  newx = case emptyT of MkT _x y -> MkT newx y

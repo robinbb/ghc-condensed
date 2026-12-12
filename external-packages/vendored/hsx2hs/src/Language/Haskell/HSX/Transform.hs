@@ -140,12 +140,12 @@ transformDecl d = case d of
     FunBind l ms -> fmap (FunBind l) $ mapM transformMatch ms
     -- Instance declarations can contain regular patterns in the
     -- declarations of functions inside it
-    InstDecl l mo irule Nothing -> pure d
+    InstDecl _ _ _ Nothing -> pure d
     InstDecl l mo irule (Just idecls) ->
       fmap (InstDecl l mo irule . Just) $ mapM transformInstDecl idecls
     -- Class declarations can contain regular patterns in the
     -- declarations of automatically instantiated functions
-    ClassDecl l c dh fd Nothing -> pure d
+    ClassDecl _ _ _ _ Nothing -> pure d
     ClassDecl l c dh fd (Just cdecls) ->
         fmap (ClassDecl l c dh fd . Just) $ mapM transformClassDecl cdecls
     -- TH splices are expressions and can contain regular patterns
@@ -594,7 +594,7 @@ transformAlt (Alt l pat rhs decls) = do
     -- declarations to it.
     decls' <- case decls of
            Nothing -> return Nothing
-           Just (BDecls l' ds) -> do ds' <- mapM transformDecl ds
+           Just (BDecls l' ds) -> do _ <- mapM transformDecl ds
                                      return $ Just $ BDecls l' $ decls'' ++ ds
            _           -> error "Cannot bind implicit parameters in the \
                      \ \'where\' clause of a function using regular patterns."
@@ -991,7 +991,7 @@ trPattern p = case p of
     PParen l p           -> tr1pat p (PParen l) trPattern
     PRec l n pfs         -> trNpat pfs (PRec l n) trPatternField
     PAsPat l n p         -> tr1pat p (PAsPat l n) trPattern
-    PWildCard l          -> return p
+    PWildCard _          -> return p
     PIrrPat l p          -> tr1pat p (PIrrPat l) trPattern
     PatTypeSig l p t   -> tr1pat p (\p -> PatTypeSig l p t) trPattern
     PQuasiQuote _ _ _    -> return p
@@ -1293,7 +1293,7 @@ trRPat linear rp = case rp of
     -- The variable should be bound non-linearly.
     RPCAs _ v rp -> do
         -- Transform the subpattern
-        nvt@(name, vs, mt) <- trRPat linear rp
+        nvt@(_, vs, mt) <- trRPat linear rp
         -- ... and create a declaration to bind its value.
         n <- mkCAsDecl nvt
         -- The type of the value is unchanged.
@@ -1310,7 +1310,7 @@ trRPat linear rp = case rp of
     RPAs _ v rp
         | linear ->
              do -- Transform the subpattern
-                nvt@(name, vs, mt) <- trRPat linear rp
+                nvt@(_, vs, mt) <- trRPat linear rp
                 -- ... and create a declaration to bind its value
                 n <- mkAsDecl nvt
                 -- The type of the value is unchanged.

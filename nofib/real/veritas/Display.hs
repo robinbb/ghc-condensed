@@ -45,7 +45,7 @@ wins  = ["Own","Scratch"]
 
 select :: (Eq b) => b -> [b] -> Int
 
-select s [] = 0
+select _ [] = 0
 
 select s (s' : l) = if s==s' then 0 else 1+select s l
 
@@ -155,14 +155,14 @@ show_theory tr@( TreeSt (Tree g _ _ _ _) _ gst)
 
 
 
-show_theory' tr unparse_fn (Goal _ _ _ uid _ True sg lt)
+show_theory' tr unparse_fn (Goal _ _ _ uid _ True sg _)
 	= x_display title display ./.
 	  reTurn tr
           where
           title   = "Signature of Node No. " ++ uid
           display = unparse_fn sg
 
-show_theory' tr unparse_fn (Goal _ _ _ _ _ False _ _)
+show_theory' tr _ (Goal _ _ _ _ _ False _ _)
 	= x_set_status "Theory not yet defined" ./.
 	  reTurn tr
 
@@ -172,7 +172,7 @@ show_theory' tr unparse_fn (Goal _ _ _ _ _ False _ _)
 		
 show_object tr@( TreeSt (Tree g _ _ _ _) _ gst)
 	= case g of
-              	Goal _ _ _ uid _ True sg lt
+              	Goal _ _ _ _ _ True sg _
 	            -> show_obj sg gst' sg att NONE NONE NONE NONE /./
 		       ( \ _ -> reTurn tr )
 		       where
@@ -292,7 +292,7 @@ redo err whre (SOME [OutRadio obj_type, OutText obj_spec, OutRadio win])
 
 
 
-show_Trm sg ps lt attL tm_rep
+show_Trm sg _ _ attL tm_rep
 	= unparse_Trm sg attL
 		(parse_tm (tgL,sg) tm_rep )
 --		(parse_typed_Trm tm_rep ps sg)
@@ -317,7 +317,7 @@ show_Dec sg ps lt attL dc_rep
 -}
 
 
-show_error s = "Bad Object"
+show_error _ = "Bad Object"
 
 
 
@@ -360,7 +360,7 @@ show_arguments tr@(TreeSt t _ _)
 
 
 
-show_args t@(Tree (Goal (SOME tac) op_args _ uid _ _ _ _) _ _ _ _)
+show_args (Tree (Goal (SOME tac) op_args _ uid _ _ _ _) _ _ _ _)
 	= x_display title concat_args
 	  where
 	  concat_args = case op_args of
@@ -368,7 +368,7 @@ show_args t@(Tree (Goal (SOME tac) op_args _ uid _ _ _ _) _ _ _ _)
 		 	     SOME args -> foldr ((++) . (\s->s++ "\n\n")) "" args
 	  title = "Node: " ++ uid ++ "\nTactic: " ++ tac ++ "\nArguments:"
 
-show_args t@(Tree (Goal _ _ _ _ _ _ _ _) _ _ _ _)
+show_args (Tree (Goal _ _ _ _ _ _ _ _) _ _ _ _)
 	= x_set_status "No tactic applied!"
 
 

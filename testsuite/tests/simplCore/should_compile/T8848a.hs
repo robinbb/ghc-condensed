@@ -5,7 +5,7 @@ import Data.Ord (Ord)
 import Data.Int (Int)
 
 f :: Ord a => b -> a -> a
-f y x = x
+f _ x = x
 
 {-# SPECIALISE f :: b -> [Int] -> [Int] #-}
 

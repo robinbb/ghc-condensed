@@ -23,7 +23,7 @@ tol_cal x dif jcb_itn =
 			if jcb_itn
 			then error "Jacobi iteration: solution too small!"
 			else error "main iteration: solution too small!"
-		otherwise ->
+		_ ->
 			if jcb_itn || (x_abs_max>=(1::Frac_type))
 			then sqrt ( sq_sum_abs_dif/x_sq_sum )
 			else sqrt ( sq_sum_abs_dif )

@@ -79,7 +79,7 @@ instance MyNum (ORArray a) => MyNum (Ast a) where
 instance MyNum (ORArray a) => MyReal (Ast a)
 instance MyRealFrac (ORArray a) => MyRealFrac (Ast a) where
   {-# INLINE fun #-}
-  fun x = ()
+  fun _ = ()
   
 instance MyRealFloat (ORArray a) => MyRealFloat (Ast a)
 

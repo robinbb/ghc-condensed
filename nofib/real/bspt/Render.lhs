@@ -87,7 +87,7 @@
 > printBSPT le re d (Cell x _ _) =  movePrintTo (middle le re) d (show x)
 > printBSPT le re d tree | re-le<=20 = writeVert (mid,d) (map (\x->x:[]) (show (countLeaves tree)))
 >						  where mid = middle le re
-> printBSPT le re d (BSP part nodeinfo left right) = movePrintTo mid d "@" ++
+> printBSPT le re d (BSP _ _ left right) = movePrintTo mid d "@" ++
 >                                                (printBSPT le mid (d+14) left) ++
 > 				 	 	 (printBSPT mid re (d+14) right)
 > 						  where mid = middle le re

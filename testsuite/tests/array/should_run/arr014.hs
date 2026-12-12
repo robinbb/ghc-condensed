@@ -30,5 +30,5 @@ setup = let isz = 10
 
 main :: IO ()
 main = do
-         a <- stToIO setup
+         _ <- stToIO setup
          return ()

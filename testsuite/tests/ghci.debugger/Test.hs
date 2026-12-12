@@ -30,7 +30,7 @@ infixr 5 :^
 --test T{t=t1} = undefined
 
 instance Show Show1 where
- show (S1 a b c) = show (a)
+ show (S1 a _ _) = show (a)
 
 type Just1 = Maybe
 

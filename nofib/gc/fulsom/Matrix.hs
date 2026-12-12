@@ -47,7 +47,7 @@ mat4x1' (r1,r2,r3) xyz = (x,y,z)
                              z = dorow r3 xyz
 
 dorow' :: (Fractional a) => Row -> R3 a -> a
-dorow' (m11,m12,m13,m14) (x,y,z)
+dorow' (m11,m12,m13,_) (x,y,z)
     = case (m1 * x) + (m2 * y) + (m3 * z) of n -> n
        where
          m1 = realToFrac m11

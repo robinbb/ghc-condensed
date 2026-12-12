@@ -61,7 +61,7 @@ f (# x00, x01, x02, x03, x04, x05, x06, x07, x08, x09
 {-# OPAQUE f #-}
 
 f2 :: T -> T -> T
-f2 a b = f a
+f2 a _ = f a
 {-# OPAQUE f2 #-}
 
 w :: Int -> T -> T

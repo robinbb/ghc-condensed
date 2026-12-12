@@ -5,8 +5,8 @@ T7368a.hs:15:6: error: [GHC-18872]
         Bad f :: Type
       Expected: f (Bad f)
         Actual: Bad w0
-    • In the pattern: Bad x
-      In an equation for ‘fun’: fun (Bad x) = True
+    • In the pattern: Bad _x
+      In an equation for ‘fun’: fun (Bad _x) = True
     • Relevant bindings include
         fun :: f (Bad f) -> Bool (bound at T7368a.hs:15:1)
 

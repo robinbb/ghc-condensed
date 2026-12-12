@@ -15,4 +15,4 @@ main = do
       App a b -> print (a, b)
 
     case typeRep @(Int# -> Char) of
-      App a b -> print $ App a (typeRep @String)
+      App a _ -> print $ App a (typeRep @String)

@@ -23,14 +23,14 @@ initTVars = do v1 <- newTVar 0
 
 -- Increment v1, retry
 optionOne :: TVar Int -> TVar Int -> STM ()
-optionOne v1 v2 = do x <- readTVar v1
-                     writeTVar v1 (x + 10)
-                     retry
+optionOne v1 _ = do x <- readTVar v1
+                    writeTVar v1 (x + 10)
+                    retry
 
 -- Increment v2, don't retry
 optionTwo :: TVar Int -> TVar Int -> STM ()
-optionTwo v1 v2 = do x <- readTVar v2
-                     writeTVar v2 (x + 10)
+optionTwo _ v2 = do x <- readTVar v2
+                    writeTVar v2 (x + 10)
 
 -- Combine options one and two.  We should be left with optionTwo because
 -- optionOne attempts to retry while valid.

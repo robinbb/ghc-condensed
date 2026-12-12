@@ -59,11 +59,11 @@ sem_fifo :: Assertion
 sem_fifo = do
   c <- newChan
   q <- new 0
-  t1 <- forkIO $ do wait q; writeChan c 'a'
+  _ <- forkIO $ do wait q; writeChan c 'a'
   threadDelay 10000
-  t2 <- forkIO $ do wait q; writeChan c 'b'
+  _ <- forkIO $ do wait q; writeChan c 'b'
   threadDelay 10000
-  t3 <- forkIO $ do wait q; writeChan c 'c'
+  _ <- forkIO $ do wait q; writeChan c 'c'
   threadDelay 10000
   signal q
   a <- readChan c
@@ -80,7 +80,7 @@ sem_kill  = do
   threadDelay 100000
   killThread t
   m <- newEmptyMVar
-  t <- forkIO $ do wait q; putMVar m ()
+  _ <- forkIO $ do wait q; putMVar m ()
   signal q
   takeMVar m
 
@@ -88,7 +88,7 @@ sem_kill  = do
 sem_bracket :: Assertion
 sem_bracket = do
   q <- new 1
-  ts <- forM [1..100000] $ \n ->
+  ts <- forM [1..100000] $ \_ ->
      forkIO $ bracket_ (wait q) (signal q) (return ())
   mapM_ killThread ts
   wait q

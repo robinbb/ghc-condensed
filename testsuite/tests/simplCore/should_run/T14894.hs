@@ -9,7 +9,7 @@ import System.IO (print)
 import Prelude (Num((+)))
 import System.Environment
 summap :: (Int -> Int) -> (Int -> Int)
-summap f n = f 10
+summap f _ = f 10
 {-# NOINLINE summap #-}
 
 main = do

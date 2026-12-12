@@ -204,7 +204,7 @@
 		encountered.
 
 > mapcatButton :: (Button->String) -> Command -> [Button] -> String
-> mapcatButton f cmd [] = []
+> mapcatButton _ _ [] = []
 > mapcatButton f cmd (butt@(cmd',_,_):butts)
 >				| cmd==cmd' = mapcat f butts
 >		 		| otherwise = f butt ++ mapcatButton f cmd butts

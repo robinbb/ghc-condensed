@@ -11,6 +11,6 @@ type Foo x = forall a. a -> x
 foo :: Foo (Foo ())
 -- foo :: forall a. a -> forall b. b -> ()
 --  NOT   forall a. a -> a -> ()
-foo x = undefined
+foo _ = undefined
 
 baz = foo 'c' True

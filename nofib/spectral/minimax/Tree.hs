@@ -20,7 +20,7 @@ mapTree :: (a -> b) -> (Tree a) -> (Tree b)
 mapTree f (Branch a l) = Branch (f a) (map (mapTree f) l)
 
 prune :: Int -> (Tree a) -> (Tree a)
-prune 0 (Branch a l) = Branch a []
+prune 0 (Branch a _) = Branch a []
 --should be:prune (n+1) (Branch a l) = Branch a (map (prune n) l)
 prune n (Branch a l) | n < 0     = error "Tree.prune: < 0"
 		     | otherwise = Branch a (map (prune (n-1)) l)

@@ -91,13 +91,13 @@ pattern Pat5 :: forall {a}. () => forall {b}. a -> b -> T7 a
 pattern Pat5 x y = C7 x y
 
 bar3 :: (T7 a) -> ()
-bar3 (Pat1 x y) = ()
-bar3 (Pat2 x y) = ()
+bar3 (Pat1 _ _) = ()
+bar3 (Pat2 _ _) = ()
 bar3 _ = error "bar3: unexpected argument"
 
 bar4 :: (T8 a) -> ()
-bar4 (Pat3 x y) = ()
-bar4 (Pat4 x y) = ()
+bar4 (Pat3 _ _) = ()
+bar4 (Pat4 _ _) = ()
 bar4 _ = error "bar4: unexpected argument"
 
 -- Existential variable quantification

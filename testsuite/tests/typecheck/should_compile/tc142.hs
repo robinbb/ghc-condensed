@@ -10,4 +10,4 @@ class EQ a where
         (==) :: a -> a -> Bool
 
 instance EQ NUM where
-        a == b = True
+        _ == _ = True

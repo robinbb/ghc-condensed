@@ -8,6 +8,6 @@ test ::
   -> a <--> b
      -> -- | blabla
         [a]
-test xs ys = xs
+test xs _ys = xs
 
 

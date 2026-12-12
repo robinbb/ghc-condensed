@@ -62,7 +62,7 @@ rewriter _args defs@( PluginDefs { add } ) =
     [ ( add, rewriteAdd defs ) ]
 
 rewriteAdd :: PluginDefs -> RewriteEnv -> [ Ct ] -> [ Type ] -> TcPluginM TcPluginRewriteResult
-rewriteAdd ( PluginDefs { .. } ) _env givens args@[ arg1, arg2 ]
+rewriteAdd ( PluginDefs { .. } ) _env _ args@[ arg1, arg2 ]
   | Just ( tyCon, [] ) <- splitTyConApp_maybe arg1
   , tyCon == zero
   = pure $ TcPluginRewriteTo ( mkTyFamReduction add args arg2 ) []

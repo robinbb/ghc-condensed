@@ -25,7 +25,7 @@ newIterator
 newIterator = do
     let tblPtr :: Int64
         tblPtr = undefined
-    iterator <-
+    _ <-
          (qqMarker (Proxy :: Proxy "wuggle")
                    (Proxy :: Proxy "waggle")
                    (Proxy :: Proxy "tblPtr")

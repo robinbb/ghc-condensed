@@ -40,5 +40,5 @@ baz x y f = x `seq` (f x + y)
 
 -- | Should unbox `p`.
 buz :: (Int, Int) -> (Int, Int)
-buz p@(x,y) = (y,x)
+buz (x,y) = (y,x)
 {-# NOINLINE buz #-}

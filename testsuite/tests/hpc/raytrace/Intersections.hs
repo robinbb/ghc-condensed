@@ -35,12 +35,12 @@ intersectRayWithObject ray p
 
 clampIntervals (True, [], True) = (False, [(0, True, undefined)], True)
 clampIntervals empty@(False, [], False) = empty
-clampIntervals (True, is@((i, False, p) : is'), isOpen)
+clampIntervals (True, is@((i, False, _) : is'), isOpen)
   | i `near` 0 || i < 0
   = clampIntervals (False, is', isOpen)
   | otherwise
   = (False, (0, True, undefined) : is, isOpen)
-clampIntervals ivals@(False, is@((i, True, p) : is'), isOpen)
+clampIntervals ivals@(False, ((i, True, _) : is'), isOpen)
   | i `near` 0 || i < 0
   -- can unify this with first case...
   = clampIntervals (True, is', isOpen)
@@ -72,19 +72,19 @@ intersections ray (Box box p)
   | intersectWithBox ray box = intersections ray p
   | otherwise = emptyIList
 
-intersections ray p@(Plane s)
+intersections ray (Plane s)
   = intersectPlane ray s
 
-intersections ray p@(Sphere s)
+intersections ray (Sphere s)
   = intersectSphere ray s
 
-intersections ray p@(Cube s)
+intersections ray (Cube s)
   = intersectCube ray s
 
-intersections ray p@(Cylinder s)
+intersections ray (Cylinder s)
   = intersectCylinder ray s
 
-intersections ray p@(Cone s)
+intersections ray (Cone s)
   = intersectCone ray s
 
 negateSurfaces :: IList (Surface, Texture a) -> IList (Surface, Texture a)
@@ -169,7 +169,7 @@ intersectXZPlane n (r,v) yoffset texture
 --------------------------------
 
 intersectSphere :: Ray -> a -> IList (Surface, Texture a)
-intersectSphere ray@(r, v) texture
+intersectSphere (r, v) texture
   = -- Find t such that (x + ta, y + tb, z + tc) intersects the
     -- unit sphere, that is, such that:
     --   (x + ta)^2 + (y + tb)^2 + (z + tc)^2 = 1
@@ -240,10 +240,10 @@ intersectCubeSlab n m w d
   | otherwise  = Just ((m, (1-w)/d), (n,  (-w)/d))
 
 intersectSlabIval Nothing Nothing  = Nothing
-intersectSlabIval Nothing (Just i) = Nothing
-intersectSlabIval (Just i) Nothing = Nothing
-intersectSlabIval (Just (nu1@(n1, u1), mv1@(m1, v1)))
-		  (Just (nu2@(n2, u2), mv2@(m2, v2)))
+intersectSlabIval Nothing (Just _) = Nothing
+intersectSlabIval (Just _) Nothing = Nothing
+intersectSlabIval (Just (nu1@(_, u1), mv1@(_, v1)))
+		  (Just (nu2@(_, u2), mv2@(_, v2)))
   = checkInterval (nu, mv)
   where nu = if u1 < u2 then nu2 else nu1
 	mv = if v1 < v2 then mv1 else mv2

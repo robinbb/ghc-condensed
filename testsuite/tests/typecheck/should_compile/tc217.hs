@@ -20,7 +20,7 @@ instance Show (a -> b) where
      show = const "<fun>"
 
 -- This is the example from #179
-foo x = show (\_ -> True)
+foo _ = show (\_ -> True)
 
 -- This is the example from #963
 instance (Num a, Monad m, Eq (m a), Show (m a)) => Num (m a) where

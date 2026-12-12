@@ -131,7 +131,7 @@ instance Rec (->) (FTree a) (Tree a) where
 -- FTree is indeed a functor, so it is also a HFunctor:
 
 instance HFunctor (->) (FTree a) where
-  hmap f (FLeaf a) = FLeaf a
+  hmap _ (FLeaf a) = FLeaf a
   hmap f (FBranch a b) = FBranch (f a) (f b)
 
 -- These instances are enough to define folds and unfolds for this
@@ -140,7 +140,7 @@ instance HFunctor (->) (FTree a) where
 depth :: Tree a -> Int
 depth = (fold :: (FTree a Int -> Int) -> Tree a -> Int) phi where
   phi :: FTree a Int -> Int
-  phi (FLeaf a) = 1
+  phi (FLeaf _) = 1
   phi (FBranch a b) = 1 + max a b
 
 -- The second example is a fold for the nested (or non-regular)
@@ -180,7 +180,7 @@ data K a b = K a  -- K :: forall k. Type -> k -> Type
 cdepth :: CTree a -> Int
 cdepth c = let (K d) = nu (fold (Nat phi)) c in d where
   phi :: FCTree (K Int) a -> K Int a
-  phi (FCLeaf a) = K 1
+  phi (FCLeaf _) = K 1
   phi (FCBranch (K n)) = K (n + 1)
 
 {- The final example is a fold for the pair of mutually recursive
@@ -201,8 +201,8 @@ data Choice = Fst | Snd
 newtype PHom h1 h2 p1 p2 = PHom { runPHom :: forall r. (h1 (p1 Fst) (p2 Fst) -> h2 (p1 Snd) (p2 Snd) -> r) -> r }
 
 mkPHom f g = PHom (\h -> h f g)
-fstPHom p = runPHom p (\f -> \g -> f)
-sndPHom p = runPHom p (\f -> \g -> g)
+fstPHom p = runPHom p (\f -> \_ -> f)
+sndPHom p = runPHom p (\_ -> \g -> g)
 
 -- Now, PHom allows us to take two categories and form the product category:
 

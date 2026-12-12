@@ -24,5 +24,5 @@ Linear13.hs:17:24: error: [GHC-18872]
     • Couldn't match type ‘Many’ with ‘One’
         arising from multiplicity of ‘x’
     • In an equation for ‘incorrectCasePromotion’:
-          incorrectCasePromotion x = case x of (a, b) -> b
+          incorrectCasePromotion x = case x of (_a, b) -> b
 

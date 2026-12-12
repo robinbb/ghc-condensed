@@ -215,7 +215,7 @@ The formal definition of \texttt{fold1} is
 \begin{mcode}
 
 >fold1 :: (a->b->b) -> (a->b) -> [a] -> b
->fold1 f g [a]   = g a
+>fold1 _ g [a]   = g a
 >fold1 f g (a:x) = f a (fold1 f g x)
 >fold1 _ _ _ = error "fold1: unexpected arguments"
 
@@ -271,7 +271,7 @@ argument is a singleton list:
 \begin{mcode}
 
 >single :: [a] -> Bool
->single [a] = True
+>single [_] = True
 >single _   = False
 
 \end{mcode}
@@ -522,13 +522,13 @@ The program resulting from this data refinement is as follows.
 >   where
 >     step w ps = filter fitH (new w (minWith cost ps):map (glue w) ps)
 >     start w   = filter fitH [([[w]], length w,0)]
->     new w ([l],n,0)   = ([w]:[l], length w, 0)
+>     new w ([l],_,0)   = ([w]:[l], length w, 0)
 >     new w p           = ([w]:ls , length w, cost p) where (ls,_,_) = p
 >     glue w (l:ls,n,m) = ((w:l):ls, length w + 1 + n, m)
 >     glue _ _ = error "glue: unexpected arguments"
->     the (ls,n,m)      = ls
->     width_hd (ls,n,m) = n
->     cost_tl (ls,n,m)  = m
+>     the (ls,_,_)      = ls
+>     width_hd (_,n,_) = n
+>     cost_tl (_,_,m)  = m
 >     linc_hd p         = (optw - width_hd p)^2
 >     cost ([_],_,_)    = 0
 >     cost p            = linc_hd p + cost_tl p
@@ -1057,7 +1057,7 @@ satisfy predicate~\verb"p".
 >   where
 >     step w ps = trim(droptail (not . fitH) (new w (maybe (error "last: empty list") NE.last (NE.nonEmpty ps)) `add` map (glue w) ps))
 >     start w   = droptail (not . fitH) [ [[w]] ]
->     droptail p []              = []
+>     droptail _ []              = []
 >     droptail p xsx | p x       = droptail p xs
 >                    | otherwise = xsx
 >       where x  = maybe (error "last: empty list") NE.last (NE.nonEmpty xsx)
@@ -1142,9 +1142,9 @@ Here, the functions \texttt{fst3}, \texttt{snd3} and \texttt{thd3} return the fi
 second and third components of a triple, respectively.
 \begin{mcode}
 
->fst3 (a,b,c) = a
->snd3 (a,b,c) = b
->thd3 (a,b,c) = c
+>fst3 (a,_,_) = a
+>snd3 (_,b,_) = b
+>thd3 (_,_,c) = c
 
 \end{mcode}
 On this representation, the function \texttt{glue w} is the identity function,
@@ -1168,7 +1168,7 @@ exploiting the differencing equation for \verb"length . head":
 \begin{mcode}
 
 >tile :: Txt -> ([Length],Length) -> Paragraph
->tile ws ([],n)   = []
+>tile _ ([],_)   = []
 >tile ws (m:ms,n) = ws1 : tile ws2 (drop l (m:ms),m)
 >                   where l = n - m
 >                         (ws1,ws2) = splitAt l ws
@@ -1716,7 +1716,7 @@ Haskell prelude. The function \texttt{id} is the identity function.
 >         where insert xs ys = xs ++ [a] ++ ys
 
 >format :: Eq a => a -> [a] -> [[a]]
->format a [] = [[]]
+>format _ [] = [[]]
 >format a x  = fold1 (break a) (start a) x
 >       where break a b xs | a == b    = []:xs
 >                          | otherwise = (b:maybe (error "head: empty list") NE.head (NE.nonEmpty xs)):maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs)

@@ -12,5 +12,5 @@ bug x =
  case x of
   B _ _ _ _ True False    -> undefined
   B {e=True, f=False}     -> undefined
-  B {a=a,f=False,e=False} -> undefined
+  B {a=_a,f=False,e=False} -> undefined
   _ -> error "bug: unexpected value"

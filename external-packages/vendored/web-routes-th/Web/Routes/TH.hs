@@ -145,9 +145,9 @@ parseMethods con =
 extractMethods :: Type -> [Name]
 extractMethods ty =
     case ty of
-      (AppT (ConT con) (ConT method)) ->
+      (AppT (ConT _) (ConT method)) ->
           [method]
-      (AppT (ConT con) methods) ->
+      (AppT (ConT _) methods) ->
           extractMethods' methods
         where
           extractMethods' :: Type -> [Name]

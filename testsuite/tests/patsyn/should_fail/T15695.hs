@@ -41,7 +41,7 @@ data ApplyT k t ctx where
 
 from' :: ApplyT(Type -> Type -> Type) Either ctx -> NS (NP NA) '[ '[VO] ]
 from' (ASSO (Left  a)) = Here  (a :* Nil)
-from' (ASSO (Right b)) = There (Here undefined)
+from' (ASSO (Right _b)) = There (Here undefined)
 from' _ = error "from': unexpected argument"
 
 pattern ASSO

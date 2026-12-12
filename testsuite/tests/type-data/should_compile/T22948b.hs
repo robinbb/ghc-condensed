@@ -7,4 +7,4 @@ type data T a where
   A :: T Int
 
 f :: T a -> ()
-f !x = ()
+f !_x = ()

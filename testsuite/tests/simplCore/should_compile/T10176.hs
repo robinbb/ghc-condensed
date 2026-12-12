@@ -22,11 +22,11 @@ instance Functor (ReaderT r) where
 
 instance Applicative (ReaderT r) where
     pure    = liftReaderT . pure
-    f <*> v = undefined
+    _ <*> _ = undefined
     m *> k  = ReaderT $ \r -> do runReaderT m r; runReaderT k r
 
 instance Monad (ReaderT r) where
-    m >>= k  = undefined
+    _ >>= _  = undefined
 
 liftReaderT :: IO a -> ReaderT r a
 liftReaderT m = ReaderT (const m)

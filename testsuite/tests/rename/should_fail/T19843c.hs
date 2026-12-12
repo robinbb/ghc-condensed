@@ -7,4 +7,4 @@ import Prelude (fromInteger, fromRational, negate)
 import Data.Map as Map
 import Prelude (undefined, map)
 
-foo (Map.Map k v) = undefined
+foo (Map.Map _k _v) = undefined

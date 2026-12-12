@@ -21,7 +21,7 @@ openItem url
     readFile url
 openItem url = bracket
     (openTempFile "." "tagsoup.tmp")
-    (\(file,hndl) -> removeFile file)
+    (\(file,_) -> removeFile file)
     $ \(file,hndl) -> do
         hClose hndl
         putStrLn $ "Downloading: " ++ url
@@ -65,7 +65,7 @@ googleTechNews :: IO ()
 googleTechNews = do
         tags <- fmap parseTags $ openItem "http://news.google.com/?ned=us&topic=t"
         let links = [ ascii name ++ " <" ++ maybe "unknown" shortUrl (lookup "href" atts) ++ ">"
-                    | TagOpen "h2" [("class","title")]:TagText spaces:TagOpen "a" atts:TagText name:_ <- tails tags]
+                    | TagOpen "h2" [("class","title")]:TagText _:TagOpen "a" atts:TagText name:_ <- tails tags]
         putStr $ unlines links
     where
         shortUrl x | "http://" `isPrefixOf` x = shortUrl $ drop 7 x

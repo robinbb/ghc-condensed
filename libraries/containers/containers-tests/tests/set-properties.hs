@@ -643,7 +643,7 @@ prop_splitRoot s = loop ls && (s == unions ls)
                           , x > y ]
 
 prop_partition :: Set Int -> Int -> Bool
-prop_partition s i = case partition odd s of
+prop_partition s _ = case partition odd s of
     (s1,s2) -> all odd (toList s1) && all even (toList s2) && s == s1 `union` s2
 
 prop_filter :: Set Int -> Fun Int Bool -> Property

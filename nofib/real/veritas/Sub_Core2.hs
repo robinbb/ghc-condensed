@@ -208,7 +208,7 @@ subst_sm _ _ _ _ _ _ = error "subst_sm: unexpected arguments"
 
 
 
-subst_cn n i j k tyL att
+subst_cn _ i j k tyL att
 	= Const (i-1) j k tyL att
 
 
@@ -254,7 +254,7 @@ ext_indices dc j
 	  where
 	  ext :: Int -> IDec -> Int -> [Int] -> [( IDec , [Int])] -> [Int]
 
-	  ext 0 d j l _  = l
+	  ext 0 _ _ l _  = l
 
 	  ext i (Decpair dc1 dc2 _) j l cl
                 = ext (i-1) dc1 (j+1) l ((dc2,j+1:l):cl)
@@ -334,7 +334,7 @@ extract_dc i dc
 
 
 
-remake_ty (Binder q dc tm _ _) [] tm1
+remake_ty (Binder _ dc tm _ _) [] tm1
 	= subst_trm dc tm tm1
 
 remake_ty (Binder q dc tm tmL att) (_:l) tm1
@@ -441,7 +441,7 @@ mk_sms _ _ _ = error "mk_sms: unexpected arguments"
 
 
 
-mk_smsl [] i tm1 = tm1
+mk_smsl [] _ tm1 = tm1
 
 mk_smsl (dc:dcL) i tml
 	= mk_smsl dcL (i+1) (sms : tml)

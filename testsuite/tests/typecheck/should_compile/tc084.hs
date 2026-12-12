@@ -15,7 +15,7 @@ import Data.Int (Int)
 import Prelude (Num((+), (-)))
 
 g :: Num a => Bool -> a -> b -> a
-g b x y = if b then x+x else x-x
+g b x _ = if b then x+x else x-x
 
 -- Everything is ok if this signature is put in
 -- but the program should be perfectly legal without it.

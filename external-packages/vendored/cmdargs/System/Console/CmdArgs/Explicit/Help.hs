@@ -97,8 +97,8 @@ helpText :: [String] -> HelpFormat -> Mode a -> [Text]
 helpText pre HelpFormatDefault x = helpPrefix pre ++ helpTextDefault x
 helpText pre HelpFormatOne x = helpPrefix pre ++ helpTextOne x
 helpText pre HelpFormatAll x = helpPrefix pre ++ helpTextAll x
-helpText pre HelpFormatBash x = map Line $ completeBash $ maybe (error "head: empty list") NE.head (NE.nonEmpty (modeNames x ++ ["unknown"]))
-helpText pre HelpFormatZsh x = map Line $ completeZsh $ maybe (error "head: empty list") NE.head (NE.nonEmpty (modeNames x ++ ["unknown"]))
+helpText _ HelpFormatBash x = map Line $ completeBash $ maybe (error "head: empty list") NE.head (NE.nonEmpty (modeNames x ++ ["unknown"]))
+helpText _ HelpFormatZsh x = map Line $ completeZsh $ maybe (error "head: empty list") NE.head (NE.nonEmpty (modeNames x ++ ["unknown"]))
 
 
 helpPrefix :: [String] -> [Text]
@@ -172,7 +172,7 @@ helpFlag x = [cols [unwords $ map ("-"++) a2, unwords $ map ("--"++) b2, ' ' : f
             hlp = if null (flagType x) then "ITEM" else flagType x
             opt = case flagInfo x of
                 FlagReq -> '=' : hlp
-                FlagOpt x -> "[=" ++ hlp ++ "]"
+                FlagOpt _ -> "[=" ++ hlp ++ "]"
                 _ -> ""
 
 cols (x:xs) = Cols $ ("  "++x) : map (' ':) xs

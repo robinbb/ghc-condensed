@@ -10,7 +10,7 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 class A x where
    a :: x -> ()
    b :: x -> Bool -> ()
-   b x "Foo" = () -- deliberate type error
+   b _x "Foo" = () -- deliberate type error
 
 instance A Int where
    a _ = ()

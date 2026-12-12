@@ -25,7 +25,7 @@ eval (Func name args) env = case args of
 				[arg]       -> eval_func_1 name arg env
 				[arg1,arg2] -> eval_func_2 name arg1 arg2 env
 				args	    -> eval_func_n name args env
-eval bexp env             = bexp
+eval bexp _             = bexp
 
 -- get precision from the environment
 getPrec :: Env -> Integer

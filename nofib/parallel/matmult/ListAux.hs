@@ -23,7 +23,7 @@ unSplit = concat
 -- splitting into parts of same size. Inverse is concat again.
 
 splitAtN :: Int -> [a] -> [[a]]
-splitAtN n [] = []
+splitAtN _ [] = []
 splitAtN n xs = ys : splitAtN n zs
 	        where (ys,zs) = splitAt n xs
 
@@ -33,7 +33,7 @@ splitAtN n xs = ys : splitAtN n zs
 
 unshuffle :: Int -> [a] -> [[a]]
 unshuffle n xs = [takeEach n (drop i xs) | i <- [0..n-1]]
- where takeEach n [] = []
+ where takeEach _ [] = []
        takeEach n (x:xs) = x : takeEach n (drop (n-1) xs)
 
 -- inverse to unshuffle

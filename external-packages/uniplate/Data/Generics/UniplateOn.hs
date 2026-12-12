@@ -107,7 +107,7 @@ contextsOn biplate x = f (holesOn biplate x)
 
 -- | Used for defining instances @UniplateFoo a => UniplateFoo [a]@
 uniplateOnList :: BiplateType a b -> BiplateType [a] b
-uniplateOnList f [] = ([], \case [] -> []
+uniplateOnList _ [] = ([], \case [] -> []
                                  _ -> error "uniplateOnList: unexpected value")
 uniplateOnList f (x:xs) =
         (a ++ as,

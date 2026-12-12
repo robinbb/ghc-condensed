@@ -15,7 +15,7 @@ main = do
       case newByteArray# 4# s0 of
         (# s1, a_marr #) -> case newByteArray# 4# s1 of
           (# s2, b_marr #) -> case unsafeFreezeByteArray# a_marr s2 of
-            (# s3, a_arr #) -> case unsafeFreezeByteArray# b_marr s2 of
+            (# _, a_arr #) -> case unsafeFreezeByteArray# b_marr s2 of
               (# s4, b_arr #) -> case compareByteArrays# a_arr 2# b_arr 3# (-1#) of
                 0# -> (# s4, () #)
                 _ -> error "main: unexpected value"

@@ -33,14 +33,14 @@ T15695.hs:43:14: warning: [GHC-25897] [-Wdeferred-type-errors (in -Wdefault)]
                  -> NS (NP NA) '[ '[VO]]
           (bound at T15695.hs:43:1)
 
-T15695.hs:44:26: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+T15695.hs:44:27: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match type: a0 : as0
                      with: '[]
       Expected: NS (NP NA) '[ '[VO]]
         Actual: NS (NP NA) ('[VO] : a0 : as0)
     • In the expression: There (Here undefined)
       In an equation for ‘from'’:
-          from' (ASSO (Right b)) = There (Here undefined)
+          from' (ASSO (Right _b)) = There (Here undefined)
     • Relevant bindings include
         from' :: ApplyT (Type -> Type -> Type) Either ctx
                  -> NS (NP NA) '[ '[VO]]

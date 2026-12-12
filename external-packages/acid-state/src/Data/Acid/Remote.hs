@@ -128,7 +128,7 @@ import System.IO                                     ( Handle, hPrint, hFlush, h
 import System.IO.Error                               ( ioeGetErrorType, isFullError, isDoesNotExistError )
 
 debugStrLn :: String -> IO ()
-debugStrLn s =
+debugStrLn _ =
     do -- putStrLn s -- uncomment to enable debugging
        return ()
 

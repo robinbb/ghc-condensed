@@ -18,7 +18,7 @@ import System.IO (print)
 newtype B = MkB Int
 instance Eq B where
   (MkB 1) == (MkB 2) = True     -- Non-standard equality
-  (MkB a) == (MkB b) = False
+  (MkB _) == (MkB _) = False
 
 newtype A = MkA B deriving( Eq )
 

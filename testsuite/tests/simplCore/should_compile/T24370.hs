@@ -17,6 +17,6 @@ f = error "urk"
 {-# SPECIALISE f :: T Maybe -> b -> Int #-}
 
 instance (forall a. Eq a => Eq (f a)) => Eq (T f) where
-  a == b = False
+  _ == _ = False
 
 data T f = MkT (f Int)

@@ -25,14 +25,14 @@ awshcc (n, es1, es2) = concomp ds es1' es2'
         | otherwise              = concomp (V.backpermute ds'' ds'') es1 es2
         where
           ds'  = V.update ds
-               . V.map (\(di, dj, gi) -> (di, dj))
+               . V.map (\(di, dj, _) -> (di, dj))
                . V.filter (\(di, dj, gi) -> gi == di && di > dj)
                $ V.zip3 (V.backpermute ds es1)
                         (V.backpermute ds es2)
                         (V.backpermute ds (V.backpermute ds es1))
 
           ds'' = V.update ds'
-               . V.map (\(di, dj, st) -> (di, dj))
+               . V.map (\(di, dj, _) -> (di, dj))
                . V.filter (\(di, dj, st) -> st && di /= dj)
                $ V.zip3 (V.backpermute ds' es1)
                         (V.backpermute ds' es2)

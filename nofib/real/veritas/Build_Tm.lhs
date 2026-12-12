@@ -118,7 +118,7 @@ have to deduce term if not explicitely given (type is U-1)
 >	  tmL = map ( build_trm' sg ) itmL
 >	  tm  = build_trm' sg itm
 
-> build_trm' sg ( Tagid ( str , _ , cnv_fnL ) argL )
+> build_trm' _ ( Tagid ( str , _ , cnv_fnL ) argL )
 >       = case fetch_fn cnv_fnL of
 >               Ok cnv_fn -> cnv_fn argL
 >               Bad mesg  -> TM_Err mesg
@@ -143,7 +143,7 @@ Check type of itm and build axiom_dec if bool
 >	= case typ_of_trm isg itm of
 >		Constant Bool' _ _
 >		       -> set_Dec_att ( axiom_dec ( build_trm' sg itm )) attL
->		otherwise
+>		_
 >		       -> set_Dec_att ( symbol_dec ( build_trm' sg itm )) attL
 >	  where
 >	  isg = internal_Sgn sg
@@ -170,7 +170,7 @@ pass on nested errors unchanged
 
 check validity of sort at head of sort list if present
 
-> add_l tm tyL@( srt : _ ) attL
+> add_l tm ( srt : _ ) attL
 >	= if eq_trm srt_tm srt
 >		then set_Trm_att tm [] attL	
 >	        else TM_Err "Invalid type specification"

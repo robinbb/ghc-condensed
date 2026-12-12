@@ -103,7 +103,7 @@ instance MyEq Patch where
     unsafeCompare = eqPatches
 
 eqPatches :: Patch x y -> Patch w z -> Bool
-eqPatches (PP p1) (PP p2) = undefined
+eqPatches (PP _) (PP _) = undefined
 eqPatches (Merger _ _ p1a p1b) (Merger _ _ p2a p2b)
  = eqPatches p1a p2a &&
    eqPatches p1b p2b
@@ -225,7 +225,7 @@ speedyCommute (p1 :< p2) -- Deal with common case quickly!
           p2_modifies = isFilepatchMerger p2
 
 everythingElseCommute :: MaybeCommute -> CommuteFunction
-everythingElseCommute _ x = undefined
+everythingElseCommute _ _ = undefined
 
 unsafeMerger :: String -> Patch x y -> Patch x z -> Patch a b
 unsafeMerger x p1 p2 = unsafeCoercePStart $ unsafeUnseal $ merger x p1 p2
@@ -236,7 +236,7 @@ mergerCommute (Merger _ _ p1 p2 :< pA)
     | unsafeCompare pA (invert (unsafeMerger "0.0" p2 p1)) = Failed
 mergerCommute (Merger _ _
                 (Merger _ _ c b)
-                (Merger _ _ c' a) :<
+                (Merger _ _ c' _) :<
                 Merger _ _ b' c'')
     | unsafeCompare b' b && unsafeCompare c c' && unsafeCompare c c'' = undefined
 mergerCommute _ = Unknown
@@ -274,8 +274,8 @@ trueUnwind _ = error "trueUnwind: unexpected argument"
 
 reconcileUnwindings :: RL Patch x z -> RL Patch y z -> FlippedSeal (RL Patch) z
 reconcileUnwindings p1s NilRL = FlippedSeal p1s
-reconcileUnwindings (p1:<:_) (p2:<:_) =
-    case [undefined | p1s'@(_:<:_) <- headPermutationsRL (p1:<:undefined)] of
+reconcileUnwindings (p1:<:_) (_:<:_) =
+    case [undefined | (_:<:_) <- headPermutationsRL (p1:<:undefined)] of
     ((_:<:p1s', _:<:p2s'):_) ->
         mapFlipped (undefined :<:) $ reconcileUnwindings p1s' (unsafeCoercePEnd p2s')
     _ -> error "reconcileUnwindings: unexpected value"

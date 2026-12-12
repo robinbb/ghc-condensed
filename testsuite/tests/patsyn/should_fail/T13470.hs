@@ -15,7 +15,7 @@ pattern P nan <- _
 
 
 -- Should suggest the inscope similar variable
-pattern P1 x12345 <- Just x123456
+pattern P1 x12345 <- Just _x123456
 
 
 -- But not this one

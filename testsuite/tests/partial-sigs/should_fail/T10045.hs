@@ -6,5 +6,5 @@ newtype Meta = Meta ()
 
 foo (Meta ws1) =
      let copy :: _
-         copy w from = copy w True
+         copy w _from = copy w True
      in copy ws1 False

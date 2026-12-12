@@ -1,6 +1,6 @@
 module ShouldSucceed where
 
-f x = a
+f _ = a
 
 a = (x,x)
 

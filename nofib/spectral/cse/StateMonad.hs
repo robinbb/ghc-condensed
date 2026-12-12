@@ -27,24 +27,24 @@ mmap f m          = \s -> let (s',a)  = m s in (s', f a)
 -- General monad operators ---------------------------------------------------
 
 mmapl            :: (a -> SM s b) -> ([a] -> SM s [b])
-mmapl f []        = retURN []
+mmapl _ []        = retURN []
 mmapl f (a:as)    = f a             `bind` \b ->
                     mmapl f as      `bind` \bs ->
                     retURN (b:bs)
 
 mmapr            :: (a -> SM s b) -> ([a] -> SM s [b])
-mmapr f []        = retURN []
+mmapr _ []        = retURN []
 mmapr f (x:xs)    = mmapr f xs      `bind` \ys ->
                     f x             `bind` \y  ->
                     retURN (y:ys)
 
 mfoldl           :: (a -> b -> SM s a) -> a -> [b] -> SM s a
-mfoldl f a []     = retURN a
+mfoldl _ a []     = retURN a
 mfoldl f a (x:xs) = f a x           `bind` \fax ->
                     mfoldl f fax xs
 
 mfoldr           :: (a -> b -> SM s b) -> b -> [a] -> SM s b
-mfoldr f a []     = retURN a
+mfoldr _ a []     = retURN a
 mfoldr f a (x:xs) = mfoldr f a xs   `bind` \y ->
                     f x y
 

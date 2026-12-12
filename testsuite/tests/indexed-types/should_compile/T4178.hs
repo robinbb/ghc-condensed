@@ -18,11 +18,11 @@ class Decide tf a b where
 
 instance Decide True a b where
   type If True a b = a
-  nonFunctionalIf T a b = a
+  nonFunctionalIf T a _ = a
 
 instance Decide False a b where
   type If False a b = b
-  nonFunctionalIf F a b = b
+  nonFunctionalIf F _ b = b
 
 useRank2 :: (forall a . a -> b) -> b
 useRank2 f = f "foo"

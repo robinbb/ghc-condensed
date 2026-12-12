@@ -8,4 +8,4 @@ import GHC.Exts (atomicExchangeWordAddr#, Word#, Addr#, State# )
 
 swap :: Addr# -> Word# -> State# s -> (# #)
 swap ptr val s = case (atomicExchangeWordAddr# ptr val s) of
-            (# s2, old_val #) -> (# #)
+            (# _, _ #) -> (# #)

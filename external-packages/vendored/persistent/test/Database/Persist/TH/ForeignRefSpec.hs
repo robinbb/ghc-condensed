@@ -149,7 +149,7 @@ spec = describe "ForeignRefSpec" $ do
                     entityFields childDef
             describe "ChildImplicitUnspecified" $ do
                 case childFields of
-                    [nameField, parentIdField] -> do
+                    [_, parentIdField] -> do
                         it "parentId has reference" $ do
                             fieldReference parentIdField
                                 `shouldBe` ForeignRef (EntityNameHS "ParentImplicit")
@@ -193,7 +193,7 @@ spec = describe "ForeignRefSpec" $ do
                     entityFields childDef
             describe "ChildImplicitNoAction" $ do
                 case childFields of
-                    [nameField, parentIdField] -> do
+                    [_, parentIdField] -> do
                         it "parentId has reference" $ do
                             fieldReference parentIdField
                                 `shouldBe` ForeignRef (EntityNameHS "ParentImplicit")
@@ -261,7 +261,7 @@ spec = describe "ForeignRefSpec" $ do
                     entityFields childDef
             describe "ChildImplicit" $ do
                 case childFields of
-                    [nameField, parentIdField] -> do
+                    [_, parentIdField] -> do
                         it "parentId has reference" $ do
                             fieldReference parentIdField
                                 `shouldBe` ForeignRef (EntityNameHS "ParentImplicit")

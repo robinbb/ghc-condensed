@@ -276,6 +276,12 @@ renameDeriv :: [InstInfo GhcPs]
 renameDeriv inst_infos bagBinds
   = discardWarnings $
     -- Discard warnings about unused bindings etc
+    updLclEnv (setLclEnvInDerivedCode True) $
+    -- An unused pattern variable is an error, not a warning, and derived
+    -- code has them (fmap's f in an equation whose constructor does not
+    -- mention the last type variable, gfoldl's k for a nullary
+    -- constructor); see Note [Avoid inaccessible-code errors when deriving]
+    -- in GHC.Tc.TyCl.Instance
     setXOptM LangExt.EmptyCase $
     -- Derived decls (for empty types) can have
     --    case x of {}

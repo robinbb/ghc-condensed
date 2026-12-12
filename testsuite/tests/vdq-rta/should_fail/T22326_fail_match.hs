@@ -9,4 +9,4 @@ import Prelude (fromInteger, fromRational, negate)
 import Data.Maybe (Maybe)
 
 f :: forall t -> t -> ()
-f (type (Maybe a)) x = ()
+f (type (Maybe _a)) _x = ()

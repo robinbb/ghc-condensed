@@ -29,7 +29,7 @@ import Data.Array
 -- wrap around used for edges and corners
 
 chargeDensity :: ParticleHeap -> Rho
-chargeDensity (xyPos, xyVel) =
+chargeDensity (xyPos, _) =
 	accumArray (+) 0 ((0,0), (n,n)) (accumCharge xyPos)
 	where
 	    n = nCell-1

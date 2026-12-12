@@ -51,7 +51,7 @@ extListQ'' :: Data d
            => (d -> q)
            -> (forall d. Data d => [d] -> q)
            -> d -> q
-extListQ'' def ext d =
+extListQ'' def _ d =
   if isList d
     then undefined -- hard to avoid an ambiguous type
     else def d

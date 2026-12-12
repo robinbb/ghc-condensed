@@ -55,7 +55,7 @@ repeat_tac f trst
 
 
 
-for' 0 f trst = reTurn trst
+for' 0 _ trst = reTurn trst
 
 for' i f trst
 	= f trst                  /./

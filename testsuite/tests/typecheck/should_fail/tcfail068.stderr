@@ -119,7 +119,7 @@ tcfail068.hs:38:46: error: [GHC-25897]
                   = if k > l then
                         return (s, arr)
                     else
-                        (itrapstatesnd i k s >>= \ (s, arr) -> ...)
+                        (itrapstatesnd i k s >>= \ (s, _arr) -> ...)
                 itrapstatesnd i k s
                   = if i > j then
                         return (s, arr)

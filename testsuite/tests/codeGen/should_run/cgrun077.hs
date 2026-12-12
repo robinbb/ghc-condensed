@@ -87,7 +87,7 @@ mask n = (2 ^ n) - 1
 test :: (Show a, Num a) => String -> (a -> Word) -> (a -> Word) -> String
 test name fast slow = case failing of
     [] -> "OK"
-    ((_, e, a, i):xs) ->
+    ((_, e, a, i):_) ->
         "FAIL " ++ name ++ "\n" ++ "   Input: " ++ show i ++ "\nExpected: " ++ show e ++
         "\n  Actual: " ++ show a
   where

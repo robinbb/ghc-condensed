@@ -23,12 +23,12 @@ data IValue = IDefault
 getInt :: IValue -> Either () Int
 {-# NOINLINE getInt #-}
 getInt (IInt i) = Right i
-getInt v = Left ()
+getInt _ = Left ()
 
 getString :: IValue -> Either () String
 {-# NOINLINE getString #-}
 getString (IBlob b) = Right $ b
-getString v = Left ()
+getString _ = Left ()
 
 (<+>) :: (Either x (a -> b), [IValue]) -> (IValue -> Either x a) -> (Either x b, [IValue])
 (<+>) (f, (v:vs)) p = (f <*> (p v), vs)

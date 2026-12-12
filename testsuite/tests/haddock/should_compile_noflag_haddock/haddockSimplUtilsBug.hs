@@ -17,7 +17,7 @@ postInlineUnconditionally
         --         True  -> case x of ...
         --         False -> case x of ...
         -- I'm not sure how important this is in practice
-      Just a    -- OneOcc => no work-duplication issue
+      Just _    -- OneOcc => no work-duplication issue
         -> True -- Small enough to dup
                         -- ToDo: consider discount on smallEnoughToInline if int_cxt is true
                         --

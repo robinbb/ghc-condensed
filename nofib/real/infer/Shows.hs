@@ -22,7 +22,7 @@ showsChar                     =  (:)
 showsStar                     :: Shows x -> Shows [x]
 showsStar showsX xs           =  showsConcat (map showsX xs)
 showsStarSep                  :: String -> Shows x -> Shows [x]
-showsStarSep s showsX []      =  showsEmpty
+showsStarSep _ _ []      =  showsEmpty
 showsStarSep s showsX (x:xs)  =  showsX x
                               .  showsConcat [showString s . showsX x' | x' <- xs]
 showsSurround                 :: String -> Shows x -> String -> Shows x

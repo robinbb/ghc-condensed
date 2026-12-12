@@ -85,7 +85,7 @@ showSoln (Soln mif rs) n =
 	where
 	cmpLen (xs,_) (ys,_) = compare (length xs) (length ys)
 
-showReplies [] n = ""
+showReplies [] _ = ""
 showReplies ((mifs,s):rs) n =
 	tab n ++ "if " ++
 	( if null rs && length mifs > 1 then "others"

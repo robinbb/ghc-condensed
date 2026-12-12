@@ -38,8 +38,8 @@ getDirection success inp =
 			   "or 'quit' to stop\n") >>
 	getit success inp
 
-getit success          [] = return ()
-getit success ("quit":ls) = return ()
+getit _          [] = return ()
+getit _ ("quit":_) = return ()
 getit success      (l:ls) =
  case reads ("vec ["++l++"]") of
   [(v,_)] -> success v ls

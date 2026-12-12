@@ -72,10 +72,10 @@ data
     f_fpar_bestmess a_m1 a_m2=
         let {
             f_fpar_bestmess_SWI_24 C_Emess_uk=a_m2;
-            f_fpar_bestmess_SWI_24 (F_Emess_known a_errr a_line1)=
+            f_fpar_bestmess_SWI_24 (F_Emess_known _ a_line1)=
                 let {
                     f_fpar_bestmess_SWI_23 C_Emess_uk=a_m1;
-                    f_fpar_bestmess_SWI_23 (F_Emess_known a_er2 a_line2)=
+                    f_fpar_bestmess_SWI_23 (F_Emess_known _ a_line2)=
                         if (((<) :: (Int -> Int -> Bool)) a_line1 a_line2)
                         then a_m2
                         else
@@ -88,7 +88,7 @@ data
             f_do_paralt_SWI_22 (a_par:a_parli_tl)=
                 let {
                     f_do_paralt_SWI_21 (F_Par_fail a_mess)=f_do_paralt (f_fpar_bestmess a_failmess a_mess) a_parli_tl a_tokli;
-                    f_do_paralt_SWI_21 a_do_paralt_SWI_21_non=r_parres;
+                    f_do_paralt_SWI_21 _=r_parres;
                     r_parres=a_par a_tokli
                  } in  f_do_paralt_SWI_21 r_parres
          } in  f_do_paralt_SWI_22 a_parli;
@@ -148,7 +148,7 @@ data
             f_scancomm_SWI_105 []=C_Commt_fail;
             f_scancomm_SWI_105 (a_fst:a_tailprog)=
                 let {
-                    f_scancomm_SWI_104 (a_head:a_tailprog_tl)=F_Commt_succ a_tailprog_tl a_line;
+                    f_scancomm_SWI_104 (_:a_tailprog_tl)=F_Commt_succ a_tailprog_tl a_line;
                     f_scancomm_SWI_104 _ = error "f_scancomm_SWI_104: unexpected argument";
                  } in
                     if (f_ceq a_fst '\o012')
@@ -252,10 +252,10 @@ data
     f_sort_ch a_chl=
         let {
             f_sort_ch_SWI_95 []=[];
-            f_sort_ch_SWI_95 (a_a:a_b)=
+            f_sort_ch_SWI_95 (_:a_b)=
                 let {
                     f_sort_ch_SWI_94 []=a_chl;
-                    f_sort_ch_SWI_94 a_sort_ch_SWI_94_non=
+                    f_sort_ch_SWI_94 _=
                         let {
                             r_sl2=f_sort_ch r_l2;
                             r_sl1=f_sort_ch r_l1;
@@ -285,20 +285,20 @@ data
                         (f_lalt_funselect_do a_al_tl a_ch)
          } in  f_lalt_funselect_do_SWI_64 a_altlist;
     f_lalt_funselect a_altlist a_ch=(a_ch,f_lalt_funselect_do a_altlist a_ch);
-    f_lalt_stree_fail a_stream=C_Lex_fail;
+    f_lalt_stree_fail _=C_Lex_fail;
     f_lalt_stree_mustbe_do a_fli a_stream=
         let {
             f_lalt_stree_mustbe_do_SWI_73 []=C_Lex_fail;
             f_lalt_stree_mustbe_do_SWI_73 (a_f:a_f_tl)=
                 let {
                     f_lalt_stree_mustbe_do_SWI_72 C_Lex_fail=f_lalt_stree_mustbe_do a_f_tl a_stream;
-                    f_lalt_stree_mustbe_do_SWI_72 (F_Lex_succ a_val a_str_tl)=r_res;
+                    f_lalt_stree_mustbe_do_SWI_72 (F_Lex_succ _ _)=r_res;
                     r_res=a_f a_stream
                  } in  f_lalt_stree_mustbe_do_SWI_72 r_res
          } in  f_lalt_stree_mustbe_do_SWI_73 a_fli;
     f_lalt_stree_mustbe a_chf a_stream=
         let {
-            f_lalt_stree_mustbe_SWI_71 (a_str_hd:a_str_tl)=
+            f_lalt_stree_mustbe_SWI_71 (a_str_hd:_)=
                 if (f_ceq a_str_hd r_ch)
                 then (f_lalt_stree_mustbe_do r_fli a_stream)
                 else
@@ -321,7 +321,7 @@ data
          } in  f_lalt_stree_split_SWI_76 a_chfli;
     f_lalt_stree_choose a_left a_lastleft a_right a_stream=
         let {
-            f_lalt_stree_choose_SWI_77 (a_str_hd:a_str_tl)=
+            f_lalt_stree_choose_SWI_77 (a_str_hd:_)=
                 if (f_clt a_lastleft a_str_hd)
                 then (a_right a_stream)
                 else
@@ -331,7 +331,7 @@ data
     f_lalt_stree a_chfli=
         let {
             f_lalt_stree_SWI_69 []=f_lalt_stree_fail;
-            f_lalt_stree_SWI_69 (a_chf_hd:a_chf_tl)=
+            f_lalt_stree_SWI_69 (a_chf_hd:_)=
                 let {
                     (r_onehalf,r_pivot,r_twohalf)=f_lalt_stree_split (((quot) :: (Int -> Int -> Int)) r_len (2 :: Int)) a_chfli;
                     r_len=length a_chfli
@@ -373,7 +373,7 @@ data
             (_,r_scnd_fun)=a_scnd;
             (r_fst_start,r_fst_fun)=a_fst
          } in  (r_fst_start,f_lexseq_do a_join r_fst_fun r_scnd_fun);
-    f_flex_sel2 a_a a_b=a_b;
+    f_flex_sel2 _ a_b=a_b;
     f_lexlit_do a_matchch a_stream=
         let {
             f_lexlit_do_SWI_53 []=C_Lex_fail;
@@ -384,12 +384,12 @@ data
                     C_Lex_fail
          } in  f_lexlit_do_SWI_53 a_stream;
     f_lexlit a_matchch=((:) a_matchch [],f_lexlit_do a_matchch);
-    f_flex_sel1 a_a a_b=a_a;
+    f_flex_sel1 a_a _=a_a;
     c_llex_num=f_lexalt (f_map f_lexlit "0123456789");
     c_llex_upper=f_lexalt (f_map f_lexlit "ABCDEFGHIJKLMNOPQRSTUVWXYZ");
     c_llex_lower=f_lexalt (f_map f_lexlit "abcdefghijklmnopqrstuvwyxz");
     c_llex_alphanum=f_lexalt ((:) c_llex_num ((:) c_llex_upper ((:) c_llex_lower [])));
-    f_flex_escape_transl a_backsla a_escch=
+    f_flex_escape_transl _ a_escch=
         if (f_ceq a_escch 'n')
         then '\o012'
         else
@@ -443,7 +443,7 @@ data
          } in  (r_patt_st,f_lexrepplus_do a_join a_init r_patt_fun);
     f_flex_muladd a_total a_digit=((-) :: (Int -> Int -> Int)) (((+) :: (Int -> Int -> Int)) (((*) :: (Int -> Int -> Int)) (10 :: Int) a_total) (fromEnum a_digit)) (fromEnum '0');
     c_lex_int=f_lexrepplus f_flex_muladd (0 :: Int) c_llex_num;
-    f_mvtok_empty a_toktag a_val=(a_toktag,C_Tokv_E);
+    f_mvtok_empty a_toktag _=(a_toktag,C_Tokv_E);
     c_tok_TYPE=(15 :: Int);
     f_lexmatch_do a_str a_stream=
         let {
@@ -452,7 +452,7 @@ data
          } in  f_lexmatch_do_SWI_62 a_str;
     f_lexmatch a_str=
         let {
-            f_lexmatch_SWI_61 (a_str_hd:a_str_tl)=((:) a_str_hd [],f_lexmatch_do a_str);
+            f_lexmatch_SWI_61 (a_str_hd:_)=((:) a_str_hd [],f_lexmatch_do a_str);
             f_lexmatch_SWI_61 _ = error "f_lexmatch_SWI_61: unexpected argument";
          } in  f_lexmatch_SWI_61 a_str;
     c_lex_TYPE=f_lexmatch "TYPE";
@@ -481,7 +481,7 @@ data
     f_flex_tostr a_ch=(:) a_ch [];
     c_lex_uppid=f_lexalt ((:) (f_lexseq f_flex_cons c_llex_upper (f_lexrepplus f_flex_addchar [] c_llex_alphanum)) ((:) (f_lexcvt f_flex_tostr c_llex_upper) []));
     c_tok_str=(13 :: Int);
-    f_flex_estr a_ch=[];
+    f_flex_estr _=[];
     c_llex_strchar=f_lexalt ((:) c_llex_alphanum ((:) c_llex_escape ((:) c_llex_weird ((:) (f_lexlit '\o047') []))));
     c_llex_endstr=f_lexalt ((:) (f_lexcvt f_flex_estr (f_lexlit '\o042')) ((:) (f_lexseq f_flex_sel1
         (f_lexrepplus f_flex_addchar [] c_llex_strchar) (f_lexlit '\o042')) []));
@@ -569,13 +569,13 @@ data
 
     f_do_tokenize a_prog a_lineno=
         let {
-            f_do_tokenize_SWI_2 (a_prog_hd:a_prog_tl)=(:) (f_mvltok_error c_tok_error a_prog_hd c_err_comment a_lineno) [];
+            f_do_tokenize_SWI_2 (a_prog_hd:_)=(:) (f_mvltok_error c_tok_error a_prog_hd c_err_comment a_lineno) [];
             f_do_tokenize_SWI_2 _ = error "f_do_tokenize_SWI_2: unexpected argument";
             f_do_tokenize_SWI_5 C_Commt_fail=f_do_tokenize_SWI_2 a_prog;
             f_do_tokenize_SWI_5 (F_Commt_succ a_prog_nospace a_lineno_ns)=
                 let {
                     f_do_tokenize_SWI_4 []=(:) (f_mvltok_EOF a_lineno_ns) [];
-                    f_do_tokenize_SWI_4 a_do_tokenize_SWI_4_non=
+                    f_do_tokenize_SWI_4 _=
                         let {
                             (r_token,r_prog_tail)=f_maketoken (f_lexer c_matchtok) a_prog_nospace a_lineno_ns
                          } in  (:) r_token (f_do_tokenize r_prog_tail a_lineno_ns)
@@ -698,7 +698,7 @@ data
                         (F_Par_fail C_Emess_uk);
             f_parlit_SWI_18 _ = error "f_parlit_SWI_18: unexpected argument";
          } in  f_parlit_SWI_18 a_tokli;
-    f_fparoper a_oper a_tok=a_oper;
+    f_fparoper a_oper _=a_oper;
     f_fpar_opermk a_tok_iden=f_parlit (f_fparoper a_tok_iden) a_tok_iden;
     f_m_ppatli_C a_thetag a_pvl a_expr a_pli=F_Ppatli_C a_thetag a_pvl a_expr a_pli;
     f_fpar_pattli_mk a_patt a_pli=
@@ -707,7 +707,7 @@ data
             (r_nam_vli,r_expr)=a_patt
          } in  f_m_ppatli_C r_name r_varli r_expr a_pli;
     c_m_pproglist_empty=C_Pproglist_empty;
-    f_fpar_prog_mkempty a_eofval=c_m_pproglist_empty;
+    f_fpar_prog_mkempty _=c_m_pproglist_empty;
     f_m_ptype_parazd a_name a_typli=F_Ptype_parazd a_name a_typli;
     c_m_ptypli_empty=C_Ptypli_empty;
     f_fpar_simptype_eparaz a_tname=f_m_ptype_parazd a_tname c_m_ptypli_empty;
@@ -729,7 +729,7 @@ data
         let {
             (r_tpname,r_tpars)=a_nam_pars
          } in  f_m_pdeftype r_tpname r_tpars a_rhs;
-    f_fpardroptok a_tok=[];
+    f_fpardroptok _=[];
     c_ptokfuns=(:) (c_tok_char,[],[]) ((:) (c_tok_int,[],[]) ((:) (c_tok_str,
         (:) '\o042' [],(:) '\o042' []) ((:) (c_tok_lowid,[],[]) ((:) (c_tok_TYPE,(:) 'T'
         ((:) 'Y' "PE"),[]) ((:) (c_tok_FTYPE,"FTYPE",[]) ((:) (c_tok_LET,"LET",[]) ((:) (c_tok_IN,"IN",[])
@@ -756,7 +756,7 @@ data
          } in  f_printtoklist_SWI_108 a_tokl;
     f_fparerr a_errmes a_tokli=
         let {
-            f_fparerr_SWI_83 (a_tok:a_tokli_tl)=
+            f_fparerr_SWI_83 (a_tok:_)=
                 let {
                     (_,_,r_line)=a_tok
                  } in  (++) "line " ((++) (f_i2str r_line) ((++) ((:) ',' ((:) ' '
@@ -828,8 +828,8 @@ data
                         (f_m_pexpr_APPLY (f_m_pexpr_APPLY (f_m_pexpr_name (f_tok_binname r_operat)) r_ope_ex) r_rhs);
             (r_ope_ex,r_ope_li)=a_ope
          } in  f_fparoptoapp_right_SWI_36 r_ope_li;
-    f_fparsel1 a_a a_b=a_a;
-    f_fparsel2 a_a a_b=a_b;
+    f_fparsel1 a_a _=a_a;
+    f_fparsel2 _ a_b=a_b;
     f_fparttuplety_empty a_name=(a_name,c_m_ptypli_empty);
     f_fpartup2 a_a a_b=(a_a,a_b);
     f_m_pbindlhs_name a_name=F_Pbindlhs_name a_name;
@@ -878,10 +878,10 @@ data
     f_parfail a_errfun a_patt a_tokli=
         let {
             f_parfail_SWI_16 (F_Par_fail a_mess)=f_parfail_SWI_15 a_mess;
-            f_parfail_SWI_16 (F_Par_succ a_val a_tokli_tl)=r_parres;
+            f_parfail_SWI_16 (F_Par_succ _ _)=r_parres;
             f_parfail_SWI_15 C_Emess_uk=f_parfail_SWI_14 a_tokli;
-            f_parfail_SWI_15 (F_Emess_known a_reason a_line)=r_parres;
-            f_parfail_SWI_14 (a_tok:a_tokli_tl)=
+            f_parfail_SWI_15 (F_Emess_known _ _)=r_parres;
+            f_parfail_SWI_14 (a_tok:_)=
                 let {
                     (_,_,r_line)=a_tok
                  } in  F_Par_fail (F_Emess_known (a_errfun a_tokli) r_line);
@@ -890,7 +890,7 @@ data
          } in  f_parfail_SWI_16 r_parres;
     f_parrep_right a_join a_init a_par a_tokli=
         let {
-            f_parrep_right_SWI_28 (F_Par_fail a_mess)=F_Par_succ a_init a_tokli;
+            f_parrep_right_SWI_28 (F_Par_fail _)=F_Par_succ a_init a_tokli;
             f_parrep_right_SWI_28 (F_Par_succ a_val a_tokli_tl)=
                 let {
                     f_parrep_right_SWI_27 (F_Par_succ a_lival a_tokli_tltl)=F_Par_succ (a_join a_val a_lival) a_tokli_tltl;
@@ -945,8 +945,8 @@ data
          } in  f_par_appexpr_mk_SWI_40 a_appli;
     f_paropt a_noval a_par a_tokli=
         let {
-            f_paropt_SWI_25 (F_Par_fail a_mess)=F_Par_succ a_noval a_tokli;
-            f_paropt_SWI_25 a_paropt_SWI_25_non=r_parres;
+            f_paropt_SWI_25 (F_Par_fail _)=F_Par_succ a_noval a_tokli;
+            f_paropt_SWI_25 _=r_parres;
             r_parres=a_par a_tokli
          } in  f_paropt_SWI_25 r_parres;
     c_par_pattern=f_parfail (f_fparerr c_err_CASEpatt) (f_parseq f_fparsel2 (f_parlit f_fpardroptok c_tok_oplt) (f_parseq f_fpartup2 (f_parlit f_fpargetname c_tok_uppid)
@@ -1005,9 +1005,9 @@ data
     f_benchmark_main a_n=
         let {
             f_main_SWI_1 (F_Par_fail a_mess)=f_main_SWI_0 a_mess;
-            f_main_SWI_1 (F_Par_succ a_attval a_pr_tl)="Program correctly parsed!\n";
+            f_main_SWI_1 (F_Par_succ _ _)="Program correctly parsed!\n";
             f_main_SWI_0 C_Emess_uk="Unknown error\n";
-            f_main_SWI_0 (F_Emess_known a_kmess a_line)=a_kmess
+            f_main_SWI_0 (F_Emess_known a_kmess _)=a_kmess
          } in  (++) (f_sumcode (f_concat (f_map ((.) ((.) f_main_SWI_1 c_par_proglist) f_tokenize) [c_the_program a_i|a_i<-
             [(1 :: Int)..a_n]]))) "\n";
 -- TEMP: when testing
@@ -1085,7 +1085,7 @@ data
     f_concat::[[t1]] -> [t1];
     f_concat a_xs=f_foldr (++) [] a_xs;
     f_const::t1 -> t2 -> t1;
-    f_const a_x a_y=a_x;
+    f_const a_x _=a_x;
     f_digit::Char -> Bool;
     f_digit a_x=
         if (((<=) :: (Int -> Int -> Bool)) (fromEnum '0') (fromEnum a_x))
@@ -1094,10 +1094,10 @@ data
             False;
     f_drop::Int -> [t1] -> [t1];
     f_drop 0 a_x=a_x;
-    f_drop a_n (a_a:a_x)=f_drop (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x;
-    f_drop a_n a_x=[];
+    f_drop a_n (_:a_x)=f_drop (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x;
+    f_drop _ _=[];
     f_dropwhile::(t1 -> Bool) -> [t1] -> [t1];
-    f_dropwhile a_f []=[];
+    f_dropwhile _ []=[];
     f_dropwhile a_f (a_a:a_x)=
         if (a_f a_a)
         then (f_dropwhile a_f a_x)
@@ -1108,7 +1108,7 @@ data
     f_filter::(t1 -> Bool) -> [t1] -> [t1];
     f_filter a_f a_x=[a_a|a_a<-a_x,a_f a_a];
     f_foldl::(t1 -> t2 -> t1) -> t1 -> [t2] -> t1;
-    f_foldl a_op a_r []=a_r;
+    f_foldl _ a_r []=a_r;
     f_foldl a_op a_r (a_a:a_x)=
         let {
             f_strict a_f a_x=miraseq a_x (a_f a_x)
@@ -1117,21 +1117,21 @@ data
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
     f_foldl1 _ _ = error "f_foldl1: unexpected arguments";
     f_foldr::(t1 -> t2 -> t2) -> t2 -> [t1] -> t2;
-    f_foldr a_op a_r []=a_r;
+    f_foldr _ a_r []=a_r;
     f_foldr a_op a_r (a_a:a_x)=a_op a_a (f_foldr a_op a_r a_x);
     f_foldr1::(t1 -> t1 -> t1) -> [t1] -> t1;
-    f_foldr1 a_op (a_a:[])=a_a;
+    f_foldr1 _ (a_a:[])=a_a;
     f_foldr1 a_op (a_a:a_b:a_x)=a_op a_a (f_foldr1 a_op ((:) a_b a_x));
     f_foldr1 _ _ = error "f_foldr1: unexpected arguments";
     f_fst::(t1,t2) -> t1;
-    f_fst (a_a,a_b)=a_a;
+    f_fst (a_a,_)=a_a;
     f_id::t1 -> t1;
     f_id a_x=a_x;
     f_index::[t1] -> [Int];
     f_index a_x=
         let {
-            f_f a_n []=[];
-            f_f a_n (a_a:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
+            f_f _ []=[];
+            f_f a_n (_:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
          } in  f_f (0 :: Int) a_x;
     f_init::[t1] -> [t1];
     f_init (a_a:a_x)=
@@ -1150,7 +1150,7 @@ data
     f_layn::[[Char]] -> [Char];
     f_layn a_x=
         let {
-            f_f a_n []=[];
+            f_f _ []=[];
             f_f a_n (a_a:a_x)=(++) (f_rjustify (4 :: Int) (strict_show_i a_n)) ((++) ") " ((++) a_a ((++) "\n"
                 (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x))))
          } in  f_f (1 :: Int) a_x;
@@ -1246,7 +1246,7 @@ data
             f_g a_r (a_a:a_x)=(:) a_r (f_g (a_op a_r a_a) a_x)
          } in  f_g;
     f_snd::(t1,t2) -> t2;
-    f_snd (a_a,a_b)=a_b;
+    f_snd (_,a_b)=a_b;
     f_sort::[Int] -> [Int];
     f_sort a_x=
         let {
@@ -1266,11 +1266,11 @@ data
 data
     T_sys_message=F_Stdout [Char] | F_Stderr [Char] | F_Tofile [Char] [Char] | F_Closefile [Char] | F_Appendfile [Char] | F_System [Char] | F_Exit Int;
     f_take::Int -> [t1] -> [t1];
-    f_take 0 a_x=[];
+    f_take 0 _=[];
     f_take a_n (a_a:a_x)=(:) a_a (f_take (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x);
-    f_take a_n a_x=[];
+    f_take _ _=[];
     f_takewhile::(t1 -> Bool) -> [t1] -> [t1];
-    f_takewhile a_f []=[];
+    f_takewhile _ []=[];
     f_takewhile a_f (a_a:a_x)=
         if (a_f a_a)
         then ((:) a_a (f_takewhile a_f a_x))
@@ -1293,15 +1293,15 @@ data
             (f_until a_f a_g (a_g a_x));
     f_zip2::[t1] -> [t2] -> [(t1,t2)];
     f_zip2 (a_a:a_x) (a_b:a_y)=(:) (a_a,a_b) (f_zip2 a_x a_y);
-    f_zip2 a_x a_y=[];
+    f_zip2 _ _=[];
     f_zip3 (a_a:a_x) (a_b:a_y) (a_c:a_z)=(:) (a_a,a_b,a_c) (f_zip3 a_x a_y a_z);
-    f_zip3 a_x a_y a_z=[];
+    f_zip3 _ _ _=[];
     f_zip4 (a_a:a_w) (a_b:a_x) (a_c:a_y) (a_d:a_z)=(:) (a_a,a_b,a_c,a_d) (f_zip4 a_w a_x a_y a_z);
-    f_zip4 a_w a_x a_y a_z=[];
+    f_zip4 _ _ _ _=[];
     f_zip5 (a_a:a_v) (a_b:a_w) (a_c:a_x) (a_d:a_y) (a_e:a_z)=(:) (a_a,a_b,a_c,a_d,a_e) (f_zip5 a_v a_w a_x a_y a_z);
-    f_zip5 a_v a_w a_x a_y a_z=[];
+    f_zip5 _ _ _ _ _=[];
     f_zip6 (a_a:a_u) (a_b:a_v) (a_c:a_w) (a_d:a_x) (a_e:a_y) (a_f:a_z)=(:) (a_a,a_b,a_c,a_d,a_e,a_f) (f_zip6 a_u a_v a_w a_x a_y a_z);
-    f_zip6 a_u a_v a_w a_x a_y a_z=[];
+    f_zip6 _ _ _ _ _ _=[];
     f_zip::([t1],[t2]) -> [(t1,t2)];
     f_zip (a_x,a_y)=f_zip2 a_x a_y;
     f_main a_x=f_benchmark_main a_x;

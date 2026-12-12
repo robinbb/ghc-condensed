@@ -20,7 +20,7 @@ import Control.Monad
 import System.Environment
 import NofibUtils
 
-a `par` b = b
+_ `par` b = b
 --1.3 a `seq` b = b
 
 -- MandTree - either contains a NS node with two subtrees

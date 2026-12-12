@@ -44,7 +44,7 @@ foo :: Bool -> String
 foo = unMkN n @Bool   -- Fails without parens! Not anymore!
 
 (&&) :: Bool -> Bool -> Bool
-(b@True) && True = True
+(True) && True = True
 _ && _ = False
 
 (*@&) :: a -> a -> (a, a)

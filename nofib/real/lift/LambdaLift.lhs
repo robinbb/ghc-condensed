@@ -380,10 +380,10 @@ and pick out the list of variables bound by the let(rec), and list of
 right-hand sides to which they are bound, respectively:
 
 > bindersOf       :: [(binder,rhs)] -> [binder]
-> bindersOf defns =  [name | (name, rhs) <- defns]
+> bindersOf defns =  [name | (name, _) <- defns]
 >
 > rhssOf        :: [(binder,rhs)] -> [rhs]
-> rhssOf defns  =  [rhs | (name,rhs) <- defns]
+> rhssOf defns  =  [rhs | (_,rhs) <- defns]
 
 This definition illustrates the use of a {\em type signature} to express the
 type of the function to be defined; and of
@@ -619,7 +619,7 @@ language notation.
 >   bodyFree = setDifference (freeVarsOf body') binderSet
 
 > freeVarsOf :: AnnExpr Name (Set Name) -> Set Name
-> freeVarsOf (free_vars, expr) = free_vars
+> freeVarsOf (free_vars, _) = free_vars
 
 In the definition of @defnsFree@, the boolean condition between the
 vertical bar and the equals sign is a {\em guard}, which serves to
@@ -1128,8 +1128,8 @@ For constants, variables and applications, it is simpler and more efficient
 to ignore the free-variable information and calculate the level number
 directly.
 
-> freeToLevel_e level env (_, AConst k) = (0, AConst k)
-> freeToLevel_e level env (_, AVar v) = (assLookup env v, AVar v)
+> freeToLevel_e _ _ (_, AConst k) = (0, AConst k)
+> freeToLevel_e _ env (_, AVar v) = (assLookup env v, AVar v)
 > freeToLevel_e level env (_, AAp e1 e2) =
 >   (max (levelOf e1') (levelOf e2'), AAp e1' e2')
 >    where
@@ -1156,7 +1156,7 @@ a useful optimisation later%
 Let(rec)-expressions follow the scheme outlined at the beginning of this
 section.
 
-> freeToLevel_e level env (free, ALet isRec defns body) =
+> freeToLevel_e level env (_, ALet isRec defns body) =
 >   (levelOf body', ALet isRec defns' body')
 >   where
 >   binders = bindersOf defns
@@ -1185,7 +1185,7 @@ Finally the auxillary function @levelOf@ extracts the level from an
 expression:
 
 > levelOf :: AnnExpr a Level -> Level
-> levelOf (level, e) = level
+> levelOf (level, _) = level
 
 \subsection{Identifying MFEs}
 \label{identifyMFEs}
@@ -1215,8 +1215,8 @@ the section on redundant full laziness.
 We encode this knowledge of which MFEs
 deserve special treatment in a function @notMFECandidate@.
 
-> notMFECandidate (AConst k) = True
-> notMFECandidate (AVar v) = True
+> notMFECandidate (AConst _) = True
+> notMFECandidate (AVar _) = True
 > notMFECandidate _ = False	-- For now, everything else is a candidate
 
 @identifyMFEs_e@ works by comparing the level number of the expression with
@@ -1447,15 +1447,15 @@ Next comes the code for @separateLams@.
 %(see Section~\ref{identifyMFEs})%
 
 > identifyMFEs_e1 :: Level -> AnnExpr' (Name, Level) Level -> Expr (Name, Level)
-> identifyMFEs_e1 level (AConst k) = EConst k
-> identifyMFEs_e1 level (AVar v)   = EVar v
+> identifyMFEs_e1 _ (AConst k) = EConst k
+> identifyMFEs_e1 _ (AVar v)   = EVar v
 > identifyMFEs_e1 level (AAp e1 e2) =
 >   EAp (identifyMFEs_e level e1) (identifyMFEs_e level e2)
 
 When it encounters a binder it changes the ``context'' level
 number carried down as its first argument.
 
-> identifyMFEs_e1 level (ALam args body) =
+> identifyMFEs_e1 _ (ALam args body) =
 >   ELam args (identifyMFEs_e argLevel body)
 >   where
 >   (_, argLevel) = maybe (error "head: empty list") NE.head (NE.nonEmpty args)
@@ -1479,7 +1479,7 @@ the work:
 
 > rename_e :: Assn Name Name -> NameSupply -> Expr (Name,a)
 >	   -> (NameSupply, Expr (Name,a))
-> rename_e env ns (EConst k) = (ns, EConst k)
+> rename_e _ ns (EConst k) = (ns, EConst k)
 > rename_e env ns (EVar v) = (ns, EVar (assLookup env v))
 > rename_e env ns (EAp e1 e2) =
 >   (ns2, EAp e1' e2')
@@ -1548,7 +1548,7 @@ in a nested set of let(rec)s containing the specified definitions.
 > install defnGroups e =
 >   foldr installGroup e defnGroups
 >   where
->   installGroup (level, isRec, defns) e = ELet isRec defns e
+>   installGroup (_, isRec, defns) e = ELet isRec defns e
 
 We can now proceed to a definition of @float_e@.  The cases for
 variables, constants and applications are straightforward.
@@ -1572,12 +1572,12 @@ that all variables bound by a single
 > float_e (ELam args body) =
 >   (outerLevelDefns, ELam args' (install thisLevelDefns body'))
 >   where
->   args' = [arg | (arg,level) <- args]
+>   args' = [arg | (arg,_) <- args]
 >   (_,thisLevel) = maybe (error "head: empty list") NE.head (NE.nonEmpty args)		-- Extract level of abstraction
 >   (floatedDefns, body') = float_e body
 >   thisLevelDefns  = filter groupIsThisLevel       floatedDefns
 >   outerLevelDefns = filter (not . groupIsThisLevel) floatedDefns
->   groupIsThisLevel (level,isRec,defns) = level >= thisLevel
+>   groupIsThisLevel (level,_,_) = level >= thisLevel
 
 The case for a let(rec) expression adds its definition group
 to those
@@ -1592,7 +1592,7 @@ The latter must come first, since the new definition group may depend on them.
 >   thisGroup = (thisLevel, isRec, defns')
 >   (_,thisLevel) = maybe (error "head: empty list") NE.head (NE.nonEmpty (bindersOf defns))
 >
-> float_defn floatedDefns ((name,level), rhs) =
+> float_defn floatedDefns ((name,_), rhs) =
 >   (rhsFloatDefns ++ floatedDefns, (name, rhs'))
 >   where
 >   (rhsFloatDefns, rhs') = float_e rhs

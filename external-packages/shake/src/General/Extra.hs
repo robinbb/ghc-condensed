@@ -211,7 +211,7 @@ withs [] act = act []
 withs (f:fs) act = f $ \a -> withs fs $ \as -> act $ a:as
 
 forNothingM :: Monad m => [a] -> (a -> m (Maybe b)) -> m (Maybe [b])
-forNothingM [] f = pure $ Just []
+forNothingM [] _ = pure $ Just []
 forNothingM (x:xs) f = do
     v <- f x
     case v of

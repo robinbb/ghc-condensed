@@ -4,5 +4,5 @@ T13470.hs:13:11: error: [GHC-76037] Not in scope: ‘nan’
 
 T13470.hs:18:12: error: [GHC-76037]
     Not in scope: ‘x12345’
-    Suggested fix: Perhaps use ‘x123456’ (line 18)
+    Suggested fix: Perhaps use ‘_x123456’ (line 18)
 

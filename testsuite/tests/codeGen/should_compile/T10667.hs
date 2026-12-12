@@ -5,4 +5,4 @@ module A where
 -- GNU as.
 import Prelude (fromInteger)
 
-x */* y = 42
+_ */* _ = 42

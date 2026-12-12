@@ -6,7 +6,7 @@ import Control.Monad ((>>=))
 import Control.Monad (Monad(return))
 import System.IO (getContents)
 
--- !!! should produce warnings about unused identifiers
+-- !!! should report the unused pattern variables (an error with no flag)
 x :: [()]
 x = [ () | y <- [] ]
 

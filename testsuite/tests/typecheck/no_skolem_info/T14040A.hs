@@ -15,4 +15,4 @@ newtype S (f :: k1 -> k2)
 foo :: forall (a :: Type)
               (f :: forall (x :: a). Proxy x -> Type).
        S f -> ()
-foo (MkS (sF :: _)) = ()
+foo (MkS (_ :: _)) = ()

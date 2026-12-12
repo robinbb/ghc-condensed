@@ -23,8 +23,8 @@ module GHC.Tc.Types.LclEnv (
   , setLclEnvHsCtxt
   , setLclCtxtHsCtxt
   , lclEnvInGeneratedCode
-  , lclEnvReportInaccessible
-  , setLclEnvReportInaccessible
+  , lclEnvInDerivedCode
+  , setLclEnvInDerivedCode
 
   , addLclEnvErrCtxt
 
@@ -94,8 +94,9 @@ data TcLclCtxt
   = TcLclCtxt {
         tcl_loc         :: RealSrcSpan,     -- Source span
         tcl_in_gen_code :: Bool,            -- Are we type checking a generated expression?
-        tcl_report_inaccessible :: Bool,    -- Report inaccessible code? False inside derived
-                                            -- instance methods; see Note [Avoid inaccessible-code
+        tcl_in_derived_code :: Bool,        -- Inside the code of a derived instance? Such code
+                                            -- reports neither inaccessible code nor an unused
+                                            -- pattern variable; see Note [Avoid inaccessible-code
                                             -- errors when deriving] in GHC.Tc.TyCl.Instance
         tcl_err_ctxt    :: ErrCtxtStack,
         tcl_tclvl       :: TcLevel,
@@ -182,11 +183,11 @@ setLclCtxtHsCtxt ec lclCtxt
 lclEnvInGeneratedCode :: TcLclEnv -> Bool
 lclEnvInGeneratedCode =  tcl_in_gen_code . tcl_lcl_ctxt
 
-lclEnvReportInaccessible :: TcLclEnv -> Bool
-lclEnvReportInaccessible = tcl_report_inaccessible . tcl_lcl_ctxt
+lclEnvInDerivedCode :: TcLclEnv -> Bool
+lclEnvInDerivedCode = tcl_in_derived_code . tcl_lcl_ctxt
 
-setLclEnvReportInaccessible :: Bool -> TcLclEnv -> TcLclEnv
-setLclEnvReportInaccessible b = modifyLclCtxt (\env -> env { tcl_report_inaccessible = b })
+setLclEnvInDerivedCode :: Bool -> TcLclEnv -> TcLclEnv
+setLclEnvInDerivedCode b = modifyLclCtxt (\env -> env { tcl_in_derived_code = b })
 
 getLclEnvBinderStack :: TcLclEnv -> TcBinderStack
 getLclEnvBinderStack = tcl_bndrs . tcl_lcl_ctxt

@@ -15,7 +15,7 @@ import Control.Monad.ST( ST, runST )
 type SId = forall a. a->a
 
 choose :: a -> a -> a
-choose x y = x
+choose x _ = x
 
 single :: a -> [a]
 single x = [x]

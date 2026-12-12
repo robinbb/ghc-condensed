@@ -21,7 +21,7 @@ conv_list (r:rs) cls (rt:rts) ar
         where ar' = conv_elems r cls rt ar
 
 conv_elems :: (Ix a, Ix b) => a -> [b] -> [c] -> Array (a,b) c -> Array (a,b) c
-conv_elems row [] _ ar = ar
+conv_elems _ [] _ ar = ar
 conv_elems _ _ [] ar = ar
 conv_elems row (col:cls) (rt:rts) ar
       = conv_elems row cls rts ar'

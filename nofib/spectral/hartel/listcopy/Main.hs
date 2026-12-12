@@ -32,7 +32,7 @@ data
     f_var_list_remove::[T_var] -> [T_var] -> [T_var];
     f_var_list_remove a_vxs a_vys=f_remove_cmp f_var_cmp a_vxs a_vys;
     f_def_cmp::T_def -> T_def -> Int;
-    f_def_cmp (F_Def a_vx a_vxs a_ex) (F_Def a_vy a_vyx a_ey)=f_var_cmp a_vx a_vy;
+    f_def_cmp (F_Def a_vx _ _) (F_Def a_vy _ _)=f_var_cmp a_vx a_vy;
     f_def_list_remove::[T_def] -> [T_def] -> [T_def];
     f_def_list_remove a_vxs a_vys=f_remove_cmp f_def_cmp a_vxs a_vys;
     c_prg::[T_def];
@@ -93,7 +93,7 @@ data
     f_indent ('\o012':a_cs)=(++) "\n  " (f_indent a_cs);
     f_indent (a_c:a_cs)=(:) a_c (f_indent a_cs);
     f_sq::T_qual -> [Char];
-    f_sq (F_Gen a_n a_v a_e)=(++) a_v ((++) " <- " (f_se a_e));
+    f_sq (F_Gen _ a_v a_e)=(++) a_v ((++) " <- " (f_se a_e));
     f_sq (F_Fil a_e)=f_se a_e;
     f_tp::[T_def] -> [T_def];
     f_tp a_ds=f_map f_td a_ds;
@@ -103,8 +103,8 @@ data
     f_te (F_Apl a_h a_es) a_f=F_Apl a_h [f_te a_e a_f|a_e<-a_es];
     f_te (F_Cmp a_e a_qs) a_f=f_tq (F_Cmp a_e a_qs) (F_Cns "[]") a_f;
     f_te (F_Let a_ds a_e) a_f=F_Let [F_Def a_d a_bs (f_te a_e a_f)|(F_Def a_d a_bs a_e)<-a_ds] (f_te a_e a_f);
-    f_te (F_Cns a_c) a_f=F_Cns a_c;
-    f_te (F_Var a_v) a_f=F_Var a_v;
+    f_te (F_Cns a_c) _=F_Cns a_c;
+    f_te (F_Var a_v) _=F_Var a_v;
     f_tq::T_expr -> T_expr -> T_var -> T_expr;
     f_tq (F_Cmp a_e ((F_Gen a_n a_v a_l1):a_qs)) a_l2 a_f=
         let {
@@ -133,14 +133,14 @@ data
         let {
             r_pes=[f_le a_e a_gs|a_e<-a_es]
          } in  (f_flatmap f_fst r_pes,F_Apl a_h (f_map f_snd r_pes));
-    f_le (F_Cmp a_e a_qs) a_gs=([],F_Cmp a_e a_qs);
+    f_le (F_Cmp a_e a_qs) _=([],F_Cmp a_e a_qs);
     f_le (F_Let a_ds a_e) a_gs=
         let {
             (r_p,r_e')=f_le a_e a_gs;
             r_ds'=f_concat [f_ld a_d a_gs|a_d<-a_ds];
             r_cafs=[F_Def a_c [] a_e|(F_Def a_c [] a_e)<-r_ds'];
             r_funs=f_def_list_remove r_ds' r_cafs;
-            r_names=[a_f|(F_Def a_f a_bs a_e)<-r_funs];
+            r_names=[a_f|(F_Def a_f _ _)<-r_funs];
             r_frees=[f_ud a_d a_gs|a_d<-r_funs];
             r_calls=[f_ud a_d r_names|a_d<-r_funs];
             r_xtras=[(a_n,f_map F_Var a_xs)|(a_n,a_xs)<-f_zip2 r_names r_args];
@@ -148,8 +148,8 @@ data
             r_cafs'=[F_Def a_c [] (f_xe a_e r_xtras)|(F_Def a_c [] a_e)<-r_cafs];
             r_funs'=[F_Def a_f ((++) a_as a_bs) (f_xe a_e r_xtras)|(a_as,(F_Def a_f a_bs a_e))<-f_zip2 r_args r_funs]
          } in  ((++) r_p r_funs',F_Let r_cafs' (f_xe r_e' r_xtras));
-    f_le (F_Cns a_c) a_gs=([],F_Cns a_c);
-    f_le (F_Var a_v) a_gs=([],F_Var a_v);
+    f_le (F_Cns a_c) _=([],F_Cns a_c);
+    f_le (F_Var a_v) _=([],F_Var a_v);
     f_xe::T_expr -> [(T_var,[T_expr])] -> T_expr;
     f_xe (F_Apl a_h a_es) a_xs=
         let {
@@ -160,22 +160,22 @@ data
                 else
                     (f_extend a_xtra)
          } in  F_Apl a_h ((++) (f_extend a_xs) [f_xe a_e a_xs|a_e<-a_es]);
-    f_xe (F_Cmp a_e a_qs) a_xs=F_Cmp a_e a_qs;
+    f_xe (F_Cmp a_e a_qs) _=F_Cmp a_e a_qs;
     f_xe (F_Let a_ds a_e) a_xs=F_Let [F_Def a_d a_bs (f_xe a_e a_xs)|(F_Def a_d a_bs a_e)<-a_ds] (f_xe a_e a_xs);
-    f_xe (F_Cns a_c) a_xs=F_Cns a_c;
-    f_xe (F_Var a_v) a_xs=F_Var a_v;
+    f_xe (F_Cns a_c) _=F_Cns a_c;
+    f_xe (F_Var a_v) _=F_Var a_v;
     f_up::[T_def] -> [T_var] -> [T_var];
     f_up a_ds a_vs=f_concat [f_ud a_d a_vs|a_d<-a_ds];
     f_ud::T_def -> [T_var] -> [T_var];
-    f_ud (F_Def a_f a_bs a_e) a_vs=f_ue a_e (f_var_list_remove a_vs a_bs);
+    f_ud (F_Def _ a_bs a_e) a_vs=f_ue a_e (f_var_list_remove a_vs a_bs);
     f_ue::T_expr -> [T_var] -> [T_var];
-    f_ue (F_Apl a_h a_es) a_vs=f_concat [f_ue a_e a_vs|a_e<-a_es];
-    f_ue (F_Cmp a_e a_qs) a_vs=[];
+    f_ue (F_Apl _ a_es) a_vs=f_concat [f_ue a_e a_vs|a_e<-a_es];
+    f_ue (F_Cmp _ _) _=[];
     f_ue (F_Let a_ds a_e) a_vs=(++) (f_up a_ds a_vs) (f_ue a_e a_vs);
-    f_ue (F_Cns a_c) a_vs=[];
+    f_ue (F_Cns _) _=[];
     f_ue (F_Var a_v') a_vs=[a_v|a_v<-a_vs,f_var_equal a_v a_v'];
     f_flatmap::(t1 -> [t2]) -> [t1] -> [t2];
-    f_flatmap a_f []=[];
+    f_flatmap _ []=[];
     f_flatmap a_f (a_x:a_xs)=(++) (a_f a_x) (f_flatmap a_f a_xs);
     f_usort::[T_var] -> [T_var];
     f_usort []=[];
@@ -185,7 +185,7 @@ data
     f_copy (a_x:a_xs)=(:) a_x (f_copy a_xs);
     f_nlines [] a_n=(++) (strict_show_i a_n) "\n";
     f_nlines ('\o012':a_xs) a_n=f_nlines a_xs (((+) :: (Int -> Int -> Int)) a_n (1 :: Int));
-    f_nlines (a_x:a_xs) a_n=f_nlines a_xs a_n;
+    f_nlines (_:a_xs) a_n=f_nlines a_xs a_n;
     c_cmp_less::Int;
     c_cmp_less=((negate) :: (Int -> Int)) (1 :: Int);
     c_cmp_equal::Int;
@@ -219,11 +219,11 @@ data
         else
             a_a;
     f_mkset_cmp::(t1 -> t1 -> Int) -> [t1] -> [t1];
-    f_mkset_cmp a_cmp []=[];
+    f_mkset_cmp _ []=[];
     f_mkset_cmp a_cmp (a_a:a_x)=(:) a_a (f_filter ((.) (flip ((/=) :: (Int -> Int -> Bool)) c_cmp_equal) (a_cmp a_a)) (f_mkset_cmp a_cmp a_x));
     f_uniqmerge_cmp::(t1 -> t1 -> Int) -> [t1] -> [t1] -> [t1];
-    f_uniqmerge_cmp a_cmp [] a_y=a_y;
-    f_uniqmerge_cmp a_cmp (a_a:a_x) []=(:) a_a a_x;
+    f_uniqmerge_cmp _ [] a_y=a_y;
+    f_uniqmerge_cmp _ (a_a:a_x) []=(:) a_a a_x;
     f_uniqmerge_cmp a_cmp (a_a:a_x) (a_b:a_y)=
         let {
             r_order=a_cmp a_a a_b
@@ -246,8 +246,8 @@ data
             else
                 (f_uniqmerge_cmp a_cmp (f_uniqsort_cmp a_cmp (f_take r_n2 a_x)) (f_uniqsort_cmp a_cmp (f_drop r_n2 a_x)));
     f_merge_cmp::(t1 -> t1 -> Int) -> [t1] -> [t1] -> [t1];
-    f_merge_cmp a_cmp [] a_y=a_y;
-    f_merge_cmp a_cmp (a_a:a_x) []=(:) a_a a_x;
+    f_merge_cmp _ [] a_y=a_y;
+    f_merge_cmp _ (a_a:a_x) []=(:) a_a a_x;
     f_merge_cmp a_cmp (a_a:a_x) (a_b:a_y)=
         if (((<=) :: (Int -> Int -> Bool)) (a_cmp a_a a_b) c_cmp_equal)
         then ((:) a_a (f_merge_cmp a_cmp a_x ((:) a_b a_y)))
@@ -264,9 +264,9 @@ data
             else
                 (f_merge_cmp a_cmp (f_sort_cmp a_cmp (f_take r_n2 a_x)) (f_sort_cmp a_cmp (f_drop r_n2 a_x)));
     f_list_cmp::(t1 -> t1 -> Int) -> [t1] -> [t1] -> Int;
-    f_list_cmp a_cmp [] []=c_cmp_equal;
-    f_list_cmp a_cmp [] a_ys=c_cmp_less;
-    f_list_cmp a_cmp a_xs []=c_cmp_greater;
+    f_list_cmp _ [] []=c_cmp_equal;
+    f_list_cmp _ [] _=c_cmp_less;
+    f_list_cmp _ _ []=c_cmp_greater;
     f_list_cmp a_cmp (a_x:a_xs) (a_y:a_ys)=
         let {
             r_order=a_cmp a_x a_y
@@ -276,10 +276,10 @@ data
             else
                 r_order;
     f_remove_cmp::(t1 -> t1 -> Int) -> [t1] -> [t1] -> [t1];
-    f_remove_cmp a_cmp a_xs []=a_xs;
+    f_remove_cmp _ a_xs []=a_xs;
     f_remove_cmp a_cmp a_xs (a_y:a_ys)=
         let {
-            f_remove' a_y []=[];
+            f_remove' _ []=[];
             f_remove' a_y (a_x:a_xs)=
                 if (((==) :: (Int -> Int -> Bool)) (a_cmp a_x a_y) c_cmp_equal)
                 then a_xs
@@ -311,7 +311,7 @@ data
     f_concat::[[t1]] -> [t1];
     f_concat a_xs=f_foldr (++) [] a_xs;
     f_const::t1 -> t2 -> t1;
-    f_const a_x a_y=a_x;
+    f_const a_x _=a_x;
     f_digit::Char -> Bool;
     f_digit a_x=
         if (((<=) :: (Int -> Int -> Bool)) (fromEnum '0') (fromEnum a_x))
@@ -320,10 +320,10 @@ data
             False;
     f_drop::Int -> [t1] -> [t1];
     f_drop 0 a_x=a_x;
-    f_drop a_n (a_a:a_x)=f_drop (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x;
-    f_drop a_n a_x=[];
+    f_drop a_n (_:a_x)=f_drop (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x;
+    f_drop _ _=[];
     f_dropwhile::(t1 -> Bool) -> [t1] -> [t1];
-    f_dropwhile a_f []=[];
+    f_dropwhile _ []=[];
     f_dropwhile a_f (a_a:a_x)=
         if (a_f a_a)
         then (f_dropwhile a_f a_x)
@@ -334,7 +334,7 @@ data
     f_filter::(t1 -> Bool) -> [t1] -> [t1];
     f_filter a_f a_x=[a_a|a_a<-a_x,a_f a_a];
     f_foldl::(t1 -> t2 -> t1) -> t1 -> [t2] -> t1;
-    f_foldl a_op a_r []=a_r;
+    f_foldl _ a_r []=a_r;
     f_foldl a_op a_r (a_a:a_x)=
         let {
             f_strict a_f a_x=miraseq a_x (a_f a_x)
@@ -343,21 +343,21 @@ data
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
     f_foldl1 _ _ = error "f_foldl1: unexpected arguments";
     f_foldr::(t1 -> t2 -> t2) -> t2 -> [t1] -> t2;
-    f_foldr a_op a_r []=a_r;
+    f_foldr _ a_r []=a_r;
     f_foldr a_op a_r (a_a:a_x)=a_op a_a (f_foldr a_op a_r a_x);
     f_foldr1::(t1 -> t1 -> t1) -> [t1] -> t1;
-    f_foldr1 a_op (a_a:[])=a_a;
+    f_foldr1 _ (a_a:[])=a_a;
     f_foldr1 a_op (a_a:a_b:a_x)=a_op a_a (f_foldr1 a_op ((:) a_b a_x));
     f_foldr1 _ _ = error "f_foldr1: unexpected arguments";
     f_fst::(t1,t2) -> t1;
-    f_fst (a_a,a_b)=a_a;
+    f_fst (a_a,_)=a_a;
     f_id::t1 -> t1;
     f_id a_x=a_x;
     f_index::[t1] -> [Int];
     f_index a_x=
         let {
-            f_f a_n []=[];
-            f_f a_n (a_a:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
+            f_f _ []=[];
+            f_f a_n (_:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
          } in  f_f (0 :: Int) a_x;
     f_init::[t1] -> [t1];
     f_init (a_a:a_x)=
@@ -376,7 +376,7 @@ data
     f_layn::[[Char]] -> [Char];
     f_layn a_x=
         let {
-            f_f a_n []=[];
+            f_f _ []=[];
             f_f a_n (a_a:a_x)=(++) (f_rjustify (4 :: Int) (strict_show_i a_n)) ((++) ") " ((++) a_a ((++) "\n"
                 (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x))))
          } in  f_f (1 :: Int) a_x;
@@ -472,7 +472,7 @@ data
             f_g a_r (a_a:a_x)=(:) a_r (f_g (a_op a_r a_a) a_x)
          } in  f_g;
     f_snd::(t1,t2) -> t2;
-    f_snd (a_a,a_b)=a_b;
+    f_snd (_,a_b)=a_b;
     f_sort::[Int] -> [Int];
     f_sort a_x=
         let {
@@ -492,11 +492,11 @@ data
 data
     T_sys_message=F_Stdout [Char] | F_Stderr [Char] | F_Tofile [Char] [Char] | F_Closefile [Char] | F_Appendfile [Char] | F_System [Char] | F_Exit Int;
     f_take::Int -> [t1] -> [t1];
-    f_take 0 a_x=[];
+    f_take 0 _=[];
     f_take a_n (a_a:a_x)=(:) a_a (f_take (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x);
-    f_take a_n a_x=[];
+    f_take _ _=[];
     f_takewhile::(t1 -> Bool) -> [t1] -> [t1];
-    f_takewhile a_f []=[];
+    f_takewhile _ []=[];
     f_takewhile a_f (a_a:a_x)=
         if (a_f a_a)
         then ((:) a_a (f_takewhile a_f a_x))
@@ -519,15 +519,15 @@ data
             (f_until a_f a_g (a_g a_x));
     f_zip2::[t1] -> [t2] -> [(t1,t2)];
     f_zip2 (a_a:a_x) (a_b:a_y)=(:) (a_a,a_b) (f_zip2 a_x a_y);
-    f_zip2 a_x a_y=[];
+    f_zip2 _ _=[];
     f_zip3 (a_a:a_x) (a_b:a_y) (a_c:a_z)=(:) (a_a,a_b,a_c) (f_zip3 a_x a_y a_z);
-    f_zip3 a_x a_y a_z=[];
+    f_zip3 _ _ _=[];
     f_zip4 (a_a:a_w) (a_b:a_x) (a_c:a_y) (a_d:a_z)=(:) (a_a,a_b,a_c,a_d) (f_zip4 a_w a_x a_y a_z);
-    f_zip4 a_w a_x a_y a_z=[];
+    f_zip4 _ _ _ _=[];
     f_zip5 (a_a:a_v) (a_b:a_w) (a_c:a_x) (a_d:a_y) (a_e:a_z)=(:) (a_a,a_b,a_c,a_d,a_e) (f_zip5 a_v a_w a_x a_y a_z);
-    f_zip5 a_v a_w a_x a_y a_z=[];
+    f_zip5 _ _ _ _ _=[];
     f_zip6 (a_a:a_u) (a_b:a_v) (a_c:a_w) (a_d:a_x) (a_e:a_y) (a_f:a_z)=(:) (a_a,a_b,a_c,a_d,a_e,a_f) (f_zip6 a_u a_v a_w a_x a_y a_z);
-    f_zip6 a_u a_v a_w a_x a_y a_z=[];
+    f_zip6 _ _ _ _ _ _=[];
     f_zip::([t1],[t2]) -> [(t1,t2)];
     f_zip (a_x,a_y)=f_zip2 a_x a_y;
     f_main a_x=f_benchmark_main a_x;

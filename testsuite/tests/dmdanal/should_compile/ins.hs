@@ -18,10 +18,10 @@ append  xs ys  = case xs of
 
 flat :: Tree (Pair a b) -> LList a
 flat t =  case t of
-              Leaf (MkPair a b) -> Conss a Nill 
+              Leaf (MkPair a _) -> Conss a Nill 
               Node l r -> append (flat l) (flat r)
 
 fl :: Boolean -> LList Boolean
-fl x = flat (Leaf (MkPair TT Zero)) 
+fl _ = flat (Leaf (MkPair TT Zero)) 
 
 

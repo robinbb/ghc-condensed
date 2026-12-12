@@ -8,4 +8,4 @@ import GHC.Conc
 main = join $ atomically $ do
   catchSTM
     (throwSTM ThreadKilled `orElse` return (putStrLn "wtf"))
-    (\(e::SomeException) -> return (putStrLn "ok"))
+    (\(_::SomeException) -> return (putStrLn "ok"))

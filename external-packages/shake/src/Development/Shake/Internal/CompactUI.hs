@@ -40,7 +40,7 @@ data S = S
 
 emptyS = S [] "Starting..." [] 0
 
-addOutput pri msg s = s{sOutput = msg : sOutput s}
+addOutput _ msg s = s{sOutput = msg : sOutput s}
 addProgress x s = s{sProgress = x}
 
 addTrace key msg start time s
@@ -53,7 +53,7 @@ addTrace key msg start time s
 
         remove f (Just x:xs) | f x = Nothing:xs
         remove f (x:xs) = x : remove f xs
-        remove f [] = []
+        remove _ [] = []
 
 
 display :: Seconds -> S -> (S, String)

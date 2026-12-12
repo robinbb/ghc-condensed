@@ -47,7 +47,7 @@ spSuccsR (Lift1 [d]) (Up1 [r])
 spSuccsR (Lift1 ds) (Up1 rs)
    = map Up1 (myListVariants (map avBottomR ds) (myZipWith2 spSuccsR ds rs))
 
-spSuccsR (Lift2 ds) Stop2
+spSuccsR (Lift2 _) Stop2
    = [Up2]
 spSuccsR (Lift2 ds) Up2
    = [UpUp2 (map avBottomR ds)]
@@ -65,7 +65,7 @@ spSuccsR _ _ = error "spSuccsR: unexpected arguments"
 --
 spSuccsRep :: Domain -> Rep -> [Rep]
 
-spSuccsRep (Func dss Two) (RepTwo (Min1Max0 ar f1 f0))
+spSuccsRep (Func dss Two) (RepTwo (Min1Max0 ar _ f0))
    = [RepTwo (Min1Max0 ar [x] (sort (spPredsFrel dss x))) | x <- f0]
 
 spSuccsRep (Func dss (Lift1 dts)) (Rep1 lf hfs)
@@ -130,11 +130,11 @@ spLLift initTops initDss hfDomains hfs_reps
 --
 spLLift_aux :: Int -> [Route] -> [Domain] -> Domain -> Rep -> Rep
 
-spLLift_aux des_arity initTops initDss (Func dss Two) fr
+spLLift_aux des_arity initTops initDss (Func _ Two) fr
    = spLLift_reduce_arity_as_top des_arity initTops initDss fr
-spLLift_aux des_arity initTops initDss (Func dss (Lift1 dts)) (Rep1 lf hfs)
+spLLift_aux des_arity initTops initDss (Func _ (Lift1 _)) (Rep1 lf _)
    = spLLift_reduce_arity_as_top des_arity initTops initDss (RepTwo lf)
-spLLift_aux des_arity initTops initDss (Func dss (Lift2 dts)) (Rep2 lf mf hfs)
+spLLift_aux des_arity initTops initDss (Func _ (Lift2 _)) (Rep2 lf _ _)
    = spLLift_reduce_arity_as_top des_arity initTops initDss (RepTwo lf)
 spLLift_aux _ _ _ _ _ = error "spLLift_aux: unexpected arguments"
 
@@ -144,7 +144,7 @@ spLLift_aux _ _ _ _ _ = error "spLLift_aux: unexpected arguments"
 spLLift_reduce_arity_as_top :: Int -> [Route] -> [Domain] -> Rep -> Rep
 
 spLLift_reduce_arity_as_top des_arity initTops initDss
-                            f@(RepTwo (Min1Max0 ar f1 f0))
+                            f@(RepTwo (Min1Max0 ar f1 _))
    | ar == des_arity
    = f
    | ar >  des_arity
@@ -170,7 +170,7 @@ spPredsR :: Domain -> Route -> [Route]
 spPredsR Two Zero   = []
 spPredsR Two One    = [Zero]
 
-spPredsR (Lift1 ds) Stop1
+spPredsR (Lift1 _) Stop1
    = []
 spPredsR (Lift1 [d]) (Up1 [r])
    = if   avIsBottomR r
@@ -181,9 +181,9 @@ spPredsR (Lift1 ds) (Up1 rs)
      then  [Stop1]
      else  map Up1 (myListVariants (map avTopR ds) (myZipWith2 spPredsR ds rs))
 
-spPredsR (Lift2 ds) Stop2
+spPredsR (Lift2 _) Stop2
    = []
-spPredsR (Lift2 ds) Up2
+spPredsR (Lift2 _) Up2
    = [Stop2]
 spPredsR (Lift2 [d]) (UpUp2 [r])
    = if   avIsBottomR r
@@ -203,7 +203,7 @@ spPredsR _ _ = error "spPredsR: unexpected arguments"
 --
 spPredsRep :: Domain -> Rep -> [Rep]
 
-spPredsRep (Func dss Two) (RepTwo (Min1Max0 ar f1 f0))
+spPredsRep (Func dss Two) (RepTwo (Min1Max0 ar f1 _))
    = [RepTwo (Min1Max0 ar (sort (spSuccsFrel dss x)) [x]) | x <- f1]
 
 spPredsRep (Func dss (Lift1 dts)) (Rep1 lf hfs)

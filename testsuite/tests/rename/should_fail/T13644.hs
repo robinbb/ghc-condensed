@@ -6,4 +6,4 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import T13644A
 
 baseENDECfuncs :: FuncId -> ()
-baseENDECfuncs FuncId{ name = nm } = undefined
+baseENDECfuncs FuncId{ name = _ } = undefined

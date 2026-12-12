@@ -548,12 +548,12 @@ data VarExp msg url  = EPlain Html
                      | EMsg msg
 
 instance Show (VarExp msg url) where
-  show (EPlain html) = "EPlain"
-  show (EUrl url) = "EUrl"
-  show (EUrlParam url) = "EUrlParam"
-  show (EMixin url) = "EMixin"
-  show (EMixinI18n msg_url) = "EMixinI18n"
-  show (EMsg msg) = "EMsg"
+  show (EPlain _) = "EPlain"
+  show (EUrl _) = "EUrl"
+  show (EUrlParam _) = "EUrlParam"
+  show (EMixin _) = "EMixin"
+  show (EMixinI18n _) = "EMixinI18n"
+  show (EMsg _) = "EMsg"
 
 getVars :: Content -> [(Deref, VarType)]
 getVars ContentRaw{}     = []

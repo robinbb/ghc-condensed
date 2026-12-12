@@ -140,5 +140,5 @@ main =
        --putStrLn $ show accList;
        -- Do a meaningless sum to generate a small output:
        --putStrLn $ show (foldl (\sum (_,(x,y,z)) -> sum + x+y+z) 0 accList)
-       putStrLn $ show (foldl (\sum (x,y,z) -> if x>0 then sum+1 else sum) 0 accList)
+       putStrLn $ show (foldl (\sum (x,_,_) -> if x>0 then sum+1 else sum) 0 accList)
 

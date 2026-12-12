@@ -26,7 +26,7 @@ callStack :: C => IO ()
 callStack = print $ map fst (Ghc.getCallStack Ghc.callStack)
 
 f :: C => a -> IO ()
-f x = callStack
+f _ = callStack
 
 type C2 =  (?x::Int, ?y::Int)
 

@@ -4,7 +4,7 @@ module ShouldCompile where
 
 import Data.Bool (Bool(True))
 
-f []            y        True  = []
-f x             a@(y,ys) ~z    = []
-f (x:x1:x2:x3)  ~(y,ys)  z     = []
-f x             y        True  = []
+f []            _y        True  = []
+f _x             (_y,_ys) ~_z    = []
+f (_x:_x1:_x2:_x3)  ~(_y,_ys)  _z     = []
+f _x             _y        True  = []

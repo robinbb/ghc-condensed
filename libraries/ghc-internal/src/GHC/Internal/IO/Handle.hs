@@ -2,7 +2,6 @@
 {-# LANGUAGE CPP
            , RecordWildCards
   #-}
-{-# OPTIONS_GHC -Wno-unused-matches #-}
 
 -----------------------------------------------------------------------------
 -- |
@@ -259,7 +258,7 @@ hSetEncoding hdl encoding =
     flushCharBuffer h_
     closeTextCodecs h_
     openTextEncoding (Just encoding) haType $ \ mb_encoder mb_decoder -> do
-      bbuf <- readIORef haByteBuffer
+      _ <- readIORef haByteBuffer
       ref <- newIORef (errorWithoutStackTrace "last_decode")
       return (Handle__{ haLastDecode = ref,
                         haDecoder = mb_decoder,
@@ -277,7 +276,7 @@ hSetEncoding hdl encoding =
 --
 hGetEncoding :: Handle -> IO (Maybe TextEncoding)
 hGetEncoding hdl =
-  withHandle_ "hGetEncoding" hdl $ \h_@Handle__{..} -> return haCodec
+  withHandle_ "hGetEncoding" hdl $ \Handle__{..} -> return haCodec
 
 -- -----------------------------------------------------------------------------
 -- hFlush
@@ -547,7 +546,7 @@ hGetBuffering handle =
 -- | @'hIsSeekable' hdl@ returns whether it is possible to 'hSeek' with the given handle.
 hIsSeekable :: Handle -> IO Bool
 hIsSeekable handle =
-    withHandle_ "hIsSeekable" handle $ \ handle_@Handle__{..} -> do
+    withHandle_ "hIsSeekable" handle $ \ Handle__{..} -> do
     case haType of
       ClosedHandle         -> ioe_closedHandle
       SemiClosedHandle     -> ioe_semiclosedHandle
@@ -651,7 +650,7 @@ hSetNewlineMode handle NewlineMode{..} =
 -- @since 4.23.0.0
 hGetNewlineMode :: Handle -> IO NewlineMode
 hGetNewlineMode hdl =
-  withHandle_ "hGetNewlineMode" hdl $ \h_@Handle__{..} ->
+  withHandle_ "hGetNewlineMode" hdl $ \Handle__{..} ->
     return NewlineMode{ inputNL = haInputNL, outputNL = haOutputNL }
 
 -- -----------------------------------------------------------------------------
@@ -667,10 +666,10 @@ hDuplicate h@(FileHandle path m) =
   withHandle_' "hDuplicate" h m $ \h_ ->
       dupHandle path h Nothing h_ (Just handleFinalizer)
 hDuplicate h@(DuplexHandle path r w) = do
-  write_side@(FileHandle _ write_m) <-
+  (FileHandle _ write_m) <-
      withHandle_' "hDuplicate" h w $ \h_ ->
         dupHandle path h Nothing h_ (Just handleFinalizer)
-  read_side@(FileHandle _ read_m) <-
+  (FileHandle _ read_m) <-
     withHandle_' "hDuplicate" h r $ \h_ ->
         dupHandle path h (Just write_m) h_  Nothing
   return (DuplexHandle path read_m write_m)
@@ -698,7 +697,7 @@ dupHandle_ :: (RawIO dev, IODevice dev, BufferedIO dev, Typeable dev) => dev
            -> Handle__
            -> Maybe HandleFinalizer
            -> IO Handle
-dupHandle_ new_dev filepath other_side h_@Handle__{..} mb_finalizer = do
+dupHandle_ new_dev filepath other_side Handle__{..} mb_finalizer = do
    -- XXX wrong!
   mb_codec <- if isJust haEncoder then fmap Just getLocaleEncoding else return Nothing
   mkHandle new_dev filepath haType True{-buffered-} mb_codec
@@ -752,7 +751,7 @@ dupHandleTo :: FilePath
             -> Maybe HandleFinalizer
             -> IO Handle__
 dupHandleTo filepath h other_side
-            hto_@Handle__{haDevice=devTo}
+            Handle__{haDevice=devTo}
             h_@Handle__{haDevice=dev} mb_finalizer = do
   flushBuffer h_
   case cast devTo of

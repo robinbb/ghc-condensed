@@ -36,9 +36,9 @@ mySeqList [] = ()
 mySeqList (x:xs) = x `seq` mySeqList xs
 
 parTree :: Int -> Tree a -> ()
-parTree 0 (Branch a xs) = ()
+parTree 0 (Branch _ _) = ()
 parTree n (Branch a xs) = a `par` mySeqList (map (parTree (n-1)) xs)
 
 prune :: Int -> (Tree a) -> (Tree a)
-prune 0 (Branch a l) = Branch a []
+prune 0 (Branch a _) = Branch a []
 prune n (Branch a l) = Branch a (map (prune (n-1)) l)

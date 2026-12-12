@@ -27,7 +27,7 @@
  	parseFile _ = error "parseFile: unexpected argument"
 	parseLine = pl . parse where pl (a,_) = a
  	parse = parseType . whiteSpace
-	forced x = True
+	forced _ = True
 
  instance Parse Int where
         parseType str = pl (span' isDigit str)
@@ -37,13 +37,13 @@
  instance Parse Char where
 	parseType (ch:str) = (ch,str)
 	parseType _ = error "parseType: unexpected argument"
-	forced n = True
+	forced _ = True
  instance (Parse a) => Parse [a] where
          parseType more = (map parseLine (seperatedBy ',' (l++",")),out)
  			where 	(l, out) = (\case { (l,']':out) -> (l, out); _ -> error "parseType: unexpected value" }) $ span' (\x->x/=']') (maybe (error "tail: empty list") NE.tail (NE.nonEmpty more))
 	 forced = all forced
  seperatedBy :: Char -> String -> [String]
- seperatedBy ch [] = []
+ seperatedBy _ [] = []
  seperatedBy ch xs = twaddle ch (span' (\x->x/=ch) xs)
 		where	twaddle ch (l,_:r) = l:seperatedBy ch r
                         twaddle _ _ = error "twaddle: unexpected arguments"

@@ -24,10 +24,10 @@ main = do
   (_,_) <- return $ ("Hello","World")
   return ()
   () <- return ()
-  t <- case () of
+  _ <- case () of
     _ | otherwoz -> return "Hello"
     _             -> error "Bad Thing Happened"
-  t <- case () of
+  _ <- case () of
     _ | otherwise -> return "Hello"
   t <- case () of
     _ | otherwise 

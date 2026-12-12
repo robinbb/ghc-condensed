@@ -2,7 +2,7 @@
 module T24014 where
 
 visId :: forall a -> a -> a
-visId (type a) x = x
+visId (type _) x = x
 
 f :: forall a -> a -> a
 f (type x) = visId (type x)

@@ -54,7 +54,7 @@ s_mat =
 	ff3 = \x y z u v w -> (ff3' x y z) + (ff3' u v w)
 		where ff3' = \x y z -> x*y+(x+z)*(y+z)
 	cons = \u -> map (\f->f u)
-	f0 = \x -> 0
+	f0 = \_ -> 0
 	f11 (x,y) = 3 * ( ff1 c1 c1 c2 c2 )
 		where
 		c1 = s1 x

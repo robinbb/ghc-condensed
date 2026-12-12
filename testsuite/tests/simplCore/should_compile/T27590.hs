@@ -8,7 +8,7 @@ import Prelude (Num((+)))
 
 wombat :: forall a -> a -> Maybe a
 {-# INLINE wombat #-}
-wombat t x = Just x
+wombat _ x = Just x
 
 g y = wombat Int (y+y)
       -- wombat /should/ inline here

@@ -14,5 +14,5 @@ class C a b | a -> b where
 -- Instead we get a redundant pattern-match warning,
 -- in the post-typechecking pattern-match checks
 g1 :: (C Char [a], C Char Bool) => a -> ()
-g1 x = ()
+g1 _ = ()
 

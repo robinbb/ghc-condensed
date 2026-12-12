@@ -3,7 +3,7 @@ module T17710 where
 import Data.Proxy
 
 foo :: forall k (a :: k) (b :: k). Proxy a -> Proxy b
-foo x = Proxy
+foo _ = Proxy
 {-# INLINABLE [1] foo #-}
 {-# RULES "foo" forall (x :: Proxy (a :: k)). foo x = Proxy #-}
 

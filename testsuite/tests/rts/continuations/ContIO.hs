@@ -14,7 +14,7 @@ data PromptTag a = PromptTag (PromptTag# a)
 
 newPromptTag :: IO (PromptTag a)
 newPromptTag = IO (\s -> case newPromptTag# s of
-  (# s', tag #) -> (# s, PromptTag tag #))
+  (# _, tag #) -> (# s, PromptTag tag #))
 
 prompt :: PromptTag a -> IO a -> IO a
 prompt (PromptTag tag) (IO m) = IO (prompt# tag m)

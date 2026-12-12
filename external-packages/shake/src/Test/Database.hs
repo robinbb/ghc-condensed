@@ -91,9 +91,9 @@ main = testSimple $ do
     -- check the progress thread gets killed properly on normal cleanup
     ref <- newIORef 0
     opts <- pure opts{shakeProgress = const $ bracket_ (modifyIORef ref succ) (modifyIORef ref succ) $ sleep 100}
-    (open, close) <- shakeOpenDatabase opts rules
+    (open, _) <- shakeOpenDatabase opts rules
     db <- open
-    ([12], after) <- shakeRunDatabase db [need ["a.out"] >> liftIO (modifyIORef ref succ) >> pure 12]
+    ([12], _) <- shakeRunDatabase db [need ["a.out"] >> liftIO (modifyIORef ref succ) >> pure 12]
     (=== 3) =<< readIORef ref -- success if it all shuts down cleanly
 
     -- and on an exception

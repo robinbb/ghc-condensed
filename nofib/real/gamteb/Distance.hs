@@ -18,7 +18,7 @@ import Consts
 -- find distance of a particle to a surface
 
 distSurf :: Point -> Point -> (Value, Indx)
-distSurf (p1@(x,y,z)) (p2@(u,v,w)) =
+distSurf (p1@(_,y,_)) (p2@(_,v,_)) =
 	(dSurf+small, surf)
 	where
 	    (d1, s1) = ((distPlane y v 0), 1)

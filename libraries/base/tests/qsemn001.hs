@@ -43,11 +43,11 @@ semn :: Assertion
 semn = do
   c <- newEmptyMVar
   q <- new 0
-  t1 <- forkIO $ do wait q 1;  putMVar c 'a'
+  _ <- forkIO $ do wait q 1;  putMVar c 'a'
   threadDelay 10000
-  t2 <- forkIO $ do wait q 2;  putMVar c 'b'
+  _ <- forkIO $ do wait q 2;  putMVar c 'b'
   threadDelay 10000
-  t3 <- forkIO $ do wait q 3;  putMVar c 'c'
+  _ <- forkIO $ do wait q 3;  putMVar c 'c'
   threadDelay 10000
   signal q 1
   a <-  takeMVar c
@@ -61,11 +61,11 @@ semn2 :: Assertion
 semn2 = do
   c <- newEmptyMVar
   q <- new 0
-  t1 <- forkIO $ do wait q 1; putMVar c 'a'
+  _ <- forkIO $ do wait q 1; putMVar c 'a'
   threadDelay 10000
-  t2 <- forkIO $ do wait q 2; putMVar c 'b'
+  _ <- forkIO $ do wait q 2; putMVar c 'b'
   threadDelay 10000
-  t3 <- forkIO $ do wait q 3; putMVar c 'c'
+  _ <- forkIO $ do wait q 3; putMVar c 'c'
   threadDelay 10000
   signal q 6
   a <-  takeMVar c
@@ -77,11 +77,11 @@ semn3 :: Assertion
 semn3 = do
   c <- newEmptyMVar
   q <- new 0
-  t1 <- forkIO $ do wait q 1; putMVar c 'a'
+  _ <- forkIO $ do wait q 1; putMVar c 'a'
   threadDelay 10000
-  t2 <- forkIO $ do wait q 2; putMVar c 'b'
+  _ <- forkIO $ do wait q 2; putMVar c 'b'
   threadDelay 10000
-  t3 <- forkIO $ do wait q 3; putMVar c 'c'
+  _ <- forkIO $ do wait q 3; putMVar c 'c'
   threadDelay 10000
   signal q 3
   a <-  takeMVar c
@@ -105,14 +105,14 @@ semn_kill  = do
   threadDelay 10000
   killThread t
   m <- newEmptyMVar
-  t <- forkIO $ do wait q 1; putMVar m ()
+  _ <- forkIO $ do wait q 1; putMVar m ()
   signal q 1
   takeMVar m
 
 sem_bracket :: Assertion
 sem_bracket = do
   q <- new 1
-  ts <- forM [1..100000] $ \n ->
+  ts <- forM [1..100000] $ \_ ->
      forkIO $ bracket_ (wait q 1) (signal q 1) (return ())
   mapM_ killThread ts
   wait q 1

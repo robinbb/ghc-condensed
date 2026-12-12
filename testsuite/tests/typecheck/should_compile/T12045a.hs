@@ -62,7 +62,7 @@ type family F a where
 data T2 :: F k -> Type
 
 foo :: T2 @Type Maybe -> T2 @(Type -> Type) Int -> Type
-foo a b = undefined
+foo _ _ = undefined
 
 data family D (a :: k)
 data instance D @Type a = DBool

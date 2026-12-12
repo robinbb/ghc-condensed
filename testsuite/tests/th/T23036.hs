@@ -12,5 +12,5 @@ c = $([|let ~_x = undefined in ()|])
 d, e, f:: ()
 d = $([|let !(_x,_y) = undefined in ()|])
 e = $([|let (!_x,_y,~_z) = undefined in ()|])
-f = $([|let _f !x ~y z = undefined in ()|])
+f = $([|let _f !_x ~_y _z = undefined in ()|])
 

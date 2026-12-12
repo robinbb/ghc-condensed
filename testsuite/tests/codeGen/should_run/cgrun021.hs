@@ -50,7 +50,7 @@ inf n = MkStream n n n n n n n n n (inf n)
 
 munch :: Int -> Stream a -> IO ()
 
-munch n Empty = return () -- error "this never happens!\n"
+munch _ Empty = return () -- error "this never happens!\n"
     -- this first equation mks it non-strict in "n"
     -- (NB: call the "error" makes it strict)
 

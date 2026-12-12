@@ -27,4 +27,4 @@ runBugN (BugN _) = undefined
 data Foo a b = Foo { foo :: a -> b }
 
 baz :: String -> (forall a b . Foo a b) -> IO ()
-baz s (Foo { foo = foo }) = putStrLn s
+baz s (Foo { foo = _ }) = putStrLn s

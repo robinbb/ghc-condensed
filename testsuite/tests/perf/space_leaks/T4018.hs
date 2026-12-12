@@ -22,7 +22,7 @@ module Main (main) where
 
  spawner :: IO ()
  spawner = always $ do
-     forkIO $ always $ allocaBytes 4 $ \p -> return ()
+     forkIO $ always $ allocaBytes 4 $ \_ -> return ()
      -- putStrLn "Delaying"
      threadDelay 1000000
 

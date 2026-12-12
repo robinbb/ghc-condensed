@@ -54,5 +54,5 @@ type instance Increasing '[n] = True
 type instance Increasing (n ': m ': ns) = n :<<= m :&& Increasing (m ': ns)
 
 crash :: (Increasing xs) ~ True => SList xs -> SBool (Increasing xs)
-crash (SCons x (SCons y xs)) = x %:<<= y
+crash (SCons x (SCons y _xs)) = x %:<<= y
 crash _                      = STrue

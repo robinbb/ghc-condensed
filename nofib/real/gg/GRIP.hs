@@ -19,7 +19,7 @@ import qualified Data.List.NonEmpty as NE
 
 
 akkumulate :: (state->a->(b,state)) -> state -> [a] -> ([b],state)
-akkumulate f st [] = ([],st)
+akkumulate _ st [] = ([],st)
 akkumulate f st (a:as) = (b:bs,st'')
 	where
 	(b,st') = f st a
@@ -35,20 +35,20 @@ getParameters lines = (pe,ticks,lines')
 	f l m (_:more) = f l m more
 
 getAct :: [PElement] -> [Line] -> [Activities]
-getAct [] = aux (\x->True)
+getAct [] = aux (\_->True)
 getAct pes = aux (\x->elem x pes)
 
 aux _ [] = []
-aux f ((Ln pe a s):more) | f pe = a:aux f more
+aux f ((Ln pe a _):more) | f pe = a:aux f more
 			 | otherwise = aux f more
 aux f (_:more) = aux f more
 
 getSp :: [PElement] -> [Line] -> [Sparks]
-getSp [] = aux' (\x->True)
+getSp [] = aux' (\_->True)
 getSp pes = aux' (\x->elem x pes)
 
 aux' _ [] = []
-aux' f ((Ln pe a s):more) | f pe = s:aux' f more
+aux' f ((Ln pe _ s):more) | f pe = s:aux' f more
 			  | otherwise = aux' f more
 aux' f (_:more) = aux' f more
 
@@ -107,7 +107,7 @@ instance Parse Line where
 	parseType string = (Null,string)
 
 instance Ord Line where
-	(<=) x@(Ln _ (Act b _ _ _ _ _) _) y@(Ln _ (Act b' _ _ _ _ _) _) = b<=b'
+	(<=) (Ln _ (Act b _ _ _ _ _) _) (Ln _ (Act b' _ _ _ _ _) _) = b<=b'
 	(<=) _ _ = error "<=: unexpected arguments"
 
 data PElement = PE String Int deriving (Eq,Show{-was:Text-})

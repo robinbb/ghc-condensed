@@ -127,7 +127,7 @@ orderArgs :: [Flag_] -> ([Flag_], Maybe Flag_)
 orderArgs args = (f 0 ord, listToMaybe rep)
     where
         (rep,ord) = span (isNothing . flagArgPos') $ sortBy (compare `on` flagArgPos') args
-        f i [] = []
+        f _ [] = []
         f i (x:xs) = case fromJust (flagArgPos' x) `compare` i of
             LT -> f i xs
             EQ -> x : f (i+1) xs
@@ -140,7 +140,7 @@ orderArgs args = (f 0 ord, listToMaybe rep)
 assignGroups :: Prog_ -> Prog_
 assignGroups p = assignCommon $ p{progModes = map (\m -> m{modeFlags_ = f Nothing $ modeFlags_ m}) $ progModes p}
     where
-        f grp [] = []
+        f _ [] = []
         f grp (x@Flag_{}:xs) = x{flagGroup=grp2} : f grp2 xs
             where grp2 = flagGroup x `mplus` grp
         f grp (x:xs) = x : f grp xs

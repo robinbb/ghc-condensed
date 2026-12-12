@@ -14,7 +14,7 @@ foo :: ()
 foo = let True = True in ()
 
 bar :: Int -> Int
-bar match = 1
+bar _ = 1
 
 quux :: Int
 quux = 2

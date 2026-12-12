@@ -22,7 +22,7 @@ plugin = defaultPlugin {
   }
 
 install :: [CommandLineOption] -> [CoreToDo] -> CoreM [CoreToDo]
-install options todos = do
+install _ todos = do
     mb <- thNameToGhcName 'woz
     case mb of
       Nothing -> error "Failed to locate woz"

@@ -13,7 +13,7 @@ data Foo = Foo { foo :: Int }
 data Bar = Bar { foo :: Int }
 
 $(do
-    TyConI (DataD _ _ _ _ [RecC con [(field, _, _)]] _) <- reify ''Bar
+    TyConI (DataD _ _ _ _ [RecC _ [(field, _, _)]] _) <- reify ''Bar
     reify field
     pure []
   )

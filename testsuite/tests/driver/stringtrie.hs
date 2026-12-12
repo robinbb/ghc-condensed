@@ -56,7 +56,7 @@ prop_lookup_after_insert bqs i0 v0 bkvs =
       -- (v1, sfx1) pairs where (k1, v1) is in t and k1 is a prefix of qs
       expected =
         [ (v1, sfx1)
-        | kv@(k1, v1) <- nubBy ((==) `on` fst) $ (k, v) : reverse kvs
+        | (k1, v1) <- nubBy ((==) `on` fst) $ (k, v) : reverse kvs
         , Just sfx1 <- [stripPrefix k1 qs]
         ]
    in

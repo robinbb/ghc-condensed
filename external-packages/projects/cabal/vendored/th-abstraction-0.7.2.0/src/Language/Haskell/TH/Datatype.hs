@@ -420,7 +420,7 @@ normalizeInfo = normalizeInfo' "normalizeInfo" isn'tReified
 normalizeInfo' :: String -> IsReifiedDec -> Info -> Q DatatypeInfo
 normalizeInfo' entry reifiedDec i =
   case i of
-    (PrimTyConI name arity unlifted) -> do
+    (PrimTyConI name _ _) -> do
 #if MIN_VERSION_template_haskell(2,16,0)
       -- We provide a minimal @DataD@ because, since TH 2.16,
       -- we can rely on the call to @reifyType@ in
@@ -968,7 +968,7 @@ normalizeConFor ::
   DatatypeVariant {- ^ Extra information        -} ->
   Con             {- ^ Constructor              -} ->
   Q [ConstructorInfo]
-normalizeConFor reifiedDec typename params instTys resKind variant =
+normalizeConFor reifiedDec typename params instTys resKind _ =
   fmap (map (giveCIVarsStarKinds reifiedDec)) . dispatch
   where
     -- A GADT constructor is declared infix when:
@@ -2160,7 +2160,7 @@ giveTypeStarKind :: IsReifiedDec -> Type -> Type
 giveTypeStarKind isReified t
   | isReified
   = case t of
-      VarT n -> SigT t starK
+      VarT _ -> SigT t starK
       _      -> t
   | otherwise
   = t

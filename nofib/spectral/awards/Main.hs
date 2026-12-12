@@ -43,7 +43,7 @@ import System.Environment
 import Control.Monad
 
 -- Generate all possible permutations of length m from a list of scores
-perms m [] = []
+perms _ [] = []
 perms 1 l  = map (: []) l
 perms m (n:ns) = map ((:) n) (perms (m-1) ns) ++ perms m ns
 
@@ -51,7 +51,7 @@ perms m (n:ns) = map ((:) n) (perms (m-1) ns) ++ perms m ns
 awards scores =
 	award ("Gold",70) ++ award ("Silver",60) ++ award ("Bronze",50)
 	where sumscores = map (\ p -> (sum p, p)) (perms 3 scores)
-	      atleast threshold = filter (\(sum,p) -> sum >= threshold) sumscores
+	      atleast threshold = filter (\(sum,_) -> sum >= threshold) sumscores
 	      award (name,threshold) = map (\ ps -> (name,ps)) (sort (atleast threshold))
 
 -- Find all possible awards for a list of scores, counting each score once only

@@ -12,7 +12,7 @@ type family T (a :: Type -> Type) :: Type -> Type
 data U a x = U (T a x)
 
 mkU :: a x -> U a x
-mkU x = U undefined
+mkU _ = U undefined
 
 -- The first definition says "Could not deduce (T a x ~ T a x)", the other two
 -- work fine

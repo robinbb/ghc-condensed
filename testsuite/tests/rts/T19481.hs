@@ -28,7 +28,7 @@ mblockSize = 2 ^ 20
 main = do
  -- Increasing this number increases the amount of fragmentation (but not
  -- linearly)
- ba <- replicateM 500 one
+ _ <- replicateM 500 one
  replicateM 100 performMajorGC
  s <- getRTSStats
  let mblocks = (gcdetails_mem_in_use_bytes (gc s) `div` mblockSize)
@@ -39,7 +39,7 @@ main = do
 
 one = do
   ba <- mkBlock
-  bs <- mapM isP ba
+  _ <- mapM isP ba
   return ()
 
 

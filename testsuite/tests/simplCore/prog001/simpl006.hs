@@ -13,7 +13,7 @@ import System.IO (IO)
 import Simpl006Help
 
 after :: Int -> IO a -> IO a
-after d c = c
+after _ c = c
 
 every :: Int -> IO a -> IO ()
 every d c = forever (after d c)

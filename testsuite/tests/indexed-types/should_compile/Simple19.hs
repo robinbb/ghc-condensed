@@ -11,4 +11,4 @@ import Data.Kind (Type)
 type family Element c :: Type
 
 f :: x -> Element x
-f x = undefined
+f _ = undefined

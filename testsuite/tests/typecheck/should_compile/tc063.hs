@@ -9,11 +9,11 @@ class Reps r where
 
 instance Reps (X q) where
 -- f (Tag x) (Tag y) = Tag y
- f x y = y
+ f _ y = y
 
 instance Reps Bool where
  f True True = True
- f x y = False
+ f _ _ = False
 
 g x = f x x
 

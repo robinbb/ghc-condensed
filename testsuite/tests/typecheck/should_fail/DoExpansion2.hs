@@ -33,7 +33,7 @@ ffff4 = do Just x <- getChar -- should error here
            return x
 
 
-ffff5 = do x <- getChar
+ffff5 = do _x <- getChar
            Just x <- getChar  -- should error here
            return x
 

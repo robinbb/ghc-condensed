@@ -14,6 +14,6 @@ test ::
         -- | doc3
         [c]
         -> [a]
-test xs ys zs = xs
+test xs _ys _zs = xs
 
 

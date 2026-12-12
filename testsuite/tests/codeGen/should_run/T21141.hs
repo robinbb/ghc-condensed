@@ -18,7 +18,7 @@ main = do
   evaluate raiseUnderflow
     `catch` \case
       Underflow -> pure ()
-      e         -> putStrLn "Unexpected exception"
+      _         -> putStrLn "Unexpected exception"
 
   -- free it with buggy compiler
   performGC
@@ -27,4 +27,4 @@ main = do
   evaluate raiseUnderflow
     `catch` \case
       Underflow -> pure ()
-      e         -> putStrLn "Unexpected exception"
+      _         -> putStrLn "Unexpected exception"

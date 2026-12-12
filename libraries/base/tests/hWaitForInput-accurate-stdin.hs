@@ -40,7 +40,7 @@ main = do
             let timeToSpendNano = timeToSpend * nanoSecondsPerSecond
             let timeToSpendMilli = timeToSpend * milliSecondsPerSecond
             start <- getMonotonicTimeNSec
-            b <- hWaitForInput stdin timeToSpendMilli
+            _ <- hWaitForInput stdin timeToSpendMilli
             end <- getMonotonicTimeNSec
             let timeSpentNano = fromIntegral $ end - start
             let delta = timeSpentNano - timeToSpendNano

@@ -13,7 +13,7 @@ import qualified Data.List.NonEmpty as NE
 simulate :: Circuit -> Seed -> Time -> Time -> Temperature -> RBC -> [(Time, Output)]
 simulate circuit seed dt end_time temp rbc	= select trace
   where
-  	select					= takeWhile (\(t, _) -> t <= end_time) . map (\(t, s, o, r) -> (t, o))
+  	select					= takeWhile (\(t, _) -> t <= end_time) . map (\(t, _, o, _) -> (t, o))
 	trace					= (concat . iterate step) ((tunnel . correct . solve . sources) (0, initial', initial', randoms))
 	step					= tunnel . correct . solve . sources . integrate . (maybe (error "last: empty list") NE.last . NE.nonEmpty)
 	randoms					= map ((/ (2 ^ 30)) . fromInteger) (random (0, 2 ^ 30 - 1) seed)
@@ -24,26 +24,26 @@ simulate circuit seed dt end_time temp rbc	= select trace
 
 	(initial', solve', integrate', correct_state', backdate')	= prepare circuit dt
 
-	solve     (t, s, o, r) 			= (t, s, apply solve' s, r)
+	solve     (t, s, _, r) 			= (t, s, apply solve' s, r)
 	integrate (t, s, o, r) 			= (t + dt, apply integrate' s, o, r)
 	correct   (t, s, o, r)			= (t, apply correct_state' s, v_sub o (apply backdate' s), r)
 
 	sources   (t, s, o, r)			= (t, random_offsets // map elements circuit, o, drop size r)
 	  where
-	 	elements (i, p, m, Conductor  _    )	= (i, 0)
-		elements (i, p, m, Resistor   _    )	= (i, 0)
-		elements (i, p, m, Capacitor  _    )	= (i, s ! i)
-		elements (i, p, m, Inductor   _    )	= (i, s ! i)
-		elements (i, p, m, Vsource    list )	= (i, source list)
-		elements (i, p, m, Isource    list )	= (i, source list)
-		elements (i, p, m, Junction   _    )	= (i, s ! i)
+	 	elements (i, _, _, Conductor  _    )	= (i, 0)
+		elements (i, _, _, Resistor   _    )	= (i, 0)
+		elements (i, _, _, Capacitor  _    )	= (i, s ! i)
+		elements (i, _, _, Inductor   _    )	= (i, s ! i)
+		elements (i, _, _, Vsource    list )	= (i, source list)
+		elements (i, _, _, Isource    list )	= (i, source list)
+		elements (i, _, _, Junction   _    )	= (i, s ! i)
 
 		random_offsets				= listArray (1, size) (map ((/ dt') . (* e). (* rbc) . (* 2) . (+ (-0.5))) r)
 		size = case bounds s of { (1, size) -> size; _ -> error "sources: unexpected value" }
 
 		t'					= circa t
 
-		source [(t0, v0)]					= v0
+		source [(_, v0)]					= v0
 		source ((t0, v0) : _)			| t' < t0	= v0
 		source ((t0, v0) : (t1, v1) : rest)	| t0 >= t1	= error "sources must have increasing times"
 							| t' < t1	= v0 + (v1 - v0) * (t' - t0) / (t1 - t0)
@@ -77,16 +77,16 @@ simulate circuit seed dt end_time temp rbc	= select trace
 
 		(p, r') = case r of { p : r' -> (p, r'); _ -> error "tunnel: unexpected value" }
 
-		energy_state'  s   (i, p, m, Capacitor (c, _)   )	| c == 0	= error "capacitance must be nonzero"
+		energy_state'  s   (i, _, _, Capacitor (c, _)   )	| c == 0	= error "capacitance must be nonzero"
 									| otherwise	= 1/2 * (s ! i) ^ 2 / circa c
-		energy_state'  s   (i, p, m, Junction  (c, _, _))	| c == 0	= error "junction capacitance must be nonzero"
+		energy_state'  s   (i, _, _, Junction  (c, _, _))	| c == 0	= error "junction capacitance must be nonzero"
 									| otherwise	= 1/2 * (s ! i) ^ 2 / circa c
 		energy_state'  _   _							= 0
 
-		energy_source' s o (i, p, m, Vsource   _        )	= (s ! i) * (o ! i) * dt'
+		energy_source' s o (i, _, _, Vsource   _        )	= (s ! i) * (o ! i) * dt'
 		energy_source' _ _ _					= 0
 
-		events'        (i, p, m, Junction  (c, r, _))		= [(r, s // [(i, s ! i + e)], v_map (const 0) o, []),
+		events'        (i, _, _, Junction  (_, r, _))		= [(r, s // [(i, s ! i + e)], v_map (const 0) o, []),
 									   (r, s // [(i, s ! i - e)], v_map (const 0) o, [])]
 		events'        _					= []
 
@@ -130,21 +130,21 @@ prepare circuit dt = (v_map circa initial, m_map circa solve, m_map circa integr
 	element	(i, p, m, Isource    _       )	= [((p, i), -1 % 1), ((m, i),  1 % 1), ((i, i),  1 % 1)]
 	element	(i, p, m, Junction  (c, _, _))	= [((p, i), -1 % 1), ((m, i),  1 % 1), ((i, m), -c    ), ((i, p),  c    )]
 
-  	deriv 	(i, p, m, Conductor  _       )	= []
-  	deriv 	(i, p, m, Resistor   _       )	= []
-	deriv 	(i, p, m, Capacitor (_, _)   )	= [((i, i),  1)]
+  	deriv 	(_, _, _, Conductor  _       )	= []
+  	deriv 	(_, _, _, Resistor   _       )	= []
+	deriv 	(i, _, _, Capacitor (_, _)   )	= [((i, i),  1)]
 	deriv 	(i, p, m, Inductor  (_, _)   )	= [((i, p),  1), ((i, m), -1)]
-	deriv 	(i, p, m, Vsource    _       )	= []
-	deriv 	(i, p, m, Isource    _       )	= []
-	deriv 	(i, p, m, Junction  (_, _, _))	= [((i, i),  1)]
+	deriv 	(_, _, _, Vsource    _       )	= []
+	deriv 	(_, _, _, Isource    _       )	= []
+	deriv 	(i, _, _, Junction  (_, _, _))	= [((i, i),  1)]
 
-  	init	(i, p, m, Conductor  _       )	= []
-  	init   	(i, p, m, Resistor   _       )	= []
-	init    (i, p, m, Capacitor (_, q)   )	= [(i, q)]
-	init   	(i, p, m, Inductor  (_, f)   )	= [(i, f)]
-	init   	(i, p, m, Vsource    _       )	= []
-	init   	(i, p, m, Isource    _       )	= []
-	init   	(i, p, m, Junction  (_, _, q))	= [(i, q)]
+  	init	(_, _, _, Conductor  _       )	= []
+  	init   	(_, _, _, Resistor   _       )	= []
+	init    (i, _, _, Capacitor (_, q)   )	= [(i, q)]
+	init   	(i, _, _, Inductor  (_, f)   )	= [(i, f)]
+	init   	(_, _, _, Vsource    _       )	= []
+	init   	(_, _, _, Isource    _       )	= []
+	init   	(i, _, _, Junction  (_, _, q))	= [(i, q)]
 
 	no_ground ((r, c), _)			= r /= 0 && c /= 0
 	size					= maximum (concat (map (\(p, m, i, _) -> [p, m, i]) circuit))

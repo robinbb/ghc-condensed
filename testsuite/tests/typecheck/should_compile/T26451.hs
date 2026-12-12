@@ -13,12 +13,12 @@ instance C Bool Bool
 instance C Char Char
 
 eq :: forall a b. C a b => a -> b -> ()
-eq p q = ()
+eq _ _ = ()
 
 g :: a -> F a
 g = g
 
-f (x::tx) (y::ty)   -- x :: alpha y :: beta
+f (x::tx) (_::ty)   -- x :: alpha y :: beta
   = let ?v = g x   -- ?ip :: F alpha
       in (?v::[ty], eq x True)
 

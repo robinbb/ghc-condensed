@@ -27,14 +27,14 @@ runRAW2 m k = m `runContT` (k . Right) `catchSafe2` \e -> k $ Left e
 run1 :: RAW ()-> IO ()
 run1 rs = do
     runRAW1 rs $ \x -> case x of
-        Left e -> putStrLn "CAUGHT"
+        Left _ -> putStrLn "CAUGHT"
         Right x -> return x
 
 {-# NOINLINE run2 #-}
 run2 :: RAW ()-> IO ()
 run2 rs = do
     runRAW2 rs $ \x -> case x of
-        Left e -> putStrLn "CAUGHT"
+        Left _ -> putStrLn "CAUGHT"
         Right x -> return x
 
 main :: IO ()

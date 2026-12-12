@@ -33,7 +33,7 @@ data ArgType = Flag | Arg
 
 getops :: [Char] -> [[Char]] -> MayBe ([(Char, Option [Char])], [[Char]]) [Char]
 
-getops template argL
+getops _ _
 	= Ok ( [ ('t',SOME "Trm")], ["hello"])
 --	= process_flags (gen_pattern template) argL
 
@@ -42,9 +42,9 @@ getops template argL
 process_flags :: [(Char, ArgType)] -> [[Char]]
 			    -> MayBe ([(Char, Option [Char])], [[Char]]) [Char]
 
-process_flags pattern [] = Ok ([], [])
+process_flags _ [] = Ok ([], [])
 
-process_flags pattern ("--" : argL)
+process_flags _ ("--" : argL)
 	= Ok ([], argL)
 process_flags _ _ = error "process_flags: unexpected arguments"
 
@@ -79,7 +79,7 @@ process_options pattern allow_arg (opt : optL) argL
 	      (SOME Arg, _)
 			-> Bad ("Option syntax error")
 
-process_options pattern allow_arg "" argL = Ok ([],argL)
+process_options _ _ "" argL = Ok ([],argL)
 
 
 

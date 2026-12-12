@@ -304,10 +304,10 @@ checkBashisms = ForShell [Sh, Dash, BusyboxSh] $ \t -> do
     bashism2 (T_Glob id str) | "[^" `isInfixOf` str =
             warnMsg id 3026 "^ in place of ! in glob bracket expressions is"
 
-    bashism2 t@(TA_Variable id str _) | isBashVariable str =
+    bashism2 (TA_Variable id str _) | isBashVariable str =
         warnMsg id 3028 $ str ++ " is"
 
-    bashism2 t@(T_DollarBraced id _ token) = do
+    bashism2 (T_DollarBraced id _ token) = do
         unless isBusyboxSh $ mapM_ check simpleExpansions
         mapM_ check advancedExpansions
         when (isBashVariable var) $
@@ -318,7 +318,7 @@ checkBashisms = ForShell [Sh, Dash, BusyboxSh] $ \t -> do
         check (regex, code, feature) =
             when (isJust $ matchRegex regex str) $ warnMsg id code feature
 
-    bashism2 t@(T_Pipe id p) | p == "|&" =
+    bashism2 (T_Pipe id p) | p == "|&" =
         warnMsg id 3029 "|& in place of 2>&1 | is"
     bashism2 (T_Array id _) =
         warnMsg id 3030 "arrays are"
@@ -337,7 +337,7 @@ checkBashisms = ForShell [Sh, Dash, BusyboxSh] $ \t -> do
     bashism3 (T_Backticked id [x]) | isOnlyRedirection x =
         warnMsg id 3035 "`<file` to read files is"
 
-    bashism3 t@(T_SimpleCommand _ _ (cmd:arg:_))
+    bashism3 t@(T_SimpleCommand _ _ (_:arg:_))
         | t `isCommand` "echo" && argString `matches` flagRegex =
             if isBusyboxSh
             then
@@ -354,12 +354,12 @@ checkBashisms = ForShell [Sh, Dash, BusyboxSh] $ \t -> do
           flagRegex = mkRegex "^-[eEsn]+$"
           busyboxFlagRegex = mkRegex "^-[en]+$"
 
-    bashism3 t@(T_SimpleCommand _ _ (cmd:arg:_))
+    bashism3 (T_SimpleCommand _ _ (cmd:arg:_))
         | getLiteralString cmd == Just "exec" && "-" `isPrefixOf` concat (oversimplify arg) =
             warnMsg (getId arg) 3038 "exec flags are"
     bashism3 t@(T_SimpleCommand id _ _)
         | t `isCommand` "let" = warnMsg id 3039 "'let' is"
-    bashism3 t@(T_SimpleCommand _ _ (cmd:args))
+    bashism3 t@(T_SimpleCommand _ _ (_:args))
         | t `isCommand` "set" = unless isDash $
             checkOptions $ getLiteralArgs args
       where
@@ -373,7 +373,7 @@ checkBashisms = ForShell [Sh, Dash, BusyboxSh] $ \t -> do
                 Nothing -> []
 
         -- Check a flag-option pair (such as -o errexit)
-        checkOptions (flag@(fid,flag') : opt@(oid,opt') : rest)
+        checkOptions (flag@(_,flag') : opt@(oid,opt') : rest)
             | flag' `matches` oFlagRegex = do
                 when (opt' `notElem` longOptions) $
                   warnMsg oid 3040 $ "set option " <> opt' <> " is"
@@ -384,7 +384,7 @@ checkBashisms = ForShell [Sh, Dash, BusyboxSh] $ \t -> do
 
         -- Check that each option in a sequence of flags
         -- (such as -aveo) is valid
-        checkFlags (flag@(fid, flag'):rest)
+        checkFlags ((fid, flag'):rest)
             | startsOption flag' = do
                 unless (flag' `matches` validFlagsRegex) $
                   forM_ (maybe (error "tail: empty list") NE.tail (NE.nonEmpty flag')) $ \letter ->
@@ -475,7 +475,7 @@ checkBashisms = ForShell [Sh, Dash, BusyboxSh] $ \t -> do
             ("unset", Just ["f", "v"]),
             ("wait", Just [])
             ]
-    bashism3 t@(T_SourceCommand id src _)
+    bashism3 (T_SourceCommand id src _)
       | getCommandName src == Just "source" =
           unless isBusyboxSh $
             warnMsg id 3051 "'source' in place of '.' is"
@@ -611,7 +611,7 @@ prop_checkBraceExpansionVars3 = verify checkBraceExpansionVars "eval echo DSC{00
 prop_checkBraceExpansionVars4 = verify checkBraceExpansionVars "echo {$i..100}"
 checkBraceExpansionVars = ForShell [Bash] f
   where
-    f t@(T_BraceExpansion id list) = mapM_ check list
+    f (T_BraceExpansion id list) = mapM_ check list
       where
         check element =
             when (any (`isInfixOf` toString element) ["$..", "..$"]) $ do
@@ -643,8 +643,8 @@ checkMultiDimensionalArrays = ForShell [Bash] f
   where
     f token =
         case token of
-            T_Assignment _ _ name (first:second:_) _ -> about second
-            T_IndexedElement _ (first:second:_) _ -> about second
+            T_Assignment _ _ _ (_:second:_) _ -> about second
+            T_IndexedElement _ (_:second:_) _ -> about second
             T_DollarBraced _ _ l ->
                 when (isMultiDim l) $ about token
             _ -> return ()

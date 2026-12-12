@@ -27,7 +27,7 @@ arcLengthToParam :: Scalar (V p) -> p -> Scalar (V p) -> Scalar (V p)
 arcLengthToParam = undefined
 
 absoluteToParam :: Scalar (V a) -> a -> Scalar (V a)
-absoluteToParam eps seg = arcLengthToParam eps eps
+absoluteToParam eps _seg = arcLengthToParam eps eps
 
 {-
 

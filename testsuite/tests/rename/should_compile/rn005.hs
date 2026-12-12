@@ -4,5 +4,5 @@ module Test where
 
 f = []
 g x = x
-h x y = x
-i x y z = x
+h x _ = x
+i x _ _ = x

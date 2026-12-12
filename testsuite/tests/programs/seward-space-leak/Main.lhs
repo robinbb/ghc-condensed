@@ -180,8 +180,8 @@ Main CDS evaluator takes
 Evaluating a constant valued CDS is trivial.  There may be arguments
 present -- this is not a mistake.
 
-> eval co de args Zero = Zero
-> eval co de args One  = One
+> eval _ _ _ Zero = Zero
+> eval _ _ _ One  = One
 
 Making a call is also pretty simple, because we assume
 that all non-functional arguments are presented as literals,
@@ -530,7 +530,7 @@ arguments.
 
 > expand_pfx_tree :: Int -> Int -> Int -> [[CDS]] -> NTree [CDS] -> NTree [CDS]
 >
-> expand_pfx_tree 0 w i enums tree = tree
+> expand_pfx_tree 0 _ _ _ tree = tree
 >
 > expand_pfx_tree n w i enums (NBranch sels [])
 >   = let indices = [0 .. w - 1]
@@ -539,7 +539,7 @@ arguments.
 >         expand_sel n
 >           = case sels !! (n+1) of
 >                Empty -> map (upd (n+1) sels) (enums !! n)
->                other -> []
+>                _ -> []
 >         mk_trivial_tree sel = NBranch sel []
 >     in
 >         NBranch sels (map (expand_pfx_tree n_minus_1 w i enums . mk_trivial_tree) 
@@ -547,7 +547,7 @@ arguments.
 > expand_pfx_tree _ _ _ _ _ = error "expand_pfx_tree: unexpected arguments"
 
 > upd :: Int -> [a] -> a -> [a]
-> upd 0 (y:ys) x = x:ys
+> upd 0 (_:ys) x = x:ys
 > upd n (y:ys) x = y:upd (n-1) ys x
 > upd _ _ _ = error "upd: unexpected arguments"
 
@@ -585,7 +585,7 @@ check its sub-selectors.  If none, (an empty list), this replaced
 by [NLeaf] to make everything work out.  A NLeaf selector
 is a dummy which generates no CDSs.
 
-> traverse_arg n i pfxtrees NLeaf
+> traverse_arg _ _ _ NLeaf
 >   = []
 
 > traverse_arg n i pfxtrees (NBranch this_selector subsidiary_selectors_init)
@@ -594,9 +594,9 @@ is a dummy which generates no CDSs.
 >                 [] -> [NLeaf]; (_:_) -> subsidiary_selectors_init
 >         subsidiary_pfxtrees = map (upd i pfxtrees) subsidiary_selectors
 >         par_requests = preq 1 [] this_selector
->         preq n acc [] = acc
+>         preq _ acc [] = acc
 >         preq n acc (Empty:rest) = preq (n+1) ((RP n):acc) rest
->         preq n acc (other:rest) = preq (n+1)         acc  rest
+>         preq n acc (_:rest) = preq (n+1)         acc  rest
 >         subsidiary_cdss = concat (map (traverse n) subsidiary_pfxtrees)
 >         all_poss_rhss = splat (2 + length par_requests) subsidiary_cdss
 >         all_poss_returns = [RZero,  ROne] ++ par_requests
@@ -605,7 +605,7 @@ is a dummy which generates no CDSs.
 >         | rhs <- all_poss_rhss]
 >
 > splat :: Int -> [a] -> [[a]]
-> splat 0 set = [[]]
+> splat 0 _ = [[]]
 > splat n set = [x:xs | x <- set, xs <- splat (n-1) set]
 
 The final stage in the game is to fill in all the @Magic@s
@@ -617,7 +617,7 @@ first need to count the @Magic@s.
 > count_magic :: CDS -> Int
 > 
 > count_magic Magic             = 1
-> count_magic (Case sels alts)  = sum (map (count_magic . snd) alts)
+> count_magic (Case _ alts)  = sum (map (count_magic . snd) alts)
 > count_magic _ = error "count_magic: unexpected argument"
 
 We don't expect to see anything else at this stage.
@@ -653,7 +653,7 @@ Finally:
 
 > main = putStrLn (show (apply_cds `myElem` (enumerate (Fn [Fn [Two], Two]))))
 >
-> i `myElem` [] = False
+> _ `myElem` [] = False
 > i `myElem` (x:xs) = if i == x then True else i `myElem` xs 
 
 %============================================================

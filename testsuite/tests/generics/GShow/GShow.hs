@@ -66,7 +66,7 @@ instance (GShow' a, Constructor c) => GShow' (M1 C c a) where
             showBraces (Inf _) p = p
             conIsTuple c = case conName c of
                              ('(':',':_) -> True
-                             otherwise   -> False
+                             _   -> False
 
   isNullary (M1 x) = isNullary x
 

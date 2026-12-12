@@ -10,7 +10,7 @@ f x = g x
 {-# INLINE [1] f #-}
 
 g :: Int -> Int
-g x = 0
+g _ = 0
 {-# NOINLINE g #-}
 
 h :: Int -> Int

@@ -58,4 +58,4 @@ allTest2 = foo
 (~?=) = error "urk"
 
 foo :: a -> Int
-foo x = 0
+foo _ = 0

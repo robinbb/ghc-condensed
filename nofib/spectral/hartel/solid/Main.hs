@@ -16,7 +16,7 @@ where {
     f_benchmark_main a_n=f_concat [(++) (f_f_main_test a_x) "\n"|a_x<-[(1 :: Int)..a_n]];
 type
     T_t_std_real=Double;
-    f_f_std_error ((a_x,a_s):a_y)=abortstr a_s;
+    f_f_std_error ((_,a_s):_)=abortstr a_s;
     f_f_std_error _ = error "f_f_std_error: unexpected argument";
     f_f_std_index a_lst a_n=(!!) a_lst a_n;
     f_id_THEPRIME a_x=a_x;
@@ -30,7 +30,7 @@ type
     f_f_StandardXfer_skipwhitespace ('\o012':a_inp)=f_f_StandardXfer_skipwhitespace a_inp;
     f_f_StandardXfer_skipwhitespace a_x=a_x;
     f_splitwhile::(Char -> Bool) -> [Char] -> ([Char],[Char]);
-    f_splitwhile a_pred []=([],[]);
+    f_splitwhile _ []=([],[]);
     f_splitwhile a_pred (a_a:a_b)=
         let {
             (r_rest,r_l2)=f_splitwhile a_pred a_b;
@@ -68,8 +68,8 @@ type
             r_x=fromIntegral (f_atoi r_l1);
             r_y=fromIntegral (f_atoi r_l2)
          } in  ((+) :: (Double -> Double -> Double)) r_x (((/) :: (Double -> Double -> Double)) r_y ((**) (10.0000 :: Double) (fromIntegral (length r_l2))));
-    f_f_StandardEnviron_fromfile a_x=c_aap;
-    f_f_StandardEnviron_getarg a_x="x";
+    f_f_StandardEnviron_fromfile _=c_aap;
+    f_f_StandardEnviron_getarg _="x";
     f_f_StandardEnviron_termout a_zx=a_zx;
     c_aap=(++) "599\n" ((++) "hhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhu" ((++) "huhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhu" ((++) "huhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuh" ((++) "uhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhuhu\n" ((++) "300\n"
         ((++) "ci   0.021070        0.968071        0.066731        0       \n" ((++) "ci   0.128374        0.512205        0.202019        1       \n" ((++) "ci   0.511382        0.703298        0.737414        2       \n" ((++) "ci   0.299550        0.762057        0.456381        3       \n" ((++) "ci   0.041452        0.612559        0.073381        4       \n" ((++) "ci   0.142607        0.564916        0.697869        5       \n" ((++) "ci   0.346689        0.807441        0.877656        6       \n"
@@ -119,11 +119,11 @@ type
     f_f_StandardVectors_listtovector a_x=a_x;
 type
     T_t_Misc_SCALAR=T_t_std_real;
-    f_f_Misc_hd (a_f_Misc__a:a_f_Misc__l)=a_f_Misc__a;
+    f_f_Misc_hd (a_f_Misc__a:_)=a_f_Misc__a;
     f_f_Misc_hd _ = error "f_f_Misc_hd: unexpected argument";
     f_f_Misc_tl []=[];
-    f_f_Misc_tl (a_f_Misc__a:a_f_Misc__l)=a_f_Misc__l;
-    f_f_Misc_fs [] a_f_Misc__y1 a_f_Misc__y2 a_wC_Misc_0_=(++) a_f_Misc__y1 a_f_Misc__y2;
+    f_f_Misc_tl (_:a_f_Misc__l)=a_f_Misc__l;
+    f_f_Misc_fs [] a_f_Misc__y1 a_f_Misc__y2 _=(++) a_f_Misc__y1 a_f_Misc__y2;
     f_f_Misc_fs (a_f_Misc__x:a_f_Misc__xs) a_f_Misc__y1 [] a_f_Misc__n=f_f_Misc_fs ((:) a_f_Misc__x a_f_Misc__xs) [] a_f_Misc__y1 a_f_Misc__n;
     f_f_Misc_fs (a_f_Misc__x:a_f_Misc__xs) a_f_Misc__y1 (a_f_Misc__y2:a_f_Misc__y2s) a_f_Misc__n=f_f_Misc_fs a_f_Misc__xs ((++) a_f_Misc__y1 ((:) ((++) a_f_Misc__y2 ((:) a_f_Misc__x [])) [])) a_f_Misc__y2s a_f_Misc__n;
     f_f_Misc_splitfirst [] a_f_Misc__y a_f_Misc__p a_f_Misc__n=
@@ -160,13 +160,13 @@ type
             else
                 r_wC_Misc_6_;
     f_f_Misc_share _ _ = error "f_f_Misc_share: unexpected arguments";
-    f_f_Misc_spl2 [] a_f_Misc__y a_wC_Misc_8_=a_f_Misc__y;
+    f_f_Misc_spl2 [] a_f_Misc__y _=a_f_Misc__y;
     f_f_Misc_spl2 a_f_Misc__x a_f_Misc__y a_f_Misc__s=
         let {
             (r_f_Misc__a,r_f_Misc__b)=f_f_Misc_share a_f_Misc__x a_f_Misc__s;
             r_wC_Misc_9_=f_f_Misc_spl2 r_f_Misc__b ((++) a_f_Misc__y ((:) r_f_Misc__a [])) a_f_Misc__s
          } in  r_wC_Misc_9_;
-    f_f_Misc_spl [] a_f_Misc__y a_wC_Misc_10_ a_wC_Misc_11_=a_f_Misc__y;
+    f_f_Misc_spl [] a_f_Misc__y _ _=a_f_Misc__y;
     f_f_Misc_spl a_f_Misc__x a_f_Misc__y a_f_Misc__s a_f_Misc__e=
         let {
             (r_f_Misc__a,r_f_Misc__b)=f_f_Misc_share a_f_Misc__x a_f_Misc__s;
@@ -229,7 +229,7 @@ type
             then r_wC_Misc_22_
             else
                 r_wC_Misc_23_;
-    f_f_Misc_readlist_1 a_f_Misc__stream a_wC_Misc_26_ 0=([],a_f_Misc__stream);
+    f_f_Misc_readlist_1 a_f_Misc__stream _ 0=([],a_f_Misc__stream);
     f_f_Misc_readlist_1 a_f_Misc__stream a_f_Misc__getitem a_f_Misc__n=
         let {
             (r_f_Misc__p,r_f_Misc__rest)=a_f_Misc__getitem a_f_Misc__stream;
@@ -239,7 +239,7 @@ type
                     r_wC_Misc_28_=((:) r_f_Misc__p r_f_Misc__ps,r_f_Misc__rest2)
                  } in  f_id_THEPRIME r_wC_Misc_28_
          } in  r_wC_Misc_27_;
-    f_f_Misc_readlist [] a_wC_Misc_29_=([],(0 :: Int));
+    f_f_Misc_readlist [] _=([],(0 :: Int));
     f_f_Misc_readlist (a_f_Misc__a:a_f_Misc__l) a_f_Misc__getitem=
         let {
             (r_f_Misc__p,r_f_Misc__rest)=a_f_Misc__getitem ((:) a_f_Misc__a a_f_Misc__l);
@@ -249,7 +249,7 @@ type
                     r_wC_Misc_31_=((:) r_f_Misc__p r_f_Misc__ps,((+) :: (Int -> Int -> Int)) r_f_Misc__n (1 :: Int))
                  } in  f_id_THEPRIME r_wC_Misc_31_
          } in  r_wC_Misc_30_;
-    f_f_Misc_writelist [] a_wC_Misc_32_=[];
+    f_f_Misc_writelist [] _=[];
     f_f_Misc_writelist (a_f_Misc__x:a_f_Misc__xs) a_f_Misc__convert=(++) (a_f_Misc__convert a_f_Misc__x) ((++) "\n" (f_f_Misc_writelist a_f_Misc__xs a_f_Misc__convert));
 data
     T_t_Geom2D_POINT2=F_T_Geom2D_Point2 Double Double;
@@ -262,8 +262,8 @@ type
 type
     T_t_Geom2D_MOVE2=T_t_Geom2D_VECTOR2;
     f_f_Geom2D_vecmake a_f_Geom2D__x a_f_Geom2D__y=F_T_Geom2D_Vector2 a_f_Geom2D__x a_f_Geom2D__y;
-    f_f_Geom2D_vecx (F_T_Geom2D_Vector2 a_f_Geom2D__x a_f_Geom2D__y)=a_f_Geom2D__x;
-    f_f_Geom2D_vecy (F_T_Geom2D_Vector2 a_f_Geom2D__x a_f_Geom2D__y)=a_f_Geom2D__y;
+    f_f_Geom2D_vecx (F_T_Geom2D_Vector2 a_f_Geom2D__x _)=a_f_Geom2D__x;
+    f_f_Geom2D_vecy (F_T_Geom2D_Vector2 _ a_f_Geom2D__y)=a_f_Geom2D__y;
     f_f_Geom2D_vecsum (F_T_Geom2D_Vector2 a_f_Geom2D__x1 a_f_Geom2D__y1) (F_T_Geom2D_Vector2 a_f_Geom2D__x2 a_f_Geom2D__y2)=F_T_Geom2D_Vector2 (((+) :: (Double -> Double -> Double)) a_f_Geom2D__x1 a_f_Geom2D__x2) (((+) :: (Double -> Double -> Double)) a_f_Geom2D__y1 a_f_Geom2D__y2);
     f_f_Geom2D_vecdiff (F_T_Geom2D_Vector2 a_f_Geom2D__x1 a_f_Geom2D__y1) (F_T_Geom2D_Vector2 a_f_Geom2D__x2 a_f_Geom2D__y2)=F_T_Geom2D_Vector2 (((-) :: (Double -> Double -> Double)) a_f_Geom2D__x1 a_f_Geom2D__x2) (((-) :: (Double -> Double -> Double)) a_f_Geom2D__y1 a_f_Geom2D__y2);
     f_f_Geom2D_scaladd (F_T_Geom2D_Vector2 a_f_Geom2D__x a_f_Geom2D__y) a_f_Geom2D__s=F_T_Geom2D_Vector2 (((+) :: (Double -> Double -> Double)) a_f_Geom2D__x a_f_Geom2D__s) (((+) :: (Double -> Double -> Double)) a_f_Geom2D__y a_f_Geom2D__s);
@@ -280,8 +280,8 @@ type
             r_wC_Geom2D_0_=F_T_Geom2D_Vector2 (((/) :: (Double -> Double -> Double)) a_f_Geom2D__x r_f_Geom2D__l) (((/) :: (Double -> Double -> Double)) a_f_Geom2D__y r_f_Geom2D__l)
          } in  r_wC_Geom2D_0_;
     f_f_Geom2D_ptmake a_f_Geom2D__x a_f_Geom2D__y=F_T_Geom2D_Point2 a_f_Geom2D__x a_f_Geom2D__y;
-    f_f_Geom2D_ptx (F_T_Geom2D_Point2 a_f_Geom2D__x a_f_Geom2D__y)=a_f_Geom2D__x;
-    f_f_Geom2D_pty (F_T_Geom2D_Point2 a_f_Geom2D__x a_f_Geom2D__y)=a_f_Geom2D__y;
+    f_f_Geom2D_ptx (F_T_Geom2D_Point2 a_f_Geom2D__x _)=a_f_Geom2D__x;
+    f_f_Geom2D_pty (F_T_Geom2D_Point2 _ a_f_Geom2D__y)=a_f_Geom2D__y;
     f_f_Geom2D_ptsdist (F_T_Geom2D_Point2 a_f_Geom2D__x1 a_f_Geom2D__y1) (F_T_Geom2D_Point2 a_f_Geom2D__x2 a_f_Geom2D__y2)=
         let {
             r_f_Geom2D__dx=((-) :: (Double -> Double -> Double)) a_f_Geom2D__x1 a_f_Geom2D__x2;
@@ -292,8 +292,8 @@ type
                  } in  f_id_THEPRIME r_wC_Geom2D_2_
          } in  r_wC_Geom2D_1_;
     f_f_Geom2D_tranmake a_f_Geom2D__r a_f_Geom2D__m=F_T_Geom2D_Transform2 a_f_Geom2D__r a_f_Geom2D__m;
-    f_f_Geom2D_tranrot (F_T_Geom2D_Transform2 a_f_Geom2D__r a_f_Geom2D__m)=a_f_Geom2D__r;
-    f_f_Geom2D_tranmove (F_T_Geom2D_Transform2 a_f_Geom2D__r a_f_Geom2D__m)=a_f_Geom2D__m;
+    f_f_Geom2D_tranrot (F_T_Geom2D_Transform2 a_f_Geom2D__r _)=a_f_Geom2D__r;
+    f_f_Geom2D_tranmove (F_T_Geom2D_Transform2 _ a_f_Geom2D__m)=a_f_Geom2D__m;
     f_f_Geom2D_vecget a_f_Geom2D__l=
         let {
             (r_f_Geom2D__x,r_f_Geom2D__rest1)=f_f_Misc_getreal a_f_Geom2D__l;
@@ -328,19 +328,19 @@ type
     f_f_StandardReals_sqrt a_x=((sqrt) :: (Double -> Double)) a_x;
 data
     T_t_Gd_GDT t1=F_T_Gd_Terminal t1 | F_T_Gd_Interior [(T_t_Gd_GDT t1)];
-    f_f_Gd_is_terminal (F_T_Gd_Terminal a_wC_Gd_0_)=True;
-    f_f_Gd_is_terminal (F_T_Gd_Interior a_wC_Gd_1_)=False;
+    f_f_Gd_is_terminal (F_T_Gd_Terminal _)=True;
+    f_f_Gd_is_terminal (F_T_Gd_Interior _)=False;
     f_f_Gd_find_terminal (F_T_Gd_Terminal a_f_Gd__x)=a_f_Gd__x;
     f_f_Gd_find_terminal _ = error "f_f_Gd_find_terminal: unexpected argument";
     f_f_Gd_find_interior (F_T_Gd_Interior a_f_Gd__x)=a_f_Gd__x;
     f_f_Gd_find_interior _ = error "f_f_Gd_find_interior: unexpected argument";
-    f_f_Gd_map_GDTtraverse a_f_Gd__s a_f_Gd__c []=[];
+    f_f_Gd_map_GDTtraverse _ _ []=[];
     f_f_Gd_map_GDTtraverse a_f_Gd__s a_f_Gd__c (a_f_Gd__a:a_f_Gd__r)=(:) (f_f_Gd_GDTtraverse a_f_Gd__a a_f_Gd__s a_f_Gd__c) (f_f_Gd_map_GDTtraverse a_f_Gd__s a_f_Gd__c a_f_Gd__r);
-    f_f_Gd_map_GDTtraverse_1 a_f_Gd__s a_f_Gd__c [] a_f_Gd__q=[];
+    f_f_Gd_map_GDTtraverse_1 _ _ [] _=[];
     f_f_Gd_map_GDTtraverse_1 a_f_Gd__s a_f_Gd__c (a_f_Gd__a:a_f_Gd__r) a_f_Gd__q=(:) (f_f_Gd_GDTtraverse_1 a_f_Gd__a a_f_Gd__q a_f_Gd__s a_f_Gd__c) (f_f_Gd_map_GDTtraverse_1 a_f_Gd__s a_f_Gd__c a_f_Gd__r a_f_Gd__q);
-    f_f_Gd_GDTtraverse (F_T_Gd_Terminal a_f_Gd__x) a_f_Gd__solve a_f_Gd__combine=a_f_Gd__solve a_f_Gd__x;
+    f_f_Gd_GDTtraverse (F_T_Gd_Terminal a_f_Gd__x) a_f_Gd__solve _=a_f_Gd__solve a_f_Gd__x;
     f_f_Gd_GDTtraverse (F_T_Gd_Interior a_f_Gd__x) a_f_Gd__solve a_f_Gd__combine=a_f_Gd__combine (f_f_Gd_map_GDTtraverse a_f_Gd__solve a_f_Gd__combine a_f_Gd__x);
-    f_f_Gd_GDTtraverse_1 (F_T_Gd_Terminal a_f_Gd__x) a_f_Gd__query a_f_Gd__solve a_f_Gd__combine=a_f_Gd__solve a_f_Gd__x a_f_Gd__query;
+    f_f_Gd_GDTtraverse_1 (F_T_Gd_Terminal a_f_Gd__x) a_f_Gd__query a_f_Gd__solve _=a_f_Gd__solve a_f_Gd__x a_f_Gd__query;
     f_f_Gd_GDTtraverse_1 (F_T_Gd_Interior a_f_Gd__x) a_f_Gd__query a_f_Gd__solve a_f_Gd__combine=a_f_Gd__combine (f_f_Gd_map_GDTtraverse_1 a_f_Gd__solve a_f_Gd__combine a_f_Gd__x a_f_Gd__query);
     f_f_Gd_GDTcreate a_f_Gd__x a_f_Gd__leaf a_f_Gd__divide a_f_Gd__solve=
         let {
@@ -365,9 +365,9 @@ data
             then r_wC_Gd_4_
             else
                 r_wC_Gd_5_;
-    f_f_Gd_map_GDTcreate a_f_Gd__l a_f_Gd__d a_f_Gd__s []=[];
+    f_f_Gd_map_GDTcreate _ _ _ []=[];
     f_f_Gd_map_GDTcreate a_f_Gd__l a_f_Gd__d a_f_Gd__s (a_f_Gd__a:a_f_Gd__r)=(:) (f_f_Gd_GDTcreate a_f_Gd__a a_f_Gd__l a_f_Gd__d a_f_Gd__s) (f_f_Gd_map_GDTcreate a_f_Gd__l a_f_Gd__d a_f_Gd__s a_f_Gd__r);
-    f_f_Gd_map_Gdt2Create a_f_Gd__l a_f_Gd__d a_f_Gd__s [] a_f_Gd__m a_f_Gd__dpt=[];
+    f_f_Gd_map_Gdt2Create _ _ _ [] _ _=[];
     f_f_Gd_map_Gdt2Create a_f_Gd__l a_f_Gd__d a_f_Gd__s (a_f_Gd__a:a_f_Gd__r) a_f_Gd__m a_f_Gd__dpt=(:) (f_f_Gd_Gdt2Create a_f_Gd__a a_f_Gd__l a_f_Gd__d a_f_Gd__s a_f_Gd__m a_f_Gd__dpt) (f_f_Gd_map_Gdt2Create a_f_Gd__l a_f_Gd__d a_f_Gd__s a_f_Gd__r a_f_Gd__m a_f_Gd__dpt);
     f_f_Gd_find_subtrees 0 a_f_Gd__stack=([],a_f_Gd__stack);
     f_f_Gd_find_subtrees a_f_Gd__n a_f_Gd__stack=
@@ -375,7 +375,7 @@ data
             (r_f_Gd__others,r_f_Gd__rest)=f_f_Gd_find_subtrees (((-) :: (Int -> Int -> Int)) a_f_Gd__n (1 :: Int)) (f_f_Misc_tl a_f_Gd__stack);
             r_wC_Gd_6_=((++) r_f_Gd__others ((:) (f_f_Misc_hd a_f_Gd__stack) []),r_f_Gd__rest)
          } in  r_wC_Gd_6_;
-    f_f_Gd_make_gdt a_wC_Gd_7_ a_f_Gd__stack a_f_Gd__instream [] a_wC_Gd_8_=(f_f_Misc_hd a_f_Gd__stack,a_f_Gd__instream);
+    f_f_Gd_make_gdt _ a_f_Gd__stack a_f_Gd__instream [] _=(f_f_Misc_hd a_f_Gd__stack,a_f_Gd__instream);
     f_f_Gd_make_gdt a_f_Gd__f a_f_Gd__stack a_f_Gd__instream (a_f_Gd__node:a_f_Gd__restofnodes) a_f_Gd__get_leaf=
         let {
             (r_f_Gd__geom,r_f_Gd__rest)=a_f_Gd__get_leaf a_f_Gd__instream;
@@ -416,7 +416,7 @@ data
             (r_f_Gd__t_cnt,r_f_Gd__n_cnt,r_f_Gd__t_lst,r_f_Gd__n_lst)=f_f_Gd_prepare_subtrees a_f_Gd__x a_f_Gd__convert;
             r_wC_Gd_17_=(r_f_Gd__t_cnt,((+) :: (Int -> Int -> Int)) r_f_Gd__n_cnt (1 :: Int),r_f_Gd__t_lst,(++) r_f_Gd__n_lst ((:) 'd' []))
          } in  r_wC_Gd_17_;
-    f_f_Gd_prepare_subtrees [] a_wC_Gd_18_=((0 :: Int),(0 :: Int),[],[]);
+    f_f_Gd_prepare_subtrees [] _=((0 :: Int),(0 :: Int),[],[]);
     f_f_Gd_prepare_subtrees (a_f_Gd__t:a_f_Gd__xt) a_f_Gd__convert=
         let {
             (r_f_Gd__t_cnt1,r_f_Gd__n_cnt1,r_f_Gd__t_lst1,r_f_Gd__n_lst1)=f_f_Gd_prepare_save a_f_Gd__t a_f_Gd__convert;
@@ -434,49 +434,49 @@ data
          } in  r_wC_Gd_21_;
 data
     T_t_Csg_CSG t1 t2=C_T_Csg_Emptysolid | C_T_Csg_Fullsolid | F_T_Csg_Primitive t1 | F_T_Csg_Compose (T_t_Csg_CSG t1 t2) t2 (T_t_Csg_CSG t1 t2);
-    f_f_Csg_prims_in (F_T_Csg_Primitive a_wC_Csg_0_)=(1 :: Int);
-    f_f_Csg_prims_in (F_T_Csg_Compose a_f_Csg__l a_wC_Csg_1_ a_f_Csg__r)=((+) :: (Int -> Int -> Int)) (f_f_Csg_prims_in a_f_Csg__l) (f_f_Csg_prims_in a_f_Csg__r);
+    f_f_Csg_prims_in (F_T_Csg_Primitive _)=(1 :: Int);
+    f_f_Csg_prims_in (F_T_Csg_Compose a_f_Csg__l _ a_f_Csg__r)=((+) :: (Int -> Int -> Int)) (f_f_Csg_prims_in a_f_Csg__l) (f_f_Csg_prims_in a_f_Csg__r);
     f_f_Csg_prims_in C_T_Csg_Emptysolid=(0 :: Int);
     f_f_Csg_prims_in C_T_Csg_Fullsolid=(0 :: Int);
     f_f_Csg_is_prim C_T_Csg_Emptysolid=False;
     f_f_Csg_is_prim C_T_Csg_Fullsolid=False;
-    f_f_Csg_is_prim (F_T_Csg_Primitive a_wC_Csg_2_)=True;
-    f_f_Csg_is_prim (F_T_Csg_Compose a_wC_Csg_3_ a_wC_Csg_4_ a_wC_Csg_5_)=False;
+    f_f_Csg_is_prim (F_T_Csg_Primitive _)=True;
+    f_f_Csg_is_prim (F_T_Csg_Compose _ _ _)=False;
     f_f_Csg_is_empty C_T_Csg_Emptysolid=True;
     f_f_Csg_is_empty C_T_Csg_Fullsolid=False;
-    f_f_Csg_is_empty (F_T_Csg_Primitive a_wC_Csg_6_)=False;
-    f_f_Csg_is_empty (F_T_Csg_Compose a_wC_Csg_7_ a_wC_Csg_8_ a_wC_Csg_9_)=False;
+    f_f_Csg_is_empty (F_T_Csg_Primitive _)=False;
+    f_f_Csg_is_empty (F_T_Csg_Compose _ _ _)=False;
     f_f_Csg_is_full C_T_Csg_Emptysolid=False;
     f_f_Csg_is_full C_T_Csg_Fullsolid=True;
-    f_f_Csg_is_full (F_T_Csg_Primitive a_wC_Csg_10_)=False;
-    f_f_Csg_is_full (F_T_Csg_Compose a_wC_Csg_11_ a_wC_Csg_12_ a_wC_Csg_13_)=False;
+    f_f_Csg_is_full (F_T_Csg_Primitive _)=False;
+    f_f_Csg_is_full (F_T_Csg_Compose _ _ _)=False;
     f_f_Csg_is_composed C_T_Csg_Emptysolid=False;
     f_f_Csg_is_composed C_T_Csg_Fullsolid=False;
-    f_f_Csg_is_composed (F_T_Csg_Primitive a_wC_Csg_14_)=False;
-    f_f_Csg_is_composed (F_T_Csg_Compose a_wC_Csg_15_ a_wC_Csg_16_ a_wC_Csg_17_)=True;
-    f_f_Csg_CSGtraverse a_f_Csg__query (F_T_Csg_Primitive a_f_Csg__prim) a_f_Csg__solve a_wC_Csg_18_=a_f_Csg__solve a_f_Csg__prim a_f_Csg__query;
+    f_f_Csg_is_composed (F_T_Csg_Primitive _)=False;
+    f_f_Csg_is_composed (F_T_Csg_Compose _ _ _)=True;
+    f_f_Csg_CSGtraverse a_f_Csg__query (F_T_Csg_Primitive a_f_Csg__prim) a_f_Csg__solve _=a_f_Csg__solve a_f_Csg__prim a_f_Csg__query;
     f_f_Csg_CSGtraverse a_f_Csg__query (F_T_Csg_Compose a_f_Csg__l a_f_Csg__op a_f_Csg__r) a_f_Csg__solve a_f_Csg__combine=a_f_Csg__combine (f_f_Csg_CSGtraverse a_f_Csg__query a_f_Csg__l a_f_Csg__solve a_f_Csg__combine) a_f_Csg__op (f_f_Csg_CSGtraverse a_f_Csg__query a_f_Csg__r a_f_Csg__solve a_f_Csg__combine);
     f_f_Csg_CSGtraverse _ _ _ _ = error "f_f_Csg_CSGtraverse: unexpected arguments";
-    f_f_Csg_CSGtraverse_1 a_wC_Csg_19_ C_T_Csg_Fullsolid a_wC_Csg_20_ a_wC_Csg_21_ a_f_Csg__fullsolve=a_f_Csg__fullsolve;
-    f_f_Csg_CSGtraverse_1 a_f_Csg__query (F_T_Csg_Primitive a_f_Csg__prim) a_f_Csg__solve a_wC_Csg_22_ a_wC_Csg_23_=a_f_Csg__solve a_f_Csg__prim a_f_Csg__query;
+    f_f_Csg_CSGtraverse_1 _ C_T_Csg_Fullsolid _ _ a_f_Csg__fullsolve=a_f_Csg__fullsolve;
+    f_f_Csg_CSGtraverse_1 a_f_Csg__query (F_T_Csg_Primitive a_f_Csg__prim) a_f_Csg__solve _ _=a_f_Csg__solve a_f_Csg__prim a_f_Csg__query;
     f_f_Csg_CSGtraverse_1 a_f_Csg__query (F_T_Csg_Compose a_f_Csg__l a_f_Csg__op a_f_Csg__r) a_f_Csg__solve a_f_Csg__combine a_f_Csg__full=a_f_Csg__combine (f_f_Csg_CSGtraverse_1 a_f_Csg__query a_f_Csg__l a_f_Csg__solve a_f_Csg__combine a_f_Csg__full) a_f_Csg__op (f_f_Csg_CSGtraverse_1 a_f_Csg__query a_f_Csg__r a_f_Csg__solve a_f_Csg__combine a_f_Csg__full);
     f_f_Csg_CSGtraverse_1 _ _ _ _ _ = error "f_f_Csg_CSGtraverse_1: unexpected arguments";
-    f_f_Csg_CSGtraverse_2 a_wC_Csg_24_ C_T_Csg_Fullsolid a_wC_Csg_25_ a_wC_Csg_26_ a_f_Csg__fullsolve a_wC_Csg_27_=a_f_Csg__fullsolve;
-    f_f_Csg_CSGtraverse_2 a_wC_Csg_28_ C_T_Csg_Emptysolid a_wC_Csg_29_ a_wC_Csg_30_ a_wC_Csg_31_ a_f_Csg__emptysolve=a_f_Csg__emptysolve;
-    f_f_Csg_CSGtraverse_2 a_f_Csg__query (F_T_Csg_Primitive a_f_Csg__prim) a_f_Csg__solve a_wC_Csg_32_ a_wC_Csg_33_ a_wC_Csg_34_=a_f_Csg__solve a_f_Csg__prim a_f_Csg__query;
+    f_f_Csg_CSGtraverse_2 _ C_T_Csg_Fullsolid _ _ a_f_Csg__fullsolve _=a_f_Csg__fullsolve;
+    f_f_Csg_CSGtraverse_2 _ C_T_Csg_Emptysolid _ _ _ a_f_Csg__emptysolve=a_f_Csg__emptysolve;
+    f_f_Csg_CSGtraverse_2 a_f_Csg__query (F_T_Csg_Primitive a_f_Csg__prim) a_f_Csg__solve _ _ _=a_f_Csg__solve a_f_Csg__prim a_f_Csg__query;
     f_f_Csg_CSGtraverse_2 a_f_Csg__query (F_T_Csg_Compose a_f_Csg__l a_f_Csg__op a_f_Csg__r) a_f_Csg__solve a_f_Csg__combine a_f_Csg__full a_f_Csg__empty=a_f_Csg__combine (f_f_Csg_CSGtraverse_2 a_f_Csg__query a_f_Csg__l a_f_Csg__solve a_f_Csg__combine a_f_Csg__full a_f_Csg__empty) a_f_Csg__op (f_f_Csg_CSGtraverse_2 a_f_Csg__query a_f_Csg__r a_f_Csg__solve a_f_Csg__combine a_f_Csg__full a_f_Csg__empty);
-    f_f_Csg_CSGtraverse_3 (F_T_Csg_Primitive a_f_Csg__prim) a_f_Csg__solve a_wC_Csg_35_=a_f_Csg__solve a_f_Csg__prim;
+    f_f_Csg_CSGtraverse_3 (F_T_Csg_Primitive a_f_Csg__prim) a_f_Csg__solve _=a_f_Csg__solve a_f_Csg__prim;
     f_f_Csg_CSGtraverse_3 (F_T_Csg_Compose a_f_Csg__l a_f_Csg__op a_f_Csg__r) a_f_Csg__solve a_f_Csg__combine=a_f_Csg__combine (f_f_Csg_CSGtraverse_3 a_f_Csg__l a_f_Csg__solve a_f_Csg__combine) a_f_Csg__op (f_f_Csg_CSGtraverse_3 a_f_Csg__r a_f_Csg__solve a_f_Csg__combine);
     f_f_Csg_CSGtraverse_3 _ _ _ = error "f_f_Csg_CSGtraverse_3: unexpected arguments";
-    f_f_Csg_CSGtraverse_4 C_T_Csg_Fullsolid a_wC_Csg_36_ a_wC_Csg_37_ a_f_Csg__fullsolve=a_f_Csg__fullsolve;
-    f_f_Csg_CSGtraverse_4 (F_T_Csg_Primitive a_f_Csg__prim) a_f_Csg__solve a_wC_Csg_38_ a_wC_Csg_39_=a_f_Csg__solve a_f_Csg__prim;
+    f_f_Csg_CSGtraverse_4 C_T_Csg_Fullsolid _ _ a_f_Csg__fullsolve=a_f_Csg__fullsolve;
+    f_f_Csg_CSGtraverse_4 (F_T_Csg_Primitive a_f_Csg__prim) a_f_Csg__solve _ _=a_f_Csg__solve a_f_Csg__prim;
     f_f_Csg_CSGtraverse_4 (F_T_Csg_Compose a_f_Csg__l a_f_Csg__op a_f_Csg__r) a_f_Csg__solve a_f_Csg__combine a_f_Csg__full=a_f_Csg__combine (f_f_Csg_CSGtraverse_4 a_f_Csg__l a_f_Csg__solve a_f_Csg__combine a_f_Csg__full) a_f_Csg__op (f_f_Csg_CSGtraverse_4 a_f_Csg__r a_f_Csg__solve a_f_Csg__combine a_f_Csg__full);
     f_f_Csg_CSGtraverse_4 _ _ _ _ = error "f_f_Csg_CSGtraverse_4: unexpected arguments";
-    f_f_Csg_CSGtraverse_5 C_T_Csg_Emptysolid a_wC_Csg_40_ a_wC_Csg_41_ a_wC_Csg_42_ a_f_Csg__emptysolve=a_f_Csg__emptysolve;
-    f_f_Csg_CSGtraverse_5 C_T_Csg_Fullsolid a_wC_Csg_43_ a_wC_Csg_44_ a_f_Csg__fullsolve a_wC_Csg_45_=a_f_Csg__fullsolve;
-    f_f_Csg_CSGtraverse_5 (F_T_Csg_Primitive a_f_Csg__prim) a_f_Csg__solve a_wC_Csg_46_ a_wC_Csg_47_ a_wC_Csg_48_=a_f_Csg__solve a_f_Csg__prim;
+    f_f_Csg_CSGtraverse_5 C_T_Csg_Emptysolid _ _ _ a_f_Csg__emptysolve=a_f_Csg__emptysolve;
+    f_f_Csg_CSGtraverse_5 C_T_Csg_Fullsolid _ _ a_f_Csg__fullsolve _=a_f_Csg__fullsolve;
+    f_f_Csg_CSGtraverse_5 (F_T_Csg_Primitive a_f_Csg__prim) a_f_Csg__solve _ _ _=a_f_Csg__solve a_f_Csg__prim;
     f_f_Csg_CSGtraverse_5 (F_T_Csg_Compose a_f_Csg__l a_f_Csg__op a_f_Csg__r) a_f_Csg__solve a_f_Csg__combine a_f_Csg__full a_f_Csg__empty=a_f_Csg__combine (f_f_Csg_CSGtraverse_5 a_f_Csg__l a_f_Csg__solve a_f_Csg__combine a_f_Csg__full a_f_Csg__empty) a_f_Csg__op (f_f_Csg_CSGtraverse_5 a_f_Csg__r a_f_Csg__solve a_f_Csg__combine a_f_Csg__full a_f_Csg__empty);
-    f_f_Csg_make_csg a_f_Csg__stack a_f_Csg__instream [] a_wC_Csg_49_ a_wC_Csg_50_=(f_f_Misc_hd a_f_Csg__stack,a_f_Csg__instream);
+    f_f_Csg_make_csg a_f_Csg__stack a_f_Csg__instream [] _ _=(f_f_Misc_hd a_f_Csg__stack,a_f_Csg__instream);
     f_f_Csg_make_csg a_f_Csg__stack a_f_Csg__instream (a_f_Csg__node:a_f_Csg__restofnodes) a_f_Csg__get_prim a_f_Csg__get_rop=
         let {
             (r_f_Csg__prim,r_f_Csg__rest)=a_f_Csg__get_prim a_f_Csg__instream;
@@ -527,9 +527,9 @@ data
                          } in  f_id_THEPRIME r_wC_Csg_62_
                  } in  f_id_THEPRIME r_wC_Csg_61_
          } in  r_wC_Csg_60_;
-    f_f_Csg_prepare_save C_T_Csg_Emptysolid a_wC_Csg_64_ a_wC_Csg_65_=((0 :: Int),(1 :: Int),[],(:) 'e' []);
-    f_f_Csg_prepare_save C_T_Csg_Fullsolid a_wC_Csg_66_ a_wC_Csg_67_=((0 :: Int),(1 :: Int),[],(:) 'f' []);
-    f_f_Csg_prepare_save (F_T_Csg_Primitive a_f_Csg__x) a_f_Csg__putprim a_wC_Csg_68_=((1 :: Int),(1 :: Int),a_f_Csg__putprim a_f_Csg__x,(:) 'h' []);
+    f_f_Csg_prepare_save C_T_Csg_Emptysolid _ _=((0 :: Int),(1 :: Int),[],(:) 'e' []);
+    f_f_Csg_prepare_save C_T_Csg_Fullsolid _ _=((0 :: Int),(1 :: Int),[],(:) 'f' []);
+    f_f_Csg_prepare_save (F_T_Csg_Primitive a_f_Csg__x) a_f_Csg__putprim _=((1 :: Int),(1 :: Int),a_f_Csg__putprim a_f_Csg__x,(:) 'h' []);
     f_f_Csg_prepare_save (F_T_Csg_Compose a_f_Csg__l a_f_Csg__op a_f_Csg__r) a_f_Csg__putprim a_f_Csg__putrop=
         let {
             (r_f_Csg__lpcnt,r_f_Csg__lncnt,r_f_Csg__lprimlist,r_f_Csg__lnodelist)=f_f_Csg_prepare_save a_f_Csg__l a_f_Csg__putprim a_f_Csg__putrop;
@@ -557,9 +557,9 @@ type
 type
     T_t_Geom3D_MOVE3=T_t_Geom3D_VECTOR3;
     f_f_Geom3D_vecmake a_f_Geom3D__x a_f_Geom3D__y a_f_Geom3D__z=F_T_Geom3D_Vector3 a_f_Geom3D__x a_f_Geom3D__y a_f_Geom3D__z;
-    f_f_Geom3D_vecx (F_T_Geom3D_Vector3 a_f_Geom3D__x a_f_Geom3D__y a_f_Geom3D__z)=a_f_Geom3D__x;
-    f_f_Geom3D_vecy (F_T_Geom3D_Vector3 a_f_Geom3D__x a_f_Geom3D__y a_f_Geom3D__z)=a_f_Geom3D__y;
-    f_f_Geom3D_vecz (F_T_Geom3D_Vector3 a_f_Geom3D__x a_f_Geom3D__y a_f_Geom3D__z)=a_f_Geom3D__z;
+    f_f_Geom3D_vecx (F_T_Geom3D_Vector3 a_f_Geom3D__x _ _)=a_f_Geom3D__x;
+    f_f_Geom3D_vecy (F_T_Geom3D_Vector3 _ a_f_Geom3D__y _)=a_f_Geom3D__y;
+    f_f_Geom3D_vecz (F_T_Geom3D_Vector3 _ _ a_f_Geom3D__z)=a_f_Geom3D__z;
     f_f_Geom3D_vecsum (F_T_Geom3D_Vector3 a_f_Geom3D__x1 a_f_Geom3D__y1 a_f_Geom3D__z1) (F_T_Geom3D_Vector3 a_f_Geom3D__x2 a_f_Geom3D__y2 a_f_Geom3D__z2)=F_T_Geom3D_Vector3 (((+) :: (Double -> Double -> Double)) a_f_Geom3D__x1 a_f_Geom3D__x2) (((+) :: (Double -> Double -> Double)) a_f_Geom3D__y1 a_f_Geom3D__y2) (((+) :: (Double -> Double -> Double)) a_f_Geom3D__z1 a_f_Geom3D__z2);
     f_f_Geom3D_vecdiff (F_T_Geom3D_Vector3 a_f_Geom3D__x1 a_f_Geom3D__y1 a_f_Geom3D__z1) (F_T_Geom3D_Vector3 a_f_Geom3D__x2 a_f_Geom3D__y2 a_f_Geom3D__z2)=F_T_Geom3D_Vector3 (((-) :: (Double -> Double -> Double)) a_f_Geom3D__x1 a_f_Geom3D__x2) (((-) :: (Double -> Double -> Double)) a_f_Geom3D__y1 a_f_Geom3D__y2) (((-) :: (Double -> Double -> Double)) a_f_Geom3D__z1 a_f_Geom3D__z2);
     f_f_Geom3D_scaladd (F_T_Geom3D_Vector3 a_f_Geom3D__x a_f_Geom3D__y a_f_Geom3D__z) a_f_Geom3D__s=F_T_Geom3D_Vector3 (((+) :: (Double -> Double -> Double)) a_f_Geom3D__x a_f_Geom3D__s) (((+) :: (Double -> Double -> Double)) a_f_Geom3D__y a_f_Geom3D__s) (((+) :: (Double -> Double -> Double)) a_f_Geom3D__z a_f_Geom3D__s);
@@ -576,9 +576,9 @@ type
             r_wC_Geom3D_0_=F_T_Geom3D_Vector3 (((/) :: (Double -> Double -> Double)) a_f_Geom3D__x r_f_Geom3D__l) (((/) :: (Double -> Double -> Double)) a_f_Geom3D__y r_f_Geom3D__l) (((/) :: (Double -> Double -> Double)) a_f_Geom3D__z r_f_Geom3D__l)
          } in  r_wC_Geom3D_0_;
     f_f_Geom3D_ptmake a_f_Geom3D__x a_f_Geom3D__y a_f_Geom3D__z=F_T_Geom3D_Point3 a_f_Geom3D__x a_f_Geom3D__y a_f_Geom3D__z;
-    f_f_Geom3D_ptx (F_T_Geom3D_Point3 a_f_Geom3D__x a_f_Geom3D__y a_f_Geom3D__z)=a_f_Geom3D__x;
-    f_f_Geom3D_pty (F_T_Geom3D_Point3 a_f_Geom3D__x a_f_Geom3D__y a_f_Geom3D__z)=a_f_Geom3D__y;
-    f_f_Geom3D_ptz (F_T_Geom3D_Point3 a_f_Geom3D__x a_f_Geom3D__y a_f_Geom3D__z)=a_f_Geom3D__z;
+    f_f_Geom3D_ptx (F_T_Geom3D_Point3 a_f_Geom3D__x _ _)=a_f_Geom3D__x;
+    f_f_Geom3D_pty (F_T_Geom3D_Point3 _ a_f_Geom3D__y _)=a_f_Geom3D__y;
+    f_f_Geom3D_ptz (F_T_Geom3D_Point3 _ _ a_f_Geom3D__z)=a_f_Geom3D__z;
     f_f_Geom3D_ptsdist (F_T_Geom3D_Point3 a_f_Geom3D__x1 a_f_Geom3D__y1 a_f_Geom3D__z1) (F_T_Geom3D_Point3 a_f_Geom3D__x2 a_f_Geom3D__y2 a_f_Geom3D__z2)=
         let {
             r_f_Geom3D__dx=((-) :: (Double -> Double -> Double)) a_f_Geom3D__x1 a_f_Geom3D__x2;
@@ -593,8 +593,8 @@ type
                  } in  f_id_THEPRIME r_wC_Geom3D_2_
          } in  r_wC_Geom3D_1_;
     f_f_Geom3D_tranmake a_f_Geom3D__r a_f_Geom3D__m=F_T_Geom3D_Transform3 a_f_Geom3D__r a_f_Geom3D__m;
-    f_f_Geom3D_tranrot (F_T_Geom3D_Transform3 a_f_Geom3D__r a_f_Geom3D__m)=a_f_Geom3D__r;
-    f_f_Geom3D_tranmove (F_T_Geom3D_Transform3 a_f_Geom3D__r a_f_Geom3D__m)=a_f_Geom3D__m;
+    f_f_Geom3D_tranrot (F_T_Geom3D_Transform3 a_f_Geom3D__r _)=a_f_Geom3D__r;
+    f_f_Geom3D_tranmove (F_T_Geom3D_Transform3 _ a_f_Geom3D__m)=a_f_Geom3D__m;
     f_f_Geom3D_vecget a_f_Geom3D__l=
         let {
             (r_f_Geom3D__x,r_f_Geom3D__rest1)=f_f_Misc_getreal a_f_Geom3D__l;
@@ -911,12 +911,12 @@ type
                         ((r_f_main__x,a_f_main__xmax),(r_f_main__y,a_f_main__ymax)) [])))
                  } in  f_id_THEPRIME r_wC_area_38_
          } in  r_wC_area_37_;
-    f_f_main_make_subtrees [] a_wC_area_39_=[];
+    f_f_main_make_subtrees [] _=[];
     f_f_main_make_subtrees (a_f_main__cell:a_f_main__rest) a_f_main__tree=(:) (a_f_main__cell,f_f_Csg_CSGtraverse_2 a_f_main__cell a_f_main__tree f_f_main_prune_hs f_f_main_merge_subtrees C_T_Csg_Fullsolid C_T_Csg_Emptysolid) (f_f_main_make_subtrees a_f_main__rest a_f_main__tree);
-    f_f_main_simple (a_wC_area_40_,C_T_Csg_Fullsolid)=True;
-    f_f_main_simple (a_wC_area_41_,C_T_Csg_Emptysolid)=True;
-    f_f_main_simple (a_wC_area_42_,(F_T_Csg_Primitive a_wC_area_43_))=False;
-    f_f_main_simple (a_wC_area_44_,(F_T_Csg_Compose a_wC_area_45_ a_wC_area_46_ a_wC_area_47_))=False;
+    f_f_main_simple (_,C_T_Csg_Fullsolid)=True;
+    f_f_main_simple (_,C_T_Csg_Emptysolid)=True;
+    f_f_main_simple (_,(F_T_Csg_Primitive _))=False;
+    f_f_main_simple (_,(F_T_Csg_Compose _ _ _))=False;
     f_f_main_divide (a_f_main__cll,a_f_main__tree)=f_f_main_make_subtrees (f_f_main_split_cell a_f_main__cll) a_f_main__tree;
     c_f_main_IN=(0 :: Int);
     c_f_main_ON=(1 :: Int);
@@ -931,7 +931,7 @@ type
     c_f_main_DIFF_TABLE=f_f_StandardVectors_listtovector ((:) c_f_main_OUT ((:) c_f_main_ON ((:) c_f_main_IN ((:) c_f_main_DO_NOT_KNOW ((:) c_f_main_OUT
         ((:) c_f_main_DO_NOT_KNOW ((:) c_f_main_ON ((:) c_f_main_DO_NOT_KNOW ((:) c_f_main_OUT ((:) c_f_main_OUT ((:) c_f_main_OUT ((:) c_f_main_OUT
         ((:) c_f_main_OUT ((:) c_f_main_DO_NOT_KNOW ((:) c_f_main_DO_NOT_KNOW ((:) c_f_main_DO_NOT_KNOW []))))))))))))))));
-    f_f_main_classify_prim ((F_T_Hs2_circle a_f_main__r (F_T_Geom2D_Point2 a_f_main__cx a_f_main__cy)),a_wC_area_48_) (F_T_Geom2D_Point2 a_f_main__x a_f_main__y)=
+    f_f_main_classify_prim ((F_T_Hs2_circle a_f_main__r (F_T_Geom2D_Point2 a_f_main__cx a_f_main__cy)),_) (F_T_Geom2D_Point2 a_f_main__x a_f_main__y)=
         let {
             r_f_main__dx=((-) :: (Double -> Double -> Double)) a_f_main__x a_f_main__cx;
             r_wC_area_49_=
@@ -960,7 +960,7 @@ type
                          } in  f_id_THEPRIME r_wC_area_51_
                  } in  f_id_THEPRIME r_wC_area_50_
          } in  r_wC_area_49_;
-    f_f_main_classify_prim ((F_T_Hs2_line a_f_main__a a_f_main__b a_f_main__c),a_wC_area_56_) (F_T_Geom2D_Point2 a_f_main__x a_f_main__y)=
+    f_f_main_classify_prim ((F_T_Hs2_line a_f_main__a a_f_main__b a_f_main__c),_) (F_T_Geom2D_Point2 a_f_main__x a_f_main__y)=
         let {
             r_f_main__d=((*) :: (Double -> Double -> Double)) a_f_main__a (((+) :: (Double -> Double -> Double)) a_f_main__x (((*) :: (Double -> Double -> Double)) a_f_main__b (((+) :: (Double -> Double -> Double)) a_f_main__y a_f_main__c)));
             r_wC_area_57_=
@@ -1002,8 +1002,8 @@ type
                  } in  f_id_THEPRIME r_wC_area_63_
          } in  r_wC_area_62_;
     f_f_main_create_sdsm a_f_main__cell a_f_main__tree a_f_main__maxdepth=f_f_Gd_GDTcreate_1 (a_f_main__cell,a_f_main__tree) f_f_main_simple f_f_main_divide f_f_main_approximate a_f_main__maxdepth;
-    f_f_main_quad_area (a_wC_area_66_,C_T_Csg_Emptysolid)=(0.00000 :: Double);
-    f_f_main_quad_area (((a_f_main__xmin,a_f_main__xmax),a_wC_area_67_),C_T_Csg_Fullsolid)=
+    f_f_main_quad_area (_,C_T_Csg_Emptysolid)=(0.00000 :: Double);
+    f_f_main_quad_area (((a_f_main__xmin,a_f_main__xmax),_),C_T_Csg_Fullsolid)=
         let {
             r_f_main__d=((-) :: (Double -> Double -> Double)) a_f_main__xmax a_f_main__xmin;
             r_wC_area_68_=((*) :: (Double -> Double -> Double)) r_f_main__d r_f_main__d
@@ -1039,7 +1039,7 @@ type
     f_concat::[[t1]] -> [t1];
     f_concat a_xs=f_foldr (++) [] a_xs;
     f_const::t1 -> t2 -> t1;
-    f_const a_x a_y=a_x;
+    f_const a_x _=a_x;
     f_digit::Char -> Bool;
     f_digit a_x=
         if (((<=) :: (Int -> Int -> Bool)) (fromEnum '0') (fromEnum a_x))
@@ -1048,10 +1048,10 @@ type
             False;
     f_drop::Int -> [t1] -> [t1];
     f_drop 0 a_x=a_x;
-    f_drop a_n (a_a:a_x)=f_drop (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x;
-    f_drop a_n a_x=[];
+    f_drop a_n (_:a_x)=f_drop (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x;
+    f_drop _ _=[];
     f_dropwhile::(t1 -> Bool) -> [t1] -> [t1];
-    f_dropwhile a_f []=[];
+    f_dropwhile _ []=[];
     f_dropwhile a_f (a_a:a_x)=
         if (a_f a_a)
         then (f_dropwhile a_f a_x)
@@ -1062,7 +1062,7 @@ type
     f_filter::(t1 -> Bool) -> [t1] -> [t1];
     f_filter a_f a_x=[a_a|a_a<-a_x,a_f a_a];
     f_foldl::(t1 -> t2 -> t1) -> t1 -> [t2] -> t1;
-    f_foldl a_op a_r []=a_r;
+    f_foldl _ a_r []=a_r;
     f_foldl a_op a_r (a_a:a_x)=
         let {
             f_strict a_f a_x=miraseq a_x (a_f a_x)
@@ -1071,21 +1071,21 @@ type
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
     f_foldl1 _ _ = error "f_foldl1: unexpected arguments";
     f_foldr::(t1 -> t2 -> t2) -> t2 -> [t1] -> t2;
-    f_foldr a_op a_r []=a_r;
+    f_foldr _ a_r []=a_r;
     f_foldr a_op a_r (a_a:a_x)=a_op a_a (f_foldr a_op a_r a_x);
     f_foldr1::(t1 -> t1 -> t1) -> [t1] -> t1;
-    f_foldr1 a_op (a_a:[])=a_a;
+    f_foldr1 _ (a_a:[])=a_a;
     f_foldr1 a_op (a_a:a_b:a_x)=a_op a_a (f_foldr1 a_op ((:) a_b a_x));
     f_foldr1 _ _ = error "f_foldr1: unexpected arguments";
     f_fst::(t1,t2) -> t1;
-    f_fst (a_a,a_b)=a_a;
+    f_fst (a_a,_)=a_a;
     f_id::t1 -> t1;
     f_id a_x=a_x;
     f_index::[t1] -> [Int];
     f_index a_x=
         let {
-            f_f a_n []=[];
-            f_f a_n (a_a:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
+            f_f _ []=[];
+            f_f a_n (_:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
          } in  f_f (0 :: Int) a_x;
     f_init::[t1] -> [t1];
     f_init (a_a:a_x)=
@@ -1104,7 +1104,7 @@ type
     f_layn::[[Char]] -> [Char];
     f_layn a_x=
         let {
-            f_f a_n []=[];
+            f_f _ []=[];
             f_f a_n (a_a:a_x)=(++) (f_rjustify (4 :: Int) (strict_show_i a_n)) ((++) ") " ((++) a_a ((++) "\n"
                 (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x))))
          } in  f_f (1 :: Int) a_x;
@@ -1200,7 +1200,7 @@ type
             f_g a_r (a_a:a_x)=(:) a_r (f_g (a_op a_r a_a) a_x)
          } in  f_g;
     f_snd::(t1,t2) -> t2;
-    f_snd (a_a,a_b)=a_b;
+    f_snd (_,a_b)=a_b;
     f_sort::[Int] -> [Int];
     f_sort a_x=
         let {
@@ -1220,11 +1220,11 @@ type
 data
     T_sys_message=F_Stdout [Char] | F_Stderr [Char] | F_Tofile [Char] [Char] | F_Closefile [Char] | F_Appendfile [Char] | F_System [Char] | F_Exit Int;
     f_take::Int -> [t1] -> [t1];
-    f_take 0 a_x=[];
+    f_take 0 _=[];
     f_take a_n (a_a:a_x)=(:) a_a (f_take (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x);
-    f_take a_n a_x=[];
+    f_take _ _=[];
     f_takewhile::(t1 -> Bool) -> [t1] -> [t1];
-    f_takewhile a_f []=[];
+    f_takewhile _ []=[];
     f_takewhile a_f (a_a:a_x)=
         if (a_f a_a)
         then ((:) a_a (f_takewhile a_f a_x))
@@ -1247,15 +1247,15 @@ data
             (f_until a_f a_g (a_g a_x));
     f_zip2::[t1] -> [t2] -> [(t1,t2)];
     f_zip2 (a_a:a_x) (a_b:a_y)=(:) (a_a,a_b) (f_zip2 a_x a_y);
-    f_zip2 a_x a_y=[];
+    f_zip2 _ _=[];
     f_zip3 (a_a:a_x) (a_b:a_y) (a_c:a_z)=(:) (a_a,a_b,a_c) (f_zip3 a_x a_y a_z);
-    f_zip3 a_x a_y a_z=[];
+    f_zip3 _ _ _=[];
     f_zip4 (a_a:a_w) (a_b:a_x) (a_c:a_y) (a_d:a_z)=(:) (a_a,a_b,a_c,a_d) (f_zip4 a_w a_x a_y a_z);
-    f_zip4 a_w a_x a_y a_z=[];
+    f_zip4 _ _ _ _=[];
     f_zip5 (a_a:a_v) (a_b:a_w) (a_c:a_x) (a_d:a_y) (a_e:a_z)=(:) (a_a,a_b,a_c,a_d,a_e) (f_zip5 a_v a_w a_x a_y a_z);
-    f_zip5 a_v a_w a_x a_y a_z=[];
+    f_zip5 _ _ _ _ _=[];
     f_zip6 (a_a:a_u) (a_b:a_v) (a_c:a_w) (a_d:a_x) (a_e:a_y) (a_f:a_z)=(:) (a_a,a_b,a_c,a_d,a_e,a_f) (f_zip6 a_u a_v a_w a_x a_y a_z);
-    f_zip6 a_u a_v a_w a_x a_y a_z=[];
+    f_zip6 _ _ _ _ _ _=[];
     f_zip::([t1],[t2]) -> [(t1,t2)];
     f_zip (a_x,a_y)=f_zip2 a_x a_y;
     f_main a_x=f_benchmark_main a_x;

@@ -6,9 +6,9 @@ import Prelude (error)
 -- exprs
 
 f x y z = [x,y,z,x,y,z]
-f2 x y  = []
+f2 _ _  = []
 
-g1 x y  = ()
+g1 _ _  = ()
 
 {- Although GHC *should* provide arbitrary tuples, it currently doesn't
    and probably won't in the near future, so this test is only a reminder.
@@ -42,7 +42,7 @@ g x y z = (x,y,z,x,y,z,
 
 -- pats
 
-fa [a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z] = x
+fa [_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,x,_,_] = x
 fa _ = error "fa: unexpected argument"
 
 fb [] = []

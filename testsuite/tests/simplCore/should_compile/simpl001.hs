@@ -8,7 +8,7 @@ module ShouldCompile where
 import Data.List (map)
 
 (++++) :: (a -> (b -> a) -> b) -> (a -> (b -> a) -> b) -> a -> (b -> a) -> b
-x ++++ y = y
+_ ++++ y = y
 
 g a xs = map (++++ a) xs
 

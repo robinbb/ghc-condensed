@@ -8,6 +8,6 @@ import Prelude (fromInteger, fromRational, negate)
 import Prelude (undefined)
 
 foo :: ((forall a. f a) -> f r) -> f r
-foo g = undefined
+foo _g = undefined
 
 x = \g -> foo g

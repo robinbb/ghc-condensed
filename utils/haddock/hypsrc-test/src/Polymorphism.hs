@@ -51,10 +51,10 @@ mon' = undefined
 
 
 norf :: a -> (forall a. Ord a => a -> a) -> a
-norf x f = x
+norf x _ = x
 
 norf' :: forall a. a -> (forall a. Ord a => a -> a) -> a
-norf' x f = x
+norf' x _ = x
 
 
 plugh :: forall a. a -> a

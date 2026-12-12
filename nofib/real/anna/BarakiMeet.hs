@@ -26,10 +26,10 @@ infix 9 %%
 bmNorm :: Domain -> Route -> Route
 
 bmNorm Two         r              =  r
-bmNorm (Lift1 ds)  r@Stop1        =  r
+bmNorm (Lift1 _)  r@Stop1        =  r
 bmNorm (Lift1 ds)    (Up1 rs)     =  Up1 (myZipWith2 bmNorm ds rs)
-bmNorm (Lift2 ds)  r@Stop2        =  r
-bmNorm (Lift2 ds)  r@Up2          =  r
+bmNorm (Lift2 _)  r@Stop2        =  r
+bmNorm (Lift2 _)  r@Up2          =  r
 bmNorm (Lift2 ds)    (UpUp2 rs)   =  UpUp2 (myZipWith2 bmNorm ds rs)
 bmNorm d             (Rep rep)    =  Rep (bmNorm_rep d rep)
 bmNorm _ _ = error "bmNorm: unexpected arguments"
@@ -52,7 +52,7 @@ bmNorm_rep (Func dss (Lift2 dts)) (Rep2 lf mf hfs)
 bmNorm_rep _ _ = error "bmNorm_rep: unexpected arguments"
 
 
-bmNorm_2 dss (Min1Max0 ar f1 f0)
+bmNorm_2 dss (Min1Max0 ar _ f0)
    = let norm_f0 = sort (map (bmNorm_frel dss) f0)
          norm_f1 = spMin1FromMax0 dss f0
      in
@@ -88,7 +88,7 @@ bmGLBrep _ _ = error "bmGLBrep: unexpected arguments"
 --
 bmGLBfrontier :: Frontier -> Frontier -> Frontier
 
-bmGLBfrontier (Min1Max0 ar1 _ f0a) (Min1Max0 ar2 _ f0b)
+bmGLBfrontier (Min1Max0 ar1 _ f0a) (Min1Max0 _ _ f0b)
    --
    -- | ar1 == ar2  {-INVARIANT-}
    --
@@ -127,13 +127,13 @@ One          %%   Zero        = False
 
 Stop1        %%   _           = True
 Up1 rs1      %%   Up1 rs2     = myAndWith2 (%%) rs1 rs2
-Up1 rs1      %%   _           = False
+Up1 _      %%   _           = False
 
 Stop2        %%   _           = True
 Up2          %%   Stop2       = False
 Up2          %%   _           = True
 UpUp2 rs1    %%   UpUp2 rs2   = myAndWith2 (%%) rs1 rs2
-UpUp2 rs1    %%   _           = False
+UpUp2 _    %%   _           = False
 
 Rep rep1     %%   Rep rep2    = bmBelowEQrep rep1 rep2
 _ %% _ = error "%%: unexpected arguments"
@@ -161,7 +161,7 @@ bmBelowEQrep _ _ = error "bmBelowEQrep: unexpected arguments"
 --
 bmBelowEQfrontier :: Frontier -> Frontier -> Bool
 
-bmBelowEQfrontier (Min1Max0 ar1 _ f0a) (Min1Max0 ar2 _ f0b)
+bmBelowEQfrontier (Min1Max0 _ _ f0a) (Min1Max0 _ _ f0b)
    --
    -- | ar1 == ar2 {-INVARIANT-}
    -- = myAnd [myOr [p `bmBelowEQfrel` q | q <- f0a] | p <- f0b]
@@ -170,7 +170,7 @@ bmBelowEQfrontier (Min1Max0 ar1 _ f0a) (Min1Max0 ar2 _ f0b)
    --
    = let outer []        = True
          outer (x:xs)    = if inner x f0a then outer xs else False
-         inner y []      = False
+         inner _ []      = False
          inner y (z:zs)  = if y `bmBelowEQfrel` z then True else inner y zs
      in
          outer f0b

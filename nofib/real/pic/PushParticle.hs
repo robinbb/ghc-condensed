@@ -28,7 +28,7 @@ import Data.Array--1.3
 -- Compute new position and velocity of each particle
 
 pushParticle :: ParticleHeap -> Electric -> Value -> Value -> Value -> (Value, Value, ParticleHeap)
-pushParticle ([], []) xyElec dt maxAcc maxVel = (maxAcc, maxVel, ([], []))
+pushParticle ([], []) _ _ maxAcc maxVel = (maxAcc, maxVel, ([], []))
 pushParticle (((xPos,yPos):xyPos), ((xVel,yVel):xyVel))
 	     (xElec, yElec) dt maxAcc maxVel =
 	(maxAcc'', maxVel'',

@@ -119,7 +119,7 @@ s_def_array b@(b1,_) def_v asocs =
 	sz = size b
 	-- remove trivial associations
 	new_as =
-		filter (\(i,v)->v/=def_v) asocs
+		filter (\(_,v)->v/=def_v) asocs
 
 s_listArray b vs =
 	-- default value is set to Nothing
@@ -141,7 +141,7 @@ s_def_listArray b def_v vs =
 		then Null
 		else Leaf x
 
-(!^) a@(Mk_t_Array b@(b1,_) sz default_v b_trie) i =
+(!^) (Mk_t_Array b@(b1,_) sz default_v b_trie) i =
 	if inRange b i               -- check index
 	then get_v_from_trie (find_leaf b_trie sz (i-b1)) default_v
 	else err_out
@@ -160,7 +160,7 @@ s_elems (Mk_t_Array b sz default_v b_trie) =
 		l1 = flatten (min s' n) s' t1
 		l2 = flatten (max 0 (n-s')) s' t2
 		s' = s `div` 2
-	flatten n _ Null = [ def_v | i <- range (1,n) ]
+	flatten n _ Null = [ def_v | _ <- range (1,n) ]
 	flatten _ _ (Leaf v) = [v]
 
 s_assocs a =
@@ -457,6 +457,6 @@ instance (Normal a) => Normal (Maybe a) where
 	normal Nothing = True
 
 instance (Normal a) => Normal (S_array a) where
-	normal a@(Mk_t_Array b s def_v b_trie)
+	normal (Mk_t_Array b s def_v b_trie)
 		| normal b `andAnd` normal s `andAnd` normal def_v `andAnd` normal b_trie = True
 	normal _ = error "normal: unexpected argument"

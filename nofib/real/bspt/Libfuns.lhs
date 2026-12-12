@@ -7,7 +7,7 @@
 
 
 > import Prelude (seq)
-> par x y =  y
+> par _ y =  y
 
 > plist l = par (pl l) l
 >		where

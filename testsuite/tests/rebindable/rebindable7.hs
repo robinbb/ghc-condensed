@@ -25,7 +25,7 @@ return :: Num a => a -> T a
 return x = MkT (x+1)
 
 fail :: String -> T a
-fail s = error "urk"
+fail _ = error "urk"
 
 t1 :: T Int
 t1 = MkT 4

@@ -28,7 +28,7 @@ loop n = print "x" >> loop (n - 1) >> print "x"
 
 getStack :: HasCallStack => IO ()
 getStack = do
-  (s, decodedStack) <- getDecodedStack
+  (_, decodedStack) <- getDecodedStack
   assertStackInvariants decodedStack
   assertThat
     "Stack contains underflow frames"

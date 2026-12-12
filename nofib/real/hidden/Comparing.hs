@@ -28,7 +28,7 @@ comp l p@(Plt _ ks) =
 	where
 	inS	= s(l) `into` p
 	inT	= t(l) `into` p
-	crosses	= nub [p| k<-ks, (p,q)<-cross l k]
+	crosses	= nub [p| k<-ks, (p,_)<-cross l k]
 	cr1	= maybe (error "head: empty list") NE.head (NE.nonEmpty crosses)
 	cr2	= maybe (error "last: empty list") NE.last (NE.nonEmpty crosses)
 	(v,w)	= if len(s(l)-cr1) <= len(s(l)-cr2)

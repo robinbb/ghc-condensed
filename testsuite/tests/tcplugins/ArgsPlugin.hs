@@ -91,4 +91,4 @@ solveCt platform ( PluginDefs {..} ) i ct@(CDictCan (DictCt { di_cls, di_tys } )
         mkCoreConApps ( classDataCon di_cls )
          [ Type integerTy, mkIntegerExpr platform i ]
   = pure $ Just ( evTerm, ct )
-solveCt _ _ _ ct = pure Nothing
+solveCt _ _ _ _ = pure Nothing

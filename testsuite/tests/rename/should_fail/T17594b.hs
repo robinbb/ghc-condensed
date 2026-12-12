@@ -4,7 +4,7 @@ module T17594b where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
 id1 :: forall a. a -> a
-id1 @t x = x
+id1 @_t x = x
 
 id2 :: forall a. Bool -> a -> a
 id2 @t False x = x :: t
@@ -25,10 +25,10 @@ id6 :: forall a. a -> a
 id6 = \ @t x -> x :: t
 
 id7 :: forall a b c d e f. Int
-id7 @t1 @t2 = let _ = () in \ @t3 -> case () of () -> \ @t4 @t5 -> \ @t6 -> 42
+id7 @_t1 @_t2 = let _ = () in \ @_t3 -> case () of () -> \ @_t4 @_t5 -> \ @_t6 -> 42
 
 id8 :: (forall a. a -> a, forall a. a -> a)
-id8 = (\ @t x -> x, id1)
+id8 = (\ @_t x -> x, id1)
 
 id9 :: [forall a. a -> a]
-id9 = [\ @t x -> x, id1, id3, id5, id6, fst id8, snd id8]
+id9 = [\ @_t x -> x, id1, id3, id5, id6, fst id8, snd id8]

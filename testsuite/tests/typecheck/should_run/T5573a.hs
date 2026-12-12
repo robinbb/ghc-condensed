@@ -16,7 +16,7 @@ foo1 x = (# x,x #)
 foo2 x = (# x, (# True, False #) #)
 
 {-# NOINLINE foo3 #-} -- Make it harder to get right
-foo3 (# x,y #) = x
+foo3 (# x,_ #) = x
 
 main = print $ foo3 (# if b then x + y else x - y, 30 #)
   where (# x,  _ #) = foo1 10

@@ -15,7 +15,7 @@ data Data = Data {name :: String}
 h :: a -> a
 h name = name
 
-f mapAccumL x = x
+f mapAccumL x = mapAccumL x
 
 mapAccumL y = y
 

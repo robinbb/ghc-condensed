@@ -43,9 +43,9 @@ fsMakeFrontierRep s_or_l naive hexpr func_domain big_arg_ds
    = let
          (is_caf, small_arg_ds)
             = case func_domain of
-                 Func [] dt        -> (True, panic "fsMakeFrontierRep(1)")
-                 Func dss dt       -> (False, dss)
-                 non_func_domain   -> (True, panic "fsMakeFrontierRep(2)")
+                 Func [] _        -> (True, panic "fsMakeFrontierRep(1)")
+                 Func dss _       -> (False, dss)
+                 _   -> (True, panic "fsMakeFrontierRep(2)")
          getRep (Rep rep)
             = rep
          getRep _ = error "getRep: unexpected argument"
@@ -98,10 +98,10 @@ fsFind :: ACMode ->
 fsFind
      s_or_l
      hexpr
-     (Func dss Two)
+     (Func _ Two)
      small_argds
      big_argds
-     (RepTwo bounds) n as naive
+     (RepTwo bounds) _ as naive
    =
      RepTwo (fsFs2 s_or_l
                    hexpr
@@ -118,7 +118,7 @@ fsFind
      (Func dss (Lift1 dts))
      small_argds
      big_argds
-     (Rep1 bounds_lf bounds_hfs) n as naive
+     (Rep1 bounds_lf bounds_hfs) _ as naive
    =
      let
          lofact
@@ -159,7 +159,7 @@ fsFind
      (Func dss (Lift2 dts))
      small_argds
      big_argds
-     (Rep2 bounds_lf bounds_mf bounds_hfs) n as naive
+     (Rep2 bounds_lf bounds_mf bounds_hfs) _ as naive
    =
      let
          lofact
@@ -261,7 +261,7 @@ fsEvalConst :: HExpr Naam ->
                Route
 
 fsEvalConst h@(HLam _ _) xs = aeEvalExact h xs
-fsEvalConst h@(HPoint p) [] = p
+fsEvalConst (HPoint p) [] = p
 fsEvalConst h@(HPoint _) xs = aeEvalConst (HVAp h xs)
 fsEvalConst _ _ = error "fsEvalConst: unexpected arguments"
 
@@ -282,7 +282,7 @@ fsFs2
      hexpr
      small_argds
      big_argds
-     (Min1Max0 ar1 min1_init max0_init)
+     (Min1Max0 _ min1_init max0_init)
      as
      naive
    =

@@ -14,4 +14,4 @@ incorrectLazyMatch :: (a,b) ⊸ b
 incorrectLazyMatch x = let (_a,b) = x in b
 
 incorrectCasePromotion :: (a,b) ⊸ b
-incorrectCasePromotion x = case x of (a,b) -> b
+incorrectCasePromotion x = case x of (_a,b) -> b

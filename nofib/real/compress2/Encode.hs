@@ -47,7 +47,7 @@ encode = encode' (CS 3 1 firstCheck 0 firstEnt firstChange) initial_table
 
 encode' :: CodeState -> CodeTable -> [Int] -> String -> [CodeEvent]
 encode' _ _ _ [] = []
-encode' c@(CS bo ci cp ra nx cg) t sizes input
+encode' (CS bo ci cp ra nx cg) t sizes input
   = if nx == cg then
     NewWordSize : encode' (CS (bo+s) ci cp ra nx cg') t ss input
   else
@@ -82,7 +82,7 @@ code_string_r s@([], _, _) _ _
      = s
 code_string_r s _ PTNil
      = s
-code_string_r s@(c:cs, old_code, n) next_code (PT k v k_pt l r)
+code_string_r s@(c:cs, _, n) next_code (PT k v k_pt l r)
      = if c == k then
             code_string_r (cs, v, (n+1)) next_code k_pt
        else
@@ -94,7 +94,7 @@ code_string_rw s@([], _, _) _ _
      = (s, PTNil)
 code_string_rw s@(c:_,_,_) next_code PTNil
      = (s, PT c next_code PTNil PTNil PTNil)
-code_string_rw s@(c:cs, old_code, n) next_code (PT k k_code k_pt l r)
+code_string_rw s@(c:cs, _, n) next_code (PT k k_code k_pt l r)
      | c < k     = (\ (s', l') -> (s', PT k k_code k_pt l' r))
                          (code_string_rw s next_code l)
      | c > k     = (\ (s', r') -> (s', PT k k_code k_pt l r'))

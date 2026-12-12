@@ -94,16 +94,16 @@ type declarations
 >            | Point Vector Vector              -- position, colour
 
 > lightpos :: Light -> Vector
-> lightpos (Point pos col) = pos
+> lightpos (Point pos _) = pos
 > lightpos _ = error "lightpos: unexpected argument"
 
 > lightdir :: Light -> Vector
-> lightdir (Directional dir col) = fst (vecnorm dir)
+> lightdir (Directional dir _) = fst (vecnorm dir)
 > lightdir _ = error "lightdir: unexpected argument"
 
 > lightcolour :: Light -> Vector
-> lightcolour (Directional dir col) = col
-> lightcolour (Point pos col)       = col
+> lightcolour (Directional _ col) = col
+> lightcolour (Point _ col)       = col
 
 
 > data Surfspec = Ambient Vector        -- all but specpow default to zero
@@ -144,7 +144,7 @@ type declarations
 > data Sphere = Sphere Vector Double [Surfspec] -- pos, radius, surface type
 
 > spheresurf :: Sphere -> [Surfspec]
-> spheresurf (Sphere pos rad surf) = surf
+> spheresurf (Sphere _ _ surf) = surf
 
 
 --------------------------------------------------------------------------------
@@ -402,8 +402,8 @@ contribution to the object's colour
 
 
 > lightdirection :: Light -> Vector -> (Vector, Double)
-> lightdirection (Directional dir col) pt = (fst (vecnorm dir), infinity)
-> lightdirection (Point pos col) pt       = vecnorm (vecsub pos pt)
+> lightdirection (Directional dir _) _ = (fst (vecnorm dir), infinity)
+> lightdirection (Point pos _) pt       = vecnorm (vecsub pos pt)
 
 need to offset just a bit
 

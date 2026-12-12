@@ -265,7 +265,8 @@ happyMonadReduce to get polymorphic recursion.  Sigh.
 >     | is_monad_prod && (use_monad || imported_identity')
 >       = mkReductionHdr (showInt lt) monad_reduce
 >       . char '(' . interleave (" `HappyStk`\n" ++ indentStr) tokPatterns
->       . str "happyRest) tk\n" . indent . str " = happyThen ("
+>       . str "_) " . (if monad_pass_token then str "tk" else str "_") . str "\n"
+>       . indent . str " = happyThen ("
 >       . str "("
 >       . tokLets (char '(' . str code' . char ')')
 >       . str ")"
@@ -326,7 +327,8 @@ happyMonadReduce to get polymorphic recursion.  Sigh.
 >               reductionFun = str "happyReduction_" . shows i
 >
 >               tokPatterns
->                | coerce = reverse (map mkDummyVar [1 .. length toks])
+>                | coerce = reverse [ if n `elem` vars_used then mkDummyVar n else char '_'
+>                                   | n <- [1 .. length toks] ]
 >                | otherwise = reverse (zipWith tokPattern [1..] toks)
 >
 >               tokPattern n _ | n `notElem` vars_used = char '_'
@@ -398,10 +400,10 @@ The token conversion function.
 >       . str "happyLex _kend kmore  (tk:tks) = kmore (happyTerminalToTok tk) tk tks\n"
 >       . str "{-# INLINE happyLex #-}\n"
 >       . str "\n"
->       . str "happyNewToken action sts stk = happyLex (\\tk -> " . eofAction "notHappyAtAll" . str ") ("
+>       . str "happyNewToken action sts stk = happyLex (\\_ -> " . eofAction "notHappyAtAll" . str ") ("
 >             . str "\\i tk -> " . doAction . str " sts stk)\n"
 >       . str "\n"
->       . str "happyReport " . eofTok . str " tk explist resume tks = happyReport' tks explist resume\n"
+>       . str "happyReport " . eofTok . str " _ explist resume tks = happyReport' tks explist resume\n"
 >       . str "happyReport _ tk explist resume tks = happyReport' (tk:tks) explist (\\tks -> resume (Happy_Prelude.drop 1 tks))\n"
 >             -- when the token is EOF, tk == _|_ (notHappyAtAll)
 >             -- so we must not pass it to happyReport'
@@ -437,7 +439,7 @@ the left hand side of '@'.
 
 >         removeDollarDollar tok = case tok of
 >              TokenFixed t -> t
->              TokenWithValue e -> substExpressionWithHole e "happy_dollar_dollar"
+>              TokenWithValue e -> substExpressionWithHole e "_happy_dollar_dollar"
 
 >    mkHappyTerminalVar :: Int -> Name -> String -> String
 >    mkHappyTerminalVar i t =
@@ -669,7 +671,7 @@ MonadStuff:
 >                . str ") m (\\a -> k a tks)\n"
 >                . str "happyFmap1 f m tks = happyThen (m tks) (\\a -> happyReturn (f a))\n"
 >                . str "happyReturn1 :: " . pcont . str " => a -> b -> " . ptyAt (str "a") . str "\n"
->                . str "happyReturn1 = \\a tks -> " . brack monad_return
+>                . str "happyReturn1 = \\a _ -> " . brack monad_return
 >                . str " a\n"
 >                . str "happyReport' :: " . pcont . str " => "
 >                . str "[" . token . str "] -> "
@@ -745,7 +747,9 @@ In order to support the legacy %errorhandlertype directive, we retain
 have a special code path for `OldExpected`.
 
 >    callReportError = -- this one wraps around report_error_handler to expose a unified interface
->       str "(\\tokens expected resume -> " .
+>       str "(\\" . str (if uses_tokens then "tokens" else "_")
+>       . str (if uses_expected then " expected" else " _")
+>       . str (if uses_resume then " resume" else " _") . str " -> " .
 >       (if use_monad then str ""
 >                     else str "HappyIdentity Happy_Prelude.$ ") .
 >       report_error_handler .
@@ -759,6 +763,13 @@ have a special code path for `OldExpected`.
 >       (case error_handler' of ResumptiveErrorHandler{} -> str " resume"
 >                               _                        -> id) .
 >       str ")"
+>    uses_tokens = case (error_expected', error_handler', lexer') of
+>       (OldExpected, _, _) -> True
+>       (_, DefaultErrorHandler, Just _) -> False
+>       _ -> True
+>    uses_expected = error_expected' /= NoExpected
+>    uses_resume = case error_handler' of ResumptiveErrorHandler{} -> True
+>                                         _                       -> False
 >    report_error_handler = case error_handler' of
 >       DefaultErrorHandler                  -> str "happyError"
 >       CustomErrorHandler h                 -> brack h

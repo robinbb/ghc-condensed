@@ -19,7 +19,7 @@ ids :: [SId]
 ids = [id,id]
 
 choose :: a -> a -> a
-choose x y = x
+choose x _ = x
 
 auto :: SId -> SId
 auto = id

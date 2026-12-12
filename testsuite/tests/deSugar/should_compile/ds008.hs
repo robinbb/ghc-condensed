@@ -8,8 +8,8 @@ import Prelude (fromInteger)
 
 import Data.Int (Int)
 
-f x = []
+f _ = []
 
-g x = (f [],[],[],[])
+g _ = (f [],[],[],[])
 
-h x = g (1::Int)
+h _ = g (1::Int)

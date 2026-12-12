@@ -18,10 +18,10 @@ flatten :: Int          -- Indentation
         -> [(Int,Float)]-- Work list with indentation
         -> String
 
-flatten n nlp 0.0 seqs = flattenS nlp seqs
+flatten _ nlp 0.0 seqs = flattenS nlp seqs
 flatten n nlp 1.0 seqs = flatten n nlp 1.1 ((n,1.2) : seqs)
 flatten _ _ _ _ = error "flatten: unexpected arguments"
 
 flattenS :: Bool -> [(Int, Float)] -> String
-flattenS nlp [] = ""
+flattenS _ [] = ""
 flattenS nlp ((col,seq):seqs) = flatten col nlp seq seqs

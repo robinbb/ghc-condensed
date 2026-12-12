@@ -89,7 +89,7 @@ test'_base_bSwap64 = test' casesW64 byteSwap64 slowBswap64
 test :: (Eq a, Show a, Num a) => [a] -> (a -> a) -> (a -> a) -> String
 test cases fast slow = case failing of
     [] -> "OK"
-    ((_, e, a, i):xs) ->
+    ((_, e, a, i):_) ->
         "FAIL\n" ++ "   Input: " ++ show i ++ "\nExpected: " ++ show e ++
         "\n  Actual: " ++ show a
   where

@@ -16,7 +16,6 @@
 {-# LANGUAGE UndecidableInstances #-}
 
 {-# OPTIONS_GHC -Wno-name-shadowing #-}
-{-# OPTIONS_GHC -Wno-unused-matches #-}
 {-# OPTIONS_GHC -Wno-unused-foralls #-}
 
 {-|
@@ -100,11 +99,11 @@ data StrangeGADT a b where
     T15 :: (n ~ c, c ~ Int) => Int -> c -> StrangeGADT m n
 instance Foldable (StrangeGADT a) where
   foldMap f (T10 x)   = f x
-  foldMap f (T11 _)   = mempty
-  foldMap f (T12 _)   = mempty
-  foldMap f (T13 _)   = mempty
+  foldMap _ (T11 _)   = mempty
+  foldMap _ (T12 _)   = mempty
+  foldMap _ (T13 _)   = mempty
   foldMap f (T14 x)   = f x
-  foldMap f (T15 _ _) = mempty
+  foldMap _ (T15 _ _) = mempty
 
 data NotPrimitivelyRecursive a b
     = S1 (NotPrimitivelyRecursive (a,a) (b, a))
@@ -136,34 +135,34 @@ data Universal a b
     | Universal3 (forall a. Maybe a) -- reuse a
     | NotReallyUniversal (forall b. a)
 instance Functor (Universal a) where
-  fmap f (Universal  x)         = Universal x
+  fmap _ (Universal  x)         = Universal x
   fmap f (Universal2 x)         = Universal2 (bimap id f x)
-  fmap f (Universal3 x)         = Universal3 x
-  fmap f (NotReallyUniversal x) = NotReallyUniversal x
+  fmap _ (Universal3 x)         = Universal3 x
+  fmap _ (NotReallyUniversal x) = NotReallyUniversal x
 
 data Existential a b
     = forall a. ExistentialList [a]
     | forall f. Bitraversable f => ExistentialFunctor (f a b)
     | forall b. SneakyUseSameName (Maybe b)
 instance Functor (Existential a) where
-  fmap f (ExistentialList x)    = ExistentialList x
+  fmap _ (ExistentialList x)    = ExistentialList x
   fmap f (ExistentialFunctor x) = ExistentialFunctor (bimap id f x)
-  fmap f (SneakyUseSameName x)  = SneakyUseSameName x
+  fmap _ (SneakyUseSameName x)  = SneakyUseSameName x
 instance Foldable (Existential a) where
-  foldMap f (ExistentialList _)    = mempty
+  foldMap _ (ExistentialList _)    = mempty
   foldMap f (ExistentialFunctor x) = bifoldMap (const mempty) f x
-  foldMap f (SneakyUseSameName _)  = mempty
+  foldMap _ (SneakyUseSameName _)  = mempty
 instance Traversable (Existential a) where
-  traverse f (ExistentialList x)    = pure $ ExistentialList x
+  traverse _ (ExistentialList x)    = pure $ ExistentialList x
   traverse f (ExistentialFunctor x) = ExistentialFunctor `fmap` bitraverse pure f x
-  traverse f (SneakyUseSameName x)  = pure $ SneakyUseSameName x
+  traverse _ (SneakyUseSameName x)  = pure $ SneakyUseSameName x
 
 data IntHash a b
     = IntHash Int# Int#
     | IntHashTuple Int# a b (a, b, Int, IntHash Int (a, b, Int))
   deriving (Functor, Foldable)
 instance Traversable (IntHash a) where
-  traverse f (IntHash x y) = pure (IntHash x y)
+  traverse _ (IntHash x y) = pure (IntHash x y)
   traverse f (IntHashTuple x y z (a,b,c,d)) =
     (\z' b' d' -> IntHashTuple x y z' (a,b',c,d'))
       `fmap` f z
@@ -185,7 +184,7 @@ data TyCon81 a b
     = TyCon81a (forall c. c -> (forall d. a -> d) -> a)
     | TyCon81b (Int -> forall c. c -> b)
 instance Functor (TyCon81 a) where
-  fmap f (TyCon81a g) = TyCon81a g
+  fmap _ (TyCon81a g) = TyCon81a g
   fmap f (TyCon81b g) = TyCon81b (\x y -> f (g x y))
 
 type family F :: Type -> Type -> Type
@@ -223,11 +222,11 @@ data instance StrangeGADTFam a b where
     T15Fam :: (n ~ c, c ~ Int) => Int -> c -> StrangeGADTFam m n
 instance Foldable (StrangeGADTFam a) where
   foldMap f (T10Fam x)   = f x
-  foldMap f (T11Fam _)   = mempty
-  foldMap f (T12Fam _)   = mempty
-  foldMap f (T13Fam _)   = mempty
+  foldMap _ (T11Fam _)   = mempty
+  foldMap _ (T12Fam _)   = mempty
+  foldMap _ (T13Fam _)   = mempty
   foldMap f (T14Fam x)   = f x
-  foldMap f (T15Fam _ _) = mempty
+  foldMap _ (T15Fam _ _) = mempty
 
 data family   NotPrimitivelyRecursiveFam x y
 data instance NotPrimitivelyRecursiveFam a b
@@ -264,10 +263,10 @@ data instance UniversalFam a b
     | Universal3Fam (forall a. Maybe a) -- reuse a
     | NotReallyUniversalFam (forall b. a)
 instance Functor (UniversalFam a) where
-  fmap f (UniversalFam  x)         = UniversalFam x
+  fmap _ (UniversalFam  x)         = UniversalFam x
   fmap f (Universal2Fam x)         = Universal2Fam (bimap id f x)
-  fmap f (Universal3Fam x)         = Universal3Fam x
-  fmap f (NotReallyUniversalFam x) = NotReallyUniversalFam x
+  fmap _ (Universal3Fam x)         = Universal3Fam x
+  fmap _ (NotReallyUniversalFam x) = NotReallyUniversalFam x
 
 data family   ExistentialFam x y
 data instance ExistentialFam a b
@@ -275,17 +274,17 @@ data instance ExistentialFam a b
     | forall f. Bitraversable f => ExistentialFunctorFam (f a b)
     | forall b. SneakyUseSameNameFam (Maybe b)
 instance Functor (ExistentialFam a) where
-  fmap f (ExistentialListFam x)    = ExistentialListFam x
+  fmap _ (ExistentialListFam x)    = ExistentialListFam x
   fmap f (ExistentialFunctorFam x) = ExistentialFunctorFam (bimap id f x)
-  fmap f (SneakyUseSameNameFam x)  = SneakyUseSameNameFam x
+  fmap _ (SneakyUseSameNameFam x)  = SneakyUseSameNameFam x
 instance Foldable (ExistentialFam a) where
-  foldMap f (ExistentialListFam _)    = mempty
+  foldMap _ (ExistentialListFam _)    = mempty
   foldMap f (ExistentialFunctorFam x) = bifoldMap (const mempty) f x
-  foldMap f (SneakyUseSameNameFam _)  = mempty
+  foldMap _ (SneakyUseSameNameFam _)  = mempty
 instance Traversable (ExistentialFam a) where
-  traverse f (ExistentialListFam x)    = pure $ ExistentialListFam x
+  traverse _ (ExistentialListFam x)    = pure $ ExistentialListFam x
   traverse f (ExistentialFunctorFam x) = ExistentialFunctorFam `fmap` bitraverse pure f x
-  traverse f (SneakyUseSameNameFam x)  = pure $ SneakyUseSameNameFam x
+  traverse _ (SneakyUseSameNameFam x)  = pure $ SneakyUseSameNameFam x
 
 data family   IntHashFam x y
 data instance IntHashFam a b
@@ -303,7 +302,7 @@ data instance TyFamily81 a b
     = TyFamily81a (forall c. c -> (forall d. a -> d) -> a)
     | TyFamily81b (Int -> forall c. c -> b)
 instance Functor (TyFamily81 a) where
-  fmap f (TyFamily81a g) = TyFamily81a g
+  fmap _ (TyFamily81a g) = TyFamily81a g
   fmap f (TyFamily81b g) = TyFamily81b (\x y -> f (g x y))
 
 data family   TyFamily82 x y

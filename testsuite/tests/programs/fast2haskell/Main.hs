@@ -66,8 +66,8 @@ import qualified Data.List.NonEmpty as NE;
     f_showlint []=[];
     f_showlint a_xs=maybe (error "tail: empty list") NE.tail (NE.nonEmpty (c_concat [(++) "," (show a_x)|a_x<-a_xs]));
     f_lintcmp [] []=True;
-    f_lintcmp [] a_ys=False;
-    f_lintcmp a_xs []=False;
+    f_lintcmp [] _=False;
+    f_lintcmp _ []=False;
     f_lintcmp (a_x:a_xs) (a_y:a_ys)=
         if (((==) :: (Int -> Int -> Bool)) a_x a_y)
         then (f_lintcmp a_xs a_ys)
@@ -129,16 +129,16 @@ import qualified Data.List.NonEmpty as NE;
             r_rmargin=((-) :: (Int -> Int -> Int)) r_margin r_lmargin
          } in  (++) (f_spaces r_lmargin) ((++) a_s (f_spaces r_rmargin));
     c_concat=f_foldr (++) [];
-    f_const a_x a_y=a_x;
+    f_const a_x _=a_x;
     f_digit a_x=
         if (((<=) :: (Int -> Int -> Bool)) (fromEnum '0') (fromEnum a_x))
         then (((<=) :: (Int -> Int -> Bool)) (fromEnum a_x) (fromEnum '9'))
         else 
             False;
     f_drop 0 a_x=a_x;
-    f_drop a_n (a_a:a_x)=f_drop (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x;
-    f_drop a_n a_x=[];
-    f_dropwhile a_f []=[];
+    f_drop a_n (_:a_x)=f_drop (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x;
+    f_drop _ _=[];
+    f_dropwhile _ []=[];
     f_dropwhile a_f (a_a:a_x)=
         if (a_f a_a)
         then (f_dropwhile a_f a_x)
@@ -146,24 +146,24 @@ import qualified Data.List.NonEmpty as NE;
             ((:) a_a a_x);
     c_e=((exp) :: (Double -> Double)) (1.00000 :: Double);
     f_filter a_f a_x=[a_a|a_a<-a_x,a_f a_a];
-    f_foldl a_op a_r []=a_r;
+    f_foldl _ a_r []=a_r;
     f_foldl a_op a_r (a_a:a_x)=
         let { 
             f_strict a_f a_x=seq a_x (a_f a_x)
          } in  f_foldl a_op (f_strict a_op a_r a_a) a_x;
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
     f_foldl1 _ _ = error "f_foldl1: unexpected arguments";
-    f_foldr a_op a_r []=a_r;
+    f_foldr _ a_r []=a_r;
     f_foldr a_op a_r (a_a:a_x)=a_op a_a (f_foldr a_op a_r a_x);
-    f_foldr1 a_op (a_a:[])=a_a;
+    f_foldr1 _ (a_a:[])=a_a;
     f_foldr1 a_op (a_a:a_b:a_x)=a_op a_a (f_foldr1 a_op ((:) a_b a_x));
     f_foldr1 _ _ = error "f_foldr1: unexpected arguments";
-    f_fst (a_a,a_b)=a_a;
+    f_fst (a_a,_)=a_a;
     f_id a_x=a_x;
     f_index a_x=
         let { 
-            f_f a_n []=[];
-            f_f a_n (a_a:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
+            f_f _ []=[];
+            f_f a_n (_:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
          } in  f_f (0 :: Int) a_x;
     f_init (a_a:a_x)=
         if (null a_x)
@@ -177,7 +177,7 @@ import qualified Data.List.NonEmpty as NE;
     f_lay (a_a:a_x)=(++) a_a ((++) "\n" (f_lay a_x));
     f_layn a_x=
         let { 
-            f_f a_n []=[];
+            f_f _ []=[];
             f_f a_n (a_a:a_x)=(++) (f_rjustify (4 :: Int) (show a_n)) ((++) ") " ((++) a_a ((++) "\n" 
                 (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x))))
          } in  f_f (1 :: Int) a_x;
@@ -250,7 +250,7 @@ import qualified Data.List.NonEmpty as NE;
             f_g a_r []=(:) a_r [];
             f_g a_r (a_a:a_x)=(:) a_r (f_g (a_op a_r a_a) a_x)
          } in  f_g;
-    f_snd (a_a,a_b)=a_b;
+    f_snd (_,a_b)=a_b;
     f_sort a_x=
         let { 
             r_n=length a_x;
@@ -265,10 +265,10 @@ import qualified Data.List.NonEmpty as NE;
     c_sum=f_foldl ((+) :: (Int -> Int -> Int)) (0 :: Int);
 data 
     T_sys_message=F_Stdout [Char] | F_Stderr [Char] | F_Tofile [Char] [Char] | F_Closefile [Char] | F_Appendfile [Char] | F_System [Char] | F_Exit Int;
-    f_take 0 a_x=[];
+    f_take 0 _=[];
     f_take a_n (a_a:a_x)=(:) a_a (f_take (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x);
-    f_take a_n a_x=[];
-    f_takewhile a_f []=[];
+    f_take _ _=[];
+    f_takewhile _ []=[];
     f_takewhile a_f (a_a:a_x)=
         if (a_f a_a)
         then ((:) a_a (f_takewhile a_f a_x))
@@ -288,15 +288,15 @@ data
         else 
             (f_until a_f a_g (a_g a_x));
     f_zip2 (a_a:a_x) (a_b:a_y)=(:) (a_a,a_b) (f_zip2 a_x a_y);
-    f_zip2 a_x a_y=[];
+    f_zip2 _ _=[];
     f_zip3 (a_a:a_x) (a_b:a_y) (a_c:a_z)=(:) (a_a,a_b,a_c) (f_zip3 a_x a_y a_z);
-    f_zip3 a_x a_y a_z=[];
+    f_zip3 _ _ _=[];
     f_zip4 (a_a:a_w) (a_b:a_x) (a_c:a_y) (a_d:a_z)=(:) (a_a,a_b,a_c,a_d) (f_zip4 a_w a_x a_y a_z);
-    f_zip4 a_w a_x a_y a_z=[];
+    f_zip4 _ _ _ _=[];
     f_zip5 (a_a:a_v) (a_b:a_w) (a_c:a_x) (a_d:a_y) (a_e:a_z)=(:) (a_a,a_b,a_c,a_d,a_e) (f_zip5 a_v a_w a_x a_y a_z);
-    f_zip5 a_v a_w a_x a_y a_z=[];
+    f_zip5 _ _ _ _ _=[];
     f_zip6 (a_a:a_u) (a_b:a_v) (a_c:a_w) (a_d:a_x) (a_e:a_y) (a_f:a_z)=(:) (a_a,a_b,a_c,a_d,a_e,a_f) (f_zip6 a_u a_v a_w a_x a_y a_z);
-    f_zip6 a_u a_v a_w a_x a_y a_z=[];
+    f_zip6 _ _ _ _ _ _=[];
     f_zip (a_x,a_y)=f_zip2 a_x a_y;
     main = putStr (f_main c_input)
 }

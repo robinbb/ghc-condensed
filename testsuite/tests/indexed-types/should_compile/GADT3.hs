@@ -22,7 +22,7 @@ type instance PLUS ZERO n = n
 
 plus_zero :: Nat n -> EQUAL (PLUS ZERO n) n
 plus_zero Zero = EQUAL
-plus_zero (Succ n) = EQUAL
+plus_zero (Succ _) = EQUAL
 
 data FOO n where
   FOO_Zero :: FOO ZERO

@@ -9,5 +9,5 @@ a :: Int :+ Float :+ Double
 a = undefined
 
 b :: Int
-b = case a of (p,q) -> p
+b = case a of (p,_) -> p
 

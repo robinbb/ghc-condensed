@@ -7,8 +7,8 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC.Exts
 
 foo :: forall rep1 (a :: TYPE rep1) rep2 (b :: TYPE rep2). (# a, b #) -> ()
-foo (# bndr_a, bndr_b #) = ()
+foo (# _, _ #) = ()
 
 bar :: forall rep1 (a :: TYPE rep1) rep2 (b :: TYPE rep2). (# a | b #) -> ()
-bar (# bndr_a | #) = ()
-bar (# | bndr_b #) = ()
+bar (# _ | #) = ()
+bar (# | _ #) = ()

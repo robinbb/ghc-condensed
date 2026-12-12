@@ -78,7 +78,7 @@ readProc m1 m2 finished h = do
                 if (r /= msg_length)
                         then do hPutStr stderr ("error: " ++ show r)
                                 exitFailure
-                        else do s <- peekCStringLen (buf,r)
+                        else do _ <- peekCStringLen (buf,r)
                                 hPutStr stdout (show n ++ " ")
                                 loop (n-1)
   loop 100
@@ -146,7 +146,7 @@ readProcNB m1 m2 finished h = do
                 if (r /= msg_length)
                         then do hPutStr stderr ("error: " ++ show r)
                                 exitFailure
-                        else do s <- peekCStringLen (buf,r)
+                        else do _ <- peekCStringLen (buf,r)
                                 hPutStr stdout (show n ++ " ")
                                 loop (n-1)
   loop 100
@@ -210,7 +210,7 @@ readProcSome m1 m2 finished h = do
                 if (r /= msg_length)
                         then do hPutStr stderr ("error: " ++ show r)
                                 exitFailure
-                        else do s <- peekCStringLen (buf,r)
+                        else do _ <- peekCStringLen (buf,r)
                                 hPutStr stdout (show n ++ " ")
                                 loop (n-1)
   loop 100

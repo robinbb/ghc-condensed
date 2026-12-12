@@ -16,10 +16,10 @@ where {
     f_check a_expr=
         let {
             r_do_check=f_tc c_main_gamma c_main_ns a_expr;
-            f_get_tpe (F_OK (a_phi,a_tpe))=a_tpe;
+            f_get_tpe (F_OK (_,a_tpe))=a_tpe;
             f_get_tpe _ = error "f_get_tpe: unexpected argument";
             f_failure_check C_FAILURE=True;
-            f_failure_check a_x=False
+            f_failure_check _=False
          } in
             if (f_failure_check r_do_check)
             then "failure"
@@ -149,11 +149,11 @@ data
         then (f_type_exp_list_equal a_txs a_tys)
         else
             False;
-    f_type_exp_equal a_x a_y=False;
+    f_type_exp_equal _ _=False;
     f_type_exp_list_equal::[T_type_exp] -> [T_type_exp] -> Bool;
     f_type_exp_list_equal [] []=True;
-    f_type_exp_list_equal [] a_tys=False;
-    f_type_exp_list_equal a_txs []=False;
+    f_type_exp_list_equal [] _=False;
+    f_type_exp_list_equal _ []=False;
     f_type_exp_list_equal (a_tx:a_txs) (a_ty:a_tys)=
         if (f_type_exp_equal a_tx a_ty)
         then (f_type_exp_list_equal a_txs a_tys)
@@ -180,7 +180,7 @@ data
     f_tvars_in a_t=
         let {
             f_tvars_in' (F_TVAR a_x) a_l=(:) a_x a_l;
-            f_tvars_in' (F_TCONS a_y a_ts) a_l=f_foldr f_tvars_in' a_l a_ts
+            f_tvars_in' (F_TCONS _ a_ts) a_l=f_foldr f_tvars_in' a_l a_ts
          } in  f_tvars_in' a_t [];
 data
     T_reply t1=F_OK t1 | C_FAILURE;
@@ -228,7 +228,7 @@ type
     f_unifyl a_phi a_eqns=
         let {
             f_unify' a_eqn (F_OK a_phi)=f_unify a_phi a_eqn;
-            f_unify' a_eqn C_FAILURE=C_FAILURE
+            f_unify' _ C_FAILURE=C_FAILURE
          } in  f_foldr f_unify' (F_OK a_phi) a_eqns;
 data
     T_type_scheme=F_SCHEME [T_tvname] T_type_exp;
@@ -237,7 +237,7 @@ data
     f_bar::[T_tvname] -> [T_tvname] -> [T_tvname];
     f_bar a_xs a_ys=[a_x|a_x<-a_xs,not (f_in a_x a_ys)];
     f_in::T_tvname -> [T_tvname] -> Bool;
-    f_in a_x' []=False;
+    f_in _ []=False;
     f_in a_x' (a_x:a_xs)=
         if (f_tvname_equal a_x a_x')
         then True
@@ -256,7 +256,7 @@ type
 type
     T_type_env=T_assoc_list T_vname T_type_scheme;
     f_dom::T_type_env -> [T_vname];
-    f_dom a_al=[a_k|(a_k,a_v)<-a_al];
+    f_dom a_al=[a_k|(a_k,_)<-a_al];
     f_val::T_type_env -> T_vname -> T_type_scheme;
     f_val a_al a_k=maybe (error "head: empty list") NE.head (NE.nonEmpty [a_v|(a_k',a_v)<-a_al,f_vname_equal a_k a_k']);
     f_install::T_type_env -> T_vname -> T_type_scheme -> T_type_env;
@@ -285,19 +285,19 @@ type
     f_tc a_gamma a_ns (F_LETE a_xs a_es a_e)=f_tclet a_gamma a_ns a_xs a_es a_e;
     f_tc a_gamma a_ns (F_LETRECE a_xs a_es a_e)=f_tcletrec a_gamma a_ns a_xs a_es a_e;
     f_tcl::T_type_env -> T_name_supply -> [T_vexp] -> T_reply (T_subst,[T_type_exp]);
-    f_tcl a_gamma a_ns []=F_OK (f_id_subst,[]);
+    f_tcl _ _ []=F_OK (f_id_subst,[]);
     f_tcl a_gamma a_ns (a_e:a_es)=
         let {
             (r_ns0,r_ns1)=f_split a_ns
          } in  f_tcl1 a_gamma r_ns0 a_es (f_tc a_gamma r_ns1 a_e);
     f_tcl1::T_type_env -> T_name_supply -> [T_vexp] -> (T_reply (T_subst,T_type_exp)) -> T_reply (T_subst,[T_type_exp]);
-    f_tcl1 a_gamma a_ns a_es C_FAILURE=C_FAILURE;
+    f_tcl1 _ _ _ C_FAILURE=C_FAILURE;
     f_tcl1 a_gamma a_ns a_es (F_OK (a_phi,a_t))=
         let {
             r_gamma'=f_sub_te a_phi a_gamma
          } in  f_tcl2 a_phi a_t (f_tcl r_gamma' a_ns a_es);
     f_tcl2::T_subst -> T_type_exp -> (T_reply (T_subst,[T_type_exp])) -> T_reply (T_subst,[T_type_exp]);
-    f_tcl2 a_phi a_t C_FAILURE=C_FAILURE;
+    f_tcl2 _ _ C_FAILURE=C_FAILURE;
     f_tcl2 a_phi a_t (F_OK (a_psi,a_ts))=F_OK (f_scomp a_psi a_phi,(:) (f_sub_type a_psi a_t) a_ts);
     f_tcvar::T_type_env -> T_name_supply -> T_vname -> T_reply (T_subst,T_type_exp);
     f_tcvar a_gamma a_ns a_x=
@@ -317,7 +317,7 @@ type
         else
             (F_TVAR a_tvn);
     f_dom'::(T_assoc_list T_tvname T_tvname) -> [T_vname];
-    f_dom' a_al=[a_k|(a_k,a_v)<-a_al];
+    f_dom' a_al=[a_k|(a_k,_)<-a_al];
     f_val'::(T_assoc_list T_tvname T_tvname) -> T_tvname -> T_tvname;
     f_val' a_al a_k=maybe (error "head: empty list") NE.head (NE.nonEmpty [a_v|(a_k',a_v)<-a_al,f_tvname_equal a_k a_k']);
     f_tcap::T_type_env -> T_name_supply -> T_vexp -> T_vexp -> T_reply (T_subst,T_type_exp);
@@ -327,11 +327,11 @@ type
             r_ns'=f_deplete a_ns
          } in  f_tcap1 r_tvn (f_tcl a_gamma r_ns' ((:) a_e1 ((:) a_e2 [])));
     f_tcap1::T_tvname -> (T_reply (T_subst,[T_type_exp])) -> T_reply (T_subst,T_type_exp);
-    f_tcap1 a_tvn C_FAILURE=C_FAILURE;
+    f_tcap1 _ C_FAILURE=C_FAILURE;
     f_tcap1 a_tvn (F_OK (a_phi,(a_t1:a_t2:[])))=f_tcap2 a_tvn (f_unify a_phi (a_t1,f_arrow a_t2 (F_TVAR a_tvn)));
     f_tcap1 _ _ = error "f_tcap1: unexpected arguments";
     f_tcap2::T_tvname -> (T_reply T_subst) -> T_reply (T_subst,T_type_exp);
-    f_tcap2 a_tvn C_FAILURE=C_FAILURE;
+    f_tcap2 _ C_FAILURE=C_FAILURE;
     f_tcap2 a_tvn (F_OK a_phi)=F_OK (a_phi,a_phi a_tvn);
     f_tclambda::T_type_env -> T_name_supply -> T_vname -> T_vexp -> T_reply (T_subst,T_type_exp);
     f_tclambda a_gamma a_ns a_x a_e=
@@ -341,7 +341,7 @@ type
             r_tvn=f_next_name a_ns
          } in  f_tclambda1 r_tvn (f_tc r_gamma' r_ns' a_e);
     f_tclambda1::T_tvname -> (T_reply (T_subst,T_type_exp)) -> T_reply (T_subst,T_type_exp);
-    f_tclambda1 a_tvn C_FAILURE=C_FAILURE;
+    f_tclambda1 _ C_FAILURE=C_FAILURE;
     f_tclambda1 a_tvn (F_OK (a_phi,a_t))=F_OK (a_phi,f_arrow (a_phi a_tvn) a_t);
     f_new_bvar::(T_vname,T_tvname) -> (T_vname,T_type_scheme);
     f_new_bvar (a_x,a_tvn)=(a_x,F_SCHEME [] (F_TVAR a_tvn));
@@ -351,7 +351,7 @@ type
             (r_ns0,r_ns1)=f_split a_ns
          } in  f_tclet1 a_gamma r_ns0 a_xs a_e (f_tcl a_gamma r_ns1 a_es);
     f_tclet1::T_type_env -> T_name_supply -> [T_vname] -> T_vexp -> (T_reply (T_subst,[T_type_exp])) -> T_reply (T_subst,T_type_exp);
-    f_tclet1 a_gamma a_ns a_xs a_e C_FAILURE=C_FAILURE;
+    f_tclet1 _ _ _ _ C_FAILURE=C_FAILURE;
     f_tclet1 a_gamma a_ns a_xs a_e (F_OK (a_phi,a_ts))=
         let {
             r_gamma''=f_add_decls r_gamma' r_ns0 a_xs a_ts;
@@ -359,7 +359,7 @@ type
             (r_ns0,r_ns1)=f_split a_ns
          } in  f_tclet2 a_phi (f_tc r_gamma'' r_ns1 a_e);
     f_tclet2::T_subst -> (T_reply (T_subst,T_type_exp)) -> T_reply (T_subst,T_type_exp);
-    f_tclet2 a_phi C_FAILURE=C_FAILURE;
+    f_tclet2 _ C_FAILURE=C_FAILURE;
     f_tclet2 a_phi (F_OK (a_phi',a_t))=F_OK (f_scomp a_phi' a_phi,a_t);
     f_add_decls a_gamma a_ns a_xs a_ts=
         let {
@@ -393,7 +393,7 @@ type
     f_new_bvars::[T_tvname] -> T_name_supply -> T_type_env;
     f_new_bvars a_xs a_ns=f_map f_new_bvar (f_zip2 a_xs (f_name_sequence a_ns));
     f_tcletrec1::T_type_env -> T_name_supply -> T_type_env -> T_vexp -> (T_reply (T_subst,[T_type_exp])) -> T_reply (T_subst,T_type_exp);
-    f_tcletrec1 a_gamma a_ns a_nbvs a_e C_FAILURE=C_FAILURE;
+    f_tcletrec1 _ _ _ _ C_FAILURE=C_FAILURE;
     f_tcletrec1 a_gamma a_ns a_nbvs a_e (F_OK (a_phi,a_ts))=
         let {
             r_ts'=f_map f_old_bvar r_nbvs';
@@ -401,10 +401,10 @@ type
             r_gamma'=f_sub_te a_phi a_gamma
          } in  f_tcletrec2 r_gamma' a_ns r_nbvs' a_e (f_unifyl a_phi (f_zip2 a_ts r_ts'));
     f_old_bvar::(T_tvname,T_type_scheme) -> T_type_exp;
-    f_old_bvar (a_x,(F_SCHEME [] a_t))=a_t;
+    f_old_bvar (_,(F_SCHEME [] a_t))=a_t;
     f_old_bvar _ = error "f_old_bvar: unexpected argument";
     f_tcletrec2::T_type_env -> T_name_supply -> T_type_env -> T_vexp -> (T_reply T_subst) -> T_reply (T_subst,T_type_exp);
-    f_tcletrec2 a_gamma a_ns a_nbvs a_e C_FAILURE=C_FAILURE;
+    f_tcletrec2 _ _ _ _ C_FAILURE=C_FAILURE;
     f_tcletrec2 a_gamma a_ns a_nbvs a_e (F_OK a_phi)=
         let {
             r_ts=f_map f_old_bvar r_nbvs';
@@ -446,7 +446,7 @@ type
     f_concat::[[t1]] -> [t1];
     f_concat a_xs=f_foldr (++) [] a_xs;
     f_const::t1 -> t2 -> t1;
-    f_const a_x a_y=a_x;
+    f_const a_x _=a_x;
     f_digit::Char -> Bool;
     f_digit a_x=
         if (((<=) :: (Int -> Int -> Bool)) (fromEnum '0') (fromEnum a_x))
@@ -455,10 +455,10 @@ type
             False;
     f_drop::Int -> [t1] -> [t1];
     f_drop 0 a_x=a_x;
-    f_drop a_n (a_a:a_x)=f_drop (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x;
-    f_drop a_n a_x=[];
+    f_drop a_n (_:a_x)=f_drop (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x;
+    f_drop _ _=[];
     f_dropwhile::(t1 -> Bool) -> [t1] -> [t1];
-    f_dropwhile a_f []=[];
+    f_dropwhile _ []=[];
     f_dropwhile a_f (a_a:a_x)=
         if (a_f a_a)
         then (f_dropwhile a_f a_x)
@@ -469,7 +469,7 @@ type
     f_filter::(t1 -> Bool) -> [t1] -> [t1];
     f_filter a_f a_x=[a_a|a_a<-a_x,a_f a_a];
     f_foldl::(t1 -> t2 -> t1) -> t1 -> [t2] -> t1;
-    f_foldl a_op a_r []=a_r;
+    f_foldl _ a_r []=a_r;
     f_foldl a_op a_r (a_a:a_x)=
         let {
             f_strict a_f a_x=miraseq a_x (a_f a_x)
@@ -478,21 +478,21 @@ type
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
     f_foldl1 _ _ = error "f_foldl1: unexpected arguments";
     f_foldr::(t1 -> t2 -> t2) -> t2 -> [t1] -> t2;
-    f_foldr a_op a_r []=a_r;
+    f_foldr _ a_r []=a_r;
     f_foldr a_op a_r (a_a:a_x)=a_op a_a (f_foldr a_op a_r a_x);
     f_foldr1::(t1 -> t1 -> t1) -> [t1] -> t1;
-    f_foldr1 a_op (a_a:[])=a_a;
+    f_foldr1 _ (a_a:[])=a_a;
     f_foldr1 a_op (a_a:a_b:a_x)=a_op a_a (f_foldr1 a_op ((:) a_b a_x));
     f_foldr1 _ _ = error "f_foldr1: unexpected arguments";
     f_fst::(t1,t2) -> t1;
-    f_fst (a_a,a_b)=a_a;
+    f_fst (a_a,_)=a_a;
     f_id::t1 -> t1;
     f_id a_x=a_x;
     f_index::[t1] -> [Int];
     f_index a_x=
         let {
-            f_f a_n []=[];
-            f_f a_n (a_a:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
+            f_f _ []=[];
+            f_f a_n (_:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
          } in  f_f (0 :: Int) a_x;
     f_init::[t1] -> [t1];
     f_init (a_a:a_x)=
@@ -511,7 +511,7 @@ type
     f_layn::[[Char]] -> [Char];
     f_layn a_x=
         let {
-            f_f a_n []=[];
+            f_f _ []=[];
             f_f a_n (a_a:a_x)=(++) (f_rjustify (4 :: Int) (strict_show_i a_n)) ((++) ") " ((++) a_a ((++) "\n"
                 (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x))))
          } in  f_f (1 :: Int) a_x;
@@ -607,7 +607,7 @@ type
             f_g a_r (a_a:a_x)=(:) a_r (f_g (a_op a_r a_a) a_x)
          } in  f_g;
     f_snd::(t1,t2) -> t2;
-    f_snd (a_a,a_b)=a_b;
+    f_snd (_,a_b)=a_b;
     f_sort::[Int] -> [Int];
     f_sort a_x=
         let {
@@ -627,11 +627,11 @@ type
 data
     T_sys_message=F_Stdout [Char] | F_Stderr [Char] | F_Tofile [Char] [Char] | F_Closefile [Char] | F_Appendfile [Char] | F_System [Char] | F_Exit Int;
     f_take::Int -> [t1] -> [t1];
-    f_take 0 a_x=[];
+    f_take 0 _=[];
     f_take a_n (a_a:a_x)=(:) a_a (f_take (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x);
-    f_take a_n a_x=[];
+    f_take _ _=[];
     f_takewhile::(t1 -> Bool) -> [t1] -> [t1];
-    f_takewhile a_f []=[];
+    f_takewhile _ []=[];
     f_takewhile a_f (a_a:a_x)=
         if (a_f a_a)
         then ((:) a_a (f_takewhile a_f a_x))
@@ -654,15 +654,15 @@ data
             (f_until a_f a_g (a_g a_x));
     f_zip2::[t1] -> [t2] -> [(t1,t2)];
     f_zip2 (a_a:a_x) (a_b:a_y)=(:) (a_a,a_b) (f_zip2 a_x a_y);
-    f_zip2 a_x a_y=[];
+    f_zip2 _ _=[];
     f_zip3 (a_a:a_x) (a_b:a_y) (a_c:a_z)=(:) (a_a,a_b,a_c) (f_zip3 a_x a_y a_z);
-    f_zip3 a_x a_y a_z=[];
+    f_zip3 _ _ _=[];
     f_zip4 (a_a:a_w) (a_b:a_x) (a_c:a_y) (a_d:a_z)=(:) (a_a,a_b,a_c,a_d) (f_zip4 a_w a_x a_y a_z);
-    f_zip4 a_w a_x a_y a_z=[];
+    f_zip4 _ _ _ _=[];
     f_zip5 (a_a:a_v) (a_b:a_w) (a_c:a_x) (a_d:a_y) (a_e:a_z)=(:) (a_a,a_b,a_c,a_d,a_e) (f_zip5 a_v a_w a_x a_y a_z);
-    f_zip5 a_v a_w a_x a_y a_z=[];
+    f_zip5 _ _ _ _ _=[];
     f_zip6 (a_a:a_u) (a_b:a_v) (a_c:a_w) (a_d:a_x) (a_e:a_y) (a_f:a_z)=(:) (a_a,a_b,a_c,a_d,a_e,a_f) (f_zip6 a_u a_v a_w a_x a_y a_z);
-    f_zip6 a_u a_v a_w a_x a_y a_z=[];
+    f_zip6 _ _ _ _ _ _=[];
     f_zip::([t1],[t2]) -> [(t1,t2)];
     f_zip (a_x,a_y)=f_zip2 a_x a_y;
     f_main a_x=f_benchmark_main a_x;

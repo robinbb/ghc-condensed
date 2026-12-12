@@ -17,7 +17,7 @@ import Prelude (Integral, Num((+)))
 
 {-# INLINABLE foo #-}
 foo :: (Monad m, Integral a) => a -> a -> a -> IO (a,a,a,a,a, m a)
-foo x y z = do
+foo x _ _ = do
   let !x1 = x+1
   let !x2 = x+2
   let !x3 = x+3

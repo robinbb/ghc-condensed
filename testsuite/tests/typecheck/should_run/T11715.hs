@@ -9,9 +9,9 @@ import Data.Kind
 import Data.Typeable
 
 unsafeCoerce :: a -> b
-unsafeCoerce x = case eqT :: Maybe (Type :~: Constraint) of
+unsafeCoerce _ = case eqT :: Maybe (Type :~: Constraint) of
                    Nothing -> error "No more bug!"
-                   Just r  -> error "Bug!"
+                   Just _  -> error "Bug!"
 
 main :: IO ()
 main = let x :: Int

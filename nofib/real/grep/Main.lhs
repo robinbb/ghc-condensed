@@ -46,7 +46,7 @@
 >     parse_args input args
 
 > parse_args :: String -> [String] -> IO ()
-> parse_args input (regexp: files) =
+> parse_args input (regexp: _) =
 > 	let acc = acceptor (fst(maybe (error "head: empty list") NE.head (NE.nonEmpty (nnRegexp regexp))))
 > 	    acc' = unlines . filter acc . lines
 > 	in
@@ -96,7 +96,7 @@ modified such that epsilon transitions are compressed into tables
 > mkTable pairs anys ends final (NFAAny n:ns) = mkTable pairs (n:anys) ends final ns
 > mkTable pairs anys ends final (NFATable pairs' anys' ends' final':ns) = mkTable (pairs'++pairs) (anys'++anys) (ends'++ends) (final' || final) ns
 > mkTable pairs anys ends final (NFAEnd n:ns) = mkTable pairs anys (n:ends) final ns
-> mkTable pairs anys ends final (NFAFinal:ns) = mkTable pairs anys ends True ns
+> mkTable pairs anys ends _ (NFAFinal:ns) = mkTable pairs anys ends True ns
 > mkTable _ _ _ _ _ = error "illegal argument to mkTable"
 >
 > type NFAproducer = NFANode -> NFANode
@@ -150,7 +150,7 @@ be uncommented!
 >   where
 >     step (NFAChar c' n') | c == c' = [n']
 >     step (NFAAny n') = [n']
->     step (NFATable pairs anys ends finals) = [ n' | (c',n') <- pairs, c == c' ] ++ anys
+>     step (NFATable pairs anys _ _) = [ n' | (c',n') <- pairs, c == c' ] ++ anys
 >     step _ = []
 
 precondition: there are no epsilon cycles!
@@ -170,7 +170,7 @@ The NFA interpreter
 >   where
 >     step (NFAEnd n') = [n']
 >     step (NFAFinal)  = [NFAFinal]
->     step (NFATable pairs anys ends True) = [NFAFinal]
->     step (NFATable pairs anys ends finals) = ends
+>     step (NFATable _ _ _ True) = [NFAFinal]
+>     step (NFATable _ _ ends _) = ends
 >     step _           = []
 

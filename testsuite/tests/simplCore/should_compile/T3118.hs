@@ -31,7 +31,7 @@ data Colour = Red | Green | Blue
 
 
 {-# NOINLINE [0] f #-}
-g x = Red
+g _ = Red
 
 x = g True
 

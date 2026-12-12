@@ -25,7 +25,7 @@ curried :: Double# -> Char# ->
 curried = (#,,,,,,,#) 3# () 4.0## 'f'# 5.0# 32##
 
 map_ :: (a -> (# b, c #)) -> [a] -> [(b,c)]
-map_ f [] = []
+map_ _ [] = []
 map_ f (a:as) = case f a of
    (# b, c #) -> (b, c) : map_ f as
 

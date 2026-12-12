@@ -12,14 +12,14 @@ returnM               ::  x -> Maybe x
 returnM x             =   Just x
 eachM                 ::  Maybe x -> (x -> y) -> Maybe y
 (Just x) `eachM` f    =   Just (f x)
-Nothing `eachM` f     =   Nothing
+Nothing `eachM` _     =   Nothing
 thenM                 ::  Maybe x -> (x -> Maybe y) -> Maybe y
 (Just x) `thenM` kM   =   kM x
-Nothing `thenM` kM    =   Nothing
+Nothing `thenM` _    =   Nothing
 failM                 ::  Maybe x
 failM                 =   Nothing
 orM                   ::  Maybe x -> Maybe x -> Maybe x
-(Just x) `orM` yM     =   Just x
+(Just x) `orM` _     =   Just x
 Nothing `orM` yM      =   yM
 guardM                ::  Bool -> Maybe x -> Maybe x
 b `guardM` xM         =   if  b  then  xM  else  failM
@@ -29,8 +29,8 @@ theM                  ::  Maybe x -> x
 theM (Just x)         =   x
 theM _ = error "theM: unexpected argument"
 existsM               ::  Maybe x -> Bool
-existsM (Just x)      =   True
+existsM (Just _)      =   True
 existsM Nothing       =   False
 useM                  ::  x -> Maybe x -> x
-useM xfail (Just x)   =   x
+useM _ (Just x)   =   x
 useM xfail Nothing    =   xfail

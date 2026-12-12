@@ -70,7 +70,7 @@ instance Show a => Show (Vector a) where
   showsPrec p x = showsPrec p (elems (fromVector x))
 
 instance Read a => Read (Vector a) where
-  readsPrec p = readParen False 
+  readsPrec _ = readParen False 
                   (\r -> [(listVector s, t) | (s, t) <- reads r])
 
 instance Num b => Num (Vector b) where
@@ -135,7 +135,7 @@ instance Functor (Matrix) where
 --  (Matrix x) == (Matrix y) = x == y
 
 instance Show a => Show (Matrix a) where
-  showsPrec p x = vertl (matrixList x)
+  showsPrec _ x = vertl (matrixList x)
   
 vertl [] = showString "[]"
 vertl (x:xs) = showChar '[' . shows x . showl xs 
@@ -143,7 +143,7 @@ vertl (x:xs) = showChar '[' . shows x . showl xs
           showl (x:xs) = showString ",\n" . shows x . showl xs
 
 instance Read a => Read (Matrix a) where
-    readsPrec p = readParen False
+    readsPrec _ = readParen False
                   (\r -> [(listMatrix s, t) | (s, t) <- reads r])
 
 instance Num b => Num (Matrix b) where

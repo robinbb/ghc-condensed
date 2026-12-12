@@ -13,7 +13,7 @@ class C a where
     splitFraction    :: a -> (b,a)
 
 roundSimple :: (C a) => a -> b
-roundSimple x = error "rik"
+roundSimple _ = error "rik"
 
 {-# RULES
      "rs"  roundSimple = (fromIntegral :: Int -> Word) . roundSimple;

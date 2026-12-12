@@ -96,9 +96,9 @@ output ParseOptions{..} x = (if optTagTextMerge then tagTextMerge else id) $ go 
     where
         -- main choice loop
         go :: ((Position,[Tag str]),[Out]) -> [Tag str]
-        go ((p,ws),xs) | p `seq` False = [] -- otherwise p is a space leak when optTagPosition == False
+        go ((p,_),_) | p `seq` False = [] -- otherwise p is a space leak when optTagPosition == False
         go ((p,ws),xs) | not $ null ws = (if optTagWarning then (reverse ws++) else id) $ go ((p,[]),xs)
-        go ((p,ws),Pos p2:xs) = go ((p2,ws),xs)
+        go ((_,ws),Pos p2:xs) = go ((p2,ws),xs)
 
         go x | isChar x = pos x $ TagText a : go y
             where (y,a) = charsStr x
@@ -148,7 +148,7 @@ output ParseOptions{..} x = (if optTagTextMerge then tagTextMerge else id) $ go 
                   z = skip isEntityEnd y
         charss t ((_,w),Pos p:xs) = charss t ((p,w),xs)
         charss t x | Just a <- fromWarn x = charss t $ (if optTagWarning then addWarns [TagWarning $ fromString a] else id) $ next x
-        charss t x = (x, [])
+        charss _ x = (x, [])
 
         -- utility functions
         next x = second (drop 1) x
@@ -204,9 +204,9 @@ tagTextMerge (TagText x:xs) = TagText (strConcat (x:a)) : tagTextMerge b
 
         g o op (p@TagPosition{}:(w@TagWarning{}:xs)) = g o (op . (p:) . (w:)) xs
         g o op (w@TagWarning{}:xs) = g o (op . (w:)) xs
-        g o op (p@TagPosition{}:(x@TagText{}:xs)) = f $ p : x : op xs
-        g o op (x@TagText{}:xs) = f $ x : op xs
-        g o op _ = ([], o)
+        g _ op (p@TagPosition{}:(x@TagText{}:xs)) = f $ p : x : op xs
+        g _ op (x@TagText{}:xs) = f $ x : op xs
+        g o _ _ = ([], o)
 
 tagTextMerge (x:xs) = x : tagTextMerge xs
 tagTextMerge [] = []

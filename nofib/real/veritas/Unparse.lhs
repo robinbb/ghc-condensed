@@ -84,9 +84,9 @@ other (debugging) unparses
 
 > unparse sg ( Opnd ( TypApp tm )) = "Unparse TypApp: " ++ unparse sg tm
 
-> unparse sg ( Opr ( Spl "typed" ) _ _ ) = "Unparse 'typed'"
+> unparse _ ( Opr ( Spl "typed" ) _ _ ) = "Unparse 'typed'"
 
-> unparse sg oth = "unparse unknown"
+> unparse _ _ = "unparse unknown"
 
 
 
@@ -122,10 +122,10 @@ N.B. Implies needs extended sg
 >	  where
 >	  sg2 = Extend dc sg []
 
-> unparse' sg ( Constant con _ _ )
+> unparse' _ ( Constant con _ _ )
 > 	= unparse_constant con
 
-> unparse' sg ( Unary con tm _ _ )
+> unparse' sg ( Unary _ tm _ _ )
 >	= " \181" ++ unparse' sg tm
 
 
@@ -147,7 +147,7 @@ N.B. Implies needs extended sg
 >	  unparse_cls tm = unparse' sg tm ++ "\n\t"
 
 
-> unparse' sg ( Tagid ( nm , _ , _ ) argL )
+> unparse' _ ( Tagid ( nm , _ , _ ) argL )
 >	= "( " ++ nm ++ concat' " " ( map argl argL ) ++ " )"
 >	  where
 >	  concat' sep ( a:x ) = sep ++ a ++ concat' sep x
@@ -156,7 +156,7 @@ N.B. Implies needs extended sg
 >	  argl ( Tg_Thm th ) = unparse_th th
 >	  argl ( Tg_Int iL ) = "\168" ++ concat' "," ( map show iL ) ++ "\169"
 
-> unparse' sg ( ITrm_Err mesg ) = mesg
+> unparse' _ ( ITrm_Err mesg ) = mesg
 
 
 
@@ -184,7 +184,7 @@ N.B. Implies needs extended sg
 >	  where
 >	  nm = case attval Name_Style attL of
 >		   Symbol_Name nm'   -> nm'
->		   Datatype_Name nmL -> Name " Unexpected Datatype "
+>		   Datatype_Name _ -> Name " Unexpected Datatype "
 >		   _ -> error "nm: unexpected value"
 
 > unparse_dc sg ( Axiom_dec tm attL )
@@ -192,7 +192,7 @@ N.B. Implies needs extended sg
 >	  where
 >	  nm = case attval Name_Style attL of
 >		   Symbol_Name nm'   -> nm'
->		   Datatype_Name nmL -> Name " Unexpected Datatype "
+>		   Datatype_Name _ -> Name " Unexpected Datatype "
 >		   _ -> error "nm: unexpected value"
 
 > unparse_dc sg ( Decpair dc1 dc2 _ )
@@ -209,16 +209,16 @@ N.B. Implies needs extended sg
 >	  extend_sg sg' ( dc : dcl ) = extend_sg ( Extend dc sg' []) dcl
 >	  extend_sg sg' [] = sg'
 >	  (nm, nmL) = (\case { nm : nmL -> (nm, nmL); _ -> error "nm: unexpected value" }) $ case attval Name_Style attL of
->		  	 Symbol_Name nm'    -> [ Name " Unexpected Symbol " ]
+>		  	 Symbol_Name _    -> [ Name " Unexpected Symbol " ]
 >		   	 Datatype_Name nmL' -> nmL'
 >		  	 _ -> error "nm: unexpected value"
 
-> unparse_dc sg ( Def tm srt attL )
+> unparse_dc sg ( Def tm _ attL )
 >	= unparse_nm nm ++ " \189 " ++ unparse' sg tm
 >	  where
 >	  nm = case attval Name_Style attL of
 >		   Symbol_Name nm'   -> nm'
->		   Datatype_Name nmL -> Name " Unexpected Datatype "
+>		   Datatype_Name _ -> Name " Unexpected Datatype "
 >		   _ -> error "nm: unexpected value"
 
 
@@ -294,10 +294,10 @@ N.B. Implies needs extended sg
 
 
 
-> lookUp ( Extend dc sg _ ) 0 i2 i3
+> lookUp ( Extend dc _ _ ) 0 i2 i3
 >	= lookup_dc dc [] i2 i3
 
-> lookUp ( Extend dc sg _ ) i1 i2 i3 | i1 > 0
+> lookUp ( Extend _ sg _ ) i1 i2 i3 | i1 > 0
 >	= lookUp sg (i1-1) i2 i3
 
 > lookUp _ _ _ _ = "symbol not found "
@@ -305,24 +305,24 @@ N.B. Implies needs extended sg
 
 
 
-> lookup_dc ( Symbol_dec tm attL ) _ 0 _
+> lookup_dc ( Symbol_dec _ attL ) _ 0 _
 >	= case nm of
 >	 	Name inm         -> inm
 >		Operator' op _ _ -> op
 >	  where
 >	  nm = case attval Name_Style attL of
 >		   Symbol_Name nm'   -> nm'
->		   Datatype_Name nmL -> Name " Unexpected Datatype "
+>		   Datatype_Name _ -> Name " Unexpected Datatype "
 >		   _ -> error "nm: unexpected value"
 
-> lookup_dc ( Axiom_dec tm attL ) _ 0 _
+> lookup_dc ( Axiom_dec _ attL ) _ 0 _
 >	= case nm of
 >	 	Name inm         -> inm
 >		Operator' op _ _ -> op
 >	  where
 >	  nm = case attval Name_Style attL of
 >		   Symbol_Name nm'   -> nm'
->		   Datatype_Name nmL -> Name " Unexpected Datatype "
+>		   Datatype_Name _ -> Name " Unexpected Datatype "
 >		   _ -> error "nm: unexpected value"
 
 
@@ -348,7 +348,7 @@ N.B. Implies needs extended sg
 >	  where
 >	  nm = case attval Name_Style attL of
 >		   Symbol_Name nm'   -> nm'
->		   Datatype_Name nmL -> Name " Unexpected Datatype "
+>		   Datatype_Name _ -> Name " Unexpected Datatype "
 >		   _ -> error "nm: unexpected value"
 
 > lookup_dc _ ( dc : dcl ) i k | i > 0
@@ -362,10 +362,10 @@ N.B. Implies needs extended sg
 
 
 
-> lookup_ctr ( nm : nml ) k | k > 0
+> lookup_ctr ( _ : nml ) k | k > 0
 >	= lookup_ctr nml (k-1)
 
-> lookup_ctr ( nm : nml ) 0
+> lookup_ctr ( nm : _ ) 0
 >	= case nm of
 >	 	Name inm         -> inm
 >		Operator' op _ _ -> op

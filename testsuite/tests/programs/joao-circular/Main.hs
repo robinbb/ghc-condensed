@@ -83,7 +83,7 @@ showInstr (C_Pushr_1 r)  = "PUSHr " ++ (show r)
 showInstr C_Ret_1        = "RET"
 showInstr C_Store_1      = "STORE"
 showInstr C_Sub_1        = "SUB"
-showInstr (C_Var_1 n i t) = (showName n) ++ "  TAM " ++ (show i)
+showInstr (C_Var_1 n i _) = (showName n) ++ "  TAM " ++ (show i)
 
 
 showName (C_Ident_1 n) = show n

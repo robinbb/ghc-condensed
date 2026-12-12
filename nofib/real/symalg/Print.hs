@@ -38,11 +38,11 @@ printExp :: Int -> BasicExp -> Env -> String
 printExp p (Func name args) env =
 		case opname of
 		    ""	-> name++"("++(printArgs args env)++")"
-		    (x:xs) -> printOp p opname args env
+		    (_:_) -> printOp p opname args env
 		where
 		    opname = case args of
-				[arg1,arg2] -> toOp name
-				[arg] 	    -> toOp1 name
+				[_,_] -> toOp name
+				[_] 	    -> toOp1 name
 				_	    -> ""
 printExp _ (Numb n) env = mybasicNumber2str n (getPrec env)
 printExp _ (Var s) _ = s
@@ -89,7 +89,7 @@ printEnv :: Env -> Env -> String
 printEnv [] _ = ""
 printEnv (e:es) env = pEnv e env ++ (printEnv es env)
 	where
-		pEnv e@(str, bexp) env =
+		pEnv (str, bexp) env =
 			str++"\t"++(printBasicExp bexp env)++"\n"
 
 mybasicNumber2str :: BasicNumber -> Integer -> String

@@ -46,7 +46,7 @@ data Cxt = Cxt {ambient::Color, lights::[Light], object::Object, depth::Int}
 
 render :: (Matrix,Matrix) -> Color -> [Light] -> Object -> Int ->
           Radian -> Int -> Int -> String -> IO ()
-render (m,m') amb ls obj dep fov wid ht file
+render (m,m') amb ls obj dep fov wid ht _
   = do { debugging
        ; putStrLn (showBitmap' wid ht pixels)
        }
@@ -201,9 +201,9 @@ castRay ray p
   = case intersectRayWithObject ray p of
     (True, _, _)                     -> Nothing -- eye is inside
     (False, [], _)                   -> Nothing -- eye is inside
-    (False, (0, b, _) : _, _)        -> Nothing -- eye is inside
-    (False, (i, False, _) : _, _)    -> Nothing -- eye is inside
-    (False, (t, b, (s, p0)) : _, _)     ->
+    (False, (0, _, _) : _, _)        -> Nothing -- eye is inside
+    (False, (_, False, _) : _, _)    -> Nothing -- eye is inside
+    (False, (t, _, (s, p0)) : _, _)     ->
         let (v, prop) = surface s p0 in
             Just (offsetToPoint ray t, v, prop)
 
@@ -211,15 +211,15 @@ intersects ray p
   = case intersectRayWithObject ray p of
     (True, _, _)                  -> False
     (False, [], _)                -> False
-    (False, (0, b, _) : _, _)     -> False
-    (False, (i, False, _) : _, _) -> False
-    (False, (i, b, _) : _, _)     -> True
+    (False, (0, _, _) : _, _)     -> False
+    (False, (_, False, _) : _, _) -> False
+    (False, (_, _, _) : _, _)     -> True
 
 intersectWithin :: Ray -> Object -> Bool
 intersectWithin ray p
   = case intersectRayWithObject ray p of
     (True, _, _)                  -> False -- eye is inside
     (False, [], _)                -> False -- eye is inside
-    (False, (0, b, _) : _, _)     -> False -- eye is inside
-    (False, (i, False, _) : _, _) -> False -- eye is inside
-    (False, (t, b, _) : _, _)     -> t < 1.0
+    (False, (0, _, _) : _, _)     -> False -- eye is inside
+    (False, (_, False, _) : _, _) -> False -- eye is inside
+    (False, (t, _, _) : _, _)     -> t < 1.0

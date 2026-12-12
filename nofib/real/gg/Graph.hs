@@ -78,7 +78,7 @@ dokeys left keys = concat (map2 format (places 0) keys)
 	places n | n == no = []
 	places n = (Pt (n*no) (-17)):places (n+1)
 
-showActive t f =
+showActive _ f =
 		setfont "LARGE" ++ moveto (Pt 10 16) ++ cjustify (show f) ++
 		setfont "SMALL" ++ moveto (Pt 10 12) ++ cjustify "PE(s)" ++ stroke ++
 		setfont "SMALL" ++ moveto (Pt 10 8) ++ cjustify "displayed" ++ stroke ++
@@ -93,7 +93,7 @@ showUsed _ _ = error "showUsed: unexpected arguments"
 
 dopes left pes = concat (map2 format (places 0) pes)
         where
-        format pt@(Pt x y) (font,tex) = setfont font ++ moveto pt  ++ text tex ++ stroke
+        format pt@(Pt _ _) (font,tex) = setfont font ++ moveto pt  ++ text tex ++ stroke
         no=left `div` ((length pes*2)+1)
 	f x = (no*((x*2)+1)) + 27
         places n | n>2*no = []
@@ -101,7 +101,7 @@ dopes left pes = concat (map2 format (places 0) pes)
 
 
 
-checkPEs pes [] = True
+checkPEs _ [] = True
 checkPEs pes (p:ps) | elem p pes = checkPEs pes ps
 		    | otherwise = error ("Attempt to gather information from inactive PE - "++ showPE p)
 

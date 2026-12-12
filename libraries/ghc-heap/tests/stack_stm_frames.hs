@@ -20,7 +20,7 @@ import TestUtils
 
 main :: IO ()
 main = do
-  (stackSnapshot, decodedStack) <-
+  (_, decodedStack) <-
     atomically $
       catchSTM @SomeException (unsafeIOToSTM getDecodedStack) throwSTM
 

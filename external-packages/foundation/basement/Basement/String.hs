@@ -1333,7 +1333,7 @@ decimalDigitsPtr startAcc ptr !endOfs !startOfs = loop startAcc startOfs
 
 -- | Convert a 'String' 'Char' by 'Char' using a case mapping function.
 caseConvert :: (Char7 -> Char7) -> (Char -> CM) -> String -> String
-caseConvert opASCII op s@(String arr) = runST $ do
+caseConvert opASCII op (String arr) = runST $ do
   mba <- MBLK.new iLen
   nL <- C.onBackendPrim
         (\blk  -> go mba blk (Offset 0) start)

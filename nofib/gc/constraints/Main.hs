@@ -36,14 +36,14 @@ data CSP = CSP { vars, vals :: Int, rel :: Relation }
 type State = [Assign]
 
 level :: Assign -> Var
-level (var := val) = var
+level (var := _) = var
 
 value :: Assign -> Value
-value (var := val) = val
+value (_ := val) = val
 
 maxLevel :: State -> Var
 maxLevel [] = 0
-maxLevel ((var := val):_) = var
+maxLevel ((var := _):_) = var
 
 complete :: CSP -> State -> Bool
 complete CSP{vars=vars} s = maxLevel s == vars
@@ -112,7 +112,7 @@ mkTree CSP{vars=vars,vals=vals} = initTree next []
 data Maybe a = Just a | Nothing deriving Eq
 
 earliestInconsistency :: CSP -> State -> Maybe (Var,Var)
-earliestInconsistency CSP{rel=rel} [] = Nothing
+earliestInconsistency CSP{rel=_} [] = Nothing
 earliestInconsistency CSP{rel=rel} (a:as) =
         case filter (not . rel a) (reverse as) of
           [] -> Nothing
@@ -134,7 +134,7 @@ btsolver0 csp =
 data ConflictSet = Known [Var] | Unknown deriving Eq
 
 knownConflict :: ConflictSet -> Bool
-knownConflict (Known (a:as)) = True
+knownConflict (Known (_:_)) = True
 knownConflict _              = False
 
 knownSolution :: ConflictSet -> Bool
@@ -190,7 +190,7 @@ random n = (a * n + c) -- mod m
         c = a
 
 randomList :: Int -> [a] -> [a]
-randomList i as = map snd (sortBy (\(a,b) (c,d) -> compare a c) (zip (randoms i) as))
+randomList i as = map snd (sortBy (\(a,_) (c,_) -> compare a c) (zip (randoms i) as))
 
 -------------------------
 -- Figure 8. Backmarking.
@@ -203,15 +203,15 @@ bm :: Labeler
 bm csp = mapTree fst . lookupCache csp . cacheChecks csp (emptyTable csp)
 
 emptyTable :: CSP -> Table
-emptyTable CSP{vars=vars,vals=vals} = []:[[Unknown | m <- [1..vals]] | n <- [1..vars]]
+emptyTable CSP{vars=vars,vals=vals} = []:[[Unknown | _ <- [1..vals]] | _ <- [1..vars]]
 
 cacheChecks :: CSP -> Table -> Transform State (State, Table)
 cacheChecks csp tbl (Node s cs) =
   Node (s, tbl) (map (cacheChecks csp (fillTable s csp (maybe (error "tail: empty list") NE.tail (NE.nonEmpty tbl)))) cs)
 
 fillTable :: State -> CSP -> Table -> Table
-fillTable [] csp tbl = tbl
-fillTable ((var' := val'):as) CSP{vars=vars,vals=vals,rel=rel} tbl =
+fillTable [] _ tbl = tbl
+fillTable ((var' := val'):_) CSP{vars=vars,vals=vals,rel=rel} tbl =
     zipWith (zipWith f) tbl [[(var,val) | val <- [1..vals]] | var <- [var'+1..vars]]
           where f cs (var,val) = if cs == Unknown && not (rel (var' := val') (var := val)) then
                                    Known [var',var]
@@ -235,7 +235,7 @@ bjbt' :: Labeler
 bjbt' csp = bj' csp . bt csp
 
 bj :: CSP -> Transform (State, ConflictSet) (State, ConflictSet)
-bj csp = foldTree f
+bj _ = foldTree f
   where f (a, Known cs) chs = Node (a,Known cs) chs
         f (a, Unknown)  chs = Node (a,Known cs') chs
           where cs' = combine (map label chs) []
@@ -247,7 +247,7 @@ combine ((s, Known cs):css) acc =
 combine _ _ = error "combine: unexpected arguments"
 
 bj' :: CSP -> Transform (State, ConflictSet) (State, ConflictSet)
-bj' csp = foldTree f
+bj' _ = foldTree f
   where f (a, Known cs) chs = Node (a,Known cs) chs
         f (a, Unknown) chs = if knownConflict cs' then Node (a,cs') [] else Node (a,cs') chs
            where cs' = Known (combine (map label chs) [])
@@ -265,7 +265,7 @@ collect (Known cs:css) = cs `union` (collect css)
 collect _ = error "collect: unexpected argument"
 
 domainWipeOut :: CSP -> Transform ((State, ConflictSet), Table) (State, ConflictSet)
-domainWipeOut CSP{vars=vars} t = mapTree f t
+domainWipeOut CSP{vars=_} t = mapTree f t
   where f ((as, cs), tbl) = (as, cs')
           where wipedDomains = ([vs | vs <- tbl, all (knownConflict) vs])
                 cs' = if null wipedDomains then cs else Known (collect (maybe (error "head: empty list") NE.head (NE.nonEmpty wipedDomains)))

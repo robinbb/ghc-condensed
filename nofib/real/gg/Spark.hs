@@ -44,7 +44,7 @@ processSparks extractors ((c,u,r,l),graphmax,_) s@(Sp n c' u' r' l')
 makeTrace fs n s = T n (f fs)
 	where
 	f [] = []
-	f ex@(e:es) = sum (pam ex s):f es
+	f ex@(_:es) = sum (pam ex s):f es
 
 
 type State = ((Int,Int,Int,Int),Int,Int)

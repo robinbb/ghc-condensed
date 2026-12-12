@@ -1,9 +1,4 @@
-{-# OPTIONS_GHC -Wunused-matches #-}
+{-# OPTIONS_GHC -Wmissing-signatures #-}
 module A where
 
-import Prelude (fromInteger)
-
-import Data.Int (Int)
-
-unusedMatches :: Int -> Int
-unusedMatches x = 0
+noSignature = ()

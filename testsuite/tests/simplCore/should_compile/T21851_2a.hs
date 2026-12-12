@@ -11,10 +11,10 @@ import Prelude (Num((-)))
 
 f :: (Num a, Show b) => a -> b -> String
 {-# NOINLINE f #-}
-f x y = "no"
+f _ _ = "no"
 {-# RULES "wombat"  f = wombat #-}
 
 wombat :: Show b => Int -> b -> String
 {-# INLINEABLE wombat #-}
-wombat 0 y = ""
+wombat 0 _ = ""
 wombat n y = show y ++ wombat (n-1) y

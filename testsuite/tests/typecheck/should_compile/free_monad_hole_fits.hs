@@ -22,4 +22,4 @@ instance Functor f => Applicative (Free f) where
 instance Applicative f => Monad (Free f) where
     Pure a >>= f = f a
       -- Should suggest ((=<< (_ :: a -> Free f b))
-    Free f >>= g = Free (fmap _a f)
+    Free f >>= _g = Free (fmap _a f)

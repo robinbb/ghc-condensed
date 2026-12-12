@@ -6,4 +6,4 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 infix 6 |-
 
-ps  |-  q:qs   = undefined
+_ps  |-  _q:_qs   = undefined

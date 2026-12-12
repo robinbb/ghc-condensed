@@ -27,12 +27,12 @@ g x = let y = let z = odd x in (z,z) in f y
 -- This in turn allows us to eta-reduce `(\a b -> f a b)` to `f` (not tested,
 -- but there's T20040 which tests an even more complicated case).
 myfoldl :: (a -> b -> a) -> a -> [b] -> a
-myfoldl f z [] = z
+myfoldl _f z [] = z
 myfoldl f !z (x:xs) = myfoldl (\a b -> f a b) (f z x) xs
 
 -- | Should put demand `LC(L,C(1,L))` on `f`
 blah :: (Int -> Int -> Int) -> Int -> Int
-blah f 0 = 0
+blah _f 0 = 0
 blah f 1 = f `seq` 1
 blah f x = f (x+1) (x+2) + f (x+3) (x+4)
 {-# NOINLINE blah #-}
@@ -43,7 +43,7 @@ do_blah f = blah (\a b -> f a b) 1
 
 -- | Should put demand `MP(ML,ML)` on `p`, not `MP(L,L)`.
 h :: (Int, Int) -> Int -> Int
-h p 0 = 0
+h _ 0 = 0
 h p 1 = fst p
 h p y = snd p + y
 {-# NOINLINE h #-}
@@ -92,38 +92,38 @@ j p = fst' p + snd' p
 -- A few examples from a call between Simon and me
 
 call1 :: (Bool,Bool) -> (Bool, Bool)
-call1 x = (x `seq` case x of (a,b) -> a, True)
+call1 x = (x `seq` case x of (a,_) -> a, True)
 --  call1 :: <MP(1L,A)>
 -- x may not be evald at all, but
 --   if `x` is evaluated at all, then
 --   then `a` is evaluated exactly once (in total)
 
 call2 :: (Bool,Bool) -> (Bool, Bool)
-call2 x = (x `seq` case x of (a,b) -> a, case x of (a,b) -> a)
+call2 x = (x `seq` case x of (a,_) -> a, case x of (a,_) -> a)
 --  call2 :: LP(SL,A)
 -- If x is evaluated, then `a` is (in total) evaluated
 -- maybe as much as twice
 
 call3 :: (Bool,Bool) -> (Bool, ())
-call3 x = (x `seq` case x of (a,b) -> a, x `seq` ())
+call3 x = (x `seq` case x of (a,_) -> a, x `seq` ())
 --  call3 :: LP(ML,A)
 -- If x is evaluated, then `a` may not be evaluated at all.
 
 call4 :: (Bool,Bool) -> Bool -> (Bool, Bool)
-call4 x y = y `seq` (case x of (a,b) -> a, True)
+call4 x y = y `seq` (case x of (a,_) -> a, True)
 --  call4 :: <MP(1L,A)><1A>
 -- What is demand on x in (call4 x x)?
 -- NOT SP(1L,A)!!
 
 call5 :: (Bool,Bool) -> Bool -> (Bool, ())
-call5 x y = (case x of (a,b) -> a, y `seq` ())
+call5 x y = (case x of (a,_) -> a, y `seq` ())
 --  call5 :: <MP(1L,A)><MA>
 -- What is demand on x in `snd (call5 x x)`?
 -- Not LP(1L,A)!!  call5 might evaluate second argument but not first
 -- Lub because we might evaluate one OR the other.
 
 call6 :: (Int,Int) -> (Int,Int) -> Bool -> Int
-call6 x y True  = 42
+call6 _ _ True  = 42
 call6 x y False = case y of (a, _) -> case x of (b, _) -> a + b
 --  call6 :: <MP(1L)><MP(1L)><1L>
 -- What is demand on x in `call6 x x`?

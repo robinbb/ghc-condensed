@@ -1,6 +1,5 @@
 -- TODO: knock out these warnings
 {-# OPTIONS_GHC -fno-warn-name-shadowing #-}
-{-# OPTIONS_GHC -fno-warn-unused-matches #-}
 {-# OPTIONS_GHC -fno-warn-type-defaults #-}
 {-# OPTIONS_GHC -fno-warn-missing-signatures #-}
 
@@ -66,13 +65,13 @@ run = fmap eval . fst . parse
 -- S x y z = (x z) (y z)
 eval :: SKI -> SKI
 eval (I :$ x)               = eval x
-eval ((K :$ x) :$ y)        = eval x
+eval ((K :$ x) :$ _)        = eval x
 eval (((S :$ x) :$ y :$ z)) = eval (eval (x :$ z) :$ eval (y :$ z))
 eval (E e :$ E e')          = E (unsafeRunQ[|$(return e) $(return e')|])
 eval (x :$ y)               = eval0 ((eval x) :$ (eval y))
 eval  x                     = x
 eval0 (I :$ x)               = eval x
-eval0 ((K :$ x) :$ y)        = eval x
+eval0 ((K :$ x) :$ _)        = eval x
 eval0 (((S :$ x) :$ y :$ z)) = eval (eval (x :$ z) :$ eval (y :$ z))
 eval0 (E e :$ E e')          = E (unsafeRunQ[|$(return e) $(return e')|])
 eval0  x                     = x
@@ -102,9 +101,9 @@ liftSKI a     = go a
         go (x:$y) = [|$(go x) :$ $(go y)|]
 
 instance Show SKI where
-        showsPrec p (S) = showString "S"
-        showsPrec p (K) = showString "K"
-        showsPrec p (I) = showString "I"
+        showsPrec _ (S) = showString "S"
+        showsPrec _ (K) = showString "K"
+        showsPrec _ (I) = showString "I"
         showsPrec p (E x1)
           = showParen (p > 10)
               (showString (render (ppDoc x1)))

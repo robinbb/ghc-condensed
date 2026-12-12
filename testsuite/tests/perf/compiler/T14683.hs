@@ -906,11 +906,11 @@ happy_n_nonterms = 101 :: Int
 
 happyReduce_1 = happyReduce 6# 0# happyReduction_1
 happyReduction_1 (happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOutTok happy_x_2 of { (TokenSym happy_var_2) ->
         case happyOut4 happy_x_4 of { happy_var_4 ->
@@ -921,7 +921,7 @@ happyReduction_1 (happy_x_6 `HappyStk`
 
 happyReduce_2 = happySpecReduce_3  0# happyReduction_2
 happyReduction_2 happy_x_3
-        happy_x_2
+        _
         happy_x_1
          =  case happyOut4 happy_x_1 of { happy_var_1 ->
         case happyOut4 happy_x_3 of { happy_var_3 ->
@@ -931,7 +931,7 @@ happyReduction_2 happy_x_3
 
 happyReduce_3 = happySpecReduce_3  0# happyReduction_3
 happyReduction_3 happy_x_3
-        happy_x_2
+        _
         happy_x_1
          =  case happyOut4 happy_x_1 of { happy_var_1 ->
         case happyOut4 happy_x_3 of { happy_var_3 ->
@@ -941,7 +941,7 @@ happyReduction_3 happy_x_3
 
 happyReduce_4 = happySpecReduce_3  0# happyReduction_4
 happyReduction_4 happy_x_3
-        happy_x_2
+        _
         happy_x_1
          =  case happyOut4 happy_x_1 of { happy_var_1 ->
         case happyOut4 happy_x_3 of { happy_var_3 ->
@@ -951,7 +951,7 @@ happyReduction_4 happy_x_3
 
 happyReduce_5 = happySpecReduce_3  0# happyReduction_5
 happyReduction_5 happy_x_3
-        happy_x_2
+        _
         happy_x_1
          =  case happyOut4 happy_x_1 of { happy_var_1 ->
         case happyOut4 happy_x_3 of { happy_var_3 ->
@@ -960,9 +960,9 @@ happyReduction_5 happy_x_3
         )}}
 
 happyReduce_6 = happySpecReduce_3  0# happyReduction_6
-happyReduction_6 happy_x_3
+happyReduction_6 _
         happy_x_2
-        happy_x_1
+        _
          =  case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn4
                  (happy_var_2
@@ -970,7 +970,7 @@ happyReduction_6 happy_x_3
 
 happyReduce_7 = happySpecReduce_2  0# happyReduction_7
 happyReduction_7 happy_x_2
-        happy_x_1
+        _
          =  case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn4
                  (Negate happy_var_2
@@ -1691,19 +1691,19 @@ happyReduction_109 happy_x_1
         )}
 
 happyReduce_110 = happySpecReduce_3  1# happyReduction_110
-happyReduction_110 happy_x_3
+happyReduction_110 _
         happy_x_2
-        happy_x_1
+        _
          =  case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn5
                  (Dummy happy_var_2
         )}
 
 happyReduce_111 = happyReduce 4# 2# happyReduction_111
-happyReduction_111 (happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_111 (_ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn6
@@ -1711,11 +1711,11 @@ happyReduction_111 (happy_x_4 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_112 = happyReduce 5# 3# happyReduction_112
-happyReduction_112 (happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_112 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn7
@@ -1723,12 +1723,12 @@ happyReduction_112 (happy_x_5 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_113 = happyReduce 6# 4# happyReduction_113
-happyReduction_113 (happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_113 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn8
@@ -1736,13 +1736,13 @@ happyReduction_113 (happy_x_6 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_114 = happyReduce 7# 5# happyReduction_114
-happyReduction_114 (happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_114 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn9
@@ -1750,14 +1750,14 @@ happyReduction_114 (happy_x_7 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_115 = happyReduce 8# 6# happyReduction_115
-happyReduction_115 (happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_115 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn10
@@ -1765,15 +1765,15 @@ happyReduction_115 (happy_x_8 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_116 = happyReduce 9# 7# happyReduction_116
-happyReduction_116 (happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_116 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn11
@@ -1781,16 +1781,16 @@ happyReduction_116 (happy_x_9 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_117 = happyReduce 10# 8# happyReduction_117
-happyReduction_117 (happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_117 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn12
@@ -1798,17 +1798,17 @@ happyReduction_117 (happy_x_10 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_118 = happyReduce 11# 9# happyReduction_118
-happyReduction_118 (happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_118 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn13
@@ -1816,18 +1816,18 @@ happyReduction_118 (happy_x_11 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_119 = happyReduce 12# 10# happyReduction_119
-happyReduction_119 (happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_119 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn14
@@ -1835,19 +1835,19 @@ happyReduction_119 (happy_x_12 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_120 = happyReduce 13# 11# happyReduction_120
-happyReduction_120 (happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_120 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn15
@@ -1855,20 +1855,20 @@ happyReduction_120 (happy_x_13 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_121 = happyReduce 14# 12# happyReduction_121
-happyReduction_121 (happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_121 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn16
@@ -1876,21 +1876,21 @@ happyReduction_121 (happy_x_14 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_122 = happyReduce 15# 13# happyReduction_122
-happyReduction_122 (happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_122 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn17
@@ -1898,22 +1898,22 @@ happyReduction_122 (happy_x_15 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_123 = happyReduce 16# 14# happyReduction_123
-happyReduction_123 (happy_x_16 `HappyStk`
-        happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_123 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn18
@@ -1921,23 +1921,23 @@ happyReduction_123 (happy_x_16 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_124 = happyReduce 17# 15# happyReduction_124
-happyReduction_124 (happy_x_17 `HappyStk`
-        happy_x_16 `HappyStk`
-        happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_124 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn19
@@ -1945,24 +1945,24 @@ happyReduction_124 (happy_x_17 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_125 = happyReduce 18# 16# happyReduction_125
-happyReduction_125 (happy_x_18 `HappyStk`
-        happy_x_17 `HappyStk`
-        happy_x_16 `HappyStk`
-        happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_125 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn20
@@ -1970,25 +1970,25 @@ happyReduction_125 (happy_x_18 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_126 = happyReduce 19# 17# happyReduction_126
-happyReduction_126 (happy_x_19 `HappyStk`
-        happy_x_18 `HappyStk`
-        happy_x_17 `HappyStk`
-        happy_x_16 `HappyStk`
-        happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_126 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn21
@@ -1996,26 +1996,26 @@ happyReduction_126 (happy_x_19 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_127 = happyReduce 20# 18# happyReduction_127
-happyReduction_127 (happy_x_20 `HappyStk`
-        happy_x_19 `HappyStk`
-        happy_x_18 `HappyStk`
-        happy_x_17 `HappyStk`
-        happy_x_16 `HappyStk`
-        happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_127 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn22
@@ -2023,27 +2023,27 @@ happyReduction_127 (happy_x_20 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_128 = happyReduce 21# 19# happyReduction_128
-happyReduction_128 (happy_x_21 `HappyStk`
-        happy_x_20 `HappyStk`
-        happy_x_19 `HappyStk`
-        happy_x_18 `HappyStk`
-        happy_x_17 `HappyStk`
-        happy_x_16 `HappyStk`
-        happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_128 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn23
@@ -2051,28 +2051,28 @@ happyReduction_128 (happy_x_21 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_129 = happyReduce 22# 20# happyReduction_129
-happyReduction_129 (happy_x_22 `HappyStk`
-        happy_x_21 `HappyStk`
-        happy_x_20 `HappyStk`
-        happy_x_19 `HappyStk`
-        happy_x_18 `HappyStk`
-        happy_x_17 `HappyStk`
-        happy_x_16 `HappyStk`
-        happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_129 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn24
@@ -2080,10 +2080,10 @@ happyReduction_129 (happy_x_22 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_130 = happyReduce 4# 21# happyReduction_130
-happyReduction_130 (happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_130 (_ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn25
@@ -2091,11 +2091,11 @@ happyReduction_130 (happy_x_4 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_131 = happyReduce 5# 22# happyReduction_131
-happyReduction_131 (happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_131 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn26
@@ -2103,12 +2103,12 @@ happyReduction_131 (happy_x_5 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_132 = happyReduce 6# 23# happyReduction_132
-happyReduction_132 (happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_132 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn27
@@ -2116,13 +2116,13 @@ happyReduction_132 (happy_x_6 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_133 = happyReduce 7# 24# happyReduction_133
-happyReduction_133 (happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_133 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn28
@@ -2130,14 +2130,14 @@ happyReduction_133 (happy_x_7 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_134 = happyReduce 8# 25# happyReduction_134
-happyReduction_134 (happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_134 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn29
@@ -2145,15 +2145,15 @@ happyReduction_134 (happy_x_8 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_135 = happyReduce 9# 26# happyReduction_135
-happyReduction_135 (happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_135 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn30
@@ -2161,16 +2161,16 @@ happyReduction_135 (happy_x_9 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_136 = happyReduce 10# 27# happyReduction_136
-happyReduction_136 (happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_136 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn31
@@ -2178,17 +2178,17 @@ happyReduction_136 (happy_x_10 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_137 = happyReduce 11# 28# happyReduction_137
-happyReduction_137 (happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_137 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn32
@@ -2196,18 +2196,18 @@ happyReduction_137 (happy_x_11 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_138 = happyReduce 12# 29# happyReduction_138
-happyReduction_138 (happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_138 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn33
@@ -2215,19 +2215,19 @@ happyReduction_138 (happy_x_12 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_139 = happyReduce 13# 30# happyReduction_139
-happyReduction_139 (happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_139 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn34
@@ -2235,20 +2235,20 @@ happyReduction_139 (happy_x_13 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_140 = happyReduce 14# 31# happyReduction_140
-happyReduction_140 (happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_140 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn35
@@ -2256,21 +2256,21 @@ happyReduction_140 (happy_x_14 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_141 = happyReduce 15# 32# happyReduction_141
-happyReduction_141 (happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_141 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn36
@@ -2278,22 +2278,22 @@ happyReduction_141 (happy_x_15 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_142 = happyReduce 16# 33# happyReduction_142
-happyReduction_142 (happy_x_16 `HappyStk`
-        happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_142 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn37
@@ -2301,23 +2301,23 @@ happyReduction_142 (happy_x_16 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_143 = happyReduce 17# 34# happyReduction_143
-happyReduction_143 (happy_x_17 `HappyStk`
-        happy_x_16 `HappyStk`
-        happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_143 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn38
@@ -2325,24 +2325,24 @@ happyReduction_143 (happy_x_17 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_144 = happyReduce 18# 35# happyReduction_144
-happyReduction_144 (happy_x_18 `HappyStk`
-        happy_x_17 `HappyStk`
-        happy_x_16 `HappyStk`
-        happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_144 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn39
@@ -2350,25 +2350,25 @@ happyReduction_144 (happy_x_18 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_145 = happyReduce 19# 36# happyReduction_145
-happyReduction_145 (happy_x_19 `HappyStk`
-        happy_x_18 `HappyStk`
-        happy_x_17 `HappyStk`
-        happy_x_16 `HappyStk`
-        happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_145 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn40
@@ -2376,26 +2376,26 @@ happyReduction_145 (happy_x_19 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_146 = happyReduce 20# 37# happyReduction_146
-happyReduction_146 (happy_x_20 `HappyStk`
-        happy_x_19 `HappyStk`
-        happy_x_18 `HappyStk`
-        happy_x_17 `HappyStk`
-        happy_x_16 `HappyStk`
-        happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_146 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn41
@@ -2403,27 +2403,27 @@ happyReduction_146 (happy_x_20 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_147 = happyReduce 21# 38# happyReduction_147
-happyReduction_147 (happy_x_21 `HappyStk`
-        happy_x_20 `HappyStk`
-        happy_x_19 `HappyStk`
-        happy_x_18 `HappyStk`
-        happy_x_17 `HappyStk`
-        happy_x_16 `HappyStk`
-        happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_147 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn42
@@ -2431,28 +2431,28 @@ happyReduction_147 (happy_x_21 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_148 = happyReduce 22# 39# happyReduction_148
-happyReduction_148 (happy_x_22 `HappyStk`
-        happy_x_21 `HappyStk`
-        happy_x_20 `HappyStk`
-        happy_x_19 `HappyStk`
-        happy_x_18 `HappyStk`
-        happy_x_17 `HappyStk`
-        happy_x_16 `HappyStk`
-        happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_148 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn43
@@ -2460,29 +2460,29 @@ happyReduction_148 (happy_x_22 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_149 = happyReduce 23# 40# happyReduction_149
-happyReduction_149 (happy_x_23 `HappyStk`
-        happy_x_22 `HappyStk`
-        happy_x_21 `HappyStk`
-        happy_x_20 `HappyStk`
-        happy_x_19 `HappyStk`
-        happy_x_18 `HappyStk`
-        happy_x_17 `HappyStk`
-        happy_x_16 `HappyStk`
-        happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_149 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn44
@@ -2490,19 +2490,19 @@ happyReduction_149 (happy_x_23 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_150 = happySpecReduce_3  41# happyReduction_150
-happyReduction_150 happy_x_3
+happyReduction_150 _
         happy_x_2
-        happy_x_1
+        _
          =  case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn45
                  (Dummy happy_var_2
         )}
 
 happyReduce_151 = happyReduce 4# 42# happyReduction_151
-happyReduction_151 (happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_151 (_ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn46
@@ -2510,11 +2510,11 @@ happyReduction_151 (happy_x_4 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_152 = happyReduce 5# 43# happyReduction_152
-happyReduction_152 (happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_152 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn47
@@ -2522,12 +2522,12 @@ happyReduction_152 (happy_x_5 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_153 = happyReduce 6# 44# happyReduction_153
-happyReduction_153 (happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_153 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn48
@@ -2535,13 +2535,13 @@ happyReduction_153 (happy_x_6 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_154 = happyReduce 7# 45# happyReduction_154
-happyReduction_154 (happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_154 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn49
@@ -2549,14 +2549,14 @@ happyReduction_154 (happy_x_7 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_155 = happyReduce 8# 46# happyReduction_155
-happyReduction_155 (happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_155 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn50
@@ -2564,15 +2564,15 @@ happyReduction_155 (happy_x_8 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_156 = happyReduce 9# 47# happyReduction_156
-happyReduction_156 (happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_156 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn51
@@ -2580,16 +2580,16 @@ happyReduction_156 (happy_x_9 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_157 = happyReduce 10# 48# happyReduction_157
-happyReduction_157 (happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_157 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn52
@@ -2597,17 +2597,17 @@ happyReduction_157 (happy_x_10 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_158 = happyReduce 11# 49# happyReduction_158
-happyReduction_158 (happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_158 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn53
@@ -2615,18 +2615,18 @@ happyReduction_158 (happy_x_11 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_159 = happyReduce 12# 50# happyReduction_159
-happyReduction_159 (happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_159 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn54
@@ -2634,19 +2634,19 @@ happyReduction_159 (happy_x_12 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_160 = happyReduce 13# 51# happyReduction_160
-happyReduction_160 (happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_160 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn55
@@ -2654,20 +2654,20 @@ happyReduction_160 (happy_x_13 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_161 = happyReduce 14# 52# happyReduction_161
-happyReduction_161 (happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_161 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn56
@@ -2675,21 +2675,21 @@ happyReduction_161 (happy_x_14 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_162 = happyReduce 15# 53# happyReduction_162
-happyReduction_162 (happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_162 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn57
@@ -2697,22 +2697,22 @@ happyReduction_162 (happy_x_15 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_163 = happyReduce 16# 54# happyReduction_163
-happyReduction_163 (happy_x_16 `HappyStk`
-        happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_163 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn58
@@ -2720,23 +2720,23 @@ happyReduction_163 (happy_x_16 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_164 = happyReduce 17# 55# happyReduction_164
-happyReduction_164 (happy_x_17 `HappyStk`
-        happy_x_16 `HappyStk`
-        happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_164 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn59
@@ -2744,24 +2744,24 @@ happyReduction_164 (happy_x_17 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_165 = happyReduce 18# 56# happyReduction_165
-happyReduction_165 (happy_x_18 `HappyStk`
-        happy_x_17 `HappyStk`
-        happy_x_16 `HappyStk`
-        happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_165 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn60
@@ -2769,25 +2769,25 @@ happyReduction_165 (happy_x_18 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_166 = happyReduce 19# 57# happyReduction_166
-happyReduction_166 (happy_x_19 `HappyStk`
-        happy_x_18 `HappyStk`
-        happy_x_17 `HappyStk`
-        happy_x_16 `HappyStk`
-        happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_166 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn61
@@ -2795,26 +2795,26 @@ happyReduction_166 (happy_x_19 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_167 = happyReduce 20# 58# happyReduction_167
-happyReduction_167 (happy_x_20 `HappyStk`
-        happy_x_19 `HappyStk`
-        happy_x_18 `HappyStk`
-        happy_x_17 `HappyStk`
-        happy_x_16 `HappyStk`
-        happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_167 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn62
@@ -2822,27 +2822,27 @@ happyReduction_167 (happy_x_20 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_168 = happyReduce 21# 59# happyReduction_168
-happyReduction_168 (happy_x_21 `HappyStk`
-        happy_x_20 `HappyStk`
-        happy_x_19 `HappyStk`
-        happy_x_18 `HappyStk`
-        happy_x_17 `HappyStk`
-        happy_x_16 `HappyStk`
-        happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_168 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn63
@@ -2850,28 +2850,28 @@ happyReduction_168 (happy_x_21 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_169 = happyReduce 22# 60# happyReduction_169
-happyReduction_169 (happy_x_22 `HappyStk`
-        happy_x_21 `HappyStk`
-        happy_x_20 `HappyStk`
-        happy_x_19 `HappyStk`
-        happy_x_18 `HappyStk`
-        happy_x_17 `HappyStk`
-        happy_x_16 `HappyStk`
-        happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
-        happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
+happyReduction_169 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_2 of { happy_var_2 ->
         happyIn64
@@ -2879,12 +2879,12 @@ happyReduction_169 (happy_x_22 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_170 = happyReduce 6# 61# happyReduction_170
-happyReduction_170 (happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_170 (_ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn65
@@ -2892,13 +2892,13 @@ happyReduction_170 (happy_x_6 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_171 = happyReduce 7# 62# happyReduction_171
-happyReduction_171 (happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_171 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn66
@@ -2906,14 +2906,14 @@ happyReduction_171 (happy_x_7 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_172 = happyReduce 8# 63# happyReduction_172
-happyReduction_172 (happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_172 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn67
@@ -2921,15 +2921,15 @@ happyReduction_172 (happy_x_8 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_173 = happyReduce 9# 64# happyReduction_173
-happyReduction_173 (happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_173 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn68
@@ -2937,16 +2937,16 @@ happyReduction_173 (happy_x_9 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_174 = happyReduce 10# 65# happyReduction_174
-happyReduction_174 (happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_174 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn69
@@ -2954,17 +2954,17 @@ happyReduction_174 (happy_x_10 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_175 = happyReduce 11# 66# happyReduction_175
-happyReduction_175 (happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_175 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn70
@@ -2972,18 +2972,18 @@ happyReduction_175 (happy_x_11 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_176 = happyReduce 12# 67# happyReduction_176
-happyReduction_176 (happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_176 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn71
@@ -2991,19 +2991,19 @@ happyReduction_176 (happy_x_12 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_177 = happyReduce 13# 68# happyReduction_177
-happyReduction_177 (happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_177 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn72
@@ -3011,20 +3011,20 @@ happyReduction_177 (happy_x_13 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_178 = happyReduce 14# 69# happyReduction_178
-happyReduction_178 (happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_178 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn73
@@ -3032,21 +3032,21 @@ happyReduction_178 (happy_x_14 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_179 = happyReduce 15# 70# happyReduction_179
-happyReduction_179 (happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_179 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn74
@@ -3054,12 +3054,12 @@ happyReduction_179 (happy_x_15 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_180 = happyReduce 6# 71# happyReduction_180
-happyReduction_180 (happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_180 (_ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn75
@@ -3067,13 +3067,13 @@ happyReduction_180 (happy_x_6 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_181 = happyReduce 7# 72# happyReduction_181
-happyReduction_181 (happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_181 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn76
@@ -3081,14 +3081,14 @@ happyReduction_181 (happy_x_7 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_182 = happyReduce 8# 73# happyReduction_182
-happyReduction_182 (happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_182 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn77
@@ -3096,15 +3096,15 @@ happyReduction_182 (happy_x_8 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_183 = happyReduce 9# 74# happyReduction_183
-happyReduction_183 (happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_183 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn78
@@ -3112,16 +3112,16 @@ happyReduction_183 (happy_x_9 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_184 = happyReduce 10# 75# happyReduction_184
-happyReduction_184 (happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_184 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn79
@@ -3129,17 +3129,17 @@ happyReduction_184 (happy_x_10 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_185 = happyReduce 11# 76# happyReduction_185
-happyReduction_185 (happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_185 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn80
@@ -3147,18 +3147,18 @@ happyReduction_185 (happy_x_11 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_186 = happyReduce 12# 77# happyReduction_186
-happyReduction_186 (happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_186 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn81
@@ -3166,19 +3166,19 @@ happyReduction_186 (happy_x_12 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_187 = happyReduce 13# 78# happyReduction_187
-happyReduction_187 (happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_187 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn82
@@ -3186,20 +3186,20 @@ happyReduction_187 (happy_x_13 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_188 = happyReduce 14# 79# happyReduction_188
-happyReduction_188 (happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_188 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn83
@@ -3207,21 +3207,21 @@ happyReduction_188 (happy_x_14 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_189 = happyReduce 15# 80# happyReduction_189
-happyReduction_189 (happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_189 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn84
@@ -3229,12 +3229,12 @@ happyReduction_189 (happy_x_15 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_190 = happyReduce 6# 81# happyReduction_190
-happyReduction_190 (happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_190 (_ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn85
@@ -3242,13 +3242,13 @@ happyReduction_190 (happy_x_6 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_191 = happyReduce 7# 82# happyReduction_191
-happyReduction_191 (happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_191 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn86
@@ -3256,14 +3256,14 @@ happyReduction_191 (happy_x_7 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_192 = happyReduce 8# 83# happyReduction_192
-happyReduction_192 (happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_192 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn87
@@ -3271,15 +3271,15 @@ happyReduction_192 (happy_x_8 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_193 = happyReduce 9# 84# happyReduction_193
-happyReduction_193 (happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_193 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn88
@@ -3287,16 +3287,16 @@ happyReduction_193 (happy_x_9 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_194 = happyReduce 10# 85# happyReduction_194
-happyReduction_194 (happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_194 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn89
@@ -3304,17 +3304,17 @@ happyReduction_194 (happy_x_10 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_195 = happyReduce 11# 86# happyReduction_195
-happyReduction_195 (happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_195 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn90
@@ -3322,18 +3322,18 @@ happyReduction_195 (happy_x_11 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_196 = happyReduce 12# 87# happyReduction_196
-happyReduction_196 (happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_196 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn91
@@ -3341,19 +3341,19 @@ happyReduction_196 (happy_x_12 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_197 = happyReduce 13# 88# happyReduction_197
-happyReduction_197 (happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_197 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn92
@@ -3361,20 +3361,20 @@ happyReduction_197 (happy_x_13 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_198 = happyReduce 14# 89# happyReduction_198
-happyReduction_198 (happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_198 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn93
@@ -3382,21 +3382,21 @@ happyReduction_198 (happy_x_14 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_199 = happyReduce 15# 90# happyReduction_199
-happyReduction_199 (happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_199 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn94
@@ -3404,12 +3404,12 @@ happyReduction_199 (happy_x_15 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_200 = happyReduce 6# 91# happyReduction_200
-happyReduction_200 (happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_200 (_ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn95
@@ -3417,13 +3417,13 @@ happyReduction_200 (happy_x_6 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_201 = happyReduce 7# 92# happyReduction_201
-happyReduction_201 (happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_201 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn96
@@ -3431,14 +3431,14 @@ happyReduction_201 (happy_x_7 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_202 = happyReduce 8# 93# happyReduction_202
-happyReduction_202 (happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_202 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn97
@@ -3446,15 +3446,15 @@ happyReduction_202 (happy_x_8 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_203 = happyReduce 9# 94# happyReduction_203
-happyReduction_203 (happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_203 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn98
@@ -3462,16 +3462,16 @@ happyReduction_203 (happy_x_9 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_204 = happyReduce 10# 95# happyReduction_204
-happyReduction_204 (happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_204 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn99
@@ -3479,17 +3479,17 @@ happyReduction_204 (happy_x_10 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_205 = happyReduce 11# 96# happyReduction_205
-happyReduction_205 (happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_205 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn100
@@ -3497,18 +3497,18 @@ happyReduction_205 (happy_x_11 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_206 = happyReduce 12# 97# happyReduction_206
-happyReduction_206 (happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_206 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn101
@@ -3516,19 +3516,19 @@ happyReduction_206 (happy_x_12 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_207 = happyReduce 13# 98# happyReduction_207
-happyReduction_207 (happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_207 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn102
@@ -3536,20 +3536,20 @@ happyReduction_207 (happy_x_13 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_208 = happyReduce 14# 99# happyReduction_208
-happyReduction_208 (happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_208 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn103
@@ -3557,21 +3557,21 @@ happyReduction_208 (happy_x_14 `HappyStk`
         ) `HappyStk` happyRest}
 
 happyReduce_209 = happyReduce 15# 100# happyReduction_209
-happyReduction_209 (happy_x_15 `HappyStk`
-        happy_x_14 `HappyStk`
-        happy_x_13 `HappyStk`
-        happy_x_12 `HappyStk`
-        happy_x_11 `HappyStk`
-        happy_x_10 `HappyStk`
-        happy_x_9 `HappyStk`
-        happy_x_8 `HappyStk`
-        happy_x_7 `HappyStk`
-        happy_x_6 `HappyStk`
-        happy_x_5 `HappyStk`
+happyReduction_209 (_ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happy_x_4 `HappyStk`
-        happy_x_3 `HappyStk`
-        happy_x_2 `HappyStk`
-        happy_x_1 `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
         happyRest)
          = case happyOut4 happy_x_4 of { happy_var_4 ->
         happyIn104
@@ -3586,8 +3586,8 @@ happyNewToken action sts stk (tk:tks) =
         case tk of {
         TokenLet -> cont 1#;
         TokenIn -> cont 2#;
-        TokenInt happy_dollar_dollar -> cont 3#;
-        TokenSym happy_dollar_dollar -> cont 4#;
+        TokenInt _ -> cont 3#;
+        TokenSym _ -> cont 4#;
         TokenEq -> cont 5#;
         TokenPlus -> cont 6#;
         TokenMinus -> cont 7#;
@@ -3601,7 +3601,7 @@ happyNewToken action sts stk (tk:tks) =
         TokenRRect -> cont 15#;
         }
 
-happyError_ explist 16# tk tks = happyError' (tks, explist)
+happyError_ explist 16# _ tks = happyError' (tks, explist)
 happyError_ explist _ tk tks = happyError' ((tk:tks), explist)
 
 newtype HappyIdentity a = HappyIdentity a
@@ -3624,7 +3624,7 @@ happyReturn :: () => a -> HappyIdentity a
 happyReturn = (return)
 happyThen1 m k tks = (>>=) m (\a -> k a tks)
 happyReturn1 :: () => a -> b -> HappyIdentity a
-happyReturn1 = \a tks -> (return) a
+happyReturn1 = \a _ -> (return) a
 happyError' :: () => ([(Token)], [String]) -> HappyIdentity a
 happyError' = HappyIdentity . (\(tokens, _) -> parseError tokens)
 parseCalc tks = happyRunIdentity happySomeParser where
@@ -3664,9 +3664,9 @@ happyParse start_state = happyNewToken start_state notHappyAtAll notHappyAtAll
 -- If the current token is 0#, it means we've just accepted a partial
 -- parse (a %partial parser).  We must ignore the saved token on the top of
 -- the stack in this case.
-happyAccept 0# tk st sts (_ `HappyStk` ans `HappyStk` _) =
+happyAccept 0# _ _ _ (_ `HappyStk` ans `HappyStk` _) =
         happyReturn1 ans
-happyAccept j tk st sts (HappyStk ans _) =
+happyAccept j _ st _ (HappyStk ans _) =
         (happyTcHack j (happyTcHack st)) (happyReturn1 ans)
 
 -----------------------------------------------------------------------------
@@ -3723,55 +3723,55 @@ happyShift new_state 0# tk st sts stk@(x `HappyStk` _) =
 --     trace "shifting the error token" $
      happyDoAction i tk new_state (HappyCons (st) (sts)) (stk)
 
-happyShift new_state i tk st sts stk =
+happyShift new_state _ tk st sts stk =
      happyNewToken new_state (HappyCons (st) (sts)) ((happyInTok (tk))`HappyStk`stk)
 
 -- happyReduce is specialised for the common cases.
 
-happySpecReduce_0 i fn 0# tk st sts stk
+happySpecReduce_0 _ _ 0# tk st sts stk
      = happyFail [] 0# tk st sts stk
-happySpecReduce_0 nt fn j tk st@((action)) sts stk
+happySpecReduce_0 nt fn j tk st@((_)) sts stk
      = happyGoto nt j tk st (HappyCons (st) (sts)) (fn `HappyStk` stk)
 
-happySpecReduce_1 i fn 0# tk st sts stk
+happySpecReduce_1 _ _ 0# tk st sts stk
      = happyFail [] 0# tk st sts stk
-happySpecReduce_1 nt fn j tk _ sts@((HappyCons (st@(action)) (_))) (v1`HappyStk`stk')
+happySpecReduce_1 nt fn j tk _ sts@((HappyCons (st@(_)) (_))) (v1`HappyStk`stk')
      = let r = fn v1 in
        happySeq r (happyGoto nt j tk st sts (r `HappyStk` stk'))
 
-happySpecReduce_2 i fn 0# tk st sts stk
+happySpecReduce_2 _ _ 0# tk st sts stk
      = happyFail [] 0# tk st sts stk
-happySpecReduce_2 nt fn j tk _ (HappyCons (_) (sts@((HappyCons (st@(action)) (_))))) (v1`HappyStk`v2`HappyStk`stk')
+happySpecReduce_2 nt fn j tk _ (HappyCons (_) (sts@((HappyCons (st@(_)) (_))))) (v1`HappyStk`v2`HappyStk`stk')
      = let r = fn v1 v2 in
        happySeq r (happyGoto nt j tk st sts (r `HappyStk` stk'))
 
-happySpecReduce_3 i fn 0# tk st sts stk
+happySpecReduce_3 _ _ 0# tk st sts stk
      = happyFail [] 0# tk st sts stk
-happySpecReduce_3 nt fn j tk _ (HappyCons (_) ((HappyCons (_) (sts@((HappyCons (st@(action)) (_))))))) (v1`HappyStk`v2`HappyStk`v3`HappyStk`stk')
+happySpecReduce_3 nt fn j tk _ (HappyCons (_) ((HappyCons (_) (sts@((HappyCons (st@(_)) (_))))))) (v1`HappyStk`v2`HappyStk`v3`HappyStk`stk')
      = let r = fn v1 v2 v3 in
        happySeq r (happyGoto nt j tk st sts (r `HappyStk` stk'))
 
-happyReduce k i fn 0# tk st sts stk
+happyReduce _ _ _ 0# tk st sts stk
      = happyFail [] 0# tk st sts stk
-happyReduce k nt fn j tk st sts stk
+happyReduce k nt fn j tk _ sts stk
      = case happyDrop (k Happy_GHC_Exts.-# (1# :: Happy_GHC_Exts.Int#)) sts of
-         sts1@((HappyCons (st1@(action)) (_))) ->
+         sts1@((HappyCons (st1@(_)) (_))) ->
                 let r = fn stk in  -- it doesn't hurt to always seq here...
                 happyDoSeq r (happyGoto nt j tk st1 sts1 r)
 
-happyMonadReduce k nt fn 0# tk st sts stk
+happyMonadReduce _ _ _ 0# tk st sts stk
      = happyFail [] 0# tk st sts stk
 happyMonadReduce k nt fn j tk st sts stk =
       case happyDrop k (HappyCons (st) (sts)) of
-        sts1@((HappyCons (st1@(action)) (_))) ->
+        sts1@((HappyCons (st1@(_)) (_))) ->
           let drop_stk = happyDropStk k stk in
           happyThen1 (fn stk tk) (\r -> happyGoto nt j tk st1 sts1 (r `HappyStk` drop_stk))
 
-happyMonad2Reduce k nt fn 0# tk st sts stk
+happyMonad2Reduce _ _ _ 0# tk st sts stk
      = happyFail [] 0# tk st sts stk
-happyMonad2Reduce k nt fn j tk st sts stk =
+happyMonad2Reduce k nt fn _ tk st sts stk =
       case happyDrop k (HappyCons (st) (sts)) of
-        sts1@((HappyCons (st1@(action)) (_))) ->
+        sts1@((HappyCons (st1@(_)) (_))) ->
          let drop_stk = happyDropStk k stk
 
              off = happyAdjustOffset (indexShortOffAddr happyGotoOffsets st1)
@@ -3788,7 +3788,7 @@ happyDrop 0# l = l
 happyDrop n (HappyCons (_) (t)) = happyDrop (n Happy_GHC_Exts.-# (1# :: Happy_GHC_Exts.Int#)) t
 
 happyDropStk 0# l = l
-happyDropStk n (x `HappyStk` xs) = happyDropStk (n Happy_GHC_Exts.-# (1#::Happy_GHC_Exts.Int#)) xs
+happyDropStk n (_ `HappyStk` xs) = happyDropStk (n Happy_GHC_Exts.-# (1#::Happy_GHC_Exts.Int#)) xs
 
 -----------------------------------------------------------------------------
 -- Moving to a new state after a reduction
@@ -3808,7 +3808,7 @@ happyGoto nt j tk st =
 -- Error recovery (0# is the error token)
 
 -- parse error if we are in recovery and we fail again
-happyFail explist 0# tk old_st _ stk@(x `HappyStk` _) =
+happyFail explist 0# tk _ _ (x `HappyStk` _) =
      let i = (case Happy_GHC_Exts.unsafeCoerce# x of { (Happy_GHC_Exts.I# (i)) -> i }) in
 --      trace "failing" $
         happyError_ explist i tk
@@ -3826,7 +3826,7 @@ happyFail  0# tk old_st (HappyCons ((action)) (sts))
 
 -- Enter error recovery: generate an error token,
 --                       save the old token and carry on.
-happyFail explist i tk (action) sts stk =
+happyFail _ i tk (action) sts stk =
 --      trace "entering error recovery" $
         happyDoAction 0# tk action sts ( (Happy_GHC_Exts.unsafeCoerce# (Happy_GHC_Exts.I# (i))) `HappyStk` stk)
 
@@ -3840,7 +3840,7 @@ notHappyAtAll = error "Internal Happy error\n"
 
 
 happyTcHack :: Happy_GHC_Exts.Int# -> a -> a
-happyTcHack x y = y
+happyTcHack _ y = y
 {-# INLINE happyTcHack #-}
 
 
@@ -3852,7 +3852,7 @@ happyTcHack x y = y
 
 happyDoSeq, happyDontSeq :: a -> b -> b
 happyDoSeq   a b = a `seq` b
-happyDontSeq a b = b
+happyDontSeq _ b = b
 
 -----------------------------------------------------------------------------
 -- Don't inline any functions from the template.  GHC has a nasty habit

@@ -11,7 +11,7 @@ incorrectFst :: (a,b) ⊸ a
 incorrectFst (a,_) = a
 
 incorrectFstVar :: (a,b) ⊸ a
-incorrectFstVar (a,b) = a
+incorrectFstVar (a,_b) = a
 
 incorrectFirstDup :: (a,b) ⊸ ((a,a),b)
 incorrectFirstDup (a,b) = ((a,a),b)

@@ -42,7 +42,7 @@ visit_Defs (C_Defs2_1 t_Def t_Defs_2 ) x_declsin x_env x_infun = (x_code , x_dec
       x_declsin_1 = x_declsin
       (x_code_1 , x_declscode_1 , x_declsout_1 , x_errlst_1 , x_outfun_1 , x_typeerrors_1 , x_uu_pp_1 ) = visit_Def t_Def x_declsin_1 x_env_1 x_infun_1
       (x_code_2 , x_declscode_2 , x_declsout_2 , x_errlst_2 , x_outfun_2 , x_typeerrors_2 , x_uu_pp_2 ) = visit_Defs t_Defs_2 x_declsin_2 x_env_2 x_infun_2
-visit_Defs (C_NoDefs_1 ) x_declsin x_env x_infun = (x_code , x_declscode , x_declsout , x_errlst , x_outfun , x_typeerrors , x_uu_pp )
+visit_Defs (C_NoDefs_1 ) x_declsin _ x_infun = (x_code , x_declscode , x_declsout , x_errlst , x_outfun , x_typeerrors , x_uu_pp )
   where
       x_uu_pp = (C_Empty_1 )
       x_typeerrors = ([] )
@@ -51,7 +51,7 @@ visit_Defs (C_NoDefs_1 ) x_declsin x_env x_infun = (x_code , x_declscode , x_dec
       x_declsout = x_declsin
       x_declscode = ([] )
       x_code = ([] )
-visit_Def (C_Arraydecl_1 t_Type t_Name t_INT ) x_declsin x_env x_infun = (x_code , x_declscode , x_declsout , x_errlst , x_outfun , x_typeerrors , x_uu_pp )
+visit_Def (C_Arraydecl_1 t_Type t_Name t_INT ) x_declsin _ x_infun = (x_code , x_declscode , x_declsout , x_errlst , x_outfun , x_typeerrors , x_uu_pp )
   where
       x_uu_pp = (C_Beside_1 (ppType t_Type) (C_Beside_1 (C_Text_1 " = ") (C_Beside_1 (ppName t_Name) (C_Text_1 (("["++(lrc_INTtoSTR t_INT))++"]")))))
       x_typeerrors = ([] )
@@ -108,7 +108,7 @@ visit_Def (C_Declfunc_header_novar_1 t_Type t_Name t_FormPars t_Stats ) x_declsi
       x_err_aux = (if (lrc_map_in t_Name x_declsin) then ((:) (C_E_Name_AD_1 t_Name) x_errlst_3) else x_errlst_3)
       (x_errlst_3 , x_lst_params_3 , _ ) = visit_FormPars t_FormPars
       (x_code_4 , x_declscode_4 , _ , x_errlst_4 , _ , x_typeerrors_4 , _ ) = visit_Stats t_Stats x_envi_4 x_fid_4 x_infun_4 x_nlabeli_4
-visit_Def (C_Vardecl_1 t_Type t_Name ) x_declsin x_env x_infun = (x_code , x_declscode , x_declsout , x_errlst , x_outfun , x_typeerrors , x_uu_pp )
+visit_Def (C_Vardecl_1 t_Type t_Name ) x_declsin _ x_infun = (x_code , x_declscode , x_declsout , x_errlst , x_outfun , x_typeerrors , x_uu_pp )
   where
       x_uu_pp = (C_Beside_1 (ppType t_Type) (C_Beside_1 (C_Text_1 " = ") (ppName t_Name)))
       x_typeerrors = ([] )
@@ -122,7 +122,7 @@ visit_Type (C_Chartype_1 ) = ()
 visit_Type (C_Errortype_1 ) = ()
 visit_Type (C_Inttype_1 ) = ()
 visit_Type (C_Realtype_1 ) = ()
-visit_Name (C_Ident_1 t_STR ) = ()
+visit_Name (C_Ident_1 _ ) = ()
 visit_FormPars (C_Emptyformpars_1 ) = (x_errlst , x_lst_params , x_uu_pp )
   where
       x_uu_pp = (C_Text_1 "")
@@ -140,7 +140,7 @@ visit_FormPar (C_Declformpar_1 t_Type t_Name ) = (x_one_param , x_parname , x_uu
       x_uu_pp = (C_Beside_1 (ppType t_Type) (C_Beside_1 (C_Text_1 " ") (ppName t_Name)))
       x_parname = t_Name
       x_one_param = ((:) (C_AParam_1 t_Type t_Name) ([] ))
-visit_Stats (C_Emptystat_1 ) x_envi x_fid x_infun x_nlabeli = (x_code , x_declscode , x_envo , x_errlst , x_nlabelo , x_typeerrors , x_uu_pp )
+visit_Stats (C_Emptystat_1 ) x_envi _ _ x_nlabeli = (x_code , x_declscode , x_envo , x_errlst , x_nlabelo , x_typeerrors , x_uu_pp )
   where
       x_uu_pp = (C_Empty_1 )
       x_typeerrors = ([] )
@@ -169,7 +169,7 @@ visit_Stats (C_Lststats_1 t_Stat t_Stats_2 ) x_envi x_fid x_infun x_nlabeli = (x
       x_envi_1 = x_envi
       (x_code_1 , x_declscode_1 , x_envo_1 , x_errlst_1 , x_nlabelo_1 , x_typeerrors_1 , x_uu_pp_1 ) = visit_Stat t_Stat x_envi_1 x_fid_1 x_infun_1 x_nlabeli_1 x_upw_Stats_infun_1
       (x_code_2 , x_declscode_2 , x_envo_2 , x_errlst_2 , x_nlabelo_2 , x_typeerrors_2 , x_uu_pp_2 ) = visit_Stats t_Stats_2 x_envi_2 x_fid_2 x_infun_2 x_nlabeli_2
-visit_Stat (C_ArrAssign_1 t_ArrayUse t_Exp ) x_envi x_fid x_infun x_nlabeli x_upw_Stats_infun = (x_code , x_declscode , x_envo , x_errlst , x_nlabelo , x_typeerrors , x_uu_pp )
+visit_Stat (C_ArrAssign_1 t_ArrayUse t_Exp ) x_envi x_fid _ x_nlabeli x_upw_Stats_infun = (x_code , x_declscode , x_envo , x_errlst , x_nlabelo , x_typeerrors , x_uu_pp )
   where
       x_uu_pp = (C_Beside_1 x_uu_pp_1 (C_Beside_1 (C_Text_1 "[") (C_Beside_1 x_uu_pp_2 (C_Beside_1 (C_Text_1 "] = ") x_uu_pp_2))))
       x_typeerrors = (if (typecheck x_an_1 x_type_2 x_fid x_envi) then x_typeerrors_2 else ((:) (C_E_T_DT_1 x_an_1) x_typeerrors_2))
@@ -200,7 +200,7 @@ visit_Stat (C_Assign_1 t_Name t_Exp ) x_envi x_fid x_infun x_nlabeli x_upw_Stats
       x_env_2 = x_envi
       x_typerr = (assign_InfType t_Name x_type_2 x_fid x_envi)
       (x_code_2 , x_errlst_2 , x_type_2 , x_typeerrors_2 , x_uu_pp_2 ) = visit_Exp t_Exp x_env_2 x_fid_2 x_upw_Stats_infun_2
-visit_Stat (C_Funccall_1 t_Name t_ActPars ) x_envi x_fid x_infun x_nlabeli x_upw_Stats_infun = (x_code , x_declscode , x_envo , x_errlst , x_nlabelo , x_typeerrors , x_uu_pp )
+visit_Stat (C_Funccall_1 t_Name t_ActPars ) x_envi x_fid _ x_nlabeli x_upw_Stats_infun = (x_code , x_declscode , x_envo , x_errlst , x_nlabelo , x_typeerrors , x_uu_pp )
   where
       x_uu_pp = (funccall (ppName t_Name) x_uu_pp_2)
       x_typeerrors = (checkactparams t_Name x_act_params_2 x_envi)
@@ -237,7 +237,7 @@ visit_Stat (C_If_t_e_1 t_Exp t_Stats t_Stats_2 ) x_envi x_fid x_infun x_nlabeli 
       (x_code_1 , x_errlst_1 , x_type_1 , x_typeerrors_1 , x_uu_pp_1 ) = visit_Exp t_Exp x_env_1 x_fid_1 x_upw_Stats_infun_1
       (x_code_2 , x_declscode_2 , _ , x_errlst_2 , x_nlabelo_2 , x_typeerrors_2 , x_uu_pp_2 ) = visit_Stats t_Stats x_envi_2 x_fid_2 x_infun_2 x_nlabeli_2
       (x_code_3 , x_declscode_3 , _ , x_errlst_3 , x_nlabelo_3 , x_typeerrors_3 , x_uu_pp_3 ) = visit_Stats t_Stats_2 x_envi_3 x_fid_3 x_infun_3 x_nlabeli_3
-visit_Stat (C_Input_1 t_Name ) x_envi x_fid x_infun x_nlabeli x_upw_Stats_infun = (x_code , x_declscode , x_envo , x_errlst , x_nlabelo , x_typeerrors , x_uu_pp )
+visit_Stat (C_Input_1 t_Name ) x_envi x_fid _ x_nlabeli x_upw_Stats_infun = (x_code , x_declscode , x_envo , x_errlst , x_nlabelo , x_typeerrors , x_uu_pp )
   where
       x_uu_pp = (C_Beside_1 (C_Text_1 "input ") (ppName t_Name))
       x_typeerrors = ([] )
@@ -246,7 +246,7 @@ visit_Stat (C_Input_1 t_Name ) x_envi x_fid x_infun x_nlabeli x_upw_Stats_infun 
       x_envo = x_envi
       x_declscode = ([] )
       x_code = ((:) (C_Pusha_1 t_Name x_upw_Stats_infun) ((:) (C_IIn_1 ) ((:) (C_Store_1 ) ([] ))))
-visit_Stat (C_LocalDecl_1 t_Type t_Name ) x_envi x_fid x_infun x_nlabeli x_upw_Stats_infun = (x_code , x_declscode , x_envo , x_errlst , x_nlabelo , x_typeerrors , x_uu_pp )
+visit_Stat (C_LocalDecl_1 t_Type t_Name ) x_envi _ x_infun x_nlabeli _ = (x_code , x_declscode , x_envo , x_errlst , x_nlabelo , x_typeerrors , x_uu_pp )
   where
       x_uu_pp = (C_Beside_1 (ppType t_Type) (C_Beside_1 (C_Text_1 " ") (ppName t_Name)))
       x_typeerrors = ([] )
@@ -255,7 +255,7 @@ visit_Stat (C_LocalDecl_1 t_Type t_Name ) x_envi x_fid x_infun x_nlabeli x_upw_S
       x_envo = (if (lrc_map_in t_Name x_envi) then x_envi else (lrc_map_single_update t_Name (C_Consvar_1 t_Type x_infun) x_envi))
       x_declscode = ((:) (C_Var_1 t_Name x_infun t_Type) ([] ))
       x_code = ([] )
-visit_Stat (C_Print_1 t_Exp ) x_envi x_fid x_infun x_nlabeli x_upw_Stats_infun = (x_code , x_declscode , x_envo , x_errlst , x_nlabelo , x_typeerrors , x_uu_pp )
+visit_Stat (C_Print_1 t_Exp ) x_envi x_fid _ x_nlabeli x_upw_Stats_infun = (x_code , x_declscode , x_envo , x_errlst , x_nlabelo , x_typeerrors , x_uu_pp )
   where
       x_uu_pp = (C_Beside_1 (C_Text_1 "print ") x_uu_pp_1)
       x_typeerrors = x_typeerrors_1
@@ -478,7 +478,7 @@ visit_Fac (C_ArrayConst_1 t_ArrayUse ) x_env x_fid x_upw_Stats_infun = (x_code ,
       x_fid_1 = x_fid
       x_env_1 = x_env
       (x_an_1 , x_code_1 , x_errlst_1 , x_typeerrors_1 , x_uu_pp_1 ) = visit_ArrayUse t_ArrayUse x_env_1 x_fid_1 x_upw_Stats_infun_1
-visit_Fac (C_BoolConst_1 t_BOOL ) x_env x_fid x_upw_Stats_infun = (x_code , x_errlst , x_type , x_typeerrors , x_uu_pp )
+visit_Fac (C_BoolConst_1 t_BOOL ) _ _ _ = (x_code , x_errlst , x_type , x_typeerrors , x_uu_pp )
   where
       x_uu_pp = (C_Text_1 (if t_BOOL then "true" else "false") )
       x_typeerrors = ([] )
@@ -516,21 +516,21 @@ visit_Fac (C_Funcinv_1 t_Name t_ActPars ) x_env x_fid x_upw_Stats_infun = (x_cod
       x_noerror = (lrc_map_in t_Name x_env)
       x_error = (if x_noerror then ([] ) else ((:) (C_E_Fun_ND_1 t_Name) ([] )))
       (x_act_params_2 , x_code_2 , x_errlst_2 , x_uu_pp_2 ) = visit_ActPars t_ActPars x_env_2 x_fid_2 x_upw_Stats_infun_2
-visit_Fac (C_IntConst_1 t_INT ) x_env x_fid x_upw_Stats_infun = (x_code , x_errlst , x_type , x_typeerrors , x_uu_pp )
+visit_Fac (C_IntConst_1 t_INT ) _ _ _ = (x_code , x_errlst , x_type , x_typeerrors , x_uu_pp )
   where
       x_uu_pp = (C_Text_1 (lrc_INTtoSTR t_INT))
       x_typeerrors = ([] )
       x_type = (C_Inttype_1 )
       x_errlst = ([] )
       x_code = ((:) (C_Pushi_1 t_INT) ([] ))
-visit_Fac (C_RealConst_1 t_REAL ) x_env x_fid x_upw_Stats_infun = (x_code , x_errlst , x_type , x_typeerrors , x_uu_pp )
+visit_Fac (C_RealConst_1 t_REAL ) _ _ _ = (x_code , x_errlst , x_type , x_typeerrors , x_uu_pp )
   where
       x_uu_pp = (C_Text_1 (lrc_REALtoSTR t_REAL))
       x_typeerrors = ([] )
       x_type = (C_Realtype_1 )
       x_errlst = ([] )
       x_code = ((:) (C_Pushr_1 t_REAL) ([] ))
-visit_ActPars (C_Emptyactpars_1 ) x_env x_fid x_upw_Stats_infun = (x_act_params , x_code , x_errlst , x_uu_pp )
+visit_ActPars (C_Emptyactpars_1 ) _ _ _ = (x_act_params , x_code , x_errlst , x_uu_pp )
   where
       x_uu_pp = (C_Empty_1 )
       x_errlst = ([] )
@@ -619,7 +619,7 @@ visit_PPS (C_Dup_1 t_PPS_2 t_PPS_3 ) x_frame = (x_error , x_fmts , x_maxh , x_mi
       x_l_error = (x_error_1 && x_error_2)
       (x_error_1 , x_fmts_1 , x_maxh_1 , x_minll_1 , x_minw_1 ) = visit_PPS t_PPS_2 x_frame_1
       (x_error_2 , x_fmts_2 , x_maxh_2 , x_minll_2 , x_minw_2 ) = visit_PPS t_PPS_3 x_frame_2
-visit_PPS (C_Empty_1 ) x_frame = (x_error , x_fmts , x_maxh , x_minll , x_minw )
+visit_PPS (C_Empty_1 ) _ = (x_error , x_fmts , x_maxh , x_minll , x_minw )
   where
       x_minw = 0
       x_minll = 0
@@ -848,7 +848,7 @@ visit_PPCArgs (C_ConsPPCArgs_1 t_PPC t_PPCArgs_2 ) x_ifillerrs x_ifillfmts x_ifi
       x_e = (splitAt_T_Errs (fromIntegral x_numpars_1) x_ifillerrs)
       (x_error_1 , x_fmts_1 , x_maxh_1 , x_minll_1 , x_minw_1 , x_numpars_1 , x_reqs_1 ) = visit_PPC t_PPC x_fillerrs_1 x_fillfmts_1 x_fillmins_1 x_frame_1
       (x_error_2 , x_fillmins_2 , x_fmts_2 , x_len_2 , x_numpars_2 , x_reqs_2 ) = visit_PPCArgs t_PPCArgs_2 x_ifillerrs_2 x_ifillfmts_2 x_ifillmins_2 x_ireqs_2
-visit_PPCArgs (C_NilPPCArgs_1 ) x_ifillerrs x_ifillfmts x_ifillmins x_ireqs = (x_error , x_fillmins , x_fmts , x_len , x_numpars , x_reqs )
+visit_PPCArgs (C_NilPPCArgs_1 ) _ _ _ _ = (x_error , x_fillmins , x_fmts , x_len , x_numpars , x_reqs )
   where
       x_reqs = ([] )
       x_numpars = 0
@@ -880,7 +880,7 @@ visit_PPSArgs (C_ConsArgs_1 t_PPS t_PPSArgs_2 ) x_reqs = (x_error , x_fmts , x_l
       x_frame_1 = (head_T_Reqs x_reqs)
       (x_error_1 , x_fmts_1 , x_maxh_1 , x_minll_1 , x_minw_1 ) = visit_PPS t_PPS x_frame_1
       (x_error_2 , x_fmts_2 , x_len_2 , x_mins_2 ) = visit_PPSArgs t_PPSArgs_2 x_reqs_2
-visit_PPSArgs (C_NilArgs_1 ) x_reqs = (x_error , x_fmts , x_len , x_mins )
+visit_PPSArgs (C_NilArgs_1 ) _ = (x_error , x_fmts , x_len , x_mins )
   where
       x_mins = ([] )
       x_len = 0
@@ -907,7 +907,7 @@ visit_FillList (C_ConsFillList_1 t_PPS t_FillList_2 ) x_errori x_fmtsi x_frame x
       x_avail = ((x_pw-x_newll)>=0)
       (x_error_1 , x_fmts_1 , x_maxh_1 , _ , x_minw_1 ) = visit_PPS t_PPS x_frame_1
       (x_error_2 , x_fmts_2 , x_maxh_2 , x_minll_2 , x_minw_2 ) = visit_FillList t_FillList_2 x_errori_2 x_fmtsi_2 x_frame_2 x_maxhi_2 x_minlli_2 x_minwi_2 x_pw_2
-visit_FillList (C_NilFillList_1 ) x_errori x_fmtsi x_frame x_maxhi x_minlli x_minwi x_pw = (x_error , x_fmts , x_maxh , x_minll , x_minw )
+visit_FillList (C_NilFillList_1 ) x_errori x_fmtsi _ x_maxhi x_minlli x_minwi _ = (x_error , x_fmts , x_maxh , x_minll , x_minw )
   where
       x_minw = x_minwi
       x_minll = x_minlli
@@ -915,11 +915,11 @@ visit_FillList (C_NilFillList_1 ) x_errori x_fmtsi x_frame x_maxhi x_minlli x_mi
       x_fmts = x_fmtsi
       x_error = x_errori
 above_fmt u l =
- case u of { (C_Elem_1 uh ul uw ut) -> case l of { (C_Elem_1 lh ll lw lt) -> (C_Elem_1 (uh+lh) ll (max uw lw) (ut++lt)) } }
+ case u of { (C_Elem_1 uh _ uw ut) -> case l of { (C_Elem_1 lh ll lw lt) -> (C_Elem_1 (uh+lh) ll (max uw lw) (ut++lt)) } }
 above_fmts u l =
  case u of { ( [] ) -> ([] ) ; ( (:) u2 us ) -> case l of { ( [] ) -> ([] ) ; ( (:) l2 ls ) -> let { (utw) = (total_w u2) ; (ltw) = (total_w l2) ; (fe) = (above_fmt u2 l2) } in (if (utw>=ltw) then ((:) fe (above_fmts us l)) else ((:) fe (above_fmts u ls))) } }
 actformparams actparams lfps =
- case actparams of { ( (:) t1 ts ) -> case lfps of { ( (:) p ls ) -> case p of { (C_AParam_1 t2 n) -> (if (t1==t2) then (actformparams ts ls) else ((:) (C_E_T_ActParam_1 ) (actformparams ts ls))) } ; ( [] ) -> ((:) (C_E_T_ActParam_1 ) ([] )) } ; ( [] ) -> case lfps of { ( (:) p ls ) -> ((:) (C_E_T_ActParam_1 ) ([] )) ; ( [] ) -> ([] ) } }
+ case actparams of { ( (:) t1 ts ) -> case lfps of { ( (:) p ls ) -> case p of { (C_AParam_1 t2 _) -> (if (t1==t2) then (actformparams ts ls) else ((:) (C_E_T_ActParam_1 ) (actformparams ts ls))) } ; ( [] ) -> ((:) (C_E_T_ActParam_1 ) ([] )) } ; ( [] ) -> case lfps of { ( (:) _ _ ) -> ((:) (C_E_T_ActParam_1 ) ([] )) ; ( [] ) -> ([] ) } }
 add_glue i ls =
  case ls of { ( [] ) -> ([] ) ; ( (:) s ss ) -> ((:) ((repeatCHAR ' ' i)++s) (add_glue i ss)) }
 afmt_txt string =
@@ -937,21 +937,21 @@ beside_fmts f l r =
 beside_height lh rh =
  (if ((lh==0)||(rh==0)) then 0 else 1)
 best fs =
- case fs of { ( [] ) -> "" ; ( (:) f fs2 ) -> (txtstr f 0 "") }
+ case fs of { ( [] ) -> "" ; ( (:) f _ ) -> (txtstr f 0 "") }
 blockStats sts =
  (C_Above_1 (C_Beside_1 (C_Text_1 "{") (C_Indent_1 2 sts)) (C_Text_1 "}"))
 checkactparams s actpars env =
- case (lrc_map_application s env) of { (C_Consfunc_1 t i lfp) -> (actformparams actpars lfp) ; _ -> ([] ) }
+ case (lrc_map_application s env) of { (C_Consfunc_1 _ _ lfp) -> (actformparams actpars lfp) ; _ -> ([] ) }
 choose_ab_beside_fmts avail fa fb f =
  (if avail then (beside_fmts f fa fb) else (above_fmts fa fb))
-choose_ab_error_beside avail fa fb f =
+choose_ab_error_beside avail fa fb _ =
  (if avail then (error_beside fa fb) else (above_fmts fa fb))
 coercibleTypes t1 t2 =
  (if (t1==t2) then t1 else case t1 of { (C_Realtype_1 ) -> case t2 of { (C_Inttype_1 ) -> t1 ; _ -> (C_Errortype_1 ) } ; _ -> (C_Errortype_1 ) } )
 cons_height pph acth avail =
  (if (acth==0) then (if (pph>0) then 1 else 0) else (acth+(if avail then 0 else 1) ))
 dispf fs =
- case fs of { ( [] ) -> "" ; ( (:) f fs2 ) -> (txtstr f 0 "") }
+ case fs of { ( [] ) -> "" ; ( (:) f _ ) -> (txtstr f 0 "") }
 dropWhileFormatsNotFit i fs =
  case fs of { ( [] ) -> ([] ) ; ( (:) f fs2 ) -> (if (notFits i f) then (dropWhileFormatsNotFit i fs2) else fs) }
 dropWhileFormatsTooWide i l r =
@@ -974,14 +974,14 @@ eq_set_fmts_apply error msg fmts =
  (set_fmts_apply error (C_AFormat_1 (text_fmts msg)) fmts)
 eq_set_fmts_fill fmts =
  (C_AFormat_1 fmts)
-error_beside fs1 fs2 =
+error_beside _ _ =
  ([] )
 error_indent i fs =
  (map_indent_fmt i fs)
 foldLeft pw l r =
- case l of { ( [] ) -> ([] ) ; ( (:) f fs ) -> (map_With_fmts f (dropWhileFormatsTooWide pw f r)) }
+ case l of { ( [] ) -> ([] ) ; ( (:) f _ ) -> (map_With_fmts f (dropWhileFormatsTooWide pw f r)) }
 fst_Pair_Formats f =
- case f of { (C_C_Pair_Formats_1 a b) -> a }
+ case f of { (C_C_Pair_Formats_1 a _) -> a }
 fst_Pair_Lst_T_Errs t =
  case t of { (C_CPair_Lst_T_Errs_1 a _) -> a }
 fst_Pair_Lst_T_Fmts t =
@@ -989,7 +989,7 @@ fst_Pair_Lst_T_Fmts t =
 fst_Pair_Lst_T_Mins t =
  case t of { (C_CPair_Lst_T_Mins_1 a _) -> a }
 fst_Pair_T_Formats f =
- case f of { (C_C_Pair_T_Formats_1 a b) -> a }
+ case f of { (C_C_Pair_T_Formats_1 a _) -> a }
 fst_t t =
  case t of { (C_Triple_1 pw _ _) -> pw }
 func_def_a_la_c ty name formpars body =
@@ -999,21 +999,21 @@ funccall name pars =
 genCodeMainFun =
  ((:) (C_Call_1 (C_Ident_1 "main")) ((:) (C_Halt_1 ) ([] )))
 genCodeParamsFunc i lsttp cap =
- case lsttp of { ( [] ) -> ([] ) ; ( (:) fp fps ) -> case cap of { ( [] ) -> ([] ) ; ( (:) c cs ) -> case fp of { (C_AParam_1 t n) -> (((:) (C_Pusha_1 n i) c)++((:) (C_Store_1 ) (genCodeParamsFunc i fps cs))) } } }
+ case lsttp of { ( [] ) -> ([] ) ; ( (:) fp fps ) -> case cap of { ( [] ) -> ([] ) ; ( (:) c cs ) -> case fp of { (C_AParam_1 _ n) -> (((:) (C_Pusha_1 n i) c)++((:) (C_Store_1 ) (genCodeParamsFunc i fps cs))) } } }
 gen_code_func nf lst =
  case lst of { ( [] ) -> ([] ) ; ( (:) apar ls ) -> case apar of { (C_AParam_1 t n) -> ((:) (C_Var_1 n nf t) (gen_code_func nf ls)) } }
 gen_code_func_inv fn env cap =
- case (lrc_map_application fn env) of { (C_Consfunc_1 t i lstp) -> ((genCodeParamsFunc i lstp cap)++((:) (C_Call_1 fn) ([] ))) ; _ -> ([] ) }
+ case (lrc_map_application fn env) of { (C_Consfunc_1 _ i lstp) -> ((genCodeParamsFunc i lstp cap)++((:) (C_Call_1 fn) ([] ))) ; _ -> ([] ) }
 gen_code_ite i e c1 c2 =
  (((e++((:) (C_Jumpf_1 (C_Ident_1 ("else_"++(lrc_INTtoSTR i)))) c1))++((:) (C_Jumpf_1 (C_Ident_1 ("end_if_"++(lrc_INTtoSTR i)))) ((:) (C_ALabel_1 (C_Ident_1 ("else_"++(lrc_INTtoSTR i)))) c2)))++((:) (C_ALabel_1 (C_Ident_1 ("end_if_"++(lrc_INTtoSTR i)))) ([] )))
 gen_code_while i e c1 =
  ((((:) (C_ALabel_1 (C_Ident_1 ("while_"++(lrc_INTtoSTR i)))) e)++((:) (C_Jumpf_1 (C_Ident_1 ("end_while_"++(lrc_INTtoSTR i)))) c1))++((:) (C_Jump_1 (C_Ident_1 ("while_"++(lrc_INTtoSTR i)))) ((:) (C_ALabel_1 (C_Ident_1 ("end_while_"++(lrc_INTtoSTR i)))) ([] ))))
-gen_data_mem e =
+gen_data_mem _ =
  ([] )
 get_fmts fs =
  case fs of { (C_AFormat_1 a) -> a ; (C_TFormats_1 _ _ _ _) -> (text_fmts "<Error: can\'t dup a dup") }
 gettype id fid env =
- case (lrc_map_application id env) of { (C_Consvar_1 t i) -> t ; (C_Consarray_1 t i i2) -> t ; (C_Consfunc_1 t i l) -> t ; _ -> case (lrc_map_application fid env) of { (C_Consfunc_1 t i lstp) -> (gettypefp id lstp) ; _ -> (C_Errortype_1 ) } }
+ case (lrc_map_application id env) of { (C_Consvar_1 t _) -> t ; (C_Consarray_1 t _ _) -> t ; (C_Consfunc_1 t _ _) -> t ; _ -> case (lrc_map_application fid env) of { (C_Consfunc_1 _ _ lstp) -> (gettypefp id lstp) ; _ -> (C_Errortype_1 ) } }
 gettypefp id lstfp =
  case lstfp of { ( (:) p ls ) -> case p of { (C_AParam_1 t n) -> (if (id==n) then t else (gettypefp id ls)) } ; ( [] ) -> (C_Errortype_1 ) }
 head_T_Errs t =
@@ -1037,15 +1037,15 @@ indent_fmts f i fs =
 infType op t1 t2 =
  case op of { 1 -> (coercibleTypes t1 t2) ; 2 -> (if (t1==t2) then (C_Booltype_1 ) else (C_Errortype_1 )) ; _ -> (C_Errortype_1 ) }
 initLst_Str l =
- case l of { ( [] ) -> ([] ) ; ( (:) x ( [] ) ) -> ([] ) ; ( (:) x ls ) -> ((:) x (initLst_Str ls)) }
+ case l of { ( [] ) -> ([] ) ; ( (:) _ ( [] ) ) -> ([] ) ; ( (:) x ls ) -> ((:) x (initLst_Str ls)) }
 isaritmexp t =
  case t of { (C_Inttype_1 ) -> True ; _ -> False }
 isboolexp t =
  case t of { (C_Booltype_1 ) -> True ; _ -> False }
 isinenv n fid env =
- (if (lrc_map_in n env) then True else case (lrc_map_application fid env) of { (C_Consfunc_1 t i lstp) -> (isinlst n lstp) ; _ -> False } )
+ (if (lrc_map_in n env) then True else case (lrc_map_application fid env) of { (C_Consfunc_1 _ _ lstp) -> (isinlst n lstp) ; _ -> False } )
 isinlst n l =
- case l of { ( [] ) -> False ; ( (:) apar ls ) -> case apar of { (C_AParam_1 t n2) -> (if (n==n2) then True else (isinlst n ls)) } }
+ case l of { ( [] ) -> False ; ( (:) apar ls ) -> case apar of { (C_AParam_1 _ n2) -> (if (n==n2) then True else (isinlst n ls)) } }
 isinttype t =
  case t of { (C_Inttype_1 ) -> True ; _ -> False }
 join i lt rt =
@@ -1114,7 +1114,7 @@ set_fmts_indent_error_indent i fmts =
 set_fmts_indent_indent_fmts i fmts frame =
  case fmts of { (C_AFormat_1 fs) -> (C_AFormat_1 (indent_fmts frame i fs)) ; (C_TFormats_1 a bs ae be) -> (C_TFormats_1 (indent_fmts frame i a) (indent_fmts frame i bs) ae be) }
 set_fmts_join fs err =
- case fs of { (C_AFormat_1 f) -> (if err then (C_C_Pair_T_Formats_1 fs err) else (C_C_Pair_T_Formats_1 (afmt_txt "<Error: can\'t join a single result>") True)) ; (C_TFormats_1 a bs ae be) -> let { (aa) = (if be then (if (nullFormats a) then bs else a) else (if ae then (if (nullFormats bs) then a else bs) else (merge a bs)) ) } in (C_C_Pair_T_Formats_1 (C_AFormat_1 aa) False) }
+ case fs of { (C_AFormat_1 _) -> (if err then (C_C_Pair_T_Formats_1 fs err) else (C_C_Pair_T_Formats_1 (afmt_txt "<Error: can\'t join a single result>") True)) ; (C_TFormats_1 a bs ae be) -> let { (aa) = (if be then (if (nullFormats a) then bs else a) else (if ae then (if (nullFormats bs) then a else bs) else (merge a bs)) ) } in (C_C_Pair_T_Formats_1 (C_AFormat_1 aa) False) }
 set_fmts_render pw fmts =
  (if (pw<0) then (text_fmts "<Error: negative page width >") else case fmts of { (C_AFormat_1 fmt) -> fmt ; _ -> (text_fmts "<Error: can\'t render a pair>") } )
 set_fmts_text string minw error =
@@ -1122,7 +1122,7 @@ set_fmts_text string minw error =
 set_var_apply error lem min =
  (if error then lem else min)
 snd_Pair_Formats f =
- case f of { (C_C_Pair_Formats_1 a b) -> b }
+ case f of { (C_C_Pair_Formats_1 _ b) -> b }
 snd_Pair_Lst_T_Errs t =
  case t of { (C_CPair_Lst_T_Errs_1 _ a) -> a }
 snd_Pair_Lst_T_Fmts t =
@@ -1130,7 +1130,7 @@ snd_Pair_Lst_T_Fmts t =
 snd_Pair_Lst_T_Mins t =
  case t of { (C_CPair_Lst_T_Mins_1 _ a) -> a }
 snd_Pair_T_Formats f =
- case f of { (C_C_Pair_T_Formats_1 a b) -> b }
+ case f of { (C_C_Pair_T_Formats_1 _ b) -> b }
 snd_t t =
  case t of { (C_Triple_1 _ pll _) -> pll }
 splitAt_T_Errs i tm =
@@ -1150,7 +1150,7 @@ tooWide pw x y =
 total_w f =
  case f of { (C_Elem_1 _ _ w _) -> w }
 txtstr f n s =
- case f of { (C_Elem_1 dh dl dw dt) -> ((newlines (add_glue n dt))++s) }
+ case f of { (C_Elem_1 _ _ _ dt) -> ((newlines (add_glue n dt))++s) }
 typecheck s exptype fid env =
  (if (exptype==(gettype s fid env)) then True else False)
 whilePP bg exp stats =

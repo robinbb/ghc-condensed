@@ -124,7 +124,7 @@ data NULL
 
 progress :: DER NULL e ty -> Either (ISVAL e) (REDUCES e)
 
-progress (DAbs prem)  = Left ISVALAbs
+progress (DAbs _)  = Left ISVALAbs
 progress (DLit)       = Left ISVALLit
 -- progress (DVar iw)    = bot             <== here is the cool trick! I cannot even wite this down!
 progress (DApp e1 e2)  =

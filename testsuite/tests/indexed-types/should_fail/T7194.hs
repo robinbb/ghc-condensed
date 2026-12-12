@@ -17,7 +17,7 @@ type family F a
 class C b where {}
 
 foo :: a -> F a
-foo x = error "urk"
+foo _x = error "urk"
 
 h :: (b -> ()) -> Int
 h = error "urk"

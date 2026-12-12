@@ -8,7 +8,7 @@ import Prelude (Double, Num, undefined)
 norm2PropR a = twiddle (norm2 a) a
 
 twiddle :: Normed a => a -> a -> Double  
-twiddle a b = undefined
+twiddle _ _ = undefined
 
 norm2 :: e -> RealOf e
 norm2 = undefined

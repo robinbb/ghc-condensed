@@ -594,7 +594,7 @@ instance JsToDoc JType where
     jsToDoc (JTMap t) = text "Map" <+> ppType t
     jsToDoc (JTRecord t mp) = braces (fillSep . punctuate comma . map (\(x,y) -> text (T.pack x) <+> text "::" <+> jsToDoc y) $ M.toList mp) <+> text "[" <> jsToDoc t <> text "]"
     jsToDoc (JTFree ref) = ppRef ref
-    jsToDoc (JTRigid ref cs) = text "[" <> ppRef ref <> text "]"
+    jsToDoc (JTRigid ref _) = text "[" <> ppRef ref <> text "]"
 {-
         maybe (text "") (text " / " <>)
                   (ppConstraintList . map (\x -> (ref,x)) $ S.toList cs) <>

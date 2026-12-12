@@ -28,21 +28,21 @@ data FunRep a where
 -- Could not deduce: k ~ *
 isMaybeF :: forall (a :: Type). FunRep a -> FromType
 isMaybeF = \case
-  AppK @_ @f @_ t (Proxy @g :: Proxy h) ->
+  AppK @_ @f @_ t (Proxy @_ :: Proxy h) ->
     case t of
       IsType -> FromType @f
 
 -- Could not deduce: k ~ *
 isMaybeG :: forall (a :: Type). FunRep a -> FromType
 isMaybeG = \case
-  AppK @_ @f @_ t (Proxy @g :: Proxy h) ->
+  AppK @_ @_ @_ t (Proxy @g :: Proxy h) ->
     case t of
       IsType -> FromType @g
 
 -- Works fine
 isMaybeH :: forall (a :: Type). FunRep a -> FromType
 isMaybeH = \case
-  AppK @_ @f @_ t (Proxy @g :: Proxy h) ->
+  AppK @_ @_ @_ t (Proxy @_ :: Proxy h) ->
     case t of
       IsType -> FromType @h
 
@@ -64,20 +64,20 @@ data FromType2 where
 -- Could not deduce: k ~ *
 isMaybeF2 :: forall k (a :: k). FunRep2 a -> FromType2
 isMaybeF2 = \case
-  AppK2 @_ @f t (Proxy @g :: Proxy h) ->
+  AppK2 @_ @f t (Proxy @_ :: Proxy h) ->
     case t of
       IsType -> FromType2 @f
 
 -- Works fine
 isMaybeG2 :: forall k (a :: k). FunRep2 a -> FromType2
 isMaybeG2 = \case
-  AppK2 @_ @f t (Proxy @g :: Proxy h) ->
+  AppK2 @_ @_ t (Proxy @g :: Proxy h) ->
     case t of
       IsType -> FromType2 @g
 
 -- Works fine
 isMaybeH2 :: forall k (a :: k). FunRep2 a -> FromType2
 isMaybeH2 = \case
-  AppK2 @_ @f t (Proxy @g :: Proxy h) ->
+  AppK2 @_ @_ t (Proxy @_ :: Proxy h) ->
     case t of
       IsType -> FromType2 @h

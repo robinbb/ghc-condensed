@@ -12,10 +12,10 @@ import Data.Int (Int)
 class Foo a where { op :: a -> Int }
 
 instance {-# OVERLAPPABLE #-} Foo a => Foo [a] where    -- NB overlap
-  op (x:xs) = op x
+  op (x:_) = op x
   op _ = error "op: unexpected argument"
 instance {-# OVERLAPPING #-} Foo [Int] where            -- NB overlap
-  op x = 1
+  op _ = 1
 
 data T = forall a. Foo a => MkT a
 

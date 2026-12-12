@@ -59,7 +59,7 @@ kindToChar k =
 	Pawn	-> 'P'
 
 showPiece :: Piece -> String
-showPiece (c,k) = [kindToChar k]
+showPiece (_,k) = [kindToChar k]
 
 showSquare :: Colour -> Square -> String
 showSquare c (x,y) =
@@ -72,7 +72,7 @@ pieceAt :: Board -> Square -> Maybe Piece
 pieceAt (Board wkss bkss) sq =
         pieceAtWith White (pieceAtWith Black Nothing bkss) wkss
 	where
-	pieceAtWith c n [] = n
+	pieceAtWith _ n [] = n
 	pieceAtWith c n ((k,s):xs) = if s==sq then Just (c,k) else pieceAtWith c n xs
 
 emptyAtAll :: Board -> (Square->Bool) -> Bool
@@ -85,7 +85,7 @@ emptyAtAll (Board wkss bkss) e =
 rmPieceAt White sq (Board wkss bkss) = Board (rPa sq wkss) bkss
 rmPieceAt Black sq (Board wkss bkss) = Board wkss (rPa sq bkss)
 
-rPa sq (ks@(k,s):kss) = if s==sq then kss else ks : rPa sq kss
+rPa sq (ks@(_,s):kss) = if s==sq then kss else ks : rPa sq kss
 rPa _ _ = error "rPa: unexpected arguments"
 
 putPieceAt sq (White,k) (Board wkss bkss) = Board ((k,sq):wkss) bkss

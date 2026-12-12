@@ -24,7 +24,7 @@ plugin :: Plugin
 plugin = defaultPlugin { typeCheckResultAction = typecheckPlugin }
   where
     typecheckPlugin :: [CommandLineOption] -> ModSummary -> TcGblEnv -> TcM TcGblEnv
-    typecheckPlugin opts summary gblEnv = do
+    typecheckPlugin _ _ gblEnv = do
       hscEnv <- getTopEnv
       let home_unit = hsc_home_unit hscEnv
           directImports =

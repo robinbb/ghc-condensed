@@ -13,7 +13,7 @@ f :: Eq a => a -> ()
 f _ = ()
 
 -- Redundant constraint in expression signature
-g _ = (\x -> ()) :: Eq a => a -> ()
+g _ = (\_x -> ()) :: Eq a => a -> ()
 
 -- GHC highlights more than necessary
 h :: (Eq a, Ord b) => a -> b -> b

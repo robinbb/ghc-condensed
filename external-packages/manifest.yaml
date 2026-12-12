@@ -144,6 +144,10 @@ packages:
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the -Wno-x-partial flags go with the category (also its copies under
     projects/*/vendored/).
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    tests/QC/IPv6/Internal.hs writes the pattern variables nothing uses as
+    wildcards (two of them named otherwise); the cabal, libtests and
+    purescript copies carry the same edit.
 - name: base-compat
   version: 0.15.0
   tier: 1
@@ -220,7 +224,9 @@ packages:
     test suite: the kinds of OneTwoCompose's two functor parameters are written
     out, since once they are generalised the derived Functor instance no longer
     serves as Traversable's superclass, and its kind annotations written with
-    * are spelt Type, since this compiler no longer reads * as a kind
+    * are spelt Type, since this compiler no longer reads * as a kind.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    BifunctorSpec writes the pattern variables nothing uses as wildcards
 - name: binary-tests
   version: 0.8.9.3
   tier: 1
@@ -379,6 +385,9 @@ packages:
     Data.List.NonEmpty through nonEmpty, the error written out, and the
     -Wno-x-partial flags go with the category (also its copies under
     projects/*/vendored/).
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    ContinuousFunctions writes the pattern variables nothing uses as
+    wildcards; the libtests copy carries the same edit
 - name: clock
   version: 0.8.4
   tier: 1
@@ -389,6 +398,10 @@ packages:
     git: https://github.com/corsis/clock.git
     tag: 0.8.4
   tests: true
+  patched: >-
+    an unused pattern variable is an error in this compiler, so
+    tests/test.hs binds the proxies that pin its instance types as _s; the
+    cabal and purescript copies carry the same edit.
   reason: >-
     the property Seconds truncate is Nano truncate is falsified by -1.000000000,
     a boundary case of the test itself; nothing in it touches what this compiler
@@ -519,6 +532,8 @@ packages:
     compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Diff writes the pattern variables nothing uses as wildcards
 - name: directory-tests
   version: 1.3.10.1
   tier: 1
@@ -612,6 +627,9 @@ packages:
     pragmas Later hunk: this compiler's base has no head, tail, init or
     last, so their uses are written with Data.List.NonEmpty through
     nonEmpty, the error written out, and the flags go with the category.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Extra, Test, TestGen write the pattern variables nothing uses as
+    wildcards
 - name: fgl
   version: 5.8.3.1
   tier: 1
@@ -682,6 +700,9 @@ packages:
     this compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    ListBy, Step, Wildcard write the pattern variables nothing uses as
+    wildcards
 - name: free
   version: '5.2'
   tier: 1
@@ -854,6 +875,8 @@ packages:
     this compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Monads writes the pattern variables nothing uses as wildcards
 - name: happstack-static-routing
   version: 0.7.0.1
   tier: 1
@@ -935,6 +958,20 @@ packages:
     generated happyReport drops the token with drop 1 (ProduceCode.lhs), and
     the checked-in frontend parsers carry the same template text (also its
     copies under projects/*/vendored/).
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Parser writes the pattern variables nothing uses as wildcards; the
+    cabal, libtests and purescript copies carry the same edit. Later hunk:
+    an unused pattern variable is an error in this compiler, so the code
+    generator (ProduceCode.lhs) binds only the stack slots a coerce-mode
+    action uses, ignores happyRest and an unpassed token in a monadic
+    reduction, binds only the arguments the error handler passes on, ignores
+    the token list of happyReturn1 and the token of the end-of-input action
+    and report, and gives the token dispatch its payload under an underscore
+    name, and the template's happyAccept, happyShift, happyDropStk,
+    happyTcHack and happyDontSeq ignore the arguments they never look at;
+    the checked-in frontend parsers carry the template edit, and the cabal,
+    libtests and purescript copies carry the same edits (the purescript
+    copy's older template ignores more)
 - name: hashable
   version: 1.5.1.0
   tier: 1
@@ -979,6 +1016,9 @@ packages:
     compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the -Wno-x-partial flags go with the category.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Lex writes the pattern variables nothing uses as wildcards; the cabal
+    and libtests copies carry the same edit
 - name: haskell-src-exts
   version: 1.24.0
   tier: 1
@@ -1053,6 +1093,8 @@ packages:
     hunk: this compiler's base has no head, tail, init or last, so their
     uses are written with Data.List.NonEmpty through nonEmpty, the error
     written out, and the flags go with the category.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    BF, HsHere, SKI write the pattern variables nothing uses as wildcards
 - name: heaps
   version: 0.4.1
   tier: 1
@@ -1353,6 +1395,9 @@ packages:
     sdist: hsx2hs-0.14.1.11
   note: no tag for 0.14.1.11 in https://github.com/seereason/hsx2hs.git
   tests: false
+  patched: >-
+    an unused pattern variable is an error in this compiler, so Transform
+    writes the pattern variables nothing uses as wildcards
 - name: html
   version: 1.0.1.2
   tier: 1
@@ -1370,6 +1415,8 @@ packages:
     compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Html writes the pattern variables nothing uses as wildcards
 - name: HUnit
   version: 1.6.2.0
   tier: 1
@@ -1826,7 +1873,10 @@ packages:
     a pattern binding or a lambda whose pattern can fail is an error in this
     compiler, so the matches of Text/Show/Value.hs get an error alternative;
     the cabal copy carries the same edit.
-    Later hunk: an unused package is an error in this compiler, so the library loses filepath, ghc-prim, which no module of it imports; the cabal copy carries the same edit
+    Later hunk: an unused package is an error in this compiler, so the library loses filepath, ghc-prim, which no module of it imports; the cabal copy carries the same edit.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Parser.y writes the pattern variable its happyError never uses as a
+    wildcard; the cabal copy carries the same edit.
 - name: pretty-tests
   version: 1.1.3.6
   tier: 1
@@ -1944,6 +1994,10 @@ packages:
     tail, init or last, so their uses are written with Data.List.NonEmpty
     through nonEmpty, the error written out, and the flags go with the
     category (also its copies under projects/*/vendored/).
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    All, Function, Test and Text write the pattern variables nothing uses
+    as wildcards (the cabal copy's Features too); the cabal, libtests and
+    purescript copies carry the same edit.
   reason: test suite test-quickcheck-instances needs hint
 - name: quickcheck-classes-base
   version: 0.6.2.0
@@ -2106,6 +2160,9 @@ packages:
     head, tail, init or last, so their uses are written with
     Data.List.NonEmpty through nonEmpty, the error written out, and the
     flags go with the category (also its copies under projects/*/vendored/).
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Safe writes the pattern variables nothing uses as wildcards; the
+    purescript copy carries the same edit
 - name: scientific
   version: 0.3.10.0
   tier: 1
@@ -2242,6 +2299,8 @@ packages:
     Later hunk: this compiler's base has no head, tail, init or last, so
     their uses are written with Data.List.NonEmpty through nonEmpty, the
     error written out, and the flags go with the category.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    6 modules write the pattern variables nothing uses as wildcards
 - name: shakespeare
   version: 2.2.0
   tier: 1
@@ -2288,6 +2347,12 @@ packages:
     no head, tail, init or last, so their uses are written with
     Data.List.NonEmpty through nonEmpty, the error written out, and the
     flags go with the category.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Hamlet, RT write the pattern variables nothing uses as wildcards, and
+    the test HamletSpec binds the template variables ($maybe, $with,
+    $forall, $of) a template never uses under an underscore and puns only
+    the field one template uses, since a hamlet {..} binds every field
+    itself.
 - name: ShellCheck
   version: 0.11.0
   tier: 1
@@ -2345,6 +2410,8 @@ packages:
     flags go with the category; Analytics.hs names Prelude.error at the one
     site inside a function that binds its own error, and ShellSupport.hs
     imports error, since ShellCheck.Prelude is not a prelude.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    16 modules write the pattern variables nothing uses as wildcards
 - name: shelly
   version: 1.12.1.1
   tier: 1
@@ -2466,6 +2533,8 @@ packages:
     or last, so their uses are written with Data.List.NonEmpty through
     nonEmpty, the error written out, and the flags go with the category
     (also its copies under projects/*/vendored/).
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    5 modules write the pattern variables nothing uses as wildcards
 - name: system-filepath
   version: 0.4.14.1
   tier: 1
@@ -2693,7 +2762,10 @@ packages:
     carry the same edit. Later hunk: a pattern binding or a lambda whose
     pattern can fail is an error in this compiler, so the matches of
     test/Main.hs, test/Types.hs get an error alternative; the cabal,
-    libtests, PureScript copies carry the same edit
+    libtests, PureScript copies carry the same edit.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Datatype writes the pattern variables nothing uses as wildcards; the
+    cabal, libtests and purescript copies carry the same edit
 - name: th-compat
   version: 0.1.7
   tier: 1
@@ -2855,7 +2927,10 @@ packages:
     tag: v0.8
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, whose version macros alone its sources used (resolved for transformers-0.6.3.0 in src/Control/Monad/Trans/Instances.hs); the libtests, PureScript, cabal copies carry the same edit
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, whose version macros alone its sources used (resolved for transformers-0.6.3.0 in src/Control/Monad/Trans/Instances.hs); the libtests, PureScript, cabal copies carry the same edit.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Internal writes the pattern variables nothing uses as wildcards; the
+    cabal copy carries the same edit
 - name: typed-process
   version: 0.2.13.0
   tier: 1
@@ -2967,6 +3042,9 @@ packages:
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the -Wno-x-partial flags go with the category (also its copies under
     projects/*/vendored/).
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    AwShCC writes the pattern variables nothing uses as wildcards; the cabal
+    and libtests copies carry the same edit
   tests: false
   reason: >-
     test suite vector-doctest, vector-inspection needs doctest, tasty-inspection-testing
@@ -3085,6 +3163,8 @@ packages:
     Later hunk: this compiler's base has no head, tail, init or last, so
     their uses are written with Data.List.NonEmpty through nonEmpty, the
     error written out, and the flags go with the category.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    6 modules write the pattern variables nothing uses as wildcards
 - name: aeson-pretty
   version: 0.8.11
   tier: 2
@@ -3360,6 +3440,9 @@ packages:
     -Wno-x-partial flags go with the category; Basement.Sized.List's unsnoc
     and init go through nonEmpty with the error written out (also its copies
     under projects/*/vendored/).
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    6 modules write the pattern variables nothing uses as wildcards; the
+    purescript copy carries the same edit
 - name: bimap
   version: 0.5.0
   tier: 2
@@ -3875,6 +3958,8 @@ packages:
     hunk: this compiler's base has no head, tail, init or last, so their
     uses are written with Data.List.NonEmpty through nonEmpty, the error
     written out, and the flags go with the category.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    9 modules write the pattern variables nothing uses as wildcards
 - name: commonmark
   version: 0.3.1
   tier: 2
@@ -4089,6 +4174,9 @@ packages:
     tail, init or last, so their uses are written with Data.List.NonEmpty
     through nonEmpty, the error written out, and the flags go with the
     category.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    BlowfishAux, Utils, LargeWord write the pattern variables nothing uses
+    as wildcards
 - name: crypto-api
   version: 0.13.3
   tier: 2
@@ -4116,6 +4204,8 @@ packages:
     this compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Classes, Modes write the pattern variables nothing uses as wildcards
 - name: crypto-pubkey-types
   version: 0.4.3
   tier: 2
@@ -4638,6 +4728,9 @@ packages:
     has no head, tail, init or last, so their uses are written with
     Data.List.NonEmpty through nonEmpty, the error written out, and the
     flags go with the category.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Throws, CharMap, BootString, ByteSource and the test Tester write the
+    pattern variables nothing uses as wildcards.
 - name: entropy
   version: 0.4.1.11
   tier: 2
@@ -4943,7 +5036,9 @@ packages:
     Later hunk: an uninitialised record field is an error in this compiler,
     so toHappstackRequest in FastCGI.hs sets rqSecure to an error call, the
     field a CGI request never had.
-    Later hunk: a record selector applied where it may fail is an error in this compiler, so Happstack.Server.FastCGI writes rsBody out as rsBody' with an error alternative for a file response, and its site uses it
+    Later hunk: a record selector applied where it may fail is an error in this compiler, so Happstack.Server.FastCGI writes rsBody out as rsBody' with an error alternative for a file response, and its site uses it.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    FastCGI writes the pattern variables nothing uses as wildcards
 - name: happstack-hamlet
   version: 7.0.4
   tier: 2
@@ -5328,6 +5423,8 @@ packages:
     this compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Classify, General write the pattern variables nothing uses as wildcards
 - name: hslua-cli
   version: 1.4.4
   tier: 2
@@ -5720,7 +5817,9 @@ packages:
     tag: '0.2'
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses unordered-containers, which no module of it imports
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses unordered-containers, which no module of it imports.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Ipynb writes the pattern variables nothing uses as wildcards
 - name: isocline
   version: 1.1.0
   tier: 2
@@ -5731,6 +5830,9 @@ packages:
     git: https://github.com/daanx/isocline.git
     tag: v1.1.0
   tests: false
+  patched: >-
+    an unused pattern variable is an error in this compiler, so Isocline
+    writes the pattern variables nothing uses as wildcards
 - name: ixset-typed
   version: '0.6'
   tier: 2
@@ -5784,6 +5886,8 @@ packages:
     error. Later hunk: this compiler's base has no head, tail, init or last,
     so their uses are written with Data.List.NonEmpty through nonEmpty, the
     error written out, and the flags go with the category.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Base, TypeCheck write the pattern variables nothing uses as wildcards
 - name: json
   version: '0.11'
   tier: 2
@@ -6076,6 +6180,9 @@ packages:
     git: https://github.com/snoyberg/mime-mail.git
     tag: mime-mail-0.5.2
   tests: false
+  patched: >-
+    an unused pattern variable is an error in this compiler, so Mime writes
+    the pattern variables nothing uses as wildcards
 - name: mime-types
   version: 0.1.2.2
   tier: 2
@@ -6119,6 +6226,9 @@ packages:
     head, tail, init or last, so their uses are written with
     Data.List.NonEmpty through nonEmpty, the error written out, and the
     flags go with the category.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    ProgressTrackertest writes the pattern variables nothing uses as
+    wildcards
 - name: mmorph
   version: 1.2.2
   tier: 2
@@ -6355,6 +6465,9 @@ packages:
     sdist: ordered-containers-0.2.5
   note: no tag for 0.2.5 in https://github.com/dmwit/ordered-containers.git
   tests: false
+  patched: >-
+    an unused pattern variable is an error in this compiler, so Internal,
+    Strict, Ordered write the pattern variables nothing uses as wildcards
 - name: pandoc
   version: '3.13'
   tier: 2
@@ -6607,6 +6720,12 @@ packages:
     no head, tail, init or last, so their uses are written with
     Data.List.NonEmpty through nonEmpty, the error written out, and the
     flags go with the category.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    ModelParser writes the pattern variables nothing uses as wildcards, the
+    test ForeignRefSpec takes a wildcard for the field it never uses, and
+    the TH generator binds the argument of tabulateEntityA and
+    tabulateEntityApply with a wildcard for a sum entity, whose body is an
+    error.
 - name: persistent-template
   version: 2.12.0.0
   tier: 2
@@ -6833,7 +6952,10 @@ packages:
     tag: safe-exceptions-0.1.7.4
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports; the cabal copy carries the same edit
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports; the cabal copy carries the same edit.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Safe writes the pattern variables nothing uses as wildcards; the cabal
+    copy carries the same edit
 - name: safecopy
   version: 0.10.4.3
   tier: 2
@@ -7157,6 +7279,8 @@ packages:
     Later hunk: this compiler's base has no head, tail, init or last, so
     their uses are written with Data.List.NonEmpty through nonEmpty, the
     error written out, and the flags go with the category.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Properties writes the pattern variables nothing uses as wildcards
 - name: stm-chans
   version: 3.0.0.11
   tier: 2
@@ -7272,7 +7396,9 @@ packages:
   patched: >-
     an unused local binding is an error in this compiler, so
     Text.Tabular.Latex and SimpleText drop their unused texRows, rhStrings
-    and cells2 and the zipWith import
+    and cells2 and the zipWith import.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Tabular writes the pattern variables nothing uses as wildcards
 - name: tagsoup
   version: 0.14.8
   tier: 2
@@ -7295,6 +7421,9 @@ packages:
     tail, init or last, so their uses are written with Data.List.NonEmpty
     through nonEmpty, the error written out, and the flags go with the
     category (also its copies under projects/*/vendored/).
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    5 modules write the pattern variables nothing uses as wildcards; the
+    purescript copy carries the same edit
 - name: tar
   version: 0.7.2.0
   tier: 2
@@ -7656,6 +7785,9 @@ packages:
     last, so their uses are written with Data.List.NonEmpty through
     nonEmpty, the error written out, and the flags go with the category
     (also its copies under projects/*/vendored/).
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    9 modules write the pattern variables nothing uses as wildcards; the
+    purescript copy carries the same edit.
 - name: universe-base
   version: 1.1.4
   tier: 2
@@ -7675,6 +7807,9 @@ packages:
     Data.List.NonEmpty through nonEmpty, the error written out, and the
     flags go with the category (also its copies under
     projects/*/vendored/).
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Helpers writes the pattern variables nothing uses as wildcards; the
+    cabal copy carries the same edit
 - name: unix-time
   version: 0.6.0
   tier: 2
@@ -7760,7 +7895,10 @@ packages:
     len; the three private copies carry the library edit. Later hunk: a
     pattern match that can fail is an error in this compiler, so the six
     radix methods of Data.Vector.Algorithms.Radix get a catch-all equation;
-    the three private copies carry the same edit
+    the three private copies carry the same edit.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Intro, Optimal write the pattern variables nothing uses as wildcards;
+    the cabal, libtests and purescript copies carry the same edit
 - name: vector-th-unbox
   version: 0.2.2
   tier: 2
@@ -7888,7 +8026,9 @@ packages:
     tag: wai-handler-launch/3.0.3.1
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Launch writes the pattern variables nothing uses as wildcards
 - name: wai-logger
   version: 2.5.1
   tier: 2
@@ -7928,7 +8068,9 @@ packages:
   note: no tag for 0.27.16 in https://github.com/Happstack/web-routes.git
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses ghc-prim, utf8-string, which no module of it imports
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses ghc-prim, utf8-string, which no module of it imports.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    PathInfo writes the pattern variables nothing uses as wildcards
 - name: web-routes-boomerang
   version: 0.28.4.5
   tier: 2
@@ -7964,6 +8106,9 @@ packages:
     sdist: web-routes-th-0.22.8.3
   note: no tag for 0.22.8.3 in https://github.com/happstack/web-routes-th.git
   tests: false
+  patched: >-
+    an unused pattern variable is an error in this compiler, so TH writes
+    the pattern variables nothing uses as wildcards
 - name: weigh
   version: 0.0.18
   tier: 2
@@ -8004,6 +8149,8 @@ packages:
     Later hunk: this compiler's base has no head, tail, init or last, so
     their uses are written with Data.List.NonEmpty through nonEmpty, the
     error written out, and the flags go with the category.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    BasicIO, Pure write the pattern variables nothing uses as wildcards
 - name: wl-pprint-annotated
   version: 0.1.0.2
   tier: 2
@@ -8171,6 +8318,9 @@ packages:
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category (also its copies under
     projects/*/vendored/).
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    SanitizeXSS writes the pattern variables nothing uses as wildcards; the
+    purescript copy carries the same edit
 - name: yaml
   version: 0.11.11.2
   tier: 2
@@ -8282,7 +8432,9 @@ packages:
   note: no tag for 1.7.0.3 in https://github.com/yesodweb/yesod.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses xml-types, which no module of it imports
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses xml-types, which no module of it imports.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    Test writes the pattern variables nothing uses as wildcards
 - name: zinza
   version: 0.2.1
   tier: 2
@@ -8904,6 +9056,10 @@ packages:
     error written out, and the flags go with the category;
     CST.Positions imports fromString for the literal under
     OverloadedStrings.
+    Later hunk: an unused pattern variable is an error in this compiler, so
+    the private alex-3.5.4.2 copy in Parser and the private
+    data-ordlist-0.4.7.0 copy in Ordered write the pattern variables nothing
+    uses as wildcards
 - name: SafeSemaphore
   version: 0.10.1
   tier: 3

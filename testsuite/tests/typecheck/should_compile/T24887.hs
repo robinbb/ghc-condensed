@@ -28,7 +28,7 @@ idMixed :: Mixed b a -> Mixed b a
 idMixed = undefined
 
 bar :: forall a b c. Mixed b (Ranked c a) -> Mixed b (Ranked c a)
-bar (M_Ranked @_ @c @a arr)
+bar (M_Ranked @_ @_ @_ arr)
   = coerce (idMixed arr)                          -- fails
   -- = coerce (idMixed @_ @(Mixed (Id c) a) arr)  -- ok
   -- = coerce (id arr)                            -- ok

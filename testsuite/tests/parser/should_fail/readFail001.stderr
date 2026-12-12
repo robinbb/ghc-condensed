@@ -1,10 +1,10 @@
 readFail001.hs:26:11: error: [GHC-44432]
     The fixity signature for ‘+#’ lacks an accompanying binding
 
-readFail001.hs:108:30: error: [GHC-76037]
+readFail001.hs:108:29: error: [GHC-76037]
     Not in scope: data constructor ‘Foo’
 
-readFail001.hs:108:42: error: [GHC-76037]
+readFail001.hs:108:44: error: [GHC-76037]
     Not in scope: data constructor ‘Bar’
 
 readFail001.hs:113:23: error: [GHC-76037]

@@ -20,7 +20,7 @@ main = do
   hClose h_out
   
   
-  the_array <- newListArray (0, 11) [0 | i <- [1..12]]
+  the_array <- newListArray (0, 11) [0 | _ <- [1..12]]
   
   -- Read in almost all of the array
   h_in <- openBinaryFile "array001.data" ReadMode

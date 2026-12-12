@@ -1,4 +1,3 @@
-
 T12033.hs:11:22: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found type wildcard ‘_’ standing for ‘v -> t’
       Where: ‘v’ is a rigid type variable bound by
@@ -9,7 +8,7 @@ T12033.hs:11:22: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
                the inferred types of
                  makeTuple :: v -> t
                  makeExpression :: v -> t
-               at T12033.hs:(10,4)-(12,39)
+               at T12033.hs:(10,4)-(12,40)
     • In the type signature: makeExpression :: _
       In an equation for ‘tripleStoreToRuleSet’:
           tripleStoreToRuleSet getAtom
@@ -17,7 +16,8 @@ T12033.hs:11:22: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
             where
                 makeTuple v = makeExpression v
                 makeExpression :: _
-                makeExpression v = makeTuple getAtom
+                makeExpression _v = makeTuple getAtom
     • Relevant bindings include
         getAtom :: v (bound at T12033.hs:7:22)
         tripleStoreToRuleSet :: v -> v (bound at T12033.hs:7:1)
+

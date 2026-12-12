@@ -8,5 +8,5 @@ import Prelude (fromInteger)
 pattern InlinablePattern a = [[[[a]]]]
 {-# INLINEABLE InlinablePattern #-}
 
-testInMatcher (InlinablePattern x) = 1
+testInMatcher (InlinablePattern _) = 1
 testInMatcher _ = 2

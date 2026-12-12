@@ -21,7 +21,7 @@ type family PartialTF t :: Symbol where
                                                          :<>: ShowType a)
 
 testPartialTF :: forall a. (KnownSymbol (PartialTF a)) => a -> String
-testPartialTF t = symbolVal (Proxy :: Proxy (PartialTF a))
+testPartialTF _ = symbolVal (Proxy :: Proxy (PartialTF a))
 
 t1 = testPartialTF 'a'
 

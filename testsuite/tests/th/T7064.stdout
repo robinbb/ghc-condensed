@@ -1,12 +1,12 @@
-f1_0 x_1 = 1
-f2_0 x_1 = 2
-f3_0 x_1 = 3
+f1_0 _ = 1
+f2_0 _ = 2
+f3_0 _ = 3
 {-# INLINE f1_0 #-}
 {-# INLINE [2] f2_0 #-}
 {-# INLINE CONLIKE [~2] f3_0 #-}
-g1_0 x_1 = 1
-g2_0 x_1 = 2
-g3_0 x_1 = 3
+g1_0 _ = 1
+g2_0 _ = 2
+g3_0 _ = 3
 {-# SPECIALISE
     g1_0 :: GHC.Internal.Types.Int -> GHC.Internal.Types.Int #-}
 {-# SPECIALISE [2]

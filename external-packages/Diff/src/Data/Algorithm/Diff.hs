@@ -227,7 +227,7 @@ dstep
   -> [DL]                 -- ^ A non-empty wave front of nodes at edit distance D+1
 -- @lena@, @lenb@ and @_d@ are named in the first equation as a workaround
 -- to https://github.com/ucsd-progsys/liquidhaskell/issues/2704
-dstep lena lenb _ _d [] = error "dstep: Cannot perform expansion on an empty list of nodes"
+dstep _ _ _ _d [] = error "dstep: Cannot perform expansion on an empty list of nodes"
 -- This definition branches according to whether a node is on a boundary
 -- to avoid constructing out-of-bound nodes and discarding other non-competing nodes.
 dstep lena lenb cd _ (dl:dls) =
@@ -638,7 +638,7 @@ _wfDistanceLowerBound
       -> { poj prev >= lenb =>  _wfDistanceToGoal lena lenb xs > _manhattanDistance lena lenb prev}
  @-}
 _wfDistanceLowerBound :: Int -> Int -> DL -> [DL] -> ()
-_wfDistanceLowerBound lena lenb prev [] = ()
+_wfDistanceLowerBound _ _ _ [] = ()
 _wfDistanceLowerBound lena lenb prev xs@(_:_) = ()
   where
     _lemma = _wfDistanceLowerBoundK lena lenb (_kdiag prev - 2) xs

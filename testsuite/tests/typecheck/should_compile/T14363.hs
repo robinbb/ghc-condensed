@@ -4,7 +4,7 @@ import Data.Functor (Functor(fmap))
 
 import Data.Coerce
 
-foo x = [fmap, coerce]
+foo _ = [fmap, coerce]
 -- Should work
 -- foo :: forall b (f :: * -> *) a p.
 --        (Functor f, Coercible a (f a), Coercible b (f b)) =>

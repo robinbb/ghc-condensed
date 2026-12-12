@@ -24,7 +24,7 @@ import Lisplikefns
 
 tautologyp :: (Lisplist, Lisplist, Lisplist) -> Bool
 tautologyp (Nil, _, _) = False
-tautologyp (term@(Atom x), truelst, _) = truep (term, truelst)
+tautologyp (term@(Atom _), truelst, _) = truep (term, truelst)
 tautologyp (term@(Cons (x, y)), truelst, falselst) =
     if truep (term, truelst) then True
     else if falsep (term, falselst) then False

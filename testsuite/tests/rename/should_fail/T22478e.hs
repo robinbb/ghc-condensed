@@ -5,11 +5,11 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 data Proxy a = P
 
-f (P @[a,b])    = ()
+f (P @[_a,_b])    = ()
 g (P @1)        = ()
-h (P @(t @k))   = ()
-j (P @(t :: k)) = ()
-k (P @('(a,b))) = ()
+h (P @(_t @_k))   = ()
+j (P @(_t :: k)) = ()
+k (P @('(_a,_b))) = ()
 l (P @"str")    = ()
 d (P @'c')      = ()
 e (P @'True)    = ()

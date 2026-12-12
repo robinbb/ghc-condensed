@@ -87,7 +87,7 @@ bdscl m vs
                        else error "bdscl:dinverse in matrix"
 
 	diag_inverses = map inverse (diag_blocks m)
-        inverse (r,c,b) = binverse b
+        inverse (_,_,b) = binverse b
 \end{code}
 
 
@@ -231,7 +231,7 @@ pseudofactor n mat
         first_col_in_row r
            = if getrow r mat == [] then  maxblock
              else colno (maybe (error "head: empty list") NE.head (NE.nonEmpty (getrow r mat)))
-        colno (r,c,b) = c
+        colno (_,c,_) = c
         firstcols = [first_col_in_row r | r<-[n..maxblock]]
         firstcol r = firstcols !! (r-n)
         exist r c
@@ -250,9 +250,9 @@ pseudofactor n mat
              result =  if i<j then [b' i i] `mult` ([b i j] `sub` sumpartU)
                       else [b i j] `sub` sumpartL
              sumpartU = sumblocks [ [bik] `mult` [b k j]
-                                      | (x,k,bik) <- (getrow i mat), k<i ]
+                                      | (_,k,bik) <- (getrow i mat), k<i ]
              sumpartL = sumblocks [ [bik] `mult` [b' k k] `mult` [b' k j]
-                                      | (x,k,bik) <- (getrow i mat), k<j ]
+                                      | (_,k,bik) <- (getrow i mat), k<j ]
 
 
 
@@ -307,8 +307,8 @@ backward m ys
 
 \begin{code}
 mult [ ] [ ] = []
-mult [x] [ ] = []
-mult [ ] [y] = []
+mult [_] [ ] = []
+mult [ ] [_] = []
 mult [x] [y] = [bmult x y]
 mult _ _ = error "mult: unexpected arguments"
 
@@ -360,7 +360,7 @@ diag_blocks m
 	diags = [filter is_diag (getrow i m) | i <- blocknums m]
 
 is_diag :: Block_tuple -> Bool
-is_diag (r,c,b) = r==c
+is_diag (r,c,_) = r==c
 
 
 blocknums :: Matrix -> [Int]
@@ -386,7 +386,7 @@ rowsnumbered m
    = concat [ goodrow i (getrow i m) | i <- blocknums m ]
      where
 	goodrow i row = concat  (map (isrow i) row)
-	isrow i (r,c,b)
+	isrow i (r,_,_)
 	   =if i==r then  []
 	    else  ("Row " ++ (show i) ++ " is misnumbered\n")
 
@@ -395,11 +395,11 @@ symmetric m
    = concat [ symmetric_row (getrow i m) | i <- blocknums m ]
      where
 	symmetric_row row = concat [ has_corresponding elem | elem <- row ]
-	has_corresponding (r,c,b)
+	has_corresponding (r,c,_)
 	   = if exists c r then []
 	     else "Cannot find corresponding block for " ++ (show (r,c))++"\n"
 	exists r c = (filter (iscol c) (getrow r m)) /= []
-	iscol c (i,j,b) = c==j
+	iscol c (_,j,_) = c==j
 
 sorted :: Matrix -> [Char]
 sorted m

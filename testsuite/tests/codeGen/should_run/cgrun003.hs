@@ -11,4 +11,4 @@ id2 = s k k
 
 s x y z = x z (y z)
 
-k x y = x
+k x _ = x

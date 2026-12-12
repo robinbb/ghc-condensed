@@ -3,5 +3,5 @@ where
 
 
 myMap :: (a -> b) -> [a] -> [b]
-myMap f [] = []
+myMap _ [] = []
 myMap f (x:xs) = f x : myMap f xs

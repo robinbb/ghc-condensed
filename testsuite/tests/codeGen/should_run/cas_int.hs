@@ -24,7 +24,7 @@ import GHC.Types
 #include "MachDeps.h"
 
 main = do
-   alloca $ \(ptr_p :: Ptr (Ptr Word)) -> do
+   alloca $ \(_ :: Ptr (Ptr Word)) -> do
      alloca $ \(ptr_i :: Ptr Word) -> do
        alloca $ \(ptr_j :: Ptr Word) -> do
           poke ptr_i (1 :: Word)

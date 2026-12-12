@@ -58,7 +58,7 @@ type MST = MachineStateTrans
 setMTerminated
     = ST (\ms -> (ms { status = Just "Terminated" }, Just ()))
 
-setMSvc call
+setMSvc _
     = ST (\ms -> (ms { status = Just "Service" }, Just ()))
 
 -- -------------------------------------------------------------------

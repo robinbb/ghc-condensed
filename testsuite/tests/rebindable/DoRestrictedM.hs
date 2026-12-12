@@ -72,7 +72,7 @@ newtype SMPlus a = SMPlus{unSM:: Set.Set a}
 
 instance MN2 SMPlus a where
     return = SMPlus . Set.singleton
-    fail x = SMPlus $ Set.empty
+    fail _ = SMPlus $ Set.empty
 
 instance Prelude.Ord b => MN3 SMPlus a b where
     m >>= f = SMPlus (Set.foldr (Set.union . unSM . f) Set.empty (unSM m))

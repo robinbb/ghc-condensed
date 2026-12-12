@@ -56,9 +56,9 @@ happyDoParse start_state = happyNewToken start_state notHappyAtAll notHappyAtAll
 -- If the current token is ERROR_TOK, it means we've just accepted a partial
 -- parse (a %partial parser).  We must ignore the saved token on the top of
 -- the stack in this case.
-happyAccept ERROR_TOK tk st sts (_ `HappyStk` ans `HappyStk` _) =
+happyAccept ERROR_TOK _ _ _ (_ `HappyStk` ans `HappyStk` _) =
         happyReturn1 ans
-happyAccept j tk st sts (HappyStk ans _) =
+happyAccept j _ st _ (HappyStk ans _) =
         (happyTcHack j (happyTcHack st)) (happyReturn1 ans)
 
 -----------------------------------------------------------------------------
@@ -148,7 +148,7 @@ happyShift new_state ERROR_TOK tk st sts stk@(x `HappyStk` _) =
      DEBUG_TRACE("shifting the error token")
      happyDoAction i tk new_state (HappyCons st sts) stk
 
-happyShift new_state i tk st sts stk =
+happyShift new_state _ tk st sts stk =
      happyNewToken new_state (HappyCons st sts) (MK_TOKEN(tk) `HappyStk` stk)
 
 -- happyReduce is specialised for the common cases.
@@ -200,7 +200,7 @@ happyDrop 0# l               = l
 happyDrop n  (HappyCons _ t) = happyDrop MINUS(n,(1# :: Happy_Int)) t
 
 happyDropStk 0# l                 = l
-happyDropStk n  (x `HappyStk` xs) = happyDropStk MINUS(n,(1#::Happy_Int)) xs
+happyDropStk n  (_ `HappyStk` xs) = happyDropStk MINUS(n,(1#::Happy_Int)) xs
 
 -----------------------------------------------------------------------------
 -- Moving to a new state after a reduction
@@ -479,7 +479,7 @@ notHappyAtAll = Happy_Prelude.error "Internal Happy parser panic. This is not su
 -- Hack to get the typechecker to accept our action functions
 
 happyTcHack :: Happy_Int -> a -> a
-happyTcHack x y = y
+happyTcHack _ y = y
 {-# INLINE happyTcHack #-}
 
 -----------------------------------------------------------------------------
@@ -490,7 +490,7 @@ happyTcHack x y = y
 
 happyDoSeq, happyDontSeq :: a -> b -> b
 happyDoSeq   a b = a `Happy_GHC_Exts.seq` b
-happyDontSeq a b = b
+happyDontSeq _ b = b
 
 -----------------------------------------------------------------------------
 -- Don't inline any functions from the template.  GHC has a nasty habit

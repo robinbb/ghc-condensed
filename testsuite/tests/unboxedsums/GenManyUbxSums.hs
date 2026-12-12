@@ -76,7 +76,7 @@ mkTest n (t1,_,_)=
     in (test_code,test_name)
 
 -- Test all the tuples
-mkTests n combos =
+mkTests _ combos =
     let (defs, names) = unzip $ zipWith mkTest [0..] combos
         assert_results = "\nassert_results = and [" ++ (concat $ intersperse "," names) ++ "]\n" :: String
     in unlines defs ++ assert_results

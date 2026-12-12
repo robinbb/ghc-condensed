@@ -167,7 +167,7 @@ prop_match_yields_delim :: Delim Elt -> [Elt] -> Bool
 prop_match_yields_delim d l =
   case matchDelim (unDelim d) l of
     Nothing -> True
-    Just (del, rest) -> isDelimMatch d del
+    Just (del, _) -> isDelimMatch d del
 
 prop_splitInternal_lossless :: Delim Elt -> [Elt] -> Bool
 prop_splitInternal_lossless d l = concatMap fromElem (splitInternal (unDelim d) l) == l
@@ -186,7 +186,7 @@ prop_splitInternal_text_not_delims d l =
 
 noConsecDelims :: SplitList Elt -> Bool
 noConsecDelims [] = True
-noConsecDelims [x] = True
+noConsecDelims [_] = True
 noConsecDelims (Delim _ : Delim _ : _) = False
 noConsecDelims (_ : xs) = noConsecDelims xs
 
@@ -380,7 +380,7 @@ unNN (NonNegative x) = x
 
 mInit :: [a] -> [a]
 mInit [] = []
-mInit [x] = []
+mInit [_] = []
 mInit (x : xs) = x : maybe (error "init: empty list") NE.init (NE.nonEmpty xs)
 
 newtype EltWS = EltWS {unEltWS :: Char}

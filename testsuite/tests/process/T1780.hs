@@ -14,7 +14,7 @@ import System.IO
 import System.Process
 
 launch :: String -> IO String
-launch i = do (hin,hout,herr,ph) <- runInteractiveProcess "cat" [] Nothing Nothing
+launch i = do (hin,hout,_,_) <- runInteractiveProcess "cat" [] Nothing Nothing
               -- forkIO $ collect ph  -- This doesn't seem to be relevant to the problem.
               forkIO $ do hPutStr hin i
                           hClose hin

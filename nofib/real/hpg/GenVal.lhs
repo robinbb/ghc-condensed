@@ -80,7 +80,7 @@ of depth $\leq$ \prog{dp}.
 
 > gen_id_val :: Int -> Argtype -> Vcont -> Cont
 > gen_id_val dp (Name_type tn) vc  =  gen_val tn dp vc
-> gen_id_val dp (Basic_type bt) vc  =  gen_basic_val bt vc
+> gen_id_val _ (Basic_type bt) vc  =  gen_basic_val bt vc
 > gen_id_val dp (List_type id) vc
 >     =  upto max_list_len
 >        (\r -> cmap (rep r (gen_id_val (dp - one) id))

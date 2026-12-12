@@ -27,4 +27,4 @@ ex2 :: forall c. (forall a -> Eq a => forall b. (a ~ [b]) => c) -> c
 ex2 = ex2
 
 -- no type signature for foo
-foo = ex2 (\c -> True)
+foo = ex2 (\_ -> True)

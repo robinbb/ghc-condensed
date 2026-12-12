@@ -47,7 +47,7 @@ getPureLine = do crashIfNull
                  return x
 
 crashIfNull :: State PureState ()
-crashIfNull = do (x, y ) <- get
+crashIfNull = do (x, _ ) <- get
                  when (null x) $ throw UnexpectedEOI
 
 getPureChar :: State PureState Char
@@ -73,8 +73,8 @@ outputLnPure s = modify (second $ (|> '\n') . (>< fromList s))
 
 instance Run (State PureState) Output    where runAlgebra (Output s w)        = outputPure s   >> w
 instance Run (State PureState) OutputLn  where runAlgebra (OutputLn s w)      = outputLnPure s >> w
-instance Run (State PureState) Line      where runAlgebra (Line s w)          = getPureLine    >>= w
-instance Run (State PureState) Character where runAlgebra (Character s w)     = getPureChar    >>= w
+instance Run (State PureState) Line      where runAlgebra (Line _ w)          = getPureLine    >>= w
+instance Run (State PureState) Character where runAlgebra (Character _ w)     = getPureChar    >>= w
 
 -- | The 'Pure' backend supports only simple input and output.
 --   Support for 'Password' and 'LinePrewritten' features can be added with 

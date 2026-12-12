@@ -13,8 +13,8 @@ import Data.Typeable
 deriving instance Typeable InstancesInWrongModule
 
 instance Data InstancesInWrongModule where
-    gfoldl  k z = undefined
-    gunfold k z = undefined
+    gfoldl  _ _ = undefined
+    gunfold _ _ = undefined
     toConstr = error "toConstr: not implemented"
     dataTypeOf = error "dataTypeOf: not implemented"
 

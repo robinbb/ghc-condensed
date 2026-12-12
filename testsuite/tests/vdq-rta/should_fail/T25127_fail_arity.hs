@@ -16,10 +16,10 @@ data ProxyVis a where
        ProxyVis a
 
 f0 K         = ()   -- too few
-f1 (K a)     = ()   -- too few
-f2 (K a b)   = ()   -- just right
-f3 (K a b c) = ()   -- too many
+f1 (K _a)     = ()   -- too few
+f2 (K _a _b)   = ()   -- just right
+f3 (K _a _b _c) = ()   -- too many
 
 g0 V       = ()  -- too few
-g1 (V a)   = ()  -- just right
-g2 (V a b) = ()  -- too many
+g1 (V _a)   = ()  -- just right
+g2 (V _a _b) = ()  -- too many

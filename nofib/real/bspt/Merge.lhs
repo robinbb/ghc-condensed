@@ -22,10 +22,10 @@
 > union = merge rules
 >		where
 > 		rules :: BSPT -> BSPT -> BSPT						
-> 		rules cell@(Cell In _ _) tree = cell
-> 		rules cell@(Cell Out _ _) tree = tree
-> 		rules tree cell@(Cell In _ _) = cell
-> 		rules tree cell@(Cell Out _ _) = tree
+> 		rules cell@(Cell In _ _) _ = cell
+> 		rules (Cell Out _ _) tree = tree
+> 		rules _ cell@(Cell In _ _) = cell
+> 		rules tree (Cell Out _ _) = tree
 > 		rules _ _ = error "rules: unexpected arguments"
 
 
@@ -33,10 +33,10 @@
 > intersection = merge rules
 >		where
 > 		rules :: BSPT -> BSPT -> BSPT						
-> 		rules cell@(Cell In _ _) tree = tree
-> 		rules cell@(Cell Out _ _) tree = cell
-> 		rules tree cell@(Cell In _ _) = tree
-> 		rules tree cell@(Cell Out _ _) = cell
+> 		rules (Cell In _ _) tree = tree
+> 		rules cell@(Cell Out _ _) _ = cell
+> 		rules tree (Cell In _ _) = tree
+> 		rules _ cell@(Cell Out _ _) = cell
 > 		rules _ _ = error "rules: unexpected arguments"
 		
 > subtract_YORK :: BSPT -> BSPT -> BSPT
@@ -75,9 +75,9 @@
 		partitioning function - this is then applied to the tree.
 	
 > partTree :: Partition -> BSPT -> (BSPT,BSPT)
-> partTree part (Cell x region a) = (mkCell x (newRegion region part),
+> partTree part (Cell x region _) = (mkCell x (newRegion region part),
 >				     mkCell x (newRegion region (flip_YORK part)))
-> partTree part@(Fc sp p) tree@(BSP (Fc st t) (_,region) _ _)
+> partTree part@(Fc sp p) tree@(BSP (Fc st t) (_,_) _ _)
 >	=  case (location p st, location t sp) of
 >                         (Coincident,_)        -> if p==t
 >                                                  then onParallel part tree
@@ -94,11 +94,11 @@
 	partition
 
 > onParallel :: Partition -> BSPT -> (BSPT,BSPT)
-> onParallel p (BSP t _ rear fore) = (rear,fore)
+> onParallel _ (BSP _ _ rear fore) = (rear,fore)
 > onParallel _ _ = error "onParallel: unexpected arguments"
 
 > onAntiparallel :: Partition -> BSPT -> (BSPT,BSPT)
-> onAntiparallel p (BSP t _ rear fore) = (fore,rear)
+> onAntiparallel _ (BSP _ _ rear fore) = (fore,rear)
 > onAntiparallel _ _ = error "onAntiparallel: unexpected arguments"
 
 > pinPostinNeg :: Partition -> BSPT -> (BSPT,BSPT)

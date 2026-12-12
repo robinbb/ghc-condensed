@@ -41,7 +41,7 @@ gshow' = gshow_help `ext1Q` gshowList
 
 intersperse :: a -> [a] -> [a]
 intersperse _ []     = []
-intersperse x [e]    = [e]
+intersperse _ [e]    = [e]
 intersperse x (e:es) = (e:(x:intersperse x es))
 
 tests = ( gshow' "foo"

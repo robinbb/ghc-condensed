@@ -27,12 +27,12 @@ chanTest n = do
   forkIO (writer chan n)
   reader chan n
 
-reader chan 0 = return ()
+reader _ 0 = return ()
 reader chan n = do
   takeMVar chan
   reader chan (n-1)
 
-writer chan 0 = return ()
+writer _ 0 = return ()
 writer chan n = do
   putMVar chan ()
   writer chan (n-1)

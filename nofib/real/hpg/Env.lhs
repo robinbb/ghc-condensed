@@ -167,7 +167,7 @@ as the integer divided by the sum of the integers in the list.
 
 > choosew :: [(Int,x)] -> (Xcont x) -> Cont
 > choosew ps xc
->     =  upto (sum [i | (i,x) <- ps] - one) (f ps)
+>     =  upto (sum [i | (i,_) <- ps] - one) (f ps)
 >        where
 >        f ((i,x):ps') n | n < i  =  xc x
 >                        | True   =  f ps' (n-i)
@@ -288,7 +288,7 @@ an altered environment from which the data has been removed, if necessary.
 
 > get_all_type_names :: (Xscont Type_name) -> Cont
 > get_all_type_names tnsc e@(MkEnv _ _ _ _ te _ _ _)
->     =  tnsc [tn | (tn,t) <- te] e
+>     =  tnsc [tn | (tn,_) <- te] e
 
 > get_all_type_decls :: (Xscont Type_decl) -> Cont
 > get_all_type_decls tdsc e@(MkEnv _ _ _ _ te _ _ _)

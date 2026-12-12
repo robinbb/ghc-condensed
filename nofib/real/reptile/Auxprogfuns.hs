@@ -29,7 +29,7 @@ import Rational
 
 concmap3 :: (a -> b -> c -> [d]) -> [a] -> [b] -> [c] -> [d]
 concmap3 f (x:xs) (y:ys) (z:zs) = f x y z ++ concmap3 f xs ys zs
-concmap3 f _      _       _     = []
+concmap3 _ _      _       _     = []
 
 -- see the pic related definitions for where the numbers come from
 
@@ -104,7 +104,7 @@ deline _ _ = error "deline: unexpected arguments"
 --CR remove1 xs y is xs with 1st occurrence (if any) of y removed
 remove1 :: (Eq a) => [a] -> a -> [a]
 remove1 (l:ls) i = if i==l then ls else l : remove1 ls i
-remove1 []     i = []
+remove1 []     _ = []
 
 --CR replaced explicit recursion with foldl application
 listremove1 :: (Eq a) => [a] -> [a] -> [a]

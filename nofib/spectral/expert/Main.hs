@@ -89,7 +89,7 @@ process contents input =
 -- to make sure that the user is not asked the same question twice. The first
 -- argument is a list of the questions seen so far.
 
-strip qs [] = []
+strip _ [] = []
 strip qs (Question q : rs) =
    if elem q qs then strip qs rs else
    Question q : strip (q:qs) rs
@@ -101,10 +101,10 @@ strip qs (soln:rs) = soln : strip qs rs
 -- answers from the user to determine whether to continue displaying more
 -- solutions.
 
-display [] xs as = "No (more) solutions\n"
+display [] _ _ = "No (more) solutions\n"
 display (Question q : rs) xs as =
    "Is it true that " ++ q ++ "?\n" ++ display rs xs (maybe (error "tail: empty list") NE.tail (NE.nonEmpty as))
-display (Soln env vs : rs) xs as =
+display (Soln env _ : rs) xs as =
    "Solution: " ++ sol ++ ". More?\n" ++ etc  where
    sol = showVars env xs
    etc = if as == [] || maybe (error "head: empty list") NE.head (NE.nonEmpty as) == False then "" else display rs xs (maybe (error "tail: empty list") NE.tail (NE.nonEmpty as))

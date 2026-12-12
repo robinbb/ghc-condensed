@@ -2,4 +2,4 @@
 module T24571 where
 
 g :: forall a -> ()
-g $([p| a |]) = ()
+g $([p| _a |]) = ()

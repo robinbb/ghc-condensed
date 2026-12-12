@@ -8,4 +8,4 @@ import Prelude (fromInteger, fromRational, negate)
 
 import Data.Maybe (Maybe(Just))
 
-foo x = Just (1#)
+foo _x = Just (1#)

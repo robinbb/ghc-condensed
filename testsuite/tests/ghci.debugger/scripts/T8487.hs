@@ -11,7 +11,7 @@ import Control.Exception
 f = do
   ma <- try $ evaluate a
   x <- case ma of
-    Right str -> return a
+    Right _ -> return a
     Left  err -> return $ show (err :: SomeException)
   putStrLn x
   where

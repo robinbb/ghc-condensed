@@ -16,7 +16,7 @@ main :: IO ()
 main = putStrLn . show $ qqq ['c']
 
 qqq :: [a] -> Maybe (a, [a])
-qqq ts = do { (a:b:as) <- Just ts
+qqq ts = do { (a:_:as) <- Just ts
             ; return (a, as) }
 
 newtype ST a b = ST (a, b)

@@ -151,7 +151,7 @@ stripFooter (Xml body) = Xml (findDiv body)
 stripVersions :: [String] -> Xml -> Xml
 stripVersions xs (Xml body) = Xml $ foldr id body $ map go xs
   where
-    go pkg "" = ""
+    go _ "" = ""
     go pkg body@(x:body') = case stripPrefix pkg body of
       Just ('-':rest)
         | (version,'-':rest') <- span (/= '-') rest

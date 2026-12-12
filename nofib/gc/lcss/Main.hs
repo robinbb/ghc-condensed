@@ -43,8 +43,8 @@ algb xs ys
 	    in (y,kjcurr) : algb2 k0j kjcurr ys
 
 algc :: (Eq a) => Int -> Int -> [a] -> [a] -> [a] -> [a]
-algc m n xs []  = id
-algc m n [x] ys = if x `elem` ys then (x:) else id
+algc _ _ _ []  = id
+algc _ _ [x] ys = if x `elem` ys then (x:) else id
 algc m n xs ys
   = algc m2 k xs1 (take k ys) . algc (m-m2) (n-k) xs2 (drop k ys)
   where
@@ -58,7 +58,7 @@ algc m n xs ys
 
     k = findk 0 0 (-1) (zip l1 l2)
 
-    findk k km m [] = km
+    findk _ km _ [] = km
     findk k km m ((x,y):xys)
       | x+y >= m  = findk (k+1) k  (x+y) xys
       | otherwise = findk (k+1) km m     xys

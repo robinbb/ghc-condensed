@@ -102,7 +102,7 @@ pt_dist (Pt x1 y1 z1) (Pt x2 y2 z2) = _SQRT_ ((dx _MUL_ dx) _ADD_ (dy _MUL_ dy) 
 pt_phi (Pt x y z) = _ATAN2_ ((_COS_ b _MUL_ z) _ADD_ (_SIN_ b _MUL_ x)) y
     where b = _ATAN2_ x z
 
-pt_theta (Pt x y z) = _ATAN2_ x z
+pt_theta (Pt x _ z) = _ATAN2_ x z
 
 -- -- COORDINATE TRANSFORMATIONS ----------------------------------------------
 
@@ -233,143 +233,143 @@ tfo_align (Pt x1 y1 z1) (Pt x2 y2 z2) (Pt x3 y3 z3)
 --  h3XXX o3XXX n1 n3 c2 c4 c5 c6
 
 is_A (Nuc
-        dgf_base_tfo p_o3XXX_275_tfo p_o3XXX_180_tfo p_o3XXX_60_tfo
-        p o1p o2p o5XXX c5XXX h5XXX h5XXXXXX c4XXX h4XXX o4XXX c1XXX h1XXX c2XXX h2XXXXXX o2XXX h2XXX
-        c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
-        (A n6 n7 n9 c8 h2 h61 h62 h8))
+        _ _ _ _
+        _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+        _ _ _ _ _ _ _ _ _
+        (A _ _ _ _ _ _ _ _))
   = True
-is_A x
+is_A _
   = False
 
 is_C (Nuc
-        dgf_base_tfo p_o3XXX_275_tfo p_o3XXX_180_tfo p_o3XXX_60_tfo
-        p o1p o2p o5XXX c5XXX h5XXX h5XXXXXX c4XXX h4XXX o4XXX c1XXX h1XXX c2XXX h2XXXXXX o2XXX h2XXX
-        c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
-        (C n4 o2 h41 h42 h5 h6))
+        _ _ _ _
+        _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+        _ _ _ _ _ _ _ _ _
+        (C _ _ _ _ _ _))
   = True
-is_C x
+is_C _
   = False
 
 is_G (Nuc
-        dgf_base_tfo p_o3XXX_275_tfo p_o3XXX_180_tfo p_o3XXX_60_tfo
-        p o1p o2p o5XXX c5XXX h5XXX h5XXXXXX c4XXX h4XXX o4XXX c1XXX h1XXX c2XXX h2XXXXXX o2XXX h2XXX
-        c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
-        (G n2 n7 n9 c8 o6 h1 h21 h22 h8))
+        _ _ _ _
+        _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+        _ _ _ _ _ _ _ _ _
+        (G _ _ _ _ _ _ _ _ _))
   = True
-is_G x
+is_G _
   = False
 
 nuc_C1XXX
   (Nuc
-    dgf_base_tfo p_o3XXX_275_tfo p_o3XXX_180_tfo p_o3XXX_60_tfo
-    p o1p o2p o5XXX c5XXX h5XXX h5XXXXXX c4XXX h4XXX o4XXX c1XXX h1XXX c2XXX h2XXXXXX o2XXX h2XXX
-    c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
-    x)
+    _ _ _ _
+    _ _ _ _ _ _ _ _ _ _ c1XXX _ _ _ _ _
+    _ _ _ _ _ _ _ _ _
+    _)
   = c1XXX
 
 nuc_C2
   (Nuc
-    dgf_base_tfo p_o3XXX_275_tfo p_o3XXX_180_tfo p_o3XXX_60_tfo
-    p o1p o2p o5XXX c5XXX h5XXX h5XXXXXX c4XXX h4XXX o4XXX c1XXX h1XXX c2XXX h2XXXXXX o2XXX h2XXX
-    c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
-    x)
+    _ _ _ _
+    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    _ _ _ _ _ c2 _ _ _
+    _)
   = c2
 
 nuc_C3XXX
   (Nuc
-    dgf_base_tfo p_o3XXX_275_tfo p_o3XXX_180_tfo p_o3XXX_60_tfo
-    p o1p o2p o5XXX c5XXX h5XXX h5XXXXXX c4XXX h4XXX o4XXX c1XXX h1XXX c2XXX h2XXXXXX o2XXX h2XXX
-    c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
-    x)
+    _ _ _ _
+    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    c3XXX _ _ _ _ _ _ _ _
+    _)
   = c3XXX
 
 nuc_C4
   (Nuc
-    dgf_base_tfo p_o3XXX_275_tfo p_o3XXX_180_tfo p_o3XXX_60_tfo
-    p o1p o2p o5XXX c5XXX h5XXX h5XXXXXX c4XXX h4XXX o4XXX c1XXX h1XXX c2XXX h2XXXXXX o2XXX h2XXX
-    c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
-    x)
+    _ _ _ _
+    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    _ _ _ _ _ _ c4 _ _
+    _)
   = c4
 
 nuc_C4XXX
   (Nuc
-    dgf_base_tfo p_o3XXX_275_tfo p_o3XXX_180_tfo p_o3XXX_60_tfo
-    p o1p o2p o5XXX c5XXX h5XXX h5XXXXXX c4XXX h4XXX o4XXX c1XXX h1XXX c2XXX h2XXXXXX o2XXX h2XXX
-    c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
-    x)
+    _ _ _ _
+    _ _ _ _ _ _ _ c4XXX _ _ _ _ _ _ _ _
+    _ _ _ _ _ _ _ _ _
+    _)
   = c4XXX
 
 nuc_N1
   (Nuc
-    dgf_base_tfo p_o3XXX_275_tfo p_o3XXX_180_tfo p_o3XXX_60_tfo
-    p o1p o2p o5XXX c5XXX h5XXX h5XXXXXX c4XXX h4XXX o4XXX c1XXX h1XXX c2XXX h2XXXXXX o2XXX h2XXX
-    c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
-    x)
+    _ _ _ _
+    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    _ _ _ n1 _ _ _ _ _
+    _)
   = n1
 
 nuc_O3XXX
   (Nuc
-    dgf_base_tfo p_o3XXX_275_tfo p_o3XXX_180_tfo p_o3XXX_60_tfo
-    p o1p o2p o5XXX c5XXX h5XXX h5XXXXXX c4XXX h4XXX o4XXX c1XXX h1XXX c2XXX h2XXXXXX o2XXX h2XXX
-    c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
-    x)
+    _ _ _ _
+    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    _ _ o3XXX _ _ _ _ _ _
+    _)
   = o3XXX
 
 nuc_P
   (Nuc
-    dgf_base_tfo p_o3XXX_275_tfo p_o3XXX_180_tfo p_o3XXX_60_tfo
-    p o1p o2p o5XXX c5XXX h5XXX h5XXXXXX c4XXX h4XXX o4XXX c1XXX h1XXX c2XXX h2XXXXXX o2XXX h2XXX
-    c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
-    x)
+    _ _ _ _
+    p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    _ _ _ _ _ _ _ _ _
+    _)
   = p
 
 nuc_dgf_base_tfo
   (Nuc
-    dgf_base_tfo p_o3XXX_275_tfo p_o3XXX_180_tfo p_o3XXX_60_tfo
-    p o1p o2p o5XXX c5XXX h5XXX h5XXXXXX c4XXX h4XXX o4XXX c1XXX h1XXX c2XXX h2XXXXXX o2XXX h2XXX
-    c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
-    x)
+    dgf_base_tfo _ _ _
+    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    _ _ _ _ _ _ _ _ _
+    _)
   = dgf_base_tfo
 
 nuc_p_o3XXX_180_tfo
   (Nuc
-    dgf_base_tfo p_o3XXX_275_tfo p_o3XXX_180_tfo p_o3XXX_60_tfo
-    p o1p o2p o5XXX c5XXX h5XXX h5XXXXXX c4XXX h4XXX o4XXX c1XXX h1XXX c2XXX h2XXXXXX o2XXX h2XXX
-    c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
-    x)
+    _ _ p_o3XXX_180_tfo _
+    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    _ _ _ _ _ _ _ _ _
+    _)
   = p_o3XXX_180_tfo
 
 nuc_p_o3XXX_275_tfo
   (Nuc
-    dgf_base_tfo p_o3XXX_275_tfo p_o3XXX_180_tfo p_o3XXX_60_tfo
-    p o1p o2p o5XXX c5XXX h5XXX h5XXXXXX c4XXX h4XXX o4XXX c1XXX h1XXX c2XXX h2XXXXXX o2XXX h2XXX
-    c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
-    x)
+    _ p_o3XXX_275_tfo _ _
+    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    _ _ _ _ _ _ _ _ _
+    _)
   = p_o3XXX_275_tfo
 
 nuc_p_o3XXX_60_tfo
   (Nuc
-    dgf_base_tfo p_o3XXX_275_tfo p_o3XXX_180_tfo p_o3XXX_60_tfo
-    p o1p o2p o5XXX c5XXX h5XXX h5XXXXXX c4XXX h4XXX o4XXX c1XXX h1XXX c2XXX h2XXXXXX o2XXX h2XXX
-    c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
-    x)
+    _ _ _ p_o3XXX_60_tfo
+    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    _ _ _ _ _ _ _ _ _
+    _)
   = p_o3XXX_60_tfo
 
 rA_N9
   (Nuc
-    dgf_base_tfo p_o3XXX_275_tfo p_o3XXX_180_tfo p_o3XXX_60_tfo
-    p o1p o2p o5XXX c5XXX h5XXX h5XXXXXX c4XXX h4XXX o4XXX c1XXX h1XXX c2XXX h2XXXXXX o2XXX h2XXX
-    c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
-    (A n6 n7 n9 c8 h2 h61 h62 h8))
+    _ _ _ _
+    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    _ _ _ _ _ _ _ _ _
+    (A _ _ n9 _ _ _ _ _))
   = n9
 rA_N9 _ = error "rA_N9: unexpected argument"
 
 rG_N9
   (Nuc
-    dgf_base_tfo p_o3XXX_275_tfo p_o3XXX_180_tfo p_o3XXX_60_tfo
-    p o1p o2p o5XXX c5XXX h5XXX h5XXXXXX c4XXX h4XXX o4XXX c1XXX h1XXX c2XXX h2XXXXXX o2XXX h2XXX
-    c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
-    (G n2 n7 n9 c8 o6 h1 h21 h22 h8))
+    _ _ _ _
+    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    _ _ _ _ _ _ _ _ _
+    (G _ _ n9 _ _ _ _ _ _))
   = n9
 rG_N9 _ = error "rG_N9: unexpected argument"
 
@@ -390,12 +390,12 @@ mk_var i t n = Var i t (make_relative_nuc t n)
 absolute_pos (Var i t n) p = p
 #else
 mk_var i t n = Var i t n
-absolute_pos (Var i t n) p = tfo_apply t p
+absolute_pos (Var _ t _) p = tfo_apply t p
 #endif
 
-atom_pos atom v@(Var i t n) = absolute_pos v (atom n)
+atom_pos atom v@(Var _ _ n) = absolute_pos v (atom n)
 
-get_var id (v@(Var i t n):lst) = if i _EQ_INT_ id then v else get_var id lst
+get_var id (v@(Var i _ _):lst) = if i _EQ_INT_ id then v else get_var id lst
 get_var _ _ = error "get_var: unexpected arguments"
 
 make_relative_nuc
@@ -578,7 +578,7 @@ make_relative_nuc
 
 -- Sequential backtracking algorithm
 
-search partial_inst [] constraint = [partial_inst]
+search partial_inst [] _ = [partial_inst]
 search partial_inst (h:t) constraint = try_assignments (h partial_inst)
     where try_assignments [] = []
           try_assignments (v:vs) | constraint v partial_inst = (search (v:partial_inst) t constraint) ++ (try_assignments vs)
@@ -626,7 +626,7 @@ search partial_inst (h:t) constraint = try_assignments (h partial_inst)
 -- the function "dgf-base" computes the transformation matrix that
 -- places the nucleotide "nuc" in the given relationship to "ref".
 
-dgf_base tfo v@(Var i t n) nuc
+dgf_base tfo v@(Var _ _ n) nuc
   = tfo_combine (nuc_dgf_base_tfo nuc)
                 (tfo_combine tfo (tfo_inv_ortho x))
     where
@@ -649,7 +649,7 @@ dgf_base tfo v@(Var i t n) nuc
 
 -- Placement of first nucleotide.
 
-reference nuc i partial_inst = [ mk_var i tfo_id nuc ]
+reference nuc i _ = [ mk_var i tfo_id nuc ]
 
 -- The transformation matrix for wc is from:
 --
@@ -767,7 +767,7 @@ anticodon_domains
 
 -- Anticodon constraint
 
-anticodon_constraint v@(Var INT_LIT(33) t n) partial_inst = dist INT_LIT(34) _LE_FLT_ FL_LIT(3.0)
+anticodon_constraint v@(Var INT_LIT(33) _ _) partial_inst = dist INT_LIT(34) _LE_FLT_ FL_LIT(3.0)
     where dist j = pt_dist p o3XXX
                    where p = atom_pos nuc_P (get_var j partial_inst)
                          o3XXX = atom_pos nuc_O3XXX v
@@ -812,7 +812,7 @@ pseudoknot_domains
 
 -- Pseudoknot constraint
 
-pseudoknot_constraint v@(Var i t n) partial_inst
+pseudoknot_constraint v@(Var i _ _) partial_inst
   | i _EQ_INT_ INT_LIT(18)
   = dist INT_LIT(19) _LE_FLT_ FL_LIT(4.0)
   | i _EQ_INT_ INT_LIT(6)
@@ -834,46 +834,46 @@ list_of_atoms n = list_of_common_atoms n ++ list_of_specific_atoms n
 
 list_of_common_atoms
   (Nuc
-    dgf_base_tfo p_o3XXX_275_tfo p_o3XXX_180_tfo p_o3XXX_60_tfo
+    _ _ _ _
     p o1p o2p o5XXX c5XXX h5XXX h5XXXXXX c4XXX h4XXX o4XXX c1XXX h1XXX c2XXX h2XXXXXX o2XXX h2XXX
     c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
-    x)
+    _)
   = [p,o1p,o2p,o5XXX,c5XXX,h5XXX,h5XXXXXX,c4XXX,h4XXX,o4XXX,c1XXX,h1XXX,c2XXX,h2XXXXXX,o2XXX,h2XXX,c3XXX,
      h3XXX,o3XXX,n1,n3,c2,c4,c5,c6]
 
 list_of_specific_atoms
   (Nuc
-    dgf_base_tfo p_o3XXX_275_tfo p_o3XXX_180_tfo p_o3XXX_60_tfo
-    p o1p o2p o5XXX c5XXX h5XXX h5XXXXXX c4XXX h4XXX o4XXX c1XXX h1XXX c2XXX h2XXXXXX o2XXX h2XXX
-    c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
+    _ _ _ _
+    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    _ _ _ _ _ _ _ _ _
     (A n6 n7 n9 c8 h2 h61 h62 h8))
   = [n6,n7,n9,c8,h2,h61,h62,h8]
 
 list_of_specific_atoms
   (Nuc
-    dgf_base_tfo p_o3XXX_275_tfo p_o3XXX_180_tfo p_o3XXX_60_tfo
-    p o1p o2p o5XXX c5XXX h5XXX h5XXXXXX c4XXX h4XXX o4XXX c1XXX h1XXX c2XXX h2XXXXXX o2XXX h2XXX
-    c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
+    _ _ _ _
+    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    _ _ _ _ _ _ _ _ _
     (C n4 o2 h41 h42 h5 h6))
   = [n4,o2,h41,h42,h5,h6]
 
 list_of_specific_atoms
   (Nuc
-    dgf_base_tfo p_o3XXX_275_tfo p_o3XXX_180_tfo p_o3XXX_60_tfo
-    p o1p o2p o5XXX c5XXX h5XXX h5XXXXXX c4XXX h4XXX o4XXX c1XXX h1XXX c2XXX h2XXXXXX o2XXX h2XXX
-    c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
+    _ _ _ _
+    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    _ _ _ _ _ _ _ _ _
     (G n2 n7 n9 c8 o6 h1 h21 h22 h8))
   = [n2,n7,n9,c8,o6,h1,h21,h22,h8]
 
 list_of_specific_atoms
   (Nuc
-    dgf_base_tfo p_o3XXX_275_tfo p_o3XXX_180_tfo p_o3XXX_60_tfo
-    p o1p o2p o5XXX c5XXX h5XXX h5XXXXXX c4XXX h4XXX o4XXX c1XXX h1XXX c2XXX h2XXXXXX o2XXX h2XXX
-    c3XXX h3XXX o3XXX  n1 n3 c2 c4 c5 c6
+    _ _ _ _
+    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    _ _ _  _ _ _ _ _ _
     (U o2 o4 h3 h5 h6))
   = [o2,o4,h3,h5,h6]
 
-var_most_distant_atom v@(Var i t n)
+var_most_distant_atom v@(Var _ _ n)
 #ifdef USE_GLASGOW_HACKS
   = maximum_map distance (list_of_atoms n)
 #else

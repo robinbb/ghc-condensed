@@ -11,6 +11,6 @@ class Poly a where
 
 instance Poly [a] where
    poly [] y = y
-   poly x  y = y
+   poly _  y = y
 
 main = print ("hurrah" `poly` "Hello, world!\n")

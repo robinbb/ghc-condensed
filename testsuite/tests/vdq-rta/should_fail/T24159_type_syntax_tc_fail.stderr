@@ -49,12 +49,12 @@ T24159_type_syntax_tc_fail.hs:29:7: error: [GHC-35499]
     • In the expression: (forall a -> a -> a) idVis
       In an equation for ‘f7’: f7 = (forall a -> a -> a) idVis
 
-T24159_type_syntax_tc_fail.hs:32:9: error: [GHC-35499]
+T24159_type_syntax_tc_fail.hs:32:10: error: [GHC-35499]
     • Illegal forall telescope
       Type syntax may only be used in a required type argument,
       i.e. to instantiate a visible forall.
     • In the expression: (forall a. a -> a) id
-      In an equation for ‘f8’: f8 a = (forall a. a -> a) id
+      In an equation for ‘f8’: f8 _a = (forall a. a -> a) id
 
 T24159_type_syntax_tc_fail.hs:35:7: error: [GHC-35499]
     • Illegal context arrow (=>)

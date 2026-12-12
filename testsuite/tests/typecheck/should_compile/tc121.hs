@@ -15,7 +15,7 @@ x () = ?wibble
 y () = x ()
 
 same :: a -> a -> b
-same x y = undefined
+same _ _ = undefined
 
 a () = same x id
 b () = same y id

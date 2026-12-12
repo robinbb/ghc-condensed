@@ -18,6 +18,6 @@ trivialMap :: forall node .
 trivialMap g =
   analyzeCmmFwd trivialLattice transfer g startFacts
       where startFacts = mkFactBase trivialLattice []
-            transfer block facts =
+            transfer block _ =
                 asBase [(successor, TrivialFact) | successor <- successors block]
                     where asBase = mkFactBase trivialLattice

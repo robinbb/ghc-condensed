@@ -95,7 +95,7 @@ do_cmd cmdL state cmd
 
 my_assocs :: String -> [(String,b)] -> Option b
 
-my_assocs key [] = NONE
+my_assocs _ [] = NONE
 
 my_assocs key ((key',entry):l')
         | key == key' = SOME entry

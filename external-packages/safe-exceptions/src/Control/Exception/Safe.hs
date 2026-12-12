@@ -480,7 +480,7 @@ finally thing after = C.uninterruptibleMask $ \restore -> do
     fmap fst $ C.generalBracket (pure ()) cAfter (const $ restore thing)
   where
     -- ignore the exception from after, see bracket for explanation
-    cAfter () (C.ExitCaseException se) =
+    cAfter () (C.ExitCaseException _) =
         ignoreExceptions after
     cAfter () _ = void after
 
@@ -492,9 +492,9 @@ bracketOnError :: forall m a b c. HAS_CALL_STACK => C.MonadMask m
 bracketOnError before after thing = fmap fst $ withFrozenCallStack C.generalBracket before cAfter thing
   where
     -- ignore the exception from after, see bracket for explanation
-    cAfter x (C.ExitCaseException se) =
+    cAfter x (C.ExitCaseException _) =
         C.uninterruptibleMask_ $ ignoreExceptions $ after x
-    cAfter x _ = pure ()
+    cAfter _ _ = pure ()
 
 
 -- | A variant of 'bracketOnError' where the return value from the first

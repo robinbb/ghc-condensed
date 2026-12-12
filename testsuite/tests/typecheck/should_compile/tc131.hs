@@ -23,7 +23,7 @@ instance Split2 Word32 Word16 where
     combine2 = undefined
 
 instance Split2 Word64 Word32 where
-    combine2 a = undefined
+    combine2 _ = undefined
 
 instance Split4 Word64 Word16 where
     combine4 (a, b) = 

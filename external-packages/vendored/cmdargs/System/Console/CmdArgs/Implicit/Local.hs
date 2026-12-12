@@ -186,7 +186,7 @@ mode_ x = err "mode" $ show x
 
 
 flag_ :: String -> Capture Ann -> [Flag_]
-flag_ name (Ann Ignore _) = []
+flag_ _ (Ann Ignore _) = []
 flag_ name (Ann a b) = map (flagAnn a) $ flag_ name b
 flag_ name (Value x) = let (fix,flg) = value_ name x in [Flag_{flagField=name, flagFlag=remap embed reembed flg, flagExplicit=def, flagGroup=def, flagEnum=def, flagFixup=fix}]
 flag_ name x@Ctor{} = flag_ name $ Value $ fromCapture x
@@ -195,7 +195,7 @@ flag_ name x = errFlag name $ show x
 
 
 enum_ :: String -> Capture Ann -> [Flag_]
-enum_ name (Ann Ignore _) = []
+enum_ _ (Ann Ignore _) = []
 enum_ name (Ann a b) = map (flagAnn a) $ enum_ name b
 enum_ name (Value x) = [Flag_{flagField=name, flagFlag = flagNone [] (fmap upd) "", flagExplicit=def, flagGroup=def, flagEnum=Just $ ctor x, flagFixup=def}]
     where upd v | not (A.isString x) && A.isList x = setField (name, getField name v `A.append` x) v
@@ -235,7 +235,7 @@ progAnn (ProgVersionArg a) x = x{progVersionArg = builtinAnns (progVersionArg x)
 progAnn (ProgVerbosityArgs a b) x = x{progVerbosityArgs=(builtinAnns (Just $ fromMaybe def $ fst $ progVerbosityArgs x) a, builtinAnns (Just $ fromMaybe def $ snd $ progVerbosityArgs x) b)}
 progAnn ProgNoAtExpand x = x{progNoAtExpand=True}
 progAnn a x | length (progModes x) == 1 = x{progModes = map (modeAnn a) $ progModes x}
-progAnn a x = err "program" $ show a
+progAnn a _ = err "program" $ show a
 
 
 builtinAnns = foldl (flip builtinAnn)
@@ -248,7 +248,7 @@ builtinAnn (Name a) (Just x) = Just x{builtinNames=a : builtinNames x}
 builtinAnn (Help a) (Just x) = Just x{builtinHelp=Just a}
 builtinAnn (GroupName a) (Just x) = Just x{builtinGroup=Just a}
 builtinAnn (ProgSummary a) (Just x) = Just x{builtinSummary=Just $ lines a}
-builtinAnn a x = err "builtin" $ show a
+builtinAnn a _ = err "builtin" $ show a
 
 
 modeAnn :: Ann -> Mode_ -> Mode_
@@ -258,7 +258,7 @@ modeAnn ModeDefault x = x{modeDefault=True}
 modeAnn (GroupName a) x = x{modeGroup=Just a}
 modeAnn Explicit x = x{modeExplicit=True}
 modeAnn (Name a) x = withMode x $ \x -> x{modeNames=a:modeNames x}
-modeAnn a x = err "mode" $ show a
+modeAnn a _ = err "mode" $ show a
 
 
 flagAnn :: Ann -> Flag_ -> Flag_
@@ -275,12 +275,12 @@ flagAnn (GroupName a) x@Flag_{} = x{flagGroup=Just a}
 flagAnn a x = errFlag (maybe (error "head: empty list") NE.head (NE.nonEmpty (words $ show x))) $ show a
 
 toArg :: Flag_ -> Maybe Int -> Flag_
-toArg (Flag_ fld x False Nothing Nothing fix) pos
+toArg (Flag_ _ x False Nothing Nothing fix) pos
     | null (flagNames x), null (flagHelp x), Just y <- opt $ flagInfo x
     = Arg_ (Arg (flagValue x) (flagType x) (isNothing y)) pos y fix
     where
         opt FlagReq = Just Nothing
         opt (FlagOpt x) = Just (Just x)
-        opt (FlagOptRare x) = Just Nothing
+        opt (FlagOptRare _) = Just Nothing
         opt _ = Nothing
 toArg a _ = errFlag "args/argPos" $ show a

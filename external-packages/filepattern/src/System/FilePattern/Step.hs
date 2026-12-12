@@ -37,8 +37,8 @@ mergeStepNext :: [StepNext] -> StepNext
 mergeStepNext = f id
     where
         f rest [] = StepOnly $ rest []
-        f rest (StepUnknown:xs) = if StepEverything `elem` xs then StepEverything else StepUnknown
-        f rest (StepEverything:xs) = StepEverything
+        f _ (StepUnknown:xs) = if StepEverything `elem` xs then StepEverything else StepUnknown
+        f _ (StepEverything:_) = StepEverything
         f rest (StepOnly x:xs) = f (rest . (x ++)) xs
 
 normaliseStepNext :: StepNext -> StepNext
@@ -69,8 +69,8 @@ data Step a = Step
     deriving Functor
 
 mergeStep :: (StepNext -> StepNext) -> [Step a] -> Step a
-mergeStep f [] = mempty
-mergeStep f [x] = x
+mergeStep _ [] = mempty
+mergeStep _ [x] = x
 mergeStep f xs = Step
     {stepDone = concatMap stepDone xs
     ,stepNext = f $ mergeStepNext $ map stepNext xs
@@ -162,10 +162,10 @@ unroll :: a -> [Pat] -> Maybe ([Pat], (Parts -> Step a) -> Parts -> Step a)
 unroll val [End] = Just ([], \_ parts -> mempty{stepDone = [(val, parts [])]})
 
 -- two stars in a row, the first will match nothing, the second everything
-unroll val [StarStar,StarStar] = Just ([StarStar], \cont parts -> cont (parts . ([]:)))
+unroll _ [StarStar,StarStar] = Just ([StarStar], \cont parts -> cont (parts . ([]:)))
 
 -- if you have literals next, match them
-unroll val [Lits (l:ls)] = Just ([Lits ls | ls /= []], \cont parts -> Step
+unroll _ [Lits (l:ls)] = Just ([Lits ls | ls /= []], \cont parts -> Step
     {stepDone = []
     ,stepNext = case l of Literal v -> StepOnly [v]; Wildcard{} -> StepUnknown
     ,stepApply = \s -> case match1 l s of
@@ -195,7 +195,7 @@ unroll val [StarStar,Lits (reverse &&& length -> (rls,nls)),End] = Just ([], \_ 
             }
 
 -- we know the next literal, and it doesn't have any constraints immediately after
-unroll val [StarStar,Lits [l],StarStar] = Just ([StarStar], \cont parts -> g cont parts [])
+unroll _ [StarStar,Lits [l],StarStar] = Just ([StarStar], \cont parts -> g cont parts [])
     where
         g cont parts rseen = Step
             {stepDone = []
@@ -206,7 +206,7 @@ unroll val [StarStar,Lits [l],StarStar] = Just ([StarStar], \cont parts -> g con
             }
 
 -- the hard case, a floating substring, accumulate at least N, then star testing in reverse
-unroll val [StarStar,Lits (reverse &&& length -> (rls,nls)),StarStar] = Just ([StarStar], \cont parts -> g cont parts 0 [])
+unroll _ [StarStar,Lits (reverse &&& length -> (rls,nls)),StarStar] = Just ([StarStar], \cont parts -> g cont parts 0 [])
     where
         g cont parts !nseen rseen = Step
             {stepDone = []

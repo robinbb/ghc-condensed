@@ -28,7 +28,7 @@ boolVal (type b) =
     STrue  -> True
 
 f :: forall x -> x -> ()
-f (type (x :: Type)) x = ()
+f (type (_ :: Type)) _ = ()
 
 g :: forall b -> KnownBool b => If b Integer String
 g (type (b :: Bool)) =
@@ -44,7 +44,7 @@ type KindOf :: k -> Type
 type KindOf (a :: k) = k
 
 h :: forall m -> Proxy (KindOf (FromJust m))
-h (type (m :: Maybe a)) = Proxy @a
+h (type (_ :: Maybe a)) = Proxy @a
 
 hBool :: Proxy Bool
 hBool = h (type (Just True))

@@ -18,7 +18,7 @@ module ShouldFail where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
 too_much :: [Int] -> [(Int,Int)] -> [(Int,[Int])] -> Bool
-too_much ds ((k,m):q1) s0
+too_much ds ((_,_):_) _
   = case (list1,list2) of
       []  -> error "foo" -- too_much ds q2m  s2m
   where list1 = ds

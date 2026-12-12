@@ -31,8 +31,8 @@ main = do [libdir] <- getArgs
 doit :: Ghc ()
 doit = do
   dflags' <- getSessionDynFlags
-  primPackages <- setSessionDynFlags dflags'
-  dflags <- getSessionDynFlags
+  _ <- setSessionDynFlags dflags'
+  _ <- getSessionDynFlags
   target <- guessTarget "X.hs" Nothing Nothing
   setTargets [target]
   load LoadAllTargets

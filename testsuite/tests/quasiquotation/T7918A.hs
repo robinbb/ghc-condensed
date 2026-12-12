@@ -19,8 +19,8 @@ qq = QuasiQuoter {
                                 "t3" -> [t| Either Bool Int |]
                                 "t4" -> [t| Int |]
                                 _ -> error "quoteExp: unexpected value"
-       , quotePat  = let x = VarP (mkName "x")
-                         y = VarP (mkName "y")
+       , quotePat  = let x = VarP (mkName "_x")
+                         y = VarP (mkName "_y")
                      in \str -> case str of
                                   "p1" -> return $ x
                                   "p2" -> return $ ConP 'Just [] [x]

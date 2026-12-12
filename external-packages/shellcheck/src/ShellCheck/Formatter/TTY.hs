@@ -171,7 +171,7 @@ sliceFile fix lines =
         }
 
 showFixedString :: ColorFunc -> [PositionedComment] -> Int -> Array Int String -> IO ()
-showFixedString color comments lineNum fileLines =
+showFixedString color comments _ fileLines =
     case mapMaybe pcFix comments of
         [] -> return ()
         fixes -> do

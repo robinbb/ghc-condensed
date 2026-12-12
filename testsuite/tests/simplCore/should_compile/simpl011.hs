@@ -48,8 +48,8 @@ data HT key val arr (ref :: Type -> Type) (m :: Type -> Type) =
 
 new :: forall arr ref m key val. (MutHash arr ref m) => m (HashTable key val arr ref m)
 new = do
-  (dir::arr Int32 (arr Int32 [(key,val)]))  <- newMHArray (0,0) undefined
-  (segment::arr Int32 [(key,val)])          <- return undefined
+  (_::arr Int32 (arr Int32 [(key,val)]))  <- newMHArray (0,0) undefined
+  (_::arr Int32 [(key,val)])          <- return undefined
   return (undefined :: HashTable key val arr ref m)
 
 {-# RULES "update/ST" update = updateST #-}

@@ -108,7 +108,7 @@ or an array type.
 \begin{haskell}
 
 > gen_argtype :: [Type_name] -> Int -> Xcont Argtype -> Cont
-> gen_argtype tns dp ac | dp <= one  =  gen_base ac
+> gen_argtype _ dp ac | dp <= one  =  gen_base ac
 > gen_argtype tns dp ac
 >     =  choose [upto (length tns - one) (\n -> ac (Name_type (tns !! n))),
 >                gen_base ac,
@@ -148,7 +148,7 @@ We need argtypes of class \prog{Ix} for indexing of arrays.
 \begin{haskell}
 
 > gen_ix_type :: [Type_name] -> Int -> Xcont Argtype -> Cont
-> gen_ix_type tns dp ac | dp <= one  =  gen_ix_base ac
+> gen_ix_type _ dp ac | dp <= one  =  gen_ix_base ac
 > gen_ix_type tns dp ac
 >     =  choose [gen_ix_base ac,
 >                upto max_tuple_len

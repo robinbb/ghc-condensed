@@ -50,7 +50,7 @@ coMakeConstructorInstance mi cargs simplest_init usage
            = case simplest of
                 DXFunc _  (DXLift1 _) -> False
                 DXFunc _  (DXLift2 _) -> True
-                anythingElse -> panic "coMakeConstructorInstance:recursive"
+                _ -> panic "coMakeConstructorInstance:recursive"
 
         actual
            = dxApplyDSubst usage simplest
@@ -76,9 +76,9 @@ coMakeConstructorInstance mi cargs simplest_init usage
 
         points_not_below_structure_point
            = case (recursive, actualTarget) of
-                (True,  Lift2 dts)    -> map UpUp2 all_product_points
+                (True,  Lift2 _)    -> map UpUp2 all_product_points
                 (True,  Lift1 [Two])  -> [Up1 [One]]
-                (False, Lift1 dts)    -> map Up1   all_product_points
+                (False, Lift1 _)    -> map Up1   all_product_points
                 (False, Two)          -> [One]
                 _ -> error "coMakeConstructorInstance: unexpected value"
 
@@ -121,7 +121,7 @@ coCGen_aux :: Bool ->
               Domain ->                     -- domain of the function to be made
               Rep
 
-coCGen_aux mi tt (Func dss Two)
+coCGen_aux _ tt (Func dss Two)
    = let f1 = sort (utSureLookup tt "coCGen_aux(1)" One)
          f0 = spMax0FromMin1 dss f1
          ar = case maybe (error "head: empty list") NE.head (NE.nonEmpty (f1 ++ f0)) of MkFrel fels -> length fels

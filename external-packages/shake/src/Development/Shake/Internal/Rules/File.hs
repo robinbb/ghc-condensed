@@ -201,7 +201,7 @@ ruleLint _ _ _ = pure Nothing
 
 ruleIdentity :: ShakeOptions -> BuiltinIdentity FileQ FileR
 ruleIdentity opts | shakeChange opts == ChangeModtime = throwImpure errorNoHash
-ruleIdentity _ = \k v -> case answer v of
+ruleIdentity _ = \_ v -> case answer v of
     Just (FileA _ size hash) -> Just $ runBuilder $ putExStorable size <> putExStorable hash
     Nothing -> Nothing
 

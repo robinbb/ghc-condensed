@@ -1,4 +1,4 @@
-T3330c.hs:29:43: error: [GHC-18872]
+T3330c.hs:29:42: error: [GHC-18872]
     • Couldn't match kind ‘Type’ with ‘Type -> Type’
       When matching types
         f1 :: Type -> Type
@@ -9,8 +9,8 @@ T3330c.hs:29:43: error: [GHC-18872]
       In the first argument of ‘Inl’, namely ‘(plug rf df x)’
       In the expression: Inl (plug rf df x)
     • Relevant bindings include
-        x :: x (bound at T3330c.hs:29:29)
-        df :: Der f1 x (bound at T3330c.hs:29:25)
+        x :: x (bound at T3330c.hs:29:28)
+        df :: Der f1 x (bound at T3330c.hs:29:24)
         rf :: R f1 (bound at T3330c.hs:29:13)
         plug' :: R f -> Der f x -> x -> f x (bound at T3330c.hs:29:1)
 

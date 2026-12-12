@@ -19,9 +19,9 @@ f (T1 x) = f x
 f T2     = True
 
 g :: forall k (a :: k). K a -> T a -> Bool
-g kv x = case kv of
+g kv _ = case kv of
             K1 -> f @a T2   -- f @a (T1 x) gives a different crash
-            k2 -> True
+            _ -> True
 
 -- The point here is that the call to f looks like
 --    f @(a |> co) (T2 @(a |> co))

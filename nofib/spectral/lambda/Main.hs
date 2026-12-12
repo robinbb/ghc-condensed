@@ -146,7 +146,7 @@ traverseCon t =
 
 eval :: (EvalEnvMonad m) => Term -> m Term
 eval (Var x)   =
-    do e <- currEnv
+    do _ <- currEnv
        t <- lookupVar x
        traverseTerm t
 eval (Add u v) =
@@ -155,7 +155,7 @@ eval (Add u v) =
 	return (Con (u'+v'))}
 eval (Thunk t e) =
     withEnv e (traverseTerm t)
-eval f@(Lam x b) =
+eval f@(Lam _ _) =
     do  env <- currEnv
 	return (Thunk f env)  -- return a closure!
 eval (App u v) =
@@ -201,15 +201,15 @@ simpleEvalCon env e =
 simpleEval :: Env -> Term -> Id Term
 simpleEval env (Var v) =
     simpleEval env (maybe (error ("undefined var: " ++ v)) id (lookup v env))
-simpleEval env e@(Con _) =
+simpleEval _ e@(Con _) =
     return e
-simpleEval env e@Incr =
+simpleEval _ Incr =
     return (Con 0)
 simpleEval env (Add u v) =
     do {u' <- simpleEvalCon env u;
 	v' <- simpleEvalCon env v;
 	return (Con (u' + v'))}
-simpleEval env f@(Lam x b) =
+simpleEval env f@(Lam _ _) =
     return (Thunk f env)  -- return a closure!
 simpleEval env (App u v) =
     do {u' <- simpleEval env u;
@@ -221,7 +221,7 @@ simpleEval env (IfZero c a b) =
 	if val == Con 0
 	   then simpleEval env a
 	   else simpleEval env b}
-simpleEval env (Thunk t e) =
+simpleEval _ (Thunk t e) =
     simpleEval e t
 
 simpleApply :: Env -> Term -> Term -> Id Term
@@ -229,7 +229,7 @@ simpleApply env (Thunk (Lam x b) e) a =
     simpleEval env2 b
     where
     env2 = (x, Thunk a env) : e
-simpleApply env a b         = error ("bad application: " ++ pp a ++
+simpleApply _ a b         = error ("bad application: " ++ pp a ++
 			      "  [ " ++ pp b ++ " ].")
 
 ------------------------------------------------------------

@@ -16,7 +16,7 @@ mkTrApp :: TypeRep a -> TypeRep a
 mkTrApp (x :: TypeRep x)
   | Just _ <- isTYPE (typeRepKind x)
   = undefined
-mkTrApp x = TypeRep
+mkTrApp _ = TypeRep
 
 typeRepKind :: TypeRep (a :: k) -> TypeRep k
 typeRepKind = if sum [0..100] == 10 then undefined else const TypeRep

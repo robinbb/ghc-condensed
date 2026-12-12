@@ -51,17 +51,17 @@ openLocal :: IO (AcidState ProxyStressState)
 openLocal = openLocalState (StressState 0)
 
 openRemote :: String -> IO (AcidState ProxyStressState)
-openRemote socket = openRemoteState skipAuthenticationPerform "localhost" port
+openRemote _ = openRemoteState skipAuthenticationPerform "localhost" port
 
 port = 6303
 
 main :: IO ()
 main = do args <- getArgs
           case args of
-            ["server", socket]
+            ["server", _]
               -> do acid <- openLocal
                     acidServer skipAuthenticationCheck port acid
-            ["proxy", from, to]
+            ["proxy", from, _]
               -> do acid <- openRemote from
                     acidServer skipAuthenticationCheck port acid
             ["query", socket]

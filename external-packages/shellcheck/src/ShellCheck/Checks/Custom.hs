@@ -14,7 +14,7 @@ import ShellCheck.AnalyzerLib
 import Test.QuickCheck
 
 checker :: Parameters -> Checker
-checker params = Checker {
+checker _ = Checker {
     perScript = const $ return (),
     perToken = const $ return ()
   }

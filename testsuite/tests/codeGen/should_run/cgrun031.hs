@@ -44,7 +44,7 @@ add_up :: Int# -> [Foo a] -> [Foo a] -> Int#
 add_up acc [] [] = acc
 add_up acc [] ys  = add_up acc ys []
 add_up acc (x:xs) (y:ys) = add_up (acc +# add x y) xs ys
-add_up acc (x:xs) [] = add_up acc xs []
+add_up acc (_:xs) [] = add_up acc xs []
 
 add :: Foo a -> Foo a -> Int#
 add (MkFoo _ _ _ _ _ x) (MkFoo _ _ _ _ _ y)

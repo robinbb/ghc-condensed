@@ -7,7 +7,7 @@ import Prelude (error)
 
 $( [d|  infixr 3 +++
         (+++) :: Int -> Bool -> Bool
-        (+++) x y = error "ruk"
+        (+++) _ _ = error "ruk"
    |])
 
 -- This definition will only typecheck if the

@@ -13,7 +13,7 @@ type family F a b where
   F a b = b
 
 g :: a -> F a Int
-g x = (5 :: Int)
+g _x = (5 :: Int)
 
 
 

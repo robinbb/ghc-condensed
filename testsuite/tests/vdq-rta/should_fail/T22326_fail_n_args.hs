@@ -9,4 +9,4 @@ import Prelude (fromInteger, fromRational, negate)
 import Prelude (undefined)
 
 f :: a -> forall b -> b
-f x (type y) z = undefined
+f _ (type _) _ = undefined

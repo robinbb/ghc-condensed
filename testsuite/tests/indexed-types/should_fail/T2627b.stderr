@@ -1,5 +1,4 @@
-
-T2627b.hs:27:24: error: [GHC-27958]
+T2627b.hs:27:27: error: [GHC-27958]
     • Could not deduce ‘Dual (Dual a0) ~ a0’
         arising from a use of ‘conn’
       from the context: (Dual a ~ b, Dual b ~ a)
@@ -12,13 +11,14 @@ T2627b.hs:27:24: error: [GHC-27958]
         bound by a pattern with constructor:
                    Rd :: forall c d. (c -> Comm d) -> Comm (R c d),
                  in an equation for ‘conn’
-        at T2627b.hs:27:7-10
+        at T2627b.hs:27:7-11
       or from: b ~ W e f
         bound by a pattern with constructor:
                    Wr :: forall e f. e -> Comm f -> Comm (W e f),
                  in an equation for ‘conn’
-        at T2627b.hs:27:14-19
+        at T2627b.hs:27:15-22
       The type variable ‘a0’ is ambiguous
     • In the expression: conn undefined undefined
       In an equation for ‘conn’:
-          conn (Rd k) (Wr a r) = conn undefined undefined
+          conn (Rd _k) (Wr _a _r) = conn undefined undefined
+

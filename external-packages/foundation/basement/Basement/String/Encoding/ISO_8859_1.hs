@@ -52,7 +52,7 @@ next getter off = Right (toChar w, off + aone)
   where
     !(W8# w) = getter off
     toChar :: Word8# -> Char
-    toChar a = C# (word8ToChar# w)
+    toChar _ = C# (word8ToChar# w)
 
 write :: (PrimMonad st, Monad st)
       => Char

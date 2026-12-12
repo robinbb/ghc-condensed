@@ -12,7 +12,7 @@ data Client = Client
 main = do
         mvar <- newMVar ()
 
-        client <- mfix $ \client -> do
+        _ <- mfix $ \client -> do
                 _ <- forkIO (mainLoop client)
                 threadDelay 200000
                 return (Client mvar)

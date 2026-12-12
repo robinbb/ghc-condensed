@@ -23,7 +23,7 @@ main = do p <- foldl (>>=) (return stdin) (replicate 10 docat) >>= docat0
 
 docat :: Handle -> IO Handle
 docat hin = do
-  (_, Just hout, _, ph) <- 
+  (_, Just hout, _, _) <- 
          createProcess (proc "cat" []){ std_in = UseHandle hin,
                                         std_out = CreatePipe }
   return hout

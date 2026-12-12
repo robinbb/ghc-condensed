@@ -83,15 +83,15 @@ EXCEPTIONS
 > croak                 = Nothing
 
 > exists Nothing        = False
-> exists x              = True
+> exists _              = True
 
 > the (Just x)          = x
 > the _ = error "the: unexpected argument"
 
 > Nothing ||| y          = y
-> x ||| y                = x
+> x ||| _                = x
 
-> (Just x) ?? y         = x
+> (Just x) ?? _         = x
 > Nothing ?? y          = y
 
 > (##) p q s            = p s ||| q s
@@ -104,19 +104,19 @@ EXCEPTIONS
 > listify x             = lift box x ?? []
 > box x                 = [x]
 
-> lift f Nothing        = Nothing
+> lift _ Nothing        = Nothing
 > lift f (Just x)       = Just (f x)
 
 > prop :: (a -> Maybe b) -> (Maybe a -> Maybe b)
-> prop f Nothing = Nothing
+> prop _ Nothing = Nothing
 > prop f (Just x) = f x
 
 > prop2 :: (a -> b -> Maybe c) -> (Maybe a -> b -> Maybe c)
-> prop2 f Nothing y = Nothing
+> prop2 _ Nothing _ = Nothing
 > prop2 f (Just x) y = f x y
 
 > prop_fold :: (a -> b -> Maybe a) -> a -> [b] -> Maybe a
-> prop_fold f x [] = Just x
+> prop_fold _ x [] = Just x
 > prop_fold f x (y:ys) = prop2 (prop_fold f) (f x y) ys
 
 > squash                :: Maybe (Maybe a) -> Maybe a
@@ -136,7 +136,7 @@ EXPRESSIONS
 > instance Eq EXPR where
 >   (Func f1 es1) == (Func f2 es2) = f1 == f2 && es1 == es2
 >   (Var v1) == (Var v2) = v1 == v2
->   other1 == other2 = False
+>   _ == _ = False
 >
 > type FUNC	= String
 > type VAR	= String
@@ -145,19 +145,19 @@ EXPRESSIONS
 > type EXPR_PAIR = (EXPR, EXPR)
 > data EQUATION = Eqn NUM EXPR_PAIR
 
-> lhs (Eqn n (a, b)) = a
-> rhs (Eqn n (a, b)) = b
-> eqno (Eqn n (a, b)) = n
-> eqpr (Eqn n pr) = pr
+> lhs (Eqn _ (a, _)) = a
+> rhs (Eqn _ (_, b)) = b
+> eqno (Eqn n (_, _)) = n
+> eqpr (Eqn _ pr) = pr
 
 > cost :: (EXPR, EXPR) -> NUM
 > cost (a, b) = size a + size b
 >  where
 >   size = expr_fold f (const 0)
->        where f x a = sum a + 1
+>        where f _ a = sum a + 1
 
 > expr_fold :: (FUNC -> [a] -> a) -> (VAR -> a) -> EXPR -> a
-> expr_fold ff vv (Var v) = vv v
+> expr_fold _ vv (Var v) = vv v
 > expr_fold ff vv (Func f a) = ff f (map (expr_fold ff vv) a)
 
 
@@ -203,13 +203,13 @@ Some parsing tools:
 > list_of p sep         = p'
 >                         where p' = seq2 mk_cons p (seq2 sel2
 >                                        (look_for sep) p' ## empty)
->                               sel2 x y = y
+>                               sel2 _ y = y
 
 > sp p                  = p . dropWhile (== ' ')
 
 > look_for c            = sp (pchar (== c))
 
-> pchar p []            = croak
+> pchar _ []            = croak
 > pchar p (c:s)         = if p c then succeed (MkString [c], s) else croak
 
 > string_of kind s = (chars /= "") -=> (MkString chars, s')
@@ -219,7 +219,7 @@ Some parsing tools:
 The parser itself:
 
 > p_eqn = seQ q_eqn [p_expr, look_for '=', p_expr]
-> q_eqn [lhs, eq, rhs] = List [lhs, rhs]
+> q_eqn [lhs, _, rhs] = List [lhs, rhs]
 > q_eqn _ = error "q_eqn: unexpected argument"
 
 > p_expr = seQ q_op [p_term, p_op, p_term] ## p_term
@@ -228,7 +228,7 @@ The parser itself:
 
 > p_term = seQ q_func [p_ident, look_for '(',
 >                       list_of p_expr ',', look_for ')'] ## p_prim
-> q_func [MkString fun, lb, List args, rb] = Expr (Func fun (map unExpr args))
+> q_func [MkString fun, _, List args, _] = Expr (Func fun (map unExpr args))
 > q_func _ = error "q_func: unexpected argument"
 
 > p_prim = p_name ## seQ (!! 1) [look_for '(', p_expr, look_for ')']
@@ -285,13 +285,13 @@ SUBTERMS and REPLACEMENT
 > type PATH = [NUM]
 
 > subterms :: EXPR -> [(PATH, EXPR)]
-> subterms (Var v) = []
+> subterms (Var _) = []
 > subterms (Func f a)
 >       = [([], Func f a)]
 >         ++ [(i:k, u) | (i, t) <- ([0..] `zip` a), (k, u) <- subterms t]
 
 > replace :: EXPR -> PATH -> EXPR -> EXPR
-> replace t [] u = u
+> replace _ [] u = u
 > replace (Func f a) (i:k) u = Func f (modify a i replace')
 >                              where replace' t = replace t k u
 > replace _ _ _ = error "replace: unexpected arguments"
@@ -313,7 +313,7 @@ MATCHING
 >         where u = assoc s v
 > match' s (Func f a, Func g b)
 >       = if f == g then prop_fold match' s (a `zip` b) else croak
-> match' s (Func f a, Var v) = croak
+> match' _ (Func _ _, Var _) = croak
 
 
 REWRITING
@@ -321,7 +321,7 @@ REWRITING
 > type TACTIC = EXPR -> Maybe EXPR
 
 > rewrite :: EQUATION -> TACTIC
-> rewrite (Eqn n (l, r)) = lift (sub r) . match l
+> rewrite (Eqn _ (l, r)) = lift (sub r) . match l
 
 > try_all :: [TACTIC] -> TACTIC
 > try_all = foldr (##) (const croak)
@@ -364,12 +364,12 @@ Discrimination nets use matching on linearized prefix strings:
 
 > g_init exp = [exp]
 
-> g_first (Func f a : z) = Afunc f
-> g_first (Var v : z) = Avar
+> g_first (Func f _ : _) = Afunc f
+> g_first (Var _ : _) = Avar
 > g_first _ = error "g_first: unexpected argument"
 
-> g_rest (Func f a : z) = a ++ z
-> g_rest (Var v : z) = z
+> g_rest (Func _ a : z) = a ++ z
+> g_rest (Var _ : z) = z
 > g_rest _ = error "g_rest: unexpected argument"
 
 > g_skip = (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)
@@ -385,19 +385,19 @@ default to use for variables) or a return of an equation list:
 
 > empty_net = Return []
 
-> is_switch (Switch alist defalt) = True
-> is_switch (Return eqns) = False
+> is_switch (Switch _ _) = True
+> is_switch (Return _) = False
 
 > find :: EXPR -> DNET -> [EQUATION]
 > find exp d = find' (g_init exp) d
 
-> find' z (Return eqns) = eqns
+> find' _ (Return eqns) = eqns
 > find' z (Switch alist defalt)
 >       = find_assoc (g_first z) (g_rest z) alist ++ find' (g_skip z) defalt
 
 > find_assoc (Afunc f) z alist
 >       = lift (find' z) (assoc alist f) ?? []
-> find_assoc Avar z alist = []
+> find_assoc Avar _ _ = []
 
 > mk_dnet :: [EQUATION] -> DNET
 > mk_dnet = foldl add_eqn empty_net
@@ -446,7 +446,7 @@ RECURSIVE PATH ORDERING
 >   Greater	== Greater	= True
 >   Less	== Less		= True
 >   Unrelated	== Unrelated	= True
->   other1	== other2	= False
+>   _	== _	= False
 
 > type ORDERING a   = (a, a) -> ANSWER
 > type PRED a	    = a -> Bool
@@ -470,12 +470,12 @@ RECURSIVE PATH ORDERING
 >                    where p x = rel x y
 
 > delete :: RELATION a b -> a -> [b] -> Maybe [b]
-> delete eq x [] = croak
+> delete _ _ [] = croak
 > delete eq x (y:ys) = if eq x y then succeed ys
 >                      else lift (y:) (delete eq x ys)
 
 > rem_eq :: RELATION a b -> ([a], [b]) -> ([a], [b])
-> rem_eq eq ([], ys) = ([], ys)
+> rem_eq _ ([], ys) = ([], ys)
 > rem_eq eq (x:xs, ys)
 >       = lift (rem_eq eq . pair xs) (delete eq x ys)
 >         ?? add_x (rem_eq eq (xs, ys))
@@ -491,20 +491,20 @@ RECURSIVE PATH ORDERING
 >                    where (a', b') = rem_eq (eq ord) (a, b)
 
 > lexico :: ORDERING a -> ORDERING [a]
-> lexico ord ([], []) = Equal
-> lexico ord (x:a, []) = Greater
-> lexico ord ([], y:b) = Less
+> lexico _ ([], []) = Equal
+> lexico _ (_:_, []) = Greater
+> lexico _ ([], _:_) = Less
 > lexico ord (x:a, y:b) = lex_combine (ord (x, y)) (lexico ord (a, b))
 
 > lex_combine Equal o = o
-> lex_combine Greater o = Greater
-> lex_combine Less o = Less
-> lex_combine Unrelated o = Unrelated
+> lex_combine Greater _ = Greater
+> lex_combine Less _ = Less
+> lex_combine Unrelated _ = Unrelated
 
 > type EXTENSION = ORDERING EXPR -> ORDERING EXPR
 
 > multi_ext :: EXTENSION
-> multi_ext ord (Func f a, Func g b) = multi ord (a, b)
+> multi_ext ord (Func _ a, Func _ b) = multi ord (a, b)
 > multi_ext _ _ = error "multi_ext: unexpected arguments"
 
 > lex_ext :: EXTENSION
@@ -541,7 +541,7 @@ AGENDA
 > data ITEM	    = Item NUM CRIT_PAIR
 > type AGENDA	    = [ITEM]
 
-> item_cost (Item c e) = c
+> item_cost (Item c _) = c
 
 > mk_item :: (EXPR_PAIR -> NUM) -> CRIT_PAIR -> ITEM
 > mk_item cfun eqn = Item (cfun eqn) eqn
@@ -562,12 +562,12 @@ SUPERPOSITION
 > superpose t u = sift [ lift (pair k) (unify t w) | (k, w) <- subterms u ]
 
 > strict_super :: EXPR -> EXPR -> [(PATH, SUBST)]
-> strict_super t (Func f a)
+> strict_super t (Func _ a)
 >       = [ (i:k, s) | (i, u) <- ([0..] `zip` a), (k, s) <- superpose t u ]
 > strict_super _ _ = error "strict_super: unexpected arguments"
 
 > mk_crit :: EQUATION -> EQUATION -> (PATH, SUBST) -> CRIT_PAIR
-> mk_crit (Eqn n1 (l1, r1)) (Eqn n2 (l2, r2)) (k, s)
+> mk_crit (Eqn _ (_, r1)) (Eqn _ (l2, r2)) (k, s)
 >       = (sub (replace l2 k r1) s, sub r2 s)
 
 > crit_pairs :: EQUATION -> EQUATION -> [CRIT_PAIR]
@@ -595,8 +595,8 @@ KNUTH-BENDIX COMPLETION
 >         where todo = add_agenda (snd datums) axs []
 
 > process :: KB_DATA -> NUM -> [EQUATION] -> DNET -> AGENDA -> DNET
-> process datums n thy net [] = net
-> process datums n thy net (Item w eqn : todo)
+> process _ _ _ net [] = net
+> process datums n thy net (Item _ eqn : todo)
 >       = process1 datums n thy net todo (preprocess net eqn)
 
 > preprocess :: DNET -> CRIT_PAIR -> CRIT_PAIR
@@ -636,7 +636,7 @@ KNUTH-BENDIX COMPLETION
 >               rhs' = simplify tac (snd pr)
 
 > reducible :: TACTIC -> EQUATION -> Bool
-> reducible tac (Eqn n (lhs, rhs)) = exists (tac lhs) || exists (tac rhs)
+> reducible tac (Eqn _ (lhs, rhs)) = exists (tac lhs) || exists (tac rhs)
 
 > some = any
 

@@ -113,7 +113,7 @@ decodeValues :: ByteSource m => BootString -> Int -> [Int] -> m [(Char,Int)]
 decodeValues bs len xs = decodeValues' bs (init_n bs) 0 (init_bias bs) len xs
 
 decodeValues' :: ByteSource m => BootString -> Int -> Int -> Int -> Int -> [Int] -> m [(Char,Int)]
-decodeValues' bs n i bias len [] = return []
+decodeValues' _ _ _ _ _ [] = return []
 decodeValues' bs n i bias len xs = do
   (ni,rst) <- decodeValue bs bias i (base bs) 1 xs
   let (dn,nni) = ni `divMod` (len+1)
@@ -138,7 +138,7 @@ punyDecode base ext = do
   return $ insertDeltas vals (map (chr . fromIntegral) base)
   
 encodeValue :: BootString -> Int -> Int -> Int -> Int -> [Int]
-encodeValue bs bias delta n c = unfoldr (\(q,k,out) -> let
+encodeValue bs bias delta _ _ = unfoldr (\(q,k,out) -> let
 		t = getT bs k bias
 		(nq,dc) = (q-t) `divMod` (base bs - t)
 		in if out
@@ -168,10 +168,10 @@ encodeValues bs b l h bias delta n cps
 
 breakLast :: (a -> Bool) -> [a] -> Maybe ([a],[a])
 breakLast p xs = do
-  (bf,af,ind) <- breakLast' 0 Nothing p xs
+  (bf,af,_) <- breakLast' 0 Nothing p xs
   return (bf,af)
     where
-      breakLast' n r p [] = do
+      breakLast' _ r _ [] = do
         v <- r
         return ([],[],v)
       breakLast' n r p (x:xs) = let res = if p x
@@ -183,7 +183,7 @@ breakLast p xs = do
                           
 
 instance Encoding BootString where
-    encodeChar _ c = error "Data.Encoding.BootString.encodeChar: Please use 'encode' for encoding BootStrings"
+    encodeChar _ _ = error "Data.Encoding.BootString.encodeChar: Please use 'encode' for encoding BootStrings"
     decodeChar _ = error "Data.Encoding.BootString.decodeChar: Please use 'decode' for decoding BootStrings"
     encode bs str = let (base,_) = partition (\c -> ord c < init_n bs) str
 	                b = length base
@@ -203,4 +203,4 @@ instance Encoding BootString where
                                 Just ww -> throwException (IllegalCharacter ww)
 	Nothing -> punyDecode [] wrds
         _ -> error "decode: unexpected value"
-    encodeable bs c = True -- XXX: hm, really?
+    encodeable _ _ = True -- XXX: hm, really?

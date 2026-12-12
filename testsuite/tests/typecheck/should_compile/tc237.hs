@@ -17,7 +17,7 @@ class Modular s a | s -> a
 
 wim ::  forall a w. Integral a
                       => a -> (forall s. Modular s a => M s w) -> w
-wim i k = error "urk"
+wim _ _ = error "urk"
 
 test4'  ::  (Modular s a, Integral a) => M s a
 test4'  =   error "urk"

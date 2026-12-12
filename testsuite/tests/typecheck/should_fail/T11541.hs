@@ -7,7 +7,7 @@ import Prelude (fromInteger, fromRational, negate)
 import Data.Ord (Ord(min))
 
 g :: Ord k => k -> v -> ()
-g k v = ()
+g _ _ = ()
 
 f x y =
    let m = min x y

@@ -114,12 +114,12 @@ makevec n f = VEC n (array (1,n) [ (i,f i) | i <- [1..n] ])
 
 boundvec (VEC n _) = n
 
-vecsub (VEC n va) i = va ! i
+vecsub (VEC _ va) i = va ! i
 
 updvec (VEC n va) s =
   VEC n (accum f va s)
  where
-  f b c = c
+  f _ c = c
 
 maxupdvec (VEC n va) s = VEC n (accum max va s)
 

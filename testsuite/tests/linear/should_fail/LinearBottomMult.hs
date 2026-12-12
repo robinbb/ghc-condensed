@@ -12,4 +12,4 @@ elim :: U a %1 -> ()
 elim (U _) = ()
 
 f :: a %1 -> ()
-f x = elim (U (\(a :: Void) -> case a of {}))
+f _x = elim (U (\(a :: Void) -> case a of {}))

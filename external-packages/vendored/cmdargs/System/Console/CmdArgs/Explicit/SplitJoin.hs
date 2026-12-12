@@ -58,4 +58,4 @@ splitArgs = join . f Init
         f Quot ('\"':xs) = f Norm xs
         f Norm (x:xs) | isSpace x = Nothing : f Init xs
         f m (x:xs) = Just x : f m xs
-        f m [] = []
+        f _ [] = []

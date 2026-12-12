@@ -4,5 +4,5 @@
 :k! ()
 
 -- macro command
-:def! kind! (\e -> putStrLn "called :kind! macro" >> return "")
+:def! kind! (\_ -> putStrLn "called :kind! macro" >> return "")
 :k! ()

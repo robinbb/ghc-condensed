@@ -130,10 +130,10 @@ instance Eq a => Eq (RedBlackTree a) where
   T (B (R ll la lr) a r@(B _ _ _)) == T (B (R ll' la' lr') a' r'@(B _ _ _)) = 
       a == a' && la == la' && 
       T ll == T ll' && T lr == T lr' && T r == T r'
-  T (B l@(B _ _ _) a r@(R rl ra rr)) == T (B l'@(B _ _ _) a' r'@(R rl' ra' rr')) = 
+  T (B l@(B _ _ _) a (R rl ra rr)) == T (B l'@(B _ _ _) a' (R rl' ra' rr')) = 
       a == a' && ra == ra' && 
       T l == T l' && T rl == T rl' && T rr == T rr'
-  T (B (R ll la lr) a r@(R rl ra rr)) == T (B (R ll' la' lr') a' r'@(R rl' ra' rr')) = 
+  T (B (R ll la lr) a (R rl ra rr)) == T (B (R ll' la' lr') a' (R rl' ra' rr')) = 
       a == a' && la == la' && ra == ra' &&
       T ll == T ll' && T lr == T lr' && T rl == T rl' && T rr == T rr'
   _ == _ = False

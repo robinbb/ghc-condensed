@@ -22,8 +22,8 @@ edgeH v w = Edg v w
 edgeT v w = Edg v (w-v)
 
 s,h,t :: Edge -> Vector
-s (Edg v w)   = v
-h (Edg v w)   = w
+s (Edg v _)   = v
+h (Edg _ w)   = w
 t (Edg v w)   = v+w
 
 type Input = [[Vector]]
@@ -41,7 +41,7 @@ A plate is a sequence of edges $e_{0},\ldots,e_{n-1}$ such that
 data Plate = Plt Int [Edge]
 
 n :: Plate -> Vector
-n(Plt _ (l1:l2:ls)) = norm( h(l1) * h(l2) )
+n(Plt _ (l1:l2:_)) = norm( h(l1) * h(l2) )
 n _ = error "n: unexpected argument"
 
 type Object = [Plate]

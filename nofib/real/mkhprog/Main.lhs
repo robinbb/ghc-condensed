@@ -307,11 +307,11 @@ the command line and the modified environment to \prog{next}.
 \begin{haskell}
 
 > parse_args :: Env -> String -> IO ()
-> parse_args (MkEnv x1 x2 x3) ('-':'l':rest)
+> parse_args (MkEnv _ x2 x3) ('-':'l':rest)
 >     =  readbool (parse_args (MkEnv True x2 x3)) rest
-> parse_args (MkEnv x1 x2 x3) ('-':'m':rest)
+> parse_args (MkEnv x1 _ x3) ('-':'m':rest)
 >     =  readstring (\str -> parse_args (MkEnv x1 str x3)) rest
-> parse_args (MkEnv x1 x2 x3) ('-':'o':rest)
+> parse_args (MkEnv x1 x2 _) ('-':'o':rest)
 >     =  readstring (\str -> parse_args (MkEnv x1 x2 (File str))) rest
 > parse_args e rest  =  next (pairs (lines rest)) e
 
@@ -639,7 +639,7 @@ the string \prog{str}; if not, \prog{usage} is called.
 > readbool :: (String -> IO ()) -> String -> IO ()
 > readbool f ""         =  f ""
 > readbool f ('\n':cs)  =  f cs
-> readbool f _          =  usage
+> readbool _ _          =  usage
 
 \end{haskell}
 
@@ -710,7 +710,7 @@ The null continuation, which does nothing, is
 \begin{haskell}
 
 > stop :: Cont
-> stop e  =  return ()
+> stop _  =  return ()
 
 \end{haskell}
 

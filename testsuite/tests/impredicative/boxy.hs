@@ -53,7 +53,7 @@ qH :: (forall a. a -> a -> a) -> (forall a. a -> a) -> (forall b. b -> b) -> (fo
 qH choose id = choose id
 
 choose :: forall a. a -> a -> a
-choose x y = x
+choose x _ = x
 
 impred1 :: (Bool, Char)
 impred1 = ($) qF choose  --- impredicative instantiation for $

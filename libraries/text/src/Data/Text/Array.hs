@@ -6,7 +6,6 @@
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UnliftedFFITypes #-}
 
-{-# OPTIONS_GHC -fno-warn-unused-matches #-}
 -- |
 -- Module      : Data.Text.Array
 -- Copyright   : (c) 2009, 2010, 2011 Bryan O'Sullivan
@@ -132,7 +131,7 @@ unsafeIndex ::
   HasCallStack =>
 #endif
   Array -> Int -> Word8
-unsafeIndex (ByteArray arr) i@(I# i#) =
+unsafeIndex (ByteArray arr) (I# i#) =
 #if defined(ASSERTS)
   let word8len = I# (sizeofByteArray# arr) in
   if i < 0 || i >= word8len
@@ -166,7 +165,7 @@ unsafeWrite ::
   HasCallStack =>
 #endif
   MArray s -> Int -> Word8 -> ST s ()
-unsafeWrite ma@(MutableByteArray marr) i@(I# i#) (W8# e#) =
+unsafeWrite (MutableByteArray marr) (I# i#) (W8# e#) =
 #if defined(ASSERTS)
   checkBoundsM ma i 1 >>
 #endif
@@ -200,7 +199,7 @@ run2 k = runST (do
 
 -- | @since 2.0
 resizeM :: MArray s -> Int -> ST s (MArray s)
-resizeM (MutableByteArray ma) i@(I# i#) = ST $ \s1# ->
+resizeM (MutableByteArray ma) (I# i#) = ST $ \s1# ->
   case resizeMutableByteArray# ma i# s1# of
     (# s2#, newArr #) -> (# s2#, MutableByteArray newArr #)
 {-# INLINE resizeM #-}
@@ -211,7 +210,7 @@ shrinkM ::
   HasCallStack =>
 #endif
   MArray s -> Int -> ST s ()
-shrinkM (MutableByteArray marr) i@(I# newSize) = do
+shrinkM (MutableByteArray marr) (I# newSize) = do
 #if defined(ASSERTS)
   oldSize <- getSizeofMArray (MutableByteArray marr)
   if I# newSize > oldSize
@@ -230,7 +229,7 @@ copyM :: MArray s               -- ^ Destination
       -> Int                    -- ^ Source offset
       -> Int                    -- ^ Count
       -> ST s ()
-copyM dst@(MutableByteArray dst#) dstOff@(I# dstOff#) src@(MutableByteArray src#) srcOff@(I# srcOff#) count@(I# count#)
+copyM (MutableByteArray dst#) (I# dstOff#) (MutableByteArray src#) (I# srcOff#) (I# count#)
 #if defined(ASSERTS)
   | count < 0 = error $
     "copyM: count must be >= 0, but got " ++ show count
@@ -257,7 +256,7 @@ copyI :: Int                    -- ^ Count
       -> Array                  -- ^ Source
       -> Int                    -- ^ Source offset
       -> ST s ()
-copyI count@(I# count#) (MutableByteArray dst#) dstOff@(I# dstOff#) (ByteArray src#) (I# srcOff#)
+copyI (I# count#) (MutableByteArray dst#) (I# dstOff#) (ByteArray src#) (I# srcOff#)
 #if defined(ASSERTS)
   | count < 0 = error $
     "copyI: count must be >= 0, but got " ++ show count
@@ -276,7 +275,7 @@ copyFromPointer
   -> Ptr Word8              -- ^ Source
   -> Int                    -- ^ Count
   -> ST s ()
-copyFromPointer (MutableByteArray dst#) dstOff@(I# dstOff#) (Ptr src#) count@(I# count#)
+copyFromPointer (MutableByteArray dst#) (I# dstOff#) (Ptr src#) (I# count#)
 #if defined(ASSERTS)
   | count < 0 = error $
     "copyFromPointer: count must be >= 0, but got " ++ show count
@@ -295,7 +294,7 @@ copyToPointer
   -> Ptr Word8              -- ^ Destination
   -> Int                    -- ^ Count
   -> ST s ()
-copyToPointer (ByteArray src#) srcOff@(I# srcOff#) (Ptr dst#) count@(I# count#)
+copyToPointer (ByteArray src#) (I# srcOff#) (Ptr dst#) (I# count#)
 #if defined(ASSERTS)
   | count < 0 = error $
     "copyToPointer: count must be >= 0, but got " ++ show count

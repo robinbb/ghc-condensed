@@ -52,7 +52,7 @@ sl_2 = MkExInt 2 []
 --
 slCard :: AList Domain Int -> Domain -> DomainInt
 
-slCard rho Two
+slCard _ Two
    = sl_2
 slCard rho (Lift1 ds)
    = sl_1 + foldl (*) sl_1 (map (slCard rho) ds)
@@ -70,7 +70,7 @@ slCard rho (Func dss dt)
      in
          case norm_func_domain of
             Func _ _ -> rho_lookup
-            non_fn_d -> slCard rho norm_func_domain
+            _ -> slCard rho norm_func_domain
 
 
 -- ==========================================================--
@@ -147,7 +147,7 @@ slMakeSequence table scaleup_ratio dss lowlimit highlimit
                          dss
 
          -- remove path costs
-         clean ((Lift1 ds,s),c) = (s,ds)
+         clean ((Lift1 ds,s),_) = (s,ds)
          clean _ = error "clean: unexpected argument"
 
          -- the limiting sequence length
@@ -230,7 +230,7 @@ slMakeOneSequence table scaleup_ratio ds
          -- recover the iaboves relation
          iaboves :: AList DInt [DInt]
          iaboves
-            = let leq (d1,c1) (d2,c2) = d2 `acCompatible` d1  {-FIX THIS-}
+            = let leq (d1,_) (d2,_) = d2 `acCompatible` d1  {-FIX THIS-}
               in
                   slRecover sizes2 leq
 
@@ -249,7 +249,7 @@ slMakeOneSequence table scaleup_ratio ds
          -- add local costs
          iaboves_costed :: [(DInt, DInt, Int)]
          iaboves_costed
-            = map ( \ (p@(d1,s1), q@(d2,s2)) -> (p, q, local_cost s1 s2))
+            = map ( \ (p@(_,s1), q@(_,s2)) -> (p, q, local_cost s1 s2))
                   iaboves_flattened
 
          -- get the start and end points
@@ -300,7 +300,7 @@ slDijkstra_aux :: Eq a => [(a, a, Int)] ->
 
 slDijkstra_aux roads end considered
   = let
-        first3 (a,b,c) = a
+        first3 (a,_,_) = a
 
         (best, bestcost, bestback) = foldl1 take_min considered
         take_min (x1,c1,b1) (x2,c2,b2) = if c1 < c2 then (x1,c1,b1) else (x2,c2,b2)

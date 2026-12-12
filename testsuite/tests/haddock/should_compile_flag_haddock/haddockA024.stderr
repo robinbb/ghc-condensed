@@ -7,6 +7,6 @@ test2 ::
   -> b {-^ doc2 -}
      -> -- | doc 3 
         a
-test2 x y = x
+test2 x _y = x
 
 

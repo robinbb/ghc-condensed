@@ -66,7 +66,7 @@ module Strip
                         incomplete-uni-patterns dodgy-exports
                         duplicate-exports missing-fields
                         missing-methods incomplete-record-selectors
-                        incomplete-record-updates].freeze
+                        incomplete-record-updates unused-matches].freeze
   REMOVED_WARNING_FLAG = /\s*-(?:W(?:no-|error=|warn=|no-error=)?|f(?:no-)?warn-)(?:#{REMOVED_WARNINGS.join('|')})\b/
 
 

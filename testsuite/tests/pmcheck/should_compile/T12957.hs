@@ -5,4 +5,4 @@ import Prelude (undefined)
 
 data A = N | A { b :: Bool }
 f = case [] of (_:_) -> case () of
-                          a -> undefined
+                          _a -> undefined

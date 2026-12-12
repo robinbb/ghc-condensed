@@ -4,11 +4,11 @@ T17340.hs:21:4: warning: [GHC-38520] [-Wredundant-bang-patterns]
 
 T17340.hs:25:4: warning: [GHC-38520] [-Wredundant-bang-patterns]
     Pattern match has redundant bang
-    In an equation for ‘g’: g x = ...
+    In an equation for ‘g’: g _x = ...
 
 T17340.hs:29:9: warning: [GHC-38520] [-Wredundant-bang-patterns]
     Pattern match has redundant bang
-    In an equation for ‘h’: h x = ...
+    In an equation for ‘h’: h _x = ...
 
 T17340.hs:33:4: warning: [GHC-38520] [-Wredundant-bang-patterns]
     Pattern match has redundant bang

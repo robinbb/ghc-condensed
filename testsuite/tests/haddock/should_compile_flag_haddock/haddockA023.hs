@@ -7,4 +7,4 @@ import Data.Eq (Eq)
 test :: (Eq a) => [a] -- ^ doc1
                -> [a] {-^ doc2 -}
                -> [a] -- ^ doc3
-test xs ys = xs
+test xs _ys = xs

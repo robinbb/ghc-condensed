@@ -19,7 +19,7 @@ instance C Char where
   f x = x
 
 instance C a => C [a] where
-  f x = 'a'
+  f _x = 'a'
 
 foo :: C a => a -> Char
 foo x = f [x]

@@ -30,7 +30,7 @@ main = do
         , packageFlags = [ExposePackage "test" (PackageArg "test") (ModRenaming True [])]
       }
 
-    hsc_env <- getSession
+    _ <- getSession
     r <- load LoadAllTargets
     when (failed r) $ do
       liftIO $ throwIO $ ErrorCall "Failed to load the target"

@@ -21,12 +21,12 @@ f True = False
 f !x   = x
 
 g :: (Int, Int) -> Bool -> ()
-g (a,b) True = ()
-g !x False = ()
+g (_,_) True = ()
+g !_x False = ()
 
 data T = MkT !Int
 h :: T -> ()
-h (MkT !x) = ()
+h (MkT !_x) = ()
 
 k :: Bool -> Int
 k True = 1

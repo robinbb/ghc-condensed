@@ -10,13 +10,13 @@ module Bug298 where
 x <^> y = x y
 
 (<^) :: a -> a -> a
-x <^ y = x
+x <^ _ = x
 
 (^>) :: a -> a -> a
-x ^> y = y
+_ ^> y = y
 
 (⋆^) :: a -> a -> a
-x ⋆^ y = y
+_ ⋆^ y = y
 
 -- | Links to '<^>' and '^>', '<^' and '⋆^'.
 f :: ()

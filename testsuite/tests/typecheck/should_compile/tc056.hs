@@ -16,9 +16,9 @@ class (Eq' a) => Ord' a where
  lt :: a -> a -> Bool
 
 instance Eq' Int where
- doubleeq x y = True
+ doubleeq _ _ = True
 
 instance (Eq' a, Eq' a) => Eq' [a] where
- doubleeq x y = True
+ doubleeq _ _ = True
 
-f x y = doubleeq x [1]
+f x _ = doubleeq x [1]

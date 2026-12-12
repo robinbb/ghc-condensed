@@ -29,7 +29,7 @@ f7 :: forall b -> b -> b
 f7 = (forall a -> a -> a) idVis
 
 f8 :: x -> b -> b
-f8 a = (forall a. a -> a) id -- check shadowing
+f8 _a = (forall a. a -> a) id -- check shadowing
 
 f9 :: () => Int -> Int
 f9 = (() => Int -> Int) id

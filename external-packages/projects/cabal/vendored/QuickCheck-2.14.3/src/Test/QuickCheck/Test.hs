@@ -248,8 +248,8 @@ withState a test = (if chatty a then withStdioTerminal else withNullTerminal) $ 
           | otherwise =
             ((n `mod` maxSize a) * maxSize a `div` (maxSuccess a `mod` maxSize a) + d `div` 10) `min` maxSize a
         n `roundTo` m = (n `div` m) * m
-        at0 f s 0 0 = s
-        at0 f s n d = f n d
+        at0 _ s 0 0 = s
+        at0 f _ n d = f n d
 
 -- | Tests a property and prints the results and all test cases generated to 'stdout'.
 -- This is just a convenience function that means the same as @'quickCheck' . 'verbose'@.
@@ -388,7 +388,7 @@ runATest st f =
                  , randomSeed = rnd2
                  } f
 
-       MkResult{ok = Nothing, expect = expect, maybeNumTests = mnt, maybeCheckCoverage = mcc} -> -- discarded test
+       MkResult{ok = Nothing} -> -- discarded test
          do continue giveUp
               -- Don't add coverage info from this test
               st{ numDiscardedTests         = numDiscardedTests st' + 1
@@ -528,7 +528,7 @@ foundFailure st res ts =
 
 localMin :: State -> P.Result -> [Rose P.Result] -> IO (Int, Int, Int, P.Result)
 -- Don't try to shrink for too long
-localMin st res ts
+localMin st res _
   | numSuccessShrinks st + numTotTryShrinks st >= numTotMaxShrinks st =
     localMinFound st res
 localMin st res ts = do

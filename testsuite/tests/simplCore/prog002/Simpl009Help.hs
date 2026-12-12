@@ -36,15 +36,15 @@ instance Alternative (Parser s) where
 
 instance MonadPlus (Parser s) where
   mplus = error "urk"
-  mzero = Parser (\fut exp -> Fail exp [])
+  mzero = Parser (\_ exp -> Fail exp [])
 
 lookAhead :: forall s. Parser s s
 lookAhead =
-  Parser (\fut exp -> Symbol (\c ->
+  Parser (\fut _ -> Symbol (\c ->
     feed c (fut c [])
   ))
  where
   feed :: forall res. s -> P s res -> P s res
   feed c (Symbol sym)     = sym c
   feed c (Result res fut) = Result res (feed c fut)
-  feed c p@(Fail _ _)     = p
+  feed _ p@(Fail _ _)     = p

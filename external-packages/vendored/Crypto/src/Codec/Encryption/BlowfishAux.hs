@@ -41,7 +41,7 @@ bfEnc :: BF -> [Word32] -> [Word32]
 bfEnc a b = aux a b 0
   where
     aux :: BF -> [Word32] -> Word32 -> [Word32]
-    aux bs@(BF p s0 s1 s2 s3) (l:r:[]) 16 = (r `xor` p!17):(l `xor` p!16):[]
+    aux (BF p _ _ _ _) (l:r:[]) 16 = (r `xor` p!17):(l `xor` p!16):[]
     aux bs@(BF p s0 s1 s2 s3) (l:r:[]) i = aux bs (newr:newl:[]) (i+1)
       where newl = l `xor` (p ! i)
             newr = r `xor` (f newl)
@@ -71,16 +71,16 @@ string2Pbox k = array (0,17) [(fromIntegral i,xtext!!i) | i <- [0..17]]
                         [iPbox ! (fromIntegral i) | i <- [0..17]]
         charsToWord32s []     = []
         charsToWord32s (k:ks) = (fromIntegral $ fromEnum k) : charsToWord32s ks
-        makeTo72 k 72 = []
+        makeTo72 _ 72 = []
         makeTo72 k  i = k!!(i `mod` (length k)) : makeTo72 k (i+1)
-        doShift [] i     = []
+        doShift [] _     = []
         doShift (w:ws) i = w `shiftL` (8*(3 - (i `mod` 4))) : doShift ws (i+1)
         compress4 []            = []
         compress4 (a:b:c:d:etc) = (a .|. b .|. c .|. d) : compress4 etc
 
 
 procKey :: [Word32] -> BF -> Word32 -> BF
-procKey (l:r:[]) tpbf@(BF p s0 s1 s2 s3) 1042 = tpbf
+procKey (_:_:[]) tpbf@(BF _ _ _ _ _) 1042 = tpbf
 procKey (l:r:[]) tpbf@(BF p s0 s1 s2 s3)    i = procKey [nl,nr] (newbf i) (i+2)
   where [nl,nr] = bfEnc tpbf [l,r]
         newbf x | x <   18 = (BF (p//[(x,nl),(x+1,nr)]) s0 s1 s2 s3)

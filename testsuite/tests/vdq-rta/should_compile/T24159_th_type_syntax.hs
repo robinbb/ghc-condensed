@@ -4,7 +4,7 @@ module T24159_th_type_syntax where
 
 import Prelude (fromInteger)
 
-import Data.Function (id)
+import Data.Function (id, const)
 import Data.String (String)
 import Text.Show (Show(show))
 import Prelude (Num((+)), undefined)
@@ -38,7 +38,7 @@ idVis _ x = x
   f7 = idVis (forall a -> a -> a) idVis
 
   f8 :: x -> b -> b
-  f8 a = idVis (forall a. a -> a) id -- check shadowing
+  f8 a = const (idVis (forall a. a -> a) id) a -- check shadowing
 
   f9 :: () => Int -> Int
   f9 = idVis (() => Int -> Int) id
@@ -57,6 +57,6 @@ idVis _ x = x
   |]
 
 h1 :: x -> y
-h1 a = idVis $(let a = mkName "a" in {- forall a. a -}
-               forallE [plainInvisTV a specifiedSpec] (varE a)) undefined
+h1 a = const (idVis $(let a = mkName "a" in {- forall a. a -}
+               forallE [plainInvisTV a specifiedSpec] (varE a)) undefined) a
               -- check TH code path shadowing

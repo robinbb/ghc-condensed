@@ -26,7 +26,7 @@ data Pull = Pull
 
 makePull :: (Weak Pull -> IO Int) -> IO Pull
 makePull f = do
-  (foo, _) <- mfix $ \ ~(foo, weak) -> do
+  (foo, _) <- mfix $ \ ~(_, weak) -> do
     -- This seems to be the culprit, changing the order makes the weakRef get gc'ed
     -- In this configuration it crashes
 

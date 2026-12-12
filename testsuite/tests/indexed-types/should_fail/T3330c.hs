@@ -26,7 +26,7 @@ plug :: Rep f => Der f x -> x -> f x
 plug = plug' rep where
 
 plug' :: R f -> Der f x -> x -> f x
-plug' (RSum rf rg) (Inl df) x = Inl (plug rf df x)
+plug' (RSum rf _) (Inl df) x = Inl (plug rf df x)
 
 {-
 rf :: R f1, rg :: R g1

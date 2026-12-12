@@ -76,7 +76,7 @@ transcl_simp r xs = zs
 -- version that does not check for duplicates! -- , not (x' `elem` (take n zs)) ]
 transcl_dup :: (Eq a) => (a -> a) -> [a] -> [a]
 transcl_dup r xs = zs
-                   where zs = xs ++ [ x' | (n,x) <- zip [1..] zs, let x' = r x ]
+                   where zs = xs ++ [ x' | (_,x) <- zip [1..] zs, let x' = r x ]
 
 -- main parallel version:
 -- producing a list-of-list improves parallelism, since the position of an element
@@ -86,7 +86,7 @@ transcl_nested r xs = {- (nub . concat) -}  zss
                     where -- zss :: [[a]]
                           zss = xs:(build 1 zss)
                           -- build :: Int -> [[a]] -> [[a]]
-                          build j []       = []
+                          build _ []       = []
                           build j (xs:xss) = zss' ++ build (j+length zss') xss
                                              where zss' = [ filter (not . (`elem` (concat (take j zss)))) xs' | x <- xs, let xs' = r x ]
                                              -- where zss' = [ filter (not . or . (map (`elem` (take j zss)))) xs' | x <- xs, let xs' = r x ]
@@ -122,7 +122,7 @@ transcl_set r xs = foldl Data.Set.union Data.Set.empty xs'
                                               foldl Data.Set.union Data.Set.empty [ ys | y <- Data.Set.toList s, let ys = r y ]
                                        ys0 = take n xs'
 
-                                       is_new ([]) y                              = True
+                                       is_new ([]) _                              = True
                                        is_new (xs:xss) y | y `Data.Set.member` xs = False
                                                          | otherwise              = is_new xss y
 

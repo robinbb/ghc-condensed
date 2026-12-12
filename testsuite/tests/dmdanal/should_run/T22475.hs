@@ -41,7 +41,7 @@ handshakeServer' _   _ = return ()
 {-# NOINLINE handshakeServer' #-}
 
 run :: Config -> Int -> IO ()
-run conf n = do
+run conf _ = do
   tv <- rnf conf `seq` params conf `seq` newTVarIO 0
   forever $ do
     acc <- rnf conf `seq` readTVarIO tv

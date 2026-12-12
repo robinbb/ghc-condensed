@@ -44,7 +44,7 @@ three _ _ _ = 3
 
 ex1 = foo (\x -> two (two x 2) x)
 ex2 = bar (\x y z -> two (two x y) z)
-ex3 = bar (\x y z -> two (two x 2) z)
+ex3 = bar (\x _y z -> two (two x 2) z)
 ex4 = baz (\x -> two x (two x 2))
 ex5 = baz (\x -> three (two x 1) 2 x)
 ex6 = qux (\x y -> two (two x 2) y)

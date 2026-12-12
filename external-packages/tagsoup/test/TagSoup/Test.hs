@@ -195,14 +195,14 @@ optionsTests = check $ \(HTML x) -> all (f x) $ replicateM 3 [False,True]
             where g i (x:xs) | isTagText x = i && g False xs
                              | isTagPosition x || isTagWarning x = g i xs
                              | otherwise = g True xs
-                  g i [] = True
+                  g _ [] = True
 
         -- optTagPosition implies every element must be followed
         -- by a position node, no two position nodes must be adjacent
         -- and all positions must be increasing
         alternatePos (TagPosition l1 c1 : x : TagPosition l2 c2 : xs)
             | (l1,c1) <= (l2,c2) && not (isTagPosition x) = alternatePos $ TagPosition l2 c2 : xs
-        alternatePos [TagPosition l1 c1, x] | not $ isTagPosition x = True
+        alternatePos [TagPosition _ _, x] | not $ isTagPosition x = True
         alternatePos [] = True
         alternatePos _ = False
 

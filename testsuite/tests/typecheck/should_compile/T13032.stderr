@@ -12,8 +12,8 @@ f :: forall a b. (a ~ b) => a -> b -> Bool
 f = \ (@a)
       (@b)
       ($d~ [Occ=Dead] :: a ~ b)
-      (x [Occ=Dead] :: a)
-      (y [Occ=Dead] :: b) ->
+      (_x [Occ=Dead] :: a)
+      (_y [Occ=Dead] :: b) ->
       GHC.Internal.Types.True
 
 

@@ -54,7 +54,7 @@ transPort p prob =
 -- no collision inside cylinder
 
 noCollision :: Particle -> Probability -> Int -> ([Result], [Stat])
-noCollision p@(Part pos dir w e eIndx cell seed) prob surf =
+noCollision p@(Part _ _ w _ eIndx cell _) prob surf =
 	case surf of
 	    1 -> ([(scatter, eIndx)=:w], [ns=:1])
 	    2 -> ([(escape, eIndx)=:w], [ne=:1])

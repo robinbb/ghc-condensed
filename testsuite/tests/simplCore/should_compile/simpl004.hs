@@ -10,7 +10,7 @@ import Data.Ix
 import GHC.Exts
 
 
-f ixs@(_, ix_end) frozen# =
+f ixs@(_, _) frozen# =
  let
   !_n# =
    case (

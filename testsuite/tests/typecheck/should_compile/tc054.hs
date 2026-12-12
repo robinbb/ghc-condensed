@@ -12,10 +12,10 @@ class (Eq' a) => Ord' a where
  lt :: a -> a -> Bool
 
 instance Eq' Int where
- doubleeq x y = True
+ doubleeq _ _ = True
 
 instance Ord' Int where
- lt x y = True
+ lt _ _ = True
 
-f x y | lt x 1 = True
+f x _ | lt x 1 = True
       | otherwise = False

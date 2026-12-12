@@ -20,7 +20,7 @@ instance Semigroup (List a) where
   Cons x xs <> ys = Cons x (xs <> ys)
 
 replicateList :: Int -> a -> List a
-replicateList 0 x = Nil
+replicateList 0 _ = Nil
 replicateList n x = Cons x (replicateList (n - 1) x)
 
 newtype ListList a = ListList (List (List a)) deriving Foldable

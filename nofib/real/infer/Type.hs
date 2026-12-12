@@ -32,7 +32,7 @@ data  PolyType        =  All [TVarId] MonoType
 u `arrow` v           =  TCon "->" [u,v]
 freeTVarMono                  :: MonoType -> [TVarId]
 freeTVarMono (TVar x)         =  [x]
-freeTVarMono (TCon k ts)      =  concat (map freeTVarMono ts)
+freeTVarMono (TCon _ ts)      =  concat (map freeTVarMono ts)
 freeTVarPoly                  :: PolyType -> [TVarId]
 freeTVarPoly (All xs t)       =  nub (freeTVarMono t) `minus` xs
 
@@ -40,7 +40,7 @@ freeTVarPoly (All xs t)       =  nub (freeTVarMono t) `minus` xs
 instance Eq MonoType where
     (TVar tv1)       == (TVar tv2)         = tv1 == tv2
     (TCon tc1 args1) == (TCon tc2 args2) = tc1 == tc2 && (args1 == args2)
-    other1             == other2                 = False
+    _             == _                 = False
 -- end of too bad
 
 instance  Read MonoType  where
@@ -71,7 +71,7 @@ readsTVarId           =  lexicalP (lowerP `consP` starP alphaP)
 readsTConId           :: Parses String
 readsTConId           =  lexicalP (upperP `consP` starP alphaP)
 showsMono             :: Int -> Shows MonoType
-showsMono d (TVar xx)
+showsMono _ (TVar xx)
       =  showsString xx
 showsMono d (TCon "->" [uu,vv])
       =  showsParenIf (d>1)
@@ -81,9 +81,9 @@ showsMono d (TCon kk tts)
          (showsString kk .
           showsStar (\tt -> showsString " " . showsMono 10 tt) tts)
 instance  Read PolyType  where
-      readsPrec d             =  reads `eachP` polyFromMono
+      readsPrec _             =  reads `eachP` polyFromMono
 instance  Show PolyType  where
-      showsPrec d (All xs t)  =  showsString "All " . showsString (unwords xs) .
+      showsPrec _ (All xs t)  =  showsString "All " . showsString (unwords xs) .
                                  showsString ". " . showsMono 0 t
 polyFromMono          :: MonoType -> PolyType
 polyFromMono t        =  All (nub (freeTVarMono t)) t

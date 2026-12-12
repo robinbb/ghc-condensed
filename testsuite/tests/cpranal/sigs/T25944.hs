@@ -85,8 +85,8 @@ infixr 5 :<
 data Node w a b = Leaf a | !w :< b
   deriving (Functor)
 
-bimapNode f g (Leaf x) = Leaf (f x)
-bimapNode f g (x :< xs) = x :< g xs
+bimapNode f _ (Leaf x) = Leaf (f x)
+bimapNode _ g (x :< xs) = x :< g xs
 
 newtype HeapT w m a = HeapT { runHeapT :: ListT m (Node w a (HeapT w m a)) }
 
@@ -110,7 +110,7 @@ popMinOneT :: forall w m a. (Monoid w, Monad m) => HeapT w m a -> m (Maybe ((a, 
 popMinOneT = go mempty [] . runHeapT
   where
     go' :: w -> Maybe (w, HeapT w m a) -> m (Maybe ((a, w), HeapT w m a))
-    go' a Nothing = pure Nothing
+    go' _ Nothing = pure Nothing
     go' a (Just (w, HeapT xs)) = go (a <> w) [] xs
 
     go :: w -> [(w, HeapT w m a)] -> ListT m (Node w a (HeapT w m a)) -> m (Maybe ((a, w), HeapT w m a))

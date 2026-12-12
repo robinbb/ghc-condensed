@@ -73,7 +73,7 @@
 
 > agLexAll :: P [AgToken]
 > agLexAll = P $ aux []
->  where aux toks [] l = OkP (reverse toks)
+>  where aux toks [] _ = OkP (reverse toks)
 >        aux toks s l  = agLexer' (\t -> aux (t:toks)) s l
 
 > agLexer :: (AgToken -> P a) -> P a

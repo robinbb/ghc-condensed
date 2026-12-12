@@ -75,7 +75,7 @@ data Bucket_ s k v = Bucket { _bucketSize :: {-# UNPACK #-} !Int
 
 ------------------------------------------------------------------------------
 emptyWithSize :: Int -> ST s (Bucket s k v)
-emptyWithSize !sz = undefined
+emptyWithSize !_ = undefined
 
 ------------------------------------------------------------------------------
 expandArray  :: a                  -- ^ default value
@@ -83,7 +83,7 @@ expandArray  :: a                  -- ^ default value
              -> Int                -- ^ number of elements to copy
              -> MutableArray s a   -- ^ old array
              -> ST s (MutableArray s a)
-expandArray def !sz !hw !arr = undefined
+expandArray _ !_ !_ !_ = undefined
 
 ------------------------------------------------------------------------------
 growBucketTo :: Int -> Bucket s k v -> ST s (Bucket s k v)

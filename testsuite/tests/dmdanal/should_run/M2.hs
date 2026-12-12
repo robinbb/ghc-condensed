@@ -23,7 +23,7 @@ mk t = let s = t 1 in \dummy x -> x `seq` fromIntegral (t (dummy + s))
 
 {-# INLINE mkFast #-}
 mkFast :: (Int -> Int) -> Int -> Int -> Float
-mkFast t = \dummy x -> fromIntegral (t dummy)
+mkFast t = \dummy _ -> fromIntegral (t dummy)
 
 -- Active only before phase 1: rewrites f's RHS early, but is dead by
 -- the time f's stable unfolding (activation [1]) is inlined at call

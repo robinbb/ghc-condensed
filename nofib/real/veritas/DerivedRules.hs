@@ -76,7 +76,7 @@ find_trms p f tm
 		  find n (iL <: 1) tm2 ++
 		  find n (iL <: 2) tm3
 
-	  find' n iL (Binder q dc tm _ _)
+	  find' n iL (Binder _ dc tm _ _)
 		= find_dec n (iL <: 0) dc ++
 		  find (n+1) (iL <: 1) tm
 
@@ -92,7 +92,7 @@ find_trms p f tm
 		  find (n+1) (iL <: 1) tm1 ++
 		  find (n+1) (iL <: 2) tm2
 
-	  find' n iL (Recurse tmL tm _ _)
+	  find' n iL (Recurse tmL _ _ _)
 		= concat (map' (\ i tm -> find n (iL <: i) tm) tmL)
 	
 	  find' _ _ _ = []
@@ -104,7 +104,7 @@ find_trms p f tm
 	  find_dec n iL (Axiom_dec tm _)
 		= find n (iL <: 0) tm
 
-	  find_dec n _ _ = []
+	  find_dec _ _ _ = []
 
 
 
@@ -137,7 +137,7 @@ conj th1 th2
 
 
 
-disj th1 th2 th3
+disj th1 th2 _
 	= th8
 	  where
 	  sg = sgn_of_Thm th1

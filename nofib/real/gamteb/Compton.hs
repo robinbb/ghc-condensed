@@ -19,7 +19,7 @@ import Utils
 -- compton scattering
 
 compton :: Particle -> (Particle, Probability, Bool)
-compton (Part pos dir w e eIndx cell seed) =
+compton (Part pos dir w e _ cell seed) =
 	if (e' <= ergCut)
 	    then (Part pos dir w e' eIndx' cell seed', prob', True)
 	    else (Part pos dir' w e' eIndx' cell seed', prob', False)

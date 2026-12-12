@@ -64,16 +64,16 @@ flatten :: Int                -- Indentation
 	-> CSeq               -- Current seq to flatten
 	-> [(Int,CSeq)]       -- Work list with indentation
 	-> String
-flatten n nlp CNil seqs = flattenS nlp seqs
+flatten _ nlp CNil seqs = flattenS nlp seqs
 flatten n nlp (CAppend seq1 seq2) seqs = flatten n nlp seq1 ((n,seq2) : seqs)
 flatten n nlp (CIndent n' seq) seqs = flatten (n'+n) nlp seq seqs
-flatten n nlp CNewline seqs = '\n' : flattenS True seqs
-flatten n False (CStr s) seqs = s ++ flattenS False seqs
-flatten n False (CCh c)  seqs = c :  flattenS False seqs
+flatten _ _ CNewline seqs = '\n' : flattenS True seqs
+flatten _ False (CStr s) seqs = s ++ flattenS False seqs
+flatten _ False (CCh c)  seqs = c :  flattenS False seqs
 flatten n True  (CStr s) seqs = mkIndent n (s ++ flattenS False seqs)
 flatten n True  (CCh c)  seqs = mkIndent n (c :  flattenS False seqs)
 flattenS :: Bool -> [(Int, CSeq)] -> String
-flattenS nlp [] = ""
+flattenS _ [] = ""
 flattenS nlp ((col,seq):seqs) = flatten col nlp seq seqs
 mkIndent :: Int -> String -> String
 mkIndent 0 s = s

@@ -24,18 +24,18 @@ refinement_hole_fits.hs:11:5: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)
           with j @(Integer -> [Integer] -> Integer)
           (bound at refinement_hole_fits.hs:14:1)
 
-refinement_hole_fits.hs:14:7: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+refinement_hole_fits.hs:14:8: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: a
       Where: ‘a’ is a rigid type variable bound by
                the type signature for:
                  j :: forall a. a -> a
                at refinement_hole_fits.hs:13:1-11
-    • In an equation for ‘j’: j a = _
+    • In an equation for ‘j’: j _a = _
     • Relevant bindings include
-        a :: a (bound at refinement_hole_fits.hs:14:3)
+        _a :: a (bound at refinement_hole_fits.hs:14:3)
         j :: a -> a (bound at refinement_hole_fits.hs:14:1)
       Valid hole fits include
-        a :: a (bound at refinement_hole_fits.hs:14:3)
+        _a :: a (bound at refinement_hole_fits.hs:14:3)
       Valid refinement hole fits include
         j (_ :: a)
           where j :: a -> a

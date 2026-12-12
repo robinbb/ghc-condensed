@@ -23,14 +23,14 @@ main = do
     hPutStr stderr (shows prog "\n")
     args <- getArgs
     hPutStr stderr (shows args "\n")
-    path <- getEnv "PATH"
+    _path <- getEnv "PATH"
     hPutStr stderr ("GOT PATH\n")
     stdin_txt <- getContents
     putStr stdin_txt
     file_cts <- readFile (maybe (error "head: empty list") NE.head (NE.nonEmpty args))
     hPutStr  stderr file_cts
     trace "hello, trace" $
-      catch (getEnv "__WURBLE__" >> return ()) (\ (e :: SomeException) -> error "hello, error")
+      catch (getEnv "__WURBLE__" >> return ()) (\ (_e :: SomeException) -> error "hello, error")
 hello, trace
 cgrun025: Uncaught exception ghc-internal:GHC.Internal.Exception.ErrorCall:
 
@@ -44,5 +44,5 @@ While handling ghc-internal:GHC.Internal.IO.Exception.IOException:
   |   ioException, called at libraries/ghc-internal/src/GHC/Internal/System/Environment.hs:196:26 in ghc-internal:GHC.Internal.System.Environment
 
 HasCallStack backtrace:
-  error, called at cgrun025.hs:30:75 in main:Main
+  error, called at cgrun025.hs:30:76 in main:Main
 

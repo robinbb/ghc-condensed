@@ -8,7 +8,7 @@ import Data.Int (Int)
 import Prelude (Num((+)))
 
 foo :: Int -> Int ->  Int
-foo 10 c = 0
+foo 10 _c = 0
 foo n c =
         -- Bar should not be marked as one-shot
     let bar :: Int -> Int

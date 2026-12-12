@@ -144,7 +144,7 @@ happyReduction_1 happy_x_1
 happyReduce_2 :: () => Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_2 = happySpecReduce_3  1# happyReduction_2
 happyReduction_2 happy_x_3
-        happy_x_2
+        _
         happy_x_1
          =  case happyOut7 happy_x_1 of { (HappyWrap7 happy_var_1) -> 
         case happyOut6 happy_x_3 of { (HappyWrap6 happy_var_3) -> 
@@ -169,7 +169,7 @@ happyReduction_4  =  happyIn6
 happyReduce_5 :: () => Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_5 = happySpecReduce_3  2# happyReduction_5
 happyReduction_5 happy_x_3
-        happy_x_2
+        _
         happy_x_1
          =  let { !(happy_var_1) = happyOutTok happy_x_1 } in 
         case happyOut8 happy_x_3 of { (HappyWrap8 happy_var_3) -> 
@@ -180,7 +180,7 @@ happyReduction_5 happy_x_3
 happyReduce_6 :: () => Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_6 = happySpecReduce_3  2# happyReduction_6
 happyReduction_6 happy_x_3
-        happy_x_2
+        _
         happy_x_1
          =  let { !(happy_var_1) = happyOutTok happy_x_1 } in 
         case happyOut8 happy_x_3 of { (HappyWrap8 happy_var_3) -> 
@@ -191,7 +191,7 @@ happyReduction_6 happy_x_3
 happyReduce_7 :: () => Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_7 = happySpecReduce_3  2# happyReduction_7
 happyReduction_7 happy_x_3
-        happy_x_2
+        _
         happy_x_1
          =  let { !(happy_var_1) = happyOutTok happy_x_1 } in 
         case happyOut8 happy_x_3 of { (HappyWrap8 happy_var_3) -> 
@@ -202,7 +202,7 @@ happyReduction_7 happy_x_3
 happyReduce_8 :: () => Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_8 = happySpecReduce_2  2# happyReduction_8
 happyReduction_8 happy_x_2
-        happy_x_1
+        _
          =  case happyOut8 happy_x_2 of { (HappyWrap8 happy_var_2) -> 
         happyIn7
                  (Conditional $ MkAgConditional happy_var_2
@@ -403,7 +403,7 @@ happyFmap1 f m = happyThen m (\a -> happyReturn (f a))
 happyReturn1 :: () => a -> (P a)
 happyReturn1 = happyReturn
 happyReport' :: () => (AgToken) -> [Happy_Prelude.String] -> (P a) -> (P a)
-happyReport' = (\tokens expected resume -> happyError)
+happyReport' = (\_ _ _ -> happyError)
 
 happyAbort :: () => (P a)
 happyAbort = Happy_Prelude.error "Called abort handler in non-resumptive parser"
@@ -475,9 +475,9 @@ happyParse start_state = happyNewToken start_state notHappyAtAll notHappyAtAll
 -- If the current token is ERROR_TOK, it means we've just accepted a partial
 -- parse (a %partial parser).  We must ignore the saved token on the top of
 -- the stack in this case.
-happyAccept ERROR_TOK tk st sts (_ `HappyStk` ans `HappyStk` _) =
+happyAccept ERROR_TOK _ _ _ (_ `HappyStk` ans `HappyStk` _) =
         happyReturn1 ans
-happyAccept j tk st sts (HappyStk ans _) =
+happyAccept j _ st _ (HappyStk ans _) =
         (happyTcHack j (happyTcHack st)) (happyReturn1 ans)
 
 -----------------------------------------------------------------------------
@@ -567,7 +567,7 @@ happyShift new_state ERROR_TOK tk st sts stk@(x `HappyStk` _) =
      DEBUG_TRACE("shifting the error token")
      happyDoAction i tk new_state (HappyCons st sts) stk
 
-happyShift new_state i tk st sts stk =
+happyShift new_state _ tk st sts stk =
      happyNewToken new_state (HappyCons st sts) (MK_TOKEN(tk) `HappyStk` stk)
 
 -- happyReduce is specialised for the common cases.
@@ -619,7 +619,7 @@ happyDrop 0# l               = l
 happyDrop n  (HappyCons _ t) = happyDrop MINUS(n,(1# :: Happy_Int)) t
 
 happyDropStk 0# l                 = l
-happyDropStk n  (x `HappyStk` xs) = happyDropStk MINUS(n,(1#::Happy_Int)) xs
+happyDropStk n  (_ `HappyStk` xs) = happyDropStk MINUS(n,(1#::Happy_Int)) xs
 
 -----------------------------------------------------------------------------
 -- Moving to a new state after a reduction
@@ -898,7 +898,7 @@ notHappyAtAll = Happy_Prelude.error "Internal Happy parser panic. This is not su
 -- Hack to get the typechecker to accept our action functions
 
 happyTcHack :: Happy_Int -> a -> a
-happyTcHack x y = y
+happyTcHack _ y = y
 {-# INLINE happyTcHack #-}
 
 -----------------------------------------------------------------------------
@@ -909,7 +909,7 @@ happyTcHack x y = y
 
 happyDoSeq, happyDontSeq :: a -> b -> b
 happyDoSeq   a b = a `Happy_GHC_Exts.seq` b
-happyDontSeq a b = b
+happyDontSeq _ b = b
 
 -----------------------------------------------------------------------------
 -- Don't inline any functions from the template.  GHC has a nasty habit

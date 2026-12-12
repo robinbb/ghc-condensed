@@ -144,7 +144,7 @@ withMutablePtr = withMutablePtrHint False False
 -- | Copy from a pointer, @count@ elements, into the mutable array
 copyFromPtr :: forall prim ty . (PrimMonad prim, PrimType ty)
             => Ptr ty -> CountOf ty -> MUArray ty (PrimState prim) -> prim ()
-copyFromPtr src@(Ptr src#) count marr
+copyFromPtr src@(Ptr _) count marr
     | count > arrSz = primOutOfBound OOB_MemCopy (sizeAsOffset count) arrSz
     | otherwise     = onMutableBackend copyNative copyPtr marr
   where

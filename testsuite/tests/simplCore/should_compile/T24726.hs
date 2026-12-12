@@ -11,7 +11,7 @@ import Prelude (undefined)
 data Stream a = forall s. Stream (s -> ()) s
 
 concatMapS :: (a -> Stream b) -> Stream a -> Stream b
-concatMapS f (Stream next0 s0) = Stream undefined undefined
+concatMapS _ (Stream _ _) = Stream undefined undefined
 {-# INLINE [1] concatMapS #-}
 
 concatMapS' :: (s -> ()) -> (a -> s) -> Stream a -> Stream b
@@ -24,7 +24,7 @@ replicateStep _ = undefined
 {-# INLINE replicateStep #-}
 
 replicateS :: Int -> a -> Stream a
-replicateS n x0 = Stream replicateStep undefined
+replicateS _ _ = Stream replicateStep undefined
 {-# INLINE replicateS #-}
 
 foo1 :: Stream Int -> Stream Int

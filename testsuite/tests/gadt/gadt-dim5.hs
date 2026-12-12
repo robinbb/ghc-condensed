@@ -11,5 +11,5 @@ data T a where
 
 foo :: T a -> a 
 foo (C x) = x + 1 
-foo (D x) = True 
+foo (D _) = True 
 

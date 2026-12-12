@@ -113,18 +113,18 @@ color r g b = C r g b
 uncolor (C r g b) = (r,g,b)
 
 {-# INLINE xCoord #-}
-xCoord (P x y z) = x
+xCoord (P x _ _) = x
 {-# INLINE yCoord #-}
-yCoord (P x y z) = y
+yCoord (P _ y _) = y
 {-# INLINE zCoord #-}
-zCoord (P x y z) = z
+zCoord (P _ _ z) = z
 
 {-# INLINE xComponent #-}
-xComponent (V x y z) = x
+xComponent (V x _ _) = x
 {-# INLINE yComponent #-}
-yComponent (V x y z) = y
+yComponent (V _ y _) = y
 {-# INLINE zComponent #-}
-zComponent (V x y z) = z
+zComponent (V _ _ z) = z
 
 point :: Double -> Double -> Double -> Point
 point x y z = P x y z
@@ -232,7 +232,7 @@ multSV k (V x y z) = V (k*x) (k*y) (k*z)
 
 --{-# INLINE multMM #-}
 multMM :: Matrix -> Matrix -> Matrix
-multMM m1@(M q1 q2 q3 q4) m2
+multMM (M q1 q2 q3 q4) m2
      = M (multMQ m2' q1)
          (multMQ m2' q2)
          (multMQ m2' q3)

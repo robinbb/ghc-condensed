@@ -12,7 +12,7 @@ import Data.Function ((.))
 woo x = x
 
 foo v = woo (\xs -> let
-                     j ys = \ws -> xs ++ (reverse . reverse . reverse . reverse .
+                     j _ = \ws -> xs ++ (reverse . reverse . reverse . reverse .
                                           reverse . reverse . reverse . reverse) ws
                    in
                    case v of

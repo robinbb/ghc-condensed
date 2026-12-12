@@ -26,7 +26,8 @@ spelling that some extension reads as syntax (see
 unrecognised ``-W`` flag (see
 :ref:`unrecognised warning flags <unrecognised-warning-flags>`), an
 unused local binding (see
-:ref:`unused local bindings <unused-local-binds>`), inaccessible code
+:ref:`unused local bindings <unused-local-binds>`), an unused pattern
+variable (see :ref:`unused matches <unused-matches>`), inaccessible code
 (see :ref:`inaccessible code <inaccessible-code>`), a redundant
 pattern match (see :ref:`overlapping patterns <overlapping-patterns>`),
 a pattern binding that binds no variable (see
@@ -47,10 +48,10 @@ makes it a warning and ``-Wno-unused-packages`` turns it off.
 
 .. note::
    In GHC < 8 the syntax for ``-W⟨wflag⟩`` was ``-fwarn-⟨wflag⟩``
-   (e.g. ``-fwarn-unused-matches``).
+   (e.g. ``-fwarn-unused-foralls``).
    This spelling is deprecated, but still accepted for backwards compatibility.
    Likewise, ``-Wno-⟨wflag⟩`` used to be ``fno-warn-⟨wflag⟩``
-   (e.g. ``-fno-warn-unused-matches``).
+   (e.g. ``-fno-warn-unused-foralls``).
 
 
 Warning groups
@@ -117,7 +118,6 @@ as ``-Wno-...`` for every individual warning in the group.
         :columns: 3
 
         * :ghc-flag:`-Wunused-binds`
-        * :ghc-flag:`-Wunused-matches`
         * :ghc-flag:`-Wunused-foralls`
         * :ghc-flag:`-Wunbanged-strict-patterns`
 
@@ -1815,29 +1815,30 @@ declarations, which are anonymous in Haskell, and neither is
 ``import Prelude hiding (...)``. ``-ddump-minimal-imports`` (see
 :ref:`hi-options`) writes the import lists a module needs.
 
-.. ghc-flag:: -Wunused-matches
-    :shortdesc: warn about variables in patterns that aren't used
-    :type: dynamic
-    :reverse: -Wno-unused-matches
-    :category:
+.. _unused-matches:
 
-    :since: at least 5.04
+.. index::
+   single: unused matches
+   single: matches, unused
 
-    .. index::
-       single: unused matches, warning
-       single: matches, unused
+A variable bound by a term-level pattern that nothing uses is an error in
+this compiler, not a warning, and there is no flag for it:
+``-Wunused-matches`` and its ``-Wno-``, ``-Werror=`` and ``-Wwarn=`` forms
+no longer exist, and ``-W`` no longer lists it. A variable of a function
+equation, a lambda, a case alternative, a ``do`` bind or a pattern
+signature that the right-hand side does not use stops the module, under
+``-w`` too; ``f x y = []`` reports ``x`` and ``y``. A name beginning with
+an underscore is never reported, which is the way to keep such a
+variable: ::
 
-    Report all unused variables which arise from term-level pattern matches,
-    including patterns consisting of a single variable. For instance
-    ``f x y = []`` would report ``x`` and ``y`` as unused. The warning
-    is suppressed if the variable name begins with an underscore, thus: ::
+    f _x = True
 
-        f _x = True
-
-    Note that :ghc-flag:`-Wunused-matches` does not warn about variables which
-    arise from type-level patterns, as found in type family and data family
-    instances. This must be enabled separately through the
-    :ghc-flag:`-Wunused-type-patterns` flag.
+Exempt are a bind statement at the GHCi prompt, a pattern quotation
+(``[p| ... |]``, which has no right-hand side), the fields a record
+wildcard ``{..}`` brings into scope, and the code of a derived instance.
+Variables that arise from type-level patterns, as found in type family
+and data family instances, are not reported here; see
+:ghc-flag:`-Wunused-type-patterns`.
 
 .. ghc-flag:: -Wunused-do-bind
     :shortdesc: warn about do bindings that appear to throw away values of types
@@ -1898,8 +1899,8 @@ declarations, which are anonymous in Haskell, and neither is
 
     would still report ``x`` and ``y`` as unused on the right hand side
 
-    Unlike :ghc-flag:`-Wunused-matches`, :ghc-flag:`-Wunused-type-patterns` is
-    not implied by :ghc-flag:`-Wall`. The rationale for this decision is that
+    :ghc-flag:`-Wunused-type-patterns` is not implied by :ghc-flag:`-Wall`,
+    unlike the term-level check. The rationale for this decision is that
     unlike term-level pattern names, type names are often chosen expressly for
     documentation purposes, so using underscores in type names can make the
     documentation harder to read.

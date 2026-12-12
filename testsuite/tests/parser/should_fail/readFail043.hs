@@ -7,7 +7,7 @@ import GHC.Exts
 import Prelude (fromInteger)
 
 foo = [ ()
-      | x <- [1..10]
+      | _ <- [1..10]
       , then group by x using groupWith
       , then group by x using groupWith
       , then group using inits

@@ -92,8 +92,8 @@ stripOverlapBS x y = fromJust $ msum $ [ stripPrefix p y | p <- B.tails x ] -- f
 type URLParser a = GenParser Text () a
 
 pToken :: tok -> (Text -> Maybe a) -> URLParser a
-pToken msg f = do pos <- getPosition
-                  token unpack (const $ incSourceLine pos 1) f
+pToken _ f = do pos <- getPosition
+                token unpack (const $ incSourceLine pos 1) f
 
 -- | match on a specific string
 segment :: Text -> URLParser Text
@@ -402,7 +402,7 @@ instance PathInfo Word64 where
 checkIntegral :: Integral a => Text -> Maybe a
 checkIntegral txt =
   case signed decimal txt of
-    (Left e) -> Nothing
+    (Left _) -> Nothing
     (Right (n, r))
        | Text.null r -> Just n
        | otherwise -> Nothing

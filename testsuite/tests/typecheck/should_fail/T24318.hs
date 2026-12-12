@@ -11,4 +11,4 @@ import Data.Bool (Bool(True))
 import Data.Kind
 
 f :: forall (a :: Type) -> Bool
-f (type t) x = True
+f (type _) _ = True

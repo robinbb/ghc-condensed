@@ -19,7 +19,7 @@ main = do
          -- a consistent result.
          threadDelay (10 * one_second)
 
-test tid 0 = return ()
+test _ 0 = return ()
 test tid n = do
   e <- try threads
   case e of
@@ -27,7 +27,7 @@ test tid n = do
     Right _ -> return ()
  where
     threads = do sequence $ replicate 3 $
-                         forkIO $ do t <- myThreadId
+                         forkIO $ do _ <- myThreadId
                                      --putStrLn ("Start " ++ show t)
                                      threadDelay one_second
                                      --putStrLn ("End " ++ show t)

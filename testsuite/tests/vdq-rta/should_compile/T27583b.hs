@@ -5,4 +5,4 @@ data T a where
   MkT :: forall a -> T a
 
 pattern P :: T a
-pattern P = MkT a
+pattern P = MkT _

@@ -25,5 +25,5 @@ data Equal a b where
 
 f4 :: (Eq a, Eq b) => a -> b -> Equal a b -> Bool
 -- Eq b redundant
-f4 x y EQUAL = y==y
+f4 _ y EQUAL = y==y
 

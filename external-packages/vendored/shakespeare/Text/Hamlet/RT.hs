@@ -75,14 +75,14 @@ parseHamletRT set s =
         Error s' -> throwM $ HamletParseException s'
         Ok (_, x) -> liftM HamletRT $ mapM convert x
   where
-    convert x@(DocForall deref (BindAs _ _) docs) =
+    convert (DocForall _ (BindAs _ _) _) =
        error "Runtime Hamlet does not currently support 'as' patterns"
     convert x@(DocForall deref (BindVar (Ident ident)) docs) = do
         deref' <- flattenDeref' x deref
         docs' <- mapM convert docs
         return $ SDForall deref' ident docs'
     convert DocForall{} = error "Runtime Hamlet does not currently support tuple patterns"
-    convert x@(DocMaybe deref (BindAs _ _) jdocs ndocs) =
+    convert (DocMaybe _ (BindAs _ _) _ _) =
        error "Runtime Hamlet does not currently support 'as' patterns"
     convert x@(DocMaybe deref (BindVar (Ident ident)) jdocs ndocs) = do
         deref' <- flattenDeref' x deref

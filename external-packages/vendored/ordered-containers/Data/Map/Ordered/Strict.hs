@@ -69,7 +69,7 @@ OMap tvs kvs |> (k, v) = OMap (M.insert k (t, v) tvs) (M.insert t (k, v) kvs) wh
 --
 -- @since 0.2
 unionWithL :: Ord k => (k -> v -> v -> v) -> OMap k v -> OMap k v -> OMap k v
-unionWithL = unionWithInternal (\t t' -> t )
+unionWithL = unionWithInternal (\t _ -> t )
 
 -- | Take the union. The first 'OMap' \'s argument's indices are lower than the
 -- second. If a key appears in both maps, the second argument's index takes
@@ -79,7 +79,7 @@ unionWithL = unionWithInternal (\t t' -> t )
 --
 -- @since 0.2
 unionWithR :: Ord k => (k -> v -> v -> v) -> OMap k v -> OMap k v -> OMap k v
-unionWithR = unionWithInternal (\t t' -> t')
+unionWithR = unionWithInternal (\_ t' -> t')
 
 unionWithInternal :: Ord k => (Tag -> Tag -> Tag) -> (k -> v -> v -> v) -> OMap k v -> OMap k v -> OMap k v
 unionWithInternal fT fKV (OMap tvs kvs) (OMap tvs' kvs') = fromTV tvs'' where
@@ -113,8 +113,8 @@ intersectionWith ::
 	Ord k =>
 	(k -> v -> v' -> v'') ->
 	OMap k v -> OMap k v' -> OMap k v''
-intersectionWith f (OMap tvs kvs) (OMap tvs' kvs') = fromTV
-	$ M.intersectionWithKey (\k (t,v) (t',v') -> (t, f k v v')) tvs tvs'
+intersectionWith f (OMap tvs _) (OMap tvs' _) = fromTV
+	$ M.intersectionWithKey (\k (t,v) (_,v') -> (t, f k v v')) tvs tvs'
 
 -- | Alter the value (or its absence) associated with a key.
 --

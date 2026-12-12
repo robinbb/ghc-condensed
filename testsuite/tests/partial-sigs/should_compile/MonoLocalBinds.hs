@@ -11,6 +11,6 @@ monoLoc x = (g True , g 'v')
   where
     -- g :: b -> (a, String) -- #1
     g :: b -> (a, _) -- #2
-    g y = (x, "foo")
+    g _ = (x, "foo")
 
 -- For #2, we should infer the same type as in #1.

@@ -22,7 +22,7 @@ employees = [ ("Simon", "MS", 80)
 main = putStrLn (show output)
   where
     output = [ (dept, salary)
-             | (name, dept, salary) <- employees
+             | (_, dept, salary) <- employees
              , then sortWith by salary
              , then filter by salary > 50
              , then take 1 ]

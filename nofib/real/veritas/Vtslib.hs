@@ -53,7 +53,7 @@ exists p = or . ( map p )
 
 assoc :: ( Eq a ) => a -> [(a,b)] -> Option b
 
-assoc key [] = NONE
+assoc _ [] = NONE
 
 assoc key ((key',entry):l')
 	| key == key' = SOME entry
@@ -125,7 +125,7 @@ haskey key al
 
 for :: Int -> (b -> b) -> b -> b
 
-for 0 f y = y
+for 0 _ y = y
 
 for i f y = for (i-1) f ( f y )
 
@@ -158,7 +158,7 @@ map' :: (Int -> b -> c) -> [b] -> [c]
 
 map' f = mapf 0
 	 where
-         mapf i [] = []
+         mapf _ [] = []
 
          mapf i (x:l) = f i x : mapf (i+1) l
 

@@ -22,7 +22,7 @@ g _ _ = error "g: unexpected arguments"
 h 'a'       ""                  = []
 h '\''      "foo"               = []
 h '"'       ('b':'a':'r':[])    = []
-h '\o250'   blob                = []
+h '\o250'   _                = []
 h _ _ = error "h: unexpected arguments"
 
 i 1 1.1     = []

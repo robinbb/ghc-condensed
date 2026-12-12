@@ -248,7 +248,7 @@ tryOrRegisterError p l r = do
     parserState <- getParserState
     withRecovery (delayedError $ statePosState parserState) l
   where
-    delayedError posState err = do
+    delayedError _ err = do
         if p err
             then do
                 registerParseError err

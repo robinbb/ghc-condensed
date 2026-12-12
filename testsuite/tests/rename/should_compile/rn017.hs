@@ -15,4 +15,4 @@ class FOO a where
     op :: a -> Int
 
 instance FOO Foo where
-    op x = 42
+    op _ = 42

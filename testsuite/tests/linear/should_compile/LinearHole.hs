@@ -8,4 +8,4 @@ import Data.Char (Char)
 import Data.Int (Int)
 
 f :: Int %1 -> Bool %1 -> Char
-f x y = _1
+f _x _y = _1

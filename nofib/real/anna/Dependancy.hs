@@ -16,14 +16,14 @@ import Utils
 --
 deBindersOf       :: [(a,b)] -> [a]
 
-deBindersOf defns =  [name | (name, rhs) <- defns]
+deBindersOf defns =  [name | (name, _) <- defns]
 
 
 -- ==========================================================--
 --
 deValuesOf        :: [(a,b)] -> [b]
 
-deValuesOf defns  =  [rhs  | (name, rhs) <- defns]
+deValuesOf defns  =  [rhs  | (_, rhs) <- defns]
 
 
 -- ==========================================================--
@@ -44,7 +44,7 @@ deFreeVars (ECase e alts)
      where e'             = deFreeVars e
 	   alts'          = [(t, (ns, deFreeVars e)) | (t, (ns, e)) <- alts]
 	   free           = utSetUnionList (map f alts')
-	   f (t, (ns, e)) = utSetSubtraction (deFreeVarsOf e) (utSetFromList ns)
+	   f (_, (ns, e)) = utSetSubtraction (deFreeVarsOf e) (utSetFromList ns)
 
 deFreeVars (ELam args body)
    = (utSetSubtraction (deFreeVarsOf body') (utSetFromList args), ALam args body')
@@ -67,7 +67,7 @@ deFreeVars (ELet isRec defns body)
 --
 deFreeVarsOf :: AnnExpr Naam (Set Naam) -> Set Naam
 
-deFreeVarsOf (free_vars, expr) = free_vars
+deFreeVarsOf (free_vars, _) = free_vars
 
 
 
@@ -142,24 +142,24 @@ deDependancy = deDepends . deFreeVars
 
 -- ==========================================================--
 --
-deDepends (free, ANum n)          = ENum n
-deDepends (free, AConstr n)       = EConstr n
-deDepends (free, AVar v)          = EVar v
-deDepends (free, AAp e1 e2)       = EAp (deDepends e1) (deDepends e2)
+deDepends (_, ANum n)          = ENum n
+deDepends (_, AConstr n)       = EConstr n
+deDepends (_, AVar v)          = EVar v
+deDepends (_, AAp e1 e2)       = EAp (deDepends e1) (deDepends e2)
 
-deDepends (free, ACase body alts) = ECase (deDepends body)
+deDepends (_, ACase body alts) = ECase (deDepends body)
                                         [(t, (ns, deDepends e))
                                            | (t, (ns, e)) <- alts]
 
-deDepends (free, ALam ns body)    = ELam ns (deDepends body)
+deDepends (_, ALam ns body)    = ELam ns (deDepends body)
 
-deDepends (free, ALet isRec defns body)
+deDepends (_, ALet isRec defns body)
    = foldr (deElet isRec) (deDepends body) defnGroups
      where
      binders    = deBindersOf defns
      binderSet  | isRec      = utSetFromList binders
 		| otherwise  = utSetEmpty
-     edges      = [(n, f) | (n, (free, e)) <- defns,
+     edges      = [(n, f) | (n, (free, _)) <- defns,
 			    f <- utSetToList (utSetIntersection free binderSet)]
      ins  v     = [u | (u,w) <- edges, v==w]
      outs v     = [w | (u,w) <- edges, v==u]
@@ -176,8 +176,8 @@ deElet isRec dfs e
         then ELet False dfs' e
         else ELet True  dfs' e
      where dfs' = [(n, deDepends e) | (n,e) <- dfs]
-           nonRec [(n, (free, e))] = not (utSetElementOf n free)
-           nonRec dfs              = False
+           nonRec [(n, (free, _))] = not (utSetElementOf n free)
+           nonRec _              = False
 
 -- ==========================================================--
 -- === End                               dependancy.m (1) ===--

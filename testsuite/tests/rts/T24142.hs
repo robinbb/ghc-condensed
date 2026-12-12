@@ -41,14 +41,14 @@ provokeLivelock n = do
     updateCount <- newIORef (0 :: Int)
 
     let useTvars :: [Int] -> Bool -> IO ()
-        useTvars tvar_order use_writes = atomically $ do
+        useTvars tvar_order _ = atomically $ do
             -- Walk the array once in the given order to add all tvars to the transaction log.
             unsafeIOToSTM $ atomicModifyIORef' updateCount (\i -> (i+1,()))
             mapM_ (\i -> readArray tvarArray i >>= \(!_n) -> return ()) tvar_order
 
 
             -- Then we just enter the scheduler a lot
-            forM_ tvar_order $ \i -> do
+            forM_ tvar_order $ \_ -> do
                 -- when use_writes $
                 --     readArray tvarArray i >>= \(!n) -> writeArray tvarArray i (n+1 :: Integer)
                 unsafeIOToSTM yield

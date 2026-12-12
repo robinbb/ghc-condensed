@@ -36,7 +36,7 @@ parseBoard = convert . concat . zipWith parseRank (reverse [1..8])
 
 parseRank r = concat . zipWith (parseSquare r) [1..8] . filter (/= ' ')
 
-parseSquare r f '-' = []
+parseSquare _ _ '-' = []
 parseSquare r f  c  =
 	[((clr,kin), (f,r))]
 	where

@@ -21,7 +21,7 @@ deadlock0 :: STM String
 deadlock0 = retry
 
 deadlock1 :: TVar String -> STM String
-deadlock1 v1 = do s1 <- readTVar v1
+deadlock1 v1 = do _ <- readTVar v1
                   retry
 
 -- Basic single-threaded operations with retry
@@ -30,7 +30,7 @@ main = do newStablePtr stdout
           t1 <- atomically ( newTVar 0 )
 
           -- Atomic block that contains a retry but does not perform it
-          r <- atomically ( do r1 <- readTVar t1
+          _ <- atomically ( do r1 <- readTVar t1
                                if (r1 /= 0) then retry else return ()
                                return r1 )
           putStr ("Survived unused retry\n")

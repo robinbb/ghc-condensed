@@ -6,4 +6,4 @@ import qualified T15487a
 
 null = 42
 
-foo x = null
+foo _ = null

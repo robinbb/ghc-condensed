@@ -38,17 +38,17 @@ highlight s = "\ESC[7m"++s++"\ESC[0m"
 type Interact             = String -> String
 
 end                      :: Interact
-end cs                    = ""
+end _                    = ""
 
 readChar, peekChar       :: Interact -> (Char -> Interact) -> Interact
-readChar eof use []       = eof []
-readChar eof use (c:cs)   = use c cs
+readChar eof _ []       = eof []
+readChar _ use (c:cs)   = use c cs
 
-peekChar eof use []       = eof []     -- like readChar, but character is
-peekChar eof use cs@(c:_) = use c cs   -- not removed from input stream
+peekChar eof _ []       = eof []     -- like readChar, but character is
+peekChar _ use cs@(c:_) = use c cs   -- not removed from input stream
 
 pressAnyKey              :: Interact -> Interact
-pressAnyKey prog          = readChar prog (\c -> prog)
+pressAnyKey prog          = readChar prog (\_ -> prog)
 
 unreadChar               :: Char -> Interact -> Interact
 unreadChar c prog cs      = prog (c:cs)

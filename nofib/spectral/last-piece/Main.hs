@@ -20,7 +20,7 @@ display (Soln bd) = vcat [text "Success!",
 
 display (Choose ss) = vcat (map display ss)
 
-display (Fail bd (row,col))
+display (Fail _ (_,_))
 --  | row >= maxRow-1 = (text "Dead end:" <+> displayBoard bd)
   | otherwise	    = empty
 
@@ -62,7 +62,7 @@ search :: Square -> Sex 	-- Square we are up to
        -> [Piece]		-- Remaining pieces
        -> Solution
 
-search sq sex bd []
+search _ _ bd []
   = Soln bd	-- Finished
 
 search (row,col) sex bd ps	-- Next row
@@ -142,7 +142,7 @@ extend_maybe bd sq@(row,col) id
 pickOne :: [a] -> [(a,[a])]
 pickOne xs = go id xs
   where
-    go f [] = []
+    go _ [] = []
     go f (x:xs) = (x, f xs) : go ((x :) . f) xs
 
 

@@ -1,14 +1,14 @@
 T7848.hs:16:24: error: [GHC-25897]
-    • Couldn't match expected type ‘a’
+    • Couldn't match expected type ‘a1’
                   with actual type ‘GHC.Internal.Types.Char’
-      ‘a’ is a rigid type variable bound by
+      ‘a1’ is a rigid type variable bound by
         an expression type signature:
-          forall a. a
+          forall a1. a1
         at T7848.hs:16:31
     • In the expression: (&) :: a
       In an equation for ‘x’:
-          x (+) ((&)@z) ((:&&) a b) (c :&& d) (e `A` f) (A g h)
-            = y
+          x (+) ((%)@_z) ((:&&) _a _b) (_c :&& _d) (_e `A` _f) (A _g _h)
+            = y ((+), (%))
             where
                 infixl 3 `y`
                 y _ = (&)

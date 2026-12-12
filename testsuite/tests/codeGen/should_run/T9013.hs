@@ -10,6 +10,6 @@ big = maxBound
 carry :: Word
 carry = case big of
   W# w -> case plusWord2# w w of
-    (# hi, lo #) -> W# hi
+    (# hi, _ #) -> W# hi
 
 main = print carry

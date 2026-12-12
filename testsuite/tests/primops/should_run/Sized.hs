@@ -184,7 +184,7 @@ main = do
 
 {-# NOINLINE test #-}
 test :: (Integral a, Show a) => N a -> IO ()
-test sys@(N {..}) = do
+test (N {..}) = do
 
   putStrLn $ "--------------------------"
   putStrLn $ "Testing " ++ name

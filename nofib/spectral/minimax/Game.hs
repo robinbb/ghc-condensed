@@ -54,13 +54,13 @@ bestMove p f g = (mise f g) . cropTree . mapTree static . searchTree p
 cropTree :: (Tree Evaluation) -> (Tree Evaluation)
 cropTree (Branch a []) = (Branch a [])
 cropTree (Branch (Score x) l) = Branch (Score x) (map cropTree l)
-cropTree (Branch x l) = Branch x []
+cropTree (Branch x _) = Branch x []
 
 searchTree :: Piece -> Board -> (Tree Board)
 searchTree p board = prune 5 (repTree (newPositions p) (newPositions (opposite p)) board)
 
 mise :: Player -> Player -> (Tree Evaluation) -> Evaluation
-mise f g (Branch a []) = a
+mise _ _ (Branch a []) = a
 mise f g (Branch _ l) = foldr f (g OWin XWin) (map (mise g f) l)
 
 

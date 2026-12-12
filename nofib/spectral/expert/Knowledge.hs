@@ -32,7 +32,7 @@ data Phrase = Term String [Phrase] | Var String
 
 vars p = nub (names p)  where
    names (Var x) = [x]
-   names (Term x ps) = concat [names p | p <- ps]
+   names (Term _ ps) = concat [names p | p <- ps]
 
 -- The display function `showPhrase' assumes that the only phrases are
 -- variables, nouns, and pairs of subphrases with joining words between them.
@@ -86,11 +86,11 @@ definitions ls =
    updateList newTable [(v, def v) | v<-verbs] where
    def v = [r | r<-rs, verb r == v]
    verbs = nub [verb r | r<-rs]
-   verb (Term "if" [Term v ns, g]) = v
+   verb (Term "if" [Term v _, _]) = v
    verb _ = error "verb: unexpected argument"
    rs = [rule (words l) | l<-ls]
 
-relevant defs (Term v ns) =
+relevant defs (Term v _) =
    if fails lookup then [] else answer lookup where
    lookup = find defs v
 relevant _ _ = error "relevant: unexpected arguments"

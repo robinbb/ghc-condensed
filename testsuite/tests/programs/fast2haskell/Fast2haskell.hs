@@ -17,14 +17,14 @@
             type Assoc_type a   = (Int, a);
             type Descr_type     = (Int,Int);
             abortstr      str                 = error ("abort:"++str); -- abort (OtherError str);
-            delay         x                   = abortstr "delay not implemented";
+            delay         _                   = abortstr "delay not implemented";
             fix           f                   = fix_f where {fix_f = f fix_f};
             force         x                   = x; -- error  "force not implemented";
             iff           b     x  y          = if b then x else y;
             iffrev        y  x      b         = if b then x else y;
             seQ           x    y              = x `seq` y;
             pair          []                  = False;
-            pair          x                   = True;
+            pair          _                   = True;
             strcmp        :: [Char] -> [Char] -> Bool;
             strcmp        x      y            = x == y;
             entier        x                   = fromIntegral (floor x);
@@ -38,13 +38,13 @@
             lshift_i      x    y              = x `shiftL` y;
             rshift_i      :: Int -> Int -> Int;
             rshift_i      x    y              = x `shiftR` y;
-            write         x                   = abortstr "write not implemented";
+            write         _                   = abortstr "write not implemented";
             descr         l    u              = (l,u);
             destr_update  ar  i  x            = ar // [(i,x)];
-            indassoc      (i,v)              = i;
-            lowbound      (l,u)               = l;
+            indassoc      (i,_)              = i;
+            lowbound      (l,_)               = l;
             tabulate      f (l,u)             = listArray (l,u) [f i | i <- [l..u]];
-            upbound       (l,u)               = u;
+            upbound       (_,u)               = u;
             update        ar i x              = ar // [(i,x)];
-            valassoc      (i,v)               = v;
+            valassoc      (_,v)               = v;
        }

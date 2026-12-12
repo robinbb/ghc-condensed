@@ -11,7 +11,7 @@ plugin :: Plugin
 plugin = defaultPlugin { tcPlugin = Just . thePlugin }
 
 thePlugin :: [CommandLineOption] -> TcPlugin
-thePlugin opts = TcPlugin
+thePlugin _ = TcPlugin
   { tcPluginInit    = trace "TcPluginGHCi" (return ())
   , tcPluginSolve   = \_ _ _ _ -> return $ TcPluginOk [] []
   , tcPluginRewrite = \_ -> emptyUFM

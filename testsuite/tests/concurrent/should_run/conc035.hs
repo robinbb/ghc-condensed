@@ -26,7 +26,7 @@ trapHandler inVar caughtVar =
 
 trapExc :: MVar Int -> MVar () -> E.SomeException -> IO ()
 -- If we have been killed then we are done
-trapExc inVar caughtVar  e
+trapExc _ _  e
   | Just E.ThreadKilled <- E.fromException e  = return ()
 -- Otherwise...
 trapExc inVar caughtVar e =

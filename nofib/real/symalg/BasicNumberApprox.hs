@@ -74,19 +74,19 @@ ne a b n = not (equ a b n)
 rabs :: BasicNumber -> Integer -> BasicNumber
 rabs (a@(BasRealC ar)) n = if (evalReal ar n) < 0 then (fromInteger(-1))*a
                                                   else a
-rabs a n = abs a
+rabs a _ = abs a
 -------------------------------------------------------------------------------
 
 -- Get the sign of a number.
 rsignum :: BasicNumber -> Integer -> BasicNumber
-rsignum (a@(BasRealC ar)) n = if ev_ar < 0
+rsignum ((BasRealC ar)) n = if ev_ar < 0
                               then fromInteger (-1)
                               else if ev_ar == 0
                                    then fromInteger 0
                                    else fromInteger 1
                             where
                               ev_ar = evalReal ar n
-rsignum a n = signum a
+rsignum a _ = signum a
 -------------------------------------------------------------------------------
 
 -- Convert a BasicNumber to a rational with precision n.
@@ -115,7 +115,7 @@ basicNumber2str (BasRealC x) prec =
                                                   evalX
                                              else genericDrop lenBeforeDecimal
                                                        evalX
-                                  pad 0 a     = []
+                                  pad 0 _     = []
                                   --WAS:pad (n+1) a = a:(pad n a)
                                   pad n a = a:(pad (n-1) a)
 basicNumber2str (BasRationalC x) _ = show x

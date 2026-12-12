@@ -25,4 +25,4 @@ return :: forall rep (ma :: TYPE rep). () -> ma
 return = undefined
 
 foo :: forall rep (ma :: TYPE rep). () -> ma
-foo _ = [ () | x <- undefined :: ma ]
+foo _ = [ () | _x <- undefined :: ma ]

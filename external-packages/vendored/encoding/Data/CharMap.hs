@@ -66,8 +66,8 @@ mapMember :: Char -> CharMap -> Bool
 mapMember c (Node rc l r)
     | c < rc = mapMember c l
     | otherwise = mapMember c r
-mapMember c DeadEnd = False
+mapMember _ DeadEnd = False
 mapMember c (LeafMap1 mp) = member c mp
 mapMember c (LeafMap2 mp) = member c mp
 mapMember c (LeafMap4 mp) = member c mp
-mapMember c _ = True
+mapMember _ _ = True

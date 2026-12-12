@@ -8,7 +8,7 @@ import Data.Int (Int)
 f = _
 
 g :: Int -> Char
-g x = _
+g _x = _
 
 h = _ ++ "a"
 

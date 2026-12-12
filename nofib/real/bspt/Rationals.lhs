@@ -79,7 +79,7 @@
 		and multiplying.
 	Zero cases handled appropriately.
 
-> 	(/) x y@(r :%% s)	| r==0 = error "Attempt to divide by Zero"
+> 	(/) x (r :%% s)	| r==0 = error "Attempt to divide by Zero"
 >  				| otherwise = x * (s :%% r)
 
 
@@ -120,13 +120,13 @@
 	top : extracts the numerator part of a rational
 
 > top ::  Rationals -> Int
-> top (a :%% b) = a
+> top (a :%% _) = a
 
 
 	bottom : extract the denominator part of a rational
 
 > bottom :: Rationals -> Int
-> bottom (a :%% b) = b
+> bottom (_ :%% b) = b
 
 
 	rndNR : Converts a Rational to an Int. Rounding to the

@@ -21,11 +21,11 @@ list of values, and a function that goes from the appropriate types.
 > import Prelude (Float, Fractional((/)), Num(abs, (+), (-)))
 > plot2d:: (Fractional a, Fractional b, Ord a, Ord b, Show a, Show b)
 >       => String -> [(a, b)] -> [a] -> (a -> b) -> String
-> plot2d fl expected inp f = plot2d' expected inp f  
+> plot2d _ expected inp f = plot2d' expected inp f  
 
 > plot2d':: (Fractional a, Fractional b, Ord a, Ord b, Show a, Show b)
 >        => [(a, b)] -> [a] -> (a -> b) -> String
-> plot2d' [] [] f     = []
+> plot2d' [] [] _     = []
 > plot2d' ((e1, e2):es) (x:xs) f
 >  | (e1 `isSame` x) && (e2 `isSame` x')
 >                  = (show e1)       ++

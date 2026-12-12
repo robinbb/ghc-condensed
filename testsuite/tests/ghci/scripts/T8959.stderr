@@ -1,24 +1,24 @@
-
-<interactive>:7:15: error: [GHC-83865]
+<interactive>:7:13: error: [GHC-83865]
     • Couldn't match expected type ‘()’ with actual type ‘Bool’
     • In the pattern: True
       In a stmt of a pattern guard for
                      an equation for ‘fun’:
         True <- ()
-      In an equation for ‘fun’: fun foo | True <- () = ()
+      In an equation for ‘fun’: fun _ | True <- () = ()
 
-<interactive>:13:15: error: [GHC-83865]
+<interactive>:13:13: error: [GHC-83865]
     • Couldn't match expected type ‘()’ with actual type ‘Bool’
     • In the pattern: True
       In a stmt of a pattern guard for
                      an equation for ‘fun’:
         True ← ()
-      In an equation for ‘fun’: fun foo | True ← () = ()
+      In an equation for ‘fun’: fun _ | True ← () = ()
 
-<interactive>:19:15: error: [GHC-83865]
+<interactive>:19:13: error: [GHC-83865]
     • Couldn't match expected type ‘()’ with actual type ‘Bool’
     • In the pattern: True
       In a stmt of a pattern guard for
                      an equation for ‘fun’:
         True <- ()
-      In an equation for ‘fun’: fun foo | True <- () = ()
+      In an equation for ‘fun’: fun _ | True <- () = ()
+

@@ -227,7 +227,7 @@ putPart tm@(MkTerminal res _ out _) s =
 
 putLine tm s = putPart tm (s ++ "\n")
 
-putTemp tm@(MkTerminal _ tmp _ err) s =
+putTemp (MkTerminal _ tmp _ err) s =
   do oldLen <- readIORef tmp
      let newLen = length s
          maxLen = max newLen oldLen

@@ -92,7 +92,7 @@ sToList (String arr) = Vec.onBackend onBA onAddr arr
         loop !idx
             | idx == end = []
             | otherwise  = let !(Step c idx') = UTF8.next ba idx in c : loop idx'
-    onAddr fptr ptr@(Ptr _) = pureST (loop start)
+    onAddr _ ptr@(Ptr _) = pureST (loop start)
       where
         loop !idx
             | idx == end = []
@@ -107,7 +107,7 @@ sToListStream (String arr) k z = Vec.onBackend onBA onAddr arr
         loop !idx
             | idx == end = z
             | otherwise  = let !(Step c idx') = UTF8.next ba idx in c `k` loop idx'
-    onAddr fptr ptr@(Ptr _) = pureST (loop start)
+    onAddr _ ptr@(Ptr _) = pureST (loop start)
       where
         loop !idx
             | idx == end = z

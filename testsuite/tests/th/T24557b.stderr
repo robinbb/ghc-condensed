@@ -1,4 +1,4 @@
-T24557b.hs:9:11: error: [GHC-11983]
-    Illegal invisible type pattern: @pat
+T24557b.hs:9:8: error: [GHC-11983]
+    Illegal invisible type pattern: @_pat
     An invisible type pattern must occur in an argument position.
 

@@ -136,7 +136,7 @@ cclass c =
 start1 :: Lexer
 start1 is = state1 (\ as is -> gotError as is) "" is
 state1 :: LexerState
-state1 err as [] = gotEOF as
+state1 _ as [] = gotEOF as
 state1 err as iis@(i:is) =
   case cclass i of
     52 -> state223 err (i:as) is
@@ -198,9 +198,9 @@ state1 err as iis@(i:is) =
     _ -> state97 err (i:as) is
 
 state2 :: LexerState
-state2 err as [] = err as []
+state2 _ as [] = err as []
   where err _ _ = output Whitespace as (start1 [])
-state2 err as iis@(i:is) =
+state2 _ as iis@(i:is) =
   case cclass i of
     1 -> state2 err (i:as) is
     2 -> state2 err (i:as) is
@@ -212,9 +212,9 @@ state2 err as iis@(i:is) =
   where err _ _ = output Whitespace as (start1 iis)
 
 state4 :: LexerState
-state4 err as [] = err as []
+state4 _ as [] = err as []
   where err _ _ = output Varsym as (start1 [])
-state4 err as iis@(i:is) =
+state4 _ as iis@(i:is) =
   case cclass i of
     7 -> state4 err (i:as) is
     9 -> state4 err (i:as) is
@@ -251,7 +251,7 @@ state5 err as iis@(i:is) =
     _ -> state5 err (i:as) is
 
 state6 :: LexerState
-state6 err as is = output StringLit as (start1 is)
+state6 _ as is = output StringLit as (start1 is)
 
 start7 :: Lexer
 start7 is = state7 (\ as is -> gotError as is) "" is
@@ -691,7 +691,7 @@ state42 err as iis@(i:is) =
     _ -> err as iis
 
 state43 :: LexerState
-state43 err as is = output CharLit as (start1 is)
+state43 _ as is = output CharLit as (start1 is)
 
 start44 :: Lexer
 start44 is = state44 (\ as is -> gotError as is) "" is
@@ -1070,12 +1070,12 @@ state72 err as iis@(i:is) =
     _ -> err as iis
 
 state73 :: LexerState
-state73 err as is = output Special as (start1 is)
+state73 _ as is = output Special as (start1 is)
 
 state74 :: LexerState
-state74 err as [] = err as []
+state74 _ as [] = err as []
   where err _ _ = output Varsym as (start1 [])
-state74 err as iis@(i:is) =
+state74 _ as iis@(i:is) =
   case cclass i of
     7 -> state4 err (i:as) is
     9 -> state4 err (i:as) is
@@ -1095,9 +1095,9 @@ state74 err as iis@(i:is) =
   where err _ _ = output Varsym as (start1 iis)
 
 state75 :: LexerState
-state75 err as [] = err as []
+state75 _ as [] = err as []
   where err _ _ = output Commentstart as (start76 [])
-state75 err as iis@(i:is) =
+state75 _ as iis@(i:is) =
   case cclass i of
     7 -> state4 err (i:as) is
     9 -> state4 err (i:as) is
@@ -1130,21 +1130,21 @@ state76 err as iis@(i:is) =
     _ -> state76 err (i:as) is
 
 state77 :: LexerState
-state77 err as is = output Comment as (start1 is)
+state77 _ as is = output Comment as (start1 is)
 
 state78 :: LexerState
-state78 err as [] = err as []
+state78 _ as [] = err as []
   where err _ _ = output Comment as (start1 [])
-state78 err as iis@(i:is) =
+state78 _ as iis@(i:is) =
   case cclass i of
     2 -> state77 err (i:as) is
     _ -> err as iis
   where err _ _ = output Comment as (start1 iis)
 
 state79 :: LexerState
-state79 err as [] = err as []
+state79 _ as [] = err as []
   where err _ _ = output Reservedop as (start1 [])
-state79 err as iis@(i:is) =
+state79 _ as iis@(i:is) =
   case cclass i of
     7 -> state4 err (i:as) is
     9 -> state4 err (i:as) is
@@ -1164,9 +1164,9 @@ state79 err as iis@(i:is) =
   where err _ _ = output Reservedop as (start1 iis)
 
 state80 :: LexerState
-state80 err as [] = err as []
+state80 _ as [] = err as []
   where err _ _ = output Varsym as (start1 [])
-state80 err as iis@(i:is) =
+state80 _ as iis@(i:is) =
   case cclass i of
     7 -> state4 err (i:as) is
     9 -> state4 err (i:as) is
@@ -1186,9 +1186,9 @@ state80 err as iis@(i:is) =
   where err _ _ = output Varsym as (start1 iis)
 
 state81 :: LexerState
-state81 err as [] = err as []
+state81 _ as [] = err as []
   where err _ _ = output IntLit as (start1 [])
-state81 err as iis@(i:is) =
+state81 _ as iis@(i:is) =
   case cclass i of
     15 -> state87 err (i:as) is
     16 -> state87 err (i:as) is
@@ -1215,9 +1215,9 @@ state82 err as iis@(i:is) =
     _ -> err as iis
 
 state83 :: LexerState
-state83 err as [] = err as []
+state83 _ as [] = err as []
   where err _ _ = output FloatLit as (start1 [])
-state83 err as iis@(i:is) =
+state83 _ as iis@(i:is) =
   case cclass i of
     15 -> state83 err (i:as) is
     16 -> state83 err (i:as) is
@@ -1255,9 +1255,9 @@ state85 err as iis@(i:is) =
     _ -> err as iis
 
 state86 :: LexerState
-state86 err as [] = err as []
+state86 _ as [] = err as []
   where err _ _ = output FloatLit as (start1 [])
-state86 err as iis@(i:is) =
+state86 _ as iis@(i:is) =
   case cclass i of
     15 -> state86 err (i:as) is
     16 -> state86 err (i:as) is
@@ -1267,9 +1267,9 @@ state86 err as iis@(i:is) =
   where err _ _ = output FloatLit as (start1 iis)
 
 state87 :: LexerState
-state87 err as [] = err as []
+state87 _ as [] = err as []
   where err _ _ = output IntLit as (start1 [])
-state87 err as iis@(i:is) =
+state87 _ as iis@(i:is) =
   case cclass i of
     15 -> state87 err (i:as) is
     16 -> state87 err (i:as) is
@@ -1291,9 +1291,9 @@ state88 err as iis@(i:is) =
     _ -> err as iis
 
 state89 :: LexerState
-state89 err as [] = err as []
+state89 _ as [] = err as []
   where err _ _ = output IntLit as (start1 [])
-state89 err as iis@(i:is) =
+state89 _ as iis@(i:is) =
   case cclass i of
     15 -> state89 err (i:as) is
     16 -> state89 err (i:as) is
@@ -1326,9 +1326,9 @@ state90 err as iis@(i:is) =
     _ -> err as iis
 
 state91 :: LexerState
-state91 err as [] = err as []
+state91 _ as [] = err as []
   where err _ _ = output IntLit as (start1 [])
-state91 err as iis@(i:is) =
+state91 _ as iis@(i:is) =
   case cclass i of
     15 -> state91 err (i:as) is
     16 -> state91 err (i:as) is
@@ -1350,9 +1350,9 @@ state91 err as iis@(i:is) =
   where err _ _ = output IntLit as (start1 iis)
 
 state92 :: LexerState
-state92 err as [] = err as []
+state92 _ as [] = err as []
   where err _ _ = output Reservedop as (start1 [])
-state92 err as iis@(i:is) =
+state92 _ as iis@(i:is) =
   case cclass i of
     7 -> state93 err (i:as) is
     9 -> state93 err (i:as) is
@@ -1372,9 +1372,9 @@ state92 err as iis@(i:is) =
   where err _ _ = output Reservedop as (start1 iis)
 
 state93 :: LexerState
-state93 err as [] = err as []
+state93 _ as [] = err as []
   where err _ _ = output Consym as (start1 [])
-state93 err as iis@(i:is) =
+state93 _ as iis@(i:is) =
   case cclass i of
     7 -> state93 err (i:as) is
     9 -> state93 err (i:as) is
@@ -1394,9 +1394,9 @@ state93 err as iis@(i:is) =
   where err _ _ = output Consym as (start1 iis)
 
 state94 :: LexerState
-state94 err as [] = err as []
+state94 _ as [] = err as []
   where err _ _ = output Reservedop as (start1 [])
-state94 err as iis@(i:is) =
+state94 _ as iis@(i:is) =
   case cclass i of
     7 -> state93 err (i:as) is
     9 -> state93 err (i:as) is
@@ -1416,9 +1416,9 @@ state94 err as iis@(i:is) =
   where err _ _ = output Reservedop as (start1 iis)
 
 state95 :: LexerState
-state95 err as [] = err as []
+state95 _ as [] = err as []
   where err _ _ = output Varsym as (start1 [])
-state95 err as iis@(i:is) =
+state95 _ as iis@(i:is) =
   case cclass i of
     7 -> state4 err (i:as) is
     9 -> state4 err (i:as) is
@@ -1438,9 +1438,9 @@ state95 err as iis@(i:is) =
   where err _ _ = output Varsym as (start1 iis)
 
 state96 :: LexerState
-state96 err as [] = err as []
+state96 _ as [] = err as []
   where err _ _ = output Reservedop as (start1 [])
-state96 err as iis@(i:is) =
+state96 _ as iis@(i:is) =
   case cclass i of
     7 -> state4 err (i:as) is
     9 -> state4 err (i:as) is
@@ -1460,9 +1460,9 @@ state96 err as iis@(i:is) =
   where err _ _ = output Reservedop as (start1 iis)
 
 state97 :: LexerState
-state97 err as [] = err as []
+state97 _ as [] = err as []
   where err _ _ = output Conid as (start1 [])
-state97 err as iis@(i:is) =
+state97 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -1558,9 +1558,9 @@ state98 err as iis@(i:is) =
     _ -> state109 err (i:as) is
 
 state99 :: LexerState
-state99 err as [] = err as []
+state99 _ as [] = err as []
   where err _ _ = output Qvarsym as (start1 [])
-state99 err as iis@(i:is) =
+state99 _ as iis@(i:is) =
   case cclass i of
     7 -> state99 err (i:as) is
     9 -> state99 err (i:as) is
@@ -1580,9 +1580,9 @@ state99 err as iis@(i:is) =
   where err _ _ = output Qvarsym as (start1 iis)
 
 state100 :: LexerState
-state100 err as [] = err as []
+state100 _ as [] = err as []
   where err _ _ = output Qvarsym as (start1 [])
-state100 err as iis@(i:is) =
+state100 _ as iis@(i:is) =
   case cclass i of
     7 -> state99 err (i:as) is
     9 -> state99 err (i:as) is
@@ -1646,9 +1646,9 @@ state102 err as iis@(i:is) =
     _ -> err as iis
 
 state103 :: LexerState
-state103 err as [] = err as []
+state103 _ as [] = err as []
   where err _ _ = output Qvarsym as (start1 [])
-state103 err as iis@(i:is) =
+state103 _ as iis@(i:is) =
   case cclass i of
     7 -> state99 err (i:as) is
     9 -> state99 err (i:as) is
@@ -1690,9 +1690,9 @@ state104 err as iis@(i:is) =
     _ -> err as iis
 
 state105 :: LexerState
-state105 err as [] = err as []
+state105 _ as [] = err as []
   where err _ _ = output Qconsym as (start1 [])
-state105 err as iis@(i:is) =
+state105 _ as iis@(i:is) =
   case cclass i of
     7 -> state105 err (i:as) is
     9 -> state105 err (i:as) is
@@ -1734,9 +1734,9 @@ state106 err as iis@(i:is) =
     _ -> err as iis
 
 state107 :: LexerState
-state107 err as [] = err as []
+state107 _ as [] = err as []
   where err _ _ = output Qvarsym as (start1 [])
-state107 err as iis@(i:is) =
+state107 _ as iis@(i:is) =
   case cclass i of
     7 -> state99 err (i:as) is
     9 -> state99 err (i:as) is
@@ -1778,9 +1778,9 @@ state108 err as iis@(i:is) =
     _ -> err as iis
 
 state109 :: LexerState
-state109 err as [] = err as []
+state109 _ as [] = err as []
   where err _ _ = output Qconid as (start1 [])
-state109 err as iis@(i:is) =
+state109 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -1846,9 +1846,9 @@ state110 err as iis@(i:is) =
     _ -> state111 err (i:as) is
 
 state111 :: LexerState
-state111 err as [] = err as []
+state111 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state111 err as iis@(i:is) =
+state111 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -1880,9 +1880,9 @@ state111 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state112 :: LexerState
-state112 err as [] = err as []
+state112 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state112 err as iis@(i:is) =
+state112 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -1916,9 +1916,9 @@ state112 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state113 :: LexerState
-state113 err as [] = err as []
+state113 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state113 err as iis@(i:is) =
+state113 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -1951,9 +1951,9 @@ state113 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state114 :: LexerState
-state114 err as [] = err as []
+state114 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state114 err as iis@(i:is) =
+state114 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -1986,9 +1986,9 @@ state114 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state115 :: LexerState
-state115 err as [] = err as []
+state115 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state115 err as iis@(i:is) =
+state115 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2021,9 +2021,9 @@ state115 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state116 :: LexerState
-state116 err as [] = err as []
+state116 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state116 err as iis@(i:is) =
+state116 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2056,9 +2056,9 @@ state116 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state117 :: LexerState
-state117 err as [] = err as []
+state117 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state117 err as iis@(i:is) =
+state117 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2091,9 +2091,9 @@ state117 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state118 :: LexerState
-state118 err as [] = err as []
+state118 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state118 err as iis@(i:is) =
+state118 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2128,9 +2128,9 @@ state118 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state119 :: LexerState
-state119 err as [] = err as []
+state119 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state119 err as iis@(i:is) =
+state119 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2163,9 +2163,9 @@ state119 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state120 :: LexerState
-state120 err as [] = err as []
+state120 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state120 err as iis@(i:is) =
+state120 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2198,9 +2198,9 @@ state120 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state121 :: LexerState
-state121 err as [] = err as []
+state121 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state121 err as iis@(i:is) =
+state121 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2234,9 +2234,9 @@ state121 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state122 :: LexerState
-state122 err as [] = err as []
+state122 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state122 err as iis@(i:is) =
+state122 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2269,9 +2269,9 @@ state122 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state123 :: LexerState
-state123 err as [] = err as []
+state123 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state123 err as iis@(i:is) =
+state123 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2304,9 +2304,9 @@ state123 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state124 :: LexerState
-state124 err as [] = err as []
+state124 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state124 err as iis@(i:is) =
+state124 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2339,9 +2339,9 @@ state124 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state125 :: LexerState
-state125 err as [] = err as []
+state125 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state125 err as iis@(i:is) =
+state125 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2374,9 +2374,9 @@ state125 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state126 :: LexerState
-state126 err as [] = err as []
+state126 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state126 err as iis@(i:is) =
+state126 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2409,9 +2409,9 @@ state126 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state127 :: LexerState
-state127 err as [] = err as []
+state127 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state127 err as iis@(i:is) =
+state127 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2444,9 +2444,9 @@ state127 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state128 :: LexerState
-state128 err as [] = err as []
+state128 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state128 err as iis@(i:is) =
+state128 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2479,9 +2479,9 @@ state128 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state129 :: LexerState
-state129 err as [] = err as []
+state129 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state129 err as iis@(i:is) =
+state129 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2514,9 +2514,9 @@ state129 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state130 :: LexerState
-state130 err as [] = err as []
+state130 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state130 err as iis@(i:is) =
+state130 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2549,9 +2549,9 @@ state130 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state131 :: LexerState
-state131 err as [] = err as []
+state131 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state131 err as iis@(i:is) =
+state131 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2584,9 +2584,9 @@ state131 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state132 :: LexerState
-state132 err as [] = err as []
+state132 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state132 err as iis@(i:is) =
+state132 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2621,9 +2621,9 @@ state132 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state133 :: LexerState
-state133 err as [] = err as []
+state133 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state133 err as iis@(i:is) =
+state133 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2656,9 +2656,9 @@ state133 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state134 :: LexerState
-state134 err as [] = err as []
+state134 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state134 err as iis@(i:is) =
+state134 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2691,9 +2691,9 @@ state134 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state135 :: LexerState
-state135 err as [] = err as []
+state135 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state135 err as iis@(i:is) =
+state135 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2762,9 +2762,9 @@ state136 err as iis@(i:is) =
     _ -> state111 err (i:as) is
 
 state137 :: LexerState
-state137 err as [] = err as []
+state137 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state137 err as iis@(i:is) =
+state137 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2797,9 +2797,9 @@ state137 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state138 :: LexerState
-state138 err as [] = err as []
+state138 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state138 err as iis@(i:is) =
+state138 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2868,9 +2868,9 @@ state139 err as iis@(i:is) =
     _ -> state111 err (i:as) is
 
 state140 :: LexerState
-state140 err as [] = err as []
+state140 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state140 err as iis@(i:is) =
+state140 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2903,9 +2903,9 @@ state140 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state141 :: LexerState
-state141 err as [] = err as []
+state141 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state141 err as iis@(i:is) =
+state141 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2938,9 +2938,9 @@ state141 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state142 :: LexerState
-state142 err as [] = err as []
+state142 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state142 err as iis@(i:is) =
+state142 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -2973,9 +2973,9 @@ state142 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state143 :: LexerState
-state143 err as [] = err as []
+state143 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state143 err as iis@(i:is) =
+state143 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -3008,9 +3008,9 @@ state143 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state144 :: LexerState
-state144 err as [] = err as []
+state144 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state144 err as iis@(i:is) =
+state144 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -3043,9 +3043,9 @@ state144 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state145 :: LexerState
-state145 err as [] = err as []
+state145 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state145 err as iis@(i:is) =
+state145 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -3078,9 +3078,9 @@ state145 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state146 :: LexerState
-state146 err as [] = err as []
+state146 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state146 err as iis@(i:is) =
+state146 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -3113,9 +3113,9 @@ state146 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state147 :: LexerState
-state147 err as [] = err as []
+state147 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state147 err as iis@(i:is) =
+state147 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -3148,9 +3148,9 @@ state147 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state148 :: LexerState
-state148 err as [] = err as []
+state148 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state148 err as iis@(i:is) =
+state148 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -3183,9 +3183,9 @@ state148 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state149 :: LexerState
-state149 err as [] = err as []
+state149 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state149 err as iis@(i:is) =
+state149 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -3218,9 +3218,9 @@ state149 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state150 :: LexerState
-state150 err as [] = err as []
+state150 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state150 err as iis@(i:is) =
+state150 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -3253,9 +3253,9 @@ state150 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state151 :: LexerState
-state151 err as [] = err as []
+state151 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state151 err as iis@(i:is) =
+state151 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -3288,9 +3288,9 @@ state151 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state152 :: LexerState
-state152 err as [] = err as []
+state152 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state152 err as iis@(i:is) =
+state152 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -3323,9 +3323,9 @@ state152 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state153 :: LexerState
-state153 err as [] = err as []
+state153 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state153 err as iis@(i:is) =
+state153 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -3358,9 +3358,9 @@ state153 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state154 :: LexerState
-state154 err as [] = err as []
+state154 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state154 err as iis@(i:is) =
+state154 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -3393,9 +3393,9 @@ state154 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state155 :: LexerState
-state155 err as [] = err as []
+state155 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state155 err as iis@(i:is) =
+state155 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -3429,9 +3429,9 @@ state155 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state156 :: LexerState
-state156 err as [] = err as []
+state156 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state156 err as iis@(i:is) =
+state156 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -3464,9 +3464,9 @@ state156 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state157 :: LexerState
-state157 err as [] = err as []
+state157 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state157 err as iis@(i:is) =
+state157 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -3499,9 +3499,9 @@ state157 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state158 :: LexerState
-state158 err as [] = err as []
+state158 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state158 err as iis@(i:is) =
+state158 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -3534,9 +3534,9 @@ state158 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state159 :: LexerState
-state159 err as [] = err as []
+state159 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state159 err as iis@(i:is) =
+state159 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -3569,9 +3569,9 @@ state159 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state160 :: LexerState
-state160 err as [] = err as []
+state160 _ as [] = err as []
   where err _ _ = output Qvarid as (start1 [])
-state160 err as iis@(i:is) =
+state160 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -3604,9 +3604,9 @@ state160 err as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 state161 :: LexerState
-state161 err as [] = err as []
+state161 _ as [] = err as []
   where err _ _ = output Special as (start1 [])
-state161 err as iis@(i:is) =
+state161 _ as iis@(i:is) =
   case cclass i of
     24 -> state162 err (i:as) is
     25 -> state162 err (i:as) is
@@ -3839,7 +3839,7 @@ state169 err as iis@(i:is) =
     _ -> state166 err (i:as) is
 
 state172 :: LexerState
-state172 err as is = output QQuote as (start1 is)
+state172 _ as is = output QQuote as (start1 is)
 
 start173 :: Lexer
 start173 is = state173 (\ as is -> gotError as is) "" is
@@ -5566,9 +5566,9 @@ state221 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 state222 :: LexerState
-state222 err as [] = err as []
+state222 _ as [] = err as []
   where err _ _ = output Reservedid as (start1 [])
-state222 err as iis@(i:is) =
+state222 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -5600,9 +5600,9 @@ state222 err as iis@(i:is) =
   where err _ _ = output Reservedid as (start1 iis)
 
 state223 :: LexerState
-state223 err as [] = err as []
+state223 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state223 err as iis@(i:is) =
+state223 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -5634,9 +5634,9 @@ state223 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state224 :: LexerState
-state224 err as [] = err as []
+state224 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state224 err as iis@(i:is) =
+state224 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -5670,9 +5670,9 @@ state224 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state225 :: LexerState
-state225 err as [] = err as []
+state225 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state225 err as iis@(i:is) =
+state225 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -5705,9 +5705,9 @@ state225 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state226 :: LexerState
-state226 err as [] = err as []
+state226 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state226 err as iis@(i:is) =
+state226 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -5740,9 +5740,9 @@ state226 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state227 :: LexerState
-state227 err as [] = err as []
+state227 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state227 err as iis@(i:is) =
+state227 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -5775,9 +5775,9 @@ state227 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state228 :: LexerState
-state228 err as [] = err as []
+state228 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state228 err as iis@(i:is) =
+state228 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -5810,9 +5810,9 @@ state228 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state229 :: LexerState
-state229 err as [] = err as []
+state229 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state229 err as iis@(i:is) =
+state229 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -5845,9 +5845,9 @@ state229 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state230 :: LexerState
-state230 err as [] = err as []
+state230 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state230 err as iis@(i:is) =
+state230 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -5882,9 +5882,9 @@ state230 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state231 :: LexerState
-state231 err as [] = err as []
+state231 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state231 err as iis@(i:is) =
+state231 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -5917,9 +5917,9 @@ state231 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state232 :: LexerState
-state232 err as [] = err as []
+state232 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state232 err as iis@(i:is) =
+state232 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -5952,9 +5952,9 @@ state232 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state233 :: LexerState
-state233 err as [] = err as []
+state233 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state233 err as iis@(i:is) =
+state233 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -5988,9 +5988,9 @@ state233 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state234 :: LexerState
-state234 err as [] = err as []
+state234 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state234 err as iis@(i:is) =
+state234 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6023,9 +6023,9 @@ state234 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state235 :: LexerState
-state235 err as [] = err as []
+state235 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state235 err as iis@(i:is) =
+state235 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6058,9 +6058,9 @@ state235 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state236 :: LexerState
-state236 err as [] = err as []
+state236 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state236 err as iis@(i:is) =
+state236 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6093,9 +6093,9 @@ state236 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state237 :: LexerState
-state237 err as [] = err as []
+state237 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state237 err as iis@(i:is) =
+state237 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6128,9 +6128,9 @@ state237 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state238 :: LexerState
-state238 err as [] = err as []
+state238 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state238 err as iis@(i:is) =
+state238 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6163,9 +6163,9 @@ state238 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state239 :: LexerState
-state239 err as [] = err as []
+state239 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state239 err as iis@(i:is) =
+state239 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6198,9 +6198,9 @@ state239 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state240 :: LexerState
-state240 err as [] = err as []
+state240 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state240 err as iis@(i:is) =
+state240 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6233,9 +6233,9 @@ state240 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state241 :: LexerState
-state241 err as [] = err as []
+state241 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state241 err as iis@(i:is) =
+state241 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6268,9 +6268,9 @@ state241 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state242 :: LexerState
-state242 err as [] = err as []
+state242 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state242 err as iis@(i:is) =
+state242 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6303,9 +6303,9 @@ state242 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state243 :: LexerState
-state243 err as [] = err as []
+state243 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state243 err as iis@(i:is) =
+state243 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6338,9 +6338,9 @@ state243 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state244 :: LexerState
-state244 err as [] = err as []
+state244 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state244 err as iis@(i:is) =
+state244 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6375,9 +6375,9 @@ state244 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state245 :: LexerState
-state245 err as [] = err as []
+state245 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state245 err as iis@(i:is) =
+state245 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6410,9 +6410,9 @@ state245 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state246 :: LexerState
-state246 err as [] = err as []
+state246 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state246 err as iis@(i:is) =
+state246 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6445,9 +6445,9 @@ state246 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state247 :: LexerState
-state247 err as [] = err as []
+state247 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state247 err as iis@(i:is) =
+state247 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6480,9 +6480,9 @@ state247 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state248 :: LexerState
-state248 err as [] = err as []
+state248 _ as [] = err as []
   where err _ _ = output Reservedid as (start1 [])
-state248 err as iis@(i:is) =
+state248 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6516,9 +6516,9 @@ state248 err as iis@(i:is) =
   where err _ _ = output Reservedid as (start1 iis)
 
 state249 :: LexerState
-state249 err as [] = err as []
+state249 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state249 err as iis@(i:is) =
+state249 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6551,9 +6551,9 @@ state249 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state250 :: LexerState
-state250 err as [] = err as []
+state250 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state250 err as iis@(i:is) =
+state250 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6586,9 +6586,9 @@ state250 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state251 :: LexerState
-state251 err as [] = err as []
+state251 _ as [] = err as []
   where err _ _ = output Reservedid as (start1 [])
-state251 err as iis@(i:is) =
+state251 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6622,9 +6622,9 @@ state251 err as iis@(i:is) =
   where err _ _ = output Reservedid as (start1 iis)
 
 state252 :: LexerState
-state252 err as [] = err as []
+state252 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state252 err as iis@(i:is) =
+state252 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6657,9 +6657,9 @@ state252 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state253 :: LexerState
-state253 err as [] = err as []
+state253 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state253 err as iis@(i:is) =
+state253 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6692,9 +6692,9 @@ state253 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state254 :: LexerState
-state254 err as [] = err as []
+state254 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state254 err as iis@(i:is) =
+state254 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6727,9 +6727,9 @@ state254 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state255 :: LexerState
-state255 err as [] = err as []
+state255 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state255 err as iis@(i:is) =
+state255 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6762,9 +6762,9 @@ state255 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state256 :: LexerState
-state256 err as [] = err as []
+state256 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state256 err as iis@(i:is) =
+state256 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6797,9 +6797,9 @@ state256 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state257 :: LexerState
-state257 err as [] = err as []
+state257 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state257 err as iis@(i:is) =
+state257 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6832,9 +6832,9 @@ state257 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state258 :: LexerState
-state258 err as [] = err as []
+state258 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state258 err as iis@(i:is) =
+state258 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6867,9 +6867,9 @@ state258 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state259 :: LexerState
-state259 err as [] = err as []
+state259 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state259 err as iis@(i:is) =
+state259 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6902,9 +6902,9 @@ state259 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state260 :: LexerState
-state260 err as [] = err as []
+state260 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state260 err as iis@(i:is) =
+state260 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6937,9 +6937,9 @@ state260 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state261 :: LexerState
-state261 err as [] = err as []
+state261 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state261 err as iis@(i:is) =
+state261 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -6972,9 +6972,9 @@ state261 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state262 :: LexerState
-state262 err as [] = err as []
+state262 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state262 err as iis@(i:is) =
+state262 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -7007,9 +7007,9 @@ state262 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state263 :: LexerState
-state263 err as [] = err as []
+state263 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state263 err as iis@(i:is) =
+state263 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -7042,9 +7042,9 @@ state263 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state264 :: LexerState
-state264 err as [] = err as []
+state264 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state264 err as iis@(i:is) =
+state264 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -7077,9 +7077,9 @@ state264 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state265 :: LexerState
-state265 err as [] = err as []
+state265 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state265 err as iis@(i:is) =
+state265 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -7112,9 +7112,9 @@ state265 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state266 :: LexerState
-state266 err as [] = err as []
+state266 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state266 err as iis@(i:is) =
+state266 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -7147,9 +7147,9 @@ state266 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state267 :: LexerState
-state267 err as [] = err as []
+state267 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state267 err as iis@(i:is) =
+state267 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -7183,9 +7183,9 @@ state267 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state268 :: LexerState
-state268 err as [] = err as []
+state268 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state268 err as iis@(i:is) =
+state268 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -7218,9 +7218,9 @@ state268 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state269 :: LexerState
-state269 err as [] = err as []
+state269 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state269 err as iis@(i:is) =
+state269 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -7253,9 +7253,9 @@ state269 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state270 :: LexerState
-state270 err as [] = err as []
+state270 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state270 err as iis@(i:is) =
+state270 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -7288,9 +7288,9 @@ state270 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state271 :: LexerState
-state271 err as [] = err as []
+state271 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state271 err as iis@(i:is) =
+state271 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -7323,9 +7323,9 @@ state271 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state272 :: LexerState
-state272 err as [] = err as []
+state272 _ as [] = err as []
   where err _ _ = output Varid as (start1 [])
-state272 err as iis@(i:is) =
+state272 _ as iis@(i:is) =
   case cclass i of
     0 -> err as iis
     1 -> err as iis
@@ -7358,17 +7358,17 @@ state272 err as iis@(i:is) =
   where err _ _ = output Varid as (start1 iis)
 
 state273 :: LexerState
-state273 err as [] = err as []
+state273 _ as [] = err as []
   where err _ _ = output Special as (start1 [])
-state273 err as iis@(i:is) =
+state273 _ as iis@(i:is) =
   case cclass i of
     13 -> state274 err (i:as) is
     _ -> err as iis
   where err _ _ = output Special as (start1 iis)
 
 state274 :: LexerState
-state274 err as is = nestedComment as is state275
+state274 _ as is = nestedComment as is state275
 
 state275 :: LexerState
-state275 err as is = output NestedComment as (start1 is)
+state275 _ as is = output NestedComment as (start1 is)
 

@@ -19,4 +19,4 @@ pm x y = (l !! 0, l !! 1)
 
 m :: Int -> Int -> Int
 m x y = case pm x y of
-  (pr, mr) -> mr
+  (_, mr) -> mr

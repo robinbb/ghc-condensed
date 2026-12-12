@@ -14,5 +14,5 @@ foreign export ccall helper :: IO ()
 
 main :: IO ()
 main = do
-    x <- testC
+    _ <- testC
     putStrLn "Done."

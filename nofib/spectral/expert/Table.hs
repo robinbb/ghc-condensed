@@ -50,7 +50,7 @@ data Table k v = Empty | Fork (Table k v) (k,v) (Table k v)
 
 newTable = Empty
 
-find Empty key = failure "not found"
+find Empty _ = failure "not found"
 find (Fork left (k,v) right) key
    | key <  k  =  find left key
    | key == k  =  success v
@@ -71,7 +71,7 @@ update (Fork left (k,v) right) key val
    | key >  k  =  Fork left (k,v) (update right key val)
 update _ _ _ = error "update: unexpected arguments"
 
-delete Empty key =  Empty
+delete Empty _ =  Empty
 delete (Fork left (k,v) right) key
    | key <  k  =  Fork (delete left key) (k,v) right
    | key == k  =  graft left right

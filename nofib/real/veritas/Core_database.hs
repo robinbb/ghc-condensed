@@ -158,7 +158,7 @@ trm_to_str' (Sym i j _ _)
 trm_to_str' (App tm1 tm2 _ _)
 	= encode_trm_tag APP_TAG : trm_to_str tm1 ++ trm_to_str tm2
 
-trm_to_str' (Pair tm1 tm2 tm3 _ _)
+trm_to_str' (Pair tm1 tm2 _ _ _)
 	= encode_trm_tag PAIR_TAG : trm_to_str tm1 ++ trm_to_str tm2
 
 trm_to_str' (Binder b dc tm _ _)

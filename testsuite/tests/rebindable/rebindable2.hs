@@ -36,7 +36,7 @@ module Main where
                 };
         instance (MonadFail TM) where
                 {
-                fail s = MkTM (debugFunc "fail" (Prelude.return undefined));
+                fail _ = MkTM (debugFunc "fail" (Prelude.return undefined));
                 };
 
         preturn a = MkTM (Prelude.return a);
@@ -51,7 +51,7 @@ module Main where
         negate a = a; -- don't actually negate
 
         (-) :: a -> a -> a;
-        (-) x y = y; -- changed function
+        (-) _ y = y; -- changed function
 
 
         test_do f g = do

@@ -26,7 +26,7 @@ instance Show ByteString where
   showsPrec p ps r = showsPrec p (unpackAppendCharsStrict ps []) r
 
 unpackAppendCharsStrict :: ByteString -> [Char] -> [Char]
-unpackAppendCharsStrict (PS fp len) xs =
+unpackAppendCharsStrict (PS fp _) xs =
     unsafeDupablePerformIO $ withForeignPtr fp $ \base ->
       loop (base `plusPtr` (-1)) (base `plusPtr` 960) xs
   where
@@ -61,7 +61,7 @@ newtype Iteratee s = Iteratee { runIter :: forall r.
 enumFromCallbackCatch :: IO ()
 enumFromCallbackCatch = produce 500 consume
   where
-    produce 0 (Iteratee f) = return ()
+    produce 0 (Iteratee _) = return ()
     produce n (Iteratee f) = f onCont
       where onCont k = do bs <- readFromPtr; produce (n-1) (k bs)
 

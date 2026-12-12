@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -fwarn-unused-matches #-}
 {-# LANGUAGE MonadComprehensions #-}
 -- Test for parallel list comp should work for monad comp as well:
 --
@@ -18,5 +17,5 @@ import Data.Int (Int)
 import Prelude (Num((*)))
 
 t :: [Int]
-t = [ q | y <- [1..10] 
+t = [ q | _y <- [1..10] 
         | z <- [30..40], let q = z*z]

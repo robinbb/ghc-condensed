@@ -424,7 +424,7 @@ unsafeCast (Block ba) = Block ba
 --
 -- If this requirement is not met, the InvalidRecast exception is thrown
 cast :: forall a b . (PrimType a, PrimType b) => Block a -> Block b
-cast blk@(Block ba)
+cast blk@(Block _)
     | aTypeSize == bTypeSize || bTypeSize == 1 = unsafeCast blk
     | missing   == 0                           = unsafeCast blk
     | otherwise                                =

@@ -24,4 +24,4 @@ instance C Maybe where
 instance D () where
   type T () = Maybe
 
-  bar x t = foo t
+  bar _ t = foo t

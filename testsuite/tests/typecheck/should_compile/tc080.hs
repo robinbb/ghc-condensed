@@ -30,7 +30,7 @@ class Parse a where
        parseFile _ = error "parseFile: unexpected argument"
        parseLine = pl . parse where pl (a,_) = a
        parse = parseType . whiteSpace
-       forced x = True
+       forced _ = True
 
 instance Parse Int where
        parseType str = pl (span' isDigit str)
@@ -41,7 +41,7 @@ instance Parse Int where
 instance Parse Char where
        parseType (ch:str) = (ch,str)
        parseType _ = error "parseType: unexpected argument"
-       forced n = True
+       forced _ = True
 
 instance (Parse a) => Parse [a] where
         parseType more = (map parseLine (separatedBy ',' (l++",")),out)
@@ -49,7 +49,7 @@ instance (Parse a) => Parse [a] where
         forced = all forced
 
 separatedBy :: Char -> String -> [String]
-separatedBy ch [] = []
+separatedBy _ [] = []
 separatedBy ch xs = twaddle ch (span' (\x->x/=ch) xs)
                where    twaddle ch (l,_:r) = l:separatedBy ch r
                         twaddle _ _ = error "twaddle: unexpected arguments"
@@ -58,7 +58,7 @@ whiteSpace :: String -> String
 whiteSpace = dropWhile isSpace
 
 span' :: (a->Bool) -> [a] -> ([a],[a])
-span' p [] = ([],[])
+span' _ [] = ([],[])
 span' p (x:xs') | p x = fixLeak x (span' p xs') where fixLeak x (xs,ys) = (x:xs,ys)
 span' _ xs = ([],xs)
 

@@ -12,23 +12,23 @@ import System.IO (IO)
 main1,main2,main3,main4,main5,main6,main7 :: IO ()
 
 main1 = do
-    !c <- return ()
+    !_ <- return ()
     return ()
 
-main2 = return () >>= \ !c -> return ()
+main2 = return () >>= \ !_ -> return ()
 
 main3 = do
-    (!c) <- return ()
+    (!_) <- return ()
     return ()
 
-main4 = return () >>= \ (!c) -> return ()
+main4 = return () >>= \ (!_) -> return ()
 
 main5 = let !_x = 1 in return ()
 
 main6 = do
-    ~c <- return ()
+    ~_ <- return ()
     return ()
 
-main7 = return () >>= \ ~c -> return ()
+main7 = return () >>= \ ~_ -> return ()
 
 

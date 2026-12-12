@@ -49,11 +49,11 @@ search
 
 
 hd :: [a] -> a
-hd (a:as) = a
+hd (a:_) = a
 hd _ = error "hd: unexpected argument"
 
 tl :: [a] -> [a]
-tl (a:as) = as
+tl (_:as) = as
 tl _ = error "tl: unexpected argument"
 
 ordIntGt :: Int -> Int -> Bool

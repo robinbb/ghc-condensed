@@ -43,7 +43,7 @@ universeOn :: Uniplate to => BiplateType from to -> from -> [to]
 universeOn biplate x = builder f
     where
         f cons nil = g cons nil (fst $ biplate x) nil
-        g cons nil Zero res = res
+        g _ _ Zero res = res
         g cons nil (One x) res = x `cons` g cons nil (fst $ uniplate x) res
         g cons nil (Two x y) res = g cons nil x (g cons nil y res)
 
@@ -54,8 +54,8 @@ childrenOn :: Uniplate to => BiplateType from to -> from -> [to]
 childrenOn biplate x = builder f
     where
         f cons nil = g cons nil (fst $ biplate x) nil
-        g cons nil Zero res = res
-        g cons nil (One x) res = x `cons` res
+        g _ _ Zero res = res
+        g cons _ (One x) res = x `cons` res
         g cons nil (Two x y) res = g cons nil x (g cons nil y res)
 
 
@@ -110,7 +110,7 @@ contextsOn biplate x = f (holesOn biplate x)
 
 -- | Used for defining instances @UniplateFoo a => UniplateFoo [a]@
 uniplateOnList :: BiplateType a b -> BiplateType [a] b
-uniplateOnList f [] = (Zero, \_ -> [])
+uniplateOnList _ [] = (Zero, \_ -> [])
 uniplateOnList f (x:xs) =
         (Two a as,
         \case (Two n ns) -> b n : bs ns

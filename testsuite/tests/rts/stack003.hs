@@ -13,7 +13,7 @@ import System.Environment
 main = do
   [n] <- fmap (fmap read) getArgs
   case g n of
-    (# a, b, c,  d, e, f,  g, h, i,  j, k, l #) -> print a
+    (# a, _, _,  _, _, _,  _, _, _,  _, _, _ #) -> print a
 
 -- a deep stack in which each frame is an unboxed tuple-return, to exercise
 -- the stack underflow machinery.

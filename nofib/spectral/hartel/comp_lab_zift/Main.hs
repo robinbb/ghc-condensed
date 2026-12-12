@@ -14,8 +14,8 @@ where {
     strict_show_d x=miraseq x (show x);
 
     f_union_br::[T_lab_range] -> [T_lab_range] -> T_object_set -> T_object_set;
-    f_union_br [] a_lst a_obj=a_obj;
-    f_union_br a_lst [] a_obj=a_obj;
+    f_union_br [] _ a_obj=a_obj;
+    f_union_br _ [] a_obj=a_obj;
     f_union_br a_left_range a_right_range a_obj=
         let {
             r_united_obj=f_union_obj a_obj (r_find__obj r_ol) (r_find__obj r_or);
@@ -44,7 +44,7 @@ where {
             else
                 (f_union_br r_rl a_right_range r_united_obj);
     f_assign_row::[T_range] -> T_gen -> T_labrow;
-    f_assign_row [] a_buy_labels=F_LABROW [] [];
+    f_assign_row [] _=F_LABROW [] [];
     f_assign_row (a_rnge:a_rest) a_buy_labels=
         let {
             r_sLABROW_rnew_objnew=f_assign_row a_rest r_rest_buys;
@@ -73,7 +73,7 @@ where {
             r_r_out_lab=f_map (f_ap_label r_new_obj) r_out_r
          } in  F_FIELD r_l_out_lab r_r_out_lab r_new_obj ((++) a_lpix a_rpix);
     f_pix2field::[T_lenrow] -> Int -> T_gen -> Int -> T_field;
-    f_pix2field ((F_LENROW a_lrow a_row):[]) a_len a_buy_labels a_threshold=
+    f_pix2field ((F_LENROW a_lrow a_row):[]) _ a_buy_labels _=
         let {
             r_sLABROW_found_labels_used_obj=f_assign_row a_row a_buy_labels;
             r_found_labels=f_sel_1_LABROW r_sLABROW_found_labels_used_obj;
@@ -109,7 +109,7 @@ where {
                 (f_pix2field_seq a_pixels a_len a_buy_labels);
     f_par_pix2field a_union_fields a_left_field a_left_sum a_right_field a_right_sum=f_sandwich'' a_union_fields (F_SANDWARG a_left_field (((*) :: (Int -> Int -> Int)) (2 :: Int) a_left_sum)) (F_SANDWARG a_right_field (((*) :: (Int -> Int -> Int)) (2 :: Int) a_right_sum));
     f_pix2field_seq::[T_lenrow] -> Int -> T_gen -> T_field;
-    f_pix2field_seq ((F_LENROW a_lrow a_row):[]) a_len a_buy_labels=
+    f_pix2field_seq ((F_LENROW a_lrow a_row):[]) _ a_buy_labels=
         let {
             r_sLABROW_found_labels_used_obj=f_assign_row a_row a_buy_labels;
             r_found_labels=f_sel_1_LABROW r_sLABROW_found_labels_used_obj;
@@ -124,7 +124,7 @@ where {
             r_len_r=((-) :: (Int -> Int -> Int)) a_len r_len_l
          } in  f_union_fields (f_pix2field_seq r_left_pixels r_len_l r_left_buy) (f_pix2field_seq r_right_pixels r_len_r r_right_buy);
     f_map_label::(T_gen -> Int -> T_object_set -> T_object_set) -> [T_lnlbran] -> Int -> T_gen -> T_object_set -> Int -> [[T_lab_range]];
-    f_map_label a_zift_l ((F_LNLBRAN a_lrow a_row):[]) a_len a_buy_labels a_obj a_label_threshold=(:) (f_map (f_ap_label a_obj) a_row) [];
+    f_map_label _ ((F_LNLBRAN _ a_row):[]) _ _ a_obj _=(:) (f_map (f_ap_label a_obj) a_row) [];
     f_map_label a_zift_l a_labels a_len a_buy_labels a_obj a_label_threshold=
         let {
             (r_left_labels,r_right_labels)=f_split a_labels r_len_l;
@@ -159,7 +159,7 @@ where {
     f_map_label_seq::[T_lnlbran] -> T_object_set -> [[T_lab_range]];
     f_map_label_seq a_labels a_obj=
         let {
-            f_sel_range (F_LNLBRAN a_l a_ran)=a_ran
+            f_sel_range (F_LNLBRAN _ a_ran)=a_ran
          } in  f_map (f_map (f_ap_label a_obj)) (f_map f_sel_range a_labels);
     f_comp_lab_diff::(T_gen -> Int -> T_object_set -> T_object_set) -> Int -> [T_lenrow] -> Int -> [[T_lab_range]];
     f_comp_lab_diff a_zift_l a_len a_pixels a_threshold=
@@ -252,15 +252,15 @@ data
     T_sandwarg t1=F_SANDWARG t1 Int;
     f_force' a_x=a_x;
     f_sandwich''::(t1 -> t2 -> t3) -> (T_sandwarg t1) -> (T_sandwarg t2) -> t3;
-    f_sandwich'' a_f (F_SANDWARG a_vap1 a_gsd1) (F_SANDWARG a_vap2 a_gsd2)=f_force' (miraseq (f_force' (miraseq (f_force' a_vap1) a_vap2)) (a_f a_vap1 a_vap2));
+    f_sandwich'' a_f (F_SANDWARG a_vap1 _) (F_SANDWARG a_vap2 _)=f_force' (miraseq (f_force' (miraseq (f_force' a_vap1) a_vap2)) (a_f a_vap1 a_vap2));
     f_sandwich'::(t1 -> t2) -> (T_sandwarg t1) -> t2;
-    f_sandwich' a_f (F_SANDWARG a_vap1 a_gsd1)=f_force' (miraseq (f_force' a_vap1) (a_f a_vap1));
+    f_sandwich' a_f (F_SANDWARG a_vap1 _)=f_force' (miraseq (f_force' a_vap1) (a_f a_vap1));
     f_prenorm::t1 -> t2 -> t2;
     f_prenorm a_a a_b=miraseq (f_force' a_a) a_b;
 data
     T_splitter t1=F_SPLIT t1 t1;
-    f_sel_1_SPLIT (F_SPLIT a_arg_1 a_arg_2)=a_arg_1;
-    f_sel_2_SPLIT (F_SPLIT a_arg_1 a_arg_2)=a_arg_2;
+    f_sel_1_SPLIT (F_SPLIT a_arg_1 _)=a_arg_1;
+    f_sel_2_SPLIT (F_SPLIT _ a_arg_2)=a_arg_2;
     f_takedrop::Int -> [t1] -> ([t1],[t1]);
     f_takedrop 0 a_lst=([],a_lst);
     f_takedrop a_n (a_h:a_t)=
@@ -280,13 +280,13 @@ type
     f_cmp_label a_x a_y=((-) :: (Int -> Int -> Int)) a_x a_y;
 data
     T_gen=F_GEN Int Int Int;
-    f_sel_1_GEN (F_GEN a_int_1 a_int_2 a_int_3)=a_int_1;
-    f_sel_2_GEN (F_GEN a_int_1 a_int_2 a_int_3)=a_int_2;
-    f_sel_3_GEN (F_GEN a_int_1 a_int_2 a_int_3)=a_int_3;
+    f_sel_1_GEN (F_GEN a_int_1 _ _)=a_int_1;
+    f_sel_2_GEN (F_GEN _ a_int_2 _)=a_int_2;
+    f_sel_3_GEN (F_GEN _ _ a_int_3)=a_int_3;
 data
     T_labgens=F_LABGENS T_label T_gen;
-    f_sel_1_LABGENS (F_LABGENS a_label_1 a_gen_2)=a_label_1;
-    f_sel_2_LABGENS (F_LABGENS a_label_1 a_gen_2)=a_gen_2;
+    f_sel_1_LABGENS (F_LABGENS a_label_1 _)=a_label_1;
+    f_sel_2_LABGENS (F_LABGENS _ a_gen_2)=a_gen_2;
     c_no_label=((negate) :: (Int -> Int)) (1 :: Int);
     f_split_buy::T_gen -> Int -> (T_gen,T_gen);
     f_split_buy (F_GEN a_row_len a_my_row a_col) a_new_len=(F_GEN a_row_len a_my_row a_col,F_GEN a_row_len (((+) :: (Int -> Int -> Int)) a_my_row a_new_len) a_col);
@@ -299,77 +299,77 @@ data
     c_bL=C_Black;
     c_w=C_White;
     f_is_black C_Black=True;
-    f_is_black a_any=False;
+    f_is_black _=False;
     f_is_white C_White=True;
-    f_is_white a_any=False;
+    f_is_white _=False;
 data
     T_range=F_RANGE Int Int;
-    f_sel_1_RANGE (F_RANGE a_int_1 a_int_2)=a_int_1;
-    f_sel_2_RANGE (F_RANGE a_int_1 a_int_2)=a_int_2;
+    f_sel_1_RANGE (F_RANGE a_int_1 _)=a_int_1;
+    f_sel_2_RANGE (F_RANGE _ a_int_2)=a_int_2;
 data
     T_lenrow=F_LENROW Int [T_range];
-    f_sel_1_LENROW (F_LENROW a_int_1 a_rang_2)=a_int_1;
-    f_sel_2_LENROW (F_LENROW a_int_1 a_rang_2)=a_rang_2;
-    f_sel_len (F_LENROW a_n a_r)=a_n;
+    f_sel_1_LENROW (F_LENROW a_int_1 _)=a_int_1;
+    f_sel_2_LENROW (F_LENROW _ a_rang_2)=a_rang_2;
+    f_sel_len (F_LENROW a_n _)=a_n;
     f_pix2range::[T_pixel] -> T_lenrow;
     f_pix2range a_lst=
         let {
             r_ranges=f_find_black a_lst (0 :: Int)
          } in  F_LENROW (length r_ranges) r_ranges;
     f_find_black::[T_pixel] -> Int -> [T_range];
-    f_find_black [] a_count=[];
+    f_find_black [] _=[];
     f_find_black (C_White:a_rest) a_count=f_find_black a_rest (((+) :: (Int -> Int -> Int)) a_count (1 :: Int));
-    f_find_black (a_bl_pix:a_rest) a_count=
+    f_find_black (_:a_rest) a_count=
         let {
             (r_top_white,r_after_white)=f_find_white a_rest (((+) :: (Int -> Int -> Int)) a_count (1 :: Int))
          } in  (:) (F_RANGE a_count r_top_white) (f_find_black r_after_white (((+) :: (Int -> Int -> Int)) r_top_white (1 :: Int)));
     f_find_white::[T_pixel] -> Int -> (Int,[T_pixel]);
     f_find_white [] a_count=(a_count,[]);
     f_find_white (C_Black:a_rest) a_count=f_find_white a_rest (((+) :: (Int -> Int -> Int)) a_count (1 :: Int));
-    f_find_white (a_wh_pix:a_rest) a_count=(a_count,a_rest);
+    f_find_white (_:a_rest) a_count=(a_count,a_rest);
     f_show_pix::T_pixel -> [Char];
     f_show_pix C_Black="B ";
-    f_show_pix a_any="  ";
+    f_show_pix _="  ";
     f_show_image::[[T_pixel]] -> [Char];
     f_show_image a_image=f_concat (f_map ((.) ((:) '\o012') ((.) f_concat (f_map f_show_pix))) a_image);
     f_show_range::T_range -> [Char];
     f_show_range (F_RANGE a_sob a_sow)=(++) "[" ((++) (strict_show_i a_sob) ((++) ":" ((++) (strict_show_i a_sow) "]")));
 data
     T_tree t1=F_LEAF t1 | F_TREE t1 (T_tree t1) (T_tree t1) | C_ERROR_TREE;
-    f_sel_1_TREE (F_TREE a_arg_1 a_tree_2 a_tree_3)=a_arg_1;
+    f_sel_1_TREE (F_TREE a_arg_1 _ _)=a_arg_1;
     f_sel_1_TREE _ = error "f_sel_1_TREE: unexpected argument";
-    f_sel_2_TREE (F_TREE a_arg_1 a_tree_2 a_tree_3)=a_tree_2;
+    f_sel_2_TREE (F_TREE _ a_tree_2 _)=a_tree_2;
     f_sel_2_TREE _ = error "f_sel_2_TREE: unexpected argument";
-    f_sel_3_TREE (F_TREE a_arg_1 a_tree_2 a_tree_3)=a_tree_3;
+    f_sel_3_TREE (F_TREE _ _ a_tree_3)=a_tree_3;
     f_sel_3_TREE _ = error "f_sel_3_TREE: unexpected argument";
     f_sel_1_LEAF (F_LEAF a_arg_1)=a_arg_1;
     f_sel_1_LEAF _ = error "f_sel_1_LEAF: unexpected argument";
 data
     T_lab_tree t1=C_NilLt | F_LAB_TREE t1 (T_tree t1) | C_ERROR_LAB_TREE;
-    f_sel_1_LAB_TREE (F_LAB_TREE a_arg_1 a_tree_2)=a_arg_1;
+    f_sel_1_LAB_TREE (F_LAB_TREE a_arg_1 _)=a_arg_1;
     f_sel_1_LAB_TREE _ = error "f_sel_1_LAB_TREE: unexpected argument";
-    f_sel_2_LAB_TREE (F_LAB_TREE a_arg_1 a_tree_2)=a_tree_2;
+    f_sel_2_LAB_TREE (F_LAB_TREE _ a_tree_2)=a_tree_2;
     f_sel_2_LAB_TREE _ = error "f_sel_2_LAB_TREE: unexpected argument";
 type
     T_set t1=T_lab_tree t1;
-    f_top (F_LAB_TREE a_repr a_tr)=a_repr;
+    f_top (F_LAB_TREE a_repr _)=a_repr;
     f_top _ = error "f_top: unexpected argument";
     f_singleton a_x=F_LAB_TREE a_x (f_single_tree a_x);
-    f_set_eq a_cmp C_NilLt C_NilLt=True;
-    f_set_eq a_cmp C_NilLt a_any=False;
-    f_set_eq a_cmp a_any C_NilLt=False;
-    f_set_eq a_cmp (F_LAB_TREE a_l1 a_t1) (F_LAB_TREE a_l2 a_t2)=((==) :: (Int -> Int -> Bool)) (a_cmp a_l1 a_l2) c_cmp_equal;
+    f_set_eq _ C_NilLt C_NilLt=True;
+    f_set_eq _ C_NilLt _=False;
+    f_set_eq _ _ C_NilLt=False;
+    f_set_eq a_cmp (F_LAB_TREE a_l1 _) (F_LAB_TREE a_l2 _)=((==) :: (Int -> Int -> Bool)) (a_cmp a_l1 a_l2) c_cmp_equal;
     f_set_eq _ _ _ = error "f_set_eq: unexpected arguments";
     c_empty_set=C_NilLt;
     f_is_empty C_NilLt=True;
-    f_is_empty a_any=False;
-    f_is_member a_cmp (F_LAB_TREE a_lbl a_tre) a_p=f_tree_member a_cmp a_tre a_p;
+    f_is_empty _=False;
+    f_is_member a_cmp (F_LAB_TREE _ a_tre) a_p=f_tree_member a_cmp a_tre a_p;
     f_is_member _ _ _ = error "f_is_member: unexpected arguments";
-    f_my_union a_cmp (F_LAB_TREE a_lbl_l a_left) (F_LAB_TREE a_lbl_r a_right)=F_LAB_TREE a_lbl_l (f_tree_union a_cmp a_left a_right);
+    f_my_union a_cmp (F_LAB_TREE a_lbl_l a_left) (F_LAB_TREE _ a_right)=F_LAB_TREE a_lbl_l (f_tree_union a_cmp a_left a_right);
     f_my_union _ _ _ = error "f_my_union: unexpected arguments";
     f_select_and_label a_cmp a_min a_lub (F_LAB_TREE a_lbl a_tre)=F_LAB_TREE a_lbl (f_tree_sel a_cmp a_min a_lub a_tre);
     f_select_and_label _ _ _ _ = error "f_select_and_label: unexpected arguments";
-    f_showset a_f C_NilLt="()";
+    f_showset _ C_NilLt="()";
     f_showset a_f (F_LAB_TREE a_lbl (F_LEAF a_key))=(++) "{" ((++) (a_f a_lbl) ((++) " " ((++) (a_f a_key) "}")));
     f_showset a_f (F_LAB_TREE a_lbl (F_TREE a_key a_lft a_rght))=(++) "{" ((++) (a_f a_lbl) ((++) " " ((++) (a_f a_key)
         ((++) " " ((++) (f_showtree a_f a_lft) ((++) " " ((++) (f_showtree a_f a_rght) "}")))))));
@@ -386,18 +386,18 @@ type
     f_tree_member _ _ _ = error "f_tree_member: unexpected arguments";
     f_t_max::(T_tree t1) -> t1;
     f_t_max (F_LEAF a_key)=a_key;
-    f_t_max (F_TREE a_key a_left a_right)=f_t_max a_right;
+    f_t_max (F_TREE _ _ a_right)=f_t_max a_right;
     f_t_max _ = error "f_t_max: unexpected argument";
     f_t_min::(T_tree t1) -> t1;
     f_t_min (F_LEAF a_key)=a_key;
-    f_t_min (F_TREE a_key a_left a_right)=f_t_min a_left;
+    f_t_min (F_TREE _ a_left _)=f_t_min a_left;
     f_t_min _ = error "f_t_min: unexpected argument";
     f_flatten::(T_tree t1) -> [t1];
     f_flatten (F_LEAF a_key)=(:) a_key [];
-    f_flatten (F_TREE a_key a_left a_right)=(++) (f_flatten a_left) (f_flatten a_right);
+    f_flatten (F_TREE _ a_left a_right)=(++) (f_flatten a_left) (f_flatten a_right);
     f_flatten _ = error "f_flatten: unexpected argument";
     f_make_tree::Int -> [t1] -> T_lab_tree t1;
-    f_make_tree a_n (a_h:[])=F_LAB_TREE a_h (f_single_tree a_h);
+    f_make_tree _ (a_h:[])=F_LAB_TREE a_h (f_single_tree a_h);
     f_make_tree a_n a_lst=
         let {
             r_sLAB_TREE_nl_l_tree=f_make_tree r_n_2 r_l_list;
@@ -484,11 +484,11 @@ type
         else
             a_a;
     f_mkset_cmp::(t1 -> t1 -> Int) -> [t1] -> [t1];
-    f_mkset_cmp a_cmp []=[];
+    f_mkset_cmp _ []=[];
     f_mkset_cmp a_cmp (a_a:a_x)=(:) a_a (f_filter ((.) (flip ((/=) :: (Int -> Int -> Bool)) c_cmp_equal) (a_cmp a_a)) (f_mkset_cmp a_cmp a_x));
     f_uniqmerge_cmp::(t1 -> t1 -> Int) -> [t1] -> [t1] -> [t1];
-    f_uniqmerge_cmp a_cmp [] a_y=a_y;
-    f_uniqmerge_cmp a_cmp (a_a:a_x) []=(:) a_a a_x;
+    f_uniqmerge_cmp _ [] a_y=a_y;
+    f_uniqmerge_cmp _ (a_a:a_x) []=(:) a_a a_x;
     f_uniqmerge_cmp a_cmp (a_a:a_x) (a_b:a_y)=
         let {
             r_order=a_cmp a_a a_b
@@ -511,8 +511,8 @@ type
             else
                 (f_uniqmerge_cmp a_cmp (f_uniqsort_cmp a_cmp (f_take r_n2 a_x)) (f_uniqsort_cmp a_cmp (f_drop r_n2 a_x)));
     f_merge_cmp::(t1 -> t1 -> Int) -> [t1] -> [t1] -> [t1];
-    f_merge_cmp a_cmp [] a_y=a_y;
-    f_merge_cmp a_cmp (a_a:a_x) []=(:) a_a a_x;
+    f_merge_cmp _ [] a_y=a_y;
+    f_merge_cmp _ (a_a:a_x) []=(:) a_a a_x;
     f_merge_cmp a_cmp (a_a:a_x) (a_b:a_y)=
         if (((<=) :: (Int -> Int -> Bool)) (a_cmp a_a a_b) c_cmp_equal)
         then ((:) a_a (f_merge_cmp a_cmp a_x ((:) a_b a_y)))
@@ -529,9 +529,9 @@ type
             else
                 (f_merge_cmp a_cmp (f_sort_cmp a_cmp (f_take r_n2 a_x)) (f_sort_cmp a_cmp (f_drop r_n2 a_x)));
     f_list_cmp::(t1 -> t1 -> Int) -> [t1] -> [t1] -> Int;
-    f_list_cmp a_cmp [] []=c_cmp_equal;
-    f_list_cmp a_cmp [] a_ys=c_cmp_less;
-    f_list_cmp a_cmp a_xs []=c_cmp_greater;
+    f_list_cmp _ [] []=c_cmp_equal;
+    f_list_cmp _ [] _=c_cmp_less;
+    f_list_cmp _ _ []=c_cmp_greater;
     f_list_cmp a_cmp (a_x:a_xs) (a_y:a_ys)=
         let {
             r_order=a_cmp a_x a_y
@@ -541,10 +541,10 @@ type
             else
                 r_order;
     f_remove_cmp::(t1 -> t1 -> Int) -> [t1] -> [t1] -> [t1];
-    f_remove_cmp a_cmp a_xs []=a_xs;
+    f_remove_cmp _ a_xs []=a_xs;
     f_remove_cmp a_cmp a_xs (a_y:a_ys)=
         let {
-            f_remove' a_y []=[];
+            f_remove' _ []=[];
             f_remove' a_y (a_x:a_xs)=
                 if (((==) :: (Int -> Int -> Bool)) (a_cmp a_x a_y) c_cmp_equal)
                 then a_xs
@@ -564,18 +564,18 @@ type
 type
     T_object_set=[T_object];
     f_zift_l::T_gen -> Int -> T_object_set -> T_object_set;
-    f_zift_l (F_GEN a_rl a_start a_c) a_len a_labels=f_filter_set (((*) :: (Int -> Int -> Int)) a_start a_rl) (((*) :: (Int -> Int -> Int)) (((+) :: (Int -> Int -> Int)) a_start a_len) a_rl) a_labels;
+    f_zift_l (F_GEN a_rl a_start _) a_len a_labels=f_filter_set (((*) :: (Int -> Int -> Int)) a_start a_rl) (((*) :: (Int -> Int -> Int)) (((+) :: (Int -> Int -> Int)) a_start a_len) a_rl) a_labels;
     f_no_zift::T_gen -> Int -> T_object_set -> T_object_set;
-    f_no_zift a_gen a_len a_labels=a_labels;
+    f_no_zift _ _ a_labels=a_labels;
     f_extract::(t1 -> t1 -> Int) -> (T_set t1) -> [(T_set t1)] -> [(T_set t1)];
-    f_extract a_cmp a_o1 []=[];
+    f_extract _ _ []=[];
     f_extract a_cmp a_o1 (a_h:a_t)=
         if (f_set_eq a_cmp a_o1 a_h)
         then a_t
         else
             ((:) a_h (f_extract a_cmp a_o1 a_t));
     f_extract_2::(t1 -> t1 -> Int) -> (T_set t1) -> (T_set t1) -> [(T_set t1)] -> [(T_set t1)];
-    f_extract_2 a_cmp a_o1 a_o2 []=[];
+    f_extract_2 _ _ _ []=[];
     f_extract_2 a_cmp a_o1 a_o2 (a_h:a_t)=
         if (f_set_eq a_cmp a_o1 a_h)
         then (f_extract a_cmp a_o2 a_t)
@@ -591,7 +591,7 @@ type
         else
             (f_find_OK a_sset a_p);
     f_find_OK::T_object_set -> T_label -> T_object;
-    f_find_OK [] a_p=c_no_object;
+    f_find_OK [] _=c_no_object;
     f_find_OK (a_h:a_t) a_p=
         if (f_is_member f_cmp_label a_h a_p)
         then a_h
@@ -609,23 +609,23 @@ type
     f_filter_set a_min a_lub a_obj=f_map (f_select_and_label f_cmp_label a_min a_lub) a_obj;
 data
     T_lab_range=F_LAB_RANGE T_label T_range;
-    f_sel_1_LAB_RANGE (F_LAB_RANGE a_label_1 a_range_2)=a_label_1;
-    f_sel_2_LAB_RANGE (F_LAB_RANGE a_label_1 a_range_2)=a_range_2;
+    f_sel_1_LAB_RANGE (F_LAB_RANGE a_label_1 _)=a_label_1;
+    f_sel_2_LAB_RANGE (F_LAB_RANGE _ a_range_2)=a_range_2;
 data
     T_field=F_FIELD [T_lab_range] [T_lab_range] T_object_set [T_lnlbran];
-    f_sel_1_FIELD (F_FIELD a_lab_rang_1 a_lab_rang_2 a_object_set_3 a_lnlbra_4)=a_lab_rang_1;
-    f_sel_2_FIELD (F_FIELD a_lab_rang_1 a_lab_rang_2 a_object_set_3 a_lnlbra_4)=a_lab_rang_2;
-    f_sel_3_FIELD (F_FIELD a_lab_rang_1 a_lab_rang_2 a_object_set_3 a_lnlbra_4)=a_object_set_3;
-    f_sel_4_FIELD (F_FIELD a_lab_rang_1 a_lab_rang_2 a_object_set_3 a_lnlbra_4)=a_lnlbra_4;
+    f_sel_1_FIELD (F_FIELD a_lab_rang_1 _ _ _)=a_lab_rang_1;
+    f_sel_2_FIELD (F_FIELD _ a_lab_rang_2 _ _)=a_lab_rang_2;
+    f_sel_3_FIELD (F_FIELD _ _ a_object_set_3 _)=a_object_set_3;
+    f_sel_4_FIELD (F_FIELD _ _ _ a_lnlbra_4)=a_lnlbra_4;
 data
     T_labrow=F_LABROW [T_lab_range] T_object_set;
-    f_sel_1_LABROW (F_LABROW a_lab_rang_1 a_object_set_2)=a_lab_rang_1;
-    f_sel_2_LABROW (F_LABROW a_lab_rang_1 a_object_set_2)=a_object_set_2;
+    f_sel_1_LABROW (F_LABROW a_lab_rang_1 _)=a_lab_rang_1;
+    f_sel_2_LABROW (F_LABROW _ a_object_set_2)=a_object_set_2;
 data
     T_lnlbran=F_LNLBRAN Int [T_lab_range];
-    f_sel_1_LNLBRAN (F_LNLBRAN a_int_1 a_lab_rang_2)=a_int_1;
-    f_sel_2_LNLBRAN (F_LNLBRAN a_int_1 a_lab_rang_2)=a_lab_rang_2;
-    f_sel_lenb (F_LNLBRAN a_n a_r)=a_n;
+    f_sel_1_LNLBRAN (F_LNLBRAN a_int_1 _)=a_int_1;
+    f_sel_2_LNLBRAN (F_LNLBRAN _ a_lab_rang_2)=a_lab_rang_2;
+    f_sel_lenb (F_LNLBRAN a_n _)=a_n;
     f_ap_label::T_object_set -> T_lab_range -> T_lab_range;
     f_ap_label a_sset (F_LAB_RANGE a_lab a_pix)=
         let {
@@ -666,7 +666,7 @@ data
     c_small_figure=f_map (f_map f_c2pix) ((:) "B " ((:) "BB" []));
     c_mini_figure=f_map (f_map f_c2pix) ((:) "B" []);
     f_n_app::Int -> [t1] -> [t1];
-    f_n_app 0 a_lst=[];
+    f_n_app 0 _=[];
     f_n_app a_n a_lst=(++) a_lst (f_n_app (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_lst);
     f_n_fig::Int -> [[t1]] -> [[t1]];
     f_n_fig a_n a_fig=f_n_app a_n (f_map (f_n_app a_n) a_fig);
@@ -688,7 +688,7 @@ data
     f_concat::[[t1]] -> [t1];
     f_concat a_xs=f_foldr (++) [] a_xs;
     f_const::t1 -> t2 -> t1;
-    f_const a_x a_y=a_x;
+    f_const a_x _=a_x;
     f_digit::Char -> Bool;
     f_digit a_x=
         if (((<=) :: (Int -> Int -> Bool)) (fromEnum '0') (fromEnum a_x))
@@ -697,10 +697,10 @@ data
             False;
     f_drop::Int -> [t1] -> [t1];
     f_drop 0 a_x=a_x;
-    f_drop a_n (a_a:a_x)=f_drop (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x;
-    f_drop a_n a_x=[];
+    f_drop a_n (_:a_x)=f_drop (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x;
+    f_drop _ _=[];
     f_dropwhile::(t1 -> Bool) -> [t1] -> [t1];
-    f_dropwhile a_f []=[];
+    f_dropwhile _ []=[];
     f_dropwhile a_f (a_a:a_x)=
         if (a_f a_a)
         then (f_dropwhile a_f a_x)
@@ -711,7 +711,7 @@ data
     f_filter::(t1 -> Bool) -> [t1] -> [t1];
     f_filter a_f a_x=[a_a|a_a<-a_x,a_f a_a];
     f_foldl::(t1 -> t2 -> t1) -> t1 -> [t2] -> t1;
-    f_foldl a_op a_r []=a_r;
+    f_foldl _ a_r []=a_r;
     f_foldl a_op a_r (a_a:a_x)=
         let {
             f_strict a_f a_x=miraseq a_x (a_f a_x)
@@ -720,21 +720,21 @@ data
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
     f_foldl1 _ _ = error "f_foldl1: unexpected arguments";
     f_foldr::(t1 -> t2 -> t2) -> t2 -> [t1] -> t2;
-    f_foldr a_op a_r []=a_r;
+    f_foldr _ a_r []=a_r;
     f_foldr a_op a_r (a_a:a_x)=a_op a_a (f_foldr a_op a_r a_x);
     f_foldr1::(t1 -> t1 -> t1) -> [t1] -> t1;
-    f_foldr1 a_op (a_a:[])=a_a;
+    f_foldr1 _ (a_a:[])=a_a;
     f_foldr1 a_op (a_a:a_b:a_x)=a_op a_a (f_foldr1 a_op ((:) a_b a_x));
     f_foldr1 _ _ = error "f_foldr1: unexpected arguments";
     f_fst::(t1,t2) -> t1;
-    f_fst (a_a,a_b)=a_a;
+    f_fst (a_a,_)=a_a;
     f_id::t1 -> t1;
     f_id a_x=a_x;
     f_index::[t1] -> [Int];
     f_index a_x=
         let {
-            f_f a_n []=[];
-            f_f a_n (a_a:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
+            f_f _ []=[];
+            f_f a_n (_:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
          } in  f_f (0 :: Int) a_x;
     f_init::[t1] -> [t1];
     f_init (a_a:a_x)=
@@ -753,7 +753,7 @@ data
     f_layn::[[Char]] -> [Char];
     f_layn a_x=
         let {
-            f_f a_n []=[];
+            f_f _ []=[];
             f_f a_n (a_a:a_x)=(++) (f_rjustify (4 :: Int) (strict_show_i a_n)) ((++) ") " ((++) a_a ((++) "\n"
                 (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x))))
          } in  f_f (1 :: Int) a_x;
@@ -849,7 +849,7 @@ data
             f_g a_r (a_a:a_x)=(:) a_r (f_g (a_op a_r a_a) a_x)
          } in  f_g;
     f_snd::(t1,t2) -> t2;
-    f_snd (a_a,a_b)=a_b;
+    f_snd (_,a_b)=a_b;
     f_sort::[Int] -> [Int];
     f_sort a_x=
         let {
@@ -869,11 +869,11 @@ data
 data
     T_sys_message=F_Stdout [Char] | F_Stderr [Char] | F_Tofile [Char] [Char] | F_Closefile [Char] | F_Appendfile [Char] | F_System [Char] | F_Exit Int;
     f_take::Int -> [t1] -> [t1];
-    f_take 0 a_x=[];
+    f_take 0 _=[];
     f_take a_n (a_a:a_x)=(:) a_a (f_take (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x);
-    f_take a_n a_x=[];
+    f_take _ _=[];
     f_takewhile::(t1 -> Bool) -> [t1] -> [t1];
-    f_takewhile a_f []=[];
+    f_takewhile _ []=[];
     f_takewhile a_f (a_a:a_x)=
         if (a_f a_a)
         then ((:) a_a (f_takewhile a_f a_x))
@@ -896,15 +896,15 @@ data
             (f_until a_f a_g (a_g a_x));
     f_zip2::[t1] -> [t2] -> [(t1,t2)];
     f_zip2 (a_a:a_x) (a_b:a_y)=(:) (a_a,a_b) (f_zip2 a_x a_y);
-    f_zip2 a_x a_y=[];
+    f_zip2 _ _=[];
     f_zip3 (a_a:a_x) (a_b:a_y) (a_c:a_z)=(:) (a_a,a_b,a_c) (f_zip3 a_x a_y a_z);
-    f_zip3 a_x a_y a_z=[];
+    f_zip3 _ _ _=[];
     f_zip4 (a_a:a_w) (a_b:a_x) (a_c:a_y) (a_d:a_z)=(:) (a_a,a_b,a_c,a_d) (f_zip4 a_w a_x a_y a_z);
-    f_zip4 a_w a_x a_y a_z=[];
+    f_zip4 _ _ _ _=[];
     f_zip5 (a_a:a_v) (a_b:a_w) (a_c:a_x) (a_d:a_y) (a_e:a_z)=(:) (a_a,a_b,a_c,a_d,a_e) (f_zip5 a_v a_w a_x a_y a_z);
-    f_zip5 a_v a_w a_x a_y a_z=[];
+    f_zip5 _ _ _ _ _=[];
     f_zip6 (a_a:a_u) (a_b:a_v) (a_c:a_w) (a_d:a_x) (a_e:a_y) (a_f:a_z)=(:) (a_a,a_b,a_c,a_d,a_e,a_f) (f_zip6 a_u a_v a_w a_x a_y a_z);
-    f_zip6 a_u a_v a_w a_x a_y a_z=[];
+    f_zip6 _ _ _ _ _ _=[];
     f_zip::([t1],[t2]) -> [(t1,t2)];
     f_zip (a_x,a_y)=f_zip2 a_x a_y;
     f_main a_x=f_benchmark_main a_x;

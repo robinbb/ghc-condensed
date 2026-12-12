@@ -11,7 +11,7 @@ class Eq2 a where
  foo :: a -> a
 
 instance Eq2 Int where
- deq x y = True
+ deq _ _ = True
  foo x = x
 
 instance (Eq2 a) => Eq2 [a] where

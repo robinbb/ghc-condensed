@@ -98,7 +98,7 @@ instance (Ord a, Bits a, LargeWord a, Bits b, LargeWord b) =>
       largeBitSize ~(LargeKey lo hi) = largeBitSize lo + largeBitSize hi
 
 instance (Ord a, Bits a, LargeWord a, Bits b, LargeWord b) => Show (LargeKey a b) where
-   showsPrec p = showInt . largeWordToInteger
+   showsPrec _ = showInt . largeWordToInteger
 
 instance (Ord a, Bits a, LargeWord a, Bits b, LargeWord b) =>
    Num (LargeKey a b) where

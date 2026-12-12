@@ -11,8 +11,8 @@ import Prelude (fromInteger, fromRational, negate)
 data Either a b = Left a | Right b
 
 either :: (a -> c) -> (b -> c) -> Either a b -> c
-either f g (Left a) = f a
-either f g (Right b) = g b
+either f _ (Left a) = f a
+either _ g (Right b) = g b
 
 class Iden p where
   iden :: p a a

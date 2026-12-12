@@ -9,7 +9,7 @@ class H a where
  op1 :: a -> a -> a
 
 instance H Bool where
- op1 x y = y
+ op1 _ y = y
 
 f :: Bool -> Int -> Bool
-f x y = op1 x x
+f x _ = op1 x x

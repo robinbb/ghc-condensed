@@ -10,7 +10,7 @@ import Prelude (error)
 import GHC.IsList
 import GHC.Stack
 
-hd (c:cs) = c
+hd (c:_) = c
 hd [] = error "urk"
 
 what :: (HasCallStack) => Int

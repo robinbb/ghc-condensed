@@ -38,7 +38,7 @@ containsMatch :: (Data start, Typeable start, Data find, Typeable find) =>
 -- GHC 6.4.2 does not export typeRepKey, so we can't do the trick
 -- as efficiently, so we just give up and revert to always following
 
-containsMatch start find = Box query
+containsMatch _ _ = Box query
     where
         query a = case cast a of
                        Just y -> Hit y

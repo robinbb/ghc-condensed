@@ -29,4 +29,4 @@ runProg (Foo b) = case b of
         -- see tcfail126
 
 prog :: (MonadTrans t, Monad (t IO)) => a -> t IO ()
-prog x = error "urk"
+prog _ = error "urk"

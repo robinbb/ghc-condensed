@@ -11,4 +11,4 @@ g :: [Integer] -> Integer
 g = _ 0
 
 j :: a -> a
-j a = _
+j _a = _

@@ -15,10 +15,10 @@ instance MyShow a => MyShow [a] where
 data T = MkT
 
 instance MyShow T where
-  myshow x = "Used generic instance"
+  myshow _ = "Used generic instance"
 
 instance MyShow [T] where
-  myshow xs = "Used more specific instance"
+  myshow _ = "Used more specific instance"
 
 
 type family F a :: Type

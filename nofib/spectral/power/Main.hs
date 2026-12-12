@@ -56,8 +56,8 @@ ts = 1 :+: ts^2
 data Ps a = Pz | a :+: Ps a
 
 extract :: Int -> Ps a -> [a]
-extract 0 ps 	     = []
-extract n Pz 	     = []
+extract 0 _ 	     = []
+extract _ Pz 	     = []
 extract n (x :+: ps) = x : extract (n-1) ps
 
 deriv:: Num a => Ps a -> Ps a
@@ -70,7 +70,7 @@ takePs:: Num a => Int -> Ps a -> [a]
 x:: Num a => Ps a
 expx, sinx, cosx:: Fractional a => Ps a
 
-c .* Pz = Pz
+_ .* Pz = Pz
 c .* (f :+: fs) = c*f :+: c.*fs
 
 x = 0 :+: 1 :+: Pz
@@ -127,7 +127,7 @@ compose (f :+: fs) gs = (f :+: Pz) + gs*(compose fs gs)	--(4)
 
 revert (0 :+: fs) = rs where
 	rs = 0 :+: 1/(compose fs rs)
-revert (f0 :+: f1 :+: Pz) = -1/f1 :+: 1/f1 :+: Pz	--(5)
+revert (_ :+: f1 :+: Pz) = -1/f1 :+: 1/f1 :+: Pz	--(5)
 revert _ = error "revert: unexpected argument"
 
 deriv Pz = Pz

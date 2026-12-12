@@ -23,6 +23,6 @@ data HappyState b c = HappyState
          c)
 
 {-# NOINLINE happyFail #-}
-happyFail _ i tk st@(HappyState action) sts stk = action (-1) (-1) tk st sts ( stk)
+happyFail _ _ tk st@(HappyState action) sts stk = action (-1) (-1) tk st sts ( stk)
 
 

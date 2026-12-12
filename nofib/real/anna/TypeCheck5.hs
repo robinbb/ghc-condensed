@@ -71,14 +71,14 @@ tcTreeToEnv :: AnnExpr Naam TExpr ->
 tcTreeToEnv tree
    = t2e tree
      where
-        t2e (nodeType, node) = t2e' node
+        t2e (_, node) = t2e' node
 
-        t2e' (AVar v) = []
-        t2e' (ANum n) = []
-        t2e' (AConstr c) = []
+        t2e' (AVar _) = []
+        t2e' (ANum _) = []
+        t2e' (AConstr _) = []
         t2e' (AAp ae1 ae2) = (t2e ae1) ++ (t2e ae2)
-        t2e' (ALam cs e) = t2e e
-        t2e' (ALet rf dl me)
+        t2e' (ALam _ e) = t2e e
+        t2e' (ALet _ dl me)
            = (concat (map aFN dl)) ++ (t2e me)
         t2e' (ACase sw alts)
            = (t2e sw) ++ (concat (map (t2e . second . second) alts))
@@ -96,26 +96,26 @@ tcShowtExpr :: TExpr ->
 tcShowtExpr t
    = pretty' False t
      where
-       pretty' b (TVar tvname) = [' ', toEnum (96+(lookup tvname tvdict))]
-       pretty' b (TCons "int" []) = " int"
-       pretty' b (TCons "bool" []) = " bool"
-       pretty' b (TCons "char" []) = " char"
+       pretty' _ (TVar tvname) = [' ', toEnum (96+(lookup tvname tvdict))]
+       pretty' _ (TCons "int" []) = " int"
+       pretty' _ (TCons "bool" []) = " bool"
+       pretty' _ (TCons "char" []) = " char"
        pretty' True (TArr t1 t2)
 	   = " (" ++ (pretty' True t1) ++ " -> " ++
 	     (pretty' False t2) ++ ")"
        pretty' False (TArr t1 t2)
 	   = (pretty' True t1) ++ " -> " ++
 	     (pretty' False t2)
-       pretty' b (TCons notArrow cl)
+       pretty' _ (TCons notArrow cl)
 	   = " (" ++ notArrow ++
 	      concat (map (pretty' True) cl) ++ ")"
-       lookup tvname []
+       lookup _ []
           = panic "tcShowtExpr: Type name lookup failed"
        lookup tvname (t:ts) | t==tvname = 1
 			    | otherwise = 1 + (lookup tvname ts)
        tvdict = nub (tvdict' t)
        tvdict' (TVar t) = [t]
-       tvdict' (TCons c ts) = concat (map tvdict' ts)
+       tvdict' (TCons _ ts) = concat (map tvdict' ts)
        tvdict' (TArr t1 t2) = tvdict' t1 ++ tvdict' t2
 
 
@@ -143,8 +143,8 @@ tcCheck baseTypes ns (tdefs, expr)
         tcResult = tc (tdefs++builtInTypes)
                    (baseTypes++finalConstrTypes) finalNs expr
 
-        good (Ok x) = True
-        good (Fail x2) = False
+        good (Ok _) = True
+        good (Fail _) = False
 
         (rootSubst, _, annoTree) = f tcResult where f (Ok x) = x
                                                     f _ = error "f: unexpected argument"
@@ -155,7 +155,7 @@ tcCheck baseTypes ns (tdefs, expr)
 
         fullEnv = rootEnv ++ map f finalConstrTypes
                   where
-                     f (naam, (Scheme vs t)) = (naam, t)
+                     f (naam, (Scheme _ t)) = (naam, t)
 
         fullEnvWords = concat (map tcPretty fullEnv)
 
@@ -202,7 +202,7 @@ tcTvars_in :: TExpr ->
 tcTvars_in t = tvars_in' t []
                where
                   tvars_in' (TVar x) l = x:l
-                  tvars_in' (TCons y ts) l = foldr tvars_in' l ts
+                  tvars_in' (TCons _ ts) l = foldr tvars_in' l ts
                   tvars_in' (TArr t1 t2) l = tvars_in' t1 (tvars_in' t2 l)
 
 
@@ -317,7 +317,7 @@ tcUnify phi (TCons tcn ts, TCons tcn' ts')
    | tcn == tcn'
    = tcUnifyl phi (ts `zip` ts')
 
-tcUnify phi (t1, t2)
+tcUnify _ (t1, t2)
    = myFail
         (   "Type error in source program:\n\n"          ++
             "Cannot unify\n      "                       ++
@@ -338,7 +338,7 @@ tcUnifyl phi eqns
    = foldr unify' (Ok phi) eqns
      where
 	unify' eqn (Ok phi) = tcUnify phi eqn
-	unify' eqn (Fail m) = Fail m
+	unify' _ (Fail m) = Fail m
 
 
 
@@ -460,7 +460,7 @@ tcSub_te phi gamma = [(x, tcSub_scheme phi st) | (x, st) <- gamma]
 tcNext_name :: TypeNameSupply ->
                TVName
 
-tcNext_name ns@(f, s) = ns
+tcNext_name ns@(_, _) = ns
 
 
 
@@ -476,7 +476,7 @@ tcDeplete (f, s) = (f, tcNSSucc s)
 tcSplit :: TypeNameSupply ->
            (TypeNameSupply, TypeNameSupply)
 
-tcSplit (f, s) = ((f2, [0]), (tcNSSucc f2, [0]))
+tcSplit (f, _) = ((f2, [0]), (tcNSSucc f2, [0]))
                  where f2 = tcNSDouble f
 
 
@@ -529,7 +529,7 @@ tc :: [TypeDef] ->
       CExpr ->
       Reply TypeInfo Message
 
-tc tds gamma ns (ENum n)
+tc _ _ _ (ENum n)
    = Ok (tcId_subst, TCons "int" [], (TCons "int" [], ANum n))
 
 tc tds gamma ns (EVar x)
@@ -632,7 +632,7 @@ tccase tds gamma ns sw cs als res
 --
 tcReorder :: [Naam] -> [(Naam,b)] -> [b]
 
-tcReorder []     uol =  []
+tcReorder []     _ =  []
 tcReorder (k:ks) uol
    = (utLookupDef uol k
         (myFail
@@ -645,14 +645,14 @@ tcReorder (k:ks) uol
 -- Projection functions and similar rubbish.
 tcDeOksel (Ok x) = x
 tcDeOksel (Fail m) = panic ("tcDeOkSel: " ++ m)
-tcOk13sel (Ok (a, b, c)) = a
+tcOk13sel (Ok (a, _, _)) = a
 tcOk13sel (Fail m) = panic ("tcOk13sel: " ++ m)
-tcOk23sel (Ok (a, b, c)) = b
+tcOk23sel (Ok (_, b, _)) = b
 tcOk23sel (Fail m) = panic ("tcOk23sel: " ++ m)
-tcOk33sel (Ok (a, b, c)) = c
+tcOk33sel (Ok (_, _, c)) = c
 tcOk33sel (Fail m) = panic ("tcOk33sel: " ++ m)
-tcK31sel (a, b, c) = a
-tcK33 (a,b,c) = c
+tcK31sel (a, _, _) = a
+tcK33 (_,_,c) = c
 
 
 
@@ -676,7 +676,7 @@ tccase1 tds gamma ns sw reOals reOres newTVs tdInUse
      where
         rhsGammas = tcGetAllGammas newTVs (tcK33 tdInUse) reOals
         rhsTcs = rhsTc1 ns1 rhsGammas reOres
-        rhsTc1 nsl []     []     = []
+        rhsTc1 _ []     []     = []
         rhsTc1 nsl (g:gs) (r:rs)
            = tc tds (g++gamma) nsl1 r : rhsTc1 nsl2 gs rs
              where (nsl1, nsl2) = tcSplit nsl
@@ -725,7 +725,7 @@ tccase3 :: [TypeDef] ->                    -- tds
            Reply TypeInfo Message
 
 tccase3 tds gamma ns sw reOals newTVs tdInUse rhsTcs
-        phi_1_to_n tau_1_to_n phi_rhs
+        phi_1_to_n _ phi_rhs
 -- make up substitutions for each of the unknown tvars
 -- merge the substitutions into one
 -- apply the substitution to the typedef's signature to get the
@@ -765,7 +765,7 @@ tcUnifySet :: Subst ->
               [TExpr] ->
               Reply Subst Message
 
-tcUnifySet sub (e1:[]) = Ok sub
+tcUnifySet sub (_:[]) = Ok sub
 tcUnifySet sub (e1:e2:[])
    = tcUnify sub (e1, e2)
 tcUnifySet sub (e1:e2:e3:es)
@@ -781,7 +781,7 @@ tcNewTypeVars :: TypeDef ->
                  TypeNameSupply ->
                  AList Naam TVName
 
-tcNewTypeVars (t, vl, c) ns = zip vl (tcName_sequence ns)
+tcNewTypeVars (_, vl, _) ns = zip vl (tcName_sequence ns)
 
 
 
@@ -792,7 +792,7 @@ tcGetGammaN :: AList Naam TVName ->
                [Naam] ->
                AList Naam TypeScheme
 
-tcGetGammaN tvl (cname, cal) cparams
+tcGetGammaN tvl (_, cal) cparams
    = zip cparams (map (Scheme [] . tcTDefSubst tvl) cal)
 
 
@@ -821,7 +821,7 @@ tcGetAllGammas :: AList Naam TVName ->
                   [[Naam]] ->
                   [AList Naam TypeScheme]
 
-tcGetAllGammas tvl []           [] = []
+tcGetAllGammas _ []           [] = []
 -- note param lists cparamss must be ordered in
 -- accordance with calts
 tcGetAllGammas tvl (calt:calts) (cparams:cparamss) =
@@ -862,7 +862,7 @@ tcl :: [TypeDef] ->
        [CExpr]       ->
        Reply (Subst, [TExpr], [AnnExpr Naam TExpr]) Message
 
-tcl tds gamma ns []
+tcl _ _ _ []
    = Ok (tcId_subst, [], [])
 tcl tds gamma ns (e:es)
    = tcl1 tds gamma ns0 es (tc tds gamma ns1 e)
@@ -872,14 +872,14 @@ tcl tds gamma ns (e:es)
 
 -- ======================================================--
 --
-tcl1 tds gamma ns es (Fail m) = Fail m
+tcl1 _ _ _ _ (Fail m) = Fail m
 tcl1 tds gamma ns es (Ok (phi, t, annotatedE))
    = tcl2 phi t (tcl tds (tcSub_te phi gamma) ns es) annotatedE
 
 
 -- ======================================================--
 --
-tcl2 phi t (Fail m) annotatedE = Fail m
+tcl2 _ _ (Fail m) _ = Fail m
 tcl2 phi t (Ok (psi, ts, annotatedEs)) annotatedE
    = Ok (psi `tcScomp` phi, (tcSub_type psi t):ts,
          annotatedE:annotatedEs)
@@ -897,7 +897,7 @@ tcvar :: [TypeDef] ->
          Naam        ->
          Reply TypeInfo Message
 
-tcvar tds gamma ns x = Ok (tcId_subst, finalType, (finalType, AVar x))
+tcvar _ gamma ns x = Ok (tcId_subst, finalType, (finalType, AVar x))
                        where
                           scheme = tcCharVal gamma x
                           finalType = tcNewinstance ns scheme
@@ -944,7 +944,7 @@ tcap tds gamma ns e1 e2 = tcap1 tvn (tcl tds gamma ns' [e1, e2])
 
 -- ======================================================--
 --
-tcap1 tvn (Fail m)
+tcap1 _ (Fail m)
    = Fail m
 tcap1 tvn (Ok (phi, [t1, t2], [ae1, ae2]))
    = tcap2 tvn (tcUnify phi (t1, t2 `TArr` (TVar tvn))) [ae1, ae2]
@@ -953,7 +953,7 @@ tcap1 _ _ = error "tcap1: unexpected arguments"
 
 -- ======================================================--
 --
-tcap2 tvn (Fail m) [ae1, ae2]
+tcap2 _ (Fail m) [_, _]
    = Fail m
 tcap2 tvn (Ok phi) [ae1, ae2]
    = Ok (phi, finalType, (finalType, AAp ae1 ae2))
@@ -984,7 +984,7 @@ tclambda tds gamma ns x e = tclambda1 tvn x (tc tds gamma' ns' e)
 
 -- ======================================================--
 --
-tclambda1 tvn x (Fail m) = Fail m
+tclambda1 _ _ (Fail m) = Fail m
 
 tclambda1 tvn x (Ok (phi, t, annotatedE)) =
    Ok (phi, finalType, (finalType, ALam [x] annotatedE))
@@ -1020,7 +1020,7 @@ tclet tds gamma ns xs es e
 
 -- ======================================================--
 --
-tclet1 tds gamma ns xs e (Fail m) = Fail m
+tclet1 _ _ _ _ _ (Fail m) = Fail m
 
 tclet1 tds gamma ns xs e (Ok (phi, ts, rhsAnnExprs))
    = tclet2 phi xs False (tc tds gamma'' ns1 e) rhsAnnExprs
@@ -1032,7 +1032,7 @@ tclet1 tds gamma ns xs e (Ok (phi, ts, rhsAnnExprs))
 
 -- ======================================================--
 --
-tclet2 phi xs recFlag (Fail m) rhsAnnExprs = Fail m
+tclet2 _ _ _ (Fail m) _ = Fail m
 
 tclet2 phi xs recFlag (Ok (phi', t, annotatedE)) rhsAnnExprs
    = Ok (phi' `tcScomp` phi, t, (t, ALet recFlag (zip xs rhsAnnExprs) annotatedE))
@@ -1093,7 +1093,7 @@ tcNew_bvars xs ns = map tcNew_bvar (xs `zip` (tcName_sequence ns))
 
 -- ======================================================--
 --
-tcletrec1 tds gamma ns xs nbvs e (Fail m) = (Fail m)
+tcletrec1 _ _ _ _ _ _ (Fail m) = (Fail m)
 
 tcletrec1 tds gamma ns xs nbvs e (Ok (phi, ts, rhsAnnExprs))
    = tcletrec2 tds gamma' ns xs nbvs' e (tcUnifyl phi (ts `zip` ts')) rhsAnnExprs
@@ -1105,13 +1105,13 @@ tcletrec1 tds gamma ns xs nbvs e (Ok (phi, ts, rhsAnnExprs))
 
 -- ======================================================--
 --
-tcOld_bvar (x, Scheme [] t) = t
+tcOld_bvar (_, Scheme [] t) = t
 tcOld_bvar _ = error "tcOld_bvar: unexpected argument"
 
 
 -- ======================================================--
 --
-tcletrec2 tds gamma ns xs nbvs e (Fail m) rhsAnnExprs = (Fail m)
+tcletrec2 _ _ _ _ _ _ (Fail m) _ = (Fail m)
 
 tcletrec2 tds gamma ns xs nbvs e (Ok phi) rhsAnnExprs
    = tclet2 phi xs True (tc tds gamma'' ns1 e) rhsAnnExprs

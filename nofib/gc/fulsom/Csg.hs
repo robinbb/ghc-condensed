@@ -44,9 +44,9 @@ calc (Matrix a mat) rgb xyz
       xyz'         = mat4x1 mat xyz
       (ans,newc'',newr,prune) = calc a rgb xyz'
 
-calc (Object X) rgb (x,y,z) = (x,no,rgb,False)
-calc (Object Y) rgb (x,y,z) = (y,no,rgb,False)
-calc (Object Z) rgb (x,y,z) = (z,no,rgb,False)
+calc (Object X) rgb (x,_,_) = (x,no,rgb,False)
+calc (Object Y) rgb (_,y,_) = (y,no,rgb,False)
+calc (Object Z) rgb (_,_,z) = (z,no,rgb,False)
 
 calc (Object (Plane a b c d)) rgb xyz
     = (ans,(no),rgb,False)
@@ -122,7 +122,7 @@ calc (Comp a) rgb xyz
       m2  = ( 0,-1, 0, 0)
       m3  = ( 0, 0,-1, 0)
 
-calc (Colour c a) rgb xyz
+calc (Colour c a) _ xyz
     = (ans,newc,c,bool)
      where
       newc = if bool then (Colour c newc') else (no)

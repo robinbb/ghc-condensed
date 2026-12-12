@@ -10,4 +10,4 @@ import Data.Ord (Ord((>)))
 import Text.Show (Show)
 
 f :: (Show a) => a -> _ -> Bool
-f x y = x>x
+f x _y = x>x

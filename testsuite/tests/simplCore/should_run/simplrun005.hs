@@ -42,9 +42,9 @@ instance Num Nat where
   fromInteger n        =  S (fromInteger (n - 1))
   Z + n                =  n
   S m + n              =  S (m + n)
-  Z * n                =  Z
+  Z * _                =  Z
   S m * n              =  (m * n) + n
-  Z - n                =  Z
+  Z - _                =  Z
   S m - Z              =  S m
   S m - S n            =  m - n
   abs = error "abs: not implemented"

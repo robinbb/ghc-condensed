@@ -75,7 +75,7 @@ toDynPair :: DynamicSilly -> DynamicSilly -> DynamicSilly
 toDynPair = DPairSilly
 
 dynFstSilly :: DynamicSilly -> Maybe DynamicSilly
-dynFstSilly (DPairSilly x1 x2) = Just x1
+dynFstSilly (DPairSilly x1 _) = Just x1
 dynFstSilly _             = Nothing
 
 eval :: Term -> DynamicSilly
@@ -145,7 +145,7 @@ data AppResultNoKind t where
 
 dynFstNoKind :: Dynamic -> Maybe Dynamic
 dynFstNoKind (Dyn rpab x)
-  = do  AppNoKind rpa rb  <- splitAppNoKind rpab
+  = do  AppNoKind rpa _  <- splitAppNoKind rpab
         AppNoKind rp  ra  <- splitAppNoKind rpa
         Refl        <- eqT rp (typeRep :: TypeRep (,))
         return (Dyn ra (fst x))
@@ -171,7 +171,7 @@ data AppResult (t :: k) where
 dynFst :: Dynamic -> Maybe Dynamic
 dynFst (Dyn (rpab :: TypeRep pab) (x :: pab))
 
-  = do  App (rpa  :: TypeRep pa ) (rb :: TypeRep b)  <- splitApp rpab
+  = do  App (rpa  :: TypeRep pa ) (_ :: TypeRep b)  <- splitApp rpab
             --  introduces kind |k2|, and types |pa :: k2 -> Type|, |b :: k2|
 
         App (rp   :: TypeRep p  ) (ra :: TypeRep a)  <- splitApp rpa
@@ -228,7 +228,7 @@ lookup tr1 (Node (Dyn tr2 v) left right) =
     LT  -> lookup tr1 left
     EQ  -> castR tr2 tr1 v   --  know this cast will succeed
     GT  -> lookup tr1 right
-lookup tr1 Empty = Nothing
+lookup _ Empty = Nothing
 
 cmpT :: TypeRep a -> TypeRep b -> OrderingT a b
   --  definition is primitive

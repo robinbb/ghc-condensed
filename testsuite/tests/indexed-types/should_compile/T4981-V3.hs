@@ -33,7 +33,7 @@ joinPatches = id
 cleverNamedResolve :: (Conflict (OnPrim p)
                       ,PrimOf (OnPrim p) ~ WithName (PrimOf p))
                    => p -> FL (OnPrim p) -> WithName (PrimOf p)
-cleverNamedResolve x = resolveConflicts . joinPatches
+cleverNamedResolve _ = resolveConflicts . joinPatches
 -- I added the parameter 'x' to make the signature unambiguous
 -- I don't think that ambiguity is essential to the original problem
 

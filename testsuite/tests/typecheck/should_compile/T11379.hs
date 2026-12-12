@@ -27,7 +27,7 @@ class (Typeable t) => Transformer t a | t -> a where
 data  EL l a = forall l'. EL (l' a) (l' a -> l a)
 
 transform' :: (Transformer t a) => t -> EL l a -> EL l a
-transform' t (EL l det) = undefined
+transform' _ (EL _ _) = undefined
 
 data MultiToggleS ts l a = MultiToggleS (l a) ts
                          deriving (Read, Show)

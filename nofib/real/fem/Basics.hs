@@ -29,7 +29,7 @@ showlj, showrj :: (Show a) => Int -> a -> [Char]
 
 rep :: Int -> a -> [a]
 
-rep 0 x = []
+rep 0 _ = []
 rep n x = x : (rep (n-1) x)
 
 showrj l x

@@ -35,7 +35,7 @@ succeed value tokens = [(value, tokens)]
 -- accepts the language { token | p(token) }
 
 satisfy :: (alpha -> Bool) -> Parser alpha alpha
-satisfy p [] = []
+satisfy _ [] = []
 satisfy p (token:tokens) | p token = succeed token tokens
 			 | otherwise = []
 
@@ -59,13 +59,13 @@ thn p1 p2 =
 thnx :: Parser alpha beta -> Parser alpha gamma -> Parser alpha beta
 thnx p1 p2 =
 	concat
-	. map (\ (v1, tokens1) -> map (\ (v2, tokens2) -> (v1, tokens2)) (p2 tokens1))
+	. map (\ (v1, tokens1) -> map (\ (_, tokens2) -> (v1, tokens2)) (p2 tokens1))
 	. p1
 
 xthn :: Parser alpha beta -> Parser alpha gamma -> Parser alpha gamma
 xthn p1 p2 =
 	concat
-	. map (\ (v1, tokens1) -> map (\ (v2, tokens2) -> (v2, tokens2)) (p2 tokens1))
+	. map (\ (_, tokens1) -> map (\ (v2, tokens2) -> (v2, tokens2)) (p2 tokens1))
 	. p1
 
 
@@ -105,4 +105,4 @@ opt p = (p `using` \x -> [x]) `alt` succeed []
 -- followedBy p1 p2 recognizes L(p1) if followed by a word in L (p2)
 
 followedBy :: Parser a b -> Parser a c -> Parser a b
-followedBy p q tks = [(v, rest) | (v, rest) <- p tks, x <- q rest]
+followedBy p q tks = [(v, rest) | (v, rest) <- p tks, _ <- q rest]

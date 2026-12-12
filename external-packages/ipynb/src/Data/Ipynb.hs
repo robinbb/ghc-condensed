@@ -234,7 +234,7 @@ instance FromJSON (Cell NbV3) where
 instance ToJSON (Cell NbV4) where
  toJSON c = object $
    ("metadata" .= cellMetadata c) :
-   maybe [] (\x -> ["id" .= cellId c]) (cellId c) ++
+   maybe [] (\_ -> ["id" .= cellId c]) (cellId c) ++
    maybe [] (\x -> ["attachments" .= x]) (cellAttachments c) ++
    case cellType c of
      Markdown -> [ "cell_type" .= ("markdown" :: Text)

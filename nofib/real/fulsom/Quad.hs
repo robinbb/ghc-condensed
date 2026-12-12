@@ -24,7 +24,7 @@ import Prelude (error)
 
 quadoct o = qo o Q_Empty
 
-qo (o        ) q@(Q_Full t) = q
+qo (_        ) q@(Q_Full _) = q
 qo (O_Empty  ) (q         ) = q
 qo (O_Sub s l) (Q_Empty   ) = Q_Sub s z
                    where
@@ -36,7 +36,7 @@ qo (O_Sub s l) (Q_Empty   ) = Q_Sub s z
                            qo (l3) (qo (l2) Q_Empty) ,
                            qo (l5) (qo (l4) Q_Empty) ,
                            qo (l7) (qo (l6) Q_Empty) ]
-qo (O_Sub s l) (Q_Sub t k) = Q_Sub t z
+qo (O_Sub _ l) (Q_Sub t k) = Q_Sub t z
                    where
                      (l0, ll1) = case l of { l0:ll1 -> (l0, ll1); _ -> error "qo: unexpected value" }   ; (l1, ll2) = case ll1 of { l1:ll2 -> (l1, ll2); _ -> error "qo: unexpected value" }
                      (l2, ll3) = case ll2 of { l2:ll3 -> (l2, ll3); _ -> error "qo: unexpected value" } ; (l3, ll4) = case ll3 of { l3:ll4 -> (l3, ll4); _ -> error "qo: unexpected value" }
@@ -48,12 +48,12 @@ qo (O_Sub s l) (Q_Sub t k) = Q_Sub t z
                            qo (l3) (qo (l2) (k1)) ,
                            qo (l5) (qo (l4) (k2)) ,
                            qo (l7) (qo (l6) (k3)) ]
-qo o@(O_Full s) (Q_Sub t k) = Q_Sub t z
+qo o@(O_Full _) (Q_Sub t k) = Q_Sub t z
                    where
                      (k0, kk1) = case k of { k0:kk1 -> (k0, kk1); _ -> error "qo: unexpected value" }   ; (k1, kk2) = case kk1 of { k1:kk2 -> (k1, kk2); _ -> error "qo: unexpected value" }
                      (k2, kk3) = case kk2 of { k2:kk3 -> (k2, kk3); _ -> error "qo: unexpected value" } ; k3 = case kk3 of { k3:_ -> k3; _ -> error "qo: unexpected value" }
                      z = [ qo o (k0) , qo o (k1) ,
                            qo o (k2) , qo o (k3) ]
-qo (O_Full s ) (q         ) = Q_Full s
+qo (O_Full s ) (_         ) = Q_Full s
 qo _ _ = error "qo: unexpected arguments"
 

@@ -195,9 +195,11 @@ which is how you go from a RdrName to a Name
 
 data NameMaker
   = LamMk       -- Lambdas
-      Bool      -- True <=> report unused bindings
-                --   (even if True, the warning only comes out
-                --    if -Wunused-matches is on)
+      Bool      -- True <=> report unused bindings, which are
+                --   errors (False at the GHCi prompt, in a pattern
+                --   quote and for the fields a record wildcard binds);
+                --   derived code is exempt through the local
+                --   environment, see newPatName
 
   | LetMk       -- Let bindings, incl top level
                 -- Do *not* check for unused bindings
@@ -236,7 +238,8 @@ newPatName (LamMk report_unused) rdr_name
   = CpsRn (\ thing_inside ->
         do { name <- newLocalBndrRn rdr_name
            ; (res, fvs) <- bindLocalNames [name] (thing_inside name)
-           ; when report_unused $ warnUnusedMatches [name] fvs
+           ; derived <- lclEnvInDerivedCode <$> getLclEnv
+           ; when (report_unused && not derived) $ warnUnusedMatches [name] fvs
            ; return (res, name `delFN` fvs) })
 
 newPatName (LetMk is_top fix_env) rdr_name

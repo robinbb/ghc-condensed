@@ -34,6 +34,6 @@ main =
         byteString <- BL.readFile filename
         let wordsList = BL.unpack byteString
         -- wordsList is supposed to be lazy (bufferized)
-        let bytesCount = fold_tailrec (\acc word -> acc + 1) 0 wordsList
+        let bytesCount = fold_tailrec (\acc _ -> acc + 1) 0 wordsList
         print ("Total bytes in " ++ filename ++ ": " 
                ++ (show bytesCount))

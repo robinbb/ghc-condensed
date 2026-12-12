@@ -63,7 +63,7 @@ f1 :: F1
 f1 x1 x2 x3 x4 x5 x6 = (I8# x1, F# x2, W16# x3, D# x4, W32# x5, W8# x6)
 
 f1a :: Word8# -> F1
-f1a x0 x1 x2 x3 x4 x5 x6 = (I8# x1, F# x2, W16# x3, D# x4, W32# x5, W8# x0)
+f1a x0 x1 x2 x3 x4 x5 _ = (I8# x1, F# x2, W16# x3, D# x4, W32# x5, W8# x0)
 
 f1a_app :: (Word8# -> F1) -> F1
 f1a_app f = f (wordToWord8# 77##)

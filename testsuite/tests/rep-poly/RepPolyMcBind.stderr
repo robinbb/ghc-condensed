@@ -9,7 +9,7 @@ RepPolyMcBind.hs:28:16: error: [GHC-55287]
         • ma
       Cannot unify ‘rep’ with the type variable ‘rep0’
       because the former is not a concrete ‘RuntimeRep’.
-    • In a stmt of a monad comprehension: x <- undefined :: ma
-      In the expression: [() | x <- undefined :: ma]
-      In an equation for ‘foo’: foo _ = [() | x <- undefined :: ma]
+    • In a stmt of a monad comprehension: _x <- undefined :: ma
+      In the expression: [() | _x <- undefined :: ma]
+      In an equation for ‘foo’: foo _ = [() | _x <- undefined :: ma]
 

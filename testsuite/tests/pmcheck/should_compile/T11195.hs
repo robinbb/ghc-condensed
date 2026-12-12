@@ -61,7 +61,7 @@ matchAxiom = undefined
 checkAxInstCo = undefined
 
 isAxiomCo_maybe :: Coercion -> Maybe (SymFlag, CoAxiomRule, [Coercion])
-isAxiomCo_maybe co1 = undefined
+isAxiomCo_maybe _ = undefined
 
 isCohLeft_maybe = undefined
 isCohRight_maybe = undefined
@@ -71,52 +71,52 @@ opt_transList :: InScopeSet -> [NormalCo] -> [NormalCo] -> [NormalCo]
 opt_transList is = zipWith (opt_trans is)
 
 opt_trans_rule :: InScopeSet -> NormalNonIdCo -> NormalNonIdCo -> Maybe NormalCo
-opt_trans_rule is in_co1@(SelCo sel1 co1) in_co2@(SelCo sel2 co2)
+opt_trans_rule _ (SelCo sel1 co1) (SelCo sel2 co2)
   | sel1 == sel2
   , co1 `compatible_co` co2 = undefined
 
-opt_trans_rule is in_co1@(LRCo d1 co1) in_co2@(LRCo d2 co2)
+opt_trans_rule _ (LRCo d1 co1) (LRCo d2 co2)
   | d1 == d2
   , co1 `compatible_co` co2 = undefined
 
 -- Push transitivity inside instantiation
-opt_trans_rule is in_co1@(InstCo co1 ty1) in_co2@(InstCo co2 ty2)
+opt_trans_rule _ (InstCo co1 ty1) (InstCo co2 ty2)
   | ty1 `eqCoercion` ty2
   , co1 `compatible_co` co2 = undefined
 
-opt_trans_rule is (UnivCo { uco_prov = p1 })
+opt_trans_rule _ (UnivCo { uco_prov = p1 })
                   (UnivCo { uco_prov = p2 })
   | p1 == p2 = undefined
     -- if the provenances are different, opt'ing will be very confusing
 
 -- Push transitivity down through matching top-level constructors.
-opt_trans_rule is in_co1@(TyConAppCo r1 tc1 cos1)
-                  in_co2@(TyConAppCo r2 tc2 cos2)
+opt_trans_rule _ (TyConAppCo _ tc1 _)
+                  (TyConAppCo _ tc2 _)
   | tc1 == tc2 = undefined
 
-opt_trans_rule is in_co1@(AppCo co1a co1b) in_co2@(AppCo co2a co2b)
+opt_trans_rule _ (AppCo _ _) (AppCo _ _)
   = undefined
 
 -- Eta rules
-opt_trans_rule is co1@(TyConAppCo r tc cos1) co2
-  | Just cos2 <- etaTyConAppCo_maybe tc co2 = undefined
+opt_trans_rule _ (TyConAppCo _ tc _) co2
+  | Just _ <- etaTyConAppCo_maybe tc co2 = undefined
 
-opt_trans_rule is co1 co2@(TyConAppCo r tc cos2)
-  | Just cos1 <- etaTyConAppCo_maybe tc co1 = undefined
+opt_trans_rule _ co1 (TyConAppCo _ tc _)
+  | Just _ <- etaTyConAppCo_maybe tc co1 = undefined
 
-opt_trans_rule is co1@(AppCo co1a co1b) co2
-  | Just (co2a,co2b) <- etaAppCo_maybe co2 = undefined
+opt_trans_rule _ (AppCo _ _) co2
+  | Just (_,_) <- etaAppCo_maybe co2 = undefined
 
-opt_trans_rule is co1 co2@(AppCo co2a co2b)
-  | Just (co1a,co1b) <- etaAppCo_maybe co1 = undefined
+opt_trans_rule _ co1 (AppCo _ _)
+  | Just (_,_) <- etaAppCo_maybe co1 = undefined
 
 -- Push transitivity inside forall
-opt_trans_rule is co1 co2
-  | ForAllCo tv1 vl1 vr1 eta1 r1 <- co1
-  , Just (tv2,vl2,vr2,eta2,r2) <- etaForAllCo_maybe co2 = undefined
+opt_trans_rule _ co1 co2
+  | ForAllCo _ _ _ _ _ <- co1
+  , Just (_,_,_,_,_) <- etaForAllCo_maybe co2 = undefined
 
-  | ForAllCo tv2 vl2 vr1 eta2 r2 <- co2
-  , Just (tv1,vl1,vr2,eta1,r1) <- etaForAllCo_maybe co1 = undefined
+  | ForAllCo _ _ _ _ _ <- co2
+  , Just (_,_,_,_,_) <- etaForAllCo_maybe co1 = undefined
 
 -- Push transitivity inside axioms
 opt_trans_rule is co1 co2
@@ -167,14 +167,14 @@ opt_trans_rule is co1 co2
   , let newAxInst = AxiomCo axr (opt_transList is cos1 cos2)
   = Just newAxInst
 
-opt_trans_rule is co1 co2
-  | Just (lco, lh) <- isCohRight_maybe co1
-  , Just (rco, rh) <- isCohLeft_maybe co2
+opt_trans_rule _ co1 co2
+  | Just (_, lh) <- isCohRight_maybe co1
+  , Just (_, rh) <- isCohLeft_maybe co2
   , (coercionType lh) `eqType` (coercionType rh)
   = undefined
 
 opt_trans_rule _ co1 co2        -- Identity rule
-  | (Pair ty1 _, r) <- coercionKindRole co1
+  | (Pair ty1 _, _) <- coercionKindRole co1
   , Pair _ ty2 <- coercionKind co2
   , ty1 `eqType` ty2
   = undefined

@@ -18,7 +18,7 @@ f :: (Int -> Int) -> Int
 {-# NOINLINE f #-}
 f g = g 4
 {-# RULES
-  "f" forall w. f (\v->w) = w
+  "f" forall w. f (\_->w) = w
  #-}
 
 h = f id

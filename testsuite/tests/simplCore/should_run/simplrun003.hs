@@ -28,4 +28,4 @@ g x = case f x of
 --                        t     -- WRONG
 --                      else (# b,a #)
 
-main = case g 2 of (# a,b #) -> print a
+main = case g 2 of (# a,_ #) -> print a

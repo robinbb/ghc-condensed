@@ -246,7 +246,7 @@ match x = PatternMatch
     AlgConstr n   -> variant (n - 1)  -- n >= 1.
     IntConstr i   -> coarbitrary i
     FloatConstr d -> coarbitrary d
-    CharConstr s  -> nonBottomError "match: Encountered CharConstr."
+    CharConstr _  -> nonBottomError "match: Encountered CharConstr."
 
   more :: forall a. Data a => a -> Seq PatternMatch
   more = gmapQr (<|) Seq.empty match

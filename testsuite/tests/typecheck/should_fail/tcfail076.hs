@@ -17,7 +17,7 @@ data ContT m a          =  KContT (forall res. (a -> m res) -> m res)
 unKContT (KContT x)     =  x
 
 callcc                  :: ((a -> ContT m b) -> ContT m a) -> ContT m a
-callcc f                =  KContT (\cont -> unKContT (f (\a -> KContT (\cont' -> cont a))) cont)
+callcc f                =  KContT (\cont -> unKContT (f (\a -> KContT (\_cont' -> cont a))) cont)
 
 {-
 `ContT' is a continuation monad transformer. Note that we locally

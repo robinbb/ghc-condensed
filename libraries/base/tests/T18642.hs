@@ -25,10 +25,10 @@ thingy2 :: [[[Int]]]
 thingy2 = [ [[1],[2]], [[3], [2..10^7+1]]]
 
 main = do
-  htr : ttr <- pure $ transpose thingy
+  htr : _ <- pure $ transpose thingy
   print $ even $ foldl' (+) 0 . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) $ htr
 
-  htr2 : ttr2 <- pure $ transpose thingy2
+  _ : ttr2 <- pure $ transpose thingy2
   print $ even $ foldl' (+) 0 . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) . (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ ttr2
 
   maxLiveBytes <- max_live_bytes <$> getRTSStats

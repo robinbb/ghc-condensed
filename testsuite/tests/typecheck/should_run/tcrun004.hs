@@ -38,7 +38,7 @@ data Sphere =
           Double                        -- phong specular exponent
 
 intersectLineSphere :: Sphere -> Line -> [Coordinate3D]
-intersectLineSphere sp line = []
+intersectLineSphere _ _ = []
 
 instance PictureObject Sphere where
          intersectLineObject = intersectLineSphere
@@ -54,7 +54,7 @@ data Cube =
    deriving (Eq, Show)
 
 intersectLineCube :: Cube -> Line -> [Coordinate3D]
-intersectLineCube cube line = []
+intersectLineCube _ _ = []
 
 instance PictureObject Cube where
          intersectLineObject = intersectLineCube

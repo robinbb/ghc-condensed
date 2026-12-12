@@ -15,16 +15,16 @@ aDecl = [d|
 
 aPattern :: PatQ
 aPattern = [p|
-    [ aCrazyLongVariableName
+    [ _aCrazyLongVariableName
     , _unused
-    , (y, z)
+    , (_y, _z)
     , ( $aNumberPattern, "hello")
     ]
   |]
 
 aNumberPattern :: PatQ
 aNumberPattern = [p|
-    w@v@4.5
+    _w@_v@4.5
   |]
 
 anExpression, anExpression2 :: ExpQ

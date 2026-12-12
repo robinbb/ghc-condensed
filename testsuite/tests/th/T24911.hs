@@ -3,7 +3,7 @@ module T24911 where
 
 $([d| infixl 4 data ###
       (###) :: a -> a -> a
-      x ### y = x
+      x ### _y = x
 
       infixl 4 type ###
       type (###) :: a -> a -> a

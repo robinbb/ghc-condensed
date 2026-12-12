@@ -10,5 +10,5 @@ data T a where
 type family F a
 
 bar :: a -> T (F a) -> ()
-bar x T = ()
+bar _ T = ()
 

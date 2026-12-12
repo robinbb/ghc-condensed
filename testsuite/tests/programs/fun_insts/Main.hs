@@ -17,13 +17,13 @@ instance (Eq a, Eq b) => Eq (a->b) where
  
 
 instance Show (a->b) where
-  show f = "<<function>>"
+  show _ = "<<function>>"
 
 instance (Num a, Num b) => Num (a->b) where
     f + g    = \x -> f x + g x
     negate f = \x -> - (f x)
     f * g    = \x -> f x * g x
-    fromInteger n = \x -> fromInteger n
+    fromInteger n = \_ -> fromInteger n
     abs = error "abs: not implemented"
     signum = error "signum: not implemented"
 

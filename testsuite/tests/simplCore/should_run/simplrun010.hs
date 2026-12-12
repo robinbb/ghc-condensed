@@ -261,7 +261,7 @@ f20 v1 v2 =
             let v9 = prelude_LAMBDA22 v257 v258
             in case v9 of
                    [] -> v1
-                   (:) v10 v11 ->
+                   (:) _ _ ->
                        prelude_error
                          (skipCAF realWorld# (str_ "Prelude.read: ambiguous parse"))
 
@@ -288,7 +288,7 @@ f38 v1 v2 =
                     system_IO_stdout
                     v350
                     (typeRealWorld v2)) of
-                ( v7  , v8  ) -> f38 v351 v7
+                ( v7  , _  ) -> f38 v351 v7
 
 main_generated v1 =
     case (system_Environment_getArgs (typeRealWorld v1)) of
@@ -337,8 +337,8 @@ main_generated v1 =
                                                             system_IO_stdout
                                                             v11
                                                             (typeRealWorld (typeRealWorld v3))) of
-                                                        ( v7  , v8  ) -> f38 v12 v7
-                                        (:) v15 v16 -> prelude_IO_Monad_fail41 v3
+                                                        ( v7  , _  ) -> f38 v12 v7
+                                        (:) _ _ -> prelude_IO_Monad_fail41 v3
                                 [] -> prelude_IO_Monad_fail41 v3
                         [] -> prelude_IO_Monad_fail41 v3
                 [] -> prelude_IO_Monad_fail41 v3

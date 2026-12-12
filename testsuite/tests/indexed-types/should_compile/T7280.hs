@@ -14,5 +14,5 @@ class MVector (Mutable v) a => Vector v a where
 
 data Chunk v s a = Chunk (forall m. (Monad m, Vector v a) => Mutable v s a -> m ())
 
-vstep (v:vs) = Chunk (\mv -> copy mv v)
+vstep (v:_) = Chunk (\mv -> copy mv v)
 vstep _ = error "vstep: unexpected argument"

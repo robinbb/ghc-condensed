@@ -27,7 +27,7 @@ f = (1 +) . unsafePerformIO $ do
 
 main :: IO ()
 main = do
-    evaluate f `catch` \(SomeException e) -> return 0
+    evaluate f `catch` \(SomeException _) -> return 0
     -- the evaluation of 'x' is now suspended at point X
     tid <- mask_ $ forkIO (evaluate f >> return ())
     killThread tid

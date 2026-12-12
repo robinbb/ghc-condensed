@@ -211,7 +211,7 @@ partialSortByBounds cmp a k l u
  isort = introsort cmp a
  {-# INLINE [1] isort #-}
  len = u - l
- go 0 l m n = H.partialSortByBounds cmp a (m - l) l u
+ go 0 l m _ = H.partialSortByBounds cmp a (m - l) l u
  go n l m u
    | l == m    = return ()
    | otherwise = do O.sort3ByIndex cmp a c l (u-1)

@@ -35,4 +35,4 @@ class (Category (Source f), Category (Target f)) => NewFunctor (f :: s -> t) whe
 
 newmapVis :: NewFunctor f => forall source -> source ~ Source f
           => forall target -> target ~ Target f => source a a' -> target (f a) (f a')
-newmapVis source = undefined
+newmapVis _ = undefined

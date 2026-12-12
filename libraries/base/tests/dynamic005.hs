@@ -12,7 +12,7 @@ import Prelude (Num((-)))
 import Data.Typeable
 
 f :: Typeable a => Int -> a -> [TypeRep]
-f 0 a = []
+f 0 _ = []
 f n a = typeOf a : f (n-1) [a]
 
 -- pointwise compare 1000x1000 different TypeReps, there should be no equalities

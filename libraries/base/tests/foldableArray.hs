@@ -32,8 +32,8 @@ goodArrays = map makeArray goodLists
 
 
 strictCons x y = x + 10*y
-rightLazyCons x y = x
-leftLazyCons x y = y
+rightLazyCons x _ = x
+leftLazyCons _ y = y
 
 conses :: [Integer -> Integer -> Integer]
 conses = [(+), strictCons, rightLazyCons, leftLazyCons]

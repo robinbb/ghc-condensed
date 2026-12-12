@@ -343,7 +343,7 @@ newestEntry identifier = do
       Next entry next -> return $ Just (decode' identifier (lastEntry entry next))
       Fail msg        -> error $ "Data.Acid.Log: " <> msg
   lastEntry entry Done          = entry
-  lastEntry entry (Fail msg)    = error $ "Data.Acid.Log: " <> msg
+  lastEntry _ (Fail msg)    = error $ "Data.Acid.Log: " <> msg
   lastEntry _ (Next entry next) = lastEntry entry next
 
 -- | Schedule a new log entry. This call does not block. The given IO action

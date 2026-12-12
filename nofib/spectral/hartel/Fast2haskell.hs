@@ -16,7 +16,7 @@ i2w x = int2Word# x;
 
 abortstr str = error ("abort:" ++ str);
 
-delay x = abortstr "delay not implemented";
+delay _ = abortstr "delay not implemented";
 
 fix :: (x -> x) -> x;
 fix f = fix_f where {fix_f = f fix_f};
@@ -31,11 +31,11 @@ iffrev y x b = if b then x else y;
 
 miraseq :: x -> y -> y;
 miraseq x y = seq_const y x;  -- x should be marked #STRICT
-seq_const x y = x;
+seq_const x _ = x;
 
 pair :: [x] -> Bool;
 pair [] = False;
-pair x = True;
+pair _ = True;
 
 entier :: Double -> Double;
 entier x = fromIntegral (floor x);
@@ -55,7 +55,7 @@ lshift_i (I# x) (I# y) = I# (w2i (shiftL# (i2w x) y));
 rshift_i :: Int -> Int -> Int;
 rshift_i (I# x) (I# y) = I# (w2i (shiftRL# (i2w x) y));
 
-write x = abortstr "write not implemented";
+write _ = abortstr "write not implemented";
 
 descr :: Int -> Int -> Descr_type;
 descr l u = (l,u);
@@ -64,19 +64,19 @@ destr_update :: Array_type x -> Int -> x -> Array_type x;
 destr_update ar i x = ar // [(i,x)];
 
 indassoc :: Assoc_type x -> Int;
-indassoc (i,v) = i;
+indassoc (i,_) = i;
 
 lowbound :: Descr_type -> Int;
-lowbound (l,u) = l;
+lowbound (l,_) = l;
 
 tabulate :: (Int -> x) -> Descr_type -> Array_type x;
 tabulate f (l,u) = array (l,u) [(i, f i) | i <- [l..u]];
 
 upbound :: Descr_type -> Int;
-upbound (l,u) = u;
+upbound (_,u) = u;
 
 update :: Array_type x -> Int -> x -> Array_type x;
 update ar i x = ar // [(i,x)];
 
 valassoc :: Assoc_type x -> x;
-valassoc (i,v) = v;
+valassoc (_,v) = v;

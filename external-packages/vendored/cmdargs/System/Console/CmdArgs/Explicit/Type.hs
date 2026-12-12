@@ -176,7 +176,7 @@ checkMode x = msum
             return $ "Sanity check failed, multiple " ++ msg ++ ": " ++ unwords (map show dupe)
 
         check :: String -> Bool -> Maybe String
-        check msg True = Nothing
+        check _ True = Nothing
         check msg False = Just msg
 
 
@@ -211,7 +211,7 @@ instance Remap Arg where
 
 -- | Version of 'remap' for the 'Update' type alias.
 remapUpdate :: (a -> b) -> (b -> (a, a -> b)) -> Update a -> Update b
-remapUpdate f g upd = \s v -> let (a,b) = g v in fmap b $ upd s a
+remapUpdate _ g upd = \s v -> let (a,b) = g v in fmap b $ upd s a
 
 
 ---------------------------------------------------------------------

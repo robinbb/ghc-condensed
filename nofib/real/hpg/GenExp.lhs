@@ -171,7 +171,7 @@ The other functions in this section work in a similar manner.
 \begin{haskell}
 
 > gen_mult_exp :: Genfn Value
-> gen_mult_exp dp n'@(Num_val k n)
+> gen_mult_exp dp n'@(Num_val k _)
 >     =  binary_exp mult_name (dp-one) n' (Num_val k 1)
 > gen_mult_exp _ _ = error "gen_mult_exp: unexpected arguments"
 
@@ -185,7 +185,7 @@ to ensure that \prog{n} is non-zero.
 \begin{haskell}
 
 > gen_div_exp :: Genfn Value
-> gen_div_exp dp n'@(Num_val k n)
+> gen_div_exp dp n'@(Num_val k _)
 >     =  binary_exp div_name (dp-one) n' (Num_val k 1)
 > gen_div_exp _ _ = error "gen_div_exp: unexpected arguments"
 
@@ -214,7 +214,7 @@ environment.
 \begin{haskell}
 
 > gen_int_id_exp :: Genfn Value
-> gen_int_id_exp dp n'@(Num_val k n) ec
+> gen_int_id_exp dp n'@(Num_val _ n) ec
 >     =  get_all_lambdas (\vvs ->
 >        case vvs of
 >            []    -> gen_plus_exp dp n' ec
@@ -555,6 +555,6 @@ and booleans respectively.
 \begin{haskell}
 
 > ok :: x -> Bool
-> ok x  =  True
+> ok _  =  True
 
 \end{haskell}

@@ -2,4 +2,4 @@
 
 data Arg = Arg () Bool
 
-f x = Arg {..}
+f _ = Arg {..}

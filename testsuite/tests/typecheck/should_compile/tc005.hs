@@ -2,5 +2,5 @@ module ShouldSucceed where
 
 import Prelude (fromInteger)
 
-g ((x:z),y) = x
-g (x,y) = 2
+g ((x:_),_) = x
+g (_,_) = 2

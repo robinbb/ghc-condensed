@@ -8,7 +8,7 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 --      f :: forall (a::??). a -> Bool
 -- and hence allowing the bogus calls that follow
 
-f x = True
+f _ = True
 
-h v = f 3#
+h _v = f 3#
 -- h v = (f 3#, f 4.3#, f True)

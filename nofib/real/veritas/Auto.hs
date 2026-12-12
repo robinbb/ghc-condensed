@@ -30,7 +30,7 @@ auto_tac = Tactic "Auto" null_arg_fn auto
 
 auto _ sg lt _ (TrmSpec tm) = auto_tm sg lt tm
 
-auto _ sg lt _ (ThmSpec  _) = Bad "Not Applicable"
+auto _ _ _ _ (ThmSpec  _) = Bad "Not Applicable"
 
 auto _ sg lt _ (DecSpec dc) = auto_dc sg lt dc
 
@@ -38,13 +38,13 @@ auto _ sg1 lt _ (SgnSpec sg2) = auto_sg sg1 lt sg2
 
 
 
-auto_tm sg lt tm = Ok ([], tm_valid (trm_to_Trm sg tm))
+auto_tm sg _ tm = Ok ([], tm_valid (trm_to_Trm sg tm))
 
 
-auto_dc sg lt dc = Ok ([], dc_valid (dec_to_Dec sg dc))
+auto_dc sg _ dc = Ok ([], dc_valid (dec_to_Dec sg dc))
 
 
-auto_sg sg0 lt sg = Ok ([], sg_valid (sgn_to_Sgn sg))
+auto_sg _ _ sg = Ok ([], sg_valid (sgn_to_Sgn sg))
 
 
 

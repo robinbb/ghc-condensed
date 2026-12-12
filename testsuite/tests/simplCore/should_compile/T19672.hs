@@ -8,6 +8,6 @@ import Data.Int (Int)
 
 wimwam :: [a] -> Int -> Int
 wimwam []     x = x
-wimwam (y:ys) x = wimwam ys 0
+wimwam (_:ys) _ = wimwam ys 0
 
 bar xs = map (wimwam [True]) xs

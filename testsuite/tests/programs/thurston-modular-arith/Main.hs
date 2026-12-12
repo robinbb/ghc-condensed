@@ -51,7 +51,7 @@ data Mod s a = Mod {value::a} deriving (Eq, Show)
 data Modulus a = forall s. TypeVal a s => Modulus (a -> Mod s a) (Mod s a -> a)
 
 mkModulus :: (ValToType a, Integral a) => a -> Modulus a
-mkModulus x = case valToType x of {Wrapper (y :: t) ->
+mkModulus x = case valToType x of {Wrapper (_ :: t) ->
               Modulus normalize (value :: Mod t a -> a)}
 
 normalize :: forall a s. (TypeVal a s, Integral a) => a -> Mod s a

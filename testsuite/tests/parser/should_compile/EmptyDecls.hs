@@ -4,7 +4,7 @@ import Prelude (Bool(False, True), print);
 f x = x;
 ;
 ;
-g y z = z;
+g _ z = z;
 
 main = print (g (f False) (f True));
 }

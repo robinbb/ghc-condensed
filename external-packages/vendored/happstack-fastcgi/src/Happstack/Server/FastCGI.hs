@@ -103,7 +103,7 @@ withDef x = maybe x id
 str k v   = withDef "" (v ? k)
 
 -- | Append if the list is not empty
-x ?: [] = []
+_ ?: [] = []
 x ?: xs = x : xs
 
 cgiUri :: CGIRequest -> String

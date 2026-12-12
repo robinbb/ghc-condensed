@@ -51,8 +51,8 @@ rtree t = force_tree t `pseq` return t
 
 -- force evaluation of tree (could use Strategies module instead!)
 force_tree :: (Integral a) => Tree a -> ()
-force_tree t@(Leaf x) = x `seq` ()
-force_tree t@(Node left right) = (force_tree left) `seq`
+force_tree (Leaf x) = x `seq` ()
+force_tree (Node left right) = (force_tree left) `seq`
 	                         (force_tree right) `seq`
 				 ()
 -- just would you'd expect

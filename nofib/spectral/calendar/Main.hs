@@ -42,7 +42,7 @@ block n        = stack . map spread . groop n
 blockT n       = spread . map stack . groop n
 
 groop         :: Int -> [a] -> [[a]]
-groop n []     = []
+groop _ []     = []
 groop n xs     = take n xs : groop n (drop n xs)
 
 lframe        :: (Int,Int) -> Picture -> Picture

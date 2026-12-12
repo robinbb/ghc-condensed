@@ -8,5 +8,5 @@ import Text.Show (Show(show))
 import Prelude (Num((+)), error)
 
 f :: (Int, Int) -> Bool -> Int
-f (x,y) True = error (show x)
-f (x,y) False = x +1
+f (x,_) True = error (show x)
+f (x,_) False = x +1

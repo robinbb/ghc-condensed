@@ -32,7 +32,7 @@ main = do
 
 infixr 8  ^#  --just like ^, binds tighter than - (which is infixl 6)
 ( ^# ) :: Int# -> Int# -> Int#
-base ^# 0# = 1#
+_ ^# 0# = 1#
 base ^# exponent = base *# (base ^# ( exponent -# 1# ))
 
 

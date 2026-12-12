@@ -11,7 +11,7 @@ import Data.Eq (Eq)
 import Data.Int (Int)
 
 foo :: Eq a => a -> b -> b
-foo x y = y
+foo _ y = y
 
 -- Expect test2 :: forall b. b->b
 -- despite the monomorphism restriction

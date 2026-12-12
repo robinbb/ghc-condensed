@@ -100,7 +100,7 @@ cmpTy _ _ = error "cmpTy: unexpected arguments"
 tc :: UTerm -> TyEnv g -> Typed (Term g)
 tc (UVar v) env = case lookupVar v env of
                     Typed ty v -> Typed ty (Var v)
-tc (UConBool b) env
+tc (UConBool b) _
   = Typed Bool (ConBool b)
 tc (ULam s ty body) env
   = case tcType ty of { ExType bndr_ty' ->

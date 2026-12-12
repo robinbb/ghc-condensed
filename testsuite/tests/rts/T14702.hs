@@ -38,9 +38,9 @@ allocateAndPrint = do
 
 main :: IO ()
 main = do
-    (firstLive, firstTotal) <- printAlloc "initial"
+    (_, firstTotal) <- printAlloc "initial"
     allocateAndPrint
-    (lastLive, lastTotal) <- printAlloc "final"
+    (_, lastTotal) <- printAlloc "final"
 
     -- Now there is no reason to have more memory allocated than at start
     let ratio = fromIntegral lastTotal / fromIntegral firstTotal

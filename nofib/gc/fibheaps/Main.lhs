@@ -98,12 +98,12 @@ We will frequently need to tag trees with their degrees.
 
 >type TaggedTree a = (Int,Tree a)
 >
->degree (k, t) = k
->tree (k, t) = t
+>degree (k, _) = k
+>tree (_, t) = t
 
 Given a tagged tree, extract and tag its children.
 
->getChildren (n, Node x ts) = zipWith (,) [n-1,n-2 .. ] ts
+>getChildren (n, Node _ ts) = zipWith (,) [n-1,n-2 .. ] ts
 
 Extract the minimum element from a tagged tree.
 
@@ -125,7 +125,7 @@ is irrelevant.
 >        flatten (UnionBags b1 b2) xs = flatten b1 (flatten b2 xs)
 >
 >applyToAll :: (a -> ST s ()) -> Bag a -> ST s ()
->applyToAll f EmptyBag = return ()
+>applyToAll _ EmptyBag = return ()
 >applyToAll f (ConsBag x b) = f x >> applyToAll f b
 >applyToAll f (UnionBags b1 b2) = applyToAll f b1 >> applyToAll f b2
 
@@ -170,7 +170,7 @@ Now, the following operations are trivial.
 >insertFH x xs = meldFH (singleFH x) xs
 >
 >minFH EmptyFH = error "minFH EmptyFH"
->minFH (FH n tt f) = root' tt
+>minFH (FH _ tt _) = root' tt
 
                          --------------------
 
@@ -200,7 +200,7 @@ In the first implementation, there are three steps.
   3. Transfer the trees into a bag, keeping track of the minimum tree.
 
 >deleteMinFH EmptyFH = error "deleteMinFH EmptyFH"
->deleteMinFH (FH 1 tt f) = EmptyFH
+>deleteMinFH (FH 1 _ _) = EmptyFH
 >deleteMinFH (FH n tt f) =
 >  let
 >    d = log2 (n-1) -- maximum possible degree
@@ -249,7 +249,7 @@ size.  It then performs the linking and all remaining steps purely
 functionally.
 
 >deleteMinFH' EmptyFH = error "deleteMinFH EmptyFH"
->deleteMinFH' (FH 1 tt f) = EmptyFH
+>deleteMinFH' (FH 1 _ _) = EmptyFH
 >deleteMinFH' (FH n tt f) =
 >  let
 >    d = log2 (n-1) -- maximum possible degree
@@ -257,7 +257,7 @@ functionally.
 >    a = accumArray (flip (:)) [] (0,d) (getChildren tt ++ bagToList f)
 >
 >    doLinks (ts:rest) = startup 0 ts rest
->      where startup i [] [] = []
+>      where startup _ [] [] = []
 >            startup i [] (ts:rest) = startup (i+1) ts rest
 >            startup i ts [] = combine i ts [] []
 >            startup i ts (next:rest) = combine i ts next rest

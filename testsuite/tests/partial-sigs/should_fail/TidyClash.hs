@@ -8,4 +8,4 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 -- originating from the wildcards.
 
 bar :: w_ -> (w_, _ -> _)
-bar x = (x, \y -> undefined)
+bar x = (x, \_ -> undefined)

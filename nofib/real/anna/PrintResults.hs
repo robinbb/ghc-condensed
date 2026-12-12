@@ -121,16 +121,16 @@ prRouteMain Two Zero
 prRouteMain Two One
    = [1 :: Int]
 
-prRouteMain d@(Lift1 ds) Stop1
+prRouteMain d@(Lift1 _) Stop1
    = copy (prWidth d) 0
-prRouteMain d@(Lift1 ds) (Up1 rs)
+prRouteMain (Lift1 ds) (Up1 rs)
    = map (prSucc 1) (prRouteMain_cross ds rs)
 
-prRouteMain d@(Lift2 ds) Stop2
+prRouteMain d@(Lift2 _) Stop2
    = copy (prWidth d) 0
-prRouteMain d@(Lift2 ds) Up2
+prRouteMain d@(Lift2 _) Up2
    = copy (prWidth d) 1
-prRouteMain d@(Lift2 ds) (UpUp2 rs)
+prRouteMain (Lift2 ds) (UpUp2 rs)
    = map (prSucc 2) (prRouteMain_cross ds rs)
 prRouteMain _ _ = error "prRouteMain: unexpected arguments"
 
@@ -201,7 +201,7 @@ prPrintFunction mi statics fName (fDomain@(Func dss dt), Rep rep)
 
 
 -- the exception case, for printing constants
-prPrintFunction mi statics fName (ds, rs)
+prPrintFunction _ _ fName (ds, rs)
    | amContainsFunctionSpace ds
    = "\nFunction \"" ++ fName++
      "\" is a higher-order constant (yuck) in domain\n\n"

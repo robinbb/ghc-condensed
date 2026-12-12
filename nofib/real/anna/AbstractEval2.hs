@@ -37,7 +37,7 @@ aeEval   (HApp f@(HApp _ _) someArg)
 aeEval   (HApp f@(HPoint _) e)
    = aeEval (HVAp f [e])
 
-aeEval x = panic "aeEval(4)"
+aeEval _ = panic "aeEval(4)"
 
 
 -- ==========================================================--
@@ -63,8 +63,8 @@ aeEvalExact _ _ = error "aeEvalExact: unexpected arguments"
 aeSubst :: AList Naam (HExpr Naam) -> HExpr Naam -> HExpr Naam
 
 aeSubst rho (HVar v)      = utSureLookup rho "aeSubst" v
-aeSubst rho h@(HPoint p)  = h
-aeSubst rho (HLam _ _)    = panic "aeSubst(1)"
+aeSubst _ h@(HPoint _)  = h
+aeSubst _ (HLam _ _)    = panic "aeSubst(1)"
 aeSubst rho (HMeet es)    = HMeet (map (aeSubst rho) es)
 aeSubst rho (HTable t)    = HTable (map2nd (aeSubst rho) t)
 aeSubst rho (HApp e1 e2)  = HApp (aeSubst rho e1) (aeSubst rho e2)
@@ -76,8 +76,8 @@ aeSubst rho (HVAp f es)   = HVAp (aeSubst rho f) (map (aeSubst rho) es)
 aeMkMeet :: HExpr Naam -> [HExpr Naam] -> HExpr Naam
 
 aeMkMeet bottom []    = bottom
-aeMkMeet bottom [x]   = x
-aeMkMeet bottom xs    = HMeet xs
+aeMkMeet _ [x]   = x
+aeMkMeet _ xs    = HMeet xs
 
 
 -- ==========================================================--

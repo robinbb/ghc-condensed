@@ -14,6 +14,6 @@ import Data.List(inits)
 main = putStrLn (show output)
   where
     output = [ x
-             | y <- [1..3]
+             | _ <- [1..3]
              , x <- "hello"
              , then group using inits ]

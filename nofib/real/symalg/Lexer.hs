@@ -60,4 +60,4 @@ lexer r@(c:s) =
 		where (ds, s) = span isDigit r
 	lexFracExp s = ("",s)
 	consume [] = []
-	consume (s:ss) = consume ss
+	consume (_:ss) = consume ss

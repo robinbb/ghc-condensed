@@ -26,7 +26,7 @@ bnull _     = False
 
 btail :: ByteString -> ByteString
 btail Empty = error "empty tail"
-btail (Chunk (BS fp s 1) cs) = cs
+btail (Chunk (BS _ _ 1) cs) = cs
 btail (Chunk (BS fp s l) cs) = Chunk (BS fp (s+1) (l-1)) cs
 
 length :: ByteString -> Int

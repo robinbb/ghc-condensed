@@ -11,7 +11,7 @@ import Prelude (Num((+)))
 {- NB: This program fails in GHC 7.4.1 but should be accepted with our new defaulting plan -} 
 
 f :: Int -> Bool
-f x = const True (\y -> let w :: a -> a
+f _ = const True (\y -> let w :: a -> a
                             w a = const a (y+1)
                         in w y)
 

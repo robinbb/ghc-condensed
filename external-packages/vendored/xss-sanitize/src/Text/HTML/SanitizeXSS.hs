@@ -140,15 +140,15 @@ clearTagsCustom clearableName (tag@(TagOpen name _) : tags)
     | clearableName name = tag : go 0 tags
     | otherwise = tag : clearTagsCustom clearableName tags
   where
-    go d (t@(TagOpen n _) : ts)
+    go d ((TagOpen n _) : ts)
         | n /= name = go d ts
         | otherwise = go (d + 1) ts
     go d (t@(TagClose n) : ts)
         | n /= name = go d ts
         | d == 0 = t : clearTagsCustom clearableName ts
         | otherwise = go (d - 1) ts
-    go d (t : ts) = go d ts
-    go d [] = []
+    go d (_ : ts) = go d ts
+    go _ [] = []
 clearTagsCustom clearableName (t : tags) = t : clearTagsCustom clearableName tags
 
 safeTagName :: Text -> Bool

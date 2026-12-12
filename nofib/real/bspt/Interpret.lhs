@@ -103,7 +103,7 @@
 		found is returned.
 
 > search :: Numb -> [Button] -> Button
-> search y [] = (Null,0,"")
-> search y ((command,d,str):butts) | between (fromIntegral d)
+> search _ [] = (Null,0,"")
+> search y ((command,d,str):_) | between (fromIntegral d)
 >                               (fromIntegral buttonHeight) y = (command,d,str)
-> search y ((command,d,str):butts) = search y butts
+> search y ((_,_,_):butts) = search y butts

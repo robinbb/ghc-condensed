@@ -1297,15 +1297,15 @@ happyNewToken action sts stk (tk:tks) =
 	Twhile -> cont 48;
 	Tinput -> cont 49;
 	Tprint -> cont 50;
-	TIdent happy_dollar_dollar -> cont 51;
-	TintVal happy_dollar_dollar -> cont 52;
-	TrealVal happy_dollar_dollar -> cont 53;
+	TIdent _ -> cont 51;
+	TintVal _ -> cont 52;
+	TrealVal _ -> cont 53;
 	}
 
 happyThen = \m k -> k m
 happyReturn = \a -> a
 happyThen1 = happyThen
-happyReturn1 = \a tks -> a
+happyReturn1 = \a _ -> a
 
 parser tks = happyThen (happyParse action_0 tks) (\x -> case x of {HappyAbsSyn4 z -> happyReturn z; _other -> notHappyAtAll })
 
@@ -1397,7 +1397,7 @@ happyParse start_state = happyNewToken start_state notHappyAtAll notHappyAtAll
 -----------------------------------------------------------------------------
 -- Accepting the parse
 
-happyAccept j tk st sts (HappyStk ans _) = 
+happyAccept _ _ _ _ (HappyStk ans _) = 
 
 					   (happyReturn1 ans)
 
@@ -1430,47 +1430,47 @@ happyShift new_state (1) tk st sts stk@(x `HappyStk` _) =
 --     trace "shifting the error token" $
      new_state i i tk (HappyState (new_state)) ((st):(sts)) (stk)
 
-happyShift new_state i tk st sts stk =
+happyShift new_state _ tk st sts stk =
      happyNewToken new_state ((st):(sts)) ((HappyTerminal (tk))`HappyStk`stk)
 
 -- happyReduce is specialised for the common cases.
 
-happySpecReduce_0 i fn (1) tk st sts stk
+happySpecReduce_0 _ _ (1) tk st sts stk
      = happyFail (1) tk st sts stk
 happySpecReduce_0 nt fn j tk st@((HappyState (action))) sts stk
      = action nt j tk st ((st):(sts)) (fn `HappyStk` stk)
 
-happySpecReduce_1 i fn (1) tk st sts stk
+happySpecReduce_1 _ _ (1) tk st sts stk
      = happyFail (1) tk st sts stk
 happySpecReduce_1 nt fn j tk _ sts@(((st@(HappyState (action))):(_))) (v1`HappyStk`stk')
      = let r = fn v1 in
        happySeq r (action nt j tk st sts (r `HappyStk` stk'))
 happySpecReduce_1 _ _ _ _ _ _ _ = error "happySpecReduce_1: unexpected arguments"
 
-happySpecReduce_2 i fn (1) tk st sts stk
+happySpecReduce_2 _ _ (1) tk st sts stk
      = happyFail (1) tk st sts stk
 happySpecReduce_2 nt fn j tk _ ((_):(sts@(((st@(HappyState (action))):(_))))) (v1`HappyStk`v2`HappyStk`stk')
      = let r = fn v1 v2 in
        happySeq r (action nt j tk st sts (r `HappyStk` stk'))
 happySpecReduce_2 _ _ _ _ _ _ _ = error "happySpecReduce_2: unexpected arguments"
 
-happySpecReduce_3 i fn (1) tk st sts stk
+happySpecReduce_3 _ _ (1) tk st sts stk
      = happyFail (1) tk st sts stk
 happySpecReduce_3 nt fn j tk _ ((_):(((_):(sts@(((st@(HappyState (action))):(_))))))) (v1`HappyStk`v2`HappyStk`v3`HappyStk`stk')
      = let r = fn v1 v2 v3 in
        happySeq r (action nt j tk st sts (r `HappyStk` stk'))
 happySpecReduce_3 _ _ _ _ _ _ _ = error "happySpecReduce_3: unexpected arguments"
 
-happyReduce k i fn (1) tk st sts stk
+happyReduce _ _ _ (1) tk st sts stk
      = happyFail (1) tk st sts stk
-happyReduce k nt fn j tk st sts stk
+happyReduce k nt fn j tk _ sts stk
      = case happyDrop (k - ((1) :: Int)) sts of
 	 sts1@(((st1@(HappyState (action))):(_))) ->
         	let r = fn stk in  -- it doesn't hurt to always seq here...
        		happyDoSeq r (action nt j tk st1 sts1 r)
 	 _ -> error "happyReduce: unexpected value"
 
-happyMonadReduce k nt fn (1) tk st sts stk
+happyMonadReduce _ _ _ (1) tk st sts stk
      = happyFail (1) tk st sts stk
 happyMonadReduce k nt fn j tk st sts stk =
         happyThen1 (fn stk) (\r -> action nt j tk st1 sts1 (r `HappyStk` drop_stk))
@@ -1484,7 +1484,7 @@ happyDrop n ((_):(t)) = happyDrop (n - ((1) :: Int)) t
 happyDrop _ _ = error "happyDrop: unexpected arguments"
 
 happyDropStk (0) l = l
-happyDropStk n (x `HappyStk` xs) = happyDropStk (n - ((1)::Int)) xs
+happyDropStk n (_ `HappyStk` xs) = happyDropStk (n - ((1)::Int)) xs
 
 -----------------------------------------------------------------------------
 -- Moving to a new state after a reduction
@@ -1497,14 +1497,14 @@ happyDropStk n (x `HappyStk` xs) = happyDropStk (n - ((1)::Int)) xs
 
 
 
-happyGoto action j tk st = action j j tk (HappyState action)
+happyGoto action j tk _ = action j j tk (HappyState action)
 
 
 -----------------------------------------------------------------------------
 -- Error recovery ((1) is the error token)
 
 -- parse error if we are in recovery and we fail again
-happyFail  (1) tk old_st _ stk =
+happyFail  (1) _ _ _ _ =
 --	trace "failing" $ 
     	happyError
 
@@ -1547,7 +1547,7 @@ notHappyAtAll = error "Internal Happy error\n"
 
 happyDoSeq, happyDontSeq :: a -> b -> b
 happyDoSeq   a b = a `seq` b
-happyDontSeq a b = b
+happyDontSeq _ b = b
 
 -----------------------------------------------------------------------------
 -- Don't inline any functions from the template.  GHC has a nasty habit

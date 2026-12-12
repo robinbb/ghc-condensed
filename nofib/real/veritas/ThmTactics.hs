@@ -86,7 +86,7 @@ create_name s i (Decpair dc1 dc2 attL)
 	  (dc1',i2) = create_name s i dc1
 	  (dc2',i3) = create_name s i2 dc2
 
-create_name s i dc = (dc,i)
+create_name _ i dc = (dc,i)
 
 
 
@@ -106,7 +106,7 @@ complete_tac = Tactic "Complete" complete_thm_input complete_thm
 
 
 
-complete_thm gst sg lt (SOME [dv]) (ThmSpec itm)
+complete_thm gst sg _ (SOME [dv]) (ThmSpec itm)
 	= if not (is_valid_Thm th )
 	      then Bad mesg
 	      else if eq_trm th_itm itm
@@ -131,7 +131,7 @@ complete_thm_valid _ _ = NONE
 
 
 
-complete_thm_input lt gst (ThmSpec tm)
+complete_thm_input _ _ (ThmSpec _)
 	= x_form True form /./
 	  exp
 	  where
@@ -154,7 +154,7 @@ complete_thm_input _ _ _ = error "complete_thm_input: unexpected arguments"
 	
 gen_tac = OrdTactic "Gen" null_arg_fn gen_subgoal
 
-gen_subgoal gst sg lt args (ThmSpec (Binder Forall dc tm _ _))
+gen_subgoal _ sg lt _ (ThmSpec (Binder Forall dc tm _ _))
 	= Ok (subgoals, [lt,lt], rwL, gen_valid sg )
 	  where
 	  (dc',_) = create_name "xxx" 0 dc
@@ -172,7 +172,7 @@ gen_valid sg dnL rwL
 	= case (dnL, rwL) of
               ([SOME (DecDone dc), SOME (ThmDone th)],_)
 		  -> (rwL,[sg,extend dc sg],SOME (ThmDone (generalise th)))
-              ([SOME (DecDone dc), NONE], [true,_])
+              ([SOME (DecDone dc), NONE], [_,_])
 		  -> ([True,True],[sg,extend dc sg],NONE)
               _   -> (rwL,[sg,sg],NONE)
 
@@ -188,7 +188,7 @@ gen_valid sg dnL rwL
 
 disch_tac = OrdTactic "Disch" null_arg_fn disch_subgoal
 
-disch_subgoal gst sg lt args (ThmSpec (Binder Imp dc tm _ _))
+disch_subgoal _ sg lt _ (ThmSpec (Binder Imp dc tm _ _))
 	= Ok (subgoals, [lt,lt], rwL, disch_valid sg)
 	  where
 	  (dc',_) = create_name "hhh" 0 dc
@@ -202,7 +202,7 @@ disch_valid sg dnL rwL
 	= case (dnL, rwL) of
               ([SOME (DecDone dc), SOME (ThmDone th)],_)
 		 -> (rwL,[sg,extend dc sg],SOME (ThmDone (discharge th)))
-              ([SOME (DecDone dc), NONE], [true,_])
+              ([SOME (DecDone dc), NONE], [_,_])
 		 -> ([True,True],[sg,extend dc sg],NONE)
               _  -> (rwL,[sg,sg],NONE)
 
@@ -218,7 +218,7 @@ disch_valid sg dnL rwL
 
 conj_tac = Tactic "Conjunction" null_arg_fn conj_subgoal
 
-conj_subgoal gst sg lt args (ThmSpec (Binary' And tm1 tm2 _ _))
+conj_subgoal _ _ _ _ (ThmSpec (Binary' And tm1 tm2 _ _))
 	= Ok ([ThmSpec tm1, ThmSpec tm2], conj_valid)
 
 conj_subgoal _ _ _ _ _
@@ -242,7 +242,7 @@ conj_valid _ = NONE
 
 disj_tac = Tactic "Disjunction" disj_input disj_subgoal
 
-disj_subgoal gst sg lt (SOME args) (ThmSpec tm)
+disj_subgoal gst sg _ (SOME args) (ThmSpec tm)
 	= case args of
 	      ["Derivation", dv]
 		 -> if is_valid_Thm th
@@ -299,7 +299,7 @@ disj_tm_valid _ = NONE
 
 
 
-disj_input lt gst _
+disj_input _ _ _
 	= x_form True form /./
 	  exp
 	  where
@@ -325,7 +325,7 @@ disj_input lt gst _
 
 reflex_tac   = Tactic "Reflex" null_arg_fn reflex_subgoal
 
-reflex_subgoal gst sg lt args (ThmSpec (Binary' Eq' tm1 tm2 _ _))
+reflex_subgoal _ sg _ _ (ThmSpec (Binary' Eq' tm1 tm2 _ _))
 	| eq_trm tm1 tm2 = Ok ([], reflex_valid (reflex (trm_to_Trm sg tm1)))
 	| otherwise      = Bad "Terms not equal"
 
@@ -428,7 +428,7 @@ ext_sg sg dc = Extend dc sg []
 
 induction_tac= Tactic "Induction" null_arg_fn ind_subgoal
 
-ind_subgoal gst sg lt args (ThmSpec (Binder Forall dc tm _ attL))
+ind_subgoal _ sg _ _ (ThmSpec (Binder Forall dc tm _ _))
 	= Ok ( gL , ind_valid ind_thm pL )
 	  where
 	  tm1 = Binder Lambda dc tm [] attL
@@ -474,7 +474,7 @@ ind_valid th pL dnL
 
 axiom_tac = Tactic "Axiom" axiom_arg_fn axiom_subgoal
 	
-axiom_arg_fn gst lt (ThmSpec tm)
+axiom_arg_fn _ _ (ThmSpec _)
 	= x_form True form /./
 	  exp
 	  where
@@ -488,7 +488,7 @@ axiom_arg_fn _ _ _ = error "axiom_arg_fn: unexpected arguments"
 
 
 
-axiom_subgoal gst sg lt (SOME [name]) obj
+axiom_subgoal _ sg _ (SOME [name]) _
 	= case lookup_name sg name of
 	      SOME (Sym i j _ _)
 		   -> if ( is_valid_Thm app_axiom )
@@ -517,7 +517,7 @@ axiom_valid _ _ = NONE
 
 hyp_tac = Tactic "Hyp" null_arg_fn find_hyp
 
-find_hyp gst sg lt NONE (ThmSpec tm)
+find_hyp _ sg _ NONE (ThmSpec tm)
 	= case filter (find_match tm) hyps of
 	      []       -> Bad "Can't find match"
 	      (th : _) -> Ok ([], axiom_valid th)
@@ -529,14 +529,14 @@ find_hyp _ _ _ _ _
 
 
 
-get_hyp_from_sgn sg (Empty _) i = []
+get_hyp_from_sgn _ (Empty _) _ = []
 
 get_hyp_from_sgn sg (Extend dc isg _) i
 	= l ++ get_hyp_from_sgn sg isg (i + 1)
 	  where
 	  (_, l) = get_hyp_from_dec sg dc i 0
 
-get_hyp_from_sgn sg _ i = []
+get_hyp_from_sgn _ _ _ = []
 
 
 
@@ -575,7 +575,7 @@ find_match tm th
 
 eq_tac = Tactic "Eq" null_arg_fn eq_subgoal
 
-eq_subgoal gst sg lt args (ThmSpec (Binary' Eq' itm1 itm2 _ _))
+eq_subgoal gst sg lt _ (ThmSpec (Binary' Eq' itm1 itm2 _ _))
 	= if eq_trm ty1 ty2 && eq_trm ty1 (Constant Bool' [] [])
 		 then Ok ([ThmSpec tm3, ThmSpec tm4],eq_valid gst lt sg tm1 tm2)
 		 else Bad "Equality not on booleans"
@@ -593,7 +593,7 @@ eq_subgoal _ _ _ _ _ = Bad "Cannot apply tactic to given goal"
 
 
 
-eq_valid gst lt sg tm1 tm2 [SOME (ThmDone th1), SOME (ThmDone th2)]
+eq_valid gst _ sg tm1 tm2 [SOME (ThmDone th1), SOME (ThmDone th2)]
 	= SOME (ThmDone th6)
 	  where
 	  inp = "\186(\177a:bool.\177b:bool.(a\182b)\182(b\182a)\182(a=b))"
@@ -630,7 +630,7 @@ or_subgoal _ _ _ _ _ = Bad "Goal is not a disjunction"
 
 
 
-or_valid gst lt sg tm1 tm2 [SOME (ThmDone th)]
+or_valid gst _ sg tm1 tm2 [SOME (ThmDone th)]
 	= SOME (ThmDone th2)
 	  where
 	  inp = "\186(\177a:bool.\177b:bool.(\181a\182b)=(a\180b))"
@@ -662,7 +662,7 @@ not_subgoal _ _ _ _ _ = Bad "cannot apply 'Not' to given goal"
 
 
 
-not_valid gst lt sg tm1 [SOME (ThmDone th)]
+not_valid gst _ sg tm1 [SOME (ThmDone th)]
 	= SOME (ThmDone th2)
 	  where
 	  inp = "\186(\177a:bool.a=\181\181a)"
@@ -686,7 +686,7 @@ not_valid _ _ _ _ _ = NONE
 
 lemma_tac = Tactic "Lemma" lemma_input lemma_subgoal
 
-lemma_subgoal gst sg lt (SOME [nm,spec]) (ThmSpec tm)
+lemma_subgoal gst sg _ (SOME [nm,spec]) (ThmSpec tm)
 	= parse_trm sg ps spec |||
 	  exp
 	  where
@@ -711,7 +711,7 @@ lemma_valid _ = NONE
 
 	
 
-lemma_input gst lt (ThmSpec tm)
+lemma_input _ _ (ThmSpec _)
 	= x_form True form /./
 	  exp
 	  where
@@ -804,7 +804,7 @@ beta_input = rw_input "â Rewrite"
 
 taut_tac = Tactic "Taut" null_arg_fn taut_subgoal
 
-taut_subgoal gst sg lt _ (ThmSpec tm)
+taut_subgoal _ sg _ _ (ThmSpec tm)
 	= if is_valid_Thm th
 		then Ok ( [] , taut_valid th )
 		else Bad mesg
@@ -834,7 +834,7 @@ taut_valid _ _ = NONE
 
 exists_elim_tac = Tactic "ExistsElim" exists_elim_input exists_elim_subgoal
 
-exists_elim_subgoal gst sg lt (SOME [s1,"Derivation"]) (ThmSpec tm)
+exists_elim_subgoal gst sg _ (SOME [s1,"Derivation"]) (ThmSpec tm)
 	= parse_Thm_M sg ps s1 |||
 	  exp
 	  where
@@ -845,7 +845,7 @@ exists_elim_subgoal gst sg lt (SOME [s1,"Derivation"]) (ThmSpec tm)
 	  	   tm'' = Binder Imp (Axiom_dec tm' [])(shift_trm [] 2 tm) [] []
 	  	   tm''' = Binder Forall dc tm'' [] []
 
-exists_elim_subgoal gst sg lt (SOME [s1,"Specification"]) (ThmSpec tm)
+exists_elim_subgoal gst sg _ (SOME [s1,"Specification"]) (ThmSpec tm)
 	= parse_trm sg ps s1 |||
 	  exp
 	  where
@@ -879,7 +879,7 @@ exists_elim_valid' _ = NONE
 
 
 
-exists_elim_input gst lt (ThmSpec tm)
+exists_elim_input _ _ (ThmSpec _)
 	= x_form True form /./
 	  exp
 	  where
@@ -894,7 +894,7 @@ exists_elim_input gst lt (ThmSpec tm)
 exists_elim_input _ _ _ = error "exists_elim_input: unexpected arguments"
 	
 
-strip split_tac auto_tac
+strip _ auto_tac
 	= repeat_tac (snd (lift_tactic reflex_tac)    `orelse`
                         snd (lift_tactic hyp_tac)       `orelse`
 --                        snd (lift_tactic taut_tac)      `orelse`

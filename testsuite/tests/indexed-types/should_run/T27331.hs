@@ -64,4 +64,4 @@ main = do
   case bar2 $ foo2 (# 2#, 2.0# #) of { (# j, f #) -> do { print $ I# j; print $ F# f } }
   case bar3 $ foo3 (# 3# | #) of { (# j | #) -> print $ I# j; (# | f #) -> print $ F# f }
   case bar4 @Int# $ foo4 @Int# (# 4#, 5#, 6# #) of { (# i, j, k #) -> print [ I# i, I# j, I# k ] }
-  case bar5 $ foo5 $ MkN (# | 7# #) of { MkN n -> case n of { (# j | #) -> putStrLn "(# (##)|#)" ; (# | j #) -> print $ I# j } }
+  case bar5 $ foo5 $ MkN (# | 7# #) of { MkN n -> case n of { (# _ | #) -> putStrLn "(# (##)|#)" ; (# | j #) -> print $ I# j } }

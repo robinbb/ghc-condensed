@@ -18,7 +18,7 @@ type family FInv a
 -- This definition is accepted in 7.8 without anything extra, but requires
 -- AllowAmbiguousTypes in 7.10 (this, by itself, is not a problem):
 showFromF :: (Show a, FInv (F a) ~ a) => F a -> String
-showFromF fa = undefined
+showFromF _ = undefined
 
 -- Consider what happens when we attempt to call `showFromF` at some type b.
 -- In order to check that this is valid, we have to find an a such that

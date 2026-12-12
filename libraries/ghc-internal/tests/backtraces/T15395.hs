@@ -67,7 +67,7 @@ catchAndVerifyStackTraceLength name act = do
       verifyBacktraceSize name exc
 
 verifyBacktraceSize :: String -> SomeException -> IO ()
-verifyBacktraceSize label se = do
+verifyBacktraceSize _ se = do
   message <- evaluate (displayException se)
   putStrLn "==== Caught exception:"
   putStrLn message

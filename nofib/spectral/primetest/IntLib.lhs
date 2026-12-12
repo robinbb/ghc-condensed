@@ -51,11 +51,11 @@ storage, it should be a candidate for being a built-in within the
 Haskell library.
 
 > powerMod :: Integer -> Integer -> Integer -> Integer
-> powerMod a 0 m = 1
+> powerMod _ 0 _ = 1
 > powerMod a b m
 >  = f a' (b-1) a'
 >    where a' = a `mod` m
->          f a 0 c = c
+>          f _ 0 c = c
 >          f a b c = g a b where
 >                    g a b | even b    = g ((a*a) `mod` m) (b `div` 2)
 >                          | otherwise = f a (b-1) ((a*c) `mod` m)

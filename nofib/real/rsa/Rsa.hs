@@ -36,8 +36,8 @@ decode n = reverse (expand n)
          expand x = toEnum (fromIntegral (x `mod` 128)) : expand (x `div` 128)
 
 collect :: Int -> [a] -> [[a]]
-collect 0 xs = []
-collect n [] = []
+collect 0 _ = []
+collect _ [] = []
 collect n xs = take n xs : collect n (drop n xs)
 
 size :: Integer -> Int
@@ -65,7 +65,7 @@ invert n a = if e<0 then e+n else e
   where  e=iter n 0 a 1
 
 iter :: Integer -> Integer -> Integer -> Integer -> Integer
-iter g v 0  w = v
+iter _ v 0  _ = v
 iter g v h w = iter h w (g - fact * h) (v - fact * w)
     where  fact = g `div` h
 
@@ -73,7 +73,7 @@ iter g v h w = iter h w (g - fact * h) (v - fact * w)
 ------- Fast exponentiation, mod m -----------------
 
 power :: Integer -> Integer -> Integer -> Integer
-power 0 m x          = 1
+power 0 _ _          = 1
 power n m x | even n = sqr (power (n `div` 2) m x) `mod` m
 	    | True   = (x * power (n-1) m x) `mod` m
 

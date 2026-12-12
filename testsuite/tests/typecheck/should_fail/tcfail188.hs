@@ -17,4 +17,4 @@ data CList (f :: (Type -> Type) -> Type -> Type) (a :: Type) =
 type CycleList a = forall f. CList f a
 
 chead :: CycleList a -> a
-chead ys = case ys of (RCons x xs) -> x
+chead ys = case ys of (RCons x _) -> x

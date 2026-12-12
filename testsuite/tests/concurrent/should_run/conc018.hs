@@ -19,7 +19,7 @@ main = do
   myThreadId >>= newStablePtr
 
   m <- newEmptyMVar
-  t <- forkIO $ do
+  _ <- forkIO $ do
             Control.Exception.catch (do
                 m <- newMVar ()
                 putMVar m ()

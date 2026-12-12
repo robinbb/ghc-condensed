@@ -110,7 +110,7 @@ pEmpty :: a -> Parser a
 pEmpty x ts = POk x ts
 
 pSat :: (Lex -> Bool) -> Parser Lex
-pSat p []     = PFail
+pSat _ []     = PFail
 pSat p (t:ts) = if p t then POk t ts else PFail
 
 pApply :: (a -> b) -> Parser a -> Parser b
@@ -123,7 +123,7 @@ pApply f p ts
 pName :: String -> a -> Parser a
 pName w x ((LName w2):lxs)
    = if w == w2 then POk x lxs else PFail
-pName w x _ = PFail
+pName _ _ _ = PFail
 
 p2 :: (a -> b -> c)
       -> Parser a -> Parser b -> Parser c
@@ -170,7 +170,7 @@ pOpt p ts
 
 pStarComma p
    = pAlts [
-        p2 (\xs y -> xs++[y]) (pPlus (p2 (\x y -> x) p pLComma)) p,
+        p2 (\xs y -> xs++[y]) (pPlus (p2 (\x _ -> x) p pLComma)) p,
         pApply (\x -> [x]) p,
         pEmpty []
      ]

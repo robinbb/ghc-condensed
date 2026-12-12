@@ -192,7 +192,7 @@ here is a bit tricky, but should work in most cases.
 >
 > 	ch:r -> lexReadCode r n (ch:c)
 >
-> 	[] -> \cont -> lexError "No closing '}' in code segment" []
+> 	[] -> \_ -> lexError "No closing '}' in code segment" []
 
 ----------------------------------------------------------------------------
 Utilities that read the rest of a token.
@@ -233,5 +233,5 @@ Utilities that read the rest of a token.
 >	'{':'-':r -> \line -> lexNestedComment line
 >			(\r -> lexNestedComment l cont r) r line
 >	'\n':r    -> \line -> lexNestedComment l cont r (line+1)
->	c:r       -> lexNestedComment l cont r
+>	_:r       -> lexNestedComment l cont r
 >	""	  -> \_ -> lexError "unterminated comment" r l

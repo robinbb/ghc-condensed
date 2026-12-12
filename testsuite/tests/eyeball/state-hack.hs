@@ -10,12 +10,12 @@ import GHC.Base
 
 {-# NOINLINE z #-}
 z :: State# a -> Bool
-z s = True
+z _ = True
 
 {-# NOINLINE k #-}
 k :: Int -> State# a -> Bool
-k y s = False
+k _ _ = False
 
 
 f []     = z
-f (x:xs) = k (length xs)
+f (_:xs) = k (length xs)

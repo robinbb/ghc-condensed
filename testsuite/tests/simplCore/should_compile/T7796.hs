@@ -62,7 +62,7 @@ host b x =
 
       go d (N i) = d `seq` case i of
         0# -> True
-        o  -> go b (N (i -# 1#)) -- NB must at (a ~ b)
+        _  -> go b (N (i -# 1#)) -- NB must at (a ~ b)
 
       go d (C x xs) = (d == d) `seq` go d (C (x -# 1#) xs)
   in go (3 :: Int) x

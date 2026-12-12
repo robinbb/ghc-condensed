@@ -2590,14 +2590,14 @@ fielddecl :: { LHsConDeclRecField GhcPs }
             {% let arr = HsModifiedFunArr noExtField [] $ HsStandardArr (EpColon (epUniTok $2))
                in amsA' (L (comb2 $1 $3)
                       (HsConDeclRecField noExtField
-                                    (reverse (map (\ln@(L l n)
+                                    (reverse (map (\(L l n)
                                                -> L (fromTrailingN l) $ FieldOcc noExtField (L (noTrailingN l) n)) (unLoc $1)))
                                     (mkConDeclField arr $3)))}
         | sig_vars modifiers1 '::' ctype
             {% do { hintLinear (getLoc $2)
                   ; amsA' (L (comb3 $1 $2 $4)
                       (HsConDeclRecField noExtField
-                                    (reverse (map (\ln@(L l n)
+                                    (reverse (map (\(L l n)
                                                -> L (fromTrailingN l) $ FieldOcc noExtField (L (noTrailingN l) n)) (unLoc $1)))
                                     (mkMultField (reverse $ unLoc $2) (epUniTok $3) $4)))} }
 
@@ -4186,8 +4186,8 @@ getPRIMDOUBLE     (L _ (ITprimdouble x)) = x
 getPRIMDOUBLE     tok = unexpectedToken "getPRIMDOUBLE" tok
 getINLINE         (L _ (ITinline_prag _ inl conl)) = (inl,conl)
 getINLINE         tok = unexpectedToken "getINLINE" tok
-getSPEC_INLINE    (L _ (ITspec_inline_prag src True))  = (Inline,FunLike)
-getSPEC_INLINE    (L _ (ITspec_inline_prag src False)) = (NoInline,FunLike)
+getSPEC_INLINE    (L _ (ITspec_inline_prag _ True))  = (Inline,FunLike)
+getSPEC_INLINE    (L _ (ITspec_inline_prag _ False)) = (NoInline,FunLike)
 getSPEC_INLINE    tok = unexpectedToken "getSPEC_INLINE" tok
 getCOMPLETE_PRAGs (L _ (ITcomplete_prag x)) = x
 getCOMPLETE_PRAGs tok = unexpectedToken "getCOMPLETE_PRAGs" tok
@@ -4527,7 +4527,7 @@ acsA !l a = do
   return $ reLoc (a l cs)
 
 ams1 :: MonadP m => Located a -> b -> m (LocatedA b)
-ams1 (L l a) b = do
+ams1 (L l _) b = do
   !cs <- getCommentsFor l
   return (L (EpAnn (spanAsAnchor l) noAnn cs) b)
 

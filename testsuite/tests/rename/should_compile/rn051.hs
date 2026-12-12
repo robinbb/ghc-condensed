@@ -9,4 +9,4 @@ module ShouldCompile where
 import Prelude
 
 foo :: Int -> Float
-foo x = 3.0
+foo _ = 3.0

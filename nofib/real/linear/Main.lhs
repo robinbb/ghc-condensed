@@ -99,10 +99,10 @@ import NofibUtils
 
 
 
-conv1 (Cg_stateC x r p q c) =
+conv1 (Cg_stateC _ r _ _ _) =
     (norm r) < 0.000001
 
-conv2 (Cg_stateC x r p q c) =
+conv2 (Cg_stateC _ r _ _ _) =
     sqrt (norm r) < 0.0000004
 
 \end{code}
@@ -147,7 +147,7 @@ main = replicateM_ 200 $ do
 test_data = hard_data
 
 noscale a b = (a,b)
-noprecond a b = b
+noprecond _ b = b
 
 test process data' set conv =
     run (test' process data' set conv,

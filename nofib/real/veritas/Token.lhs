@@ -61,7 +61,7 @@
 >	      | otherwise            = Clr
 >	  rev_tk = reverse tk
 
-> denull ( Rvd tk : tkl ) = error " optimise to trap some reserved earlier and reduce length of reserved set"
+> denull ( Rvd _ : _ ) = error " optimise to trap some reserved earlier and reduce length of reserved set"
 
 > denull ( Scan_Err mess : _ ) = [ Scan_Err mess ]
 

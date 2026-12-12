@@ -13,13 +13,13 @@
 
 
 ----- Defineing macros for test
-:def! ty    (\e -> putStrLn "called :ty macro" >> return "")
-:def! type  (\e -> putStrLn "called :type macro" >> return "")
-:def  type2 (\e -> putStrLn "called :type2 macro" >> return "")
-:def  time  (\e -> putStrLn "called :time macro" >> return "")
+:def! ty    (\_ -> putStrLn "called :ty macro" >> return "")
+:def! type  (\_ -> putStrLn "called :type macro" >> return "")
+:def  type2 (\_ -> putStrLn "called :type2 macro" >> return "")
+:def  time  (\_ -> putStrLn "called :time macro" >> return "")
 
-:def! ki    (\e -> putStrLn "called :ki macro" >> return "")
-:def  kind2 (\e -> putStrLn "called :kind2 macro" >> return "")
+:def! ki    (\_ -> putStrLn "called :ki macro" >> return "")
+:def  kind2 (\_ -> putStrLn "called :kind2 macro" >> return "")
 
 
 ----- Testing

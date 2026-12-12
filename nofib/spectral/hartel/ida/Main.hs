@@ -15,34 +15,34 @@ where {
 
 data
     T_pos=F_POS Int Int;
-    f_sel_1_POS (F_POS a_int_1 a_int_2)=a_int_1;
-    f_sel_2_POS (F_POS a_int_1 a_int_2)=a_int_2;
+    f_sel_1_POS (F_POS a_int_1 _)=a_int_1;
+    f_sel_2_POS (F_POS _ a_int_2)=a_int_2;
 data
     T_search=F_SEARCH Int Int T_board [T_pos];
-    f_sel_1_SEARCH (F_SEARCH a_int_1 a_int_2 a_board_3 a_po_4)=a_int_1;
-    f_sel_2_SEARCH (F_SEARCH a_int_1 a_int_2 a_board_3 a_po_4)=a_int_2;
-    f_sel_3_SEARCH (F_SEARCH a_int_1 a_int_2 a_board_3 a_po_4)=a_board_3;
-    f_sel_4_SEARCH (F_SEARCH a_int_1 a_int_2 a_board_3 a_po_4)=a_po_4;
+    f_sel_1_SEARCH (F_SEARCH a_int_1 _ _ _)=a_int_1;
+    f_sel_2_SEARCH (F_SEARCH _ a_int_2 _ _)=a_int_2;
+    f_sel_3_SEARCH (F_SEARCH _ _ a_board_3 _)=a_board_3;
+    f_sel_4_SEARCH (F_SEARCH _ _ _ a_po_4)=a_po_4;
 data
     T_solution=F_SOLUTION T_search Int;
-    f_sel_1_SOLUTION (F_SOLUTION a_search_1 a_int_2)=a_search_1;
-    f_sel_2_SOLUTION (F_SOLUTION a_search_1 a_int_2)=a_int_2;
+    f_sel_1_SOLUTION (F_SOLUTION a_search_1 _)=a_search_1;
+    f_sel_2_SOLUTION (F_SOLUTION _ a_int_2)=a_int_2;
 data
     T_split t1=F_SPLIT t1 t1;
-    f_sel_1_SPLIT (F_SPLIT a_arg_1 a_arg_2)=a_arg_1;
-    f_sel_2_SPLIT (F_SPLIT a_arg_1 a_arg_2)=a_arg_2;
-    f_sel_frst (F_SPLIT a_s1 a_s2)=a_s1;
+    f_sel_1_SPLIT (F_SPLIT a_arg_1 _)=a_arg_1;
+    f_sel_2_SPLIT (F_SPLIT _ a_arg_2)=a_arg_2;
+    f_sel_frst (F_SPLIT a_s1 _)=a_s1;
 data
     T_square=F_SQUARE T_pos T_pos;
-    f_sel_1_SQUARE (F_SQUARE a_pos_1 a_pos_2)=a_pos_1;
-    f_sel_2_SQUARE (F_SQUARE a_pos_1 a_pos_2)=a_pos_2;
-    f_sel_Curpos (F_SQUARE a_curpos a_home)=a_curpos;
+    f_sel_1_SQUARE (F_SQUARE a_pos_1 _)=a_pos_1;
+    f_sel_2_SQUARE (F_SQUARE _ a_pos_2)=a_pos_2;
+    f_sel_Curpos (F_SQUARE a_curpos _)=a_curpos;
 type
     T_board=T_split [T_square];
 data
     T_conf=F_CONF T_pos [T_square];
-    f_sel_1_CONF (F_CONF a_pos_1 a_squar_2)=a_pos_1;
-    f_sel_2_CONF (F_CONF a_pos_1 a_squar_2)=a_squar_2;
+    f_sel_1_CONF (F_CONF a_pos_1 _)=a_pos_1;
+    f_sel_2_CONF (F_CONF _ a_squar_2)=a_squar_2;
     f_show_square (F_SQUARE a_ps a_hm)=(:) '(' ((++) (f_show_pos a_ps) ((++) "-" ((++) (f_show_pos a_hm) ")")));
     f_show_pos (F_POS a_x a_y)=(:) '(' ((++) (strict_show_i a_x) ((++) "," ((++) (strict_show_i a_y) ")")));
     f_abs_i a_i1=
@@ -73,7 +73,7 @@ data
     f_benchmark_main::Int -> [Char];
     f_benchmark_main a_size=f_main' (6 :: Int) (a_size :: Int) (4 :: Int) (7 :: Int);
     f_func_split::(t1 -> Bool) -> [t1] -> T_split [t1];
-    f_func_split a_func []=F_SPLIT [] [];
+    f_func_split _ []=F_SPLIT [] [];
     f_func_split a_func (a_elem_1:a_elem_list)=
         let {
             r_sSPLIT_true_list_false_list=f_func_split a_func a_elem_list;
@@ -91,7 +91,7 @@ data
         else
             a_elem_1;
     f_rotate::Int -> [t1] -> [t1];
-    f_rotate a_nr_rotations []=[];
+    f_rotate _ []=[];
     f_rotate 0 a_elem_list=a_elem_list;
     f_rotate a_nr_rotations (a_elem_1:a_elem_list)=f_rotate (((-) :: (Int -> Int -> Int)) a_nr_rotations (1 :: Int)) ((++) a_elem_list ((:) a_elem_1 []));
     f_cons_rnd_gen::Int -> [Int];
@@ -118,7 +118,7 @@ data
             r_worst_case=F_SEARCH a_max_shift (0 :: Int) (F_SPLIT [] []) []
          } in  f_optimize (f_forced_check (F_SEARCH r_init_manh_dist r_init_manh_dist (f_select_moves a_hole a_disk_list) ((:) a_hole []))) r_worst_case a_delta;
     f_divide::T_search -> [T_search];
-    f_divide (F_SEARCH a_bound a_depth (F_SPLIT [] a_fixed) a_path)=[];
+    f_divide (F_SEARCH _ _ (F_SPLIT [] _) _)=[];
     f_divide (F_SEARCH a_bound a_depth (F_SPLIT a_movables a_fixed) a_path)=
         let {
             r_sSQUARE_cur_pos_home=maybe (error "head: empty list") NE.head (NE.nonEmpty a_movables);
@@ -134,9 +134,9 @@ data
             (F_SPLIT r_nxt_mov ((:) (F_SQUARE r_hole r_home) r_nxt_fix)) ((:) r_cur_pos a_path))) (f_divide (F_SEARCH a_bound a_depth (F_SPLIT r_movable
             ((:) (F_SQUARE r_cur_pos r_home) a_fixed)) a_path));
     f_upper_bound::T_search -> Int;
-    f_upper_bound (F_SEARCH a_bound a_depth a_board a_path)=((negate) :: (Int -> Int)) a_bound;
+    f_upper_bound (F_SEARCH a_bound _ _ _)=((negate) :: (Int -> Int)) a_bound;
     f_singleton::T_search -> Bool;
-    f_singleton (F_SEARCH a_bound a_depth a_board a_path)=((==) :: (Int -> Int -> Bool)) a_depth (0 :: Int);
+    f_singleton (F_SEARCH _ a_depth _ _)=((==) :: (Int -> Int -> Bool)) a_depth (0 :: Int);
     f_forced_check::T_search -> T_search;
     f_forced_check a_search_space=
         let {
@@ -190,7 +190,7 @@ data
             else
                 (f_reppart a_search_space a_worst_case a_delta (f_branch a_delta (f_upper_bound r_cur_opt_space) ((:) a_search_space []) (F_SOLUTION a_worst_case r_nr_part)));
     f_branch::Int -> Int -> [T_search] -> T_solution -> T_solution;
-    f_branch a_delta a_cut_off [] a_search_state=a_search_state;
+    f_branch _ _ [] a_search_state=a_search_state;
     f_branch a_delta a_cut_off (a_space_1:a_space_list) a_cur_sol=
         let {
             r_cur_opt_space=f_sel_1_SOLUTION a_cur_sol;
@@ -219,7 +219,7 @@ data
         else
             (((<) :: (Int -> Int -> Bool)) (f_upper_bound a_search_space) a_cut_off);
     f_par_branch::Int -> [T_search] -> T_solution -> T_solution;
-    f_par_branch a_cut_off [] a_search_state=a_search_state;
+    f_par_branch _ [] a_search_state=a_search_state;
     f_par_branch a_cut_off (a_space_1:a_space_list) a_cur_sol=
         let {
             r_cur_opt_space=f_sel_1_SOLUTION a_cur_sol;
@@ -253,9 +253,9 @@ data
     T_sandwarg t1=F_SANDWARG t1 Int;
     f_force' a_x=a_x;
     f_sandwich''::(t1 -> t2 -> t3) -> (T_sandwarg t1) -> (T_sandwarg t2) -> t3;
-    f_sandwich'' a_f (F_SANDWARG a_vap1 a_gsd1) (F_SANDWARG a_vap2 a_gsd2)=f_force' (miraseq (f_force' (miraseq (f_force' a_vap1) a_vap2)) (a_f a_vap1 a_vap2));
+    f_sandwich'' a_f (F_SANDWARG a_vap1 _) (F_SANDWARG a_vap2 _)=f_force' (miraseq (f_force' (miraseq (f_force' a_vap1) a_vap2)) (a_f a_vap1 a_vap2));
     f_sandwich'::(t1 -> t2) -> (T_sandwarg t1) -> t2;
-    f_sandwich' a_f (F_SANDWARG a_vap1 a_gsd1)=f_force' (miraseq (f_force' a_vap1) (a_f a_vap1));
+    f_sandwich' a_f (F_SANDWARG a_vap1 _)=f_force' (miraseq (f_force' a_vap1) (a_f a_vap1));
     f_prenorm::t1 -> t2 -> t2;
     f_prenorm a_a a_b=miraseq (f_force' a_a) a_b;
     f_abs::Double -> Double;
@@ -276,7 +276,7 @@ data
     f_concat::[[t1]] -> [t1];
     f_concat a_xs=f_foldr (++) [] a_xs;
     f_const::t1 -> t2 -> t1;
-    f_const a_x a_y=a_x;
+    f_const a_x _=a_x;
     f_digit::Char -> Bool;
     f_digit a_x=
         if (((<=) :: (Int -> Int -> Bool)) (fromEnum '0') (fromEnum a_x))
@@ -285,10 +285,10 @@ data
             False;
     f_drop::Int -> [t1] -> [t1];
     f_drop 0 a_x=a_x;
-    f_drop a_n (a_a:a_x)=f_drop (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x;
-    f_drop a_n a_x=[];
+    f_drop a_n (_:a_x)=f_drop (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x;
+    f_drop _ _=[];
     f_dropwhile::(t1 -> Bool) -> [t1] -> [t1];
-    f_dropwhile a_f []=[];
+    f_dropwhile _ []=[];
     f_dropwhile a_f (a_a:a_x)=
         if (a_f a_a)
         then (f_dropwhile a_f a_x)
@@ -299,7 +299,7 @@ data
     f_filter::(t1 -> Bool) -> [t1] -> [t1];
     f_filter a_f a_x=[a_a|a_a<-a_x,a_f a_a];
     f_foldl::(t1 -> t2 -> t1) -> t1 -> [t2] -> t1;
-    f_foldl a_op a_r []=a_r;
+    f_foldl _ a_r []=a_r;
     f_foldl a_op a_r (a_a:a_x)=
         let {
             f_strict a_f a_x=miraseq a_x (a_f a_x)
@@ -308,21 +308,21 @@ data
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
     f_foldl1 _ _ = error "f_foldl1: unexpected arguments";
     f_foldr::(t1 -> t2 -> t2) -> t2 -> [t1] -> t2;
-    f_foldr a_op a_r []=a_r;
+    f_foldr _ a_r []=a_r;
     f_foldr a_op a_r (a_a:a_x)=a_op a_a (f_foldr a_op a_r a_x);
     f_foldr1::(t1 -> t1 -> t1) -> [t1] -> t1;
-    f_foldr1 a_op (a_a:[])=a_a;
+    f_foldr1 _ (a_a:[])=a_a;
     f_foldr1 a_op (a_a:a_b:a_x)=a_op a_a (f_foldr1 a_op ((:) a_b a_x));
     f_foldr1 _ _ = error "f_foldr1: unexpected arguments";
     f_fst::(t1,t2) -> t1;
-    f_fst (a_a,a_b)=a_a;
+    f_fst (a_a,_)=a_a;
     f_id::t1 -> t1;
     f_id a_x=a_x;
     f_index::[t1] -> [Int];
     f_index a_x=
         let {
-            f_f a_n []=[];
-            f_f a_n (a_a:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
+            f_f _ []=[];
+            f_f a_n (_:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
          } in  f_f (0 :: Int) a_x;
     f_init::[t1] -> [t1];
     f_init (a_a:a_x)=
@@ -341,7 +341,7 @@ data
     f_layn::[[Char]] -> [Char];
     f_layn a_x=
         let {
-            f_f a_n []=[];
+            f_f _ []=[];
             f_f a_n (a_a:a_x)=(++) (f_rjustify (4 :: Int) (strict_show_i a_n)) ((++) ") " ((++) a_a ((++) "\n"
                 (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x))))
          } in  f_f (1 :: Int) a_x;
@@ -437,7 +437,7 @@ data
             f_g a_r (a_a:a_x)=(:) a_r (f_g (a_op a_r a_a) a_x)
          } in  f_g;
     f_snd::(t1,t2) -> t2;
-    f_snd (a_a,a_b)=a_b;
+    f_snd (_,a_b)=a_b;
     f_sort::[Int] -> [Int];
     f_sort a_x=
         let {
@@ -457,11 +457,11 @@ data
 data
     T_sys_message=F_Stdout [Char] | F_Stderr [Char] | F_Tofile [Char] [Char] | F_Closefile [Char] | F_Appendfile [Char] | F_System [Char] | F_Exit Int;
     f_take::Int -> [t1] -> [t1];
-    f_take 0 a_x=[];
+    f_take 0 _=[];
     f_take a_n (a_a:a_x)=(:) a_a (f_take (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x);
-    f_take a_n a_x=[];
+    f_take _ _=[];
     f_takewhile::(t1 -> Bool) -> [t1] -> [t1];
-    f_takewhile a_f []=[];
+    f_takewhile _ []=[];
     f_takewhile a_f (a_a:a_x)=
         if (a_f a_a)
         then ((:) a_a (f_takewhile a_f a_x))
@@ -484,15 +484,15 @@ data
             (f_until a_f a_g (a_g a_x));
     f_zip2::[t1] -> [t2] -> [(t1,t2)];
     f_zip2 (a_a:a_x) (a_b:a_y)=(:) (a_a,a_b) (f_zip2 a_x a_y);
-    f_zip2 a_x a_y=[];
+    f_zip2 _ _=[];
     f_zip3 (a_a:a_x) (a_b:a_y) (a_c:a_z)=(:) (a_a,a_b,a_c) (f_zip3 a_x a_y a_z);
-    f_zip3 a_x a_y a_z=[];
+    f_zip3 _ _ _=[];
     f_zip4 (a_a:a_w) (a_b:a_x) (a_c:a_y) (a_d:a_z)=(:) (a_a,a_b,a_c,a_d) (f_zip4 a_w a_x a_y a_z);
-    f_zip4 a_w a_x a_y a_z=[];
+    f_zip4 _ _ _ _=[];
     f_zip5 (a_a:a_v) (a_b:a_w) (a_c:a_x) (a_d:a_y) (a_e:a_z)=(:) (a_a,a_b,a_c,a_d,a_e) (f_zip5 a_v a_w a_x a_y a_z);
-    f_zip5 a_v a_w a_x a_y a_z=[];
+    f_zip5 _ _ _ _ _=[];
     f_zip6 (a_a:a_u) (a_b:a_v) (a_c:a_w) (a_d:a_x) (a_e:a_y) (a_f:a_z)=(:) (a_a,a_b,a_c,a_d,a_e,a_f) (f_zip6 a_u a_v a_w a_x a_y a_z);
-    f_zip6 a_u a_v a_w a_x a_y a_z=[];
+    f_zip6 _ _ _ _ _ _=[];
     f_zip::([t1],[t2]) -> [(t1,t2)];
     f_zip (a_x,a_y)=f_zip2 a_x a_y;
     f_main a_x=f_benchmark_main a_x;

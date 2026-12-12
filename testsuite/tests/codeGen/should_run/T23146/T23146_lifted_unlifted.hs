@@ -8,7 +8,7 @@ import Data.Type.Equality
 import Prelude (error)
 
 fieldsSam :: NP True -> NP True -> Bool
-fieldsSam (x' ::* xs) (y' ::* ys) = fieldsSam xs ys
+fieldsSam (_ ::* xs) (_ ::* ys) = fieldsSam xs ys
 fieldsSam (UNil Refl) (UNil Refl) = True
 fieldsSam _ _ = error "fieldsSam: unexpected arguments"
 

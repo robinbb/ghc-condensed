@@ -8,14 +8,14 @@ import GHC.Base (Any)
 import Prelude (error)
 
 listmap :: (a -> b) -> [a] -> [b]
-listmap f []       = []
+listmap _ []       = []
 listmap f (x : xs) = f x : listmap f xs
 
 data Nat = Z | S Nat
 
 {-# NOINLINE inject #-}
 inject :: Nat -> Nat -> Nat
-inject m i = i
+inject _ i = i
 
 {-# NOINLINE look #-}
 look :: Nat -> String -> Char
@@ -23,7 +23,7 @@ look Z _ = '0'
 look _ _ = error "look: unexpected arguments"
 
 showDigit :: Nat -> () -> Nat -> Char
-showDigit base prf d = look (inject base d) ""
+showDigit base _ d = look (inject base d) ""
 
 toDigits :: Nat -> Nat -> [Nat]
 toDigits Z Z = [Z]

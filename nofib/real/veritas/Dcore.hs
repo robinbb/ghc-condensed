@@ -60,7 +60,7 @@ encode :: (Eq b) => b -> [b] -> Int
 encode obj objL
 	= enc 0 objL
 	  where
-	  enc i [] = error "Encode" -- ** exn
+	  enc _ [] = error "Encode" -- ** exn
 	  enc i (obj1:objL)
 		| obj == obj1 = i
 		| otherwise   = enc (i+1) objL

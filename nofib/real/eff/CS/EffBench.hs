@@ -36,14 +36,14 @@ instance Functor (CS s) where
   {-# inline fmap #-}
 
 instance Applicative (CS s) where
-  pure a = CS $ \pure get put -> pure a
+  pure a = CS $ \pure _ _ -> pure a
   {-# inline pure #-}
   CS mf <*> CS ma = CS $ \pure get put ->
     mf (\f -> ma (pure . f) get put) get put
   {-# inline (<*>) #-}
 
 instance Monad (CS s) where
-  return a = CS $ \pure get put -> pure a
+  return a = CS $ \pure _ _ -> pure a
   {-# inline return #-}
   CS ma >>= f = CS $ \pure get put ->
     ma (\a -> runCS (f a) pure get put) get put
@@ -62,7 +62,7 @@ crunState :: CS s a -> s -> (a, s)
 crunState (CS f) = f
   (\a s -> (a, s))
   (\got s -> got s s)
-  (\s' put s -> put s')
+  (\s' put _ -> put s')
 {-# inline crunState #-}
 
 test2 :: Int -> ((), Int)

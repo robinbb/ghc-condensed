@@ -134,7 +134,7 @@ finalizer hash_key stable_key weak_ref =
         Just mvar -> do
                 (size,table) <- takeMVar mvar
                 bucket <- readArray table hash_key
-                let new_bucket = [ e | e@(MemoEntry sn weak) <- bucket,
+                let new_bucket = [ e | e@(MemoEntry sn _) <- bucket,
                                        sn /= stable_key ]
                 writeArray table hash_key new_bucket
                 putMVar mvar (size,table)

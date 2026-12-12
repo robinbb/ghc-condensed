@@ -13,6 +13,6 @@ import Data.List(inits, tails)
 functions :: [[a] -> [[a]]]
 functions = [inits, tails]
 
-output = [() | f <- functions, then group using f]
+output = [() | _f <- functions, then group using f]
 
 

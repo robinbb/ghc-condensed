@@ -128,7 +128,7 @@ parseMode ["client", nStr] =
     Nothing -> Left $ "Unable to parse integer argument: " ++ nStr
 parseMode ("client":_) = Left "Too many arguments for client mode."
 parseMode ("server":rest) = Right (RunServer rest)
-parseMode args = Left "Unknown mode, use client/server"
+parseMode _ = Left "Unknown mode, use client/server"
 
 usage :: IO ()
 usage = do

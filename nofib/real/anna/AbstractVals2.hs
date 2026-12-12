@@ -39,7 +39,7 @@ avTopR :: Domain -> Route
 avTopR Two               = One
 avTopR (Lift1 ds)        = Up1 (map avTopR ds)
 avTopR (Lift2 ds)        = UpUp2 (map avTopR ds)
-avTopR d@(Func dss dt)   = Rep (avTopR_aux d)
+avTopR d@(Func _ _)   = Rep (avTopR_aux d)
 
 
 -- ==========================================================--
@@ -78,9 +78,9 @@ avTopR_aux _ = error "avTopR_aux: unexpected argument"
 avBottomR :: Domain -> Route
 
 avBottomR Two               = Zero
-avBottomR (Lift1 ds)        = Stop1
-avBottomR (Lift2 ds)        = Stop2
-avBottomR d@(Func dss dt)   = Rep (avBottomR_aux d)
+avBottomR (Lift1 _)        = Stop1
+avBottomR (Lift2 _)        = Stop2
+avBottomR d@(Func _ _)   = Rep (avBottomR_aux d)
 
 
 -- ==========================================================--
@@ -132,11 +132,11 @@ avIsBottomR (Rep r)     = avIsBottomRep r
 --
 avIsBottomRep :: Rep -> Bool
 
-avIsBottomRep (RepTwo (Min1Max0 ar f1 f0))
+avIsBottomRep (RepTwo (Min1Max0 _ f1 _))
    = null f1
-avIsBottomRep (Rep1 (Min1Max0 lf_ar lf_f1 lf_f0) hfs)
+avIsBottomRep (Rep1 (Min1Max0 _ lf_f1 _) _)
    = null lf_f1
-avIsBottomRep (Rep2 (Min1Max0 lf_ar lf_f1 lf_f0) mf hfs)
+avIsBottomRep (Rep2 (Min1Max0 _ lf_f1 _) _ _)
    = null lf_f1
 
 
@@ -159,11 +159,11 @@ avIsTopR (Rep r)      = avIsTopRep r
 --
 avIsTopRep :: Rep -> Bool
 
-avIsTopRep (RepTwo (Min1Max0 ar f1 f0))
+avIsTopRep (RepTwo (Min1Max0 _ _ f0))
    = null f0
-avIsTopRep (Rep1 lf hfs)
+avIsTopRep (Rep1 _ hfs)
    = myAll avIsTopRep hfs
-avIsTopRep (Rep2 lf mf hfs)
+avIsTopRep (Rep2 _ _ hfs)
    = myAll avIsTopRep hfs
 
 
@@ -183,13 +183,13 @@ One          <<   Zero        = False
 
 Stop1        <<   _           = True
 Up1 rs1      <<   Up1 rs2     = avLEQR_list rs1 rs2
-Up1 rs1      <<   _           = False
+Up1 _      <<   _           = False
 
 Stop2        <<   _           = True
 Up2          <<   Stop2       = False
 Up2          <<   _           = True
 UpUp2 rs1    <<   UpUp2 rs2   = avLEQR_list rs1 rs2
-UpUp2 rs1    <<   _           = False
+UpUp2 _    <<   _           = False
 
 Rep rep1     <<   Rep rep2    = avBelowEQrep rep1 rep2
 _ << _ = error "<<: unexpected arguments"
@@ -257,7 +257,7 @@ avBelowEQfrel (MkFrel rs1) (MkFrel rs2)
 --
 avBelowEQfrontier :: Frontier -> Frontier -> Bool
 
-avBelowEQfrontier (Min1Max0 ar1 f1a f0a) (Min1Max0 ar2 f1b f0b)
+avBelowEQfrontier (Min1Max0 _ f1a _) (Min1Max0 _ f1b _)
    --
    -- | ar1 == ar2 {-INVARIANT-}
    --
@@ -267,7 +267,7 @@ avBelowEQfrontier (Min1Max0 ar1 f1a f0a) (Min1Max0 ar2 f1b f0b)
    --
    = let outer []        = True
          outer (x:xs)    = if inner x f1b then outer xs else False
-         inner y []      = False
+         inner _ []      = False
          inner y (z:zs)  = if z `avBelowEQfrel` y then True else inner y zs
      in
          outer f1a
@@ -302,20 +302,20 @@ avBelowEQrep _ _ = error "avBelowEQrep: unexpected arguments"
 --
 (\/) :: Route -> Route -> Route
 
-p@Zero         \/  q              = q
-p@One          \/  q              = p
+Zero         \/  q              = q
+p@One          \/  _              = p
 
-p@Stop1        \/  q              = q
-p@(Up1 rs1)    \/  Stop1          = p
-p@(Up1 rs1)    \/  Up1 rs2        = Up1 (myZipWith2 (\/) rs1 rs2)
+Stop1        \/  q              = q
+p@(Up1 _)    \/  Stop1          = p
+(Up1 rs1)    \/  Up1 rs2        = Up1 (myZipWith2 (\/) rs1 rs2)
 
-p@Stop2        \/  q              = q
+Stop2        \/  q              = q
 p@Up2          \/  Stop2          = p
-p@Up2          \/  q              = q
-p@(UpUp2 rs1)  \/  UpUp2 rs2      = UpUp2 (myZipWith2 (\/) rs1 rs2)
-p@(UpUp2 rs1)  \/  q              = p
+Up2          \/  q              = q
+(UpUp2 rs1)  \/  UpUp2 rs2      = UpUp2 (myZipWith2 (\/) rs1 rs2)
+p@(UpUp2 _)  \/  _              = p
 
-p@(Rep rep1)   \/  q@(Rep rep2)   = Rep (avLUBrep rep1 rep2)
+(Rep rep1)   \/  (Rep rep2)   = Rep (avLUBrep rep1 rep2)
 _ \/ _ = error "\\/: unexpected arguments"
 
 
@@ -331,7 +331,7 @@ avLUBfrel (MkFrel rs1) (MkFrel rs2)
 --
 avLUBfrontier :: Frontier -> Frontier -> Frontier
 
-avLUBfrontier (Min1Max0 ar1 f1a f0a) (Min1Max0 ar2 f1b f0b)
+avLUBfrontier (Min1Max0 ar1 f1a f0a) (Min1Max0 _ f1b f0b)
    -- | ar1 == ar2  {-INVARIANT-}
    = Min1Max0 ar1 (avLUBmin1frontier f1a f1b) (avLUBmax0frontier f0a f0b)
 
@@ -370,20 +370,20 @@ avLUBmax0frontier f0a f0b
 --
 (/\) :: Route -> Route -> Route
 
-p@Zero         /\  q                = p
-p@One          /\  q                = q
+p@Zero         /\  _                = p
+One          /\  q                = q
 
-p@Stop1        /\  q                = p
-p@(Up1 rs1)    /\  (Up1 rs2)        = Up1 (myZipWith2 (/\) rs1 rs2)
-p@(Up1 rs1)    /\  q                = q
+p@Stop1        /\  _                = p
+(Up1 rs1)    /\  (Up1 rs2)        = Up1 (myZipWith2 (/\) rs1 rs2)
+(Up1 _)    /\  q                = q
 
-p@Stop2        /\  q                = p
-p@Up2          /\  q@Stop2          = q
-p@Up2          /\  q                = p
-p@(UpUp2 rs1)  /\  q@(UpUp2 rs2)    = UpUp2 (myZipWith2 (/\) rs1 rs2)
-p@(UpUp2 rs1)  /\  q                = q
+p@Stop2        /\  _                = p
+Up2          /\  q@Stop2          = q
+p@Up2          /\  _                = p
+(UpUp2 rs1)  /\  (UpUp2 rs2)    = UpUp2 (myZipWith2 (/\) rs1 rs2)
+(UpUp2 _)  /\  q                = q
 
-p@(Rep rep1)   /\  q@(Rep rep2)     = Rep (avGLBrep rep1 rep2)
+(Rep rep1)   /\  (Rep rep2)     = Rep (avGLBrep rep1 rep2)
 _ /\ _ = error "/\\: unexpected arguments"
 
 
@@ -399,7 +399,7 @@ avGLBfrel (MkFrel rs1) (MkFrel rs2)
 --
 avGLBfrontier :: Frontier -> Frontier -> Frontier
 
-avGLBfrontier (Min1Max0 ar1 f1a f0a) (Min1Max0 ar2 f1b f0b)
+avGLBfrontier (Min1Max0 ar1 f1a f0a) (Min1Max0 _ f1b f0b)
    -- | ar1 == ar2  {-INVARIANT-}
    = Min1Max0 ar1 (avGLBmin1frontier f1a f1b) (avGLBmax0frontier f0a f0b)
 

@@ -16,10 +16,10 @@ unpackDoubleX2 v = case unpackDoubleX2# v of
   (# a0, a1 #) -> (D# a0, D# a1)
 
 indexFloatArrayAsFloatX4 :: UArray Int Float -> Int -> FloatX4#
-indexFloatArrayAsFloatX4 (UArray l u n ba) i = case i - l of I# i# -> indexFloatArrayAsFloatX4# ba i#
+indexFloatArrayAsFloatX4 (UArray l _ _ ba) i = case i - l of I# i# -> indexFloatArrayAsFloatX4# ba i#
 
 indexDoubleArrayAsDoubleX2 :: UArray Int Double -> Int -> DoubleX2#
-indexDoubleArrayAsDoubleX2 (UArray l u n ba) i = case i - l of I# i# -> indexDoubleArrayAsDoubleX2# ba i#
+indexDoubleArrayAsDoubleX2 (UArray l _ _ ba) i = case i - l of I# i# -> indexDoubleArrayAsDoubleX2# ba i#
 
 someFloatArray :: UArray Int Float
 someFloatArray = listArray (0, 7) [111.0, 222.0, 333.0, 444.0, 555.0, 666.0, 777.0, 888.0]

@@ -20,11 +20,11 @@ main = do
     hPutStr stderr (shows prog "\n")
     args <- getArgs
     hPutStr stderr (shows args "\n")
-    path <- getEnv "PATH"
+    _path <- getEnv "PATH"
     hPutStr stderr ("GOT PATH\n")
     stdin_txt <- getContents
     putStr stdin_txt
     file_cts <- readFile (maybe (error "head: empty list") NE.head (NE.nonEmpty args))
     hPutStr  stderr file_cts
     trace "hello, trace" $
-      catch (getEnv "__WURBLE__" >> return ()) (\ (e :: SomeException) -> error "hello, error")
+      catch (getEnv "__WURBLE__" >> return ()) (\ (_e :: SomeException) -> error "hello, error")

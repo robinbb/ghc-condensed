@@ -101,7 +101,7 @@
 			When this occurs the cells are condensed.
 
 > bsp' :: Partition -> (Faces,Region) -> BSPT -> BSPT -> BSPT
-> bsp' part (faces,region) (Cell x _ a) (Cell y _ b) | x==y = Cell x region (a+b)
+> bsp' _ (_,region) (Cell x _ a) (Cell y _ b) | x==y = Cell x region (a+b)
 > bsp' part nodeInfo left right = BSP part nodeInfo left right
 
 
@@ -151,7 +151,7 @@
 			added to the appropriate group.
 
 > partFaces :: Line -> Faces -> (Faces,Faces,Faces)
-> partFaces part [] = ([],[],[])
+> partFaces _ [] = ([],[],[])
 > partFaces part (face@(Fc section _):faces)
 >			      = par rest
 >				(case (location part section) of
@@ -227,7 +227,7 @@
 
 > segments :: (Status->Face->[a]) -> BSPT -> Face -> [a]
 > segments cellop (Cell status _ _) face = cellop status face
-> segments cellop (BSP part@(Fc _ p) _ left right) face@(Fc fs _)
+> segments cellop (BSP (Fc _ p) _ left right) face@(Fc fs _)
 >		= case (location p fs) of
 > 			Coincident -> cellop In face
 > 			Intersects -> segments cellop left leftside ++
@@ -255,7 +255,7 @@
 			leafs.
 			
 > foldBSPT :: (Status->Region->Numb->a)->(Partition->(Faces,Region)->a->a->a)->BSPT->a
-> foldBSPT cellop nodeop (Cell x r a) = cellop x r a
+> foldBSPT cellop _ (Cell x r a) = cellop x r a
 > foldBSPT cellop nodeop (BSP part nodeinfo left right)
 >               = nodeop part nodeinfo left' right'
 >                 where
@@ -292,7 +292,7 @@
 	triangles - splits a convex region into triangles
 
 > triangles :: [Point] -> [[Point]]
-> triangles [p1,p2] = []
+> triangles [_,_] = []
 > triangles [p1,p2,p3] = [[p1,p2,p3]]
 > triangles (p1:p2:ps) = if left/=[] && right /=[] then
 >                               triangles (p1:p2:left) ++ triangles (p1:p2:right)
@@ -306,7 +306,7 @@
 	partPoints - partition a list of points w.r.t. a line
 
 > partPoints :: Line -> [Point] -> ([Point],[Point])
-> partPoints eqn [] = ([],[])
+> partPoints _ [] = ([],[])
 > partPoints eqn (p:pts) = if toBack p eqn
 >				then (p:left,right)
 >				else (left,p:right)

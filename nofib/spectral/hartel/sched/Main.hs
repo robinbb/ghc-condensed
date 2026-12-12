@@ -15,54 +15,54 @@ where {
 
 data
     T_jobdef=C_EMPTYJOBDEF | F_JOBDEF Int Int Int T_jobdef T_jobdef;
-    f_sel_1_JOBDEF (F_JOBDEF a_int_1 a_int_2 a_int_3 a_jobdef_4 a_jobdef_5)=a_int_1;
+    f_sel_1_JOBDEF (F_JOBDEF a_int_1 _ _ _ _)=a_int_1;
     f_sel_1_JOBDEF _ = error "f_sel_1_JOBDEF: unexpected argument";
-    f_sel_2_JOBDEF (F_JOBDEF a_int_1 a_int_2 a_int_3 a_jobdef_4 a_jobdef_5)=a_int_2;
+    f_sel_2_JOBDEF (F_JOBDEF _ a_int_2 _ _ _)=a_int_2;
     f_sel_2_JOBDEF _ = error "f_sel_2_JOBDEF: unexpected argument";
-    f_sel_3_JOBDEF (F_JOBDEF a_int_1 a_int_2 a_int_3 a_jobdef_4 a_jobdef_5)=a_int_3;
+    f_sel_3_JOBDEF (F_JOBDEF _ _ a_int_3 _ _)=a_int_3;
     f_sel_3_JOBDEF _ = error "f_sel_3_JOBDEF: unexpected argument";
-    f_sel_4_JOBDEF (F_JOBDEF a_int_1 a_int_2 a_int_3 a_jobdef_4 a_jobdef_5)=a_jobdef_4;
+    f_sel_4_JOBDEF (F_JOBDEF _ _ _ a_jobdef_4 _)=a_jobdef_4;
     f_sel_4_JOBDEF _ = error "f_sel_4_JOBDEF: unexpected argument";
-    f_sel_5_JOBDEF (F_JOBDEF a_int_1 a_int_2 a_int_3 a_jobdef_4 a_jobdef_5)=a_jobdef_5;
+    f_sel_5_JOBDEF (F_JOBDEF _ _ _ _ a_jobdef_5)=a_jobdef_5;
     f_sel_5_JOBDEF _ = error "f_sel_5_JOBDEF: unexpected argument";
     f_isEMPTYJOBDEF::T_jobdef -> Bool;
     f_isEMPTYJOBDEF C_EMPTYJOBDEF=True;
-    f_isEMPTYJOBDEF a_any=False;
+    f_isEMPTYJOBDEF _=False;
 data
     T_jobstat=C_EMPTYJOBSTAT | F_JOBSTAT Int Int Int Int T_jobdef;
-    f_sel_1_JOBSTAT (F_JOBSTAT a_int_1 a_int_2 a_int_3 a_int_4 a_jobdef_5)=a_int_1;
+    f_sel_1_JOBSTAT (F_JOBSTAT a_int_1 _ _ _ _)=a_int_1;
     f_sel_1_JOBSTAT _ = error "f_sel_1_JOBSTAT: unexpected argument";
-    f_sel_2_JOBSTAT (F_JOBSTAT a_int_1 a_int_2 a_int_3 a_int_4 a_jobdef_5)=a_int_2;
+    f_sel_2_JOBSTAT (F_JOBSTAT _ a_int_2 _ _ _)=a_int_2;
     f_sel_2_JOBSTAT _ = error "f_sel_2_JOBSTAT: unexpected argument";
-    f_sel_3_JOBSTAT (F_JOBSTAT a_int_1 a_int_2 a_int_3 a_int_4 a_jobdef_5)=a_int_3;
+    f_sel_3_JOBSTAT (F_JOBSTAT _ _ a_int_3 _ _)=a_int_3;
     f_sel_3_JOBSTAT _ = error "f_sel_3_JOBSTAT: unexpected argument";
-    f_sel_4_JOBSTAT (F_JOBSTAT a_int_1 a_int_2 a_int_3 a_int_4 a_jobdef_5)=a_int_4;
+    f_sel_4_JOBSTAT (F_JOBSTAT _ _ _ a_int_4 _)=a_int_4;
     f_sel_4_JOBSTAT _ = error "f_sel_4_JOBSTAT: unexpected argument";
-    f_sel_5_JOBSTAT (F_JOBSTAT a_int_1 a_int_2 a_int_3 a_int_4 a_jobdef_5)=a_jobdef_5;
+    f_sel_5_JOBSTAT (F_JOBSTAT _ _ _ _ a_jobdef_5)=a_jobdef_5;
     f_sel_5_JOBSTAT _ = error "f_sel_5_JOBSTAT: unexpected argument";
     f_isEMPTYJOBSTAT::T_jobstat -> Bool;
     f_isEMPTYJOBSTAT C_EMPTYJOBSTAT=True;
-    f_isEMPTYJOBSTAT a_any=False;
+    f_isEMPTYJOBSTAT _=False;
 data
     T_tree t1=F_LEAF Int | F_TREE (T_tree t1) (T_tree t1);
-    f_sel_1_TREE (F_TREE a_tree_1 a_tree_2)=a_tree_1;
+    f_sel_1_TREE (F_TREE a_tree_1 _)=a_tree_1;
     f_sel_1_TREE _ = error "f_sel_1_TREE: unexpected argument";
-    f_sel_2_TREE (F_TREE a_tree_1 a_tree_2)=a_tree_2;
+    f_sel_2_TREE (F_TREE _ a_tree_2)=a_tree_2;
     f_sel_2_TREE _ = error "f_sel_2_TREE: unexpected argument";
     f_sel_1_LEAF (F_LEAF a_int_1)=a_int_1;
     f_sel_1_LEAF _ = error "f_sel_1_LEAF: unexpected argument";
     f_mktree a_t1 a_t2=F_TREE a_t1 a_t2;
     f_isLEAF::(T_tree t1) -> Bool;
-    f_isLEAF (F_LEAF a_n)=True;
-    f_isLEAF a_any=False;
+    f_isLEAF (F_LEAF _)=True;
+    f_isLEAF _=False;
 data
     T_proc=F_PROC Int T_jobstat;
-    f_sel_1_PROC (F_PROC a_int_1 a_jobstat_2)=a_int_1;
-    f_sel_2_PROC (F_PROC a_int_1 a_jobstat_2)=a_jobstat_2;
+    f_sel_1_PROC (F_PROC a_int_1 _)=a_int_1;
+    f_sel_2_PROC (F_PROC _ a_jobstat_2)=a_jobstat_2;
 data
     T_paar t1=F_PAAR t1 t1;
-    f_sel_1_PAAR (F_PAAR a_arg_1 a_arg_2)=a_arg_1;
-    f_sel_2_PAAR (F_PAAR a_arg_1 a_arg_2)=a_arg_2;
+    f_sel_1_PAAR (F_PAAR a_arg_1 _)=a_arg_1;
+    f_sel_2_PAAR (F_PAAR _ a_arg_2)=a_arg_2;
     c_solo=F_JOBDEF (1 :: Int) (0 :: Int) (10 :: Int) C_EMPTYJOBDEF C_EMPTYJOBDEF;
     c_trio=F_JOBDEF (1 :: Int) (10 :: Int) (20 :: Int) c_job31 c_job32;
     c_job31=F_JOBDEF (2 :: Int) (0 :: Int) (30 :: Int) C_EMPTYJOBDEF C_EMPTYJOBDEF;
@@ -162,7 +162,7 @@ data
             else
                 (f_sandwich'' f_mktree (F_SANDWARG r_allocjob1 (((*) :: (Int -> Int -> Int)) (2 :: Int) r_nextlevel)) (F_SANDWARG r_allocjob2 (((+) :: (Int -> Int -> Int)) (((*) :: (Int -> Int -> Int)) (2 :: Int) r_nextlevel) (1 :: Int))));
     f_anyjob::[T_jobstat] -> [T_jobstat] -> Int -> T_paar [T_jobstat];
-    f_anyjob [] a_jobold a_pid=F_PAAR a_jobold [];
+    f_anyjob [] a_jobold _=F_PAAR a_jobold [];
     f_anyjob (a_job:a_jobnew) a_jobold a_pid=
         let {
             r_mark=f_sel_1_JOBSTAT a_job;
@@ -221,7 +221,7 @@ data
             a_y;
     f_addjob::[T_proc] -> [T_jobstat] -> [T_jobstat];
     f_addjob [] a_jobs=a_jobs;
-    f_addjob ((F_PROC a_pid (F_JOBSTAT a_mark a_zero a_x a_parent a_jdef)):a_prest) a_jobs=
+    f_addjob ((F_PROC a_pid (F_JOBSTAT a_mark _ _ a_parent a_jdef)):a_prest) a_jobs=
         let {
             r_jid=f_sel_1_JOBDEF a_jdef;
             r_js=f_sel_3_JOBDEF a_jdef;
@@ -235,7 +235,7 @@ data
                 (f_addjob a_prest (f_ackn a_parent a_jobs));
     f_addjob _ _ = error "f_addjob: unexpected arguments";
     f_perform::[T_proc] -> Int -> T_paar [T_proc];
-    f_perform [] a_s=F_PAAR [] [];
+    f_perform [] _=F_PAAR [] [];
     f_perform ((F_PROC a_pid a_jobst):a_prest) a_s=
         let {
             r_mark=f_sel_1_JOBSTAT a_jobst;
@@ -268,7 +268,7 @@ data
             else
                 (F_JOBSTAT (1 :: Int) r_fs (0 :: Int) a_parent a_jobdef);
     f_ackn::Int -> [T_jobstat] -> [T_jobstat];
-    f_ackn a_n []=[];
+    f_ackn _ []=[];
     f_ackn a_parent (a_job:a_jobrest)=
         let {
             r_mark=f_sel_1_JOBSTAT a_job;
@@ -331,9 +331,9 @@ data
     T_sandwarg t1=F_SANDWARG t1 Int;
     f_force' a_x=a_x;
     f_sandwich''::(t1 -> t2 -> t3) -> (T_sandwarg t1) -> (T_sandwarg t2) -> t3;
-    f_sandwich'' a_f (F_SANDWARG a_vap1 a_gsd1) (F_SANDWARG a_vap2 a_gsd2)=f_force' (miraseq (f_force' (miraseq (f_force' a_vap1) a_vap2)) (a_f a_vap1 a_vap2));
+    f_sandwich'' a_f (F_SANDWARG a_vap1 _) (F_SANDWARG a_vap2 _)=f_force' (miraseq (f_force' (miraseq (f_force' a_vap1) a_vap2)) (a_f a_vap1 a_vap2));
     f_sandwich'::(t1 -> t2) -> (T_sandwarg t1) -> t2;
-    f_sandwich' a_f (F_SANDWARG a_vap1 a_gsd1)=f_force' (miraseq (f_force' a_vap1) (a_f a_vap1));
+    f_sandwich' a_f (F_SANDWARG a_vap1 _)=f_force' (miraseq (f_force' a_vap1) (a_f a_vap1));
     f_prenorm::t1 -> t2 -> t2;
     f_prenorm a_a a_b=miraseq (f_force' a_a) a_b;
     f_abs::Double -> Double;
@@ -354,7 +354,7 @@ data
     f_concat::[[t1]] -> [t1];
     f_concat a_xs=f_foldr (++) [] a_xs;
     f_const::t1 -> t2 -> t1;
-    f_const a_x a_y=a_x;
+    f_const a_x _=a_x;
     f_digit::Char -> Bool;
     f_digit a_x=
         if (((<=) :: (Int -> Int -> Bool)) (fromEnum '0') (fromEnum a_x))
@@ -363,10 +363,10 @@ data
             False;
     f_drop::Int -> [t1] -> [t1];
     f_drop 0 a_x=a_x;
-    f_drop a_n (a_a:a_x)=f_drop (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x;
-    f_drop a_n a_x=[];
+    f_drop a_n (_:a_x)=f_drop (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x;
+    f_drop _ _=[];
     f_dropwhile::(t1 -> Bool) -> [t1] -> [t1];
-    f_dropwhile a_f []=[];
+    f_dropwhile _ []=[];
     f_dropwhile a_f (a_a:a_x)=
         if (a_f a_a)
         then (f_dropwhile a_f a_x)
@@ -377,7 +377,7 @@ data
     f_filter::(t1 -> Bool) -> [t1] -> [t1];
     f_filter a_f a_x=[a_a|a_a<-a_x,a_f a_a];
     f_foldl::(t1 -> t2 -> t1) -> t1 -> [t2] -> t1;
-    f_foldl a_op a_r []=a_r;
+    f_foldl _ a_r []=a_r;
     f_foldl a_op a_r (a_a:a_x)=
         let {
             f_strict a_f a_x=miraseq a_x (a_f a_x)
@@ -386,21 +386,21 @@ data
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
     f_foldl1 _ _ = error "f_foldl1: unexpected arguments";
     f_foldr::(t1 -> t2 -> t2) -> t2 -> [t1] -> t2;
-    f_foldr a_op a_r []=a_r;
+    f_foldr _ a_r []=a_r;
     f_foldr a_op a_r (a_a:a_x)=a_op a_a (f_foldr a_op a_r a_x);
     f_foldr1::(t1 -> t1 -> t1) -> [t1] -> t1;
-    f_foldr1 a_op (a_a:[])=a_a;
+    f_foldr1 _ (a_a:[])=a_a;
     f_foldr1 a_op (a_a:a_b:a_x)=a_op a_a (f_foldr1 a_op ((:) a_b a_x));
     f_foldr1 _ _ = error "f_foldr1: unexpected arguments";
     f_fst::(t1,t2) -> t1;
-    f_fst (a_a,a_b)=a_a;
+    f_fst (a_a,_)=a_a;
     f_id::t1 -> t1;
     f_id a_x=a_x;
     f_index::[t1] -> [Int];
     f_index a_x=
         let {
-            f_f a_n []=[];
-            f_f a_n (a_a:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
+            f_f _ []=[];
+            f_f a_n (_:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
          } in  f_f (0 :: Int) a_x;
     f_init::[t1] -> [t1];
     f_init (a_a:a_x)=
@@ -419,7 +419,7 @@ data
     f_layn::[[Char]] -> [Char];
     f_layn a_x=
         let {
-            f_f a_n []=[];
+            f_f _ []=[];
             f_f a_n (a_a:a_x)=(++) (f_rjustify (4 :: Int) (strict_show_i a_n)) ((++) ") " ((++) a_a ((++) "\n"
                 (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x))))
          } in  f_f (1 :: Int) a_x;
@@ -515,7 +515,7 @@ data
             f_g a_r (a_a:a_x)=(:) a_r (f_g (a_op a_r a_a) a_x)
          } in  f_g;
     f_snd::(t1,t2) -> t2;
-    f_snd (a_a,a_b)=a_b;
+    f_snd (_,a_b)=a_b;
     f_sort::[Int] -> [Int];
     f_sort a_x=
         let {
@@ -535,11 +535,11 @@ data
 data
     T_sys_message=F_Stdout [Char] | F_Stderr [Char] | F_Tofile [Char] [Char] | F_Closefile [Char] | F_Appendfile [Char] | F_System [Char] | F_Exit Int;
     f_take::Int -> [t1] -> [t1];
-    f_take 0 a_x=[];
+    f_take 0 _=[];
     f_take a_n (a_a:a_x)=(:) a_a (f_take (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x);
-    f_take a_n a_x=[];
+    f_take _ _=[];
     f_takewhile::(t1 -> Bool) -> [t1] -> [t1];
-    f_takewhile a_f []=[];
+    f_takewhile _ []=[];
     f_takewhile a_f (a_a:a_x)=
         if (a_f a_a)
         then ((:) a_a (f_takewhile a_f a_x))
@@ -562,15 +562,15 @@ data
             (f_until a_f a_g (a_g a_x));
     f_zip2::[t1] -> [t2] -> [(t1,t2)];
     f_zip2 (a_a:a_x) (a_b:a_y)=(:) (a_a,a_b) (f_zip2 a_x a_y);
-    f_zip2 a_x a_y=[];
+    f_zip2 _ _=[];
     f_zip3 (a_a:a_x) (a_b:a_y) (a_c:a_z)=(:) (a_a,a_b,a_c) (f_zip3 a_x a_y a_z);
-    f_zip3 a_x a_y a_z=[];
+    f_zip3 _ _ _=[];
     f_zip4 (a_a:a_w) (a_b:a_x) (a_c:a_y) (a_d:a_z)=(:) (a_a,a_b,a_c,a_d) (f_zip4 a_w a_x a_y a_z);
-    f_zip4 a_w a_x a_y a_z=[];
+    f_zip4 _ _ _ _=[];
     f_zip5 (a_a:a_v) (a_b:a_w) (a_c:a_x) (a_d:a_y) (a_e:a_z)=(:) (a_a,a_b,a_c,a_d,a_e) (f_zip5 a_v a_w a_x a_y a_z);
-    f_zip5 a_v a_w a_x a_y a_z=[];
+    f_zip5 _ _ _ _ _=[];
     f_zip6 (a_a:a_u) (a_b:a_v) (a_c:a_w) (a_d:a_x) (a_e:a_y) (a_f:a_z)=(:) (a_a,a_b,a_c,a_d,a_e,a_f) (f_zip6 a_u a_v a_w a_x a_y a_z);
-    f_zip6 a_u a_v a_w a_x a_y a_z=[];
+    f_zip6 _ _ _ _ _ _=[];
     f_zip::([t1],[t2]) -> [(t1,t2)];
     f_zip (a_x,a_y)=f_zip2 a_x a_y;
     f_main a_x=f_benchmark_main a_x;

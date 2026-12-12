@@ -34,12 +34,12 @@ class (Ord a, Foo a) => Baz a where
         o4 :: a -> a -> (String,String,String,a)
 
 instance (Ord a, Foo a) =>  Foo [a] where
-        o2 x = 100
+        o2 _ = 100
         o1 a b = a < b || o1 (maybe (error "head: empty list") NE.head (NE.nonEmpty a)) (maybe (error "head: empty list") NE.head (NE.nonEmpty b))
 
 -- instance Bar [a] where
 instance (Ord a, Foo a) => Bar [a] where
-        o3 x l = []
+        o3 _ _ = []
     --
     -- Lennart: I guess the instance declaration
     --  instance Bar [w] where

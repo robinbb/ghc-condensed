@@ -15,5 +15,5 @@ double_io x = return (x * 2)
 
 main = do
   double2 <- wrap_f_io double_io
-  x <- f_io double2 42
+  _ <- f_io double2 42
   return ()

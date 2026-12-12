@@ -57,7 +57,7 @@ type ASetter s t a b = (a -> Identity b) -> s -> Identity t
 class Monad m => MonadState s m | m -> s where
 
 (.=) :: MonadState s m => ASetter s s a b -> b -> m ()
-l .= b = undefined
+_ .= _ = undefined
 {-# INLINE (.=) #-}
 
 type AacEncT rate channels codec m a = RWST Int () (AacEncSt rate channels codec) m a

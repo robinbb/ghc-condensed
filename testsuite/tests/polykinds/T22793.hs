@@ -13,4 +13,4 @@ bob :: forall {k1} {ks} {ka} q (p :: k1 -> q -> Type)
               (f :: ka -> q) (s :: ks) (t :: ks)
               (a :: ka) (b :: ka). Foo s a
      => p a (f b) -> p s (f t)
-bob f = undefined
+bob _f = undefined

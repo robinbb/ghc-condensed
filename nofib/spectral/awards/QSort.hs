@@ -19,8 +19,8 @@ sort :: (Ord a) => [a] -> [a]
 sort      l = qsort (<=) l []
 
 -- qsort is stable and does not concatenate.
-qsort le []     r = r
-qsort le [x]    r = x:r
+qsort _ []     r = r
+qsort _ [x]    r = x:r
 qsort le (x:xs) r = qpart le x xs [] [] r
 
 -- qpart partitions and sorts the sublists
@@ -35,8 +35,8 @@ qpart le x (y:ys) rlt rge r =
 	qpart le x ys (y:rlt) rge r
 
 -- rqsort is as qsort but anti-stable, i.e. reverses equal elements
-rqsort le []     r = r
-rqsort le [x]    r = x:r
+rqsort _ []     r = r
+rqsort _ [x]    r = x:r
 rqsort le (x:xs) r = rqpart le x xs [] [] r
 
 rqpart le x [] rle rgt r =

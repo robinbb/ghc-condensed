@@ -20,7 +20,7 @@ import GHC.IO.Handle.FD
 main = do
   ecode <- waitForProcess =<< spawnProcess "mkfifo" ["fifo"]
   case ecode of
-    ExitFailure code -> putStrLn "mkfifo failed"
+    ExitFailure _ -> putStrLn "mkfifo failed"
     ExitSuccess -> do
       passed <- newEmptyMVar
       opener <- forkIO $

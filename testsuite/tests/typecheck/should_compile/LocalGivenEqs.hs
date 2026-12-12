@@ -1,6 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE TypeFamilies, TypeOperators #-}
-{-# OPTIONS_GHC -Wno-unused-matches #-}
 
 module LocalGivenEqs where
 
@@ -133,7 +132,7 @@ happyReduction_508 (happy_x_8 `HappyStk`
         happy_x_3 `HappyStk`
         happy_x_2 `HappyStk`
         happy_x_1 `HappyStk`
-        happyRest) tk
+        _) _
          = happyThen ((case happyOutTok happy_x_1 of { happy_var_1 ->
         case happyOut201 happy_x_2 of { (HappyWrap201 happy_var_2) ->
         case happyOut205 happy_x_3 of { (HappyWrap205 happy_var_3) ->

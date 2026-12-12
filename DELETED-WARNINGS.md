@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**16 warning flags deleted.**
+**17 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -344,6 +344,27 @@ A flag kept, with its default changed; the fields are as above, with
 - Notes: Three shapes defeat any limit: a guard chain or view-pattern
   table, a string literal pattern (expanded per character), a where-bound
   match inheriting its equation's uncovered set; five modules carry pragmas.
+
+`-Wunused-matches`
+
+- Deleted: 2026-12-11.
+- Now: Error, no flag.
+- Codes: GHC-40910, `TcRnUnusedName` with the `UnusedNameMatch`
+  provenance (the code stays live for the top-level, imported and
+  type-pattern ones): a variable bound by a term-level pattern, an
+  invisible type pattern `@a` included, that the right-hand side does not
+  use. A name beginning with an underscore is never reported; a bind at
+  the GHCi prompt, a pattern quote, the fields a `{..}` binds and derived
+  code are exempt.
+- Groups: `-W`.
+- Files: compiler 12, libraries 53, utils 8, nofib 297, testsuite 1,125,
+  docs 1, Hadrian 2, CLAUDE.md; corpus 221.
+- Lines: +8,099 −7,948, net +151 (the CLAUDE.md paragraphs, the
+  derived-code exemption and the accepted expectations; the sites are
+  one-for-one rewrites).
+- Notes: A wildcard, or `_name` where an expectation names it; `x@p` loses
+  its `x@`. happy names every binder it generates: Hadrian's
+  `wildcardUnusedBinders` and the corpus happy-lib copies fix the shapes.
 
 `-Wunused-packages`
 

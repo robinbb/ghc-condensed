@@ -125,7 +125,7 @@ guardedA pred x = fmap inner (pred x)
 {-# INLINABLE fold1M #-}
 fold1M :: (Partial, Monad m) => (a -> a -> m a) -> [a] -> m a
 fold1M f (x:xs) = foldM f x xs
-fold1M f xs = error "fold1M: empty list"
+fold1M _ _ = error "fold1M: empty list"
 
 -- | Like 'fold1M' but discards the result.
 {-# INLINABLE fold1M_ #-}
@@ -141,7 +141,7 @@ fold1M_ f xs = fold1M f xs >> pure ()
 -- > partitionM (const Nothing) [1,2,3] == Nothing
 {-# INLINABLE partitionM #-}
 partitionM :: Monad m => (a -> m Bool) -> [a] -> m ([a], [a])
-partitionM f [] = pure ([], [])
+partitionM _ [] = pure ([], [])
 partitionM f (x:xs) = do
     res <- f x
     (as,bs) <- partitionM f xs
@@ -323,5 +323,5 @@ findM p = foldr (\x -> ifM (p x) (pure $ Just x)) (pure Nothing)
 -- | Like 'findM', but also allows you to compute some additional information in the predicate.
 {-# INLINABLE firstJustM #-}
 firstJustM :: Monad m => (a -> m (Maybe b)) -> [a] -> m (Maybe b)
-firstJustM p [] = pure Nothing
+firstJustM _ [] = pure Nothing
 firstJustM p (x:xs) = maybeM (firstJustM p xs) (pure . Just) (p x)

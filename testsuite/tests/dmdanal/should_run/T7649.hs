@@ -30,13 +30,13 @@ f (view -> Nothing) = "Got Nothing"
 f (view -> Just x)  = "Got Just " ++ show x
 
 g :: Bool -> String
-g (view -> x) = "g Got something"
+g (view -> _) = "g Got something"
 
 h :: Bool -> String
-h (view -> !x) = "h Got something"
+h (view -> !_) = "h Got something"
 
 i :: Bool -> String
-i !(view -> x) = "i Got something"
+i !(view -> _) = "i Got something"
 
 view :: Bool -> Maybe Int
 view False = Nothing

@@ -19,7 +19,7 @@ foo1 = t >>= \x -> return (p x)
 
 foo2 = do { x <- t ; return (p x) }
 
-blah x y = return (3::Int)
+blah _ _ = return (3::Int)
 
 main = do x <- foo2
           y <- foo1

@@ -35,13 +35,13 @@ type RealReg = Int
 data Loc = InReg RealReg | InMem
 
 saveClobberedTemps :: forall instr. [RealReg] -> IO [instr]
-saveClobberedTemps clobbered = nonDetFold maybe_spill [] Nil
+saveClobberedTemps _ = nonDetFold maybe_spill [] Nil
   where
     {-# NOINLINE maybe_spill #-}
     maybe_spill :: [instr] -> Loc -> IO [instr]
     maybe_spill instrs !loc =
       case loc of
-        InReg reg
+        InReg _
           | myFalse
           -> return []
         _ -> return instrs

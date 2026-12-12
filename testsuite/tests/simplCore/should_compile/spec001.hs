@@ -159,7 +159,7 @@ packLen len str = inlinePerformIO $ do
         fill_it_in p 0 str
         return (PS 0 len fp)
 
-fill_it_in p i [] = return ()
+fill_it_in _ _ [] = return ()
 fill_it_in p i (c:cs) = do pokeElemOff p i (c2w c); fill_it_in p (i+1) cs
 
 pack :: String -> PackedString
@@ -189,7 +189,7 @@ index ps i
   where len = length ps
 
 unsafeIndex :: PackedString -> Int -> Char
-unsafeIndex (PS off len fp) i =
+unsafeIndex (PS off _ fp) i =
   withPackedString fp $ \p -> do
     w <- peekElemOff (p `plusPtr` off) i
     return $! w2c w
@@ -324,13 +324,13 @@ split :: Char -> PackedString -> [PackedString]
 split c = splitWith (== c)
 
 splitWith :: (Char -> Bool) -> PackedString -> [PackedString]
-splitWith pred (PS off 0 fp) = []
+splitWith _ (PS _ 0 _) = []
 splitWith pred (PS off len fp) = splitWith' pred off len fp
 
 splitWith' pred off len fp =
   withPackedString fp $ \p -> splitLoop pred p 0 off len fp
 
-splitLoop pred p idx off len fp
+splitLoop _ p idx off _ fp
         | p `seq` idx `seq` off `seq` fp `seq` False = undefined
 splitLoop pred p idx off len fp
         | idx >= len  = return [PS off idx fp]
@@ -351,7 +351,7 @@ splitLoop pred p idx off len fp
 -- and returns the substring of the input string between (and including)
 -- these indices.
 substr :: PackedString -> Int -> Int -> PackedString
-substr (PS off len fp) begin end = PS (off+begin) (end-begin+1) fp
+substr (PS off _ fp) begin end = PS (off+begin) (end-begin+1) fp
 
 -- -----------------------------------------------------------------------------
 -- hPut
@@ -395,7 +395,7 @@ unpack ps = build (unpackFoldr ps)
 unpackList :: PackedString -> [Char]
 unpackList (PS off len fp) =
    withPackedString fp $ \p -> do
-      let loop p (-1) acc = return acc
+      let loop _ (-1) acc = return acc
           loop p n acc = do
              a <- peekElemOff p n
              loop p (n-1) (w2c a : acc)
@@ -405,7 +405,7 @@ unpackList (PS off len fp) =
 unpackFoldr :: PackedString -> (Char -> a -> a) -> a -> a
 unpackFoldr (PS off len fp) f c =
    withPackedString fp $ \p -> do
-      let loop p (-1) acc = return acc
+      let loop _ (-1) acc = return acc
           loop p n acc = do
              a <- peekElemOff p n
              loop p (n-1) (w2c a `f` acc)

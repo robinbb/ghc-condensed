@@ -161,7 +161,7 @@ cndf inputX = if sign then 1.0 - xLocal else xLocal
 
 
 blkSchlsEqEuroNoDiv :: FpType -> FpType -> FpType -> FpType -> FpType -> Bool -> Float -> FpType
-blkSchlsEqEuroNoDiv sptprice strike rate volatility time otype timet =
+blkSchlsEqEuroNoDiv sptprice strike rate volatility time otype _ =
    if not otype
    then (sptprice * nofXd1) - (futureValueX * nofXd2)
    else let negNofXd1 = 1.0 - nofXd1

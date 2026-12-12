@@ -6,12 +6,12 @@ tcfail140.hs:13:7: error: [GHC-83865]
       In an equation for ‘bar’: bar = f 3 9
     • Relevant bindings include bar :: t (bound at tcfail140.hs:13:1)
 
-tcfail140.hs:15:10: error: [GHC-83865]
+tcfail140.hs:15:11: error: [GHC-83865]
     • Couldn't match expected type ‘t2 -> t’ with actual type ‘Int’
     • The function ‘f’ is applied to two visible arguments,
         but its type ‘Int -> Int’ has only one
       In the expression: 3 `f` 4
-      In an equation for ‘rot’: rot xs = 3 `f` 4
+      In an equation for ‘rot’: rot _xs = 3 `f` 4
     • Relevant bindings include
         rot :: p -> t (bound at tcfail140.hs:15:1)
 

@@ -49,14 +49,14 @@ skip                 :: Interactive -> Interactive
 skip p inn             = p inn    -- a dressed up identity function
 
 end                  :: Interactive
-end inn                = ""
+end _                = ""
 
 writeln              :: String -> Interactive -> Interactive
 writeln txt p inn      = txt ++ p inn
 
 readch               :: (Char -> Interactive) -> String -> Interactive
-readch act def ""     = def
-readch act def (c:cs) = act c cs
+readch _ def ""     = def
+readch act _ (c:cs) = act c cs
 
 readln               :: String -> (String -> Interactive) -> Interactive
 readln prompt g inn    = prompt ++ lineOut 0 line ++ "\n"
@@ -72,7 +72,7 @@ rubout  :: Char -> Bool
 rubout c = (c=='\DEL' || c=='\BS')
 
 lineOut                      :: Int -> String -> String
-lineOut n ""                  = ""
+lineOut _ ""                  = ""
 lineOut n (c:cs)
           | n>0  && rubout c  = "\BS \BS" ++ lineOut (n-1) cs
           | n==0 && rubout c  = lineOut 0 cs
@@ -80,7 +80,7 @@ lineOut n (c:cs)
 
 noBackSpaces :: String -> String
 noBackSpaces  = reverse . delete 0 . reverse
-                where delete n ""          = ""
+                where delete _ ""          = ""
                       delete n (c:cs)
                                | rubout c  = delete (n+1) cs
                                | n>0       = delete (n-1) cs

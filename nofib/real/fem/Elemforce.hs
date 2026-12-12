@@ -30,7 +30,7 @@ forces db uvw =
 	where
 	force_2d_bar_s = force_2d_bar db uvw
 
-getefrc db element frc =
+getefrc _ element frc =
 	vecsub frc element
 
 force_2d_bar  db  uvw element =

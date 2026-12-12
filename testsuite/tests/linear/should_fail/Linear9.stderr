@@ -1,4 +1,3 @@
-
 Linear9.hs:11:17: error: [GHC-18872]
     • Couldn't match type ‘Many’ with ‘One’
         arising from a non-linear pattern ‘_’
@@ -8,9 +7,9 @@ Linear9.hs:11:17: error: [GHC-18872]
 
 Linear9.hs:14:20: error: [GHC-18872]
     • Couldn't match type ‘Many’ with ‘One’
-        arising from multiplicity of ‘b’
-    • In the pattern: (a, b)
-      In an equation for ‘incorrectFstVar’: incorrectFstVar (a, b) = a
+        arising from multiplicity of ‘_b’
+    • In the pattern: (a, _b)
+      In an equation for ‘incorrectFstVar’: incorrectFstVar (a, _b) = a
 
 Linear9.hs:17:20: error: [GHC-18872]
     • Couldn't match type ‘Many’ with ‘One’
@@ -41,3 +40,4 @@ Linear9.hs:27:25: error: [GHC-18872]
       In the pattern: Foo a _
       In an equation for ‘incorrectTestFst’:
           incorrectTestFst (Foo a _) = a
+

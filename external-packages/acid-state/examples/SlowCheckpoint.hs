@@ -95,6 +95,6 @@ doTick acid
 
 timeIt action
     = do t1 <- getCurrentTime
-         ret <- action
+         _ <- action
          t2 <- getCurrentTime
          return (diffUTCTime t2 t1)

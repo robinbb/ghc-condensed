@@ -96,7 +96,7 @@ test name index read write val valBytes len = do
 intToBytes :: Word64 -> Int -> [Word8]
 intToBytes (W64# val0) (I# len0) = let
     result = go val0 len0
-    go v 0# = []
+    go _ 0# = []
     go v len =
       W8# (wordToWord8# (word64ToWord# v)) : go (v `uncheckedShiftRL64#` 8#) (len -# 1#)
   in

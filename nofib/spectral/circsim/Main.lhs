@@ -56,14 +56,14 @@ we have the identity	(get . put) xs == xs
 
 > get :: BinTree a b -> [a]
 > get (Cell x) = [x]
-> get (Node x l r) = get l ++ get r
+> get (Node _ l r) = get l ++ get r
 
 
 > upsweep :: (a -> a -> a)		-- node function
 >	  -> BinTree a b
 >	  -> (a, BinTree a (a,a))
-> upsweep f (Cell a)     = (a, Cell a)
-> upsweep f (Node x l r) = (f lv rv, Node (lv, rv) l' r')
+> upsweep _ (Cell a)     = (a, Cell a)
+> upsweep f (Node _ l r) = (f lv rv, Node (lv, rv) l' r')
 >     where
 >	(lv, l') = upsweep f l
 >	(rv, r') = upsweep f r
@@ -72,7 +72,7 @@ we have the identity	(get . put) xs == xs
 >	    -> c			-- starting value
 >	    -> BinTree d (a,b)
 >	    -> BinTree c ()
-> downsweep g d (Cell x) 	   = Cell d
+> downsweep _ d (Cell _) 	   = Cell d
 > downsweep g d (Node (lv,rv) l r) = Node () l' r'
 >	where
 >	(dl, dr) = g lv rv d
@@ -96,7 +96,7 @@ A left to right scan
 > scanL f u xs = (up_ans, get t')
 >	where
 >	(up_ans, t') = sweep_ud f down u (put xs)
->	down l r x = (x, f x l)
+>	down l _ x = (x, f x l)
 
 A right to left scan
 
@@ -104,7 +104,7 @@ A right to left scan
 > scanR f u xs = (up_ans, get t')
 >	where
 >	(up_ans, t') = sweep_ud f down u (put xs)
->	down l r x = (f r x, x)
+>	down _ r x = (f r x, x)
 
 Scans f left to right, and g right to left
 
@@ -120,7 +120,7 @@ Scans f left to right, and g right to left
 >       ans = (g r_ans ru, f lu l_ans)
 >       xs' = map (\x -> (x,x)) xs
 >       up (lx,ly) (rx,ry) = (f lx rx, g ly ry)
->       down (lx,ly) (rx,ry) (a,b) = ((a, g ry b), (f a lx, b))
+>       down (lx,_) (_,ry) (a,b) = ((a, g ry b), (f a lx, b))
 
 
 --------------------------------------------------------------------------------
@@ -193,7 +193,7 @@ Outputing circuits
 > -}
 
 > instance Show a => Show (State a) where
->	showsPrec p (PS {pid=x, compType=c, pathDepth=d,
+>	showsPrec _ (PS {pid=x, compType=c, pathDepth=d,
 >			 inports=ins, outports=outs})
 >		= shows (x,c,d,ins,outs) . showChar '\n'
 
@@ -355,9 +355,9 @@ are simulating.
 Pick up the values held in the output components for a circuit
 
 > collect_outputs :: Circuit a -> [a]
-> collect_outputs (size, ins, outs, states) = map get_output outs
+> collect_outputs (_, _, outs, states) = map get_output outs
 >    where
->	get_output (label, p)
+>	get_output (_, p)
 >		 = third (maybe (error "head: empty list") NE.head (NE.nonEmpty [ maybe (error "head: empty list") NE.head (NE.nonEmpty (inports s)) | s<-states, p==pid s]))
 >	third (_,_,v) = v
 
@@ -409,7 +409,7 @@ Repeatedly send until all the request-to-send flags at depth d are False
 > acknowledge d states = not (or (map (check_requests . outports) states1))
 >     where
 >	check_requests xs = or (map check_lr_requests xs)
->	check_lr_requests (p,m,ql,dl,qr,dr) = ql || qr
+>	check_lr_requests (_,_,ql,_,qr,_) = ql || qr
 >	states1 = map (check_depth d) states
 
 Convert outports to packets, do a send, and then integrate packets
@@ -443,12 +443,12 @@ Updating outports
 > update_o :: Signal a => (Packet a, Packet a) -> OutPort a -> OutPort a
 > update_o (lp, rp) out = check_left lp (check_right rp out)
 
-> check_left (pid, port, pm, pql, pdl, pqr, pdr, e) (p, m, ql, dl, qr, dr)
+> check_left (_, _, _, _, _, pqr, pdr, _) (p, m, ql, dl, qr, dr)
 >	= if pqr && pdr>0
 >		then (p, m, ql, dl, qr, dr)		-- message blocked
 >		else (p, m, ql, dl, False, dr)		-- send right succeeded
 
-> check_right (pid, port, pm, pql, pdl, pqr, pdr, e) (p, m, ql, dl, qr, dr)
+> check_right (_, _, _, pql, pdl, _, _, _) (p, m, ql, dl, qr, dr)
 >	= if pql && pdl>0
 >	     then (p, m, ql, dl, qr, dr)		-- message blocked
 >	     else (p, m, False, dl, qr, dr)		-- send left succeeded
@@ -496,7 +496,7 @@ Make all requests False that are not at depth "d"
 > update_requests :: Signal a => Bool -> State a -> State a
 > update_requests b state
 >	= state { outports = [ (p, m, b, dl, b, dr)
->			       | (p, m, ql, dl, qr, dr) <- outports state ] }
+>			       | (p, m, _, dl, _, dr) <- outports state ] }
 
 --------------------------------------------------------------------------------
 Simulate all components at path depth "depth"
@@ -532,9 +532,9 @@ Place input values into circuit's input components
 > store_inputs :: Signal a => [(Label,a)] -> State a -> State a
 > store_inputs label_inputs state@(PS {compType=Inp})
 >	= maybe (error "head: empty list") NE.head (NE.nonEmpty [ update_outports state value
->			| ((label, input_pid), value) <- label_inputs,
+>			| ((_, input_pid), value) <- label_inputs,
 >						pid state == input_pid ])
-> store_inputs label_inputs state = state
+> store_inputs _ state = state
 
 
 --------------------------------------------------------------------------------
@@ -551,7 +551,7 @@ Critical path depth
 Returns the critical path length of a given circuit
 
 > critical_path_depth :: Signal a => Circuit a -> Int
-> critical_path_depth (size, ins, outs, states)
+> critical_path_depth (_, _, _, states)
 >	= maximum (map pathDepth states)
 
 --------------------------------------------------------------------------------
@@ -574,7 +574,7 @@ Utility functions
 > update_outports :: Signal a => State a -> a -> State a
 > update_outports state value
 >		= state { outports = [ (p, value, ql, dl, qr, dr)
->					| (p, m, ql, dl, qr, dr) <- outs ] }
+>					| (p, _, ql, dl, qr, dr) <- outs ] }
 >     where
 >	outs = outports state
 

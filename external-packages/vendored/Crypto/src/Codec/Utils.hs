@@ -109,7 +109,7 @@ i2osp l y =
 fromTwosComp :: Integral a => [Octet] -> a
 fromTwosComp x =  conv x
    where conv []       = 0
-         conv w@(x:xs) = if (testBit x msb)
+         conv w@(x:_) = if (testBit x msb)
                             then neg w
                             else pos w
          neg w@(x:xs)  = let z=(clearBit x msb):xs in

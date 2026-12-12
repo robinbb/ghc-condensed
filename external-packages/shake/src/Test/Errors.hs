@@ -185,7 +185,7 @@ main = testBuildArgs test optionsEnum $ \args -> do
     let catching out = flip actionCatch $ \(e :: SomeException) -> writeFile' out $ show e
     "catch1" %> \out -> catching out $ fail "magic1"
     "catch2" %> \out -> catching out $ liftIO $ killThread =<< myThreadId
-    "catch3.1" %> \out -> fail "magic3"
+    "catch3.1" %> \_ -> fail "magic3"
     "catch3.2" %> \out -> catching out $ need ["catch3.1"]
 
     -- not tested by default since only causes an error when idle GC is turned on

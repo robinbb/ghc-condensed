@@ -32,5 +32,5 @@ module ShouldCompile where
 
 
  runHandler :: M (IHR st) ->  IHandler st -> IO ()
- runHandler queue ih@(IHandler tstring inp out run) = runHandler queue ih
+ runHandler queue ih@(IHandler _ _ _ _) = runHandler queue ih
 

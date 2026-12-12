@@ -68,7 +68,7 @@ depth d m
 
 -- allocate and check lots of trees
 sumT :: Int -> Int -> Int -> Int
-sumT d 0 t = t
+sumT _ 0 t = t
 sumT  d i t = a `par` b `par` sumT d (i-1) ans
   where a = check (make i    d)
         b = check (make (-i) d)
@@ -78,7 +78,7 @@ check = check' True 0
 
 -- traverse the tree, counting up the nodes
 check' :: Bool -> Int -> Tree -> Int
-check' !b !z Nil          = z
+check' !_ !z Nil          = z
 check' b z (Node i l r)	  = check' (not b) (check' b (if b then z+i else z-i) l) r
 
 -- build a tree

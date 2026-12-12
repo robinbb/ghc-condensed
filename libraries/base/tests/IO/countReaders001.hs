@@ -13,7 +13,7 @@ main = do
   writeFile file "foo"
 
   h1 <- openFile file ReadMode
-  h2 <- openFile file ReadMode
+  _ <- openFile file ReadMode
   hClose h1
   tryIOError (openFile file AppendMode) >>= print
 

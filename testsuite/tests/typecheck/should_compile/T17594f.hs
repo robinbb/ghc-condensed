@@ -22,7 +22,7 @@ demo b = do -- this do-notation doesn't work without recent patch that expands H
 (>>=) = ($)
 
 doubleOrInt ::  Bool -> forall r. (forall a. (Num a, Show a) => a -> r) -> r
-doubleOrInt True  f = wrap [Num, Show] @Double 4.15 \ @a -> f -- hack to convert (Num a, (Show a, ())) into (Num a, Show a)
+doubleOrInt True  f = wrap [Num, Show] @Double 4.15 \ @_ -> f -- hack to convert (Num a, (Show a, ())) into (Num a, Show a)
 doubleOrInt False f = f @Int 14 -- but you can simply use `f`
 
 -- This function without RequiredTypeArguments would have ambiguous type

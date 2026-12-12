@@ -36,6 +36,6 @@ data Dynamic where
 
 dynApply :: Dynamic -> Dynamic -> Maybe Dynamic
 -- Changing TrFun to Fun also results in failure
-dynApply (Dynamic (Fun ta tr) f) (Dynamic ta' x) = undefined
+dynApply (Dynamic (Fun _ _) _) (Dynamic _ _) = undefined
 dynApply _ _ = Nothing
 

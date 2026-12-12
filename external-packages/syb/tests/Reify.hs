@@ -149,7 +149,7 @@ gmapConstr :: ([r] -> r')
            -> GTypeFun r
            -> GTypeFun (Constr -> r')
 
-gmapConstr (o::[r] -> r') f (t::TypeVal a) c
+gmapConstr (o::[r] -> r') f (_::TypeVal a) c
  =
    o $ query
 
@@ -195,7 +195,7 @@ gmapSubtermTypes o (r::r) f (t::TypeVal a)
 
   -- Constant out given type
   disable :: Data b => TypeVal b -> GTypeFun r -> GTypeFun r
-  disable (t::TypeVal b) f = f `extType` \(_::TypeVal b) -> r
+  disable (_::TypeVal b) f = f `extType` \(_::TypeVal b) -> r
 
   -- Reduce all subterm types
   reduce :: [GTypeFun' r -> (r,GTypeFun' r)] -> GTypeFun' r -> r
@@ -290,8 +290,8 @@ depthOfType p (t::TypeVal a)
   min' :: (Constr, Maybe Int) -> (Constr, Maybe Int) -> (Constr, Maybe Int)
   min' x (_, Nothing) = x
   min' (_, Nothing) x = x
-  min' (c, Just i) (c', Just i') | i <= i' = (c, Just i)
-  min' (c, Just i) (c', Just i')           = (c', Just i')
+  min' (c, Just i) (_, Just i') | i <= i' = (c, Just i)
+  min' (_, Just _) (c', Just i')           = (c', Just i')
 
   -- Updated predicate for unblocked types
   p' :: GTypeFun Bool
@@ -324,7 +324,7 @@ depthOfConstr p (t::TypeVal a) c
   max' Nothing _ = Nothing
   max' _ Nothing = Nothing
   max' (Just i) (Just i') | i >= i' = Just i
-  max' (Just i) (Just i')           = Just i'
+  max' (Just _) (Just i')           = Just i'
 
   -- Specific increment operator
   inc' Nothing = Nothing

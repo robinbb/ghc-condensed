@@ -4,7 +4,6 @@
 
 #if __GLASGOW_HASKELL__ >= 800
 -- Alex generates code with these warnings so we'll just ignore them.
-{-# OPTIONS_GHC -Wno-unused-matches #-}
 #endif
 
 module Language.JavaScript.Parser.Lexer
@@ -251,7 +250,7 @@ tokens :-
 
 -- Identifier    = {ID Head}{ID Tail}*
 -- <reg,divide> @IDHead(@IDTail)*  { \loc len str -> keywordOrIdent (take len str) loc }
-<reg,divide> @IdentifierStart(@IdentifierPart)*  { \ap@(loc,_,_,str) len -> keywordOrIdent (take len str) (toTokenPosn loc) }
+<reg,divide> @IdentifierStart(@IdentifierPart)*  { \(loc,_,_,str) len -> keywordOrIdent (take len str) (toTokenPosn loc) }
 
 -- ECMA-262 : Section 7.8.4 String Literals
 -- StringLiteral = '"' ( {String Chars1} | '\' {Printable} )* '"'

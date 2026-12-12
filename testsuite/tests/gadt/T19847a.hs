@@ -13,7 +13,7 @@ data T a b c where
 f :: forall b c. (T (Int,Int) b c -> Bool) -> (b,c)
 f = error "urk"
 
-h = f (\case { MkT @_ @_ @_ @Int p q -> True })
+h = f (\case { MkT @_ @_ @_ @Int _ _ -> True })
 -- Check that the @Int argument can affect
 -- the type at which `f` is instantiated
 -- So h :: forall c. (Int,c)

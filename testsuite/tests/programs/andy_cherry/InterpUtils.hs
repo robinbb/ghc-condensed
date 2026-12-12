@@ -99,7 +99,7 @@
        -> Board
        -> (String,Board)
 
- findAMove move_piece move_src move_dest brd@(Board arr mv _) 
+ findAMove move_piece move_src move_dest brd@(Board _ _ _) 
        = debug (move_txt,new_brd)
    where
 
@@ -284,23 +284,23 @@
 
 
  makeAMove :: Board -> PlayMove -> Board
- makeAMove board@(Board brd mv@(MoveNumber _ col) _)
-       move@(PlayMove piece pos pos' NothingSpecial)  =
+ makeAMove (Board brd mv@(MoveNumber _ col) _)
+       (PlayMove piece pos pos' NothingSpecial)  =
        Board (brd //  [ pos =: VacantSq,
                        pos' =: mkColBoardSq col piece ])
                        (incMove mv) Nothing
- makeAMove board@(Board brd mv@(MoveNumber _ col) _)
-       move@(PlayMove piece pos@(f,_) pos' BigPawnMove)  =
+ makeAMove (Board brd mv@(MoveNumber _ col) _)
+       (PlayMove piece pos@(f,_) pos' BigPawnMove)  =
        Board (brd //  [ pos =: VacantSq,
                        pos' =: mkColBoardSq col piece ])
                        (incMove mv) (Just f)
- makeAMove board@(Board brd mv@(MoveNumber _ col) _)
-       move@(PlayMove piece pos@(f,_) pos' (Queening q))  =
+ makeAMove (Board brd mv@(MoveNumber _ col) _)
+       (PlayMove _ pos@(f,_) pos' (Queening q))  =
        Board (brd //  [ pos =: VacantSq,
                        pos' =: mkColBoardSq col q])
                        (incMove mv) (Just f)
- makeAMove board@(Board brd mv@(MoveNumber _ col) _)   -- ASSERT ?
-       move@(PlayMove piece (f,_) (f',_) EnPassant) =
+ makeAMove (Board brd mv@(MoveNumber _ col) _)   -- ASSERT ?
+       (PlayMove _ (f,_) (f',_) EnPassant) =
        Board (brd // [ (f,st) =: VacantSq,
                        (f',fn) =: mkColBoardSq col Pawn,
                        (f',st) =: VacantSq ])
@@ -336,13 +336,13 @@
                (1,8) =: VacantSq ]) (incMove mv) Nothing
 
  disAmb _ [_] = ""
- disAmb (a,b) t@[(n,m),(x,y)] 
+ disAmb (a,b) [(n,_),(x,_)] 
        | n == x    = userFormatRank b
        | otherwise = userFormatFile a
  disAmb src lst = error ("PANIC: cant disambiguate: " ++ show src ++ show lst)
 
  createShortMove :: PlayMove -> String -> Board -> String
- createShortMove (PlayMove Pawn (f,r) dest q) "" brd = 
+ createShortMove (PlayMove Pawn (f,_) dest q) "" brd = 
        (if lookupBoard brd dest == Baddy || EnPassant == q
         then userFormatFile f ++ "x" ++ userFormatBoardPos dest
         else userFormatBoardPos dest) ++

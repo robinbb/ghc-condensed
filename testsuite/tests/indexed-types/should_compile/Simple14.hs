@@ -14,13 +14,13 @@ data EQ_ (x :: Type) (y :: Type) = EQ_
 -- Nov 2014: actually eqE has an ambiguous type
 -- Apr 2020: now it doesn't again
 eqE :: EQ_ x y -> (x~y => EQ_ z z) -> p
-eqE x y = error "eqE"
+eqE _ _ = error "eqE"
 
 eqI :: EQ_ x x
 eqI = error "eqI"
 
 ntI :: (forall p. EQ_ x y -> p) -> EQ_ x y
-ntI x = error "ntI"
+ntI _ = error "ntI"
 
 foo :: forall m n. EQ_ (Maybe m) (Maybe n)
 foo = ntI (\eq -> eq `eqE` (eqI :: EQ_ m n))

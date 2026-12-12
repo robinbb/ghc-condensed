@@ -42,7 +42,7 @@ These checks are a necessary evil/stopgap; long term, automate/replace/remove th
 {-# OPTIONS_GHC -Wno-unused-top-binds #-}
 {-# LANGUAGE MultiWayIf #-}
 {-# LANGUAGE RecordWildCards #-}
--- {-# OPTIONS_GHC -Wno-unused-matches #-}
+-- 
 
 module Hledger.Cli.Commands.Setup (
   setupmode

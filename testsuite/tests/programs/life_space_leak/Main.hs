@@ -13,7 +13,7 @@ import Data.String (String)
 import Text.Show (Show(show))
 import System.IO (putStr)
 import Prelude (Num((+), (-)), error)
-generations x = 30
+generations _ = 30
 
 data L a = N | C1 a (L a) | C2 a a (L a)
 
@@ -32,7 +32,7 @@ listChar_string (C1 x xs) = x : listChar_string xs
 listChar_string _ = error "listChar_string: unexpected argument"
 
 start :: a -> L (L Int)
-start x = (C1 N
+start _ = (C1 N
           (C1 N
           (C1 N
           (C1 N
@@ -126,15 +126,15 @@ shift2 x xs = zip32 (shiftr2 x xs) xs (shiftl2 x xs)
 -- copy
 
 copy1 :: Int -> Int -> L Int
-copy1 0 x = N
+copy1 0 _ = N
 copy1 n x = C1 x (copy1 (n-1) x)
 
 copy2 :: Int -> L Int -> L (L Int)
-copy2 0 x = N
+copy2 0 _ = N
 copy2 n x = C1 x (copy2 (n-1) x)
 
 copy3 :: Int -> Char -> L Char
-copy3 0 x = N
+copy3 0 _ = N
 copy3 n x = C1 x (copy3 (n-1) x)
 
 -- Displaying one generation
@@ -211,13 +211,13 @@ take3 _ _ = error "take3: unexpected arguments"
 -- init
 
 init1 :: L (L Int) -> L (L Int)
-init1 (C1 x N) = N
+init1 (C1 _ N) = N
 init1 (C1 x xs) = C1 x (init1 xs)
 init1 N = error "init1 got a bad list"
 init1 _ = error "init1: unexpected argument"
 
 init2 :: L Int -> L Int
-init2 (C1 x N) = N
+init2 (C1 _ N) = N
 init2 (C1 x xs) = C1 x (init2 xs)
 init2 N = error "init1 got a bad list"
 init2 _ = error "init2: unexpected argument"
@@ -239,35 +239,35 @@ tail2 _ = error "tail2: unexpected argument"
 map1 :: (Tuple3 (L Int) (L Int) (L Int) -> L Int) ->
                 L (Tuple3 (L Int) (L Int) (L Int))
              -> L (L Int)
-map1 f N = N
+map1 _ N = N
 map1 f (C1 x xs) = C1 (f x) (map1 f xs)
 map1 _ _ = error "map1: unexpected arguments"
 
 map2 :: (Int -> L Char) -> L Int -> L (L Char)
-map2 f N = N
+map2 _ N = N
 map2 f (C1 x xs) = C1 (f x) (map2 f xs)
 map2 _ _ = error "map2: unexpected arguments"
 
 map3 :: (L Int -> L Int) -> L (L Int) -> L (L Int)
-map3 f N = N
+map3 _ N = N
 map3 f (C1 x xs) = C1 (f x) (map3 f xs)
 map3 _ _ = error "map3: unexpected arguments"
 
 map4 :: (L Int -> L Char)
          -> L (L Int) -> L (L Char)
-map4 f N = N
+map4 _ N = N
 map4 f (C1 x xs) = C1 (f x) (map4 f xs)
 map4 _ _ = error "map4: unexpected arguments"
 
 map5 :: (Tuple2 (L Char) (L (L Int)) -> L Char)
           -> L (Tuple2 (L Char) (L (L Int)))
           -> L (L Char)
-map5 f N = N
+map5 _ N = N
 map5 f (C1 x xs) = C1 (f x) (map5 f xs)
 map5 _ _ = error "map5: unexpected arguments"
 
 map6 :: (Int -> L Char) -> L Int -> L (L Char)
-map6 f N = N
+map6 _ N = N
 map6 f (C1 x xs) = C1 (f x) (map6 f xs)
 map6 _ _ = error "map6: unexpected arguments"
 
@@ -291,7 +291,7 @@ concat1 = foldr_1 append1 N
 
 foldr_1 :: (L Char -> L Char -> L Char)
             -> L Char -> L (L Char) -> L Char
-foldr_1 f a N = a
+foldr_1 _ a N = a
 foldr_1 f a (C1 x xs) = f x (foldr_1 f a xs)
 foldr_1 _ _ _ = error "foldr_1: unexpected arguments"
 
@@ -316,7 +316,7 @@ append3 _ _ = error "append3: unexpected arguments"
 
 pzip f (C1 x1 xs) (C1 y1 ys)
  = C1 (f x1 y1) (pzip f xs ys)
-pzip f _ _ = N
+pzip _ _ _ = N
 
 
 zip1_ :: L (L Char)

@@ -32,7 +32,7 @@ gggg2 = do let x = 1
 
 gggg3 = do x <- getChar
            let y = 2
-           z <- getChar
+           _z <- getChar
            return (x + y) -- should error here
 
 gggg4 = do Just x <- getChar -- should error here

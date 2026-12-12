@@ -42,7 +42,7 @@ inMaxInverse _ _ _ _ = error "inMaxInverse: unexpected arguments"
 --
 inMMI_mindless :: Domain -> Rep -> Route -> ([FrontierElem], [FrontierElem])
 
-inMMI_mindless (Func dss dt) f a
+inMMI_mindless (Func dss _) f a
    = let totalInverseImage = inInverse_mindless dss f a
      in (avMaxfrel totalInverseImage, avMinfrel totalInverseImage)
 inMMI_mindless _ _ _ = error "inMMI_mindless: unexpected arguments"
@@ -77,25 +77,25 @@ inIntersect (max1, min1) (max2, min2)
 --
 inMMI :: Domain -> Rep -> Route -> ([FrontierElem], [FrontierElem])
 
-inMMI (Func dss dt) (RepTwo (Min1Max0 ar f1 f0)) Zero
+inMMI (Func dss _) (RepTwo (Min1Max0 _ _ f0)) Zero
    = (f0,
       if null f0 then [] else [MkFrel (map avBottomR dss)])
 
-inMMI (Func dss Two) (RepTwo (Min1Max0 ar f1 f0)) One
+inMMI (Func dss Two) (RepTwo (Min1Max0 _ f1 _)) One
    = (if null f1 then [] else [MkFrel (map avTopR dss)],
       f1)
 
-inMMI (Func dss (Lift1 dts)) (Rep1 (Min1Max0 ar lf_f1 lf_f0) hfs) Stop1
+inMMI (Func dss (Lift1 _)) (Rep1 (Min1Max0 _ _ lf_f0) _) Stop1
    = (lf_f0,
       if null lf_f0 then [] else [MkFrel (map avBottomR dss)])
 
 -- special case because this happens extremely frequently
-inMMI (Func dss (Lift1 [dt])) (Rep1 (Min1Max0 ar lf_f1 lf_f0) [hf]) (Up1 [r])
+inMMI (Func dss (Lift1 [dt])) (Rep1 (Min1Max0 _ lf_f1 _) [hf]) (Up1 [r])
    = let (hf_maxI, hf_minI) = inMMI (avUncurry dss dt) hf r
          min2 = avMinfrel [ x `avLUBfrel` y | x <- hf_minI, y <- lf_f1 ]
      in  inNormalise hf_maxI min2
 
-inMMI (Func dss (Lift1 dts)) (Rep1 (Min1Max0 ar lf_f1 lf_f0) hfs) (Up1 rs)
+inMMI (Func dss (Lift1 dts)) (Rep1 (Min1Max0 _ lf_f1 _) hfs) (Up1 rs)
    = let hf_domains = map (avUncurry dss) dts
          hf_MMIs = myZipWith3 inMMI hf_domains hfs rs
          (hf_maxI, hf_minI) = foldr1 inIntersect hf_MMIs

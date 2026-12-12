@@ -7,5 +7,5 @@ import Data.Int (Int)
 data T a where
   T :: b -> (b->Int) -> a -> T a
 
-f (T b f a) = a
+f (T _ _ a) = a
 

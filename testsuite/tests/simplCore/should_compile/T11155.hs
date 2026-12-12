@@ -9,7 +9,7 @@ foo :: Bool
 {-# NOINLINE foo #-}
 foo = error "rk"
 
-bar x = let t :: Char
+bar _ = let t :: Char
             t = case foo of { True -> 'v'; False -> 'y' }
         in [t]
 

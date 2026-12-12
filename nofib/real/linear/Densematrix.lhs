@@ -329,7 +329,7 @@ apply_factor factor m
 
 
 
-forward  [] p b = b
+forward  [] _ b = b
 forward (l:ls) (p:ps) b
    = y1 : (forward ls ps y')
      where
@@ -338,7 +338,7 @@ forward (l:ls) (p:ps) b
 forward _ _ _ = error "forward: unexpected arguments"
 
 
-backward [[u]] p y = map (map (/u)) y
+backward [[u]] _ y = map (map (/u)) y
 backward ((u1:u):us) (p:ps) (y:ys)
   = x
     where

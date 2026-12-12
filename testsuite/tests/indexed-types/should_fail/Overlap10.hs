@@ -14,7 +14,7 @@ type family F a b where
   F a b = b
 
 g :: a -> F a Bool
-g x = False
+g _x = False
 
 
 

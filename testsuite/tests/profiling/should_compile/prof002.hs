@@ -18,7 +18,7 @@ f xs ys = l
     s = g xs ys
     g [] _ = True
     g _ [] = False
-    g (x:xs) (y:ys) = g xs ys
+    g (_:xs) (_:ys) = g xs ys
 
 main = print (show x)
 

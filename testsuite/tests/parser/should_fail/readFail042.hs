@@ -7,7 +7,7 @@ import GHC.Exts
 import Prelude (fromInteger)
 
 foo = [ ()
-      | x <- [1..10]
+      | _ <- [1..10]
       , then take 5
       , then sortWith by x
       ]

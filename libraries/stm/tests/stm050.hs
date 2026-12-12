@@ -83,7 +83,7 @@ dumpDirectoryTable t
   that the key does not already exist in the table.
 -}
 addDirectoryTable :: DirectoryTable -> DirectoryEntry -> IO ()
-addDirectoryTable t e@(key,value)
+addDirectoryTable t e@(key,_)
  = do atomically (do l <- readTVar t
                      if filter (keyEquals key) l == []
                        then writeTVar t (e:l)
@@ -140,8 +140,8 @@ readDirectoryCommandCount cnt
 -}
 directoryFinder :: DirectoryState -> TVar Bool -> IO ()
 directoryFinder state done
- = do cc <- readDirectoryCommandCount cnt
-      l <- findDirectoryTable t 1
+ = do _ <- readDirectoryCommandCount cnt
+      _ <- findDirectoryTable t 1
 {-
       if l /= [] then
          putStr "found"
@@ -172,7 +172,7 @@ directoryDumper state
   and executes them.
 -}
 directoryListener :: Int -> DirectoryState -> TVar Bool -> IO ()
-directoryListener 0 state done = atomically (writeTVar done True)
+directoryListener 0 _ done = atomically (writeTVar done True)
 directoryListener n state done
  = do cmd <- atomically (do {cmd <- readTChan c; return cmd})
       case cmd of
@@ -190,7 +190,7 @@ directoryListener n state done
   commands to the DirectoryChannel.
 -}
 directoryPoster1 :: Int -> DirectoryState -> IO ()
-directoryPoster1 0 state = return ()
+directoryPoster1 0 _ = return ()
 directoryPoster1 n state
  = do let c = chan state
       postCommand c (DirectoryAdd 1 2)
@@ -201,7 +201,7 @@ directoryPoster1 n state
   commands to the DirectoryChannel.
 -}
 directoryPoster2 :: Int -> DirectoryState -> IO ()
-directoryPoster2 0 state = return ()
+directoryPoster2 0 _ = return ()
 directoryPoster2 n state
  = do let c = chan state
       postCommand c (DirectoryRemove 1)

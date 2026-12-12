@@ -49,7 +49,7 @@ paLex n ('{':cs)
         lexcomment n [] = paLex n []
         lexcomment n ('}':ds) = paLex n ds
         lexcomment n ('\n':ds) = lexcomment (n+1) ds
-        lexcomment n (e:es) = lexcomment n es
+        lexcomment n (_:es) = lexcomment n es
 
 paLex n ('\n':cs)
    = paLex (n+1) cs
@@ -73,7 +73,7 @@ paLex n (c:cs)
 paLex n (c:cs)
    = (n, [c]):paLex n cs
 
-paLex n [] = [(999999, "$$$")]
+paLex _ [] = [(999999, "$$$")]
 
 -- ====================================--
 -- === Generic parsing functions    ===--
@@ -99,7 +99,7 @@ paGetRest (PFail rest) = rest
 paLit :: [Char] ->
          Parser [Char]
 
-paLit lit []                          = PFail []
+paLit _ []                          = PFail []
 paLit lit ((n, t):ts)  | lit == t     = POk lit ts
                        | otherwise    = PFail ((n, t):ts)
 
@@ -108,10 +108,10 @@ paLit lit ((n, t):ts)  | lit == t     = POk lit ts
 --
 paAlts :: [([Char] -> Bool, Parser a)] -> Parser a
 
-paAlts pps [] = PFail []
+paAlts _ [] = PFail []
 
-paAlts [] toks = PFail []
-paAlts ((pred, par):pps) toks@((n,t):_)
+paAlts [] _ = PFail []
+paAlts ((pred, par):pps) toks@((_,t):_)
    | pred t  = par toks
    | otherwise = paAlts pps toks
 
@@ -240,8 +240,8 @@ paApply p f toks
 paSat :: (String -> Bool) ->
          Parser String
 
-paSat pred [] = PFail []
-paSat pred ((n,t):toks)
+paSat _ [] = PFail []
+paSat pred ((_,t):toks)
    | pred t     = POk t toks
    | otherwise  = PFail toks
 
@@ -277,7 +277,7 @@ paSyntax
 
 -- ================================================--
 paProgram = paThen3 f paTypeDefList (paLit ";;") paScdefs
-            where f a b c = (a,c)
+            where f a _ c = (a,c)
 
 -- ================================================--
 paName = paSat paIsName
@@ -313,7 +313,7 @@ paNumval :: [Char] -> Int
 paNumval cs
    = sum (powers 1 (map (\d -> fromEnum d - 48) (reverse cs)))
      where
-        powers n [] = []
+        powers _ [] = []
         powers n (h:t) = n*h : powers ((10 :: Int) *n) t
 
 -- ================================================--
@@ -328,12 +328,12 @@ paWithTrailingSemi p = paThen2 const p (paLit ";")
 
 -- ================================================--
 paTypeDefList = paZeroOrMore (paThen2 f paTypeDef (paLit ";"))
-                where f a b = a
+                where f a _ = a
 
 -- ================================================--
 paTypeDef
    = paThen4 f paName (paZeroOrMore paName) (paLit "::=") paConstrAlts
-     where f a b c d = (a,b,d)
+     where f a b _ d = (a,b,d)
 
 -- ================================================--
 paConstrAlts = paOneOrMoreWithSep paConstrAlt (paLit "|")
@@ -348,7 +348,7 @@ paTDefExpr
                (  paIsName,   paApply paName TDefVar) ]
       where
          paTDefExpr2 = paThen3 g (paLit "(") paTDefExpr3 (paLit ")")
-         g a b c = b
+         g _ b _ = b
          paTDefExpr3 = paThen2 h paName (paZeroOrMore paTDefExpr)
          h a b = TDefCons a b
 
@@ -363,7 +363,7 @@ paScdefs = paOneOrMore (paWithTrailingSemi paSc)
 -- ================================================--
 paSc = paThen4 mk_sc paName (paZeroOrMore paName) (paLit "=") paExpr
        where
-          mk_sc sc args eq rhs = (sc, (args, rhs))
+          mk_sc sc args _ rhs = (sc, (args, rhs))
 
 -- ================================================--
 paExpr
@@ -380,7 +380,7 @@ paLet = paThen4 mk_let
               paDefns
               (paLit "in") paExpr
         where
-        mk_let lett defns inn expr = ELet False defns expr
+        mk_let _ defns _ expr = ELet False defns expr
 
 
 -- ================================================--
@@ -389,7 +389,7 @@ paLetrec = paThen4 mk_letrec
               paDefns
               (paLit "in") paExpr
            where
-           mk_letrec letrecc defns inn expr = ELet True defns expr
+           mk_letrec _ defns _ expr = ELet True defns expr
 
 
 -- ================================================--
@@ -398,12 +398,12 @@ paDefns = paOneOrMoreWithSep paDefn (paLit ";")
 -- ================================================--
 paDefn = paThen3 mk_defn paName (paLit "=") paExpr
          where
-         mk_defn var equals rhs = (var,rhs)
+         mk_defn var _ rhs = (var,rhs)
 
 -- ================================================--
 paCase = paThen4 mk_case (paLit "case") paExpr (paLit "of") paAlters
          where
-         mk_case kase e ov alts = ECase e alts
+         mk_case _ e _ alts = ECase e alts
 
 -- ================================================--
 paAlters = paThen2 const (paOneOrMoreWithSep paAlter (paLit ";")) (paLit "end")
@@ -411,13 +411,13 @@ paAlters = paThen2 const (paOneOrMoreWithSep paAlter (paLit ";")) (paLit "end")
 -- ================================================--
 paAlter = paThen4 mk_alt paCname (paZeroOrMore paName) (paLit "->") paExpr
           where
-          mk_alt tag args arrow rhs = (tag, (args, rhs))
+          mk_alt tag args _ rhs = (tag, (args, rhs))
 
 -- ================================================--
 paLambda = paThen4 mk_lam
              (paLit "\\") (paOneOrMore paName) (paLit "->") paExpr
            where
-           mk_lam lam vars dot expr = ELam vars expr
+           mk_lam _ vars _ expr = ELam vars expr
 
 -- ================================================--
 paExpr1 = paThen2 paAssembleOp paExpr2 paExpr1c
@@ -472,7 +472,7 @@ paAtomic = paAlts [(paIsCname, paConstr),
 -- ================================================--
 paBracExpr = paThen3 mk_brack (paLit "(") paExpr (paLit ")")
              where
-             mk_brack open expr close = expr
+             mk_brack _ expr _ = expr
 
 -- ================================================--
 paConstr = paApply paCname EConstr
@@ -518,24 +518,24 @@ paValidTypeDefs tds rda
      where
         arityMap = map f tds
                    where
-                       f (tname, tvs, cal) = (tname, length tvs)
+                       f (tname, tvs, _) = (tname, length tvs)
         allTNames = map f tds
                     where
-                       f (tname, tvs, cal) = tname
+                       f (tname, _, _) = tname
         allCNames = concat (map f tds)
                     where
-                       f (tname, tvs, cal) = map first cal
+                       f (_, _, cal) = map first cal
         uniqueTNames = length allTNames == ((length . nub) allTNames)
         uniqueParNames = and (map f tds)
                          where
-                            f (tname, tvs, cal) = length tvs == ((length . nub) tvs)
+                            f (_, tvs, _) = length tvs == ((length . nub) tvs)
         uniqueCNames = length allCNames == ((length . nub) allCNames)
         balanced = and (map isBalanced tds)
                    where
                       tvsIn (TDefVar n) = [n]
-                      tvsIn (TDefCons n tel) = concat (map tvsIn tel)
+                      tvsIn (TDefCons _ tel) = concat (map tvsIn tel)
                       g tDefExprList = concat (map tvsIn tDefExprList)
-                      isBalanced (tname, tvs, cal)
+                      isBalanced (_, tvs, cal)
                          = (utSetFromList tvs) ==
                            (utSetFromList (concat (map (g . second) cal)))
         allDefined = utSetSubsetOf
@@ -543,9 +543,9 @@ paValidTypeDefs tds rda
                         (utSetFromList allTNames)
         rightArity = and (map f tds)
                      where
-                        f (tname, tvs, cal) = and (map (g . second) cal)
+                        f (_, _, cal) = and (map (g . second) cal)
                         g tDefExprList = and (map rArity tDefExprList)
-                        rArity (TDefVar v) = True
+                        rArity (TDefVar _) = True
                         rArity (TDefCons n tel)
                            = (length tel == utSureLookup arityMap "paVTD`rA`rA" n) &&
                              (and (map rArity tel))
@@ -555,7 +555,7 @@ paValidTypeDefs tds rda
                           utSetSubsetOf (utSetFromList (allVars cal))
                                         (utSetFromList (tvs++(groupOf tname rda)))
                        allVars cal = concat (map g cal)
-                       g (n, tel) = concat (map allTVs tel)
+                       g (_, tel) = concat (map allTVs tel)
                        allTVs (TDefVar n) = [n]
                        allTVs (TDefCons n tel) = n:concat (map allTVs tel)
                        groupOf tname ((rf, group):rest)

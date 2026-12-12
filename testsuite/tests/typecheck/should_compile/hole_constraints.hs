@@ -20,11 +20,11 @@ instance Eq a => C [a] where f3 = _
 
 -- "from a pattern with constructor ... in an equation for 'castWith'"
 castWith :: a :~: b -> a -> b
-castWith Refl x = _
+castWith Refl _x = _
 
 data AnyShow where
   AnyShow :: Show a => a -> AnyShow
 
 -- "from a pattern with constructor ... in a case alternative"
 foo :: AnyShow -> String
-foo a = case a of AnyShow x -> _
+foo a = case a of AnyShow _x -> _

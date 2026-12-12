@@ -8,11 +8,11 @@ import Prelude (error)
 f x y z =
     case ( x ++ x ++ x ++ x ++ x ) of
         []      -> []
-        [a]     -> error "2"
-        [a,b,c] ->
+        [_]     -> error "2"
+        [_,_,_] ->
                     case ( (y,z,y,z) ) of
 --                    (True, _, False, _) | True == False -> z
 --                    (True, _, False, _) | True == False -> z
                       _ -> z
 
-        (a:bs)  -> error "4"
+        (_:_)  -> error "4"

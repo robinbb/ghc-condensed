@@ -16,4 +16,4 @@ g :: forall (r::RuntimeRep).
 g _ = 3
 {-# NOINLINE g #-}
 
-foo = g @(F Int) (\x y -> y)
+foo = g @(F Int) (\_ y -> y)

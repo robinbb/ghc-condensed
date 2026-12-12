@@ -67,8 +67,8 @@ lookupTree tree n = followPath (getPath (1-n) []) tree
                         getPath _ _ = error "getPath: unexpected arguments"
 
                         followPath [] (TreeC x _ _)      = x
-                        followPath (0:ps) (TreeC x lc _) = followPath ps lc
-                        followPath (1:ps) (TreeC x _ rc) = followPath ps rc
+                        followPath (0:ps) (TreeC _ lc _) = followPath ps lc
+                        followPath (1:ps) (TreeC _ _ rc) = followPath ps rc
                         followPath _ _ = error "followPath: unexpected arguments"
 -------------------------------------------------------------------------------
 

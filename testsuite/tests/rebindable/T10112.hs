@@ -3,9 +3,9 @@ module T10112 where
 import qualified Prelude as P
 
 (>>=) :: a -> ((forall b . b) -> c) -> c
-a >>= f = f P.undefined
+_ >>= f = f P.undefined
 return a = a
-fail s = P.undefined
+fail _ = P.undefined
 
 t1 = 'd' >>= (\_ -> 'k')
 

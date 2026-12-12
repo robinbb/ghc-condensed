@@ -25,7 +25,7 @@ balanceR !_ _ !_ !_ = undefined
 -- | Should not unbox `kx`.
 naiveInsertInt :: Int -> a -> Map Int a -> Map Int a
 naiveInsertInt !kx x Tip = singleton kx x
-naiveInsertInt !kx x t@(Bin sz ky y l r) =
+naiveInsertInt !kx x (Bin sz ky y l r) =
     case compare kx ky of
         LT -> balanceL ky y l' r
            where !l' = naiveInsertInt kx x l

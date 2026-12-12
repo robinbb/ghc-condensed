@@ -103,7 +103,7 @@ runCase fast slow (x, y) = (slow x y == fast x y, slow x y, fast x y, (x, y))
 test :: (Show a, Num a, Eq a) => a -> (a -> a -> a) -> (a -> a -> a) -> String
 test _ fast slow = case failing of
     [] -> "OK"
-    ((_, e, a, i):xs) ->
+    ((_, e, a, i):_) ->
         "FAIL\n" ++ "   Input: " ++ show i ++ "\nExpected: " ++ show e ++
         "\n  Actual: " ++ show a
   where failing = dropWhile fst4 . map (runCase fast slow) $ cases

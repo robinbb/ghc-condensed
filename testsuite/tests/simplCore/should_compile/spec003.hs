@@ -13,6 +13,6 @@ import Data.Int (Int)
 newtype Gen a = MkGen{ unGen :: Int -> a }
 
 choose :: Eq a => a -> Gen a
-choose n = MkGen (\r -> n)
+choose n = MkGen (\_ -> n)
 
 oneof = choose (1::Int)

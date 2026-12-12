@@ -10,7 +10,7 @@ type Foo a b = () -> (Bar a => a)
 class Bar a where {}
 
 boo :: Foo p q
-boo x = undefined
+boo _ = undefined
 
 foo :: Foo a b
 foo y = id (\x -> boo x) y

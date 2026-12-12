@@ -9,7 +9,7 @@ import Text.Show (Show(show))
 data U a = U
 
 instance Functor U where
-  fmap f U = U
+  fmap _ U = U
 
 instance (Show a) => Show (U a) where
   show U = ""

@@ -1,3 +1,3 @@
 module ShouldSucceed where
 
-u x = \ (y,z) -> x
+u x = \ (_,_) -> x

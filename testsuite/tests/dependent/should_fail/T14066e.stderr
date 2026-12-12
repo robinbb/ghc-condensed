@@ -1,4 +1,4 @@
-T14066e.hs:17:66: error: [GHC-25897]
+T14066e.hs:17:67: error: [GHC-25897]
     • Expected a type, but ‘c'’ has kind ‘k1’
       ‘k1’ is a rigid type variable bound by
         the type signature for:
@@ -9,7 +9,7 @@ T14066e.hs:17:66: error: [GHC-25897]
       In the first argument of ‘Proxy’, namely ‘(b' :: c')’
       In an expression type signature: Proxy (b' :: c')
     • Relevant bindings include
-        p2 :: Proxy c (bound at T14066e.hs:17:28)
+        _p2 :: Proxy c (bound at T14066e.hs:17:28)
         _j :: Proxy a -> Proxy b -> Proxy c -> Proxy b
           (bound at T14066e.hs:17:5)
 

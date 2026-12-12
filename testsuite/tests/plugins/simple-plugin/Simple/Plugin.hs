@@ -32,7 +32,7 @@ findNameBinds :: String -> [CoreBind] -> First Name
 findNameBinds target = mconcat . map (findNameBind target)
 
 findNameBind :: String -> CoreBind -> First Name
-findNameBind target (NonRec b e) = findNameBndr target b
+findNameBind target (NonRec b _) = findNameBndr target b
 findNameBind target (Rec bes) = mconcat (map (findNameBndr target . fst) bes)
 
 findNameBndr :: String -> CoreBndr -> First Name

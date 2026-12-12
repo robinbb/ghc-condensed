@@ -26,17 +26,17 @@ raiseError (ErrorFileMany file) = error $ "Error: Found file multiple times: "++
 data PackageData = PackageData [FilePath] deriving Show
 
 getModule :: PackageData -> String -> IO ()
-getModule (PackageData rs@(root:rest)) file =
+getModule (PackageData (root:_)) file =
         do local <- testPackage root
            res <- testPackage root
            print (local, res)
            case (local,res) of
-                ([x], _) -> return ()
-                (_, [x]) -> return ()
+                ([_], _) -> return ()
+                (_, [_]) -> return ()
                 ([], []) -> raiseError $ ErrorFileNone
                 (as, bs) -> if as++bs == [] then error "Empty as++bs" else raiseError $ ErrorFileMany file
     where
-        testPackage pkg =
+        testPackage _ =
             do
                 bHi <- doesFileExist "/does/not/exist"
                 return [("","") | bHi]

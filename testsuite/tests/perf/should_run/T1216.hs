@@ -55,13 +55,13 @@ myindex b i = index b i
 
 matA :: MatrixA s -> VectorA s -> VectorA s -> ST s (VectorA s)
 (m  `matA` v) tmp = m `seq` v `seq` tmp `seq` l 1 1 0
-  where l !i !j !s | i>n = return tmp
+  where l !i !_ !_ | i>n = return tmp
         l  i  j  s | j>n = mywriteArray tmp i s >> l (i+1) 1 0
         l  i  j  s       = do a<-myreadArray m (i,j)
                               b<-myreadArray v j
                               l i (j+1) (s+a*b)
 
-loopA a p q n | n==0 = return q
+loopA _ _ q n | n==0 = return q
 loopA a p q n        = do
   (a `matA` p) q
   loopA a p q (n-1)

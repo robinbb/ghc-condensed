@@ -8,4 +8,4 @@ import Prelude (fromInteger, fromRational, negate)
 
 import Prelude (map, even, undefined, Bool)
 
-foo (Map even -> xs) = undefined
+foo (Map even -> _) = undefined

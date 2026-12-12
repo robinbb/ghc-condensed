@@ -19,13 +19,13 @@ import Data.Array
 
 nnode, nelem, nmats, nplds :: (Array Int Int, Array Int Float) -> Int
 
-nnode (idb, rdb)  =  idb ! 0
-nelem (idb, rdb)  =  idb ! 1
-nmats (idb, rdb)  =  idb ! 2
-nplds (idb, rdb)  =  idb ! 3
+nnode (idb, _)  =  idb ! 0
+nelem (idb, _)  =  idb ! 1
+nmats (idb, _)  =  idb ! 2
+nplds (idb, _)  =  idb ! 3
 
 getnxy :: (Array Int Int, Array Int Float) -> Int -> (Float, Float)
-getnxy (idb, rdb) node
+getnxy (_, rdb) node
 	= ( x, y )
 	  where
      		x = rdb ! index
@@ -33,7 +33,7 @@ getnxy (idb, rdb) node
 		index = (node - 1) * 2
 
 getnbc :: (Array Int Int, Array Int Float) -> Int -> Int
-getnbc (idb, rdb) node
+getnbc (idb, _) node
 	= idb ! ( 3 + node )
 
 getmpro :: (Array Int Int, Array Int Float) -> Int -> (Float, Float)

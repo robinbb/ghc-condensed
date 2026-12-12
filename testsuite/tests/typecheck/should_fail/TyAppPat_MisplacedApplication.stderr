@@ -1,18 +1,18 @@
 TyAppPat_MisplacedApplication.hs:12:13: error: [GHC-14964]
     • Illegal invisible type pattern: @a
       An invisible type pattern must be checked against a forall.
-    • In the pattern: MkT x @a y
-      In an equation for ‘foo1’: foo1 (MkT x @a y) = (x :: a)
+    • In the pattern: MkT x @a _y
+      In an equation for ‘foo1’: foo1 (MkT x @a _y) = (x :: a)
 
 TyAppPat_MisplacedApplication.hs:13:13: error: [GHC-14964]
     • Illegal invisible type pattern: @a
       An invisible type pattern must be checked against a forall.
-    • In the pattern: MkT x @a y @b
-      In an equation for ‘foo2’: foo2 (MkT x @a y @b) = (x :: a)
+    • In the pattern: MkT x @a _y @_b
+      In an equation for ‘foo2’: foo2 (MkT x @a _y @_b) = (x :: a)
 
-TyAppPat_MisplacedApplication.hs:13:18: error: [GHC-14964]
-    • Illegal invisible type pattern: @b
+TyAppPat_MisplacedApplication.hs:13:19: error: [GHC-14964]
+    • Illegal invisible type pattern: @_b
       An invisible type pattern must be checked against a forall.
-    • In the pattern: MkT x @a y @b
-      In an equation for ‘foo2’: foo2 (MkT x @a y @b) = (x :: a)
+    • In the pattern: MkT x @a _y @_b
+      In an equation for ‘foo2’: foo2 (MkT x @a _y @_b) = (x :: a)
 

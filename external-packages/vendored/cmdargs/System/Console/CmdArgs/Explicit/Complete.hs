@@ -99,10 +99,10 @@ followArgs m = first
               | null y -> norm i xs
               | otherwise -> norm i (('-':y):xs)
             where flg = getFlag [x]
-        norm i (x:xs) = norm (i+1) xs
+        norm i (_:xs) = norm (i+1) xs
 
-        val i flg [] = expectVal flg
-        val i flg (x:xs) = norm i xs
+        val _ flg [] = expectVal flg
+        val i _ (_:xs) = norm i xs
 
         argsPick i = let (lst,end) = modeArgs m in if i < length lst then Just $ lst !! i else end
 
@@ -124,7 +124,7 @@ expectMode :: [Mode a] -> String -> [Complete]
 expectMode mode = expectStrings (map modeNames mode)
 
 expectArg :: Maybe (Arg a) -> String -> [Complete]
-expectArg Nothing x = []
+expectArg Nothing _ = []
 expectArg (Just arg) x = expectFlagHelp (argType arg) x
 
 expectFlag :: [Flag a] -> String -> [Complete]

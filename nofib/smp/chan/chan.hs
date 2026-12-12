@@ -18,7 +18,7 @@ main = do
   [n] <- fmap (fmap read) getArgs
   c <- newChan
   m <- newEmptyMVar
-  a <- forkIO $ forM_ [1..n] $ \i -> writeChan c i
-  b <- forkIO $ do forM_ [1..n] $ \i -> readChan c; putMVar m ()
+  _ <- forkIO $ forM_ [1..n] $ \i -> writeChan c i
+  _ <- forkIO $ do forM_ [1..n] $ \_ -> readChan c; putMVar m ()
   takeMVar m
 

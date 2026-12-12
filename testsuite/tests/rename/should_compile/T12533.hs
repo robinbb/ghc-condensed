@@ -7,6 +7,6 @@ import Prelude (undefined)
 class Foo x where
   foo :: forall a . x a -> x a
   default foo :: forall a . x a -> x a
-  foo x = go
+  foo _ = go
     where go :: x a
           go = undefined

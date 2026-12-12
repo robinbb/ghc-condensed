@@ -12,7 +12,7 @@ import Prelude (Num((*), (+)))
 
 {-# NOINLINE foo #-}
 foo :: Bool -> Int -> Int -> Int
-foo True  _ x = 1
+foo True  _ _ = 1
 foo False _ x = x+1
 
 {-# NOINLINE bar #-}

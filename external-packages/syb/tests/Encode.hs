@@ -82,7 +82,7 @@ instance Applicative EncM where
   (<*>) = ap
 instance Monad EncM where
   return  = pure
-  c >>= f = undefined
+  _ >>= _ = undefined
 
 runEnc  :: EncM () -> [Bit]
 emitCon :: DataType -> Constr -> EncM ()

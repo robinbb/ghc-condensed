@@ -152,7 +152,7 @@ instance
     type Merged (DiscardRightHead h1 t1 h2 t2) = h1 :* Merged (MergerType t1 t2)
     type UnmergedLeft (DiscardRightHead h1 t1 h2 t2) = h1 :* t1
     type UnmergedRight (DiscardRightHead h1 t1 h2 t2) = h2 :* t2
-    mkMerge _ (h1 :* t1) (h2 :* t2) = h1 :* mkMerge (merger t1 t2) t1 t2
+    mkMerge _ (h1 :* t1) (_ :* t2) = h1 :* mkMerge (merger t1 t2) t1 t2
 
 instance
     (Mergeable t1 (h2 :* t2),

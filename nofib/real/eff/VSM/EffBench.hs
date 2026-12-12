@@ -37,7 +37,7 @@ instance Functor (VSM s) where
   {-# inline fmap #-}
 
 instance Applicative (VSM s) where
-  pure a = VSM $ \get put -> pure a
+  pure a = VSM $ \_ _ -> pure a
   VSM mf <*> VSM ma = VSM $ \get put ->
     mf get put >>= \f ->
     ma get put >>= \a -> pure (f a)
@@ -45,7 +45,7 @@ instance Applicative (VSM s) where
   {-# inline (<*>) #-}
 
 instance Monad (VSM s) where
-  return a = VSM $ \get put -> pure a
+  return a = VSM $ \_ _ -> pure a
   VSM ma >>= f = VSM $ \get put ->
     ma get put >>= \a -> runVSM (f a) get put
   {-# inline return #-}

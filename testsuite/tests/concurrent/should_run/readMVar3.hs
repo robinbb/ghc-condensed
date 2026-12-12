@@ -16,7 +16,7 @@ main = do
     m <- newMVar (0 :: Int)
     forkIO $ putMVar m 1
     yield
-    r1 <- readMVar m
-    r2 <- takeMVar m
-    r3 <- takeMVar m
+    _ <- readMVar m
+    _ <- takeMVar m
+    _ <- takeMVar m
     return ()

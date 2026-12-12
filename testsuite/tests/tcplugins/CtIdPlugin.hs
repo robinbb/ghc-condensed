@@ -78,8 +78,8 @@ solver _args defs ev givens wanteds = do
       pure $ TcPluginOk removedWanteds (catMaybes newWanteds)
 
 solveCt :: PluginDefs -> Ct -> TcPluginM (Maybe PredType)
-solveCt (PluginDefs {..}) ct@(classifyPredType . ctPred -> IrredPred pred)
+solveCt (PluginDefs {..}) (classifyPredType . ctPred -> IrredPred pred)
   | Just (tyCon, [arg]) <- splitTyConApp_maybe pred
   , tyCon == ctIdFam
   = pure $ Just arg
-solveCt _ ct = pure Nothing
+solveCt _ _ = pure Nothing

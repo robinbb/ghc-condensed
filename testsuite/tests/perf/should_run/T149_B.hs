@@ -23,5 +23,5 @@ playerMostOccur2 (x:xs)
 playerMostOccur2 _ = error "playerMostOccur2: unexpected argument"
 
 numOccur :: Int -> [Int] -> Int
-numOccur i is = length is
+numOccur _ is = length is
 

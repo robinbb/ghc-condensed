@@ -9,6 +9,6 @@ import System.IO (print)
 import Prelude (error)
 
 main = do
-  ~a <- return (error "don't error here!")
-  b <- return (error "error here!") -- this binding should be strict
+  ~_ <- return (error "don't error here!")
+  _ <- return (error "error here!") -- this binding should be strict
   print "should never reach here"

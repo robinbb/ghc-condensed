@@ -617,7 +617,7 @@ foundFailure st res ts =
 
 localMin :: State -> P.Result -> [Rose P.Result] -> IO (Int, Int, Int, P.Result)
 -- Don't try to shrink for too long
-localMin st res ts
+localMin st res _
   | numSuccessShrinks st + numTotTryShrinks st >= numTotMaxShrinks st =
     localMinFound st res
 localMin st res ts = do

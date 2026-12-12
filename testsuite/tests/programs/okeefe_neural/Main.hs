@@ -123,7 +123,7 @@ sigmoid x = 1.0/(1.0 + exp (0.0-x))
 
 mrand m n l u s =
   next_random_list (next_random_list f n) m s
-  where f s = (l + (u-l)*r, s1)
+  where f _ = (l + (u-l)*r, s1)
         (r, s1) = next_unit_random s
 
 train pats i_h_wt i_h_ch h_o_wt h_o_ch epochs s =
@@ -155,9 +155,9 @@ main = putStrLn (show ans)
           nout         = length out1
           s0           = new_random 353721
           (i_h_wt, s1) = mrand nhid (nin +1) (0.0-0.3) 0.3 s0
-          i_h_ch       = minit nhid (nin +1) (\i j -> 0.0)
+          i_h_ch       = minit nhid (nin +1) (\_ _ -> 0.0)
           (h_o_wt, s2) = mrand nout (nhid+1) (0.0-0.3) 0.3 s1
-          h_o_ch       = minit nout (nhid+1) (\i j -> 0.0)
+          h_o_ch       = minit nout (nhid+1) (\_ _ -> 0.0)
           (ans, _)     = train patterns i_h_wt i_h_ch h_o_wt h_o_ch epochs s2
 
 rate = 0.05

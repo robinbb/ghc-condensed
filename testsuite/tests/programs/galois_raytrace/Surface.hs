@@ -49,7 +49,7 @@ chgColor c (_, d, s, p) = (c, d, s, p)
 instance (Show c, Show v) => Show (SurfaceFn c v) where
   show (SFun _)   = "Surface function"
   -- show (SConst p) = "Surface constant: " ++ show p
-  show (SConst p) = "Surface constant"
+  show (SConst _) = "Surface constant"
 
 evalSurface :: SurfaceFn Color Double -> Int -> Double -> Double -> Properties Color Double
 evalSurface (SConst p) = \_ _ _ -> p

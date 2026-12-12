@@ -18,4 +18,4 @@ f (x :: Maybe Maybe) = x
 foo :: forall (f :: Type -> Type) . String
 foo = ""
 
-g x = foo @Int
+g _x = foo @Int

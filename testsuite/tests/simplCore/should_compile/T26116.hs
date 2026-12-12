@@ -12,7 +12,7 @@ import Data.Int (Int)
 data T a = MkT a
 
 instance Eq (T a) where
-    x == y = True
+    _x == _ = True
 
 class (forall b. Eq (T b)) => D a where { dop :: a -> a }
 

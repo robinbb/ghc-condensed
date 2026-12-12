@@ -112,7 +112,7 @@ instance Exception RegAllocTestException
 -- perform some action if the passed Bool is false
 assertOr :: (String -> IO ()) -> String -> Bool -> IO Bool
 assertOr alt msg False = alt msg >> return False
-assertOr _   msg True  = return True
+assertOr _   _ True  = return True
 
 -- | Raise an exception if the passed Bool is false
 assertIO :: String -> Bool -> IO Bool
@@ -234,4 +234,4 @@ testGraphNoSpills logger home_unit dflags' path us = do
                                     rSrms _ -> Just rSrms
                                 _ -> Nothing
 
-          matchesExpected (a, b, c) = a == 0 && b == 0
+          matchesExpected (a, b, _) = a == 0 && b == 0

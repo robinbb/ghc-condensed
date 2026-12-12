@@ -8,5 +8,5 @@ import Control.Exception
 -- trac #5561.
 
 main :: IO ()
-main = let e1 i = throw Overflow
+main = let e1 _ = throw Overflow
        in assert False (e1 5)

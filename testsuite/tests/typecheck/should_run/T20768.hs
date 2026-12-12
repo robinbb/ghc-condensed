@@ -31,5 +31,5 @@ main = do
   unboxed 1 2# (# 3, "4"# #)
 
 unboxed :: Int -> Int# -> (# Int, Addr# #) -> IO ()
-unboxed = \cases 1      1# (# 3     , s #) -> print ()
+unboxed = \cases 1      1# (# 3     , _ #) -> print ()
                  (I# x) y  (# (I# z), s #) -> putStrLn $ show (I# (x +# y +# z)) ++ unpackCString# s

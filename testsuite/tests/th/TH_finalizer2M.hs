@@ -11,6 +11,6 @@ import System.IO (IO)
 import Language.Haskell.TH.Syntax
 
 g :: IO ()
-g = $(do addModFinalizer (do d <- [d| f x = (2 :: Int) |]; addTopDecls d)
+g = $(do addModFinalizer (do d <- [d| f _ = (2 :: Int) |]; addTopDecls d)
          [| return ()|]
      )

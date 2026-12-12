@@ -558,11 +558,11 @@ readConditionContents single =
             fail "Missing space before )"
         void spacing
         return x
-      where endedWith str (T_NormalWord id s@(_:_)) =
-                case maybe (error "last: empty list") NE.last (NE.nonEmpty s) of T_Literal id s -> str `isSuffixOf` s
+      where endedWith str (T_NormalWord _ s@(_:_)) =
+                case maybe (error "last: empty list") NE.last (NE.nonEmpty s) of T_Literal _ s -> str `isSuffixOf` s
                                                                                  _ -> False
             endedWith _ _ = False
-            notArrayIndex (T_NormalWord id s@(_:T_Literal _ t:_)) = t /= "["
+            notArrayIndex (T_NormalWord _ (_:T_Literal _ t:_)) = t /= "["
             notArrayIndex _ = True
             containsLiteral x s = s `isInfixOf` onlyLiteralString x
 
@@ -1290,7 +1290,7 @@ readBackTicked quoted = called "backtick expansion" $ do
     id <- endSpan start
 
     optional $ do
-        c <- try . lookAhead $ suspectCharAfterQuotes
+        _ <- try . lookAhead $ suspectCharAfterQuotes
         when ('\n' `elem` subString && not ("\n" `isPrefixOf` subString)) $
             suggestForgotClosingQuote startPos endPos "backtick expansion"
 
@@ -1535,7 +1535,7 @@ readSingleEscaped = do
     return [s]
 
 readDoubleEscaped = do
-    pos <- getPosition
+    _ <- getPosition
     bs <- backslash
     (linefeed >> return "")
         <|> fmap return doubleQuotable
@@ -1652,7 +1652,7 @@ readDollarArithmetic = called "$((..)) expression" $ do
     start <- startSpan
     try (string "$((")
     c <- readArithmeticContents
-    pos <- getPosition
+    _ <- getPosition
     char ')'
     char ')' <|> fail "Expected a double )) to end the $((..))"
     id <- endSpan start
@@ -2066,7 +2066,7 @@ readSeparatorOp = do
                     char '&'
                     optional $ choice [
                         do
-                            s <- lookAhead . choice . map (try . string) $
+                            _ <- lookAhead . choice . map (try . string) $
                                 ["amp;", "gt;", "lt;"]
                             parseProblemAt pos ErrorC 1109 "This is an unquoted HTML entity. Replace with corresponding character.",
 
@@ -2154,7 +2154,7 @@ readSimpleCommand = called "simple command" $ do
   where
     isCommand strings (T_NormalWord _ [T_Literal _ s]) = s `elem` strings
     isCommand _ _ = False
-    getParser def cmd [] = def
+    getParser def _ [] = def
     getParser def cmd ((list, action):rest) =
         if isCommand list cmd
         then action
@@ -2172,13 +2172,13 @@ readSimpleCommand = called "simple command" $ do
 
     syntaxCheckTrap cmd =
         case cmd of
-            (T_Redirecting _ _ (T_SimpleCommand _ _ (cmd:arg:_))) -> checkArg arg (getLiteralString arg)
+            (T_Redirecting _ _ (T_SimpleCommand _ _ (_:arg:_))) -> checkArg arg (getLiteralString arg)
             _ -> return ()
       where
         checkArg _ Nothing = return ()
-        checkArg arg (Just ('-':_)) = return ()
+        checkArg _ (Just ('-':_)) = return ()
         checkArg arg (Just str) = do
-            (start,end) <- getSpanForId (getId arg)
+            (start,_) <- getSpanForId (getId arg)
             subParse start (tryWithErrors (readCompoundListOrEmpty >> verifyEof) <|> return ()) str
 
     commentWarning id =
@@ -2308,7 +2308,7 @@ readPipeline = do
     readBanged readPipeSequence
 
 readBanged parser = do
-    pos <- getPosition
+    _ <- getPosition
     (T_Bang id) <- g_Bang
     next <- readBanged parser
     return $ T_Banged id next
@@ -2364,7 +2364,7 @@ readTerm = do
             return [current]
       where
         transformWithSeparator i '&' = T_Backgrounded i
-        transformWithSeparator i _  = id
+        transformWithSeparator _ _  = id
 
 
 readPipeSequence = do
@@ -2555,7 +2555,7 @@ readBatsTest = called "bats @test" $ do
 
     -- We want everything before the last " {" in a string, so we find everything after "{ " in its reverse
     f ('{':' ':rest) = dropWhile isSpace rest
-    f (a:rest) = f rest
+    f (_:rest) = f rest
     f [] = ""
 
 prop_readWhileClause = isOk readWhileClause "while [[ -e foo ]]; do sleep 1; done"
@@ -2618,7 +2618,7 @@ prop_readForClause10 = isOk readForClause "for ((;;)) { true; }"
 prop_readForClause12 = isWarning readForClause "for $a in *; do echo \"$a\"; done"
 prop_readForClause13 = isOk readForClause "for foo\nin\\\n  bar\\\n  baz\ndo true; done"
 readForClause = called "for loop" $ do
-    pos <- getPosition
+    _ <- getPosition
     (T_For id) <- g_For
     spacing
     readArithmetic id <|> readRegular id
@@ -2931,7 +2931,7 @@ readLetSuffix = many1 (readIoRedirect <|> try readLetExpression <|> readCmdWord)
                     if first `elem` "'\"" && first == last
                     then (middle, updatePosChar p first)
                     else (s, p)
-            x -> (s, p)
+            _ -> (s, p)
 
 
 -- bash allows a=(b), ksh allows $a=(b). dash allows neither. Let's warn.
@@ -2977,7 +2977,7 @@ readAssignmentWordExt lenient = called "variable assignment" $ do
     -- Parse up to and including the = in a 'try'
     (id, variable, op, indices) <- try $ do
         start <- startSpan
-        pos <- getPosition
+        _ <- getPosition
         -- Check for a leading $ at parse time, to warn for $foo=(bar) which
         -- would otherwise cause a parse failure so it can't be checked later.
         leadingDollarPos <-
@@ -2987,10 +2987,10 @@ readAssignmentWordExt lenient = called "variable assignment" $ do
         variable <- readVariableName
         indices <- many readArrayIndex
         hasLeftSpace <- fmap (not . null) spacing
-        opStart <- getPosition
+        _ <- getPosition
         id <- endSpan start
         op <- readAssignmentOp
-        opEnd <- getPosition
+        _ <- getPosition
 
         when (isJust leadingDollarPos || hasLeftSpace) $ do
             hasParen <- isFollowedBy (spacing >> char '(')
@@ -3475,7 +3475,7 @@ parseWithNotes parser = do
     state <- getState
     return (item, state)
 
-compareNotes (ParseNote pos1 pos1' level1 _ s1) (ParseNote pos2 pos2' level2 _ s2) = compare (pos1, pos1', level1) (pos2, pos2', level2)
+compareNotes (ParseNote pos1 pos1' level1 _ _) (ParseNote pos2 pos2' level2 _ _) = compare (pos1, pos1', level1) (pos2, pos2', level2)
 sortNotes = sortBy compareNotes
 
 
@@ -3491,9 +3491,9 @@ getStringFromParsec errors =
     where
         f err =
             case err of
-                UnExpect s    ->  Nothing -- Due to not knowing Parsec, none of these
-                SysUnExpect s ->  Nothing -- are actually helpful. <?> has been hidden
-                Expect s      ->  Nothing -- and we only show explicit fail statements.
+                UnExpect _    ->  Nothing -- Due to not knowing Parsec, none of these
+                SysUnExpect _ ->  Nothing -- are actually helpful. <?> has been hidden
+                Expect _      ->  Nothing -- and we only show explicit fail statements.
                 Message s     ->  if null s then Nothing else return $ s ++ "."
 
 runParser :: Monad m =>
@@ -3572,7 +3572,7 @@ reparseIndices root = process root
 
     fixAssignmentIndex name word =
         case word of
-            T_UnparsedIndex id pos src -> do
+            T_UnparsedIndex _ pos src -> do
                 idx <- parsed name pos src
                 process idx -- Recursively parse for cases like x[y[z=1]]=1
             _ -> return word

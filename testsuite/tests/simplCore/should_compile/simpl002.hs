@@ -12,4 +12,4 @@ class Foo a where
 data Wibble a b c = MkWibble a b c
 
 instance (Foo a, Foo b, Foo c) => Foo (Wibble a b c) where
-    op x y = error "xxx"
+    op _ _ = error "xxx"

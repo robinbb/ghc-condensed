@@ -11,10 +11,10 @@ class EQ a where
 
 class ORD a where
         (<<) :: a -> a -> Bool
-        a << b = True
+        _a << _b = True
 
 instance EQ (a -> b) where
-        f === g = True
+        _f === _ = True
 
 instance ORD (a -> b)
 

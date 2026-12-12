@@ -34,7 +34,7 @@ do
 
       withoutSig (ForallT tvs cxt ty) = ForallT tvs cxt (withoutSig ty)
       withoutSig (AppT ty1 ty2)       = AppT (withoutSig ty1) (withoutSig ty2)
-      withoutSig (SigT ty ki)         = withoutSig ty
+      withoutSig (SigT ty _)         = withoutSig ty
       withoutSig ty                   = ty
 
   -- test #1: type quotations and reified types should agree.
@@ -49,7 +49,7 @@ do
   -- test #2: type quotations and reified types should agree wrt
   -- promoted tuples.
   ty3 <- [t| D '(True, False) |]
-  ty4 <- [t| D (False, True)  |]
+  _ <- [t| D (False, True)  |]
   ClassI _ insts <- reify ''D
   let ty3' = case map (withoutSig . getType) insts of { [ty3', _] -> ty3'; _ -> error "unexpected: unexpected value" }
 

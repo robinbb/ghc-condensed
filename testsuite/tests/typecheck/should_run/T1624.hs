@@ -10,7 +10,7 @@ import Prelude (error)
 
 class Foo a b | a -> b where
     foo :: a -> Maybe b
-    foo x = Nothing
+    foo _ = Nothing
 
     bar :: a -> b
 

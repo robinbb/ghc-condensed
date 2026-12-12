@@ -15,7 +15,7 @@ import T10267a
     i = _foo
 
     j :: a -> a
-    j x = _ |]
+    j _x = _ |]
 
 $(return [
    SigD (mkName "k")
@@ -32,7 +32,7 @@ $(return [
                  []
                  (AppT (AppT ArrowT (VarT (mkName "a"))) (VarT (mkName "a"))))
  , FunD (mkName "l")
-        [Clause [VarP (mkName "x")] (NormalB (UnboundVarE (mkName "_"))) []]
+        [Clause [VarP (mkName "_x")] (NormalB (UnboundVarE (mkName "_"))) []]
  ])
 
 foo :: a -> a

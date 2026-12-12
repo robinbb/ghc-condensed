@@ -70,7 +70,7 @@ lookupT k (Node k' l r) | k <= k' = lookupT k l
 lookupT k (Leaf k' e) | k == k' = Just e
 		      | otherwise = Nothing
 
-lookupT k Empty = Nothing
+lookupT _ Empty = Nothing
 
 
 {-
@@ -91,7 +91,7 @@ forceTree _ = error "forceTree: unexpected argument"
 -}
 
 readTree :: (Entity->Key) -> String -> Tree Entity -> Tree Entity
-readTree fk [] t = t
+readTree _ [] t = t
 readTree fk s t =
     let (f,s') = readInt s; (g,s'') = readInt s'; (h,s''') = readInt s''
 	e = (f,g,h)
@@ -102,7 +102,7 @@ readTree fk s t =
 
 readInt :: String -> (Int,String)
 readInt s = readInt' 0 s where
-	readInt' n s@(c:cs) | isDigit c = readInt' (n*10+fromEnum c-fromEnum '0') cs
+	readInt' n (c:cs) | isDigit c = readInt' (n*10+fromEnum c-fromEnum '0') cs
 	readInt' n s = let s' = dropWhile isSpace s in (n,s')
 
 
@@ -115,10 +115,10 @@ readInt s = readInt' 0 s where
 join :: Tree Entity -> Tree Entity -> Tree Join -> Tree Join
 join Empty _ j = j
 join _ Empty j = j
-join (Leaf k (a,b,c)) t j =  case lookupT c t of
+join (Leaf _ (a,b,c)) t j =  case lookupT c t of
 			 Nothing -> j
-			 Just (d,e,f) -> insertT c (a,b,c,d,e) j
-join (Node k l r) t j = join l t (join r t j)
+			 Just (d,e,_) -> insertT c (a,b,c,d,e) j
+join (Node _ l r) t j = join l t (join r t j)
 
 
 {-

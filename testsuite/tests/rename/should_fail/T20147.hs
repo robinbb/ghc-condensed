@@ -4,5 +4,5 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 main = do
    print "doing things with X"
-   withFile "test" $ \h -> do
+   withFile "test" $ \_ -> do
    readFile h

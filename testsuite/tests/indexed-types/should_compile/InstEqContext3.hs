@@ -18,7 +18,7 @@ class D a => C a
 instance C Int
 
 unC :: (C a) => a -> Int
-unC i = undefined
+unC _ = undefined
 
 test :: Int
 test = unC undefined

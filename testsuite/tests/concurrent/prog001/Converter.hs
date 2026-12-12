@@ -119,15 +119,15 @@ threadTesting xs = do   m <- newEmptyMVar
 -- Test case 1, when the first bit is either 1 or 0.
 -- In case of bottom, f1 will never terminate, then f2 will definitely terminate
 f1 :: MVar Int -> Stream -> IO()
-f1 m (0:xs) = putMVar m 2
-f1 m (1:xs) = putMVar m 1
+f1 m (0:_) = putMVar m 2
+f1 m (1:_) = putMVar m 1
 f1 _ _ = error "f1: unexpected arguments"
 
 -- Test case 2, when the first bit is completely ignored, esp in case it was a bottom
 -- If the second bit is 1, then we can output, don't care value of the first bit
 -- If the second bit is 0, then loop forever, give chances to f1 to terminate
 f2 :: MVar Int -> Stream -> IO()
-f2 m (c1:c2:xs)
+f2 m (_:c2:_)
                 |c2==1          = putMVar m 3
                 |otherwise      = yield
 f2 _ _ = error "f2: unexpected arguments"

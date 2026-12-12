@@ -109,7 +109,7 @@ instance (Ord k, Monoid v) => Monoid (Bias R (OMap k v)) where
 --
 -- @since 0.2
 instance Ord k => Traversable (OMap k) where
-	traverse f (OMap tvs kvs) = fromKV <$> traverse (\(k,v) -> (,) k <$> f v) kvs
+	traverse f (OMap _ kvs) = fromKV <$> traverse (\(k,v) -> (,) k <$> f v) kvs
 
 -- these are here rather than in Data.Map.Ordered to support the IsList,
 -- Semigroup, and Monoid instances
@@ -159,7 +159,7 @@ OMap tvs kvs |> (k, v) = OMap (M.insert k (t, v) tvs) (M.insert t (k, v) kvs) wh
 --
 -- @since 0.2
 unionWithL :: Ord k => (k -> v -> v -> v) -> OMap k v -> OMap k v -> OMap k v
-unionWithL = unionWithInternal (\t t' -> t )
+unionWithL = unionWithInternal (\t _ -> t )
 
 -- | Take the union. The first 'OMap' \'s argument's indices are lower than the
 -- second. If a key appears in both maps, the second argument's index takes
@@ -169,7 +169,7 @@ unionWithL = unionWithInternal (\t t' -> t )
 --
 -- @since 0.2
 unionWithR :: Ord k => (k -> v -> v -> v) -> OMap k v -> OMap k v -> OMap k v
-unionWithR = unionWithInternal (\t t' -> t')
+unionWithR = unionWithInternal (\_ t' -> t')
 
 unionWithInternal :: Ord k => (Tag -> Tag -> Tag) -> (k -> v -> v -> v) -> OMap k v -> OMap k v -> OMap k v
 unionWithInternal fT fKV (OMap tvs kvs) (OMap tvs' kvs') = fromTV tvs'' where
@@ -188,7 +188,7 @@ unionWithInternal fT fKV (OMap tvs kvs) (OMap tvs' kvs') = fromTV tvs'' where
 -- /O(m*log(n))/ where /m/ is the size of the smaller map and /n/ is the size
 -- of the larger map.
 (\\) :: Ord k => OMap k v -> OMap k v' -> OMap k v
-o@(OMap tvs kvs) \\ o'@(OMap tvs' kvs') = if size o < size o'
+o@(OMap _ _) \\ o'@(OMap _ _) = if size o < size o'
 	then filter (const . (`notMember` o')) o
 	else foldr delete o (fmap fst (assocs o'))
 
@@ -221,8 +221,8 @@ lookup k (OMap tvs _) = fmap snd (M.lookup k tvs)
 -- | @filter f m@ contains exactly the key-value pairs of @m@ that satisfy @f@,
 -- without changing the order they appear
 filter :: Ord k => (k -> v -> Bool) -> OMap k v -> OMap k v
-filter f (OMap tvs kvs) = OMap (M.filterWithKey (\k (t, v) -> f k v) tvs)
-                               (M.filterWithKey (\t (k, v) -> f k v) kvs)
+filter f (OMap tvs kvs) = OMap (M.filterWithKey (\k (_, v) -> f k v) tvs)
+                               (M.filterWithKey (\_ (k, v) -> f k v) kvs)
 
 delete :: Ord k => k -> OMap k v -> OMap k v
 delete k o@(OMap tvs kvs) = case M.lookup k tvs of
@@ -236,7 +236,7 @@ delete k o@(OMap tvs kvs) = case M.lookup k tvs of
 --
 -- @since 0.2
 (/\|) :: Ord k => OMap k v -> OMap k v' -> OMap k v
-o /\| o' = intersectionWith (\k v' v -> v) o' o
+o /\| o' = intersectionWith (\_ _ v -> v) o' o
 
 -- | Intersection. (The @/\\@ is intended to look a bit like the standard
 -- mathematical notation for set intersection.)
@@ -245,7 +245,7 @@ o /\| o' = intersectionWith (\k v' v -> v) o' o
 --
 -- @since 0.2
 (|/\) :: Ord k => OMap k v -> OMap k v' -> OMap k v
-o |/\ o' = intersectionWith (\k v v' -> v) o o'
+o |/\ o' = intersectionWith (\_ v _ -> v) o o'
 
 -- | Take the intersection. The first 'OMap' \'s argument's indices are used for
 -- the result.
@@ -258,8 +258,8 @@ intersectionWith ::
 	Ord k =>
 	(k -> v -> v' -> v'') ->
 	OMap k v -> OMap k v' -> OMap k v''
-intersectionWith f (OMap tvs kvs) (OMap tvs' kvs') = fromTV
-	$ M.intersectionWithKey (\k (t,v) (t',v') -> (t, f k v v')) tvs tvs'
+intersectionWith f (OMap tvs _) (OMap tvs' _) = fromTV
+	$ M.intersectionWithKey (\k (t,v) (_,v') -> (t, f k v v')) tvs tvs'
 
 fromTV :: Ord k => Map k (Tag, v) -> OMap k v
 fromTV tvs = OMap tvs kvs where
@@ -270,12 +270,12 @@ fromKV kvs = OMap tvs kvs where
 	tvs = M.fromList [(k,(t,v)) | (t,(k,v)) <- M.toList kvs]
 
 findIndex :: Ord k => k -> OMap k v -> Maybe Index
-findIndex k o@(OMap tvs kvs) = do
+findIndex k (OMap tvs kvs) = do
 	(t, _) <- M.lookup k tvs
 	M.lookupIndex t kvs
 
 elemAt :: OMap k v -> Index -> Maybe (k, v)
-elemAt o@(OMap tvs kvs) i = do
+elemAt (OMap _ kvs) i = do
 	guard (0 <= i && i < M.size kvs)
 	return . snd $ M.elemAt i kvs
 
@@ -285,7 +285,7 @@ assocs (OMap _ kvs) = map snd $ M.toAscList kvs
 
 -- | Return key-value pairs in order of increasing key.
 toAscList :: OMap k v -> [(k, v)]
-toAscList (OMap tvs kvs) = map (\(k, (t, v)) -> (k, v)) $ M.toAscList tvs
+toAscList (OMap tvs _) = map (\(k, (_, v)) -> (k, v)) $ M.toAscList tvs
 
 -- | Convert an 'OMap' to a 'Map'.
 --

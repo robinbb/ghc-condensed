@@ -49,7 +49,7 @@ data Ordered_tactic
 lift_tactic (Tactic name arg_fn subgoal_fn)
     = ( name , lift )
       where
-      lift (TreeSt t@(Tree g [] dn vf u) spine gst )
+      lift (TreeSt t@(Tree g [] _ _ _) spine gst )
 	  = arg_fn gst lt obj /./
 	    exp
 	    where
@@ -75,7 +75,7 @@ lift_tactic (Tactic name arg_fn subgoal_fn)
 lift_ordtactic (OrdTactic name arg_fn subgoal_fn)
     = ( name , lift )
       where
-      lift (TreeSt t@(Tree g [] dn vf u) spine gst )
+      lift (TreeSt t@(Tree g [] _ _ _) spine gst )
 	  = arg_fn gst lt obj /./
 	    exp
 	    where
@@ -98,7 +98,7 @@ lift_ordtactic (OrdTactic name arg_fn subgoal_fn)
 
 
 
-lift_tactic_valid vf gst t@(Tree g tl NONE vf' u)
+lift_tactic_valid vf _ (Tree g tl NONE vf' u)
 	= Tree g tl dn vf' u
 --	  `handle`
 --	   _ -> t
@@ -111,7 +111,7 @@ lift_tactic_valid _ _ t = t
 
 
 
-lift_ordtactic_valid vf gst t@(Tree g tl NONE vf' u)
+lift_ordtactic_valid vf _ (Tree g tl NONE vf' u)
 	= Tree g tl' dn vf' u
 --	    handle _ => t
 	  where
@@ -165,6 +165,6 @@ get_rw (Tree (Goal _ _ _ _ _ rw _ _) _ _ _ _) = rw
 set_info (Tree (Goal cmd arg com uid obj _ _ lt) tl dn vf u , (rw,sg))
 	= Tree (Goal cmd arg com uid obj rw sg lt) tl dn vf u
 
-id' x y = y
+id' _ y = y
 
-null_arg_fn gst lt spc = reTurn NONE
+null_arg_fn _ _ _ = reTurn NONE

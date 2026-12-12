@@ -41,7 +41,7 @@ type KindOf :: k -> Type
 type KindOf (a :: k) = k
 
 h :: forall m -> Proxy (KindOf (FromJust m))
-h (m :: Maybe a) = Proxy @a
+h (_ :: Maybe a) = Proxy @a
 
 hBool :: Proxy Bool
 hBool = h (Just True)

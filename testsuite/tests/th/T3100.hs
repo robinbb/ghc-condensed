@@ -22,7 +22,7 @@ flop :: Ord Int => Int -> Int
 -- Weird test case: (Ord Int) is simplifiable and redundant
 flop x = x
 
-$(do { t <- reify 'flop; return [] })
+$(do { _ <- reify 'flop; return [] })
 
 type T a = Eq a => a
 

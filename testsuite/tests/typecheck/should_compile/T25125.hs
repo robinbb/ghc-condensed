@@ -11,7 +11,7 @@ toT :: NonEmptyText 10 -> String
 toT = undefined
 
 fromT :: forall n. String -> NonEmptyText n
-fromT t = undefined
+fromT _ = undefined
 
 baz = ()
   where
@@ -26,4 +26,4 @@ baz = ()
     --check x = check2 x
 
     _check2 :: forall n. (1 <= n) => NonEmptyText n -> (NonEmptyText n)
-    _check2 inputText = undefined
+    _check2 _ = undefined

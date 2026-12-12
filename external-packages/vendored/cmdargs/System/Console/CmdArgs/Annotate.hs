@@ -67,8 +67,8 @@ data Capture ann
 instance Functor Capture where
     fmap f (Many xs) = Many $ map (fmap f) xs
     fmap f (Ann a x) = Ann (f a) $ fmap f x
-    fmap f (Value x) = Value x
-    fmap f (Missing x) = Missing x
+    fmap _ (Value x) = Value x
+    fmap _ (Missing x) = Missing x
     fmap f (Ctor x xs) = Ctor x $ map (fmap f) xs
 
 
@@ -88,7 +88,7 @@ defaultMissing x = evalState (f Nothing Nothing x) []
     where
         f ctor field (Many xs) = fmap Many $ mapM (f ctor field) xs
         f ctor field (Ann a x) = fmap (Ann a) $ f ctor field x
-        f ctor field (Value x) = return $ Value x
+        f _ _ (Value x) = return $ Value x
         f (Just ctor) (Just field) (Missing x) = do
             s <- get
             return $ maybe (error "head: empty list") NE.head (NE.nonEmpty ([x2 | (ctor2,field2,x2) <- s, typeOf ctor == typeOf ctor2, field == field2] ++
@@ -262,7 +262,7 @@ capture_ (ACtor x xs)
 
 
 fieldIndex :: Any -> Annotate a -> Maybe Int
-fieldIndex ctor (AAnn a x) = fieldIndex ctor x
+fieldIndex ctor (AAnn _ x) = fieldIndex ctor x
 fieldIndex ctor (f := _) = fieldIndex ctor (f :=+ [])
 fieldIndex ctor (f :=+ _) | isJust res = res
                           | otherwise = error $ "Couldn't resolve field for " ++ show ctor

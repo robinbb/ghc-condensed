@@ -10,5 +10,5 @@ import Data.Either (Either(Left))
 pattern NonInlinablePattern a = Left a
 {-# NOINLINE NonInlinablePattern #-}
 
-testNonMatcher (NonInlinablePattern x) = 1
+testNonMatcher (NonInlinablePattern _) = 1
 testNonMatcher _ = 2

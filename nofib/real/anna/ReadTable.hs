@@ -27,11 +27,11 @@ rtReadTable s
    = case rtTable (rtLex 1 s) of
         PFail []
            -> myFail "Unexpected end of lattice table"
-        PFail ((n,t):_)
+        PFail ((n,_):_)
            -> myFail ("Syntax error in lattice table, line " ++ show n ++ ".")
         POk tab []
            -> tab
-        POk tab ((n,t):_)
+        POk _ ((n,_):_)
            -> myFail ("Syntax error in lattice table, line " ++ show n ++ ".")
 
 
@@ -39,7 +39,7 @@ rtReadTable s
 --
 rtLex :: Int -> String -> [Token]
 
-rtLex n [] = []
+rtLex _ [] = []
 
 rtLex n ('\n':cs) = rtLex (n+1) cs
 rtLex n (' ':cs) = rtLex n cs
@@ -66,7 +66,7 @@ rtLex n (c:cs)
 
 -- ==========================================================--
 --
-rtPWithComma p = paThen2 (\a b -> a) p (paLit ",")
+rtPWithComma p = paThen2 (\a _ -> a) p (paLit ",")
 
 -- ==========================================================--
 --
@@ -76,12 +76,12 @@ rtListMain p
         paApply (paLit "]") (const []) ),
 
       ( const True,
-        paThen3 (\a b c -> a ++ [b])
+        paThen3 (\a b _ -> a ++ [b])
                (paZeroOrMore (rtPWithComma p)) p (paLit "]") ) ]
 
 -- ==========================================================--
 --
-rtList p = paThen2 (\a b -> b) (paLit "[") (rtListMain p)
+rtList p = paThen2 (\_ b -> b) (paLit "[") (rtListMain p)
 
 -- ==========================================================--
 --
@@ -92,19 +92,19 @@ rtListDomain = rtList rtDomain
 rtDomain
   = paAlts
     [
-       ( (=="("), paThen3 (\a b c -> b) (paLit "(") rtDomain (paLit ")") ),
+       ( (=="("), paThen3 (\_ b _ -> b) (paLit "(") rtDomain (paLit ")") ),
        ( (=="T"), paApply (paLit "T") (const Two) ),
-       ( (=="L"), paThen2 (\a b -> Lift1 b) (paLit "L") rtListDomain ),
-       ( (=="M"), paThen2 (\a b -> Lift2 b) (paLit "M") rtListDomain ),
-       ( (=="F"), paThen3 (\a b c -> Func b c)
+       ( (=="L"), paThen2 (\_ b -> Lift1 b) (paLit "L") rtListDomain ),
+       ( (=="M"), paThen2 (\_ b -> Lift2 b) (paLit "M") rtListDomain ),
+       ( (=="F"), paThen3 (\_ b c -> Func b c)
                           (paLit "F") rtListDomain rtDomain )
     ]
 
 -- ==========================================================--
 --
 rtPair pa pb
-   = paThen4 (\a b c d -> (b,d)) (paLit "(") pa (paLit ",") (
-     paThen2 (\a b -> a)         pb (paLit ")") )
+   = paThen4 (\_ b _ d -> (b,d)) (paLit "(") pa (paLit ",") (
+     paThen2 (\a _ -> a)         pb (paLit ")") )
 
 -- ==========================================================--
 --

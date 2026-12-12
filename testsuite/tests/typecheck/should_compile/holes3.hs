@@ -12,7 +12,7 @@ import Data.Int (Int)
 f = _
 
 g :: Int -> Char
-g x = _gr
+g _x = _gr
 
 h = _aa ++ "a"
 

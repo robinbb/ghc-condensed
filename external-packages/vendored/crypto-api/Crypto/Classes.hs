@@ -126,7 +126,7 @@ class (Serialize d, Eq d, Ord d)
 -- as the given digest, which is discarded.  If the type is already inferred then
 -- consider using the 'hash' function instead.
 hashFunc :: Hash c d => d -> (L.ByteString -> d)
-hashFunc d = f
+hashFunc _ = f
   where
   f = hash
 
@@ -134,7 +134,7 @@ hashFunc d = f
 -- as the given digest, which is discarded.  If the type is already inferred then
 -- consider using the 'hash'' function instead.
 hashFunc' :: Hash c d => d -> (B.ByteString -> d)
-hashFunc' d = f
+hashFunc' _ = f
   where
   f = hash'
 

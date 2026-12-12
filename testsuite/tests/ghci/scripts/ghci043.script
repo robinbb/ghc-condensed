@@ -3,9 +3,9 @@ class C a
 instance C Int
 
 data Foo = Bar | Baz
-class MyEq a where ; myeq :: a -> a -> Bool ; a `myeq` b = True
+class MyEq a where ; myeq :: a -> a -> Bool ; _ `myeq` _ = True
 instance MyEq Foo
 Bar `myeq` Baz
 data Foo = Bar | Baz
-instance MyEq Foo where ; a `myeq` b = False
+instance MyEq Foo where ; _ `myeq` _ = False
 Baz `myeq` Bar

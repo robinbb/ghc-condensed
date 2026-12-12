@@ -35,7 +35,7 @@ assoc x ((y,z):yzs) = if x == y then z else assoc x yzs
 assoc _ _ = error "assoc: unexpected arguments"
 
 assocm :: (Eq a) => a -> [(a,b)] -> Maybe b
-assocm x [] = Nothing
+assocm _ [] = Nothing
 assocm x ((y,z):yzs) = if x == y then Just z else assocm x yzs
 
 freqtab :: [(Char, Int)]
@@ -104,7 +104,7 @@ freqsorted =
 
 blocked :: [Key] -> [Key]
 blocked = blocked' []
-blocked' ds [] = []
+blocked' _ [] = []
 blocked' ds (k : ks) = k : det ++ blocked' ds' rest
                      where
                      (det,rest) = partition' (\x->subset (ends x) ds') ks

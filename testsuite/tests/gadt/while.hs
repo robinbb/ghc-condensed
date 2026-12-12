@@ -37,16 +37,16 @@ data Com s where
   Declare :: Exp s t -> Com (t,s) -> Com s      -- { int x = 5; s }
 
 update :: (V s t) -> t -> s -> s
-update Z n (x,y) = (n,y)
+update Z n (_,y) = (n,y)
 update (S v) n (x,y) = (x,update v n y)
 
 eval :: Exp s t -> s -> t
-eval (IntC n) s = n
-eval (BoolC b) s = b
+eval (IntC n) _ = n
+eval (BoolC b) _ = b
 eval (Plus x y) s = (eval x s) + (eval y s)
 eval (Lteq x y) s = (eval x s) <= (eval y s)
-eval (Var Z) (x,y) = x
-eval (Var (S v)) (x,y) = eval (Var v) y
+eval (Var Z) (x,_) = x
+eval (Var (S v)) (_,y) = eval (Var v) y
 
 
 exec :: (Com st) -> st -> st
@@ -131,12 +131,12 @@ match _ _ = fail "match fails"
 -- checking Variables are consistent
 
 checkV :: Int -> TypeR t -> TypeR s -> Maybe(V s t)
-checkV 0 t1 (PairR t2 p) =
+checkV 0 t1 (PairR t2 _) =
   do { EqProof <- match t1 t2
      ; return Z }
-checkV n t1 (PairR ty p) =
+checkV n t1 (PairR _ p) =
   do { v <- checkV (n-1) t1 p; return(S v)}
-checkV n t1 sr = Nothing
+checkV _ _ _ = Nothing
 
 
 -----------------------------------------------------
@@ -151,8 +151,8 @@ data ExpAst
 data EJudgment s = forall t . EJ (TypeR t) (Exp s t)
 
 checkE :: ExpAst -> TypeR s -> Maybe (EJudgment s)
-checkE (IntCA n) sr = succeed(EJ IntR (IntC n))
-checkE (BoolCA b) sr = succeed(EJ BoolR (BoolC b))
+checkE (IntCA n) _ = succeed(EJ IntR (IntC n))
+checkE (BoolCA b) _ = succeed(EJ BoolR (BoolC b))
 checkE (PlusA x y) sr =
   do { EJ t1 e1 <- checkE x sr
      ; EqProof <- match t1 IntR

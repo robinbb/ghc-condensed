@@ -2,7 +2,7 @@
 
 module ShouldCompile where
 
-f (a,b,c) i     o = []
-f d       (j,k) p = []
-f (e,f,g) l     q = []
-f h       (m,n) r = []
+f (_,_,_) _     _ = []
+f _d       (_j,_k) _p = []
+f (_e,_f,_g) _l     _q = []
+f _h       (_m,_n) _r = []

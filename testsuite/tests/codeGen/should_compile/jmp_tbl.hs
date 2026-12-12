@@ -145,4 +145,4 @@ phaseOutputFilename = do
   io $ getOutputFilename stop_phase output_spec src_basename hsc_env StopLn maybe_loc
 
 getPipeState = P $ \state -> return (state, state)
-io m = P $ \state -> do a <- m; return (state, ())
+io m = P $ \state -> do _ <- m; return (state, ())

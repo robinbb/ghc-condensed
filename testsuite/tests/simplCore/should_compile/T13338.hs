@@ -9,7 +9,7 @@ import Data.List (length)
 import GHC.Exts
 
 magic# :: Int# -> Bool
-magic# x# = True
+magic# _ = True
 {-# NOINLINE magic# #-}
 
 f :: Int# -> Int -> Int

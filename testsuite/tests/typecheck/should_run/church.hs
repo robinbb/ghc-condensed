@@ -22,7 +22,7 @@ instance Num Ch where
   signum = error "signum: not implemented"
 
 zero :: Ch
-zero = Ch (\f z -> z)
+zero = Ch (\_ z -> z)
 
 succ :: Ch -> Ch
 succ n = Ch (\f z -> f (apply n f z))

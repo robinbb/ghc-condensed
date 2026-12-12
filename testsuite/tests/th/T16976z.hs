@@ -6,5 +6,5 @@ import Language.Haskell.TH
 
 do  let str :: String
         str = "defined inside the splice"
-    t <- reifyType 'str
+    _ <- reifyType 'str
     return []

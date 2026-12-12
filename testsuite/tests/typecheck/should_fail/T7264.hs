@@ -11,7 +11,7 @@ data Foo = Foo (forall r . r -> String)
 
 mmap :: (a->b) -> Maybe a -> Maybe b
 mmap f (Just x) = Just (f x)
-mmap f Nothing  = Nothing
+mmap _ Nothing  = Nothing
 
 -- mkFoo2 :: (forall r. r -> String) -> Maybe Foo
 -- Should be rejected because it requires instantiating

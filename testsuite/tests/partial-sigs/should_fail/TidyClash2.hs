@@ -13,4 +13,4 @@ something like t -> t1 -> t2.
 -}
 
 barry :: forall t. _ -> _ -> t
-barry (x :: _) (y :: _) = undefined :: _
+barry (_x :: _) (_y :: _) = undefined :: _

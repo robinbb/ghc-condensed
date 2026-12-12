@@ -16,9 +16,9 @@ main = do aSPtr <- newStablePtr A
           freeStablePtr bSPtr
           freeStablePtr cSPtr
           freeStablePtr cSPtr'
-          aSPtr <- newStablePtr A
-          bSPtr <- newStablePtr B
-          cSPtr <- newStablePtr C
-          dSPtr <- newStablePtr D
+          _ <- newStablePtr A
+          _ <- newStablePtr B
+          _ <- newStablePtr C
+          _ <- newStablePtr D
           print "Hello World"
       

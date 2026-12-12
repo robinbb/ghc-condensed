@@ -6,6 +6,6 @@
 module ShouldCompile where
 
 
-f x = [[], []]
+f _ = [[], []]
 
-g x = ([], [], [])
+g _ = ([], [], [])

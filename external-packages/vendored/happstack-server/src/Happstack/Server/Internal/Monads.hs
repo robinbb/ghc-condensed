@@ -411,7 +411,7 @@ instance MonadTransControl WebT where
     type StT WebT a = StT MaybeT
                        (StT (FilterT Response)
                         (StT (ExceptT Response) a))
-    liftWith f = WebT $ liftWith $ \runError ->
+    liftWith f = WebT $ liftWith $ \_ ->
                           liftWith $ \runFilter ->
                             liftWith $ \runMaybe ->
                               f $ runMaybe .

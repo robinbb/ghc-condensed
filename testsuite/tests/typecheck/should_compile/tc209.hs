@@ -9,5 +9,5 @@ import Data.Int (Int)
 type T a = Int -> (# Int, Int #)
 
 -- Should be ok
-h t = \x -> case t x of (# r, s #) -> r
+h t = \x -> case t x of (# r, _ #) -> r
 

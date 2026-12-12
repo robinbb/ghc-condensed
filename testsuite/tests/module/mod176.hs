@@ -6,4 +6,4 @@ import GHC.Base
   -- But not their import from here
 
 x = True
-y x = unless
+y _ = unless

@@ -22,6 +22,6 @@ f x r = do
 main :: IO ()
 main = do
   r <- newIORef (42 :: Int)
-  f (error "foo") r `catch` \(e :: SomeException) -> return ()
+  f (error "foo") r `catch` \(_ :: SomeException) -> return ()
   n <- readIORef r
   print n

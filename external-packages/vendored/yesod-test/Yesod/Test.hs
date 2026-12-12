@@ -693,7 +693,7 @@ bodyEquals text = withResponse $ \ res -> do
 -- > get HomeR
 -- > bodyContains "<h1>Foo</h1>"
 bodyContains :: HasCallStack => String -> YesodExample site ()
-bodyContains text = withResponse $ \(SResponse status headers body) -> do
+bodyContains text = withResponse $ \(SResponse _ headers body) -> do
   let mContentType = lookup hContentType headers
       isUTF8ContentType = maybe False contentTypeHeaderIsUtf8 mContentType
 
@@ -716,7 +716,7 @@ bodyContains text = withResponse $ \(SResponse status headers body) -> do
 --
 -- @since 1.5.3
 bodyNotContains :: HasCallStack => String -> YesodExample site ()
-bodyNotContains text = withResponse $ \(SResponse status headers body) -> do
+bodyNotContains text = withResponse $ \(SResponse _ headers body) -> do
   let mContentType = lookup hContentType headers
       isUTF8ContentType = maybe False contentTypeHeaderIsUtf8 mContentType
 

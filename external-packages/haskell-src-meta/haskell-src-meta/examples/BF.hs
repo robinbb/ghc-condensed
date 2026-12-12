@@ -1,6 +1,5 @@
 -- TODO: knock out these warnings
 {-# OPTIONS_GHC -fno-warn-name-shadowing #-}
-{-# OPTIONS_GHC -fno-warn-unused-matches #-}
 {-# LANGUAGE BangPatterns    #-}
 {-# LANGUAGE CPP             #-}
 {-# LANGUAGE TemplateHaskell #-}
@@ -123,16 +122,16 @@ bfHelloWorld = "++++++++++[>+++++++>++++++++++>+++>+<<<<-]>++.>+.+++++++..+++.>+
 
 eval_ :: [Bf] -> (String -> String)
 eval_ is = go (run 0 initMem is)
-  where go (D p m)    _    = []
+  where go (D _ _)    _    = []
         go (W n s)    cs   = chr n : go s cs
-        go (R cont)   []   = "*** Exception: bf blocked on input"
+        go (R _)   []   = "*** Exception: bf blocked on input"
         go (R cont) (c:cs) = go ((cont . ord) c) cs
 
 eval :: [Bf] -> String -> (String, (Ptr, Mem))
 eval is = go [] (run 0 initMem is)
   where go acc (D p m)    _    = (reverse acc, (p, m))
         go acc (W n s)    cs   = go (chr n:acc) s cs
-        go _   (R cont)   []   = ("*** Exception: bf blocked on input",(-1, Mem IM.empty))
+        go _   (R _)   []   = ("*** Exception: bf blocked on input",(-1, Mem IM.empty))
         go acc (R cont) (c:cs) = go acc ((cont . ord) c) cs
 
 exec :: [Bf] -> IO (Ptr, Mem)
@@ -185,7 +184,7 @@ parse s = go 0 [] s (\_ xs _ -> xs)
         go !n acc ('[':cs) k = go (n+1) [] cs (\n xs cs ->
                                 go n (While xs:acc) cs k)
         go !n acc (']':cs) k = k (n+1) (reverse acc) cs
-        go !n acc (c  :cs) k = go n acc cs k
+        go !n acc (_  :cs) k = go n acc cs k
 
 
 test0 :: IO [Bf]

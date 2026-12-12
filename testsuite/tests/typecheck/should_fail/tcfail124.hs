@@ -8,7 +8,7 @@ import Prelude (error)
 -- With the new typechecker (GHC 7.1), these now all pass
 
 f1 :: (forall a. Eq a => [a]) -> Bool
-f1 xs@(x:_)  = x
+f1 (x:_)  = x
 f1 _ = error "f1: unexpected argument"
 
 f2 :: (forall a. Eq a => [a]) -> Bool

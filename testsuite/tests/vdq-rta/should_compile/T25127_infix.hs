@@ -25,4 +25,4 @@ type T3 = (Type -> Constraint) :@ Num
 
 f1 (a :@ x) = x :: a
 f2 (Int :@ n) = n*2
-f3 (((->) w Bool) :@ g) = not . g
+f3 (((->) _ Bool) :@ g) = not . g

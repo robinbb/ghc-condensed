@@ -16,11 +16,19 @@ T22478b.hs:25:16: error: [GHC-89246]
     • Record syntax is illegal here: {fld :: Int}
     • In a type argument in a pattern
 
+T22478b.hs:27:21: error: [GHC-40910]
+    Defined but not used: type variable ‘a’
+
 T22478b.hs:27:21: error: [GHC-10498]
     • Conflicting definitions for ‘a’
       Bound at: T22478b.hs:27:21
                 T22478b.hs:27:23
     • In an equation for ‘fConflict1’
+
+T22478b.hs:27:23: error: [GHC-40910]
+    Defined but not used: type variable ‘a’
+
+T22478b.hs:28:13: error: [GHC-40910] Defined but not used: ‘x’
 
 T22478b.hs:28:13: error: [GHC-10498]
     • Conflicting definitions for ‘a’
@@ -28,17 +36,32 @@ T22478b.hs:28:13: error: [GHC-10498]
                 T22478b.hs:28:27
     • In an equation for ‘fConflict2’
 
+T22478b.hs:28:27: error: [GHC-40910]
+    Defined but not used: type variable ‘a’
+
+T22478b.hs:29:18: error: [GHC-40910]
+    Defined but not used: type variable ‘a’
+
 T22478b.hs:29:18: error: [GHC-10498]
     • Conflicting definitions for ‘a’
       Bound at: T22478b.hs:29:18
                 T22478b.hs:29:27
     • In an equation for ‘fConflict3’
 
+T22478b.hs:29:27: error: [GHC-40910]
+    Defined but not used: type variable ‘a’
+
+T22478b.hs:30:18: error: [GHC-40910]
+    Defined but not used: type variable ‘a’
+
 T22478b.hs:30:18: error: [GHC-10498]
     • Conflicting definitions for ‘a’
       Bound at: T22478b.hs:30:18
                 T22478b.hs:30:21
     • In an equation for ‘fConflict4’
+
+T22478b.hs:30:21: error: [GHC-40910]
+    Defined but not used: type variable ‘a’
 
 T22478b.hs:31:18: error: [GHC-10498]
     • Conflicting definitions for ‘_a’

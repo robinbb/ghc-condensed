@@ -14,7 +14,7 @@ class Foo a where
     op1 :: a -> Bool
     op2 :: Ord b => a -> b -> b -> b
 
-    op1 x = True
+    op1 _ = True
     op2 x y z = if (op1 x) && (y < z) then y else z
 
 instance Foo Int where {}

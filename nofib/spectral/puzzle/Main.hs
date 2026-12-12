@@ -111,7 +111,7 @@ minSolutions [ ] = [ ]
 minSolutions (history : next)
   = reverse (minAcc (totalTime history) [history] next)
       where
-        minAcc minSoFar mins [ ] = mins
+        minAcc _ mins [ ] = mins
         minAcc minSoFar mins (history : next)
           = case compare minSoFar total of
               LT -> minAcc minSoFar mins next

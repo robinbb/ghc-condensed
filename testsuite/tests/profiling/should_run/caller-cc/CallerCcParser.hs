@@ -27,7 +27,7 @@ runTest filter exp = putStrLn $
   case parseCallerCcFilter filter of
     Left err -> case exp of
                   Nothing -> "Expected failure: " ++ filter ++ " " ++ err
-                  Just exp -> "Unexpected failure: " ++ filter ++ " " ++ err
+                  Just _ -> "Unexpected failure: " ++ filter ++ " " ++ err
     Right res ->
       case exp of
         Nothing -> "Unexpected parse: " ++ filter ++ " " ++ show res

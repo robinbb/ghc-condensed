@@ -18,7 +18,7 @@ rrev :: forall r r1 u. (Floating r, Floating r1)
                    )
          => f r -> f r1)
      -> ()
-rrev f = ()
+rrev _ = ()
 
 -- fails
 testSin0RrevPP1 :: ()

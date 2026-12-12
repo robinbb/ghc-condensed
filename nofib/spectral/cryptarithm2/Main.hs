@@ -91,7 +91,7 @@ solve tops (bot:bots) carry =
      solve (rest tops) bots (topN `div` 10)
   where
      rest []     = []
-     rest (x:xs) = xs
+     rest (_:xs) = xs
 solve [] [] 0 = return ()
 solve _  _  _ = mzero
 

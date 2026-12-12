@@ -12,7 +12,7 @@ import System.IO (print)
 import Data.String
 
 instance IsString Int where
-         fromString x = 1337
+         fromString _ = 1337
 
 f :: Int -> String
 f "hello" = "correct"

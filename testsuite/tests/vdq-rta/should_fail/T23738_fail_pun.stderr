@@ -1,27 +1,27 @@
-T23738_fail_pun.hs:15:23: error: [GHC-09591]
+T23738_fail_pun.hs:15:30: error: [GHC-09591]
     • Illegal punned variable occurrence in a required type argument.
       The name ‘a’ could refer to:
-        ‘a’ bound at T23738_fail_pun.hs:15:13
+        ‘a’ bound at T23738_fail_pun.hs:15:14
         ‘a’ bound at T23738_fail_pun.hs:15:11
     • In the expression: vfun a
-      In an equation for ‘f1’: f1 (Just @a a) = vfun a
+      In an equation for ‘f1’: f1 (Just @a (a :: a)) = vfun a
 
-T23738_fail_pun.hs:23:16: error: [GHC-09591]
+T23738_fail_pun.hs:23:23: error: [GHC-09591]
     • Illegal punned variable occurrence in a required type argument.
       The name ‘b’ could refer to:
         ‘b’ defined at T23738_fail_pun.hs:20:1
         ‘b’ bound at T23738_fail_pun.hs:23:5
     • In the expression: vfun b
-      In an equation for ‘f2’: f2 @b _ = vfun b
+      In an equation for ‘f2’: f2 @b (_ :: b) = vfun b
 
-T23738_fail_pun.hs:32:17: error: [GHC-09591]
+T23738_fail_pun.hs:32:25: error: [GHC-09591]
     • Illegal punned variable occurrence in a required type argument.
       The name ‘id’ could refer to:
         ‘id’ imported from ‘Data.Function’ at T23738_fail_pun.hs:8:23-24
              (and originally defined in ‘GHC.Internal.Base’)
         ‘id’ bound at T23738_fail_pun.hs:32:5
     • In the expression: vfun id
-      In an equation for ‘f4’: f4 @id _ = vfun id
+      In an equation for ‘f4’: f4 @id (_ :: id) = vfun id
 
 T23738_fail_pun.hs:40:15: error: [GHC-09591]
     • Illegal punned variable occurrence in a required type argument.

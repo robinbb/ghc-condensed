@@ -13,12 +13,12 @@ T23162b.hs:37:36: error: [GHC-83865]
     • Couldn't match expected type: LV a1 Bool
                   with actual type: Int -> LV a1 GHC.Internal.Types.Char
       The type variable ‘a1’ is ambiguous
-    • The lambda expression ‘\ (z :: Int) -> ...’
+    • The lambda expression ‘\ (_z :: Int) -> ...’
       has one visible argument,
         but its type ‘LV a1 Bool’ has none
       In the second argument of ‘eq’, namely
-        ‘(\ (z :: Int) -> foo y 'c')’
-      In the expression: eq (foo y True) (\ (z :: Int) -> foo y 'c')
+        ‘(\ (_z :: Int) -> foo y 'c')’
+      In the expression: eq (foo y True) (\ (_z :: Int) -> foo y 'c')
     • Relevant bindings include
         y :: Proxy a1 (bound at T23162b.hs:37:14)
 

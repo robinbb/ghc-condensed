@@ -6,6 +6,7 @@ module Rules.Generate (
 
 import Development.Shake.FilePath
 import qualified Data.ByteString.Char8 as BS
+import Data.Char (isAlphaNum)
 import qualified Data.Set as Set
 import Base
 import BindistConfig
@@ -197,6 +198,18 @@ dropUnusedTemplateImports builder file = do
             , "              (HappyCons st1 sts1) -> try_head i st1 sts1" )
           , ( "happyReport _ tk explist resume tks = happyReport' (tk:tks) explist (\\tks -> resume (Happy_Prelude.tail tks))"
             , "happyReport _ tk explist resume tks = happyReport' (tk:tks) explist (\\tks -> resume (Happy_Prelude.drop 1 tks))" )
+            -- an unused pattern variable is an error here too; these
+            -- template functions take arguments they never look at
+          , ( "happyAccept ERROR_TOK tk st sts (_ `HappyStk` ans `HappyStk` _) ="
+            , "happyAccept ERROR_TOK _ _ _ (_ `HappyStk` ans `HappyStk` _) =" )
+          , ( "happyAccept j tk st sts (HappyStk ans _) ="
+            , "happyAccept j _ st _ (HappyStk ans _) =" )
+          , ( "happyShift new_state i tk st sts stk ="
+            , "happyShift new_state _ tk st sts stk =" )
+          , ( "happyDropStk n  (x `HappyStk` xs) = happyDropStk MINUS(n,(1#::Happy_Int)) xs"
+            , "happyDropStk n  (_ `HappyStk` xs) = happyDropStk MINUS(n,(1#::Happy_Int)) xs" )
+          , ( "happyTcHack x y = y", "happyTcHack _ y = y" )
+          , ( "happyDontSeq a b = b", "happyDontSeq _ b = b" )
           ] )
       ]
 
@@ -265,6 +278,82 @@ tokenCasesCatchAll file = do
             (pre, rest) | BS.null rest -> []
                         | otherwise -> let i = off + BS.length pre in i : occurrences (i + 1)
 
+-- | happy names every binder of the code it generates whether the code
+-- uses it or not, and an unused pattern variable is an error in this
+-- compiler (DELETED-WARNINGS.md). The binders that go unused depend on
+-- the grammar: in coerce mode a reduction binds every stack slot
+-- (@happy_x_n@) and reads only the ones its action mentions, a monadic
+-- reduction binds @happyRest@ and the token @tk@ and uses the token only
+-- when the action takes it, the error handler is a lambda over @tokens@,
+-- @expected@ and @resume@ of which the grammar's @%error@ form decides
+-- the ones passed on, @happyReturn1@ ignores its token list, and the
+-- token dispatch of @happyNewToken@ binds a @$$@ payload it never looks
+-- at. So each reduction and each of those lambdas is read as a whole,
+-- and a binder of its head that its body never mentions becomes @_@;
+-- the payload binder takes an underscore name instead, since a grammar
+-- may put it on the left of an as-pattern. The corpus's copies of
+-- happy-lib generate these shapes themselves (ProduceCode.lhs); the
+-- template's own functions are in the table above.
+wildcardUnusedBinders :: FilePath -> Action ()
+wildcardUnusedBinders file = do
+    src <- liftIO $ BS.readFile file
+    let fixed = BS.concat (map fixBlock (blocks (BS.lines src)))
+        payload = BS.pack "happy_dollar_dollar"
+        renamed = BS.intercalate (BS.pack "_happy_dollar_dollar") (splitOn payload fixed)
+    liftIO $ BS.writeFile file renamed
+  where
+    blank = BS.all (`elem` (" \t\r" :: String))
+    blocks [] = []
+    blocks ls@(l : rest0) = case break blank ls of
+        ([], _)     -> BS.unlines [l] : blocks rest0
+        (run, rest) -> BS.unlines run : blocks rest
+    isIdChar c = isAlphaNum c || c == '_' || c == '\''
+    wordsOf s = filter (not . BS.null) (BS.splitWith (not . isIdChar) s)
+    candidate w = w `elem` map BS.pack ["happyRest", "tk", "tokens", "expected", "resume", "tks"]
+                  || BS.pack "happy_x_" `BS.isPrefixOf` w
+    -- replace the words of the head that the body never mentions
+    wildcard hd body = BS.concat (go hd)
+      where
+        used = wordsOf body
+        go s | BS.null s = []
+             | otherwise = let (pre, rest) = BS.span (not . isIdChar) s
+                               (w, rest') = BS.span isIdChar rest
+                               w' | candidate w && w `notElem` used = BS.pack "_"
+                                  | otherwise = w
+                           in pre : w' : go rest'
+    fixBlock b = case break isReduction ls of
+        (pre, l : rest)
+          | (hd, body) <- break isBodyStart rest, not (null body)
+          -> BS.unlines (pre ++ map (`wildcard` BS.unlines body) (l : hd) ++ body)
+        _ -> BS.unlines (fixLines ls)
+      where
+        ls = BS.lines b
+        -- a reduction's block opens with its type signature; the head
+        -- runs from the happyReduction_ line to the line its `=` starts
+        isReduction l = BS.pack "happyReduction_" `BS.isPrefixOf` l
+        isBodyStart l = BS.pack "=" `BS.isPrefixOf` BS.dropWhile (`elem` (" \t" :: String)) l
+        isLambda l = any (`BS.isPrefixOf` l) [BS.pack "happyReport' = (\\", BS.pack "happyReturn1 = \\"]
+        fixLines [] = []
+        fixLines (l : rest)
+          | isLambda l
+          , (hd, body) <- BS.breakSubstring (BS.pack " -> ") l
+          = BS.append (wildcard hd (BS.unlines (body : rest))) body : fixLines rest
+          -- without %lexer, the end-of-input action ignores the token it
+          -- is handed, and so does the end-of-input report
+          | BS.pack "happyNewToken action sts stk = happyLex (\\tk -> happyDoAction " `BS.isPrefixOf` l
+          , BS.pack " notHappyAtAll action sts stk) (" `BS.isInfixOf` l
+          = replaceFirst (BS.pack "(\\tk -> ") (BS.pack "(\\_ -> ") l : fixLines rest
+          | BS.pack "happyReport " `BS.isPrefixOf` l
+          , BS.pack "# tk explist resume tks = happyReport' tks explist resume" `BS.isInfixOf` l
+          = replaceFirst (BS.pack " tk explist") (BS.pack " _ explist") l : fixLines rest
+          | otherwise = l : fixLines rest
+        replaceFirst pat new s = case BS.breakSubstring pat s of
+            (pre, rest) | BS.null rest -> s
+                        | otherwise -> BS.concat [pre, new, BS.drop (BS.length pat) rest]
+    splitOn pat s = case BS.breakSubstring pat s of
+        (pre, rest) | BS.null rest -> [pre]
+                    | otherwise -> pre : splitOn pat (BS.drop (BS.length pat) rest)
+
 generatePackageCode :: Context -> Rules ()
 generatePackageCode context@(Context stage pkg _ _) = do
     root <- buildRootRules
@@ -280,6 +369,7 @@ generatePackageCode context@(Context stage pkg _ _) = do
         build $ target context builder [src] [file]
         when (builder == Happy) $ dropRemovedPragmas file
         when (builder == Happy) $ tokenCasesCatchAll file
+        when (builder == Happy) $ wildcardUnusedBinders file
         when (builder == Happy || builder == Alex) $ dropUnusedTemplateImports builder file
         let boot = src -<.> "hs-boot"
         whenM (doesFileExist boot) $ do

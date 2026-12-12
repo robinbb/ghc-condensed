@@ -58,7 +58,7 @@ main = do
     readWriteAddrTest
 
 loop :: Word -> IO () -> IO ()
-loop 0 act = return ()
+loop 0 _ = return ()
 loop n act = act >> loop (n-1) act
 
 -- | Test fetchAddIntArray# by having two threads concurrently

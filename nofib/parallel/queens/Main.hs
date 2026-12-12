@@ -23,7 +23,7 @@ nqueens :: Int -> Int
 nqueens nq = length (pargen 0 [])
  where
     safe :: Int -> Int -> [Int] -> Bool
-    safe x d []    = True
+    safe _ _ []    = True
     safe x d (q:l) = x /= q && x /= q+d && x /= q-d && safe x (d+1) l
 
     gen :: [[Int]] -> [[Int]]

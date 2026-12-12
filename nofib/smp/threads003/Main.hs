@@ -28,7 +28,7 @@ import qualified Data.List.NonEmpty as NE
 thread :: MVar Int -> MVar Int -> IO ()
 thread inp out = do x <- takeMVar inp; putMVar out $! x+1; thread inp out
 
-spawn cur n = do next <- newEmptyMVar
+spawn cur _ = do next <- newEmptyMVar
                  forkIO $ thread cur next
                  return next
 

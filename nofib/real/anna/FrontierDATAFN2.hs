@@ -74,9 +74,9 @@ fdFind :: ACMode ->
           MemoList ->          -- possibly useful information
           (Rep, MemoList)
 
-fdFind s_or_l hexpr (Func dss Two) small_argds big_argds
-       (RepTwo (Min1Max0 ar_prev min1_prev max0_prev))
-       coerce naive min1_ilf memo
+fdFind s_or_l hexpr (Func _ Two) small_argds big_argds
+       (RepTwo (Min1Max0 _ min1_prev max0_prev))
+       coerce naive _ memo
    = let
          (better_max0, better_min1)
             = fdImprove coerce memo small_argds naive max0_prev min1_prev
@@ -89,9 +89,9 @@ fdFind s_or_l hexpr (Func dss Two) small_argds big_argds
           new_memo_additions)
 
 
-fdFind s_or_l hexpr (Func dss (Lift1 dts)) small_argds big_argds
-       (Rep1 (Min1Max0 ar_prev min1_prev_lf max0_prev_lf) prev_hfs)
-       coerce naive min1_ilf memo
+fdFind s_or_l hexpr (Func _ (Lift1 dts)) small_argds big_argds
+       (Rep1 (Min1Max0 _ min1_prev_lf max0_prev_lf) prev_hfs)
+       coerce naive _ memo
    = let
          (better_lf_max0, better_lf_min1)
             = fdImprove (fdLo1 . coerce) memo small_argds naive
@@ -105,7 +105,7 @@ fdFind s_or_l hexpr (Func dss (Lift1 dts)) small_argds big_argds
                      (lofact_memo_additions ++ memo)
 
          min1_lofact
-            = case lofact of {Min1Max0 lf_ar lf_f1 lf_f0 -> lf_f1}
+            = case lofact of {Min1Max0 _ lf_f1 _ -> lf_f1}
 
          (hifacts, hifact_memo_additions)
             = fdFind_aux s_or_l small_argds big_argds dts hexpr prev_hfs coerce
@@ -115,10 +115,10 @@ fdFind s_or_l hexpr (Func dss (Lift1 dts)) small_argds big_argds
           lofact_memo_additions ++ hifact_memo_additions)
 
 
-fdFind s_or_l hexpr (Func dss (Lift2 dts)) small_argds big_argds
-       (Rep2 (Min1Max0 ar_prev_lf min1_prev_lf max0_prev_lf)
-             (Min1Max0 ar_prev_mf min1_prev_mf max0_prev_mf) prev_hfs)
-       coerce naive min1_ilf memo
+fdFind s_or_l hexpr (Func _ (Lift2 dts)) small_argds big_argds
+       (Rep2 (Min1Max0 _ min1_prev_lf max0_prev_lf)
+             (Min1Max0 _ min1_prev_mf max0_prev_mf) prev_hfs)
+       coerce naive _ memo
    = let
          (better_lf_max0, better_lf_min1)
             = fdImprove (fdLo2 . coerce) memo small_argds naive
@@ -144,7 +144,7 @@ fdFind s_or_l hexpr (Func dss (Lift2 dts)) small_argds big_argds
                      (midfact_memo_additions ++ useful_lofact_memo)
 
          min1_midfact
-            = case midfact of {Min1Max0 mf_ar mf_f1 mf_f0 -> mf_f1}
+            = case midfact of {Min1Max0 _ mf_f1 _ -> mf_f1}
 
          (hifacts, hifact_memo_additions)
             = fdFind_aux s_or_l small_argds big_argds dts hexpr prev_hfs coerce
@@ -205,30 +205,30 @@ fdIdent p  = p
 
 fdLo1 :: Route -> Route
 fdLo1 Stop1     = Zero
-fdLo1 (Up1 rs)  = One
+fdLo1 (Up1 _)  = One
 fdLo1 _ = error "fdLo1: unexpected argument"
 
 fdHi1 :: Route -> Int -> Route -> Route
-fdHi1 bottom n Stop1     = bottom
-fdHi1 bottom n (Up1 rs)  = rs ## n
+fdHi1 bottom _ Stop1     = bottom
+fdHi1 _ n (Up1 rs)  = rs ## n
 fdHi1 _ _ _ = error "fdHi1: unexpected arguments"
 
 fdLo2 :: Route -> Route
 fdLo2 Stop2       = Zero
 fdLo2 Up2         = One
-fdLo2 (UpUp2 rs)  = One
+fdLo2 (UpUp2 _)  = One
 fdLo2 _ = error "fdLo2: unexpected argument"
 
 fdMid2 :: Route -> Route
 fdMid2 Stop2       = Zero
 fdMid2 Up2         = Zero
-fdMid2 (UpUp2 rs)  = One
+fdMid2 (UpUp2 _)  = One
 fdMid2 _ = error "fdMid2: unexpected argument"
 
 fdHi2 :: Route -> Int -> Route -> Route
-fdHi2 bottom n Stop2       = bottom
-fdHi2 bottom n Up2         = bottom
-fdHi2 bottom n (UpUp2 rs)  = rs ## n
+fdHi2 bottom _ Stop2       = bottom
+fdHi2 bottom _ Up2         = bottom
+fdHi2 _ n (UpUp2 rs)  = rs ## n
 fdHi2 _ _ _ = error "fdHi2: unexpected arguments"
 
 fdIsZero :: Route -> Bool

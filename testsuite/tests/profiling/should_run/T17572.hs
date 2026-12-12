@@ -9,7 +9,7 @@ import GHC.Exts
 import GHC.Types
 
 doSomething :: Word -> IO Word
-doSomething (W# x) = IO \s ->
+doSomething (W# _) = IO \s ->
    case newByteArray# 7096# s of -- we need a large ByteArray#
       (# s, mba #) -> case shrinkMutableByteArray# mba 7020# s of -- shrunk
             s -> case unsafeFreezeByteArray# mba s of

@@ -17,7 +17,7 @@ fail :: a
 fail = fail
 
 incorrectDo1 = do
-  x <- ()
+  _x <- ()
   (y,z) <- ((),())
   () <- y
   () <- z
@@ -25,7 +25,7 @@ incorrectDo1 = do
 
 incorrectDo2 = do
   x <- ()
-  (y,z) <- ((),x)
+  (y,_z) <- ((),x)
   () <- y
   ()
 

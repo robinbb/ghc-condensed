@@ -67,7 +67,7 @@ instance Show a => Show (RBSet a) where
 
 showT :: CT n c a -> String
 showT E = "E"
-showT (T c l x r) =
+showT (T c l _ r) =
     "(T " ++ show c ++ " " ++ showT l ++ " "
           ++ "..." ++ " " ++ showT r ++ ")"
 
@@ -103,7 +103,7 @@ empty = Root E
 member :: (Ord a) => a -> RBSet a -> Bool
 member x (Root t) = aux x t where
   aux :: Ord a => a -> CT n c a -> Bool
-  aux x E = False
+  aux _ E = False
   aux x (T _ l y r) | x < y     = aux x l
                     | x > y     = aux x r
                     | otherwise = True
@@ -120,7 +120,7 @@ insert :: (Ord a) => a -> RBSet a -> RBSet a
 insert x (Root s) = blacken (ins x s)
  where ins :: Ord a => a -> CT n c a -> IR n a
        ins x E = IN R E x E
-       ins x s@(T color a y b) | x < y     = balanceL color (ins x a) y b
+       ins x (T color a y b) | x < y     = balanceL color (ins x a) y b
                                | x > y     = balanceR color a y (ins x b)
                                | otherwise = (IN color a y b)
 
@@ -176,7 +176,7 @@ delete x (Root s) = blacken (del x s)
        blacken (DT NB a x b) = Root (T B a x b)
 
        del :: Ord a => a -> CT n c a -> DT n a
-       del x E = DE
+       del _ E = DE
        del x s@(T color a y b) | x < y     = bubbleL color (del x a) y b
                                | x > y     = bubbleR color a y (del x b)
                                | otherwise = remove s
@@ -201,7 +201,7 @@ data DT n a where
 instance Show a => Show (DT n a) where
   show DE = "DE"
   show DEE = "DEE"
-  show (DT c l x r) =
+  show (DT c l _ r) =
     "(DT " ++ show c ++ " " ++ show l ++ " "
            ++ "..." ++ " " ++ show r ++ ")"
 
@@ -209,7 +209,7 @@ instance Show a => Show (DT n a) where
 showDT :: DT n a -> String
 showDT DE = "DE"
 showDT DEE = "DEE"
-showDT (DT c l x r) =
+showDT (DT c l _ r) =
     "(DT " ++ show c ++ " " ++ showT l ++ " "
            ++ "..." ++ " " ++ showT r ++ ")"
 
@@ -218,7 +218,7 @@ showDT (DT c l x r) =
 max :: CT n c a -> a
 max E = error "no largest element"
 max (T _ _ x E) = x
-max (T _ _ x r) = max r
+max (T _ _ _ r) = max r
 
 -- Remove the top node: it might leave behind a double black node
 -- if the removed node is black (note that the height is preserved)
@@ -227,14 +227,14 @@ remove (T R E _ E) = DE
 remove (T B E _ E) = DEE
 remove (T B E _ (T R a x b)) = DT B a x b
 remove (T B (T R a x b) _ E) = DT B a x b
-remove (T color l y r) = bubbleL color (removeMax l) (max l) r
+remove (T color l _ r) = bubbleL color (removeMax l) (max l) r
 remove _ = error "remove: unexpected argument"
 
 -- remove the maximum element of the tree
 removeMax :: CT n c a -> DT n a
 removeMax E                 = error "no maximum to remove"
 removeMax s@(T _ _ _ E)     = remove s
-removeMax s@(T color l x r) = bubbleR color l x (removeMax r)
+removeMax (T color l x r) = bubbleR color l x (removeMax r)
 
 -- make a node more red (i.e. decreasing its black height)
 -- note that the color of the resulting node is not part of the
@@ -272,7 +272,7 @@ dbalanceL c (DT R a@(T B _ _ _) x b@(T B _ _ _)) z d = DT c (T R a x b) z d
 dbalanceL c (DT R a@E x b@E) z d                     = DT c (T R a x b) z d
 -- more fall through cases (new for delete)
 dbalanceL c DE x b = (DT c E x b)
-dbalanceL c a x b = error ("no case for " ++ showDT a)
+dbalanceL _ a _ _ = error ("no case for " ++ showDT a)
 
 
 dbalanceR :: SColor c -> CT n c1 a -> a -> DT n a -> DT (Incr c n) a
@@ -290,7 +290,7 @@ dbalanceR c a x (DT B b z d)           = DT c a x (T B b z d)
 dbalanceR c a x (DT R b@(T B _ _ _) z d@(T B _ _ _)) = DT c a x (T R b z d)
 dbalanceR c a x (DT R b@E z d@E) = DT c a x (T R b z d)
 dbalanceR c a x DE = DT c a x E
-dbalanceR c a x b = error ("no case for " ++ showDT b)
+dbalanceR _ _ _ b = error ("no case for " ++ showDT b)
 
 
 bubbleL :: SColor c -> DT n a -> a -> CT n c1 a -> DT (Incr c n) a
@@ -301,9 +301,9 @@ bubbleL B DEE x r   = dbalanceR BB E x (redden r)
 bubbleL R DEE x r   = dbalanceR B E x (redden r)
 bubbleL NB DEE x r  = dbalanceR R E x (redden r)
 -- same thing here
-bubbleL B l@(DT BB a y b) x r  = dbalanceR BB (T B a y b) x (redden r)
-bubbleL R l@(DT BB a y b) x r  = dbalanceR B (T B a y b) x (redden r)
-bubbleL NB l@(DT BB a y b) x r = dbalanceR R (T B a y b) x (redden r)
+bubbleL B (DT BB a y b) x r  = dbalanceR BB (T B a y b) x (redden r)
+bubbleL R (DT BB a y b) x r  = dbalanceR B (T B a y b) x (redden r)
+bubbleL NB (DT BB a y b) x r = dbalanceR R (T B a y b) x (redden r)
 -- fall through case
 bubbleL color l x r = dbalanceL color l x r
 
@@ -313,9 +313,9 @@ bubbleR B r x DEE    = dbalanceL BB (redden r) x E
 bubbleR R r x DEE    = dbalanceL B  (redden r) x E
 bubbleR NB r x DEE   = dbalanceL R  (redden r) x E
 -- same thing here
-bubbleR B r x l@(DT BB a y b) = dbalanceL BB (redden r) x (T B a y b)
-bubbleR R r x l@(DT BB a y b)  = dbalanceL B (redden r) x (T B a y b)
-bubbleR NB r x l@(DT BB a y b) = dbalanceL R (redden r) x (T B a y b)
+bubbleR B r x (DT BB a y b) = dbalanceL BB (redden r) x (T B a y b)
+bubbleR R r x (DT BB a y b)  = dbalanceL B (redden r) x (T B a y b)
+bubbleR NB r x (DT BB a y b) = dbalanceL R (redden r) x (T B a y b)
 -- fall through case
 bubbleR color l x r = dbalanceR color l x r
 

@@ -9,7 +9,7 @@ data A a = MkA a (A a)
 append :: LList a -> LList a -> LList a
 append  xs ys  = case xs of
                   Conss z zs  -> Conss z (append zs ys) 
-                  v -> ys
+                  _ -> ys
 
 
 

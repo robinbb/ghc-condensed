@@ -28,7 +28,7 @@ fib 1 = 1
 fib n = go 1 1 n
   where
     go :: Integer -> Integer -> Int -> Integer
-    go !n0 !n1 0 = n1
+    go !_ !n1 0 = n1
     go  n0  n1 i = let n0' = n1
                        n1' = n0 + n1
                    in go n0' n1' (i-1)

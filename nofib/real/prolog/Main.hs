@@ -34,15 +34,15 @@ import qualified Data.List.NonEmpty as NE
 data Command = Fact Clause | Query [Term] | Show | Error | Quit | NoChange
 
 command :: Parser Command
-command  = just (sptok "bye" `orelse` sptok "quit") `doo` (\quit->Quit)
+command  = just (sptok "bye" `orelse` sptok "quit") `doo` (\_->Quit)
                `orelse`
            just (okay NoChange)
                `orelse`
-           just (sptok "??") `doo` (\show->Show)
+           just (sptok "??") `doo` (\_->Show)
                `orelse`
            just clause `doo` Fact
                `orelse`
-           just (sptok "?-" `seQ` termlist) `doo` (\(q,ts)->Query ts)
+           just (sptok "?-" `seQ` termlist) `doo` (\(_,ts)->Query ts)
                `orelse`
            okay Error
 
@@ -55,14 +55,14 @@ main              = --echo False abort
                     putStr signOn >>
                     putStr ("Reading " ++ stdlib) >>
                     catchIOError (readFile stdlib)
-                      (\fail -> putStr "...not found\n" >> return "")
+                      (\_ -> putStr "...not found\n" >> return "")
 		      >>= \ is ->
 		    if null is then
 		       interpreter []
 		    else
                       let parse   = map clause (lines is)
                           clauses = [ r | ((r,""):_) <- parse ]
-                          reading = ['.'| c <- clauses] ++ "done\n"
+                          reading = ['.'| _ <- clauses] ++ "done\n"
                       in
                       putStr reading >>
                       interpreter clauses
@@ -86,7 +86,7 @@ exec db (Fact r)  = skip                              (loop (addClause db r))
 exec db (Query q) = demonstrate db q
 exec db Show      = writeln (show db)                 (loop db)
 exec db Error     = writeln "I don't understand\n"    (loop db)
-exec db Quit      = writeln "Thank you and goodbye\n" end
+exec _ Quit      = writeln "Thank you and goodbye\n" end
 exec db NoChange  = skip                              (loop db)
 
 --- Handle printing of solutions etc...
@@ -99,7 +99,7 @@ demonstrate     :: Database -> [Term] -> Interactive
 demonstrate db q = printOut (map (solution vs) (prove db q))
  where vs               = (nub . concat . map varsIn) q
        printOut []      = writeln "no.\n"     (loop db)
-       printOut ([]:bs) = writeln "yes.\n"    (loop db)
+       printOut ([]:_) = writeln "yes.\n"    (loop db)
        printOut (b:bs)  = writeln (doLines b) (nextReqd bs)
        doLines          = foldr1 (\xs ys -> xs ++ "\n" ++ ys)
        nextReqd bs      = writeln " "

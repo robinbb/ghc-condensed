@@ -80,7 +80,7 @@ fromEither = either id id
 -- > \a b -> maybeToEither a (Just b) == Right b
 -- > \a -> maybeToEither a Nothing == Left a
 maybeToEither :: a -> Maybe b -> Either a b
-maybeToEither a (Just b) = Right b
+maybeToEither _ (Just b) = Right b
 maybeToEither a Nothing = Left a
 
 -- | Given an 'Either', convert it to a 'Maybe', where 'Left' becomes 'Nothing'.

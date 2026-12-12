@@ -31,7 +31,7 @@ worksWithLocalConstraints :: Typeable a => a -> Int#
 worksWithLocalConstraints x
   | Just HRefl <- typeOf x `eqTypeRep` typeRep @(Maybe Int)
     = dataToTag# x
-  | App fun arg <- typeOf x
+  | App fun _ <- typeOf x
     , Just HRefl <- fun `eqTypeRep` typeRep @(Tricky Char)
     = dataToTag# x +# case x of TC v -> dataToTag# v
   | otherwise = 15#

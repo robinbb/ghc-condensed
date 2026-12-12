@@ -32,9 +32,9 @@ lookupElseFM b (MkFM abs) a           =   maybe (error "head: empty list") NE.he
 mapFM                                 ::  (b -> c) -> FM a b -> FM a c
 mapFM h (MkFM abs)                    =   MkFM [ (a, h b) | (a,b) <- abs ]
 domFM                                 ::  FM a b -> [a]
-domFM (MkFM abs)                      =   [ a | (a,b) <- abs ]
+domFM (MkFM abs)                      =   [ a | (a,_) <- abs ]
 ranFM                                 ::  FM a b -> [b]
-ranFM (MkFM abs)                      =   [ b | (a,b) <- abs ]
+ranFM (MkFM abs)                      =   [ b | (_,b) <- abs ]
 disjointFM                            ::  (Eq a) => FM a b -> FM a b -> Bool
 f `disjointFM` g                      =   domFM f `disjoint` domFM g
 disjoint                              ::  (Eq a) => [a] -> [a] -> Bool

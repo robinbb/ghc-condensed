@@ -81,7 +81,7 @@ $( return
    ] )
 
 -- reification test
-$( do { decl@([ClosedTypeFamilyD (TypeFamilyHead _ _ _ (Just inj)) _]) <-
+$( do { decl@([ClosedTypeFamilyD (TypeFamilyHead _ _ _ (Just _)) _]) <-
                [d| type family Bak a = r | r -> a where
                         Bak Int  = Char
                         Bak Char = Int

@@ -40,7 +40,7 @@ doTime x = do
     -- Should be zero if things are working right!
 
 main = do
-  let list = [MkT | i <- [1..size  :: Int]]
+  let list = [MkT | _ <- [1..size  :: Int]]
   putStrLn "count1"
   let x = map Any list
   doTime $ count1 x

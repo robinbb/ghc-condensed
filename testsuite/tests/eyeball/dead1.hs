@@ -19,7 +19,7 @@ bar n = n-1
 
 baz :: Int -> Int -> Int
 {-# INLINE [0] baz #-}
-baz m n = m
+baz m _ = m
 
 
 {- Ronam writes (Feb08)

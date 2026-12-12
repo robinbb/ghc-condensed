@@ -11,4 +11,4 @@ import Data.Int (Int)
 {-# RULES "f" forall (x :: Bool). f x = 0 #-}
 
 f :: Int -> Int
-f x = 0
+f _x = 0

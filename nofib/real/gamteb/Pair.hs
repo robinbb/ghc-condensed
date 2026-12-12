@@ -18,7 +18,7 @@ import Utils
 -- pair production after a collision
 
 pair :: Particle -> (Particle, Probability, Bool)
-pair (Part pos dir w e eIndx cell seed) =
+pair (Part pos dir w _ _ cell seed) =
 	if (e' <= ergCut)
 	    then (Part pos dir w' e' eIndx' cell seed', prob', True)
 	    else (Part pos dir' w' e' eIndx' cell seed', prob', False)

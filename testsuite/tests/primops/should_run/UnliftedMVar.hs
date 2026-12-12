@@ -32,6 +32,6 @@ main = do
                         case tryReadMVar# mvar s5 of
                           (# s6, j, _ #) ->
                             case isEmptyMVar# mvar s6 of
-                              (# s7, k #) ->
+                              (# _, k #) ->
                                 (# s6, [ I# i, I# r1, I# r2, I# j, I# k ] #)
   print res

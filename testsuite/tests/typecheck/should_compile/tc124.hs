@@ -27,4 +27,4 @@ f2 t = let T { t1 = my_t1, t2 = my_t2 } = t
 
 -- Test record update with polymorphic fields
 g :: T -> T
-g t = t { t2 = \x y -> y }
+g t = t { t2 = \_ y -> y }

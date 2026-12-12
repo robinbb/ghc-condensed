@@ -7,7 +7,7 @@ import Data.Bool (Bool(True))
 import Prelude (type (~))
 
 f :: (a ~ b) => a -> b -> Bool
-f x y = True
+f _x _y = True
 
 -- The point of the test is to check that we don't
 -- get a redundant superclass selection to fetch an

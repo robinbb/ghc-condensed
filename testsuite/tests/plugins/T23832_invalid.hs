@@ -7,7 +7,7 @@ class C a where
     op :: a -> ()
 
 instance C Double where
-    op x = ()
+    op _ = ()
 
 bar :: a -> ()
 bar = op

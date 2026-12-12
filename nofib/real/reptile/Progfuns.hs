@@ -187,7 +187,7 @@ dsave _ state inpt = ("", state, inpt) --CR: dsave does nothing, for now
 --               clearit ++
 --               unmenumark "dsave"
 
-dclear rest (dlist,sel,tilist) inpt =
+dclear _ (_,sel,_) inpt =
         ( menumark "dclear" ++ newdraw ++ unmark sel ++ unmenumark "dclear"
         , ([],1,initalist)
         , inpt )
@@ -249,7 +249,7 @@ inv' rest (dlist,sel,tilist) inpt =
 
 tclear, tsave, tget, t4' :: [Char] -> Trans
 
-tclear _ (dlist,sel,tilist) inpt =
+tclear _ (dlist,sel,_) inpt =
     ( menumark "tclear" ++
       cleara tilearea ++
       tpgrid ++

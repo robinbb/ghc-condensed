@@ -11,7 +11,7 @@ import Type.Reflection
 import Data.Kind
 
 foo :: TypeRep a -> (Bool :~~: k, TypeRep a)
-foo rep = error "urk"
+foo _ = error "urk"
 
 type SING :: k -> Type
 type family SING @k where

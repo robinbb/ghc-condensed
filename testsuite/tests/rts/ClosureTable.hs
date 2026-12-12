@@ -465,10 +465,10 @@ genTableOp d c m =
  \/ genDelete  m
 
 genEnlarge :: Int -> Compactness -> TableModel Val -> [TableOp Val]
-genEnlarge d Compact m | not (isFull m) = []
+genEnlarge _ Compact m | not (isFull m) = []
   -- not allowed to enlarge a compact table unless it is full
 
-genEnlarge d c m =
+genEnlarge d _ m =
     [ (capacity m+1) .. d ] >>- \n ->
     pure (Enlarge n)
 

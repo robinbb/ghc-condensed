@@ -29,29 +29,29 @@ import qualified Data.List.NonEmpty as NE
 eaEtaAbstract :: AnnExpr Naam TExpr ->
                  AnnExpr Naam TExpr
 
-eaEtaAbstract ae@(tau, AVar v)     = ae
-eaEtaAbstract ae@(tau, ANum n)     = ae
-eaEtaAbstract ae@(tau, AConstr c)  = ae
-eaEtaAbstract ae@(tau, AAp e1 e2)
+eaEtaAbstract ae@(_, AVar _)     = ae
+eaEtaAbstract ae@(_, ANum _)     = ae
+eaEtaAbstract ae@(_, AConstr _)  = ae
+eaEtaAbstract (tau, AAp e1 e2)
    = (tau, AAp (eaEtaAbstract e1) (eaEtaAbstract e2))
-eaEtaAbstract ae@(tau, ACase sw alts)
+eaEtaAbstract (tau, ACase sw alts)
    = (tau, ACase (eaEtaAbstract sw)
                  [(n, (ps, eaEtaAbstract rhs)) | (n, (ps, rhs)) <- alts])
-eaEtaAbstract ae@(tau, ALam vs e)
+eaEtaAbstract (tau, ALam vs e)
    = (tau, ALam vs (eaEtaAbstract e))
 
-eaEtaAbstract ae@(tau, ALet rf defs body)
-   = let typeInfo = [eaUncurry ty | (n, (ty, rhs)) <- defs]
+eaEtaAbstract (tau, ALet rf defs body)
+   = let typeInfo = [eaUncurry ty | (_, (ty, _)) <- defs]
          mergedDefs = map2nd mergeLams defs
          fixedDefs = myZipWith2 fixOne mergedDefs typeInfo
-         fixOne sc@(n, (tau, ALam vs e)) (argTs, resT)
+         fixOne sc@(_, (_, ALam vs _)) (argTs, resT)
             | length vs == length argTs  = sc
             | length vs >  length argTs  = panic "eaEtaAbstract"
             | length vs <  length argTs  = eaMain sc argTs resT
          fixOne sc@(n, (tau, non_lam_b)) (argTs, resT)
             | null argTs  = sc
             | otherwise   = eaMain (n, (tau, ALam [] (tau, non_lam_b))) argTs resT
-         mergeLams ae@(tau, ALam vs (tau2, ALam vs2 e))
+         mergeLams (tau, ALam vs (_, ALam vs2 e))
             = mergeLams (tau, ALam (vs++vs2) e)
          mergeLams anyThingElse = anyThingElse
      in (tau, ALet rf fixedDefs (eaEtaAbstract body))

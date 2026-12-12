@@ -693,7 +693,7 @@ stmt    :: { CmmParse () }
                 { do reg <- $1;
                      let lreg = case reg of
                                   { CmmLocal r -> r
-                                  ; other -> pprPanic "CmmParse:" (ppr reg <> text "not a local register")
+                                  ; _ -> pprPanic "CmmParse:" (ppr reg <> text "not a local register")
                                   } ;
                      mord <- $3;
                      let { ty = $4; w = typeWidth ty };
@@ -948,14 +948,14 @@ local_lreg :: { CmmParse LocalReg }
                                      return $
                                        case e of
                                         CmmReg (CmmLocal r) -> r
-                                        other -> pprPanic "CmmParse:" (ftext $1 <> text " not a local register") }
+                                        _ -> pprPanic "CmmParse:" (ftext $1 <> text " not a local register") }
 
 lreg    :: { CmmParse CmmReg }
         : NAME                  { do e <- lookupName $1;
                                      return $
                                        case e of
                                         CmmReg r -> r
-                                        other -> pprPanic "CmmParse:" (ftext $1 <> text " not a register") }
+                                        _ -> pprPanic "CmmParse:" (ftext $1 <> text " not a register") }
         | GLOBALREG             { return (CmmGlobal $1) }
 
 maybe_formals :: { Maybe [CmmParse LocalReg] }
@@ -1251,7 +1251,7 @@ callishMachOps platform = listToUFM $
         ]
 
     memcpyLikeTweakArgs :: (Int -> CallishMachOp) -> [CmmExpr] -> (CallishMachOp, [CmmExpr])
-    memcpyLikeTweakArgs op [] = pgmError "memcpy-like function requires at least one argument"
+    memcpyLikeTweakArgs _ [] = pgmError "memcpy-like function requires at least one argument"
     memcpyLikeTweakArgs op (arg0:args) =
         (op align, args')
       where
@@ -1436,7 +1436,6 @@ foreignCall conv_string results_code expr_code args_code safety ret
           _         -> failMsgPD $ \span -> mkPlainErrorMsgEnvelope span $
                                               PsErrCmmParser (CmmUnknownCConv conv_string)
         return $ do
-          platform <- getPlatform
           results <- sequence results_code
           expr <- expr_code
           args <- sequence args_code

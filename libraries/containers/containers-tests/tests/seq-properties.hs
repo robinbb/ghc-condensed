@@ -982,7 +982,7 @@ prop_mzipPreservation f sa =
 prop_munzipLazy :: Seq (Integer, B) -> Bool
 prop_munzipLazy pairs = deepseq ((`seq` ()) <$> repaired) True
   where
-    partialpairs = mapWithIndex (\i a -> update i err pairs) pairs
+    partialpairs = mapWithIndex (\i _ -> update i err pairs) pairs
     firstPieces = fmap (fst . munzip) partialpairs
     repaired = mapWithIndex (\i s -> update i 10000 s) firstPieces
     err = error "munzip isn't lazy enough"

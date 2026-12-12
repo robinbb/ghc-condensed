@@ -17,10 +17,10 @@ g x 0 = (# x, 33 #)
 g x n = g (x+n) (n-1)
 
 -- 'foo' calls 'h' often
-foo h 0 = 0
+foo _ 0 = 0
 foo h n = h n `seq` foo h (n-1)
 
-main = print (foo (MkT (case g 1 200 of (# a,b #) -> a))
+main = print (foo (MkT (case g 1 200 of (# a,_ #) -> a))
                   200)
 
 {- In main, we don't want to eta-expand the MkT to

@@ -74,7 +74,7 @@ s_tile =
 type Line_segment = (Int, Int, Int, Int)
 type Picture = Vec -> Vec -> Vec -> [Line_segment]
 
-nil a b c = []
+nil _ _ _ = []
 
 grid :: Int -> Int -> [Line_segment] -> Vec -> Vec -> Vec -> [Line_segment]
 grid m n segments a b c

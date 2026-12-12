@@ -119,19 +119,19 @@ acConc s_or_l big_d small_d small_r
 --
 acConcData :: ACMode -> Domain -> Domain -> Route -> Route
 
-acConcData s_or_l db Two One
+acConcData _ db Two One
    = avTopR db
-acConcData s_or_l db Two Zero
+acConcData _ db Two Zero
    = avBottomR db
 
-acConcData s_or_l (Lift1 dbs) (Lift1 dss) Stop1
+acConcData _ (Lift1 _) (Lift1 _) Stop1
    = Stop1
 acConcData s_or_l (Lift1 dbs) (Lift1 dss) (Up1 rs)
    = Up1 (myZipWith3 (acConc s_or_l) dbs dss rs)
 
-acConcData s_or_l (Lift2 dbs) (Lift2 dss) Stop2
+acConcData _ (Lift2 _) (Lift2 _) Stop2
    = Stop2
-acConcData s_or_l (Lift2 dbs) (Lift2 dss) Up2
+acConcData _ (Lift2 _) (Lift2 _) Up2
    = Up2
 acConcData s_or_l (Lift2 dbs) (Lift2 dss) (UpUp2 rs)
    = UpUp2 (myZipWith3 (acConc s_or_l) dbs dss rs)
@@ -142,9 +142,9 @@ acConcData _ _ _ _ = error "acConcData: unexpected arguments"
 --                     big_c     big_u     small
 acConcRep :: ACMode -> Domain -> Domain -> Domain -> Rep -> Rep
 
-acConcRep s_or_l big_d_c@(Func dss_b_c dt_b_c)
-                 big_d_u@(Func dss_b_u dt_b_u)
-                 small_d@(Func dss_s_c dt_s_c)
+acConcRep s_or_l big_d_c@(Func _ dt_b_c)
+                 big_d_u@(Func _ _)
+                 small_d@(Func _ _)
                  rep
      = let concd_source
               = acConcSource s_or_l big_d_u small_d rep
@@ -165,9 +165,9 @@ acConcTarget :: ACMode -> Domain -> Domain -> Rep -> Rep
 -- *curried* final desired domain.
 --
 acConcTarget
-     s_or_l
+     _
      Two
-   c@(Func dsc Two)
+   (Func _ Two)
    f@(RepTwo _)
    = f
 
@@ -175,7 +175,7 @@ acConcTarget
 acConcTarget
      s_or_l
      (Lift1 dts)
-   c@(Func dsc Two)
+   c@(Func _ Two)
    f@(RepTwo fr)
    = let doOne dt = acConcTarget s_or_l dt c f
      in
@@ -185,7 +185,7 @@ acConcTarget
 acConcTarget
      s_or_l
      (Lift2 dts)
-   c@(Func dsc Two)
+   c@(Func _ Two)
    f@(RepTwo fr)
    = let doOne dt = acConcTarget s_or_l dt c f
      in
@@ -195,8 +195,8 @@ acConcTarget
 acConcTarget
      s_or_l
      (Func es g)
-   c@(Func dsc Two)
-   f@(RepTwo fr)
+   (Func dsc Two)
+   (RepTwo fr)
    = let arity_increase   = length es
          new_c            = Func (dsc++es) Two
          increased_arity
@@ -210,12 +210,12 @@ acConcTarget
 acConcTarget
      s_or_l
      (Lift1 dts_b)
-   c@(Func dss (Lift1 dts_s))
-   f@(Rep1 lf hfs)
+   (Func dss (Lift1 dts_s))
+   (Rep1 lf hfs)
    = let hfds_small = map (avUncurry dss) dts_s
          hfds_big   = map (avUncurry dss) dts_b
          hfds_targ  = myZipWith2 doOne hfds_small hfds_big
-         doOne (Func xxss_s xxt_s) (Func xxss_b xxt_b)
+         doOne (Func xxss_s _) (Func xxss_b xxt_b)
             = let xxss_fin = drop (length xxss_s) xxss_b
               in
                   if     null xxss_fin
@@ -230,12 +230,12 @@ acConcTarget
 acConcTarget
      s_or_l
      (Lift2 dts_b)
-   c@(Func dss (Lift2 dts_s))
-   f@(Rep2 lf mf hfs)
+   (Func dss (Lift2 dts_s))
+   (Rep2 lf mf hfs)
    = let hfds_small = map (avUncurry dss) dts_s
          hfds_big   = map (avUncurry dss) dts_b
          hfds_targ  = myZipWith2 doOne hfds_small hfds_big
-         doOne (Func xxss_s xxt_s) (Func xxss_b xxt_b)
+         doOne (Func xxss_s _) (Func xxss_b xxt_b)
             = let xxss_fin = drop (length xxss_s) xxss_b
               in
                   if     null xxss_fin
@@ -334,7 +334,7 @@ ac_extend_fr s_or_l final_argds f1 f0 new_points
 --                            big_args    small_args
 acConcSource_aux :: ACMode -> [Domain] -> [Domain] -> Frontier -> Frontier
 
-acConcSource_aux Safe dbs dss (Min1Max0 ar f1 f0)
+acConcSource_aux Safe dbs dss (Min1Max0 ar _ f0)
    = let dbs_used = take ar dbs
          new_f0 = map ( \(MkFrel pts) ->
                   MkFrel (myZipWith3 (acConc Safe) dbs_used dss pts)) f0
@@ -342,7 +342,7 @@ acConcSource_aux Safe dbs dss (Min1Max0 ar f1 f0)
      in
          Min1Max0 ar new_f1 new_f0
 
-acConcSource_aux Live dbs dss (Min1Max0 ar f1 f0)
+acConcSource_aux Live dbs dss (Min1Max0 ar f1 _)
    = let dbs_used = take ar dbs
          new_f1 = map ( \(MkFrel pts) ->
                   MkFrel (myZipWith3 (acConc Live) dbs_used dss pts)) f1
@@ -365,7 +365,7 @@ acConcSource :: ACMode -> Domain -> Domain -> Rep -> Rep
 -- sticks on those "dss" components ignored here.
 --
 
-acConcSource s_or_l (Func dss_b dt_b)
+acConcSource s_or_l (Func dss_b _)
                     (Func dss_s Two)
                     (RepTwo fr)
    = RepTwo (acConcSource_aux s_or_l dss_b dss_s fr)
@@ -402,10 +402,10 @@ acConcSource _ _ _ _ = error "acConcSource: unexpected arguments"
 --               big       small
 acConcSourceD :: Domain -> Domain -> Domain
 
-acConcSourceD (Func dss_b dt_b) (Func dss_s Two)
+acConcSourceD (Func dss_b _) (Func _ Two)
    = Func dss_b Two
 
-acConcSourceD (Func dss_b (Lift1 dts_b)) (Func dss_s (Lift1 dts_s))
+acConcSourceD (Func dss_b (Lift1 _)) (Func dss_s (Lift1 dts_s))
    = let low_fac_arity   = length dss_s
          hf_big_ds       = map (avUncurry dss_b) dts_s  {- XXXXXX -}
          hf_small_ds     = map (avUncurry dss_s) dts_s

@@ -45,7 +45,7 @@ main = do
     where
       isDataCon (L _ (XHsBindsLR (AbsBinds { abs_binds = bs })))
         = not (null (filter isDataCon bs))
-      isDataCon (L l (f@FunBind {}))
+      isDataCon (L _ (f@FunBind {}))
         | (MG _ (L _ (m:_))) <- fun_matches f,
           ((L _ c@ConPat{}):_)<-hsLMatchPats m,
           (L l _) <- pat_con c

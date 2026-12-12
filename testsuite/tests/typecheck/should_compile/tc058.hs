@@ -14,12 +14,12 @@ class (Eq2 a) => Ord2 a where
  lt :: a -> a -> Bool
 
 instance Eq2 Int where
- doubleeq x y = True
+ doubleeq _ _ = True
 
 instance Ord2 Int where
- lt x y = True
+ lt _ _ = True
 
 instance (Eq2 a,Ord2 a) => Eq2 [a] where
- doubleeq xs ys = True
+ doubleeq _ _ = True
 
-f x y = doubleeq x [1] 
+f x _ = doubleeq x [1] 

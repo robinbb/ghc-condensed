@@ -16,4 +16,4 @@ instance (Ord a, forall b. Ord b => Ord (f b))
       => Ord (Rose f a)  where
   (Rose x1 rs1) >= (Rose x2 rs2)
      = x1 >= x2 && rs1 == rs2
-  a <= b = False  -- Just to suppress the warning
+  _ <= _ = False  -- Just to suppress the warning

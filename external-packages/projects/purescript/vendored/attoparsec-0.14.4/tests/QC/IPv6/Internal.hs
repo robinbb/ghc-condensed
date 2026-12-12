@@ -68,7 +68,7 @@ ipv6TokenToText (IPv4Addr a) = a
 isIPv6Addr :: [IPv6AddrToken] -> Bool
 isIPv6Addr [] = False
 isIPv6Addr [DoubleColon] = True
-isIPv6Addr [DoubleColon,SixteenBit tok1] = True
+isIPv6Addr [DoubleColon,SixteenBit _] = True
 isIPv6Addr tks =
     diffNext tks && (do
         let cdctks = countDoubleColon tks
@@ -85,7 +85,7 @@ isIPv6Addr tks =
                 1 -> case lasttk of
                          IPv4Addr _ -> (lentks == 13 && cdctks == 0) || (lentks < 12 && cdctks == 1)
                          _          -> False
-                otherwise -> False))
+                _ -> False))
           where diffNext [] = False
                 diffNext [_] = True
                 diffNext (t:ts) = do
@@ -113,7 +113,7 @@ countIPv4Addr = foldr oneMoreIPv4Addr 0
   where
     oneMoreIPv4Addr t c = case t of
                               IPv4Addr _ -> c + 1
-                              otherwise  -> c
+                              _  -> c
 
 -- | This is the main function which returns 'Just' the list of a tokenized IPv6
 -- address text representation validated against RFC 4291 and canonized

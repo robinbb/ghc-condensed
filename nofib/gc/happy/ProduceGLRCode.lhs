@@ -332,7 +332,7 @@ It also shares identical reduction values as CAFs
 >   mkReductions = [ mkRedDefn p | p@(_,(n,_,_,_)) <- zip [0..] $ productions g
 >                                , n `notElem` start_productions g ]
 
->   mkRedDefn (r, (lhs_id, rhs_ids, (code,dollar_vars), _))
+>   mkRedDefn (r, (lhs_id, rhs_ids, (_,_), _))
 >    = mkRed r ++ " = ("++ lhs ++ "," ++ show arity ++ " :: Int," ++ sem ++")"
 >      where
 >         lhs = toGSym gsMap $ lhs_id
@@ -520,14 +520,14 @@ Creates the appropriate semantic values.
  - for tree-decode, these are the code abstracted over the children's values
 
 > mkSemObjects :: Options -> MonadInfo -> SemInfo -> ShowS
-> mkSemObjects (LabelDecode,filter_opt,_) ignore_monad_info sem_info
+> mkSemObjects (LabelDecode,filter_opt,_) _ sem_info
 >  = interleave "\n"
 >  $ [   str (mkSemFn_Name ij)
 >      . str (" ns@(" ++ pat ++ "happy_rest) = ")
 >      . str (" Branch (" ++ c_name ++ " (" ++ code ++ ")) ")
 >      . str (nodes filter_opt)
->    | (ty, c_name, mask, prod_info) <- sem_info
->    , (ij, (pats,code), ps) <- prod_info
+>    | (_, c_name, mask, prod_info) <- sem_info
+>    , (ij, (pats,code), _) <- prod_info
 >    , let pat | null mask = ""
 >              | otherwise = concatMap (\v -> mk_tok_binder pats (v+1) ++ ":")
 >                                      [0..maximum mask]
@@ -546,14 +546,14 @@ Creates the appropriate semantic values.
 >      . str (" ns@(" ++ pat ++ "happy_rest) = ")
 >      . str (" Branch (" ++ c_name ++ " (" ++ sem ++ ")) ")
 >      . str (nodes filter_opt)
->    | (ty, c_name, mask, prod_info) <- sem_info
+>    | (_, c_name, mask, prod_info) <- sem_info
 >    , (ij, (pats,code), _) <- prod_info
 >    , let indent c = maybe (error "init: empty list") NE.init (NE.nonEmpty (unlines $ map (replicate 2 '\t'++) $ lines c))
 >    , let mcode = case monad_info of
 >                    Nothing -> code
 >                    Just (_,_,rtn) -> case code of
 >                                        '%':code -> "\n" ++ indent code
->                                        other    -> rtn ++ " (" ++ code ++ ")"
+>                                        _    -> rtn ++ " (" ++ code ++ ")"
 >    , let sem = foldr (\v t -> mk_lambda pats (v + 1) "" ++ t) mcode mask
 >    , let pat | null mask = ""
 >              | otherwise = concatMap (\v -> mkHappyVar (v+1) ":")
@@ -602,7 +602,7 @@ only unpacked when needed. Using classes here to manage the unpacking.
 >    ++ map mk_inst ty_cs
 >    where
 >	ty_cs = [ (ty, [ (c_name, mask)
->	               | (ty2, c_name, mask, j_vs) <- seminfo
+>	               | (ty2, c_name, mask, _) <- seminfo
 >	               , ty2 == ty
 >	               ])
 >	        | ty <- nub [ ty | (ty,_,_,_) <- seminfo ]
@@ -629,7 +629,7 @@ only unpacked when needed. Using classes here to manage the unpacking.
 >	cross_prod Nothing s_var nodes
 >	 = cross_prod_ (char '[' . str s_var . char ']')
 >	               (map str nodes)
->	cross_prod (Just (_,tn,rtn)) s_var nodes
+>	cross_prod (Just (_,_,rtn)) s_var nodes
 >	 = str "map happy_join $ "
 >        . cross_prod_ (char '[' . str rtn . char ' ' . str s_var . char ']')
 >	               (map str nodes)
@@ -657,7 +657,7 @@ only unpacked when needed. Using classes here to manage the unpacking.
 >	mk_inst (ty, cns)
 >	 = ("instance LabelDecode (" ++ ty ++ ") where ")
 >	 : [ "\tunpack (" ++ c_name ++ " s) = s"
->	   | (c_name, mask) <- cns ]
+>	   | (c_name, _) <- cns ]
 
 
 ---

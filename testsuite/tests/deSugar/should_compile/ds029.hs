@@ -8,7 +8,7 @@ import Prelude (fromInteger)
 import Data.Bool (Bool(True))
 import Data.Ord (Ord((<), (>)))
 
-f x = y
+f _ = y
     where (y,z) | y < z     = (0,1)
                 | y > z     = (1,2)
                 | True      = (2,3)

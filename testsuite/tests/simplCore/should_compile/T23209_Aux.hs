@@ -13,8 +13,8 @@ combine (Allocator (ArrayWriter w1)) (Allocator (ArrayWriter w2)) =
   (# \s -> id' (uI (w1 ()) (uI (w2 ()) s)) #)
 
 e, s :: () -> I
-e x = MkI id
-s x = MkI id
+e _ = MkI id
+s _ = MkI id
 {-# NOINLINE s #-}
 
 id' :: () -> ()

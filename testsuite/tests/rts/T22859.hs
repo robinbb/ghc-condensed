@@ -28,7 +28,7 @@ worker = loop [] 2
           let x = show n
           hPutStrLn stderr x
           -- just to bulk out the allocations
-          IO (\s -> case newByteArray# 900000# s of (# s', arr# #) -> (# s', () #))
+          IO (\s -> case newByteArray# 900000# s of (# s', _ #) -> (# s', () #))
           yield
           loop (x:m) (n + 1)
 

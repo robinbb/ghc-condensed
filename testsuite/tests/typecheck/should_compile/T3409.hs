@@ -24,7 +24,7 @@ data T = forall a. T a (Funny a)
 type Funny a = Bool
 
 f :: T -> Bool
-f (T x n) = n
+f (T _ n) = n
 
 
 --------------------------

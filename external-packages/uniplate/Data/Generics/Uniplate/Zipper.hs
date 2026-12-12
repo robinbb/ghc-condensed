@@ -105,7 +105,7 @@ rightN (ZipN p x) = fmap (ZipN p) $ right1 x
 holeN (ZipN _ x) = hole1 x
 replaceN v (ZipN p x) = ZipN p $ replace1 x v
 
-upN (ZipN [] x) = Nothing
+upN (ZipN [] _) = Nothing
 upN (ZipN (p:ps) x) = Just $ ZipN ps $ p $ top1 x
 
 topN (ZipN [] x) = x
@@ -132,8 +132,8 @@ zip1 :: Str x -> Maybe (Zip1 x)
 zip1 = insert1 True []
 
 insert1 :: Bool -> [Diff1 a] -> Str a -> Maybe (Zip1 a)
-insert1 leftmost c Zero = Nothing
-insert1 leftmost c (One x) = Just $ Zip1 c x
+insert1 _ _ Zero = Nothing
+insert1 _ c (One x) = Just $ Zip1 c x
 insert1 leftmost c (Two l r) = if leftmost then ll `mplus` rr else rr `mplus` ll
     where ll = insert1 leftmost (TwoRight r:c) l
           rr = insert1 leftmost (TwoLeft  l:c) r

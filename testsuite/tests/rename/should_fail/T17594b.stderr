@@ -1,5 +1,5 @@
 T17594b.hs:7:5: error: [GHC-78249]
-    Illegal invisible type pattern: @t
+    Illegal invisible type pattern: @_t
     Suggested fix:
       Perhaps you intended to use the ‘TypeAbstractions’ extension
 
@@ -59,42 +59,42 @@ T17594b.hs:25:9: error: [GHC-78249]
       Perhaps you intended to use the ‘TypeAbstractions’ extension
 
 T17594b.hs:28:5: error: [GHC-78249]
-    Illegal invisible type pattern: @t1
+    Illegal invisible type pattern: @_t1
     Suggested fix:
       Perhaps you intended to use the ‘TypeAbstractions’ extension
 
-T17594b.hs:28:9: error: [GHC-78249]
-    Illegal invisible type pattern: @t2
+T17594b.hs:28:10: error: [GHC-78249]
+    Illegal invisible type pattern: @_t2
     Suggested fix:
       Perhaps you intended to use the ‘TypeAbstractions’ extension
 
-T17594b.hs:28:31: error: [GHC-78249]
-    Illegal invisible type pattern: @t3
+T17594b.hs:28:33: error: [GHC-78249]
+    Illegal invisible type pattern: @_t3
     Suggested fix:
       Perhaps you intended to use the ‘TypeAbstractions’ extension
 
-T17594b.hs:28:57: error: [GHC-78249]
-    Illegal invisible type pattern: @t4
+T17594b.hs:28:60: error: [GHC-78249]
+    Illegal invisible type pattern: @_t4
     Suggested fix:
       Perhaps you intended to use the ‘TypeAbstractions’ extension
 
-T17594b.hs:28:61: error: [GHC-78249]
-    Illegal invisible type pattern: @t5
+T17594b.hs:28:65: error: [GHC-78249]
+    Illegal invisible type pattern: @_t5
     Suggested fix:
       Perhaps you intended to use the ‘TypeAbstractions’ extension
 
-T17594b.hs:28:70: error: [GHC-78249]
-    Illegal invisible type pattern: @t6
+T17594b.hs:28:75: error: [GHC-78249]
+    Illegal invisible type pattern: @_t6
     Suggested fix:
       Perhaps you intended to use the ‘TypeAbstractions’ extension
 
 T17594b.hs:31:10: error: [GHC-78249]
-    Illegal invisible type pattern: @t
+    Illegal invisible type pattern: @_t
     Suggested fix:
       Perhaps you intended to use the ‘TypeAbstractions’ extension
 
 T17594b.hs:34:10: error: [GHC-78249]
-    Illegal invisible type pattern: @t
+    Illegal invisible type pattern: @_t
     Suggested fix:
       Perhaps you intended to use the ‘TypeAbstractions’ extension
 

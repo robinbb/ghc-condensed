@@ -73,7 +73,7 @@ DoExpansion2.hs:37:12: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefaul
     • In the pattern: Just x
       In a stmt of a 'do' block: Just x <- getChar
       In the expression:
-        do x <- getChar
+        do _x <- getChar
            Just x <- getChar
            return x
 

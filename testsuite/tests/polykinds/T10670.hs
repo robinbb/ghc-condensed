@@ -14,7 +14,7 @@ data G2 c a where
 
 getT2 :: TypeRepT (c :: k2 -> k1 -> k) -> TypeRepT (a :: k) -> Maybe (G2 c a)
 {-# NOINLINE getT2 #-}
-getT2 c t = Nothing
+getT2 _ _ = Nothing
 
 tyRepTArr :: TypeRepT (->)
 {-# NOINLINE tyRepTArr #-}

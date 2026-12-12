@@ -66,7 +66,7 @@ bad (b1, [], b2) = b1 /= b2
 bad (b1, is, b2) = bad' b1 is || b2 /= b3
   where (_, b3, _) = maybe (error "last: empty list") NE.last (NE.nonEmpty is)
 
-bad' b [] = False
+bad' _ [] = False
 bad' b ((_, c, _) : is) = b == c || bad' c is
 
 unionIntervals :: IList a -> IList a -> IList a

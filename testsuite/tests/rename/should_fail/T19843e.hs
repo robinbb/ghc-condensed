@@ -10,4 +10,4 @@ import Prelude (undefined, map, Maybe(Just))
 
 pattern Mup k = Just k
 
-foo (Map k) = undefined
+foo (Map _) = undefined

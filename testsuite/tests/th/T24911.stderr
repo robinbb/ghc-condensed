@@ -3,7 +3,7 @@ T24911.hs:(4,2)-(11,7): Splicing declarations
         infixl 4 data ###
         
         (###) :: a -> a -> a
-        x ### y = x
+        x ### _y = x
         
         type (###) :: a -> a -> a
         
@@ -11,7 +11,7 @@ T24911.hs:(4,2)-(11,7): Splicing declarations
   ======>
     infixl 4 data ###
     (###) :: a -> a -> a
-    (###) x y = x
+    (###) x _y = x
     infixl 4 type ###
     type (###) :: a -> a -> a
     type (###) x y = x

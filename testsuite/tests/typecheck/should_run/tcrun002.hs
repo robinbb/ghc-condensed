@@ -13,7 +13,7 @@ import Prelude (Num((+)), seq)
 import GHC.IO
 
 sfoldl :: (a -> Int -> a) -> a -> [Int] -> a
-sfoldl f z [] = z
+sfoldl _ z [] = z
 sfoldl f z (x:xs) = {-# SCC "sfoldl1" #-} (sfoldl f fzx (fzx `seq` xs))
                   where fzx = {-# SCC "fzx" #-} (f z x)
 

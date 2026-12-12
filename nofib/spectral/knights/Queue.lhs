@@ -40,20 +40,20 @@ addAllBack list q = q ++ list
 
 inquireFront::Queue a -> a
 inquireFront []    = error "Cannot inquire on empty Queue"
-inquireFront (h:t) = h
+inquireFront (h:_) = h
 
 inquireBack::Queue a -> a
 inquireBack []     = error "Cannot inquire on empty Queue"
 inquireBack [x]    = x
-inquireBack (x:xs) = inquireBack xs
+inquireBack (_:xs) = inquireBack xs
 
 removeFront::Queue a -> Queue a
 removeFront []    = error "Cannot remove from an empty Queue"
-removeFront (h:t) = t
+removeFront (_:t) = t
 
 removeBack::Queue a -> Queue a
 removeBack []    = error "Cannot inquire on empty Queue"
-removeBack [x]   =  []
+removeBack [_]   =  []
 removeBack (x:xs) = x:(removeBack xs)
 
 emptyQueue::(Eq a) => Queue a -> Bool

@@ -104,8 +104,8 @@ instance Functor Hide where
 
 
 instance Typeable a => Data (Hide a) where
-    gfoldl k z x = z x
-    gunfold k z c = error "Data.Generics.Uniplate.Data.Instances.Hide: gunfold not implemented - data type has no constructors"
+    gfoldl _ z x = z x
+    gunfold _ _ _ = error "Data.Generics.Uniplate.Data.Instances.Hide: gunfold not implemented - data type has no constructors"
     toConstr _ = error "Data.Generics.Uniplate.Data.Instances.Hide: toConstr not implemented - data type has no constructors"
     dataTypeOf _ = tyHide
 
@@ -138,7 +138,7 @@ instance Functor Trigger where
 
 instance (Data a, Typeable a) => Data (Trigger a) where
     gfoldl k z (Trigger _ x) = z (Trigger True) `k` x
-    gunfold k z c = k $ z $ Trigger True
+    gunfold k z _ = k $ z $ Trigger True
     toConstr Trigger{} = conTrigger
     dataTypeOf _ = tyTrigger
 
@@ -171,7 +171,7 @@ instance Show a => Show (Invariant a) where
 
 instance (Data a, Typeable a) => Data (Invariant a) where
     gfoldl k z (Invariant f x) = z (Invariant f . f) `k` x
-    gunfold k z c = k $ z $ \x -> Invariant (error msg) (error msg `asTypeOf` x)
+    gunfold k z _ = k $ z $ \x -> Invariant (error msg) (error msg `asTypeOf` x)
         where msg = "Data.Generics.Uniplate.Data.Instances.Invariant: gunfold only partially implemented"
     toConstr Invariant{} = conInvariant
     dataTypeOf _ = tyInvariant

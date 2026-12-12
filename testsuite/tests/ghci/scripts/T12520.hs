@@ -5,7 +5,7 @@ module Bug ( box, wrap, proxy ) where
 import GHC.Exts
 
 box :: (# Proxy# a, b #) -> b
-box (# x, y #) = y
+box (# _, y #) = y
 
 wrap :: b -> Proxy# a -> (# Proxy# a, b #)
 wrap x = \i# -> (# i#, x #)

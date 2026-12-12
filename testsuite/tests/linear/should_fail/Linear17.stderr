@@ -1,16 +1,16 @@
 Linear17.hs:20:3: error: [GHC-18872]
     • Couldn't match type ‘Many’ with ‘One’
-        arising from multiplicity of ‘x’
-    • In a stmt of a 'do' block: x <- ()
+        arising from multiplicity of ‘_x’
+    • In a stmt of a 'do' block: _x <- ()
       In the expression:
-        do x <- ()
+        do _x <- ()
            (y, z) <- ((), ())
            () <- y
            () <- z
            ()
       In an equation for ‘incorrectDo1’:
           incorrectDo1
-            = do x <- ()
+            = do _x <- ()
                  (y, z) <- ((), ())
                  () <- y
                  () <- z
@@ -18,12 +18,12 @@ Linear17.hs:20:3: error: [GHC-18872]
 
 Linear17.hs:28:6: error: [GHC-18872]
     • Couldn't match type ‘Many’ with ‘One’
-        arising from multiplicity of ‘z’
-    • In the pattern: (y, z)
-      In a stmt of a 'do' block: (y, z) <- ((), x)
+        arising from multiplicity of ‘_z’
+    • In the pattern: (y, _z)
+      In a stmt of a 'do' block: (y, _z) <- ((), x)
       In the expression:
         do x <- ()
-           (y, z) <- ((), x)
+           (y, _z) <- ((), x)
            () <- y
            ()
 

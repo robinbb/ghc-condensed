@@ -8,10 +8,10 @@ data AFE n a b = MkAFE (OL (n,(FG a b)))
 ranOAL :: OL (a,v) -> [v]
 ranOAL (MkOL xs) = mAp sNd xs
 
-mAp f [] = []
+mAp _ [] = []
 mAp f (x:xs) = (f x) : mAp f xs
 
-sNd (f,s) = s
+sNd (_,s) = s
 
 ranAFE :: AFE n a b -> [FG a b]  -- ?
 ranAFE (MkAFE nfs) = ranOAL nfs

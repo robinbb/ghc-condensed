@@ -24,4 +24,4 @@ cross l k = [(s(l) + lambda`mulv`h(l), s(k) + mu`mulv`h(k))
 -- that are inside ks (and of course also inside ls)
 overlap :: Plate -> Plate -> [Vector]
 overlap (Plt _ ls) p2@(Plt _ ks)= nub ([s(l)| l<-ls, s(l)`into` p2] ++
-				       [p| l<-ls, k<-ks , (p,q)<-cross l k] )
+				       [p| l<-ls, k<-ks , (p,_)<-cross l k] )

@@ -37,8 +37,8 @@ instance Eq a => Eq (Str a) where
 strMap :: (a -> b) -> Str a -> Str b
 strMap f x = g SPEC x
     where
-        g !spec Zero = Zero
-        g !spec (One x) = One $ f x
+        g !_ Zero = Zero
+        g !_ (One x) = One $ f x
         g !spec (Two x y) = Two (g spec x) (g spec y)
 
 
@@ -47,26 +47,26 @@ strMap f x = g SPEC x
 strMapM :: Applicative m => (a -> m b) -> Str a -> m (Str b)
 strMapM f x = g SPEC x
     where
-        g !spec Zero = pure Zero
-        g !spec (One x) = One <$> f x
+        g !_ Zero = pure Zero
+        g !_ (One x) = One <$> f x
         g !spec (Two x y) = Two <$> g spec x <*> g spec y
 
 
 instance Functor Str where
-    fmap f Zero = Zero
+    fmap _ Zero = Zero
     fmap f (One x) = One (f x)
     fmap f (Two x y) = Two (fmap f x) (fmap f y)
 
 
 
 instance Foldable Str where
-    foldMap m Zero = mempty
+    foldMap _ Zero = mempty
     foldMap m (One x) = m x
     foldMap m (Two l r) = foldMap m l `mappend` foldMap m r
 
 
 instance Traversable Str where
-    traverse f Zero = pure Zero
+    traverse _ Zero = pure Zero
     traverse f (One x) = One <$> f x
     traverse f (Two x y) = Two <$> traverse f x <*> traverse f y
 
@@ -82,7 +82,7 @@ strList :: Str a -> [a]
 strList x = builder (f x)
     where
         f (Two (One x) xs) cons nil = x `cons` f xs cons nil
-        f Zero cons nil = nil
+        f Zero _ nil = nil
         f _ _ _ = error "f: unexpected arguments"
 
 

@@ -149,5 +149,5 @@ type RecipeT
 type RecipeFormatter = FApply (->) (FConst [String]) (FMap IO RecipeT)
 
 g :: MyRec RecipeFormatter _ --'[ 'Author ] Uncomment to prevent loop
-g = SAuthor =:: (\a -> return "Hi")
+g = SAuthor =:: (\_ -> return "Hi")
     :& RNil

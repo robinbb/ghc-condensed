@@ -51,10 +51,10 @@ cal_one_elem (j_off,v_off) (_,(j_s,v_s)) old_v =
 			(drop (max_j-j_off) v_off)
 	where max_j = max j_s j_off
 
-cal_one_seg segs ((_,v_old),off@(j_off,v_off)) =
+cal_one_seg segs ((_,v_old),off@(_,_)) =
 	zipWith (cal_one_elem off) segs v_old
 
-match_pairs a@((k1,l1):as) b@(b1@(k2,l2):bs)
+match_pairs a@((k1,l1):as) b@((k2,l2):bs)
 	| k1<k2 = match_pairs as b
 	| k2<k1 = match_pairs a bs
 	| otherwise = (k1=:(l1,l2)):match_pairs as bs
@@ -110,7 +110,7 @@ chl_factor init_L = foldl f init_L (range (s_bounds init_L))
 		ass_res =
 			gen_assocs (sparse_assocs old_off_diag)
 			([sqrt (old_diag!^l)],[l=:(l+1,[])])
-		gen_assocs (old_line@(i,(j,vs)):rest)
+		gen_assocs ((i,(j,vs)):rest)
 								(t_diag,t_off_diag) =
 			if i <= u
 			then

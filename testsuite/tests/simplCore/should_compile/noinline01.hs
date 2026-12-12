@@ -3,6 +3,6 @@ import Data.Bool (Bool(False, True))
 import GHC.Magic
 
 {-# INLINE f #-}
-f x = True
+f _ = True
 
 g = noinline f False

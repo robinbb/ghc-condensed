@@ -35,7 +35,7 @@ instance Testable EncodingTest where
     test (EncodingFileTest e src trg)
         = test $ do
             str_src <- (let ?enc = e in readFile src)
-            bsrc <- LBS.readFile src
+            _ <- LBS.readFile src
             str_trg <- (let ?enc = UTF8 in readFile trg)
             str_src @?= str_trg
             --bsrc @=? (encodeLazyByteString enc str_trg)
@@ -63,17 +63,17 @@ encodingIdentity :: Encoding enc => enc -> Property
 encodingIdentity e
   = let gen = listOf1 (charGen `suchThat` (encodeable e))
     in forAll gen (\str -> case encodeStrictByteStringExplicit e str of
-                      Left err -> property False
+                      Left _ -> property False
                       Right res -> case decodeStrictByteStringExplicit e res of
-                        Left err -> property False
+                        Left _ -> property False
                         Right res2 -> property (str==res2))
 
 decodingIdentity :: Encoding enc => enc -> [Word8] -> Property
 decodingIdentity e wrd
     = classify (null wrd) "trivial" $ case decoded of
-          Left err -> label "trivial" $ property True
+          Left _ -> label "trivial" $ property True
           Right res -> case encodeStrictByteStringExplicit e res of
-                        Left err -> property False
+                        Left _ -> property False
                         Right res' -> property (bstr==res')
     where
       bstr = BS.pack wrd

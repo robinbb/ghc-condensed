@@ -138,7 +138,7 @@ class F
 
 -- Testing combinators
 
-withDecsDoc "1" [d| wd1 x = () |]
+withDecsDoc "1" [d| wd1 _ = () |]
 withDecsDoc "2" [d| wd2 = () |]
 withDecsDoc "3" [d| data WD3 = WD3 |]
 withDecsDoc "4" [d| newtype WD4 = WD4 () |]
@@ -184,7 +184,7 @@ do
   let defBang = bang noSourceUnpackedness noSourceStrictness
   patSynVarName <- newName "a"
   sequenceA
-    [ funD_doc (mkName "qux") [clause [[p| a |], [p| b |] ] (normalB [e| () |]) []]
+    [ funD_doc (mkName "qux") [clause [[p| _a |], [p| _b |] ] (normalB [e| () |]) []]
         (Just "This is qux") [Just "Arg uno", Just "Arg dos"]
 
     , dataD_doc (cxt []) (mkName "Quux") [] Nothing
@@ -218,7 +218,7 @@ do
         [] (Just "This is a newtype instance")
 
     , patSynD_doc (mkName "Tup2") (prefixPatSyn [patSynVarName]) unidir
-        [p| ($(varP patSynVarName), $(varP patSynVarName)) |]
+        [p| ($(varP patSynVarName), _) |]
         (Just "Matches a tuple of (a, a)") [Just "The thing to match twice"]
 
     , withDecDoc "My cool class" $ do

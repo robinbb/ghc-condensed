@@ -10,4 +10,4 @@ import Prelude (seq)
 type family T a
 
 f :: a -> T a -> Int
-f p x = x `seq` 3
+f _ x = x `seq` 3

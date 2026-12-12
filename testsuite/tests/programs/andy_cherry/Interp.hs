@@ -33,11 +33,11 @@
  thenP :: Par a -> (a -> Par b) -> Par b
  returnP :: a -> Par a
 
- returnP a = \s -> a
+ returnP a = \_ -> a
  thenP m k s = case m s of
                  r -> k r s
                  
- failP a = \s -> error a
+ failP a = \_ -> error a
  consP q rest = \s -> q : pgnInterp rest s
  thenP' :: Par StoreBoard -> Par a -> Par a
  thenP' m k s = case m s of
@@ -74,9 +74,9 @@
        = UndoableBoard brd old_brd
 
  getBoard :: Par Board
- getBoard s@(FirstBoard brd) 
+ getBoard (FirstBoard brd) 
        = brd
- getBoard s@(UndoableBoard brd _) 
+ getBoard (UndoableBoard brd _) 
        = brd
 
  undoBoard :: Par StoreBoard
@@ -132,12 +132,12 @@
        consP (QuantumResult "*") rest
  pgnInterp (SymbolToken move:rest@(NAGAnnToken _ str:_)) =
        getBoard                `thenP` \ brd ->
-       parseMove move brd      `thenP` \ (mv,ch,corrMv,new_brd) ->
+       parseMove move brd      `thenP` \ (mv,ch,_,new_brd) ->
        updateBoard new_brd     `thenP'`
        consP (QuantumMove mv ch str new_brd) rest
  pgnInterp (SymbolToken move:rest) =
        getBoard                `thenP` \ brd ->
-       parseMove move brd      `thenP` \ (mv,ch,corrMv,new_brd) ->
+       parseMove move brd      `thenP` \ (mv,ch,_,new_brd) ->
        updateBoard new_brd     `thenP'`
        consP (QuantumMove mv ch "" new_brd) rest
  pgnInterp (LeftRBToken:rest) =
@@ -156,13 +156,13 @@
        | n == (0 :: Int) = returnP (reverse anal,r)
        | otherwise = getAnalysis r (n-1) (t:anal)
  getAnalysis (t:r) n anal = getAnalysis r n (t:anal)
- getAnalysis [] n anal = failP "no closing ')'"
+ getAnalysis [] _ _ = failP "no closing ')'"
 
 
 
 
  parseMove :: String -> Board -> Par (String,String,String,Board)
- parseMove move brd@(Board _ (MoveNumber _ col) _) = 
+ parseMove move brd@(Board _ (MoveNumber _ _) _) = 
    case mapMaybeFail charToMoveTok move of
     Nothing -> failP ("strange move:" ++ move)
     Just mv_toks ->
@@ -262,7 +262,7 @@
        = findAMove p (extendBP (sf,sr)) (extendBP (df,dr))
  parsePieceMove [FileTok sf,RankTok sr,CaptureTok,FileTok df,RankTok dr] p
        = findAMove p (extendBP (sf,sr)) (extendBP (df,dr))
- parsePieceMove _ p = failP ("syntax error in move:")
+ parsePieceMove _ _ = failP ("syntax error in move:")
 
  getChecks (CheckTok:CheckTok:r) = ("#",r)
  getChecks (CheckTok:r) = ("+",r)

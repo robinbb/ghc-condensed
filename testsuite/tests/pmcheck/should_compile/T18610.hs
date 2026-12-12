@@ -58,5 +58,5 @@ l x = case (x, x) of
 
 -- | Warning that the second GRHS is redundant would be unsound here.
 m :: Int -> Int
-m x | False <- considerAccessible = 1
+m _ | False <- considerAccessible = 1
     | otherwise                   = 2 -- Not redundant!

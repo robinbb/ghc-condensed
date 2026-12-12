@@ -20,7 +20,7 @@ import Control.Monad.Catch as MC
 main :: IO()
 main
   = do  [libdir] <- getArgs
-        ok <- runGhc (Just libdir) $ do
+        _ <- runGhc (Just libdir) $ do
           dflags <- getSessionDynFlags
           setSessionDynFlags dflags
           liftIO (setUnsafeGlobalDynFlags dflags)

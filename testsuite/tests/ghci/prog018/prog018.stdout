@@ -1,8 +1,8 @@
 [1 of 3] Compiling A                ( A.hs, interpreted )[interactive-session]
 [2 of 3] Compiling B                ( B.hs, interpreted )[interactive-session]
 [3 of 3] Compiling C                ( C.hs, interpreted )[interactive-session]
-A.hs:9:15: warning: [GHC-40910] [-Wunused-matches (in -Wextra)]
-    Defined but not used: ‘x’
+A.hs:4:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
+    Top-level binding with no type signature: noSignature :: ()
 
 C.hs:10:7: error: [GHC-88464]
     Variable not in scope: variableNotInScope :: ()

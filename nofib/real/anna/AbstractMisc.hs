@@ -36,7 +36,7 @@ amIBelows d r = map (r /\) (spPredsR d r)
 --
 amPushUpFF :: Domain -> [Route] -> [Route]
 
-amPushUpFF d [] = []
+amPushUpFF _ [] = []
 amPushUpFF d xs = nub (concat (map (amIAboves d) xs))
 
 
@@ -44,7 +44,7 @@ amPushUpFF d xs = nub (concat (map (amIAboves d) xs))
 --
 amPushDownFF :: Domain -> [Route] -> [Route]
 
-amPushDownFF d [] = []
+amPushDownFF _ [] = []
 amPushDownFF d xs = nub (concat (map (amIBelows d) xs))
 
 
@@ -85,7 +85,7 @@ amAllRoutes (Func dss dt)
 --
 amUpCloseOfMinf :: Domain -> [Route] -> [Route]
 
-amUpCloseOfMinf d []
+amUpCloseOfMinf _ []
    = []
 amUpCloseOfMinf d q@(x:_)
    = x : (amUpCloseOfMinf d
@@ -96,7 +96,7 @@ amUpCloseOfMinf d q@(x:_)
 --
 amDownCloseOfMaxf :: Domain -> [Route] -> [Route]
 
-amDownCloseOfMaxf d []
+amDownCloseOfMaxf _ []
    = []
 amDownCloseOfMaxf d q@(x:_)
    = x : (amDownCloseOfMaxf d
@@ -167,9 +167,9 @@ amIsDataFn _ = error "amIsDataFn: unexpected argument"
 --
 amRepArity :: Rep -> Int
 
-amRepArity (RepTwo (Min1Max0 ar f1 f0))                 = ar
-amRepArity (Rep1 (Min1Max0 lf_ar lf_f1 lf_f0) hfs)      = lf_ar
-amRepArity (Rep2 (Min1Max0 lf_ar lf_f1 lf_f0) mf hfs)   = lf_ar
+amRepArity (RepTwo (Min1Max0 ar _ _))                 = ar
+amRepArity (Rep1 (Min1Max0 lf_ar _ _) _)      = lf_ar
+amRepArity (Rep2 (Min1Max0 lf_ar _ _) _ _)   = lf_ar
 
 
 -- ==========================================================--

@@ -27,10 +27,10 @@ type family NestedPartialTF (tsym :: Symbol) :: Symbol where
     TypeError (Text "Unexpected type @ NestedPartialTF: " :<>: ShowType a)
 
 testPartialTF :: forall a. (KnownSymbol (PartialTF a)) => a -> String
-testPartialTF t = symbolVal (Proxy :: Proxy (PartialTF a))
+testPartialTF _ = symbolVal (Proxy :: Proxy (PartialTF a))
 
 testNesPartialTF ::
   forall a. (KnownSymbol (NestedPartialTF (PartialTF a))) => a -> String
-testNesPartialTF t = symbolVal (Proxy :: Proxy (NestedPartialTF (PartialTF a)))
+testNesPartialTF _ = symbolVal (Proxy :: Proxy (NestedPartialTF (PartialTF a)))
 
 t2 = testNesPartialTF 'a'

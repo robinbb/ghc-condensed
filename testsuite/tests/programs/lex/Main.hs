@@ -12,4 +12,4 @@ main = interact ( \ s -> shows (lex' s) "\n")
                                         (tok,s') = case lex s of
                                                     [r]   -> r
                                                     []    -> error ("Empty: " ++ s)
-                                                    other -> error ("Multi: " ++ s)
+                                                    _ -> error ("Multi: " ++ s)

@@ -6,4 +6,4 @@ import System.IO (print)
 main = print ( f () )
      where
        f :: a -> Int
-       f x = -42
+       f _ = -42

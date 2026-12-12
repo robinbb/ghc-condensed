@@ -7,5 +7,5 @@ g,h:: forall a. a -> _
 
 g x = x       -- Instantiates the wildcard to 'a'
 
-h x = True    -- Instantiates the wildcard to Bool
+h _ = True    -- Instantiates the wildcard to Bool
 

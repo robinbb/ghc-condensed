@@ -2492,7 +2492,7 @@ instance Diagnostic TcRnMessage where
         UnusedNameTopDecl -> WarningWithFlag Opt_WarnUnusedTopBinds
         UnusedNameImported _ -> WarningWithFlag Opt_WarnUnusedTopBinds
         UnusedNameTypePattern -> WarningWithFlag Opt_WarnUnusedTypePatterns
-        UnusedNameMatch -> WarningWithFlag Opt_WarnUnusedMatches
+        UnusedNameMatch -> ErrorWithoutFlag
         UnusedNameLocalBind -> ErrorWithoutFlag
     TcRnQualifiedBinder{}
       -> ErrorWithoutFlag

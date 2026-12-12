@@ -150,13 +150,13 @@ is_sub_sgn sg1 sg2
 				  -> sub_sgn i sg3
 
 
-eta_match dc tm i = error "VTS_ERROR" -- ** exn
+eta_match _ _ _ = error "VTS_ERROR" -- ** exn
 
 
 
 
 
-make_rec fntype clause_ty []
+make_rec _ clause_ty []
 	= clause_ty
 
 make_rec (fntype@( Binder Pi dc tm _ _)) clause_ty (ty:tyL)
@@ -171,10 +171,10 @@ make_rec _ _ _ = error "make_rec: unexpected arguments"
 
 
 
-gen_type i (fntype@(Binder Pi dc tm _ _)) rectypeL const []
+gen_type _ (fntype@(Binder Pi dc tm _ _)) rectypeL const []
 	= make_rec fntype  (subst_trm dc tm const) rectypeL
 
-gen_type i (fntype@(Binder Pi dc tm _ _)) rectypeL const (ty : tyL)
+gen_type i (fntype@(Binder Pi _ _ _ _)) rectypeL const (ty : tyL)
 	= Binder Pi (Symbol_dec (shift_trm [] i ty) [])	ty1 [] []
 	  where
 	  const1    = App (shift_trm [] 1 const) (Sym 0 0 [] []) [] []
@@ -203,7 +203,7 @@ gen_typeL tyL tm fntype (tmL : tmLL) i j k
 	  ty = gen_type 0 fntype [] const tmL
 	  dc = Symbol_dec tm []
 
-	  substL i tm [] = tm
+	  substL _ tm [] = tm
 	  substL i tm (tm1:tmL1)
 		= substL (i-1) (subst_trm dc tm (shift_trm [] i tm1)) tmL1
 
@@ -216,7 +216,7 @@ get_datatype_info sg (App tm1 tm2 _ _)
 	  where
 	  (i,j,tmL,dcL,tmLLL) = get_datatype_info sg tm1
 
-get_datatype_info sg (Const i j k _ _)
+get_datatype_info sg (Const i j _ _ _)
 	= case shift_dec (get_share_map sg) i dc of
 		 Data dcL tmLLL _ -> (i,j,[],dcL,tmLLL)
 		 _ -> error "gen_typeL: unexpected value"
@@ -278,7 +278,7 @@ clause_types sg dtype fntype
 
 
 
-make_ind tm rectype [] = rectype
+make_ind _ rectype [] = rectype
 
 make_ind tm rectype (ty : tyL)
 	= Binder Imp ty2 ty1 [] []
@@ -290,7 +290,7 @@ make_ind tm rectype (ty : tyL)
 
 
 
-ind_type i tm rectypeL const []
+ind_type _ tm rectypeL const []
 	= make_ind tm (make_app tm const) rectypeL
 
 ind_type i tm rectypeL const (ty : tyL)
@@ -323,7 +323,7 @@ ind_typeL rectype sms tm (tyL:tyLL) i j k
 induction_trm sg tm
 	= foldr make_forall tm2 ( reverse (dc : dcL))
 	  where	
-	  make_imp tm1 tm2 = Binder Imp dc_imp tm2 [] []
+	  make_imp _ tm2 = Binder Imp dc_imp tm2 [] []
 	  make_forall dc tm = Binder Forall dc tm [] []
 	  (i,j,_,dcL,tmLL) = get_datatype_info sg tm
 	  tmLL1 = map (map (shift 1 1)) tmLL
@@ -350,7 +350,7 @@ equiv :: (Eq b) => b -> [b] -> [Int]
 equiv i m
 	= equivf 0 m
 	  where
-	  equivf j [] = []
+	  equivf _ [] = []
 
 	  equivf j (k:m)
 		= (if k==i then [j] else []) ++ equivf (j+1) m
@@ -372,7 +372,7 @@ update :: b -> [Int] -> [b] -> [b]
 update i eq m
 	= updatef 0 m
 	  where
-	  updatef j [] = []
+	  updatef _ [] = []
 	  updatef j (k:m)
 		= (if  j `elem` eq then [i] else [k]) ++ updatef (j+1) m
 
@@ -404,7 +404,7 @@ addequiv (i,j) m
 addequivL i j k m
 	= foldr addequiv m (list i j k)
 	  where
-	  list i' j' 0 = []
+	  list _ _ 0 = []
 	  list i' j' k' = (i',j') : list (i'+1) (j'+1) (k'-1)
 
 

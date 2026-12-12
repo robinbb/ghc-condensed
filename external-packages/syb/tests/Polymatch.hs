@@ -54,7 +54,7 @@ f g (Right a)    = Right $ g a       -- conversion really needed
 -- f g (Left  s) = Left s            -- unappreciated conversion
 -- f g s         = s                 -- doesn't typecheck
 -- f g s         = deep_rebuild s    -- too expensive
-f g s            = just (shallow_rebuild s) -- perhaps this is Ok?
+f _ s            = just (shallow_rebuild s) -- perhaps this is Ok?
 
 
 -- Get rid of maybies

@@ -13,9 +13,9 @@ infixr  ->!,=\
 -- auxiliary functions -----------------------------------------------------
 
 g u v w (x:y:z) = i(v x y)(u x y (w z) z)(x:w(y:z))
-g u v w [x]     = [x,512]
+g _ _ _ [x]     = [x,512]
 g _ _ _ _ = error "g: unexpected arguments"
-q u v w nil     = u : 95 : z v : w
+q u v w _     = u : 95 : z v : w
 
 long = several . length
 ((->!),(=\))=(map,($))

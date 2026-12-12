@@ -53,7 +53,7 @@ type ControlFlowEffectCheck = IdTagged CFEffect -> Node -> (ProgramState, Progra
 
 
 checker :: AnalysisSpec -> Parameters -> Checker
-checker spec params = Checker {
+checker _ _ = Checker {
     perScript = const $ sequence_ controlFlowChecks,
     perToken = const $ return ()
 }
@@ -77,7 +77,7 @@ runNodeChecks perNode = do
     cfg <- asks cfgAnalysis
     mapM_ runOnAll cfg
   where
-    getData datas n@(node, label) = do
+    getData datas n@(node, _) = do
         (pre, post) <- M.lookup node datas
         return (n, (pre, post))
 

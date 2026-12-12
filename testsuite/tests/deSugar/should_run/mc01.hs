@@ -24,7 +24,7 @@ employees = [ ("Simon", "MS", 80)
 main = putStrLn (show can_still_use_group_function) >> putStrLn (show output)
   where
     output = [ (the dept, map sum salary, (show x) ++ " and " ++ (show y)) 
-             | (name, dept, salary) <- employees
+             | (_, dept, salary) <- employees
              , then group by dept using groupWith
              , x <- [1, 2, 3]
              , y <- [4, 5, 6]

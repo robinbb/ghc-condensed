@@ -101,8 +101,8 @@ reportSimple2 iterations =
 
 
 
-mix s [] = []
-mix s [x] = x
+mix _ [] = []
+mix _ [x] = x
 mix s (x:xs) = x ++ s ++ mix s xs
 
 
@@ -122,9 +122,9 @@ arrays_2 b ivs = ((array b (array_unzip ivs fst)),
                   (array b (array_unzip ivs snd)))
 
 arrays_3 :: (Ix a) => (a, a) -> [Assoc a (b, c, d)] -> (Array a b, Array a c, Array a d)
-arrays_3 b ivs = let {first (x,y,z) = x;
-              second (x,y,z) = y;
-              third  (x,y,z) = z}
+arrays_3 b ivs = let {first (x,_,_) = x;
+              second (_,y,_) = y;
+              third  (_,_,z) = z}
              in (array b (array_unzip ivs first),
                    array b (array_unzip ivs second),
                        array b (array_unzip ivs third))

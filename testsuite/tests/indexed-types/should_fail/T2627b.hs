@@ -24,7 +24,7 @@ data Comm a where
     Fin :: Int -> Comm Z
 
 conn :: (Dual a ~ b, Dual b ~ a) => Comm a -> Comm b -> (Int, Int)
-conn (Rd k) (Wr a r) = conn undefined undefined
+conn (Rd _k) (Wr _a _r) = conn undefined undefined
 
 {-
  [G] a ~ R c d

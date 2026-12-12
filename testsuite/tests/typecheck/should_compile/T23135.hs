@@ -20,9 +20,9 @@ f (MkTuple2 _ _) = ()
 
 -- works (failed before the fix)
 g :: Tuple (MkTuple2 a b) -> ()
-g x = ()
+g _ = ()
 
 -- works
 h :: Tuple @2 (MkTuple2 a b) -> ()
-h x = ()
+h _ = ()
 

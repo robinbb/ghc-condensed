@@ -35,5 +35,5 @@ type family IT t
 
 zero :: TyRep X a -> IT a
 zero x = case x of
-            TFnApp TID a -> undefined
+            TFnApp TID _ -> undefined
             _ -> error "zero: unexpected value"

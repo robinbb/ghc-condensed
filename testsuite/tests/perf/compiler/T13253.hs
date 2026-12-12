@@ -72,7 +72,7 @@ mreq :: MonadIO m => String -> MForm m (FormResult Text, ())
 -- fast
 --mreq v = pure (FormFailure [], ())
 -- slow
-mreq v = mhelper v (\m l -> FormFailure ["fail"]) FormSuccess
+mreq v = mhelper v (\_ _ -> FormFailure ["fail"]) FormSuccess
 
 askParams :: Monad m => MForm m (Maybe [(String, Text)])
 askParams = do

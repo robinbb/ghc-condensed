@@ -29,7 +29,7 @@ g = (==)
 
 f :: Bool -> Bool -> Bool
 {-# NOINLINE f #-}
-f a b = False
+f _ _ = False
 
 blah :: Int -> Int -> Bool
 blah x y = f (g x y) (g x y)

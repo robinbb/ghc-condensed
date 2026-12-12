@@ -31,9 +31,9 @@ parsePPM
 	whiteSpace
 	width <- number
 	whiteSpace
-	height <- number
+	_ <- number
 	whiteSpace
-	colormax <- number
+	_ <- number
 	whiteSpace
 	cs <- getInput
 	return (chop width (chopColors cs))
@@ -42,7 +42,7 @@ chopColors [] = []
 chopColors (a:b:c:ds) = (ord a, ord b, ord c) : chopColors ds
 chopColors _ = error "chopColors: unexpected argument"
 
-chop n [] = []
+chop _ [] = []
 chop n xs = h : chop n t
     where (h, t) = splitAt n xs
 

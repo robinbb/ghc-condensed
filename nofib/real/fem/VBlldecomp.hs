@@ -87,5 +87,5 @@ backwarding ( b, mVB ) =
 				j : (validj i js)
                           else
 				validj i js
-	validj i []      = []
+	validj _ []      = []
 

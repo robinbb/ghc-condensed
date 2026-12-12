@@ -32,7 +32,7 @@
        splitUpQuantums [] mvs = [reverse mvs]
        splitUpQuantums (mv@(QuantumMove _ _ _ _):rest) mvs
                = splitUpQuantums rest (mv:mvs)
-       splitUpQuantums (mv@(QuantumNAG _):rest) mvs
+       splitUpQuantums ((QuantumNAG _):rest) mvs
                = splitUpQuantums rest mvs
        splitUpQuantums (x:xs) [] = [x] : splitUpQuantums xs []
        splitUpQuantums (x:xs) mvs 
@@ -109,18 +109,18 @@
 
 
 
-       pntMove True (mv@(MoveNumber i White),bl) move
+       pntMove True (mv@(MoveNumber i White),_) move
                = (show i ++ " & " 
                ++ printableMove move,
                  (incMove mv,True))
-       pntMove True (mv@(MoveNumber i Black),bl) move
+       pntMove True (mv@(MoveNumber _ Black),_) move
                = (" & " ++ printableMove move ++ "\\\\\n",
                  (incMove mv,True))
        pntMove False (mv@(MoveNumber i White),bl) move
                = ((if bl then "; " else "") ++ show i ++ ".~"
                        ++ printableMove move,
                  (incMove mv,True))
-       pntMove False (mv@(MoveNumber i Black),bl) move
+       pntMove False (mv@(MoveNumber _ Black),bl) move
                = ((if bl then ", " else "") ++ printableMove move,
                  (incMove mv,True))
 

@@ -147,7 +147,7 @@ maStrictAn table flagsInit fileName
          -- call the typechecker, fish out the resulting components
          (prettyTypes, typedTree, fullEnv)
             = f (tcCheck maBaseTypes ([1],[0]) prog)
-         f (words, (Fail m))
+         f (_, (Fail _))
             = panic "maStrictAn: Typecheck failed -- cannot proceed."
 	 f (words, Ok (rootTree, fullEnv))
             = (words, rootTree, fullEnv)

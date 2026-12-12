@@ -177,7 +177,7 @@ TypApp is 'typed' applied to its first argument
 add other TypApp cases for other types (recurse )
 (Note that pr_typed will replaced pr_untyped in attribute list)
 
-> app' ( Opnd ( TypApp ( Opnd ( Itrm ( Pair tm1 tm2 _ a b )))))
+> app' ( Opnd ( TypApp ( Opnd ( Itrm ( Pair tm1 tm2 _ a _ )))))
 >							( Opnd ( Itrm srt ))
 >	= Opnd ( Itrm ( Pair tm1 tm2 srt a [pr_typed] ))
 
@@ -250,7 +250,7 @@ include following as optimisation?
 > symbol_dec' ( Opnd ( Itrm tm )) nm attL
 >	= ( Opnd . Idec ) ( Symbol_dec tm ( sym_nm nm : attL ) )
 
-> symbol_dec' ( Prs_Err mess ) nm _ = Prs_Err mess
+> symbol_dec' ( Prs_Err mess ) _ _ = Prs_Err mess
 > symbol_dec' _ _ _ = error "symbol_dec': unexpected arguments"
 
 
@@ -294,7 +294,7 @@ include following as optimisation?
 > check_arg tml []
 >	= Ok ( reverse tml )
 
-> check_arg _ ( Prs_Err mesg : argl )
+> check_arg _ ( Prs_Err mesg : _ )
 >	= Bad mesg
 > check_arg _ _ = error "check_arg: unexpected arguments"
 
@@ -372,10 +372,10 @@ include following as optimisation?
 >	 	Bad mesg -> Prs_Err mesg
 >	  where
 >	  check ( Tg_Trm ( TM _ _ _ ) : oth )    = check oth
->	  check ( Tg_Trm ( TM_Err mesg ) :oth )  = Bad mesg
+>	  check ( Tg_Trm ( TM_Err mesg ) :_ )  = Bad mesg
 >	  check ( Tg_Thm ( TH _ _ ) : oth )      = check oth
->	  check ( Tg_Thm ( TH_Err mesg ) : oth ) = Bad mesg
->	  check ( Tg_Int iL : oth )              = check oth
+>	  check ( Tg_Thm ( TH_Err mesg ) : _ ) = Bad mesg
+>	  check ( Tg_Int _ : oth )              = check oth
 >	  check []                               = Ok [] -- list is given in tgL
 
 

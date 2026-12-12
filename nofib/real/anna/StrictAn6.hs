@@ -117,7 +117,7 @@ saMain typedTree typeDAR simplestTEnv freeVars builtins dataDefs flags table
 --
 saSettingInfo :: Int -> Int -> Int -> Int -> Int -> Bool -> Bool -> String
 
-saSettingInfo pLim mLim lLim uLim sRat mindless_inv use_baraki
+saSettingInfo pLim _ lLim uLim sRat mindless_inv use_baraki
    = "\n================\n" ++
      "=== Settings ===\n" ++
      "================\n" ++
@@ -145,7 +145,7 @@ saGroups :: StaticComponent ->
             DefnGroup (Naam, AnnExpr Naam DExpr) ->
             [SAInfo]
 
-saGroups statics beta [] = []
+saGroups _ _ [] = []
 
 {- New Idea. (or a return to an old idea?)
    Instead of remaking the HExpr's from the AnnExpr's on every
@@ -709,9 +709,9 @@ saFinalExpansion
 saIsResult :: SAInfo -> Bool
 
 saIsResult (SAResult _ _ _)  = True
-saIsResult anyElse           = False
+saIsResult _           = False
 
-saGetResult (SAResult name domain route) = route
+saGetResult (SAResult _ _ route) = route
 saGetResult _ = error "saGetResult: unexpected argument"
 
 
@@ -722,7 +722,7 @@ saPrinter :: StaticComponent -> Bool -> SAInfo -> [Char]
 saPrinter statics mi (SAResult name domain route)
    = prPrintFunction mi statics name (domain, route)
 
-saPrinter statics mi (SASearch mode name size n)
+saPrinter _ _ (SASearch mode name size n)
    = "Evaluated at size " ++
      rjustify 7 (show size) ++
      " using " ++
@@ -731,21 +731,21 @@ saPrinter statics mi (SASearch mode name size n)
      (case mode of {Safe -> "safe"; Live -> "live"}) ++
      " \"" ++ name ++ "\"\n"
 
-saPrinter statics mi (SASizes name useSizes noUseSizes)
+saPrinter _ _ (SASizes name useSizes noUseSizes)
    = "\nDomains for \"" ++ name ++ "\" are\n" ++
      saPrinter_aux True useSizes ++ saPrinter_aux False noUseSizes ++ "\n"
 
-saPrinter statics mi (SAHExpr name tree)
+saPrinter _ _ (SAHExpr name tree)
    = "\nAbstract tree for \"" ++ name ++ "\" is\n\n" ++ show tree ++ "\n\n"
 
-saPrinter statics mi (SAGiveUp names)
+saPrinter _ _ (SAGiveUp names)
    = "Giving up on " ++
      interleave " and " (map (\n -> "\"" ++ n ++ "\"") names) ++
      ".\n"
 saPrinter _ _ _ = error "saPrinter: unexpected arguments"
 
 
-saPrinter_aux use []
+saPrinter_aux _ []
    = ""
 saPrinter_aux use ((s,ds):sds)
    = rjustify 8 (show s) ++ " " ++
@@ -766,15 +766,15 @@ saUndoCAFkludge (saInfo:saInfos)
             = case saInfo of
                  SAResult name domain route
                     -> [SAResult name (saCAFkludgeInverse domain) route]
-                 SASearch mode name size n
+                 SASearch _ _ size _
                     -> if size < 2 then [] else [saInfo]
-                 SASizes name [(sizes,[])] []
+                 SASizes _ [(_,[])] []
                     -> []
-                 SASizes name useSizes noUseSizes
+                 SASizes _ _ _
                     -> [saInfo]
-                 SAHExpr name tree
+                 SAHExpr _ _
                     -> [saInfo]
-                 SAGiveUp names
+                 SAGiveUp _
                     -> [saInfo]
                  _ -> error "saUndoCAFkludge: unexpected value"
      in
@@ -803,21 +803,21 @@ saMkFunc dss dt = Func dss dt
 
 -- ==========================================================--
 --
-saSequenceIsEmpty (use, noUse)       = null use
-saGetNextRec      ((u:us), noUse)    = u
+saSequenceIsEmpty (use, _)       = null use
+saGetNextRec      ((u:_), _)    = u
 saGetNextRec _ = error "saGetNextRec: unexpected argument"
-saGetNextNonRec   (([u]:us), noUse)  = u
+saGetNextNonRec   (([u]:_), _)  = u
 saGetNextNonRec _ = error "saGetNextNonRec: unexpected argument"
-saGetSeqTail      (u:us, noUse)      = (us, noUse)
+saGetSeqTail      (_:us, noUse)      = (us, noUse)
 saGetSeqTail _ = error "saGetSeqTail: unexpected argument"
-saGivenUpEarly    (use, noUse)       = not (null noUse)
+saGivenUpEarly    (_, noUse)       = not (null noUse)
 
 
 -- ==========================================================--
 --
-saGetArgs (Func dss dt) = dss
+saGetArgs (Func dss _) = dss
 saGetArgs _ = error "saGetArgs: unexpected argument"
-saGetRes  (Func dss dt) = dt
+saGetRes  (Func _ dt) = dt
 saGetRes _ = error "saGetRes: unexpected argument"
 
 
@@ -841,11 +841,11 @@ saHSubst :: RSubst ->
             HExpr Naam
 
 saHSubst fenv (HVar v@('_':_))  = HPoint (utSureLookup fenv "sa(8)" v)
-saHSubst fenv (HVar v_other)    = HVar v_other
+saHSubst _ (HVar v_other)    = HVar v_other
 saHSubst fenv (HApp e1 e2)      = HApp (saHSubst fenv e1) (saHSubst fenv e2)
 saHSubst fenv (HMeet es)        = HMeet (map (saHSubst fenv) es)
 saHSubst fenv (HLam vs e)       = HLam vs (saHSubst fenv e)
-saHSubst fenv (HPoint p)        = HPoint p
+saHSubst _ (HPoint p)        = HPoint p
 saHSubst fenv (HTable t)        = HTable (map2nd (saHSubst fenv) t)
 saHSubst fenv (HVAp f es)       = HVAp (saHSubst fenv f) (map (saHSubst fenv) es)
 
@@ -856,7 +856,7 @@ saMkGroups :: AnnExpr Naam DExpr ->
             DefnGroup (AnnDefn Naam DExpr)
 
 saMkGroups (_, ALet rf subdefs rest) = (rf, subdefs):saMkGroups rest
-saMkGroups (_, anyThingElse        ) = []
+saMkGroups (_, _        ) = []
 
 
 -- ==========================================================--
@@ -870,19 +870,19 @@ sa :: StaticComponent ->
       AnnExpr Naam DExpr ->
       HExpr Naam
 
-sa statics beta (dtau, AConstr _)
+sa _ _ (_, AConstr _)
    = panic "sa: AConstr encountered"
 
-sa statics beta (dtau, ALet _ _ _)
+sa _ _ (_, ALet _ _ _)
    = panic "sa: ALet encountered"
 
-sa statics beta (dtau, ANum n)
+sa _ _ (_, ANum _)
    = HPoint One
 
-sa statics beta (dtau, AAp e1 e2)
+sa statics beta (_, AAp e1 e2)
    = HApp (sa statics beta e1) (sa statics beta e2)
 
-sa statics beta (dtau, ALam vs e)
+sa statics beta (_, ALam vs e)
    = HLam vs (sa statics beta e)
 
 sa statics beta (dtau, AVar v)
@@ -966,7 +966,7 @@ sa statics beta (dtau, ACase (dtau_sw, expr_sw) alts)
             = case expr_sw of
                 AVar v_sw -> isLower (maybe (error "head: empty list") NE.head (NE.nonEmpty v_sw)) &&
                              v_sw `elem` map first beta
-                anyElse   -> False
+                _   -> False
 
          v_sw_pt = case utSureLookup beta "sa(??)"
                         (case expr_sw of AVar v_sw -> v_sw; _ -> error "v_sw_pt: unexpected value")
@@ -1081,7 +1081,7 @@ sa statics beta (dtau, ACase (dtau_sw, expr_sw) alts)
 saMkCargs :: [TypeDef] -> AList Naam [ConstrElem]
 
 saMkCargs [] = []
-saMkCargs ((typename, tvars, calts):rest)
+saMkCargs ((_, tvars, calts):rest)
    = map doOne calts ++ saMkCargs rest
      where
         doOne (name, tdefexprs) = (name, map f tdefexprs)

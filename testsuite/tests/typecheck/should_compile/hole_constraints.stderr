@@ -41,29 +41,29 @@ hole_constraints.hs:19:35: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
         f1 :: forall a. Eq a => a
         [] :: forall a. [a]
 
-hole_constraints.hs:23:19: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hole_constraints.hs:23:20: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: a
       Where: ‘a’ is a rigid type variable bound by
                the type signature for:
                  castWith :: forall a b. (a :~: b) -> a -> b
                at hole_constraints.hs:22:1-29
-    • In an equation for ‘castWith’: castWith Refl x = _
+    • In an equation for ‘castWith’: castWith Refl _x = _
     • Relevant bindings include
-        x :: a (bound at hole_constraints.hs:23:15)
+        _x :: a (bound at hole_constraints.hs:23:15)
         castWith :: (a :~: b) -> a -> b (bound at hole_constraints.hs:23:1)
       Constraints include b ~ a (from hole_constraints.hs:23:10-13)
-      Valid hole fits include x :: a
+      Valid hole fits include _x :: a
 
-hole_constraints.hs:30:32: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hole_constraints.hs:30:33: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: String
-    • In a case alternative: AnyShow x -> _
-      In the expression: case a of AnyShow x -> _
-      In an equation for ‘foo’: foo a = case a of AnyShow x -> _
+    • In a case alternative: AnyShow _x -> _
+      In the expression: case a of AnyShow _x -> _
+      In an equation for ‘foo’: foo a = case a of AnyShow _x -> _
     • Relevant bindings include
-        x :: a (bound at hole_constraints.hs:30:27)
+        _x :: a (bound at hole_constraints.hs:30:27)
         a :: AnyShow (bound at hole_constraints.hs:30:5)
         foo :: AnyShow -> String (bound at hole_constraints.hs:30:1)
-      Constraints include Show a (from hole_constraints.hs:30:19-27)
+      Constraints include Show a (from hole_constraints.hs:30:19-28)
       Valid hole fits include
         f1 :: forall a. Eq a => a
         f2 :: forall a. (Show a, Eq a) => a

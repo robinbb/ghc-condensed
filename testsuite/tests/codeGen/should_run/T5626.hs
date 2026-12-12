@@ -13,7 +13,7 @@ import Prelude (undefined)
 wrap x = [x]!!0
 
 f :: [Int] -> a
-f a = foldr (\b -> \c -> c) (undefined ()) (a ++ a) 0
+f a = foldr (\_ -> \c -> c) (undefined ()) (a ++ a) 0
 
 main = do
   print $ (f [] :: String)

@@ -68,7 +68,7 @@ type Assoc a b = (a,b) -- 1.3
 (=:) a b = (a,b)
 
 mapMaybe :: (a -> Maybe b) -> [a] -> [b]
-mapMaybe f [] = []
+mapMaybe _ [] = []
 mapMaybe f (a:r) = case f a of
                       Nothing -> mapMaybe f r
                       Just b  -> b : mapMaybe f r
@@ -80,7 +80,7 @@ mapMaybeFail f (x:xs) = case f x of
                                     Just xs' -> Just (x':xs')
                                     Nothing -> Nothing
                         Nothing -> Nothing
-mapMaybeFail f [] = Just []
+mapMaybeFail _ [] = Just []
 
 maybeToBool :: Maybe a -> Bool
 maybeToBool (Just _) = True
@@ -92,7 +92,7 @@ maybeToObj _        = error "Trying to extract object from a Nothing"
 
 maybeMap :: (a -> b) -> Maybe a -> Maybe b
 maybeMap f (Just a) = Just (f a)
-maybeMap f Nothing  = Nothing
+maybeMap _ Nothing  = Nothing
 
 
 joinMaybe :: (a -> a -> a) -> Maybe a -> Maybe a -> Maybe a
@@ -110,7 +110,7 @@ data MaybeErr a err = Succeeded a | Failed err deriving (Eq,Show{-was:Text-})
 mkClosure :: (a -> a -> Bool) -> (a -> a) -> a -> a
 mkClosure eq f = match . iterate f
   where
-      match (a:b:c) | a `eq` b = a
+      match (a:b:_) | a `eq` b = a
       match (_:c)              = match c
       match _ = error "match: unexpected argument"
 
@@ -118,8 +118,8 @@ mkClosure eq f = match . iterate f
 -- It combines the element of the list argument in balanced mannerism.
 
 foldb :: (a -> a -> a) -> [a] -> a
-foldb f [] = error "can't reduce an empty list using foldb"
-foldb f [x] = x
+foldb _ [] = error "can't reduce an empty list using foldb"
+foldb _ [x] = x
 foldb f l  = foldb f (foldb' l)
    where
       foldb' (x:y:x':y':xs) = f (f x y) (f x' y') : foldb' xs
@@ -145,7 +145,7 @@ insertWith le x (y:ys)
 -- quickest sorting function I know of.
 
 sortWith :: (a -> a -> Bool) -> [a] -> [a]
-sortWith le [] = []
+sortWith _ [] = []
 sortWith le lst = foldb (mergeWith le) (splitList lst)
   where
       splitList (a1:a2:a3:a4:a5:xs) =
@@ -185,19 +185,19 @@ combinePairs xs =
 assocMaybe :: (Eq a) => [(a,b)] -> a -> Maybe b
 assocMaybe env k = case [ val | (key,val) <- env, k == key] of
                [] -> Nothing
-               (val:vs) -> Just val
+               (val:_) -> Just val
 
 assocMaybeErr :: (Eq a) => [(a,b)] -> a -> MaybeErr b String
 assocMaybeErr env k = case [ val | (key,val) <- env, k == key] of
                        [] -> Failed "assoc: "
-                       (val:vs) -> Succeeded val
+                       (val:_) -> Succeeded val
 
 
 deSucc (Succeeded e) = e
 deSucc _ = error "deSucc: unexpected argument"
 
 mapAccumL :: (a -> b -> (c,a)) -> a -> [b] -> ([c],a)
-mapAccumL f s [] = ([],s)
+mapAccumL _ s [] = ([],s)
 mapAccumL f s (b:bs) = (c:cs,s'')
         where
                 (c,s') = f s b
@@ -243,7 +243,7 @@ formatText :: Int -> [String] -> [String]
 formatText n = map unwords . cutAt n []
   where
         cutAt :: Int -> [String] -> [String] -> [[String]]
-        cutAt m wds [] = [reverse wds]
+        cutAt _ wds [] = [reverse wds]
         cutAt m wds (wd:rest) = if len <= m || null wds
                                 then cutAt (m-(len+1)) (wd:wds) rest
                                 else reverse wds : cutAt n [] (wd:rest)

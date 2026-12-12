@@ -186,36 +186,36 @@ substraction xs ys = addition xs (negateGray ys)
 
 
 t1 :: MVar Int -> Stream -> Stream -> IO()
-t1 m (0:as) (0:bs) = putMVar m 1
-t1 m (1:as) (1:bs) = putMVar m 2
-t1 m (0:as) (1:bs) = putMVar m 3
-t1 m (1:as) (0:bs) = putMVar m 4
+t1 m (0:_) (0:_) = putMVar m 1
+t1 m (1:_) (1:_) = putMVar m 2
+t1 m (0:_) (1:_) = putMVar m 3
+t1 m (1:_) (0:_) = putMVar m 4
 t1 _ _ _ = error "t1: unexpected arguments"
 
 
 t2 :: MVar Int -> Stream -> Stream -> IO()
-t2 m (a:1:x) (b:1:y) = putMVar m 5
-t2 m x y = yield
+t2 m (_:1:_) (_:1:_) = putMVar m 5
+t2 _ _ _ = yield
 
 
-t3 m (a:1:0:x) (0:0:y) = putMVar m 6
-t3 m (a:1:0:x) (1:0:y) = putMVar m 7
-t3 m x y = yield
+t3 m (_:1:0:_) (0:0:_) = putMVar m 6
+t3 m (_:1:0:_) (1:0:_) = putMVar m 7
+t3 _ _ _ = yield
 
 
-t4 m (a:1:0:x) (0:b:1:y) = putMVar m 8
-t4 m (a:1:0:x) (1:b:1:y) = putMVar m 9
-t4 m x y = yield
+t4 m (_:1:0:_) (0:_:1:_) = putMVar m 8
+t4 m (_:1:0:_) (1:_:1:_) = putMVar m 9
+t4 _ _ _ = yield
 
 
-t5 m (0:0:x) (b:1:0:y) = putMVar m 10
-t5 m (1:0:x) (b:1:0:y) = putMVar m 11
-t5 m x y = yield
+t5 m (0:0:_) (_:1:0:_) = putMVar m 10
+t5 m (1:0:_) (_:1:0:_) = putMVar m 11
+t5 _ _ _ = yield
 
 
-t6 m (0:a:1:x) (b:1:0:y) = putMVar m 12
-t6 m (1:a:1:x) (b:1:0:y) = putMVar m 13
-t6 m x y = yield
+t6 m (0:_:1:_) (_:1:0:_) = putMVar m 12
+t6 m (1:_:1:_) (_:1:0:_) = putMVar m 13
+t6 _ _ _ = yield
 
 
 

@@ -16,7 +16,7 @@ import System.Process
 main = do
   hClose stdin -- everything works as expected if the handle isn't closed.
   putStrLn "Running cat ..."
-  (inp, out, err, pid) <- runInteractiveProcess "cat" [] Nothing Nothing
+  (inp, out, err, _) <- runInteractiveProcess "cat" [] Nothing Nothing
   forkIO (hPutStrLn inp "foo" >> hClose inp)
   mout <- newEmptyMVar
   merr <- newEmptyMVar

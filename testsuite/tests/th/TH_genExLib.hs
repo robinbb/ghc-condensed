@@ -19,7 +19,7 @@ genAny decl = do { d <- decl
         }
 
 genAnyClass :: Name -> [Dec] -> Dec
-genAnyClass name decls
+genAnyClass name _
   = DataD [] anyName [] Nothing [constructor] []
   where
     anyName = mkName ("Any" ++ nameBase name ++ "1111")

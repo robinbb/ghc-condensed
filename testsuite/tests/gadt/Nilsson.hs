@@ -87,7 +87,7 @@ sfArrG f = sf
 sfAcc :: (c -> a -> (c, b)) -> c -> b -> SF' (Event a) b
 sfAcc f c bne = sf
     where
-        sf = SFAcc (\dt ea -> case ea of
+        sf = SFAcc (\_ ea -> case ea of
                                   NoEvent -> (sf, bne)
                                   Event a -> let
                                                  (c', b) = f c a
@@ -189,7 +189,7 @@ compPrim (SF {sfTF = tf10}) (SF {sfTF = tf20}) = SF {sfTF = tf0}
         cpAXA FDI     sf2 fd3     = cpXA sf2 fd3
         cpAXA fd1     sf2 FDI     = cpAX fd1 sf2
         cpAXA (FDC b) sf2 fd3     = cpCXA b sf2 fd3
-        cpAXA fd1     sf2 (FDC d) = sfConst d
+        cpAXA _     _ (FDC d) = sfConst d
         cpAXA fd1 (SFArr _ fd2) fd3 = sfArr (fdComp (fdComp fd1 fd2) fd3)
         cpAXA _ _ _ = error "cpAXA: unexpected arguments"
 
@@ -201,7 +201,7 @@ compPrim (SF {sfTF = tf10}) (SF {sfTF = tf20}) = SF {sfTF = tf0}
 
         cpXA :: SF' a b -> FunDesc b c -> SF' a c
         cpXA sf1 FDI           = sf1
-        cpXA sf1 (FDC c)       = sfConst c
+        cpXA _ (FDC c)       = sfConst c
         cpXA sf1 (FDE f2 f2ne) = cpXE sf1 f2 f2ne
         cpXA sf1 (FDG f2)      = cpXG sf1 f2
 

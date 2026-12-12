@@ -77,8 +77,8 @@ llUnique :: NameSupply ->
             CExprP Naam ->
             (NameSupply, CExprP Naam)
 
-llUnique ns dict (ENum n)     = (ns, ENum n)
-llUnique ns dict (EConstr c)  = (ns, EConstr c)
+llUnique ns _ (ENum n)     = (ns, ENum n)
+llUnique ns _ (EConstr c)  = (ns, EConstr c)
 llUnique ns dict (EAp e1 e2)
    = let (ns_new1, e1_new) = llUnique ns      dict e1
          (ns_new2, e2_new) = llUnique ns_new1 dict e2
@@ -126,7 +126,7 @@ llCheckUnique :: [Naam] ->
 
 llCheckUnique names
    = let getdups [] = []
-         getdups [x] = []
+         getdups [_] = []
          getdups (x:y:xys)
             | x == y  = x:getdups (dropWhile (==x) xys)
             | otherwise = getdups (y:xys)
@@ -177,7 +177,7 @@ llFreeVars (ECase e alts)
          e' = llFreeVars e
          alts' = [(con,(args,llFreeVars e)) | (con,(args,e)) <- alts]
          free = utSetUnionList (map f alts')
-         f (con,(args,(free,exp))) =
+         f (_,(args,(free,_))) =
             utSetSubtraction free (utSetFromList args)
      in (utSetUnion eFree free, ACase e' alts')
 
@@ -197,10 +197,10 @@ llEqns (_, ALam _ e)       = llEqns e
 llEqns (_, ACase sw alts)
    = llEqns sw ++ concat (map (llEqns . second . second) alts)
 
-llEqns (_, ALet rf defs body)
+llEqns (_, ALet _ defs body)
    = let eqnsHere = [case llSplitSet fv of (facc, vacc) -> EqnNVC n vacc facc
-                     | (n, (fv, rhsa)) <- defs]
-         innerEqns = concat [llEqns rhs | (n, rhs@(fv, rhsa)) <- defs]
+                     | (n, (fv, _)) <- defs]
+         innerEqns = concat [llEqns rhs | (_, rhs@(_, _)) <- defs]
          nextEqns = llEqns body
      in  eqnsHere ++ innerEqns ++ nextEqns
 
@@ -213,9 +213,9 @@ llAddParams :: AList Naam (Set Naam) ->
 	       AnnExpr Naam (Set Naam) ->
 	       CExprP Naam
 
-llAddParams env (_, ANum n) = ENum n
+llAddParams _ (_, ANum n) = ENum n
 
-llAddParams env (_, AConstr c) = EConstr c
+llAddParams _ (_, AConstr c) = EConstr c
 
 llAddParams env (_, AVar v)
    = mkApChain vParams
@@ -239,7 +239,7 @@ llAddParams env (_, ALet rFlag defs body)
    = ELet rFlag (map fixDef defs) fixedBody
      where
         fixedBody = llAddParams env body
-        fixDef (n, (df, (ALam vs rhs)))
+        fixDef (n, (_, (ALam vs rhs)))
            = let new_params = utSetToList (utSureLookup env "llAddParams1" n)
              in (n, ELam (new_params++vs) (llAddParams env rhs))
         fixDef (n, (df, non_lambda_rhs))
@@ -281,12 +281,12 @@ llFlatten (ECase sw alts)
         fixAlt (name, (pars, rhs)) = (name, (pars, llFlatten rhs))
 
         altsf = map getAltsf altsFixed
-        getAltsf (name, (pars, (rhsb, rhsf))) = (name, (pars, rhsf))
+        getAltsf (name, (pars, (_, rhsf))) = (name, (pars, rhsf))
 
         altsb = map getAltsb altsFixed
-        getAltsb (name, (pars, (rhsb, rhsf))) = rhsb
+        getAltsb (_, (_, (rhsb, _))) = rhsb
 
-llFlatten (ELet rf dl rhs)
+llFlatten (ELet _ dl rhs)
    = (dlFlattened ++ rhsb, rhsf)
      where
         (rhsb, rhsf) = llFlatten rhs
@@ -296,9 +296,9 @@ llFlatten (ELet rf dl rhs)
 
         dlFlattened = dsHere ++ concat dsInside
         dsHere = map here dlFixed
-        here (name, (inDs, frhs)) = (name, frhs)
+        here (name, (_, frhs)) = (name, frhs)
         dsInside = map inside dlFixed
-        inside (name, (inDs, frhs)) = inDs
+        inside (_, (inDs, _)) = inDs
 
 
 -- ==========================================================--
@@ -329,8 +329,8 @@ llPretty (scDefs, scFrees)
          -- lambda-bound variables individually      --
          ----------------------------------------------
          lamTableTable = map makeLamTable scDefs1
-         makeLamTable (n, ELam vs _) = getContentious vs
-         makeLamTable (n, non_lam_s) = []
+         makeLamTable (_, ELam vs _) = getContentious vs
+         makeLamTable (_, _) = []
          scFrees2 = myZipWith2 fixParams scFrees1 lamTableTable
          fixParams (n, ps) contentious
             = (n, map (prettyVarName contentious) ps)
@@ -342,7 +342,7 @@ llPretty (scDefs, scFrees)
          getContentious names
             = let sortedNames = sort names
                   gc [] = []
-                  gc [x] = []
+                  gc [_] = []
                   gc (x:y:xys)
                      | rootName x == rootName y  = x:y:gc (y:xys)
                      | otherwise = gc (y:xys)
@@ -389,7 +389,7 @@ llSolveIteratively :: [Eqn] -> AList Naam (Set Naam)
 llSolveIteratively eqns
    = loop eqns initSets
      where
-        initSets = [(n, utSetEmpty) | EqnNVC n v c <- eqns]
+        initSets = [(n, utSetEmpty) | EqnNVC n _ _ <- eqns]
         loop eqns aSet
            = let newSet = map (sub_eqn aSet) eqns
              in if newSet == aSet then newSet else loop eqns newSet
@@ -397,7 +397,7 @@ llSolveIteratively eqns
            = let allVars = utSetToList v ++ utSetToList c
                  allSub  = utSetUnionList (map sub allVars)
                  sub var = utLookupDef subst var (utSetSingleton var)
-             in  case llSplitSet allSub of (facc, vacc) -> (n, vacc)
+             in  case llSplitSet allSub of (_, vacc) -> (n, vacc)
 
 
 -- ==========================================================--
@@ -409,8 +409,8 @@ llMapCoreTree :: (Naam -> Naam) ->
                  CExprP Naam
 
 llMapCoreTree f (EVar v) = EVar (f v)
-llMapCoreTree f (ENum n) = ENum n
-llMapCoreTree f (EConstr c) = EConstr c
+llMapCoreTree _ (ENum n) = ENum n
+llMapCoreTree _ (EConstr c) = EConstr c
 llMapCoreTree f (ELam vs e) = ELam (map f vs) (llMapCoreTree f e)
 llMapCoreTree f (EAp e1 e2) = EAp (llMapCoreTree f e1) (llMapCoreTree f e2)
 llMapCoreTree f (ELet rf dl e)

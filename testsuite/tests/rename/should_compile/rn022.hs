@@ -6,7 +6,7 @@ import Prelude hiding (otherwise)
 
 otherwise = False
 
-f x | otherwise = 1
+f _ | otherwise = 1
 f _ = error "f: unexpected argument"
 
 g otherwise | otherwise = 2

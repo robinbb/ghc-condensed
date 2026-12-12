@@ -5,7 +5,7 @@ import System.IO (IO, print)
 import T23146A
 
 fieldsSam :: NP xs -> NP xs -> Bool
-fieldsSam (x' ::* xs) (y' ::* ys) = fieldsSam xs ys
+fieldsSam (_ ::* xs) (_ ::* ys) = fieldsSam xs ys
 fieldsSam UNil UNil = True
 
 main :: IO ()

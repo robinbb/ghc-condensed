@@ -9,7 +9,7 @@ infix --->
 data Typ = Type (Typ,[Typ])
          | TFree (Typ, [Typ])
 
-x --> y = Type(s,[s,t])
+_ --> _ = Type(s,[s,t])
 (--->) :: (Foldable t0) => t0 t -> Typ -> Typ
 (--->) = flip $ foldr (-->)
 

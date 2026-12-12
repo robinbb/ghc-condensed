@@ -28,7 +28,7 @@ f !x
 
 -- | Should not unbox `x`.
 g :: Huge -> Huge
-g x@(H a b c d e) = a `seq` x
+g x@(H a _b _ _ _) = a `seq` x
 {-# NOINLINE g #-}
 
 seq' a b = seq a b

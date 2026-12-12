@@ -34,7 +34,7 @@ t_Ub s = vbllsolution (kdd s) (loadvec s)
 uvw s =
 	incrvec initial_value index_value_assoc
 	where
-	initial_value = makevec ( 3 * (nnode s) ) ( \ i -> 0.0 )
+	initial_value = makevec ( 3 * (nnode s) ) ( \ _ -> 0.0 )
 	index_value_assoc = concat (map f_s [1..(nnode s)])
 	f_s = f s tUb
 	tUb = t_Ub s
@@ -46,7 +46,7 @@ f s tUb node =
 	dgrs = getndgr s node
 	ff i = if ( i == 0 ) then 0.0 else vecsub tUb i
 
-getnuvw s node uvw =
+getnuvw _ node uvw =
 	(u,v,theta)
 	where
 	u = vecsub uvw index

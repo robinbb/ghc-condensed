@@ -1,6 +1,5 @@
 -- TODO: knock out these warnings
 {-# OPTIONS_GHC -fno-warn-name-shadowing #-}
-{-# OPTIONS_GHC -fno-warn-unused-matches #-}
 
 {-# LANGUAGE CPP                #-}
 {-# LANGUAGE PatternGuards      #-}
@@ -121,11 +120,11 @@ mergeTexts (h:hs) = h : mergeTexts hs
 oneP :: String -> ReadP Here
 oneP s
   | [] <- s         = pfail
-  | '\\':'$':s <- s = do skip 2
+  | '\\':'$':_ <- s = do skip 2
                          (TextH . ("\\$"++))
                           `fmap` munch (/='\\')
   | '$':'(':s <- s  = skip 2 >> go 1 [] s
-  | c:s <- s        = do skip 1
+  | c:_ <- s        = do skip 1
                          (TextH . (c:))
                           `fmap` munch (not . (`elem`"\\$"))
   where go :: Int -> String -> String -> ReadP Here

@@ -39,12 +39,12 @@ import Vtslib
  * ie, eq_pair_wise cmp [a1,...,an] [b1,...,bn] = cmp a1 b1 andalso ... cmp an bn
 -}
 
-eq_pair_wise cmp [] [] = True
+eq_pair_wise _ [] [] = True
 
 eq_pair_wise cmp ( x1 : l1 ) ( x2 : l2 )
 	= cmp x1 x2 && eq_pair_wise cmp l1 l2
 
-eq_pair_wise cmp _ _ = False
+eq_pair_wise _ _ _ = False
 
 
 
@@ -116,7 +116,7 @@ eq_sgn (Extend dc1 sg1 _) (Extend dc2 sg2 _)
 eq_sgn (Combine sg1 sg2 i1 _ _) (Combine sg3 sg4 i2 _ _)
 	= i1 == i2 && eq_sgn sg1 sg3 && eq_sgn sg2 sg4
 
-eq_sgn (Share sg1 i1 j1 k1 _ _) (Share sg2 i2 j2 k2 _ _)
+eq_sgn (Share sg1 i1 j1 _ _ _) (Share sg2 i2 j2 _ _ _)
 	= i1 == i2 && j1 == j2 && j1 == j2 && eq_sgn sg1 sg2
 
 eq_sgn _ _ = False
@@ -337,10 +337,10 @@ map_fn map_symbol map_const
 		  tm1  = map_trm n tm
 		  tyL1 = map (map_trm n) tyL
 
-	  map_trm n (Tagid tg tg_argL)
+	  map_trm _ (Tagid tg tg_argL)
 		= Tagid tg tg_argL  -- need to shift tg_argL
 
-	  map_trm n (ITrm_Err mesg )
+	  map_trm _ (ITrm_Err mesg )
 		= ITrm_Err mesg
 
 

@@ -1,5 +1,5 @@
 T17594g.hs:8:5: error: [GHC-14964]
-    • Illegal invisible type pattern: @a
+    • Illegal invisible type pattern: @_a
       An invisible type pattern must be checked against a forall.
-    • In an equation for ‘id'’: id' @a x = x
+    • In an equation for ‘id'’: id' @_a x = x
 

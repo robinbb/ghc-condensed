@@ -35,7 +35,7 @@ streamToFloat :: Stream -> Float
 streamToFloat x =  f x (1)
 
 f :: Stream -> Integer -> Float
-f [] n = 0
+f [] _ = 0
 f (y:ys) n = (fromIntegral)y/(fromIntegral(2^n)) + f ys (n+1)
 
 
@@ -102,7 +102,7 @@ align xs ys
 
 -- Generate a list of x
 copy :: Integer -> Integer -> [Integer]
-copy x n = [x| i<- [1..n]]
+copy x n = [x| _<- [1..n]]
 
 
 

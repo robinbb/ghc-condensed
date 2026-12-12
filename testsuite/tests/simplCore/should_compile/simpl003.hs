@@ -33,7 +33,7 @@ thenI m k
 
 tickI n = \s0 -> IMonadOk (s0+n) ()
 
-mapI f [] = returnI []
+mapI _ [] = returnI []
 mapI f (x:xs) = f x           `thenI` ( \ fx ->
                 mapI f xs     `thenI` ( \ fxs ->
                 returnI (fx:fxs)

@@ -16,7 +16,7 @@ data Shape (rank :: Nat) a where
 
 instance Functor (Shape Z) where
 
-    fmap  = \ f Nil -> Nil
+    fmap  = \ _ Nil -> Nil
     {-# INLINABLE fmap #-}
 
     {-# SPECIALIZE fmap :: (Int ->Int )-> (Shape Z Int)-> (Shape Z Int) #-}

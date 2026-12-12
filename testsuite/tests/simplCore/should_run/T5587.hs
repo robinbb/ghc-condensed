@@ -15,7 +15,7 @@ import qualified Data.List.NonEmpty as NE
 
 hiddenError = error "hidden error"
 
-main = print $ seq (maybe (error "head: empty list") NE.head (NE.nonEmpty (map (\a -> \b -> hiddenError) (hiddenError::[] Bool)))) id [1]
+main = print $ seq (maybe (error "head: empty list") NE.head (NE.nonEmpty (map (\_ -> \_ -> hiddenError) (hiddenError::[] Bool)))) id [1]
 
 {-  See notes in #5587
 f a b =  a

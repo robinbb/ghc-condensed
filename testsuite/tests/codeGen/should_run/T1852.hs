@@ -13,7 +13,7 @@ main = print traceList
 traceList = concatMap (\(x,y) -> let (r,g,b,a) = getPixel (x,y) in [r,g,b,a])
     [(0,0)]
     where
-    getPixel (x,y) = (red,green,blue,alpha)
+    getPixel (x,_) = (red,green,blue,alpha)
         where
         Vec4 fr fg fb fa = seq x (Vec4 1 2 3 4)
         red = round fr

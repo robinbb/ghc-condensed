@@ -14,4 +14,4 @@ true = True
 
 function :: Int -> Int -> String -> Int
 function !a !b c = case assertError true (Foo a b c) of
-  Foo a b c -> a + b
+  Foo a b _ -> a + b

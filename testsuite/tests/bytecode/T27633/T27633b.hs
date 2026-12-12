@@ -28,7 +28,7 @@ innerScrut s0 = case retry# s0 of (# s1, () #) -> (# s1, 1#, 2#, 3#, 4#, 5#, 6#,
 
 stmBody :: STM ()
 stmBody = STM (\s0 -> case innerScrut s0 of
-                (# s1, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16 #) -> (# s1, () #))
+                (# s1, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ #) -> (# s1, () #))
 
 outerScrut :: State# RealWorld -> (# State# RealWorld, Int#, Int#, Int#, Int#, Int#, Int#, Int#, Int#, Int#, Int#, Int#, Int#, Int#, Int#, Int#, Int#, Int#, Int#, Int#, Int#, Int#, Int#, Int#, Int# #)
 outerScrut s0 =

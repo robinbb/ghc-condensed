@@ -53,7 +53,7 @@ addlemmalst (h:t) term = addlemmalst t (addlemma h term)
 
 addlemma :: Lisplist -> LUT -> LUT
 addlemma Nil           term = term
-addlemma (Atom x)      term = error "Atoms can't be lemmas"
+addlemma (Atom _)      _ = error "Atoms can't be lemmas"
 addlemma (Cons (x, y)) term
     | tv x == "equal" && not (atom z) = addtoLUT (tv (car z), Cons(x, y), term)
     | otherwise 		      = error "Malformed lemma"

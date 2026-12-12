@@ -89,7 +89,7 @@ apPapConst rep@(Rep1 (Min1Max0 lf_ar lf_f1 lf_f0) hfs)
    | not (null lf_f1) && null lf_f0   = Up1 (map apPapConst hfs)
    | otherwise                        = panic "apPapConst(2)"
 
-apPapConst rep@(Rep2 (Min1Max0 lf_ar lf_f1 lf_f0) (Min1Max0 mf_ar mf_f1 mf_f0) hfs)
+apPapConst rep@(Rep2 (Min1Max0 lf_ar lf_f1 lf_f0) (Min1Max0 _ mf_f1 mf_f0) hfs)
    | lf_ar > 0 = Rep rep
    | null lf_f1 && not (null lf_f0)   = Stop2
    | null mf_f1 && not (null mf_f0)   = Up2

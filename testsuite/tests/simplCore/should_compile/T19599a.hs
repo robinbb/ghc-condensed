@@ -10,7 +10,7 @@ instance C Int where
      bar xs = reverse xs
 
 r_bar :: C a => [a] -> [a]
-r_bar (x:xs) = bar (xs ++ r_bar xs)
+r_bar (_:xs) = bar (xs ++ r_bar xs)
 r_bar [] = []
 
 -- We should specialise `r_bar` at Int

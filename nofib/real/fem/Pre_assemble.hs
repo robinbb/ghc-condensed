@@ -43,7 +43,7 @@ bandvec s =
 	maxupdvec initial_value
 		( concat (map pre_assemble_s [1..(nelem s)]))
 	where
-	initial_value = makevec (ndgrs s) (\ i -> 0)
+	initial_value = makevec (ndgrs s) (\ _ -> 0)
 	pre_assemble_s = pre_assemble s
 
 pre_assemble s element =

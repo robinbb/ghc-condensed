@@ -64,13 +64,13 @@ ppUnformatted p
  = cShow seq
  where (MkPrettyRep seq _ _ _) = p 80 False
       -- ToDo: ppUnformatted doesn't do anything yet
-ppNil    width is_vert = MkPrettyRep cNil 0 True (width >= 0)
+ppNil    width _ = MkPrettyRep cNil 0 True (width >= 0)
 			 -- Doesn't fit if width < 0, otherwise, ppNil
 			 -- will make ppBesides always return True.
 
-ppStr  s width is_vert = MkPrettyRep (cStr s) ls False (width >= ls)
+ppStr  s width _ = MkPrettyRep (cStr s) ls False (width >= ls)
 			 where ls = length s
-ppChar c width is_vert = MkPrettyRep (cCh c) 1 False (width >= 1)
+ppChar c width _ = MkPrettyRep (cCh c) 1 False (width >= 1)
 ppInt  n               = ppStr (show n)
 ppInteger n            = ppStr (show n)
 ppDouble  n            = ppStr (show n)
@@ -87,7 +87,7 @@ ppInterleave sep ps   = ppSep (pi ps)
   pi []       = []
   pi [x]      = [x]
   pi (x:xs)   = (ppBeside x sep) : pi xs
-ppBeside p1 p2 width is_vert
+ppBeside p1 p2 width _
  = MkPrettyRep (seq1 `cAppend` (cIndent ll1 seq2))
 	       (ll1 + ll2)
 	       (emp1 `andL` emp2)
@@ -101,7 +101,7 @@ ppBeside p1 p2 width is_vert
       -- should be passing on "is_vert" to p{2,1}.
 ppBesides [] = ppNil
 ppBesides ps = foldr1 ppBeside ps
-ppBesideSP p1 p2 width is_vert
+ppBesideSP p1 p2 width _
  = MkPrettyRep (seq1 `cAppend` (sp `cAppend` (cIndent li seq2)))
 	       (li + ll2)
 	       (emp1 `andL` emp2)
@@ -115,7 +115,7 @@ ppBesideSP p1 p2 width is_vert
   sp = if emp1 `orL` emp2 then cNil else (cCh ' ')
 ppCat []  = ppNil
 ppCat ps  = foldr1 ppBesideSP ps
-ppAbove p1 p2 width is_vert
+ppAbove p1 p2 width _
  = MkPrettyRep (seq1 `cAppend` (nl `cAppend` seq2))
 	       ll2
 	      -- ToDo: make ll depend on empties?
@@ -128,7 +128,7 @@ ppAbove p1 p2 width is_vert
       -- ToDo: ditto about passing is_vert if empties
 ppAboves [] = ppNil
 ppAboves ps = foldr1 ppAbove ps
-ppNest n p width False = p width False
+ppNest _ p width False = p width False
 ppNest n p width True
  = MkPrettyRep (cIndent n seq) (ll+n) emp sl
  where
@@ -176,10 +176,10 @@ ppSep ps  width is_vert
 	      ppAboves ps width is_vert       -- Takes several lines
 -}
 andL :: Bool -> Bool -> Bool
-andL False x = False
+andL False _ = False
 andL True  x = x
 orL :: Bool -> Bool -> Bool
-orL True  x = True
+orL True  _ = True
 orL False x = x
 data PprStyle
   = PprForUser -- Pretty-print in a way that will make sense

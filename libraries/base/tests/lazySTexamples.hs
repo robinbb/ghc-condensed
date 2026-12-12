@@ -23,7 +23,7 @@ import Debug.Trace (trace)
 -- in the public domain according to the main page (http://okmij.org/ftp/).
 
 fact :: (Int -> Int) -> Int -> Int
-fact self 0 = 1
+fact _ 0 = 1
 fact self n = n * self (pred n)
 
 -- Test liftM style (Oleg's original style)

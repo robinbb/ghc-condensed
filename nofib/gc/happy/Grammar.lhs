@@ -122,7 +122,7 @@ Here is our mid-section datatype
 > mkPrio i (TokenNonassoc _) = Prio None i
 > mkPrio i (TokenRight _) = Prio RightAssoc i
 > mkPrio i (TokenLeft _) = Prio LeftAssoc i
-> mkPrio i _ = error "Panic: impossible case in mkPrio"
+> mkPrio _ _ = error "Panic: impossible case in mkPrio"
 
 -----------------------------------------------------------------------------
 -- Magic name values
@@ -196,7 +196,7 @@ This bit is a real mess, mainly because of the error message support.
 
 
 > mangler :: FilePath -> AbsSyn -> MaybeErr Grammar [String]
-> mangler file (AbsSyn hd dirs rules tl) =
+> mangler file (AbsSyn _ dirs rules _) =
 
 >	  -- add filename to all error messages
 >	failMap (\s -> file ++ ": " ++ s) $
@@ -246,8 +246,8 @@ Build up a mapping from name values to strings.
 Start symbols...
 
 >		-- default start token is the first non-terminal in the grammar
->	lookupStart (TokenName s Nothing  _) = Succeeded first_nt
->	lookupStart (TokenName s (Just n) _) = mapToName n
+>	lookupStart (TokenName _ Nothing  _) = Succeeded first_nt
+>	lookupStart (TokenName _ (Just n) _) = mapToName n
 >	lookupStart _ = error "lookupStart: unexpected argument"
 >	in
 
@@ -283,7 +283,7 @@ Translate the rules from string to name-based.
 >       attrs = getAttributes dirs
 >       attrType = fromMaybe "HappyAttrs" (getAttributetype dirs)
 >
-> 	transRule (nt, prods, ty)
+> 	transRule (nt, prods, _)
 >   	  = parEs (map (finishRule nt) prods)
 >
 >	finishRule nt (lhs,code,line,prec)
@@ -311,7 +311,7 @@ Translate the rules from string to name-based.
 >	parEs (map transRule rules1) `thenE` \rules2 ->
 
 >	let
->	tys = accumArray (\a b -> b) Nothing (first_nt, last_nt)
+>	tys = accumArray (\_ b -> b) Nothing (first_nt, last_nt)
 >			[ (nm, Just ty) | (nm, _, Just ty) <- rules1 ]
 
 >	env_array :: Array Int String
@@ -388,7 +388,7 @@ So is this.
 -- go do special processing.  If not, pass on to the regular processing routine
 
 > checkCode :: Int -> [Name] -> [Name] -> String -> [(String,String)] -> MaybeErr (String,[Int]) [String]
-> checkCode arity lhs nonterm_names code []    = doCheckCode arity code
+> checkCode arity _ _ code []    = doCheckCode arity code
 > checkCode arity lhs nonterm_names code attrs = rewriteAttributeGrammar arity lhs nonterm_names code attrs
 
 ------------------------------------------------------------------------------
@@ -454,7 +454,7 @@ So is this.
 >             -> [AgRule] -> [AgRule] -> [AgRule]
 >             -> MaybeErr String [String]
 
-> formatRules arity attrNames defaultAttr prods selfRules subRules conditions = Succeeded $
+> formatRules arity _ defaultAttr prods selfRules subRules conditions = Succeeded $
 >     concat [ "\\happyInhAttrs -> let { "
 >            , "happySelfAttrs = happyInhAttrs",formattedSelfRules
 >            , subProductionRules
@@ -493,8 +493,8 @@ So is this.
 >        formatCondition (Conditional toks) = formatTokens toks
 >        formatCondition _ = error "formatCondition: unexpected argument"
 
->        formatSubRule i ([],toks)   = defaultAttr++" = "++(formatTokens toks)
->        formatSubRule i (attr,toks) = attr++" = "++(formatTokens toks)
+>        formatSubRule _ ([],toks)   = defaultAttr++" = "++(formatTokens toks)
+>        formatSubRule _ (attr,toks) = attr++" = "++(formatTokens toks)
 
 >        formatTokens tokens = concat (map formatToken tokens)
 

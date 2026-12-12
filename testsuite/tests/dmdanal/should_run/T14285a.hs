@@ -29,7 +29,7 @@ findWithDefault d k (Map m) = IM.findWithDefault d (fromEnum k) m
 data Rel a b = Rel !(Map a (Set b)) !(Map b (Set a))
 
 {-# INLINEABLE images #-}
-images x (Rel f b) = findWithDefault empty x f
+images x (Rel f _) = findWithDefault empty x f
 {-# INLINEABLE pre_images #-}
 pre_images x rel = images x $ mirrorRel rel
 {-# INLINEABLE mirrorRel #-}

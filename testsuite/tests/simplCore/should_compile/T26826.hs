@@ -62,7 +62,7 @@ interpretAst
 {-# INLINE [1] interpretAst #-}
 interpretAst !env
   = \case
-      AstLet @_ @_ @s1 @s2 u v ->
+      AstLet @_ @_ @s1 @_ u v ->
         case knownSpan @s1 of
           SFullSpan ->
             ttlet (interpretAst env u)

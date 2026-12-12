@@ -68,11 +68,11 @@ code_string input@(c : input2) old_code next_code (PT p@(PTE k v t) l r)
    f2 (input_r,nr,r2) p l   = (input_r,nr,PT p l r2)
    f3 (input2,n,t2) k v l r = (input2, n, PT (PTE k v t2) l r)
 
-code_string input@(c : input_file2) old_code next_code PTNil
+code_string input@(c : _) old_code next_code PTNil
   | next_code >= 4096 = (input, old_code, PTNil)
   | otherwise = (input, old_code, PT (PTE c next_code PTNil) PTNil PTNil)
 
-code_string [] old_code next_code code_table
+code_string [] old_code _ _
   = ([], old_code, PTNil)
 
 {-

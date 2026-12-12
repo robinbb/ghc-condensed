@@ -10,4 +10,4 @@ myId :: forall rep (x :: TYPE rep). x -> x
 myId = undefined
 
 foo :: forall rep1 (a :: TYPE rep1) rep2 (b :: TYPE rep2). a -> b -> ()
-foo bndr_a pat@(myId -> bndr_b) = ()
+foo _bndr_a (myId -> _bndr_b) = ()

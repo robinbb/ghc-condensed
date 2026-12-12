@@ -26,7 +26,7 @@ random_numbers (s1,s2,s3)
 -- sof: define approp. version of showList to do this.
 main = putStr (showL (showsPrec 0) (take 1000 (random_numbers (9807, 65, 32975))) "\n")
 
-showL showx []     = showString "[]"
+showL _ []     = showString "[]"
 showL showx (x:xs) = showChar '[' . showx x . showl xs
   where
     showl []     = showChar ']'

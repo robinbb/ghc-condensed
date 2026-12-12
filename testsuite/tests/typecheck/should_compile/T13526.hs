@@ -13,11 +13,11 @@ instance {-# OVERLAPPING #-} C [Char] where
   op x = x
 
 instance C a => C [a] where
-  op (x:xs) = [op x]
+  op (x:_) = [op x]
   op _ = error "op: unexpected argument"
 
 instance C a => C (Maybe a) where
-  op x = error "urk"
+  op _ = error "urk"
 
 -- We should get no complaint
 foo :: C [a] => a -> [a]

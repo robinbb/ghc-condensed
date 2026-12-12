@@ -13,5 +13,5 @@ instance (Eq2 a) => Eq2 [a] where
 
 
 instance Eq2 Int where
- deq x y = True
+ deq _ _ = True
 

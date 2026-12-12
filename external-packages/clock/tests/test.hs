@@ -34,7 +34,7 @@ timeSpecTests = testGroup "TimeSpec tests" [qcNumInstance (0 :: TimeSpec), qcRea
 secondsTests = testGroup "Seconds tests" [qcNumInstance (0 :: S.Seconds), qcRealInstance (0 :: S.Seconds), qcSeconds]
 
 qcNumInstance :: (Eq a, Num a, Arbitrary a, Show a) => a -> TestTree
-qcNumInstance (s :: a) = testGroup "Num"
+qcNumInstance (_s :: a) = testGroup "Num"
   [
     QuickCheck.testProperty "Associativity of (+)" $ \(x :: a) y z ->
         (x + y) + z == x + (y + z)
@@ -53,7 +53,7 @@ qcNumInstance (s :: a) = testGroup "Num"
   ]
 
 qcRealInstance :: (Real a, Arbitrary a, Show a) => a -> TestTree
-qcRealInstance (s :: a) = testGroup "Real"
+qcRealInstance (_s :: a) = testGroup "Real"
   [
     QuickCheck.testProperty "integer addition is correct" $ \ x y ->
       toRational (x + y) == toRational (fromInteger x + fromInteger y :: a)

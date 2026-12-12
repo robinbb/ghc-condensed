@@ -45,7 +45,7 @@ instance Functor (VS s) where
   {-# inline fmap #-}
 
 instance Applicative (VS s) where
-  pure a = VS $ \pure (>>=) get put -> pure a
+  pure a = VS $ \pure _ _ _ -> pure a
   VS mf <*> VS ma = VS $ \pure (>>=) get put ->
     mf pure (>>=) get put >>= \f ->
     ma pure (>>=) get put >>= \a -> pure (f a)
@@ -53,13 +53,13 @@ instance Applicative (VS s) where
   {-# inline (<*>) #-}
 
 instance Monad (VS s) where
-  return a = VS $ \pure (>>=) get put -> pure a
+  return a = VS $ \pure _ _ _ -> pure a
   VS ma >>= f = VS $ \pure (>>=) get put ->
     ma pure (>>=) get put >>= \a -> runVS (f a) pure (>>=) get put
   {-# inline return #-}
 
 vmodify :: (s -> s) -> VS s ()
-vmodify f = VS $ \pure (>>=) get put ->
+vmodify f = VS $ \_ (>>=) get put ->
   get >>= \s ->
   let !s' = f s in
   put s'

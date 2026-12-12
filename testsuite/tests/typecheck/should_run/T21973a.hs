@@ -46,7 +46,7 @@ instance (Eq [c], ClassLedger (MyLedger c)) => ClassDecode (MyTx c) where
   {-# NOINLINE decoderWithShare #-}
   decoderWithShare :: [c] -> Decoder (MyTx c)
   decoderWithShare (s :: [c]) =
-    Decoder $ \str -> error $ show (s == s)
+    Decoder $ \_ -> error $ show (s == s)
 
 main :: IO ()
 main = print (noinline decode (noinline show (currency (MyTx "USD"))) :: MyTx String)

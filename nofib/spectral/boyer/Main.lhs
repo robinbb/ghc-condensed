@@ -112,7 +112,7 @@ one_way_unify :: Term -> Term -> (Bool, Substitution)
 one_way_unify term1 term2 = one_way_unify1 term1 term2 []
 
 one_way_unify1 :: Term -> Term -> Substitution -> (Bool, Substitution)
-one_way_unify1 term1 term2@(Var vid2) subst
+one_way_unify1 term1 (Var vid2) subst
         = if found
           then (term1 == v2, subst)
           else (True, (vid2,term1):subst)
@@ -138,7 +138,7 @@ one_way_unify1_lst _ _ _ = (False, error "unify_lst")
 
 
 find :: Id -> Substitution -> (Bool, Term)
-find vid []                   = (False, error "find")
+find _ []                   = (False, error "find")
 find vid1 ((vid2,val2):bs)    = if vid1 == vid2
                                   then (True, val2)
                                   else find vid1 bs
@@ -173,7 +173,7 @@ new term until there are no matching lemmas.
 rewrite :: Term -> Term
 rewrite term@(Var _)
         = term
-rewrite term@(Fun f args lemmas)
+rewrite (Fun f args lemmas)
         = rewrite_with_lemmas (Fun f (map rewrite args) lemmas) lemmas
 
 rewrite_with_lemmas :: Term -> [Lemma] -> Term
@@ -208,7 +208,7 @@ tautologyp :: Term -> [Term] -> [Term] -> Bool
 tautologyp x true_lst false_lst
         | truep  x true_lst     = True  -- trivially or assumed true
         | falsep x false_lst    = False -- trivially or assumed false
-tautologyp (Fun IF [cond, t, e] ls) true_lst false_lst
+tautologyp (Fun IF [cond, t, e] _) true_lst false_lst
         | truep cond true_lst   = tautologyp t true_lst false_lst
         | falsep cond false_lst = tautologyp e true_lst false_lst
         | otherwise             =  tautologyp t (cond:true_lst) false_lst

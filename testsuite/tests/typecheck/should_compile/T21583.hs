@@ -96,8 +96,8 @@ sizeTerm term =
   let sizingTerm = eval term
       eval :: UnsizedExpr -> UnsizedExpr
       eval = undefined
-      _setSizes sizes = cata $ \case
-        UnsizedFW (UnsizedRecursionF be env) -> BasicExpr ZeroSF
+      _setSizes _ = cata $ \case
+        UnsizedFW (UnsizedRecursionF _ _) -> BasicExpr ZeroSF
         _ -> error "_setSizes: unexpected value"
       clean = undefined
       hoist = undefined

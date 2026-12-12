@@ -21,7 +21,7 @@ class CtxRed a where
     ctxRed :: a -> TI a
 
 instance CtxRed CDefn where
-    ctxRed d@(Cclass incoh cpreds) = do
+    ctxRed (Cclass incoh cpreds) = do
        (CQType _) <- ctxRedCQType' (CQType [])
        return (Cclass incoh cpreds)
 
@@ -29,6 +29,6 @@ ctxRedCQType' :: CQType -> TI (CQType)
 ctxRedCQType' cqt = do
     let CQType cqs = cqt
     case [p | p@(CPred CTypeclass) <- cqs] of
-      p : _ -> return ()
+      _ : _ -> return ()
       [] -> return ()
     return (cqt)

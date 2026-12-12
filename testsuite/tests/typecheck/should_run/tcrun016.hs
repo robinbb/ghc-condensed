@@ -45,10 +45,10 @@ instance (Eq l, Eq' l) => Domain (BinTreeEnv l t) l where
         empty = EmptyEnv
 
 instance (Eq l, Eq' l) => Environment (BinTreeEnv l t) l t where
-        get EmptyEnv l = Nothing
+        get EmptyEnv _ = Nothing
         get (AttributeLeaf l t) l' = if l =?= l' then Just t
                                      else Nothing
-        get (Union d d') l = error "!??"
+        get (Union _ _) _ = error "!??"
 
         attribute l t = AttributeLeaf l t
 

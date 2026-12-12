@@ -51,7 +51,7 @@ freshCopy _ _ = error "freshCopy: unexpected arguments"
 -- (a relation) is solved either by consulting the stored definitions, or by
 -- asking the user a question, depending on the verb in that relation.
 
-solve db (Question q) g = [Question q]
+solve _ (Question q) _ = [Question q]
 
 solve db soln (Term "or" [g1,g2]) =
    solve db soln g1 ++ solve db soln g2

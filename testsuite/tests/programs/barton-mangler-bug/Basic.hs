@@ -34,10 +34,10 @@ data {- (Physical a, Physical b) => -} SignalRep a b =
    PieceContRep (PieceCont a b)
 
 instance Eq (SignalRep a b) where
-  (==) a b = error "No equality for SignalRep"
+  (==) _ _ = error "No equality for SignalRep"
 
 instance Show (SignalRep a b) where
-  show sr = error "No show for SignalRep"
+  show _ = error "No show for SignalRep"
 
 instance Signal SignalRep where
   mapSignal (FunctionRep f) = mapSignal f
@@ -46,7 +46,7 @@ instance Signal SignalRep where
   mapSigList (PieceContRep f) = mapSigList f
   toSig = id
 instance (Physical a, Physical b) => Eq (a -> b) where
-  a == b = error "Attempt to apply equality to functions"
+  _ == _ = error "Attempt to apply equality to functions"
 binop:: (Physical a, Physical b) => (Float -> Float -> Float) ->
                                     (a -> b) -> (a -> b) -> a -> b
 binop op f g t = toPhysical ((fromPhysical (f t)) `op` (fromPhysical (g t)))
@@ -59,15 +59,15 @@ instance (Physical a, Physical b) => Num (SignalRep a b) where
   negate f = FunctionRep (unop negate (mapSignal f))
   abs f = FunctionRep (unop abs (mapSignal f))
   signum f = FunctionRep (unop abs (mapSignal f))
-  fromInteger i = FunctionRep (\t -> toPhysical (fromInteger i))
+  fromInteger i = FunctionRep (\_ -> toPhysical (fromInteger i))
   --fromInt i = FunctionRep (\t -> toPhysical (fromInt i))
 instance (Physical a, Physical b) =>
          Fractional (SignalRep a b) where
   f / g = FunctionRep (binop (/) (mapSignal f) (mapSignal g))
-  fromRational r = FunctionRep (\t -> (toPhysical (fromRational r)))
+  fromRational r = FunctionRep (\_ -> (toPhysical (fromRational r)))
 instance (Physical a, Physical b) =>
           Floating (SignalRep a b) where
-  pi = FunctionRep (\t -> (toPhysical pi))
+  pi = FunctionRep (\_ -> (toPhysical pi))
   exp   f = FunctionRep (unop exp (mapSignal f))
   log   f = FunctionRep (unop log (mapSignal f))
   sin   f = FunctionRep (unop sin (mapSignal f))
@@ -111,16 +111,16 @@ data {- (Physical a, Physical b) => -} FunctionWindow a b =
 data PieceCont a b = Windows [FunctionWindow a b]
      deriving (Eq, Show)
 instance Signal PieceCont where
-  mapSignal (Windows []) t = toPhysical 0.0
+  mapSignal (Windows []) _ = toPhysical 0.0
   mapSignal (Windows wl) t = (mapSignal s) (toPhysical t')
       where (t', (Window _ _ s), _) = getWindow 0.0 (fromPhysical t) wl
   toSig = PieceContRep
 getWindow:: (Physical a, Physical b) =>
             Float -> Float -> [ FunctionWindow a b ] ->
             (Float, FunctionWindow a b, [ FunctionWindow a b ])
-getWindow st t [] = (t, Window LocalZero e f, [])
+getWindow _ t [] = (t, Window LocalZero e f, [])
                     where e = TimeEvent (realmul 2 t)
-                          f = FunctionRep (\t -> toPhysical 0.0)
+                          f = FunctionRep (\_ -> toPhysical 0.0)
 getWindow st t (w:wl) = if t' <= wt then (t',w,w:wl)
                         else getWindow (st+wt) t wl
     where wt = eventOccurs e t'
@@ -134,7 +134,7 @@ cycleWindows:: (Physical a, Physical b) =>
                 PieceCont a b -> PieceCont a b
 cycleWindows (Windows wl) = Windows (cycle wl)
 constant:: (Physical a, Physical b) => b -> SignalRep a b
-constant x = FunctionRep (\t -> x)
+constant x = FunctionRep (\_ -> x)
 linear:: (Physical a, Physical b) => Float -> b -> SignalRep a b
 linear m b  = FunctionRep (\x -> toPhysical (realmul m (fromPhysical x) + (fromPhysical b)))
 sine:: (Physical a, Physical b) =>

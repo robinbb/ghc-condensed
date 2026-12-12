@@ -6,4 +6,4 @@ foo :: Coercible a b => b -> a
 foo = coerce
 
 bar :: (Coercible a b, Coercible b c) => b -> c -> a
-bar b c = coerce c
+bar _ c = coerce c

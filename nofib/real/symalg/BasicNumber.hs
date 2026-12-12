@@ -205,7 +205,7 @@ instance Show BasicNumber where
                                              else drop lenBeforeDecimal
                                                        evalX
 
-                                  pad 0 a     = []
+                                  pad 0 _     = []
                                   --WAS:pad (n+1) a = a:(pad n a)
                                   pad n a = a:(pad (n-1) a)
     showsPrec _ (BasRationalC x) s = shows x s
@@ -220,8 +220,8 @@ instance Read BasicNumber where
 		      (int, frac) = span (\c -> c /= '.') s
 
                       allZeros ""                                = True
-                      allZeros (c:fs) | (c >= '1') && (c <= '9') = False
-                      allZeros (c:fs)                            = allZeros fs
+                      allZeros (c:_) | (c >= '1') && (c <= '9') = False
+                      allZeros (_:fs)                            = allZeros fs
 
                       int2BasNum (num, s) = (BasIntegerC num, s)
                       rat2BasNum (num, s) = (BasRationalC

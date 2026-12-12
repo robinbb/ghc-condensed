@@ -29,10 +29,10 @@ type SingFunction2 (f :: a1 ~> a2 ~> b) =
 
 unSingFun2 :: forall f. Sing f -> SingFunction2 f
 -- unSingFun2 :: forall f. Sing f -> forall t1 t2. blah
-unSingFun2 sf x = error "urk"
+unSingFun2 _ _ = error "urk"
 
 singFun2 :: forall f. SingFunction2 f -> Sing f
-singFun2 f = error "urk"
+singFun2 _ = error "urk"
 
 -------- This is the tricky bit -------
 pattern SLambda2 :: forall f. SingFunction2 f -> Sing f

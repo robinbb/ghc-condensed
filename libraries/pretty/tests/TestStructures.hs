@@ -32,7 +32,7 @@ newtype CDocList = CDocList { unDocList :: [CDoc] }
 newtype Text = Text { unText :: String } deriving (Eq, Ord, Show)
 
 instance Show CDoc where
-    showsPrec k CEmpty = showString "empty"
+    showsPrec _ CEmpty = showString "empty"
     showsPrec k (CText s) = showParen (k >= 10) (showString " text " . shows s)
     showsPrec k (CList sp ds) = showParen (k >= 10) $ (shows sp . showList ds)
     showsPrec k (CBeside sep d1 d2) = showParen (k >= 6) $ 
@@ -93,6 +93,6 @@ genericCProp c q cdoc =
             CText _ -> []
             CList _ ds -> map rec ds
             CBeside _ d1 d2 -> [rec d1, rec d2]
-            CAbove b d1 d2 -> [rec d1, rec d2]
-            CNest k d -> [rec d]
+            CAbove _ d1 d2 -> [rec d1, rec d2]
+            CNest _ d -> [rec d]
 

@@ -7,4 +7,4 @@ data T a where
   MkT :: forall a -> T a
 
 pattern P :: a -> T a
-pattern P x = MkT @a x
+pattern P x = MkT @_a x

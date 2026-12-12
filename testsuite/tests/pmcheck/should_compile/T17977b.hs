@@ -13,10 +13,10 @@ data Up :: Nat -> Type where
   Up :: !(Up (S n)) -> Up n
 
 f :: Down n -> ()
-f (Down r) = ()
+f (Down _r) = ()
 
 f' :: Down (S (S (S (S Z)))) -> ()
-f' (Down r) = ()
+f' (Down _r) = ()
 
 g :: Up n -> ()
-g (Up r) = ()
+g (Up _r) = ()

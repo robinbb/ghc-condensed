@@ -77,7 +77,7 @@ monomorphic :: Name -> ExpQ
 monomorphic t = do
   ty0 <- fmap infoType (reify t)
   let err msg = error $ msg ++ ": " ++ pprint ty0
-  (polys, ctx, ty) <- deconstructType err ty0
+  (polys, _, ty) <- deconstructType err ty0
   case polys of
     [] -> return (expName t)
     _ -> do
@@ -125,10 +125,10 @@ deconstructType err (ForallT xs ctx ty) = do
 deconstructType _ ty = return ([], [], ty)
 
 monomorphiseType :: Error -> Type -> Type -> TypeQ
-monomorphiseType err mono ty@(VarT n) = return mono
+monomorphiseType _ mono (VarT _) = return mono
 monomorphiseType err mono (AppT t1 t2) = liftM2 AppT (monomorphiseType err mono t1) (monomorphiseType err mono t2)
-monomorphiseType err mono ty@(ForallT _ _ _) = err $ "Higher-ranked type"
-monomorphiseType err mono ty = return ty
+monomorphiseType err _ (ForallT _ _ _) = err $ "Higher-ranked type"
+monomorphiseType _ _ ty = return ty
 
 -- | Test all properties in the current module, using a custom
 -- 'quickCheck' function. The same caveats as with 'quickCheckAll'

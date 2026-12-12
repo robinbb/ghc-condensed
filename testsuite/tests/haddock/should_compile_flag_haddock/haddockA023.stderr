@@ -9,6 +9,6 @@ test ::
   -> [a] {-^ doc2 -}
      -> -- | doc3
         [a]
-test xs ys = xs
+test xs _ys = xs
 
 

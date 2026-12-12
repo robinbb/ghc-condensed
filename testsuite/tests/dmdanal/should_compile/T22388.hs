@@ -13,5 +13,5 @@ boring (# x, y, z #) = (# y, z, x #)
 
 -- Do split, because we get to drop z and pass x and y unboxed
 interesting :: (# Int, Int, Int #) -> (# Int #)
-interesting (# x, y, z #) = let !t = x + y in (# t #)
+interesting (# x, y, _z #) = let !t = x + y in (# t #)
 {-# NOINLINE interesting #-}

@@ -3,7 +3,7 @@ module Rebindable11 where
 
 import Prelude hiding (ifThenElse)  -- the module defines its own
 ifThenElse :: Bool -> () -> () -> Int
-ifThenElse cond b1 b2 = 0
+ifThenElse _ _ _ = 0
 
 a1 = let foo = if 'a' then () else () in foo*foo
 a2 = (if 'a' then () else ())*2 + 1

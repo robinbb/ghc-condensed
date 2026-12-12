@@ -15,25 +15,25 @@ class Stringify a where
   stringify :: a -> String
 
 instance Stringify Int where
-  stringify n = "Int"
+  stringify _ = "Int"
 
 instance Stringify Bool where
-  stringify b = "Bool"
+  stringify _ = "Bool"
 
 instance Stringify [Char] where
-  stringify s = "String"
+  stringify _ = "String"
 
 class Bingify a where
   bingify :: a -> String
 
 instance Bingify Int where
-  bingify n = "Int"
+  bingify _ = "Int"
 
 instance Bingify Bool where
-  bingify b = "Bool"
+  bingify _ = "Bool"
 
 instance Bingify [Char] where
-  bingify s = "String"
+  bingify _ = "String"
 
 -- Switch the order, do not trigger recomp
 default Bingify (Int)

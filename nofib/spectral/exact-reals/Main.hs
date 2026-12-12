@@ -172,7 +172,7 @@ instance Enum CR where
   fromEnum = fromInteger . rnd . toRational
 
 instance Real CR where
-  toRational x@(CR_ x') = x' n % 2^n
+  toRational (CR_ x') = x' n % 2^n
      where n = digitsToBits digits
 
 instance RealFrac CR where
@@ -204,7 +204,7 @@ get_str d x
     (zs,fs) = splitAt (length ds'' -d) ds''
 
 instance Read CR where
-  readsPrec p = readSigned
+  readsPrec _ = readSigned
      where
        readSigned ('-':s) = [(-k,t) | (k,t) <- readFloat s]
        readSigned ('+':s) = readFloat s

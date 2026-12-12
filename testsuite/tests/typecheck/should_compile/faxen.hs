@@ -16,7 +16,7 @@ instance HasEmpty [a] where
 
 instance HasEmpty (Maybe a) where
   isEmpty Nothing  = True
-  isEmpty (Just x) = False
+  isEmpty (Just _) = False
 
 test1 y
   =  (null y)

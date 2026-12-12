@@ -16,13 +16,13 @@ data D x y where
 g1 :: forall x y . C x y -> ()
 -- C (..) :: C x y
 -- Inside match on C, x=y
-g1 (C (p :: y)) = ()
+g1 (C (_ :: y)) = ()
 
 -- OK!
 g2 :: forall x y . C x y -> ()
 -- C (..) :: C x y
 -- Inside match on C, x=y
-g2 (C (p :: x)) = ()
+g2 (C (_ :: x)) = ()
 
 -- Rejected!
 g3 :: forall x y . D x y -> ()
@@ -30,4 +30,4 @@ g3 :: forall x y . D x y -> ()
 -- C (..)  :: C sk y
 --      sk = y
 -- p :: sk
-g3 (D (C (p :: y))) = ()
+g3 (D (C (_ :: y))) = ()

@@ -6,11 +6,11 @@ module ShouldCompile where
 
 -- from SLPJ, p 78
 
-mappairs f []     ys     = []
-mappairs f (x:xs) []     = []
+mappairs _ []     _     = []
+mappairs _ (_:_) []     = []
 mappairs f (x:xs) (y:ys) = f x y : mappairs f xs ys
 
 -- from p 80
-mappairs' f []     ys     = []
-mappairs' f x      []     = []
+mappairs' _ []     _     = []
+mappairs' _ _      []     = []
 mappairs' f (x:xs) (y:ys) = f x y : mappairs' f xs ys

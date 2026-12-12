@@ -11,4 +11,4 @@ data T a b c where
 -- The resulting builder is $bP x = MkT _ _ x.
 
 pattern P :: x -> T x y z
-pattern P x = MkT @a (type b) c x
+pattern P x = MkT @_ (type _) _ x

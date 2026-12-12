@@ -46,5 +46,5 @@ d False = (False, False)
 {-# NOINLINE d #-}
 
 ensure_many :: (Bool -> (Bool, Bool)) -> (Bool, Bool)
-ensure_many f = (False, True)
+ensure_many _ = (False, True)
 {-# NOINLINE ensure_many #-}

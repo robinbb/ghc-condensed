@@ -85,7 +85,7 @@ main
         ]
 
 unzipWith :: (a -> b -> c) -> [(a,b)] -> [c]
-unzipWith f []         = []
+unzipWith _ []         = []
 unzipWith f ((x,y):zs) = f x y : unzipWith f zs
 
 law1, law2 :: Integral a => a -> a -> Bool

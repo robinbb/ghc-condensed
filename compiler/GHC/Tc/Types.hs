@@ -26,7 +26,7 @@ module GHC.Tc.Types(
         TcGblEnv(..), TcLclEnv(..), modifyLclCtxt, TcLclCtxt(..),
         setLclEnvTcLevel, getLclEnvTcLevel,
         setLclEnvLoc, getLclEnvLoc, lclEnvInGeneratedCode,
-        lclEnvReportInaccessible, setLclEnvReportInaccessible,
+        lclEnvInDerivedCode, setLclEnvInDerivedCode,
         IfGblEnv(..), IfLclEnv(..),
         tcVisibleOrphanMods,
         RewriteEnv(..),

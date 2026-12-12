@@ -62,17 +62,17 @@ findhash = findhash' (H Nothing Nothing []) []
 
 
 findhash' :: HashSet -> HashFun -> [Key] -> FeedBack
-findhash' keyHashSet charAssocs [] = (YesIts 1 charAssocs)
-findhash' keyHashSet charAssocs (k@(K s a z n):ks) =
+findhash' _ charAssocs [] = (YesIts 1 charAssocs)
+findhash' keyHashSet charAssocs (k@(K _ a z _):ks) =
   ( case (assocm a charAssocs, assocm z charAssocs) of
 	  (Nothing,Nothing) -> if a==z then
 				firstSuccess (\m->try [(a,m)]) [0..maxval]
 				else
 				firstSuccess (\(m,n)->try [(a,m),(z,n)])
 					    [(m,n) | m<-[0..maxval], n<-[0..maxval]]
-          (Nothing,Just zc) -> firstSuccess (\m->try [(a,m)]) [0..maxval]
-	  (Just ac,Nothing) -> firstSuccess (\n->try [(z,n)]) [0..maxval]
-	  (Just ac,Just zc) -> try [] )
+          (Nothing,Just _) -> firstSuccess (\m->try [(a,m)]) [0..maxval]
+	  (Just _,Nothing) -> firstSuccess (\n->try [(z,n)]) [0..maxval]
+	  (Just _,Just _) -> try [] )
   where
   try newAssocs = ( case hinsert (hash newCharAssocs k) keyHashSet of
              Nothing -> (NotEver 1)

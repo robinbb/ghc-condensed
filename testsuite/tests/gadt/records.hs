@@ -21,7 +21,7 @@ data T a where
 f xv yv = T1 { x = xv, y = yv }
 
 g :: T a -> T a
-g (T1 {x=xv, y=yv}) = T2 { x = xv }
+g (T1 {x=xv, y=_}) = T2 { x = xv }
 g _ = error "g: unexpected argument"
 
 -- h :: Num a => T a any -> a

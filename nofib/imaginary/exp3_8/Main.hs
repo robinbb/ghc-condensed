@@ -35,7 +35,7 @@ data Nat = Z | S Nat deriving (Eq,Ord, Show {-was:Text-})
 instance Num Nat where
     Z   + y   = y
     S x + y   = S (x + y)
-    x   * Z   = Z
+    _   * Z   = Z
     x   * S y = x * y + x
     fromInteger x = if x < 1 then Z else S (fromInteger (x-1))
     abs = error "abs: not implemented"
@@ -48,7 +48,7 @@ int :: Nat -> Int
 int Z     = 0
 int (S x) = 1 + int x
 
-x ^^^ Z   = S Z
+_ ^^^ Z   = S Z
 x ^^^ S y = x * (x ^^^ y)
 
 main = do

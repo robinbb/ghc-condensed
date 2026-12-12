@@ -36,12 +36,12 @@ outputCodes cs = (map (\x -> toEnum (intAnd 255 x)) (fst result), snd result)
 output :: Int -> Int -> Int -> Int -> [CodeEvent] -> ([Int], [Int])
 output _ _ _ prev [] = ([prev], [1])
 
-output nbits stillToGo r_off prev (NewWordSize : cs)
+output nbits _ _ _ (NewWordSize : cs)
     = (fst rest, 0 : snd rest)
       where
       rest = output (nbits + 1) 8 0 0 cs
 
-output nbits stillToGo r_off prev (Clear : cs)
+output nbits stillToGo _ prev (Clear : cs)
     = ((prev : 1 : take' padBits padding) ++ fst rest, outBits : snd rest)
       where
       rest = output 9 8 0 0 cs

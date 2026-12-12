@@ -163,7 +163,7 @@ getEventType eventName
 
 --instance (SafeCopy key, Typeable key, SafeCopy val, Typeable val) => IsAcidic State where
 --  acidEvents = [ UpdateEvent (\(MyUpdateEvent arg1 arg2 -> myUpdateEvent arg1 arg2) ]
-makeIsAcidic ss eventNames stateName tyvars constructors
+makeIsAcidic ss eventNames stateName tyvars _
     = do types <- mapM getEventType eventNames
          stateType' <- stateType
          let preds = [ serialisationClassName ss, ''Typeable ]
@@ -240,7 +240,7 @@ eventCxts targetStateType targetTyVars eventName eventType =
 
       -- | rename the type variables in a Type
       rename :: Pred -> [(Name, Name)] -> Type -> Type
-      rename pred table t@(ForallT tyvarbndrs cxt typ) = -- this is probably wrong? I don't think acid-state can really handle this type anyway..
+      rename pred table (ForallT tyvarbndrs cxt typ) = -- this is probably wrong? I don't think acid-state can really handle this type anyway..
           ForallT (map renameTyVar tyvarbndrs) (map (unify table) cxt) (rename pred table typ)
           where
 #if MIN_VERSION_template_haskell(2,17,0)
@@ -343,7 +343,7 @@ makeSafeCopyInstance eventName eventType
              ty = AppT (ConT ''SafeCopy) (foldl AppT (ConT eventStructName) (map VarT (allTyVarBndrNames tyvars)))
 
              getBase = appE (varE 'return) (conE eventStructName)
-             getArgs = foldl (\a b -> infixE (Just a) (varE '(<*>)) (Just (varE 'safeGet))) getBase args
+             getArgs = foldl (\a _ -> infixE (Just a) (varE '(<*>)) (Just (varE 'safeGet))) getBase args
              contained val = varE 'contain `appE` val
 
          putVars <- replicateM (length args) (newName "arg")

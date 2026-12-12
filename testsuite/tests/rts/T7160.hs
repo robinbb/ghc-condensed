@@ -18,7 +18,7 @@ new name = do
     return p
 
 main = do
-    p <- new "p"#
+    _p <- new "p"#
     q <- new "q"#
     r <- new "r"#
     performGC -- collect p. finalizer order: 2, then 1.

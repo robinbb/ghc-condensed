@@ -75,7 +75,7 @@ ping  active app req sendResponse
 decode :: (Builder -> IO ()) -> IO ()
        -> StreamingBody
        -> IO ()
-decode sendInner flushInner streamingBody = do
+decode sendInner _ streamingBody = do
     (blazeRecv, blazeFinish) <- newBuilderRecv defaultStrategy
     inflate <- Z.initInflate $ Z.WindowBits 31
     let send builder = blazeRecv builder >>= goBuilderPopper
@@ -106,13 +106,13 @@ addInsideHead :: (Builder -> IO ())
               -> IO ()
               -> StreamingBody
               -> IO ()
-addInsideHead sendInner flushInner streamingBody = do
+addInsideHead sendInner _ streamingBody = do
     (blazeRecv, blazeFinish) <- newBuilderRecv defaultStrategy
     ref <- newIORef $ Just (S.empty, whole)
     streamingBody (inner blazeRecv ref) (flush blazeRecv ref)
     state <- readIORef ref
     mbs <- blazeFinish
-    held <- case mbs of
+    _ <- case mbs of
         Nothing -> return state
         Just bs -> push state bs
     case state of

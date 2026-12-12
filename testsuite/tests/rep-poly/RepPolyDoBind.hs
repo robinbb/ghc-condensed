@@ -24,5 +24,5 @@ return = undefined
 
 foo :: forall rep (ma :: TYPE rep). () -> ma
 foo _ = do
-  a <- undefined
+  _a <- undefined
   return ()

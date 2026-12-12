@@ -30,7 +30,7 @@ type SymTable = ATree String Int
 
 pp_tree :: SymTable -> String
 pp_tree ALeaf = ""
-pp_tree (ABranch l k vs r h)
+pp_tree (ABranch l k vs r _)
   = pp_tree l ++ show (k,reverse vs) ++ "\n" ++ pp_tree r
 
 {-
@@ -110,7 +110,7 @@ avCombine _ _ _ _ _ _ _ _ _ _ = error "avCombine: unexpected arguments"
 
 xref :: SymTable -> Int -> String -> SymTable
 
-xref stab lineno [] = stab
+xref stab _ [] = stab
 xref stab lineno ('\n':cs) = xref stab (lineno+1) cs
 xref stab lineno (c:cs) 
    = if isAlpha c then 

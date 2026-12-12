@@ -37,5 +37,5 @@ foo = I#
       h :: Float# -> Double# -> Bool -> Double# -> Float#
         -> Double# -> Int# -> Float# -> Double# -> Float#
         -> Int#
-      h s7 b6 t b5 s2 b3 i42 s8 b1 s4
+      h _ _ _ _ _ _ i42 _ _ _
         = i42

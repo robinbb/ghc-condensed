@@ -1,4 +1,4 @@
 module PrefixConComment where
 
-fun (Con {- c1 -} a {- c2 -} b {- c3 -})
+fun (Con {- c1 -} _ {- c2 -} _ {- c3 -})
     = undefined

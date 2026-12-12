@@ -43,11 +43,11 @@ data IValue = IDefault
 
 getInt :: IValue -> Either () Int
 getInt (IInt i) = Right i
-getInt v = Left ()
+getInt _ = Left ()
 
 getString :: IValue -> Either () String
 getString (IBlob b) = Right $ b
-getString v = Left ()
+getString _ = Left ()
 
 (<+>) :: Applicative m => (m (a -> b), [IValue]) -> (IValue -> m a) -> (m b, [IValue])
 (<+>) (f, (v:vs)) p = (f <*> (p v), vs)

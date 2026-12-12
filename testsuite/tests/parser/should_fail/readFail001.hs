@@ -26,9 +26,9 @@ infix   6 `fixn`
 infixl  7 +#
 infixr  8 `fixr`
 
-fixn x y = x
-fixl x y = x
-fixr x y = x
+fixn x _y = x
+fixl x _y = x
+fixr x _y = x
 
 type Pair a b = (a, b)
 
@@ -40,7 +40,7 @@ data Tree a = Leaf a | Branch (Leaf a) (Leaf a)
 
 class (Eq a) => EqClass a where
     eqc :: a -> Char
-    eqc x = '?'
+    eqc _x = '?'
 
 class (Ord a) => OrdClass a where
     orda :: a -> Char
@@ -48,7 +48,7 @@ class (Ord a) => OrdClass a where
     ordc :: a -> Char
 
 instance (Eq a) => EqClass (Tree a) where
-    eqc x = 'a'
+    eqc _x = 'a'
 
 default (Integer, Rational)
 
@@ -57,7 +57,7 @@ default (Integer, Rational)
 singlebind x = x
 
 bindwith :: (OrdClass a, OrdClass b) => a -> b -> b
-bindwith a b = b
+bindwith _a b = b
 
 reca a = recb a
 recb a = reca a
@@ -77,12 +77,12 @@ mat a b c d | foof a b = d
                 foof a b = a == b
 
 -- HsExpr stuff
-expr a b c d
+expr a b c _d
   = a
   + (:) a b
   + (a : b)
   + (1 - 'c' - "abc" - 1.293)
-  + ( \ x y z -> x ) 42
+  + ( \ x _y _z -> x ) 42
   + (9 *)
   + (* 8)
   + (case x of
@@ -90,7 +90,7 @@ expr a b c d
            | otherwise  -> 98
            | True       -> 97
            where
-             null x = False
+             null _x = False
     )
   + [ z | z <- c, isSpace z ]
   + let y = foo
@@ -105,10 +105,10 @@ expr a b c d
   + [4,8..999]
 
 -- HsPat stuff
-f _ x 1 1.93 'c' "dog" ~y z@(Foo a b) (c `Bar` d) [1,2] (3,4) = y
+f _ _x 1 1.93 'c' "dog" ~y (Foo _a _b) (_c `Bar` _d) [1,2] (3,4) = y
 
 -- HsLit stuff -- done above
 
 -- HsTypes stuff
 g :: (Num a, Eq b) => Foo a -> [b] -> (a,a,a) -> b
-g x y z = y
+g _x y _z = y

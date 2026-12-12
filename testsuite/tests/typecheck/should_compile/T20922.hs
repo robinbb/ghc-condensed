@@ -21,7 +21,7 @@ passGetterIndex
   . SSameLength js as -> HList js -> Viewers (js ': jss) s as -> Viewers jss s as
 passGetterIndex (SSameSucc ( same1 :: SSameLength t_js t_as ) ) js views =
   case ( js, views ) of
-    ( (k :: j) :> (ks :: HList t_js), ConsViewer same2 (_ :: Proxy is) (_ :: Proxy iss) _ getters ) ->
+    ( (_ :: j) :> (ks :: HList t_js), ConsViewer same2 (_ :: Proxy is) (_ :: Proxy iss) _ getters ) ->
       case same2 of
         ( sameSucc@(SSameSucc (same3 :: SSameLength t_is jss) ) ) ->
           case sameSucc of

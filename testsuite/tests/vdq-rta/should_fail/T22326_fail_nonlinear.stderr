@@ -1,6 +1,6 @@
-
 T22326_fail_nonlinear.hs:10:9: error: [GHC-10498]
-    • Conflicting definitions for ‘t’
-      Bound at: T22326_fail_nonlinear.hs:10:9
-                T22326_fail_nonlinear.hs:10:18
+    • Conflicting definitions for ‘_t’
+      Bound at: T22326_fail_nonlinear.hs:10:9-10
+                T22326_fail_nonlinear.hs:10:19-20
     • In an equation for ‘f’
+

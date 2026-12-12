@@ -17,12 +17,12 @@
  sndcons :: b -> (a,[b]) -> (a,[b])
  sndcons b (a,bs) = (a,b:bs)
 
- map2 f [] _ = []
- map2 f _ [] = []
+ map2 _ [] _ = []
+ map2 _ _ [] = []
  map2 f (a:l) (b:k) = f a b:map2 f l k
 
  mapcat :: (a->[b]) -> [a] -> [b]
- mapcat f [] = []
+ mapcat _ [] = []
  mapcat f (a:l) = f a ++ mapcat f l
  sort :: Ord a => [a] -> [a]
  sort [] = []
@@ -38,11 +38,11 @@
  insert a as@(x:xs) | x>a = a:as
  		     | otherwise = x:insert a xs
  replace :: Eq a => a -> [a] -> [a]
- replace a [] = []
+ replace _ [] = []
  replace a (x:xs) | a == x = a:xs
  		   | otherwise = x:replace a xs
  remove :: Eq a => a -> [a] -> [a]
- remove a [] = []
+ remove _ [] = []
  remove a (x:xs) | a==x = xs
  		  | otherwise = x:remove a xs
  collect :: Ord a => (b->a) -> [a] -> [b] -> [b]
@@ -52,7 +52,7 @@
 			      | p b > a = collect p l bs
 			      | otherwise = collect p as k
  span' :: (a->Bool) -> [a] -> ([a],[a])
- span' p [] = ([],[])
+ span' _ [] = ([],[])
  span' p (x:xs') | p x = fixLeak x (span' p xs') where fixLeak x (xs,ys) = (x:xs,ys)
  span' _ xs = ([],xs)
  lines' :: [Char] -> [[Char]]

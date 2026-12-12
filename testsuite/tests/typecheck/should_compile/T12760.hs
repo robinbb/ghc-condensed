@@ -32,9 +32,9 @@ f1 (A a1) m ps0 = D (zip tickvs []) labelvs
     tickvs    = map fromRational $ f3 (fromIntegral a1) (maybe (error "head: empty list") NE.head (NE.nonEmpty labelvs), maybe (error "head: empty list") NE.head (NE.nonEmpty labelvs))
 
 f2 :: RealFloat a => A a -> [a] -> D a
-f2 lap ps = f1 u (minimum ps) ps
+f2 _ ps = f1 u (minimum ps) ps
 
 f3 :: RealFloat a => a -> (a,a) -> [Rational]
-f3 k rs@(m,_ ) = map ((s*) . fromIntegral) [floor m .. ]
+f3 k (m,_ ) = map ((s*) . fromIntegral) [floor m .. ]
   where
     s = minimumBy (comparing ((+ k) . realToFrac)) [0]

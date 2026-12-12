@@ -20,8 +20,8 @@ import Prelude hiding (length, or, foldr, maximum, concat, foldl, foldr1, sum)
 -- Version 1: returns results as a list of list of coins
 
 payL :: Int -> [(Int,Int)] -> [Int] -> [[Int]]
-payL 0   coins     acc = [acc]
-payL _   []        acc = []
+payL 0   _     acc = [acc]
+payL _   []        _ = []
 payL val ((c,q):coins) acc
   | c > val   = payL val coins acc
   | otherwise = left ++ right
@@ -56,8 +56,8 @@ append l r    = Append l r
    -- However, ** helps parallelism.
 
 payA :: Int -> [(Int,Int)] -> [Int] -> AList [Int]
-payA 0   coins     acc = ASing acc
-payA _   []        acc = ANil
+payA 0   _     acc = ASing acc
+payA _   []        _ = ANil
 payA val ((c,q):coins) acc
   | c > val   = payA val coins acc
   | otherwise = append left right -- strict in l, maybe strict in r
@@ -72,8 +72,8 @@ payA val ((c,q):coins) acc
 
 payA_par :: Int -> Int -> [(Int,Int)] -> [Int] -> AList [Int]
 payA_par 0     val coins acc = payA val coins acc
-payA_par _     0   coins acc = ASing acc
-payA_par _     _   []    acc = ANil
+payA_par _     0   _ acc = ASing acc
+payA_par _     _   []    _ = ANil
 payA_par depth val ((c,q):coins) acc
   | c > val    = payA_par depth val coins acc
   | otherwise  = res
@@ -91,8 +91,8 @@ payA_par depth val ((c,q):coins) acc
 -- Version 4: original list-of-list version (very slow)
 
 pay :: Int -> Int -> [Int] -> [Int] -> [[Int]]
-pay _   0 coins accum   = [accum]
-pay _   val [] _        = []
+pay _   0 _ accum   = [accum]
+pay _   _ [] _        = []
 pay pri val coins accum =
     res
     where --
@@ -116,14 +116,14 @@ pay pri val coins accum =
 
 -- assoc-list-based version; still multiple list traversals
 pay1 :: Int -> Int -> [(Int,Int)] -> [(Int,Int)] -> [[(Int,Int)]]
-pay1 _   0 coins accum   = [accum]
-pay1 _   val [] _        = []
+pay1 _   0 _ accum   = [accum]
+pay1 _   _ [] _        = []
 pay1 pri val coins accum = res
     where --
           coins'  = dropWhile ((>val) . fst) coins
           res = concat (
                          map
-                           ( \ (c,q) -> let
+                           ( \ (c,_) -> let
                                           -- several traversals
                                           new_coins =
                                             filter (not . (==0) . snd) $
@@ -144,7 +144,7 @@ pay1 pri val coins accum = res
 -- Version 6: just return the number of results, not the results themselves
 
 payN :: Int -> [(Int,Int)] -> Int
-payN 0   coins     = 1
+payN 0   _     = 1
 payN _   []        = 0
 payN val ((c,q):coins)
   | c > val   = payN val coins
@@ -161,7 +161,7 @@ payN val ((c,q):coins)
 
 payN_par :: Int -> Int -> [(Int,Int)] -> Int
 payN_par 0     val coins  = payN val coins
-payN_par _     0   coins  = 1
+payN_par _     0   _  = 1
 payN_par _     _   []     = 0
 payN_par depth val ((c,q):coins)
   | c > val    = payN_par depth val coins
@@ -199,7 +199,7 @@ main = do
            3 -> print $ lenA   $ payA_par 3 arg coins1 []
 
            4 -> print $ length (pay 0 arg coins [])
-           5 -> print $ length (pay1 0 arg coins1 (map (\(c,q) -> (c,0)) coins1))
+           5 -> print $ length (pay1 0 arg coins1 (map (\(c,_) -> (c,0)) coins1))
            6 -> print $ payN arg coins1
            7 -> print $ payN_par 4 arg coins1
            _ -> error "main: unexpected value"

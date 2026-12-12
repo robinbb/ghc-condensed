@@ -22,7 +22,7 @@ report int = putStr (show int)
 parseVertex::[String] -> (Vertex -> IO ()) -> IO ()
 parseVertex inputLines cont
  = case inputLines of
-      (l1:rest) -> case (reads l1) of
+      (l1:_) -> case (reads l1) of
                      [(x,"")] -> cont x
                      other    -> putStr
                                       ((showString "Error - retype the edges\n".                                      shows other) "")

@@ -19,5 +19,5 @@ c_type_default :: Int
 c_type_default = 2 ^ 2
 
 c_unused_bind :: Int -> Int
-c_unused_bind x = 2
+c_unused_bind _ = 2
 

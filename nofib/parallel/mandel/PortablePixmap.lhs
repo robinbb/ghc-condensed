@@ -109,7 +109,7 @@ createPixmap::Integer -> Integer -> Int -> [(Int,Int,Int)] -> PixMap
 createPixmap width height max colours = Pixmap width height max colours
 
 instance Show PixMap where
-	showsPrec prec (Pixmap x y z rgbs) = showHeader x y z . showRGB rgbs
+	showsPrec _ (Pixmap x y z rgbs) = showHeader x y z . showRGB rgbs
 
 
 showHeader::Integer -> Integer -> Int -> ShowS

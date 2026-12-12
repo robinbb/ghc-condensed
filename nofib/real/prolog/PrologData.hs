@@ -46,10 +46,10 @@ instance Eq Term where
 
 varsIn              :: Term -> [Id]
 varsIn (Var i)       = [i]
-varsIn (Struct i ts) = (nub . concat . map varsIn) ts
+varsIn (Struct _ ts) = (nub . concat . map varsIn) ts
 
 renameVars                  :: Int -> Term -> Term
-renameVars lev (Var (n,s))   = Var (lev,s)
+renameVars lev (Var (_,s))   = Var (lev,s)
 renameVars lev (Struct s ts) = Struct s (map (renameVars lev) ts)
 
 --- Functions for manipulating databases (as an abstract datatype)
@@ -58,12 +58,12 @@ emptyDb      :: Database
 emptyDb       = Db []
 
 renClauses                  :: Database -> Int -> Term -> [Clause]
-renClauses db n (Var _)      = []
+renClauses _ _ (Var _)      = []
 renClauses db n (Struct a _) = [ r tm:==map r tp | (tm:==tp)<-clausesFor a db ]
                                where r = renameVars n
 
 clausesFor           :: Atom -> Database -> [Clause]
-clausesFor a (Db rss) = case dropWhile (\(n,rs) -> n<a) rss of
+clausesFor a (Db rss) = case dropWhile (\(n,_) -> n<a) rss of
                          []         -> []
                          ((n,rs):_) -> if a==n then rs else []
 
@@ -79,29 +79,29 @@ addClause _ _ = error "addClause: unexpected arguments"
 --- Output functions (defined as instances of Text):
 
 instance Show Term where
-  showsPrec p (Var (n,s))
+  showsPrec _ (Var (n,s))
               | n==0        = showString s
               | otherwise   = showString s . showChar '_' . shows n
-  showsPrec p (Struct a []) = showString a
-  showsPrec p (Struct a ts) = showString a . showChar '('
+  showsPrec _ (Struct a []) = showString a
+  showsPrec _ (Struct a ts) = showString a . showChar '('
                                            . showWithSep "," ts
                                            . showChar ')'
 
 instance Show Clause where
-   showsPrec p (t:==[]) = shows t . showChar '.'
-   showsPrec p (t:==gs) = shows t . showString ":=="
+   showsPrec _ (t:==[]) = shows t . showChar '.'
+   showsPrec _ (t:==gs) = shows t . showString ":=="
                                  . showWithSep "," gs
                                  . showChar '.'
 
 instance Show Database where
-    showsPrec p (Db [])  = showString "-- Empty Database --\n"
-    showsPrec p (Db rss) = foldr1 (\u v-> u . showChar '\n' . v)
-                                  [ showWithTerm "\n" rs | (i,rs)<-rss ]
+    showsPrec _ (Db [])  = showString "-- Empty Database --\n"
+    showsPrec _ (Db rss) = foldr1 (\u v-> u . showChar '\n' . v)
+                                  [ showWithTerm "\n" rs | (_,rs)<-rss ]
 
 --- Local functions for use in defining instances of Text:
 
 showWithSep          :: Show a => String -> [a] -> ShowS
-showWithSep s [x]     = shows x
+showWithSep _ [x]     = shows x
 showWithSep s (x:xs)  = shows x . showString s . showWithSep s xs
 showWithSep _ _ = error "showWithSep: unexpected arguments"
 
@@ -120,7 +120,7 @@ variable      = sat isUpper `seQ` many letter `doo` makeVar
 
 struct       :: Parser Term
 struct        = many letter `seQ` (sptok "(" `seQ` termlist `seQ` sptok ")"
-                                       `doo` (\(o,(ts,c))->ts)
+                                       `doo` (\(_,(ts,_))->ts)
                                   `orelse`
                                    okay [])
                 `doo` (\(name,terms)->Struct name terms)
@@ -135,9 +135,9 @@ termlist      = listOf term (sptok ",")
 
 clause       :: Parser Clause
 clause        = sp struct `seQ` (sptok ":==" `seQ` listOf term (sptok ",")
-                                 `doo` (\(from,body)->body)
+                                 `doo` (\(_,body)->body)
                                 `orelse` okay [])
                           `seQ` sptok "."
-                     `doo` (\(head,(goals,dot))->head:==goals)
+                     `doo` (\(head,(goals,_))->head:==goals)
 
 --- End of PrologData.hs

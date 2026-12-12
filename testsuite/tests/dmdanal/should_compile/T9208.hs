@@ -94,7 +94,7 @@ runTHServer = void $ runGHCJSQ server QState
       _ -> TH.qRunIO (putStrLn "warning: ignoring unexpected message type")
 
 runTH :: THResultType -> Any -> TH.Loc -> GHCJSQ ()
-runTH rt obj loc = do
+runTH rt obj _ = do
   res <- case rt of
            THExp  -> runTHCode (unsafeCoerce obj :: TH.Q TH.Exp)
            THPat  -> runTHCode (unsafeCoerce obj :: TH.Q TH.Pat)
@@ -106,11 +106,11 @@ runTHCode :: {- Binary a => -} TH.Q a -> GHCJSQ ByteString
 runTHCode c = TH.runQ c >> return B.empty
 
 loadTHData :: ByteString -> IO Any
-loadTHData bs = return (unsafeCoerce ())
+loadTHData _ = return (unsafeCoerce ())
 
 awaitMessage :: IO Message
 awaitMessage = fmap (runGet get) (return BL.empty)
 
 -- | send result back
 sendResult :: Message -> IO ()
-sendResult msg = return ()
+sendResult _ = return ()

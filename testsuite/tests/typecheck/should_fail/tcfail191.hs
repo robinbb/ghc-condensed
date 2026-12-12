@@ -9,6 +9,6 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 data Unorderable = Gnorf | Pinky | Brain
 
 foo = [ ()
-      | x <- [Gnorf, Brain]
+      | _x <- [Gnorf, Brain]
       , then group using take 5
       ]

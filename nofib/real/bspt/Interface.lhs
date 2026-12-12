@@ -43,7 +43,7 @@
 		current object to displayed on the screen.
 	
 > modeller :: BSPT -> Operations -> String	
-> modeller current ((Quit,_):_) = reset
+> modeller _ ((Quit,_):_) = reset
 > modeller current (operation@(op,_):more) =
 >	indicate op actions ++ modeller newstate more
 >	where
@@ -116,7 +116,7 @@
 		of the same object is drawn. The tree-form of the
 		object is also displayed. The buttons are unlabelled.
 		
-> perform current (Polygon,operand)
+> perform _ (Polygon,operand)
 >	= ([clearRender, labelDefinePoly, drawFaces polygon,
 >	    "\n", clearTree, grip_stats (prettyPrintBSPT btree),
 >		clearRender, drawBSPT btree, unlabelButtons],

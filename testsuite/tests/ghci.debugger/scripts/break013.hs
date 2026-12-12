@@ -1,5 +1,5 @@
 import Data.Bool (Bool(False, True))
-g i = (a,b,c)
+g _ = (a,b,c)
       where a = False
             b = True
             c = ()

@@ -13,6 +13,6 @@ decl1 :: Q [Dec]
 decl1 = [d| func = 0 `op` 3 |]
 
 decl2 :: Q [Dec]
-decl2 = [d| op x y = x
+decl2 = [d| op x _ = x
             func = 0 `op` 3 |]
 

@@ -28,8 +28,7 @@ ghcWarningsArgs = do
         [ stage0 ? mconcat
         [ libraryPackage       ? pure [ "-fno-warn-deprecated-flags" ]
         , package terminfo     ? pure [ "-fno-warn-unused-imports", "-Wno-deriving-typeable"]
-        , package transformers ? pure [ "-fno-warn-unused-matches"
-                                      , "-fno-warn-unused-imports" ]
+        , package transformers ? pure [ "-fno-warn-unused-imports" ]
         , package stm          ? pure [ "-Wno-deriving-typeable" ]
         , package osString     ? pure [ "-Wno-deriving-typeable" ]
         , package parsec       ? pure [ "-Wno-deriving-typeable" ]
@@ -66,8 +65,7 @@ ghcWarningsArgs = do
 
         , package cabalSyntax  ? pure [ "-Wno-deriving-typeable" ]
         , package time         ? pure [ "-Wno-deriving-typeable" ]
-        , package transformers ? pure [ "-Wno-unused-matches"
-                                      , "-Wno-redundant-constraints"
+        , package transformers ? pure [ "-Wno-redundant-constraints"
                                       , "-Wno-orphans" ]
         , package unix         ? pure [ "-Wno-deprecations", "-Wno-deriving-typeable" ]
         , package win32        ? pure [ "-Wno-trustworthy-safe"

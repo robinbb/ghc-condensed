@@ -23,7 +23,7 @@ data B = B !Int
 
 f = A 1 (B 2) 1
 g (A x (B y) z) = A x (B (y+2)) z
-h (A x (B y) z) = y + 2
+h (A _ (B y) _) = y + 2
 
 -- test 4: flattening nested tuples
 data C = C !(Int,Int)
@@ -37,10 +37,10 @@ k (D a (b,c) (E d)) = a + b + c + d
 -- test 6: records
 data F a b = F { x :: !Int, y :: !(Float,Float), z :: !(a,b) }
 l F{x = a} = a
-m (F a b c) = a
-n F{z = (a,b)} = a
+m (F a _ _) = a
+n F{z = (a,_)} = a
 
 -- test 7: newtypes
 newtype G a b = G (F a b)
 data H a b = H !Int !(G a b) !Int
-o (H y (G (F{ x=x })) z) = x + z
+o (H _ (G (F{ x=x })) z) = x + z

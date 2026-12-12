@@ -170,7 +170,7 @@ instance NFData a => NFData (Tag a) where
     rnf (TagText x) = rnf x
     rnf (TagComment x) = rnf x
     rnf (TagWarning x) = rnf x
-    rnf (TagPosition x y) = () -- both are already ! bound
+    rnf (TagPosition _ _) = () -- both are already ! bound
 
 
 ---------------------------------------------------------------------

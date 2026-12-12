@@ -13,9 +13,9 @@ class Data a where {}
 type GenericQ r = forall a. Data a => a -> r
 
 everything :: (r -> r -> r) -> GenericQ r 
-everything k f  = error "urk"
+everything _ _  = error "urk"
 
 
 -- | Get a list of all entities that meet a predicate
 listify :: (r -> Bool) -> GenericQ [r]
-listify p = everything (++) 
+listify _ = everything (++) 

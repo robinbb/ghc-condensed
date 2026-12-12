@@ -6,5 +6,5 @@ import Data.Ord (Ord(compare))
 import System.IO (print)
 import Data.List (sortBy)
 
-main = print (sortBy (\(a,b) (a',b')->compare a a')
+main = print (sortBy (\(a,_) (a',_)->compare a a')
                 ([1,1,1,1,1,1,1,1,1,1]`zip`[1..10]))

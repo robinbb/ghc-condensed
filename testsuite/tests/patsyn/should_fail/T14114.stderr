@@ -1,3 +1,4 @@
+T14114.hs:6:20: error: [GHC-40910] Defined but not used: ‘a’
 
 T14114.hs:6:20: error: [GHC-10498]
     • Conflicting definitions for ‘a’
@@ -5,14 +6,19 @@ T14114.hs:6:20: error: [GHC-10498]
                 T14114.hs:6:22
     • In a pattern synonym declaration
 
+T14114.hs:7:20: error: [GHC-40910] Defined but not used: ‘a’
+
 T14114.hs:7:20: error: [GHC-10498]
     • Conflicting definitions for ‘a’
       Bound at: T14114.hs:7:20
                 T14114.hs:7:22
     • In a pattern synonym declaration
 
+T14114.hs:8:20: error: [GHC-40910] Defined but not used: ‘a’
+
 T14114.hs:8:20: error: [GHC-10498]
     • Conflicting definitions for ‘a’
       Bound at: T14114.hs:8:20
                 T14114.hs:8:22
     • In a pattern synonym declaration
+

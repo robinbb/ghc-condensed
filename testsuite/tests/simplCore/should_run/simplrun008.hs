@@ -10,7 +10,7 @@ import Data.Char
 
 {-# NOINLINE f #-}
 f :: Int -> String
-f x = "NOT FIRED"
+f _ = "NOT FIRED"
 
 {-# NOINLINE neg #-}
 neg :: Int -> Int

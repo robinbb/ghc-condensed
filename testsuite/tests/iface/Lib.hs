@@ -9,7 +9,7 @@ import System.Environment
 
 testSize :: Binary a => CompressionIFace -> a -> IO Int
 testSize compLvl payload = do
-  args <- getArgs
+  _ <- getArgs
   bh <- openBinMem 1024
   putWithUserData QuietBinIFace compLvl bh payload
   withBinBuffer bh (\b -> return (B.length b))

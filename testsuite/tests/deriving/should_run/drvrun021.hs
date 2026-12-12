@@ -16,7 +16,7 @@ newtype Moose = MkMoose () deriving (Show, Eq, Ord)
 newtype Noose = MkNoose () deriving (Ord)
 
 instance Eq Noose where
-  a == b = False        -- Non-standard!
+  _ == _ = False        -- Non-standard!
 
 f :: Ord a => a -> Bool
 f x = x==x

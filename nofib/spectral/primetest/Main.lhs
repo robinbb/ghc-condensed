@@ -70,7 +70,7 @@ To do this we consider each input line in turn in @doInput@; this
 passes along the @state@.
 
 > doInput :: State -> [String] -> [String]
-> doInput state []     = []
+> doInput _ []     = []
 > doInput state (l:ls) = doLine l (\state -> doInput state ls) state
 
 The @doLine@ function processes an individual line.

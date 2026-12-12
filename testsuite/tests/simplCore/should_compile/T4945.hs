@@ -24,7 +24,7 @@ main = do
     arr <- newArray (1, len) 0
    
     let spin :: STUArray s Int Int -> Int -> Int -> Int -> ST s ()
-        spin _   r i n | i > n = return ()
+        spin _   _ i n | i > n = return ()
         spin arr r i n = do x <- unsafeRead arr i
                             unsafeWrite arr i $ x + r
                             spin arr r (i + 1) n

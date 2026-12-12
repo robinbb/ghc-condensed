@@ -349,7 +349,7 @@ prop_last_path t = Foldable1.last (replace t) === Foldable1.last t
     replaces :: [Tree a] -> [Tree a]
     replaces [] = []
     replaces [t] = [replace t]
-    replaces (t:ts) = error "error tree" : replaces ts
+    replaces (_:ts) = error "error tree" : replaces ts
 
 prop_foldrMap1 :: Tree A -> Property
 prop_foldrMap1 t =

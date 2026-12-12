@@ -31,7 +31,7 @@ f3 _ = putStrLn "f3"
 {-# NOINLINE[0] f3 #-}
 
 
-{-# RULES "foo" [0] forall g . foo (\x -> g) = putStr "fired: " >> g #-}
+{-# RULES "foo" [0] forall g . foo (\_ -> g) = putStr "fired: " >> g #-}
 
 main = do
     foo f1

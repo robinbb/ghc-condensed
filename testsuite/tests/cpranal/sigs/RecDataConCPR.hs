@@ -61,7 +61,7 @@ data R21 = R21 R20
 
 r2 :: Bool -> Int -> R20
 r2 False x = r2 True x
-r2 True  x = R20 (R21 (R20End 4))
+r2 True  _ = R20 (R21 (R20End 4))
 
 newtype Fix f = Fix (f (Fix f)) -- Rec
 
@@ -123,7 +123,7 @@ data BootNonRec1 = BootNonRec1 BootNonRec2 -- in RecDataConCPRa.hs-boot
 data BootRec1 = BootRec1 BootRec2 -- in RecDataConCPRa.hs-boot, recurses back
 
 bootNonRec :: Int -> BootNonRec2 -> BootNonRec1 -- Unsure, thus like NonRec
-bootNonRec x b2 = BootNonRec1 b2
+bootNonRec _ b2 = BootNonRec1 b2
 
 bootRec :: Int -> BootRec2 -> BootRec1 -- Unsure, thus like NonRec
-bootRec x b2 = BootRec1 b2
+bootRec _ b2 = BootRec1 b2

@@ -30,7 +30,7 @@ pure_ v = MkRD $ \s -> pure (s , v)
 
 instance MonadPlus RecDecParser where
   mzero = MkRD $ const Ap.empty
-  mplus a b = MkRD $ const Ap.empty
+  mplus _ _ = MkRD $ const Ap.empty
 
 
 

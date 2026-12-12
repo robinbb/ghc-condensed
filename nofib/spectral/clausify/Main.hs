@@ -82,8 +82,8 @@ clause p = clause' p ([] , [])
 -- the main pipeline from propositional formulae to printed clauses
 clauses = concat . map disp . unicl . split . disin . negin . elim . parse
 
-conjunct (Con p q) = True
-conjunct p = False
+conjunct (Con _ _) = True
+conjunct _ = False
 
 -- shift disjunction within conjunction
 disin (Dis p (Con q r)) = Con (disin (Dis p q)) (disin (Dis p r))
@@ -183,8 +183,8 @@ split p = split' p []
           split' p a = p : a
 
 -- priority of the parse stack
-spri (Ast x : Lex c : s) = opri c
-spri s = 0
+spri (Ast _ : Lex c : _) = opri c
+spri _ = 0
 
 -- does any symbol appear in both consequent and antecedant of clause
 tautclause (c,a) = [x | x <- c, x `elem` a] /= []

@@ -59,7 +59,7 @@ displayvbmati  ::  Vbm Int -> [Char]
 
 displayvbmatr  ::  Vbm Float -> [Char]
 
-lengrvbmat (VBMAT n addiag elems) i =
+lengrvbmat (VBMAT _ addiag _) i =
 	if (i==1) then 1
 	else (vecsub addiag i) - (vecsub addiag (i-1))
 
@@ -72,9 +72,9 @@ addrvbmat vbm  (i,j) =
 	where
 	(VBMAT _ addiag _) = vbm
 
-boundvbmat (VBMAT bounds addiag elementlist) = bounds
+boundvbmat (VBMAT bounds _ _) = bounds
 
-diagadrvbm (VBMAT bounds addiag elementlist) = addiag
+diagadrvbm (VBMAT _ addiag _) = addiag
 
 defvbmat bounds addiag elementlist =
 	VBMAT bounds addiag elementlist

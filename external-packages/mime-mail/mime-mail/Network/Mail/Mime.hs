@@ -197,7 +197,7 @@ partToPair (Part contentType encoding disposition headers (PartContent content))
             Base64 -> base64 content
             QuotedPrintableText -> quotedPrintable True content
             QuotedPrintableBinary -> quotedPrintable False content
-partToPair (Part contentType encoding disposition headers (NestedParts parts)) =
+partToPair (Part contentType _ _ headers (NestedParts parts)) =
     CompoundPair (headers', pairs)
   where
     headers' = ("Content-Type", contentType):headers
@@ -236,7 +236,7 @@ showPairs mtype parts gen =
 -- NOTE that this is not recursive, and assumes only one level of nesting.
 flattenCompoundPair :: RandomGen g => Pair -> g -> (Pair, g)
 flattenCompoundPair pair@(Pair _) gen = (pair, gen)
-flattenCompoundPair (CompoundPair (hs, pairs)) gen =
+flattenCompoundPair (CompoundPair (_, pairs)) gen =
        (Pair (headers, builder), gen')
   where
     (Boundary b, gen') = random gen

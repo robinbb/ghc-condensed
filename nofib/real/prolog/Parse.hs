@@ -42,7 +42,7 @@ type Parser a = [Char] -> [(a,[Char])]
 --          character and c satisfies the predicate p.
 
 faiL        :: Parser a
-faiL inn      = []
+faiL _      = []
 
 okay        :: a -> Parser a
 okay v inn    = [(v,inn)]
@@ -52,7 +52,7 @@ tok w inn     = [(w, drop n inn) | w == take n inn]
                where n = length w
 
 sat         :: (Char -> Bool) -> Parser Char
-sat p []     = []
+sat _ []     = []
 sat p (c:inn) = [ (c,inn) | p c ]
 
 --- Parser combinators:

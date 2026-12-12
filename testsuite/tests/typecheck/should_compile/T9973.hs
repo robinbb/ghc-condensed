@@ -13,7 +13,7 @@ import Prelude (undefined)
 duplicateDecl :: (Eq t) => t -> IO ()
 -- #9973 was a bogus "redundant constraint" here
 duplicateDecl sigs
- = do { newSpan <- return typeSig
+ = do { _ <- return typeSig
 
          -- **** commenting out the next three lines causes the original warning to disappear
        ; let _rowOffset = case typeSig of {  _  -> 1 }

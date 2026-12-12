@@ -1842,7 +1842,7 @@ tcMethods _skol_info dfun_id clas tyvars dfun_ev_vars inst_tys
     -- See Note [Avoid inaccessible-code errors when deriving]
     unset_warnings_deriving :: TcM a -> TcM a
     unset_warnings_deriving
-      | is_derived = updLclEnv (setLclEnvReportInaccessible False)
+      | is_derived = updLclEnv (setLclEnvInDerivedCode True)
       | otherwise  = id
 
     hs_sig_fn = mkHsSigFun sigs
@@ -2015,10 +2015,14 @@ a lot of work for minimal gain, so we have opted not to go for this approach.
 
 Instead, we take the following approach:
 
-1. In tcMethods (which typechecks method bindings), clear the
-   tcl_report_inaccessible bit of the local environment for a derived
-   instance (setLclEnvReportInaccessible). The generated-code bit cannot
-   serve, since setSrcSpan resets it at every real span.
+1. In tcMethods (which typechecks method bindings), set the
+   tcl_in_derived_code bit of the local environment for a derived
+   instance (setLclEnvInDerivedCode). The generated-code bit cannot
+   serve, since setSrcSpan resets it at every real span. The renamer sets
+   the same bit in renameDeriv (GHC.Tc.Deriv), where it exempts the
+   derived code from the unused-pattern-variable error: a derived fmap
+   binds its function argument in every equation and uses it only in
+   those whose constructor mentions the last type variable.
 2. When creating Implications during typechecking, record this bit
    (in ic_warn_inaccessible) at the time of creation.
 3. After typechecking comes error reporting, where GHC must decide how to

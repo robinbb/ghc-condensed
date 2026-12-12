@@ -12,7 +12,7 @@ unionSetB :: Eq a => Set a -> Set a -> Set a
 unionSetB (s1 :: Set a) s2 = unionSets s1 s2
  where
    unionSets :: Eq a => Set a -> Set a -> Set a
-   unionSets a b = a
+   unionSets a _ = a
 
 
 {- In GHC 4.04 this gave the terrible message:

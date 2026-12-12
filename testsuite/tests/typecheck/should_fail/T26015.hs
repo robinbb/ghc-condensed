@@ -15,5 +15,5 @@ woo :: (a ~ Int) => Int -> F a
 woo = error "urk"
 
 f x = case x of
-         T1 y -> not (woo 3)
+         T1 _y -> not (woo 3)
          T2 -> True

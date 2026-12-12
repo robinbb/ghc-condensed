@@ -9,4 +9,4 @@ tripleStoreToRuleSet getAtom
  where
    makeTuple v = makeExpression v
    makeExpression :: _
-   makeExpression v = makeTuple getAtom
+   makeExpression _v = makeTuple getAtom

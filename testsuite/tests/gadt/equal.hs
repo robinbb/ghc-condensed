@@ -36,5 +36,5 @@ test (Rcon s1 x) (Rcon s2 y)
 test _ _ = Nothing
 
 f :: Equal a b -> a -> b -> b
-f Eq x y = x
+f Eq x _ = x
 

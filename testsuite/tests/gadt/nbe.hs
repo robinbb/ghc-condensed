@@ -63,14 +63,14 @@ eqV _ _ = False
 -- evaluation ------------------------------------------------------------------
 var :: Var g t -> g -> t
 var ZVar     (_,t) = t
-var (SVar x) (h,s) = var x h
+var (SVar x) (h,_) = var x h
 
 eval :: Exp g t -> g -> t
 eval (Var x)    g = var x g
 eval (Lam _ e)  g = \a -> eval e (g,a)
 eval (App e e') g = eval e g (eval e' g)
-eval (ETrue)    g = True
-eval (EFalse)   g = False
+eval (ETrue)    _ = True
+eval (EFalse)   _ = False
 eval (If c t e) g = if eval c g then eval t g else eval e g
 
 -- type inference --------------------------------------------------------------
@@ -81,14 +81,14 @@ data TyEnv g where
 infer :: TyEnv g -> Exp g t -> Ty t
 infer g (Var x)         = inferVar g x
 infer g (Lam t e)       = Arr t (infer (Cons t g) e)
-infer g (App e e')      = case infer g e of Arr _ t -> t
-infer g (ETrue)         = Bool
-infer g (EFalse)        = Bool
+infer g (App e _)      = case infer g e of Arr _ t -> t
+infer _ (ETrue)         = Bool
+infer _ (EFalse)        = Bool
 infer g (If _ e _)      = infer g e
 
 inferVar :: TyEnv g -> Var g t -> Ty t
-inferVar (Cons t h) (SVar x) = inferVar h x
-inferVar (Cons t h) (ZVar)   = t
+inferVar (Cons _ h) (SVar x) = inferVar h x
+inferVar (Cons t _) (ZVar)   = t
 inferVar _ _ = error "inferVar: unexpected arguments"
 
 -- tree monad ------------------------------------------------------------------

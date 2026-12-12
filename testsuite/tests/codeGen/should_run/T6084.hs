@@ -17,11 +17,11 @@ f g = g 3# 4.0# 6.9## ++ " World!"
 
 {-# NOINLINE p #-}
 p :: Int# -> Float# -> Double# -> String
-p i j k = "Hello"
+p _ _ _ = "Hello"
 
 {-# NOINLINE q #-}
 q :: Int# -> Int# -> Float# -> Double# -> String
-q _ i j k = "Hello"
+q _ _ _ _ = "Hello"
 
 {-# NOINLINE r #-}
 r :: Int# -> Float# -> Double# -> String

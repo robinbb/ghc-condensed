@@ -11,7 +11,7 @@ b :: Int
 b = 5
 
 b_unused_bind :: Int -> Int
-b_unused_bind x = 2
+b_unused_bind _ = 2
 
 b_missing_sig = ()
 

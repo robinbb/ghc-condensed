@@ -61,5 +61,5 @@ fmodify f =
 frunState :: FS s a -> s -> (a, s)
 frunState (Pure a)   s = (a, s)
 frunState (Get k)    s = frunState (k s) s
-frunState (Put s' k) s = frunState k s'
+frunState (Put s' k) _ = frunState k s'
 

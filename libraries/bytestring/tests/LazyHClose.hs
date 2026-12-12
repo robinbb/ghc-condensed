@@ -34,7 +34,7 @@ testSuite = withResource
     [ testProperty "Testing resource leaks for Strict.readFile" $ ioProperty $
       forM_ [1..n] $ const $ do
         fn <- fn'
-        r <- S.readFile fn
+        _ <- S.readFile fn
         appendFile fn "" -- will fail, if fn has not been closed yet
 
     , testProperty "Testing resource leaks for Lazy.readFile" $ ioProperty $

@@ -16,7 +16,7 @@ data HList a where
 
 eq :: HList a -> Bool
 eq x = case x of
-         HCons ms -> True
+         HCons _ -> True
 
 go (HCons x) = go x
 

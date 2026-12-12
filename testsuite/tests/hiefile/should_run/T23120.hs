@@ -27,7 +27,7 @@ point :: (Int,Int)
 point = (23,10)
 
 main = do
-  (df, hf) <- readTestHie "T23120.hie"
+  (_, hf) <- readTestHie "T23120.hie"
   let ast = fromMaybe (error "nothing") $ selectPoint hf point
       idents = sourcedNodeIdents $ sourcedNodeInfo ast
       names = rights $ Map.keys idents

@@ -14,7 +14,7 @@ break2 p (x:xs) = if p x then
                   else
                     let (b1,b2) = break2 p xs
                     in  (x : b1, b2)
-break2 p []     = ([],[])
+break2 _ []     = ([],[])
 
 surprise xs = b1 ++ "\n surprise " ++ b2
                where

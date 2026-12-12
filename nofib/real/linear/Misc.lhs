@@ -26,7 +26,7 @@ takeuntil :: (a ->Bool) -> [a] -> [a]
     {- A variant of takewhile and dropwhile. -}
 
 
-takeuntil p [] = []
+takeuntil _ [] = []
 takeuntil p (x:xs)
                   | p x = [x]
                   | otherwise  = x:(takeuntil p xs)
@@ -50,11 +50,11 @@ forceVec v =
 
 forceInt :: Int -> Bool
 forceInt 0 = True
-forceInt x = True
+forceInt _ = True
 
 forceFloat :: Float -> Bool
 forceFloat 0 = True
-forceFloat x = True
+forceFloat _ = True
 
 forceMat :: [[Float]] -> [[Float]]
 forceMat m = map forceVec m
@@ -86,7 +86,7 @@ mkrunitem :: [Char] -> [Char] -> Runitem
 mkrunitem output label = (output,label)
 
 run :: Runitem -> [Char]
-run (output,label)
+run (output,_)
    = "START" ++ output ++ "\n" ++ "END"
 
 \end{code}

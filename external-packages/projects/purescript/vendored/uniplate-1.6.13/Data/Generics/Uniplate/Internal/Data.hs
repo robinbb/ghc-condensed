@@ -124,7 +124,7 @@ readCacheFollower from@(DataBox kfrom vfrom) kto = inlinePerformIO $ do
 
 -- from which values, what can you reach
 readCacheHitMap :: DataBox -> Maybe HitMap
-readCacheHitMap from@(DataBox kfrom vfrom) = inlinePerformIO $ do
+readCacheHitMap from@(DataBox kfrom _) = inlinePerformIO $ do
     Cache hit _ <- readIORef cache
     case Map.lookup kfrom hit of
         Just _ -> return $ Just hit

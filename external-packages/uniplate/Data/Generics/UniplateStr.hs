@@ -80,7 +80,7 @@ universe :: Uniplate on => on -> [on]
 universe x = builder f
     where
         f cons nil = g cons nil (One x) nil
-        g cons nil Zero res = res
+        g _ _ Zero res = res
         g cons nil (One x) res = x `cons` g cons nil (fst $ uniplate x) res
         g cons nil (Two x y) res = g cons nil x (g cons nil y res)
 
@@ -93,8 +93,8 @@ children :: Uniplate on => on -> [on]
 children x = builder f
     where
         f cons nil = g cons nil (fst $ uniplate x) nil
-        g cons nil Zero res = res
-        g cons nil (One x) res = x `cons` res
+        g _ _ Zero res = res
+        g cons _ (One x) res = x `cons` res
         g cons nil (Two x y) res = g cons nil x (g cons nil y res)
 
 

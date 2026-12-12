@@ -16,7 +16,7 @@ class IxMonad m where
 data T a b c = T
 instance IxMonad T where
     return _ = T
-    m >>= f  = T
+    _ >>= _  = T
     fail _   = T
 
 testM :: T (a,b) b a

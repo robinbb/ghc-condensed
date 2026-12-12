@@ -64,7 +64,7 @@ min_degree old_rows = find_min init_counts [] [] []
 				then cli:rmd
 				else
 					case r of
-					(r1:r2:_) -> r:rmd
+					(_:_:_) -> r:rmd
 					_         -> rmd
 			)
 			where

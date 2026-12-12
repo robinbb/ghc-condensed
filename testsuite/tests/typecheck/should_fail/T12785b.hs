@@ -38,7 +38,7 @@ nest (Hide a `Branch` (nest . hmap nest -> Hide tr)) = Hide $ a `SBranchX` tr
 
 hmap :: (x -> y) -> HTree n x -> HTree n y
 hmap f (Point a) = Point (f a)
-hmap f Leaf = Leaf
+hmap _f Leaf = Leaf
 hmap f (a `Branch` tr) = f a `Branch` hmap (hmap f) tr
 
 type Payload :: forall x. forall (n :: Peano) -> HTree n x -> x

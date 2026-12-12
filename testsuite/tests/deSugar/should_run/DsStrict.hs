@@ -12,24 +12,24 @@ import System.IO (IO, putStrLn)
 
 import Debug.Trace
 
-f0 a = "fun"
-f0' ~a = "fun2"
+f0 _ = "fun"
+f0' ~_ = "fun2"
 
 f1 ~n =
   case n of
-    a -> "case"
+    _ -> "case"
 f1' ~n =
   case n of
-    ~a -> "case2"
+    ~_ -> "case2"
 
-f2 = \a -> "lambda"
-f2' = \ ~a -> "lambda2"
+f2 = \_ -> "lambda"
+f2' = \ ~_ -> "lambda2"
 
 newtype Age = MkAge Int
 
 f4, f4' :: Age -> String
-f4 (MkAge a) = "newtype"
-f4' ~(MkAge a) = "newtype2"
+f4 (MkAge _) = "newtype"
+f4' ~(MkAge _) = "newtype2"
 
 main :: IO ()
 main = mapM_ (\(what,f) -> putStrLn (f (v what))) fs

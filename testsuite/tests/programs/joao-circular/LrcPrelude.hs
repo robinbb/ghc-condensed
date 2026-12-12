@@ -53,7 +53,7 @@ lrc_map_single_update :: (Eq a , Ord a) => a -> b -> (MAP a b) -> (MAP a b)
 lrc_map_single_update a b (t,d)     = ((lrc_tree_insert a b t),d) 
 
 lrc_map_application :: (Eq a , Ord a) => a -> (MAP a b) -> b
-lrc_map_application a (Nil, b)                    = b
+lrc_map_application _ (Nil, b)                    = b
 lrc_map_application a ((Fork (b,c) l r),d)
       | a == b = c
       | a < b  = lrc_map_application a (l,d)
@@ -63,14 +63,14 @@ lrc_map_application _ _ = error "lrc_map_application: unexpected arguments"
 
 lrc_map_in :: (Eq a , Ord a) => a -> (MAP a b) -> Bool
 lrc_map_in _ (Nil, _)                             = False
-lrc_map_in a ((Fork (b,c) l r),d)
+lrc_map_in a ((Fork (b,_) l r),d)
       | a == b = True
       | a < b  = lrc_map_in a (l,d)
       | a > b  = lrc_map_in a (r,d)
 lrc_map_in _ _ = error "lrc_map_in: unexpected arguments"
 
 lrc_map_update :: (Eq a , Ord a) => (MAP a b) -> (MAP a b) -> (MAP a b)
-lrc_map_update e1 e2 = e1   -- XXXXXXXXXXXXXXXX
+lrc_map_update e1 _ = e1   -- XXXXXXXXXXXXXXXX
 
 
 lrc_string_index :: String -> Int -> Char
@@ -78,11 +78,11 @@ lrc_string_index s i = s!!i
 
 
 lrc_string_sub :: String -> Int -> Int -> String
-lrc_string_sub s i1 i2 = s
+lrc_string_sub s _ _ = s
 
-lrc_string_opensub s i = s
+lrc_string_opensub s _ = s
 
-lrc_strindex s c = 0
+lrc_strindex _ _ = 0
 
 repeatCHAR :: a -> Integer -> [a]
 repeatCHAR c i = replicate  (fromIntegral i) c

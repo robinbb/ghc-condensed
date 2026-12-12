@@ -93,7 +93,7 @@ initParticles nPart =
 			i <- [1..nPart],
 			xPos <- [nCellD * genRand (fromIntegral i/ nPartD)],
 			yPos <- [nCellD * genRand xPos]]
-	    xyVel = [(0.0,0.0) | i <- [1..nPart]]
+	    xyVel = [(0.0,0.0) | _ <- [1..nPart]]
 
 
 initPhi :: ParticleHeap -> Phi

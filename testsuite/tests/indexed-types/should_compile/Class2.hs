@@ -12,7 +12,7 @@ data instance T Int = TInt Int
 data U = U (T Int)
 
 instance Show a => Show (T a) where
-  showsPrec k t = showString "T"
+  showsPrec _ _ = showString "T"
 
 instance Show U where
   showsPrec k (U x) = showsPrec k x

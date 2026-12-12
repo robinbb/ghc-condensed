@@ -44,7 +44,7 @@ uniform x = RV [(1/fromIntegral (length x), y) | y <- x]
 
 testRVState1 :: RVState s Bool
 testRVState1
-  = do prize <- lift uniform [1,2,3]
+  = do _prize <- lift uniform [1,2,3]
        return False
 
 -- lift :: (MonadTrans t, Monad m) => m a -> t m a

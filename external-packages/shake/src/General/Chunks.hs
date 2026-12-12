@@ -65,7 +65,7 @@ usingWriteChunks cleanup Chunks{..} = do
     h <- allocate cleanup (takeMVar chunksHandle) (putMVar chunksHandle)
     chan <- newChan -- operations to perform on the file
     kick <- newEmptyMVar -- kicked whenever something is written
-    died <- newBarrier -- has the writing thread finished
+    _ <- newBarrier -- has the writing thread finished
 
     whenJust chunksFlush $ \flush ->
         allocateThread cleanup $ forever $ do

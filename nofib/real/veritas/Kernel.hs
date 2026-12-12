@@ -149,7 +149,7 @@ sigma _ = TM_Err "Malformed sigma (2)"
 
 {- Sigma introduction -}
 
-pair (TM tm1 tm2 sg1) (TM tm3 tm4 sg2) (TM tm7@(Binder Sigma dc tm5 _ _) tm6 sg3)
+pair (TM tm1 tm2 sg1) (TM tm3 tm4 sg2) (TM tm7@(Binder Sigma dc tm5 _ _) _ sg3)
 	= if eq_sgn sg1 sg2 && eq_sgn sg2 sg3 &&
 	       eq_trm tm2 (typ_of_dec dc) && eq_trm tm4 (subst_trm dc tm5 tm1)
 	    then
@@ -466,7 +466,7 @@ internal_Trm _ = error "internal_Trm: unexpected argument"
 
 {- Read a term in from the database -}
 
-restore_Trm s = TM_Err "restore_Trm unimplemented"
+restore_Trm _ = TM_Err "restore_Trm unimplemented"
 
 
 
@@ -558,7 +558,7 @@ internal_Sgn _ = error "internal_Sgn: unexpected argument"
 
 {- Restore a signature from the database -}
 
-restore_Sgn s = SG_Err "restore_Sgn unimplemented"
+restore_Sgn _ = SG_Err "restore_Sgn unimplemented"
 
 
 
@@ -609,7 +609,7 @@ make_data tmLL (TH tm sg)
 		   DC_Err "Malformed datatype (2)"
 	  where
 	  non_empty_thms = map gen_proof (filter is_base tmLL)
-	  wf_param sg1 (TM tm1 (Constant (Univ _) _ _) sg2)
+	  wf_param _ (TM tm1 (Constant (Univ _) _ _) _)
 		= eq_trm tm1 (Sym 0 0 [] []) || not (occurs 0 tm1)
 
 	  wf_param _ _ = False
@@ -686,7 +686,7 @@ internal_Dec _ = error "internal_Dec: unexpected argument"
 
 {- Restore a declaration from the database -}
 
-restore_Dec s = error "BadDeclaration"	-- ** exn NOT IMPLEMENTED YET
+restore_Dec _ = error "BadDeclaration"	-- ** exn NOT IMPLEMENTED YET
 
 
 
@@ -873,7 +873,7 @@ eta_rw _ _ = error "eta_rw: unexpected arguments"
 
 cond_true_rw (TH tm1 sg1) (TH tm2 sg2) i
 	= case select_trm tm2 i of
-	      (Cond dc tm3 tm4 _ _ ,dcL)
+	      (Cond dc tm3 _ _ _ ,dcL)
 		  -> if eq_sgn sg1 sg3 && eq_trm tm1 (typ_of_dec dc)
 			then
 		     	    TH (replace_trm tm2 (shift_trm [] (-1) tm3) i) sg1
@@ -893,7 +893,7 @@ cond_true_rw _ _ _ = error "cond_true_rw: unexpected arguments"
 
 cond_false_rw (TH tm1 sg1) (TH tm2 sg2) i
 	= case select_trm tm2 i of
-	      (Cond dc tm3 tm4 _ _ ,dcL)
+	      (Cond dc _ tm4 _ _ ,dcL)
 		  -> if eq_sgn sg1 sg3 &&
 		     	   eq_trm tm1 (Unary Not (typ_of_dec dc) [] [])
 			then
@@ -912,7 +912,7 @@ cond_false_rw _ _ _ = error "cond_false_rw: unexpected arguments"
 
 {- Substutution of equal terms -}
 
-subterm_rw (TH tm1 sg1) (TH (Binary' Eq' tm2 tm3 _ _) sg2) i
+subterm_rw (TH tm1 sg1) (TH (Binary' Eq' tm2 tm3 _ _) _) i
 	= if eq_sgn sg3 sg3 && eq_trm tm2 tm4
 	       then
 	    	   TH (replace_trm tm1 tm3 i) sg1
@@ -932,7 +932,7 @@ subterm_rw _ _ _ = TH_Err "subterm_rw: Invalid argument"
 
 injection (TH (Binary' Eq' tm1 tm2 _ _) sg)
 	= case (reduce_app tm1 [], reduce_app tm2 []) of
-		 (c1@(Const i j k _ _):tmL1 , c2@(Const _ _ _ _ _):tmL2)
+		 (c1@(Const i j _ _ _):tmL1 , c2@(Const _ _ _ _ _):tmL2)
 		     -> case extract_dc j (nth_dec i sg) of
 			   Data dcL _ _
 			       -> if length dcL < length tmL1 &&
@@ -968,7 +968,7 @@ injection _ = TH_Err "Invalid injection (4)"
 
 {- Induction over datatypes -}
 
-induction (TM tm@(Const i j 0 _ _) _  sg)
+induction (TM tm@(Const _ _ 0 _ _) _  sg)
 	= TH ind_axm sg
 	  where
 	  ind_axm = induction_trm sg tm
@@ -1085,7 +1085,7 @@ set_Thm_att _ _ _ = error "set_Thm_att: unexpected arguments"
 
 
 
-get_Thm_att (TH tm sg) iL
+get_Thm_att (TH tm _) iL
 	= get_trm_att tm iL
 get_Thm_att _ _ = error "get_Thm_att: unexpected arguments"
 
@@ -1095,7 +1095,7 @@ get_Thm_att _ _ = error "get_Thm_att: unexpected arguments"
 
 {- Restore a theorem from the database -}
 
-restore_Thm s = error "BadTheorem" -- ** exn
+restore_Thm _ = error "BadTheorem" -- ** exn
 
 
 
@@ -1105,7 +1105,7 @@ restore_Thm s = error "BadTheorem" -- ** exn
 
 internal_Thm (TH tm sg) = (tm,sg)
 
-internal_Thm (TH_Err mesg ) = error "add feed to itm via extra itrm ctr"
+internal_Thm (TH_Err _ ) = error "add feed to itm via extra itrm ctr"
 
 
 

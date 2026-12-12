@@ -122,7 +122,7 @@ copyFromPtr :: forall prim ty . (PrimMonad prim, PrimType ty)
             -> Offset ty                        -- ^ Start offset in the destination mutable block
             -> CountOf ty                       -- ^ Number of 'ty' elements
             -> prim ()
-copyFromPtr src@(Ptr src#) mb@(MutableBlock mba) ofs count
+copyFromPtr (Ptr src#) (MutableBlock mba) ofs count
     | end > sizeAsOffset arrSz = primOutOfBound OOB_MemCopy end arrSz
     | otherwise                = primitive $ \st -> (# copyAddrToByteArray# src# mba od# bytes# st, () #)
   where
@@ -141,7 +141,7 @@ copyToPtr :: forall ty prim . (PrimType ty, PrimMonad prim)
           -> Ptr ty                           -- ^ The destination address where the copy is going to start
           -> CountOf ty                       -- ^ The number of bytes
           -> prim ()
-copyToPtr mb@(MutableBlock mba) ofs dst@(Ptr dst#) count
+copyToPtr mb@(MutableBlock _) ofs (Ptr dst#) _
     | srcEnd > sizeAsOffset arrSz = primOutOfBound OOB_MemCopy srcEnd arrSz
     | otherwise                = do
         blk <- unsafeFreeze mb

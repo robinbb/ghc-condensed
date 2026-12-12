@@ -18,11 +18,11 @@ f g = g 3# 4.0# 5.0## 6.0# 6.9## ++ " World!"
 
 {-# NOINLINE p #-}
 p :: Int# -> Float# -> Double# -> Float# -> Double# -> String
-p i j k l m = "Hello"
+p _ _ _ _ _ = "Hello"
 
 {-# NOINLINE q #-}
 q :: Int# -> Int# -> Float# -> Double# -> Float# -> Double# -> String
-q _ i j k l m = "Hello " ++ show (F# l) ++ " " ++ show (D# m)
+q _ _ _ _ l m = "Hello " ++ show (F# l) ++ " " ++ show (D# m)
 
 {-# NOINLINE r #-}
 r :: Int# -> Float# -> Double# -> Float# -> Double# -> String

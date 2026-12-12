@@ -15,7 +15,7 @@ type Sequ =  HFix SequF
 
 mapSequF  :: forall s1 s2 . (forall b1 b2 . (b1 -> b2) -> (s1 b1 -> s2 b2))
                          -> (forall a1 a2 . (a1 -> a2) -> (SequF s1 a1 -> SequF s2 a2))
-mapSequF mapS mapA EmptyF     =  EmptyF
+mapSequF _ _ EmptyF     =  EmptyF
 mapSequF mapS mapA (ZeroF as) =  ZeroF (mapS (mapFork mapA) as)
 mapSequF mapS mapA (OneF a as)=  OneF (mapA a) (mapS (mapFork mapA) as)
 

@@ -32,7 +32,7 @@ data Result a r = Answer a | Reason r
 
 success a = Answer a
 
-succeeds (Answer a) = True
+succeeds (Answer _) = True
 succeeds _ = False
 
 answer (Answer a) = a

@@ -81,7 +81,7 @@ data Done = TrmDone Trm |
 
 show_option :: (String -> a) -> (b -> String) -> (Option b) -> a
 
-show_option xfn gfn NONE = xfn "None"
+show_option xfn _ NONE = xfn "None"
 
 show_option xfn gfn (SOME x) = xfn (gfn x)
 
@@ -134,11 +134,11 @@ remove_spaces i l = short' i l
 
 
 
-depth_print_tm i l sg tm = short 50 (unparse_trm sg l tm)
+depth_print_tm _ l sg tm = short 50 (unparse_trm sg l tm)
 
-depth_print_sg i l sg isg = short 50 (unparse_sgn sg l isg)
+depth_print_sg _ l sg isg = short 50 (unparse_sgn sg l isg)
 
-depth_print_dc i l sg dc = short 50 (unparse_dec sg l dc)
+depth_print_dc _ l sg dc = short 50 (unparse_dec sg l dc)
 
 
 
@@ -174,7 +174,7 @@ show_summary attL (Tree (Goal _ _ _ _ (DecSpec dc) _ sg _) _ dn _ _)
 
 show_goal :: Global_state -> (TREE GOAL b c) -> Xio_fn
 
-show_goal  gst t@(Tree (Goal tac args com uid obj rw _ lt) _ _ _ _)
+show_goal  gst t@(Tree (Goal tac args com uid obj rw _ _) _ _ _ _)
 	= show_node uid obj				     ...
 	  show_option x_set_tactic id tac                    ...
 	  show_option x_set_argument (maybe (error "head: empty list") NE.head . NE.nonEmpty) args		     ...
@@ -188,16 +188,16 @@ show_goal  gst t@(Tree (Goal tac args com uid obj rw _ lt) _ _ _ _)
 
 
 
-show_node uid (TrmSpec tm)
+show_node uid (TrmSpec _)
         = x_set_node ("Trm Node: " ++ uid)
 
-show_node uid (ThmSpec tm)
+show_node uid (ThmSpec _)
         = x_set_node ("Thm Node: " ++ uid)
 
-show_node uid (DecSpec dc)
+show_node uid (DecSpec _)
         = x_set_node ("Dec Node: " ++ uid)
 
-show_node uid (SgnSpec sg)
+show_node uid (SgnSpec _)
         = x_set_node ("Sgn Node: " ++ uid)
 
 
@@ -229,7 +229,7 @@ initialize dset thy styp spec NONE
         = get_tree dset thy styp spec NONE /./
 	  exp
 	  where
-          exp ( SOME (tr@(TreeSt t@(Tree goal goalL dn _ _) spine gst)))
+          exp ( SOME (tr@(TreeSt t@(Tree _ goalL _ _ _) _ gst)))
 		= show_goal gst t          ...
                   show_subgoals gst goalL  ./.
                   reTurn tr
@@ -249,7 +249,7 @@ get_tree dset thy styp spec errmesg
 	  where
 	  exp NONE = reTurn NONE
 
-          exp ( SOME [OutText ds, OutText ty, OutText sp, OutRadio st] )
+          exp ( SOME [OutText _, OutText _, OutText sp, OutRadio st] )
 		= parse_fn /.>/
 		  genuid   /./
 		  exp2
@@ -272,7 +272,7 @@ get_tree dset thy styp spec errmesg
 			= reTurn ( SOME tst )
 			  where
                           tst = TreeSt tr [] gst
-                  	  tr  = Tree gl [] NONE ( \ x y -> y ) NONE
+                  	  tr  = Tree gl [] NONE ( \ _ y -> y ) NONE
                   	  gl  = Goal NONE NONE NONE uid obj True sg lt
                   	  lt = [] --create_lookup_table isg
                   	  gst = ( 0 , [] , default_tag_tbl )
@@ -338,7 +338,7 @@ my_index :: Eq b => b -> [b] -> Int
 
 my_index s (s' : l) = if s == s' then 0 else 1 + my_index s l
 
-my_index s []        = 0
+my_index _ []        = 0
 
 
 default_ty = "empty"
@@ -357,14 +357,14 @@ default_ds = "default_ds not passed in yet"
 (******************************************************************************)
 -}
 
-update_state (TreeSt   ( Tree goal1 goalL1 dn1 _ _ ) spine1 gst1 )
-       (TreeSt t@( Tree goal2 goalL2 dn2 _ _ ) spine2 gst2 )
+update_state (TreeSt   ( Tree _ _ _ _ _ ) _ _ )
+       (TreeSt t@( Tree _ goalL2 _ _ _ ) _ gst2 )
 	= ((show_goal gst2 t)          ...
 	  (show_subgoals gst2 goalL2))
 
 
 
-my_quit current
+my_quit _
 	= x_form True form /./ exp
 	  where
 	  exp NONE       = reTurn False

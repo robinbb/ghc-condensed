@@ -13,4 +13,4 @@ f = unT
 
 test cs = f $ case cs of
                    [] -> T []
-                   (x:xs) -> T $ test cs
+                   (_:_) -> T $ test cs

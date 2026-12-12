@@ -20,4 +20,4 @@ t3 = Typed (Int -> Bool) even
 
 f1 (Typed a x) = x :: a
 f2 (Typed Int n) = n*2
-f3 (Typed ((->) w Bool) g) = not . g
+f3 (Typed ((->) _ Bool) g) = not . g

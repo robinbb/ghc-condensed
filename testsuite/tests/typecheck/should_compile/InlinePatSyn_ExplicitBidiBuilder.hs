@@ -7,7 +7,7 @@ import Prelude (fromInteger)
 import Prelude (Num((+)))
 
 -- Explicit bidirectional pattern
-pattern ExplicitPattern x <- x:xs where
+pattern ExplicitPattern x <- x:_ where
   ExplicitPattern x = [x]
 {-# INLINE ExplicitPattern #-}
 

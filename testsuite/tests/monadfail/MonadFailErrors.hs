@@ -22,35 +22,35 @@ import Data.Functor.Identity
 
 general :: Monad m => m a
 general = do
-    Just x <- undefined
+    Just _x <- undefined
     undefined
 
 
 
 general' :: MonadFail m => m a
 general' = do
-    Just x <- undefined
+    Just _x <- undefined
     undefined
 
 
 
 identity :: Identity a
 identity = do
-    Just x <- undefined
+    Just _x <- undefined
     undefined
 
 
 
 io :: IO a
 io = do
-    Just x <- undefined
+    Just _x <- undefined
     undefined
 
 
 
 reader :: r -> a
 reader = do
-    Just x <- undefined
+    Just _x <- undefined
     undefined
 
 
@@ -58,7 +58,7 @@ reader = do
 newtype Newtype a = Newtype a
 newtypeMatch :: Identity a
 newtypeMatch = do
-    Newtype x <- undefined
+    Newtype _x <- undefined
     undefined
 
 
@@ -66,7 +66,7 @@ newtypeMatch = do
 data Data a = Data a
 singleConMatch :: Identity a
 singleConMatch = do
-    Data x <- undefined
+    Data _x <- undefined
     undefined
 
 
@@ -78,20 +78,20 @@ instance Monad Maybe' where (>>=) = undefined
 instance MonadFail Maybe' where fail = undefined
 customFailable :: Maybe' a
 customFailable = do
-    Just x <- undefined
+    Just _x <- undefined
     undefined
 
 
 wildcardx, explicitlyIrrefutable, wildcard_, tuple :: Monad m => m a
 wildcardx = do
-    x <- undefined
+    _x <- undefined
     undefined
 explicitlyIrrefutable = do
-    ~(x:y) <- undefined
+    ~(_x:_) <- undefined
     undefined
 wildcard_ = do
     _ <- undefined
     undefined
 tuple = do
-    (a,b) <- undefined
+    (_a,_) <- undefined
     undefined

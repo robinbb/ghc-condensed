@@ -20,7 +20,7 @@ import Prelude (Num((+), (-)), error)
 import Control.Exception (IOException, catch)
 
 xreff :: Int -> [String] -> Table -> Int -> String -> String
-xreff cc exs stab lineno [] = display (foldl delete stab exs)
+xreff _ exs stab _ [] = display (foldl delete stab exs)
 xreff cc exs stab lineno ('\n':cs) = xreff cc exs stab (lineno+1) cs
 xreff cc exs stab lineno (c:cs) 
   = if (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') then
@@ -55,7 +55,7 @@ enter n (ABranch l k ns r) w
    if w > k then ABranch l k ns (enter n r w) else
                  ABranch l k (n:ns) r
 
-delete ALeaf w              = ALeaf
+delete ALeaf _              = ALeaf
 delete (ABranch l k ns r) w
  = if w < k then ABranch (delete l w) k ns r else
    if w > k then ABranch l k ns (delete r w) else
@@ -69,7 +69,7 @@ display_a ALeaf acc = acc
 display_a (ABranch l k ns r) acc
  = display_a l (dispLine k ns ++ display_a r acc)
 
-dispLine k [] = ""
+dispLine _ [] = ""
 dispLine k ns = k ++ ":" ++ dispNos ns ++ "\n"
 
 dispNos :: [Int] -> String
@@ -78,7 +78,7 @@ dispNos (n:ns) = ' ':(show n ++ dispNos ns)
 
 main = do
     input <- getContents
-    exceptions <- catch (readFile "exceptions") (\(e :: IOException) -> return "")
+    exceptions <- catch (readFile "exceptions") (\(_ :: IOException) -> return "")
     putStr (xref (lines exceptions) input)
 
 {- OLD 1.2:

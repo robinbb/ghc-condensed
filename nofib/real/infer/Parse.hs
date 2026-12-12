@@ -40,7 +40,7 @@ xP `consP` xsP  =  xP   `thenP` (\x ->
 elseP         :: Parse a x -> Parse a x -> Parse a x
 xP `elseP` yP =  \a -> xP a ++ yP a
 failP         :: Parse a x
-failP         =  \a -> []
+failP         =  \_ -> []
 guardP        :: Bool -> Parse a x -> Parse a x
 guardP b xP   =  if  b  then  xP  else  failP
 filterP       :: (x -> Bool) -> Parse a x -> Parse a x

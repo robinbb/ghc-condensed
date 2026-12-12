@@ -17,8 +17,8 @@ import Data.Int (Int)
 f :: (Int -> Int) -> Int
 {-# NOINLINE f #-}
 f g = g 4
-{-# RULES "f" forall w. f (\v->w) = w  #-}
+{-# RULES "f" forall w. f (\_->w) = w  #-}
 
 h1 = f (\v -> v)   -- Rule should not fire
 h2 = f id          -- Rule should not fire
-h3 = f (\v -> 3)   -- Rule should fire
+h3 = f (\_ -> 3)   -- Rule should fire

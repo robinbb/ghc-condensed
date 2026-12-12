@@ -21,7 +21,7 @@ foo Nothing = 'a'
 --  1^
 foo (Just c) | c == 'a' =  c
 -- 2^    3^
-foo x = 'b'
+foo _ = 'b'
 -- 4^
 
 p1,p2,p3,p4 :: (Int,Int)

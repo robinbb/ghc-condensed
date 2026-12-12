@@ -1,4 +1,4 @@
-T22478c.hs:17:36: error: [GHC-25897]
+T22478c.hs:17:37: error: [GHC-25897]
     • Couldn't match type ‘b’ with ‘a’
       Expected: T a
         Actual: T b
@@ -13,7 +13,7 @@ T22478c.hs:17:36: error: [GHC-25897]
     • In the expression: MkT @a
       In the expression: \ (MkT @a) -> MkT @a
       In an equation for ‘fShadowing’:
-          fShadowing (MkT @a) = \ (MkT @a) -> MkT @a
+          fShadowing (MkT @_a) = \ (MkT @a) -> MkT @a
     • Relevant bindings include
         fShadowing :: T a -> T b -> T a (bound at T22478c.hs:17:1)
 

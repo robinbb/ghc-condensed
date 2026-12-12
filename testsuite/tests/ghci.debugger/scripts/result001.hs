@@ -3,4 +3,4 @@ import Data.Bool (Bool(False, True))
 import Data.Function (id)
 f xs = case map id xs of
          [] -> True
-         x:xs -> False
+         _:_xs -> False

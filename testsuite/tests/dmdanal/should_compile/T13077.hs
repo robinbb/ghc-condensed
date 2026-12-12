@@ -6,7 +6,7 @@ data X = A | B | C
 
 data T = MkT !X Int# Int#
 
-f (MkT x 0# _) = True
+f (MkT _ 0# _) = True
 f (MkT x n  _)  = let v = case x of
                          A -> 1#
                          B -> 2#

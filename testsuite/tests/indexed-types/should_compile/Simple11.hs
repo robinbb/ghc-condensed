@@ -10,7 +10,7 @@ same :: a -> a -> a
 same = undefined
 
 mkf :: a -> F a
-mkf p = undefined
+mkf _ = undefined
 
 -- Works with explicit signature
 -- foo :: a -> a -> (F a, a)

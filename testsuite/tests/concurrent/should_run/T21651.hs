@@ -35,7 +35,7 @@ passTheParcel n = do
       write = fdWrite writefd
     mv <- newEmptyMVar
     tid <- forkIO $ let
-      loop = flip catch (\(x :: IOException) -> pure ()) $ forever $ do
+      loop = flip catch (\(_ :: IOException) -> pure ()) $ forever $ do
         threadWaitRead readfd
         (s, _) <- read
         threadWaitWrite writefd
@@ -75,7 +75,7 @@ nqueens :: Int -> Int
 nqueens nq = length (pargen 0 [])
  where
     safe :: Int -> Int -> [Int] -> Bool
-    safe x d []    = True
+    safe _ _ []    = True
     safe x d (q:l) = x /= q && x /= q+d && x /= q-d && safe x (d+1) l
 
     gen :: [[Int]] -> [[Int]]

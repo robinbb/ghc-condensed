@@ -65,10 +65,10 @@ cdraw depth q = (wordy (3:w:(cout (0,0) w q [])) )
     w = 2 ^ (depth::Int)
 
 cout :: (Int,Int) -> Int -> Quad -> [Int] -> [Int]
-cout xy w       (Q_Empty  ) = \ints -> ints
+cout _ _       (Q_Empty  ) = \ints -> ints
 cout xy w       (Q_Full a ) = \ints -> (coutlines xy w a) ints
 -- cout xy@(x,y) w (Q_Sub a l) = (coutlines xy w a) . e . f . g . h
-cout (x,y) w (Q_Sub a l) = e . f . g . h
+cout (x,y) w (Q_Sub _ l) = e . f . g . h
   where
     (l0, ll1) = case l of { l0:ll1 -> (l0, ll1); _ -> error "cout: unexpected value" }   ; (l1, ll2) = case ll1 of { l1:ll2 -> (l1, ll2); _ -> error "cout: unexpected value" }
     (l2, ll3) = case ll2 of { l2:ll3 -> (l2, ll3); _ -> error "cout: unexpected value" } ; l3 = case ll3 of { l3:_ -> l3; _ -> error "cout: unexpected value" }
@@ -93,10 +93,10 @@ draw depth q = (wordy (0:w:w:(out (0,0) w q [])) )
     w = 2 ^ (depth::Int)
 
 out :: (Int,Int) -> Int -> Quad -> [Int] -> [Int]
-out xy w       (Q_Empty  ) = \ints -> ints
+out _ _       (Q_Empty  ) = \ints -> ints
 out xy w       (Q_Full a ) = \ints -> (outlines xy w a) ints
 -- out xy@(x,y) w (Q_Sub a l) = (outlines xy w a) . e . f . g . h
-out (x,y) w (Q_Sub a l) = e . f . g . h
+out (x,y) w (Q_Sub _ l) = e . f . g . h
   where
     (l0, ll1) = case l of { l0:ll1 -> (l0, ll1); _ -> error "out: unexpected value" }   ; (l1, ll2) = case ll1 of { l1:ll2 -> (l1, ll2); _ -> error "out: unexpected value" }
     (l2, ll3) = case ll2 of { l2:ll3 -> (l2, ll3); _ -> error "out: unexpected value" } ; l3 = case ll3 of { l3:_ -> l3; _ -> error "out: unexpected value" }
@@ -111,7 +111,7 @@ outlines :: (Int,Int) -> Int -> Color -> [Int] -> [Int]
 outlines (x,y) l s = \n -> x:y:l:l:(shade s):n
 
 shade :: Color -> Int
-shade (RGB r g b) = round ((sqrt r)*255)
+shade (RGB r _ _) = round ((sqrt r)*255)
 
 -- and (<256) (wordy x) = True
 

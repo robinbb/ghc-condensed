@@ -216,7 +216,7 @@ main = do
     A a <- IO $ \s ->
         case freezeArray# ma 0# 0# s of
             (# s1, x #) -> (# s1, A x #)
-    MBA mba <- IO $ \s ->
+    MBA _ <- IO $ \s ->
         case newByteArray# 0# s of
             (# s1, x #) -> (# s1, MBA x #)
     BA ba <- IO $ \s ->

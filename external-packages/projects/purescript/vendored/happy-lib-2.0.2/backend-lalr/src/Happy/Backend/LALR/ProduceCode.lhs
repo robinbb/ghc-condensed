@@ -277,7 +277,8 @@ happyMonadReduce to get polymorphic recursion.  Sigh.
 >     | is_monad_prod && (use_monad || imported_identity')
 >       = mkReductionHdr (showInt lt) monad_reduce
 >       . char '(' . interleave (" `HappyStk`\n" ++ indentStr) tokPatterns
->       . str "happyRest) tk\n" . indent . str " = happyThen ("
+>       . str "_) " . (if monad_pass_token then str "tk" else str "_") . str "\n"
+>       . indent . str " = happyThen ("
 >       . str "("
 >       . tokLets (char '(' . str code' . char ')')
 >       . str ")"
@@ -338,7 +339,8 @@ happyMonadReduce to get polymorphic recursion.  Sigh.
 >               reductionFun = str "happyReduction_" . shows i
 >
 >               tokPatterns
->                | coerce = reverse (map mkDummyVar [1 .. length toks])
+>                | coerce = reverse [ if n `elem` vars_used then mkDummyVar n else char '_'
+>                                   | n <- [1 .. length toks] ]
 >                | otherwise = reverse (zipWith tokPattern [1..] toks)
 >
 >               tokPattern n _ | n `notElem` vars_used = char '_'
@@ -455,7 +457,7 @@ the left hand side of '@'.
 
 >         removeDollarDollar xs = case mapDollarDollar xs of
 >                                  Nothing -> xs
->                                  Just fn -> fn "happy_dollar_dollar"
+>                                  Just fn -> fn "_happy_dollar_dollar"
 
 >    mkHappyTerminalVar :: Int -> Int -> String -> String
 >    mkHappyTerminalVar i t =
@@ -695,7 +697,7 @@ MonadStuff:
 >                  str "happyThen1 m k tks = (" . str monad_then
 >                . str ") m (\\a -> k a tks)\n"
 >                . str "happyReturn1 :: " . pcont . str " => a -> b -> " . pty . str " a\n"
->                . str "happyReturn1 = \\a tks -> " . brack monad_return
+>                . str "happyReturn1 = \\a _ -> " . brack monad_return
 >                . str " a\n"
 >                . str "happyError' :: " . str monad_context . str " => (["
 >                . token

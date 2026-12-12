@@ -7,15 +7,15 @@ str = "defg"
 main :: IO ()
 main = do
     case "abc" of
-        (x:y:xs) -> putStrLn xs
+        (_x:_:xs) -> putStrLn xs
     case "" of
         [] -> putStrLn "x"
     case "ab" of
-        (x:y:[]) -> putStrLn "z"
+        (_x:_:[]) -> putStrLn "z"
     case str of
-        (x:xs) -> putStrLn xs
+        (_x:xs) -> putStrLn xs
         _ -> error "main: unexpected value"
     case "\0abc" of
-        (x:xs) -> putStrLn xs
+        (_x:xs) -> putStrLn xs
     case "zażółćz" of
-        (x:xs) -> putStrLn xs
+        (_x:xs) -> putStrLn xs

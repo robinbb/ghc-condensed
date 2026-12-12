@@ -45,10 +45,10 @@ Produce a file of parser information, useful for debugging the parser.
 >		 , lookupProdNo = lookupProd
 >		 , lookupProdsOfName = lookupProdNos
 >		 , non_terminals = nonterms
->		 , terminals = terms
+>		 , terminals = _
 >                , token_names = env
->		 , eof_term = eof
->		 , first_term = fst_term
+>		 , eof_term = _
+>		 , first_term = _
 >		 })
 >	 action goto tokens conflictArray filename unused_rules unused_terminals
 > 	= (showHeader
@@ -71,7 +71,7 @@ Produce a file of parser information, useful for debugging the parser.
 >	. foldr (.) id (map showConflictsState (assocs conflictArray))
 >	. str "\n"
 
->   showConflictsState (state, (0,0)) = id
+>   showConflictsState (_, (0,0)) = id
 >   showConflictsState (state, (sr,rr))
 >   	= str "state "
 >	. shows state
@@ -108,7 +108,7 @@ Produce a file of parser information, useful for debugging the parser.
 >	. interleave "\n" (zipWith showProduction prods [ 0 :: Int .. ])
 >	. str "\n"
 
->   showProduction (nt, toks, sem, prec) i
+>   showProduction (nt, toks, _, _) i
 > 	= ljuststr 50 (
 >	  str "\t"
 >	. showName nt
@@ -143,7 +143,7 @@ Produce a file of parser information, useful for debugging the parser.
 >		(nt, toks, _, _) = lookupProd rule
 >		(beforeDot, afterDot) = splitAt dot toks
 
->   showAction (t, LR'Fail)
+>   showAction (_, LR'Fail)
 >   	= id
 >   showAction (t, act)
 >   	= str "\t"
@@ -169,7 +169,7 @@ Produce a file of parser information, useful for debugging the parser.
 >		 (nub (filter (/= a) as)))
 >   showAction' _ = error "showAction': unexpected argument"
 
->   showGoto (nt, NoGoto)
+>   showGoto (_, NoGoto)
 >   	= id
 >   showGoto (nt, Goto n)
 >   	= str "\t"

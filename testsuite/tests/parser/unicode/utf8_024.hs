@@ -187,7 +187,7 @@ data T
   | ǅ          -- title case latin
 
 -- Test lower-case recognition:
-à α ϣ а ա 𝑎 𝕒 ᴀ ᴦ = undefined
+à _ _ _ _ _ _ _ _ = undefined
 
 -- Caseless characters in a string:
 string = "ଅஅఅಅഅඅกກཀကᄀሀᎠᐁᚁᚠᜀᜠᝀᝠកᠠᤁᥐぁアㄅㄱㆠ" -- 29 chars

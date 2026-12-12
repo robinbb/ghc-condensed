@@ -6,4 +6,4 @@ import Prelude (fromInteger, fromRational, negate)
 
 import Prelude (map, undefined)
 
-foo (Map k v) = undefined
+foo (Map _ _) = undefined

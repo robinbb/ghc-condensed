@@ -54,4 +54,4 @@ dcomp :: forall (a :: Type)
       -> Sing g
       -> Sing x
       -> c @@ ('Proxy :: Proxy x) @@ (g @@ ('Proxy :: Proxy x))
-dcomp f g x = applySing f Proxy Proxy
+dcomp f _g _x = applySing f Proxy Proxy

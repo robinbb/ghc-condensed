@@ -6,7 +6,7 @@ import Data.Int (Int)
 import Prelude (error, seq)
 
 f :: Int -> Int -> Int
-f x = error "blah"
+f _x = error "blah"
 
 g :: (Int -> Int -> Int) -> (Int -> Int -> Int)
 g f = f

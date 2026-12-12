@@ -61,8 +61,8 @@ unify (Struct a ts) (Struct b ss) = [ u | a==b, u<-listUnify ts ss ]
 
 listUnify :: [Term] -> [Term] -> [Subst]
 listUnify []     []     = [nullSubst]
-listUnify []     (r:rs) = []
-listUnify (t:ts) []     = []
+listUnify []     (_:_) = []
+listUnify (_:_) []     = []
 listUnify (t:ts) (r:rs) = [ u2 @@ u1 | u1<-unify t r,
                                        u2<-listUnify (map (apply u1) ts)
                                                      (map (apply u1) rs) ]

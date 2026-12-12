@@ -109,12 +109,12 @@ memoryQueryCold acidState event
 
 -- | This is a nop with the memory backend.
 createMemoryCheckpoint :: MemoryState st -> IO ()
-createMemoryCheckpoint acidState
+createMemoryCheckpoint _
     = return ()
 
 -- | This is a nop with the memory backend.
 createMemoryArchive :: MemoryState st -> IO ()
-createMemoryArchive acidState
+createMemoryArchive _
     = return ()
 
 -- | Close an AcidState and associated logs.

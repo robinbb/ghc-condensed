@@ -85,7 +85,7 @@ happyReduce_3 = happySpecReduce_1 3 reduction where {
   reduction
         (HappyTerminal (TokenInt happy_var_1))
          =  HappyAbsSyn3
-                 (\p -> happy_var_1);
+                 (\_ -> happy_var_1);
   reduction _  = notHappyAtAll }
 
 happyNewToken action sts stk [] =
@@ -94,13 +94,13 @@ happyNewToken action sts stk [] =
 happyNewToken action sts stk (tk:tks) =
         let cont i = action i i tk (HappyState action) sts stk tks in
         case tk of {
-        TokenInt happy_dollar_dollar -> cont 4;
+        TokenInt _ -> cont 4;
         TokenEq -> cont 5;
-        TokenVar happy_dollar_dollar -> cont 6;
+        TokenVar _ -> cont 6;
         }
 
 happyThen = \m k -> k m
-happyReturn = \a tks -> a
+happyReturn = \a _ -> a
 myparser = happyParse
 
 
@@ -147,8 +147,8 @@ newtype HappyState b c = HappyState
 -----------------------------------------------------------------------------
 -- Accepting the parse
 
-happyAccept j tk st sts [ HappyAbsSyn1 ans ] = happyReturn ans
-happyAccept j tk st sts _                    = notHappyAtAll
+happyAccept _ _ _ _ [ HappyAbsSyn1 ans ] = happyReturn ans
+happyAccept _ _ _ _ _                    = notHappyAtAll
 
 -----------------------------------------------------------------------------
 -- Shifting a token
@@ -157,7 +157,7 @@ happyShift new_state (-1) tk st sts stk@(HappyErrorToken i : _) =
 --     _trace "shifting the error token" $
      new_state i i tk (HappyState new_state) (st:sts) stk
 
-happyShift new_state i tk st sts stk =
+happyShift new_state _ tk st sts stk =
      happyNewToken new_state (st:sts) (HappyTerminal tk:stk)
 
 -----------------------------------------------------------------------------
@@ -168,28 +168,28 @@ happyShift new_state i tk st sts stk =
 -- don't allow reductions when we're in error recovery, because this can
 -- lead to an infinite loop.
 
-happySpecReduce_0 i fn (-1) tk _ sts stk
+happySpecReduce_0 _ _ (-1) tk _ sts stk
      = case sts of
         st@(HappyState action):sts -> action (-1) (-1) tk st sts stk
         _ -> happyError
 happySpecReduce_0 i fn j tk st@(HappyState action) sts stk
      = action i j tk st (st:sts) (fn : stk)
 
-happySpecReduce_1 i fn (-1) tk _ (st@(HappyState action):sts) stk
+happySpecReduce_1 _ _ (-1) tk _ (st@(HappyState action):sts) stk
      = action (-1) (-1) tk st sts stk
 happySpecReduce_1 i fn j tk _ sts@(st@(HappyState action):_) (v1:stk')
      = action i j tk st sts (fn v1 : stk')
 happySpecReduce_1 _ _ _ _ _ _ _
      = notHappyAtAll
 
-happySpecReduce_2 i fn (-1) tk _ (st@(HappyState action):sts) stk
+happySpecReduce_2 _ _ (-1) tk _ (st@(HappyState action):sts) stk
      = action (-1) (-1) tk st sts stk
 happySpecReduce_2 i fn j tk _ (_:sts@(st@(HappyState action):_)) (v1:v2:stk')
      = action i j tk st sts (fn v1 v2 : stk')
 happySpecReduce_2 _ _ _ _ _ _ _
      = notHappyAtAll
 
-happySpecReduce_3 i fn (-1) tk _ (st@(HappyState action):sts) stk
+happySpecReduce_3 _ _ (-1) tk _ (st@(HappyState action):sts) stk
      = action (-1) (-1) tk st sts stk
 happySpecReduce_3 i fn j tk _ (_:_:sts@(st@(HappyState action):_))
         (v1:v2:v3:stk')
@@ -197,12 +197,12 @@ happySpecReduce_3 i fn j tk _ (_:_:sts@(st@(HappyState action):_))
 happySpecReduce_3 _ _ _ _ _ _ _
      = notHappyAtAll
 
-happyReduce k i fn (-1) tk _ (st@(HappyState action):sts) stk
+happyReduce _ _ _ (-1) tk _ (st@(HappyState action):sts) stk
      = action (-1) (-1) tk st sts stk
 happyReduce k i fn j tk st sts stk = action i j tk st' sts' (fn stk)
        where (sts', st', action) = case drop (k::Int) (st:sts) of { sts'@(st'@(HappyState action):_) -> (sts', st', action); _ -> error "happyReduce: unexpected value" }
 
-happyMonadReduce k i c fn (-1) tk _ sts stk
+happyMonadReduce _ _ _ _ (-1) tk _ sts stk
       = case sts of
              (st@(HappyState action):sts) -> action (-1) (-1) tk st sts stk
              [] -> happyError
@@ -214,7 +214,7 @@ happyMonadReduce k i c fn j tk st sts stk =
 -----------------------------------------------------------------------------
 -- Moving to a new state after a reduction
 
-happyGoto action j tk st = action j j tk (HappyState action)
+happyGoto action j tk _ = action j j tk (HappyState action)
 
 -----------------------------------------------------------------------------
 -- Error recovery (-1 is the error token)
@@ -223,10 +223,10 @@ happyGoto action j tk st = action j j tk (HappyState action)
 {-# NOINLINE happyFail #-}
 -- NOINLINE else GHC diverges with the contravariant data type bug
 -- See test simplCore/should_compile/simpl012
-happyFail  (-1) tk st' [] stk = happyError
+happyFail  (-1) _ _ [] _ = happyError
 
 -- discard a state
-happyFail  (-1) tk st' (st@(HappyState action):sts) stk =
+happyFail  (-1) tk _ (st@(HappyState action):sts) stk =
 --      _trace "discarding state" $
         action (-1) (-1) tk st sts stk
 

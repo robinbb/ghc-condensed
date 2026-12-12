@@ -12,13 +12,13 @@ class (Eq' a) => Ord' a where
  lt :: a -> a -> Bool
 
 instance Eq' Int where
- doubleeq x y = True
+ doubleeq _ _ = True
 
 instance (Eq' a) => Eq' [a] where
- doubleeq x y = True
+ doubleeq _ _ = True
 
 instance Ord' Int where
- lt x y = True
+ lt _ _ = True
 
 {-
 class (Ord a) => Ix a where

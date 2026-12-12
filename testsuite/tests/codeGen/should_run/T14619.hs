@@ -33,7 +33,7 @@ absf (x, y, z) (x', y', z') = x*x' +y*y'+z*z'
 
 {-# NOINLINE sphereIntersection #-}
 sphereIntersection :: V3 -> V3 -> (V3)
-sphereIntersection orig dir@(_, _, dirz)
+sphereIntersection orig dir@(_, _, _)
   | b < 0  = undefined
   | t1   > 0  = dir
   | t1   < 0  = orig

@@ -25,7 +25,7 @@ f x = case g x of {
       case g x of {
         2# -> z ; _ ->
 
-      case g (x +# 2#) of { z1 ->
+      case g (x +# 2#) of { _ ->
 
       case g x of {
         3# -> 4#;  _ -> case g x of {

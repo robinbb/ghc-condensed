@@ -7,12 +7,12 @@ import Prelude
 one :: a
 one = one
 
-head (x:xs) = x
+head (x:_) = x
 head _ = error "head: unexpected argument"
 
 bottom xs = head xs
 
-absIf a b c = a
+absIf a _ _ = a
 
 absAnd a b = head [a,b]
 
@@ -31,12 +31,12 @@ g_rec g0 g1 x y z p
               (g0 (s_1_0 y) one one (absAnd (s_3_1 p) one)) 
               (g1 (s_3_2 z) (s_3_1 z) one (absAnd (s_3_2 p) one))))
 
-s_2_0 (v0,v1)   = v0
-s_2_1 (v0,v1)   = v1
+s_2_0 (v0,_)   = v0
+s_2_1 (_,v1)   = v1
 s_1_0 v0  = v0
-s_3_0 (v0,v1,v2)   = v0
-s_3_1 (v0,v1,v2)   = v1
-s_3_2 (v0,v1,v2)   = v2
+s_3_0 (v0,_,_)   = v0
+s_3_1 (_,v1,_)   = v1
+s_3_2 (_,_,v2)   = v2
 
 fac n a = fac_rec fac_rec4 n a
 

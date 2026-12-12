@@ -12,7 +12,7 @@ import Prelude (Num((+), (-)), seq)
 import Debug.Trace
 
 foo :: (a,b) -> a
-foo (x,y) = x
+foo (x,_) = x
 {-# NOINLINE foo #-}
 
 wwMe :: Int -> (Int,Int) -> (Int, Int)
@@ -26,7 +26,7 @@ wwMe 0 p =
        -- is preserved.
        (b + a, a + b)
 
-wwMe n p = wwMe (n-1) (0,0)
+wwMe n _ = wwMe (n-1) (0,0)
     -- ^ Make it recursive, so that it is attractive to worker-wrapper
 
 go :: Int -> IO ()

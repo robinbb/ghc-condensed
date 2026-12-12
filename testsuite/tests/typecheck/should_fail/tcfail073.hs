@@ -8,5 +8,5 @@ f :: (Eq a) => (a,a) -> (a,a) -> Bool
 f x y = x == y
 
 instance Eq a => Eq (a,b) where
-    (m,n) == (o,p) = m == o
+    (m,_) == (o,_) = m == o
 

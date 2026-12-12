@@ -73,14 +73,14 @@ newtype VST m si so v = VST{runVST:: si -> m (so,v)}
 
 instance Prelude.Monad m => Monadish (VST m) where
   return x = VST (\si -> Prelude.return (si,x))
-  fail x   = VST (\si -> Prelude.fail x)
+  fail x   = VST (\_ -> Prelude.fail x)
   m >>= f  = VST (\si -> (Prelude.>>=) (runVST m si)
                                        (\ (sm,x) -> runVST (f x) sm))
 
 vsget :: Prelude.Monad m => VST m si si si
 vsget = VST (\si -> Prelude.return (si,si))
 vsput :: Prelude.Monad m => so -> VST m si so ()
-vsput x = VST (\si -> Prelude.return (x,()))
+vsput x = VST (\_ -> Prelude.return (x,()))
 
 
 -- Repeat test1 via VST: the type of the state is the same

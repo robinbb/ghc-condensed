@@ -43,7 +43,7 @@ type TreeMonad m = StateT (TreeState m) m
 type TreeIO = TreeMonad IO
 
 virtualTreeMonad :: (Functor m, Monad m) => TreeMonad m a -> Tree m -> m  (a, Tree m)  
-virtualTreeMonad action t = undefined
+virtualTreeMonad _ _ = undefined
 
 applyToState :: forall p m x y. (Apply p, ApplyMonadTrans m (ApplyState p))
              => p x y -> (ApplyState p) m -> m ((ApplyState p) m)  

@@ -82,7 +82,7 @@ line characters in \prog{s}.
 \begin{haskell}
 
 > split_str :: Int -> String -> String
-> split_str n ""  =  ""
+> split_str _ ""  =  ""
 > split_str n s   =  start ++ next ++ "\n"
 >                    ++ split_str n (dropWhile isSpace rest)
 >                    where
@@ -101,6 +101,6 @@ line characters in \prog{s}.
 \begin{haskell}
 
 > finish :: Cont
-> finish e  = return ()
+> finish _  = return ()
 
 \end{haskell}

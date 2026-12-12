@@ -107,7 +107,7 @@ replace' rl x 0 (_ : l) = Ok ( rl ++ (x : l))
 
 replace' rl x i (y : l) = replace' (rl <: y) x (i-1) l
 
-replace' _ x i l = Bad " Match"
+replace' _ _ _ _ = Bad " Match"
 
 
 
@@ -159,7 +159,7 @@ mk_incomplete (Tree x trL _ vf tropt)
 
 
 
-top (tr_st@(TreeSt _ (_:_) gst))
+top (tr_st@(TreeSt _ (_:_) _))
 	= up tr_st ||| top
 
 top tr_st = Ok tr_st
@@ -177,7 +177,7 @@ search_tree p f t@(Tree _ l _ _ _) il
 
 
 
-search_sub_tree p f [] _ _ = []
+search_sub_tree _ _ [] _ _ = []
 
 search_sub_tree p f (t:l) i il
 	= search_tree p f t (i:il) ++ search_sub_tree p f l (i+1) il

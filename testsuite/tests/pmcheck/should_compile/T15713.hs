@@ -18,7 +18,7 @@ instance IsString Expr where
   fromString = Var . fromString
 
 go = \case
-  App ( App ( App "refWithFile" identM ) filenameM) exceptionMayM -> Just 2
-  App ( App "and" a ) b -> Just 3
-  App ( App "or" a ) b -> Just 4
+  App ( App ( App "refWithFile" _ ) _) _ -> Just 2
+  App ( App "and" _ ) _ -> Just 3
+  App ( App "or" _ ) _ -> Just 4
   _ -> Nothing

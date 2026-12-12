@@ -15,7 +15,7 @@ infix  4 `MkFoo`
 data Foo = MkFoo Int | Float :==> Double
 
 f :: a -> b -> a
-x `f` y = x
+x `f` _ = x
 
 (\\\) :: (Eq a) => [a] -> [a] -> [a]
-(\\\) xs ys =  xs
+(\\\) xs _ =  xs

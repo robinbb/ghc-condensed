@@ -18,5 +18,5 @@ class (B d,C d) => D d where
  p7 :: d -> d
 
 instance D [a] where
- p7 l = []
+ p7 _ = []
 

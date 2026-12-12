@@ -106,9 +106,9 @@ step st@(State{ stack = stack, code = (TString s):cs })
     = return (st { stack = (VString s):stack,  code = cs })
 
 -- Rule 2: Name binding
-step st@(State{ env = env, stack = (v:stack), code = (TBind id):cs }) =
+step (State{ env = env, stack = (v:stack), code = (TBind id):cs }) =
   return (State { env = extendEnv env id v, stack = stack,  code = cs })
-step st@(State{ env = env, stack = [], code = (TBind id):cs }) =
+step (State{ env = _, stack = [], code = (TBind _):_ }) =
   err "Attempt to bind the top of an empty stack"
 
 -- Rule 3: Name lookup
@@ -122,13 +122,13 @@ step st@(State{ env = env, stack = stack, code = (TBody body):cs }) =
   return (st { stack = (VClosure env body):stack, code = cs })
 
 -- Rule 5: Application
-step st@(State{ env = env, stack = (VClosure env' code'):stack, code = TApply:cs }) =
+step st@(State{ env = _, stack = (VClosure env' code'):stack, code = TApply:cs }) =
   do { stk <- eval (State {env = env', stack = stack, code = code'})
      ; return (st { stack = stk, code = cs })
      }
-step st@(State{ env = env, stack = [], code = TApply:cs }) =
+step (State{ env = _, stack = [], code = TApply:_ }) =
   err "Application with an empty stack"
-step st@(State{ env = env, stack = _:_, code = TApply:cs }) =
+step (State{ env = _, stack = _:_, code = TApply:_ }) =
   err "Application of a non-closure"
 
 -- Rule 6: Arrays
@@ -140,19 +140,19 @@ step st@(State{ env = env, stack = stack, code = TArray code':cs }) =
      }
 
 -- Rule 7 & 8: If statement
-step st@(State{ env = env, stack = (VClosure e2 c2):(VClosure e1 c1):(VBool True):stack, code = TIf:cs }) =
+step st@(State{ env = _, stack = (VClosure _ _):(VClosure e1 c1):(VBool True):stack, code = TIf:cs }) =
   do { stk <- eval (State {env = e1, stack = stack, code = c1})
      ; return (st { stack = stk, code = cs })
      }
-step st@(State{ env = env, stack = (VClosure e2 c2):(VClosure e1 c1):(VBool False):stack, code = TIf:cs }) =
+step st@(State{ env = _, stack = (VClosure e2 c2):(VClosure _ _):(VBool False):stack, code = TIf:cs }) =
   do { stk <- eval (State {env = e2, stack = stack, code = c2})
      ; return (st { stack = stk, code = cs })
      }
-step st@(State{ env = env, stack = _, code = TIf:cs }) =
+step (State{ env = _, stack = _, code = TIf:_ }) =
   err "Incorrect use of if (bad and/or inappropriate values on the stack)"
 
 -- Rule 9: Operators
-step st@(State{ env = env, stack = stack, code = (TOp op):cs }) =
+step st@(State{ env = _, stack = stack, code = (TOp op):cs }) =
   do { stk <- doOp (opFnTable ! op) op stack
      ; return (st { stack = stk, code = cs })
      }
@@ -303,7 +303,7 @@ absapply :: Env -> Code -> Stack -> Maybe Stack
 absapply env code stk =
      case runAbs (eval (State env stk code)) 100 of
        AbsState stk _ -> Just stk
-       AbsFail m      -> Nothing
+       AbsFail _      -> Nothing
 
 newtype Abs a   = Abs { runAbs :: Int -> AbsState a }
 data AbsState a = AbsState a !Int
@@ -323,7 +323,7 @@ instance Monad Abs where
     return       = pure
 
 instance MonadFail Abs where
-    fail s       = Abs (\ n -> AbsFail s)
+    fail s       = Abs (\ _ -> AbsFail s)
 
 instance MonadEval Abs where
   doOp = doAbsOp
@@ -343,7 +343,7 @@ doAbsOp _ op _ = err ("operator not understood (" ++ show op ++ ")")
 -- Driver
 
 mainEval :: Code -> IO ()
-mainEval prog = do { stk <- eval (State emptyEnv [] prog)
+mainEval prog = do { _ <- eval (State emptyEnv [] prog)
                    ; return ()
                    }
 {-

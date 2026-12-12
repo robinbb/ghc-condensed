@@ -59,12 +59,12 @@ labelTree t  = label t `startingWith` 0
 
 ltGraph                :: GenTree (Label,a) -> LabGraph a
 ltGraph (Node (n,x) xs) = (n, x, map labelOf xs) : concat (map ltGraph xs)
-                          where labelOf (Node (n,x) xs) = n
+                          where labelOf (Node (n,_) _) = n
 
 -- Build tree from labelled graph: -------------------------------------------
 
 unGraph              :: LabGraph a -> GenTree a
-unGraph ((n,x,cs):ts) = Node x (map (unGraph . find) cs)
+unGraph ((_,x,cs):ts) = Node x (map (unGraph . find) cs)
                         where find c = dropWhile (\(d,_,_) -> c/=d) ts
 unGraph _ = error "unGraph: unexpected argument"
 
@@ -119,7 +119,7 @@ cse  = findCommon . ltGraph . labelTree
 -- Pretty printers: ----------------------------------------------------------
 
 instance Show a => Show (GenTree a) where
-    showsPrec d (Node x ts)
+    showsPrec _ (Node x ts)
         | null ts   = shows x
         | otherwise = showChar '(' . shows x
                                    . showChar ' '

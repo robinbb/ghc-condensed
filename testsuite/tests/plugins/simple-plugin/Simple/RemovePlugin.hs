@@ -41,11 +41,11 @@ typecheckPlugin [name, "typecheck"] _ tc
           = occNameString (getOccName fid) /= name
         notNamedAs name (L _ (XHsBindsLR (AbsBinds { abs_binds = bnds })))
           = all (notNamedAs name) bnds
-        notNamedAs _ (L _ b) = True
+        notNamedAs _ (L _ _) = True
 typecheckPlugin _ _ tc = return tc
 
 metaPlugin' :: [CommandLineOption] -> LHsExpr GhcTc -> TcM (LHsExpr GhcTc)
-metaPlugin' [name, "meta"] (L l (XExpr (WrapExpr w (HsPar _ (L _ (HsApp noExt (L _ (HsVar _ (L _ id))) e))))))
+metaPlugin' [name, "meta"] (L l (XExpr (WrapExpr w (HsPar _ (L _ (HsApp _ (L _ (HsVar _ (L _ id))) e))))))
   | occNameString (getOccName id) == name
   = return (L l (XExpr (WrapExpr w (unLoc e))))
 -- The test should always match this first case. If the desugaring changes

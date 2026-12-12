@@ -16,7 +16,7 @@ instance Exception Failure
 
 test = (E.throw Failure >> return ())
           `E.catch`
-       (\(x::Failure) -> return ())
+       (\(_::Failure) -> return ())
 
 main :: IO ()
 main = print =<< test

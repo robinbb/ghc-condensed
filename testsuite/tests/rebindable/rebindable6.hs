@@ -55,7 +55,7 @@ module Main where
 
         instance HasFail (String -> IO a) where
                 {
-                fail s = debugFunc "fail" (Prelude.return undefined);
+                fail _ = debugFunc "fail" (Prelude.return undefined);
         --      fail s = debugFunc "fail" (Prelude.fail s);
                 };
 
@@ -96,7 +96,7 @@ module Main where
 
         instance (b ~ (a -> a -> a)) => HasMinus b where
                 {
-                (-) x y = y; -- changed function
+                (-) _ y = y; -- changed function
                 };
 
         test_do :: forall a b. IO a -> IO (Maybe b) -> IO b;

@@ -4,7 +4,6 @@
            , BangPatterns
            , MagicHash
   #-}
-{-# OPTIONS_GHC -Wno-unused-matches #-}
 {-# OPTIONS_HADDOCK not-home #-}
 
 -----------------------------------------------------------------------------
@@ -497,7 +496,7 @@ hGetContents' handle = do
             Nothing -> throwIO (NoBacktrace e)
 
 strictRead :: Handle -> Handle__ -> IO (Handle__, Either SomeException String)
-strictRead h handle_@Handle__{..} = do
+strictRead _ handle_@Handle__{..} = do
     cbuf <- readIORef haCharBuffer
     cbufs <- strictReadLoop' handle_ [] cbuf
     (handle_', me) <- hClose_help handle_
@@ -536,7 +535,7 @@ lazyBuffersToString LF = loop where
         s' <- unsafeInterleaveIO (unpack bufRaw bufL bufR s)
         loop cbufs s'
 lazyBuffersToString CRLF = loop '\0' where
-    loop before [] s = return s
+    loop _ [] s = return s
     loop before (Buffer{..} : cbufs) s
         | bufL == bufR = loop before cbufs s  -- skip empty buffers
         | otherwise = do
@@ -695,7 +694,7 @@ getSpareBuffer Handle__{haCharBuffer=ref, haBuffers=spare_ref, haBufferMode=mode
 -- NB. performance-critical code: eyeball the Core.
 writeBlocks :: Handle -> Bool -> Bool -> Newline -> Buffer CharBufElem -> String -> IO ()
 writeBlocks hdl line_buffered add_nl nl
-            buf@Buffer{ bufRaw=raw, bufSize=len } s = shoveString 0 s
+            Buffer{ bufRaw=raw, bufSize=len } s = shoveString 0 s
   where
    {-# INLINE new_line #-} -- we don't want to allocate a closure for it
    new_line !n = do
@@ -756,7 +755,7 @@ commitBuffer hdl !raw !sz !count flush release =
     -- release the buffer if necessary
     when release $ do
       -- find size of current buffer
-      old_buf@Buffer{ bufSize=size } <- readIORef haCharBuffer
+      Buffer{ bufSize=size } <- readIORef haCharBuffer
       when (sz == size) $ do
         spare_bufs <- readIORef haBuffers
         writeIORef haBuffers (BufferListCons raw spare_bufs)
@@ -781,7 +780,7 @@ commitBuffer' raw sz@(I# _) count@(I# _) flush release h_@Handle__{..}
       -- release the buffer if necessary
       when release $ do
           -- find size of current buffer
-          old_buf@Buffer{ bufSize=size } <- readIORef haCharBuffer
+          Buffer{ bufSize=size } <- readIORef haCharBuffer
           when (sz == size) $ do
                spare_bufs <- readIORef haBuffers
                writeIORef haBuffers (BufferListCons raw spare_bufs)
@@ -883,7 +882,7 @@ bufWrite h_@Handle__{..} ptr !count can_block = do
 
 -- Flush the given buffer via the handle, return the flushed buffer
 flushByteWriteBufferGiven :: Handle__ -> Buffer Word8 -> IO (Buffer Word8)
-flushByteWriteBufferGiven h_@Handle__{..} bbuf =
+flushByteWriteBufferGiven Handle__{..} bbuf =
   if (not (isEmptyBuffer bbuf))
     then do
       bbuf' <- Buffered.flushWriteBuffer haDevice bbuf
@@ -896,7 +895,7 @@ flushByteWriteBufferGiven h_@Handle__{..} bbuf =
 -- Fill buffer and return bytes buffered/written.
 -- Flushes buffer if it's full after adding the data.
 bufferChunk :: Handle__ -> Buffer Word8 -> Ptr Word8 -> Int -> IO Int
-bufferChunk h_@Handle__{..} old_buf@Buffer{ bufRaw=raw, bufR=w, bufSize=size } ptr !count = do
+bufferChunk h_@Handle__{..} old_buf@Buffer{ bufRaw=raw, bufR=w, bufSize=_ } ptr !count = do
     debugIO ("hPutBuf: copying to buffer, w=" ++ show w)
     copyToRawBuffer raw w ptr count
     let copied_buf = old_buf{ bufR = w + count }
@@ -914,12 +913,12 @@ bufferChunk h_@Handle__{..} old_buf@Buffer{ bufRaw=raw, bufR=w, bufSize=size } p
     return count
 
 writeChunk :: Handle__ -> Ptr Word8 -> Word64 -> Int -> IO Int
-writeChunk h_@Handle__{..} ptr offset bytes
+writeChunk Handle__{..} ptr offset bytes
   = do RawIO.write haDevice ptr offset bytes
        return bytes
 
 writeChunkNonBlocking :: Handle__ -> Ptr Word8 -> Word64 -> Int -> IO Int
-writeChunkNonBlocking h_@Handle__{..} ptr offset bytes
+writeChunkNonBlocking Handle__{..} ptr offset bytes
   = RawIO.writeNonBlocking haDevice ptr offset bytes
 
 -- ---------------------------------------------------------------------------
@@ -948,7 +947,7 @@ hGetBuf h !ptr count
       wantReadableHandle_ "hGetBuf" h $ \ h_@Handle__{..} -> do
           debugIO $ ":: hGetBuf - " ++ show h ++ " - " ++ show count
           flushCharReadBuffer h_
-          buf@Buffer{ bufRaw=raw, bufR=w, bufL=r, bufSize=sz }
+          buf@Buffer{}
             <- readIORef haByteBuffer
           debugIO ("hGetBuf: " ++ summaryBuffer buf)
           res <- if isEmptyBuffer buf
@@ -964,7 +963,7 @@ hGetBuf h !ptr count
 bufReadNonEmpty :: Handle__ -> Buffer Word8 -> Ptr Word8 -> Int -> Int -> IO Int
 bufReadNonEmpty h_@Handle__{..}
                 -- w for width, r for ... read ptr?
-                buf@Buffer{ bufRaw=raw, bufR=w, bufL=r, bufSize=sz }
+                buf@Buffer{ bufRaw=raw, bufR=w, bufL=r, bufSize=_ }
                 ptr !so_far !count
  = do
         debugIO ":: bufReadNonEmpty"
@@ -997,7 +996,7 @@ bufReadNonEmpty h_@Handle__{..}
 -- See also Note [INVARIANTS on Buffers] in Buffer.hs
 bufReadEmpty :: Handle__ -> Buffer Word8 -> Ptr Word8 -> Int -> Int -> IO Int
 bufReadEmpty h_@Handle__{..}
-             buf@Buffer{ bufRaw=raw, bufR=w, bufL=_r, bufSize=sz, bufOffset=bff }
+             buf@Buffer{ bufL=_r, bufSize=sz, bufOffset=bff }
              ptr so_far count
  | count > sz
  = do
@@ -1019,7 +1018,7 @@ bufReadEmpty h_@Handle__{..}
   -- Read @bytes@ byte into ptr. Repeating the read until either zero
   -- bytes where read, or we are done reading.
   loop :: RawIO.RawIO dev => dev -> Int -> Word64 -> Int -> IO Int
-  loop dev delta off bytes | bytes <= 0 = return (so_far + delta)
+  loop _ delta _ bytes | bytes <= 0 = return (so_far + delta)
   loop dev delta off bytes = do
     r <- RawIO.read dev (ptr `plusPtr` delta) off bytes
     debugIO $ show ptr ++ " - loop read@" ++ show delta ++ ": " ++ show r
@@ -1100,7 +1099,7 @@ hGetBufNonBlocking h !ptr count
   | otherwise =
       wantReadableHandle_ "hGetBufNonBlocking" h $ \ h_@Handle__{..} -> do
          flushCharReadBuffer h_
-         buf@Buffer{ bufRaw=raw, bufR=w, bufL=r, bufSize=sz }
+         buf@Buffer{}
             <- readIORef haByteBuffer
          if isEmptyBuffer buf
             then bufReadNBEmpty    h_ buf (castPtr ptr) 0 count
@@ -1108,7 +1107,7 @@ hGetBufNonBlocking h !ptr count
 
 bufReadNBEmpty :: Handle__ -> Buffer Word8 -> Ptr Word8 -> Int -> Int -> IO Int
 bufReadNBEmpty   h_@Handle__{..}
-                 buf@Buffer{ bufRaw=raw, bufR=w, bufL=_r, bufSize=sz
+                 buf@Buffer{ bufL=_r, bufSize=sz
                            , bufOffset=offset }
                  ptr so_far count
   | count > sz = do
@@ -1136,7 +1135,7 @@ bufReadNBEmpty   h_@Handle__{..}
 
 bufReadNBNonEmpty :: Handle__ -> Buffer Word8 -> Ptr Word8 -> Int -> Int -> IO Int
 bufReadNBNonEmpty h_@Handle__{..}
-                  buf@Buffer{ bufRaw=raw, bufR=w, bufL=r, bufSize=sz }
+                  buf@Buffer{ bufRaw=raw, bufR=w, bufL=r, bufSize=_ }
                   ptr so_far count
   = do
         let avail = w - r

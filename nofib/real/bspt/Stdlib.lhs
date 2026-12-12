@@ -30,8 +30,8 @@
 	map2 - maps a binary function over two lists to produce a result
 
 > map2 :: (a->b->c) -> [a] -> [b] -> [c]
-> map2 _ [] l = []
-> map2 _ l [] = []
+> map2 _ [] _ = []
+> map2 _ _ [] = []
 > map2 f (x:xs) (y:ys) = (f x y):(map2 f xs ys)
 
 	mkset - returns a list with duplicates of elements removed.
@@ -74,14 +74,14 @@
 	const - returns the first of the four arguments
 
 > const3 :: a -> b -> c -> d -> a
-> const3 w x y z = w
+> const3 w _ _ _ = w
 
 
 	splitAt_YORK - splits a list of values at a value given into a pair
 		of values - those strictly before and those strictly after
 
 > splitAt_YORK ::(Eq a) => a -> [a] -> ([a],[a])
-> splitAt_YORK ch [] = ([],[])
+> splitAt_YORK _ [] = ([],[])
 > splitAt_YORK ch (a:l) | a==ch = ([], l)
 > splitAt_YORK ch (a:l) | otherwise = (a:x,y)
 >                         where (x,y) = splitAt_YORK ch l

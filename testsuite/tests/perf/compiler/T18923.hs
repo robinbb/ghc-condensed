@@ -6,7 +6,7 @@ import Data.Bool (Bool)
 mayMerge :: Maybe b -> Maybe b -> Maybe b
 mayMerge Nothing  y        = y
 mayMerge x        Nothing  = x
-mayMerge (Just x) (Just y) = Just y
+mayMerge (Just _) (Just y) = Just y
 
 data Rec = Rec { v0,v1,v2,v3,v4,v5,v6,v7 :: !(Maybe Bool) }
 

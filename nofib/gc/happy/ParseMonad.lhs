@@ -22,7 +22,7 @@ The parser monad.
 
 > instance Functor ParseResult where
 >       fmap f (OkP a) = OkP (f a)
->       fmap f (FailP e) = FailP e
+>       fmap _ (FailP e) = FailP e
 
 > instance Functor P where
 >       fmap f m = P $ \s l -> fmap f (runP m s l)

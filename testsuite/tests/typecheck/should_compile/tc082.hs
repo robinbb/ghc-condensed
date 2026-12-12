@@ -12,4 +12,4 @@ class Normal a
 instance Normal ( a -> b ) where
         normal _ = True
 
-f x = normal id
+f _ = normal id

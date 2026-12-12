@@ -153,7 +153,7 @@ data Lex = Lcon             -- constructor used as prefix:
 --
 leLex :: Int -> Int -> String -> [Token]
 
-leLex l n []
+leLex _ _ []
    = repeat (99997, 99997, Leof, "")
 
 leLex l n ('(':[])
@@ -236,13 +236,13 @@ leLex l n ('-':cs)
         []         -> [(l, n, Lminus, "-")]
         ('-':cs2)  -> leLexLComment l (n+2) cs2
         ('>':cs3)  -> (l, n, Larrow, "->") : leLex l (n+2) cs3
-        ('}':cs3)  -> leFail l n "Misplaced -}"
+        ('}':_)  -> leFail l n "Misplaced -}"
         (_:_)      -> (l, n, Lminus, "-") : leLex l (n+1) cs
 
 leLex l n (' ':cs)
    = leLex l (n+1) cs
 
-leLex l n ('\n':cs)
+leLex l _ ('\n':cs)
    = leLex (l+1) 1 cs
 
 leLex l n ('\t':cs)
@@ -290,7 +290,7 @@ leLex l n (c:cs)
 --
 leChunk :: Int -> (Char -> Bool) -> String -> (String, Int, String)
 
-leChunk n proper []
+leChunk n _ []
   = ([], n, [])
 
 leChunk n proper (c:cs)
@@ -305,7 +305,7 @@ leChunk n proper (c:cs)
 --
 leTakeLitChars :: Bool -> Int -> Int -> String -> (String, Int, String)
 
-leTakeLitChars d l n []
+leTakeLitChars _ l n []
   = leFail l n "End of file inside literal"
 
 leTakeLitChars d l n ('\\':'\\':cs)
@@ -338,10 +338,10 @@ leTakeLitChars d l n ('\'':cs)
   | d      = case leTakeLitChars d l (n+1) cs of
                 (rest, col, left) -> ('\'':rest, col, left)
 
-leTakeLitChars d l n ('\n':cs)
+leTakeLitChars _ l n ('\n':_)
   = leFail l n "Literal exceeds line"
 
-leTakeLitChars d l n ('\t':cs)
+leTakeLitChars _ l n ('\t':_)
   = leFail l n "Literal contains tab"
 
 leTakeLitChars d l n (c:cs)
@@ -353,7 +353,7 @@ leTakeLitChars d l n (c:cs)
 --
 leLexLComment :: Int -> Int -> String -> [Token]
 
-leLexLComment l n cs
+leLexLComment l _ cs
    = leLex (l+1) 1 (drop 1 (dropWhile ((/=) '\n') cs))
 
 
@@ -367,13 +367,13 @@ leLexRComment l n []
 leLexRComment l n ('-':'}':cs)
    = leLex l (n+2) cs
 
-leLexRComment l n ('\n':cs)
+leLexRComment l _ ('\n':cs)
    = leLexRComment (l+1) 1 cs
 
 leLexRComment l n ('\t':cs)
    = leLexRComment l (n - (n `mod` 8) + 9) cs
 
-leLexRComment l n (c:cs)
+leLexRComment l n (_:cs)
    = leLexRComment l (n+1) cs
 
 
@@ -464,7 +464,7 @@ laKeyword (l, n, what, text)
         f Lvar "of"       = Lof
         f Lvar "where"    = Lwhere
 
-        f item words      = item
+        f item _      = item
 
      in
          (l, n, f what text, text)
@@ -474,14 +474,14 @@ laKeyword (l, n, what, text)
 --
 laLayout :: Int -> [Int] -> [Token] -> [Token]
 
-laLayout l s []
+laLayout _ s []
    = laRbrace (length s - 1) 99999 99999
 
-laLayout l s (t1:[])
+laLayout _ s (t1:[])
    = t1 : laRbrace (length s - 1) 99998 99998
 
-laLayout l (s:ss) (t1@(l1, n1, w1, c1) :
-                   t2@(l2, n2, w2, c2) : ts)
+laLayout l (s:ss) (t1@(l1, n1, w1, _) :
+                   t2@(l2, n2, w2, _) : ts)
 
    | w1 `elem` [Lof, Llet, Lwhere] && w2 /= Llbrace
    = t1 :
@@ -641,7 +641,7 @@ type PEntry = (Bool, Expr, Id)
 --
 pgItem :: Lex -> Parser String
 
-pgItem x env [] = PFail pgEOF
+pgItem _ _ [] = PFail pgEOF
 
 pgItem x env ((l, n, w, t):toks)
    | x == w     = POk env toks t
@@ -660,7 +660,7 @@ pgAlts ps env toks
            = case p env toks of
                 PFail someErrTok -> useAlts ps (further someErrTok bestErrTok)
                 successful_parse -> successful_parse
-        further x1@(l1, n1, w1, t1) x2@(l2, n2, w2, t2)
+        further x1@(l1, n1, _, _) x2@(l2, n2, _, _)
            =      if l2 > l1 then x2
              else if l1 > l2 then x1
              else if n1 > n2 then x1
@@ -766,12 +766,12 @@ pgZeroOrMore :: Parser a -> Parser [a]
 pgZeroOrMore p env toks
    = case p env toks of
      {
-       PFail tok1
+       PFail _
          -> POk env toks [] ;
        POk env1 toks1 item1
          -> case pgZeroOrMore p env1 toks1 of
             {
-              PFail tok2
+              PFail _
                 -> POk env1 toks1 [item1] ;
               POk env2 toks2 item2_list
                 -> POk env2 toks2 (item1 : item2_list)
@@ -807,11 +807,11 @@ pgTwoOrMoreWithSep :: Parser a -> Parser b -> Parser [a]
 
 pgTwoOrMoreWithSep p psep
    = pgThen4
-        (\i1 s1 i2 rest -> i1:i2:rest)
+        (\i1 _ i2 rest -> i1:i2:rest)
         p
         psep
         p
-        (pgZeroOrMore (pgThen2 (\sep x -> x) psep p))
+        (pgZeroOrMore (pgThen2 (\_ x -> x) psep p))
 
 
 -- ==========================================================--
@@ -819,7 +819,7 @@ pgTwoOrMoreWithSep p psep
 pgOneOrMoreWithSep :: Parser a -> Parser b -> Parser [a]
 
 pgOneOrMoreWithSep p psep
-   = pgThen2 (:) p (pgZeroOrMore (pgThen2 (\sep x -> x) psep p))
+   = pgThen2 (:) p (pgZeroOrMore (pgThen2 (\_ x -> x) psep p))
 
 
 -- ==========================================================--
@@ -842,7 +842,7 @@ pgOptional :: Parser a -> Parser (Maybe a)
 pgOptional p env toks
    = case p env toks of
      {
-       PFail tok1
+       PFail _
          -> POk env toks Nothing ;
        POk env2 toks2 item2
          -> POk env2 toks2 (Just item2)
@@ -855,7 +855,7 @@ pgGetLineNumber :: Parser a -> Parser (Int, a)
 
 pgGetLineNumber p env toks
    = let
-         lineNo = case (maybe (error "head: empty list") NE.head (NE.nonEmpty (toks ++ [pgEOF]))) of (l, n, w, t) -> l
+         lineNo = case (maybe (error "head: empty list") NE.head (NE.nonEmpty (toks ++ [pgEOF]))) of (l, _, _, _) -> l
      in
          case p env toks of
          {
@@ -892,7 +892,7 @@ pgEatEnd :: Parser ()
 pgEatEnd env []
    = POk env [] ()
 
-pgEatEnd env (tok@(l, n, w, t):toks)
+pgEatEnd env (tok@(_, _, w, _):toks)
    | w == Lsemi || w == Lrbrace   = POk env toks ()
    | otherwise                    = POk env (tok:toks) ()
 
@@ -902,7 +902,7 @@ pgEatEnd env (tok@(l, n, w, t):toks)
 pgDeclList :: Parser a -> Parser [a]
 
 pgDeclList p
-   = pgThen3 (\a b c -> b) (pgItem Llbrace)
+   = pgThen3 (\_ b _ -> b) (pgItem Llbrace)
                            (pgOneOrMoreWithSep p (pgItem Lsemi))
                            pgEatEnd
 
@@ -946,14 +946,14 @@ paExpr
 
 paUnaryMinusExpr
    = pgThen2
-        (\minus (_, aexpr, _) ->
+        (\_ (_, aexpr, _) ->
              ExprApp (ExprApp (ExprVar "-") (ExprLiteral (LiteralInt 0))) aexpr)
         paMinus
         paAExpr
 
 paCaseExpr
    = pgThen4
-        (\casee expr off alts -> ExprCase expr alts)
+        (\_ expr _ alts -> ExprCase expr alts)
         (pgItem Lcase)
         paExpr
         (pgItem Lof)
@@ -963,7 +963,7 @@ paAlt
    = pgAlts
      [
         pgThen4
-           (\pat arrow expr wheres
+           (\pat _ expr wheres
                 -> MkExprCaseAlt pat (pa_MakeWhereExpr expr wheres))
            paPat
            (pgItem Larrow)
@@ -980,7 +980,7 @@ paAlt
 
 paGalt
    = pgThen4
-        (\bar guard arrow expr -> (guard, expr))
+        (\_ guard _ expr -> (guard, expr))
         (pgItem Lbar)
         paExpr
         (pgItem Larrow)
@@ -988,7 +988,7 @@ paGalt
 
 paLamExpr
    = pgThen4
-        (\lam patterns arrow rhs -> ExprLam patterns rhs)
+        (\_ patterns _ rhs -> ExprLam patterns rhs)
         (pgItem Lslash)
         (pgZeroOrMore paAPat)
         (pgItem Larrow)
@@ -996,7 +996,7 @@ paLamExpr
 
 paLetExpr
    = pgThen4
-        (\lett decls inn rhs -> ExprLetrec decls rhs)
+        (\_ decls _ rhs -> ExprLetrec decls rhs)
         (pgItem Llet)
         paValdefs
         (pgItem Lin)
@@ -1019,7 +1019,7 @@ paValdef
    = pgAlts
      [
         pgThen4
-           (\(line, lhs) eq rhs wheres
+           (\(line, lhs) _ rhs wheres
                 -> MkValBind line lhs (pa_MakeWhereExpr rhs wheres))
            (pgGetLineNumber paLhs)
            (pgItem Lequals)
@@ -1040,10 +1040,10 @@ pa_MakeWhereExpr expr (Just whereClauses)
    = ExprWhere expr whereClauses
 
 paWhereClause
-   = pgThen2 (\x y -> y) (pgItem Lwhere) paValdefs
+   = pgThen2 (\_ y -> y) (pgItem Lwhere) paValdefs
 paGrhs
    = pgThen4
-        (\bar guard equals expr -> (guard, expr))
+        (\_ guard _ expr -> (guard, expr))
         (pgItem Lbar)
         paExpr
         (pgItem Lequals)
@@ -1057,16 +1057,16 @@ paAPat
         pgApply (\id -> PatCon id []) paCon,
         pgApply (const PatWild) (pgItem Lunder),
         pgApply PatTuple
-                (pgThen3 (\l es r -> es)
+                (pgThen3 (\_ es _ -> es)
                          (pgItem Llparen)
                          (pgTwoOrMoreWithSep paPat (pgItem Lcomma))
                          (pgItem Lrparen)),
         pgApply PatList
-                (pgThen3 (\l es r -> es)
+                (pgThen3 (\_ es _ -> es)
                          (pgItem Llbrack)
                          (pgZeroOrMoreWithSep paPat (pgItem Lcomma))
                          (pgItem Lrbrack)),
-        pgThen3 (\l p r -> p)
+        pgThen3 (\_ p _ -> p)
                 (pgItem Llparen)
                 paPat
                 (pgItem Lrparen)
@@ -1088,12 +1088,12 @@ paPat
 
 paIfExpr
  = pgThen4
-      (\iff c thenn (t,f) -> ExprIf c t f)
+      (\_ c _ (t,f) -> ExprIf c t f)
       (pgItem Lif)
       paExpr
       (pgItem Lthen)
       (pgThen3
-         (\t elsee f -> (t,f))
+         (\t _ f -> (t,f))
          paExpr
          (pgItem Lelse)
          paExpr
@@ -1108,18 +1108,18 @@ paAExpr
        pgApply ExprLiteral paLiteral,
        pgApply ExprList paListExpr,
        pgApply ExprTuple paTupleExpr,
-       pgThen3 (\l e r -> e) (pgItem Llparen) paExpr (pgItem Lrparen)
+       pgThen3 (\_ e _ -> e) (pgItem Llparen) paExpr (pgItem Lrparen)
     ]
    )
 
 paListExpr
-   = pgThen3 (\l es r -> es)
+   = pgThen3 (\_ es _ -> es)
              (pgItem Llbrack)
              (pgZeroOrMoreWithSep paExpr (pgItem Lcomma))
              (pgItem Lrbrack)
 
 paTupleExpr
-   = pgThen3 (\l es r -> es)
+   = pgThen3 (\_ es _ -> es)
              (pgItem Llparen)
              (pgTwoOrMoreWithSep paExpr (pgItem Lcomma))
              (pgItem Lrparen)
@@ -1139,13 +1139,13 @@ paOp
 
 paDataDecl
    = pgThen2
-        (\dataa useful -> useful)
+        (\_ useful -> useful)
         (pgItem Ldata)
         paDataDecl_main
 
 paDataDecl_main
    = pgThen4
-        (\name params eq drhs -> MkDataDecl name (params, drhs))
+        (\name params _ drhs -> MkDataDecl name (params, drhs))
         paCon
         (pgZeroOrMore paVar)
         (pgItem Lequals)
@@ -1161,7 +1161,7 @@ paType
    = pgAlts
      [
         pgThen3
-           (\atype arrow typee -> TypeArr atype typee)
+           (\atype _ typee -> TypeArr atype typee)
            paAType
            (pgItem Larrow)
            paType,
@@ -1178,17 +1178,17 @@ paAType
         pgApply TypeVar paVar,
         pgApply (\tycon -> TypeCon tycon []) paCon,
         pgThen3
-           (\l t r -> t)
+           (\_ t _ -> t)
            (pgItem Llparen)
            paType
            (pgItem Lrparen),
         pgThen3
-           (\l t r -> TypeList t)
+           (\_ t _ -> TypeList t)
            (pgItem Llbrack)
            paType
            (pgItem Lrbrack),
         pgThen3
-           (\l t r -> TypeTuple t)
+           (\_ t _ -> TypeTuple t)
            (pgItem Llparen)
            (pgTwoOrMoreWithSep paType (pgItem Lcomma))
            (pgItem Lrparen)
@@ -1236,7 +1236,7 @@ paTopDecl
 
 paModule
    = pgThen4
-        (\modyule name wheree topdecls -> MkModule name topdecls)
+        (\_ name _ topdecls -> MkModule name topdecls)
         (pgItem Lmodule)
         paCon
         (pgItem Lwhere)
@@ -1275,7 +1275,7 @@ hsDoExpr stack env toks =
   let
      (validIn, restIn, parseIn, err)
         = case hsAExprOrOp env toks of
-             POk env1 toks1 item1
+             POk _ toks1 item1
                 -> (True, toks1, item1, panic "hsDoExpr(1)")
              PFail err
                 -> (False, panic "hsDoExpr(2)", panic "hsDoExpr(3)", err)
@@ -1380,7 +1380,7 @@ layn :: [[Char]] -> [Char]
 layn x =   f 1 x
            where
            f :: Int -> [[Char]] -> [Char]
-           f n [] = []
+           f _ [] = []
            f n (a:x) = rjustify 4 (show n) ++") "++a++"\n"++f (n+1) x
 
 

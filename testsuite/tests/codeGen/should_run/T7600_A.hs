@@ -23,7 +23,7 @@ import GHC.Float
 
 -- Test run
 test_run :: Float -> Double -> IO ()
-test_run float_number double_number = do
+test_run _ double_number = do
     print $ dToStr double_number
     -- XXX: Below is the bad code due to changing with optimisation.
     -- print $ dToStr (widen $ narrow double_number)

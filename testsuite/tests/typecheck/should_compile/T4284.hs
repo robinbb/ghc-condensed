@@ -4,7 +4,7 @@ import Data.Function (id)
 import Prelude (undefined)
 
 foo :: () -> forall b. b
-foo x = undefined
+foo _ = undefined
 
 works = id (\x -> foo x)
 

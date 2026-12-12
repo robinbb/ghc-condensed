@@ -11,7 +11,7 @@ import Data.IORef
 
 main = do
   r <- newIORef 0
-  _ <- mfix $ \ ~(t1, t2) -> do
+  _ <- mfix $ \ ~(_, t2) -> do
     t1 <- mask $ \restore -> forkIO (thread restore r t2)
     t2 <- mask $ \restore -> forkIO (thread restore r t1)
     return (t1, t2)
@@ -23,4 +23,4 @@ thread restore r t = run
     run = (restore $ forever $ do killThread t
                                   i <- atomicModifyIORef r (\i -> (i + 1, i))
                                   evaluate i)
-             `catch` \(e::SomeException) -> run
+             `catch` \(_::SomeException) -> run

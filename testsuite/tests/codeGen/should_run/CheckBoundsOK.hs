@@ -46,7 +46,7 @@ import GHC.Int
   when (i < size `div` (WIDTH)) $ IO $ \s0 -> \
     case (0, 7) of \
       (CON v0, CON v7) -> case (CAS_OP) arrU# i# v0 v7 s0 of \
-        (# s1, v' #) -> (# s1, () #)
+        (# s1, _ #) -> (# s1, () #)
 
 
 wrapEffect :: (State# RealWorld -> State# RealWorld) -> IO ()
@@ -186,7 +186,7 @@ testArraysOfSize (size@(I# size#)) = do
     IO $ \s0 -> case unsafeFreezeArray# arrToFreeze s0 of
       (# s1, frozenArr #) -> (# s1, Array frozenArr #)
 
-  forM_ [0 .. size - 1] $ \(i@(I# i#)) -> do
+  forM_ [0 .. size - 1] $ \((I# i#)) -> do
 
     -- test read/index/write
     IO $ \s0 -> case readArray# arrM# i# s0 of
@@ -201,8 +201,8 @@ testArraysOfSize (size@(I# size#)) = do
   forM_ [0..size] $ \rangeLen@(I# rangeLen#) -> do
     let ixs | rangeLen == 0 = [-4 .. size + 4] -- empty ranges are not out-of-bounds
             | otherwise     = [0 .. size - rangeLen]
-    forM_ ixs $ \(i@(I# i#)) -> do
-      forM_ ixs $ \(j@(I# j#)) -> do
+    forM_ ixs $ \((I# i#)) -> do
+      forM_ ixs $ \((I# j#)) -> do
         wrapEffect (copyArray# arrF# i# arrM# j# rangeLen#)
         wrapEffect (copyMutableArray# arrM# i# arrM# j# rangeLen#)
 
@@ -221,7 +221,7 @@ testSmallArraysOfSize (size@(I# size#)) = do
     IO $ \s0 -> case unsafeFreezeSmallArray# arrToFreeze s0 of
       (# s1, frozenArr #) -> (# s1, SmallArray frozenArr #)
 
-  forM_ [0 .. size - 1] $ \(i@(I# i#)) -> do
+  forM_ [0 .. size - 1] $ \((I# i#)) -> do
 
     -- test read/index/write
     IO $ \s0 -> case readSmallArray# arrM# i# s0 of
@@ -236,8 +236,8 @@ testSmallArraysOfSize (size@(I# size#)) = do
   forM_ [0..size] $ \rangeLen@(I# rangeLen#) -> do
     let ixs | rangeLen == 0 = [-4 .. size + 4] -- empty ranges are not out-of-bounds
             | otherwise     = [0 .. size - rangeLen]
-    forM_ ixs $ \(i@(I# i#)) -> do
-      forM_ ixs $ \(j@(I# j#)) -> do
+    forM_ ixs $ \((I# i#)) -> do
+      forM_ ixs $ \((I# j#)) -> do
         wrapEffect (copySmallArray# arrF# i# arrM# j# rangeLen#)
         wrapEffect (copySmallMutableArray# arrM# i# arrM# j# rangeLen#)
 

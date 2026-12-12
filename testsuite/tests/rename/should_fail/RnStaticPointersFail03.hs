@@ -13,7 +13,7 @@ f0 x = static (k . id)
   where
     k = const (const () x)
 
-f1 x = static (k . id)
+f1 _x = static (k . id)
   where
     k = id
 

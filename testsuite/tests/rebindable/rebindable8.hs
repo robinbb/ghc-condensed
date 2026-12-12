@@ -13,7 +13,7 @@ class Return m where
 
 instance Bind Maybe [] [] where
   Just x  >>= f = f x
-  Nothing >>= f = []
+  Nothing >>= _ = []
 
 instance Return [] where 
   return x = [x]

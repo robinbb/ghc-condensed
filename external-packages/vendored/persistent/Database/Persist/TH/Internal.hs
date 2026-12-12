@@ -2487,7 +2487,7 @@ mkEntity embedEntityMap entityMap mps preDef = do
         pure $
             FunD
                 'tabulateEntityApply
-                [ Clause [VarP fromFieldName] (NormalB body) []
+                [ Clause [if isEntitySum (unboundEntityDef entDef) then WildP else VarP fromFieldName] (NormalB body) []
                 ]
 
     mkTabulateA <- do
@@ -2534,7 +2534,7 @@ mkEntity embedEntityMap entityMap mps preDef = do
         pure $
             FunD
                 'tabulateEntityA
-                [ Clause [VarP fromFieldName] (NormalB body) []
+                [ Clause [if isEntitySum (unboundEntityDef entDef) then WildP else VarP fromFieldName] (NormalB body) []
                 ]
 
     return $

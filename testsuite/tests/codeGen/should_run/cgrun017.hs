@@ -28,13 +28,13 @@ class Foo a where
 
 -- now some instance decls to break the cycle:
 instance Foo Int where
-    op1 a b = a == 42
+    op1 a _ = a == 42
 
 instance Foo Char where
-    op1 a b = a == 'c'
+    op1 a _ = a == 'c'
 
 instance Foo a => Foo [a] where
-    op1 a b = null a
+    op1 a _ = null a
 
 -- try it:
 main = do

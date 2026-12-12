@@ -50,7 +50,7 @@ select_sm_ty f sg i j
 
 select_cn_ty :: ISgn -> Int -> Int -> Int -> ITrm
 
-select_cn_ty sg i j k
+select_cn_ty _ _ _ _
 	= Sym 0 0 [] []
 {-
 	= case extract_dc j dc of
@@ -170,16 +170,16 @@ typ_of_trm' sg (App tm1 tm2 _ _)
 		                _ -> error "other_typ: unexpected value"
 --		                _    -> error "TypeOfTerm" -- ** exn
 
-typ_of_trm' sg (Pair tm1 tm2 tm3 _ _)
+typ_of_trm' _ (Pair _ _ tm3 _ _)
 	= tm3
 
 typ_of_trm' sg (Binder q dc tm _ _)
 	= typ_of_bnd sg q dc tm
 
-typ_of_trm' sg (Constant c _ _)
+typ_of_trm' _ (Constant c _ _)
 	= typ_of_cnt c
 
-typ_of_trm' sg (Recurse _ tm _ _)
+typ_of_trm' _ (Recurse _ tm _ _)
 	= tm
 
 typ_of_trm' _ _
@@ -189,13 +189,13 @@ typ_of_trm' _ _
 
 
 
-typ_of_bnd sg Forall dc tm
+typ_of_bnd _ Forall _ _
 	= Constant Bool' [] []
 
-typ_of_bnd sg Exists dc tm
+typ_of_bnd _ Exists _ _
 	= Constant Bool' [] []
 
-typ_of_bnd sg Imp dc tm
+typ_of_bnd _ Imp _ _
 	= Constant Bool' [] []
 
 typ_of_bnd sg Pi dc tm
@@ -212,13 +212,13 @@ typ_of_bnd sg Sigma dc tm
 	  i = case typ_of_trm sg1 tm of { Constant (Univ i) _ _ -> i; _ -> error "other_typ: unexpected value" }
 	  j = case typ_of_trm sg (typ_of_dec dc) of { Constant (Univ j) _ _ -> j; _ -> error "other_typ: unexpected value" }
 
-typ_of_bnd sg Subtype dc tm
+typ_of_bnd _ Subtype _ _
 	= Constant (Univ 0) [] []
 
 typ_of_bnd sg Lambda dc tm
 	= Binder Pi dc (typ_of_trm (Extend dc sg []) tm) [] []
 
-typ_of_bnd sg Choose dc tm
+typ_of_bnd _ Choose dc tm
 	= Binder Subtype dc tm [] []
 typ_of_bnd _ _ _ _ = error "typ_of_bnd: unexpected arguments"
 
@@ -283,7 +283,7 @@ eval (Binary' Eq' tm1 tm2 _ _)
 eval (Unary Not tm _ _)
 	= not (eval tm)
 
-eval (Cond dc tm1 tm2 _ _)
+eval (Cond dc tm1 _ _ _)
 	= eval (subst_trm dc tm1 (Constant T [] [])) &&
 	    eval (subst_trm dc tm1 (Constant F [] []))
 eval _ = error "eval: unexpected argument"

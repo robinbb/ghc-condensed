@@ -1,5 +1,3 @@
-{-# OPTIONS_GHC -fwarn-unused-matches #-}
-
 -- #17
 
 module Temp (foo, bar, quux) where

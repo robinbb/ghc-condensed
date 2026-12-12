@@ -9,7 +9,7 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 data Some = forall a. Some a
 
-Some @a x = Some (5 :: Integer)
+Some @_a x = Some (5 :: Integer)
 
 main = do
   print (x :: a)

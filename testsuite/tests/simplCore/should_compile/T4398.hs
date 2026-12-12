@@ -9,7 +9,7 @@ import Data.Ord (Ord((<)))
 
 {-# NOINLINE f #-}
 f :: a -> a -> Bool
-f x y = True
+f _x _y = True
 
 g :: Ord a => a -> a -> Bool
 g = (<)

@@ -113,7 +113,7 @@ squish :: (Properties -> b -> b)
 squish decorator f h = helper $ flattenHeader h
  where
   helper [] = []
-  helper (Left p:es)  = helper es
+  helper (Left _:es)  = helper es
   helper (Right x:es) =
    case es of
      (Left p:es2) -> decorator p (f x) : helper es2

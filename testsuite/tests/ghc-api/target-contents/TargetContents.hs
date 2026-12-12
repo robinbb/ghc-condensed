@@ -34,7 +34,7 @@ main = do
   runGhc (Just libdir) $ do
     dflags0 <- getSessionDynFlags
     logger <- getLogger
-    (dflags1, xs, warn) <- parseDynamicFlags logger dflags0 $ map noLoc $
+    (dflags1, _, _) <- parseDynamicFlags logger dflags0 $ map noLoc $
         [ "-outputdir", "./outdir"
         , "-fno-diagnostics-show-caret"
         , "-fprint-error-index-links=never"

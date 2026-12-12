@@ -15,5 +15,5 @@ data Vec n a where
 newtype Succ b n = Succ { unSucc :: b (S n) }
 
 ifoldl' :: forall b n a. (forall m. b m -> a -> b ('S m)) -> b 'Z -> Vec n a -> b n
-ifoldl' f  z Nil = z
+ifoldl' _f  z Nil = z
 ifoldl' f !z (Cons x xs) = unSucc $ ifoldl' (\(Succ m) a -> Succ (f m a)) (Succ $ f z x) xs

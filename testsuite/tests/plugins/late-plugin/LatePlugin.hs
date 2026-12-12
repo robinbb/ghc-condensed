@@ -38,7 +38,7 @@ earlyP _ todos = do
           return mgs { mg_binds = binds' }
 
 lateP :: LatePlugin
-lateP _ opts (cg_guts, cc_state) = do
+lateP _ _ (cg_guts, cc_state) = do
   binds' <- editCoreBinding False (moduleName (cg_module cg_guts)) (cg_binds cg_guts)
   return (cg_guts { cg_binds = binds' }, cc_state)
 

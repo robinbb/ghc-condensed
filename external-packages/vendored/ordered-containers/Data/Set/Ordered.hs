@@ -173,7 +173,7 @@ unsafeMappend (OSet ts vs) (OSet ts' vs')
 -- /O(m*log(n))/ where /m/ is the size of the smaller set and /n/ is the size
 -- of the larger set.
 (\\) :: Ord a => OSet a -> OSet a -> OSet a
-o@(OSet ts vs) \\ o'@(OSet ts' vs') = if size o < size o'
+o@(OSet _ _) \\ o'@(OSet _ vs') = if size o < size o'
 	then filter (`notMember` o') o
 	else foldr delete o vs'
 
@@ -185,7 +185,7 @@ o@(OSet ts vs) \\ o'@(OSet ts' vs') = if size o < size o'
 --
 -- @since 0.2
 (|/\) :: Ord a => OSet a -> OSet a -> OSet a
-OSet ts vs |/\ OSet ts' vs' = OSet ts'' vs'' where
+OSet ts _ |/\ OSet ts' _ = OSet ts'' vs'' where
 	ts'' = M.intersection ts ts'
 	vs'' = M.fromList [(t, v) | (v, t) <- M.toList ts'']
 
@@ -210,8 +210,8 @@ size (OSet ts _) = M.size ts
 -- the Ord constraint is for compatibility with older (<0.5) versions of
 -- containers
 filter :: Ord a => (a -> Bool) -> OSet a -> OSet a
-filter f (OSet ts vs) = OSet (M.filterWithKey (\v t -> f v) ts)
-                             (M.filterWithKey (\t v -> f v) vs)
+filter f (OSet ts vs) = OSet (M.filterWithKey (\v _ -> f v) ts)
+                             (M.filterWithKey (\_ v -> f v) vs)
 
 delete :: Ord a => a -> OSet a -> OSet a
 delete v o@(OSet ts vs) = case M.lookup v ts of
@@ -229,19 +229,19 @@ null :: OSet a -> Bool
 null (OSet ts _) = M.null ts
 
 findIndex :: Ord a => a -> OSet a -> Maybe Index
-findIndex v o@(OSet ts vs) = do
+findIndex v (OSet ts vs) = do
 	t <- M.lookup v ts
 	M.lookupIndex t vs
 
 elemAt :: OSet a -> Index -> Maybe a
-elemAt o@(OSet ts vs) i = do
+elemAt (OSet _ vs) i = do
 	guard (0 <= i && i < M.size vs)
 	return . snd $ M.elemAt i vs
 
 -- | Returns values in ascending order. (Use 'toList' to return them in
 -- insertion order.)
 toAscList :: OSet a -> [a]
-toAscList o@(OSet ts _) = fmap fst (M.toAscList ts)
+toAscList (OSet ts _) = fmap fst (M.toAscList ts)
 
 -- | Convert an 'OSet' to a 'Set'.
 --

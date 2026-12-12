@@ -29,7 +29,7 @@ class Return m where
 
 instance Bind Maybe [] [] where
   Just x  >>= f = f x
-  Nothing >>= f = []
+  Nothing >>= _ = []
 
 instance              Bind Identity a a   where m >>= f = f (runIdentity m)
 instance Functor a => Bind a Identity a   where m >>= f = fmap (runIdentity . f) m

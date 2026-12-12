@@ -43,7 +43,7 @@ foo :: forall a (n :: Nat) (m :: Nat)
 -- Pretend this is a big complicated function, too big to inline,
 -- for which we absolutely must specialise away the 'C n', 'C m'
 -- dictionaries for performance reasons.
-foo a b c
+foo a _ c
   = if a == a
     then meth @n Proxy + fromIntegral c
     else 2 * meth @m Proxy

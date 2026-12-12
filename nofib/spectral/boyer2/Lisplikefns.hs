@@ -76,15 +76,15 @@ tv _ 	    = error "Not an atom"
 -- These functions provide simple Lisplist operations
 
 atom :: Lisplist -> Bool
-atom (Atom x) = True
+atom (Atom _) = True
 atom _ 	      = False
 
 car :: Lisplist -> Lisplist
-car (Cons (x, y)) = x
+car (Cons (x, _)) = x
 car _ 	    	  = Nil
 
 cdr :: Lisplist -> Lisplist
-cdr (Cons (x, y)) = y
+cdr (Cons (_, y)) = y
 cdr _ 	    	  = Nil
 
 cadr :: Lisplist -> Lisplist
@@ -98,7 +98,7 @@ cadddr = car . cdr . cdr . cdr
 
 assoc :: (Lisplist, Lisplist) -> Lisplist
 assoc (term, Cons (x, y)) = case x of
-    Cons (head@(Atom key), rest) | term == head -> x
+    Cons (head@(Atom _), _) | term == head -> x
     	    	    	    	 | otherwise -> assoc (term, y)
     _ -> Nil
 assoc (_, _) 	    	  = Nil
@@ -123,7 +123,7 @@ addtoLUT (k, l, Node (left, (k1, kl), right))
     | otherwise = Node (left, (k1, kl), addtoLUT (k, l, right))
 
 getLUT :: (Token, LUT) -> [Lisplist]
-getLUT (t, Empty) = []
+getLUT (_, Empty) = []
 getLUT (t, Node (left, (k, kl), right))
     | t == k    = kl
     | t <  k    = getLUT (t, left)

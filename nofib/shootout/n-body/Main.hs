@@ -65,7 +65,7 @@ energy2 !p1 !m1 !e !p
     | p  == end = return e
     | otherwise = do
         p2 <- getVec (pos p)
-        v2 <- getVec (vel p)
+        _ <- getVec (vel p)
         m2 <- mass p
         let distance = sqrt . magnitude2 $ p1 .-. p2
         energy2 p1 m1 (e - m1 * m2 / distance) (next p)

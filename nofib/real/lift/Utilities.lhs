@@ -76,8 +76,8 @@ Now the basic combining functions.
 
 > setIntersect (MkSet xs) (MkSet ys) =
 >   MkSet (intersect xs ys) where
->	intersect [] ys = []
->	intersect xs [] = []
+>	intersect [] _ = []
+>	intersect _ [] = []
 >	intersect xs@(x:xs') ys@(y:ys') | x<y   = intersect xs' ys
 >					| x==y  = x : intersect xs' ys'
 >					| x>y	= intersect xs ys'
@@ -85,7 +85,7 @@ Now the basic combining functions.
 
 > setDifference (MkSet xs) (MkSet ys) =
 >   MkSet (difference xs ys) where
->	difference [] ys = []
+>	difference [] _ = []
 >	difference xs [] = xs
 >	difference xs@(x:xs') ys@(y:ys') | x<y   = x : difference xs' ys
 >					 | x==y  = difference xs' ys'
@@ -116,7 +116,7 @@ MkBags are represented by unordered lists
 >	    -> [a] 		-- Input list
 >	    -> (b, [c])		-- Final accumulator and result list
 >
-> mapAccuml f b []     = (b, [])
+> mapAccuml _ b []     = (b, [])
 > mapAccuml f b (x:xs) = (b'', x':xs') where
 >					  (b', x') = f b x
 >					  (b'', xs') = mapAccuml f b' xs

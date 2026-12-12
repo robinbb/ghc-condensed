@@ -75,7 +75,7 @@ grow::(Int,ChessSet) -> [(Int,ChessSet)]
 grow (x,y) = zip [(x+1),(x+1)..] (descendents y)
 
 isFinished::(Int,ChessSet) -> Bool
-isFinished (x,y) = tourFinished y
+isFinished (_,y) = tourFinished y
 
 root::Int -> Queue (Int,ChessSet)
 root sze= addAllFront

@@ -24,7 +24,7 @@ data MultiToggle = MultiToggle
 expand :: HList ts a => MultiToggleS ts a -> MultiToggle
 expand (MultiToggleS ts) =
     resolve ts
-        (\x mt ->
+        (\_ mt ->
             mt
         )
         MultiToggle

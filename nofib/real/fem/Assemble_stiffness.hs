@@ -32,7 +32,7 @@ kdd :: (Array Int Int, Array Int Float) -> Vbm Float
 kdd s =
 	incrvbmat initial_value index_value_assoc_s
 	where
-	initial_value = makevbmat (ndgrs s) (diagadr s) (\ i -> 0.0)
+	initial_value = makevbmat (ndgrs s) (diagadr s) (\ _ -> 0.0)
 	index_value_assoc_s = index_value_assoc s
 
 index_value_assoc s =
@@ -50,7 +50,7 @@ assemble s till_now_dd element =
 	dgrs_list_node node = getndgr s node
 	eindex_dgrs_list = zip [1..6] dgrs_list
 	aindex_dgrs_list = filter valid_index eindex_dgrs_list
-	valid_index (i,dgr) = (dgr /= 0)
+	valid_index (_,dgr) = (dgr /= 0)
 	n = length aindex_dgrs_list
 	x i j = matsub (beam2d s element)
 		(fst (aindex_dgrs_list !! i), fst (aindex_dgrs_list !! j))

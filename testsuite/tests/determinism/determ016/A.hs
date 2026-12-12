@@ -18,7 +18,7 @@ data PSum a b = Empty | Tree a b [(PSum a b)]
 
 extractMinX ∷ (Ord a, Eq b, Num b) ⇒ PSum a b → ((a,b), PSum a b)
 extractMinX Empty = undefined
-extractMinX (Tree v r xs) = ((v,r), Empty)
+extractMinX (Tree v r _) = ((v,r), Empty)
 
 toListX ∷ (Ord a, Eq b, Num b) ⇒ PSum a b → [(a,b)]
 toListX Empty = []

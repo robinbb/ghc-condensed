@@ -75,4 +75,4 @@ insertPriorComments (EpaCommentsBalanced prior following) cs =
   EpaCommentsBalanced (prior ++ cs) following
 
 drainComments :: (LEpaComment -> Bool) -> WithComments [LEpaComment]
-drainComments cond = undefined
+drainComments _ = undefined

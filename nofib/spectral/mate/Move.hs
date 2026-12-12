@@ -57,7 +57,7 @@ moveDetailsFor c bd =
               (forcesColoured c bd)
 
 tryMove :: Colour -> (Kind,Square) -> Move -> Board -> Maybe (MoveInFull,Board)
-tryMove c ksq@(k,sq) m@(Move sq' mcp mpp) bd =
+tryMove c (k,sq) m@(Move sq' mcp mpp) bd =
 	if not (kingincheck c bd2) then Just (MoveInFull p sq m, bd2)
 	else Nothing
 	where
@@ -149,7 +149,7 @@ pawnmoves c (p,q) bd = movs ++ caps
 	fwd  =	case c of
        		White -> 1
 		Black -> -1
-	promote sq@(x,y) mcp =
+	promote sq@(_,y) mcp =
 		if (c==Black && y==1 || c==White && y==8) then
 			map (Move sq mcp . Just)
 			    [(c,Queen), (c,Rook), (c,Bishop), (c,Knight)]

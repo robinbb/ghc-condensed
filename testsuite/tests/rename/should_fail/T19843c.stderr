@@ -3,6 +3,6 @@ T19843c.hs:10:6: error: [GHC-01928]
     • imported from ‘Data.Map’ at T19843c.hs:7:1-22
       (and originally defined in ‘Data.Map.Internal’)
     • Note: The module ‘Data.Map’ does not export data constructor ‘Map’.
-    • In the pattern: Map.Map k v
-      In an equation for ‘foo’: foo (Map.Map k v) = undefined
+    • In the pattern: Map.Map _k _v
+      In an equation for ‘foo’: foo (Map.Map _k _v) = undefined
 

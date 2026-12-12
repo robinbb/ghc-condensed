@@ -10,4 +10,4 @@ data T a where
   T1 :: Int -> T Int
 
 f :: (T a, a) -> Int
-f (T1 x, z) = z
+f (T1 _, z) = z

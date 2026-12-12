@@ -67,7 +67,7 @@ plugin = mkPlugin solver don'tRewrite
 solver :: [String]
        -> PluginDefs -> EvBindsVar -> [Ct] -> [Ct]
        -> TcPluginM TcPluginSolveResult
-solver args defs _ev _gs ws = do
+solver _ defs _ev _gs ws = do
   (solved, new) <- unzip . catMaybes <$> traverse ( solveCt defs ) ws
   pure $ TcPluginOk solved new
 
@@ -85,4 +85,4 @@ solveCt ( PluginDefs {..} ) ct@( CDictCan (DictCt { di_cls, di_tys } ))
           mkCoreConApps ( classDataCon myClass )
             [ Type tyArg, mkCast unitExpr (mkSubCo $ mkSymCo co) ]
       pure $ Just ( ( ev_term, ct ), new_wanted_ct )
-solveCt _ ct = pure Nothing
+solveCt _ _ = pure Nothing

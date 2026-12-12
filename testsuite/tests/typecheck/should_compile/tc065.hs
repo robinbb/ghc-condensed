@@ -32,20 +32,20 @@ stronglyConnComp es vs
    swap :: Edge v -> Edge v
    swap (x,y) = (y, x)
 
-   new_range    []       w = []
+   new_range    []       _ = []
    new_range ((x,y):xys) w
         = if x==w
           then (y : (new_range xys w))
           else (new_range xys w)
 
-   span_tree r (vs,ns) []   = (vs,ns)
+   span_tree _ (vs,ns) []   = (vs,ns)
    span_tree r (vs,ns) (x:xs)
         | x `elem` vs = span_tree r (vs,ns) xs
         | otherwise = span_tree r (vs',(x:ns'):ns) xs
           where
             (vs',ns') = dfs r (x:vs,[]) (r x)
 
-dfs r (vs,ns)   []   = (vs,ns)
+dfs _ (vs,ns)   []   = (vs,ns)
 dfs r (vs,ns) (x:xs) | x `elem` vs = dfs r (vs,ns) xs
                      | otherwise = dfs r (vs',(x:ns')++ns) xs
                                    where
@@ -54,7 +54,7 @@ dfs r (vs,ns) (x:xs) | x `elem` vs = dfs r (vs,ns) xs
 
 isCyclic :: Eq vertex => [Edge vertex] -> [vertex] -> Bool
 isCyclic edges [v] = (v,v) `elem` edges
-isCyclic edges vs = True
+isCyclic _ _ = True
 
 
 topSort :: (Eq vertex) => [Edge vertex] -> [vertex]
@@ -81,7 +81,7 @@ mkEdges :: (Ord name) =>
          -> FlattenedDependencyInfo vertex name code
          -> [Edge vertex]
 
-mkEdges vertices flat_info
+mkEdges _ flat_info
  = [ (source_vertex, target_vertex)
    | (source_vertex, _, used_names, _) <- flat_info,
      target_name   <- Set.toList used_names,
@@ -106,7 +106,7 @@ lookupVertex flat_info vertex
 
 isRecursiveCycle :: (Eq vertex) => Cycle vertex -> [Edge vertex] -> Bool
 isRecursiveCycle [vertex] edges = (vertex, vertex) `elem` edges
-isRecursiveCycle cycle    edges = True
+isRecursiveCycle _    _ = True
 
 
 

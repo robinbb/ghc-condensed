@@ -17,10 +17,10 @@ class WithSpine n where
     ()
 
 instance WithSpine Z where
-  onSpine (type n) _ = ()
+  onSpine (type _) _ = ()
 
 instance forall m. WithSpine m => WithSpine (S m) where
-  onSpine (type n) f = f (type m)
+  onSpine (type _) f = f (type m)
 
 getUnit :: forall n -> WithSpine n => ()
 getUnit (type n) = onSpine (type n) (\(type n') -> getUnit (type n'))

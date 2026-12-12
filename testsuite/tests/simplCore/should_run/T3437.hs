@@ -22,7 +22,7 @@ import System.IO (print)
 import Prelude (Num((-)))
 
 go :: [Int] -> [Int] -> [Int]
-go (0:xs) !k = k
+go (0:_) !k = k
 go (n:xs) !k = go (n-1 : xs) (k ++ k)
 go _ _ = error "go: unexpected arguments"
 

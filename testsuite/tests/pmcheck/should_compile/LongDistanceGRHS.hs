@@ -17,7 +17,7 @@ foo2 y
        T2 -> True
 
 foo3 y
-  | x@T1 <- y
+  | T1 <- y
   = case y of
        T1 -> False
   | otherwise

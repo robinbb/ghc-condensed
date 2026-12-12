@@ -50,7 +50,7 @@ layn :: [[Char]] -> [Char]
 layn x =   f 1 x
            where
            f :: Int -> [[Char]] -> [Char]
-           f n [] = []
+           f _ [] = []
            f n (a:x) = rjustify 4 (show n) ++") "++a++"\n"++f (n+1) x
 
 
@@ -107,31 +107,31 @@ utRandomInts s1 s2
 -- ====================================--
 
 utSCdexprs :: StaticComponent -> DExprEnv
-utSCdexprs (dexprs, domains, constrelems, freevars, flags, lims, sizes)
+utSCdexprs (dexprs, _, _, _, _, _, _)
    = dexprs
 
 utSCdomains :: StaticComponent -> DSubst
-utSCdomains (dexprs, domains, constrelems, freevars, flags, lims, sizes)
+utSCdomains (_, domains, _, _, _, _, _)
    = domains
 
 utSCconstrelems :: StaticComponent -> AList Naam [ConstrElem]
-utSCconstrelems (dexprs, domains, constrelems, freevars, flags, lims, sizes)
+utSCconstrelems (_, _, constrelems, _, _, _, _)
    = constrelems
 
 utSCfreevars :: StaticComponent -> AList Naam [Naam]
-utSCfreevars (dexprs, domains, constrelems, freevars, flags, lims, sizes)
+utSCfreevars (_, _, _, freevars, _, _, _)
    = freevars
 
 utSCflags :: StaticComponent -> [Flag]
-utSCflags (dexprs, domains, constrelems, freevars, flags, lims, sizes)
+utSCflags (_, _, _, _, flags, _, _)
    = flags
 
 utSClims :: StaticComponent -> (Int, Int, Int, Int, Int)
-utSClims (dexprs, domains, constrelems, freevars, flags, lims, sizes)
+utSClims (_, _, _, _, _, lims, _)
    = lims
 
 utSCsizes :: StaticComponent -> AList Domain Int
-utSCsizes (dexprs, domains, constrelems, freevars, flags, lims, sizes)
+utSCsizes (_, _, _, _, _, _, sizes)
    = sizes
 
 
@@ -141,14 +141,14 @@ utSCsizes (dexprs, domains, constrelems, freevars, flags, lims, sizes)
 
 -- ==========================================================--
 --
-utLookup []         k' = Nothing
+utLookup []         _ = Nothing
 utLookup ((k,v):bs) k' | k == k'   = Just v
                        | otherwise = utLookup bs k'
 
 
 -- ==========================================================--
 --
-utSureLookup []         msg k'
+utSureLookup []         msg _
    = panic ( "utSureLookup: key not found in " ++ msg )
 utSureLookup ((k,v):bs) msg k'
    | k == k'     = v
@@ -157,7 +157,7 @@ utSureLookup ((k,v):bs) msg k'
 
 -- ==========================================================--
 --
-utLookupDef []         k' defawlt = defawlt
+utLookupDef []         _ defawlt = defawlt
 utLookupDef ((k,v):bs) k' defawlt | k == k'     = v
                                   | otherwise   = utLookupDef bs k' defawlt
 
@@ -179,7 +179,7 @@ utRange al = map second al
 
 -- ==========================================================--
 --
-utLookupAll []         k' = []
+utLookupAll []         _ = []
 utLookupAll ((k,v):bs) k' | k == k'     = v: utLookupAll bs k'
                           | otherwise   =    utLookupAll bs k'
 
@@ -236,7 +236,7 @@ utiConcat = foldr utiAppend utiNil
 --
 utiInterleave :: Iseq -> [Iseq] -> Iseq
 
-utiInterleave is []  = utiNil
+utiInterleave _ []  = utiNil
 utiInterleave is iss = foldl1 glue iss
                        where glue is1 is2 = is1 `utiAppend` (is `utiAppend` is2)
                              foldl1 f (x:xs) = foldl f x xs
@@ -250,7 +250,7 @@ utiLayn :: [Iseq] -> Iseq
 utiLayn iss = utiLaynN 1 iss
               where
               utiLaynN :: Int -> [Iseq] -> Iseq
-              utiLaynN n []       = utiNil
+              utiLaynN _ []       = utiNil
               utiLaynN n (is:isz)
                 = utiConcat [  (utiLjustify 4 (utiAppend (utiNum n) (utiStr ") "))),
                                (utiIndent is),
@@ -295,7 +295,7 @@ utiFWNum width n
 --
 utoEmpty :: Oseq              -- An empty oseq
 
-utoEmpty indent col = []
+utoEmpty _ _ = []
 
 
 -- ==========================================================--
@@ -330,7 +330,7 @@ utiMkStr iseq = utoMkstr (iseq utoEmpty)
 --
 utiChar :: Char -> Iseq
 
-utiChar '\n' rest indent col = '\n' : rest indent 0
+utiChar '\n' rest indent _ = '\n' : rest indent 0
 utiChar c    rest indent col
    | col>=indent  = c   : rest indent (col+1)
    | otherwise    = utpspaces (indent - col) (c : rest indent (indent+1))
@@ -341,7 +341,7 @@ utiChar c    rest indent col
 utiIndent iseq oseq indent col
  = iseq oseq' (max col indent) col
    where
-   oseq' indent' col' = oseq indent col'
+   oseq' _ col' = oseq indent col'
    -- Ignore the indent passed along to oseq;
    -- use the original indent instead.
 
@@ -423,8 +423,8 @@ utSetUnion _ _ = error "utSetUnion: unexpected arguments"
 --utSetIntersection :: (Ord a) => Set a -> Set a -> Set a
 
 utSetIntersection (MkSet [])     (MkSet [])     = (MkSet [])
-utSetIntersection (MkSet [])     (MkSet (b:bs)) = (MkSet [])
-utSetIntersection (MkSet (a:as)) (MkSet [])     = (MkSet [])
+utSetIntersection (MkSet [])     (MkSet (_:_)) = (MkSet [])
+utSetIntersection (MkSet (_:_)) (MkSet [])     = (MkSet [])
 utSetIntersection (MkSet (a:as)) (MkSet (b:bs))
     | a < b   = utSetIntersection (MkSet as) (MkSet (b:bs))
     | a == b  = MkSet (a: (unMkSet (utSetIntersection (MkSet as) (MkSet bs))))
@@ -437,7 +437,7 @@ utSetIntersection _ _ = error "utSetIntersection: unexpected arguments"
 --utSetSubtraction :: (Ord a) => Set a -> Set a -> Set a
 
 utSetSubtraction (MkSet [])     (MkSet [])      = (MkSet [])
-utSetSubtraction (MkSet [])     (MkSet (b:bs))  = (MkSet [])
+utSetSubtraction (MkSet [])     (MkSet (_:_))  = (MkSet [])
 utSetSubtraction (MkSet (a:as)) (MkSet [])      = (MkSet (a:as))
 utSetSubtraction (MkSet (a:as)) (MkSet (b:bs))
     | a < b   = MkSet (a: (unMkSet (utSetSubtraction (MkSet as) (MkSet (b:bs)))))
@@ -450,7 +450,7 @@ utSetSubtraction _ _ = error "utSetSubtraction: unexpected arguments"
 --
 --utSetElementOf :: (Ord a) => a -> Set a -> Bool
 
-utSetElementOf x (MkSet [])       = False
+utSetElementOf _ (MkSet [])       = False
 utSetElementOf x (MkSet (y:ys))   = x==y || (x>y && utSetElementOf x (MkSet ys))
 
 
@@ -458,7 +458,7 @@ utSetElementOf x (MkSet (y:ys))   = x==y || (x>y && utSetElementOf x (MkSet ys))
 --
 --utSetSubsetOf :: (Ord a) => Set a -> Set a -> Bool
 
-utSetSubsetOf (MkSet [])        (MkSet bs) = True
+utSetSubsetOf (MkSet [])        (MkSet _) = True
 utSetSubsetOf (MkSet (a:as))    (MkSet bs)
     = utSetElementOf a (MkSet bs) && utSetSubsetOf (MkSet as) (MkSet bs)
 
@@ -524,7 +524,7 @@ utBagEmpty = []
 --
 splitList :: (a -> Bool) -> [a] -> ([a], [a])
 
-splitList p []      = ([],[])
+splitList _ []      = ([],[])
 splitList p (x:xs)  = case splitList p xs of
                         (ayes, noes) ->
                           if p x then (x:ayes, noes) else (ayes, x:noes)
@@ -533,12 +533,12 @@ splitList p (x:xs)  = case splitList p xs of
 
 -- ================================================--
 --
-first (a,b) = a
+first (a,_) = a
 
 
 -- ================================================--
 --
-second (a,b) = b
+second (_,b) = b
 
 
 -- ================================================--
@@ -550,7 +550,7 @@ mapAccuml :: (a -> b -> (a, c)) -- Function of accumulator and element
              -> [b]               -- Input list
              -> (a, [c])         -- Final accumulator and result list
 
-mapAccuml f acc []     = (acc, [])
+mapAccuml _ acc []     = (acc, [])
 mapAccuml f acc (x:xs) = (acc2, x':xs')
                          where (acc1, x')  = f acc x
                                (acc2, xs') = mapAccuml f acc1 xs
@@ -567,14 +567,14 @@ unzip2 ((a,b):abs) = ( (a:as), (b:bs) )
 -- ================================================--
 --
 map1st :: (a -> b) -> [(a,c)] -> [(b,c)]
-map1st f [] = []
+map1st _ [] = []
 map1st f ((a,b):abs) = (f a,b): map1st f abs
 
 
 -- ================================================--
 --
 map2nd :: (a -> b) -> [(c,a)] -> [(c,b)]
-map2nd f [] = []
+map2nd _ [] = []
 map2nd f ((a,b):abs) = (a,f b): map2nd f abs
 
 
@@ -582,8 +582,8 @@ map2nd f ((a,b):abs) = (a,f b): map2nd f abs
 --
 interleave :: [a] -> [[a]] -> [a]
 
-interleave e [] = []
-interleave e [xs] = xs
+interleave _ [] = []
+interleave _ [xs] = xs
 interleave e (xs:xs2:xss) = xs ++ e ++ (interleave e (xs2:xss))
 
 
@@ -601,7 +601,7 @@ fetchS :: ST a a
 fetchS s = (s, s)
 
 assignS :: a -> ST () a
-assignS snew s = ((), snew)
+assignS snew _ = ((), snew)
 
 doStatefulOp1 :: (a -> ST b b) -> b -> a -> (b, b)
 doStatefulOp1 f initState initValue1

@@ -38,7 +38,7 @@ itrapstate :: Constructed b => ((Int,Int),(Int,Int)) -> (a->b->(a,b)) -> ((Int,I
 itrapstate ((i,k),(j,l)) f c d s arr = runST(itrapstate' i k s)
         where
         itrapstate' i k s = if k > l then return (s,arr)
-                            else (itrapstatesnd i k s >>= \(s,arr) ->
+                            else (itrapstatesnd i k s >>= \(s,_arr) ->
                                 itrapstate' i (k+1) s)
         itrapstatesnd i k s = if i > j then return (s,arr)
                             else (readSTArray arr (i,k) >>= \val ->
@@ -76,7 +76,7 @@ instance Constructed Bool where
 
 instance Constructed Int where
    normal 0 = True
-   normal n = True
+   normal _n = True
 
 instance (Constructed a, Constructed b) => Constructed (a,b) where
    normal (x,y) = normal x && normal y

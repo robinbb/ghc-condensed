@@ -35,7 +35,7 @@ instance HMV NodeArcsHidden graph node
 gn :: HMV NodeArcsHidden graph node
    => graph
    -> SS (graph -> node Int -> IO ())
-gn graph = fmapSS (\ arcsHidden -> (\ graph node -> modd arcsHidden graph node))
+gn _ = fmapSS (\ arcsHidden -> (\ graph node -> modd arcsHidden graph node))
                   (toSS (error "C" :: SB (Maybe NodeArcsHidden)))
 
 -- The call to modd gives rise to

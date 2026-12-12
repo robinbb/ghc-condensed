@@ -73,7 +73,7 @@ instance Ord ChessSet where
     _ <= _ = True			
 
 instance Show ChessSet where
-   showsPrec p board@(Board sze n f ts)
+   showsPrec _ (Board sze n _ ts)
       = showString (printBoard sze sortedTrail 1)
         where
 	   sortedTrail = quickSort
@@ -103,7 +103,7 @@ depending on the representation ensures the remaining trail is valid
 
 \begin{code}
 deleteFirst::ChessSet -> ChessSet
-deleteFirst (Board s n f ts) = Board s (n-1) (maybe (error "last: empty list") NE.last (NE.nonEmpty ts')) ts'
+deleteFirst (Board s n _ ts) = Board s (n-1) (maybe (error "last: empty list") NE.last (NE.nonEmpty ts')) ts'
 			       where
 			           ts' = maybe (error "init: empty list") NE.init (NE.nonEmpty ts)
 
@@ -112,7 +112,7 @@ positionPiece::Int -> ChessSet -> Tile
 positionPiece x (Board _ n _ ts) = ts !! (n - x)
 
 lastPiece::ChessSet -> Tile
-lastPiece (Board _ _ _ (t:ts)) = t
+lastPiece (Board _ _ _ (t:_)) = t
 lastPiece _ = error "lastPiece: unexpected argument"
 
 firstPiece::ChessSet -> Tile
@@ -122,7 +122,7 @@ pieceAtTile::Tile -> ChessSet -> Int
 pieceAtTile x (Board _ _ _ ts)
    = find x ts
      where
-	find x [] = error "Tile not used"
+	find _ [] = error "Tile not used"
 	find x (y:xs)
 	   | x == y    = 1 + length xs
 	   | otherwise = find x xs
@@ -137,7 +137,7 @@ Various auxiliary functions used above which I would of liked to
 include in @where@ clauses if they were not so large.
 
 \begin{code}
-assignMoveNo [] size x
+assignMoveNo [] _ _
    = []
 assignMoveNo ((x,y):t) size z
    =(((y-1)*size)+x,z):assignMoveNo t size (z-1)

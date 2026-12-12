@@ -10,5 +10,5 @@ import Language.Haskell.TH
 sp :: Q ()
 sp =
     $(do
-        instances <- reifyInstances ''Show [ VarT (mkName "id") ]
+        _ <- reifyInstances ''Show [ VarT (mkName "id") ]
         [e| return () |])

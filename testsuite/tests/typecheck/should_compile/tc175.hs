@@ -17,4 +17,4 @@ import Text.Show (Show(show, showsPrec))
 instance Show (a->b) where
   showsPrec = error "showsPrec: not implemented"
 
-foo x = show (\ _ -> True)
+foo _ = show (\ _ -> True)

@@ -1,5 +1,5 @@
 T22478e.hs:8:6: error: [GHC-78249]
-    Illegal invisible type pattern: @[a, b]
+    Illegal invisible type pattern: @[_a, _b]
     Suggested fix:
       Perhaps you intended to use the ‘TypeAbstractions’ extension
 
@@ -9,22 +9,22 @@ T22478e.hs:9:6: error: [GHC-78249]
       Perhaps you intended to use the ‘TypeAbstractions’ extension
 
 T22478e.hs:10:6: error: [GHC-78249]
-    Illegal invisible type pattern: @(t @k)
+    Illegal invisible type pattern: @(_t @_k)
     Suggested fix:
       Perhaps you intended to use the ‘TypeAbstractions’ extension
 
 T22478e.hs:10:6: error: [GHC-23482]
-    Illegal visible kind application: @k
+    Illegal visible kind application: @_k
     Suggested fix:
       Perhaps you intended to use the ‘TypeApplications’ extension
 
 T22478e.hs:11:6: error: [GHC-78249]
-    Illegal invisible type pattern: @(t :: k)
+    Illegal invisible type pattern: @(_t :: k)
     Suggested fix:
       Perhaps you intended to use the ‘TypeAbstractions’ extension
 
 T22478e.hs:12:6: error: [GHC-78249]
-    Illegal invisible type pattern: @('(a, b))
+    Illegal invisible type pattern: @('(_a, _b))
     Suggested fix:
       Perhaps you intended to use the ‘TypeAbstractions’ extension
 

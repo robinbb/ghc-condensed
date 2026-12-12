@@ -13,7 +13,7 @@ T21158.hs:18:14: error: [GHC-83865]
     • Relevant bindings include
         foo1 :: [Int] -> T b (bound at T21158.hs:18:1)
 
-T21158.hs:21:49: error: [GHC-83865]
+T21158.hs:21:50: error: [GHC-83865]
     • Couldn't match type: F b1
                      with: F b
       Expected: [F b]
@@ -22,8 +22,8 @@ T21158.hs:21:49: error: [GHC-83865]
       The type variable ‘b1’ is ambiguous
     • In the second argument of ‘MkT’, namely ‘y’
       In the expression: MkT newx y
-      In a case alternative: MkT x y -> MkT newx y
+      In a case alternative: MkT _x y -> MkT newx y
     • Relevant bindings include
-        y :: [F b1] (bound at T21158.hs:21:35)
+        y :: [F b1] (bound at T21158.hs:21:36)
         foo2 :: [Int] -> T b (bound at T21158.hs:21:1)
 

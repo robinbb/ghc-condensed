@@ -32,7 +32,7 @@ main = do
   print (filter (hasDataArg 999333) cs)
 
 hasDataArg x (ConstrClosure _ _ dataArgs _ _ _) = any (== x) dataArgs
-hasDataArg x _ = False
+hasDataArg _ _ = False
 
 unbox :: a -> IO [GenClosure Box]
 unbox a = loop (asBox a)

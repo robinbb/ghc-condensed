@@ -16,6 +16,6 @@ class IncrSelf a where
 
 
 instanceIncrSelfTuple :: Int -> Q [Dec]
-instanceIncrSelfTuple n = [d| incrSelf value = True |]
+instanceIncrSelfTuple _ = [d| incrSelf _ = True |]
 
 

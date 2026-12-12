@@ -60,9 +60,9 @@ happyParse start_state = happyNewToken start_state notHappyAtAll notHappyAtAll
 -- If the current token is ERROR_TOK, it means we've just accepted a partial
 -- parse (a %partial parser).  We must ignore the saved token on the top of
 -- the stack in this case.
-happyAccept ERROR_TOK tk st sts (_ `HappyStk` ans `HappyStk` _) =
+happyAccept ERROR_TOK _ _ _ (_ `HappyStk` ans `HappyStk` _) =
         happyReturn1 ans
-happyAccept j tk st sts (HappyStk ans _) =
+happyAccept j _ st _ (HappyStk ans _) =
         (happyTcHack j (happyTcHack st)) (happyReturn1 ans)
 
 -----------------------------------------------------------------------------
@@ -146,23 +146,23 @@ happyShift new_state ERROR_TOK tk st sts stk@(x `HappyStk` _) =
 -- trace "shifting the error token" $
      happyDoAction i tk new_state (HappyCons st sts) stk
 
-happyShift new_state i tk st sts stk =
+happyShift new_state _ tk st sts stk =
      happyNewToken new_state (HappyCons st sts) (MK_TOKEN(tk) `HappyStk` stk)
 
 -- happyReduce is specialised for the common cases.
 
-happySpecReduce_0 i fn ERROR_TOK tk st sts stk
+happySpecReduce_0 _ _ ERROR_TOK tk st sts stk
      = happyFail [] ERROR_TOK tk st sts stk
 happySpecReduce_0 nt fn j tk st sts stk
      = happyGoto nt j tk st (HappyCons st sts) (fn `HappyStk` stk)
 
-happySpecReduce_1 i fn ERROR_TOK tk st sts stk
+happySpecReduce_1 _ _ ERROR_TOK tk st sts stk
      = happyFail [] ERROR_TOK tk st sts stk
 happySpecReduce_1 nt fn j tk _ sts@(HappyCons st _) (v1 `HappyStk` stk')
      = let r = fn v1 in
        happySeq r (happyGoto nt j tk st sts (r `HappyStk` stk'))
 
-happySpecReduce_2 i fn ERROR_TOK tk st sts stk
+happySpecReduce_2 _ _ ERROR_TOK tk st sts stk
      = happyFail [] ERROR_TOK tk st sts stk
 happySpecReduce_2 nt fn j tk _
   (HappyCons _ sts@(HappyCons st _))
@@ -170,7 +170,7 @@ happySpecReduce_2 nt fn j tk _
      = let r = fn v1 v2 in
        happySeq r (happyGoto nt j tk st sts (r `HappyStk` stk'))
 
-happySpecReduce_3 i fn ERROR_TOK tk st sts stk
+happySpecReduce_3 _ _ ERROR_TOK tk st sts stk
      = happyFail [] ERROR_TOK tk st sts stk
 happySpecReduce_3 nt fn j tk _
   (HappyCons _ (HappyCons _ sts@(HappyCons st _)))
@@ -178,15 +178,15 @@ happySpecReduce_3 nt fn j tk _
      = let r = fn v1 v2 v3 in
        happySeq r (happyGoto nt j tk st sts (r `HappyStk` stk'))
 
-happyReduce k i fn ERROR_TOK tk st sts stk
+happyReduce _ _ _ ERROR_TOK tk st sts stk
      = happyFail [] ERROR_TOK tk st sts stk
-happyReduce k nt fn j tk st sts stk
+happyReduce k nt fn j tk _ sts stk
      = case happyDrop MINUS(k,(1# :: Happy_Int)) sts of
          sts1@(HappyCons st1 _) ->
                 let r = fn stk in -- it doesn't hurt to always seq here...
                 happyDoSeq r (happyGoto nt j tk st1 sts1 r)
 
-happyMonadReduce k nt fn ERROR_TOK tk st sts stk
+happyMonadReduce _ _ _ ERROR_TOK tk st sts stk
      = happyFail [] ERROR_TOK tk st sts stk
 happyMonadReduce k nt fn j tk st sts stk =
       case happyDrop k (HappyCons st sts) of
@@ -195,9 +195,9 @@ happyMonadReduce k nt fn j tk st sts stk =
           happyThen1 (fn stk tk)
                      (\r -> happyGoto nt j tk st1 sts1 (r `HappyStk` drop_stk))
 
-happyMonad2Reduce k nt fn ERROR_TOK tk st sts stk
+happyMonad2Reduce _ _ _ ERROR_TOK tk st sts stk
      = happyFail [] ERROR_TOK tk st sts stk
-happyMonad2Reduce k nt fn j tk st sts stk =
+happyMonad2Reduce k nt fn _ tk st sts stk =
       case happyDrop k (HappyCons st sts) of
         sts1@(HappyCons st1 _) ->
           let drop_stk = happyDropStk k stk
@@ -212,7 +212,7 @@ happyDrop 0# l               = l
 happyDrop n  (HappyCons _ t) = happyDrop MINUS(n,(1# :: Happy_Int)) t
 
 happyDropStk 0# l                 = l
-happyDropStk n  (x `HappyStk` xs) = happyDropStk MINUS(n,(1#::Happy_Int)) xs
+happyDropStk n  (_ `HappyStk` xs) = happyDropStk MINUS(n,(1#::Happy_Int)) xs
 
 -----------------------------------------------------------------------------
 -- Moving to a new state after a reduction
@@ -226,7 +226,7 @@ happyGoto nt j tk st =
 -- Error recovery (ERROR_TOK is the error token)
 
 -- parse error if we are in recovery and we fail again
-happyFail explist ERROR_TOK tk old_st _ stk@(x `HappyStk` _) =
+happyFail explist ERROR_TOK tk _ _ (x `HappyStk` _) =
      let i = GET_ERROR_TOKEN(x) in
 --      trace "failing" $
         happyError_ explist i tk
@@ -244,7 +244,7 @@ happyFail  ERROR_TOK tk old_st (HappyCons action sts)
 
 -- Enter error recovery: generate an error token,
 --                       save the old token and carry on.
-happyFail explist i tk action sts stk =
+happyFail _ i tk action sts stk =
 -- trace "entering error recovery" $
         happyDoAction ERROR_TOK tk action sts (MK_ERROR_TOKEN(i) `HappyStk` stk)
 
@@ -257,7 +257,7 @@ notHappyAtAll = Prelude.error "Internal Happy error\n"
 -- Hack to get the typechecker to accept our action functions
 
 happyTcHack :: Happy_Int -> a -> a
-happyTcHack x y = y
+happyTcHack _ y = y
 {-# INLINE happyTcHack #-}
 
 -----------------------------------------------------------------------------
@@ -268,7 +268,7 @@ happyTcHack x y = y
 
 happyDoSeq, happyDontSeq :: a -> b -> b
 happyDoSeq   a b = a `Prelude.seq` b
-happyDontSeq a b = b
+happyDontSeq _ b = b
 
 -----------------------------------------------------------------------------
 -- Don't inline any functions from the template.  GHC has a nasty habit

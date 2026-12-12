@@ -14,7 +14,7 @@ import Prelude (error, seq)
 -- In both cases, the parameter x should not be absent
 
 f :: Int -> Int -> Int
-f x y = error (show x)
+f x _ = error (show x)
 {-# NOINLINE f #-}
 
 h :: (Int -> Int) -> Int

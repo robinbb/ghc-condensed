@@ -17,4 +17,4 @@ main = handle userInterrupt $ do
   putStrLn "Fail: never received  exception"
 
 userInterrupt UserInterrupt = putStrLn "Success: caught UserInterrupt"
-userInterrupt e             = putStrLn "Fail: caught unexpected exception"
+userInterrupt _             = putStrLn "Fail: caught unexpected exception"

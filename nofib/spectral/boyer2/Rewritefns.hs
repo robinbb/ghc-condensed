@@ -23,34 +23,34 @@ import Prelude (error)
 import Lisplikefns
 
 applysubst :: Lisplist -> Lisplist -> Lisplist
-applysubst alist Nil           = Nil
-applysubst alist term@(Atom x) =
+applysubst _ Nil           = Nil
+applysubst alist term@(Atom _) =
     case assoc (term, alist) of
-    	Cons (yh, yt) -> yt
+    	Cons (_, yt) -> yt
     	_             -> term
 applysubst alist (Cons (x, y)) = Cons (x, applysubstlst alist y)
 
 applysubstlst :: Lisplist -> Lisplist -> Lisplist
-applysubstlst alist Nil           = Nil
-applysubstlst alist (Atom x)      = error "Malformed list"
+applysubstlst _ Nil           = Nil
+applysubstlst _ (Atom _)      = error "Malformed list"
 applysubstlst alist (Cons (x, y)) =
     Cons (applysubst alist x, applysubstlst alist y)
 
 
 rewrite :: Lisplist -> LUT -> Lisplist
-rewrite Nil term             = Nil
-rewrite expr@(Atom x) term   = expr
+rewrite Nil _             = Nil
+rewrite expr@(Atom _) _   = expr
 rewrite (Cons (l1, l2)) term =
     rewritewithlemmas (Cons (l1, rewriteargs l2 term))
 	(getLUT (tv l1, term)) term
 
 rewriteargs :: Lisplist -> LUT -> Lisplist
-rewriteargs Nil term           = Nil
-rewriteargs (Atom x) term      = error "Malformed list"
+rewriteargs Nil _           = Nil
+rewriteargs (Atom _) _      = error "Malformed list"
 rewriteargs (Cons (x, y)) term = Cons (rewrite x term, rewriteargs y term)
 
 rewritewithlemmas :: Lisplist -> [Lisplist] -> LUT -> Lisplist
-rewritewithlemmas t [] term = t
+rewritewithlemmas t [] _ = t
 rewritewithlemmas t (lh:lt) term
     | b = rewrite (applysubst u (caddr lh)) term
     | otherwise = rewritewithlemmas t lt term
@@ -62,7 +62,7 @@ onewayunify t1 t2 = onewayunify1 t1 t2 Nil
 
 onewayunify1 :: Lisplist -> Lisplist -> Lisplist -> (Bool, Lisplist)
 onewayunify1 t1 t2 u | atom t2          = case assoc (t2, u) of
-		            Cons (x, y) -> (t1 == y, u)
+		            Cons (_, y) -> (t1 == y, u)
    	    		    _           -> (True, Cons (Cons (t2, t1), u))
                      | atom t1          = (False, u)
     		     | car t1 == car t2 = onewayunify1lst (cdr t1) (cdr t2) u

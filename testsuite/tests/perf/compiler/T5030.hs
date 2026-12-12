@@ -145,7 +145,7 @@ data Operation cpu resultSize where
 type CDM cpu a = IO a
 
 ($=) :: Var cpu size -> Operation cpu size -> CDM cpu ()
-var $= op = undefined
+_ $= _ = undefined
 
 tempVar :: CDM cpu (Var cpu size)
 tempVar = do
@@ -198,20 +198,20 @@ cnst x = Left (Const x)
 longCompilingProgram :: CDM DummyCPU ()
 longCompilingProgram = do
 -- the number of lines below greatly affects compilation time.
-        x10 <- op $ Add (Var DummyZero) (cnst 10)
-        x10 <- op $ Add (Var DummyZero) (cnst 10)
-        x10 <- op $ Add (Var DummyZero) (cnst 10)
-        x10 <- op $ Add (Var DummyZero) (cnst 10)
-        x10 <- op $ Add (Var DummyZero) (cnst 10)
-        x10 <- op $ Add (Var DummyZero) (cnst 10)
-        x10 <- op $ Add (Var DummyZero) (cnst 10)
-        x10 <- op $ Add (Var DummyZero) (cnst 10)
-        x10 <- op $ Add (Var DummyZero) (cnst 10)
-        x10 <- op $ Add (Var DummyZero) (cnst 10)
-        x10 <- op $ Add (Var DummyZero) (cnst 10)
-        x10 <- op $ Add (Var DummyZero) (cnst 10)
-        x10 <- op $ Add (Var DummyZero) (cnst 10)
-        x10 <- op $ Add (Var DummyZero) (cnst 10)
-        x10 <- op $ Add (Var DummyZero) (cnst 10)
-        x10 <- op $ Add (Var DummyZero) (cnst 10)
+        _ <- op $ Add (Var DummyZero) (cnst 10)
+        _ <- op $ Add (Var DummyZero) (cnst 10)
+        _ <- op $ Add (Var DummyZero) (cnst 10)
+        _ <- op $ Add (Var DummyZero) (cnst 10)
+        _ <- op $ Add (Var DummyZero) (cnst 10)
+        _ <- op $ Add (Var DummyZero) (cnst 10)
+        _ <- op $ Add (Var DummyZero) (cnst 10)
+        _ <- op $ Add (Var DummyZero) (cnst 10)
+        _ <- op $ Add (Var DummyZero) (cnst 10)
+        _ <- op $ Add (Var DummyZero) (cnst 10)
+        _ <- op $ Add (Var DummyZero) (cnst 10)
+        _ <- op $ Add (Var DummyZero) (cnst 10)
+        _ <- op $ Add (Var DummyZero) (cnst 10)
+        _ <- op $ Add (Var DummyZero) (cnst 10)
+        _ <- op $ Add (Var DummyZero) (cnst 10)
+        _ <- op $ Add (Var DummyZero) (cnst 10)
         return ()

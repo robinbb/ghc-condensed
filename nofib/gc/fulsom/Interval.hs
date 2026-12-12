@@ -93,10 +93,10 @@ instance (Show a,RealFloat a) =>
 -- Error functions - un-used.
 
 error0 = error "Not implemented."
-error1 a = error "Not implemented."
-error2 a b = error "Not implemented."
-error3 a b c = error "Not implemented."
-error4 a b c d = error "Not implemented."
+error1 _ = error "Not implemented."
+error2 _ _ = error "Not implemented."
+error3 _ _ _ = error "Not implemented."
+error4 _ _ _ _ = error "Not implemented."
 
 
 --  Eq class functions
@@ -105,24 +105,24 @@ error4 a b c d = error "Not implemented."
 --  Ord class functions
 
 ivLess (Pt b)    (Pt c)    = b < c
-ivLess (a :#: b) (c :#: d) = b < c
-ivLess (Pt b)    (c :#: d) = b < c
-ivLess (a :#: b) (Pt c)    = b < c
+ivLess (_ :#: b) (c :#: _) = b < c
+ivLess (Pt b)    (c :#: _) = b < c
+ivLess (_ :#: b) (Pt c)    = b < c
 
 ivLeEq (Pt b)    (Pt d)    = b <= d
-ivLeEq (a :#: b) (c :#: d) = b <= d
-ivLeEq (Pt b)    (c :#: d) = b <= d
-ivLeEq (a :#: b) (Pt d)    = b <= d
+ivLeEq (_ :#: b) (_ :#: d) = b <= d
+ivLeEq (Pt b)    (_ :#: d) = b <= d
+ivLeEq (_ :#: b) (Pt d)    = b <= d
 
 ivGreat (Pt a)    (Pt d)    = a > d
-ivGreat (a :#: b) (c :#: d) = a > d
-ivGreat (Pt a)    (c :#: d) = a > d
-ivGreat (a :#: b) (Pt d)    = a > d
+ivGreat (a :#: _) (_ :#: d) = a > d
+ivGreat (Pt a)    (_ :#: d) = a > d
+ivGreat (a :#: _) (Pt d)    = a > d
 
 ivGrEq (Pt a)    (Pt c)    = a >= c
-ivGrEq (a :#: b) (c :#: d) = a >= c
-ivGrEq (Pt a)    (c :#: d) = a >= c
-ivGrEq (a :#: b) (Pt c)    = a >= c
+ivGrEq (a :#: _) (c :#: _) = a >= c
+ivGrEq (Pt a)    (c :#: _) = a >= c
+ivGrEq (a :#: _) (Pt c)    = a >= c
 
 ivMin (Pt a)    (Pt c)    = Pt (min a c)
 ivMin (a :#: b) (c :#: d) = (min a c) :#: (min b d)
@@ -171,7 +171,7 @@ minmax [a] = a :#: a
 minmax (a:as)  = case True of
                   True | (a > s) -> f :#: a
                   True | (a < f) -> a :#: s
-                  otherwise      -> f :#: s
+                  _      -> f :#: s
                  where
                      (f, s) = case minmax as of { f :#: s -> (f, s); _ -> error "minmax: unexpected value" }
 minmax _ = error "minmax: unexpected argument"
@@ -210,29 +210,29 @@ ivPower x y = exp (log x * y)                -- Optimise for x ** 2
 
 
 ivSin :: (Floating a) => (Interval a) -> (Interval a)
-ivSin a = error "Floating op not defined."
+ivSin _ = error "Floating op not defined."
 ivCos :: (Floating a) => (Interval a) -> (Interval a)
-ivCos a = error "Floating op not defined."
+ivCos _ = error "Floating op not defined."
 ivTan :: (Floating a) => (Interval a) -> (Interval a)
-ivTan a = error "Floating op not defined."
+ivTan _ = error "Floating op not defined."
 ivAsin :: (Floating a) => (Interval a) -> (Interval a)
-ivAsin a = error "Floating op not defined."
+ivAsin _ = error "Floating op not defined."
 ivAcos :: (Floating a) => (Interval a) -> (Interval a)
-ivAcos a = error "Floating op not defined."
+ivAcos _ = error "Floating op not defined."
 ivAtan :: (Floating a) => (Interval a) -> (Interval a)
-ivAtan a = error "Floating op not defined."
+ivAtan _ = error "Floating op not defined."
 ivSinh :: (Floating a) => (Interval a) -> (Interval a)
-ivSinh a = error "Floating op not defined."
+ivSinh _ = error "Floating op not defined."
 ivCosh :: (Floating a) => (Interval a) -> (Interval a)
-ivCosh a = error "Floating op not defined."
+ivCosh _ = error "Floating op not defined."
 ivTanh :: (Floating a) => (Interval a) -> (Interval a)
-ivTanh a = error "Floating op not defined."
+ivTanh _ = error "Floating op not defined."
 ivAsinh :: (Floating a) => (Interval a) -> (Interval a)
-ivAsinh a = error "Floating op not defined."
+ivAsinh _ = error "Floating op not defined."
 ivAcosh :: (Floating a) => (Interval a) -> (Interval a)
-ivAcosh a = error "Floating op not defined."
+ivAcosh _ = error "Floating op not defined."
 ivAtanh :: (Floating a) => (Interval a) -> (Interval a)
-ivAtanh a = error "Floating op not defined."
+ivAtanh _ = error "Floating op not defined."
 
 -- Extra math functions not part of classes
 
@@ -254,14 +254,14 @@ bothalf _ = error "bothalf: unexpected argument"
 topbit  (a :#: b) = (a+b)/2-0.001 :#: b
 topbit _ = error "topbit: unexpected argument"
 
-lo (a :#: b) = a
+lo (a :#: _) = a
 lo _ = error "lo: unexpected argument"
-hi (a :#: b) = b
+hi (_ :#: b) = b
 hi _ = error "hi: unexpected argument"
 
-down (a :#: b) = Pt a
+down (a :#: _) = Pt a
 down _ = error "down: unexpected argument"
-up   (a :#: b) = Pt b
+up   (_ :#: b) = Pt b
 up _ = error "up: unexpected argument"
 
 unpt (Pt a) = a

@@ -10,7 +10,7 @@ class C a b | a -> b where
   op :: a -> a
 
 foo :: forall a b. C a b => a -> b -> a
-foo x y = blah x
+foo x _y = blah x
   where
     -- GHC should infer
     -- blah :: a -> a

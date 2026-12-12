@@ -31,8 +31,8 @@ spaces :: Int -> [Char]
 spaces n = rep n ' '
 
 zip2 :: [a] -> [b] -> [(a,b)]
-zip2 x [] = []
-zip2 [] y = []
+zip2 _ [] = []
+zip2 [] _ = []
 zip2 (a:x) (b:y) = (a,b):zip2 x y
 \end{code}
 

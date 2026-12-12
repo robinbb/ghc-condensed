@@ -84,7 +84,7 @@ instance Functor Tag where
     fmap f (TagText x) = TagText (f x)
     fmap f (TagComment x) = TagComment (f x)
     fmap f (TagWarning x) = TagWarning (f x)
-    fmap f (TagPosition x y) = TagPosition x y
+    fmap _ (TagPosition x y) = TagPosition x y
 
 
 -- | Test if a 'Tag' is a 'TagOpen'

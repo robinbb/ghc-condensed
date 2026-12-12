@@ -34,11 +34,11 @@ dxApplyDSubst_2 (DXFunc dxs dxt)    = Func (map dxApplyDSubst_2 dxs)
 --
 dxApplyDSubst :: DSubst -> DExpr -> Domain
 
-dxApplyDSubst rho DXTwo = Two
+dxApplyDSubst _ DXTwo = Two
 dxApplyDSubst rho (DXVar alpha)      = utSureLookup rho "dxApplySubst" alpha
-dxApplyDSubst rho (DXLift1 [])       = Two  -- *** kludge *** --
+dxApplyDSubst _ (DXLift1 [])       = Two  -- *** kludge *** --
 dxApplyDSubst rho (DXLift1 dxs)      = Lift1 (map (dxApplyDSubst rho) dxs)
-dxApplyDSubst rho (DXLift2 [])       = Lift1 [Two]
+dxApplyDSubst _ (DXLift2 [])       = Lift1 [Two]
                                        -- ** MEGA HACK ** --
                                        -- panic "dxApplyDSubst"
 dxApplyDSubst rho (DXLift2 dxs)      = Lift2 (map (dxApplyDSubst rho) dxs)
@@ -100,7 +100,7 @@ dxDiff db ds
    = case
         doStatefulOp2 dxDiff_aux (fromEnum 'a', []) ds db
      of
-        (dexpr, (num, dsubst)) -> (dexpr, dsubst)
+        (dexpr, (_, dsubst)) -> (dexpr, dsubst)
 
 
 dxDiff_aux Two Two
@@ -128,7 +128,7 @@ dxDiff_aux (Func dss1 dt1) (Func dss2 dt2)
      returnS (DXFunc new_dss1_dss2 new_dt1_dt2)
      ))
 
-dxDiff_aux other1 other2
+dxDiff_aux _ _
    = panic "dxDiff_aux"
 
 
@@ -141,7 +141,7 @@ dxDiff_list (a:as) (b:bs)
      returnS (new_a_b : new_as_bs)
      ))
 
-dxDiff_list other1 other2
+dxDiff_list _ _
    = panic "dxDiff_list: unequal lists"
 
 

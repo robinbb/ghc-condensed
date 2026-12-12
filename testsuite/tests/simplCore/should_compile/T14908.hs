@@ -70,5 +70,5 @@ instance Arbitrary Expr where
                               _ -> error "arbitrary: unexpected value"
 
 main = do
-  [a,b] <- map (read :: String -> Int) <$> getArgs
+  [_,_] <- map (read :: String -> Int) <$> getArgs
   quickCheckWith (stdArgs {maxSize = fromIntegral 10, maxSuccess = fromIntegral 1000}) testNFD

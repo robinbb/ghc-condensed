@@ -25,7 +25,7 @@ neg b = case b of
 nUll :: List alpha -> Boolean
 nUll l = case l of 
            Nil -> TT
-           Cons y ys  -> FF 
+           Cons _ _  -> FF 
 
 idl ::  List a -> List a
 idl xs  = case xs of
@@ -45,14 +45,14 @@ app  xs zs  = case xs of
 lEngth :: List a -> Nat
 lEngth xs = case xs of 
               Nil -> Zero  
-              Cons y ys  -> Succ(lEngth ys) 
+              Cons _ ys  -> Succ(lEngth ys) 
 
 before :: List Nat -> List Nat
 before xs = case xs of
               Nil -> Nil
               Cons y ys -> case y of 
                               Zero -> Nil
-                              Succ n -> Cons y (before ys)       
+                              Succ _ -> Cons y (before ys)       
 
 rEverse :: List alpha -> List alpha
 rEverse rs = case rs of

@@ -86,19 +86,19 @@ class (Lattice a, Dynamic a) => Sig a where
 data Stream a = Snil | Scons a (Stream a)  deriving (Eq,Show{-was:Text-})
 
 shead :: Stream a -> a
-shead (Scons x xs) = x
+shead (Scons x _) = x
 shead _ = error "shead: unexpected argument"
 
 stail :: Stream a -> Stream a
-stail (Scons x xs) = xs
+stail (Scons _ xs) = xs
 stail _ = error "stail: unexpected argument"
 
 snull :: Stream a -> Bool
 snull Snil = True
-snull (Scons x xs) = False
+snull (Scons _ _) = False
 
 smap :: (a->b) -> Stream a -> Stream b
-smap f Snil = Snil
+smap _ Snil = Snil
 smap f (Scons x xs) = Scons (f x) (smap f xs)
 
 stake, sdrop :: Int -> Stream a -> Stream a
@@ -111,7 +111,7 @@ stake _ _ = error "stake: unexpected arguments"
 
 sdrop 0 xs = xs
 --should be:sdrop (i+1) (Scons x xs) = sdrop i xs
-sdrop i (Scons x xs) | i < 0     = error "Signal.sdrop: < 0"
+sdrop i (Scons _ xs) | i < 0     = error "Signal.sdrop: < 0"
                      | otherwise = sdrop i xs
 sdrop _ _ = error "sdrop: unexpected arguments"
 

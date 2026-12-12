@@ -38,13 +38,13 @@ DoExpansion3.hs:36:12: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefaul
       In the expression:
         do x <- getChar
            let y = 2
-           z <- getChar
+           _z <- getChar
            return (x + y)
       In an equation for ‘gggg3’:
           gggg3
             = do x <- getChar
                  let y = 2
-                 z <- getChar
+                 _z <- getChar
                  return (x + y)
 
 DoExpansion3.hs:36:22: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
@@ -55,7 +55,7 @@ DoExpansion3.hs:36:22: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefaul
       In the expression:
         do x <- getChar
            let y = 2
-           z <- getChar
+           _z <- getChar
            return (x + y)
 
 DoExpansion3.hs:38:12: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]

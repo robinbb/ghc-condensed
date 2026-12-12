@@ -64,7 +64,7 @@ allow_null p x	| null result	= [([], x)]
 	result			= p x
 
 forbid_null :: Parser [a] -> Parser [a]
-forbid_null p = filter (\(r, x) -> (not . null) r) . p
+forbid_null p = filter (\(r, _) -> (not . null) r) . p
 
 -- More Parser Combinators:
 
@@ -91,12 +91,12 @@ remove_right p1 p2 = transform fst (sequence2 p1 p2)
 enclose :: Parser a -> Parser b -> Parser c -> Parser b
 enclose p1 p2 p3 		= transform take_mid (sequence3 p1 p2 p3)
   where
-	take_mid (a, b, c)	= b
+	take_mid (_, b, _)	= b
 
 glue :: Parser a -> Parser b -> Parser c -> Parser (a, c)
 glue p1 p2 p3			= transform drop_mid (sequence3 p1 p2 p3)
   where
-	drop_mid (a, b, c)	= (a, c)
+	drop_mid (a, _, c)	= (a, c)
 
 -- Elementary Parser:
 

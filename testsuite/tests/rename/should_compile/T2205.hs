@@ -9,9 +9,9 @@ module ShouldCompile where
  data a :-> b = P a b
 
  fst3:: (a :-> (b :-> c)) -> a
- fst3 (P a (P b c)) = a
+ fst3 (P a (P _ _)) = a
 
 
  fst3':: (a :-> b :-> c) -> a
- fst3' (P a (P b c)) = a
+ fst3' (P a (P _ _)) = a
 

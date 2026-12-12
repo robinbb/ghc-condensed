@@ -22,16 +22,16 @@ data T a where
 
 writeInt:: T a -> IORef a -> IO ()
 writeInt v ref = case v of
-                   ~(Li x) -> writeIORef ref (1::Int)
+                   ~(Li _x) -> writeIORef ref (1::Int)
 
 readBool:: T a -> IORef a -> IO ()
 readBool v ref = case v of
-                   ~(Lb x) ->
+                   ~(Lb _x) ->
                        readIORef ref >>= (print . not)
 
 tt::T a -> IO ()
 tt v = case v of
-         ~(Li x) ->  print "OK"
+         ~(Li _x) ->  print "OK"
 
 main = do
         tt (La undefined)

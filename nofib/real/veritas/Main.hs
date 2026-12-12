@@ -113,7 +113,7 @@ goto_next tr@(TreeSt t _ _)
 
 
 
-incomplete_tree (Tree _ tl (SOME _) _ _ ) = False
+incomplete_tree (Tree _ _ (SOME _) _ _ ) = False
 
 incomplete_tree (Tree _ tl NONE _ _ ) = vforall is_complete tl
 
@@ -121,7 +121,7 @@ incomplete_tree (Tree _ tl NONE _ _ ) = vforall is_complete tl
 
 
 
-goto_named tr@(TreeSt t _ _ )
+goto_named tr@(TreeSt _ _ _ )
 	= x_form True form /.>/
 	  tree_top tr /./
 	  exp

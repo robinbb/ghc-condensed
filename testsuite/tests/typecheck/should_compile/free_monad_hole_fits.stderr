@@ -33,7 +33,7 @@ free_monad_hole_fits.hs:14:28: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault
                         Applicative f =>
                         a -> f a
 
-free_monad_hole_fits.hs:25:31: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+free_monad_hole_fits.hs:25:32: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _a :: Free f a -> Free f b
       Where: ‘f’ is a rigid type variable bound by
                the instance declaration
@@ -47,7 +47,7 @@ free_monad_hole_fits.hs:25:31: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault
       In the first argument of ‘Free’, namely ‘(fmap _a f)’
       In the expression: Free (fmap _a f)
     • Relevant bindings include
-        g :: a -> Free f b (bound at free_monad_hole_fits.hs:25:16)
+        _g :: a -> Free f b (bound at free_monad_hole_fits.hs:25:16)
         f :: f (Free f a) (bound at free_monad_hole_fits.hs:25:10)
         (>>=) :: Free f a -> (a -> Free f b) -> Free f b
           (bound at free_monad_hole_fits.hs:23:12)

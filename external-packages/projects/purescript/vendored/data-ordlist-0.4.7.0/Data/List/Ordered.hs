@@ -447,7 +447,7 @@ nub = nubBy (<)
 -- predicates,  not just total orders.   On infinite lists,  this statement
 -- is true in a certain mathematical sense,  but not a computational one.
 nubBy :: (a -> a -> Bool) -> [a] -> [a]
-nubBy p []     = []
+nubBy _ []     = []
 nubBy p (x:xs) = x : loop x xs
   where
     loop _ [] = []

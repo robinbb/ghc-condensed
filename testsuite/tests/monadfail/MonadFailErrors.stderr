@@ -1,7 +1,7 @@
 MonadFailErrors.hs:25:5: error: [GHC-39999]
     • Could not deduce ‘MonadFail m’
         arising from a do statement
-        with the failable pattern ‘Just x’
+        with the failable pattern ‘Just _x’
       from the context: Monad m
         bound by the type signature for:
                    general :: forall (m :: Type -> Type) a. Monad m => m a
@@ -10,26 +10,26 @@ MonadFailErrors.hs:25:5: error: [GHC-39999]
         add (MonadFail m) to the context of
           the type signature for:
             general :: forall (m :: Type -> Type) a. Monad m => m a
-    • In a stmt of a 'do' block: Just x <- undefined
+    • In a stmt of a 'do' block: Just _x <- undefined
       In the expression:
-        do Just x <- undefined
+        do Just _x <- undefined
            undefined
 
 MonadFailErrors.hs:39:5: error: [GHC-39999]
     • No instance for ‘MonadFail Identity’
         arising from a do statement
-        with the failable pattern ‘Just x’
-    • In a stmt of a 'do' block: Just x <- undefined
+        with the failable pattern ‘Just _x’
+    • In a stmt of a 'do' block: Just _x <- undefined
       In the expression:
-        do Just x <- undefined
+        do Just _x <- undefined
            undefined
 
 MonadFailErrors.hs:53:5: error: [GHC-39999]
     • No instance for ‘MonadFail ((->) r)’
         arising from a do statement
-        with the failable pattern ‘Just x’
-    • In a stmt of a 'do' block: Just x <- undefined
+        with the failable pattern ‘Just _x’
+    • In a stmt of a 'do' block: Just _x <- undefined
       In the expression:
-        do Just x <- undefined
+        do Just _x <- undefined
            undefined
 

@@ -26,7 +26,7 @@ setup =
 settime timem newval = swapMVar timem newval >> return ()
 
 test_incrP =
-    do (po, timem) <- setup
+    do (po, _) <- setup
        incrP po 5
        withStatus po $ \s ->
                   do assertEqual "completedUnits" 5 (completedUnits s)
@@ -49,7 +49,7 @@ test_incrP =
                      115 @=? totalUnits s
 
 test_setP =
-    do (po, timem) <- setup
+    do (po, _) <- setup
        setP po 5
        withStatus po $ \s ->
            do 5 @=? completedUnits s
@@ -101,10 +101,10 @@ test_speed =
 test_callback =
     do (po, _) <- setup
        mcounter <- newMVar (0::Int)
-       mcounter1 <- newMVar (0::Int)
+       _ <- newMVar (0::Int)
        mcounter2 <- newMVar (0::Int)
        (po2, _) <- setup
-       (po3, _) <- setup
+       (_, _) <- setup
 
        addCallback po (minc mcounter)
        addParent po po2

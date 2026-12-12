@@ -21,7 +21,7 @@ fromInt :: (Native i ir) => i -> a
 fromInt = undefined
 
 apply :: (Int -> a -> a) -> a -> a
-apply weight = id
+apply _ = id
 
 run :: Float -> Float
 run =

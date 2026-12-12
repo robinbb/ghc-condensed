@@ -6,7 +6,7 @@ module Church1 where
 type CNat = forall a. (a->a) -> a -> a
 
 n0 :: CNat
-n0 = \f z -> z
+n0 = \_ z -> z
 
 n1 :: CNat
 n1 = \f z -> f z

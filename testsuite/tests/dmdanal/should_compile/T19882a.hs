@@ -7,6 +7,6 @@ import Prelude (fromInteger)
 import GHC.Exts
 
 f1 :: (# State# RealWorld, Int, Int #) -> Bool -> Int
-f1 x True  = 1
+f1 _ True  = 1
 f1 x False = f1 x True
 

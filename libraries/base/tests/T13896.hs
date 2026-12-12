@@ -66,10 +66,10 @@ testStrs =
 main :: IO ()
 main = do
   -- Test escapeArgs
-  mapM_ (\((ss1,s2),des) -> escapeArgs ss1 `assertEqual` s2) testStrs
+  mapM_ (\((ss1,s2),_) -> escapeArgs ss1 `assertEqual` s2) testStrs
 
   -- Test unescapeArgs
-  mapM_ (\((ss1,s2),des) -> unescapeArgs s2 `assertEqual` ss1) testStrs
+  mapM_ (\((ss1,s2),_) -> unescapeArgs s2 `assertEqual` ss1) testStrs
 
   -- Given unescaped quotes, it should pass-through,
   -- without escaping everything inside

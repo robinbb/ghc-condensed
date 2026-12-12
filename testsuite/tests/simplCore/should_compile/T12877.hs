@@ -26,7 +26,7 @@ test x = case x of
          t  -> case t + 1 of
             3 -> "0"
             4 -> "1"
-            t  -> "n" {- case t + 1 of
+            _  -> "n" {- case t + 1 of
                4 -> "0"
                5 -> "1"
                t  -> case t + 1 of

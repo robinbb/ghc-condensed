@@ -9,7 +9,7 @@ import Prelude (undefined)
 data HOLType = UTypeIn !HOLType deriving Eq
 
 tyVars :: HOLType -> [HOLType]
-tyVars (UTypeIn tv) = [undefined]
+tyVars (UTypeIn _) = [undefined]
 
 union :: Eq a => [a] -> [a] -> [a]
 union l1 l2 = foldr insert l2 l1

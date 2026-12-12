@@ -11,7 +11,7 @@ import Control.Exception
 -- Float and Double).
 
 main = do
-  catch (evaluate [error "" :: Int ..] >> return ())     (\(e::SomeException) -> putStrLn "ok1")
-  catch (evaluate [error "" :: Integer ..] >> return ()) (\(e::SomeException) -> putStrLn "ok2")
-  catch (evaluate [error "" :: Float ..] >> return ())   (\(e::SomeException) -> putStrLn "ok3")
-  catch (evaluate [error "" :: Double ..] >> return ())  (\(e::SomeException) -> putStrLn "ok4")
+  catch (evaluate [error "" :: Int ..] >> return ())     (\(_::SomeException) -> putStrLn "ok1")
+  catch (evaluate [error "" :: Integer ..] >> return ()) (\(_::SomeException) -> putStrLn "ok2")
+  catch (evaluate [error "" :: Float ..] >> return ())   (\(_::SomeException) -> putStrLn "ok3")
+  catch (evaluate [error "" :: Double ..] >> return ())  (\(_::SomeException) -> putStrLn "ok4")

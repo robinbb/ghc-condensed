@@ -21,7 +21,7 @@ instance Quote Identity where
 
 main = do
   print $ runIdentity [| 1 + 2 |]
-  print $ runIdentity [| \x -> 1 + 2 |]
+  print $ runIdentity [| \_x -> 1 + 2 |]
   print $ runIdentity [d| data Foo = Foo |]
   print $ runIdentity [p| () |]
   print $ runIdentity [t| [Int] |]

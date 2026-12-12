@@ -76,10 +76,10 @@ fDependentBind :: P (V k (a :: k)) -> V k a
 fDependentBind (MkP @(V k (a :: k))) = MkV @k @a
 
 fArityCheck :: P (a :* b :+ c :* d) -> ()
-fArityCheck (MkP @(a :* b :+ c :* d)) = ()
+fArityCheck (MkP @(_ :* _ :+ _ :* _)) = ()
 
 fShadowing :: T a -> T b -> T b
-fShadowing (MkT @a) = \(MkT @a) -> MkT @a
+fShadowing (MkT @_) = \(MkT @a) -> MkT @a
 
 fSpliceTy :: T Int -> P Int
 fSpliceTy (MkT @($(TH.varT (TH.mkName "t")))) = MkP @t

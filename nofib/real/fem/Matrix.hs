@@ -61,7 +61,7 @@ makemat (nr,nc) g =
 		 (\i -> (map g (range ((1,1),(nr,nc)) )) !! (i-1) )
         )
 
-boundmat (MAT (nr,nc) elements) = (nr,nc)
+boundmat (MAT (nr,nc) _) = (nr,nc)
 
 updmat m s =
 	MAT (nr,nc) new_elements

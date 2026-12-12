@@ -24,7 +24,7 @@ data  Term    =  Var VarId
 instance Show Term where
       showsPrec d  =  showsTerm d
 instance Read Term where
-      readsPrec d  =  readsTerm
+      readsPrec _  =  readsTerm
 readsTerm, readsAbs, readsAtomics, readsAtomic, readsVar :: Parses Term
 readsTerm     =       readsAbs
               `elseP` readsLet
@@ -52,7 +52,7 @@ readsId       :: Parses String
 readsId       =  lexicalP (isntKeyword `filterP` plusP alphaP)
                  where  isntKeyword x  =  (x /= "let" && x /= "in")
 showsTerm                     :: Int -> Shows Term
-showsTerm d (Var x)           =  showsString x
+showsTerm _ (Var x)           =  showsString x
 showsTerm d (Abs x v)         =  showsParenIf (d>0)
                                  (showsString "\\" . showsString x . showsAbs v)
 showsTerm d (App t u)         =  showsParenIf (d>1)

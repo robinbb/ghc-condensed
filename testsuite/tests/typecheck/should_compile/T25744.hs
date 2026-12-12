@@ -14,4 +14,4 @@ bar :: forall g. ( forall y. Eq y => Eq ( g y ) ) => g Int -> Bool
 bar = withUnrelated foo
 
 withUnrelated :: ( Eq ( f v ) => r ) -> r
-withUnrelated f = error "not important"
+withUnrelated _ = error "not important"

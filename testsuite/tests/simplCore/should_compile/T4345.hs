@@ -16,9 +16,9 @@ isNull = error "urk"
 
 wrapMatchAll :: IO (Maybe ())
 wrapMatchAll = do
-   nsub <- undefined
-   let loop True = do atEnd <- isNull
+   _ <- undefined
+   let loop True = do _ <- isNull
                       return Nothing
        loop False = loop False
-   result <- undefined
+   _ <- undefined
    loop undefined

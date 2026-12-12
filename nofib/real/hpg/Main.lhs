@@ -83,32 +83,32 @@ generator (see~\cite{north} for further details).
 \begin{haskell}
 
 > parse_args :: Args -> String -> IO ()
-> parse_args (MkArgs x1 x2 x3 x4 x5 x6 x7 x8) ('-':'s':rest)
+> parse_args (MkArgs _ x2 x3 x4 x5 x6 x7 x8) ('-':'s':rest)
 >     =  readval reads
 >        (\val -> parse_args (MkArgs val x2 x3 x4 x5 x6 x7 x8)) rest
-> parse_args (MkArgs x1 x2 x3 x4 x5 x6 x7 x8) ('-':'n':'t':rest)
+> parse_args (MkArgs x1 _ x3 x4 x5 x6 x7 x8) ('-':'n':'t':rest)
 >     =  readval reads
 >        (\val -> parse_args (MkArgs x1 val x3 x4 x5 x6 x7 x8)) rest
-> parse_args (MkArgs x1 x2 x3 x4 x5 x6 x7 x8) ('-':'d':'t':rest)
+> parse_args (MkArgs x1 x2 _ x4 x5 x6 x7 x8) ('-':'d':'t':rest)
 >     =  readval reads
 >        (\val -> parse_args (MkArgs x1 x2 val x4 x5 x6 x7 x8)) rest
-> parse_args (MkArgs x1 x2 x3 x4 x5 x6 x7 x8) ('-':'n':'v':rest)
+> parse_args (MkArgs x1 x2 x3 _ x5 x6 x7 x8) ('-':'n':'v':rest)
 >     =  readval reads
 >        (\val -> parse_args (MkArgs x1 x2 x3 val x5 x6 x7 x8)) rest
-> parse_args (MkArgs x1 x2 x3 x4 x5 x6 x7 x8) ('-':'d':'v':rest)
+> parse_args (MkArgs x1 x2 x3 x4 _ x6 x7 x8) ('-':'d':'v':rest)
 >     =  readval reads
 >        (\val -> parse_args (MkArgs x1 x2 x3 x4 val x6 x7 x8)) rest
-> parse_args (MkArgs x1 x2 x3 x4 x5 x6 x7 x8) ('-':'d':'e':rest)
+> parse_args (MkArgs x1 x2 x3 x4 x5 _ x7 x8) ('-':'d':'e':rest)
 >     =  readval reads
 >        (\val -> parse_args (MkArgs x1 x2 x3 x4 x5 val x7 x8)) rest
-> parse_args (MkArgs x1 x2 x3 x4 x5 x6 x7 x8) ('-':'m':rest)
+> parse_args (MkArgs x1 x2 x3 x4 x5 x6 _ x8) ('-':'m':rest)
 >     =  readstring (\str -> parse_args (MkArgs x1 x2 x3 x4 x5 x6 str x8)) rest
-> parse_args (MkArgs x1 x2 x3 x4 x5 x6 x7 x8) ('-':'o':rest)
+> parse_args (MkArgs x1 x2 x3 x4 x5 x6 x7 _) ('-':'o':rest)
 >     =  readstring (\str -> parse_args
 >                         (MkArgs x1 x2 x3 x4 x5 x6 x7 (set_output str))) rest
 > parse_args (MkArgs x1 x2 x3 x4 x5 x6 x7 x8) ""
 >     =  hpg x1 x2 x3 x4 x5 x6 x7 x8
-> parse_args (MkArgs x1 x2 x3 x4 x5 x6 x7 x8) _
+> parse_args (MkArgs _ _ _ _ _ _ _ _) _
 >     =  usage defaultArgs
 
 \end{haskell}

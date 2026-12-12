@@ -46,7 +46,7 @@ reader :: Any -> Maybe Reader
 reader x | A.isList x && not (A.isString x) = do
     r <- reader_ $ A.fromList x
     return r{readerRead = \o s -> fmap (`A.cons` o) $ readerRead_ r s, readerFixup = A.reverse}
-reader x | isAlgType x, [ctor] <- ctors x, [child] <- children x = do
+reader x | isAlgType x, [_] <- ctors x, [child] <- children x = do
     -- newtype wrapper, just forward it
     r <- reader child
     let down = (maybe (error "head: empty list") NE.head . NE.nonEmpty) . children

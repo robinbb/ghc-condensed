@@ -13,8 +13,8 @@ import Prelude (Float)
 ----------------------
 x = 3   -- Monomorphism restriction; we get x::alpha
 
-f y = x::Float
-g z = x::Int
+f _y = x::Float
+g _ = x::Int
 
 -------------
 h v = let t = \y -> (v, y : y) in fst (t True)

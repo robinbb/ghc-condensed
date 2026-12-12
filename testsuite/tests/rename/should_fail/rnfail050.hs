@@ -13,6 +13,6 @@ import Data.List (take)
 functions :: [[a] -> [a]]
 functions = [take 4, take 5]
 
-output = [() | f <- functions, then f]
+output = [() | _f <- functions, then f]
 
 

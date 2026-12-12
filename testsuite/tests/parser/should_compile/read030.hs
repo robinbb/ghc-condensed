@@ -9,7 +9,7 @@ import Prelude (error)
 
 infix 2 |-, |+
 
-ps  |-  q:qs   = undefined
+_  |-  _:_   = undefined
 _ |- _ = error "|-: unexpected arguments"
-ps  |+  p:q:qs = undefined
+_  |+  _:_:_ = undefined
 _ |+ _ = error "|+: unexpected arguments"

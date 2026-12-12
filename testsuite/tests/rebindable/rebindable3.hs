@@ -25,7 +25,7 @@ module Main where
         (>>) ma mb = debugFunc ">>" ((Prelude.>>) ma mb);
 
         fail :: String -> IO a;
-        fail s = debugFunc "fail" (Prelude.return undefined);
+        fail _ = debugFunc "fail" (Prelude.return undefined);
 --      fail s = debugFunc "fail" (Prelude.fail s);
 
         fromInteger :: Integer -> Integer;
@@ -38,7 +38,7 @@ module Main where
         negate a = a; -- don't actually negate
 
         (-) :: a -> a -> a;
-        (-) x y = y; -- changed function
+        (-) _ y = y; -- changed function
 
 
         test_do f g = do

@@ -44,8 +44,8 @@ test = runExperiment testforce 0.02 [1.0] (State [1.0] [0.0])
 
 
 testforce :: ForceLaw [Float]
-testforce k [] = []
-testforce k ( (State pos vel):atoms) = (-1.0) .* k * pos:
+testforce _ [] = []
+testforce k ( (State pos _):atoms) = (-1.0) .* k * pos:
 		                       testforce k atoms
 
 {-
@@ -90,7 +90,7 @@ NOTE that show AtomState only shows the position!
 -}
 
 instance Show AtomState where
-  show  (State pos vel) = concat [ (show component) ++ "\t"  | component <- pos ]
+  show  (State pos _) = concat [ (show component) ++ "\t"  | component <- pos ]
   showList states = showString (concat [(show state) ++ "\n" | state <- states])
 
 
@@ -184,14 +184,14 @@ instance Num a => Num [a] where
 	(f:fs) + (g:gs) = (f+g):fs+gs
 	_ * []     = []
 	[] * _	   = []
-	(f:fs) * (g:gs) = (f*g):(gs*gs)
+	(f:_) * (g:gs) = (f*g):(gs*gs)
 	fromInteger c = fromInteger c : [0]
 	abs = error "abs: not implemented"
 	signum = error "signum: not implemented"
 
 
 (.*):: Num a => a-> [a] -> [a]
-c .* []     = []
+_ .* []     = []
 
 
 c .* (f:fs) = c*f : c .* fs

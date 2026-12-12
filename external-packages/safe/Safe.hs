@@ -107,8 +107,8 @@ abort x = withFrozenCallStack (error x)
 at_ :: [a] -> Int -> Either String a
 at_ xs o | o < 0 = Left $ "index must not be negative, index=" ++ show o
          | otherwise = f o xs
-    where f 0 (x:xs) = Right x
-          f i (x:xs) = f (i-1) xs
+    where f 0 (x:_) = Right x
+          f i (_:xs) = f (i-1) xs
           f i [] = Left $ "index too large, index=" ++ show o ++ ", length=" ++ show (o-i)
 
 
@@ -269,8 +269,8 @@ fromJustNote :: Partial => String -> Maybe a -> a
 fromJustNote note x = withFrozenCallStack $ fromNote note "fromJustNote Nothing" x
 
 assertNote :: Partial => String -> Bool -> a -> a
-assertNote note True val = val
-assertNote note False val = withFrozenCallStack $ fromNote note "assertNote False" Nothing
+assertNote _ True val = val
+assertNote note False _ = withFrozenCallStack $ fromNote note "assertNote False" Nothing
 
 
 -- | Synonym for '!!', but includes more information in the error message.

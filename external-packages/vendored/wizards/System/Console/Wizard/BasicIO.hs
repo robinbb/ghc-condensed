@@ -12,8 +12,8 @@ import System.Console.Wizard.Internal
 
 instance Run IO Output      where runAlgebra (Output s w)        = putStr s   >> w
 instance Run IO OutputLn    where runAlgebra (OutputLn s w)      = putStrLn s >> w
-instance Run IO Line        where runAlgebra (Line s w)          = getLine    >>= w
-instance Run IO Character   where runAlgebra (Character s w)     = getChar    >>= w
+instance Run IO Line        where runAlgebra (Line _ w)          = getLine    >>= w
+instance Run IO Character   where runAlgebra (Character _ w)     = getChar    >>= w
 instance Run IO ArbitraryIO where runAlgebra (ArbitraryIO iov f) = iov        >>= f
 
 -- | The 'BasicIO' backend supports only simple input and output.
