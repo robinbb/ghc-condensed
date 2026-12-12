@@ -56,7 +56,7 @@ where
 
 #include "HsUnix.h"
 
-import Prelude hiding (head, tail)
+import Prelude
 import System.Posix.DynamicLinker
 import System.Posix.DynamicLinker.Common
 import Foreign.Ptr      ( Ptr, nullPtr, FunPtr )

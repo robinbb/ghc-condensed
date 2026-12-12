@@ -72,7 +72,7 @@ module GHC.Tc.Gen.HsType (
 
    ) where
 
-import GHC.Prelude hiding ( head, init, last, tail )
+import GHC.Prelude
 
 import GHC.Hs
 import GHC.Rename.Utils

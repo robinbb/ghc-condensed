@@ -6,9 +6,9 @@ module Text.Pandoc.Readers.LaTeX.Citation
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (break, concat, init, last, map, (++))
+import Data.List (break, concat, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))
 import Data.Char (Char)
@@ -27,6 +27,7 @@ import Control.Applicative ((<|>), optional, many)
 import Control.Monad (mzero)
 import Text.Pandoc.Parsing hiding (blankline, many, mathDisplay, mathInline,
                             optional, space, spaces, withRaw, (<|>))
+import qualified Data.List.NonEmpty as NE
 
 citationCommands :: PandocMonad m => LP m Inlines -> M.Map Text (LP m Inlines)
 citationCommands inline =
@@ -98,8 +99,8 @@ addPrefix _ _      = []
 
 addSuffix :: [Inline] -> [Citation] -> [Citation]
 addSuffix s ks@(_:_) =
-  let k = last ks
-  in  init ks ++ [k {citationSuffix = citationSuffix k ++ s}]
+  let k = maybe (error "last: empty list") NE.last (NE.nonEmpty ks)
+  in  maybe (error "init: empty list") NE.init (NE.nonEmpty ks) ++ [k {citationSuffix = citationSuffix k ++ s}]
 addSuffix _ _ = []
 
 simpleCiteArgs :: forall m . PandocMonad m => LP m Inlines -> LP m [Citation]
@@ -156,8 +157,8 @@ cites inline mode multi = try $ do
                tempCits <- many1 $ simpleCiteArgs inline
                case tempCits of
                  (k:ks) -> case ks of
-                             (_:_) -> return $ (addMprenote pre k : init ks) ++
-                                                 [addMpostnote suf (last ks)]
+                             (_:_) -> return $ (addMprenote pre k : maybe (error "init: empty list") NE.init (NE.nonEmpty ks)) ++
+                                                 [addMpostnote suf (maybe (error "last: empty list") NE.last (NE.nonEmpty ks))]
                              _ -> return [addMprenote pre (addMpostnote suf k)]
                  _ -> return [[]]
              else count 1 $ simpleCiteArgs inline

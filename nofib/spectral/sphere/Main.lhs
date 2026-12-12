@@ -36,10 +36,10 @@ suite URL: http://www.csg.lcs.mit.edu/impala/
 16 July, 1998, David J. King (d.j.king@open.ac.uk)
 
 > module Main where
-> import Prelude (error)
+> import Prelude (error, maybe)
 
 > import Prelude (fromInteger, fromRational, negate)
-> import Data.List (foldr, head, map, null, tail, (++))
+> import Data.List (foldr, map, null, (++))
 > import Data.Tuple (fst, snd)
 > import Data.Bool (Bool(False, True), not, otherwise, (&&))
 > import Data.Function (($), (.))
@@ -51,6 +51,7 @@ suite URL: http://www.csg.lcs.mit.edu/impala/
 >                 Num((*), (+), (-)), RealFrac(round), fromIntegral, (^))
 > import Control.Monad
 > import System.Environment
+> import qualified Data.List.NonEmpty as NE
 
 > epsilon, infinity :: Double
 > epsilon  = 1.0e-6
@@ -116,28 +117,28 @@ type declarations
 
 
 > ambientsurf :: [Surfspec] -> Vector
-> ambientsurf ss = head ([ s | Ambient s <- ss] ++ [(0,0,0)])
+> ambientsurf ss = maybe (error "head: empty list") NE.head (NE.nonEmpty ([ s | Ambient s <- ss] ++ [(0,0,0)]))
 
 > diffusesurf :: [Surfspec] -> Vector
-> diffusesurf ss = head ([ s | Diffuse s <- ss] ++ [(0,0,0)])
+> diffusesurf ss = maybe (error "head: empty list") NE.head (NE.nonEmpty ([ s | Diffuse s <- ss] ++ [(0,0,0)]))
 
 > specularsurf :: [Surfspec] -> Vector
-> specularsurf ss = head ([ s | Specular s <- ss] ++ [(0,0,0)])
+> specularsurf ss = maybe (error "head: empty list") NE.head (NE.nonEmpty ([ s | Specular s <- ss] ++ [(0,0,0)]))
 
 > specpowsurf :: [Surfspec] -> Double
-> specpowsurf ss = head ([ s | Specpow s <- ss] ++ [8])
+> specpowsurf ss = maybe (error "head: empty list") NE.head (NE.nonEmpty ([ s | Specpow s <- ss] ++ [8]))
 
 > reflectsurf :: [Surfspec] -> Double
-> reflectsurf ss = head ([ s | Reflect s <- ss] ++ [0])
+> reflectsurf ss = maybe (error "head: empty list") NE.head (NE.nonEmpty ([ s | Reflect s <- ss] ++ [0]))
 
 > transmitsurf :: [Surfspec] -> Double
-> transmitsurf ss = head ([ s | Transmit s <- ss] ++ [0])
+> transmitsurf ss = maybe (error "head: empty list") NE.head (NE.nonEmpty ([ s | Transmit s <- ss] ++ [0]))
 
 > refractsurf :: [Surfspec] -> Double
-> refractsurf ss = head ([ s | Refract s <- ss] ++ [1])
+> refractsurf ss = maybe (error "head: empty list") NE.head (NE.nonEmpty ([ s | Refract s <- ss] ++ [1]))
 
 > bodysurf :: [Surfspec] -> Vector
-> bodysurf ss = head ([ s | Body s <- ss] ++ [(1,1,1)])
+> bodysurf ss = maybe (error "head: empty list") NE.head (NE.nonEmpty ([ s | Body s <- ss] ++ [(1,1,1)]))
 
 
 > data Sphere = Sphere Vector Double [Surfspec] -- pos, radius, surface type
@@ -256,10 +257,10 @@ find first intersection point in set of all objects
 > trace :: [Sphere] -> Vector -> Vector -> (Bool,Double,Sphere)
 > trace spheres pos dir
 >               = if (null dists)
->                   then (False, infinity, head spheres)        -- missed all
+>                   then (False, infinity, maybe (error "head: empty list") NE.head (NE.nonEmpty spheres))        -- missed all
 >                   else (True, mindist, sp)            -- pick the smallest one
 >     where
->       (mindist, sp) = foldr f (head dists) (tail dists)
+>       (mindist, sp) = foldr f (maybe (error "head: empty list") NE.head (NE.nonEmpty dists)) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty dists))
 >       f (d1,s1) (d2,s2) | d1<d2     = (d1,s1)
 >                         | otherwise = (d2,s2)
 >     -- make a list of the distances to intersection for each hit object

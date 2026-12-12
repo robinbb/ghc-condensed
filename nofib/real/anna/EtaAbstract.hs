@@ -5,9 +5,9 @@
 -- ==========================================================--
 
 module EtaAbstract where
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
-import Data.List (drop, filter, last, length, map, null, takeWhile, (++))
+import Data.List (drop, filter, length, map, null, takeWhile, (++))
 import Data.Bool (not, otherwise)
 import Data.Function (flip, (.))
 import Data.Eq (Eq((==)))
@@ -18,6 +18,7 @@ import Prelude (Num((-)))
 import BaseDefs
 import Utils
 import MyUtils
+import qualified Data.List.NonEmpty as NE
 
 
 -- ==========================================================--
@@ -94,7 +95,7 @@ eaMakeNewArgs :: Int -> [Naam] -> [Naam]
 
 eaMakeNewArgs n vs
    = let leadingvs = filter (not . null) (map (takeWhile (== 'v')) vs)
-         root = last (sort ("":leadingvs)) ++ "v"
+         root = maybe (error "last: empty list") NE.last (NE.nonEmpty (sort ("":leadingvs))) ++ "v"
          newNames = map f (1 `myIntsFromTo` n)
          f n = root ++ show (n :: Int)
      in newNames

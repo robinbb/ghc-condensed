@@ -1,4 +1,3 @@
-:set -Wno-x-partial
 :l Test6.hs
 :b 6
 main

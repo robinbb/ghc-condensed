@@ -76,6 +76,7 @@ import GHC.Types.Unique.Set
 import GHC.Types.TyThing
 
 import Control.Monad
+import qualified Data.List.NonEmpty as NE
 
 {-
 ************************************************************************
@@ -214,7 +215,7 @@ checkSynCycles this_uid tcs tyclds =
     go' :: TyConSet -> [TyCon] -> TyCon -> SynCycleM ()
     go' so_far seen_tcs tc
         | tc `elemTyConSet` so_far
-            = failSynCycleM (getSrcSpan (head seen_tcs)) (lookup_decl <$> seen_tcs)
+            = failSynCycleM (getSrcSpan (NE.head (expectNonEmpty seen_tcs))) (lookup_decl <$> seen_tcs)
         -- Optimization: we don't allow cycles through external packages,
         -- so once we find a non-local name we are guaranteed to not
         -- have a cycle.
@@ -882,7 +883,7 @@ mkOneRecordSelector all_cons idDetails fl has_sel
     -- Find a representative constructor, con1
     rec_sel_info@(RSI { rsi_def = cons_w_field })
          = conLikesRecSelInfo all_cons [lbl]
-    con1 = assert (not (null cons_w_field)) $ head cons_w_field
+    con1 = NE.head (expectNonEmpty cons_w_field)
 
     -- Construct the IdDetails
     rec_details = RecSelId { sel_tycon      = idDetails

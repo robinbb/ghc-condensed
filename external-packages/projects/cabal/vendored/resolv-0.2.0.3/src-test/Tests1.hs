@@ -7,6 +7,7 @@
 module Main where
 
 import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
@@ -83,7 +84,7 @@ mkQueryRawText1 = T.testCase "mkQueryRawText1" $ do
 
   let Just msg = DNS.decodeMessage msgraw
 
-  assertEqShow (pure ()) (head (DNS.msgQD msg)) (DNS.MsgQuestion (DNS.Name "www.google.com.") (DNS.Type 1) (DNS.Class 1))
+  assertEqShow (pure ()) ((maybe (error "head: empty list") NE.head . NE.nonEmpty) (DNS.msgQD msg)) (DNS.MsgQuestion (DNS.Name "www.google.com.") (DNS.Type 1) (DNS.Class 1))
 
 assertJust :: String -> Maybe a -> IO a
 assertJust msg Nothing  = T.assertFailure msg

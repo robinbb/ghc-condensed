@@ -2,10 +2,10 @@ module Arithmetic where
 
 import Data.Eq ((==))
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
 
-import Data.List (drop, tail, take, (!!))
+import Data.List (drop, take, (!!))
 import Control.Monad (Monad(return))
 import Data.Int (Int)
 import Text.Show (Show(show))
@@ -17,6 +17,7 @@ import Utilities
 import Converter
 import Stream
 import Trit
+import qualified Data.List.NonEmpty as NE
 
 
 -- Negate a stream of Gray code
@@ -78,28 +79,28 @@ addition xs ys = do
                                         c <- threadTesting xs ys
                                         case c of
                                            1 -> do
-                                                   let tx = tail xs
-                                                   let ty = tail ys
+                                                   let tx = maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs)
+                                                   let ty = maybe (error "tail: empty list") NE.tail (NE.nonEmpty ys)
                                                    t <- unsafeInterleaveIO (addition  tx ty)
                                                    return (0:t)
                                            2 ->  do
-                                                   let tx = tail xs
-                                                   let ty = tail ys
+                                                   let tx = maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs)
+                                                   let ty = maybe (error "tail: empty list") NE.tail (NE.nonEmpty ys)
                                                    t <- unsafeInterleaveIO (addition tx ty)
                                                    return (1:t)
                                            3 ->  do
-                                                   let tx = tail xs
-                                                   let ty = tail ys
+                                                   let tx = maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs)
+                                                   let ty = maybe (error "tail: empty list") NE.tail (NE.nonEmpty ys)
                                                    cs <- unsafeInterleaveIO (addition tx (fl ty))
                                                    let c1 = cs !! 0
-                                                   let c2 = tail cs
+                                                   let c2 = maybe (error "tail: empty list") NE.tail (NE.nonEmpty cs)
                                                    return (c1:1:fl c2)
                                            4 ->  do
-                                                   let tx = tail xs
-                                                   let ty = tail ys
+                                                   let tx = maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs)
+                                                   let ty = maybe (error "tail: empty list") NE.tail (NE.nonEmpty ys)
                                                    (cs) <- unsafeInterleaveIO (addition (fl tx) ty)
                                                    let c1 = cs !! 0
-                                                   let c2 = tail cs
+                                                   let c2 = maybe (error "tail: empty list") NE.tail (NE.nonEmpty cs)
                                                    return (c1:1:(fl c2))
                                            5 ->  do
                                                    let x1 = xs!!0
@@ -108,7 +109,7 @@ addition xs ys = do
                                                    let ty = (drop 2) ys
                                                    cs <- unsafeInterleaveIO (addition (x1:(fl tx)) (y1:(fl ty)))
                                                    let c1 = cs !! 0
-                                                   let c2 = tail cs
+                                                   let c2 = maybe (error "tail: empty list") NE.tail (NE.nonEmpty cs)
                                                    return (c1:(1:(fl c2)))
                                            6 ->  do
                                                    let x1 = xs !! 0

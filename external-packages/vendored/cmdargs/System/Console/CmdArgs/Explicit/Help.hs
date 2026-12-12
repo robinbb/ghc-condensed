@@ -67,6 +67,7 @@ import System.Console.CmdArgs.Text
 import System.Console.CmdArgs.Default
 import Data.List
 import Data.Maybe
+import qualified Data.List.NonEmpty as NE
 
 
 -- | Specify the format to output the help.
@@ -96,8 +97,8 @@ helpText :: [String] -> HelpFormat -> Mode a -> [Text]
 helpText pre HelpFormatDefault x = helpPrefix pre ++ helpTextDefault x
 helpText pre HelpFormatOne x = helpPrefix pre ++ helpTextOne x
 helpText pre HelpFormatAll x = helpPrefix pre ++ helpTextAll x
-helpText pre HelpFormatBash x = map Line $ completeBash $ head $ modeNames x ++ ["unknown"]
-helpText pre HelpFormatZsh x = map Line $ completeZsh $ head $ modeNames x ++ ["unknown"]
+helpText pre HelpFormatBash x = map Line $ completeBash $ maybe (error "head: empty list") NE.head (NE.nonEmpty (modeNames x ++ ["unknown"]))
+helpText pre HelpFormatZsh x = map Line $ completeZsh $ maybe (error "head: empty list") NE.head (NE.nonEmpty (modeNames x ++ ["unknown"]))
 
 
 helpPrefix :: [String] -> [Text]
@@ -167,7 +168,7 @@ helpFlag x = [cols [unwords $ map ("-"++) a2, unwords $ map ("--"++) b2, ' ' : f
         where
             (a,b) = partition ((==) 1 . length) $ flagNames x
             (a2,b2) = if null b then (add a opt, b) else (a, add b opt)
-            add x y = if null x then x else (head x ++ y) : tail x
+            add x y = if null x then x else (maybe (error "head: empty list") NE.head (NE.nonEmpty x) ++ y) : maybe (error "tail: empty list") NE.tail (NE.nonEmpty x)
             hlp = if null (flagType x) then "ITEM" else flagType x
             opt = case flagInfo x of
                 FlagReq -> '=' : hlp

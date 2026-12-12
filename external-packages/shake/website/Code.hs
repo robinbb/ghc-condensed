@@ -4,6 +4,7 @@
 module Code(code) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Data.Char
 import Control.Monad.Extra
@@ -30,8 +31,8 @@ resolve file = do
     pure $ \x -> fromMaybe [TagText x] $ lookup x info
     where
         f _ ("module":modu:_) = (fix modu, Just (modu, link modu "" "" modu))
-        f modu (('(':x):rest) = f modu $ init x : rest
-        f modu (('[':x):rest) = f modu $ init x : rest
+        f modu (('(':x):rest) = f modu $ (maybe (error "init: empty list") NE.init . NE.nonEmpty) x : rest
+        f modu (('[':x):rest) = f modu $ (maybe (error "init: empty list") NE.init . NE.nonEmpty) x : rest
         f modu (x:"::":_) | x /= "*>" = (modu, Just (x, link modu "v" x x))
         f modu (key:x:_)
             | key `elem` ["type","data","newtype","class"]

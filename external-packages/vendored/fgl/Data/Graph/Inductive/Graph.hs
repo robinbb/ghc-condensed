@@ -65,8 +65,9 @@ module Data.Graph.Inductive.Graph (
 ) where
 
 import Prelude (fromInteger)
+import qualified Data.List.NonEmpty as NE
 
-import Data.List (elem, filter, foldl', foldr, head, length, map, maximum,
+import Data.List (elem, filter, foldl', foldr, length, map, maximum,
                   minimum, null, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Tuple (fst, snd)
@@ -538,7 +539,7 @@ glabEdges = map (GEs . groupLabels)
             . sortBy (compare `on` toEdge)
             . labEdges
   where
-    groupLabels les = toLEdge (toEdge (head les)) (map edgeLabel les)
+    groupLabels les = toLEdge (toEdge (maybe (error "head: empty list") NE.head (NE.nonEmpty les))) (map edgeLabel les)
 
 equal :: (Eq a,Eq b,Graph gr) => gr a b -> gr a b -> Bool
 equal g g' = slabNodes g == slabNodes g' && glabEdges g == glabEdges g'

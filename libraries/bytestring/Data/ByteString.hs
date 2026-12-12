@@ -232,7 +232,7 @@ module Data.ByteString (
   ) where
 
 import qualified Prelude as P
-import Prelude hiding           (reverse,head,tail,last,init,Foldable(..)
+import Prelude hiding           (reverse,Foldable(..)
                                 ,map,lines,unlines
                                 ,concat,any,take,drop,splitAt,takeWhile
                                 ,dropWhile,span,break,filter

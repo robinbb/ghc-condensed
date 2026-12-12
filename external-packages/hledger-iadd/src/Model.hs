@@ -20,7 +20,7 @@ module Model
        ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, error)
 
 import Data.Either (Either(Left, Right), either)
 import Data.Tuple (fst, snd)
@@ -50,6 +50,7 @@ import           Control.Arrow ((&&&))
 
 import           AmountParser
 import           DateParser
+import qualified Data.List.NonEmpty as NE
 
 
 type Comment = Text
@@ -108,7 +109,7 @@ undo current = case current of
   DescriptionQuestion _ comment -> return (DateQuestion comment)
   AccountQuestion trans _ -> return $ case HL.tpostings trans of
     []     -> DescriptionQuestion (HL.tdate trans) (HL.tcomment trans)
-    ps -> AmountQuestion (HL.paccount (last ps)) trans { HL.tpostings = init ps } (HL.pcomment (last ps))
+    ps -> AmountQuestion (HL.paccount (maybe (error "last: empty list") NE.last (NE.nonEmpty ps))) trans { HL.tpostings = maybe (error "init: empty list") NE.init (NE.nonEmpty ps) } (HL.pcomment (maybe (error "last: empty list") NE.last (NE.nonEmpty ps)))
   AmountQuestion _ trans comment -> Right $ AccountQuestion trans comment
   FinalQuestion trans _ -> undo (AccountQuestion trans "")
 
@@ -274,7 +275,7 @@ suggestAccountPosting :: HL.Journal -> HL.Transaction -> Maybe HL.Posting
 suggestAccountPosting journal trans =
   case findLastSimilar journal trans of
     Just t -> suggestNextPosting trans t
-    Nothing -> listToMaybe' (HL.jtxns journal) >>= suggestCorrespondingPosting trans . last
+    Nothing -> listToMaybe' (HL.jtxns journal) >>= suggestCorrespondingPosting trans . (maybe (error "last: empty list") NE.last . NE.nonEmpty)
 
 -- | Return the first Posting that matches the given account name in the transaction
 findPostingByAcc :: HL.AccountName -> HL.Transaction -> Maybe HL.Posting

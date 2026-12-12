@@ -1,9 +1,9 @@
 -- The Game of Life
 -- (from John Launchbury)
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
-import Data.List (concat, foldr, init, iterate, last, length, map, tail,
+import Data.List (concat, foldr, iterate, length, map, 
                   take, zip, zip3, zipWith3, (++))
 import Data.Bool (otherwise, (||))
 import Data.Function (($), (.))
@@ -17,6 +17,7 @@ import System.IO (print)
 import Prelude (Num((+), (-)))
 import Control.Monad
 import System.Environment
+import qualified Data.List.NonEmpty as NE
 
 start :: [[Int]]
 start = [[],[],[],[],[],[],[],[],[],[],[],[],[],[],
@@ -36,8 +37,8 @@ elt (a,b,c) (d,e,f) (g,h,i)
  where
   tot = a+b+c+d+f+g+h+i
 
-shiftr x xs = [x] ++ init xs
-shiftl x xs = tail xs ++ [x]
+shiftr x xs = [x] ++ maybe (error "init: empty list") NE.init (NE.nonEmpty xs)
+shiftl x xs = maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs) ++ [x]
 shift x xs = zip3 (shiftr x xs) xs (shiftl x xs)
 
 copy 0 x = []
@@ -68,4 +69,4 @@ main = replicateM_ 250 $ do
   let generations =
         (map disp . zip (map show [0..]) . limit . iterate (gen sz))
         (take sz (map (take sz . (++ (copy sz 0))) start ++ copy sz (copy sz 0)))
-  print (length (last generations))
+  print (length (maybe (error "last: empty list") NE.last (NE.nonEmpty generations)))

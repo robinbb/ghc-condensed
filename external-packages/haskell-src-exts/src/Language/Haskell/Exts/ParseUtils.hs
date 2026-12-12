@@ -82,6 +82,7 @@ module Language.Haskell.Exts.ParseUtils (
     ) where
 
 import Language.Haskell.Exts.Syntax hiding ( Type(..), Asst(..), Exp(..), FieldUpdate(..), XAttr(..), Context(..) )
+import qualified Data.List.NonEmpty as NE
 import qualified Language.Haskell.Exts.Syntax as S ( Type(..), Asst(..), Exp(..), FieldUpdate(..), XAttr(..), Context(..), Role(..), PatternSynDirection(..))
 
 import Language.Haskell.Exts.ParseSyntax
@@ -476,7 +477,7 @@ checkPat e' [] = case e' of
                   fs' <- mapM checkPatField fs
                   return (PRec l c fs')
     NegApp l (Lit _ lit) ->
-                  let siSign = last . srcInfoPoints $ l
+                  let siSign = (maybe (error "last: empty list") NE.last . NE.nonEmpty) . srcInfoPoints $ l
                       lSign = infoSpan siSign [siSign]
                   in do
                     when (not . isNegatableLiteral $ lit) (patFail $ prettyPrint e')

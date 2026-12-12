@@ -1,4 +1,5 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import Test.Cabal.Prelude
 import Distribution.Pretty (prettyShow)
 import Data.Maybe (isJust)
@@ -14,7 +15,7 @@ main = setupAndCabalTest $ do
                 -- path so we specify the path to cc directly.
                    joinPath
                 .   (++ ["mingw", "bin", if ghcVer then "clang++.exe" else "g++.exe"])
-                .   init
+                .   (maybe (error "init: empty list") NE.init . NE.nonEmpty)
                 .   splitPath
                 .   resultOutput
                 <$> runProgramM ghcProgram ["--print-libdir"] Nothing

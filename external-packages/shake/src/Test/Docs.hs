@@ -26,6 +26,7 @@ import System.Directory
 import Test.Type
 import Data.Char
 import Data.List.Extra
+import qualified Data.List.NonEmpty as NE
 
 
 -- Can't get the paths to work on CI with tracking etc
@@ -260,7 +261,7 @@ showStmt i [x] | filter isAlpha (fst $ word1 x) `elem` types = ["type Code_" ++ 
 showStmt i [x] | length (words x) <= 2 = ["code_" ++ show i ++ " = (" ++ x ++ ")"] -- deal with operators and sections
 showStmt i xs | all isPredicate xs, length xs > 1 =
     zipWithFrom (\j x -> "code_" ++ show i ++ "_" ++ show j ++ " = " ++ x) 1 xs
-showStmt i xs = ("code_" ++ show i ++ " = do") : map ("  " ++) xs ++ ["  undefined" | isBindStmt $ last xs]
+showStmt i xs = ("code_" ++ show i ++ " = do") : map ("  " ++) xs ++ ["  undefined" | isBindStmt $ maybe (error "last: empty list") NE.last (NE.nonEmpty xs)]
 
 isPredicate :: String -> Bool
 isPredicate x = not $ disjoint (words x) ["==","?=="]

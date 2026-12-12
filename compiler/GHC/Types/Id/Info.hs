@@ -110,6 +110,8 @@ import GHC.StgToCmm.Types (LambdaFormInfo)
 import Data.Data ( Data )
 import Data.Word
 import Data.List as List( partition )
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 -- infixl so you can say (id `set` a `set` b)
 infixl  1 `setRuleInfo`,
@@ -383,7 +385,7 @@ recSelParentName (RecSelData   tc) = tyConName tc
 recSelParentName (RecSelPatSyn ps) = patSynName ps
 
 recSelFirstConName :: RecSelParent -> Name
-recSelFirstConName (RecSelData   tc) = dataConName $ head $ tyConDataCons tc
+recSelFirstConName (RecSelData   tc) = dataConName $ NE.head (expectNonEmpty (tyConDataCons tc))
 recSelFirstConName (RecSelPatSyn ps) = patSynName ps
 
 recSelParentCons :: RecSelParent -> [ConLike]

@@ -71,6 +71,7 @@ module Weigh
   where
 
 import Control.Applicative
+import qualified Data.List.NonEmpty as NE
 import Control.Arrow
 import Control.DeepSeq
 import Control.Monad (unless)
@@ -592,7 +593,7 @@ reportTabular config = tabled
       ]
     takeLastAfterBk w = case List.elemIndices '/' w of
                        [] -> w
-                       x  -> drop (1+last x) w
+                       x  -> drop (1+(maybe (error "last: empty list") NE.last . NE.nonEmpty) x) w
 
 -- | Make a markdown table.
 mdtable ::[[(Bool,String)]] -> String

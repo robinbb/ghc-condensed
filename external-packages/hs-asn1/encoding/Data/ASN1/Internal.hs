@@ -13,9 +13,9 @@ module Data.ASN1.Internal
     , putVarEncodingIntegral
     ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, maybe, error)
 
-import Data.List (head, map, reverse)
+import Data.List (map, reverse)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Function (($))
@@ -29,6 +29,7 @@ import Data.Word
 import Data.Bits
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as B
+import qualified Data.List.NonEmpty as NE
 
 {- | uintOfBytes returns the number of bytes and the unsigned integer represented by the bytes -}
 uintOfBytes :: ByteString -> (Int, Integer)
@@ -53,9 +54,9 @@ intOfBytes b
 {- | bytesOfInt convert an integer into a two's completemented list of bytes -}
 bytesOfInt :: Integer -> [Word8]
 bytesOfInt i
-    | i > 0      = if testBit (head uints) 7 then 0 : uints else uints
+    | i > 0      = if testBit (maybe (error "head: empty list") NE.head (NE.nonEmpty uints)) 7 then 0 : uints else uints
     | i == 0     = [0]
-    | otherwise  = if testBit (head nints) 7 then nints else 0xff : nints
+    | otherwise  = if testBit (maybe (error "head: empty list") NE.head (NE.nonEmpty nints)) 7 then nints else 0xff : nints
     where
         uints = bytesOfUInt (abs i)
         nints = reverse $ plusOne $ reverse $ map complement $ uints

@@ -2,7 +2,8 @@
 
 module TagSoup.Test(test) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
+import qualified Data.List.NonEmpty as NE
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
@@ -48,7 +49,7 @@ newtype HTML = HTML String deriving Show
 instance Arbitrary HTML where
     arbitrary = fmap (HTML . concat) $ listOf $ elements frags
         where frags = map (:[]) " \n!-</>#&;xy01[]?'\"" ++ ["CDATA","amp","gt","lt"]
-    shrink (HTML x) = map HTML $ zipWith (++) (inits x) (tail $ tails x)
+    shrink (HTML x) = map HTML $ zipWith (++) (inits x) ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) $ tails x)
 
 
 -- * The Main section

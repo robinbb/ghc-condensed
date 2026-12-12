@@ -11,6 +11,7 @@ import qualified Data.ByteString      as S
 import qualified Data.ByteString.Lazy as L
 import qualified Data.Text            as TS
 import qualified Data.Text.Lazy       as TL
+import qualified Data.List.NonEmpty as NE
 
 
 class XmlSource s where
@@ -147,7 +148,7 @@ tag ((p,'/') : cs)    = let (n,ds) = qualName (dropSpace cs)
 tag []            = []
 tag cs            = let (n,ds)  = qualName cs
                         (as,b,ts) = attribs (dropSpace ds)
-                    in TokStart (fst (head cs)) n as b : ts
+                    in TokStart (fst (maybe (error "head: empty list") NE.head (NE.nonEmpty cs))) n as b : ts
 
 attribs          :: LString -> ([Attr], Bool, [Token])
 attribs cs        = case cs of

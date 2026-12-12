@@ -44,10 +44,10 @@ module Crypto.Classes
         ) where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
 
-import Data.List (drop, foldl', head, iterate, length, map, (++))
+import Data.List (drop, foldl', iterate, length, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst, snd)
@@ -80,6 +80,7 @@ import Crypto.Types
 import Crypto.Random
 import Crypto.Util
 import System.Entropy
+import qualified Data.List.NonEmpty as NE
 import {-# SOURCE #-} Crypto.Modes
 
 -- |The Hash class is intended as the generic interface
@@ -458,7 +459,7 @@ modeUnCtr :: BlockCipher k => (IV k -> IV k) -> k -> IV k -> L.ByteString -> (L.
 modeUnCtr f k (IV iv) msg =
        let ivStr = iterate f $ IV iv
            ivLen = fromIntegral $ B.length iv
-           newIV = head $ genericDrop ((ivLen - 1 + L.length msg) `div` ivLen) ivStr
+           newIV = maybe (error "head: empty list") NE.head (NE.nonEmpty (genericDrop ((ivLen - 1 + L.length msg) `div` ivLen) ivStr))
        in (zwp (L.fromChunks $ map (encryptBlock k) $ map initializationVector ivStr) msg, newIV)
 
 

@@ -45,8 +45,9 @@ import GHC.Data.FastString
 import GHC.Data.Pair ( Pair(..) )
 
 import GHC.Utils.Outputable
-import GHC.Utils.Misc  ( HasDebugCallStack, equalLength )
+import GHC.Utils.Misc  ( HasDebugCallStack, equalLength , expectNonEmpty)
 import GHC.Utils.Panic
+import qualified Data.List.NonEmpty as NE
 
 -- | All the wired-in boxing 'TyCon's.
 boxWiredInTyCons :: [TyCon]
@@ -377,7 +378,7 @@ mkDictBoxDataCon :: DataCon
   where
     tc = pcTyCon dictBoxTyConName Nothing [c_tv] [dc]
     dc = pcDataConConstraint mkDictBoxDataConName [c_tv] [mkTyVarTy c_tv] tc
-    c_tv = head (mkTemplateTyVars [constraintKind])  -- the constraint c :: Constraint
+    c_tv = NE.head (expectNonEmpty (mkTemplateTyVars [constraintKind]))  -- the constraint c :: Constraint
 
 dictBoxTyConName :: Name
 dictBoxTyConName =
@@ -501,7 +502,7 @@ listIndexTyCon =
     binders  = mkTemplateTyConBinders [liftedTypeKind]
                  (\ks -> let k = case ks of { [k'] -> k'; _ -> panic "listTyConBinders" }
                          in [mkListTy k, naturalTy])
-    res_kind = mkTyVarTy (head (binderVars binders))  -- k
+    res_kind = mkTyVarTy (NE.head (expectNonEmpty (binderVars binders)))  -- k
     kind     = mkTyConKind binders res_kind
     ops      = trivialBuiltInClosedTyFam { bctfMatchFam = [axListIndex] }
 

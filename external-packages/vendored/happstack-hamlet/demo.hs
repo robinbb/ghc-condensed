@@ -2,6 +2,7 @@
 module Main where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Monad.Trans(MonadIO(liftIO))
 import Data.Text (pack)
@@ -39,7 +40,7 @@ template :: Person -> Hamlet PersonUrls IO ()
 template person = [$hamlet|
 !!!
 %html
-    %head
+    %(maybe (error "head: empty list") NE.head . NE.nonEmpty)
         %title Hamlet Demo
     %body
         %h1 Information on $*name.person$

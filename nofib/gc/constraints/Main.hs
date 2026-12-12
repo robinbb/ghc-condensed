@@ -7,6 +7,7 @@ import Data.List
 import Prelude hiding (Maybe(Just,Nothing), null, length, or, foldr, maximum, concat, foldl, foldr1, foldl1, sum, all, elem, notElem)
 import System.Environment
 import Control.Monad (forM_)
+import qualified Data.List.NonEmpty as NE
 
 -----------------------------
 -- The main program
@@ -206,7 +207,7 @@ emptyTable CSP{vars=vars,vals=vals} = []:[[Unknown | m <- [1..vals]] | n <- [1..
 
 cacheChecks :: CSP -> Table -> Transform State (State, Table)
 cacheChecks csp tbl (Node s cs) =
-  Node (s, tbl) (map (cacheChecks csp (fillTable s csp (tail tbl))) cs)
+  Node (s, tbl) (map (cacheChecks csp (fillTable s csp (maybe (error "tail: empty list") NE.tail (NE.nonEmpty tbl)))) cs)
 
 fillTable :: State -> CSP -> Table -> Table
 fillTable [] csp tbl = tbl
@@ -221,7 +222,7 @@ lookupCache csp t = mapTree f t
   where f ([], tbl)      = (([], Unknown), tbl)
         f (s@(a:_), tbl) = ((s, cs), tbl)
 	     where cs = if tableEntry == Unknown then checkComplete csp s else tableEntry
-                   tableEntry = (head tbl)!!(value a-1)
+                   tableEntry = (maybe (error "head: empty list") NE.head (NE.nonEmpty tbl))!!(value a-1)
 
 --------------------------------------------
 -- Figure 10. Conflict-directed backjumping.
@@ -267,7 +268,7 @@ domainWipeOut :: CSP -> Transform ((State, ConflictSet), Table) (State, Conflict
 domainWipeOut CSP{vars=vars} t = mapTree f t
   where f ((as, cs), tbl) = (as, cs')
           where wipedDomains = ([vs | vs <- tbl, all (knownConflict) vs])
-                cs' = if null wipedDomains then cs else Known (collect (head wipedDomains))
+                cs' = if null wipedDomains then cs else Known (collect (maybe (error "head: empty list") NE.head (NE.nonEmpty wipedDomains)))
 
 
 

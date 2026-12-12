@@ -13,8 +13,8 @@ module Commonmark.Extensions.Attributes
 where
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (any, drop, init, length, takeWhile)
+import Prelude (fromInteger, maybe, error)
+import Data.List (any, drop, length, takeWhile)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False, True), not, (&&), (||))
@@ -43,6 +43,7 @@ import Data.Dynamic
 import Data.Tree
 import Control.Monad (guard, void)
 import Text.Parsec
+import qualified Data.List.NonEmpty as NE
 
 class HasDiv bl where
   div_ :: bl -> bl
@@ -295,6 +296,6 @@ pKeyValue = do
                       Symbol '=', Symbol '`', Symbol '\'', Symbol '"',
                       Symbol '}'])
   let val' = case val of
-               Tok (Symbol '"') _ _:_:_  -> drop 1 $ init $ val
+               Tok (Symbol '"') _ _:_:_  -> drop 1 $ maybe (error "init: empty list") NE.init (NE.nonEmpty val)
                _ -> val
   return $! (untokenize name, unEntity val')

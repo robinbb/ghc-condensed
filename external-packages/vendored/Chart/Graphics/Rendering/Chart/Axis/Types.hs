@@ -57,6 +57,7 @@ module Graphics.Rendering.Chart.Axis.Types(
 ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Monad
 import Data.List(sort,intersperse)
@@ -173,7 +174,7 @@ axisGridAtLabels ad   = ad{ _axis_grid = map fst vs }
   where
     vs = case _axis_labels ad of
         [] -> []
-        ls -> head ls
+        ls -> (maybe (error "head: empty list") NE.head . NE.nonEmpty) ls
 
 -- | Modifier to change labels on an axis
 axisLabelsOverride  :: [(x,String)] -> AxisData x -> AxisData x
@@ -220,8 +221,8 @@ axisOverhang (AxisT at as _ ad) = do
       mapM textDimension labels
     case labelSizes of
       []  -> return (0,0)
-      ls  -> let l1     = head ls
-                 l2     = last ls
+      ls  -> let l1     = (maybe (error "head: empty list") NE.head . NE.nonEmpty) ls
+                 l2     = (maybe (error "last: empty list") NE.last . NE.nonEmpty) ls
                  ohangv = return (snd l1 / 2, snd l2 / 2)
                  ohangh = return (fst l1 / 2, fst l2 / 2)
              in case at of
@@ -264,7 +265,7 @@ renderAxis at@(AxisT et as _ ad) sz = do
 
    avoidOverlaps labels = do
        rects <- mapM labelDrawRect labels
-       return $ map snd . head . filter (noOverlaps . map fst)
+       return $ map snd . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . filter (noOverlaps . map fst)
               $ map (`eachNth` rects) [0 .. length rects]
 
    labelDrawRect (value,s) = do

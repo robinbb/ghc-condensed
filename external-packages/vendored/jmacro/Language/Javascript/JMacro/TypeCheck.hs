@@ -2,9 +2,9 @@
 
 module Language.Javascript.JMacro.TypeCheck where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (concat, drop, elem, filter, foldr, head, length, map,
+import Data.List (concat, drop, elem, filter, foldr, length, map,
                   null, repeat, unlines, unzip, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (snd, uncurry)
@@ -40,6 +40,7 @@ import Data.Set(Set)
 import qualified Data.Set as S
 
 import Text.PrettyPrint.Leijen.Text hiding ((<$>))
+import qualified Data.List.NonEmpty as NE
 
 
 -- Utility
@@ -623,7 +624,7 @@ withLocalScope act = do
   modify (\s -> s {tc_env   = M.empty : tc_env s,
                    tc_stack = S.empty : tc_stack s})
   res <- act
-  frame <- head . tc_stack <$> get
+  frame <- (maybe (error "head: empty list") NE.head . NE.nonEmpty) . tc_stack <$> get
   modify (\s -> s {tc_env   = drop 1 $ tc_env s,
                    tc_stack = drop 1 $ tc_stack s})
   return (res, frame)

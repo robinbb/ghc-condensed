@@ -40,7 +40,7 @@ import qualified Data.ByteArray as BA
 import qualified Data.ByteArray.Sized as BAS
 import Data.Proxy
 import Data.Word
-import Prelude hiding (init)
+import Prelude
 import System.IO.Unsafe (unsafeDupablePerformIO)
 
 import qualified BLAKE3.IO as BIO

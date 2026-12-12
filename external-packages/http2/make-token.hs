@@ -5,6 +5,7 @@
 module Main where
 
 import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
@@ -30,7 +31,7 @@ main = do
     printDoctests targets
     printToToken targets
   where
-    uniqKeys = map head $ group $ map fst staticTableList
+    uniqKeys = map (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ group $ map fst staticTableList
     tokens = map mkToken uniqKeys
     targets = zip uniqKeys tokens
 
@@ -87,7 +88,7 @@ printToToken xs = do
     addLen kv@(k, _) = (length k, kv)
     extract zs = (l, kv)
       where
-        l = fst $ head zs
+        l = fst $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) zs
         (_, kv) = unzip zs
     ys = map extract $ groupBy (\x y -> fst x == fst y) $ sort $ map addLen xs
 
@@ -109,7 +110,7 @@ printCase (l, xs) = do
                 ++ " else "
                 ++ tokenOther
       where
-        w = ord $ last k
+        w = ord $ (maybe (error "last: empty list") NE.last . NE.nonEmpty) k
 
 staticTableList :: [(String, String)]
 staticTableList =

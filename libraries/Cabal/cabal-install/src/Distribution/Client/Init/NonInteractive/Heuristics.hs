@@ -28,10 +28,10 @@ module Distribution.Client.Init.NonInteractive.Heuristics
   ) where
 
 import Distribution.Client.Compat.Prelude hiding (many, readFile, (<|>))
+import qualified Data.List.NonEmpty as NE
 
 import Distribution.Simple.Setup (fromFlagOrDefault)
 
-import qualified Data.List as L
 import qualified Data.Set as Set
 import Distribution.CabalSpecVersion
 import Distribution.Client.Init.Defaults
@@ -110,7 +110,7 @@ guessPackageType flags = do
   if fromFlagOrDefault False (initializeTestSuite flags)
     then return TestSuite
     else do
-      let lastDir dirs = L.last . splitDirectories $ dirs
+      let lastDir dirs = (maybe (error "last: empty list") NE.last . NE.nonEmpty) . splitDirectories $ dirs
           srcCandidates = [defaultSourceDir, "src", "source"]
           testCandidates = [defaultTestDir, "test", "tests"]
 

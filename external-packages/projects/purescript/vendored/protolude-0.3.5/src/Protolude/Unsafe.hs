@@ -23,22 +23,25 @@ import Text.Read (Read, read)
 import qualified Data.List as List
 import qualified Data.Maybe as Maybe
 import qualified Control.Exception as Exc
+import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
+import Prelude (maybe, error, (.))
 
 unsafeThrow :: Exc.Exception e => e -> a
 unsafeThrow = Exc.throw
 
 #if ( __GLASGOW_HASKELL__ >= 800 )
 unsafeHead :: HasCallStack => [a] -> a
-unsafeHead = List.head
+unsafeHead = (maybe (error "head: empty list") NE.head . NE.nonEmpty)
 
 unsafeTail :: HasCallStack => [a] -> [a]
-unsafeTail = List.tail
+unsafeTail = (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)
 
 unsafeInit :: HasCallStack => [a] -> [a]
-unsafeInit = List.init
+unsafeInit = (maybe (error "init: empty list") NE.init . NE.nonEmpty)
 
 unsafeLast :: HasCallStack => [a] -> a
-unsafeLast = List.last
+unsafeLast = (maybe (error "last: empty list") NE.last . NE.nonEmpty)
 
 unsafeFromJust :: HasCallStack => Maybe.Maybe a -> a
 unsafeFromJust = Maybe.fromJust
@@ -53,16 +56,16 @@ unsafeRead = Text.Read.read
 
 #if ( __GLASGOW_HASKELL__ < 800 )
 unsafeHead :: [a] -> a
-unsafeHead = List.head
+unsafeHead = (maybe (error "head: empty list") NE.head . NE.nonEmpty)
 
 unsafeTail :: [a] -> [a]
-unsafeTail = List.tail
+unsafeTail = (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)
 
 unsafeInit :: [a] -> [a]
-unsafeInit = List.init
+unsafeInit = (maybe (error "init: empty list") NE.init . NE.nonEmpty)
 
 unsafeLast :: [a] -> a
-unsafeLast = List.last
+unsafeLast = (maybe (error "last: empty list") NE.last . NE.nonEmpty)
 
 unsafeFromJust :: Maybe.Maybe a -> a
 unsafeFromJust = Maybe.fromJust

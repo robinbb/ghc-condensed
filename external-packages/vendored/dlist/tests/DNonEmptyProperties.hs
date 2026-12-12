@@ -21,7 +21,7 @@ import qualified Data.Semigroup as Semigroup
 import QuickCheckUtil
 import Test.QuickCheck
 import Text.Show.Functions ()
-import Prelude hiding (head, map, tail)
+import Prelude hiding (map)
 
 --------------------------------------------------------------------------------
 

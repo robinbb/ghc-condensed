@@ -80,7 +80,7 @@ module Codec.Archive.Zip
 
 import Data.String (fromString)
 
-import Data.List (concat, elem, filter, foldl, init, iterate, last, length,
+import Data.List (concat, elem, filter, foldl, iterate, length,
                   map, notElem, null, reverse, scanl, scanl1, sum, (++),
                   (!!))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
@@ -155,6 +155,8 @@ import qualified Data.Text.Encoding.Error as TE
 import qualified Codec.Compression.Zlib.Raw as Zlib
 import qualified Codec.Compression.Zlib.Internal as ZlibInt
 import System.IO.Error (isAlreadyExistsError)
+import qualified Data.List.NonEmpty as NE
+import Prelude (error)
 
 -- import Debug.Trace
 
@@ -443,7 +445,7 @@ writeEntry opts entry = do
     createDirectoryIfMissing True dir
     when (OptVerbose `elem` opts) $
       hPutStrLn stderr $ "  creating: " ++ dir
-  if not (null path) && last path == '/' -- path is a directory
+  if not (null path) && maybe (error "last: empty list") NE.last (NE.nonEmpty path) == '/' -- path is a directory
      then return ()
      else do
        when (OptVerbose `elem` opts) $
@@ -524,7 +526,7 @@ checkSymbolicLinkAncestry prefix relpath =
   where
     ancestors = case splitDirectories relpath of
                      [] -> []
-                     cs -> init cs
+                     cs -> maybe (error "init: empty list") NE.init (NE.nonEmpty cs)
     check dir = do
       res <- E.try (getSymbolicLinkStatus (prefix </> dir))
                 :: IO (Either E.IOException FileStatus)
@@ -883,7 +885,7 @@ putArchive archive = do
   mapM_ putLocalFile $ zEntries archive
   let localFileSizes = map localFileSize $ zEntries archive
   let offsets = scanl (+) 0 localFileSizes
-  let cdOffset = last offsets
+  let cdOffset = maybe (error "last: empty list") NE.last (NE.nonEmpty offsets)
   when (cdOffset >= 0xFFFFFFFF) $
     E.throw $ Zip64NotSupported "archive of 4GB or more requires ZIP64"
   _ <- zipWithM_ putFileHeader (map fromIntegral offsets) (zEntries archive)

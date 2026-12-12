@@ -5,6 +5,7 @@ import Debug.Trace
 import Text.Printf
 import Prelude hiding (map)
 import GHC.Stack
+import qualified Data.List.NonEmpty as NE
 
 f :: Int -> Int
 f x = traceStack (printf "f: %d" x) (x * 2)
@@ -17,5 +18,5 @@ map f xs = go xs
 main = do
   let xs = map f [42,43]
   print xs
-  putStrLn =<< renderStack `fmap` (whoCreated $! head xs)
+  putStrLn =<< renderStack `fmap` (whoCreated $! maybe (error "head: empty list") NE.head (NE.nonEmpty xs))
 

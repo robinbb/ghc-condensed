@@ -51,7 +51,7 @@ module Algebra.Graph (
 
 import Data.Eq ((==))
 
-import Data.List (filter, init, last, map, null, zip, (++))
+import Data.List (filter, map, null, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)
 import Data.Tuple (uncurry)
@@ -66,7 +66,7 @@ import Data.Int (Int)
 import Data.Semigroup (Semigroup((<>)))
 import Data.Monoid (Monoid(mempty))
 import Text.Show (Show)
-import Prelude (Num(abs, fromInteger, negate, signum, (*), (+), (-)), seq)
+import Prelude (Num(abs, fromInteger, negate, signum, (*), (+), (-)), seq, error)
 
 import Control.Applicative (Alternative)
 import Control.DeepSeq
@@ -88,6 +88,7 @@ import qualified Data.IntSet                   as IntSet
 import qualified Data.Set                      as Set
 import qualified Data.Tree                     as Tree
 import qualified GHC.Exts                      as Exts
+import qualified Data.List.NonEmpty as NE
 
 {-| The 'Graph' data type is a deep embedding of the core graph construction
 primitives 'empty', 'vertex', 'overlay' and 'connect'. We define a 'Num'
@@ -1005,10 +1006,10 @@ mesh xs  ys  = stars $
     ++ [ ((lx, y1), [(lx, y2)]) | (y1, y2) <- iy ]
     ++ [ ((x1, ly), [(x2, ly)]) | (x1, x2) <- ix ]
   where
-    lx = last xs
-    ly = last ys
-    ix = init (pairs xs)
-    iy = init (pairs ys)
+    lx = maybe (error "last: empty list") NE.last (NE.nonEmpty xs)
+    ly = maybe (error "last: empty list") NE.last (NE.nonEmpty ys)
+    ix = maybe (error "init: empty list") NE.init (NE.nonEmpty (pairs xs))
+    iy = maybe (error "init: empty list") NE.init (NE.nonEmpty (pairs ys))
 
 -- | Construct a /torus graph/ from two lists of vertices.
 -- Complexity: /O(L1 * L2)/ time, memory and size, where /L1/ and /L2/ are the

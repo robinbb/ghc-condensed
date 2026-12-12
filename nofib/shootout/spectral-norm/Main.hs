@@ -16,8 +16,8 @@
 {-# LANGUAGE BangPatterns, MagicHash #-}
 {-# OPTIONS_GHC -fexcess-precision #-}
 
-import Prelude (fromInteger)
-import Data.List (foldr, head, replicate)
+import Prelude (fromInteger, maybe, error)
+import Data.List (foldr, replicate)
 import Data.Bool (otherwise)
 import Data.Function (($), (.))
 import Data.Ord (Ord((<), (<=)))
@@ -33,11 +33,12 @@ import Control.Monad
 import GHC.Base (Int(..), Double(..), (+#), (*#), (/##),
                  quotInt, uncheckedIShiftRA#, int2Double#)
 import GHC.Conc
+import qualified Data.List.NonEmpty as NE
 
 type Reals = Ptr Double
 
 main = do
-    n <- getArgs >>= readIO . head
+    n <- getArgs >>= readIO . (maybe (error "head: empty list") NE.head . NE.nonEmpty)
     allocaArray n $ \ u -> allocaArray n $ \ v -> do
       forM_ [0..n-1] $ \i -> pokeElemOff u i 1 >> pokeElemOff v i 0
 

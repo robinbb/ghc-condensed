@@ -258,12 +258,13 @@ The program starts with a module header which just exports \prog{main}.
 \begin{haskell}
 
 > module Main (main) where
-> import Prelude (error)
+> import Prelude (error, maybe)
+> import qualified Data.List.NonEmpty as NE
 
 > import Control.Monad (fail, (>>=))
 > import Prelude (fromInteger)
 > import Data.List (and, concat, elem, foldr, length, lines, map, repeat,
->                   span, tail, unlines, words, zipWith3, (++))
+>                   span, unlines, words, zipWith3, (++))
 > import Data.Tuple (snd)
 > import Data.Bool (Bool(False, True), not, otherwise, (&&))
 > import Data.Char (Char)
@@ -662,7 +663,7 @@ remainder of \prog{str} after removing \prog{s} and a newline character, if
 >          where
 >          st      =  if c == '\n' then cs' else cs
 >          (s,t1)  =  span ((/=) '\n') st
->          t       =  if t1 == "" then t1 else (tail t1)
+>          t       =  if t1 == "" then t1 else (maybe (error "tail: empty list") NE.tail (NE.nonEmpty t1))
 
 \end{haskell}
 

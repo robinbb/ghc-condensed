@@ -125,7 +125,8 @@ import qualified Data.List as L
 #ifndef OS_PATH
 import Data.String (fromString)
 import System.Environment(getEnv)
-import Prelude (String, map, FilePath, Eq, IO, id, last, init, reverse, dropWhile, null, break, take, all, elem, any, span)
+import Prelude (String, map, FilePath, Eq, IO, id, reverse, dropWhile, null, break, take, all, elem, any, span, error)
+import qualified Data.List.NonEmpty as NE
 import Data.Char(toLower, toUpper, isAsciiLower, isAsciiUpper)
 import Data.List(stripPrefix, isSuffixOf, uncons, dropWhileEnd)
 #define CHAR Char
@@ -1351,4 +1352,14 @@ wordToChar = C.chr . fromIntegral
 charToWord :: Char -> CHAR
 charToWord = fromIntegral . C.ord
 
+#endif
+
+#ifndef OS_PATH
+-- The list functions the module used from the Prelude, written out:
+-- this compiler's base has no partial list functions.
+last :: [a] -> a
+last = maybe (error "last: empty list") NE.last . NE.nonEmpty
+
+init :: [a] -> [a]
+init = maybe (error "init: empty list") NE.init . NE.nonEmpty
 #endif

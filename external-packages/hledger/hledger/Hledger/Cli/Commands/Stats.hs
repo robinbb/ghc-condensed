@@ -16,10 +16,11 @@ module Hledger.Cli.Commands.Stats (
 where
 
 import Control.Monad ((>>=), (>>))
+import qualified Data.List.NonEmpty as NE
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, error)
 
-import Data.List (concatMap, drop, filter, init, last, length, map, maximum,
+import Data.List (concatMap, drop, filter, length, map, maximum,
                   null, replicate, sum, unlines, unzip, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Right), either)
@@ -89,7 +90,7 @@ stats opts@CliOpts{rawopts_=rawopts, reportspec_=rspec, progstarttime_} j = do
     intervalspans = snd $ reportSpanBothDates j rspec
     ismultiperiod = length intervalspans > 1
     (txts, tnums) = unzip . map (showLedgerStats verbose l today) $ maybeDayPartitionToDateSpans intervalspans
-    out1 = (if ismultiperiod then id else init) $ unlines txts
+    out1 = (if ismultiperiod then id else (maybe (error "init: empty list") NE.init . NE.nonEmpty)) $ unlines txts
 
   -- the last line - overall performance stats, with memory info if available,
   -- in human-friendly or machine-friendly format
@@ -179,7 +180,7 @@ showLedgerStats verbose l today spn =
          as = nub $ map paccount $ concatMap tpostings ts
          cs = either error' Map.keys $ commodityStylesFromAmounts $ concatMap (amountsRaw . pamount) $ concatMap tpostings ts  -- PARTIAL:
          lastdate | null ts = Nothing
-                  | otherwise = Just $ tdate $ last ts
+                  | otherwise = Just $ tdate $ (maybe (error "last: empty list") NE.last . NE.nonEmpty) ts
          lastelapsed = fmap (diffDays today) lastdate
          showelapsed Nothing = ""
          showelapsed (Just dys) = printf " (%d %s)" dys' direction

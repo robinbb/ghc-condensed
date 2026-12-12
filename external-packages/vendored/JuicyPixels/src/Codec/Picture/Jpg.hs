@@ -16,9 +16,9 @@ module Codec.Picture.Jpg( decodeJpeg
                         , JpgEncodable
                         ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, maybe)
 
-import Data.List (concat, head, length, lookup, map, maximum, sum, take,
+import Data.List (concat, length, lookup, map, maximum, sum, take,
                   zip, (++), (!!))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
@@ -86,6 +86,7 @@ import Codec.Picture.Jpg.Internal.Progressive
 import Codec.Picture.Jpg.Internal.DefaultTable
 import Codec.Picture.Jpg.Internal.FastDct
 import Codec.Picture.Jpg.Internal.Metadata
+import qualified Data.List.NonEmpty as NE
 
 quantize :: MacroBlock Int16 -> MutableMacroBlock s Int32
          -> ST s (MutableMacroBlock s Int32)
@@ -516,7 +517,7 @@ gatherImageKind lst = case [k | JpgScans k _ <- lst, isDctSpecifier k] of
         isDctSpecifier _ = False
 
 gatherScanInfo :: JpgImage -> (JpgFrameKind, JpgFrameHeader)
-gatherScanInfo img = head [(a, b) | JpgScans a b <- jpgFrame img]
+gatherScanInfo img = maybe (error "head: empty list") NE.head (NE.nonEmpty [(a, b) | JpgScans a b <- jpgFrame img])
 
 dynamicOfColorSpace :: Maybe JpgColorSpace -> Int -> Int -> VS.Vector Word8
                     -> Either String DynamicImage

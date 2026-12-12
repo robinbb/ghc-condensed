@@ -47,6 +47,8 @@ import Control.Monad.Trans.RWS.Strict ( RWST, runRWST )
 import qualified Control.Monad.Trans.RWS.Strict as RWS
 import Control.Monad.Trans.Cont ( ContT (..) )
 import Data.ByteString ( ByteString )
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 -- | @uncurry 'mkStgBinding' . 'decomposeStgBinding' = id@
 decomposeStgBinding :: GenStgBinding pass -> (RecFlag, [(BinderP pass, GenStgRhs pass)])
@@ -55,7 +57,7 @@ decomposeStgBinding (StgNonRec bndr rhs) = (NonRecursive, [(bndr, rhs)])
 
 mkStgBinding :: RecFlag -> [(BinderP pass, GenStgRhs pass)] -> GenStgBinding pass
 mkStgBinding Recursive = StgRec
-mkStgBinding NonRecursive = uncurry StgNonRec . head
+mkStgBinding NonRecursive = uncurry StgNonRec . (NE.head . expectNonEmpty)
 
 -- | Environment threaded around in a scoped, @Reader@-like fashion.
 data Env

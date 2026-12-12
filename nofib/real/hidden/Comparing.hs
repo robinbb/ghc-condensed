@@ -1,9 +1,9 @@
 module Comparing (above,cmp) where
-import Data.List (concat, head, last, or, (++))
+import Data.List (concat, or, (++))
 import Data.Bool (Bool, not, (&&))
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord((<=), (>)))
-import Prelude (Num((-)))
+import Prelude (Num((-)), maybe, error)
 import Vectors
 import EdgePlate
 import Preds
@@ -11,6 +11,7 @@ import Solve
 import Geometric
 import Cross
 import Data.List(nub)--1.3
+import qualified Data.List.NonEmpty as NE
 -- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 -- section 8: Comparing
 
@@ -28,8 +29,8 @@ comp l p@(Plt _ ks) =
 	inS	= s(l) `into` p
 	inT	= t(l) `into` p
 	crosses	= nub [p| k<-ks, (p,q)<-cross l k]
-	cr1	= head crosses
-	cr2	= last crosses
+	cr1	= maybe (error "head: empty list") NE.head (NE.nonEmpty crosses)
+	cr2	= maybe (error "last: empty list") NE.last (NE.nonEmpty crosses)
 	(v,w)	= if len(s(l)-cr1) <= len(s(l)-cr2)
 		  then (cr1,cr2)
 		  else (cr2,cr1)

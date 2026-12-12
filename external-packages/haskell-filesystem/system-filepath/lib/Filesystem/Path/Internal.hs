@@ -22,6 +22,7 @@ import           Data.Ord (comparing)
 import qualified Data.Text as T
 import qualified Data.Text.Encoding as TE
 import           Data.Typeable (Typeable)
+import qualified Data.List.NonEmpty as NE
 
 -------------------------------------------------------------------------------
 -- File Paths
@@ -231,7 +232,7 @@ splitBy :: (a -> Bool) -> [a] -> [[a]]
 splitBy p = loop where
   loop xs = let
     (chunk, rest) = break p xs
-    cont = chunk : loop (tail rest)
+    cont = chunk : loop (maybe (error "tail: empty list") NE.tail (NE.nonEmpty rest))
     in if null rest then [chunk] else cont
 
 textSplitBy :: (Char -> Bool) -> T.Text -> [T.Text]

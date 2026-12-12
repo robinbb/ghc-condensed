@@ -2,6 +2,7 @@
 module Main(main) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import           Codec.Utils     (listFromOctets, listToOctets)
 import           Control.Monad   (unless)
@@ -43,7 +44,7 @@ checks =
     -- (listFromOctets . listToOctets) isn't a proper identity due to 'trimNulls'
     hasTrailingZero :: (Eq x, Num x) => [x] -> Bool
     hasTrailingZero [] = False
-    hasTrailingZero xs = last xs == 0
+    hasTrailingZero xs = (maybe (error "last: empty list") NE.last . NE.nonEmpty) xs == 0
 
 main :: IO ()
 main = do

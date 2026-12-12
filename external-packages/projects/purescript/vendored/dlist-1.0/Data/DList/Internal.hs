@@ -83,7 +83,7 @@ import qualified Data.Traversable as Traversable
 import qualified GHC.Exts as Exts
 #endif
 import qualified Text.Read as Read
-import Prelude hiding (concat, foldr, head, map, replicate, tail)
+import Prelude hiding (concat, foldr, map, replicate)
 
 -----------------------------------------------------------------------------
 

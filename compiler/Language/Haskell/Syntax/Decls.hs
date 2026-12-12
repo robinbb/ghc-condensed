@@ -1433,18 +1433,18 @@ Note [Warning categories]
 See GHC Proposal 541 for the design of the warning categories feature:
 https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0541-warning-pragmas-with-categories.rst
 
-A WARNING pragma may be annotated with a category such as "x-partial" written
+A WARNING pragma may be annotated with a category such as "x-unsafe" written
 after the 'in' keyword, like this:
 
-    {-# WARNING in "x-partial" head "This function is partial..." #-}
+    {-# WARNING in "x-unsafe" unsafeIndex "This function is unchecked..." #-}
 
 This is represented by the 'Maybe (Located WarningCategory)' field in
 'WarningTxt'.  The parser will accept an arbitrary string as the category name,
 then the renamer (in 'rnWarningTxt') will check it contains only valid
 characters, so we can generate a nicer error message than a parse error.
 
-The corresponding warnings can then be controlled with the -Wx-partial,
--Wno-x-partial, -Werror=x-partial and -Wwarn=x-partial flags.  Such a flag is
+The corresponding warnings can then be controlled with the -Wx-unsafe,
+-Wno-x-unsafe, -Werror=x-unsafe and -Wwarn=x-unsafe flags.  Such a flag is
 distinguished from an 'unrecognisedWarning' by the flag parser testing
 'validWarningCategory'.  The 'x-' prefix means we can still usually report an
 unrecognised warning where the user has made a mistake.

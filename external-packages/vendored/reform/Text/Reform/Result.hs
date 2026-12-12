@@ -17,6 +17,7 @@ module Text.Reform.Result
     ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Applicative (Applicative (..))
 import Data.List (intercalate)
@@ -76,7 +77,7 @@ instance Show FormId where
 
 -- | get the head 'Integer' from a 'FormId'
 formId :: FormId -> Integer
-formId = head . formIdList
+formId = (maybe (error "head: empty list") NE.head . NE.nonEmpty) . formIdList
 
 -- | A range of ID's to specify a group of forms
 --

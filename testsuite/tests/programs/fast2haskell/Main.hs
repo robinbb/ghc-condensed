@@ -4,6 +4,7 @@ import Prelude;
 import Fast2haskell;
 import Data.Complex;--1.3
 import Data.Array;--1.3
+import qualified Data.List.NonEmpty as NE;
 
     c_eps=(5.00000e-06 :: Double);
     c_t=True;
@@ -63,7 +64,7 @@ import Data.Array;--1.3
             ((++) (show a_try) ((++) "\tok-is: " (show (((-) :: (Double -> Double -> Double)) a_ok a_try))))))));
     f_alternating a_l=(:) (0 :: Int) ((:) (1 :: Int) a_l);
     f_showlint []=[];
-    f_showlint a_xs=tail (c_concat [(++) "," (show a_x)|a_x<-a_xs]);
+    f_showlint a_xs=maybe (error "tail: empty list") NE.tail (NE.nonEmpty (c_concat [(++) "," (show a_x)|a_x<-a_xs]));
     f_lintcmp [] []=True;
     f_lintcmp [] a_ys=False;
     f_lintcmp a_xs []=False;
@@ -210,7 +211,7 @@ import Data.Array;--1.3
             if (((==) :: (Int -> Int -> Bool)) (fromEnum a_a) (fromEnum '\o012'))
             then ((:) [] (f_lines a_x))
             else 
-                ((:) ((:) a_a (head r_xs)) (tail r_xs));
+                ((:) ((:) a_a (maybe (error "head: empty list") NE.head (NE.nonEmpty r_xs))) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty r_xs)));
     f_ljustify a_n a_s=(++) a_s (f_spaces (((-) :: (Int -> Int -> Int)) a_n (length a_s)));
     f_map a_f a_x=[a_f a_a|a_a<-a_x];
     f_map2 a_f a_x a_y=[a_f a_a a_b|(a_a,a_b)<-f_zip2 a_x a_y];
@@ -280,7 +281,7 @@ data
             if (null r_x')
             then []
             else 
-                ((:) (f_map head r_x') (f_transpose (f_map tail r_x')));
+                ((:) (f_map (maybe (error "head: empty list") NE.head . NE.nonEmpty) r_x') (f_transpose (f_map (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) r_x')));
     f_until a_f a_g a_x=
         if (a_f a_x)
         then a_x

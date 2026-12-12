@@ -1,6 +1,7 @@
 {
 module Main (main) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import System.Exit
 }
 
@@ -12,10 +13,10 @@ $ws    = [\ \t\n]
 
 tokens :-
 
-  5 / {\ u _ibt _l _iat -> u == FiveIsMagic} { \s -> TFive (head s) }
-  $digit { \s -> TDigit (head s) }
-  $alpha { \s -> TAlpha (head s) }
-  $ws    { \s -> TWSpace (head s) }
+  5 / {\ u _ibt _l _iat -> u == FiveIsMagic} { \s -> TFive ((maybe (error "head: empty list") NE.head . NE.nonEmpty) s) }
+  $digit { \s -> TDigit ((maybe (error "head: empty list") NE.head . NE.nonEmpty) s) }
+  $alpha { \s -> TAlpha ((maybe (error "head: empty list") NE.head . NE.nonEmpty) s) }
+  $ws    { \s -> TWSpace ((maybe (error "head: empty list") NE.head . NE.nonEmpty) s) }
 
 {
 

@@ -28,8 +28,9 @@ Kevin
 --	Bronze	50 points
 
 import Data.Eq ((==))
-import Prelude (fromInteger)
-import Data.List (filter, head, map, null, sum, (++))
+import Prelude (fromInteger, maybe, error)
+import Data.List (filter, map, null, sum, (++))
+import qualified Data.List.NonEmpty as NE
 import Data.Bool (otherwise)
 import Data.Function (($))
 import Data.Ord (Ord((>=)))
@@ -56,7 +57,7 @@ awards scores =
 -- Find all possible awards for a list of scores, counting each score once only
 findawards scores | null theawards = []
   	          | otherwise = firstaward : findawards (scores \\ perm)
-	where firstaward@(_,(_,perm)) = head theawards
+	where firstaward@(_,(_,perm)) = maybe (error "head: empty list") NE.head (NE.nonEmpty theawards)
 	      theawards = awards scores
 
 -- Find the awards for all competitors, each competitor is a pair of

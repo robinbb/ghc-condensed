@@ -12,6 +12,7 @@ import System.Exit
 import System.IO
 import Data.Functor
 import Prelude
+import qualified Data.List.NonEmpty as NE
 
 
 openItem :: String -> IO String
@@ -86,9 +87,9 @@ spjPapers = do
         putStr $ unlines links
     where
         f :: [Tag String] -> String
-        f = dequote . unwords . words . fromTagText . head . filter isTagText
+        f = dequote . unwords . words . fromTagText . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . filter isTagText
 
-        dequote ('\"':xs) | last xs == '\"' = init xs
+        dequote ('\"':xs) | maybe (error "last: empty list") NE.last (NE.nonEmpty xs) == '\"' = maybe (error "init: empty list") NE.init (NE.nonEmpty xs)
         dequote x = x
 
 

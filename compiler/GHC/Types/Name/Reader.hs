@@ -2193,7 +2193,7 @@ pprNameProvenance :: GlobalRdrEltX info -> SDoc
 -- (With -dppr-debug, print them all)
 pprNameProvenance (GRE { gre_name = name, gre_lcl = lcl, gre_imp = iss })
   = ifPprDebug (vcat pp_provs)
-               (head pp_provs)
+               (NE.head (expectNonEmpty pp_provs))
   where
     pp_provs = pp_lcl ++ map pp_is (bagToList iss)
     pp_lcl = if lcl then [text "defined at" <+> ppr (nameSrcLoc name)]

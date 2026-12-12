@@ -19,8 +19,8 @@ module Text.Pandoc.Writers.LaTeX (
   , writeBeamer
   ) where
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
-import Data.List (all, any, break, concat, elem, filter, foldr, init,
+import Prelude (fromInteger, fromRational, negate, error)
+import Data.List (all, any, break, concat, elem, filter, foldr, 
                   length, lookup, map, notElem, null, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right))
@@ -91,6 +91,7 @@ import qualified Data.Attoparsec.Text as A
 import qualified Text.Pandoc.UTF8 as UTF8
 import qualified Text.Pandoc.Writers.AnnotatedTable as Ann
 import Control.Applicative ((<|>))
+import qualified Data.List.NonEmpty as NE
 
 -- Work around problems with notes inside emphasis (see #8982)
 isolateBigNotes :: ([Inline] -> Inline) -> [Inline] -> [Inline]
@@ -187,7 +188,7 @@ pandocToLaTeX options (Pandoc meta blocks) = do
   let (blocks'', lastHeader) = if writerCiteMethod options == Citeproc then
                                  (blocks', [])
                                else case reverse blocks' of
-                                 Header 1 _ il : _ -> (init blocks', il)
+                                 Header 1 _ il : _ -> (maybe (error "init: empty list") NE.init (NE.nonEmpty blocks'), il)
                                  _                 -> (blocks', [])
   blocks''' <- if beamer
                   then toSlides blocks''

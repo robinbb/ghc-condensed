@@ -1,11 +1,10 @@
 {-# LANGUAGE TypeFamilies #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 module TH_tf1 where
 
 import Prelude (fromInteger)
 
-import Data.List (head)
+import Data.List (sum)
 import Data.Maybe (Maybe)
 import Data.Bool (Bool, (&&))
 import Data.Int (Int)
@@ -28,4 +27,4 @@ $( [d| type family R (a :: Type -> Type) :: Type -> Type |] )
 $( [d| type instance R Maybe = [] |] )
 
 baz :: R Maybe Int -> Int
-baz = head
+baz = sum

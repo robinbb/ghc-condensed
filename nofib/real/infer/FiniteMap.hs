@@ -2,10 +2,11 @@ module FiniteMap
       (FM, emptyFM, unitFM, extendFM, makeFM, unmakeFM, thenFM, plusFM,
        lookupFM, lookupElseFM, mapFM, domFM, ranFM, disjointFM) where
 
-import Data.List (and, elem, head, (++))
+import Data.List (and, elem, (++))
 import Data.Bool (Bool, not)
 import Data.Eq (Eq((==)))
-import Prelude (error)
+import Prelude (error, maybe)
+import qualified Data.List.NonEmpty as NE
 
 data  FM a b  =  MkFM [(a,b)]
 emptyFM                               ::  FM a b
@@ -26,8 +27,8 @@ _ `plusFM` _ = error "plusFM: unexpected arguments"
 lookupFM                              ::  (Eq a) => FM a b -> a -> b
 lookupFM f a                          =   lookupElseFM (error "lookup") f a
 lookupElseFM                          ::  (Eq a) => b -> FM a b -> a -> b
-lookupElseFM b (MkFM abs) a           =   head (  [ b' | (a',b') <- abs, a==a' ]
-                                               ++ [ b ] )
+lookupElseFM b (MkFM abs) a           =   maybe (error "head: empty list") NE.head (NE.nonEmpty (  [ b' | (a',b') <- abs, a==a' ]
+                                               ++ [ b ] ))
 mapFM                                 ::  (b -> c) -> FM a b -> FM a c
 mapFM h (MkFM abs)                    =   MkFM [ (a, h b) | (a,b) <- abs ]
 domFM                                 ::  FM a b -> [a]

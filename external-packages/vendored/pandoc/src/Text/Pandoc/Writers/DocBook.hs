@@ -14,8 +14,8 @@ Conversion of 'Pandoc' documents to DocBook XML.
 module Text.Pandoc.Writers.DocBook ( writeDocBook4, writeDocBook5 ) where
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
-import Data.List (all, concatMap, elem, filter, last, length, map, null,
+import Prelude (fromInteger, negate, maybe, error)
+import Data.List (all, concatMap, elem, filter, length, map, null,
                   take, zipWith)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
@@ -56,6 +56,7 @@ import Text.Pandoc.Writers.Math
 import Text.Pandoc.XML
 import Text.TeXMath
 import qualified Text.XML.Light as Xml
+import qualified Data.List.NonEmpty as NE
 
 data DocBookVersion = DocBook4 | DocBook5
      deriving (Eq, Show)
@@ -100,7 +101,7 @@ authorToDocBook opts name' = do
                   (firstname, lastname) = case lengthname of
                     0 -> ("","")
                     1 -> ("", name)
-                    n -> (T.unwords (take (n-1) namewords), last namewords)
+                    n -> (T.unwords (take (n-1) namewords), maybe (error "last: empty list") NE.last (NE.nonEmpty namewords))
                in inTagsSimple "firstname" (literal $ escapeStringForXML firstname) $$
                   inTagsSimple "surname" (literal $ escapeStringForXML lastname)
 

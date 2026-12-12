@@ -3,7 +3,7 @@ module Main where
 import Control.Monad (fail, (>>))
 import Prelude (fromInteger, fromRational, negate)
 
-import Data.List (all, init, map, replicate, zip, zipWith, (++))
+import Data.List (all, map, replicate, zip, zipWith, (++))
 import Data.Maybe (Maybe(Just))
 import Data.Either (Either(Left, Right), either)
 import Data.Bool (Bool(False, True), (&&), (||))

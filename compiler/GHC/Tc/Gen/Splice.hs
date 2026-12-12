@@ -167,6 +167,7 @@ import Data.IORef
 import GHC.Parser.HaddockLex (lexHsDoc)
 import GHC.Parser (parseIdentifier)
 import GHC.Rename.Doc (rnHsDoc)
+import qualified Data.List.NonEmpty as NE
 
 {-
 Note [Template Haskell state diagram]
@@ -2320,7 +2321,7 @@ reifyTyCon tc
                        -- [Type data declarations] in GHC.Rename.Module.
                        TH.TypeDataD name r_tvs Nothing cons
                    | isNewTyCon tc =
-                       TH.NewtypeD cxt name r_tvs Nothing (head cons) deriv
+                       TH.NewtypeD cxt name r_tvs Nothing (NE.head (expectNonEmpty cons)) deriv
                    | otherwise     =
                        TH.DataD    cxt name r_tvs Nothing       cons  deriv
         ; return (TH.TyConI decl) }
@@ -2693,7 +2694,7 @@ reifyFamilyInstance is_poly_tvs (FamInst { fi_flavor = flavor
                else pure Nothing
            ; return $
                if isNewTyCon rep_tc
-               then TH.NewtypeInstD [] th_tvs lhs_type mb_sig (head cons) []
+               then TH.NewtypeInstD [] th_tvs lhs_type mb_sig (NE.head (expectNonEmpty cons)) []
                else TH.DataInstD    [] th_tvs lhs_type mb_sig       cons  []
            }
 

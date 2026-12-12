@@ -36,6 +36,7 @@ import Statistics.Test.Internal (rank, splitByTags)
 import Statistics.Test.Types (TestResult(..), PositionTest(..), significant)
 import Statistics.Types (PValue,pValue)
 import qualified Data.Vector.Unboxed as U
+import qualified Data.List.NonEmpty as NE
 
 -- | The Wilcoxon Rank Sums Test.
 --
@@ -111,8 +112,7 @@ mannWhitneyUCriticalValue (m, n) p
   | p' <= 1        = Nothing    -- p-value is too small. Null hypothesis couldn't be disproved
   | otherwise      = findIndex (>= p')
                    $ take (m*n)
-                   $ tail
-                   $ alookup !! (m+n-2) !! (min m n - 1)
+                   $ maybe (error "tail: empty list") NE.tail (NE.nonEmpty (alookup !! (m+n-2) !! (min m n - 1)))
   where
     mnCn = (m+n) `choose` n
     p'   = mnCn * pValue p

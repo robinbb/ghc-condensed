@@ -3,6 +3,7 @@
 module Heist.Compiled.Tests where
 
 import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
@@ -320,7 +321,7 @@ nsCallTest = do
 
     H.assertEqual "namespace call test" (Right "Top\n\nInside 1\nCalled\nasdf\n\nInside 2\n\n") res
   where
-    nsFilter = (/=) (fromIntegral $ ord '_') . B.head . head
+    nsFilter = (/=) (fromIntegral $ ord '_') . B.head . (maybe (error "head: empty list") NE.head . NE.nonEmpty)
 
 
 nsCallErrTest :: IO ()

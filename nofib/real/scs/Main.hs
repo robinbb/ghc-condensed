@@ -1,9 +1,9 @@
 module Main(main) where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (head, length, map, tail, take, unlines, (++))
+import Data.List (length, map, take, unlines, (++))
 import Data.Bool (otherwise, (||))
 import Data.Function (($), (.))
 import Data.Ord (Ord((<), (<=), (>)))
@@ -18,6 +18,7 @@ import System.Environment
 import Parse
 import Simulate
 import Types
+import qualified Data.List.NonEmpty as NE
 
 main :: IO ()
 main = do
@@ -50,7 +51,7 @@ scs :: Name -> Seed -> Time -> Time -> Temperature -> RBC -> IO ()
 scs file seed dt end_time temperature rbc = do
 		input <- readFile (file ++ ".in")
 		let
-			(circuit, names)	= head (parse_circuit input)
+			(circuit, names)	= maybe (error "head: empty list") NE.head (NE.nonEmpty (parse_circuit input))
 			trace			= simulate circuit seed dt end_time temperature rbc
 			output			= list names trace
 		putStr output
@@ -58,5 +59,5 @@ scs file seed dt end_time temperature rbc = do
 list :: [Name] -> [(Time, Vector Approx)] -> String
 list names trace = unlines (header : results)
   where
-	header	= "t:Time\t" ++ show (tail names)
+	header	= "t:Time\t" ++ show (maybe (error "tail: empty list") NE.tail (NE.nonEmpty names))
 	results	= map (\(t, v) -> (show . circa) t ++ "\t" ++ (show . elems) v) trace

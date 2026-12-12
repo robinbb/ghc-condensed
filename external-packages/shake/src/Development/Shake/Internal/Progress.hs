@@ -8,6 +8,7 @@ module Development.Shake.Internal.Progress(
     ) where
 
 import Prelude (fromInteger, fromRational)
+import qualified Data.List.NonEmpty as NE
 import Prelude (error)
 
 import Data.Bool (Bool(False), otherwise, (&&), (||))
@@ -258,7 +259,7 @@ progressReplay :: [(Double, Progress)] -> [ProgressEntry]
 progressReplay [] = []
 progressReplay ps = snd $ mapAccumL f (message echoMealy) ps
     where
-        end = fst $ last ps
+        end = fst $ maybe (error "last: empty list") NE.last (NE.nonEmpty ps)
         f a (time,p) = (a2, ProgressEntry (end - time) (time * 100 / end) secs perc)
             where ((secs,perc,_),a2) = runMealy a (time,p)
 

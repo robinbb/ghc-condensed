@@ -49,6 +49,7 @@ import Data.IORef
 import System.IO.Unsafe
 import Control.Exception
 import Data.Generics.Any
+import qualified Data.List.NonEmpty as NE
 
 infixl 2 &=, +=
 infix 3 :=
@@ -90,9 +91,8 @@ defaultMissing x = evalState (f Nothing Nothing x) []
         f ctor field (Value x) = return $ Value x
         f (Just ctor) (Just field) (Missing x) = do
             s <- get
-            return $ head $
-                [x2 | (ctor2,field2,x2) <- s, typeOf ctor == typeOf ctor2, field == field2] ++
-                err ("missing value encountered, no field for " ++ field ++ " (of type " ++ show x ++ ")")
+            return $ maybe (error "head: empty list") NE.head (NE.nonEmpty ([x2 | (ctor2,field2,x2) <- s, typeOf ctor == typeOf ctor2, field == field2] ++
+                err ("missing value encountered, no field for " ++ field ++ " (of type " ++ show x ++ ")")))
         f _ _ (Missing x) = err $ "missing value encountered, but not as a field (of type " ++ show x ++ ")"
         f _ _ (Ctor x xs) | length (fields x) == length xs = do
             ys <- zipWithM (g x) (fields x) xs
@@ -157,7 +157,7 @@ many :: Data val => [val] -> val
 many xs = unsafePerformIO $ do
     ys <- mapM (force . Any) xs
     set $ Many ys
-    return $ head xs
+    return $ maybe (error "head: empty list") NE.head (NE.nonEmpty xs)
 
 
 {-# NOINLINE addAnn #-}

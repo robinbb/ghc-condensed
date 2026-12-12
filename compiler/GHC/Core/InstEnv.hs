@@ -31,7 +31,7 @@ module GHC.Core.InstEnv (
         isOverlappable, isOverlapping, isIncoherent
     ) where
 
-import GHC.Prelude hiding ( head, init, last, tail )
+import GHC.Prelude
 
 import GHC.Tc.Utils.TcType -- InstEnv is really part of the type checker,
               -- and depends on TcType in many ways

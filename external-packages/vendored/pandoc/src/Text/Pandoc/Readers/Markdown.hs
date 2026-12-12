@@ -19,9 +19,9 @@ module Text.Pandoc.Readers.Markdown (
   yamlToRefs ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
+import Prelude (fromInteger, fromRational, error)
 
-import Data.List (all, concat, drop, elem, filter, foldr, init, length,
+import Data.List (all, concat, drop, elem, filter, foldr, length,
                   lookup, map, notElem, null, repeat, replicate, reverse,
                   scanl, sum, take, unzip, zipWith, (++))
 import Data.Either (Either(Left, Right))
@@ -78,6 +78,7 @@ import Text.Pandoc.URI (escapeURI, pBase64DataURI)
 import Network.URI (isURI)
 import Text.Pandoc.XML (fromEntities)
 import Text.Pandoc.Readers.Metadata (yamlBsToMeta, yamlBsToRefs, yamlMetaBlock)
+import qualified Data.List.NonEmpty as NE
 -- import Debug.Trace (traceShowId)
 
 type MarkdownParser m = ParsecT Sources ParserState m
@@ -1287,7 +1288,7 @@ simpleTableHeader headless = try $ do
   let (lengths, lines') = unzip dashes
   let indices  = scanl (+) (T.length initSp) lines'
   -- If no header, calculate alignment on basis of first row of text
-  rawHeads <- fmap (drop 1 . splitTextByIndices (init indices)) $
+  rawHeads <- fmap (drop 1 . splitTextByIndices (maybe (error "init: empty list") NE.init (NE.nonEmpty indices))) $
               if headless
                  then lookAhead anyLine
                  else return rawContent
@@ -1334,7 +1335,7 @@ rawTableLine :: PandocMonad m
 rawTableLine indices = do
   notFollowedBy' (blanklines' <|> tableFooter)
   line <- anyLine
-  return $ map trim $ drop 1 $ splitTextByIndices (init indices) line
+  return $ map trim $ drop 1 $ splitTextByIndices (maybe (error "init: empty list") NE.init (NE.nonEmpty indices)) line
 
 -- Parse a table line and return a list of lists of blocks (columns).
 tableLine :: PandocMonad m
@@ -1417,10 +1418,10 @@ multilineTableHeader headless = try $ do
                       []     -> []
                       (x:xs) -> reverse (x+1:xs)
   rawHeadsList <- if headless
-                     then map (:[]) . drop 1 . splitTextByIndices (init indices')
+                     then map (:[]) . drop 1 . splitTextByIndices (maybe (error "init: empty list") NE.init (NE.nonEmpty indices'))
                           <$> lookAhead anyLine
                      else return $ transpose $ map
-                           (drop 1 . splitTextByIndices (init indices'))
+                           (drop 1 . splitTextByIndices (maybe (error "init: empty list") NE.init (NE.nonEmpty indices')))
                            rawContent
   let aligns   = zipWith alignType rawHeadsList lengths
   let rawHeads = if headless

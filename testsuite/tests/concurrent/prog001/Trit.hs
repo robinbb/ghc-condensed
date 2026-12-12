@@ -2,10 +2,10 @@ module Trit (Trit, rationalToTrit, getIntegral, getFraction, getFraction',
                 neg, addTrits, subTrits, shiftLeft, shiftRight, multiply
                 ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, maybe)
 import Prelude (error)
 
-import Data.List (init, last, take, (++))
+import Data.List (take, (++))
 import Data.Tuple (fst, snd)
 import Data.Bool (otherwise)
 import Data.Function ((.))
@@ -17,6 +17,7 @@ import Prelude (Integer, Integral(div), Num((*), (-)), Real(toRational))
 import Stream
 import Utilities
 import Data.Ratio
+import qualified Data.List.NonEmpty as NE
 
 type Mantissa = Stream
 type Fraction = Stream
@@ -82,10 +83,10 @@ shiftLeft _ = error "shiftLeft: unexpected argument"
 
 -- Shift right = /2 operation with Trit
 shiftRight :: Trit -> Integer -> Trit
-shiftRight (x, xs) 1 = (init x, (u:xs))
-                    where u = last x
-shiftRight (x, xs) n = shiftRight (init x, (u:xs)) (n-1)
-                    where u = last x
+shiftRight (x, xs) 1 = (maybe (error "init: empty list") NE.init (NE.nonEmpty x), (u:xs))
+                    where u = maybe (error "last: empty list") NE.last (NE.nonEmpty x)
+shiftRight (x, xs) n = shiftRight (maybe (error "init: empty list") NE.init (NE.nonEmpty x), (u:xs)) (n-1)
+                    where u = maybe (error "last: empty list") NE.last (NE.nonEmpty x)
 
 
 

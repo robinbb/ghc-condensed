@@ -104,6 +104,7 @@ import Data.List
 import Data.Maybe
 import qualified Data.Map as M
 import qualified Data.Set as S
+import qualified Data.List.NonEmpty as NE
 
 
 -- Run all of ShellCheck (minus output formatters)
@@ -311,7 +312,7 @@ astToGraphViz token = concat [
         tell $ show n ++ " [label=" ++ quoteViz (show n ++ ": " ++ take 32 (show inner)) ++ "]\n"
 
     pop :: Token -> RWS () String [Int] ()
-    pop _ = modify tail
+    pop _ = modify (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)
 
 
 -- For each entry point, set the rank so that they'll align in the graph

@@ -16,9 +16,9 @@ module Crypto.Cipher.DES.Primitive
     , Block(..)
     ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (concat, drop, foldl, iterate, length, map, sum, tail,
+import Data.List (concat, drop, foldl, iterate, length, map, sum, 
                   take, zipWith, (++), (!!))
 import Data.Bool (Bool)
 import Data.Function (flip, ($))
@@ -28,6 +28,7 @@ import Prelude (Integral(mod), Num((+), (-)), error, (^))
 
 import Data.Word
 import Data.Bits
+import qualified Data.List.NonEmpty as NE
 
 -- | a DES block (64 bits)
 newtype Block = Block { unBlock :: Word64 }
@@ -106,7 +107,7 @@ do_round r (ml, mr) kb = (mr, m')
        comp_kb = compression_permutation kb'
        expa_mr = expansion_permutation mr
        res = comp_kb `desXor` expa_mr
-       res' = tail $ iterate (trans 6) ([], res)
+       res' = maybe (error "tail: empty list") NE.tail (NE.nonEmpty (iterate (trans 6) ([], res)))
        trans n (_, b) = (take n b, drop n b)
        res_s = concat $ zipWith (\f (x,_) -> f x) [s_box_1, s_box_2,
                                                    s_box_3, s_box_4,

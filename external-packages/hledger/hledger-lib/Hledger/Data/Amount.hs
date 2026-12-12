@@ -209,6 +209,7 @@ import Hledger.Utils (colorB, error', numDigitsInt, numDigitsInteger)
 import Hledger.Utils.Text (textQuoteIfNeeded)
 import Text.WideString (WideBuilder(..), wbFromText, wbToText, wbUnpack)
 import Data.Functor ((<&>))
+import qualified Data.List.NonEmpty as NE
 -- import Data.Function ((&))
 -- import Hledger.Utils.Debug (dbg0)
 
@@ -1285,7 +1286,7 @@ showMixedAmountOneLineB opts@AmountFormat{displayMaxWidth=mmax,displayMinWidth=m
     elideTo m = addElide . takeFitting m . withElided
     -- Add the last elision string to the end of the display list
     addElide [] = []
-    addElide xs = maybeAppend (snd $ last xs) $ map fst xs
+    addElide xs = maybeAppend (snd $ maybe (error "last: empty list") NE.last (NE.nonEmpty xs)) $ map fst xs
     -- Return the elements of the display list which fit within the maximum width
     -- (including their elision strings). Always display at least one amount,
     -- regardless of width.

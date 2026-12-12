@@ -54,6 +54,7 @@ import Data.Semigroup (Semigroup(..))
 #endif
 -- To avoid import warnings for Control.Applicative, Data.Monoid, and Data.Semigroup
 import Prelude
+import qualified Data.List.NonEmpty as NE
 
 -- | Class providing function for parsing at many different types.
 --
@@ -274,7 +275,7 @@ getModuleName = P $ \_i _x _y _l _ch s m ->
                               []      -> [removeSuffix l]
                               (_:str'') -> l : splitPath str''
 
-        removeSuffix l = reverse $ tail $ dropWhile ('.'/=) $ reverse l
+        removeSuffix l = reverse $ maybe (error "tail: empty list") NE.tail (NE.nonEmpty (dropWhile ('.'/=) $ reverse l))
 
      in Ok s mn
 

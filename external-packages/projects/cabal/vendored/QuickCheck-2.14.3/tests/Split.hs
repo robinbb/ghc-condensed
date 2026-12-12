@@ -1,4 +1,5 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import Test.QuickCheck
 import Test.QuickCheck.Random
 import Data.List (group, isPrefixOf, sort)
@@ -15,7 +16,7 @@ instance Splittable Splits where
 prop_split_prefix :: Property
 prop_split_prefix =
   once $ forAllShrink (return [-10000..10000]) shrink $ \ns ->
-    map head (group (sort ns)) == sort ns ==> -- no duplicates
+    map (maybe (error "head: empty list") NE.head . NE.nonEmpty) (group (sort ns)) == sort ns ==> -- no duplicates
     let
       codes :: [Splits]
       codes = sort [integerVariant n (Splits []) | n <- ns]

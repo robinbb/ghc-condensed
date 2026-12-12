@@ -5,6 +5,7 @@
 module Text.Megaparsec.Char.LexerSpec (spec) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Monad
 import qualified Data.CaseInsensitive as CI
@@ -168,7 +169,7 @@ spec = do
           if
             | col1 <= col0 ->
                 prs p s
-                  `shouldFailWith` err (getIndent l1 + g 1) (utok (head sblb) <> eeof)
+                  `shouldFailWith` err (getIndent l1 + g 1) (utok ((maybe (error "head: empty list") NE.head . NE.nonEmpty) sblb) <> eeof)
             | isJust mn && col1 /= ib' ->
                 prs p s
                   `shouldFailWith` errFancy (getIndent l1 + g 1) (ii EQ ib' col1)
@@ -180,7 +181,7 @@ spec = do
                   `shouldFailWith` err (getIndent l3 + g 3) (utoks sblb <> etoks sblc <> eeof)
             | col3 <= col0 ->
                 prs p s
-                  `shouldFailWith` err (getIndent l3 + g 3) (utok (head sblb) <> eeof)
+                  `shouldFailWith` err (getIndent l3 + g 3) (utok ((maybe (error "head: empty list") NE.head . NE.nonEmpty) sblb) <> eeof)
             | col3 < col1 ->
                 prs p s
                   `shouldFailWith` errFancy (getIndent l3 + g 3) (ii EQ col1 col3)
@@ -260,7 +261,7 @@ spec = do
                 b <- symbol sc' sblb
                 c <- symbol scn sblc
                 return (a, b, c)
-              getEnd x = last x == '\n'
+              getEnd x = (maybe (error "last: empty list") NE.last . NE.nonEmpty) x == '\n'
               fragments = [l0, l1, l2]
               g x = sum (length <$> take x fragments)
               s = concat fragments

@@ -1,10 +1,9 @@
-{-# OPTIONS_GHC -Wno-x-partial #-}
 import Control.Monad ((>>=))
-import Data.List (head)
 import Data.Function (($))
 import System.IO (IO, print)
-import Prelude (error)
+import Prelude (error, maybe)
 import System.Environment
+import qualified Data.List.NonEmpty as NE
 
 -- This covers #11303, wherein the pattern checker would explode
 -- when it encountered patterns sharing a prefix.
@@ -12,7 +11,7 @@ import System.Environment
 main :: IO ()
 main = do
   args <- getArgs
-  print $ case head args of
+  print $ case maybe (error "head: empty list") NE.head (NE.nonEmpty args) of
                       "--primop-primop-info"  -> "turtle"
                       "--primop-tag" -> "asdf"
                       "--primop-list"  -> "casdhf"

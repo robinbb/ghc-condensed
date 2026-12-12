@@ -23,10 +23,11 @@ module System.FilePath.Glob.Base
    ) where
 
 import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
+import qualified Data.List.NonEmpty as NE
+import Prelude (fromInteger, maybe)
 
-import Data.List (all, break, concat, concatMap, elem, filter, foldr, head,
-                  length, map, null, replicate, span, splitAt, tail, (++))
+import Data.List (all, break, concat, concatMap, elem, filter, foldr, 
+                  length, map, null, replicate, span, splitAt, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right), either)
 import Data.Tuple (fst)
@@ -437,7 +438,7 @@ tokenize opts = fmap Pattern . sequence . go
              then err "compile :: unclosed <> in pattern" '<' cs
              else case openRange range of
                        Left s -> err s '<' cs
-                       r      -> r : go (tail rest)
+                       r      -> r : go (maybe (error "tail: empty list") NE.tail (NE.nonEmpty rest))
    go (c:cs)
       | isPathSeparator c = Right PathSeparator : go cs
       | isExtSeparator  c = Right  ExtSeparator : go cs
@@ -589,7 +590,7 @@ optimize (Pattern pat) =
    fin (LongLiteral l s : Literal c : xs) =
       fin $ LongLiteral (l+1) (s++[c]) : xs
 
-   fin (LongLiteral 1 s : xs) = Literal (head s) : fin xs
+   fin (LongLiteral 1 s : xs) = Literal (maybe (error "head: empty list") NE.head (NE.nonEmpty s)) : fin xs
 
    fin (Literal c : LongLiteral l s : xs) =
       fin $ LongLiteral (l+1) (c:s) : xs
@@ -678,10 +679,10 @@ optimizeCharRange precededBySlash (CharRange b rs) =
               | d == succ c ->
                  let (ls,rest)        = span isLeft xs -- start from y
                      (catable,others) = increasingSeq (map fromLeft ls)
-                     range            = (c, head catable)
+                     range            = (c, maybe (error "head: empty list") NE.head (NE.nonEmpty catable))
 
                   in -- three (or more) Lefts make a Right
-                     if null catable || null (tail catable)
+                     if null catable || null (maybe (error "tail: empty list") NE.tail (NE.nonEmpty catable))
                         then x : y : go ys
                         -- [abcd] -> [a-d]
                         else go$ Right range : map Left others ++ rest

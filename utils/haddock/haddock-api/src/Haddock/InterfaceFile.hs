@@ -38,7 +38,8 @@ import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
 import Prelude (fromInteger)
 
-import Data.List (last, map, notElem, (++))
+import Data.List (map, notElem, (++))
+import qualified Data.List.NonEmpty as NE
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst)
@@ -357,7 +358,7 @@ instance Binary PackageInfo where
     versionString <- get bh
     let version = case readP_to_S parseVersion versionString of
           [] -> makeVersion []
-          vs -> fst (last vs)
+          v : vs -> fst (NE.last (v NE.:| vs))
     return $ PackageInfo name version
 
 instance Binary InterfaceFile where

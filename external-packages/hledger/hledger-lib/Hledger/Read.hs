@@ -136,9 +136,9 @@ module Hledger.Read (
 
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
-import Data.List (any, drop, filter, last, length, map, null, reverse, span,
+import Data.List (any, drop, filter, length, map, null, reverse, span,
                   take, unlines, unzip, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)
@@ -189,6 +189,7 @@ import Hledger.Read.JournalReader as JournalReader
 import Hledger.Read.CsvReader (tests_CsvReader)
 import Hledger.Read.RulesReader (tests_RulesReader)
 import Hledger.Utils
+import qualified Data.List.NonEmpty as NE
 
 --- ** doctest setup
 -- $setup
@@ -478,7 +479,7 @@ ensureJournalFileExists f = do
 -- | Does any part of this path contain non-. characters and end with a . ?
 -- Such paths are not safe to use on Windows (cf #1056).
 isWindowsUnsafeDotPath :: FilePath -> Bool
-isWindowsUnsafeDotPath = any (\x -> last x == '.' && any (/='.') x) . splitDirectories
+isWindowsUnsafeDotPath = any (\x -> maybe (error "last: empty list") NE.last (NE.nonEmpty x) == '.' && any (/='.') x) . splitDirectories
 
 -- | Give the content for a new auto-created journal file.
 newJournalContent :: IO Text

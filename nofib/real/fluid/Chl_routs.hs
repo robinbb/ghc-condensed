@@ -21,9 +21,9 @@
 
 module Chl_routs ( orded_mat ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (concat, filter, foldl, init, length, map, zip, (++))
+import Data.List (concat, filter, foldl, length, map, zip, (++))
 import Data.Tuple (fst)
 import Data.Bool (Bool(False, True), (||))
 import Data.Eq (Eq((/=), (==)))
@@ -35,6 +35,7 @@ import Defs
 import S_Array	-- not needed w/ proper module handling
 import Min_degree
 import Data.Ix
+import qualified Data.List.NonEmpty as NE
 infix 1 =:
 (=:) a b = (a,b)
 -----------------------------------------------------------
@@ -187,7 +188,7 @@ orded_mat p_total el_det_fac p_steer fixed =
 		-- reordered matrix in a new sparse form
 		block_ends =
 			[ i | (i,j)<-s_assocs new_e_tree, j/=(i+1) ]
-		block_bnds = zip (1:(map ((+) 1) (init block_ends))) block_ends
+		block_bnds = zip (1:(map ((+) 1) (maybe (error "init: empty list") NE.init (NE.nonEmpty block_ends)))) block_ends
 	-- rows of the K matrix (before ordering)
 	old_rows =
 		s_accumArray (++) [] n_bnds

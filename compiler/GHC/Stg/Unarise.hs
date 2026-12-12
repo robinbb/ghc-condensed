@@ -415,6 +415,7 @@ import GHC.Builtin.PrimOps
 import GHC.Builtin.PrimOps.Casts
 import GHC.Platform
 import Data.List (mapAccumL)
+import qualified Data.List.NonEmpty as NE
 
 -- import GHC.Utils.Trace
 --------------------------------------------------------------------------------
@@ -817,7 +818,7 @@ mapTupleIdBinders ids args0 rho0
           rho'
             | x_arity == 1
             = assert (x_args `lengthIs` 1)
-              extendRho rho x (UnaryVal (head x_args))
+              extendRho rho x (UnaryVal (NE.head (expectNonEmpty x_args)))
             | otherwise
             = extendRho rho x (MultiVal x_args)
         in
@@ -868,7 +869,7 @@ mapSumIdBinders alt_bndr args rhs rho0
             cst_opts = zip3 ops types $ uniqsFromSupply bndr_us
             out_id = case cst_opts of
               [] -> v
-              _ ->  let (_,ty,uq) = last cst_opts in mkCastVar uq ty
+              _ ->  let (_,ty,uq) = NE.last (expectNonEmpty cst_opts) in mkCastVar uq ty
         in (castArgRename cst_opts (StgVarArg v), StgVarArg out_id)
 
       (wrappers, typed_id_args) = unzip $ map mkCastArg typed_id_arg_input
@@ -877,7 +878,7 @@ mapSumIdBinders alt_bndr args rhs rho0
     if isMultiValBndr alt_bndr
       then return (extendRho rho0 alt_bndr (MultiVal typed_id_args), rhs_with_casts rhs)
       else assert (typed_id_args `lengthIs` 1) $
-            return (extendRho rho0 alt_bndr (UnaryVal (head typed_id_args)), rhs_with_casts rhs)
+            return (extendRho rho0 alt_bndr (UnaryVal (NE.head (expectNonEmpty typed_id_args))), rhs_with_casts rhs)
 
 -- Convert the argument to the given type, and wrap the conversion
 -- around the given expression. Use the given Id as a name for the
@@ -977,7 +978,7 @@ mkUbxSum platform dc ty_args args0 us
         = let (us1,us2) = splitUniqSupply us
               cast_uqs = uniqsFromSupply us1
               cast_opts = zip3 ops types cast_uqs
-              (_op,out_ty,out_uq) = last cast_opts
+              (_op,out_ty,out_uq) = NE.last (expectNonEmpty cast_opts)
               casts = castArgRename cast_opts arg :: StgExpr -> StgExpr
           in Just (StgVarArg (mkCastVar out_uq out_ty),us2,casts)
         -- No need for casting

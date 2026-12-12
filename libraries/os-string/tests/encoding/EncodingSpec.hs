@@ -5,9 +5,10 @@
 module EncodingSpec where
 
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
+import qualified Data.List.NonEmpty as NE
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (head, length)
+import Data.List (length)
 import Data.Maybe (Maybe(Nothing))
 import Data.Either (Either(Left, Right), either)
 import Data.Bool (Bool(True), otherwise)
@@ -59,11 +60,11 @@ tests =
           encoded = encodeWithTE utf16le str
           decoded = decodeWithTE utf16le =<< encoded
 #if __GLASGOW_HASKELL__ >= 912
-      in decoded === Left (EncodingError ("recoverEncode: invalid argument (cannot encode character " <> show (head str) <> ")") Nothing))
+      in decoded === Left (EncodingError ("recoverEncode: invalid argument (cannot encode character " <> show ((maybe (error "head: empty list") NE.head . NE.nonEmpty) str) <> ")") Nothing))
 #elif __GLASGOW_HASKELL__ >= 910
-      in decoded === Left (EncodingError ("recoverEncode: invalid argument (cannot encode character " <> show (head str) <> ")\n") Nothing))
+      in decoded === Left (EncodingError ("recoverEncode: invalid argument (cannot encode character " <> show ((maybe (error "head: empty list") NE.head . NE.nonEmpty) str) <> ")\n") Nothing))
 #elif __GLASGOW_HASKELL__ >= 904
-      in decoded === Left (EncodingError ("recoverEncode: invalid argument (cannot encode character " <> show (head str) <> ")") Nothing))
+      in decoded === Left (EncodingError ("recoverEncode: invalid argument (cannot encode character " <> show ((maybe (error "head: empty list") NE.head . NE.nonEmpty) str) <> ")") Nothing))
 #else
       in decoded === Left (EncodingError "recoverEncode: invalid argument (invalid character)" Nothing))
 #endif
@@ -95,11 +96,11 @@ tests =
           encoded = encodeWithTE (mkUTF8 RoundtripFailure) str
           decoded = decodeWithTE (mkUTF8 RoundtripFailure) =<< encoded
 #if __GLASGOW_HASKELL__ >= 912
-      in decoded === Left (EncodingError ("recoverEncode: invalid argument (cannot encode character " <> show (head str) <> ")") Nothing))
+      in decoded === Left (EncodingError ("recoverEncode: invalid argument (cannot encode character " <> show ((maybe (error "head: empty list") NE.head . NE.nonEmpty) str) <> ")") Nothing))
 #elif __GLASGOW_HASKELL__ >= 910
-      in decoded === Left (EncodingError ("recoverEncode: invalid argument (cannot encode character " <> show (head str) <> ")\n") Nothing))
+      in decoded === Left (EncodingError ("recoverEncode: invalid argument (cannot encode character " <> show ((maybe (error "head: empty list") NE.head . NE.nonEmpty) str) <> ")\n") Nothing))
 #elif __GLASGOW_HASKELL__ >= 904
-      in decoded === Left (EncodingError ("recoverEncode: invalid argument (cannot encode character " <> show (head str) <> ")") Nothing))
+      in decoded === Left (EncodingError ("recoverEncode: invalid argument (cannot encode character " <> show ((maybe (error "head: empty list") NE.head . NE.nonEmpty) str) <> ")") Nothing))
 #else
       in decoded === Left (EncodingError "recoverEncode: invalid argument (invalid character)" Nothing))
 #endif

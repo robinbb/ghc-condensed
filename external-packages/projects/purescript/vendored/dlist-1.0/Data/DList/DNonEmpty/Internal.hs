@@ -56,7 +56,7 @@ import qualified Data.Semigroup as Semigroup
 import Data.String (IsString (..))
 import qualified GHC.Exts as Exts
 import qualified Text.Read as Read
-import Prelude hiding (head, map, tail)
+import Prelude hiding (map)
 
 -----------------------------------------------------------------------------
 

@@ -6,8 +6,8 @@
 -- and so probably spends most of its time in GMP.
 
 import Data.Eq ((==))
-import Prelude (fromInteger, negate)
-import Data.List (head, iterate, map, sum, tail, zip, zipWith, (++), (!!))
+import Prelude (fromInteger, negate, maybe, error)
+import Data.List (iterate, map, sum, zip, zipWith, (++), (!!))
 import Data.Bool (Bool(True), not)
 import Data.Function (($))
 import Data.Int (Int)
@@ -19,11 +19,12 @@ import Data.Ratio
 import System.Environment
 import Control.Monad
 import NofibUtils
+import qualified Data.List.NonEmpty as NE
 
 -- powers = [[r^n | r<-[2..]] | n<-1..]
 -- type signature required for compilers lacking the monomorphism restriction
 powers :: [[Integer]]
-powers = [2..] : map (zipWith (*) (head powers)) powers
+powers = [2..] : map (zipWith (*) (maybe (error "head: empty list") NE.head (NE.nonEmpty powers))) powers
 
 -- powers = [[(-1)^r * r^n | r<-[2..]] | n<-1..]
 -- type signature required for compilers lacking the monomorphism restriction
@@ -39,7 +40,7 @@ bernoulli 1 = -(1%2)
 bernoulli n | odd n = 0
 bernoulli n =
    (-1)%2
-     + sum [ fromIntegral ((sum $ zipWith (*) powers (tail $ tail combs)) -
+     + sum [ fromIntegral ((sum $ zipWith (*) powers (maybe (error "tail: empty list") NE.tail (NE.nonEmpty (maybe (error "tail: empty list") NE.tail (NE.nonEmpty combs))))) -
                             fromIntegral k) %
              fromIntegral (k+1)
      | (k,combs)<- zip [2..n] pascal]

@@ -5,6 +5,7 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Word
 import Data.Bits
+import qualified Data.List.NonEmpty as NE
 
 type Rotation = Int
 type Key     = Word64
@@ -83,7 +84,7 @@ do_round r (ml, mr) kb = (mr, m')
        comp_kb = compression_permutation kb'
        expa_mr = expansion_permutation mr
        res = comp_kb `xor` expa_mr
-       res' = tail $ iterate (trans 6) ([], res)
+       res' = maybe (error "tail: empty list") NE.tail (NE.nonEmpty (iterate (trans 6) ([], res)))
        trans n (_, b) = (take n b, drop n b)
        res_s = concat $ zipWith (\f (x,_) -> f x) [s_box_1, s_box_2,
                                                    s_box_3, s_box_4,

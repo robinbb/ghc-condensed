@@ -5,6 +5,7 @@
 module Main where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import Data.String (fromString)
 
 import Control.Exception (evaluate)
@@ -132,7 +133,7 @@ prop_showAndReadBack email = read (show email) == email
 
 prop_showAndReadBackWithoutQuoteFails :: EmailAddress -> Bool
 prop_showAndReadBackWithoutQuoteFails email =
-    isNothing (readMaybe (init s)) && isNothing (readMaybe (tail s))
+    isNothing (readMaybe ((maybe (error "init: empty list") NE.init . NE.nonEmpty) s)) && isNothing (readMaybe ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) s))
     where
     s = show email
     readMaybe :: String -> Maybe EmailAddress

@@ -1,5 +1,6 @@
 {-# LANGUAGE CPP #-}
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import Test.Cabal.Prelude
 
 import Distribution.Version
@@ -15,7 +16,7 @@ main = setupAndCabalTest $ do
     assertOutputDoesNotContain "unknown section type"
         =<< setup' "configure" ["--enable-tests"]
     lbi <- getLocalBuildInfoM
-    let gotTestSuite = head $ testSuites (localPkgDescr lbi)
+    let gotTestSuite = (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ testSuites (localPkgDescr lbi)
     assertEqual "testName"  (mkUnqualComponentName "dummy")
                             (testName gotTestSuite)
     assertEqual "testInterface" (TestSuiteExeV10 (mkVersion [1,0])

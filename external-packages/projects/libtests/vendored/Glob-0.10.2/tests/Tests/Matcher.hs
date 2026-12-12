@@ -3,6 +3,7 @@
 module Tests.Matcher (tests) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Monad (ap)
 import Test.Framework
@@ -31,8 +32,8 @@ prop_match1 o p_ pth_ =
    let p0    = unPS p_
        pth0  = unP pth_
        (p, pth) =
-          if (not (null p0) && isPathSeparator (head p0)) /=
-                (not (null pth0) && isPathSeparator (head pth0))
+          if (not (null p0) && isPathSeparator ((maybe (error "head: empty list") NE.head . NE.nonEmpty) p0)) /=
+                (not (null pth0) && isPathSeparator ((maybe (error "head: empty list") NE.head . NE.nonEmpty) pth0))
              then (dropWhile isPathSeparator p0, dropWhile isPathSeparator pth0)
              else (p0, pth0)
        ep   = tryCompileWith (unCOpts o) p
@@ -41,9 +42,9 @@ prop_match1 o p_ pth_ =
        pat' = fromRight ep'
        pth' = "./" ++ pth
     in not (null p) && isRight ep && isRight ep'
-       ==> all (uncurry (==)) . (zip`ap`tail) $
-              if isPathSeparator (head p)
-                 && not (null pth) && isPathSeparator (head pth)
+       ==> all (uncurry (==)) . (zip`ap`(maybe (error "tail: empty list") NE.tail . NE.nonEmpty)) $
+              if isPathSeparator ((maybe (error "head: empty list") NE.head . NE.nonEmpty) p)
+                 && not (null pth) && isPathSeparator ((maybe (error "head: empty list") NE.head . NE.nonEmpty) pth)
                  then [ match pat  pth
                       , match pat' pth'
                       ]

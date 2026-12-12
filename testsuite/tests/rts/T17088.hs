@@ -5,10 +5,10 @@
 module Main (main) where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
 
-import Data.List (head, map, reverse, take)
+import Data.List (map, reverse, take)
 import Data.Bool (otherwise)
 import Data.Function (($), (.))
 import Control.Monad (Monad(return))
@@ -22,6 +22,7 @@ import Data.Word
 import GHC.Exts
 import GHC.Types
 import System.IO.Unsafe
+import qualified Data.List.NonEmpty as NE
 
 ----------------------------------------------------------------
 
@@ -83,7 +84,7 @@ publicKeyStream
 
 main :: IO ()
 main = do
-  let !pubK = head publicKeyStream
+  let !pubK = maybe (error "head: empty list") NE.head (NE.nonEmpty publicKeyStream)
   let k1 = (\case { (!k1) : _ -> k1; _ -> error "main: unexpected value" }) $ [ pk
                   | pk <- reverse publicKeyStream
                   , bytesEq pk pubK

@@ -2,7 +2,7 @@
 
 module Text.HTML.TagSoup.Implementation where
 
-import Data.List (concatMap, drop, filter, head, null, reverse, tail, (++))
+import Data.List (concatMap, drop, filter, null, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (fst)
 import Data.Bool (Bool(False, True), not, otherwise, (||))
@@ -13,7 +13,7 @@ import Data.Bounded (Bounded(maxBound, minBound))
 import Data.String (String)
 import Text.Read (read)
 import Text.Show (Show(show))
-import Prelude (Integral(toInteger), Num(fromInteger), seq)
+import Prelude (Integral(toInteger), Num(fromInteger), seq, maybe)
 import Prelude (error)
 
 import Text.HTML.TagSoup.Type
@@ -24,6 +24,7 @@ import Data.Char (chr, ord)
 import Data.Ix
 import Control.Exception(assert)
 import Control.Arrow
+import qualified Data.List.NonEmpty as NE
 
 ---------------------------------------------------------------------
 -- BOTTOM LAYER
@@ -62,8 +63,8 @@ data S = S
 expand :: Position -> String -> S
 expand p text = p `seq` res
     where res = S{s = res
-                 ,tl = expand (positionChar p (head text)) (tail text)
-                 ,hd = if null text then '\0' else head text
+                 ,tl = expand (positionChar p (maybe (error "head: empty list") NE.head (NE.nonEmpty text))) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty text))
+                 ,hd = if null text then '\0' else maybe (error "head: empty list") NE.head (NE.nonEmpty text)
                  ,eof = null text
                  ,next = next p text
                  ,pos = (Pos p:)
@@ -159,7 +160,7 @@ output ParseOptions{..} x = (if optTagTextMerge then tagTextMerge else id) $ go 
 
 
 entityChr x s | isEntityNum x = chr_ $ read s
-              | isEntityHex x = chr_ $ fst $ head $ readHex s
+              | isEntityHex x = chr_ $ fst $ maybe (error "head: empty list") NE.head (NE.nonEmpty (readHex s))
     where chr_ x | inRange (toInteger $ ord minBound, toInteger $ ord maxBound) x = chr $ fromInteger x
                  | otherwise = '?'
 entityChr _ _ = error "entityChr: unexpected arguments"

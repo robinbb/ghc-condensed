@@ -10,6 +10,7 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Char
 import System.IO
 import Text.ParserCombinators.Parsec
+import qualified Data.List.NonEmpty as NE
 
 readPPM f
   = do  h <- openFile f ReadMode
@@ -20,7 +21,7 @@ readPPM f
 
 writePPM f ppm
   = do  h <- openFile f WriteMode
-	let s = showPPM (length (head ppm)) (length ppm) ppm
+	let s = showPPM (length (maybe (error "head: empty list") NE.head (NE.nonEmpty ppm))) (length ppm) ppm
 	hPutStr h s
 
 -- parsing

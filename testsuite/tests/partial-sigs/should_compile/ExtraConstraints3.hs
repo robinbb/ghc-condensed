@@ -1,10 +1,10 @@
 {-# LANGUAGE PartialTypeSignatures #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 module ExtraConstraints3 where
 
 
 
 import qualified Prelude as P
+import qualified Data.List.NonEmpty as NE
 
 -- Proof by enumeration! jk :p
 -- All of Prelude typechecks given the dummy type signature `_ => _`,
@@ -177,11 +177,11 @@ getContents = P.getContents
 getLine :: _ => _
 getLine = P.getLine
 head :: _ => _
-head = P.head
+head = (P.maybe (P.error "head: empty list") NE.head P.. NE.nonEmpty)
 id :: _ => _
 id = P.id
 init :: _ => _
-init = P.init
+init = (P.maybe (P.error "init: empty list") NE.init P.. NE.nonEmpty)
 interact :: _ => _
 interact = P.interact
 ioError :: _ => _
@@ -199,7 +199,7 @@ isNegativeZero = P.isNegativeZero
 iterate :: _ => _
 iterate = P.iterate
 last :: _ => _
-last = P.last
+last = (P.maybe (P.error "last: empty list") NE.last P.. NE.nonEmpty)
 lcm :: _ => _
 lcm = P.lcm
 length :: _ => _
@@ -355,7 +355,7 @@ succ = P.succ
 sum :: _ => _
 sum = P.sum
 tail :: _ => _
-tail = P.tail
+tail = (P.maybe (P.error "tail: empty list") NE.tail P.. NE.nonEmpty)
 take :: _ => _
 take = P.take
 takeWhile :: _ => _

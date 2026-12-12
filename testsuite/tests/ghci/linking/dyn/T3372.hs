@@ -5,7 +5,7 @@
 
 module Main where
 
-import Prelude hiding ( init )
+import Prelude
 import System.Environment
 
 import Control.Monad ( join, forever )

@@ -5,6 +5,7 @@ module Main (main) -- comp_lab_zift
 where {
     import System.Environment (getArgs);
     import Control.Monad (forM_);
+    import qualified Data.List.NonEmpty as NE;
 --partain: import Fast2haskell;
 #include "Fast2haskell.hs"
     strict_show_i::Int -> [Char];
@@ -19,14 +20,14 @@ where {
         let {
             r_united_obj=f_union_obj a_obj (r_find__obj r_ol) (r_find__obj r_or);
             r_find__obj=f_find a_obj;
-            r_sLAB_RANGE_ol_sRANGE_bl_wl=head a_left_range;
-            r_rl=tail a_left_range;
+            r_sLAB_RANGE_ol_sRANGE_bl_wl=maybe (error "head: empty list") NE.head (NE.nonEmpty a_left_range);
+            r_rl=maybe (error "tail: empty list") NE.tail (NE.nonEmpty a_left_range);
             r_bl=f_sel_1_RANGE r_sRANGE_bl_wl;
             r_wl=f_sel_2_RANGE r_sRANGE_bl_wl;
             r_ol=f_sel_1_LAB_RANGE r_sLAB_RANGE_ol_sRANGE_bl_wl;
             r_sRANGE_bl_wl=f_sel_2_LAB_RANGE r_sLAB_RANGE_ol_sRANGE_bl_wl;
-            r_sLAB_RANGE_or_sRANGE_br_wr=head a_right_range;
-            r_rr=tail a_right_range;
+            r_sLAB_RANGE_or_sRANGE_br_wr=maybe (error "head: empty list") NE.head (NE.nonEmpty a_right_range);
+            r_rr=maybe (error "tail: empty list") NE.tail (NE.nonEmpty a_right_range);
             r_br=f_sel_1_RANGE r_sRANGE_br_wr;
             r_wr=f_sel_2_RANGE r_sRANGE_br_wr;
             r_or=f_sel_1_LAB_RANGE r_sLAB_RANGE_or_sRANGE_br_wr;
@@ -190,7 +191,7 @@ where {
     f_main_field'::[[T_pixel]] -> Int -> Int -> [[T_lab_range]];
     f_main_field' a_figure a_ntimes a_threshold=
         let {
-            r_figure_l=length (head r_the_figure);
+            r_figure_l=length (maybe (error "head: empty list") NE.head (NE.nonEmpty r_the_figure));
             r_image=f_map f_pix2range r_the_figure;
             r_the_figure=f_n_fig (f_abs_i a_ntimes) a_figure
          } in
@@ -200,7 +201,7 @@ where {
                 (f_prenorm r_image (f_comp_lab_diff f_no_zift r_figure_l r_image a_threshold));
     f_main_shown' a_figure a_ntimes a_threshold=
         let {
-            r_fig_len=length (head r_the_figure);
+            r_fig_len=length (maybe (error "head: empty list") NE.head (NE.nonEmpty r_the_figure));
             r_the_figure=f_n_fig a_ntimes a_figure
          } in  f_show_mat (f_map (f_field2pix r_fig_len (0 :: Int)) (f_main_field' a_figure a_ntimes a_threshold));
     f_main' a_sel_fig a_ntimes a_threshold=
@@ -233,7 +234,7 @@ where {
         (f_concat (f_map ((.) ((:) '\o012') (f_showset strict_show_i)) a_objs)) "\n\n")))));
     f_main_shown a_figure a_ntimes a_threshold=
         let {
-            r_fig_len=length (head r_the_figure);
+            r_fig_len=length (maybe (error "head: empty list") NE.head (NE.nonEmpty r_the_figure));
             r_image=f_map f_pix2range r_the_figure;
             r_the_figure=f_n_fig a_ntimes a_figure
          } in  f_show_all_lab (f_comp_lab_diff' f_zift_l r_fig_len r_image a_threshold) r_fig_len;
@@ -789,7 +790,7 @@ data
             if (((==) :: (Int -> Int -> Bool)) (fromEnum a_a) (fromEnum '\o012'))
             then ((:) [] (f_lines a_x))
             else
-                ((:) ((:) a_a (head r_xs)) (tail r_xs));
+                ((:) ((:) a_a (maybe (error "head: empty list") NE.head (NE.nonEmpty r_xs))) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty r_xs)));
     f_ljustify::Int -> [Char] -> [Char];
     f_ljustify a_n a_s=(++) a_s (f_spaces (((-) :: (Int -> Int -> Int)) a_n (length a_s)));
     f_map::(t1 -> t2) -> [t1] -> [t2];
@@ -886,7 +887,7 @@ data
             if (null r_x')
             then []
             else
-                ((:) (f_map head r_x') (f_transpose (f_map tail r_x')));
+                ((:) (f_map (maybe (error "head: empty list") NE.head . NE.nonEmpty) r_x') (f_transpose (f_map (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) r_x')));
     f_until::(t1 -> Bool) -> (t1 -> t1) -> t1 -> t1;
     f_until a_f a_g a_x=
         if (a_f a_x)

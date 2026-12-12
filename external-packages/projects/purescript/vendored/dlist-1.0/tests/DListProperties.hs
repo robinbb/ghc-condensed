@@ -25,6 +25,7 @@ module DListProperties (test) where
 --------------------------------------------------------------------------------
 
 import GHC.IsList (fromListN)
+import qualified Data.List.NonEmpty as NE
 
 import qualified Control.Applicative as Applicative
 import Data.DList
@@ -38,7 +39,7 @@ import qualified Data.Traversable as Traversable
 import QuickCheckUtil
 import Test.QuickCheck
 import Text.Show.Functions ()
-import Prelude hiding (concat, foldr, head, map, replicate, tail)
+import Prelude hiding (concat, foldr, map, replicate)
 
 --------------------------------------------------------------------------------
 
@@ -69,10 +70,10 @@ prop_replicate n =
   eqOn (const (n < 100)) (List.replicate n) (toList . replicate n)
 
 prop_head :: [Int] -> Property
-prop_head = eqOn (not . null) List.head (head . fromList)
+prop_head = eqOn (not . null) (maybe (error "head: empty list") NE.head . NE.nonEmpty) (head . fromList)
 
 prop_tail :: [Int] -> Property
-prop_tail = eqOn (not . null) List.tail (tail . fromList)
+prop_tail = eqOn (not . null) (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) (tail . fromList)
 
 prop_unfoldr :: (Int -> Maybe (Int, Int)) -> Int -> Int -> Property
 prop_unfoldr f n =

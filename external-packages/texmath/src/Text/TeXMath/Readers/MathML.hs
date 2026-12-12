@@ -40,7 +40,7 @@ import Data.String (fromString)
 import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (and, any, break, concat, concatMap, drop, elem, filter,
-                  foldl1, init, last, length, lookup, map, maximum, null,
+                  foldl1, length, lookup, map, maximum, null,
                   repeat, replicate, reverse, span, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)
@@ -80,6 +80,7 @@ import Control.Monad (filterM, mzero)
 import Text.Read (readMaybe)
 import Control.Monad.Reader (ReaderT, runReaderT, asks, local)
 import Data.Either (rights)
+import qualified Data.List.NonEmpty as NE
 
 -- | Parse a MathML expression to a list of 'Exp'.
 readMathML :: T.Text -> Either T.Text [Exp]
@@ -303,7 +304,7 @@ trailingSup open close es = go es
               (Nothing, Just (closeFence, conClose)) -> conClose closeFence
               (Just (openFence, conOpen), Just (closeFence, conClose))  ->
                 EGrouped [conOpen openFence, conClose closeFence]
-    go es'@(last -> Trailing constructor e) = (constructor (go (init es')) e)
+    go es'@((maybe (error "last: empty list") NE.last . NE.nonEmpty) -> Trailing constructor e) = (constructor (go (maybe (error "init: empty list") NE.init (NE.nonEmpty es'))) e)
     go es' = EDelimited (getFence open) (getFence close) (toEDelim es')
     getFence = fromMaybe "" . fmap fst
 
@@ -404,7 +405,7 @@ fenced e = do
           "" -> elChildren e
           _  ->
             let seps = map (\x -> unode "mo" [x]) $ T.unpack sep
-                sepsList = seps ++ repeat (last seps) in
+                sepsList = seps ++ repeat (maybe (error "last: empty list") NE.last (NE.nonEmpty seps)) in
                 fInterleave (elChildren e) (sepsList)
   safeExpr $ unode "mrow"
               ([tunode "mo" open | not $ T.null open] ++

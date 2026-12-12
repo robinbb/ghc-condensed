@@ -15,6 +15,7 @@ import Control.Applicative
 import Control.Monad
 
 import qualified Data.List as List
+import qualified Data.List.NonEmpty as NE
 import Data.Maybe
 
 import Distribution.Text
@@ -199,7 +200,7 @@ loadConfig ccfg dcfg flags files = do
 
     -- Perhaps Haddock knows where you can find GHC?
     queriedGhcPath <- do
-      p <- init <$> rawSystemStdout normal cfgHaddockPath ["--print-ghc-path"]
+      p <- maybe (error "init: empty list") NE.init . NE.nonEmpty <$> rawSystemStdout normal cfgHaddockPath ["--print-ghc-path"]
       exists <- doesFileExist p
       pure $ if exists then Just p else Nothing
 

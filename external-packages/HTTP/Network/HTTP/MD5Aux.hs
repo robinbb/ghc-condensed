@@ -3,7 +3,7 @@ module Network.HTTP.MD5Aux
     MD5(..), ABCD(..),
     Zord64, Str(..), BoolList(..), WordList(..)) where
 
-import Data.List (concat, foldl, foldr, init, last, length, map, replicate,
+import Data.List (concat, foldl, foldr, length, map, replicate,
                   reverse, splitAt, zipWith, (++), (!!))
 import Data.Bool (Bool(False, True), not, (&&))
 import Data.Function (($), (.))
@@ -19,6 +19,8 @@ import Prelude (Integer, Integral(mod, toInteger),
 import Data.Char (ord, chr)
 import Data.Bits (rotateL, shiftL, shiftR, (.&.), (.|.), xor, complement)
 import Data.Word (Word32, Word64)
+import qualified Data.List.NonEmpty as NE
+import Prelude (maybe)
 
 rotL :: Word32 -> Int -> Word32
 rotL x = rotateL x
@@ -83,8 +85,8 @@ instance MD5 WordList where
         taken = if l > 511 then 512 else l .&. 511
  len_pad c64 (WordList (ws, l)) = WordList (beginning ++ nextish ++ blanks ++ size, newlen)
   where beginning = if length ws > 0 then start ++ lastone' else []
-        start = init ws
-        lastone = last ws
+        start = maybe (error "init: empty list") NE.init (NE.nonEmpty ws)
+        lastone = maybe (error "last: empty list") NE.last (NE.nonEmpty ws)
         offset = c64 .&. 31
         lastone' = [if offset > 0 then lastone + theone else lastone]
         theone = shiftL (shiftR 128 (fromIntegral $ offset .&. 7))

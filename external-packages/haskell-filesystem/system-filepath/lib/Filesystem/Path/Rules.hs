@@ -42,6 +42,7 @@ import           System.IO ()
 
 import           Filesystem.Path hiding (root, filename, basename)
 import           Filesystem.Path.Internal
+import qualified Data.List.NonEmpty as NE
 
 -------------------------------------------------------------------------------
 -- POSIX
@@ -100,16 +101,16 @@ posixToText p = if good then Right text else Left text where
 
 posixFromChunks :: [Chunk] -> FilePath
 posixFromChunks chunks = FilePath root directories basename exts where
-  (root, pastRoot) = if P.null (head chunks)
-    then (Just RootPosix, tail chunks)
+  (root, pastRoot) = if P.null (maybe (error "head: empty list") NE.head (NE.nonEmpty chunks))
+    then (Just RootPosix, maybe (error "tail: empty list") NE.tail (NE.nonEmpty chunks))
     else (Nothing, chunks)
 
   (directories, filename)
     | P.null pastRoot = ([], "")
-    | otherwise = case last pastRoot of
+    | otherwise = case maybe (error "last: empty list") NE.last (NE.nonEmpty pastRoot) of
       fn | fn == dot -> (goodDirs pastRoot, "")
       fn | fn == dots -> (goodDirs pastRoot, "")
-      fn -> (goodDirs (init pastRoot), fn)
+      fn -> (goodDirs (maybe (error "init: empty list") NE.init (NE.nonEmpty pastRoot)), fn)
 
   goodDirs = filter (not . P.null)
 
@@ -310,10 +311,10 @@ winFromText text = if T.null text then empty else path where
 
   (directories, filename)
     | P.null pastRoot = ([], Nothing)
-    | otherwise = case last pastRoot of
+    | otherwise = case maybe (error "last: empty list") NE.last (NE.nonEmpty pastRoot) of
       fn | fn == T.pack "." -> (goodDirs pastRoot, Just "")
       fn | fn == T.pack ".." -> (goodDirs pastRoot, Just "")
-      fn -> (goodDirs (init pastRoot), Just (escape fn))
+      fn -> (goodDirs (maybe (error "init: empty list") NE.init (NE.nonEmpty pastRoot)), Just (escape fn))
 
   goodDirs :: [T.Text] -> [Chunk]
   goodDirs = map escape . filter (not . T.null)
@@ -331,8 +332,8 @@ parseDosRoot :: T.Text -> Bool -> (Maybe Root, [T.Text])
 parseDosRoot text extended = parsed where
   split = textSplitBy (\c -> c == '/' || c == '\\') text
 
-  head' = head split
-  tail' = tail split
+  head' = maybe (error "head: empty list") NE.head (NE.nonEmpty split)
+  tail' = maybe (error "tail: empty list") NE.tail (NE.nonEmpty split)
   parsed = if T.null head'
     then (Just RootWindowsCurrentVolume, tail')
     else if T.any (== ':') head'

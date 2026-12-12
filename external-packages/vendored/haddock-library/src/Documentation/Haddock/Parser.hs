@@ -47,6 +47,7 @@ import           Text.Parsec (try)
 
 import qualified Data.Text as T
 import           Data.Text (Text)
+import qualified Data.List.NonEmpty as NE
 
 
 -- $setup
@@ -786,7 +787,7 @@ codeblock =
     dropSpaces xs =
       case splitByNl xs of
         [] -> xs
-        ys -> case T.uncons (last ys) of
+        ys -> case T.uncons (maybe (error "last: empty list") NE.last (NE.nonEmpty ys)) of
           Just (' ',_) -> case mapM dropSpace ys of
                             Nothing -> xs
                             Just zs -> T.intercalate "\n" zs

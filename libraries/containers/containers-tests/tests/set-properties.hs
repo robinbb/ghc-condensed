@@ -769,10 +769,10 @@ prop_pop x s = case pop x s of
   Just s' -> valid s' .&&. toList s' === toList s List.\\ [x]
 
 prop_deleteMin :: Set Int -> Property
-prop_deleteMin s = toList (deleteMin s) === if null s then [] else tail (toList s)
+prop_deleteMin s = toList (deleteMin s) === if null s then [] else maybe (error "tail: empty list") NE.tail (NE.nonEmpty (toList s))
 
 prop_deleteMax :: Set Int -> Property
-prop_deleteMax s = toList (deleteMax s) === if null s then [] else init (toList s)
+prop_deleteMax s = toList (deleteMax s) === if null s then [] else maybe (error "init: empty list") NE.init (NE.nonEmpty (toList s))
 
 prop_findIndex :: Int -> Set Int -> Property
 prop_findIndex x s = x `member` s ==>

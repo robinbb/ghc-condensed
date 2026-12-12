@@ -32,9 +32,10 @@ module Text.DocTemplates.Internal
       ) where
 
 import Control.Monad ((>>))
-import Prelude (fromInteger)
+import qualified Data.List.NonEmpty as NE
+import Prelude (fromInteger, error)
 
-import Data.List (filter, foldr, init, last, length, map, null, reverse,
+import Data.List (filter, foldr, length, map, null, reverse,
                   take, zip)
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right))
@@ -309,7 +310,7 @@ applyPipe FirstItem val =
     _             -> val
 applyPipe LastItem val =
   case val of
-    ListVal xs@(_:_) -> last xs
+    ListVal xs@(_:_) -> maybe (error "last: empty list") NE.last (NE.nonEmpty xs)
     _                -> val
 applyPipe Rest val =
   case val of
@@ -317,7 +318,7 @@ applyPipe Rest val =
     _              -> val
 applyPipe AllButLast val =
   case val of
-    ListVal xs@(_:_) -> ListVal (init xs)
+    ListVal xs@(_:_) -> ListVal (maybe (error "init: empty list") NE.init (NE.nonEmpty xs))
     _                -> val
 applyPipe Reverse val =
   case val of

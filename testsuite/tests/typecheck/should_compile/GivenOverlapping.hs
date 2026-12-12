@@ -1,12 +1,11 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints -Wno-simplifiable-class-constraints #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 {-# LANGUAGE FunctionalDependencies #-}
 
-import Data.List (head)
 import Data.Bool (Bool(True))
 import Control.Monad (Monad(return))
 import Data.Int (Int)
-import Prelude (undefined)
+import Prelude (undefined, maybe, error)
+import qualified Data.List.NonEmpty as NE
 class C a where
 
 class D a where
@@ -23,7 +22,7 @@ instance J Bool Int where
 
 foo :: D [Int] => ()
 -- Weird test case: (D [Int]) is simplifiable
-foo = j True (head (dop [undefined]))
+foo = j True (maybe (error "head: empty list") NE.head (NE.nonEmpty (dop [undefined])))
 
 main = return ()
 

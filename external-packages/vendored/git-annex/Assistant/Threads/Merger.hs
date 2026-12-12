@@ -10,13 +10,14 @@
 module Assistant.Threads.Merger where
 
 import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 
 import Data.Either (either)
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Function (const, id, ($), (.))
 import Data.Eq (Eq((/=), (==)))
 import Data.String (String)
-import qualified Prelude (last)
+import Prelude (error)
 
 import Assistant.Common
 import Assistant.TransferQueue
@@ -136,4 +137,4 @@ isAnnexBranch f = n `isSuffixOf` fromOsPath f
 fileToBranch :: OsPath -> Git.Ref
 fileToBranch f = Git.Ref $ fromOsPath $ literalOsPath "refs" </> toOsPath base
   where
-	base = Prelude.last $ split "/refs/" (fromOsPath f)
+	base = (maybe (error "last: empty list") NE.last . NE.nonEmpty) $ split "/refs/" (fromOsPath f)

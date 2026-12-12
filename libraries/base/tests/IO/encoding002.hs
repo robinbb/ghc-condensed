@@ -1,5 +1,5 @@
-import Prelude (fromInteger)
-import Data.List (head, (++))
+import Prelude (fromInteger, maybe, error)
+import Data.List ((++))
 import Data.Function (const, ($), (.))
 import Data.Eq (Eq((==)))
 import Data.String (String)
@@ -17,6 +17,7 @@ import GHC.Foreign
 
 import Data.Char
 import Data.Word
+import qualified Data.List.NonEmpty as NE
 
 
 decode :: TextEncoding -> [Word8] -> IO String
@@ -58,7 +59,7 @@ main = do
   
   forM families $ \(invalid_bytes, enc_names) -> do
     encs <- mapM mkTextEncoding enc_names
-    let name = head enc_names
+    let name = maybe (error "head: empty list") NE.head (NE.nonEmpty enc_names)
     
     -- How we deal with decoding errors in the various modes:
     putStrLn $ "== " ++ name ++ ": decoding"

@@ -3,9 +3,9 @@
             -funclutter-valid-hole-fits #-}
 module Main where
 
-import Prelude hiding (head, last)
+import Prelude
 
-import Data.List (head, last)
+import Data.List (genericLength)
 
 
 f, g, h, i, j :: [Int] -> Int
@@ -19,4 +19,4 @@ main :: IO ()
 main = return ()
 
 -- the import supplies hole fits; an unused import is an error
-_uses = (head, last)
+_uses = genericLength

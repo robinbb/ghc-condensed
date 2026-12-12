@@ -5,7 +5,6 @@ module GetOpt.Declarative.Interpret (
 , interpretOptions
 ) where
 
-import           Prelude ()
 import           Test.Hspec.Core.Compat
 
 import           System.Console.GetOpt (OptDescr, ArgOrder(..), getOpt)
@@ -13,6 +12,7 @@ import qualified System.Console.GetOpt as GetOpt
 
 import           GetOpt.Declarative.Types
 import           GetOpt.Declarative.Util (mkUsageInfo)
+import qualified Data.List.NonEmpty as NE
 
 data InvalidArgument = InvalidArgument String String
 
@@ -62,7 +62,7 @@ renderInvalidArgument (InvalidArgument name value) = "invalid argument `" ++ val
 interpretGetOptResult :: ([a], [String], [String]) -> Either String [a]
 interpretGetOptResult result = case result of
   (opts, [], []) -> Right opts
-  (_, _, err:_) -> Left (init err)
+  (_, _, err:_) -> Left (maybe (error "init: empty list") NE.init (NE.nonEmpty err))
   (_, arg:_, _) -> Left ("unexpected argument `" ++ arg ++ "'")
 
 interpretOptions :: [Option config] -> [OptDescr (config -> Either InvalidArgument config)]

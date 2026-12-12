@@ -2,6 +2,7 @@
 module Data.Encoding.Preprocessor.XMLMappingBuilder where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Data.Word
 import Data.List
@@ -83,7 +84,7 @@ decodingValueRange :: [(Word8,Word8)] -> DecodingElement -> (Int,Int)
 decodingValueRange path (DecodingElement c ws)
     = let v = foldl (\n (w,(lo,up)) -> n*((fromIntegral $ up-lo)+1) + (fromIntegral $ w - lo)) 0 (zip ws path)
       in (v,v)
-decodingValueRange path (DecodingRange first last bfirst blast bmin bmax)
+decodingValueRange path (DecodingRange first (maybe (error "last: empty list") NE.last . NE.nonEmpty) bfirst blast bmin bmax)
     = assert (zip bmin bmax == path) $
       (decodingValue path bfirst
       ,decodingValue path blast)
@@ -150,7 +151,7 @@ createDecoding sm els = create' els [] 0 "FIRST"
               _ -> let chars = fillRange lo $ map (\el@(DecodingElement c _) -> (c,fst $ decodingValueRange path el)) grp
                   in "(return (("++buildStaticArray (lo,up) chars++")!val))"
       array'' path grps lo up = let (left,right@(brk:_)) = splitAt (length grps `div` 2) grps
-                                    (off,_) = decodingValueRange path (head brk)
+                                    (off,_) = decodingValueRange path ((maybe (error "head: empty list") NE.head . NE.nonEmpty) brk)
                                 in "(if val < "++show off++" then "++array'' path left lo (off-1)
                                        ++" else "++array'' path right off up++")"
 
@@ -240,7 +241,7 @@ buildEncoding (EncodingGroup start end encs) var
                                                LT -> (fst st,False)
                                                GT -> (length x,False)
                                                EQ -> st) xs
-          (mx,same) = findParams (length $ head encs,True) (tail encs)
+          (mx,same) = findParams (length $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) encs,True) ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) encs)
       in if same
          then ("(let off = "++show mx++"*(ord "++var++" - "++show (ord start)++") ; arr = "
                ++buildStaticArray (0,(length encs)*mx-1) (concat encs)

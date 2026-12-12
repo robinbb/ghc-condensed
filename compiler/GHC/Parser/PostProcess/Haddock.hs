@@ -41,7 +41,7 @@ Alternative approaches that did not work properly:
 -}
 module GHC.Parser.PostProcess.Haddock (addHaddockToModule) where
 
-import GHC.Prelude hiding (head, init, last, mod, tail)
+import GHC.Prelude hiding (mod)
 
 import GHC.Hs
 

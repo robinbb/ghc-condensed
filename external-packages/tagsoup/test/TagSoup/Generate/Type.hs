@@ -3,6 +3,7 @@
 module Type(module Type, Literal(..)) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Language.Haskell.Exts(Literal(..))
 
@@ -90,7 +91,7 @@ eLet x y = ELet (unionI binds body) x y
 eLam v x = ELam (minusI (getI x) [v]) v x
 
 eApps x [] = x
-eApps x y = eApp (eApps x (init y)) (last y)
+eApps x y = eApp (eApps x ((maybe (error "init: empty list") NE.init . NE.nonEmpty) y)) ((maybe (error "last: empty list") NE.last . NE.nonEmpty) y)
 
 eLams [] x = x
 eLams (v:vs) x = eLam v (eLams vs x)

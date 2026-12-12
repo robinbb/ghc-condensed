@@ -48,6 +48,7 @@ import GHC.Data.Bag
 import GHC.Data.List.Infinite (Infinite (..))
 
 import Data.Maybe (catMaybes, isJust)
+import qualified Data.List.NonEmpty as NE
 
 {-
 ************************************************************************
@@ -156,7 +157,7 @@ gen_Functor_binds :: SrcSpan -> DerivInstTys -> (LHsBinds GhcPs, Bag AuxBindSpec
 -- When the argument is phantom, we can use  fmap _ = coerce
 -- See Note [Phantom types with Functor, Foldable, and Traversable]
 gen_Functor_binds loc (DerivInstTys{dit_rep_tc = tycon})
-  | Phantom <- last (tyConRoles tycon)
+  | Phantom <- NE.last (expectNonEmpty (tyConRoles tycon))
   = ([fmap_bind], emptyBag)
   where
     fmap_name = L (noAnnSrcSpan loc) fmap_RDR
@@ -524,9 +525,9 @@ functorLikeTraverse var (FT { ft_triv = caseTrivial,     ft_var = caseVar
        -- At this point we know that xrs, xcs is not empty,
        -- and at least one xr is True
        | isTupleTyCon con = (caseTuple con xrs, True)
-       | or (init xcs)    = (caseWrongArg, True)         -- T (..var..)    ty
+       | or (NE.init (expectNonEmpty xcs))    = (caseWrongArg, True)         -- T (..var..)    ty
        | Just (fun_ty, arg_ty) <- splitAppTy_maybe ty    -- T (..no var..) ty
-                          = (caseTyApp fun_ty arg_ty (last xrs), True)
+                          = (caseTyApp fun_ty arg_ty (NE.last (expectNonEmpty xrs)), True)
        | otherwise        = (caseWrongArg, True)   -- Non-decomposable (eg type function)
        where
          -- When folding over an unboxed tuple, we must explicitly drop the
@@ -590,7 +591,7 @@ foldDataConArgs ft con dit
   = map foldArg (derivDataConInstArgTys con dit)
   where
     foldArg
-      = case getTyVar_maybe (last (tyConAppArgs (dataConOrigResTy con))) of
+      = case getTyVar_maybe (NE.last (expectNonEmpty (tyConAppArgs (dataConOrigResTy con)))) of
              Just tv -> functorLikeTraverse tv ft
              Nothing -> const (ft_triv ft)
     -- If we are deriving Foldable for a GADT, there is a chance that the last
@@ -815,7 +816,7 @@ gen_Foldable_binds :: SrcSpan -> DerivInstTys -> (LHsBinds GhcPs, Bag AuxBindSpe
 -- When the parameter is phantom, we can use foldMap _ _ = mempty
 -- See Note [Phantom types with Functor, Foldable, and Traversable]
 gen_Foldable_binds loc (DerivInstTys{dit_rep_tc = tycon})
-  | Phantom <- last (tyConRoles tycon)
+  | Phantom <- NE.last (expectNonEmpty (tyConRoles tycon))
   = ([foldMap_bind], emptyBag)
   where
     foldMap_name = mkMethBinder loc foldMap_RDR
@@ -1046,7 +1047,7 @@ gen_Traversable_binds :: SrcSpan -> DerivInstTys -> (LHsBinds GhcPs, Bag AuxBind
 -- When the argument is phantom, we can use traverse = pure . coerce
 -- See Note [Phantom types with Functor, Foldable, and Traversable]
 gen_Traversable_binds loc (DerivInstTys{dit_rep_tc = tycon})
-  | Phantom <- last (tyConRoles tycon)
+  | Phantom <- NE.last (expectNonEmpty (tyConRoles tycon))
   = ([traverse_bind], emptyBag)
   where
     traverse_name = mkMethBinder loc traverse_RDR

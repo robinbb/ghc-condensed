@@ -20,10 +20,10 @@ module Text.Pandoc.Writers.FB2 (writeFB2)  where
 
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
 import Data.List (any, break, concat, concatMap, drop, elem, filter, foldr,
-                  init, last, length, map, notElem, null, reverse, take,
+                  length, map, notElem, null, reverse, take,
                   zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
@@ -66,6 +66,7 @@ import Text.Pandoc.Walk (walk)
 import Text.Pandoc.Writers.Shared (lookupMetaString, toLegacyTable,
                                    ensureValidXmlIdentifiers)
 import Data.Generics (everywhere, mkT)
+import qualified Data.List.NonEmpty as NE
 
 -- | Data to be written at the end of the document:
 -- (foot)notes, URLs, references, images.
@@ -168,8 +169,8 @@ author ss =
                 [fname, lname] -> [ el "first-name" fname
                                     , el "last-name" lname ]
                 (fname:rest) -> [ el "first-name" fname
-                                , el "middle-name" (T.concat . init $ rest)
-                                , el "last-name" (last rest) ]
+                                , el "middle-name" (T.concat . (maybe (error "init: empty list") NE.init . NE.nonEmpty) $ rest)
+                                , el "last-name" (maybe (error "last: empty list") NE.last (NE.nonEmpty rest)) ]
                 [] -> []
   in  list $ el "author" (names ++ email)
 

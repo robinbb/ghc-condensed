@@ -30,9 +30,9 @@ module Matrix
           showmatrix, showvector) where
 
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (concat, drop, elem, filter, foldl1, head, length, map,
+import Data.List (concat, drop, elem, filter, foldl1, length, map,
                   take, (++), (!!))
 import Data.Bool (Bool, (&&))
 import Data.Char (Char)
@@ -44,6 +44,7 @@ import Prelude (Float, Num((+), (-)), error)
 
 import AbsDensematrix
 import Utils
+import qualified Data.List.NonEmpty as NE
 
 \end{code}
 
@@ -248,7 +249,7 @@ msubscript' r c m
    = map strip_block (filter (iscol c) (getrow r m))
 
 msubscript r c m
-   = if thingee /= [] then (head thingee)
+   = if thingee /= [] then (maybe (error "head: empty list") NE.head (NE.nonEmpty thingee))
     else zero_block r c m
      where
         thingee = msubscript' r c m
@@ -266,7 +267,7 @@ getcol n m
 
 numrows m = length m
 
-msize m = (length m,length (head m))
+msize m = (length m,length (maybe (error "head: empty list") NE.head (NE.nonEmpty m)))
 
 vsize v = length v
 
@@ -290,8 +291,8 @@ zero_block :: Int -> Int -> Matrix -> Block
 zero_block i j m
    = mkblock (rep nrows (rep ncols 0))
      where
-       (nrows,_) = block_size (head (getrow i m))
-       (_,ncols) = block_size (head (getcol j m))
+       (nrows,_) = block_size (maybe (error "head: empty list") NE.head (NE.nonEmpty (getrow i m)))
+       (_,ncols) = block_size (maybe (error "head: empty list") NE.head (NE.nonEmpty (getcol j m)))
        block_size (r,c,b) = bsize b
 
 \end{code}

@@ -2,6 +2,7 @@
 module Main where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 --------------------------------------------------------------------------
 -- imports
@@ -97,7 +98,7 @@ mapp f (Node x s1 s2) = Node (f x) (mapp f s1) (mapp f s2)
 
 fromList :: Ord a => [a] -> Set a
 --fromList xs = build [ (empty,x) | x <- sort xs ]
-fromList xs = build [ (empty,head x) | x <- group (sort xs) ]
+fromList xs = build [ (empty,(maybe (error "head: empty list") NE.head . NE.nonEmpty) x) | x <- group (sort xs) ]
  where
   build []      = empty
   build [(s,x)] = attach x s

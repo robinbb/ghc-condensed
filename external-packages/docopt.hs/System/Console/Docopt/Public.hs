@@ -55,6 +55,7 @@ import Data.Maybe (fromMaybe)
 import System.Console.Docopt.Types
 import System.Console.Docopt.ApplicativeParsec (ParseError)
 import System.Console.Docopt.OptParse
+import qualified Data.List.NonEmpty as NE
 
 
 -- | Parse command line arguments.
@@ -204,6 +205,6 @@ getFirstArg args opt =
   in  case opt `M.lookup` args of
         Nothing  -> failure
         Just val -> case val of
-          MultiValue vs -> if null vs then failure else return $ last vs
+          MultiValue vs -> if null vs then failure else return $ maybe (error "last: empty list") NE.last (NE.nonEmpty vs)
           Value v       -> return v
           _             -> failure

@@ -17,9 +17,9 @@ module Happstack.Server.Internal.Cookie
     )
     where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
-import Data.List (concat, elem, filter, head, map, (++))
+import Data.List (concat, elem, filter, map, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)
 import Data.Tuple (fst, snd)
@@ -46,6 +46,7 @@ import Data.Time.Format      (formatTime, defaultTimeLocale)
 import Happstack.Server.Internal.Clock (getApproximateUTCTime)
 import Network.URI           (escapeURIString)
 import Text.ParserCombinators.Parsec hiding (token)
+import qualified Data.List.NonEmpty as NE
 
 
 
@@ -245,7 +246,7 @@ getCookie' s h = do
        cooks <- cs
        case filter (\x->(==)  (low s)  (cookieName x) ) cooks of
             [] -> Left "No cookie found"
-            f -> return $ head f
+            f -> return $ maybe (error "head: empty list") NE.head (NE.nonEmpty f)
 
 low :: String -> String
 low = map toLower

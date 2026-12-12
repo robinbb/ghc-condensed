@@ -30,6 +30,7 @@
 ------------------------------------------------------------------------------
 import Data.Char
 import Data.List
+import qualified Data.List.NonEmpty as NE
 import Prelude hiding (null, length, or, foldr, maximum, concat, concatMap, foldl, foldr1, foldl1, sum, all, elem)
 
 -- main: added by partain
@@ -50,8 +51,8 @@ picChar c  | isUpper c  = alphas !! (fromEnum c - fromEnum 'A')
            | isDigit c  = digits !! (fromEnum c - fromEnum '0')
            | c=='/'     = slant
            | c=='\\'    = reverse slant
-           | otherwise  = head ([ letter | (c',letter) <- punct, c'==c ]
-                                ++ [nothing])
+           | otherwise  = maybe (error "head: empty list") NE.head (NE.nonEmpty ([ letter | (c',letter) <- punct, c'==c ]
+                                ++ [nothing]))
 
 -- letters data: -------------------------------------------------------------
 

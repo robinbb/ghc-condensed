@@ -31,6 +31,7 @@
 >               ) where
 >
 > import Language.Haskell.Exts.Syntax hiding ( Type(..), Exp(..), Asst(..), XAttr(..), FieldUpdate(..) )
+> import qualified Data.List.NonEmpty as NE
 > import Language.Haskell.Exts.Syntax ( Type, Exp, Asst )
 > import Language.Haskell.Exts.ParseMonad
 > import Language.Haskell.Exts.InternalLexer
@@ -361,7 +362,7 @@ TODO: Yuck, this is messy, needs fixing in the AST!
 >                                                              ss' = reverse $2 ++ ss;
 >                                                              l'  = case $2 of
 >                                                                     [] -> ann $1
->                                                                     _  -> ann $1 <++> nIS (last $2);
+>                                                                     _  -> ann $1 <++> nIS (maybe (error "last: empty list") NE.last (NE.nonEmpty $2));
 >                                                          in ($1 : os, ss', Just $ l'  <+?> ml) }
 >               | {- nothing -}                         { ([],[],Nothing) }
 
@@ -566,7 +567,7 @@ Fixity Declarations
 
 > injectivity_info :: { InjectivityInfo L }
 >        : '|' tyvarid '->' inj_varids
->              { InjectivityInfo (nIS $1 <++> ann (last $4) <** [$1,$3]) $2 (reverse $4) }
+>              { InjectivityInfo (nIS $1 <++> ann (maybe (error "last: empty list") NE.last (NE.nonEmpty $4)) <** [$1,$3]) $2 (reverse $4) }
 >
 >
 > inj_varids :: { [Name L] }
@@ -793,7 +794,7 @@ Parsing the body of a closed type family, partially stolen from the source of GH
 
 > decllist :: { Binds L }
 >       : '{'  decls '}'                { BDecls ($1 <^^> $3 <** ($1:snd $2++[$3])) (fst $2) }
->       | open decls close              { let l' = if null (fst $2) then nIS $3 else (ann . last $ fst $2)
+>       | open decls close              { let l' = case NE.nonEmpty (fst $2) of { Nothing -> nIS $3; Just ne -> ann (NE.last ne) }
 >                                          in BDecls (nIS $1 <++> l' <** ($1:snd $2++[$3])) (fst $2) }
 
 > signdecl :: { Decl L }
@@ -850,7 +851,7 @@ binding.
 > binds :: { Binds L }
 >       : decllist                      { $1 }
 >       | '{' ipbinds '}'               { IPBinds ($1 <^^> $3 <** snd $2) (fst $2) }
->       | open ipbinds close            { let l' =  ann . last $ fst $2
+>       | open ipbinds close            { let l' = ann (maybe (error "last: empty list") NE.last (NE.nonEmpty (fst $2)))
 >                                          in IPBinds (nIS $1 <++> l' <** snd $2) (fst $2) }
 
 ATTENTION: Dirty Hackery Ahead! If the second alternative of vars is var
@@ -1285,7 +1286,7 @@ No implicit parameters in the where clause of a class declaration.
 > optcbody :: { (Maybe [ClassDecl L],[S],Maybe L) }
 >       : 'where' '{'  cldecls '}'      {% checkClassBody (fst $3) >>= \vs -> return (Just vs, $1:$2: snd $3 ++ [$4], Just ($1 <^^> $4)) }
 >       | 'where' open cldecls close    {% do { vs <- checkClassBody (fst $3);
->                                               let { l' = if null (fst $3) then nIS $4 else (ann . last $ fst $3) };
+>                                               let { l' = case NE.nonEmpty (fst $3) of { Nothing -> nIS $4; Just ne -> ann (NE.last ne) } };
 >                                               return (Just vs, $1:$2: snd $3 ++ [$4], Just (nIS $1 <++> l')) } }
 >       | {- empty -}                   { (Nothing,[],Nothing) }
 
@@ -1596,7 +1597,7 @@ End Template Haskell
 >       | bars texp bars0               { ($1 ++ $3, SSum (length $1) (length $3) $2) }
 
 > commas_tup_tail :: { ([S], [Maybe (PExp L)]) }
->       : commas tup_tail               { (reverse $1 ++ fst $2, map (const Nothing) (tail $1) ++ snd $2) }
+>       : commas tup_tail               { (reverse $1 ++ fst $2, map (const Nothing) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty $1)) ++ snd $2) }
 
 > tup_tail :: { ([S], [Maybe (PExp L)]) }
 >           : texp commas_tup_tail { (fst $2, Just $1 : snd $2) }
@@ -1799,7 +1800,7 @@ Case alternatives
 
 > altslist :: { ([Alt L],L,[S]) }
 >       : '{'  alts '}'                 { (fst $2, $1 <^^> $3, $1:snd $2 ++ [$3])  }
->       | open alts close               { let l' =  ann . last $ fst $2
+>       | open alts close               { let l' = ann (maybe (error "last: empty list") NE.last (NE.nonEmpty (fst $2)))
 >                                          in (fst $2, nIS $1 <++> l', $1:snd $2 ++ [$3]) }
 >       | '{' '}'                       {% do { checkEnabled EmptyCase;
 >                                               return ([], $1 <^^> $2, [$1, $2]) } }
@@ -1835,7 +1836,7 @@ A guard can be a pattern guard if PatternGuards is enabled, hence quals instead 
 
 > ifaltslist :: { ([GuardedRhs L], L, [S]) }
 >       : '{'  ifalts '}'                 { (fst $2, $1 <^^> $3, $1:snd $2 ++ [$3])  }
->       | open ifalts close               { let l' =  ann . last $ fst $2
+>       | open ifalts close               { let l' = ann (maybe (error "last: empty list") NE.last (NE.nonEmpty (fst $2)))
 >                                            in (fst $2, nIS $1 <++> l', $1:snd $2 ++ [$3]) }
 
 > ifalts :: { ([GuardedRhs L], [S]) }
@@ -1856,7 +1857,7 @@ TODO: The points can't be added here, must be propagated!
 
 > stmtlist :: { ([Stmt L],L,[S]) }
 >       : '{'  stmts '}'                { (fst $2, $1 <^^> $3, $1:snd $2 ++ [$3])  }
->       | open stmts close              { let l' =  ann . last $ fst $2
+>       | open stmts close              { let l' = ann (maybe (error "last: empty list") NE.last (NE.nonEmpty (fst $2)))
 >                                          in (fst $2, nIS $1 <++> l', $1:snd $2 ++ [$3]) }
 
 > stmts :: { ([Stmt L],[S]) }
@@ -2126,7 +2127,7 @@ Pattern Synonyms
 > pattern_synonym_lhs :: { Pat L }
 >       : con vars0  { let l = case $2 of
 >                                  [] -> ann $1
->                                  (_:_) -> ann $1 <++> (ann $ last $2)
+>                                  (v:vs) -> ann $1 <++> ann (NE.last (v NE.:| vs))
 >                         in PApp l (UnQual (ann $1) $1) $2 }
 >       | varid qconsym varid  { PInfixApp (ann $1 <++> ann $3) (PVar (ann $1) $1) $2 (PVar (ann $3) $3) }
 >       | con '{' commavars '}' {  let { (ss, ns) = $3 ;

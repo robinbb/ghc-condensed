@@ -39,7 +39,7 @@ module Data.Conduit.Text
     , detectUtf
     ) where
 
-import           Prelude hiding (head, drop, takeWhile, lines, zip, zip3, zipWith, zipWith3, take, dropWhile)
+import           Prelude hiding (drop, takeWhile, lines, zip, zip3, zipWith, zipWith3, take, dropWhile)
 
 import qualified Control.Exception as Exc
 import qualified Data.ByteString as B

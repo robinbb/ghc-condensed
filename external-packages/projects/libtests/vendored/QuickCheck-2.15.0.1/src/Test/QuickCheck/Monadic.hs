@@ -34,7 +34,7 @@ factor :: Integer -> IO [Integer]
 factor n = parse \`fmap\` 'System.Process.readProcess' \"factor\" [show n] \"\" where
 
   parse :: String -> [Integer]
-  parse = map read . tail . words
+  parse = map read . drop 1 . words
 
 prop_factor :: Positive Integer -> Property
 prop_factor ('Test.QuickCheck.Modifiers.Positive' n) = 'monadicIO' $ do

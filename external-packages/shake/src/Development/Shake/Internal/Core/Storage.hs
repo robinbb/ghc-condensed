@@ -40,6 +40,7 @@ import qualified Data.HashMap.Strict as Map
 import qualified Data.ByteString.Char8 as BS
 import qualified Data.ByteString as BS8
 import Prelude
+import qualified Data.List.NonEmpty as NE
 
 
 -- Increment every time the on-disk format/semantics change,
@@ -49,7 +50,7 @@ databaseVersion :: String -> String
 -- * Change filepaths to store a 1 byte prefix saying 8bit ASCII or UTF8
 -- * Duration and Time should be stored as number of 1/10000th seconds Int32
 databaseVersion x = "SHAKE-DATABASE-14-" ++ os ++ "-" ++ arch ++ "-" ++  s ++ "\r\n"
-    where s = tailErr $ init $ show x -- call show, then take off the leading/trailing quotes
+    where s = tailErr $ maybe (error "init: empty list") NE.init (NE.nonEmpty (show x)) -- call show, then take off the leading/trailing quotes
                                       -- ensures we do not get \r or \n in the user portion
 
 

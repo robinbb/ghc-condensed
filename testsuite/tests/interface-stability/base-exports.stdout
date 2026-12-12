@@ -1409,8 +1409,6 @@ module Data.List where
   genericTake :: forall i a. GHC.Internal.Real.Integral i => i -> [a] -> [a]
   group :: forall a. GHC.Internal.Classes.Eq a => [a] -> [[a]]
   groupBy :: forall a. (a -> a -> GHC.Internal.Types.Bool) -> [a] -> [[a]]
-  head :: forall a. GHC.Internal.Stack.Types.HasCallStack => [a] -> a
-  init :: forall a. GHC.Internal.Stack.Types.HasCallStack => [a] -> [a]
   inits :: forall a. [a] -> [[a]]
   inits1 :: forall a. [a] -> [GHC.Internal.Base.NonEmpty a]
   insert :: forall a. GHC.Internal.Classes.Ord a => a -> [a] -> [a]
@@ -1425,7 +1423,6 @@ module Data.List where
   isSuffixOf :: forall a. GHC.Internal.Classes.Eq a => [a] -> [a] -> GHC.Internal.Types.Bool
   iterate :: forall a. (a -> a) -> a -> [a]
   iterate' :: forall a. (a -> a) -> a -> [a]
-  last :: forall a. GHC.Internal.Stack.Types.HasCallStack => [a] -> a
   length :: forall (t :: Type -> Type) a. GHC.Internal.Data.Foldable.Foldable t => t a -> GHC.Internal.Types.Int
   lines :: GHC.Internal.Base.String -> [GHC.Internal.Base.String]
   lookup :: forall a b. GHC.Internal.Classes.Eq a => a -> [(a, b)] -> GHC.Internal.Maybe.Maybe b
@@ -1463,7 +1460,6 @@ module Data.List where
   stripPrefix :: forall a. GHC.Internal.Classes.Eq a => [a] -> [a] -> GHC.Internal.Maybe.Maybe [a]
   subsequences :: forall a. [a] -> [[a]]
   sum :: forall (t :: Type -> Type) a. (GHC.Internal.Data.Foldable.Foldable t, GHC.Internal.Num.Num a) => t a -> a
-  tail :: forall a. GHC.Internal.Stack.Types.HasCallStack => [a] -> [a]
   tails :: forall a. [a] -> [[a]]
   tails1 :: forall a. [a] -> [GHC.Internal.Base.NonEmpty a]
   take :: forall a. GHC.Internal.Types.Int -> [a] -> [a]
@@ -8342,11 +8338,8 @@ module GHC.List where
   foldr :: forall a b. (a -> b -> b) -> b -> [a] -> b
   foldr' :: forall a b. (a -> b -> b) -> b -> [a] -> b
   foldr1 :: forall a. GHC.Internal.Stack.Types.HasCallStack => (a -> a -> a) -> [a] -> a
-  head :: forall a. GHC.Internal.Stack.Types.HasCallStack => [a] -> a
-  init :: forall a. GHC.Internal.Stack.Types.HasCallStack => [a] -> [a]
   iterate :: forall a. (a -> a) -> a -> [a]
   iterate' :: forall a. (a -> a) -> a -> [a]
-  last :: forall a. GHC.Internal.Stack.Types.HasCallStack => [a] -> a
   length :: forall a. [a] -> GHC.Internal.Types.Int
   lookup :: forall a b. GHC.Internal.Classes.Eq a => a -> [(a, b)] -> GHC.Internal.Maybe.Maybe b
   map :: forall a b. (a -> b) -> [a] -> [b]
@@ -8367,7 +8360,6 @@ module GHC.List where
   span :: forall a. (a -> GHC.Internal.Types.Bool) -> [a] -> ([a], [a])
   splitAt :: forall a. GHC.Internal.Types.Int -> [a] -> ([a], [a])
   sum :: forall a. GHC.Internal.Num.Num a => [a] -> a
-  tail :: forall a. GHC.Internal.Stack.Types.HasCallStack => [a] -> [a]
   take :: forall a. GHC.Internal.Types.Int -> [a] -> [a]
   takeWhile :: forall a. (a -> GHC.Internal.Types.Bool) -> [a] -> [a]
   uncons :: forall a. [a] -> GHC.Internal.Maybe.Maybe (a, [a])
@@ -8676,8 +8668,6 @@ module GHC.OldList where
   genericTake :: forall i a. GHC.Internal.Real.Integral i => i -> [a] -> [a]
   group :: forall a. GHC.Internal.Classes.Eq a => [a] -> [[a]]
   groupBy :: forall a. (a -> a -> GHC.Internal.Types.Bool) -> [a] -> [[a]]
-  head :: forall a. GHC.Internal.Stack.Types.HasCallStack => [a] -> a
-  init :: forall a. GHC.Internal.Stack.Types.HasCallStack => [a] -> [a]
   inits :: forall a. [a] -> [[a]]
   insert :: forall a. GHC.Internal.Classes.Ord a => a -> [a] -> [a]
   insertBy :: forall a. (a -> a -> GHC.Internal.Types.Ordering) -> a -> [a] -> [a]
@@ -8690,7 +8680,6 @@ module GHC.OldList where
   isSuffixOf :: forall a. GHC.Internal.Classes.Eq a => [a] -> [a] -> GHC.Internal.Types.Bool
   iterate :: forall a. (a -> a) -> a -> [a]
   iterate' :: forall a. (a -> a) -> a -> [a]
-  last :: forall a. GHC.Internal.Stack.Types.HasCallStack => [a] -> a
   length :: forall a. [a] -> GHC.Internal.Types.Int
   lines :: GHC.Internal.Base.String -> [GHC.Internal.Base.String]
   lookup :: forall a b. GHC.Internal.Classes.Eq a => a -> [(a, b)] -> GHC.Internal.Maybe.Maybe b
@@ -8726,7 +8715,6 @@ module GHC.OldList where
   stripPrefix :: forall a. GHC.Internal.Classes.Eq a => [a] -> [a] -> GHC.Internal.Maybe.Maybe [a]
   subsequences :: forall a. [a] -> [[a]]
   sum :: forall a. GHC.Internal.Num.Num a => [a] -> a
-  tail :: forall a. GHC.Internal.Stack.Types.HasCallStack => [a] -> [a]
   tails :: forall a. [a] -> [[a]]
   take :: forall a. GHC.Internal.Types.Int -> [a] -> [a]
   takeWhile :: forall a. (a -> GHC.Internal.Types.Bool) -> [a] -> [a]
@@ -9852,14 +9840,11 @@ module Prelude where
   getChar :: IO Char
   getContents :: IO String
   getLine :: IO String
-  head :: forall a. GHC.Internal.Stack.Types.HasCallStack => [a] -> a
   id :: forall a. a -> a
   ifThenElse :: forall a. Bool -> a -> a -> a
-  init :: forall a. GHC.Internal.Stack.Types.HasCallStack => [a] -> [a]
   interact :: (String -> String) -> IO ()
   ioError :: forall a. GHC.Internal.Stack.Types.HasCallStack => IOError -> IO a
   iterate :: forall a. (a -> a) -> a -> [a]
-  last :: forall a. GHC.Internal.Stack.Types.HasCallStack => [a] -> a
   lcm :: forall a. Integral a => a -> a -> a
   lex :: ReadS String
   lines :: String -> [String]
@@ -9900,7 +9885,6 @@ module Prelude where
   span :: forall a. (a -> Bool) -> [a] -> ([a], [a])
   splitAt :: forall a. Int -> [a] -> ([a], [a])
   subtract :: forall a. Num a => a -> a -> a
-  tail :: forall a. GHC.Internal.Stack.Types.HasCallStack => [a] -> [a]
   take :: forall a. Int -> [a] -> [a]
   takeWhile :: forall a. (a -> Bool) -> [a] -> [a]
   uncurry :: forall a b c. (a -> b -> c) -> (a, b) -> c

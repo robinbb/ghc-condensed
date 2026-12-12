@@ -22,8 +22,8 @@ module Text.Pandoc.Citeproc.Name
 
 import Data.String (fromString)
 
-import Data.List (break, init, last, map, null, span)
-import Data.Maybe (Maybe(Just, Nothing))
+import Data.List (break, map, null, span)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
 import Data.Function (($), (.))
 import Control.Monad (Monad(return))
@@ -40,6 +40,8 @@ import qualified Data.Text              as T
 import           Data.List.Split        (splitWhen, wordsBy)
 import Data.Char (isUpper, isDigit)
 import qualified Data.List as L
+import qualified Data.List.NonEmpty as NE
+import Prelude (error)
 
 emptyName :: Name
 emptyName =
@@ -116,7 +118,7 @@ toName opts ils = do
                -- and that is not the whole string.
                [fvl]      -> let (caps', rest') = span isCapitalized fvl
                              in  if null rest' && not (null caps')
-                                 then (init caps', [last caps'], [])
+                                 then (maybe (error "init: empty list") NE.init (NE.nonEmpty caps'), [maybe (error "last: empty list") NE.last (NE.nonEmpty caps')], [])
                                  else (caps', rest', [])
                [vl,f]     -> (f, vl, [])
                (vl:j:f:_) -> (f, vl, j )
@@ -124,7 +126,7 @@ toName opts ils = do
 
   let (von, lastname) =
                  case break isCapitalized vonlast of
-                        (vs@(_:_), []) -> (init vs, [last vs])
+                        (vs@(_:_), []) -> (maybe (error "init: empty list") NE.init (NE.nonEmpty vs), [maybe (error "last: empty list") NE.last (NE.nonEmpty vs)])
                         (vs, ws)       -> (vs, ws)
   let prefix = T.unwords $ map stringifyInlines von
   let family = T.unwords $ map stringifyInlines lastname

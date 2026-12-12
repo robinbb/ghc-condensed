@@ -1,4 +1,5 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import Test.Cabal.Prelude
 import Data.List ( isInfixOf, groupBy )
 import Data.Function ( on )
@@ -10,7 +11,7 @@ main = cabalTest $ do
     confContents <- liftIO $ readFile conf
     let ls = lines confContents
         sections = groupBy ((==) `on` (== "")) ls
-        [initLs] = filter ((== "init") . head) sections
+        [initLs] = filter ((== "init") . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) sections
         init = unlines initLs
     assertInitSectionContainsField init "quiet"
     assertInitSectionContainsField init "no-comments"

@@ -27,7 +27,7 @@ module Protolude.Safe (
 
 import Data.Eq ((==))
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
 import Data.Ord (Ord, (<))
 import Data.Int (Int)
@@ -36,10 +36,11 @@ import Data.Bool (Bool, otherwise)
 import Data.Maybe (Maybe(Nothing, Just), fromMaybe)
 import Data.Either (Either(Left, Right))
 import Data.Function ((.))
-import Data.List (null, head, last, tail, init, maximum, minimum, foldr1, foldl1, foldl1', (++))
+import Data.List (null, maximum, minimum, foldr1, foldl1, foldl1', (++))
 
 import Prelude ((-))
 import GHC.Show (show)
+import qualified Data.List.NonEmpty as NE
 
 liftMay :: (a -> Bool) -> (a -> b) -> (a -> Maybe b)
 liftMay test f val = if test val then Nothing else Just (f val)
@@ -49,7 +50,7 @@ liftMay test f val = if test val then Nothing else Just (f val)
 -------------------------------------------------------------------------------
 
 headMay :: [a] -> Maybe a
-headMay = liftMay null head
+headMay = liftMay null (maybe (error "head: empty list") NE.head . NE.nonEmpty)
 
 headDef :: a -> [a] -> a
 headDef def = fromMaybe def . headMay
@@ -59,7 +60,7 @@ headDef def = fromMaybe def . headMay
 -------------------------------------------------------------------------------
 
 initMay :: [a] -> Maybe [a]
-initMay = liftMay null init
+initMay = liftMay null (maybe (error "init: empty list") NE.init . NE.nonEmpty)
 
 initDef :: [a] -> [a] -> [a]
 initDef def = fromMaybe def . initMay
@@ -72,7 +73,7 @@ initSafe = initDef []
 -------------------------------------------------------------------------------
 
 tailMay :: [a] -> Maybe [a]
-tailMay = liftMay null tail
+tailMay = liftMay null (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)
 
 tailDef :: [a] -> [a] -> [a]
 tailDef def = fromMaybe def . tailMay
@@ -85,7 +86,7 @@ tailSafe = tailDef []
 -------------------------------------------------------------------------------
 
 lastMay :: [a] -> Maybe a
-lastMay = liftMay null last
+lastMay = liftMay null (maybe (error "last: empty list") NE.last . NE.nonEmpty)
 
 lastDef :: a -> [a] -> a
 lastDef def = fromMaybe def . lastMay

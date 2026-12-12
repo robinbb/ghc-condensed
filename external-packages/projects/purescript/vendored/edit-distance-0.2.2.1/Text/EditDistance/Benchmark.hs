@@ -2,6 +2,7 @@
 module Main where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import           Text.EditDistance.EditCosts
 import           Text.EditDistance.MonadUtilities
@@ -81,7 +82,7 @@ gnuPlotScript titles = "set term postscript eps enhanced color\n\
 toGnuPlotFormat :: (Show a, Show b, Show c) => [((a, b), [c])] -> String
 toGnuPlotFormat samples = unlines (header : map sampleToGnuPlotFormat samples)
   where
-    first_cs = snd $ head samples
+    first_cs = snd $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) samples
     header = "#\tX\tY" ++ concat (replicate (length first_cs) "\tZ")
     sampleToGnuPlotFormat ((a, b), cs) = concat $ intersperse "\t" $ [show a, show b] ++ map show cs
 

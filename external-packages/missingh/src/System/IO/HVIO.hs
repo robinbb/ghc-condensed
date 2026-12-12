@@ -121,9 +121,9 @@ module System.IO.HVIO(-- * Implementation Classes
 where
 
 import Control.Monad ((>>))
-import Prelude (negate)
+import Prelude (negate, maybe, error)
 
-import Data.List (drop, head, length, replicate, splitAt, tail, (++), (!!))
+import Data.List (drop, length, replicate, splitAt, (++), (!!))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True), not)
@@ -143,6 +143,7 @@ import Prelude (IOError, Integer, Num(fromInteger, (+), (-)), fromIntegral,
 import safe Control.Concurrent.MVar
     ( newEmptyMVar, putMVar, readMVar, takeMVar, MVar )
 import qualified Control.Exception       (catch)
+import qualified Data.List.NonEmpty as NE
 import safe Data.IORef ( IORef, modifyIORef, newIORef, readIORef )
 import safe Foreign.C ( castCharToCChar, peekCStringLen )
 import safe Foreign.Ptr ( Ptr, castPtr, plusPtr )
@@ -488,8 +489,8 @@ instance HVIO StreamReader where
     vIsOpen = vioc_isopen . srv
     vGetChar h = do vTestEOF h
                     c <- vioc_get (srv h)
-                    let retval = head c
-                    vioc_set (srv h) (tail c)
+                    let retval = maybe (error "head: empty list") NE.head (NE.nonEmpty c)
+                    vioc_set (srv h) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty c))
                     return retval
 
     vGetContents h = do vTestEOF h

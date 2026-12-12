@@ -120,7 +120,7 @@ module Hledger.Utils.IO (
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
+import Prelude (fromInteger, fromRational, error)
 
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)
@@ -183,6 +183,7 @@ import           Text.Pretty.Simple (CheckColorTty(..), OutputOptions(..), defau
 
 import Hledger.Utils.Text (WideBuilder(WideBuilder))
 import Control.Monad.IO.Class (MonadIO, liftIO)
+import qualified Data.List.NonEmpty as NE
 
 
 -- Pretty showing/printing
@@ -567,7 +568,7 @@ getOpt names = do
     case break ((`elem` flags)) rargs of
       (_,[])        -> Nothing
       ([],flag:_)   -> error' $ flag <> " requires a value"
-      (argsafter,_) -> Just $ last argsafter
+      (argsafter,_) -> Just $ maybe (error "last: empty list") NE.last (NE.nonEmpty argsafter)
 
 -- | Given a list of command line arguments, split any of the form --flag=VAL or -fVAL into two list items.
 -- Concatenated short flags (-a -b written as -ab) are not supported.

@@ -3,11 +3,12 @@
 module BenchShort (benchShort) where
 
 import           Control.DeepSeq                       (force)
+import qualified Data.List.NonEmpty as NE
 import           Data.Maybe                            (listToMaybe)
 import           Data.Monoid
 import           Data.String
 import           Test.Tasty.Bench
-import           Prelude                               hiding (words, head, tail)
+import           Prelude                               hiding (words)
 
 import           Data.ByteString.Short                 (ShortByteString)
 import qualified Data.ByteString.Short                 as S
@@ -231,7 +232,7 @@ benchShort = absurdlong `seq` bgroup "ShortByteString"
             nf (\x -> S.unpack x) s) foldInputs
         , bgroup "pack" $ map (\s -> bench (show $ length s) $
             nf S.pack s) foldInputs'
-        , bench "unpack and get last element" $ nf (\x -> last . S.unpack $ x) absurdlong
+        , bench "unpack and get last element" $ nf (\x -> maybe (error "last: empty list") NE.last . NE.nonEmpty . S.unpack $ x) absurdlong
         , bench "unpack and get first 120 elements" $ nf (\x -> take 120 . S.unpack $ x) absurdlong
         ]
     ]

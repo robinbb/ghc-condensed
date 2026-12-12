@@ -7,7 +7,7 @@ module Tests.Properties.Substrings
     ( testSubstrings
     ) where
 
-import Prelude hiding (head, tail)
+import Prelude
 import Control.Monad.Trans.State (State, state, runState)
 import Data.Char (isSpace)
 import Test.QuickCheck

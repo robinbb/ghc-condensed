@@ -2,7 +2,7 @@
 
 module ShouldSucceed where
 
-import Prelude hiding (head)
+import Prelude
 
 one :: a
 one = one

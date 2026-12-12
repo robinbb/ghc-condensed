@@ -27,8 +27,8 @@ module System.IO.HVFS.Combinators ( -- * Restrictions
 
 import Control.Monad ((>>=), (>>))
 
-import Data.List (drop, head, length, take, (++))
-import Data.Maybe (Maybe(Just, Nothing))
+import Data.List (drop, length, take, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Char (Char)
 import Data.Function (($))
 import Data.Functor (Functor(fmap))
@@ -54,6 +54,8 @@ import           System.FilePath                (isPathSeparator, pathSeparator,
                                                  (</>))
 import           System.Path                    (secureAbsNormPath)
 import           System.Path.NameManip          (normalise_path)
+import qualified Data.List.NonEmpty as NE
+import Prelude (error)
 
 ----------------------------------------------------------------------
 -- Providing read-only access
@@ -128,7 +130,7 @@ dch (HVFSChroot _ a) = a
 {- | Convert a local (chroot) path to a full path. -}
 dch2fp, fp2dch :: (HVFS t) => HVFSChroot t -> String -> IO String
 dch2fp mainh@(HVFSChroot fp h) locfp =
-    do full <- (fp ++) `fmap` if isPathSeparator (head locfp)
+    do full <- (fp ++) `fmap` if isPathSeparator (maybe (error "head: empty list") NE.head (NE.nonEmpty locfp))
                                 then return locfp
                                 else getFullPath mainh locfp
        case secureAbsNormPath fp full of

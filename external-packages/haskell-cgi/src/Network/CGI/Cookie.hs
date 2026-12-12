@@ -26,9 +26,9 @@ module Network.CGI.Cookie (
                             , showCookie, readCookies
                            ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (break, drop, dropWhile, last, null, (++))
+import Data.List (break, drop, dropWhile, null, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False))
 import Data.Function (($), (.))
@@ -45,6 +45,7 @@ import Data.Maybe (catMaybes)
 import Data.Time.Calendar (Day(..))
 import Data.Time.Clock (UTCTime(..))
 import Data.Time.Format (defaultTimeLocale, formatTime, rfc822DateFormat)
+import qualified Data.List.NonEmpty as NE
 
 --
 -- * Types
@@ -157,4 +158,4 @@ readCookies s =
 --   the last element of the list.
 maybeLast :: [a] -> Maybe a
 maybeLast [] = Nothing
-maybeLast xs = Just (last xs)
+maybeLast xs = Just (maybe (error "last: empty list") NE.last (NE.nonEmpty xs))

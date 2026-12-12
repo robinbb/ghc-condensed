@@ -5,9 +5,9 @@ module Happstack.Server.Internal.MessageWrap (
    ) where
 
 import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (break, drop, lookup, map, null, tail, (++))
+import Data.List (break, drop, lookup, map, null, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), not, (||))
 import Data.Function (($), (.))
@@ -27,6 +27,7 @@ import Happstack.Server.Internal.Types as H
 import Happstack.Server.Internal.Multipart
 import Happstack.Server.Internal.RFC822Headers (parseContentType)
 import Happstack.Server.SURI as SURI
+import qualified Data.List.NonEmpty as NE
 
 queryInput :: SURI -> [(String, Input)]
 queryInput uri = formDecode (case SURI.query uri of
@@ -161,5 +162,5 @@ split :: (a -> Bool) -> [a] -> ([a], [a])
 split f s = (left,right)
         where
         (left,right')=break f s
-        right = if null right' then [] else tail right'
+        right = if null right' then [] else maybe (error "tail: empty list") NE.tail (NE.nonEmpty right')
 

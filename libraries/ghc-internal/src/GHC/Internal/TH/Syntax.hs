@@ -1,5 +1,4 @@
 {-# OPTIONS_HADDOCK not-home #-} -- we want users to import Language.Haskell.TH.Syntax instead
-{-# OPTIONS_GHC -Wno-x-partial #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DeriveTraversable #-}
@@ -53,7 +52,7 @@ import GHC.Internal.Foreign.C.String
 import GHC.Internal.Maybe (Maybe(..))
 import GHC.Internal.Num
 import GHC.Internal.IO.Unsafe
-import GHC.Internal.List (dropWhile, break, replicate, reverse, last)
+import GHC.Internal.List (dropWhile, break, replicate, reverse)
 import GHC.Internal.Unicode
 import qualified GHC.Internal.Base          as Rebindable hiding( foldr )
 import qualified GHC.Internal.Data.Foldable as Rebindable
@@ -359,7 +358,7 @@ mkName str
     --   (i.e. non-empty, starts with capital, all alpha)
     is_rev_mod_name rev_mod_str
       | (compt, rest) <- break (== '.') rev_mod_str
-      , not (null compt), isUpper (last compt), all is_mod_char compt
+      , c : _ <- reverse compt, isUpper c, all is_mod_char compt
       = case rest of
           []             -> True
           (_dot : rest') -> is_rev_mod_name rest'

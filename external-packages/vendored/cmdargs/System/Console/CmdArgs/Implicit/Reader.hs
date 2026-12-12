@@ -26,6 +26,7 @@ import Data.Int
 import Data.Word
 import Data.List
 import Data.Maybe
+import qualified Data.List.NonEmpty as NE
 
 
 data Reader = Reader
@@ -48,7 +49,7 @@ reader x | A.isList x && not (A.isString x) = do
 reader x | isAlgType x, [ctor] <- ctors x, [child] <- children x = do
     -- newtype wrapper, just forward it
     r <- reader child
-    let down = head . children
+    let down = (maybe (error "head: empty list") NE.head . NE.nonEmpty) . children
     let up o c = recompose o [c]
     return r{readerFixup = \x -> up x $ readerFixup r $ down x
             ,readerRead = \x -> either Left (Right . up x) . readerRead r (down x)
@@ -95,7 +96,7 @@ reader_ x | isAlgType x && length xs > 1 && all ((==) 0 . arity . snd) xs
         rd s | null ys = Left $ "Could not read " ++ show s ++ ", expected one of: " ++ unwords (map fst xs)
              | Just (_,x) <- find ((==) s . fst) ys = Right x
              | length ys > 1 = Left $ "Ambiguous read for " ++ show s ++ ", could be any of: " ++ unwords (map fst ys)
-             | otherwise = Right $ snd $ head ys
+             | otherwise = Right $ snd $ maybe (error "head: empty list") NE.head (NE.nonEmpty ys)
             where ys = filter (isPrefixOf s . fst) xs
 
 
@@ -105,7 +106,7 @@ reader_ x | isAlgType x, [c] <- ctors x, x <- compose0 x c = do
     let n = sum $ map readerParts rs
     return $ Reader (uncommas $ map readerHelp rs) (map readerBool rs == [True]) n id $ const $ \s ->
         let ss = commas s in
-        if n == 1 then fmap (recompose x . return) $ readerRead_ (head $ filter ((==) 1 . readerParts) rs) s
+        if n == 1 then fmap (recompose x . return) $ readerRead_ (maybe (error "head: empty list") NE.head (NE.nonEmpty (filter ((==) 1 . readerParts) rs))) s
         else if length ss /= n then Left "Incorrect number of commas for fields"
         else fmap (recompose x) $ sequenceEither $ zipWith readerRead_ rs $ map uncommas $ takes (map readerParts rs) ss
 

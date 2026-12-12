@@ -4,6 +4,7 @@
 module Main (main) -- typecheck
 where {
     import System.Environment (getArgs);
+    import qualified Data.List.NonEmpty as NE;
 --partain: import Fast2haskell;
 #include "Fast2haskell.hs"
     strict_show_i::Int -> [Char];
@@ -257,7 +258,7 @@ type
     f_dom::T_type_env -> [T_vname];
     f_dom a_al=[a_k|(a_k,a_v)<-a_al];
     f_val::T_type_env -> T_vname -> T_type_scheme;
-    f_val a_al a_k=head [a_v|(a_k',a_v)<-a_al,f_vname_equal a_k a_k'];
+    f_val a_al a_k=maybe (error "head: empty list") NE.head (NE.nonEmpty [a_v|(a_k',a_v)<-a_al,f_vname_equal a_k a_k']);
     f_install::T_type_env -> T_vname -> T_type_scheme -> T_type_env;
     f_install a_al a_k a_v=(:) (a_k,a_v) a_al;
     f_rng::T_type_env -> [T_type_scheme];
@@ -269,7 +270,7 @@ type
 type
     T_name_supply=[Int];
     f_next_name::T_name_supply -> T_tvname;
-    f_next_name a_ns=tail (f_concat (f_map ((.) ((:) '.') strict_show_i) a_ns));
+    f_next_name a_ns=maybe (error "tail: empty list") NE.tail (NE.nonEmpty (f_concat (f_map ((.) ((:) '.') strict_show_i) a_ns)));
     f_deplete::T_name_supply -> T_name_supply;
     f_deplete (a_n:a_ns)=(:) (((+) :: (Int -> Int -> Int)) a_n (2 :: Int)) a_ns;
     f_deplete _ = error "f_deplete: unexpected argument";
@@ -318,7 +319,7 @@ type
     f_dom'::(T_assoc_list T_tvname T_tvname) -> [T_vname];
     f_dom' a_al=[a_k|(a_k,a_v)<-a_al];
     f_val'::(T_assoc_list T_tvname T_tvname) -> T_tvname -> T_tvname;
-    f_val' a_al a_k=head [a_v|(a_k',a_v)<-a_al,f_tvname_equal a_k a_k'];
+    f_val' a_al a_k=maybe (error "head: empty list") NE.head (NE.nonEmpty [a_v|(a_k',a_v)<-a_al,f_tvname_equal a_k a_k']);
     f_tcap::T_type_env -> T_name_supply -> T_vexp -> T_vexp -> T_reply (T_subst,T_type_exp);
     f_tcap a_gamma a_ns a_e1 a_e2=
         let {
@@ -547,7 +548,7 @@ type
             if (((==) :: (Int -> Int -> Bool)) (fromEnum a_a) (fromEnum '\o012'))
             then ((:) [] (f_lines a_x))
             else
-                ((:) ((:) a_a (head r_xs)) (tail r_xs));
+                ((:) ((:) a_a (maybe (error "head: empty list") NE.head (NE.nonEmpty r_xs))) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty r_xs)));
     f_ljustify::Int -> [Char] -> [Char];
     f_ljustify a_n a_s=(++) a_s (f_spaces (((-) :: (Int -> Int -> Int)) a_n (length a_s)));
     f_map::(t1 -> t2) -> [t1] -> [t2];
@@ -644,7 +645,7 @@ data
             if (null r_x')
             then []
             else
-                ((:) (f_map head r_x') (f_transpose (f_map tail r_x')));
+                ((:) (f_map (maybe (error "head: empty list") NE.head . NE.nonEmpty) r_x') (f_transpose (f_map (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) r_x')));
     f_until::(t1 -> Bool) -> (t1 -> t1) -> t1 -> t1;
     f_until a_f a_g a_x=
         if (a_f a_x)

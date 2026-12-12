@@ -18,7 +18,7 @@ import Control.Exception
 
 import Data.IORef
 import Data.Word
-import Data.List hiding (last,sum)
+import Data.List hiding (sum)
 import Data.Int
 import Data.List.Split  hiding (split)
 import Text.Printf
@@ -28,7 +28,7 @@ import Foreign.C.Types
 import Foreign.ForeignPtr
 import Foreign.Storable (peek,poke)
 
-import Prelude  hiding (last,sum)
+import Prelude  hiding (sum)
 import BinSearch
 
 ----------------------------------------------------------------------------------------------------

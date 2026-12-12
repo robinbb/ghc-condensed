@@ -101,9 +101,10 @@ module Network.HTTP.Base
        ) where
 
 import Prelude (fromInteger, negate)
+import qualified Data.List.NonEmpty as NE
 
 import Data.List (break, concat, concatMap, elem, filter, foldl, foldr,
-                  head, length, lookup, map, notElem, null, reverse, span,
+                  length, lookup, map, notElem, null, reverse, span,
                   words, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)
@@ -336,7 +337,7 @@ instance Show (Request a) where
         ++ foldr (++) [] (map show (dropHttpVersion h)) ++ crlf
         where
             ver = fromMaybe httpVersion (getRequestVersion req)
-            alt_uri = show $ if null (uriPath u) || head (uriPath u) /= '/'
+            alt_uri = show $ if null (uriPath u) || (maybe (error "head: empty list") NE.head . NE.nonEmpty) (uriPath u) /= '/'
                         then u { uriPath = '/' : uriPath u }
                         else u
 

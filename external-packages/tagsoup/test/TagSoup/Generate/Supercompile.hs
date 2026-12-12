@@ -3,6 +3,7 @@
 module Supercompile(supercompiler) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Type
 import Simplify
@@ -120,8 +121,8 @@ simplify (Sem free root mp) = flip evalState (SSimplify Map.empty) $ do
         redex tag o@(RCase v alts) = do
             (_,x) <- var v
             case x of
-                RCon{} -> redex (tag++"_") $ head $ concatMap (f x) alts
-                RLit{} -> redex (tag++"_") $ head $ concatMap (f x) alts
+                RCon{} -> redex (tag++"_") $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ concatMap (f x) alts
+                RLit{} -> redex (tag++"_") $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ concatMap (f x) alts
                 _ -> return (tag,o)
             where f (RCon c vs) (Patt c2 vs2, x) | c == c2 = [RLet (zip vs2 $ map RVar vs) x]
                   f (RLit c) (PattLit c2, x) | c == c2 = [x]
@@ -304,7 +305,7 @@ data Term = Term [Past] deriving Show
 
 type Past = [(String,Int)]
 
-past (Sem _ _ mp) = map (head &&& length) $ sort $ group $ sort $ map fst $ Map.elems mp
+past (Sem _ _ mp) = map ((maybe (error "head: empty list") NE.head . NE.nonEmpty) &&& length) $ sort $ group $ sort $ map fst $ Map.elems mp
 
 -- return True if new is greater than old in every way
 bad ((x1,x2):xs) ((y1,y2):ys) = case compare x1 y1 of
@@ -401,7 +402,7 @@ share :: Sem -> [Var] -> [Var]
 share (Sem free root mp) top = fixEq f (top \\ free)
     where
         f xs = filter (`Map.member` mp) $ sort $ nub $ xs ++ new
-            where new = map head $ filter ((>1) . length) $ group $ sort $ concatMap follow xs
+            where new = map (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ filter ((>1) . length) $ group $ sort $ concatMap follow xs
         
         follow x = case Map.lookup x mp of
             Nothing -> []
@@ -471,7 +472,7 @@ step e sem@(Sem free root mp) = f $ flatten sem
 
 
 last_ msg [] = error $ "last with " ++ msg
-last_ msg x = last x
+last_ msg x = (maybe (error "last: empty list") NE.last . NE.nonEmpty) x
 
 
 

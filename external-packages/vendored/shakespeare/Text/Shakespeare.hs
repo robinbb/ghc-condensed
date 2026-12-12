@@ -30,7 +30,7 @@ module Text.Shakespeare
     , pack'
     ) where
 
-import Data.List (all, concatMap, dropWhile, filter, init, lines, lookup,
+import Data.List (all, concatMap, dropWhile, filter, lines, lookup,
                   map, reverse, unlines, unwords, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)
@@ -77,6 +77,7 @@ import Data.Data (Data)
 -- for pre conversion
 import System.Process (readProcessWithExitCode)
 import System.Exit (ExitCode(..))
+import qualified Data.List.NonEmpty as NE
 
 -- | A parser with a user state of [String]
 type Parser = Parsec String [String]
@@ -268,7 +269,7 @@ preFilter mfp ShakespeareSettings {..} template =
 
     shakespeare_prefix = "shakespeare_var_"
     shakespeare_var_conversion ('@':'?':'{':str) = shakespeare_var_conversion ('@':'{':str)
-    shakespeare_var_conversion (_:'{':str) = shakespeare_prefix <> filter isAlphaNum (init str)
+    shakespeare_var_conversion (_:'{':str) = shakespeare_prefix <> filter isAlphaNum (maybe (error "init: empty list") NE.init (NE.nonEmpty str))
     shakespeare_var_conversion err = error $ "did not expect: " <> err
 
     applyVars _      [] str = str

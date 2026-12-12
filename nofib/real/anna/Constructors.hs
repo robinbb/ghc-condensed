@@ -5,9 +5,9 @@
 -- ==========================================================--
 
 module Constructors where
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
-import Data.List (foldr, head, length, map, (++))
+import Data.List (foldr, length, map, (++))
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Eq (Eq((==)))
 import Prelude (Num((-)))
@@ -20,6 +20,7 @@ import SuccsAndPreds2
 import AbstractMisc
 import Inverse
 import Apply
+import qualified Data.List.NonEmpty as NE
 
 -- ==========================================================--
 --
@@ -123,7 +124,7 @@ coCGen_aux :: Bool ->
 coCGen_aux mi tt (Func dss Two)
    = let f1 = sort (utSureLookup tt "coCGen_aux(1)" One)
          f0 = spMax0FromMin1 dss f1
-         ar = case head (f1 ++ f0) of MkFrel fels -> length fels
+         ar = case maybe (error "head: empty list") NE.head (NE.nonEmpty (f1 ++ f0)) of MkFrel fels -> length fels
      in  RepTwo (Min1Max0 ar f1 f0)
 
 coCGen_aux mi tt (Func dss (Lift1 dts))

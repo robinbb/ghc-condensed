@@ -48,10 +48,7 @@ module Prelude.Compat (
 , drop
 , dropWhile
 , filter
-, head
-, init
 , iterate
-, last
 , lookup
 , repeat
 , replicate
@@ -62,7 +59,6 @@ module Prelude.Compat (
 , scanr1
 , span
 , splitAt
-, tail
 , take
 , takeWhile
 , unzip

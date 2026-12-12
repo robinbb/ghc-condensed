@@ -23,6 +23,7 @@ module Codec.Utils (
               ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Data.Word
 import Data.Bits
@@ -62,7 +63,7 @@ listToOctets x = trimNulls $ concat paddedOctets where
     padTo :: Int -> [Octet] -> [Octet]
     padTo x y = take x $ y ++ repeat 0
     bytes :: Int
-    bytes = bitSize (head x) `div` 8
+    bytes = bitSize ((maybe (error "head: empty list") NE.head . NE.nonEmpty) x) `div` 8
 
 -- | The basic 8-bit type for encoding and decoding.
 type Octet = Word8

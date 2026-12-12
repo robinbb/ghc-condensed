@@ -1,3 +1,4 @@
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE AllowAmbiguousTypes #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE QuantifiedConstraints #-}
@@ -8,7 +9,12 @@ module Language.Haskell.Syntax.BooleanFormula(
   BooleanFormulaDefault(..)
   ) where
 
+#if MIN_VERSION_base(4,23,0)
+import Prelude
+#else
+-- the bootstrap compiler's base still has the list init and last
 import Prelude hiding ( init, last )
+#endif
 import Data.List ( nub )
 import Language.Haskell.Syntax.Extension (XRec, UnXRec (..), LIdP,
                                           XBFVar, XBFAnd, XBFOr, XBFParens,

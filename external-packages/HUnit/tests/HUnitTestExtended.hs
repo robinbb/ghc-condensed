@@ -1,13 +1,14 @@
 module HUnitTestExtended (extendedTests) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (tail, (!!))
+import Data.List ((!!))
 import Control.Monad (Monad(return))
 import Prelude (Integer, Integral(div), error, seq)
 
 import Test.HUnit
 import HUnitTestBase
+import qualified Data.List.NonEmpty as NE
 
 extendedTests :: Test
 extendedTests = test [
@@ -21,5 +22,5 @@ extendedTests = test [
         expectUnspecifiedError (TestCase (error "error")),
 
     "tail []" ~:
-        expectUnspecifiedError (TestCase (tail [] `seq` return ()))
+        expectUnspecifiedError (TestCase (maybe (error "tail: empty list") NE.tail (NE.nonEmpty []) `seq` return ()))
     ]

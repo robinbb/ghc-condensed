@@ -8,4 +8,4 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import Language.Haskell.TH
 
 $( do runIO $ putStrLn "compiling the splice"
-      case tail "hello" of "hello" -> return [] )
+      case drop 1 "hello" of "hello" -> return [] )

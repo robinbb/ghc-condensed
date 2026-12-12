@@ -350,23 +350,23 @@ runAndGetComments f s = do
 -- Copied from https://wiki.haskell.org/Edit_distance
 dist :: Eq a => [a] -> [a] -> Int
 dist a b
-    = last (if lab == 0 then mainDiag
+    = maybe (error "last: empty list") NE.last (NE.nonEmpty (if lab == 0 then mainDiag
             else if lab > 0 then lowers !! (lab - 1)
-                 else{- < 0 -}   uppers !! (-1 - lab))
-    where mainDiag = oneDiag a b (head uppers) (-1 : head lowers)
+                 else{- < 0 -}   uppers !! (-1 - lab)))
+    where mainDiag = oneDiag a b (maybe (error "head: empty list") NE.head (NE.nonEmpty uppers)) (-1 : maybe (error "head: empty list") NE.head (NE.nonEmpty lowers))
           uppers = eachDiag a b (mainDiag : uppers) -- upper diagonals
           lowers = eachDiag b a (mainDiag : lowers) -- lower diagonals
           eachDiag a [] diags = []
           eachDiag a (bch:bs) (lastDiag:diags) = oneDiag a bs nextDiag lastDiag : eachDiag a bs diags
-              where nextDiag = head (tail diags)
+              where nextDiag = maybe (error "head: empty list") NE.head (NE.nonEmpty (maybe (error "tail: empty list") NE.tail (NE.nonEmpty diags)))
           eachDiag _ _ _ = error "eachDiag: unexpected arguments"
           oneDiag a b diagAbove diagBelow = thisdiag
               where doDiag [] b nw n w = []
                     doDiag a [] nw n w = []
-                    doDiag (ach:as) (bch:bs) nw n w = me : doDiag as bs me (tail n) (tail w)
-                        where me = if ach == bch then nw else 1 + min3 (head w) nw (head n)
-                    firstelt = 1 + head diagBelow
-                    thisdiag = firstelt : doDiag a b firstelt diagAbove (tail diagBelow)
+                    doDiag (ach:as) (bch:bs) nw n w = me : doDiag as bs me (maybe (error "tail: empty list") NE.tail (NE.nonEmpty n)) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty w))
+                        where me = if ach == bch then nw else 1 + min3 (maybe (error "head: empty list") NE.head (NE.nonEmpty w)) nw (maybe (error "head: empty list") NE.head (NE.nonEmpty n))
+                    firstelt = 1 + maybe (error "head: empty list") NE.head (NE.nonEmpty diagBelow)
+                    thisdiag = firstelt : doDiag a b firstelt diagAbove (maybe (error "tail: empty list") NE.tail (NE.nonEmpty diagBelow))
           lab = length a - length b
           min3 x y z = if x < y then x else min y z
 
@@ -692,7 +692,7 @@ checkShebang params (T_Script _ (T_Literal id sb) _) = execWriter $ do
     unless (null sb) $ do
         unless ("/" `isPrefixOf` sb) $
             err id 2239 "Ensure the shebang uses an absolute path to the interpreter."
-        when ("/" `isSuffixOf` head (words sb)) $
+        when ("/" `isSuffixOf` maybe (error "head: empty list") NE.head (NE.nonEmpty (words sb))) $
             err id 2246 "This shebang specifies a directory. Ensure the interpreter is a file."
 checkShebang _ _ = error "checkShebang: unexpected arguments"
 
@@ -775,7 +775,7 @@ prop_checkFindExec6 = verify checkFindExec "find / -type d -execdir rm *.jpg \\;
 checkFindExec _ cmd@(T_SimpleCommand _ _ t@(h:r)) | cmd `isCommand` "find" = do
     c <- broken r False
     when c $
-        let wordId = getId $ last t in
+        let wordId = getId $ maybe (error "last: empty list") NE.last (NE.nonEmpty t) in
             err wordId 2067 "Missing ';' or + terminating -exec. You can't use |/||/&&, and ';' has to be a separate, quoted argument."
 
   where
@@ -1055,7 +1055,7 @@ checkStderrRedirect params redir@(T_Redirecting _ [
   where
     usesOutput t =
         case t of
-            (T_Pipeline _ _ list) -> length list > 1 && not (isParentOf (parentMap params) (last list) redir)
+            (T_Pipeline _ _ list) -> length list > 1 && not (isParentOf (parentMap params) (maybe (Prelude.error "last: empty list") NE.last (NE.nonEmpty list)) redir)
             T_ProcSub {} -> True
             T_DollarExpansion {} -> True
             T_Backticked {} -> True
@@ -3079,7 +3079,7 @@ checkMultipleAppends params t =
             "Consider using { cmd1; cmd2; } >> file instead of individual redirects."
     checkGroup _ = return ()
     getTarget (T_Annotation _ _ t) = getTarget t
-    getTarget (T_Pipeline _ _ args@(_:_)) = getTarget (last args)
+    getTarget (T_Pipeline _ _ args@(_:_)) = getTarget (maybe (error "last: empty list") NE.last (NE.nonEmpty args))
     getTarget (T_Redirecting id list _) = do
         file <- mapMaybe getAppend list !!! 0
         return (file, id)
@@ -3134,7 +3134,7 @@ checkShouldUseGrepQ params t =
     getFinalGrep t = do
         cmds <- getPipeline t
         guard . not . null $ cmds
-        name <- getCommandBasename $ last cmds
+        name <- getCommandBasename $ maybe (error "last: empty list") NE.last (NE.nonEmpty cmds)
         guard . isGrep $ name
         return name
     getPipeline t =
@@ -3354,7 +3354,7 @@ prop_checkTrailingBracket4 = verifyNot checkTrailingBracket "run [ foo ]"
 prop_checkTrailingBracket5 = verifyNot checkTrailingBracket "run bar ']'"
 checkTrailingBracket _ token =
     case token of
-        T_SimpleCommand _ _ tokens@(_:_) -> check (last tokens) token
+        T_SimpleCommand _ _ tokens@(_:_) -> check (maybe (error "last: empty list") NE.last (NE.nonEmpty tokens)) token
         _ -> return ()
   where
     check (T_NormalWord id [T_Literal _ str]) command
@@ -4367,7 +4367,7 @@ checkBadTestAndOr params t =
         case t of
             T_AndIf _ _ rhs -> checkAnds id rhs
             T_OrIf _ _ rhs -> checkAnds id rhs
-            T_Pipeline _ _ list | not (null list) -> checkAnds id (last list)
+            T_Pipeline _ _ list | not (null list) -> checkAnds id (maybe (error "last: empty list") NE.last (NE.nonEmpty list))
             cmd -> when (isTestCommand cmd) $
                 errWithFix id 2265 "Use && for logical AND. Single & will background and return true." $
                     (fixWith [replaceEnd id params 0 "&"])
@@ -4954,7 +4954,7 @@ checkExtraMaskedReturns params t =
             _ -> return ()
 
     allButLastSimpleCommands cmds =
-        if null simpleCommands then [] else init simpleCommands
+        if null simpleCommands then [] else maybe (error "init: empty list") NE.init (NE.nonEmpty simpleCommands)
       where
         simpleCommands = filter containsSimpleCommand cmds
 
@@ -5223,7 +5223,7 @@ checkExpansionWithRedirection params t =
   where
     check id pipe =
         case pipe of
-            (T_Pipeline _ _ t@(_:_)) -> checkCmd id (last t)
+            (T_Pipeline _ _ t@(_:_)) -> checkCmd id (maybe (error "last: empty list") NE.last (NE.nonEmpty t))
             _ -> return ()
 
     checkCmd captureId (T_Redirecting _ redirs _) = foldr (walk captureId) (return ()) redirs

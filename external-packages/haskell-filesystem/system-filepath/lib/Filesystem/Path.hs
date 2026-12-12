@@ -64,6 +64,7 @@ import qualified Data.Monoid as M
 import qualified Data.Text as T
 
 import           Filesystem.Path.Internal
+import qualified Data.List.NonEmpty as NE
 
 instance Sem.Semigroup FilePath where
   (<>) = append
@@ -319,7 +320,7 @@ splitDirectories p = rootName ++ dirNames ++ fileName where
 extension :: FilePath -> Maybe T.Text
 extension p = case extensions p of
   [] -> Nothing
-  es -> Just (last es)
+  es -> Just (maybe (error "last: empty list") NE.last (NE.nonEmpty es))
 
 -- | Get a 'FilePath'&#x2019;s full extension list.
 extensions :: FilePath -> [T.Text]
@@ -375,7 +376,7 @@ splitExtensions p = (dropExtensions p, extensions p)
 safeInit :: [a] -> [a]
 safeInit xs = case xs of
   [] -> []
-  _ -> init xs
+  _ -> maybe (error "init: empty list") NE.init (NE.nonEmpty xs)
 
 safeHead :: [a] -> Maybe a
 safeHead [] = Nothing

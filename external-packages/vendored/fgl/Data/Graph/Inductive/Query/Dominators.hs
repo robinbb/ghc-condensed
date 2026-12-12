@@ -12,12 +12,12 @@ module Data.Graph.Inductive.Query.Dominators (
     iDom
 ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, maybe)
 
-import Data.List (concatMap, filter, foldl1, map, repeat, tail, zip, (++))
+import Data.List (concatMap, filter, foldl1, map, repeat, zip, (++))
 import Data.Tuple (snd)
 import Data.Bool (otherwise)
-import Data.Function (const, ($))
+import Data.Function (const)
 import Data.Functor (Functor(fmap))
 import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
@@ -32,6 +32,7 @@ import qualified Data.IntMap                    as I
 import           Data.Maybe (mapMaybe)
 import           Data.Tree                      (Tree (..))
 import qualified Data.Tree                      as T
+import qualified Data.List.NonEmpty as NE
 
 -- | return immediate dominators for each reachable node of a graph, given a root
 iDom :: (Graph gr) => gr a b -> Node -> [(Node,Node)]
@@ -72,7 +73,7 @@ idomWork g root =
         -- relabel the tree so that paths from the root have increasing nodes
         (s, ntree) = numberTree 0 tree
         -- the approximation iDom0 just maps each node to its parent
-        iD0 = array (1, s-1) (tail $ treeEdges (-1) ntree)
+        iD0 = array (1, s-1) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty (treeEdges (-1) ntree)))
         -- fromNode translates graph nodes to relabeled (internal) nodes
         fromNode = I.unionWith const (I.fromList (zip (T.flatten tree) (T.flatten ntree))) (I.fromList (zip nds (repeat (-1))))
         -- toNode translates internal nodes to graph nodes

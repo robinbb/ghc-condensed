@@ -21,6 +21,7 @@ module Main
 ) where
 
 import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 
 import Aws
 import Aws.Core
@@ -55,7 +56,7 @@ import Utils
 main :: IO ()
 main = do
     args <- getArgs
-    runMain args $ map (second tail . span (/= '=')) args
+    runMain args $ map (second (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) . span (/= '=')) args
   where
     runMain :: [String] -> [(String,String)] -> IO ()
     runMain args _argsMap

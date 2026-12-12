@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP, ConstraintKinds, GeneralizedNewtypeDeriving #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 module General.Extra(
     getProcessorCount,
@@ -68,6 +67,7 @@ import Control.Monad
 import Control.Monad.ST
 import GHC.Conc(getNumProcessors)
 import GHC.Stack
+import qualified Data.List.NonEmpty as NE
 
 
 ---------------------------------------------------------------------
@@ -89,10 +89,10 @@ unconcat (a:as) bs = b1 : unconcat as b2
     where (b1,b2) = splitAt (length a) bs
 
 headErr :: [a] -> a
-headErr = head
+headErr = (maybe (error "head: empty list") NE.head . NE.nonEmpty)
 
 tailErr :: [a] -> [a]
-tailErr = tail
+tailErr = (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)
 
 
 ---------------------------------------------------------------------

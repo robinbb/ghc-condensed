@@ -4,6 +4,7 @@
 module Main (main) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Monad
 import Control.Monad.Catch
@@ -147,7 +148,7 @@ copyDirRecur'Spec =
 
 findFileSpec :: SpecWith (Path Abs Dir)
 findFileSpec = it "finds a file lazily" $ \dir -> do
-  let relFile = head (snd populatedDirTop)
+  let relFile = (maybe (error "head: empty list") NE.head . NE.nonEmpty) (snd populatedDirTop)
   found <- findFile (dir : undefined) relFile
   found `shouldBe` Just (dir </> relFile)
 

@@ -34,6 +34,7 @@ import Data.Char
 import Data.Ratio
 import Data.List (intercalate, isPrefixOf)
 import Control.Monad (when)
+import qualified Data.List.NonEmpty as NE
 
 -- import Debug.Trace (trace)
 
@@ -393,7 +394,7 @@ isPossiblyQvar c = isIdent (toLower c) || c == '.'
 matchChar :: Char -> String -> Lex a ()
 matchChar c msg = do
     s <- getInput
-    if null s || head s /= c then fail msg else discard 1
+    if null s || maybe (error "head: empty list") NE.head (NE.nonEmpty s) /= c then fail msg else discard 1
 
 -- The top-level lexer.
 -- We need to know whether we are at the beginning of the line to decide
@@ -1113,8 +1114,8 @@ lexConIdOrQual qual = do
 
           '#':cs
             | null cs ||
-              not (isHSymbol $ head cs) &&
-              not (isIdent $ head cs) && MagicHash `elem` exts -> do
+              not (isHSymbol $ maybe (error "head: empty list") NE.head (NE.nonEmpty cs)) &&
+              not (isIdent $ maybe (error "head: empty list") NE.head (NE.nonEmpty cs)) && MagicHash `elem` exts -> do
                 discard 1
                 case conid of
                  ConId con' -> return $ ConId $ con' ++ "#"

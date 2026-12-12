@@ -4,9 +4,8 @@ module CSVImport.ImportHelperTurtleTests where
 
 import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (init)
 import Data.Either (Either(Right))
 import Data.Function (($), (.))
 import Data.Semigroup (Semigroup((<>)))
@@ -21,6 +20,7 @@ import qualified Path
 import System.FilePath ((</>))
 import Test.HUnit
 import TestHelpers (defaultOpts, withTestDir)
+import qualified Data.List.NonEmpty as NE
 
 testIncludeYears :: Test
 testIncludeYears =
@@ -29,7 +29,7 @@ testIncludeYears =
         let txterr = "Some text without years"
         let expectederr = ["Unable to extract years from the following text:", txterr, "Errors:"]
         let actualerr = case lefts [includeYears' txterr] of
-              (errTxt : _) -> (init . T.lines) errTxt
+              (errTxt : _) -> ((maybe (error "init: empty list") NE.init . NE.nonEmpty) . T.lines) errTxt
               [] -> []
         assertEqual "Get a list of years from an include file - error case" expectederr actualerr
 

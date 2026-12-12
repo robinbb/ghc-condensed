@@ -60,6 +60,8 @@ import Data.Functor
 import Data.List.NonEmpty (NonEmpty (..))
 import Data.Set (Set)
 import qualified Data.Set as Set
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 {-
 ************************************************************************
@@ -1193,7 +1195,7 @@ mkTickish boxLabel countEntries topOnly pos fvs decl_path = do
         , tick_label = boxLabel
         }
 
-      cc_name | topOnly   = mkFastString $ head decl_path
+      cc_name | topOnly   = mkFastString $ NE.head (expectNonEmpty decl_path)
               | otherwise = mkFastString $ concat (intersperse "." decl_path)
 
   env <- getEnv

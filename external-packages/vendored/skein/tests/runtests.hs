@@ -1,5 +1,6 @@
 -- from base
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import Control.Applicative ((<$>))
 import Control.Monad (forM_, unless)
 import Data.Char (isNumber)
@@ -121,8 +122,8 @@ block x               = error $ "block: unknown block type " ++ x
 parseBlocks :: [String] -> [Block]
 parseBlocks [] = []
 parseBlocks (header:rest)
-    | last header /= ':' = error "parseBlocks: something went wrong"
-    | otherwise          = let (data_, rest') = span ((== ' ') . head) rest
+    | (maybe (error "last: empty list") NE.last . NE.nonEmpty) header /= ':' = error "parseBlocks: something went wrong"
+    | otherwise          = let (data_, rest') = span ((== ' ') . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) rest
                            in block header (parseData data_) : parseBlocks rest'
 
 parseData :: [String] -> B.ByteString

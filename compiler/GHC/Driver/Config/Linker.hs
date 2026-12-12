@@ -13,6 +13,8 @@ import GHC.Driver.Session
 import GHC.Settings
 
 import Data.List (isPrefixOf)
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 initFrameworkOpts :: DynFlags -> FrameworkOpts
 initFrameworkOpts dflags = FrameworkOpts
@@ -36,7 +38,7 @@ initLinkerConfig dflags =
     ld_prefix = fst . breakStartsWith "Undefined"
     undefined_found = not . null . snd . breakStartsWith "Undefined"
     ld_warn_break = breakStartsWith "ld: warning: symbol referencing errors"
-    ld_postfix = tail . snd . ld_warn_break
+    ld_postfix = (NE.tail . expectNonEmpty) . snd . ld_warn_break
     ld_warning_found = not . null . snd . ld_warn_break
 
     -- program and arguments

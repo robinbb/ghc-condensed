@@ -30,6 +30,7 @@ import Data.List (nub)
 import Data.Semigroup ( Semigroup(..) )
 import System.Directory
 import System.FilePath
+import qualified Data.List.NonEmpty as NE
 
 -- | Linker flags collected from units
 data UnitLinkOpts = UnitLinkOpts
@@ -85,7 +86,7 @@ collectLinkOpts namever ways mExecutableLinkMode ps = do
                                    case archives of
                                      [] -> throwGhcExceptionIO (ProgramError $ "Failed to find static archive of " ++ show l)
                                      -- prefer the "last" as is the canonical way for linker options
-                                     xs -> pure $ last xs
+                                     xs -> pure $ NE.last (expectNonEmpty xs)
         pure (staticLinkOpts ++ dynamicLinkOpts)
     | Just (FullyStatic, _, _) <- mExecutableLinkMode
     = pure . map ("-l" ++) . map ST.unpack . unitExtDepLibsStaticSys $ pc

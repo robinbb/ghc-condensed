@@ -7,9 +7,9 @@ module Graphics.Vty.Platform.Unix.Input.Classify
   )
 where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (concatMap, init, length, map, maximum, reverse, tail,
+import Data.List (concatMap, length, map, maximum, reverse, 
                   take)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (fst)
@@ -39,11 +39,12 @@ import Data.Word
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Char8 as BS8
 import Data.ByteString.Char8 (ByteString)
+import qualified Data.List.NonEmpty as NE
 
 compile :: ClassifyMap -> ByteString -> KClass
 compile table = cl' where
     -- take all prefixes and create a set of these
-    prefixSet = S.fromList $ concatMap (init . BS.inits . BS8.pack . fst) table
+    prefixSet = S.fromList $ concatMap ((maybe (error "init: empty list") NE.init . NE.nonEmpty) . BS.inits . BS8.pack . fst) table
     maxValidInputLength = maximum (map (length . fst) table)
     eventForInput = M.fromList $ map (first BS8.pack) table
     cl' inputBlock | BS8.null inputBlock = Prefix
@@ -61,7 +62,7 @@ compile table = cl' where
                 -- H: There will always be one match. The prefixSet
                 -- contains, by definition, all prefixes of an event.
                 False ->
-                    let inputPrefixes = reverse . take maxValidInputLength . tail . BS8.inits $ inputBlock
+                    let inputPrefixes = reverse . take maxValidInputLength . (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) . BS8.inits $ inputBlock
                     in case mapMaybe (\s -> (,) s `fmap` M.lookup s eventForInput) inputPrefixes of
                         (s,e) : _ -> Valid e (BS8.drop (BS8.length s) inputBlock)
                         -- neither a prefix or a full event.

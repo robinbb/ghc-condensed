@@ -2,9 +2,6 @@
 {-# OPTIONS_HADDOCK not-home #-}
 {-# OPTIONS_GHC -O2 #-} -- See Note [-O2 Prelude]
 
--- See Note [Proxies for partial list functions]
-{-# OPTIONS_GHC -Wno-x-partial #-}
-
 -- | Custom minimal GHC "Prelude"
 --
 -- This module serves as a replacement for the "Prelude" module
@@ -25,7 +22,7 @@ module GHC.Prelude.Basic
   , bit
   , shiftL, shiftR
   , setBit, clearBit
-  , head, tail, init, last, unzip
+  , unzip
 
   , strictGenericLength
   ) where
@@ -59,14 +56,22 @@ motivations stand behind the explicit import here:
     extensions.
 -}
 
-import qualified Prelude
+#if MIN_VERSION_base(4,23,0)
+import Prelude as X hiding ((<>), Applicative(..), Foldable(..), unzip)
+#else
+-- The bootstrap compiler's base still has the partial list functions, which
+-- no module of this compiler may see (DELETED-WARNINGS.md); this base has
+-- none, and hiding a name a module does not export is an error here.
 import Prelude as X hiding ((<>), Applicative(..), Foldable(..), head, tail, init, last, unzip)
+#endif
 import Control.Applicative (Applicative(..))
 import Data.Foldable as X (Foldable (elem, foldMap, foldl, foldl', foldr, length, null, product, sum))
 import Data.Foldable1 as X hiding (head, last)
 import qualified Data.List as List
 import qualified GHC.Data.List.NonEmpty as NE
+#if defined(DEBUG)
 import GHC.Stack.Types (HasCallStack)
+#endif
 
 import GHC.Bits as Bits hiding (bit, shiftL, shiftR, setBit, clearBit)
 
@@ -133,35 +138,6 @@ setBit = \ x i -> x Bits..|. bit i
 {-# INLINE clearBit #-}
 clearBit :: (Num a, Bits.Bits a) => a -> Int -> a
 clearBit = \ x i -> x Bits..&. Bits.complement (bit i)
-
-{- Note [Proxies for partial list functions]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Prelude.head, Prelude.tail, Prelude.init and Prelude.last
-have recently acquired {-# WARNING in "x-partial" #-},
-but the GHC codebase uses them fairly extensively and insists on building warning-free.
-Thus, instead of adding {-# OPTIONS_GHC -Wno-x-partial #-} to every module which
-employs them, we define warning-less proxies and export them from GHC.Prelude.
--}
-
--- See Note [Proxies for partial list functions]
-head :: HasCallStack => [a] -> a
-head = Prelude.head
-{-# INLINE head #-}
-
--- See Note [Proxies for partial list functions]
-tail :: HasCallStack => [a] -> [a]
-tail = Prelude.tail
-{-# INLINE tail #-}
-
--- See Note [Proxies for partial list functions]
-init :: HasCallStack => [a] -> [a]
-init = Prelude.init
-{-# INLINE init #-}
-
--- See Note [Proxies for partial list functions]
-last :: HasCallStack => [a] -> a
-last = Prelude.last
-{-# INLINE last #-}
 
 {- |
 The 'genericLength' function defined in base can't be specialised due to the

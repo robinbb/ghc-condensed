@@ -13,8 +13,8 @@
 {-# LANGUAGE BangPatterns #-}
 {-# OPTIONS_GHC -fexcess-precision #-}
 
-import Prelude (fromInteger, fromRational, negate)
-import Data.List (foldr, head, iterate, take)
+import Prelude (fromInteger, fromRational, negate, maybe, error)
+import Data.List (foldr, iterate, take)
 import Data.Bool (otherwise)
 import Data.Function (($), (.))
 import Data.Eq (Eq((/=), (==)))
@@ -30,9 +30,10 @@ import Control.Monad
 import System.Environment
 import System.IO.Unsafe (unsafePerformIO)
 import Text.Printf
+import qualified Data.List.NonEmpty as NE
 
 main = do
-    n <- getArgs >>= readIO . head
+    n <- getArgs >>= readIO . (maybe (error "head: empty list") NE.head . NE.nonEmpty)
     initialize
     offset_momentum
     energy 0 planets >>= printf "%.9f\n"

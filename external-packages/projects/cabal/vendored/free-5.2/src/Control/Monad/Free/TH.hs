@@ -33,10 +33,10 @@ module Control.Monad.Free.TH
    -- $examples
   ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
-import Data.List (any, concat, concatMap, elem, filter, foldl, foldr, init,
-                  last, length, map, notElem, null, reverse, unlines, (++))
+import Data.List (any, concat, concatMap, elem, filter, foldl, foldr, 
+                  length, map, notElem, null, reverse, unlines, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True), not, otherwise, (&&))
@@ -53,6 +53,7 @@ import Data.List ((\\), nub)
 import Language.Haskell.TH.Datatype.TyVarBndr
 import Language.Haskell.TH.Ppr (pprint)
 import Language.Haskell.TH.Syntax
+import qualified Data.List.NonEmpty as NE
 
 data Arg
   = Captured Type Exp
@@ -265,10 +266,10 @@ splitAppT ty = go ty ty []
 
 liftGadtC :: Name -> [BangType] -> Type -> Bool -> [TyVarBndrSpec] -> Cxt -> Type -> Q [Dec]
 liftGadtC cName fields resType typeSig ts cx f =
-  liftCon typeSig ts cx f nextTy (init tys) Nothing (NormalC cName fields)
+  liftCon typeSig ts cx f nextTy (maybe (error "init: empty list") NE.init (NE.nonEmpty tys)) Nothing (NormalC cName fields)
   where
     (_f, tys) = splitAppT resType
-    nextTy = last tys
+    nextTy = maybe (error "last: empty list") NE.last (NE.nonEmpty tys)
 
 melem :: Eq a => a -> Maybe [a] -> Bool
 melem _ Nothing   = True
@@ -290,10 +291,10 @@ liftDec :: Bool             -- ^ Include type signature?
         -> Q [Dec]
 liftDec typeSig onlyCons (DataD _ tyName tyVarBndrs _ cons _)
   | null tyVarBndrs = fail $ "Type constructor " ++ pprint tyName ++ " needs at least one type parameter"
-  | otherwise = concat <$> mapM (liftCon typeSig [] [] con nextTy (init tys) onlyCons) cons
+  | otherwise = concat <$> mapM (liftCon typeSig [] [] con nextTy (maybe (error "init: empty list") NE.init (NE.nonEmpty tys)) onlyCons) cons
     where
       tys     = map (VarT . tvName) tyVarBndrs
-      nextTy  = last tys
+      nextTy  = maybe (error "last: empty list") NE.last (NE.nonEmpty tys)
       con        = ConT tyName
 liftDec _ _ dec = fail $ unlines
   [ "failed to derive makeFree operations:"

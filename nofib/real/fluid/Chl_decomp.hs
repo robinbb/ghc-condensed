@@ -18,9 +18,9 @@ XZ, 24/10/91
 
 module Chl_decomp ( chl_factor ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (drop, filter, foldl, tail, zipWith, (++))
+import Data.List (drop, filter, foldl, zipWith, (++))
 import Data.Tuple (fst, snd)
 import Data.Bool (otherwise, (&&))
 import Data.Ord (Ord(max, (<), (<=)))
@@ -30,6 +30,7 @@ import Prelude (Float, Floating(sqrt), Fractional((/)), Num((+), (-)))
 import S_Array	-- not needed w/ proper module handling
 import Asb_routs
 import Data.Ix
+import qualified Data.List.NonEmpty as NE
 infix 1 =:
 (=:) a b = (a,b)
 
@@ -103,7 +104,7 @@ chl_factor init_L = foldl f init_L (range (s_bounds init_L))
 	step2 (old_diag,old_off_diag) =
 		(
 			s_listArray block_bnds (fst ass_res),
-			old_off_diag //^ (tail (snd ass_res))
+			old_off_diag //^ (maybe (error "tail: empty list") NE.tail (NE.nonEmpty (snd ass_res)))
 		)
 		where
 		ass_res =

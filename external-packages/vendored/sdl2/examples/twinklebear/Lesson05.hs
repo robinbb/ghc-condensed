@@ -6,7 +6,7 @@ module TwinkleBear.Lesson05 (main) where
 
 import Data.String (fromString)
 
-import Prelude hiding (init)
+import Prelude
 import Control.Applicative
 import Control.Monad
 import Data.Monoid

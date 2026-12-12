@@ -5,6 +5,7 @@
 module Heist.Common where
 
 import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
@@ -225,7 +226,7 @@ traversePath :: (Eq a, Hashable a)
 traversePath tm [] name = fmap (\a -> (a,[])) (Map.lookup [name] tm)
 traversePath tm path name =
     singleLookup tm path name `mplus`
-    traversePath tm (tail path) name
+    traversePath tm ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) path) name
 
 
 ------------------------------------------------------------------------------
@@ -274,7 +275,7 @@ loadTemplate templateRoot fname = do
     return $ map (fmap (\t -> (splitLocalPath $ BC.pack tName, t))) c
   where -- tName is path relative to the template root directory
     isHTMLTemplate = ".tpl"  `isSuffixOf` fname
-    correction = if last templateRoot == '/' then 0 else 1
+    correction = if (maybe (error "last: empty list") NE.last . NE.nonEmpty) templateRoot == '/' then 0 else 1
     extLen     = if isHTMLTemplate then 4 else 5
     tName = drop ((length templateRoot)+correction) $
             -- We're only dropping the template root, not the whole path

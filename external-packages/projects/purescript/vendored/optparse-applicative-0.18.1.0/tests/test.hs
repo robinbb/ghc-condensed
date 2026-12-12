@@ -5,6 +5,7 @@
 module Main where
 
 import qualified Examples.Hello as Hello
+import qualified Data.List.NonEmpty as NE
 import qualified Examples.Commands as Commands
 import qualified Examples.Cabal as Cabal
 import qualified Examples.Alternatives as Alternatives
@@ -173,7 +174,7 @@ prop_optional_requiring_parens = once $
       i = info (p <**> helper) briefDesc
       result = run i ["--help"]
   in assertError result $ \failure ->
-    let text = head . lines . fst $ renderFailure failure "test"
+    let text = (maybe (error "head: empty list") NE.head . NE.nonEmpty) . lines . fst $ renderFailure failure "test"
     in  "Usage: test [(-a|--a) (-b|--b)]" === text
 
 prop_optional_alt_requiring_parens :: Property
@@ -184,7 +185,7 @@ prop_optional_alt_requiring_parens = once $
       i = info (p <**> helper) briefDesc
       result = run i ["--help"]
   in assertError result $ \failure ->
-    let text = head . lines . fst $ renderFailure failure "test"
+    let text = (maybe (error "head: empty list") NE.head . NE.nonEmpty) . lines . fst $ renderFailure failure "test"
     in  "Usage: test [(-a|--a) | (-b|--b)]" === text
 
 prop_nested_optional_help :: Property
@@ -225,7 +226,7 @@ prop_long_equals_doesnt_do_shorts = once $
       i = info (p <**> helper) fullDesc
       result = execParserPure (prefs helpLongEquals) i ["--help"]
   in assertError result $ \failure ->
-    let text = head . lines . fst $ renderFailure failure "test"
+    let text = (maybe (error "head: empty list") NE.head . NE.nonEmpty) . lines . fst $ renderFailure failure "test"
     in  "Usage: test -i ARG" === text
 
 prop_nested_fun :: Property
@@ -240,7 +241,7 @@ prop_nested_fun = once $
       i = info (p <**> helper) briefDesc
       result = run i ["--help"]
   in assertError result $ \failure ->
-    let text = head . lines . fst $ renderFailure failure "test"
+    let text = (maybe (error "head: empty list") NE.head . NE.nonEmpty) . lines . fst $ renderFailure failure "test"
     in  "Usage: test (-a|--a A) [(-b|--b B) [-c|--c C]]" === text
 
 prop_nested_commands :: Property
@@ -476,7 +477,7 @@ prop_bind_usage = once $
       i = info (p <**> helper) briefDesc
       result = run i ["--help"]
   in assertError result $ \failure ->
-    let text = head . lines . fst $ renderFailure failure "test"
+    let text = (maybe (error "head: empty list") NE.head . NE.nonEmpty) . lines . fst $ renderFailure failure "test"
     in  "Usage: test [ARGS...]" === text
 
 prop_issue_19 :: Property
@@ -551,7 +552,7 @@ prop_error_context = once $
       result = run i ["--port", "foo", "--key", "291"]
   in assertError result $ \failure ->
       let (msg, _) = renderFailure failure "test"
-          errMsg   = head $ lines msg
+          errMsg   = (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ lines msg
       in  conjoin [ counterexample "no context in error message (option)" ("port" `isInfixOf` errMsg)
                   , counterexample "no context in error message (value)"  ("foo" `isInfixOf` errMsg)]
   where
@@ -624,7 +625,7 @@ prop_issue_47 = once $
       r = readerError "error message"
       result = run (info p idm) ["--test", "x"]
   in assertError result $ \failure ->
-    let text = head . lines . fst $ renderFailure failure "test"
+    let text = (maybe (error "head: empty list") NE.head . NE.nonEmpty) . lines . fst $ renderFailure failure "test"
     in  counterexample "no error message" ("error message" `isInfixOf` text)
 
 prop_long_help :: Property
@@ -717,7 +718,7 @@ prop_argument_error = once $
       p1 = argument r idm :: Parser Int
       i = info (p1 *> p1) idm
   in assertError (run i ["3", "4"]) $ \failure ->
-    let text = head . lines . fst $ renderFailure failure "test"
+    let text = (maybe (error "head: empty list") NE.head . NE.nonEmpty) . lines . fst $ renderFailure failure "test"
     in  "3 /= 42" === text
 
 prop_reader_error_mplus :: Property
@@ -727,7 +728,7 @@ prop_reader_error_mplus = once $
       p1 = argument r idm :: Parser Int
       i = info p1 idm
   in assertError (run i ["foo"]) $ \failure ->
-    let text = head . lines . fst $ renderFailure failure "test"
+    let text = (maybe (error "head: empty list") NE.head . NE.nonEmpty) . lines . fst $ renderFailure failure "test"
     in  "foo /= 42" === text
 
 prop_missing_flags_described :: Property
@@ -739,7 +740,7 @@ prop_missing_flags_described = once $
        <*> optional (option str (short 'c'))
       i = info p idm
   in assertError (run i ["-b", "3"]) $ \failure ->
-    let text = head . lines . fst $ renderFailure failure "test"
+    let text = (maybe (error "head: empty list") NE.head . NE.nonEmpty) . lines . fst $ renderFailure failure "test"
     in  "Missing: -a ARG" === text
 
 prop_many_missing_flags_described :: Property
@@ -750,7 +751,7 @@ prop_many_missing_flags_described = once $
         <*> option str (short 'b')
       i = info p idm
   in assertError (run i []) $ \failure ->
-    let text = head . lines . fst $ renderFailure failure "test"
+    let text = (maybe (error "head: empty list") NE.head . NE.nonEmpty) . lines . fst $ renderFailure failure "test"
     in  "Missing: -a ARG -b ARG" === text
 
 prop_alt_missing_flags_described :: Property
@@ -759,7 +760,7 @@ prop_alt_missing_flags_described = once $
       p = option str (short 'a') <|> option str (short 'b')
       i = info p idm
   in assertError (run i []) $ \failure ->
-    let text = head . lines . fst $ renderFailure failure "test"
+    let text = (maybe (error "head: empty list") NE.head . NE.nonEmpty) . lines . fst $ renderFailure failure "test"
     in  "Missing: (-a ARG | -b ARG)" === text
 
 prop_missing_option_parameter_err :: Property
@@ -768,7 +769,7 @@ prop_missing_option_parameter_err = once $
       p = option str (short 'a')
       i = info p idm
   in assertError (run i ["-a"]) $ \failure ->
-    let text = head . lines . fst $ renderFailure failure "test"
+    let text = (maybe (error "head: empty list") NE.head . NE.nonEmpty) . lines . fst $ renderFailure failure "test"
     in  "The option `-a` expects an argument." === text
 
 prop_many_pairs_success :: Property

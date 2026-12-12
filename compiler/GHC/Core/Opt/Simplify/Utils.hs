@@ -43,8 +43,7 @@ module GHC.Core.Opt.Simplify.Utils (
         isExitJoinId
     ) where
 
-import GHC.Prelude hiding (head, init, last, tail)
-import qualified GHC.Prelude as Partial (head)
+import GHC.Prelude
 
 import GHC.Core
 import GHC.Types.Literal ( isLitRubbish )
@@ -91,6 +90,7 @@ import Control.Monad    ( guard, when )
 import Data.List        ( sortBy )
 import Data.Maybe
 import Data.Graph
+import qualified Data.List.NonEmpty as NE
 
 {- *********************************************************************
 *                                                                      *
@@ -478,7 +478,7 @@ mkRhsStop ty is_rec bndr_dmd = Stop ty (RhsCtxt is_rec) (subDemandIfEvaluated bn
 mkLazyArgStop :: OutType -> ArgInfo -> SimplCont
 mkLazyArgStop ty fun_info = Stop ty (lazyArgContext fun_info) arg_sd
   where
-    arg_sd = subDemandIfEvaluated (Partial.head (ai_dmds fun_info))
+    arg_sd = subDemandIfEvaluated (NE.head (expectNonEmpty (ai_dmds fun_info)))
 
 -------------------
 contIsRhs :: SimplCont -> Maybe RecFlag
@@ -669,7 +669,7 @@ contEvalContext bndrs cont = go cont
                                               , text "cont:"  <+> ppr cont ])
                                       topSubDmd
 
-    go (StrictArg{sc_fun=fun_info}) = subDemandIfEvaluated (Partial.head (ai_dmds fun_info))
+    go (StrictArg{sc_fun=fun_info}) = subDemandIfEvaluated (NE.head (expectNonEmpty (ai_dmds fun_info)))
     go (StrictBind{sc_bndr=bndr})   = subDemandIfEvaluated (idDemandInfo bndr)
     go (Select{})                   = topSubDmd
     -- Perhaps reconstruct the demand on the scrutinee by looking at field

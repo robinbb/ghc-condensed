@@ -1,13 +1,12 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE OverloadedStrings          #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 module T17722B (setHelper) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (head, length, unwords)
+import Data.List (length, unwords)
 import Data.Maybe (Maybe)
 import Data.Bool (otherwise)
 import Data.Function (($), (.))
@@ -29,6 +28,7 @@ import qualified Data.Sequence
 import qualified Data.Text
 
 import T17722A
+import qualified Data.List.NonEmpty as NE
 
 data Expr s a
   = App (Expr s a) (Expr s a)
@@ -77,11 +77,11 @@ setHelper size toSet (Decoder extractIn expectedIn) = Decoder extractOut expecte
             duplicates = vList Data.List.\\ Data.Foldable.toList vSet
             err | length duplicates == 1 =
                      "One duplicate element in the list: "
-                     <> (Data.Text.pack $ show $ head duplicates)
+                     <> (Data.Text.pack $ show $ maybe (error "head: empty list") NE.head (NE.nonEmpty duplicates))
                 | otherwise              = Data.Text.pack $ unwords
                      [ show $ length duplicates
                      , "duplicates were found in the list, including"
-                     , show $ head duplicates
+                     , show $ maybe (error "head: empty list") NE.head (NE.nonEmpty duplicates)
                      ]
         Failure f -> Failure f
     extractOut expr = typeError expectedOut expr

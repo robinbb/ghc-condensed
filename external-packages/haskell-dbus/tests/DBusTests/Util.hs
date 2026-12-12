@@ -44,9 +44,9 @@ module DBusTests.Util
     , DBusTests.Util.requireRight
     ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (head, map, null, or, (++))
+import Data.List (map, null, or, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(True), (&&), (||))
@@ -86,6 +86,7 @@ import qualified System.Posix as Posix
 
 import DBus
 import DBus.Internal.Types
+import qualified Data.List.NonEmpty as NE
 
 assertVariant :: (Eq a, Show a, IsVariant a) => Type -> a -> Test.Tasty.HUnit.Assertion
 assertVariant t a = do
@@ -162,7 +163,7 @@ listenRandomIPv4 = do
             , NS.addrSocketType = NS.Stream
             }
     hostAddr <- liftIO $ NS.getAddrInfo (Just hints) (Just "127.0.0.1") Nothing
-    let sockAddr = NS.addrAddress $ head hostAddr
+    let sockAddr = NS.addrAddress $ maybe (error "head: empty list") NE.head (NE.nonEmpty hostAddr)
 
     (key, sock) <- allocate
         (NS.socket NS.AF_INET NS.Stream NS.defaultProtocol)

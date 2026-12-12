@@ -11,7 +11,7 @@ module BenchIndices (benchIndices) where
 import           Data.Maybe                            (listToMaybe)
 import           Data.Monoid
 import           Test.Tasty.Bench
-import           Prelude                               hiding (words, head, tail)
+import           Prelude                               hiding (words)
 import           Data.Word                             (Word8)
 
 import qualified Data.ByteString                       as S

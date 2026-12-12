@@ -6,9 +6,9 @@
 module Build.Version where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (concat, drop, init, null, takeWhile, unlines, words, (++),
+import Data.List (concat, drop, null, takeWhile, unlines, words, (++),
                   (!!))
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool)
@@ -28,6 +28,7 @@ import Utility.OsPath
 import Utility.FileSystemEncoding
 import Utility.Process
 import qualified Utility.FileIO as F
+import qualified Data.List.NonEmpty as NE
 
 type Version = String
 
@@ -66,7 +67,7 @@ getChangelogVersion = do
 	let verline = takeWhile (/= '\n') changelog
 	return $ middle (words verline !! 1)
   where
-	middle = drop 1 . init
+	middle = drop 1 . (maybe (error "init: empty list") NE.init . NE.nonEmpty)
 
 writeVersion :: Version -> IO ()
 writeVersion ver = catchMaybeIO (F.readFile' f) >>= \case

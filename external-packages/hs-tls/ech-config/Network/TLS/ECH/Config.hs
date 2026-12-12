@@ -33,9 +33,9 @@ module Network.TLS.ECH.Config (
 ) where
 
 import Control.Monad ((>>))
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
-import Data.List (init, map, sum, takeWhile, (++))
+import Data.List (map, sum, takeWhile, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Function (id, ($), (.))
 import Data.Functor ((<$>))
@@ -62,6 +62,7 @@ import Network.ByteOrder
 import System.FilePath (takeFileName)
 import System.IO.Unsafe (unsafePerformIO)
 import Text.Printf (printf)
+import qualified Data.List.NonEmpty as NE
 
 ----------------------------------------------------------------
 
@@ -205,7 +206,7 @@ data ECHConfigContents = ECHConfigContents
 
 instance Show ECHConfigContents where
     show ECHConfigContents{..} =
-        init (show key_config)
+        maybe (error "init: empty list") NE.init (NE.nonEmpty (show key_config))
             ++ ", "
             ++ show maximum_name_length
             ++ ", "

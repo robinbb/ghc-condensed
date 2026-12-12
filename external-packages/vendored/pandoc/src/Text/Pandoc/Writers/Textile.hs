@@ -15,8 +15,8 @@ Textile:  <http://thresholdstate.com/articles/4312/the-textile-reference-manual>
 module Text.Pandoc.Writers.Textile ( writeTextile ) where
 import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
-import Data.List (all, any, elem, init, length, lookup, map, null, reverse,
+import Prelude (fromInteger, fromRational, error)
+import Data.List (all, any, elem, length, lookup, map, null, reverse,
                   zip)
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
@@ -44,6 +44,7 @@ import Text.Pandoc.Shared
 import Text.Pandoc.Templates (renderTemplate)
 import Text.Pandoc.Writers.Shared
 import Text.Pandoc.XML (escapeStringForXML)
+import qualified Data.List.NonEmpty as NE
 
 data WriterState = WriterState {
     stNotes     :: [Text]        -- Footnotes
@@ -226,7 +227,7 @@ blockToTextile opts x@(BulletList items) = do
         modify $ \s -> s { stListLevel = stListLevel s <> "*" }
         level <- gets $ length . stListLevel
         contents <- mapM (listItemToTextile opts) items
-        modify $ \s -> s { stListLevel = init (stListLevel s) }
+        modify $ \s -> s { stListLevel = maybe (error "init: empty list") NE.init (NE.nonEmpty (stListLevel s)) }
         return $ vcat contents <> (if level > 1 then "" else "\n")
 
 blockToTextile opts x@(OrderedList attribs@(start, _, _) items) = do
@@ -244,7 +245,7 @@ blockToTextile opts x@(OrderedList attribs@(start, _, _) items) = do
                                            else Nothing }
         level <- gets $ length . stListLevel
         contents <- mapM (listItemToTextile opts) items
-        modify $ \s -> s { stListLevel = init (stListLevel s),
+        modify $ \s -> s { stListLevel = maybe (error "init: empty list") NE.init (NE.nonEmpty (stListLevel s)),
                            stStartNum = Nothing }
         return $ vcat contents <> (if level > 1 then "" else "\n")
 

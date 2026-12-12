@@ -44,6 +44,7 @@ module Graphics.Rendering.Chart.Plot.Bars(
 ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Arrow
 import Control.Lens
@@ -315,7 +316,7 @@ renderBars p vals vref0 r mapk = case _bars_settings_style p of
                 BarsStacked -> w
         BarsFixWidth width' -> width'
 
-    minKInterval = let diffs = zipWith (-) (tail mks) mks
+    minKInterval = let diffs = zipWith (-) ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) mks) mks
                    in if null diffs
                         then _bars_settings_singleton_width p
                         else minimum diffs

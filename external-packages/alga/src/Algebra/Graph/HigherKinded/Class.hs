@@ -54,7 +54,7 @@ module Algebra.Graph.HigherKinded.Class (
 
 import Data.Eq ((==))
 
-import Data.List (filter, init, last, map, null, zip, (++))
+import Data.List (filter, map, null, zip, (++))
 import Data.Either (Either(Left, Right), either)
 import Data.Tuple (uncurry)
 import Data.Bool (Bool, not, (||))
@@ -65,13 +65,14 @@ import Control.Applicative (Applicative(pure))
 import Data.Eq (Eq((/=)))
 import Data.Ord (Ord)
 import Data.Int (Int)
-import Prelude (Num(fromInteger))
+import Prelude (Num(fromInteger), maybe, error)
 
 import Control.Applicative (Alternative(empty, (<|>)))
 import Control.Monad (MonadPlus, mfilter)
 import Data.Tree (Forest, Tree (..))
 
 import qualified Algebra.Graph as G
+import qualified Data.List.NonEmpty as NE
 
 {-|
 The core type class for constructing algebraic graphs is defined by introducing
@@ -427,10 +428,10 @@ mesh xs  ys  = stars $  [ ((a1, b1), [(a1, b2), (a2, b1)]) | (a1, a2) <- ipxs, (
                      ++ [ ((lx,y1), [(lx,y2)]) | (y1,y2) <- ipys]
                      ++ [ ((x1,ly), [(x2,ly)]) | (x1,x2) <- ipxs]
   where
-    lx = last xs
-    ly = last ys
-    ipxs = init (pairs xs)
-    ipys = init (pairs ys)
+    lx = maybe (error "last: empty list") NE.last (NE.nonEmpty xs)
+    ly = maybe (error "last: empty list") NE.last (NE.nonEmpty ys)
+    ipxs = maybe (error "init: empty list") NE.init (NE.nonEmpty (pairs xs))
+    ipys = maybe (error "init: empty list") NE.init (NE.nonEmpty (pairs ys))
 
 -- | Construct a /torus graph/ from two lists of vertices.
 -- Complexity: /O(L1 * L2)/ time, memory and size, where /L1/ and /L2/ are the

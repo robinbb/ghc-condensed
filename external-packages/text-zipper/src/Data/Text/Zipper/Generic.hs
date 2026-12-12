@@ -5,7 +5,8 @@ module Data.Text.Zipper.Generic
 where
 
 import qualified Prelude
-import           Prelude hiding (drop, take, length, last, init, null, lines)
+import qualified Data.List.NonEmpty as NE
+import           Prelude hiding (drop, take, length, null, lines)
 import qualified Data.Text as T
 import qualified Data.Text.Zipper.Vector as V
 import qualified Data.Vector as V
@@ -28,8 +29,8 @@ instance GenericTextZipper [Char] where
   drop      = Prelude.drop
   take      = Prelude.take
   length    = Prelude.length
-  last      = Prelude.last
-  init      = Prelude.init
+  last      = (maybe (error "last: empty list") NE.last . NE.nonEmpty)
+  init      = (maybe (error "init: empty list") NE.init . NE.nonEmpty)
   null      = Prelude.null
   lines     = Prelude.lines
   toList    = id

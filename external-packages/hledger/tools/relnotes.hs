@@ -30,7 +30,6 @@ merge md-issue-refs
 
 -}
 
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 import Control.Exception.Backtrace (setBacktraceMechanismState, BacktraceMechanism(..))
 import Control.Monad

@@ -30,6 +30,7 @@ import Data.Char (isAlphaNum, isAscii, isSpace, isLetter, isPunctuation, chr, is
                   isHexDigit, digitToInt, isUpper, isLower, ord)
 import AsciiDoc.AST
 import AsciiDoc.Generic
+import qualified Data.List.NonEmpty as NE
 -- import Debug.Trace
 
 -- | Parse an AsciiDoc document into an AST.
@@ -1013,7 +1014,7 @@ toSourceLines = go 1
     case T.breakOnAll "<" t of
       [] -> (t, callouts)
       xs@(_:_) ->
-        let (t', rest) = last xs
+        let (t', rest) = maybe (error "last: empty list") NE.last (NE.nonEmpty xs)
             (ds, rest') = T.span (\c -> isDigit c || c == '.') (T.drop 1 rest)
          in if T.strip rest' == ">" && (T.all isDigit ds || ds == ".")
                then

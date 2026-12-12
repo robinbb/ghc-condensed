@@ -15,7 +15,7 @@ Generation of LALR parsing tables.
 > import Control.Monad ((>>=), (>>))
 > import Prelude (fromInteger)
 > import Control.Monad (return)
-> import Data.List (concat, drop, filter, foldl', foldr, head, last, length,
+> import Data.List (concat, drop, filter, foldl', foldr, length,
 >                   lookup, map, null, repeat, reverse, unzip, zip, zipWith,
 >                   (++), (!!))
 > import Data.Maybe (Maybe(Just, Nothing), maybe)
@@ -45,6 +45,7 @@ Generation of LALR parsing tables.
 > import Data.List (nub,groupBy,sortBy)
 > import Data.Function (on)
 > import Data.Maybe (listToMaybe, maybeToList)
+> import qualified Data.List.NonEmpty as NE
 
 > unionMap :: (Ord b) => (a -> Set b) -> Set a -> Set b
 > unionMap f = Set.foldr (Set.union . f) Set.empty
@@ -532,7 +533,7 @@ Generate the action table
 >       n_starts = length starts'
 >       isStartRule rule = rule < n_starts -- a bit hacky, but it'll do for now
 
->       term_lim = (head terms,last terms)
+>       term_lim = (maybe (error "head: empty list") NE.head (NE.nonEmpty terms),maybe (error "last: empty list") NE.last (NE.nonEmpty terms))
 >       actionTable = array (0,length sets-1)
 >             [ (set_no, accumArray res
 >                                LR'Fail term_lim

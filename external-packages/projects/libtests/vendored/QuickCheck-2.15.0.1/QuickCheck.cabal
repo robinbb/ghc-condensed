@@ -164,7 +164,6 @@ library
     cpp-options: -DNO_MONADFAIL
 
   if impl(ghc >= 9.8)
-    ghc-options: -Wno-x-partial
 
   -- Switch off most optional features on non-GHC systems.
   if !impl(ghc)
@@ -253,7 +252,6 @@ Test-Suite test-quickcheck-split
     main-is: Split.hs
     build-depends: base, QuickCheck
     if impl(ghc >= 9.8)
-      ghc-options: -Wno-x-partial
 
 Test-Suite test-quickcheck-strictness
     type: exitcode-stdio-1.0

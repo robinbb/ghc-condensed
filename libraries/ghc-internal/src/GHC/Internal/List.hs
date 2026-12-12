@@ -29,7 +29,7 @@ module GHC.Internal.List (
    -- * Other functions
    foldl1', concat, concatMap,
    map, (++), filter, lookup,
-   head, last, tail, init, uncons, unsnoc, (!?), (!!),
+   uncons, unsnoc, (!?), (!!),
    scanl, scanl1, scanl', scanr, scanr1,
    iterate, iterate', repeat, replicate, cycle,
    take, drop, splitAt, takeWhile, dropWhile, span, break, reverse,
@@ -66,43 +66,6 @@ infix  4 `elem`, `notElem`
 --------------------------------------------------------------
 -- List-manipulation functions
 --------------------------------------------------------------
-
--- | \(\mathcal{O}(1)\). Extract the first element of a list, which must be non-empty.
---
--- To disable the warning about partiality put @{-# OPTIONS_GHC -Wno-x-partial #-}@
--- at the top of the file. To disable it throughout a package put the same
--- options into @ghc-options@ section of Cabal file. To disable it in GHCi
--- put @:set -Wno-x-partial@ into @~/.ghci@ config file.
--- See also the [migration guide](https://github.com/haskell/core-libraries-committee/blob/main/guides/warning-for-head-and-tail.md).
---
--- ===== __Examples__
---
--- >>> head [1, 2, 3]
--- 1
---
--- >>> head [1..]
--- 1
---
--- >>> head []
--- *** Exception: Prelude.head: empty list
-head                    :: HasCallStack => [a] -> a
-head (x:_)              =  x
-head []                 =  badHead
-{-# NOINLINE [1] head #-}
-
-{-# WARNING in "x-partial" head "This is a partial function, it throws an error on empty lists. Use pattern matching, 'Data.List.uncons' or 'Data.Maybe.listToMaybe' instead. Consider refactoring to use \"Data.List.NonEmpty\"." #-}
-
-badHead :: HasCallStack => a
-badHead = errorEmptyList "head"
-
--- This rule is useful in cases like
---      head [y | (x,y) <- ps, x==t]
-{-# RULES
-"head/build"    forall (g::forall b. (a->b->b)->b->b) .
-                head (build g) = g (\x _ -> x) badHead
-"head/augment"  forall xs (g::forall b. (a->b->b) -> b -> b) .
-                head (augment g xs) = g (\x _ -> x) (head xs)
- #-}
 
 -- | \(\mathcal{O}(1)\). Decompose a list into its 'head' and 'tail'.
 --
@@ -166,95 +129,6 @@ unsnoc :: [a] -> Maybe ([a], a)
 -- Expressing the recursion via 'foldr' provides for list fusion.
 unsnoc = foldr (\x -> Just . maybe ([], x) (\(~(a, b)) -> (x : a, b))) Nothing
 {-# INLINABLE unsnoc #-}
-
--- | \(\mathcal{O}(1)\). Extract the elements after the head of a list, which
--- must be non-empty.
---
--- To disable the warning about partiality put @{-# OPTIONS_GHC -Wno-x-partial #-}@
--- at the top of the file. To disable it throughout a package put the same
--- options into @ghc-options@ section of Cabal file. To disable it in GHCi
--- put @:set -Wno-x-partial@ into @~/.ghci@ config file.
--- See also the [migration guide](https://github.com/haskell/core-libraries-committee/blob/main/guides/warning-for-head-and-tail.md).
---
--- ==== __Examples__
---
--- >>> tail [1, 2, 3]
--- [2,3]
---
--- >>> tail [1]
--- []
---
--- >>> tail []
--- *** Exception: Prelude.tail: empty list
-tail                    :: HasCallStack => [a] -> [a]
-tail (_:xs)             =  xs
-tail []                 =  errorEmptyList "tail"
-
-{-# WARNING in "x-partial" tail "This is a partial function, it throws an error on empty lists. Replace it with 'drop' 1, or use pattern matching or 'Data.List.uncons' instead. Consider refactoring to use \"Data.List.NonEmpty\"." #-}
-
--- | \(\mathcal{O}(n)\). Extract the last element of a list, which must be
--- finite and non-empty.
---
--- To disable the warning about partiality put
--- @{-# OPTIONS_GHC -Wno-x-partial #-}@
--- at the top of the file. To disable it throughout a package put the same
--- options into @ghc-options@ section of Cabal file. To disable it in GHCi
--- put @:set -Wno-x-partial@ into @~/.ghci@
--- config file. See also the
--- [migration guide](https://github.com/haskell/core-libraries-committee/blob/main/guides/warning-for-init-and-last.md).
---
--- ==== __Examples__
---
--- >>> last [1, 2, 3]
--- 3
---
--- >>> last [1..]
--- * Hangs forever *
---
--- >>> last []
--- *** Exception: Prelude.last: empty list
-last                    :: HasCallStack => [a] -> a
--- Use foldl to make last a good consumer.
--- This will compile to good code for the actual GHC.Internal.List.last.
--- (At least as long it is eta-expanded, otherwise it does not, #10260.)
-last xs = foldl (\_ x -> x) lastError xs
-{-# INLINE last #-}
--- The inline pragma is required to make GHC remember the implementation via
--- foldl.
-lastError :: HasCallStack => a
-lastError = errorEmptyList "last"
-
-{-# WARNING in "x-partial" last "This is a partial function, it throws an error on empty lists. Use 'Data.List.unsnoc' instead. Consider refactoring to use \"Data.List.NonEmpty\"." #-}
-
--- | \(\mathcal{O}(n)\). Return all the elements of a list except the last one.
--- The list must be non-empty.
---
--- To disable the warning about partiality put
--- @{-# OPTIONS_GHC -Wno-x-partial #-}@
--- at the top of the file. To disable it throughout a package put the same
--- options into @ghc-options@ section of Cabal file. To disable it in GHCi
--- put @:set -Wno-x-partial@ into  @~/.ghci@
--- config file. See also the
--- [migration guide](https://github.com/haskell/core-libraries-committee/blob/main/guides/warning-for-init-and-last.md).
---
--- ==== __Examples__
---
--- >>> init [1, 2, 3]
--- [1,2]
---
--- >>> init [1]
--- []
---
--- >>> init []
--- *** Exception: Prelude.init: empty list
-init                    :: HasCallStack => [a] -> [a]
--- eliminate repeated cases
-init []                 =  errorEmptyList "init"
-init (x:xs)             =  init' x xs
-  where init' _ []     = []
-        init' y (z:zs) = y : init' z zs
-
-{-# WARNING in "x-partial" init "This is a partial function, it throws an error on empty lists. Use 'Data.List.unsnoc' instead. Consider refactoring to use \"Data.List.NonEmpty\"." #-}
 
 -- | \(\mathcal{O}(1)\). Test whether a list is empty.
 --
@@ -558,7 +432,7 @@ scanl                   = scanlGo
 "scanl"  [~1] forall f a bs . scanl f a bs =
   build (\c n -> a `c` foldr (scanlFB f c) (constScanl n) bs a)
 "scanlList" [1] forall f (a::a) bs .
-    foldr (scanlFB f (:)) (constScanl []) bs a = tail (scanl f a bs)
+    foldr (scanlFB f (:)) (constScanl []) bs a = drop 1 (scanl f a bs)
  #-}
 
 {-# INLINE [0] scanlFB #-} -- See Note [Inline FB functions]
@@ -619,7 +493,7 @@ scanl' = scanlGo'
 "scanl'"  [~1] forall f a bs . scanl' f a bs =
   build (\c n -> a `seq` (a `c` foldr (scanlFB' f c) (flipSeq n) bs a))
 "scanlList'" [1] forall f a bs .
-    foldr (scanlFB' f (:)) (flipSeq []) bs a = tail (scanl' f a bs)
+    foldr (scanlFB' f (:)) (flipSeq []) bs a = drop 1 (scanl' f a bs)
  #-}
 
 {-# INLINE [0] scanlFB' #-} -- See Note [Inline FB functions]

@@ -9,9 +9,9 @@
 
 module Main (main) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (concat, elem, last, length, map, null, reverse, take,
+import Data.List (concat, elem, length, map, null, reverse, take,
                   unlines, unwords, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
@@ -52,6 +52,7 @@ import System.Exit           ( ExitCode(..), exitWith )
 import System.IO             ( stderr, Handle, IOMode(..), openFile, hClose, hPutStr, hPutStrLn
                              , hGetContents, hSetEncoding, utf8 )
 import qualified Data.Map    as Map
+import qualified Data.List.NonEmpty as NE
 
 -- We need to force every file we open to be read in
 -- as UTF8
@@ -462,7 +463,7 @@ templateDir :: IO FilePath -> [CLIFlags] -> IO FilePath
 templateDir def cli
   = case [ d | OptTemplateDir d <- cli ] of
       [] -> def
-      ds -> return (last ds)
+      ds -> return (maybe (error "last: empty list") NE.last (NE.nonEmpty ds))
 
 templateCppDefs :: Target -> Encoding -> UsesPreds -> [CLIFlags] -> [String]
 templateCppDefs target encoding usespreds cli =

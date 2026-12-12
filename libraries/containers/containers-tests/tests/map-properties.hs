@@ -52,6 +52,7 @@ import qualified Test.QuickCheck.Classes.Base as Laws
 import Utils.ArbitrarySetMap (mkArbMap, setFromList)
 import Utils.QuickCheck (NubSorted(..), NubSortedOnFst(..), SortedOnFst(..))
 import Utils.QuickCheckClasses (testLaws)
+import qualified Data.List.NonEmpty as NE
 
 default (Int)
 
@@ -1720,12 +1721,12 @@ prop_lookupGE k m = lookupGE k m == List.find ((>=k) . fst) (toList m)
 prop_findIndex :: [(Int, Int)] -> Property
 prop_findIndex ys = length ys > 0 ==>
   let m = fromList ys
-  in  findIndex (fst (head ys)) m `seq` True
+  in  findIndex (fst (maybe (error "head: empty list") NE.head (NE.nonEmpty ys))) m `seq` True
 
 prop_lookupIndex :: [(Int, Int)] -> Property
 prop_lookupIndex ys = length ys > 0 ==>
   let m = fromList ys
-  in  isJust (lookupIndex (fst (head ys)) m)
+  in  isJust (lookupIndex (fst (maybe (error "head: empty list") NE.head (NE.nonEmpty ys))) m)
 
 prop_findMin :: [(Int, Int)] -> Property
 prop_findMin ys = length ys > 0 ==>
@@ -1743,13 +1744,13 @@ prop_deleteMinModel :: [(Int, Int)] -> Property
 prop_deleteMinModel ys = length ys > 0 ==>
   let xs = List.nubBy ((==) `on` fst) ys
       m  = fromList xs
-  in  toAscList (deleteMin m) == tail (sort xs)
+  in  toAscList (deleteMin m) == maybe (error "tail: empty list") NE.tail (NE.nonEmpty (sort xs))
 
 prop_deleteMaxModel :: [(Int, Int)] -> Property
 prop_deleteMaxModel ys = length ys > 0 ==>
   let xs = List.nubBy ((==) `on` fst) ys
       m  = fromList xs
-  in  toAscList (deleteMax m) == init (sort xs)
+  in  toAscList (deleteMax m) == maybe (error "init: empty list") NE.init (NE.nonEmpty (sort xs))
 
 prop_filter :: Fun Int Bool -> [(Int, Int)] -> Property
 prop_filter p ys = length ys > 0 ==>

@@ -1,11 +1,10 @@
 {-# OPTIONS -fno-warn-redundant-constraints #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 module T3286 (train) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (head, map)
+import Data.List (map)
 import Data.Tuple (fst, snd)
 import Data.Function (flip, ($), (.))
 import Data.Eq (Eq((==)))
@@ -17,6 +16,7 @@ import Data.List (groupBy, foldl')
 import Data.Maybe (fromMaybe, fromJust)
 import Data.Function (on)
 import T3286b
+import qualified Data.List.NonEmpty as NE
 
 type Prob = LogFloat
 
@@ -45,7 +45,7 @@ train sample = model
         observations = learn_observations states sample
         observation_probs = fromMaybe (fill state_list []) . (flip M.lookup $
                             M.fromList $ map (\ (e, xs) -> (e, fill state_list xs)) $
-                                map (\ xs -> (fst $ head xs, map snd xs)) $
+                                map (\ xs -> (fst $ maybe (error "head: empty list") NE.head (NE.nonEmpty xs), map snd xs)) $
                                 groupBy     ((==) `on` fst)
                                             [(observation, (state, prob))
                                                 | ((observation, state), prob) <- M.toAscList observations])

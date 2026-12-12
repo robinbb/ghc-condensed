@@ -176,7 +176,6 @@ test-suite statistics-tests
   ghc-options:
     -Wall -threaded -rtsopts -fsimpl-tick-factor=500
   if impl(ghc >= 9.8)
-    ghc-options: -Wno-x-partial
   build-depends: base
                , statistics
                , dense-linear-algebra

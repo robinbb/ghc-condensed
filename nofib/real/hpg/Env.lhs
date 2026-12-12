@@ -34,9 +34,9 @@ The interface is as follows:
 >     push_lambda, pop_lambda, extend_type_env, extend_val_env, set_output
 >     ) where
 
-> import Prelude (fromInteger)
+> import Prelude (fromInteger, maybe)
 > import Prelude (error)
-> import Data.List (drop, head, iterate, length, map, sum, take, (++), (!!))
+> import Data.List (drop, iterate, length, map, sum, take, (++), (!!))
 > import Data.Tuple (fst, snd)
 > import Data.Bool (Bool(True))
 > import Data.Function (($), (.))
@@ -50,6 +50,7 @@ The interface is as follows:
 > import Config
 > import Types
 > import System.IO
+> import qualified Data.List.NonEmpty as NE
 
 \end{haskell}
 
@@ -303,7 +304,7 @@ an altered environment from which the data has been removed, if necessary.
 
 > get_type :: Type_name -> (Xcont Htype) -> Cont
 > get_type tn tc e@(MkEnv _ _ _ _ te _ _ _)
->     =  tc (head [t | (tn',t) <- te , tn == tn']) e
+>     =  tc (maybe (error "head: empty list") NE.head (NE.nonEmpty [t | (tn',t) <- te , tn == tn'])) e
 
 > get_output :: (Xcont Output) -> Cont
 > get_output oc e@(MkEnv _ _ _ _ _ _ _ op)  =  oc op e

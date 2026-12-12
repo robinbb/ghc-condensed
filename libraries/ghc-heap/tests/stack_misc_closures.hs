@@ -10,9 +10,9 @@ module Main where
 
 import Data.Eq ((==))
 import Control.Monad ((>>))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (head, last, length, map, null, (++))
+import Data.List (length, map, null, (++))
 import Data.Function (($), (.))
 import Control.Monad (Monad((>>=)), mapM, (=<<))
 import Control.Applicative (Applicative(pure))
@@ -33,6 +33,7 @@ import GHC.Stack.CloneStack (StackSnapshot (..))
 import System.Info
 import System.Mem
 import TestUtils
+import qualified Data.List.NonEmpty as NE
 
 foreign import prim "any_update_framezh" any_update_frame# :: SetupFunction
 
@@ -159,7 +160,7 @@ main = do
       RetSmall {..} -> do
         assertEqual (tipe info_tbl) RET_SMALL
         assertEqual (length stack_payload) 1
-        assertUnknownTypeWordSizedPrimitive 1 (head stack_payload)
+        assertUnknownTypeWordSizedPrimitive 1 (maybe (error "head: empty list") NE.head (NE.nonEmpty stack_payload))
       e -> error $ "Wrong closure type: " ++ show e
   traceM "Test 12"
   testSize any_ret_small_prim_frame# 2
@@ -169,7 +170,7 @@ main = do
       RetSmall {..} -> do
         assertEqual (tipe info_tbl) RET_SMALL
         assertEqual (length stack_payload) 1
-        assertConstrClosure 1 $ (stackFieldClosure . head) stack_payload
+        assertConstrClosure 1 $ (stackFieldClosure . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) stack_payload
       e -> error $ "Wrong closure type: " ++ show e
   traceM "Test 14"
   testSize any_ret_small_closure_frame# 2
@@ -314,11 +315,11 @@ main = do
         assertEqual (tipe (ssc_info nextChunk)) STACK
         assertEqual (ssc_stack_size nextChunk) 27
         assertEqual (length (ssc_stack nextChunk)) 2
-        case head (ssc_stack nextChunk) of
+        case maybe (error "head: empty list") NE.head (NE.nonEmpty (ssc_stack nextChunk)) of
           RetSmall {..} ->
             assertEqual (tipe info_tbl) RET_SMALL
           e -> error $ "Wrong closure type: " ++ show e
-        case last (ssc_stack nextChunk) of
+        case maybe (error "last: empty list") NE.last (NE.nonEmpty (ssc_stack nextChunk)) of
           StopFrame {..} ->
             assertEqual (tipe info_tbl) STOP_FRAME
           e -> error $ "Wrong closure type: " ++ show e
@@ -346,7 +347,7 @@ test setup assertion = do
     assert stack = do
       assertStackInvariants stack
       assertEqual (length stack) 2
-      assertion $ head stack
+      assertion $ maybe (error "head: empty list") NE.head (NE.nonEmpty stack)
 
 -- | Generate some bogus closures to give the GC work
 --
@@ -366,7 +367,7 @@ testSize :: HasCallStack => SetupFunction -> Int -> IO ()
 testSize setup expectedSize = do
   stackSnapshot <- getStackSnapshot setup
   stackClosure <- decodeStack stackSnapshot
-  assertEqual expectedSize $ (stackFrameSize . head . ssc_stack) stackClosure
+  assertEqual expectedSize $ (stackFrameSize . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . ssc_stack) stackClosure
 
 -- | Get a `StackSnapshot` from test setup
 --
@@ -413,7 +414,7 @@ assertFun01Closure w c =
 getWordFromConstr01 :: HasCallStack => Box -> IO Word
 getWordFromConstr01 c =
   getBoxedClosureData c >>= \case
-    ConstrClosure {..} -> pure $ head dataArgs
+    ConstrClosure {..} -> pure $ maybe (error "head: empty list") NE.head (NE.nonEmpty dataArgs)
     e -> error $ "Wrong closure type: " ++ show e
 
 getWordFromBlackhole :: HasCallStack => Box -> IO Word
@@ -422,7 +423,7 @@ getWordFromBlackhole c =
     BlackholeClosure {..} -> getWordFromConstr01 indirectee
     -- For test stability reasons: Expect that the blackhole might have been
     -- resolved.
-    ConstrClosure {..} -> pure $ head dataArgs
+    ConstrClosure {..} -> pure $ maybe (error "head: empty list") NE.head (NE.nonEmpty dataArgs)
     e -> error $ "Wrong closure type: " ++ show e
 
 assertUnknownTypeWordSizedPrimitive :: HasCallStack => Word -> StackField -> IO ()

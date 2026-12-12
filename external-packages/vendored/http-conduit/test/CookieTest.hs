@@ -3,6 +3,7 @@
 module CookieTest (cookieTest) where
 
 import Prelude hiding (exp)
+import qualified Data.List.NonEmpty as NE
 import Test.Hspec
 import qualified Data.ByteString as BS
 import Test.HUnit hiding (path)
@@ -343,22 +344,22 @@ testReceiveSetCookieNonMatchingDomain = assertEqual "Receiving cookie with non-m
 
 testReceiveSetCookieHostOnly :: IO ()
 testReceiveSetCookieHostOnly = assertBool "Checking host-only flag gets set" $
-  cookie_host_only $ head $ destroyCookieJar $ receiveSetCookie set_cookie default_request default_time True $ createCookieJar []
+  cookie_host_only $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ destroyCookieJar $ receiveSetCookie set_cookie default_request default_time True $ createCookieJar []
   where set_cookie = default_set_cookie {setCookieDomain = Nothing}
 
 testReceiveSetCookieHostOnlyNotSet :: IO ()
 testReceiveSetCookieHostOnlyNotSet = assertBool "Checking host-only flag doesn't get set" $
-  not $ cookie_host_only $ head $ destroyCookieJar $ receiveSetCookie set_cookie default_request default_time True $ createCookieJar []
+  not $ cookie_host_only $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ destroyCookieJar $ receiveSetCookie set_cookie default_request default_time True $ createCookieJar []
   where set_cookie = default_set_cookie {setCookieDomain = Just $ fromString "google.com"}
 
 testReceiveSetCookieHttpOnly :: IO ()
 testReceiveSetCookieHttpOnly = assertBool "Checking http-only flag gets set" $
-  cookie_http_only $ head $ destroyCookieJar $ receiveSetCookie set_cookie default_request default_time True $ createCookieJar []
+  cookie_http_only $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ destroyCookieJar $ receiveSetCookie set_cookie default_request default_time True $ createCookieJar []
   where set_cookie = default_set_cookie {setCookieHttpOnly = True}
 
 testReceiveSetCookieHttpOnlyNotSet :: IO ()
 testReceiveSetCookieHttpOnlyNotSet = assertBool "Checking http-only flag doesn't get set" $
-  not $ cookie_http_only $ head $ destroyCookieJar $ receiveSetCookie set_cookie default_request default_time True $ createCookieJar []
+  not $ cookie_http_only $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ destroyCookieJar $ receiveSetCookie set_cookie default_request default_time True $ createCookieJar []
   where set_cookie = default_set_cookie {setCookieHttpOnly = False}
 
 testReceiveSetCookieHttpOnlyDrop :: IO ()
@@ -368,67 +369,67 @@ testReceiveSetCookieHttpOnlyDrop = assertEqual "Checking non http request gets d
 
 testReceiveSetCookieName :: IO ()
 testReceiveSetCookieName = assertEqual "Name gets set correctly"
-  (fromString "name") (cookie_name $ head $ destroyCookieJar $ receiveSetCookie default_set_cookie default_request default_time True $ createCookieJar [])
+  (fromString "name") (cookie_name $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ destroyCookieJar $ receiveSetCookie default_set_cookie default_request default_time True $ createCookieJar [])
 
 testReceiveSetCookieValue :: IO ()
 testReceiveSetCookieValue = assertEqual "Value gets set correctly"
-  (fromString "value") (cookie_value $ head $ destroyCookieJar $ receiveSetCookie default_set_cookie default_request default_time True $ createCookieJar [])
+  (fromString "value") (cookie_value $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ destroyCookieJar $ receiveSetCookie default_set_cookie default_request default_time True $ createCookieJar [])
 
 testReceiveSetCookieExpiry :: IO ()
 testReceiveSetCookieExpiry = assertEqual "Expiry gets set correctly"
-  now_plus_diff_time (cookie_expiry_time $ head $ destroyCookieJar $ receiveSetCookie default_set_cookie default_request default_time True $ createCookieJar [])
+  now_plus_diff_time (cookie_expiry_time $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ destroyCookieJar $ receiveSetCookie default_set_cookie default_request default_time True $ createCookieJar [])
   where now_plus_diff_time = ((fromRational $ toRational default_diff_time) `addUTCTime` default_time)
 
 testReceiveSetCookieNoMaxAge :: IO ()
 testReceiveSetCookieNoMaxAge = assertEqual "Expiry is based on the given value"
-  default_time (cookie_expiry_time $ head $ destroyCookieJar $ receiveSetCookie cookie_without_max_age default_request default_time True $ createCookieJar [])
+  default_time (cookie_expiry_time $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ destroyCookieJar $ receiveSetCookie cookie_without_max_age default_request default_time True $ createCookieJar [])
   where cookie_without_max_age = default_set_cookie {setCookieMaxAge = Nothing}
 
 testReceiveSetCookieNoExpiry :: IO ()
 testReceiveSetCookieNoExpiry = assertEqual "Expiry is based on max age"
-  now_plus_diff_time (cookie_expiry_time $ head $ destroyCookieJar $ receiveSetCookie cookie_without_expiry default_request default_time True $ createCookieJar [])
+  now_plus_diff_time (cookie_expiry_time $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ destroyCookieJar $ receiveSetCookie cookie_without_expiry default_request default_time True $ createCookieJar [])
   where now_plus_diff_time = ((fromRational $ toRational default_diff_time) `addUTCTime` default_time)
         cookie_without_expiry = default_set_cookie {setCookieExpires = Nothing}
 
 testReceiveSetCookieNoExpiryNoMaxAge :: IO ()
 testReceiveSetCookieNoExpiryNoMaxAge = assertBool "Expiry is set to a future date" $
-  default_time < (cookie_expiry_time $ head $ destroyCookieJar $ receiveSetCookie basic_cookie default_request default_time True $ createCookieJar [])
+  default_time < (cookie_expiry_time $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ destroyCookieJar $ receiveSetCookie basic_cookie default_request default_time True $ createCookieJar [])
   where basic_cookie = default_set_cookie { setCookieExpires = Nothing, setCookieMaxAge = Nothing }
 
 testReceiveSetCookiePath :: IO ()
 testReceiveSetCookiePath = assertEqual "Path gets set correctly"
-  (fromString "/a/path") (cookie_path $ head $ destroyCookieJar $ receiveSetCookie set_cookie default_request default_time True $ createCookieJar [])
+  (fromString "/a/path") (cookie_path $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ destroyCookieJar $ receiveSetCookie set_cookie default_request default_time True $ createCookieJar [])
   where set_cookie = default_set_cookie {setCookiePath = Just $ fromString "/a/path"}
 
 testReceiveSetCookieNoPath :: IO ()
 testReceiveSetCookieNoPath = assertEqual "Path gets set correctly when nonexistent"
-  (fromString "/a/path/to") (cookie_path $ head $ destroyCookieJar $ receiveSetCookie set_cookie request default_time True $ createCookieJar [])
+  (fromString "/a/path/to") (cookie_path $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ destroyCookieJar $ receiveSetCookie set_cookie request default_time True $ createCookieJar [])
   where set_cookie = default_set_cookie {setCookiePath = Nothing}
         request = default_request {HC.path = fromString "/a/path/to/nowhere"}
 
 testReceiveSetCookieCreationTime :: IO ()
 testReceiveSetCookieCreationTime = assertEqual "Creation time gets set correctly"
-  now (cookie_creation_time $ head $ destroyCookieJar $ receiveSetCookie default_set_cookie default_request now True $ createCookieJar [])
+  now (cookie_creation_time $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ destroyCookieJar $ receiveSetCookie default_set_cookie default_request now True $ createCookieJar [])
   where now = UTCTime (ModifiedJulianDay 0) (secondsToDiffTime 1)
 
 testReceiveSetCookieAccessTime :: IO ()
 testReceiveSetCookieAccessTime = assertEqual "Last access time gets set correctly"
-  now (cookie_last_access_time $ head $ destroyCookieJar $ receiveSetCookie default_set_cookie default_request now True $ createCookieJar [])
+  now (cookie_last_access_time $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ destroyCookieJar $ receiveSetCookie default_set_cookie default_request now True $ createCookieJar [])
   where now = UTCTime (ModifiedJulianDay 0) (secondsToDiffTime 1)
 
 testReceiveSetCookiePersistent :: IO ()
 testReceiveSetCookiePersistent = assertBool "Persistent flag gets set correctly" $
-  cookie_persistent $ head $ destroyCookieJar $ receiveSetCookie set_cookie default_request default_time True $ createCookieJar []
+  cookie_persistent $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ destroyCookieJar $ receiveSetCookie set_cookie default_request default_time True $ createCookieJar []
   where set_cookie = default_set_cookie {setCookieExpires = Just default_time}
 
 testReceiveSetCookieSecure :: IO ()
 testReceiveSetCookieSecure = assertBool "Secure flag gets set correctly" $
-  cookie_secure_only $ head $ destroyCookieJar $ receiveSetCookie set_cookie default_request default_time True $ createCookieJar []
+  cookie_secure_only $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ destroyCookieJar $ receiveSetCookie set_cookie default_request default_time True $ createCookieJar []
   where set_cookie = default_set_cookie {setCookieSecure = True}
 
 testReceiveSetCookieMaxAge :: IO ()
 testReceiveSetCookieMaxAge = assertEqual "Max-Age gets set correctly"
-  total (cookie_expiry_time $ head $ destroyCookieJar $ receiveSetCookie set_cookie default_request now True $ createCookieJar [])
+  total (cookie_expiry_time $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ destroyCookieJar $ receiveSetCookie set_cookie default_request now True $ createCookieJar [])
   where set_cookie = default_set_cookie { setCookieExpires = Nothing
                                         , setCookieMaxAge = Just $ secondsToDiffTime 10
                                         }
@@ -437,7 +438,7 @@ testReceiveSetCookieMaxAge = assertEqual "Max-Age gets set correctly"
 
 testReceiveSetCookiePreferMaxAge :: IO ()
 testReceiveSetCookiePreferMaxAge = assertEqual "Max-Age is preferred over Expires"
-  total (cookie_expiry_time $ head $ destroyCookieJar $ receiveSetCookie set_cookie default_request now True $ createCookieJar [])
+  total (cookie_expiry_time $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ destroyCookieJar $ receiveSetCookie set_cookie default_request now True $ createCookieJar [])
   where set_cookie = default_set_cookie { setCookieExpires = Just exp
                                         , setCookieMaxAge = Just $ secondsToDiffTime 10
                                         }
@@ -447,7 +448,7 @@ testReceiveSetCookiePreferMaxAge = assertEqual "Max-Age is preferred over Expire
 
 testReceiveSetCookieExisting :: IO ()
 testReceiveSetCookieExisting = assertEqual "Existing cookie gets updated"
-  t (cookie_expiry_time $ head $ destroyCookieJar $ receiveSetCookie set_cookie default_request default_time True $ createCookieJar [default_cookie])
+  t (cookie_expiry_time $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ destroyCookieJar $ receiveSetCookie set_cookie default_request default_time True $ createCookieJar [default_cookie])
   where set_cookie = default_set_cookie { setCookieExpires = Just t
                                         , setCookieMaxAge = Nothing
                                         }
@@ -455,12 +456,12 @@ testReceiveSetCookieExisting = assertEqual "Existing cookie gets updated"
 
 testReceiveSetCookieExistingCreation :: IO ()
 testReceiveSetCookieExistingCreation = assertEqual "Creation time gets updated in existing cookie"
-  default_time (cookie_creation_time $ head $ destroyCookieJar $ receiveSetCookie default_set_cookie default_request now True $ createCookieJar [default_cookie])
+  default_time (cookie_creation_time $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ destroyCookieJar $ receiveSetCookie default_set_cookie default_request now True $ createCookieJar [default_cookie])
   where now = UTCTime (ModifiedJulianDay 10) (secondsToDiffTime 12)
 
 testReceiveSetCookieExistingHttpOnly :: IO ()
 testReceiveSetCookieExistingHttpOnly = assertEqual "Existing http-only cookie gets dropped"
-  default_time (cookie_expiry_time $ head $ destroyCookieJar $ receiveSetCookie default_set_cookie default_request default_time False $ createCookieJar [existing_cookie])
+  default_time (cookie_expiry_time $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ destroyCookieJar $ receiveSetCookie default_set_cookie default_request default_time False $ createCookieJar [existing_cookie])
   where existing_cookie = default_cookie {cookie_http_only = True}
 
 testMonoidPreferRecent :: IO ()
@@ -468,7 +469,7 @@ testMonoidPreferRecent = assertEqual "Monoid prefers more recent cookies"
   (cct $ createCookieJar [c2]) (cct $ createCookieJar [c1] `Data.Monoid.mappend` createCookieJar [c2])
   where c1 = default_cookie {cookie_creation_time = UTCTime (ModifiedJulianDay 0) (secondsToDiffTime 1)}
         c2 = default_cookie {cookie_creation_time = UTCTime (ModifiedJulianDay 0) (secondsToDiffTime 2)}
-        cct cj = cookie_creation_time $ head $ destroyCookieJar cj
+        cct cj = cookie_creation_time $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ destroyCookieJar cj
 
 ipParseTests :: Spec
 ipParseTests = do

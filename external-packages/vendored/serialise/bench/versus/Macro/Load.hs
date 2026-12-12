@@ -3,6 +3,7 @@
 module Macro.Load (readPkgIndex) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import Macro.Types
 import Macro.ReadShow ()
 
@@ -934,7 +935,7 @@ foldVersionRange' anyv this later earlier orLater orEarlier
 wildcardUpperBound :: Version -> Version
 wildcardUpperBound (Version lowerBound ts) = Version upperBound ts
   where
-    upperBound = init lowerBound ++ [last lowerBound + 1]
+    upperBound = (maybe (error "init: empty list") NE.init . NE.nonEmpty) lowerBound ++ [(maybe (error "last: empty list") NE.last . NE.nonEmpty) lowerBound + 1]
 
 asVersionIntervals :: VersionRange -> [VersionInterval]
 asVersionIntervals = versionIntervals . toVersionIntervals
@@ -983,7 +984,7 @@ invariant (VersionIntervals intervals) = all validInterval intervals
     adjacentIntervals :: [(VersionInterval, VersionInterval)]
     adjacentIntervals
       | null intervals = []
-      | otherwise      = zip intervals (tail intervals)
+      | otherwise      = zip intervals ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) intervals)
 
 checkInvariant :: VersionIntervals -> VersionIntervals
 checkInvariant is = assert (invariant is) is
@@ -1238,7 +1239,7 @@ classifyKnownExtension string@(c : _)
 knownExtensionTable :: Array Char [(String, KnownExtension)]
 knownExtensionTable =
   accumArray (flip (:)) [] ('A', 'Z')
-    [ (head str, (str, extension))
+    [ ((maybe (error "head: empty list") NE.head . NE.nonEmpty) str, (str, extension))
     | extension <- [toEnum 0 ..]
     , let str = show extension ]
 
@@ -1877,7 +1878,7 @@ peekField = liftM listToMaybe get
 -- Unconditionally discard the first field in our state.  Will error when it
 -- reaches end of file.  (Yes, that's evil.)
 skipField :: PM ()
-skipField = modify tail
+skipField = modify (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)
 
 parsePackageDescription :: String -> ParseResult GenericPackageDescription
 parsePackageDescription file = do
@@ -1901,7 +1902,7 @@ parsePackageDescription file = do
                    _ -> parseFail err
 
     let cabalVersionNeeded =
-          head $ [ minVersionBound versionRange
+          (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ [ minVersionBound versionRange
                  | Just versionRange <- [ simpleParse v
                                         | F _ "cabal-version" v <- fields0 ] ]
               ++ [Version [0] []]
@@ -1955,7 +1956,7 @@ parsePackageDescription file = do
   where
     oldSyntax = all isSimpleField
     reportTabsError tabs =
-        syntaxError (fst (head tabs)) $
+        syntaxError (fst ((maybe (error "head: empty list") NE.head . NE.nonEmpty) tabs)) $
           "Do not use tabs for indentation (use spaces instead)\n"
           ++ "  Tabs were used at (line,column): " ++ show tabs
 
@@ -2037,7 +2038,7 @@ parsePackageDescription file = do
           in
             hdr ++
            (if null libfs then []
-            else [Section (lineNo (head libfs)) "library" "" (deps ++ libfs)])
+            else [Section (lineNo ((maybe (error "head: empty list") NE.head . NE.nonEmpty) libfs)) "library" "" (deps ++ libfs)])
             ++ exes
       | otherwise = fs
 
@@ -2272,7 +2273,7 @@ parsePackageDescription file = do
 
     -- Note: we don't parse the "executable" field here, hence the tail hack.
     parseExeFields :: [Field] -> PM Executable
-    parseExeFields = lift . parseFields (tail executableFieldDescrs)
+    parseExeFields = lift . parseFields ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) executableFieldDescrs)
                                         storeXFieldsExe emptyExecutable
 
     parseTestFields :: LineNo -> [Field] -> PM TestSuite

@@ -35,7 +35,7 @@ import Control.Foldl.Internal (Maybe'(..), strict, Either'(..), hush)
 import Data.ByteString (ByteString)
 import Data.Word (Word8)
 import Prelude hiding (
-    head, last, null, length, any, all, maximum, minimum, elem, notElem )
+    null, length, any, all, maximum, minimum, elem, notElem )
 
 import qualified Control.Foldl
 import qualified Control.Foldl.Internal

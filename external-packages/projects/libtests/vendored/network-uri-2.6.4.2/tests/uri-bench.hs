@@ -18,6 +18,7 @@
 module Main where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Network.URI
     ( parseURI
@@ -34,8 +35,8 @@ import Control.DeepSeq
 main = defaultMain [
     let Just !u = force (parseURI "http://ezample.org/foo/bar/baz//wimple/dimple/simple") in
     bgroup "pathSegments" [
-       bench "head" $ nf head (pathSegments u)
-     , bench "tail" $ nf tail (pathSegments u)
+       bench "head" $ nf (maybe (error "head: empty list") NE.head . NE.nonEmpty) (pathSegments u)
+     , bench "tail" $ nf (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) (pathSegments u)
     ]
   , bgroup "relativeFrom" [
       let Just !u1 = force (parseURI "http://ex.it/foo/bar/baz/bop") in

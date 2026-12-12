@@ -5,6 +5,7 @@
 module Utilities where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Test.QuickCheck
 
@@ -241,10 +242,10 @@ generate n f = [f i | i <- [0 .. n-1]]
 generateM n f = sequence [f i | i <- [0 .. n-1]]
 slice i n xs = take n (drop i xs)
 backpermute xs is = map (xs!!) is
-prescanl f z = init . scanl f z
-postscanl f z = tail . scanl f z
-prescanr f z = tail . scanr f z
-postscanr f z = init . scanr f z
+prescanl f z = (maybe (error "init: empty list") NE.init . NE.nonEmpty) . scanl f z
+postscanl f z = (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) . scanl f z
+prescanr f z = (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) . scanr f z
+postscanr f z = (maybe (error "init: empty list") NE.init . NE.nonEmpty) . scanr f z
 
 accum :: (a -> b -> a) -> [a] -> [(Int,b)] -> [a]
 accum f xs ps = go xs ps' 0

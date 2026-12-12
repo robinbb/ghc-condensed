@@ -3,6 +3,7 @@
 module Tests.Bundle ( tests ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Boilerplater
 import Utilities hiding (limitUnfolds)
@@ -75,8 +76,8 @@ testPolymorphicFunctions _ = $(testProperties [
     prop_snoc      :: P (S.Bundle v a -> a -> S.Bundle v a) = S.snoc `eq` snoc
     prop_append    :: P (S.Bundle v a -> S.Bundle v a -> S.Bundle v a) = (S.++) `eq` (++)
 
-    prop_head      :: P (S.Bundle v a -> a) = not . S.null ===> S.head `eq` head
-    prop_last      :: P (S.Bundle v a -> a) = not . S.null ===> S.last `eq` last
+    prop_head      :: P (S.Bundle v a -> a) = not . S.null ===> S.head `eq` (maybe (error "head: empty list") NE.head . NE.nonEmpty)
+    prop_last      :: P (S.Bundle v a -> a) = not . S.null ===> S.last `eq` (maybe (error "last: empty list") NE.last . NE.nonEmpty)
     prop_index        = \xs ->
                         not (S.null xs) ==>
                         forAll (choose (0, S.length xs-1)) $ \i ->
@@ -91,8 +92,8 @@ testPolymorphicFunctions _ = $(testProperties [
       where
         prop :: P (Int -> Int -> S.Bundle v a -> S.Bundle v a) = S.slice `eq` slice
 
-    prop_tail :: P (S.Bundle v a -> S.Bundle v a) = not . S.null ===> S.tail `eq` tail
-    prop_init :: P (S.Bundle v a -> S.Bundle v a) = not . S.null ===> S.init `eq` init
+    prop_tail :: P (S.Bundle v a -> S.Bundle v a) = not . S.null ===> S.tail `eq` (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)
+    prop_init :: P (S.Bundle v a -> S.Bundle v a) = not . S.null ===> S.init `eq` (maybe (error "init: empty list") NE.init . NE.nonEmpty)
     prop_take :: P (Int -> S.Bundle v a -> S.Bundle v a) = S.take `eq` take
     prop_drop :: P (Int -> S.Bundle v a -> S.Bundle v a) = S.drop `eq` drop
 

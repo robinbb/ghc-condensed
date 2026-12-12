@@ -2441,7 +2441,7 @@ mkDictErr ctxt orig_items@(item1 :| others)
        -- But we report only one of them (hence 'head') because they all
        -- have the same source-location origin, to try avoid a cascade
        -- of error from one location
-       ; err <- mk_dict_err ctxt (head (no_inst_items ++ overlap_items))
+       ; err <- mk_dict_err ctxt (NE.head (expectNonEmpty (no_inst_items ++ overlap_items)))
        ; return $ important ctxt err
        }
   where

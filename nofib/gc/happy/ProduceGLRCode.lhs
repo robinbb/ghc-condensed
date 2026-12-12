@@ -18,8 +18,8 @@ This module is designed as an extension to the Haskell parser generator Happy.
 > import Prelude (fromInteger)
 > import Control.Monad (return)
 > import Data.List (all, break, concat, concatMap, dropWhile, elem, filter,
->                   foldl, foldr, head, init, length, lines, lookup, map,
->                   maximum, notElem, null, replicate, reverse, span, tail,
+>                   foldl, foldr, length, lines, lookup, map,
+>                   maximum, notElem, null, replicate, reverse, span, 
 >                   take, takeWhile, unlines, unwords, zip, (++), (!!))
 > import Data.Maybe (Maybe(Just, Nothing), maybe)
 > import Data.Tuple (fst, snd)
@@ -40,6 +40,7 @@ This module is designed as an extension to the Haskell parser generator Happy.
 > import Data.Char ( isSpace )
 > import Data.List ( nub, (\\), sort )
 > import Data.Version ( showVersion )
+> import qualified Data.List.NonEmpty as NE
 
 %-----------------------------------------------------------------------------
 File and Function Names
@@ -222,7 +223,7 @@ the driver and data strs (large template).
 >	       , "top_symbol = " ++ prefix ++ start_prod
 >	       , unlines post
 >	       ]
->   start_prod = token_names g ! (let (_,_,i,_) = head $ starts g in i)
+>   start_prod = token_names g ! (let (_,_,i,_) = maybe (error "head: empty list") NE.head (NE.nonEmpty (starts g)) in i)
 >   use_filtering = case options of (_, UseFiltering,_) -> True
 >                                   _                   -> False
 
@@ -325,7 +326,7 @@ It also shares identical reduction values as CAFs
 >	                 -> "Reduce " ++ mkReds (r:rs)
 >       _ -> error "getTok: unexpected value"
 >    where
->     mkReds rs = "[" ++ tail (concat [ "," ++ mkRed r | LR'Reduce r _ <- rs ]) ++ "]"
+>     mkReds rs = "[" ++ maybe (error "tail: empty list") NE.tail (NE.nonEmpty (concat [ "," ++ mkRed r | LR'Reduce r _ <- rs ])) ++ "]"
 
 >   mkRed r = "red_" ++ show r
 >   mkReductions = [ mkRedDefn p | p@(_,(n,_,_,_)) <- zip [0..] $ productions g
@@ -547,7 +548,7 @@ Creates the appropriate semantic values.
 >      . str (nodes filter_opt)
 >    | (ty, c_name, mask, prod_info) <- sem_info
 >    , (ij, (pats,code), _) <- prod_info
->    , let indent c = init $ unlines $ map (replicate 2 '\t'++) $ lines c
+>    , let indent c = maybe (error "init: empty list") NE.init (NE.nonEmpty (unlines $ map (replicate 2 '\t'++) $ lines c))
 >    , let mcode = case monad_info of
 >                    Nothing -> code
 >                    Just (_,_,rtn) -> case code of

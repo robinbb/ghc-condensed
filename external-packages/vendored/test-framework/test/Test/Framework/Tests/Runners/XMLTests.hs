@@ -4,6 +4,7 @@ module Test.Framework.Tests.Runners.XMLTests (
   ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Test.Framework.Runners.Core ( RunTest(..), FinishedTest )
 import Test.Framework.Runners.XML.JUnitWriter ( RunDescription(..), morphFlatTestCase, serialize )
@@ -96,4 +97,4 @@ parseSerialize = XML.parseXMLDoc . serialize False
 test :: Test
 test = TestLabel "Check the composition of group names" $ TestCase $
        XML.findAttr (XML.unqual "classname") x @?= Just "top.g1"
-  where x = head $ morphFlatTestCase [] $ RunTestGroup "top" [RunTestGroup "g1" [RunTest "t1" "" ("", True)]]
+  where x = (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ morphFlatTestCase [] $ RunTestGroup "top" [RunTestGroup "g1" [RunTest "t1" "" ("", True)]]

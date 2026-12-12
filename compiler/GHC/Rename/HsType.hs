@@ -87,6 +87,7 @@ import qualified GHC.LanguageExtensions as LangExt
 
 import Data.List (nubBy, partition)
 import Control.Monad
+import qualified Data.List.NonEmpty as NE
 
 {-
 These type renamers are in a separate module, rather than in (say) GHC.Rename.Module,
@@ -947,7 +948,7 @@ bindHsQTyVars doc mb_assoc body_kv_occs hsq_bndrs thing_inside
     bndrs_loc = case map get_bndr_loc hs_tv_bndrs ++ map getLocA body_kv_occs of
       []         -> panic "bindHsQTyVars.bndrs_loc"
       [loc]      -> loc
-      (loc:locs) -> loc `combineSrcSpans` last locs
+      (loc:loc2:locs) -> loc `combineSrcSpans` NE.last (loc2 NE.:| locs)
 
     -- The in-tree API annotations extend the LHsTyVarBndr location to
     -- include surrounding parens. for error messages to be

@@ -1,15 +1,14 @@
 {-# LANGUAGE EmptyDataDecls #-}
 {-# OPTIONS_GHC -fno-warn-type-defaults #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 -- #2045
 -- ghc -fhpc --make Vhdl.hs -o gencirc -Wall
 
 module ShouleCompile where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (drop, head, map, take, (++))
+import Data.List (drop, map, take, (++))
 import Data.Bool (Bool(False, True))
 import Data.Function (id, ($))
 import Control.Monad (Monad(return, (>>)))
@@ -19,6 +18,7 @@ import Data.String (String)
 import Text.Show (Show(show))
 import System.IO (IO, putStr)
 import Prelude (undefined)
+import qualified Data.List.NonEmpty as NE
 
 writeDefinitions :: Generic b
                  => b -> IO ()
@@ -92,8 +92,8 @@ writeDefinitions out =
                    ++ mapTo "DIB" [0..15] (get 38 16 args)
                    ++ mapTo "DIPA" [0,1] (get 36 2 args)
                    ++ mapTo "DIPB" [0,1] (get 54 2 args)
-                   ++ head (get 56 1 args)
-                   ++ head (get 57 1 args)
+                   ++ maybe (error "head: empty list") NE.head (NE.nonEmpty (get 56 1 args))
+                   ++ maybe (error "head: empty list") NE.head (NE.nonEmpty (get 57 1 args))
               where
                 outs = map (\i -> "o" ++ show i ++ "_" ++ v) [1..n]
 
@@ -109,7 +109,7 @@ writeDefinitions out =
             port n args | n == "id" =
               do putStr $
                       "  "
-                   ++ v ++ " <= " ++ (head args) ++ ";\n"
+                   ++ v ++ " <= " ++ (maybe (error "head: empty list") NE.head (NE.nonEmpty args)) ++ ";\n"
 
             port _ _ = undefined
      netlistIO define (struct out)

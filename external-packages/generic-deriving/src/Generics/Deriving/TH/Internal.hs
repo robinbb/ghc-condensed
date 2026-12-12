@@ -17,9 +17,9 @@ Template Haskell-related utilities.
 
 module Generics.Deriving.TH.Internal where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (all, any, elem, init, last, length, map, notElem, null,
+import Data.List (all, any, elem, length, map, notElem, null,
                   splitAt, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
@@ -60,6 +60,7 @@ import           Language.Haskell.TH.Datatype.TyVarBndr
 import           Language.Haskell.TH.Lib
 import           Language.Haskell.TH.Ppr (pprint)
 import           Language.Haskell.TH.Syntax
+import qualified Data.List.NonEmpty as NE
 
 -------------------------------------------------------------------------------
 -- Expanding type synonyms
@@ -389,10 +390,10 @@ mkGenericTvbs gClass tySynVars =
   where
     -- Everything below is only used for Generic1.
     initArgs :: [Type]
-    initArgs = init tySynVars
+    initArgs = maybe (error "init: empty list") NE.init (NE.nonEmpty tySynVars)
 
     lastArg :: Type
-    lastArg = last tySynVars
+    lastArg = maybe (error "last: empty list") NE.last (NE.nonEmpty tySynVars)
 
     mbLastArgKindName :: Maybe Name
     mbLastArgKindName = starKindStatusToName

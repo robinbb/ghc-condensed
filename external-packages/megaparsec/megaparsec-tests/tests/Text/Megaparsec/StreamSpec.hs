@@ -54,7 +54,7 @@ spec = do
         it "unconses a token" $
           property $ \s ->
             not (null s) ==>
-              take1_ (s :: String) === Just (head s, tail s)
+              take1_ (s :: String) === Just ((maybe (error "head: empty list") NE.head . NE.nonEmpty) s, (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) s)
     describe "takeN_" $ do
       context "requested length is 0" $
         it "returns Just empty chunk and original stream" $
@@ -438,14 +438,14 @@ describeShowTokens pxy quotedTokGen =
       property $
         forAll quotedTokGen $ \x -> do
           let r = showTokens pxy (x :| [])
-          head r `shouldBe` '\''
-          last r `shouldBe` '\''
+          (maybe (error "head: empty list") NE.head . NE.nonEmpty) r `shouldBe` '\''
+          (maybe (error "last: empty list") NE.last . NE.nonEmpty) r `shouldBe` '\''
     it "shows strings in double quotes" $
       property $ \x (NonEmpty xs) -> do
         let r = showTokens pxy (x :| xs)
         when (r == "crlf newline") discard
-        head r `shouldBe` '\"'
-        last r `shouldBe` '\"'
+        (maybe (error "head: empty list") NE.head . NE.nonEmpty) r `shouldBe` '\"'
+        (maybe (error "last: empty list") NE.last . NE.nonEmpty) r `shouldBe` '\"'
     it
       "shows control characters in long strings property"
       (f "{\n" "\"{<newline>\"")

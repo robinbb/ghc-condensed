@@ -99,6 +99,7 @@ import Control.Monad.Trans.Reader (ReaderT(..))
 import Control.Monad.Trans.State  (StateT(..))
 import Data.Bifunctor (Bifunctor(..))
 import qualified GHC.Data.Strict as Strict
+import qualified Data.List.NonEmpty as NE
 
 -- -----------------------------------------------------------------------------
 -- Generating byte code for a complete module
@@ -1054,7 +1055,7 @@ doPrimOp platform op init_d s p args =
     -- Push args, execute primop, slide, return_N
     -- Decides width of operation based on first argument.
     sizedPrimOp op_inst = Just $ do
-      let width = primArg1Width (head args)
+      let width = primArg1Width (NE.head (expectNonEmpty args))
       prim_code <- mkPrimOpCode init_d s p (op_inst width) $ args
       let slide = mkSlideW (mkSlideWords width) (bytesToWords platform $ init_d - s) `snocOL` mkNReturn width
       return $ prim_code `appOL` slide
@@ -1069,9 +1070,9 @@ doPrimOp platform op init_d s p args =
     -- Coerce the argument, requires them to be the same size
     mk_conv :: Width -> Maybe (BcM (OrdList BCInstr))
     mk_conv target_width = Just $ do
-      let width = primArg1Width (head args)
+      let width = primArg1Width (NE.head (expectNonEmpty args))
       massert (width == target_width)
-      (push_code, _bytes) <- pushAtom init_d p (head args)
+      (push_code, _bytes) <- pushAtom init_d p (NE.head (expectNonEmpty args))
       let slide = mkSlideW (mkSlideWords target_width) (bytesToWords platform $ init_d - s) `snocOL` mkNReturn target_width
       return $ push_code `appOL` slide
 
@@ -2293,7 +2294,7 @@ implement_tagToId d s p arg names
        label_fail <- getLabelBc
        label_exit <- getLabelBc
        dflags <- getDynFlags
-       let infos = zip4 labels (tail labels ++ [label_fail])
+       let infos = zip4 labels (NE.tail (expectNonEmpty labels) ++ [label_fail])
                                [0 ..] names
            platform = targetPlatform dflags
            steps = map (mkStep label_exit) infos
@@ -2528,7 +2529,7 @@ mkMultiBranch maybe_ncons raw_ways = do
          mkTree vals range_lo range_hi
             = let n = length vals `div` 2
                   (vals_lo, vals_hi) = splitAt n vals
-                  v_mid = fst (head vals_hi)
+                  v_mid = fst (NE.head (expectNonEmpty vals_hi))
               in do
               label_geq <- getLabelBc
               code_lo <- mkTree vals_lo range_lo (dec v_mid)
@@ -2720,7 +2721,7 @@ atomRep platform e = toArgRepOrV platform (stgArgRep1 e)
 -- has initial depth @original_depth@.  Return the values which the stack
 -- environment should map these items to.
 mkStackOffsets :: ByteOff -> [ByteOff] -> [ByteOff]
-mkStackOffsets original_depth szsb = tail (scanl' (+) original_depth szsb)
+mkStackOffsets original_depth szsb = NE.tail (expectNonEmpty (scanl' (+) original_depth szsb))
 
 typeArgReps :: Platform -> Type -> [ArgRep]
 typeArgReps platform = map (toArgRep platform) . typePrimRep

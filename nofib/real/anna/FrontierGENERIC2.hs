@@ -5,9 +5,9 @@
 -- ==========================================================--
 
 module FrontierGENERIC2 where
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, maybe)
 import Prelude (error)
-import Data.List (drop, head, length, map, tail, take, (++))
+import Data.List (drop, length, map, take, (++))
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(False, True))
 import Data.Eq (Eq((==)))
@@ -23,6 +23,7 @@ import FrontierMisc2
 import FrontierDATAFN2
 import AbstractMisc
 import Apply
+import qualified Data.List.NonEmpty as NE
 
 
 -- ==========================================================--
@@ -336,7 +337,7 @@ fsFs_aux
    =
      let
          edges
-            = fmSelect (head rands) trial_min_xx trial_max_yy fromTop
+            = fmSelect (maybe (error "head: empty list") NE.head (NE.nonEmpty rands)) trial_min_xx trial_max_yy fromTop
          args
             = case edges of { Just (MkFrel as) -> as; _ -> error "fsMakeFrontierRep: unexpected value" }
          args_at_proper_sizes
@@ -365,7 +366,7 @@ fsFs_aux
                           trial_min_xx
                           app_info
                           False
-                          (tail rands)
+                          (maybe (error "tail: empty list") NE.tail (NE.nonEmpty rands))
          else
          if      evald_app == Zero
          then    fsFs_aux s_or_l
@@ -376,7 +377,7 @@ fsFs_aux
                           revised_min_xx
                           app_info
                           True
-                          (tail rands)
+                          (maybe (error "tail: empty list") NE.tail (NE.nonEmpty rands))
          else
                  panic "fsFs_aux"
 

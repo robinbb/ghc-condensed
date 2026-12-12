@@ -13,7 +13,7 @@ module Generics.SOP.TH
 
 import Control.Monad ((>>))
 
-import Data.List (foldl', head, length, map, null, zipWith, (++))
+import Data.List (foldl', length, map, null, zipWith, (++))
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Function (id, ($), (.))
@@ -22,7 +22,7 @@ import Control.Monad (Monad(return, (>>=)), MonadFail(fail), sequence)
 import Control.Applicative (Applicative((<*>)))
 import Data.Int (Int)
 import Data.String (String)
-import Prelude (error, fromIntegral, seq)
+import Prelude (error, fromIntegral, seq, maybe)
 
 import Control.Monad (join, replicateM, unless)
 import Data.Maybe (fromMaybe)
@@ -39,6 +39,7 @@ import qualified Generics.SOP.Type.Metadata as SOP.T
 import Generics.SOP.NP
 import Generics.SOP.NS
 import Generics.SOP.Universe
+import qualified Data.List.NonEmpty as NE
 
 -- | Generate @generics-sop@ boilerplate for the given datatype.
 --
@@ -327,7 +328,7 @@ metadata' dataVariant typeName cs = md
     md | isNewtypeVariant dataVariant
        = [| SOP.Newtype $(stringE (nameModule' typeName))
                         $(stringE (nameBase typeName))
-                        $(mdCon (head cs))
+                        $(mdCon (maybe (error "head: empty list") NE.head (NE.nonEmpty cs)))
           |]
 
        | otherwise
@@ -401,7 +402,7 @@ metadataType' dataVariant typeName cs = md
     md | isNewtypeVariant dataVariant
        = [t| 'SOP.T.Newtype $(stringT (nameModule' typeName))
                             $(stringT (nameBase typeName))
-                            $(mdCon (head cs))
+                            $(mdCon (maybe (error "head: empty list") NE.head (NE.nonEmpty cs)))
            |]
 
        | otherwise

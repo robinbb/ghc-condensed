@@ -16,6 +16,7 @@
 module Criterion.ScalingBenchmark where
 
 import Prelude hiding (lines)
+import qualified Data.List.NonEmpty as NE
 
 import Data.Function (on)
 import Data.List (unfoldr, group, transpose, sortBy, intersperse)
@@ -119,7 +120,7 @@ packComparison, zoomedPackComparison :: ScalingComparison Int
 
     mkLogVs :: Double -> Double -> [Int]
     mkLogVs factor upperBound =
-      map head . group . map round . takeWhile (<= upperBound) $
+      map (maybe (error "head: empty list") NE.head . NE.nonEmpty) . group . map round . takeWhile (<= upperBound) $
       iterate (*factor) 1
 
     broadVs  = mkLogVs 1.5 (200 * 1024)
@@ -489,7 +490,7 @@ mkLogAxis name =
 --
 -- Copied from: Criterion.Plot
 mangle :: String -> FilePath
-mangle = concatMap (replace ((==) '-' . head) "-")
+mangle = concatMap (replace ((==) '-' . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) "-")
        . group
        . map (replace isSpace '-' . replace (==pathSeparator) '-' . toLower)
     where replace p r c | p c       = r

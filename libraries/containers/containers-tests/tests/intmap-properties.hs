@@ -1639,22 +1639,22 @@ prop_lookupMax :: IntMap Int -> Property
 prop_lookupMax im = lookupMax im === listToMaybe (toDescList im)
 
 prop_findMin :: NonEmptyIntMap Int -> Property
-prop_findMin (NonEmptyIntMap im) = findMin im === head (toAscList im)
+prop_findMin (NonEmptyIntMap im) = findMin im === maybe (error "head: empty list") NE.head (NE.nonEmpty (toAscList im))
 
 prop_findMax :: NonEmptyIntMap Int -> Property
-prop_findMax (NonEmptyIntMap im) = findMax im === head (toDescList im)
+prop_findMax (NonEmptyIntMap im) = findMax im === maybe (error "head: empty list") NE.head (NE.nonEmpty (toDescList im))
 
 prop_deleteMinModel :: [(Int, Int)] -> Property
 prop_deleteMinModel ys = length ys > 0 ==>
   let xs = List.nubBy ((==) `on` fst) ys
       m  = fromList xs
-  in  toAscList (deleteMin m) == tail (sort xs)
+  in  toAscList (deleteMin m) == maybe (error "tail: empty list") NE.tail (NE.nonEmpty (sort xs))
 
 prop_deleteMaxModel :: [(Int, Int)] -> Property
 prop_deleteMaxModel ys = length ys > 0 ==>
   let xs = List.nubBy ((==) `on` fst) ys
       m  = fromList xs
-  in  toAscList (deleteMax m) == init (sort xs)
+  in  toAscList (deleteMax m) == maybe (error "init: empty list") NE.init (NE.nonEmpty (sort xs))
 
 prop_filter :: Fun Int Bool -> [(Int, Int)] -> Property
 prop_filter p ys = length ys > 0 ==>

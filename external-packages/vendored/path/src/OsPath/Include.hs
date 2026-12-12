@@ -119,6 +119,7 @@ import qualified System.OsPath.PLATFORM_NAME as OsPath
 import           OsPath.Internal.PLATFORM_NAME
 import           System.OsString.Compat.PLATFORM_NAME (PLATFORM_STRING)
 import qualified System.OsString.Compat.PLATFORM_NAME as OsString
+import qualified Data.List.NonEmpty as NE
 
 --------------------------------------------------------------------------------
 -- Types
@@ -379,7 +380,7 @@ dirname :: Path b Dir -> Path Rel Dir
 dirname (Path l)
   | OsString.null l = Path OsString.empty
   | OsPath.isDrive l = Path OsString.empty
-  | otherwise = Path (last (OsPath.splitPath l))
+  | otherwise = Path (maybe (error "last: empty list") NE.last (NE.nonEmpty (OsPath.splitPath l)))
 
 -- | 'splitExtension' is the inverse of 'addExtension'. It splits the given
 -- file path into a valid filename and a valid extension.

@@ -21,6 +21,7 @@ import Text.ParserCombinators.Parsec
 import Control.Monad
 import Data.Char
 import Numeric
+import qualified Data.List.NonEmpty as NE
 
 p_value :: CharParser () JSValue
 p_value = spaces **> p_jvalue
@@ -69,7 +70,7 @@ p_string          = between (tok (char '"')) (tok (char '"')) (many p_char)
         p_uni     = check =<< count 4 (satisfy isHexDigit)
           where check x | code <= max_char  = return (toEnum code)
                         | otherwise         = mzero
-                  where code      = fst $ head $ readHex x
+                  where code      = fst $ maybe (error "head: empty list") NE.head (NE.nonEmpty (readHex x))
                         max_char  = fromEnum (maxBound :: Char)
 
 p_object         :: CharParser () [(String,JSValue)]

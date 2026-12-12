@@ -41,9 +41,9 @@ module Network.HTTP.Headers
    , HeaderSetter
    ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (drop, elem, filter, map, reverse, tail, (++))
+import Data.List (drop, elem, filter, map, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst, snd)
@@ -59,6 +59,7 @@ import Prelude (error)
 import Data.Char (toLower)
 import Network.Stream (Result, failParse)
 import Network.HTTP.Utils ( trim, split, crlf )
+import qualified Data.List.NonEmpty as NE
 
 -- | The @Header@ data type pairs header names & values.
 data Header = Header HeaderName String
@@ -455,7 +456,7 @@ parseHeaders = catRslts [] .
         -- begins with ' ' or '\t'.
         joinExtended old      [] = [old]
         joinExtended old (h : t)
-          | isLineExtension h    = joinExtended (old ++ ' ' : tail h) t
+          | isLineExtension h    = joinExtended (old ++ ' ' : maybe (error "tail: empty list") NE.tail (NE.nonEmpty h)) t
           | otherwise            = old : joinExtended h t
 
         isLineExtension (x:_) = x == ' ' || x == '\t'

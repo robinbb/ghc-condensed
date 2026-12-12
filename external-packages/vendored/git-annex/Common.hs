@@ -6,7 +6,7 @@ import Control.Applicative as X
 import Control.Monad.IO.Class as X (liftIO)
 
 import Data.Maybe as X
-import Data.List as X hiding (head, tail, init, last)
+import Data.List as X
 import Data.Monoid as X
 import Data.Default as X
 

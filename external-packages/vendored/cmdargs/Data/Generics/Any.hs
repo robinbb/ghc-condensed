@@ -21,6 +21,7 @@ import Data.Data hiding (toConstr, typeOf, dataTypeOf)
 import Data.List
 import Data.Maybe
 import System.IO.Unsafe
+import qualified Data.List.NonEmpty as NE
 
 
 type CtorName = String
@@ -30,7 +31,7 @@ type FieldName = String
 readTupleType :: String -> Maybe Int
 readTupleType x | "(" `isPrefixOf` x && ")" `isSuffixOf` x && all (== ',') y = Just $ length y
                 | otherwise = Nothing
-    where y = init $ tail x
+    where y = maybe (error "init: empty list") NE.init (NE.nonEmpty (maybe (error "tail: empty list") NE.tail (NE.nonEmpty x)))
 
 try1 :: a -> Either SomeException a
 try1 = unsafePerformIO . try . evaluate
@@ -112,8 +113,8 @@ recompose (Any x) cs | null s = Any $ res `asTypeOf` x
           field :: Data d => State [Any] d
           field = do cs <- get
                      if null cs then err else do
-                         put $ tail cs
-                         return $ fromAny $ head cs
+                         put $ maybe (error "tail: empty list") NE.tail (NE.nonEmpty cs)
+                         return $ fromAny $ maybe (error "head: empty list") NE.head (NE.nonEmpty cs)
 
           err = error $ "Data.Generics.Any.recompose: Incorrect number of children to recompose, " ++
                         ctor (Any x) ++ " :: " ++ show (Any x) ++ ", expected " ++ show (arity $ Any x) ++

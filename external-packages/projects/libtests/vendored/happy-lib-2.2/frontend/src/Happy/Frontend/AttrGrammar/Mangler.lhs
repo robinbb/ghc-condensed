@@ -8,8 +8,8 @@ manipulation and let binding goop
 
 > module Happy.Frontend.AttrGrammar.Mangler (rewriteAttributeGrammar) where
 
-> import Prelude (fromInteger)
-> import Data.List (concat, elem, foldr, head, length, lookup, map, tail,
+> import Prelude (fromInteger, maybe)
+> import Data.List (concat, elem, foldr, length, lookup, map, 
 >                   (++))
 > import Data.Either (Either(Left, Right))
 > import Data.Tuple (fst, snd)
@@ -32,6 +32,7 @@ manipulation and let binding goop
 > import Data.Maybe ( fromMaybe )
 
 > import Control.Monad
+> import qualified Data.List.NonEmpty as NE
 
 > rewriteAttributeGrammar :: [Name] -> [Name] -> String -> AttributeGrammarExtras -> M (String,[Index])
 > rewriteAttributeGrammar lhs nonterm_names code ag =
@@ -51,7 +52,7 @@ manipulation and let binding goop
 >                  , conditions :: [AgConditional]
 >                  ) = partitionRules [] [] [] rules
 >                attrNames = map fst $ attributes ag
->                defaultAttr = head attrNames
+>                defaultAttr = maybe (error "head: empty list") NE.head (NE.nonEmpty attrNames)
 
    now check that $i references are in range
 
@@ -115,8 +116,8 @@ manipulation and let binding goop
 
 >        subRulesMap :: [(Int,[(String,[AgToken])])]
 >        subRulesMap = map     (\l   -> foldr (\ (_,x) (i,xs) -> (i,x:xs))
->                                             (fst $ head l,[snd $ head l])
->                                             (tail l) ) .
+>                                             (fst $ maybe (error "head: empty list") NE.head (NE.nonEmpty l),[snd $ maybe (error "head: empty list") NE.head (NE.nonEmpty l)])
+>                                             (maybe (error "tail: empty list") NE.tail (NE.nonEmpty l)) ) .
 >                      groupBy (\x y -> (fst x) == (fst y)) .
 >                      sortBy  (\x y -> compare (fst x) (fst y)) .
 >                      map     (\(MkAgSubAssign (i,ident) toks) -> (i,(ident,toks))) $ subRules

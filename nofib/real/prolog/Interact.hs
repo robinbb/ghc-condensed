@@ -6,9 +6,9 @@
 --
 module Interact(Interactive, skip, end, readln, writeln, readch) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (dropWhile, reverse, tail, takeWhile, (++))
+import Data.List (dropWhile, reverse, takeWhile, (++))
 import Data.Bool (Bool, otherwise, (&&), (||))
 import Data.Char (Char)
 import Data.Function ((.))
@@ -17,6 +17,7 @@ import Data.Ord (Ord((>)))
 import Data.Int (Int)
 import Data.String (String)
 import Prelude (Num((+), (-)))
+import qualified Data.List.NonEmpty as NE
 
 -- The functions defined in this module provide basic facilities for
 -- writing line-oriented interactive programs (i.e. a function mapping
@@ -62,7 +63,7 @@ readln prompt g inn    = prompt ++ lineOut 0 line ++ "\n"
                                ++ g (noBackSpaces line) input'
                         where line     = before '\n' inn
                               input'   = after  '\n' inn
-                              after x  = tail . dropWhile (x/=)
+                              after x  = (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) . dropWhile (x/=)
                               before x = takeWhile (x/=)
 
 --- Filter out backspaces etc:

@@ -1,11 +1,11 @@
 -- Nasty test for type signatures
 -- In both groups of declarations below, the type variables 'a' and 'b'
 -- end up being unified together.
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 module ShouldCompile where
 
   import Prelude  -- prelude-imports: no dump; list the names by hand
+  import qualified Data.List.NonEmpty as NE
 
 -------------
   x :: a
@@ -18,7 +18,7 @@ module ShouldCompile where
 -------------
   p :: [a]
   q :: b
-  (p,q,r) = ([q,r], r, head p)
+  (p,q,r) = ([q,r], r, maybe (error "head: empty list") NE.head (NE.nonEmpty p))
 
 -------------
   t :: a

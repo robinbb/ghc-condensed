@@ -36,6 +36,7 @@ import Data.Primitive.SmallArray
 import Data.Text qualified as T
 import GHC.Clock (getMonotonicTime)
 import GHC.Conc (unsafeIOToSTM)
+import Data.List.NonEmpty qualified as NE
 
 -- | Striped resource pool based on "Control.Concurrent.QSem".
 data Pool a = Pool
@@ -225,7 +226,7 @@ newPool pc = do
           [] -> pure ()
           entries -> do
             -- Nothing can expire before the last entry.
-            waitUntil $ lastUsed (L.last entries) + poolCacheTTL pc
+            waitUntil $ lastUsed (maybe (error "last: empty list") NE.last (NE.nonEmpty entries)) + poolCacheTTL pc
             now <- getMonotonicTime
             let isStale e = now - lastUsed e > poolCacheTTL pc
             cleanStripe isStale (freeResource pc) stripe

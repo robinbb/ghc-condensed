@@ -1,6 +1,6 @@
 
 module Basic where
-import Data.List (cycle, map, tail, zip, (++))
+import Data.List (cycle, map, zip, (++))
 import Data.Bool (Bool, (&&))
 import Data.Function (id, (.))
 import Data.Eq (Eq((==)))
@@ -15,6 +15,8 @@ import Prelude (Float, Floating(acos, acosh, asin, asinh, atan, atanh, cos,
 import TypesettingTricks
 --import Int( Num(fromInt) )
 import Physical
+import qualified Data.List.NonEmpty as NE
+import Prelude (maybe)
 --import GHC( (->) )
 infixr 7 |>
 class Signal s where
@@ -144,7 +146,7 @@ waveform samp ampls =
       makeWin (v,v') = Window LocalZero (TimeEvent (fromPhysical samp))
                        (linear (stepSlope v v') v)
       points = cycle ampls
-  in PieceContRep (Windows (map makeWin (zip points (tail points))))
+  in PieceContRep (Windows (map makeWin (zip points (maybe (error "tail: empty list") NE.tail (NE.nonEmpty points)))))
 random:: (Physical a, Physical b) =>
          Integer -> a -> SignalRep a b
 random i s = waveform s (map toPhysical (rand i))

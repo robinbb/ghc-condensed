@@ -1,9 +1,9 @@
 module GRIP where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
 
-import Data.List (dropWhile, elem, span, tail)
+import Data.List (dropWhile, elem, span)
 import Data.Bool (Bool(True), otherwise)
 import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord(max, (<=)))
@@ -14,6 +14,7 @@ import Prelude (Integral(div), Num((*), (+)))
 
 import StdLib
 import Parse
+import qualified Data.List.NonEmpty as NE
 
 
 
@@ -97,7 +98,7 @@ instance Parse Line where
 			(io,more) = parse j
 	parseType ('P':'S':string) = (PEs pe,more)
 		where
-		(pe,more) = parse (tail (dropWhile ((/=) 'r') string))
+		(pe,more) = parse (maybe (error "tail: empty list") NE.tail (NE.nonEmpty (dropWhile ((/=) 'r') string)))
 --	parseType ('S':' ':string) = test (reverse string)
 --			where
 --			test ('.':'m':_) = (BucketFull x,"")

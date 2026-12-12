@@ -58,7 +58,7 @@ import GHC.Data.Maybe          ( orElse )
 import GHC.Utils.Error
 import GHC.Utils.Misc          ( looksLikePackageName, fstOf3, sndOf3, thdOf3 )
 import GHC.Utils.Panic         ( panic )
-import GHC.Prelude hiding ( head, init, last, tail )
+import GHC.Prelude
 import qualified GHC.Data.Strict as Strict
 
 import GHC.Types.Name.Reader

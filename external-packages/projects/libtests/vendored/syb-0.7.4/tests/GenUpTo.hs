@@ -1,9 +1,9 @@
 
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 module GenUpTo (tests) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 {-
 
@@ -62,7 +62,7 @@ genUpTo d = result
 
      -- Retrieve constructors of the requested type
      cons :: [Constr]
-     cons = dataTypeConstrs (dataTypeOf (head result))
+     cons = dataTypeConstrs (dataTypeOf ((maybe (error "head: empty list") NE.head . NE.nonEmpty) result))
 
      -- Find all terms headed by a specific Constr
      recurse :: Data a => Constr -> [a]

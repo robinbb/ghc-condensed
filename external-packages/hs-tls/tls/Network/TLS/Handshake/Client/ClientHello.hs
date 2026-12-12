@@ -54,6 +54,7 @@ import Network.TLS.Parameters
 import Network.TLS.State
 import Network.TLS.Struct
 import Network.TLS.Types
+import qualified Data.List.NonEmpty as NE
 
 ----------------------------------------------------------------
 
@@ -385,7 +386,7 @@ sendClientHello' cparams ctx Groups{..} crand (pskInfo, rtt0info, rtt0) = do
                     )
                     earlySecrets
                     pskInfo
-            let exts' = init exts ++ [adjust (last exts)]
+            let exts' = maybe (error "init: empty list") NE.init (NE.nonEmpty exts) ++ [adjust (maybe (error "last: empty list") NE.last (NE.nonEmpty exts))]
                 adjust (ExtensionRaw eid withoutBinders) = ExtensionRaw eid withBinders
                   where
                     withBinders = replacePSKBinder withoutBinders binders

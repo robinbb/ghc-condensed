@@ -64,8 +64,8 @@ module Text.Megaparsec.Char.Lexer
   )
 where
 
-import Data.List (foldl', head, length)
-import Data.Maybe (Maybe(Just, Nothing))
+import Data.List (foldl', length)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (Bool(False), otherwise, (||))
 import Data.Char (Char)
 import Data.Function (id, ($), (.))
@@ -88,6 +88,8 @@ import qualified Data.Set as E
 import Text.Megaparsec
 import qualified Text.Megaparsec.Char as C
 import Text.Megaparsec.Lexer
+import qualified Data.List.NonEmpty as NE
+import Prelude (error)
 
 ----------------------------------------------------------------------------
 -- White space
@@ -355,7 +357,7 @@ charLiteral = label "literal character" $ do
   r <- lookAhead (count' 1 10 anySingle)
   case listToMaybe (Char.readLitChar r) of
     Just (c, r') -> c <$ skipCount (length r - length r') anySingle
-    Nothing -> unexpected (Tokens (head r :| []))
+    Nothing -> unexpected (Tokens (maybe (error "head: empty list") NE.head (NE.nonEmpty r) :| []))
 {-# INLINEABLE charLiteral #-}
 
 ----------------------------------------------------------------------------

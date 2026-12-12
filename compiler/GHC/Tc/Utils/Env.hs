@@ -120,7 +120,7 @@ import GHC.Unit.External
 import GHC.Utils.Outputable
 import GHC.Utils.Panic
 import GHC.Utils.Encoding
-import GHC.Utils.Misc ( HasDebugCallStack )
+import GHC.Utils.Misc ( HasDebugCallStack , expectNonEmpty)
 
 import GHC.Data.FastString
 import GHC.Data.List.SetOps
@@ -338,7 +338,7 @@ tcLookupRecSelParent (RnRecUpdParent { rnRecUpdCons = cons })
       DataConName dc ->
         RecSelData . dataConTyCon <$> tcLookupDataCon dc
   where
-    any_con = head $ nonDetEltsUniqSet cons
+    any_con = NE.head (expectNonEmpty (nonDetEltsUniqSet cons))
       -- Any constructor will give the same result here.
 
 tcLookupClass :: Name -> TcM Class

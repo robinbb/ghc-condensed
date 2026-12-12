@@ -18,7 +18,7 @@ module Crypto.MAC.CMAC
 
 import Prelude (fromInteger)
 
-import Data.List (foldl', head, replicate, reverse, splitAt, tail, zip,
+import Data.List (foldl', replicate, reverse, splitAt, zip,
                   (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (otherwise)
@@ -34,6 +34,7 @@ import           Data.Bits (setBit, testBit, shiftL)
 import           Crypto.Cipher.Types
 import           Crypto.Internal.ByteArray (ByteArrayAccess, ByteArray, Bytes)
 import qualified Crypto.Internal.ByteArray as B
+import qualified Data.List.NonEmpty as NE
 
 -- | Authentication code
 newtype CMAC a = CMAC Bytes
@@ -138,6 +139,6 @@ expandIPT' :: Int         -- ^ width in byte
 expandIPT' bytes (Q x y z) =
     reverse . setB x . setB y . setB z . setB 0 $ replicate bytes 0
   where
-    setB i ws =  hd ++ setBit (head tl) r : tail tl  where
+    setB i ws =  hd ++ setBit (maybe (error "head: empty list") NE.head (NE.nonEmpty tl)) r : maybe (error "tail: empty list") NE.tail (NE.nonEmpty tl)  where
         (q, r) = i `quotRem` 8
         (hd, tl) = splitAt q ws

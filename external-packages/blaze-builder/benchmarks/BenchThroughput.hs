@@ -29,6 +29,7 @@
 module BenchThroughput (main) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import qualified Throughput.BinaryBuilder as BinaryBuilder
 import qualified Throughput.BinaryPut     as BinaryPut
@@ -104,7 +105,7 @@ binaryPut  =
 
 main :: IO ()
 main = do
-  mb <- getArgs >>= readIO . head
+  mb <- getArgs >>= readIO . (maybe (error "head: empty list") NE.head . NE.nonEmpty)
   -- memBench (mb*10)
   putStrLn ""
   putStrLn "Binary serialisation benchmarks:"

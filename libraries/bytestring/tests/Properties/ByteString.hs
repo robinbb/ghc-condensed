@@ -61,7 +61,8 @@ import Text.Read
 
 #endif
 
-import Prelude hiding (head, tail)
+import Prelude
+import qualified Data.List.NonEmpty as NE
 import Control.Arrow
 import Data.Char
 import Data.Foldable
@@ -79,7 +80,6 @@ import QuickCheckUtils
 -- the Char8 configurations import Data.Int above
 #ifndef BYTESTRING_SHORT
 import Data.Data (toConstr, showConstr)
-import qualified Data.List.NonEmpty as NE
 #ifndef BYTESTRING_CHAR8
 import Data.Generics.Text (gshow)
 #endif
@@ -499,7 +499,7 @@ tests =
       []     -> property True
       hd : _ -> B.head x === hd
   , testProperty "last" $
-    \x -> not (B.null x) ==> B.last x === last (B.unpack x)
+    \x -> not (B.null x) ==> B.last x === (maybe (error "last: empty list") NE.last . NE.nonEmpty) (B.unpack x)
   , testProperty "tail" $
     \x -> case B.unpack x of
       []     -> property True
@@ -507,7 +507,7 @@ tests =
   , testProperty "tail length" $
     \x -> not (B.null x) ==> B.length x === 1 + B.length (B.tail x)
   , testProperty "init" $
-    \x -> not (B.null x) ==> B.unpack (B.init x) === init (B.unpack x)
+    \x -> not (B.null x) ==> B.unpack (B.init x) === (maybe (error "init: empty list") NE.init . NE.nonEmpty) (B.unpack x)
   , testProperty "init length" $
     \x -> not (B.null x) ==> B.length x === 1 + B.length (B.init x)
 #ifndef BYTESTRING_SHORT
@@ -716,7 +716,7 @@ tests =
 
 unsnoc :: [a] -> Maybe ([a], a)
 unsnoc [] = Nothing
-unsnoc xs = Just (init xs, last xs)
+unsnoc (x:xs) = Just (NE.init ne, NE.last ne) where ne = x NE.:| xs
 
 #ifndef BYTESTRING_SHORT
 findIndexEnd :: (a -> Bool) -> [a] -> Maybe Int

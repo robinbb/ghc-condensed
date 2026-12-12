@@ -5,9 +5,9 @@
 -- ==========================================================--
 
 module PrintResults where
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, maybe)
 import Prelude (error)
-import Data.List (concat, elem, head, length, map, maximum, minimum,
+import Data.List (concat, elem, length, map, maximum, minimum,
                   reverse, sum, zip, (++))
 import Data.Bool (Bool, otherwise, (||))
 import Data.Char (Char)
@@ -21,6 +21,7 @@ import Utils
 import MyUtils
 import Inverse
 import AbstractMisc
+import qualified Data.List.NonEmpty as NE
 
 -- ==========================================================--
 --
@@ -28,7 +29,7 @@ prLift :: PrDomain -> PrDomain
 
 prLift d = newBottom:d
            where
-              dElemLen = length (head d)
+              dElemLen = length (maybe (error "head: empty list") NE.head (NE.nonEmpty d))
               dBottomElem = minimum (concat d) - (1 :: Int)
               newBottom = copy dElemLen dBottomElem
 

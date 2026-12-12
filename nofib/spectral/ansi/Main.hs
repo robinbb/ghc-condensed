@@ -5,8 +5,8 @@
 -- this written in a functional language.
 
 import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-import Data.List (concat, foldr, length, repeat, reverse, tail, take, (++))
+import Prelude (fromInteger, maybe, error)
+import Data.List (concat, foldr, length, repeat, reverse, take, (++))
 import Data.Bool (otherwise)
 import Data.Char (Char)
 import Data.Function (id, (.))
@@ -19,6 +19,7 @@ import Text.Show (Show(show))
 import System.IO (interact)
 import Prelude (Integral(div), Num((+), (-)))
 import System.Environment
+import qualified Data.List.NonEmpty as NE
 
 -- Basic screen control codes:
 
@@ -86,7 +87,7 @@ readAt (x,y) l use = writeAt (x,y) (copy l '_') (moveTo  (x,y) (loop 0 ""))
                                '\n'          -> return s
                                c | n < l     -> writeChar c (loop (n+1) (c:s))
                                  | otherwise -> ringBell (loop n s))
-       delete n s  = if n>0 then writeString "\BS_\BS" (loop (n-1) (tail s))
+       delete n s  = if n>0 then writeString "\BS_\BS" (loop (n-1) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty s)))
                             else ringBell (loop 0 "")
        return s    = use (reverse s)
 

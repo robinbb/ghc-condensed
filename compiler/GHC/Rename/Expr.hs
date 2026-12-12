@@ -21,7 +21,7 @@ module GHC.Rename.Expr (
         AnnoBody, UnexpectedStatement(..)
    ) where
 
-import GHC.Prelude hiding (head, init, last, tail)
+import GHC.Prelude
 import GHC.Hs
 
 import GHC.Tc.Errors.Types

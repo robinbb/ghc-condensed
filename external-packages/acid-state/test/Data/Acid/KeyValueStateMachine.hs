@@ -10,9 +10,9 @@ module Data.Acid.KeyValueStateMachine (tests) where
 
 
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
-import Data.List (head, reverse)
+import Data.List (reverse)
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (Bool)
 import Data.Functor ((<$>))
@@ -37,6 +37,7 @@ import           GHC.Generics
 import           Hedgehog
 import qualified Hedgehog.Gen as Gen
 import qualified Hedgehog.Range as Range
+import qualified Data.List.NonEmpty as NE
 
 
 type Key = Int
@@ -148,12 +149,12 @@ initialStates = [ KeyValue Map.empty
                 ]
 
 prop_sequential :: Property
-prop_sequential = acidStateSequentialProperty (acidStateInterface fp) (pure (head initialStates)) (Range.linear 1 10) keyValueCommands
+prop_sequential = acidStateSequentialProperty (acidStateInterface fp) (pure (maybe (error "head: empty list") NE.head (NE.nonEmpty initialStates))) (Range.linear 1 10) keyValueCommands
   where
     fp = "state/KeyValueSequentialTest"
 
 prop_parallel :: Property
-prop_parallel = acidStateParallelProperty (acidStateInterface fp) (pure (head initialStates)) (Range.linear 1 10) (Range.linear 1 10) keyValueCommands
+prop_parallel = acidStateParallelProperty (acidStateInterface fp) (pure (maybe (error "head: empty list") NE.head (NE.nonEmpty initialStates))) (Range.linear 1 10) (Range.linear 1 10) keyValueCommands
   where
     fp = "state/KeyValueParallelTest"
 

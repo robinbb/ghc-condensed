@@ -3,6 +3,7 @@
 module HandshakeSpec where
 
 import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 import Prelude (fromInteger, negate)
 
 import Data.Either (Either(Left, Right))
@@ -1454,7 +1455,7 @@ handshake12_unimplemented_sigalg = do
                 ([TLS12], [TLS12])
                 ([cipher], [cipher])
     creds <- generate arbitraryCredentialsOfEachType
-    let cred = head [c | c@(_, PrivKeyEC _) <- creds]
+    let cred = (maybe (error "head: empty list") NE.head . NE.nonEmpty) [c | c@(_, PrivKeyEC _) <- creds]
         clientParam' =
             clientParam
                 { clientSupported =
@@ -1756,7 +1757,7 @@ handshake13_client_cert_verify_malformed_ecdsa corrupt = do
                 ([TLS13], [TLS13])
                 ([cipher], [cipher])
     creds <- generate arbitraryCredentialsOfEachType
-    let cred = head [c | c@(_, PrivKeyEC _) <- creds]
+    let cred = (maybe (error "head: empty list") NE.head . NE.nonEmpty) [c | c@(_, PrivKeyEC _) <- creds]
         clientParam' =
             clientParam
                 { clientHooks =
@@ -2567,7 +2568,7 @@ handshake13_mldsa_wrong_scheme :: IO ()
 handshake13_mldsa_wrong_scheme = do
     CSP13 (cli, srv) <- generate arbitrary
     creds <- generate arbitraryCredentialsOfEachMLDSA
-    let cred = head creds -- ML-DSA-44
+    let cred = (maybe (error "head: empty list") NE.head . NE.nonEmpty) creds -- ML-DSA-44
         cliSupported =
             (clientSupported cli)
                 { supportedCiphers = [cipher13_AES_128_GCM_SHA256]
@@ -3453,8 +3454,8 @@ holdLastRecord armed held be =
             case records bs of
                 rs@(_ : _ : _) | arm -> do
                     writeIORef armed False
-                    backendSend be $ B.concat $ init rs
-                    putMVar held $ backendSend be $ last rs
+                    backendSend be $ B.concat $ (maybe (error "init: empty list") NE.init . NE.nonEmpty) rs
+                    putMVar held $ backendSend be $ (maybe (error "last: empty list") NE.last . NE.nonEmpty) rs
                 _ -> backendSend be bs
         }
   where

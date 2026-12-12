@@ -18,7 +18,7 @@ test-hole-plugin.hs:13:5: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
         h :: [Int] -> Int
         i :: [Int] -> Int
         j :: [Int] -> Int
-        head :: forall a. GHC.Internal.Stack.Types.HasCallStack => [a] -> a
+        _uses :: forall {i} {a}. Num i => [a] -> i
         (Some hole fits suppressed; use -fmax-valid-hole-fits=N or -fno-max-valid-hole-fits)
 
 test-hole-plugin.hs:14:5: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
@@ -41,7 +41,7 @@ test-hole-plugin.hs:14:5: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
                    (Foldable t, Ord a) =>
                    t a -> a
         length :: forall (t :: Type -> Type) a. Foldable t => t a -> Int
-        last :: forall a. GHC.Internal.Stack.Types.HasCallStack => [a] -> a
+        genericLength :: forall i a. Num i => [a] -> i
         (Some hole fits suppressed; use -fmax-valid-hole-fits=N or -fno-max-valid-hole-fits)
 
 test-hole-plugin.hs:15:5: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
@@ -51,8 +51,7 @@ test-hole-plugin.hs:15:5: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Relevant bindings include
         g :: [Int] -> Int (bound at test-hole-plugin.hs:15:1)
       Valid hole fits include
-        head :: forall a. GHC.Internal.Stack.Types.HasCallStack => [a] -> a
-        last :: forall a. GHC.Internal.Stack.Types.HasCallStack => [a] -> a
+        genericLength :: forall i a. Num i => [a] -> i
 
 test-hole-plugin.hs:16:5: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _only_Prelude :: [Int] -> Int
@@ -74,14 +73,4 @@ test-hole-plugin.hs:16:5: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
         sum :: forall (t :: Type -> Type) a.
                (Foldable t, Num a) =>
                t a -> a
-
-test-hole-plugin.hs:22:10: warning: [GHC-63394] [-Wx-partial (in -Wextended-warnings)]
-    In the use of ‘head’
-    (imported from Data.List, but defined in GHC.Internal.List):
-    "This is a partial function, it throws an error on empty lists. Use pattern matching, 'Data.List.uncons' or 'Data.Maybe.listToMaybe' instead. Consider refactoring to use "Data.List.NonEmpty"."
-
-test-hole-plugin.hs:22:16: warning: [GHC-63394] [-Wx-partial (in -Wextended-warnings)]
-    In the use of ‘last’
-    (imported from Data.List, but defined in GHC.Internal.List):
-    "This is a partial function, it throws an error on empty lists. Use 'Data.List.unsnoc' instead. Consider refactoring to use "Data.List.NonEmpty"."
 

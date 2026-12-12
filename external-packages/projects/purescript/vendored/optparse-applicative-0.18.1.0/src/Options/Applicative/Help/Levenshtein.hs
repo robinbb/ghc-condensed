@@ -2,15 +2,15 @@ module Options.Applicative.Help.Levenshtein (
     editDistance
   ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, maybe, error)
 
-import Data.List (head, last, length, tail, (!!))
+import Data.List (length, (!!))
 import Data.Bool ((&&))
-import Data.Function (($))
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord(min, (<), (>)))
 import Data.Int (Int)
 import Prelude (Num((+), (-)))
+import qualified Data.List.NonEmpty as NE
 
 -- | Calculate the Damerau-Levenshtein edit distance
 --   between two lists (strings).
@@ -31,7 +31,7 @@ editDistance :: Eq a => [a] -> [a] -> Int
 editDistance a b =
   let
     mainDiag =
-      oneDiag a b (head uppers) (-1 : head lowers)
+      oneDiag a b (maybe (error "head: empty list") NE.head (NE.nonEmpty uppers)) (-1 : maybe (error "head: empty list") NE.head (NE.nonEmpty lowers))
     uppers =
       eachDiag a b (mainDiag : uppers) -- upper diagonals
     lowers =
@@ -47,7 +47,7 @@ editDistance a b =
         -- will have an edit distance of 1.
         doDiag (ach:ach':as) (bch:bch':bs) nw n w
           | ach' == bch && ach == bch'
-          = nw : doDiag (ach' : as) (bch' : bs) nw (tail n) (tail w)
+          = nw : doDiag (ach' : as) (bch' : bs) nw (maybe (error "tail: empty list") NE.tail (NE.nonEmpty n)) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty w))
         -- Standard case
         doDiag (ach:as) (bch:bs) nw n w =
           let
@@ -55,18 +55,18 @@ editDistance a b =
               if ach == bch then
                 nw
               else
-                1 + min3 (head w) nw (head n)
+                1 + min3 (maybe (error "head: empty list") NE.head (NE.nonEmpty w)) nw (maybe (error "head: empty list") NE.head (NE.nonEmpty n))
           in
-            me : doDiag as bs me (tail n) (tail w)
+            me : doDiag as bs me (maybe (error "tail: empty list") NE.tail (NE.nonEmpty n)) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty w))
 
-        firstelt = 1 + head diagBelow
-        thisdiag = firstelt : doDiag a' b' firstelt diagAbove (tail diagBelow)
+        firstelt = 1 + maybe (error "head: empty list") NE.head (NE.nonEmpty diagBelow)
+        thisdiag = firstelt : doDiag a' b' firstelt diagAbove (maybe (error "tail: empty list") NE.tail (NE.nonEmpty diagBelow))
 
     eachDiag _ [] _ = []
     eachDiag _ _ [] = []
     eachDiag a' (_:bs) (lastDiag:diags) =
       let
-        nextDiag = head (tail diags)
+        nextDiag = maybe (error "head: empty list") NE.head (NE.nonEmpty (maybe (error "tail: empty list") NE.tail (NE.nonEmpty diags)))
       in
         oneDiag a' bs nextDiag lastDiag : eachDiag a' bs diags
 
@@ -80,10 +80,9 @@ editDistance a b =
         min y z
 
   in
-    last $
-      if lab == 0 then
+    maybe (error "last: empty list") NE.last (NE.nonEmpty (if lab == 0 then
         mainDiag
       else if lab > 0 then
         lowers !! (lab - 1)
       else
-        uppers !! (-1 - lab)
+        uppers !! (-1 - lab)))

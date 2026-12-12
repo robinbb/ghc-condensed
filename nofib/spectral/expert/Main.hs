@@ -14,8 +14,8 @@ or whether the search should be continued for alternative solutions.
 
 module Main where
 import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
-import Data.List (elem, foldr1, head, length, lines, map, tail, take, words,
+import Prelude (fromInteger, maybe, error)
+import Data.List (elem, foldr1, length, lines, map, take, words,
                   zip, (++))
 import Data.Bool (Bool(False), (||))
 import Data.Function (($), (.))
@@ -30,6 +30,7 @@ import Search
 import System.IO
 import System.Environment
 import Control.Monad (forM_)
+import qualified Data.List.NonEmpty as NE
 
 -- The `main' function reads in the data file before interacting with user.
 -- The `process' function takes the contents of the file and the input from the
@@ -75,8 +76,8 @@ process contents input =
    "Solving: " ++ showPhrase problem ++ "\n" ++
    display results (vars problem) replies
    where
-   problem = goal (words (head (lines contents)))
-   defs = definitions (tail (lines contents))
+   problem = goal (words (maybe (error "head: empty list") NE.head (NE.nonEmpty (lines contents))))
+   defs = definitions (maybe (error "tail: empty list") NE.tail (NE.nonEmpty (lines contents)))
    info = enterList newTable [(q,a) | (Question q, a) <- zip results replies]
    replies = [words l /= ["no"] | l <- lines input]
    db = (defs,info)
@@ -102,11 +103,11 @@ strip qs (soln:rs) = soln : strip qs rs
 
 display [] xs as = "No (more) solutions\n"
 display (Question q : rs) xs as =
-   "Is it true that " ++ q ++ "?\n" ++ display rs xs (tail as)
+   "Is it true that " ++ q ++ "?\n" ++ display rs xs (maybe (error "tail: empty list") NE.tail (NE.nonEmpty as))
 display (Soln env vs : rs) xs as =
    "Solution: " ++ sol ++ ". More?\n" ++ etc  where
    sol = showVars env xs
-   etc = if as == [] || head as == False then "" else display rs xs (tail as)
+   etc = if as == [] || maybe (error "head: empty list") NE.head (NE.nonEmpty as) == False then "" else display rs xs (maybe (error "tail: empty list") NE.tail (NE.nonEmpty as))
 
 showVars env vs =
    foldr1 join (map showVar vs) where

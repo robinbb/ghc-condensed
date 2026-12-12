@@ -4,6 +4,7 @@
 module DocTest.Data.List.HT.Private where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Data.List.HT.Private
 import Test.DocTest.Base
@@ -125,19 +126,19 @@ test = do
 {-# LINE 281 "src/Data/List/HT/Private.hs" #-}
  DocTest.property(
 {-# LINE 281 "src/Data/List/HT/Private.hs" #-}
-      forAllPredicates $ \p xs -> length (filter p xs) == length (tail (segmentAfter p xs))
+      forAllPredicates $ \p xs -> length (filter p xs) == length ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) (segmentAfter p xs))
   )
  DocTest.printPrefix "Data.List.HT.Private:282: "
 {-# LINE 282 "src/Data/List/HT/Private.hs" #-}
  DocTest.property(
 {-# LINE 282 "src/Data/List/HT/Private.hs" #-}
-      forAllPredicates $ \p -> all (p . last) . init . segmentAfter p
+      forAllPredicates $ \p -> all (p . (maybe (error "last: empty list") NE.last . NE.nonEmpty)) . (maybe (error "init: empty list") NE.init . NE.nonEmpty) . segmentAfter p
   )
  DocTest.printPrefix "Data.List.HT.Private:283: "
 {-# LINE 283 "src/Data/List/HT/Private.hs" #-}
  DocTest.property(
 {-# LINE 283 "src/Data/List/HT/Private.hs" #-}
-      forAllPredicates $ \p -> all (all (not . p) . init) . init . segmentAfter p
+      forAllPredicates $ \p -> all (all (not . p) . (maybe (error "init: empty list") NE.init . NE.nonEmpty)) . (maybe (error "init: empty list") NE.init . NE.nonEmpty) . segmentAfter p
   )
  DocTest.printPrefix "Data.List.HT.Private:287: "
 {-# LINE 287 "src/Data/List/HT/Private.hs" #-}
@@ -169,19 +170,19 @@ test = do
 {-# LINE 315 "src/Data/List/HT/Private.hs" #-}
  DocTest.property(
 {-# LINE 315 "src/Data/List/HT/Private.hs" #-}
-      forAllPredicates $ \p xs -> length (filter p xs) == length (tail (segmentBefore p xs))
+      forAllPredicates $ \p xs -> length (filter p xs) == length ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) (segmentBefore p xs))
   )
  DocTest.printPrefix "Data.List.HT.Private:316: "
 {-# LINE 316 "src/Data/List/HT/Private.hs" #-}
  DocTest.property(
 {-# LINE 316 "src/Data/List/HT/Private.hs" #-}
-      forAllPredicates $ \p -> all (p . head) . tail . segmentBefore p
+      forAllPredicates $ \p -> all (p . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) . (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) . segmentBefore p
   )
  DocTest.printPrefix "Data.List.HT.Private:317: "
 {-# LINE 317 "src/Data/List/HT/Private.hs" #-}
  DocTest.property(
 {-# LINE 317 "src/Data/List/HT/Private.hs" #-}
-      forAllPredicates $ \p -> all (all (not . p) . tail) . tail . segmentBefore p
+      forAllPredicates $ \p -> all (all (not . p) . (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)) . (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) . segmentBefore p
   )
  DocTest.printPrefix "Data.List.HT.Private:318: "
 {-# LINE 318 "src/Data/List/HT/Private.hs" #-}
@@ -287,19 +288,19 @@ test = do
 {-# LINE 464 "src/Data/List/HT/Private.hs" #-}
  DocTest.property(
 {-# LINE 464 "src/Data/List/HT/Private.hs" #-}
-      \(NonEmpty xs) -> splitLast (xs::String)  ==  (init xs, last xs)
+      \(NonEmpty xs) -> splitLast (xs::String)  ==  ((maybe (error "init: empty list") NE.init . NE.nonEmpty) xs, (maybe (error "last: empty list") NE.last . NE.nonEmpty) xs)
   )
  DocTest.printPrefix "Data.List.HT.Private:484: "
 {-# LINE 484 "src/Data/List/HT/Private.hs" #-}
  DocTest.property(
 {-# LINE 484 "src/Data/List/HT/Private.hs" #-}
-      \xs -> maybe True ((init xs, last xs) == ) (viewR (xs::String))
+      \xs -> maybe True (((maybe (error "init: empty list") NE.init . NE.nonEmpty) xs, (maybe (error "last: empty list") NE.last . NE.nonEmpty) xs) == ) (viewR (xs::String))
   )
  DocTest.printPrefix "Data.List.HT.Private:505: "
 {-# LINE 505 "src/Data/List/HT/Private.hs" #-}
  DocTest.property(
 {-# LINE 505 "src/Data/List/HT/Private.hs" #-}
-      \xs -> switchR True (\ixs lxs -> ixs == init xs && lxs == last xs) (xs::String)
+      \xs -> switchR True (\ixs lxs -> ixs == (maybe (error "init: empty list") NE.init . NE.nonEmpty) xs && lxs == (maybe (error "last: empty list") NE.last . NE.nonEmpty) xs) (xs::String)
   )
  DocTest.printPrefix "Data.List.HT.Private:519: "
 {-# LINE 519 "src/Data/List/HT/Private.hs" #-}

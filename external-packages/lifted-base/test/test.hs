@@ -2,6 +2,7 @@
 
 -- from base:
 import Data.Eq ((==))
+import qualified Data.List.NonEmpty as NE
 import Control.Monad (fail, (>>=), (>>))
 import Prelude (fromInteger, fromRational, negate)
 #if !MIN_VERSION_base(4,6,0)
@@ -46,7 +47,7 @@ import Test.HUnit hiding (Test)
 main :: IO ()
 main = defaultMain
     [ testSuite "IdentityT" runIdentityT
-    , testSuite "ListT" $ fmap head . runListT
+    , testSuite "ListT" $ fmap (maybe (error "head: empty list") NE.head . NE.nonEmpty) . runListT
     , testSuite "MaybeT" $ fmap fromJust . runMaybeT
     , testSuite "ReaderT" $ flip runReaderT "reader state"
     , testSuite "WriterT" runWriterT'

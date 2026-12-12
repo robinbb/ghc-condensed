@@ -41,6 +41,7 @@ import Language.Haskell.Syntax.Text
 import Data.Char
 import Data.Monoid
 import qualified Data.List as L
+import qualified Data.List.NonEmpty as NE
 
 genPrimCall :: ExprCtx -> PrimCall -> [StgArg] -> Type -> G (JStgStat, ExprResult)
 genPrimCall ctx (PrimCall lbl _) args t = do
@@ -191,7 +192,7 @@ genForeignCall _ctx
   | tgt == fastStringToShortText hdBuildObjectStr
   , Just pairs <- getObjectKeyValuePairs args
   , TargetIsInThisUnit <- staticTargetUnit ext = do
-      pairs' <- mapM (\(k,v) -> genArg v >>= \vs -> return (k, head vs)) pairs
+      pairs' <- mapM (\(k,v) -> genArg v >>= \vs -> return (k, NE.head (expectNonEmpty vs))) pairs
       return ( (|=) obj (ValExpr (JHash $ listToUniqMap pairs'))
              , ExprInline
              )

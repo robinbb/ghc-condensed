@@ -10,7 +10,7 @@ The Trie uses the Array type internally.
 -}
 module Text.Regex.TDFA.IntArrTrieSet where
 
-import Data.List (init, last, map)
+import Data.List (map)
 import Data.Function (id, (.))
 import Data.Enum (Enum(succ))
 import Data.Int (Int)
@@ -18,6 +18,8 @@ import Data.Int (Int)
 {- By Chris Kuklewicz, 2007. BSD License, see the LICENSE file. -}
 
 import Data.Array.IArray(Array,(!),listArray)
+import qualified Data.List.NonEmpty as NE
+import Prelude (maybe, error)
 
 data TrieSet v = TrieSet { value :: v
                          , next :: Array Int (TrieSet v) }
@@ -53,7 +55,7 @@ fromSinglesMerge emptyValue mergeValues bound keyToValue = trieSet where
     case keys of
       [] -> emptyValue
       [key] -> keyToValue key
-      _ -> mergeValues (keysToValue (init keys)) (keysToValue [last keys])
+      _ -> mergeValues (keysToValue (maybe (error "init: empty list") NE.init (NE.nonEmpty keys))) (keysToValue [maybe (error "last: empty list") NE.last (NE.nonEmpty keys)])
   keysToValue = lookupAsc trieSet
 
 -- | This is a Trie constructor for a complete range of keys that uses

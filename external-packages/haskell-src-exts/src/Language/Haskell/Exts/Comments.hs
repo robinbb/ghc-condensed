@@ -41,7 +41,7 @@ module Language.Haskell.Exts.Comments
     , Comment(..), UnknownPragma(..)
     ) where
 
-import Data.List (dropWhile, filter, head, last, map, null, span, (++))
+import Data.List (dropWhile, filter, map, null, span, (++))
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True), (&&))
 import Data.Function (($), (.))
@@ -50,7 +50,7 @@ import Data.Eq (Eq((==)))
 import Data.Ord (Ord((<)))
 import Data.String (String)
 import Text.Show (Show)
-import Prelude (error)
+import Prelude (error, maybe)
 
 import Language.Haskell.Exts.Syntax
 import Language.Haskell.Exts.SrcLoc
@@ -58,6 +58,7 @@ import Language.Haskell.Exts.SrcLoc
 import Data.Char (isSpace)
 import Data.Traversable
 import Data.Data
+import qualified Data.List.NonEmpty as NE
 
 
 -- | A Haskell comment. The 'Bool' is 'True' if the comment is multi-line, i.e. @{- -}@.
@@ -155,8 +156,8 @@ matchPreviousSrc :: [SrcSpanInfo] -> SrcSpanInfo
 matchPreviousSrc [] =
   error "Language.Haskell.Exts.Annotated.Comments.matchPreviousSrc: empty list"
 matchPreviousSrc srcs =
-  let end = srcSpanEnd $ srcInfoSpan $ head srcs
-  in last $ filter ((end ==) . srcSpanEnd . srcInfoSpan) srcs
+  let end = srcSpanEnd $ srcInfoSpan $ maybe (error "head: empty list") NE.head (NE.nonEmpty srcs)
+  in maybe (error "last: empty list") NE.last (NE.nonEmpty (filter ((end ==) . srcSpanEnd . srcInfoSpan) srcs))
 
 -- | Is a Haddock comment before a given location
 isBefore :: HaddockComment -> SrcSpanInfo -> Bool

@@ -12,6 +12,7 @@ import           Data.List (nub, sortBy, maximumBy, dropWhileEnd)
 
 import System.Console.Docopt.ParseUtils
 import System.Console.Docopt.Types
+import qualified Data.List.NonEmpty as NE
 
 -- * Helpers
 
@@ -71,7 +72,7 @@ pStackedShortOption = try $ do
     char '-'
     chars <- many1 letter
     lastExpectsVal <- pOptionArgument
-    let (firstChars, lastChar) = (init chars, last chars)
+    let (firstChars, lastChar) = (maybe (error "init: empty list") NE.init (NE.nonEmpty chars), maybe (error "last: empty list") NE.last (NE.nonEmpty chars))
         firstPairs = map (\x -> (x,False)) firstChars
         lastPair = (lastChar, lastExpectsVal)
     saveOptionsExpectVal ShortOption (firstPairs ++ [lastPair])

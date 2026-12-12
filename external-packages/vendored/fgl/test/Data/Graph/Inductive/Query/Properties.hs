@@ -15,6 +15,7 @@ properties and tests into one module.
 module Data.Graph.Inductive.Query.Properties where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Data.Graph.Inductive.Arbitrary
 import Data.Graph.Inductive.Example      (clr595, vor)
@@ -330,7 +331,7 @@ test_msTree _ cg = ns == mstNs && S.isSubsetOf mstEs es
     es = S.fromList (labEdges g)
 
     mstNs = S.unions (map (S.fromList . map fst) mst)
-    mstEs = S.unions (map (S.fromList . (zipWith toE <*> tail)) mst)
+    mstEs = S.unions (map (S.fromList . (zipWith toE <*> (maybe (error "tail: empty list") NE.tail . NE.nonEmpty))) mst)
 
     toE (w,l) (v,_) = (v,w,l)
 
@@ -353,8 +354,8 @@ test_sp _ cg = all test_p (map unLPath (msTree g))
                -- Weighting-based test
                && sum (map snd p) >= fromJust (spLength v w g)
       where
-        v = fst (head p)
-        w = fst (last p)
+        v = fst ((maybe (error "head: empty list") NE.head . NE.nonEmpty) p)
+        w = fst ((maybe (error "last: empty list") NE.last . NE.nonEmpty) p)
 
         len_gCon = length (fromJust $ sp v w gCon)
 
@@ -371,8 +372,8 @@ test_sp_Just _ g =
         Nothing -> False
         Just path ->
           not (null path) &&
-          head path == u &&
-          last path == v
+          (maybe (error "head: empty list") NE.head . NE.nonEmpty) path == u &&
+          (maybe (error "last: empty list") NE.last . NE.nonEmpty) path == v
     _ -> property True
 
 -- | Test that 'spLength' and 'sp' return 'Nothing' when destination
@@ -403,7 +404,7 @@ test_trc _ nme = all valid $ nodes gTrans
       --   the successors for n in gTrans are a superset of the successors for n in g.
       null (suc g n \\ suc gTrans n) &&
       --   the successors for n in gTrans are exactly equal to the reachable nodes for n in g, plus n.
-      sort (suc gTrans n) == map head (group (sort (n:[ v | u <- suc g n, v <- reachable u g ])))
+      sort (suc gTrans n) == map (maybe (error "head: empty list") NE.head . NE.nonEmpty) (group (sort (n:[ v | u <- suc g n, v <- reachable u g ])))
 
 -- | The transitive closure of a graph means that if (a, b) is an
 -- edge, and (b, c) is an edge, then (a, c) must also be an edge.
@@ -417,7 +418,7 @@ test_tc _ nme = all valid $ nodes gTrans
       --   the successors for n in gTrans are a superset of the successors for n in g.
       null (suc g n \\ suc gTrans n) &&
       --   the successors for n in gTrans are exactly equal to the reachable nodes for n in g.
-      sort (suc gTrans n) == map head (group (sort [ v | u <- suc g n, v <- reachable u g ]))
+      sort (suc gTrans n) == map (maybe (error "head: empty list") NE.head . NE.nonEmpty) (group (sort [ v | u <- suc g n, v <- reachable u g ]))
 
 -- | The reflexive closure of a graph means that all nodes are a
 -- successor of themselves.

@@ -46,9 +46,10 @@ module Lens.Micro.TH.Internal
 )
 where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
+import qualified Data.List.NonEmpty as NE
 
-import Data.List (concatMap, elem, filter, foldl, head, length, map, null,
+import Data.List (concatMap, elem, filter, foldl, length, map, null,
                   (++))
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Function (id, ($), (.))
@@ -99,9 +100,9 @@ instance HasName Con where
   name f (ForallC bds ctx con) = ForallC bds ctx <$> name f con
 #if MIN_VERSION_template_haskell(2,11,0)
   name f (GadtC ns argTys retTy) =
-    (\n -> GadtC [n] argTys retTy) <$> f (head ns)
+    (\n -> GadtC [n] argTys retTy) <$> f (maybe (error "head: empty list") NE.head (NE.nonEmpty ns))
   name f (RecGadtC ns argTys retTy) =
-    (\n -> RecGadtC [n] argTys retTy) <$> f (head ns)
+    (\n -> RecGadtC [n] argTys retTy) <$> f (maybe (error "head: empty list") NE.head (NE.nonEmpty ns))
 #endif
 
 -- | Generate many new names from a given base name.

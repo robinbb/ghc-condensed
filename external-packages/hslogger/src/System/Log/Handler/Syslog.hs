@@ -42,9 +42,9 @@ module System.Log.Handler.Syslog(
                                        ) where
 
 import Control.Monad ((>>))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (elem, head, (++))
+import Data.List (elem, (++))
 import Data.Function (($), (.))
 import Control.Monad (Monad(return, (>>=)))
 import Data.Eq (Eq)
@@ -70,6 +70,7 @@ import System.IO
 import Control.Monad (void, when)
 
 import UTF8
+import qualified Data.List.NonEmpty as NE
 
 send :: S.Socket -> String -> IO Int
 send s = SBS.send s . toUTF8BS
@@ -233,7 +234,7 @@ openlog_remote fam hostname port ident options' fac pri =
     do
     he <- S.getHostByName hostname
     s <- S.socket fam S.Datagram 0
-    let addr = S.SockAddrInet port (head (S.hostAddresses he))
+    let addr = S.SockAddrInet port (maybe (error "head: empty list") NE.head (NE.nonEmpty (S.hostAddresses he)))
     openlog_generic s addr S.Datagram ident options' fac pri
 
 {- | The most powerful initialization mechanism.  Takes an open datagram

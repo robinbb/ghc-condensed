@@ -20,7 +20,7 @@ module GHC.Data.BooleanFormula (
 import Data.List ( intersperse )
 import Data.List.NonEmpty ( NonEmpty (..), init, last )
 
-import GHC.Prelude hiding ( init, last )
+import GHC.Prelude
 import GHC.Types.Unique
 import GHC.Types.Unique.Set
 import GHC.Types.SrcLoc (unLoc)

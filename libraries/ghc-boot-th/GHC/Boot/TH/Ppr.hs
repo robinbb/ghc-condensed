@@ -1,5 +1,4 @@
 {-# LANGUAGE Trustworthy #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 -- | contains a prettyprinter for the
 -- Template Haskell datatypes
 
@@ -215,8 +214,8 @@ pprExp _ (CompE ss) =
         <+> bar
         <+> commaSep ss'
          <> text "]"
-  where s = last ss
-        ss' = init ss
+  where s = maybe (error "last: empty list") NE.last (NE.nonEmpty ss)
+        ss' = maybe (error "init: empty list") NE.init (NE.nonEmpty ss)
 pprExp _ (ArithSeqE d) = ppr d
 pprExp _ (ListE es) = brackets (commaSep es)
 pprExp i (SigE e t) = parensIf (i > noPrec) $ pprExp sigPrec e

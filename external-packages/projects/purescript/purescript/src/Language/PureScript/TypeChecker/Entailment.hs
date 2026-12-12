@@ -927,4 +927,4 @@ tails1 =
   -- - The only empty element of `tails xs` is the last one (by the definition of `tails`)
   -- - Therefore, if we take all but the last element of `tails xs` i.e.
   --   `init (tails xs)`, we have a nonempty list of nonempty lists
-  NEL.fromList . map NEL.fromList . init . tails . NEL.toList
+  NEL.fromList . map NEL.fromList . (maybe (error "init: empty list") NEL.init . NEL.nonEmpty) . tails . NEL.toList

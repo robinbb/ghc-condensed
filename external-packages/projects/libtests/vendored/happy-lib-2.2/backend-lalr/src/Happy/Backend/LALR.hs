@@ -1,7 +1,7 @@
 module Happy.Backend.LALR where
 
-import Data.List (concat, head, map, tail, unlines, unwords, (++))
-import Data.Maybe (Maybe(Just, Nothing))
+import Data.List (concat, map, unlines, unwords, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (Bool, otherwise)
 import Data.Function (id, ($))
 import Data.String (String)
@@ -9,6 +9,8 @@ import System.IO (IO)
 
 import Happy.Paths
 import Data.Char
+import qualified Data.List.NonEmpty as NE
+import Prelude (error)
 
 lalrBackendDataDir :: IO String
 lalrBackendDataDir = getDataDir
@@ -18,7 +20,7 @@ magicFilter magicName = case magicName of
     Nothing -> id
     Just name' -> let
         small_name = name'
-        big_name = toUpper (head name') : tail name'
+        big_name = toUpper (maybe (error "head: empty list") NE.head (NE.nonEmpty name')) : maybe (error "tail: empty list") NE.tail (NE.nonEmpty name')
         filter_output ('h':'a':'p':'p':'y':rest) = small_name ++ filter_output rest
         filter_output ('H':'a':'p':'p':'y':rest) = big_name ++ filter_output rest
         filter_output (c:cs) = c : filter_output cs

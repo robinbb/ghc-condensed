@@ -3,7 +3,7 @@
 import Control.Monad (fail)
 import Prelude (fromInteger, fromRational, negate)
 import Data.List (concat, concatMap, filter, length, map, product, repeat,
-                  replicate, reverse, scanl, sum, tail, take, unlines, zip,
+                  replicate, reverse, scanl, sum, take, unlines, zip,
                   (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)

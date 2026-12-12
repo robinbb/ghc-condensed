@@ -14,8 +14,8 @@ This module gathers the others together to generate and print the program.
 >     main
 >     ) where
 
-> import Prelude (fromInteger)
-> import Data.List (head, map, span, tail, unlines, (++))
+> import Prelude (fromInteger, maybe, error)
+> import Data.List (map, span, unlines, (++))
 > import Data.Function (id, ($), (.))
 > import Data.Eq (Eq((/=), (==)))
 > import Data.Int (Int)
@@ -32,6 +32,7 @@ This module gathers the others together to generate and print the program.
 > import Control.Monad
 > import System.Environment
 > import System.IO
+> import qualified Data.List.NonEmpty as NE
 
 \end{haskell}
 
@@ -206,7 +207,7 @@ further details).
 >        where
 >        st      =  if c == '\n' then cs' else cs
 >        (s,t1)  =  span ((/=) '\n') st
->        t       =  if t1 == "" then t1 else (tail t1)
+>        t       =  if t1 == "" then t1 else (maybe (error "tail: empty list") NE.tail (NE.nonEmpty t1))
 
 \end{haskell}
 
@@ -220,10 +221,10 @@ values.
 > readval readsfn f str
 >     =  case thing of
 >            []    -> usage defaultArgs
->            (_:_) -> f val (if str' == "" then str' else (tail str'))
+>            (_:_) -> f val (if str' == "" then str' else (maybe (error "tail: empty list") NE.tail (NE.nonEmpty str')))
 >        where
 >        thing        =  readsfn str
->        (val, str')  =  head thing
+>        (val, str')  =  maybe (error "head: empty list") NE.head (NE.nonEmpty thing)
 
 \end{haskell}
 

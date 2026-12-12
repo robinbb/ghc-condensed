@@ -5,6 +5,7 @@
 module Main where
 
 import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 
 import Control.Concurrent (forkIO)
 import Control.Monad (forever)
@@ -37,7 +38,7 @@ makeResponse chunkSize =
 main :: IO ()
 main = do
     args <- getArgs
-    let port = PortNumber $ fromIntegral $ (read $ head args :: Int)
+    let port = PortNumber $ fromIntegral $ (read $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) args :: Int)
         chunkSize = read $ args !! 1
 
     socket <- listenOn port

@@ -9,9 +9,9 @@
 -- use the tag identification functions in "Text.HTML.TagSoup#tag-identification".
 module Text.HTML.TagSoup.Match where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (any, drop, filter, head, init, takeWhile)
+import Data.List (any, drop, filter, takeWhile)
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True), not, (&&))
 import Data.Function (const, (.))
@@ -19,6 +19,7 @@ import Data.Eq (Eq((==)))
 
 import Text.HTML.TagSoup.Type (Tag(..), Attribute)
 import Data.List (tails)
+import qualified Data.List.NonEmpty as NE
 
 -- * Matching Tags
 
@@ -202,5 +203,5 @@ anyAttrValueLit value = anyAttrValue (value==)
 getTagContent :: Eq str => str -> ([Attribute str] -> Bool) -> [Tag str] -> [Tag str]
 getTagContent name pAttrs =
    takeWhile (not . tagCloseLit name) . drop 1 .
-   head . sections (tagOpenLit name pAttrs)
-    where sections p = filter (p . head) . init . tails
+   (maybe (error "head: empty list") NE.head . NE.nonEmpty) . sections (tagOpenLit name pAttrs)
+    where sections p = filter (p . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) . (maybe (error "init: empty list") NE.init . NE.nonEmpty) . tails

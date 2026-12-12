@@ -30,10 +30,9 @@ module Network.Wait (
 
 import Control.Monad ((>>=))
 
-import Data.List (head)
-import Data.Maybe (Maybe(Just))
+import Data.Maybe (Maybe(Just), maybe)
 import Data.Bool (Bool(True))
-import Data.Function (const, ($))
+import Data.Function (const, ($), (.))
 import Data.Functor ((<$>))
 import Control.Monad (Monad((>>)))
 import Control.Applicative (Applicative(pure))
@@ -48,6 +47,8 @@ import Control.Retry
 import Data.Semigroup
 
 import Network.Socket
+import qualified Data.List.NonEmpty as NE
+import Prelude (error)
 
 -------------------------------------------------------------------------------
 
@@ -101,7 +102,7 @@ waitTcpWith
     -> RetryPolicyM m -> HostName -> ServiceName -> m Socket
 waitTcpWith hs policy host port = do
     let hints = defaultHints { addrSocketType = Stream }
-    addr <- head <$> liftIO (getAddrInfo (Just hints) (Just host) (Just port))
+    addr <- (maybe (error "head: empty list") NE.head . NE.nonEmpty) <$> liftIO (getAddrInfo (Just hints) (Just host) (Just port))
     waitSocketWith hs policy addr
 
 -- | `waitSocket` @retryPolicy addrInfo@ is a variant of `waitSocketWith` which

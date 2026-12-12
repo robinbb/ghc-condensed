@@ -9,8 +9,8 @@
 -}
 {-# LANGUAGE BangPatterns #-}
 
-import Prelude (fromInteger, negate)
-import Data.List (head, product, scanl, (++), (!!))
+import Prelude (fromInteger, negate, maybe, error)
+import Data.List (product, scanl, (++), (!!))
 import Data.Function (($), (.))
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord(max, min, (<), (<=), (>=)))
@@ -24,6 +24,7 @@ import Control.Monad
 import System.Environment
 import Foreign hiding (rotate)
 import Data.Semigroup
+import qualified Data.List.NonEmpty as NE
 
 type Perm = Ptr Word8
 
@@ -106,7 +107,7 @@ unrank !idx !n f = allocaArray n $ \ p -> allocaArray n $ \ count ->
 	f p count
 
 main = do
-   n <- fmap (read . head) getArgs
+   n <- fmap (read . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) getArgs
    let fact = product [1..n]
    let bk = fact `quot` 4
    vars <- forM [0,bk..fact-1] $ \ ix -> do

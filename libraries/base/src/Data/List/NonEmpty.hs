@@ -133,10 +133,10 @@ module Data.List.NonEmpty (
 
 
 import           Prelude             hiding (break, cycle, drop, dropWhile,
-                                      filter, foldl, foldr, head, init, iterate,
-                                      last, length, map, repeat, reverse,
+                                      filter, foldl, foldr, iterate,
+                                      length, map, repeat, reverse,
                                       scanl, scanl1, scanr, scanr1, span,
-                                      splitAt, tail, take, takeWhile,
+                                      splitAt, take, takeWhile,
                                       unzip, unzip3, zip, zip3, zipWith, zipWith3, (!!), Applicative(..))
 import qualified Prelude
 

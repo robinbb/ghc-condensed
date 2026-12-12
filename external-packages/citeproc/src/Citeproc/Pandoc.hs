@@ -7,8 +7,8 @@ module Citeproc.Pandoc
 where
 import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (elem, filter, init, last, map, null, reverse, (++))
+import Prelude (fromInteger, maybe, error)
+import Data.List (elem, filter, map, null, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
 import Data.Char (Char)
@@ -29,6 +29,7 @@ import Citeproc.CaseTransform
 import Control.Monad.Trans.State.Strict as S
 import Control.Monad (unless, when)
 import Data.Char (isSpace, isPunctuation, isAlphaNum)
+import qualified Data.List.NonEmpty as NE
 
 instance CiteprocOutput Inlines where
   isEmpty               = null
@@ -150,8 +151,8 @@ punctuationInsideQuotes = B.fromList . go . walk go . B.toList
   endingQuote _ = Nothing
   lastQuote _ [] = Nothing
   lastQuote wrap xs = do
-    (wrapQuote, quoted) <- endingQuote (last xs)
-    return (\ys -> wrap (init xs ++ [wrapQuote ys]), quoted)
+    (wrapQuote, quoted) <- endingQuote (maybe (error "last: empty list") NE.last (NE.nonEmpty xs))
+    return (\ys -> wrap (maybe (error "init: empty list") NE.init (NE.nonEmpty xs) ++ [wrapQuote ys]), quoted)
 
 endWithPunct :: [Inline] -> Bool
 endWithPunct [] = False

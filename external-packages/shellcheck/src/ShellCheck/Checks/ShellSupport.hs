@@ -21,7 +21,7 @@
 {-# LANGUAGE ViewPatterns #-}
 module ShellCheck.Checks.ShellSupport (checker , ShellCheck.Checks.ShellSupport.runTests) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
 import Data.Tuple (snd)
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
@@ -48,6 +48,7 @@ import qualified Data.Map as Map
 import qualified Data.Set as Set
 import Test.QuickCheck.All (forAllProperties)
 import Test.QuickCheck.Test (quickCheckWithResult)
+import qualified Data.List.NonEmpty as NE
 
 data ForShell = ForShell [Shell] (Token -> Analysis)
 
@@ -386,7 +387,7 @@ checkBashisms = ForShell [Sh, Dash, BusyboxSh] $ \t -> do
         checkFlags (flag@(fid, flag'):rest)
             | startsOption flag' = do
                 unless (flag' `matches` validFlagsRegex) $
-                  forM_ (tail flag') $ \letter ->
+                  forM_ (maybe (error "tail: empty list") NE.tail (NE.nonEmpty flag')) $ \letter ->
                     when (letter `notElem` optionsSet) $
                       warnMsg fid 3041 $ "set flag " <> ('-':letter:" is")
                 checkOptions rest

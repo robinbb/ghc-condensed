@@ -27,6 +27,8 @@ import GHC.Platform
 import GHC.Utils.Outputable
 
 import GHC.Utils.Panic
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 pprNatCmmDecl :: IsDoc doc => NCGConfig -> NatCmmDecl RawCmmStatics Instr -> doc
 pprNatCmmDecl config (CmmData section dats) =
@@ -42,7 +44,7 @@ pprNatCmmDecl config proc@(CmmProc top_info lbl _ (ListGraph blocks)) =
         pprSectionAlign config (Section Text lbl) $$
         -- do not
         -- pprProcAlignment config $$
-        (if lbl /= blockLbl (blockId (head blocks)) -- blocks can have clashed names
+        (if lbl /= blockLbl (blockId (NE.head (expectNonEmpty blocks))) -- blocks can have clashed names
           then pprLabel platform lbl -- blocks guaranteed not null, so label needed
           else empty) $$
         vcat (map (pprBasicBlock platform with_dwarf top_info) blocks) $$

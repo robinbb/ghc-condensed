@@ -7,10 +7,11 @@ module Network.Wai.Middleware.StripHeadersSpec (
 ) where
 
 import Control.Monad ((>>), (>>=))
+import qualified Data.List.NonEmpty as NE
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (drop, last, map)
+import Data.List (drop, map)
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(False, True))
 import Data.Function (const, ($), (.))
@@ -71,7 +72,7 @@ spec = describe "stripHeader" $ do
 
         simpleHeaders resp1 `shouldBe` ciTestHeaders
         simpleHeaders resp2 `shouldBe` ciTestHeaders
-        simpleHeaders resp3 `shouldBe` [last ciTestHeaders]
+        simpleHeaders resp3 `shouldBe` [(maybe (error "last: empty list") NE.last . NE.nonEmpty) ciTestHeaders]
 
 testHeaders :: [(ByteString, ByteString)]
 testHeaders = [("Foo", "fooey"), ("Bar", "barbican"), ("Baz", "bazooka")]

@@ -5,6 +5,7 @@
 module Main(main) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import System.FilePath ()
 import Data.Colour
@@ -214,9 +215,9 @@ exampleQ = strutX 2 ||| mconcat
         u :: Located (Trail' Loop V2 Double)
         u = (fromVertices ([w1] ++ vs ++ [wn, w2]) # closeLine) `at` ((xL - offset - 0.5) ^& 0)
         vs = fmap (scaleY 20.0) $ filter (\x -> fst (unp2 x) <= xR - 0.5) $ filter (\x -> fst (unp2 x) > xL - 0.5) majorVs
-        w1 = p2 (fst (unp2 (head vs)), 0.0)
+        w1 = p2 (fst (unp2 ((maybe (error "head: empty list") NE.head . NE.nonEmpty) vs)), 0.0)
         w2 = p2 (xM - 0.5, skala * xMinM)
-        wn = p2 (fst (unp2 (last vs)), 0.0)
+        wn = p2 (fst (unp2 ((maybe (error "last: empty list") NE.last . NE.nonEmpty) vs)), 0.0)
 
     area3 :: Diagram B
     area3 = t # fc yellow # opacity 0.1
@@ -226,8 +227,8 @@ exampleQ = strutX 2 ||| mconcat
         u :: Located (Trail' Loop V2 Double)
         u = (fromVertices ([w1] ++ vs ++ [wn]) # closeLine) `at` (0 ^& 0)
         vs = fmap (scaleY 20.0) $ filter (\x -> fst (unp2 x) <= xL - 0.5) majorVs
-        w1 = p2 (fst (unp2 (head vs)), 0.0)
-        wn = p2 (fst (unp2 (last vs)), 0.0)
+        w1 = p2 (fst (unp2 ((maybe (error "head: empty list") NE.head . NE.nonEmpty) vs)), 0.0)
+        wn = p2 (fst (unp2 ((maybe (error "last: empty list") NE.last . NE.nonEmpty) vs)), 0.0)
 
     area4 :: Diagram B
     area4 = t # fc yellow # opacity 0.1
@@ -237,8 +238,8 @@ exampleQ = strutX 2 ||| mconcat
         u :: Located (Trail' Loop V2 Double)
         u = (fromVertices ([w1] ++ vs ++ [wn]) # closeLine) `at` ((xR - offset - 0.5) ^& 0)
         vs = fmap (scaleY 20.0) $ filter (\x -> fst (unp2 x) > xR - 0.5) majorVs
-        w1 = p2 (fst (unp2 (head vs)), 0.0)
-        wn = p2 (fst (unp2 (last vs)), 0.0)
+        w1 = p2 (fst (unp2 ((maybe (error "head: empty list") NE.head . NE.nonEmpty) vs)), 0.0)
+        wn = p2 (fst (unp2 ((maybe (error "last: empty list") NE.last . NE.nonEmpty) vs)), 0.0)
 
     cs = map mkCircle $ map p2 $ [ (xL - 0.5 - offset, 0.0)
                                  , (xL - 0.5 - offset, skala * xMajL)

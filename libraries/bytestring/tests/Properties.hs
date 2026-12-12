@@ -7,7 +7,7 @@
 
 module Properties (testSuite) where
 
-import Prelude hiding (head, tail)
+import Prelude
 import Foreign.C.String (withCString)
 import Foreign.Storable
 import Foreign.ForeignPtr

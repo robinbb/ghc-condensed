@@ -1925,7 +1925,7 @@ parallel = traverse fork >=> select >=> wait
 
 -- | Split a line into chunks delimited by the given `Pattern`
 cut :: Pattern a -> Text -> [Text]
-cut pattern' txt = head (match (selfless chars `sepBy` pattern') txt)
+cut pattern' txt = (maybe (error "head: empty list") NonEmpty.head . NonEmpty.nonEmpty) (match (selfless chars `sepBy` pattern') txt)
 -- This `head` should be safe ... in theory
 
 -- | Get the current time

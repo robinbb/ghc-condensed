@@ -75,6 +75,7 @@ import Control.Monad.Trans.Reader
 import Data.List (partition, find)
 import Data.Map.Strict (Map)
 import qualified Data.Map.Strict as Map
+import qualified Data.List.NonEmpty as NE
 
 {-
 ************************************************************************
@@ -2149,8 +2150,7 @@ doDerivInstErrorChecks1 mechanism =
           at_last_cls_tv_in_kind kind
             = last_cls_tv `elemVarSet` exactTyCoVarsOfType kind
           at_tcs = classATs cls
-          last_cls_tv = assert (notNull cls_tyvars )
-                        last cls_tyvars
+          last_cls_tv = NE.last (expectNonEmpty cls_tyvars)
 
       unless ats_look_sensible $
         bale_out (DerivErrHasAssociatedDatatypes

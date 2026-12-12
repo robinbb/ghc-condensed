@@ -116,6 +116,7 @@ import           Language.Haskell.TH.Syntax (lift)
 import           Language.Haskell.TH.Quote (QuasiQuoter(..))
 import           Path.Internal.PLATFORM_NAME
 import qualified System.FilePath.PLATFORM_NAME as FilePath
+import qualified Data.List.NonEmpty as NE
 
 --------------------------------------------------------------------------------
 -- Types
@@ -424,7 +425,7 @@ filename (Path l) =
 dirname :: Path b Dir -> Path Rel Dir
 dirname (Path "") = Path ""
 dirname (Path l) | FilePath.isDrive l = Path ""
-dirname (Path l) = Path (last (FilePath.splitPath l))
+dirname (Path l) = Path (maybe (error "last: empty list") NE.last (NE.nonEmpty (FilePath.splitPath l)))
 
 -- | 'splitExtension' is the inverse of 'addExtension'. It splits the given
 -- file path into a valid filename and a valid extension.
@@ -462,7 +463,7 @@ splitExtension :: MonadThrow m => Path b File -> m (Path b File, String)
 splitExtension (Path fpath) =
     if nameDot == [] || ext == []
     then throwM $ HasNoExtension fpath
-    else let fname = init nameDot
+    else let fname = maybe (error "init: empty list") NE.init (NE.nonEmpty nameDot)
          in if fname == [] || fname == "." || fname == ".."
             then throwM $ HasNoExtension fpath
             else return ( Path (normalizeDrive drv ++ dir ++ fname)

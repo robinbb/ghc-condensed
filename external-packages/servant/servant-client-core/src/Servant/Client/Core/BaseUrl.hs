@@ -8,9 +8,9 @@ module Servant.Client.Core.BaseUrl (
     ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (init, null, (++))
+import Data.List (null, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool ((&&), (||))
 import Data.Function (($), (.))
@@ -42,6 +42,7 @@ import           Network.URI                hiding
                  (path)
 import           Safe
 import           Text.Read
+import qualified Data.List.NonEmpty as NE
 
 -- | URI scheme to use
 data Scheme =
@@ -145,7 +146,7 @@ parseBaseUrl s = case parseURI (removeTrailingSlash s) of
     else parseBaseUrl ("http://" ++ s)
  where
   removeTrailingSlash str = case lastMay str of
-    Just '/' -> init str
+    Just '/' -> maybe (error "init: empty list") NE.init (NE.nonEmpty str)
     _ -> str
 
 -- $setup

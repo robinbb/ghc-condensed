@@ -93,6 +93,7 @@ import GHC.Utils.Misc
 import GHC.Hs.Extension ( GhcRn )
 
 import Data.Maybe ( isNothing, catMaybes )
+import qualified Data.List.NonEmpty as NE
 
 {- Note [Avoiding space leaks in toIface*]
    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -486,7 +487,7 @@ toIfaceIdDetails _ (RecSelId { sel_naughty = n
                              , sel_tycon = tc
                              , sel_fieldLabel = fl }) =
   let (iface, first_con) = case tc of
-                RecSelData ty_con    -> ( Left (toIfaceTyCon ty_con), dataConName $ head $ tyConDataCons ty_con)
+                RecSelData ty_con    -> ( Left (toIfaceTyCon ty_con), dataConName $ NE.head (expectNonEmpty (tyConDataCons ty_con)))
                 RecSelPatSyn pat_syn -> ( Right (patSynToIfaceDecl pat_syn), patSynName pat_syn)
   in IfRecSelId iface first_con n fl
 

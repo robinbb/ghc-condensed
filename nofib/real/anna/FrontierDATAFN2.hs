@@ -9,9 +9,9 @@
 -- ==========================================================--
 
 module FrontierDATAFN2 where
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
-import Data.List (filter, head, length, map, tail, (++))
+import Data.List (filter, length, map, (++))
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(False, True), not)
 import Data.Function ((.))
@@ -26,6 +26,7 @@ import SuccsAndPreds2
 import AbstractEval2
 import AbsConc3
 import FrontierMisc2
+import qualified Data.List.NonEmpty as NE
 
 
 
@@ -283,7 +284,7 @@ fdFs_aux :: ACMode ->
 fdFs_aux s_or_l hexpr small_argds big_argds
          coerce trial_max_yy trial_min_xx fromTop memo rands
    = let edgez
-            = fmSelect (head rands) trial_min_xx trial_max_yy fromTop
+            = fmSelect (maybe (error "head: empty list") NE.head (NE.nonEmpty rands)) trial_min_xx trial_max_yy fromTop
          args
             = case edgez of { Just (MkFrel as) -> as; _ -> error "fdFind: unexpected value" }
          args_at_proper_sizes
@@ -305,12 +306,12 @@ fdFs_aux s_or_l hexpr small_argds big_argds
          if      coerced_evald_app == One
          then    fdFs_aux s_or_l
                           hexpr small_argds big_argds coerce
-                          revised_max_yy trial_min_xx False new_memo (tail rands)
+                          revised_max_yy trial_min_xx False new_memo (maybe (error "tail: empty list") NE.tail (NE.nonEmpty rands))
          else
          if      coerced_evald_app == Zero
          then    fdFs_aux s_or_l
                           hexpr small_argds big_argds coerce
-                          trial_max_yy revised_min_xx True new_memo (tail rands)
+                          trial_max_yy revised_min_xx True new_memo (maybe (error "tail: empty list") NE.tail (NE.nonEmpty rands))
          else    panic "fdFs_aux"
 
 

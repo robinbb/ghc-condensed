@@ -26,7 +26,7 @@ module System.Path.Glob (glob, vGlob)
 
 import Control.Monad ((>>=))
 
-import Data.List (concat, filter, head, init, map, (++))
+import Data.List (concat, filter, map, (++))
 import Data.Maybe (Maybe(Just))
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool, not, otherwise, (&&), (||))
@@ -36,7 +36,7 @@ import Control.Monad (Monad(return), mapM)
 import Data.Eq (Eq((/=), (==)))
 import Data.String (String)
 import System.IO (FilePath, IO)
-import Prelude (IOError)
+import Prelude (IOError, maybe, error)
 
 import           Control.Exception     (tryJust)
 import           Data.List             (isSuffixOf)
@@ -45,6 +45,7 @@ import           System.FilePath       (pathSeparator, splitFileName, (</>))
 import           System.IO.HVFS        (HVFS (vDoesDirectoryExist, vDoesExist, vGetDirectoryContents),
                                          SystemFS (SystemFS))
 import           System.Path.WildMatch (wildCheckCase)
+import qualified Data.List.NonEmpty as NE
 
 hasWild :: String -> Bool
 hasWild = hasAny "*?["
@@ -91,7 +92,7 @@ expandGlob fs fn
           dirname = if dirnameslash == [pathSeparator]
                       then [pathSeparator]
                       else if isSuffixOf [pathSeparator] dirnameslash
-                              then init dirnameslash
+                              then maybe (error "init: empty list") NE.init (NE.nonEmpty dirnameslash)
                               else dirnameslash
 
           expandWildBase :: FilePath -> IO [FilePath]
@@ -118,8 +119,8 @@ runGlob fs dirname patt =
        case r of
          Left _ -> return []
          Right names -> let matches = filter (wildCheckCase patt) $ names
-                        in if head patt == '.'
+                        in if maybe (error "head: empty list") NE.head (NE.nonEmpty patt) == '.'
                            then return matches
-                           else return $ filter (\x -> head x /= '.') matches
+                           else return $ filter (\x -> maybe (error "head: empty list") NE.head (NE.nonEmpty x) /= '.') matches
     where ioErrors :: IOError -> Maybe IOError
           ioErrors e = Just e

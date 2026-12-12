@@ -31,9 +31,9 @@ where
 
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
+import Prelude (fromInteger, fromRational, error)
 
-import Data.List (concatMap, last, length, map, maximum, notElem, null,
+import Data.List (concatMap, length, map, maximum, notElem, null,
                   product, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Tuple (fst, snd)
@@ -65,6 +65,7 @@ import Hledger.Data.Dates (nulldate)
 import Text.Printf (printf)
 import Data.Decimal (decimalPlaces, roundTo, Decimal)
 import Data.Word (Word8)
+import qualified Data.List.NonEmpty as NE
 
 
 ------------------------------------------------------------------------------
@@ -392,7 +393,7 @@ priceLookup makepricegraph d from mto =
         in case prices of
           Nothing -> Nothing
           Just [] -> Nothing
-          Just ps -> Just (mpto $ last ps, rate)
+          Just ps -> Just (mpto $ maybe (error "last: empty list") NE.last (NE.nonEmpty ps), rate)
             where
               rates = map mprate ps
               rate =

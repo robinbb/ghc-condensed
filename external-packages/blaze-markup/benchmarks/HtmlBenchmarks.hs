@@ -5,10 +5,10 @@
 module HtmlBenchmarks where
 
 import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 
 import Data.Monoid (Monoid, mempty, mconcat, mappend)
 import Prelude hiding (div, id)
-import qualified Prelude as P
 
 import BenchmarkUtils
 import Text.Blaze
@@ -28,7 +28,7 @@ benchmarks :: [HtmlBenchmark]
 benchmarks =
     [ HtmlBenchmark "bigTable" bigTable bigTableData $
         let h = toHtml $ length bigTableData
-            w = toHtml $ length $ P.head bigTableData
+            w = toHtml $ length $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) bigTableData
         in "Rendering of a big (" >> h >> "x" >> w >> ") HTML table"
     , HtmlBenchmark "basic" basic basicData
         "A simple, small basic template with a few holes to fill in"

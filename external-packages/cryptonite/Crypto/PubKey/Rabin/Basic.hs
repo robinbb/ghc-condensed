@@ -21,9 +21,9 @@ module Crypto.PubKey.Rabin.Basic
     ) where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, maybe, error)
 
-import Data.List (head, length)
+import Data.List (length)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool)
@@ -48,6 +48,7 @@ import           Crypto.Number.Serialize (i2osp, i2ospOf_, os2ip)
 import           Crypto.PubKey.Rabin.OAEP 
 import           Crypto.PubKey.Rabin.Types
 import           Crypto.Random (MonadRandom, getRandomBytes)
+import qualified Data.List.NonEmpty as NE
 
 -- | Represent a Rabin public key.
 data PublicKey = PublicKey
@@ -137,7 +138,7 @@ decrypt oaep pk c =
         c' = os2ip c
         solutions = rights $ toList $ mapTuple (unpad oaep k . i2ospOf_ k) $ sqroot' c' p q a b n
      in if length solutions /= 1 then Nothing
-        else Just $ head solutions
+        else Just $ maybe (error "head: empty list") NE.head (NE.nonEmpty solutions)
       where toList (w, x, y, z) = w:x:y:z:[]
             mapTuple f (w, x, y, z) = (f w, f x, f y, f z)
 

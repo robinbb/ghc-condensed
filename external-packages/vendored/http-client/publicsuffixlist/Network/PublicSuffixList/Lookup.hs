@@ -2,9 +2,9 @@
 module Network.PublicSuffixList.Lookup (effectiveTLDPlusOne, effectiveTLDPlusOne', isSuffix, isSuffix') where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (drop, length, reverse, tail)
+import Data.List (drop, length, reverse)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst, snd)
@@ -19,6 +19,7 @@ import qualified Data.Text         as T
 
 import qualified Network.PublicSuffixList.DataStructure as DS
 import           Network.PublicSuffixList.Types
+import qualified Data.List.NonEmpty as NE
 
 {-|
 OffEnd's Bool argument represents whether we fell off a
@@ -78,7 +79,7 @@ effectiveTLDPlusOne' dataStructure s
           Right t' -> recurse cs (c : prev) t'
         -- Only match against the exception rules if we have a full match
         output _ AtLeaf = Just s
-        output _ (OffEnd True x) = Just $ T.intercalate "." $ tail $ T.splitOn "." x
+        output _ (OffEnd True x) = Just $ T.intercalate "." $ maybe (error "tail: empty list") NE.tail (NE.nonEmpty (T.splitOn "." x))
         -- If we have a subdomain on an existing rule, we're not a suffix
         output (OffEnd _ x) _
           -- A single level domain can never be a eTLD+1

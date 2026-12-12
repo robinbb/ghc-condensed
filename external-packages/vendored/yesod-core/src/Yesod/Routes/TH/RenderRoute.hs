@@ -29,9 +29,9 @@ module Yesod.Routes.TH.RenderRoute
     , discoveryMode
     ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
-import Data.List (filter, last, map, splitAt, zip, (++))
+import Data.List (filter, map, splitAt, zip, (++))
 import Data.Either (Either(Left, Right), either)
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True), not, otherwise)
@@ -59,6 +59,7 @@ import Data.Foldable
 import Yesod.Routes.TH.Internal
 import Data.Char
 import Yesod.Core.Class.Dispatch.ToParentRoute
+import qualified Data.List.NonEmpty as NE
 
 -- | General opts data type for generating yesod.
 --
@@ -575,7 +576,7 @@ mkRenderRouteClauses opts origTyargs =
                 Nothing -> return $ ListE []
                 Just{} -> do
                     tmp <- [|toPathMultiPiece|]
-                    return $ tmp `AppE` VarE (last dyns)
+                    return $ tmp `AppE` VarE (maybe (error "last: empty list") NE.last (NE.nonEmpty dyns))
 
         body <-
             case sub of
@@ -660,7 +661,7 @@ mkRenderRouteNestedClauses parentArgsNames resources = do
                 Nothing -> return $ ListE []
                 Just{} -> do
                     tmp <- [|toPathMultiPiece|]
-                    return $ tmp `AppE` VarE (last dyns)
+                    return $ tmp `AppE` VarE (maybe (error "last: empty list") NE.last (NE.nonEmpty dyns))
 
         body <-
             case sub of

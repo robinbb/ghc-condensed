@@ -168,6 +168,7 @@ import Data.Data       ( dataTypeOf, fromConstr, dataTypeConstrs )
 import Data.Kind       ( Type )
 import Data.List.NonEmpty ( NonEmpty (..) )
 import Language.Haskell.Syntax.Text
+import qualified Data.List.NonEmpty as NE
 
 {- **********************************************************************
 
@@ -593,14 +594,14 @@ getMonoBind (L loc1 (FunBind { fun_id = fun_id1@(L _ f1)
           in go mtchs (combineSrcSpansA loc loc2) binds doc_decls'
     go mtchs loc binds doc_decls
         = let
-            L llm last_m = head mtchs -- Guaranteed at least one
+            L llm last_m = NE.head (expectNonEmpty mtchs) -- Guaranteed at least one
             (llm',loc') = transferAnnsOnlyA llm loc -- Keep comments, transfer trailing
 
-            matches' = reverse (L llm' last_m:tail mtchs)
-            L lfm first_m =  head matches'
+            matches' = reverse (L llm' last_m:NE.tail (expectNonEmpty mtchs))
+            L lfm first_m =  NE.head (expectNonEmpty matches')
             (lfm', loc'') = transferCommentsOnlyA lfm loc'
           in
-            ( L loc'' (makeFunBind fun_id1 (mkLocatedList $ (L lfm' first_m:tail matches')) noAnn)
+            ( L loc'' (makeFunBind fun_id1 (mkLocatedList $ (L lfm' first_m:NE.tail (expectNonEmpty matches'))) noAnn)
               , (reverse doc_decls) ++ binds)
         -- Reverse the final matches, to get it back in the right order
         -- Do the same thing with the trailing doc comments
@@ -1088,7 +1089,7 @@ mkSpecSig inl_prag activation_anns m_rule_binds expr m_sigtypes_ascr
         where
           sigtype_list = fromOL sigtype_ol
           sigs_loc =
-            getHasLoc colon_ann `combineSrcSpans` getHasLoc (last sigtype_list)
+            getHasLoc colon_ann `combineSrcSpans` getHasLoc (NE.last (expectNonEmpty sigtype_list))
 
 -- | Check if the gadt_constrlist is empty. Only raise parse error for
 -- `data T where` to avoid affecting existing error message, see #8258.

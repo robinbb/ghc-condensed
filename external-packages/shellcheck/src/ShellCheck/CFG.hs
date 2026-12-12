@@ -1080,7 +1080,7 @@ handleCommand cmd vars args literalCmd = do
                 pre = [t]
                 literal = getLiteralStringDef "\0" t
                 isKnown = '\0' `notElem` literal
-                match = fmap head $ variableAssignRegex `matchRegex` literal
+                match = fmap (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ variableAssignRegex `matchRegex` literal
                 name = fromMaybe literal match
 
                 asLiteral =

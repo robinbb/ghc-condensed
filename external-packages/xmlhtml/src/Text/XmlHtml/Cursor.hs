@@ -64,9 +64,9 @@ module Text.XmlHtml.Cursor (
     removeGoUp
     ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
-import Data.List (foldl, head, length, null, reverse, splitAt, tail, (++))
+import Data.List (foldl, length, null, reverse, splitAt, (++))
 import Data.Bool (Bool(True), not, otherwise, (||))
 import Data.Function (flip, ($), (.))
 import Data.Eq (Eq)
@@ -78,6 +78,8 @@ import           Control.Monad
 import           Data.Maybe
 import           Data.Text (Text)
 import           Text.XmlHtml
+import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 
 ------------------------------------------------------------------------------
 -- | Just the tag of an element
@@ -158,9 +160,9 @@ getChild i (Cursor n ls rs ps) =
       Element t a cs -> let (lls, rest) = splitAt i cs in
           if i >= length cs || i < 0
             then Nothing
-            else Just $ Cursor (head rest)
+            else Just $ Cursor (maybe (error "head: empty list") NE.head (NE.nonEmpty rest))
                                (reverse lls)
-                               (tail rest)
+                               (maybe (error "tail: empty list") NE.tail (NE.nonEmpty rest))
                                ((ls, (t,a), rs):ps)
       _              -> Nothing
 
@@ -176,7 +178,7 @@ firstChild = getChild 0
 lastChild :: Cursor -> Maybe Cursor
 lastChild (Cursor (Element t a c) ls rs ps) | not (null c)
     = let rc = reverse c
-      in  Just $ Cursor (head rc) (tail rc) [] ((ls, (t,a), rs):ps)
+      in  Just $ Cursor (maybe (error "head: empty list") NE.head (NE.nonEmpty rc)) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty rc)) [] ((ls, (t,a), rs):ps)
 lastChild _
     = Nothing
 

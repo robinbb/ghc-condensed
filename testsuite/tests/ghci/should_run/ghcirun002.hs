@@ -1,5 +1,5 @@
-import Prelude (fromInteger, negate)
-import Data.List (concat, length, map, maximum, null, splitAt, tail, (++),
+import Prelude (fromInteger, negate, error)
+import Data.List (concat, length, map, maximum, null, splitAt, (++),
                   (!!))
 import Data.Bool (otherwise, (&&), (||))
 import Data.Function (($))
@@ -12,6 +12,7 @@ import System.IO (IO, print, putStrLn)
 import Prelude (Integral(div), Num((+), (-)), subtract)
 import Data.Maybe
 import Data.List (intersperse)
+import qualified Data.List.NonEmpty as NE
 
 data Dir = R | D | L | U deriving (Show, Eq, Enum)
 type Spiral = ([[Int]], Int, Dir) -- (rows, current row, next direction)
@@ -65,7 +66,7 @@ update i (sp, cr, d) = (sp', cr', d')
 insertrow :: Int -> [Int] -> [[Int]] -> [[Int]]
 insertrow i r rs = if i == -1 then r:rs else front++[r]++back
     where (front, rest) = splitAt i rs
-          back = if null rest then [] else tail rest
+          back = if null rest then [] else maybe (error "tail: empty list") NE.tail (NE.nonEmpty rest)
 
 printSpiral :: Spiral -> IO ()
 printSpiral (sp, i, d) = putStrLn (concat $ intersperse "\n" (map show sp))

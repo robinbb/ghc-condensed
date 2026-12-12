@@ -121,6 +121,8 @@ import qualified GHC.Unit.Home.Graph as HUG
 
 -- Standard libraries
 import GHC.Exts
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 {- Note [Remote GHCi]
    ~~~~~~~~~~~~~~~~~~
@@ -359,7 +361,7 @@ mkCostCentres interp mod ccs = do
     case lookupFsEnv fs_env mod of
       Just rp -> pure (fs_env, rp)
       Nothing -> do
-        rp <- fmap head $ interpCmd interp $ MallocStrings [bytesFS mod]
+        rp <- fmap (NE.head . expectNonEmpty) $ interpCmd interp $ MallocStrings [bytesFS mod]
         pure (extendFsEnv fs_env mod rp, rp)
   interpCmd interp $ MkCostCentres rp ccs
 

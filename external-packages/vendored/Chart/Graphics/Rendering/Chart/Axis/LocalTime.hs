@@ -27,6 +27,7 @@ module Graphics.Rendering.Chart.Axis.LocalTime
     where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Data.Default.Class
 #if MIN_VERSION_time(1,5,0)
@@ -127,7 +128,7 @@ timeAxis tseq lseq labelf lal cseq contextf clal pts = AxisData {
     visible t    = min' <= t && t <= max'
     labels f ts lal' =
         [ (align lal' m1' m2', f m1)
-          | (m1,m2) <- zip ts (tail ts)
+          | (m1,m2) <- zip ts ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) ts)
           , let m1' = if m1<min' then min' else m1
           , let m2' = if m2>max' then max' else m2 ]
 
@@ -160,7 +161,7 @@ truncateTo :: (HasResolution a) => Fixed a -> Fixed a -> Fixed a
 truncateTo t step = t - t `mod'` step
 
 secondSeq :: Pico -> TimeSeq
-secondSeq step t = (iterate rev t1, tail (iterate fwd t1))
+secondSeq step t = (iterate rev t1, (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) (iterate fwd t1))
   where h0       = todHour (localTimeOfDay t)
         m0       = todMin  (localTimeOfDay t)
         s0       = todSec  (localTimeOfDay t) `truncateTo` (1 / 1000)
@@ -177,7 +178,7 @@ seconds = secondSeq 1
 fiveSeconds = secondSeq 5
 
 minuteSeq :: Int -> TimeSeq
-minuteSeq step t = (iterate rev t1, tail (iterate fwd t1))
+minuteSeq step t = (iterate rev t1, (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) (iterate fwd t1))
   where h0       = todHour (localTimeOfDay t)
         m0       = todMin  (localTimeOfDay t)
         t0       = LocalTime (localDay t) (TimeOfDay h0 m0 0)
@@ -191,7 +192,7 @@ fiveMinutes = minuteSeq 5
 
 -- | A 'TimeSeq' for hours.
 hours :: TimeSeq
-hours t = (iterate rev t1, tail (iterate fwd t1))
+hours t = (iterate rev t1, (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) (iterate fwd t1))
   where h0       = todHour (localTimeOfDay t)
         t0       = LocalTime (localDay t) (TimeOfDay h0 0 0)
         t1       = if t0 < t then t0 else rev t0
@@ -200,7 +201,7 @@ hours t = (iterate rev t1, tail (iterate fwd t1))
 
 -- | A 'TimeSeq' for calendar days.
 days :: TimeSeq
-days t = (map toTime $ iterate rev t1, map toTime $ tail (iterate fwd t1))
+days t = (map toTime $ iterate rev t1, map toTime $ (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) (iterate fwd t1))
   where t0       = localDay t
         t1       = if toTime t0 < t then t0 else rev t0
         rev      = pred
@@ -209,7 +210,7 @@ days t = (map toTime $ iterate rev t1, map toTime $ tail (iterate fwd t1))
 
 -- | A 'TimeSeq' for calendar months.
 months :: TimeSeq
-months t = (map toTime $ iterate rev t1, map toTime $ tail (iterate fwd t1))
+months t = (map toTime $ iterate rev t1, map toTime $ (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) (iterate fwd t1))
   where t0       = let (y,m,_) = toGregorian $ localDay t in fromGregorian y m 1
         t1       = if toTime t0 < t then t0 else rev t0
         rev      = addGregorianMonthsClip (-1)
@@ -218,7 +219,7 @@ months t = (map toTime $ iterate rev t1, map toTime $ tail (iterate fwd t1))
 
 -- | A 'TimeSeq' for calendar years.
 years :: TimeSeq
-years t = (map toTime $ iterate rev t1, map toTime $ tail (iterate fwd t1))
+years t = (map toTime $ iterate rev t1, map toTime $ (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) (iterate fwd t1))
   where t0       = toGregorian (localDay t) ^. _1
         t1       = if toTime t0 < t then t0 else rev t0
         rev      = pred

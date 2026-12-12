@@ -23,6 +23,7 @@ JB for ghc-6.9: replaced Control.Parallel.Strategies by a workaround
 module Main(main) where
 
 import System.Environment
+import qualified Data.List.NonEmpty as NE
 import Data.List hiding (foldl', foldl1')
 -- foldl' is hidden too: the Prelude exports it since base 4.20 and
 -- this module defines its own.
@@ -117,7 +118,7 @@ splitIntoClusters c m1 = mss
         mss = map (colsplit bh) ms
         colsplit [] _  = []
         colsplit (t:ts) rs
-         | head rs == [] = []
+         | maybe (error "head: empty list") NE.head (NE.nonEmpty rs) == [] = []
          | otherwise = (cab:colsplit ts resto)
           where  (cab,resto) = unzip (map (splitAt t) rs)
 
@@ -201,7 +202,7 @@ main = do
                          putStrLn "\n *** defaults: size 100, seq. computation ***"
                  else return () --putStrLn "Cannon's algorithm"
 
-       let    size  = if null args then 100 else read (head args)
+       let    size  = if null args then 100 else read (maybe (error "head: empty list") NE.head (NE.nonEmpty args))
 	      opt   = if length args < 2 then 0 else read (args!!1)
 	      chunk = if length args < 3 then 1
                                          else read (args!!2)
@@ -233,7 +234,7 @@ listToListList c m
 
 
 printMat :: Matrix -> IO ()
-printMat m = putStrLn ("Matrix: " ++ (show (length (head m)))
+printMat m = putStrLn ("Matrix: " ++ (show (length (maybe (error "head: empty list") NE.head (NE.nonEmpty m))))
                        ++ " x " ++ (show $ length m) ++ "\n"
                        ++ (showMat m))
 

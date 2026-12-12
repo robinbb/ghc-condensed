@@ -1,12 +1,13 @@
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Data.List (head, length)
+import Prelude (fromInteger, maybe, error)
+import Data.List (length)
 import Data.Function (($))
 import Control.Monad (Monad(return))
 import System.IO (IO, print)
 import Prelude (Num((-)), fromIntegral)
 import Foreign
 import Foreign.C.Types
+import qualified Data.List.NonEmpty as NE
 
 foreign import ccall "wrapper"
    mkComparator :: (Ptr Int -> Ptr Int -> IO CInt)
@@ -28,6 +29,6 @@ main = do
    let values = [ 12, 56, 90, 34, 78 ] :: [Int]
        n      = length values
    withArray values $ \ buf -> do
-      qsort buf (fromIntegral n) (fromIntegral (sizeOf (head values))) c
+      qsort buf (fromIntegral n) (fromIntegral (sizeOf (maybe (error "head: empty list") NE.head (NE.nonEmpty values)))) c
       values' <- peekArray n buf
       print values'

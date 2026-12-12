@@ -1,10 +1,10 @@
 -- |HUnit tests and QuickQuick properties for Happstack.Server.*
 module Happstack.Server.Tests (allTests) where
 
-import Prelude (fromInteger, fromRational)
+import Prelude (fromInteger, fromRational, maybe)
 import Prelude (error)
 
-import Data.List (last, map, notElem, (++))
+import Data.List (map, notElem, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right), either)
 import Data.Bool (Bool(False, True))
@@ -40,6 +40,7 @@ import Happstack.Server.Internal.RFC822Headers (ContentDisposition(..), parseCon
 import Happstack.Server.SURI(ToSURI(..), path, query)
 import Test.HUnit as HU (Test(..), (~:), (@?=), (@=?), assertEqual)
 import Text.ParserCombinators.Parsec
+import qualified Data.List.NonEmpty as NE
 
 -- |All of the tests for happstack-util should be listed here.
 allTests :: Test
@@ -178,7 +179,7 @@ cookieHeaderOrderTest =
        res <- simpleHTTP'' cookieHeaderOrderTestHandler req
        let pair = case (Map.lookup (B.pack "set-cookie") (rsHeaders res)) of { Just pair -> pair; _ -> error "cookieHeaderOrderTest: unexpected value" }
        assertEqual "Add cookie wins" False $ B.isInfixOf (B.pack "Max-Age=0")
-                                                         (last $ hValue pair)
+                                                         (maybe (error "last: empty list") NE.last (NE.nonEmpty (hValue pair)))
 
 uncompressedResponse :: Test
 uncompressedResponse =

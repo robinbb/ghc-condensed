@@ -75,7 +75,7 @@ import Data.Semigroup.Foldable (Foldable1(..), traverse1_)
 import Data.Semigroupoid (Semigroupoid (..))
 import Data.Functor.Contravariant (Contravariant(..))
 
-import Prelude hiding (head, last, minimum, maximum)
+import Prelude hiding (minimum, maximum)
 
 import qualified Control.Foldl as Foldl
 

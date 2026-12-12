@@ -33,6 +33,7 @@ import           System.FilePath hiding (combine)
 
 import           Test.Hspec.Discover.Config
 import           Test.Hspec.Discover.Sort
+import qualified Data.List.NonEmpty as NE
 
 instance IsString ShowS where
   fromString = showString
@@ -86,7 +87,7 @@ moduleName src conf = fromMaybe (if configNoMain conf then pathToModule src else
 pathToModule :: FilePath -> String
 pathToModule f = toUpper m:ms
   where
-    fileName = last $ splitDirectories f
+    fileName = maybe (error "last: empty list") NE.last (NE.nonEmpty (splitDirectories f))
     (m, ms) = case takeWhile (/= '.') fileName of { m:ms -> (m, ms); _ -> error "m: unexpected value" }
 
 driverWithFormatter :: String -> ShowS

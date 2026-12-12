@@ -35,8 +35,8 @@ module Data.Quantity (
 
 where
 import Data.Eq ((==))
-import Prelude (fromInteger, negate)
-import Data.List (head, iterate, length, lookup, map, reverse, zip, (++),
+import Prelude (fromInteger, negate, maybe)
+import Data.List (iterate, length, lookup, map, reverse, zip, (++),
                   (!!))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
@@ -51,6 +51,7 @@ import Text.Show (Show(show))
 import Prelude (Double, Floating((**)), Fractional(fromRational, (/)),
                 Integral, Num(abs, (*), (+), (-)), Real(toRational),
                 RealFrac(round), error, fromIntegral)
+import qualified Data.List.NonEmpty as NE
 import safe Data.Char ( toLower )
 import safe Data.List (find)
 import safe Text.Printf ( printf )
@@ -80,7 +81,7 @@ siOpts = SizeOpts {base = 10,
 {- | Takes a number and returns a new (quantity, suffix) combination.
 The space character is used as the suffix for items around 0. -}
 quantifyNum :: (Ord a, Real a, Floating b, Ord b) => SizeOpts -> a -> (b, Char)
-quantifyNum opts n = (\(x, s) -> (head x, s)) $ quantifyNums opts [n]
+quantifyNum opts n = (\(x, s) -> (maybe (error "head: empty list") NE.head (NE.nonEmpty x), s)) $ quantifyNums opts [n]
 
 {- | Like 'quantifyNum', but takes a list of numbers.  The first number in
 the list will be evaluated for the suffix.  The same suffix and scale will
@@ -107,7 +108,7 @@ quantifyNums opts (headnum:xs) =
           (usedexp, expidx) =
               case find finderfunc (reverse incrIdxList) of
                   Just x  -> x
-                  Nothing -> head incrIdxList -- If not found, it's smaller than the first
+                  Nothing -> maybe (error "head: empty list") NE.head (NE.nonEmpty incrIdxList) -- If not found, it's smaller than the first
           suffix = (suffixes opts !! (fromIntegral expidx))
           procnum n = (fromRational . toRational $ n) /
                       ((fromIntegral (base opts) ** (fromIntegral usedexp)))

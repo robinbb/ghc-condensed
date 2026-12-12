@@ -82,10 +82,10 @@ module Text.Pandoc.Shared (
                     ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
 import Data.List (all, any, break, concat, concatMap, cycle, drop,
-                  dropWhile, elem, filter, foldr, init, last, lookup, map,
+                  dropWhile, elem, filter, foldr, lookup, map,
                   notElem, null, repeat, reverse, zipWith, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
@@ -140,6 +140,7 @@ import Text.Pandoc.Walk
 -- for addPandocAttributes:
 import Commonmark.Pandoc (Cm(..))
 import Commonmark (HasAttributes(..))
+import qualified Data.List.NonEmpty as NE
 
 --
 -- List processing
@@ -468,7 +469,7 @@ compactify :: [Blocks]  -- ^ List of list items (each a list of blocks)
            -> [Blocks]
 compactify [] = []
 compactify items =
-  let (others, final) = (init items, last items)
+  let (others, final) = (maybe (error "init: empty list") NE.init (NE.nonEmpty items), maybe (error "last: empty list") NE.last (NE.nonEmpty items))
   in  case reverse (B.toList final) of
            (Para a:xs)
              | not (any isPara xs || any (any isPara . B.toList) others)

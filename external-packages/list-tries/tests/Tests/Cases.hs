@@ -5,6 +5,7 @@
 module Tests.Cases (tests) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Monad                  (join)
 import Test.Framework                 (testGroup)
@@ -106,7 +107,7 @@ $(makeFunc mapsOnly ["fromList","unionWithKey"] [d|
           a = fromList $ zip al [1..] :: TrieType
           b = fromList $ zip bl [length al..]
        in unionWithKey (\k vl vr -> vl - vr + length k) a b
-          == fromList (("tom",3+1-length al) : zip (tail al ++ tail bl) [2..])
+          == fromList (("tom",3+1-length al) : zip ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) al ++ (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) bl) [2..])
  |])
 $(makeFunc mapsOnly ["fromList","differenceWithKey"] [d|
    differenceWithKey1 fromList differenceWithKey =
@@ -115,7 +116,7 @@ $(makeFunc mapsOnly ["fromList","differenceWithKey"] [d|
           a = fromList $ zip al [1..] :: TrieType
           b = fromList $ zip bl [length al..]
        in differenceWithKey (\k vl vr -> Just $ vl - vr + length k) a b
-          == fromList (("tom",3+1-length al) : zip (tail al) [2..])
+          == fromList (("tom",3+1-length al) : zip ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) al) [2..])
  |])
 $(makeFunc mapsOnly ["fromList","differenceWithKey"] [d|
    differenceWithKey2 fromList differenceWithKey =
@@ -124,7 +125,7 @@ $(makeFunc mapsOnly ["fromList","differenceWithKey"] [d|
           a = fromList $ zip al [1..] :: TrieType
           b = fromList $ zip bl [length al..]
        in differenceWithKey (\k vl vr -> Just $ vl - vr + length k) a b
-          == fromList (("shiner",6+1-length al) : zip (tail al) [2..])
+          == fromList (("shiner",6+1-length al) : zip ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) al) [2..])
  |])
 $(makeFunc mapsOnly ["fromList","differenceWithKey"] [d|
    differenceWithKey3 fromList differenceWithKey =
@@ -133,7 +134,7 @@ $(makeFunc mapsOnly ["fromList","differenceWithKey"] [d|
           a = fromList $ zip al [1..] :: TrieType
           b = fromList $ zip bl [length al..]
        in differenceWithKey (\_ _ _ -> Nothing) a b
-          == fromList (zip (init al) [1..])
+          == fromList (zip ((maybe (error "init: empty list") NE.init . NE.nonEmpty) al) [1..])
  |])
 $(makeFunc mapsOnly ["fromList","intersectionWithKey"] [d|
    intersectionWithKey1 fromList intersectionWithKey =

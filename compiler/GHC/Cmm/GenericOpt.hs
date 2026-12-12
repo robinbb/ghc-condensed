@@ -14,7 +14,7 @@ module GHC.Cmm.GenericOpt
    )
 where
 
-import GHC.Prelude hiding (head)
+import GHC.Prelude
 import GHC.Platform
 import GHC.CmmToAsm.PIC
 import GHC.CmmToAsm.Config

@@ -3,10 +3,9 @@ module Data.Graph.Inductive.Query.ArtPoint(
 ) where
 
 import Data.Eq ((==))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error, (.))
 
-import Data.List (concatMap, elem, filter, head, length, map, minimum, null,
-                  tail)
+import Data.List (concatMap, elem, filter, length, map, minimum, null)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (snd)
 import Data.Bool (Bool(False), not, otherwise)
@@ -18,6 +17,7 @@ import Text.Show (Show)
 import Prelude (Num((+)))
 
 import Data.Graph.Inductive.Graph
+import qualified Data.List.NonEmpty as NE
 
 
 ------------------------------------------------------------------------------
@@ -42,7 +42,7 @@ data LOWTree a = Brc (a,a,a) [LOWTree a]
 ------------------------------------------------------------------------------
 getBackEdges :: Node -> [[(Node,Int)]] -> [(Node,Int)]
 getBackEdges _ [] = []
-getBackEdges v ls   = map head (filter (elem (v,0)) (tail ls))
+getBackEdges v ls   = map (maybe (error "head: empty list") NE.head . NE.nonEmpty) (filter (elem (v,0)) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty ls)))
 
 ------------------------------------------------------------------------------
 -- Builds a DFS tree for a given graph. Each element (v,n,b) in the tree
@@ -93,7 +93,7 @@ lowTree (B (v,n,bcks) trs) = Brc (v,n,lowv) ts
 -- contains: the node number v, the DFS number n, and the low number low.
 ------------------------------------------------------------------------------
 getLowTree :: (Graph gr) => gr a b -> Node -> LOWTree Int
-getLowTree g v = lowTree (head dfsf)
+getLowTree g v = lowTree (maybe (error "head: empty list") NE.head (NE.nonEmpty dfsf))
                   where (dfsf, _, _) = dfsTree 0 0 [v] [] g
 
 ------------------------------------------------------------------------------

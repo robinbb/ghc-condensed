@@ -42,8 +42,8 @@ trail alone, but adding the information prevents
 unnecessary traversal of the trail.
 
 \begin{code}
-import Prelude (fromInteger)
-import Data.List (init, last, length, notElem, take, (++), (!!))
+import Prelude (fromInteger, maybe)
+import Data.List (length, notElem, take, (++), (!!))
 import Data.Bool (Bool(True), otherwise, (&&))
 import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord((<=), (>)))
@@ -51,6 +51,7 @@ import Data.Int (Int)
 import Text.Show (Show(show, showsPrec), showString)
 import Prelude (Integral(div, mod), Num((*), (+), (-)), error)
 import Sort(quickSort)
+import qualified Data.List.NonEmpty as NE
 
 type Tile     = (Int,Int)
 data ChessSet = Board Int Int Tile [Tile]
@@ -102,9 +103,9 @@ depending on the representation ensures the remaining trail is valid
 
 \begin{code}
 deleteFirst::ChessSet -> ChessSet
-deleteFirst (Board s n f ts) = Board s (n-1) (last ts') ts'
+deleteFirst (Board s n f ts) = Board s (n-1) (maybe (error "last: empty list") NE.last (NE.nonEmpty ts')) ts'
 			       where
-			           ts' = init ts
+			           ts' = maybe (error "init: empty list") NE.init (NE.nonEmpty ts)
 
 
 positionPiece::Int -> ChessSet -> Tile

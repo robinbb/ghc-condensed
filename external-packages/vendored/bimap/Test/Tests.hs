@@ -1,6 +1,7 @@
 module Test.Tests where
 
 import Data.List (nub, sort)
+import qualified Data.List.NonEmpty as NE
 import qualified Data.Set as S
 import Prelude hiding (null, lookup, filter,map)
 import qualified Prelude as P
@@ -111,14 +112,14 @@ prop_clobberL bi b' =
     ==>
     (a, b) `pairNotMember` insert a b' bi
     where
-    (a, b) = head . toList $ bi :: (Int, Integer)
+    (a, b) = (maybe (error "head: empty list") NE.head . NE.nonEmpty) . toList $ bi :: (Int, Integer)
 
 prop_clobberR bi a' =
     (not . null $ bi) && (a' `notMember` bi)
     ==>
     (a, b) `pairNotMember` insert a' b bi
     where
-    (a, b) = head . toList $ bi :: (Int, Integer)
+    (a, b) = (maybe (error "head: empty list") NE.head . NE.nonEmpty) . toList $ bi :: (Int, Integer)
 
 -- if we politely insert two members, neither of which is present,
 -- then the two are successfully associated

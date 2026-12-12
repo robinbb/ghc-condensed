@@ -1,9 +1,9 @@
 
  module InterpUtils where
 
- import Prelude (fromInteger, negate)
+ import Prelude (fromInteger, negate, maybe)
 
- import Data.List (concat, filter, head, length, map, unwords, (++))
+ import Data.List (concat, filter, length, map, unwords, (++))
  import Data.Bool (Bool(False, True), otherwise, (||))
  import Data.Function (const, id, (.))
  import Data.Eq (Eq((/=), (==)))
@@ -15,6 +15,7 @@
  import GenUtils
  import DataTypes
  import Data.Array -- 1.3
+ import qualified Data.List.NonEmpty as NE
 
 
 
@@ -74,7 +75,7 @@
                ++ show (unwords (map userFormat correct_move))
                ++ ":" ++ {- userFormat absmove ++ -} "\n"
                ++ userFormat brd)
-               else head correct_move
+               else maybe (error "head: empty list") NE.head (NE.nonEmpty correct_move)
 
        correct_move = 
                filter (sameQueening queen . extractSpecialFromPlayMove)
@@ -132,7 +133,7 @@
                ++ show (unwords (map userFormat correct_move))
                ++ ":" {- ++ userFormat absmove -} ++ "\n"
                ++ userFormat brd)
-               else head correct_move
+               else maybe (error "head: empty list") NE.head (NE.nonEmpty correct_move)
        disamb = case move_dest of
                  (Just _,Nothing) -> ""        -- fg => fxg4, no disambig.
                  _ -> disAmb

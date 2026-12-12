@@ -6,7 +6,7 @@ module System.Console.CmdArgs.Explicit.Complete(
     completeBash, completeZsh
     ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
 import Data.Bool (otherwise)
 import Data.Function (id, ($), (.))
@@ -22,6 +22,7 @@ import System.Console.CmdArgs.Explicit.Type
 import Control.Monad
 import Data.List
 import Data.Maybe
+import qualified Data.List.NonEmpty as NE
 
 
 -- | How to complete a command line option.
@@ -61,7 +62,7 @@ complete
 complete mode_ args_ (i,_) = nub $ followArgs mode args now
     where
         (seen,next) = splitAt i args_
-        now = head $ next ++ [""]
+        now = maybe (error "head: empty list") NE.head (NE.nonEmpty (next ++ [""]))
         (mode,args) = followModes mode_ seen
 
 
@@ -146,7 +147,7 @@ expectFlagHelp typ x = case typ of
     "DIR" -> [CompleteDir "" x]
     "FILE/DIR" -> [CompleteFile "" x, CompleteDir "" x]
     "DIR/FILE" -> [CompleteDir "" x, CompleteFile "" x]
-    '[':s | "]" `isSuffixOf` s -> expectFlagHelp (init s) x
+    '[':s | "]" `isSuffixOf` s -> expectFlagHelp (maybe (error "init: empty list") NE.init (NE.nonEmpty s)) x
     _ -> []
 
 

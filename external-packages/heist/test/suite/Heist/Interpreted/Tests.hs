@@ -8,6 +8,7 @@ module Heist.Interpreted.Tests
   ) where
 
 import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
@@ -495,7 +496,7 @@ instance Arbitrary X.Node where
   shrink (X.Element _ [] []) = []
   shrink (X.Element n [] (_:cs)) = [X.Element n [] cs]
   shrink (X.Element n (_:as) []) = [X.Element n as []]
-  shrink (X.Element n as cs) = [X.Element n as (tail cs), X.Element n (tail as) cs]
+  shrink (X.Element n as cs) = [X.Element n as ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) cs), X.Element n ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) as) cs]
   shrink _ = []
 
 instance Arbitrary T.Text where

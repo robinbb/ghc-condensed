@@ -1,17 +1,16 @@
 {-# LANGUAGE TypeApplications #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 module ShouldCompile where
 
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (head, tail)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))
 import Data.Char (Char)
 import Data.Function (id, ($))
 import Data.Int (Int)
+import qualified Data.List.NonEmpty as NE
 
 {-------- Examples from the paper ---------}
 
@@ -31,13 +30,13 @@ ids :: [forall a. a -> a]
 ids = [id1,id1]
 
 t1 :: [forall a. a -> a]
-t1 = tail ids
+t1 = maybe (error "tail: empty list") NE.tail (NE.nonEmpty ids)
 
 t2 :: [forall a. a -> a]
 t2 = sing id
 
 t3 :: forall a. a -> a
-t3 = head ids
+t3 = maybe (error "head: empty list") NE.head (NE.nonEmpty ids)
 
 t4 :: forall b. (forall a. a->a, b->b)
 t4 = (id, id)

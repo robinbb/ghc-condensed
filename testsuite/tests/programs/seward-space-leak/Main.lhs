@@ -65,6 +65,7 @@ Collector: APPEL  HeapSize: 4,194,304 (bytes)
 > module Main where
 
 > import Prelude hiding (traverse)
+> import qualified Data.List.NonEmpty as NE
 
 %============================================================
 %============================================================
@@ -278,8 +279,8 @@ corresponding output position.
 >                other -> cax empty ps (other:res)
 >        cax _ _ _ = error "cax: unexpected arguments"
 
-> lkup env k = head ( [v | (kk,v) <- env, kk == k] ++ 
->                       [error ( "Can't look up " ) ] )
+> lkup env k = maybe (error "head: empty list") NE.head (NE.nonEmpty ( [v | (kk,v) <- env, kk == k] ++ 
+>                       [error ( "Can't look up " ) ] ))
 
 %============================================================
 %============================================================

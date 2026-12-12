@@ -1,6 +1,7 @@
 module HUnitTestExtended (extendedTests) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Test.HUnit
 import HUnitTestBase
@@ -17,5 +18,5 @@ extendedTests = test [
         expectUnspecifiedError (TestCase (error "error")),
 
     "tail []" ~:
-        expectUnspecifiedError (TestCase (tail [] `seq` return ()))
+        expectUnspecifiedError (TestCase ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) [] `seq` return ()))
     ]

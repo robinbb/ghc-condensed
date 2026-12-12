@@ -20,9 +20,10 @@
 -----------------------------------------------------------------------------
 module Main (main) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, maybe, error)
+import qualified Data.List.NonEmpty as NE
 
-import Data.List (last, map)
+import Data.List (map)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($), (.))
 import Data.Eq (Eq)
@@ -109,12 +110,12 @@ case_read_state_record_field =
     test = use $ box . high . y
 
 case_read_record_field_and_apply_function =
-  (trig^.points . to last . to (vectorFrom origin) . x)
+  (trig^.points . to (maybe (error "last: empty list") NE.last . NE.nonEmpty) . to (vectorFrom origin) . x)
     @?= 8
 
 case_read_state_record_field_and_apply_function =
   runState test trig @?= (8, trig)
-  where test = use $ points . to last . to (vectorFrom origin) . x
+  where test = use $ points . to (maybe (error "last: empty list") NE.last . NE.nonEmpty) . to (vectorFrom origin) . x
 
 case_write_record_field =
   (trig & box . high . y .~ 6)

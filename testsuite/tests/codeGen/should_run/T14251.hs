@@ -3,12 +3,14 @@ module Main where
 
 import Control.Monad ((>>))
 
-import Data.List (last, length, (++))
+import Data.List (length, (++))
 import Data.String (String)
 import Text.Show (Show(show))
 import System.IO (putStrLn)
 
 import GHC.Exts
+import qualified Data.List.NonEmpty as NE
+import Prelude (maybe, error)
 
 {-# NOINLINE f #-}
 f :: (Int# -> Float# -> Double# -> Float# -> Double# -> String) -> String
@@ -30,5 +32,5 @@ r i = let !(I# z) = length [I# 1# .. I# i] in \j k l m -> p z j k l m
 main = do
   putStrLn (f p)    -- fast call
   putStrLn (f r)    -- slow call: function but wrong arity
-  let g = last [q 1#]
+  let g = maybe (error "last: empty list") NE.last (NE.nonEmpty [q 1#])
   putStrLn (f g)    -- slow call: thunk

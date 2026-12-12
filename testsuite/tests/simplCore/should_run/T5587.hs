@@ -4,17 +4,18 @@
 
 module Main(main) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (head, map)
+import Data.List (map)
 import Data.Bool (Bool)
 import Data.Function (id, ($))
 import System.IO (print)
 import Prelude (error, seq)
+import qualified Data.List.NonEmpty as NE
 
 hiddenError = error "hidden error"
 
-main = print $ seq (head (map (\a -> \b -> hiddenError) (hiddenError::[] Bool))) id [1]
+main = print $ seq (maybe (error "head: empty list") NE.head (NE.nonEmpty (map (\a -> \b -> hiddenError) (hiddenError::[] Bool)))) id [1]
 
 {-  See notes in #5587
 f a b =  a

@@ -31,6 +31,7 @@ module Graphics.Rendering.Chart.Plot.AreaSpots
   ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Graphics.Rendering.Chart.Geometry hiding (scale, x0, y0)
 import Graphics.Rendering.Chart.Drawing
@@ -179,7 +180,7 @@ renderSpotLegend4D :: AreaSpots4D z t x y -> Rect -> BackendProgram ()
 renderSpotLegend4D p (Rect p1 p2) = do
     let radius = min (abs (p_y p1 - p_y p2)) (abs (p_x p1 - p_x p2))
         centre = linearInterpolate p1 p2
-        palCol = head $ _area_spots_4d_palette p
+        palCol = (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ _area_spots_4d_palette p
         psSpot = filledCircles radius $ withOpacity palCol
                                         (_area_spots_4d_opacity p)
         psOutline = hollowCircles radius (_area_spots_4d_linethick p)

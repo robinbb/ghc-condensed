@@ -3,6 +3,7 @@
 module Network.HTTP.Media.Tests (tests) where
 
 import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 
 import Control.Monad (join, replicateM, (>=>))
 import Data.Foldable (foldlM)
@@ -55,7 +56,7 @@ testParse =
   where
     medias = listOf1 genMediaType
     qualities = medias >>= mapM (flip fmap (choose (0, 1000)) . Quality)
-    padConcat f l = flip (foldlM (padComma f)) (tail l) =<< f (head l)
+    padConcat f l = flip (foldlM (padComma f)) ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) l) =<< f ((maybe (error "head: empty list") NE.head . NE.nonEmpty) l)
     padComma f a b = pad a <$> padString "," <*> f b
     padQuality qMedia = do
       semi <- padString ";"
@@ -141,17 +142,17 @@ testMatch name match qToI =
       testProperty "Left biased" $ do
         server <- genNubServer
         let client = qToI $ map maxQuality server
-        return $ match server client === Just (head server),
+        return $ match server client === Just ((maybe (error "head: empty list") NE.head . NE.nonEmpty) server),
       testProperty "Against */*" $ do
         server <- genNubServer
         let stars = "*/*" :: MediaType
         return $
           match server (qToI [maxQuality stars])
-            === Just (head server),
+            === Just ((maybe (error "head: empty list") NE.head . NE.nonEmpty) server),
       testProperty "Against type/*" $ do
         server <- genNubServer
-        let client = qToI [maxQuality (subStarOf $ head server)]
-        return $ match server client === Just (head server),
+        let client = qToI [maxQuality (subStarOf $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) server)]
+        return $ match server client === Just ((maybe (error "head: empty list") NE.head . NE.nonEmpty) server),
       testQuality match qToI
     ]
 

@@ -1,12 +1,13 @@
-import Prelude (fromInteger)
-import Data.List (concatMap, foldr1, head, (!!))
+import Prelude (fromInteger, maybe, error)
+import Data.List (concatMap, foldr1, (!!))
 import Data.Function (($))
 import Control.Monad (Monad((>>)))
 import System.IO (print)
 import Prelude (undefined)
+import qualified Data.List.NonEmpty as NE
 foo :: (() -> () -> [()] -> [()]) -> () -> [()] -> [()]
 foo k =
-  \_ xs -> concatMap ($ [head xs]) [bar]
+  \_ xs -> concatMap ($ [maybe (error "head: empty list") NE.head (NE.nonEmpty xs)]) [bar]
  where
   bar =
     let k' = k undefined undefined

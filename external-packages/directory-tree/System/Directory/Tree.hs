@@ -88,6 +88,7 @@ module System.Directory.Tree (
 
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 {-
 TODO:
@@ -563,8 +564,8 @@ zipPaths (b :/ t) = zipP b t
 
 -- extracting pathnames and base names:
 topDir, baseDir :: FilePath -> FilePath
-topDir = last . splitDirectories
-baseDir = joinPath . init . splitDirectories
+topDir = (maybe (error "last: empty list") NE.last . NE.nonEmpty) . splitDirectories
+baseDir = joinPath . (maybe (error "init: empty list") NE.init . NE.nonEmpty) . splitDirectories
 
 
 

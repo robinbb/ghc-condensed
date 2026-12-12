@@ -4,15 +4,16 @@ module Main (main) where
 
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (head, length, map)
+import Data.List (length, map)
 import Data.Eq (Eq((/=)))
 import System.IO (IO, print)
 import Prelude (seq)
 
 import           Data.ByteString        (ByteString)
 import qualified Data.ByteString        as B
+import qualified Data.List.NonEmpty as NE
 
 answers :: [ByteString]
 answers = map (B.filter (/= 0x20))
@@ -34,4 +35,4 @@ main = do
     print (seq x ())
     print (seq y ())
     print (length answers)
-    print (seq (head answers) ()) -- segfault!
+    print (seq (maybe (error "head: empty list") NE.head (NE.nonEmpty answers)) ()) -- segfault!

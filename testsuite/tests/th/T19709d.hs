@@ -4,4 +4,4 @@ module T19709d where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-$( case tail "hello" of "hello" -> return [] )
+$( case drop 1 "hello" of "hello" -> return [] )

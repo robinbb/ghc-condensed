@@ -5,6 +5,7 @@ module Main (main) -- wang
 where {
     import Control.Monad (replicateM_);
     import System.Environment (getArgs);
+    import qualified Data.List.NonEmpty as NE;
 --partain: import Fast2haskell;
 #include "Fast2haskell.hs"
     strict_show_i::Int -> [Char];
@@ -31,7 +32,7 @@ type
             r_a'=((-) :: (Double -> Double -> Double)) a_a (((*) :: (Double -> Double -> Double)) r_fact r_e);
             r_g'=((negate) :: (Double -> Double)) (((*) :: (Double -> Double -> Double)) r_fact r_g);
             r_s'=((-) :: (Double -> Double -> Double)) a_r (((*) :: (Double -> Double -> Double)) r_fact r_s);
-            (r_e,r_f,r_g,r_s)=head r_res;
+            (r_e,r_f,r_g,r_s)=maybe (error "head: empty list") NE.head (NE.nonEmpty r_res);
             r_res=f_el22 ((:) a_row a_rest);
             r_fact=((/) :: (Double -> Double -> Double)) a_c r_f
          } in  (:) (r_a',a_b,r_g',r_s') r_res;
@@ -41,7 +42,7 @@ type
     f_el23 ((a_a,a_b,a_c,a_r):a_row:a_rest)=
         let {
             r_g'=((-) :: (Double -> Double -> Double)) a_r (((*) :: (Double -> Double -> Double)) r_fact r_s);
-            (_,r_f,_,r_s)=head r_res;
+            (_,r_f,_,r_s)=maybe (error "head: empty list") NE.head (NE.nonEmpty r_res);
             r_res=f_el23 ((:) a_row a_rest);
             r_fact=((/) :: (Double -> Double -> Double)) a_c r_f
          } in  (:) (a_a,a_b,(0.00000 :: Double),r_g') r_res;
@@ -78,16 +79,16 @@ type
     f_solution a_x=
         let {
             r_mtrx1=f_parmap c_el2 a_x;
-            r_firstrows1=f_map head (tail r_mtrx1);
+            r_firstrows1=f_map (maybe (error "head: empty list") NE.head . NE.nonEmpty) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty r_mtrx1));
             r_lastrows1=f_map f_last r_mtrx1;
             r_pairs=f_zip2 r_firstrows1 (f_init r_lastrows1);
             r_lastrows3=c_eldia ((++) (f_map f_el1 r_pairs) ((:) (f_last r_lastrows1) []));
             r_mtrx2=f_map f_init r_mtrx1;
             r_mtrx3=f_dist r_lastrows3 r_mtrx2;
-            r_elem1=f_el31 (head r_mtrx2) (head r_lastrows3)
+            r_elem1=f_el31 (maybe (error "head: empty list") NE.head (NE.nonEmpty r_mtrx2)) (maybe (error "head: empty list") NE.head (NE.nonEmpty r_lastrows3))
          } in  (:) r_elem1 (f_parmap f_el3 r_mtrx3);
     f_dist::[t1] -> [t2] -> [(t1,t2,t1)];
-    f_dist a_rs a_ms=f_zip3 a_rs a_ms (tail a_rs);
+    f_dist a_rs a_ms=f_zip3 a_rs a_ms (maybe (error "tail: empty list") NE.tail (NE.nonEmpty a_rs));
     f_parmap::(t1 -> t2) -> [t1] -> [t2];
     f_parmap a_f a_l=f_map a_f a_l;
     c_matrix1::[[T_tuple]];
@@ -115,9 +116,9 @@ type
             (strict_show_d a_x);
     c_epsilon=(0.000500000 :: Double);
     f_showarray::[Double] -> [Char];
-    f_showarray a_es=(++) "[" ((++) (tail (f_concat [(:) ',' (f_show_one a_n)|a_n<-a_es])) "]");
+    f_showarray a_es=(++) "[" ((++) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty (f_concat [(:) ',' (f_show_one a_n)|a_n<-a_es]))) "]");
     f_showsolution::[[Double]] -> [Char];
-    f_showsolution a_rs=(++) "[" ((++) ((.) tail tail (f_concat [(:) ',' ((:) '\o012'
+    f_showsolution a_rs=(++) "[" ((++) ((.) (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) (f_concat [(:) ',' ((:) '\o012'
         (f_showarray a_r))|a_r<-a_rs])) "]");
     f_benchmark_main a_n=(++) (f_sumcode (f_showsolution (f_solution (f_bigmatrix a_n)))) "\n";
     f_sumcode::[Char] -> [Char];
@@ -246,7 +247,7 @@ type
             if (((==) :: (Int -> Int -> Bool)) (fromEnum a_a) (fromEnum '\o012'))
             then ((:) [] (f_lines a_x))
             else
-                ((:) ((:) a_a (head r_xs)) (tail r_xs));
+                ((:) ((:) a_a (maybe (error "head: empty list") NE.head (NE.nonEmpty r_xs))) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty r_xs)));
     f_ljustify::Int -> [Char] -> [Char];
     f_ljustify a_n a_s=(++) a_s (f_spaces (((-) :: (Int -> Int -> Int)) a_n (length a_s)));
     f_map::(t1 -> t2) -> [t1] -> [t2];
@@ -343,7 +344,7 @@ data
             if (null r_x')
             then []
             else
-                ((:) (f_map head r_x') (f_transpose (f_map tail r_x')));
+                ((:) (f_map (maybe (error "head: empty list") NE.head . NE.nonEmpty) r_x') (f_transpose (f_map (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) r_x')));
     f_until::(t1 -> Bool) -> (t1 -> t1) -> t1 -> t1;
     f_until a_f a_g a_x=
         if (a_f a_x)

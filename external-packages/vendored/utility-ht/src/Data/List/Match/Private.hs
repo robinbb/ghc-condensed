@@ -10,6 +10,7 @@ import qualified Data.List as List
 import Control.Functor.HT (void, )
 
 import Prelude hiding (take, drop, splitAt, replicate, )
+import qualified Data.List.NonEmpty as NE
 
 
 -- $setup
@@ -75,9 +76,8 @@ drop1 xs ys =
 -- | prop> \(Shape xs) (List ys) -> Match.drop xs ys == drop2 xs ys
 drop2 :: [b] -> [a] -> [a]
 drop2 xs ys =
-   snd $ head $
-   dropWhile (not . null . fst) $
-   zip (iterate laxTail xs) (iterate laxTail ys)
+   snd $ maybe (error "head: empty list") NE.head (NE.nonEmpty (dropWhile (not . null . fst) $
+   zip (iterate laxTail xs) (iterate laxTail ys)))
 
 
 {- |

@@ -2,7 +2,6 @@
 
 {-# LANGUAGE CPP, OverloadedStrings #-}
 {-# OPTIONS_GHC -Wno-missing-signatures #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 module Tests.Properties.Transcoding
     ( testTranscoding
@@ -10,7 +9,8 @@ module Tests.Properties.Transcoding
 
 import Data.String (fromString)
 
-import Prelude hiding (head, tail)
+import Prelude
+import qualified Data.List.NonEmpty as NE
 import Data.Bits ((.&.), shiftR)
 import Data.Char (chr, ord)
 import Data.Functor (void)
@@ -259,7 +259,7 @@ feedChunksOf n f bs
 t_utf8_undecoded t =
   let b = E.encodeUtf8 t
       ls = concatMap (leftover . E.encodeUtf8 . T.singleton) . T.unpack $ t
-      leftover = (++ [B.empty]) . init . drop 1 . B.inits
+      leftover = (++ [B.empty]) . maybe (error "init: empty list") NE.init . NE.nonEmpty . drop 1 . B.inits
   in (map snd . feedChunksOf 1 E.streamDecodeUtf8) b === ls
 
 data InvalidUtf8 = InvalidUtf8

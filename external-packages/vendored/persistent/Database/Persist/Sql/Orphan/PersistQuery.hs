@@ -16,9 +16,9 @@ module Database.Persist.Sql.Orphan.PersistQuery
 
 import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (concat, elem, filter, length, map, null, replicate, tail,
+import Data.List (concat, elem, filter, length, map, null, replicate, 
                   unzip, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
@@ -65,6 +65,7 @@ import Database.Persist.Sql.Util
     , parseExistsResult
     , updatePersistValue
     )
+import qualified Data.List.NonEmpty as NE
 
 -- orphaned instance for convenience of modularity
 instance PersistQueryRead SqlBackend where
@@ -429,7 +430,7 @@ filterClauseHelper tablePrefix includeWhere conn orNull filters =
                                         (wrapSql (T.intercalate " or " (map wrapSql sqls)), concat xxs)
                                 ([PersistList xs], _, True) ->
                                     let
-                                        zs = tail (inits (toList $ compositeFields pdef))
+                                        zs = maybe (error "tail: empty list") NE.tail (NE.nonEmpty (inits (toList $ compositeFields pdef)))
                                         sql1 =
                                             map
                                                 ( \b ->
@@ -443,7 +444,7 @@ filterClauseHelper tablePrefix includeWhere conn orNull filters =
                                                 <> "? "
                                         sqlcl = T.intercalate " or " sql1
                                      in
-                                        (wrapSql sqlcl, concat (tail (inits xs)))
+                                        (wrapSql sqlcl, concat (maybe (error "tail: empty list") NE.tail (NE.nonEmpty (inits xs))))
                                 (_, BackendSpecificFilter _, _) ->
                                     error "unhandled type BackendSpecificFilter for composite/non id primary keys"
                                 _ ->

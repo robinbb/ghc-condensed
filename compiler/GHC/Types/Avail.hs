@@ -40,6 +40,8 @@ import Data.Data ( Data )
 import Data.Functor.Classes ( liftCompare )
 import Data.List ( find, sortBy )
 import qualified Data.Semigroup as S
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 -- -----------------------------------------------------------------------------
 -- The AvailInfo type
@@ -160,7 +162,7 @@ availNames (AvailTC _ cs) = cs
 availSubordinateNames :: AvailInfo -> [Name]
 availSubordinateNames (Avail {}) = []
 availSubordinateNames avail@(AvailTC _ ns)
-  | availExportsDecl avail = tail ns
+  | availExportsDecl avail = NE.tail (expectNonEmpty ns)
   | otherwise              = ns
 
 -- | Sort 'Avails'/'AvailInfo's

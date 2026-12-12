@@ -6,9 +6,9 @@
 module Servant.API.ContentTypesSpec where
 
 import Control.Monad ((>>))
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
-import Data.List (all, last)
+import Data.List (all)
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True), otherwise, (&&))
@@ -156,13 +156,13 @@ spec = describe "Servant.API.ContentTypes" $ do
                 == Just ("application/json;charset=utf-8", encode x)
 
         it "respects the Accept spec ordering" $ do
-            let highest a b c = last $ sortBy (compare `on` snd)
+            let highest a b c = maybe (error "last: empty list") NE.last (NE.nonEmpty (sortBy (compare `on` snd)
 -- when qualities are same, http-media-0.8 picks first; 0.7 last.
 #if MIN_VERSION_http_media(0,8,0)
                         [ ("text/plain;charset=utf-8", c)
                         , ("application/json;charset=utf-8", b)
                         , ("application/octet-stream", a)
-                        ]
+                        ]))
 #else
                         [ ("application/octet-stream", a)
                         , ("application/json;charset=utf-8", b)

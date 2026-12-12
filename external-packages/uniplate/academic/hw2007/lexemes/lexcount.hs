@@ -1,6 +1,7 @@
 
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 count file = readFile file >>= print . length . lexList
 
 lexList x = case lex x of
@@ -15,5 +16,5 @@ count2 file = readFile file >>= putStrLn . unlines . map f . group . lines
         group x = x
 
         f x | null lst = "(blank)"
-            | otherwise = head lst ++ " = " ++ show (length lst)
+            | otherwise = (maybe (error "head: empty list") NE.head . NE.nonEmpty) lst ++ " = " ++ show (length lst)
             where lst = lexList x

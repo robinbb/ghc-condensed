@@ -4,9 +4,9 @@
 
 import Data.Eq ((==))
 import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
-import Data.List (last, length, map)
+import Data.List (length, map)
 import Data.Bool (Bool(False, True), otherwise)
 import Control.Monad (Monad(return), sequence)
 import Text.Show (Show(show))
@@ -14,6 +14,7 @@ import System.IO (putStrLn)
 import Prelude (Num((-)), odd)
 import Control.Concurrent
 import System.IO.Unsafe
+import qualified Data.List.NonEmpty as NE
 
 awk True  True  z     = 1
 awk False y     True  = 2
@@ -85,4 +86,4 @@ main = do sequence [putStrLn (show (awk' x y z))|(x,y,z) <- args]
                          ]
                   t    = True
                   f    = False
-                  n    = odd (last [1..])
+                  n    = odd (maybe (error "last: empty list") NE.last (NE.nonEmpty [1..]))

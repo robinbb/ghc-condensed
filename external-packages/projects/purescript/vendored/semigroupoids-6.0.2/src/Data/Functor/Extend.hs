@@ -23,6 +23,7 @@ module Data.Functor.Extend
   ) where
 
 import Prelude hiding (id, (.))
+import qualified Data.List.NonEmpty as NE
 import Control.Category
 import Control.Monad.Trans.Identity
 import Data.Functor.Identity
@@ -92,7 +93,7 @@ gextended f = to1 . extended (f . to1) . from1
 -- instances directly avoiding the wart of orphan instances.
 
 instance Extend [] where
-  duplicated = init . tails
+  duplicated = (maybe (error "init: empty list") NE.init . NE.nonEmpty) . tails
 
 #ifdef MIN_VERSION_tagged
 instance Extend (Tagged a) where

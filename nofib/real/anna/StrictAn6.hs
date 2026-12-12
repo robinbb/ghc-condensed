@@ -4,9 +4,9 @@
 -- ==========================================================--
 
 module StrictAn6 where
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
-import Data.List (concat, elem, filter, head, init, last, length, map,
+import Data.List (concat, elem, filter, length, map,
                   notElem, null, (++))
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(False, True), not, (&&))
@@ -37,6 +37,7 @@ import AbsConc3
 
 import Data.List(transpose)
 import Data.Char(isLower,isUpper)
+import qualified Data.List.NonEmpty as NE
 
 -- ==========================================================--
 -- Call analyser and format results
@@ -76,15 +77,15 @@ saMain typedTree typeDAR simplestTEnv freeVars builtins dataDefs flags table
          result
             = concat (map (saPrinter statics mindless_inv) saResult)
          pLim
-            = case head (filter isP flags) of {PolyLim n -> n; _ -> error "saMain: unexpected value" }
+            = case maybe (error "head: empty list") NE.head (NE.nonEmpty (filter isP flags)) of {PolyLim n -> n; _ -> error "saMain: unexpected value" }
          mLim
-            = case head (filter isM flags) of {MonoLim n -> n; _ -> error "saMain: unexpected value" }
+            = case maybe (error "head: empty list") NE.head (NE.nonEmpty (filter isM flags)) of {MonoLim n -> n; _ -> error "saMain: unexpected value" }
          lLim
-            = case head (filter isL flags) of {LowerLim n -> n; _ -> error "saMain: unexpected value" }
+            = case maybe (error "head: empty list") NE.head (NE.nonEmpty (filter isL flags)) of {LowerLim n -> n; _ -> error "saMain: unexpected value" }
          uLim
-            = case head (filter isU flags) of {UpperLim n -> n; _ -> error "saMain: unexpected value" }
+            = case maybe (error "head: empty list") NE.head (NE.nonEmpty (filter isU flags)) of {UpperLim n -> n; _ -> error "saMain: unexpected value" }
          sRat
-            = case head (filter isS flags) of {ScaleUp n -> n; _ -> error "saMain: unexpected value" }
+            = case maybe (error "head: empty list") NE.head (NE.nonEmpty (filter isS flags)) of {ScaleUp n -> n; _ -> error "saMain: unexpected value" }
          isP x
             = case x of {PolyLim _ -> True; _ -> False}
          isM x
@@ -178,7 +179,7 @@ saGroups statics beta ((False, [(defname, defrhs)]): rest)
          callSearchResult
             = saNonRecStartup statics defname defDomain hrhs
          route
-            = saGetResult (last callSearchResult)
+            = saGetResult (maybe (error "last: empty list") NE.last (NE.nonEmpty callSearchResult))
          betaAug
             = [(defname, HPoint route)]
          restInfo
@@ -367,10 +368,10 @@ saNonRecSearch
          (size, curr_arg_ds)
             = saGetNextNonRec sequence
          given_up_early_result
-            = head (saFinalExpansion statics
+            = maybe (error "head: empty list") NE.head (NE.nonEmpty (saFinalExpansion statics
                                      [final_domain]
                                      [old_domain]
-                                     [old_safe_abstraction])
+                                     [old_safe_abstraction]))
          done_result
             = if     given_up_early
               then   [SAGiveUp [name],
@@ -484,8 +485,8 @@ saFixMain
                               sizes_here
                               lev
          (safe_fixes_at_this_size, live_fixes_at_this_size)
-            = case last thisSizeInfo of SASL ss ls -> (ss, ls)
-                                        _ -> error "saFixMain: unexpected value"
+            = case maybe (error "last: empty list") NE.last (NE.nonEmpty thisSizeInfo) of SASL ss ls -> (ss, ls)
+                                                                                          _ -> error "saFixMain: unexpected value"
          final_domains
             = myZipWith2 saMkFunc final_arg_dss targ_ds
          finished_result
@@ -500,7 +501,7 @@ saFixMain
                                prev_domains
                                prev_safe
          not_finished_result
-            = init thisSizeInfo ++
+            = maybe (error "init: empty list") NE.init (NE.nonEmpty thisSizeInfo) ++
               saFixMain statics
                         names
                         (saGetSeqTail sequences)
@@ -895,11 +896,11 @@ sa statics beta (dtau, AVar v)
       case-statement-algorithm to work properly.
    -}
    = let isConstructor
-            = isUpper (head v)
+            = isUpper (maybe (error "head: empty list") NE.head (NE.nonEmpty v))
          isVariable
-            = isLower (head v)
+            = isLower (maybe (error "head: empty list") NE.head (NE.nonEmpty v))
          isFunction
-            = head v == '_'
+            = maybe (error "head: empty list") NE.head (NE.nonEmpty v) == '_'
          v_dtype_simple
             = utSureLookup (utSCdexprs statics) "sa(5)" v
          v_instance
@@ -963,7 +964,7 @@ sa statics beta (dtau, ACase (dtau_sw, expr_sw) alts)
 
          caseOfKnownVal
             = case expr_sw of
-                AVar v_sw -> isLower (head v_sw) &&
+                AVar v_sw -> isLower (maybe (error "head: empty list") NE.head (NE.nonEmpty v_sw)) &&
                              v_sw `elem` map first beta
                 anyElse   -> False
 

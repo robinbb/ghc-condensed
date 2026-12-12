@@ -1,6 +1,7 @@
 module TestCst where
 
 import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 import GHC.Records (getField)
 
 import Prelude
@@ -100,7 +101,7 @@ checkReadNum :: (Eq a, Read a) => Text -> a -> Gen Bool
 checkReadNum t a = do
   let
     chs = case Text.unpack $ Text.replace ".e" ".0e" $ Text.replace "_" "" t of
-      chs' | last chs' == '.' -> chs' <> "0"
+      chs' | (maybe (error "last: empty list") NE.last . NE.nonEmpty) chs' == '.' -> chs' <> "0"
       chs' -> chs'
   case (== a) <$> readMaybe chs of
     Just a' -> pure a'

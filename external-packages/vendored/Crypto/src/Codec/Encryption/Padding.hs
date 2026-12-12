@@ -24,6 +24,7 @@ module Codec.Encryption.Padding (
    ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Data.Word
 import Data.Bits
@@ -56,7 +57,7 @@ testPad s = pad p s where p n = replicate (n-1) 0xff ++ [fromIntegral n]
 
 pad p s =
    blocks where
-      octetSize = (bitSize $ head blocks) `div` 8
+      octetSize = (bitSize $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) blocks) `div` 8
       blocks = map (fromOctets 256) (unfoldr h $ concat $ unfoldr g s)
       g :: [Octet] -> Maybe ([Octet],[Octet])
       g x
@@ -82,7 +83,7 @@ unPkcs5 :: (Bits a, Integral a) => [a] -> [Octet]
 unPkcs5 s =
    unPad h s
       where
-         h octetSize x = take (octetSize - (fromIntegral (last x))) x
+         h octetSize x = take (octetSize - (fromIntegral ((maybe (error "last: empty list") NE.last . NE.nonEmpty) x))) x
 
 -- | Take a list of blocks padded with nulls
 -- and return the list of unpadded octets. NB if the blocks contain
@@ -103,7 +104,7 @@ unPad p s =
          | otherwise = Just (v, d)
          where t     = take 1 x
                d     = drop 1 x
-               u     = head t
+               u     = (maybe (error "head: empty list") NE.head . NE.nonEmpty) t
                octetSize = (bitSize u) `div` 8
                v     = i2osp octetSize u
                s     = p octetSize v

@@ -35,12 +35,11 @@ module Logs.MetaData (
 	copyMetaData,
 ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
 import Data.Bool (Bool(False, True), not, otherwise)
 import Data.Function (const, flip, ($))
 import Data.Eq (Eq((==)))
-import qualified Prelude (last)
 
 import Annex.Common
 import Types.MetaData
@@ -56,6 +55,7 @@ import Logs.MetaData.Pure
 import qualified Data.Set as S
 import qualified Data.Map as M
 import qualified Data.ByteString.Lazy as L
+import qualified Data.List.NonEmpty as NE
 
 {- Go through the log from oldest to newest, and combine it all
  - into a single MetaData representing the current state.
@@ -84,7 +84,7 @@ parseCurrentMetaData content =
 		in MetaData $
 			-- Add a overall lastchanged using the oldest log
 			-- item (log is in ascending order).
-			M.insert lastChangedField (lastchangedval $ Prelude.last ls) $
+			M.insert lastChangedField (lastchangedval $ maybe (error "last: empty list") NE.last (NE.nonEmpty ls)) $
 			M.mapKeys mkLastChangedField $
 			-- Only include fields that are currently set.
 			m `M.intersection` currentlyset

@@ -60,10 +60,11 @@ module Lens.Micro.TH
 where
 
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
+import qualified Data.List.NonEmpty as NE
 
 import Data.List (all, any, break, concat, concatMap, elem, foldl, foldr,
-                  head, length, map, null, or, repeat, tail, zip, zipWith,
+                  length, map, null, or, repeat, zip, zipWith,
                   (++), (!!))
 import Data.Tuple (snd, uncurry)
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
@@ -1154,8 +1155,8 @@ makeGetterClause conName fieldCount fields =
 
          fxs   = [ appE (varE f) (varE x) | x <- xs ]
          body  = foldl (\a b -> appsE [varE '(<*>), a, b])
-                       (appE (varE 'phantom) (head fxs))
-                       (tail fxs)
+                       (appE (varE 'phantom) (maybe (error "head: empty list") NE.head (NE.nonEmpty fxs)))
+                       (maybe (error "tail: empty list") NE.tail (NE.nonEmpty fxs))
 
      -- clause f (Con x1..xn) = coerce (f x1) <*> ... <*> f xn
      clause [varP f, conP conName (pats [0..fieldCount - 1] xs)]

@@ -26,8 +26,8 @@ module Happstack.Server.Routing
     , guardRq
     ) where
 
-import Data.List (any, foldr, last, null)
-import Data.Maybe (Maybe(Just))
+import Data.List (any, foldr, null)
+import Data.Maybe (Maybe(Just), maybe)
 import Data.Bool (Bool(True), not, (||))
 import Data.Function (($), (.))
 import Control.Monad (Monad((>>), (>>=)))
@@ -40,6 +40,8 @@ import qualified Data.ByteString.Char8            as B
 import           Happstack.Server.Monads          (ServerMonad(..))
 import           Happstack.Server.Types           (Request(..), Method(..), FromReqURI(..), getHeader, rqURL)
 import           System.FilePath                  (makeRelative, splitDirectories)
+import qualified Data.List.NonEmpty as NE
+import Prelude (error)
 
 -- | instances of this class provide a variety of ways to match on the 'Request' method.
 --
@@ -259,8 +261,8 @@ anyPath x = path $ (\(_::String) -> x)
 -- | Guard which checks that the Request URI ends in @\'\/\'@.  Useful
 -- for distinguishing between @foo@ and @foo/@
 trailingSlash :: (ServerMonad m, MonadPlus m) => m ()
-trailingSlash = guardRq $ \rq -> (last (rqUri rq)) == '/'
+trailingSlash = guardRq $ \rq -> (maybe (error "last: empty list") NE.last (NE.nonEmpty (rqUri rq))) == '/'
 
 -- | The opposite of 'trailingSlash'.
 noTrailingSlash :: (ServerMonad m, MonadPlus m) => m ()
-noTrailingSlash = guardRq $ \rq -> (last (rqUri rq)) /= '/'
+noTrailingSlash = guardRq $ \rq -> (maybe (error "last: empty list") NE.last (NE.nonEmpty (rqUri rq))) /= '/'

@@ -49,6 +49,8 @@ import Data.Array
 import qualified Data.ByteString.Char8 as BSC
 import Data.Char
 import Data.Semigroup ((<>))
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 -- | General purpose "registers"
 newtype StgReg
@@ -139,7 +141,7 @@ regsFromR1 = regsFromTo R1 maxReg ++ repeat (panic "StgToJS: code requires too m
 
 -- | List of registers, starting from R2
 regsFromR2 :: [StgReg]
-regsFromR2 = tail regsFromR1
+regsFromR2 = NE.tail (expectNonEmpty regsFromR1)
 
 -- | List of registers, starting from R1 as JStgExpr
 jsRegsFromR1 :: [JStgExpr]
@@ -147,7 +149,7 @@ jsRegsFromR1 = fmap toJExpr regsFromR1
 
 -- | List of registers, starting from R2 as JExpr
 jsRegsFromR2 :: [JStgExpr]
-jsRegsFromR2 = tail jsRegsFromR1
+jsRegsFromR2 = NE.tail (expectNonEmpty jsRegsFromR1)
 
 -- | List of registers, starting from given reg as JExpr
 jsRegsFrom :: StgReg -> [JStgExpr]

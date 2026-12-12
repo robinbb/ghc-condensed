@@ -75,9 +75,10 @@ module Codec.Archive.Tar.Types (
   ) where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger)
+import qualified Data.List.NonEmpty as NE
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (init, length, map, reverse, take, (++))
+import Data.List (length, map, reverse, take, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right), either)
 import Data.Bool (Bool, not, otherwise, (&&))
@@ -528,7 +529,7 @@ splitLongPath path = case reverse (FilePath.Posix.splitPath path) of
       Just (prefix, [])     -> FileNameOK $! TarPath (toPosixString name) (toPosixString prefix)
       where
         -- drop the '/' between the name and prefix:
-        remainder = init first :| rest
+        remainder = (maybe (error "init: empty list") NE.init . NE.nonEmpty) first :| rest
 
   where
     nameMax, prefixMax :: Int

@@ -3,6 +3,7 @@
 module Text.Megaparsec.ErrorSpec (spec) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import Data.String (fromString)
 
 import Control.Exception (Exception (..))
@@ -75,7 +76,7 @@ spec = do
             pst' =
               if null xs
                 then pst
-                else reachOffsetNoLine (last xs) pst
+                else reachOffsetNoLine ((maybe (error "last: empty list") NE.last . NE.nonEmpty) xs) pst
             rs = f <$> xs
             f x = (x, pstateSourcePos (reachOffsetNoLine x pst))
         attachSourcePos id (xs :: [Int]) pst `shouldBe` (rs, pst')

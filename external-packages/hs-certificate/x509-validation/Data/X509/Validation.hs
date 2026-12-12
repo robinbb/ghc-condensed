@@ -33,6 +33,7 @@ module Data.X509.Validation
     ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Applicative
 import Control.Monad (when)
@@ -362,7 +363,7 @@ validateCertificateName fqhn cert
         matchDomain :: String -> [FailedReason]
         matchDomain name = case splitDot name of
             l | any (== "") l       -> [InvalidName name]
-              | head l == "*"       -> wildcardMatch (drop 1 l)
+              | (maybe (error "head: empty list") NE.head . NE.nonEmpty) l == "*"       -> wildcardMatch (drop 1 l)
               | l == splitDot fqhn  -> [] -- success: we got a match
               | otherwise           -> [NameMismatch fqhn]
 

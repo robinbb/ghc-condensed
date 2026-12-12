@@ -1,6 +1,5 @@
 {-# LANGUAGE ConstraintKinds  #-}
 
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 {- |
 A module wrapping @Prelude@/@Data.List@ functions that can throw exceptions, such as @head@ and @!!@.
@@ -83,6 +82,7 @@ import Data.Ix
 import Data.List
 import Data.Maybe
 import Safe.Partial
+import qualified Data.List.NonEmpty as NE
 
 ---------------------------------------------------------------------
 -- UTILITIES
@@ -121,7 +121,7 @@ at_ xs o | o < 0 = Left $ "index must not be negative, index=" ++ show o
 -- > tailErr [] = error "Prelude.tail: empty list"
 -- > tailErr [1,2,3] = [2,3]
 tailErr :: Partial => [a] -> [a]
-tailErr = tail
+tailErr = (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)
 
 -- | Identical to 'head', namely that fails on an empty list.
 --   Useful to avoid the @x-partial@ warning introduced in GHC 9.8.
@@ -129,7 +129,7 @@ tailErr = tail
 -- > headErr [] = error "Prelude.head: empty list"
 -- > headErr [1,2,3] = 1
 headErr :: Partial => [a] -> a
-headErr = head
+headErr = (maybe (error "head: empty list") NE.head . NE.nonEmpty)
 
 -- |
 -- > tailMay [] = Nothing
@@ -158,7 +158,7 @@ tailSafe = tailDef []
 
 
 initMay :: [a] -> Maybe [a]
-initMay = liftMay null init
+initMay = liftMay null (maybe (error "init: empty list") NE.init . NE.nonEmpty)
 
 initDef :: [a] -> [a] -> [a]
 initDef def = fromMaybe def . initMay
@@ -173,7 +173,7 @@ initSafe = initDef []
 
 headMay, lastMay :: [a] -> Maybe a
 headMay = listToMaybe
-lastMay = liftMay null last
+lastMay = liftMay null (maybe (error "last: empty list") NE.last . NE.nonEmpty)
 
 headDef, lastDef :: a -> [a] -> a
 headDef def = fromMaybe def . headMay

@@ -116,8 +116,7 @@ module GHC.Utils.Misc (
         HasDebugCallStack,
     ) where
 
-import GHC.Prelude.Basic hiding ( head, init, last, tail )
-import qualified GHC.Prelude.Basic as Partial ( head )
+import GHC.Prelude.Basic
 
 import GHC.Utils.Exception
 import GHC.Utils.Panic.Plain
@@ -152,6 +151,7 @@ import qualified Data.IntMap as IM
 import qualified Data.Set as Set
 
 import Data.Time
+import qualified Data.List.NonEmpty as NE
 
 {-
 ************************************************************************
@@ -564,8 +564,7 @@ isSortedBy cmp = sorted
 -}
 
 minWith :: Ord b => (a -> b) -> [a] -> a
-minWith get_key xs = assert (not (null xs) )
-                     Partial.head (sortWith get_key xs)
+minWith get_key xs = NE.head (expectNonEmpty (sortWith get_key xs))
 
 nubSort :: Ord a => [a] -> [a]
 nubSort = Set.toAscList . Set.fromList

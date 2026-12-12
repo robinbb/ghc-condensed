@@ -151,6 +151,7 @@ module Web.Routes.Boomerang
     ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Data.Function          (on)
 import Data.List              (maximumBy)
@@ -195,7 +196,7 @@ boomerangFromPathSegments (Boomerang prs _) =
        let results = runParser prs (stateInput st) (MajorMinorPos (fromIntegral $ sourceLine (statePos st)) (fromIntegral $ sourceColumn (statePos st)))
            successes = [ ((f (), tok), pos) | (Right ((f, tok), pos)) <- results]
        case successes of
-         [] -> fail (showParserError (const "") $ head $ bestErrors  [e | Left e <- results])
+         [] -> fail (showParserError (const "") $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ bestErrors  [e | Left e <- results])
          _ -> case (maximumBy (compare `on` snd) successes) of
                 (((u :- ()), tok), pos) ->
                     do let st' = st { statePos   = setSourceColumn (setSourceLine (statePos st) (fromIntegral $ major pos)) (fromIntegral $ minor pos)

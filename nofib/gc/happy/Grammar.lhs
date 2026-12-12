@@ -21,6 +21,7 @@ Here is our mid-section datatype
 >	) where
 
 > import GenUtils
+> import qualified Data.List.NonEmpty as NE
 > import AbsSyn
 > import ParseMonad
 > import AttrGrammar
@@ -298,7 +299,7 @@ Translate the rules from string to name-based.
 >             case prio of
 >               Nothing -> case filter (flip elem terminal_names) lhs of
 >                            [] -> Right No
->                            xs -> case lookup (last xs) prios of
+>                            xs -> case lookup (maybe (error "last: empty list") NE.last (NE.nonEmpty xs)) prios of
 >                                    Nothing -> Right No
 >                                    Just p  -> Right p
 >               Just s -> case lookup s prioByString of
@@ -351,7 +352,7 @@ Get the token specs in terms of Names.
 >               token_names	  = env_array,
 >		first_nonterm	  = first_nt,
 >		first_term	  = first_t,
->               eof_term	  = last terminal_names,
+>               eof_term	  = maybe (error "last: empty list") NE.last (NE.nonEmpty terminal_names),
 >               priorities        = prios,
 >		imported_identity		  = getImportedIdentity dirs,
 >		monad		  = getMonad dirs,
@@ -409,7 +410,7 @@ So is this.
 
 >            let (selfRules,subRules,conditions) = partitionRules [] [] [] rules
 >                attrNames = map fst attrs
->                defaultAttr = head attrNames
+>                defaultAttr = maybe (error "head: empty list") NE.head (NE.nonEmpty attrNames)
 
    now check that $i references are in range
 
@@ -469,8 +470,8 @@ So is this.
 
 >        subRulesMap :: [(Int,[(String,[AgToken])])]
 >        subRulesMap = map     (\l   -> foldr (\ (_,x) (i,xs) -> (i,x:xs))
->                                             (fst $ head l,[snd $ head l])
->                                             (tail l) ) .
+>                                             (fst $ maybe (error "head: empty list") NE.head (NE.nonEmpty l),[snd $ maybe (error "head: empty list") NE.head (NE.nonEmpty l)])
+>                                             (maybe (error "tail: empty list") NE.tail (NE.nonEmpty l)) ) .
 >                      groupBy (\x y -> (fst x) == (fst y)) .
 >                      sortBy  (\x y -> compare (fst x) (fst y)) .
 >                      map     (\case (SubAssign (i,id) toks) -> (i,(id,toks))

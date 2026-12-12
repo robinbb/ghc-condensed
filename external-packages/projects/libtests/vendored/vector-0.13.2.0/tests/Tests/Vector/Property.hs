@@ -242,8 +242,8 @@ testPolymorphicFunctions _ = $(testProperties [
     prop_createT :: P ((a, v a) -> (a, v a))
     prop_createT = (\v -> V.createT (T.mapM V.thaw v)) `eq` id
 
-    prop_head      :: P (v a -> a) = not . V.null ===> V.head `eq` head
-    prop_last      :: P (v a -> a) = not . V.null ===> V.last `eq` last
+    prop_head      :: P (v a -> a) = not . V.null ===> V.head `eq` (maybe (error "head: empty list") DLE.head . DLE.nonEmpty)
+    prop_last      :: P (v a -> a) = not . V.null ===> V.last `eq` (maybe (error "last: empty list") DLE.last . DLE.nonEmpty)
     prop_index        = \xs ->
                         not (V.null xs) ==>
                         forAll (choose (0, V.length xs-1)) $ \i ->
@@ -255,8 +255,8 @@ testPolymorphicFunctions _ = $(testProperties [
         fn xs i = case drop i xs of
                     x:_ | i >= 0 -> Just x
                     _            -> Nothing
-    prop_unsafeHead  :: P (v a -> a) = not . V.null ===> V.unsafeHead `eq` head
-    prop_unsafeLast  :: P (v a -> a) = not . V.null ===> V.unsafeLast `eq` last
+    prop_unsafeHead  :: P (v a -> a) = not . V.null ===> V.unsafeHead `eq` (maybe (error "head: empty list") DLE.head . DLE.nonEmpty)
+    prop_unsafeLast  :: P (v a -> a) = not . V.null ===> V.unsafeLast `eq` (maybe (error "last: empty list") DLE.last . DLE.nonEmpty)
     prop_unsafeIndex  = \xs ->
                         not (V.null xs) ==>
                         forAll (choose (0, V.length xs-1)) $ \i ->
@@ -271,8 +271,8 @@ testPolymorphicFunctions _ = $(testProperties [
       where
         prop :: P (Int -> Int -> v a -> v a) = V.slice `eq` slice
 
-    prop_tail :: P (v a -> v a) = not . V.null ===> V.tail `eq` tail
-    prop_init :: P (v a -> v a) = not . V.null ===> V.init `eq` init
+    prop_tail :: P (v a -> v a) = not . V.null ===> V.tail `eq` (maybe (error "tail: empty list") DLE.tail . DLE.nonEmpty)
+    prop_init :: P (v a -> v a) = not . V.null ===> V.init `eq` (maybe (error "init: empty list") DLE.init . DLE.nonEmpty)
     prop_take :: P (Int -> v a -> v a) = V.take `eq` take
     prop_drop :: P (Int -> v a -> v a) = V.drop `eq` drop
     prop_splitAt :: P (Int -> v a -> (v a, v a)) = V.splitAt `eq` splitAt
@@ -438,7 +438,7 @@ testPolymorphicFunctions _ = $(testProperties [
         prop :: P ((a -> v a) -> v a -> v a) = V.concatMap `eq` concatMap
 
     prop_uniq :: P (v a -> v a)
-      = V.uniq `eq` (map head . group)
+      = V.uniq `eq` (map (maybe (error "head: empty list") DLE.head . DLE.nonEmpty) . group)
 
     -- Data.List
     --prop_mapAccumL  = eq3

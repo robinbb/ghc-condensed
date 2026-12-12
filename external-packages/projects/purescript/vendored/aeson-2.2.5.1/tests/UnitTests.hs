@@ -25,6 +25,7 @@ module UnitTests
 
 
 import Data.Eq ((==))
+import qualified Data.List.NonEmpty as NE
 import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
 import Prelude (fromInteger, fromRational, negate)
@@ -92,7 +93,7 @@ camelFrom c s = case split c s of
   _    -> s -- shouldn't happen?
   where
     split c' s' = map L.unpack $ L.split c' $ L.pack s'
-    capitalize t = toUpper (head t) : tail t
+    capitalize t = toUpper ((maybe (error "head: empty list") NE.head . NE.nonEmpty) t) : (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) t
 
 
 data Wibble = Wibble {

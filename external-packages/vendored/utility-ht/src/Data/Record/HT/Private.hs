@@ -1,6 +1,6 @@
 module Data.Record.HT.Private where
 
-import Data.List (all, dropWhile, head, map, (++))
+import Data.List (all, dropWhile, map, (++))
 import Data.Bool (Bool)
 import Data.Function (const, ($))
 import Data.Eq (Eq((==)))
@@ -8,6 +8,8 @@ import Data.Ord (Ordering(EQ))
 import Data.Monoid (Monoid(mconcat))
 
 import Data.List.HT (switchL, )
+import qualified Data.List.NonEmpty as NE
+import Prelude (maybe, error)
 
 {- |
 Lexicographically compare a list of attributes of two records.
@@ -29,7 +31,7 @@ compare1 cs x y =
 {-# INLINE compare2 #-}
 compare2 :: [a -> a -> Ordering] -> a -> a -> Ordering
 compare2 cs x y =
-   head $ dropWhile (EQ==) (map (\c -> c x y) cs) ++ [EQ]
+   maybe (error "head: empty list") NE.head (NE.nonEmpty (dropWhile (EQ==) (map (\c -> c x y) cs) ++ [EQ]))
 
 {- |
 Check whether a selected set of fields of two records is equal.

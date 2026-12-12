@@ -1,12 +1,13 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import Test.Cabal.Prelude
 import Data.List (isPrefixOf)
 
 main = skipIfCIAndWindows 10230 >> cabalTest (flakyIfCI 9530 $ withProjectFile "cabal.project" $ withRemoteRepo "repo" $ do
 
-  output <- last
+  output <- (maybe (error "last: empty list") NE.last . NE.nonEmpty)
           . words
-          . head
+          . (maybe (error "head: empty list") NE.head . NE.nonEmpty)
           . filter ("Index cache updated to index-state " `isPrefixOf`)
           . lines
           . resultOutput

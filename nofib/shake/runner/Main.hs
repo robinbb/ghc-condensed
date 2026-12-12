@@ -136,7 +136,7 @@ main = do
                     Compiled -> compiler_args
                     Interpreted -> compiler_args ++ ["-fbyte-code-and-object-code", "-Wno-tabs"]
             -- print shakeOpts
-            shake shakeOpts $ buildRules (args {tests = tests', compiler_args = "-Wno-x-partial":compiler_args'})
+            shake shakeOpts $ buildRules (args {tests = tests', compiler_args = compiler_args'})
             putStrLn "Build completed"
 
 

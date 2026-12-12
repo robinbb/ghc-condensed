@@ -20,7 +20,7 @@ import Data.List (sortBy)
 import Data.Semigroup as Semi
 import qualified Data.Text as T
 import qualified Lucid as L
-import Prelude hiding (exp, last)
+import Prelude hiding (exp)
 
 index_name :: String
 index_name = "hpc_index.html"

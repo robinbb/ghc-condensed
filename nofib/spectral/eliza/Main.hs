@@ -11,6 +11,7 @@ import Control.Monad (forM_)
 import Data.Char -- 1.3
 import Prelude hiding (Word)
 import System.Environment (getArgs)
+import qualified Data.List.NonEmpty as NE
 
 main = do
   (n:_) <- getArgs
@@ -44,7 +45,7 @@ answer st l            = (response, newKeyTab kt st)
  where (response, kt)         = ans (keyTabOf st)
        e `cons` (r, es)       = (r, e:es)
        ans (e:es) | null rs   = e `cons` ans es
-                  | otherwise = (makeResponse a (head rs), (key,as):es)
+                  | otherwise = (makeResponse a (maybe (error "head: empty list") NE.head (NE.nonEmpty rs)), (key,as):es)
                          where rs           = replies key l
                                (key, a, as) = case e of { (key,(a:as)) -> (key, a, as); _ -> error "ans: unexpected value" }
        ans _ = error "ans: unexpected argument"
@@ -63,7 +64,7 @@ prefix                  :: Eq a => [a] -> [a] -> Bool
 
 tails                   :: [a] -> [[a]]          -- non-empty tails of list
 tails []                 = []
-tails xs                 = xs : tails (tail xs)
+tails xs                 = xs : tails (maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs))
 
 ucase                   :: String -> String      -- map string to upper case
 ucase                    = map toUpper
@@ -73,7 +74,7 @@ ucase                    = map toUpper
 conjug     :: Words -> Words -> String
 conjug d    = unwords . trailingI . map conj . maybe d  -- d is default input
               where maybe d xs = if null xs then d else xs
-                    conj  w    = head ([m | (w',m)<-conjugates, uw==w'] ++ [w])
+                    conj  w    = Prelude.maybe (error "head: empty list") NE.head (NE.nonEmpty ([m | (w',m)<-conjugates, uw==w'] ++ [w]))
                                  where uw = ucase w
                     trailingI  = foldr cons []
                                  where x `cons` xs | x=="I" && null xs = ["me"]

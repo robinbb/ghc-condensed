@@ -7,7 +7,7 @@ module Data.Graph.Inductive.Query.MaxFlow2(
 import Control.Monad ((>>=))
 import Prelude (fromInteger)
 
-import Data.List (filter, head, map, minimum, reverse, tail, zip, (++))
+import Data.List (filter, map, minimum, reverse, zip, (++))
 import Data.Tuple (fst, snd, uncurry)
 import Data.Bool (Bool, otherwise, (&&), (||))
 import Data.Function (($), (.))
@@ -29,6 +29,7 @@ import Data.Graph.Inductive.Query.BFS      (bft)
 
 import           Data.Set (Set)
 import qualified Data.Set as S
+import qualified Data.List.NonEmpty as NE
 
 ------------------------------------------------------------------------------
 -- Data types
@@ -90,7 +91,7 @@ exampleNetwork2=mkGraph [ (1,()), (2,()), (3,()), (4,()), (5,()), (6,()) ]
 -- Compute an augmenting path
 augPathFused :: Network -> Node -> Node -> Maybe DirPath
 augPathFused g s t = listToMaybe $ map reverse $
-    filter ((==t) . fst . head) tree
+    filter ((==t) . fst . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) tree
     where tree = bftForEK s g
 
 -- Breadth First Search wrapper function
@@ -162,7 +163,7 @@ residualGraph g =
          [(v, u, f) | (u,v,(_,f)) <- labEdges g, f>0])
 
 augPath :: Network -> Node -> Node -> Maybe Path
-augPath g s t = listToMaybe $ map reverse $ filter ((==t) . head) tree
+augPath g s t = listToMaybe $ map reverse $ filter ((==t) . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) tree
     where tree = bft s (residualGraph g)
 
 -- Extract augmenting path from network; return path as a sequence of
@@ -265,7 +266,7 @@ ekStepList g s t = case maybePath of
     where newEdges      = integrateDelta es delta ++ otheredges
           maybePath     = augPathFused g s t
           (es, otheredges) = extractPathList (labEdges g)
-              (S.fromList (zip justPath (tail justPath)))
+              (S.fromList (zip justPath (maybe (error "tail: empty list") NE.tail (NE.nonEmpty justPath))))
           delta         = minimum $ getPathDeltas es
           justPath      = pathFromDirPath (fromJust maybePath)
 

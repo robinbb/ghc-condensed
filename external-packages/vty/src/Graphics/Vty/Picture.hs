@@ -14,19 +14,20 @@ module Graphics.Vty.Picture
   )
 where
 
-import Data.List (head, (++))
+import Data.List ((++))
 import Data.Bool (Bool)
 import Data.Char (Char)
 import Data.Function ((.))
 import Data.Eq (Eq)
 import Data.Int (Int)
 import Text.Show (Show)
-import Prelude (seq)
+import Prelude (seq, maybe, error)
 
 import Graphics.Vty.Image
 import Graphics.Vty.Attributes
 
 import Control.DeepSeq
+import qualified Data.List.NonEmpty as NE
 
 -- | A Vty picture.
 --
@@ -134,4 +135,4 @@ instance NFData Background where
 -- This is provided for compatibility with applications that do not use
 -- more than a single layer.
 picImage :: Picture -> Image
-picImage = head . picLayers
+picImage = (maybe (error "head: empty list") NE.head . NE.nonEmpty) . picLayers

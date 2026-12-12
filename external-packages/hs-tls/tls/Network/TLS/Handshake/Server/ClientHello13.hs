@@ -7,7 +7,7 @@ module Network.TLS.Handshake.Server.ClientHello13 (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
 import Data.Either (Either(Left))
 import Data.Bool (Bool(False, True), otherwise, (&&))
@@ -36,6 +36,7 @@ import Network.TLS.Session
 import Network.TLS.State
 import Network.TLS.Struct
 import Network.TLS.Types
+import qualified Data.List.NonEmpty as NE
 
 limitSupportedGroups :: Int
 limitSupportedGroups = 64
@@ -53,7 +54,7 @@ processClientHello13
         )
 processClientHello13 sparams ctx ch@CH{..} = do
     when
-        (any (\(ExtensionRaw eid _) -> eid == EID_PreSharedKey) $ init chExtensions)
+        (any (\(ExtensionRaw eid _) -> eid == EID_PreSharedKey) $ maybe (error "init: empty list") NE.init (NE.nonEmpty chExtensions))
         $ throwCore
         $ Error_Protocol "extension pre_shared_key must be last" IllegalParameter
     -- RFC 9846 Section 9.2: the extensions a TLS 1.3 ClientHello must have.

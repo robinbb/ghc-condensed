@@ -111,6 +111,7 @@ import           GHC.Generics        (Generic)
 
 import           Prelude             hiding (filter, lookup, null, pred)
 import qualified Prelude             as P
+import qualified Data.List.NonEmpty as NE
 
 
 infixr 9 .:
@@ -445,7 +446,7 @@ isBiAscending = allAdjacent bothLess
     -- True if the binary relation f is true for all adjacent pairs
     -- in the input list
     allAdjacent :: (c -> c -> Bool) -> [c] -> Bool
-    allAdjacent f xs = all (uncurry f) $ zip xs (tail xs)
+    allAdjacent f xs = all (uncurry f) $ zip xs (maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs))
     -- True if both components of the first pair are strictly less
     -- than their counterparts in the second pair
     bothLess (x1, y1) (x2, y2) = (x1 < x2) && (y1 < y2)

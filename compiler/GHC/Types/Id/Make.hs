@@ -79,6 +79,7 @@ import GHC.Builtin.PrimOps.Ids (primOpId)
 import GHC.Builtin.PrimOps (PrimOp(..))
 import GHC.Platform (Platform)
 import GHC.Platform.Tag (isSmallFamily)
+import qualified Data.List.NonEmpty as NE
 
 {-
 ************************************************************************
@@ -436,7 +437,7 @@ mkDictSelRhs clas val_index
              , let sel_ids = classAllSelIds clas
              = assertPpr (val_index == 0)      (ppr clas) $
                assertPpr (length sel_ids == 1) (ppr clas) $
-               Var (head sel_ids) `mkTyApps` mkTyVarTys tyvars `App` Var dict_id
+               Var (NE.head (expectNonEmpty sel_ids)) `mkTyApps` mkTyVarTys tyvars `App` Var dict_id
              | otherwise
              = mkSingleAltCase (Var dict_id) dict_id (DataAlt data_con)
                                arg_ids (varToCoreExpr the_arg_id)
@@ -575,7 +576,7 @@ mkDataConWorkId wkr_name data_con
                `setLFInfo` (panic "mkDataConWorkId: no LFInfo for newtype worker ids")
                            -- See W1 in Note [LFInfo of DataCon workers and wrappers]
 
-    id_arg1     = mkScaledTemplateLocal 1 (head arg_tys)
+    id_arg1     = mkScaledTemplateLocal 1 (NE.head (expectNonEmpty arg_tys))
     res_ty_args = mkTyCoVarTys univ_tvs
     newtype_rhs =  assertPpr (null ex_tcvs && isSingleton arg_tys) (ppr data_con) $
                               -- Note [Newtype datacons]

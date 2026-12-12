@@ -2,10 +2,10 @@
 module Main(main) where
 
 import Data.Eq ((==))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational, negate, maybe)
 import Prelude (error)
 
-import Data.List (head, length, map, tail)
+import Data.List (length, map)
 import Data.Bool (Bool(True))
 import Data.Ord (Ord((<), (<=)))
 import Data.Int (Int)
@@ -13,6 +13,7 @@ import Text.Show (Show(show))
 import System.IO (putStrLn)
 import Prelude (Floating(exp), Fractional((/)), Integral(div, mod),
                 Num((*), (+), (-)), RealFrac(truncate), fromIntegral)
+import qualified Data.List.NonEmpty as NE
 
 --import Int( Num(fromInt) )
 
@@ -137,7 +138,7 @@ train pats i_h_wt i_h_ch h_o_wt h_o_ch epochs s =
                    (madd h_o_wt h_o_ch) (mmulx h_o_ch momentum) (epochs-1) s1
       where e = e0/(fromIntegral (length pats) * fromIntegral (length h_o_wt))
     loop ((in_pat, out_pat):ps) i_h_ch h_o_ch e =
-        loop ps (vupdate i_h_ch in_act  (tail hid_err) rate)
+        loop ps (vupdate i_h_ch in_act  (maybe (error "tail: empty list") NE.tail (NE.nonEmpty hid_err)) rate)
                 (vupdate h_o_ch hid_act out_err        rate)
                 (e + vdist out_pat out_act)
         where
@@ -148,7 +149,7 @@ train pats i_h_wt i_h_ch h_o_wt h_o_ch epochs s =
           hid_err = vscale (vmmul out_err h_o_wt) hid_act
 
 main = putStrLn (show ans)
-    where (in1,out1)   = head patterns
+    where (in1,out1)   = maybe (error "head: empty list") NE.head (NE.nonEmpty patterns)
           nin          = length in1
           nhid         = nin
           nout         = length out1

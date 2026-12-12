@@ -35,9 +35,9 @@ module Tests.Command (tests)
 where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (break, drop, dropWhile, filter, init, lines, map, null,
+import Data.List (break, drop, dropWhile, filter, lines, map, null,
                   span, take, takeWhile, unlines, unwords, zipWith, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (snd)
@@ -70,6 +70,7 @@ import Test.Tasty.Golden.Advanced (goldenTest)
 import Tests.Helpers
 import Text.Pandoc
 import qualified Text.Pandoc.UTF8 as UTF8
+import qualified Data.List.NonEmpty as NE
 
 -- | Run a test with and return output.
 execTest :: String    -- ^ Path to test executable
@@ -125,7 +126,7 @@ runCommandTest testExePath fp num code = do
   codelines = lines code
   (continuations, r1) = span ("\\" `isSuffixOf`) codelines
   cmd = fromMaybe (error "Command test line does not begin with %")
-            (dropPercent (unwords (map init continuations ++ take 1 r1)))
+            (dropPercent (unwords (map (maybe (error "init: empty list") NE.init . NE.nonEmpty) continuations ++ take 1 r1)))
   r2 = drop 1 r1
   (inplines, r3) = break (=="^D") r2
   normlines = takeWhile (/=".") (drop 1 r3)

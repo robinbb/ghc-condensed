@@ -74,6 +74,8 @@ import           Data.List.NonEmpty (nonEmpty)
 import           Data.Maybe    (fromMaybe, isJust)
 
 import GHC.Utils.Panic
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 -- | Unlabeled node
 type  Node   = Int
@@ -513,7 +515,7 @@ glabEdges = map (GEs . groupLabels)
             . sortBy (compare `on` toEdge)
             . labEdges
   where
-    groupLabels les = toLEdge (toEdge (head les)) (map edgeLabel les)
+    groupLabels les = toLEdge (toEdge (NE.head (expectNonEmpty les))) (map edgeLabel les)
 
 equal :: (Eq a,Eq b,Graph gr) => gr a b -> gr a b -> Bool
 equal g g' = slabNodes g == slabNodes g' && glabEdges g == glabEdges g'

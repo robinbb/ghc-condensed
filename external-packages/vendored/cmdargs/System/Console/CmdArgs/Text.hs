@@ -57,6 +57,7 @@ import Data.Function
 import Data.List
 import Data.Maybe
 import System.Console.CmdArgs.Default
+import qualified Data.List.NonEmpty as NE
 
 
 -- | Wrap with the default width of 80 characters.
@@ -100,9 +101,9 @@ showWrap :: Int -> [Text] -> String
 showWrap width xs = unlines $ concatMap f xs
     where
         cs :: [(Int,[Int])]
-        cs = map (\x -> (fst $ head x, map maximum $ transpose $ map snd x)) $
+        cs = map (\x -> (fst $ maybe (error "head: empty list") NE.head (NE.nonEmpty x), map maximum $ transpose $ map snd x)) $
                 groupBy ((==) `on` fst) $ sortBy (compare `on` fst)
-                [(length x, map length $ init x) | Cols x <- xs]
+                [(length x, map length $ maybe (error "init: empty list") NE.init (NE.nonEmpty x)) | Cols x <- xs]
         pad n x = x ++ replicate (n - length x) ' '
 
         f (Line x) = map (a++) $ wrap1 (width - length a) b
@@ -110,8 +111,8 @@ showWrap width xs = unlines $ concatMap f xs
 
         f (Cols xs) = concat (zipWith pad ys xs ++ [z1]) : map (replicate n ' '++) zs
             where ys = fromJust $ lookup (length xs) cs
-                  n = sum ys + length (takeWhile isSpace $ last xs)
-                  (z1, zs) = case wrap1 (width - n) (last xs) of { z1:zs -> (z1, zs); _ -> error "z1: unexpected value" }
+                  n = sum ys + length (takeWhile isSpace $ maybe (error "last: empty list") NE.last (NE.nonEmpty xs))
+                  (z1, zs) = case wrap1 (width - n) (maybe (error "last: empty list") NE.last (NE.nonEmpty xs)) of { z1:zs -> (z1, zs); _ -> error "z1: unexpected value" }
 
 
 wrap1 width x = ["" | null res] ++ res
@@ -146,7 +147,7 @@ showHTML xs = unlines $
         maxCols = maximum [length x | Cols x <- xs]
 
         f (Line x) = tr $ td maxCols x
-        f (Cols xs) = tr $ concatMap (td 1) (init xs) ++ td (maxCols + 1 - length xs) (last xs)
+        f (Cols xs) = tr $ concatMap (td 1) (maybe (error "init: empty list") NE.init (NE.nonEmpty xs)) ++ td (maxCols + 1 - length xs) (maybe (error "last: empty list") NE.last (NE.nonEmpty xs))
 
         tr x = "<tr>" ++ x ++ "</tr>"
         td cols x = "<td" ++ (if cols == 1 then "" else " colspan='" ++ show cols ++ "'")

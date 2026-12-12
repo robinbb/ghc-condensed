@@ -15,6 +15,7 @@
 module Network.DNS.Message where
 
 import qualified Data.ByteString.Base16 as B16
+import qualified Data.List.NonEmpty as NE
 
 import qualified Data.ByteString        as BS
 import qualified Data.ByteString.Lazy   as BSL
@@ -374,7 +375,7 @@ instance IsLabels Labels where
   fromLabels = id
 
   toLabels ls
-    | all isLabelValid (init (labelsToList ls)) = Just ls
+    | all isLabelValid ((maybe (error "init: empty list") NE.init . NE.nonEmpty) (labelsToList ls)) = Just ls
     | otherwise = Nothing
     where
       isLabelValid l = not (BS.null l) && BS.length l < 0x40
@@ -762,7 +763,7 @@ set2bitmap = go 0 0 . Set.toList
         (j',i') = i `quotRem` 8
 
 splitToBlocks :: Set Word16 -> Map Word8 (Set Word8)
-splitToBlocks js = Map.fromList $ map (\xs -> (fst $ head xs, Set.fromList (map snd xs))) js'
+splitToBlocks js = Map.fromList $ map (\xs -> (fst $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) xs, Set.fromList (map snd xs))) js'
   where
     hi16 :: Word16 -> Word8
     hi16 = fromIntegral . flip shiftR 8

@@ -22,6 +22,7 @@ import Language.PureScript qualified as P
 import Language.PureScript.Interactive.Directive qualified as D
 import Language.PureScript.Interactive.Types (Directive(..), PSCiState, psciExports, psciImports, psciLoadedExterns, replQueryStrings)
 import System.Console.Haskeline (Completion(..), CompletionFunc, completeWordWithPrev, listFiles, simpleCompletion)
+import qualified Data.List.NonEmpty as NE
 
 -- Completions may read the state, but not modify it.
 type CompletionM = ReaderT PSCiState IO
@@ -152,7 +153,7 @@ headSatisfies p str =
 
 lastSatisfies :: (a -> Bool) -> [a] -> Bool
 lastSatisfies _ [] = False
-lastSatisfies p xs = p (last xs)
+lastSatisfies p xs = p (maybe (error "last: empty list") NE.last (NE.nonEmpty xs))
 
 getLoadedModules :: CompletionM [P.Module]
 getLoadedModules = asks (map fst . psciLoadedExterns)

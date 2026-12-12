@@ -8,7 +8,7 @@ into a table of definitions and for accessing the table.
 ------------------------------------------------------------------------------}
 
 module Knowledge where
-import Data.List (concat, dropWhile, elem, head, tail, takeWhile, words,
+import Data.List (concat, dropWhile, elem, takeWhile, words,
                   (++))
 import Data.Bool (otherwise, (&&))
 import Data.Eq (Eq((/=), (==)))
@@ -17,7 +17,8 @@ import Data.String (String)
 import Result
 import Table
 import Data.List(nub)--1.3
-import Prelude (error)
+import Prelude (error, maybe)
+import qualified Data.List.NonEmpty as NE
 
 -- The type `Phrase' is a tree-like data structure for storing sentences and
 -- phrases. A phrase is usually a term consisting of a word with a list of
@@ -60,11 +61,11 @@ goal ws
 
 relation ws =
    split ws noun verb noun  where
-   verb = head [w | w<-ws, elem w verbs]
+   verb = maybe (error "head: empty list") NE.head (NE.nonEmpty [w | w<-ws, elem w verbs])
    verbs = ["is","describes","has","can","eats"]
 
 noun [a,x] | elem a ["a","an","the"]  =  noun [a++" "++x]
-noun [x] | ('A' <= head x) && (head x <= 'Z') = Var x
+noun [x] | ('A' <= maybe (error "head: empty list") NE.head (NE.nonEmpty x)) && (maybe (error "head: empty list") NE.head (NE.nonEmpty x) <= 'Z') = Var x
 noun [x]  =  Term x []
 noun _ = error "noun: unexpected argument"
 
@@ -72,7 +73,7 @@ split ws f op g =
    Term op [f lhs, g rhs]
    where
    lhs = takeWhile (/=op) ws
-   rhs = tail (dropWhile (/=op) ws)
+   rhs = maybe (error "tail: empty list") NE.tail (NE.nonEmpty (dropWhile (/=op) ws))
 
 -- The `definitions' function takes a list of text lines and converts it into a
 -- table of definitions. Each entry is a verb, together with the rules which

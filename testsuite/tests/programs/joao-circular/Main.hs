@@ -2,14 +2,14 @@ module Main (main) where
 
 import Control.Monad ((>>), (>>=))
 
-import Data.List (head, tail, (++))
+import Data.List ((++))
 import Data.Function (($), (.))
 import Control.Monad (Monad(return))
 import Data.String (String)
 import Text.Read (read)
 import Text.Show (Show(show))
 import System.IO (IO, putStrLn, readFile)
-import Prelude (Integer)
+import Prelude (Integer, maybe, error)
 
 import System.Environment
 
@@ -18,6 +18,7 @@ import Funcs_Parser_Lazy
 
 import Data_Lazy
 import Visfun_Lazy
+import qualified Data.List.NonEmpty as NE
 
 
 -- runSemantics :: String -> [BibEntry]
@@ -43,8 +44,8 @@ runEval fn pw
 main :: IO ()
 main = do args <- getArgs 
           putStrLn (show args)
-          let fn = head args
-          let pw = mytoint (head . tail $ args)
+          let fn = maybe (error "head: empty list") NE.head (NE.nonEmpty args)
+          let pw = mytoint ((maybe (error "head: empty list") NE.head . NE.nonEmpty) . (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) $ args)
           runEval fn pw
 
 mytoint :: String -> Integer

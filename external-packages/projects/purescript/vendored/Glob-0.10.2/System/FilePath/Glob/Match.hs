@@ -4,9 +4,9 @@
 
 module System.FilePath.Glob.Match (match, matchWith) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (all, any, dropWhile, head, map, null, span, splitAt, tail,
+import Data.List (all, any, dropWhile, map, null, span, splitAt, 
                   take, takeWhile, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (either)
@@ -34,6 +34,7 @@ import System.FilePath.Glob.Base  ( Pattern(..), Token(..)
                                   , isLiteral, tokToLower
                                   )
 import System.FilePath.Glob.Utils (dropLeadingZeroes, inRange, pathParts)
+import qualified Data.List.NonEmpty as NE
 
 -- |Matches the given 'Pattern' against the given 'FilePath', returning 'True'
 -- if the pattern matches and 'False' otherwise.
@@ -112,7 +113,7 @@ match' o (CharRange b rng :xs) (c:cs) =
 
 match' o (OpenRange lo hi :xs) path =
    let getNumChoices n =
-          tail . takeWhile (not . null . snd) . map (`splitAt` n) $ [0..]
+          (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) . takeWhile (not . null . snd) . map (`splitAt` n) $ [0..]
        (lzNum,cs) = span isDigit path
        num        = dropLeadingZeroes lzNum
        numChoices = getNumChoices num
@@ -145,7 +146,7 @@ match' o (AnyDirectory:xs) path =
       then hasMatch
       --  **/baz shouldn't match foo/.bar/baz, so check that none of the
       -- directories matched by **/ start with .
-      else hasMatch && all (not . isExtSeparator . head) matchedDirs
+      else hasMatch && all (not . isExtSeparator . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) matchedDirs
  where parts   = pathParts (dropWhile isPathSeparator path)
        matchIndex = findIndex (match' o xs) parts
        hasMatch = isJust matchIndex

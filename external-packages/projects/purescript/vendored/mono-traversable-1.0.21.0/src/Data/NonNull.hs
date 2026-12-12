@@ -39,7 +39,7 @@ module Data.NonNull (
   , GrowingAppend
 ) where
 
-import Prelude hiding (head, tail, init, last, reverse, seq, filter, replicate, maximum, minimum)
+import Prelude hiding (reverse, seq, filter, replicate, maximum, minimum)
 import Control.Arrow (second)
 import Control.Exception.Base (Exception, throw)
 import Data.Data

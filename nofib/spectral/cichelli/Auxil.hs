@@ -1,9 +1,9 @@
 module Auxil where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
 
-import Data.List (all, concat, foldr, head, last, length, map, (++))
+import Data.List (all, concat, foldr, length, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False), not, otherwise, (||))
 import Data.Char (Char)
@@ -14,6 +14,7 @@ import Data.String (String)
 import Prelude (Num((+), (-)))
 
 import Key
+import qualified Data.List.NonEmpty as NE
 
 data Key = K String Char Char Int {- String, end letters, length of string -}
 data HashSet = H (Maybe Int) (Maybe Int) [Int]
@@ -61,7 +62,7 @@ union :: (Eq a) => [a] -> [a] -> [a]
 union xs ys = xs ++ [y | y <- ys, not (member y xs)]
 
 attribkeys :: [String] -> [Key]
-attribkeys ks = map (\k->(K k (head k) (last k) (length k))) ks
+attribkeys ks = map (\k->(K k (maybe (error "head: empty list") NE.head (NE.nonEmpty k)) (maybe (error "last: empty list") NE.last (NE.nonEmpty k)) (length k))) ks
 
 hinsert :: Int -> HashSet -> Maybe HashSet
 hinsert h (H lo hi hs) =

@@ -4,6 +4,7 @@
 module Main (main) -- listcopy
 where {
     import System.Environment (getArgs);
+    import qualified Data.List.NonEmpty as NE;
 --partain: import Fast2haskell;
 #include "Fast2haskell.hs"
     strict_show_i::Int -> [Char];
@@ -74,16 +75,15 @@ data
     f_se (F_Apl a_h a_es)=
         let {
             r_se'=
-                if (not (f_letter (head a_h)))
+                if (not (f_letter (maybe (error "head: empty list") NE.head (NE.nonEmpty a_h))))
                 then ((++) "(" ((++) (f_se ((!!) a_es (0 :: Int))) ((++) a_h ((++)
                     (f_se ((!!) a_es (1 :: Int))) ")"))))
                 else
                     ((++) "(" ((++) a_h ((++) (f_concat [(++) " " (f_se a_e)|a_e<-a_es]) ")")))
          } in  r_se';
-    f_se (F_Cmp a_e a_qs)=(++) "[" ((++) (f_se a_e) ((++) " | " ((++) (tail
-        (f_concat [(++) ";" (f_sq a_q)|a_q<-a_qs])) "]")));
+    f_se (F_Cmp a_e a_qs)=(++) "[" ((++) (f_se a_e) ((++) " | " ((++) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty (f_concat [(++) ";" (f_sq a_q)|a_q<-a_qs]))) "]")));
     f_se (F_Let [] a_e)=f_se a_e;
-    f_se (F_Let a_ds a_e)=(++) "(LET " ((++) (tail (f_concat [(++) ";\n" (f_sd a_d)|a_d<-a_ds]))
+    f_se (F_Let a_ds a_e)=(++) "(LET " ((++) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty (f_concat [(++) ";\n" (f_sd a_d)|a_d<-a_ds])))
         ((++) " IN  " ((++) (f_se a_e) ")")));
     f_se (F_Cns a_c)=a_c;
     f_se (F_Var a_v)=a_v;
@@ -413,7 +413,7 @@ data
             if (((==) :: (Int -> Int -> Bool)) (fromEnum a_a) (fromEnum '\o012'))
             then ((:) [] (f_lines a_x))
             else
-                ((:) ((:) a_a (head r_xs)) (tail r_xs));
+                ((:) ((:) a_a (maybe (error "head: empty list") NE.head (NE.nonEmpty r_xs))) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty r_xs)));
     f_ljustify::Int -> [Char] -> [Char];
     f_ljustify a_n a_s=(++) a_s (f_spaces (((-) :: (Int -> Int -> Int)) a_n (length a_s)));
     f_map::(t1 -> t2) -> [t1] -> [t2];
@@ -510,7 +510,7 @@ data
             if (null r_x')
             then []
             else
-                ((:) (f_map head r_x') (f_transpose (f_map tail r_x')));
+                ((:) (f_map (maybe (error "head: empty list") NE.head . NE.nonEmpty) r_x') (f_transpose (f_map (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) r_x')));
     f_until::(t1 -> Bool) -> (t1 -> t1) -> t1 -> t1;
     f_until a_f a_g a_x=
         if (a_f a_x)

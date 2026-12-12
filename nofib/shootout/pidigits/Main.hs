@@ -6,8 +6,8 @@
 -- reason, this gives a speedup.
 {-# LANGUAGE BangPatterns #-}
 
-import Prelude (fromInteger)
-import Data.List (concat, head, replicate, splitAt, take, (++))
+import Prelude (fromInteger, maybe, error)
+import Data.List (concat, replicate, splitAt, take, (++))
 import Data.Bool (Bool(True), (||))
 import Data.Function ((.))
 import Control.Monad ((=<<))
@@ -17,6 +17,7 @@ import Text.Show (Show(show))
 import System.IO (putStr)
 import Prelude (Integral(divMod, mod), Num((*), (+), (-)))
 import System.Environment
+import qualified Data.List.NonEmpty as NE
 
 pidgits n = 0 % (0 # (1,0,1)) where
  i%ds
@@ -30,4 +31,4 @@ pidgits n = 0 % (0 # (1,0,1)) where
   where k = j+1; t@(n,a,d)=k&s; (q,r)=(n*3+a)`divMod`d
  j&(n,a,d) = (n*j,(a+n*2)*y,d*y) where y=(j*2+1)
 
-main = putStr . pidgits . read . head =<< getArgs
+main = putStr . pidgits . read . (maybe (error "head: empty list") NE.head . NE.nonEmpty) =<< getArgs

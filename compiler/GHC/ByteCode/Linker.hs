@@ -51,6 +51,8 @@ import Data.Functor
 import Foreign.Ptr
 import GHC.Exts
 import qualified GHC.Exts.Heap as Heap
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 {- |
   Linking interpretables into something we can run
@@ -131,13 +133,13 @@ lookupLiteral interp pkgs_loaded bytecode_state ptr = case ptr of
     Ptr a# <- fromRemotePtr <$> lookupAddr interp pkgs_loaded bytecode_state nm
     return (W# (int2Word# (addr2Int# a#)))
   BCONPtrStr bs -> do
-    RemotePtr p <- fmap head $ interpCmd interp $ MallocStrings [bs]
+    RemotePtr p <- fmap (NE.head . expectNonEmpty) $ interpCmd interp $ MallocStrings [bs]
     pure $ fromIntegral p
   BCONPtrFS fs -> modifyMVar (interpStringCache interp) $ \fs_env ->
     case lookupFsEnv fs_env fs of
       Just (RemotePtr p) -> pure (fs_env, fromIntegral p)
       Nothing -> do
-        rp@(RemotePtr p) <- fmap head $ interpCmd interp $ MallocStrings [bytesFS fs]
+        rp@(RemotePtr p) <- fmap (NE.head . expectNonEmpty) $ interpCmd interp $ MallocStrings [bytesFS fs]
         pure (extendFsEnv fs_env fs rp, fromIntegral p)
   BCONPtrFFIInfo (FFIInfo {..}) -> do
     RemotePtr p <- interpCmd interp $ PrepFFI ffiInfoArgs ffiInfoRet

@@ -1,9 +1,9 @@
 module Test.Progress(main) where
 
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, fromRational)
+import Prelude (fromInteger, fromRational, maybe, error)
 
-import Data.List (all, drop, last, map, scanl, zip, zipWith, (++))
+import Data.List (all, drop, map, scanl, zip, zipWith, (++))
 import Data.Function (($), (.))
 import Control.Applicative (Applicative(pure))
 import Data.Eq (Eq((==)))
@@ -20,6 +20,7 @@ import Test.Type
 import System.Directory.Extra
 import System.FilePath
 import General.Extra
+import qualified Data.List.NonEmpty as NE
 
 
 main = testBuild test $ pure ()
@@ -51,7 +52,7 @@ test build = do
 
     -- increasing functions can't match
     xs <- prog [5,6,7]
-    last xs === 7
+    maybe (error "last: empty list") NE.last (NE.nonEmpty xs) === 7
 
     -- the first value must be plausible, or missing
     xs <- prog [187]
@@ -69,7 +70,7 @@ test build = do
 
     -- if the work rate changes, should somewhat reflect that
     xs <- prog [10,9,8,7,6.5,6,5.5,5]
-    assertBool (last xs > 7.1) "Some discounting (factor=0 would give 7)"
+    assertBool (maybe (error "last: empty list") NE.last (NE.nonEmpty xs) > 7.1) "Some discounting (factor=0 would give 7)"
 
     xs <- listFiles $ shakeRoot </> "src/Test/Progress"
     build $ ["--progress=replay=" ++ x | x <- xs, takeExtension x == ".prog"] ++

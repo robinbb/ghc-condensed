@@ -7,6 +7,7 @@ import Numeric as Base
 
 #if !(MIN_VERSION_base(4,7,0))
 import GHC.Float
+import qualified Data.List.NonEmpty as NE
 #endif
 
 #if !(MIN_VERSION_base(4,16,0))
@@ -71,7 +72,7 @@ formatRealFloatAlt fmt decs alt x
          _ ->
           let
            (ei,is') = roundTo base (dec'+1) is
-           (d:ds') = map intToDigit (if ei > 0 then init is' else is')
+           (d:ds') = map intToDigit (if ei > 0 then (maybe (error "init: empty list") NE.init . NE.nonEmpty) is' else is')
           in
           d:'.':ds' ++ 'e':show (e-1+ei)
      FFFixed ->

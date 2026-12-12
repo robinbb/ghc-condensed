@@ -4,10 +4,11 @@ module Test.Framework.Runners.Console.Table (
         Cell(..), Column(..), renderTable
     ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
+import qualified Data.List.NonEmpty as NE
 
 import Data.List (all, drop, length, lines, map, maximum, null, replicate,
-                  tail, zipWith, (++))
+                  zipWith, (++))
 import Data.Tuple (snd, uncurry)
 import Data.Bool (Bool(False, True), otherwise, (||))
 import Data.Function (($), (.))
@@ -54,7 +55,7 @@ renderColumnsWithWidth columns
 
 
 eitherSideSeperator :: [Column] -> [Bool]
-eitherSideSeperator columns = zipWith (||) (False:column_is_seperator) (tail column_is_seperator ++ [False])
+eitherSideSeperator columns = zipWith (||) (False:column_is_seperator) ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) column_is_seperator ++ [False])
   where
     column_is_seperator = map isSeperatorColumn columns
 

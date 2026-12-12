@@ -4,18 +4,18 @@
     -- See #23925
 
 import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.List (head)
+import Prelude (fromInteger, maybe, error)
 import Data.Function (($), (.))
 import Data.Ord (Ord((>=)))
 import Data.Int (Int)
 import Control.Exception (evaluate)
 import qualified Data.List as L
+import qualified Data.List.NonEmpty as NE
 
 -- The following will fuse with minimal heap usage provided
 -- `findIndices` is marked `INLINABLE` instead of `INLINE`.
 
-unsafeFindIndex p = head . L.findIndices p
+unsafeFindIndex p = (maybe (error "head: empty list") NE.head . NE.nonEmpty) . L.findIndices p
 
 main = do evaluate $ L.elemIndex 999999 [(1::Int)..1000000]
           evaluate $ L.elemIndices 999999 [(1::Int)..1000000]

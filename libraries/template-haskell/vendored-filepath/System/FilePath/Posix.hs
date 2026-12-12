@@ -1,7 +1,6 @@
 -- Vendored from filepath v1.4.2.2
 
 {-# LANGUAGE PatternGuards #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 -- This template expects CPP definitions for:
 --     MODULE_NAME = Posix | Windows
@@ -103,10 +102,11 @@ module System.FilePath.Posix
     )
     where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
+import qualified Data.List.NonEmpty as NE
 
 import Data.List (all, any, break, drop, dropWhile, elem, filter, foldr,
-                  init, last, map, null, reverse, span, take, takeWhile,
+                  map, null, reverse, span, take, takeWhile,
                   (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Tuple (fst, snd)
@@ -1062,3 +1062,11 @@ breakEnd p = spanEnd (not . p)
 -- before the suffix, if it does.
 stripSuffix :: Eq a => [a] -> [a] -> Maybe [a]
 stripSuffix xs ys = fmap reverse $ stripPrefix (reverse xs) (reverse ys)
+
+-- The list functions the module used from the Prelude, written out:
+-- this compiler's base has no partial list functions.
+last :: [a] -> a
+last = maybe (error "last: empty list") NE.last . NE.nonEmpty
+
+init :: [a] -> [a]
+init = maybe (error "init: empty list") NE.init . NE.nonEmpty

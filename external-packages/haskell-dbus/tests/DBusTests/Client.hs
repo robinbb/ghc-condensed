@@ -14,10 +14,10 @@
 
 module DBusTests.Client (test_Client) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
 
-import Data.List (head, length)
+import Data.List (length)
 import Data.Maybe (Maybe(Just))
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False, True))
@@ -47,6 +47,7 @@ import DBus.Internal.Types
 import DBusTests.Util
 import qualified DBusTests.TH as TH
 import qualified DBusTests.Generation as G
+import qualified Data.List.NonEmpty as NE
 
 doExport :: DBus.Client.Client -> String -> String -> [DBus.Client.Method] -> IO ()
 doExport client path name methods =
@@ -629,7 +630,7 @@ test_ExportIntrospection =
             ret <- requireRight response
             let body = methodReturnBody ret
             length body @?= 1
-            let xml = case fromVariant (head body) of { Just xml -> xml; _ -> error "expectedIntrospectionInterface: unexpected value" }
+            let xml = case fromVariant (maybe (error "head: empty list") NE.head (NE.nonEmpty body)) of { Just xml -> xml; _ -> error "expectedIntrospectionInterface: unexpected value" }
             return $ parseXML (objectPath_ "/") xml
       root <- introspect "/"
       root @?=

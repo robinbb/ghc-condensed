@@ -65,6 +65,7 @@ module System.Console.ParseArgs (
 where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Exception
 import Control.Monad
@@ -740,7 +741,7 @@ baseName :: String   -- ^Pathname.
          -> String   -- ^Rightmost component of pathname.
 baseName s =
     let s' = dropWhile (/= '/') s in
-    if null s' then s else baseName (tail s')
+    if null s' then s else baseName ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) s')
 
 
 -- |Generate a usage error with the given supplementary message string.

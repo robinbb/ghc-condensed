@@ -11,9 +11,9 @@ module Main where
 
 import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (head, lines, replicate, (++))
+import Data.List (lines, replicate, (++))
 import Data.Bool (Bool(False, True), (||))
 import Data.Function (($), (.))
 import Data.Functor ((<$>))
@@ -36,6 +36,7 @@ import System.Process (readProcess)
 import Test.HUnit
 
 import RunTTY
+import qualified Data.List.NonEmpty as NE
 
 legacyEncoding :: Bool
 legacyEncoding = False
@@ -59,7 +60,7 @@ makeTestFiles = do
 main :: IO ()
 main = do
     -- forkProcess needs an absolute path to the binary.
-    p <- head . lines <$> readProcess "which" ["haskeline-examples-Test"] ""
+    p <- (maybe (error "head: empty list") NE.head . NE.nonEmpty) . lines <$> readProcess "which" ["haskeline-examples-Test"] ""
     let i = setTerm "xterm"
             Invocation {
                 prog = p,

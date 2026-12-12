@@ -6,6 +6,7 @@
 module Language.PureScript.CST.Positions where
 
 import Prelude
+import Data.String (fromString)
 
 import Data.List.NonEmpty qualified as NE
 import Data.Maybe (fromMaybe)
@@ -95,7 +96,7 @@ applyDelta (SourcePos l c) = \case
 
 sepLast :: Separated a -> a
 sepLast (Separated hd []) = hd
-sepLast (Separated _ tl) = snd $ last tl
+sepLast (Separated _ tl) = snd $ maybe (error "last: empty list") NE.last (NE.nonEmpty tl)
 
 type TokenRange = (SourceToken, SourceToken)
 
@@ -121,8 +122,8 @@ moduleRange :: Module a -> TokenRange
 moduleRange Module { modKeyword, modWhere, modImports, modDecls } =
   case (modImports, modDecls) of
     ([], []) -> (modKeyword, modWhere)
-    (is, []) -> (modKeyword, snd . importDeclRange $ last is)
-    (_,  ds) -> (modKeyword, snd . declRange $ last ds)
+    (is, []) -> (modKeyword, snd . importDeclRange $ maybe (error "last: empty list") NE.last (NE.nonEmpty is))
+    (_,  ds) -> (modKeyword, snd . declRange $ maybe (error "last: empty list") NE.last (NE.nonEmpty ds))
 
 exportRange :: Export a -> TokenRange
 exportRange = \case
@@ -181,18 +182,18 @@ declRange = \case
 dataHeadRange :: DataHead a -> TokenRange
 dataHeadRange (DataHead kw name vars)
   | [] <- vars = (kw, nameTok name)
-  | otherwise = (kw, snd . typeVarBindingRange $ last vars)
+  | otherwise = (kw, snd . typeVarBindingRange $ maybe (error "last: empty list") NE.last (NE.nonEmpty vars))
 
 dataCtorRange :: DataCtor a -> TokenRange
 dataCtorRange (DataCtor _ name fields)
   | [] <- fields = nameRange name
-  | otherwise = (nameTok name, snd . typeRange $ last fields)
+  | otherwise = (nameTok name, snd . typeRange $ maybe (error "last: empty list") NE.last (NE.nonEmpty fields))
 
 classHeadRange :: ClassHead a -> TokenRange
 classHeadRange (ClassHead kw _ name vars fdeps)
   | Just (_, fs) <- fdeps = (kw, snd . classFundepRange $ sepLast fs)
   | [] <- vars = (kw, snd $ nameRange name)
-  | otherwise = (kw, snd . typeVarBindingRange $ last vars)
+  | otherwise = (kw, snd . typeVarBindingRange $ maybe (error "last: empty list") NE.last (NE.nonEmpty vars))
 
 classFundepRange :: ClassFundep -> TokenRange
 classFundepRange = \case
@@ -208,7 +209,7 @@ instanceRange (Instance hd bd)
 instanceHeadRange :: InstanceHead a -> TokenRange
 instanceHeadRange (InstanceHead kw _ _ cls types)
   | [] <- types = (kw, qualTok cls)
-  | otherwise = (kw, snd . typeRange $ last types)
+  | otherwise = (kw, snd . typeRange $ maybe (error "last: empty list") NE.last (NE.nonEmpty types))
 
 instanceBindingRange :: InstanceBinding a -> TokenRange
 instanceBindingRange = \case
@@ -262,7 +263,7 @@ constraintRange :: Constraint a -> TokenRange
 constraintRange = \case
   Constraint _ name args
     | [] <- args -> qualRange name
-    | otherwise -> (qualTok name, snd . typeRange $ last args)
+    | otherwise -> (qualTok name, snd . typeRange $ maybe (error "last: empty list") NE.last (NE.nonEmpty args))
   ConstraintParens _ wrp -> wrappedRange wrp
 
 typeVarBindingRange :: TypeVarBinding a -> TokenRange
@@ -318,7 +319,7 @@ binderRange = \case
   BinderNamed _ a _ b -> (nameTok a, snd $ binderRange b)
   BinderConstructor _ a bs
     | [] <- bs -> qualRange a
-    | otherwise -> (qualTok a, snd . binderRange $ last bs)
+    | otherwise -> (qualTok a, snd . binderRange $ maybe (error "last: empty list") NE.last (NE.nonEmpty bs))
   BinderBoolean _ a _ -> (a, a)
   BinderChar _ a _ -> (a, a)
   BinderString _ a _ -> (a, a)

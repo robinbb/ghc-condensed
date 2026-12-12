@@ -18,9 +18,9 @@ module HsHere
   ) where
 
 import Data.Eq ((==))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (concat, elem, last, length, reverse, (++))
+import Data.List (concat, elem, length, reverse, (++))
 import Data.Either (Either(Left, Right), either)
 import Data.Tuple (fst)
 import Data.Bool (not)
@@ -43,6 +43,7 @@ import           Language.Haskell.TH.Ppr
 import           Language.Haskell.TH.Quote
 import           Language.Haskell.TH.Syntax
 import           Text.ParserCombinators.ReadP
+import qualified Data.List.NonEmpty as NE
 
 -- TODO: narrow type & move to shared module
 quoteTypeNotImplemented :: Fail.MonadFail m => String -> m a
@@ -144,7 +145,7 @@ oneP s
 runP :: ReadP a -> String -> ([a], String)
 runP p s = case readP_to_S p s of
               [] -> ([],[])
-              xs -> mapfst (:[]) (last xs)
+              xs -> mapfst (:[]) (maybe (error "last: empty list") NE.last (NE.nonEmpty xs))
   where mapfst f (a,b) = (f a,b)
 skip :: Int -> ReadP ()
 skip n = count n get >> return ()

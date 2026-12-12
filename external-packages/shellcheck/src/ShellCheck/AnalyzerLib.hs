@@ -534,7 +534,7 @@ leadType params t =
     causesSubshell = do
         (T_Pipeline _ _ list) <- parentPipeline
         return $ case list of
-            _:_:_ -> not (hasLastpipe params) || getId (last list) /= getId t
+            _:_:_ -> not (hasLastpipe params) || getId (maybe (error "last: empty list") NE.last (NE.nonEmpty list)) /= getId t
             _ -> False
 
 getModifiedVariables t =
@@ -875,7 +875,7 @@ getVariablesFromLiteralToken token =
 prop_getVariablesFromLiteral1 =
     getVariablesFromLiteral "$foo${bar//a/b}$BAZ" == ["foo", "bar", "BAZ"]
 getVariablesFromLiteral string =
-    map head $ matchAllSubgroups variableRegex string
+    map (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ matchAllSubgroups variableRegex string
   where
     variableRegex = mkRegex "\\$\\{?([A-Za-z0-9_]+)"
 

@@ -410,16 +410,16 @@ happyResume i tk st sts stk = pop_items [] st sts stk
                  (\i tk   -> discard_input_until_exp i tk catch_frames)         -- not eof
 
     some_catch_state_shifts _ [] = DEBUG_TRACE("no catch state could shift.\n") Happy_Prelude.Nothing
-    some_catch_state_shifts i catch_frames@(((HappyCons st sts),_):_) = try_head i st sts catch_frames
+    some_catch_state_shifts i (catch_frame@((HappyCons st sts),_):catch_frames) = try_head i st sts
       where
-        try_head i st sts catch_frames = -- PRECONDITION: head catch_frames = (HappyCons st sts)
+        try_head i st sts = -- PRECONDITION: catch_frame = ((HappyCons st sts), _)
           DEBUG_TRACE("trying token " Happy_Prelude.++ Happy_Prelude.show (Happy_GHC_Exts.I# i) Happy_Prelude.++ " in state " Happy_Prelude.++ Happy_Prelude.show (Happy_GHC_Exts.I# st) Happy_Prelude.++ ": ")
           case happyDecodeAction (happyNextAction i st) of
-            HappyFail     -> DEBUG_TRACE("fail.\n")   some_catch_state_shifts i (Happy_Prelude.tail catch_frames)
-            HappyAccept   -> DEBUG_TRACE("accept.\n") Happy_Prelude.Just (Happy_Prelude.head catch_frames)
-            HappyShift _  -> DEBUG_TRACE("shift.\n")  Happy_Prelude.Just (Happy_Prelude.head catch_frames)
+            HappyFail     -> DEBUG_TRACE("fail.\n")   some_catch_state_shifts i catch_frames
+            HappyAccept   -> DEBUG_TRACE("accept.\n") Happy_Prelude.Just catch_frame
+            HappyShift _  -> DEBUG_TRACE("shift.\n")  Happy_Prelude.Just catch_frame
             HappyReduce r -> case happySimulateReduce r st sts of
-              (HappyCons st1 sts1) -> try_head i st1 sts1 catch_frames
+              (HappyCons st1 sts1) -> try_head i st1 sts1
 
 happySimulateReduce r st sts =
   DEBUG_TRACE("simulate reduction of rule " Happy_Prelude.++ Happy_Prelude.show (Happy_GHC_Exts.I# r) Happy_Prelude.++ ", ")

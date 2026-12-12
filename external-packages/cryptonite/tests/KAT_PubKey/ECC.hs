@@ -2,6 +2,7 @@
 module KAT_PubKey.ECC (eccTests, eccKatTests) where
 
 import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
@@ -211,6 +212,6 @@ eccKatTests = do
 
   where toVector kvs =
             case sequence $ map (flip lookup kvs) [ "Qx", "Qy", "Result" ] of
-                Just [qx,qy,res] -> VectorPoint undefined (valueHexInteger qx) (valueHexInteger qy) (head res /= 'F')
+                Just [qx,qy,res] -> VectorPoint undefined (valueHexInteger qx) (valueHexInteger qy) ((maybe (error "head: empty list") NE.head . NE.nonEmpty) res /= 'F')
                 Just _           -> error ("ERROR: " ++ show kvs)
                 Nothing          -> error ("ERROR: " ++ show kvs) -- VectorPoint undefined 0 0 True

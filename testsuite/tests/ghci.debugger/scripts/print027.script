@@ -3,6 +3,6 @@
 :print (+)
 :print print
 :print log
-:print head
-:print tail
+:print length
+:print null
 :print fst

@@ -91,10 +91,10 @@ inputs.
 module Main where
 
 import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (concat, drop, head, length, map, null, or, reverse, sum,
-                  tail, take, (++))
+import Data.List (concat, drop, length, map, null, or, reverse, sum,
+                  take, (++))
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(True), otherwise)
 import Data.Function ((.))
@@ -108,6 +108,7 @@ import System.IO (putStr)
 import Prelude (Integral(div, mod), Num((*), (+), (-)), error)
 
 import System.Environment
+import qualified Data.List.NonEmpty as NE
 
 main = do
   (n:_) <- getArgs
@@ -190,7 +191,7 @@ multiplier k start a b = (ready, regA, regB, regP)
     regA = wlat (2*k) (wmux1 (2*k) start (shl (2*k) regA)
                    (rept k zerO ++ a))
     regB = wlat k (wmux1 k start (shr k regB) b)
-    lsbB = head (drop (k-1) regB)
+    lsbB = maybe (error "head: empty list") NE.head (NE.nonEmpty (drop (k-1) regB))
     ready = or2 (regIs0 (2*k) regA) (regIs0 k regB)
 
 -------------------------------------------------------------------
@@ -248,8 +249,8 @@ bdemux 0 [] x = [x]
 bdemux n as x
  | n < 0 = error "bdemux; n < 0"
  | otherwise = let n' = n-1 in
-  bdemux n' (tail as) p ++ bdemux n' (tail as) q
-  where (p,q) = bdemux1 (head as) x
+  bdemux n' (maybe (error "tail: empty list") NE.tail (NE.nonEmpty as)) p ++ bdemux n' (maybe (error "tail: empty list") NE.tail (NE.nonEmpty as)) q
+  where (p,q) = bdemux1 (maybe (error "head: empty list") NE.head (NE.nonEmpty as)) x
 
 -------------------------------------------------------------------
 -- Registers
@@ -365,13 +366,13 @@ forceBit x = (x==0)
 
 headstrict :: (a->Bool) -> [a] -> [a]
 headstrict force [] = []
-headstrict force xs = if force (head xs) then xs else xs
+headstrict force xs = if force (maybe (error "head: empty list") NE.head (NE.nonEmpty xs)) then xs else xs
 
 pairstrict :: (a->Bool) -> (b->Bool) -> ([a],[b]) -> ([a],[b])
 pairstrict force1 force2 p =
-  if force1 (head x)
-     then if force2 (head y) then p else p
-     else if force2 (head y) then p else p
+  if force1 (maybe (error "head: empty list") NE.head (NE.nonEmpty x))
+     then if force2 (maybe (error "head: empty list") NE.head (NE.nonEmpty y)) then p else p
+     else if force2 (maybe (error "head: empty list") NE.head (NE.nonEmpty y)) then p else p
   where (x,y) = p
 
 lift11 force f [] = []
@@ -415,30 +416,30 @@ lift22 force1 force2 f (x:xs) (y:ys) =
 
 word11 :: Int -> (a->b) -> [a] -> [b]
 word11 0 f as = []
-word11 k f as = f (head as) : word11 (k-1) f (tail as)
+word11 k f as = f (maybe (error "head: empty list") NE.head (NE.nonEmpty as)) : word11 (k-1) f (maybe (error "tail: empty list") NE.tail (NE.nonEmpty as))
 
 word21 :: Int -> (a->b->c) -> [a] -> [b] -> [c]
 word21 0 f as bs = []
 word21 k f as bs =
-  f (head as) (head bs) : word21 (k-1) f (tail as) (tail bs)
+  f (maybe (error "head: empty list") NE.head (NE.nonEmpty as)) (maybe (error "head: empty list") NE.head (NE.nonEmpty bs)) : word21 (k-1) f (maybe (error "tail: empty list") NE.tail (NE.nonEmpty as)) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty bs))
 
 word31 :: Int -> (a->b->c->d) -> [a] -> [b] -> [c] -> [d]
 word31 0 f as bs cs = []
 word31 k f as bs cs =
-  f (head as) (head bs) (head cs) :
-    word31 (k-1) f (tail as) (tail bs) (tail cs)
+  f (maybe (error "head: empty list") NE.head (NE.nonEmpty as)) (maybe (error "head: empty list") NE.head (NE.nonEmpty bs)) (maybe (error "head: empty list") NE.head (NE.nonEmpty cs)) :
+    word31 (k-1) f (maybe (error "tail: empty list") NE.tail (NE.nonEmpty as)) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty bs)) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty cs))
 
 word12 :: Int -> (a->(b,c)) -> [a] -> ([b],[c])
 word12 0 f as = ([],[])
 word12 k f as = (b:bs,c:cs)
-  where (b,c) = f (head as)
-        (bs,cs) = word12 (k-1) f (tail as)
+  where (b,c) = f (maybe (error "head: empty list") NE.head (NE.nonEmpty as))
+        (bs,cs) = word12 (k-1) f (maybe (error "tail: empty list") NE.tail (NE.nonEmpty as))
 
 word22 :: Int -> (a->b->(c,d)) -> [a] -> [b] -> ([c],[d])
 word22 0 f as bs = ([],[])
 word22 k f as bs = (c:cs,d:ds)
-  where (c,d) = f (head as) (head bs)
-        (cs,ds) = word22 (k-1) f (tail as) (tail bs)
+  where (c,d) = f (maybe (error "head: empty list") NE.head (NE.nonEmpty as)) (maybe (error "head: empty list") NE.head (NE.nonEmpty bs))
+        (cs,ds) = word22 (k-1) f (maybe (error "tail: empty list") NE.tail (NE.nonEmpty as)) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty bs))
 
 -------------------------------------------------------------------
 -- Conversions
@@ -450,10 +451,10 @@ trans :: [[a]] -> [[a]]
 trans xs =
   if or (map null xs)
     then []
-    else map head xs : trans (map tail xs)
+    else map (maybe (error "head: empty list") NE.head . NE.nonEmpty) xs : trans (map (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) xs)
 
 ntrans 0 xs = []
-ntrans i xs = map head xs : ntrans (i-1) (map tail xs)
+ntrans i xs = map (maybe (error "head: empty list") NE.head . NE.nonEmpty) xs : ntrans (i-1) (map (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) xs)
 
 dec :: Int -> Int -> String
 dec k n =
@@ -524,8 +525,8 @@ returning the value on the ys signal at the first cycle that xs is
 1. -}
 
 when :: B -> W -> [Int]
-when (0:xs) w = when xs (map tail w)
-when (1:xs) w = map head w
+when (0:xs) w = when xs (map (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) w)
+when (1:xs) w = map (maybe (error "head: empty list") NE.head . NE.nonEmpty) w
 when _ _ = error "when: unexpected arguments"
 
 -------------------------------------------------------------------

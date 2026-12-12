@@ -52,7 +52,7 @@ import           Data.Monoid
 import           Foreign.Storable
 import           Foreign.Ptr
 
-import           Prelude hiding (length, take, drop, span, reverse, concat, replicate, splitAt, null, pred, last, any, all, map)
+import           Prelude hiding (length, take, drop, span, reverse, concat, replicate, splitAt, null, pred, any, all, map)
 import qualified Prelude
 
 

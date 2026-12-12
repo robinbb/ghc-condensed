@@ -2848,7 +2848,7 @@ instance Diagnostic TcRnMessage where
            TypeCannotBeMarshaled _ why
              | NewtypeDataConNotInScope tc _ <- why
              -> let tc_nm = tyConName tc
-                    dc = dataConName $ head $ tyConDataCons tc
+                    dc = dataConName $ NE.head (expectNonEmpty (tyConDataCons tc))
                 in [ ImportSuggestion (occName dc)
                    $ ImportDataCon Nothing (nameOccName tc_nm) ]
              | UnliftedFFITypesNeeded <- why
@@ -6282,7 +6282,7 @@ pprAmbiguousGreName gre_env gre
         cons :: [ConLikeName]
         cons = nonDetEltsUniqSet $ recFieldCons fld_info
         first_con :: ConLikeName
-        first_con = head cons
+        first_con = NE.head (expectNonEmpty cons)
         ppr_cons :: SDoc
         ppr_cons = hsep [ text "belonging to data constructor"
                         , quotes (ppr $ nameOccName $ conLikeName_Name first_con)

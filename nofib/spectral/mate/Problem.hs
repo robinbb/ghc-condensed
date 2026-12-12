@@ -1,9 +1,9 @@
 module Problem(readProblem) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
 
-import Data.List (concat, filter, foldr, head, last, lines, reverse,
+import Data.List (concat, filter, foldr, lines, reverse,
                   splitAt, take, words, zipWith)
 import Data.Bool (not, (||))
 import Data.Function ((.))
@@ -14,6 +14,7 @@ import Text.Read (read)
 
 import Data.Char(isUpper,toLower)
 import Board
+import qualified Data.List.NonEmpty as NE
 
 readProblem :: String -> (Board, (Colour, Int))
 readProblem = parseProblem . lines
@@ -53,6 +54,6 @@ parseGoal :: [String] -> (Colour, Int)
 parseGoal [gltxt] = (c, n)
         where
         ws = words gltxt
-        c  = read (head ws)
-        n  = read (last ws)
+        c  = read (maybe (error "head: empty list") NE.head (NE.nonEmpty ws))
+        n  = read (maybe (error "last: empty list") NE.last (NE.nonEmpty ws))
 parseGoal _ = error "parseGoal: unexpected argument"

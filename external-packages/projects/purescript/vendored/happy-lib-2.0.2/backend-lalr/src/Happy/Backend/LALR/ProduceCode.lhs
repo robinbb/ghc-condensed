@@ -7,9 +7,9 @@ The code generator.
 > module Happy.Backend.LALR.ProduceCode (produceParser) where
 
 > import Control.Monad ((>>=))
-> import Prelude (fromInteger, negate)
+> import Prelude (fromInteger, negate, maybe)
 > import Data.List (concatMap, drop, elem, filter, foldl1, foldr, foldr1,
->                   head, last, length, lookup, map, notElem, null, replicate,
+>                   length, lookup, map, notElem, null, replicate,
 >                   reverse, take, unlines, unwords, zip, zipWith, (++))
 > import Data.Maybe (Maybe(Just, Nothing))
 > import Data.Tuple (fst)
@@ -40,6 +40,7 @@ The code generator.
 > import Data.Array.Unboxed        ( UArray )
 > import Data.Array.MArray         ( MArray(..), freeze, readArray, writeArray )
 > import Data.Array.IArray         ( Array, IArray(..), (!), array, assocs, elems )
+> import qualified Data.List.NonEmpty as NE
 
 %-----------------------------------------------------------------------------
 Produce the complete output file.
@@ -801,7 +802,7 @@ directive determines the API of the provided function.
 >             (False,Just _) -> error "attribute grammars not supported for non-monadic parsers with %lexer"
 >             (False,Nothing)-> \(name,_,_,_) -> regularAE name
 >
->       defaultAttr = fst (head attributes')
+>       defaultAttr = fst (maybe (error "head: empty list") NE.head (NE.nonEmpty attributes'))
 >
 >       monadAndLexerAE name
 >         = str name . str " = "
@@ -975,7 +976,7 @@ See notes under "Action Tables" above for some subtleties in this function.
 >                   state,
 >                   actionVal default_act,
 >                   if null acts'' then 0
->                        else fst (last acts'') - fst (head acts''),
+>                        else fst (maybe (error "last: empty list") NE.last (NE.nonEmpty acts'')) - fst (maybe (error "head: empty list") NE.head (NE.nonEmpty acts'')),
 >                   length acts'',
 >                   acts'')
 >                | (state, acts) <- assocs action,
@@ -1007,7 +1008,7 @@ See notes under "Action Tables" above for some subtleties in this function.
 >        gotos = [ (GotoEntry,
 >                   state, 0,
 >                   if null goto_vals then 0
->                        else fst (last goto_vals) - fst (head goto_vals),
+>                        else fst (maybe (error "last: empty list") NE.last (NE.nonEmpty goto_vals)) - fst (maybe (error "head: empty list") NE.head (NE.nonEmpty goto_vals)),
 >                   length goto_vals,
 >                   goto_vals
 >                  )

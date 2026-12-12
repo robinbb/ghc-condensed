@@ -1,6 +1,6 @@
  module StdLib where
- import Prelude (fromInteger)
- import Data.List (length, null, tail, (++))
+ import Prelude (fromInteger, maybe, error)
+ import Data.List (length, null, (++))
  import Data.Bool (Bool, otherwise)
  import Data.Char (Char)
  import Data.Eq (Eq((/=), (==)))
@@ -9,6 +9,7 @@
  import Data.Int (Int)
  import Data.String (String)
  import Prelude (Num((*), (+), (-)), (^))
+ import qualified Data.List.NonEmpty as NE
  pair :: a -> b -> (a,b)
  pair a b = (a,b)
  fstcons :: a -> ([a],b) -> ([a],b)
@@ -57,7 +58,7 @@
  lines' :: [Char] -> [[Char]]
  lines' "" = []
  lines' s = plumb (span' ((/=) '\n') s)
-        where   plumb (l,s') = l:if null s' then [] else lines' (tail s')
+        where   plumb (l,s') = l:if null s' then [] else lines' (maybe (error "tail: empty list") NE.tail (NE.nonEmpty s'))
  strToInt :: String -> Int
  strToInt x = strToInt' (length x-1) x
        where   strToInt' _ [] = 0

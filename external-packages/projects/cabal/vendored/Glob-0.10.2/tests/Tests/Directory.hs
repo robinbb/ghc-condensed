@@ -2,6 +2,7 @@
 module Tests.Directory where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Test.Framework
 import Test.Framework.Providers.HUnit
@@ -75,7 +76,7 @@ caseGlobDir1 :: Assertion
 caseGlobDir1 = do
    -- this is little a bit of a hack; we pass the same pattern twice to ensure
    -- that the optimization in the single pattern case is bypassed
-   let naiveGlobDir1 p = fmap head . globDir [p, p]
+   let naiveGlobDir1 p = fmap (maybe (error "head: empty list") NE.head . NE.nonEmpty) . globDir [p, p]
    let pat = compile "FilePath/*/*.hs"
    let dir = "System"
 

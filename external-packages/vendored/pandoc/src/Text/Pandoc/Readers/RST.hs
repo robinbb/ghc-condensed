@@ -13,9 +13,9 @@ Conversion from reStructuredText to 'Pandoc' document.
 -}
 module Text.Pandoc.Readers.RST ( readRST ) where
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
+import Prelude (fromInteger, fromRational, error)
 import Data.List (all, any, break, concatMap, drop, dropWhile, elem, filter,
-                  foldr, init, length, lookup, map, null, repeat, replicate,
+                  foldr, length, lookup, map, null, repeat, replicate,
                   reverse, scanl, sum, takeWhile, unzip, zip, zip3,
                   zipWith3, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
@@ -69,6 +69,7 @@ import qualified Text.Pandoc.UTF8 as UTF8
 import Data.Time.Format
 import System.FilePath (takeDirectory)
 import Data.Containers.ListUtils (nubOrd)
+import qualified Data.List.NonEmpty as NE
 
 -- TODO:
 -- [ ] .. parsed-literal
@@ -1510,7 +1511,7 @@ simpleTableSplitLine :: [Int] -> (Text, Maybe [Int]) -> Maybe [(Text, ColSpan)]
 simpleTableSplitLine indices (line, maybeColspanIndices) =
   fmap (zip tableLines) columnSpans
  where
-  splitTableLines lineIndices = map trimr $ drop 1 $ splitTextByIndices (init lineIndices) line
+  splitTableLines lineIndices = map trimr $ drop 1 $ splitTextByIndices (maybe (error "init: empty list") NE.init (NE.nonEmpty lineIndices)) line
   (tableLines, columnSpans) = case maybeColspanIndices of
       Nothing -> (splitTableLines indices, Just $ repeat 1)
       Just colSpanIndices -> (splitTableLines colSpanIndices, colSpans indices colSpanIndices)

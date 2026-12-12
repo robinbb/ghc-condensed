@@ -1,3 +1,4 @@
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE TypeOperators #-}
 
@@ -179,7 +180,22 @@ module Distribution.Compat.Prelude
 
 -- We also could hide few partial function
 {- FOURMOLU_DISABLE -}
-
+#if MIN_VERSION_base(4,23,0)
+import Prelude                       as BasePrelude hiding
+    ( mapM, mapM_, sequence, any, all
+    -- partial functions
+    , read
+    , foldr1, foldl1
+    -- As of base 4.11.0.0 Prelude exports part of Semigroup(..).
+    -- Hide this so we instead rely on Distribution.Compat.Semigroup.
+    , Semigroup(..)
+    , Word
+    -- We hide them, as we import only some members
+    , Traversable, traverse, sequenceA
+    , Foldable(..)
+    )
+#else
+-- the bootstrap compiler's base still has the partial list functions
 import Prelude                       as BasePrelude hiding
     ( mapM, mapM_, sequence, any, all, head, tail, last, init
     -- partial functions
@@ -193,6 +209,7 @@ import Prelude                       as BasePrelude hiding
     , Traversable, traverse, sequenceA
     , Foldable(..)
     )
+#endif
 {- FOURMOLU_ENABLE -}
 import Data.Foldable as BasePrelude (elem, foldl, maximum, minimum, product, sum)
 

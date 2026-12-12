@@ -76,6 +76,7 @@ import Control.Monad.Trans.Reader
 import Data.Maybe
 import qualified GHC.LanguageExtensions as LangExt
 import GHC.Data.List.SetOps (assocMaybe)
+import qualified Data.List.NonEmpty as NE
 
 
 {- *********************************************************************
@@ -1123,7 +1124,7 @@ cond_functorOK allowFunctions allowExQuantifiedLastTyVar _
       | allowExQuantifiedLastTyVar
       = IsValid -- See Note [DeriveFoldable with ExistentialQuantification]
                 -- in GHC.Tc.Deriv.Functor
-      | Just tv <- getTyVar_maybe (last (tyConAppArgs (dataConOrigResTy con)))
+      | Just tv <- getTyVar_maybe (NE.last (expectNonEmpty (tyConAppArgs (dataConOrigResTy con))))
       , tv `elem` dataConUnivTyVars con
       , not (tv `elemVarSet` exactTyCoVarsOfTypes (dataConTheta con))
       = IsValid   -- See Note [Check that the type variable is truly universal]

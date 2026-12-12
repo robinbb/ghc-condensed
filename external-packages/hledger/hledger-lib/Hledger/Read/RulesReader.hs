@@ -92,6 +92,7 @@ import Hledger.Data
 import Hledger.Utils
 import Hledger.Read.Common (aliasesFromOpts, Reader(..), InputOpts(..), amountp, statusp, journalFinalise, accountnamep, transactioncommentp, postingcommentp )
 import Hledger.Write.Csv
+import qualified Data.List.NonEmpty as NE
 
 --- ** doctest setup
 -- $setup
@@ -1022,7 +1023,7 @@ hledgerFieldValue rules record f = (flip fmap) (getEffectiveAssignment rules rec
       in renderTemplate r record t
 
 lastCBAssignmentTemplate :: HledgerFieldName -> ConditionalBlock -> FieldTemplate
-lastCBAssignmentTemplate f = snd . last . filter ((==f) . fst) . cbAssignments
+lastCBAssignmentTemplate f = snd . (maybe (error "last: empty list") NE.last . NE.nonEmpty) . filter ((==f) . fst) . cbAssignments
 
 maybeNegate :: MatcherPrefix -> Bool -> Bool
 maybeNegate Not origbool = not origbool
@@ -1273,7 +1274,7 @@ readJournalFromCsv rules csvfile csvtext sep = do
       newestfirst = dbg6 "newest-first" $ isJust $ getDirective "newest-first" rules
       mdatalooksnewestfirst = dbg6 "mdatalooksnewestfirst" $
         case nub $ map tdate txns of
-          ds@(d:_) -> Just $ d > last ds
+          ds@(d:_) -> Just $ d > maybe (error "last: empty list") NE.last (NE.nonEmpty ds)
           []       -> Nothing
       txns2 = dbg7 "txns2" $
         (if newestfirst || mdatalooksnewestfirst == Just True then reverse else id) txns1

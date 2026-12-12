@@ -92,9 +92,9 @@ module Data.Scientific
     , normalize
     ) where
 
-import Data.List (init, length, map, null, repeat, replicate, reverse,
+import Data.List (length, map, null, repeat, replicate, reverse,
                   splitAt, take, (++))
-import Data.Maybe (Maybe(Just, Nothing))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
 import Data.Char (Char)
@@ -152,6 +152,7 @@ import GHC.Integer.Compat (quotRemInteger, quotInteger, divInteger)
 import Utils              (maxExpt, roundTo, magnitude)
 
 import Language.Haskell.TH.Syntax (Lift (..))
+import qualified Data.List.NonEmpty as NE
 
 ----------------------------------------------------------------------
 -- Type
@@ -1103,7 +1104,7 @@ formatScientific format mbDecs s
              [0] -> '0' :'.' : take dec' (repeat '0') ++ "e0"
              _ ->
               let (ei,is') = roundTo (dec'+1) is
-              in case map intToDigit (if ei > 0 then init is' else is') of
+              in case map intToDigit (if ei > 0 then maybe (error "init: empty list") NE.init (NE.nonEmpty is') else is') of
                    [] -> ""
                    d:ds' -> d:'.':ds' ++ 'e':show (e-1+ei)
 

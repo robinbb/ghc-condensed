@@ -22,6 +22,8 @@ import Data.Char
 import Control.DeepSeq
 
 import GHC.Unit.Module.Name
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 
 data NamePattern
@@ -59,7 +61,7 @@ occNameMatches pat = go pat . occNameString
     go (PChar c rest) (d:s)
       = d == c && go rest s
     go (PWildcard rest) s
-      = go rest s || go (PWildcard rest) (tail s)
+      = go rest s || go (PWildcard rest) (NE.tail (expectNonEmpty s))
     go _ _  = False
 
 

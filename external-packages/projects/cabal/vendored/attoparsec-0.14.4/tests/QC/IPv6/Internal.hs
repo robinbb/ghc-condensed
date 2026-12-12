@@ -28,6 +28,7 @@ module QC.IPv6.Internal where {-
     , toDoubleColon
     ) where -}
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import Data.String (fromString)
 
 import Debug.Trace
@@ -72,7 +73,7 @@ isIPv6Addr tks =
     diffNext tks && (do
         let cdctks = countDoubleColon tks
         let lentks = length tks
-        let lasttk = last tks
+        let lasttk = (maybe (error "last: empty list") NE.last . NE.nonEmpty) tks
         let lenconst = (lentks == 15 && cdctks == 0) || (lentks < 15 && cdctks == 1)
         firstValidToken tks &&
             (case countIPv4Addr tks of
@@ -88,7 +89,7 @@ isIPv6Addr tks =
           where diffNext [] = False
                 diffNext [_] = True
                 diffNext (t:ts) = do
-                    let h = head ts
+                    let h = (maybe (error "head: empty list") NE.head . NE.nonEmpty) ts
                     case t of
                         SixteenBit _ -> case h of
                                             SixteenBit _ -> False
@@ -100,7 +101,7 @@ isIPv6Addr tks =
                                             _            -> diffNext ts
                         _            -> diffNext ts
                 firstValidToken l =
-                    case head l of
+                    case (maybe (error "head: empty list") NE.head . NE.nonEmpty) l of
                         SixteenBit _ -> True
                         DoubleColon  -> True
                         AllZeros     -> True
@@ -127,7 +128,7 @@ maybeTokIPv6Addr t =
   where
     ipv4AddrReplacement ltks =
         if ipv4AddrRewrite ltks
-            then init ltks ++ ipv4AddrToIPv6AddrTokens (last ltks)
+            then (maybe (error "init: empty list") NE.init . NE.nonEmpty) ltks ++ ipv4AddrToIPv6AddrTokens ((maybe (error "last: empty list") NE.last . NE.nonEmpty) ltks)
             else ltks
 
 -- | Returns 'Just' the list of tokenized pure IPv6 address, always rewriting an
@@ -139,7 +140,7 @@ maybeTokPureIPv6Addr t = do
         then Just $ (toDoubleColon . ipv4AddrReplacement . fromDoubleColon) ltks
         else Nothing
   where
-    ipv4AddrReplacement ltks' = init ltks' ++ ipv4AddrToIPv6AddrTokens (last ltks')
+    ipv4AddrReplacement ltks' = (maybe (error "init: empty list") NE.init . NE.nonEmpty) ltks' ++ ipv4AddrToIPv6AddrTokens ((maybe (error "last: empty list") NE.last . NE.nonEmpty) ltks')
 
 -- | Tokenize a 'T.Text' into 'Just' a list of 'IPv6AddrToken', or 'Nothing'.
 maybeIPv6AddrTokens :: T.Text -> Maybe [IPv6AddrToken]
@@ -167,9 +168,9 @@ maybeIPv6AddrTokens s =
 --
 ipv4AddrRewrite :: [IPv6AddrToken] -> Bool
 ipv4AddrRewrite tks =
-    case last tks of
+    case (maybe (error "last: empty list") NE.last . NE.nonEmpty) tks of
         IPv4Addr _ -> do
-            let itks = init tks
+            let itks = (maybe (error "init: empty list") NE.init . NE.nonEmpty) tks
             not (itks == [DoubleColon]
                  || itks == [DoubleColon,SixteenBit tokffff,Colon]
                  || itks == [DoubleColon,SixteenBit tokffff,Colon,AllZeros,Colon]
@@ -211,7 +212,7 @@ fromDoubleColon tks =
         then tks
         else do let s = splitAt (fromJust $ elemIndex DoubleColon tks) tks
                 let fsts = fst s
-                let snds = if not (null (snd s)) then tail(snd s) else []
+                let snds = if not (null (snd s)) then (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)(snd s) else []
                 let fste = if null fsts then [] else fsts ++ [Colon]
                 let snde = if null snds then [] else Colon : snds
                 fste ++ allZerosTokensReplacement(quantityOfAllZerosTokenToReplace tks) ++ snde
@@ -246,7 +247,7 @@ toDoubleColon tks =
                                 _         -> 0
     zerosRunsList x = map helper $ groupZerosRuns x
       where
-        helper h = (head h == AllZeros, lh) where lh = length h
+        helper h = ((maybe (error "head: empty list") NE.head . NE.nonEmpty) h == AllZeros, lh) where lh = length h
         groupZerosRuns = group . filter (/= Colon)
 
 ipv6TokensToIPv6Addr :: [IPv6AddrToken] -> Maybe IPv6Addr

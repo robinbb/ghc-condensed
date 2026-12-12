@@ -33,6 +33,8 @@ import Data.ByteString (ByteString)
 
 
 import GHC.Stg.Syntax
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 -- ----------------------------------------------------------------------------
 -- Bytecode instructions
@@ -388,7 +390,7 @@ pprStgBindShort :: OutputablePass pass => GenStgBinding pass -> SDoc
 pprStgBindShort (StgNonRec x _) =
   ppr x <+> text "= ..."
 pprStgBindShort (StgRec bs) =
-  char '{' <+> ppr (fst (head bs)) <+> text "= ...; ... }"
+  char '{' <+> ppr (fst (NE.head (expectNonEmpty bs))) <+> text "= ...; ... }"
 
 pprStgAltShort :: OutputablePass pass => StgPprOpts -> GenStgAlt pass -> SDoc
 pprStgAltShort opts GenStgAlt{alt_con=con, alt_bndrs=args, alt_rhs=expr} =

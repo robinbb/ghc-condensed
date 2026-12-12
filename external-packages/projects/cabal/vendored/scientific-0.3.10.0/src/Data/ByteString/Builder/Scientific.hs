@@ -8,9 +8,9 @@ module Data.ByteString.Builder.Scientific
 
 import Data.Eq ((==))
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, maybe)
 
-import Data.List (init, map, null, replicate, reverse, splitAt, (++))
+import Data.List (map, null, replicate, reverse, splitAt, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise, (||))
 import Data.Function (($))
@@ -30,6 +30,7 @@ import           Data.ByteString.Builder (Builder, string8, char8, intDec)
 import           Data.ByteString.Builder.Extra (byteStringCopy)
 
 import Utils (roundTo, i2d)
+import qualified Data.List.NonEmpty as NE
 
 
 -- | A @ByteString@ @Builder@ which renders a scientific number to full
@@ -72,7 +73,7 @@ formatScientificBuilder fmt decs scntfc
                 byteStringCopy "e0"
          _ ->
           let (ei,is') = roundTo (dec'+1) is
-          in case map i2d (if ei > 0 then init is' else is') of
+          in case map i2d (if ei > 0 then maybe (error "init: empty list") NE.init (NE.nonEmpty is') else is') of
                 [] -> mempty
                 d:ds' -> char8 d <> char8 '.' <> string8 ds' <> char8 'e' <> intDec (e-1+ei)
      Fixed ->

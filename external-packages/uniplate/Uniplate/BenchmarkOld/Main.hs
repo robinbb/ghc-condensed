@@ -2,6 +2,7 @@
 module Main where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import System.Environment
 import System.CPUTime
@@ -40,7 +41,7 @@ confidence = let (*) = (,) in
 
 main = getArgs >>= main2
 
-main2 args = case head norm of
+main2 args = case (maybe (error "head: empty list") NE.head . NE.nonEmpty) norm of
     "gen" -> do generateExpr 100 >>= print
                 generateStm  100 >>= print
                 generatePar  100 >>= print
@@ -49,9 +50,9 @@ main2 args = case head norm of
     "par" -> go [par]
     "all" -> go [expr,stm,par]
     where
-        norm = filter (isAlpha . head) args
-        count = head $ [read n | '#':n <- args] ++ [1]
-        pick  = head $ [read n | '!':n <- args] ++ [-1]
+        norm = filter (isAlpha . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) args
+        count = (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ [read n | '#':n <- args] ++ [1]
+        pick  = (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ [read n | '!':n <- args] ++ [-1]
 
         expr = exec "expr" count pick testsExpr tasksExpr
         stm  = exec "stm"  count pick testsStm  tasksStm
@@ -78,7 +79,7 @@ exec name count only tsts ops = do
     where
         task2 = if only == -1 then tasks else [tasks !! only]
         tasks = groupOn fst3 ops
-        f xs = (fst3 (head xs), Map.toList $ Map.fromList [(b,c) | (a,b,c) <- xs])
+        f xs = (fst3 ((maybe (error "head: empty list") NE.head . NE.nonEmpty) xs), Map.toList $ Map.fromList [(b,c) | (a,b,c) <- xs])
 
 
 execTask :: Int -> [a] -> String -> [(String,a -> String)] -> IO Result
@@ -90,7 +91,7 @@ execTask count tsts name ops | ans == ans = do
         putStr $ showResult results
         return results
     where
-        ans = map (snd $ head ops) tsts
+        ans = map (snd $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) ops) tsts
         count2 = if count /= 0 then count else
                  fromMaybe (error $ "No number specified for: " ++ name) $ lookup name confidence
 
@@ -136,7 +137,7 @@ showResult xs = unlines $ (++) raw $ map f $ filter ((/=) "raw" . fst) $
 
 dp2 :: Integer -> String
 dp2 x | x < 0 = error "dp2 on negative number"
-      | x < 100 = "0." ++ tail (show $ 100+x)
+      | x < 100 = "0." ++ (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) (show $ 100+x)
       | otherwise = reverse b ++ "." ++ reverse a
             where (a,b) = splitAt 2 $ reverse $ show x
 

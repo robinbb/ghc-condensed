@@ -5,9 +5,9 @@ module T26255b where
 
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational, negate, maybe, error)
+import qualified Data.List.NonEmpty as NE
 
-import Data.List (head)
 import Data.Function (($))
 import Data.String (String)
 import System.IO (IO, putStrLn)
@@ -51,4 +51,4 @@ noCompileErrorMessage :: IO ()
 noCompileErrorMessage = putStrLn $ eraName $ fromEraName (Proxy :: Proxy "Bar")
 
 brokenCompileErrorMessage2 :: IO ()
-brokenCompileErrorMessage2 = putStrLn $ eraName $ head $ fromEraName (Proxy :: Proxy "Bar")
+brokenCompileErrorMessage2 = putStrLn $ eraName $ maybe (error "head: empty list") NE.head (NE.nonEmpty (fromEraName (Proxy :: Proxy "Bar")))

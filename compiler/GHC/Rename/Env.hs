@@ -1688,7 +1688,7 @@ badFieldsUpd rbinds fld1_cons_fields
             -- are redundant and can be dropped.
             map (fst . NE.head) $ NE.groupBy ((==) `on` snd) growingSets
 
-    aMember = assert (not (null members) ) fst (head members)
+    aMember = fst (NE.head (expectNonEmpty members))
     (members, nonMembers) = partition (or . snd) membership
 
     -- For each field, which constructors contain the field?
@@ -2283,7 +2283,7 @@ lookupLocalTcNames ctxt what ns_spec rdr
                         lookupBindGroupOcc ctxt what rdr also_try_tycon_ns ns_spec
        ; let (errs, names) = partitionEithers (NE.toList nms_eithers)
        ; when (null names) $
-          addErr (head errs) -- Bleat about one only
+          addErr (NE.head (expectNonEmpty errs)) -- Bleat about one only
        ; return names }
   where
     -- Guard against the built-in syntax (ex: `infixl 6 :`), see #15233

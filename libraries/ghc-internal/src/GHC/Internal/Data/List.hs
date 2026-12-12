@@ -20,10 +20,6 @@ module GHC.Internal.Data.List
    -- * Basic functions
 
    , (++)
-   , head
-   , last
-   , tail
-   , init
    , uncons
    , unsnoc
    , singleton

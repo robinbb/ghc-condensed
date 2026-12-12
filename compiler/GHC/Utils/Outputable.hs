@@ -1488,17 +1488,20 @@ quotedList xs = fsep (punctuate comma (map quotes xs))
 
 quotedListWithOr :: [SDoc] -> SDoc
 -- [x,y,z]  ==>  `x', `y' or `z'
-quotedListWithOr xs@(_:_:_) = quotedList (init xs) <+> text "or" <+> quotes (last xs)
+quotedListWithOr (x1:x2:xs) = quotedList (NEL.init ne) <+> text "or" <+> quotes (NEL.last ne)
+  where ne = x1 NEL.:| (x2 : xs)
 quotedListWithOr xs = quotedList xs
 
 quotedListWithNor :: [SDoc] -> SDoc
 -- [x,y,z]  ==>  `x', `y' nor `z'
-quotedListWithNor xs@(_:_:_) = quotedList (init xs) <+> text "nor" <+> quotes (last xs)
+quotedListWithNor (x1:x2:xs) = quotedList (NEL.init ne) <+> text "nor" <+> quotes (NEL.last ne)
+  where ne = x1 NEL.:| (x2 : xs)
 quotedListWithNor xs = quotedList xs
 
 quotedListWithAnd :: [SDoc] -> SDoc
 -- [x,y,z]  ==>  `x', `y' and `z'
-quotedListWithAnd xs@(_:_:_) = quotedList (init xs) <+> text "and" <+> quotes (last xs)
+quotedListWithAnd (x1:x2:xs) = quotedList (NEL.init ne) <+> text "and" <+> quotes (NEL.last ne)
+  where ne = x1 NEL.:| (x2 : xs)
 quotedListWithAnd xs = quotedList xs
 
 

@@ -1,7 +1,6 @@
-{-# OPTIONS_GHC -Wno-x-partial #-}
 module ShouldSucceed where
 
-import Data.List (elem, head, map, (++))
+import Data.List (elem, map, (++))
 import Data.Tuple (snd)
 import Data.Bool (Bool(True), otherwise)
 import Data.Eq (Eq((==)))
@@ -11,6 +10,8 @@ import Data.Ord (Ord)
 import qualified Data.Set as Set
 import Data.Set (Set)
 import Data.List (partition )
+import qualified Data.List.NonEmpty as NE
+import Prelude (maybe, error)
 
 data Digraph vertex = MkDigraph [vertex]
 
@@ -98,7 +99,7 @@ lookupVertex :: (Eq vertex) =>
               -> code
 
 lookupVertex flat_info vertex
- = head code_list
+ = maybe (error "head: empty list") NE.head (NE.nonEmpty code_list)
  where
    code_list = [ code | (vertex',_,_,code) <- flat_info, vertex == vertex']
 

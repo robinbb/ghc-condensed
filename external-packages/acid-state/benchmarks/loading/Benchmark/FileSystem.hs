@@ -11,19 +11,16 @@ module Benchmark.FileSystem
 
 
 import Data.Eq ((==))
+import qualified Data.List.NonEmpty as NE
 import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational, negate, maybe, error, (.))
 
 import Benchmark.Prelude hiding (stripPrefix, last)
 import Filesystem.Path.CurrentOS
 import Filesystem
 import qualified System.Directory as Directory
 import Debug.Trace
-import qualified Data.List as List
-
-
-
 removeTreeIfExists :: FilePath -> IO ()
 removeTreeIfExists path = removeTree path `catch` \e -> case e of
   _ | isDoesNotExistError e -> return ()
@@ -60,4 +57,4 @@ copyDirectory path path' = do
 last :: FilePath -> Maybe FilePath
 last p = case splitDirectories p of
   [] -> Nothing
-  l -> Just $ List.last l
+  l -> Just $ (maybe (error "last: empty list") NE.last . NE.nonEmpty) l

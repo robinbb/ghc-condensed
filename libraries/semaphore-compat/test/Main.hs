@@ -3,6 +3,7 @@
 module Main (main) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Concurrent
   ( forkIO, killThread, myThreadId, threadDelay
@@ -252,7 +253,7 @@ createSemaphoreTests = testGroup "createSemaphore"
           ver = getSemaphoreProtocolVersion semaphoreVersion
       if ver > 1
         then assertBool "should have version prefix" (("v" ++ show ver ++ "-") `isPrefixOf` nameStr)
-        else assertBool "should be bare name" (head nameStr /= 'v' || '-' `notElem` take 4 nameStr)
+        else assertBool "should be bare name" (maybe (error "head: empty list") NE.head (NE.nonEmpty nameStr) /= 'v' || '-' `notElem` take 4 nameStr)
   ]
 
 --------------------------------------------------------------------------
@@ -273,7 +274,7 @@ freshSemaphoreTests = testGroup "freshSemaphore"
           ver = getSemaphoreProtocolVersion semaphoreVersion
       if ver > 1
         then assertBool "should have version prefix" (("v" ++ show ver ++ "-") `isPrefixOf` nameStr)
-        else assertBool "should be bare name" (head nameStr /= 'v' || '-' `notElem` take 4 nameStr)
+        else assertBool "should be bare name" (maybe (error "head: empty list") NE.head (NE.nonEmpty nameStr) /= 'v' || '-' `notElem` take 4 nameStr)
   ]
 
 --------------------------------------------------------------------------

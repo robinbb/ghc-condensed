@@ -14,10 +14,10 @@
 
 module Sub_Core2 where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
 
-import Data.List (init, length, map, (++), (!!))
+import Data.List (length, map, (++), (!!))
 import Data.Bool (Bool(False, True), (&&))
 import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord((<)))
@@ -27,6 +27,7 @@ import Prelude (Num(negate, (+), (-)))
 import Vtslib
 
 import Sub_Core1
+import qualified Data.List.NonEmpty as NE
 
 mk_smsl :: [IDec] -> Int -> [ITrm] -> [ITrm]
 mk_sms :: IDec -> Int -> Int -> (ITrm, Int)
@@ -87,7 +88,7 @@ get_share_map sg
 
 	  list :: Int -> Int -> [Int]
 
-    	  list i j = init [ i..j ]
+    	  list i j = maybe (error "init: empty list") NE.init (NE.nonEmpty [ i..j ])
 
 {-
 	  list i j = if i >= j then []

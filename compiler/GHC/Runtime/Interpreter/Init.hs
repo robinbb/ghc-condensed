@@ -31,6 +31,8 @@ import GHC.Utils.Logger
 import GHC.Utils.Error
 import Control.Concurrent
 import System.Process
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 data InterpOpts = InterpOpts
   { interpExternal :: !Bool
@@ -82,7 +84,7 @@ initInterpreter dflags tmpfs logger platform finder_cache unit_env opts = do
     -> do
         s <- liftIO $ newMVar InterpPending
         loader <- liftIO Loader.uninitializedLoader
-        libdir <- liftIO $ last <$> Loader.getGccSearchDirectory logger (interpLdConfig opts) "libraries"
+        libdir <- liftIO $ (NE.last . expectNonEmpty) <$> Loader.getGccSearchDirectory logger (interpLdConfig opts) "libraries"
         let profiled = interpWays opts `hasWay` WayProf
             way_tag = if profiled then "_p" else ""
         let cfg =

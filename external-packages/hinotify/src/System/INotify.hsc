@@ -50,7 +50,7 @@ import Foreign.Storable
 import GHC.IO.Device (IODeviceType(Stream))
 import GHC.IO.FD as FD (mkFD)
 import GHC.IO.Handle (mkFileHandle)
-import Prelude hiding (init)
+import Prelude
 import System.INotify.Masks
 import System.IO
 import System.IO.Error

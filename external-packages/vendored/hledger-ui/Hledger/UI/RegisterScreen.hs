@@ -15,7 +15,8 @@ module Hledger.UI.RegisterScreen
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import qualified Data.List.NonEmpty as NE
+import Prelude (fromInteger, negate, error)
 
 import Data.Either (Either(Left, Right))
 import Data.Tuple (curry, snd)
@@ -219,7 +220,7 @@ rsHandle ev = do
         mtxns :: Maybe ([NumberedTransaction], NumberedTransaction)
         mtxns = case numberedtxns of
           []        -> Nothing
-          nts@(_:_) -> Just (nts, maybe (last nts) (bimap ((+1) . fromIntegral) rsItemTransaction) $
+          nts@(_:_) -> Just (nts, maybe ((maybe (error "last: empty list") NE.last . NE.nonEmpty) nts) (bimap ((+1) . fromIntegral) rsItemTransaction) $
                               listSelectedElement _rssList)  -- PARTIAL: last won't fail
       case mode of
         Minibuffer _ ed ->

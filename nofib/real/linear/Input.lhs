@@ -34,9 +34,9 @@ module Input
               mksparse,a_easy,a_hard,x1) where
 
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, maybe)
 
-import Data.List (concat, drop, foldl, head, init, last, length, lines, map,
+import Data.List (concat, drop, foldl, length, lines, map,
                   take, (++), (!!))
 import Data.Bool ((&&), (||))
 import Data.Eq (Eq((/=), (==)))
@@ -52,6 +52,7 @@ import Data.List (transpose)
 import Matrix
 import AbsDensematrix
 import Utils
+import qualified Data.List.NonEmpty as NE
 
 
 
@@ -122,7 +123,7 @@ readmtx rtype x
         where
                y = if (rtype == 1) then drop 1 (lines ("abc"))
                    else
-                        if (rtype == 2) then init (lines ("abc"))
+                        if (rtype == 2) then maybe (error "init: empty list") NE.init (NE.nonEmpty (lines ("abc")))
                         else  lines ("abc")
 
                f y   = [take 15 (drop 1  y ) ,
@@ -142,7 +143,7 @@ myreadmtx rtype x
       = map (map numval) (map f y)
         where  y = if (rtype == 1) then drop 1 (lines (myread x))
                    else
-                        if (rtype == 2) then init (lines (myread x))
+                        if (rtype == 2) then maybe (error "init: empty list") NE.init (NE.nonEmpty (lines (myread x)))
                         else lines (myread x)
                f y   = [take 15 (drop 1  y ) ,
                         take 15 (drop 16 y ) ,
@@ -240,7 +241,7 @@ block_mdiagband n = convert_mdiagband (mdiagband' n)
 ********************** FILE 2c *******************************
 
 \begin{code}
-udiagband' n = init(input2c n)
+udiagband' n = maybe (error "init: empty list") NE.init (NE.nonEmpty (input2c n))
 udiagband n = map transpose (udiagband' n)
 block_udiagband n = convert_udiagband (udiagband' n)
 \end{code}
@@ -270,31 +271,31 @@ soln_vect n = mkbigvec (input5' n)
 \begin{code}
 convert_lowerband :: [[[Float]]] -> Block_list
 convert_lowerband b
-        = [(i+resn,i,head (drop(i-1) b) ) | i <-[1..length b]]
+        = [(i+resn,i,maybe (error "head: empty list") NE.head (NE.nonEmpty (drop(i-1) b)) ) | i <-[1..length b]]
 
 
 convert_ldiagband :: [[[Float]]] -> Block_list
 convert_ldiagband b
-        = [(i+1,i,head (drop(i-1)b)) | i <-[1..length b]]
+        = [(i+1,i,maybe (error "head: empty list") NE.head (NE.nonEmpty (drop(i-1)b))) | i <-[1..length b]]
 
 
 
 
 convert_mdiagband :: [[[Float]]] -> Block_list
 convert_mdiagband b
-        = [(i,i,head (drop(i-1)b)) | i <-[1..length b]]
+        = [(i,i,maybe (error "head: empty list") NE.head (NE.nonEmpty (drop(i-1)b))) | i <-[1..length b]]
 
 
 
 
 convert_udiagband :: [[[Float]]] -> Block_list
 convert_udiagband b
-        = [(i,i+1,head (drop(i-1)b))| i <-[1..length b]]
+        = [(i,i+1,maybe (error "head: empty list") NE.head (NE.nonEmpty (drop(i-1)b)))| i <-[1..length b]]
 
 
 convert_upperband :: [[[Float]]] -> Block_list
 convert_upperband b
-        = [(i,i+resn, head (drop(i-1) b)) | i <-[1..length b]]
+        = [(i,i+resn, maybe (error "head: empty list") NE.head (NE.nonEmpty (drop(i-1) b))) | i <-[1..length b]]
 \end{code}
 
  ------------------ more testing ------------------------------------------
@@ -332,7 +333,7 @@ make_lmat lower ldiag mdiag udiag  upper
                   else if (i <=resn) then  diag3 ++ upper
                         else if (i >(resnm - resn)) then lower ++ diag3
                               else if (i == resnm) then
-                                   [last low] ++ [last ld] ++ [last md]
+                                   [maybe (error "last: empty list") NE.last (NE.nonEmpty low)] ++ [maybe (error "last: empty list") NE.last (NE.nonEmpty ld)] ++ [maybe (error "last: empty list") NE.last (NE.nonEmpty md)]
                                     else lower ++ diag3 ++ upper
      where
          diag3 = (take 1 (drop (i-2) ld ))  ++

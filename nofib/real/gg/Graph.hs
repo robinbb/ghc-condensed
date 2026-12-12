@@ -1,8 +1,8 @@
 module Graph  where
 
-import Prelude (fromRational, negate)
+import Prelude (fromRational, negate, maybe)
 
-import Data.List (concat, elem, length, map, tail, (++))
+import Data.List (concat, elem, length, map, (++))
 import Data.Bool (Bool(True), otherwise)
 import Data.Function ((.))
 import Data.Eq (Eq((==)))
@@ -16,6 +16,7 @@ import Prelude (Float, Fractional((/)), Integral(div, toInteger),
 import StdLib
 import PSlib
 import GRIP
+import qualified Data.List.NonEmpty as NE
 
 paperX = 280::Int
 paperY = 190::Int
@@ -51,10 +52,10 @@ initGraph title pedata (topX,topY) (xlabel,ylabel) keys =
 	setfont "NORM" ++
 	dokeys dimX keys
 
-placePEs (pes,on) | checkPEs (tail pes) on =
+placePEs (pes,on) | checkPEs (maybe (error "tail: empty list") NE.tail (NE.nonEmpty pes)) on =
 		showActive (length pes) (length used) ++
 		showUsed pes used ++ setfont "NORM"
-		where used = if on==[] then tail pes else on
+		where used = if on==[] then maybe (error "tail: empty list") NE.tail (NE.nonEmpty pes) else on
 placePEs _ = error "placePEs: unexpected argument"
 		
 

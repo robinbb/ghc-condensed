@@ -1,7 +1,7 @@
 
 module Test.FilePath(main) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(True), not, (&&), (||))
@@ -26,6 +26,7 @@ import System.Info.Extra
 import System.Directory
 import qualified System.IO.Extra as IO
 import General.Extra
+import qualified Data.List.NonEmpty as NE
 
 
 newtype File = File String deriving Show
@@ -81,7 +82,7 @@ main = testSimple $ do
             sep = Native.isPathSeparator
             noDrive = if isWindows then drop1 else id
             ps = [y /= ""
-                 ,null x || (sep (headErr x) == sep (headErr y) && sep (last x) == sep (last y))
+                 ,null x || (sep (headErr x) == sep (headErr y) && sep (maybe (error "last: empty list") NE.last (NE.nonEmpty x)) == sep (maybe (error "last: empty list") NE.last (NE.nonEmpty y)))
                  ,not $ "/./" `isInfixOf` y
                  ,not isWindows || '\\' `notElem` y
                  ,not $ "//" `isInfixOf` noDrive y

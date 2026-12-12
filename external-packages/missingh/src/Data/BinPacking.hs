@@ -38,9 +38,9 @@ module Data.BinPacking (BinPacker,
 where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (break, drop, head, length, (++))
+import Data.List (break, drop, length, (++))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst)
 import Data.Bool (otherwise)
@@ -54,6 +54,7 @@ import Text.Show (Show(show))
 import Prelude (Num((+)))
 
 import Data.List (sortOn)
+import qualified Data.List.NonEmpty as NE
 
 {- | Potential errors returned as Left values by 'BinPacker' functions.
 Calling 'show' on this value will produce a nice error message suitable for
@@ -122,7 +123,7 @@ packLargeFirst' (thisbinsize:otherbins) sizes =
             case break (\x -> (fst x) + accumsize <= thisbinsize) sizelist of
               (_, []) ->
                   if accumsize == 0
-                     then Left $ BPSizeTooLarge thisbinsize (head sizelist)
+                     then Left $ BPSizeTooLarge thisbinsize (maybe (error "head: empty list") NE.head (NE.nonEmpty sizelist))
                      else Right []
               (nonmatches, ((s, o):matchxs)) ->
                   do next <- fillBin (accumsize + s) (nonmatches ++ matchxs)

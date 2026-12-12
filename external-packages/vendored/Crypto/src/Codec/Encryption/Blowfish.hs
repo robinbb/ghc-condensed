@@ -20,6 +20,7 @@ module Codec.Encryption.Blowfish
    ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Data.Bits
 import Data.Word
@@ -36,8 +37,8 @@ import Codec.Encryption.BlowfishAux
 
 encrypt :: (Integral a) => a -> Word64 -> Word64
 encrypt k p = mergeWord32 (lo,hi) where
-   lo = head e
-   hi = head $ tail e
+   lo = (maybe (error "head: empty list") NE.head . NE.nonEmpty) e
+   hi = (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) e
    e = bfEnc (bfMakeKey (map (chr . fromIntegral) (toOctets 256 k))) [lo',hi']
    (lo',hi') = (splitZord64 p)
 
@@ -46,8 +47,8 @@ encrypt k p = mergeWord32 (lo,hi) where
 
 decrypt :: (Integral a) => a -> Word64 -> Word64
 decrypt k p = mergeWord32 (lo,hi) where
-   lo = head d
-   hi = head $ tail d
+   lo = (maybe (error "head: empty list") NE.head . NE.nonEmpty) d
+   hi = (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) d
    d = bfDec (bfMakeKey (map (chr . fromIntegral) (toOctets 256 k))) [lo',hi']
    (lo',hi') = splitZord64 p
 

@@ -5,8 +5,8 @@
 -- Compile with -threaded -with-rtsopts=-N2
 
 {-# LANGUAGE BangPatterns #-}
-import Prelude (fromInteger)
-import Data.List (map, tail)
+import Prelude (fromInteger, maybe, error)
+import Data.List (map)
 import Data.Function (($), (.))
 import Data.Functor ((<$>))
 import Data.Eq (Eq((==)))
@@ -21,6 +21,7 @@ import Control.Exception
 import Data.STRef
 import Data.IORef
 import Data.List (foldl')
+import qualified Data.List.NonEmpty as NE
 
 -- evil ST action that tries to synchronize (by busy waiting on the
 -- shared STRef) with a concurrent evaluation
@@ -54,6 +55,6 @@ main = do
         putMVar m1 ()
     threadDelay 10000
     replicateM 3 $ takeMVar m0 >> takeMVar m1
-    v0 <- tail <$> readIORef s0
-    v1 <- tail <$> readIORef s1
+    v0 <- (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) <$> readIORef s0
+    v1 <- (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) <$> readIORef s1
     print (v0 == v1)

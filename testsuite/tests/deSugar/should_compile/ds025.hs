@@ -1,17 +1,17 @@
 -- !!! ds025 -- overloaded assoc -- AbsBinds
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 module ShouldCompile where
 
-import Data.List (head, null, (++))
+import Data.List (null, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(True))
 import Data.Eq (Eq((==)))
 import Text.Show (Show(show))
-import Prelude (error)
+import Prelude (error, maybe)
+import qualified Data.List.NonEmpty as NE
 
 ehead xs loc | null xs = error ("4"++loc)
-             | True = head xs
+             | True = maybe (error "head: empty list") NE.head (NE.nonEmpty xs)
 
 assoc key lst loc
    = if (null res) then error ("1"++loc++"2"++(show key))
@@ -20,5 +20,5 @@ assoc key lst loc
 
 assocMaybe :: (Eq a) => a -> [(a,b)] -> Maybe b
 assocMaybe key lst
- = if (null res) then Nothing else (Just (head res))
+ = if (null res) then Nothing else (Just (maybe (error "head: empty list") NE.head (NE.nonEmpty res)))
    where res =  [ val | (key',val) <- lst, key==key']

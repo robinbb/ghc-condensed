@@ -16,7 +16,6 @@
 --
 -----------------------------------------------------------------------------
 
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 module Data.Generics.Twins (
 
@@ -48,6 +47,7 @@ module Data.Generics.Twins (
 import Prelude
 #endif
 import Control.Applicative (Const(..))
+import qualified Data.List.NonEmpty as NE
 import Data.Data
 import Data.Generics.Aliases
 import Data.Functor.Identity (Identity(..))
@@ -215,7 +215,7 @@ gzipWithT f x y = case gmapAccumT perkid funs y of
                     _       -> error "gzipWithT"
  where
   perkid :: Data b => [GenericT'] -> b -> ([GenericT'], b)
-  perkid a d = (tail a, unGT (head a) d)
+  perkid a d = (maybe (error "tail: empty list") NE.tail (NE.nonEmpty a), unGT (maybe (error "head: empty list") NE.head (NE.nonEmpty a)) d)
 
   funs :: [GenericT']
   funs = gmapQ (\k -> GT (f k)) x
@@ -230,7 +230,7 @@ gzipWithM f x y = case gmapAccumM perkid funs y of
                     ([], c) -> c
                     _       -> error "gzipWithM"
  where
-  perkid a d = (tail a, unGM (head a) d)
+  perkid a d = (maybe (error "tail: empty list") NE.tail (NE.nonEmpty a), unGM (maybe (error "head: empty list") NE.head (NE.nonEmpty a)) d)
   funs = gmapQ (\k -> GM (f k)) x
 
 
@@ -243,7 +243,7 @@ gzipWithQ f x y = case gmapAccumQ perkid funs y of
                    _       -> error "gzipWithQ"
  where
   perkid :: Data c => [GenericQ' b] -> c -> ([GenericQ' b], b)
-  perkid a d = (tail a, unGQ (head a) d)
+  perkid a d = (maybe (error "tail: empty list") NE.tail (NE.nonEmpty a), unGQ (maybe (error "head: empty list") NE.head (NE.nonEmpty a)) d)
   funs :: [GenericQ' r]
   funs = gmapQ (\k -> GQ (f k)) x
 

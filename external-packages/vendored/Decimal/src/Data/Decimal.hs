@@ -51,8 +51,8 @@ module Data.Decimal (
 import Control.Monad ((>>=), (>>))
 
 import Data.List (concat, foldl, iterate, length, map, replicate, scanl,
-                  splitAt, sum, tail, takeWhile, zipWith, (++))
-import Data.Maybe (Maybe(Just, Nothing))
+                  splitAt, sum, takeWhile, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst)
 import Data.Bool (otherwise, (&&))
@@ -81,6 +81,7 @@ import Data.Ratio
 import Data.Word
 import Data.Typeable
 import Text.ParserCombinators.ReadP
+import qualified Data.List.NonEmpty as NE
 
 -- | Raw decimal arithmetic type constructor.  A decimal value consists of an
 -- integer mantissa and a negative exponent which is interpreted as the number
@@ -319,7 +320,7 @@ allocate :: Decimal -> [Integer] -> [Decimal]
 allocate (Decimal e n) ps
     | total == 0  =
         error "Data.Decimal.allocate: allocation list must not sum to zero."
-    | otherwise   = map (Decimal e) $ zipWith (-) ts (tail ts)
+    | otherwise   = map (Decimal e) $ zipWith (-) ts (maybe (error "tail: empty list") NE.tail (NE.nonEmpty ts))
     where
       ts = map fst $ scanl nxt (n, total) ps
       nxt (n1, t1) p1 = (n1 - (n1 * p1) `zdiv` t1, t1 - p1)

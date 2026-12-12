@@ -7,9 +7,9 @@ module Typst.Parse
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
-import Data.List (all, any, concat, cycle, drop, filter, last, length, map,
+import Data.List (all, any, concat, cycle, drop, filter, length, map,
                   minimum, null, replicate, reverse, sum, take, takeWhile,
                   zipWith, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
@@ -44,6 +44,7 @@ import Text.Parsec.Expr
 import Text.Read (readMaybe)
 import Typst.Syntax
 import Typst.Symbols (mathSymbolShorthands)
+import qualified Data.List.NonEmpty as NE
 
 -- import Debug.Trace
 
@@ -628,7 +629,7 @@ pRawBlock = do
       pure $ (c : cs)
     stripOneSpaceIfEndsWithBacktick s = case dropWhileEnd isSpace s of
         [] -> s
-        xs | last xs == '`' -> dropOneSpaceAtEnd s
+        xs | maybe (error "last: empty list") NE.last (NE.nonEmpty xs) == '`' -> dropOneSpaceAtEnd s
         _ -> s
       where
         dropOneSpaceAtEnd xs =
@@ -1053,7 +1054,7 @@ pNumber = try $ do
 
 addTrailingZero :: String -> String
 addTrailingZero []  = [] 
-addTrailingZero num@(_:_) = if last num == '.' then num ++ "0" else num
+addTrailingZero num@(_:_) = if maybe (error "last: empty list") NE.last (NE.nonEmpty num) == '.' then num ++ "0" else num
 
 pNumeric :: P Literal
 pNumeric = lexeme $ do

@@ -82,7 +82,7 @@ module Test.QuickCheck.Arbitrary
 import Control.Monad ((>>=))
 
 import Data.List (all, concat, drop, filter, iterate, length, map, null,
-                  tail, take, takeWhile, (++))
+                  take, takeWhile, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (uncurry)
@@ -1261,7 +1261,7 @@ shrinkIntegral x =
   | x < 0, -x > x
   ] ++
   [ x'
-  | x' <- takeWhile (<< x) (0:[ x - i | i <- tail (iterate (`quot` 2) x) ])
+  | x' <- takeWhile (<< x) (0:[ x - i | i <- drop 1 (iterate (`quot` 2) x) ])
   ]
  where
    -- a << b is "morally" abs a < abs b, but taking care of overflow.

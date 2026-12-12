@@ -619,7 +619,7 @@ convertDeclaration fileName decl = case decl of
     if null args then
       qualRange cls
     else
-      (fst $ qualRange cls, snd $ typeRange $ last args)
+      (fst $ qualRange cls, snd $ typeRange $ maybe (error "last: empty list") NE.last (NE.nonEmpty args))
 
 convertSignature :: String -> Labeled (Name Ident) (Type a) -> AST.Declaration
 convertSignature fileName (Labeled a _ b) = do

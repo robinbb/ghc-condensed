@@ -24,9 +24,9 @@ Notes:
 \begin{code}
 module Matlib (scale, precond, uncondition) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (concat, drop, filter, foldl1, head, last, length, map,
+import Data.List (concat, drop, filter, foldl1, length, map,
                   take, (++), (!!))
 import Data.Tuple (fst)
 import Data.Bool (Bool(False, True), (&&))
@@ -41,6 +41,7 @@ import Prelude (Integral(div), Num((-)), error)
 import Data.List (genericLength)
 import Matrix
 import AbsDensematrix
+import qualified Data.List.NonEmpty as NE
 
 
 type Scale_function   = Matrix -> Vector -> (Matrix,Vector)
@@ -212,7 +213,7 @@ pseudofactor n mat
      where
         mat' = mkmatrix [ newrow k | k <- blocknums mat ]
         newrow k = (bilu k) ++ (bclu k)
-        maxblock = last (blocknums mat)
+        maxblock = maybe (error "last: empty list") NE.last (NE.nonEmpty (blocknums mat))
         bilu k = if (k>=n) then []
                  else  map bilu' (colsbefore n (getrow k mat))
         bilu' (r,c,oldb)
@@ -229,7 +230,7 @@ pseudofactor n mat
 
         first_col_in_row r
            = if getrow r mat == [] then  maxblock
-             else colno (head (getrow r mat))
+             else colno (maybe (error "head: empty list") NE.head (NE.nonEmpty (getrow r mat)))
         colno (r,c,b) = c
         firstcols = [first_col_in_row r | r<-[n..maxblock]]
         firstcol r = firstcols !! (r-n)
@@ -243,8 +244,8 @@ pseudofactor n mat
              else [ bclu' r c  | c <- blocknums mat, exist r c ]
         bclu' i j
            = if result == [] then error "pseudofactor"
-             else if i==j then (i,j,binverse (head result))
-             else (i,j,head result)
+             else if i==j then (i,j,binverse (maybe (error "head: empty list") NE.head (NE.nonEmpty result)))
+             else (i,j,maybe (error "head: empty list") NE.head (NE.nonEmpty result))
              where
              result =  if i<j then [b' i i] `mult` ([b i j] `sub` sumpartU)
                       else [b i j] `sub` sumpartL

@@ -17,7 +17,7 @@ import Data.String (fromString)
 
 import GHC.Utils.Outputable(ppr)
 
-import GHC.Prelude hiding ( head, init, last, tail )
+import GHC.Prelude
 
 import GHC.Core.Class             ( className, classSCSelIds )
 import GHC.Core.ConLike           ( conLikeName )

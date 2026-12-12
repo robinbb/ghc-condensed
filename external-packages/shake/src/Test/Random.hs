@@ -32,6 +32,7 @@ import System.Random
 import General.Extra
 import qualified System.IO.Extra as IO
 import System.Time.Extra
+import qualified Data.List.NonEmpty as NE
 
 
 inputRange = [1..10]
@@ -70,8 +71,8 @@ main = testBuildArgs test arg $ \args -> do
 
 asDuration :: String -> Maybe Double
 asDuration x
-    | "s" `isSuffixOf` x, [(i,"")] <- reads $ init x = Just i
-    | "m" `isSuffixOf` x, [(i,"")] <- reads $ init x = Just $ i * 60
+    | "s" `isSuffixOf` x, [(i,"")] <- reads $ maybe (error "init: empty list") NE.init (NE.nonEmpty x) = Just i
+    | "m" `isSuffixOf` x, [(i,"")] <- reads $ maybe (error "init: empty list") NE.init (NE.nonEmpty x) = Just $ i * 60
     | otherwise = Nothing
 
 

@@ -25,7 +25,7 @@ module BenchmarkUtils
 
 import Data.String (fromString)
 
-import Prelude hiding (div, head, id)
+import Prelude hiding (div, id)
 import Text.Blaze
 import Text.Blaze.Internal
 

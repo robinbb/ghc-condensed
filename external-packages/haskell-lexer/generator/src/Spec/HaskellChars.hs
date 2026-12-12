@@ -11,6 +11,7 @@ details.
 
 module Spec.HaskellChars where
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import Data.Char
 
 {-|
@@ -72,7 +73,7 @@ instance Show HaskellChar where
     where
       shC h =
         case h of
-          ASCII c   -> showString (init . tail $ show c)
+          ASCII c   -> showString ((maybe (error "init: empty list") NE.init . NE.nonEmpty) . (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) $ show c)
           UniWhite  -> showS "UW"
           UniSymbol -> showS "US"
           UniDigit  -> showS "UD"

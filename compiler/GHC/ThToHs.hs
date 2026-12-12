@@ -21,7 +21,7 @@ module GHC.ThToHs
    )
 where
 
-import GHC.Prelude hiding (init, last, tail)
+import GHC.Prelude
 
 import GHC.Hs as Hs
 import GHC.Tc.Errors.Types

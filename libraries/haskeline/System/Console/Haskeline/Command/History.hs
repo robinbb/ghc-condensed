@@ -1,6 +1,8 @@
 module System.Console.Haskeline.Command.History where
 
-import Data.List (drop, foldr, init, last, length, map, null, reverse, (++))
+import Data.List (drop, foldr, length, map, reverse, (++))
+import qualified Data.List.NonEmpty as NE
+import Prelude (error)
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False, True), otherwise)
@@ -65,7 +67,7 @@ prevHistory s h = let (s',h') = fromMaybe (listSave s,h)
 
 firstHistory s h = let prevs = (listSave s,h):prevHistories (listSave s) h
                        -- above makes sure we don't take the last of an empty list.
-                       (s',h') = last prevs
+                       (s',h') = maybe (error "last: empty list") NE.last (NE.nonEmpty prevs)
                    in (listRestore s',h')
 
 historyBack, historyForward :: (Save s, MonadState HistLog m) => Command m s s
@@ -187,7 +189,7 @@ searchHistory = choiceCmd [
                             , withoutConsuming (change foundHistory) -- abort
                             ]
         delLastChar s = s {searchTerm = minit (searchTerm s)}
-        minit xs = if null xs then [] else init xs
+        minit xs = maybe [] NE.init (NE.nonEmpty xs)
         oneMoreChar c = doSearch True . addChar c
         searchMore d s = doSearch False s {direction=d}
 

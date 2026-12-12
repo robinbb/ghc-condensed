@@ -57,6 +57,7 @@ import qualified Data.Set as Set
 import GHC.Iface.Errors.Types
 import Data.Either
 import GHC.Data.Bag (listToBag)
+import qualified Data.List.NonEmpty as NE
 
 -----------------------------------------------------------------
 --
@@ -441,8 +442,8 @@ pprCycle summaries = pp_group (CyclicSCC summaries)
           in_group m = m `elem` group_mods
           group_mods = map mkNodeKey mss
 
-          (loop_deps, loop_breaker) =  head boot_only
-          all_others   = tail (map (uncurry ModuleNode) boot_only) ++ others
+          (loop_deps, loop_breaker) =  NE.head (expectNonEmpty boot_only)
+          all_others   = NE.tail (expectNonEmpty (map (uncurry ModuleNode) boot_only)) ++ others
           groups =
             GHC.topSortModuleGraph True (mkModuleGraph all_others) Nothing
 

@@ -5,9 +5,9 @@
 -- ==========================================================--
 
 module TypeCheck5 where
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
-import Data.List (concat, elem, foldr, head, length, map, notElem, zip,
+import Data.List (concat, elem, foldr, length, map, notElem, zip,
                   (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), not, otherwise)
@@ -23,6 +23,7 @@ import Utils
 import MyUtils
 
 import Data.List(nub) -- 1.3
+import qualified Data.List.NonEmpty as NE
 
 -- ==========================================================--
 -- === Formatting of results                              ===--
@@ -387,7 +388,7 @@ tcOldUnified :: [Subst] -> [[TExpr]] -> [TExpr]
 
 tcOldUnified [] [] = []
 tcOldUnified (u:us) (og:ogs)
-      = (tcSub_type u (head og)): tcOldUnified us ogs
+      = (tcSub_type u (maybe (error "head: empty list") NE.head (NE.nonEmpty og))): tcOldUnified us ogs
 tcOldUnified _ _ = error "tcOldUnified: unexpected arguments"
 
 
@@ -750,7 +751,7 @@ tccase3 tds gamma ns sw reOals newTVs tdInUse rhsTcs
 
         phi_Big = tcMergeSubs (tcDeOksel phi_lhs ++ phi)
 
-        tau_final = tcSub_type phi_Big (head (map tcOk23sel rhsTcs))
+        tau_final = tcSub_type phi_Big (maybe (error "head: empty list") NE.head (NE.nonEmpty (map tcOk23sel rhsTcs)))
 
         annotatedRHSs = map tcOk33sel rhsTcs
         tVs = map second newTVs
@@ -840,7 +841,7 @@ tcGetTypeDef tds cs
         then myFail "Undeclared constructors in use"
      else if length tdefset > 1
         then myFail "CASE expression contains mixed constructors"
-     else head tdefset
+     else maybe (error "head: empty list") NE.head (NE.nonEmpty tdefset)
      where
         tdefset = nub
                   [ (tname, ftvs, cl) |

@@ -29,6 +29,8 @@ import qualified Data.Map as Map
 import System.FilePath
 
 import qualified GHC.Cmm.Dataflow.Label as H
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 -- | Generate DWARF/debug information
 dwarfGen :: IsDoc doc => String -> NCGConfig -> ModLocation -> DUniqSupply -> [DebugBlock] -> (doc, DUniqSupply)
@@ -41,8 +43,8 @@ dwarfGen compPath config modLoc us blocks =
       stripBlocks dbg
         | ncgDwarfStripBlockInfo config = dbg { dblBlocks = [] }
         | otherwise                     = dbg
-      lowLabel = dblCLabel $ head procs
-      highLabel = mkAsmTempProcEndLabel $ dblCLabel $ last procs
+      lowLabel = dblCLabel $ NE.head (expectNonEmpty procs)
+      highLabel = mkAsmTempProcEndLabel $ dblCLabel $ NE.last (expectNonEmpty procs)
       dwarfUnit = DwarfCompileUnit
         { dwChildren = map (procToDwarf config) (map stripBlocks procs)
         , dwName = fromMaybe "" (ml_hs_file modLoc)

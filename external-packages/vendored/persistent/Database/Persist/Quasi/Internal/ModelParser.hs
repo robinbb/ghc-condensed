@@ -35,7 +35,7 @@ import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
 import Prelude (fromInteger)
 
-import Data.List (drop, dropWhile, init, map, maximum, reverse, (++))
+import Data.List (drop, dropWhile, map, maximum, reverse, (++))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True), not, (&&), (||))
@@ -523,7 +523,7 @@ assignment = label "assignment expression" $ do
   where
     parentheticalInner = do
         str <- parenthetical'
-        pure . init . drop 1 $ str
+        pure . (maybe (error "init: empty list") NEL.init . NEL.nonEmpty) . drop 1 $ str
     sqlFunctionApplication = do
         fn <- some contentChar
         argString <- parentheticalInner
@@ -558,7 +558,7 @@ quotation = char '"' *> manyTill charLiteral (char '"')
 parenthetical :: Parser Attribute
 parenthetical = label "parenthetical" $ do
     str <- L.lexeme spaceConsumer parenthetical'
-    pure . Parenthetical . Text.pack . init . drop 1 $ str
+    pure . Parenthetical . Text.pack . (maybe (error "init: empty list") NEL.init . NEL.nonEmpty) . drop 1 $ str
 
 parenthetical' :: Parser String
 parenthetical' = do

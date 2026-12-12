@@ -303,7 +303,7 @@ spec = do
           property $ \(NonNegative a) (NonNegative b) (NonNegative c) -> do
             let p = some (char 'd')
                 s = abcRow a b c ++ "g"
-            prs p s `shouldFailWith` err 0 (utok (head s) <> etok 'd')
+            prs p s `shouldFailWith` err 0 (utok ((maybe (error "head: empty list") NE.head . NE.nonEmpty) s) <> etok 'd')
             prs' p s `failsLeaving` s
       context "when stream is empty" $
         it "signals correct parse error" $
@@ -1336,11 +1336,11 @@ spec = do
       context "when stream does not begin with the character specified as argument" $
         it "parses first character in the stream" $
           property $ \ch s ->
-            not (null s) && ch /= head s ==> do
+            not (null s) && ch /= (maybe (error "head: empty list") NE.head . NE.nonEmpty) s ==> do
               let p :: (MonadParsec Void String m) => m Char
                   p = anySingleBut ch
-              grs p s (`shouldParse` head s)
-              grs' p s (`succeedsLeaving` tail s)
+              grs p s (`shouldParse` (maybe (error "head: empty list") NE.head . NE.nonEmpty) s)
+              grs' p s (`succeedsLeaving` (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) s)
       context "when stream is empty"
         $ it "signals correct parse error"
         $ grs (anySingleBut 'a') "" (`shouldFailWith` err 0 ueof)

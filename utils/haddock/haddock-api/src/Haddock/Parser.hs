@@ -16,7 +16,7 @@ module Haddock.Parser
 import Data.String (fromString)
 import Prelude (fromInteger)
 
-import Data.List (init)
+import qualified Data.List.NonEmpty as NE
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)
 import Data.Function ((.))
@@ -58,9 +58,9 @@ parseIdent parserOpts ns str0 =
     realSrcLc = mkRealSrcLoc (fsLit "<unknown file>") 0 0
     pstate str = initParserState parserOpts (stringToStringBuffer str) realSrcLc
     (wrap, str1) = case str0 of
-      '(' : s@(c : _)
+      '(' : (c : cs)
         | c /= ','
         , c /= ')' -> -- rule out tuple names
-            (Parenthesized, init s)
-      '`' : s@(_ : _) -> (Backticked, init s)
+            (Parenthesized, NE.init (c NE.:| cs))
+      '`' : (c : cs) -> (Backticked, NE.init (c NE.:| cs))
       _ -> (Unadorned, str0)

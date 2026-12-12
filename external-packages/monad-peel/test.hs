@@ -1,4 +1,5 @@
 import Prelude hiding (catch)
+import qualified Data.List.NonEmpty as NE
 
 import Test.Framework (defaultMain, testGroup, Test)
 import Test.Framework.Providers.HUnit
@@ -23,7 +24,7 @@ import qualified Control.Monad.Trans.RWS as RWS
 main :: IO ()
 main = defaultMain
     [ testSuite "IdentityT" runIdentityT
-    , testSuite "ListT" $ fmap head . runListT
+    , testSuite "ListT" $ fmap (maybe (error "head: empty list") NE.head . NE.nonEmpty) . runListT
     , testSuite "MaybeT" $ fmap fromJust . runMaybeT
     , testSuite "ReaderT" $ flip runReaderT "reader state"
     , testSuite "WriterT" runWriterT'

@@ -89,9 +89,9 @@ where
 
 import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (concatMap, elem, filter, last, length, null, unzip, (!!))
+import Data.List (concatMap, elem, filter, length, null, unzip, (!!))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (snd)
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
@@ -127,6 +127,7 @@ import Text.Read (readMaybe)
 
 import Lens.Micro
 import Lens.Micro.Mtl
+import qualified Data.List.NonEmpty as NE
 
 -- | A form field. This represents an interactive input field in the
 -- form. Its user input is validated and thus converted into a type of
@@ -570,7 +571,7 @@ editField stLens n limit ini val renderText wrapEditor initialState =
     let initVal = applyEdit gotoEnd $
                   editor n limit initialText
         gotoEnd = let ls = T.lines initialText
-                      pos = (length ls - 1, T.length (last ls))
+                      pos = (length ls - 1, T.length (maybe (error "last: empty list") NE.last (NE.nonEmpty ls)))
                   in if null ls
                      then id
                      else Z.moveCursor pos

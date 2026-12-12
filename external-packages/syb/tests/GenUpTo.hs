@@ -1,12 +1,11 @@
 
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 module GenUpTo (tests) where
 
 import Data.Eq ((==))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (concat, head, map)
+import Data.List (concat, map)
 import Data.Eq (Eq)
 import Data.Int (Int)
 import Text.Show (Show)
@@ -22,6 +21,7 @@ namely all terms of a given depth are generated.
 import Test.Tasty.HUnit
 
 import Data.Generics
+import qualified Data.List.NonEmpty as NE
 
 
 {-
@@ -69,7 +69,7 @@ genUpTo d = result
 
      -- Retrieve constructors of the requested type
      cons :: [Constr]
-     cons = dataTypeConstrs (dataTypeOf (head result))
+     cons = dataTypeConstrs (dataTypeOf (maybe (error "head: empty list") NE.head (NE.nonEmpty result)))
 
      -- Find all terms headed by a specific Constr
      recurse :: Data a => Constr -> [a]

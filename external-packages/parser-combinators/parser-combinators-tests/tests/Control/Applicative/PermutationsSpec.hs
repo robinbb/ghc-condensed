@@ -3,6 +3,7 @@
 module Control.Applicative.PermutationsSpec (spec) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Applicative.Permutations
 import Control.Monad
@@ -68,7 +69,7 @@ spec = do
                 [ -- Zero permutation targets will cause problems
                   property $ null xs,
                   -- If the effect is the prefix of the suffix, it will fail
-                  not (null s') .&&. e == head s',
+                  not (null s') .&&. e == (maybe (error "head: empty list") NE.head . NE.nonEmpty) s',
                   f
                 ]
          in preconditions $

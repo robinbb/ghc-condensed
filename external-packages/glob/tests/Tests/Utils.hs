@@ -3,6 +3,7 @@
 module Tests.Utils (tests) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Data.Maybe
 import Data.List (isSuffixOf)
@@ -42,7 +43,7 @@ prop_overlapperLosesNoInfo x1 x2 c =
 prop_increasingSeq :: Int -> [Int] -> Bool
 prop_increasingSeq a xs =
    let s = fst . increasingSeq $ a:xs
-    in s == reverse [a .. head s]
+    in s == reverse [a .. (maybe (error "head: empty list") NE.head . NE.nonEmpty) s]
 
 prop_addToRange :: (Int, Int) -> Int -> Property
 prop_addToRange x c =

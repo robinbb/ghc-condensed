@@ -3,10 +3,10 @@
 >  (fft, fftinv,  dft, dftinv,  sft, sct)
 
 > where
-> import Prelude (error)
+> import Prelude (error, maybe)
 
-> import Data.List (concat, cycle, drop, head, iterate, length, map, repeat,
->                   sum, tail, take, takeWhile, zipWith)
+> import Data.List (concat, cycle, drop, iterate, length, map, repeat,
+>                   sum, take, takeWhile, zipWith)
 > import Data.Bool (otherwise)
 > import Data.Function ((.))
 > import Data.Eq (Eq((/=), (==)))
@@ -18,6 +18,7 @@
 > import Data.Complex--1.3
 > import Data.List(transpose)--1.3
 > import Complex_Vectors
+> import qualified Data.List.NonEmpty as NE
 
 > fft:: [ComplexF] -> [ComplexF] -- Warning: works only for n=2^km
 >                                -- time=O(n log(n)) algorithm
@@ -42,7 +43,7 @@
 >    fftOdd = ffth (odds xs) uEvns
 >    uEvns = evns us
 >    evns = everyNth 2
->    odds = everyNth 2 . tail
+>    odds = everyNth 2 . (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)
 >    n = length xs
 > ffth _ _ = error "ffth: unexpected arguments"
 
@@ -121,7 +122,7 @@
 > times = zipWith (*)
 > replikate = cycle
 > repl n = concat . take n . repeat
-> everyNth n = (map head) . (takeWhile (/=[])) . (iterate (drop n))
+> everyNth n = (map (maybe (error "head: empty list") NE.head . NE.nonEmpty)) . (takeWhile (/=[])) . (iterate (drop n))
 
 > toThe:: [ComplexF] -> Int -> [ComplexF]
 > rootsOfUnity `toThe` k = everyNth k rootsOfUnity
@@ -137,7 +138,7 @@
 > factorsh _ _ = error "factorsh: unexpected arguments"
 
 > primes:: [Int]
-> primes = map head (iterate sieve [2..])
+> primes = map (maybe (error "head: empty list") NE.head . NE.nonEmpty) (iterate sieve [2..])
 > sieve(p:xs) = [x| x<-xs, x `mod` p /= 0]
 > sieve _ = error "sieve: unexpected argument"
 

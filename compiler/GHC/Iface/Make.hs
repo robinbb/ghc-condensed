@@ -94,6 +94,8 @@ import Data.List ( sortBy )
 import Data.Ord
 import Data.IORef
 import Data.Traversable
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 {-
 ************************************************************************
@@ -440,7 +442,7 @@ instanceToIfaceInst (ClsInst { is_dfun = dfun_id, is_flag = oflag
     IfaceClsInst { ifDFun     = idName dfun_id
                  , ifOFlag    = oflag
                  , ifInstCls  = cls_name
-                 , ifInstTys  = ifaceRoughMatchTcs $ tail rough_tcs
+                 , ifInstTys  = ifaceRoughMatchTcs $ NE.tail (expectNonEmpty rough_tcs)
                    -- N.B. Drop the class name from the rough match template
                    --      It is put back by GHC.Core.InstEnv.mkImportedClsInst
                  , ifInstOrph = orph

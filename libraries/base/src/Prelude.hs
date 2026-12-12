@@ -102,7 +102,7 @@ module Prelude (
 
     -- * List operations
     List.map, (List.++), List.filter,
-    List.head, List.last, List.tail, List.init, (List.!!),
+    (List.!!),
     Foldable.null, Foldable.length,
     List.reverse,
     -- *** Special folds

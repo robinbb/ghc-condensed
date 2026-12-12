@@ -130,6 +130,7 @@ import qualified GHC.Data.Maybe as M
 import GHC.Data.Graph.Directed.Reachability
 import qualified GHC.Unit.Home.Graph as HUG
 import GHC.Unit.Home.PackageTable
+import qualified Data.List.NonEmpty as NE
 
 -- -----------------------------------------------------------------------------
 -- Loading the program
@@ -1160,7 +1161,7 @@ interpretBuildPlan hug mhmi_cache old_hpt plan = do
       !build_map <- getBuildMap
       res_var <- liftIO newEmptyMVar
       let loop_unit :: UnitId
-          !loop_unit = nodeKeyUnitId (gwib_mod (head deps))
+          !loop_unit = nodeKeyUnitId (gwib_mod (NE.head (expectNonEmpty deps)))
           !build_deps = getDependencies (map gwib_mod deps) build_map
       let loop_action = withCurrentUnit loop_unit $ do
             !_ <- wait_deps build_deps
@@ -1509,7 +1510,7 @@ cyclicModuleErr mss
        Just path -> mkPlainErrorMsgEnvelope src_span $
                     GhcDriverMessage $ DriverModuleGraphCycle path
         where
-          src_span = maybe noSrcSpan (mkFileSrcSpan . moduleNodeInfoLocation) (mgNodeIsModule (head path))
+          src_span = maybe noSrcSpan (mkFileSrcSpan . moduleNodeInfoLocation) (mgNodeIsModule (NE.head (expectNonEmpty path)))
   where
     graph :: [Node NodeKey ModuleGraphNode]
     graph =
@@ -1533,7 +1534,7 @@ cleanCurrentModuleTempFilesMaybe logger tmpfs dflags =
 -- modules are visible for subsequent operations.
 restrictDepsHscEnv :: [HomeModInfo] -> HscEnv -> IO ()
 restrictDepsHscEnv deps hsc_env =
-  let deps_with_unit = map (\xs -> (fst (head xs), map snd xs)) $ groupBy ((==) `on` fst) (sortOn fst (map go deps))
+  let deps_with_unit = map (\xs -> (fst (NE.head (expectNonEmpty xs)), map snd xs)) $ groupBy ((==) `on` fst) (sortOn fst (map go deps))
       hug = ue_home_unit_graph $ hsc_unit_env hsc_env
       go hmi = (hmi_unit, hmi)
         where

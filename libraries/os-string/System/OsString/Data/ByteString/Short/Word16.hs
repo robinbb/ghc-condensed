@@ -149,6 +149,26 @@ import Data.Bits
     ( shiftR
     )
 import Data.Word
+#if MIN_VERSION_base(4,23,0)
+import Prelude hiding
+    ( Foldable(..)
+    , all
+    , any
+    , reverse
+    , break
+    , concat
+    , drop
+    , dropWhile
+    , filter
+    , map
+    , replicate
+    , span
+    , splitAt
+    , take
+    , takeWhile
+    )
+#else
+-- the bootstrap compiler's base still has the partial list functions
 import Prelude hiding
     ( Foldable(..)
     , all
@@ -170,6 +190,7 @@ import Prelude hiding
     , take
     , takeWhile
     )
+#endif
 import qualified Data.Foldable as Foldable
 import GHC.ST ( ST )
 import GHC.Stack ( HasCallStack )

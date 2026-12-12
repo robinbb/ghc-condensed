@@ -54,6 +54,7 @@ import Text.Regex.TDFA.NewDFA.MakeTest(test_singleline,test_multiline)
 import qualified Text.Regex.TDFA.NewDFA.Engine_FA as FA(execMatch)
 import qualified Text.Regex.TDFA.NewDFA.Engine_NC as NC(execMatch)
 import qualified Text.Regex.TDFA.NewDFA.Engine_NC_FA as NC_FA(execMatch)
+import qualified Data.List.NonEmpty as NE
 
 --import Debug.Trace
 
@@ -461,7 +462,7 @@ getMQ pos (MQ {mq_earliest=earliest,mq_list=list}) = do
       writeSTRef list []
       return (map mqa_ws ans)
     (new,ans) -> do
-      writeSTRef earliest (mqa_start (last new))
+      writeSTRef earliest (mqa_start (maybe (error "last: empty list") NE.last (NE.nonEmpty new)))
       writeSTRef list new
       return (map mqa_ws ans)
 

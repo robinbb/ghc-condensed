@@ -49,9 +49,9 @@ module Typst.Types
 where
 
 import GHC.IsList (fromListN, toList)
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
-import Data.List (concat, concatMap, drop, init, last, length, map, null,
+import Data.List (concat, concatMap, drop, length, map, null,
                   replicate, unzip, zip, (++), (!!))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (either)
@@ -114,6 +114,7 @@ import Typst.Syntax (Identifier (..), Markup)
 import Data.Time (UTCTime, Day, DiffTime, timeOfDayToTime, localDay, localTimeOfDay)
 import Data.Time.Format (defaultTimeLocale, formatTime)
 import System.Directory (XdgDirectory(..))
+import qualified Data.List.NonEmpty as NE
 
 -- | A Typst value. More documentation can be found in the 
 -- [Foundations chapter](https://typst.app/docs/reference/foundations/)
@@ -775,11 +776,11 @@ instance Semigroup Arguments where
 combinePositional :: [Val] -> [Val] -> [Val]
 combinePositional [] ys = ys
 combinePositional xs (y : ys) =
-  case (valType y, valType (last xs)) of
-    (TAlignment, TAlignment) -> init xs ++ y : ys
-    (TLength, TLength) -> init xs ++ y : ys
-    (TAngle, TAngle) -> init xs ++ y : ys
-    (TColor, TColor) -> init xs ++ y : ys
+  case (valType y, valType (maybe (error "last: empty list") NE.last (NE.nonEmpty xs))) of
+    (TAlignment, TAlignment) -> maybe (error "init: empty list") NE.init (NE.nonEmpty xs) ++ y : ys
+    (TLength, TLength) -> maybe (error "init: empty list") NE.init (NE.nonEmpty xs) ++ y : ys
+    (TAngle, TAngle) -> maybe (error "init: empty list") NE.init (NE.nonEmpty xs) ++ y : ys
+    (TColor, TColor) -> maybe (error "init: empty list") NE.init (NE.nonEmpty xs) ++ y : ys
     _ -> xs ++ y : ys
 combinePositional xs ys = xs ++ ys
 

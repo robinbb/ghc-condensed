@@ -85,6 +85,7 @@ import Hledger.Data
 import Hledger.Query
 import Hledger.Utils
 import Data.Function ((&))
+import qualified Data.List.NonEmpty as NE
 
 -- | What to calculate for each cell in a balance report.
 -- "Balance report types -> Calculation type" in the hledger manual.
@@ -396,10 +397,10 @@ periodFromRawOpts d rawopts =
   where
     mlastb = case beginDatesFromRawOpts d rawopts of
                    [] -> Nothing
-                   bs -> Just $ fromEFDay $ last bs
+                   bs -> Just $ fromEFDay $ maybe (error "last: empty list") NE.last (NE.nonEmpty bs)
     mlaste = case endDatesFromRawOpts d rawopts of
                    [] -> Nothing
-                   es -> Just $ fromEFDay $ last es
+                   es -> Just $ fromEFDay $ maybe (error "last: empty list") NE.last (NE.nonEmpty es)
 
 -- Get all begin dates specified by -b/--begin or -p/--period options, in order,
 -- using the given date to interpret relative date expressions.

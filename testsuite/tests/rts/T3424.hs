@@ -2,9 +2,8 @@
 module Main (main) where
 
 import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (head)
 import Data.Function (($))
 import Control.Monad (Monad(return))
 import Data.Ord (Ord((>=)))
@@ -13,9 +12,10 @@ import System.IO (IO, print)
 import Prelude (Num((*), (+)))
 
 import Control.Monad (guard)
+import qualified Data.List.NonEmpty as NE
 
 main :: IO ()
-main = print $ head z
+main = print $ maybe (error "head: empty list") NE.head (NE.nonEmpty z)
 
 z :: [[Int]]
 z    =   do x1  <- [0..3]

@@ -1,4 +1,5 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import Control.Concurrent.Async
 import Control.Concurrent
 import System.Console.Regions
@@ -12,7 +13,7 @@ main = displayConsoleRegions $ void $ mapConcurrently id
 	, spinner  30 2 "KleisiFish?" setConsoleRegion "  <=<   <=<  " (withtitle 10)
 	, spinner   9 9 "Countdowns!" setConsoleRegion
 		(reverse ([1..10] :: [Int]))
-		(\t n -> t ++ show (head n))
+		(\t n -> t ++ show ((maybe (error "head: empty list") NE.head . NE.nonEmpty) n))
 	]
   where
 	withtitle n t s = t ++ take n s

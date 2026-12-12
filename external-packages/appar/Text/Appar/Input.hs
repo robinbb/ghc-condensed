@@ -5,6 +5,7 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Data.ByteString.Char8 as S
 import qualified Data.ByteString.Lazy.Char8 as L
+import qualified Data.List.NonEmpty as NE
 
 ----------------------------------------------------------------
 
@@ -35,7 +36,7 @@ instance Input L.ByteString where
     isNil = L.null
 
 instance Input String where
-    car = head
-    cdr = tail
+    car = (maybe (error "head: empty list") NE.head . NE.nonEmpty)
+    cdr = (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)
     isNil = null
     nil = ""

@@ -4,6 +4,7 @@ module Test.Util (
 ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Arrow
 import Data.List
@@ -29,7 +30,7 @@ propertyNames :: String -> [String]
 propertyNames = 
     lines >>> map firstToken >>> filter isProperty >>> nub
     where
-    firstToken = fst . head . lex
+    firstToken = fst . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . lex
     isProperty = isPrefixOf "prop_"
 
 resultIsSuccess Success {} = True

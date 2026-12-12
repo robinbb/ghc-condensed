@@ -20,6 +20,7 @@ import Text.ParserCombinators.ReadP
 import Control.Monad
 import Data.Char
 import Numeric
+import qualified Data.List.NonEmpty as NE
 
 token            :: ReadP a -> ReadP a
 token p           = skipSpaces **> p
@@ -63,7 +64,7 @@ p_string          = between (token (char '"')) (char '"') (many p_char)
         p_uni     = check =<< count 4 (satisfy isHexDigit)
           where check x | code <= max_char  = return (toEnum code)
                         | otherwise         = pfail
-                  where code      = fst $ head $ readHex x
+                  where code      = fst $ maybe (error "head: empty list") NE.head (NE.nonEmpty (readHex x))
                         max_char  = fromEnum (maxBound :: Char)
 
 p_object         :: ReadP [(String,JSValue)]

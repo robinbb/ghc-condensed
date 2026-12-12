@@ -7,6 +7,7 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Char (isSpace, isUpper, isLower, isDigit)
 import Data.List
+import qualified Data.List.NonEmpty as NE
 
 -- | Lex Haskell source code into an annotated token stream, without
 --   discarding any characters or layout.
@@ -40,7 +41,7 @@ chunk (c:s) | isLinearSpace c
 chunk ('{':'-':s) = let (com,s') = nestcomment 0 s
                     in ('{':'-':com) : chunk s'
 chunk s = case Prelude.lex s of
-              []             -> [head s]: chunk (tail s) -- e.g. inside comment
+              []             -> [maybe (error "head: empty list") NE.head (NE.nonEmpty s)]: chunk (maybe (error "tail: empty list") NE.tail (NE.nonEmpty s)) -- e.g. inside comment
               ((tok@('-':'-':_),rest):_)
                   | all (=='-') tok -> (tok++com): chunk s'
                                        where (com,s') = eolcomment rest
@@ -49,7 +50,7 @@ chunk s = case Prelude.lex s of
 isLinearSpace c = c `elem` " \t\f" -- " \t\xa0"
 
 -- Glue sequences of tokens into more useful blobs
-glue (q:".":n:rest) | isUpper (head q)	-- qualified names
+glue (q:".":n:rest) | isUpper (maybe (error "head: empty list") NE.head (NE.nonEmpty q))	-- qualified names
                     = glue ((q++"."++n): rest)
 glue ("`":rest) =				-- `varid` -> varop
   case glue rest of

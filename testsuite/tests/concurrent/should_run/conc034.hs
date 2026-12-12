@@ -1,7 +1,7 @@
 {-# LANGUAGE CPP #-}
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Data.List (last, (++))
+import Prelude (fromInteger, maybe, error)
+import Data.List ((++))
 import Data.Either (Either)
 import Control.Monad (Monad(return))
 import System.IO (print)
@@ -10,6 +10,7 @@ import Control.Exception
 import Foreign
 
 import System.IO (stdout)
+import qualified Data.List.NonEmpty as NE
 
 -- !!! Try to get two threads into a knot depending on each other.
 
@@ -22,8 +23,8 @@ main = do
         -- HACK, because when these two threads get blocked on each other,
         -- there's nothing keeping stdout alive so it will get finalized.
         -- SDM 12/3/2004
-  let a = last ([1..10000] ++ [b])
-      b = last ([2..10000] ++ [a])
+  let a = maybe (error "last: empty list") NE.last (NE.nonEmpty ([1..10000] ++ [b]))
+      b = maybe (error "last: empty list") NE.last (NE.nonEmpty ([2..10000] ++ [a]))
         -- we have to be careful to ensure that the strictness analyser
         -- can't see that a and b are both bottom, otherwise the
         -- simplifier will go to town here, resulting in something like

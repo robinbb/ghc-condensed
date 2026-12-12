@@ -660,7 +660,7 @@ checkSshCommandString = CommandCheck (Basename "ssh") (f . arguments)
     isOption x = "-" `isPrefixOf` (concat $ oversimplify x)
     f args =
         case partition isOption args of
-            ([], hostport:r@(_:_)) -> checkArg $ last r
+            ([], hostport:r@(_:_)) -> checkArg $ maybe (error "last: empty list") NE.last (NE.nonEmpty r)
             _ -> return ()
     checkArg (T_NormalWord _ [T_DoubleQuoted id parts]) =
         forM_ (find (not . isConstant) parts) $
@@ -950,7 +950,7 @@ prop_checkTimedCommand3 = verifyNot checkTimedCommand "#!/bin/sh\ntime sleep 1"
 checkTimedCommand = CommandCheck (Exactly "time") f where
     f (T_SimpleCommand _ _ (c:args@(_:_))) =
         whenShell [Sh, Dash, BusyboxSh] $ do
-            let cmd = last args -- "time" is parsed with a command as argument
+            let cmd = maybe (error "last: empty list") NE.last (NE.nonEmpty args) -- "time" is parsed with a command as argument
             when (isPiped cmd) $
                 warn (getId c) 2176 "'time' is undefined for pipelines. time single stage or bash -c instead."
             when (isSimple cmd == Just False) $

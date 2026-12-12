@@ -2,9 +2,10 @@
  module Main (main) where
 
  import Control.Monad (fail, (>>=))
- import Prelude (fromInteger)
+ import Prelude (fromInteger, maybe)
+ import qualified Data.List.NonEmpty as NE
 
- import Data.List (concat, head, lines, map, span, take, unlines, unwords,
+ import Data.List (concat, lines, map, span, take, unlines, unwords,
                    words, (++))
  import Data.Tuple (fst)
  import Data.Bool (Bool(False, True), (&&), (||))
@@ -135,7 +136,7 @@
  prog ViewGame std_in
                = interactViewer std_in -- print out game(s)
                . runInterp             -- interpret the game
-               . head                  -- should check for only *one* object
+               . maybe (error "head: empty list") NE.head . NE.nonEmpty -- should check for only *one* object
  prog OutputParser _ 
                = userFormat
  prog _ _ = error "prog: unexpected arguments"

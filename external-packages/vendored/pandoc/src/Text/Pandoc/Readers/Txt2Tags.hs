@@ -15,9 +15,9 @@ module Text.Pandoc.Readers.Txt2Tags ( readTxt2Tags
                                     where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
-import Data.List (foldr, init, last, length, lookup, map, maximum, null,
+import Data.List (foldr, length, lookup, map, maximum, null,
                   replicate, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right))
@@ -58,6 +58,7 @@ import Text.Pandoc.Options
 import Text.Pandoc.Parsing hiding (space, spaces, uri)
 import Text.Pandoc.Shared (compactify, compactifyDL, compactifyTable)
 import Text.Pandoc.URI (escapeURI)
+import qualified Data.List.NonEmpty as NE
 
 type T2T = ParsecT Sources ParserState (Reader T2TMeta)
 
@@ -476,9 +477,9 @@ titleLink = try $ do
   tokens <- sepBy1 (manyChar $ noneOf " ]") space
   guard (length tokens >= 2)
   char ']'
-  let link' = last tokens
+  let link' = maybe (error "last: empty list") NE.last (NE.nonEmpty tokens)
   guard $ not $ T.null link'
-  let tit = T.unwords (init tokens)
+  let tit = T.unwords (maybe (error "init: empty list") NE.init (NE.nonEmpty tokens))
   return $ B.link link' "" (B.text tit)
 
 -- Link with image

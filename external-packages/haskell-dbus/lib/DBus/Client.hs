@@ -191,6 +191,7 @@ import qualified DBus.Introspection.Types as I
 import qualified DBus.Introspection.Render as I
 import qualified DBus.Socket
 import DBus.Transport (TransportOpen, SocketTransport)
+import qualified Data.List.NonEmpty as NE
 
 data ClientError = ClientError
     { clientErrorMessage :: String
@@ -895,7 +896,7 @@ getProperty client
             msg@MethodCall { methodCallInterface = interface
                            , methodCallMember = member
                            } =
-  (>>= (unpackVariant msg . head . methodReturnBody)) <$>
+  (>>= (unpackVariant msg . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . methodReturnBody)) <$>
     call client msg { methodCallInterface = Just propertiesInterfaceName
                     , methodCallMember = getMemberName
                     , methodCallBody = [ toVariant (coerce (orDefaultInterface interface) :: String)
@@ -954,7 +955,7 @@ getAllPropertiesMap :: Client -> MethodCall -> IO (Either MethodError (M.Map Str
 getAllPropertiesMap client msg =
   -- NOTE: We should never hit the error case here really unless the client
   -- returns the wrong type of object.
-  (>>= (maybeToEither dummyMethodError . fromVariant . head . methodReturnBody))
+  (>>= (maybeToEither dummyMethodError . fromVariant . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . methodReturnBody))
   <$> getAllProperties client msg
 
 

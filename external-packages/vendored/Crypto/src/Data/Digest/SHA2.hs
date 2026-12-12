@@ -25,6 +25,7 @@ module Data.Digest.SHA2
     ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Data.Word
 import Data.Bits
@@ -156,7 +157,7 @@ bitsToOctets x = helper (bitSize x) x []
     helper s x r | s <= 0 = r
                  | otherwise = helper (s-bs) (shiftR x bs) ((fromIntegral x):r)
      where
-      bs = bitSize (head r)
+      bs = bitSize ((maybe (error "head: empty list") NE.head . NE.nonEmpty) r)
 
 instance (Integral h, Bits h, Show h) => Hash (Hash8 h) where
   toOctets (Hash8 x0 x1 x2 x3 x4 x5 x6 x7) = bitsToOctets =<< [x0, x1, x2, x3, x4, x5, x6, x7]

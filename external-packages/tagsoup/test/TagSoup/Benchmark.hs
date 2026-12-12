@@ -24,6 +24,7 @@ import System.IO.Unsafe(unsafeInterleaveIO)
 import qualified Data.ByteString.Char8 as BS
 import qualified Data.ByteString.Lazy.Char8 as LBS
 import Data.Time.Clock.POSIX(getPOSIXTime)
+import qualified Data.List.NonEmpty as NE
 
 conf = 0.95
 
@@ -155,7 +156,7 @@ grid xs = unlines $ map (concat . zipWith f cols) xs
 -- when a grid gets to [] keep its value at that
 -- when all grids get to [] return []
 delay2 :: [[[String]]] -> [[[String]]]
-delay2 xs = map (map head) xs : (if all (null . tail) (concat xs) then [] else delay2 $ map (map tl) xs)
+delay2 xs = map (map (maybe (error "head: empty list") NE.head . NE.nonEmpty)) xs : (if all (null . (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)) (concat xs) then [] else delay2 $ map (map tl) xs)
     where tl (x:xs) = if null xs then x:xs else xs
           tl _ = error "tl: unexpected argument"
 

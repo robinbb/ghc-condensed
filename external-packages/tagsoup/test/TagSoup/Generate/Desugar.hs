@@ -5,6 +5,7 @@ module Desugar(
     ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import HSE
 import Data.Generics.PlateData
@@ -52,7 +53,7 @@ singleCase :: [String] -> [Decl] -> [Decl]
 singleCase single = transformBi f
     where
         f (Case (Var (UnQual (Ident "otherwise"))) (Alt _ (PApp (UnQual (Ident "True")) []) (UnGuardedAlt x) (BDecls []):_)) = x
-        f (Case on as@(Alt _ (PApp (UnQual (Ident x)) _) _ _:_)) | x `elem` single = Case on [head as]
+        f (Case on as@(Alt _ (PApp (UnQual (Ident x)) _) _ _:_)) | x `elem` single = Case on [(maybe (error "head: empty list") NE.head . NE.nonEmpty) as]
         f x = x
 
 

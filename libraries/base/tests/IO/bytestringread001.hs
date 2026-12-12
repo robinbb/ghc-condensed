@@ -1,11 +1,12 @@
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
-import Data.List (head, replicate, (++))
+import Prelude (fromInteger, maybe, error)
+import Data.List (replicate, (++))
 import Text.Show (Show(show))
 import System.IO (IO, print, writeFile)
 import Prelude (Num((*), (+)), seq)
 import System.Environment
 import qualified Data.ByteString.Lazy as BL
+import qualified Data.List.NonEmpty as NE
 
 fold_tailrec :: (a -> b -> a) -> a -> [b] -> a
 fold_tailrec _ acc [] =
@@ -24,7 +25,7 @@ main :: IO ()
 main =
     do
         args <- getArgs
-        let filename = head args
+        let filename = maybe (error "head: empty list") NE.head (NE.nonEmpty args)
 
         -- generate file
         let dt = replicate (65 * 1024) 'a'

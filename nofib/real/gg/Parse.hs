@@ -1,7 +1,7 @@
  module Parse(Parse(..),whiteSpace,seperatedBy) where
- import Prelude (fromInteger)
+ import Prelude (fromInteger, maybe)
  import Prelude (($))
- import Data.List (all, dropWhile, map, tail, (++))
+ import Data.List (all, dropWhile, map, (++))
  import Data.Bool (Bool(True))
  import Data.Function ((.))
  import Data.Eq (Eq((/=)))
@@ -11,6 +11,7 @@
  import Data.Char -- 1.3
  import StdLib
  import Prelude (error)
+ import qualified Data.List.NonEmpty as NE
  class Parse a where
 	parseFile :: String -> [a]
 	parseLine :: String -> a
@@ -39,7 +40,7 @@
 	forced n = True
  instance (Parse a) => Parse [a] where
          parseType more = (map parseLine (seperatedBy ',' (l++",")),out)
- 			where 	(l, out) = (\case { (l,']':out) -> (l, out); _ -> error "parseType: unexpected value" }) $ span' (\x->x/=']') (tail more)
+ 			where 	(l, out) = (\case { (l,']':out) -> (l, out); _ -> error "parseType: unexpected value" }) $ span' (\x->x/=']') (maybe (error "tail: empty list") NE.tail (NE.nonEmpty more))
 	 forced = all forced
  seperatedBy :: Char -> String -> [String]
  seperatedBy ch [] = []

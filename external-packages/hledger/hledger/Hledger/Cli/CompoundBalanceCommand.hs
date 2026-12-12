@@ -17,9 +17,9 @@ import Data.Eq ((==))
 import Control.Monad ((>>))
 import Control.Monad (fmap, guard)
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, error)
 
-import Data.List (concatMap, last, length, map, replicate, unlines, (++))
+import Data.List (concatMap, length, map, replicate, unlines, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Right))
 import Data.Tuple (fst, snd, uncurry)
@@ -254,7 +254,7 @@ showInterval = \case
 showEndDates :: [Day] -> T.Text
 showEndDates es = case es of
   -- cf showPeriod
-  (e:_:_) -> showDate e <> ".." <> showDate (last es)
+  (e:_:_) -> showDate e <> ".." <> showDate ((maybe (error "last: empty list") NonEmpty.last . NonEmpty.nonEmpty) es)
   [e]     -> showDate e
   []      -> ""
 

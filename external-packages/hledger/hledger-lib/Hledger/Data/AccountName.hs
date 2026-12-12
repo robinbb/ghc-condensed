@@ -62,9 +62,9 @@ where
 
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
-import Data.List (drop, elem, filter, foldr, init, last, length, map, take,
+import Data.List (drop, elem, filter, foldr, length, map, take,
                   zip, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Right))
@@ -163,13 +163,13 @@ accountNameFromComponents :: [Text] -> AccountName
 accountNameFromComponents = T.intercalate acctsep
 
 accountLeafName :: AccountName -> Text
-accountLeafName = last . accountNameComponents
+accountLeafName = (maybe (error "last: empty list") NE.last . NE.nonEmpty) . accountNameComponents
 
 -- | Truncate all account name components but the last to two characters.
 accountSummarisedName :: AccountName -> Text
 accountSummarisedName a
   --   length cs > 1 = take 2 (head cs) ++ ":" ++ a'
-  | length cs > 1 = T.intercalate ":" (map (T.take 2) $ init cs) <> ":" <> a'
+  | length cs > 1 = T.intercalate ":" (map (T.take 2) $ maybe (error "init: empty list") NE.init (NE.nonEmpty cs)) <> ":" <> a'
   | otherwise     = a'
     where
       cs = accountNameComponents a
@@ -286,7 +286,7 @@ topAccountName :: AccountName -> AccountName
 topAccountName = T.takeWhile (/= acctsepchar)
 
 parentAccountName :: AccountName -> AccountName
-parentAccountName = accountNameFromComponents . init . accountNameComponents
+parentAccountName = accountNameFromComponents . (maybe (error "init: empty list") NE.init . NE.nonEmpty) . accountNameComponents
 
 parentAccountNames :: AccountName -> [AccountName]
 parentAccountNames a = parentAccountNames' $ parentAccountName a

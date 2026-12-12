@@ -15,7 +15,6 @@
 
 -- Switch off partiality warning about 'head' and 'tail'
 #if __GLASGOW_HASKELL__ >= 908
-{-# OPTIONS_GHC -Wno-x-partial #-}
 #endif
 
 module Scan (lexer, AlexPosn(..), Token(..), Tkn(..), tokPosn, multiplicity) where
@@ -125,7 +124,7 @@ data Tkn
 special, zero, string, bind, escape, decch, hexch, octch, char :: Action
 smac, rmac, smacdef, rmacdef, startcode, wrapper, encoding :: Action
 actionty, tokenty, typeclass :: Action
-special   (p,_,str) _  = return $ T p (SpecialT  (head str))
+special   (p,_,str) _  = return $ T p (SpecialT (maybe (error "head: empty list") NE.head (NE.nonEmpty str)))
 zero      (p,_,_)   _  = return $ T p ZeroT
 string    (p,_,str) ln = return $ T p (StringT (extract ln str))
 bind      (p,_,str) _  = return $ T p (BindT (takeWhile isIdChar str))
@@ -133,7 +132,7 @@ escape    (p,_,str) _  = return $ T p (CharT (esc str))
 decch     (p,_,str) ln = return $ T p (CharT (do_ech 10 ln (take (ln-1) (drop 1 str))))
 hexch     (p,_,str) ln = return $ T p (CharT (do_ech 16 ln (take (ln-2) (drop 2 str))))
 octch     (p,_,str) ln = return $ T p (CharT (do_ech 8  ln (take (ln-2) (drop 2 str))))
-char      (p,_,str) _  = return $ T p (CharT (head str))
+char      (p,_,str) _  = return $ T p (CharT (maybe (error "head: empty list") NE.head (NE.nonEmpty str)))
 num       (p,_,str) ln = return $ T p $ NumT $ parseInt 10 $ take ln str
 smac      (p,_,str) ln = return $ T p (SMacT (mac ln str))
 rmac      (p,_,str) ln = return $ T p (RMacT (mac ln str))
@@ -156,15 +155,15 @@ do_ech :: Int -> Int -> String -> Char
 do_ech radix _ln str = chr (parseInt radix str)
 
 mac :: Int -> String -> String
-mac ln str = take (ln-1) $ tail str
+mac ln str = take (ln-1) $ maybe (error "tail: empty list") NE.tail (NE.nonEmpty str)
 
 -- TODO : replace not . isSpace with (\c -> not (isSpace c) && c /= '=')
 macdef :: Int -> String -> String
-macdef _ln str = takeWhile (\c -> not (isSpace c) && c /= '=') $ tail str
+macdef _ln str = takeWhile (\c -> not (isSpace c) && c /= '=') $ maybe (error "tail: empty list") NE.tail (NE.nonEmpty str)
 
 esc :: String -> Char
 esc str =
-  case head $ tail str of
+  case maybe (error "head: empty list") NE.head (NE.nonEmpty (maybe (error "tail: empty list") NE.tail (NE.nonEmpty str))) of
     'a' -> '\a'
     'b' -> '\b'
     'f' -> '\f'
@@ -190,7 +189,7 @@ code (p, _, _inp) _ = do
     go :: AlexInput -> Int -> String -> P Token
     go inp 0 cs = do
       setInput inp
-      return $ T p $ CodeT $ triml $ reverse $ triml $ tail cs
+      return $ T p $ CodeT $ triml $ reverse $ triml $ maybe (error "tail: empty list") NE.tail (NE.nonEmpty cs)
     go inp n cs = do
       case alexGetChar inp of
         Nothing       -> err inp

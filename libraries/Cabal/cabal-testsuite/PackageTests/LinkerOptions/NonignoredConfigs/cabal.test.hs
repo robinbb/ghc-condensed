@@ -1,4 +1,5 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import Test.Cabal.Prelude
 import Distribution.Simple.Utils
 
@@ -69,7 +70,7 @@ main = cabalTest $ do
                             fails $ cabal "v2-install" installOptions
                             recordHeader $ "install options:" : "--force-reinstalls" : installOptions
                             cabal "v2-install" $ "--force-reinstalls" : installOptions
-                        let exIPID s = takeWhile (/= '\n') . head . filter (\t -> any (`isPrefixOf` t) ["basic-0.1-", "bsc-0.1-"]) $ tails s
+                        let exIPID s = takeWhile (/= '\n') . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . filter (\t -> any (`isPrefixOf` t) ["basic-0.1-", "bsc-0.1-"]) $ tails s
                         hashedIpid <- exIPID <$> liftIO (readFile packageEnv)
                         return $ ((idx, linking), hashedIpid)
         -- Phase 2: make sure we have different hashes iff we have different config flags.

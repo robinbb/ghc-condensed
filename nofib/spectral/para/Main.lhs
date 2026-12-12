@@ -177,6 +177,7 @@ style.
 >import System.IO
 >import System.Environment
 >import Prelude hiding (Word)
+>import qualified Data.List.NonEmpty as NE
 
 \end{mcode}
 \fi
@@ -236,7 +237,7 @@ computation of \texttt{fold1} in a list:
 >scan1 :: (a->b->b) -> (a->b) -> [a] -> [b]
 >scan1 f g = fold1 f' g'
 >            where g' a   = [g a]
->                  f' a s = f a (head s) : s
+>                  f' a s = f a (maybe (error "head: empty list") NE.head (NE.nonEmpty s)) : s
 
 \end{mcode}
 (Here, the function \texttt{head} returns the first element of a non-empty
@@ -492,7 +493,7 @@ not repeat it here.
 >   where
 >     step w ps = filter fitH (new w (minWith cost ps):map (glue w) ps)
 >     start w   = filter fitH [ [[w]] ]
->fitH = fits . head
+>fitH = fits . (maybe (error "head: empty list") NE.head . NE.nonEmpty)
 
 \end{mcode}
 Note that \texttt{par1} is not equal to \texttt{par0}; in particular, if there
@@ -672,9 +673,9 @@ respectively; we omit the details.
 >     trim pspq
 >       | cost p <= cost q = trim psp
 >       | otherwise        = trim psp ++ [q]
->       where q   = last pspq
->             psp = init pspq
->             p   = last psp
+>       where q   = maybe (error "last: empty list") NE.last (NE.nonEmpty pspq)
+>             psp = maybe (error "init: empty list") NE.init (NE.nonEmpty pspq)
+>             p   = maybe (error "last: empty list") NE.last (NE.nonEmpty psp)
 
 \end{mcode}
 \fi
@@ -925,9 +926,9 @@ In outline, the program now is
 \begin{mcode}
 
 >par2
-> = last . fold1 step start
+> = (maybe (error "last: empty list") NE.last . NE.nonEmpty) . fold1 step start
 >   where
->     step w ps = trim(filter fitH (new w (last ps) `add` map (glue w) ps))
+>     step w ps = trim(filter fitH (new w (maybe (error "last: empty list") NE.last (NE.nonEmpty ps)) `add` map (glue w) ps))
 >     start w   = filter fitH [ [[w]] ]
 >     add p []                          = [p]
 >     add p [q]                         = [p,q]
@@ -948,9 +949,9 @@ In outline, the program now is
 >     trim [p]                     = [p]
 >     trim pspq | cost p <= cost q = trim psp
 >               | otherwise        = pspq
->       where q   = last pspq
->             psp = init pspq
->             p   = last psp
+>       where q   = maybe (error "last: empty list") NE.last (NE.nonEmpty pspq)
+>             psp = maybe (error "init: empty list") NE.init (NE.nonEmpty pspq)
+>             p   = maybe (error "last: empty list") NE.last (NE.nonEmpty psp)
 
 \end{mcode}
 \fi
@@ -1052,15 +1053,15 @@ satisfy predicate~\verb"p".
 \begin{mcode}
 
 >par2''
-> = last . fold1 step start
+> = (maybe (error "last: empty list") NE.last . NE.nonEmpty) . fold1 step start
 >   where
->     step w ps = trim(droptail (not . fitH) (new w (last ps) `add` map (glue w) ps))
+>     step w ps = trim(droptail (not . fitH) (new w (maybe (error "last: empty list") NE.last (NE.nonEmpty ps)) `add` map (glue w) ps))
 >     start w   = droptail (not . fitH) [ [[w]] ]
 >     droptail p []              = []
 >     droptail p xsx | p x       = droptail p xs
 >                    | otherwise = xsx
->       where x  = last xsx
->             xs = init xsx
+>       where x  = maybe (error "last: empty list") NE.last (NE.nonEmpty xsx)
+>             xs = maybe (error "init: empty list") NE.init (NE.nonEmpty xsx)
 >     add p []                          = [p]
 >     add p [q]                         = [p,q]
 >     add p (q:r:rs) | bf p q <= bf q r = add p (r:rs)
@@ -1080,9 +1081,9 @@ satisfy predicate~\verb"p".
 >     trim [p]                     = [p]
 >     trim pspq | cost p <= cost q = trim psp
 >               | otherwise        = pspq
->       where q   = last pspq
->             psp = init pspq
->             p   = last psp
+>       where q   = maybe (error "last: empty list") NE.last (NE.nonEmpty pspq)
+>             psp = maybe (error "init: empty list") NE.init (NE.nonEmpty pspq)
+>             p   = maybe (error "last: empty list") NE.last (NE.nonEmpty psp)
 
 \end{mcode}
 \fi
@@ -1230,7 +1231,7 @@ lists, defined in the appendix.)
 
 >par3 :: Txt -> Paragraph
 >par3 ws
-> = tile ws (map (len_tl . last' . fst3) zs, thd3 (head zs))
+> = tile ws (map (len_tl . last' . fst3) zs, thd3 (maybe (error "head: empty list") NE.head (NE.nonEmpty zs)))
 >   where zs = scan1 stepr startr (map length ws)
 
 \end{mcode}
@@ -1673,11 +1674,11 @@ amortised constant time.
 
 >nil' = ([],[])
 
->head' (x,y) | not (null x) = head x
->            | otherwise = head y
+>head' (x,y) | not (null x) = maybe (error "head: empty list") NE.head (NE.nonEmpty x)
+>            | otherwise = maybe (error "head: empty list") NE.head (NE.nonEmpty y)
 
->last' (y,x) | not (null x) = head x
->            | otherwise = head y
+>last' (y,x) | not (null x) = maybe (error "head: empty list") NE.head (NE.nonEmpty x)
+>            | otherwise = maybe (error "head: empty list") NE.head (NE.nonEmpty y)
 
 >cons' a (x,y) | not (null y) = (a:x,y)
 >              | otherwise = ([a],x)
@@ -1687,12 +1688,12 @@ amortised constant time.
 
 >tail' (x,y) | null x    = ([],[])
 >            | single x  = (reverse y1, y0)
->            | otherwise = (tail x, y)
+>            | otherwise = (maybe (error "tail: empty list") NE.tail (NE.nonEmpty x), y)
 >              where (y0,y1) = splitAt (length y `div` 2) y
 
 >init' (y,x) | null x    = ([],[])
 >            | single x  = (y0, reverse y1)
->            | otherwise = (y, tail x)
+>            | otherwise = (y, maybe (error "tail: empty list") NE.tail (NE.nonEmpty x))
 >              where (y0,y1) = splitAt (length y `div` 2) y
 
 \end{mcode}
@@ -1718,7 +1719,7 @@ Haskell prelude. The function \texttt{id} is the identity function.
 >format a [] = [[]]
 >format a x  = fold1 (break a) (start a) x
 >       where break a b xs | a == b    = []:xs
->                          | otherwise = (b:head xs):tail xs
+>                          | otherwise = (b:maybe (error "head: empty list") NE.head (NE.nonEmpty xs)):maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs)
 >             start a b = break a b [[]]
 
 *unlines = unformat '\n'
@@ -1745,7 +1746,7 @@ The simple greedy algorithm:
 >parg :: Txt -> Paragraph
 >parg = foldl nextword [[]]
 >  where
->    nextword p w | fits (last p++[w]) = init p ++ [last p ++ [w]]
+>    nextword p w | fits (maybe (error "last: empty list") NE.last (NE.nonEmpty p)++[w]) = maybe (error "init: empty list") NE.init (NE.nonEmpty p) ++ [maybe (error "last: empty list") NE.last (NE.nonEmpty p) ++ [w]]
 >                 | otherwise = p ++ [[w]]
 >fmtg = fmtWith parg
 

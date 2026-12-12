@@ -222,7 +222,7 @@ module Data.ByteString.Lazy (
   ) where
 
 import Prelude hiding
-    (reverse,head,tail,last,init,Foldable(..),map,lines,unlines
+    (reverse,Foldable(..),map,lines,unlines
     ,concat,any,take,drop,splitAt,takeWhile,dropWhile,span,break,filter
     ,all,concatMap,scanl, scanl1, scanr, scanr1
     ,repeat, cycle, interact, iterate,readFile,writeFile,appendFile,replicate

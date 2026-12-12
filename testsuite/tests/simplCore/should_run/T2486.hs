@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -O -ddump-rules #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 -- #2486
 --
@@ -9,10 +8,10 @@
 module Main where
 
 import Data.Eq ((==))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
 
-import Data.List (head, (++))
+import Data.List ((++))
 import Data.Maybe (Maybe(Just))
 import Data.Function (($), (.))
 import Control.Monad (Monad((>>=)))
@@ -24,9 +23,10 @@ import Prelude (Double, Num((*), (+), (-)), fromIntegral)
 
 import System.Environment
 import Numeric
+import qualified Data.List.NonEmpty as NE
 
 main = do
-    n <- getArgs >>= readIO . head
+    n <- getArgs >>= readIO . (maybe (error "head: empty list") NE.head . NE.nonEmpty)
     let m  = n-1
         a  = 27 + fromIntegral n
     putStr $

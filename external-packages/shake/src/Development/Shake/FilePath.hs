@@ -39,6 +39,7 @@ import System.FilePath.Posix
     (splitExtension, takeExtension, replaceExtension, dropExtension, addExtension
     ,hasExtension, (<.>), splitExtensions, takeExtensions, dropExtensions
     )
+import qualified Data.List.NonEmpty as NE
 
 
 -- | Drop the first directory from a 'FilePath'. Should only be used on
@@ -142,9 +143,9 @@ normaliseEx xs | a:b:xs <- xs, isWindows && sep a && sep b = '/' : f ('/':xs) --
                 (True,False) -> "/."
                 (False,True) -> "./"
                 (False,False) -> "."
-            | otherwise = (if pre then id else drop1) $ (if pos then id else init) x
+            | otherwise = (if pre then id else drop1) $ (if pos then id else (maybe (error "init: empty list") NE.init . NE.nonEmpty)) x
             where pre = sep $ fromMaybe ' ' $ listToMaybe o
-                  pos = sep $ last $ " " ++ o
+                  pos = sep $ maybe (error "last: empty list") NE.last (NE.nonEmpty (" " ++ o))
 
         g i [] = replicate i ".."
         g i ("..":xs) = g (i+1) xs

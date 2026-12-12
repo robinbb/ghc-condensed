@@ -90,6 +90,7 @@ import qualified Control.Monad.Trans.State.Strict as State
 import Data.Array
 import Data.Monoid
 import Control.Monad
+import qualified Data.List.NonEmpty as NE
 
 -- | Run the action, 'm', with no stack info
 resetSlots :: G a -> G a
@@ -272,7 +273,7 @@ pushOptimized xs = do
      | all snd xs                  = adjSp' l
      | all (not . snd) xs && l <= 32 =
         ApplStat (pushN' ! l) (map fst xs)
-     | l <= 8 && not (snd $ last xs) =
+     | l <= 8 && not (snd $ NE.last (expectNonEmpty xs)) =
         ApplStat (pushNN' ! sig) [ e | (e,False) <- xs ]
      | otherwise = inlinePush
     l   = length xs

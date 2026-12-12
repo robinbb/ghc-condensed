@@ -36,9 +36,9 @@ module DBus.Notify
 
 import Data.Eq ((==))
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, maybe)
 
-import Data.List (concatMap, head, map, span, (++))
+import Data.List (concatMap, map, span, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (uncurry)
 import Data.Bool (Bool, otherwise)
@@ -62,6 +62,7 @@ import Data.Word
 import Data.Char (isLower, toLower)
 import Control.Arrow (second)
 import qualified Data.Map as M
+import qualified Data.List.NonEmpty as NE
 
 -- $usage
 -- A DBUS 'Client' is needed to display notifications, so the first step is to
@@ -211,7 +212,7 @@ callNotificationMethod client methodName args =
 -- If the notification has already been closed, a new one will be created.
 replace :: Client -> Notification -> Note -> IO Notification
 replace cl (Notification { notificationId=replaceId }) note =
-    Notification . fromJust . fromVariant . head . methodReturnBody <$>
+    Notification . fromJust . fromVariant . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . methodReturnBody <$>
         callNotificationMethod cl "Notify" args
     where
         args = map ($ note)
@@ -233,7 +234,7 @@ data Capability =   ActionsCap | BodyCap | BodyHyperlinksCap | BodyImagesCap
 -- |Determine the server's capabilities
 getCapabilities :: Client -> IO [Capability]
 getCapabilities cl = map readCapability . fromJust
-                    . fromVariant . head . methodReturnBody
+                    . fromVariant . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . methodReturnBody
                     <$> callNotificationMethod cl "GetCapabilities" []
 
 readCapability :: String -> Capability

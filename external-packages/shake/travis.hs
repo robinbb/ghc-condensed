@@ -1,6 +1,7 @@
 {-# OPTIONS_GHC -fno-warn-unused-binds #-}
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import Data.Char
 import Data.Function
 import System.Directory.Extra
@@ -109,7 +110,7 @@ main = unless isWindows $ do
         unless isHead $ do
             ver <- do
                 src <- readFile "shake.cabal"
-                pure $ head [trimStart x | x <- lines src, Just x <- [stripPrefix "version:" x]]
+                pure $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) [trimStart x | x <- lines src, Just x <- [stripPrefix "version:" x]]
             forM_ (requiresShake ghcver) $ \x ->
                 retry 3 $ cmd $ "cabal v1-install " ++ x ++ " --constraint=shake==" ++ ver
 

@@ -232,6 +232,7 @@ import Numeric          ( showInt )
 import Data.Word (Word8)
 import Control.Applicative ((<|>))
 import GHC.Types.SrcLoc (noSrcSpan)
+import qualified Data.List.NonEmpty as NE
 
 alpha_tyvar :: [TyVar]
 alpha_tyvar = [alphaTyVar]
@@ -1577,7 +1578,7 @@ unitTyConKey :: Unique
 unitTyConKey = getUnique unitTyCon
 
 unitDataCon :: DataCon
-unitDataCon   = head (tyConDataCons unitTyCon)
+unitDataCon   = NE.head (expectNonEmpty (tyConDataCons unitTyCon))
 
 unitDataConId :: Id
 unitDataConId = dataConWorkId unitDataCon

@@ -15,6 +15,7 @@ import qualified Data.List.Match.Private as Match
 import qualified Data.List.Reverse.StrictElement as Rev
 
 import Prelude hiding (unzip, break, span, )
+import qualified Data.List.NonEmpty as NE
 
 
 -- $setup
@@ -86,7 +87,7 @@ tails xt =
       _:xs -> (xt, tails xs)
 
 tails' :: [a] -> [[a]]
-tails' = fst . breakAfter null . iterate tail
+tails' = fst . breakAfter null . iterate (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)
 
 tails98            :: [a] -> [[a]]
 tails98 []         = [[]]
@@ -255,7 +256,7 @@ breakAfterTakeUntil :: (a -> Bool) -> [a] -> ([a], [a])
 breakAfterTakeUntil p xs =
    forcePair $
    (\ys -> (map fst ys, maybe [] (snd . snd) $ viewR ys)) $
-   takeUntil (p . fst) $ zip xs $ tail $ tails xs
+   takeUntil (p . fst) $ zip xs $ maybe (error "tail: empty list") NE.tail (NE.nonEmpty (tails xs))
 
 {- |
 Take all elements until one matches.
@@ -343,7 +344,7 @@ segmentBefore'' :: (a -> Bool) -> [a] -> [[a]]
 segmentBefore'' p =
    (\xst ->
       let (xs, xss) = case xst of { xs':xss' -> (xs', xss'); _ -> error "segmentBefore: unexpected value" }
-      in tail xs : xss) .
+      in maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs) : xss) .
    groupBy (\_ x -> not $ p x) .
    (error "segmentBefore: dummy element" :)
 
@@ -447,7 +448,7 @@ splitEverywhere xs =
          case zs0 of
             z:zs -> (y,z,zs)
             [] -> error "splitEverywhere: empty list")
-      (init (zip (inits xs) (tails xs)))
+      (maybe (error "init: empty list") NE.init (NE.nonEmpty (zip (inits xs) (tails xs))))
 
 
 
@@ -670,16 +671,16 @@ unzipEithers =
 -}
 sieve, sieve', sieve'', sieve''' :: Int -> [a] -> [a]
 sieve k =
-   unfoldr (\xs -> toMaybe (not (null xs)) (head xs, drop k xs))
+   unfoldr (\xs -> toMaybe (not (null xs)) (maybe (error "head: empty list") NE.head (NE.nonEmpty xs), drop k xs))
 
 -- | prop> \(Positive n) xs -> sieve n xs == sieve' n (xs::String)
-sieve' k = map head . sliceVertical k
+sieve' k = map (maybe (error "head: empty list") NE.head . NE.nonEmpty) . sliceVertical k
 
 -- | prop> \(Positive n) xs -> sieve n xs == sieve'' n (xs::String)
 sieve'' k x = map (x!!) [0,k..(length x-1)]
 
 -- | prop> \(Positive n) xs -> sieve n xs == sieve''' n (xs::String)
-sieve''' k = map head . takeWhile (not . null) . iterate (drop k)
+sieve''' k = map (maybe (error "head: empty list") NE.head . NE.nonEmpty) . takeWhile (not . null) . iterate (drop k)
 
 
 {-
@@ -705,7 +706,7 @@ sliceHorizontal n =
 
 -- | prop> \(NonNegative n) xs -> sliceHorizontal n xs == sliceHorizontal' n (xs::String)
 sliceHorizontal' n =
-   foldr (\x ys -> let y = last ys in Match.take ys ((x:y):ys)) (replicate n [])
+   foldr (\x ys -> let y = maybe (error "last: empty list") NE.last (NE.nonEmpty ys) in Match.take ys ((x:y):ys)) (replicate n [])
 
 -- | prop> \(Positive n) xs -> sliceHorizontal n xs == sliceHorizontal'' n (xs::String)
 sliceHorizontal'' n =
@@ -940,8 +941,7 @@ prop> \ys xs -> let ps = map (<=) ys in takeWhileMulti ps xs == takeWhileMulti' 
 -}
 takeWhileMulti' :: [a -> Bool] -> [a] -> [a]
 takeWhileMulti' ps xs =
-   concatMap fst (tail
-      (scanl (flip span . snd) (undefined,xs) ps))
+   concatMap fst (maybe (error "tail: empty list") NE.tail (NE.nonEmpty (scanl (flip span . snd) (undefined,xs) ps)))
 
 {-
 Debug.QuickCheck.quickCheck (propTakeWhileMulti [(<0), (>0), odd, even, ((0::Int)==)])
@@ -1048,7 +1048,7 @@ iterateUntilCycle f a =
    let as = iterate f a
    in  (a:) $ map fst $
        takeWhile (uncurry (/=)) $
-       zip (tail as) (concatMap (\ai->[ai,ai]) as)
+       zip (maybe (error "tail: empty list") NE.tail (NE.nonEmpty as)) (concatMap (\ai->[ai,ai]) as)
 
 {-
 iterateUntilCycleQ :: (Eq a) => (a -> a) -> a -> [a]
@@ -1064,7 +1064,7 @@ iterateUntilCycleP f a =
    let as = iterate f a
    in  map fst $
        takeWhile (\(a1,(a20,a21)) -> a1/=a20 && a1/=a21) $
-       zip as (pairs (tail as))
+       zip as (pairs (maybe (error "tail: empty list") NE.tail (NE.nonEmpty as)))
 
 pairs :: [t] -> [(t, t)]
 pairs [] = []
@@ -1154,7 +1154,7 @@ in a list with a certain function.
 prop> \x xs -> mapAdjacent subtract (scanl (+) x xs) == (xs::[Integer])
 -}
 mapAdjacent :: (a -> a -> b) -> [a] -> [b]
-mapAdjacent f xs = zipWith f xs (tail xs)
+mapAdjacent f xs = zipWith f xs (maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs))
 
 {- |
 <http://mail.haskell.org/libraries/2016-April/026912.html>
@@ -1162,7 +1162,7 @@ mapAdjacent f xs = zipWith f xs (tail xs)
 prop> \xs -> mapAdjacent (,) xs == mapAdjacentPointfree (,) (xs::String)
 -}
 mapAdjacentPointfree :: (a -> a -> b) -> [a] -> [b]
-mapAdjacentPointfree f = zipWith f <*> tail
+mapAdjacentPointfree f = zipWith f <*> (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)
 
 
 {- |

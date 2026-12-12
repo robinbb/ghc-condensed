@@ -34,9 +34,9 @@ module Hledger.Reports.ReportTypes
 , prrAdd
 ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (last, map, unwords)
+import Data.List (map, unwords)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool)
 import Data.Function (($), (.))
@@ -60,6 +60,7 @@ import Hledger.Query (Query)
 import Hledger.Reports.ReportOptions (ReportOpts)
 import Data.Text qualified as T
 import Data.List (intercalate)
+import qualified Data.List.NonEmpty as NE
 
 type Percentage = Decimal
 
@@ -159,7 +160,7 @@ periodicReportSpan :: PeriodicReport a b -> DateSpan
 periodicReportSpan (PeriodicReport colspans _ _) =
   case colspans of
     []  -> DateSpan Nothing Nothing
-    s:_ -> DateSpan (Exact <$> spanStart s) (Exact <$> spanEnd (last colspans))
+    s:_ -> DateSpan (Exact <$> spanStart s) (Exact <$> spanEnd (maybe (error "last: empty list") NE.last (NE.nonEmpty colspans)))
 
 -- | Map a function over the row names.
 prMapName :: (a -> b) -> PeriodicReport a c -> PeriodicReport b c

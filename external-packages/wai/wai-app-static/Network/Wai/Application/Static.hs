@@ -54,6 +54,7 @@ import Util
 import WaiAppStatic.Storage.Embedded
 import WaiAppStatic.Storage.Filesystem
 import WaiAppStatic.Types
+import qualified Data.List.NonEmpty as NE
 
 data StaticResponse
     = -- | Just the etag hash or Nothing for no etag hash
@@ -68,7 +69,7 @@ data StaticResponse
 
 safeInit :: [a] -> [a]
 safeInit [] = []
-safeInit xs = init xs
+safeInit xs = maybe (error "init: empty list") NE.init (NE.nonEmpty xs)
 
 filterButLast :: (a -> Bool) -> [a] -> [a]
 filterButLast _ [] = []

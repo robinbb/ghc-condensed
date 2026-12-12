@@ -13,9 +13,9 @@
 
 module Pre_assemble( diagadr , diagadrrlt) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (concat, filter, head, map, (++))
+import Data.List (concat, filter, map, (++))
 import Data.Char (Char)
 import Data.Eq (Eq((/=), (==)))
 import Data.Int (Int)
@@ -25,6 +25,7 @@ import Basics
 import Vector
 import DB_interface
 import Degrees
+import qualified Data.List.NonEmpty as NE
 
 diagadr :: (Array Int Int, Array Int Float) -> Vec Int
 
@@ -48,7 +49,7 @@ bandvec s =
 pre_assemble s element =
 	azip dgrs_list (map f dgrs_list)
 	where
-	f x = x - (head dgrs_list) + 1
+	f x = x - (maybe (error "head: empty list") NE.head (NE.nonEmpty dgrs_list)) + 1
 	dgrs_list = (dgrs_list_node nodel) ++ (dgrs_list_node noder)
 	(nodel,noder) = getenlr s element
 	dgrs_list_node node = filter (\x -> x /= 0) ( getndgr s node )

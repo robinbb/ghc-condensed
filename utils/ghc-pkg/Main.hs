@@ -1,7 +1,7 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE TupleSections #-}
-{-# OPTIONS_GHC -Wno-orphans -Wno-x-partial #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 
 -- Fine if this comes from make/Hadrian or the pre-built base.
 #include <ghcplatform.h>
@@ -61,6 +61,7 @@ import Data.Foldable (Foldable(..))
 import System.Console.GetOpt
 import qualified Control.Exception as Exception
 import Data.Maybe
+import qualified Data.List.NonEmpty as NE
 import Data.Bifunctor
 
 import Data.Char ( toLower )
@@ -399,8 +400,8 @@ runit verbosity cli nonopts = do
         substringCheck ""    = Nothing
         substringCheck "*"   = Just (const True)
         substringCheck [_]   = Nothing
-        substringCheck (h:t) =
-          case (h, init t, last t) of
+        substringCheck (h:t@(t1:ts)) =
+          case (h, NE.init (t1 NE.:| ts), NE.last (t1 NE.:| ts)) of
             ('*',s,'*') -> Just (isInfixOf (f s) . f)
             ('*',_, _ ) -> Just (isSuffixOf (f t) . f)
             ( _ ,s,'*') -> Just (isPrefixOf (f (h:s)) . f)
@@ -516,7 +517,7 @@ displayGlobPkgId (GlobPackageIdentifier pn) = display pn ++ "-*"
 readGlobPkgId :: String -> IO GlobPackageIdentifier
 readGlobPkgId str
   | "-*" `isSuffixOf` str =
-    GlobPackageIdentifier <$> parseCheck (init (init str)) "package identifier (glob)"
+    GlobPackageIdentifier <$> parseCheck (take (length str - 2) str) "package identifier (glob)"
   | otherwise = ExactPackageIdentifier <$> parseCheck str "package identifier (exact)"
 
 readPackageArg :: AsPackageArg -> String -> IO PackageArg
@@ -653,7 +654,7 @@ getPkgDatabases verbosity mode use_user use_cache expand_vars my_flags = do
           -- Note that the way we calculate this is slightly different to how it
           -- is done in ghc itself. We rely on the convention that the global
           -- package db lives in ghc's libdir.
-          let pkg_db = unsafeEncodeUtf $ last fs
+          let pkg_db = unsafeEncodeUtf $ maybe (error "last: empty list") NE.last (NE.nonEmpty fs)
           top_dir <- absolutePath (takeDirectory pkg_db)
           return (top_dir, pkg_db)
 
@@ -705,7 +706,7 @@ getPkgDatabases verbosity mode use_user use_cache expand_vars my_flags = do
             lookForPackageDBIn dir >>= \case
               Nothing -> return (Just (dir </> os "package.conf.d", False))
               Just f  -> return (Just (f, True))
-      fs -> return (Just (last fs, True))
+      f : fs -> return (Just (NE.last (f NE.:| fs), True))
 
   -- If the user database exists, and for "use_user" commands (which includes
   -- "ghc-pkg check" and all commands that modify the db) we will attempt to
@@ -727,7 +728,7 @@ getPkgDatabases verbosity mode use_user use_cache expand_vars my_flags = do
 
         -- The "global" database is always the one at the bottom of the stack.
         -- This is the database we modify by default.
-      virt_global_conf = last env_stack
+      virt_global_conf = maybe (error "last: empty list") NE.last (NE.nonEmpty env_stack)
 
   let db_flags = [ f | Just f <- map is_db_flag my_flags ]
          where is_db_flag FlagUser
@@ -752,9 +753,7 @@ getPkgDatabases verbosity mode use_user use_cache expand_vars my_flags = do
                      [ unsafeEncodeUtf f | FlagConfig f <- reverse my_flags ]
                      ++ env_stack
 
-      top_db = if null db_flags
-               then virt_global_conf
-               else last db_flags
+      top_db = maybe virt_global_conf NE.last (NE.nonEmpty db_flags)
 
   (db_stack, db_to_operate_on) <- getDatabases top_dir mb_user_conf
                                                flag_db_names final_stack top_db
@@ -1204,7 +1203,7 @@ registerPackage input verbosity my_flags multi_instance
 
   -- validate the expanded pkg, but register the unexpanded
   pkgroot <- absolutePath (takeDirectory to_modify)
-  let top_dir = takeDirectory (location (last db_stack))
+  let top_dir = takeDirectory (location (maybe (error "last: empty list") NE.last (NE.nonEmpty db_stack)))
 
   top_dir_filepath <- decodeFS top_dir
   pkgroot_filepath <- decodeFS pkgroot

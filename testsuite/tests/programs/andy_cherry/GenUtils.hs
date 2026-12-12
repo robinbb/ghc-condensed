@@ -38,9 +38,9 @@ module GenUtils (
       combinePairs,
       formatText ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (elem, foldr, head, iterate, length, map, maximum, minimum,
+import Data.List (elem, foldr, iterate, length, map, maximum, minimum,
                   null, reverse, take, unwords, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), otherwise, (&&), (||))
@@ -55,6 +55,7 @@ import Prelude (Integral(div), Num((+), (-)), error)
 import Data.Array -- 1.3
 
 import Debug.Trace ( trace )
+import qualified Data.List.NonEmpty as NE
 
 
 -- -------------------------------------------------------------------------
@@ -227,10 +228,9 @@ arrCond :: (Ix a)
 
 arrCond bds pairs fnPairs def = (!) arr'
   where
-      arr' = array bds [ t =: head
-                      ([ r | (p, r) <- pairs, elem t p ] ++
+      arr' = array bds [ t =: maybe (error "head: empty list") NE.head (NE.nonEmpty ([ r | (p, r) <- pairs, elem t p ] ++
                        [ r | (f, r) <- fnPairs, f t ] ++
-                       [ def ])
+                       [ def ]))
               | t <- range bds ]
 
 memoise :: (Ix a) => (a,a) -> (a -> b) -> a -> b

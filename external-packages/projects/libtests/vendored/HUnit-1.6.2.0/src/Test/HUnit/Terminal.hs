@@ -5,14 +5,15 @@ module Test.HUnit.Terminal (
         terminalAppearance
     ) where
 
-import Data.List (null, reverse, tail, (++))
+import Data.List (null, reverse, (++))
 import Data.Bool (not, otherwise)
 import Data.Char (Char)
 import Data.Function (id)
 import Data.String (String)
-import Prelude (error)
+import Prelude (error, maybe)
 
 import Data.Char (isPrint)
+import qualified Data.List.NonEmpty as NE
 
 
 -- | Simplifies the input string by interpreting @\\r@ and @\\b@ characters
@@ -45,5 +46,5 @@ ta _    ""   _ ('\b': _) = error "'\\b' at beginning of line"
 ta f    bs  as (c:cs)
     | not (isPrint c)    = error "invalid nonprinting character"
     | null as            = ta f (c:bs) ""        cs
-    | otherwise          = ta f (c:bs) (tail as) cs
+    | otherwise          = ta f (c:bs) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty as)) cs
 ta f    bs  as       ""  = f (reverse bs ++ as)

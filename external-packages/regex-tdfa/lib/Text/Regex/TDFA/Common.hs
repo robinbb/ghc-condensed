@@ -6,9 +6,9 @@
 
 module Text.Regex.TDFA.Common where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (and, concat, concatMap, init, lines, map, null, replicate,
+import Data.List (and, concat, concatMap, lines, map, null, replicate,
                   unlines, zipWith, (++))
 import Data.Maybe (Maybe)
 import Data.Bool (Bool(False, True), otherwise, (&&))
@@ -39,6 +39,7 @@ import Data.Sequence as S(Seq)
 --import Debug.Trace
 
 import Text.Regex.TDFA.IntArrTrieSet(TrieSet)
+import qualified Data.List.NonEmpty as NE
 
 {-# INLINE look #-}
 look :: Int -> IntMap a -> a
@@ -331,7 +332,7 @@ showQT (Simple win trans other) = "{qt_win=" ++ show win
 showQT (Testing test dopas a b) = "{Testing "++show test++" "++show (Set.toList dopas)
                               ++"\n"++indent' a
                               ++"\n"++indent' b++"}"
-    where indent' = init . unlines . map (spaces++) . lines . showQT
+    where indent' = (maybe (error "init: empty list") NE.init . NE.nonEmpty) . unlines . map (spaces++) . lines . showQT
           spaces = replicate 9 ' '
 
 instance Show DT where show = showDT
@@ -377,7 +378,7 @@ showDT (Testing' wt d a b) = "Testing' { dt_test = " ++ show wt
                           ++ "\n         , dt_a = " ++ indent' a
                           ++ "\n         , dt_b = " ++ indent' b
                           ++ "\n         }"
- where indent' = init . unlines . (\s -> case s of
+ where indent' = (maybe (error "init: empty list") NE.init . NE.nonEmpty) . unlines . (\s -> case s of
                                            [] -> []
                                            (h:t) -> h : (map (spaces ++) t)) . lines . showDT
        spaces = replicate 10 ' '

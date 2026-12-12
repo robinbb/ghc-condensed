@@ -41,9 +41,9 @@ module Data.Progress.Meter (-- * Types
                                ) where
 
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (elem, filter, head, length, replicate, take, (++), (!!))
+import Data.List (elem, filter, length, replicate, take, (++), (!!))
 import Data.Bool (Bool(False, True))
 import Data.Char (Char)
 import Data.Function (($))
@@ -79,6 +79,7 @@ import System.Time.Utils (renderSecs)
 import Data.Quantity (renderNums, binaryOpts)
 import safe System.IO ( Handle, hFlush, hPutStr )
 import Control.Monad (filterM)
+import qualified Data.List.NonEmpty as NE
 
 {- | The main data type for the progress meter. -}
 data ProgressMeterR =
@@ -242,11 +243,11 @@ renderMeterR meter =
                  let renders = rfunc [totalUnits pts, completedUnits pts]
                  return $ "[" ++ trackerName pts ++ " " ++
                      (renders !! 1) ++ u ++ "/" ++
-                     head renders ++ u ++ " " ++ pct ++ "]"
+                     maybe (error "head: empty list") NE.head (NE.nonEmpty renders) ++ u ++ " " ++ pct ++ "]"
 
       renderoverall :: (ProgressStatuses a (IO [Char])) => ([Integer] -> [[Char]]) -> a -> IO [Char]
       renderoverall rfunc pt = withStatus pt $ \pts ->
                                          do etr <- getETR pts
                                             speed <- getSpeed pts
-                                            return $ head (rfunc [floor (speed :: Double)]) ++ u ++
+                                            return $ maybe (error "head: empty list") NE.head (NE.nonEmpty (rfunc [floor (speed :: Double)])) ++ u ++
                                                        "/s " ++ renderSecs etr

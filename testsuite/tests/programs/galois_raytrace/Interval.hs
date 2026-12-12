@@ -14,13 +14,14 @@ module Interval
     , complementIntervals
     ) where
 
-import Data.List (last, map)
+import Data.List (map)
 import Data.Bool (Bool(False, True), not, otherwise, (||))
 import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord((<)), Ordering(EQ, GT, LT))
-import Prelude (Double)
+import Prelude (Double, maybe, error)
 
 import Geometry
+import qualified Data.List.NonEmpty as NE
 
 -- The result of a ray trace is represented as a list of surface
 -- intersections.  Each intersection is a point along the ray with
@@ -63,7 +64,7 @@ cmpI (i, _, _) (j, _, _)
 
 bad (b1, [], b2) = b1 /= b2
 bad (b1, is, b2) = bad' b1 is || b2 /= b3
-  where (_, b3, _) = last is
+  where (_, b3, _) = maybe (error "last: empty list") NE.last (NE.nonEmpty is)
 
 bad' b [] = False
 bad' b ((_, c, _) : is) = b == c || bad' c is

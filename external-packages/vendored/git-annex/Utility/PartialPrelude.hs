@@ -18,13 +18,15 @@ module Utility.PartialPrelude (
 	Utility.PartialPrelude.end,
 ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Function (($))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Function (($), (.))
 import Data.String (String)
 import Text.Read (Read, reads)
-import qualified Prelude (init, last, read)
+import qualified Prelude (read)
 
 import qualified Data.Maybe
+import qualified Data.List.NonEmpty as NE
+import Prelude (error)
 
 {- read should be avoided, as it throws an error
  - Instead, use: readish -}
@@ -34,12 +36,12 @@ read = Prelude.read
 {- init too
  - Instead, use: beginning -}
 init :: [a] -> [a]
-init = Prelude.init
+init = (maybe (error "init: empty list") NE.init . NE.nonEmpty)
 
 {- last too
  - Instead, use: end or lastMaybe -}
 last :: [a] -> a
-last = Prelude.last
+last = (maybe (error "last: empty list") NE.last . NE.nonEmpty)
 
 {- Attempts to read a value from a String.
  -
@@ -59,15 +61,15 @@ headMaybe = Data.Maybe.listToMaybe
 {- Like last but Nothing on empty list. -}
 lastMaybe :: [a] -> Maybe a
 lastMaybe [] = Nothing
-lastMaybe v = Just $ Prelude.last v
+lastMaybe v = Just $ maybe (error "last: empty list") NE.last (NE.nonEmpty v)
 
 {- All but the last element of a list.
  - (Like init, but no error on an empty list.) -}
 beginning :: [a] -> [a]
 beginning [] = []
-beginning l = Prelude.init l
+beginning l = maybe (error "init: empty list") NE.init (NE.nonEmpty l)
 
 {- Like last, but no error on an empty list. -}
 end :: [a] -> [a]
 end [] = []
-end l = [Prelude.last l]
+end l = [maybe (error "last: empty list") NE.last (NE.nonEmpty l)]

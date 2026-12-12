@@ -76,6 +76,7 @@ import Data.X509.Validation.Signature
 import Data.X509.Validation.Types
 import Text.Read (readMaybe)
 import Time.System
+import qualified Data.List.NonEmpty as NE
 
 -- | Possible reason of certificate and chain failure.
 --
@@ -607,7 +608,7 @@ validateNames fqhn cert (commonName, altNames)
     matchDomain name = case splitDot name of
         l
             | any (== "") l -> [InvalidName name]
-            | head l == "*" -> wildcardMatch (drop 1 l)
+            | maybe (error "head: empty list") NE.head (NE.nonEmpty l) == "*" -> wildcardMatch (drop 1 l)
             | l == splitDot fqhn -> [] -- success: we got a match
             | otherwise -> [NameMismatch fqhn]
 

@@ -9,9 +9,9 @@ where
 import Control.Monad ((>>))
 import Data.String (fromString)
 import GHC.IsList (fromListN, toList)
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (any, cycle, init, length, map, maximum, null, replicate,
+import Data.List (any, cycle, length, map, maximum, null, replicate,
                   reverse, take)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Right))
@@ -50,6 +50,7 @@ import Text.TeXMath.Unicode.ToTeX (getSymbolType)
 import Text.Pandoc.Readers.Typst.Parsing
     ( P, pTok, ignored, pWithContents, getField, chunks )
 import Typst.Types
+import qualified Data.List.NonEmpty as NE
 
 withGroup :: [Exp] -> Exp
 withGroup [x] = x
@@ -277,7 +278,7 @@ handleMath tok =
               _ -> ("", rawbody)
       let (body, cl) =
             case reverse rest of
-              (ESymbol _ t : _) -> (map Right (init rest), t)
+              (ESymbol _ t : _) -> (map Right (maybe (error "init: empty list") NE.init (NE.nonEmpty rest)), t)
               _ -> (map Right rest, "")
       pure $ EDelimited op cl body
     Elt "math.binom" _ fields -> do

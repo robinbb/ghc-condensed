@@ -120,9 +120,10 @@ module Network.Browser
        ) where
 
 import Control.Monad ((>>))
+import qualified Data.List.NonEmpty as NE
 import Prelude (fromInteger)
 
-import Data.List (any, elem, filter, foldl, init, last, length, map, null,
+import Data.List (any, elem, filter, foldl, length, map, null,
                   or, span, unlines, unwords, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right))
@@ -1015,9 +1016,9 @@ updateConnectionPool c = do
    let len_pool = length pool
    maxPoolSize <- fromMaybe defaultMaxPoolSize <$> gets bsMaxPoolSize
    when (len_pool > maxPoolSize)
-        (liftIO $ close (last pool))
+        (liftIO $ close ((maybe (error "last: empty list") NE.last . NE.nonEmpty) pool))
    let pool'
-        | len_pool > maxPoolSize = init pool
+        | len_pool > maxPoolSize = (maybe (error "init: empty list") NE.init . NE.nonEmpty) pool
         | otherwise              = pool
    when (maxPoolSize > 0) $ modify (\b -> b { bsConnectionPool=c:pool' })
    return ()

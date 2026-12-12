@@ -85,7 +85,6 @@ Test-Suite list-tries-tests
    main-is: Main.hs
 
    if impl(ghc >= 9.8)
-     ghc-options: -Wno-x-partial
 
    Build-Depends: list-tries
                 , base               < 5

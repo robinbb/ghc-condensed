@@ -4,6 +4,7 @@ module Main
        ( main -- :: IO ()
        ) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import           Control.Monad
 import           Data.ByteString          (ByteString)
 import qualified Data.ByteString          as S
@@ -64,7 +65,7 @@ signLength2 xs
 main :: IO ()
 main = do
   args <- getArgs
-  let n = if null args then 100 else read (head args) :: Int
+  let n = if null args then 100 else read ((maybe (error "head: empty list") NE.head . NE.nonEmpty) args) :: Int
   (results, passed) <- runTests n
   printf "Passed %d tests!\n" (sum passed)
   unless (and results) (fail "Not all tests passed!")

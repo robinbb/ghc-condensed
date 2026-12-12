@@ -28,7 +28,7 @@ import qualified Network.HTTP.Types as HTTP
 import qualified Network.Wai as WAI
 import Network.Wai.Test
 
-import Prelude hiding (head)
+import Prelude
 
 import Test.Tasty
 import Test.Tasty.HUnit

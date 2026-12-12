@@ -47,7 +47,7 @@ module GHC.StgToCmm.Utils (
         closureIpeStats, fallbackIpeStats, skippedIpeStats,
   ) where
 
-import GHC.Prelude hiding ( head, init, last, tail )
+import GHC.Prelude
 
 import GHC.Platform
 import GHC.StgToCmm.Monad

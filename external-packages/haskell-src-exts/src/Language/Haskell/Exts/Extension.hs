@@ -40,9 +40,9 @@ module Language.Haskell.Exts.Extension (
 
     ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (concat, concatMap, elem, filter, head, lookup, map, (++))
+import Data.List (concat, concatMap, elem, filter, lookup, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (not, otherwise)
 import Data.Char (Char)
@@ -67,6 +67,7 @@ import Data.Array (Array, accumArray, bounds, Ix(inRange), (!))
 import Data.List (nub)
 import Data.Maybe (fromMaybe)
 import Data.Data
+import qualified Data.List.NonEmpty as NE
 
 -- Copyright notice from Cabal's Language.Haskell.Extension,
 -- from which we borrow plenty of features:
@@ -707,7 +708,7 @@ classifyKnownExtension string@(c : _)
 knownExtensionTable :: Array Char [(String, KnownExtension)]
 knownExtensionTable =
   accumArray (flip (:)) [] ('A', 'Z')
-    [ (head str, (str, extension))
+    [ (maybe (error "head: empty list") NE.head (NE.nonEmpty str), (str, extension))
     | extension <- [toEnum 0 ..]
     , let str = show extension ]
 

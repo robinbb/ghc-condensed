@@ -10,7 +10,7 @@ Utilities module for the fully lazy lambda lifter
 >		bagInsert, bagUnion,
 >	mapAccuml
 > ) where
-> import Prelude (error)
+> import Prelude (error, maybe)
 >
 
 \section{Association lists}
@@ -21,18 +21,19 @@ it is so convenient to be able to use the usual list functions on them.
 >
 > import Prelude (fromInteger)
 >
-> import Data.List (foldr, head, (++))
+> import Data.List (foldr, (++))
 > import Data.Eq (Eq((==)))
 > import Data.Ord (Ord((<), (>)))
 > import Data.Int (Int)
 > import Data.String (String)
 > import Text.Show (Show(show))
 > import Prelude (Num((+)))
+> import qualified Data.List.NonEmpty as NE
 >
 > type Assn key value = [(key, value)]
 >
 > assLookup :: Eq key => Assn key value -> key -> value
-> assLookup alist key = head [value | (key',value) <- alist, key == key']
+> assLookup alist key = maybe (error "head: empty list") NE.head (NE.nonEmpty [value | (key',value) <- alist, key == key'])
 
 \section{Name supply}
 

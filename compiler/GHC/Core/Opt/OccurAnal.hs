@@ -33,7 +33,7 @@ module GHC.Core.Opt.OccurAnal (
     zapLambdaBndrs
   ) where
 
-import GHC.Prelude hiding ( head, init, last, tail )
+import GHC.Prelude
 
 import GHC.Core
 import GHC.Core.FVs

@@ -7,9 +7,9 @@
 module SlowCheckpoint (main) where
 
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (last, (++))
+import Data.List ((++))
 import Data.Function (($))
 import Data.Ord (Ord((<)))
 import Data.Int (Int)
@@ -26,6 +26,7 @@ import           Data.SafeCopy
 import           Data.Time
 import           System.Directory
 import           System.IO
+import qualified Data.List.NonEmpty as NE
 
 ------------------------------------------------------
 -- The Haskell structure that we want to encapsulate
@@ -44,7 +45,7 @@ $(deriveSafeCopy 0 'base ''SlowCheckpoint)
 -- on my machine.       XXX Lemmih, 2011-04-26
 setComputationallyHeavyData :: Update SlowCheckpoint ()
 setComputationallyHeavyData = do SlowCheckpoint _slow tick <- get
-                                 put $ SlowCheckpoint (last [0..100000000]) tick
+                                 put $ SlowCheckpoint (maybe (error "last: empty list") NE.last (NE.nonEmpty [0..100000000])) tick
 
 tick :: Update SlowCheckpoint Int
 tick = do SlowCheckpoint slow tick <- get

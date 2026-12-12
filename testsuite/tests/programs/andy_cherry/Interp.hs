@@ -2,9 +2,9 @@
 
  module Interp (runInterp) where
 
- import Prelude (fromInteger)
+ import Prelude (fromInteger, maybe)
 
- import Data.List (all, elem, head, length, map, reverse, take, unwords,
+ import Data.List (all, elem, length, map, reverse, take, unwords,
                    (++))
  import Data.Bool (otherwise, (&&))
  import Data.Function (flip)
@@ -18,6 +18,7 @@
  import DataTypes
  import InterpUtils
  import Parser (pgnLexer)
+ import qualified Data.List.NonEmpty as NE
 
 
 
@@ -102,7 +103,7 @@
 
 
  pgnInterp (CommentToken (n:tag:rest):r)
-       | head tag == '(' && take 2 (reverse tag) == ":)" && length rest > 1 =
+       | maybe (error "head: empty list") NE.head (NE.nonEmpty tag) == '(' && take 2 (reverse tag) == ":)" && length rest > 1 =
        getCurrColour                           `thenP` \ col ->
        let 
            invert Black r   = r -- because the move has *already* happened

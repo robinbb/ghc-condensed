@@ -62,6 +62,7 @@ import           Test.Tasty.HUnit            ( assertBool, assertFailure
                                              )
 -------------------------------------------------------------------------------
 import           Control.Retry
+import qualified Data.List.NonEmpty as NE
 -------------------------------------------------------------------------------
 
 
@@ -555,8 +556,8 @@ compareAdjacent :: (a -> a -> b) -> [a] -> [b]
 compareAdjacent f lst =
     reverse . snd $ foldl
       (\(a1, accum) a2 -> (a2, f a1 a2 : accum))
-      (head lst, [])
-      (tail lst)
+      (maybe (error "head: empty list") NE.head (NE.nonEmpty lst), [])
+      (maybe (error "tail: empty list") NE.tail (NE.nonEmpty lst))
 
 data Custom1 = Custom1 deriving (Eq,Show,Read,Ord,Typeable)
 data Custom2 = Custom2 deriving (Eq,Show,Read,Ord,Typeable)

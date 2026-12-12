@@ -40,6 +40,7 @@ import System.Environment
 import System.Exit
 import Arch_x86
 import Generics
+import qualified Data.List.NonEmpty as NE
 
 
 {-----------------------------------------------------------}
@@ -80,9 +81,9 @@ preparseLine (line_number,s)
    | looks_like_label cleaned
    = case span isLabelIsh cleaned of
         (label_name, rest)
-           -> (PreLabel line_number (label_name ++ [head rest]))
-              : preparseLine (line_number, tail rest)
-   | head cleaned `elem` ".#"
+           -> (PreLabel line_number (label_name ++ [maybe (error "head: empty list") NE.head (NE.nonEmpty rest)]))
+              : preparseLine (line_number, maybe (error "tail: empty list") NE.tail (NE.nonEmpty rest))
+   | maybe (error "head: empty list") NE.head (NE.nonEmpty cleaned) `elem` ".#"
    = [PrePseudo line_number s]
    | otherwise
    = case span (/= ';') cleaned of
@@ -99,8 +100,8 @@ preparseLine (line_number,s)
                 (label_name, rest)
                    -> not (null label_name)
                       && take 1 rest == ":"
-                      && (null (tail rest)
-                          || isSpace (head (tail rest)))
+                      && (null (maybe (error "tail: empty list") NE.tail (NE.nonEmpty rest))
+                          || isSpace (maybe (error "head: empty list") NE.head (NE.nonEmpty (maybe (error "tail: empty list") NE.tail (NE.nonEmpty rest)))))
 
 
 {-----------------------------------------------------------}
@@ -226,7 +227,7 @@ olex (c:cs)
    = case span isAlpha cs of
         (rname, rest)
            | rname == "st" && not (null rest)
-             && head rest == '('
+             && maybe (error "head: empty list") NE.head (NE.nonEmpty rest) == '('
            -> case span (`elem` "(01234567)") rest of
                  (frname,rest2) -> (LReg (c:rname++frname)) : olex rest2
            | (c:rname) `elem` reg_names
@@ -691,7 +692,7 @@ identify_bbs
            = bb1 : merge_bbs (bb2:bbs)
 
              where
-                last_Real_lines1 = last (filter isReal lines1)
+                last_Real_lines1 = maybe (error "last: empty list") NE.last (NE.nonEmpty (filter isReal lines1))
         merge_bbs _ = error "merge_bbs: unexpected argument"
 
 {-----------------------------------------------------------}
@@ -709,7 +710,7 @@ use_bb (BB lines)
    = let n_original_insns
             = length (filter isOriginalInsn lines)
          lineNo
-            = getLineNo (head lines)
+            = getLineNo (maybe (error "head: empty list") NE.head (NE.nonEmpty lines))
          synthd_insns
             = map (Real lineNo NoCC)
                   (incSequence n_original_insns "cacheprof_icount")
@@ -844,9 +845,9 @@ annsFromEffects effects operands
    | null effects
    = Nothing
    | otherwise
-   = let mismatch = annsFromEffects (tail effects) operands
+   = let mismatch = annsFromEffects (maybe (error "tail: empty list") NE.tail (NE.nonEmpty effects)) operands
      in
-     case head effects of
+     case maybe (error "head: empty list") NE.head (NE.nonEmpty effects) of
 
         OE_RR s1 s2
            -> case operands of
@@ -953,7 +954,7 @@ addCCs_wrk inm lno fnm (l:ls)
 
         upd2 (".stabs" : args : _)
             = case splitArgs args of
-                 (filenm:"100":_) | last filenm /= '/'
+                 (filenm:"100":_) | maybe (error "last: empty list") NE.last (NE.nonEmpty filenm) /= '/'
                                   -> (Stated (deQuote filenm), lno, fnm)
                  (filenm:"132":_) -> (Stated (deQuote filenm), lno, fnm)
                  (fnnm:"36":_)    |  (not . null . deQuote) fnnm
@@ -974,7 +975,7 @@ addCCs_wrk inm lno fnm (l:ls)
         -- If debugging info is available, don't override it.
         updL label_text
             | isGuessed fnm && take 2 cleaned /= ".L"
-            = (inm, lno, Guessed (init cleaned))
+            = (inm, lno, Guessed (maybe (error "init: empty list") NE.init (NE.nonEmpty cleaned)))
             | otherwise
             = (inm, lno, fnm)
               where
@@ -999,7 +1000,7 @@ addCCs_wrk inm lno fnm (l:ls)
                 (pre,post) -> pre : breakOnComma (drop 1 post)
 
         isQuoted s
-           = length s >= 2 && head s == '"' && last s == '"'
+           = length s >= 2 && maybe (error "head: empty list") NE.head (NE.nonEmpty s) == '"' && maybe (error "last: empty list") NE.last (NE.nonEmpty s) == '"'
         deQuote s
            = filter (/= '"') s    -- " fool Haskell-mode highlighting
 

@@ -1,6 +1,7 @@
 module Text.Megaparsec.CharSpec (spec) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Monad
 import qualified Data.CaseInsensitive as CI
@@ -315,7 +316,7 @@ checkStrLit name ts p = do
   context ("when stream does not begin with " ++ name) $
     it "signals correct parse error" $
       property $ \ch s ->
-        ch /= head ts ==> do
+        ch /= (maybe (error "head: empty list") NE.head . NE.nonEmpty) ts ==> do
           let s' = ch : s
               us = take (length ts) s'
           prs p s' `shouldFailWith` err 0 (utoks us <> etoks ts)

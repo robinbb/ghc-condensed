@@ -9,14 +9,16 @@ module Data.Graph.Inductive.Internal.RootPath (
     getLPathNodes
 ) where
 
-import Data.List (filter, head, map, reverse)
-import Data.Maybe (Maybe(Just, Nothing))
+import Data.List (filter, map, reverse)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Tuple (fst)
 import Data.Bool (Bool, otherwise)
 import Data.Function ((.))
 import Data.Eq (Eq((==)))
 
 import Data.Graph.Inductive.Graph
+import qualified Data.List.NonEmpty as NE
+import Prelude (error)
 
 type LRTree a = [LPath a]
 type RTree = [Path]
@@ -36,7 +38,7 @@ findP v (LP (p@((w,_):_)):ps) | v==w      = p
                               | otherwise = findP v ps
 
 getPath :: Node -> RTree -> Path
-getPath v = reverse . first ((==v) . head)
+getPath v = reverse . first ((==v) . (maybe (error "head: empty list") NE.head . NE.nonEmpty))
 
 getLPath :: Node -> LRTree a -> LPath a
 getLPath v = LP . reverse . findP v

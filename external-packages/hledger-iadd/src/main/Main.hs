@@ -4,9 +4,9 @@
 module Main where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (elem, init, (++))
+import Data.List (elem, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (snd)
@@ -85,6 +85,7 @@ import Lens.Micro.TH
 
 import Data.Version (showVersion)
 import qualified Paths_hledger_iadd as Paths
+import qualified Data.List.NonEmpty as NE
 
 
 data Name = HelpName | ListName | EditorName | CommentName
@@ -367,7 +368,7 @@ addToJournal trans path = appendFile path (T.unpack $ moveEmptyLine $ HL.showTra
     -- the empty line to be at the start instead, to allow it to be added to a
     -- journal that doesn't end with a newline.
     moveEmptyLine :: Text -> Text
-    moveEmptyLine = T.unlines . ("":) . init . T.lines
+    moveEmptyLine = T.unlines . ("":) . (maybe (error "init: empty list") NE.init . NE.nonEmpty) . T.lines
 
 --------------------------------------------------------------------------------
 -- Command line and config parsing

@@ -2290,11 +2290,11 @@ app_ok fun_ok primop_ok fun val_args
 
       PrimOpId op _
         | primOpIsDiv op
-        , Lit divisor <- last val_args
+        , Lit divisor <- NE.last (expectNonEmpty val_args)
             -- there can be 2 args (most div primops) or 3 args
             -- (WordQuotRem2Op), hence the use of last/init
         -> not (isZeroLit divisor) &&
-           all ok_for_spec (init val_args)
+           all ok_for_spec (NE.init (expectNonEmpty val_args))
               -- Special case for dividing operations that fail
               -- In general they are NOT ok-for-speculation
               -- (which primop_ok will catch), but they ARE OK

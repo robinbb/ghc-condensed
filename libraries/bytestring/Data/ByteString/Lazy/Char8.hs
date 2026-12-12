@@ -257,7 +257,7 @@ import Data.Int (Int64)
 import qualified Data.List as List
 
 import Prelude hiding
-        (reverse,head,tail,last,init,Foldable(..),map,lines,unlines
+        (reverse,Foldable(..),map,lines,unlines
         ,concat,any,take,drop,splitAt,takeWhile,dropWhile,span,break,filter
         ,unwords,words,all,concatMap,scanl,scanl1,scanr,scanr1
         ,readFile,writeFile,appendFile,replicate,getContents,getLine,putStr,putStrLn

@@ -1,6 +1,7 @@
 module Main where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Data.List (group, sort)
 import System.Environment (getEnvironment)
@@ -14,5 +15,5 @@ main = do
         then putStrLn "No duplicate environment variables found."
         else do
             putStrLn "Found duplicate environment variables:"
-            mapM_ (\d -> putStrLn $ "  - " ++ head d) duplicates
+            mapM_ (\d -> putStrLn $ "  - " ++ (maybe (error "head: empty list") NE.head . NE.nonEmpty) d) duplicates
             fail "Test failed due to duplicate environment variables"

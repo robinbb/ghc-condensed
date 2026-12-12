@@ -3,6 +3,7 @@
 module Main where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import qualified Data.HashTable.Class                 as C
 import           Data.HashTable.IO
@@ -76,7 +77,7 @@ main = do
         args <- getArgs
         if null args
           then withSystemRandom (\x -> (return x) :: IO GenIO)
-          else initialize $ V.fromList [read $ head args]
+          else initialize $ V.fromList [read $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) args]
 
     runTrials dummyLinearTable rng nTrials >>= report "linear hash table"
     runTrials dummyBasicTable rng nTrials >>= report "basic hash table"

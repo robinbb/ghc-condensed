@@ -38,7 +38,7 @@ module Text.HTML.TagSoup(
     TagRep(..), (~==),(~/=)
     ) where
 
-import Data.List (all, dropWhile, elem, filter, head, init, map, (++))
+import Data.List (all, dropWhile, elem, filter, map, (++))
 import Data.Maybe (Maybe(Just))
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False), not, (&&), (||))
@@ -46,7 +46,7 @@ import Data.Function (const, ($), (.))
 import Data.Functor (Functor(fmap))
 import Data.Eq (Eq((==)))
 import Data.String (String)
-import Prelude (error)
+import Prelude (error, maybe)
 
 import Text.HTML.TagSoup.Type
 import Text.HTML.TagSoup.Parser
@@ -54,6 +54,7 @@ import Text.HTML.TagSoup.Render
 import Data.Char
 import Data.List (groupBy, tails)
 import Text.StringLike
+import qualified Data.List.NonEmpty as NE
 
 
 -- | Turns all tag names and attributes to lower case and
@@ -117,7 +118,7 @@ instance TagRep String where
 -- | This function takes a list, and returns all suffixes whose
 --   first item matches the predicate.
 sections :: (a -> Bool) -> [a] -> [[a]]
-sections p = filter (p . head) . init . tails
+sections p = filter (p . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) . (maybe (error "init: empty list") NE.init . NE.nonEmpty) . tails
 
 -- | This function is similar to 'sections', but splits the list
 --   so no element appears in any two partitions.

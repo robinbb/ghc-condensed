@@ -56,10 +56,10 @@ module Data.Text.Zipper
     )
 where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (all, and, concat, drop, foldl', head, init, last, length,
-                  lines, null, tail, take, zip, (++), (!!))
+import Data.List (all, and, concat, drop, foldl', length,
+                  lines, null, take, zip, (++), (!!))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (snd)
 import Data.Bool (Bool, not, otherwise, (&&), (||))
@@ -79,6 +79,7 @@ import Data.Monoid
 import qualified Data.Text as T
 import qualified Data.Vector as V
 import qualified Data.Text.Zipper.Vector as V
+import qualified Data.List.NonEmpty as NE
 
 data TextZipper a =
     TZ { toLeft :: a
@@ -161,7 +162,7 @@ mkZipper fromCh drp tk lngth lst int nl linesFunc toListF ls lmt =
           Just n -> take n ls
         (first, rest) = if null limitedLs
                         then (mempty, mempty)
-                        else (head limitedLs, tail limitedLs)
+                        else (maybe (error "head: empty list") NE.head (NE.nonEmpty limitedLs), maybe (error "tail: empty list") NE.tail (NE.nonEmpty limitedLs))
         numLines = length ls
         insertLine z (i, l) = (if i < numLines - 1 then breakLine else id) $ insertMany l z
         loadInitial z = foldl' insertLine z $ zip [0..] (first:rest)
@@ -228,7 +229,7 @@ isLastLine :: TextZipper a -> Bool
 isLastLine = (== 0) . length . below
 
 nextLine :: TextZipper a -> a
-nextLine = head . below
+nextLine = (maybe (error "head: empty list") NE.head . NE.nonEmpty) . below
 
 -- | The line of text on which the zipper's cursor currently resides.
 currentLine :: (Monoid a) => TextZipper a -> a
@@ -286,7 +287,7 @@ gotoEOF tz =
        tx = getText tz
        (top, end) = if null tx
                     then (mempty, mempty)
-                    else (init tx, last tx)
+                    else (maybe (error "init: empty list") NE.init (NE.nonEmpty tx), maybe (error "last: empty list") NE.last (NE.nonEmpty tx))
 
 -- | Remove all text from the cursor position to the end of the current
 -- line. If the cursor is at the beginning of a line and the line is
@@ -295,8 +296,8 @@ killToEOL :: (Monoid a) => TextZipper a -> TextZipper a
 killToEOL tz
     | (null_ tz $ toLeft tz) && (null_ tz $ toRight tz) &&
       (not $ null $ below tz) =
-          tz { toRight = head $ below tz
-             , below = tail $ below tz
+          tz { toRight = maybe (error "head: empty list") NE.head (NE.nonEmpty (below tz))
+             , below = maybe (error "tail: empty list") NE.tail (NE.nonEmpty (below tz))
              }
     | otherwise = tz { toRight = mempty
                      }
@@ -342,8 +343,8 @@ deleteChar tz
            }
     -- Do we need to collapse the previous line onto the current one?
     | null_ tz (toRight tz) && (not $ null $ below tz) =
-        tz { toRight = head $ below tz
-           , below = tail $ below tz
+        tz { toRight = maybe (error "head: empty list") NE.head (NE.nonEmpty (below tz))
+           , below = maybe (error "tail: empty list") NE.tail (NE.nonEmpty (below tz))
            }
     | otherwise = tz
 
@@ -390,7 +391,7 @@ gotoBOF tz =
         tx = getText tz
         (first, rest) = if null tx
                         then (mempty, mempty)
-                        else (head tx, tail tx)
+                        else (maybe (error "head: empty list") NE.head (NE.nonEmpty tx), maybe (error "tail: empty list") NE.tail (NE.nonEmpty tx))
 
 -- | Move the cursor right by one position. If the cursor is at the end
 -- of a line, the cursor is moved to the first position of the following
@@ -407,7 +408,7 @@ moveRight tz
     -- we move to the next one?
     | not $ null (below tz) =
         tz { above = above tz ++ [toLeft tz]
-           , below = tail $ below tz
+           , below = maybe (error "tail: empty list") NE.tail (NE.nonEmpty (below tz))
            , toLeft = mempty
            , toRight = nextLine tz
            }
@@ -427,9 +428,9 @@ moveLeft tz
     -- If we are going to go beyond the beginning of the current line,
     -- can we move to the end of the previous one?
     | not $ null (above tz) =
-        tz { above = init $ above tz
+        tz { above = maybe (error "init: empty list") NE.init (NE.nonEmpty (above tz))
            , below = currentLine tz : below tz
-           , toLeft = last $ above tz
+           , toLeft = maybe (error "last: empty list") NE.last (NE.nonEmpty (above tz))
            , toRight = mempty
            }
     | otherwise = tz
@@ -441,17 +442,17 @@ moveUp :: (Monoid a) => TextZipper a -> TextZipper a
 moveUp tz
     -- Is there a line above at least as long as the current one?
     | (not $ isFirstLine tz) &&
-      (length_ tz $ last $ above tz) >= length_ tz (toLeft tz) =
+      (length_ tz $ maybe (error "last: empty list") NE.last (NE.nonEmpty (above tz))) >= length_ tz (toLeft tz) =
         tz { below = currentLine tz : below tz
-           , above = init $ above tz
-           , toLeft = take_ tz (length_ tz $ toLeft tz) (last $ above tz)
-           , toRight = drop_ tz (length_ tz $ toLeft tz) (last $ above tz)
+           , above = maybe (error "init: empty list") NE.init (NE.nonEmpty (above tz))
+           , toLeft = take_ tz (length_ tz $ toLeft tz) (maybe (error "last: empty list") NE.last (NE.nonEmpty (above tz)))
+           , toRight = drop_ tz (length_ tz $ toLeft tz) (maybe (error "last: empty list") NE.last (NE.nonEmpty (above tz)))
            }
     -- Or if there is a line above, just go to the end of it
     | (not $ isFirstLine tz) =
-        tz { above = init $ above tz
+        tz { above = maybe (error "init: empty list") NE.init (NE.nonEmpty (above tz))
            , below = currentLine tz : below tz
-           , toLeft = last $ above tz
+           , toLeft = maybe (error "last: empty list") NE.last (NE.nonEmpty (above tz))
            , toRight = mempty
            }
     -- If nothing else, go to the beginning of the current line
@@ -465,7 +466,7 @@ moveDown tz
     -- Is there a line below at least as long as the current one?
     | (not $ isLastLine tz) &&
       (length_ tz $ nextLine tz) >= length_ tz (toLeft tz) =
-        tz { below = tail $ below tz
+        tz { below = maybe (error "tail: empty list") NE.tail (NE.nonEmpty (below tz))
            , above = above tz ++ [currentLine tz]
            , toLeft = take_ tz (length_ tz $ toLeft tz) (nextLine tz)
            , toRight = drop_ tz (length_ tz $ toLeft tz) (nextLine tz)
@@ -473,7 +474,7 @@ moveDown tz
     -- Or if there is a line below, just go to the end of it
     | (not $ isLastLine tz) =
         tz { above = above tz ++ [currentLine tz]
-           , below = tail $ below tz
+           , below = maybe (error "tail: empty list") NE.tail (NE.nonEmpty (below tz))
            , toLeft = nextLine tz
            , toRight = mempty
            }
@@ -506,7 +507,7 @@ transposeChars tz
 -- | Construct a zipper from list values.
 stringZipper :: [String] -> Maybe Int -> TextZipper String
 stringZipper =
-    mkZipper (:[]) drop take length last init null lines id
+    mkZipper (:[]) drop take length (maybe (error "last: empty list") NE.last . NE.nonEmpty) (maybe (error "init: empty list") NE.init . NE.nonEmpty) null lines id
 
 -- | Construct a zipper from vectors of characters.
 vectorZipper :: [V.Vector Char] -> Maybe Int -> TextZipper (V.Vector Char)

@@ -26,6 +26,7 @@ import qualified Text.Regex.TDFA.IntArrTrieSet as Trie(lookupAsc)
 import Text.Regex.TDFA.Common hiding (indent)
 import Text.Regex.TDFA.NewDFA.Uncons(Uncons(uncons))
 import Text.Regex.TDFA.NewDFA.MakeTest(test_singleline,test_multiline)
+import qualified Data.List.NonEmpty as NE
 
 -- import Debug.Trace
 
@@ -216,7 +217,7 @@ getMQ pos (MQ {mq_earliest=earliest,mq_list=list}) = do
       writeSTRef list []
       return ans
     (new,ans) -> do
-      writeSTRef earliest (ws_start (last new))
+      writeSTRef earliest (ws_start (maybe (error "last: empty list") NE.last (NE.nonEmpty new)))
       writeSTRef list new
       return ans
 

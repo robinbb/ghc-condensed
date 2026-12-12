@@ -108,6 +108,8 @@ import Control.Concurrent.MVar
 import System.IO.Unsafe
 import Debug.Trace (trace)
 import GHC.Platform.Ways
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 ---------------------------------------------------------------
 -- Log flags
@@ -334,7 +336,7 @@ pushTraceHook h logger = logger { trace_hook = h:trace_hook logger }
 popTraceHook :: Logger -> Logger
 popTraceHook logger = case trace_hook logger of
     [] -> panic "popTraceHook: empty hook stack"
-    _  -> logger { trace_hook = tail (trace_hook logger) }
+    _  -> logger { trace_hook = NE.tail (expectNonEmpty (trace_hook logger)) }
 
 -- | Make the logger thread-safe
 makeThreadSafe :: Logger -> IO Logger

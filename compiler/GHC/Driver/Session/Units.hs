@@ -42,6 +42,7 @@ import GHC.ResponseFile (expandResponse)
 import Data.Bifunctor
 import GHC.Data.Graph.Directed
 import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 -- Strip out any ["+RTS", ..., "-RTS"] sequences in the command string list.
 removeRTS :: [String] -> [String]
@@ -198,8 +199,8 @@ checkUnitCycles dflags graph = processSCCs (HUG.hugSCCs graph)
                     (map (\uid -> text "-" <+> ppr uid <+> text "depends on") start)
                     ++ [text "-" <+> ppr final]
       where
-        start = init uids
-        final = last uids
+        start = NE.init (expectNonEmpty uids)
+        final = NE.last (expectNonEmpty uids)
 
 -- | Check that we don't have multiple units with the same UnitId.
 checkDuplicateUnits :: DynFlags -> [(FilePath, DynFlags)] -> Ghc ()

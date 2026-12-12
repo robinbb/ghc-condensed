@@ -15,7 +15,7 @@ module Data.Cache.LRU.Internal where
 import Data.Traversable (foldMapDefault)
 import Data.Foldable (traverse_)
 
-import Prelude hiding (last, lookup)
+import Prelude hiding (lookup)
 
 import Data.Map ( Map )
 import qualified Data.Map as Map

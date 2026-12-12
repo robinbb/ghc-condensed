@@ -40,6 +40,7 @@ module MissingH.Network.Gopher (-- * Types
     where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import MissingH.Printf
 import MissingH.Str
@@ -79,7 +80,7 @@ instance Read GopherEntry where
     read s = let parts = split "\t" s
                  in
                  GopherEntry {selector = parts !! 2,
-                              gophertype = head (parts !! 0),
+                              gophertype = (maybe (error "head: empty list") NE.head . NE.nonEmpty) (parts !! 0),
                               name = parts !! 1,
                               host = parts !! 3,
                               port = read (parts !! 4),

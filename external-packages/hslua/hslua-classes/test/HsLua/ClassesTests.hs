@@ -14,6 +14,7 @@ Test that conversions from and to the Lua stack are isomorphisms.
 module HsLua.ClassesTests (tests) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Monad (forM, forM_)
 import Data.ByteString (ByteString)
@@ -144,7 +145,7 @@ prop_stackPushingPulling t = monadicIO $ do
   -- Note that duplicate values don't matter so we don't need to guard against that
   Ordered indices' <- pick arbitrary
   let indices = map getPositive indices'
-  let nItems = (if null indices then 0 else last indices) :: Lua.Integer
+  let nItems = (if null indices then 0 else (maybe (error "last: empty list") NE.last . NE.nonEmpty) indices) :: Lua.Integer
   -- Make sure there's enough room in the stack
   assert =<< QCMonadic.run (runWith l $ checkstack (2 * fromIntegral nItems))
   -- Push elements

@@ -3,6 +3,7 @@
 module Control.Monad.CombinatorsSpec (spec) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Monad.Combinators
 import Data.List (intersperse)
@@ -132,7 +133,7 @@ spec = do
                 (ueof <> etok 'c' <> elabel "letter")
         | s == "c" ->
             prs_ p s `shouldFailWith` err 1 (ueof <> etok 'c' <> elabel "letter")
-        | head s == 'c' ->
+        | (maybe (error "head: empty list") NE.head . NE.nonEmpty) s == 'c' ->
             prs_ p s `shouldParse` ("c", drop 2 s)
         | otherwise ->
             let (pre, post) = break (== 'c') s
@@ -153,7 +154,7 @@ spec = do
                 (ueof <> etok 'c' <> elabel "letter")
         | s == "c" ->
             prs_ p s `shouldFailWith` err 1 (ueof <> etok 'c' <> elabel "letter")
-        | head s == 'c' ->
+        | (maybe (error "head: empty list") NE.head . NE.nonEmpty) s == 'c' ->
             prs_ p s `shouldParse` (("c", 'c'), drop 2 s)
         | otherwise ->
             let (pre, post) = break (== 'c') s

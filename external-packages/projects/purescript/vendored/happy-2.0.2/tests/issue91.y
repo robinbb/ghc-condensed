@@ -19,7 +19,7 @@ prod :: { () }
 
 import Control.Monad (fail)
 import Prelude (fromInteger, fromRational, negate)
-import Data.List (break, concat, elem, last, length, map, null, take,
+import Data.List (break, concat, elem, length, map, null, take,
                   takeWhile, unlines, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

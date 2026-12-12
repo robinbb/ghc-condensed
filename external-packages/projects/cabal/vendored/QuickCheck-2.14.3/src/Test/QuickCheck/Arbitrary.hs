@@ -80,9 +80,10 @@ module Test.QuickCheck.Arbitrary
  where
 
 import Control.Monad ((>>=))
+import qualified Data.List.NonEmpty as NE
 
 import Data.List (all, concat, drop, filter, iterate, length, map, null,
-                  tail, take, takeWhile, (++))
+                  take, takeWhile, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (uncurry)
@@ -103,7 +104,7 @@ import Prelude (Double, Float, Fractional(fromRational, recip, (/)),
                 Integer, Integral(div, mod, quot, toInteger),
                 Num(abs, fromInteger, negate, (*), (+), (-)),
                 Real(toRational), RealFrac(round, truncate), asTypeOf,
-                fromIntegral, seq)
+                fromIntegral, seq, maybe)
 import Prelude (error)
 
 --------------------------------------------------------------------------
@@ -1229,7 +1230,7 @@ shrinkIntegral x =
   | x < 0, -x > x
   ] ++
   [ x'
-  | x' <- takeWhile (<< x) (0:[ x - i | i <- tail (iterate (`quot` 2) x) ])
+  | x' <- takeWhile (<< x) (0:[ x - i | i <- (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) (iterate (`quot` 2) x) ])
   ]
  where
    -- a << b is "morally" abs a < abs b, but taking care of overflow.

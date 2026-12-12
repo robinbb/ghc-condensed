@@ -4,6 +4,7 @@
 module Main where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Monad (when)
 import Data.Char
@@ -42,7 +43,7 @@ data Token
 
 handleError :: [Token] -> ParseM a
 handleError [] = throwError $ ParseError Nothing
-handleError ts = throwError $ ParseError $ Just $ head ts
+handleError ts = throwError $ ParseError $ Just $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) ts
 
 lexer :: String -> [Token]
 lexer [] = []

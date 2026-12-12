@@ -468,12 +468,26 @@ buildAutogenFiles context = do
 -- The module's literals rebind to whatever is in scope: `import Prelude` has
 -- the names, and the overloaded literal extensions a package may enable by
 -- default are switched off in the module, so that it needs no `fromString`
--- or `fromListN` import (an unused import is an error).
+-- or `fromListN` import (an unused import is an error). The bootstrap
+-- compiler's Cabal, which Hadrian links, writes a @joinFileName@ that takes
+-- the directory's last character with @List.last@: this base has no partial
+-- list functions, so the equation matches the directory and keeps the last
+-- character itself, as the in-tree Cabal's template does, and the
+-- @Data.List@ import, used nowhere else in the module, goes with it.
 dropNoRebindableSyntax :: FilePath -> IO ()
 dropNoRebindableSyntax file = do
     src <- BS.readFile file
     let fix l | l == BS.pack "{-# LANGUAGE NoRebindableSyntax #-}"
                 = map BS.pack ["{-# LANGUAGE NoOverloadedStrings #-}", "{-# LANGUAGE NoOverloadedLists #-}"]
+              | l == BS.pack "import qualified Data.List as List" = []
+              | l == BS.pack "joinFileName dir fname" = [BS.pack "joinFileName dir@(c:cs) fname"]
+              | l == BS.pack "  | isPathSeparator (List.last dir) = dir ++ fname"
+                = [BS.pack "  | isPathSeparator (lastChar c cs) = dir ++ fname"]
+              | l == BS.pack "  | otherwise                       = dir ++ pathSeparator : fname"
+                = map BS.pack [ "  | otherwise                       = dir ++ pathSeparator : fname"
+                              , " where"
+                              , "  lastChar x [] = x"
+                              , "  lastChar _ (x:xs) = lastChar x xs" ]
               | otherwise = [l]
     BS.writeFile file (BS.unlines (concatMap fix (BS.lines src)))
 

@@ -13,6 +13,7 @@
 module TestRandomRs where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Monad (liftM)
 import System.Random (randomRs, getStdGen)
@@ -21,5 +22,5 @@ import System.Random (randomRs, getStdGen)
 -- Should run in constant space (< 1Mb heap).
 main :: IO ()
 main = do
-    n <- (last . take 5000 . randomRs (0, 1000000)) `liftM` getStdGen
+    n <- ((maybe (error "last: empty list") NE.last . NE.nonEmpty) . take 5000 . randomRs (0, 1000000)) `liftM` getStdGen
     print (n::Integer)

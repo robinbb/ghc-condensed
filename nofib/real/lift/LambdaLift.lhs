@@ -152,9 +152,9 @@ importing any modules it requires:
 > module LambdaLift where
 >
 >
-> import Prelude (fromInteger)
+> import Prelude (fromInteger, maybe, error)
 >
-> import Data.List (filter, foldl, foldr, head, map, maximum, repeat, zip,
+> import Data.List (filter, foldl, foldr, map, maximum, repeat, zip,
 >                   (++))
 > import Data.Tuple (fst)
 > import Data.Bool (Bool(False, True), not, otherwise, (||))
@@ -166,6 +166,7 @@ importing any modules it requires:
 > import Prelude (Integer, Num((+)))
 >
 > import Utilities
+> import qualified Data.List.NonEmpty as NE
 
 Here, the module we will be defining is called @LambdaLift@, and it imports
 an auxiliary module called @Utilities@, whose interface is given in
@@ -1457,7 +1458,7 @@ number carried down as its first argument.
 > identifyMFEs_e1 level (ALam args body) =
 >   ELam args (identifyMFEs_e argLevel body)
 >   where
->   (_, argLevel) = head args
+>   (_, argLevel) = maybe (error "head: empty list") NE.head (NE.nonEmpty args)
 >
 > identifyMFEs_e1 level (ALet isRec defns body) =
 >   ELet isRec defns' body'
@@ -1572,7 +1573,7 @@ that all variables bound by a single
 >   (outerLevelDefns, ELam args' (install thisLevelDefns body'))
 >   where
 >   args' = [arg | (arg,level) <- args]
->   (_,thisLevel) = head args		-- Extract level of abstraction
+>   (_,thisLevel) = maybe (error "head: empty list") NE.head (NE.nonEmpty args)		-- Extract level of abstraction
 >   (floatedDefns, body') = float_e body
 >   thisLevelDefns  = filter groupIsThisLevel       floatedDefns
 >   outerLevelDefns = filter (not . groupIsThisLevel) floatedDefns
@@ -1589,7 +1590,7 @@ The latter must come first, since the new definition group may depend on them.
 >   (bodyFloatDefns, body') = float_e body
 >   (rhsFloatDefns, defns') = mapAccuml float_defn [] defns
 >   thisGroup = (thisLevel, isRec, defns')
->   (_,thisLevel) = head (bindersOf defns)
+>   (_,thisLevel) = maybe (error "head: empty list") NE.head (NE.nonEmpty (bindersOf defns))
 >
 > float_defn floatedDefns ((name,level), rhs) =
 >   (rhsFloatDefns ++ floatedDefns, (name, rhs'))

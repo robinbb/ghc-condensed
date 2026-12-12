@@ -354,7 +354,6 @@ import Data.List as List (
 #if !MIN_VERSION_base(4,8,0)
 -- These imports are required for the scanl' rewrite rules
 import GHC.Exts (build)
-import Data.List (tail)
 #endif
 
 -- Hashing
@@ -1045,7 +1044,7 @@ scanl' = scanlGo'
 "scanl'"  [~1] forall f a bs . scanl' f a bs =
   build (\c n -> a `c` foldr (scanlFB' f c) (flipSeqScanl' n) bs a)
 "scanlList'" [1] forall f a bs .
-    foldr (scanlFB' f (:)) (flipSeqScanl' []) bs a = tail (scanl' f a bs)
+    foldr (scanlFB' f (:)) (flipSeqScanl' []) bs a = drop 1 (scanl' f a bs)
  #-}
 
 {-# INLINE [0] scanlFB' #-}

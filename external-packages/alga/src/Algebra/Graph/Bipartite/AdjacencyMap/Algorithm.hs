@@ -33,7 +33,7 @@ module Algebra.Graph.Bipartite.AdjacencyMap.Algorithm (
 
 import Data.Eq ((==))
 
-import Data.List (and, dropWhile, foldl', init, last, or)
+import Data.List (and, dropWhile, foldl', or)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (uncurry)
@@ -45,7 +45,7 @@ import Data.Eq (Eq((/=)))
 import Data.Ord (Ord(compare))
 import Data.Int (Int)
 import Text.Show (Show(showList, showsPrec), showString)
-import Prelude (Num(fromInteger, (+)), error)
+import Prelude (Num(fromInteger, (+)), error, maybe)
 
 import Algebra.Graph.Bipartite.AdjacencyMap
 
@@ -71,6 +71,7 @@ import qualified Data.Sequence   as Seq
 import Data.Map.Strict (Map)
 import Data.Set        (Set)
 import Data.Sequence   (Seq, ViewL (..), (|>))
+import qualified Data.List.NonEmpty as NE
 
 -- TODO: Make this representation type-safe
 -- | A cycle of odd length. For example, @[1,2,3]@ represents the cycle
@@ -167,9 +168,9 @@ detectParts x = case runState (runMaybeT dfs) Map.empty of
                              RightPart -> Right v
 
     -- oddCycle :: [a] -> [a]
-    oddCycle pathToCycle = init $ dropWhile (/= lastVertex) pathToCycle
+    oddCycle pathToCycle = maybe (error "init: empty list") NE.init (NE.nonEmpty (dropWhile (/= lastVertex) pathToCycle))
       where
-        lastVertex = last pathToCycle
+        lastVertex = maybe (error "last: empty list") NE.last (NE.nonEmpty pathToCycle)
 
 -- | A /matching/ is a set of pairwise non-adjacent edges between the two parts
 -- of a bipartite graph.

@@ -104,10 +104,10 @@ module Legacy.System.FilePath.Posix
     where
 
 import Data.Eq ((==))
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
 import Data.List (all, any, break, drop, dropWhile, elem, filter, foldr,
-                  head, init, last, map, null, reverse, span, tail, take,
+                  map, null, reverse, span, take,
                   takeWhile, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Tuple (fst, snd)
@@ -125,6 +125,7 @@ import Data.Maybe(isJust)
 import Data.List(stripPrefix, isSuffixOf)
 
 import System.Environment(getEnv)
+import qualified Data.List.NonEmpty as NE
 
 
 infixr 7  <.>, -<.>
@@ -226,7 +227,7 @@ splitSearchPath = f
            (pre, _:post) -> g pre ++ f post
 
     g "" = ["." | isPosix]
-    g ('\"':x@(_:_)) | isWindows && last x == '\"' = [init x]
+    g ('\"':x@(_:_)) | isWindows && maybe (error "last: empty list") NE.last (NE.nonEmpty x) == '\"' = [maybe (error "init: empty list") NE.init (NE.nonEmpty x)]
     g x = [x]
 
 
@@ -253,7 +254,7 @@ getSearchPath = fmap splitSearchPath (getEnv "PATH")
 splitExtension :: FilePath -> (String, String)
 splitExtension x = case nameDot of
                        "" -> (x,"")
-                       _ -> (dir ++ init nameDot, extSeparator : ext)
+                       _ -> (dir ++ maybe (error "init: empty list") NE.init (NE.nonEmpty nameDot), extSeparator : ext)
     where
         (dir,file) = splitFileName_ x
         (nameDot,ext) = breakEnd isExtSeparator file
@@ -613,12 +614,12 @@ replaceBaseName pth nam = combineAlways a (nam <.> ext)
 -- > hasTrailingPathSeparator "test/" == True
 hasTrailingPathSeparator :: FilePath -> Bool
 hasTrailingPathSeparator "" = False
-hasTrailingPathSeparator x = isPathSeparator (last x)
+hasTrailingPathSeparator x = isPathSeparator (maybe (error "last: empty list") NE.last (NE.nonEmpty x))
 
 
 hasLeadingPathSeparator :: FilePath -> Bool
 hasLeadingPathSeparator "" = False
-hasLeadingPathSeparator x = isPathSeparator (head x)
+hasLeadingPathSeparator x = isPathSeparator (maybe (error "head: empty list") NE.head (NE.nonEmpty x))
 
 
 -- | Add a trailing file path separator if one is not already present.
@@ -640,7 +641,7 @@ dropTrailingPathSeparator :: FilePath -> FilePath
 dropTrailingPathSeparator x =
     if hasTrailingPathSeparator x && not (isDrive x)
     then let x' = dropWhileEnd isPathSeparator x
-         in if null x' then [last x] else x'
+         in if null x' then [maybe (error "last: empty list") NE.last (NE.nonEmpty x)] else x'
     else x
 
 
@@ -842,7 +843,7 @@ makeRelative root path
             where (a,b) = break isPathSeparator $ dropWhile isPathSeparator x
 
         -- on windows, need to drop '/' which is kind of absolute, but not a drive
-        dropAbs x | hasLeadingPathSeparator x && not (hasDrive x) = tail x
+        dropAbs x | hasLeadingPathSeparator x && not (hasDrive x) = maybe (error "tail: empty list") NE.tail (NE.nonEmpty x)
         dropAbs x = dropDrive x
 
         takeAbs x | hasLeadingPathSeparator x && not (hasDrive x) = [pathSeparator]
@@ -894,7 +895,7 @@ normalise path = result ++ [pathSeparator | addPathSeparator]
             && not (isRelativeDrive drv)
 
         isDirPath xs = hasTrailingPathSeparator xs
-            || not (null xs) && last xs == '.' && hasTrailingPathSeparator (init xs)
+            || not (null xs) && maybe (error "last: empty list") NE.last (NE.nonEmpty xs) == '.' && hasTrailingPathSeparator (maybe (error "init: empty list") NE.init (NE.nonEmpty xs))
 
         f = joinPath . dropDots . propSep . splitDirectories
 

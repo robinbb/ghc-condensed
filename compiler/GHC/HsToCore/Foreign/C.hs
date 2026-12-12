@@ -62,6 +62,8 @@ import GHC.Utils.Encoding
 import Data.Maybe
 import Data.List (nub)
 import Language.Haskell.Syntax.Text
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 dsCFExport:: Id                 -- Either the exported Id,
                                 -- or the foreign-export-dynamic constructor
@@ -85,7 +87,7 @@ dsCFExport fn_id co ext_name cconv isDyn = do
        -- We must use tcSplits here, because we want to see
        -- the (IO t) in the corner of the type!
        (fe_arg_tys, m_fn_id) = case isDyn of
-         ExportIsDynamic -> (tail fe_arg_tys', Nothing)
+         ExportIsDynamic -> (NE.tail (expectNonEmpty fe_arg_tys'), Nothing)
          ExportIsStatic  -> (fe_arg_tys', Just fn_id)
 
        -- Look at the result type of the exported function, orig_res_ty

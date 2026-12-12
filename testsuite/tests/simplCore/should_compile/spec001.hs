@@ -58,8 +58,8 @@ module Data.PackedString.Latin1 (
 
 import qualified Prelude
 import Prelude hiding (
-        head,
-        tail,
+        
+        
         null,
         length,
         (!!),

@@ -11,6 +11,7 @@ module YesodCoreTest.JsAttributes
     ) where
 
 import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
@@ -30,7 +31,7 @@ getHeadR :: Handler Html
 getHeadR = defaultLayout $ do
     addScriptRemote "load.js"
     toWidget [julius|/*body*/|]
-    toWidgetHead [julius|/*head*/|]
+    toWidgetHead [julius|/*(maybe (error "head: empty list") NE.head . NE.nonEmpty)*/|]
 
 specs :: Spec
 specs = describe "Test.JsAttributes" $ do

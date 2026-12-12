@@ -32,7 +32,7 @@ module GHC.CmmToAsm.PPC.Instr
    )
 where
 
-import GHC.Prelude hiding (head, init, last, tail)
+import GHC.Prelude
 
 import GHC.CmmToAsm.PPC.Regs
 import GHC.CmmToAsm.PPC.Cond

@@ -6,7 +6,7 @@ module GHC.Cmm.ProcPoint
     )
 where
 
-import GHC.Prelude hiding (last, unzip, succ, zip)
+import GHC.Prelude hiding (unzip, succ, zip)
 
 import GHC.Cmm.BlockId
 import GHC.Cmm.CLabel

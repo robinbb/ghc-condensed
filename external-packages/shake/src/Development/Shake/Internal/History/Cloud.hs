@@ -4,9 +4,9 @@ module Development.Shake.Internal.History.Cloud(
     Cloud, newCloud, addCloud, lookupCloud
     ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (last, lookup, null, reverse, zip)
+import Data.List (lookup, null, reverse, zip)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (flip, ($), (.))
 import Control.Applicative (Applicative(pure))
@@ -34,6 +34,7 @@ import Data.Either.Extra
 import General.Binary
 import General.Extra
 import General.Wait
+import qualified Data.List.NonEmpty as NE
 
 
 type Initial = Map.HashMap Key (Ver, [Key], Bloom [BS_Identity])
@@ -58,7 +59,7 @@ laterFence fence = do
 
 
 newCloud :: (Locked () -> IO ()) -> Map.HashMap TypeRep (BinaryOp Key) -> Ver -> [(TypeRep, Ver)] -> [String] -> Maybe (IO Cloud)
-newCloud relock binop globalVer ruleVer urls = flip fmap (if null urls then Nothing else connect $ last urls) $ \conn -> do
+newCloud relock binop globalVer ruleVer urls = flip fmap (if null urls then Nothing else connect $ maybe (error "last: empty list") NE.last (NE.nonEmpty urls)) $ \conn -> do
     conn <- conn
     server <- newServer conn binop globalVer
     fence <- newLaterFence relock 10 Map.empty $ do

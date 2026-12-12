@@ -5,6 +5,7 @@
 module Main (main) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Test.Framework (Test, defaultMain, testGroup)
 import Test.Framework.Providers.QuickCheck2 (testProperty)
@@ -267,7 +268,7 @@ instance AllRepresentations L.ByteString where
                              -- We don't want the first split (empty prefix)
                              -- The last split (empty suffix) gives us the
                              -- [b] case (toChunks ignores an "" element).
-                 , (prefix, suffix) <- tail splits
+                 , (prefix, suffix) <- (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) splits
                  ]
 
 base64UrlUnitTests :: Test

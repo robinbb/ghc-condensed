@@ -60,6 +60,7 @@ import Test.QuickCheck.Monadic ( monadicIO, run )
 #endif
 #endif
 #endif
+import qualified Data.List.NonEmpty as NE
 
 import Data.ByteString.Short (ShortByteString)
 
@@ -528,15 +529,15 @@ tests =
    property $ \n x -> (B.unpack *** B.unpack) (B.splitAt n x) === splitAt (fromIntegral n) (B.unpack x))
 
   , ("head" ,
-   property $ \x -> not (B.null x) ==> B.head x == head (B.unpack x))
+   property $ \x -> not (B.null x) ==> B.head x == (maybe (error "head: empty list") NE.head . NE.nonEmpty) (B.unpack x))
   , ("last" ,
-   property $ \x -> not (B.null x) ==> B.last x == last (B.unpack x))
+   property $ \x -> not (B.null x) ==> B.last x == (maybe (error "last: empty list") NE.last . NE.nonEmpty) (B.unpack x))
   , ("tail" ,
-   property $ \x -> not (B.null x) ==> B.unpack (B.tail x) == tail (B.unpack x))
+   property $ \x -> not (B.null x) ==> B.unpack (B.tail x) == (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) (B.unpack x))
   , ("tail length" ,
    property $ \x -> not (B.null x) ==> numWord x == 1 + numWord (B.tail x))
   , ("init" ,
-   property $ \x -> not (B.null x) ==> B.unpack (B.init x) == init (B.unpack x))
+   property $ \x -> not (B.null x) ==> B.unpack (B.init x) == (maybe (error "init: empty list") NE.init . NE.nonEmpty) (B.unpack x))
   , ("init length" ,
    property $ \x -> not (B.null x) ==> numWord x == 1 + numWord (B.init x))
 
@@ -637,7 +638,7 @@ splitWith f ys = go [] ys
 #if !MIN_VERSION_base(4, 19, 0)
 unsnoc :: [a] -> Maybe ([a], a)
 unsnoc [] = Nothing
-unsnoc xs = Just (init xs, last xs)
+unsnoc (x:xs) = Just (NE.init ne, NE.last ne) where ne = x NE.:| xs
 #endif
 
 -- | Total conversion to char.

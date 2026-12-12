@@ -10,6 +10,7 @@ import qualified System.FilePath as FP
 import Test.Tasty
 import Test.Tasty.HUnit
 import Test.Tasty.Golden as G
+import qualified Data.List.NonEmpty as NE
 
 -- | Tests coming from the GHC testsuite
 ghcTests :: TestTree
@@ -82,7 +83,7 @@ t20568 :: TestTree
 t20568 = goldenVsString "T20568" (goldFile "T20568.stdout") $ do
         out <- runCommands commands
         clean
-        pure $ BS.fromString $ last . lines $ out
+        pure $ BS.fromString $ (maybe (error "last: empty list") NE.last . NE.nonEmpty) . lines $ out
   where
     commands = [ghc "T20568", pure $ exec "T20568"]
     clean = rm ["T20568.hi", "T20568.o", "T20568"]    
@@ -97,6 +98,6 @@ t11798 = goldenVsString "T11798" (goldFile "T11798.stdout") $ do
         fmap (assertBool ".hpc/T11798.mix does not exist") $ doesFileExist $ 
             ".hpc" FP.</> "T11798.mix"
         clean
-        pure $ BS.fromString $ unlines [last . lines $ out1,  last . lines $ out2]
+        pure $ BS.fromString $ unlines [(maybe (error "last: empty list") NE.last . NE.nonEmpty) . lines $ out1,  (maybe (error "last: empty list") NE.last . NE.nonEmpty) . lines $ out2]
   where
     clean = rm ["T11798.hi", "T11798.o", ".hpc"]

@@ -16,6 +16,7 @@ import qualified Data.Traversable
 import           Prelude
 import qualified Network.HTTP.Types    as HTTP
 import qualified Text.XML.Cursor       as Cu
+import qualified Data.List.NonEmpty as NE
 
 data GetBucket
     = GetBucket {
@@ -104,7 +105,7 @@ instance IteratedTransaction GetBucket GetBucketResponse where
     nextIteratedRequest request response
         = case (gbrIsTruncated response, gbrNextMarker response, gbrContents response) of
             (True, Just marker, _             ) -> Just $ request { gbMarker = Just marker }
-            (True, Nothing,     contents@(_:_)) -> Just $ request { gbMarker = Just $ objectKey $ last contents }
+            (True, Nothing,     contents@(_:_)) -> Just $ request { gbMarker = Just $ objectKey $ maybe (error "last: empty list") NE.last (NE.nonEmpty contents) }
             (_,    _,           _             ) -> Nothing
 
 instance ListResponse GetBucketResponse ObjectInfo where

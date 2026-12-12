@@ -41,6 +41,8 @@ import Data.Enum (Enum)
 import Data.List
 import Data.Tagged (Tagged (..), retag)
 import Numeric.Natural (Natural)
+import qualified Data.List.NonEmpty as NE
+import Prelude (maybe, error)
 
 -- | For many types, the 'universe' should be @[minBound .. maxBound]@;
 -- 'universeDef' makes it easy to make such types an instance of 'Universe' via
@@ -71,7 +73,7 @@ diagonal = concat . diagonals
 -- the output will be a list whose elements are each from a distinct input
 -- list.
 diagonals :: [[a]] -> [[a]]
-diagonals = tail . go [] where
+diagonals = (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) . go [] where
   -- it is critical for some applications that we start producing answers
   -- before inspecting es_
   go b es_ = [h | h:_ <- b] : case es_ of

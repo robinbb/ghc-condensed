@@ -1,10 +1,9 @@
 module Hledger.Interest.Rate ( Rate, perAnno, perAnnoSchedule, constant, bgb288, ingDiba, db24 ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, maybe, error)
 
-import Data.List (dropWhile, head, last, takeWhile)
+import Data.List (dropWhile, takeWhile)
 import Data.Tuple (fst)
-import Data.Function (($))
 import Data.Ord (Ord((<)))
 import Data.Int (Int)
 import Prelude (Fractional((/)), Integer, Num((+)))
@@ -13,6 +12,7 @@ import Data.Time.Calendar
 import Data.Time.Calendar.OrdinalDate
 import Data.Decimal
 import Data.List (sortOn)
+import qualified Data.List.NonEmpty as NE
 
 type Rate = Day -> (Day,Decimal)
 
@@ -25,7 +25,7 @@ perAnno rate date = (yearEnd date, rate)
 perAnnoSchedule :: [(Day,Decimal)] -> Rate
 perAnnoSchedule schedule date = (yearEnd date, effectiveRate)
   where
-    (_, effectiveRate) = last $ takeWhile (\(fromDate, _) -> fromDate<date) sortedSchedule
+    (_, effectiveRate) = maybe (error "last: empty list") NE.last (NE.nonEmpty (takeWhile (\(fromDate, _) -> fromDate<date) sortedSchedule))
     sortedSchedule = sortOn fst schedule
 
 day :: Integer -> Int -> Int -> Day
@@ -40,7 +40,7 @@ bgb288 = basiszins (5/100)
 basiszins :: Decimal -> Rate
 basiszins r date = (to, r + p)
   where
-    (_,to,p) = head (dropWhile (\(_,to',_) -> to' < date) basiszinsTable)
+    (_,to,p) = maybe (error "head: empty list") NE.head (NE.nonEmpty (dropWhile (\(_,to',_) -> to' < date) basiszinsTable))
 
 basiszinsTable :: [(Day, Day, Decimal)]
 basiszinsTable =
@@ -96,7 +96,7 @@ basiszinsTable =
 ingDiba :: Rate
 ingDiba date = (to, p)
   where
-    (_,to,p) = head (dropWhile (\(_,to',_) -> to' < date) ingDibaTable)
+    (_,to,p) = maybe (error "head: empty list") NE.head (NE.nonEmpty (dropWhile (\(_,to',_) -> to' < date) ingDibaTable))
 
 ingDibaTable :: [(Day, Day, Decimal)]
 ingDibaTable =
@@ -109,7 +109,7 @@ ingDibaTable =
 db24 :: Rate
 db24 date = (to, p)
   where
-    (_,to,p) = head (dropWhile (\(_,to',_) -> to' < date) db24Table)
+    (_,to,p) = maybe (error "head: empty list") NE.head (NE.nonEmpty (dropWhile (\(_,to',_) -> to' < date) db24Table))
 
 db24Table :: [(Day, Day, Decimal)]
 db24Table =

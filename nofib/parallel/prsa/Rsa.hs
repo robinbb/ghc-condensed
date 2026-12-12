@@ -2,9 +2,9 @@
 module Rsa (encrypt, decrypt, makeKeys)
 where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (and, concat, drop, filter, foldl, head, length, lines,
+import Data.List (and, concat, drop, filter, foldl, length, lines,
                   map, reverse, take, unlines)
 import Data.Bool (Bool(True))
 import Data.Function ((.))
@@ -20,6 +20,7 @@ import Prelude (Integer, Integral(div, mod), Num((*), (+), (-)), even,
 
 import Control.Parallel
 import Control.Parallel.Strategies
+import qualified Data.List.NonEmpty as NE
 
 encrypt, decrypt :: Integer -> Integer -> String -> String
 encrypt n e = unlines . parallel . map (show . power e n . code) . collect (size n)
@@ -70,7 +71,7 @@ makeKeys r s = (p*q, d, invert ((p-1)*(q-1)) d)
 	   d = nextPrime (p+q+1)
 
 nextPrime :: Integer -> Integer
-nextPrime a = head (filter prime [odd,odd+2..])
+nextPrime a = maybe (error "head: empty list") NE.head (NE.nonEmpty (filter prime [odd,odd+2..]))
   where  odd | even a = a+1
              | True   = a
          prime p = and [power (p-1) p x == 1 | x <- [3,5,7]]

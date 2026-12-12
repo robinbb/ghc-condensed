@@ -1,5 +1,4 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 module A where
 
@@ -7,6 +6,7 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.List (minimumBy)
 import Data.Ord (comparing)
+import qualified Data.List.NonEmpty as NE
 
 data A a = A Int
 
@@ -29,7 +29,7 @@ f1 (A a1) m ps0 = D (zip tickvs []) labelvs
     range _ | m == m = if m==0 then (-1,1) else (m, m)
     range _ = error "range: unexpected argument"
     labelvs   = map fromRational $ f3 (fromIntegral a1) (range ps0)
-    tickvs    = map fromRational $ f3 (fromIntegral a1) (head labelvs, head labelvs)
+    tickvs    = map fromRational $ f3 (fromIntegral a1) (maybe (error "head: empty list") NE.head (NE.nonEmpty labelvs), maybe (error "head: empty list") NE.head (NE.nonEmpty labelvs))
 
 f2 :: RealFloat a => A a -> [a] -> D a
 f2 lap ps = f1 u (minimum ps) ps

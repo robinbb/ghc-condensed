@@ -1645,7 +1645,7 @@ disambiguateRecordBinds record_expr record_rho possible_parents rbnds res_ty
                               { xRecUpdFields = parents
                               , recUpdFields  = rbnds }
                          , rupd_ext = noExtField }
-        loc  = getLocA (head rbnds)
+        loc  = getLocA (NE.head (expectNonEmpty rbnds))
 
 {-
 Game plan for record bindings

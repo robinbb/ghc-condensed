@@ -1,9 +1,10 @@
-import Prelude (fromInteger)
-import Data.List (head, length)
+import Prelude (fromInteger, maybe, error)
+import Data.List (length)
 import System.IO (IO, print)
 import Prelude (Num((-)), fromIntegral)
 import Control.Monad
 import Foreign
+import qualified Data.List.NonEmpty as NE
 
 type CInt  = Int32
 type CSize = Word32
@@ -29,5 +30,5 @@ main = do
    buf <- mallocArray n
    zipWithM_ (pokeElemOff buf) [ 0 .. ] values
    c <- mkComparator compareInts
-   qsort buf (fromIntegral n) (fromIntegral (sizeOf (head values))) c
+   qsort buf (fromIntegral n) (fromIntegral (sizeOf (maybe (error "head: empty list") NE.head (NE.nonEmpty values)))) c
    mapM (peekElemOff buf) [ 0 .. n-1 ] >>= (print :: [Int] -> IO ())

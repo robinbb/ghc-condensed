@@ -1,12 +1,11 @@
 {-# LANGUAGE RecordWildCards #-}
 {-# OPTIONS_GHC -Wall #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 module Main where
 
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
-import Data.List (head, map, tail)
+import Data.List (map)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(True))
 import Data.Function (($))
@@ -28,8 +27,9 @@ main = do
 
 runGhc' :: [String] -> Ghc a -> IO a
 runGhc' args act = do
-    let libdir = head args
-        flags  = map noLoc (tail args)
+    let (libdir, flags) = case args of
+          l : rest -> (l, map noLoc rest)
+          []       -> error "T10052: no libdir argument"
     runGhc (Just libdir) $ do
       dflags0 <- getSessionDynFlags
       logger <- getLogger

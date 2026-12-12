@@ -5,8 +5,8 @@ module Main where
 
 import Control.Monad (fail, (>>=))
 
-import Data.List (elem, head, iterate, length, map, repeat, scanl, span,
-                  splitAt, sum, tail, take, (++))
+import Data.List (elem, iterate, length, map, repeat, scanl, span,
+                  splitAt, sum, take, (++))
 import Data.Bool (otherwise, (&&))
 import Data.Function ((.))
 import Data.Eq (Eq((==)))
@@ -28,6 +28,8 @@ import Prelude (Floating(acos, acosh, asin, asinh, atan, atanh, cos, cosh,
 import Data.Ratio
 import Data.Char
 import System.Environment
+import qualified Data.List.NonEmpty as NE
+import Prelude (maybe)
 
 -- Should print exactly zero
 main = do
@@ -60,7 +62,7 @@ instance Num CR where
   fromInteger n = CR_ (\p -> n*2^p)
 
 instance Fractional CR where
-  recip (CR_ x') = CR_ (\p -> let s = head [n | n <- [0..],3<=abs (x' n)]
+  recip (CR_ x') = CR_ (\p -> let s = maybe (error "head: empty list") NE.head (NE.nonEmpty [n | n <- [0..],3<=abs (x' n)])
                               in rnd (2^(2*p+2*s+2)%(x' (p+2*s+2))))
   fromRational x = fromInteger (numerator x) / fromInteger (denominator x)
 
@@ -196,8 +198,8 @@ get_str d x
   where
     b       = digitsToBits d
     ds      = show (rnd ((bits b x*10^d)%2^b))
-    (s,ds') = let s = head ds == '-'
-              in (s, if s then tail ds else ds)
+    (s,ds') = let s = maybe (error "head: empty list") NE.head (NE.nonEmpty ds) == '-'
+              in (s, if s then maybe (error "tail: empty list") NE.tail (NE.nonEmpty ds) else ds)
     ds''    = take (max (d+1-length ds') 0) (repeat '0') ++ ds'
     (zs,fs) = splitAt (length ds'' -d) ds''
 
@@ -209,7 +211,7 @@ instance Read CR where
        readSigned s = readFloat s
 
 instance Show CR where
-  showsPrec p x | head xs == '-' = showParen (p > 6) (showString xs)
+  showsPrec p x | maybe (error "head: empty list") NE.head (NE.nonEmpty xs) == '-' = showParen (p > 6) (showString xs)
                 | otherwise      = showString xs
     where
      xs = get_str digits x

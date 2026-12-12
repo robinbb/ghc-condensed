@@ -93,9 +93,10 @@ module Network.CGI (
   ) where
 
 import Control.Monad ((>>))
-import Prelude (fromInteger)
+import qualified Data.List.NonEmpty as NE
+import Prelude (fromInteger, error)
 
-import Data.List (break, head, lookup, map, notElem, null, unlines, (++))
+import Data.List (break, lookup, map, notElem, null, unlines, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Tuple (fst)
 import Data.Bool (not, (&&), (||))
@@ -347,7 +348,7 @@ requestMethod = getVarWithDefault "REQUEST_METHOD" "GET"
 -- interface.
 pathInfo :: MonadCGI m => m String
 pathInfo = slash <$> getVarWithDefault "PATH_INFO" ""
-  where slash s = if not (null s) && head s /= '/' then '/':s else s
+  where slash s = if not (null s) && maybe (error "head: empty list") NE.head (NE.nonEmpty s) /= '/' then '/':s else s
 
 -- | The path returned by 'pathInfo', but with virtual-to-physical
 --   mapping applied to it.
@@ -602,7 +603,7 @@ getInputsFPS = do is <- cgiGet cgiInputs
 -- | Get the names of all input variables.
 getInputNames :: MonadCGI m => m [String]
 getInputNames = (sortNub . map fst) `fmap` cgiGet cgiInputs
-    where sortNub = map head . group . sort
+    where sortNub = map (maybe (error "head: empty list") NE.head . NE.nonEmpty) . group . sort
 
 -- Internal stuff
 

@@ -5,7 +5,7 @@ module Language.JavaScript.Process.Minify
       minifyJS
     ) where
 
-import Data.List (filter, init, map, (++))
+import Data.List (filter, map, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (Bool(False, True), not)
 import Data.Function (($), (.))
@@ -15,6 +15,8 @@ import Data.String (String)
 import Language.JavaScript.Parser.AST
 import Language.JavaScript.Parser.SrcLocation
 import Language.JavaScript.Parser.Token
+import qualified Data.List.NonEmpty as NE
+import Prelude (error)
 
 -- ---------------------------------------------------------------------
 
@@ -212,7 +214,7 @@ stringLitConcat :: String -> String -> JSExpression
 stringLitConcat xs [] = JSStringLiteral emptyAnnot xs
 stringLitConcat [] ys = JSStringLiteral emptyAnnot ys
 stringLitConcat xall (_:yss) =
-    JSStringLiteral emptyAnnot (init xall ++ init yss ++ "'")
+    JSStringLiteral emptyAnnot (maybe (error "init: empty list") NE.init (NE.nonEmpty xall) ++ maybe (error "init: empty list") NE.init (NE.nonEmpty yss) ++ "'")
 
 -- Normalize a String. If its single quoted, just return it and its double quoted
 -- convert it to single quoted.

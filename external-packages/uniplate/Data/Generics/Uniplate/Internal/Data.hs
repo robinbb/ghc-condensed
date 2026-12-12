@@ -39,6 +39,7 @@ import qualified Data.IntMap as IntMap; import Data.IntMap(IntMap)
 
 import qualified Data.HashMap.Strict as Map
 import qualified Data.HashSet as Set
+import qualified Data.List.NonEmpty as NE
 type TypeSet = Set.HashSet TypeKey
 type TypeMap = Map.HashMap TypeKey
 
@@ -350,7 +351,7 @@ transformBis_ ts | isJust hitBoxM = op (sliceMe 1 n)
         sliceMe i j = fromMaybe Map.empty $ intLookup2 i j slices
         slices :: IntMap2 (TypeMap (Maybe Transformer))
         slices = IntMap.fromAscList
-            [ (i, IntMap.fromAscList [(j, slice i j ts) | (j,ts) <- zip [i..n] (tail $ inits ts)])
+            [ (i, IntMap.fromAscList [(j, slice i j ts) | (j,ts) <- zip [i..n] (maybe (error "tail: empty list") NE.tail (NE.nonEmpty (inits ts)))])
             | (i,ts) <- zip [1..n] (tails $ reverse ts)]
 
         slice :: Int -> Int -> [[Transformer]] -> TypeMap (Maybe Transformer)

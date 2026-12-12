@@ -4,7 +4,7 @@ module Main( main ) where
 import Control.Monad ((>>=))
 import Prelude (fromInteger, negate)
 
-import Data.List (concatMap, head, lookup, null, (++))
+import Data.List (concatMap, lookup, null, (++))
 import Data.Maybe (maybe)
 import Data.Bool (otherwise)
 import Data.Function (id, ($))
@@ -61,6 +61,7 @@ import System.Environment
 import Control.Monad.Trans.State.Strict
 import Data.Functor.Identity
 import Control.Monad (replicateM_)
+import qualified Data.List.NonEmpty as NE
 
 main :: IO ()
 main = replicateM_ 100 $ do { mainSimple ; mainMonad }
@@ -69,13 +70,13 @@ mainSimple =
     do  args <- getArgs
 	if null args
 	   then putStrLn "Args: number-to-sum-up-to"
-	   else putStrLn (show (simpleEval [] (App sum0 (Con (read(head args))))))
+	   else putStrLn (show (simpleEval [] (App sum0 (Con (read(maybe (error "head: empty list") NE.head (NE.nonEmpty args)))))))
 
 mainMonad =
     do  args <- getArgs
 	if null args
 	   then putStrLn "Args: number-to-sum-up-to"
-	   else (ev (App sum0 (Con (read(head args))))) >> return ()
+	   else (ev (App sum0 (Con (read(maybe (error "head: empty list") NE.head (NE.nonEmpty args)))))) >> return ()
 
 
 ------------------------------------------------------------

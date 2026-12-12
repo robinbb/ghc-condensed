@@ -27,9 +27,9 @@ module Text.Pandoc.Writers.HTML (
   writeRevealJs,
   tagWithAttributes
   ) where
-import Prelude (fromInteger)
-import Data.List (all, any, break, concatMap, elem, filter, foldl, init,
-                  last, length, lookup, map, notElem, null, reverse, sum,
+import Prelude (fromInteger, error)
+import Data.List (all, any, break, concatMap, elem, filter, foldl, 
+                  length, lookup, map, notElem, null, reverse, sum,
                   zipWith, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right))
@@ -103,6 +103,7 @@ import Text.XML.Light (elChildren, unode, unqual)
 import qualified Text.XML.Light as XML
 import Text.XML.Light.Output
 import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 
 data WriterState = WriterState
     { stNotes        :: [Html]  -- ^ List of notes
@@ -1766,8 +1767,8 @@ blockListToNote opts ref blocks = do
                         [Str "↩"] ("#" <> "fnref" <> ref,"")]
       let blocks'  = if null blocks
                         then []
-                        else let lastBlock   = last blocks
-                                 otherBlocks = init blocks
+                        else let lastBlock   = maybe (error "last: empty list") NE.last (NE.nonEmpty blocks)
+                                 otherBlocks = maybe (error "init: empty list") NE.init (NE.nonEmpty blocks)
                              in  case lastBlock of
                                       Para [Image (_,cls,_) _ (_,tit)]
                                           | "fig:" `T.isPrefixOf` tit

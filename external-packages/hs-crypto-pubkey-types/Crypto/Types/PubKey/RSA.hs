@@ -15,9 +15,9 @@ module Crypto.Types.PubKey.RSA
     , toPrivateKey
     ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (foldl, head, map, reverse, (++))
+import Data.List (foldl, map, reverse, (++))
 import Data.Either (Either(Left, Right), either)
 import Data.Bool (otherwise)
 import Data.Function (($), (.))
@@ -34,6 +34,7 @@ import Data.ASN1.BinaryEncoding (BER(BER))
 import Data.ASN1.Encoding (decodeASN1')
 import Data.Bits (shiftL, shiftR, complement, testBit, (.&.))
 import Data.Word (Word8)
+import qualified Data.List.NonEmpty as NE
 
 -- | Represent a RSA public key
 data PublicKey = PublicKey
@@ -180,7 +181,7 @@ toPositive int
     | otherwise = int
   where uintOfBytes = foldl (\acc n -> (acc `shiftL` 8) + fromIntegral n) 0
         bytesOfInt :: Integer -> [Word8]
-        bytesOfInt n = if testBit (head nints) 7 then nints else 0xff : nints
+        bytesOfInt n = if testBit (maybe (error "head: empty list") NE.head (NE.nonEmpty nints)) 7 then nints else 0xff : nints
           where nints :: [Word8]
                 nints = reverse $ plusOne $ reverse $ map complement $ bytesOfUInt (abs n)
                 plusOne []     = [1]

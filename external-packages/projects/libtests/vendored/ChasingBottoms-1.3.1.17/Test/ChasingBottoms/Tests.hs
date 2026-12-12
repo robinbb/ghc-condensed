@@ -4,6 +4,7 @@
 module Main (main) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import qualified Test.ChasingBottoms.Approx.Tests              as Approx
 import qualified Test.ChasingBottoms.ApproxShow.Tests          as ApproxShow
@@ -30,7 +31,7 @@ class Test a where
 indent :: (Show a) => a -> IO ()
 indent a = putStr . maybeNL . unlines . map ("  " ++) . lines $ show a
   where maybeNL s | null s         = "\n"
-                  | last s == '\n' = s
+                  | (maybe (error "last: empty list") NE.last . NE.nonEmpty) s == '\n' = s
                   | otherwise      = s ++ "\n"
 
 instance Test Bool where

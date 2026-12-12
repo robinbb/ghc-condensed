@@ -23,7 +23,7 @@ module Commonmark.Types
   )
 where
 import Data.String (fromString)
-import Data.List (init, last, null, (++))
+import Data.List (null, (++))
 import Data.Char (Char)
 import Data.Function (($))
 import Data.Functor (Functor(fmap))
@@ -42,6 +42,8 @@ import qualified Data.Text            as T
 import           Data.Typeable        (Typeable)
 import           Text.Parsec.Pos      (SourcePos, sourceColumn, sourceLine,
                                        sourceName)
+import qualified Data.List.NonEmpty as NE
+import Prelude (maybe, error)
 
 newtype Format = Format Text
   deriving (Show, Data, Typeable)
@@ -150,9 +152,9 @@ consolidateRanges [] xs = xs
 consolidateRanges xs [] = xs
 consolidateRanges xs@(_:_) ((s2,e2):ys) =
   if e1 == s2
-     then init xs ++ (s1,e2):ys
+     then maybe (error "init: empty list") NE.init (NE.nonEmpty xs) ++ (s1,e2):ys
      else xs ++ (s2,e2):ys
-  where (s1,e1) = last xs
+  where (s1,e1) = maybe (error "last: empty list") NE.last (NE.nonEmpty xs)
 
 instance Show SourceRange where
   show = prettyRange

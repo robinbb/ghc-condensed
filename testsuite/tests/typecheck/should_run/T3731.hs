@@ -7,9 +7,10 @@ module Main (main) where
 
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational, negate, maybe)
 
-import Data.List (head, zip)
+import Data.List (zip)
+import qualified Data.List.NonEmpty as NE
 import Data.Function (($), (.))
 import Data.Eq (Eq((==)))
 import Data.Int (Int)
@@ -89,8 +90,8 @@ mkConstr dt str fields fix =
                 , datatype  = dt
                 }
   where
-    idx = head [ i | (c,i) <- dataTypeConstrs dt `zip` [1..],
-                     showConstr c == str ]
+    idx = maybe (error "head: empty list") NE.head (NE.nonEmpty [ i | (c,i) <- dataTypeConstrs dt `zip` [1..],
+                     showConstr c == str ])
 
 
 -- | Gets the constructors

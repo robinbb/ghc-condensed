@@ -13,10 +13,10 @@
 
 module Input_proc ( read_fs_cs, read_data ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error, ($))
 
-import Data.List (drop, dropWhile, elem, head, length, map, null, take,
+import Data.List (drop, dropWhile, elem, length, map, null, take,
                   takeWhile, words)
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True), otherwise)
@@ -30,19 +30,20 @@ import Prelude (Num((+), (-)))
 
 import Defs
 import S_Array	-- not needed w/ proper module handling
+import qualified Data.List.NonEmpty as NE
 (=:) a b = (a,b)
 
 -----------------------------------------------------------
 -- reading a Int                                         --
 -----------------------------------------------------------
 
-rd_int = \ i -> (head (reads i)) :: (Int,String)
+rd_int = \ i -> (maybe (error "head: empty list") NE.head (NE.nonEmpty (reads i))) :: (Int,String)
 
 -----------------------------------------------------------
 -- reading a Floating                                    --
 -----------------------------------------------------------
 
-rd_flt = \ f -> (head (reads f)) :: (Frac_type,String)
+rd_flt = \ f -> (maybe (error "head: empty list") NE.head (NE.nonEmpty (reads f))) :: (Frac_type,String)
 
 -----------------------------------------------------------
 -- Reading a pair of values ( could be structed and      --
@@ -109,14 +110,14 @@ read_fs_cs f =
 	hed1 = skip_lines 1 f
 	(i,hed2) = rd_int hed1
 	start' = skip_lines (i+2) hed2
-	mon = (head (head (drop 9 (words start'))))=='t'
+	mon = (maybe (error "head: empty list") NE.head (NE.nonEmpty (maybe (error "head: empty list") NE.head (NE.nonEmpty (drop 9 (words start'))))))=='t'
 	start = skip_lines (i+14) hed2
 	(m_iter, max_jcb_iter, rest1) = case read_n_int 2 start of { ([m_iter,max_jcb_iter],rest1) -> (m_iter, max_jcb_iter, rest1); _ -> error "read_fs_cs: unexpected value" }
 	(m_toler, jcb_toler, relax, rest2) = case read_n_flt 3 rest1 of { ([m_toler,jcb_toler,relax],rest2) -> (m_toler, jcb_toler, relax, rest2); _ -> error "read_fs_cs: unexpected value" }
 	rest3 = skip_lines 2 rest2
 	(dlt_t,rest4) = rd_flt rest3
 	rest5 = skip_lines 11 rest4
-	data_file = head (drop 5 (words rest5))
+	data_file = maybe (error "head: empty list") NE.head (NE.nonEmpty (drop 5 (words rest5)))
 
 read_data f =
 	(e_total,n_total,p_total,v_steer,p_steer,coord,
@@ -166,7 +167,7 @@ read_data f =
 			[ i =:
 				if x_fixed!^i
 				then
-					(fst . snd . head) (dropWhile (\t->(fst t)/=i) bry_xys)
+					(fst . snd . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) (dropWhile (\t->(fst t)/=i) bry_xys)
 				else fst v
 				| (i,v) <- v_init
 			],
@@ -174,7 +175,7 @@ read_data f =
 			[ i =:
 				if y_fixed!^i
 				then
-					(snd . snd . head) (dropWhile (\t->(fst t)/=i) bry_xys)
+					(snd . snd . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) (dropWhile (\t->(fst t)/=i) bry_xys)
 				else snd v
 				| (i,v) <- v_init
 			]
@@ -185,10 +186,10 @@ read_data f =
 		[ i =:
 			(
 				if i `elem` p_fixed
-				then (snd . head) (dropWhile (\t->(fst t)/=i) p_cond)
+				then (snd . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) (dropWhile (\t->(fst t)/=i) p_cond)
 				else
 					if ( line_size == 5 )
-					then head y
+					then maybe (error "head: empty list") NE.head (NE.nonEmpty y)
 					else x
 			)
 			| (i,(_:_:x:y)) <- init_vals, i <= p_total

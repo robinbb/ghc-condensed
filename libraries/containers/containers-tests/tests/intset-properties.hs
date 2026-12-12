@@ -339,7 +339,7 @@ prop_fromList xs
            t === fromDistinctAscList nub_sort_xs .&&.
            t === List.foldr insert empty xs
   where sort_xs = sort xs
-        nub_sort_xs = List.map List.head $ List.group sort_xs
+        nub_sort_xs = List.map (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ List.group sort_xs
 
 prop_fromRange :: Property
 prop_fromRange = forAll (scale (*100) arbitrary) go
@@ -573,10 +573,10 @@ prop_pop x s = case pop x s of
   Just s' -> valid s' .&&. toList s' === toList s List.\\ [x]
 
 prop_deleteMin :: IntSet -> Property
-prop_deleteMin s = toList (deleteMin s) === if null s then [] else tail (toList s)
+prop_deleteMin s = toList (deleteMin s) === if null s then [] else maybe (error "tail: empty list") NE.tail (NE.nonEmpty (toList s))
 
 prop_deleteMax :: IntSet -> Property
-prop_deleteMax s = toList (deleteMax s) === if null s then [] else init (toList s)
+prop_deleteMax s = toList (deleteMax s) === if null s then [] else maybe (error "init: empty list") NE.init (NE.nonEmpty (toList s))
 
 prop_fromAscList :: SortedList Int -> Property
 prop_fromAscList (Sorted xs) =

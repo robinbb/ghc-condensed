@@ -182,7 +182,22 @@ dropUnusedTemplateImports builder file = do
         , [ ( "    happy_list_to_list :: Happy_IntList -> [Happy_Prelude.Int]"
             , "#if defined(HAPPY_DEBUG)\n    happy_list_to_list :: Happy_IntList -> [Happy_Prelude.Int]" )
           , ( "      = (Happy_GHC_Exts.I# st) : happy_list_to_list sts"
-            , "      = (Happy_GHC_Exts.I# st) : happy_list_to_list sts\n#endif" ) ] )
+            , "      = (Happy_GHC_Exts.I# st) : happy_list_to_list sts\n#endif" )
+          , ( "    some_catch_state_shifts i catch_frames@(((HappyCons st sts),_):_) = try_head i st sts catch_frames"
+            , "    some_catch_state_shifts i (catch_frame@((HappyCons st sts),_):catch_frames) = try_head i st sts" )
+          , ( "        try_head i st sts catch_frames = -- PRECONDITION: head catch_frames = (HappyCons st sts)"
+            , "        try_head i st sts = -- PRECONDITION: catch_frame = ((HappyCons st sts), _)" )
+          , ( "            HappyFail     -> DEBUG_TRACE(\"fail.\\n\")   some_catch_state_shifts i (Happy_Prelude.tail catch_frames)"
+            , "            HappyFail     -> DEBUG_TRACE(\"fail.\\n\")   some_catch_state_shifts i catch_frames" )
+          , ( "            HappyAccept   -> DEBUG_TRACE(\"accept.\\n\") Happy_Prelude.Just (Happy_Prelude.head catch_frames)"
+            , "            HappyAccept   -> DEBUG_TRACE(\"accept.\\n\") Happy_Prelude.Just catch_frame" )
+          , ( "            HappyShift _  -> DEBUG_TRACE(\"shift.\\n\")  Happy_Prelude.Just (Happy_Prelude.head catch_frames)"
+            , "            HappyShift _  -> DEBUG_TRACE(\"shift.\\n\")  Happy_Prelude.Just catch_frame" )
+          , ( "              (HappyCons st1 sts1) -> try_head i st1 sts1 catch_frames"
+            , "              (HappyCons st1 sts1) -> try_head i st1 sts1" )
+          , ( "happyReport _ tk explist resume tks = happyReport' (tk:tks) explist (\\tks -> resume (Happy_Prelude.tail tks))"
+            , "happyReport _ tk explist resume tks = happyReport' (tk:tks) explist (\\tks -> resume (Happy_Prelude.drop 1 tks))" )
+          ] )
       ]
 
 -- | happy's coerce mode (@-c@, which Hadrian passes) binds a token's

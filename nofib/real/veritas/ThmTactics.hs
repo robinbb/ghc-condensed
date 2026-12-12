@@ -1,9 +1,9 @@
 module ThmTactics where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, maybe)
 import Prelude (error)
 
-import Data.List (drop, filter, foldl, head, length, map, take, (++))
+import Data.List (drop, filter, foldl, length, map, take, (++))
 import Data.Tuple (snd)
 import Data.Bool (Bool(False, True), not, otherwise, (&&))
 import Text.Show (Show(show))
@@ -49,6 +49,7 @@ import Sub_Core4
 import Unparse
 
 import Attributes
+import qualified Data.List.NonEmpty as NE
 
 {-
 rewrite_tac  = Tactic "Rewrite" rewrite_input rewrite_subgoal
@@ -457,7 +458,7 @@ ind_valid th pL dnL
 	  where
 	  i = length dnL - 1
 	  dnL1 = take i dnL
-	  tm = case head (drop i dnL) of { SOME (TrmDone tm) -> tm; _ -> error "reduce_ind: unexpected value" }
+	  tm = case maybe (error "head: empty list") NE.head (NE.nonEmpty (drop i dnL)) of { SOME (TrmDone tm) -> tm; _ -> error "reduce_ind: unexpected value" }
 	  th1 = rep_beta (specialise th tm) pL
 	  mp th1 (SOME (ThmDone th2)) = modus_ponens th1 th2
 	  mp _ _ = error "mp: unexpected arguments"

@@ -2,7 +2,7 @@
 
 let li = map Just (1 : undefined)
 :p li
-head li
+li !! 0
 :p li
 :force li
 :p li

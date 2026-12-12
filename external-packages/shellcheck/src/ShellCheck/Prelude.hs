@@ -21,11 +21,12 @@
 -- Generic basic utility functions
 module ShellCheck.Prelude where
 
-import Data.List (drop, last, (++))
+import Data.List (drop, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 
 import Data.Semigroup
-import Prelude (error)
+import Prelude (error, maybe)
+import qualified Data.List.NonEmpty as NE
 
 
 -- Get element 0 or a default. Like `head` but safe.
@@ -34,7 +35,7 @@ headOrDefault def _   = def
 
 -- Get the last element or a default. Like `last` but safe.
 lastOrDefault def [] = def
-lastOrDefault _ list = last list
+lastOrDefault _ list = maybe (error "last: empty list") NE.last (NE.nonEmpty list)
 
 --- Get element n of a list, or Nothing. Like `!!` but safe.
 (!!!) list i =

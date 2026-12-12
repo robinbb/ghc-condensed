@@ -281,11 +281,6 @@ test('T9203',
      compile_and_run,
      ['-O2'])
 
-test('T9339',
-     [collect_stats('bytes allocated',5),
-      only_ways(['normal'])],
-     compile_and_run,
-     ['-O2 -fspec-constr-keen'])
      # For the -fspec-constr-keen see Note [Making SpecConstr keener] in GHC.Core.Op.SpecConstr
 
 

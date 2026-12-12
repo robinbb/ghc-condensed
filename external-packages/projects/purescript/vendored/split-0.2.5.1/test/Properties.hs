@@ -2,11 +2,12 @@
 
 module Main where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
+import qualified Data.List.NonEmpty as NE
 
 import Data.List (all, and, any, break, concat, concatMap, drop, dropWhile,
-                  elem, filter, head, init, last, length, lines, map,
-                  notElem, null, repeat, reverse, span, sum, tail, take,
+                  elem, filter, length, lines, map,
+                  notElem, null, repeat, reverse, span, sum, take,
                   words, zipWith, (++), (!!))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Tuple (uncurry)
@@ -199,7 +200,7 @@ prop_insBlanks_fl_not_delim :: SplitList Elt -> Bool
 prop_insBlanks_fl_not_delim l =
   case insertBlanks Condense l of
     [] -> True
-    xs -> (not . isDelim $ head xs) && (not . isDelim $ last xs)
+    xs -> (not . isDelim $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) xs) && (not . isDelim $ (maybe (error "last: empty list") NE.last . NE.nonEmpty) xs)
 
 prop_mergeL_no_delims :: SplitList Elt -> Bool
 prop_mergeL_no_delims = not . any isDelim . mergeLeft . insertBlanks Condense
@@ -214,7 +215,7 @@ getTexts :: Splitter Elt -> [Elt] -> [[Elt]]
 getTexts s l = [c | Text c <- splitInternal (delimiter s) l]
 
 prop_oneOf :: [Elt] -> [Elt] -> Bool
-prop_oneOf elts l = all ((== 1) . length) ds && all ((`elem` elts) . head) ds
+prop_oneOf elts l = all ((== 1) . length) ds && all ((`elem` elts) . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) ds
  where
   ds = getDelims (oneOf elts) l
 
@@ -232,7 +233,7 @@ prop_onSublist_not_text sub l =
     ==> not (any (isInfixOf sub) $ getTexts (onSublist sub) l)
 
 prop_whenElt :: Fun Elt Bool -> [Elt] -> Bool
-prop_whenElt (Fun _ p) l = all ((== 1) . length) ds && all (p . head) ds
+prop_whenElt (Fun _ p) l = all ((== 1) . length) ds && all (p . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) ds
  where
   ds = getDelims (whenElt p) l
 
@@ -252,7 +253,7 @@ prop_keepDelimsL_no_delims s l = not (any isDelim (process (keepDelimsL s) l))
 
 prop_keepDelimsL_match :: Splitter Elt -> NonEmptyList Elt -> Bool
 prop_keepDelimsL_match s (NonEmpty l) =
-  all (isJust . matchDelim (delimiter s)) [c | Text c <- tail p]
+  all (isJust . matchDelim (delimiter s)) [c | Text c <- (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) p]
  where
   p = process (keepDelimsL s) l
 
@@ -263,7 +264,7 @@ prop_keepDelimsR_match :: Splitter Elt -> NonEmptyList Elt -> Bool
 prop_keepDelimsR_match s (NonEmpty l) =
   all
     (any (isJust . matchDelim (delimiter s)) . tails)
-    [c | Text c <- init p]
+    [c | Text c <- (maybe (error "init: empty list") NE.init . NE.nonEmpty) p]
  where
   p = process (keepDelimsR s) l
 
@@ -277,12 +278,12 @@ prop_condense_all_delims s l = all allDelims p
   allDelims t = all isDelim (splitInternal (delimiter s) t)
 
 prop_dropInitBlank :: Splitter Elt -> NonEmptyList Elt -> Bool
-prop_dropInitBlank s (NonEmpty l) = head p /= Text []
+prop_dropInitBlank s (NonEmpty l) = (maybe (error "head: empty list") NE.head . NE.nonEmpty) p /= Text []
  where
   p = process (dropInitBlank $ s {delimPolicy = Keep}) l
 
 prop_dropFinalBlank :: Splitter Elt -> NonEmptyList Elt -> Bool
-prop_dropFinalBlank s (NonEmpty l) = last p /= Text []
+prop_dropFinalBlank s (NonEmpty l) = (maybe (error "last: empty list") NE.last . NE.nonEmpty) p /= Text []
  where
   p = process (dropFinalBlank $ s {delimPolicy = Keep}) l
 
@@ -290,16 +291,16 @@ prop_dropBlanks :: Splitter Elt -> [Elt] -> Bool
 prop_dropBlanks s = notElem (Text []) . process (dropBlanks s)
 
 prop_startsWith :: [Elt] -> NonEmptyList Elt -> Bool
-prop_startsWith s (NonEmpty l) = all (s `isPrefixOf`) (tail $ split (startsWith s) l)
+prop_startsWith s (NonEmpty l) = all (s `isPrefixOf`) ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) $ split (startsWith s) l)
 
 prop_startsWithOneOf :: [Elt] -> NonEmptyList Elt -> Bool
-prop_startsWithOneOf elts (NonEmpty l) = all ((`elem` elts) . head) (tail $ split (startsWithOneOf elts) l)
+prop_startsWithOneOf elts (NonEmpty l) = all ((`elem` elts) . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) $ split (startsWithOneOf elts) l)
 
 prop_endsWith :: [Elt] -> NonEmptyList Elt -> Bool
-prop_endsWith s (NonEmpty l) = all (s `isSuffixOf`) (init $ split (endsWith s) l)
+prop_endsWith s (NonEmpty l) = all (s `isSuffixOf`) ((maybe (error "init: empty list") NE.init . NE.nonEmpty) $ split (endsWith s) l)
 
 prop_endsWithOneOf :: [Elt] -> NonEmptyList Elt -> Bool
-prop_endsWithOneOf elts (NonEmpty l) = all ((`elem` elts) . last) (init $ split (endsWithOneOf elts) l)
+prop_endsWithOneOf elts (NonEmpty l) = all ((`elem` elts) . (maybe (error "last: empty list") NE.last . NE.nonEmpty)) ((maybe (error "init: empty list") NE.init . NE.nonEmpty) $ split (endsWithOneOf elts) l)
 
 prop_splitOn_right_inv :: [Elt] -> [Elt] -> Bool
 prop_splitOn_right_inv x l = intercalate x (splitOn x l) == l
@@ -331,10 +332,10 @@ prop_split_empty_delim_drop ls =
   split (dropDelims . dropBlanks $ onSublist []) ls == map (: []) ls
 
 prop_chunksOf_all_n :: Positive Int -> NonEmptyList Elt -> Bool
-prop_chunksOf_all_n (Positive n) (NonEmpty l) = all ((== n) . length) (init $ chunksOf n l)
+prop_chunksOf_all_n (Positive n) (NonEmpty l) = all ((== n) . length) ((maybe (error "init: empty list") NE.init . NE.nonEmpty) $ chunksOf n l)
 
 prop_chunksOf_last_less_n :: Positive Int -> NonEmptyList Elt -> Bool
-prop_chunksOf_last_less_n (Positive n) (NonEmpty l) = (<= n) . length . last $ chunksOf n l
+prop_chunksOf_last_less_n (Positive n) (NonEmpty l) = (<= n) . length . (maybe (error "last: empty list") NE.last . NE.nonEmpty) $ chunksOf n l
 
 prop_chunksOf_preserve :: Positive Int -> [Elt] -> Bool
 prop_chunksOf_preserve (Positive n) l = concat (chunksOf n l) == l
@@ -345,7 +346,7 @@ prop_splitPlaces_lengths ps = and . mInit . zipWith (==) ps' . map length . spli
   ps' = map unNN ps
 
 prop_splitPlaces_last_less_n :: NonEmptyList (NonNegative Int) -> NonEmptyList Elt -> Bool
-prop_splitPlaces_last_less_n (NonEmpty ps) (NonEmpty l) = (ps' !! max 0 (length l' - 1)) >= length (last l')
+prop_splitPlaces_last_less_n (NonEmpty ps) (NonEmpty l) = (ps' !! max 0 (length l' - 1)) >= length ((maybe (error "last: empty list") NE.last . NE.nonEmpty) l')
  where
   l' = splitPlaces ps' l
   ps' = map unNN ps
@@ -364,7 +365,7 @@ prop_splitPlacesB_length ps xs = length ps' == length (splitPlacesBlanks ps' xs)
   ps' = map unNN ps
 
 prop_splitPlacesB_last_less_n :: NonEmptyList (NonNegative Int) -> NonEmptyList Elt -> Bool
-prop_splitPlacesB_last_less_n (NonEmpty ps) (NonEmpty l) = (ps' !! max 0 (length l' - 1)) >= length (last l')
+prop_splitPlacesB_last_less_n (NonEmpty ps) (NonEmpty l) = (ps' !! max 0 (length l' - 1)) >= length ((maybe (error "last: empty list") NE.last . NE.nonEmpty) l')
  where
   l' = splitPlacesBlanks ps' l
   ps' = map unNN ps
@@ -380,7 +381,7 @@ unNN (NonNegative x) = x
 mInit :: [a] -> [a]
 mInit [] = []
 mInit [x] = []
-mInit (x : xs) = x : init xs
+mInit (x : xs) = x : (maybe (error "init: empty list") NE.init . NE.nonEmpty) xs
 
 newtype EltWS = EltWS {unEltWS :: Char}
   deriving (Eq, Show)
@@ -429,7 +430,7 @@ prop_divvy_outputlists_allsame_length elems (Positive n) (Positive m) = allSame 
  where
   allSame :: [Int] -> Bool
   allSame [] = True
-  allSame zs = all (== head zs) (tail zs)
+  allSame zs = all (== (maybe (error "head: empty list") NE.head . NE.nonEmpty) zs) ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) zs)
   xs = map length (divvy n m elems)
 
 prop_divvy_output_are_sublists :: [Elt] -> Positive Int -> Positive Int -> Bool
@@ -439,7 +440,7 @@ prop_divvy_output_are_sublists elems (Positive n) (Positive m) = all (`isInfixOf
 
 takeEvery :: Int -> [a] -> [a]
 takeEvery _ [] = []
-takeEvery n lst = (map head . chunksOf n) lst
+takeEvery n lst = (map (maybe (error "head: empty list") NE.head . NE.nonEmpty) . chunksOf n) lst
 
 initNth :: Int -> [a] -> [a]
 initNth _ [] = []
@@ -450,4 +451,4 @@ prop_divvy_heads [] _ _ = True
 prop_divvy_heads elems (Positive n) (Positive m) = hds1 == hds2
  where
   hds1 = takeEvery m (initNth (n - 1) elems)
-  hds2 = map head $ divvy n m elems
+  hds2 = map (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ divvy n m elems

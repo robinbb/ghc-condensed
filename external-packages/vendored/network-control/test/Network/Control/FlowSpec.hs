@@ -3,6 +3,7 @@
 module Network.Control.FlowSpec (spec) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Data.List
 import Data.Text.Lazy (unpack)
@@ -84,7 +85,7 @@ instance Arbitrary Trace where
     shrink (Trace initialFlow steps) =
         concat
             [ -- Take a prefix (starting with the same initialFlow)
-              Trace initialFlow <$> init (inits steps)
+              Trace initialFlow <$> (maybe (error "init: empty list") NE.init . NE.nonEmpty) (inits steps)
             , -- Take a suffix (starting with a later initialFlow)
               map shiftInitialFlow $ drop 1 (tails steps)
             ]

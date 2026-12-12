@@ -47,6 +47,7 @@ module Data.Graph.Inductive.Arbitrary
        ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import           Data.Graph.Inductive.Graph        (DynGraph, Graph, LEdge,
                                                     LNode, Node, delNode,
@@ -196,7 +197,7 @@ uniq :: [Node] -> [Node]
 uniq = uniqBy id
 
 uniqBy :: (Ord b) => (a -> b) -> [a] -> [a]
-uniqBy f = map head . groupBy ((==) `on` f) . sortBy (compare `on` f)
+uniqBy f = map (maybe (error "head: empty list") NE.head . NE.nonEmpty) . groupBy ((==) `on` f) . sortBy (compare `on` f)
 
 -- | For a graph with at least two nodes, return every possible way of
 --   deleting a single node (i.e. will never shrink to an empty

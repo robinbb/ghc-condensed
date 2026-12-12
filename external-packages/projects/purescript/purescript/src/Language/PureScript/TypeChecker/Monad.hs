@@ -388,7 +388,7 @@ debugEnv env = join
   ]
 
 debugType :: Type a -> String
-debugType = init . prettyPrintType 100
+debugType = (maybe (error "init: empty list") NEL.init . NEL.nonEmpty) . prettyPrintType 100
 
 debugConstraint :: Constraint a -> String
 debugConstraint (Constraint ann clsName kinds args _) =
@@ -408,7 +408,7 @@ debugTypes = go <=< M.toList . types
         LocalTypeVariable -> "local"
         ScopedTypeVar     -> "scoped"
     guard (not ("Prim" `isPrefixOf` name))
-    pure $ decl <> " " <> unpack name <> " :: " <> init ppTy
+    pure $ decl <> " " <> unpack name <> " :: " <> maybe (error "init: empty list") NEL.init (NEL.nonEmpty ppTy)
 
 debugNames :: Environment -> [String]
 debugNames = fmap go . M.toList . names
@@ -417,7 +417,7 @@ debugNames = fmap go . M.toList . names
     let
       ppTy = prettyPrintType 100 srcTy
       name = showQualified runIdent qual
-    unpack name <> " :: " <> init ppTy
+    unpack name <> " :: " <> maybe (error "init: empty list") NEL.init (NEL.nonEmpty ppTy)
 
 debugDataConstructors :: Environment -> [String]
 debugDataConstructors = fmap go . M.toList . dataConstructors
@@ -426,7 +426,7 @@ debugDataConstructors = fmap go . M.toList . dataConstructors
     let
       ppTy = prettyPrintType 100 ty
       name = showQualified runProperName qual
-    unpack name <> " :: " <> init ppTy
+    unpack name <> " :: " <> maybe (error "init: empty list") NEL.init (NEL.nonEmpty ppTy)
 
 debugTypeSynonyms :: Environment -> [String]
 debugTypeSynonyms = fmap go . M.toList . typeSynonyms
@@ -434,11 +434,11 @@ debugTypeSynonyms = fmap go . M.toList . typeSynonyms
   go (qual, (binders, subTy)) = do
     let
       vars = unwords $ flip fmap binders $ \case
-               (v, Just k) -> "(" <> unpack v <> " :: " <> init (prettyPrintType 100 k) <> ")"
+               (v, Just k) -> "(" <> unpack v <> " :: " <> maybe (error "init: empty list") NEL.init (NEL.nonEmpty (prettyPrintType 100 k)) <> ")"
                (v, Nothing) -> unpack v
       ppTy = prettyPrintType 100 subTy
       name = showQualified runProperName qual
-    "type " <> unpack name <> " " <> vars <> " = " <> init ppTy
+    "type " <> unpack name <> " " <> vars <> " = " <> maybe (error "init: empty list") NEL.init (NEL.nonEmpty ppTy)
 
 debugTypeClassDictionaries :: Environment -> [String]
 debugTypeClassDictionaries = go . typeClassDictionaries
@@ -465,7 +465,7 @@ debugTypeClasses = fmap go . M.toList . typeClasses
     "class " <> unpack className' <> " " <> args
 
 debugValue :: Expr -> String
-debugValue = init . render . prettyPrintValue 100
+debugValue = (maybe (error "init: empty list") NEL.init . NEL.nonEmpty) . render . prettyPrintValue 100
 
 debugSubstitution :: Substitution -> [String]
 debugSubstitution (Substitution solved unsolved names) =

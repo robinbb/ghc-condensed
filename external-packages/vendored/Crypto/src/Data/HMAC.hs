@@ -17,6 +17,7 @@ module Data.HMAC(
    ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Data.Digest.SHA1 as SHA1
 import Data.Digest.MD5 as MD5
@@ -117,4 +118,4 @@ ipad_pattern = 0x36 :: Octet
 -- Bit count of byte array.
 
 bitcount :: [Octet] -> Int
-bitcount k = (length k) * (bitSize (head k))
+bitcount k = (length k) * (bitSize ((maybe (error "head: empty list") NE.head . NE.nonEmpty) k))

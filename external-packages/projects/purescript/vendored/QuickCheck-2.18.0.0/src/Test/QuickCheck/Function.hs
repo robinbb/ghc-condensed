@@ -64,7 +64,7 @@ module Test.QuickCheck.Function
 import Control.Monad ((>>=))
 import Prelude (negate)
 
-import Data.List (concat, head, (++))
+import Data.List (concat, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right), either)
 import Data.Bool (Bool(False, True), not, otherwise)
@@ -180,7 +180,9 @@ abstract (Pair p)    d (x,y) = abstract (fmap (\q -> abstract q d y) p) d x
 abstract (p :+: q)   d exy   = either (abstract p d) (abstract q d) exy
 abstract (Unit c)    _ _     = c
 abstract Nil         d _     = d
-abstract (Table xys) d x     = head ([y | (x',y) <- xys, x == x'] ++ [d])
+abstract (Table xys) d x     = case [y | (x',y) <- xys, x == x'] of
+  y : _ -> y
+  []    -> d
 abstract (Map g _ p) d x     = abstract p d (g x)
 
 -- generating a table from a concrete function

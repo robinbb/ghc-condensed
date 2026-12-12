@@ -136,10 +136,11 @@ module Network.URI
     ) where
 
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
+import qualified Data.List.NonEmpty as NE
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (break, concat, concatMap, drop, elem, head, init, map,
-                  null, reverse, tail, (++))
+import Data.List (break, concat, concatMap, drop, elem, map,
+                  null, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst, snd)
@@ -1151,7 +1152,7 @@ relativeTo ref base
     | isDefined ( uriAuthority ref ) =
         just_segments ref { uriScheme = uriScheme base }
     | isDefined ( uriPath ref ) =
-        if head (uriPath ref) == '/' then
+        if maybe (error "head: empty list") NE.head (NE.nonEmpty (uriPath ref)) == '/' then
             just_segments ref
                 { uriScheme    = uriScheme base
                 , uriAuthority = uriAuthority base
@@ -1438,7 +1439,7 @@ unreserved = isUnreserved
 
 {-# DEPRECATED scheme "use uriScheme" #-}
 scheme :: URI -> String
-scheme = orNull init . uriScheme
+scheme = orNull (maybe (error "init: empty list") NE.init . NE.nonEmpty) . uriScheme
 
 runShowS :: ShowS -> String
 runShowS s = s ""
@@ -1457,11 +1458,11 @@ path = uriPath
 
 {-# DEPRECATED query "use uriQuery, and note changed functionality" #-}
 query :: URI -> String
-query = orNull tail . uriQuery
+query = orNull (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) . uriQuery
 
 {-# DEPRECATED fragment "use uriFragment, and note changed functionality" #-}
 fragment :: URI -> String
-fragment = orNull tail . uriFragment
+fragment = orNull (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) . uriFragment
 
 orNull :: ([a]->[a]) -> [a] -> [a]
 orNull _ [] = []

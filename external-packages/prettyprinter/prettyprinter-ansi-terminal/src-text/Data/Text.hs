@@ -7,14 +7,15 @@
 
 module Data.Text where
 
-import Prelude hiding (head, length, null, replicate)
+import Prelude hiding (length, null, replicate)
+import qualified Data.List.NonEmpty as NE
 import qualified Data.Char
 import qualified Data.List
 
 type Text = String
 cons = (:)
 dropWhileEnd = Data.List.dropWhileEnd
-head = Data.List.head
+head = (maybe (error "head: empty list") NE.head . NE.nonEmpty)
 intercalate = Data.List.intercalate
 length = Data.List.length :: [Char] -> Int
 lines = Data.List.lines

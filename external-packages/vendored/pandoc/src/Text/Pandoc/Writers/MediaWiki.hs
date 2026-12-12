@@ -15,8 +15,8 @@ MediaWiki:  <http://www.mediawiki.org/wiki/MediaWiki>
 module Text.Pandoc.Writers.MediaWiki ( writeMediaWiki, highlightingLangs ) where
 import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (all, any, concatMap, elem, filter, init, lookup, map,
+import Prelude (fromInteger, error)
+import Data.List (all, any, concatMap, elem, filter, lookup, map,
                   null)
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Tuple (fst, snd)
@@ -49,6 +49,7 @@ import Text.Pandoc.Templates (renderTemplate)
 import qualified Text.Pandoc.Writers.AnnotatedTable as Ann
 import Text.Pandoc.Writers.Shared
 import Text.Pandoc.XML (escapeStringForXML)
+import qualified Data.List.NonEmpty as NE
 
 data WriterState = WriterState {
     stNotes   :: Bool            -- True if there are notes
@@ -276,7 +277,7 @@ definitionListItemToMediaWiki (label, items) = do
      else do
        marker <- asks listLevel
        return $ literal (T.pack marker) <> space <> chomp labelText <> cr <>
-           vcat (map (\d -> literal (T.pack (init marker)) <> literal ": " <> chomp d) contents)
+           vcat (map (\d -> literal (T.pack (maybe (error "init: empty list") NE.init (NE.nonEmpty marker))) <> literal ": " <> chomp d) contents)
 
 -- | True if the list can be handled by simple wiki markup, False if HTML tags will be needed.
 isSimpleList :: Block -> Bool

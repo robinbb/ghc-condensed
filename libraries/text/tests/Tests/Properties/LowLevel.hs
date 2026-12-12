@@ -15,7 +15,7 @@ module Tests.Properties.LowLevel (testLowLevel) where
 
 import Data.String (fromString)
 
-import Prelude hiding (head, tail)
+import Prelude
 import Control.Applicative ((<$>), pure)
 import Control.Exception as E (SomeException, catch, evaluate)
 import Data.Functor.Identity (Identity(..))

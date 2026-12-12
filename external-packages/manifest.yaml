@@ -25,16 +25,24 @@ packages:
     tag: v2.3.2.0
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the continuation kinds of
-    Data.Aeson.Types.Internal.Parser and the phantom tag of Data.Aeson.Encoding.Internal.Encoding'
-    are pinned to Type; generalised, the former made the newtype constructor existential
-    and the latter left the test suite's generated encoders ambiguous; the two
-    mdo parsers of the MonadFix unit test tie their knots with mfix, since this
-    compiler has no recursive do-notation. Later hunk: the test suite's roundTripOmit
-    gives its where-bound omittedField the type Maybe a, since it generalised
-    into ambiguity without the monomorphism restriction, which this compiler no
-    longer has
-    Later hunk: a record selector applied where it may fail is an error in this compiler, so Data.Aeson.TH and Data.Aeson.Types.FromJSON take the tag field name of a TaggedObject encoding through a local tagFieldName' written out with an error alternative; the cabal, libtests and PureScript copies carry the same edit
+    deliberate exception to the no-modification rule: the continuation kinds
+    of Data.Aeson.Types.Internal.Parser and the phantom tag of
+    Data.Aeson.Encoding.Internal.Encoding' are pinned to Type; generalised,
+    the former made the newtype constructor existential and the latter left
+    the test suite's generated encoders ambiguous; the two mdo parsers of
+    the MonadFix unit test tie their knots with mfix, since this compiler
+    has no recursive do-notation. Later hunk: the test suite's roundTripOmit
+    gives its where-bound omittedField the type Maybe a, since it
+    generalised into ambiguity without the monomorphism restriction, which
+    this compiler no longer has Later hunk: a record selector applied where
+    it may fail is an error in this compiler, so Data.Aeson.TH and
+    Data.Aeson.Types.FromJSON take the tag field name of a TaggedObject
+    encoding through a local tagFieldName' written out with an error
+    alternative; the cabal, libtests and PureScript copies carry the same
+    edit Later hunk: copies of it under projects/*/vendored/: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: algebraic-graphs
   version: '0.8'
   tier: 1
@@ -51,6 +59,9 @@ packages:
     dots (f.g, (.f)) of one file take spaces, since this compiler rejects a
     prefix or tight infix dot outside OverloadedRecordDot. Later hunk: the
     cabal file loses -Wincomplete-uni-patterns, a flag this compiler lacks
+    Later hunk: this compiler's base has no head, tail, init or last, so
+    their uses are written with Data.List.NonEmpty through nonEmpty, the
+    error written out, and the flags go with the category.
 - name: ansi-terminal
   version: 1.1.5
   tier: 1
@@ -124,7 +135,15 @@ packages:
     tests/QC/IPv6/Internal.hs drops its unused tok1. Later hunk: a pattern
     match that can fail is an error in this compiler, so the case on
     readText in tests/QC/IPv6/Internal.hs gets a catch-all alternative.
-    Later hunk: an unused package is an error in this compiler, so the library loses array, containers, ghc-prim, transformers, which no module of it imports; the test-suite 'attoparsec-tests' loses array, deepseq, scientific, transformers, which no module of it imports; the cabal, libtests, PureScript copies carry the same edit
+    Later hunk: an unused package is an error in this compiler, so the
+    library loses array, containers, ghc-prim, transformers, which no module
+    of it imports; the test-suite 'attoparsec-tests' loses array, deepseq,
+    scientific, transformers, which no module of it imports; the cabal,
+    libtests, PureScript copies carry the same edit Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: base-compat
   version: 0.15.0
   tier: 1
@@ -136,8 +155,22 @@ packages:
     tag: 0.15.0
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses ghc-prim, whose version macros alone its sources used (resolved for ghc-prim-0.14.0 in src/Data/Tuple/Compat.hs); the cabal, libtests, PureScript copies carry the same edit.
-    Later hunk: a duplicate export is an error in this compiler, so 32 Compat modules lose the explicit export of the 83 names their `module Base` re-export already exports from base-4.23, and the cabal file its -Wno-duplicate-exports; a dodgy export is an error too, so the 65 Repl modules lose their -Wno-dodgy-exports pragma (none of them exports nothing) and mk-repl-modules/MkReplModules.hs no longer writes it; the cabal (0.13.1: 81 names in 31 modules), libtests (0.14.1) and PureScript (0.15.0) copies carry the same edits
+    deliberate exception to the no-modification rule: an unused package is
+    an error in this compiler, so the library loses ghc-prim, whose version
+    macros alone its sources used (resolved for ghc-prim-0.14.0 in
+    src/Data/Tuple/Compat.hs); the cabal, libtests, PureScript copies carry
+    the same edit. Later hunk: a duplicate export is an error in this
+    compiler, so 32 Compat modules lose the explicit export of the 83 names
+    their `module Base` re-export already exports from base-4.23, and the
+    cabal file its -Wno-duplicate-exports; a dodgy export is an error too,
+    so the 65 Repl modules lose their -Wno-dodgy-exports pragma (none of
+    them exports nothing) and mk-repl-modules/MkReplModules.hs no longer
+    writes it; the cabal (0.13.1: 81 names in 31 modules), libtests (0.14.1)
+    and PureScript (0.15.0) copies carry the same edits Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category; Prelude.Compat no
+    longer re-exports the four (also its copies under projects/*/vendored/).
 - name: base-orphans
   version: 0.9.4
   tier: 1
@@ -168,6 +201,11 @@ packages:
     sdist: base64-bytestring-1.2.1.0
   note: no tag for 1.2.1.0 in https://github.com/haskell/base64-bytestring.git
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: bifunctors
   version: 5.6.3
   tier: 1
@@ -213,6 +251,11 @@ packages:
     git: https://github.com/blaze-builder/blaze-builder.git
     tag: v0.4.4.1
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: blaze-html
   version: 0.9.2.0
   tier: 1
@@ -223,6 +266,11 @@ packages:
     git: https://github.com/jaspervdj/blaze-html.git
     tag: v0.9.2.0
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: blaze-markup
   version: 0.8.3.0
   tier: 1
@@ -234,14 +282,18 @@ packages:
     tag: v0.8.3.0
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the test suite's Util imports
-    Blaze.ByteString.Builder.Char.Utf8 qualified and names its fromString so,
-    since the syntax is now rebindable and the module has OverloadedStrings: the
-    monomorphic fromString beside the class method made every string literal ambiguous.
-    Later hunk: the one tight or prefix dot (f.g, (.f)) of one file takes
-    spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot.
-    Later hunk: an unused package is an error in this compiler, so the test-suite 'blaze-markup-tests' loses containers, which no module of it imports
+    deliberate exception to the no-modification rule: the test suite's Util
+    imports Blaze.ByteString.Builder.Char.Utf8 qualified and names its
+    fromString so, since the syntax is now rebindable and the module has
+    OverloadedStrings: the monomorphic fromString beside the class method
+    made every string literal ambiguous. Later hunk: the one tight or prefix
+    dot (f.g, (.f)) of one file takes spaces, since this compiler rejects a
+    prefix or tight infix dot outside OverloadedRecordDot. Later hunk: an
+    unused package is an error in this compiler, so the test-suite
+    'blaze-markup-tests' loses containers, which no module of it imports
+    Later hunk: this compiler's base has no head, tail, init or last, so
+    their uses are written with Data.List.NonEmpty through nonEmpty, the
+    error written out, and the -Wno-x-partial flags go with the category.
 - name: boring
   version: 0.2.2.1
   tier: 1
@@ -322,7 +374,11 @@ packages:
     libtests copy carries the same edit. Later hunk: a pattern binding or a
     lambda whose pattern can fail is an error in this compiler, so the
     matches of Test/ChasingBottoms/ApproxShow.hs get an error alternative;
-    the libtests copy carries the same edit
+    the libtests copy carries the same edit Later hunk: this compiler's base
+    has no head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    -Wno-x-partial flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: clock
   version: 0.8.4
   tier: 1
@@ -459,7 +515,10 @@ packages:
   patched: >-
     an unused local binding is an error in this compiler, so the two
     LiquidHaskell lemma bindings of Data.Algorithm.DiffContext are spelt
-    _lemma
+    _lemma Later hunk: copies of it under projects/*/vendored/: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: directory-tests
   version: 1.3.10.1
   tier: 1
@@ -497,7 +556,11 @@ packages:
     are guarded by #if !MIN_VERSION_QuickCheck(2,19,0), since QuickCheck
     2.19 provides them. Later hunk: the cabal file loses
     -Wincomplete-uni-patterns, a flag this compiler lacks; the cabal,
-    libtests, PureScript copies carry the same edit
+    libtests, PureScript copies carry the same edit Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: enclosed-exceptions
   version: 1.0.3
   tier: 1
@@ -537,9 +600,18 @@ packages:
     prefix dot (f.g, (.f)) of one file takes spaces, since this compiler
     rejects a prefix or tight infix dot outside OverloadedRecordDot. Later
     hunk: a pattern match that can fail is an error in this compiler, so
-    Data.List.Extra's split and headErr get a catch-all equation.
-    Later hunk: an unused package is an error in this compiler, so the test-suite 'extra-test' loses directory, unix, which no module of it imports.
-    Later hunk: a duplicate export is an error in this compiler, so four modules lose the explicit export of the names their `module` re-export already exports from base-4.23 (Data.List.Extra's (!?), unsnoc, compareLength, nubOrd and nubOrdBy; Data.List.NonEmpty.Extra's sortOn, nubOrd, nubOrdBy and compareLength; Data.Either.Extra's fromLeft and fromRight; System.IO.Extra's readFile') and their -fno-warn-duplicate-exports pragmas
+    Data.List.Extra's split and headErr get a catch-all equation. Later
+    hunk: an unused package is an error in this compiler, so the test-suite
+    'extra-test' loses directory, unix, which no module of it imports. Later
+    hunk: a duplicate export is an error in this compiler, so four modules
+    lose the explicit export of the names their `module` re-export already
+    exports from base-4.23 (Data.List.Extra's (!?), unsnoc, compareLength,
+    nubOrd and nubOrdBy; Data.List.NonEmpty.Extra's sortOn, nubOrd, nubOrdBy
+    and compareLength; Data.Either.Extra's fromLeft and fromRight;
+    System.IO.Extra's readFile') and their -fno-warn-duplicate-exports
+    pragmas Later hunk: this compiler's base has no head, tail, init or
+    last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the flags go with the category.
 - name: fgl
   version: 5.8.3.1
   tier: 1
@@ -553,7 +625,10 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the 8 tight or prefix
     dots (f.g, (.f)) of 5 files take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot
+    prefix or tight infix dot outside OverloadedRecordDot Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: file-embed
   version: 0.0.16.0
   tier: 1
@@ -603,7 +678,10 @@ packages:
   tests: false
   patched: >-
     a pattern match that can fail is an error in this compiler, so the local
-    f of System.FilePattern.Core gets a catch-all alternative
+    f of System.FilePattern.Core gets a catch-all alternative Later hunk:
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: free
   version: '5.2'
   tier: 1
@@ -614,6 +692,11 @@ packages:
     git: https://github.com/ekmett/free.git
     tag: v5.2
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: generic-deriving
   version: 1.14.7
   tier: 1
@@ -625,12 +708,16 @@ packages:
     tag: 1.14.7
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: in the test suite, kind
-    annotations written with * are spelt Type, since this compiler no longer reads
-    * as a kind. Later hunk, in the library: Generics.Deriving.Enum.toEnumDefault
-    gives its let-bound enumeration the type [Rep a ()], since it generalised
-    into ambiguity without the monomorphism restriction, which this compiler no
-    longer has
+    deliberate exception to the no-modification rule: in the test suite,
+    kind annotations written with * are spelt Type, since this compiler no
+    longer reads * as a kind. Later hunk, in the library:
+    Generics.Deriving.Enum.toEnumDefault gives its let-bound enumeration the
+    type [Rep a ()], since it generalised into ambiguity without the
+    monomorphism restriction, which this compiler no longer has Later hunk:
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: generic-lens
   version: 2.3.0.0
   tier: 1
@@ -754,11 +841,19 @@ packages:
     the class method not being exported. Later hunk: a pattern binding or a
     lambda whose pattern can fail is an error in this compiler, so the
     matches of src/Happstack/Server/Internal/Handler.hs,
-    tests/Happstack/Server/Tests.hs get an error alternative
-    Later hunk: a record selector applied where it may fail is an error in this compiler, so Happstack.Server.Internal.Types, Happstack.Server.Validation and the test suite write rsBody (and the tests sfFilePath) out as primed total functions with an error alternative for the other kind of response, and the ten sites use them (where-bound in Validation, which has no export list and is re-exported by Happstack.Server, where it clashed with happstack-fastcgi's own)
-    Later hunk: a record update that may fail is an error in this
-    compiler, so Happstack.Server.Response.noContent updates a response
-    after matching Response (a SendFile has no body).
+    tests/Happstack/Server/Tests.hs get an error alternative Later hunk: a
+    record selector applied where it may fail is an error in this compiler,
+    so Happstack.Server.Internal.Types, Happstack.Server.Validation and the
+    test suite write rsBody (and the tests sfFilePath) out as primed total
+    functions with an error alternative for the other kind of response, and
+    the ten sites use them (where-bound in Validation, which has no export
+    list and is re-exported by Happstack.Server, where it clashed with
+    happstack-fastcgi's own) Later hunk: a record update that may fail is an
+    error in this compiler, so Happstack.Server.Response.noContent updates a
+    response after matching Response (a SendFile has no body). Later hunk:
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: happstack-static-routing
   version: 0.7.0.1
   tier: 1
@@ -781,7 +876,12 @@ packages:
   tests: false
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
-    lacks; the cabal, libtests, PureScript copies carry the same edit
+    lacks; the cabal, libtests, PureScript copies carry the same edit Later
+    hunk: this compiler's base has no head, tail, init or last, so their
+    uses are written with Data.List.NonEmpty through nonEmpty, the error
+    written out, and the flags go with the category; the
+    checked-in parsers carry the edited template text (also its copies under
+    projects/*/vendored/).
   reason: >-
     the Makefile harness runs the happy found on PATH, which is the Nix shell's
     2.1.7 rather than the built 2.2, so its golden outputs cannot match; not this
@@ -827,7 +927,14 @@ packages:
     frontend/src/Happy/Frontend/Parser.hs,
     tabular/src/Happy/Tabular/LALR.lhs get an error alternative; the cabal
     file loses -Wincomplete-uni-patterns, a flag this compiler lacks; the
-    cabal, libtests, PureScript copies carry the same edit
+    cabal, libtests, PureScript copies carry the same edit Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category; HappyTemplate.hs
+    matches the catch frames instead of taking their head and tail, the
+    generated happyReport drops the token with drop 1 (ProduceCode.lhs), and
+    the checked-in frontend parsers carry the same template text (also its
+    copies under projects/*/vendored/).
 - name: hashable
   version: 1.5.1.0
   tier: 1
@@ -868,7 +975,10 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the 5 tight or prefix
     dots (f.g, (.f)) of 4 files take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot
+    prefix or tight infix dot outside OverloadedRecordDot Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: haskell-src-exts
   version: 1.24.0
   tier: 1
@@ -893,8 +1003,14 @@ packages:
     actions of InternalParser.ly that bind a token's payload with `let Loc l
     (Con x) = $n` and the role rule's `let (VarId v) = unLoc $1` match it
     through a case with an error alternative, since the generated parser is
-    compiled under -w and a pattern binding that can fail is an error.
-    Later hunk: an unused package is an error in this compiler, so the library loses ghc-prim, which no module of it imports; the test-suite 'test' loses containers, directory, which no module of it imports
+    compiled under -w and a pattern binding that can fail is an error. Later
+    hunk: an unused package is an error in this compiler, so the library
+    loses ghc-prim, which no module of it imports; the test-suite 'test'
+    loses containers, directory, which no module of it imports Later hunk:
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category; the grammar
+    InternalParser.ly is edited by hand.
 - name: haskell-src-meta
   version: 0.8.16
   tier: 1
@@ -929,8 +1045,14 @@ packages:
     error in this compiler, so Language.Haskell.Meta.Extensions maps
     Exts.ImpredicativeTypes, whose template-haskell constructor this
     compiler lacks, and template-haskell's Modifiers and
-    LazyFieldAnnotations, which haskell-src-exts lacks, to Nothing.
-    Later hunk: an unused package is an error in this compiler, so the test-suite 'unit' loses pretty, which no module of it imports; the test-suite 'splices' loses template-haskell, whose version macros alone its sources used (resolved for template-haskell-2.25.0.0 in tests/Splices.hs)
+    LazyFieldAnnotations, which haskell-src-exts lacks, to Nothing. Later
+    hunk: an unused package is an error in this compiler, so the test-suite
+    'unit' loses pretty, which no module of it imports; the test-suite
+    'splices' loses template-haskell, whose version macros alone its sources
+    used (resolved for template-haskell-2.25.0.0 in tests/Splices.hs) Later
+    hunk: this compiler's base has no head, tail, init or last, so their
+    uses are written with Data.List.NonEmpty through nonEmpty, the error
+    written out, and the flags go with the category.
 - name: heaps
   version: 0.4.1
   tier: 1
@@ -984,6 +1106,11 @@ packages:
     git: https://github.com/haskell/hsc2hs.git
     tag: v0.68.10
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: hsc2hs-tests
   version: 0.68.10
   tier: 1
@@ -1008,6 +1135,10 @@ packages:
     git: https://github.com/haskell-hvr/hslogger.git
     tag: v1.3.2.0
   tests: true
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: hslua
   version: 2.5.0
   tier: 1
@@ -1047,7 +1178,9 @@ packages:
   tests: false
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
-    lacks
+    lacks Later hunk: this compiler's base has no head, tail, init or last,
+    so their uses are written with Data.List.NonEmpty through nonEmpty, the
+    error written out, and the -Wno-x-partial flags go with the category.
 - name: hslua-core
   version: 2.3.2.1
   tier: 1
@@ -1130,8 +1263,12 @@ packages:
     this module alone, holds string literals that a package with
     OverloadedStrings in its default-extensions resolves through the scope.
     Later hunk: the cabal file loses -Wincomplete-uni-patterns, a flag this
-    compiler lacks.
-    Later hunk: an unused package is an error in this compiler, so the library loses hspec-discover, which no module of it imports; the libtests copy carries the same edit
+    compiler lacks. Later hunk: an unused package is an error in this
+    compiler, so the library loses hspec-discover, which no module of it
+    imports; the libtests copy carries the same edit Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: hspec-contrib
   version: 0.5.2
   tier: 1
@@ -1167,8 +1304,13 @@ packages:
     test/Test/Hspec/Core/QuickCheck/UtilSpec.hs,
     vendor/Data/Algorithm/Diff.hs get an error alternative; the cabal file
     loses -Wincomplete-uni-patterns, a flag this compiler lacks; the
-    libtests copy carries the same edit.
-    Later hunk: an unused package is an error in this compiler, so the library loses time, which no module of it imports; the libtests copy carries the same edit
+    libtests copy carries the same edit. Later hunk: an unused package is an
+    error in this compiler, so the library loses time, which no module of it
+    imports; the libtests copy carries the same edit Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: hspec-discover
   version: 2.11.18
   tier: 1
@@ -1183,8 +1325,14 @@ packages:
     a pattern binding or a lambda whose pattern can fail is an error in this
     compiler, so the matches of src/Test/Hspec/Discover/Run.hs get an error
     alternative; the cabal file loses -Wincomplete-uni-patterns, a flag this
-    compiler lacks; the libtests copy carries the same edit.
-    Later hunk: an unused package is an error in this compiler, so the executable 'hspec-discover' loses directory, filepath, which no module of it imports; the libtests copy carries the same edit
+    compiler lacks; the libtests copy carries the same edit. Later hunk: an
+    unused package is an error in this compiler, so the executable
+    'hspec-discover' loses directory, filepath, which no module of it
+    imports; the libtests copy carries the same edit Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: hspec-expectations
   version: 0.8.4
   tier: 1
@@ -1218,7 +1366,10 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the 2 tight or prefix
     dots (f.g, (.f)) of one file take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot
+    prefix or tight infix dot outside OverloadedRecordDot Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: HUnit
   version: 1.6.2.0
   tier: 1
@@ -1230,7 +1381,13 @@ packages:
     tag: 1.6.2.0
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the test-suite 'tests' loses call-stack, deepseq, filepath, which no module of it imports
+    deliberate exception to the no-modification rule: an unused package is
+    an error in this compiler, so the test-suite 'tests' loses call-stack,
+    deepseq, filepath, which no module of it imports Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: indexed-traversable
   version: 0.1.5
   tier: 1
@@ -1296,6 +1453,10 @@ packages:
     git: https://github.com/ndmitchell/js-dgtable.git
     tag: v0.5.2
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: js-flot
   version: 0.8.3
   tier: 1
@@ -1316,6 +1477,10 @@ packages:
     git: https://github.com/ndmitchell/js-jquery.git
     tag: v3.7.1
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: kan-extensions
   version: 5.2.8
   tier: 1
@@ -1341,17 +1506,24 @@ packages:
     tag: v5.3.6
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: handlerCatchIO in Control.Lens.Internal.Exception
-    declares its monad parameter at kind Type -> Type, since Control.Monad.Catch.Handler
-    is now kind-polymorphic and no longer fixes it; the templates test suite gives
-    T917GadtOne and T917GadtTwo standalone kind signatures, their complete user-supplied
-    kinds no longer being detected; Language.Haskell.TH.Lens drops the _MDoE and
-    _RecS prisms and gives _DoE the one-field DoE, since template-haskell lost
-    those constructors and DoE's module qualifier with this compiler.
-    Later hunk: the 100 tight or prefix dots (f.g, (.f)) of 10 files take
-    spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot.
-    Later hunk: an unused package is an error in this compiler, so the test-suite 'doctests' loses deepseq, simple-reflect, which no module of it imports; the test-suite 'properties' loses transformers, which no module of it imports
+    deliberate exception to the no-modification rule: handlerCatchIO in
+    Control.Lens.Internal.Exception declares its monad parameter at kind
+    Type -> Type, since Control.Monad.Catch.Handler is now kind-polymorphic
+    and no longer fixes it; the templates test suite gives T917GadtOne and
+    T917GadtTwo standalone kind signatures, their complete user-supplied
+    kinds no longer being detected; Language.Haskell.TH.Lens drops the _MDoE
+    and _RecS prisms and gives _DoE the one-field DoE, since
+    template-haskell lost those constructors and DoE's module qualifier with
+    this compiler. Later hunk: the 100 tight or prefix dots (f.g, (.f)) of
+    10 files take spaces, since this compiler rejects a prefix or tight
+    infix dot outside OverloadedRecordDot. Later hunk: an unused package is
+    an error in this compiler, so the test-suite 'doctests' loses deepseq,
+    simple-reflect, which no module of it imports; the test-suite
+    'properties' loses transformers, which no module of it imports Later
+    hunk: this compiler's base has no head, tail, init or last, so their
+    uses are written with Data.List.NonEmpty through nonEmpty, the error
+    written out, and the flags go with the category (also its
+    copies under projects/*/vendored/).
 - name: lifted-async
   version: 0.11.0
   tier: 1
@@ -1373,10 +1545,14 @@ packages:
     tag: 0.2.3.12
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: two do blocks that began
-    at the indentation of their enclosing block are indented further, as the Haskell
-    2010 layout rule requires; the package is Haskell 98, whose NondecreasingIndentation
-    this compiler no longer has
+    deliberate exception to the no-modification rule: two do blocks that
+    began at the indentation of their enclosing block are indented further,
+    as the Haskell 2010 layout rule requires; the package is Haskell 98,
+    whose NondecreasingIndentation this compiler no longer has Later hunk:
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: list-tries
   version: 0.6.7.1
   tier: 1
@@ -1390,7 +1566,10 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the 39 tight or prefix
     dots (f.g, (.f)) of 6 files take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot
+    prefix or tight infix dot outside OverloadedRecordDot Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: logict
   version: 0.8.2.0
   tier: 1
@@ -1429,12 +1608,16 @@ packages:
     git: https://github.com/mrkkrp/megaparsec.git
     tag: 9.8.3
   patched: >-
-    deliberate exception to the no-modification rule: the abstract ParseError
-    and Reply in the hs-boot files of Text.Megaparsec.Error and .Internal get
-    the kinds of their definitions, since an abstract declaration is now generalised.
-    Later hunk: Text.Megaparsec.Debug's dbg gives its let-bound logger and stream
-    slicer the instance's stream type, since they generalised into Token s ambiguity
-    without the monomorphism restriction, which this compiler no longer has
+    deliberate exception to the no-modification rule: the abstract
+    ParseError and Reply in the hs-boot files of Text.Megaparsec.Error and
+    .Internal get the kinds of their definitions, since an abstract
+    declaration is now generalised. Later hunk: Text.Megaparsec.Debug's dbg
+    gives its let-bound logger and stream slicer the instance's stream type,
+    since they generalised into Token s ambiguity without the monomorphism
+    restriction, which this compiler no longer has Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
   tests: false
 - name: monad-control
   version: 1.0.3.1
@@ -1490,6 +1673,10 @@ packages:
   patched: >-
     a pattern binding or a lambda whose pattern can fail is an error in this
     compiler, so the matches of tests/uri001.hs get an error alternative
+    Later hunk: this compiler's base has no head, tail, init or last, so
+    their uses are written with Data.List.NonEmpty through nonEmpty, the
+    error written out, and the flags go with the category
+    (also its copies under projects/*/vendored/).
 - name: nothunks
   version: 0.3.2
   tier: 1
@@ -1566,7 +1753,10 @@ packages:
     and option (tests/test.hs) lose their hiding clauses, Data.Semigroup
     exporting neither name. Later hunk: a pattern binding or a lambda whose
     pattern can fail is an error in this compiler, so the matches of
-    tests/test.hs get an error alternative
+    tests/test.hs get an error alternative Later hunk: this compiler's base
+    has no head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category (also its copies under projects/*/vendored/).
 - name: os-string-tests
   version: 2.0.8
   tier: 1
@@ -1618,6 +1808,10 @@ packages:
     git: https://github.com/mrkkrp/parser-combinators.git
     tag: 1.3.1
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: pretty-show
   version: '1.10'
   tier: 1
@@ -1661,6 +1855,11 @@ packages:
     git: https://github.com/quchen/prettyprinter.git
     tag: v1.7.2
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: prettyprinter-ansi-terminal
   version: 1.1.4
   tier: 1
@@ -1671,6 +1870,11 @@ packages:
     git: https://github.com/quchen/prettyprinter.git
     tag: ansi-terminal-v1.1.4
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: primitive
   version: 0.9.1.0
   tier: 1
@@ -1732,8 +1936,14 @@ packages:
     used. Later hunk: a pattern match that can fail is an error in this
     compiler, so Test.QuickCheck.All's infoType and
     Test.QuickCheck.Arbitrary's ilog2 get a catch-all equation; the cabal,
-    libtests and PureScript copies carry the same edit
-    Later hunk: a record selector applied where it may fail is an error in this compiler, so Test.QuickCheck.Features binds the failing labels and classes in the Failure alternative that uses them; the cabal, libtests and PureScript copies carry the same edit
+    libtests and PureScript copies carry the same edit Later hunk: a record
+    selector applied where it may fail is an error in this compiler, so
+    Test.QuickCheck.Features binds the failing labels and classes in the
+    Failure alternative that uses them; the cabal, libtests and PureScript
+    copies carry the same edit Later hunk: this compiler's base has no head,
+    tail, init or last, so their uses are written with Data.List.NonEmpty
+    through nonEmpty, the error written out, and the flags go with the
+    category (also its copies under projects/*/vendored/).
   reason: test suite test-quickcheck-instances needs hint
 - name: quickcheck-classes-base
   version: 0.6.2.0
@@ -1790,7 +2000,11 @@ packages:
   tests: false
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
-    lacks; the cabal, libtests, PureScript copies carry the same edit
+    lacks; the cabal, libtests, PureScript copies carry the same edit Later
+    hunk: this compiler's base has no head, tail, init or last, so their
+    uses are written with Data.List.NonEmpty through nonEmpty, the error
+    written out, and the -Wno-x-partial flags go with the category (also its
+    copies under projects/*/vendored/).
   reason: >-
     test suite spec creates a dependency cycle: it needs tasty-smallcheck and
     tasty, tasty needs optparse-applicative, whose tests need QuickCheck, which
@@ -1866,8 +2080,14 @@ packages:
     lib/Text/Regex/TDFA/NewDFA/Engine.hs,
     lib/Text/Regex/TDFA/NewDFA/Engine_FA.hs, lib/Text/Regex/TDFA/Pattern.hs,
     test/Main.hs get an error alternative; the cabal, PureScript copies
-    carry the same edit
-    Later hunk: a record selector applied where it may fail is an error in this compiler, so Text.Regex.TDFA.TNFA's acceptTrans takes the pattern's index through a case over the simple patterns with an error alternative; the cabal and PureScript copies carry the same edit
+    carry the same edit Later hunk: a record selector applied where it may
+    fail is an error in this compiler, so Text.Regex.TDFA.TNFA's acceptTrans
+    takes the pattern's index through a case over the simple patterns with
+    an error alternative; the cabal and PureScript copies carry the same
+    edit Later hunk: this compiler's base has no head, tail, init or last,
+    so their uses are written with Data.List.NonEmpty through nonEmpty, the
+    error written out, and the flags go with the category
+    (also its copies under projects/*/vendored/).
 - name: safe
   version: 0.3.21
   tier: 1
@@ -1879,10 +2099,13 @@ packages:
     tag: v0.3.21
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Safe.toEnumMay gives its
-    let-bound r the result type: the bounds compared against it generalised into
-    ambiguity without the monomorphism restriction, which this compiler no longer
-    has
+    deliberate exception to the no-modification rule: Safe.toEnumMay gives
+    its let-bound r the result type: the bounds compared against it
+    generalised into ambiguity without the monomorphism restriction, which
+    this compiler no longer has Later hunk: this compiler's base has no
+    head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category (also its copies under projects/*/vendored/).
 - name: scientific
   version: 0.3.10.0
   tier: 1
@@ -1894,11 +2117,15 @@ packages:
     tag: v0.3.10.0
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: Data.Text.Lazy.Builder.Scientific
-    imports Data.Text.Lazy.Builder without its monomorphic fromString, since the
-    syntax is now rebindable and the module has OverloadedStrings: with both in
-    scope every string literal was ambiguous, and the class method gives the same
-    Builder
+    deliberate exception to the no-modification rule:
+    Data.Text.Lazy.Builder.Scientific imports Data.Text.Lazy.Builder without
+    its monomorphic fromString, since the syntax is now rebindable and the
+    module has OverloadedStrings: with both in scope every string literal
+    was ambiguous, and the class method gives the same Builder Later hunk:
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: semaphore-compat-tests
   version: 2.0.1
   tier: 1
@@ -1933,6 +2160,12 @@ packages:
     git: https://github.com/ekmett/semigroupoids.git
     tag: v6.0.2
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category; Data.Functor.Extend
+    composes through Control.Category's (.) (also its copies under
+    projects/*/vendored/).
 - name: sendfile
   version: 0.7.11.6
   tier: 1
@@ -2001,11 +2234,14 @@ packages:
     src/Test/Digest.hs, src/Test/Directory.hs, src/Test/FilePattern.hs,
     src/Test/Files.hs, src/Test/History.hs, src/Test/Random.hs,
     src/Test/Self.hs, src/Test/Type.hs, src/Test/Unicode.hs get an error
-    alternative.
-    Later hunk: a dodgy export is an error in this compiler, so Development/Shake/Internal/Core/Types.hs exports DatabasePoly without (..), its constructor being out of scope there
-    Later hunk: a record update that may fail is an error in this
-    compiler, so the two state lambdas of Development.Shake.Database match
-    Open before updating it.
+    alternative. Later hunk: a dodgy export is an error in this compiler, so
+    Development/Shake/Internal/Core/Types.hs exports DatabasePoly without
+    (..), its constructor being out of scope there Later hunk: a record
+    update that may fail is an error in this compiler, so the two state
+    lambdas of Development.Shake.Database match Open before updating it.
+    Later hunk: this compiler's base has no head, tail, init or last, so
+    their uses are written with Data.List.NonEmpty through nonEmpty, the
+    error written out, and the flags go with the category.
 - name: shakespeare
   version: 2.2.0
   tier: 1
@@ -2038,15 +2274,20 @@ packages:
     pragma, a flag this compiler lacks. Later hunk: a pattern binding or a
     lambda whose pattern can fail is an error in this compiler, so the
     matches of Text/IndentToBrace.hs, Text/Internal/CssCommon.hs,
-    Text/Shakespeare/I18N.hs get an error alternative.
-    Later hunk: an unused package is an error in this compiler, so the library loses ghc-prim, which no module of it imports; the test-suite 'test' loses bytestring, directory, exceptions, ghc-prim, process, time, transformers, which no module of it imports
-    Later hunk: an uninitialised record field is an error in this compiler,
-    so the 21 quoters that gave only quoteExp (20 of the library, the test
-    suite's Quoter.hs) get pattern, type and declaration quoters that call
-    error, defaultShakespeareSettings sets toBuilder, wrap and unwrap to
-    error calls, the fields each language's settings fill, and the two
-    Cassius modules import fromString for the new literals under
-    OverloadedStrings.
+    Text/Shakespeare/I18N.hs get an error alternative. Later hunk: an unused
+    package is an error in this compiler, so the library loses ghc-prim,
+    which no module of it imports; the test-suite 'test' loses bytestring,
+    directory, exceptions, ghc-prim, process, time, transformers, which no
+    module of it imports Later hunk: an uninitialised record field is an
+    error in this compiler, so the 21 quoters that gave only quoteExp (20 of
+    the library, the test suite's Quoter.hs) get pattern, type and
+    declaration quoters that call error, defaultShakespeareSettings sets
+    toBuilder, wrap and unwrap to error calls, the fields each language's
+    settings fill, and the two Cassius modules import fromString for the new
+    literals under OverloadedStrings. Later hunk: this compiler's base has
+    no head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category.
 - name: ShellCheck
   version: 0.11.0
   tier: 1
@@ -2087,9 +2328,23 @@ packages:
     lambda whose pattern can fail is an error in this compiler, so the
     matches of src/ShellCheck/Analytics.hs,
     src/ShellCheck/Checks/Commands.hs, src/ShellCheck/Parser.hs get an error
-    alternative.
-    Later hunk: an unused package is an error in this compiler, so the library loses directory, process, transformers, which no module of it imports; the test-suite 'test-shellcheck' loses Diff, QuickCheck, aeson, array, bytestring, containers, deepseq, directory, fgl, filepath, mtl, parsec, regex-tdfa, transformers, which no module of it imports; the executable 'shellcheck' loses Diff, QuickCheck, aeson, array, bytestring, deepseq, fgl, parsec, regex-tdfa, which no module of it imports
-    Later hunk: a match over -fmax-pmcheck-models is an error in this compiler, so ShellCheck.Checks.ShellSupport's bashism compares the string literals of five patterns in guards, which the checker expanded per character, and its equations are in groups of 15 tried in order, each falling through to the next
+    alternative. Later hunk: an unused package is an error in this compiler,
+    so the library loses directory, process, transformers, which no module
+    of it imports; the test-suite 'test-shellcheck' loses Diff, QuickCheck,
+    aeson, array, bytestring, containers, deepseq, directory, fgl, filepath,
+    mtl, parsec, regex-tdfa, transformers, which no module of it imports;
+    the executable 'shellcheck' loses Diff, QuickCheck, aeson, array,
+    bytestring, deepseq, fgl, parsec, regex-tdfa, which no module of it
+    imports Later hunk: a match over -fmax-pmcheck-models is an error in
+    this compiler, so ShellCheck.Checks.ShellSupport's bashism compares the
+    string literals of five patterns in guards, which the checker expanded
+    per character, and its equations are in groups of 15 tried in order,
+    each falling through to the next Later hunk: this compiler's base has no
+    head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category; Analytics.hs names Prelude.error at the one
+    site inside a function that binds its own error, and ShellSupport.hs
+    imports error, since ShellCheck.Prelude is not a prelude.
 - name: shelly
   version: 1.12.1.1
   tier: 1
@@ -2101,9 +2356,12 @@ packages:
     tag: v1.12.1.1
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: Shelly's where-bound shelly_dir
-    is a FilePath: an overloaded string literal generalised into ambiguity without
-    the monomorphism restriction, which this compiler no longer has
+    deliberate exception to the no-modification rule: Shelly's where-bound
+    shelly_dir is a FilePath: an overloaded string literal generalised into
+    ambiguity without the monomorphism restriction, which this compiler no
+    longer has Later hunk: this compiler's base has no head, tail, init or
+    last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the flags go with the category.
 - name: simple-reflect
   version: 0.3.3
   tier: 1
@@ -2142,6 +2400,10 @@ packages:
     git: https://github.com/haskellari/splitmix.git
     tag: v0.1.3.2
   tests: true
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: StateVar
   version: 1.2.2
   tier: 1
@@ -2198,8 +2460,12 @@ packages:
     the libtests and PureScript copies carry the same edit. Later hunk: a
     pattern match that can fail is an error in this compiler, so seven
     matches in the tests Bits, FreeNames, NestedDatatypes, Polymatch, Tree
-    and Twin get a catch-all.
-    Later hunk: an unused package is an error in this compiler, so the test-suite 'unit-tests' loses mtl, which no module of it imports
+    and Twin get a catch-all. Later hunk: an unused package is an error in
+    this compiler, so the test-suite 'unit-tests' loses mtl, which no module
+    of it imports Later hunk: this compiler's base has no head, tail, init
+    or last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the flags go with the category
+    (also its copies under projects/*/vendored/).
 - name: system-filepath
   version: 0.4.14.1
   tier: 1
@@ -2210,6 +2476,10 @@ packages:
     git: https://github.com/fpco/haskell-filesystem.git
     tag: system-filepath/0.4.14.1
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: tagged
   version: '0.9'
   tier: 1
@@ -2354,8 +2624,12 @@ packages:
   note: no tag for 0.8.2.3 in https://github.com/haskell/test-framework.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: a do block in runImprovingIO
-    is indented one step further, since this compiler has no NondecreasingIndentation
+    deliberate exception to the no-modification rule: a do block in
+    runImprovingIO is indented one step further, since this compiler has no
+    NondecreasingIndentation Later hunk: copies of it under
+    projects/*/vendored/: this compiler's base has no head, tail, init or
+    last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the flags go with the category.
 - name: text-iso8601
   version: 0.2.0.0
   tier: 1
@@ -2521,7 +2795,15 @@ packages:
   note: no tag for 1.9.9 in https://github.com/haskellari/time-compat.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses deepseq, which no module of it imports; the library loses template-haskell, whose version macros alone its sources used (resolved for template-haskell-2.25.0.0 in src/Data/Time/Orphans.hs); the cabal, libtests, PureScript copies carry the same edit
+    deliberate exception to the no-modification rule: an unused package is
+    an error in this compiler, so the library loses deepseq, which no module
+    of it imports; the library loses template-haskell, whose version macros
+    alone its sources used (resolved for template-haskell-2.25.0.0 in
+    src/Data/Time/Orphans.hs); the cabal, libtests, PureScript copies carry
+    the same edit Later hunk: this compiler's base has no head, tail, init
+    or last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the flags go with the category
+    (also its copies under projects/*/vendored/).
 - name: time-tests
   version: '1.15'
   tier: 1
@@ -2635,7 +2917,11 @@ packages:
     a pattern binding or a lambda whose pattern can fail is an error in this
     compiler, so the matches of tests/Properties/HashMapLazy.hs,
     tests/Properties/HashSet.hs get an error alternative; the cabal,
-    libtests, PureScript copies carry the same edit
+    libtests, PureScript copies carry the same edit Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: utf8-string
   version: 1.0.2
   tier: 1
@@ -2646,6 +2932,11 @@ packages:
     git: https://github.com/glguy/utf8-string.git
     tag: v1.0.2
   tests: true
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: uuid-types
   version: 1.0.6.1
   tier: 1
@@ -2666,12 +2957,16 @@ packages:
     git: https://github.com/haskell/vector.git
     tag: vector-0.13.2.0
   patched: >-
-    deliberate exception to the no-modification rule: the phantom state parameter
-    of Data.Vector.Storable.Mutable.MVector is pinned to kind Type, which the
-    MVector class instance requires. Later hunk: the benchmark library's HybCC
-    enumerates indices at Int, since a pattern-bound pair generalised into Unbox
-    ambiguity without the monomorphism restriction, which this compiler no longer
-    has
+    deliberate exception to the no-modification rule: the phantom state
+    parameter of Data.Vector.Storable.Mutable.MVector is pinned to kind
+    Type, which the MVector class instance requires. Later hunk: the
+    benchmark library's HybCC enumerates indices at Int, since a
+    pattern-bound pair generalised into Unbox ambiguity without the
+    monomorphism restriction, which this compiler no longer has Later hunk:
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category (also its copies under
+    projects/*/vendored/).
   tests: false
   reason: >-
     test suite vector-doctest, vector-inspection needs doctest, tasty-inspection-testing
@@ -2744,7 +3039,11 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the 2 tight or prefix
     dots (f.g, (.f)) of one file take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot
+    prefix or tight infix dot outside OverloadedRecordDot Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: zlib
   version: 0.7.1.1
   tier: 1
@@ -2756,9 +3055,13 @@ packages:
     tag: 0.7.1.1
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the test suite's large-chunk
-    length is an Int64, since the where-bound length defaulted into ambiguity
-    without the monomorphism restriction, which this compiler no longer has
+    deliberate exception to the no-modification rule: the test suite's
+    large-chunk length is an Int64, since the where-bound length defaulted
+    into ambiguity without the monomorphism restriction, which this compiler
+    no longer has Later hunk: this compiler's base has no head, tail, init
+    or last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the -Wno-x-partial flags go with
+    the category (also its copies under projects/*/vendored/).
 - name: acid-state
   version: 0.17.0
   tier: 2
@@ -2776,8 +3079,12 @@ packages:
     compiler, so the Prelude imports of Remote.hs and the examples
     Exceptions.hs and RemoveEvent.hs lose their hiding of catch, which
     Prelude does not export. Later hunk: an unused local binding is an error
-    in this compiler, so the test TemplateHaskellSpec drops its unused nameT.
-    Later hunk: an unused package is an error in this compiler, so the test-suite 'examples' loses network, which no module of it imports
+    in this compiler, so the test TemplateHaskellSpec drops its unused
+    nameT. Later hunk: an unused package is an error in this compiler, so
+    the test-suite 'examples' loses network, which no module of it imports
+    Later hunk: this compiler's base has no head, tail, init or last, so
+    their uses are written with Data.List.NonEmpty through nonEmpty, the
+    error written out, and the flags go with the category.
 - name: aeson-pretty
   version: 0.8.11
   tier: 2
@@ -2830,10 +3137,15 @@ packages:
     and -package text only to the tests whose lexer imports them (the
     bytestring and strict-text wrappers, and issue_119), where every test
     got both; and each test suite cleans only its own generated files
-    (clean-basic, clean-debug), since cabal runs the two suites
-    concurrently in the shared tests directory and a clean of everything
-    by one deleted the lexers the other was compiling; PureScript's
-    3.5.4.2 copy carries the same Makefile and drivers
+    (clean-basic, clean-debug), since cabal runs the two suites concurrently
+    in the shared tests directory and a clean of everything by one deleted
+    the lexers the other was compiling; PureScript's 3.5.4.2 copy carries
+    the same Makefile and drivers Later hunk: this compiler's base has no
+    head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category; Scan.x is edited by hand (its LINE pragmas
+    do not place its sites) and the checked-in Parser.hs and Scan.hs copies
+    the same way (also its copies under projects/*/vendored/).
 
 - name: ap-normalize
   version: 0.1.0.1
@@ -2855,6 +3167,10 @@ packages:
     git: https://github.com/kazu-yamamoto/appar.git
     tag: v0.1.8
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: asciidoc
   version: 0.1.1.1
   tier: 2
@@ -2865,6 +3181,10 @@ packages:
     git: https://github.com/jgm/asciidoc-hs.git
     tag: 0.1.1.1
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: asn1-encoding
   version: 0.9.6
   tier: 2
@@ -2878,6 +3198,9 @@ packages:
   patched: >-
     a pattern binding or a lambda whose pattern can fail is an error in this
     compiler, so the matches of Data/ASN1/Prim.hs get an error alternative
+    Later hunk: this compiler's base has no head, tail, init or last, so
+    their uses are written with Data.List.NonEmpty through nonEmpty, the
+    error written out, and the flags go with the category.
 - name: asn1-parse
   version: 0.9.5
   tier: 2
@@ -2920,6 +3243,10 @@ packages:
     git: https://github.com/yesodweb/authenticate.git
     tag: authenticate-1.3.5.2
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: authenticate-oauth
   version: '1.7'
   tier: 2
@@ -3023,8 +3350,16 @@ packages:
     as Type, since this compiler no longer reads * as a kind. Later hunk: an
     unused local binding is an error in this compiler, so the two unused
     unboxed as-pattern binders of Basement.UArray.Mutable are spelt _bytes#
-    and _od#; PureScript's 0.0.16 copy carries the same edit.
-    Later hunk: a dodgy export is an error in this compiler, so Basement/Compat/Semigroup.hs exports ListNonEmpty without (..) where it is a synonym of NonEmpty (base 4.9 and later); PureScript's basement-0.0.16 copy carries the same edit
+    and _od#; PureScript's 0.0.16 copy carries the same edit. Later hunk: a
+    dodgy export is an error in this compiler, so
+    Basement/Compat/Semigroup.hs exports ListNonEmpty without (..) where it
+    is a synonym of NonEmpty (base 4.9 and later); PureScript's
+    basement-0.0.16 copy carries the same edit Later hunk: this compiler's
+    base has no head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    -Wno-x-partial flags go with the category; Basement.Sized.List's unsnoc
+    and init go through nonEmpty with the error written out (also its copies
+    under projects/*/vendored/).
 - name: bimap
   version: 0.5.0
   tier: 2
@@ -3038,7 +3373,10 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the 2 tight or prefix
     dots (f.g, (.f)) of 2 files take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot
+    prefix or tight infix dot outside OverloadedRecordDot Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: binary-orphans
   version: 1.0.6
   tier: 2
@@ -3074,6 +3412,10 @@ packages:
     sdist: boomerang-1.4.9.4
   note: no tag for 1.4.9.4 in https://github.com/Happstack/boomerang.git
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: brick
   version: '3.0'
   tier: 2
@@ -3087,7 +3429,10 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the 116 tight or
     prefix dots (f.g, (.f)) of 16 files take spaces, since this compiler
-    rejects a prefix or tight infix dot outside OverloadedRecordDot
+    rejects a prefix or tight infix dot outside OverloadedRecordDot Later
+    hunk: this compiler's base has no head, tail, init or last, so their
+    uses are written with Data.List.NonEmpty through nonEmpty, the error
+    written out, and the flags go with the category.
 - name: bsb-http-chunked
   version: 0.0.0.4
   tier: 2
@@ -3413,9 +3758,14 @@ packages:
   note: no tag for 0.5.8.3 in https://github.com/GaloisInc/cereal.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: kind annotations written
-    with * are spelt Type, since this compiler no longer reads * as a kind.
-    Later hunk: an unused package is an error in this compiler, so the library loses ghc-prim, which no module of it imports; the libtests copy carries the same edit
+    deliberate exception to the no-modification rule: kind annotations
+    written with * are spelt Type, since this compiler no longer reads * as
+    a kind. Later hunk: an unused package is an error in this compiler, so
+    the library loses ghc-prim, which no module of it imports; the libtests
+    copy carries the same edit Later hunk: this compiler's base has no head,
+    tail, init or last, so their uses are written with Data.List.NonEmpty
+    through nonEmpty, the error written out, and the flags go with the
+    category (also its copies under projects/*/vendored/).
 - name: cgi
   version: 3001.5.2.0
   tier: 2
@@ -3426,6 +3776,10 @@ packages:
     git: https://github.com/cheecheeo/haskell-cgi.git
     tag: 3001.5.2.0
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: charset
   version: 0.3.12
   tier: 2
@@ -3449,7 +3803,10 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the 26 tight or prefix
     dots (f.g, (.f)) of 8 files take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot
+    prefix or tight infix dot outside OverloadedRecordDot Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: citeproc
   version: 0.14.2
   tier: 2
@@ -3462,8 +3819,11 @@ packages:
   tests: true
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
-    lacks.
-    Later hunk: an unused package is an error in this compiler, so the test-suite 'spec' loses mtl, which no module of it imports
+    lacks. Later hunk: an unused package is an error in this compiler, so
+    the test-suite 'spec' loses mtl, which no module of it imports Later
+    hunk: this compiler's base has no head, tail, init or last, so their
+    uses are written with Data.List.NonEmpty through nonEmpty, the error
+    written out, and the flags go with the category.
 - name: clientsession
   version: 0.9.3.0
   tier: 2
@@ -3502,13 +3862,19 @@ packages:
     hunk: a pattern binding or a lambda whose pattern can fail is an error
     in this compiler, so the matches of Data/Generics/Any.hs,
     System/Console/CmdArgs/Implicit/Global.hs,
-    System/Console/CmdArgs/Text.hs get an error alternative
-    Later hunk: a record selector applied where it may fail is an error in this compiler, so System.Console.CmdArgs.Implicit.Local defines and exports the eight Flag_ fields the Implicit modules select as primed total functions with an error alternative for the other constructor, and the 25 sites use them
-    Later hunk: a record update that may fail is an error in this
+    System/Console/CmdArgs/Text.hs get an error alternative Later hunk: a
+    record selector applied where it may fail is an error in this compiler,
+    so System.Console.CmdArgs.Implicit.Local defines and exports the eight
+    Flag_ fields the Implicit modules select as primed total functions with
+    an error alternative for the other constructor, and the 25 sites use
+    them Later hunk: a record update that may fail is an error in this
     compiler, so in Implicit.Local withFlagArg and withFlagFlag match the
     constructor they update and the two flag defaults are Flag_
     applications, and in Implicit.Global assignCommon, changeBuiltin_ and
-    toFlag update a flag after matching Flag_ and wrap builds one.
+    toFlag update a flag after matching Flag_ and wrap builds one. Later
+    hunk: this compiler's base has no head, tail, init or last, so their
+    uses are written with Data.List.NonEmpty through nonEmpty, the error
+    written out, and the flags go with the category.
 - name: commonmark
   version: 0.3.1
   tier: 2
@@ -3520,13 +3886,16 @@ packages:
     tag: 0.3.0.2
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Commonmark.Html fixes the
-    phantom parameter of Html at kind Type, so that IsBlock (Html a) (Html a)
-    stays the more specific instance under PolyKinds, always on in this compiler;
-    commonmark-extensions' tests depend on it. Later hunk: Commonmark.Inlines.unChunks
-    gives its attribute function the type a -> a, since the pattern-bound pair
-    generalised into HasAttributes ambiguity without the monomorphism restriction,
-    which this compiler no longer has
+    deliberate exception to the no-modification rule: Commonmark.Html fixes
+    the phantom parameter of Html at kind Type, so that IsBlock (Html a)
+    (Html a) stays the more specific instance under PolyKinds, always on in
+    this compiler; commonmark-extensions' tests depend on it. Later hunk:
+    Commonmark.Inlines.unChunks gives its attribute function the type a ->
+    a, since the pattern-bound pair generalised into HasAttributes ambiguity
+    without the monomorphism restriction, which this compiler no longer has
+    Later hunk: this compiler's base has no head, tail, init or last, so
+    their uses are written with Data.List.NonEmpty through nonEmpty, the
+    error written out, and the flags go with the category.
 - name: commonmark-extensions
   version: 0.2.7.3
   tier: 2
@@ -3538,10 +3907,13 @@ packages:
     tag: 0.3.0.2
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: Commonmark.Extensions.Footnote
-    defaults its footnote data at (Int, Text), since the pattern-bound pair generalised
-    into Typeable ambiguity without the monomorphism restriction, which this compiler
-    no longer has
+    deliberate exception to the no-modification rule:
+    Commonmark.Extensions.Footnote defaults its footnote data at (Int,
+    Text), since the pattern-bound pair generalised into Typeable ambiguity
+    without the monomorphism restriction, which this compiler no longer has
+    Later hunk: this compiler's base has no head, tail, init or last, so
+    their uses are written with Data.List.NonEmpty through nonEmpty, the
+    error written out, and the flags go with the category.
 - name: commonmark-pandoc
   version: 0.3.0.2
   tier: 2
@@ -3567,7 +3939,12 @@ packages:
   note: no tag for 1.10.21 in https://git.joeyh.name/concurrent-output.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports
+    deliberate exception to the no-modification rule: an unused package is
+    an error in this compiler, so the library loses transformers, which no
+    module of it imports Later hunk: this compiler's base has no head, tail,
+    init or last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the -Wno-x-partial flags go with
+    the category.
 - name: conduit
   version: 1.3.6.1
   tier: 2
@@ -3588,8 +3965,12 @@ packages:
     rejects a prefix or tight infix dot outside OverloadedRecordDot. Later
     hunk: a pattern binding or a lambda whose pattern can fail is an error
     in this compiler, so the matches of test/Data/Conduit/StreamSpec.hs get
-    an error alternative.
-    Later hunk: an unused package is an error in this compiler, so the test-suite 'conduit-test' loses directory, silently, which no module of it imports
+    an error alternative. Later hunk: an unused package is an error in this
+    compiler, so the test-suite 'conduit-test' loses directory, silently,
+    which no module of it imports Later hunk: this compiler's base has no
+    head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category.
 - name: conduit-extra
   version: 1.3.8
   tier: 2
@@ -3611,9 +3992,19 @@ packages:
     Later hunk: a pattern binding or a lambda whose pattern can fail is an
     error in this compiler, so the matches of Data/Conduit/Process.hs,
     test/Data/Conduit/AttoparsecSpec.hs, test/Data/Conduit/TextSpec.hs get
-    an error alternative; the PureScript copy carries the same edit.
-    Later hunk: an unused package is an error in this compiler, so the library loses filepath, process, stm, which no module of it imports; the test-suite 'test' loses process, stm, streaming-commons, transformers-base, which no module of it imports; the PureScript copy carries the same edit
-    Later hunk: a record selector applied where it may fail is an error in this compiler, so the test suite's Data.Conduit.AttoparsecSpec writes errorPosition out as errorPosition' with an error alternative for DivergentParser, and its 14 sites use it
+    an error alternative; the PureScript copy carries the same edit. Later
+    hunk: an unused package is an error in this compiler, so the library
+    loses filepath, process, stm, which no module of it imports; the
+    test-suite 'test' loses process, stm, streaming-commons,
+    transformers-base, which no module of it imports; the PureScript copy
+    carries the same edit Later hunk: a record selector applied where it may
+    fail is an error in this compiler, so the test suite's
+    Data.Conduit.AttoparsecSpec writes errorPosition out as errorPosition'
+    with an error alternative for DivergentParser, and its 14 sites use it
+    Later hunk: this compiler's base has no head, tail, init or last, so
+    their uses are written with Data.List.NonEmpty through nonEmpty, the
+    error written out, and the flags go with the category
+    (also its copies under projects/*/vendored/).
 - name: config-ini
   version: 0.2.7.0
   tier: 2
@@ -3689,8 +4080,15 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the one tight or
     prefix dot (f.g, (.f)) of one file takes spaces, since this compiler
-    rejects a prefix or tight infix dot outside OverloadedRecordDot
-    Later hunk: an instance that leaves out a method is an error in this compiler, so Codec.Encryption.DESAux's Num and Bits, Data.Digest.MD5Aux's Num and Data.LargeWord's Num, Bits, Integral, Real and Enum instances get the methods they left out, each an error call, and the cabal file loses -fno-warn-missing-methods
+    rejects a prefix or tight infix dot outside OverloadedRecordDot Later
+    hunk: an instance that leaves out a method is an error in this compiler,
+    so Codec.Encryption.DESAux's Num and Bits, Data.Digest.MD5Aux's Num and
+    Data.LargeWord's Num, Bits, Integral, Real and Enum instances get the
+    methods they left out, each an error call, and the cabal file loses
+    -fno-warn-missing-methods Later hunk: this compiler's base has no head,
+    tail, init or last, so their uses are written with Data.List.NonEmpty
+    through nonEmpty, the error written out, and the flags go with the
+    category.
 - name: crypto-api
   version: 0.13.3
   tier: 2
@@ -3714,7 +4112,10 @@ packages:
     Crypto.Classes' fromRight, Crypto.Modes' xorend and its two takel and
     Crypto.Util's collect get a catch-all equation. Later hunk: a pattern
     binding or a lambda whose pattern can fail is an error in this compiler,
-    so the matches of Crypto/Classes.hs get an error alternative
+    so the matches of Crypto/Classes.hs get an error alternative Later hunk:
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: crypto-pubkey-types
   version: 0.4.3
   tier: 2
@@ -3726,10 +4127,13 @@ packages:
     tag: crypto-pubkey-types-v0.4.3
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Crypto.Types.PubKey.RSA.toPositive
-    gives its where-bound byte list the type [Word8], since it generalised into
-    Bits ambiguity without the monomorphism restriction, which this compiler no
-    longer has
+    deliberate exception to the no-modification rule:
+    Crypto.Types.PubKey.RSA.toPositive gives its where-bound byte list the
+    type [Word8], since it generalised into Bits ambiguity without the
+    monomorphism restriction, which this compiler no longer has Later hunk:
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: cryptohash-md5
   version: 0.11.101.0
   tier: 2
@@ -3740,6 +4144,10 @@ packages:
     git: https://github.com/haskell-hvr/cryptohash-md5.git
     tag: v0.11.101.0
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: crypton
   version: 2.2.6
   tier: 2
@@ -3779,6 +4187,10 @@ packages:
     git: https://github.com/mpilgrem/crypton-asn1.git
     tag: crypton-asn1-types-v0.4.1
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: crypton-asn1-parse
   version: 0.10.0
   tier: 2
@@ -3843,12 +4255,17 @@ packages:
     no tag for 1.10.1 in https://github.com/kazu-yamamoto/crypton-certificate.git
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: drops the datatype contexts
-    of Data.X509.Signed.Signed and SignedExact, which this compiler no longer
-    accepts. Later hunk: Data.X509.PublicKey.toPositive gives its where-bound
-    byte list the type [Word8], since it generalised into Bits ambiguity without
-    the monomorphism restriction, which this compiler no longer has.
-    Later hunk: an unused package is an error in this compiler, so the library loses containers, crypton-pem, which no module of it imports; the test-suite 'test-x509' loses mtl, which no module of it imports
+    deliberate exception to the no-modification rule: drops the datatype
+    contexts of Data.X509.Signed.Signed and SignedExact, which this compiler
+    no longer accepts. Later hunk: Data.X509.PublicKey.toPositive gives its
+    where-bound byte list the type [Word8], since it generalised into Bits
+    ambiguity without the monomorphism restriction, which this compiler no
+    longer has. Later hunk: an unused package is an error in this compiler,
+    so the library loses containers, crypton-pem, which no module of it
+    imports; the test-suite 'test-x509' loses mtl, which no module of it
+    imports Later hunk: this compiler's base has no head, tail, init or
+    last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the flags go with the category.
 - name: crypton-x509-store
   version: 1.10.0
   tier: 2
@@ -3887,7 +4304,12 @@ packages:
     no tag for 1.10.1 in https://github.com/kazu-yamamoto/crypton-certificate.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses containers, crypton-pem, mtl, which no module of it imports
+    deliberate exception to the no-modification rule: an unused package is
+    an error in this compiler, so the library loses containers, crypton-pem,
+    mtl, which no module of it imports Later hunk: this compiler's base has
+    no head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category.
 - name: cryptonite
   version: '0.30'
   tier: 2
@@ -3914,7 +4336,11 @@ packages:
     binding or a lambda whose pattern can fail is an error in this compiler,
     so the matches of Crypto/Cipher/AESGCMSIV.hs,
     Crypto/Cipher/Twofish/Primitive.hs, Crypto/PubKey/ECC/DH.hs get an error
-    alternative; the PureScript copy carries the same edit
+    alternative; the PureScript copy carries the same edit Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: cryptostore
   version: 0.6.0.0
   tier: 2
@@ -4019,10 +4445,13 @@ packages:
   note: no source repository listed
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Data.Decimal.decimalConvert
-    gives its let-bound conversions the types b and Integer, since they generalised
-    into Integral ambiguity without the monomorphism restriction, which this compiler
-    no longer has
+    deliberate exception to the no-modification rule:
+    Data.Decimal.decimalConvert gives its let-bound conversions the types b
+    and Integer, since they generalised into Integral ambiguity without the
+    monomorphism restriction, which this compiler no longer has Later hunk:
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: digest
   version: 0.0.2.1
   tier: 2
@@ -4056,6 +4485,10 @@ packages:
     git: https://github.com/jberryman/directory-tree.git
     tag: 0.12.1
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: djot
   version: 0.1.4.3
   tier: 2
@@ -4091,6 +4524,10 @@ packages:
     git: https://github.com/docopt/docopt.hs.git
     tag: v0.7.0.8
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: doctemplates
   version: 0.11.1
   tier: 2
@@ -4102,7 +4539,11 @@ packages:
     tag: 0.11.1
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses safe, which no module of it imports
+    deliberate exception to the no-modification rule: an unused package is
+    an error in this compiler, so the library loses safe, which no module of
+    it imports Later hunk: this compiler's base has no head, tail, init or
+    last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the flags go with the category.
 - name: easy-file
   version: 0.2.6
   tier: 2
@@ -4114,7 +4555,13 @@ packages:
   note: no tag for 0.2.6 in https://github.com/kazu-yamamoto/easy-file.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses filepath, which no module of it imports; the PureScript copy carries the same edit
+    deliberate exception to the no-modification rule: an unused package is
+    an error in this compiler, so the library loses filepath, which no
+    module of it imports; the PureScript copy carries the same edit Later
+    hunk: this compiler's base has no head, tail, init or last, so their
+    uses are written with Data.List.NonEmpty through nonEmpty, the error
+    written out, and the flags go with the category (also its
+    copies under projects/*/vendored/).
 - name: ech-config
   version: 0.0.2
   tier: 2
@@ -4125,6 +4572,10 @@ packages:
     git: https://github.com/haskell-tls/hs-tls.git
     tag: tls-2.5.1
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: either
   version: 5.0.3
   tier: 2
@@ -4147,6 +4598,10 @@ packages:
     git: https://github.com/Porges/email-validate-hs.git
     tag: v2.3.2.21
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: emojis
   version: 0.1.6
   tier: 2
@@ -4179,7 +4634,10 @@ packages:
     encode replaces its unused nbase by a wildcard. Later hunk: a pattern
     match that can fail is an error in this compiler, so
     Data.Encoding.BootString's decodeValue and the case of its decode, and
-    the test Tester's test, get a catch-all
+    the test Tester's test, get a catch-all Later hunk: this compiler's base
+    has no head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category.
 - name: entropy
   version: 0.4.1.11
   tier: 2
@@ -4269,7 +4727,11 @@ packages:
     no tag for 1.4.18 in https://github.com/Gabriella439/Haskell-Foldl-Library.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses contravariant, which no module of it imports
+    deliberate exception to the no-modification rule: an unused package is
+    an error in this compiler, so the library loses contravariant, which no
+    module of it imports Later hunk: this compiler's base has no head, tail,
+    init or last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the flags go with the category.
 - name: fsnotify
   version: 0.4.4.0
   tier: 2
@@ -4292,6 +4754,10 @@ packages:
     git: https://github.com/Lysxia/generic-data.git
     tag: 1.1.0.2
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: generics-sop
   version: 0.5.1.4
   tier: 2
@@ -4302,6 +4768,10 @@ packages:
     git: https://github.com/well-typed/generics-sop.git
     tag: generics-sop-0.5.1.4
   tests: true
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: ghc-hs-meta
   version: 0.1.5.0
   tier: 2
@@ -4359,8 +4829,13 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the 11 tight or prefix
     dots (f.g, (.f)) of 3 files take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot.
-    Later hunk: an unused package is an error in this compiler, so the library loses transformers-compat, which no module of it imports; the cabal, libtests, PureScript copies carry the same edit
+    prefix or tight infix dot outside OverloadedRecordDot. Later hunk: an
+    unused package is an error in this compiler, so the library loses
+    transformers-compat, which no module of it imports; the cabal, libtests,
+    PureScript copies carry the same edit Later hunk: this compiler's base
+    has no head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category (also its copies under projects/*/vendored/).
 - name: gridtables
   version: 0.1.1.1
   tier: 2
@@ -4399,9 +4874,13 @@ packages:
   note: vendored on request
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Documentation.Haddock.Parser
-    gives nlList the type Parser [Text], since the where-bound parser generalised
-    without the monomorphism restriction, which this compiler no longer has
+    deliberate exception to the no-modification rule:
+    Documentation.Haddock.Parser gives nlList the type Parser [Text], since
+    the where-bound parser generalised without the monomorphism restriction,
+    which this compiler no longer has Later hunk: this compiler's base has
+    no head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category.
 - name: hakyll
   version: 4.17.0.0
   tier: 2
@@ -4426,10 +4905,14 @@ packages:
     tag: v0.3.3
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Numeric.Half.Internal gives
-    its decoding constants the type Integer and the sign bit the type Int, since
-    they generalised into Bits ambiguity without the monomorphism restriction,
-    which this compiler no longer has
+    deliberate exception to the no-modification rule: Numeric.Half.Internal
+    gives its decoding constants the type Integer and the sign bit the type
+    Int, since they generalised into Bits ambiguity without the monomorphism
+    restriction, which this compiler no longer has Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: happstack
   version: 7.0.2
   tier: 2
@@ -4471,6 +4954,10 @@ packages:
     sdist: happstack-hamlet-7.0.4
   note: 'not a git repository: http://hub.darcs.net/stepcut/happstack/pullrepo'
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: happstack-jmacro
   version: 7.0.12.6
   tier: 2
@@ -4518,11 +5005,16 @@ packages:
   note: no tag for 1.4.2 in https://github.com/gregorycollins/hashtables.git
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: Data.HashTable.ST.Linear.split
-    gives its rehashing function the type (k, v) -> ST s Int, since it generalised
-    into Hashable ambiguity without the monomorphism restriction, which this compiler
-    no longer has.
-    Later hunk: an unused package is an error in this compiler, so the library loses ghc-prim, which no module of it imports; the test-suite 'testsuite' loses ghc-prim, which no module of it imports
+    deliberate exception to the no-modification rule:
+    Data.HashTable.ST.Linear.split gives its rehashing function the type (k,
+    v) -> ST s Int, since it generalised into Hashable ambiguity without the
+    monomorphism restriction, which this compiler no longer has. Later hunk:
+    an unused package is an error in this compiler, so the library loses
+    ghc-prim, which no module of it imports; the test-suite 'testsuite'
+    loses ghc-prim, which no module of it imports Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: haskell-src
   version: 1.0.4.2
   tier: 2
@@ -4557,9 +5049,15 @@ packages:
     since it generalised into Show ambiguity without the monomorphism
     restriction, which this compiler no longer has. Later hunk:
     Hedgehog.Internal.Tree loses -Wno-incomplete-patterns from its pragma, a
-    flag this compiler lacks.
-    Later hunk: an unused package is an error in this compiler, so the test-suite 'test' loses pretty-show, text, which no module of it imports.
-    Later hunk: a duplicate export is an error in this compiler, so Hedgehog/Internal/Prelude.hs loses the explicit export of MonadFail, which its `module Prelude` re-export exports, and its -fno-warn-duplicate-exports pragma
+    flag this compiler lacks. Later hunk: an unused package is an error in
+    this compiler, so the test-suite 'test' loses pretty-show, text, which
+    no module of it imports. Later hunk: a duplicate export is an error in
+    this compiler, so Hedgehog/Internal/Prelude.hs loses the explicit export
+    of MonadFail, which its `module Prelude` re-export exports, and its
+    -fno-warn-duplicate-exports pragma Later hunk: this compiler's base has
+    no head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category.
 - name: heist
   version: 1.1.1.2
   tier: 2
@@ -4570,6 +5068,10 @@ packages:
     git: https://github.com/snapframework/heist.git
     tag: 1.1.1.2
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: hinotify
   version: 0.4.2
   tier: 2
@@ -4581,7 +5083,11 @@ packages:
     tag: 0.4.2
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses bytestring, which no module of it imports
+    deliberate exception to the no-modification rule: an unused package is
+    an error in this compiler, so the library loses bytestring, which no
+    module of it imports Later hunk: this compiler's base has no head, tail,
+    init or last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the flags go with the category.
 - name: hledger
   version: 1.52.4
   tier: 2
@@ -4606,8 +5112,26 @@ packages:
     Hledger/Cli/CliOptions.hs, Hledger/Cli/Commands.hs,
     Hledger/Cli/Commands/Check.hs, Hledger/Cli/Commands/Help.hs,
     Hledger/Cli/Commands/Run.hs get an error alternative; the cabal file
-    loses -Wincomplete-uni-patterns, a flag this compiler lacks.
-    Later hunk: an unused package is an error in this compiler, so the library loses aeson, ansi-terminal, shakespeare, tabular, timeit, utf8-string, utility-ht, which no module of it imports; the test-suite 'unittest' loses Decimal, aeson, ansi-terminal, bytestring, cmdargs, containers, data-default, directory, extra, filepath, githash, haskeline, hledger-lib, http-client, http-types, math-functions, megaparsec, microlens, mtl, process, regex-tdfa, req, safe, shakespeare, split, tabular, temporary, text, text-ansi, time, timeit, transformers, unordered-containers, utf8-string, utility-ht, wizards, which no module of it imports; the executable 'hledger' loses Decimal, aeson, ansi-terminal, bytestring, cmdargs, containers, data-default, directory, extra, filepath, githash, haskeline, hledger-lib, http-client, http-types, math-functions, megaparsec, microlens, mtl, process, regex-tdfa, req, safe, shakespeare, split, tabular, tasty, temporary, text, text-ansi, time, timeit, transformers, unordered-containers, utf8-string, utility-ht, wizards, which no module of it imports
+    loses -Wincomplete-uni-patterns, a flag this compiler lacks. Later hunk:
+    an unused package is an error in this compiler, so the library loses
+    aeson, ansi-terminal, shakespeare, tabular, timeit, utf8-string,
+    utility-ht, which no module of it imports; the test-suite 'unittest'
+    loses Decimal, aeson, ansi-terminal, bytestring, cmdargs, containers,
+    data-default, directory, extra, filepath, githash, haskeline,
+    hledger-lib, http-client, http-types, math-functions, megaparsec,
+    microlens, mtl, process, regex-tdfa, req, safe, shakespeare, split,
+    tabular, temporary, text, text-ansi, time, timeit, transformers,
+    unordered-containers, utf8-string, utility-ht, wizards, which no module
+    of it imports; the executable 'hledger' loses Decimal, aeson,
+    ansi-terminal, bytestring, cmdargs, containers, data-default, directory,
+    extra, filepath, githash, haskeline, hledger-lib, http-client,
+    http-types, math-functions, megaparsec, microlens, mtl, process,
+    regex-tdfa, req, safe, shakespeare, split, tabular, tasty, temporary,
+    text, text-ansi, time, timeit, transformers, unordered-containers,
+    utf8-string, utility-ht, wizards, which no module of it imports Later
+    hunk: this compiler's base has no head, tail, init or last, so their
+    uses are written with Data.List.NonEmpty through nonEmpty, the error
+    written out, and the -Wno-x-partial flags go with the category.
 - name: hledger-flow
   version: 0.18.0
   tier: 2
@@ -4619,11 +5143,14 @@ packages:
     tag: v0.18.0
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the unit tests give their
-    overloaded list literals the types [T.Text], [String] and Map.Map String [String],
-    since under OverloadedLists they generalised into IsString constraints and
-    into ambiguity without the monomorphism restriction, which this compiler no
-    longer has
+    deliberate exception to the no-modification rule: the unit tests give
+    their overloaded list literals the types [T.Text], [String] and Map.Map
+    String [String], since under OverloadedLists they generalised into
+    IsString constraints and into ambiguity without the monomorphism
+    restriction, which this compiler no longer has Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: hledger-iadd
   version: 1.3.23
   tier: 2
@@ -4635,14 +5162,21 @@ packages:
     tag: v1.3.23
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: ConfigParser.option gives
-    its pattern-bound parser the type OParser a, since the class-method pair generalised
-    into OptionArgument ambiguity without the monomorphism restriction, which
-    this compiler no longer has.
-    Later hunk: the 6 tight or prefix dots (f.g, (.f)) of 3 files take
-    spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot.
-    Later hunk: an unused package is an error in this compiler, so the library loses directory, optparse-applicative, xdg-basedir, which no module of it imports; the executable 'hledger-iadd' loses free, time, unordered-containers, which no module of it imports; the test-suite 'spec' loses free, text-zipper, vector, which no module of it imports
+    deliberate exception to the no-modification rule: ConfigParser.option
+    gives its pattern-bound parser the type OParser a, since the
+    class-method pair generalised into OptionArgument ambiguity without the
+    monomorphism restriction, which this compiler no longer has. Later hunk:
+    the 6 tight or prefix dots (f.g, (.f)) of 3 files take spaces, since
+    this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot. Later hunk: an unused package is an error in this
+    compiler, so the library loses directory, optparse-applicative,
+    xdg-basedir, which no module of it imports; the executable
+    'hledger-iadd' loses free, time, unordered-containers, which no module
+    of it imports; the test-suite 'spec' loses free, text-zipper, vector,
+    which no module of it imports Later hunk: this compiler's base has no
+    head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category.
 - name: hledger-interest
   version: 1.6.7
   tier: 2
@@ -4654,7 +5188,12 @@ packages:
     tag: v1.6.7
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the executable 'hledger-interest' loses Cabal, which no module of it imports
+    deliberate exception to the no-modification rule: an unused package is
+    an error in this compiler, so the executable 'hledger-interest' loses
+    Cabal, which no module of it imports Later hunk: this compiler's base
+    has no head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category.
 - name: hledger-lib
   version: 1.52.4
   tier: 2
@@ -4682,8 +5221,12 @@ packages:
     Hledger/Data/Transaction.hs, Hledger/Read/JournalReader.hs,
     Hledger/Reports/AccountTransactionsReport.hs,
     Hledger/Reports/BalanceReport.hs get an error alternative; the cabal
-    file loses -Wincomplete-uni-patterns, a flag this compiler lacks.
-    Later hunk: an unused package is an error in this compiler, so the library loses call-stack, cmdargs, timeit, utf8-string, which no module of it imports
+    file loses -Wincomplete-uni-patterns, a flag this compiler lacks. Later
+    hunk: an unused package is an error in this compiler, so the library
+    loses call-stack, cmdargs, timeit, utf8-string, which no module of it
+    imports Later hunk: this compiler's base has no head, tail, init or
+    last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the flags go with the category.
 - name: hledger-stockquotes
   version: 0.1.3.2
   tier: 2
@@ -4718,12 +5261,15 @@ packages:
     lambda whose pattern can fail is an error in this compiler, so the
     matches of Hledger/UI/Editor.hs, Hledger/UI/UIScreens.hs get an error
     alternative; the cabal file loses -Wincomplete-uni-patterns, a flag this
-    compiler lacks.
-    Later hunk: an unused package is an error in this compiler, so the library loses cmdargs, mtl, split, transformers, which no module of it imports
-    Later hunk: Hledger/UI/ErrorScreen.hs, RegisterScreen.hs and
-    TransactionScreen.hs lose their -Wno-incomplete-record-updates pragma,
-    a flag this compiler rejects (their updates are of one-constructor
-    records).
+    compiler lacks. Later hunk: an unused package is an error in this
+    compiler, so the library loses cmdargs, mtl, split, transformers, which
+    no module of it imports Later hunk: Hledger/UI/ErrorScreen.hs,
+    RegisterScreen.hs and TransactionScreen.hs lose their
+    -Wno-incomplete-record-updates pragma, a flag this compiler rejects
+    (their updates are of one-constructor records). Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: hledger-web
   version: 1.52.4
   tier: 2
@@ -4741,8 +5287,13 @@ packages:
     restriction, which this compiler no longer has; WebOptions imports
     Data.ByteString.UTF8 qualified, since its unqualified fromString clashed
     with the Prelude's for the module's literals. Later hunk: the cabal file
-    loses -Wincomplete-uni-patterns, a flag this compiler lacks.
-    Later hunk: an unused package is an error in this compiler, so the library loses Decimal, case-insensitive, clientsession, cmdargs, extra, transformers, unordered-containers, yesod-form, which no module of it imports
+    loses -Wincomplete-uni-patterns, a flag this compiler lacks. Later hunk:
+    an unused package is an error in this compiler, so the library loses
+    Decimal, case-insensitive, clientsession, cmdargs, extra, transformers,
+    unordered-containers, yesod-form, which no module of it imports Later
+    hunk: this compiler's base has no head, tail, init or last, so their
+    uses are written with Data.List.NonEmpty through nonEmpty, the error
+    written out, and the -Wno-x-partial flags go with the category.
 - name: hourglass
   version: 0.2.12
   tier: 2
@@ -4773,6 +5324,10 @@ packages:
     sdist: hscolour-1.25
   note: no tag for 1.25 in https://code.haskell.org/~malcolm/hscolour.git
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: hslua-cli
   version: 1.4.4
   tier: 2
@@ -4914,7 +5469,10 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the 2 tight or prefix
     dots (f.g, (.f)) of 2 files take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot
+    prefix or tight infix dot outside OverloadedRecordDot Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: html-conduit
   version: 1.3.2.2
   tier: 2
@@ -4938,17 +5496,23 @@ packages:
     tag: 4000.5.0
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: the let-bound code point
-    of twoBytes in Network.HTTP.Utils is annotated Int, since without the monomorphism
-    restriction, which this compiler no longer has, it generalises over Bits and
-    its comparison is ambiguous.
-    Later hunk: the 7 tight or prefix dots (f.g, (.f)) of 5 files take
-    spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
-    Later hunk: a record selector applied where it may fail is an error in this compiler, so Network.TCP's connection fields (connHandle, connBuffer, connInput, connCloseEOF) and Network.HTTP.Auth's auNonce are written out as primed total functions with an error alternative for the other constructor, and the sites use them (the cabal project's copy)
-    Later hunk: a record update that may fail is an error in this
-    compiler, so the four connection updates of Network.TCP match the open
-    connection first (the cabal project's copy).
+    deliberate exception to the no-modification rule: the let-bound code
+    point of twoBytes in Network.HTTP.Utils is annotated Int, since without
+    the monomorphism restriction, which this compiler no longer has, it
+    generalises over Bits and its comparison is ambiguous. Later hunk: the 7
+    tight or prefix dots (f.g, (.f)) of 5 files take spaces, since this
+    compiler rejects a prefix or tight infix dot outside OverloadedRecordDot
+    Later hunk: a record selector applied where it may fail is an error in
+    this compiler, so Network.TCP's connection fields (connHandle,
+    connBuffer, connInput, connCloseEOF) and Network.HTTP.Auth's auNonce are
+    written out as primed total functions with an error alternative for the
+    other constructor, and the sites use them (the cabal project's copy)
+    Later hunk: a record update that may fail is an error in this compiler,
+    so the four connection updates of Network.TCP match the open connection
+    first (the cabal project's copy). Later hunk: this compiler's base has
+    no head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category (also its copies under projects/*/vendored/).
 - name: http-api-data
   version: '0.7'
   tier: 2
@@ -4980,7 +5544,16 @@ packages:
     in this compiler, so the matches of Network/HTTP/Client/Request.hs,
     test-nonet/Network/HTTP/Client/CookieSpec.hs,
     test-nonet/Network/HTTP/Client/RequestSpec.hs get an error alternative.
-    Later hunk: an unused package is an error in this compiler, so the library loses deepseq, ghc-prim, which no module of it imports; the test-suite 'spec-nonet' loses case-insensitive, deepseq, monad-control, text, transformers, which no module of it imports; the test-suite 'spec' loses async, blaze-builder, case-insensitive, containers, deepseq, monad-control, streaming-commons, text, time, transformers, zlib, which no module of it imports
+    Later hunk: an unused package is an error in this compiler, so the
+    library loses deepseq, ghc-prim, which no module of it imports; the
+    test-suite 'spec-nonet' loses case-insensitive, deepseq, monad-control,
+    text, transformers, which no module of it imports; the test-suite 'spec'
+    loses async, blaze-builder, case-insensitive, containers, deepseq,
+    monad-control, streaming-commons, text, time, transformers, zlib, which
+    no module of it imports Later hunk: this compiler's base has no head,
+    tail, init or last, so their uses are written with Data.List.NonEmpty
+    through nonEmpty, the error written out, and the flags go with the
+    category.
 - name: http-client-tls
   version: 0.4.0
   tier: 2
@@ -5009,7 +5582,12 @@ packages:
   note: no tag for 2.3.9.1 in https://github.com/snoyberg/http-client.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports
+    deliberate exception to the no-modification rule: an unused package is
+    an error in this compiler, so the library loses transformers, which no
+    module of it imports Later hunk: this compiler's base has no head, tail,
+    init or last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the -Wno-x-partial flags go with
+    the category.
 - name: http-date
   version: 0.0.13
   tier: 2
@@ -5030,6 +5608,10 @@ packages:
     git: https://github.com/zmthy/http-media.git
     tag: v0.8.1.1
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: http-semantics
   version: 0.4.2
   tier: 2
@@ -5061,7 +5643,16 @@ packages:
     tag: v5.4.13
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses unix-time, which no module of it imports; the test-suite 'hpack' loses unordered-containers, which no module of it imports; the test-suite 'frame' loses aeson-pretty, directory, filepath, network-byte-order, unordered-containers, which no module of it imports; the test-suite 'spec' loses typed-process, which no module of it imports
+    deliberate exception to the no-modification rule: an unused package is
+    an error in this compiler, so the library loses unix-time, which no
+    module of it imports; the test-suite 'hpack' loses unordered-containers,
+    which no module of it imports; the test-suite 'frame' loses
+    aeson-pretty, directory, filepath, network-byte-order,
+    unordered-containers, which no module of it imports; the test-suite
+    'spec' loses typed-process, which no module of it imports Later hunk:
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: iconv
   version: 0.4.1.3
   tier: 2
@@ -5072,6 +5663,10 @@ packages:
     sdist: iconv-0.4.1.3
   note: no tag for 0.4.1.3 in https://code.haskell.org/iconv.git
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: indexed-profunctors
   version: 0.1.1.1
   tier: 1
@@ -5180,11 +5775,15 @@ packages:
     Language.Javascript.JMacro.TypeCheck's typecheck gets a catch-all
     equation. Later hunk: a pattern binding or a lambda whose pattern can
     fail is an error in this compiler, so the matches of
-    Language/Javascript/JMacro/Base.hs get an error alternative.
-    Later hunk: an unused package is an error in this compiler, so the library loses bytestring, haskell-src-exts, unordered-containers, which no module of it imports
-    Later hunk: an uninitialised record field is an error in this compiler,
-    so the jmacro and jmacroE quoters of Language.Javascript.JMacro.QQ get
-    type and declaration quoters that call error.
+    Language/Javascript/JMacro/Base.hs get an error alternative. Later hunk:
+    an unused package is an error in this compiler, so the library loses
+    bytestring, haskell-src-exts, unordered-containers, which no module of
+    it imports Later hunk: an uninitialised record field is an error in this
+    compiler, so the jmacro and jmacroE quoters of
+    Language.Javascript.JMacro.QQ get type and declaration quoters that call
+    error. Later hunk: this compiler's base has no head, tail, init or last,
+    so their uses are written with Data.List.NonEmpty through nonEmpty, the
+    error written out, and the flags go with the category.
 - name: json
   version: '0.11'
   tier: 2
@@ -5198,7 +5797,10 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the one tight or
     prefix dot (f.g, (.f)) of one file takes spaces, since this compiler
-    rejects a prefix or tight infix dot outside OverloadedRecordDot
+    rejects a prefix or tight infix dot outside OverloadedRecordDot Later
+    hunk: this compiler's base has no head, tail, init or last, so their
+    uses are written with Data.List.NonEmpty through nonEmpty, the error
+    written out, and the flags go with the category.
 - name: JuicyPixels
   version: 3.3.9
   tier: 2
@@ -5217,7 +5819,9 @@ packages:
     monomorphism restriction, which this compiler no longer has. Later hunk:
     a pattern binding or a lambda whose pattern can fail is an error in this
     compiler, so the matches of src/Codec/Picture/Jpg.hs get an error
-    alternative
+    alternative Later hunk: this compiler's base has no head, tail, init or
+    last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the flags go with the category.
 - name: jwt
   version: 0.12.0
   tier: 2
@@ -5303,8 +5907,11 @@ packages:
   patched: >-
     a pattern binding or a lambda whose pattern can fail is an error in this
     compiler, so the matches of src/Data/Cache/LRU/Internal.hs get an error
-    alternative.
-    Later hunk: an unused package is an error in this compiler, so the library loses contravariant, which no module of it imports
+    alternative. Later hunk: an unused package is an error in this compiler,
+    so the library loses contravariant, which no module of it imports Later
+    hunk: this compiler's base has no head, tail, init or last, so their
+    uses are written with Data.List.NonEmpty through nonEmpty, the error
+    written out, and the flags go with the category.
 - name: lucid
   version: 2.11.20260427
   tier: 2
@@ -5316,12 +5923,17 @@ packages:
   note: no tag for 2.11.20260427 in https://github.com/chrisdone/lucid.git
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the MonadFix test ties its
-    knot with mfix rather than mdo, since this compiler has no recursive do-notation.
-    Later hunk: the test suite gives its example documents the type Html (), since
-    they generalised into ambiguity without the monomorphism restriction, which
-    this compiler no longer has.
-    Later hunk: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports; the test-suite 'test' loses bifunctors, parsec, which no module of it imports
+    deliberate exception to the no-modification rule: the MonadFix test ties
+    its knot with mfix rather than mdo, since this compiler has no recursive
+    do-notation. Later hunk: the test suite gives its example documents the
+    type Html (), since they generalised into ambiguity without the
+    monomorphism restriction, which this compiler no longer has. Later hunk:
+    an unused package is an error in this compiler, so the library loses
+    transformers, which no module of it imports; the test-suite 'test' loses
+    bifunctors, parsec, which no module of it imports Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: managed
   version: 1.0.11
   tier: 2
@@ -5374,9 +5986,13 @@ packages:
     tag: memory-v0.18.0
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Data.ByteArray.Sized imports
-    Basement.Imports without its fromInteger, fromRational and negate, since the
-    syntax is now rebindable and the module took the Prelude's for its literals
+    deliberate exception to the no-modification rule: Data.ByteArray.Sized
+    imports Basement.Imports without its fromInteger, fromRational and
+    negate, since the syntax is now rebindable and the module took the
+    Prelude's for its literals Later hunk: this compiler's base has no head,
+    tail, init or last, so their uses are written with Data.List.NonEmpty
+    through nonEmpty, the error written out, and the flags go with the
+    category (also its copies under projects/*/vendored/).
 - name: microlens
   version: 0.5.0.0
   tier: 2
@@ -5388,12 +6004,15 @@ packages:
     tag: microlens-0.5.0.0
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Lens.Micro.Internal.foldring
-    quantifies the two result-side type variables of its signature at kind Type;
-    generalised, phantom could not retag them.
-    Later hunk: the 4 tight or prefix dots (f.g, (.f)) of one file take
-    spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
+    deliberate exception to the no-modification rule:
+    Lens.Micro.Internal.foldring quantifies the two result-side type
+    variables of its signature at kind Type; generalised, phantom could not
+    retag them. Later hunk: the 4 tight or prefix dots (f.g, (.f)) of one
+    file take spaces, since this compiler rejects a prefix or tight infix
+    dot outside OverloadedRecordDot Later hunk: this compiler's base has no
+    head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category.
 - name: microlens-ghc
   version: 0.4.15.2
   tier: 2
@@ -5437,13 +6056,16 @@ packages:
     tag: microlens-0.5.0.0
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: test/T917.hs writes Type
-    for * in five kind annotations and test/templates.hs in one, since StarIsType
-    is off.
-    Later hunk: the one tight or prefix dot (f.g, (.f)) of one file takes
-    spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot.
-    Later hunk: an unused package is an error in this compiler, so the test-suite 'templates' loses tagged, which no module of it imports
+    deliberate exception to the no-modification rule: test/T917.hs writes
+    Type for * in five kind annotations and test/templates.hs in one, since
+    StarIsType is off. Later hunk: the one tight or prefix dot (f.g, (.f))
+    of one file takes spaces, since this compiler rejects a prefix or tight
+    infix dot outside OverloadedRecordDot. Later hunk: an unused package is
+    an error in this compiler, so the test-suite 'templates' loses tagged,
+    which no module of it imports Later hunk: this compiler's base has no
+    head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category.
 - name: mime-mail
   version: 0.5.2
   tier: 2
@@ -5488,8 +6110,15 @@ packages:
     can fail is an error in this compiler, so Network.Utils' showSockAddr
     gets a catch-all equation. Later hunk: a pattern binding or a lambda
     whose pattern can fail is an error in this compiler, so the matches of
-    src/System/Path/NameManip.hs get an error alternative
-    Later hunk: an instance that leaves out a method is an error in this compiler, so Data.Hash.MD5's Num ABCD and Data.Hash.MD5.Zord64_HARD's Show, Read, Num, Bits, Integral, Real and Enum instances get the methods they left out, each an error call, and the two modules lose their -fno-warn-missing-methods pragma
+    src/System/Path/NameManip.hs get an error alternative Later hunk: an
+    instance that leaves out a method is an error in this compiler, so
+    Data.Hash.MD5's Num ABCD and Data.Hash.MD5.Zord64_HARD's Show, Read,
+    Num, Bits, Integral, Real and Enum instances get the methods they left
+    out, each an error call, and the two modules lose their
+    -fno-warn-missing-methods pragma Later hunk: this compiler's base has no
+    head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category.
 - name: mmorph
   version: 1.2.2
   tier: 2
@@ -5549,6 +6178,10 @@ packages:
     git: https://github.com/l29ah/monad-peel.git
     tag: '0.3'
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: mono-traversable
   version: 1.0.21.0
   tier: 2
@@ -5565,7 +6198,11 @@ packages:
     state the kind of a, Type, which their Element instances fix. Later
     hunk: a pattern binding or a lambda whose pattern can fail is an error
     in this compiler, so the matches of src/Data/MonoTraversable.hs get an
-    error alternative; the PureScript copy carries the same edit
+    error alternative; the PureScript copy carries the same edit Later hunk:
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category (also its copies under
+    projects/*/vendored/).
   reason: >-
     test/Main.hs binds its Containers helper test with let and no signature and
     applies it at Map, IntMap and HashMap; this compiler infers it monomorphic
@@ -5602,6 +6239,10 @@ packages:
     git: https://github.com/haskell/mwc-random.git
     tag: 0.15.3.0
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: network-byte-order
   version: 0.1.9
   tier: 2
@@ -5624,7 +6265,10 @@ packages:
   tests: false
   patched: >-
     the test FlowSpec loses its -Wno-incomplete-patterns pragma, a flag this
-    compiler lacks
+    compiler lacks Later hunk: this compiler's base has no head, tail, init
+    or last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the -Wno-x-partial flags go with
+    the category.
 - name: network-run
   version: 0.8.0
   tier: 2
@@ -5743,8 +6387,15 @@ packages:
     the 5 tight or prefix dots (f.g, (.f)) of 4 files take spaces, since
     this compiler rejects a prefix or tight infix dot outside
     OverloadedRecordDot. Later hunk: the cabal file loses
-    -Wincomplete-uni-patterns, a flag this compiler lacks
-    Later hunk: a match over -fmax-pmcheck-models is an error in this compiler, so Text.Pandoc.Readers.HTML.Parsing's closes is one equation with a boolean guard per rule (its literal patterns were expanded per character by the checker) and Text.Pandoc.Readers.Docx.Parse raises the limit to 20,000 with an OPTIONS_GHC pragma for elemToParPart'
+    -Wincomplete-uni-patterns, a flag this compiler lacks Later hunk: a
+    match over -fmax-pmcheck-models is an error in this compiler, so
+    Text.Pandoc.Readers.HTML.Parsing's closes is one equation with a boolean
+    guard per rule (its literal patterns were expanded per character by the
+    checker) and Text.Pandoc.Readers.Docx.Parse raises the limit to 20,000
+    with an OPTIONS_GHC pragma for elemToParPart' Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: pandoc-cli
   version: '3.13'
   tier: 2
@@ -5823,6 +6474,10 @@ packages:
     git: https://github.com/BartMassey/parseargs.git
     tag: v0.2.0.9
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: path
   version: 0.9.6
   tier: 2
@@ -5841,7 +6496,9 @@ packages:
     Path.Internal and OsPath.Internal, declares its two phantom parameters
     at kind Type, which prjSomeBase's rank-2 argument relies on. Later hunk:
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
-    lacks
+    lacks Later hunk: this compiler's base has no head, tail, init or last,
+    so their uses are written with Data.List.NonEmpty through nonEmpty, the
+    error written out, and the flags go with the category.
 - name: path-io
   version: 1.8.2
   tier: 2
@@ -5852,6 +6509,10 @@ packages:
     git: https://github.com/mrkkrp/path-io.git
     tag: 1.8.2
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: path-pieces
   version: 0.2.1
   tier: 2
@@ -5928,10 +6589,24 @@ packages:
     test/Database/Persist/TH/SharedPrimaryKeyImportedSpec.hs,
     test/Database/Persist/TH/SharedPrimaryKeySpec.hs,
     test/Database/Persist/THSpec.hs get an error alternative; the cabal file
-    loses -Wincomplete-uni-patterns, a flag this compiler lacks.
-    Later hunk: an unused package is an error in this compiler, so the library loses fast-logger, replace-megaparsec, which no module of it imports; the test-suite 'test' loses attoparsec, base64-bytestring, blaze-html, conduit, deepseq, fast-logger, http-api-data, monad-logger, mtl, path-pieces, resource-pool, resourcet, scientific, silently, th-lift-instances, transformers, unliftio, unliftio-core, unordered-containers, vector, which no module of it imports.
-    Later hunk: a duplicate export is an error in this compiler, so Database/Persist/Class/PersistEntity.hs exports Entity (..) alone, the item having named Entity, entityKey and entityVal beside the wildcard that brings them
-    Later hunk: a record selector applied where it may fail is an error in this compiler, so Database.Persist.Sql.Util writes updateUpdate out as updateUpdate' with an error alternative for BackendUpdate, and its site uses it
+    loses -Wincomplete-uni-patterns, a flag this compiler lacks. Later hunk:
+    an unused package is an error in this compiler, so the library loses
+    fast-logger, replace-megaparsec, which no module of it imports; the
+    test-suite 'test' loses attoparsec, base64-bytestring, blaze-html,
+    conduit, deepseq, fast-logger, http-api-data, monad-logger, mtl,
+    path-pieces, resource-pool, resourcet, scientific, silently,
+    th-lift-instances, transformers, unliftio, unliftio-core,
+    unordered-containers, vector, which no module of it imports. Later hunk:
+    a duplicate export is an error in this compiler, so
+    Database/Persist/Class/PersistEntity.hs exports Entity (..) alone, the
+    item having named Entity, entityKey and entityVal beside the wildcard
+    that brings them Later hunk: a record selector applied where it may fail
+    is an error in this compiler, so Database.Persist.Sql.Util writes
+    updateUpdate out as updateUpdate' with an error alternative for
+    BackendUpdate, and its site uses it Later hunk: this compiler's base has
+    no head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category.
 - name: persistent-template
   version: 2.12.0.0
   tier: 2
@@ -6007,6 +6682,10 @@ packages:
     sdist: ram-0.22.1
   note: no tag for 0.22.1 in https://github.com/jappeace/ram.git
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: raw-strings-qq
   version: '1.1'
   tier: 2
@@ -6037,6 +6716,10 @@ packages:
     sdist: reform-0.2.7.6
   note: no tag for 0.2.7.6 in https://github.com/Happstack/reform.git
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: reform-happstack
   version: 0.2.5.8
   tier: 2
@@ -6092,6 +6775,10 @@ packages:
     git: https://github.com/scrive/pool.git
     tag: 0.5.1.0
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: resourcet
   version: 1.3.0
   tier: 2
@@ -6115,7 +6802,12 @@ packages:
     tag: 0.9.3.1
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the test-suite 'test' loses HUnit, which no module of it imports
+    deliberate exception to the no-modification rule: an unused package is
+    an error in this compiler, so the test-suite 'test' loses HUnit, which
+    no module of it imports Later hunk: this compiler's base has no head,
+    tail, init or last, so their uses are written with Data.List.NonEmpty
+    through nonEmpty, the error written out, and the flags go with the
+    category.
 - name: RSA
   version: 2.4.1
   tier: 2
@@ -6173,6 +6865,10 @@ packages:
   reason: >-
     sdl-space needs a working SDL video renderer, which the nix shell does not
     provide
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: semigroups
   version: 0.20.1
   tier: 2
@@ -6194,16 +6890,20 @@ packages:
   note: vendored on request
   tests: false
   patched: >-
-    base 4.23 replaced the KindRepTYPE RuntimeRep constructor by a nullary KindRepType
-    and added KindRepConstraint; the Serialise KindRep instance gets a CPP branch
-    for base >= 4.23.
-    Later hunk: the 2 tight or prefix dots (f.g, (.f)) of one file take
-    spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
-    The Fun equation of encodeTypeRep in Codec.Serialise.Class, which the
-    App equation covers, goes, since this compiler rejects a redundant
-    clause (the PureScript vendored copy the same).
-    Later hunk: an unused package is an error in this compiler, so the library loses array, ghc-prim, which no module of it imports; the PureScript copy carries the same edit
+    base 4.23 replaced the KindRepTYPE RuntimeRep constructor by a nullary
+    KindRepType and added KindRepConstraint; the Serialise KindRep instance
+    gets a CPP branch for base >= 4.23. Later hunk: the 2 tight or prefix
+    dots (f.g, (.f)) of one file take spaces, since this compiler rejects a
+    prefix or tight infix dot outside OverloadedRecordDot The Fun equation
+    of encodeTypeRep in Codec.Serialise.Class, which the App equation
+    covers, goes, since this compiler rejects a redundant clause (the
+    PureScript vendored copy the same). Later hunk: an unused package is an
+    error in this compiler, so the library loses array, ghc-prim, which no
+    module of it imports; the PureScript copy carries the same edit Later
+    hunk: this compiler's base has no head, tail, init or last, so their
+    uses are written with Data.List.NonEmpty through nonEmpty, the error
+    written out, and the -Wno-x-partial flags go with the category (also its
+    copies under projects/*/vendored/).
 - name: servant
   version: 0.20.3.0
   tier: 2
@@ -6219,7 +6919,9 @@ packages:
     family Arity' in Servant.API.TypeErrors gets a standalone kind
     signature, its complete user-supplied kind no longer being detected.
     Later hunk: the cabal file loses -Wincomplete-uni-patterns, a flag this
-    compiler lacks
+    compiler lacks Later hunk: this compiler's base has no head, tail, init
+    or last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the flags go with the category.
 - name: servant-server
   version: 0.20.3.0
   tier: 2
@@ -6320,6 +7022,10 @@ packages:
     sdist: skein-1.0.9.4
   note: no tag for 1.0.9.4 in https://github.com/meteficha/skein.git
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: skylighting
   version: 0.15.0.1
   tier: 2
@@ -6448,6 +7154,9 @@ packages:
   patched: >-
     a pattern binding or a lambda whose pattern can fail is an error in this
     compiler, so the matches of test/Properties.hs get an error alternative
+    Later hunk: this compiler's base has no head, tail, init or last, so
+    their uses are written with Data.List.NonEmpty through nonEmpty, the
+    error written out, and the flags go with the category.
 - name: stm-chans
   version: 3.0.0.11
   tier: 2
@@ -6532,7 +7241,10 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the 53 tight or prefix
     dots (f.g, (.f)) of 6 files take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot
+    prefix or tight infix dot outside OverloadedRecordDot Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: syb-with-class
   version: 0.6.1.14
   tier: 2
@@ -6543,6 +7255,10 @@ packages:
     sdist: syb-with-class-0.6.1.14
   note: no tag for 0.6.1.14 in https://github.com/Happstack/syb-with-class.git
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: tabular
   version: 0.2.2.8
   tier: 2
@@ -6575,7 +7291,10 @@ packages:
     Later hunk: a pattern match that can fail is an error in this compiler,
     so Text.HTML.TagSoup.Implementation's go, entityChr and getEntityEnd and
     the test suite's row, tl and f get a catch-all; PureScript's 0.14.8 copy
-    carries the library edit
+    carries the library edit Later hunk: this compiler's base has no head,
+    tail, init or last, so their uses are written with Data.List.NonEmpty
+    through nonEmpty, the error written out, and the flags go with the
+    category (also its copies under projects/*/vendored/).
 - name: tar
   version: 0.7.2.0
   tier: 2
@@ -6593,7 +7312,10 @@ packages:
     types generalise and are ambiguous. Later hunk: a pattern binding or a
     lambda whose pattern can fail is an error in this compiler, so the
     matches of Codec/Archive/Tar/Index/StringTable.hs get an error
-    alternative; the cabal copy carries the same edit
+    alternative; the cabal copy carries the same edit Later hunk: copies of
+    it under projects/*/vendored/: this compiler's base has no head, tail,
+    init or last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the flags go with the category.
 - name: tasty-hedgehog
   version: 1.4.0.2
   tier: 2
@@ -6619,9 +7341,16 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the 2 tight or prefix
     dots (f.g, (.f)) of 2 files take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot.
-    Later hunk: an unused package is an error in this compiler, so the test-suite 'test-texmath' loses tagged, which no module of it imports
-    Later hunk: a match over -fmax-pmcheck-models is an error in this compiler, so Text.TeXMath.Writers.Typst lifts matchedPair out of writeExp's where (it inherited the equation's uncovered set) and raises the limit to 100,000 with an OPTIONS_GHC pragma for writeExp
+    prefix or tight infix dot outside OverloadedRecordDot. Later hunk: an
+    unused package is an error in this compiler, so the test-suite
+    'test-texmath' loses tagged, which no module of it imports Later hunk: a
+    match over -fmax-pmcheck-models is an error in this compiler, so
+    Text.TeXMath.Writers.Typst lifts matchedPair out of writeExp's where (it
+    inherited the equation's uncovered set) and raises the limit to 100,000
+    with an OPTIONS_GHC pragma for writeExp Later hunk: this compiler's base
+    has no head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category.
 - name: text-ansi
   version: 0.3.0.1
   tier: 2
@@ -6690,6 +7419,10 @@ packages:
     git: https://github.com/jtdaugherty/text-zipper.git
     tag: '0.13'
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: th-lift-instances
   version: 0.1.20
   tier: 2
@@ -6765,8 +7498,12 @@ packages:
     into ByteArray ambiguity without the monomorphism restriction, which
     this compiler no longer has. Later hunk: a pattern binding or a lambda
     whose pattern can fail is an error in this compiler, so the matches of
-    Network/TLS/Util.hs get an error alternative.
-    Later hunk: an unused package is an error in this compiler, so the library loses base16-bytestring, which no module of it imports
+    Network/TLS/Util.hs get an error alternative. Later hunk: an unused
+    package is an error in this compiler, so the library loses
+    base16-bytestring, which no module of it imports Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: toml-parser
   version: 2.0.2.0
   tier: 2
@@ -6777,6 +7514,10 @@ packages:
     git: https://github.com/glguy/toml-parser.git
     tag: toml-parser-2.0.2.0
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: traverse-with-class
   version: 1.0.1.1
   tier: 2
@@ -6798,7 +7539,13 @@ packages:
   note: no tag for 1.6.2 in https://github.com/Gabriella439/turtle.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: an instance that leaves out a method is an error in this compiler, so the Num instances of Turtle.Pattern and Turtle.Shell get abs, signum and negate as error calls and the two modules lose their -fno-warn-missing-methods pragma
+    deliberate exception to the no-modification rule: an instance that
+    leaves out a method is an error in this compiler, so the Num instances
+    of Turtle.Pattern and Turtle.Shell get abs, signum and negate as error
+    calls and the two modules lose their -fno-warn-missing-methods pragma
+    Later hunk: this compiler's base has no head, tail, init or last, so
+    their uses are written with Data.List.NonEmpty through nonEmpty, the
+    error written out, and the -Wno-x-partial flags go with the category.
 - name: typst
   version: 0.12.1
   tier: 2
@@ -6810,14 +7557,17 @@ packages:
     tag: 0.12.1
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: Typst.Methods annotates
-    its regex match as (Text, Text, Text, [Text]), since the pattern-bound match
-    generalised over its RegexContext constraint without the monomorphism restriction,
-    Typst.Evaluate imports Data.Foldable qualified and names its two toList calls
-    so, since the syntax is now rebindable and the module has OverloadedLists:
-    its list patterns on maps need GHC.IsList.toList in scope, where the whole
-    import of Data.Foldable put a second toList. which this compiler no longer
-    has
+    deliberate exception to the no-modification rule: Typst.Methods
+    annotates its regex match as (Text, Text, Text, [Text]), since the
+    pattern-bound match generalised over its RegexContext constraint without
+    the monomorphism restriction, Typst.Evaluate imports Data.Foldable
+    qualified and names its two toList calls so, since the syntax is now
+    rebindable and the module has OverloadedLists: its list patterns on maps
+    need GHC.IsList.toList in scope, where the whole import of Data.Foldable
+    put a second toList. which this compiler no longer has Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: typst-symbols
   version: '0.3'
   tier: 2
@@ -6899,8 +7649,13 @@ packages:
     Data/Generics/Uniplate/Internal/Data.hs,
     Data/Generics/Uniplate/Typeable.hs, Data/Generics/Uniplate/Zipper.hs,
     Data/Generics/UniplateOn.hs, Data/Generics/UniplateStrOn.hs get an error
-    alternative; the PureScript copy carries the same edit.
-    Later hunk: an unused package is an error in this compiler, so the library loses hashable, which no module of it imports; the PureScript copy carries the same edit
+    alternative; the PureScript copy carries the same edit. Later hunk: an
+    unused package is an error in this compiler, so the library loses
+    hashable, which no module of it imports; the PureScript copy carries the
+    same edit Later hunk: this compiler's base has no head, tail, init or
+    last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the flags go with the category
+    (also its copies under projects/*/vendored/).
 - name: universe-base
   version: 1.1.4
   tier: 2
@@ -6912,10 +7667,14 @@ packages:
   note: no tag for 1.1.4 in https://github.com/dmwit/universe.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: the where-bound monoUniverse
-    of four instances is annotated with the instance's key type, since without
-    the monomorphism restriction, which this compiler no longer has, it generalises
-    and is ambiguous
+    deliberate exception to the no-modification rule: the where-bound
+    monoUniverse of four instances is annotated with the instance's key
+    type, since without the monomorphism restriction, which this compiler no
+    longer has, it generalises and is ambiguous Later hunk: this compiler's
+    base has no head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: unix-time
   version: 0.6.0
   tier: 2
@@ -6969,7 +7728,9 @@ packages:
     rejects a prefix or tight infix dot outside OverloadedRecordDot. Later
     hunk: a pattern binding or a lambda whose pattern can fail is an error
     in this compiler, so the matches of src/Data/List/HT/Private.hs get an
-    error alternative
+    error alternative Later hunk: this compiler's base has no head, tail,
+    init or last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the flags go with the category.
 - name: vault
   version: 0.3.2.0
   tier: 2
@@ -7030,6 +7791,10 @@ packages:
     git: https://github.com/jtdaugherty/vty.git
     tag: '6.7'
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: vty-crossplatform
   version: 0.5.0.0
   tier: 2
@@ -7053,7 +7818,10 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the 12 tight or prefix
     dots (f.g, (.f)) of 4 files take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot
+    prefix or tight infix dot outside OverloadedRecordDot Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: wai
   version: 3.2.5
   tier: 2
@@ -7075,7 +7843,12 @@ packages:
     tag: warp-tls/3.4.18
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses old-locale, transformers, which no module of it imports
+    deliberate exception to the no-modification rule: an unused package is
+    an error in this compiler, so the library loses old-locale,
+    transformers, which no module of it imports Later hunk: this compiler's
+    base has no head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category.
 - name: wai-cors
   version: 0.2.7
   tier: 2
@@ -7086,6 +7859,10 @@ packages:
     git: https://github.com/larskuhtz/wai-cors.git
     tag: 0.2.7
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: wai-extra
   version: 3.1.18
   tier: 2
@@ -7096,6 +7873,10 @@ packages:
     git: https://github.com/yesodweb/wai.git
     tag: warp-tls/3.4.18
   tests: true
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: wai-handler-launch
   version: 3.0.3.1
   tier: 2
@@ -7129,7 +7910,13 @@ packages:
     tag: warp-tls/3.4.18
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses http-semantics, whose version macros alone its sources used (resolved for http-semantics-0.4.2 in ./Network/Wai/Handler/Warp/HTTP2.hs)
+    deliberate exception to the no-modification rule: an unused package is
+    an error in this compiler, so the library loses http-semantics, whose
+    version macros alone its sources used (resolved for http-semantics-0.4.2
+    in ./Network/Wai/Handler/Warp/HTTP2.hs) Later hunk: this compiler's base
+    has no head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    -Wno-x-partial flags go with the category.
 - name: web-routes
   version: 0.27.16
   tier: 2
@@ -7152,6 +7939,10 @@ packages:
     sdist: web-routes-boomerang-0.28.4.5
   note: no tag for 0.28.4.5 in https://github.com/happstack/web-routes-boomerang.git
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: web-routes-happstack
   version: 0.23.12.4
   tier: 2
@@ -7183,6 +7974,10 @@ packages:
     sdist: weigh-0.0.18
   note: no source repository listed
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: wizards
   version: 1.0.3
   tier: 2
@@ -7202,8 +7997,13 @@ packages:
     into a Run constraint without the monomorphism restriction, which this
     compiler no longer has. Later hunk: a pattern binding or a lambda whose
     pattern can fail is an error in this compiler, so the matches of
-    System/Console/Wizard/Pure.hs get an error alternative.
-    Later hunk: a dodgy export is an error in this compiler, so System/Console/Wizard.hs and System/Console/Wizard/Internal.hs export the synonym PromptString, and System/Console/Wizard/Pure.hs the synonym PureState, without (..)
+    System/Console/Wizard/Pure.hs get an error alternative. Later hunk: a
+    dodgy export is an error in this compiler, so System/Console/Wizard.hs
+    and System/Console/Wizard/Internal.hs export the synonym PromptString,
+    and System/Console/Wizard/Pure.hs the synonym PureState, without (..)
+    Later hunk: this compiler's base has no head, tail, init or last, so
+    their uses are written with Data.List.NonEmpty through nonEmpty, the
+    error written out, and the flags go with the category.
 - name: wl-pprint-annotated
   version: 0.1.0.2
   tier: 2
@@ -7217,7 +8017,9 @@ packages:
   patched: >-
     a pattern binding or a lambda whose pattern can fail is an error in this
     compiler, so the matches of src/Text/PrettyPrint/Annotated/WL.hs get an
-    error alternative
+    error alternative Later hunk: this compiler's base has no head, tail,
+    init or last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the flags go with the category.
 - name: wl-pprint-text
   version: 1.2.0.2
   tier: 2
@@ -7259,12 +8061,17 @@ packages:
   note: 'not a git repository: git://github.com/vincenthz/hs-certificate'
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: Data.X509.Signed drops the
-    datatype contexts of Signed and SignedExact, since DatatypeContexts is removed.
-    Later hunk: Data.X509.PublicKey.toPositive gives its where-bound byte list
-    the type [Word8], since it generalised into Bits ambiguity without the monomorphism
-    restriction, which this compiler no longer has.
-    Later hunk: an unused package is an error in this compiler, so the library loses containers, pem, which no module of it imports; the test-suite 'test-x509' loses mtl, which no module of it imports
+    deliberate exception to the no-modification rule: Data.X509.Signed drops
+    the datatype contexts of Signed and SignedExact, since DatatypeContexts
+    is removed. Later hunk: Data.X509.PublicKey.toPositive gives its
+    where-bound byte list the type [Word8], since it generalised into Bits
+    ambiguity without the monomorphism restriction, which this compiler no
+    longer has. Later hunk: an unused package is an error in this compiler,
+    so the library loses containers, pem, which no module of it imports; the
+    test-suite 'test-x509' loses mtl, which no module of it imports Later
+    hunk: this compiler's base has no head, tail, init or last, so their
+    uses are written with Data.List.NonEmpty through nonEmpty, the error
+    written out, and the flags go with the category.
 - name: x509-store
   version: 1.6.9
   tier: 2
@@ -7285,6 +8092,10 @@ packages:
     git: https://github.com/vincenthz/hs-certificate.git
     tag: x509-v1.7.7
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the -Wno-x-partial flags go with the category.
 - name: xdg-basedir
   version: 0.2.2
   tier: 2
@@ -7333,9 +8144,18 @@ packages:
   patched: >-
     a pattern binding or a lambda whose pattern can fail is an error in this
     compiler, so the matches of test/src/Text/XmlHtml/CursorTests.hs,
-    test/src/Text/XmlHtml/OASISTest.hs get an error alternative.
-    Later hunk: an unused package is an error in this compiler, so the test-suite 'testsuite' loses containers, unordered-containers, which no module of it imports
-    Later hunk: a record selector applied where it may fail is an error in this compiler, so the test suite's DocumentTests writes elementTag, elementAttrs and elementChildren out as primed total functions with an error alternative and uses them at five sites, and drops the six assertions that the selectors are bottom on a text node and a comment, a test that cannot be written here
+    test/src/Text/XmlHtml/OASISTest.hs get an error alternative. Later hunk:
+    an unused package is an error in this compiler, so the test-suite
+    'testsuite' loses containers, unordered-containers, which no module of
+    it imports Later hunk: a record selector applied where it may fail is an
+    error in this compiler, so the test suite's DocumentTests writes
+    elementTag, elementAttrs and elementChildren out as primed total
+    functions with an error alternative and uses them at five sites, and
+    drops the six assertions that the selectors are bottom on a text node
+    and a comment, a test that cannot be written here Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: xss-sanitize
   version: 0.3.7.2
   tier: 2
@@ -7346,6 +8166,11 @@ packages:
     sdist: xss-sanitize-0.3.7.2
   note: xss-sanitize.cabal not found in haskell-xss-sanitize
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: yaml
   version: 0.11.11.2
   tier: 2
@@ -7411,11 +8236,15 @@ packages:
     FocusLeafConsSpec loses its -Wno-incomplete-patterns pragma, a flag this
     compiler lacks. Later hunk: a pattern binding or a lambda whose pattern
     can fail is an error in this compiler, so the matches of
-    test/YesodCoreTest/LiteApp.hs get an error alternative.
-    Later hunk: an unused package is an error in this compiler, so the library loses data-default, random, which no module of it imports
-    Later hunk: an uninitialised record field is an error in this compiler,
-    so parseRoutes and parseRoutesNoCheck in Yesod.Routes.Parse get pattern,
-    type and declaration quoters that call error.
+    test/YesodCoreTest/LiteApp.hs get an error alternative. Later hunk: an
+    unused package is an error in this compiler, so the library loses
+    data-default, random, which no module of it imports Later hunk: an
+    uninitialised record field is an error in this compiler, so parseRoutes
+    and parseRoutesNoCheck in Yesod.Routes.Parse get pattern, type and
+    declaration quoters that call error. Later hunk: this compiler's base
+    has no head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category.
 - name: yesod-form
   version: 1.7.11
   tier: 2
@@ -7482,10 +8311,13 @@ packages:
     tag: '0.5'
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: Codec.Archive.Zip names
-    its String -> ByteString encoder encodePath instead of fromString, since the
-    syntax is now rebindable and the module has OverloadedStrings: the local definition
-    would have given every string literal the ByteString type
+    deliberate exception to the no-modification rule: Codec.Archive.Zip
+    names its String -> ByteString encoder encodePath instead of fromString,
+    since the syntax is now rebindable and the module has OverloadedStrings:
+    the local definition would have given every string literal the
+    ByteString type Later hunk: this compiler's base has no head, tail, init
+    or last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the flags go with the category.
 - name: aws
   version: 0.25.3
   tier: 3
@@ -7509,8 +8341,12 @@ packages:
     prefix or tight infix dot outside OverloadedRecordDot. Later hunk: a
     pattern binding or a lambda whose pattern can fail is an error in this
     compiler, so the matches of Aws/DynamoDb/Commands/BatchGetItem.hs,
-    Aws/DynamoDb/Core.hs get an error alternative.
-    Later hunk: an unused package is an error in this compiler, so the library loses byteable, lifted-base, monad-control, old-locale, transformers, which no module of it imports
+    Aws/DynamoDb/Core.hs get an error alternative. Later hunk: an unused
+    package is an error in this compiler, so the library loses byteable,
+    lifted-base, monad-control, old-locale, transformers, which no module of
+    it imports Later hunk: this compiler's base has no head, tail, init or
+    last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the flags go with the category.
 - name: bencode
   version: 0.6.1.1
   tier: 3
@@ -7535,7 +8371,9 @@ packages:
   tests: false
   patched: >-
     the cabal file loses -Wno-incomplete-patterns, a flag this compiler
-    lacks
+    lacks Later hunk: this compiler's base has no head, tail, init or last,
+    so their uses are written with Data.List.NonEmpty through nonEmpty, the
+    error written out, and the flags go with the category.
 - name: bloomfilter
   version: 2.0.1.3
   tier: 3
@@ -7546,6 +8384,10 @@ packages:
     sdist: bloomfilter-2.0.1.3
   note: tag 2.0.1.3 carries version 2.0.1.2, not 2.0.1.3
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: cheapskate
   version: 0.1.1.2
   tier: 3
@@ -7606,6 +8448,10 @@ packages:
     git: https://github.com/haskell-hvr/cryptohash-sha1.git
     tag: v0.11.101.0
   tests: false
+  patched: >-
+    this compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: crypton-conduit
   version: 0.3.1
   tier: 3
@@ -7657,8 +8503,12 @@ packages:
     tests/DBusTests/Serialization.hs, tests/DBusTests/Signature.hs,
     tests/DBusTests/Socket.hs, tests/DBusTests/Transport.hs,
     tests/DBusTests/Util.hs, tests/DBusTests/Wire.hs get an error
-    alternative.
-    Later hunk: an unused package is an error in this compiler, so the test-suite 'dbus_tests' loses cereal, parsec, random, transformers, which no module of it imports
+    alternative. Later hunk: an unused package is an error in this compiler,
+    so the test-suite 'dbus_tests' loses cereal, parsec, random,
+    transformers, which no module of it imports Later hunk: this compiler's
+    base has no head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    flags go with the category.
 - name: dense-linear-algebra
   version: 0.1.0.0
   tier: 3
@@ -7699,8 +8549,13 @@ packages:
     clauses of foldl'3k and foldl'5k in Text.EditDistance.Bits become bang
     patterns on the live equations, since this compiler rejects a redundant
     clause (the vendored copies under projects/cabal and projects/purescript
-    the same).
-    Later hunk: an unused package is an error in this compiler, so the library loses random, which no module of it imports; the cabal, PureScript copies carry the same edit
+    the same). Later hunk: an unused package is an error in this compiler,
+    so the library loses random, which no module of it imports; the cabal,
+    PureScript copies carry the same edit Later hunk: this compiler's base
+    has no head, tail, init or last, so their uses are written with
+    Data.List.NonEmpty through nonEmpty, the error written out, and the
+    -Wno-x-partial flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: fdo-notify
   version: 0.3.1
   tier: 3
@@ -7713,7 +8568,10 @@ packages:
   tests: false
   patched: >-
     a pattern match that can fail is an error in this compiler, so
-    DBus.Notify's catName' gets a catch-all equation
+    DBus.Notify's catName' gets a catch-all equation Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: feed
   version: 1.3.2.1
   tier: 3
@@ -7779,9 +8637,21 @@ packages:
     Remote.Bup import Data.ByteString.Lazy.UTF8 qualified, since its
     unqualified fromString clashed with the Prelude's for the modules'
     literals. Later hunk: the cabal file loses -Wincomplete-uni-patterns, a
-    flag this compiler lacks.
-    Later hunk: an unused package is an error in this compiler, so the component 'git-annex' loses monad-control, path-pieces, servant-client-core, yesod-core, which no module of it imports; the custom-setup loses utf8-string, which no module of it imports
-    Later hunk: a record selector applied where it may fail is an error in this compiler, so the partial fields of Command.DiffDriver's Req, Annex.Import's chunked contents, Assistant.Types.Changes' lockedDown, Git.Types' gitdir and worktree, P2P.Http.State's authenticationAllowed and Assistant.WebApp.RepoList's syncToggleLink (in the repolist template too) are written out as primed total functions with an error alternative, and Types.Difference's Eq instance and listDifferences apply the fields to the matched value instead of listing the selectors
+    flag this compiler lacks. Later hunk: an unused package is an error in
+    this compiler, so the component 'git-annex' loses monad-control,
+    path-pieces, servant-client-core, yesod-core, which no module of it
+    imports; the custom-setup loses utf8-string, which no module of it
+    imports Later hunk: a record selector applied where it may fail is an
+    error in this compiler, so the partial fields of Command.DiffDriver's
+    Req, Annex.Import's chunked contents, Assistant.Types.Changes'
+    lockedDown, Git.Types' gitdir and worktree, P2P.Http.State's
+    authenticationAllowed and Assistant.WebApp.RepoList's syncToggleLink (in
+    the repolist template too) are written out as primed total functions
+    with an error alternative, and Types.Difference's Eq instance and
+    listDifferences apply the fields to the matched value instead of listing
+    the selectors Later hunk: this compiler's base has no head, tail, init
+    or last, so their uses are written with Data.List.NonEmpty through
+    nonEmpty, the error written out, and the flags go with the category.
 - name: git-lfs
   version: 1.2.5
   tier: 3
@@ -7852,8 +8722,17 @@ packages:
   note: no tag for 0.7.1.0 in https://github.com/erikd/language-javascript.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses mtl, which no module of it imports; the PureScript copy carries the same edit
-    Later hunk: a record selector applied where it may fail is an error in this compiler, so the grammar's actions take a token's literal through tokenLiteral', written out in Grammar7.y with an error alternative for the punctuation tokens; the PureScript copy carries the same edit
+    deliberate exception to the no-modification rule: an unused package is
+    an error in this compiler, so the library loses mtl, which no module of
+    it imports; the PureScript copy carries the same edit Later hunk: a
+    record selector applied where it may fail is an error in this compiler,
+    so the grammar's actions take a token's literal through tokenLiteral',
+    written out in Grammar7.y with an error alternative for the punctuation
+    tokens; the PureScript copy carries the same edit Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category (also its copies under
+    projects/*/vendored/).
 - name: magic
   version: '1.1'
   tier: 3
@@ -7947,9 +8826,84 @@ packages:
     Later hunk: the cabal file loses -Wincomplete-uni-patterns, a flag this
     compiler lacks; a pattern binding or a lambda whose pattern can fail is
     an error in this compiler: the private alex-3.5.4.2 copy's src/Parser.hs
-    get an error alternative.
-    Later hunk: an unused package is an error in this compiler, so the the private protolude-0.3.5 copy's library loses array, transformers-compat, which no module of it imports; the the private aeson-better-errors-0.9.1.4 copy's library loses transformers-compat, unordered-containers, void, which no module of it imports; the the private bower-json-1.1.0.0 copy's library loses ghc-prim, scientific, transformers, unordered-containers, vector, which no module of it imports; the the private monoidal-containers-0.6.8.0 copy's library loses these, whose version macros alone its sources used (resolved for these-1.2.1 in src/Data/HashMap/Monoidal.hs, src/Data/IntMap/Monoidal.hs, src/Data/IntMap/Monoidal/Strict.hs, src/Data/Map/Monoidal.hs, src/Data/Map/Monoidal/Strict.hs); Cabal leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); aeson-better-errors leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); array leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); bower-json leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); boxes leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); cborg leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); cheapskate leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); clock leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); cryptonite leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); data-ordlist leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); deepseq leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); dlist leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); edit-distance leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); file-embed leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); language-javascript leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); lens leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); lifted-async leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); lifted-base leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); memory leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); monad-control leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); monoidal-containers leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); mtl leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); parallel leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); parsec leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); process leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); regex-tdfa leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); safe leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); scientific leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); semialign leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); semigroups leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); serialise leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); sourcemap leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); stringsearch leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); template-haskell leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); these leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); transformers-base leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); vector leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); witherable leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); the executable 'purs' loses -Wno-unused-packages, so the check runs there; the test-suite 'tests' loses -Wno-unused-packages, so the check runs there.
-    Later hunk: a match over -fmax-pmcheck-models is an error in this compiler, so Language.PureScript.TypeChecker.Entailment raises the limit to 50,000 with an OPTIONS_GHC pragma for forClassName
+    get an error alternative. Later hunk: an unused package is an error in
+    this compiler, so the the private protolude-0.3.5 copy's library loses
+    array, transformers-compat, which no module of it imports; the the
+    private aeson-better-errors-0.9.1.4 copy's library loses
+    transformers-compat, unordered-containers, void, which no module of it
+    imports; the the private bower-json-1.1.0.0 copy's library loses
+    ghc-prim, scientific, transformers, unordered-containers, vector, which
+    no module of it imports; the the private monoidal-containers-0.6.8.0
+    copy's library loses these, whose version macros alone its sources used
+    (resolved for these-1.2.1 in src/Data/HashMap/Monoidal.hs,
+    src/Data/IntMap/Monoidal.hs, src/Data/IntMap/Monoidal/Strict.hs,
+    src/Data/Map/Monoidal.hs, src/Data/Map/Monoidal/Strict.hs); Cabal leaves
+    the common stanza defaults (moves into library, test-suite 'tests',
+    which import it); aeson-better-errors leaves the common stanza defaults
+    (moves into library, test-suite 'tests', which import it); array leaves
+    the common stanza defaults (moves into library, test-suite 'tests',
+    which import it); bower-json leaves the common stanza defaults (moves
+    into library, test-suite 'tests', which import it); boxes leaves the
+    common stanza defaults (moves into library, test-suite 'tests', which
+    import it); cborg leaves the common stanza defaults (moves into library,
+    test-suite 'tests', which import it); cheapskate leaves the common
+    stanza defaults (moves into library, test-suite 'tests', which import
+    it); clock leaves the common stanza defaults (moves into library,
+    test-suite 'tests', which import it); cryptonite leaves the common
+    stanza defaults (moves into library, test-suite 'tests', which import
+    it); data-ordlist leaves the common stanza defaults (moves into library,
+    test-suite 'tests', which import it); deepseq leaves the common stanza
+    defaults (moves into library, test-suite 'tests', which import it);
+    dlist leaves the common stanza defaults (moves into library, test-suite
+    'tests', which import it); edit-distance leaves the common stanza
+    defaults (moves into library, test-suite 'tests', which import it);
+    file-embed leaves the common stanza defaults (moves into library,
+    test-suite 'tests', which import it); language-javascript leaves the
+    common stanza defaults (moves into library, test-suite 'tests', which
+    import it); lens leaves the common stanza defaults (moves into library,
+    test-suite 'tests', which import it); lifted-async leaves the common
+    stanza defaults (moves into library, test-suite 'tests', which import
+    it); lifted-base leaves the common stanza defaults (moves into library,
+    test-suite 'tests', which import it); memory leaves the common stanza
+    defaults (moves into library, test-suite 'tests', which import it);
+    monad-control leaves the common stanza defaults (moves into library,
+    test-suite 'tests', which import it); monoidal-containers leaves the
+    common stanza defaults (moves into library, test-suite 'tests', which
+    import it); mtl leaves the common stanza defaults (moves into library,
+    test-suite 'tests', which import it); parallel leaves the common stanza
+    defaults (moves into library, test-suite 'tests', which import it);
+    parsec leaves the common stanza defaults (moves into library, test-suite
+    'tests', which import it); process leaves the common stanza defaults
+    (moves into library, test-suite 'tests', which import it); regex-tdfa
+    leaves the common stanza defaults (moves into library, test-suite
+    'tests', which import it); safe leaves the common stanza defaults (moves
+    into library, test-suite 'tests', which import it); scientific leaves
+    the common stanza defaults (moves into library, test-suite 'tests',
+    which import it); semialign leaves the common stanza defaults (moves
+    into library, test-suite 'tests', which import it); semigroups leaves
+    the common stanza defaults (moves into library, test-suite 'tests',
+    which import it); serialise leaves the common stanza defaults (moves
+    into library, test-suite 'tests', which import it); sourcemap leaves the
+    common stanza defaults (moves into library, test-suite 'tests', which
+    import it); stringsearch leaves the common stanza defaults (moves into
+    library, test-suite 'tests', which import it); template-haskell leaves
+    the common stanza defaults (moves into library, test-suite 'tests',
+    which import it); these leaves the common stanza defaults (moves into
+    library, test-suite 'tests', which import it); transformers-base leaves
+    the common stanza defaults (moves into library, test-suite 'tests',
+    which import it); vector leaves the common stanza defaults (moves into
+    library, test-suite 'tests', which import it); witherable leaves the
+    common stanza defaults (moves into library, test-suite 'tests', which
+    import it); the executable 'purs' loses -Wno-unused-packages, so the
+    check runs there; the test-suite 'tests' loses -Wno-unused-packages, so
+    the check runs there. Later hunk: a match over -fmax-pmcheck-models is
+    an error in this compiler, so Language.PureScript.TypeChecker.Entailment
+    raises the limit to 50,000 with an OPTIONS_GHC pragma for forClassName
+    Later hunk: this compiler's base has no head, tail, init or last, so
+    their uses are written with Data.List.NonEmpty through nonEmpty, the
+    error written out, and the flags go with the category;
+    CST.Positions imports fromString for the literal under
+    OverloadedStrings.
 - name: SafeSemaphore
   version: 0.10.1
   tier: 3
@@ -8006,7 +8960,10 @@ packages:
     Servant.Client.Core.MultiVerb.ResponseUnrender.fromSomeClientResponse
     maps over its Alternative with <$> rather than do-notation, since this
     compiler has no ApplicativeDo. Later hunk: the cabal file loses
-    -Wincomplete-uni-patterns, a flag this compiler lacks
+    -Wincomplete-uni-patterns, a flag this compiler lacks Later hunk: this
+    compiler's base has no head, tail, init or last, so their uses are
+    written with Data.List.NonEmpty through nonEmpty, the error written out,
+    and the flags go with the category.
 - name: socks
   version: 0.6.1
   tier: 3
@@ -8018,9 +8975,13 @@ packages:
   note: no tag for 0.6.1 in https://github.com/vincenthz/hs-socks.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Network.Socks5.Wire imports
-    Basement.Compat.Base without its fromInteger, fromRational and negate, since
-    the syntax is now rebindable and the module took the Prelude's for its literals
+    deliberate exception to the no-modification rule: Network.Socks5.Wire
+    imports Basement.Compat.Base without its fromInteger, fromRational and
+    negate, since the syntax is now rebindable and the module took the
+    Prelude's for its literals Later hunk: this compiler's base has no head,
+    tail, init or last, so their uses are written with Data.List.NonEmpty
+    through nonEmpty, the error written out, and the -Wno-x-partial flags go
+    with the category.
 - name: statistics
   version: 0.16.5.0
   tier: 3
@@ -8042,6 +9003,10 @@ packages:
     lambda whose pattern can fail is an error in this compiler, so the
     matches of Statistics/Regression.hs, Statistics/Test/MannWhitneyU.hs get
     an error alternative; the cabal, libtests copies carry the same edit
+    Later hunk: this compiler's base has no head, tail, init or last, so
+    their uses are written with Data.List.NonEmpty through nonEmpty, the
+    error written out, and the flags go with the category
+    (also its copies under projects/*/vendored/).
 - name: tasty-rerun
   version: 1.1.20
   tier: 3

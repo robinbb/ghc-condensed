@@ -14,7 +14,7 @@ module Arsec
     , module Text.ParserCombinators.Parsec.Prim
     ) where
 
-import Prelude hiding (head, tail)
+import Prelude
 import Control.Monad
 import Control.Applicative
 import Data.Char

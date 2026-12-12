@@ -2,6 +2,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Main (main) where
 import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.Exit
 import Data.ByteString.Lazy.Char8 (unpack)
@@ -20,7 +21,7 @@ tokens :-
   let            { \_ -> Let }
   in             { \_ -> In }
   $digit+                               { \s -> Int (read (unpack s)) }
-  [\=\+\-\*\/\(\)]                      { \s -> Sym (head (unpack s)) }
+  [\=\+\-\*\/\(\)]                      { \s -> Sym ((maybe (error "head: empty list") NE.head . NE.nonEmpty) (unpack s)) }
   $alpha [$alpha $digit \_ \']*         { \s -> Var (unpack s) }
 
 {

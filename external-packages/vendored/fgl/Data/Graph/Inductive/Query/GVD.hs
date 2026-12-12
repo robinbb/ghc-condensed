@@ -11,9 +11,9 @@ module Data.Graph.Inductive.Query.GVD (
 --    vdO,nnO,nsO
 ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (concat, filter, head, last, map, repeat, zip)
+import Data.List (concat, filter, map, repeat, zip)
 import Data.Maybe (Maybe)
 import Data.Tuple (fst, snd)
 import Data.Function ((.))
@@ -30,6 +30,7 @@ import Data.Graph.Inductive.Basic
 import Data.Graph.Inductive.Graph
 import Data.Graph.Inductive.Internal.RootPath
 import Data.Graph.Inductive.Query.SP          (dijkstra)
+import qualified Data.List.NonEmpty as NE
 
 -- | Representation of a shortest path forest.
 type Voronoi a = LRTree a
@@ -51,22 +52,22 @@ gvdOut vs = dijkstra (H.build (zip (repeat 0) (map (\v->LP [(v,0)]) vs)))
 --   specified node is not one of the root nodes of the shortest path
 --   forest, an empty list will be returned).
 voronoiSet :: Node -> Voronoi b -> [Node]
-voronoiSet v = nub . concat . filter (\p->last p==v) . map (map fst . unLPath)
+voronoiSet v = nub . concat . filter (\p->maybe (error "last: empty list") NE.last (NE.nonEmpty p)==v) . map (map fst . unLPath)
 
 -- | Try to construct a path to/from a specified node to one of the
 --   root nodes of the shortest path forest.
 maybePath :: Node -> Voronoi b -> Maybe (LPath b)
-maybePath v = listToMaybe . filter ((v==) . fst . head . unLPath)
+maybePath v = listToMaybe . filter ((v==) . fst . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . unLPath)
 
 -- | Try to determine the nearest root node to the one specified in the
 --   shortest path forest.
 nearestNode :: Node -> Voronoi b -> Maybe Node
-nearestNode v = fmap (fst . last . unLPath) . maybePath v
+nearestNode v = fmap (fst . (maybe (error "last: empty list") NE.last . NE.nonEmpty) . unLPath) . maybePath v
 
 -- | The distance to the 'nearestNode' (if there is one) in the
 --   shortest path forest.
 nearestDist :: Node -> Voronoi b -> Maybe b
-nearestDist v = fmap (snd . head . unLPath) . maybePath v
+nearestDist v = fmap (snd . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . unLPath) . maybePath v
 
 -- | Try to construct a path to/from a specified node to one of the
 --   root nodes of the shortest path forest.

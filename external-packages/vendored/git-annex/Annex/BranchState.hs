@@ -13,7 +13,6 @@ import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
 import Data.Function (($), (.))
 import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord((<)))
-import qualified Prelude (init)
 
 import Annex.Common
 import Types.BranchState
@@ -24,6 +23,8 @@ import qualified Git
 
 import Control.Concurrent
 import qualified Data.ByteString.Lazy as L
+import qualified Data.List.NonEmpty as NE
+import Prelude (error)
 
 getState :: Annex BranchState
 getState = do
@@ -130,7 +131,7 @@ setCache file content = changeState $ \s -> s
   where
 	add l
 		| length l < logFilesToCache = (file, content) : l
-		| otherwise = (file, content) : Prelude.init l
+		| otherwise = (file, content) : maybe (error "init: empty list") NE.init (NE.nonEmpty l)
 
 getCache :: OsPath -> BranchState -> Maybe L.ByteString
 getCache file state = go (cachedFileContents state)

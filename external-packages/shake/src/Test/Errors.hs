@@ -2,7 +2,7 @@
 
 module Test.Errors(main) where
 
-import Prelude (fromInteger, fromRational)
+import Prelude (fromInteger, fromRational, maybe)
 
 import Data.Bool (not, (&&))
 import Data.Function (flip, ($), (.))
@@ -31,6 +31,7 @@ import Control.Exception.Extra
 import System.Directory as IO
 import System.Time.Extra
 import qualified System.IO.Extra as IO
+import qualified Data.List.NonEmpty as NE
 
 
 data Args = Die deriving (Eq,Enum,Bounded,Show)
@@ -82,7 +83,7 @@ main = testBuildArgs test optionsEnum $ \args -> do
 
     "retry*" %> \out -> do
         ref <- liftIO $ newIORef 3
-        actionRetry (read [last out]) $ liftIO $ do
+        actionRetry (read [maybe (error "last: empty list") NE.last (NE.nonEmpty out)]) $ liftIO $ do
             old <- readIORef ref
             writeIORef ref $ old - 1
             if old == 0 then writeFile' out "" else fail "die"

@@ -85,6 +85,7 @@ module Graphics.Rendering.Chart.Drawing
 ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Data.Default.Class
 -- lens < 4 includes Control.Lens.Zipper.moveTo which clashes
@@ -256,7 +257,7 @@ drawTextsR hta vta angle p s = case num of
         withTranslation p $
           withRotation theta $ do
             tss <- mapM textSize ss
-            let ts = head tss
+            let ts = (maybe (error "head: empty list") NE.head . NE.nonEmpty) tss
             let -- widths = map textSizeWidth tss
                 -- maxw   = maximum widths
                 maxh   = maximum (map textSizeYBearing tss)

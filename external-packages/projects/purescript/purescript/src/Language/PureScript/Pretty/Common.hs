@@ -18,6 +18,7 @@ import Language.PureScript.CST.Lexer (isUnquotedKey)
 
 import Text.PrettyPrint.Boxes (Box(..), emptyBox, text, top, vcat, (//))
 import Text.PrettyPrint.Boxes qualified as Box
+import qualified Data.List.NonEmpty as NE
 
 parensT :: Text -> Text
 parensT s = "(" <> s <> ")"
@@ -67,7 +68,7 @@ instance Emit StrPos where
   emit str =
     -- TODO(Christoph): get rid of T.unpack
     let newlines = elemIndices '\n' (T.unpack str)
-        index = if null newlines then 0 else last newlines + 1
+        index = if null newlines then 0 else maybe (error "last: empty list") NE.last (NE.nonEmpty newlines) + 1
     in
     StrPos (SourcePos { sourcePosLine = length newlines, sourcePosColumn = T.length str - index }, str, [])
 

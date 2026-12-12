@@ -11,6 +11,7 @@ import Data.Char
 
 import System.Environment
 import Control.Monad
+import qualified Data.List.NonEmpty as NE
 
 -- To keep it backward compatible with pre-Haskell 98 compilers..
 #define fail ioError
@@ -23,7 +24,7 @@ type Picture   =  [[Char]]
 
 height, width :: Picture -> Int
 height p       = length p
-width  p       = length (head p)
+width  p       = length (maybe (error "head: empty list") NE.head (NE.nonEmpty p))
 
 above, beside :: Picture -> Picture -> Picture
 above          = (++)

@@ -12,9 +12,9 @@ module Brick.Widgets.CommentDialog
 
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (last, length)
+import Data.List (length)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(True))
 import Data.Function (($), (.))
@@ -40,6 +40,7 @@ import           Lens.Micro.TH
 import           Lens.Micro.Mtl
 
 import           Brick.Widgets.Edit.EmacsBindings
+import qualified Data.List.NonEmpty as NE
 
 data CommentWidget n = CommentWidget
   { _origComment :: Text
@@ -94,6 +95,6 @@ gotoEnd :: Monoid a => TextZipper a -> TextZipper a
 gotoEnd zipper =
   let
     lengths = lineLengths zipper
-    (row, col) = (length lengths, last lengths)
+    (row, col) = (length lengths, maybe (error "last: empty list") NE.last (NE.nonEmpty lengths))
   in
     moveCursor (row-1, col) zipper

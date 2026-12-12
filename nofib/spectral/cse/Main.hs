@@ -16,10 +16,10 @@
 module Main (main) where
 
 import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
 
-import Data.List (concat, dropWhile, elem, foldr, foldr1, head, map, null,
+import Data.List (concat, dropWhile, elem, foldr, foldr1, map, null,
                   repeat, scanl, scanr, take, unlines, zipWith, (++))
 import Data.Tuple (snd)
 import Data.Bool (Bool(False, True), otherwise)
@@ -36,6 +36,7 @@ import Prelude (Integral(mod), Num((+)), seq)
 import StateMonad
 import Control.Monad (forM_)
 import System.Environment (getArgs)
+import qualified Data.List.NonEmpty as NE
 
 -- partain: I think this has to be here
 infix +=>      -- overide function at single point
@@ -102,7 +103,7 @@ findCommon  = snd . foldr sim (id,[])
      if null ms then
        (r, [(n,s,rcs)] ++ lg)
      else
-       ((n +=> head ms) r, lg)
+       ((n +=> maybe (error "head: empty list") NE.head (NE.nonEmpty ms)) r, lg)
          where
 	   ms  = [m | (m,s',cs')<-lg, s==s', cs'==rcs]
            rcs = map r cs

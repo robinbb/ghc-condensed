@@ -14,6 +14,7 @@
 module Data.Swagger.Internal.Schema where
 
 import Data.Eq ((==))
+import qualified Data.List.NonEmpty as NE
 import Data.String (fromString)
 import GHC.IsList (fromList, fromListN, toList)
 import Prelude (fromInteger, fromRational, negate)
@@ -347,7 +348,7 @@ sketchSchema = sketch . toJSON
           _      -> SwaggerItemsArray (map Inline ys)
       where
         ys = map go (V.toList xs)
-        allSame = and ((zipWith (==)) ys (tail ys))
+        allSame = and ((zipWith (==)) ys ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) ys))
 
         ischema = case ys of
           (z:_) | allSame -> Just z

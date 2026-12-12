@@ -51,7 +51,7 @@ import Foreign.Marshal.Array (copyArray)
 import Foreign.Ptr
 import Foreign.Storable
 import GHC.TypeLits
-import Prelude hiding (init)
+import Prelude
 import qualified Data.ByteArray as BA
 import qualified Data.ByteArray.Sized as BAS
 import qualified Data.ByteArray.Encoding as BA

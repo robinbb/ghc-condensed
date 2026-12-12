@@ -58,7 +58,7 @@ module Data.Conduit.Binary
     ) where
 
 import qualified Data.Conduit.Combinators as CC
-import Prelude hiding (head, take, drop, takeWhile, dropWhile, mapM_)
+import Prelude hiding (take, drop, takeWhile, dropWhile, mapM_)
 import qualified Data.ByteString as S
 import Data.ByteString.Unsafe (unsafeUseAsCString)
 import qualified Data.ByteString.Lazy as L

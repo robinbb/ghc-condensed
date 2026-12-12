@@ -16,7 +16,7 @@ nix:
   packages: [perl gmp ncurses zlib]
 
 # ghc-options:
-#   "$locals": -Wno-x-partial
+#   "$locals":
 #   "$locals": -fplugin Debug.Breakpoint
 
 # # for precise profiling, per https://www.tweag.io/posts/2020-01-30-haskell-profiling.html:

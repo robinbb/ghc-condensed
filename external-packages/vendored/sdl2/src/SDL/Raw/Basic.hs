@@ -49,7 +49,7 @@ import Foreign.C.Types
 import Foreign.Ptr
 import SDL.Raw.Enum
 import SDL.Raw.Types
-import Prelude hiding (init, log)
+import Prelude hiding (log)
 
 foreign import ccall "SDL.h SDL_Init" initFFI :: InitFlag -> IO CInt
 foreign import ccall "SDL.h SDL_InitSubSystem" initSubSystemFFI :: InitFlag -> IO CInt

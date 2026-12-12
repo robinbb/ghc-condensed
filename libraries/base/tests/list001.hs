@@ -8,7 +8,6 @@ import Data.Bool (Bool(False, True))
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord((<)))
 import Data.Int (Int)
-import Data.String (String)
 import System.IO (print, putStr)
 import Prelude (Num((+)), error)
 
@@ -21,22 +20,6 @@ import Control.Exception
 -- ToDo: test strictness properties.
 
 main = do
-
-  -- head
-  print (head [1,2,3,4], head "a")
-  catch (print (head [] :: String)) (\(ErrorCall _) -> putStr "head []\n")
-
-  -- tail
-  print (tail [1,2,3,4], tail "a")
-  catch (print (tail [] :: String)) (\(ErrorCall _) -> putStr "tail []\n")
-
-  -- init
-  print (init [1,2,3,4], init "a")
-  catch (print (init [] :: String)) (\(ErrorCall _) -> putStr "init []\n")
-
-  -- last
-  print (last [1,2,3,4], last "a")
-  catch (print (last [] :: String)) (\(ErrorCall _) -> putStr "last []\n")
 
   -- null
   print [null [], null "abc"]

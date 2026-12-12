@@ -42,6 +42,7 @@ import Network.TLS.State (withRNG)
 import Network.TLS.Struct
 import Network.TLS.Types
 import Network.TLS.X509
+import qualified Data.List.NonEmpty as NE
 
 {- if the RSA encryption fails we just return an empty bytestring, and let the protocol
  - fail by itself; however it would be probably better to just report it since it's an internal problem.
@@ -201,4 +202,4 @@ logKey ctx logkey = do
             debugKeyLogger (ctxDebug ctx) $
                 label ++ " " ++ dump cr ++ " " ++ dump (convert key)
   where
-    dump = init . drop 1 . showBytesHex
+    dump = (maybe (error "init: empty list") NE.init . NE.nonEmpty) . drop 1 . showBytesHex

@@ -39,6 +39,7 @@ All the code below is understood to be in the public domain.
 > import Prelude hiding (length, or, foldr, maximum, concat, foldl, foldr1, foldl1, sum, elem)
 > import Data.Ix    ( Ix(..) )
 > import Data.Array ( Array, listArray, array, (!) )
+> import qualified Data.List.NonEmpty as NE
 
 %------------------------------------------------------------------------------
 
@@ -122,7 +123,7 @@ Gofer-like stuff:
 >                       | otherwise
 >    = [x] : partition' f (x':xs)
 
-> tack x xss = (x : head xss) : tail xss
+> tack x xss = (x : maybe (error "head: empty list") NE.head (NE.nonEmpty xss)) : maybe (error "tail: empty list") NE.tail (NE.nonEmpty xss)
 
 > combinePairs :: (Ord a) => [(a,b)] -> [(a,[b])]
 > combinePairs xs =
@@ -146,7 +147,7 @@ uses partial application to optimise lookup.
 > arrElem obj = \x -> inRange size x && arr ! x
 >   where
 >       obj' = sort obj
->       size = (head obj',last obj')
+>       size = (maybe (error "head: empty list") NE.head (NE.nonEmpty obj'),maybe (error "last: empty list") NE.last (NE.nonEmpty obj'))
 >       arr = listArray size [ i `elem` obj | i <- range size ]
 
 

@@ -1,6 +1,7 @@
 {
 module Main (main) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import System.Exit
 }
 
@@ -16,7 +17,7 @@ tokens :-
   let					{ \_ -> Let }
   in					{ \_ -> In }
   $digit+				{ \s -> Int (read s) }
-  [\=\+\-\*\/\(\)]			{ \s -> Sym (head s) }
+  [\=\+\-\*\/\(\)]			{ \s -> Sym ((maybe (error "head: empty list") NE.head . NE.nonEmpty) s) }
   $alpha [$alpha $digit \_ \']*		{ \s -> Var s }
 
   -- a left-context pattern for testing

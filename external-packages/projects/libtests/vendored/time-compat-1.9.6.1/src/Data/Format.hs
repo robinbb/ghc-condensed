@@ -34,6 +34,7 @@ import Data.Void
 #endif
 import Data.Char
 import Text.ParserCombinators.ReadP
+import qualified Data.List.NonEmpty as NE
 
 
 #if MIN_VERSION_base(4,8,0)
@@ -234,7 +235,7 @@ zeroPad (Just i) s = replicate (i - length s) '0' ++ s
 trimTrailing :: String -> String
 trimTrailing "" = ""
 trimTrailing "." = ""
-trimTrailing s | last s == '0' = trimTrailing $ init s
+trimTrailing s | maybe (error "last: empty list") NE.last (NE.nonEmpty s) == '0' = trimTrailing $ maybe (error "init: empty list") NE.init (NE.nonEmpty s)
 trimTrailing s = s
 
 showNumber :: Show t => SignOption -> Maybe Int -> t -> Maybe String

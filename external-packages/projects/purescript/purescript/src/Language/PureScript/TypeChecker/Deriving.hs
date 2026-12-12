@@ -9,6 +9,7 @@ import Control.Monad (fail)
 import Data.String (fromString)
 
 import Protolude hiding (Type)
+import Prelude (error)
 
 import Control.Lens (both, over)
 import Control.Monad.Error.Class (liftEither)
@@ -16,7 +17,7 @@ import Control.Monad.Trans.Writer (Writer, WriterT, runWriter, runWriterT)
 import Control.Monad.Writer.Class (MonadWriter(..))
 import Data.Align (align, unalign)
 import Data.Foldable (foldl1, foldr1)
-import Data.List (init, last, zipWith3, (!!))
+import Data.List (zipWith3, (!!))
 import Data.Map qualified as M
 import Data.These (These(..), mergeTheseWith, these)
 
@@ -37,6 +38,7 @@ import Language.PureScript.TypeChecker.Monad (CheckState, getEnv, getTypeClassDi
 import Language.PureScript.TypeChecker.Synonyms (replaceAllTypeSynonyms)
 import Language.PureScript.TypeClassDictionaries (TypeClassDictionaryInScope(..))
 import Language.PureScript.Types (Constraint(..), pattern REmptyKinded, SourceType, Type(..), completeBinderList, eqType, everythingOnTypes, replaceAllTypeVars, srcTypeVar, usedTypeVariables)
+import qualified Data.List.NonEmpty as NE
 
 -- | Extract the name of the newtype appearing in the last type argument of
 -- a derived newtype instance.
@@ -105,10 +107,10 @@ deriveInstance instType className strategy = do
 
     NewtypeStrategy ->
       case tys of
-        _ : _ | Just utc <- unwrapTypeConstructor (last tys)
+        _ : _ | Just utc <- unwrapTypeConstructor (maybe (error "last: empty list") NE.last (NE.nonEmpty tys))
               , mn == utcModuleName utc
               -> deriveNewtypeInstance className tys utc
-              | otherwise -> throwError . errorMessage $ ExpectedTypeConstructor className tys (last tys)
+              | otherwise -> throwError . errorMessage $ ExpectedTypeConstructor className tys (maybe (error "last: empty list") NE.last (NE.nonEmpty tys))
         _ -> throwError . errorMessage $ InvalidNewtypeInstance className tys
 
 deriveNewtypeInstance
@@ -141,7 +143,7 @@ deriveNewtypeInstance className tys (UnwrappedTypeConstructor mn tyConNm dkargs 
           let subst = zipWith (\(name, _) t -> (name, t)) tyArgNames dargs <> zip tyKindNames dkargs
           wrapped''' <- replaceAllTypeSynonyms $ replaceAllTypeVars subst wrapped''
           tys' <- mapM replaceAllTypeSynonyms tys
-          return (DeferredDictionary className (init tys' ++ [wrapped''']))
+          return (DeferredDictionary className (maybe (error "init: empty list") NE.init (NE.nonEmpty tys') ++ [wrapped''']))
         Nothing -> throwError . errorMessage $ InvalidNewtypeInstance className tys
     go _ _ _ _ = throwError . errorMessage $ InvalidNewtypeInstance className tys
 
@@ -163,14 +165,14 @@ deriveNewtypeInstance className tys (UnwrappedTypeConstructor mn tyConNm dkargs 
           for_ (M.lookup constraintClass (typeClasses env)) $ \TypeClassData{ typeClassDependencies = deps } ->
             -- We need to check whether the newtype is mentioned, because of classes like MonadWriter
             -- with its Monoid superclass constraint.
-            when (not (null args) && any ((fst (last args) `elem`) . usedTypeVariables) constraintArgs) $ do
+            when (not (null args) && any ((fst (maybe (error "last: empty list") NE.last (NE.nonEmpty args)) `elem`) . usedTypeVariables) constraintArgs) $ do
               -- For now, we only verify superclasses where the newtype is the only argument,
               -- or for which all other arguments are determined by functional dependencies.
               -- Everything else raises a UnverifiableSuperclassInstance warning.
               -- This covers pretty much all cases we're interested in, but later we might want to do
               -- more work to extend this to other superclass relationships.
               let determined = map (srcTypeVar . fst . (args !!)) . ordNub . concatMap fdDetermined . filter ((== [length args - 1]) . fdDeterminers) $ deps
-              if eqType (last constraintArgs) (srcTypeVar . fst $ last args) && all (`elem` determined) (init constraintArgs)
+              if eqType (maybe (error "last: empty list") NE.last (NE.nonEmpty constraintArgs)) (srcTypeVar . fst $ maybe (error "last: empty list") NE.last (NE.nonEmpty args)) && all (`elem` determined) (maybe (error "init: empty list") NE.init (NE.nonEmpty constraintArgs))
                 then do
                   -- Now make sure that a superclass instance was derived. Again, this is not a complete
                   -- check, since the superclass might have multiple type arguments, so overlaps might still

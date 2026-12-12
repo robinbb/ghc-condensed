@@ -340,7 +340,7 @@ module GHC (
   * inline bits of GHC.Driver.Main here to simplify layering: hscTcExpr, hscStmt.
 -}
 
-import GHC.Prelude hiding (init)
+import GHC.Prelude
 
 import GHC.Platform
 

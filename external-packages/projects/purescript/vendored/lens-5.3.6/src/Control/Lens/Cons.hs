@@ -68,6 +68,7 @@ import           Data.Word
 import           Control.Applicative (ZipList(..))
 import           Control.Monad.State.Class as State
 import           Prelude
+import qualified Data.List.NonEmpty as NE
 
 -- $setup
 -- >>> :set -XNoOverloadedStrings
@@ -404,7 +405,7 @@ class Snoc s t a b | s -> a, t -> b, s b -> t, t a -> s where
 instance Snoc [a] [b] a b where
   _Snoc = prism (\(as,a) -> as Prelude.++ [a]) $ \aas -> if Prelude.null aas
     then Left []
-    else Right (Prelude.init aas, Prelude.last aas)
+    else Right (maybe (error "init: empty list") NE.init (NE.nonEmpty aas), maybe (error "last: empty list") NE.last (NE.nonEmpty aas))
   {-# INLINE _Snoc #-}
 
 instance Snoc (ZipList a) (ZipList b) a b where

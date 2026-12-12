@@ -13,6 +13,7 @@ module Text.StringTemplate.Base
      parseSTMPNames
     ) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import Control.Arrow
 import Control.Applicative hiding ((<|>),many,optional)
 import Control.Monad
@@ -465,7 +466,7 @@ exprn = do
                      <|> subexprn)
              <?> "expression"
   templ <- tmplChain
-  return $ fromMany (showVal <*> head exprs)
+  return $ fromMany (showVal <*> (maybe (error "head: empty list") NE.head . NE.nonEmpty) exprs)
              ((sequence exprs >>=) . seqTmpls') templ
       where tmplChain = many (char ':' >> iterApp <$> comlist (anonTmpl <|> regTemplate)) <?> "template call"
 
@@ -526,9 +527,9 @@ functn = do
        <|> try (string "length") <|> string "last" <?> "function"
   (fApply f .) <$> around '(' subexprn ')'
       where fApply str (LI xs)
-                | str == "first"  = if null xs then SNull else head xs
-                | str == "last"   = if null xs then SNull else last xs
-                | str == "rest"   = if null xs then SNull else (LI . tail) xs
+                | str == "first"  = if null xs then SNull else (maybe (error "head: empty list") NE.head . NE.nonEmpty) xs
+                | str == "last"   = if null xs then SNull else (maybe (error "last: empty list") NE.last . NE.nonEmpty) xs
+                | str == "rest"   = if null xs then SNull else (LI . (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)) xs
                 | str == "reverse" = LI . reverse $ xs
                 | str == "strip"  = LI . filter (not . liNil) $ xs
                 | str == "length" = STR . show . length $ xs

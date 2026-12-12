@@ -93,7 +93,7 @@ import Data.String (fromString)
 import Prelude (fromInteger)
 import Prelude (error)
 
-import Data.List (all, break, concat, drop, dropWhile, elem, filter, init,
+import Data.List (all, break, concat, drop, dropWhile, elem, filter, 
                   lines, map, null, reverse, takeWhile, unlines, unwords,
                   zipWith, (++))
 import Data.Either (Either(Left, Right), either)
@@ -117,7 +117,7 @@ import Control.Monad (when)
 import Data.Char
 import Data.Default
 import Data.List.Extra (intercalate, isInfixOf, nubSort)
-import Data.List.NonEmpty qualified as NE (NonEmpty, fromList, nonEmpty)
+import Data.List.NonEmpty qualified as NE (NonEmpty, fromList, nonEmpty, init)
 import Data.List.Split (splitOn)
 import Data.Maybe
 --import Data.String.Here
@@ -527,7 +527,7 @@ parseCommandHelp t =
         cmdname = l1
         (cmdalias, rest) =
           if "(" `isPrefixOf` l3 && ")" `isSuffixOf` l3
-          then (drop 1 $ init l3, ls)
+          then (drop 1 $ (maybe (error "init: empty list") NE.init . NE.nonEmpty) l3, ls)
           else ([], l3:ls)
         (preamblels, rest2) = break (== "Flags:") $ dropWhile null rest
         postamblels = dropWhile null $ dropWhile (not . null) rest2

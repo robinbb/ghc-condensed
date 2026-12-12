@@ -10,8 +10,7 @@ module GHC.CmmToAsm.BlockLayout
     ( sequenceTop, backendMaintainsCfg)
 where
 
-import GHC.Prelude hiding (head, init, last, tail)
-import qualified GHC.Prelude as Partial (head, tail)
+import GHC.Prelude
 
 import GHC.Platform
 
@@ -353,7 +352,7 @@ chainToBlocks (BlockChain blks) = fromOL blks
 breakChainAt :: BlockId -> BlockChain
              -> (BlockChain,BlockChain)
 breakChainAt bid (BlockChain blks)
-    | not (bid == Partial.head rblks)
+    | not (bid == NE.head (expectNonEmpty rblks))
     = panic "Block not in chain"
     | otherwise
     = (BlockChain (toOL lblks),
@@ -492,7 +491,7 @@ mergeChains edges chains
         merge :: forall s. [CfgEdge] -> LabelMap (Point s BlockChain) -> ST s BlockChain
         merge [] chains = do
             chains' <- mapM find =<< (nub <$> (mapM repr $ mapElems chains)) :: ST s [BlockChain]
-            return $ foldl' chainConcat (Partial.head chains') (Partial.tail chains')
+            return $ foldl' chainConcat (NE.head (expectNonEmpty chains')) (NE.tail (expectNonEmpty chains'))
         merge ((CfgEdge from to _):edges) chains
         --   | pprTrace "merge" (ppr (from,to) <> ppr chains) False
         --   = undefined
@@ -592,8 +591,8 @@ buildChains edges blocks
             toChain <- readSTRef toRef
             let newChain = chainConcat fromChain toChain
             ref <- newSTRef newChain
-            let start = Partial.head $ takeL 1 newChain
-            let end = Partial.head $ takeR 1 newChain
+            let start = NE.head (expectNonEmpty (takeL 1 newChain))
+            let end = NE.head (expectNonEmpty (takeR 1 newChain))
             -- chains <- sequence $ mapMap readSTRef chainStarts
             -- pprTraceM "pre-fuse chains:" $ ppr chains
             buildNext

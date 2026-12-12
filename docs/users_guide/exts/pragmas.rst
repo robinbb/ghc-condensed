@@ -222,9 +222,9 @@ category ``deprecations`` applies, and they can be suppressed with the flag
 
 If a category is specified, the warning can instead be suppressed with the flag
 ``-Wno-x-⟨category⟩``, for example warnings from the following pragma can be
-suppressed with ``-Wno-x-partial``::
+suppressed with ``-Wno-x-unsafe``::
 
-    {-# WARNING in "x-partial" head "This function is partial..." #-}
+    {-# WARNING in "x-unsafe" unsafeIndex "This function is unchecked..." #-}
 
 Alternatively, warnings from all ``WARNING`` and ``DEPRECATED`` pragmas
 regardless of category can be suppressed with

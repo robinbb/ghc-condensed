@@ -647,7 +647,7 @@ addNameClashErrRn rdr_name gres
     -- Note [Skipping ambiguity errors at use sites of local declarations]
     can_skip = num_non_flds >= 2
             || (num_non_flds >= 1 && num_flds >= 1
-                                  && not (isNoFieldSelectorGRE (head flds)))
+                                  && not (isNoFieldSelectorGRE (NE.head (expectNonEmpty flds))))
     (flds, non_flds) = NE.partition isRecFldGRE gres
     num_flds     = length flds
     num_non_flds = length non_flds

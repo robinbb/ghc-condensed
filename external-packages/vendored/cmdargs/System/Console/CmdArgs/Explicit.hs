@@ -65,9 +65,9 @@ module System.Console.CmdArgs.Explicit(
     Complete(..), complete
     ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
-import Data.List (all, concatMap, elem, foldl, head, length, lookup, map,
+import Data.List (all, concatMap, elem, foldl, length, lookup, map,
                   words, (++), (!!))
 import Data.Either (Either(Left, Right))
 import Data.Bool ((&&))
@@ -95,6 +95,7 @@ import Data.Maybe
 import System.Environment
 import System.Exit
 import System.IO
+import qualified Data.List.NonEmpty as NE
 
 
 -- | Process the flags obtained by @'getArgs'@ and @'expandArgsAt'@ with a mode. Displays
@@ -122,7 +123,7 @@ processArgs m = do
             exitWith ExitSuccess
         Nothing -> do
             nam <- getProgName
-            let var = mplus (lookup ("CMDARGS_HELPER_" ++ show (map toUpper $ head $ modeNames m ++ [nam])) env)
+            let var = mplus (lookup ("CMDARGS_HELPER_" ++ show (map toUpper $ maybe (error "head: empty list") NE.head (NE.nonEmpty (modeNames m ++ [nam])))) env)
                             (lookup "CMDARGS_HELPER" env)
             case var of
                 Nothing -> processValueIO m =<< (if modeExpandAt m then expandArgsAt else return) =<< getArgs

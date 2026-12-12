@@ -13,7 +13,7 @@ maintainer:          ben@smart-cactus.org
 build-type:          Simple
 
 common shared-settings
-  ghc-options: -Wall -Wno-x-partial
+  ghc-options: -Wall
   default-extensions: ScopedTypeVariables
 
 library

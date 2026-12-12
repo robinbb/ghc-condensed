@@ -5,9 +5,9 @@
 -- ==========================================================--
 
 module Main where
-import Prelude (fromInteger)
-import Data.List (drop, dropWhile, elem, head, length, map, repeat, reverse,
-                  tail, take, takeWhile, (++))
+import Prelude (fromInteger, maybe)
+import Data.List (drop, dropWhile, elem, length, map, repeat, reverse,
+                  take, takeWhile, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
 import Data.Function (const, id, ($), (.))
@@ -22,6 +22,7 @@ import Prelude (Integral(mod), Num((*), (+), (-)), error)
 import Control.Monad
 import Data.Char -- 1.3
 import NofibUtils
+import qualified Data.List.NonEmpty as NE
 ----------------------------------------------------------
 -- Lexemes                                              --
 ----------------------------------------------------------
@@ -252,7 +253,7 @@ leLex l n (c:cs)
      then if n == 1
           then
           {- This is a CPP line number thingy -}
-          let lineNoText  = takeWhile isDigit (tail cs)
+          let lineNoText  = takeWhile isDigit (maybe (error "tail: empty list") NE.tail (NE.nonEmpty cs))
               lineNo      = leStringToInt lineNoText
               nextLine    = drop 1 (dropWhile ((/=) '\n') cs)
           in
@@ -665,7 +666,7 @@ pgAlts ps env toks
              else if n1 > n2 then x1
              else x2
      in
-        useAlts ps (head (toks ++ [pgEOF]))
+        useAlts ps (maybe (error "head: empty list") NE.head (NE.nonEmpty (toks ++ [pgEOF])))
 
 
 -- ==========================================================--
@@ -854,7 +855,7 @@ pgGetLineNumber :: Parser a -> Parser (Int, a)
 
 pgGetLineNumber p env toks
    = let
-         lineNo = case (head (toks ++ [pgEOF])) of (l, n, w, t) -> l
+         lineNo = case (maybe (error "head: empty list") NE.head (NE.nonEmpty (toks ++ [pgEOF]))) of (l, n, w, t) -> l
      in
          case p env toks of
          {
@@ -919,7 +920,7 @@ pgDeclList p
 
 {- FIX THESE UP -}
 utLookupDef env k def
-   = head ( [ vv | (kk,vv) <- env, kk == k] ++ [def] )
+   = maybe (error "head: empty list") NE.head (NE.nonEmpty ( [ vv | (kk,vv) <- env, kk == k] ++ [def] ))
 panic = error
 {- END FIXUPS -}
 
@@ -928,7 +929,7 @@ paLiteral
    = pgAlts
      [
         pgApply (LiteralInt . leStringToInt) (pgItem Lintlit),
-        pgApply (LiteralChar . head)         (pgItem Lcharlit),
+        pgApply (LiteralChar . (maybe (error "head: empty list") NE.head . NE.nonEmpty))         (pgItem Lcharlit),
         pgApply LiteralString              (pgItem Lstringlit)
      ]
 
@@ -1297,7 +1298,7 @@ hsDoExpr stack env toks =
                  if assocS2 == InfixR &&
                     assocIn == InfixR
                  then shift
-	         else PFail (head toks) -- Because of ambiguousness
+	         else PFail (maybe (error "head: empty list") NE.head (NE.nonEmpty toks)) -- Because of ambiguousness
            | not validIn && opS2
               -> reduce
              where
@@ -1369,7 +1370,7 @@ showx (PFail t)
 
 showx (POk env toks result)
  = "\n\nSucceeded, with:\n   Size env = " ++ show (length env) ++
-   "\n   Next token = " ++ show (head toks) ++
+   "\n   Next token = " ++ show (maybe (error "head: empty list") NE.head (NE.nonEmpty toks)) ++
    "\n\n   Result = " ++ show result ++ "\n\n"
 
 -- ==========================================================--

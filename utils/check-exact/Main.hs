@@ -2,12 +2,12 @@
 {-# LANGUAGE BangPatterns #-}
 {-# OPTIONS_GHC -Wno-x-internalDebugShowMessages #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))
 import Prelude (fromInteger)
-import Data.List (elem, init, last, lookup, map, unlines, (++))
+import Data.List (elem, lookup, map, unlines, (++))
+import qualified Data.List.NonEmpty as NE
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst)
@@ -16,7 +16,7 @@ import Data.Function (id, ($), (.))
 import Control.Monad (Monad(return))
 import Data.String (String)
 import Text.Show (Show(show))
-import Prelude (error)
+import Prelude (error, maybe)
 import Data.Data
 import Data.List (intercalate)
 -- import Language.Haskell.Syntax.Binds
@@ -742,7 +742,7 @@ rmDecl2 _libdir lp = do
           go e@(GHC.L _ (GHC.HsLet{})) = do
             let decs0 = hsDecls e
             let decs = balanceCommentsList $ captureLineSpacing decs0
-            let e' = replaceDecls e (init decs)
+            let e' = replaceDecls e (maybe (error "init: empty list") NE.init (NE.nonEmpty decs))
             return e'
           go x = return x
 
@@ -800,7 +800,7 @@ rmDecl5 _libdir lp = do
           go :: HsExpr GhcPs -> Transform (HsExpr GhcPs)
           go (HsLet (tkLet, tkIn) lb expr) = do
             let decs = hsDeclsLocalBinds lb
-            let dec = last decs
+            let dec = maybe (error "last: empty list") NE.last (NE.nonEmpty decs)
             let lb' = replaceDeclsValbinds WithoutWhere lb [dec]
             return (HsLet (tkLet, tkIn) lb' expr)
           go x = return x
@@ -912,13 +912,13 @@ addHiding2 _libdir top = do
           n2 = L (noAnnSrcSpanDP0) (mkVarUnqual (mkFastString "n2"))
           v1 = L (addComma $ noAnnSrcSpanDP0) (IEVar Nothing (L noAnnSrcSpanDP0 (IEName noExtField n1)) Nothing)
           v2 = L (           noAnnSrcSpanDP0) (IEVar Nothing (L noAnnSrcSpanDP0 (IEName noExtField n2)) Nothing)
-          L ln n = last ns
+          L ln n = maybe (error "last: empty list") NE.last (NE.nonEmpty ns)
           n' = L (addComma ln) n
           impAnnList = (EpTok d1, EpTok d1, EpTok d0, [])
           imp1' = imp1 { ideclExt
                            = (ideclExt imp1) { ideclAnn
                                  = (ideclAnn $ ideclExt imp1) {importDeclImportList = impAnnList }}
-                       , ideclImportList = Just (EverythingBut, init ns ++ [n',v1,v2])}
+                       , ideclImportList = Just (EverythingBut, maybe (error "init: empty list") NE.init (NE.nonEmpty ns) ++ [n',v1,v2])}
           p' = p { hsmodImports = [L li imp1']}
         return (L l p')
 

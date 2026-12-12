@@ -22,7 +22,7 @@ import Control.Monad ((>>))
 import Prelude (fromInteger)
 
 import Data.List (all, break, drop, dropWhile, elem, filter, foldl', foldr,
-                  init, last, length, lines, map, null, takeWhile, unlines,
+                  length, lines, map, null, takeWhile, unlines,
                   words, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right))
@@ -48,6 +48,7 @@ import Yesod.Routes.Overlap (findOverlapNames)
 import Data.List (isPrefixOf)
 import Data.Maybe (mapMaybe)
 import qualified Data.Set as Set
+import qualified Data.List.NonEmpty as NE
 
 -- | A quasi-quoter to parse a string into a list of 'Resource's. Checks for
 -- overlapping routes, failing if present; use 'parseRoutesNoCheck' to skip the
@@ -124,7 +125,7 @@ resourcesFromString =
             go _ [] = Nothing
             go front [x]
                 | null x = Nothing
-                | last x == ':' = Just $ front [init x]
+                | maybe (error "last: empty list") NE.last (NE.nonEmpty x) == ':' = Just $ front [maybe (error "init: empty list") NE.init (NE.nonEmpty x)]
                 | otherwise = Nothing
             go front (x:xs) = go (front . (x:)) xs
 
@@ -366,4 +367,4 @@ lineContinuations this [] = [this]
 lineContinuations this below@(next:rest) = case unsnoc this of
     Just (this', '\\') -> (this' ++ next):rest
     _ -> this:below
-  where unsnoc s = if null s then Nothing else Just (init s, last s)
+  where unsnoc s = if null s then Nothing else Just (maybe (error "init: empty list") NE.init (NE.nonEmpty s), maybe (error "last: empty list") NE.last (NE.nonEmpty s))

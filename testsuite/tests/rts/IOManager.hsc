@@ -25,6 +25,7 @@ import Foreign.C
 import System.Posix.Types (Fd(Fd))
 
 import Prelude hiding (read)
+import qualified Data.List.NonEmpty as NE
 
 #include <sys/socket.h>
 #include <fcntl.h>
@@ -227,14 +228,15 @@ scenarioEmptyBuffers sz n m = do
   let input = map (fromIntegral :: Int -> Word8) [1..sz]
   actual <-
     withLocalSocketPairs n $ \sockets-> do
-    let (s1a, _) = head sockets
-        (_, snb) = last sockets
+    let sockets_ne = maybe (error "sockets: empty list") id (NE.nonEmpty sockets)
+        (s1a, _) = NE.head sockets_ne
+        (_, snb) = NE.last sockets_ne
     sync <- newEmptyBufPtcl
     runConcurrently $
         Concurrently (senderEmpty sync s1a input)
      *> sequenceA
           [ Concurrently (copyBetweenFdsN ReadFirst m sib si'a)
-          | ((_sia, sib), (si'a, _si'b)) <- zip sockets (tail sockets) ]
+          | ((_sia, sib), (si'a, _si'b)) <- zip sockets (NE.tail sockets_ne) ]
      *> Concurrently (receiverEmpty sync snb)
   let expected = input
   checkExpected id expected actual
@@ -284,15 +286,16 @@ scenarioFullBuffers sz n m = do
   let input = map (fromIntegral :: Int -> Word8) [1..sz]
   actual <-
     withLocalSocketPairs n $ \sockets-> do
-    let (s1a, _) = head sockets
-        (_, snb) = last sockets
+    let sockets_ne = maybe (error "sockets: empty list") id (NE.nonEmpty sockets)
+        (s1a, _) = NE.head sockets_ne
+        (_, snb) = NE.last sockets_ne
     sequence_ [ zeroFillFdBuffer sib | (_sia, sib) <- sockets ]
     sync <- newFullBufPtcl n
     runConcurrently $
         Concurrently (senderFull sync snb input)
      *> sequenceA
           [ Concurrently (copyBetweenFdsN WriteFirst m si'a sib)
-          | ((_sia, sib), (si'a, _si'b)) <- zip sockets (tail sockets) ]
+          | ((_sia, sib), (si'a, _si'b)) <- zip sockets (NE.tail sockets_ne) ]
      *> Concurrently (receiverFull sync s1a)
   let expected = input
   checkExpected (Map.delete 0 . listToBag) expected actual
@@ -353,8 +356,9 @@ scenarioEmptyFullBuffers sz n m = do
   let input = map (fromIntegral :: Int -> Word8) [1..sz]
   actual <-
     withLocalSocketPairs n $ \sockets-> do
-    let (s1a, _) = head sockets
-        (_, snb) = last sockets
+    let sockets_ne = maybe (error "sockets: empty list") id (NE.nonEmpty sockets)
+        (s1a, _) = NE.head sockets_ne
+        (_, snb) = NE.last sockets_ne
     sequence_ [ zeroFillFdBuffer sib | (_sia, sib) <- sockets ]
     syncEmpty <- newEmptyBufPtcl
     syncFull  <- newFullBufPtcl n
@@ -362,11 +366,11 @@ scenarioEmptyFullBuffers sz n m = do
         Concurrently (senderEmpty syncEmpty s1a input)
      *> sequenceA
           [ Concurrently (copyBetweenFdsN ReadFirst m sib si'a)
-          | ((_sia, sib), (si'a, _si'b)) <- zip sockets (tail sockets) ]
+          | ((_sia, sib), (si'a, _si'b)) <- zip sockets (NE.tail sockets_ne) ]
      *> Concurrently (reflectorEmptyToFull syncEmpty syncFull snb snb)
      *> sequenceA
           [ Concurrently (copyBetweenFdsN WriteFirst m si'a sib)
-          | ((_sia, sib), (si'a, _si'b)) <- zip sockets (tail sockets) ]
+          | ((_sia, sib), (si'a, _si'b)) <- zip sockets (NE.tail sockets_ne) ]
      *> Concurrently (receiverFull syncFull s1a)
   let expected = input
   checkExpected (Map.delete 0 . listToBag) expected actual
@@ -463,8 +467,9 @@ scenarioEmptyFullBuffersCancel sz n m = do
       schedules2 = map chaosMonkeySchedule [2..]
   actual <-
     withLocalSocketPairs n $ \sockets-> do
-    let (s1a, _) = head sockets
-        (_, snb) = last sockets
+    let sockets_ne = maybe (error "sockets: empty list") id (NE.nonEmpty sockets)
+        (s1a, _) = NE.head sockets_ne
+        (_, snb) = NE.last sockets_ne
     sequence_ [ zeroFillFdBuffer sib | (_sia, sib) <- sockets ]
     syncEmpty <- newEmptyBufPtcl
     syncFull  <- newFullBufPtcl n
@@ -474,14 +479,14 @@ scenarioEmptyFullBuffersCancel sz n m = do
           [ Concurrently $
               copyBetweenFdsNChaosMonkey ReadFirst m schedule sib si'a
           | ((_sia, sib), (si'a, _si'b), schedule)
-              <- zip3 sockets (tail sockets) schedules1
+              <- zip3 sockets (NE.tail sockets_ne) schedules1
           ]
      *> Concurrently (reflectorEmptyToFull syncEmpty syncFull snb snb)
      *> sequenceA
           [ Concurrently $
               copyBetweenFdsNChaosMonkey WriteFirst m schedule si'a sib
           | ((_sia, sib), (si'a, _si'b), schedule)
-              <- zip3 sockets (tail sockets) schedules2
+              <- zip3 sockets (NE.tail sockets_ne) schedules2
           ]
      *> Concurrently (receiverFull syncFull s1a)
   let expected = input

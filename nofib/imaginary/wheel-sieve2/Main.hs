@@ -3,9 +3,9 @@
 -- See article "Lazy wheel sieves and spirals of primes" (to appear, JFP).
 
 import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
-import Data.List (dropWhile, foldr, head, span, tail, zipWith3, (!!))
+import Data.List (dropWhile, foldr, span, zipWith3, (!!))
 import Data.Bool ((||))
 import Data.Function (const, ($))
 import Data.Eq (Eq((==)))
@@ -16,6 +16,7 @@ import System.IO (print)
 import Prelude (Integral(mod), Num((*), (+), (-)), (^))
 import System.Environment
 import Control.Monad (forM_)
+import qualified Data.List.NonEmpty as NE
 
 prime :: Int -> Int
 prime n = primes !! n
@@ -31,11 +32,11 @@ spiral (Wheel s ms ns:ws) ps qs input =
   turn o n rs =
     let n' = o+n in
     if n'==2 || n'<q then n':rs else dropWhile (<n') sp
-  sp = spiral ws (tail ps) (tail qs) input
+  sp = spiral ws (maybe (error "tail: empty list") NE.tail (NE.nonEmpty ps)) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty qs)) input
   -- It's always the case that input^4 > head qs,
   -- but GHC doesn't know that. We do this so that stuff
   -- isn't floated to top-level into a CAF.
-  q = min (input^4) (head qs)
+  q = min (input^4) (maybe (error "head: empty list") NE.head (NE.nonEmpty qs))
 spiral _ _ _ _ = error "spiral: unexpected arguments"
 
 squares :: [Int] -> [Int]

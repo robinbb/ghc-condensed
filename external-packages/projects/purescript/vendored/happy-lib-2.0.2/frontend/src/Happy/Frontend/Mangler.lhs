@@ -9,9 +9,9 @@ Mangler converts AbsSyn to Grammar
 > module Happy.Frontend.Mangler (mangler) where
 
 > import Control.Monad ((>>=))
-> import Prelude (fromInteger)
+> import Prelude (fromInteger, maybe)
 > import Control.Monad (return)
-> import Data.List (concat, elem, filter, last, length, lookup, map, null,
+> import Data.List (concat, elem, filter, length, lookup, map, null,
 >                   reverse, span, zip, zipWith, (++))
 > import Data.Maybe (Maybe(Just, Nothing))
 > import Data.Either (Either(Left, Right))
@@ -41,6 +41,7 @@ Mangler converts AbsSyn to Grammar
 > import Data.Ord
 
 > import Control.Monad.Writer ( Writer, mapWriter, runWriter )
+> import qualified Data.List.NonEmpty as NE
 
 -----------------------------------------------------------------------------
 -- The Mangler
@@ -168,7 +169,7 @@ Translate the rules from string to name-based.
 >       mkPrec lhs PrecNone =
 >         case filter (flip elem terminal_names) lhs of
 >                            [] -> Right No
->                            xs -> case lookup (last xs) prios of
+>                            xs -> case lookup (maybe (error "last: empty list") NE.last (NE.nonEmpty xs)) prios of
 >                                    Nothing -> Right No
 >                                    Just p  -> Right p
 >       mkPrec _ (PrecId s) =
@@ -252,7 +253,7 @@ Get the token specs in terms of Names.
 >               token_names       = env_array,
 >               first_nonterm     = first_nt,
 >               first_term        = first_t,
->               eof_term          = last terminal_names,
+>               eof_term          = maybe (error "last: empty list") NE.last (NE.nonEmpty terminal_names),
 >               priorities        = prios,
 >               attributes        = attrs,
 >               attributetype     = attrType

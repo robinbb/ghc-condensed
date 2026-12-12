@@ -9,9 +9,9 @@ module Data.Graph.Inductive.Query.MST (
     LRTree
 ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (head, map, reverse, (++))
+import Data.List (map, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool ((||))
 import Data.Eq (Eq((==)))
@@ -20,6 +20,7 @@ import Prelude (Real)
 import           Data.Graph.Inductive.Graph
 import qualified Data.Graph.Inductive.Internal.Heap     as H
 import           Data.Graph.Inductive.Internal.RootPath
+import qualified Data.List.NonEmpty as NE
 
 
 newEdges :: LPath b -> Context a b -> [H.Heap b (LPath b)]
@@ -45,7 +46,7 @@ msPath :: LRTree b -> Node -> Node -> Path
 msPath t a b = joinPaths (getLPathNodes a t) (getLPathNodes b t)
 
 joinPaths :: Path -> Path -> Path
-joinPaths p = joinAt (head p) p
+joinPaths p = joinAt (maybe (error "head: empty list") NE.head (NE.nonEmpty p)) p
 
 joinAt :: Node -> Path -> Path -> Path
 joinAt _ (v:vs) (w:ws) | v==w = joinAt v vs ws

@@ -33,9 +33,9 @@ module System.IO.HVFS.InstanceHelpers(-- * HVFSStat objects
                                         getFullSlice)
     where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (head, lookup, map, null, tail, (++))
+import Data.List (lookup, map, null, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst)
@@ -65,6 +65,7 @@ import System.IO.HVFS
 import           System.IO.HVIO        (newStreamReader)
 import           System.Path           (absNormPath)
 import           System.Path.NameManip (slice_path)
+import qualified Data.List.NonEmpty as NE
 
 {- | A simple "System.IO.HVFS.HVFSStat"
 class that assumes that everything is either a file
@@ -124,9 +125,9 @@ nice_slice path
   | path == [pathSeparator] = []
   | otherwise =
       let sliced1 = slice_path path
-          h = head sliced1
-          t = tail sliced1
-          newh =  if isPathSeparator (head h) then tail h else h
+          h = maybe (error "head: empty list") NE.head (NE.nonEmpty sliced1)
+          t = maybe (error "tail: empty list") NE.tail (NE.nonEmpty sliced1)
+          newh =  if isPathSeparator (maybe (error "head: empty list") NE.head (NE.nonEmpty h)) then maybe (error "tail: empty list") NE.tail (NE.nonEmpty h) else h
           sliced2 = newh : t
       in sliced2
 
@@ -153,9 +154,9 @@ findMelem x path
   | path == [pathSeparator] = readIORef (content x) >>= return . MemoryDirectory
   | otherwise =
     let sliced1 = slice_path path
-        h = head sliced1
-        t = tail sliced1
-        newh = if (h /= [pathSeparator]) && isPathSeparator (head h) then tail h else h
+        h = maybe (error "head: empty list") NE.head (NE.nonEmpty sliced1)
+        t = maybe (error "tail: empty list") NE.tail (NE.nonEmpty sliced1)
+        newh = if (h /= [pathSeparator]) && isPathSeparator (maybe (error "head: empty list") NE.head (NE.nonEmpty h)) then maybe (error "tail: empty list") NE.tail (NE.nonEmpty h) else h
         sliced2 = newh : t
 
         -- Walk the tree
@@ -165,13 +166,13 @@ findMelem x path
           | null zs = Right y
           | zs == [[pathSeparator]] = Right y
           | otherwise = case y of
-              MemoryFile _ -> Left $ "Attempt to look up name " ++ head zs ++ " in file"
+              MemoryFile _ -> Left $ "Attempt to look up name " ++ maybe (error "head: empty list") NE.head (NE.nonEmpty zs) ++ " in file"
               MemoryDirectory y ->
-                let newentry = case lookup (head zs) y of
-                                  Nothing -> Left $ "Couldn't find entry " ++ head zs
+                let newentry = case lookup (maybe (error "head: empty list") NE.head (NE.nonEmpty zs)) y of
+                                  Nothing -> Left $ "Couldn't find entry " ++ maybe (error "head: empty list") NE.head (NE.nonEmpty zs)
                                   Just a -> Right a
                 in do newobj <- newentry
-                      walk newobj (tail zs)
+                      walk newobj (maybe (error "tail: empty list") NE.tail (NE.nonEmpty zs))
     in do
        c <- readIORef $ content x
        case walk (MemoryDirectory c) (sliced2) of

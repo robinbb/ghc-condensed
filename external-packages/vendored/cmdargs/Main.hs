@@ -2,6 +2,7 @@
 module Main(main) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import System.Console.CmdArgs.Test.All
 import qualified System.Console.CmdArgs.Test.Implicit.Diffy as D
@@ -71,8 +72,8 @@ generateManual = do
     hClose h
     where
         f (x:xs) | "<!-- BEGIN " `isPrefixOf` x = do
-            ys <- generateChunk $ init $ drop 2 $ words x
-            zs <- f $ tail $ dropWhile (not . isPrefixOf "<!-- END") xs
+            ys <- generateChunk $ (maybe (error "init: empty list") NE.init . NE.nonEmpty) $ drop 2 $ words x
+            zs <- f $ (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) $ dropWhile (not . isPrefixOf "<!-- END") xs
             return $ x : ys ++ ["<!-- END -->"] ++ zs
         f [] = return []
         f (x:xs) = fmap (x:) $ f xs

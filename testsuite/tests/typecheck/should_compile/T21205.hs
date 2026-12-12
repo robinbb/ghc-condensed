@@ -1,18 +1,16 @@
 {-# language Haskell2010
            , AllowAmbiguousTypes
            , TypeFamilies #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 module T20855b where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (head)
-import Data.Function (($))
 import Data.Int (Int)
 
 import Data.Kind ( Constraint, Type )
 import GHC.Exts ( TYPE, RuntimeRep(..), LiftedRep )
+import qualified Data.List.NonEmpty as NE
 
 type R :: Type -> RuntimeRep
 type family R a where
@@ -25,4 +23,4 @@ class C a where
 
 instance C () where
   type T () = Int
-  foo _ = head $ [ a | a <- [ 12345 ] ]
+  foo _ = maybe (error "head: empty list") NE.head (NE.nonEmpty [ a | a <- [ 12345 ] ])

@@ -26,9 +26,10 @@ module Network.StreamSocket
    ) where
 
 import Control.Monad ((>>))
-import Prelude (fromInteger)
+import qualified Data.List.NonEmpty as NE
+import Prelude (fromInteger, maybe, error, (.))
 
-import Data.List (drop, head, length, null, reverse, (++))
+import Data.List (drop, length, null, reverse, (++))
 import Data.Either (Either(Left, Right))
 import Data.Bool ((||))
 import Data.Function (($))
@@ -104,7 +105,7 @@ readLineSocket sk = (liftM Right $ fn "") `catchIO` (handleSocketError sk)
      c <- myrecv sk 1 -- like eating through a straw.
      if null c || c == "\n"
       then return (reverse str++c)
-      else fn (head c:str)
+      else fn ((maybe (error "head: empty list") NE.head . NE.nonEmpty) c:str)
 
 writeBlockSocket :: Socket -> String -> IO (Result ())
 writeBlockSocket sk str = (liftM Right $ fn str) `catchIO` (handleSocketError sk)

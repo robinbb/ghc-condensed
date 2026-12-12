@@ -8,7 +8,7 @@
 
 module Foo where
 
-import Prelude hiding(head,tail)
+import Prelude
 
 class FooBar m k l | m -> k l where
  a :: m graphtype

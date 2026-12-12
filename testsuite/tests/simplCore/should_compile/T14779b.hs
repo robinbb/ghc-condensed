@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -g -O #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 -- This used to fail with:
 --
 -- *** Core Lint errors : in result of Simplifier ***
@@ -10,9 +9,9 @@
 
 module T14779b where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (head, zip, (++))
+import Data.List (zip, (++))
 import Data.Char (Char)
 import Data.Function (($))
 import Data.Eq (Eq((==)))
@@ -21,6 +20,7 @@ import Data.Int (Int)
 import Data.String (String)
 import Data.Ratio (Rational)
 import Prelude (Integer, errorWithoutStackTrace)
+import qualified Data.List.NonEmpty as NE
 
 data DataType = DataType
                         { tycon   :: String
@@ -70,8 +70,8 @@ mkConstr dt str fields fix =
                 , datatype  = dt
                 }
   where
-    idx = head [ i | (c,i) <- dataTypeConstrs dt `zip` [1..],
-                     showConstr c == str ]
+    idx = maybe (error "head: empty list") NE.head (NE.nonEmpty [ i | (c,i) <- dataTypeConstrs dt `zip` [1..],
+                     showConstr c == str ])
 
 dataTypeConstrs :: DataType -> [Constr]
 dataTypeConstrs dt = case datarep dt of

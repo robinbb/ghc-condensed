@@ -1,13 +1,11 @@
 -- simple :print tests
-:set -Wno-x-partial
-
 let a = False
 :sp a 
 :p a
 
 let b = map Just [1::Integer .. 4]
 :p b
-head b
+b !! 0
 :p b
 length b
 :p b
@@ -21,7 +19,7 @@ let c = ListT
 :p c
 let d = map TupleT [1..4]
 :p d
-head d
+d !! 0
 :p d
 length d
 :p d

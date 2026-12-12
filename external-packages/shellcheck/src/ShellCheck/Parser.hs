@@ -198,7 +198,7 @@ getNextIdSpanningTokenList list =
         pos <- getPosition
         getNextIdBetween pos pos
     (h:_) ->
-        getNextIdSpanningTokens h (last list)
+        getNextIdSpanningTokens h (maybe (error "last: empty list") NE.last (NE.nonEmpty list))
 
 -- Get the span covered by an id
 getSpanForId :: Monad m => Id -> SCParser m (SourcePos, SourcePos)
@@ -559,8 +559,8 @@ readConditionContents single =
         void spacing
         return x
       where endedWith str (T_NormalWord id s@(_:_)) =
-                case last s of T_Literal id s -> str `isSuffixOf` s
-                               _ -> False
+                case maybe (error "last: empty list") NE.last (NE.nonEmpty s) of T_Literal id s -> str `isSuffixOf` s
+                                                                                 _ -> False
             endedWith _ _ = False
             notArrayIndex (T_NormalWord id s@(_:T_Literal _ t:_)) = t /= "["
             notArrayIndex _ = True
@@ -1239,7 +1239,7 @@ readSingleQuoted = called "single quoted string" $ do
 
     optional $ do
         c <- try . lookAhead $ suspectCharAfterQuotes <|> oneOf "'"
-        if not (null string) && isAlpha c && isAlpha (last string)
+        if not (null string) && isAlpha c && isAlpha (maybe (error "last: empty list") NE.last (NE.nonEmpty string))
           then
             parseProblemAt endPos WarningC 1011
                 "This apostrophe terminated the single quoted string!"

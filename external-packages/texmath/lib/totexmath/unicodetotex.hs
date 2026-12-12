@@ -6,6 +6,7 @@
 -}
 
 import Data.Eq ((==))
+import qualified Data.List.NonEmpty as NE
 import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
 import Prelude (fromInteger, fromRational, negate)
@@ -113,7 +114,7 @@ row = do
   unicmd <- T.pack <$> field
   _uniclass <- field
   texclass <- field
-  reqs <- filter (\z -> head z /= '-') . words <$> field
+  reqs <- filter (\z -> (maybe (error "head: empty list") NE.head . NE.nonEmpty) z /= '-') . words <$> field
   let reqs' = if null reqs then ["base"] else map T.pack reqs
   (alts, comment) <- parseComment
   let cmds = filter (\(_,x) -> not (T.null x)) $
@@ -122,7 +123,7 @@ row = do
   return (Record (readHex hex) cmds (getSymbolType texclass) comment)
 
 readHex :: String -> Char
-readHex = fst . head . readLitChar . ("\\x" ++)
+readHex = fst . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . readLitChar . ("\\x" ++)
 
 field :: Parser String
 field = manyTill anyChar (char '^')

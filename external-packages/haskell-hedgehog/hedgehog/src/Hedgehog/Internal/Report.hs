@@ -88,6 +88,7 @@ import           System.IO (hSetEncoding, stdout, stderr, utf8)
 import           Text.PrettyPrint.Annotated.WL (Doc, (<#>), (<+>))
 import qualified Text.PrettyPrint.Annotated.WL as WL
 import           Text.Printf (printf)
+import qualified Data.List.NonEmpty as NE
 
 ------------------------------------------------------------------------
 -- Data
@@ -1094,9 +1095,9 @@ ppCoverBar (CoverPercentage percentage) (CoverPercentage minimum_) =
         else
           ""
       , WL.annotate FailedText . WL.text $
-          replicate fillErrorWidth (head parts)
+          replicate fillErrorWidth (maybe (error "head: empty list") NE.head (NE.nonEmpty parts))
       , WL.annotate CoverageFill . WL.text $
-          replicate fillSurplusWidth (head parts)
+          replicate fillSurplusWidth (maybe (error "head: empty list") NE.head (NE.nonEmpty parts))
       --
       -- Uncomment when debugging:
       --

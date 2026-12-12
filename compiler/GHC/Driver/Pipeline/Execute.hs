@@ -871,7 +871,7 @@ getOutputFilename logger tmpfs stop_phase output basename dflags next_phase mayb
                 Nothing -> let ofile = getOutputFile_ dflags
                                new_ext = case takeExtension ofile of
                                             "" -> "dyn"
-                                            ext -> "dyn_" ++ tail ext
+                                            ext -> "dyn_" ++ NE.tail (expectNonEmpty ext)
                            in replaceExtension ofile new_ext
                 Just fn -> fn
         else getOutputFile_ dflags

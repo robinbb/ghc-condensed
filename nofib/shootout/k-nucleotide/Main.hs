@@ -21,6 +21,7 @@ import Data.Word
 import Data.Bits
 import Data.Char
 import Data.List
+import qualified Data.List.NonEmpty as NE
 import Prelude hiding (length, or, foldr, maximum, concat, foldl, foldr1, foldl1, sum, all, elem)
 import Data.IORef
 
@@ -112,7 +113,7 @@ sortRule (a1, b1) (a2, b2) =
 -- requires a hash table.  This is why I have implemented the hash table here.
 
 htNew :: Int -> IO Hashtable
-htNew = htNew' (head primes)
+htNew = htNew' (maybe (error "head: empty list") NE.head (NE.nonEmpty primes))
 
 htNew' :: Int -> Int -> IO Hashtable
 htNew' slots ksz = do
@@ -166,7 +167,7 @@ checkGrow ht = do
         poke pTotal total
         if total >= slots
             then do
-                let newSlots = head $ dropWhile (<= slots*2) primes
+                let newSlots = maybe (error "head: empty list") NE.head (NE.nonEmpty (dropWhile (<= slots*2) primes))
                 ht' <- htNew' newSlots (keySize ht)
                 htTraverse ht $ \_ -> reinsert ht' -- re-insert all the elts
                 htFree ht

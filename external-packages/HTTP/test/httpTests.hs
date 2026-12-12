@@ -1,5 +1,6 @@
 {-# LANGUAGE ImplicitParams, ViewPatterns, CPP #-}
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import Control.Concurrent
 
 import Control.Applicative ((<$))
@@ -645,7 +646,7 @@ main = do
          return $ testGroup serverName [basicTests, browserTests]
 
   let setupAltTests = do
-      let (portNum, (_, server,family)) = head numberedServers
+      let (portNum, (_, server,family)) = (maybe (error "head: empty list") NE.head . NE.nonEmpty) numberedServers
       let ?testUrl = httpAddress family "" portNum
           ?altTestUrl = httpAddress family "" altPortNum
       _ <- forkIO $ server altPortNum altProcessRequest

@@ -24,9 +24,9 @@ module Text.HTML.SanitizeXSS
     ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (filter, init, map, null, (++))
+import Data.List (filter, map, null, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False), otherwise, (&&), (||))
 import Data.Function (const, id, ($), (.))
@@ -48,6 +48,7 @@ import Network.URI ( parseURIReference, URI (..),
 import Codec.Binary.UTF8.String ( encodeString )
 
 import Data.Maybe (mapMaybe)
+import qualified Data.List.NonEmpty as NE
 
 
 -- | Sanitize HTML to prevent XSS attacks.  This is equivalent to @filterTags safeTags@.
@@ -174,7 +175,7 @@ sanitaryURI :: Text -> Bool
 sanitaryURI u =
   case parseURIReference (escapeURI $ T.unpack u) of
      Just p  -> (null (uriScheme p)) ||
-                ((map toLower $ init $ uriScheme p) `member` safeURISchemes)
+                ((map toLower $ maybe (error "init: empty list") NE.init (NE.nonEmpty (uriScheme p))) `member` safeURISchemes)
      Nothing -> False
 
 

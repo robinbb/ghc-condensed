@@ -81,7 +81,6 @@ library
         ghc-options: -O2 -Wall
 
     if impl(ghc >=9.8)
-        ghc-options: -Wno-x-partial
 
 benchmark bench-speed
     type:             exitcode-stdio-1.0

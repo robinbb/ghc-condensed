@@ -8,6 +8,7 @@ module Enum where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import GHC.Generics
+import qualified Data.List.NonEmpty as NE
 
 
 -----------------------------------------------------------------------------
@@ -44,7 +45,7 @@ findIndex :: (a -> Bool) -> [a] -> Maybe Int
 findIndex p xs = let l = [ i | (y,i) <- zip xs [(0::Int)..], p y]
                  in if (null l)
                     then Nothing
-                    else Just (head l)
+                    else Just (maybe (error "head: empty list") NE.head (NE.nonEmpty l))
 
 --------------------------------------------------------------------------------
 -- Generic enum

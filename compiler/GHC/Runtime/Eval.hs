@@ -136,6 +136,7 @@ import Data.List.NonEmpty (NonEmpty)
 import Unsafe.Coerce ( unsafeCoerce )
 import qualified GHC.Unit.Home.Graph as HUG
 import GHCi.BreakArray (BreakArray)
+import qualified Data.List.NonEmpty as NE
 
 -- -----------------------------------------------------------------------------
 -- running a statement interactively
@@ -791,8 +792,8 @@ nilBL bound = BL 0 bound [] []
 consBL :: a -> BoundedList a -> BoundedList a
 consBL a (BL len bound left right)
   | len < bound = BL (len+1) bound (a:left) right
-  | null right  = BL len     bound [a]      $! tail (reverse left)
-  | otherwise   = BL len     bound (a:left) $! tail right
+  | null right  = BL len     bound [a]      $! NE.tail (expectNonEmpty (reverse left))
+  | otherwise   = BL len     bound (a:left) $! NE.tail (expectNonEmpty right)
 
 toListBL :: BoundedList a -> [a]
 toListBL (BL _ _ left right) = left ++ reverse right

@@ -5,6 +5,7 @@ module Main
 where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 {- Standard Library Modules Imported -}
 import System.Console.GetOpt
@@ -143,7 +144,7 @@ processArgs flags files
   where
   outputDir = case [ dir | CliOutputDir dir <- flags ] of
                 [] -> Nothing
-                l  -> Just $ head l
+                l  -> Just $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) l
 
   printMode = foldl updateMode defaultMode flags
 

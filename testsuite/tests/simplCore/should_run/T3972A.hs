@@ -1,10 +1,10 @@
 
 module T3972A (Expr(..), Token(..), spanning, getSpan) where
 
-import Data.List (last)
 import Data.Ord (Ord(compare), Ordering(LT))
 import Data.Int (Int)
-import Prelude (error)
+import Prelude (error, maybe)
+import qualified Data.List.NonEmpty as NE
 
 class Span a where
    getSpan :: a -> SrcSpan
@@ -15,7 +15,7 @@ spanning x y = combineSrcSpans (getSpan x) (getSpan y)
 instance Span a => Span [a] where
    getSpan [] = error "[]"
    getSpan [x] = getSpan x
-   getSpan list@(x:_) = combineSrcSpans (getSpan x) (getSpan (last list))
+   getSpan list@(x:_) = combineSrcSpans (getSpan x) (getSpan (maybe (error "last: empty list") NE.last (NE.nonEmpty list)))
 
 data SrcSpan
 

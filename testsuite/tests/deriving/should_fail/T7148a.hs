@@ -7,7 +7,7 @@ import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))
 import Prelude (fromInteger, fromRational, negate)
 
-import Data.List (tail)
+import Data.List (drop)
 import Data.Bool (Bool(True))
 import Data.Function (($), (.))
 import System.IO (IO)
@@ -38,7 +38,7 @@ id' = unsafeCoerce
  
 --segfault (with high probability)
 crash :: segfault 
-crash = unsafeCoerce . tail . tail . tail . unsafeCoerce $ True
+crash = unsafeCoerce . drop 1 . drop 1 . drop 1 . unsafeCoerce $ True
 
 
 --time for side effects

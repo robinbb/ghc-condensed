@@ -9,7 +9,7 @@
 --
 -- See the documentation in the Users' Guide for more details.
 
-import Data.List (concat, drop, filter, foldl, init, last, length, null,
+import Data.List (concat, drop, filter, foldl, length, null,
                   reverse, take, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (not, otherwise, (&&))
@@ -19,7 +19,7 @@ import Control.Monad (Monad(return, (>>), (>>=)))
 import Data.Eq (Eq((/=), (==)))
 import Data.String (String)
 import Text.Show (Show(show))
-import Prelude (Num((-)))
+import Prelude (Num((-)), error)
 import Control.Monad            ( liftM, forM_ )
 import Data.List                ( isSuffixOf )
 import System.Console.GetOpt
@@ -62,6 +62,7 @@ import CrossCodegen
 import DirectCodegen
 import Flags
 import HSCParser
+import qualified Data.List.NonEmpty as NE
 
 #ifdef mingw32_HOST_OS
 # if defined(i386_HOST_ARCH)
@@ -133,8 +134,8 @@ processFiles configM files usage = do
 
     forM_ files (\name -> do
         (outName, outDir, outBase) <- case [f | Output f <- cFlags config] of
-             [] -> if not (null ext) && last ext == 'c'
-                      then return (dir++base++init ext,  dir, base)
+             [] -> if not (null ext) && maybe (error "last: empty list") NE.last (NE.nonEmpty ext) == 'c'
+                      then return (dir++base++maybe (error "init: empty list") NE.init (NE.nonEmpty ext),  dir, base)
                       else
                          if ext == ".hs"
                             then return (dir++base++"_out.hs", dir, base)

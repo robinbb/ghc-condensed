@@ -8,11 +8,11 @@
 
 
 module SmallerLattice where
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
-import Data.List (concat, drop, filter, foldl, foldl1, foldr, head, init,
-                  last, length, map, maximum, minimum, null, reverse,
-                  splitAt, tail, take, takeWhile, (++))
+import Data.List (concat, drop, filter, foldl, foldl1, foldr, 
+                  length, map, maximum, minimum, null, reverse,
+                  splitAt, take, takeWhile, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool, not, otherwise, (&&))
 import Data.Function ((.))
@@ -27,6 +27,7 @@ import Utils
 import AbsConc3
 
 import Data.List(nub,transpose) -- 1.3
+import qualified Data.List.NonEmpty as NE
 
 -- ==========================================================--
 --
@@ -105,7 +106,7 @@ slReduce (Lift1 ds)
    = let reduced_and_original = myZipWith2 (:) ds (map slReduce ds)
      in
          [Lift1 ds_reduced
-          | ds_reduced <- tail (myCartesianProduct reduced_and_original)]
+          | ds_reduced <- maybe (error "tail: empty list") NE.tail (NE.nonEmpty (myCartesianProduct reduced_and_original))]
          ++
          [Two]
 
@@ -113,7 +114,7 @@ slReduce (Lift2 ds)
    = let reduced_and_original = myZipWith2 (:) ds (map slReduce ds)
      in
          [Lift2 ds_reduced
-          | ds_reduced <- tail (myCartesianProduct reduced_and_original)]
+          | ds_reduced <- maybe (error "tail: empty list") NE.tail (NE.nonEmpty (myCartesianProduct reduced_and_original))]
          ++
          [Two]
 
@@ -122,8 +123,8 @@ slReduce (Func dss dt)
          res_domain_reduced  = slReduce dt
          originals    = dt : dss
          reduced_all  = res_domain_reduced : arg_domains_reduced
-         variants     = tail (myCartesianProduct
-                             (myZipWith2 (:) originals reduced_all))
+         variants     = maybe (error "tail: empty list") NE.tail (NE.nonEmpty (myCartesianProduct
+                             (myZipWith2 (:) originals reduced_all)))
      in
          [Func dss dt | (dt:dss) <- variants]
          ++
@@ -203,7 +204,7 @@ slMakeOneSequence table scaleup_ratio ds
          -- make all the subdomains, add the original
          -- and zap the trailing Two domain arising from
          -- reducing the outermost Lift1
-         all_candidates = ds_crossed : init (slReduce ds_crossed)
+         all_candidates = ds_crossed : maybe (error "init: empty list") NE.init (NE.nonEmpty (slReduce ds_crossed))
 
          -- put their sizes on
          cands_and_sizes = map (\d -> (d, slCard table d)) all_candidates
@@ -253,8 +254,8 @@ slMakeOneSequence table scaleup_ratio ds
 
          -- get the start and end points
          start, end :: DInt
-         start = last sizes2
-         end = head sizes2
+         start = maybe (error "last: empty list") NE.last (NE.nonEmpty sizes2)
+         end = maybe (error "head: empty list") NE.head (NE.nonEmpty sizes2)
      in
          slDijkstra iaboves_costed start end
 
@@ -326,7 +327,7 @@ slDijkstra_aux roads end considered
 slDijkstra_unlink :: Eq a => a -> a -> [(a, Int, a)] -> [(a, Int)]
 
 slDijkstra_unlink start here costs
-   = let (cell, cost, back) = head [(ce,co,ba) | (ce,co,ba) <- costs, ce == here]
+   = let (cell, cost, back) = maybe (error "head: empty list") NE.head (NE.nonEmpty [(ce,co,ba) | (ce,co,ba) <- costs, ce == here])
      in
         if start == here then [(start,0)] else
           (cell, cost) : slDijkstra_unlink start back costs

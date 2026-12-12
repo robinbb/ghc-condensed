@@ -182,6 +182,7 @@ import           Language.Haskell.TH.Syntax (Lift)
 import qualified Numeric
 
 import           Text.Read (readMaybe)
+import qualified Data.List.NonEmpty as NE
 
 ------------------------------------------------------------------------
 
@@ -423,7 +424,7 @@ skipCompress =
 shrinkPathCompress :: ShrinkPath -> String
 shrinkPathCompress (ShrinkPath sp) =
   let
-    groups = List.map (\l -> (head l, length l)) $ List.group sp
+    groups = List.map (\l -> (maybe (error "head: empty list") NE.head (NE.nonEmpty l), length l)) $ List.group sp
   in
     (mconcat
       $ zipWith

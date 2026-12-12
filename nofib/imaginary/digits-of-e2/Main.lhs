@@ -2,9 +2,9 @@ Compute digits of e
 Due to John Hughes, Aug 2001
 
 > module Main where
-> import Prelude (error)
+> import Prelude (error, maybe)
 > import Prelude (fromInteger)
-> import Data.List (concat, head, iterate, map, tail, take, (++))
+> import Data.List (concat, iterate, map, take, (++))
 > import Data.Bool (otherwise)
 > import Data.Function (($), (.))
 > import Data.Eq (Eq((==)))
@@ -17,6 +17,7 @@ Due to John Hughes, Aug 2001
 > import System.Environment
 > import Control.Monad
 > import NofibUtils
+> import qualified Data.List.NonEmpty as NE
 
 Here's a way to compute all the digits of e. We use the series
 
@@ -64,9 +65,9 @@ works.
 > e n =
 >     take n $
 >     ("2."++) $
->     tail . concat $
->     map (show . head) $
->     iterate (carryPropagate 2 . map (10*) . tail) $
+>     (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) . concat $
+>     map (show . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) $
+>     iterate (carryPropagate 2 . map (10*) . (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)) $
 >     take (2*n) $ -- an upper bound on what the pipeline might consume
 >     2:[1,1..]
 

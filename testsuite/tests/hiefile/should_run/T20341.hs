@@ -6,7 +6,7 @@ module Main where
 import Control.Monad ((>>), (>>=))
 import Prelude (fromInteger)
 
-import Data.List (head, last, lines, map, unlines, (++))
+import Data.List (lines, map, unlines, (++))
 import Data.Maybe (Maybe(Just), maybe)
 import Data.Either (Either(Right))
 import Data.Bool (Bool(True))
@@ -21,6 +21,7 @@ import Prelude (error)
 import TestUtils
 import qualified Data.Map as M
 import Data.Tree
+import qualified Data.List.NonEmpty as NE
 
 class ToJSON a where
   foo :: a -> String
@@ -40,10 +41,10 @@ h = show (MkT True)
 --   ^ this is point'
 
 point :: (Int, Int)
-point = (35,6)
+point = (36,6)
 
 point' :: (Int, Int)
-point' = (39,6)
+point' = (40,6)
 
 selectPoint' :: HieFile -> (Int,Int) -> HieAST Int
 selectPoint' hf loc =
@@ -65,7 +66,7 @@ main = do
   putStr $ drawForest ptrees
 
   -- Get the definition location of $fToJSONT
-  let loc = evidenceSpan $ head $ last $ levels $ head trees
+  let loc = evidenceSpan $ maybe (error "head: empty list") NE.head (NE.nonEmpty (maybe (error "last: empty list") NE.last (NE.nonEmpty (levels $ maybe (error "head: empty list") NE.head (NE.nonEmpty trees)))))
   print loc
 
   -- Find the ast of the definition of $fToJSONT
@@ -78,7 +79,7 @@ main = do
   putStr $ drawForest ptrees'
 
   -- Get the name of $dShow = $fShowT
-  let dShowT = evidenceVar $ rootLabel $ head trees'
+  let dShowT = evidenceVar $ rootLabel $ maybe (error "head: empty list") NE.head (NE.nonEmpty trees')
 
   -- Finally ensure that the definition of $fToJSONT contains a reference to $dShowT
   let isMember = M.member (Right dShowT) $ sourcedNodeIdents $ sourcedNodeInfo fToJSONTAst

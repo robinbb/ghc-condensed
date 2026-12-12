@@ -2,7 +2,6 @@
 {-# LANGUAGE TypeOperators #-}
 
 -- For head in instance MonadFix []
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 -----------------------------------------------------------------------------
 -- |
@@ -39,7 +38,7 @@ import GHC.Internal.Data.Ord ( Down(..) )
 import GHC.Internal.Data.Tuple ( Solo(..), fst, snd )
 import GHC.Internal.Err ( errorWithoutStackTrace )
 import GHC.Internal.Generics
-import GHC.Internal.List ( head, drop )
+import GHC.Internal.List ( drop )
 import GHC.Internal.Control.Monad.ST.Imp
 import qualified GHC.Internal.Control.Monad.ST.Lazy.Imp as Lazy
 import GHC.Internal.Data.Functor.Identity (Identity(..))
@@ -97,9 +96,14 @@ instance MonadFix Maybe where
 
 -- | @since base-2.01
 instance MonadFix [] where
-    mfix f = case fix (f . head) of
+    mfix f = case fix (f . listHead) of
                []    -> []
                (x:_) -> x : mfix (drop 1 . f)
+      where
+        -- the list's head, written out: this base has no partial list
+        -- functions, and the NonEmpty ones are base's, above this module
+        listHead (x : _) = x
+        listHead []      = errorWithoutStackTrace "mfix: empty list"
 
 -- | @since base-4.9.0.0
 instance MonadFix NonEmpty where

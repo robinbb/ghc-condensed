@@ -34,8 +34,9 @@ module Network.TCP
    ) where
 
 import Prelude (fromInteger)
+import qualified Data.List.NonEmpty as NE
 
-import Data.List (init, last, map, null, (++))
+import Data.List (map, null, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Right), either)
 import Data.Bool (Bool(False, True), otherwise, (&&), (||))
@@ -240,10 +241,10 @@ openTCPConnection_ uri port stashInput = do
     -- It shouldn't affect any as this is the only situation they can occur - see RFC 3986.
     let fixedUri =
          case uri of
-            '[':(rest@(c:_)) | last rest == ']'
+            '[':(rest@(c:_)) | (maybe (error "last: empty list") NE.last . NE.nonEmpty) rest == ']'
               -> if c == 'v' || c == 'V'
                      then error $ "Unsupported post-IPv6 address " ++ uri
-                     else init rest
+                     else (maybe (error "init: empty list") NE.init . NE.nonEmpty) rest
             _ -> uri
 
 

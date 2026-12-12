@@ -36,6 +36,7 @@ import Data.Char
 import Data.Generics.Any
 import Data.Maybe
 import Data.List
+import qualified Data.List.NonEmpty as NE
 
 
 data Prog_ = Prog_
@@ -170,7 +171,7 @@ local = prog_ . defaultMissing
 prog_ :: Capture Ann -> Prog_
 prog_ (Ann a b) = progAnn a $ prog_ b
 prog_ (Many xs) = def{progModes=concatMap mode_ xs, progProgram=prog}
-    where prog = map toLower $ typeShell $ fromCapture $ head xs
+    where prog = map toLower $ typeShell $ fromCapture $ maybe (error "head: empty list") NE.head (NE.nonEmpty xs)
 prog_ x@Ctor{} = prog_ $ Many [x]
 prog_ x = err "program" $ show x
 
@@ -271,7 +272,7 @@ flagAnn (FlagOptional a) x@Flag_{flagEnum=Nothing,flagFlag=Flag{flagInfo=FlagReq
 flagAnn (FlagOptional a) x@Arg_{} = x{flagArgOpt=Just a}
 flagAnn (Name a) x@Flag_{} = withFlagFlag x $ \x -> x{flagNames = a : flagNames x}
 flagAnn (GroupName a) x@Flag_{} = x{flagGroup=Just a}
-flagAnn a x = errFlag (head $ words $ show x) $ show a
+flagAnn a x = errFlag (maybe (error "head: empty list") NE.head (NE.nonEmpty (words $ show x))) $ show a
 
 toArg :: Flag_ -> Maybe Int -> Flag_
 toArg (Flag_ fld x False Nothing Nothing fix) pos

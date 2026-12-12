@@ -80,7 +80,7 @@ module Crypto.Hash.SHA1
     , hmaclazyAndLength -- :: ByteString -> L.ByteString -> (ByteString,Word64)
     ) where
 
-import Prelude hiding (init)
+import Prelude
 import Foreign.C.Types
 import Foreign.Ptr
 import Foreign.ForeignPtr (withForeignPtr)

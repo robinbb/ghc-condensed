@@ -6,14 +6,13 @@ module BundledPatterns (Vec(Nil,(:>)), RTree (LR,BR)) where
 import Data.Kind (Type)
 
 import GHC.TypeLits
-import Prelude hiding (head, tail)
 import Unsafe.Coerce
 
 -- | Fixed size vectors.
 --
 -- * Lists with their length encoded in their type
 -- * 'Vec'tor elements have an __ASCENDING__ subscript starting from 0 and
---   ending at @'length' - 1@.
+--   ending at @'Data.Foldable.length' - 1@.
 data Vec :: Nat -> Type -> Type where
   Nil  :: Vec 0 a
   Cons :: a -> Vec n a -> Vec (n + 1) a

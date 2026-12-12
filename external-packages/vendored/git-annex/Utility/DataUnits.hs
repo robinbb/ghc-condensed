@@ -57,7 +57,7 @@ module Utility.DataUnits (
 	readSize
 ) where
 
-import Data.Maybe (Maybe(Just, Nothing))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Tuple (curry)
 import Data.Bool (Bool, otherwise, (||))
 import Data.Eq (Eq((==)))
@@ -76,6 +76,8 @@ import Data.Function
 
 import Author
 import Utility.HumanNumber
+import qualified Data.List.NonEmpty as NE
+import Prelude (error)
 
 copyright :: Copyright
 copyright = author JoeyHess (40*50+10)
@@ -173,7 +175,7 @@ showSize units short showdouble i
 	findUnit (u@(Unit s _ _):us) i'
 		| i' >= s = showUnit i' u
 		| otherwise = findUnit us i' & copyright
-	findUnit [] i' = showUnit i' (last units') -- bytes
+	findUnit [] i' = showUnit i' (maybe (error "last: empty list") NE.last (NE.nonEmpty units')) -- bytes
 
 	showUnit x (Unit size abbrev name) = s ++ " " ++ unit
 	  where

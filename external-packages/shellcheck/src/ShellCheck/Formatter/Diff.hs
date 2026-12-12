@@ -51,6 +51,7 @@ import System.IO
 import System.FilePath
 
 import Test.QuickCheck
+import qualified Data.List.NonEmpty as NE
 
 format :: FormatterOptions -> IO Formatter
 format options = do
@@ -111,12 +112,12 @@ reportResult foundIssues reportedIssues color result sys = do
 hasTrailingLinefeed str =
     case str of
         [] -> True
-        _ -> last str == '\n'
+        _ -> maybe (error "last: empty list") NE.last (NE.nonEmpty str) == '\n'
 
 coversLastLine regions =
     case regions of
         [] -> False
-        _ -> (fst $ last regions)
+        _ -> (fst $ maybe (error "last: empty list") NE.last (NE.nonEmpty regions))
 
 -- TODO: Factor this out into a unified diff library because we're doing a lot
 -- of the heavy lifting anyways.
@@ -225,7 +226,7 @@ buildFixMap :: [Fix] -> M.Map String Fix
 buildFixMap fixes = perFile
   where
     splitFixes = splitFixByFile $ mconcat fixes
-    perFile = groupByMap (posFile . repStartPos . head . fixReplacements) splitFixes
+    perFile = groupByMap (posFile . repStartPos . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . fixReplacements) splitFixes
 
 splitFixByFile :: Fix -> [Fix]
 splitFixByFile fix = map makeFix $ groupBy sameFile (fixReplacements fix)

@@ -82,6 +82,7 @@ import Data.Array.Base (unsafeRead, unsafeWrite)
 
 import Control.Monad
 import GHC.Data.UnionFind
+import qualified Data.List.NonEmpty as NE
 
 type Prob = Double
 
@@ -1298,7 +1299,7 @@ calcFreqs graph backEdges loops revPostOrder = runST $ do
 
     -- After dealing with all loops, deal with non-looping parts of the CFG
     forM_ [0 .. nodeCount - 1] (\i -> unsafeWrite visitedNodes i False) -- Everything in revPostOrder is reachable
-    forM_ revPostOrder $ \block -> propFreq block (head revPostOrder)
+    forM_ revPostOrder $ \block -> propFreq block (NE.head (expectNonEmpty revPostOrder))
 
     -- trace ("Final freqs:") $ return ()
     -- let freqString = pprFreqs freqs

@@ -2,9 +2,8 @@
 -- See Generate.hs for details of how to generate
 
 {-# LANGUAGE ExtendedDefaultRules, TypeApplications, ViewPatterns #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 module TestGen(tests) where
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational, negate, error)
 import Data.Bool (Bool(False, True), not, (&&))
 import Data.Functor ((<$>))
 import Control.Applicative (Applicative(pure))
@@ -20,6 +19,7 @@ import Prelude (Double, Integral(mod), Num(abs, (*), (+), (-)),
 import TestUtil
 import qualified Data.Ord
 import Test.QuickCheck.Instances.Semigroup ()
+import qualified Data.List.NonEmpty as NE
 default(Maybe Bool,Int,Double,Maybe (Maybe Bool),Maybe (Maybe Char))
 tests :: IO ()
 tests = do
@@ -126,7 +126,7 @@ tests = do
     testGen "\\x xs -> headDef x xs == fromMaybe x (listToMaybe xs)" $ \x xs -> headDef x xs == fromMaybe x (listToMaybe xs)
     testGen "lastDef 1 []      == 1" $ lastDef 1 []      == 1
     testGen "lastDef 1 [2,3,4] == 4" $ lastDef 1 [2,3,4] == 4
-    testGen "\\x xs -> lastDef x xs == last (x:xs)" $ \x xs -> lastDef x xs == last (x:xs)
+    testGen "\\x xs -> lastDef x xs == last (x:xs)" $ \x xs -> lastDef x xs == maybe (error "last: empty list") NE.last (NE.nonEmpty (x:xs))
     testGen "[2,3,4] !? 1    == Just 3" $ [2,3,4] !? 1    == Just 3
     testGen "[2,3,4] !? (-1) == Nothing" $ [2,3,4] !? (-1) == Nothing
     testGen "[]      !? 0    == Nothing" $ []      !? 0    == Nothing
@@ -138,7 +138,7 @@ tests = do
     testGen "\\nil cons xs -> maybe nil (uncurry cons) (uncons xs) == list nil cons xs" $ \nil cons xs -> maybe nil (uncurry cons) (uncons xs) == list nil cons xs
     testGen "unsnoc \"test\" == Just (\"tes\",'t')" $ unsnoc "test" == Just ("tes",'t')
     testGen "unsnoc \"\"     == Nothing" $ unsnoc ""     == Nothing
-    testGen "\\xs -> unsnoc xs == if null xs then Nothing else Just (init xs, last xs)" $ \xs -> unsnoc xs == if null xs then Nothing else Just (init xs, last xs)
+    testGen "\\xs -> unsnoc xs == if null xs then Nothing else Just (init xs, last xs)" $ \xs -> unsnoc xs == if null xs then Nothing else Just (maybe (error "init: empty list") NE.init (NE.nonEmpty xs), maybe (error "last: empty list") NE.last (NE.nonEmpty xs))
     testGen "cons 't' \"est\" == \"test\"" $ cons 't' "est" == "test"
     testGen "\\x xs -> uncons (cons x xs) == Just (x,xs)" $ \x xs -> uncons (cons x xs) == Just (x,xs)
     testGen "snoc \"tes\" 't' == \"test\"" $ snoc "tes" 't' == "test"
@@ -252,10 +252,10 @@ tests = do
     testGen "split (== ',') \"my,list,here\" == [\"my\",\"list\",\"here\"]" $ split (== ',') "my,list,here" == ["my","list","here"]
     testGen "dropWhileEnd  isSpace \"ab cde  \" == \"ab cde\"" $ dropWhileEnd  isSpace "ab cde  " == "ab cde"
     testGen "dropWhileEnd' isSpace \"ab cde  \" == \"ab cde\"" $ dropWhileEnd' isSpace "ab cde  " == "ab cde"
-    testGen "last (dropWhileEnd  even [undefined,3]) == undefined" $ erroneous $ last (dropWhileEnd  even [undefined,3])
-    testGen "last (dropWhileEnd' even [undefined,3]) == 3" $ last (dropWhileEnd' even [undefined,3]) == 3
-    testGen "head (dropWhileEnd  even (3:undefined)) == 3" $ head (dropWhileEnd  even (3:undefined)) == 3
-    testGen "head (dropWhileEnd' even (3:undefined)) == undefined" $ erroneous $ head (dropWhileEnd' even (3:undefined))
+    testGen "last (dropWhileEnd  even [undefined,3]) == undefined" $ erroneous $ maybe (error "last: empty list") NE.last (NE.nonEmpty (dropWhileEnd  even [undefined,3]))
+    testGen "last (dropWhileEnd' even [undefined,3]) == 3" $ maybe (error "last: empty list") NE.last (NE.nonEmpty (dropWhileEnd' even [undefined,3])) == 3
+    testGen "head (dropWhileEnd  even (3:undefined)) == 3" $ maybe (error "head: empty list") NE.head (NE.nonEmpty (dropWhileEnd  even (3:undefined))) == 3
+    testGen "head (dropWhileEnd' even (3:undefined)) == undefined" $ erroneous $ maybe (error "head: empty list") NE.head (NE.nonEmpty (dropWhileEnd' even (3:undefined)))
     testGen "dropPrefix \"Mr. \" \"Mr. Men\" == \"Men\"" $ dropPrefix "Mr. " "Mr. Men" == "Men"
     testGen "dropPrefix \"Mr. \" \"Dr. Men\" == \"Dr. Men\"" $ dropPrefix "Mr. " "Dr. Men" == "Dr. Men"
     testGen "dropSuffix \"!\" \"Hello World!\"  == \"Hello World\"" $ dropSuffix "!" "Hello World!"  == "Hello World"

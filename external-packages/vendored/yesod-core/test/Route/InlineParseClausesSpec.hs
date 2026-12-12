@@ -11,6 +11,7 @@
 module Route.InlineParseClausesSpec (spec) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Test.Hspec
 import Data.Maybe (catMaybes)
@@ -166,7 +167,7 @@ spec = describe "buildInlineParseClauses (pure inline parseRoute codegen)" $ do
                 Nothing -> expectationFailure "expected AR's body to be a case"
                 Just msA -> do
                     length msA `shouldBe` 2
-                    isNothingFallback (last msA) `shouldBe` True
+                    isNothingFallback ((maybe (error "last: empty list") NE.last . NE.nonEmpty) msA) `shouldBe` True
                     -- The non-fallback alternative is BR's committing match,
                     -- whose body is itself a case (over CR/DR) ending in Nothing.
                     case msA of
@@ -175,7 +176,7 @@ spec = describe "buildInlineParseClauses (pure inline parseRoute codegen)" $ do
                                 Nothing  -> expectationFailure "expected BR's body to be a case"
                                 Just msB -> do
                                     length msB `shouldBe` 3 -- CR, DR, Nothing
-                                    isNothingFallback (last msB) `shouldBe` True
+                                    isNothingFallback ((maybe (error "last: empty list") NE.last . NE.nonEmpty) msB) `shouldBe` True
                         _ -> expectationFailure "unexpected shape for BR's match alternative"
 
     it "binds a dynamic piece with a fromPathPiece view pattern" $

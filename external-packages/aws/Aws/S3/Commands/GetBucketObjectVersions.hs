@@ -17,6 +17,7 @@ import           Prelude
 import qualified Network.HTTP.Types    as HTTP
 import qualified Text.XML.Cursor       as Cu
 import qualified Text.XML              as XML
+import qualified Data.List.NonEmpty as NE
 
 data GetBucketObjectVersions
     = GetBucketObjectVersions {
@@ -116,7 +117,7 @@ instance IteratedTransaction GetBucketObjectVersions GetBucketObjectVersionsResp
     nextIteratedRequest request response
         = case (gbovrIsTruncated response, gbovrNextKeyMarker response, gbovrNextVersionIdMarker response, gbovrContents response) of
             (True, Just keyMarker, Just versionMarker, _             ) -> Just $ request { gbovKeyMarker = Just keyMarker, gbovVersionIdMarker = Just versionMarker }
-            (True, Nothing,        Nothing,            contents@(_:_)) -> Just $ request { gbovKeyMarker = Just $ oviKey $ last contents, gbovVersionIdMarker = Just $ oviVersionId $ last contents }
+            (True, Nothing,        Nothing,            contents@(_:_)) -> Just $ request { gbovKeyMarker = Just $ oviKey $ maybe (error "last: empty list") NE.last (NE.nonEmpty contents), gbovVersionIdMarker = Just $ oviVersionId $ maybe (error "last: empty list") NE.last (NE.nonEmpty contents) }
             (_,    _,              _,                  _             ) -> Nothing
 
 instance ListResponse GetBucketObjectVersionsResponse ObjectVersionInfo where

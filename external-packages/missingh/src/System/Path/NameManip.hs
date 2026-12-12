@@ -14,7 +14,7 @@ Written by Volker Wysk
 
 module System.Path.NameManip where
 
-import Data.List (break, filter, init, last, reverse, tail, (++))
+import Data.List (break, filter, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (fst, snd)
 import Data.Bool ((&&))
@@ -27,7 +27,8 @@ import System.IO (IO)
 import           Data.List        (intercalate, unfoldr)
 import           System.Directory (getCurrentDirectory)
 import           System.FilePath  (isPathSeparator, pathSeparator, (</>))
-import Prelude (error)
+import Prelude (error, maybe)
+import qualified Data.List.NonEmpty as NE
 
 {- | Split a path in components. Repeated \"@\/@\" characters don\'t lead to empty
 components. \"@.@\" path components are removed. If the path is absolute, the first component
@@ -63,7 +64,7 @@ slice_path (c:cs) = if isPathSeparator c
           f "" = Nothing
           f xs = Just $ fmap tail' $ break isPathSeparator xs
           tail' [] = []
-          tail' xs = tail xs
+          tail' xs = maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs)
 
 
 {- | Form a path from path components. This isn't the inverse
@@ -123,8 +124,8 @@ slice_filename path =
    in if comps == []
          then []
          else -- slice_filename' result not empty, because comps not empty
-              let (base, suffixes) = case slice_filename' (last comps) of { (base:suffixes) -> (base, suffixes); _ -> error "slice_filename: unexpected value" }
-              in (unslice_path (init comps ++ [base]) : suffixes)
+              let (base, suffixes) = case slice_filename' (maybe (error "last: empty list") NE.last (NE.nonEmpty comps)) of { (base:suffixes) -> (base, suffixes); _ -> error "slice_filename: unexpected value" }
+              in (unslice_path (maybe (error "init: empty list") NE.init (NE.nonEmpty comps) ++ [base]) : suffixes)
 
 
 {- | This is a variant of 'slice_filename'. It is like 'slice_filename', except for
@@ -204,8 +205,8 @@ split_path path =
       []     -> (".", ".")
       [""]   -> (".", "")
       [f:fs] -> if isPathSeparator f then ([pathSeparator], fs) else (".", f:fs)
-      parts  -> ( unslice_path (init parts)
-                , last parts
+      parts  -> ( unslice_path (maybe (error "init: empty list") NE.init (NE.nonEmpty parts))
+                , maybe (error "last: empty list") NE.last (NE.nonEmpty parts)
                 )
 
 {- | Get the directory part of a path.
@@ -298,8 +299,8 @@ split_filename "" = ("", "")
 split_filename path =
    case slice_path path of
       []    -> (".","")
-      comps -> let (pref_fn, suff_fn) = split_filename' (last comps)
-               in ( intercalate [pathSeparator] (init comps ++ [pref_fn])
+      comps -> let (pref_fn, suff_fn) = split_filename' (maybe (error "last: empty list") NE.last (NE.nonEmpty comps))
+               in ( intercalate [pathSeparator] (maybe (error "init: empty list") NE.init (NE.nonEmpty comps) ++ [pref_fn])
                   , suff_fn
                   )
 
@@ -318,7 +319,7 @@ split_filename' fn =
    in case parts of
          []     -> (".", "")
          [base] -> (base, "")
-         p      -> (unslice_filename (init p), last p)
+         p      -> (unslice_filename (maybe (error "init: empty list") NE.init (NE.nonEmpty p)), maybe (error "last: empty list") NE.last (NE.nonEmpty p))
 
 
 {- | Inverse of 'split_filename'. Concatenate prefix and suffix, adding
@@ -340,8 +341,8 @@ split3 :: String                        -- ^ Path to split
 split3 "" = ("","","")
 split3 path =
    let comps = slice_path path
-       (base, suffix) = split_filename' (last comps)
-   in  (unslice_path (init comps), base, suffix)
+       (base, suffix) = split_filename' (maybe (error "last: empty list") NE.last (NE.nonEmpty comps))
+   in  (unslice_path (maybe (error "init: empty list") NE.init (NE.nonEmpty comps)), base, suffix)
 
 
 {- |
@@ -417,7 +418,7 @@ guess_dotdot_comps = guess_dotdot_comps' []
    where
       guess_dotdot_comps' schon [] = Just schon
       guess_dotdot_comps' [] ("..":_) = Nothing
-      guess_dotdot_comps' schon ("..":teile) = guess_dotdot_comps' (reverse . tail . reverse $ schon) teile
+      guess_dotdot_comps' schon ("..":teile) = guess_dotdot_comps' (reverse . (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) . reverse $ schon) teile
       guess_dotdot_comps' schon (teil:teile) = guess_dotdot_comps' (schon ++ [teil]) teile
 
 

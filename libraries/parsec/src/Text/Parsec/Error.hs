@@ -26,7 +26,8 @@ module Text.Parsec.Error
 
 import Prelude (fromInteger)
 
-import Data.List (concat, filter, init, last, map, null, span, (++))
+import Data.List (concat, filter, map, null, span, (++))
+import qualified Data.List.NonEmpty as NE
 import Data.Bool (Bool, not, otherwise, (&&))
 import Data.Function (($), (.))
 import Data.Eq (Eq((/=), (==)))
@@ -227,7 +228,7 @@ showErrorMessages msgOr msgUnknown msgExpecting msgUnExpected msgEndOfInput msgs
 
       commasOr []       = ""
       commasOr [m]      = m
-      commasOr ms       = commaSep (init ms) ++ " " ++ msgOr ++ " " ++ last ms
+      commasOr (m1:m2:ms) = let ne = m1 NE.:| (m2 : ms) in commaSep (NE.init ne) ++ " " ++ msgOr ++ " " ++ NE.last ne
 
       commaSep          = separate ", " . clean
 

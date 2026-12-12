@@ -4,6 +4,7 @@
 module Main (main) -- transform
 where {
     import System.Environment (getArgs);
+    import qualified Data.List.NonEmpty as NE;
 --partain: import Fast2haskell;
 #include "Fast2haskell.hs"
     strict_show_i::Int -> [Char];
@@ -319,7 +320,7 @@ data
     f_lex ('\o042':a_cs)=
         let {
             (r_s,r_r)=f_substring (f_char_ne '\o042') [] a_cs
-         } in  (:) (F_STR r_s) (f_lex (tail r_r));
+         } in  (:) (F_STR r_s) (f_lex (maybe (error "tail: empty list") NE.tail (NE.nonEmpty r_r)));
     f_lex ('%':a_cs)=
         let {
             (r_n,r_r)=f_substring f_let_git' [] a_cs
@@ -672,8 +673,8 @@ type
         let {
             r_lss=[F_Caf ((:) a_w []) a_ew|(F_Caf (a_w:[]) a_ew)<-a_ds,((<) :: (Int -> Int -> Bool)) (f_cmp_expr a_ew a_ev) c_cmp_equal];
             r_grt=[F_Caf ((:) a_w []) a_ew|(F_Caf (a_w:[]) a_ew)<-a_ds,((>) :: (Int -> Int -> Bool)) (f_cmp_expr a_ew a_ev) c_cmp_equal];
-            r_x'=head r_x'_xs;
-            r_xs=tail r_x'_xs;
+            r_x'=maybe (error "head: empty list") NE.head (NE.nonEmpty r_x'_xs);
+            r_xs=maybe (error "tail: empty list") NE.tail (NE.nonEmpty r_x'_xs);
             r_x'_xs=f_uniqsort_names ((:) a_v [a_w|(F_Caf (a_w:[]) a_ew)<-a_ds,((==) :: (Int -> Int -> Bool)) (f_cmp_expr a_ew a_ev) c_cmp_equal])
          } in  (++) (f_cafsort r_lss) ((++) ((:) (F_Caf ((:) r_x' []) a_ev) [
             F_Caf ((:) a_x []) (F_Var r_x')|a_x<-r_xs]) (f_cafsort r_grt));
@@ -716,7 +717,7 @@ type
             if (null r_lookup)
             then (F_Var a_v)
             else
-                (head r_lookup);
+                (maybe (error "head: empty list") NE.head (NE.nonEmpty r_lookup));
     f_substat::T_stat -> T_sub_env -> T_stat;
     f_substat a_s a_r=f_subexpr a_s a_r;
     f_subexprlist::[T_expr] -> T_sub_env -> [T_expr];
@@ -813,7 +814,7 @@ type
     f_parse::[T_token] -> T_program;
     f_parse a_ts=
         let {
-            (r_ps,_)=head (f_patenum c_p_program a_ts)
+            (r_ps,_)=maybe (error "head: empty list") NE.head (NE.nonEmpty (f_patenum c_p_program a_ts))
          } in  r_ps;
     c_p_program::T_program_pattern;
     c_p_program=f_patrep1 (f_patalts ((:) c_p_caf ((:) c_p_def [])));
@@ -1043,7 +1044,7 @@ type
             if (((==) :: (Int -> Int -> Bool)) (fromEnum a_a) (fromEnum '\o012'))
             then ((:) [] (f_lines a_x))
             else
-                ((:) ((:) a_a (head r_xs)) (tail r_xs));
+                ((:) ((:) a_a (maybe (error "head: empty list") NE.head (NE.nonEmpty r_xs))) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty r_xs)));
     f_ljustify::Int -> [Char] -> [Char];
     f_ljustify a_n a_s=(++) a_s (f_spaces (((-) :: (Int -> Int -> Int)) a_n (length a_s)));
     f_map::(t1 -> t2) -> [t1] -> [t2];
@@ -1140,7 +1141,7 @@ data
             if (null r_x')
             then []
             else
-                ((:) (f_map head r_x') (f_transpose (f_map tail r_x')));
+                ((:) (f_map (maybe (error "head: empty list") NE.head . NE.nonEmpty) r_x') (f_transpose (f_map (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) r_x')));
     f_until::(t1 -> Bool) -> (t1 -> t1) -> t1 -> t1;
     f_until a_f a_g a_x=
         if (a_f a_x)

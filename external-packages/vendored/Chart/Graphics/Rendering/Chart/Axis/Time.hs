@@ -24,6 +24,7 @@ module Graphics.Rendering.Chart.Axis.Time(
     ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Data.Default.Class
 #if MIN_VERSION_time(1,5,0)
@@ -186,7 +187,7 @@ timeValueAxis tseq lseq labelf lal cseq contextf clal pts = AxisData {
     visible t    = min' <= t && t <= max'
     labels f ts lal' =
         [ (align lal' m1' m2', f m1)
-          | (m1,m2) <- zip ts (tail ts)
+          | (m1,m2) <- zip ts ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) ts)
           , let m1' = if m1<min' then min' else m1
           , let m2' = if m2>max' then max' else m2 ]
 
@@ -211,7 +212,7 @@ truncateTo :: Real a => a -> a -> a
 truncateTo t step = t - t `mod'` step
 
 secondSeq :: NominalDiffTime -> TimeSeq
-secondSeq step t@(UTCTime day dt) = (iterate rev t1, tail (iterate fwd t1))
+secondSeq step t@(UTCTime day dt) = (iterate rev t1, (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) (iterate fwd t1))
   where t0       = UTCTime day (truncateTo dt step')
         t1       = if t0 < t then t0 else rev t0
         rev      = addUTCTime (negate step)
@@ -235,7 +236,7 @@ hours = secondSeq (60 * 60)
 
 -- | A 'TimeSeq' for calendar days.
 days :: TimeSeq
-days t = (map toTime $ iterate rev t1, map toTime $ tail (iterate fwd t1))
+days t = (map toTime $ iterate rev t1, map toTime $ (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) (iterate fwd t1))
   where t0       = utctDay t
         t1       = if toTime t0 < t then t0 else rev t0
         rev      = pred
@@ -244,7 +245,7 @@ days t = (map toTime $ iterate rev t1, map toTime $ tail (iterate fwd t1))
 
 -- | A 'TimeSeq' for calendar months.
 months :: TimeSeq
-months t = (map toTime $ iterate rev t1, map toTime $ tail (iterate fwd t1))
+months t = (map toTime $ iterate rev t1, map toTime $ (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) (iterate fwd t1))
   where t0       = let (y,m,_) = toGregorian $ utctDay t in fromGregorian y m 1
         t1       = if toTime t0 < t then t0 else rev t0
         rev      = addGregorianMonthsClip (-1)
@@ -253,7 +254,7 @@ months t = (map toTime $ iterate rev t1, map toTime $ tail (iterate fwd t1))
 
 -- | A 'TimeSeq' for calendar years.
 years :: TimeSeq
-years t = (map toTime $ iterate rev t1, map toTime $ tail (iterate fwd t1))
+years t = (map toTime $ iterate rev t1, map toTime $ (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) (iterate fwd t1))
   where t0       = toGregorian (utctDay t) ^. _1
         t1       = if toTime t0 < t then t0 else rev t0
         rev      = pred

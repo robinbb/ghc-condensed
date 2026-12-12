@@ -10,13 +10,15 @@ module Utility.OptParse (
 	invertableSwitch',
 ) where
 
-import Data.List (last, (++))
+import Data.List ((++))
 import Data.Bool (Bool(False, True))
 import Data.String (String)
 import Data.Semigroup (Semigroup((<>)))
 import Data.Monoid (Monoid(mempty))
 
 import Options.Applicative
+import qualified Data.List.NonEmpty as NE
+import Prelude (maybe, error)
 
 -- | A switch that can be enabled using --foo and disabled using --no-foo.
 --
@@ -50,4 +52,4 @@ invertableSwitch' longopt defv enmod dismod = collapse <$> many
   where
 	nolongopt = "no-" ++ longopt
 	collapse [] = defv
-	collapse l = last l
+	collapse l = maybe (error "last: empty list") NE.last (NE.nonEmpty l)

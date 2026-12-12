@@ -1,8 +1,8 @@
 module X_interface where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (foldr, head, length, map)
+import Data.List (foldr, length, map)
 import Data.Bool (Bool(False, True), otherwise, (||))
 import Data.Eq (Eq((/=), (==)))
 import Data.Enum (Enum(fromEnum, toEnum))
@@ -18,6 +18,7 @@ import Type_defs
 import Vtslib
 
 import Core_datatype ()
+import qualified Data.List.NonEmpty as NE
 
 {-
 (******************************************************************************)
@@ -233,7 +234,7 @@ x_get_cmd
 	  exp ( esc_seq, argL )
 		| esc_seq /= x_cmd_esc_seq
 		            = return_err "Expected command"
-		| otherwise = reTurn ( head argL )
+		| otherwise = reTurn ( maybe (error "head: empty list") NE.head (NE.nonEmpty argL) )
 
 
 
@@ -444,13 +445,13 @@ x_get_info
 	  exp ( esc_seq, argL )
 	    | esc_seq == x_single_text_esc_seq ||
 	      esc_seq == x_multi_text_esc_seq
-		    = reTurn ( OutText ( head argL ))
+		    = reTurn ( OutText ( maybe (error "head: empty list") NE.head (NE.nonEmpty argL) ))
 	    | esc_seq == x_toggle_esc_seq
 		    = reTurn ( OutToggle argL )
 	    | esc_seq == x_radio_esc_seq
-		    = reTurn ( OutRadio ( head argL ))
+		    = reTurn ( OutRadio ( maybe (error "head: empty list") NE.head (NE.nonEmpty argL) ))
 	    | esc_seq == x_subtrm_esc_seq
-		    = reTurn ( OutSubterm ( head argL ))
+		    = reTurn ( OutSubterm ( maybe (error "head: empty list") NE.head (NE.nonEmpty argL) ))
 	    | otherwise
 		    = return_err " XError Bad form escape sequence"
 

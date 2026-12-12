@@ -9,9 +9,9 @@
 module Main where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (head, null, (!!))
+import Data.List (null, (!!))
 import Data.Bool (Bool, (&&))
 import Control.Monad (Monad(return, (>>)))
 import Data.Eq (Eq((==)))
@@ -21,10 +21,11 @@ import System.IO (print, putStrLn)
 
 import System.Environment
 import System.Exit
+import qualified Data.List.NonEmpty as NE
 
 main    = do
             args <- getArgs
-            let len = read (head args) :: Int
+            let len = read (maybe (error "head: empty list") NE.head (NE.nonEmpty args)) :: Int
 
             (if null args && useLazily len
                 then putStrLn "ok" >> exitWith ExitSuccess

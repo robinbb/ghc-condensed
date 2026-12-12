@@ -14,8 +14,8 @@
 -- takes N values from the right and sums them.
 --
 
-import Prelude (fromInteger)
-import Data.List (head, sum)
+import Prelude (fromInteger, maybe, error)
+import Data.List (sum)
 import Data.Function (($), (.))
 import Data.Int (Int)
 import System.IO (IO, readIO)
@@ -23,6 +23,7 @@ import Prelude (Num((+)), ($!))
 import Control.Concurrent
 import Control.Monad
 import System.Environment
+import qualified Data.List.NonEmpty as NE
 
 thread :: MVar Int -> MVar Int -> IO ()
 thread inp out = do x <- takeMVar inp; putMVar out $! x+1; thread inp out
@@ -31,7 +32,7 @@ spawn cur n = do next <- newEmptyMVar
                  forkIO $ thread cur next
                  return next
 
-main = do n <- getArgs >>= readIO . head
+main = do n <- getArgs >>= readIO . (maybe (error "head: empty list") NE.head . NE.nonEmpty)
           s <- newEmptyMVar
           e <- foldM spawn s [1..500]
           f <- newEmptyMVar

@@ -37,9 +37,9 @@ module Hledger.Utils.String (
  ) where
 
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
-import Data.List (any, concatMap, drop, dropWhile, elem, filter, init, last,
+import Data.List (any, concatMap, drop, dropWhile, elem, filter, 
                   length, lines, map, null, replicate, reverse, take,
                   unwords, (++))
 import Data.Maybe (Maybe, maybe)
@@ -65,6 +65,7 @@ import Text.Printf (printf)
 import Hledger.Utils.Parse
 import Hledger.Utils.Regex (toRegex', regexReplace)
 import Text.DocLayout (charWidth, realLength)
+import qualified Data.List.NonEmpty as NE
 
 
 -- | Take elements from the end of a list.
@@ -98,7 +99,7 @@ rstrip = reverse . lstrip . reverse
 -- from the start and end of a string if both are present.
 strip1Char :: Char -> Char -> String -> String
 strip1Char b e s = case s of
-  (c:cs) | c==b, not $ null cs, last cs==e -> init cs
+  (c:cs) | c==b, not $ null cs, maybe (error "last: empty list") NE.last (NE.nonEmpty cs)==e -> maybe (error "init: empty list") NE.init (NE.nonEmpty cs)
   _ -> s
 
 -- | Strip a run of zero or more characters matching the predicate
@@ -110,7 +111,7 @@ stripBy f = dropWhileEnd f . dropWhile f
 -- from the start and end of a string.
 strip1By :: (Char -> Bool) -> String -> String
 strip1By f s = case s of
-  (c:cs) | f c, not $ null cs, last cs==c -> init cs
+  (c:cs) | f c, not $ null cs, maybe (error "last: empty list") NE.last (NE.nonEmpty cs)==c -> maybe (error "init: empty list") NE.init (NE.nonEmpty cs)
   _ -> s
 
 -- | Remove all trailing newlines/carriage returns.
@@ -149,7 +150,7 @@ formatString leftJustified minwidth maxwidth s = intercalate "\n" $ map (printf 
 underline :: String -> String
 underline s = s' ++ replicate (length s) '-' ++ "\n"
     where s'
-            | last s == '\n' = s
+            | maybe (error "last: empty list") NE.last (NE.nonEmpty s) == '\n' = s
             | otherwise = s ++ "\n"
 
 -- | Double-quote this string if it contains whitespace, single quotes
@@ -215,12 +216,12 @@ words' s  = map stripquotes $ fromparse $ parsewithString p s  -- PARTIAL
 
 -- | Strip one matching pair of single or double quotes on the ends of a string.
 stripquotes :: String -> String
-stripquotes s = if isSingleQuoted s || isDoubleQuoted s then init $ tailErr s else s  -- PARTIAL tailErr won't fail because isDoubleQuoted
+stripquotes s = if isSingleQuoted s || isDoubleQuoted s then maybe (error "init: empty list") NE.init (NE.nonEmpty (tailErr s)) else s  -- PARTIAL tailErr won't fail because isDoubleQuoted
 
-isSingleQuoted s@(_:_:_) = headErr s == '\'' && last s == '\''  -- PARTIAL headErr, last will succeed because of pattern
+isSingleQuoted s@(_:_:_) = headErr s == '\'' && maybe (error "last: empty list") NE.last (NE.nonEmpty s) == '\''  -- PARTIAL headErr, last will succeed because of pattern
 isSingleQuoted _ = False
 
-isDoubleQuoted s@(_:_:_) = headErr s == '"' && last s == '"'  -- PARTIAL headErr, last will succeed because of pattern
+isDoubleQuoted s@(_:_:_) = headErr s == '"' && maybe (error "last: empty list") NE.last (NE.nonEmpty s) == '"'  -- PARTIAL headErr, last will succeed because of pattern
 isDoubleQuoted _ = False
 
 -- Functions below treat wide (eg CJK) characters as double-width.

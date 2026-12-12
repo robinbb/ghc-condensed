@@ -3,6 +3,7 @@
 module Main (main) where
 
 import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
@@ -202,7 +203,7 @@ instance Arbitrary RandBS where
     arbitrary = fmap (RandBS . B.pack) arbitrary
     shrink (RandBS x) = fmap RandBS (go x)
       where
-        go bs = zipWith B.append (B.inits bs) (tail $ B.tails bs)
+        go bs = zipWith B.append (B.inits bs) ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) $ B.tails bs)
 
 instance Show RandBS where
     show (RandBS x) = "RandBS {len=" ++ show (B.length x)++"}"

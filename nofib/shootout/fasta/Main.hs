@@ -7,8 +7,9 @@
 {-# LANGUAGE BangPatterns, OverloadedStrings #-}
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
-import Data.List (head, scanl1)
+import Prelude (fromInteger, fromRational, maybe, error)
+import Data.List (scanl1)
+import qualified Data.List.NonEmpty as NE
 import Data.Bool (otherwise)
 import Data.Function (($), (.))
 import Data.Ord (Ord(min, (>), (>=)))
@@ -25,7 +26,7 @@ import qualified Data.ByteString.Char8 as B
 import qualified Data.ByteString.Lazy.Char8 as L
 
 main = do
-    n <- getArgs >>= readIO . head
+    n <- getArgs >>= readIO . maybe (error "head: empty list") NE.head . NE.nonEmpty
     writeAlu ">ONE Homo sapiens alu" (L.take (fromIntegral n*2) (L.cycle alu))
     make ">TWO IUB ambiguity codes" (n*3) iub 42 >>=
       void . make ">THREE Homo sapiens frequency" (n*5) homosapiens

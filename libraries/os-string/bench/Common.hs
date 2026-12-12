@@ -1,8 +1,9 @@
 import           Control.DeepSeq                       (force)
+import qualified Data.List.NonEmpty as NE
 import           Data.Maybe                            (listToMaybe, fromJust)
 import           Data.Monoid
 import           Data.String
-import           Prelude                               hiding (words, head, tail)
+import           Prelude                               hiding (words)
 
 import           Test.Tasty.Bench
 import           Data.ByteString.Builder.Prim          (BoundedPrim)
@@ -217,7 +218,7 @@ benchMark = absurdlong `seq` bgroup benchStr
             nf (\x -> S.unpack x) s) foldInputs
         , bgroup "pack" $ map (\s -> bench (show $ length s) $
             nf S.pack s) foldInputs'
-        , bench "unpack and get last element" $ nf (\x -> last . S.unpack $ x) absurdlong
+        , bench "unpack and get last element" $ nf (\x -> maybe (error "last: empty list") NE.last . NE.nonEmpty . S.unpack $ x) absurdlong
         , bench "unpack and get first 120 elements" $ nf (\x -> take 120 . S.unpack $ x) absurdlong
         ]
     ]

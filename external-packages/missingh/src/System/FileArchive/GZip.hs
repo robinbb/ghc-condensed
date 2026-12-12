@@ -40,9 +40,9 @@ module System.FileArchive.GZip (
     where
 
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (drop, head, length, map, reverse, splitAt, tail,
+import Data.List (drop, length, map, reverse, splitAt, 
                   takeWhile, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
@@ -66,6 +66,7 @@ import Data.Compression.Inflate (inflate_string_remainder)
 import Data.Hash.CRC32.GZip     (update_crc)
 import Data.Word                (Word32)
 import System.IO                (Handle, hGetContents, hPutStr)
+import qualified Data.List.NonEmpty as NE
 
 data GZipError = CRCError               -- ^ CRC-32 check failed
                | NotGZIPFile            -- ^ Couldn't find a GZip header
@@ -110,7 +111,7 @@ Every GZip file has at least one. -}
 type Section = (Header, String, Footer)
 
 split1 :: String -> (Char, String)
-split1 s = (head s, tail s)
+split1 s = (maybe (error "head: empty list") NE.head (NE.nonEmpty s), maybe (error "tail: empty list") NE.tail (NE.nonEmpty s))
 
 {- | Read a GZip file, decompressing all sections found.
 

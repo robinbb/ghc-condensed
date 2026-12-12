@@ -6,12 +6,13 @@
 -- this property.
 
 import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.List (drop, dropWhile, last)
+import Prelude (fromInteger, maybe, error)
+import Data.List (drop, dropWhile)
 import Data.Function (($), (.))
 import Data.Ord (Ord((<)))
 import Data.Int (Int)
 import System.IO (IO, print)
+import qualified Data.List.NonEmpty as NE
 dropWhile2 :: Int -> [Int] -> [Int]
 dropWhile2 n = dropWhile (< n) . dropWhile (< n)
 {-# NOINLINE dropWhile2 #-}
@@ -23,15 +24,15 @@ drop2 n = drop n . drop n
 main :: IO ()
 main = do
   let xs = [0..9999999]
-  print $ last $ dropWhile2 0 xs
-  print $ last $ dropWhile2 1 xs
-  print $ last $ dropWhile2 2 xs
-  print $ last $ dropWhile2 3 xs
-  print $ last $ dropWhile2 4 xs
-  print $ last $ dropWhile2 5 xs
-  print $ last $ drop2 0 xs
-  print $ last $ drop2 1 xs
-  print $ last $ drop2 2 xs
-  print $ last $ drop2 3 xs
-  print $ last $ drop2 4 xs
-  print $ last $ drop2 5 xs
+  print $ maybe (error "last: empty list") NE.last (NE.nonEmpty (dropWhile2 0 xs))
+  print $ maybe (error "last: empty list") NE.last (NE.nonEmpty (dropWhile2 1 xs))
+  print $ maybe (error "last: empty list") NE.last (NE.nonEmpty (dropWhile2 2 xs))
+  print $ maybe (error "last: empty list") NE.last (NE.nonEmpty (dropWhile2 3 xs))
+  print $ maybe (error "last: empty list") NE.last (NE.nonEmpty (dropWhile2 4 xs))
+  print $ maybe (error "last: empty list") NE.last (NE.nonEmpty (dropWhile2 5 xs))
+  print $ maybe (error "last: empty list") NE.last (NE.nonEmpty (drop2 0 xs))
+  print $ maybe (error "last: empty list") NE.last (NE.nonEmpty (drop2 1 xs))
+  print $ maybe (error "last: empty list") NE.last (NE.nonEmpty (drop2 2 xs))
+  print $ maybe (error "last: empty list") NE.last (NE.nonEmpty (drop2 3 xs))
+  print $ maybe (error "last: empty list") NE.last (NE.nonEmpty (drop2 4 xs))
+  print $ maybe (error "last: empty list") NE.last (NE.nonEmpty (drop2 5 xs))

@@ -157,9 +157,9 @@ Similarly, it can be used in pragmas to deprecate only one name in a namespace: 
   type family Head xs where
     Head (x : _) = x
 
-  pattern Head x <- (head -> x)
+  pattern Head x <- (x : _)
 
-  {-# WARNING in "x-partial" data Head "this is a partial type synonym" #-}
+  {-# WARNING in "x-unsafe" data Head "this is a partial type synonym" #-}
 
 It is considered bad practice to use a fixity signature, ``WARNING`` pragma, or
 ``DEPRECATED`` pragma for a type-level name without an explicit ``type`` namespace, and

@@ -2,6 +2,7 @@
 module Data.Encoding.Preprocessor.Mapping where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Distribution.Simple.PreProcess
 import Distribution.Simple.Utils
@@ -35,7 +36,7 @@ parseTranslationTable :: String -> [([Integer],Maybe String)]
 parseTranslationTable cont = map (\ln -> let (trans,comm) = break (=='#') ln
                                          in (map read (words trans),case comm of
                                                                       "" -> Nothing
-                                                                      _ -> Just (tail comm))
+                                                                      _ -> Just ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) comm))
                                  ) (lines cont)
 
 buildDocTable :: [(Integer,Maybe Char)] -> [String]

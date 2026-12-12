@@ -45,8 +45,8 @@
 
 module Main where
 import Control.Monad (fail, (>>=))
-import Prelude (fromInteger, fromRational, negate)
-import Data.List (foldl, foldr, head, map, (++))
+import Prelude (fromInteger, fromRational, negate, maybe, error)
+import Data.List (foldl, foldr, map, (++))
 import Data.Tuple (fst, snd)
 import Data.Bool (not, (&&), (||))
 import Data.Functor ((<$>))
@@ -61,6 +61,7 @@ import Prelude (Double, Floating(cos, pi, sin, sqrt, (**)), Fractional((/)),
                 Num(abs, (*), (+), (-)), fromIntegral, seq, (^))
 import Data.Array
 import System.Environment (getArgs)
+import qualified Data.List.NonEmpty as NE
 infixr 1 =:
 type Assoc a b = (a,b)
 (=:) = (,)
@@ -1117,10 +1118,10 @@ reduce_list :: (a -> b -> a) -> a -> [b] -> a
 reduce_list fcn z list = foldl fcn z list
 
 max_list:: [Double] -> Double
-max_list list = reduce_list max (head (list :: [ Double])) list
+max_list list = reduce_list max (maybe (error "head: empty list") NE.head (NE.nonEmpty (list :: [ Double]))) list
 
 min_list:: [Double] -> Double
-min_list list = reduce_list min (head (list :: [ Double])) list
+min_list list = reduce_list min (maybe (error "head: empty list") NE.head (NE.nonEmpty (list :: [ Double]))) list
 
 sum_list:: [Double] -> Double
 sum_list list = reduce_list (+) (0.0 :: Double) (list :: [ Double])

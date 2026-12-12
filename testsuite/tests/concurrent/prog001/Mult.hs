@@ -3,10 +3,10 @@ module Main where
 
 import Data.Eq ((==))
 import Control.Monad ((>>=))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
 
-import Data.List (drop, head, tail, take, (!!))
+import Data.List (drop, take, (!!))
 import Control.Monad (Monad(return))
 import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
@@ -18,6 +18,7 @@ import System.IO.Unsafe
 import Data.Ratio
 import Utilities
 import Thread
+import qualified Data.List.NonEmpty as NE
 
 main = startM1
 
@@ -104,8 +105,8 @@ mult xs ys = do
                                                    let ty = drop 3 ys
                                                    t1 <- unsafeInterleaveIO (addition ((f0' y1):1:ty) ((f0' y1):1:0:ty))
                                                    t0 <- unsafeInterleaveIO (mult tx (y1: fl ty))
-                                                   let c4 = head t0
-                                                   let d4 = fl (tail t0)
+                                                   let c4 = maybe (error "head: empty list") NE.head (NE.nonEmpty t0)
+                                                   let d4 = fl (maybe (error "tail: empty list") NE.tail (NE.nonEmpty t0))
                                                    c' <- unsafeInterleaveIO (addition t1 (c4:1:0:0:d4))
                                                    return c'
 
@@ -123,8 +124,8 @@ mult xs ys = do
                                                    t1 <- unsafeInterleaveIO (addition (y2:fl ty) tx)
                                                    t2 <- unsafeInterleaveIO (addition (fl t1) (1:y2:1:ty))
                                                    t0 <- unsafeInterleaveIO (mult tx (y2:fl ty))
-                                                   let c2 = f0' (head t0)
-                                                   let d2 = fl (tail t0)
+                                                   let c2 = f0' (maybe (error "head: empty list") NE.head (NE.nonEmpty t0))
+                                                   let d2 = fl (maybe (error "tail: empty list") NE.tail (NE.nonEmpty t0))
                                                    c' <- unsafeInterleaveIO (addition t2 (1:c2:1:0:d2))
                                                    return c'
 
@@ -144,8 +145,8 @@ mult xs ys = do
                                                    t1 <- unsafeInterleaveIO (addition tx (fl (y2:fl ty)))
                                                    t2 <- unsafeInterleaveIO (addition t1 (0:y2:1:ty))
                                                    t0 <- unsafeInterleaveIO (mult (fl tx) (y2:fl ty))
-                                                   let c1 = f0' (head t0)
-                                                   let d1 = fl (tail t0)
+                                                   let c1 = f0' (maybe (error "head: empty list") NE.head (NE.nonEmpty t0))
+                                                   let d1 = fl (maybe (error "tail: empty list") NE.tail (NE.nonEmpty t0))
                                                    c' <- unsafeInterleaveIO (addition t2 (1:c1:1:0:d1))
                                                    return c'
 
@@ -165,8 +166,8 @@ mult xs ys = do
                                                    let ty = drop 3 ys
                                                    t1 <- unsafeInterleaveIO (addition ((f0' y1):1:ty) (y1:1:0:ty))
                                                    t0 <- unsafeInterleaveIO (mult (fl tx) (y1:fl ty))
-                                                   let c1 = head t0
-                                                   let d1 = fl (tail t0)
+                                                   let c1 = maybe (error "head: empty list") NE.head (NE.nonEmpty t0)
+                                                   let d1 = fl (maybe (error "tail: empty list") NE.tail (NE.nonEmpty t0))
                                                    c' <- unsafeInterleaveIO (addition t1 (c1:1:0:0:d1))
                                                    return c'
 
@@ -192,10 +193,10 @@ mult xs ys = do
                                                    let ty = drop 3 ys
                                                    t1 <- unsafeInterleaveIO (addition (x2:fl tx) (y2:fl ty))
                                                    t0 <- unsafeInterleaveIO (mult (x2:fl tx) (y2:fl ty))
-                                                   let c1 = head (fl t1)
-                                                   let d1 = tail (fl t1)
-                                                   let c2 = f0' (head t0)
-                                                   let d2 = fl (tail t0)
+                                                   let c1 = maybe (error "head: empty list") NE.head (NE.nonEmpty (fl t1))
+                                                   let d1 = maybe (error "tail: empty list") NE.tail (NE.nonEmpty (fl t1))
+                                                   let c2 = f0' (maybe (error "head: empty list") NE.head (NE.nonEmpty t0))
+                                                   let d2 = fl (maybe (error "tail: empty list") NE.tail (NE.nonEmpty t0))
                                                    c' <- unsafeInterleaveIO (addition (c1:1:(fl d1)) (1:c2:1:0:d2))
                                                    return c'
 
@@ -215,8 +216,8 @@ mult xs ys = do
                                                    let tx = drop 3 xs
                                                    let ty = drop 3 ys
                                                    t0 <- unsafeInterleaveIO (mult (x2:fl tx) (y1:fl ty))
-                                                   let c1 = head t0
-                                                   let d1 = fl (tail t0)
+                                                   let c1 = maybe (error "head: empty list") NE.head (NE.nonEmpty t0)
+                                                   let d1 = fl (maybe (error "tail: empty list") NE.tail (NE.nonEmpty t0))
                                                    c' <- unsafeInterleaveIO (addition ((f0' y1):1:0:ty) (c1:1:0:0:d1))
                                                    return c'
 
@@ -231,13 +232,13 @@ mult xs ys = do
 
                                            100 -> do
                                                   --putStrLn ("In case 100")
-                                                  let x1 = head xs
-                                                  let y1 = head ys
+                                                  let x1 = maybe (error "head: empty list") NE.head (NE.nonEmpty xs)
+                                                  let y1 = maybe (error "head: empty list") NE.head (NE.nonEmpty ys)
                                                   let tx = drop 3 xs
                                                   let ty = drop 3 ys
                                                   t0 <- unsafeInterleaveIO (mult (x1:fl tx) (y1:fl ty))
-                                                  let c4 = head t0
-                                                  let d4 = fl (tail t0)
+                                                  let c4 = maybe (error "head: empty list") NE.head (NE.nonEmpty t0)
+                                                  let d4 = fl (maybe (error "tail: empty list") NE.tail (NE.nonEmpty t0))
                                                   return (c4:1:0:0:0:d4)
                                            _ -> error "mult: unexpected value"
 

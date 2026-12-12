@@ -4,7 +4,7 @@ module TwinkleBear.Lesson01 (main) where
 
 import Data.String (fromString)
 
-import Prelude hiding (init)
+import Prelude
 import SDL.Vect
 import qualified SDL
 

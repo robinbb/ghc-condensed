@@ -95,6 +95,7 @@ import qualified Data.Set as S
 import qualified Data.Map as M
 import Control.Monad
 import Control.Arrow ((&&&))
+import qualified Data.List.NonEmpty as NE
 
 -- | Evaluate an expression in the given expression context (continuation)
 genExpr :: HasDebugCallStack => ExprCtx -> CgStgExpr -> G (JStgStat, ExprResult)
@@ -874,7 +875,7 @@ loadUbxTup es bs _n = do
   return $ declAssignAll bs' es
 
 mkSw :: [JStgExpr] -> [Branch (Maybe [JStgExpr])] -> JStgStat
-mkSw [e] cases = mkSwitch e (fmap (fmap (fmap head)) cases)
+mkSw [e] cases = mkSwitch e (fmap (fmap (fmap (NE.head . expectNonEmpty))) cases)
 mkSw es cases  = mkIfElse es cases
 
 -- | Switch for pattern matching on constructors or prims
@@ -889,7 +890,7 @@ mkSwitch e cases
   = IfStat (InfixExpr StrictEqOp e c1) s1 s2
 
   | null d
-  = SwitchStat e (map addBreak (init n)) (branch_stat (last n))
+  = SwitchStat e (map addBreak (NE.init (expectNonEmpty n))) (branch_stat (NE.last (expectNonEmpty n)))
 
   | [Branch _ d0 _] <- d
   = SwitchStat e (map addBreak n) d0

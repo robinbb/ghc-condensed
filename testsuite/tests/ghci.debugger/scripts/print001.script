@@ -1,9 +1,7 @@
 -- Printing of lists
-:set -Wno-x-partial
-
 let li = map Just [0::Integer .. 5]
 :p li
-head li
+li !! 0
 :p li
 length li
 :p li

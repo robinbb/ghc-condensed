@@ -11,13 +11,14 @@ module Parse
        useP)                                          --  using a parser
       where
 
-import Data.List (head, null, tail, (++))
+import Data.List (null, (++))
 import Data.Bool (Bool)
 import Data.Eq (Eq((==)))
 import Data.String (String)
-import Prelude (error)
+import Prelude (error, maybe)
 
 import Data.Char -- 1.3
+import qualified Data.List.NonEmpty as NE
 
 infixr 1      `elseP`
 infix  2      `thenP`
@@ -54,7 +55,7 @@ endP          :: Parse [x] ()
 endP          =  \xs -> if  null xs  then  returnP () xs  else  failP xs
 itemP         :: Parse [x] x
 itemP         =  \xs -> if  null xs  then  failP xs
-                                     else  returnP (head xs) (tail xs)
+                                     else  returnP (maybe (error "head: empty list") NE.head (NE.nonEmpty xs)) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs))
 litP          :: (Eq x) => x -> Parse [x] x
 litP c        =  (\x -> c==x) `filterP` itemP
 litsP         :: (Eq x) => [x] -> Parse [x] [x]

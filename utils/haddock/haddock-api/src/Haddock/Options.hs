@@ -50,7 +50,8 @@ module Haddock.Options
 import Data.String (fromString)
 import Prelude (fromInteger)
 
-import Data.List (break, concat, drop, foldr, init, last, length, map, (++))
+import Data.List (break, concat, drop, foldr, length, map, (++))
+import qualified Data.List.NonEmpty as NE
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst)
@@ -475,7 +476,7 @@ outputDir :: [Flag] -> FilePath
 outputDir flags =
   case [path | Flag_OutputDir path <- flags] of
     [] -> "."
-    paths -> last paths
+    p : ps -> NE.last (p NE.:| ps)
 
 optContentsUrl :: [Flag] -> Maybe String
 optContentsUrl flags = optLast [url | Flag_UseContents url <- flags]
@@ -592,7 +593,7 @@ ignoredSymbols flags =
         -- by the last '.', e.g. "Data.List.", so take `init s'` as the module
         -- string. Drop the length of `s'` from the original string `s` to
         -- obtain to the unqualified name.
-        s' -> (Just $ init s', drop (length s') s)
+        c : cs -> let s' = c NE.:| cs in (Just $ NE.init s', drop (length (NE.toList s')) s)
 
     -- Add a (module name, name) pair to the map from modules to their ignored
     -- symbols
@@ -639,7 +640,7 @@ readIfaceArgs flags = [parseIfaceOption s | Flag_ReadInterface s <- flags]
 -- | Like 'listToMaybe' but returns the last element instead of the first.
 optLast :: [a] -> Maybe a
 optLast [] = Nothing
-optLast xs = Just (last xs)
+optLast (x : xs) = Just (NE.last (x NE.:| xs))
 
 -- | This function has a potential to return 'Nothing' because package name and
 -- versions can no longer reliably be extracted in all cases: if the package is

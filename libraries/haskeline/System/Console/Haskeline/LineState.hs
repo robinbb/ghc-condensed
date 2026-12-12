@@ -70,8 +70,8 @@ module System.Console.Haskeline.LineState(
 
 import Prelude (fromInteger)
 
-import Data.List (break, concatMap, dropWhile, head, length, map, null,
-                  replicate, reverse, span, tail, takeWhile, (++))
+import Data.List (break, concatMap, dropWhile, length, map, null,
+                  replicate, reverse, span, takeWhile, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (snd)
 import Data.Bool (Bool(False), not, otherwise, (&&), (||))
@@ -283,10 +283,14 @@ instance Move CommandMode where
     goRight (CMode xs c (y:ys)) = CMode (c:xs) y ys
     goRight cm = cm
 
-    moveToStart (CMode xs c ys) = let zs = reverse xs ++ (c:ys) in CMode [] (head zs) (tail zs)
+    moveToStart (CMode xs c ys) = case reverse xs of
+                                    []     -> CMode [] c ys
+                                    z : zs -> CMode [] z (zs ++ c : ys)
     moveToStart CEmpty = CEmpty
 
-    moveToEnd (CMode xs c ys) = let zs = reverse ys ++ (c:xs) in CMode (tail zs) (head zs) []
+    moveToEnd (CMode xs c ys) = case reverse ys of
+                                  []     -> CMode xs c []
+                                  z : zs -> CMode (zs ++ c : xs) z []
     moveToEnd CEmpty = CEmpty
 
 deleteChar :: CommandMode -> CommandMode

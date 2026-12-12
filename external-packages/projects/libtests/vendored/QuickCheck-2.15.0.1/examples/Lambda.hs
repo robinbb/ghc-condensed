@@ -2,6 +2,7 @@
 module Main where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 --------------------------------------------------------------------------
 -- imports
@@ -113,7 +114,7 @@ subst x c (App a b)          = App (subst x c a) (subst x c b)
 subst x c a                  = a
 
 fresh :: Var -> Set Var -> Var
-fresh x ys = head (filter (`Set.notMember` ys) (x:varList))
+fresh x ys = (maybe (error "head: empty list") NE.head . NE.nonEmpty) (filter (`Set.notMember` ys) (x:varList))
 
 rename :: Var -> Var -> Exp -> Exp
 rename x y a | x == y    = a

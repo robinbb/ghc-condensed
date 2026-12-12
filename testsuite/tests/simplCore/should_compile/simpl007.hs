@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 {-# LANGUAGE UndecidableInstances,
              ExistentialQuantification #-}
 
@@ -9,6 +8,7 @@ module Main where
 import Prelude hiding (logBase)
 
 import Data.Maybe
+import qualified Data.List.NonEmpty as NE
 
 -------------------------------------------------------------------------------
 
@@ -214,11 +214,11 @@ instance AddT FLog where
 isLog x = ty x == LOG
 
 logBase x
-    | isLog x = head (tail (argList x))
+    | isLog x = maybe (error "head: empty list") NE.head (NE.nonEmpty (maybe (error "tail: empty list") NE.tail (NE.nonEmpty (argList x))))
 logBase _ = error "logBase: unexpected argument"
 
 logExp x
-    | isLog x = head (argList x)
+    | isLog x = maybe (error "head: empty list") NE.head (NE.nonEmpty (argList x))
 logExp _ = error "logExp: unexpected argument"
 
 -------------------------------------------------------------------------------

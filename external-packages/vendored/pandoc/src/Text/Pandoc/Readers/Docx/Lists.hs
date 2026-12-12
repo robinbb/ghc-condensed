@@ -17,7 +17,7 @@ module Text.Pandoc.Readers.Docx.Lists ( blocksToBullets
                                       , listParagraphStyles
                                       ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, error)
 
 import Data.Tuple (fst)
 import Data.Bool (Bool(False, True), not, (&&), (||))
@@ -38,6 +38,7 @@ import Text.Pandoc.Walk (walk)
 import Text.Pandoc.JSON
 import Text.Pandoc.Readers.Docx.Parse (ParaStyleName)
 import Text.Pandoc.Shared (trim, safeRead)
+import qualified Data.List.NonEmpty as NE
 
 isListItem :: Block -> Bool
 isListItem (Div (_, classes, _) _) | "list-item" `elem` classes = True
@@ -127,14 +128,14 @@ handleListParagraphs (blk:blks) = blk : handleListParagraphs blks
 
 separateBlocks' :: Block -> [[Block]] -> [[Block]]
 separateBlocks' blk [[]] = [[blk]]
-separateBlocks' b@(BulletList _) acc = init acc ++ [last acc ++ [b]]
-separateBlocks' b@(OrderedList _ _) acc = init acc ++ [last acc ++ [b]]
+separateBlocks' b@(BulletList _) acc = maybe (error "init: empty list") NE.init (NE.nonEmpty acc) ++ [maybe (error "last: empty list") NE.last (NE.nonEmpty acc) ++ [b]]
+separateBlocks' b@(OrderedList _ _) acc = maybe (error "init: empty list") NE.init (NE.nonEmpty acc) ++ [maybe (error "last: empty list") NE.last (NE.nonEmpty acc) ++ [b]]
 -- The following is for the invisible bullet lists. This is how
 -- pandoc-generated ooxml does multiparagraph item lists.
 separateBlocks' b acc | isListContinuation b =
-  init acc ++ [last acc ++ [b]]
+  maybe (error "init: empty list") NE.init (NE.nonEmpty acc) ++ [maybe (error "last: empty list") NE.last (NE.nonEmpty acc) ++ [b]]
 separateBlocks' b acc | fmap trim (getText b) == Just "" =
-  init acc ++ [last acc ++ [b]]
+  maybe (error "init: empty list") NE.init (NE.nonEmpty acc) ++ [maybe (error "last: empty list") NE.last (NE.nonEmpty acc) ++ [b]]
 separateBlocks' b acc = acc ++ [[b]]
 
 separateBlocks :: [Block] -> [[Block]]
@@ -223,7 +224,7 @@ blocksToDefinitions' ((defTerm, defItems):defs) acc
           else [Div remainingAttr2 blks2]
         defAcc' = if null defItems
           then (defTerm, [defItems2]) : defs
-          else (defTerm, init defItems ++ [last defItems ++ defItems2]) : defs
+          else (defTerm, maybe (error "init: empty list") NE.init (NE.nonEmpty defItems) ++ [maybe (error "last: empty list") NE.last (NE.nonEmpty defItems) ++ defItems2]) : defs
     in
      blocksToDefinitions' defAcc' acc blks
 blocksToDefinitions' [] acc (b:blks) =

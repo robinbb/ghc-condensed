@@ -27,7 +27,7 @@ module Data.Graph.Inductive.Query.MaxFlow(
 ) where
 
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (fst, snd)
@@ -43,6 +43,7 @@ import Data.Graph.Inductive.Basic
 import Data.Graph.Inductive.Graph
 --import Data.Graph.Inductive.Tree
 import Data.Graph.Inductive.Query.BFS
+import qualified Data.List.NonEmpty as NE
 
 -- |
 -- @
@@ -112,7 +113,7 @@ mfmg g s t
   | null augPath = g
   | otherwise    = mfmg (updateFlow augPath minC g) s t
   where
-    minC        = minimum (map ((\(_,_,z)->z) . snd)(tail augLPath))
+    minC        = minimum (map ((\(_,_,z)->z) . snd)(maybe (error "tail: empty list") NE.tail (NE.nonEmpty augLPath)))
     augPath     = map fst augLPath
     LP augLPath = lesp s t gf
     gf          = elfilter (\(_,_,z)->z/=0) g

@@ -98,9 +98,10 @@ module Data.Serialize.Get (
     , getNested
   ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
+import qualified Data.List.NonEmpty as NE
 
-import Data.List (init, reverse, unlines)
+import Data.List (reverse, unlines)
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst)
 import Control.Monad (MonadFail(fail))
@@ -384,7 +385,7 @@ ensure n0 = n0 `seq` Get $ \ s0 b0 m0 w0 kf ks -> let
         -- in quadratic behavior, see <https://github.com/GaloisInc/cereal/issues/48>
 
         finalInput s0 ss = B.concat (reverse (s0 : ss))
-        finalBuffer b0 s0 ss = extendBuffer b0 (B.concat (reverse (init (s0 : ss))))
+        finalBuffer b0 s0 ss = extendBuffer b0 (B.concat (reverse (maybe (error "init: empty list") NE.init (NE.nonEmpty (s0 : ss)))))
         getMore !n s0 ss b0 m0 w0 kf ks = let
             tooFewBytes = let
                 !s = finalInput s0 ss

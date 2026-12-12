@@ -13,7 +13,7 @@ module GHC.Rename.Module (
         rnSrcDecls, addTcgDUs, findSplice, rnWarningTxt, rnLWarningTxt
     ) where
 
-import GHC.Prelude hiding ( head )
+import GHC.Prelude
 
 import {-# SOURCE #-} GHC.Rename.Expr( rnLExpr )
 import {-# SOURCE #-} GHC.Rename.Splice ( rnSpliceDecl, rnTopSpliceDecls )
@@ -75,6 +75,7 @@ import Data.Foldable ( toList, for_ )
 import Data.List.NonEmpty ( NonEmpty(..), head, nonEmpty )
 import Data.Maybe ( fromMaybe, mapMaybe, maybeToList )
 import qualified Data.Set as Set ( difference, fromList, toList, null )
+import qualified Data.List.NonEmpty as NE
 
 {- | @rnSourceDecl@ "renames" declarations.
 It simultaneously performs dependency analysis and precedence parsing.
@@ -865,7 +866,7 @@ rnFamEqn doc atfi
     lhs_loc = case map lhsTypeArgSrcSpan pats of
       []         -> panic "rnFamEqn.lhs_loc"
       [loc]      -> loc
-      (loc:locs) -> loc `combineSrcSpans` last locs
+      (loc:loc2:locs) -> loc `combineSrcSpans` NE.last (loc2 NE.:| locs)
 
 rnTyFamInstDecl :: AssocTyFamInfo
                 -> TyFamInstDecl GhcPs

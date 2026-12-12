@@ -13,6 +13,7 @@
 module Main where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import SafeLang07_A
 
@@ -31,8 +32,8 @@ forceInt :: MinList Int -> MinList Int
 forceInt = id
 
 a1, a2 :: MinList Int
-a1 = foldl insertMinList (newMinList $ head nums) (tail nums)
-a2 = forceInt $ intIso $ foldl (\x y -> insertMinList x $ Down y) (newMinList $ Down $ head nums) (tail nums)
+a1 = foldl insertMinList (newMinList $ maybe (error "head: empty list") NE.head (NE.nonEmpty nums)) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty nums))
+a2 = forceInt $ intIso $ foldl (\x y -> insertMinList x $ Down y) (newMinList $ Down $ maybe (error "head: empty list") NE.head (NE.nonEmpty nums)) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty nums))
 
 nums :: [Int]
 nums = [1,4,0,1,-5,2,3,5,-1,2,0,0,-4,-3,9]

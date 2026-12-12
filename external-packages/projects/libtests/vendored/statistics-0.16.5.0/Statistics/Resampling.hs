@@ -37,9 +37,9 @@ module Statistics.Resampling
     ) where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (map, repeat, replicate, scanl, tail, zip, zip3, zipWith,
+import Data.List (map, repeat, replicate, scanl, zip, zip3, zipWith,
                   (++))
 import Data.Bool (otherwise)
 import Data.Function (const, flip, ($), (.))
@@ -78,6 +78,7 @@ import Statistics.Function (indices)
 import Statistics.Sample (mean, stdDev, variance, varianceUnbiased)
 import Statistics.Types (Sample)
 import System.Random.MWC (Gen, GenIO, initialize, uniformR, uniformVector)
+import qualified Data.List.NonEmpty as NE
 
 
 ----------------------------------------------------------------
@@ -182,7 +183,7 @@ resample gen ests numResamples samples = do
           where (q,r) = numResamples `quotRem` numCapabilities
   results <- mapM (const (MU.new numResamples)) ests
   gens <- splitGen numCapabilities gen
-  forConcurrently_ (zip3 ixs (tail ixs) gens) $ \ (start,!end,gen') -> do
+  forConcurrently_ (zip3 ixs (maybe (error "tail: empty list") NE.tail (NE.nonEmpty ixs)) gens) $ \ (start,!end,gen') -> do
     -- on GHCJS it doesn't make sense to do any forking.
     -- JavaScript runtime has only single capability.
       let loop k ers | k >= end = return ()

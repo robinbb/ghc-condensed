@@ -27,6 +27,7 @@ import Data.Function
 import Data.Generics.Any
 import Data.List
 import Data.Maybe
+import qualified Data.List.NonEmpty as NE
 
 
 global :: Prog_ -> Mode (CmdArgs Any)
@@ -43,9 +44,9 @@ setProgOpts p m = m{modeExpandAt = not $ progNoAtExpand p
 -- COLLAPSE THE FLAGS/MODES UPWARDS
 
 collapse :: Prog_ -> Mode (CmdArgs Any)
-collapse x | length ms == 1 = (snd $ head ms){modeNames=[progProgram x]}
+collapse x | length ms == 1 = (snd $ maybe (error "head: empty list") NE.head (NE.nonEmpty ms)){modeNames=[progProgram x]}
            | length auto > 1 = err "prog" "Multiple automatic modes"
-           | otherwise = (head $ map zeroMode auto ++ map (emptyMode . snd) ms)
+           | otherwise = (maybe (error "head: empty list") NE.head (NE.nonEmpty (map zeroMode auto ++ map (emptyMode . snd) ms)))
                 {modeNames=[progProgram x], modeGroupModes=grouped, modeHelp=progHelp x}
     where
         grouped = Group (pick Nothing) [] [(g, pick $ Just g) | g <- nub $ mapMaybe (modeGroup . fst) ms]
@@ -153,7 +154,7 @@ assignCommon p =
         -- is an error in this compiler (so below, and in Local)
     | m <- progModes p]}
     where
-        com = map head $ filter ((== length (progModes p)) . length) $ group $ sort
+        com = map (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ filter ((== length (progModes p)) . length) $ group $ sort
               [show $ flagFlag' f | m <- progModes p, f@Flag_{flagGroup=Nothing} <- modeFlags_ m]
 
 
@@ -204,7 +205,7 @@ setHelp :: Prog_ -> Mode (CmdArgs Any) -> Mode (CmdArgs Any)
 setHelp p = mapModes0 add ""
     where
         mapModes0 f pre m = f pre $ mapModes1 f pre m
-        mapModes1 f pre m = m{modeGroupModes = fmap (mapModes0 f (pre ++ head (modeNames m) ++ " ")) $ modeGroupModes m}
+        mapModes1 f pre m = m{modeGroupModes = fmap (mapModes0 f (pre ++ maybe (error "head: empty list") NE.head (NE.nonEmpty (modeNames m)) ++ " ")) $ modeGroupModes m}
 
         add pre m = changeHelp p m $ \hlp txt x -> x{cmdArgsHelp=Just $ showText txt $ msg hlp}
             where msg hlp = helpText (progHelpOutput p) hlp (prepare m{modeNames = map (pre++) $ modeNames m})
@@ -215,7 +216,7 @@ setHelp p = mapModes0 add ""
 changeHelp :: Prog_ -> Mode a -> (HelpFormat -> TextFormat -> a -> a) -> Mode a
 changeHelp p m upd = m{modeGroupFlags = fmap f $ modeGroupFlags m}
     where hlp = changeBuiltin (progHelpArg p) $ flagHelpFormat upd
-          f flg = if concatMap flagNames hlp == flagNames flg then head hlp else flg
+          f flg = if concatMap flagNames hlp == flagNames flg then maybe (error "head: empty list") NE.head (NE.nonEmpty hlp) else flg
 
 
 setReform :: (a -> Maybe [String]) -> Mode a -> Mode a
@@ -229,7 +230,7 @@ assignNames :: Prog_ -> Prog_
 assignNames x = x{progModes = map f $ namesOn fromMode toMode $ progModes x}
     where
         fromMode x = Names (modeNames $ modeMode x) [asName $ ctor $ cmdArgsValue $ modeValue $ modeMode x | not $ modeExplicit x]
-        toMode xs x = x{modeMode = (modeMode x){modeNames=["["++head xs++"]" | modeDefault x] ++ xs}}
+        toMode xs x = x{modeMode = (modeMode x){modeNames=["["++maybe (error "head: empty list") NE.head (NE.nonEmpty xs)++"]" | modeDefault x] ++ xs}}
 
         fromFlagLong x = Names (flagNames $ flagFlag' x) [asName $ fromMaybe (flagField' x) (flagEnum' x) | not $ flagExplicit' x]
         fromFlagShort x = Names ns $ nub [take 1 s | not $ flagExplicit' x, all ((/=) 1 . length) ns, s <- ns]
@@ -244,7 +245,7 @@ assignNames x = x{progModes = map f $ namesOn fromMode toMode $ progModes x}
         isFlag_ _ = False
 
 
-asName s = map (\x -> if x == '_' then '-' else toLower x) $ if last s == '_' then init s else s
+asName s = map (\x -> if x == '_' then '-' else toLower x) $ if maybe (error "last: empty list") NE.last (NE.nonEmpty s) == '_' then maybe (error "init: empty list") NE.init (NE.nonEmpty s) else s
 
 -- have are already assigned, want are a list of ones I might want
 data Names = Names {have :: [String], want :: [String]}

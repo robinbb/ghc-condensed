@@ -6,7 +6,7 @@ where
 import Control.Monad ((>>=))
 import Data.String (fromString)
 
-import Data.List (concatMap, head, length, map, reverse, (++))
+import Data.List (concatMap, length, map, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (snd)
@@ -15,7 +15,7 @@ import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return))
 import Data.Eq (Eq((==)))
 import Data.Monoid (Monoid(mappend))
-import Prelude (error)
+import Prelude (error, maybe)
 
 import Control.Exception (throwIO)
 import Control.Monad.IO.Class (liftIO)
@@ -43,6 +43,7 @@ import Database.Persist.Sql.Util
     , parseExistsResult
     , updatePersistValue
     )
+import qualified Data.List.NonEmpty as NE
 
 instance PersistUniqueWrite SqlBackend where
     upsertBy uniqueKey record updates = do
@@ -64,7 +65,7 @@ instance PersistUniqueWrite SqlBackend where
                                 ++ unqs uniqueKey
 
                     x <- rawSql sql vals
-                    return $ head x
+                    return $ maybe (error "head: empty list") NE.head (NE.nonEmpty x)
             Nothing -> defaultUpsertBy uniqueKey record updates
       where
         t = entityDef $ Just record
@@ -91,7 +92,7 @@ instance PersistUniqueWrite SqlBackend where
     putMany [] = return ()
     putMany rsD = do
         let
-            uKeys = persistUniqueKeys . head $ rsD
+            uKeys = persistUniqueKeys . (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ rsD
         case uKeys of
             [] -> insertMany_ rsD
             _ -> go

@@ -24,9 +24,9 @@ module Data.TreeDiff.Pretty (
     escapeName,
 ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (all, concatMap, head, last, length, map, notElem, null,
+import Data.List (all, concatMap, length, map, notElem, null,
                   take, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
@@ -48,6 +48,7 @@ import qualified Data.TreeDiff.OMap            as OMap
 import qualified Prettyprinter                 as PP
 import qualified Prettyprinter.Render.Terminal as PP.A
 import qualified Text.PrettyPrint              as HJ
+import qualified Data.List.NonEmpty as NE
 
 -- $setup
 -- >>> import qualified Data.TreeDiff.OMap as OMap
@@ -118,7 +119,7 @@ escapeName n
     headNotMP _         = True
 
     isValidString s
-        | length s >= 2 && head s == '"' && last s == '"' =
+        | length s >= 2 && maybe (error "head: empty list") NE.head (NE.nonEmpty s) == '"' && maybe (error "last: empty list") NE.last (NE.nonEmpty s) == '"' =
             case readMaybe s :: Maybe String of
                 Just _ -> True
                 Nothing -> False

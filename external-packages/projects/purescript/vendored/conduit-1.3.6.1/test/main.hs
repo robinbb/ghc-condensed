@@ -2,9 +2,10 @@
 {-# LANGUAGE CPP #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import qualified Data.List.NonEmpty as NE
+import Prelude (fromInteger, negate, error)
 import Data.List (concat, concatMap, filter, length, map, product, repeat,
-                  replicate, reverse, scanl, sum, tail, take, unlines, zip,
+                  replicate, reverse, scanl, sum, take, unlines, zip,
                   (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)
@@ -116,7 +117,7 @@ main = hspec $ do
         prop "Maybe" $
             equivToList (catMaybes . map f :: [Int]->[Int]) (CL.mapFoldable f)
 
-    prop "scan" $ equivToList (tail . scanl (+) 0 :: [Int]->[Int]) (void $ CL.scan (+) 0)
+    prop "scan" $ equivToList ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) . scanl (+) 0 :: [Int]->[Int]) (void $ CL.scan (+) 0)
 
     -- mapFoldableM and scanlM are fully polymorphic in type of monad
     -- so it suffice to check only with Identity.
@@ -127,7 +128,7 @@ main = hspec $ do
         prop "Maybe" $
             equivToList (catMaybes . map f :: [Int]->[Int]) (CL.mapFoldableM (return . f))
 
-    prop "scanM" $ equivToList (tail . scanl (+) 0) (void $ CL.scanM (\a s -> return $ a + s) (0 :: Int))
+    prop "scanM" $ equivToList ((maybe (error "tail: empty list") NE.tail . NE.nonEmpty) . scanl (+) 0) (void $ CL.scanM (\a s -> return $ a + s) (0 :: Int))
 
     describe "ResourceT" $ do
         it "resourceForkIO" $ do

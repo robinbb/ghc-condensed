@@ -46,9 +46,9 @@ module Densematrix(Matrix,Vector,
         minverse,
         veclist, matlist ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (concat, drop, foldl1, head, length, map, sum, tail, take,
+import Data.List (concat, drop, foldl1, length, map, sum, take,
                   (++), (!!))
 import Data.Tuple (fst, snd)
 import Data.Bool (not)
@@ -62,6 +62,7 @@ import Prelude (Float, Fractional((/)), Num(negate, (*), (+), (-)), error)
 
 import Data.List (transpose)
 import Utils
+import qualified Data.List.NonEmpty as NE
 
 type Matrix    =  [[Float]]
 type Vector    =  [Float]
@@ -136,7 +137,7 @@ mmult m n = if compatible then [row i | i <- [0..((length m)-1)]]
             else error errmsg
             where
               compatible = (snd (msize m)) == (fst (msize n))
-              row i = [item i j | j <- [0..length(head n)-1]]
+              row i = [item i j | j <- [0..length(maybe (error "head: empty list") NE.head (NE.nonEmpty n))-1]]
               item i j = vdot (m!!i) (map (!!j) n)
               errmsg = "mmult in densematrix: incompatible matrices " ++
                   (show (msize m)) ++ "*" ++ (show (msize n))
@@ -188,7 +189,7 @@ mident n
         row i = (rep (i-1) 0) ++ [1] ++ (rep (n-i) 0)
 
 
-msize m = (length m , length(head m))
+msize m = (length m , length(maybe (error "head: empty list") NE.head (NE.nonEmpty m)))
 
 mkmat = id
 mkrmat = id
@@ -216,7 +217,7 @@ swapitems a b xs
         pastb = drop (b+1) xs
 
 
-droprow = tail
+droprow = (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)
 
 
 getrow i m =  m!!i
@@ -246,8 +247,8 @@ vupdate v i val
    = (take i v) ++ [val] ++ (drop (i+1) v)
 
 
-vhd = head
-vtl = tail
+vhd = (maybe (error "head: empty list") NE.head . NE.nonEmpty)
+vtl = (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)
 
 mergevectors = concat
 
@@ -355,13 +356,13 @@ lu_decomp a
      where
         Lu_fact ls us ps  = lu_decomp a11'
         (a',p)  = pivot a
-        u11  = head u
+        u11  = maybe (error "head: empty list") NE.head (NE.nonEmpty u)
         u  = getrow 0 a'
         m  = getcol 0 a'
-        l  = if not(u11 == 0) then tail (map (/ u11) m)
+        l  = if not(u11 == 0) then maybe (error "tail: empty list") NE.tail (NE.nonEmpty (map (/ u11) m))
              else error ("div by 0 in lu: block is\n  "++(show a))
-        a11  = map tail (tail a')
-        a11' = msub a11 (vouter (tail u) l)
+        a11  = map (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty a'))
+        a11' = msub a11 (vouter (maybe (error "tail: empty list") NE.tail (NE.nonEmpty u)) l)
         only_one  = subscript a (0,0)
 
 

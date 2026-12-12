@@ -2,6 +2,7 @@
 module Translate(translate) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Monad
 import Data.List
@@ -79,8 +80,8 @@ optimise (Module x1 x2 x3 x4 x5 x6 x7) = unlines $
 regen :: Module -> String
 regen (Module x1 x2 x3 x4 x5 x6 x7) = unlines $ concatMap (lines . prettyPrint) $ output $ input $ mainFunc t m : decls
     where (decls,typedefs) = partition isDecl $ desugar $ prelude ++ x7
-          t = head types
-          m = head modes
+          t = (maybe (error "head: empty list") NE.head . NE.nonEmpty) types
+          m = (maybe (error "head: empty list") NE.head . NE.nonEmpty) modes
 
 
 mainFunc t [a,b,c] = fromParseResult $ parse $

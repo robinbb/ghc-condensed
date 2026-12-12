@@ -20,6 +20,7 @@ import System.Console.CmdArgs.Explicit.Type
 import Control.Arrow
 import Data.List
 import Data.Maybe
+import qualified Data.List.NonEmpty as NE
 
 
 -- | Process a list of flags (usually obtained from @getArgs@/@expandArgsAt@) with a mode. Returns
@@ -54,7 +55,7 @@ data S a = S
 
 stop :: Mode a -> S a -> Maybe (Either String a)
 stop mode S{..}
-    | not $ null errs = Just $ Left $ last errs
+    | not $ null errs = Just $ Left $ maybe (error "last: empty list") NE.last (NE.nonEmpty errs)
     | null args = Just $ if argsCount >= mn then Right val else
         Left $ "Expected " ++ (if Just mn == mx then "exactly" else "at least") ++ show mn ++ " unnamed arguments, but got only " ++ show argsCount
     | otherwise = Nothing
@@ -86,10 +87,10 @@ processFlag mode s_@S{args=('-':'-':xs):ys} | xs /= "" =
             FlagNone | null b -> upd s $ flagValue flag ""
                      | otherwise -> err s $ "Unhandled argument to flag, none expected: --" ++ xs
             FlagReq | null b && null ys -> err s $ "Flag requires argument: --" ++ xs
-                    | null b -> upd s{args=tail ys} $ flagValue flag $ head ys
-                    | otherwise -> upd s $ flagValue flag $ tail b
+                    | null b -> upd s{args=maybe (error "tail: empty list") NE.tail (NE.nonEmpty ys)} $ flagValue flag $ maybe (error "head: empty list") NE.head (NE.nonEmpty ys)
+                    | otherwise -> upd s $ flagValue flag $ maybe (error "tail: empty list") NE.tail (NE.nonEmpty b)
             _ | null b -> upd s $ flagValue flag $ fromFlagOpt arg
-              | otherwise -> upd s $ flagValue flag $ tail b
+              | otherwise -> upd s $ flagValue flag $ maybe (error "tail: empty list") NE.tail (NE.nonEmpty b)
     where
         s = s_{args=ys}
         (a,b) = break (== '=') xs
@@ -103,11 +104,11 @@ processFlag mode s_@S{args=('-':x:xs):ys} | x /= '-' =
             FlagNone | "=" `isPrefixOf` xs -> err s $ "Unhandled argument to flag, none expected: -" ++ [x]
                      | otherwise -> upd s_{args=['-':xs|xs/=""] ++ ys} $ flagValue flag ""
             FlagReq | null xs && null ys -> err s $ "Flag requires argument: -" ++ [x]
-                    | null xs -> upd s_{args=tail ys} $ flagValue flag $ head ys
-                    | otherwise -> upd s_{args=ys} $ flagValue flag $ if "=" `isPrefixOf` xs then tail xs else xs
+                    | null xs -> upd s_{args=maybe (error "tail: empty list") NE.tail (NE.nonEmpty ys)} $ flagValue flag $ maybe (error "head: empty list") NE.head (NE.nonEmpty ys)
+                    | otherwise -> upd s_{args=ys} $ flagValue flag $ if "=" `isPrefixOf` xs then maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs) else xs
             FlagOpt x | null xs -> upd s_{args=ys} $ flagValue flag x
-                      | otherwise -> upd s_{args=ys} $ flagValue flag $ if "=" `isPrefixOf` xs then tail xs else xs
-            FlagOptRare x | "=" `isPrefixOf` xs -> upd s_{args=ys} $ flagValue flag $ tail xs
+                      | otherwise -> upd s_{args=ys} $ flagValue flag $ if "=" `isPrefixOf` xs then maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs) else xs
+            FlagOptRare x | "=" `isPrefixOf` xs -> upd s_{args=ys} $ flagValue flag $ maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs)
                           | otherwise -> upd s_{args=['-':xs|xs/=""] ++ ys} $ flagValue flag x
     where
         s = s_{args=ys}
@@ -162,4 +163,4 @@ lookupName names value =
         ([x],_) -> Found $ snd x
         (xs,_) -> Ambiguous $ map fst xs
     where
-        match op = [(head ys,v) | (xs,v) <- names, let ys = filter (op value) xs, ys /= []]
+        match op = [(maybe (error "head: empty list") NE.head (NE.nonEmpty ys),v) | (xs,v) <- names, let ys = filter (op value) xs, ys /= []]

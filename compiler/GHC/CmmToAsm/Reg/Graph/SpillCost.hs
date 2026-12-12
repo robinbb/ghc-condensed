@@ -37,6 +37,7 @@ import GHC.Utils.Misc
 import Data.List        (nub)
 import Data.Maybe
 import Control.Monad (join)
+import qualified Data.List.NonEmpty as NE
 
 
 -- | Records the expected cost to spill some register.
@@ -91,7 +92,7 @@ slurpSpillCostInfo platform cfg cmm
                 $ flattenSCCs sccs
             where
                 LiveInfo _ entries _ _ = info
-                freqMap = (fst . mkGlobalWeights (head entries)) <$> cfg
+                freqMap = (fst . mkGlobalWeights (NE.head (expectNonEmpty entries))) <$> cfg
 
         -- Lookup the regs that are live on entry to this block in
         --      the info table from the CmmProc.

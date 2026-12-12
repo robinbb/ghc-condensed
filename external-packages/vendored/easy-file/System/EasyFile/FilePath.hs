@@ -79,10 +79,10 @@ module System.EasyFile.FilePath (
 )
 where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
-import Data.List (all, any, break, drop, dropWhile, elem, foldr, head, init,
-                  last, length, map, null, reverse, span, tail, take,
+import Data.List (all, any, break, drop, dropWhile, elem, foldr, 
+                  length, map, null, reverse, span, take,
                   takeWhile, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Tuple (fst, snd)
@@ -96,6 +96,7 @@ import System.IO (FilePath)
 
 import Data.Char (toLower, toUpper)
 import Data.Maybe (fromJust, isJust)
+import qualified Data.List.NonEmpty as NE
 
 -- import System.Environment(getEnv) -- xxx
 
@@ -385,7 +386,7 @@ joinDrive a b
     | isPosix = a ++ b
     | null a = b
     | null b = a
-    | isPathSeparator (last a) = a ++ b
+    | isPathSeparator (maybe (error "last: empty list") NE.last (NE.nonEmpty a)) = a ++ b
     | otherwise = case a of
         [a1, ':'] | isLetter a1 -> a ++ b
         _ -> a ++ [pathSeparator] ++ b
@@ -482,7 +483,7 @@ replaceBaseName pth nam = combineAlways a (nam <.> ext)
 -- > hasTrailingPathSeparator "test/" == True
 hasTrailingPathSeparator :: FilePath -> Bool
 hasTrailingPathSeparator "" = False
-hasTrailingPathSeparator x = isPathSeparator (last x)
+hasTrailingPathSeparator x = isPathSeparator (maybe (error "last: empty list") NE.last (NE.nonEmpty x))
 
 -- | Add a trailing file path separator if one is not already present.
 --
@@ -539,7 +540,7 @@ replaceDirectory x dir = combineAlways dir (takeFileName x)
 -- > combine "home" "bob" == "home/bob"
 combine :: FilePath -> FilePath -> FilePath
 combine a b
-    | hasDrive b || (not (null b) && isPathSeparator (head b)) = b
+    | hasDrive b || (not (null b) && isPathSeparator (maybe (error "head: empty list") NE.head (NE.nonEmpty b))) = b
     | otherwise = combineAlways a b
 
 -- | Combine two paths, assuming rhs is NOT absolute.
@@ -547,7 +548,7 @@ combineAlways :: FilePath -> FilePath -> FilePath
 combineAlways a b
     | null a = b
     | null b = a
-    | isPathSeparator (last a) = a ++ b
+    | isPathSeparator (maybe (error "last: empty list") NE.last (NE.nonEmpty a)) = a ++ b
     | isDrive a = joinDrive a b
     | otherwise = a ++ [pathSeparator] ++ b
 
@@ -583,7 +584,7 @@ splitPath x = [drive | drive /= ""] ++ f path
 splitDirectories :: FilePath -> [FilePath]
 splitDirectories path =
     if hasDrive path
-        then head pathComponents : f (tail pathComponents)
+        then maybe (error "head: empty list") NE.head (NE.nonEmpty pathComponents) : f (maybe (error "tail: empty list") NE.tail (NE.nonEmpty pathComponents))
         else f pathComponents
   where
     pathComponents = splitPath path
@@ -625,7 +626,7 @@ equalFilePath a b = f a == f b
         | otherwise = dropTrailSlash $ normalise x
 
     dropTrailSlash x
-        | length x >= 2 && isPathSeparator (last x) = init x
+        | length x >= 2 && isPathSeparator (maybe (error "last: empty list") NE.last (NE.nonEmpty x)) = maybe (error "init: empty list") NE.init (NE.nonEmpty x)
         | otherwise = x
 
 -- | Contract a filename, based on a relative path.
@@ -691,7 +692,7 @@ makeRelative root path
 normalise :: FilePath -> FilePath
 normalise path =
     joinDrive (normaliseDrive drv) (f pth)
-        ++ [pathSeparator | not (null pth) && isPathSeparator (last pth)]
+        ++ [pathSeparator | not (null pth) && isPathSeparator (maybe (error "last: empty list") NE.last (NE.nonEmpty pth))]
   where
     (drv, pth) = splitDrive path
 
@@ -802,7 +803,7 @@ isRelative = isRelativeDrive . takeDrive
 isRelativeDrive :: String -> Bool
 isRelativeDrive x =
     null x
-        || maybe False (not . isPathSeparator . last . fst) (readDriveLetter x)
+        || maybe False (not . isPathSeparator . (maybe (error "last: empty list") NE.last . NE.nonEmpty) . fst) (readDriveLetter x)
 
 -- | @not . 'isRelative'@
 --

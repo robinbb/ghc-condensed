@@ -1,9 +1,9 @@
-{-# OPTIONS_GHC -Wno-x-partial #-}
 module D where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import A
+import qualified Data.List.NonEmpty as NE
 
 data MyFunc = MyFunc String (IO Int)
 
@@ -20,6 +20,6 @@ main :: IO ()
 main = do
     mainx
     putStrLn $ show $ length funcCaf
-    putStrLn $ show $ f1 $ head funcCaf
-    yay <- f2 $ head funcCaf
+    putStrLn $ show $ f1 $ maybe (error "head: empty list") NE.head (NE.nonEmpty funcCaf)
+    yay <- f2 $ maybe (error "head: empty list") NE.head (NE.nonEmpty funcCaf)
     print yay

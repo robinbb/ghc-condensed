@@ -1,13 +1,12 @@
 --module Parse(Parse(..),whiteSpace,separatedBy) where
 --import StdLib
-{-# OPTIONS_GHC -Wno-x-partial #-}
 module ShouldSucceed where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (($))
 import Prelude (error)
 
-import Data.List (all, dropWhile, length, map, null, tail, (++))
+import Data.List (all, dropWhile, length, map, null, (++))
 import Data.Bool (Bool(True))
 import Data.Function ((.))
 import Data.Eq (Eq((/=)))
@@ -17,6 +16,7 @@ import Data.String (String)
 import Prelude (Num((*), (+), (-)), (^))
 
 import Data.Char
+import qualified Data.List.NonEmpty as NE
 
 class Parse a where
        parseFile :: String -> [a]
@@ -45,7 +45,7 @@ instance Parse Char where
 
 instance (Parse a) => Parse [a] where
         parseType more = (map parseLine (separatedBy ',' (l++",")),out)
-                       where    (l, out) = (\case { (l,']':out) -> (l, out); _ -> error "parseType: unexpected value" }) $ span' (\x->x/=']') (tail more)
+                       where    (l, out) = (\case { (l,']':out) -> (l, out); _ -> error "parseType: unexpected value" }) $ span' (\x->x/=']') (maybe (error "tail: empty list") NE.tail (NE.nonEmpty more))
         forced = all forced
 
 separatedBy :: Char -> String -> [String]
@@ -65,7 +65,7 @@ span' _ xs = ([],xs)
 lines' :: [Char] -> [[Char]]
 lines' "" = []
 lines' s = plumb (span' ((/=) '\n') s)
-       where   plumb (l,s') = l:if null s' then [] else lines' (tail s')
+       where   plumb (l,s') = l:if null s' then [] else lines' (maybe (error "tail: empty list") NE.tail (NE.nonEmpty s'))
 
 strToInt :: String -> Int
 strToInt x = strToInt' (length x-1) x

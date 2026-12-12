@@ -2,6 +2,7 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import Data.String (fromString)
 import Numeric.Half
 import Numeric.Half.Internal
@@ -152,11 +153,11 @@ list1 :: [Float]
 list1 = let
   r1 = filter (not . isNaN) $ map (fromHalf . Half) [0 .. 65535]
   r2 = sort $ filter (not . isInfinite) $ filter (>= 0) r1
-  r3 = r2 ++ [last r2 + 2 ** 11]
+  r3 = r2 ++ [(maybe (error "last: empty list") NE.last . NE.nonEmpty) r2 + 2 ** 11]
   r4 = zipWithTail (\a b -> let d = (b - a) / 4
                             in [a, a + d, a + d * 2, a + d * 3])
                    r3
-  r5 = concat r4 ++ [last r3]
+  r5 = concat r4 ++ [(maybe (error "last: empty list") NE.last . NE.nonEmpty) r3]
   in r5
 
 zipWithTail :: (a -> a -> b) -> [a] -> [b]

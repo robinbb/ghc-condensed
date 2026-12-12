@@ -36,7 +36,7 @@ module Language.Javascript.JMacro.Base (
   jsSaturate, jtFromList, SaneDouble(..)
   ) where
 import Data.String (fromString)
-import Prelude hiding (tail, init, head, last, minimum, maximum, foldr1, foldl1, (!!), read)
+import Prelude hiding (minimum, maximum, foldr1, foldl1, (!!), read)
 import Control.Arrow ((***))
 import Control.Monad (ap, liftM2)
 import Control.Monad.State.Strict

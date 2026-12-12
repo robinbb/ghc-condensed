@@ -20,9 +20,9 @@ module T1735_Help.Basics (
 ) where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (concat, filter, head, length, zip, (!!))
+import Data.List (concat, filter, length, zip, (!!))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))
 import Data.Function (const, id, ($), (.))
@@ -36,6 +36,7 @@ import Prelude (Double, Integer, Num((-)), error, undefined)
 
 import Data.Typeable
 import T1735_Help.Context
+import qualified Data.List.NonEmpty as NE
 
 
 ------------------------------------------------------------------------------
@@ -326,8 +327,8 @@ mkConstr dt str fields fix =
                 , datatype  = dt
                 }
   where
-    idx = head [ i | (c,i) <- dataTypeConstrs dt `zip` [1..],
-                     showConstr c == str ]
+    idx = maybe (error "head: empty list") NE.head (NE.nonEmpty [ i | (c,i) <- dataTypeConstrs dt `zip` [1..],
+                     showConstr c == str ])
 
 
 -- | Gets the constructors
@@ -382,7 +383,7 @@ readConstr dt str =
     idx cons = let fit = filter ((==) str . showConstr) cons
                 in if fit == []
                      then Nothing
-                     else Just (head fit)
+                     else Just (maybe (error "head: empty list") NE.head (NE.nonEmpty fit))
 
 
 ------------------------------------------------------------------------------

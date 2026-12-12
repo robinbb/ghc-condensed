@@ -916,7 +916,7 @@ User
                             [ "Unknown column in \"UniqueEmail\" constraint: \"emailSecond\""
                             , "possible fields: [\"name\",\"emailFirst\"]"
                             ]
-                evaluate (head (NEL.tail dbNames))
+                evaluate ((maybe (error "head: empty list") NEL.head . NEL.nonEmpty) (NEL.tail dbNames))
                     `shouldErrorWithMessage` errMsg
 
             it "triggers error if no valid constraint name provided" $ do

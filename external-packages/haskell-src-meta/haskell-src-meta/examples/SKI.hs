@@ -18,9 +18,9 @@ module SKI
   ) where
 
 import Data.Eq ((==))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (last, length, reverse, (++))
+import Data.List (length, reverse, (++))
 import Data.Either (Either(Left, Right), either)
 import Data.Tuple (fst)
 import Data.Bool (otherwise)
@@ -44,6 +44,7 @@ import           Language.Haskell.TH.Quote
 import           Language.Haskell.TH.Syntax
 import           Text.ParserCombinators.ReadP
 import           Text.PrettyPrint             (render)
+import qualified Data.List.NonEmpty as NE
 
 -- TODO: narrow type & move to shared module
 quoteTypeNotImplemented :: Fail.MonadFail m => String -> m a
@@ -167,7 +168,7 @@ iP = (char 'i' +++ char 'I') >> return I
 runP :: ReadP a -> String -> ([a], String)
 runP p s = case readP_to_S p s of
               [] -> ([],[])
-              xs -> mapfst (:[]) (last xs)
+              xs -> mapfst (:[]) (maybe (error "last: empty list") NE.last (NE.nonEmpty xs))
   where mapfst f (a,b) = (f a,b)
 skip :: Int -> ReadP ()
 skip n = count n get >> return ()

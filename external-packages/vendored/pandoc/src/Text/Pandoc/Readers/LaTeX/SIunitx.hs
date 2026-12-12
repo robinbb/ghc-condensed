@@ -4,8 +4,8 @@ module Text.Pandoc.Readers.LaTeX.SIunitx
 where
 import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger)
-import Data.List (init, last, lookup, map, repeat, (++))
+import Prelude (fromInteger, maybe, error)
+import Data.List (lookup, map, repeat, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False, True), otherwise, (||))
@@ -68,6 +68,7 @@ import qualified Data.Text as T
 import Data.List (intersperse)
 import qualified Data.Sequence as Seq
 import Text.Pandoc.Walk (walk)
+import qualified Data.List.NonEmpty as NE
 
 siunitxCommands :: PandocMonad m
                  => LP m Inlines -> M.Map Text (LP m Inlines)
@@ -121,8 +122,8 @@ doSInumlist = do
     []  -> return mempty
     [x] -> return x
     _   -> return $
-             mconcat (intersperse (str "," <> space) (init xs)) <>
-             text ", & " <> last xs
+             mconcat (intersperse (str "," <> space) (maybe (error "init: empty list") NE.init (NE.nonEmpty xs))) <>
+             text ", & " <> maybe (error "last: empty list") NE.last (NE.nonEmpty xs)
 
 doSIlist :: PandocMonad m => LP m Inlines -> LP m Inlines
 doSIlist tok = do
@@ -134,8 +135,8 @@ doSIlist tok = do
     []  -> return mempty
     [x] -> return x
     _   -> return $
-             mconcat (intersperse (str "," <> space) (init xs)) <>
-             text ", & " <> last xs
+             mconcat (intersperse (str "," <> space) (maybe (error "init: empty list") NE.init (NE.nonEmpty xs))) <>
+             text ", & " <> maybe (error "last: empty list") NE.last (NE.nonEmpty xs)
 
 parseNum :: Parsec Text () Inlines
 parseNum = (mconcat <$> many parseNumPart) <* eof

@@ -19,6 +19,7 @@ module Data.Generics.SYB.WithClass.Basics (
 ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 #if MIN_VERSION_base(4,7,0)
 import Data.Typeable hiding (Proxy)
@@ -330,7 +331,7 @@ mkConstr dt str fields fix =
                 , datatype  = dt
                 }
   where
-    idx = head [ i | (c,i) <- dataTypeConstrs dt `zip` [1..],
+    idx = (maybe (error "head: empty list") NE.head . NE.nonEmpty) [ i | (c,i) <- dataTypeConstrs dt `zip` [1..],
                      showConstr c == str ]
 
 
@@ -386,7 +387,7 @@ readConstr dt str =
     idx cons = let fit = filter ((==) str . showConstr) cons
                 in if fit == []
                      then Nothing
-                     else Just (head fit)
+                     else Just ((maybe (error "head: empty list") NE.head . NE.nonEmpty) fit)
 
 
 ------------------------------------------------------------------------------

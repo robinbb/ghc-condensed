@@ -13,6 +13,7 @@
 module Data.Graph.Inductive.Graph.Properties where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Data.Graph.Inductive
 import Data.Graph.Inductive.Arbitrary
@@ -393,7 +394,7 @@ esToNs :: [LEdge b] -> [Node]
 esToNs = uniqBy id . concatMap (\(v,w,_) -> [v,w])
 
 uniqBy :: (Ord b) => (a -> b) -> [a] -> [a]
-uniqBy f = map head . groupBy ((==) `on` f) . sortOn f
+uniqBy f = map (maybe (error "head: empty list") NE.head . NE.nonEmpty) . groupBy ((==) `on` f) . sortOn f
 
 sortOn :: (Ord b) => (a -> b) -> [a] -> [a]
 sortOn f = sortBy (compare `on` f)

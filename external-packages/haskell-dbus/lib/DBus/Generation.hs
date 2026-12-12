@@ -25,6 +25,7 @@ import           Data.Word
 import           Language.Haskell.TH
 import           Prelude hiding (mapM)
 import           System.Posix.Types (Fd(..))
+import qualified Data.List.NonEmpty as NE
 
 -- | Compatibility helper to create (total) tuple expressions
 mkTupE :: [Exp] -> Exp
@@ -153,7 +154,7 @@ mapOrHead ::
   (Num a, Eq a) => a -> (t -> b) -> [t] -> ([b] -> b) -> b
 mapOrHead outputLength fn names cons =
   case outputLength of
-    1 -> fn $ head names
+    1 -> fn $ maybe (error "head: empty list") NE.head (NE.nonEmpty names)
     _ -> cons $ map fn names
 
 runGetFirst :: [Maybe a] -> Maybe a
@@ -294,7 +295,7 @@ generateClientMethod GenerationParams
                               outputSignature
         outputSignature =
           case outputLength of
-            1 -> getArgType $ I.methodArgType $ head outputArgs
+            1 -> getArgType $ I.methodArgType $ maybe (error "head: empty list") NE.head (NE.nonEmpty outputArgs)
             _ -> foldl addOutArg (TupleT outputLength) outputArgs
         addOutArg target arg = AppT target $ getArgType $ I.methodArgType arg
         fullSignature = buildGeneratedSignature takeBusArg takeObjectPathArg methodSignature
@@ -545,8 +546,8 @@ generateSignal GenerationParams
 generateFromFilePath :: GenerationParams -> FilePath -> Q [Dec]
 generateFromFilePath generationParams filepath = do
     xml <- runIO $ Text.readFile filepath
-    let obj = head $ maybeToList $ I.parseXML "/" xml
-        interface = head $ I.objectInterfaces obj
+    let obj = maybe (error "head: empty list") NE.head (NE.nonEmpty (maybeToList $ I.parseXML "/" xml))
+        interface = maybe (error "head: empty list") NE.head (NE.nonEmpty (I.objectInterfaces obj))
         signals = generateSignalsFromInterface generationParams interface
         client = generateClient generationParams interface
      in fmap (++) signals <*> client

@@ -16,9 +16,9 @@ module Text.Pandoc.Readers.Org.Inlines
   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
-import Data.List (drop, dropWhile, elem, init, lookup, map, notElem, null,
+import Data.List (drop, dropWhile, elem, lookup, map, notElem, null,
                   take, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Right), either)
@@ -62,6 +62,7 @@ import qualified Data.Map as M
 import qualified Data.Set as Set
 import Data.Text (Text)
 import qualified Data.Text as T
+import qualified Data.List.NonEmpty as NE
 
 --
 -- Functions acting on the parser state
@@ -275,7 +276,7 @@ addSuffixToLastItem aff cs = do
   case lastMay cs' of
     Nothing -> return cs'
     Just d  ->
-      return (init cs' ++ [d{ citationSuffix =
+      return (maybe (error "init: empty list") NE.init (NE.nonEmpty cs') ++ [d{ citationSuffix =
                                 citationSuffix d <> B.toList aff' }])
 
 citeItems :: PandocMonad m => OrgParser m (F [Citation])

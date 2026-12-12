@@ -33,7 +33,7 @@ import Control.Foldl (Fold, FoldM)
 import Control.Foldl.Internal (Maybe'(..), strict, Either'(..), hush)
 import Data.Text (Text)
 import Prelude hiding (
-    head, last, null, length, any, all, maximum, minimum, elem, notElem )
+    null, length, any, all, maximum, minimum, elem, notElem )
 
 import qualified Control.Foldl
 import qualified Control.Foldl.Internal

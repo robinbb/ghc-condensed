@@ -12,7 +12,7 @@ where
 
 import Control.Monad ((>>=))
 
-import Data.List (last, (++))
+import Data.List ((++))
 import Data.Bool (otherwise)
 import Control.Monad (Monad)
 import Control.Applicative (Applicative(pure))
@@ -20,7 +20,7 @@ import Data.Eq (Eq((/=), (==)))
 import Data.String (String)
 import Text.Show (Show(show))
 import System.IO (IO)
-import Prelude (error)
+import Prelude (error, maybe)
 
 import Control.Monad.IO.Class
 import GHC.Exts
@@ -29,6 +29,7 @@ import GHC.Exts.Heap.Closures
 import GHC.Exts.Stack.Decode
 import GHC.Stack (HasCallStack)
 import GHC.Stack.CloneStack
+import qualified Data.List.NonEmpty as NE
 
 getDecodedStack :: IO (StackSnapshot, [StackFrame])
 getDecodedStack = do
@@ -53,7 +54,7 @@ assertStackInvariants decodedStack =
         StopFrame info -> tipe info == STOP_FRAME
         _ -> False
     )
-    (last decodedStack)
+    (maybe (error "last: empty list") NE.last (NE.nonEmpty decodedStack))
 
 unbox :: Box -> IO Closure
 unbox = getBoxedClosureData

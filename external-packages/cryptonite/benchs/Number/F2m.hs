@@ -3,6 +3,7 @@
 module Number.F2m (benchF2m) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Gauge.Main
 import System.Random
@@ -12,7 +13,7 @@ import Crypto.Number.F2m
 
 genInteger :: Int -> Int -> Integer
 genInteger salt bits
-    = head
+    = (maybe (error "head: empty list") NE.head . NE.nonEmpty)
     . dropWhile ((< bits) . log2)
     . scanl (\a r -> a * 2^(31 :: Int) + abs r) 0
     . randoms

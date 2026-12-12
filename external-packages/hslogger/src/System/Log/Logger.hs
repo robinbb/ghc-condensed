@@ -193,8 +193,8 @@ logger hierarchy. -}
                                updateGlobalLogger
                                ) where
 import Control.Monad ((>>))
-import Prelude (fromInteger)
-import Data.List (concat, concatMap, drop, head, length, map, reverse, tail,
+import Prelude (fromInteger, error)
+import Data.List (concat, concatMap, drop, length, map, reverse, 
                   (++))
 import Data.Bool (Bool, not)
 import Data.Function (($), (.))
@@ -215,6 +215,7 @@ import Data.List(isPrefixOf)
 import Data.Maybe
 import qualified Data.Map as Map
 import qualified Control.Exception
+import qualified Data.List.NonEmpty as NE
 
 ---------------------------------------------------------------------------
 -- Basic logger types
@@ -383,7 +384,7 @@ handle l (pri, msg) =
     let parentLoggers :: String -> IO [Logger]
         parentLoggers [] = return []
         parentLoggers name' =
-            let pname = (head . drop 1 . reverse . componentsOfName) name'
+            let pname = ((maybe (error "head: empty list") NE.head . NE.nonEmpty) . drop 1 . reverse . componentsOfName) name'
                 in
                 do parent <- getLogger pname
                    next <- parentLoggers pname
@@ -439,7 +440,7 @@ addHandler h l= l{handlers = (HandlerT h) : (handlers l)}
 removeHandler :: Logger -> Logger
 removeHandler l =
     case hs of [] -> l
-               _  -> l{handlers = tail hs}
+               _  -> l{handlers = maybe (error "tail: empty list") NE.tail (NE.nonEmpty hs)}
   where
     hs = handlers l
 

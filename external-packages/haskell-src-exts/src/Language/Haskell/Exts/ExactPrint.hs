@@ -32,6 +32,7 @@ import Control.Applicative (Applicative(..))
 import Control.Arrow ((***), (&&&))
 import Prelude hiding (exp)
 import Data.List (intersperse)
+import qualified Data.List.NonEmpty as NE
 
 ------------------------------------------------------
 -- The EP monad and basic combinators
@@ -660,7 +661,7 @@ instance ExactP Decl where
         printString "data"
         maybeEP exactPC mctxt
         exactPC dh
-        maybeEP (\kd -> printStringAt (pos (head (srcInfoPoints l))) "::" >> exactPC kd) mk
+        maybeEP (\kd -> printStringAt (pos (maybe (error "head: empty list") NE.head (NE.nonEmpty (srcInfoPoints l)))) "::" >> exactPC kd) mk
     TypeInsDecl  l t1 t2 ->
         case srcInfoPoints l of
          [_,b,c] -> do
@@ -757,8 +758,8 @@ instance ExactP Decl where
         case srcInfoPoints l of
          _:pts -> do
             printString "default"
-            printInterleaved (zip (init pts) ("(":repeat ",")) ts
-            printStringAt (pos (last pts)) ")"
+            printInterleaved (zip (maybe (error "init: empty list") NE.init (NE.nonEmpty pts)) ("(":repeat ",")) ts
+            printStringAt (pos (maybe (error "last: empty list") NE.last (NE.nonEmpty pts))) ")"
          _ -> errorEP "ExactP: Decl: DefaultDecl is given too few srcInfoPoints"
     SpliceDecl   _ spl  -> exactP spl
     TSpliceDecl  _ spl  -> exactP spl
@@ -788,7 +789,7 @@ instance ExactP Decl where
         let pts = srcInfoPoints l
         exactP p
         exactPC rhs
-        maybeEP (\bs -> printStringAt (pos (head pts)) "where" >> exactPC bs) mbs
+        maybeEP (\bs -> printStringAt (pos (maybe (error "head: empty list") NE.head (NE.nonEmpty pts))) "where" >> exactPC bs) mbs
     PatSyn l lhs rhs dir ->
       case srcInfoPoints l of
         [pat,sepPos] -> do
@@ -861,15 +862,15 @@ instance ExactP Decl where
         case srcInfoPoints l of
          _:pts -> do
             printString "{-# DEPRECATED"
-            printWarndeprs (map pos (init pts)) nstrs
-            printStringAt (pos (last pts)) "#-}"
+            printWarndeprs (map pos (maybe (error "init: empty list") NE.init (NE.nonEmpty pts))) nstrs
+            printStringAt (pos (maybe (error "last: empty list") NE.last (NE.nonEmpty pts))) "#-}"
          _ -> errorEP "ExactP: Decl: DeprPragmaDecl is given too few srcInfoPoints"
     WarnPragmaDecl   l nstrs ->
         case srcInfoPoints l of
          _:pts -> do
             printString "{-# WARNING"
-            printWarndeprs (map pos (init pts)) nstrs
-            printStringAt (pos (last pts)) "#-}"
+            printWarndeprs (map pos (maybe (error "init: empty list") NE.init (NE.nonEmpty pts))) nstrs
+            printStringAt (pos (maybe (error "last: empty list") NE.last (NE.nonEmpty pts))) "#-}"
          _ -> errorEP "ExactP: Decl: WarnPragmaDecl is given too few srcInfoPoints"
     InlineSig        l inl mact qn    ->
         case srcInfoPoints l of
@@ -1181,12 +1182,12 @@ instance ExactP Promoted where
 instance ExactP Context where
   exactP ctxt = do
     printContext ctxt
-    printStringAt (pos . last . srcInfoPoints . ann $ ctxt) "=>"
+    printStringAt (pos . (maybe (error "last: empty list") NE.last . NE.nonEmpty) . srcInfoPoints . ann $ ctxt) "=>"
 
 printContext :: Context SrcSpanInfo -> EP ()
 printContext ctxt = do
     let l = ann ctxt
-        pts = init $ srcInfoPoints l
+        pts = maybe (error "init: empty list") NE.init (NE.nonEmpty (srcInfoPoints l))
     case ctxt of
      CxSingle _ asst -> exactP asst
      CxEmpty _ ->
@@ -1223,7 +1224,7 @@ instance ExactP Deriving where
         printString "deriving"
         maybeEP exactPC mds
         case pts of
-         [] -> exactPC $ head ihs
+         [] -> exactPC $ maybe (error "head: empty list") NE.head (NE.nonEmpty ihs)
          _  -> parenList pts ihs
      _ -> errorEP "ExactP: Deriving is given too few srcInfoPoints"
 
@@ -1247,7 +1248,7 @@ instance ExactP ClassDecl where
             printString "data"
             maybeEP exactPC mctxt
             exactPC dh
-            maybeEP (\kd -> printStringAt (pos (head pts)) "::" >> exactPC kd) mk
+            maybeEP (\kd -> printStringAt (pos (maybe (error "head: empty list") NE.head (NE.nonEmpty pts))) "::" >> exactPC kd) mk
          _ -> errorEP "ExactP: ClassDecl: ClsDataFam is given too few srcInfoPoints"
     ClsTyFam   l dh mk mi ->
         case srcInfoPoints l of
@@ -1502,7 +1503,7 @@ instance ExactP Exp where
     TupleSection l bx mexps -> do
         let pts = srcInfoPoints l
             (o, e) = case bx of Boxed -> ("(", ")"); Unboxed -> ("(#", "#)")
-        printSeq $ interleave (zip (map pos $ init pts) (map printString (o: repeat ",")) ++ [(pos $ last pts, printString e)])
+        printSeq $ interleave (zip (map pos $ maybe (error "init: empty list") NE.init (NE.nonEmpty pts)) (map printString (o: repeat ",")) ++ [(pos $ maybe (error "last: empty list") NE.last (NE.nonEmpty pts), printString e)])
                               (map (maybe (0,0) (pos . ann) &&& maybeEP exactPC) mexps)
     List l es               -> squareList (srcInfoPoints l) es
     ParArray l es           -> squareColonList (srcInfoPoints l) es
@@ -1775,9 +1776,9 @@ unboxedSumEP :: ExactP e => SrcSpanInfo -> Int -> Int -> e SrcSpanInfo -> EP ()
 unboxedSumEP l b _a es = do
         let (opt, pts) = case srcInfoPoints l of { (opt:pts) -> (opt, pts); _ -> error "unboxedSumEP: unexpected value" }
             (o, e) = ("(#", "#)")
-            bars = zip (map pos (init pts)) (map printString (repeat "|"))
+            bars = zip (map pos (maybe (error "init: empty list") NE.init (NE.nonEmpty pts))) (map printString (repeat "|"))
             open = (pos opt, printString o)
-            close = (pos (last pts), printString e)
+            close = (pos (maybe (error "last: empty list") NE.last (NE.nonEmpty pts)), printString e)
             fs = take b bars
             as = drop b bars
         printSeq $ open : fs ++ [((0, 0), exactPC es)] ++ as ++ [close]
@@ -1834,9 +1835,9 @@ instance ExactP QualStmt where
         exactPC e
     GroupByUsing l e1 e2    -> do
         let pts = srcInfoPoints l
-        printStrs $ zip (init pts) ["then","group","by"]
+        printStrs $ zip (maybe (error "init: empty list") NE.init (NE.nonEmpty pts)) ["then","group","by"]
         exactPC e1
-        printStringAt (pos (last pts)) "using"
+        printStringAt (pos (maybe (error "last: empty list") NE.last (NE.nonEmpty pts))) "using"
         exactPC e2
 
 instance ExactP Bracket where
@@ -1849,8 +1850,8 @@ instance ExactP Bracket where
         case srcInfoPoints l of
          pts@(_:_) -> do
             printString "[d|"
-            layoutList (init pts) (sepFunBinds ds)
-            printStringAt (pos (last pts)) "|]"
+            layoutList (maybe (error "init: empty list") NE.init (NE.nonEmpty pts)) (sepFunBinds ds)
+            printStringAt (pos (maybe (error "last: empty list") NE.last (NE.nonEmpty pts))) "|]"
          _ -> errorEP "ExactP: Bracket: DeclBracket is given too few srcInfoPoints"
 
 printBracket :: ExactP ast => String -> String -> String -> SrcSpanInfo -> ast SrcSpanInfo -> EP ()
@@ -1875,7 +1876,7 @@ instance ExactP Alt where
   exactP (Alt l p galts mbs) = do
     exactP p
     exactPC (GuardedAlts galts)
-    maybeEP (\bs -> printStringAt (pos (head (srcInfoPoints l))) "where" >> exactPC bs) mbs
+    maybeEP (\bs -> printStringAt (pos (maybe (error "head: empty list") NE.head (NE.nonEmpty (srcInfoPoints l)))) "where" >> exactPC bs) mbs
 
 instance ExactP Match where
   exactP (Match l n ps rhs mbinds) = do
@@ -1888,7 +1889,7 @@ instance ExactP Match where
     exactPC n
     printStreams (zip (map pos cPars) (repeat $ printString ")")) (map (pos . ann &&& exactPC) ps)
     exactPC rhs
-    maybeEP (\bds -> printStringAt (pos (head pts)) "where" >> exactPC bds) mbinds
+    maybeEP (\bds -> printStringAt (pos (maybe (error "head: empty list") NE.head (NE.nonEmpty pts))) "where" >> exactPC bds) mbinds
   exactP (InfixMatch l a n bs rhs mbinds) = do
     let pts = srcInfoPoints l
         len = length pts
@@ -1900,7 +1901,7 @@ instance ExactP Match where
     epInfixName n
     printInterleaved' (zip cPars (repeat ")")) bs
     exactPC rhs
-    maybeEP (\bds -> printStringAt (pos (head whPt)) "where" >> exactPC bds) mbinds
+    maybeEP (\bds -> printStringAt (pos (maybe (error "head: empty list") NE.head (NE.nonEmpty whPt))) "where" >> exactPC bds) mbinds
 
 instance ExactP Rhs where
   exactP (UnGuardedRhs _ e) = printString "=" >> exactPC e
@@ -1911,7 +1912,7 @@ instance ExactP GuardedRhs where
     case srcInfoPoints l of
      _:pts -> do
         printString "|"
-        printInterleaved' (zip (init pts) (repeat ",") ++ [(last pts, "=")]) ss
+        printInterleaved' (zip (maybe (error "init: empty list") NE.init (NE.nonEmpty pts)) (repeat ",") ++ [(maybe (error "last: empty list") NE.last (NE.nonEmpty pts), "=")]) ss
         exactPC e
      _ -> errorEP "ExactP: GuardedRhs is given wrong number of srcInfoPoints"
 
@@ -1936,7 +1937,7 @@ instance ExactP GuardedAlt where
     case srcInfoPoints l of
      _:pts -> do
         printString "|"
-        printInterleaved' (zip (init pts) (repeat ",") ++ [(last pts, "->")]) ss
+        printInterleaved' (zip (maybe (error "init: empty list") NE.init (NE.nonEmpty pts)) (repeat ",") ++ [(maybe (error "last: empty list") NE.last (NE.nonEmpty pts), "->")]) ss
         exactPC e
      _ -> errorEP "ExactP: GuardedAlt is given wrong number of srcInfoPoints"
 
@@ -2189,7 +2190,7 @@ instance ExactP Activation where
 instance ExactP FieldDecl where
   exactP (FieldDecl l ns bt) = do
     let pts = srcInfoPoints l
-    printInterleaved' (zip (init pts) (repeat ",") ++ [(last pts, "::")]) ns
+    printInterleaved' (zip (maybe (error "init: empty list") NE.init (NE.nonEmpty pts)) (repeat ",") ++ [(maybe (error "last: empty list") NE.last (NE.nonEmpty pts), "::")]) ns
     exactPC bt
 
 instance ExactP IPBind where

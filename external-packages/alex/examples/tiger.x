@@ -15,6 +15,7 @@ module TigerLexer ( main
                   ) where
 
 import GHC.IsList (fromList, fromListN, toList)
+import qualified Data.List.NonEmpty as NE
 
 import Prelude
 import System.Console.GetOpt ( OptDescr(..), ArgOrder(..), getOpt, usageInfo )
@@ -222,7 +223,7 @@ addCharToString c _     _   =
 addCurrentToString i@(_, _, _, input) len = addCharToString c i len
   where
     c = if (len == 1)
-           then head input
+           then (maybe (error "head: empty list") NE.head . NE.nonEmpty) input
            else error "Invalid call to addCurrentToString''"
 
 -- if we are given the special form '\nnn'
@@ -235,7 +236,7 @@ addAsciiToString i@(_, _, _, input) len = if (v < 256)
            else error "Invalid call to 'addAsciiToString'"
     r = readDec s
     v = if (length r == 1)
-           then fst (head r)
+           then fst ((maybe (error "head: empty list") NE.head . NE.nonEmpty) r)
            else error "Invalid call to 'addAsciiToString'"
     c = chr v
 
@@ -243,7 +244,7 @@ addAsciiToString i@(_, _, _, input) len = if (v < 256)
 addControlToString i@(_, _, _, input) len = addCharToString c' i len
   where
     c = if (len == 1)
-           then head input
+           then (maybe (error "head: empty list") NE.head . NE.nonEmpty) input
            else error "Invalid call to 'addControlToString'"
     v = ord c
     c' = if (v >= 64)
@@ -262,7 +263,7 @@ leaveString _ _ =
          -- Extend the lexer state with info that lets us reconstruct the lexed input here.
 
 getInteger (p, _, _, input) len = if (length r == 1)
-                                  then return (Lexeme p (INT (fst (head r))) (Just s))
+                                  then return (Lexeme p (INT (fst ((maybe (error "head: empty list") NE.head . NE.nonEmpty) r))) (Just s))
                                   else lexerError "Invalid number"
   where
     s = take len input
@@ -457,10 +458,10 @@ execOpts =
 main :: IO ()
 main =
     do (_, fileList) <- execOpts
-       let filename = head fileList
+       let filename = (maybe (error "head: empty list") NE.head . NE.nonEmpty) fileList
        flag <- doesFileExist filename
        when (not flag) (error ("The following file does not exist : " ++ filename))
-       putStrLn ("Beginning analysis of the Tiger program in file " ++ head fileList)
+       putStrLn ("Beginning analysis of the Tiger program in file " ++ (maybe (error "head: empty list") NE.head . NE.nonEmpty) fileList)
        s <- readFile filename
        let sr = scanner s
        case sr of

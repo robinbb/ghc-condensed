@@ -26,6 +26,7 @@ import Test.QuickCheck
 
 import Brick.Util (clamp)
 import Brick.Widgets.List
+import qualified Data.List.NonEmpty as NE
 
 instance (Arbitrary n, Arbitrary a) => Arbitrary (List n a) where
     arbitrary = list <$> arbitrary <*> (V.fromList <$> arbitrary) <*> pure 1
@@ -201,7 +202,7 @@ prop_removeInsert i l =
 
 -- Apply @f@ until @test a (f a) == True@, then return @a@.
 converge :: (a -> a -> Bool) -> (a -> a) -> a -> a
-converge test f = last . converging test f
+converge test f = (maybe (error "last: empty list") NE.last . NE.nonEmpty) . converging test f
 
 -- Apply @f@ until @test a (f a) == True@, returning the start,
 -- intermediate and final values as a list.

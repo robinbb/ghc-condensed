@@ -22,7 +22,7 @@
 # DIST is a corpus dist, PROJECT one of its projects (libtests, cabal,
 # purescript) or `-` for the main root, PKG the package name in that
 # plan, COMP its library (the default), `lib:NAME` (a sub-library),
-# `test:NAME` or `exe:NAME` as the plan configured it, and FLAG a warning flag to force
+# `test:NAME`, `exe:NAME` or `bench:NAME` as the plan configured it, and FLAG a warning flag to force
 # (`-Wdodgy-exports`), or any other option to pass. The
 # compiler is the dist's (the built stage 1), or the one TYPECHECK_GHC
 # names (the stage0 compiler of a build in progress, to scan the corpus for
@@ -62,7 +62,8 @@ stanza = case comp
          when /\Alib:(.*)\z/ then /\Alibrary\s+#{Regexp.escape(Regexp.last_match(1))}\s*\z/i
          when /\Atest:(.*)\z/ then /\Atest-suite\s+#{Regexp.escape(Regexp.last_match(1))}\s*\z/i
          when /\Aexe:(.*)\z/ then /\Aexecutable\s+#{Regexp.escape(Regexp.last_match(1))}\s*\z/i
-         else abort "component #{comp}: lib, lib:NAME, test:NAME or exe:NAME"
+         when /\Abench:(.*)\z/ then /\Abenchmark\s+#{Regexp.escape(Regexp.last_match(1))}\s*\z/i
+         else abort "component #{comp}: lib, lib:NAME, test:NAME, exe:NAME or bench:NAME"
          end
 start = lines.index { |l| l =~ stanza }
 stop = lines.size

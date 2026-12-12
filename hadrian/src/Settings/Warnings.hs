@@ -48,10 +48,8 @@ ghcWarningsArgs = do
         , package directory    ? pure [ "-Wno-deprecations" -- https://gitlab.haskell.org/ghc/ghc/-/issues/24240
                                       ]
         , package ghc          ? pure [ "-Wcpp-undef" ]
-        , package haddockApi     ? pure [ "-Wno-deprecations"
-                                        , "-Wno-x-partial" ]
+        , package haddockApi     ? pure [ "-Wno-deprecations" ]
         , package haskeline    ? pure [ "-Wno-deprecations"
-                                      , "-Wno-x-partial"
                                       , "-Wno-redundant-constraints"
                                       , "-Wno-simplifiable-class-constraints"
                                       , "-Wno-deriving-typeable" ]
@@ -62,11 +60,7 @@ ghcWarningsArgs = do
         , package terminfo     ? pure [ "-Wno-deriving-typeable" ]
         , package stm          ? pure [ "-Wno-deriving-typeable" ]
         , package osString     ? pure [ "-Wno-deriving-typeable" ]
-        , package parsec       ? pure [ "-Wno-deriving-typeable"
-                                      , "-Wno-x-partial"
-                                      ]
-
-        , package filepath     ? pure [ "-Wno-x-partial" ]
+        , package parsec       ? pure [ "-Wno-deriving-typeable" ]
 
         , package cabal        ? pure [ "-Wno-deriving-typeable" ]
 

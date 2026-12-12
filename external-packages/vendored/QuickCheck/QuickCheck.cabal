@@ -142,7 +142,6 @@ library
                  , containers >=0.4.2.1
 
   if impl(ghc >= 9.8)
-    ghc-options: -Wno-x-partial
 
   if impl(ghc < 9.4)
     Build-depends: data-array-byte
@@ -230,7 +229,6 @@ Test-Suite test-quickcheck-split
     main-is: Split.hs
     build-depends: base, QuickCheck
     if impl(ghc >= 9.8)
-      ghc-options: -Wno-x-partial
 
 Test-Suite test-quickcheck-strictness
     type: exitcode-stdio-1.0

@@ -123,9 +123,9 @@ module Hledger.Read.Common (
 where
 
 import Data.String (fromString)
-import Prelude (fromRational)
+import Prelude (fromRational, error)
 
-import Data.List (concatMap, elem, filter, last, length, map, null, reverse,
+import Data.List (concatMap, elem, filter, length, map, null, reverse,
                   unzip, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)
@@ -186,6 +186,7 @@ import Hledger.Query (Query(..), filterQuery, parseQueryTerm, queryEndDate, quer
 import Hledger.Reports.ReportOptions (ReportOpts(..), queryFromFlags, rawOptsToReportOpts)
 import Hledger.Utils
 import Hledger.Read.InputOptions
+import qualified Data.List.NonEmpty as NE
 
 
 --- ** doctest setup
@@ -1456,7 +1457,7 @@ followingcommentpWith contentp = do
 commentlinetagsp :: TextParser m [Tag]
 commentlinetagsp = do
   -- XXX sketchy
-  tagName <- (last . T.split isSpace) <$> takeWhileP Nothing (\c -> c /= ':' && c /= '\n')
+  tagName <- ((maybe (error "last: empty list") NE.last . NE.nonEmpty) . T.split isSpace) <$> takeWhileP Nothing (\c -> c /= ':' && c /= '\n')
   atColon tagName <|> pure [] -- if not ':', then either '\n' or EOF
 
   where
@@ -1574,7 +1575,7 @@ commenttagsanddatesp
 commenttagsanddatesp mYear = do
   (txt, dateTags) <- match $ readUpTo ':'
   -- next char is either ':' or '\n' (or EOF)
-  let tagName = last (T.split isSpace txt)
+  let tagName = maybe (error "last: empty list") NE.last (NE.nonEmpty (T.split isSpace txt))
   (fmap . second) (dateTags++) (atColon tagName) <|> pure ([], dateTags) -- if not ':', then either '\n' or EOF
 
   where

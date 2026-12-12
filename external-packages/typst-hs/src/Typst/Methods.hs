@@ -12,9 +12,9 @@ where
 import Control.Monad ((>>))
 import Data.String (fromString)
 import GHC.IsList (fromList, fromListN, toList)
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
-import Data.List (any, concatMap, cycle, drop, foldr, init, last, length,
+import Data.List (any, concatMap, cycle, drop, foldr, length,
                   lookup, map, takeWhile, (++), (!!))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right))
@@ -64,6 +64,7 @@ import Typst.Regex
 import Typst.Types
 import Typst.Util (allArgs, makeFunction, namedArg, nthArg)
 import Data.Time (toGregorian, dayOfWeek, formatTime, defaultTimeLocale, UTCTime(..))
+import qualified Data.List.NonEmpty as NE
 
 -- import Debug.Trace
 
@@ -605,7 +606,7 @@ getMethod updateVal val fld = do
           let xs = case xs' of
                 [] -> []
                 [_] -> xs'
-                _ -> intersperse separator (init xs') ++ [lastsep, last xs']
+                _ -> intersperse separator (maybe (error "init: empty list") NE.init (NE.nonEmpty xs')) ++ [lastsep, maybe (error "last: empty list") NE.last (NE.nonEmpty xs')]
           foldM joinVals VNone xs
         "sorted" -> pure $ makeFunction $ do
           (mbKeyFn :: Maybe Function) <- namedArg "key" Nothing

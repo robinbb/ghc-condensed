@@ -63,6 +63,7 @@ import Data.Function              (on)
 import Data.Functor.Classes       (liftEq)
 import Data.List                  (sortBy)
 import Data.Maybe
+import qualified Data.List.NonEmpty as NE
 
 ----------------------
 
@@ -242,8 +243,7 @@ inferConstraintsStock dit@(DerivInstTys { dit_cls_tys     = cls_tys
                -- If we are deriving an instance of 'Generic1' and have made
                -- it this far, then there should be at least one universal type
                -- variable, making this use of 'last' safe.
-               last_dc_univ = assert (not (null dc_univs)) $
-                              last dc_univs
+               last_dc_univ = NE.last (expectNonEmpty dc_univs)
 
            get_std_constrained_tys ::
                 [TyVar] -- The universally quantified type variables for the
@@ -260,8 +260,7 @@ inferConstraintsStock dit@(DerivInstTys { dit_cls_tys     = cls_tys
              where
                -- If 'is_functor_like' holds, then there should be at least one
                -- universal type variable, making this use of 'last' safe.
-               last_dc_univ = assert (not (null dc_univs)) $
-                              last dc_univs
+               last_dc_univ = NE.last (expectNonEmpty dc_univs)
 
            mk_functor_like_constraints :: CtOrigin -> TypeOrKind
                                        -> Class -> [Type]

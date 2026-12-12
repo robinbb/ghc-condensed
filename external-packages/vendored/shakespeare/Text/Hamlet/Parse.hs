@@ -20,7 +20,7 @@ module Text.Hamlet.Parse
 
 import Prelude (fromInteger)
 
-import Data.List (any, concat, concatMap, elem, filter, foldr, init, last,
+import Data.List (any, concat, concatMap, elem, filter, foldr, 
                   lookup, map, null, span, sum, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right))
@@ -48,6 +48,7 @@ import Data.Set (Set)
 import qualified Data.Set as Set
 import Data.Maybe (mapMaybe, fromMaybe, isNothing)
 import Language.Haskell.TH.Syntax hiding (Module)
+import qualified Data.List.NonEmpty as NE
 
 data Result v = Error String | Ok v
     deriving (Show, Eq, Read, Data, Typeable)
@@ -616,8 +617,8 @@ attrToContent (Nothing, k, [(Nothing, Just v)]) =
   ++ [DocContent $ ContentRaw "\""]
 attrToContent (Nothing, k, v) = -- only for class
       DocContent (ContentRaw (' ' : k ++ "=\""))
-    : concatMap go (init v)
-    ++ go' (last v)
+    : concatMap go (maybe (error "init: empty list") NE.init (NE.nonEmpty v))
+    ++ go' (maybe (error "last: empty list") NE.last (NE.nonEmpty v))
     ++ [DocContent $ ContentRaw "\""]
   where
     go (Nothing, x) = map DocContent (fromMaybe [] x) ++ [DocContent $ ContentRaw " "]

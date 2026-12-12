@@ -2,17 +2,17 @@
 --
 --
 import Control.Monad ((>>=))
-import Data.List (head)
 import Data.Bool (Bool(True))
 import Data.Function (($))
 import Control.Monad (Monad(return, (>>)))
 import Text.Show (shows)
-import Prelude (error)
+import Prelude (error, maybe)
 import Control.Exception
 import System.Environment
 import System.IO
 import Debug.Trace (trace)
 import Data.List (isInfixOf)
+import qualified Data.List.NonEmpty as NE
 
 main = do
     prog <- getProgName
@@ -24,7 +24,7 @@ main = do
     hPutStr stderr ("GOT PATH\n")
     stdin_txt <- getContents
     putStr stdin_txt
-    file_cts <- readFile (head args)
+    file_cts <- readFile (maybe (error "head: empty list") NE.head (NE.nonEmpty args))
     hPutStr  stderr file_cts
     trace "hello, trace" $
       catch (getEnv "__WURBLE__" >> return ()) (\ (e :: SomeException) -> error "hello, error")

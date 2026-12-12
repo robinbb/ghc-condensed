@@ -4,7 +4,6 @@
 
 {-# OPTIONS_GHC -Wno-missing-signatures    #-}
 {-# OPTIONS_GHC -Wno-warnings-deprecations #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 module Tests.Properties.Basics
     ( testBasics
@@ -12,7 +11,8 @@ module Tests.Properties.Basics
 
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational, negate, maybe, error)
+import qualified Data.List.NonEmpty as NE
 
 import Control.Arrow (first, second)
 import Test.Tasty (TestTree, testGroup)
@@ -58,30 +58,30 @@ sf_uncons (applyFun -> p)
 t_uncons          = uncons   `eqP` (fmap (second unpackS) . T.uncons)
 tl_uncons         = uncons   `eqP` (fmap (second unpackS) . TL.uncons)
 
-unsnoc xs@(_:_) = Just (init xs, last xs)
+unsnoc (x:xs) = Just (NE.init ne, NE.last ne) where ne = x NE.:| xs
 unsnoc []       = Nothing
 
 t_unsnoc          = unsnoc   `eqP` (fmap (first unpackS) . T.unsnoc)
 tl_unsnoc         = unsnoc   `eqP` (fmap (first unpackS) . TL.unsnoc)
 
-s_head            = head   `eqP` S.head
-sf_head (applyFun -> p) = (head . L.filter p) `eqP` (S.head . S.filter p)
-t_head            = head   `eqP` T.head
-tl_head           = head   `eqP` TL.head
-s_last            = last   `eqP` S.last
-sf_last (applyFun -> p) = (last . L.filter p) `eqP` (S.last . S.filter p)
-t_last            = last   `eqP` T.last
-tl_last           = last   `eqP` TL.last
-s_tail            = tail   `eqP` (unpackS . S.tail)
-s_tail_s          = tail   `eqP` (unpackS . S.unstream . S.tail)
-sf_tail (applyFun -> p) = (tail . L.filter p) `eqP` (unpackS . S.tail . S.filter p)
-t_tail            = tail   `eqP` (unpackS . T.tail)
-tl_tail           = tail   `eqP` (unpackS . TL.tail)
-s_init            = init   `eqP` (unpackS . S.init)
-s_init_s          = init   `eqP` (unpackS . S.unstream . S.init)
-sf_init (applyFun -> p) = (init . L.filter p) `eqP` (unpackS . S.init . S.filter p)
-t_init            = init   `eqP` (unpackS . T.init)
-tl_init           = init   `eqP` (unpackS . TL.init)
+s_head            = (maybe (error "head: empty list") NE.head . NE.nonEmpty)   `eqP` S.head
+sf_head (applyFun -> p) = (maybe (error "head: empty list") NE.head . NE.nonEmpty . L.filter p) `eqP` (S.head . S.filter p)
+t_head            = (maybe (error "head: empty list") NE.head . NE.nonEmpty)   `eqP` T.head
+tl_head           = (maybe (error "head: empty list") NE.head . NE.nonEmpty)   `eqP` TL.head
+s_last            = (maybe (error "last: empty list") NE.last . NE.nonEmpty)   `eqP` S.last
+sf_last (applyFun -> p) = (maybe (error "last: empty list") NE.last . NE.nonEmpty . L.filter p) `eqP` (S.last . S.filter p)
+t_last            = (maybe (error "last: empty list") NE.last . NE.nonEmpty)   `eqP` T.last
+tl_last           = (maybe (error "last: empty list") NE.last . NE.nonEmpty)   `eqP` TL.last
+s_tail            = (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)   `eqP` (unpackS . S.tail)
+s_tail_s          = (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)   `eqP` (unpackS . S.unstream . S.tail)
+sf_tail (applyFun -> p) = (maybe (error "tail: empty list") NE.tail . NE.nonEmpty . L.filter p) `eqP` (unpackS . S.tail . S.filter p)
+t_tail            = (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)   `eqP` (unpackS . T.tail)
+tl_tail           = (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)   `eqP` (unpackS . TL.tail)
+s_init            = (maybe (error "init: empty list") NE.init . NE.nonEmpty)   `eqP` (unpackS . S.init)
+s_init_s          = (maybe (error "init: empty list") NE.init . NE.nonEmpty)   `eqP` (unpackS . S.unstream . S.init)
+sf_init (applyFun -> p) = (maybe (error "init: empty list") NE.init . NE.nonEmpty . L.filter p) `eqP` (unpackS . S.init . S.filter p)
+t_init            = (maybe (error "init: empty list") NE.init . NE.nonEmpty)   `eqP` (unpackS . T.init)
+tl_init           = (maybe (error "init: empty list") NE.init . NE.nonEmpty)   `eqP` (unpackS . TL.init)
 s_null            = null   `eqP` S.null
 sf_null (applyFun -> p) = (null . L.filter p) `eqP` (S.null . S.filter p)
 t_null            = null   `eqP` T.null

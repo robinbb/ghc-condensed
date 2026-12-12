@@ -29,9 +29,9 @@ module Toml.Syntax.Token (
     offsetDateTimePatterns,
     ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, maybe)
 
-import Data.List (filter, head)
+import Data.List (filter)
 import Data.Tuple (fst)
 import Data.Bool (Bool, (||))
 import Data.Char (Char)
@@ -45,6 +45,7 @@ import Data.Char (digitToInt)
 import Data.Time (Day, LocalTime, TimeOfDay, ZonedTime)
 import Data.Text (Text)
 import Numeric (readInt, readHex, readOct)
+import qualified Data.List.NonEmpty as NE
 
 -- | Lexical token
 data Token
@@ -83,17 +84,17 @@ mkDecInteger xs = TokInteger (read (scrub xs))
 
 -- | Construct a 'TokInteger' from a hexadecimal integer literal lexeme.
 mkHexInteger :: String -> Token
-mkHexInteger ('0':'x':xs) = TokInteger (fst (head (readHex (scrub xs))))
+mkHexInteger ('0':'x':xs) = TokInteger (fst (maybe (error "head: empty list") NE.head (NE.nonEmpty (readHex (scrub xs)))))
 mkHexInteger _ = error "processHex: bad input"
 
 -- | Construct a 'TokInteger' from a octal integer literal lexeme.
 mkOctInteger :: String -> Token
-mkOctInteger ('0':'o':xs) = TokInteger (fst (head (readOct (scrub xs))))
+mkOctInteger ('0':'o':xs) = TokInteger (fst (maybe (error "head: empty list") NE.head (NE.nonEmpty (readOct (scrub xs)))))
 mkOctInteger _ = error "processHex: bad input"
 
 -- | Construct a 'TokInteger' from a binary integer literal lexeme.
 mkBinInteger :: String -> Token
-mkBinInteger ('0':'b':xs) = TokInteger (fst (head (readBin (scrub xs))))
+mkBinInteger ('0':'b':xs) = TokInteger (fst (maybe (error "head: empty list") NE.head (NE.nonEmpty (readBin (scrub xs)))))
 mkBinInteger _ = error "processHex: bad input"
 
 -- This wasn't added to base until 4.16

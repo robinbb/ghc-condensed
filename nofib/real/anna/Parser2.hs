@@ -4,9 +4,9 @@
 -- ==========================================================--
 
 module Parser2 where
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
-import Data.List (and, concat, dropWhile, elem, foldl, head, length, map,
+import Data.List (and, concat, dropWhile, elem, foldl, length, map,
                   reverse, sum, takeWhile, (++))
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
 import Data.Char (Char)
@@ -25,6 +25,7 @@ import MakeDomains
 
 import Data.List(nub)
 import Data.Char(isAlpha,isDigit)
+import qualified Data.List.NonEmpty as NE
 
 -- ====================================--
 -- === Lexical analyser             ===--
@@ -282,14 +283,14 @@ paProgram = paThen3 f paTypeDefList (paLit ";;") paScdefs
 paName = paSat paIsName
 
 -- ================================================--
-paIsName s = isAlpha (head s) &&  not (s `elem` paKeywords)
+paIsName s = isAlpha (maybe (error "head: empty list") NE.head (NE.nonEmpty s)) &&  not (s `elem` paKeywords)
 
 -- ================================================--
 paCname = paSat paIsCname
 
 -- ================================================--
-paIsCname s = ('A'<=(head s)) &&
-              ((head s)<='Z') &&
+paIsCname s = ('A'<=(maybe (error "head: empty list") NE.head (NE.nonEmpty s))) &&
+              ((maybe (error "head: empty list") NE.head (NE.nonEmpty s))<='Z') &&
               not (s `elem` paKeywords)
 
 -- ================================================--
@@ -316,7 +317,7 @@ paNumval cs
         powers n (h:t) = n*h : powers ((10 :: Int) *n) t
 
 -- ================================================--
-paIsNum = isDigit . head
+paIsNum = isDigit . (maybe (error "head: empty list") NE.head . NE.nonEmpty)
 
 -- ================================================--
 paWithTrailingSemi p = paThen2 const p (paLit ";")

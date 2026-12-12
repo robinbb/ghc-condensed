@@ -2,6 +2,7 @@
 module Main where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Codec.Compression.Zlib.Internal
 import qualified Codec.Compression.Zlib     as Zlib
@@ -126,7 +127,7 @@ prop_truncated :: Format -> Property
 prop_truncated format =
    forAll shortStrings $ \bs ->
      all (truncated decomp)
-         (init (BL.inits (comp bs)))
+         ((maybe (error "init: empty list") NE.init . NE.nonEmpty) (BL.inits (comp bs)))
   -- All the initial prefixes of a valid compressed stream should be detected
   -- as truncated.
   where

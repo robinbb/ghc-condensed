@@ -115,7 +115,7 @@ import GHC.Types.Error
 import GHC.Types.Unique.FM
 import GHC.Data.Maybe
 import GHC.Data.OrdList
-import GHC.Utils.Misc ( readSignificandExponentPair, readHexSignificandExponentPair )
+import GHC.Utils.Misc ( readSignificandExponentPair, readHexSignificandExponentPair, expectNonEmpty )
 
 import GHC.Types.SrcLoc
 import GHC.Types.SourceText
@@ -1971,7 +1971,7 @@ do_layout_left span _buf _len _buf2 = do
 setLineAndFile :: Int -> Action
 setLineAndFile code (PsSpan span _) buf len _buf2 = do
   let src = lexemeToString buf (len - 1)  -- drop trailing quotation mark
-      linenumLen = length $ head $ words src
+      linenumLen = length $ NE.head (expectNonEmpty (words src))
       linenum = parseUnsignedInteger buf linenumLen 10 octDecDigit
       file = mkFastString $ go $ drop 1 $ dropWhile (/= '"') src
           -- skip everything through first quotation mark to get to the filename
@@ -2191,8 +2191,8 @@ lex_qquasiquote_tok span buf len _buf2 = do
 
 lex_quasiquote_tok :: Action
 lex_quasiquote_tok span buf len _buf2 = do
-  let quoter = tail (lexemeToString buf (len - 1))
-                -- 'tail' drops the initial '[',
+  let quoter = NE.tail (expectNonEmpty (lexemeToString buf (len - 1)))
+                -- the tail drops the initial '[',
                 -- while the -1 drops the trailing '|'
   quoteStart <- getParsedLoc
   let quoter_span_start = advancePsLoc (psSpanStart span) '['

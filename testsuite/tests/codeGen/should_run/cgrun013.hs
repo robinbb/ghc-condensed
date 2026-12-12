@@ -6,9 +6,9 @@ Date: Wed, 23 Oct 91 16:19:46 BST
 -}
 module Main where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (head, (++))
+import Data.List ((++))
 import Data.Bool (Bool, (||))
 import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord((<), (>)))
@@ -16,6 +16,7 @@ import Data.Int (Int)
 import Data.String (String)
 import System.IO (print)
 import Prelude (Num((+)))
+import qualified Data.List.NonEmpty as NE
 
 class Foo a where
         o1 :: a -> a -> Bool
@@ -34,7 +35,7 @@ class (Ord a, Foo a) => Baz a where
 
 instance (Ord a, Foo a) =>  Foo [a] where
         o2 x = 100
-        o1 a b = a < b || o1 (head a) (head b)
+        o1 a b = a < b || o1 (maybe (error "head: empty list") NE.head (NE.nonEmpty a)) (maybe (error "head: empty list") NE.head (NE.nonEmpty b))
 
 -- instance Bar [a] where
 instance (Ord a, Foo a) => Bar [a] where
@@ -54,8 +55,8 @@ instance Baz a => Baz [a] where
                 (if o1 l1 l2 then "Y" else "N",
                  if l1 == l2 then "Y" else "N",
 --               if o4 (head l1) (head l2) then "Y" else "N",
-                 case o4 (head l1) (head l2) of
-                        (_,_,_,l3) -> if (o1 (head l1) l3) then "Y" else "N",
+                 case o4 (maybe (error "head: empty list") NE.head (NE.nonEmpty l1)) (maybe (error "head: empty list") NE.head (NE.nonEmpty l2)) of
+                        (_,_,_,l3) -> if (o1 (maybe (error "head: empty list") NE.head (NE.nonEmpty l1)) l3) then "Y" else "N",
                  l1 ++ l2 )
 
 instance Foo Int where

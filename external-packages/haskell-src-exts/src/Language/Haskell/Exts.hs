@@ -40,7 +40,7 @@ module Language.Haskell.Exts (
     ) where
 
 import Control.Monad ((>>))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
@@ -67,6 +67,7 @@ import Data.List
 import Data.Maybe (fromMaybe)
 import Language.Preprocessor.Unlit
 import System.IO
+import qualified Data.List.NonEmpty as NE
 
 -- | Parse a source file on disk, using the default parse mode.
 parseFile :: FilePath -> IO (ParseResult (Module SrcSpanInfo))
@@ -187,7 +188,7 @@ separatePragmas r =
             let (pragmas, comments') = partition pragLike comments
               in  ParseOk (m, comments', map commentToPragma pragmas)
                 where commentToPragma (Comment _ l s) =
-                            UnknownPragma l $ init $ drop 1 s
+                            UnknownPragma l $ maybe (error "init: empty list") NE.init (NE.nonEmpty (drop 1 s))
                       pragLike (Comment b _ s) = b && pcond s
-                      pcond s = length s > 1 && take 1 s == "#" && last s == '#'
+                      pcond s = length s > 1 && take 1 s == "#" && maybe (error "last: empty list") NE.last (NE.nonEmpty s) == '#'
         ParseFailed l s ->  ParseFailed l s

@@ -32,7 +32,7 @@ module Control.Lens.Internal.Doctest
   , tail
   ) where
 
-import Prelude hiding (head, tail)
+import Prelude
 
 head :: [a] -> a
 head (x:_) = x

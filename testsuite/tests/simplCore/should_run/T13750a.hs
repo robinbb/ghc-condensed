@@ -5,9 +5,9 @@
 {-# LANGUAGE ViewPatterns #-}
 module T13750a where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (head, null, tail)
+import Data.List (null)
 import Data.Bool (otherwise)
 import Data.Eq (Eq((==)))
 import Data.Int (Int)
@@ -15,6 +15,7 @@ import Prelude (Num((-)), type (~))
 
 import Data.Kind (Type)
 import Unsafe.Coerce
+import qualified Data.List.NonEmpty as NE
 
 type family AnyT :: Type where {}
 type family AnyList :: [Type] where {}
@@ -29,7 +30,7 @@ isNP :: NP xs -> IsNP xs
 isNP (NP xs) =
   if null xs
     then unsafeCoerce IsNil
-    else unsafeCoerce (IsCons (head xs) (NP (tail xs)))
+    else unsafeCoerce (IsCons (maybe (error "head: empty list") NE.head (NE.nonEmpty xs)) (NP (maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs))))
 
 pattern Nil :: () => (xs ~ '[]) => NP xs
 pattern Nil <- (isNP -> IsNil)

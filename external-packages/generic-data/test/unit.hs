@@ -4,6 +4,7 @@
     TypeApplications #-}
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import Control.Applicative
 import Data.Ix
 import Data.Semigroup
@@ -64,7 +65,7 @@ data Unit = Unit
 e0, e1, eLast :: FiniteE
 e0 = allEs !! 0
 e1 = allEs !! 1
-eLast = last allEs
+eLast = (maybe (error "last: empty list") NE.last . NE.nonEmpty) allEs
 
 allEs :: [FiniteE]
 allEs =

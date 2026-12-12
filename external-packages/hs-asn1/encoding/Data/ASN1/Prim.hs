@@ -46,7 +46,7 @@ module Data.ASN1.Prim
 
 import Prelude (fromInteger)
 
-import Data.List (foldl, init, length, map, (++))
+import Data.List (foldl, length, map, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst, snd)
@@ -84,6 +84,7 @@ import Data.Hourglass
 import Control.Arrow (first)
 import Control.Applicative
 import Control.Monad
+import qualified Data.List.NonEmpty as NE
 
 encodeHeader :: Bool -> ASN1Length -> ASN1 -> ASN1Header
 encodeHeader pc len (Boolean _)                = ASN1Header Universal 0x1 pc len
@@ -348,7 +349,7 @@ getTime timeType bs
             | timeType == TimeGeneralized = dt
             | y > 2050                    = DateTime (Date (y - 100) m d) tod
             | otherwise                   = dt
-        formatNoSeconds = init format
+        formatNoSeconds = maybe (error "init: empty list") NE.init (NE.nonEmpty format)
         format | timeType == TimeGeneralized = 'Y':'Y':baseFormat
                | otherwise                   = baseFormat
         baseFormat = "YYMMDDHMIS"

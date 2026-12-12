@@ -8,9 +8,9 @@ where
 
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, error)
 
-import Data.List (concatMap, dropWhile, elem, filter, foldr, init, last,
+import Data.List (concatMap, dropWhile, elem, filter, foldr, 
                   map, null, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)
@@ -71,6 +71,7 @@ import Data.Text (Text)
 import qualified Data.Text as T
 import System.FilePath (takeExtension)
 import Safe (lastMay, initSafe)
+import qualified Data.List.NonEmpty as NE
 
 processCitations  :: PandocMonad m => Pandoc -> m Pandoc
 processCitations (Pandoc meta bs) = do
@@ -453,15 +454,15 @@ mvPunct moveNotes locale (q : s : x@(Cite _ [il]) : ys)
            else q : x : mvPunct moveNotes locale ys
 -- 'x[^1],' -> 'x,[^1]'
 mvPunct moveNotes locale (Cite cs ils@(_:_) : ys)
-   | isNote (last ils)
+   | isNote (maybe (error "last: empty list") NE.last (NE.nonEmpty ils))
    , startWithPunct ys
    , moveNotes
    = let s = stringifyInlines ys
          spunct = T.takeWhile isPunct s
      in  Cite cs (movePunctInsideQuotes locale $
-                    init ils
-                    ++ [Str spunct | not (endWithPunct False (init ils))]
-                    ++ [last ils]) :
+                    maybe (error "init: empty list") NE.init (NE.nonEmpty ils)
+                    ++ [Str spunct | not (endWithPunct False (maybe (error "init: empty list") NE.init (NE.nonEmpty ils)))]
+                    ++ [maybe (error "last: empty list") NE.last (NE.nonEmpty ils)]) :
          mvPunct moveNotes locale
            (B.toList (dropTextWhile isPunct (B.fromList ys)))
 mvPunct moveNotes locale (s : x@(Cite _ [il]) : ys)

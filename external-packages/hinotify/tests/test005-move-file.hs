@@ -2,6 +2,7 @@
 module Main where
 
 import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
@@ -38,7 +39,7 @@ action path = do
 main :: IO ()
 main =
     inTestEnviron [AllEvents] action $ \ events -> do
-        let cookie = head [ c | MovedOut _ _ c <- events ]
+        let cookie = (maybe (error "head: empty list") NE.head . NE.nonEmpty) [ c | MovedOut _ _ c <- events ]
         when (expected cookie ~= events)
             testSuccess
         putStrLn $ explainFailure (expected cookie) events

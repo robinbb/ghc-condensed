@@ -48,6 +48,8 @@ import GHC.Types.Var
 import GHC.Utils.Outputable
 import GHC.Utils.Panic
 import Language.Haskell.Syntax.Text
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 data Synchronicity = Sync | Async
   deriving (Eq)
@@ -735,7 +737,7 @@ dsWasmJSExport' sync m_fn_id co ext_name = do
         | Async <- sync = text "return rts_getJSVal(ret);"
       (cstub_target, real_args)
         | Just fn_id <- m_fn_id = (c_closure fn_id, zip [1 ..] arg_tys)
-        | otherwise = (text "(HaskellObj)deRefStablePtr(a1)", zip [2 ..] $ tail arg_tys)
+        | otherwise = (text "(HaskellObj)deRefStablePtr(a1)", zip [2 ..] $ NE.tail (expectNonEmpty arg_tys))
       cstub_body =
         vcat
           [ lbrace,

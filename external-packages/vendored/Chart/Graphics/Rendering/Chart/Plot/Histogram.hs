@@ -21,6 +21,7 @@ module Graphics.Rendering.Chart.Plot.Histogram
   ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Monad (when)
 import Data.Maybe (fromMaybe)
@@ -137,7 +138,7 @@ buildHistPath pmap bins = MoveTo (pt xb 0) (go bins)
                                 $ LineTo (pt x2 y)
                                 $ go rest
           go []                 = End
-          ((xb,_),_) = head bins
+          ((xb,_),_) = (maybe (error "head: empty list") NE.head . NE.nonEmpty) bins
           pt x y = pmap (LValue x, LValue y)
 
 renderPlotHist :: (RealFrac x, Num y, Ord y)
@@ -155,7 +156,7 @@ renderPlotHist p pmap
           pt x y = pmap (LValue x, LValue y)
           dropLinesPath = F.foldMap (\((x1,_), y)->moveTo (pt x1 0)
                                                 <> lineTo (pt x1 y)
-                                    ) $ tail bins
+                                    ) $ (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) bins
 
 renderPlotLegendHist :: PlotHist x y -> Rect -> BackendProgram ()
 renderPlotLegendHist p (Rect p1 p2) =

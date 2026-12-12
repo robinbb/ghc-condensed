@@ -50,9 +50,9 @@ implementation of rewriting.
 - ----8<--------8<--------8<--------8<--------8<--------8<--------8<----
 
 > import Control.Monad (fail, (>>=))
-> import Prelude (fromInteger)
+> import Prelude (fromInteger, maybe)
 > import Data.List (all, any, concat, dropWhile, elem, filter, foldl, foldr,
->                   map, or, repeat, sum, tail, take, takeWhile, zip, (++),
+>                   map, or, repeat, sum, take, takeWhile, zip, (++),
 >                   (!!))
 > import Data.Maybe (Maybe(Just, Nothing))
 > import Data.Tuple (fst, snd)
@@ -67,6 +67,7 @@ implementation of rewriting.
 > import System.IO (print)
 > import Prelude (Num((+), (-)), error)
 > import System.Environment (getArgs)
+> import qualified Data.List.NonEmpty as NE
 
 > infixr 1             ??
 > infixr 1             |||
@@ -371,7 +372,7 @@ Discrimination nets use matching on linearized prefix strings:
 > g_rest (Var v : z) = z
 > g_rest _ = error "g_rest: unexpected argument"
 
-> g_skip = tail
+> g_skip = (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)
 
 > preorder z = if z == [] then []
 >              else [g_first z] ++ preorder (g_rest z)

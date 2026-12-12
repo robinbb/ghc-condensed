@@ -30,7 +30,7 @@ module Codec.Picture.Gif ( -- * Reading
 
 import Prelude (fromInteger)
 
-import Data.List (all, concat, elem, filter, map, null, scanl, tail, zip,
+import Data.List (all, concat, elem, filter, map, null, scanl, zip,
                   (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right))
@@ -93,6 +93,7 @@ import Codec.Picture.Metadata( Metadatas
 import Codec.Picture.Gif.Internal.LZW
 import Codec.Picture.Gif.Internal.LZWEncoding
 import Codec.Picture.BitWriter
+import qualified Data.List.NonEmpty as NE
 
 -- | Delay to wait before showing the next Gif image.
 -- The delay is expressed in 100th of seconds.
@@ -654,7 +655,7 @@ decodeAllGifImages GifFile { gifHeader = GifHeader { gifGlobalMap = palette
             }
       in
       PalettedRGB8 baseImage palette' :
-        [TrueColorImage $ ImageRGB8 img | (_, _, img) <- tail $ scanl scanner initState rest]
+        [TrueColorImage $ ImageRGB8 img | (_, _, img) <- maybe (error "tail: empty list") NE.tail (NE.nonEmpty (scanl scanner initState rest))]
 
   | otherwise =
       let backImage :: Image PixelRGBA8

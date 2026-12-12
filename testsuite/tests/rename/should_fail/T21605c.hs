@@ -2,5 +2,5 @@ module T21605b where
 
 import Prelude
 
-wrongSig :: Prelude.head
+wrongSig :: Prelude.length
 wrongSig = undefined

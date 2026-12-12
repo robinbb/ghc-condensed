@@ -1,8 +1,8 @@
 module Goals where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, (.))
 
-import Data.List (head, map, (++))
+import Data.List (map, (++))
 import Data.Bool (Bool(False, True))
 import Data.Function (id)
 import Data.Eq (Eq((==)))
@@ -41,6 +41,7 @@ import Sub_Core4 ()
 import Type_defs
 
 import Tags
+import qualified Data.List.NonEmpty as NE
 
 {-
 (******************************************************************************)
@@ -176,7 +177,7 @@ show_goal :: Global_state -> (TREE GOAL b c) -> Xio_fn
 show_goal  gst t@(Tree (Goal tac args com uid obj rw _ lt) _ _ _ _)
 	= show_node uid obj				     ...
 	  show_option x_set_tactic id tac                    ...
-	  show_option x_set_argument head args		     ...
+	  show_option x_set_argument (maybe (error "head: empty list") NE.head . NE.nonEmpty) args		     ...
 	  show_option x_set_comment (short 50) com           ...
 	  x_set_rw (if rw then "Editable" else "Read Only")  ...
 	  x_set_goal done summary

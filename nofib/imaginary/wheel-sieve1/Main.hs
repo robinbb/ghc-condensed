@@ -3,9 +3,9 @@
 -- See article "Lazy wheel sieves and spirals of primes" (to appear, JFP).
 
 import Control.Monad (fail, (>>=))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
-import Data.List (head, tail, zipWith, (++), (!!))
+import Data.List (zipWith, (++), (!!))
 import Data.Bool (Bool(True), (&&), (||))
 import Data.Function (const, ($))
 import Data.Ord (Ord(min, (<=), (>)))
@@ -15,6 +15,7 @@ import System.IO (print)
 import Prelude (Integral(mod), Num((*), (+), (-)))
 import System.Environment
 import Control.Monad (forM_)
+import qualified Data.List.NonEmpty as NE
 
 
 data Wheel = Wheel Int [Int]
@@ -29,11 +30,11 @@ sieve (Wheel s ns:ws) ps qs input =
   -- It's always the case that input*input > head ps,
   -- but GHC doesn't know that. We do this so that stuff
   -- isn't floated to top-level into a CAF.
-  [n' | o <- s:[s*2,s*3..(min (input*input) (head ps-1))*s],
+  [n' | o <- s:[s*2,s*3..(min (input*input) (maybe (error "head: empty list") NE.head (NE.nonEmpty ps)-1))*s],
         n <- ns,
         n'<- [n+o], noFactor n']
   ++
-  sieve ws (tail ps) (tail qs) input
+  sieve ws (maybe (error "tail: empty list") NE.tail (NE.nonEmpty ps)) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty qs)) input
   where
   noFactor = if s<=2 then const True else notDivBy ps qs
 sieve _ _ _ _ = error "sieve: unexpected arguments"

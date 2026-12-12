@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP, OverloadedStrings #-}
 {-# LANGUAGE Trustworthy #-}
 
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 -- |
 -- Module:    Data.Text.Lazy.Builder.RealFloat
@@ -28,6 +27,7 @@ import Data.Text.Lazy.Builder hiding (fromString)  -- the class method is the li
 import qualified Data.Text as T
 #if MIN_VERSION_base(4,11,0)
 import Prelude hiding ((<>))
+import qualified Data.List.NonEmpty as NE
 #endif
 
 -- | Control the rendering of floating point numbers.
@@ -90,7 +90,7 @@ formatRealFloat fmt decs x
          [0] -> "0." <> fromText (T.replicate dec' "0") <> "e0"
          _ ->
           let (ei,is') = roundTo (dec'+1) is
-              is'' = map i2d (if ei > 0 then init is' else is')
+              is'' = map i2d (if ei > 0 then maybe (error "init: empty list") NE.init (NE.nonEmpty is') else is')
           in case is'' of
                [] -> error "formatRealFloat/doFmt/Exponent/Just: []"
                (d:ds') -> singleton d <> singleton '.' <> fromString ds' <> singleton 'e' <> decimal (e-1+ei)

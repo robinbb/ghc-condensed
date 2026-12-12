@@ -29,7 +29,7 @@ module Haddock (
 import Data.String (fromString)
 import Prelude (fromInteger)
 
-import Data.List (any, concat, concatMap, drop, elem, filter, foldr, last,
+import Data.List (any, concat, concatMap, drop, elem, filter, foldr,
                   lookup, map, notElem, null, unlines, unwords, (++))
 import Data.Either (Either(Left, Right), either)
 import Data.Tuple (fst, snd)
@@ -52,6 +52,7 @@ import Data.Bifunctor (second)
 import Data.Foldable (forM_)
 import Data.Traversable (for)
 import qualified Data.List as List
+import qualified Data.List.NonEmpty as NE
 import Control.Exception
 import Data.Maybe
 import Data.IORef
@@ -757,7 +758,7 @@ getHaddockLibDir flags =
         Just p -> return p
         _      -> die "Haddock's resource directory does not exist!\n"
 
-    fs -> return (last fs)
+    f : fs -> return (NE.last (f NE.:| fs))
   where
     -- Pick the first path that corresponds to a directory that exists
     check :: [FilePath] -> IO (Maybe FilePath)
@@ -781,7 +782,7 @@ getGhcDirs flags = do
   -- If the user explicitly specifies a lib dir, use that
   let ghc_dir = case [ dir | Flag_GhcLibDir dir <- flags ] of
                   [] -> base_dir
-                  xs -> Just (last xs)
+                  x : xs -> Just (NE.last (x NE.:| xs))
 
   pure (ghc_path, ghc_dir)
 

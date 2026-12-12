@@ -2,9 +2,10 @@
 module Main(main) where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger)
+import qualified Data.List.NonEmpty as NE
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (head, length, lookup, map, maximum, replicate, unlines,
+import Data.List (length, lookup, map, maximum, replicate, unlines,
                   unwords, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
@@ -61,7 +62,7 @@ actions = [("test","Run the test suite",Left test)
 main :: IO ()
 main = do
     args <- getArgs
-    case (args, lookup (map toLower $ head args) $ map (\(a,_,c) -> (a,c)) actions) of
+    case (args, lookup (map toLower $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) args) $ map (\(a,_,c) -> (a,c)) actions) of
         ([],_) -> do
             putStrLn "No arguments specifying, defaulting to test"
             helpMsg

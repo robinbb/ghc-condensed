@@ -7,7 +7,7 @@ module Main where
 import Control.Monad ((>>), (>>=))
 import Prelude (fromInteger)
 
-import Data.List (filter, head, length, null, zip)
+import Data.List (filter, length, null, zip)
 import Data.Tuple (uncurry)
 import Data.Bool (Bool(False, True))
 import Data.Function (($))
@@ -28,6 +28,7 @@ import GHC.IO.Unsafe
 import GHC.Stack (HasCallStack)
 import GHC.Stack.CloneStack
 import TestUtils
+import qualified Data.List.NonEmpty as NE
 
 cloneStackReturnInt :: IORef (Maybe StackSnapshot) -> Int
 cloneStackReturnInt ioRef = unsafePerformIO $ do
@@ -54,7 +55,7 @@ main = do
     "Stack contains one big return frame"
     (== 1)
     (length $ filter isBigReturnFrame stackFrames)
-  let cs = case head (filter isBigReturnFrame stackFrames) of
+  let cs = case maybe (error "head: empty list") NE.head (NE.nonEmpty (filter isBigReturnFrame stackFrames)) of
              RetSmall { stack_payload = p } -> p
              RetBig { stack_payload = p } -> p
              _ -> error "No match in record selector stack_payload"

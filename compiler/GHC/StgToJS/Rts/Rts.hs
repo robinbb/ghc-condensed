@@ -51,6 +51,8 @@ import GHC.Types.Unique.Map
 import Data.Array
 import Data.Monoid
 import qualified Data.Bits          as Bits
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 -- | The garbageCollector resets registers and result variables.
 garbageCollector :: JSM JStgStat
@@ -217,7 +219,7 @@ stackManip = do
     mkPpush sig | sig Bits..&. (sig+1) == 0 = pure mempty -- already handled by h$p
     mkPpush sig = let funName = pushNN ! sig
                       bits    = bitsIdx sig
-                      h       = last bits
+                      h       = NE.last (expectNonEmpty bits)
                       body args = return $
                         mconcat [ sp |= sp + toJExpr (h+1)
                                 , mconcat (zipWith (\b a -> stack .! (sp - toJExpr (h-b)) |= a) bits args)

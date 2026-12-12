@@ -1,6 +1,7 @@
 {
 module Tokens_posn (Token(..), AlexPosn(..), alexScanTokens, token_posn) where
 import GHC.IsList (fromList, fromListN, toList)
+import qualified Data.List.NonEmpty as NE
 import Prelude  -- prelude-imports: no dump; list the names by hand
 }
 
@@ -16,7 +17,7 @@ tokens :-
   let					{ tok (\p s -> Let p) }
   in					{ tok (\p s -> In p) }
   $digit+				{ tok (\p s -> Int p (read s)) }
-  [\=\+\-\*\/\(\)]			{ tok (\p s -> Sym p (head s)) }
+  [\=\+\-\*\/\(\)]			{ tok (\p s -> Sym p ((maybe (error "head: empty list") NE.head . NE.nonEmpty) s)) }
   $alpha [$alpha $digit \_ \']*		{ tok (\p s -> Var p s) }
 
 {

@@ -1,17 +1,17 @@
 {-# LANGUAGE TypeApplications #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 module ICFP20 where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (head, length, map, tail, (++))
+import Data.List (length, map, (++))
 import Data.Bool (Bool(True))
 import Data.Function (id, ($))
 import Data.Int (Int)
 import Prelude (Num((+)), error)
 
 import Control.Monad.ST( ST, runST )
+import qualified Data.List.NonEmpty as NE
 
 type SId = forall a. a->a
 
@@ -37,7 +37,7 @@ poly :: SId -> (Int,Bool)
 poly f = (f (3::Int), f True)
 
 f :: (a->a) -> [a] -> a
-f g xs = g (head xs)
+f g xs = g (maybe (error "head: empty list") NE.head (NE.nonEmpty xs))
 
 inc :: Int -> Int
 inc x = x+1
@@ -57,8 +57,8 @@ a11 = poly (\x -> x)
 a12 = id poly (\x -> x)
 
 c1 = length ids
-c2 = tail ids
-c3 = head ids
+c2 = maybe (error "tail: empty list") NE.tail (NE.nonEmpty ids)
+c3 = maybe (error "head: empty list") NE.head (NE.nonEmpty ids)
 c4 = single id :: [SId]
 c5 = id : ids
 c6 = id : id : ids
@@ -80,4 +80,4 @@ st1 :: forall a. (forall s. ST s a) -> a
 st1 x = id (runST @a) x
 
 -- Not in the paper's table
-c10 = head ids True
+c10 = (maybe (error "head: empty list") NE.head (NE.nonEmpty ids)) True

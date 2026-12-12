@@ -14,9 +14,9 @@ module Data.X509.PublicKey
     , pubkeyToAlg
     ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (foldl, head, map, reverse, (++))
+import Data.List (foldl, map, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right), either)
 import Data.Bool (otherwise)
@@ -53,6 +53,7 @@ import           Crypto.Number.Serialize (os2ip)
 import Data.Word
 
 import qualified Data.ByteString as B
+import qualified Data.List.NonEmpty as NE
 
 -- | Serialized Elliptic Curve Point
 newtype SerializedPoint = SerializedPoint ByteString
@@ -284,7 +285,7 @@ toPositive int
   where
     uintOfBytes = foldl (\acc n -> (acc `shiftL` 8) + fromIntegral n) 0
     bytesOfInt :: Integer -> [Word8]
-    bytesOfInt n = if testBit (head nints) 7 then nints else 0xff : nints
+    bytesOfInt n = if testBit (maybe (error "head: empty list") NE.head (NE.nonEmpty nints)) 7 then nints else 0xff : nints
       where nints :: [Word8]
             nints = reverse $ plusOne $ reverse $ map complement $ bytesOfUInt (abs n)
             plusOne []     = [1]

@@ -3834,7 +3834,7 @@ checkFamTelescope :: TcLevel
 checkFamTelescope tclvl hs_outer_bndrs outer_tvs
   | HsOuterExplicit { hso_bndrs = bndrs } <- hs_outer_bndrs
   , (b_first : _) <- bndrs
-  , let b_last    = last bndrs
+  , let b_last    = NE.last (expectNonEmpty bndrs)
   = do { skol_info <- mkSkolemInfo (ForAllSkol $ HsTyVarBndrsRn (map unLoc bndrs))
        ; setSrcSpan (combineSrcSpans (getLocA b_first) (getLocA b_last)) $ do
          emitResidualTvConstraint skol_info outer_tvs tclvl emptyWC }
@@ -5062,7 +5062,7 @@ checkPartialRecordField all_cons fld
     has_field con = fld `elem` (dataConFieldLabels con)
     is_exhaustive = all (dataConCannotMatch inst_tys) cons_without_field
 
-    con1 = assert (not (null cons_with_field)) $ head cons_with_field
+    con1 = NE.head (expectNonEmpty cons_with_field)
     inst_tys = dataConResRepTyArgs con1
 
 checkFieldCompat :: FieldLabelString -> DataCon -> DataCon

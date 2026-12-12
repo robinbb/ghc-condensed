@@ -16,6 +16,7 @@
 module Main where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Monad (when)
 import System.Environment (getArgs, getProgName)
@@ -35,7 +36,7 @@ main = do
     args <- getArgs
     (config, filenames) <- processArgs args
 
-    let inputFile = head filenames
+    let inputFile = (maybe (error "head: empty list") NE.head . NE.nonEmpty) filenames
     input <- case inputFile of
         "-" -> Lazy.getContents
         _   -> Lazy.readFile inputFile

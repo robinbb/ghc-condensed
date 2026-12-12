@@ -29,6 +29,7 @@ import Network.URI
 import Data.Text (Text, pack, unpack)
 import Control.Monad.IO.Class
 import Control.Exception (throwIO)
+import qualified Data.List.NonEmpty as NE
 
 normalize :: MonadIO m => Text -> m Identifier
 normalize ident =
@@ -48,7 +49,7 @@ normalizeIdentifier' :: (String -> Maybe String) -> Identifier
 normalizeIdentifier' xri (Identifier str')
   | null str                  = Nothing
   | "xri://" `isPrefixOf` str = (Identifier . pack) `fmap` xri str
-  | head str `elem` "=@+$!"   = (Identifier . pack) `fmap` xri str
+  | maybe (error "head: empty list") NE.head (NE.nonEmpty str) `elem` "=@+$!"   = (Identifier . pack) `fmap` xri str
   | otherwise = fmt `fmap` (url >>= norm)
   where
     str = unpack str'

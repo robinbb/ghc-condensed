@@ -53,6 +53,8 @@ import GHC.Utils.Outputable
 import GHC.Utils.Panic
 
 import Data.Maybe
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 {-
 Desugaring of @ccall@s consists of adding some state manipulation,
@@ -237,7 +239,7 @@ boxResult result_ty
         ; (ccall_res_ty, the_alt) <- mk_alt return_result res
 
         ; state_id <- newSysLocalMDs realWorldStatePrimTy
-        ; let io_data_con = head (tyConDataCons io_tycon)
+        ; let io_data_con = NE.head (expectNonEmpty (tyConDataCons io_tycon))
               toIOCon     = dataConWrapId io_data_con
 
               wrap the_call =

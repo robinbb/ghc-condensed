@@ -1,6 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import Data.String (fromString)
 import Control.Applicative ((<$>))
 import Statistics.Sample.KernelDensity (kde)
@@ -18,7 +19,7 @@ csv = do
   (A.double `A.sepBy` A.char ',') `A.sepBy` A.endOfLine
 
 main = do
-  waits <- (either error (U.fromList . map last . filter (not . null)) .
+  waits <- (either error (U.fromList . map (maybe (error "last: empty list") NE.last . NE.nonEmpty) . filter (not . null)) .
             A.parseOnly csv) <$> B.readFile "data/faithful.csv"
   let xs = map (\(a,b) -> [a,b]) . U.toList . uncurry U.zip . kde 64 $ waits
       context "data" = MuVariable . show $ xs

@@ -61,7 +61,7 @@ module GHC.CmmToAsm
    )
 where
 
-import GHC.Prelude hiding (head)
+import GHC.Prelude
 
 import qualified GHC.CmmToAsm.X86   as X86
 import qualified GHC.CmmToAsm.PPC   as PPC

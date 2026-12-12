@@ -6,7 +6,7 @@ module System.Console.Wizard.Pure
         , PureState
         ) where
 
-import Data.List (head, lines, null, tail)
+import Data.List (lines, null)
 import Data.Maybe (Maybe)
 import Data.Tuple (fst)
 import Data.Char (Char)
@@ -14,7 +14,7 @@ import Data.Function (($), (.))
 import Data.Functor ((<$>))
 import Data.String (String)
 import Text.Show (Show)
-import Prelude (seq)
+import Prelude (seq, maybe)
 import Prelude (error)
 
 import System.Console.Wizard
@@ -26,6 +26,7 @@ import Control.Monad
 import Control.Exception
 import Control.Arrow
 import Data.Foldable(toList)
+import qualified Data.List.NonEmpty as NE
 
 -- | Thrown if the wizard ever unexpectedly runs out of input.
 data UnexpectedEOI = UnexpectedEOI deriving (Show, Typeable)
@@ -41,8 +42,8 @@ runPure wz input = let (a,(_,o)) = runState (run wz) ((lines input, empty) :: Pu
 
 getPureLine :: State PureState String
 getPureLine = do crashIfNull
-                 x <- head . fst <$> get
-                 modify (first tail)
+                 x <- (maybe (error "head: empty list") NE.head . NE.nonEmpty) . fst <$> get
+                 modify (first (maybe (error "tail: empty list") NE.tail . NE.nonEmpty))
                  return x
 
 crashIfNull :: State PureState ()
@@ -51,13 +52,13 @@ crashIfNull = do (x, y ) <- get
 
 getPureChar :: State PureState Char
 getPureChar = do crashIfNull
-                 x <- null . head . fst <$> get
+                 x <- null . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . fst <$> get
                  if x then do 
-                    modify (first tail)
+                    modify (first (maybe (error "tail: empty list") NE.tail . NE.nonEmpty))
                     return '\n'
                  else do
-                    r <- head . head . fst <$> get
-                    modify (first (\case (x : r) -> tail x : r
+                    r <- (maybe (error "head: empty list") NE.head . NE.nonEmpty) . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . fst <$> get
+                    modify (first (\case (x : r) -> maybe (error "tail: empty list") NE.tail (NE.nonEmpty x) : r
                                          _ -> error "getPureChar: unexpected value"))
                     return r
                     

@@ -928,8 +928,9 @@ addLocalInst (home_ie, my_insts) ispec
          ; let (_tvs, cls, tys) = instanceHead ispec
                (matches, _, _)  = lookupInstEnv False inst_envs cls tys
                dups             = filter (identicalClsInstHead ispec) (map fst matches)
-         ; unless (null dups) $
-           dupInstErr ispec (head dups)
+         ; case dups of
+             []      -> return ()
+             dup : _ -> dupInstErr ispec dup
 
          ; return (extendInstEnv home_ie' ispec, ispec : my_insts) }
 

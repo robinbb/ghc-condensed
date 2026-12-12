@@ -5,9 +5,9 @@
 -- ==========================================================--
 
 module LambdaLift5 where
-import Prelude (fromInteger)
-import Data.List (concat, dropWhile, filter, foldl, head, map, notElem,
-                  null, tail, takeWhile, zip, (++))
+import Prelude (fromInteger, maybe, error)
+import Data.List (concat, dropWhile, filter, foldl, map, notElem,
+                  null, takeWhile, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), otherwise, (&&))
 import Data.Function ((.))
@@ -19,6 +19,7 @@ import MyUtils
 import Dependancy
 
 import Data.List(nub) -- 1.3
+import qualified Data.List.NonEmpty as NE
 
 -- ==========================================================--
 -- First, put "split" lambda abstractions back together.
@@ -349,11 +350,11 @@ llPretty (scDefs, scFrees)
               in  contentions
 
          prettyScName contentions n
-            | head n == '_' && n `notElem` contentions  = rootName n
+            | maybe (error "head: empty list") NE.head (NE.nonEmpty n) == '_' && n `notElem` contentions  = rootName n
             | otherwise                                 = n
 
          prettyVarName contentions n
-            | head n /= '_' && n `notElem` contentions  = rootName n
+            | maybe (error "head: empty list") NE.head (NE.nonEmpty n) /= '_' && n `notElem` contentions  = rootName n
             | otherwise                                 = n
 
          rootName = takeWhile (/= ')')
@@ -368,7 +369,7 @@ llSplitSet :: Set Naam -> (Set Naam, Set Naam)
 
 llSplitSet list
    = let split (facc, vacc) n
-            = if head n == '_' then (n:facc, vacc) else (facc, n:vacc)
+            = if maybe (error "head: empty list") NE.head (NE.nonEmpty n) == '_' then (n:facc, vacc) else (facc, n:vacc)
      in case foldl split ([],[]) (utSetToList list) of
             (fs, vs) -> (utSetFromList fs, utSetFromList vs)
 
@@ -435,8 +436,8 @@ llMain builtInNames expr doPretty =
              llMergeLams                 .
              deDependancy) expr
 
-       builtInFns = filter ((=='_') . head) builtInNames
-       initialRenamer = map (\n -> (tail n, n)) builtInFns
+       builtInFns = filter ((=='_') . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) builtInNames
+       initialRenamer = map (\n -> (maybe (error "tail: empty list") NE.tail (NE.nonEmpty n), n)) builtInFns
        eqns = llEqns fvAnnoTree
        eqns_with_builtins_zapped = map (llZapBuiltins builtInFns) eqns
        eqns_solved = llSolveIteratively eqns_with_builtins_zapped

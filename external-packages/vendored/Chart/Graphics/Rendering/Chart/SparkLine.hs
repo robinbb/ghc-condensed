@@ -43,6 +43,7 @@ module Graphics.Rendering.Chart.SparkLine
   ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Monad
 import Data.List
@@ -137,7 +138,7 @@ renderSparkLine SparkLine{sl_options=opt, sl_data=ds} =
       -- remember y increases as we go down the page
       minpt = maximumBy (comparing p_y) coords
       maxpt = minimumBy (comparing p_y) coords
-      endpt = last coords
+      endpt = (maybe (error "last: empty list") NE.last . NE.nonEmpty) coords
       boxpt :: Point -> Rect
       boxpt (Point x y) = Rect (Point (x-1)(y-1)) (Point (x+1)(y+1))
       fi    :: (Num b, Integral a) => a -> b

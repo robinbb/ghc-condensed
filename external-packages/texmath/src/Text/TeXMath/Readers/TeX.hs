@@ -26,10 +26,10 @@ module Text.TeXMath.Readers.TeX (readTeX)
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, error)
 
-import Data.List (concat, cycle, drop, elem, filter, foldl', foldr, init,
-                  last, length, map, maximum, null, repeat, replicate,
+import Data.List (concat, cycle, drop, elem, filter, foldl', foldr, 
+                  length, map, maximum, null, repeat, replicate,
                   reverse, take, (++), (!!))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)
@@ -75,6 +75,7 @@ import Text.TeXMath.Shared (getSpaceChars)
 import Text.TeXMath.Readers.TeX.Commands ( styleOps, textOps, enclosures,
                                            operators, symbols, siUnitMap )
 import Data.Text.Read (decimal)
+import qualified Data.List.NonEmpty as NE
 
 type TP = Parser
 
@@ -1354,8 +1355,8 @@ doSInumlist = do
       []  -> EGrouped []
       [x] -> x
       _   -> EGrouped $
-               intersperse (EText TextNormal ", ") (init xs) ++
-               [EText TextNormal ", & ", last xs]
+               intersperse (EText TextNormal ", ") (maybe (error "init: empty list") NE.init (NE.nonEmpty xs)) ++
+               [EText TextNormal ", & ", maybe (error "last: empty list") NE.last (NE.nonEmpty xs)]
 
 dosi :: TP Exp
 dosi = siUnit <|> braces (manyExp (siUnit <|> expr))

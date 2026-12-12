@@ -54,4 +54,3 @@ test-suite test-suite
         ghc-options: -O2 -Wall
 
     if impl(ghc >=9.8)
-        ghc-options: -Wno-x-partial

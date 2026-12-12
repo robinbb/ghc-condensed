@@ -1,7 +1,8 @@
 module OpTest where
 
 import qualified Prelude
-import Prelude hiding ( lookup, last )
+import qualified Data.List.NonEmpty as NE
+import Prelude hiding ( lookup )
 
 import Control.Applicative
 import Control.Monad
@@ -68,7 +69,7 @@ execute (H (k, h)) = execute' (h []) (newLRU k)
 
             naive = (key, val) : filter ((key /=) . fst) pre
             sizeOk = maybe True (fromIntegral (length naive) <=) k
-            projected = if sizeOk then naive else init naive
+            projected = if sizeOk then naive else (maybe (error "init: empty list") NE.init . NE.nonEmpty) naive
         when (projected /= post) $ throw "unexpected result"
 
         return lru'
@@ -105,7 +106,7 @@ execute (H (k, h)) = execute' (h []) (newLRU k)
 
             (ePost, ePopped) = case pre of
                                  [] -> ([], Nothing)
-                                 _  -> (init pre, Just $ Prelude.last pre)
+                                 _  -> ((maybe (error "init: empty list") NE.init . NE.nonEmpty) pre, Just $ (maybe (error "last: empty list") NE.last . NE.nonEmpty) pre)
 
         when (post /= ePost) $ throw "unexpected result lru"
         when (popped /= ePopped) $ throw "unexpected result key-value"

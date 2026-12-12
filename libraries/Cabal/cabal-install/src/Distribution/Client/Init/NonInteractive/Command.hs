@@ -39,7 +39,6 @@ import Distribution.Client.Init.Types
 
 import Distribution.Client.Compat.Prelude hiding (getLine, head, last, putStr, putStrLn)
 
-import Data.List (last)
 import qualified Data.List.NonEmpty as NEL
 
 import Distribution.CabalSpecVersion (CabalSpecVersion (..))
@@ -273,7 +272,7 @@ packageNameHeuristics sourcePkgDb flags = getPackageName flags $ do
   defName <-
     guessPackageName =<< case packageDir flags of
       Flag a -> return a
-      NoFlag -> last . splitDirectories <$> getCurrentDirectory
+      NoFlag -> (maybe (error "last: empty list") NEL.last . NEL.nonEmpty) . splitDirectories <$> getCurrentDirectory
 
   when (isPkgRegistered defName) $
     putStrLn (inUseMsg defName)
@@ -419,7 +418,7 @@ libOtherModulesHeuristics flags = case otherModules flags of
     if exists
       then do
         otherModules' <- filter isHaskell <$> listFilesRecursive libDir
-        filter ((`elem` otherCandidates) . last . components)
+        filter ((`elem` otherCandidates) . (maybe (error "last: empty list") NEL.last . NEL.nonEmpty) . components)
           . catMaybes
           <$> traverse retrieveModuleName otherModules'
       else return []

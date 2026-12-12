@@ -34,10 +34,12 @@ require 'shellwords'
 flags = []
 codes = []
 jobs = 24
+hie = false
 OptionParser.new do |o|
   o.on('--flag F') { |f| flags << f }
   o.on('--code C') { |c| codes << c }
   o.on('--jobs N', Integer) { |n| jobs = n }
+  o.on('--hie') { hie = true } # write a HIE file per module into the task directory
 end.parse!(ARGV)
 ghc, repo, out = ARGV.map { |a| File.expand_path(a) }
 abort 'sweep.rb --flag F... --code C... GHC REPO OUTDIR [--jobs N]' unless ghc && repo && out && !flags.empty? && !codes.empty?
@@ -129,7 +131,7 @@ workers = jobs.times.map do
       cwd, argv, label = task
       odir = File.join(out, 'o', label.gsub(%r{[^A-Za-z0-9_.-]}, '_'))
       FileUtils.mkdir_p(odir)
-      o, s = Open3.capture2e('timeout', '300', ghc, *argv, '-outputdir', odir, chdir: cwd)
+      o, s = Open3.capture2e('timeout', '300', ghc, *argv, *(hie ? ['-fwrite-ide-info'] : []), '-outputdir', odir, chdir: cwd)
       o = o.scrub
       File.write(File.join(odir, 'output.txt'), "cwd: #{cwd}\nlabel: #{label}\nstatus: #{s.exitstatus}\n#{o}")
       results << [cwd, label, o, s.exitstatus]

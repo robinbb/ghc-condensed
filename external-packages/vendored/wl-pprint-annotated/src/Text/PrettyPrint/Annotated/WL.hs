@@ -129,7 +129,7 @@ module Text.PrettyPrint.Annotated.WL (
 
 import Prelude (fromInteger, fromRational)
 
-import Data.List (head, map, repeat, replicate, span, zipWith, (++))
+import Data.List (map, repeat, replicate, span, zipWith, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Tuple (snd)
 import Data.Bool (Bool(False, True), otherwise)
@@ -164,6 +164,7 @@ import System.IO (Handle,hPutStr,stdout)
 import Control.DeepSeq (NFData)
 import GHC.Generics (Generic)
 import Data.String (IsString(..))
+import qualified Data.List.NonEmpty as NE
 
 infixr 5 </>, <//>, <#>, <##>
 infixr 6 <+>
@@ -1078,7 +1079,7 @@ simpleDocScanAnn :: (r -> a -> r) -- ^ SPushAnn state merge
                  -> r             -- ^ Initial state
                  -> SimpleDoc a
                  -> SimpleDoc r
-simpleDocScanAnn f r0 = simpleDocMapAnn merge pop (SPushAnn . head) (SPopAnn . head) [r0]
+simpleDocScanAnn f r0 = simpleDocMapAnn merge pop (SPushAnn . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) (SPopAnn . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) [r0]
   where merge rs@(r:_) x = f r x : rs
         merge []     _ = error "Stack underflow"
         pop   (_:rs) _ = rs

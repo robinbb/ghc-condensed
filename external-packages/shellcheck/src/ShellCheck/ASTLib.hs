@@ -361,7 +361,7 @@ getTrailingUnquotedLiteral :: Token -> Maybe Token
 getTrailingUnquotedLiteral t =
     case t of
         (T_NormalWord _ list@(_:_)) ->
-            from (last list)
+            from (maybe (error "last: empty list") NE.last (NE.nonEmpty list))
         _ -> Nothing
   where
     from t =

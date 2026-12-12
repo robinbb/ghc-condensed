@@ -2,9 +2,10 @@ module IsValidUtf8 (testSuite) where
 
 import Data.Eq ((==))
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (cycle, filter, foldr, init, map, replicate, take, (++))
+import Data.List (cycle, filter, foldr, map, replicate, take, (++))
+import qualified Data.List.NonEmpty as NE
 import Data.Bool (Bool, not, otherwise)
 import Data.Char (Char)
 import Data.Function (($), (.))
@@ -115,7 +116,7 @@ genBadBlock = do
 
 shrinkBadBlock :: BadBlock -> [BadBlock]
 shrinkBadBlock (BadBlock bs) = BadBlock <$> do
-  let asList = init . toList $ bs
+  let asList = maybe (error "init: empty list") NE.init (NE.nonEmpty (toList bs))
   init' <- fromList <$> traverse shrink asList
   guard (B.length init' == 127)
   pure . B.append init' . B.singleton $ 216

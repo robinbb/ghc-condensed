@@ -8,13 +8,14 @@ import Data.Ratio
 import RandomFix
 import LinearAlgebra
 import Types
+import qualified Data.List.NonEmpty as NE
 
 simulate :: Circuit -> Seed -> Time -> Time -> Temperature -> RBC -> [(Time, Output)]
 simulate circuit seed dt end_time temp rbc	= select trace
   where
   	select					= takeWhile (\(t, _) -> t <= end_time) . map (\(t, s, o, r) -> (t, o))
 	trace					= (concat . iterate step) ((tunnel . correct . solve . sources) (0, initial', initial', randoms))
-	step					= tunnel . correct . solve . sources . integrate . last
+	step					= tunnel . correct . solve . sources . integrate . (maybe (error "last: empty list") NE.last . NE.nonEmpty)
 	randoms					= map ((/ (2 ^ 30)) . fromInteger) (random (0, 2 ^ 30 - 1) seed)
 
 	e					= 1.6021773e-19
@@ -68,7 +69,7 @@ simulate circuit seed dt end_time temp rbc	= select trace
 					| otherwise	= dt' * (-de) / (e2 * circa r * (1 - exp(de / kT)))
 		no_negative p				= if p < 0 then 0 else p
 		limit_total ps				= let total = sum ps in if total > 1 then map (/ total) ps else ps
-		cumulative_probabilities		= tail (scanl (+) 0 probabilities)
+		cumulative_probabilities		= maybe (error "tail: empty list") NE.tail (NE.nonEmpty (scanl (+) 0 probabilities))
 
 		select []				= [(t, s, o, r')]
 		select ((p', s') : zs)	| p < p'	= [(t, s, o, r'), (correct . solve) (t, s', o, r')]

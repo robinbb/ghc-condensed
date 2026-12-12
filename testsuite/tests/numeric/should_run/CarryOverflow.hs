@@ -1,7 +1,7 @@
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
 
-import Prelude (fromInteger)
-import Data.List (all, concatMap, drop, iterate, length, map, tail, take,
+import Prelude (fromInteger, maybe)
+import Data.List (all, concatMap, drop, iterate, length, map, take,
                   takeWhile, zipWith, (++))
 import Data.Bool ((&&), (||))
 import Data.Function (($), (.))
@@ -33,7 +33,7 @@ testWords = map NE.head . NE.group . sort $
   where trailingOnes = takeWhile (/= 0) $ iterate (`div` 2) $ maxBound
         -- What would a Haskell program be without some Fibonacci numbers?
         randoms = take 40 $ drop 100 fibs
-        fibs = 0 : 1 : zipWith (+) fibs (tail fibs)
+        fibs = 0 : 1 : zipWith (+) fibs (maybe (error "tail: empty list") NE.tail (NE.nonEmpty fibs))
 
 
 wordSizeInBits :: Int

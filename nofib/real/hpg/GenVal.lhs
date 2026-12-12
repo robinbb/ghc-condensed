@@ -23,9 +23,9 @@ expressions (see section~\ref{exp.lambda}).
 >     gen_vals, gen_id_val
 >     ) where
 
-> import Prelude (fromInteger)
+> import Prelude (fromInteger, maybe)
 > import Prelude (error)
-> import Data.List (head, last, length, map, take, zip, zipWith, (!!))
+> import Data.List (length, map, take, zip, zipWith, (!!))
 > import Data.Tuple (fst)
 > import Data.Bool (Bool(False, True), otherwise)
 > import Data.Function ((.))
@@ -37,6 +37,7 @@ expressions (see section~\ref{exp.lambda}).
 > import Config
 > import Types
 > import Env
+> import qualified Data.List.NonEmpty as NE
 
 \end{haskell}
 
@@ -61,7 +62,7 @@ of depth $\leq$ \prog{dp}.
 
 > gen_val :: Type_name -> Int -> Vcont -> Cont
 > gen_val tn dp vc
->     | dp <= one =  get_type tn (\t -> vc (Tagged_val (fst (head t)) []))
+>     | dp <= one =  get_type tn (\t -> vc (Tagged_val (fst (maybe (error "head: empty list") NE.head (NE.nonEmpty t))) []))
 >     | otherwise =  get_type tn tc
 >                    where
 >                    tc t  =  upto (length t - one) nc
@@ -95,7 +96,7 @@ of depth $\leq$ \prog{dp}.
 >                              vrng     =  take (r+one) (vrange (v,v'))
 >                              v''      =  case vrng of
 >                                              []    -> v'
->                                              (_:_) -> last vrng
+>                                              (_:_) -> maybe (error "last: empty list") NE.last (NE.nonEmpty vrng)
 >                          in
 >                              cmap (rep (length vrng)
 >                                   (gen_id_val (dp-one) id')) vsc')

@@ -8,9 +8,9 @@ module Data.Text.Lazy.Builder.Scientific
 
 import Data.Eq ((==))
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, maybe)
 
-import Data.List (init, map, null, replicate, reverse, splitAt, (++))
+import Data.List (map, null, replicate, reverse, splitAt, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise, (||))
 import Data.Function (($))
@@ -29,6 +29,7 @@ import Data.Text.Lazy.Builder       (Builder, singleton, fromText)
 import Data.Text.Lazy.Builder.Int   (decimal)
 import qualified Data.Text as T     (replicate)
 import Utils (roundTo, i2d)
+import qualified Data.List.NonEmpty as NE
 
 -- | A @Text@ @Builder@ which renders a scientific number to full
 -- precision, using standard decimal notation for arguments whose
@@ -68,7 +69,7 @@ formatScientificBuilder fmt decs scntfc
          [0] -> "0." <> fromText (T.replicate dec' "0") <> "e0"
          _ ->
           let (ei,is') = roundTo (dec'+1) is
-          in case map i2d (if ei > 0 then init is' else is') of
+          in case map i2d (if ei > 0 then maybe (error "init: empty list") NE.init (NE.nonEmpty is') else is') of
                [] -> mempty
                d:ds' -> singleton d <> singleton '.' <> fromString ds' <> singleton 'e' <> decimal (e-1+ei)
      Fixed ->

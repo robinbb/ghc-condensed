@@ -28,6 +28,7 @@ module Data.Algorithm.Diff
 import Prelude hiding (pi)
 import Data.Array (listArray, (!))
 import Data.Bifunctor
+import qualified Data.List.NonEmpty as NE
 
 data DI = F | S deriving (Show, Eq)
 
@@ -84,7 +85,7 @@ addsnake cd dl
     where pi = poi dl; pj = poj dl
 
 lcs :: (a -> b -> Bool) -> [a] -> [b] -> [DI]
-lcs eq as bs = path . head . dropWhile (\dl -> poi dl /= lena || poj dl /= lenb) .
+lcs eq as bs = path . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . dropWhile (\dl -> poi dl /= lena || poj dl /= lenb) .
             concat . iterate (dstep cd) . (:[]) . addsnake cd $
             DL {poi=0,poj=0,path=[]}
             where cd = canDiag eq as bs lena lenb

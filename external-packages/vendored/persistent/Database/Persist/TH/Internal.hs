@@ -2749,7 +2749,7 @@ mkUniqueKeyInstances mps entDef = do
 
     singleUniqueKey :: Q [Dec]
     singleUniqueKey = do
-        expr <- [e|head . persistUniqueKeys|]
+        expr <- [e|(maybe (error "head: empty list") NEL.head . NEL.nonEmpty) . persistUniqueKeys|]
         let
             impl = [FunD onlyUniquePName [Clause [] (NormalB expr) []]]
         cxt <- withPersistStoreWriteCxt

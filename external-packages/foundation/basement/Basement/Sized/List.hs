@@ -67,6 +67,7 @@ module Basement.Sized.List
 
 import           Data.Proxy
 import qualified Data.List
+import qualified Data.List.NonEmpty as NE
 import           Basement.Compat.Base
 import           Basement.Compat.CallStack
 import           Basement.Compat.Natural
@@ -149,7 +150,7 @@ cons a (ListN l) = ListN (a : l)
 
 -- | Decompose a list into its first elements and the last.
 unsnoc :: (1 <= n) => ListN n a -> (ListN (n-1) a, a)
-unsnoc (ListN l) = (ListN $ Data.List.init l, Data.List.last l)
+unsnoc (ListN l) = maybe (error "unsnoc: empty list") (\ne -> (ListN (NE.init ne), NE.last ne)) (NE.nonEmpty l)
 
 -- | append an element to the list
 snoc :: ListN n a -> a -> ListN (n+1) a
@@ -209,7 +210,7 @@ tail _ = impossible
 
 -- | Get the list with the last element missing
 init :: (1 <= n) => ListN n a -> ListN (n-1) a
-init (ListN l) = ListN $ Data.List.init l
+init (ListN l) = ListN $ maybe (error "init: empty list") NE.init (NE.nonEmpty l)
 
 -- | Take m elements from the beggining of the list.
 --

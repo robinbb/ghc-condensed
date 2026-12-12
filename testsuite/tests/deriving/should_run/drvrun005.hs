@@ -2,12 +2,13 @@ module Main where
 
 import Control.Monad ((>>))
 
-import Data.List (head)
 import Data.Tuple (fst)
 import Data.Eq (Eq)
 import Text.Read (Read, read, reads)
 import Text.Show (Show)
 import System.IO (print)
+import qualified Data.List.NonEmpty as NE
+import Prelude (maybe, error)
 
 {-
   If a fixity declaration hasn't been supplied for
@@ -32,5 +33,5 @@ t :: T
 t = read "T1"
 
 main = do
-  print ((fst (head (reads "T1"))) :: T)
+  print ((fst (maybe (error "head: empty list") NE.head (NE.nonEmpty (reads "T1")))) :: T)
   print t

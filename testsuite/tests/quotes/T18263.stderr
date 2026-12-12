@@ -1,1 +1,1 @@
-VarI T18263.x (ForallT [KindedTV a_6989586621679016006 InferredSpec StarT] [AppT (ConT GHC.Internal.Num.Num) (VarT a_6989586621679016006)] (VarT a_6989586621679016006)) Nothing
+VarI T18263.x (ForallT [KindedTV a_6989586621679016003 InferredSpec StarT] [AppT (ConT GHC.Internal.Num.Num) (VarT a_6989586621679016003)] (VarT a_6989586621679016003)) Nothing

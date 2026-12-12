@@ -1,6 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TypeApplications #-}
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import Data.String (fromString)
 import Network.Socks5
 import Network.Socket hiding (recv, close)
@@ -22,7 +23,7 @@ main = do
             (x:_) -> x
     -- socks server is expected to be running on localhost port 1080
     he     <- getHostByName serverName
-    let socksServerAddr = SockAddrInet serverPort (head $ hostAddresses he)
+    let socksServerAddr = SockAddrInet serverPort ((maybe (error "head: empty list") NE.head . NE.nonEmpty) $ hostAddresses he)
 
     example1 socksServerAddr destinationName
     example2 socksServerAddr destinationName

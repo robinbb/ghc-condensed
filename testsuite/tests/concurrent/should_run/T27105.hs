@@ -7,7 +7,7 @@ import Control.Exception
 import System.Exit
 import System.Mem
 import GHC.Arr
-import Prelude hiding (init)
+import Prelude
 
 -- Test thread fairness:
 -- run two cpu-bound threads concurrently for a second,

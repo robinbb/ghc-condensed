@@ -1,6 +1,6 @@
-{-# OPTIONS_GHC -Wno-x-partial #-}
-import Prelude (fromInteger)
-import Data.List (concat, concatMap, head, lines, map, words, (++))
+import Prelude (fromInteger, maybe)
+import Data.List (concat, concatMap, lines, map, words, (++))
+import qualified Data.List.NonEmpty as NE
 import Data.Function (flip, ($), (.))
 import Data.Int (Int)
 import Data.String (String)
@@ -30,7 +30,7 @@ bfs g start = array (bounds (neighbors g)) $ assocList  where
       nbrs = IntSet.fromList (concatMap (neighbors g !) currli)
 
 solve :: [[Int]] -> [Int]
-solve li@(_:edges) = map ((`mod` 2) . (bfs (readGraph li) 1 !) . head) edges
+solve li@(_:edges) = map ((`mod` 2) . (bfs (readGraph li) 1 !) . maybe (error "head: empty list") NE.head . NE.nonEmpty) edges
 solve _ = error "no input?"
 
 parse :: String -> [[Int]]

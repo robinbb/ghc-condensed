@@ -2,7 +2,8 @@
 {-# LANGUAGE ViewPatterns #-}
 
 import Control.Monad (fail, (>>=), (>>))
-import Data.List (head, map, takeWhile, unlines, (++))
+import Data.List (map, takeWhile, unlines, (++))
+import qualified Data.List.NonEmpty as NE
 import Data.Bool (Bool(False))
 import Data.Function (($), (.))
 import Control.Monad (mapM_)
@@ -69,6 +70,6 @@ main = do
       hPrint stderr $ sort (map (ml_hs_file . ms_location) (mgModSummaries nodes))
 
 writeMod :: [String] -> IO ()
-writeMod src@(head -> stripPrefix "module " -> Just (takeWhile (/=' ') -> mod))
+writeMod src@(NE.nonEmpty -> Just (NE.head -> stripPrefix "module " -> Just (takeWhile (/=' ') -> mod)))
   = writeFile (mod++".hs") $ unlines src
 writeMod _ = error "writeMod: not a module"

@@ -52,6 +52,7 @@ import qualified Language.Haskell.TH.Syntax as TH
 
 import Utils.Strictness (Bot(..), Func2, applyFunc2)
 import Utils.QuickCheckClasses (testLaws)
+import qualified Data.List.NonEmpty as NE
 
 main :: IO ()
 main = defaultMain $ testGroup "seq-properties"
@@ -714,7 +715,7 @@ prop_unstableSortBy xs =
 prop_unstableSortOn :: Fun A OrdB -> Seq A -> Property
 prop_unstableSortOn f xs =
   valid xs' .&&.
-  conjoin (Data.List.zipWith ((<=) `on` applyFun f) xsl' (tail xsl'))
+  conjoin (Data.List.zipWith ((<=) `on` applyFun f) xsl' (maybe (error "tail: empty list") NE.tail (NE.nonEmpty xsl')))
   where
     xs' = unstableSortOn (applyFun f) xs
     xsl' = toList xs'

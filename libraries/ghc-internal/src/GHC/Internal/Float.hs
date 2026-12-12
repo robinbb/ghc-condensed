@@ -16,7 +16,6 @@
 {-# OPTIONS_HADDOCK not-home #-}
 
 -- For init in formatRealFloatAlt
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 -----------------------------------------------------------------------------
 -- |
@@ -1091,7 +1090,7 @@ formatRealFloatAlt fmt decs alt x
           _ ->
            let
              (ei,is') = roundTo base 1 is
-             n = (\case { n':_ -> n'; _ -> errorWithoutStackTrace "n: unexpected value" }) $ map intToDigit (if ei > 0 then init is' else is')
+             n = (\case { n':_ -> n'; _ -> errorWithoutStackTrace "n: unexpected value" }) $ map intToDigit (if ei > 0 then dropLast is' else is')
            in n : 'e' : show (e-1+ei)
        Just dec ->
         let dec' = max dec 1 in
@@ -1100,7 +1099,7 @@ formatRealFloatAlt fmt decs alt x
          _ ->
           let
            (ei,is') = roundTo base (dec'+1) is
-           (d, ds') = (\case { (d':ds'') -> (d', ds''); _ -> errorWithoutStackTrace "doFmt: unexpected value" }) $ map intToDigit (if ei > 0 then init is' else is')
+           (d, ds') = (\case { (d':ds'') -> (d', ds''); _ -> errorWithoutStackTrace "doFmt: unexpected value" }) $ map intToDigit (if ei > 0 then dropLast is' else is')
           in
           d:'.':ds' ++ 'e':show (e-1+ei)
      FFFixed ->
@@ -1132,6 +1131,14 @@ formatRealFloatAlt fmt decs alt x
          in
          d : (if null ds' && not alt then "" else '.':ds')
 
+
+-- | The digits but the last one, for the carry case of 'roundTo', which
+-- always has a digit to drop. This base has no partial list functions, and
+-- this module sits below "GHC.Internal.Data.List.NonEmpty", so the match
+-- is written out, total.
+dropLast :: [a] -> [a]
+dropLast (x:xs@(_:_)) = x : dropLast xs
+dropLast _ = []
 
 roundTo :: Int -> Int -> [Int] -> (Int,[Int])
 roundTo base d is =

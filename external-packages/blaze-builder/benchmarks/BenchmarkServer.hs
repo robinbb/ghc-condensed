@@ -6,6 +6,7 @@
 module BenchmarkServer where
 
 import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 
 import Prelude hiding (putStrLn)
 
@@ -83,7 +84,7 @@ main = do
         respond s n = do
             input <- S.recv s 1024
             let requestUrl = (S.split (fromIntegral $ ord ' ') input) !! 1
-            case tail (S.split (fromIntegral $ ord '/') requestUrl) of
+            case (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) (S.split (fromIntegral $ ord '/') requestUrl) of
                 ["lbs"]     -> sendBuilderLBS s         $ response n
                 ["lbs-vec"] -> sendVectoredBuilderLBS s $ response n
                 ["bs-io"]   -> sendBuilderBSIO   s      $ response n

@@ -292,6 +292,8 @@ import GHC.Types.Basic
 import Data.Maybe
 import qualified Data.Map as M
 import qualified Data.ByteString.Char8 as BS8
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 }
 
 %expect 0
@@ -1007,7 +1009,7 @@ mkMachOp :: (Width -> MachOp) -> [CmmParse CmmExpr] -> CmmParse CmmExpr
 mkMachOp fn args = do
   platform <- getPlatform
   arg_exprs <- sequence args
-  return (CmmMachOp (fn (typeWidth (cmmExprType platform (head arg_exprs)))) arg_exprs)
+  return (CmmMachOp (fn (typeWidth (cmmExprType platform (NE.head (expectNonEmpty arg_exprs))))) arg_exprs)
 
 getLit :: CmmExpr -> CmmLit
 getLit (CmmLit l) = l
@@ -1250,11 +1252,12 @@ callishMachOps platform = listToUFM $
 
     memcpyLikeTweakArgs :: (Int -> CallishMachOp) -> [CmmExpr] -> (CallishMachOp, [CmmExpr])
     memcpyLikeTweakArgs op [] = pgmError "memcpy-like function requires at least one argument"
-    memcpyLikeTweakArgs op args@(_:_) =
+    memcpyLikeTweakArgs op (arg0:args) =
         (op align, args')
       where
-        args' = init args
-        align = case last args of
+        ne = arg0 NE.:| args
+        args' = NE.init ne
+        align = case NE.last ne of
           CmmLit (CmmInt alignInteger _) -> fromInteger alignInteger
           e -> pgmErrorDoc "Non-constant alignment in memcpy-like function:" (pdoc platform e)
         -- The alignment of memcpy-ish operations must be a

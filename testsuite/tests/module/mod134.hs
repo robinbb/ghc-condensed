@@ -1,9 +1,9 @@
 -- Test that 'hiding' hides the qualified name too
 
 module Main where
-import Prelude hiding (head)
+import Prelude hiding (length)
 
-main  = do print (Prelude.head [0..])
-           head
+main  = do print (Prelude.length "ab")
+           length
 
-head = print "head"
+length = print "length"

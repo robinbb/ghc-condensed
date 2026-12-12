@@ -172,9 +172,7 @@ import Data.Traversable
 import Numeric.Natural (Natural)
 import System.Random (StdGen, newStdGen, uniformR)
 import Prelude hiding
-    ( head
-    , last
-    , null
+    ( null
     , length
     , and
     , or

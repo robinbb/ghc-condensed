@@ -2,13 +2,13 @@
 {-# LANGUAGE MagicHash           #-}
 {-# LANGUAGE TypeApplications    #-}
 {-# LANGUAGE UnboxedTuples       #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 module Regressions (tests) where
 
 import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, negate)
+import qualified Data.List.NonEmpty as NE
+import Prelude (fromInteger, negate, maybe)
 
-import Data.List (head, length, repeat, zip, (++))
+import Data.List (length, repeat, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool, otherwise)
 import Data.Function (($), (.))
@@ -103,7 +103,7 @@ dropAt i (l:ls) | i == 0    = ls
 propEqAfterDelete :: Keys -> Bool
 propEqAfterDelete (Keys keys) =
   let keyMap = mapFromKeys keys
-      k      = head keys
+      k      = (maybe (error "head: empty list") NE.head . NE.nonEmpty) keys
   in  HMS.delete k keyMap == mapFromKeys (delete k keys)
 
 mapFromKeys :: [Int] -> HMS.HashMap Int ()

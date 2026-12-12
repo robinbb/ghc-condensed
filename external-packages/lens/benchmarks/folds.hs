@@ -5,7 +5,7 @@ module Main (main) where
 import Control.Monad (fail, (>>=), (>>))
 import Prelude (fromInteger, fromRational, negate)
 
-import Data.List (all, last, map, null, (++))
+import Data.List (all, map, null, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either)
 import Data.Bool (Bool, not, (&&))

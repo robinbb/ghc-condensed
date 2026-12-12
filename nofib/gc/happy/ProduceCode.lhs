@@ -24,6 +24,7 @@ The code generator.
 > import Data.Array.Unboxed ( UArray )
 > import Data.Array.MArray
 > import Data.Array.IArray
+> import qualified Data.List.NonEmpty as NE
 
 %-----------------------------------------------------------------------------
 Produce the complete output file.
@@ -771,7 +772,7 @@ compatibility) is not passed the current token.
 >             (False,Just _) -> error "attribute grammars not supported for non-monadic parsers with %lexer"
 >             (False,Nothing)-> \(name,_,_,_) -> regularAE name
 >
->       defaultAttr = fst (head attributes)
+>       defaultAttr = fst (maybe (error "head: empty list") NE.head (NE.nonEmpty attributes))
 >
 >       monadAndLexerAE name
 >         = str name . str " = "
@@ -947,7 +948,7 @@ See notes under "Action Tables" above for some subtleties in this function.
 >		    state,
 >		    actionVal default_act,
 >		    if null acts'' then 0
->			 else fst (last acts'') - fst (head acts''),
+>			 else fst (maybe (error "last: empty list") NE.last (NE.nonEmpty acts'')) - fst (maybe (error "head: empty list") NE.head (NE.nonEmpty acts'')),
 >		    length acts'',
 >		    acts'')
 >		 | (state, acts) <- assocs action,
@@ -972,7 +973,7 @@ See notes under "Action Tables" above for some subtleties in this function.
 >	 gotos = [ (GotoEntry,
 >		    state, 0,
 >		    if null goto_vals then 0
->			 else fst (last goto_vals) - fst (head goto_vals),
+>			 else fst (maybe (error "last: empty list") NE.last (NE.nonEmpty goto_vals)) - fst (maybe (error "head: empty list") NE.head (NE.nonEmpty goto_vals)),
 >		    length goto_vals,
 >		    goto_vals
 >		   )

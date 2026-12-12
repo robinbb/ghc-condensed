@@ -28,7 +28,8 @@ module Utility.Path (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
+import qualified Data.List.NonEmpty as NE
+import Prelude (fromInteger, error)
 
 import Data.Tuple (fst)
 import Data.Bool (Bool(False), not, otherwise, (&&), (||))
@@ -98,7 +99,7 @@ upFrom :: OsPath -> Maybe OsPath
 upFrom dir
 	| length dirs < 2 = Nothing
 	| otherwise = Just $ joinDrive drive $
-		OS.intercalate (OS.singleton pathSeparator) $ init dirs
+		OS.intercalate (OS.singleton pathSeparator) $ maybe (error "init: empty list") NE.init (NE.nonEmpty dirs)
   where
 	-- on Unix, the drive will be "/" when the dir is absolute,
 	-- otherwise ""

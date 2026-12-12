@@ -1,5 +1,6 @@
 {-# LANGUAGE CPP #-}
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import Test.Cabal.Prelude
 
 import Distribution.Version
@@ -15,7 +16,7 @@ main = setupAndCabalTest $ do
     assertOutputDoesNotContain "unknown section type"
         =<< setup' "configure" ["--enable-benchmarks"]
     lbi <- getLocalBuildInfoM
-    let gotBenchmark = head $ benchmarks (localPkgDescr lbi)
+    let gotBenchmark = (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ benchmarks (localPkgDescr lbi)
     assertEqual "benchmarkName"
                 (mkUnqualComponentName "dummy")
                 (benchmarkName gotBenchmark)

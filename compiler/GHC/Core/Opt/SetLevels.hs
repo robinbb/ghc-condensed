@@ -129,6 +129,7 @@ import GHC.Utils.Outputable
 import GHC.Utils.Panic
 
 import Data.Maybe
+import qualified Data.List.NonEmpty as NE
 
 {-
 ************************************************************************
@@ -1382,7 +1383,7 @@ lvlBind env (AnnRec pairs)
 
   where
     (bndrs,rhss) = unzip pairs
-    is_join  = isJoinId (head bndrs)
+    is_join  = isJoinId (NE.head (expectNonEmpty bndrs))
                 -- bndrs is always non-empty and if one is a join they all are
                 -- Both are checked by Lint
     is_fun   = all isFunction rhss

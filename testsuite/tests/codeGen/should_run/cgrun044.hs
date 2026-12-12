@@ -3,9 +3,9 @@
 module Main(main) where
 
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational, negate, maybe, error)
 
-import Data.List (head, map, take, unlines, zipWith, (++))
+import Data.List (map, take, unlines, zipWith, (++))
 import Data.Bool (otherwise, (&&))
 import Data.Function (id, ($))
 import Control.Monad (sequence, sequence_)
@@ -24,6 +24,7 @@ import Control.Monad.ST
 import Data.Word
 import Data.Array.Unsafe ( castSTUArray )
 import Data.Array.ST
+import qualified Data.List.NonEmpty as NE
 
 #include "ghcconfig.h"
 
@@ -189,7 +190,7 @@ doubleOrFloat ls
  | (floatDigits atType) == (floatDigits (0::Float))  = "Float"
  | otherwise = "unknown RealFloat type"
  where
-   atType = undefined `asTypeOf` (head ls)
+   atType = undefined `asTypeOf` (maybe (error "head: empty list") NE.head (NE.nonEmpty ls))
 
 -- make a double from a list of 8 bytes
 -- (caller deals with byte ordering.)

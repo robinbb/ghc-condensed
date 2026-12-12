@@ -66,6 +66,8 @@ import GHC.Utils.Outputable
 import GHC.Utils.Panic
 import GHC.Utils.Encoding
 import Language.Haskell.Syntax.Text
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 dsJsFExport
   :: Id                 -- Either the exported Id,
@@ -90,7 +92,7 @@ dsJsFExport fn_id co ext_name cconv isDyn = do
        -- We must use tcSplits here, because we want to see
        -- the (IO t) in the corner of the type!
        (fe_arg_tys, m_fn_id) = case isDyn of
-         ExportIsDynamic -> (tail fe_arg_tys', Nothing)
+         ExportIsDynamic -> (NE.tail (expectNonEmpty fe_arg_tys'), Nothing)
          ExportIsStatic  -> (fe_arg_tys', Just fn_id)
 
        -- Look at the result type of the exported function, orig_res_ty
@@ -481,7 +483,7 @@ boxJsResult result_ty
         ; (ccall_res_ty, the_alt) <- mk_alt return_result res
 
         ; state_id <- newSysLocalMDs realWorldStatePrimTy
-        ; let io_data_con = head (tyConDataCons io_tycon)
+        ; let io_data_con = NE.head (expectNonEmpty (tyConDataCons io_tycon))
               toIOCon     = dataConWrapId io_data_con
 
               wrap the_call =

@@ -11,9 +11,10 @@ module Hledger.Cli.Commands.Rewrite (
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
+import qualified Data.List.NonEmpty as NE
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (concatMap, drop, foldl', init, last, lookup, map, null,
+import Data.List (concatMap, drop, foldl', lookup, map, null,
                   take, unwords, zip)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Right), either)
@@ -162,7 +163,7 @@ diffTxn j t t' = case tsourcepos t of
                | otherwise = []
         changed = T.lines $ showTransaction t'
         changed' | null changed = changed
-                 | T.null $ last changed = init changed
+                 | T.null $ (maybe (error "last: empty list") NE.last . NE.nonEmpty) changed = (maybe (error "init: empty list") NE.init . NE.nonEmpty) changed
                  | otherwise = changed
 
 data DiffLine a = Del a | Add a | Ctx a

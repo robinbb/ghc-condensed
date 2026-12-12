@@ -54,9 +54,10 @@ module Lens.Micro.Internal
 where
 
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
+import qualified Data.List.NonEmpty as NE
 
-import Data.List (init, last, (++))
+import Data.List ((++))
 import Data.Maybe (Maybe)
 import Data.Either (Either(Left, Right))
 import Data.Tuple (uncurry)
@@ -383,7 +384,7 @@ class Snoc s t a b | s -> a, t -> b, s b -> t, t a -> s where
 
 instance Snoc [a] [b] a b where
   _Snoc _ [] = pure []
-  _Snoc f xs = (\(as,a) -> as ++ [a]) <$> f (init xs, last xs)
+  _Snoc f xs = (\(as,a) -> as ++ [a]) <$> f (maybe (error "init: empty list") NE.init (NE.nonEmpty xs), maybe (error "last: empty list") NE.last (NE.nonEmpty xs))
   {-# INLINE _Snoc #-}
 
 class Strict lazy strict | lazy -> strict, strict -> lazy where

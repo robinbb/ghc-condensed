@@ -1,8 +1,8 @@
 module Main (main) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (init, map, tail, take, (++))
+import Data.List (map, take, (++))
 import Data.Bool (Bool, not, otherwise)
 import Data.Function (($), (.))
 import Control.Monad (Monad(return))
@@ -37,7 +37,7 @@ nonEmptyInits1 = map NEL.toList . NEL.toList . NEL.inits1
 -- inits1 should be the same as inits on nonempty lists, except that the first
 -- element should not be included
 alternativeInits1 :: NonEmpty a -> [[a]]
-alternativeInits1 = tail . List.inits . NEL.toList
+alternativeInits1 = (maybe (error "tail: empty list") NEL.tail . NEL.nonEmpty) . List.inits . NEL.toList
 
 nonEmptyTails1 :: NonEmpty a -> [[a]]
 nonEmptyTails1 = map NEL.toList . NEL.toList . NEL.tails1
@@ -45,7 +45,7 @@ nonEmptyTails1 = map NEL.toList . NEL.toList . NEL.tails1
 -- tails1 should be the same as tails on nonempty lists, except that the last
 -- element should not be included
 alternativeTails1 :: NonEmpty a -> [[a]]
-alternativeTails1 = init . List.tails . NEL.toList
+alternativeTails1 = (maybe (error "init: empty list") NEL.init . NEL.nonEmpty) . List.tails . NEL.toList
 
 -- We want inits1 (xs <> undefined) = inits1 xs <> undefined
 -- (there's no similar property for tails1 because that function starts with the

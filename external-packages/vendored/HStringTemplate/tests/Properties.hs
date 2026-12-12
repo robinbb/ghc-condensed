@@ -2,6 +2,7 @@
 
 module Properties where
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import Text.Printf
 import Control.Monad
 import Control.Arrow
@@ -23,7 +24,7 @@ import System.Environment
 main :: IO ()
 main = do
     args <- getArgs
-    let n = if null args then 100 else read (head args)
+    let n = if null args then 100 else read ((maybe (error "head: empty list") NE.head . NE.nonEmpty) args)
     results <- mapM (\ (s, a) -> printf "%-25s: " s >> fmap (\x->(s,x)) a) tests
     mapM print results
     when (not $ all (isSuccess  . snd) results) $ fail "Not all tests passed!"
@@ -99,7 +100,7 @@ prop_attribs (LitString x) i =
           i' = min (abs i) 10
 
 prop_ifelse a b c d =
-    toString (setManyAttrib alist . newSTMP $ "$if(a)$a$elseif(b)$b$elseif(c)$c$else$$if(d)$d$else$e$endif$$endif$") == (fst . head . filter snd) alist
+    toString (setManyAttrib alist . newSTMP $ "$if(a)$a$elseif(b)$b$elseif(c)$c$else$$if(d)$d$else$e$endif$$endif$") == (fst . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . filter snd) alist
         where alist = [("a",a),("b",b),("c",c),("d",d),("e",True)]
 
 prop_simpleGroup (LitString x) (LitString y) (LitString z) (LitString t) =

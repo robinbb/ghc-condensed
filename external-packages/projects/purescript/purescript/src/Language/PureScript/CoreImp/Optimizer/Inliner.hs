@@ -28,6 +28,8 @@ import Language.PureScript.CoreImp.Optimizer.Common (pattern Ref, applyAll, isRe
 import Language.PureScript.AST (SourceSpan(..))
 import Language.PureScript.Constants.Libs qualified as C
 import Language.PureScript.Constants.Prim qualified as C
+import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 
 -- TODO: Potential bug:
 -- Shouldn't just inline this case: { var x = 0; x.toFixed(10); }
@@ -60,8 +62,8 @@ unThunk = everywhere convert
   convert :: AST -> AST
   convert (Block ss []) = Block ss []
   convert (Block ss jss) =
-    case last jss of
-      Return _ (App _ (Function _ Nothing [] (Block _ body)) []) -> Block ss $ init jss ++ body
+    case maybe (error "last: empty list") NE.last (NE.nonEmpty jss) of
+      Return _ (App _ (Function _ Nothing [] (Block _ body)) []) -> Block ss $ maybe (error "init: empty list") NE.init (NE.nonEmpty jss) ++ body
       _ -> Block ss jss
   convert js = js
 

@@ -18,9 +18,10 @@ module Hledger.Cli.Commands.Add (
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger)
+import qualified Data.List.NonEmpty as NE
+import Prelude (fromInteger, error)
 
-import Data.List (all, break, drop, dropWhile, elem, filter, init, length,
+import Data.List (all, break, drop, dropWhile, elem, filter, length,
                   map, notElem, null, repeat, take, unlines, zip, (++),
                   (!!))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
@@ -256,7 +257,7 @@ transactionWizard previnput state@AddState{..} stack@(currentStage : _) = case c
             GetAmount _ _ -> False
             GetDescription _ -> False
             _ -> True
-      transactionWizard previnput state{asPostings=init asPostings} (dropWhile notPrevAmountAndNotGetDesc stack)
+      transactionWizard previnput state{asPostings=(maybe (error "init: empty list") NE.init . NE.nonEmpty) asPostings} (dropWhile notPrevAmountAndNotGetDesc stack)
 
   GetAmount txndata account -> amountWizard previnput state >>= \case
     Just (mamt, assertion, (comment, tags, pdate1, pdate2)) -> do

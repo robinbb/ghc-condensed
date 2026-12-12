@@ -32,12 +32,13 @@ module Codec.Binary.UTF8.Generic
   ) where
 
 import Data.Bits
+import qualified Data.List.NonEmpty as NE
 import Data.Int
 import Data.Word
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as L
 import qualified Data.List as List
-import Prelude hiding (take,drop,splitAt,span,break,foldr,foldl,length,lines,null,tail)
+import Prelude hiding (take,drop,splitAt,span,break,foldr,foldl,length,lines,null)
 
 import Codec.Binary.UTF8.String(encode)
 
@@ -84,7 +85,7 @@ instance UTF8Bytes [Word8] Int where
   empty           = []
   null            = List.null
   pack            = id
-  tail            = List.tail
+  tail            = (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)
 
 -- | Converts a Haskell string into a UTF8 encoded bytestring.
 {-# SPECIALIZE fromString :: String -> B.ByteString  #-}

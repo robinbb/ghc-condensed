@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DeriveFunctor #-}
 #if __GLASGOW_HASKELL__ >= 908
-{-# OPTIONS_GHC -fno-warn-x-partial #-}
 #endif
 -----------------------------------------------------------------------------
 -- |
@@ -32,6 +31,7 @@ module Data.Algorithm.Diff
 import Prelude hiding (pi)
 
 import Data.Array
+import qualified Data.List.NonEmpty as NE
 
 data DI = F | S | B deriving (Show, Eq)
 
@@ -74,7 +74,7 @@ addsnake cd dl
     where pi = poi dl; pj = poj dl
 
 lcs :: (a -> a -> Bool) -> [a] -> [a] -> [DI]
-lcs eq as bs = path . head . dropWhile (\dl -> poi dl /= lena || poj dl /= lenb) .
+lcs eq as bs = path . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . dropWhile (\dl -> poi dl /= lena || poj dl /= lenb) .
             concat . iterate (dstep cd) . (:[]) . addsnake cd $
             DL {poi=0,poj=0,path=[]}
             where cd = canDiag eq as bs lena lenb

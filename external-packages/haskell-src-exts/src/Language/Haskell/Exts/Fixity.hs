@@ -48,6 +48,7 @@ import Data.Data hiding (Fixity)
 import Control.Applicative ((<$))
 #endif
 import Prelude hiding (mapM)
+import qualified Data.List.NonEmpty as NE
 
 -- | Operator fixities are represented by their associativity
 --   (left, right or none) and their precedence (0-9).
@@ -191,7 +192,7 @@ infix_  = fixity  assocNone
 fixity :: Assoc () -> Int -> [String] -> [Fixity]
 fixity a p = map (Fixity a p . op)
     where
-        op ('`':xs) = UnQual () $ Ident () $ init xs
+        op ('`':xs) = UnQual () $ Ident () $ maybe (error "init: empty list") NE.init (NE.nonEmpty xs)
         op xs = UnQual () $ Symbol () xs
 
 

@@ -8,6 +8,7 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Char
 import Data.Bits
 import Data.Word
+import qualified Data.List.NonEmpty as NE
 
 {-
 Nasty kludge to create a type Zord64 which is really a Word64 but works
@@ -88,8 +89,8 @@ instance MD5 WordList where
         taken = if l > 511 then 512 else l .&. 511
  len_pad c64 (WordList (ws, l)) = WordList (beginning ++ nextish ++ blanks ++ size, newlen)
   where beginning = if length ws > 0 then start ++ lastone' else []
-        start = init ws
-        lastone = last ws
+        start = maybe (error "init: empty list") NE.init (NE.nonEmpty ws)
+        lastone = maybe (error "last: empty list") NE.last (NE.nonEmpty ws)
         offset = c64 .&. 31
         lastone' = [if offset > 0 then lastone + theone else lastone]
         theone = shiftL (shiftR 128 (fromIntegral $ offset .&. 7))

@@ -74,6 +74,7 @@ import GHC.Data.FastString
 import qualified Data.Bits as Bits
 import Data.Monoid
 import Data.Array
+import qualified Data.List.NonEmpty as NE
 
 -- | Pre-generated functions for fast Apply.
 -- These are bundled with the RTS.
@@ -224,7 +225,7 @@ genApp ctx i args
     , isUnboxable vt
     , ctxIsEvaluated i
     = do
-      let c = head (concatMap typex_expr $ ctxTarget ctx)
+      let c = NE.head (expectNonEmpty (concatMap typex_expr $ ctxTarget ctx))
       is <- varsForId i
       case is of
         [i'] ->
@@ -260,7 +261,7 @@ genApp ctx i args
       as <- concatMapM genArg args
       case as of
         [ai] -> do
-          let t = head (concatMap typex_expr (ctxTarget ctx))
+          let t = NE.head (expectNonEmpty (concatMap typex_expr (ctxTarget ctx)))
               a' = case args of
                 [StgVarArg a'] -> a'
                 _              -> panic "genApp: unexpected arg"

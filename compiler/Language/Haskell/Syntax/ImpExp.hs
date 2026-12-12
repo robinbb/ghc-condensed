@@ -196,7 +196,7 @@ type LIEWrappedName p = XRec p (IEWrappedName p)
 -- import Data.Proxy as T (type ..)
 --                      -- ↑ TypeNamespaceSpecifier
 --
--- {-# WARNING in "x-partial" data Head "don't use this pattern synonym" #-}
+-- {-# WARNING in "x-unsafe" data Head "don't use this pattern synonym" #-}
 --                          -- ↑ DataNamespaceSpecifier
 --
 -- {-# DEPRECATED type D "This type was deprecated" #-}

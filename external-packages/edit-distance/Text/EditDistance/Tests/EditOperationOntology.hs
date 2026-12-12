@@ -2,6 +2,7 @@
 module Text.EditDistance.Tests.EditOperationOntology where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Text.EditDistance.EditCosts
 
@@ -59,18 +60,18 @@ instance EditOperation ExtendedEditOperation where
             transposable = length str > 1
         case op of
             Deletion | non_null -> do
-                let old_ch = last str_l
-                return (init str_l ++ str_r, \ec -> deletionCost ec old_ch)
+                let old_ch = (maybe (error "last: empty list") NE.last . NE.nonEmpty) str_l
+                return ((maybe (error "init: empty list") NE.init . NE.nonEmpty) str_l ++ str_r, \ec -> deletionCost ec old_ch)
             Insertion new_ch | non_null -> do
                 return (str_l ++ new_ch : str_r, \ec -> insertionCost ec new_ch)
             Insertion new_ch | otherwise -> return ([new_ch], \ec -> insertionCost ec new_ch)   -- Need special case because randomR (1, 0) is undefined
             Substitution new_ch | non_null -> do
-                let old_ch = last str_l
-                return (init str_l ++ new_ch : str_r, \ec -> substitutionCost ec old_ch new_ch)
+                let old_ch = (maybe (error "last: empty list") NE.last . NE.nonEmpty) str_l
+                return ((maybe (error "init: empty list") NE.init . NE.nonEmpty) str_l ++ new_ch : str_r, \ec -> substitutionCost ec old_ch new_ch)
             Transposition | transposable -> do                  -- Need transposable rather than non_null because randomR (1, 0) is undefined
-                let backwards_ch = head str_r
-                    forwards_ch = last str_l
-                return (init str_l ++ backwards_ch : forwards_ch : tail str_r, \ec -> transpositionCost ec backwards_ch forwards_ch)
+                let backwards_ch = (maybe (error "head: empty list") NE.head . NE.nonEmpty) str_r
+                    forwards_ch = (maybe (error "last: empty list") NE.last . NE.nonEmpty) str_l
+                return ((maybe (error "init: empty list") NE.init . NE.nonEmpty) str_l ++ backwards_ch : forwards_ch : (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) str_r, \ec -> transpositionCost ec backwards_ch forwards_ch)
             _ -> return (str, const 0)
 
     containsTransposition Transposition = True

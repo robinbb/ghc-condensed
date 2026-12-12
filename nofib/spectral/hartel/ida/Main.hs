@@ -5,6 +5,7 @@ module Main (main) -- ida
 where {
     import System.Environment (getArgs);
     import Control.Monad (replicateM_);
+    import qualified Data.List.NonEmpty as NE;
 --partain: import Fast2haskell;
 #include "Fast2haskell.hs"
     strict_show_i::Int -> [Char];
@@ -120,11 +121,11 @@ data
     f_divide (F_SEARCH a_bound a_depth (F_SPLIT [] a_fixed) a_path)=[];
     f_divide (F_SEARCH a_bound a_depth (F_SPLIT a_movables a_fixed) a_path)=
         let {
-            r_sSQUARE_cur_pos_home=head a_movables;
-            r_movable=tail a_movables;
+            r_sSQUARE_cur_pos_home=maybe (error "head: empty list") NE.head (NE.nonEmpty a_movables);
+            r_movable=maybe (error "tail: empty list") NE.tail (NE.nonEmpty a_movables);
             r_cur_pos=f_sel_1_SQUARE r_sSQUARE_cur_pos_home;
             r_home=f_sel_2_SQUARE r_sSQUARE_cur_pos_home;
-            r_hole=head a_path;
+            r_hole=maybe (error "head: empty list") NE.head (NE.nonEmpty a_path);
             r_sSPLIT_nxt_mov_nxt_fix=f_select_moves r_cur_pos ((++) r_movable a_fixed);
             r_nxt_mov=f_sel_1_SPLIT r_sSPLIT_nxt_mov_nxt_fix;
             r_nxt_fix=f_sel_2_SPLIT r_sSPLIT_nxt_mov_nxt_fix;
@@ -146,8 +147,8 @@ data
             if (((==) :: (Int -> Int -> Bool)) r_depth (0 :: Int))
             then a_search_space
             else
-            if (null (tail r_movable))
-            then (head (f_divide a_search_space))
+            if (null (maybe (error "tail: empty list") NE.tail (NE.nonEmpty r_movable)))
+            then (maybe (error "head: empty list") NE.head (NE.nonEmpty (f_divide a_search_space)))
             else
                 a_search_space;
     f_manh_dist::T_pos -> T_pos -> Int;
@@ -160,7 +161,7 @@ data
     f_goal::Int -> Int -> T_conf;
     f_goal a_size_x a_size_y=
         let {
-            r_home_list=tail r_cart_prod;
+            r_home_list=maybe (error "tail: empty list") NE.tail (NE.nonEmpty r_cart_prod);
             r_cart_prod=[F_POS a_x a_y|a_x<-[(1 :: Int)..a_size_x],a_y<-[(1 :: Int)..a_size_y]]
          } in  F_CONF (F_POS (1 :: Int) (1 :: Int)) (f_map f_dup_square r_home_list);
     f_dup_square a_x=F_SQUARE a_x a_x;
@@ -171,8 +172,8 @@ data
     f_rnd_shift a_hole (F_SPLIT a_movable a_fixed) (a_rnd_1:a_val_list)=
         let {
             r_sLST_sSQUARE_cur_pos_home_rejected=f_rotate (((rem) :: (Int -> Int -> Int)) a_rnd_1 (length a_movable)) a_movable;
-            r_sSQUARE_cur_pos_home=head r_sLST_sSQUARE_cur_pos_home_rejected;
-            r_rejected=tail r_sLST_sSQUARE_cur_pos_home_rejected;
+            r_sSQUARE_cur_pos_home=maybe (error "head: empty list") NE.head (NE.nonEmpty r_sLST_sSQUARE_cur_pos_home_rejected);
+            r_rejected=maybe (error "tail: empty list") NE.tail (NE.nonEmpty r_sLST_sSQUARE_cur_pos_home_rejected);
             r_cur_pos=f_sel_1_SQUARE r_sSQUARE_cur_pos_home;
             r_home=f_sel_2_SQUARE r_sSQUARE_cur_pos_home
          } in  f_rnd_shift r_cur_pos (f_select_moves r_cur_pos ((:) (F_SQUARE a_hole r_home) ((++) a_fixed r_rejected))) a_val_list;
@@ -231,7 +232,7 @@ data
          } in
             if (not (null a_space_list))
             then (f_sandwich'' f_collect (F_SANDWARG (f_par_branch a_cut_off ((:) a_space_1 []) (F_SOLUTION r_cur_opt_space (0 :: Int))) (((-) :: (Int -> Int -> Int))
-                (f_upper_bound a_space_1) a_cut_off)) (F_SANDWARG (f_par_branch a_cut_off a_space_list a_cur_sol) (((-) :: (Int -> Int -> Int)) (f_upper_bound (head a_space_list)) a_cut_off)))
+                (f_upper_bound a_space_1) a_cut_off)) (F_SANDWARG (f_par_branch a_cut_off a_space_list a_cur_sol) (((-) :: (Int -> Int -> Int)) (f_upper_bound (maybe (error "head: empty list") NE.head (NE.nonEmpty a_space_list))) a_cut_off)))
             else
             if (((==) :: (Int -> Int -> Bool)) (f_upper_bound r_new_opt_space) a_cut_off)
             then (F_SOLUTION r_new_opt_space r_nr_partitions)
@@ -377,7 +378,7 @@ data
             if (((==) :: (Int -> Int -> Bool)) (fromEnum a_a) (fromEnum '\o012'))
             then ((:) [] (f_lines a_x))
             else
-                ((:) ((:) a_a (head r_xs)) (tail r_xs));
+                ((:) ((:) a_a (maybe (error "head: empty list") NE.head (NE.nonEmpty r_xs))) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty r_xs)));
     f_ljustify::Int -> [Char] -> [Char];
     f_ljustify a_n a_s=(++) a_s (f_spaces (((-) :: (Int -> Int -> Int)) a_n (length a_s)));
     f_map::(t1 -> t2) -> [t1] -> [t2];
@@ -474,7 +475,7 @@ data
             if (null r_x')
             then []
             else
-                ((:) (f_map head r_x') (f_transpose (f_map tail r_x')));
+                ((:) (f_map (maybe (error "head: empty list") NE.head . NE.nonEmpty) r_x') (f_transpose (f_map (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) r_x')));
     f_until::(t1 -> Bool) -> (t1 -> t1) -> t1 -> t1;
     f_until a_f a_g a_x=
         if (a_f a_x)

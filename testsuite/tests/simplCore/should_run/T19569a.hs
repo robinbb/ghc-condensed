@@ -14,9 +14,9 @@
 module Main (integrate1D, main) where
 
 import Control.Monad (fail, (>>=))
-import Prelude (fromInteger, fromRational)
+import Prelude (fromInteger, fromRational, maybe, error)
 
-import Data.List (head, map, sum, tail, take, zipWith, (!!))
+import Data.List (map, sum, take, zipWith, (!!))
 import Data.Function (($))
 import Text.Read (read)
 import Text.Show (Show(show))
@@ -24,6 +24,7 @@ import System.IO (putStrLn)
 import Prelude (Double, Fractional((/)), Num((*), (+), (-)), seq, (^))
 
 import System.Environment
+import qualified Data.List.NonEmpty as NE
 
 integrate1D :: Double -> Double -> (Double->Double) -> Double
 integrate1D l u f =
@@ -48,11 +49,11 @@ zark u v = integrate2D 0.0 u 0.0 v (\x->(\y->x*y))
 -- type signature required for compilers lacking the monomorphism restriction
 ints = [1.0..] :: [Double]
 zarks = zipWith zark ints (map (2.0*) ints)
-rtotals = head zarks : zipWith (+) (tail zarks) rtotals
+rtotals = maybe (error "head: empty list") NE.head (NE.nonEmpty zarks) : zipWith (+) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty zarks)) rtotals
 rtotal n = rtotals!!n
 
 is = map (^4) ints
-itotals = head is : zipWith (+) (tail is) itotals
+itotals = maybe (error "head: empty list") NE.head (NE.nonEmpty is) : zipWith (+) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty is)) itotals
 itotal n = itotals!!n
 
 es = map (^2) (zipWith (-) rtotals itotals)

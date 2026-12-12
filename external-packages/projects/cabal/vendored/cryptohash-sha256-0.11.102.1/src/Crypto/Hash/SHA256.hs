@@ -102,7 +102,7 @@ import           Foreign.C.Types
 import           Foreign.ForeignPtr       (withForeignPtr)
 import           Foreign.Marshal.Alloc
 import           Foreign.Ptr
-import           Prelude                  hiding (init)
+import           Prelude
 import           System.IO.Unsafe         (unsafeDupablePerformIO)
 
 import           Compat                   (constructBS)

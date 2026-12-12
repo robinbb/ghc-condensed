@@ -70,6 +70,7 @@ import Data.Int
 import Data.List.NonEmpty (NonEmpty(..))
 import Data.Word
 import GHC.Real ( Ratio(..), numerator, denominator )
+import GHC.Utils.Misc (expectNonEmpty)
 
 {-
 ************************************************************************
@@ -221,7 +222,7 @@ dsFractionalLitToRational fl@FL{ fl_signi = signi, fl_exp = exp, fl_exp_base = b
         (ratio_data_con, integer_ty)
             = case tcSplitTyConApp ty of
                     (tycon, [i_ty]) -> assert (isIntegerTy i_ty && tycon `hasKey` ratioTyConKey)
-                                       (head (tyConDataCons tycon), i_ty)
+                                       (NEL.head (expectNonEmpty (tyConDataCons tycon)), i_ty)
                     x -> pprPanic "dsLit" (ppr x)
     return $! (mkCoreConApps ratio_data_con [Type integer_ty, num, denom])
   -- Large rationals will be computed at runtime.

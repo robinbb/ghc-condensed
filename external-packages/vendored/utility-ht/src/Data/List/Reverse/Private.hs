@@ -4,6 +4,7 @@ import qualified Data.List.Key.Private as Key
 import Data.List.HT (segmentAfter, viewR, groupBy)
 
 import Prelude hiding (dropWhile, takeWhile)
+import qualified Data.List.NonEmpty as NE
 
 
 -- $setup
@@ -17,14 +18,14 @@ prop> forAllPredicates $ \p xs -> dropWhile p xs == Rev.dropWhile p xs
 -}
 dropWhile :: (a -> Bool) -> [a] -> [a]
 dropWhile p =
-   concat . init . segmentAfter (not . p)
+   concat . (maybe (error "init: empty list") NE.init . NE.nonEmpty) . segmentAfter (not . p)
 
 {- |
 prop> forAllPredicates $ \p xs -> takeWhile0 p xs == Rev.takeWhile p xs
 -}
 takeWhile0 :: (a -> Bool) -> [a] -> [a]
 takeWhile0 p =
-   last . segmentAfter (not . p)
+   (maybe (error "last: empty list") NE.last . NE.nonEmpty) . segmentAfter (not . p)
 
 {- |
 Doesn't seem to be superior to the naive implementation.

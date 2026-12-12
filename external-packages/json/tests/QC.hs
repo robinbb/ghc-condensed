@@ -2,6 +2,7 @@
 module Main where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Text.JSON
 
@@ -40,7 +41,7 @@ main :: IO ()
 main = do
     hSetBuffering stdout NoBuffering
     s <- getArgs
-    let n = if null s then 100 else read (head s)
+    let n = if null s then 100 else read ((maybe (error "head: empty list") NE.head . NE.nonEmpty) s)
         k = doIt n
 
     k basics

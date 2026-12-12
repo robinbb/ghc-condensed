@@ -1,5 +1,6 @@
 module DetMachineToHaskell(dfaToHaskell,CaseOf(..),OutputFun(..)) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import PPrint
 import Spec.HaskellChars
 import Language.Haskell.Lexer.Tokens
@@ -124,7 +125,7 @@ oedgesToHaskell' as is oedges0 =
   where
     -- On ambiguities, make a choice by comparing token classes:
     oedges = sort oedges0
-    oedge = last oedges -- give priority to later tokens in the token data type
+    oedge = (maybe (error "last: empty list") NE.last . NE.nonEmpty) oedges -- give priority to later tokens in the token data type
     msg = "Machine is nondeterministic: "++show oedges
 oedgeToHaskell as is (os,st) =
 -- "(" ! show os ! "," & "reverse" & "as" ! ")" & ":"&state st & show "" & is

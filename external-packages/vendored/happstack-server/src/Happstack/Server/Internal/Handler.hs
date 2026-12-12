@@ -16,7 +16,7 @@ import Data.List(elemIndex)
 import Data.Char(toLower)
 import Data.Maybe ( fromMaybe, fromJust, isJust, isNothing )
 import Data.Time      (UTCTime)
-import Prelude hiding (last)
+import Prelude
 import qualified Data.ByteString.Char8 as P
 import qualified Data.ByteString.Char8 as B
 import qualified Data.ByteString.Lazy.Char8 as L
@@ -39,6 +39,7 @@ import Numeric
 import System.Directory (removeFile)
 import System.IO
 import System.IO.Error (isDoesNotExistError)
+import qualified Data.List.NonEmpty as NE
 
 request :: TimeoutIO -> Maybe (LogAccess UTCTime) -> Host -> (Request -> IO Response) -> IO ()
 request timeoutIO mlog host handler =
@@ -172,9 +173,9 @@ consumeChunksImpl str
                       in ([(0,L.empty)],tr',rest'')
     | otherwise = ((chunkLen,body):crest,tr,rest2)
     where
-      line1 = head $ lazylines str
+      line1 = maybe (error "head: empty list") NE.head (NE.nonEmpty (lazylines str))
       lenLine1 = (L.length line1) + 1 -- endchar
-      chunkLen = (fst $ head $ readHex $ L.unpack line1)
+      chunkLen = (fst $ maybe (error "head: empty list") NE.head (NE.nonEmpty (readHex $ L.unpack line1)))
       len = chunkLen + lenLine1 + 2
       -- Each frame on the wire is "<hex-size>\r\n<body-bytes>\r\n". Skip the size-line and
       -- take exactly chunkLen bytes so the trailing CRLF stays out of the decoded body.
@@ -184,7 +185,7 @@ consumeChunksImpl str
       getTrailer s = L.splitAt index s
           where index | crlfLC `L.isPrefixOf` s = 2
                       | otherwise = let iscrlf = L.zipWith (\a b -> a == '\r' && b == '\n') s . L.tail $ s
-                                        i = case elemIndex True $ zipWith (&&) iscrlf (tail (tail iscrlf)) of { Just i -> i; _ -> error "getTrailer: unexpected value" }
+                                        i = case elemIndex True $ zipWith (&&) iscrlf (maybe (error "tail: empty list") NE.tail (NE.nonEmpty (maybe (error "tail: empty list") NE.tail (NE.nonEmpty iscrlf)))) of { Just i -> i; _ -> error "getTrailer: unexpected value" }
                                     in fromIntegral $ i+4
 
 crlfLC :: L.ByteString

@@ -5,6 +5,7 @@
 module Tests.Properties (tests) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Arrow    ((&&&), first)
 import Data.Binary      (encode,decode)
@@ -172,7 +173,7 @@ $(makeFunc mapsOnly ["alter","lookup"] [d|
 -- Avoids #2956
 $(makeFunc mapsOnly ["updateLookup","lookup","delete","toList","null"] [d|
    prop_updateLookup1 updateLookup lookup delete toList null k_ m =
-      check (unArb k_) && (null m || check (getKey . head . toList $ m))
+      check (unArb k_) && (null m || check (getKey . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . toList $ m))
     where
       check k =
          updateLookup (const Nothing) k (m :: TrieType)
@@ -185,7 +186,7 @@ $(makeFunc mapsOnly ["updateLookup","lookup","delete","toList","null"] [d|
 -- Avoids #2956
 $(makeFunc mapsOnly ["updateLookup","lookup","adjust","toList","null"] [d|
    prop_updateLookup2 updateLookup lookup adjust toList null k_ m =
-      check (unArb k_) && (null m || check (getKey . head . toList $ m))
+      check (unArb k_) && (null m || check (getKey . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . toList $ m))
     where
       check k =
          updateLookup (Just . (+) 1) k (m :: TrieType)

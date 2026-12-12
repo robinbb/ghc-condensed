@@ -50,12 +50,13 @@ import GHC.Types.Var.Env
 import GHC.Types.Basic( JoinPointHood(..) )
 
 import GHC.Utils.Monad.StrictState
-import GHC.Utils.Misc( mapSnd )
+import GHC.Utils.Misc( mapSnd , expectNonEmpty)
 
 import GHC.Data.FastString
 
 import Data.Bifunctor
 import Control.Monad
+import qualified Data.List.NonEmpty as NE
 
 -- | Traverses the AST, simply to find all joinrecs and call 'exitify' on them.
 -- The really interesting function is exitifyRec
@@ -173,7 +174,7 @@ exitifyRec in_scope pairs
 
         -- rec join point, RHSs and body are in tail-call position
         | AnnRec pairs <- ann_bind
-        , isJoinId (fst (head pairs))
+        , isJoinId (fst (NE.head (expectNonEmpty pairs)))
         = do let js = map fst pairs
              pairs' <- forM pairs $ \(j,rhs) -> do
                  let join_arity = idJoinArity j

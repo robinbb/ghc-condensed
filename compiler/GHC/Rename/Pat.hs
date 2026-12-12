@@ -985,7 +985,7 @@ rnHsRecUpdFields flds
                                            , hfbLHS = L (l2l loc) lbl'
                                            , hfbRHS = arg''
                                            , hfbPun = pun })
-             ; (flds', fvs') <- rn_flds pun_ok (tail <$> mb_unambig_lbls) flds
+             ; (flds', fvs') <- rn_flds pun_ok ((NE.tail . expectNonEmpty) <$> mb_unambig_lbls) flds
              ; return (fld' : flds', fvs `plusFN` fvs') }
 
 getFieldIds :: [LHsRecField GhcRn arg] -> [Name]

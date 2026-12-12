@@ -1,5 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-x-partial -optc-DNON_POSIX_SOURCE #-}
+{-# OPTIONS_GHC -optc-DNON_POSIX_SOURCE #-}
 
 -----------------------------------------------------------------------------
 --
@@ -91,6 +91,7 @@ import Control.Monad.Trans.Except (throwE, runExceptT)
 import Data.List ( isPrefixOf, partition, intercalate )
 import Prelude
 import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 -----------------------------------------------------------------------------
 -- ToDo:
@@ -116,7 +117,7 @@ main = do
 
     let (minusB_args, argv1) = partition ("-B" `isPrefixOf`) argv0
         mbMinusB | null minusB_args = Nothing
-                 | otherwise = Just (drop 2 (last minusB_args))
+                 | otherwise = Just (drop 2 (NE.last (expectNonEmpty minusB_args)))
 
     let argv2 = map (mkGeneralLocated "on the commandline") argv1
 

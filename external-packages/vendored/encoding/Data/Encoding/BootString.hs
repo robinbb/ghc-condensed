@@ -5,9 +5,9 @@ module Data.Encoding.BootString
 	,punycode) where
 
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (filter, head, iterate, length, map, minimum, null,
+import Data.List (filter, iterate, length, map, minimum, null,
                   splitAt, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (fst)
@@ -34,6 +34,7 @@ import Data.List (unfoldr,partition,find)
 import Data.Char (ord,chr)
 import Data.Typeable
 import Control.Monad (when)
+import qualified Data.List.NonEmpty as NE
 
 data BootString = BootString
 	{base :: Int
@@ -91,9 +92,8 @@ adapt bs delta numpoints firsttime = let
 		then delta `div` (damp bs)
 		else delta `div` 2
 	delta2 = delta1 + (delta1 `div` numpoints)
-	(rd,rk) = head
-		$ filter ((<=((base bs - tmin bs) * (tmax bs)) `div` 2) . fst)
-		$ iterate (\(d,k) -> (d `div` (base bs - tmin bs),k+(base bs))) (delta2,0)
+	(rd,rk) = maybe (error "head: empty list") NE.head (NE.nonEmpty (filter ((<=((base bs - tmin bs) * (tmax bs)) `div` 2) . fst)
+		$ iterate (\(d,k) -> (d `div` (base bs - tmin bs),k+(base bs))) (delta2,0)))
 	in rk + (((base bs - tmin bs +1) * rd) `div` (rd + skew bs))
 
 decodeValue :: ByteSource m => BootString -> Int -> Int -> Int -> Int -> [Int] -> m (Int,[Int])

@@ -9,6 +9,7 @@
 module TestRandomIOs where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Monad (replicateM)
 import System.Random (randomIO)
@@ -20,4 +21,4 @@ import System.Random (randomIO)
 main :: IO ()
 main = do
     rs <- replicateM 5000 randomIO :: IO [Int]
-    print $ last rs
+    print $ (maybe (error "last: empty list") NE.last . NE.nonEmpty) rs

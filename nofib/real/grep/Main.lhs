@@ -1,6 +1,6 @@
 > module Main where
 
-> import Data.List (concat, elem, filter, foldl, foldr, head, lines, map,
+> import Data.List (concat, elem, filter, foldl, foldr, lines, map,
 >                   null, unlines, (++))
 > import Data.Tuple (fst)
 > import Data.Bool (Bool(False, True), not, (||))
@@ -9,12 +9,13 @@
 > import Data.Eq (Eq((==)))
 > import Data.String (String)
 > import Text.Read (read)
-> import Prelude (error)
+> import Prelude (error, maybe)
 > import Parsers
 > import Control.Monad
 > import System.Environment
 > import System.IO
 > import NofibUtils
+> import qualified Data.List.NonEmpty as NE
 
 > infixr 8 +.+ , +.. , ..+
 > infixl 7 <<< , <<*
@@ -46,7 +47,7 @@
 
 > parse_args :: String -> [String] -> IO ()
 > parse_args input (regexp: files) =
-> 	let acc = acceptor (fst(head(nnRegexp regexp)))
+> 	let acc = acceptor (fst(maybe (error "head: empty list") NE.head (NE.nonEmpty (nnRegexp regexp))))
 > 	    acc' = unlines . filter acc . lines
 > 	in
 > 	    print (hash (acc' input))

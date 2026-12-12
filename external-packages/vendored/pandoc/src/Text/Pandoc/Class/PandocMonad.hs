@@ -59,9 +59,9 @@ module Text.Pandoc.Class.PandocMonad
 
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (break, drop, elem, filter, init, last, length, map,
+import Data.List (break, drop, elem, filter, length, map,
                   reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
@@ -116,6 +116,7 @@ import qualified Debug.Trace
 import qualified Text.Pandoc.MediaBag as MB
 import qualified Data.Text.Encoding as TSE
 import qualified Data.Text.Encoding.Error as TSE
+import qualified Data.List.NonEmpty as NE
 
 -- | The PandocMonad typeclass contains all the potentially
 -- IO-related functions used in pandoc's readers and writers.
@@ -464,9 +465,9 @@ extractURIData upath =
     splitParts s = case break (== ';') s of
                      (x, [])    -> [x]
                      (x, _:s')  -> x : splitParts s'
-    isBase64 = length metaParts > 1 && last metaParts == "base64"
+    isBase64 = length metaParts > 1 && maybe (error "last: empty list") NE.last (NE.nonEmpty metaParts) == "base64"
     mime = T.pack $ intercalate ";" $
-             if isBase64 then init metaParts else metaParts
+             if isBase64 then maybe (error "init: empty list") NE.init (NE.nonEmpty metaParts) else metaParts
     -- Percent-escapes in a data URI represent raw octets (RFC 2397),
     -- so we decode them to bytes directly.  (unEscapeString cannot be
     -- used here: it UTF-8-decodes consecutive escapes, which corrupts

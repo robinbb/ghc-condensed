@@ -1,4 +1,3 @@
-:set -Wno-x-partial
 :{
 annotate :: [String] -> Int -> Int -> Int -> String
 annotate content row startcol endcol =
@@ -20,7 +19,7 @@ annotateFile fileStore args = do
   case words args of
     [filename,row,startcol,_,endcol] ->
         let
-            file = snd . head . filter ((filename ==) . fst) $ fileStore
+            file = snd . (!! 0) . filter ((filename ==) . fst) $ fileStore
         in annotate file (read row) (read startcol) (read endcol)
     _ -> "malformed args"
 :}

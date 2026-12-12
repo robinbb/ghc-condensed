@@ -17,7 +17,7 @@ import Data.Eq ((==))
 import Control.Monad ((>>=))
 import Data.String (fromString)
 
-import Data.List (filter, foldl', last, map, null)
+import Data.List (filter, foldl', map, null)
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False, True), otherwise)
@@ -25,7 +25,7 @@ import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return))
 import System.IO (FilePath, IO)
-import Prelude (fromIntegral)
+import Prelude (fromIntegral, error)
 
 import Control.Exception (SomeException, try)
 import Control.Monad (forM)
@@ -53,6 +53,7 @@ import Data.ByteString.Base64 (encode)
 import Crypto.Hash.MD5 (hashlazy)
 import qualified Data.ByteString.Lazy as BL (hGetContents)
 import qualified Data.Text as T
+import qualified Data.List.NonEmpty as NE
 
 -- | Construct a new path from a root and some @Pieces@.
 pathFromPieces :: FilePath -> Pieces -> FilePath
@@ -157,7 +158,7 @@ webAppLookup hashFunc prefix pieces =
     fp = pathFromPieces prefix pieces
     lastPiece
         | null pieces = unsafeToPiece ""
-        | otherwise = last pieces
+        | otherwise = maybe (error "last: empty list") NE.last (NE.nonEmpty pieces)
 
 -- | MD5 hash and base64-encode the file contents. Does not check if the file
 -- exists.
@@ -212,4 +213,4 @@ fileSystemLookup hashFunc prefix pieces = do
   where
     lastPiece
         | null pieces = unsafeToPiece ""
-        | otherwise = last pieces
+        | otherwise = maybe (error "last: empty list") NE.last (NE.nonEmpty pieces)

@@ -3,6 +3,7 @@ module Language.Haskell.HsColour.Anchors
   ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Language.Haskell.HsColour.Classify
 import Language.Haskell.HsColour.General
@@ -160,7 +161,7 @@ getInstance = Just . unwords . ("instance":) . words . concat . map snd
   where
     trimContext ts = if (Keyglyph,"=>") `elem` ts
                      ||  (Keyglyph,"⇒") `elem` ts
-                     then tail . dropWhile (`notElem`[(Keyglyph,"=>")
+                     then (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) . dropWhile (`notElem`[(Keyglyph,"=>")
                                                      ,(Keyglyph,"⇒")]) $ ts
                      else ts
     terminator (Keyword, _)   = True

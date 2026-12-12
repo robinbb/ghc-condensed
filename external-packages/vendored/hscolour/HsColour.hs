@@ -2,6 +2,7 @@
 module Main where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Language.Haskell.HsColour
 import qualified Language.Haskell.HsColour as HSColour
@@ -89,7 +90,7 @@ main = do
 
   where
     writeResult outF s = do if null outF then putStrLn s
-                                         else writeUTF8File (last outF) s
+                                         else writeUTF8File ((maybe (error "last: empty list") NE.last . NE.nonEmpty) outF) s
                             exitSuccess
     fileInteract out ann inFs u 
       = do h <- case out of
@@ -114,7 +115,7 @@ main = do
                      . map (('-':) . fst)) optionTable
                   ++ " ]\n"
     useDefault d f list  | null list = d
-                         | otherwise = f (head list)
+                         | otherwise = f ((maybe (error "head: empty list") NE.head . NE.nonEmpty) list)
     useDefaults d f list | null list = d
                          | otherwise = f list
     guessLiterate Nothing  f = ".lhs" `isSuffixOf` f || ".ly" `isSuffixOf` f

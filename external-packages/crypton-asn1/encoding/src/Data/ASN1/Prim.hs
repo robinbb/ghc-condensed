@@ -371,7 +371,7 @@ getTime timeType bs
     | timeType == TimeGeneralized = dt
     | y > 2050 = DateTime (Date (y - 100) m d) tod
     | otherwise = dt
-  formatNoSeconds = init format
+  formatNoSeconds = maybe (error "init: empty list") NE.init (NE.nonEmpty format)
   format
     | timeType == TimeGeneralized = 'Y':'Y':baseFormat
     | otherwise                   = baseFormat

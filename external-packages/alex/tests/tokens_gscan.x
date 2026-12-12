@@ -1,6 +1,7 @@
 {
 module Main (main) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 import System.Exit
 }
 
@@ -16,7 +17,7 @@ tokens :-
   let					{ tok (\p _ -> Let p) }
   in					{ tok (\p _ -> In p) }
   $digit+				{ tok (\p s -> Int p (read s)) }
-  [\=\+\-\*\/\(\)]			{ tok (\p s -> Sym p (head s)) }
+  [\=\+\-\*\/\(\)]			{ tok (\p s -> Sym p ((maybe (error "head: empty list") NE.head . NE.nonEmpty) s)) }
   $alpha [$alpha $digit \_ \']*		{ tok (\p s -> Var p s) }
 
 {

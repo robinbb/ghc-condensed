@@ -3,6 +3,7 @@
 module Main where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import           Control.Monad
 import qualified Data.ByteString.Base16 as B16
@@ -54,7 +55,7 @@ main = do
            | otherwise  = args0
 
   unless (null cliErr) $ do
-    hPutStrLn stderr ("sha256sum: " ++ head cliErr ++ "Try 'sha256sum --help' for more information.")
+    hPutStrLn stderr ("sha256sum: " ++ (maybe (error "head: empty list") NE.head . NE.nonEmpty) cliErr ++ "Try 'sha256sum --help' for more information.")
     exitFailure
 
   when optHelp $ do

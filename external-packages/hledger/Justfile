@@ -100,7 +100,7 @@ GTAR := `type -P gtar || echo tar`
 #GNUTAR := `which gtar >/dev/null && echo gtar || echo tar`
 # make ghc usable for scripting with -e
 
-GHC := 'ghc -package-env - -ignore-dot-ghci -Wno-x-partial'
+GHC := 'ghc -package-env - -ignore-dot-ghci'
 GHCI := 'ghci'
 
 # GHCPKG := 'ghc-pkg'

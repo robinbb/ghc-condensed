@@ -8,7 +8,6 @@
 
 {-# OPTIONS -fno-warn-name-shadowing #-}
 -- This module does a lot of it
-{-# OPTIONS -Wno-x-partial #-}
 
 -----------------------------------------------------------------------------
 --
@@ -875,7 +874,7 @@ installInteractiveHomeUnits dflags = do
         -- m ... Number of PackageDBFlag stacks
         -- n ... Size of the stacks
         longestCommonPrefix =
-          map List.head . List.takeWhile ((List.all . (==) . List.head) <*> List.tail) . List.transpose
+          map (NE.head . expectNonEmpty) . List.takeWhile ((List.all . (==) . NE.head . expectNonEmpty) <*> (NE.tail . expectNonEmpty)) . List.transpose
         prefix =
           longestCommonPrefix stacks
 
@@ -2534,7 +2533,7 @@ setContextAfterLoad keep_ctxt (Just graph) = do
                 GHC.topSortModuleGraph True (GHC.mkModuleGraph loaded_graph) Nothing
           in case graph' of
               [] -> setContextKeepingPackageModules keep_ctxt []
-              xs -> load_these [last xs]
+              x : xs -> load_these [NE.last (x NE.:| xs)]
         m:ms -> do
           flags <- GHC.getInteractiveDynFlags
           let xs = if gopt Opt_GhciImportLoadedTargets flags

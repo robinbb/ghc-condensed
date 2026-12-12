@@ -1,5 +1,4 @@
 
-{-# OPTIONS_GHC -Wno-x-partial #-}
 
 module Tree (tests) where
 
@@ -7,7 +6,7 @@ import Control.Monad ((>>))
 import Prelude (fromRational)
 import Prelude (error)
 
-import Data.List (head, length, tail)
+import Data.List (length)
 import Data.Tuple (snd)
 import Data.Bool (Bool(True))
 import Data.Function (const, (.))
@@ -29,6 +28,7 @@ import Data.Maybe
 import Data.Tree
 
 import CompanyDatatypes
+import qualified Data.List.NonEmpty as NE
 
 
 -- Trealise Data to Tree
@@ -59,7 +59,7 @@ tree2data = gdefault `extR` atString
         con  = readConstr (dataTypeOf ta) x
 
         -- recursion per kid with accumulation
-        perkid ts = const (tail ts, tree2data (head ts))
+        perkid ts = const (maybe (error "tail: empty list") NE.tail (NE.nonEmpty ts), tree2data (maybe (error "head: empty list") NE.head (NE.nonEmpty ts)))
 
         -- recurse into kids
         kids y =

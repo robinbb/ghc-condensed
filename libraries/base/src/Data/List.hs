@@ -18,10 +18,6 @@ module Data.List
     (List,
      -- *  Basic functions
      (++),
-     head,
-     last,
-     tail,
-     init,
      uncons,
      unsnoc,
      singleton,

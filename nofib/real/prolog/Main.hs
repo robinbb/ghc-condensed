@@ -6,9 +6,9 @@
 --
 module Main(main) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (concat, foldl, foldr1, head, lines, map, null, (++))
+import Data.List (concat, foldl, foldr1, lines, map, null, (++))
 import Data.Tuple (fst)
 import Data.Function (($), (.))
 import Data.Eq (Eq((/=), (==)))
@@ -27,6 +27,7 @@ import Data.List(nub)--1.3
 import Control.Monad
 import System.IO.Error (catchIOError)
 import NofibUtils
+import qualified Data.List.NonEmpty as NE
 
 --- Command structure and parsing:
 
@@ -78,7 +79,7 @@ interpreter lib   = do
     print (hash (loop startDb is'))
 
 loop             :: Database -> String -> String
-loop db           = readln "> " (exec db . fst . head . command)
+loop db           = readln "> " (exec db . fst . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . command)
 
 exec             :: Database -> Command -> String -> String
 exec db (Fact r)  = skip                              (loop (addClause db r))

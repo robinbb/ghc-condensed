@@ -10,7 +10,7 @@ module GHC.Cmm.Switch (
      createSwitchPlan,
   ) where
 
-import GHC.Prelude hiding (head)
+import GHC.Prelude
 
 import GHC.Utils.Outputable
 import GHC.Driver.Backend
@@ -20,6 +20,8 @@ import GHC.Cmm.Dataflow.Label (Label)
 import Data.Maybe
 import Data.List.NonEmpty (NonEmpty (..), groupWith, head)
 import qualified Data.Map as M
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 -- Note [Cmm Switches, the general plan]
 -- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -347,7 +349,7 @@ splitAtHoles :: Integer -> M.Map Integer a -> [M.Map Integer a]
 splitAtHoles _        m | M.null m = []
 splitAtHoles holeSize m = map (\range -> restrictMap range m) nonHoles
   where
-    holes = filter (\(l,h) -> h - l > holeSize) $ zip (M.keys m) (tail (M.keys m))
+    holes = filter (\(l,h) -> h - l > holeSize) $ zip (M.keys m) (NE.tail (expectNonEmpty (M.keys m)))
     nonHoles = reassocTuples lo holes hi
 
     (lo,_) = M.findMin m

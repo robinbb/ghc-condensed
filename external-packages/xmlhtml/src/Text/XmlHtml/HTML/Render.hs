@@ -5,8 +5,9 @@
 module Text.XmlHtml.HTML.Render where
 
 import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 
-import Data.List (all, elem, head, map, null, tail, (++))
+import Data.List (all, elem, map, null, (++))
 import Data.Either (either)
 import Data.Tuple (snd)
 import Data.Bool (Bool(False, True), not, otherwise, (&&))
@@ -47,8 +48,8 @@ renderWithOptions opts e dt ns = byteOrder
     where byteOrder | isUTF16 e = fromText e "\xFEFF" -- byte order mark
                     | otherwise = mempty
           nodes | null ns   = mempty
-                | otherwise = firstNode opts e (head ns)
-                    `mappend` (mconcat $ map (node opts e) (tail ns))
+                | otherwise = firstNode opts e (maybe (error "head: empty list") NE.head (NE.nonEmpty ns))
+                    `mappend` (mconcat $ map (node opts e) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty ns)))
 
 
 ------------------------------------------------------------------------------

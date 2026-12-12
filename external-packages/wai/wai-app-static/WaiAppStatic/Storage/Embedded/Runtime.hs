@@ -6,9 +6,9 @@ module WaiAppStatic.Storage.Embedded.Runtime (
     embeddedSettings,
 ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (break, drop, filter, head, map, null, tail)
+import Data.List (break, drop, filter, map, null)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst, snd)
@@ -36,6 +36,7 @@ import Crypto.Hash.MD5 (hash)
 import Data.ByteString.Base64 (encode)
 import System.FilePath (isPathSeparator)
 import WaiAppStatic.Storage.Filesystem (defaultFileServerSettings)
+import qualified Data.List.NonEmpty as NE
 
 -- | Serve the list of path/content pairs directly from memory.
 embeddedSettings :: [(Prelude.FilePath, ByteString)] -> StaticSettings
@@ -94,11 +95,11 @@ toEmbedded fps =
     go orig =
         Map.fromList $ map (second go') hoisted
       where
-        next = map (\(x, y) -> (head x, (tail x, y))) orig
+        next = map (\(x, y) -> (maybe (error "head: empty list") NE.head (NE.nonEmpty x), (maybe (error "tail: empty list") NE.tail (NE.nonEmpty x), y))) orig
         grouped :: [[(Piece, ([Piece], ByteString))]]
         grouped = groupBy ((==) `on` fst) $ sortBy (comparing fst) next
         hoisted :: [(Piece, [([Piece], ByteString)])]
-        hoisted = map (fst . head &&& map snd) grouped
+        hoisted = map (fst . (maybe (error "head: empty list") NE.head . NE.nonEmpty) &&& map snd) grouped
 
     go' :: [(Pieces, ByteString)] -> EmbeddedEntry
     go' [([], content)] = EEFile content

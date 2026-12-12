@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-x-partial #-}
 ------------------------------------------------------------------
 -- A primop-table mangling program                              --
 --
@@ -9,10 +8,11 @@ module Main where
 
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational, negate, maybe)
+import qualified Data.List.NonEmpty as NE
 
 import Data.List (all, and, concat, concatMap, drop, elem, filter, foldr,
-                  head, init, length, map, notElem, replicate, tail, take,
+                  length, map, notElem, replicate, take,
                   takeWhile, unlines, unwords, zip, zipWith, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
@@ -85,7 +85,7 @@ desugarVectorSpec i              = case vecOptions i of
               | Just pre <- splitSuffix (name i) "OffAddr#"   = pre++vec++"OffAddr#"
               | Just pre <- splitSuffix (name i) "ArrayAs#"   = pre++con++"ArrayAs"++vec++"#"
               | Just pre <- splitSuffix (name i) "OffAddrAs#" = pre++con++"OffAddrAs"++vec++"#"
-              | otherwise                                     = init (name i)++vec ++"#"
+              | otherwise                                     = maybe (error "init: empty list") NE.init (NE.nonEmpty (name i))++vec ++"#"
           where
             vec = con++"X"++show n
 
@@ -96,7 +96,8 @@ desugarVectorSpec i              = case vecOptions i of
           where
             len = length s - length suf
 
-        lowerHead s = toLower (head s) : tail s
+        lowerHead (c:cs) = toLower c : cs
+        lowerHead []     = []
 
         desugarTy :: Ty -> Ty
         desugarTy (TyF s d)           = TyF (desugarTy s) (desugarTy d)
@@ -138,7 +139,7 @@ desugarVectorSpec i              = case vecOptions i of
 
 main :: IO ()
 main = getArgs >>= \args ->
-       if length args /= 1 || head args `notElem` known_args
+       if length args /= 1 || (maybe (error "head: empty list") NE.head . NE.nonEmpty) args `notElem` known_args
        then error ("Usage: genprimopcode command < primops.txt > ...\n"
                    ++ "   where command is one of\n"
                    ++ unlines (map ("            "++) known_args)
@@ -157,7 +158,7 @@ main = getArgs >>= \args ->
              Left err -> error ("parse error at " ++ (show err))
              Right p_o_specs@(Info _ _)
                 -> seq (sanityTop p_o_specs) (
-                   case head args of
+                   case (maybe (error "head: empty list") NE.head . NE.nonEmpty) args of
 
                       "--data-decl"
                          -> putStr (gen_data_decl p_o_specs)
@@ -295,7 +296,7 @@ pprTy = pty
 
 -- | Turn an identifier or operator into its prefix form
 wrapOp :: String -> String
-wrapOp nm | isAlpha (head nm) = nm
+wrapOp nm | isAlpha ((maybe (error "head: empty list") NE.head . NE.nonEmpty) nm) = nm
           | otherwise         = "(" ++ nm ++ ")"
 
 
@@ -354,9 +355,9 @@ gen_wrappers (Info _ entries)
           in ["{-# NOINLINE " ++ src_name ++ " #-}",
               src_name ++ " :: " ++ pprTy (ty spec),
               lhs ++ " = " ++ rhs]
-        wrap nm | isLower (head nm) = nm
+        wrap nm | isLower ((maybe (error "head: empty list") NE.head . NE.nonEmpty) nm) = nm
                 | otherwise = "(" ++ nm ++ ")"
-        wrap_qual nm | isLower (head nm) = "GHC.Internal.Prim." ++ nm
+        wrap_qual nm | isLower ((maybe (error "head: empty list") NE.head . NE.nonEmpty) nm) = "GHC.Internal.Prim." ++ nm
                      | otherwise         = "(GHC.Internal.Prim." ++ nm ++ ")"
 
         want_wrapper :: Entry -> Bool
@@ -475,9 +476,12 @@ gen_primop_tag (Info _ entries)
 
 gen_data_decl :: Info -> String
 gen_data_decl (Info _ entries) =
-    "data PrimOp\n   = " ++ head conss ++ "\n"
-     ++ unlines (map ("   | "++) (tail conss))
+    "data PrimOp\n   = " ++ NE.head conss_ne ++ "\n"
+     ++ unlines (map ("   | "++) (NE.tail conss_ne))
   where
+    conss_ne = case NE.nonEmpty conss of
+      Just ne -> ne
+      Nothing -> error "gen_data_decl: no constructors"
     conss = map genCons (filter is_primop entries)
 
     genCons :: Entry -> String
@@ -576,7 +580,8 @@ gen_foundation_tests (Info _ entries)
 
     mkInstances inst_ty =
       let test_lambda = "\\ " ++ intercalate " " (zipWith mkArg [0::Int ..] (arg_tys)) ++ " -> " ++ mk_body "l" ++ " === " ++ mk_body "r"
-          shift_lambda = "\\ " ++ mkArg (0::Int) (head arg_tys) ++ " (BoundedShiftAmount @" ++ dropMagicHash (head arg_tys) ++ " shift) -> " ++ mk_shift_body "l" ++ " === " ++ mk_shift_body "r"
+          arg_ty1 = maybe (error "mkInstances: no argument types") NE.head (NE.nonEmpty arg_tys)
+          shift_lambda = "\\ " ++ mkArg (0::Int) arg_ty1 ++ " (BoundedShiftAmount @" ++ dropMagicHash arg_ty1 ++ " shift) -> " ++ mk_shift_body "l" ++ " === " ++ mk_shift_body "r"
       in  unlines $
       [ "instance TestPrimop (" ++ pprTy inst_ty ++ ") where"
       , "  testPrimop s l r = Property s $ " ++ test_lambda ]
@@ -632,7 +637,7 @@ gen_foundation_tests (Info _ entries)
     res_ty unexpected_ty x = error ("Unexpected primop result type:" ++ pprTy unexpected_ty ++ "," ++ x)
 
 
-    wrap qual nm | isLower (head nm) = qual ++ "." ++ nm
+    wrap qual nm | isLower ((maybe (error "head: empty list") NE.head . NE.nonEmpty) nm) = qual ++ "." ++ nm
             | otherwise = "(" ++ qual ++ "." ++ nm ++ ")"
     mkTest po
       | Just poName <- getName po

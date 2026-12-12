@@ -363,3 +363,31 @@ A flag kept, with its default changed; the fields are as above, with
 - Notes: Checked in `--make` and `-M` only (cabal components, Hadrian's
   dependency step), never one-shot. A re-export-only dependency is imported
   empty, a macro-only one resolved; only three testsuite fixtures opt out.
+
+## Deleted warning categories
+
+A warning category is a name a `WARNING in "x-name"` pragma gives and a
+`-Wx-name` flag controls; the flag parser accepts any name, so deleting a
+category means deleting what defines it. The count at the top is of flags.
+
+`-Wx-partial`
+
+- Deleted: 2026-12-10.
+- Now: The functions the category warned about are gone: `head`, `tail`,
+  `init` and `last` are not in `GHC.Internal.List`, so not in `Prelude`,
+  `Data.List`, `GHC.List` or `GHC.OldList`, and a use is a scope error
+  (GHC-88464); no pragma defines the category, and `-Wx-partial` or
+  `-Wno-x-partial` parses as any `-Wx-⟨category⟩` does and controls nothing.
+- Codes: GHC-63394 (`TcRnPragmaWarning`), kept for the other categories and
+  the plain `WARNING` and `DEPRECATED` pragmas.
+- Groups: `-Wdefault` (every `-Wx-⟨category⟩` is on by default, and in
+  `-Wextended-warnings`).
+- Files: compiler 95, libraries 75, utils 12, ghc 2, testsuite 170, nofib
+  107, docs 2, build-warnings 1, hadrian 3, CLAUDE.md; corpus 863 (861
+  package files, `manifest.yaml`, `typecheck.rb`).
+- Lines: +2190 −2067, net +123 (the CPP pairs that keep a hiding clause for
+  the bootstrap base, Hadrian's Paths rewrite, the CLAUDE.md paragraphs and
+  the testsuite's re-accepted expected outputs).
+- Notes: Sites from HIE files (`sweep.rb --hie`); a use is `NE.head
+  (expectNonEmpty xs)` (compiler) or `maybe (error ..) NE.head (NE.nonEmpty
+  xs)`; a stage-0 module keeps a hiding clause under CPP.

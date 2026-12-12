@@ -30,6 +30,8 @@ import Control.Monad (join, forM, filterM, void)
 import System.Directory (doesFileExist, getHomeDirectory)
 import System.FilePath ((</>), (<.>))
 import Text.ParserCombinators.ReadP as Parser
+import qualified Data.List.NonEmpty as NE
+import GHC.Utils.Misc (expectNonEmpty)
 
 -- | On macOS we rely on the linkers @-dead_strip_dylibs@ flag to remove unused
 -- libraries from the dynamic library.  We do this to reduce the number of load
@@ -51,7 +53,7 @@ runInjectRPaths :: Logger -> OtoolConfig -> InstallNameConfig -> [FilePath] -> F
 runInjectRPaths logger otool_opts install_name_opts lib_paths dylib = do
   info <- lines <$> askOtool logger otool_opts Nothing [Option "-L", Option dylib]
   -- filter the output for only the libraries. And then drop the @rpath prefix.
-  let libs = fmap (drop 7) $ filter (isPrefixOf "@rpath") $ fmap (head . words) $ info
+  let libs = fmap (drop 7) $ filter (isPrefixOf "@rpath") $ fmap ((NE.head . expectNonEmpty) . words) $ info
   -- find any pre-existing LC_PATH items
   info <- lines <$> askOtool logger otool_opts Nothing [Option "-l", Option dylib]
   let paths = mapMaybe get_rpath info

@@ -1,6 +1,7 @@
 # Changelog for [`base` package](http://hackage.haskell.org/package/base)
 
 ## 4.24.0.0 *TBA*
+  * Remove `head`, `tail`, `init` and `last` from `Prelude`, `Data.List`, `GHC.List` and `GHC.OldList`, and with them the `x-partial` warning category, which nothing defines now. Use `Data.List.NonEmpty`: `nonEmpty` gives the `NonEmpty` on which its `head`, `tail`, `init` and `last` are total, and `uncons`, `unsnoc`, `listToMaybe` and `drop 1` cover the other uses. (ghc-condensed)
   * Export `ifThenElse :: Bool -> a -> a -> a` from `Prelude` and `Data.Bool`: this compiler reads every `if c then t else e` as `ifThenElse c t e` with the `ifThenElse` in scope (rebindable syntax is always on), and this is the Prelude meaning. (ghc-condensed)
   * `show` on a `TypeRep` prints the kind `Type` as `Type` rather than `*`, since GHC no longer reads `*` as a kind.
   * Give `setBit`, `clearBit` and `complementBit` explicit definitions in `instance Bits Integer`, reducing intermediate allocations. ([CLC proposal #423](https://github.com/haskell/core-libraries-committee/issues/423))

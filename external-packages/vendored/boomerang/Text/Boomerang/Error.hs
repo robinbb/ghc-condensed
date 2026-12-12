@@ -3,6 +3,7 @@
 module Text.Boomerang.Error where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 #if !MIN_VERSION_mtl(2,3,0)
 import Control.Monad.Error (Error(..))
@@ -101,10 +102,10 @@ showErrorMessages msgOr msgUnknown msgExpecting msgUnExpected msgEndOfInput msgs
       showSysUnExpect
           | null sysUnExpect = ""
           | otherwise        =
-              let msg = head sysUnExpect
+              let msg = (maybe (error "head: empty list") NE.head . NE.nonEmpty) sysUnExpect
               in msgUnExpected ++ " " ++
-                     if (isEOI msg) then msgEndOfInput ++ " " ++ (messageString $ head sysUnExpect)
-                                    else messageString $ head sysUnExpect
+                     if (isEOI msg) then msgEndOfInput ++ " " ++ (messageString $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) sysUnExpect)
+                                    else messageString $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) sysUnExpect
       showMessages      = showMany "" msgs3
 
       showMany pre msgs = case clean (map messageString msgs) of
@@ -114,7 +115,7 @@ showErrorMessages msgOr msgUnknown msgExpecting msgUnExpected msgEndOfInput msgs
 
       commasOr []         = ""
       commasOr [m]        = m
-      commasOr ms         = commaSep (init ms) ++ " " ++ msgOr ++ " " ++ last ms
+      commasOr ms         = commaSep ((maybe (error "init: empty list") NE.init . NE.nonEmpty) ms) ++ " " ++ msgOr ++ " " ++ (maybe (error "last: empty list") NE.last . NE.nonEmpty) ms
 
       commaSep            = seperate ", " . clean
 

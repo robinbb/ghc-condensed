@@ -27,9 +27,9 @@ where
 
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
+import Prelude (fromInteger, fromRational, error)
 
-import Data.List (all, concat, concatMap, elem, filter, foldr, last, length,
+import Data.List (all, concat, concatMap, elem, filter, foldr, length,
                   map, null, sum, unlines, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)
@@ -79,6 +79,7 @@ import Hledger.Data.Posting
 import Hledger.Data.Transaction
 import Hledger.Data.Errors
 import Hledger.Utils
+import qualified Data.List.NonEmpty as NE
 
 
 data BalancingOpts = BalancingOpts
@@ -857,7 +858,7 @@ tests_Balancing =
                   , posting {paccount = "b", pamount = missingmixedamt}
                   ])
         ,testCase "one missing amount is inferred" $
-          (pamount . last . tpostings <$>
+          (pamount . (maybe (error "last: empty list") NE.last . NE.nonEmpty) . tpostings <$>
            balanceSingleTransaction defbalancingopts
              (Transaction
                 0

@@ -2,6 +2,7 @@
 module Uniplate.Benchmark(benchmark) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import qualified Uniplate.SYB as SYB
 import qualified Uniplate.Raw as Raw
@@ -41,7 +42,7 @@ line lbl xs = putStrLn $ pad colFirst lbl ++ concatMap (pad colRest . dp2) (map 
 
 run :: (Show out, Eq out) => [Benchmark] -> [inp] -> (Benchmark -> inp -> out) -> String -> Int -> IO [Double]
 run bs inp sel name n = do
-    let out = map (sel $ head bs) inp
+    let out = map (sel $ (maybe (error "head: empty list") NE.head . NE.nonEmpty) bs) inp
     ts <- mapM (runOne n inp out . sel) bs
     line name ts
     return ts

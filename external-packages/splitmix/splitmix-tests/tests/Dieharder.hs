@@ -3,6 +3,7 @@
 module Main (main) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Concurrent.QSem
 import Control.DeepSeq         (force)
@@ -250,7 +251,7 @@ parseArgs (x : xs) p = do
 singleArg :: Parser a -> String -> [String] -> Either String ([String], Parser a)
 singleArg (Pure _)           x _  = Left $ "Extra argument " ++ x
 singleArg (Ap Arg p)         x xs
-    | null x || head x /= '-'     = Right (xs, fmap ($ x) p)
+    | null x || (maybe (error "head: empty list") NE.head . NE.nonEmpty) x /= '-'     = Right (xs, fmap ($ x) p)
     | otherwise                   = fmap2 (Ap Arg) (singleArg p x xs)
 singleArg (Ap f@(Flag n) p)  x xs
     | x == n                      = Right (xs, fmap ($ True) p)

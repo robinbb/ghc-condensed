@@ -23,6 +23,7 @@ module TestCompiler where
 -- variable, e.g. by running `HSPEC_ACCEPT=true stack test`.
 
 import Data.String (fromString)
+import qualified Data.List.NonEmpty as NE
 import GHC.Records (getField)
 
 import Prelude
@@ -145,11 +146,11 @@ assertCompiles support inputFiles outputFile = do
       let entryPoint = modulesDir </> "index.js"
       writeFile entryPoint "import('./Main/index.js').then(({ main }) => main());"
       nodeResult <- readNodeProcessWithExitCode Nothing [entryPoint] ""
-      hPutStrLn outputFile $ "\n" <> takeFileName (last inputFiles) <> ":"
+      hPutStrLn outputFile $ "\n" <> takeFileName ((maybe (error "last: empty list") NE.last . NE.nonEmpty) inputFiles) <> ":"
       case nodeResult of
         Right (ExitSuccess, out, err)
           | not (null err) -> expectationFailure $ "Test wrote to stderr:\n\n" <> err
-          | not (null out) && trim (last (lines out)) == "Done" -> hPutStr outputFile out
+          | not (null out) && trim ((maybe (error "last: empty list") NE.last . NE.nonEmpty) (lines out)) == "Done" -> hPutStr outputFile out
           | otherwise -> expectationFailure $ "Test did not finish with 'Done':\n\n" <> out
         Right (ExitFailure _, _, err) -> expectationFailure err
         Left err -> expectationFailure err

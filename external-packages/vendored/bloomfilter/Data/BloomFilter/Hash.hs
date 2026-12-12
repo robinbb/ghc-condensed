@@ -38,9 +38,8 @@ module Data.BloomFilter.Hash
     ) where
 
 import Control.Monad ((>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, maybe, error)
 
-import Data.List (head)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool, otherwise)
@@ -77,6 +76,7 @@ import Data.ByteString.Internal (ByteString(..))
 import qualified Data.ByteString as SB
 import qualified Data.ByteString.Lazy.Internal as LB
 import qualified Data.ByteString.Lazy as LB
+import qualified Data.List.NonEmpty as NE
 
 #include "HsBaseConfig.h"
 
@@ -340,13 +340,13 @@ hashOne64 k salt = with k $ \ptr ->
 hashList32 :: Storable a => [a] -> Word32 -> IO Word32
 hashList32 xs salt =
     withArrayLen xs $ \len ptr ->
-        alignedHash ptr (fromIntegral (len * sizeOf (head xs))) salt
+        alignedHash ptr (fromIntegral (len * sizeOf (maybe (error "head: empty list") NE.head (NE.nonEmpty xs)))) salt
 
 -- | Compute a 64-bit hash of a list of 'Storable' instances.
 hashList64 :: Storable a => [a] -> Word64 -> IO Word64
 hashList64 xs salt =
     withArrayLen xs $ \len ptr ->
-        alignedHash2 ptr (fromIntegral (len * sizeOf (head xs))) salt
+        alignedHash2 ptr (fromIntegral (len * sizeOf (maybe (error "head: empty list") NE.head (NE.nonEmpty xs)))) salt
 
 unsafeUseAsCStringLen :: SB.ByteString -> (CString -> Int -> IO a) -> IO a
 unsafeUseAsCStringLen (PS fp o l) action =

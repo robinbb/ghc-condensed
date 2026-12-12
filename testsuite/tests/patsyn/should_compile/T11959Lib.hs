@@ -1,15 +1,15 @@
 {-# LANGUAGE PatternSynonyms, ViewPatterns #-}
-{-# OPTIONS_GHC -Wno-x-partial #-}
 module T11959Lib (Vec2(Nil,(:>)), data (:>)) where
 
-import Data.List (head, tail)
-import Data.Function (($), (.))
+import Data.Maybe (Maybe(Just, Nothing))
+import Prelude (error)
+import qualified Data.List.NonEmpty as NE
 
 newtype Vec2 a = Vec2 {unvec2 :: [a]}
 
 pattern Nil :: Vec2 a
 pattern Nil = Vec2 []
 
-pattern (:>) x xs <- ((\ys -> (head $ unvec2 ys,Vec2 . tail $ unvec2 ys)) -> (x,xs))
+pattern (:>) x xs <- ((\ys -> case NE.nonEmpty (unvec2 ys) of { Just ne -> (NE.head ne, Vec2 (NE.tail ne)); Nothing -> error "(:>): empty vector" }) -> (x,xs))
   where
     (:>) x xs = Vec2 (x:unvec2 xs)

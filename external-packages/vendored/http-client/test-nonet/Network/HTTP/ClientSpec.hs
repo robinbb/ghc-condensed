@@ -3,10 +3,11 @@
 module Network.HTTP.ClientSpec where
 
 import Control.Monad ((>>=))
+import qualified Data.List.NonEmpty as NE
 import Data.String (fromString)
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (map, replicate, tail, (++))
+import Data.List (map, replicate, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst, snd)
@@ -218,7 +219,7 @@ spec = describe "Client" $ do
         withResponseHistory req man $ \hr -> do
           print $ map (requestHeaders . fst) $ hrRedirects hr
           mapM_ (\r -> requestHeaders r `shouldBe` []) $
-            map fst $ tail $ hrRedirects hr
+            map fst $ (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) $ hrRedirects hr
     it "does strips header on redirect, if hosts are different and set to strip them if host differ" $ redirectServerToDifferentHost (Just 1) $ \port -> do
         req' <- parseUrlThrow $ "http://127.0.0.1:" ++ show port
         let req = req' { requestHeaders = [(hAuthorization, "abguvatgbfrrurer")]
@@ -230,7 +231,7 @@ spec = describe "Client" $ do
         withResponseHistory req man $ \hr -> do
           print $ map (requestHeaders . fst) $ hrRedirects hr
           mapM_ (\r -> requestHeaders r `shouldBe` []) $
-            map fst $ tail $ hrRedirects hr
+            map fst $ (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) $ hrRedirects hr
     it "does NOT strips header on redirect, if hosts are same and set to strip them if host differ" $ redirectServerToDifferentHost (Just 1) $ \port -> do
         req' <- parseUrlThrow $ "http://127.0.0.1:" ++ show port
         let req = req' { requestHeaders = [(hAuthorization, "abguvatgbfrrurer")]
@@ -242,7 +243,7 @@ spec = describe "Client" $ do
         withResponseHistory req man $ \hr -> do
           print $ map (requestHeaders . fst) $ hrRedirects hr
           mapM_ (\r -> requestHeaders r `shouldBe` [("Authorization","abguvatgbfrrurer")]) $
-            map fst $ tail $ hrRedirects hr
+            map fst $ (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) $ hrRedirects hr
     it "redirecting #41" $ redirectServer Nothing $ \port -> do
         req' <- parseUrlThrow $ "http://127.0.0.1:" ++ show port
         let req = req' { redirectCount = 1 }

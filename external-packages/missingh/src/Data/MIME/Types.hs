@@ -34,9 +34,9 @@ module Data.MIME.Types (-- * Creating Lookup Objects
 where
 
 import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (foldl, head, length, map, tail, words, (++))
+import Data.List (foldl, length, map, words, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst, snd)
@@ -58,6 +58,7 @@ import System.IO.Utils ( hGetLines )
 import System.Path ( splitExt )
 import Data.Map.Utils ( flippedLookupM )
 import Data.Char ( toLower )
+import qualified Data.List.NonEmpty as NE
 
 ----------------------------------------------------------------------
 -- Basic type declarations
@@ -117,8 +118,8 @@ hReadMIMETypes mtd strict h = foldl parseline mtd <$> hGetLines h
                 l2 = procwords l1
                 in
                 if (length l2) >= 2 then
-                   let thetype = head l2
-                       suffixlist = tail l2
+                   let thetype = maybe (error "head: empty list") NE.head (NE.nonEmpty l2)
+                       suffixlist = maybe (error "tail: empty list") NE.tail (NE.nonEmpty l2)
                        in
                        foldl (\o suff -> addType o strict thetype ('.' : suff)) obj suffixlist
                 else obj

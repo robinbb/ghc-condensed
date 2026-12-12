@@ -1,6 +1,6 @@
 module ParseLib where
 
-import Data.List (filter, head, length, map, null, span, splitAt, tail)
+import Data.List (filter, length, map, null, span, splitAt)
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool, not, otherwise)
 import Data.Function ((.))
@@ -8,6 +8,8 @@ import Data.Eq (Eq((==)))
 import Data.String (String)
 
 import Data.Char
+import qualified Data.List.NonEmpty as NE
+import Prelude (maybe, error)
 
 type Parser a = String -> [(a, String)]
 
@@ -20,12 +22,12 @@ empty = (\x -> [([], x)])
 
 character' :: Char -> Parser Char
 character' c x		| null x		= []
-			| c == head x		= [(head x, tail x)]
+			| c == maybe (error "head: empty list") NE.head (NE.nonEmpty x)		= [(maybe (error "head: empty list") NE.head (NE.nonEmpty x), maybe (error "tail: empty list") NE.tail (NE.nonEmpty x))]
 			| otherwise		= []
 
 parse_if' :: (Char -> Bool) -> Parser Char
 parse_if' p x		| null x		= []
-			| p (head x)		= [(head x, tail x)]
+			| p (maybe (error "head: empty list") NE.head (NE.nonEmpty x))		= [(maybe (error "head: empty list") NE.head (NE.nonEmpty x), maybe (error "tail: empty list") NE.tail (NE.nonEmpty x))]
 			| otherwise		= []
 
 string' :: String -> Parser String
@@ -36,7 +38,7 @@ string' s x		| s == fst split	= [split]
 
 parse_while' :: (Char -> Bool) -> Parser String
 parse_while' p x	| null x		= []
-			| p (head x)		= [span p x]
+			| p (maybe (error "head: empty list") NE.head (NE.nonEmpty x))		= [span p x]
 			| otherwise		= []
 
 -- Elementary Parser Combinators:

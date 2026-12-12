@@ -1,6 +1,7 @@
 module Tests.Function ( tests ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Statistics.Function
 import Test.Tasty
@@ -28,4 +29,4 @@ p_nextHighestPowerOfTwo
   = all (\(good, is) -> all ((==good) . nextHighestPowerOfTwo) is) lists
   where
     pows  = [1 .. 17 :: Int]
-    lists = [ (2^m, [2^n+1 .. 2^m]) | (n,m) <- pows `zip` tail pows ]
+    lists = [ (2^m, [2^n+1 .. 2^m]) | (n,m) <- pows `zip` (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) pows ]

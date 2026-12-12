@@ -11,9 +11,9 @@ module Graphics.Vty.Platform.Unix.Input.Terminfo.ANSIVT
   )
 where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe, error)
 
-import Data.List (concat, head, zipWith, (++))
+import Data.List (concat, zipWith, (++))
 import Data.Function (($))
 import Data.Eq (Eq((/=)))
 import Data.Int (Int)
@@ -21,6 +21,7 @@ import Text.Show (Show(show))
 import Prelude (Num((+), (-)))
 
 import Graphics.Vty.Input.Events
+import qualified Data.List.NonEmpty as NE
 
 -- | Encoding for navigation keys.
 navKeys0 :: ClassifyMap
@@ -72,7 +73,7 @@ navKeys3 =
 -- This encoding depends on the terminal.
 functionKeys1 :: ClassifyMap
 functionKeys1 =
-    let f ff nrs m = [ ("\ESC["++show n++"~",EvKey (KFun $ n-head nrs+ff) m) | n <- nrs ] in
+    let f ff nrs m = [ ("\ESC["++show n++"~",EvKey (KFun $ n-maybe (error "head: empty list") NE.head (NE.nonEmpty nrs)+ff) m) | n <- nrs ] in
     concat [f 1 [25,26] [MShift], f 3 [28,29] [MShift], f 5 [31..34] [MShift] ]
 
 -- | encoding for meta plus char

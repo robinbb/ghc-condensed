@@ -36,6 +36,7 @@ January, 1998
 > import Control.Monad (forM_)
 > import Data.List
 > import Prelude hiding (length, or, foldr, maximum, concat, foldl)
+> import qualified Data.List.NonEmpty as NE
 
 > data BinTree a b = Cell a
 >		   | Node b (BinTree a b) (BinTree a b)
@@ -357,13 +358,13 @@ Pick up the values held in the output components for a circuit
 > collect_outputs (size, ins, outs, states) = map get_output outs
 >    where
 >	get_output (label, p)
->		 = third (head [ head (inports s) | s<-states, p==pid s])
+>		 = third (maybe (error "head: empty list") NE.head (NE.nonEmpty [ maybe (error "head: empty list") NE.head (NE.nonEmpty (inports s)) | s<-states, p==pid s]))
 >	third (_,_,v) = v
 
 
 > simulate :: Signal a => [[a]] -> Circuit a -> [Circuit a]
 > simulate inputs_list circuit@(size, ins, outs, states)
->	= tail (scanl (do_cycle cpd) circuit' inputs_list)
+>	= maybe (error "tail: empty list") NE.tail (NE.nonEmpty (scanl (do_cycle cpd) circuit' inputs_list))
 >     where
 >	circuit' = (size, ins, outs, map init_dffs states)
 >	cpd = critical_path_depth circuit
@@ -530,9 +531,9 @@ Place input values into circuit's input components
 
 > store_inputs :: Signal a => [(Label,a)] -> State a -> State a
 > store_inputs label_inputs state@(PS {compType=Inp})
->	= head [ update_outports state value
+>	= maybe (error "head: empty list") NE.head (NE.nonEmpty [ update_outports state value
 >			| ((label, input_pid), value) <- label_inputs,
->						pid state == input_pid ]
+>						pid state == input_pid ])
 > store_inputs label_inputs state = state
 
 

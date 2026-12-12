@@ -97,7 +97,7 @@ module Shelly
 import Data.String (fromString)
 import Prelude (fromInteger)
 
-import Data.List (all, concatMap, filter, foldl1, foldr1, last, lookup, map,
+import Data.List (all, concatMap, filter, foldl1, foldr1, lookup, map,
                   maximum, (++))
 import Data.Either (Either(Left, Right), either)
 import Data.Tuple (fst, uncurry)
@@ -169,6 +169,7 @@ import System.Process
   , createProcess, waitForProcess, terminateProcess
   , ProcessHandle, StdStream(..)
   )
+import qualified Data.List.NonEmpty as NE
 
 -- | Argument converter for the variadic argument version of 'run' called 'cmd'.
 -- Useful for a type signature of a function that uses 'cmd'.
@@ -1408,7 +1409,7 @@ cp_r from' to' = do
           else do
             -- this takes the name of the from directory
             -- because filepath has no builtin function like `dirname`
-            let d = to </> (last . splitPath $ takeDirectory (addTrailingPathSeparator from))
+            let d = to </> ((maybe (error "last: empty list") NE.last . NE.nonEmpty) . splitPath $ takeDirectory (addTrailingPathSeparator from))
             mkdir_p d >> return d
        ls from >>= mapM_ (\item -> do
          cp_r (from FP.</> takeFileName item) (finalTo FP.</> takeFileName item))

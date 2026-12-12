@@ -182,6 +182,7 @@ import qualified Network.HTTP.Types           as HTTP
 import           Safe
 -------------------------------------------------------------------------------
 import           Aws.Core
+import qualified Data.List.NonEmpty as NE
 -------------------------------------------------------------------------------
 
 -------------------------------------------------------------------------------
@@ -558,7 +559,7 @@ instance FromJSON PrimaryKey where
     parseJSON p = do
        l <- listPKey p
        case length l of
-          1 -> return $ head l 
+          1 -> return $ maybe (error "head: empty list") NE.head (NE.nonEmpty l) 
           _ -> fail "Unable to parse PrimaryKey"     
       where listPKey p'= map (\(k,dval)-> hk (AK.toText k) dval)
                           . KM.toList <$> parseJSON p'
@@ -1133,7 +1134,7 @@ data ItemCollectionMetrics = ItemCollectionMetrics {
 instance FromJSON ItemCollectionMetrics where
     parseJSON (Object o) = ItemCollectionMetrics
       <$> (do m <- o .: "ItemCollectionKey"
-              return $ (\(k, v) -> (AK.toText k, v)) $ head $ KM.toList m)
+              return $ (\(k, v) -> (AK.toText k, v)) $ maybe (error "head: empty list") NE.head (NE.nonEmpty (KM.toList m)))
       <*> o .: "SizeEstimateRangeGB"
     parseJSON _ = fail "ItemCollectionMetrics must be an Object."
 

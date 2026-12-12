@@ -10,6 +10,7 @@ module Tests.TH
    ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Control.Arrow ((***))
 import Data.Char     (isDigit)
@@ -190,7 +191,7 @@ modularName name modu =
 testName :: TestType -> String -> String
 testName Case test = test
 testName Property test =
-   let (s,num) = break isDigit . tail . dropWhile (/= '_') $ test
+   let (s,num) = break isDigit . (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) . dropWhile (/= '_') $ test
     in concat
           [ s
           , if null num

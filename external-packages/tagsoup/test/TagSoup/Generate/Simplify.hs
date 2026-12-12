@@ -3,6 +3,7 @@
 module Simplify(reduceArity, simplifyProg, simplifyExpr, forwarding) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import qualified Data.List.NonEmpty as NE
 
 import Type
 import Data.Generics.PlateData
@@ -33,14 +34,14 @@ simplifyExpr = transformM f
         -- only safe because variables are unique
         f (ECase _ (ELet _ xy z) alts) = f . eLet xy =<< f (eCase z alts)
 
-        f (ECase _ on alts) | (PattAny,ECase _ on2 alts2) <- last alts, on == on2 = f $ eCase on (init alts ++ alts2)
+        f (ECase _ on alts) | (PattAny,ECase _ on2 alts2) <- (maybe (error "last: empty list") NE.last . NE.nonEmpty) alts, on == on2 = f $ eCase on ((maybe (error "init: empty list") NE.init . NE.nonEmpty) alts ++ alts2)
 
         f (ECase _ (EVar on) alts) | any fst alts2 = fmap (eCase (EVar on)) $ sequence $ map snd alts2
             where alts2 = map g alts
                   g (Patt c vs, x) = let b = any (`Map.member` getI x) vs in (b, fmap ((,) (Patt c vs)) $ rep [(on,eApps (eCon c) (map eVar vs)) | b] x)
                   g x = (False, return x)
 
-        f (ECase _ on alts) | (ECon c, vs) <- fromEApps on = head $ concatMap (g c vs) alts ++ [error "simplifyExpr bougus case"]
+        f (ECase _ on alts) | (ECon c, vs) <- fromEApps on = (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ concatMap (g c vs) alts ++ [error "simplifyExpr bougus case"]
             where g c vs (PattAny,x) = [return x]
                   g c vs (Patt c2 vs2, x) = [rep (zip vs2 vs) x | c == c2]
                   g c vs _ = []

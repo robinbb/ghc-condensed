@@ -6,9 +6,9 @@ module System.FilePath.Glob.Directory
    , commonDirectory
    ) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 
-import Data.List (elem, foldr, head, length, map, null, replicate, span,
+import Data.List (elem, foldr, length, map, null, replicate, span,
                   take, unzip, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (fst, snd)
@@ -47,6 +47,7 @@ import System.FilePath.Glob.Utils ( getRecursiveContents
                                   , partitionDL, tailDL
                                   , catchIO
                                   )
+import qualified Data.List.NonEmpty as NE
 -- |Options which can be passed to the 'globDirWith' function.
 data GlobOptions = GlobOptions
   { matchOptions :: MatchOptions
@@ -164,7 +165,7 @@ globDirWith' opts pats@(_:_) dir = do
 -- |A convenience wrapper on top of 'globDir', for when you only have one
 -- 'Pattern' you care about. Returns only the matched paths.
 globDir1 :: Pattern -> FilePath -> IO [FilePath]
-globDir1 p = fmap head . globDir [p]
+globDir1 p = fmap (maybe (error "head: empty list") NE.head . NE.nonEmpty) . globDir [p]
 
 -- |The simplest IO function. Finds matches to the given pattern in the current
 -- working directory. Takes a 'String' instead of a 'Pattern' to avoid the need
@@ -226,7 +227,7 @@ matchTypedAndGo opts (AnyDir n p:ps) path absPath =
          isDir <- doesDirectoryExist absPath
          let m = matchWith (matchOptions opts) (unseparate ps)
              unconditionalMatch =
-                null (unPattern p) && not (isExtSeparator $ head path)
+                null (unPattern p) && not (isExtSeparator $ maybe (error "head: empty list") NE.head (NE.nonEmpty path))
              p' = Pattern (unPattern p ++ [AnyNonPathSeparator])
 
          case unconditionalMatch || matchWith (matchOptions opts) p' path of
@@ -363,7 +364,7 @@ driveSplit = check . split . unPattern
    check (d,ps)
       | null d                      = (Pattern     ps, Nothing)
       | not (null drive)            = (dirify rest ps, Just drive)
-      | isPathSeparator (head rest) = (Pattern     ps, Just "")
+      | isPathSeparator (maybe (error "head: empty list") NE.head (NE.nonEmpty rest)) = (Pattern     ps, Just "")
       | otherwise                   = (dirify d    ps, Nothing)
     where
       (drive, rest) = splitDrive d

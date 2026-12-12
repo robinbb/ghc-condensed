@@ -87,6 +87,7 @@ import GHC.Data.Maybe ( expectJust )
 import GHC.Unit.Module
 
 import Data.List  ( find, partition, intersperse )
+import qualified Data.List.NonEmpty as NE
 
 -- | A declarative description of an auxiliary binding that should be
 -- generated. See @Note [Auxiliary binders]@ for a more detailed description
@@ -740,8 +741,8 @@ gen_Bounded_binds loc (DerivInstTys{dit_rep_tc = tycon})
     min_bound_enum = mkHsVarBind loc minBound_RDR (nlHsVar data_con_1_RDR)
     max_bound_enum = mkHsVarBind loc maxBound_RDR (nlHsVar data_con_N_RDR)
 
-    data_con_1     = head data_cons
-    data_con_N     = last data_cons
+    data_con_1     = NE.head (expectNonEmpty data_cons)
+    data_con_N     = NE.last (expectNonEmpty data_cons)
     data_con_1_RDR = getRdrName data_con_1
     data_con_N_RDR = getRdrName data_con_N
 

@@ -56,7 +56,7 @@ module Happstack.Server.FileServe.BuildingBlocks
 
 import Control.Monad ((>>=), (>>))
 
-import Data.List (all, cycle, drop, filter, last, map, reverse, unlines,
+import Data.List (all, cycle, drop, filter, map, reverse, unlines,
                   zip, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (Bool(False, True), not, otherwise, (&&))
@@ -70,7 +70,7 @@ import Data.String (String)
 import Text.Read (Read)
 import Text.Show (Show(show))
 import System.IO (FilePath, IO)
-import Prelude (Integer, Integral(div), Num(fromInteger))
+import Prelude (Integer, Integral(div), Num(fromInteger), error)
 
 import Control.Exception            as E (IOException, bracket, catch)
 import Control.Monad                (MonadPlus(mzero), msum)
@@ -95,6 +95,7 @@ import System.Log.Logger            (Priority(DEBUG), logM)
 import           Text.Blaze.Html             ((!))
 import qualified Text.Blaze.Html5            as H
 import qualified Text.Blaze.Html5.Attributes as A
+import qualified Data.List.NonEmpty as NE
 
 -- * Mime-Type / Content-Type
 
@@ -379,7 +380,7 @@ fileServe' serveFn mimeFn indexFn localPath = do
                           | True = "NOT FOUND"
                liftIO $ logM "Happstack.Server.FileServe" DEBUG ("fileServe: "++show fp++" \t"++status)
                if de
-                  then if last (rqUri rq) == '/'
+                  then if maybe (error "last: empty list") NE.last (NE.nonEmpty (rqUri rq)) == '/'
                           then indexFn fp
                           else do let path' = addTrailingPathSeparator (rqUri rq)
                                   seeOther path' (toResponse path')

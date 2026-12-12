@@ -26,6 +26,7 @@ import Data.Char (isSpace)
 import Data.List (intersperse)
 
 import Test.QuickCheck
+import qualified Data.List.NonEmpty as NE
 
 main :: IO ()
 main = do
@@ -364,7 +365,7 @@ Definition of fill (fcat/fsep)
 
 -}
 prop_fcat_vcat :: [Doc ()] -> Bool
-prop_fcat_vcat ds = last (flattenDoc $ fcat ds) `deq` last (flattenDoc $ vcat ds)
+prop_fcat_vcat ds = maybe (error "last: empty list") NE.last (NE.nonEmpty (flattenDoc $ fcat ds)) `deq` maybe (error "last: empty list") NE.last (NE.nonEmpty (flattenDoc $ vcat ds))
 
 prop_fcat :: [Doc ()] -> Bool
 prop_fcat ds = fcat ds `rdeq` fillDef False (filter (not . isEmpty) ds)
@@ -748,7 +749,7 @@ extractTextZZ = filter (\c -> not (isSpace c) && c /= '/' && c /= '\\')
 punctuateDef :: Doc () -> [Doc ()] -> [Doc ()]
 punctuateDef p [] = []
 punctuateDef p ps = 
-    let (dsInit,dLast) = (init ps, last ps) in
+    let (dsInit,dLast) = (maybe (error "init: empty list") NE.init (NE.nonEmpty ps), maybe (error "last: empty list") NE.last (NE.nonEmpty ps)) in
     map (\d -> d <> p) dsInit ++ [dLast]
        
 -- (4) QuickChecking improvments and bug fixes
@@ -985,7 +986,7 @@ docifyLayout :: [(Int,String)] -> Doc ()
 docifyLayout = vcat . map (\(k,t) -> nest k (text t))
     
 oneLineRender :: Doc () -> String
-oneLineRender = olr . abstractLayout . last . flattenDoc where
+oneLineRender = olr . abstractLayout . (maybe (error "last: empty list") NE.last . NE.nonEmpty) . flattenDoc where
     olr = concat . intersperse " " . map snd
 
 -- because of invariant 4, we do not have to expand to layouts here

@@ -648,6 +648,93 @@ error ".." }`). The recompilation test RecompCompletePragma shows
 recompilation through the error itself and a missing-signature canary, since
 no COMPLETE-dependent warning is left.
 
+The partial list functions are gone (2026-12-10): `head`, `tail`, `init` and
+`last` are not in `GHC.Internal.List`, so not in `Prelude`, `Data.List`,
+`GHC.List` or `GHC.OldList`, and the `x-partial` category went with them
+(`-Wx-partial` parses as any custom category and controls nothing;
+`DELETED-WARNINGS.md`). A use is written with `Data.List.NonEmpty`: `NE.head
+(expectNonEmpty xs)` in the compiler (`GHC.Utils.Misc`; the `GHC.Prelude`
+proxies are gone too), `maybe (error "head: empty list") NE.head
+(NE.nonEmpty xs)` elsewhere, the error the function raised written out, a
+`(x : xs)` pattern or a case on `nonEmpty` where the match already proves
+the list non-empty, and `import qualified Data.List.NonEmpty as NE` after
+the module's first import, since the last may sit under CPP. The sites were
+found from HIE files, which name the function and the argument's span:
+`build-warnings/sweep.rb --hie` for the test roots,
+`_build-work/scan-hie-compiler.rb` (one-shot, Hadrian's flags) for the
+compiler, `_build-work/scan-hie-corpus.rb` (`typecheck.rb` with
+`-fwrite-ide-info`, over `bench:` components too) for the corpus;
+`_build-work/hie-sites/` lists them (`hie-sites`, `collect.rb`) and rewrites
+them (`rewrite.rb`: nested sites innermost first, a layout block a keyword
+after the site opens re-indented, the names the replacement needs added to
+the Prelude import list). The blind spots, each edited by hand: a module
+Hadrian compiled with `-Wno-x-partial` (haskeline, parsec, filepath,
+haddock-api, `ghc/`, text's RealFloat, ghc-boot-th's Ppr) or `-w`, a test
+the sweep cannot typecheck alone, a generated parser (alex's LINE pragmas
+misplace Scan.x's sites), filepath's template in OsPath mode (its String
+branch defines `last` and `init` itself), a module with its own `error` or
+`(.)` (ShellCheck, semigroupoids), a literal under OverloadedStrings
+(`fromString`). happy's template matches its catch frames instead of taking
+their head and tail (`dropUnusedTemplateImports`'s table in Generate.hs, the
+corpus copies and their checked-in parsers) and the generated `happyReport`
+drops its token with `drop 1` (`ProduceCode.lhs`). The tests of the four
+functions went (list001's sections); T10501, break009 and print027 use other
+bottoms or functions, json_warn's categorised example is gone, and a stderr
+that showed the warning lost that block.
+The build then taught four things the scans could not: the bootstrap
+compiler's base still has the four, so a stage-0 module that defines its own
+(`GHC.Prelude.Basic`, `BooleanFormula`, os-string's Word16, Cabal-syntax's
+compat Prelude) keeps its hiding clause under `#if MIN_VERSION_base(4,23,0)
+.. #else .. #endif`, while a clause hiding Cabal's compat Prelude's `head`,
+`init`, `last` or `tail` (NonEmpty's, in both bases: HcPkg, cabal-install)
+stays as it is, since a hiding scan by name cannot tell the two apart;
+ghc-internal's modules cannot use the NonEmpty functions, which are base's
+own (Float's `dropLast`, Monad.Fix's `listHead`, TH.Syntax's pattern guard
+on the reversed list), and Float importing `GHC.Internal.Data.List.NonEmpty`
+closed a module cycle through `Data.List`, `Storable` and `Read`; Hadrian
+links the bootstrap compiler's Cabal, whose `Paths_*` template takes a
+directory's last character with `List.last`, so `dropNoRebindableSyntax` in
+`Hadrian/Haskell/Cabal/Parse.hs` rewrites that block and drops the
+`Data.List` import; and Shake reruns no rule for a code change alone, so a
+fix-up table applies only after the generated file (and, for a Paths module,
+its directory's `cabal_macros.h`) is deleted, and a table string must spell
+the generated text's backslashes doubled (`\n`, `\t`).
+A flag strip over cabal files must remove the token alone: a `ghc-options:`
+whose value sits on the next line is not empty, and the manifest's own notes
+name the flags.
+The corpus's HIE scan covered only the components `typecheck.rb` could
+typecheck, and the tier runs then failed in test suites, benchmarks, Setup
+scripts and happy grammars that import the four by name:
+`_build-work/xp-text-fix/scan-corpus-imports.rb` finds the import items
+and hiding entries of the list modules over the corpus text (each is an
+error of its own) and the bare uses in modules importing Prelude whole,
+`fix-xp-corpus.rb` drops the items and entries and rewrites each bare or
+alias-qualified use to `(maybe (error "head: empty list") NE.head .
+NE.nonEmpty)`, adding the NE import and the Prelude names it needs, unless
+the file binds the name itself or another import provides it (Data.Text,
+Data.ByteString, Data.Vector; a mutable vector's init and tail), and
+`verify-xp-sites.rb` rechecks every site against a nesting-aware mask and
+reverts one in a comment, a string or a binding position, since the
+fixer's mask missed a nested block comment, a quote inside a char literal,
+a string gap and a pattern variable in a cons or infix constructor pattern
+(ShellCheck binds `head`, `tail` and `last` as variables); a reverted
+pattern variable's uses go back by hand. A RULES pragma is a comment to
+both (Protolude's scanl rule takes `drop 1`); a re-exporting prelude loses
+its export items (base-compat's four); a package that makes a prepositive
+`qualified` an error gets the postpositive import (resource-pool); a
+module with a whole import of a package-local prelude may get a redundant
+Prelude item, which the build reports and `unused.rb` trims.
+The fixer is not idempotent: once it has dropped a `hiding` entry, a second
+run sees a whole Prelude import and rewrites the names that entry hid
+(dlist's own `head` and `tail`), so a repeat run is checked against HEAD's
+hiding lists, and the repair rebuilds each changed line from git's hunk
+against HEAD, rewriting only the tokens qualified with an alias of a list
+module (`List.head`, `Prelude.last`), since a line can hold both a list use
+and the module's own name (`List.head (head . fromList)`, `head =
+Data.List.head`). An import inserted after a file's first import can land
+inside a CPP branch (bytestring's test template): it goes after the
+unconditional `import Prelude`.
+
 An unused package is an error by default (`-Wunused-packages`, kept as a
 flag: `-Wwarn=unused-packages` makes it a warning, `-Wno-` turns it off;
 `DELETED-WARNINGS.md`, "Changed defaults"): a `-package` or `-package-id`

@@ -8,10 +8,10 @@
 
 module Min_degree (min_degree) where
 
-import Prelude (fromInteger)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
 
-import Data.List (elem, filter, foldl1, head, length, map, tail, (++))
+import Data.List (elem, filter, foldl1, length, map, (++))
 import Data.Bool (Bool(False, True), otherwise, (||))
 import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord((<)))
@@ -21,6 +21,7 @@ import Prelude (Num((-)))
 import Defs
 import S_Array	-- not needed w/ proper module handling
 import Data.List(nub,partition)--1.3
+import qualified Data.List.NonEmpty as NE
 
 -- minimum degree ordering
 -- the entry lists in old_rows must be in assending order
@@ -50,7 +51,7 @@ min_degree old_rows = find_min init_counts [] [] []
 		updt = count_update new_cols []
 		-- counts of remaining rows
 		remaining = sparse_assocs counts
-		pivot_i = case head remaining of { (_, (pivot_i:_)) -> pivot_i; _ -> error "find_min: unexpected value" }
+		pivot_i = case maybe (error "head: empty list") NE.head (NE.nonEmpty remaining) of { (_, (pivot_i:_)) -> pivot_i; _ -> error "find_min: unexpected value" }
 		-- (List of) cliques with the processed column removed.
 		-- Also, whole clique is removed if there is less
 		-- 2 entries in it.
@@ -59,7 +60,7 @@ min_degree old_rows = find_min init_counts [] [] []
 		do_rm (cli:clis) rmd =
 			do_rm clis
 			(
-				if (l2 == []) || (head l2) /= pivot_i
+				if (l2 == []) || (maybe (error "head: empty list") NE.head (NE.nonEmpty l2)) /= pivot_i
 				then cli:rmd
 				else
 					case r of
@@ -67,7 +68,7 @@ min_degree old_rows = find_min init_counts [] [] []
 					_         -> rmd
 			)
 			where
-			r = l1 ++ (tail l2)
+			r = l1 ++ (maybe (error "tail: empty list") NE.tail (NE.nonEmpty l2))
 			(l1,l2) = partition ((<) pivot_i) cli
 		do_rm _ res = res
 		-- new cliques
