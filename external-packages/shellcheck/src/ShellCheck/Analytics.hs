@@ -19,7 +19,7 @@
 -}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE PatternGuards #-}
-module ShellCheck.Analytics (checker, optionalChecks, ShellCheck.Analytics.runTests) where
+module ShellCheck.Analytics (checker, optionalChecks, ShellCheck.Analytics.runTests, checkList, lt, ltt) where
 
 import Prelude (fromInteger, negate)
 import Prelude (error)

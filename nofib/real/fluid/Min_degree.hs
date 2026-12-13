@@ -6,7 +6,7 @@
 	XZ, 19/2/92
 -}
 
-module Min_degree (min_degree) where
+module Min_degree (min_degree, inter_sec) where
 
 import Prelude (fromInteger, maybe)
 import Prelude (error)

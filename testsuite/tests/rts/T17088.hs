@@ -2,7 +2,7 @@
 {-# LANGUAGE MagicHash     #-}
 {-# LANGUAGE UnboxedTuples #-}
 
-module Main (main) where
+module Main (main, IBA(..)) where
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger, maybe)

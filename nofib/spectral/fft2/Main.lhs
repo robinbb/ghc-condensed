@@ -1,4 +1,4 @@
-> module Main(main) -- floating point benchmark - Fourier transforms
+> module Main(main, valfft, valdft, squareWave, sqwC, sineWave, snwC) -- floating point benchmark - Fourier transforms
 > where             --     Rex Page (rpage@trc.amoco.com)
 > import Control.Monad (fail, (>>=))
 > import Prelude (fromInteger)

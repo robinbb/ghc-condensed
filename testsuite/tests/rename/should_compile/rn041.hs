@@ -1,4 +1,3 @@
-{-# OPTIONS -fwarn-unused-binds #-}
 
 -- Test reports of unused bindings
 

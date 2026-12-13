@@ -3,6 +3,8 @@
 
 {-# OPTIONS_GHC -fno-warn-partial-type-signatures #-}
 
+module Main (main, Expr(..)) where
+
 import Control.Monad ((>>))
 import Data.Function (($))
 import Data.Int (Int)

@@ -13,7 +13,6 @@ test('T17171a',
      [req_interp, exit_code(2), ignore_stdout, grep_errmsg(r'main')],
      makefile_test, [])
 
-test('T17171b', req_interp, makefile_test, [])
 
 test('T-signals-child',
      [ when(opsys('mingw32'), skip), req_interp

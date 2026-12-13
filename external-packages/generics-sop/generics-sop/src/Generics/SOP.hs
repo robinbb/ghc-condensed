@@ -1,5 +1,4 @@
 {-# LANGUAGE UndecidableInstances #-}
-{-# OPTIONS_GHC -fno-warn-unused-binds #-}
 -- | Main module of @generics-sop@
 --
 -- In most cases, you will probably want to import just this module,

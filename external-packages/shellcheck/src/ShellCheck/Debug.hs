@@ -74,7 +74,7 @@ Afterwards, you can run the ShellCheck tool, as if from the shell, with:
 
 -}
 
-module ShellCheck.Debug () where
+module ShellCheck.Debug (shellcheckString, dummySystemInterface, cfgParams, exampleScript, parseScriptString, stringToAst, astToCfgResult, astToDfa, astToCfg, stringToCfg, stringToDfa, cfgToGraphViz, stringToCfgViz, stringToDfaViz, stringToDetailedCfgViz, dfaToGraphViz, cfgToGraphVizWith, quoteViz, escapeViz, astToGraphViz, tagVizEntries) where
 
 import Prelude (fromInteger)
 

@@ -593,6 +593,99 @@ one module is grepped for in its siblings before the run, and weeder's
 golden output, which carries the line of a fixture declaration that a
 stripped pragma moved.
 
+An unused top-level definition is an error with no flag as well
+(`DELETED-WARNINGS.md`, 2026-12-13): a top-level name that is neither
+exported nor used, a function or variable, a type constructor or class, a
+data constructor, a record field or a class method, stops the module,
+under `-w` too (GHC-40910 with the `UnusedNameTopDecl` provenance; the
+`-Wunused-binds` group went with its last member). A name beginning with an
+underscore is never reported, a module without an export list exports
+everything and is never affected, a headerless module is `Main (main)`,
+and in an hs-boot file only a definition without a parent is reported. Use
+is transitive from the roots (`findUses` from the exports in `tcg_dus`,
+plus `tcg_keep`): the exports, the bodies of instance declarations, rules
+and annotations. Measured with the built compiler: an instance that
+*defines* a method does not use it, a deriving clause does not keep the
+constructors (`addUsedDataCons` serves the import check only), an
+associated type instance does use its family, and a use inside an unused
+binding counts for nothing, so `_x = f` keeps `f` dead. A spliced
+declaration is reported at its splice (brick's `suffixLenses`); a
+generated parser or lexer defines template bindings the grammar never
+uses, which `dropUnusedTemplateBindings` in `hadrian/src/Rules/Generate.hs`
+deletes per generated file (the names the build reported; `happyInTok`
+applies the `HappyAbsSyn` newtype constructor, which happy's note wants
+kept, instead of a synonym) and the corpus wrapper deletes from a
+generated module on the error's report; alex's injected
+`-fno-warn-unused-binds` pragma line goes the same way as its imports
+line. The check runs after the typechecker and masks nothing, so the
+measurement is a warning pass with the still-flagged compiler:
+`build-warnings/sweep.rb --flag unused-top-binds --code 40910` (3,484
+sites in 387 files of the test roots, 1,000 of them two renamer timing
+tests and 1,256 the hartel programs), the testsuite with
+`EXTRA_HC_OPTS=-Werror=unused-top-binds` (which Hadrian's RunTest reads;
+a `-w` in a test's flags hides the run's sites, nofib's, and the
+diffs show the error without the `error:` word), a corpus build through a
+wrapper root appending `-Wwarn -Wunused-top-binds` with tests
+(`_build-work/make-wrap-root-utb.rb`, `utb-sites.rb`: 685 sites in 91
+files) and `_build-work/scan-corpus-utb.rb` for the modules a pragma or
+`-w` hid, then the edited tree verified under the same harness to zero
+before the compiler changed. The fix by shape: a module with an export
+list exports the dead names on the list's closing line (a type exported
+abstractly becomes `T(..)`), a `(main)` list with many dead names goes,
+a headerless run test loses the dead declaration group, a headerless
+test with an expected stderr underscores it, and a fixture whose point is
+an unexported name uses it from an instance body (the module-system tests,
+T25901's helpers), never from a deriving clause or an underscored binding;
+`_build-work/rewrite-utb.rb` did the mechanical shapes, blind to a header
+inside a block comment (dsrun006, nucleic2) and to an `#include`d prelude
+reported through its includers (hartel's Fast2haskell.hs must not be
+edited). Tests whose point was the warning are compile_fail.
+
+The build and the testsuite run then found what the measurement could not: a
+ghci script uses the unexported top-level names of the module it loads, so a
+headerless file a `.script` loads keeps its definitions under `module Main
+where` (ghcirun002, T13087), and a name a script expects out of scope stays
+unexported and named, kept alive by an `{-# ANN g () #-}` pragma, which the
+renamer counts as a use (Safe Haskell rejects ANN: an underscore there, and
+the message accepted); a data constructor cannot take an underscore, so
+T5631 exports its type (`HappyAbsSyn(..)`) and underscores its other 205
+names; a dead definition's INLINE pragma, the `where` block it alone owned
+and the imports it alone used surface only in the run; a Core or IPE dump
+test changes when a dead binding is exported rather than deleted (T12603,
+T21717, T23907: delete); haddock's html fixtures are outside the sweep roots
+(typechecked in a loop: twelve files whose hidden constructors, fields and
+methods are what they document, kept with ANN pragmas, which haddock does
+not render, so no ref changed); and `--only=` with a name that is not a test
+(Test4, a helper module) aborts the whole run. The fresh-dist tier runs then
+found a type-level operator in an export list (`type (<&>)`), a benchmark
+stanza whose only use of a package was dead, which the unused-packages check
+then reports, and the corpus wrapper's generated-file test keyed on
+`alex_tab_size`, which its own first heal deletes (now `alex_base`); and
+alex's own test suite, which compiles its lexers through the wrapper with
+`-Wall -Werror` once alex builds, taught the heal the template's type
+synonym (`type Byte`) and its infix definition (`` `andBegin` ``), a
+definition's inner `#ifdef` (runAlex's user-state field), and had one
+grammar with dead user code (default_typeclass.x exports everything). An
+import the fork's import pass listed for a template binding becomes
+unused once the wrapper deletes that binding, and is reported at the
+grammar through its LINE pragma, needed in the first round and dead in
+the second (language-javascript's `Data.Tuple (uncurry)` and
+`Data.Function ((.))` for `utf8Encode`): the wrapper maps such a site
+through the pragma to the generated file, found under the `-i`
+directories, and trims it there (`remap_grammar_site`), the grammar
+unchanged; cabal hands ghc its arguments in a response file (`@file`),
+so the wrapper reads that file before looking at them (`ghc_args`), and
+GHC quotes the generated file's physical line under the grammar's line
+number, so the remapped site drops the quoted text. `check.rb --only` takes
+roots only and silently ignores a dependency's name: verify a dependency
+through a root that needs it (hjsmin for language-javascript). A test
+whose fixture is dead code by design (weeder's
+`weed`) underscores it and its golden output. check.rb's row for a
+project root says ok while a package inside the project fails to build
+(purescript's happy-lib 2.0.2, whose pruned parsers kept the `let` block
+of a deleted `happyMonad2Reduce` after the template's blank line): read
+the project's own `build finished` line.
+
 `-Wunbanged-strict-patterns` is deleted outright (2026-12-12), its
 diagnostic (GHC-21030) and check with it, and nothing replaces them: a local
 pattern binding that binds an unlifted variable without an outermost bang

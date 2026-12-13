@@ -1,7 +1,7 @@
 {-# Language TypeFamilyDependencies #-}
 {-# Language UndecidableInstances #-}
 {-# Language UndecidableSuperClasses #-}
-module T18585 (Functor(..)) where
+module T18585 (Functor(..), Y(..)) where
 
 import Data.Kind (Type)
 import Prelude hiding (Functor(..))

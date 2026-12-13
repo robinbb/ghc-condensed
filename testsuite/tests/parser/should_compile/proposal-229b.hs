@@ -1,4 +1,4 @@
-module Proposal229b ((~), (@)) where
+module Proposal229b ((~), (@), r) where
 
 import Data.Bool (Bool(False, True))
 

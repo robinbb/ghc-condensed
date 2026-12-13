@@ -378,13 +378,6 @@ type AlexInput = (PsLoc,StringBuffer)
 alexInputPrevChar :: AlexInput -> Char
 alexInputPrevChar (_,s) = prevChar s '\n'
 
--- backwards compatibility for Alex 2.x
-alexGetChar :: AlexInput -> Maybe (Char,AlexInput)
-alexGetChar inp = case alexGetByte inp of
-                    Nothing    -> Nothing
-                    Just (b,i) -> c `seq` Just (c,i)
-                       where c = chr $ fromIntegral b
-
 alexGetByte :: AlexInput -> Maybe (Word8,AlexInput)
 alexGetByte (loc,s)
   | atEnd s   = Nothing

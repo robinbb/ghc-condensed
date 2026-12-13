@@ -101,7 +101,7 @@ import Prelude
 import Hidden
 import Visible
 
-bla = Nothing
+_bla = Nothing
 
 -- | This comment applies to the /following/ declaration
 -- and it continues until the next non-comment line
@@ -262,8 +262,8 @@ f :: C a => a -> Int
 foreign import ccall g :: Int -> IO CInt
 
 -- | this doc string has a parse error in it: \'
-h :: Int
-h = 42
+_h :: Int
+_h = 42
 
 
 -- $aux1 This is some documentation that is attached to a name ($aux1)
@@ -379,10 +379,10 @@ m :: R
 -- | This function has some arg docs but not a return value doc
 
 -- can't use the original name ('n') with GHC
-newn :: R		-- ^ one of the arguments, an 'R'
+_newn :: R		-- ^ one of the arguments, an 'R'
      -> N1 ()		-- ^ one of the arguments
      -> IO Int
-newn = undefined
+_newn = undefined
 
 
 -- | A foreign import with argument docs
@@ -394,8 +394,8 @@ foreign import ccall unsafe
 
 -- p :: Int
 -- can't use the above original definition with GHC
-newp :: Int
-newp = undefined
+_newp :: Int
+_newp = undefined
 
 -- | a function with a prime can be referred to as 'f''
 -- but f' doesn't get link'd 'f\''
@@ -417,3 +417,9 @@ type CInt = Int
 k = undefined
 l = undefined
 m = undefined
+
+-- Kept alive while unexported: documenting them hidden is the point.
+{-# ANN T2 () #-}
+{-# ANN N4 () #-}
+{-# ANN c () #-}
+{-# ANN ee () #-}

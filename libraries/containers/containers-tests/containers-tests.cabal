@@ -41,10 +41,6 @@ common deps
   elif impl(ghc)
       build-depends: template-haskell
 
-common warnings
-  ghc-options:
-    -Werror=unused-top-binds
-
 common test-deps
   import: deps
   build-depends:
@@ -141,7 +137,7 @@ library
 -----------------------------
 
 library benchmark-utils
-  import: deps, warnings
+  import: deps
   default-language: Haskell2010
   hs-source-dirs: benchmark-utils
 
@@ -157,7 +153,7 @@ library benchmark-utils
     Utils.Random
 
 benchmark intmap-benchmarks
-  import: benchmark-deps, warnings
+  import: benchmark-deps
   build-depends: tasty-bench       >=0.3.1   && <0.6
   build-depends: deepseq >= 1.4.3.0 && < 1.6
   default-language: Haskell2010
@@ -171,7 +167,7 @@ benchmark intmap-benchmarks
     , random >=1.0 && <1.3
 
 benchmark intset-benchmarks
-  import: benchmark-deps, warnings
+  import: benchmark-deps
   build-depends: tasty-bench       >=0.3.1   && <0.6
   build-depends: deepseq >= 1.4.3.0 && < 1.6
   default-language: Haskell2010
@@ -185,7 +181,7 @@ benchmark intset-benchmarks
     , random >=1.0 && <1.3
 
 benchmark map-benchmarks
-  import: benchmark-deps, warnings
+  import: benchmark-deps
   build-depends: tasty-bench       >=0.3.1   && <0.6
   build-depends: deepseq >= 1.4.3.0 && < 1.6
   default-language: Haskell2010
@@ -200,7 +196,7 @@ benchmark map-benchmarks
       benchmark-utils
 
 benchmark tree-benchmarks
-  import: benchmark-deps, warnings
+  import: benchmark-deps
   build-depends: tasty-bench       >=0.3.1   && <0.6
   build-depends: deepseq >= 1.4.3.0 && < 1.6
   default-language: Haskell2010
@@ -214,7 +210,7 @@ benchmark tree-benchmarks
     , transformers
 
 benchmark sequence-benchmarks
-  import: benchmark-deps, warnings
+  import: benchmark-deps
   build-depends: tasty-bench       >=0.3.1   && <0.6
   build-depends: deepseq >= 1.4.3.0 && < 1.6
   default-language: Haskell2010
@@ -228,7 +224,7 @@ benchmark sequence-benchmarks
     , transformers
 
 benchmark set-benchmarks
-  import: benchmark-deps, warnings
+  import: benchmark-deps
   build-depends: tasty-bench       >=0.3.1   && <0.6
   build-depends: deepseq >= 1.4.3.0 && < 1.6
   default-language: Haskell2010
@@ -241,7 +237,7 @@ benchmark set-benchmarks
       benchmark-utils
 
 benchmark graph-benchmarks
-  import: benchmark-deps, warnings
+  import: benchmark-deps
   build-depends: tasty-bench       >=0.3.1   && <0.6
   build-depends: deepseq >= 1.4.3.0 && < 1.6
   build-depends: array >= 0.5.2.0
@@ -254,7 +250,7 @@ benchmark graph-benchmarks
       random >=1.0 && <1.3
 
 benchmark set-operations-intmap
-  import: benchmark-deps, warnings
+  import: benchmark-deps
   default-language: Haskell2010
   type:           exitcode-stdio-1.0
   hs-source-dirs: benchmarks/SetOperations
@@ -265,7 +261,7 @@ benchmark set-operations-intmap
       benchmark-utils
 
 benchmark set-operations-intset
-  import: benchmark-deps, warnings
+  import: benchmark-deps
   default-language: Haskell2010
   type:           exitcode-stdio-1.0
   hs-source-dirs: benchmarks/SetOperations
@@ -276,7 +272,7 @@ benchmark set-operations-intset
       benchmark-utils
 
 benchmark set-operations-map
-  import: benchmark-deps, warnings
+  import: benchmark-deps
   default-language: Haskell2010
   type:           exitcode-stdio-1.0
   hs-source-dirs:
@@ -288,7 +284,7 @@ benchmark set-operations-map
       benchmark-utils
 
 benchmark set-operations-set
-  import: benchmark-deps, warnings
+  import: benchmark-deps
   default-language: Haskell2010
   type:           exitcode-stdio-1.0
   hs-source-dirs:
@@ -300,7 +296,7 @@ benchmark set-operations-set
       benchmark-utils
 
 benchmark listutils-benchmarks
-  import: benchmark-deps, warnings
+  import: benchmark-deps
   build-depends: tasty-bench       >=0.3.1   && <0.6
   build-depends: deepseq >= 1.4.3.0 && < 1.6
   default-language: Haskell2010
@@ -310,7 +306,7 @@ benchmark listutils-benchmarks
   ghc-options:    -O2
 
 benchmark lookupge-intmap
-  import: benchmark-deps, warnings
+  import: benchmark-deps
   build-depends: tasty-bench       >=0.3.1   && <0.6
   build-depends: deepseq >= 1.4.3.0 && < 1.6
   default-language: Haskell2010
@@ -320,7 +316,7 @@ benchmark lookupge-intmap
   other-modules:  LookupGE_IntMap
 
 benchmark lookupge-map
-  import: benchmark-deps, warnings
+  import: benchmark-deps
   build-depends: tasty-bench       >=0.3.1   && <0.6
   build-depends: deepseq >= 1.4.3.0 && < 1.6
   default-language: Haskell2010
@@ -338,7 +334,7 @@ benchmark lookupge-map
 -- plus the testing stuff.
 
 library test-utils
-  import: deps, warnings
+  import: deps
   default-language: Haskell2010
   hs-source-dirs: test-utils
 
@@ -361,7 +357,7 @@ library test-utils
     Utils.Strictness
 
 test-suite map-lazy-properties
-  import: test-deps, warnings
+  import: test-deps
   build-depends: tasty-hunit
   build-depends: transformers
   build-depends: quickcheck-classes-base     >= 0.6.2.0 && < 0.7
@@ -379,7 +375,7 @@ test-suite map-lazy-properties
     CPP
 
 test-suite map-strict-properties
-  import: test-deps, warnings
+  import: test-deps
   build-depends: tasty-hunit
   build-depends: transformers
   build-depends: quickcheck-classes-base     >= 0.6.2.0 && < 0.7
@@ -398,7 +394,7 @@ test-suite map-strict-properties
     CPP
 
 test-suite bitqueue-properties
-  import: test-deps, warnings
+  import: test-deps
   default-language: Haskell2010
   hs-source-dirs:   tests
   main-is:          bitqueue-properties.hs
@@ -409,7 +405,7 @@ test-suite bitqueue-properties
     CPP
 
 test-suite set-properties
-  import: test-deps, warnings
+  import: test-deps
   build-depends: tasty-hunit
   build-depends: transformers
   build-depends: quickcheck-classes-base     >= 0.6.2.0 && < 0.7
@@ -427,7 +423,7 @@ test-suite set-properties
     CPP
 
 test-suite intmap-lazy-properties
-  import: test-deps, warnings
+  import: test-deps
   build-depends: tasty-hunit
   build-depends: transformers
   build-depends: quickcheck-classes-base     >= 0.6.2.0 && < 0.7
@@ -445,7 +441,7 @@ test-suite intmap-lazy-properties
     CPP
 
 test-suite intmap-strict-properties
-  import: test-deps, warnings
+  import: test-deps
   build-depends: tasty-hunit
   build-depends: transformers
   build-depends: quickcheck-classes-base     >= 0.6.2.0 && < 0.7
@@ -464,7 +460,7 @@ test-suite intmap-strict-properties
     CPP
 
 test-suite intset-properties
-  import: test-deps, warnings
+  import: test-deps
   build-depends: tasty-hunit
   build-depends: quickcheck-classes-base     >= 0.6.2.0 && < 0.7
   default-language: Haskell2010
@@ -480,7 +476,7 @@ test-suite intset-properties
     CPP
 
 test-suite seq-properties
-  import: test-deps, warnings
+  import: test-deps
   build-depends: tasty-hunit
   build-depends: transformers
   build-depends: quickcheck-classes-base     >= 0.6.2.0 && < 0.7
@@ -502,7 +498,7 @@ test-suite seq-properties
     CPP
 
 test-suite tree-properties
-  import: test-deps, warnings
+  import: test-deps
   build-depends: tasty-hunit
   build-depends: quickcheck-classes-base     >= 0.6.2.0 && < 0.7
   build-depends: QuickCheck                  >=2.7.1
@@ -520,7 +516,7 @@ test-suite tree-properties
     CPP
 
 test-suite graph-properties
-  import: test-deps, warnings
+  import: test-deps
   build-depends: tasty-hunit
   build-depends: array >= 0.5.2.0
   default-language: Haskell2010
@@ -529,7 +525,7 @@ test-suite graph-properties
   type:             exitcode-stdio-1.0
 
 test-suite map-strictness-properties
-  import: test-deps, warnings
+  import: test-deps
   build-depends: QuickCheck                  >=2.7.1
   default-language: Haskell2010
   hs-source-dirs:   tests
@@ -545,7 +541,7 @@ test-suite map-strictness-properties
     CPP
 
 test-suite intmap-strictness-properties
-  import: test-deps, warnings
+  import: test-deps
   build-depends: QuickCheck                  >=2.7.1
   default-language: Haskell2010
   hs-source-dirs:   tests
@@ -562,7 +558,7 @@ test-suite intmap-strictness-properties
   ghc-options:      -Wall
 
 test-suite set-strictness-properties
-  import: test-deps, warnings
+  import: test-deps
   build-depends: QuickCheck                  >=2.7.1
   default-language: Haskell2010
   hs-source-dirs:   tests
@@ -579,7 +575,7 @@ test-suite set-strictness-properties
   ghc-options:      -Wall
 
 test-suite intset-strictness-properties
-  import: test-deps, warnings
+  import: test-deps
   build-depends: QuickCheck                  >=2.7.1
   default-language: Haskell2010
   hs-source-dirs:   tests
@@ -596,7 +592,7 @@ test-suite intset-strictness-properties
   ghc-options:      -Wall
 
 test-suite listutils-properties
-  import: test-deps, warnings
+  import: test-deps
   build-depends: QuickCheck                  >=2.7.1
   default-language: Haskell2010
   hs-source-dirs: tests

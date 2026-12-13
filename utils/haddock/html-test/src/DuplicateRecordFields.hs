@@ -23,3 +23,6 @@ data RawReplay = RawReplay
     -- Rocket League, this is always empty. However it is not technically
     -- invalid to put something here.
     }
+
+-- Kept alive while unexported: documenting them hidden is the point.
+{-# ANN Int () #-}

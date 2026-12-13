@@ -10,4 +10,4 @@ unit p where
         f :: a -> a
     module A(T) where
         import H(T(T),f)
-        x = f T :: T
+        _x = f T :: T

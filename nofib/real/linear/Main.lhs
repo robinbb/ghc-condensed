@@ -99,8 +99,6 @@ import NofibUtils
 
 
 
-conv1 (Cg_stateC _ r _ _ _) =
-    (norm r) < 0.000001
 
 conv2 (Cg_stateC _ r _ _ _) =
     sqrt (norm r) < 0.0000004
@@ -186,11 +184,8 @@ header =
 
 
 
-easy_data = "easy_data"
 hard_data = "hard_data"
-gcomp_data   = "gcomp_data"
 bilu      = "bilu"
-none      = "none"
 
 \end{code}
 

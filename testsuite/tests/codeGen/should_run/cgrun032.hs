@@ -2,6 +2,8 @@
 -- !! pattern-matching failure on functions that return Int#
 
 --import PrelBase --ghc1.3
+module Main (main, Response(..), Bar(..)) where
+
 import Prelude (fromInteger)
 import Text.Show (shows)
 import System.IO (putStr)

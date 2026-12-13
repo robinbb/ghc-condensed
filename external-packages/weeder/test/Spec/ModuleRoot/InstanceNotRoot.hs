@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-unused-top-binds #-}
 module Spec.ModuleRoot.InstanceNotRoot (C(..), T(..)) where
 
 import Data.Function (id)

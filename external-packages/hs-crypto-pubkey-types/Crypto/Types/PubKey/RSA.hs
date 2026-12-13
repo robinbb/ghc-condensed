@@ -13,7 +13,7 @@ module Crypto.Types.PubKey.RSA
     , private_n
     , toPublicKey
     , toPrivateKey
-    ) where
+    , private_e) where
 
 import Prelude (fromInteger, maybe, error)
 

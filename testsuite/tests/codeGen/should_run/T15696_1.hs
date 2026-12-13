@@ -1,5 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 
+module Main (main, T(..)) where
+
 import System.IO (IO, print)
 import GHC.Exts
 

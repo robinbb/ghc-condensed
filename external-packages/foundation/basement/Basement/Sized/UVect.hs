@@ -30,7 +30,7 @@ module Basement.Sized.UVect
     , reverse
     , sortBy
     , intersperse
-    ) where
+    , create, write, read) where
 
 import           Basement.Compat.Base
 import           Basement.Nat

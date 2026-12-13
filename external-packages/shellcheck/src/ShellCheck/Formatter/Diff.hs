@@ -18,7 +18,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 -}
 {-# LANGUAGE TemplateHaskell #-}
-module ShellCheck.Formatter.Diff (format, ShellCheck.Formatter.Diff.runTests) where
+module ShellCheck.Formatter.Diff (format, ShellCheck.Formatter.Diff.runTests, yellow) where
 
 import Prelude (fromInteger)
 import Prelude (error)

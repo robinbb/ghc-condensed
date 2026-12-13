@@ -1,6 +1,6 @@
 {-# LANGUAGE PatternSynonyms #-}
 
-module Foo ( A(foo) ) where
+module Foo ( A(foo, A, P) ) where
 
 import Data.Int (Int)
 

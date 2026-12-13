@@ -43,7 +43,7 @@ module Text.Hamlet
     , attrsToHtml
      -- * low-level
     , hamletFromString
-    ) where
+    , ixhamlet, varName, strToExp) where
 
 import Control.Monad (fail, (>>=))
 

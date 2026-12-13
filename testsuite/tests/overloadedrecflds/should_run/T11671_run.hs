@@ -1,5 +1,5 @@
 {-# LANGUAGE OverloadedLabels      #-}
-{-# LANGUAGE MagicHash             #-}
+{-# LANGUAGE MagicHash             #-} module Main where
 
 import Prelude (fromInteger)
 import Data.List ((++))

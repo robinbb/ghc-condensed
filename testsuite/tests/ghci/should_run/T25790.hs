@@ -1,6 +1,6 @@
 module T25790
     ( nest
-    ) where
+    , RunS(..)) where
 
 import Data.Int (Int)
 import System.IO (IO)

@@ -1,4 +1,6 @@
 
+module Main (main, Foo(..)) where
+
 import Prelude hiding (ifThenElse)  -- the module defines its own
 
 class IfThenElse a b where

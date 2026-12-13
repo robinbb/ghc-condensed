@@ -1,4 +1,4 @@
-module TupleTyConUserSyntaxA (module GHC.Tuple) where
+module TupleTyConUserSyntaxA (module GHC.Tuple, T1, T2, T23, T64) where
 
 import GHC.Tuple
 

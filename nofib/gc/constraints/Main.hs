@@ -48,23 +48,10 @@ maxLevel ((var := _):_) = var
 complete :: CSP -> State -> Bool
 complete CSP{vars=vars} s = maxLevel s == vars
 
-generate :: CSP -> [State]
-generate CSP{vals=vals,vars=vars} = g vars
-  where g 0 = [[]]
-        g var = [ (var := val):st | val <- [1..vals], st <- g (var-1) ]
 
-inconsistencies :: CSP -> State -> [(Var,Var)]
-inconsistencies CSP{rel=rel} as =  [ (level a, level b) | a <- as, b <- reverse as, a > b, not (rel a b) ]
 
-consistent :: CSP -> State -> Bool
-consistent csp = null . (inconsistencies csp)
 
-test :: CSP -> [State] -> [State]
-test csp = filter (consistent csp)
 
-solver :: CSP -> [State]
-solver csp  = test csp candidates
-  where candidates = generate csp
 
 queens :: Int -> CSP
 queens n = CSP {vars = n, vals = n, rel = safe}
@@ -118,14 +105,7 @@ earliestInconsistency CSP{rel=rel} (a:as) =
           [] -> Nothing
           (b:_) -> Just (level a, level b)
 
-labelInconsistencies :: CSP -> Transform State (State,Maybe (Var,Var))
-labelInconsistencies csp = mapTree f
-    where f s = (s,earliestInconsistency csp s)
 
-btsolver0 :: CSP -> [State]
-btsolver0 csp =
-  (filter (complete csp) . leaves . (mapTree fst) . prune ((/= Nothing) . snd)
-                                            . (labelInconsistencies csp) .  mkTree) csp
 
 -----------------------------------------------
 -- Figure 6. Conflict-directed solving of CSPs.
@@ -157,40 +137,20 @@ bt csp = mapTree f
                      Nothing    -> checkComplete csp s
                      Just (a,b) -> Known [a,b])
 
-btsolver :: CSP -> [State]
-btsolver = search bt
 
 -------------------------------------
 -- Figure 7. Randomization heuristic.
 -------------------------------------
 
-hrandom :: Int -> Transform a a
-hrandom seed (Node a cs) = Node a (randomList seed' (zipWith hrandom (randoms seed') cs))
-  where seed' = random seed
 
-btr :: Int -> Labeler
-btr seed csp = bt csp . hrandom seed
 
 ---------------------------------------------
 -- Support for random numbers (not in paper).
 ---------------------------------------------
 
-random2 :: Int -> Int
-random2 n = if test > 0 then test else test + 2147483647
-  where test = 16807 * lo - 2836 * hi
-        hi   = n `div` 127773
-        lo   = n `rem` 127773
 
-randoms :: Int -> [Int]
-randoms = iterate random2
 
-random :: Int -> Int
-random n = (a * n + c) -- mod m
-  where a = 994108973
-        c = a
 
-randomList :: Int -> [a] -> [a]
-randomList i as = map snd (sortBy (\(a,_) (c,_) -> compare a c) (zip (randoms i) as))
 
 -------------------------
 -- Figure 8. Backmarking.

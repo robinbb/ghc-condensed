@@ -16,10 +16,6 @@ import Control.Concurrent
 import System.IO.Unsafe
 import qualified Data.List.NonEmpty as NE
 
-awk True  True  _     = 1
-awk False _     True  = 2
-awk _     False False = 3
-awk _ _ _ = error "awk: unexpected arguments"
 
 awk'1 True  True  _     = 1
 awk'1 _ _ _ = error "awk'1: unexpected arguments"

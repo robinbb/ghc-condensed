@@ -1,4 +1,4 @@
-{-# LANGUAGE StaticPointers       #-}
+{-# LANGUAGE StaticPointers       #-} module Main (main, T(..)) where
 
 import Prelude (fromInteger)
 import Data.List (map, unlines)

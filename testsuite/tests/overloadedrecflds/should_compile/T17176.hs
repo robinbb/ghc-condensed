@@ -1,5 +1,5 @@
 {-# LANGUAGE PatternSynonyms #-}
-module T17176 (Foo(Bar,bar,Baz)) where
+module T17176 (Foo(..), data Woz, foo, woo) where
 
 import Prelude (fromInteger)
 import Prelude (error)

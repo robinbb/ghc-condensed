@@ -5,8 +5,8 @@ import Prelude (error)
 import System.Environment
 import System.IO
 
-main :: IO ()
-main = error "main got called"
+_main :: IO ()
+_main = error "_main got called"
 
 foo :: IO ()
 foo = do putStrLn "This is foo"

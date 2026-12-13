@@ -5,7 +5,7 @@
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE TypeFamilies #-}
 
-module Bug (await, bug) where
+module Bug (await, bug, pPred, HList(..), (.*), (.*.), hListWitness, HListInst(..), hListInst, hHead, hTail, HDropInst(..), hDrop, hNextDropInst) where
 
 
 import Control.Monad ((>>=), (>>))

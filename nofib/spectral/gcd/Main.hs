@@ -18,7 +18,6 @@ import Control.Monad (fail, (>>=))
 import Prelude (fromInteger)
 import Prelude (error)
 import Data.List (map)
-import Data.Bool ((&&))
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord((<)))
 import Data.Int (Int)
@@ -26,7 +25,7 @@ import Text.Read (read)
 import Text.Show (shows)
 import System.IO (putStr)
 import Prelude (Integer, Integral(quotRem), Num(abs, (*), (+), (-)),
-                fromIntegral, gcd)
+                fromIntegral)
 import System.Environment
 
 --------------------------------------------------------------------
@@ -56,7 +55,6 @@ main =  do
         putStr (shows (max' rs) "\n")
 
 
-test (x,y,(d,u,v)) =  d==(u*x+v*y)  &&  d==(gcd x y)
 
 -- gcdE x y -> (d,u,v):   d = gcd(x,y) = u*x + v*y
 

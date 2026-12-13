@@ -17,9 +17,9 @@ e/E.hs:(16,10)-(16,17): (GHC.Internal.Types.Int -> GHC.Internal.Base.String) -=>
 e/E.hs:(16,10)-(16,17): GHC.Internal.Types.Int -> GHC.Internal.Base.String
 e/E.hs:(17,3)-(17,6): GHC.Internal.Types.Int -> GHC.Internal.Base.String
 e/E.hs:(17,10)-(17,13): GHC.Internal.Types.Int -> GHC.Internal.Base.String
-e/E.hs:(21,1)-(21,3): E.E -> E.E
-e/E.hs:(21,5)-(21,5): E.E
-e/E.hs:(21,9)-(21,9): E.E
+e/E.hs:(21,1)-(21,4): E.E -> E.E
+e/E.hs:(21,6)-(21,6): E.E
+e/E.hs:(21,10)-(21,10): E.E
 e/E.hs:(23,10)-(23,15): E.Test E.E
 e/E.hs:(23,10)-(23,15): (E.E -> GHC.Internal.Base.String) -=> E.Test E.E
 e/E.hs:(23,10)-(23,15): E.E -> GHC.Internal.Base.String

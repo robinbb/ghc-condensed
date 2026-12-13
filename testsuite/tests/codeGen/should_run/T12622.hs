@@ -13,7 +13,6 @@ import Prelude (error)
 import GHC.StaticPtr
 import T12622_A
 
-g = True
 
 main :: IO ()
 main = do

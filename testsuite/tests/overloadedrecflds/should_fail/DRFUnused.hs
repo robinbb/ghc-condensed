@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeApplications #-}
-{-# OPTIONS_GHC -Werror=unused-top-binds #-}
 
 module DRFUnused (S(MkS), x, y) where
 

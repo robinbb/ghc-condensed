@@ -1,6 +1,6 @@
 module Trit (Trit, rationalToTrit, getIntegral, getFraction, getFraction',
                 neg, addTrits, subTrits, shiftLeft, shiftRight, multiply
-                ) where
+                , start0, zo, start1) where
 
 import Prelude (fromInteger, negate, maybe)
 import Prelude (error)

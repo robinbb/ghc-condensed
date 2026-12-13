@@ -6314,7 +6314,6 @@ data NestedForallsContextsIn
 -- | Provenance of an unused name.
 data UnusedNameProv
   = UnusedNameTopDecl
-  | UnusedNameImported !ModuleName
   | UnusedNameTypePattern
   | UnusedNameMatch
   | UnusedNameLocalBind

@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**19 warning flags deleted.**
+**20 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -22,7 +22,8 @@ touched. The entries below are alphabetical. For each flag it gives:
 - **Groups**: the warning groups that enabled the flag before its deletion,
   from `GHC.Driver.Flags` at the fork point, commit 3d326d7d28: `-Wdefault`
   (on with no flag), `-W` (which `-Wextra` and `-Wall` include) or
-  `-Wunused-binds`.
+  `-Wunused-binds` (a group whose last member, `-Wunused-top-binds`, went
+  on 2026-12-13, and the group with it).
 - **Files**: the files the removal commit edits, by area, the corpus apart.
 - **Lines**: lines added and deleted by the removal commit, and the net
   change, counted over the whole repository except `hadrian/`,
@@ -418,6 +419,28 @@ A flag kept, with its default changed; the fields are as above, with
 - Notes: `looksLazyPatBind` and Pat.hs's import of GHC.Hs.Binds went with
   the check; the unlifted clause of `ds_val_bind` is unchanged. A mandatory
   `~` on lazy pattern bindings was considered, not done.
+
+`-Wunused-top-binds`
+
+- Deleted: 2026-12-13.
+- Now: Error, no flag.
+- Codes: GHC-40910, `TcRnUnusedName` with the `UnusedNameTopDecl`
+  provenance (the code stays live for the others): a top-level definition
+  that is neither exported nor used, a function or variable, a type
+  constructor or class, a data constructor, a record field or a class
+  method. A name beginning with an underscore is never reported; a module
+  without an export list is never affected; in an hs-boot file only a
+  definition without a parent is reported. The `UnusedNameImported`
+  provenance, which nothing produced, is gone.
+- Groups: `-W`, `-Wunused-binds`, which it was the last member of: the
+  group is gone too.
+- Files: compiler 14, libraries 24, utils 17, testsuite 347, nofib 61,
+  docs 1, hadrian 2, CLAUDE.md; corpus 160 (157 package files,
+  `manifest.yaml`, `strip.rb`, `ghcwrap.rb`).
+- Lines: +1450 −1785, net −335.
+- Notes: Use is transitive from the exports, instance bodies, rules and
+  annotations; a method definition and a deriving clause use nothing. A
+  generated parser's dead template bindings are deleted after generation.
 
 ## Deleted warning categories
 

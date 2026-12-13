@@ -10,7 +10,7 @@ module T5908
        , runWriterT
        , execWriterT
        , tell
-       ) where
+       , Identity(..), (>>), return) where
 
 import Control.Category (Category (id), (>>>))
 

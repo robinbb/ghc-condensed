@@ -2489,8 +2489,7 @@ instance Diagnostic TcRnMessage where
       -> WarningWithFlag Opt_WarnUnusedRecordWildcards
     TcRnUnusedName _ prov
       -> case prov of
-        UnusedNameTopDecl -> WarningWithFlag Opt_WarnUnusedTopBinds
-        UnusedNameImported _ -> WarningWithFlag Opt_WarnUnusedTopBinds
+        UnusedNameTopDecl -> ErrorWithoutFlag
         UnusedNameTypePattern -> WarningWithFlag Opt_WarnUnusedTypePatterns
         UnusedNameMatch -> ErrorWithoutFlag
         UnusedNameLocalBind -> ErrorWithoutFlag
@@ -6232,8 +6231,6 @@ pprUnusedName name reason =
     msg = case reason of
       UnusedNameTopDecl ->
         defined
-      UnusedNameImported mod ->
-        text "Imported from" <+> quotes (ppr mod) <+> text "but not used"
       UnusedNameTypePattern ->
         defined <+> text "on the right hand side"
       UnusedNameMatch ->

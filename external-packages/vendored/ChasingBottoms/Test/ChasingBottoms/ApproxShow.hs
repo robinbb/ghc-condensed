@@ -15,7 +15,7 @@
 module Test.ChasingBottoms.ApproxShow
   ( Prec
   , ApproxShow(..)
-  ) where
+  , wrap) where
 
 import Prelude (fromInteger)
 import Prelude (error)

@@ -325,13 +325,6 @@ defaultDiffTool =
     isAvailable = liftM isJust . findExecutable
 
 
-defaultStdOut :: FilePath
-#ifdef mingw32_HOST_OS
-defaultStdOut = "nul"
-#else
-defaultStdOut = "/dev/null"
-#endif
-
 
 processFileArgs :: DirConfig -> [String] -> IO [TestPackage]
 processFileArgs dcfg [] =

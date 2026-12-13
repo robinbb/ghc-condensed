@@ -56,7 +56,7 @@ first understand binomial queues.  See, for example, David King's
 "Functional Binomial Queues" from the last Glasgow workshop.
 
 > -- partain
->module Main (main) where
+>module Main (main, degree) where
 >import Control.Monad (fail)
 >import Prelude (fromInteger)
 >import Data.List (foldl, foldr, iterate, map, take, zipWith, (++))

@@ -1,5 +1,5 @@
 {-# LANGUAGE GADTs, TypeFamilies #-}
-module T5303( showContextSeries ) where
+module T5303( showContextSeries , Tree(..), FL(..), apply, TreeState(..)) where
 
 import Data.Tuple (snd)
 import Data.Function ((.))

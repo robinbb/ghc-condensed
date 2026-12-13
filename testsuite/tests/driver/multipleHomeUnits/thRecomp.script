@@ -1,3 +1,3 @@
 shell s = System.Process.rawSystem "sh" ["-c", s] >> return ()
-shell "echo \"recomp=()\" >> Dep.hs"
+shell "echo \"_recomp=()\" >> Dep.hs"
 :r

@@ -1,4 +1,4 @@
-module Combine.Tests (combineTests) where
+module Combine.Tests (combineTests, inputBaseDir) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 

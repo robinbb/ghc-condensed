@@ -4,7 +4,7 @@
 -- Should fail with heap exhaustion
 -- See notes below with "Infinite loop here".
 
-module Main(main) where
+module Main where
 
 import Control.Monad ((>>=))
 

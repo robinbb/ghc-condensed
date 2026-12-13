@@ -1,5 +1,5 @@
 {-# LANGUAGE Trustworthy #-}
-module A (a) where
+module A (a, unsafe) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 

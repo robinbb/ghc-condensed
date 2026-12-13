@@ -22,7 +22,7 @@ module Test.ChasingBottoms.TimeOut
   , timeOut'
   , timeOutMicro
   , timeOutMicro'
-  ) where
+  , main) where
 
 import Control.Monad ((>>))
 import Prelude (fromInteger)

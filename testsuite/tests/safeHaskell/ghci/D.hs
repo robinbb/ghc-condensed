@@ -7,6 +7,6 @@ import Data.Int (Int)
 a :: Int
 a = 1
 
-b :: Int
-b = 2
+_b :: Int
+_b = 2
 

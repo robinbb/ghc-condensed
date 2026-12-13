@@ -14,7 +14,7 @@ module T17151a
   , Source(..)
   , Load(..)
   , Mutable(..)
-  ) where
+  , ByteArray(..)) where
 
 import Control.Monad ((>>))
 import Prelude (fromInteger)

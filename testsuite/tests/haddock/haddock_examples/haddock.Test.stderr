@@ -32,8 +32,8 @@ visible a = a
 -- Testing references from the description: 'T', 'f', 'g', 'Visible.visible'.
 --
 module Test (
-        <IEGroup: 1>, <IEGroup: 2>, T(..), T2, T3(..), T4(..), T5(..),
-        T6(..), N1(..), N2(..), N3(..), N4, N5(..), N6(..), N7(..),
+        <IEGroup: 1>, <IEGroup: 2>, T(..), T2(..), T3(..), T4(..), T5(..),
+        T6(..), N1(..), N2(..), N3(..), N4(..), N5(..), N6(..), N7(..),
         <IEGroup: 2>, R(..), R1(..), <IEGroup: 1>, C(a, b), D(..), E,
         F(..), <IEGroup: 1>, f, g, <IEGroup: 1>, <IEDocNamed: aux1>,
         <IEDocNamed: aux2>, <IEDocNamed: aux3>, <IEDocNamed: aux4>,
@@ -56,7 +56,7 @@ module Test (
         since1 {docstring:  @since 1.0}, since2 {docstring:  @since 2.0},
         since3 {docstring:  @since 3.0},
         SinceType(..) {docstring:  @since 4.0},
-        SinceClass {docstring:  @since 5.0}
+        SinceClass {docstring:  @since 5.0}, c, ee, h, newn, newp
     ) where
 import Prelude ( fromInteger )
 import Data.Maybe ( Maybe )

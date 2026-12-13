@@ -1,5 +1,5 @@
 -- Case for explicit usage of imports + usage when not all import paths are deprecated
-module ExportWarnings3 () where
+module ExportWarnings3 (bar, baz, foo) where
 
 import Data.Function (id)
 import Data.Int (Int)

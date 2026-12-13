@@ -16,7 +16,6 @@ infix  8 :*:, .*.
 
 data HNil
 data (α :: Type) :* (β :: Type)
-type HSingle α = α :* HNil
 type α :*: β = α :* β :* HNil
 
 data HList l where
@@ -70,10 +69,6 @@ instance (HNonEmpty l, HFromClass p (HTail l)) ⇒ HFromClass (Next p) l where
     HFromFirst → HFromNext
     HFromNext  → HFromNext
 
-hFrom ∷ ∀ n l . HFromClass n l ⇒ HIndex n → HList l → HList (HFrom n l)
-hFrom First    l = l
-hFrom (Next p) l = case hFromWitness ∷ HFromWitness n l of
-  HFromNext  → hFrom p (hTail l)
 
 type HNth n l = HHead (HFrom n l)
 

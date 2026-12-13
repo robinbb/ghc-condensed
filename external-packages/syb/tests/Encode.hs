@@ -4,7 +4,7 @@
 -- These are downscaled versions of library functionality or real test cases.
 -- We just wanted to typecheck the fragments as shown in the paper.
 
-module Encode () where
+module Encode (Bit(..), data2bits, encodeCon, natToBin, initState, encodeCon', data2bits', show_bin, runEnc, emitCon, data2bits'', emit) where
 
 import Control.Monad ((>>))
 import Prelude (fromInteger)

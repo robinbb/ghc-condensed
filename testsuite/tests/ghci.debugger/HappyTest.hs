@@ -47,8 +47,6 @@ happyReduceArr = array (1, 11) [
 	(11 , happyReduce_11)
 	]
 
-happy_n_terms = 13 :: Int
-happy_n_nonterms = 4 :: Int
 
 happyReduce_1 = happyReduce 6# 0# happyReduction_1
 happyReduction_1 ((HappyAbsSyn4  happy_var_6) `HappyStk`
@@ -165,7 +163,6 @@ happyNewToken action sts stk (tk:tks) =
 happyError_ tk tks = happyError' (tk:tks)
 
 newtype HappyIdentity a = HappyIdentity a
-happyIdentity = HappyIdentity
 happyRunIdentity (HappyIdentity a) = a
 
 instance Functor HappyIdentity where
@@ -183,7 +180,6 @@ happyThen :: () => HappyIdentity a -> (a -> HappyIdentity b) -> HappyIdentity b
 happyThen = (>>=)
 happyReturn :: () => a -> HappyIdentity a
 happyReturn = (return)
-happyThen1 m k tks = (>>=) m (\a -> k a tks)
 happyReturn1 :: () => a -> b -> HappyIdentity a
 happyReturn1 = \a _ -> (return) a
 happyError' :: () => [Token] -> HappyIdentity a
@@ -379,10 +375,6 @@ happyShift new_state _ tk st sts stk =
 
 -- happyReduce is specialised for the common cases.
 
-happySpecReduce_0 _ _ 0# tk st sts stk
-     = happyFail 0# tk st sts stk
-happySpecReduce_0 nt fn j tk st@((_)) sts stk
-     = happyGoto nt j tk st (HappyCons (st) (sts)) (fn `HappyStk` stk)
 
 happySpecReduce_1 _ _ 0# tk st sts stk
      = happyFail 0# tk st sts stk
@@ -390,11 +382,6 @@ happySpecReduce_1 nt fn j tk _ sts@((HappyCons (st@(_)) (_))) (v1`HappyStk`stk')
      = let r = fn v1 in
        happySeq r (happyGoto nt j tk st sts (r `HappyStk` stk'))
 
-happySpecReduce_2 _ _ 0# tk st sts stk
-     = happyFail 0# tk st sts stk
-happySpecReduce_2 nt fn j tk _ (HappyCons (_) (sts@((HappyCons (st@(_)) (_))))) (v1`HappyStk`v2`HappyStk`stk')
-     = let r = fn v1 v2 in
-       happySeq r (happyGoto nt j tk st sts (r `HappyStk` stk'))
 
 happySpecReduce_3 _ _ 0# tk st sts stk
      = happyFail 0# tk st sts stk
@@ -410,23 +397,8 @@ happyReduce k nt fn j tk _ sts stk
         	let r = fn stk in  -- it doesn't hurt to always seq here...
        		happyDoSeq r (happyGoto nt j tk st1 sts1 r)
 
-happyMonadReduce _ _ _ 0# tk st sts stk
-     = happyFail 0# tk st sts stk
-happyMonadReduce k nt fn j tk st sts stk =
-        happyThen1 (fn stk tk) (\r -> happyGoto nt j tk st1 sts1 (r `HappyStk` drop_stk))
-       where !sts1@((HappyCons (st1) (_))) = happyDrop k (HappyCons (st) (sts))
-             drop_stk = happyDropStk k stk
 
-happyMonad2Reduce _ _ _ 0# tk st sts stk
-     = happyFail 0# tk st sts stk
-happyMonad2Reduce k nt fn _ tk st sts stk =
-       happyThen1 (fn stk tk) (\r -> happyNewToken new_state sts1 (r `HappyStk` drop_stk))
-       where !sts1@((HappyCons (st1) (_))) = happyDrop k (HappyCons (st) (sts))
-             drop_stk = happyDropStk k stk
 
-             off    = indexShortOffAddr happyGotoOffsets st1
-             off_i  = (off +# nt)
-             new_state = indexShortOffAddr happyTable off_i
 
 
 
@@ -434,8 +406,6 @@ happyMonad2Reduce k nt fn _ tk st sts stk =
 happyDrop 0# l = l
 happyDrop n (HappyCons (_) (t)) = happyDrop (n -# (1# :: Int#)) t
 
-happyDropStk 0# l = l
-happyDropStk n (_ `HappyStk` xs) = happyDropStk (n -# (1#::Int#)) xs
 
 -----------------------------------------------------------------------------
 -- Moving to a new state after a reduction
@@ -513,12 +483,9 @@ happyDontSeq _ b = b
 {-# NOINLINE happyDefActions #-}
 
 {-# NOINLINE happyShift #-}
-{-# NOINLINE happySpecReduce_0 #-}
 {-# NOINLINE happySpecReduce_1 #-}
-{-# NOINLINE happySpecReduce_2 #-}
 {-# NOINLINE happySpecReduce_3 #-}
 {-# NOINLINE happyReduce #-}
-{-# NOINLINE happyMonadReduce #-}
 {-# NOINLINE happyGoto #-}
 {-# NOINLINE happyFail #-}
 

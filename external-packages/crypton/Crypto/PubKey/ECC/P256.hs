@@ -1,6 +1,5 @@
 {-# LANGUAGE EmptyDataDecls #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# OPTIONS_GHC -fno-warn-unused-binds #-}
 
 -- |
 -- Module      : Crypto.PubKey.ECC.P256
@@ -47,7 +46,7 @@ module Crypto.PubKey.ECC.P256 (
     scalarToBinary,
     scalarFromInteger,
     scalarToInteger,
-) where
+ccrypton_SECP256r1_p, ccrypton_SECP256r1_b, ccrypton_p256_clear, ccrypton_p256_add_d) where
 
 import Prelude (fromInteger)
 

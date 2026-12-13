@@ -1,5 +1,5 @@
 {-# LANGUAGE BangPatterns #-}
-module T13043 (foo, bar) where
+module T13043 (foo, bar, SCServerState(..)) where
 
 import Control.Monad ((>>))
 

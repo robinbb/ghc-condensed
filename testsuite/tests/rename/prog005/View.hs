@@ -29,7 +29,7 @@ However ghc without make has no problems.
 -- We depend circularly on CodedValue.hs.  This module is compiled
 -- first and uses CodedValue.hi-boot.
 module View(
-   ) where
+   createView) where
 
 import Control.Monad (Monad(return))
 import System.IO (IO)

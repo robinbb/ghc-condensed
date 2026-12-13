@@ -5,7 +5,7 @@
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
-module T11068b (Lens', GField(..)) where
+module T11068b (Lens', GField(..), lmap, rmap, second', lens) where
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (fst, snd)

@@ -133,7 +133,7 @@ module Control.Lens.Fold
   , Traversed
   , Sequenced
 
-  ) where
+  , Molten(..), runMafic, to, ito, like, ilike, Accessing, view, views, (^.), use, uses, listening, ilistening, listenings, ilistenings, iview, iviews, iuse, iuses, (^@.), getting, distrib, Indexing64(..), indexing64, withIndex, Lens', IndexedLens', Traversal', Traversal1', IndexedTraversal', Setter', IndexedSetter', Iso', Review, AReview, Prism', As, Getter, IndexedGetter, Fold1, IndexedFold1, Simple, firstRep, secondRep, tabulated, unfirstCorep, unsecondCorep, closedCorep, cotabulated, Coprep(..), uncurry', strong, taintedDot, MaybeApply(..), (<.*>), (<*.>), traverse1Maybe, WrappedApplicative(..), IndexedTraversal1', IndexPreservingFold, IndexPreservingFold1, IndexPreservingLens', IndexPreservingSetter', IndexPreservingTraversal', IndexPreservingTraversal1', Folding(..)) where
 
 import Prelude
 import Data.List.NonEmpty (NonEmpty(..))

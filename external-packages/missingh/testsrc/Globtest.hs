@@ -10,7 +10,7 @@ For license and copyright information, see the file LICENSE
 -}
 
 
-module Globtest(tests) where
+module Globtest(tests, mf) where
 import Control.Monad ((>>))
 import Data.Function (($))
 import Control.Monad (Monad((>>=)), mapM_)

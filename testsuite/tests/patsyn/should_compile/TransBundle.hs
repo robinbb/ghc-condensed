@@ -1,4 +1,4 @@
-module TransAssociated(A(..)) where
+module TransAssociated(A(..), qux, foo, baz) where
 
 import Prelude (fromInteger)
 import Prelude (error)

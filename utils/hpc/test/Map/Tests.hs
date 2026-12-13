@@ -1,4 +1,4 @@
-module Map.Tests (mapTests) where
+module Map.Tests (mapTests, inputBaseDir) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 

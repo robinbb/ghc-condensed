@@ -48,7 +48,6 @@ import Future
 
 type Float3D = (Float, Float, Float)
 
-type UFloat3D = (# Float#, Float#, Float# #)
 
 
 -- This step generates the bodies in the system.

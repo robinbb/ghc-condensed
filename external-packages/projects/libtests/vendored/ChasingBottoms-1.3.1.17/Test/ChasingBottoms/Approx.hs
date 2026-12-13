@@ -12,7 +12,7 @@
 
 module Test.ChasingBottoms.Approx
   ( Approx(..)
-  ) where
+  , approxGen') where
 
 import Prelude (fromInteger)
 

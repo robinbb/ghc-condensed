@@ -168,8 +168,6 @@ getOption [] _                  = Nothing
 getOption (Flag var val:_) name | name == var = return val
 getOption (_:rest) flag         = getOption rest flag
 
-getOptions options name =
-    map (\(Flag _ val) -> val) . filter (\(Flag var _) -> var == name) $ options
 
 split char str =
     split' str []

@@ -1,4 +1,6 @@
 {-# LANGUAGE MagicHash #-}
+module Main (main, foo, bar, nested, Stream(..), rec2) where
+
 import Data.Either (Either(Left, Right))
 import Data.Function (($))
 import System.IO (IO, putStrLn)

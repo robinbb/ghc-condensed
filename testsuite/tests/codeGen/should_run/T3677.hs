@@ -1,4 +1,4 @@
-module Main(main) where
+module Main(main, edi) where
 
 import Prelude (fromInteger)
 

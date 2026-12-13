@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-unused-top-binds #-}
 
 module TextBuilderCore
   ( TextBuilder (..),
@@ -23,7 +22,7 @@ module TextBuilderCore
     unsafeChars,
     unsafeSeptets,
     unsafeReverseSeptets,
-  )
+  unsafeUtf16CodeUnits1, unsafeUtf16CodeUnits2)
 where
 
 

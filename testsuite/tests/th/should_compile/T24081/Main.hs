@@ -1,4 +1,4 @@
-{-# LANGUAGE TemplateHaskell #-}
+{-# LANGUAGE TemplateHaskell #-} module Main where
 
 import Prelude (fromInteger)
 import Control.Monad (Monad(return))

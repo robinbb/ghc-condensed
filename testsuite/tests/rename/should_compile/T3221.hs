@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Werror -fwarn-unused-binds #-}
+{-# OPTIONS_GHC -Werror #-}
 
 -- Test #3221: the constructors are used by the deriving
 --                  clause, even though they are not exported

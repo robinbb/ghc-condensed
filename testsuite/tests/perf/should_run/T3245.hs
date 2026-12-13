@@ -21,9 +21,9 @@ size = 40000    -- This was big enough to take 5 seconds in
 
 data Any = forall a. (Typeable a) => Any a
 
-int_type, int_list_type :: TypeRep
+int_type :: TypeRep
+
 int_type = typeOf (undefined :: Int)
-int_list_type = typeOf (undefined :: [Int])
 
 count1 :: [Any] -> Int
 count1 [] = 0

@@ -1,4 +1,4 @@
-module T26642 ( saveClobberedTemps ) where
+module T26642 ( saveClobberedTemps , Loc(..)) where
 
 import Control.Monad ((>>=))
 

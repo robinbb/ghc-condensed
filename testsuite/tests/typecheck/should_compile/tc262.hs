@@ -1,4 +1,4 @@
-
+module Main where
 -- Liberated incoherent-instance behaviour (#8141)
 
 import Control.Monad (Monad(return))

@@ -1,4 +1,4 @@
-module T9445 (Transform) where
+module T9445 (Transform(..)) where
 
 import Prelude (Float, Num(abs, (+), (*), signum, fromInteger, negate))
 import Prelude (error)

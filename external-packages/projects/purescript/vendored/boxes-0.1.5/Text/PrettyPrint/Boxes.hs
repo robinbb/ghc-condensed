@@ -76,7 +76,7 @@ module Text.PrettyPrint.Boxes
     , render
     , printBox
 
-    ) where
+    , Para(..), ParaContent(..)) where
 
 #if MIN_VERSION_base(4,11,0)
 import Prelude hiding ( (<>), Word )

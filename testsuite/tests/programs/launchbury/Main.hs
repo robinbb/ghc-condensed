@@ -1,3 +1,4 @@
+module Main where
 import Prelude (fromInteger)
 import Prelude (error)
 import Data.List (concat, drop, foldr, lines, map, splitAt, take, unlines,

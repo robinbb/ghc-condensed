@@ -10,7 +10,7 @@ module Queue(
 		addAllFront, addAllBack, inquireFront,
 		inquireBack, removeFront, removeBack,
 		emptyQueue
-) where
+, sizeQueue) where
 \end{code}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{code}

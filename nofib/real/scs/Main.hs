@@ -1,4 +1,4 @@
-module Main(main) where
+module Main(main, scs) where
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger, maybe)

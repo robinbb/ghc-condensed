@@ -51,7 +51,7 @@ first understand binomial queues.  See, for example, David King's
 
 > -- partain
 >{-# LANGUAGE NoMonoLocalBinds #-}
->module Main (main) where
+>module Main (main, degree) where
 >import Prelude (fromInteger)
 >import Data.List (foldl, foldr, iterate, map, take, zipWith, (++))
 >import Data.Bool (Bool(False, True))

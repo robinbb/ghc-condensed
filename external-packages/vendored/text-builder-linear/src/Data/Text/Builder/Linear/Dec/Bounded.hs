@@ -6,7 +6,6 @@
 -- Licence:     BSD3
 -- Maintainer:  Andrew Lelechenko <andrew.lelechenko@gmail.com>
 #ifdef aarch64_HOST_ARCH
-{-# OPTIONS_GHC -Wno-unused-top-binds #-}
 #endif
 
 module Data.Text.Builder.Linear.Dec.Bounded (

@@ -4,7 +4,7 @@
 module Test.QuickCheck.Classes.Eq
   ( eqLaws
   , substitutiveEqLaws
-  ) where
+  , eqNegation) where
 
 import Data.Bool (Bool(False, True), not)
 import Data.Function (($))

@@ -11,3 +11,11 @@ class C a where
   type (++-) a      -- not exported
   (+++) :: a -> a   -- not exported
   (++-) :: a -> a   -- exported
+
+-- the type (++-) and the method (+++) stay unexported; this instance uses
+-- them, since an unused name is an error here.
+instance C () where
+  type (+++) () = ()
+  type (++-) () = ()
+  (+++) = (+++)
+  (++-) = (+++)

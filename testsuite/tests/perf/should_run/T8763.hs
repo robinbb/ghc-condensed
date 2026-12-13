@@ -2,7 +2,7 @@
 -- occurrences of @c@, which made the simplifier refuse to inline it.
 -- The new implementation for @efdtInt{Up,Dn}FB@ only have a single
 -- occurrence of @c@ which the simplifier inlines unconditionally.
-module Main  (main) where
+module Main  (main, f) where
 
 import Prelude (fromInteger)
 

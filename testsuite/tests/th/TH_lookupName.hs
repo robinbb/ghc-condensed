@@ -1,5 +1,7 @@
 -- test 'lookupTypeName' and 'lookupValueName'
 
+module Main where
+
 import Control.Monad (fail, (>>=))
 import Data.Maybe (Maybe(Just, Nothing))
 import Control.Monad (Monad(return), mapM_)
@@ -15,6 +17,7 @@ f :: String
 f = "TH_lookupName.f"
 
 data D = D
+
 
 $(return [])
 

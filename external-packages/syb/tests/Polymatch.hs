@@ -1,6 +1,6 @@
 {-# LANGUAGE ExistentialQuantification #-}
 
-module Polymatch () where
+module Polymatch (kids, Kid(..), fromConstrL, IDL(..), unIDL, f, just, deep_rebuild, shallow_rebuild, a2b, t1, t2) where
 
 
 import Data.Maybe (Maybe(Just, Nothing), maybe)

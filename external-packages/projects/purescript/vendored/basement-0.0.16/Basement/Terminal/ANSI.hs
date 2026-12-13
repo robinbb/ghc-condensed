@@ -46,7 +46,7 @@ module Basement.Terminal.ANSI
     , sgrBackgroundGray24
     , sgrForegroundColor216
     , sgrBackgroundColor216
-    ) where
+    , csi0) where
 
 import Basement.String
 import Basement.Bounded

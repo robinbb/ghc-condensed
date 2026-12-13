@@ -1,6 +1,6 @@
 -- !! This is fine in Haskell 1.4
 --
-module Foo ( Baz(..) ) where 
+module Foo ( Baz(..) , Bar(..), X(..)) where 
 
 import Data.Int (Int)
 

@@ -1,5 +1,5 @@
 
-module Converter (rationalToGray, grayToSignIO, signToGray, Gray, startF, startC) where
+module Converter (rationalToGray, grayToSignIO, signToGray, Gray, startF, startC, loop', z1', rationalToGray') where
 
 import Control.Monad ((>>=), (>>))
 import Prelude (fromInteger, negate)

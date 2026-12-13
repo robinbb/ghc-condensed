@@ -9,6 +9,7 @@ module T25949_aux
   )
   where
 
+import Data.Eq (Eq((==)))
 import Data.Int (Int)
 
 import Data.Kind
@@ -24,3 +25,10 @@ data OutOfScope
 
 newtype instance FamNT Opaque = MkOpaqueFamNT Int
 newtype instance FamNT OutOfScope = MkOutOfScopeFamNT Int
+
+-- the opaque constructors stay unexported; these instances use them (an
+-- unused name is an error here).
+instance Eq OpaqueNT where
+  MkOpaqueNT a == MkOpaqueNT b = a == b
+instance Eq (FamNT Opaque) where
+  MkOpaqueFamNT a == MkOpaqueFamNT b = a == b

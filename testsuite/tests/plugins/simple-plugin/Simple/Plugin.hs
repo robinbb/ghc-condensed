@@ -11,7 +11,6 @@ import GHC.Plugins
 import Simple.DataStructures
 
 import Control.Monad
-import Data.Monoid hiding (Alt)
 
 plugin :: Plugin
 plugin = defaultPlugin {
@@ -28,18 +27,6 @@ install options todos = do
     return $ CoreDoPluginPass "Main pass" mainPass
              : todos
 
-findNameBinds :: String -> [CoreBind] -> First Name
-findNameBinds target = mconcat . map (findNameBind target)
-
-findNameBind :: String -> CoreBind -> First Name
-findNameBind target (NonRec b _) = findNameBndr target b
-findNameBind target (Rec bes) = mconcat (map (findNameBndr target . fst) bes)
-
-findNameBndr :: String -> CoreBndr -> First Name
-findNameBndr target b
-  = if getOccString (varName b) == target
-    then First (Just (varName b))
-    else First Nothing
 
 
 mainPass :: ModGuts -> CoreM ModGuts

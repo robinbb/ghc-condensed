@@ -2,7 +2,7 @@
 
 module T25901_exp_1_helper
     ( type ..     -- exports C, D, T, K, K1
-    ) where
+    , m, v) where
 
 import Prelude (fromInteger)
 
@@ -20,4 +20,8 @@ data T = D | D2
 
 type data K = K1
 
-v = ()
+-- E, f, f2, D and D2 stay unexported; v uses them (an unused name is an error here).
+v = f (E (g D) (g D2))
+  where
+    g D  = m
+    g D2 = f2 (E 0 0)

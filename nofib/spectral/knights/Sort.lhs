@@ -10,7 +10,7 @@ i.e ``{\tt import Sort(lazySort) renaming sort}'' imports {\tt lazySort},
 which can be referenced in the current scope as {\tt sort}.
 
 \begin{code}
-module Sort(insertSort,mergeSort,quickSort,lazySort)  where
+module Sort(insertSort,mergeSort,quickSort,lazySort, randomInts, rands, randomDoubles, test1, test2, test3, test4, test5, test6, test7, lazySortLe)  where
 
 \end{code}
 %%%%%%%%%%%%%%%%%%%%%%I n s e r t i o n   S o r t%%%%%%%%%%%%%%%%%%%%%%

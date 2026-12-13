@@ -1,6 +1,6 @@
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE PatternSynonyms #-}
-module Bar (data PointerExpr) where
+module Bar (data PointerExpr, TypeRepr(..), Expr(..)) where
 
 import Data.Kind (Type)
 import T15186A

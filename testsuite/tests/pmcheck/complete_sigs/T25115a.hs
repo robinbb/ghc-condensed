@@ -1,6 +1,6 @@
 {-# LANGUAGE PatternSynonyms #-}
 
-module T25115a ( data Foo, ABC ) where
+module T25115a ( data Foo, ABC(..) ) where
 
 pattern Foo :: a
 pattern Foo <- _unused

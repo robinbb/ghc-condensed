@@ -1,4 +1,4 @@
-module TopLevel (module Level1, module Level2.Level2) where
+module TopLevel (module Level1, module Level2.Level2, module TopLevel) where
 
 import Prelude (undefined)
 

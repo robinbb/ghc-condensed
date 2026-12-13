@@ -32,7 +32,7 @@ module DBus.Notify
     -- * Capabilities
     , getCapabilities
     , Capability (..)
-    ) where
+    , ClosedReason(..), NotificationEvent(..)) where
 
 import Data.Eq ((==))
 import Data.String (fromString)

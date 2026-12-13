@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# OPTIONS_GHC -fwarn-name-shadowing -fwarn-unused-binds #-}
+{-# OPTIONS_GHC -fwarn-name-shadowing #-}
 
 -- #1972
 

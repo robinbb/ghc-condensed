@@ -1,6 +1,6 @@
 > module Fourier
 
->  (fft, fftinv,  dft, dftinv,  sft, sct)
+>  (fft, fftinv,  dft, dftinv,  sft, sct, sftinv)
 
 > where
 > import Prelude (error, maybe)

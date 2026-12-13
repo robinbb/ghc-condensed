@@ -4312,14 +4312,6 @@ comb5 !a !b !c !d !e =
     combineSrcSpans (getHasLoc c) $
     combineSrcSpans (getHasLoc d) (getHasLoc e)
 
-comb6 :: (HasLoc a, HasLoc b, HasLoc c, HasLoc d, HasLoc e, HasLoc f) => a -> b -> c -> d -> e -> f -> SrcSpan
-comb6 !a !b !c !d !e !f =
-    combineSrcSpans (getHasLoc a) $
-    combineSrcSpans (getHasLoc b) $
-    combineSrcSpans (getHasLoc c) $
-    combineSrcSpans (getHasLoc d) $
-    combineSrcSpans (getHasLoc e) (getHasLoc f)
-
 -- strict constructor version:
 {-# INLINE sL #-}
 sL :: l -> a -> GenLocated l a
@@ -4479,9 +4471,6 @@ msemiA !l = if isZeroWidthSpan (gl l) then [] else [epTok l]
 msemim :: Located Token -> Maybe (EpToken ";")
 msemim !l = if isZeroWidthSpan (gl l) then Nothing else Just (epTok l)
 
-toUnicode :: Located Token -> IsUnicodeSyntax
-toUnicode t = if isUnicode t then UnicodeSyntax else NormalSyntax
-
 -- -------------------------------------
 
 gl :: GenLocated l a -> l
@@ -4589,13 +4578,6 @@ commentsPA :: (NoAnn ann) => LocatedAn ann a -> P (LocatedAn ann a)
 commentsPA la@(L l a) = do
   !cs <- getPriorCommentsFor (getLocA la)
   return (L (addCommentsToEpAnn l cs) a)
-
-listAsAnchorM :: [LocatedAn t a] -> Maybe EpaLocation
-listAsAnchorM [] = Nothing
-listAsAnchorM (L l _:_) =
-  case locA l of
-    RealSrcSpan ll _ -> Just $ realSpanAsAnchor ll
-    _                -> Nothing
 
 epTok :: Located Token -> EpToken tok
 epTok (L !l _) = EpTok (EpaSpan l)

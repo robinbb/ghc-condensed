@@ -3,4 +3,4 @@ module M(,) where
 
 import Prelude (fromInteger)
 
-x = 2
+_x = 2

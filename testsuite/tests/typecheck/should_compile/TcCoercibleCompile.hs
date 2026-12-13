@@ -1,5 +1,7 @@
 {-# LANGUAGE RoleAnnotations #-}
 
+module Main (main, foo1, X(..), foo2, foo3, foo4, foo5, foo6, foo7, foo8) where
+
 import Prelude (fromInteger)
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool)

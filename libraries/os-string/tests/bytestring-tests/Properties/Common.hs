@@ -19,10 +19,10 @@
   -fmax-simplifier-iterations=1 -fsimplifier-phases=0
   -fno-call-arity -fno-case-merge -fno-cmm-elim-common-blocks -fno-cmm-sink
   -fno-cpr-anal -fno-cse -fno-do-eta-reduction -fno-float-in -fno-full-laziness
-  -fno-loopification -fno-specialise -fno-strictness -Wno-unused-top-binds #-}
+  -fno-loopification -fno-specialise -fno-strictness #-}
 
 #ifdef OSWORD
-module Properties.OsString (tests) where
+module Properties.OsString (tests, isSpaceWin, numWordWin, swapWWin, isSpacePosix, numWordPosix, swapWPosix, word8ToChar) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.OsString.Internal.Types (OsString(..), OsChar(..))
 import qualified System.OsString as B
@@ -34,11 +34,11 @@ import Data.Type.Coercion (coerceWith, sym)
 
 #ifdef WORD16
 #ifdef WIN
-module Properties.WindowsString (tests) where
+module Properties.WindowsString (tests, isSpaceWin, numWordWin, swapWWin, isSpacePosix, numWordPosix, swapWPosix, word8ToChar) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified System.OsString.Windows as B
 #else
-module Properties.ShortByteString.Word16 (tests) where
+module Properties.ShortByteString.Word16 (tests, isSpaceWin, numWordWin, swapWWin, isSpacePosix, numWordPosix, swapWPosix, word8ToChar) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.OsString.Data.ByteString.Short.Internal (_nul, isSpace)
 import qualified System.OsString.Data.ByteString.Short.Word16 as B
@@ -48,11 +48,11 @@ import Test.QuickCheck.Monadic ( monadicIO, run )
 #endif
 #else
 #ifdef POSIX
-module Properties.PosixString (tests) where
+module Properties.PosixString (tests, isSpaceWin, numWordWin, swapWWin, isSpacePosix, numWordPosix, swapWPosix, word8ToChar) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified System.OsString.Posix as B
 #else
-module Properties.ShortByteString (tests) where
+module Properties.ShortByteString (tests, isSpaceWin, numWordWin, swapWWin, isSpacePosix, numWordPosix, swapWPosix, word8ToChar) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified System.OsString.Data.ByteString.Short as B
 -- the C-string round trips below run in this configuration alone

@@ -1,7 +1,7 @@
 
 ==================== Parser ====================
 import Prelude ( undefined )
-hej = undefined
+_hej = undefined
 <document comment>
 main = undefined
 

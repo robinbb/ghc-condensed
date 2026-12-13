@@ -1,5 +1,5 @@
 
- module Main (main) where
+ module Main where
 
  import Control.Monad (fail, (>>=))
  import Prelude (fromInteger, maybe)

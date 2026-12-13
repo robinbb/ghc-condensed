@@ -1,5 +1,5 @@
 -- !!! 500 defns chained together at the top-level
-module Main(main) where
+module Main where
 import Prelude (undefined)
 main = undefined
 a000 = a001

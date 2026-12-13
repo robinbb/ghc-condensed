@@ -21,7 +21,7 @@ module RERE.LaTeX (
 #ifndef RERE_NO_CFG
     putLatexCFG,
 #endif
-    ) where
+    , rereintersect, beginrerecfg, endrerecfg, rerecfgproduction) where
 
 import Control.Monad ((>>))
 import Prelude (fromInteger)

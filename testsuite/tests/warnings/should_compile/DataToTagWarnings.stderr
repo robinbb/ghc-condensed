@@ -1,6 +1,6 @@
-
-DataToTagWarnings.hs:15:10: warning: [GHC-40910] [-Wunused-top-binds (in -Wextra, -Wunused-binds)]
+DataToTagWarnings.hs:15:10: error: [GHC-40910]
     Defined but not used: data constructor ‘X1’
 
-DataToTagWarnings.hs:15:25: warning: [GHC-40910] [-Wunused-top-binds (in -Wextra, -Wunused-binds)]
+DataToTagWarnings.hs:15:25: error: [GHC-40910]
     Defined but not used: data constructor ‘X4’
+

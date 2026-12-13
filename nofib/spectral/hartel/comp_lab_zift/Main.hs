@@ -1,7 +1,7 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MagicHash #-}
 
-module Main (main) -- comp_lab_zift
+module Main -- comp_lab_zift
 where {
     import System.Environment (getArgs);
     import Control.Monad (forM_);

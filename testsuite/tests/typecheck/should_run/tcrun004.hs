@@ -1,7 +1,7 @@
 {-# LANGUAGE ExistentialQuantification #-}
 -- !!! Tests existential data types
 --     Originally from Kevin Glynn
-module Main(main) where
+module Main(main, Line(..), intersectLineObject, putName) where
 
 import Prelude (fromInteger)
 

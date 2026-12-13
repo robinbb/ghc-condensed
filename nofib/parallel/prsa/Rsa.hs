@@ -1,5 +1,5 @@
 {-# LANGUAGE BangPatterns,CPP #-}
-module Rsa (encrypt, decrypt, makeKeys)
+module Rsa (encrypt, decrypt, makeKeys, parmap)
 where
 
 import Prelude (fromInteger, maybe, error)

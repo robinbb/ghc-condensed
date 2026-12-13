@@ -1,5 +1,5 @@
 
-module GShow2 (tests) where
+module GShow2 (tests, gshow') where
 
 import Data.List (concat, (++))
 import Data.Function ((.))

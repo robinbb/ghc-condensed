@@ -1,5 +1,5 @@
 
-module GRead2 () where
+module GRead2 (GRead2.gread, runDec, parseConstr, readM, argOf, yareadM) where
 
 import Data.List (drop, length, take)
 import Data.Maybe (Maybe(Just, Nothing))

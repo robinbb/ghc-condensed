@@ -48,7 +48,7 @@ module Data.Memory.Internal.CompatPrim64
     , wordToWord64#
     , word64ToWord#
     , w64#
-    ) where
+    , OutBool) where
 
 
 #if WORD_SIZE_IN_BITS == 64

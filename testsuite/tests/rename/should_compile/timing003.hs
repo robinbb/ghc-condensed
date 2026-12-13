@@ -1,5 +1,5 @@
 -- !!! 500 defns, not chained together
-module Main(main) where
+module Main where
 
 import Prelude (undefined)
 

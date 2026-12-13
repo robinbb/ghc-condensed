@@ -1472,30 +1472,10 @@ markKwT (AddDarrowAnn tok)  = AddDarrowAnn  <$> markEpUniToken tok
 
 -- ---------------------------------------------------------------------
 
-markAnnListD :: (Monad m, Monoid w)
-  => Either (EpToken "[", EpToken "]") AnnList
-  -> EP w m a
-  -> EP w m (Either (EpToken "[", EpToken "]") AnnList, a)
-markAnnListD (Left (o,c)) action = do
-  o' <- markEpToken o
-  r <- action
-  c' <- markEpToken c
-  return (Left (o',c'), r)
-markAnnListD (Right ann) action = do
-  (ann',r) <- markAnnList' ann action
-  return (Right ann',r)
-
 markAnnList :: (Monad m, Monoid w)
   => EpAnn AnnList -> EP w m a -> EP w m (EpAnn AnnList, a)
 markAnnList ann action = do
   markAnnListA ann $ \a -> do
-    r <- action
-    return (a,r)
-
-markAnnList' :: (Monad m, Monoid w)
-  => AnnList -> EP w m a -> EP w m (AnnList, a)
-markAnnList' ann action = do
-  markAnnListA' ann $ \a -> do
     r <- action
     return (a,r)
 

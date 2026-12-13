@@ -1,7 +1,7 @@
 {-# OPTIONS_GHC -Wmissing-deriving-strategies #-}
 {-# LANGUAGE FunctionalDependencies, GHC2021 #-}
 
-module T24955b () where
+module T24955b (N(..)) where
 
 import Data.Int (Int)
 

@@ -1,7 +1,7 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MagicHash #-}
 
-module Main (main) -- parstof
+module Main -- parstof
 where {
     import Control.Monad (replicateM_);
     import System.Environment (getArgs);

@@ -1,4 +1,4 @@
-module T21392 (f) where
+module T21392 (f, UMap(..)) where
 
 import Prelude (fromInteger)
 

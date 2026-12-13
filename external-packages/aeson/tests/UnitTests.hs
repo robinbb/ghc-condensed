@@ -14,14 +14,13 @@
 -- For Data.Aeson.Types.camelTo
 {-# OPTIONS_GHC -fno-warn-deprecations #-}
 
-{-# OPTIONS_GHC -fno-warn-unused-top-binds #-}
 
 module UnitTests
     (
       ioTests
     , tests
     , withEmbeddedJSONTest
-    ) where
+    , formatPathExample, formatRelativePathExample, bigNaturalKeyDecoding) where
 
 
 import Data.String (fromString)

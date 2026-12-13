@@ -1,5 +1,5 @@
 {-# LANGUAGE GADTs #-}
-module Main (main) where
+module Main (main, T(..)) where
 
 import Data.String (String)
 import System.IO (putStrLn)

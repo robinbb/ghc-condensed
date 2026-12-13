@@ -13,7 +13,7 @@
 module Database.Persist.TH.CommentSpec
     ( CommentModel (..)
     , spec
-    ) where
+    , pass, asIO) where
 
 import Control.Monad ((>>))
 import Data.String (fromString)

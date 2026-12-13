@@ -141,7 +141,7 @@ module Test.ChasingBottoms.ContinuousFunctions
   , finiteListOf
   , infiniteListOf
   , listOf
-  ) where
+  , matchFlat, matchTree, makeResult) where
 
 import Test.QuickCheck
   hiding ( (><)

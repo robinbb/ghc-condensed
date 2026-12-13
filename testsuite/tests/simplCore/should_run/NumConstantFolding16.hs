@@ -14,7 +14,6 @@ import GHC.Int
 
 (+&) = plusWord16#
 (-&) = subWord16#
-(*&) = timesWord16#
 
 (+#) = plusInt16#
 (-#) = subInt16#

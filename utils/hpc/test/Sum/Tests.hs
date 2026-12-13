@@ -1,4 +1,4 @@
-module Sum.Tests (sumTests) where
+module Sum.Tests (sumTests, inputBaseDir) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 

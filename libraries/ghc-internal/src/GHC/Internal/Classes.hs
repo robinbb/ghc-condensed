@@ -11,10 +11,6 @@
     -- Defines Eq, Ord, etc
 
 
-{-# OPTIONS_GHC -Wno-unused-top-binds #-}
--- -Wno-unused-top-binds is there (I hope) to stop Haddock complaining
--- about the constraint tuples being defined but not used
-
 {-# LANGUAGE UndecidableSuperClasses #-}
 {-# LANGUAGE ConstraintKinds #-}
 

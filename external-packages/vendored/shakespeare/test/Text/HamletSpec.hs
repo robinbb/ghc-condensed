@@ -1,6 +1,6 @@
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TemplateHaskell #-}
-module Text.HamletSpec (spec) where
+module Text.HamletSpec (spec, caseDiffBindNames, caseTrailingSpaces, caseCaseRecord) where
 
 import HamletTestTypes (ARecord(..))
 

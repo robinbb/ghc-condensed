@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -Wall #-}
-{-# OPTIONS_GHC -Wno-unused-top-binds #-}
 
 import Control.Monad ((>>))
 import Prelude (fromInteger)
@@ -15,7 +14,7 @@ main = do
       pure (10 :: Integer)
       pure ()
 
-biz' :: IO ()
-biz' = do
+_biz' :: IO ()
+_biz' = do
   pure (10 :: Integer)
   pure ()

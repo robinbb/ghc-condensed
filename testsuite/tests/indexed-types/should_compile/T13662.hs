@@ -1,5 +1,5 @@
 {-# LANGUAGE TypeFamilies #-}
-module T13662 (run) where
+module T13662 (run, Value(..)) where
 
 import Data.Function (id)
 import Data.Int (Int)

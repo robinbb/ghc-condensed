@@ -1,5 +1,5 @@
 module VersionGraphClient(
-   VersionGraphClient,
+   VersionGraphClient(..),
 
    ) where
 

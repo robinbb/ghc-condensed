@@ -1,5 +1,5 @@
 
-module T21265 (extractorProduct') where
+module T21265 (extractorProduct', dummy, TransFusion(..)) where
 
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool)

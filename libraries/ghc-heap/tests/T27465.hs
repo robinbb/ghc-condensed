@@ -1,5 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 
+module Main (main, T(..)) where
+
 import Control.Monad ((>>=), (>>))
 import Data.List ((++))
 import Data.Function (($))

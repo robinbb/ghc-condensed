@@ -5,7 +5,7 @@
             entier,
             land_i, lnot_i, lor_i, lshift_i, rshift_i,
             descr,
-            destr_update, indassoc, lowbound, tabulate, upbound, update, valassoc) where {
+            destr_update, indassoc, lowbound, tabulate, upbound, update, valassoc, write) where {
             import Prelude;
             import Data.Bits;
 --            import Word2;

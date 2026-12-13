@@ -23,7 +23,7 @@ module Data.Algorithm.DiffContext
     , getContextDiffNumbered
     , Numbered(Numbered), numbered, unnumber
     , unNumberContextDiff
-    ) where
+    , headAlike) where
 
 import Prelude (fromInteger)
 

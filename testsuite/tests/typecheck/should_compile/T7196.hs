@@ -1,7 +1,7 @@
 {-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
 {-# LANGUAGE TypeFamilies #-}
 
-module Patch (qc_prim) where
+module Patch (qc_prim, WithState(..)) where
 
 import Data.List (concat)
 import Data.String (String)

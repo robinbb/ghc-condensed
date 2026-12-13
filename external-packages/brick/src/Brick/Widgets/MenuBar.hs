@@ -1,5 +1,4 @@
 {-# LANGUAGE TemplateHaskell #-}
-{-# OPTIONS_GHC -fno-warn-unused-top-binds #-}
 -- | This module provides a menu bar for grouping menus together.
 --
 -- Menu bars carry menus of a particular type using the menu types
@@ -49,7 +48,7 @@
 module Brick.Widgets.MenuBar
   (
   -- * Types
-    MenuBar
+    MenuBar(..)
   , SimpleMenuBar
   , DispatchingMenuBar
 

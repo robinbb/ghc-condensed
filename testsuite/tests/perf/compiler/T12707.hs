@@ -1,5 +1,5 @@
 {-# LANGUAGE DeriveGeneric, DefaultSignatures, TypeOperators #-}
-module SpeedTest (Bar (..), Foo0 (..), Foo1 (..), Foo2 (..), Foo3 (..)) where
+module SpeedTest (Bar (..), Foo0 (..), Foo1 (..), Foo2 (..), Foo3 (..), quu) where
 
 import Data.List (foldr, map)
 import Data.Maybe (Maybe, maybe)

@@ -1,4 +1,4 @@
-module Encode (CodeEvent(..), encode, maxBits)
+module Encode (CodeEvent(..), encode, maxBits, csForced)
 where
 
 import Prelude (fromInteger)

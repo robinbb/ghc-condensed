@@ -23,7 +23,9 @@ plugin = defaultPlugin
         }
 
     newImport = genLoc $ simpleImportDecl $ mkModuleName "Data.Char"
-    newFuncName = genLoc $ mkRdrName "toLower2"
+    -- an underscore: the added declaration is used by nothing, and an
+    -- unused top-level binding is an error in this compiler
+    newFuncName = genLoc $ mkRdrName "_toLower2"
     newDecl =
       genLoc . ValD NoExtField $
         mkFunBind (Generated OtherExpansion SkipPmc) newFuncName $

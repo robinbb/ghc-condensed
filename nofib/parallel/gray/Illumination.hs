@@ -11,7 +11,7 @@ module Illumination
     , Light (..)
     , light, pointlight, spotlight
     , render
-    ) where
+    , showBitmapA, showBitmap, scalePixel, avg, contrast) where
 
 import Data.Eq ((==))
 import Control.Monad ((>>))

@@ -24,8 +24,6 @@ import GHC.Stack
 import GHC.STRef
 import GHC.Weak
 
-exData :: (Int,Int)
-exData = (1,2)
 
 exItbl :: StgInfoTable
 exItbl = StgInfoTable
@@ -61,11 +59,6 @@ exThunkClosure = ThunkClosure
     , dataArgs = []
     }
 
-exSelectClosure :: Closure
-exSelectClosure = SelectorClosure
-    { info = exItbl
-    , selectee = asBox exData
-    }
 
 exPAPClosure :: Closure
 exPAPClosure = PAPClosure
@@ -85,18 +78,7 @@ exAPClosure = APClosure
     , payload = []
     }
 
-exAPStackClosure :: Closure
-exAPStackClosure = APStackClosure
-    { info = exItbl{tipe=AP_STACK}
-    , fun = asBox id
-    , payload = []
-    }
 
-exIndClosure :: Closure
-exIndClosure = IndClosure
-    { info = exItbl{tipe=IND}
-    , indirectee = asBox []
-    }
 
 exBCOClosure :: Closure
 exBCOClosure = BCOClosure
@@ -109,11 +91,6 @@ exBCOClosure = BCOClosure
     , bitmap = []
     }
 
-exBlackholeClosure :: Closure
-exBlackholeClosure = BlackholeClosure
-    { info = exItbl{tipe=BLACKHOLE}
-    , indirectee = asBox []
-    }
 
 exArrWordsClosure :: Closure
 exArrWordsClosure = ArrWordsClosure
@@ -144,14 +121,6 @@ exMutVarClosure = MutVarClosure
     , var = asBox []
     }
 
-exBlockingQClosure :: Closure
-exBlockingQClosure = BlockingQueueClosure
-    { info = exItbl{tipe=BLOCKING_QUEUE}
-    , link = asBox []
-    , blackHole = asBox []
-    , owner = asBox []
-    , queue = asBox []
-    }
 
 exWeakClosure :: Closure
 exWeakClosure = WeakClosure
@@ -171,13 +140,7 @@ exWordClosure :: Closure
 exWordClosure = WordClosure
     { ptipe = PWord, wordVal = 42 }
 
-exInt64Closure :: Closure
-exInt64Closure = Int64Closure
-    { ptipe = PInt64, int64Val = 42 }
 
-exWord64Closure :: Closure
-exWord64Closure = Word64Closure
-    { ptipe = PWord64, word64Val = 42 }
 
 exAddrClosure :: Closure
 exAddrClosure = AddrClosure
@@ -191,12 +154,6 @@ exDoubleClosure :: Closure
 exDoubleClosure = DoubleClosure
     { ptipe = PDouble, doubleVal = 42.0 }
 
-exOtherClosure :: Closure
-exOtherClosure = OtherClosure
-    { info = exItbl
-    , hvalues = []
-    , rawWords = []
-    }
 
 data A = A (Array# Int)
 data MA = MA (MutableArray# RealWorld Int)

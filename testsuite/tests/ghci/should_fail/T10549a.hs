@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -O #-}
-module Main(main) where
+module Main(main, go) where
 import Prelude (fromInteger)
 import System.IO (print)
 import GHC.Exts

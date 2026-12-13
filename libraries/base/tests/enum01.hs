@@ -7,12 +7,10 @@ import Prelude (fromInteger, negate)
 
 import Data.List (map, take, (++))
 import Data.Bool (Bool(False, True))
-import Data.Eq (Eq((==)))
 import Data.Ord (Ordering(EQ, GT, LT))
 import Data.Bounded (Bounded(maxBound, minBound))
 import Data.Enum (Enum(fromEnum, pred, succ, toEnum))
 import Data.Int (Int)
-import Data.String (String)
 import Text.Show (Show(show))
 import System.IO (IO, print, putStr, putStrLn)
 import Prelude (Integer, Num((+), (-)))
@@ -525,13 +523,3 @@ testEnumRatioInt = do
 mayBomb x = catch x (\(ErrorCall e) -> putStrLn ("error " ++ show e))
    `catch` (\e -> putStrLn ("Fail: " ++ show (e :: SomeException)))
 
-test :: Show a => String -> String -> a -> IO ()
-test test_nm expected val = do
-   putStr test_nm
-   if expected == got then
-      putStrLn ": SUCCEEDED"
-    else do
-      putStr   ": FAILED"
-      putStrLn ("( expected: " ++ show expected ++ " , got: " ++ show got ++ " )")
-  where
-   got = show val

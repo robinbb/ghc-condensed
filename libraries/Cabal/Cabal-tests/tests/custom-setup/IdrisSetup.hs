@@ -39,7 +39,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 {-# LANGUAGE CPP #-}
 {-# OPTIONS_GHC -w #-}
-module IdrisSetup (main) where
+module IdrisSetup (main, getVersion) where
 
 import Data.List (lookup, takeWhile, unwords, (++))
 import Data.Maybe (Maybe(Just, Nothing))

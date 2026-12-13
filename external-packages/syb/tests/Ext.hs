@@ -1,4 +1,4 @@
-module Ext () where
+module Ext (Ext.extQ, Q(..), Ext.extT, T(..), Ext.extM, M(..)) where
 
 import Data.Maybe (Maybe(Just, Nothing))
 

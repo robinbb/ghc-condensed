@@ -1,7 +1,7 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MagicHash #-}
 
-module Main (main) -- ida
+module Main -- ida
 where {
     import System.Environment (getArgs);
     import Control.Monad (replicateM_);

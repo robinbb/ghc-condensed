@@ -1,5 +1,7 @@
 {-# LANGUAGE GADTs, TypeFamilies, ConstraintKinds #-}
 
+module Main (main, T(..), F(..)) where
+
 import Control.Monad ((>>))
 import Prelude (fromInteger, fromRational)
 import Data.List ((++))

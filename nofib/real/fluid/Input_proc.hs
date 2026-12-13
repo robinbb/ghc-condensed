@@ -11,7 +11,7 @@
 	XA, 19/2/92
 -}
 
-module Input_proc ( read_fs_cs, read_data ) where
+module Input_proc ( read_fs_cs, read_data , read_i_f_pair) where
 
 import Prelude (fromInteger, maybe)
 import Prelude (error, ($))

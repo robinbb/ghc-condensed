@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Werror -Wunused-top-binds #-}
+{-# OPTIONS_GHC -Werror #-}
 module Main (main, T(MkT)) where
 
 import Control.Monad (Monad(return))

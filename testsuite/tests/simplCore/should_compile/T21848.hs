@@ -1,4 +1,4 @@
-module T21848( wombat, main)  where
+module T21848( wombat, main, dummy, op)  where
 
 import Prelude (fromInteger)
 

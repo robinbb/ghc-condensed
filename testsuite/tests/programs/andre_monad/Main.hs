@@ -1,3 +1,4 @@
+module Main where
 -- Evaluator in a monad: with execution counts
 -- Phil Wadler, 11 October 1991
 

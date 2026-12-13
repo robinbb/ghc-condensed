@@ -3,7 +3,7 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
-module T22491 (heapster_add_block_hints) where
+module T22491 (heapster_add_block_hints, Index(..), CFG(..), Block(..), HeapsterEnv(..), PermEnv(..)) where
 
 import Prelude (fromInteger)
 

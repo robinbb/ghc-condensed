@@ -3,7 +3,7 @@
 -- !!! Existential data types
 -- Hugs didn't like this one
 
-module Main (main) where
+module Main (main, Special(..)) where
 
 
 import Prelude (fromInteger, negate)

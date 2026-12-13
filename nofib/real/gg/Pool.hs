@@ -1,4 +1,4 @@
-module Pool(poolGraph)  where
+module Pool(poolGraph, Object)  where
 
 import Prelude (fromInteger)
 import Prelude (error)

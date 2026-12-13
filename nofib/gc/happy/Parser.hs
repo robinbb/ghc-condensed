@@ -1,4 +1,4 @@
-module Parser (ourParser,AbsSyn) where
+module Parser (ourParser,AbsSyn, action_1) where
 import Data.Eq ((==))
 import Prelude (fromInteger)
 import Data.List (reverse, (++))
@@ -903,20 +903,11 @@ happyMonadReduce k nt fn j tk st sts stk =
                _ -> error "happyMonadReduce: unexpected value"
              drop_stk = happyDropStk k stk
 
-happyMonad2Reduce _ _ _ (1) tk st sts stk
-     = happyFail (1) tk st sts stk
-happyMonad2Reduce k _ fn _ tk st sts stk =
-       happyThen1 (fn stk tk) (\r -> happyNewToken new_state sts1 (r `HappyStk` drop_stk))
-       where (sts1, action) = case happyDrop k ((st):(sts)) of
-               s@(((HappyState (a)):(_))) -> (s, a)
-               _ -> error "happyMonad2Reduce: unexpected value"
-             drop_stk = happyDropStk k stk
 
 
 
 
 
-             new_state = action
 
 
 happyDrop (0) l = l

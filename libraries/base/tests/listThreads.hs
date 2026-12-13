@@ -2,7 +2,6 @@ import Prelude (fromInteger)
 import Data.List (unlines, (++))
 import Data.Function (($), (.))
 import Data.Functor ((<$>))
-import Data.Int (Int)
 import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
 import Data.Maybe
@@ -11,11 +10,6 @@ import qualified Data.Set as S
 import Control.Concurrent
 import GHC.Conc.Sync
 
-dummyThread :: MVar () -> Int -> IO ()
-dummyThread mvar n = do
-  tid <- myThreadId
-  labelThread tid ("thread-"++show n)
-  readMVar mvar
 
 main :: IO ()
 main = do

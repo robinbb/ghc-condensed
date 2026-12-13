@@ -2,7 +2,7 @@
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE TemplateHaskell #-} -- issue #125
 
-module Main (main) where
+module Main where
 import System.Exit
 import Prelude hiding (lex)
 import qualified Data.Bits

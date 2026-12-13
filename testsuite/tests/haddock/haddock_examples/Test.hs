@@ -23,8 +23,8 @@ module Test (
 
         -- Subsection headings are introduced with '-- **' and so on.
         -- ** Data types
-        T(..), T2, T3(..), T4(..), T5(..), T6(..),
-        N1(..), N2(..), N3(..), N4, N5(..), N6(..), N7(..),
+        T(..), T2(..), T3(..), T4(..), T5(..), T6(..),
+        N1(..), N2(..), N3(..), N4(..), N5(..), N6(..), N7(..),
 
         -- ** Records
         R(..), R1(..),
@@ -99,7 +99,7 @@ module Test (
       , since3  -- ^ @since 3.0
       , SinceType(..) -- ^ @since 4.0
       , SinceClass -- ^ @since 5.0
-   ) where
+   , c, ee, h, newn, newp) where
 
 import Prelude (fromInteger)
 

@@ -1,4 +1,6 @@
 
+module Main (main, FMList(..)) where
+
 import Data.Eq ((==))
 import Prelude (fromInteger)
 import Data.Function (const, id, ($))

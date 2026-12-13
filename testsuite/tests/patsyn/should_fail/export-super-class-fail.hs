@@ -4,6 +4,8 @@
 
 module Foo ( B(P) ) where
 
+import Data.Bool (Bool(True))
+import Data.Eq (Eq((==)))
 import Data.Int (Int)
 import Prelude (type (~))
 
@@ -14,6 +16,10 @@ class (f ~ A) => C f a where
 data A a = A a
 
 data B a = B a
+
+-- B's constructor stays unexported; this instance uses it (an unused name is an error here).
+instance Eq (B a) where
+  B _ == B _ = True
 
 instance C A Int where
   build n = A n

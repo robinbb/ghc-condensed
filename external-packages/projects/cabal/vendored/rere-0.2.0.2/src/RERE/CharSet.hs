@@ -10,7 +10,7 @@
 -- Using this is more efficint than 'RE.Type.Alt':ng individual characters.
 module RERE.CharSet (
     -- * Set of characters
-    CharSet,
+    CharSet(..),
     -- * Construction
     empty,
     universe,

@@ -6,7 +6,7 @@
 {-# OPTIONS_GHC -Wredundant-constraints #-}
 {-# OPTIONS_GHC -Wtype-defaults #-}
 
-module PluralS () where
+module PluralS (defaultingNum, defaultingNumAndShow, redundantNum, redundantMultiple) where
 
 
 

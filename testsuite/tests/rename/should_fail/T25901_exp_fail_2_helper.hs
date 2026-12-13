@@ -14,10 +14,15 @@ class C a where
 
 instance C Int where
   data D Int = E { f, f2 :: Int }
-  m = 42
+  m = v
 
 data T = D | D2
 
 type data K = K1
 
-v = ()
+-- m, E, f, f2, D and D2 stay unexported; v, used by the instance above, uses
+-- them (an unused name is an error here).
+v = f (E (g D) (g D2))
+  where
+    g D  = m
+    g D2 = f2 (E 0 0)

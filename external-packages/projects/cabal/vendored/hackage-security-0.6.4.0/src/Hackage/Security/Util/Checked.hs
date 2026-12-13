@@ -1,6 +1,5 @@
 {-# LANGUAGE RoleAnnotations     #-}
 
-{-# OPTIONS_GHC -Wno-unused-binds #-}
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 
 -- | Checked exceptions

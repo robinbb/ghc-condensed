@@ -2,7 +2,7 @@
 -- Automatically generated code for a DFA follows:
 --Equal states: [[[166,170]],[[2,3],[8,9],[166,167,168,171],[5,31],[10,11],[36,37],[39,40]]]
 {-# OPTIONS_GHC -O #-}
-module Language.Haskell.Lexer.Lex (haskellLex) where
+module Language.Haskell.Lexer.Lex (haskellLex, start5, start7, start8, start10, start12, start13, start14, start15, start16, start17, start18, start19, start20, start21, start22, start23, start24, start25, start26, start27, start28, start29, start30, start32, start33, start34, start35, start36, start38, start39, start41, start42, start44, start45, start46, start47, start48, start49, start50, start51, start52, start53, start54, start55, start56, start57, start58, start59, start60, start61, start62, start63, start64, start65, start66, start67, start68, start69, start70, start71, start72, start82, start84, start85, start88, start90, start98, start101, start102, start104, start106, start108, start110, start136, start139, start162, start163, start164, start165, start166, start169, start173, start174, start175, start176, start177, start178, start179, start180, start181, start182, start183, start184, start185, start186, start187, start188, start189, start190, start191, start192, start193, start194, start195, start196, start197, start198, start199, start200, start201, start202, start203, start204, start205, start206, start207, start208, start209, start210, start211, start212, start213, start214, start215, start216, start217, start218, start219, start220, start221) where
 import Prelude (fromInteger)
 import Data.Bool (Bool(False, True), otherwise, (||))
 import Data.Eq (Eq((==)))

@@ -1,7 +1,7 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MagicHash #-}
 
-module Main (main) -- listcompr
+module Main -- listcompr
 where {
     import System.Environment (getArgs);
     import qualified Data.List.NonEmpty as NE;

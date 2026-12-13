@@ -6,7 +6,7 @@
 -- type lets, but ostensibly it has a GADT flavour
 -- Hence being in the GADT directory.
 
-module GadtBug(bug) where
+module GadtBug(bug, Gadt(..)) where
 
 import Prelude (Double, undefined)
 

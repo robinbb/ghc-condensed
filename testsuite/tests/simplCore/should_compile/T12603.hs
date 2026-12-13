@@ -11,7 +11,7 @@
 
 {-# LANGUAGE MagicHash #-}
 
-module Main( main ) where
+module Main( main , attrFromInt) where
 
 import Prelude (fromInteger)
 

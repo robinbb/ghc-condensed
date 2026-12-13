@@ -31,7 +31,7 @@ Notes:
 \begin{code}
 module Input
 (gmat,rhside,soln_vect,wells,split,blm',mkbigvec,
-              mksparse,a_easy,a_hard,x1) where
+              mksparse,a_easy,a_hard,x1, file6, file, readsoln, myreadmtx, myread, splitmtx, lowerband, ldiagband, mdiagband, udiagband, upperband, gvect, gvect0, x0, include_wells, include_well, include_row_well, include_col_well, include_dw, append_row) where
 
 
 import Prelude (fromInteger, negate, maybe)

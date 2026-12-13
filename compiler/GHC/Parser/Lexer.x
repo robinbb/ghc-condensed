@@ -694,7 +694,7 @@ $unigraphic / { isSmartQuote } { smart_quote_error }
 -- surrounding *tokens* (see the proposal for the exact rules). However, in
 -- the implementation we cheat a little and do the classification based on
 -- characters, for reasons of both simplicity and efficiency (see
--- 'followedByOpeningToken' and 'precededByClosingToken')
+-- 'followedByOpeningToken'' and 'precededByClosingToken'')
 --
 -- When an operator is subject to a meaning override, it is mapped to special
 -- token: ITbang, ITtilde, ITat, ITdollar, ITdollardollar. Otherwise, it is
@@ -1101,27 +1101,14 @@ layout_token t span _buf _len _buf2 = pushLexState layout >> return (L span t)
 idtoken :: (StringBuffer -> Int -> Token) -> Action
 idtoken f span buf len _buf2 = return (L span $! (f buf len))
 
-skip_one_varid :: (FastString -> Token) -> Action
-skip_one_varid f span buf len _buf2
-  = return (L span $! f (lexemeToFastString (stepOn buf) (len-1)))
-
 skip_one_varid_text :: (HText -> Token) -> Action
 skip_one_varid_text f span buf len _buf2
   = return (L span $! f (lexemeToText (stepOn buf) (len-1)))
-
-skip_one_varid_src :: (SourceText -> FastString -> Token) -> Action
-skip_one_varid_src f span buf len _buf2
-  = return (L span $! f (SourceText $ lexemeToFastString (stepOn buf) (len-1))
-                        (lexemeToFastString (stepOn buf) (len-1)))
 
 skip_one_varid_src_text :: (SourceText -> HText -> Token) -> Action
 skip_one_varid_src_text f span buf len _buf2
   = return (L span $! f (SourceText $ lexemeToFastString (stepOn buf) (len-1))
                         (lexemeToText (stepOn buf) (len-1)))
-
-skip_two_varid :: (FastString -> Token) -> Action
-skip_two_varid f span buf len _buf2
-  = return (L span $! f (lexemeToFastString (stepOn (stepOn buf)) (len-2)))
 
 strtoken :: (String -> Token) -> Action
 strtoken f span buf len _buf2 =
@@ -1173,8 +1160,7 @@ pop_and act span buf len buf2 =
      act span buf len buf2
 
 -- See Note [Whitespace-sensitive operator parsing]
-followedByOpeningToken, precededByClosingToken :: AlexAccPred ExtsBitmap
-followedByOpeningToken _ _ _ (AI _ buf) = followedByOpeningToken' buf
+precededByClosingToken :: AlexAccPred ExtsBitmap
 precededByClosingToken _ (AI _ buf) _ _ = precededByClosingToken' buf
 
 -- The input is the buffer *after* the token.
@@ -2266,11 +2252,6 @@ warnTab srcspan _buf _len _buf2 = do
     addTabWarning (psRealSpan srcspan)
     lexToken
 
-warnThen :: PsMessage -> Action -> Action
-warnThen warning action srcspan buf len buf2 = do
-    addPsMessage (RealSrcSpan (psRealSpan srcspan) Strict.Nothing) warning
-    action srcspan buf len buf2
-
 -- -----------------------------------------------------------------------------
 -- The Parse Monad
 
@@ -2461,9 +2442,6 @@ getLastTk = P $ \s@(PState { last_tk = last_tk }) -> POk s last_tk
 -- see Note [PsSpan in Comments]
 getLastLocIncludingComments :: P PsSpan
 getLastLocIncludingComments = P $ \s@(PState { prev_loc = prev_loc }) -> POk s prev_loc
-
-getLastLoc :: P PsSpan
-getLastLoc = P $ \s@(PState { last_loc = last_loc }) -> POk s last_loc
 
 {-# INLINE alexGetChar' #-}
 -- This version does not squash unicode characters, it is used when

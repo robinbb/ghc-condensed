@@ -1,9 +1,6 @@
+rn041.hs:6:1: error: [GHC-40910] Defined but not used: ‘f’
 
-rn041.hs:7:1: warning: [GHC-40910] [-Wunused-top-binds (in -Wextra, -Wunused-binds)]
-    Defined but not used: ‘f’
+rn041.hs:8:1: error: [GHC-40910] Defined but not used: ‘g’
 
-rn041.hs:9:1: warning: [GHC-40910] [-Wunused-top-binds (in -Wextra, -Wunused-binds)]
-    Defined but not used: ‘g’
+rn041.hs:9:1: error: [GHC-40910] Defined but not used: ‘h’
 
-rn041.hs:10:1: warning: [GHC-40910] [-Wunused-top-binds (in -Wextra, -Wunused-binds)]
-    Defined but not used: ‘h’

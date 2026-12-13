@@ -40,3 +40,9 @@ class T' t where
 
 instance T' a where
   data TO' a = PolyCtor
+
+-- Kept alive while unexported: documenting them hidden is the point.
+{-# ANN t () #-}
+{-# ANN TA () #-}
+{-# ANN DA () #-}
+{-# ANN Ctor () #-}

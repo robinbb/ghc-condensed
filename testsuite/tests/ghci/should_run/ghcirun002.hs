@@ -1,3 +1,4 @@
+module Main where
 import Prelude (fromInteger, negate, error)
 import Data.List (concat, length, map, maximum, null, splitAt, (++),
                   (!!))

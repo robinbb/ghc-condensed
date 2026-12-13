@@ -1,6 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
 
-module IfaceSharingIfaceType (types) where
+module IfaceSharingIfaceType (types, f3, f4, f5, f1, f2, u3, u4, u5, u1, u2, m, names) where
 
 import Data.String (fromString)
 import Prelude (fromInteger)

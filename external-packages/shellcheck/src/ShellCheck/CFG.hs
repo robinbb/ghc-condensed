@@ -35,7 +35,7 @@ module ShellCheck.CFG (
     Scope (..),
     buildGraph
     , ShellCheck.CFG.runTests -- STRIP
-    )
+    , findEntryNodes, findDominators)
   where
 
 import Prelude (fromInteger)

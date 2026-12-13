@@ -3,7 +3,7 @@
 -- !!! Functional dependencies
 -- This one gave "zonkIdOcc:  FunDep_a11w" in earlier days
 
-module Main (main) where
+module Main (main, acatch, (>>>)) where
 
 import Prelude (fromInteger)
 

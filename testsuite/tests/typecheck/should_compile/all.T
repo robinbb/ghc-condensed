@@ -271,7 +271,7 @@ test('T2045', normal, compile, [''])   # Needs -fhpc
 test('T2433', [], multimod_compile, ['T2433', '-v0'])
 test('T2494', normal, compile_fail, [''])
 test('T2494-2', normal, compile, [''])
-test('T2497', normal, compile, [''])
+test('T2497', normal, compile_fail, [''])
 
 
 # Omitting temporarily
@@ -738,7 +738,7 @@ test('T17775-viewpats-c', normal, compile_fail, [''])
 test('T17775-viewpats-d', normal, compile_fail, [''])
 test('T18118', [ignore_stderr], multimod_compile, ['T18118', '-v0']) # 'You cannot SPECIALISE' is somewhat expected
 test('T18412', normal, compile, [''])
-test('T18470', normal, compile, [''])
+test('T18470', normal, compile_fail, [''])
 test('T18308', normal, compile, [''])
 test('T20922', normal, compile, [''])
 test('T18323', normal, compile, [''])

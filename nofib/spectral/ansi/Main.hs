@@ -10,7 +10,6 @@ import Data.List (concat, foldr, length, repeat, reverse, take, (++))
 import Data.Bool (otherwise)
 import Data.Char (Char)
 import Data.Function (id, (.))
-import Data.Eq (Eq((==)))
 import Data.Ord (Ord((<), (>)))
 import Data.Int (Int)
 import Data.String (String)
@@ -29,7 +28,6 @@ cls         = "\^L"         -- for Sun window
 
 goto x y    = '\ESC':'[':(show y ++(';':show x ++ "H"))
 at (x,y) s  = goto x y ++ s
-home        = goto 1 1
 highlight s = "\ESC[7m"++s++"\ESC[0m"
 
 
@@ -40,18 +38,15 @@ type Interact             = String -> String
 end                      :: Interact
 end _                    = ""
 
-readChar, peekChar       :: Interact -> (Char -> Interact) -> Interact
+readChar :: Interact -> (Char -> Interact) -> Interact
+
 readChar eof _ []       = eof []
 readChar _ use (c:cs)   = use c cs
 
-peekChar eof _ []       = eof []     -- like readChar, but character is
-peekChar _ use cs@(c:_) = use c cs   -- not removed from input stream
 
 pressAnyKey              :: Interact -> Interact
 pressAnyKey prog          = readChar prog (\_ -> prog)
 
-unreadChar               :: Char -> Interact -> Interact
-unreadChar c prog cs      = prog (c:cs)
 
 writeChar                :: Char -> Interact -> Interact
 writeChar c prog cs       = c : prog cs
@@ -70,7 +65,6 @@ ringBell                  = writeChar '\BEL'
 
 type Pos           = (Int,Int)
 
-clearScreen        = writeString cls
 writeAt (x,y) s    = writeString (goto x y ++ s)
 moveTo  (x,y)      = writeString (goto x y)
 
@@ -92,23 +86,10 @@ readAt (x,y) l use = writeAt (x,y) (copy l '_') (moveTo  (x,y) (loop 0 ""))
        return s    = use (reverse s)
 
 
-defReadAt         :: Pos                  ->  -- Start coordinates
-                     Int                  ->  -- Maximum input length
-                     String               ->  -- Default string value
-                     (String -> Interact) ->  -- How to use entered string
-                     Interact
-defReadAt (x,y) l def use
-                   = writeAt (x,y) (take l (def++repeat '_')) (
-                     readChar (use def) (\c ->
-                     if c=='\n' then use def
-                                else unreadChar c (readAt (x,y) l use)))
 
 promptReadAt (x,y) l prompt use
                    = writeAt (x,y) prompt (readAt (x+length prompt,y) l use)
 
-defPromptReadAt (x,y) l prompt def use
-                   = writeAt (x,y) prompt (
-                     defReadAt (x+length prompt,y) l def use)
 
 
 -- A sample program:

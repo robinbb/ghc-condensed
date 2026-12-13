@@ -1,5 +1,5 @@
 -- Case for when not all import paths are deprecated but the name is qualified
-module ExportWarnings4 () where
+module ExportWarnings4 (foo) where
 
 import ExportWarnings_base ()
 import ExportWarnings_aux

@@ -1,11 +1,11 @@
 import Prelude (Show, error, IO())
 
-head :: [a] -> a
-head (_x:_xs) = _
-head _ = error "Empty list!"
+_head :: [a] -> a
+_head (_x:_xs) = _
+_head _ = error "Empty list!"
 
-mshow :: Show a => a -> a
-mshow _a = _
+_mshow :: Show a => a -> a
+_mshow _a = _
 
 main :: IO ()
 main = error "no main"

@@ -172,7 +172,7 @@ happyOut23 :: (HappyAbsSyn ) -> HappyWrap23
 happyOut23 x = Happy_GHC_Exts.unsafeCoerce# x
 {-# INLINE happyOut23 #-}
 happyInTok :: (Token) -> (HappyAbsSyn )
-happyInTok x = Happy_GHC_Exts.unsafeCoerce# x
+happyInTok x = HappyAbsSyn (Happy_GHC_Exts.unsafeCoerce# x)
 {-# INLINE happyInTok #-}
 happyOutTok :: (HappyAbsSyn ) -> (Token)
 happyOutTok x = Happy_GHC_Exts.unsafeCoerce# x
@@ -271,8 +271,6 @@ happyReduceArr = Happy_Data_Array.array (1, 55) [
 	(55 , happyReduce_55)
 	]
 
-happy_n_terms = 30 :: Prelude.Int
-happy_n_nonterms = 20 :: Prelude.Int
 
 happyReduce_1 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_1 = happySpecReduce_3  0# happyReduction_1
@@ -1019,8 +1017,6 @@ indexShortOffAddr (HappyA# arr) off =
 
 
 
-{-# INLINE happyLt #-}
-happyLt x y = LT(x,y)
 
 
 readArrayBit arr bit =
@@ -1101,23 +1097,6 @@ happyMonadReduce k nt fn j tk st sts stk =
         sts1@((HappyCons (st1@(_)) (_))) ->
           let drop_stk = happyDropStk k stk in
           happyThen1 (fn stk tk) (\r -> happyGoto nt j tk st1 sts1 (r `HappyStk` drop_stk))
-
-happyMonad2Reduce _ _ _ 0# tk st sts stk
-     = happyFail [] 0# tk st sts stk
-happyMonad2Reduce k nt fn _ tk st sts stk =
-      case happyDrop k (HappyCons (st) (sts)) of
-        sts1@((HappyCons (st1@(_)) (_))) ->
-         let drop_stk = happyDropStk k stk
-
-             off = happyAdjustOffset (indexShortOffAddr happyGotoOffsets st1)
-             off_i = (off Happy_GHC_Exts.+# nt)
-             new_state = indexShortOffAddr happyTable off_i
-
-
-
-
-          in
-          happyThen1 (fn stk tk) (\r -> happyNewToken new_state sts1 (r `HappyStk` drop_stk))
 
 happyDrop 0# l = l
 happyDrop n (HappyCons (_) (t)) = happyDrop (n Happy_GHC_Exts.-# (1# :: Happy_GHC_Exts.Int#)) t

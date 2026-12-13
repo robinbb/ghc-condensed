@@ -1,4 +1,4 @@
-module T26589 ( executeTest ) where
+module T26589 ( executeTest , Elem(..)) where
 
 import Data.Function (flip, ($))
 import Control.Monad (Monad(return))

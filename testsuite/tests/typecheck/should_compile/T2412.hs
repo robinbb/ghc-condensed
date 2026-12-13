@@ -1,5 +1,5 @@
 
-module T2412 ( Baz ) where
+module T2412 ( Baz(..) ) where
 
 import T2412A ( Bar )
 

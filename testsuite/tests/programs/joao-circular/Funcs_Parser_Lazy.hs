@@ -1,6 +1,6 @@
 -- parser produced by Happy Version 1.13
 
-module Funcs_Parser_Lazy ( runParser ) where
+module Funcs_Parser_Lazy ( runParser , happyThen1, testParser, action_1) where
 
 import Data.Eq ((==))
 import Control.Monad ((>>), (>>=))
@@ -1470,21 +1470,11 @@ happyReduce k nt fn j tk _ sts stk
        		happyDoSeq r (action nt j tk st1 sts1 r)
 	 _ -> error "happyReduce: unexpected value"
 
-happyMonadReduce _ _ _ (1) tk st sts stk
-     = happyFail (1) tk st sts stk
-happyMonadReduce k nt fn j tk st sts stk =
-        happyThen1 (fn stk) (\r -> action nt j tk st1 sts1 (r `HappyStk` drop_stk))
-       where (sts1, st1, action) = case happyDrop k ((st):(sts)) of
-               s@(((s1@(HappyState (a))):(_))) -> (s, s1, a)
-               _ -> error "happyMonadReduce: unexpected value"
-             drop_stk = happyDropStk k stk
 
 happyDrop (0) l = l
 happyDrop n ((_):(t)) = happyDrop (n - ((1) :: Int)) t
 happyDrop _ _ = error "happyDrop: unexpected arguments"
 
-happyDropStk (0) l = l
-happyDropStk n (_ `HappyStk` xs) = happyDropStk (n - ((1)::Int)) xs
 
 -----------------------------------------------------------------------------
 -- Moving to a new state after a reduction
@@ -1568,7 +1558,6 @@ happyDontSeq _ b = b
 {-# NOINLINE happySpecReduce_2 #-}
 {-# NOINLINE happySpecReduce_3 #-}
 {-# NOINLINE happyReduce #-}
-{-# NOINLINE happyMonadReduce #-}
 {-# NOINLINE happyGoto #-}
 {-# NOINLINE happyFail #-}
 

@@ -19,7 +19,7 @@ module Data.Generics.Internal.Families.Collect
   , CollectFieldsOrdered
   , TypeStat (..)
   , type (\\)
-  ) where
+  , type (<&>)) where
 
 import Data.Maybe (Maybe(Just))
 import Data.Ord (Ordering(EQ, GT, LT))

@@ -71,7 +71,7 @@ happyOut9 :: (HappyAbsSyn ) -> HappyWrap9
 happyOut9 x = Happy_GHC_Exts.unsafeCoerce# x
 {-# INLINE happyOut9 #-}
 happyInTok :: (AgToken) -> (HappyAbsSyn )
-happyInTok x = Happy_GHC_Exts.unsafeCoerce# x
+happyInTok x = HappyAbsSyn (Happy_GHC_Exts.unsafeCoerce# x)
 {-# INLINE happyInTok #-}
 happyOutTok :: (HappyAbsSyn ) -> (AgToken)
 happyOutTok x = Happy_GHC_Exts.unsafeCoerce# x
@@ -125,11 +125,8 @@ happyReduceArr = Happy_Data_Array.array (1, 23) [
 happyRuleArr :: HappyAddr
 happyRuleArr = HappyA# "\x00\x00\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\x03\x00\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x03\x00\x00\x00\x02\x00\x00\x00\x03\x00\x00\x00\x02\x00\x00\x00\x03\x00\x00\x00\x02\x00\x00\x00\x02\x00\x00\x00\x03\x00\x00\x00\x04\x00\x00\x00\x03\x00\x00\x00\x02\x00\x00\x00\x03\x00\x00\x00\x02\x00\x00\x00\x03\x00\x00\x00\x02\x00\x00\x00\x03\x00\x00\x00\x02\x00\x00\x00\x03\x00\x00\x00\x02\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x02\x00\x00\x00\x04\x00\x00\x00\x02\x00\x00\x00\x04\x00\x00\x00\x02\x00\x00\x00\x04\x00\x00\x00\x02\x00\x00\x00\x04\x00\x00\x00\x02\x00\x00\x00\x04\x00\x00\x00\x02\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00"#
 
-happyCatchStates :: [Happy_Prelude.Int]
-happyCatchStates = []
 
 happy_n_terms = 12 :: Happy_Prelude.Int
-happy_n_nonterms = 5 :: Happy_Prelude.Int
 
 happy_n_starts = 1 :: Happy_Prelude.Int
 
@@ -397,9 +394,6 @@ happyDoAction :: () => Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> 
 
 happyReduceArr :: () => Happy_Data_Array.Array Happy_Prelude.Int (Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> (P (HappyAbsSyn )))
 
-happyThen1 :: () => P a -> (a -> P b) -> P b
-happyThen1 = happyThen
-happyFmap1 f m = happyThen m (\a -> happyReturn (f a))
 happyReturn1 :: () => a -> (P a)
 happyReturn1 = happyReturn
 happyReport' :: () => (AgToken) -> [Happy_Prelude.String] -> (P a) -> (P a)
@@ -597,29 +591,11 @@ happyReduce k nt fn j tk st sts stk
                 let r = fn stk in -- it doesn't hurt to always seq here...
                 st `happyTcHack` happyDoSeq r (happyGoto nt j tk st1 sts1 r)
 
-happyMonadReduce k nt fn j tk st sts stk =
-      case happyDrop k (HappyCons st sts) of
-        sts1@(HappyCons st1 _) ->
-          let drop_stk = happyDropStk k stk in
-          j `happyTcHack` happyThen1 (fn stk tk)
-                                     (\r -> happyGoto nt j tk st1 sts1 (r `HappyStk` drop_stk))
 
-happyMonad2Reduce k nt fn j tk st sts stk =
-      case happyDrop k (HappyCons st sts) of
-        sts1@(HappyCons st1 _) ->
-          let drop_stk = happyDropStk k stk
-              off = happyIndexOffAddr happyGotoOffsets st1
-              off_i = PLUS(off, nt)
-              new_state = happyIndexOffAddr happyTable off_i
-          in
-            j `happyTcHack` happyThen1 (fn stk tk)
-                                       (\r -> happyNewToken new_state sts1 (r `HappyStk` drop_stk))
 
 happyDrop 0# l               = l
 happyDrop n  (HappyCons _ t) = happyDrop MINUS(n,(1# :: Happy_Int)) t
 
-happyDropStk 0# l                 = l
-happyDropStk n  (_ `HappyStk` xs) = happyDropStk MINUS(n,(1#::Happy_Int)) xs
 
 -----------------------------------------------------------------------------
 -- Moving to a new state after a reduction
@@ -929,7 +905,6 @@ happyDontSeq _ b = b
 {-# NOINLINE happySpecReduce_2 #-}
 {-# NOINLINE happySpecReduce_3 #-}
 {-# NOINLINE happyReduce #-}
-{-# NOINLINE happyMonadReduce #-}
 {-# NOINLINE happyGoto #-}
 {-# NOINLINE happyFail #-}
 

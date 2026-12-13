@@ -1,6 +1,6 @@
 
 
- module Interp (runInterp) where
+ module Interp (runInterp, newGameP) where
 
  import Prelude (fromInteger, maybe)
 

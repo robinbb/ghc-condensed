@@ -6,8 +6,6 @@ import           Data.String
 import           Prelude                               hiding (words)
 
 import           Test.Tasty.Bench
-import           Data.ByteString.Builder.Prim          (BoundedPrim)
-import qualified Data.ByteString.Builder.Prim.Internal as PI
 
 import           Foreign
 
@@ -33,14 +31,6 @@ intData = [1..nRepl]
 byteStringData :: S.OS_STRING
 byteStringData = S.pack $ map w intData
 
-{-# NOINLINE loremIpsum #-}
-loremIpsum :: S.OS_STRING
-loremIpsum = [OSSTR|incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
-nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-culpa qui officia deserunt mollit anim id est laborum.|]
-
 -- benchmark wrappers
 ---------------------
 
@@ -53,19 +43,6 @@ benchB' name x b = bench name $ whnf (S.length . b) x
 -- We use this construction of just looping through @n,n-1,..,1@ to ensure that
 -- we measure the speed of the encoding and not the speed of generating the
 -- values to be encoded.
-{-# INLINE benchIntEncodingB #-}
-benchIntEncodingB :: Int              -- ^ Maximal 'Int' to write
-                  -> BoundedPrim Int  -- ^ 'BoundedPrim' to execute
-                  -> IO ()            -- ^ 'IO' action to benchmark
-benchIntEncodingB n0 w
-  | n0 <= 0   = return ()
-  | otherwise = do
-      fpbuf <- mallocForeignPtrBytes (n0 * PI.sizeBound w)
-      withForeignPtr fpbuf (loop n0) >> return ()
-  where
-    loop !n !op
-      | n <= 0    = return op
-      | otherwise = PI.runB w n op >>= loop (n - 1)
 
 
 -- Helpers

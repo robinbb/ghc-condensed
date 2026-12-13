@@ -1,5 +1,5 @@
 > {-# LANGUAGE BangPatterns,CPP #-}
-> module IOList (delete) where
+> module IOList (delete, myNext, ListHandle(..)) where
 
 Goal: we want all the IORef boxes to go away in the "delete" operation
 below.  There are two versions of the code: one using the record

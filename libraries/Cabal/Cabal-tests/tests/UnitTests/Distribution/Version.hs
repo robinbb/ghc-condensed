@@ -1,7 +1,6 @@
 {-# OPTIONS_GHC
-                -Wno-deprecations
-                -Wno-unused-binds #-} --FIXME
-module UnitTests.Distribution.Version (versionTests) where
+                -Wno-deprecations #-} --FIXME
+module UnitTests.Distribution.Version (versionTests, prop_isAnyVersion1, prop_isAnyVersion2, prop_isNoVersion, prop_isSpecificVersion1, prop_isSpecificVersion2, prop_parse_disp1, prop_parse_disp2, prop_parse_disp3, prop_parse_disp4, prop_parse_disp5, displayRaw) where
 
 import Distribution.Compat.Prelude.Internal
 

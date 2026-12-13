@@ -1,7 +1,7 @@
 module T23019
   (
   eexponent
-  ) where
+  , List(..), TowerDouble(..)) where
 
 import Prelude (fromInteger)
 

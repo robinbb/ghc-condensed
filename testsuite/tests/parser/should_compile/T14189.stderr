@@ -358,7 +358,7 @@
    [((,)
      (L
       (EpAnn
-       (EpaSpan { T14189.hs:3:3-15 })
+       (EpaSpan { T14189.hs:3:3-20 })
        []
        (EpaComments
         []))
@@ -371,7 +371,7 @@
           (EpaSpan { <no location info> }))
          (EpTok
           (EpaSpan { <no location info> }))
-         (EpTok (EpaSpan { T14189.hs:3:15 }))))
+         (EpTok (EpaSpan { T14189.hs:3:20 }))))
        (L
         (EpAnn
          (EpaSpan { T14189.hs:3:3-8 })
@@ -410,7 +410,9 @@
        ,(L
          (EpAnn
           (EpaSpan { T14189.hs:3:13-14 })
-          []
+          [(AddCommaAnn
+            (EpTok
+             (EpaSpan { T14189.hs:3:15 })))]
           (EpaComments
            []))
          (IEName
@@ -422,13 +424,49 @@
              [])
             (EpaComments
              []))
-           {Name: T14189.NT})))]
+           {Name: T14189.NT})))
+       ,(L
+         (EpAnn
+          (EpaSpan { T14189.hs:3:16-17 })
+          [(AddCommaAnn
+            (EpTok
+             (EpaSpan { T14189.hs:3:18 })))]
+          (EpaComments
+           []))
+         (IEName
+          (NoExtField)
+          (L
+           (EpAnn
+            (EpaSpan { T14189.hs:3:16-17 })
+            (NameAnnTrailing
+             [])
+            (EpaComments
+             []))
+           {Name: T14189.MT})))
+       ,(L
+         (EpAnn
+          (EpaSpan { T14189.hs:3:19 })
+          []
+          (EpaComments
+           []))
+         (IEName
+          (NoExtField)
+          (L
+           (EpAnn
+            (EpaSpan { T14189.hs:3:19 })
+            (NameAnnTrailing
+             [])
+            (EpaComments
+             []))
+           {Name: T14189.F})))]
        (Nothing)))
      [(AvailTC
        {Name: T14189.MyType}
        [{Name: T14189.MyType}
        ,{Name: T14189.f}
-       ,{Name: T14189.NT}])])])
+       ,{Name: T14189.NT}
+       ,{Name: T14189.MT}
+       ,{Name: T14189.F}])])])
   (Nothing)
   (Just
    (L

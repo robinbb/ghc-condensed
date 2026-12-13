@@ -3,10 +3,10 @@ import Prelude (undefined)
 main=undefined
 
 -- | vkfja
-hej=main
+_hej=main
 -- | ieasdkjahsdkjashd
-x = hej
+_x = _hej
 
 
 -- | eroiewuroieuwr
-y = undefined
+_y = undefined

@@ -1,5 +1,4 @@
 {-# LANGUAGE Strict #-}
-{-# OPTIONS_GHC -fno-warn-unused-binds #-}
 module Main where
 
 import Prelude (fromInteger)

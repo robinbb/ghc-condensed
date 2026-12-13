@@ -1,6 +1,4 @@
-{-# OPTIONS_GHC -fwarn-unused-binds #-}
-
-module OverloadedRecFldsFail06_A (U(..), V(..), Unused(unused), u, getX, getY, z) where
+module OverloadedRecFldsFail06_A (U(..), V(..), Unused(..), u, getX, getY, z) where
 
 import Data.Bool (Bool(False, True))
 import Data.Int (Int)

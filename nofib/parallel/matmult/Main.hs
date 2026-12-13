@@ -20,7 +20,7 @@ JB for ghc-6.9: replaced Control.Parallel.Strategies by a workaround
 
 -}
 
-module Main(main) where
+module Main where
 
 import System.Environment
 import qualified Data.List.NonEmpty as NE

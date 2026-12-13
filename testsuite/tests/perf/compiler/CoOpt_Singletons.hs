@@ -10,7 +10,6 @@
 
 {-# LANGUAGE Haskell2010 #-}
 
-{-# OPTIONS_GHC -Wno-unused-top-binds #-}
 
 module CoOpt_Singletons where
 

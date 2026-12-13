@@ -64,12 +64,6 @@ foreign import ccall "wrapper" wrapIO :: (CDouble -> IO CDouble) -> IO (FunPtr (
 
 -- foreign import ccall safe "static stdlib.h &errno" errno :: Ptr CInt
 
-withBuffer sz m = do
-  b <- mallocArray sz
-  sz' <- m b
-  s <- peekArray sz' b
-  free b
-  return s
 
 foreign import ccall puts :: CString -> IO CInt
 foreign import ccall "flush_stdout" flushStdout :: IO ()

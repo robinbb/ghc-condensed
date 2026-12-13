@@ -1,4 +1,4 @@
-module PragmaDocs ({-# DEPRECATED "Do not use" #-} contains) where
+module PragmaDocs ({-# DEPRECATED "Do not use" #-} contains, x, y) where
 
 import Data.List (elem)
 import Data.Bool (Bool)

@@ -1,7 +1,7 @@
 {-# LANGUAGE CApiFFI #-}
 module Basement.Terminal.Size 
     ( getDimensions
-    ) where
+    , Winsize(..)) where
         
 import           Foreign
 import           Foreign.C

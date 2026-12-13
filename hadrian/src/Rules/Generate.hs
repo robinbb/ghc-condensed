@@ -159,6 +159,7 @@ dropUnusedTemplateImports builder file = do
     table =
       [ ( Alex, ""
         , [ ("{-# OPTIONS_GHC -fno-warn-unused-imports #-}", "") -- the flag is gone
+          , ("{-# OPTIONS_GHC -fno-warn-unused-binds #-}", "") -- the flag is gone
           , ("import qualified Data.Char", "")
           , ( "import GHC.Exts (Addr#,Int#,Int(I#),(*#),(+#),(-#),(==#),(>=#),indexCharOffAddr#,indexInt16OffAddr#,indexInt32OffAddr#,int2Word#,narrow16Int#,narrow32Int#,negateInt#,or#,ord#,uncheckedShiftL#,word2Int#)"
             , "import GHC.Exts (Addr#,Int#,Int(I#),(+#),(==#),(>=#),indexInt16OffAddr#,indexInt32OffAddr#)" ) ] )
@@ -209,7 +210,11 @@ dropUnusedTemplateImports builder file = do
           , ( "happyDropStk n  (x `HappyStk` xs) = happyDropStk MINUS(n,(1#::Happy_Int)) xs"
             , "happyDropStk n  (_ `HappyStk` xs) = happyDropStk MINUS(n,(1#::Happy_Int)) xs" )
           , ( "happyTcHack x y = y", "happyTcHack _ y = y" )
-          , ( "happyDontSeq a b = b", "happyDontSeq _ b = b" )
+            -- in coerce mode nothing applies the HappyAbsSyn newtype's
+            -- constructor (every accessor coerces), and an unused constructor
+            -- is an error here; the template's note wants the newtype kept, so
+            -- the token injector applies it, at no cost
+          , ( "happyInTok x = Happy_GHC_Exts.unsafeCoerce# x", "happyInTok x = HappyAbsSyn (Happy_GHC_Exts.unsafeCoerce# x)" )
           ] )
       ]
 
@@ -354,6 +359,59 @@ wildcardUnusedBinders file = do
         (pre, rest) | BS.null rest -> [pre]
                     | otherwise -> pre : splitOn pat (BS.drop (BS.length pat) rest)
 
+-- | happy and alex also write into every parser and lexer template
+-- bindings the generated code may never use (@happyFmap1@ without a
+-- monadic @fmap@, the left-context predicates of a lexer without such
+-- rules), and happy's coerce mode defines a @happyOut@ accessor for every
+-- nonterminal whether or not an action reads it; a top-level binding that
+-- is neither exported nor used is an error in this compiler
+-- (DELETED-WARNINGS.md). The names the build reported are listed per
+-- generated file and their declaration groups deleted: the signature, the
+-- equations with their continuation lines, an INLINE pragma, or the name's
+-- entry in a comma-separated signature. A changed grammar or generator
+-- version shows up the same way as for the imports above.
+dropUnusedTemplateBindings :: Builder -> FilePath -> Action ()
+dropUnusedTemplateBindings builder file = do
+    let names = [ BS.pack n | (b, suffix, ns) <- table, b == builder, suffix `isSuffixOf` file, n <- ns ]
+    unless (null names) $ do
+        src <- liftIO $ BS.readFile file
+        liftIO $ BS.writeFile file (BS.unlines (go names (BS.lines src)))
+  where
+    table =
+      [ ( Happy, "compiler/build/GHC/Parser.hs"
+        , [ "happyOut27", "happyOut37", "happyOut38", "happyOut335" ] ++ happyTemplate )
+      , ( Happy, "compiler/build/GHC/Cmm/Parser.hs", happyTemplate )
+      , ( Alex, "compiler/build/GHC/Parser/Lexer.hs"
+        , [ "alex_tab_size", "alexScan", "alexPrevCharIs", "alexPrevCharIsOneOf" ] )
+      , ( Alex, "compiler/build/GHC/Cmm/Lexer.hs"
+        , [ "alex_tab_size", "alexAndPred", "alexPrevCharIs", "alexPrevCharIsOneOf"
+          , "alexRightContext" ] )
+      , ( Alex, "compiler/build/GHC/Parser/HaddockLex.hs", [ "alex_tab_size" ] )
+      , ( Alex, "compiler/build/GHC/Parser/Lexer/String.hs"
+        , [ "alex_tab_size", "alexAndPred", "alexPrevCharIs", "alexPrevCharMatches"
+          , "alexPrevCharIsOneOf" ] )
+      , ( Alex, "Cabal-syntax/build/Distribution/Fields/Lexer.hs", [ "alex_tab_size" ] )
+      ]
+    happyTemplate = [ "happyCatchStates", "happy_n_nonterms", "happyFmap1", "happyMonad2Reduce"
+                    , "happyDontSeq" ]
+    isIdChar c = isAlphaNum c || c == '_' || c == '\''
+    firstWord = BS.takeWhile isIdChar
+    pragmasOf n = [ BS.concat [BS.pack "{-# ", p, BS.pack " ", n, BS.pack " #-}"] | p <- map BS.pack ["INLINE", "NOINLINE", "INLINABLE"] ]
+    continuation l = BS.take 1 l `elem` [BS.pack " ", BS.pack "\t"]
+    strip = BS.dropWhile (== ' ') . BS.dropWhileEnd (== ' ')
+    go _ [] = []
+    go names (l : rest)
+      -- a comma-separated signature loses the name's entry
+      | (sig, ty) <- BS.breakSubstring (BS.pack " :: ") l, not (BS.null ty), BS.elem ',' sig
+      , parts <- map strip (BS.split ',' sig), all (BS.all isIdChar) parts, any (`elem` names) parts
+      = let kept = filter (`notElem` names) parts
+        in if null kept then go names rest
+           else BS.append (BS.intercalate (BS.pack ", ") kept) ty : go names rest
+      -- the name's own lines, with their continuation lines
+      | firstWord l `elem` names || l `elem` concatMap pragmasOf names
+      = go names (dropWhile continuation rest)
+      | otherwise = l : go names rest
+
 generatePackageCode :: Context -> Rules ()
 generatePackageCode context@(Context stage pkg _ _) = do
     root <- buildRootRules
@@ -371,6 +429,7 @@ generatePackageCode context@(Context stage pkg _ _) = do
         when (builder == Happy) $ tokenCasesCatchAll file
         when (builder == Happy) $ wildcardUnusedBinders file
         when (builder == Happy || builder == Alex) $ dropUnusedTemplateImports builder file
+        when (builder == Happy || builder == Alex) $ dropUnusedTemplateBindings builder file
         let boot = src -<.> "hs-boot"
         whenM (doesFileExist boot) $ do
             let target = file -<.> "hs-boot"

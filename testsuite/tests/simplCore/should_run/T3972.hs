@@ -1,5 +1,5 @@
 
-module Main (main) where
+module Main (main, makeTupleOrExpr) where
 
 import Prelude (fromInteger)
 import Prelude (error)

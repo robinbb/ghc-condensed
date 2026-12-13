@@ -28,8 +28,6 @@ encode enc cs = try $ withCStringLen enc cs $ BS.packCStringLen
 decodeEncode :: TextEncoding -> BS.ByteString -> IO (Either SomeException BS.ByteString)
 decodeEncode enc bs = decode enc bs `bind` encode enc
 
-encodedecode :: TextEncoding -> String -> IO (Either SomeException String)
-encodedecode enc bs = encode enc bs `bind` decode enc
 
 bind mx fxmy = do
     ei_e_cs <- mx

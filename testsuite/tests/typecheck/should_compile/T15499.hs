@@ -1,5 +1,5 @@
 {-# LANGUAGE GADTs #-}
-module T15499 ()
+module T15499 (ADT(..), foo)
 where
 
 import Prelude (Integer, undefined)

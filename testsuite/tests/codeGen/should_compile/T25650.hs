@@ -1,4 +1,4 @@
-module T25650 (baz_foo, baz_bar) where
+module T25650 (baz_foo, baz_bar, B(..)) where
 
 import Prelude (fromInteger)
 

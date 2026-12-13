@@ -10,7 +10,6 @@ import Data.Int
 
 (+&) = plusWord#
 (-&) = minusWord#
-(*&) = timesWord#
 
 {-# NOINLINE testsW #-}
 -- NOINLINE otherwise basic constant folding rules (without

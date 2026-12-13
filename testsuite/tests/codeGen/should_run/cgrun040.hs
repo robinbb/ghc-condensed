@@ -1,4 +1,4 @@
-module Main(main) where
+module Main(main, Burble(..)) where
 
 import Prelude (fromInteger)
 import Prelude (error)

@@ -2,7 +2,7 @@
 -- !! test GEN reps w/ unboxed values in them
 -- !! NB: it was the static ones that were hosed...
 --
-module Main ( main ) where
+module Main ( main , one, two) where
 
 import Prelude (fromInteger)
 

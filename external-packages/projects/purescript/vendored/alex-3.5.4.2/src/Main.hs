@@ -397,7 +397,9 @@ optNoWarnings =
   map (("{-# OPTIONS_GHC -fno-warn-" ++) . (++ " #-}"))
     [ "missing-signatures"
     , "tabs"
-    , "unused-binds"
+    -- not unused-binds: an unused top-level binding is an error with no
+    -- flag in this compiler, and the wrapper deletes a dead template
+    -- binding from the generated lexer
     -- not unused-imports: this compiler has no such flag (an unused import
     -- is an error), and the wrapper trims the generated lexer's imports
     ]

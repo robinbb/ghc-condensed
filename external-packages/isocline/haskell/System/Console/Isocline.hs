@@ -171,7 +171,7 @@ module System.Console.Isocline(
       termReverse,
       termReset      
 
-    ) where
+    , HighlightFun, ic_malloc, CharClassFun, completionFull, ic_highlight, highlight, ic_term_style, termStyle, clong) where
 
 
 import Control.Monad ((>>=), (>>))

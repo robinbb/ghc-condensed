@@ -190,7 +190,7 @@ If we're using coercions, we need to generate the injections etc.
 >           [ inject n ty . nl . extract n ty | (n,ty) <- assocs nt_types ]
 >         -- token injector
 >         . str "happyInTok :: " . token . str " -> " . bhappy_item
->         . str "\nhappyInTok x = Happy_GHC_Exts.unsafeCoerce# x\n{-# INLINE happyInTok #-}\n"
+>         . str "\nhappyInTok x = HappyAbsSyn (Happy_GHC_Exts.unsafeCoerce# x)\n{-# INLINE happyInTok #-}\n"
 >         -- token extractor
 >         . str "happyOutTok :: " . bhappy_item . str " -> " . token
 >         . str "\nhappyOutTok x = Happy_GHC_Exts.unsafeCoerce# x\n{-# INLINE happyOutTok #-}\n"

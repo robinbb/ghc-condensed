@@ -7,7 +7,7 @@
 -- Portability : tested on GHC only
 --
 
-module Main (main) where
+module Main (main, easySubstrings, randomSubstrings, hardSubstrings, pathologicalSubstrings, htmlSubstrings) where
 
 import           Data.Monoid
 import           Data.Semigroup

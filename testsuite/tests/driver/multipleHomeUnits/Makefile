@@ -33,7 +33,7 @@ multipleHomeUnitsModuleVisibility: clean
 multipleHomeUnits_recomp: clean
 	'$(TEST_HC)' $(TEST_HC_OPTS) -fhide-source-paths -unit @unitRecomp -unit @unitDep
 	# Doesn't cause recomp when TH is not involved
-	echo "recomp=()" >> Dep.hs
+	echo "_recomp=()" >> Dep.hs
 	'$(TEST_HC)' $(TEST_HC_OPTS) -fhide-source-paths -unit @unitRecomp -unit @unitDep
 
 multipleHomeUnits_essentials: clean

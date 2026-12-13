@@ -1,4 +1,4 @@
-module T5252a( S(..), T ) where
+module T5252a( S(..), T(..) ) where
 
 import Data.Int (Int)
 

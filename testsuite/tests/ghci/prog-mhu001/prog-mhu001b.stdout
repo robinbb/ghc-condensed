@@ -4,6 +4,7 @@ type Test :: Type -> Constraint
 class Test a where
   test :: a -> String
   {-# MINIMAL test #-}
+myCustomMain :: IO ()
 -- imported via E
 foo :: Num a => a
 main :: IO ()
@@ -11,6 +12,7 @@ type Test :: Type -> Constraint
 class Test a
   ...
 test :: Test a => a -> String
+myCustomMain :: IO ()
 type Test :: Type -> Constraint
 class Test a where
   test :: a -> String

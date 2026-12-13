@@ -1,4 +1,4 @@
-module Foo () where
+module Foo (f, a, b) where
 
 import Rn059_A
 import Rn059_B

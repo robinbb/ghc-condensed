@@ -3,7 +3,7 @@ module Text.Show.Html
   ( HtmlOpts(..), defaultHtmlOpts
   , valToHtml, valToHtmlPage, htmlPage
   , Html(..)
-  ) where
+  , tallTuple) where
 
 import Text.Show.Value
 import Prelude hiding (span)

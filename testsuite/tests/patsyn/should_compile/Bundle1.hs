@@ -1,4 +1,4 @@
-module Associated1(A(..)) where
+module Associated1(A(..), qux, foo, baz) where
 
 import Prelude (fromInteger)
 import Prelude (error)

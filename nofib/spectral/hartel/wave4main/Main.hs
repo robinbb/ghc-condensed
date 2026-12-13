@@ -1,7 +1,7 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MagicHash #-}
 
-module Main (main) -- wave4main
+module Main -- wave4main
 where {
     import Control.Monad (replicateM_);
     import System.Environment (getArgs);

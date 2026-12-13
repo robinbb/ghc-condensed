@@ -5,7 +5,7 @@
 module Text.HTML.TagStream
   ( Token (..)
   , tokenStream
-  ) where
+  , splitAccum, decodeEntities, decodeEntities', yieldWhileText) where
 
 import Control.Monad (fail)
 import Data.String (fromString)

@@ -1,7 +1,7 @@
 
 -- !!! From a bug report from Satnam.
 -- !!! To do with re-exporting importees from PreludeGla* modules.
-module ShouldSucceed ( module GHC.Prim ) where
+module ShouldSucceed ( module GHC.Prim , FooType, FooData(..)) where
 
 import Data.Int (Int)
 

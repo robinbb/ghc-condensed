@@ -1,4 +1,4 @@
-{-# LANGUAGE TemplateHaskell #-}
+{-# LANGUAGE TemplateHaskell #-} module Main where
 
 import Control.Monad (Monad(return))
 import Data.Int (Int)

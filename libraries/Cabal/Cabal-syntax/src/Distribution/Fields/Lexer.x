@@ -194,9 +194,6 @@ checkWhitespace pos len bs
 
 type AlexInput = InputStream
 
-alexInputPrevChar :: AlexInput -> Char
-alexInputPrevChar _ = error "alexInputPrevChar not used"
-
 alexGetByte :: AlexInput -> Maybe (Word.Word8,AlexInput)
 alexGetByte = B.uncons
 

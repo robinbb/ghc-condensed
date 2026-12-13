@@ -15,7 +15,6 @@
 {-# OPTIONS_GHC -fno-full-laziness #-}
 {-# OPTIONS_GHC -fno-float-in #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
-{-# OPTIONS_GHC -Wno-unused-binds #-}
 
 ----------------------------------------------------------------------------
 -- |
@@ -244,9 +243,9 @@ reifySymbol s k = withSomeSSymbol s $ \(ss :: SSymbol s) -> withKnownSymbol ss (
 -- On older versions of base, we resort to unsafeCoerce.
 reifySymbol n k = unsafeCoerce (MagicSymbol k :: MagicSymbol r) n Proxy
 {-# INLINE_UNSAFE_COERCE reifySymbol #-}
-#endif
 
 newtype MagicSymbol r = MagicSymbol (forall (n :: Symbol). KnownSymbol n => Proxy n -> r)
+#endif
 
 ------------------------------------------------------------------------------
 -- Given
@@ -439,7 +438,7 @@ class Typeable s => B s where
   GO(T253,253) GO(T254,254) GO(T255,255)
 
 #define GO(Tn,n) \
-  newtype Tn = Tn Tn; \
+  data Tn; \
   instance B Tn where { \
     reflectByte _ = n \
   };
@@ -457,9 +456,9 @@ BYTES(GO)
 _ -> impossible
 }
 
-newtype W (b0 :: K.Type) (b1 :: K.Type) (b2 :: K.Type) (b3 :: K.Type) = W (W b0 b1 b2 b3)
-newtype StableBox (w0 :: K.Type) (w1 :: K.Type) (a :: K.Type) = StableBox (StableBox w0 w1 a)
-newtype Stable (w0 :: K.Type) (w1 :: K.Type) (a :: K.Type) = Stable (Stable w0 w1 a)
+data W (b0 :: K.Type) (b1 :: K.Type) (b2 :: K.Type) (b3 :: K.Type)
+data StableBox (w0 :: K.Type) (w1 :: K.Type) (a :: K.Type)
+data Stable (w0 :: K.Type) (w1 :: K.Type) (a :: K.Type)
 
 data Box a = Box a
 

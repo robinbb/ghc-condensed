@@ -1,4 +1,4 @@
-module AttrGrammarParser (agParser) where
+module AttrGrammarParser (agParser, action_1, happyThen1) where
 import Data.Eq ((==))
 import Prelude (fromInteger)
 import Data.List ((++))
@@ -688,37 +688,18 @@ happyReduce k nt fn j tk _ sts stk
                        happyDoSeq r (action nt j tk st1 sts1 r)
          _ -> error "happyReduce: unexpected value"
 
-happyMonadReduce _ _ _ (1) tk st sts stk
-     = happyFail (1) tk st sts stk
-happyMonadReduce k nt fn j tk st sts stk =
-        happyThen1 (fn stk tk) (\r -> action nt j tk st1 sts1 (r `HappyStk` drop_stk))
-       where (sts1, st1, action) = case happyDrop k ((st):(sts)) of
-               s@(((s1@(HappyState (a))):(_))) -> (s, s1, a)
-               _ -> error "happyMonadReduce: unexpected value"
-             drop_stk = happyDropStk k stk
-
-happyMonad2Reduce _ _ _ (1) tk st sts stk
-     = happyFail (1) tk st sts stk
-happyMonad2Reduce k _ fn _ tk st sts stk =
-       happyThen1 (fn stk tk) (\r -> happyNewToken new_state sts1 (r `HappyStk` drop_stk))
-       where (sts1, action) = case happyDrop k ((st):(sts)) of
-               s@(((HappyState (a)):(_))) -> (s, a)
-               _ -> error "happyMonad2Reduce: unexpected value"
-             drop_stk = happyDropStk k stk
 
 
 
 
 
-             new_state = action
+
 
 
 happyDrop (0) l = l
 happyDrop n ((_):(t)) = happyDrop (n - ((1) :: Int)) t
 happyDrop _ _ = error "happyDrop: unexpected arguments"
 
-happyDropStk (0) l = l
-happyDropStk n (_ `HappyStk` xs) = happyDropStk (n - ((1)::Int)) xs
 
 -----------------------------------------------------------------------------
 -- Moving to a new state after a reduction
@@ -787,7 +768,6 @@ happyDontSeq _ b = b
 {-# NOINLINE happySpecReduce_2 #-}
 {-# NOINLINE happySpecReduce_3 #-}
 {-# NOINLINE happyReduce #-}
-{-# NOINLINE happyMonadReduce #-}
 {-# NOINLINE happyGoto #-}
 {-# NOINLINE happyFail #-}
 

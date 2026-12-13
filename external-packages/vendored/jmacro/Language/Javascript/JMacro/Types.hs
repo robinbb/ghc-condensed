@@ -1,7 +1,7 @@
 {-# Language StandaloneDeriving, UndecidableInstances #-}
 module Language.Javascript.JMacro.Types (
   JType(..), Constraint(..), JLocalType, VarRef, anyType, parseType, runTypeParser
-  ) where
+  , parseConstrainedType) where
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger)

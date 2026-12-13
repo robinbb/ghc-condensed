@@ -1,5 +1,5 @@
 {-# OPTIONS -XTemplateHaskell #-} 
-module TH( x ) where 
+module TH( x , T(..)) where 
 import Control.Monad (Monad(return))
 import Data.Int (Int)
 import Language.Haskell.TH

@@ -1,4 +1,4 @@
-module T21391a (readYamlFile) where
+module T21391a (readYamlFile, ResourceT(..)) where
 
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad((>>=)))

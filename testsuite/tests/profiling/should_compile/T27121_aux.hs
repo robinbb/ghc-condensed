@@ -8,9 +8,9 @@ module T27121_aux
   , sendNotification
   , LspT, runLspT
   , SMethod(..)
-  , LanguageContextEnv
+  , LanguageContextEnv(..)
   , PublishDiagnosticsParams(..)
-  )
+  , TRequestMessage(..), FromServerMessage'(..), TResponseMessage(..), Text)
  where
 
 import Data.Bool (Bool(False), otherwise)

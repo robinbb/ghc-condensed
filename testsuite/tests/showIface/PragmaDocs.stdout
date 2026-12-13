@@ -17,6 +17,10 @@ docs:
        documentation structure:
          avails:
            [contains]
+         avails:
+           [x]
+         avails:
+           [y]
        named chunks:
        haddock options:
        language:

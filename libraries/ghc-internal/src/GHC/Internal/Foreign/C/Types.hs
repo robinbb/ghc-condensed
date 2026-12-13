@@ -2,10 +2,6 @@
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE Trustworthy #-}
-{-# OPTIONS_GHC -Wno-unused-binds #-}
--- XXX -Wno-unused-binds stops us warning about unused constructors,
--- but really we should just remove them if we don't want them
-
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  GHC.Internal.Foreign.C.Types
@@ -209,13 +205,13 @@ ARITHMETIC_TYPE(CSUSeconds,"suseconds_t",HTYPE_SUSECONDS_T)
 -- FIXME: Implement and provide instances for Eq and Storable
 -- | Haskell type representing the C @FILE@ type.
 -- /(The concrete types of "Foreign.C.Types#platform" are platform-specific.)/
-data CFile = CFile
+data CFile
 -- | Haskell type representing the C @fpos_t@ type.
 -- /(The concrete types of "Foreign.C.Types#platform" are platform-specific.)/
-data CFpos = CFpos
+data CFpos
 -- | Haskell type representing the C @jmp_buf@ type.
 -- /(The concrete types of "Foreign.C.Types#platform" are platform-specific.)/
-data CJmpBuf = CJmpBuf
+data CJmpBuf
 
 INTEGRAL_TYPE(CIntPtr,"intptr_t",HTYPE_INTPTR_T)
 INTEGRAL_TYPE(CUIntPtr,"uintptr_t",HTYPE_UINTPTR_T)

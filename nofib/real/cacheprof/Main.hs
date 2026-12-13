@@ -30,7 +30,7 @@
    The GNU General Public License is contained in the file LICENSE.
 -}
 
-module Main ( main ) where
+module Main ( main , isRegChar, test, pLLiteral, the_sp) where
 import Control.Monad
 import Data.Char
 import Prelude hiding (null, length, or, foldr, maximum, concat, concatMap, foldl, foldr1, foldl1, sum, all, any, and, elem, notElem)

@@ -19,7 +19,7 @@ module Codec.Encryption.RSA.NumberTheory(
 inverse, extEuclGcd, simplePrimalityTest, getPrime, pg, isPrime,
 rabinMillerPrimalityTest, expmod, factor, testInverse, primes, (/|),
 randomOctet
-)    where
+, factor_2)    where
 
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

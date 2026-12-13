@@ -1,5 +1,4 @@
 {-# LANGUAGE UndecidableInstances #-}
-{-# OPTIONS_GHC -fno-warn-unused-binds #-}
 -- | Main module of @sop-core@
 module Data.SOP (
     -- * n-ary datatypes

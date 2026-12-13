@@ -1,5 +1,5 @@
 
-module Labels (tests) where
+module Labels (tests, YesLabels(..)) where
 
 import Prelude (fromInteger, fromRational)
 

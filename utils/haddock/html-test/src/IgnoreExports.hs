@@ -14,3 +14,7 @@ foo = 23
 -- | documentation for bar
 bar :: Int
 bar = 23
+
+-- Kept alive while unexported: documenting them hidden is the point.
+{-# ANN Bar () #-}
+{-# ANN bar () #-}

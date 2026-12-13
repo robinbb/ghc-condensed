@@ -1,6 +1,6 @@
-  Eff
+  Eff{Eff}
   Effect
-  Env
+  Env{Env}
   State{Get Put State StateM}
   type role Eff phantom representational
   type Eff :: [Effect]

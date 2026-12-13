@@ -92,7 +92,7 @@ module T18478
     -- * Re-exports
   , withDict
   , SingI (..)
-  ) where
+  , fromSing, toSing) where
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

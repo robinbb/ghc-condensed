@@ -15,7 +15,7 @@ module Basement.UTF8.Table
     , isContinuation#
     , isContinuationW#
     , getNbBytes#
-    ) where
+    , NbBytesCont(..), NbBytesCont_(..)) where
 
 import           GHC.Prim (Word#, Int#, Addr#, indexWord8OffAddr#, word2Int#)
 import           GHC.Types

@@ -1,5 +1,4 @@
 
-{-# OPTIONS_GHC -fwarn-unused-binds #-}
 
 module A (a, a_type_default, a_missing_sig) where
 

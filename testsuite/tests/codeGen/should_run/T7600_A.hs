@@ -1,6 +1,6 @@
 -- !!! Bug # 7600.
 -- See file T7600 for main description.
-module T7600_A (test_run) where
+module T7600_A (test_run, narrow, widen, castFloatToWord64Array) where
 
 import Control.Monad ((>>=), (>>))
 import Prelude (fromInteger)

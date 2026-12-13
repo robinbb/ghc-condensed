@@ -1,6 +1,6 @@
 
 
-module Reify (tests) where
+module Reify (tests, withType, argType, resType, paraType, constrArity, t0, t4) where
 
 import Prelude (fromInteger, fromRational)
 

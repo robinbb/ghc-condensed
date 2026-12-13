@@ -4,10 +4,10 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# OPTIONS_GHC -Wno-unused-top-binds #-}
 
 module Database.Persist.Compatible.Types
     ( Compatible (..)
+    , BackendKey (..)
     ) where
 
 import Data.Function (($), (.))

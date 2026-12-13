@@ -40,7 +40,6 @@ foo x = do
   print x
   return ()
 
-unused_ a = a
 
 badCase :: Int -> Int -> Int
 badCase a b = 

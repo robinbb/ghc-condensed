@@ -1,4 +1,4 @@
-module T18923 (mergeRec, Rec) where
+module T18923 (mergeRec, Rec(..)) where
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool)

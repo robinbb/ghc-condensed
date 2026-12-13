@@ -114,12 +114,16 @@ as ``-Wno-...`` for every individual warning in the group.
     :reverse: -Wno-extra
     :category:
 
-    Provides the standard warnings plus
-
-    .. hlist::
-        :columns: 3
-
-        * :ghc-flag:`-Wunused-binds`
+    Provides the standard warnings, and nothing beyond them. The ten flags
+    this option once added are gone: their diagnostics are errors with no
+    flag (:ref:`unused-imports`, :ref:`dodgy-imports`,
+    :ref:`unused-local-binds`, :ref:`unused-pattern-binds`,
+    :ref:`incomplete-patterns`, :ref:`dodgy-exports`,
+    :ref:`unused-matches`, :ref:`unused-foralls` and
+    :ref:`unused-top-binds`, with the ``-Wunused-binds`` group that held
+    the last of them), or the check is deleted outright
+    (``-Wunbanged-strict-patterns``). An unused binding of any kind is an
+    error, always.
 
 .. ghc-flag:: -Wextra
     :shortdesc: alias for :ghc-flag:`-W`
@@ -1702,59 +1706,41 @@ Char``, and ``u ~ Int``, and thus ``t ~ u`` cannot hold.
     will raise a warning, because ``[Int, Char, Bool]`` is a promoted list
     which lacks a tick.
 
-.. ghc-flag:: -Wunused-binds
-    :shortdesc: warn about bindings that are unused. Alias for
-        :ghc-flag:`-Wunused-top-binds`
-    :type: dynamic
-    :reverse: -Wno-unused-binds
-    :category:
+.. _unused-top-binds:
 
-    :since: at least 5.04
+.. index::
+   single: unused binds, warning
+   single: binds, unused
 
-    .. index::
-       single: unused binds, warning
-       single: binds, unused
+A top-level definition that nothing uses is an error in this compiler,
+not a warning, and there is no flag for it: ``-Wunused-top-binds``, the
+group ``-Wunused-binds`` and their ``-Wno-``, ``-Werror=`` and
+``-Wwarn=`` forms no longer exist. A top-level definition brings a name
+into scope: a function or variable, a type constructor or class, a data
+constructor, a record field, a class method. If the name is neither
+exported nor used, the module is rejected, except when the name starts
+with an underscore, which is the way to keep such a definition. A module
+without an export list exports everything, so it is never affected; a
+module without a header is ``module Main (main)``. A name is regarded as
+"used" if
 
-    Report any function definitions which are unused. An alias for
-    :ghc-flag:`-Wunused-top-binds`; an unused local binding and a pattern
-    binding that binds no variable are errors with no flag in this
-    compiler.
+-  It is exported, or
 
-.. ghc-flag:: -Wunused-top-binds
-    :shortdesc: warn about top-level bindings that are unused
-    :type: dynamic
-    :reverse: -Wno-unused-top-binds
-    :category:
+-  It appears in the right hand side of a binding that binds at least one
+   used name, or in an instance declaration, a rule or an annotation.
 
-    :since: 8.0
+The constructors of a type with a deriving clause, and the record fields
+a derived ``Read``, ``Show`` or ``Generic`` instance needs, count as
+used. In an ``hs-boot`` file only a definition without a parent is
+reported. For example: ::
 
-    .. index::
-       single: unused binds, warning
-       single: binds, unused
-
-    Report any function definitions which are unused.
-
-    More precisely, warn if a binding brings into scope a variable that
-    is not used, except if the variable's name starts with an
-    underscore. The "starts-with-underscore" condition provides a way to
-    selectively disable the warning.
-
-    A variable is regarded as "used" if
-
-    -  It is exported, or
-
-    -  It appears in the right hand side of a binding that binds at
-       least one used variable that is used
-
-    For example: ::
-
-        module A (f) where
-        f = let (p,q) = rhs1 in t p  -- No warning: q is unused, but is locally bound
-        t = rhs3                     -- No warning: f is used, and hence so is t
-        g = h x                      -- Warning: g unused
-        h = rhs2                     -- Warning: h is only used in the
-                                     -- right-hand side of another unused binding
-        _w = True                    -- No warning: _w starts with an underscore
+    module A (f) where
+    f = t rhs1     -- No error: f is exported
+    t = rhs3       -- No error: f is used, and hence so is t
+    g = h x        -- Error: g unused
+    h = rhs2       -- Error: h is only used in the right-hand side
+                   -- of another unused binding
+    _w = True      -- No error: _w starts with an underscore
 
 .. _unused-pattern-binds:
 
@@ -1790,8 +1776,7 @@ and is useful as an alternative to ``seq``.
 
 A local binding that nothing uses is an error in this compiler, not a
 warning, and there is no flag for it: ``-Wunused-local-binds`` and its
-``-Wno-``, ``-Werror=`` and ``-Wwarn=`` forms no longer exist, and
-``-Wunused-binds`` means the top-level and pattern flags alone. A let- or
+``-Wno-``, ``-Werror=`` and ``-Wwarn=`` forms no longer exist. A let- or
 where-bound function or variable, or a variable of a local pattern
 binding, that nothing uses stops the module. A name beginning with an
 underscore is never reported, which is the way to keep such a binding; at

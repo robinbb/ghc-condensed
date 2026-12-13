@@ -54,3 +54,6 @@ class EmptyMin a where
   fff :: a
   eee = fff
   fff = undefined
+
+-- Kept alive while unexported: documenting them hidden is the point.
+{-# ANN ddd () #-}

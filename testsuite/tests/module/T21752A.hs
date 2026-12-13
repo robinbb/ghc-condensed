@@ -1,5 +1,5 @@
 module T21752A (
-    module GHC.Exts
+    module GHC.Exts, T, O, M
 ) where
 
 import GHC.Exts

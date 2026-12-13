@@ -7,7 +7,7 @@ import Prelude (error)
 import Control.Monad (ap, liftM)
 import Control.Applicative
 
-type S = String
+
 
 newtype M s a = M { unM :: s -> (s,a) }
 

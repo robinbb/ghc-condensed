@@ -179,7 +179,6 @@ normaliseGhcArgs (Just ghcVersion) PackageDescription{..} ghcArgs
           , flagIn . invertibleFlagSet "-f" . mconcat $
               [
                 [ "reverse-errors"
-                , "warn-unused-binds"
                 , "break-on-error"
                 , "break-on-exception"
                 , "print-bind-result"

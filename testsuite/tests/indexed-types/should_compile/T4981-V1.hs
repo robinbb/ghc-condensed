@@ -1,7 +1,7 @@
 {-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
 {-# LANGUAGE CPP, TypeFamilies #-}
 
-module Class ( cleverNamedResolve ) where
+module Class ( cleverNamedResolve , WithName(..), FL(..)) where
 
 import Data.Function (id, (.))
 import Prelude (undefined, type (~))

@@ -1,5 +1,5 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-module Main( main ) where
+module Main( main , x, y, a1, aa, iftrue, iffalse) where
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger, negate)

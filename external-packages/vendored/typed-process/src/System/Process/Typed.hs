@@ -129,7 +129,7 @@ module System.Process.Typed
       -- * Deprecated functions
     , withProcess
     , withProcess_
-    ) where
+    , getProcessConfig) where
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger)

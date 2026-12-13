@@ -1,5 +1,5 @@
 module RealM (RealT, evalReal, int2Real, addReal, subReal, mulReal,
-              divReal, sqrtReal) where
+              divReal, sqrtReal, sqrReal) where
 
 import Prelude (negate)
 import Prelude (error)

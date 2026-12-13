@@ -79,7 +79,7 @@ module Happstack.Lite
      -- * Other
      , MonadPlus(..)
      , msum
-     ) where
+     , noContent, badGateway, badRequest, forbidden, requestEntityTooLarge, found, movedPermanently, tempRedirect) where
 
 import Control.Monad ((>>))
 import Prelude (fromInteger)
@@ -180,9 +180,6 @@ method :: (MatchMethod method) => method -> ServerPart ()
 method = S.method
 
 -- * Creating a Response
-
-toResponse :: (ToMessage a) => a -> Response
-toResponse = S.toResponse
 
 -- | A low-level function to build a 'Response' from a content-type
 -- and a 'ByteString'.

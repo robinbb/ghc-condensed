@@ -6,11 +6,12 @@ module T25899a
     , T(data D2)   -- exports type T and data constructor D
     , data f       -- exports field f
     , data v       -- exports term v
-    ) where
+    , m) where
 
 import Prelude (fromInteger)
 
 import Data.Int (Int)
+import Data.Eq (Eq((==)))
 
 class C a where
   data D a
@@ -21,6 +22,10 @@ instance C Int where
   m = 42
 
 data T = D | D2
+
+-- E stays unexported; this instance uses it (an unused name is an error here).
+instance Eq (D Int) where
+  E a _ == E c _ = a == c
 
 v = ()
 

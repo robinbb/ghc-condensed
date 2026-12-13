@@ -1,7 +1,7 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MagicHash #-}
 
-module Main (main) -- wang
+module Main -- wang
 where {
     import Control.Monad (replicateM_);
     import System.Environment (getArgs);

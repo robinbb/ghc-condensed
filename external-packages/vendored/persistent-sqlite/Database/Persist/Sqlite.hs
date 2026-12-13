@@ -52,7 +52,7 @@ module Database.Persist.Sqlite
     , createRawSqlitePoolFromInfo_
     , withRawSqlitePoolInfo
     , withRawSqlitePoolInfo_
-    ) where
+    , BackendKey(..)) where
 
 import Control.Monad ((>>=))
 import Data.String (fromString)

@@ -87,15 +87,11 @@ $alpha     = [$small $large]
   [. \n] ;
 
 {
-data AlexInput = AlexInput
-  { alexInput_position     :: !RealSrcLoc
-  , alexInput_string       :: !ByteString
-  }
-
--- NB: As long as we don't use a left-context we don't need to track the
--- previous input character.
-alexInputPrevChar :: AlexInput -> Word8
-alexInputPrevChar = error "Left-context not supported"
+-- The position, then the remaining input. Positional: a field nothing
+-- selects is an error in this compiler. No left context is used, so the
+-- previous input character is not tracked and alexInputPrevChar is not
+-- defined.
+data AlexInput = AlexInput !RealSrcLoc !ByteString
 
 alexGetByte :: AlexInput -> Maybe (Word8, AlexInput)
 alexGetByte (AlexInput p s) = case utf8UnconsByteString s of

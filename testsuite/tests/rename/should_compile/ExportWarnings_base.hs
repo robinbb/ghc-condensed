@@ -3,7 +3,7 @@ module ExportWarnings_base (
     {-# DEPRECATED "warn" #-} T(..),
     {-# WARNING "no warn" #-} B(B1),
     module Unwarned,
-    {-# DEPRECATED [] #-} V
+    {-# DEPRECATED [] #-} V(..)
   ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

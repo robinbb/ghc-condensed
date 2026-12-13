@@ -16,7 +16,7 @@ executable generic-example
 
 executable text-example
   main-is: text.hs
-  ghc-options: -Wall -Wno-orphans -Wno-unused-top-binds
+  ghc-options: -Wall -Wno-orphans
   build-depends:
     base,
     QuickCheck,

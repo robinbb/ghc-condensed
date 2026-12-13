@@ -1,4 +1,4 @@
-module B (y) where
+module B (y, z) where
 import Prelude (fromInteger)
 import Data.Int (Int)
 y = 2 :: Int

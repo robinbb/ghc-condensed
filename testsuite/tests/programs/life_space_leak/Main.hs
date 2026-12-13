@@ -2,6 +2,8 @@
 --      The Game of Life      --
 --------------------------------
 
+module Main (main, L(..)) where
+
 import Prelude (fromInteger)
 import Data.Bool (Bool, not, otherwise, (&&))
 import Data.Char (Char)

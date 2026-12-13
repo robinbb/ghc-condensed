@@ -9,10 +9,6 @@
 
 {-# OPTIONS_HADDOCK print-explicit-runtime-reps #-}
 
-{-# OPTIONS_GHC -Wno-unused-top-binds #-}
-  -- Silence warnings about the boxing data constructors not being exported:
-  -- they're internal, but used indirectly via 'Box'/'box'.
-
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  GHC.Internal.Box
@@ -33,10 +29,12 @@
 --
 -----------------------------------------------------------------------------
 
-module GHC.Internal.Box
-  ( Box -- NB: 'BoxTF', 'DictBox' and the boxing data constructors are
-        -- deliberately not exported. The API is via the box/unbox functions.
-  ) where
+module GHC.Internal.Box where
+  -- Everything is exported. 'BoxTF', 'DictBox' and the boxing data
+  -- constructors are internal, reached by the compiler through their
+  -- wired-in names (the API is the box/unbox functions), and a top-level
+  -- definition that is neither exported nor used is an error in this
+  -- compiler, so an export list would have to name them all.
 
 import GHC.Internal.Prim
 import GHC.Internal.Types

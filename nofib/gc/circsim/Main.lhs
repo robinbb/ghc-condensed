@@ -92,19 +92,9 @@ An up-sweep followed by a down-sweep
 
 A left to right scan
 
-> scanL :: (a -> a -> a) -> a -> [a] -> (a,[a])
-> scanL f u xs = (up_ans, get t')
->	where
->	(up_ans, t') = sweep_ud f down u (put xs)
->	down l _ x = (x, f x l)
 
 A right to left scan
 
-> scanR :: (a -> a -> a) -> a -> [a] -> (a,[a])
-> scanR f u xs = (up_ans, get t')
->	where
->	(up_ans, t') = sweep_ud f down u (put xs)
->	down _ r x = (f r x, x)
 
 Scans f left to right, and g right to left
 
@@ -295,21 +285,8 @@ Note: all extents should have an initial value of 1
 --------------------------------------------------------------------------------
 Showing packets
 
-> showPacket :: Signal a => Packet a -> IO ()
-> showPacket (pid, reqL, distL, reqR, distR, sender, msg, ext)
->	= putStr (show pid) >> putStr "\t" >>
->	  putStr (show reqL) >> putStr "\t" >>
->	  putStr (show distL) >> putStr "\t" >>
->	  putStr (show reqR) >> putStr "\t" >>
->	  putStr (show distR) >> putStr "\t" >>
->	  putStr (show sender) >> putStr "\t" >>
->	  putStr (show msg) >> putStr "\t" >>
->	  putStr (show ext) >> putStr "\n"
 
 
-> showPackets :: Signal a => [Packet a] -> IO ()
-> showPackets []     = putStr ""
-> showPackets (x:xs) = showPacket x >> showPackets xs
 
 --------------------------------------------------------------------------------
 Sending packets
@@ -557,15 +534,6 @@ Returns the critical path length of a given circuit
 --------------------------------------------------------------------------------
 Generate all possible input values
 
-> input_values :: Signal a => Int -> [[a]]
-> input_values nbits = map binary [0..2^nbits-1]
->     where
->	binary n = map int2sig (reverse (take nbits (bin n ++ repeat 0)))
->	int2sig s = if (s==0) then zeroS else one
->	bin 0 = []
->	bin n = r:bin q
->	      where
->		(q,r) = n `quotRem` 2
 
 
 --------------------------------------------------------------------------------

@@ -1,3 +1,2 @@
+ds053.hs:5:1: error: [GHC-40910] Defined but not used: ‘f’
 
-ds053.hs:6:1: warning: [GHC-40910] [-Wunused-top-binds (in -Wextra, -Wunused-binds)]
-    Defined but not used: ‘f’

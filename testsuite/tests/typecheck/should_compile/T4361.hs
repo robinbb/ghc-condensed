@@ -2,7 +2,7 @@
 
 -- This test comes from Sergei Mechveliani's DoCon system
 
-module Pol3_ (moduloBasisx) where
+module Pol3_ (moduloBasisx, Pol(..)) where
 
 import Prelude (undefined)
 

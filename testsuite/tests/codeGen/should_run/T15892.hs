@@ -1,7 +1,7 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
 
-module Main (enumFromCallbackCatch, consume, next, main) where
+module Main (enumFromCallbackCatch, consume, next, main, Iteratee(..)) where
 
 import Prelude (fromInteger, negate)
 

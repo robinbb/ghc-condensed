@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wunused-binds #-}
 {-# LANGUAGE PatternSynonyms #-}
 
 module Foo (data P) where

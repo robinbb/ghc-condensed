@@ -1,6 +1,6 @@
 {-# LANGUAGE CPP                #-}
 
-module Newtype (tests) where
+module Newtype (tests, T(..)) where
 
 import Data.Int (Int)
 import Text.Show (Show(show))

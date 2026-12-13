@@ -1,6 +1,6 @@
 {-# OPTIONS_GHC -funbox-strict-fields #-}
  
-module T5252Take2a ( WriteMessage(..) , WriteDevice ) where
+module T5252Take2a ( WriteMessage(..) , WriteDevice(..) ) where
 
 import qualified Data.ByteString as ByteString
 

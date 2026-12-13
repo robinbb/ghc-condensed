@@ -1,8 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE ViewPatterns #-}
-{-# OPTIONS_GHC -fno-warn-unused-binds #-}
 
-module BlockCipher.CamelliaSpec (spec) where
+module BlockCipher.CamelliaSpec (spec, kats192, kats256, vectors_camellia192, vectors_camellia256) where
 
 import Control.Monad ((>>))
 import Data.String (fromString)

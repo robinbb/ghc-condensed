@@ -1,7 +1,7 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# OPTIONS_GHC -O #-}
 
-module T12944 () where
+module T12944 ((^-^)) where
 
 import Prelude (Num(negate, (*), (+)), type (~))
 

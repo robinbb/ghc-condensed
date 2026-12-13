@@ -23,6 +23,5 @@ main = do
     putStrLn "success"
 
 foreign import ccall "initLinker" initLinker :: IO ()
-foreign import ccall "addDLL" addDLL :: PathString -> IO CString
 foreign import ccall "loadObj" loadObj :: PathString -> IO Int
 foreign import ccall "resolveObjs" resolveObjs :: IO Int

@@ -50,3 +50,6 @@ instance (Hash a, Hash b) => Hash (a,b) where
 
 trunc = undefined
 xor = undefined
+
+-- Kept alive while unexported: documenting them hidden is the point.
+{-# ANN HashTable () #-}

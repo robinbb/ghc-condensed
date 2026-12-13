@@ -25,12 +25,6 @@ docs:
           D:R:FInt -> [text:
                          -- | A type family instance
                        identifiers:],
-          D' -> [text:
-                   -- | Another datatype...
-                 identifiers:,
-                 text:
-                   -- ^ ...with two docstrings.
-                 identifiers:],
           $fShowD -> [text:
                         -- ^ 'Show' instance
                       identifiers:
@@ -42,6 +36,12 @@ docs:
           P -> [text:
                   -- | A class
                 identifiers:],
+          D' -> [text:
+                   -- | Another datatype...
+                 identifiers:,
+                 text:
+                   -- ^ ...with two docstrings.
+                 identifiers:],
           D1 -> [text:
                    -- ^ Another constructor
                  identifiers:],
@@ -92,6 +92,8 @@ docs:
            [GHC.Internal.Show.Show{GHC.Internal.Show.Show,
                                    GHC.Internal.Show.show, GHC.Internal.Show.showList,
                                    GHC.Internal.Show.showsPrec}]
+         avails:
+           [D'{D'}]
        named chunks:
        haddock options:
        language:

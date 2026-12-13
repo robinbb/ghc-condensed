@@ -78,14 +78,13 @@ int_ops = [
 -- abs(minInt) would be greater than maxInt), then gcd on Ints is also
 -- undefined when either operand is minInt.
 
-both_small, non_zero_r, non_min_either_non_zero, non_min_l_or_zero_r,
+both_small, non_min_either_non_zero, non_min_l_or_zero_r,
  non_max_r_either_non_zero, small_non_neg_r
   :: Integral a => [(a,a)]
 
 both_small      = [ (l,r) | l <- operands, r <- operands ]
 both_large      = [ (l,r) | l <- large_operands, r <- large_operands ]
 large_non_zero_r = [ (l,r) | l <- operands, r <- large_operands, r /= 0 ]
-non_zero_r      = [ (l,r) | l <- operands, r <- operands, r /= 0 ]
 non_min_either_non_zero = [ (l,r) | l <- non_min_operands, r <- non_min_operands, l /= 0 || r /= 0 ]
 large_either_non_zero = [ (l,r) | l <- operands, r <- operands, l /= 0 || r /= 0 ]
 small_non_neg_r = [ (l,r) | l <- operands, r <- small_operands, r >= 0 ]

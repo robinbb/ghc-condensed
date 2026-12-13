@@ -28,3 +28,8 @@ data MyGADT :: Type -> Type where
 
 pattern MyGADTCons' :: () => forall a. Eq a => a -> Int -> MyGADT (Maybe String)
 pattern MyGADTCons' x y = MyGADTCons x y
+
+-- Kept alive while unexported: documenting them hidden is the point.
+{-# ANN one () #-}
+{-# ANN two () #-}
+{-# ANN MyGADTCons' () #-}

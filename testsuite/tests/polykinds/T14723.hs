@@ -2,7 +2,7 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
 
-module T14723 () where
+module T14723 (newIterator, qqMarker) where
 
 import Control.Monad ((>>=))
 

@@ -4,7 +4,7 @@
 -- This one triggered a bug in the indirection-shorting 
 -- machinery, which gave a core-lint error
 
-module MHashTable (STHashTable, new, update) where
+module MHashTable (STHashTable, new, update, readMHArray, writeMHArray, newMHRef, readMHRef, writeMHRef, HashTable(..), HT(..)) where
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger)

@@ -820,7 +820,8 @@ Wrinkles:
     g X2 = 12#
     g v = dataToTag# v
 
-  QUESTION: What warnings should be emitted with -Wunused-top-binds?
+  QUESTION: Which constructors count as unused (an error with no flag
+  in this compiler)?
 
   The X1 and X4 constructors are used only in the solving of a
   `DataToTag X` constraint in the second equation for `g`.  But if

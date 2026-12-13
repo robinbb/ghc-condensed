@@ -41,7 +41,7 @@ module Crypto.Classes
         , chunkFor, chunkFor'
         , module Crypto.Util
         , module Crypto.Types
-        ) where
+        , toChunks, zeroIVcwc) where
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger, maybe)

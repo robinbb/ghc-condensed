@@ -20,3 +20,7 @@ data Env (es :: [Effect]) = Env
 
 -- | @t'Eff' es@
 newtype Eff (es :: [Effect]) a = Eff (Env es -> IO a)
+
+-- Kept alive while unexported: documenting them hidden is the point.
+{-# ANN Env () #-}
+{-# ANN Eff () #-}

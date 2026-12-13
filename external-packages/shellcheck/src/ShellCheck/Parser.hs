@@ -19,7 +19,7 @@
 -}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE MultiWayIf #-}
-module ShellCheck.Parser (parseScript, runTests) where
+module ShellCheck.Parser (parseScript, runTests, getLastId, getParseNotes, parseNoteAtWithEnd, readSingleQuotedLiteral, readTermOrNone, g_DLESS, g_DLESSDASH, g_OPERATOR, ifParse, debugParse, debugParseScript, compareNotes, sortNotes) where
 
 import ShellCheck.AST
 import ShellCheck.ASTLib hiding (runTests)

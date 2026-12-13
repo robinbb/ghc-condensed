@@ -1,4 +1,4 @@
-module T5867( f ) where
+module T5867( f , boo, bar) where
 import T5867a
 
 boo = f

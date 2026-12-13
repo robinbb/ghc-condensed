@@ -42,3 +42,7 @@ instance HiddenClass VisibleData
 
 -- | Should *not* be visible
 instance HiddenClass HiddenData
+
+-- Kept alive while unexported: documenting them hidden is the point.
+{-# ANN HiddenData () #-}
+{-# ANN VisibleData () #-}

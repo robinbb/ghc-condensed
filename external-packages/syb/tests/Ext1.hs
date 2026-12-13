@@ -1,7 +1,7 @@
 {-# LANGUAGE CPP        #-}
 {-# LANGUAGE MagicHash  #-}
 
-module Ext1 (tests) where
+module Ext1 (tests, extListQ'') where
 
 import Prelude (fromInteger)
 

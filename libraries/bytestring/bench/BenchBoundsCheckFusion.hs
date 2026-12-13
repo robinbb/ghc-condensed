@@ -27,9 +27,9 @@ import qualified Data.ByteString.Builder.Prim.Internal as I
 -- Benchmark support
 ------------------------------------------------------------------------------
 
-countToZero :: Int -> Maybe (Int, Int)
-countToZero 0 = Nothing
-countToZero n = Just (n, n - 1)
+_countToZero :: Int -> Maybe (Int, Int)
+_countToZero 0 = Nothing
+_countToZero n = Just (n, n - 1)
 
 
 ------------------------------------------------------------------------------

@@ -34,7 +34,7 @@ module Data.Colour.CIE
  ,chromaColour
 
  ,lightness, cieLABView, cieLAB --cieLuv
- )
+ , cieLuv, u'v')
 where
 
 import Prelude (fromInteger)

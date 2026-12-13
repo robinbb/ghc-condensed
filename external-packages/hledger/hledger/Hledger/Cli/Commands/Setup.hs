@@ -39,7 +39,6 @@ These checks are a necessary evil/stopgap; long term, automate/replace/remove th
 {-# LANGUAGE TemplateHaskell #-}
 
 {-# OPTIONS_GHC -Wno-name-shadowing #-}
-{-# OPTIONS_GHC -Wno-unused-top-binds #-}
 {-# LANGUAGE MultiWayIf #-}
 {-# LANGUAGE RecordWildCards #-}
 -- 
@@ -47,6 +46,20 @@ These checks are a necessary evil/stopgap; long term, automate/replace/remove th
 module Hledger.Cli.Commands.Setup (
   setupmode
  ,setup
+ ,(>=!)
+ ,supportsIgnoreAssertions
+ ,supportsCommodityDirective
+ ,supportsPretty
+ ,supportsAccountDirective
+ ,supportsAccountTypes
+ ,supportsCashAccountType
+ ,supportsBasicColor
+ ,supportsConversionAccountType
+ ,supportsConfigFiles
+ ,supportsColor
+ ,supportsPager
+ ,supportsBashCompletions
+ ,getLatestHledgerVersionFromHackage
 )
 where
 

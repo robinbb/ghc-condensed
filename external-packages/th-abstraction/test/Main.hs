@@ -29,7 +29,7 @@ across a wide range of datatypes. These tests are validated across
 the versions of GHC supported by this package.
 
 -}
-module Main (main) where
+module Main (main, t75Test) where
 
 import Control.Monad ((>>=), (>>))
 import Prelude (fromInteger)

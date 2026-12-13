@@ -11,7 +11,7 @@
 
 -- The excessive whitespace is the result of running the original benchmark which was a .lhs file through unlit.
 
-module Main (integrate1D, main) where
+module Main (integrate1D, main, rtotal, itotal) where
 
 import Control.Monad (fail, (>>=))
 import Prelude (fromInteger, fromRational, maybe, error)

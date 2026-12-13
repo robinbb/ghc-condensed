@@ -1,5 +1,5 @@
 module Prelude
-  (storefront, module Reexport) where
+  (storefront, module Reexport, backyard) where
 
 import Data.Semigroup as Reexport ((<>))
 import System.IO as Reexport (putStrLn)

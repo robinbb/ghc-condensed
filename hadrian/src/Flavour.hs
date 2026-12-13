@@ -150,9 +150,6 @@ werror = addArgs $ do
         ? mconcat
           [ arg "-Werror"
           , arg "-Wno-error=pattern-namespace-specifier"   -- not until the boot compiler is >=9.14
-            -- unix has many unused top-level bindings
-          , package unix
-              ? arg "-Wwarn=unused-top-binds"
           ]
     , builder Ghc
         ? package rts

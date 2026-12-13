@@ -4,7 +4,7 @@
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE TypeApplications #-}
-module T14270 (data App) where
+module T14270 (data App, SomeTypeRep(..)) where
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($))

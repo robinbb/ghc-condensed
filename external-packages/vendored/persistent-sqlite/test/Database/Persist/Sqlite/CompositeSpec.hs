@@ -8,7 +8,6 @@
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE DerivingStrategies #-}
-{-# OPTIONS_GHC -fno-warn-unused-top-binds #-}
 
 module Database.Persist.Sqlite.CompositeSpec where
 

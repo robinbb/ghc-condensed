@@ -7,7 +7,7 @@ For license and copyright information, see the file LICENSE
 
 -}
 
-module Timetest(tests) where
+module Timetest(tests, test_ct2e) where
 import Control.Monad ((>>=))
 import Prelude (fromInteger)
 import Data.Bool (Bool(False))

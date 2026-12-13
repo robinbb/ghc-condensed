@@ -1,5 +1,5 @@
 
-module Codec.Encryption.DESAux (des_enc, des_dec) where
+module Codec.Encryption.DESAux (des_enc, des_dec, BitsX) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 

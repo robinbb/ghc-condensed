@@ -11,7 +11,6 @@ import Data.Char
 
 import System.Environment
 import Control.Monad
-import qualified Data.List.NonEmpty as NE
 
 -- To keep it backward compatible with pre-Haskell 98 compilers..
 #define fail ioError
@@ -22,9 +21,7 @@ infixr 5 `above`, `beside`
 
 type Picture   =  [[Char]]
 
-height, width :: Picture -> Int
-height p       = length p
-width  p       = length (maybe (error "head: empty list") NE.head (NE.nonEmpty p))
+
 
 above, beside :: Picture -> Picture -> Picture
 above          = (++)
@@ -37,18 +34,14 @@ spread         = foldr1 beside
 emptyPic      :: (Int,Int) -> Picture
 emptyPic (h,w) = copy h (copy w ' ')
 
-block, blockT :: Int -> [Picture] -> Picture
+block :: Int -> [Picture] -> Picture
+
 block n        = stack . map spread . groop n
-blockT n       = spread . map stack . groop n
 
 groop         :: Int -> [a] -> [[a]]
 groop _ []     = []
 groop n xs     = take n xs : groop n (drop n xs)
 
-lframe        :: (Int,Int) -> Picture -> Picture
-lframe (m,n) p = (p `beside` emptyPic (h,n-w)) `above` emptyPic (m-h,n)
-		 where h = height p
-                       w = width p
 
 -- Information about the months in a year:
 
@@ -78,18 +71,6 @@ dates fd ml = map (date ml) [1-fd..42-fd]
 
 -- The original B+W calendar:
 
-calendar :: Int -> String
-calendar  = unlines . block 3 . map picture . months
-            where picture (mn,yr,fd,ml)  = title mn yr `above` table fd ml
-                  title mn yr    = lframe (2,25) [mn ++ " " ++ show yr]
-                  table fd ml    = lframe (8,25)
-                                          (daynames `beside` entries fd ml)
-                  daynames       = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]
-                  entries fd ml  = blockT 7 (dates fd ml)
-                  months year    = zip4 monthNames
-                                        (copy 12 year)
-                                        (firstDays year)
-                                        (monthLengths year)
 
 -- In a format somewhat closer to UNIX cal:
 
@@ -133,12 +114,12 @@ calFor year i | illFormed = fail (userError "Bad argument")
 copy    :: Int -> a -> [a]
 copy n x = take n (repeat x)
 
-cjustify, ljustify, rjustify :: Int -> String -> String
+cjustify, rjustify :: Int -> String -> String
+
 
 cjustify n s = space halfm ++ s ++ space (m - halfm)
                where m     = n - length s
                      halfm = m `div` 2
-ljustify n s = s ++ space (n - length s)
 rjustify n s = space (n - length s) ++ s
 
 space       :: Int -> String

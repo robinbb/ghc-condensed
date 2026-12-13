@@ -6,7 +6,7 @@
 >	(	BSPT(..),Status(..),Point,Region,Line,
 >		Face,Faces,buildBSPT,bsp',bsp'',mkCell, partFaces,
 >		scanLine,countLeaves,classifyPoint,area,
->		foldBSPT)
+>		foldBSPT, Partitioning)
 
 > where
 > import Prelude (fromInteger)

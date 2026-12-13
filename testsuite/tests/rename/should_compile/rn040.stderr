@@ -1,6 +1,4 @@
-rn040.hs:11:12: error: [GHC-40910]
-    Defined but not used: ‘y’
+rn040.hs:10:12: error: [GHC-40910] Defined but not used: ‘y’
 
-rn040.hs:13:8: error: [GHC-40910]
-    Defined but not used: ‘w’
+rn040.hs:12:8: error: [GHC-40910] Defined but not used: ‘w’
 

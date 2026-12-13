@@ -1,7 +1,7 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MagicHash #-}
 
-module Main (main) -- genfft
+module Main -- genfft
 where {
     import System.Environment (getArgs);
     import Control.Monad (forM_);

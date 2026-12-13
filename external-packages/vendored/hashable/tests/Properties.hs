@@ -5,7 +5,7 @@
 -- | QuickCheck tests for the 'Data.Hashable' module.  We test
 -- functions by comparing the C and Haskell implementations.
 
-module Properties (properties) where
+module Properties (properties, pProduct2, pProduct3) where
 
 import Prelude (fromInteger)
 

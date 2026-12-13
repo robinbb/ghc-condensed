@@ -14,7 +14,7 @@ module Crypto.Modes (
         -- , gmc
         -- , xts
         -- , ccm
-        ) where
+        , decodeB, encodeB, decodeL, encodeL) where
 
 import Prelude (negate)
 import Prelude (error)

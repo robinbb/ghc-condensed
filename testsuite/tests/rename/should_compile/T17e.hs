@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -fwarn-unused-binds #-}
 
 -- #17
 

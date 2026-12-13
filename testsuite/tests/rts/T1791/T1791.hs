@@ -5,11 +5,7 @@ import Data.Function (($))
 import Control.Monad (Monad(return))
 import Data.Int (Int)
 import System.IO (IO, putStrLn)
-import Prelude (seq)
 import Control.Exception
-force :: [a] -> [a]
-force [] = []
-force x@(a:b) = x `seq` a : force b
 
 {-# NOINLINE infiniteList #-}
 infiniteList :: [Int]

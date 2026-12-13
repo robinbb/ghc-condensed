@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeFamilies #-}
-{-# OPTIONS_GHC -Wunused-top-binds #-}
 
 module T18470 () where
 

@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fwarn-unused-binds -Werror #-}
+{-# OPTIONS_GHC -Werror #-}
 
 module Main (main, T(MkT)) where
 

@@ -1,6 +1,6 @@
 {-# LANGUAGE BangPatterns, CPP, MagicHash, UnboxedTuples #-}
 
-module Main (main) where
+module Main (main, MBA(..), BA(..), indexByteArray, lengthByteArray, unpackByteArray) where
 
 import Prelude (fromInteger, negate)
 

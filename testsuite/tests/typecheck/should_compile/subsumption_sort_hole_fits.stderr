@@ -1,9 +1,9 @@
-subsumption_sort_hole_fits.hs:5:5: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+subsumption_sort_hole_fits.hs:5:6: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: String -> [String]
     • In the expression: _ "hello, world"
-      In an equation for ‘f’: f = _ "hello, world"
+      In an equation for ‘_f’: _f = _ "hello, world"
     • Relevant bindings include
-        f :: [String] (bound at subsumption_sort_hole_fits.hs:5:1)
+        _f :: [String] (bound at subsumption_sort_hole_fits.hs:5:1)
       Valid hole fits include
         return :: forall (m :: Type -> Type) a. Monad m => a -> m a
           with return @[]

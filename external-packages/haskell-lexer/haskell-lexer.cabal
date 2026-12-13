@@ -43,7 +43,6 @@ Library
   if impl(GHC >= 8.0)
     GHC-options:
       -Wcompat
-      -Wno-unused-top-binds
 
   default-language: Haskell2010
 

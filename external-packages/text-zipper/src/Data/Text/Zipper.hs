@@ -11,7 +11,7 @@
 --
 -- Implementations using 'T.Text' and 'String' are provided.
 module Data.Text.Zipper
-    ( TextZipper
+    ( TextZipper(..)
 
     -- * Construction and extraction
     , mkZipper

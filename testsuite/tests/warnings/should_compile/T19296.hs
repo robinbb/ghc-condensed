@@ -1,6 +1,6 @@
 {-# OPTIONS_GHC -Wredundant-constraints -dsuppress-uniques #-}
 {-# LANGUAGE DefaultSignatures #-}
-module M ( f ) where
+module M ( f , g, h, Foo(..), bar) where
 
 import Data.Bool (otherwise)
 import Data.Eq (Eq)

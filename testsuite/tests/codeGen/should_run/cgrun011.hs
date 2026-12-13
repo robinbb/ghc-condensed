@@ -1,3 +1,4 @@
+module Main where
 -- !!! simple overloading example
 
 import Prelude (fromInteger)

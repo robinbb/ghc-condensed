@@ -1,3 +1,4 @@
+module Main where
 import Control.Monad (fail, (>>=), (>>))
 import Prelude (fromInteger)
 import Data.Either (Either(Left))

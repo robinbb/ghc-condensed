@@ -3,10 +3,10 @@
 import Prelude ( undefined )
 main = undefined
 <document comment>
-hej = main
+_hej = main
 <document comment>
-x = hej
+_x = _hej
 <document comment>
-y = undefined
+_y = undefined
 
 

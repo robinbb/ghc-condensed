@@ -24,6 +24,7 @@ fails with:
     bug4.lhs:4:5: Not a valid LHS on input: "in"
 -}
 --module Main(main) where
+module Main (main, X(..)) where
 
 import Prelude (fromInteger, error)
 import Data.Int (Int)

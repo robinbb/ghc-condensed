@@ -1,7 +1,7 @@
 -- Test that duplicate record fields can be used along with
 -- TypeFamilies (with selectors only if unambiguous)
 
-{-# LANGUAGE TypeFamilies #-}
+{-# LANGUAGE TypeFamilies #-} module Main where
 
 import Control.Monad ((>>))
 import Data.Bool (Bool(False, True))

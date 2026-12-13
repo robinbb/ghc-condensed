@@ -22,7 +22,7 @@ SPJ note: the type signature on "multiply" should be
 
 -}
 
-module ShouldSucceed( Group, Ring ) where
+module ShouldSucceed( Group, Ring , (*)) where
 
 import Prelude hiding( Ord(..), Eq(..), Num(..) )
 -- The class method below was called fromInteger: with the syntax rebindable

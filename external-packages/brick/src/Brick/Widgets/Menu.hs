@@ -1,7 +1,6 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE MultiWayIf #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -fno-warn-unused-top-binds #-}
 -- | This module provides a menu widget that is similar to the ones
 -- commonly found in most graphical interface toolkits. Menus carry
 -- entries that can be activated with the mouse and keyboard and invoke
@@ -156,7 +155,8 @@ module Brick.Widgets.Menu
   , menuEntrySelectedAttr
   , menuEntrySelectedDisabledAttr
   , menuEntryKeybindingAttr
-  )
+  , menuContentWidthL, menuEntryDefaultRendererL, menuFallbackEventHandlerL
+  , menuTitleL, menuTitleNameL, menuTitleRendererL)
 where
 
 import Control.Monad ((>>), (>>=))

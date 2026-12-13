@@ -20,7 +20,7 @@
 module Interval(Interval, (#), pt, sqr,
                 tophalf, bothalf, topbit,
                 lo, hi, mid1, mid2,
-                up,down,unpt)
+                up,down,unpt, error0, error1, error2, error3, error4)
                 where
 
 import Data.Bool (Bool(True), otherwise, (&&), (||))

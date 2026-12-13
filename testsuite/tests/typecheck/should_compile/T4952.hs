@@ -2,7 +2,7 @@
 {-# LANGUAGE UndecidableInstances,
              FunctionalDependencies #-}
 
-module Storage.Hashed.Monad () where
+module Storage.Hashed.Monad (withDirectory) where
 
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad((>>=)))

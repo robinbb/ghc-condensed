@@ -1,3 +1,4 @@
+module Main where
 -- Test that unambiguous constructions remain valid when
 -- datatypes share field names
 

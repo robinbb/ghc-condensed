@@ -1,5 +1,5 @@
 
-module T26246a ( Effect, Env, Eff, State(..) ) where
+module T26246a ( Effect, Env(..), Eff(..), State(..) ) where
 
 import System.IO (IO)
 

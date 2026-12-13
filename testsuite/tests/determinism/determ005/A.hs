@@ -1,5 +1,5 @@
 module A (
-  ) where
+  Node(..)) where
 
 import Data.Maybe (Maybe)
 import Data.Int (Int)

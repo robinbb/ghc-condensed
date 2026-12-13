@@ -1,6 +1,6 @@
 module T14189
   (
-  MyType (f,NT)
+  MyType (f,NT,MT,F)
   ) where
 
 import Data.Int (Int)

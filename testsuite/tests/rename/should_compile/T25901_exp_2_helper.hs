@@ -2,7 +2,7 @@
 
 module T25901_exp_2_helper
     ( data ..     -- exports m, E, f, f2, D, D2, v
-    ) where
+    , K, K1) where
 
 import Prelude (fromInteger)
 

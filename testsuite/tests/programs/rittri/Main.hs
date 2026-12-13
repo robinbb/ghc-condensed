@@ -3,11 +3,10 @@ import Prelude (error)
 import Data.List (foldr, length, map)
 import Data.Bool (otherwise, (&&))
 import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
 import Data.Ord (Ord((<), (>)))
 import Data.Enum (Enum(fromEnum, toEnum))
 import System.IO (interact)
-import Prelude (Num((+), (-)))
+import Prelude (Num((+)))
 infixr  ->!,=\
 
 -- auxiliary functions -----------------------------------------------------
@@ -20,12 +19,10 @@ q u v w _     = u : 95 : z v : w
 long = several . length
 ((->!),(=\))=(map,($))
 a           = g q f
-y           = (-)32
 z           = (+)32
 several     = (>)2
 fairlySmall = (<)64
 notTooSmall = (>)91
-justRight   = (==)95
 notTooBig   = (<)96
 veryBig     = (>)123
 goodSize x  =foldr(&&)

@@ -4,7 +4,7 @@
 -- | Tests for Statistics.Math
 module Tests.SpecFunctions (
   tests
-  ) where
+  , invIBetaIsInverse) where
 
 import Prelude (fromRational, negate)
 import Prelude (error)

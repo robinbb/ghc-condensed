@@ -27,7 +27,7 @@ module Arr (
 --   showsMatrix,
 -- showsVecList, showsMatList
 --  spy,
-) where
+zipArr', outerArr, toMatrix', padleft, padMatrix) where
 import Prelude (fromInteger)
 import Data.List (concat, foldl1, length, maximum, replicate, sum, (++),
                   (!!))

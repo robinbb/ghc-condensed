@@ -1,4 +1,4 @@
-module Main (main) -- TEST
+module Main -- TEST
 where {
 import Prelude;
 import Fast2haskell;

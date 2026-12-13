@@ -1,6 +1,6 @@
 {-# LANGUAGE BangPatterns, CPP, MagicHash #-}
 
-module Main ( main ) where
+module Main ( main , slowPdep32, mask) where
 
 import Prelude (fromInteger, negate)
 

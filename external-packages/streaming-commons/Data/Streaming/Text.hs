@@ -43,7 +43,7 @@ module Data.Streaming.Text
 
     -- * Type
     , DecodeResult (..)
-    ) where
+    , c_decode_utf8_with_state) where
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger)

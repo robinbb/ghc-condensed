@@ -38,3 +38,8 @@ type instance Invisible Z = W
 data family Invisible2 a
 data instance Invisible2 W = Invis  Z
 data instance Invisible2 Z = Invis' W
+
+-- Kept alive while unexported: documenting them hidden is the point.
+{-# ANN BarX () #-}
+{-# ANN Invis () #-}
+{-# ANN Invis' () #-}

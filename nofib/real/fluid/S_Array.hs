@@ -29,7 +29,7 @@ module S_Array (
 		s_ixmap,                   -- counterpart of ixmap
 		sparse_assocs {-,             -- new
 		Norm.. partain: NOT YET ************** -}
-	)
+	, empty_trie, get_leaf_v)
 	where
 
 import Norm

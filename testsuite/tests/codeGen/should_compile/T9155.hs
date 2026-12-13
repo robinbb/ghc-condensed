@@ -1,4 +1,4 @@
-module M () where
+module M (fromBitMask) where
 
 import Prelude (fromInteger)
 

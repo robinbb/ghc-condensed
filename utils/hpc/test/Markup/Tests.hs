@@ -1,4 +1,4 @@
-module Markup.Tests (markupTests) where
+module Markup.Tests (markupTests, rm) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 

@@ -8,7 +8,7 @@
 --It's ok to truncate those in x86
 {-# OPTIONS_GHC -Wno-overflowed-literals #-}
 
-module Bug (reverseInPlace) where
+module Bug (reverseInPlace, Bit(..), UVector(..), ByteArray(..)) where
 
 import Control.Monad ((>>=), (>>))
 import Prelude (fromInteger)

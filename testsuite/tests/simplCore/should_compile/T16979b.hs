@@ -6,7 +6,7 @@
 {-# LANGUAGE TypeFamilies           #-}
 {-# LANGUAGE TypeOperators          #-}
 {-# LANGUAGE UndecidableInstances   #-}
-module T16979 (strs) where
+module T16979 (strs, Curried(..)) where
 
 import Prelude (fromInteger)
 

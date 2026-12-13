@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -fno-warn-unused-binds #-}
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Data.List.NonEmpty as NE

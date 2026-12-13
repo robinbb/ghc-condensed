@@ -4,7 +4,7 @@ module Web.Routes.TH
      , derivePathInfo'
      , standard
      , mkRoute
-     ) where
+     , parseMethods, extractMethods, lastTerm, hasArrowT, leafs) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 

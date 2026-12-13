@@ -535,8 +535,8 @@ data StockGenFns = StockGenFns
     --    sometimes require top-level @con2tag@ functions.
     --    See @Note [Auxiliary binders]@ in "GHC.Tc.Deriv.Generate".
     --
-    -- 4. @['Name']@: A list of Names for which @-Wunused-binds@ should be
-    --    suppressed. This is used to suppress unused warnings for record
+    -- 4. @['Name']@: A list of Names for which the unused-top-level-binding
+    --    error should be suppressed. This is used to keep alive the record
     --    selectors when deriving 'Read', 'Show', or 'Generic'.
     --    See @Note [Deriving and unused record selectors]@.
   , stock_gen_fam_insts ::
@@ -824,7 +824,8 @@ record selectors or not. Therefore, we do not to issue a
 "Defined but not used: ‘bar’" warning for this module, since removing `bar`
 changes the program's behavior. This is the reason behind the [Name] part of
 the return type of `hasStockDeriving`—it tracks all of the record selector
-`Name`s for which -Wunused-binds should be suppressed.
+`Name`s for which the unused-top-level-binding error (an error with no
+flag in this compiler) should be suppressed.
 
 Currently, the only three stock derived classes that require this are Read,
 Show, and Generic, as their derived code all depend on the record selectors

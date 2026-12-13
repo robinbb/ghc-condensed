@@ -4,7 +4,7 @@
 -- different one of the three forms
 module T16339
   (
-    type (!),
+    type (!)(..),
     type (+)(Plus),
     type (.)(..),
   ) where

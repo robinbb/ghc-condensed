@@ -10,7 +10,7 @@
 -- This is the result of @sheaf's work in minimising
 -- @mikolaj's original bug report for #26682
 
-module T26682 ( tensorADOnceMnistTests2 ) where
+module T26682 ( tensorADOnceMnistTests2 , Concrete2(..), AstArtifactRev2(..)) where
 
 import Prelude
 

@@ -1,6 +1,6 @@
 {-# LANGUAGE OverloadedLabels,
              ExistentialQuantification,
-             TypeApplications #-}
+             TypeApplications #-} module Main where
 
 import Control.Monad ((>>))
 import Prelude (fromInteger)

@@ -111,8 +111,6 @@ zipE l1 l2 | length l1 == length l2 = Just $ zip l1 l2
            | otherwise              = Nothing
 
 -- algebraic equality for layouts (without permutations)
-lseq :: Doc () -> Doc () -> Bool
-lseq d1 d2 = maybe False id . fmap (all (uncurry docEq)) $ zipLayouts d1 d2
 
 -- abstract render equality for layouts
 -- should only be performed if the number of layouts is reasonably small
@@ -134,17 +132,9 @@ maxLayouts :: Int
 maxLayouts = 64
 
 infix 4 `deq`
-infix 4 `lseq`
 infix 4 `rdeq`
 
-debugRender :: Int -> Doc () -> IO ()
-debugRender k = putStr . visibleSpaces . renderStyle (Style PageMode k 1)
-visibleSpaces = unlines . map (map visibleSpace) . lines
 
-visibleSpace :: Char -> Char
-visibleSpace ' ' = '.'
-visibleSpace '.' = error "dot in visibleSpace (avoid confusion, please)"
-visibleSpace  c  = c
 
 
 -- (1) QuickCheck Properties: Laws
@@ -258,8 +248,6 @@ check_l = do
     allCats $ myTest "l2" . prop_l2'
     where
     allCats = flip mapM_ [ sep, hsep, cat, hcat, vcat, fsep, fcat ]
-prop_l1_fail_1 = [ text "a" ]
-prop_l1_fail_2 = [ text "a" $$  text "b" ]
 
 {-
 Laws for oneLiner
@@ -364,8 +352,6 @@ Definition of fill (fcat/fsep)
 -- ==> (nest 1; text a; text b; nest -5 c)
 
 -}
-prop_fcat_vcat :: [Doc ()] -> Bool
-prop_fcat_vcat ds = maybe (error "last: empty list") NE.last (NE.nonEmpty (flattenDoc $ fcat ds)) `deq` maybe (error "last: empty list") NE.last (NE.nonEmpty (flattenDoc $ vcat ds))
 
 prop_fcat :: [Doc ()] -> Bool
 prop_fcat ds = fcat ds `rdeq` fillDef False (filter (not . isEmpty) ds)
@@ -376,8 +362,6 @@ prop_fsep ds = fsep ds `rdeq` fillDef True (filter (not . isEmpty) ds)
 prop_fcat_old :: [Doc ()] -> Bool
 prop_fcat_old ds = fillOld2 False ds `rdeq` fillDef False (filter (not . isEmpty) ds)
 
-prop_fcat_old_old :: [Doc ()] -> Bool
-prop_fcat_old_old ds = fillOld2 False ds `rdeq` fillDefOld False (filter (not . isEmpty) ds)
 
 prop_restrict_sz :: (Testable a) => Int -> ([Doc ()] -> a) -> ([Doc ()] -> Property) 
 prop_restrict_sz k p ds = layoutCountBounded k (fsep ds) ==> p ds
@@ -413,27 +397,9 @@ fillDef g = normalize . fill' 0 . filter (not . isEmpty) . map reduceDoc
     combine p | isOneLiner p = p $+$ ps
               | otherwise    = p $$  ps
 
-fillDefOld :: Bool -> [Doc ()] -> Doc ()
-fillDefOld g = normalize . fill' . filter (not . isEmpty) . map normalize where 
-    fill' [] = Empty
-    fill' [p1] = p1
-    fill' (p1:p2:ps) = (normalize (oneLiner p1 `append` nest (firstLineLength p1) 
-                                         (fill' (oneLiner p2 : ps))))
-                    `union`
-                     (p1 $$ fill' (p2:ps))
-    append = if g then (<+>) else (<>)
-    union = Union
 
 check_fill_prop :: Testable a => String -> ([Doc ()] -> a) -> IO ()
 check_fill_prop msg p = myTest msg (prop_restrict_sz maxLayouts p . buildDocList)
-
-check_fill_def_fail :: IO ()
-check_fill_def_fail = do 
-    check_fill_prop "fcat defOld vs fcatOld (ol)" (prop_restrict_ol prop_fcat_old_old)
-    check_fill_prop "fcat defOld vs fcatOld" prop_fcat_old_old
-
-    check_fill_prop "fcat def (ol) vs fcatOld" (prop_restrict_ol prop_fcat_old)
-    check_fill_prop "fcat def vs fcatOld" prop_fcat_old 
 
 check_fill_def_ok :: IO ()
 check_fill_def_ok = do
@@ -446,12 +412,7 @@ check_fill_def_ok = do
     check_fill_prop "fsep def vs fsep" (expectFailure . prop_fsep)
 
 
-check_fill_def_laws :: IO ()
-check_fill_def_laws = do
-    check_fill_prop "lastLayout (fcat ps) == vcat ps" prop_fcat_vcat
 
-check_fill_def :: IO ()
-check_fill_def = check_fill_def_fail >> check_fill_def_ok
 {-
 text "ac"; nilabove; nest -1; text "a"; empty
 text "ac"; nilabove; nest -2; text "a"; empty
@@ -590,7 +551,6 @@ prop_inv6a sep = forAll emptyDocListGen $
     (3), this invariant means that the right argument must have at
     least two lines.
 -}
-counterexample_inv7 = cat [ text " ", nest 2 ( text "a") ]
 
 prop_inv7 :: Doc () -> Bool
 prop_inv7 = genericProp (&&) firstLonger where
@@ -600,23 +560,10 @@ prop_inv7 = genericProp (&&) firstLonger where
 {- 
    * If we take as precondition: the arguments of cat,sep,fill do not start with Nest, invariant 7 holds
 -}
-prop_inv7_pre :: CDoc -> Bool
-prop_inv7_pre cdoc = nestStart True cdoc where
-  nestStart nestOk doc = 
-    case doc of
-        CList _ ds     -> all (nestStart False) ds
-        CBeside _ d1 d2  -> nestStart nestOk d1 && nestStart (not . isEmpty $ buildDoc d1) d2
-        CAbove _ d1 d2   -> nestStart nestOk d1 && nestStart (not . isEmpty $ buildDoc d1) d2
-        CNest _ d  | not nestOk -> False
-                   | otherwise  -> nestStart True d
-        _empty_or_text   -> True
 
 {-
    inv7_pre ==> inv7
 -}
-prop_inv7_a :: CDoc -> Property
-prop_inv7_a cdoc = prop_inv7_pre cdoc ==> prop_inv7 (buildDoc cdoc)
-    
 check_invariants :: IO ()
 check_invariants = do
     myTest "Invariant 1" (prop_inv1 . buildDoc)
@@ -649,23 +596,7 @@ check_invariants = do
 
    Here is a quick check property to ducment this.
 -}
-prop_negative_indent :: CDoc -> Property
-prop_negative_indent cdoc = noNegNest cdoc ==> noNegSpaces (buildDoc cdoc)
-noNegNest = genericCProp (&&) notIsNegNest where
-    notIsNegNest (CNest k _) | k < 0 = stop False
-    notIsNegNest  _                  = recurse True
-noNegSpaces = go 0 . reduceDoc where 
-    go _ Empty = True
-    go k (NilAbove d) = go k d
-    go k (TextBeside _ _) | k < 0 = False
-    go k (TextBeside s d) = go (k+annotSize s) d
-    go k (Nest k' d) = go (k+k') d
-    go k (Union d1 d2) = (if nonEmptySet d1 then (&&) (go k d1) else id) (go k d2)
-    go _ NoDoc = True
-    go _ _ = error "go: unexpected arguments"
 
-counterexample_fail9 :: Doc ()
-counterexample_fail9 =  text "a" <> ( nest 2 ( text "b") $$  text "c")
 -- reduces to           textb "a" ; textb "b" ; nilabove ; nest -3 ; textb "c" ; empty
 
 {-
@@ -676,18 +607,13 @@ Consider the following example:
 It is the user's fault to use <+> in t2.
 -}
 
-tstmt =  (nest 6 $ text "/* double indented comment */") $+$
-         (nest 3 $ text "/* indented comment */") $+$
-         text "skip;"
 
-t1 = text "while(true)" $+$ (nest 2) tstmt
 {-
 while(true)
         /* double indented comment */
      /* indented comment */
   skip;
 -}
-t2 = text "while(true)" $+$ (nest 2 $ text "//" <+> tstmt)
 {-
 while(true)
   // /* double indented comment */
@@ -845,16 +771,6 @@ fillOld2 g (p:ps) = fill1 g (reduceDoc p) 0 ps where
 
 -- (5) Pretty printing RDocs and RDOC properties
 -- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-prettyDoc :: Doc () -> Doc ()
-prettyDoc d = 
-    case reduceDoc d of 
-        Empty            -> text "empty"
-        NilAbove d       -> (text "nilabove") <> semi <+> (prettyDoc d)
-        TextBeside s d   -> (text ("text \""++tdToStr (annotToTd s) ++ "\"" ++ show (annotSize s))) <> semi <+> (prettyDoc d)
-        Nest k d           -> text "nest" <+> integer (fromIntegral k) <> semi <+> prettyDoc d
-        Union d1 d2        -> sep [text "union", parens (prettyDoc d1), parens (prettyDoc d2)]
-        NoDoc              -> text "nodoc"
-        _ -> error "prettyDoc: unexpected value"
 
 -- TODO: map strategy for Docs to avoid code duplication
 -- Debug: Doc -> [Layout]
@@ -924,12 +840,6 @@ isOneLiner = genericProp (&&) iol where
     iol  NoDoc = stop False
     iol _ = recurse True
 
-hasOneLiner :: RDoc () -> Bool
-hasOneLiner = genericProp (&&) iol where
-    iol (NilAbove _) = stop False
-    iol (Union d1 _) = stop $ hasOneLiner d1
-    iol  NoDoc = stop False
-    iol _ = recurse True
 
 -- use elementwise concatenation as generic combinator
 extractTexts :: Doc () -> [String]
@@ -982,21 +892,10 @@ abstractLayout d = cal 0 Nothing (reduceDoc d) where
     addTextEOL _ str (Just (k,pre)) = (k,pre++ tdToStr str)
     addText k str = Just . addTextEOL k (annotToTd str)
 
-docifyLayout :: [(Int,String)] -> Doc ()
-docifyLayout = vcat . map (\(k,t) -> nest k (text t))
-    
 oneLineRender :: Doc () -> String
 oneLineRender = olr . abstractLayout . (maybe (error "last: empty list") NE.last . NE.nonEmpty) . flattenDoc where
     olr = concat . intersperse " " . map snd
 
 -- because of invariant 4, we do not have to expand to layouts here
 -- but it is easier, so for now we use abstractLayout
-firstLineIsLeftMost :: Doc () -> Bool
-firstLineIsLeftMost = all (firstIsLeftMost . abstractLayout) . flattenDoc where
-    firstIsLeftMost ((k,_):xs@(_:_)) = all ( (>= k) . fst) xs
-    firstIsLeftMost _ = True
 
-noNegativeIndent :: Doc () -> Bool
-noNegativeIndent = all (noNegIndent . abstractLayout) . flattenDoc where
-    noNegIndent = all ( (>= 0) . fst)
-    

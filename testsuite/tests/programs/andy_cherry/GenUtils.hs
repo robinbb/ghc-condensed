@@ -36,7 +36,7 @@ module GenUtils (
       space,
       copy,
       combinePairs,
-      formatText ) where
+      formatText , deSucc) where
 
 import Prelude (fromInteger, maybe)
 

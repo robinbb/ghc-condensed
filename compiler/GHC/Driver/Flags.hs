@@ -26,7 +26,6 @@ module GHC.Driver.Flags
    , minusWallOpts
    , minusWeverythingOpts
    , minusWcompatOpts
-   , unusedBindsFlags
 
    , OnOff(..)
    , TurnOnFlag
@@ -876,7 +875,6 @@ data WarningFlag =
    | Opt_WarnMissingLocalSignatures
    | Opt_WarnNameShadowing
    | Opt_WarnTypeDefaults
-   | Opt_WarnUnusedTopBinds
    | Opt_WarnUnusedTypePatterns
    | Opt_WarnUnusedRecordWildcards
    | Opt_WarnRedundantBangPatterns
@@ -1019,7 +1017,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnMissedExtraSharedLib                    -> "missed-extra-shared-lib" :| []
   Opt_WarnUntickedPromotedConstructors            -> "unticked-promoted-constructors" :| []
   Opt_WarnUnusedDoBind                            -> "unused-do-bind" :| []
-  Opt_WarnUnusedTopBinds                          -> "unused-top-binds" :| []
   Opt_WarnUnusedTypePatterns                      -> "unused-type-patterns" :| []
   Opt_WarnUnusedRecordWildcards                   -> "unused-record-wildcards" :| []
   Opt_WarnRedundantBangPatterns                   -> "redundant-bang-patterns" :| []
@@ -1077,7 +1074,6 @@ warnFlagNames wflag = case wflag of
 -- | A group of warning flags that can be enabled or disabled collectively,
 -- e.g. using @-Wcompat@ to enable all warnings in the 'W_compat' group.
 data WarningGroup = W_compat
-                  | W_unused_binds
                   | W_extended_warnings
                   | W_default
                   | W_extra
@@ -1087,7 +1083,6 @@ data WarningGroup = W_compat
 
 warningGroupName :: WarningGroup -> String
 warningGroupName W_compat            = "compat"
-warningGroupName W_unused_binds      = "unused-binds"
 warningGroupName W_extended_warnings = "extended-warnings"
 warningGroupName W_default           = "default"
 warningGroupName W_extra             = "extra"
@@ -1096,7 +1091,6 @@ warningGroupName W_everything        = "everything"
 
 warningGroupFlags :: WarningGroup -> [WarningFlag]
 warningGroupFlags W_compat            = minusWcompatOpts
-warningGroupFlags W_unused_binds      = unusedBindsFlags
 warningGroupFlags W_extended_warnings = []
 warningGroupFlags W_default           = standardWarnings
 warningGroupFlags W_extra             = minusWOpts
@@ -1111,7 +1105,6 @@ warningGroupFlags W_everything        = minusWeverythingOpts
 -- and every warning group that includes it.
 warningGroupIncludesExtendedWarnings :: WarningGroup -> Bool
 warningGroupIncludesExtendedWarnings W_compat            = False
-warningGroupIncludesExtendedWarnings W_unused_binds      = False
 warningGroupIncludesExtendedWarnings W_extended_warnings = True
 warningGroupIncludesExtendedWarnings W_default           = True
 warningGroupIncludesExtendedWarnings W_extra             = True
@@ -1212,8 +1205,7 @@ standardFatalWarnings -- see Note [Documenting warning flags]
 -- | Things you get with @-W@.
 minusWOpts :: [WarningFlag]
 minusWOpts
-    = standardWarnings ++
-      [ Opt_WarnUnusedTopBinds ]
+    = standardWarnings
 
 -- | Things you get with @-Wall@.
 minusWallOpts :: [WarningFlag]
@@ -1246,7 +1238,3 @@ minusWcompatOpts :: [WarningFlag]
 minusWcompatOpts
     = [ Opt_WarnPatternNamespaceSpecifier
       ]
-
--- | Things you get with @-Wunused-binds@.
-unusedBindsFlags :: [WarningFlag]
-unusedBindsFlags = [ Opt_WarnUnusedTopBinds ]

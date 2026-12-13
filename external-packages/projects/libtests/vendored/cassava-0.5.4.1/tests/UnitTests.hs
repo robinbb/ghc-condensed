@@ -1,6 +1,6 @@
 {-# LANGUAGE CPP, DeriveGeneric, OverloadedStrings #-}
 
-{-# OPTIONS_GHC -Wno-orphans -Wno-unused-top-binds #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 
 module Main
     ( main

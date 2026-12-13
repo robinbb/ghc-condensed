@@ -9,10 +9,6 @@ main = print (selectee1 + selectee2)
 
 data Tfo = Tfo Float# Float# Float# Float# Float# Float# Float# Float# Float# Float# Float# Float#
 
-yyy = (Tfo (-0.0018#)  (-0.8207#)   (0.5714#)
-            (0.2679#)  (-0.5509#)  (-0.7904#)
-            (0.9634#)   (0.1517#)   (0.2209#)
-            (0.0073#)   (8.4030#)   (0.6232#))
 
 xxx = (Tfo (-0.8143#)  (-0.5091#)  (-0.2788#)
            (-0.0433#)  (-0.4257#)   (0.9038#)

@@ -1,5 +1,5 @@
 {-# LANGUAGE PatternSynonyms #-}
-{-# OPTIONS_GHC -fforce-recomp #-}
+{-# OPTIONS_GHC -fforce-recomp #-} module Main where
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False))

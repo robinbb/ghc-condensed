@@ -1,5 +1,4 @@
 {-# LANGUAGE DeriveGeneric #-}
-{-# OPTIONS_GHC -Wunused-binds #-}
 module T13919 () where
 
 import Data.Eq (Eq)

@@ -1,4 +1,4 @@
-module Main (main) where
+module Main (main, nonet, corner, squarelimit, Picture) where
 
 import Prelude (fromInteger)
 

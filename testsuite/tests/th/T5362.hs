@@ -1,6 +1,6 @@
 {-# LANGUAGE TemplateHaskell #-}
 
-module T5362() where
+module T5362(f) where
 
 import Control.Monad ((>>), (>>=))
 

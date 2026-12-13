@@ -1,3 +1,5 @@
+module Main (main, Align32(..), Align64(..), Align128(..), Align256(..)) where
+
 import Prelude (fromInteger)
 import Data.List (null, (++))
 import Data.Bool (not)

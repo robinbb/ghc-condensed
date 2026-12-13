@@ -22,7 +22,7 @@ Notes:
   The import of AbsDensematrix is to keep hbc happy.
 
 \begin{code}
-module Matlib (scale, precond, uncondition) where
+module Matlib (scale, precond, uncondition, testmat, rowsnumbered, symmetric, sorted, sort, merge) where
 
 import Prelude (fromInteger, maybe)
 

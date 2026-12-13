@@ -49,6 +49,7 @@ implementation of rewriting.
 
 - ----8<--------8<--------8<--------8<--------8<--------8<--------8<----
 
+> module Main where
 > import Control.Monad (fail, (>>=))
 > import Prelude (fromInteger, maybe)
 > import Data.List (all, any, concat, dropWhile, elem, filter, foldl, foldr,

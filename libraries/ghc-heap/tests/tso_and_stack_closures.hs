@@ -7,16 +7,25 @@
 import Control.Monad ((>>=), (>>))
 import Prelude (fromInteger)
 import Data.List (elem, (++))
-import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($), (.))
 import Data.Functor ((<$>))
-import Control.Monad (Monad(return), sequence, (=<<))
+import Control.Monad (Monad(return), sequence)
+#if defined(PROFILING)
+import Control.Monad ((=<<))
+#endif
+#if defined(PROFILING)
 import Data.Eq (Eq((==)))
+#endif
 import Text.Show (Show(show))
 import System.IO (IO)
+#if defined(PROFILING)
+import Data.Maybe (Maybe(Just, Nothing))
+#endif
 import Prelude (Num((-)), error, fromIntegral)
 import Control.Monad (forM_)
+#if defined(PROFILING)
 import Data.List (find)
+#endif
 import Data.Word
 import Foreign
 import Foreign.C.Types
@@ -60,19 +69,14 @@ main = do
                     Just myCostCentre -> do
                         assertEqual (cc_label myCostCentre) "MyCostCentre"
                         assertEqual (cc_module myCostCentre) "Main"
-                        assertEqual (cc_srcloc myCostCentre) (Just "tso_and_stack_closures.hs:32:48-80")
+                        assertEqual (cc_srcloc myCostCentre) (Just "tso_and_stack_closures.hs:41:48-80")
                         assertEqual (cc_is_caf myCostCentre) False
                     Nothing -> error "MyCostCentre not found"
                       -- Don't print all of 'linkedCostCentres costCentre',
                       -- as that is ~20k lines of output.
 #endif
 
-linkedCostCentres :: Maybe CostCentre -> [CostCentre]
-linkedCostCentres Nothing = []
-linkedCostCentres (Just cc) = cc : linkedCostCentres (cc_link cc)
 
-findMyCostCentre:: [CostCentre] -> Maybe CostCentre
-findMyCostCentre ccs = find (\cc -> cc_label cc == "MyCostCentre") ccs
 
 getClosureType :: GenClosure b -> ClosureType
 getClosureType = tipe . info'
@@ -94,6 +98,13 @@ info' c = case c of
     noInfo = error "No match in record selector info"
 
 #if defined(PROFILING)
+linkedCostCentres :: Maybe CostCentre -> [CostCentre]
+linkedCostCentres Nothing = []
+linkedCostCentres (Just cc) = cc : linkedCostCentres (cc_link cc)
+
+findMyCostCentre:: [CostCentre] -> Maybe CostCentre
+findMyCostCentre ccs = find (\cc -> cc_label cc == "MyCostCentre") ccs
+
 prof' :: GenClosure b -> Maybe StgTSOProfInfo
 prof' TSOClosure { prof = p } = p
 prof' _ = error "No match in record selector prof"

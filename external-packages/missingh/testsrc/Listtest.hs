@@ -6,7 +6,7 @@ All rights reserved.
 For license and copyright information, see the file LICENSE
 -}
 
-module Listtest(tests) where
+module Listtest(tests, prop_merge, prop_mergeBy) where
 import Control.Monad ((>>))
 import Prelude (fromInteger, negate)
 import Data.Maybe (Maybe(Just, Nothing))

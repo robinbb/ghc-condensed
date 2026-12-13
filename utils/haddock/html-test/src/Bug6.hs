@@ -24,3 +24,8 @@ data D = D { d1 :: Int, d2 :: Int }
 
 -- | a newtype with a field
 newtype E = E { e :: Int }
+
+-- Kept alive while unexported: documenting them hidden is the point.
+{-# ANN a () #-}
+{-# ANN d2 () #-}
+{-# ANN e () #-}

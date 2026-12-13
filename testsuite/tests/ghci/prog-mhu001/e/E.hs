@@ -1,4 +1,4 @@
-module E (main, foo, Test(..)) where
+module E (main, foo, Test(..), myCustomMain) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
@@ -18,7 +18,7 @@ instance Test Int where
 
 data E = E
 
-eId E = E
+_eId E = E
 
 instance Test E where
   test E = "E"

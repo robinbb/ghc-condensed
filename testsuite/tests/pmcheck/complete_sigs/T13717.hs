@@ -4,7 +4,7 @@
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE EmptyCase #-}
 
-module Fin (Nat (..), Fin (FZ, FS)) where
+module Fin (Nat (..), Fin (FZ, FS), finZAbsurd) where
 import Data.Eq ((==))
 import Prelude (fromInteger)
 import Prelude (Num((+), (-)), type (~))

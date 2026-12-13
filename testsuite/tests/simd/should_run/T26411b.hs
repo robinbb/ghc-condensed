@@ -1,7 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 
-module Main (main) where
+module Main (main, negateDoubleX32, recipDoubleX2#, recipDoubleX32) where
 
 import Control.Monad ((>>))
 import Prelude (fromInteger, fromRational)

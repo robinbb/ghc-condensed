@@ -8,7 +8,7 @@ main = do
         let _main = _main
 	putStrLn "hello" -- tab warning (lexer)
 
-f [] = []
-f [] = [] -- overlapping pattern
+_f [] = []
+_f [] = [] -- overlapping pattern
 -- incomplete pattern
 

@@ -12,7 +12,7 @@ module Interval
     , mapI
     , unionIntervals, intersectIntervals, differenceIntervals
     , complementIntervals
-    ) where
+    , isExit, arrange, bad, bad') where
 
 import Data.List (map)
 import Data.Bool (Bool(False, True), not, otherwise, (||))

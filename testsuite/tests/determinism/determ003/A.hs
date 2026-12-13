@@ -1,4 +1,4 @@
-module A () where
+module A (B(..), f) where
 
 import Prelude (fromInteger)
 

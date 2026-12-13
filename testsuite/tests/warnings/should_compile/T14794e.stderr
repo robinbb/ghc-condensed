@@ -2,3 +2,9 @@ T14794e.hs:10:1: warning: [GHC-38417] [-Wmissing-exported-pattern-synonym-signat
     Pattern synonym with no type signature:
       pattern TestExported :: Bool
 
+T14794e.hs:16:1: error: [GHC-40910]
+    Defined but not used: ‘testUnexported’
+
+T14794e.hs:18:1: error: [GHC-40910]
+    Defined but not used: data constructor ‘TestUnexported’
+

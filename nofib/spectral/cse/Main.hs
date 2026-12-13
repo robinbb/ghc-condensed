@@ -13,7 +13,7 @@
 -- Mark P. Jones, 1992
 --
 
-module Main (main) where
+module Main (main, copy, space, drawTree, draw, showGraph, unGraph, unGraph', visited) where
 
 import Control.Monad (fail, (>>=))
 import Prelude (fromInteger, maybe)

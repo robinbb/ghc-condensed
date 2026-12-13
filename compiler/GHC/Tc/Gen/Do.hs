@@ -326,7 +326,7 @@ Part 2. Generate warnings for discarded body statement results
 --------------------------------------------------------------
 If the `do`-blocks' body statement is an expression that returns a
 value that is not of type `()`, we need to warn the user about discarded
-the value when `-Wunused-binds` flag is turned on. (See testcase T3263-2.hs)
+the value when the `-Wunused-do-bind` flag is turned on. (See testcase T3263-2.hs)
 
 For example the `do`-block
 

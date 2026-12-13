@@ -1,4 +1,4 @@
-module Main (integrate1D, main) where
+module Main (integrate1D, main, rtotal, itotal) where
 
 import Control.Monad (fail, (>>=))
 import Prelude (fromInteger, fromRational, maybe, error)

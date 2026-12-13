@@ -1,5 +1,4 @@
 {-# LANGUAGE RecordWildCards #-}
-{-# OPTIONS_GHC -fno-warn-unused-binds #-}
 module System.Console.CmdArgs.Test.Implicit.HLint where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.Console.CmdArgs

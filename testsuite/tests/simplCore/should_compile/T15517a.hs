@@ -3,7 +3,7 @@
 {-# LANGUAGE PatternSynonyms         #-}
 {-# LANGUAGE TypeFamilies            #-}
 {-# LANGUAGE TypeOperators           #-}
-module T15517a () where
+module T15517a (sfrom') where
 
 import Data.Function (($))
 import Data.Int (Int)

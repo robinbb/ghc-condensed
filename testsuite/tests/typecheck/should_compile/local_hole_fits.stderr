@@ -1,26 +1,26 @@
-local_hole_fits.hs:4:17: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+local_hole_fits.hs:4:18: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: a
       Where: ‘a’ is a rigid type variable bound by
                the type signature for:
-                 head :: forall a. [a] -> a
-               at local_hole_fits.hs:3:1-16
-    • In an equation for ‘head’: head (_x : _xs) = _
+                 _head :: forall a. [a] -> a
+               at local_hole_fits.hs:3:1-17
+    • In an equation for ‘_head’: _head (_x : _xs) = _
     • Relevant bindings include
-        _xs :: [a] (bound at local_hole_fits.hs:4:10)
-        _x :: a (bound at local_hole_fits.hs:4:7)
-        head :: [a] -> a (bound at local_hole_fits.hs:4:1)
-      Valid hole fits include _x :: a (bound at local_hole_fits.hs:4:7)
+        _xs :: [a] (bound at local_hole_fits.hs:4:11)
+        _x :: a (bound at local_hole_fits.hs:4:8)
+        _head :: [a] -> a (bound at local_hole_fits.hs:4:1)
+      Valid hole fits include _x :: a (bound at local_hole_fits.hs:4:8)
 
-local_hole_fits.hs:8:12: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+local_hole_fits.hs:8:13: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: a
       Where: ‘a’ is a rigid type variable bound by
                the type signature for:
-                 mshow :: forall a. Show a => a -> a
-               at local_hole_fits.hs:7:1-25
-    • In an equation for ‘mshow’: mshow _a = _
+                 _mshow :: forall a. Show a => a -> a
+               at local_hole_fits.hs:7:1-26
+    • In an equation for ‘_mshow’: _mshow _a = _
     • Relevant bindings include
-        _a :: a (bound at local_hole_fits.hs:8:7)
-        mshow :: a -> a (bound at local_hole_fits.hs:8:1)
-      Constraints include Show a (from local_hole_fits.hs:7:1-25)
-      Valid hole fits include _a :: a (bound at local_hole_fits.hs:8:7)
+        _a :: a (bound at local_hole_fits.hs:8:8)
+        _mshow :: a -> a (bound at local_hole_fits.hs:8:1)
+      Constraints include Show a (from local_hole_fits.hs:7:1-26)
+      Valid hole fits include _a :: a (bound at local_hole_fits.hs:8:8)
 

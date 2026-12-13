@@ -22,7 +22,7 @@ import Prelude (Floating(cos, sin, sqrt), Num((*), (+), (-)),
                 RealFloat(atan2), error, seq)
 import PreludeGlaST
 #else
-module Main(main) where
+module Main where
 import Data.Eq ((==))
 import Control.Monad (fail, return, (>>=))
 import Prelude (fromInteger, fromRational, negate)

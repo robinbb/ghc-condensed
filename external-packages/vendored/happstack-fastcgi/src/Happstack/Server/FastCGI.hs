@@ -12,7 +12,7 @@ There are several ways to let Apache + FastCGI handle your application.
 module Happstack.Server.FastCGI 
     ( module Network.FastCGI
     , serverPartToCGI
-    ) 
+    , toHeaderPair) 
     where
 
 import Control.Monad ((>>))

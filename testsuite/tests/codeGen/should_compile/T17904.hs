@@ -5,7 +5,7 @@
 module T17904
     ( difference
     , differenceWith
-    ) where
+    , Leaf(..)) where
 
 import GHC.Exts ( TYPE  )
 import Prelude hiding (lookup)

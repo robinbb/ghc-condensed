@@ -1,6 +1,6 @@
 {-# LANGUAGE TypeOperators, TypeApplications #-}
 
-module Main (main) where
+module Main (main, WrappedBoundAlgo(..)) where
 
 import Prelude (fromInteger)
 

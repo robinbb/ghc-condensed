@@ -6,8 +6,8 @@ unit p where
     module I(module H) where
         import Prelude
         import H
-        x :: Int -> T
-        x = T
+        _x :: Int -> T
+        _x = T
 unit q where
     dependency p[H=<A>]
     module B where

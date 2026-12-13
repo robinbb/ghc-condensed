@@ -84,7 +84,6 @@ import Future
 
 -- #define fptype float
 -- #define ERR_CHK
-num_runs = 100
 
 type FpType = Float
 

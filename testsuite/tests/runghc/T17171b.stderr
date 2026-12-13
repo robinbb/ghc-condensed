@@ -1,6 +1,0 @@
-
-T17171b.hs:6:1: warning: [GHC-40910] [-Wunused-top-binds]
-    Defined but not used: ‘main’
-  |
-6 | main = putStrLn "NoMain"
-  | ^^^^

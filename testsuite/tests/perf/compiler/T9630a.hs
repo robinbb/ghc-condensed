@@ -7,7 +7,7 @@
 
 module T9630a (
       Serialize(..), GSerialize (..), Putter, Get
-    ) where
+    , Result(..), More(..)) where
 
 import Data.Maybe (Maybe)
 import Data.Function (($), (.))

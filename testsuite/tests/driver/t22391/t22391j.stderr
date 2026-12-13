@@ -12,6 +12,3 @@ src/Lib/B.hs:7:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
 src/Lib.hs:10:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
     Top-level binding with no type signature: blah :: Num a => a
 
-src/Lib.hs:10:1: warning: [GHC-40910] [-Wunused-top-binds (in -Wextra, -Wunused-binds)]
-    Defined but not used: ‘blah’
-
