@@ -2484,9 +2484,9 @@ instance Diagnostic TcRnMessage where
     TcRnNestedForallsContexts{}
       -> ErrorWithoutFlag
     TcRnRedundantRecordWildcard
-      -> WarningWithFlag Opt_WarnRedundantRecordWildcards
+      -> ErrorWithoutFlag
     TcRnUnusedRecordWildcard{}
-      -> WarningWithFlag Opt_WarnUnusedRecordWildcards
+      -> ErrorWithoutFlag
     TcRnUnusedName _ prov
       -> case prov of
         UnusedNameTopDecl -> ErrorWithoutFlag

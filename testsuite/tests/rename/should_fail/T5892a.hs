@@ -10,5 +10,4 @@ import Data.Tree ( Tree( Node, rootLabel ))
 
 foo :: Tree [Int] -> Tree [Int]
 foo (Node {..}) -- Pattern match does not bind 'subForest'
-  = let rootLabel = []
-    in Node {..}   -- Hence warning here
+  = Node {..}     -- Hence the error here

@@ -373,8 +373,9 @@ warnUnusedTopBinds gres
          warnUnusedGREs gres'
 
 
--- | Checks to see if we need to warn for -Wunused-record-wildcards or
--- -Wredundant-record-wildcards
+-- | Reports a record wildcard that binds no variable, or none that is
+-- used: errors with no flag in this fork (see 'TcRnRedundantRecordWildcard'
+-- and 'TcRnUnusedRecordWildcard').
 checkUnusedRecordWildcard :: SrcSpan
                           -> FreeNames
                           -> Maybe [ImplicitFieldBinders]
@@ -382,7 +383,7 @@ checkUnusedRecordWildcard :: SrcSpan
 checkUnusedRecordWildcard _ _ Nothing     = return ()
 checkUnusedRecordWildcard loc fvs (Just dotdot_fields_binders)
   = setSrcSpan loc $ case concatMap implFlBndr_binders dotdot_fields_binders of
-            -- Add a new warning if the .. pattern binds no variables
+            -- Report the .. pattern if it binds no variables
       [] -> warnRedundantRecordWildcard
       dotdot_names
         -> do
@@ -390,7 +391,7 @@ checkUnusedRecordWildcard loc fvs (Just dotdot_fields_binders)
           deprecateUsedRecordWildcard dotdot_fields_binders fvs
 
 
--- | Produce a warning when the `..` pattern binds no new
+-- | Report an error when the `..` pattern binds no new
 -- variables.
 --
 -- @
@@ -404,7 +405,7 @@ warnRedundantRecordWildcard :: RnM ()
 warnRedundantRecordWildcard = addDiagnostic TcRnRedundantRecordWildcard
 
 
--- | Produce a warning when no variables bound by a `..` pattern are used.
+-- | Report an error when no variables bound by a `..` pattern are used.
 --
 -- @
 --   data P = P { x :: Int }
@@ -412,8 +413,8 @@ warnRedundantRecordWildcard = addDiagnostic TcRnRedundantRecordWildcard
 --   foo (P{..}) = ()
 -- @
 --
--- The `..` pattern binds `x` but it is not used in the RHS so we issue
--- a warning.
+-- The `..` pattern binds `x` but it is not used in the RHS, so the
+-- module stops.
 warnUnusedRecordWildcard :: [Name] -> FreeNames -> RnM ()
 warnUnusedRecordWildcard ns used_names = do
   let used = filter (`elemNameSet` used_names) ns

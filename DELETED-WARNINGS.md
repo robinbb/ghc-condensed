@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**21 warning flags deleted.**
+**23 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -453,6 +453,40 @@ A flag kept, with its default changed; the fields are as above, with
 - Files: compiler 2, docs 1; corpus 1 (`strip.rb`).
 - Lines: +0 −25, net −25.
 - Notes: No file of the tree, the testsuite or the corpus named the flag.
+
+`-Wredundant-record-wildcards`
+
+- Deleted: 2026-12-13.
+- Now: Error, no flag.
+- Codes: `TcRnRedundantRecordWildcard`: GHC-15932 (a `..` in a record
+  pattern that binds no variable: the pattern names every field, or the
+  constructor has none), an error with the warning's message.
+- Groups: `-Wall`.
+- Files: compiler 7, docs 1, testsuite 24, CLAUDE.md; corpus 6 (one commit
+  with `-Wunused-record-wildcards`).
+- Lines: +180 −119, net +61 (the expected outputs of the tests turned
+  compile_fail, two helper modules, the users guide's prose and the
+  CLAUDE.md paragraph; shared with `-Wunused-record-wildcards`).
+- Notes: A nullary record wildcard (`f T{..}` for `data T = T`, GHC
+  proposal 496) binds nothing, so it is always an error; a construction
+  `T{..}` is never checked. `sweep.rb` and `scan-corpus-rw.rb` find the
+  sites; a test suite the scan cannot typecheck shows its in the tier run.
+
+`-Wunused-record-wildcards`
+
+- Deleted: 2026-12-13.
+- Now: Error, no flag.
+- Codes: `TcRnUnusedRecordWildcard`: GHC-83475 (a `..` in a record pattern
+  none of whose bound variables the right-hand side uses), an error with
+  the warning's message.
+- Groups: `-Wall`.
+- Files: compiler 7, docs 1, testsuite 24, CLAUDE.md; corpus 6 (one commit
+  with `-Wredundant-record-wildcards`).
+- Lines: +180 −119, net +61 (shared with `-Wredundant-record-wildcards`).
+- Notes: The renamer reports it, so a module with one shows none of its
+  typechecker diagnostics; a construction `C{..}` in the right-hand side
+  uses the pattern's binders, and a GHCi prompt statement's binders count
+  as used.
 
 ## Deleted warning categories
 

@@ -203,7 +203,7 @@ shakeRunAfter opts after = withInit opts $ \ShakeOptions{..} diagnostic _ -> do
 withInit :: ShakeOptions -> (ShakeOptions -> (IO String -> IO ()) -> (Verbosity -> String -> IO ()) -> IO a) -> IO a
 withInit opts act =
     withCleanup $ \cleanup -> do
-        opts@ShakeOptions{..} <- usingShakeOptions cleanup opts
+        opts <- usingShakeOptions cleanup opts
         (diagnostic, output) <- outputFunctions opts <$> newLock
         act opts diagnostic output
 

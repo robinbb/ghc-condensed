@@ -511,8 +511,6 @@ parallel :: [Action a] -> Action [a]
 parallel [] = pure []
 parallel [x] = pure <$> x
 parallel acts = do
-    Global{..} <- Action getRO
-
     done <- liftIO $ newIORef False
     waits <- forM acts $ \act ->
         addPoolWait PoolResume $ do

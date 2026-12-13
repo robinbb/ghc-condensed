@@ -1,15 +1,17 @@
 {-# LANGUAGE RecordWildCards #-}
-{-# OPTIONS_GHC -Wno-unused-record-wildcards #-}
 
 module TT where
 
 import Data.Int (Int)
 
-data T = T {t1, t2 :: Int}
+-- The variables a record wildcard binds are never reported as unused
+-- pattern variables (#4404); t3 is bound and unused in both matches, while
+-- t2 keeps each wildcard used.
+data T = T {t1, t2, t3 :: Int}
 
-f :: T -> Int
-f d = x
+f :: T -> (Int, Int)
+f d = (x, t2)
     where T {t1 = x, ..} = d
 
-g :: T -> Int
-g (T {t1 = x, ..}) = x
+g :: T -> (Int, Int)
+g (T {t1 = x, ..}) = (x, t2)

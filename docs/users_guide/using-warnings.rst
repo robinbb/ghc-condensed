@@ -16,7 +16,7 @@ Use ``-W⟨wflag⟩`` to turn on an individual warning or a collection, or use
 Use ``-Werror`` to make all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to
 make a specific warning into an error. Reverse this with ``-Wwarn`` to make all
 warnings non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Seventeen former warnings are plain errors in this compiler and have no
+Nineteen former warnings are plain errors in this compiler and have no
 flag: an unused import (see :ref:`unused imports <unused-imports>`), a
 dodgy import (see :ref:`dodgy imports <dodgy-imports>`), a dodgy export
 (see :ref:`dodgy exports <dodgy-exports>`), a duplicate export (see
@@ -39,9 +39,13 @@ a record construction that leaves a field out (see
 :ref:`missing fields <missing-fields>`), an instance that leaves out a
 method or an associated type (see :ref:`missing methods <missing-methods>`),
 a record selector applied where it may fail (see
-:ref:`incomplete record selectors <incomplete-record-selectors>`) and a
+:ref:`incomplete record selectors <incomplete-record-selectors>`), a
 record update that may fail (see
-:ref:`incomplete record updates <incomplete-record-updates>`).
+:ref:`incomplete record updates <incomplete-record-updates>`), a record
+wildcard that binds no variable (see
+:ref:`redundant record wildcards <redundant-record-wildcards>`) and a
+record wildcard none of whose variables is used (see
+:ref:`unused record wildcards <unused-record-wildcards>`).
 A module that fails to compile still reports its warnings, beside the
 errors; GHC used to drop them. One warning keeps its flag but is an
 error unless told otherwise: :ghc-flag:`-Wunused-packages` is on and
@@ -148,11 +152,9 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wmissing-signatures`
         * :ghc-flag:`-Wname-shadowing`
         * :ghc-flag:`-Worphans`
-        * :ghc-flag:`-Wredundant-record-wildcards`
         * :ghc-flag:`-Wtrustworthy-safe`
         * :ghc-flag:`-Wtype-defaults`
         * :ghc-flag:`-Wunused-do-bind`
-        * :ghc-flag:`-Wunused-record-wildcards`
         * :ghc-flag:`-Wincomplete-export-warnings`
         * :ghc-flag:`-Wderiving-typeable`
 
@@ -1895,28 +1897,30 @@ binder that is used only by a visible type application at the call sites
 (``f :: forall a. Int`` with ``f @Bool``) counts as unused: the
 application goes with the binder.
 
-.. ghc-flag:: -Wunused-record-wildcards
-    :shortdesc: Warn about record wildcard matches when none of the bound variables
-      are used.
-    :type: dynamic
-    :reverse: -Wno-unused-record-wildcards
-    :category:
+.. _unused-record-wildcards:
 
-    :since: 8.10
+.. index::
+   single: unused, record wildcards
+   single: record wildcards, unused
 
-    .. index::
-       single: unused, warning, record wildcards
+A record wildcard pattern none of whose implicitly bound variables is used
+is an error in this compiler, not a warning, and there is no flag for it:
+``-Wunused-record-wildcards`` and its ``-Wno-``, ``-Werror=`` and
+``-Wwarn=`` forms no longer exist, and ``-Wall`` no longer lists it. The
+``..`` of a pattern ``P{..}`` or ``P{x, ..}`` binds the fields the pattern
+does not name; when the right-hand side uses none of them the module
+stops, under ``-w`` too. For instance: ::
 
-    Report all record wildcards where none of the variables bound implicitly
-    are used. For instance: ::
+    data P = P { x :: Int, y :: Int }
 
+    f1 :: P -> Int
+    f1 P{..} = 1 + 3
 
-        data P = P { x :: Int, y :: Int }
-
-        f1 :: P -> Int
-        f1 P{..} = 1 + 3
-
-    would report that the ``P{..}`` match is unused.
+reports the ``P{..}`` match. The fix is to omit the ``..``, or to use a
+variable it binds. A ``let`` or ``where`` binding ``P{..} = e`` is checked
+the same way; the ``..`` of a record construction is not a pattern and is
+never reported, and a construction ``P{..}`` in the right-hand side uses
+the variables the pattern bound.
 
 .. ghc-flag:: -Wredundant-bang-patterns
     :shortdesc: Warn about redundant bang patterns.
@@ -1959,27 +1963,27 @@ application goes with the binder.
     redundant with the forcing done by the ``()`` match. Currently such redundant bangs
     are not considered dead, and ``-Wredundant-bang-patterns`` will not warn about them.
 
-.. ghc-flag:: -Wredundant-record-wildcards
-    :shortdesc: Warn about record wildcard matches when the wildcard binds no patterns.
-    :type: dynamic
-    :reverse: -Wno-redundant-record-wildcards
-    :category:
+.. _redundant-record-wildcards:
 
-    :since: 8.10
+.. index::
+   single: redundant, record wildcards
+   single: record wildcards, redundant
 
-    .. index::
-       single: unused, warning, record wildcards
+A record wildcard that binds no variable is an error in this compiler, not
+a warning, and there is no flag for it: ``-Wredundant-record-wildcards``
+and its ``-Wno-``, ``-Werror=`` and ``-Wwarn=`` forms no longer exist, and
+``-Wall`` no longer lists it. The ``..`` binds nothing when the pattern
+names every field of the constructor, and when the constructor has no
+fields, so a nullary record wildcard (``f T{..} = ()`` for ``data T = T``,
+GHC proposal 496) is rejected too. For instance: ::
 
-    Report all record wildcards where the wild card match binds no patterns.
-    For instance: ::
+    data P = P { x :: Int, y :: Int }
 
+    f1 :: P -> Int
+    f1 P{x,y,..} = x + y
 
-        data P = P { x :: Int, y :: Int }
-
-        f1 :: P -> Int
-        f1 P{x,y,..} = x + y
-
-    would report that the ``P{x, y, ..}`` match has a redundant use of ``..``.
+reports the ``P{x, y, ..}`` match. The fix is to omit the ``..`` (``T{}``
+for a constructor without fields).
 
 .. ghc-flag:: -Wredundant-strictness-flags
     :shortdesc: Warn about redundant strictness flags.

@@ -186,7 +186,7 @@ storedValueError opts input msg x = maybe def Just <$> fileStoredValue opts2 x
 
 defaultRuleFile :: Rules ()
 defaultRuleFile = do
-    opts@ShakeOptions{..} <- getShakeOptionsRules
+    opts <- getShakeOptionsRules
     -- A rule from FileQ to (Maybe FileA). The result value is only useful for linting.
     addBuiltinRuleEx (ruleLint opts) (ruleIdentity opts) (ruleRun opts $ shakeRebuildApply opts)
 

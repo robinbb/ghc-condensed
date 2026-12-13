@@ -686,6 +686,25 @@ project root says ok while a package inside the project fails to build
 of a deleted `happyMonad2Reduce` after the template's blank line): read
 the project's own `build finished` line.
 
+A record wildcard that binds no variable, or none that the right-hand side
+uses, is an error with no flag as well (`DELETED-WARNINGS.md`,
+2026-12-13): the `..` of a record pattern (a function equation, a lambda,
+a case alternative, a `let` or `where` binding) that binds nothing, since
+the pattern names every field or the constructor has none, is GHC-15932,
+and one none of whose bound variables is used is GHC-83475, under `-w`
+too; a nullary record wildcard (GHC proposal 496, `f T{..}` for `data T =
+T`) is always the former, and a construction `C{..}` is never checked but
+uses the pattern's binders. The renamer reports both, so a module with
+one shows none of its typechecker diagnostics, and a GHCi `let C{..} = e`
+counts its binders as used, as every prompt statement does. The fix is to
+omit the `..` (`C{}` for a constructor without fields) or to use a binder;
+a test of the wildcard binders' exemption from the unused-match check
+keeps one binder used and another unused (T4404). Measured with
+`build-warnings/sweep.rb` (43 sites in 17 files of the test roots; 89 of
+the 90 files with a wildcard typechecked, the last uses its binders) and
+`_build-work/scan-corpus-rw.rb` over every corpus component (3 sites,
+shake's), and the five GHCi scripts with a wildcard were run by hand.
+
 `-Wunbanged-strict-patterns` is deleted outright (2026-12-12), its
 diagnostic (GHC-21030) and check with it, and nothing replaces them: a local
 pattern binding that binds an unlifted variable without an outermost bang

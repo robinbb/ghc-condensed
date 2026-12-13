@@ -2387,6 +2387,10 @@ packages:
     Later hunk: an unexported top-level definition that nothing uses is an
     error in this compiler, so the -Wno-unused-top-binds pragma or flag of
     travis.hs goes.
+    Later hunk: a record wildcard none of whose variables is used is an
+    error in this compiler, so Core/Action.hs's parallel drops its Global{..}
+    bind, which used no field, and Rules/File.hs's defaultRuleFile and
+    Core/Run.hs's withInit bind their ShakeOptions as opts alone.
 
 - name: shakespeare
   version: 2.2.0
@@ -6968,6 +6972,10 @@ packages:
     test/Database/Persist/TH/CommentSpec.hs join the export lists; the
     -Wno-unused-top-binds pragma or flag of
     Database/Persist/Compatible/Types.hs goes.
+    Later hunk: a record wildcard none of whose variables is used is an
+    error in this compiler, so the TestDefaultKeyCol group of
+    test/Database/Persist/THSpec.hs drops its FieldDef{..} let, whose
+    fields nothing used.
 
 - name: persistent-template
   version: 2.12.0.0

@@ -18,7 +18,7 @@ setField b a = fst (hasField @x a) b -- Note : a{x = b} is setField @"x" b a.
 -- 'Foo' has 'foo' field of type 'Int'
 data Foo = Foo { foo :: Int } deriving (Show, Eq)
 instance HasField "foo" Foo Int where
-    hasField r = (\x -> case r of Foo { .. } -> Foo { foo = x, .. }, foo r)
+    hasField r = (\x -> case r of Foo {} -> Foo { foo = x }, foo r)
 main = do
   let a = Foo {foo = 12};
   -- let foo = 13;

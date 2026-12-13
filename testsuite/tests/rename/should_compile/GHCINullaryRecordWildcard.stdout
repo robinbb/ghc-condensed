@@ -1,0 +1,4 @@
+<interactive>:5:8: error: [GHC-15932]
+    Record wildcard does not bind any new variables
+    Suggested fix: Omit the ‘..’
+

@@ -1,8 +1,6 @@
-
-T5892a.hs:14:8: error: [GHC-20125]
+T5892a.hs:13:5: error: [GHC-20125]
     • Fields of ‘Node’ not initialised:
         subForest :: [Tree [Int]]
     • In the expression: Node {..}
-      In the expression: let rootLabel = [] in Node {..}
-      In an equation for ‘foo’:
-          foo (Node {..}) = let rootLabel = [] in Node {..}
+      In an equation for ‘foo’: foo (Node {..}) = Node {..}
+

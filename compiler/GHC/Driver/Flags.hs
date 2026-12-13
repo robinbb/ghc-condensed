@@ -875,9 +875,7 @@ data WarningFlag =
    | Opt_WarnNameShadowing
    | Opt_WarnTypeDefaults
    | Opt_WarnUnusedTypePatterns
-   | Opt_WarnUnusedRecordWildcards
    | Opt_WarnRedundantBangPatterns
-   | Opt_WarnRedundantRecordWildcards
    | Opt_WarnDeprecatedFlags
    | Opt_WarnMissingMonadFailInstances               -- since 8.0, has no effect since 8.8
    | Opt_WarnSemigroup                               -- since 8.0, has no effect since 9.8
@@ -1016,9 +1014,7 @@ warnFlagNames wflag = case wflag of
   Opt_WarnUntickedPromotedConstructors            -> "unticked-promoted-constructors" :| []
   Opt_WarnUnusedDoBind                            -> "unused-do-bind" :| []
   Opt_WarnUnusedTypePatterns                      -> "unused-type-patterns" :| []
-  Opt_WarnUnusedRecordWildcards                   -> "unused-record-wildcards" :| []
   Opt_WarnRedundantBangPatterns                   -> "redundant-bang-patterns" :| []
-  Opt_WarnRedundantRecordWildcards                -> "redundant-record-wildcards" :| []
   Opt_WarnRedundantStrictnessFlags                -> "redundant-strictness-flags" :| []
   Opt_WarnWrongDoBind                             -> "wrong-do-bind" :| []
   Opt_WarnMissingPatternSynonymSignatures         -> "missing-pattern-synonym-signatures" :| []
@@ -1216,8 +1212,6 @@ minusWallOpts
         Opt_WarnUnusedDoBind,
         Opt_WarnTrustworthySafe,
         Opt_WarnMissingPatternSynonymSignatures,
-        Opt_WarnUnusedRecordWildcards,
-        Opt_WarnRedundantRecordWildcards,
         Opt_WarnIncompleteExportWarnings,
         Opt_WarnDerivingTypeable
       ]

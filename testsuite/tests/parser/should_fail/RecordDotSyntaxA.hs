@@ -17,4 +17,4 @@ setField = fst . hasField @x -- Note : a{x = b} is setField @"x" a b.
 
 data Foo = Foo {foo :: Int}
 instance HasField "foo" Foo Int where
-    hasField r = (\x -> case r of Foo { .. } -> Foo { foo = x, .. }, foo r)
+    hasField r = (\x -> case r of Foo {} -> Foo { foo = x }, foo r)

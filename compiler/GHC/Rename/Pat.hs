@@ -733,7 +733,7 @@ rnHsRecPatsAndThen mk (L _ con)
 
     loc = maybe noSrcSpan getLocA dd
 
-    -- Don't warn for let P{..} = ... in ...
+    -- Don't check let P{..} = ... in ... here: GHC.Rename.Bind does
     check_unused_wildcard = case mk of
                               LetMk{} -> const (return ())
                               LamMk{} -> checkUnusedRecordWildcardCps loc

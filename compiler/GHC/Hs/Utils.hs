@@ -1688,9 +1688,10 @@ and the implicit binders function will return
 
 This information is then used:
 
-  - in the calls to GHC.Rename.Utils.checkUnusedRecordWildcard, to emit
-    a warning when a record wildcard binds no new variables (redundant record wildcard)
-    or none of the bound variables are used (unused record wildcard).
+  - in the calls to GHC.Rename.Utils.checkUnusedRecordWildcard, to report
+    an error (no flag, in this fork) when a record wildcard binds no new
+    variables (redundant record wildcard) or none of the bound variables are
+    used (unused record wildcard).
   - in GHC.Rename.Utils.deprecateUsedRecordWildcard, to emit a warning
     when the field is deprecated and any of the binders are used.
 

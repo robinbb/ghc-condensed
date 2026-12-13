@@ -3767,16 +3767,19 @@ data TcRnMessage where
   -}
   TcRnNestedForallsContexts :: !NestedForallsContextsIn -> TcRnMessage
 
-  {-| TcRnRedundantRecordWildcard is a warning indicating that a pattern uses
-    a record wildcard even though all of the record's fields are bound explicitly.
+  {-| TcRnRedundantRecordWildcard is an error, with no flag (this fork deleted
+    -Wredundant-record-wildcards), indicating that a pattern uses a record
+    wildcard that binds no variable: all of the record's fields are bound
+    explicitly, or the constructor has no fields.
 
     Test cases:
-      T15957_Fail
+      T15957_Fail, NullaryRecordWildcard, GADTNullaryRecordWildcard
   -}
   TcRnRedundantRecordWildcard :: TcRnMessage
 
-  {-| TcRnUnusedRecordWildcard is a warning indicating that a pattern uses
-    a record wildcard while none of the fields bound by it are used.
+  {-| TcRnUnusedRecordWildcard is an error, with no flag (this fork deleted
+    -Wunused-record-wildcards), indicating that a pattern uses a record
+    wildcard while none of the fields bound by it are used.
 
     Test cases:
       T15957_Fail

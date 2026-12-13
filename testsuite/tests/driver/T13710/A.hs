@@ -2,4 +2,4 @@
 module A where
 import B
 data E = MkE
-p (H{..}) = ()
+p (H{..}) = h

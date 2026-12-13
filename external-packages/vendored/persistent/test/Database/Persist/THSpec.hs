@@ -255,10 +255,6 @@ spec = describe "THSpec" $ do
         fieldReference `shouldBe` ForeignRef (EntityNameHS "JsonEncoding")
 
     describe "TestDefaultKeyCol" $ do
-        let
-            FieldDef{..} = case entityId (entityDef (Proxy @TestDefaultKeyCol)) of
-                EntityIdField fd -> fd
-                _ -> error "TestDefaultKeyCol: unexpected value"
         it "should be a BackendKey SqlBackend" $ do
             -- the purpose of this test is to verify that a custom Id column of
             -- the form:

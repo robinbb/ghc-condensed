@@ -68,7 +68,9 @@ module Strip
                         missing-methods incomplete-record-selectors
                         incomplete-record-updates unused-matches
                         unused-foralls unbanged-strict-patterns
-                        hi-shadowing unused-top-binds unused-binds].freeze
+                        hi-shadowing unused-top-binds unused-binds
+                        unused-record-wildcards
+                        redundant-record-wildcards].freeze
   REMOVED_WARNING_FLAG = /\s*-(?:W(?:no-|error=|warn=|no-error=)?|f(?:no-)?warn-)(?:#{REMOVED_WARNINGS.join('|')})\b/
 
 

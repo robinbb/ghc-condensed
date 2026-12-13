@@ -2,8 +2,8 @@
 
 module ImportNullaryRecordWildcard where
 
-import NullaryRecordWildcard as A
-import NullaryRecordRecordWildcard as B
+import ImportNullaryRecordWildcardA as A
+import ImportNullaryRecordWildcardB as B
 
 g A.X {..} = ()
 
