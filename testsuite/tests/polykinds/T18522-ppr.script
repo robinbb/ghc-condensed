@@ -1,4 +1,5 @@
 :set -XTypeFamilies -fprint-explicit-foralls
 import Data.Kind (Type)
-type family T :: forall a -> ()
+import Data.Proxy (Proxy)
+type family T :: forall a -> Proxy a
 :k T

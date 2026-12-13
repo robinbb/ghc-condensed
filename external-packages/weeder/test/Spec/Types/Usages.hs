@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -Wno-missing-signatures #-}
-{-# OPTIONS_GHC -Wno-unused-foralls #-}
 module Spec.Types.Usages where
 
 import Data.Function (const, id)
@@ -9,7 +8,7 @@ import Prelude (Integer, Num(fromInteger))
 
 import Spec.Types.Types
 
-numberUsage :: forall a. Number -> Number
+numberUsage :: Number -> Number
 numberUsage = id
 
 -- should depend on Modulo1

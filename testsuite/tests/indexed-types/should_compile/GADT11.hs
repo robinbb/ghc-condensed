@@ -16,7 +16,7 @@ data Nat n where
   NZ :: Nat Z
   NS :: (S n ~ sn) => Nat n -> Nat sn
 
-data EQ a b = forall q . (a ~ b) => Refl
+data EQ a b = (a ~ b) => Refl
 
 zerol :: Nat n -> EQ n (Sum Z n)
 zerol NZ = Refl

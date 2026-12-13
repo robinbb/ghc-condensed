@@ -16,4 +16,4 @@ type T3 = 'Proxy :: Proxy k
 type Const (a :: Type) (b :: Type) = a
 type TS = (Int :: Const Type a)
 
-type Bad = (forall (v1 :: RuntimeRep) (a1 :: TYPE v). a1) :: TYPE v
+type Bad = (forall (a1 :: TYPE v). a1) :: TYPE v

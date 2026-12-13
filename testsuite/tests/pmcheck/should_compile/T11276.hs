@@ -31,7 +31,7 @@ peek = undefined
 
 type Consumer i m r = forall o. ConduitM i o m r
 
-tag :: forall m a b c o . Monad m =>
+tag :: forall m c o . Monad m =>
     ConduitM Event o m (Maybe c)
 tag = do
     _ <- dropWS

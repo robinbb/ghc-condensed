@@ -85,7 +85,7 @@ f4_qc :: (Eq a, forall m. Monad m => Monad (t m)) => t m a -> ()
 f4_qc _ = ()
 
 -- Like 'f4' but with a quantified constraint.
-{-# SPECIALISE f4_qc :: forall r n b. (forall m. Monad m => Monad (r m)) => r n Int -> () #-}
+{-# SPECIALISE f4_qc :: forall r n. (forall m. Monad m => Monad (r m)) => r n Int -> () #-}
 
 --------------------------------------------------------------------------------
 

@@ -1,0 +1,4 @@
+T23918.hs:8:37: error: [GHC-54180]
+    Unused quantified type variable ‘(r :: k)’
+    In the type signature for ‘g’
+

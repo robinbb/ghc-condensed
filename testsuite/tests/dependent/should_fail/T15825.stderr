@@ -1,8 +1,4 @@
-T15825.hs:13:10: error: [GHC-71451]
-    • Cannot generalise type; skolem ‘k’ would escape its scope
-      if I tried to quantify (x0 :: k) in this type:
-        forall k (a :: C k). X (a @x0)
-      (Indeed, I sometimes struggle even printing this correctly,
-       due to its ill-scoped nature.)
-    • In the instance declaration for ‘X (a :: Type)’
+T15825.hs:10:20: error: [GHC-54180]
+    Unused quantified type variable ‘(x :: k)’
+    In the declaration for type synonym ‘C’
 

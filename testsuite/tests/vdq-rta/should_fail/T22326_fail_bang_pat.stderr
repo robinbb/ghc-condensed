@@ -1,5 +1,5 @@
-T22326_fail_bang_pat.hs:8:3: error: [GHC-88754]
+T22326_fail_bang_pat.hs:9:3: error: [GHC-88754]
     • Ill-formed type pattern: !_x
     • In the pattern: !_x
-      In an equation for ‘f’: f !_x = ()
+      In an equation for ‘f’: f !_x = Proxy
 

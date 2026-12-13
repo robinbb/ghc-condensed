@@ -20,7 +20,7 @@ type family NestedTupleRep n r where
 type NestedTuple
         :: forall ( n :: Nat )
         -> forall ( r :: RuntimeRep )
-        .  forall ( a :: TYPE r )
+        .  TYPE r
         -> TYPE ( NestedTupleRep n r )
 type family NestedTuple n a where
   NestedTuple Zero    @r a = (# #)
@@ -29,7 +29,7 @@ type family NestedTuple n a where
 type NestedTupleNT
         :: forall ( n :: Nat )
         -> forall ( r :: RuntimeRep )
-        .  forall ( a :: TYPE r )
+        .  TYPE r
         -> TYPE ( NestedTupleRep n r )
 newtype NestedTupleNT n (a :: TYPE r) = MkNT ( NestedTuple n a )
 

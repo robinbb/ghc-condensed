@@ -10,5 +10,5 @@ import Data.Bool (Bool(True))
 
 import Data.Kind
 
-f :: forall (a :: Type) -> Bool
+f :: forall (a :: Type) -> a
 f (type _) _ = True

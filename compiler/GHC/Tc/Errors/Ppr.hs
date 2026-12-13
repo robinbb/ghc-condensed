@@ -2454,7 +2454,7 @@ instance Diagnostic TcRnMessage where
     TcRnSectionPrecedenceError{}
       -> ErrorWithoutFlag
     TcRnUnusedQuantifiedTypeVar{}
-      -> WarningWithFlag Opt_WarnUnusedForalls
+      -> ErrorWithoutFlag
     TcRnTypeSynonymCycle{}
       -> ErrorWithoutFlag
     TcRnZonkerMessage msg

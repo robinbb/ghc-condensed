@@ -27,7 +27,7 @@ data C2' = C2' A2'
 
 
 data A3 = A3 !B3
-newtype B3 where { B3 :: forall (x :: C2). B2 }
+newtype B3 where { B3 :: forall (x :: C2). Proxy x -> B2 }
 data C3 = C3 A3
 
 

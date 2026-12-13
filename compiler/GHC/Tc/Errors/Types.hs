@@ -479,14 +479,14 @@ data TcRnMessage where
   -}
   TcRnUnusedPatternBinds :: HsBind GhcRn -> TcRnMessage
 
-  {-| TcRnUnusedQuantifiedTypeVar is a warning that occurs if there are unused
-      quantified type variables.
+  {-| TcRnUnusedQuantifiedTypeVar is an error, with no flag (this fork deleted
+      -Wunused-foralls), that occurs if there are unused quantified type
+      variables.
 
       Examples:
         f :: forall a. Int -> Char
 
-      Test cases: rename/should_compile/ExplicitForAllRules1
-                  rename/should_compile/T5331
+      Test cases: rename/should_compile/T5331
   -}
   TcRnUnusedQuantifiedTypeVar
     :: HsDocContext

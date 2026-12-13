@@ -4,17 +4,18 @@
 module T12382 where
 
 import Data.Bool (Bool)
+import Data.Proxy (Proxy)
 import Data.Eq (Eq((==)))
 import Data.Int (Int)
 import Data.Monoid (Monoid(mempty))
 
 import Data.Kind (Type)
 
-minimal1_noksig :: forall m. ( _ ) => Int -> Bool
-minimal1_noksig _ = (mempty :: m) == (mempty :: m)
+minimal1_noksig :: forall m. ( _ ) => Proxy m -> Int -> Bool
+minimal1_noksig _ _ = (mempty :: m) == (mempty :: m)
 
-minimal1 :: forall (m :: Type). _ => Bool
-minimal1 = (mempty :: m) == (mempty :: m)
+minimal1 :: forall (m :: Type). _ => Proxy m -> Bool
+minimal1 _ = (mempty :: m) == (mempty :: m)
 
 minimal2 :: forall m. (Eq m, _) => Bool
 minimal2 = (mempty :: m) == (mempty :: m)

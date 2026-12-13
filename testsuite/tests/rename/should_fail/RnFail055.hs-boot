@@ -28,7 +28,7 @@ data T5 a = T5 a
 
 data T6 = T6 !Int
 
-data T7 a = forall b . T7 a
+data T7 a = T7 a
 
 class C1 a b where { m1 :: a -> b }
 class C2 a b where { m2 :: a -> b }

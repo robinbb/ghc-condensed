@@ -17,8 +17,8 @@ type family IfK (e :: Proxy (j :: Bool)) (f :: m) (g :: n) :: If j m n where
    IfK (_ :: Proxy True)  f _ = f
    IfK (_ :: Proxy False) _ g = g
 
-y :: forall ck (c :: ck). ck :~: Proxy True -> ()
-y Refl = let _x :: forall a b (d :: a). SameKind (IfK c b d) d
-             _x = undefined
+y :: forall ck (c :: ck). Proxy c -> ck :~: Proxy True -> ()
+y _ Refl = let _x :: forall a b (d :: a). SameKind (IfK c b d) d
+               _x = undefined
          in ()
 

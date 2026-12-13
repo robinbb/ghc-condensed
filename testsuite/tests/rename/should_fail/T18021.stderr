@@ -1,6 +1,14 @@
+T18021.hs:11:17: error: [GHC-54180]
+    Unused quantified type variable ‘a’
+    In the instance declaration for ‘C Int’
+
 T18021.hs:12:3: error: [GHC-53634]
     Out of scope type variable ‘a’ in the RHS of a family instance.
       All such variables must be bound on the LHS.
+
+T18021.hs:16:17: error: [GHC-54180]
+    Unused quantified type variable ‘a’
+    In the instance declaration for ‘C Bool’
 
 T18021.hs:17:3: error: [GHC-53634]
     Out of scope type variable ‘a’ in the RHS of a family instance.

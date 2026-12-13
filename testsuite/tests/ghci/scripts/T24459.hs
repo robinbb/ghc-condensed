@@ -1,6 +1,7 @@
-:{
 {-# LANGUAGE TypeFamilies, TypeFamilyDependencies, TypeAbstractions, FunctionalDependencies, AllowAmbiguousTypes #-}
+module T24459 where
 
+import Prelude (Int, Bool)
 import Data.Kind
 import Data.Data
 
@@ -161,90 +162,3 @@ type F4x6 @k1 @k2 a b @k3 @k4 @k5 c d e @k6 = P (k4,k6)
 type F5x6 :: forall k1 k2. k1 -> k2 -> forall k3 k4 k5. k3 -> k4 -> k5 -> forall k6. k6 -> Type
 type F5x6 @k1 @k2 a b @k3 @k4 @k5 c d e @k6 = P (k5,k6)
 
-:}
-
-:i T0
-:i T1
-:i T2
-:i T3
-:i T4
-:i T5
-:i T6
-:i T7
-:i T8
-:i T9
-:i TF1
-:i TF2
-:i DF1
-:i C1
-:i C2
-:i C3
-:i C4
-:i C5
-:i D1
-:i D2
-:i F1
-:i F2
-:i F3
-:i F4
-:i F5
-:i F6
-:i F1x2
-:i F1x3
-:i F1x4
-:i F1x5
-:i F1x6
-:i F2x3
-:i F2x4
-:i F2x5
-:i F2x6
-:i F3x4
-:i F3x5
-:i F3x6
-:i F4x5
-:i F4x6
-:i F5x6
-
-:set -fprint-explicit-kinds
-
-:i T0
-:i T1
-:i T2
-:i T3
-:i T4
-:i T5
-:i T6
-:i T7
-:i T8
-:i T9
-:i TF1
-:i TF2
-:i DF1
-:i C1
-:i C2
-:i C3
-:i C4
-:i C5
-:i D1
-:i D2
-:i F1
-:i F2
-:i F3
-:i F4
-:i F5
-:i F6
-:i F1x2
-:i F1x3
-:i F1x4
-:i F1x5
-:i F1x6
-:i F2x3
-:i F2x4
-:i F2x5
-:i F2x6
-:i F3x4
-:i F3x5
-:i F3x6
-:i F4x5
-:i F4x6
-:i F5x6

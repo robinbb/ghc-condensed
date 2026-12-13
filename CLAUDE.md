@@ -525,6 +525,74 @@ own shapes, and a generator: persistent's TH binds the argument of
 an error, so the clause takes `WildP` there, as the splice is reported at
 every `share` of a sum entity.
 
+An unused binder of an explicit `forall` is an error with no flag as well
+(`DELETED-WARNINGS.md`): a type variable a user-written `forall` binds
+that the rest of the type never mentions, in a type signature, a nested
+`forall`, a data constructor's existential `forall`, a standalone kind
+signature, a data declaration's kind, a rule's or a SPECIALISE pragma's
+type binders or a quoted type, stops the module (GHC-54180,
+`TcRnUnusedQuantifiedTypeVar`), under `-w` too; the binders of a
+declaration head (`data T a`) stay exempt, since dropping one changes the
+kind. A visible binder (`forall a ->`) is reported too, and a type
+variable has no underscore form, since a wildcard binder is rejected in a
+forall telescope. The fix is to delete the binder
+(`_build-work/rewrite-uf.rb` from a site list
+`path<TAB>line<TAB>col<TAB>name`; a telescope left empty goes with its
+dot, a visible one is listed for a hand edit), or to use it: in a kind,
+`forall (a :: k) -> t` becomes
+`k -> t`, which is not the same kind (`Bool -> Type` does not match
+`forall (b :: Bool) -> Const Type b`, so T22762's `G` uses its binder
+instead), and a term's required argument gets a `Proxy a` argument or
+result, since that quantifier has no arrow form (the ghc-api test
+T25121_status takes the argument's and the result's kind of its
+constructor arguments through two type families, `ArgK` and `ResK`). A
+binder whose only use was a visible type application at the call sites
+(`f :: forall a. Int`, `f @Bool`), a scoped use in the body
+(`(mempty :: m)`), a constructor's phantom existential applied at
+construction (`FromType @f`) or a standalone kind signature's invisible
+binder that a `@a` in the declaration head picks up (`type F :: forall a
+(b :: a -> Type). a -> Type; type F @_ @f x = f x`) counts as unused:
+such a parameter is declared in the head instead. Measured with
+`build-warnings/sweep.rb --flag unused-foralls --code 54180` (166 sites in
+111 files of the test roots; the compiler, the libraries and the
+utilities are compiled with `-Wall`, so the build log is their record,
+zero beside the one pragma in GHC.Internal.Records), `typecheck.rb` over
+every corpus component (6 sites in 3 packages) and haddock's fixtures in a
+loop (one). Tests whose point was the shape are compile_fail with the
+error (T5331, the flag's test; the kind-signature tests T16723, T16724,
+saks030, T23514c, T17705, T15788, T15807a, T15817, T15874, T15942, T22383,
+T23918, T26020, T26020a, T16152); a test whose own error is the renamer's
+keeps its binder and accepts the unused errors beside it (T17594b's six,
+T18021, T16110_Fail1, ExplicitForAllFams4a and 4b, T23734, T23778,
+T22560_fail_c, T22326_fail_nonlinear, T16635c); a should_fail test whose
+error arose from the vacuous forall itself keeps it and shows the new
+error instead (T15825, T15795a, T15807, T14618, T17077, T18640a); and a
+typechecker-error test whose binder was incidental gets a use or loses
+the binder, since the renamer's error would pre-empt its own.
+
+The build and the testsuite run then found what the sweep could not:
+three GHCi scripts (T24459's `:info` test of invisible binders, 29 SAKS
+sites; T18522-ppr; saks023) and a makefile_test (T27629), since the
+sweep sees neither a `.script` nor a Makefile-driven test, and four
+shapes a `Proxy` rewrite has to respect: a linear argument cannot be a
+wildcard, which is a non-linear pattern (LinearNoModifiers binds and
+consumes it); a data declaration's kind signature must end in `Type`
+syntactically, so a type family application there (`Const Type b`) is
+rejected and T22762 is compile_fail with its original signature; a
+deleted binder may have been a scoped type variable of a kind signature
+in the body (T15588), and a longer equation head shifts a `let` block
+(`layout-shift-um.rb`); a plugin that matches the binders of a Core
+right-hand side (T27629's `/\x. \t. [t]`, injecting `mkD @x`) keeps its
+phantom type variable through a `Proxy x` argument placed after the
+term argument the plugin takes first.
+
+The tier runs then found basement's second `index` (Sized/UVect, the
+shape of Sized/Block's), which `typecheck.rb` had not reported for a
+component it said it typechecked whole, so a site the scan reports in
+one module is grepped for in its siblings before the run, and weeder's
+golden output, which carries the line of a fixture declaration that a
+stripped pragma moved.
+
 Inaccessible code is an error with no flag as well: a pattern match whose
 constructor brings a contradiction into scope, or an equation of a closed
 type family that earlier equations overlap, stops the module, under `-w`

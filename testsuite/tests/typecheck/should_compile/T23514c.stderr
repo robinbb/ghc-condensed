@@ -1,0 +1,36 @@
+T23514c.hs:7:21: error: [GHC-54180]
+    Unused quantified type variable ‘(a :: k)’
+    In the standalone kind signature for ‘P1’
+
+T23514c.hs:10:21: error: [GHC-54180]
+    Unused quantified type variable ‘(a :: k)’
+    In the standalone kind signature for ‘P2’
+
+T23514c.hs:13:21: error: [GHC-54180]
+    Unused quantified type variable ‘(a :: k)’
+    In the standalone kind signature for ‘P3’
+
+T23514c.hs:16:21: error: [GHC-54180]
+    Unused quantified type variable ‘(a :: k)’
+    In the standalone kind signature for ‘P4’
+
+T23514c.hs:17:21: error: [GHC-54180]
+    Unused quantified type variable ‘(a :: k)’
+    In the data type declaration for ‘P4’
+
+T23514c.hs:19:21: error: [GHC-54180]
+    Unused quantified type variable ‘(a :: k)’
+    In the standalone kind signature for ‘P5’
+
+T23514c.hs:20:19: error: [GHC-54180]
+    Unused quantified type variable ‘a’
+    In the data type declaration for ‘P5’
+
+T23514c.hs:22:21: error: [GHC-54180]
+    Unused quantified type variable ‘(a :: k)’
+    In the standalone kind signature for ‘P6’
+
+T23514c.hs:23:22: error: [GHC-54180]
+    Unused quantified type variable ‘a’
+    In the data type declaration for ‘P6’
+

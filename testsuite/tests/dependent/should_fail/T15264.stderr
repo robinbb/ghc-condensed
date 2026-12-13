@@ -1,6 +1,5 @@
 T15264.hs:8:22: error: [GHC-76037] Not in scope: type variable ‘k’
 
-T15264.hs:11:22: error: [GHC-76037] Not in scope: type variable ‘k1’
-
-T15264.hs:11:32: error: [GHC-76037] Not in scope: type variable ‘k2’
+T15264.hs:11:22: error: [GHC-76037]
+    Not in scope: type variable ‘k1’
 

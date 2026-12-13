@@ -11,7 +11,7 @@ import           Data.Kind    (Type)
 type family RankedOf2 (f :: Type -> Type) :: Type -> Type
 type family PrimalOf2 (f :: Type -> Type) :: Type -> Type
 
-rrev :: forall r r1 u. (Floating r, Floating r1)
+rrev :: forall r r1. (Floating r, Floating r1)
      => (forall f. ( RankedOf2 (PrimalOf2 f) ~ PrimalOf2 f
                    , (forall r2. Floating r2 => Floating (f r2))
 --                   , f r1 ~ f u

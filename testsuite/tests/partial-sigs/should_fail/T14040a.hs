@@ -20,7 +20,7 @@ data instance Sing (z :: WeirdList a) where
 elimWeirdList :: forall (a :: Type) (wl :: WeirdList a)
                         (p :: forall (x :: Type). x -> WeirdList x -> Type).
                  Sing wl
-              -> (forall (y :: Type). p _ WeirdNil)
+              -> (p _ WeirdNil)
               -> (forall (z :: Type) (x :: z) (xs :: WeirdList (WeirdList z)).
                     Sing x -> Sing xs -> p _ xs
                   -> p _ (WeirdCons x xs))

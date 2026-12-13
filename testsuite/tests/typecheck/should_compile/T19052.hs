@@ -2,6 +2,7 @@
 module Overlap where
 
 import Prelude (fromInteger)
+import Data.Proxy (Proxy)
 
 import Data.Int (Int)
 import Prelude (Num((+)), type (~))
@@ -15,5 +16,5 @@ instance {-# OVERLAPPING #-} Sub xs xs where
 instance (ys ~ (y ': ys'), Sub xs ys') => Sub xs ys where
   subIndex = subIndex @xs @ys' + 1
 
-subIndex1 :: forall (x :: Type) (xs :: [Type]). Int
-subIndex1 = subIndex @xs @(x ': xs)
+subIndex1 :: forall (x :: Type) (xs :: [Type]). Proxy x -> Proxy xs -> Int
+subIndex1 _ _ = subIndex @xs @(x ': xs)

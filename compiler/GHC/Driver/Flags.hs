@@ -878,7 +878,6 @@ data WarningFlag =
    | Opt_WarnTypeDefaults
    | Opt_WarnUnusedTopBinds
    | Opt_WarnUnusedTypePatterns
-   | Opt_WarnUnusedForalls
    | Opt_WarnUnusedRecordWildcards
    | Opt_WarnRedundantBangPatterns
    | Opt_WarnRedundantRecordWildcards
@@ -1022,7 +1021,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnMissedExtraSharedLib                    -> "missed-extra-shared-lib" :| []
   Opt_WarnUntickedPromotedConstructors            -> "unticked-promoted-constructors" :| []
   Opt_WarnUnusedDoBind                            -> "unused-do-bind" :| []
-  Opt_WarnUnusedForalls                           -> "unused-foralls" :| []
   Opt_WarnUnusedTopBinds                          -> "unused-top-binds" :| []
   Opt_WarnUnusedTypePatterns                      -> "unused-type-patterns" :| []
   Opt_WarnUnusedRecordWildcards                   -> "unused-record-wildcards" :| []
@@ -1218,7 +1216,6 @@ minusWOpts :: [WarningFlag]
 minusWOpts
     = standardWarnings ++
       [ Opt_WarnUnusedTopBinds,
-        Opt_WarnUnusedForalls,
         Opt_WarnUnbangedStrictPatterns
       ]
 

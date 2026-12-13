@@ -1,0 +1,4 @@
+T15817.hs:7:27: error: [GHC-54180]
+    Unused quantified type variable ‘(a :: Type)’
+    In the declaration for type family ‘X’
+

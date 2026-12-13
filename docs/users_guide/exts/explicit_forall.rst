@@ -31,13 +31,13 @@ Notes:
   are not allowed to contain nested ``forall``\s. See
   :ref:`formal-instance-syntax` for more information.
 
-- If the :ghc-flag:`-Wunused-foralls` flag is enabled, a warning will be emitted
-  when you write a type variable in an explicit ``forall`` statement that is
-  otherwise unused. For instance: ::
+- A type variable in an explicit ``forall`` statement that is otherwise
+  unused is an error, with no flag to control it (see
+  :ref:`unused foralls <unused-foralls>`). For instance: ::
 
     g :: forall a b. (b -> b)
 
-  would warn about the unused type variable `a`.
+  is rejected for the unused type variable `a`.
 
 .. _forall-or-nothing:
 

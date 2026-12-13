@@ -3,7 +3,7 @@ T3468.hs-boot:3:1: error: [GHC-15843]
       and its hs-boot file.
       Main module: type role Tool phantom
                    type Tool :: forall {k}. k -> Type
-                   data Tool d = forall {k2} a (r :: k2). F a
+                   data Tool d = forall a. F a
         Boot file: type Tool :: Type
                    data Tool
       The types have different kinds.

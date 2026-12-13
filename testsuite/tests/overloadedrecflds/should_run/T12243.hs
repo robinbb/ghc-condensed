@@ -8,7 +8,7 @@ import Data.Proxy
 
 foo = #foo
   where
-    fromLabel :: forall (x :: Symbol) . ()
+    fromLabel :: forall (x :: Symbol) . KnownSymbol x => ()
     fromLabel = ()
 
 bar = #bar

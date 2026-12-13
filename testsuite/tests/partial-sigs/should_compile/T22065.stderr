@@ -1,11 +1,10 @@
-
-T22065.hs:14:30: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+T22065.hs:14:20: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found type wildcard ‘_’ standing for ‘Foo’
-    • In an expression type signature: forall a. _
-      In the expression: Apply f x :: forall a. _
+    • In an expression type signature: _
+      In the expression: Apply f x :: _
       In an equation for ‘foo’:
           foo
-            = Apply f x :: forall a. _
+            = Apply f x :: _
             where
                 f :: [_] -> Int
                 f = length @[] @_
@@ -24,7 +23,7 @@ T22065.hs:16:9: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • In the type signature: f :: [_] -> Int
       In an equation for ‘foo’:
           foo
-            = Apply f x :: forall a. _
+            = Apply f x :: _
             where
                 f :: [_] -> Int
                 f = length @[] @_
@@ -42,10 +41,11 @@ T22065.hs:19:9: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • In the type signature: x :: [_]
       In an equation for ‘foo’:
           foo
-            = Apply f x :: forall a. _
+            = Apply f x :: _
             where
                 f :: [_] -> Int
                 f = length @[] @_
                 x :: [_]
                 x = mempty @[_]
     • Relevant bindings include foo :: Foo (bound at T22065.hs:14:1)
+

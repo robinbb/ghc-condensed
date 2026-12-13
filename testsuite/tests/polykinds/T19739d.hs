@@ -6,6 +6,6 @@ import Data.Int (Int)
 import Data.Kind
 import Data.Proxy
 
-type F :: Type -> forall (a :: Type) -> Type
+type F :: Type -> Type -> Type
 data family F a b
 newtype instance F Int b = MkF (Proxy b)

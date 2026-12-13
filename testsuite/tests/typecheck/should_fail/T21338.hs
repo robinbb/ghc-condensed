@@ -27,11 +27,11 @@ data ConstructorInfo :: [Type] -> Type where
 hmap :: (forall a. f a -> g a) -> h f xs -> h g xs
 hmap _ _ = undefined
 
-foo :: forall a flds. ConstructorInfo flds
+foo :: forall a flds. Proxy a -> ConstructorInfo flds
 foo = undefined
 
-fieldNames :: forall (a :: Type) flds. NP (K String) flds
-fieldNames = case foo @a {- @flds -} of
+fieldNames :: forall (a :: Type) flds. Proxy a -> NP (K String) flds
+fieldNames p = case foo @a p {- @flds -} of
   Record np -> hmap id np
   _ -> hmap undefined @flds
        -- The last line caused a "No skolem info" panic on GHC 9.2 and below.

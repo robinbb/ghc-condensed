@@ -6,10 +6,10 @@ import Control.Monad ((>>))
 import System.IO (print)
 import Prelude (error, seq, undefined)
 
-doA :: (forall b. a) -> [a]
+doA :: (forall b. b -> a) -> [a]
 doA = undefined
 
-f :: (forall b. a) -> a
+f :: (forall b. b -> a) -> a
 f = doA
 
 main = do { print "Hello 1"

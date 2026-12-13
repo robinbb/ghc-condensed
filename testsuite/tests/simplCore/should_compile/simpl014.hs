@@ -28,7 +28,7 @@ module ShouldCompile where
  instance Serialize Int
  instance Serialize ()
 
- data IHR st = forall res ev. Serialize (TxContext ev) => IHR (TxContext ev)
+ data IHR st = forall ev. Serialize (TxContext ev) => IHR (TxContext ev)
 
 
  runHandler :: M (IHR st) ->  IHandler st -> IO ()

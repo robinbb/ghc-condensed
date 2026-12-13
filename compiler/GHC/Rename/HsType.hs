@@ -922,7 +922,7 @@ bindHsQTyVars doc mb_assoc body_kv_occs hsq_bndrs thing_inside
        ; rnImplicitTvOccs mb_assoc implicit_kvs $ \ implicit_kv_nms' ->
          bindLHsTyVarBndrs doc NoWarnUnusedForalls mb_assoc hs_tv_bndrs $ \ rn_bndrs ->
            -- This is the only call site for bindLHsTyVarBndrs where we pass
-           -- NoWarnUnusedForalls, which suppresses -Wunused-foralls warnings.
+           -- NoWarnUnusedForalls, which suppresses the unused-forall error.
            -- See Note [Suppress -Wunused-foralls when binding LHsQTyVars].
     do { rn_bndrs <- traverse rnLHsTyVarBndrVisFlag rn_bndrs
        ; let -- The SrcSpan that rnImplicitTvOccs will attach to each Name will
@@ -1072,24 +1072,25 @@ NB: we do this only at the binding site of 'tvs'.
 
 Note [Suppress -Wunused-foralls when binding LHsQTyVars]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-The WarnUnusedForalls flag controls whether bindLHsTyVarBndrs should warn about
+The WarnUnusedForalls flag controls whether bindLHsTyVarBndrs should report
 explicit type variable binders that go unused (e.g., the `a` in
-`forall a. Int`). We almost always want to warn about these, since unused type
-variables can usually be deleted without any repercussions. There is one
+`forall a. Int`). Such a binder is an error with no flag in this compiler
+(TcRnUnusedQuantifiedTypeVar; -Wunused-foralls is deleted), since unused
+type variables can usually be deleted without any repercussions. There is one
 exception to this rule, however: binding LHsQTyVars. Consider this example:
 
   data Proxy a = Proxy
 
 The `a` in `Proxy a` is bound by an LHsQTyVars, and the code which brings it
 into scope, bindHsQTyVars, will invoke bindLHsTyVarBndrs in turn. As such, it
-has a choice to make about whether to emit -Wunused-foralls warnings or not.
-If it /did/ emit warnings, then the `a` would be flagged as unused. However,
+has a choice to make about whether to report unused binders or not.
+If it /did/ report them, then the `a` would be flagged as unused. However,
 this is not what we want! Removing the `a` in `Proxy a` would change its kind
-entirely, which is a huge price to pay for fixing a warning.
+entirely, which is a huge price to pay for fixing a diagnostic.
 
 Unlike other forms of type variable binders, dropping "unused" variables in
 an LHsQTyVars can be semantically significant. As a result, we suppress
--Wunused-foralls warnings in exactly one place: in bindHsQTyVars.
+the unused-forall check in exactly one place: in bindHsQTyVars.
 -}
 
 bindHsOuterTyVarBndrs :: OutputableBndrFlag flag 'Renamed
@@ -1183,9 +1184,9 @@ checkForAllTelescopeWildcardBndrs doc tvbs = mapM_ report_err wc_bndr_locs
     wc_bndr_locs :: [SrcSpan]
     wc_bndr_locs = [locA l | L l (HsTvb _ _ HsBndrWildCard{} _) <- tvbs ]
 
--- | Should GHC warn if a quantified type variable goes unused? Usually, the
--- answer is \"yes\", but in the particular case of binding 'LHsQTyVars', we
--- avoid emitting warnings.
+-- | Should GHC report a quantified type variable that goes unused (an error
+-- with no flag)? Usually, the answer is \"yes\", but in the particular case
+-- of binding 'LHsQTyVars', we do not.
 -- See @Note [Suppress -Wunused-foralls when binding LHsQTyVars]@.
 data WarnUnusedForalls
   = WarnUnusedForalls

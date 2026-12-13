@@ -42,6 +42,3 @@ g _ _ = ()
 {-# NOINLINE h #-}
 h :: a -> a
 h x = x
-
--- Should generate a warning
-{-# RULES "example7" forall a b. forall (x :: a). id' x = x #-}

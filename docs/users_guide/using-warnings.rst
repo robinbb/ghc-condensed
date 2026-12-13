@@ -16,7 +16,7 @@ Use ``-W⟨wflag⟩`` to turn on an individual warning or a collection, or use
 Use ``-Werror`` to make all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to
 make a specific warning into an error. Reverse this with ``-Wwarn`` to make all
 warnings non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Sixteen former warnings are plain errors in this compiler and have no
+Seventeen former warnings are plain errors in this compiler and have no
 flag: an unused import (see :ref:`unused imports <unused-imports>`), a
 dodgy import (see :ref:`dodgy imports <dodgy-imports>`), a dodgy export
 (see :ref:`dodgy exports <dodgy-exports>`), a duplicate export (see
@@ -27,7 +27,9 @@ unrecognised ``-W`` flag (see
 :ref:`unrecognised warning flags <unrecognised-warning-flags>`), an
 unused local binding (see
 :ref:`unused local bindings <unused-local-binds>`), an unused pattern
-variable (see :ref:`unused matches <unused-matches>`), inaccessible code
+variable (see :ref:`unused matches <unused-matches>`), an unused type
+variable of an explicit ``forall`` (see
+:ref:`unused foralls <unused-foralls>`), inaccessible code
 (see :ref:`inaccessible code <inaccessible-code>`), a redundant
 pattern match (see :ref:`overlapping patterns <overlapping-patterns>`),
 a pattern binding that binds no variable (see
@@ -48,10 +50,10 @@ makes it a warning and ``-Wno-unused-packages`` turns it off.
 
 .. note::
    In GHC < 8 the syntax for ``-W⟨wflag⟩`` was ``-fwarn-⟨wflag⟩``
-   (e.g. ``-fwarn-unused-foralls``).
+   (e.g. ``-fwarn-unused-do-bind``).
    This spelling is deprecated, but still accepted for backwards compatibility.
    Likewise, ``-Wno-⟨wflag⟩`` used to be ``fno-warn-⟨wflag⟩``
-   (e.g. ``-fno-warn-unused-foralls``).
+   (e.g. ``-fno-warn-unused-do-bind``).
 
 
 Warning groups
@@ -118,7 +120,6 @@ as ``-Wno-...`` for every individual warning in the group.
         :columns: 3
 
         * :ghc-flag:`-Wunused-binds`
-        * :ghc-flag:`-Wunused-foralls`
         * :ghc-flag:`-Wunbanged-strict-patterns`
 
 .. ghc-flag:: -Wextra
@@ -1905,25 +1906,30 @@ and data family instances, are not reported here; see
     documentation purposes, so using underscores in type names can make the
     documentation harder to read.
 
-.. ghc-flag:: -Wunused-foralls
-    :shortdesc: warn about type variables in user-written
-        ``forall``\\s that are unused
-    :type: dynamic
-    :reverse: -Wno-unused-foralls
-    :category:
+.. _unused-foralls:
 
-    :since: 8.0
+.. index::
+   single: unused foralls
+   single: foralls, unused
 
-    .. index::
-       single: unused foralls, warning
-       single: foralls, unused
+A type variable bound by an explicit, user-written ``forall`` that the
+rest of the type does not mention is an error in this compiler, not a
+warning, and there is no flag for it: ``-Wunused-foralls`` and its
+``-Wno-``, ``-Werror=`` and ``-Wwarn=`` forms no longer exist, and ``-W``
+no longer lists it. The binder of a type signature, a nested ``forall``,
+the existential ``forall`` of a data constructor, a rewrite rule's type
+binders and a kind signature are all checked; the type variables of a
+data, class or family declaration head are not, since dropping one of
+those changes the kind. For instance: ::
 
-    Report all unused type variables which arise from explicit, user-written
-    ``forall`` statements. For instance: ::
+    g :: forall a b c. (b -> b)
 
-        g :: forall a b c. (b -> b)
-
-    would report ``a`` and ``c`` as unused.
+stops the module, reporting ``a`` and ``c``, under ``-w`` too. A type
+variable has no underscore form: a wildcard binder is rejected in a
+``forall`` telescope, so the fix is to delete the binder, or to use it. A
+binder that is used only by a visible type application at the call sites
+(``f :: forall a. Int`` with ``f @Bool``) counts as unused: the
+application goes with the binder.
 
 .. ghc-flag:: -Wunused-record-wildcards
     :shortdesc: Warn about record wildcard matches when none of the bound variables

@@ -13,5 +13,5 @@ f1 :: F1 a
 f1 = Nothing
 
 type family
-  F2 :: forall (a :: Type). Type where
-  F2 @a = Maybe a
+  F2 :: forall (a :: Type). Maybe a where
+  F2 @a = 'Nothing

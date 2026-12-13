@@ -19,7 +19,7 @@ data ApplyT k t ctx where
 
 
 pattern ASSO :: () => forall ks k (f :: k -> ks) (a1 :: k) (ctx :: Ctx ks)
-                             (ks1 :: Type) k1 (a2 :: k1) (ctx1 :: Ctx ks1) a3.
+                             (ks1 :: Type) k1 (a2 :: k1) a3.
                      (kind ~ (k -> ks), a ~~ f, b ~~ (a1 :&: ctx),
                       ks ~ (k1 -> ks1), ctx ~~ (a2 :&: E),
                       ks1 ~ Type, f a1 a2 ~~ a3)

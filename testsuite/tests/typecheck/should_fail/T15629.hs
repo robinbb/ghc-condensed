@@ -19,7 +19,7 @@ data F1Sym :: forall x a. x ~> F x a
 data F2Sym :: forall x a. F x a ~> x
 data Comp :: forall b c a. (b ~> c) -> (a ~> b) -> (a ~> c)
 
-sg :: forall a b c (f :: b ~> c) (g :: a ~> b) (x :: a).
+sg :: forall a b c (f :: b ~> c) (g :: a ~> b).
       Proxy f -> Proxy g -> Proxy (Comp f g)
 sg _ _ = Proxy
 

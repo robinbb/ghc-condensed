@@ -9,7 +9,6 @@
 {-# LANGUAGE UndecidableInstances #-}
 
 {-# OPTIONS_GHC -Wno-name-shadowing #-}
-{-# OPTIONS_GHC -Wno-unused-foralls #-}
 module THSpec (main, spec) where
 
 import Control.Monad ((>>))
@@ -62,7 +61,6 @@ data Universal a
     = Universal  (forall b. (b,[a]))
     | Universal2 (forall f. Invariant f => (f a))
     | Universal3 (forall a. a -> Int) -- reuse a
-    | NotReallyUniversal (forall b. a)
 
 data Existential b
     = forall a. ExistentialList [a]
@@ -119,7 +117,6 @@ data instance UniversalFam a
     = UniversalFam  (forall b. (b,[a]))
     | Universal2Fam (forall f. Invariant f => (f a))
     | Universal3Fam (forall a. a -> Int) -- reuse a
-    | NotReallyUniversalFam (forall b. a)
 
 data family   ExistentialFam b
 data instance ExistentialFam b

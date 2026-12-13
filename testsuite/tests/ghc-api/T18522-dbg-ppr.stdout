@@ -1,1 +1,4 @@
-forall k{tv}[tv] {j{tv}[tv]}. forall a{tv}[tv] b{tv}[tv] -> ()
+forall k{tv}[tv] {j{tv}[tv]}.
+forall a{tv}[tv] b{tv}[tv] ->
+Proxy{(x) tc} k{tv}[tv] a{tv}[tv]
+-> Proxy{(x) tc} j{tv}[tv] b{tv}[tv] -> ()

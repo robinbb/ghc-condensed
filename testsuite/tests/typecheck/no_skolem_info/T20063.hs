@@ -12,10 +12,10 @@ import Prelude (fromInteger, fromRational, negate)
 import Prelude (undefined, type (~))
 
 data Context where
-  Extend :: forall k. Context -> Context
+  Extend :: Context -> Context
 
-type (:*&) :: Context -> forall k -> Context
-type ctx :*& k = Extend @k ctx
+type (:*&) :: Context -> j -> Context
+type ctx :*& k = Extend ctx
 
 data Idx ctx where
   T :: Idx ctx -> Idx (ctx :*& l)

@@ -81,7 +81,7 @@ read (MUVect ma) ofs = A.read ma ofs
 indexStatic :: forall i n ty . (KnownNat i, CmpNat i n ~ 'LT, PrimType ty, Offsetable ty i) => UVect n ty -> ty
 indexStatic b = A.unsafeIndex (unUVect b) (toOffset @i)
 
-index :: forall i n ty . PrimType ty => UVect n ty -> Offset ty -> ty
+index :: forall n ty . PrimType ty => UVect n ty -> Offset ty -> ty
 index b ofs = A.index (unUVect b) ofs
 
 map :: (PrimType a, PrimType b) => (a -> b) -> UVect n a -> UVect n b

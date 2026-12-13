@@ -12,6 +12,8 @@
 module T27629 (poly, split, T (..), C (..)) where
 
 import Data.Kind (Type)
+import Data.Proxy (Proxy)
+
 
 data T = MkT
 
@@ -25,5 +27,5 @@ split :: C b => [b] -> [b]
 split [] = []
 split (x : xs) = meth x : split xs
 
-poly :: forall (x :: Type). T -> [T]
-poly t = [t]
+poly :: forall (x :: Type). T -> Proxy x -> [T]
+poly t _ = [t]

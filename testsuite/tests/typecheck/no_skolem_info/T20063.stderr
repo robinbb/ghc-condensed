@@ -1,8 +1,8 @@
 T20063.hs:27:21: error: [GHC-25897]
-    • Could not deduce ‘ctx4 ~ (ctx0 :*& l0)’
+    • Could not deduce ‘ctx4 ~ Extend ctx0’
       from the context: (ctx1 ~ Extend ctx2, ctx2 ~ Extend ctx1)
         bound by a pattern with constructor:
-                   U :: forall {k} (ctx1 :: Context) (ctx2 :: Context) (l :: k).
+                   U :: forall {j} (ctx1 :: Context) (ctx2 :: Context) (l :: j).
                         Rn ctx1 ctx2 -> Rn (ctx1 :*& l) (ctx2 :*& l),
                  in an equation for ‘rnRename’
         at T20063.hs:27:11-13

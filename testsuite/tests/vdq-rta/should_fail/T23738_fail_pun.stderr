@@ -1,43 +1,43 @@
-T23738_fail_pun.hs:15:30: error: [GHC-09591]
+T23738_fail_pun.hs:16:30: error: [GHC-09591]
     • Illegal punned variable occurrence in a required type argument.
       The name ‘a’ could refer to:
-        ‘a’ bound at T23738_fail_pun.hs:15:14
-        ‘a’ bound at T23738_fail_pun.hs:15:11
-    • In the expression: vfun a
-      In an equation for ‘f1’: f1 (Just @a (a :: a)) = vfun a
+        ‘a’ bound at T23738_fail_pun.hs:16:14
+        ‘a’ bound at T23738_fail_pun.hs:16:11
+    • In the expression: vfun a Proxy
+      In an equation for ‘f1’: f1 (Just @a (a :: a)) = vfun a Proxy
 
-T23738_fail_pun.hs:23:23: error: [GHC-09591]
+T23738_fail_pun.hs:24:23: error: [GHC-09591]
     • Illegal punned variable occurrence in a required type argument.
       The name ‘b’ could refer to:
-        ‘b’ defined at T23738_fail_pun.hs:20:1
-        ‘b’ bound at T23738_fail_pun.hs:23:5
-    • In the expression: vfun b
-      In an equation for ‘f2’: f2 @b (_ :: b) = vfun b
+        ‘b’ defined at T23738_fail_pun.hs:21:1
+        ‘b’ bound at T23738_fail_pun.hs:24:5
+    • In the expression: vfun b Proxy
+      In an equation for ‘f2’: f2 @b (_ :: b) = vfun b Proxy
 
-T23738_fail_pun.hs:32:25: error: [GHC-09591]
+T23738_fail_pun.hs:33:25: error: [GHC-09591]
     • Illegal punned variable occurrence in a required type argument.
       The name ‘id’ could refer to:
-        ‘id’ imported from ‘Data.Function’ at T23738_fail_pun.hs:8:23-24
+        ‘id’ imported from ‘Data.Function’ at T23738_fail_pun.hs:9:23-24
              (and originally defined in ‘GHC.Internal.Base’)
-        ‘id’ bound at T23738_fail_pun.hs:32:5
-    • In the expression: vfun id
-      In an equation for ‘f4’: f4 @id (_ :: id) = vfun id
+        ‘id’ bound at T23738_fail_pun.hs:33:5
+    • In the expression: vfun id Proxy
+      In an equation for ‘f4’: f4 @id (_ :: id) = vfun id Proxy
 
-T23738_fail_pun.hs:40:15: error: [GHC-09591]
+T23738_fail_pun.hs:41:15: error: [GHC-09591]
     • Illegal punned variable occurrence in a required type argument.
       The name ‘#’ could refer to:
-        ‘#’ bound at T23738_fail_pun.hs:40:4
-        ‘#’ defined at T23738_fail_pun.hs:37:1
-    • In the expression: vfun (#)
-      In an equation for ‘f5’: f5 (#) = vfun (#)
+        ‘#’ bound at T23738_fail_pun.hs:41:4
+        ‘#’ defined at T23738_fail_pun.hs:38:1
+    • In the expression: vfun (#) Proxy
+      In an equation for ‘f5’: f5 (#) = vfun (#) Proxy
 
-T23738_fail_pun.hs:45:11: error: [GHC-09591]
+T23738_fail_pun.hs:46:11: error: [GHC-09591]
     • Illegal punned variable occurrence in a required type argument.
       The name ‘+’ could refer to:
         ‘+’ imported from ‘Prelude’ at T23738_fail_pun.hs:6:1-14
             (and originally defined in ‘GHC.Internal.Num’)
-        ‘+’ imported from ‘GHC.TypeLits’ at T23738_fail_pun.hs:9:1-19
+        ‘+’ imported from ‘GHC.TypeLits’ at T23738_fail_pun.hs:10:1-19
             (and originally defined in ‘GHC.Internal.TypeNats’)
-    • In the expression: vfun (+)
-      In an equation for ‘f6’: f6 = vfun (+)
+    • In the expression: vfun (+) Proxy
+      In an equation for ‘f6’: f6 = vfun (+) Proxy
 

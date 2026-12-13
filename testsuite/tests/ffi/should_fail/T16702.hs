@@ -12,8 +12,8 @@ import Data.Kind (Type)
 
 foreign import ccall "math.h pow"
   c_pow :: CDouble
-        -> forall (a :: Type). CDouble
-        -> forall (b :: Type). CDouble
+        -> CDouble
+        -> CDouble
 
 foreign import ccall "malloc"
   malloc1 :: CSize -> forall a. IO (Ptr a)

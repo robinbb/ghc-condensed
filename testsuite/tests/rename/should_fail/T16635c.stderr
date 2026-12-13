@@ -1,11 +1,8 @@
-T16635c.hs:9:22: error: [GHC-47557]
-    • Type variable ‘a’ cannot be used here
-        (type variables bound in a kind signature cannot be used in the type)
-    • In the first argument of ‘Proxy’, namely ‘a’
-      In the type signature: _g :: (Proxy a :: forall a. Type)
-      In the expression:
-        let
-          _g :: (Proxy a :: forall a. Type)
-          _g = Proxy
-        in ()
+T16635c.hs:8:13: error: [GHC-54180]
+    Unused quantified type variable ‘a’
+    In the type signature for ‘f’
+
+T16635c.hs:9:34: error: [GHC-54180]
+    Unused quantified type variable ‘a’
+    In the type signature for ‘_g’
 

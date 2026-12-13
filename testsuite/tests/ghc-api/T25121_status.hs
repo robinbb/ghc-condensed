@@ -102,12 +102,17 @@ type family Replace t where
   Replace (f a) = Replace f (Replace a)
   Replace t = t
 
-checkDirectFields :: forall r1 r2. String ->
-  forall x1 x2. forall (con1 :: x1 -> r1) (con2 :: x2 -> r2) ->
-  (Typeable (Replace r1), Typeable (Replace r2)) => IO ()
-checkDirectFields @r1 @r2 ctx _ _ =
-  let aRep = typeRep @(Replace r1)
-      bRep = typeRep @(Replace r2)
+-- The argument and the result of a constructor's kind: what the
+-- required constructor arguments below are for.
+type family ArgK (con :: x -> r) where ArgK (_ :: x -> r) = x
+type family ResK (con :: x -> r) where ResK (_ :: x -> r) = r
+
+checkDirectFields :: String ->
+  forall (con1 :: x1 -> r1) (con2 :: x2 -> r2) ->
+  (Typeable (Replace (ResK con1)), Typeable (Replace (ResK con2))) => IO ()
+checkDirectFields ctx con1 con2 =
+  let aRep = typeRep @(Replace (ResK con1))
+      bRep = typeRep @(Replace (ResK con2))
   in case eqTypeRep aRep bRep of
        Nothing -> do
          putStrLn $ "T(" ++ ctx ++ ") mismatch"
@@ -116,12 +121,12 @@ checkDirectFields @r1 @r2 ctx _ _ =
        Just HRefl -> do
          putStrLn $ "T(" ++ ctx ++ ") match = " ++ show aRep
 
-checkExtField :: forall x1 x2. String ->
-  forall r1 r2. forall (con1 :: x1 -> r1) (con2 :: x2 -> r2) ->
-  (Typeable x1, Typeable x2) => IO ()
-checkExtField @x1 @x2 ctx _ _ =
-  let aRep = typeRep @x1
-      bRep = typeRep @x2
+checkExtField :: String ->
+  forall (con1 :: x1 -> r1) (con2 :: x2 -> r2) ->
+  (Typeable (ArgK con1), Typeable (ArgK con2)) => IO ()
+checkExtField ctx con1 con2 =
+  let aRep = typeRep @(ArgK con1)
+      bRep = typeRep @(ArgK con2)
   in case eqTypeRep aRep bRep of
        Nothing    -> do
          putStrLn $ "X(" ++ ctx ++ ") mismatch"

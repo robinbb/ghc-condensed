@@ -16,7 +16,6 @@
 {-# LANGUAGE UndecidableInstances #-}
 
 {-# OPTIONS_GHC -Wno-name-shadowing #-}
-{-# OPTIONS_GHC -Wno-unused-foralls #-}
 
 {-|
 Module:      BifunctorSpec
@@ -133,12 +132,10 @@ data Universal a b
     = Universal  (forall b. (b,[a]))
     | Universal2 (forall f. Bifunctor f => f a b)
     | Universal3 (forall a. Maybe a) -- reuse a
-    | NotReallyUniversal (forall b. a)
 instance Functor (Universal a) where
   fmap f (Universal  x)         = Universal x
   fmap f (Universal2 x)         = Universal2 (bimap id f x)
   fmap f (Universal3 x)         = Universal3 x
-  fmap f (NotReallyUniversal x) = NotReallyUniversal x
 
 data Existential a b
     = forall a. ExistentialList [a]
@@ -261,12 +258,10 @@ data instance UniversalFam a b
     = UniversalFam  (forall b. (b,[a]))
     | Universal2Fam (forall f. Bifunctor f => f a b)
     | Universal3Fam (forall a. Maybe a) -- reuse a
-    | NotReallyUniversalFam (forall b. a)
 instance Functor (UniversalFam a) where
   fmap f (UniversalFam  x)         = UniversalFam x
   fmap f (Universal2Fam x)         = Universal2Fam (bimap id f x)
   fmap f (Universal3Fam x)         = Universal3Fam x
-  fmap f (NotReallyUniversalFam x) = NotReallyUniversalFam x
 
 data family   ExistentialFam x y
 data instance ExistentialFam a b

@@ -139,7 +139,7 @@ freeze b = BlockN <$> B.freeze (unMBlock b)
 indexStatic :: forall i n ty . (KnownNat i, CmpNat i n ~ 'LT, PrimType ty, Offsetable ty i) => BlockN n ty -> ty
 indexStatic b = unsafeIndex (unBlock b) (toOffset @i)
 
-index :: forall i n ty . PrimType ty => BlockN n ty -> Offset ty -> ty
+index :: forall n ty . PrimType ty => BlockN n ty -> Offset ty -> ty
 index b ofs = B.index (unBlock b) ofs
 
 map :: (PrimType a, PrimType b) => (a -> b) -> BlockN n a -> BlockN n b

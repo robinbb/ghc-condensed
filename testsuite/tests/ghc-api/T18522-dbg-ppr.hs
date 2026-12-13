@@ -3,6 +3,7 @@
 module Main where
 
 import Control.Monad (fail, (>>=), (>>))
+import Data.Proxy (Proxy)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(True))
@@ -45,7 +46,7 @@ main = do
     liftIO $ do
       th_t <- runQ [t| forall k {j}.
                        forall (a :: k) (b :: j) ->
-                       () |]
+                       Proxy a -> Proxy b -> () |]
       let hs_t = fromRight (error "convertToHsType") $
                  convertToHsType (Generated OtherExpansion SkipPmc) noSrcSpan th_t
       skol_tv_ref <- liftIO (newIORef [])

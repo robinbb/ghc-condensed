@@ -16,4 +16,4 @@ import Prelude (fromInteger, fromRational, negate)
 
 import GHC.Exts (coerce)
 
-duplicate = coerce @(forall x. ()) @(forall x. x)
+duplicate = coerce @(()) @(forall x. x)

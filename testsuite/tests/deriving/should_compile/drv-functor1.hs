@@ -53,7 +53,6 @@ data Universal a
     = Universal  (forall b. (b,[a]))
     | Universal2 (forall f. Functor f => (f a))
     | Universal3 (forall a. a -> Int) -- reuse a
-    | NotReallyUniversal (forall (b :: Type). a)
   deriving (Functor)
 
 -- Ghc doesn't allow deriving for non-Haskell98 data constructors

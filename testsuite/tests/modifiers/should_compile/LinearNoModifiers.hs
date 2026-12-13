@@ -11,5 +11,5 @@ f = undefined
 
 data D m = D { d %m :: () }
 
-g :: forall (m :: Multiplicity) . ()
-g = let %m a = () in a
+g :: forall (m :: Multiplicity) . () %m -> ()
+g x = let %m a = x in a

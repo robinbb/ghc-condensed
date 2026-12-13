@@ -1,7 +1,4 @@
-T17077.hs:8:13: error: [GHC-91028]
-    • Expected kind ‘forall (k :: k1). a’, but ‘z’ has kind ‘k0’
-      Cannot instantiate unification variable ‘k0’
-      with a kind involving polytypes: forall (k :: k1). a
-    • In the first argument of ‘Proxy’, namely ‘(z :: forall k. a)’
-      In the type signature: t :: Proxy (z :: forall k. a)
+T17077.hs:8:25: error: [GHC-54180]
+    Unused quantified type variable ‘k’
+    In the type signature for ‘t’
 

@@ -51,7 +51,7 @@ k3 = test where
 k4 :: Proxy "string"
 k4 = Proxy @"""string"""
 
-k5 :: ()
+k5 :: Proxy "string"
 k5 = test """string""" where
-  test :: forall a -> ()
-  test _ = ()
+  test :: forall a -> Proxy a
+  test _ = Proxy

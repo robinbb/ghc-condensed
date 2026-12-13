@@ -2,7 +2,6 @@
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE Trustworthy #-}
 
-{-# OPTIONS_GHC -Wno-unused-foralls #-}
 {-# OPTIONS_GHC -fdefines-known-key-names #-}
    -- Defines GetField
 -----------------------------------------------------------------------------
@@ -46,7 +45,7 @@ class HasField x r a | x r -> a where
   getField :: r -> a
 
 
-setField :: forall {k} (x::k) (r :: Type) (a :: Type). a -> r -> r
+setField :: forall {k} (x::k) (r :: Type) (a :: Type). HasField x r a => a -> r -> r
 -- This setField is never used
 --   -XOverloadedRecordUpdate finds the setField in scope (rebindable syntax)
 -- But we still want to export setField from GHC.Essentials, so that

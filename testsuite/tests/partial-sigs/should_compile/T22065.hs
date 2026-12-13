@@ -11,7 +11,7 @@ data Foo where
   Apply :: (x -> Int) -> x -> Foo
 
 foo :: Foo
-foo = Apply f x :: forall a. _ where
+foo = Apply f x :: _ where
 
   f :: [_] -> Int
   f = length @[] @_

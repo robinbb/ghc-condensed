@@ -1,5 +1,9 @@
+T22560_fail_c.hs:9:22: error: [GHC-54180]
+    Unused quantified type variable ‘j’
+    In the standalone kind signature for ‘Dup’
 
 T22560_fail_c.hs:10:11: error: [GHC-10498]
     Conflicting definitions for ‘k’
     Bound at: T22560_fail_c.hs:10:11
               T22560_fail_c.hs:10:14
+

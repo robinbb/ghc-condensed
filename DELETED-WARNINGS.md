@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**17 warning flags deleted.**
+**18 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -100,6 +100,24 @@ The entries below are alphabetical. For each flag it gives:
 - Notes: `import M ()` and `import Prelude hiding (..)` are never reported.
   `prelude-imports/unused.rb` trims the sites a build log reports; Hadrian
   and the corpus wrapper fix up generated modules.
+
+`-Wunused-foralls`
+
+- Deleted: 2026-12-12.
+- Now: Error, no flag.
+- Codes: GHC-54180, `TcRnUnusedQuantifiedTypeVar`: a type variable bound by
+  an explicit `forall` (a signature, a nested or an existential `forall`, a
+  kind signature, a rule's type binders; a visible `forall a ->` too) that
+  the rest of the type does not mention. A declaration head's binders stay
+  exempt, since dropping one changes the kind.
+- Groups: `-W`.
+- Files: compiler 5, libraries 1, utils 2, testsuite 162, docs 2,
+  CLAUDE.md; corpus 14.
+- Lines: +847 −1092, net −245.
+- Notes: Delete the binder (`_build-work/rewrite-uf.rb`), or use it: `k ->
+  t` for a kind's `forall (a :: k) -> t`, a `Proxy a` argument for a term's
+  required one. A kind signature cannot declare an invisible phantom
+  parameter; the head's `@a` does.
 
 `-Wunused-local-binds`
 

@@ -3,5 +3,5 @@ module SAKS_021 where
 
 import Data.Kind (Type)
 
-type T :: forall k -> forall (xx :: k) -> Type
+type T :: forall k -> k -> Type
 data T j (x :: j)

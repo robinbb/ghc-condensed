@@ -6,10 +6,11 @@
 module T14584a where
 
 import Data.Function (id)
+import Data.Proxy (Proxy)
 
-f :: forall m. ()
+f :: forall m. Proxy m -> ()
 f = id @m :: _
 
-g :: forall m. ()
+g :: forall m. Proxy m -> ()
 g = let h = id @m
     in h

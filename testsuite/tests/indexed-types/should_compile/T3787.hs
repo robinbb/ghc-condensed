@@ -248,7 +248,7 @@ seesawParallel :: (ParallelizableMonad m, Functor s1, Functor s2) =>
                   -> Trampoline s1 m x -> Trampoline s2 m y -> m (x, y)
 seesawParallel resolve t1 t2 = pogoStick resolve (coupleParallel t1 t2)
 
-resolveProducerConsumer :: forall a s s0 t t' m x. 
+resolveProducerConsumer :: forall a s s0 t m x. 
                            (Functor s0, Monad m, s ~ SomeFunctor (TryYield a) (Await (Maybe a)), 
                             t ~ Trampoline (EitherFunctor s0 s) m x) => 
                            s t -> t

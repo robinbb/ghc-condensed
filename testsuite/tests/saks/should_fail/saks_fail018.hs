@@ -8,5 +8,5 @@ import Data.Kind (Type)
 data P w
 
 -- j = k, x = a
-type T :: forall k. forall (a :: k) -> Type
+type T :: forall k. k -> Type
 data T (x :: j) = MkT (P k) (P j) (P x)    -- 'k' is not brought into scope by the standalone kind signature

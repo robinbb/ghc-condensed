@@ -30,7 +30,7 @@ instance (x ~ y) => R y [x]
 wob :: forall a b. (Q [b], R b a) => a -> Int
 wob = undefined
 
-it'sABoolNow :: forall (t :: Bool). Int
+it'sABoolNow :: forall (t :: Bool). Proxy t -> Int
 it'sABoolNow = undefined
 
 class HasBoolKind t
@@ -45,7 +45,7 @@ it'sABoolLater = undefined
 -- We are content for it to fail now; see #18929
 -- If it starts to pass in some later universe, that's fine too
 g :: forall t a. Q (F (Tagged t a)) => Proxy t -> [a] -> _
-g _ x = it'sABoolNow @t + wob x
+g p x = it'sABoolNow p + wob x
 
 {- Notes about 'g'
    [G] Q (F (Tagged @Bool t a))

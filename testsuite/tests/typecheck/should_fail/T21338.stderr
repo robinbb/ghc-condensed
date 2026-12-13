@@ -4,7 +4,7 @@ T21338.hs:36:8: error: [GHC-95781]
     • In the expression: hmap undefined @flds
       In a case alternative: _ -> hmap undefined @flds
       In the expression:
-        case foo @a of
+        case foo @a p of
           Record np -> hmap id np
           _ -> hmap undefined @flds
 

@@ -227,6 +227,11 @@ packages:
     * are spelt Type, since this compiler no longer reads * as a kind.
     Later hunk: an unused pattern variable is an error in this compiler, so
     BifunctorSpec writes the pattern variables nothing uses as wildcards
+    Later hunk: an unused forall binder is an error in this compiler, so
+    BifunctorSpec loses the NotReallyUniversal and NotReallyUniversalFam
+    constructors, whose field type was a forall binding nothing, and their
+    fmap equations; the three project copies carry the same edit.
+
 - name: binary-tests
   version: 0.8.9.3
   tier: 1
@@ -1490,6 +1495,11 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: test/THSpec.hs writes Type
     for * in three kind signatures, since StarIsType is off
+    Later hunk: an unused forall binder is an error in this compiler, so
+    THSpec loses the NotReallyUniversal and NotReallyUniversalFam
+    constructors, whose field type was a forall binding nothing;
+    PureScript's 0.6.5 copy carries the same edit.
+
 - name: js-dgtable
   version: 0.5.2
   tier: 1
@@ -3084,6 +3094,11 @@ packages:
     Later hunk: an unused package is an error in this compiler, so the library loses bytestring, which no module of it imports; the test-suite 'weeder-test' loses containers, process, which no module of it imports
     Later hunk: an instance that leaves out a method is an error in this compiler, so the Num fixtures of the test suite, NumInstance and NumInstanceLiteral, define the methods they left undefined as error calls
     Later hunk: a record selector applied where it may fail is an error in this compiler, so Weeder's getClassNames takes the class of an instance binding through a \case with an error alternative
+    Later hunk: an unused forall binder is an error in this compiler, so the
+    Types fixture's numberUsage drops the forall its type never mentions,
+    and the Types expectation carries the position notRoot moved to when
+    the fixture's -Wno-unused-foralls pragma went.
+
 - name: wherefrom-compat
   version: 0.2.0.0
   tier: 1
@@ -3443,6 +3458,11 @@ packages:
     Later hunk: an unused pattern variable is an error in this compiler, so
     6 modules write the pattern variables nothing uses as wildcards; the
     purescript copy carries the same edit
+    Later hunk: an unused forall binder is an error in this compiler, so
+    the index of Basement.Sized.Block and of Basement.Sized.UVect drops the
+    i its type never mentions; PureScript's 0.0.16 copy carries the same
+    edit.
+
 - name: bimap
   version: 0.5.0
   tier: 2

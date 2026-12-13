@@ -1,0 +1,4 @@
+saks023.hs:5:18: error: [GHC-54180]
+    Unused quantified type variable ‘(x :: Type)’
+    In the standalone kind signature for ‘T’
+

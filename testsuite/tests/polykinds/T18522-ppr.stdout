@@ -1,1 +1,1 @@
-T :: forall {k}. forall (a :: k) -> ()
+T :: forall {k}. forall (a :: k) -> Proxy a

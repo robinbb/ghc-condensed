@@ -1,21 +1,4 @@
-T14618.hs:10:14: error: [GHC-91028]
-    • Couldn't match type ‘b’ with ‘forall (c :: k0). a’
-      Expected: a -> b
-        Actual: a -> forall (c :: k0). a
-      Cannot equate type variable ‘b’
-      with a type involving polytypes: forall (c :: k0). a
-      ‘b’ is a rigid type variable bound by
-        the type signature for:
-          safeCoerce :: forall a b. a -> b
-        at T14618.hs:9:1-20
-    • In the expression: f'
-      In an equation for ‘safeCoerce’:
-          safeCoerce
-            = f'
-            where
-                f :: d -> forall c. d
-                f x = x
-                f' = f
-    • Relevant bindings include
-        safeCoerce :: a -> b (bound at T14618.hs:10:1)
+T14618.hs:12:26: error: [GHC-54180]
+    Unused quantified type variable ‘c’
+    In the type signature for ‘f’
 

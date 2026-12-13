@@ -1,11 +1,3 @@
-T16702.hs:13:1: error: [GHC-92994]
-    • Unacceptable result type in foreign declaration:
-        Unexpected nested forall
-    • When checking declaration:
-        foreign import ccall safe "math.h pow" c_pow
-          :: CDouble
-             -> forall (a :: Type). CDouble -> forall (b :: Type). CDouble
-
 T16702.hs:18:1: error: [GHC-92994]
     • Unacceptable result type in foreign declaration:
         Unexpected nested forall

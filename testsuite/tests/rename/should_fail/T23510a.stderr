@@ -23,7 +23,7 @@ T23510a.hs:17:30: error: [GHC-16382] [-Wimplicit-rhs-quantification (in -Wdefaul
     The next version of GHC will reject this program, no longer implicitly quantify over ‘a’
     Suggested fix: Bind ‘a’ on the LHS of the type declaration
 
-T23510a.hs:19:67: error: [GHC-16382] [-Wimplicit-rhs-quantification (in -Wdefault), Werror=implicit-rhs-quantification]
+T23510a.hs:19:48: error: [GHC-16382] [-Wimplicit-rhs-quantification (in -Wdefault), Werror=implicit-rhs-quantification]
     The variable ‘v’ occurs free on the RHS of the type declaration
     The next version of GHC will reject this program, no longer implicitly quantify over ‘v’
     Suggested fix: Bind ‘v’ on the LHS of the type declaration

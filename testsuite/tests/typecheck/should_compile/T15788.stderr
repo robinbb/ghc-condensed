@@ -1,0 +1,4 @@
+T15788.hs:8:18: error: [GHC-54180]
+    Unused quantified type variable ‘k’
+    In the data type declaration for ‘A’
+

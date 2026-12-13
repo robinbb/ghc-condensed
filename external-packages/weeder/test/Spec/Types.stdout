@@ -1,1 +1,1 @@
-main: test/Spec/Types/Usages.hs:21:1: notRoot
+main: test/Spec/Types/Usages.hs:20:1: notRoot

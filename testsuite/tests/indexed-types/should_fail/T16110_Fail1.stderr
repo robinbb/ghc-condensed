@@ -10,15 +10,31 @@ T16110_Fail1.hs:10:32: error: [GHC-76037]
 T16110_Fail1.hs:10:34: error: [GHC-76037]
     Not in scope: type variable ‘b’
 
+T16110_Fail1.hs:13:15: error: [GHC-54180]
+    Unused quantified type variable ‘dup’
+    In the declaration for type synonym ‘T2’
+
 T16110_Fail1.hs:13:15: error: [GHC-10498]
     Conflicting definitions for ‘dup’
     Bound at: T16110_Fail1.hs:13:15-17
               T16110_Fail1.hs:13:19-21
               T16110_Fail1.hs:13:23-25
 
+T16110_Fail1.hs:13:19: error: [GHC-54180]
+    Unused quantified type variable ‘dup’
+    In the declaration for type synonym ‘T2’
+
+T16110_Fail1.hs:13:23: error: [GHC-54180]
+    Unused quantified type variable ‘dup’
+    In the declaration for type synonym ‘T2’
+
 T16110_Fail1.hs:16:21: error: [GHC-76037]
     Not in scope: type variable ‘a’
 
 T16110_Fail1.hs:19:21: error: [GHC-76037]
     Not in scope: type variable ‘k’
+
+T16110_Fail1.hs:19:24: error: [GHC-54180]
+    Unused quantified type variable ‘k’
+    In the declaration for type synonym ‘T4’
 

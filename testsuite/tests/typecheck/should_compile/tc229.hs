@@ -29,7 +29,7 @@ t_hPrefix :: HPrefix l => l -> ()
 t_hPrefix = undefined
 
 -- In ghc 6.6.1 this works...
-thr' :: (forall r. l -> a) -> a
+thr' :: (l -> a) -> a
 thr' f = f undefined
 thP4' = thr' t_hPrefix
 

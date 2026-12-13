@@ -77,7 +77,7 @@ RnFail055.hs-boot:31:1: error: [GHC-15843]
                    type T7 :: forall {k}. k -> Type
                    data T7 a = forall a2. T7 a2
         Boot file: type T7 :: Type -> Type
-                   data T7 a = forall {k} (b :: k). T7 a
+                   data T7 a = T7 a
       The types have different kinds.
     • In the data type declaration for ‘T7’
 

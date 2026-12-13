@@ -1,0 +1,12 @@
+T17705.hs:7:20: error: [GHC-54180]
+    Unused quantified type variable ‘(b :: a -> Type)’
+    In the standalone kind signature for ‘F’
+
+T17705.hs:10:28: error: [GHC-54180]
+    Unused quantified type variable ‘(b :: a -> Type)’
+    In the standalone kind signature for ‘G’
+
+T17705.hs:13:20: error: [GHC-54180]
+    Unused quantified type variable ‘(f :: a -> a -> Type)’
+    In the standalone kind signature for ‘H’
+

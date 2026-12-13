@@ -1,9 +1,4 @@
-T15795a.hs:8:3: error: [GHC-71451]
-    • Cannot generalise type; skolem ‘u’ would escape its scope
-      if I tried to quantify (cat10 :: u) in this type:
-        forall u (a :: u). F @u @cat10 a
-      (Indeed, I sometimes struggle even printing this correctly,
-       due to its ill-scoped nature.)
-    • In the definition of data constructor ‘Prod’
-      In the data type declaration for ‘F’
+T15795a.hs:7:18: error: [GHC-54180]
+    Unused quantified type variable ‘(cat1 :: ob1)’
+    In the data type declaration for ‘F’
 

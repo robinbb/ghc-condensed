@@ -1,5 +1,8 @@
-T23778.hs:9:1: error: [GHC-30337]
-    • The type variables ‘d’, ‘v’ are bound by a forall,
-      but do not appear in any of the LHS patterns of the family instance.
-    • In the data family instance declaration for ‘D’
+T23778.hs:9:22: error: [GHC-54180]
+    Unused quantified type variable ‘d’
+    In the data type declaration for ‘D’
+
+T23778.hs:9:26: error: [GHC-54180]
+    Unused quantified type variable ‘v’
+    In the data type declaration for ‘D’
 

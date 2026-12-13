@@ -58,6 +58,30 @@ T17594b.hs:25:9: error: [GHC-78249]
     Suggested fix:
       Perhaps you intended to use the ‘TypeAbstractions’ extension
 
+T17594b.hs:27:15: error: [GHC-54180]
+    Unused quantified type variable ‘a’
+    In the type signature for ‘id7’
+
+T17594b.hs:27:17: error: [GHC-54180]
+    Unused quantified type variable ‘b’
+    In the type signature for ‘id7’
+
+T17594b.hs:27:19: error: [GHC-54180]
+    Unused quantified type variable ‘c’
+    In the type signature for ‘id7’
+
+T17594b.hs:27:21: error: [GHC-54180]
+    Unused quantified type variable ‘d’
+    In the type signature for ‘id7’
+
+T17594b.hs:27:23: error: [GHC-54180]
+    Unused quantified type variable ‘e’
+    In the type signature for ‘id7’
+
+T17594b.hs:27:25: error: [GHC-54180]
+    Unused quantified type variable ‘f’
+    In the type signature for ‘id7’
+
 T17594b.hs:28:5: error: [GHC-78249]
     Illegal invisible type pattern: @_t1
     Suggested fix:

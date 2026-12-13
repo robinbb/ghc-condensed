@@ -12,8 +12,7 @@ T14040.hs:25:46: error: [GHC-46956]
         elimWeirdList :: forall (a :: Type)
                                 (wl :: WeirdList a)
                                 (p :: forall (x :: Type). x -> WeirdList x -> Type). Sing wl
-                                                                                     -> (forall (y :: Type).
-                                                                                         p _ WeirdNil)
+                                                                                     -> (p _ WeirdNil)
                                                                                         -> (forall (z :: Type)
                                                                                                    (x :: z)
                                                                                                    (xs :: WeirdList (WeirdList z)).
@@ -37,8 +36,7 @@ T14040.hs:26:27: error: [GHC-46956]
         elimWeirdList :: forall (a :: Type)
                                 (wl :: WeirdList a)
                                 (p :: forall (x :: Type). x -> WeirdList x -> Type). Sing wl
-                                                                                     -> (forall (y :: Type).
-                                                                                         p _ WeirdNil)
+                                                                                     -> (p _ WeirdNil)
                                                                                         -> (forall (z :: Type)
                                                                                                    (x :: z)
                                                                                                    (xs :: WeirdList (WeirdList z)).

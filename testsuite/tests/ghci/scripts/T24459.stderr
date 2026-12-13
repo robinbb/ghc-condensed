@@ -1,0 +1,116 @@
+T24459.hs:25:19: error: [GHC-54180]
+    Unused quantified type variable ‘a’
+    In the standalone kind signature for ‘T4’
+
+T24459.hs:29:19: error: [GHC-54180]
+    Unused quantified type variable ‘a’
+    In the standalone kind signature for ‘T5’
+
+T24459.hs:33:19: error: [GHC-54180]
+    Unused quantified type variable ‘k’
+    In the standalone kind signature for ‘T6’
+
+T24459.hs:37:19: error: [GHC-54180]
+    Unused quantified type variable ‘a’
+    In the standalone kind signature for ‘T7’
+
+T24459.hs:37:23: error: [GHC-54180]
+    Unused quantified type variable ‘c’
+    In the standalone kind signature for ‘T7’
+
+T24459.hs:37:38: error: [GHC-54180]
+    Unused quantified type variable ‘d’
+    In the standalone kind signature for ‘T7’
+
+T24459.hs:41:19: error: [GHC-54180]
+    Unused quantified type variable ‘(a :: Constraint)’
+    In the standalone kind signature for ‘T8’
+
+T24459.hs:45:19: error: [GHC-54180]
+    Unused quantified type variable ‘(a :: Type)’
+    In the standalone kind signature for ‘T9’
+
+T24459.hs:46:23: error: [GHC-54180]
+    Unused quantified type variable ‘(x :: a)’
+    In the declaration for type synonym ‘T9’
+
+T24459.hs:51:22: error: [GHC-54180]
+    Unused quantified type variable ‘(b :: Type)’
+    In the standalone kind signature for ‘TF1’
+
+T24459.hs:51:47: error: [GHC-54180]
+    Unused quantified type variable ‘(d :: Type)’
+    In the standalone kind signature for ‘TF1’
+
+T24459.hs:57:20: error: [GHC-54180]
+    Unused quantified type variable ‘(a :: Type)’
+    In the standalone kind signature for ‘TF2’
+
+T24459.hs:57:32: error: [GHC-54180]
+    Unused quantified type variable ‘(b :: Type)’
+    In the standalone kind signature for ‘TF2’
+
+T24459.hs:57:60: error: [GHC-54180]
+    Unused quantified type variable ‘(d :: Type)’
+    In the standalone kind signature for ‘TF2’
+
+T24459.hs:62:22: error: [GHC-54180]
+    Unused quantified type variable ‘(b :: Type)’
+    In the standalone kind signature for ‘DF1’
+
+T24459.hs:62:47: error: [GHC-54180]
+    Unused quantified type variable ‘(d :: Type)’
+    In the standalone kind signature for ‘DF1’
+
+T24459.hs:66:19: error: [GHC-54180]
+    Unused quantified type variable ‘(a :: Type)’
+    In the standalone kind signature for ‘C1’
+
+T24459.hs:66:31: error: [GHC-54180]
+    Unused quantified type variable ‘(b :: Type)’
+    In the standalone kind signature for ‘C1’
+
+T24459.hs:71:19: error: [GHC-54180]
+    Unused quantified type variable ‘(a :: Type)’
+    In the standalone kind signature for ‘C2’
+
+T24459.hs:71:31: error: [GHC-54180]
+    Unused quantified type variable ‘(b :: Type)’
+    In the standalone kind signature for ‘C2’
+
+T24459.hs:76:19: error: [GHC-54180]
+    Unused quantified type variable ‘x’
+    In the standalone kind signature for ‘C3’
+
+T24459.hs:80:19: error: [GHC-54180]
+    Unused quantified type variable ‘(a :: Type)’
+    In the standalone kind signature for ‘C4’
+
+T24459.hs:80:31: error: [GHC-54180]
+    Unused quantified type variable ‘(b :: Type)’
+    In the standalone kind signature for ‘C4’
+
+T24459.hs:86:19: error: [GHC-54180]
+    Unused quantified type variable ‘(a :: Type)’
+    In the standalone kind signature for ‘C5’
+
+T24459.hs:86:31: error: [GHC-54180]
+    Unused quantified type variable ‘(b :: Type)’
+    In the standalone kind signature for ‘C5’
+
+T24459.hs:90:19: error: [GHC-54180]
+    Unused quantified type variable ‘a’
+    In the standalone kind signature for ‘D1’
+
+T24459.hs:95:19: error: [GHC-54180]
+    Unused quantified type variable ‘a’
+    In the standalone kind signature for ‘D2’
+
+T24459.hs:95:21: error: [GHC-54180]
+    Unused quantified type variable ‘(b :: Type)’
+    In the standalone kind signature for ‘D2’
+
+T24459.hs:95:49: error: [GHC-54180]
+    Unused quantified type variable ‘d’
+    In the standalone kind signature for ‘D2’
+

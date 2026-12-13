@@ -1,3 +1,11 @@
+T22326_fail_nonlinear.hs:9:13: error: [GHC-54180]
+    Unused quantified type variable ‘(a :: Type)’
+    In the type signature for ‘f’
+
+T22326_fail_nonlinear.hs:9:25: error: [GHC-54180]
+    Unused quantified type variable ‘(b :: Type)’
+    In the type signature for ‘f’
+
 T22326_fail_nonlinear.hs:10:9: error: [GHC-10498]
     • Conflicting definitions for ‘_t’
       Bound at: T22326_fail_nonlinear.hs:10:9-10

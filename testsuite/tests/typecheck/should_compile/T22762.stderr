@@ -1,0 +1,4 @@
+T22762.hs:17:18: error: [GHC-54180]
+    Unused quantified type variable ‘(b :: Bool)’
+    In the standalone kind signature for ‘G’
+
