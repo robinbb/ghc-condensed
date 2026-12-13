@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**20 warning flags deleted.**
+**21 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -21,7 +21,7 @@ touched. The entries below are alphabetical. For each flag it gives:
   marked `Outdated` in `GHC.Types.Error.Codes`.
 - **Groups**: the warning groups that enabled the flag before its deletion,
   from `GHC.Driver.Flags` at the fork point, commit 3d326d7d28: `-Wdefault`
-  (on with no flag), `-W` (which `-Wextra` and `-Wall` include) or
+  (on with no flag), `-W` (which `-Wextra` and `-Wall` include), `-Wall` or
   `-Wunused-binds` (a group whose last member, `-Wunused-top-binds`, went
   on 2026-12-13, and the group with it).
 - **Files**: the files the removal commit edits, by area, the corpus apart.
@@ -441,6 +441,18 @@ A flag kept, with its default changed; the fields are as above, with
 - Notes: Use is transitive from the exports, instance bodies, rules and
   annotations; a method definition and a deriving clause use nothing. A
   generated parser's dead template bindings are deleted after generation.
+
+`-Whi-shadowing`
+
+- Deleted: 2026-12-13.
+- Now: Gone. The flag was deprecated at the fork point ("it is not used,
+  and was never implemented"): no check ran under it, so nothing changes
+  but the flag's recognition.
+- Codes: none; the flag controlled no diagnostic.
+- Groups: `-Wall`.
+- Files: compiler 2, docs 1; corpus 1 (`strip.rb`).
+- Lines: +0 −25, net −25.
+- Notes: No file of the tree, the testsuite or the corpus named the flag.
 
 ## Deleted warning categories
 

@@ -144,7 +144,6 @@ as ``-Wno-...`` for every individual warning in the group.
     .. hlist::
         :columns: 3
 
-        * :ghc-flag:`-Whi-shadowing`
         * :ghc-flag:`-Wmissing-pattern-synonym-signatures`
         * :ghc-flag:`-Wmissing-signatures`
         * :ghc-flag:`-Wname-shadowing`
@@ -950,25 +949,6 @@ exported by two ``module`` items, or by a ``module`` item and a ``T(..)``
 item, or as a class and as its associated type (``C(..), T(..)``), is
 still accepted, as GHC accepted it: see ``Note [Exporting duplicate
 declarations]`` in ``GHC.Tc.Gen.Export``.
-
-.. ghc-flag:: -Whi-shadowing
-    :shortdesc: *(deprecated)*
-        warn when a ``.hi`` file in the current directory shadows a library
-    :type: dynamic
-    :reverse: -Wno-hi-shadowing
-    :category:
-
-    :since: at least 5.04, deprecated
-
-    .. index::
-       single: shadowing; interface files
-
-    Causes the compiler to emit a warning when a module or interface
-    file in the current directory is shadowing one with the same module
-    name in a library or other directory.
-
-    This flag was not implemented correctly and is now deprecated.
-    It will be removed in a later version of GHC.
 
 .. ghc-flag:: -Widentities
     :shortdesc: warn about uses of Prelude numeric conversions that are probably

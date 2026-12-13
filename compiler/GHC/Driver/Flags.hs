@@ -867,7 +867,6 @@ data WarningFlag =
 -- See Note [Updating flag description in the User's Guide] in GHC.Driver.Session
      Opt_WarnDuplicateConstraints
    | Opt_WarnRedundantConstraints
-   | Opt_WarnHiShadows
    | Opt_WarnOverflowedLiterals
    | Opt_WarnEmptyEnumerations
    | Opt_WarnMissingImportList
@@ -980,7 +979,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnEmptyEnumerations                       -> "empty-enumerations" :| []
   Opt_WarnDuplicateConstraints                    -> "duplicate-constraints" :| []
   Opt_WarnRedundantConstraints                    -> "redundant-constraints" :| []
-  Opt_WarnHiShadows                               -> "hi-shadowing" :| []
   Opt_WarnImplicitKindVars                        -> "implicit-kind-vars" :| []
   Opt_WarnInlineRuleShadowing                     -> "inline-rule-shadowing" :| []
   Opt_WarnIdentities                              -> "identities" :| []
@@ -1214,7 +1212,6 @@ minusWallOpts
       [ Opt_WarnTypeDefaults,
         Opt_WarnNameShadowing,
         Opt_WarnMissingSignatures,
-        Opt_WarnHiShadows,
         Opt_WarnOrphans,
         Opt_WarnUnusedDoBind,
         Opt_WarnTrustworthySafe,
