@@ -2336,7 +2336,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnBadlyLevelledTypes ->
     warnSpec x ++
     subWarnSpec "badly-staged-types" x "it is renamed to -Wbadly-levelled-types"
-  Opt_WarnUnbangedStrictPatterns -> warnSpec x
   Opt_WarnDeferredTypeErrors -> warnSpec x
   Opt_WarnDeferredOutOfScopeVariables -> warnSpec x
   Opt_WarnDeprecatedFlags -> warnSpec x

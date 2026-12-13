@@ -802,16 +802,15 @@ Define a "strict bind" to be either an unlifted bind or a banged bind.
 The restrictions are:
   1. Strict binds may not be top-level. Checked in dsTopLHsBinds.
 
-  2. Unlifted binds must also be banged. (There is no trouble to compile an unbanged
-     unlifted bind, but an unbanged bind looks lazy, and we don't want users to be
-     surprised by the strictness of an unlifted bind.) Checked in first clause
-     of GHC.HsToCore.Expr.ds_val_bind.
-
-  3. Unlifted binds may not have polymorphism (#6078). (That is, no quantified type
+  2. Unlifted binds may not have polymorphism (#6078). (That is, no quantified type
      variables or constraints.) Checked in first clause
      of GHC.HsToCore.Expr.ds_val_bind.
 
-  4. Unlifted binds may not be recursive. Checked in second clause of ds_val_bind.
+  3. Unlifted binds may not be recursive. Checked in second clause of ds_val_bind.
+
+An unlifted bind need not be banged: it is matched strictly either way. GHC asked
+for the bang with -Wunbanged-strict-patterns (its restriction 2, checked in the
+first clause of ds_val_bind); this fork has neither the flag nor the check.
 
 Note [Desugaring new-form SPECIALISE pragmas]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -120,7 +120,6 @@ as ``-Wno-...`` for every individual warning in the group.
         :columns: 3
 
         * :ghc-flag:`-Wunused-binds`
-        * :ghc-flag:`-Wunbanged-strict-patterns`
 
 .. ghc-flag:: -Wextra
     :shortdesc: alias for :ghc-flag:`-W`
@@ -2086,19 +2085,6 @@ application goes with the binder.
     This flag passes ``-Wundef`` to the C pre-processor (if its being used)
     which causes the pre-processor to warn on uses of the `#if` directive on
     undefined identifiers.
-
-.. ghc-flag:: -Wunbanged-strict-patterns
-    :shortdesc: warn on pattern bind of unlifted variable that is neither bare
-        nor banged
-    :type: dynamic
-    :reverse: -Wno-unbanged-strict-patterns
-    :category:
-
-    :since: 8.2
-
-    This flag warns whenever you write a pattern that binds a variable whose
-    type is unlifted, and yet the pattern is not a bang pattern nor a bare variable.
-    See :ref:`glasgow-unboxed` for information about unlifted types.
 
 .. ghc-flag:: -Wmissing-home-modules
     :shortdesc: warn when encountering a home module imported, but not listed

@@ -33,7 +33,6 @@ module GHC.Hs.Pat (
         mkPrefixConPat, mkCharLitPat, mkNilPat,
 
         isSimplePat, isPatSyn,
-        looksLazyPatBind,
         isBangedLPat,
         gParPat, patNeedsParens, parenthesizePat,
         isIrrefutableHsPat,
@@ -54,7 +53,6 @@ import Language.Haskell.Syntax.Expr ( HsExpr )
 import {-# SOURCE #-} GHC.Hs.Expr (pprLExpr, pprUntypedSplice, HsUntypedSpliceResult(..))
 
 -- friends:
-import GHC.Hs.Binds
 import GHC.Hs.Lit
 import Language.Haskell.Syntax.Extension
 import GHC.Parser.Annotation
@@ -565,30 +563,6 @@ isBangedPat :: Pat (GhcPass p) -> Bool
 isBangedPat (ParPat _ p) = isBangedLPat p
 isBangedPat (BangPat {}) = True
 isBangedPat _            = False
-
-looksLazyPatBind :: HsBind GhcTc -> Bool
--- Returns True of anything *except*
---     a StrictHsBind (as above) or
---     a VarPat
--- In particular, returns True of a pattern binding with a compound pattern, like (I# x)
--- Looks through AbsBinds
-looksLazyPatBind (PatBind { pat_lhs = p })
-  = looksLazyLPat p
-looksLazyPatBind (XHsBindsLR (AbsBinds { abs_binds = binds }))
-  = any (looksLazyPatBind . unLoc) binds
-looksLazyPatBind _
-  = False
-
-looksLazyLPat :: LPat (GhcPass p) -> Bool
-looksLazyLPat = looksLazyPat . unLoc
-
-looksLazyPat :: Pat (GhcPass p) -> Bool
-looksLazyPat (ParPat _ p)  = looksLazyLPat p
-looksLazyPat (AsPat _ _ p) = looksLazyLPat p
-looksLazyPat (BangPat {})  = False
-looksLazyPat (VarPat {})   = False
-looksLazyPat (WildPat {})  = False
-looksLazyPat _             = True
 
 {-
 Note [-XStrict and irrefutability]

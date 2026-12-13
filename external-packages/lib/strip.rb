@@ -67,7 +67,7 @@ module Strip
                         duplicate-exports missing-fields
                         missing-methods incomplete-record-selectors
                         incomplete-record-updates unused-matches
-                        unused-foralls].freeze
+                        unused-foralls unbanged-strict-patterns].freeze
   REMOVED_WARNING_FLAG = /\s*-(?:W(?:no-|error=|warn=|no-error=)?|f(?:no-)?warn-)(?:#{REMOVED_WARNINGS.join('|')})\b/
 
 

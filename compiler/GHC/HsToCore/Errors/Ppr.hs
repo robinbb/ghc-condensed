@@ -204,11 +204,6 @@ instance Diagnostic DsMessage where
       -> mkSimpleDecorated (vcat msgs)
          where
            msgs = map (\g -> text "Putting these view expressions into the same case:" <+> (ppr g)) views
-    DsUnbangedStrictPatterns bind
-      -> mkSimpleDecorated $
-           hang (text "Pattern bindings containing unlifted types should use" $$
-                 text "an outermost bang pattern:")
-              2 (ppr bind)
     DsCannotMixPolyAndUnliftedBindings bind
       -> mkSimpleDecorated $
            hang (text "You can't mix polymorphic and unlifted bindings:")
@@ -262,7 +257,6 @@ instance Diagnostic DsMessage where
     DsLazyPatCantBindVarsOfUnliftedType{}       -> ErrorWithoutFlag
     DsNotYetHandledByTH{}                       -> ErrorWithoutFlag
     DsAggregatedViewExpressions{}               -> WarningWithoutFlag
-    DsUnbangedStrictPatterns{}                  -> WarningWithFlag Opt_WarnUnbangedStrictPatterns
     DsCannotMixPolyAndUnliftedBindings{}        -> ErrorWithoutFlag
     DsWrongDoBind{}                             -> WarningWithFlag Opt_WarnWrongDoBind
     DsUnusedDoBind{}                            -> WarningWithFlag Opt_WarnUnusedDoBind
@@ -297,7 +291,6 @@ instance Diagnostic DsMessage where
     DsLazyPatCantBindVarsOfUnliftedType{}       -> noHints
     DsNotYetHandledByTH{}                       -> noHints
     DsAggregatedViewExpressions{}               -> noHints
-    DsUnbangedStrictPatterns{}                  -> noHints
     DsCannotMixPolyAndUnliftedBindings{}        -> [SuggestAddTypeSignatures UnnamedBinding]
     DsWrongDoBind rhs _                         -> [SuggestBindToWildcard rhs]
     DsUnusedDoBind rhs _                        -> [SuggestBindToWildcard rhs]

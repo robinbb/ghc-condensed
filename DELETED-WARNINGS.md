@@ -1,20 +1,21 @@
 # Deleted warning flags
 
-**18 warning flags deleted.**
+**19 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
 flags: the flag disappears from the compiler in every spelling (`-W`,
 `-Wno-`, `-Werror=`, `-Wwarn=`, `-Wno-error=`, `-fwarn-` and `-fno-warn-`,
-all unrecognised afterwards), its diagnostic is hard-coded, and the tree,
-the testsuite and the external package corpus are made clean in the same
-commit, whose message is the detailed record of what the removal touched.
-The entries below are alphabetical. For each flag it gives:
+all unrecognised afterwards), its diagnostic is hard-coded or deleted, and
+the tree, the testsuite and the external package corpus are made clean in
+the same commit, whose message is the detailed record of what the removal
+touched. The entries below are alphabetical. For each flag it gives:
 
 - **Deleted**: the date of the removal.
 - **Now**: what the diagnostic is without the flag: an error with no flag,
   which stops the module under `-w` and `-Wwarn` too, or a warning no flag
-  controls where an error would not fail the build.
+  controls where an error would not fail the build, or gone, when the
+  diagnostic is deleted with the flag.
 - **Codes**: the diagnostic codes the flag controlled, with their
   constructors, and what became of each; a code retired with the flag is
   marked `Outdated` in `GHC.Types.Error.Codes`.
@@ -402,6 +403,21 @@ A flag kept, with its default changed; the fields are as above, with
 - Notes: Checked in `--make` and `-M` only (cabal components, Hadrian's
   dependency step), never one-shot. A re-export-only dependency is imported
   empty, a macro-only one resolved; only three testsuite fixtures opt out.
+
+`-Wunbanged-strict-patterns`
+
+- Deleted: 2026-12-12.
+- Now: Gone. A local pattern binding that binds an unlifted variable without
+  an outermost bang (`let I# y = x`) is accepted silently and matched
+  strictly, as every such binding always was; nothing asks for the `!`.
+- Codes: GHC-21030, `DsUnbangedStrictPatterns`, retired (`Outdated`).
+- Groups: `-W`.
+- Files: compiler 8, docs 3, testsuite 11, CLAUDE.md; corpus 1
+  (`strip.rb`).
+- Lines: +39 −189, net −150.
+- Notes: `looksLazyPatBind` and Pat.hs's import of GHC.Hs.Binds went with
+  the check; the unlifted clause of `ds_val_bind` is unchanged. A mandatory
+  `~` on lazy pattern bindings was considered, not done.
 
 ## Deleted warning categories
 

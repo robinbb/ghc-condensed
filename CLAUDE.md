@@ -593,6 +593,21 @@ one module is grepped for in its siblings before the run, and weeder's
 golden output, which carries the line of a fixture declaration that a
 stripped pragma moved.
 
+`-Wunbanged-strict-patterns` is deleted outright (2026-12-12), its
+diagnostic (GHC-21030) and check with it, and nothing replaces them: a local
+pattern binding that binds an unlifted variable without an outermost bang
+(`let I# y = x`) is accepted silently and matched strictly, as it always
+was, since no thunk has an unlifted type (the unlifted-binding clause of
+`ds_val_bind` in GHC.HsToCore.Expr; `looksLazyPatBind` went with the check,
+and Pat.hs's import of GHC.Hs.Binds, its last use). The flag asked for a `!`
+that changed nothing, so it is not an error: the fix would have been a bang
+at every site (zero in the library build, five testsuite expectations). The
+alternative it raised, a mandatory `~` on lazy pattern bindings, pays only
+if an unannotated pattern binding becomes strict (`Strict`'s rule for
+pattern bindings, in `decideBangHood`), a runtime semantic change no scan
+can verify; the tree and corpus hold about 11,000 unannotated tuple pattern
+bindings and 66 with a `~`. Not done.
+
 Inaccessible code is an error with no flag as well: a pattern match whose
 constructor brings a contradiction into scope, or an equation of a closed
 type family that earlier equations overlap, stops the module, under `-w`

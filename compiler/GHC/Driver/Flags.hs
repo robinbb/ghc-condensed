@@ -915,7 +915,6 @@ data WarningFlag =
    | Opt_WarnMissingPatternSynonymSignatures         -- ^ @since 8.0
    | Opt_WarnSimplifiableClassConstraints            -- ^ @since 8.2
    | Opt_WarnCPPUndef                                -- ^ @since 8.2
-   | Opt_WarnUnbangedStrictPatterns                  -- ^ @since 8.2
    | Opt_WarnMissingHomeModules                      -- ^ @since 8.2
    | Opt_WarnPartialFields                           -- ^ @since 8.4
    | Opt_WarnMissingExportList
@@ -974,7 +973,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnAutoOrphans                             -> "auto-orphans" :| []
   Opt_WarnTermVariableCapture                     -> "term-variable-capture" :| []
   Opt_WarnCPPUndef                                -> "cpp-undef" :| []
-  Opt_WarnUnbangedStrictPatterns                  -> "unbanged-strict-patterns" :| []
   Opt_WarnDeferredTypeErrors                      -> "deferred-type-errors" :| []
   Opt_WarnDeferredOutOfScopeVariables             -> "deferred-out-of-scope-variables" :| []
   Opt_WarnDeprecatedFlags                         -> "deprecated-flags" :| []
@@ -1215,9 +1213,7 @@ standardFatalWarnings -- see Note [Documenting warning flags]
 minusWOpts :: [WarningFlag]
 minusWOpts
     = standardWarnings ++
-      [ Opt_WarnUnusedTopBinds,
-        Opt_WarnUnbangedStrictPatterns
-      ]
+      [ Opt_WarnUnusedTopBinds ]
 
 -- | Things you get with @-Wall@.
 minusWallOpts :: [WarningFlag]

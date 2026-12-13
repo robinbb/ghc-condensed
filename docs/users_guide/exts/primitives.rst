@@ -121,9 +121,8 @@ There are some restrictions on the use of primitive types:
    binding.
 
 -  You may bind unboxed variables in a (non-recursive, non-top-level)
-   pattern binding, but you must make any such pattern-match strict.
-   (Failing to do so emits a warning :ghc-flag:`-Wunbanged-strict-patterns`.)
-   For example, rather than:
+   pattern binding; any such pattern-match is strict, whether or not you
+   write a bang. For example, in
 
    ::
 
@@ -131,15 +130,10 @@ There are some restrictions on the use of primitive types:
 
          f x = let (Foo a b, w) = ..rhs.. in ..body..
 
-   you must write:
-
-   ::
-
-         data Foo = Foo Int Int#
-
-         f x = let !(Foo a b, w) = ..rhs.. in ..body..
-
-   since ``b`` has type ``Int#``.  See :ref:`recursive-and-polymorphic-let-bindings`.
+   ``..rhs..`` is evaluated and matched against ``(Foo a b, w)`` before
+   ``..body..``, since ``b`` has type ``Int#``; writing
+   ``let !(Foo a b, w) = ..rhs..`` says the same thing explicitly. See
+   :ref:`recursive-and-polymorphic-let-bindings`.
 
 .. _unboxed-tuples:
 

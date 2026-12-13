@@ -143,17 +143,10 @@ ds_val_bind _ (NonRecursive, hsbinds) body
             -- not mix with an unlifted binding for 'y'.  You should
             -- use a bang pattern.  #6078.
 
-    else do { when (looksLazyPatBind bind) $
-              diagnosticDs (DsUnbangedStrictPatterns bind)
-        -- Complain about a binding that looks lazy
-        --    e.g.    let I# y = x in ...
-        -- Remember, in checkStrictBinds we are going to do strict
-        -- matching, so (for software engineering reasons) we insist
-        -- that the strictness is manifest on each binding
-        -- However, lone (unboxed) variables are ok
-
-
-            ; dsUnliftedBind bind body }
+    else dsUnliftedBind bind body
+        -- An unbanged binding that looks lazy, e.g. let I# y = x in ...,
+        -- is matched strictly like a banged one, and nothing reports it:
+        -- this fork has no -Wunbanged-strict-patterns.
   where
     is_polymorphic (XHsBindsLR (AbsBinds { abs_tvs = tvs, abs_ev_vars = evs }))
                      = not (null tvs && null evs)

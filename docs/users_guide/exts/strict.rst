@@ -468,11 +468,9 @@ Replace the "Translation" there with the following one.  Given
     The result of this transformation is ill-scoped if any of the binders
     ``x1...xn`` appears in ``e``; hence the restriction to non-recursive pattern bindings.
 
-    Exactly the same transformation applies to a non-recursive lazy pattern binding
-    (i.e. one lacking a top-level ``!``) that binds any unlifted variables; but
-    such a binding emits a warning :ghc-flag:`-Wunbanged-strict-patterns`. The
-    warning encourages the programmer to make visible the fact that this binding
-    is necessarily strict.
+    Exactly the same transformation applies to a non-recursive pattern binding
+    lacking a top-level ``!`` that binds any unlifted variables: such a binding
+    is necessarily strict, and nothing asks for the bang to be written.
 
 The result will be a (possibly) recursive set of bindings, binding
 only simple variables on the left hand side. (One could go one step

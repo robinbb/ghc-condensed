@@ -141,8 +141,6 @@ data DsMessage
 
   | DsAggregatedViewExpressions [[LHsExpr GhcTc]]
 
-  | DsUnbangedStrictPatterns !(HsBindLR GhcTc GhcTc)
-
   | DsCannotMixPolyAndUnliftedBindings !(HsBindLR GhcTc GhcTc)
 
   | DsWrongDoBind !(LHsExpr GhcTc) !Type

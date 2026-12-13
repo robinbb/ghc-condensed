@@ -1,7 +1,8 @@
 -- trac #2806
+-- The fail1 to fail9 bindings of unlifted variables lack an outermost bang;
+-- they are matched strictly all the same, and nothing reports them.
 
 {-# LANGUAGE MagicHash, UnboxedTuples, BangPatterns #-}
-{-# OPTIONS_GHC -Wunbanged-strict-patterns #-}
 
 module Foo where
 

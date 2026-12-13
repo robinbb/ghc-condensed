@@ -1,6 +1,6 @@
 {-# LANGUAGE BangPatterns, TypeApplications, UnboxedTuples, MagicHash,
              UnboxedSums #-}
-{-# OPTIONS_GHC -Wno-unused-binds -Wno-unbanged-strict-patterns #-}
+{-# OPTIONS_GHC -Wno-unused-binds #-}
 
 module Main where
 
