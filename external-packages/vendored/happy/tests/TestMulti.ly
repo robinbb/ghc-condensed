@@ -15,17 +15,17 @@ The parser will be of type [Token] -> ?, where ? is determined by the
 production rules.  Now we declare all the possible tokens:
 
 > %token 
->	let		{ TokenLet }
->	in		{ TokenIn }
->	int		{ TokenInt $$ }
->	var		{ TokenVar $$ }
->	'='		{ TokenEq }
->	'+'		{ TokenPlus }
->	'-'		{ TokenMinus }
->	'*'		{ TokenTimes }
->	'/'		{ TokenDiv }
->	'('		{ TokenOB }
->	')'		{ TokenCB }
+>       let             { TokenLet }
+>       in              { TokenIn }
+>       int             { TokenInt $$ }
+>       var             { TokenVar $$ }
+>       '='             { TokenEq }
+>       '+'             { TokenPlus }
+>       '-'             { TokenMinus }
+>       '*'             { TokenTimes }
+>       '/'             { TokenDiv }
+>       '('             { TokenOB }
+>       ')'             { TokenCB }
 
 The *new* system.
 
@@ -54,23 +54,23 @@ Like yacc, we include %% here, for no real reason.
 Now we have the production rules.
 
 > Exp :: { Exp }
-> Exp : let var '=' Exp in Exp	{ Let $2 $4 $6 }
->     | Exp1			{ Exp1 $1 }
+> Exp : let var '=' Exp in Exp  { Let $2 $4 $6 }
+>     | Exp1                    { Exp1 $1 }
 > 
 > Exp1 :: { Exp1 }
-> Exp1 : Exp1 '+' Term		{ Plus $1 $3 }
->      | Exp1 '-' Term		{ Minus $1 $3 }
->      | Term			{ Term $1 }
+> Exp1 : Exp1 '+' Term          { Plus $1 $3 }
+>      | Exp1 '-' Term          { Minus $1 $3 }
+>      | Term                   { Term $1 }
 > 
 > Term :: { Term }
-> Term : Term '*' Factor	{ Times $1 $3 }
->      | Term '/' Factor	{ Div $1 $3 }
->      | Factor			{ Factor $1 }
+> Term : Term '*' Factor        { Times $1 $3 }
+>      | Term '/' Factor        { Div $1 $3 }
+>      | Factor                 { Factor $1 }
 > 
 > Factor :: { Factor }
-> Factor : int			{ Int $1 }
-> 	 | var			{ Var $1 }
-> 	 | '(' Exp ')'		{ Brack $2 }
+> Factor : int                  { Int $1 }
+>        | var                  { Var $1 }
+>        | '(' Exp ')'          { Brack $2 }
 
 We are simply returning the parsed data structure !
 Now we need some extra code, to support this parser,
@@ -94,26 +94,26 @@ Now we declare the datastructure that we are parsing.
 The datastructure for the tokens...
 
 > data Token
->	= TokenLet
->	| TokenIn
->	| TokenInt Int
->	| TokenVar String
->	| TokenEq
->	| TokenPlus
->	| TokenMinus
->	| TokenTimes
->	| TokenDiv
->	| TokenOB
->	| TokenCB
+>       = TokenLet
+>       | TokenIn
+>       | TokenInt Int
+>       | TokenVar String
+>       | TokenEq
+>       | TokenPlus
+>       | TokenMinus
+>       | TokenTimes
+>       | TokenDiv
+>       | TokenOB
+>       | TokenCB
 
 .. and a simple lexer that returns this datastructure.
 
 > lexer :: String -> [Token]
 > lexer [] = []
 > lexer (c:cs) 
->	| isSpace c = lexer cs
-> 	| isAlpha c = lexVar (c:cs)
->	| isDigit c = lexNum (c:cs)
+>       | isSpace c = lexer cs
+>       | isAlpha c = lexVar (c:cs)
+>       | isDigit c = lexNum (c:cs)
 > lexer ('=':cs) = TokenEq : lexer cs
 > lexer ('+':cs) = TokenPlus : lexer cs
 > lexer ('-':cs) = TokenMinus : lexer cs
@@ -123,13 +123,13 @@ The datastructure for the tokens...
 > lexer (')':cs) = TokenCB : lexer cs
 
 > lexNum cs = TokenInt (read num) : lexer rest
->	where (num,rest) = span isDigit cs
+>       where (num,rest) = span isDigit cs
 
 > lexVar cs =
 >    case span isAlpha cs of
->	("let",rest) -> TokenLet : lexer rest
->	("in",rest)  -> TokenIn : lexer rest
->	(var,rest)   -> TokenVar var : lexer rest
+>       ("let",rest) -> TokenLet : lexer rest
+>       ("in",rest)  -> TokenIn : lexer rest
+>       (var,rest)   -> TokenVar var : lexer rest
 
 To run the program, call this in gofer, or use some code
 to print it.
@@ -143,17 +143,17 @@ to print it.
 Here we test our parser.
 
 > main = case runCalcExp "1 + 2 + 3" of {
->	(Exp1 (Plus (Plus (Term (Factor (Int 1))) (Factor (Int 2))) (Factor (Int 3))))  ->
-> 	case runCalcExp "1 * 2 + 3" of {
->	(Exp1 (Plus (Term (Times (Factor (Int 1)) (Int 2))) (Factor (Int 3)))) ->
->	case runCalcExp "1 + 2 * 3" of {
->	(Exp1 (Plus (Term (Factor (Int 1))) (Times (Factor (Int 2)) (Int 3)))) ->
->	case runCalcExp "let x = 2 in x * (x - 2)" of {
->	(Let "x" (Exp1 (Term (Factor (Int 2)))) (Exp1 (Term (Times (Factor (Var "x")) (Brack (Exp1 (Minus (Term (Factor (Var "x"))) (Factor (Int 2))))))))) -> 
+>       (Exp1 (Plus (Plus (Term (Factor (Int 1))) (Factor (Int 2))) (Factor (Int 3))))  ->
+>       case runCalcExp "1 * 2 + 3" of {
+>       (Exp1 (Plus (Term (Times (Factor (Int 1)) (Int 2))) (Factor (Int 3)))) ->
+>       case runCalcExp "1 + 2 * 3" of {
+>       (Exp1 (Plus (Term (Factor (Int 1))) (Times (Factor (Int 2)) (Int 3)))) ->
+>       case runCalcExp "let x = 2 in x * (x - 2)" of {
+>       (Let "x" (Exp1 (Term (Factor (Int 2)))) (Exp1 (Term (Times (Factor (Var "x")) (Brack (Exp1 (Minus (Term (Factor (Var "x"))) (Factor (Int 2))))))))) -> 
 > 
->	case runCalcTerm "2 * (3 + 1)" of {
->	(Times (Factor (Int 2)) (Brack (Exp1 (Plus (Term (Factor (Int 3))) (Factor (Int 1)))))) -> print "Test works\n"; 
->	_ -> quit } ; _ -> quit } ; _ -> quit } ; _ -> quit }  ; _ -> quit } 
+>       case runCalcTerm "2 * (3 + 1)" of {
+>       (Times (Factor (Int 2)) (Brack (Exp1 (Plus (Term (Factor (Int 3))) (Factor (Int 1)))))) -> print "Test works\n"; 
+>       _ -> quit } ; _ -> quit } ; _ -> quit } ; _ -> quit }  ; _ -> quit } 
 > quit = print "Test failed\n"
 
 > }

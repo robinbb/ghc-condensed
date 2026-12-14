@@ -16,9 +16,9 @@ import Control.Concurrent.STM
 import qualified Data.Map as M
 
 data ScanInfo = ScanInfo
-	{ scanPriority :: Float
-	, fullScan :: Bool
-	}
+        { scanPriority :: Float
+        , fullScan :: Bool
+        }
 
 type ScanRemoteMap = TMVar (M.Map Remote ScanInfo)
 

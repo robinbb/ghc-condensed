@@ -8,13 +8,13 @@
 {-# LANGUAGE CPP #-}
 
 module Utility.ThreadScheduler (
-	SecondsDelay(..),
-	MicrosecondsDelay,
-	runEvery,
-	threadDelaySeconds,
-	waitForTermination,
-	oneSecond,
-	unboundDelay,
+        SecondsDelay(..),
+        MicrosecondsDelay,
+        runEvery,
+        threadDelaySeconds,
+        waitForTermination,
+        oneSecond,
+        unboundDelay,
 ) where
 
 import Prelude (fromInteger)
@@ -41,7 +41,7 @@ import System.Posix.Terminal
 #endif
 
 newtype SecondsDelay = SecondsDelay { fromSecondsDelay :: Int }
-	deriving (Eq, Ord, Show)
+        deriving (Eq, Ord, Show)
 
 type MicrosecondsDelay = Integer
 
@@ -49,8 +49,8 @@ type MicrosecondsDelay = Integer
  - of seconds in between. -}
 runEvery :: SecondsDelay -> IO a -> IO a
 runEvery n a = forever $ do
-	threadDelaySeconds n
-	a
+        threadDelaySeconds n
+        a
 
 threadDelaySeconds :: SecondsDelay -> IO ()
 threadDelaySeconds (SecondsDelay n) = unboundDelay (fromIntegral n * oneSecond)
@@ -63,15 +63,15 @@ unboundDelay = Unbounded.delay
 waitForTermination :: IO ()
 waitForTermination = do
 #ifdef mingw32_HOST_OS
-	forever $ threadDelaySeconds (SecondsDelay 6000)
+        forever $ threadDelaySeconds (SecondsDelay 6000)
 #else
-	lock <- newEmptyMVar
-	let check sig = void $
-		installHandler sig (CatchOnce $ putMVar lock ()) Nothing
-	check softwareTermination
-	whenM (queryTerminal stdInput) $
-		check keyboardSignal
-	takeMVar lock
+        lock <- newEmptyMVar
+        let check sig = void $
+                installHandler sig (CatchOnce $ putMVar lock ()) Nothing
+        check softwareTermination
+        whenM (queryTerminal stdInput) $
+                check keyboardSignal
+        takeMVar lock
 #endif
 
 oneSecond :: MicrosecondsDelay

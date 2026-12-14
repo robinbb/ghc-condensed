@@ -39,10 +39,10 @@ Does the Set include the $\epsilon$ symbol ?
 
 > mkFirst :: Grammar -> [Name] -> Set Name
 > mkFirst (Grammar { first_term = fst_term
->		   , lookupProdNo = prodNo
->		   , lookupProdsOfName = prodsOfName
->		   , non_terminals = nts
->		   })
+>                  , lookupProdNo = prodNo
+>                  , lookupProdsOfName = prodsOfName
+>                  , non_terminals = nts
+>                  })
 >       = joinSymSets (\ h -> case lookup h env of
 >                               Nothing -> Set.singleton h
 >                               Just ix -> ix)
@@ -51,19 +51,19 @@ Does the Set include the $\epsilon$ symbol ?
 >               [ (name,Set.empty) | name <- nts ]
 
 > getNext fst_term prodNo prodsOfName env =
->		[ (nm, next nm) | (nm,_) <- env ]
+>               [ (nm, next nm) | (nm,_) <- env ]
 >    where
->    	fn t | t == errorTok || t >= fst_term = Set.singleton t
->    	fn x = case lookup x env of
->           	        Just t -> t
+>       fn t | t == errorTok || t >= fst_term = Set.singleton t
+>       fn x = case lookup x env of
+>                       Just t -> t
 >                       Nothing -> error "attempted FIRST(e) :-("
 
-> 	next :: Name -> Set Name
-> 	next t | t >= fst_term = Set.singleton t
-> 	next n =
->       	foldb Set.union
->               	[ joinSymSets fn (snd4 (prodNo rl)) |
->				rl <- prodsOfName n ]
+>       next :: Name -> Set Name
+>       next t | t >= fst_term = Set.singleton t
+>       next n =
+>               foldb Set.union
+>                       [ joinSymSets fn (snd4 (prodNo rl)) |
+>                               rl <- prodsOfName n ]
 
 My little hack
 

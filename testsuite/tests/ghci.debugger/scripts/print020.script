@@ -1,4 +1,3 @@
-:set -Wno-tabs
 :l HappyTest.hs
 :break lexer
 main

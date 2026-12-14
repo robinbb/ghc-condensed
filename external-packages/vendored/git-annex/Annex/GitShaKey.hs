@@ -31,16 +31,16 @@ import qualified Data.ByteString.Short as S (fromShort, toShort)
 -- only checksum the content.
 gitShaKey :: Git.Sha -> Key
 gitShaKey (Git.Ref s) = mkKey $ \kd -> kd
-	{ keyName = S.toShort s
-	, keyVariety = OtherKey "GIT"
-	}
+        { keyName = S.toShort s
+        , keyVariety = OtherKey "GIT"
+        }
 
 -- Reverse of gitShaKey
 keyGitSha :: Key -> Maybe Git.Sha
 keyGitSha k
-	| fromKey keyVariety k == OtherKey "GIT" =
-		Just (Git.Ref (S.fromShort (fromKey keyName k)))
-	| otherwise = Nothing
+        | fromKey keyVariety k == OtherKey "GIT" =
+                Just (Git.Ref (S.fromShort (fromKey keyName k)))
+        | otherwise = Nothing
 
 -- Is a key storing a git sha, and not used for an annexed file?
 isGitShaKey :: Key -> Bool

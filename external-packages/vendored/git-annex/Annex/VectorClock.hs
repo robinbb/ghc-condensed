@@ -11,8 +11,8 @@
  -}
 
 module Annex.VectorClock (
-	module Annex.VectorClock,
-	module Types.VectorClock,
+        module Annex.VectorClock,
+        module Types.VectorClock,
 ) where
 
 import Prelude (fromInteger)
@@ -55,16 +55,16 @@ currentVectorClock = liftIO =<< Annex.getState Annex.getvectorclock
 reuseVectorClockWhile :: Annex a -> Annex a
 reuseVectorClockWhile = bracket setup cleanup . const
   where
-	setup = do
-		origget <- Annex.getState Annex.getvectorclock
-		vc <- liftIO origget
-		use (pure vc)
-		return origget
+        setup = do
+                origget <- Annex.getState Annex.getvectorclock
+                vc <- liftIO origget
+                use (pure vc)
+                return origget
 
-	cleanup origget = use origget
+        cleanup origget = use origget
 
-	use vc = Annex.changeState $ \s ->
-		s { Annex.getvectorclock = vc }
+        use vc = Annex.changeState $ \s ->
+                s { Annex.getvectorclock = vc }
 
 -- Convert a candidate vector clock in to the final one to use,
 -- advancing it if necessary when necessary to get ahead of a previously
@@ -72,12 +72,12 @@ reuseVectorClockWhile = bracket setup cleanup . const
 advanceVectorClock :: CandidateVectorClock -> [VectorClock] -> VectorClock
 advanceVectorClock (CandidateVectorClock c) [] = VectorClock c
 advanceVectorClock (CandidateVectorClock c) prevs
-	| prev >= VectorClock c = case prev of
-		VectorClock v -> VectorClock (v + 1)
-		Unknown -> VectorClock c
-	| otherwise = VectorClock c
+        | prev >= VectorClock c = case prev of
+                VectorClock v -> VectorClock (v + 1)
+                Unknown -> VectorClock c
+        | otherwise = VectorClock c
   where
-	prev = maximum prevs
+        prev = maximum prevs
 
 formatVectorClock :: VectorClock -> String
 formatVectorClock Unknown = "0"

@@ -5,7 +5,6 @@
  - License: BSD-2-clause
  -}
 
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.Monad where
 
@@ -17,8 +16,8 @@ import Control.Monad (Monad(return))
 {- if with a monadic conditional. -}
 ifM :: Monad m => m Bool -> (m a, m a) -> m a
 ifM cond (thenclause, elseclause) = do
-	c <- cond
-	if c then thenclause else elseclause
+        c <- cond
+        if c then thenclause else elseclause
 
 {- do nothing -}
 noop :: Monad m => m ()

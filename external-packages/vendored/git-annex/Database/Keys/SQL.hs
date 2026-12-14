@@ -80,87 +80,87 @@ newtype WriteHandle = WriteHandle H.DbQueue
 queueDb :: SqlPersistM () -> WriteHandle -> IO ()
 queueDb a (WriteHandle h) = H.queueDb h checkcommit a
   where
-	-- commit queue after 10000 changes
-	checkcommit sz _lastcommittime = pure (sz > 10000)
+        -- commit queue after 10000 changes
+        checkcommit sz _lastcommittime = pure (sz > 10000)
 
 -- Insert the associated file.
 -- When the file was associated with a different key before,
 -- update it to the new key.
 addAssociatedFile :: Key -> TopFilePath -> WriteHandle -> IO ()
 addAssociatedFile k f = queueDb $
-	void $ upsertBy
-		(FileKeyIndex af k)
-		(Associated k af)
-		[AssociatedFile =. af, AssociatedKey =. k]
+        void $ upsertBy
+                (FileKeyIndex af k)
+                (Associated k af)
+                [AssociatedFile =. af, AssociatedKey =. k]
   where
-	af = SByteString (fromOsPath (getTopFilePath f))
+        af = SByteString (fromOsPath (getTopFilePath f))
 
 -- Faster than addAssociatedFile, but only safe to use when the file
 -- was not associated with a different key before, as it does not delete
 -- any old key.
 newAssociatedFile :: Key -> TopFilePath -> WriteHandle -> IO ()
 newAssociatedFile k f = queueDb $
-	insert_ $ Associated k af
+        insert_ $ Associated k af
   where
-	af = SByteString (fromOsPath (getTopFilePath f))
+        af = SByteString (fromOsPath (getTopFilePath f))
 
 {- Note that the files returned were once associated with the key, but
  - some of them may not be any longer. -}
 getAssociatedFiles :: Key -> ReadHandle -> IO [TopFilePath]
 getAssociatedFiles k = readDb $ do
-	l <- selectList [AssociatedKey ==. k] []
-	return $ map (asTopFilePath . toOsPath . (\(SByteString f) -> f) . associatedFile . entityVal) l
+        l <- selectList [AssociatedKey ==. k] []
+        return $ map (asTopFilePath . toOsPath . (\(SByteString f) -> f) . associatedFile . entityVal) l
 
 {- Gets any keys that are on record as having a particular associated file.
  - (Should be one or none.) -}
 getAssociatedKey :: TopFilePath -> ReadHandle -> IO [Key]
 getAssociatedKey f = readDb $ do
-	l <- selectList [AssociatedFile ==. af] []
-	return $ map (associatedKey . entityVal) l
+        l <- selectList [AssociatedFile ==. af] []
+        return $ map (associatedKey . entityVal) l
   where
-	af = SByteString (fromOsPath (getTopFilePath f))
+        af = SByteString (fromOsPath (getTopFilePath f))
 
 removeAssociatedFile :: Key -> TopFilePath -> WriteHandle -> IO ()
 removeAssociatedFile k f = queueDb $
-	deleteWhere [AssociatedKey ==. k, AssociatedFile ==. af]
+        deleteWhere [AssociatedKey ==. k, AssociatedFile ==. af]
   where
-	af = SByteString (fromOsPath (getTopFilePath f))
+        af = SByteString (fromOsPath (getTopFilePath f))
 
 addInodeCaches :: Key -> [InodeCache] -> WriteHandle -> IO ()
 addInodeCaches k is = queueDb $
-	forM_ is $ \i -> insertUnique_ $ Content k i 
-		(inodeCacheToFileSize i)
-		(inodeCacheToEpochTime i)
+        forM_ is $ \i -> insertUnique_ $ Content k i 
+                (inodeCacheToFileSize i)
+                (inodeCacheToEpochTime i)
 
 {- A key may have multiple InodeCaches; one for the annex object, and one
  - for each pointer file that is a copy of it. -}
 getInodeCaches :: Key -> ReadHandle -> IO [InodeCache]
 getInodeCaches k = readDb $ do
-	l <- selectList [ContentKey ==. k] []
-	return $ map (contentInodecache . entityVal) l
+        l <- selectList [ContentKey ==. k] []
+        return $ map (contentInodecache . entityVal) l
 
 removeInodeCaches :: Key -> WriteHandle -> IO ()
 removeInodeCaches k = queueDb $
-	deleteWhere [ContentKey ==. k]
+        deleteWhere [ContentKey ==. k]
 
 removeInodeCache :: InodeCache -> WriteHandle -> IO ()
 removeInodeCache i = queueDb $ deleteWhere
-	[ ContentInodecache ==. i
-	]
+        [ ContentInodecache ==. i
+        ]
 
 {- Check if the inode is known to be used for an annexed file. -}
 isInodeKnown :: InodeCache -> SentinalStatus -> ReadHandle -> IO Bool
 isInodeKnown i s = readDb (isJust <$> selectFirst q [])
   where
-	q 
-		| sentinalInodesChanged s =
-			-- Note that this select is intentionally not
-			-- indexed. Normally, the inodes have not changed,
-			-- and it would be unnecessary work to maintain
-			-- indexes for the unusual case.
-			[ ContentFilesize ==. inodeCacheToFileSize i
-			, ContentMtime >=. tmin
-			, ContentMtime <=. tmax
-			]
-		| otherwise = [ContentInodecache ==. i]
-	(tmin, tmax) = inodeCacheEpochTimeRange i
+        q 
+                | sentinalInodesChanged s =
+                        -- Note that this select is intentionally not
+                        -- indexed. Normally, the inodes have not changed,
+                        -- and it would be unnecessary work to maintain
+                        -- indexes for the unusual case.
+                        [ ContentFilesize ==. inodeCacheToFileSize i
+                        , ContentMtime >=. tmin
+                        , ContentMtime <=. tmax
+                        ]
+                | otherwise = [ContentInodecache ==. i]
+        (tmin, tmax) = inodeCacheEpochTimeRange i

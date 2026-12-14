@@ -67,16 +67,16 @@ maxE XWin _ = XWin
 maxE _ XWin = XWin
 maxE b OWin = b
 maxE OWin b = b
-maxE a@(Score x) b@(Score y) 	| x>y = a
-			 	| otherwise = b
+maxE a@(Score x) b@(Score y)    | x>y = a
+                                | otherwise = b
 
 minE :: Evaluation -> Evaluation -> Evaluation
 minE OWin _ = OWin
 minE _ OWin = OWin
 minE b XWin = b
 minE XWin b = b
-minE a@(Score x) b@(Score y) 	| x<y = a
-				| otherwise = b
+minE a@(Score x) b@(Score y)    | x<y = a
+                                | otherwise = b
 
 eval n | n  == boardDim = XWin
        | -n == boardDim = OWin

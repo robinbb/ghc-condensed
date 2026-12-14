@@ -217,7 +217,7 @@ instance Read BasicNumber where
                     then map int2BasNum (readsPrec p int)
                     else map rat2BasNum (readsPrec p s)
                     where
-		      (int, frac) = span (\c -> c /= '.') s
+                      (int, frac) = span (\c -> c /= '.') s
 
                       allZeros ""                                = True
                       allZeros (c:_) | (c >= '1') && (c <= '9') = False

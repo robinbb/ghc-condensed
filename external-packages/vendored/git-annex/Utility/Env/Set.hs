@@ -8,9 +8,9 @@
 {-# LANGUAGE CPP #-}
 
 module Utility.Env.Set (
-	setEnv,
-	unsetEnv,
-	legalInEnvVar,
+        setEnv,
+        unsetEnv,
+        legalInEnvVar,
 ) where
 
 import Data.Bool (Bool(True), (&&), (||))
@@ -35,10 +35,10 @@ setEnv var val overwrite = PE.setEnv var val overwrite
 #else
 setEnv var val True = System.SetEnv.setEnv var val
 setEnv var val False = do
-	r <- getEnv var
-	case r of
-		Nothing -> setEnv var val True
-		Just _ -> return ()
+        r <- getEnv var
+        case r of
+                Nothing -> setEnv var val True
+                Just _ -> return ()
 #endif
 
 unsetEnv :: String -> IO ()

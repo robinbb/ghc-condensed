@@ -14,16 +14,16 @@
 {-# LANGUAGE BangPatterns #-}
 
 module Utility.TList (
-	TList,
-	newTList,
-	getTList,
-	setTList,
-	takeTList,
-	readTList,
-	consTList,
-	snocTList,
-	appendTList,
-	headTList,
+        TList,
+        newTList,
+        getTList,
+        setTList,
+        takeTList,
+        readTList,
+        consTList,
+        snocTList,
+        appendTList,
+        headTList,
 ) where
 
 import Data.Bool (Bool)
@@ -46,11 +46,11 @@ newTList = newEmptyTMVar
  -}
 headTList :: TList a -> STM a
 headTList tlist = do
-	dl <- takeTMVar tlist
-	let !dl' = D.fromList $ D.tail dl
-	unless (emptyDList dl') $
-		putTMVar tlist dl'
-	return (D.head dl)
+        dl <- takeTMVar tlist
+        let !dl' = D.fromList $ D.tail dl
+        unless (emptyDList dl') $
+                putTMVar tlist dl'
+        return (D.head dl)
 
 {- Gets the contents of the TList. Blocks when empty.
  - TList is left empty. -}
@@ -81,12 +81,12 @@ readTList tlist = maybe [] D.toList <$> tryReadTMVar tlist
  - O(n) due to the use of emptyDList -}
 modifyTList :: TList a -> (D.DList a -> D.DList a) -> STM ()
 modifyTList tlist a = do
-	dl <- fromMaybe D.empty <$> tryTakeTMVar tlist
-	let !dl' = a dl
-	{- The TMVar is left empty when the list is empty.
+        dl <- fromMaybe D.empty <$> tryTakeTMVar tlist
+        let !dl' = a dl
+        {- The TMVar is left empty when the list is empty.
 	 - Thus attempts to read it automatically block. -}
-	unless (emptyDList dl') $
-		putTMVar tlist dl'
+        unless (emptyDList dl') $
+                putTMVar tlist dl'
 
 emptyDList :: D.DList a -> Bool
 emptyDList = null . D.toList

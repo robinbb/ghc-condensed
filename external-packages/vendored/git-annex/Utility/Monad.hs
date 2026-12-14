@@ -5,21 +5,20 @@
  - License: BSD-2-clause
  -}
 
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.Monad (
-	firstM,
-	getM,
-	anyM,
-	allM,
-	partitionM,
-	untilTrue,
-	ifM,
-	(<||>),
-	(<&&>),
-	observe,
-	after,
-	noop,
+        firstM,
+        getM,
+        anyM,
+        allM,
+        partitionM,
+        untilTrue,
+        ifM,
+        (<||>),
+        (<&&>),
+        observe,
+        after,
+        noop,
 ) where
 
 import Data.Bool (Bool(False, True))
@@ -52,9 +51,9 @@ allM p (x:xs) = p x <&&> allM p xs
 partitionM :: Monad m => (a -> m Bool) -> [a] -> m ([a], [a])
 partitionM _ [] = return ([], [])
 partitionM p (x:xs) = do
-	r <- p x
-	(as, bs) <- partitionM p xs
-	return $ if r then (x:as, bs) else (as, x:bs)
+        r <- p x
+        (as, bs) <- partitionM p xs
+        return $ if r then (x:as, bs) else (as, x:bs)
 
 {- Runs an action on values from a list until it succeeds. -}
 untilTrue :: Monad m => [a] -> (a -> m Bool) -> m Bool
@@ -63,8 +62,8 @@ untilTrue = flip anyM
 {- if with a monadic conditional. -}
 ifM :: Monad m => m Bool -> (m a, m a) -> m a
 ifM cond (thenclause, elseclause) = do
-	c <- cond
-	if c then thenclause else elseclause
+        c <- cond
+        if c then thenclause else elseclause
 
 {- short-circuiting monadic || -}
 (<||>) :: Monad m => m Bool -> m Bool -> m Bool
@@ -81,9 +80,9 @@ infixr 2 <||>
 {- Runs an action, passing its value to an observer before returning it. -}
 observe :: Monad m => (a -> m b) -> m a -> m a
 observe observer a = do
-	r <- a
-	_ <- observer r
-	return r
+        r <- a
+        _ <- observer r
+        return r
 
 {- b `after` a runs first a, then b, and returns the value of a -}
 after :: Monad m => m b -> m a -> m a

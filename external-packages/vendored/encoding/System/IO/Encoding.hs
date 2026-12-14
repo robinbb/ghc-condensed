@@ -71,8 +71,8 @@ import           System.IO            (Handle, stdin, stdout)
 --   encoding.
 hGetContents :: (Encoding e,?enc :: e) => Handle -> IO String
 hGetContents h = do
-	str <- LBS.hGetContents h
-	return $ decodeLazyByteString ?enc str
+        str <- LBS.hGetContents h
+        return $ decodeLazyByteString ?enc str
 
 getContents :: (Encoding e,?enc :: e) => IO String
 getContents = do
@@ -137,7 +137,7 @@ interact f = do
 
 #ifndef mingw32_HOST_OS
 foreign import ccall "system_encoding.h get_system_encoding"
-	get_system_encoding :: IO CString
+        get_system_encoding :: IO CString
 #endif
 
 -- | On unix machines, returns the system's currently configured text encoding,

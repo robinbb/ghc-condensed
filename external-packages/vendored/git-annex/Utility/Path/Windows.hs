@@ -6,10 +6,9 @@
  -}
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.Path.Windows (
-	convertToWindowsNativeNamespace
+        convertToWindowsNativeNamespace
 ) where
 
 import Control.Monad ((>>=))
@@ -40,24 +39,24 @@ import qualified System.FilePath.Windows as WinPath
  -}
 convertToWindowsNativeNamespace :: RawFilePath -> IO RawFilePath
 convertToWindowsNativeNamespace f
-	| win32_dev_namespace `B.isPrefixOf` f = return f
-	| win32_file_namespace `B.isPrefixOf` f = return f
-	| nt_device_namespace `B.isPrefixOf` f = return f
-	| otherwise = do
-		-- Make absolute because any '.' and '..' in the path
-		-- will not be resolved once it's converted.
-		cwd <- getCurrentDirectory
-		let p = simplifyPath (combine cwd (toOsPath f))
-		-- If the input path is absolute but does not include a drive,
-		-- add the drive from the cwd, because a path in the native
-		-- namespace must include a drive.
-		let p' = if OS.null (takeDrive p)
-			then joinDrive (takeDrive cwd) p
-			else p
-		-- Normalize slashes.
-		let p'' = encodeBS $ WinPath.normalise $ fromOsPath p'
-		return (win32_file_namespace <> p'')
+        | win32_dev_namespace `B.isPrefixOf` f = return f
+        | win32_file_namespace `B.isPrefixOf` f = return f
+        | nt_device_namespace `B.isPrefixOf` f = return f
+        | otherwise = do
+                -- Make absolute because any '.' and '..' in the path
+                -- will not be resolved once it's converted.
+                cwd <- getCurrentDirectory
+                let p = simplifyPath (combine cwd (toOsPath f))
+                -- If the input path is absolute but does not include a drive,
+                -- add the drive from the cwd, because a path in the native
+                -- namespace must include a drive.
+                let p' = if OS.null (takeDrive p)
+                        then joinDrive (takeDrive cwd) p
+                        else p
+                -- Normalize slashes.
+                let p'' = encodeBS $ WinPath.normalise $ fromOsPath p'
+                return (win32_file_namespace <> p'')
   where
-	win32_dev_namespace = "\\\\.\\"
-	win32_file_namespace = "\\\\?\\"
-	nt_device_namespace = "\\Device\\"
+        win32_dev_namespace = "\\\\.\\"
+        win32_file_namespace = "\\\\?\\"
+        nt_device_namespace = "\\Device\\"

@@ -14,40 +14,40 @@ The parser will be of type [Token] -> ?, where ? is determined by the
 production rules.  Now we declare all the possible tokens:
 
 > %token 
->	let		{ TokenLet }
->	in		{ TokenIn }
->	int		{ TokenInt $$ }
->	var		{ TokenVar $$ }
->	'='		{ TokenEq }
->	'>'		{ TokenGreater }
->	'<'		{ TokenLess }
->	'+'		{ TokenPlus }
->	'-'		{ TokenMinus }
->	'*'		{ TokenTimes }
->	'/'		{ TokenDiv }
->	'('		{ TokenOB }
->	')'		{ TokenCB }
->	UMINUS		{ TokenFoo }
+>       let             { TokenLet }
+>       in              { TokenIn }
+>       int             { TokenInt $$ }
+>       var             { TokenVar $$ }
+>       '='             { TokenEq }
+>       '>'             { TokenGreater }
+>       '<'             { TokenLess }
+>       '+'             { TokenPlus }
+>       '-'             { TokenMinus }
+>       '*'             { TokenTimes }
+>       '/'             { TokenDiv }
+>       '('             { TokenOB }
+>       ')'             { TokenCB }
+>       UMINUS          { TokenFoo }
 
 > %nonassoc '>' '<'
 > %left '+' '-'
 > %left '*' '/'
-> %left	UMINUS
+> %left UMINUS
 
 > %%
 
 > Exp :: { Exp }
-> Exp : let var '=' Exp in Exp	{ Let $2 $4 $6 }
->     | Exp '>' Exp		{ Greater $1 $3 }
->     | Exp '<' Exp		{ Less $1 $3 }
->     | Exp '+' Exp		{ Plus $1 $3 }
->     | Exp '-' Exp		{ Minus $1 $3 }
->     | Exp '*' Exp		{ Times $1 $3 }
->     | Exp '/' Exp		{ Div $1 $3 }
->     | '-' Exp %prec UMINUS	{ Uminus $2 }
->     | '(' Exp ')'		{ Brack $2 }
->     | int			{ Int $1 }
->     | var			{ Var $1 }
+> Exp : let var '=' Exp in Exp  { Let $2 $4 $6 }
+>     | Exp '>' Exp             { Greater $1 $3 }
+>     | Exp '<' Exp             { Less $1 $3 }
+>     | Exp '+' Exp             { Plus $1 $3 }
+>     | Exp '-' Exp             { Minus $1 $3 }
+>     | Exp '*' Exp             { Times $1 $3 }
+>     | Exp '/' Exp             { Div $1 $3 }
+>     | '-' Exp %prec UMINUS    { Uminus $2 }
+>     | '(' Exp ')'             { Brack $2 }
+>     | int                     { Int $1 }
+>     | var                     { Var $1 }
 
 We are simply returning the parsed data structure !
 Now we need some extra code, to support this parser,
@@ -64,45 +64,45 @@ Note that currently we do no error recovery.
 Now we declare the datastructure that we are parsing.
 
 > data Exp
->	= Let String Exp Exp
->	| Greater Exp Exp
->	| Less Exp Exp
->	| Plus Exp Exp
->	| Minus Exp Exp
-> 	| Times Exp Exp
->	| Div Exp Exp
->	| Uminus Exp
->	| Brack Exp 
->	| Int Int
->	| Var String
->	deriving Show
+>       = Let String Exp Exp
+>       | Greater Exp Exp
+>       | Less Exp Exp
+>       | Plus Exp Exp
+>       | Minus Exp Exp
+>       | Times Exp Exp
+>       | Div Exp Exp
+>       | Uminus Exp
+>       | Brack Exp 
+>       | Int Int
+>       | Var String
+>       deriving Show
 
 The datastructure for the tokens...
 
 > data Token
->	= TokenLet
->	| TokenIn
->	| TokenInt Int
->	| TokenVar String
->	| TokenEq
->	| TokenGreater
->	| TokenLess
->	| TokenPlus
->	| TokenMinus
->	| TokenTimes
->	| TokenDiv
->	| TokenOB
->	| TokenCB
->	| TokenFoo
+>       = TokenLet
+>       | TokenIn
+>       | TokenInt Int
+>       | TokenVar String
+>       | TokenEq
+>       | TokenGreater
+>       | TokenLess
+>       | TokenPlus
+>       | TokenMinus
+>       | TokenTimes
+>       | TokenDiv
+>       | TokenOB
+>       | TokenCB
+>       | TokenFoo
 
 .. and a simple lexer that returns this datastructure.
 
 > lexer :: String -> [Token]
 > lexer [] = []
 > lexer (c:cs) 
->	| isSpace c = lexer cs
-> 	| isAlpha c = lexVar (c:cs)
->	| isDigit c = lexNum (c:cs)
+>       | isSpace c = lexer cs
+>       | isAlpha c = lexVar (c:cs)
+>       | isDigit c = lexNum (c:cs)
 > lexer ('=':cs) = TokenEq : lexer cs
 > lexer ('>':cs) = TokenGreater : lexer cs
 > lexer ('<':cs) = TokenLess : lexer cs
@@ -114,13 +114,13 @@ The datastructure for the tokens...
 > lexer (')':cs) = TokenCB : lexer cs
 
 > lexNum cs = TokenInt (read num) : lexer rest
->	where (num,rest) = span isDigit cs
+>       where (num,rest) = span isDigit cs
 
 > lexVar cs =
 >    case span isAlpha cs of
->	("let",rest) -> TokenLet : lexer rest
->	("in",rest)  -> TokenIn : lexer rest
->	(var,rest)   -> TokenVar var : lexer rest
+>       ("let",rest) -> TokenLet : lexer rest
+>       ("in",rest)  -> TokenIn : lexer rest
+>       (var,rest)   -> TokenVar var : lexer rest
 
 To run the program, call this in gofer, or use some code
 to print it.

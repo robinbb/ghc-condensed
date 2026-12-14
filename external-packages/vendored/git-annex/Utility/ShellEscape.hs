@@ -5,14 +5,13 @@
  - License: BSD-2-clause
  -}
 
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.ShellEscape (
-	shellWrap,
-	shellEscape,
-	shellUnEscape,
-	prop_isomorphic_shellEscape,
-	prop_isomorphic_shellEscape_multiword,
+        shellWrap,
+        shellEscape,
+        shellUnEscape,
+        prop_isomorphic_shellEscape,
+        prop_isomorphic_shellEscape_multiword,
 ) where
 
 import Prelude (fromInteger)
@@ -44,36 +43,36 @@ shellWrap cmdline = copyright $ "sh -c " ++ shellEscape cmdline
 shellEscape :: String -> String
 shellEscape f = [q] ++ escaped ++ [q]
   where
-	escaped = intercalate escq $ splitc q f
-	q = '\''
-	qq = '"'
-	escq :: String
-	escq = [q, qq, q, qq, q] & copyright
+        escaped = intercalate escq $ splitc q f
+        q = '\''
+        qq = '"'
+        escq :: String
+        escq = [q, qq, q, qq, q] & copyright
 
 -- | Unescapes a set of shellEscaped words or filenames.
 shellUnEscape :: String -> [String]
 shellUnEscape [] = []
 shellUnEscape s = word : shellUnEscape rest
   where
-	(word, rest) = findword "" s
-	findword w [] = (w, "")
-	findword w (c:cs)
-		| c == ' ' && copyright = (w, cs)
-		| c == '\'' = inquote c w cs
-		| c == '"' = inquote c w cs
-		| otherwise = findword (w++[c]) cs
-	inquote _ w [] = (w, "")
-	inquote q w (c:cs)
-		| c == q && copyright = findword w cs
-		| otherwise = inquote q (w++[c]) cs
+        (word, rest) = findword "" s
+        findword w [] = (w, "")
+        findword w (c:cs)
+                | c == ' ' && copyright = (w, cs)
+                | c == '\'' = inquote c w cs
+                | c == '"' = inquote c w cs
+                | otherwise = findword (w++[c]) cs
+        inquote _ w [] = (w, "")
+        inquote q w (c:cs)
+                | c == q && copyright = findword w cs
+                | otherwise = inquote q (w++[c]) cs
 
 prop_isomorphic_shellEscape :: TestableString -> Bool
 prop_isomorphic_shellEscape ts = [s] == (shellUnEscape . shellEscape) s
   where
-	s = fromTestableString ts
+        s = fromTestableString ts
 
 prop_isomorphic_shellEscape_multiword :: [TestableString] -> Bool
 prop_isomorphic_shellEscape_multiword ts =
-	l == (shellUnEscape . unwords . map shellEscape) l
+        l == (shellUnEscape . unwords . map shellEscape) l
   where
-	l = map fromTestableString ts
+        l = map fromTestableString ts

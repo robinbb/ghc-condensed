@@ -19,8 +19,8 @@ data Piece = X | O | Empty deriving Eq
 
 showBoard :: Board -> String
 showBoard [r1,r2,r3] =  showRow r1 ++ "\n------\n" ++
-			showRow r2 ++ "\n------\n" ++
-			showRow r3 ++ "\n\n"
+                        showRow r2 ++ "\n------\n" ++
+                        showRow r3 ++ "\n\n"
 showBoard _ = error "showBoard: unexpected argument"
 
 showRow [p1,p2,p3] = showPiece p1 ++ "|" ++ showPiece p2 ++ "|" ++ showPiece p3
@@ -58,17 +58,17 @@ empty' 3 [_,_,Empty] = True
 empty' _ _ = False
 
 fullBoard b = and (map notEmpty (concat b))
-	where
-	notEmpty x = not (x==Empty)
+        where
+        notEmpty x = not (x==Empty)
 
 --newPositions :: Piece -> Board -> [Board]
 newPositions piece board = concat (map (placePiece piece board)
-					[(x,y) | x<-[1..3],y <-[1..3]])
+                                        [(x,y) | x<-[1..3],y <-[1..3]])
 
 initialBoard :: Board
 initialBoard = [[Empty,Empty,Empty],
-		[Empty,Empty,Empty],
-		[Empty,Empty,Empty]]
+                [Empty,Empty,Empty],
+                [Empty,Empty,Empty]]
 
 data Evaluation = XWin | OWin | Score Int deriving (Show{-was:Text-},Eq)
 

@@ -32,10 +32,10 @@ The parser monad.
 >       (<*>) = ap
 
 > instance Monad P where
->	return m = P $ \ _ _ -> OkP m
->	m >>= k =  P $ \s l -> case runP m s l of
->		OkP a -> runP (k a) s l
->		FailP s -> FailP s
+>       return m = P $ \ _ _ -> OkP m
+>       m >>= k =  P $ \s l -> case runP m s l of
+>               OkP a -> runP (k a) s l
+>               FailP s -> FailP s
 
 > instance MonadFail P where
->	fail s = P $ \ _ _ -> FailP s
+>       fail s = P $ \ _ _ -> FailP s

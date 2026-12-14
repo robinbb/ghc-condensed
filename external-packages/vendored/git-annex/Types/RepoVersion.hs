@@ -14,4 +14,4 @@ import Text.Read (Read)
 import Text.Show (Show)
 
 newtype RepoVersion = RepoVersion { fromRepoVersion :: Int }
-	deriving (Eq, Ord, Read, Show)
+        deriving (Eq, Ord, Read, Show)

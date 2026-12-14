@@ -3,12 +3,12 @@
 	Module to deal with the screen and mouse initialisation.
 	Also contains function to control active screen regions.
 
->	(	initialiseMouse,initialiseScreen,
-> 		labelButtons,clearRender,clearTree,clearText,
-> 		toNoTextRegion,toTextRegion,
-> 		toMouseRegion,
->		indicate,labelClassify,labelDefinePoly,
->		unlabelButtons,mark,reset)
+>       (       initialiseMouse,initialiseScreen,
+>               labelButtons,clearRender,clearTree,clearText,
+>               toNoTextRegion,toTextRegion,
+>               toMouseRegion,
+>               indicate,labelClassify,labelDefinePoly,
+>               unlabelButtons,mark,reset)
 
 > where
 > import Prelude (error)
@@ -21,15 +21,15 @@
 > import Data.String (String)
 > import Prelude (Num((+), (-)))
 > import Params (Command(..),Button,delimiter,renderHeight,windowWidth,
->		 windowHeight,renderLeft,buttons,mouseCaptionAcross,
->		 mouseCaptionDown,button1TextOrigin,button,button1Box,
->		 button2Box,button3Box,mouseBox,
->		 button2TextOrigin,button3TextOrigin,gap,renderRegion,
->		 treeRegion,windowRegion,noTextRegion,textRegion,mouseRegion,
->		 textIn,textDown,buttonIndent,buttonWidth,buttonHeight)
+>                windowHeight,renderLeft,buttons,mouseCaptionAcross,
+>                mouseCaptionDown,button1TextOrigin,button,button1Box,
+>                button2Box,button3Box,mouseBox,
+>                button2TextOrigin,button3TextOrigin,gap,renderRegion,
+>                treeRegion,windowRegion,noTextRegion,textRegion,mouseRegion,
+>                textIn,textDown,buttonIndent,buttonWidth,buttonHeight)
 > import Stdlib (map2,mapcat,seQuence)
 > import MGRlib (setEvent, setMode, setCursor, textReset, clear,
->		 line, movePrintTo, printOver, setTextRegion, writeVert)
+>                line, movePrintTo, printOver, setTextRegion, writeVert)
 
 
 	initialiseMouse: Sets up the middle button to return the
@@ -40,8 +40,8 @@
 			 is pressed.
 
 > initialiseMouse :: String
-> initialiseMouse = seQuence [	setEvent 1 "%p\n",
->				setEvent 2 (delimiter++"\n")]
+> initialiseMouse = seQuence [  setEvent 1 "%p\n",
+>                               setEvent 2 (delimiter++"\n")]
 
 
 	initialiseScreen: Sets the screen into overwrite mode,
@@ -53,12 +53,12 @@
 			  Finally it switches to the 'notext' region.
 			
 > initialiseScreen :: String
-> initialiseScreen =  	seQuence [	setMode 7,
->					setCursor 5,
->					textReset,
->					clear,
-> 					drawScreen,
-> 					toNoTextRegion]
+> initialiseScreen =    seQuence [      setMode 7,
+>                                       setCursor 5,
+>                                       textReset,
+>                                       clear,
+>                                       drawScreen,
+>                                       toNoTextRegion]
 
 
 	drawScreen: Draws two lines splitting the screen horizontally
@@ -71,10 +71,10 @@
 			Button Pad and the Mouse State diagram.
 
 > drawScreen :: String
-> drawScreen = 	seQuence [	line [0,renderHeight+1,windowWidth,renderHeight+1],
->		 	      	line [renderLeft-1,0,renderLeft-1,windowHeight],
->				drawButtons buttons,
->				drawMouse]
+> drawScreen =  seQuence [      line [0,renderHeight+1,windowWidth,renderHeight+1],
+>                               line [renderLeft-1,0,renderLeft-1,windowHeight],
+>                               drawButtons buttons,
+>                               drawMouse]
 
 
 	drawMouse: Draws the Mouse State diagram. This is a Box labelled
@@ -86,13 +86,13 @@
 			state.	
 
 > drawMouse :: String
-> drawMouse = seQuence [	movePrintTo mouseCaptionAcross mouseCaptionDown "Mouse",
-> 		    		drawBox mouseBox,
-> 				drawBox button1Box,
-> 				drawBox button2Box,
-> 				drawBox button3Box,
-> 				writeVert button1TextOrigin (map2 spacer "RESERVED" "SYSTEM !"),
-> 		    		labelButtons ("BUTTON   ","DISABLED ") ("SELECT   ","OPERATION")]
+> drawMouse = seQuence [        movePrintTo mouseCaptionAcross mouseCaptionDown "Mouse",
+>                               drawBox mouseBox,
+>                               drawBox button1Box,
+>                               drawBox button2Box,
+>                               drawBox button3Box,
+>                               writeVert button1TextOrigin (map2 spacer "RESERVED" "SYSTEM !"),
+>                               labelButtons ("BUTTON   ","DISABLED ") ("SELECT   ","OPERATION")]
 
 
 	labelButtons: Takes two pairs of strings and labels the
@@ -101,10 +101,10 @@
 
 > labelButtons :: (String,String) -> (String,String) -> String
 > labelButtons (label2_1,label2_2) (label3_1,label3_2)
-> 			= seQuence [	toMouseRegion,
-> 			  		writeVert button2TextOrigin (map2 spacer label2_1 label2_2),
-> 					writeVert button3TextOrigin (map2 spacer label3_1 label3_2),
-> 			  		toNoTextRegion]
+>                       = seQuence [    toMouseRegion,
+>                                       writeVert button2TextOrigin (map2 spacer label2_1 label2_2),
+>                                       writeVert button3TextOrigin (map2 spacer label3_1 label3_2),
+>                                       toNoTextRegion]
 
 > spacer :: Char -> Char -> String
 > spacer x y = x:gap:[y]
@@ -176,8 +176,8 @@
 			box on the pad at a depth d and labelling it.
 
 > drawButton :: Button -> String
-> drawButton (_,d,name) = seQuence [ 	printOver textIn (d+textDown) name,
-> 					drawBox [buttonIndent,d,buttonWidth,buttonHeight]  ]
+> drawButton (_,d,name) = seQuence [    printOver textIn (d+textDown) name,
+>                                       drawBox [buttonIndent,d,buttonWidth,buttonHeight]  ]
 
 
 	mark: Takes a button indicated by its position on the pad
@@ -185,18 +185,18 @@
 		indicates the button selected.
 	
 > mark :: Command -> String
-> mark cmd = seQuence [	toScreenRegion,
->			mapcatButton clearButton cmd buttons,
->			toNoTextRegion]
+> mark cmd = seQuence [ toScreenRegion,
+>                       mapcatButton clearButton cmd buttons,
+>                       toNoTextRegion]
 
 	noMark: Restores the buttons after an operation has taken place
 
 > noMark :: Command -> String
-> noMark cmd = seQuence [	toScreenRegion,
->			mapcatButton title cmd buttons,
->			toNoTextRegion]
-> 		where 	
-> 		title (_,d,str) = movePrintTo textIn (d+textDown) str
+> noMark cmd = seQuence [       toScreenRegion,
+>                       mapcatButton title cmd buttons,
+>                       toNoTextRegion]
+>               where   
+>               title (_,d,str) = movePrintTo textIn (d+textDown) str
 
 
 	mapcatButton : applies a function f to each button except the one
@@ -206,8 +206,8 @@
 > mapcatButton :: (Button->String) -> Command -> [Button] -> String
 > mapcatButton _ _ [] = []
 > mapcatButton f cmd (butt@(cmd',_,_):butts)
->				| cmd==cmd' = mapcat f butts
->		 		| otherwise = f butt ++ mapcatButton f cmd butts
+>                               | cmd==cmd' = mapcat f butts
+>                               | otherwise = f butt ++ mapcatButton f cmd butts
 
 
 
@@ -215,10 +215,10 @@
 		at point (x,y) and of height h and width w.
 
 > drawBox :: [Int] -> String
-> drawBox [x,y,width,height] = seQuence [	line [x,y,x,y+height],
-> 				 		line [x,y+height,x+width,y+height],
-> 						line [x+width,y+height,x+width,y],
-> 						line [x+width,y,x,y]]
+> drawBox [x,y,width,height] = seQuence [       line [x,y,x,y+height],
+>                                               line [x,y+height,x+width,y+height],
+>                                               line [x+width,y+height,x+width,y],
+>                                               line [x+width,y,x,y]]
 > drawBox _ = error "drawBox: unexpected argument"
 
 

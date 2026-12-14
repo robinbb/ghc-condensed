@@ -166,8 +166,7 @@ dropUnusedTemplateImports builder file = do
           , ("{-# OPTIONS_GHC -fno-warn-unused-binds #-}", "") -- the flag is gone
           , ( "{-# OPTIONS_GHC -fno-warn-missing-signatures #-}"
             , "{-# OPTIONS_GHC -Wno-missing-signatures #-}" ) -- the spelling is gone
-          , ( "{-# OPTIONS_GHC -fno-warn-tabs #-}"
-            , "{-# OPTIONS_GHC -Wno-tabs #-}" )
+          , ( "{-# OPTIONS_GHC -fno-warn-tabs #-}", "" ) -- the flag is gone
           , ("import qualified Data.Char", "")
           , ( "import GHC.Exts (Addr#,Int#,Int(I#),(*#),(+#),(-#),(==#),(>=#),indexCharOffAddr#,indexInt16OffAddr#,indexInt32OffAddr#,int2Word#,narrow16Int#,narrow32Int#,negateInt#,or#,ord#,uncheckedShiftL#,word2Int#)"
             , "import GHC.Exts (Addr#,Int#,Int(I#),(+#),(==#),(>=#),indexInt16OffAddr#,indexInt32OffAddr#)" ) ] )

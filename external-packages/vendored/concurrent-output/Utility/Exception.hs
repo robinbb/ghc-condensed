@@ -5,21 +5,20 @@
  - License: BSD-2-clause
  -}
 
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.Exception (
-	module X,
-	catchBoolIO,
-	catchMaybeIO,
-	catchDefaultIO,
-	catchMsgIO,
-	catchIO,
-	tryIO,
-	bracketIO,
-	catchNonAsync,
-	tryNonAsync,
-	tryWhenExists,
-	catchHardwareFault,
+        module X,
+        catchBoolIO,
+        catchMaybeIO,
+        catchDefaultIO,
+        catchMsgIO,
+        catchIO,
+        tryIO,
+        bracketIO,
+        catchNonAsync,
+        tryNonAsync,
+        tryWhenExists,
+        catchHardwareFault,
 ) where
 
 import Data.Maybe (Maybe(Just, Nothing))
@@ -54,8 +53,8 @@ catchDefaultIO def a = catchIO a (const $ return def)
 {- Catches IO errors and returns the error message. -}
 catchMsgIO :: MonadCatch m => m a -> m (Either String a)
 catchMsgIO a = do
-	v <- tryIO a
-	return $ either (Left . show) Right v
+        v <- tryIO a
+        return $ either (Left . show) Right v
 
 {- catch specialized for IO errors only -}
 catchIO :: MonadCatch m => m a -> (IOException -> m a) -> m a
@@ -77,28 +76,28 @@ bracketIO setup cleanup = bracket (liftIO setup) (liftIO . cleanup)
  -}
 catchNonAsync :: MonadCatch m => m a -> (SomeException -> m a) -> m a
 catchNonAsync a onerr = a `catches`
-	[ M.Handler (\ (e :: AsyncException) -> throwM e)
-	, M.Handler (\ (e :: SomeException) -> onerr e)
-	]
+        [ M.Handler (\ (e :: AsyncException) -> throwM e)
+        , M.Handler (\ (e :: SomeException) -> onerr e)
+        ]
 
 tryNonAsync :: MonadCatch m => m a -> m (Either SomeException a)
 tryNonAsync a = go `catchNonAsync` (return . Left)
   where
-	go = do
-		v <- a
-		return (Right v)
+        go = do
+                v <- a
+                return (Right v)
 
 {- Catches only DoesNotExist exceptions, and lets all others through. -}
 tryWhenExists :: MonadCatch m => m a -> m (Maybe a)
 tryWhenExists a = do
-	v <- tryJust (guard . isDoesNotExistError) a
-	return (either (const Nothing) Just v)
+        v <- tryJust (guard . isDoesNotExistError) a
+        return (either (const Nothing) Just v)
 
 {- Catches only exceptions caused by hardware faults.
  - Ie, disk IO error. -}
 catchHardwareFault :: MonadCatch m => m a -> (IOException -> m a) -> m a
 catchHardwareFault a onhardwareerr = catchIO a onlyhw
   where
-	onlyhw e
-		| ioeGetErrorType e == HardwareFault = onhardwareerr e
-		| otherwise = throwM e
+        onlyhw e
+                | ioeGetErrorType e == HardwareFault = onhardwareerr e
+                | otherwise = throwM e

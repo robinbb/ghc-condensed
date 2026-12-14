@@ -19,17 +19,17 @@ import Data.Char
 
 {- A field, stored in Annex state, with a value sanity checker. -}
 data Field = Field
-	{ fieldName :: String
-	, fieldCheck :: String -> Bool
-	}
+        { fieldName :: String
+        , fieldCheck :: String -> Bool
+        }
 
 getField :: Field -> Annex (Maybe String)
 getField = Annex.getField . fieldName
 
 remoteUUID :: Field
 remoteUUID = Field "remoteuuid" $
-	-- does it look like a UUID?
-	all (\c -> isAlphaNum c || c == '-')
+        -- does it look like a UUID?
+        all (\c -> isAlphaNum c || c == '-')
 
 unlocked :: Field
 unlocked = Field "unlocked" $ \f -> f == "1"

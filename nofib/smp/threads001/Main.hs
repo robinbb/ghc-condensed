@@ -27,9 +27,9 @@ main = do
    mvar <- newEmptyMVar
 
    let
-   	spawner :: (IO () -> IO ThreadId) -> Int -> IO ()
-   	spawner _ 0 = putMVar mvar ()
-   	spawner c n = do { _ <- c (spawner c (n-1)); return ()}
+        spawner :: (IO () -> IO ThreadId) -> Int -> IO ()
+        spawner _ 0 = putMVar mvar ()
+        spawner c n = do { _ <- c (spawner c (n-1)); return ()}
 
    spawner forkIO (read n :: Int)
    takeMVar mvar

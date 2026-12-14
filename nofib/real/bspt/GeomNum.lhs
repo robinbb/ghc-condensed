@@ -3,8 +3,8 @@
 	Defines the Geometric Number class and gives instances
 	for LazyRationals only at present.
 
->		(GeomNumb(..),Numb,Rationals,grid,rnd2
->	)
+>               (GeomNumb(..),Numb,Rationals,grid,rnd2
+>       )
 
 > where
 > import Prelude (error)
@@ -36,25 +36,25 @@
 		zerO, positive, negative - methods for determining the sign of a number
 		fromInt - How to coerce an integer the number type.
 
-> 	rnd :: a->Int
-> 	zerO,positive,negative :: a->Bool
->	ratio :: a -> a -> (a,a)
-> 	xCoordInRange :: a->Bool
-> 	yCoordInRange :: a->Bool
+>       rnd :: a->Int
+>       zerO,positive,negative :: a->Bool
+>       ratio :: a -> a -> (a,a)
+>       xCoordInRange :: a->Bool
+>       yCoordInRange :: a->Bool
 
 
 > instance GeomNumb Rationals where
 
->	rnd = rndNR
->	zerO a = (a==0)
->	positive a = signum a > 0
->	negative a = signum a < 0
->    	ratio 0 y = if (positive y) then (0,1) else (0,-1)
+>       rnd = rndNR
+>       zerO a = (a==0)
+>       positive a = signum a > 0
+>       negative a = signum a < 0
+>       ratio 0 y = if (positive y) then (0,1) else (0,-1)
 >       ratio x 0 = if (positive x) then (1,0) else (-1,0)
 >       ratio x y = (signum x*(n:%%1),signum y*(d:%%1))
 >                       where (n:%%d)= abs x/abs y
->	xCoordInRange x = (fromIntegral renderLeft) <= x && x <= (fromIntegral windowWidth)
->	yCoordInRange x = (fromIntegral renderTop) <= x && x <= (fromIntegral renderHeight)
+>       xCoordInRange x = (fromIntegral renderLeft) <= x && x <= (fromIntegral windowWidth)
+>       yCoordInRange x = (fromIntegral renderTop) <= x && x <= (fromIntegral renderHeight)
 
 > rnd2 :: Numb -> Numb
 > rnd2 a = rnd a :%% 1

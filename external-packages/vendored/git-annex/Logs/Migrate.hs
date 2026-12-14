@@ -37,10 +37,10 @@
 {-# LANGUAGE OverloadedStrings, BangPatterns #-}
 
 module Logs.Migrate (
-	MigrationRecord(..),
-	logMigration,
-	commitMigration,
-	streamNewDistributedMigrations,
+        MigrationRecord(..),
+        logMigration,
+        commitMigration,
+        streamNewDistributedMigrations,
 ) where
 
 import Data.String (fromString)
@@ -78,53 +78,53 @@ newtype MigrationRecord = MigrationRecord { fromMigrationRecord :: Git.Sha }
 -- | Logs a migration from an old to a new key.
 logMigration :: MigrationRecord -> MigrationRecord -> Annex ()
 logMigration old new = do
-	logf <- fromRepo gitAnnexMigrateLog
-	lckf <- fromRepo gitAnnexMigrateLock
-	appendLogFile logf lckf $ L.fromStrict $
-		Git.fromRef' (fromMigrationRecord old)
-			<> " "
-			<> Git.fromRef' (fromMigrationRecord new)
+        logf <- fromRepo gitAnnexMigrateLog
+        lckf <- fromRepo gitAnnexMigrateLock
+        appendLogFile logf lckf $ L.fromStrict $
+                Git.fromRef' (fromMigrationRecord old)
+                        <> " "
+                        <> Git.fromRef' (fromMigrationRecord new)
 
 -- | Commits a migration to the git-annex branch.
 commitMigration :: Annex ()
 commitMigration = do
-	logf <- fromRepo gitAnnexMigrateLog
-	lckf <- fromRepo gitAnnexMigrateLock
-	nv <- liftIO $ newTVarIO (0 :: Integer)
-	g <- Annex.gitRepo
-	withMkTreeHandle g $ \oldh ->
-		withMkTreeHandle g $ \newh ->
-			streamLogFile logf lckf 
-				(finalizer nv oldh newh g)
-				(processor nv oldh newh)
+        logf <- fromRepo gitAnnexMigrateLog
+        lckf <- fromRepo gitAnnexMigrateLock
+        nv <- liftIO $ newTVarIO (0 :: Integer)
+        g <- Annex.gitRepo
+        withMkTreeHandle g $ \oldh ->
+                withMkTreeHandle g $ \newh ->
+                        streamLogFile logf lckf 
+                                (finalizer nv oldh newh g)
+                                (processor nv oldh newh)
   where
-	processor nv oldh newh s = case words s of
-		(old:new:[]) -> do
-			fn <- liftIO $ atomically $ do
-				n <- readTVar nv
-				let !n' = succ n
-				writeTVar nv n'
-				return (asTopFilePath (toOsPath (show n')))
-			let rec h r = liftIO $ sendMkTree h
-				(fromTreeItemType TreeFile)
-				BlobObject
-				(Git.Ref (encodeBS r))
-				fn
-			rec oldh old
-			rec newh new
-		_ -> error "migrate.log parse error"
-	finalizer nv oldh newh g = do
-		oldt <- liftIO $ finishMkTree oldh
-		newt <- liftIO $ finishMkTree newh
-		n <- liftIO $ atomically $ readTVar nv
-		when (n > 0) $ do
-			treesha <- liftIO $ flip recordTree g $ Tree
-				[ RecordedSubTree (asTopFilePath (literalOsPath "old")) oldt []
-				, RecordedSubTree (asTopFilePath (literalOsPath "new")) newt []
-				]
-			commitsha <- Annex.Branch.rememberTreeish treesha
-				(asTopFilePath migrationTreeGraftPoint)
-			committedMigration commitsha
+        processor nv oldh newh s = case words s of
+                (old:new:[]) -> do
+                        fn <- liftIO $ atomically $ do
+                                n <- readTVar nv
+                                let !n' = succ n
+                                writeTVar nv n'
+                                return (asTopFilePath (toOsPath (show n')))
+                        let rec h r = liftIO $ sendMkTree h
+                                (fromTreeItemType TreeFile)
+                                BlobObject
+                                (Git.Ref (encodeBS r))
+                                fn
+                        rec oldh old
+                        rec newh new
+                _ -> error "migrate.log parse error"
+        finalizer nv oldh newh g = do
+                oldt <- liftIO $ finishMkTree oldh
+                newt <- liftIO $ finishMkTree newh
+                n <- liftIO $ atomically $ readTVar nv
+                when (n > 0) $ do
+                        treesha <- liftIO $ flip recordTree g $ Tree
+                                [ RecordedSubTree (asTopFilePath (literalOsPath "old")) oldt []
+                                , RecordedSubTree (asTopFilePath (literalOsPath "new")) newt []
+                                ]
+                        commitsha <- Annex.Branch.rememberTreeish treesha
+                                (asTopFilePath migrationTreeGraftPoint)
+                        committedMigration commitsha
 
 -- Streams distributed migrations from the git-annex branch,
 -- and runs the provided action on each old and new key pair.
@@ -133,67 +133,67 @@ commitMigration = do
 -- migration that this has handled before.
 streamNewDistributedMigrations :: Bool -> (Key -> Key -> Annex ()) -> Annex ()
 streamNewDistributedMigrations incremental a = do
-	void Annex.Branch.update
-	branchsha <- Annex.Branch.getBranch
-	(stoppoint, toskip) <- getPerformedMigrations
-	(l, cleanup) <- inRepo $ getGitLog branchsha
-		(if incremental then stoppoint else Nothing)
-		[fromOsPath migrationTreeGraftPoint]
-		-- Need to follow because migrate.tree is grafted in 
-		-- and then deleted, and normally git log stops when a file
-		-- gets deleted.
-		([Param "--reverse", Param "--follow"])
-		(\commit _file -> Just commit)
-	forM_ l (go toskip)
-	liftIO $ void cleanup
-	recordPerformedMigrations branchsha toskip
+        void Annex.Branch.update
+        branchsha <- Annex.Branch.getBranch
+        (stoppoint, toskip) <- getPerformedMigrations
+        (l, cleanup) <- inRepo $ getGitLog branchsha
+                (if incremental then stoppoint else Nothing)
+                [fromOsPath migrationTreeGraftPoint]
+                -- Need to follow because migrate.tree is grafted in 
+                -- and then deleted, and normally git log stops when a file
+                -- gets deleted.
+                ([Param "--reverse", Param "--follow"])
+                (\commit _file -> Just commit)
+        forM_ l (go toskip)
+        liftIO $ void cleanup
+        recordPerformedMigrations branchsha toskip
   where
-	go toskip c
-		| newref c `elem` nullShas = return ()
-		| changed c `elem` toskip = return ()
-		| not (literalOsPath "/new/" `OS.isInfixOf` newfile) = return ()
-		| otherwise = 
-			catKey (newref c) >>= \case
-				Nothing -> return ()
-				Just newkey -> catKey oldfileref >>= \case
-					Nothing -> return ()
-					Just oldkey -> a oldkey newkey
-	  where
-		newfile = changedfile c
-		oldfile = migrationTreeGraftPoint 
-			</> literalOsPath "old" 
-			</> takeBaseName (fromInternalGitPath newfile)
-		oldfileref = branchFileRef (changed c) oldfile
+        go toskip c
+                | newref c `elem` nullShas = return ()
+                | changed c `elem` toskip = return ()
+                | not (literalOsPath "/new/" `OS.isInfixOf` newfile) = return ()
+                | otherwise = 
+                        catKey (newref c) >>= \case
+                                Nothing -> return ()
+                                Just newkey -> catKey oldfileref >>= \case
+                                        Nothing -> return ()
+                                        Just oldkey -> a oldkey newkey
+          where
+                newfile = changedfile c
+                oldfile = migrationTreeGraftPoint 
+                        </> literalOsPath "old" 
+                        </> takeBaseName (fromInternalGitPath newfile)
+                oldfileref = branchFileRef (changed c) oldfile
 
 getPerformedMigrations :: Annex (Maybe Sha, [Sha])
 getPerformedMigrations = do
-	logf <- fromRepo gitAnnexMigrationsLog
-	lckf <- fromRepo gitAnnexMigrationsLock
-	ls <- calcLogFile logf lckf [] (:)
-	return $ case reverse ls of
-		[] -> (Nothing, [])
-		(stoppoint:toskip) ->
-			let stoppoint' = conv stoppoint
-			in 
-				( if stoppoint' `elem` nullShas
-					then Nothing
-					else Just stoppoint'
-				, map conv toskip
-				)
+        logf <- fromRepo gitAnnexMigrationsLog
+        lckf <- fromRepo gitAnnexMigrationsLock
+        ls <- calcLogFile logf lckf [] (:)
+        return $ case reverse ls of
+                [] -> (Nothing, [])
+                (stoppoint:toskip) ->
+                        let stoppoint' = conv stoppoint
+                        in 
+                                ( if stoppoint' `elem` nullShas
+                                        then Nothing
+                                        else Just stoppoint'
+                                , map conv toskip
+                                )
   where
-	conv = Git.Ref . L.toStrict
+        conv = Git.Ref . L.toStrict
 
 -- Record locally that migrations have been performed up to the given
 -- commit. The list is additional commits that can be removed from the
 -- log file if present.
 recordPerformedMigrations :: Sha -> [Sha] -> Annex ()
 recordPerformedMigrations commit toremove = do
-	logf <- fromRepo gitAnnexMigrationsLog
-	lckf <- fromRepo gitAnnexMigrationsLock
-	modifyLogFile logf lckf (update . drop 1)
+        logf <- fromRepo gitAnnexMigrationsLog
+        lckf <- fromRepo gitAnnexMigrationsLock
+        modifyLogFile logf lckf (update . drop 1)
   where
-	update l = L.fromStrict (fromRef' commit) : filter (`notElem` toremove') l
-	toremove' = map (L.fromStrict . fromRef') toremove
+        update l = L.fromStrict (fromRef' commit) : filter (`notElem` toremove') l
+        toremove' = map (L.fromStrict . fromRef') toremove
 
 -- Record that a migration was performed locally and committed.
 -- Since committing a migration may result in parent migrations that have
@@ -203,10 +203,10 @@ recordPerformedMigrations commit toremove = do
 -- make the first line a null sha.
 committedMigration :: Sha -> Annex ()
 committedMigration commitsha = do
-	logf <- fromRepo gitAnnexMigrationsLog
-	lckf <- fromRepo gitAnnexMigrationsLock
-	modifyLogFile logf lckf update
+        logf <- fromRepo gitAnnexMigrationsLog
+        lckf <- fromRepo gitAnnexMigrationsLock
+        modifyLogFile logf lckf update
   where
-	update [] = [conv deleteSha, conv commitsha]
-	update logged = logged ++ [conv commitsha]
-	conv = L.fromStrict . fromRef'
+        update [] = [conv deleteSha, conv commitsha]
+        update logged = logged ++ [conv commitsha]
+        conv = L.fromStrict . fromRef'

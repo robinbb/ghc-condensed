@@ -9,22 +9,22 @@
 {-# LANGUAGE CPP #-}
 
 module Git.Construct (
-	fromCwd,
-	fromAbsPath,
-	fromPath,
-	fromUrl,
-	fromUnknown,
-	localToUrl,
-	remoteNamed,
-	remoteNamedFromKey,
-	fromRemotes,
-	fromRemoteUrlRemotes,
-	fromRemoteLocation,
-	repoAbsPath,
-	checkForRepo,
-	newFrom,
-	adjustGitDirFile,
-	isBareRepo,
+        fromCwd,
+        fromAbsPath,
+        fromPath,
+        fromUrl,
+        fromUnknown,
+        localToUrl,
+        remoteNamed,
+        remoteNamedFromKey,
+        fromRemotes,
+        fromRemoteUrlRemotes,
+        fromRemoteLocation,
+        repoAbsPath,
+        checkForRepo,
+        newFrom,
+        adjustGitDirFile,
+        isBareRepo,
 ) where
 
 import Data.String (fromString)
@@ -58,45 +58,45 @@ import qualified Utility.OsString as OS
 fromCwd :: IO (Maybe Repo)
 fromCwd = getCurrentDirectory >>= seekUp
   where
-	seekUp dir = do
-		r <- checkForRepo dir
-		case r of
-			Nothing -> case upFrom dir of
-				Nothing -> return Nothing
-				Just d -> seekUp d
-			Just loc -> pure $ Just $ newFrom loc
+        seekUp dir = do
+                r <- checkForRepo dir
+                case r of
+                        Nothing -> case upFrom dir of
+                                Nothing -> return Nothing
+                                Just d -> seekUp d
+                        Just loc -> pure $ Just $ newFrom loc
 
 {- Local Repo constructor, accepts a relative or absolute path. -}
 fromPath :: OsPath -> IO Repo
 fromPath dir
-	-- When dir == "foo/.git", git looks for "foo/.git/.git",
-	-- and failing that, uses "foo" as the repository.
-	| (pathSeparator `OS.cons` dotgit) `OS.isSuffixOf` canondir =
-		ifM (doesDirectoryExist $ dir </> dotgit)
-			( ret dir
-			, ret (takeDirectory canondir)
-			)
-	| otherwise = ifM (doesDirectoryExist dir)
-		( checkGitDirFile dir >>= maybe (ret dir) (pure . newFrom)
-		-- git falls back to dir.git when dir doesn't
-		-- exist, as long as dir didn't end with a
-		-- path separator
-		, if dir == canondir
-			then ret (dir <> dotgit)
-			else ret dir
-		)
+        -- When dir == "foo/.git", git looks for "foo/.git/.git",
+        -- and failing that, uses "foo" as the repository.
+        | (pathSeparator `OS.cons` dotgit) `OS.isSuffixOf` canondir =
+                ifM (doesDirectoryExist $ dir </> dotgit)
+                        ( ret dir
+                        , ret (takeDirectory canondir)
+                        )
+        | otherwise = ifM (doesDirectoryExist dir)
+                ( checkGitDirFile dir >>= maybe (ret dir) (pure . newFrom)
+                -- git falls back to dir.git when dir doesn't
+                -- exist, as long as dir didn't end with a
+                -- path separator
+                , if dir == canondir
+                        then ret (dir <> dotgit)
+                        else ret dir
+                )
   where
-	dotgit = literalOsPath ".git"
-	ret = pure . newFrom . LocalUnknown
-	canondir = dropTrailingPathSeparator dir
+        dotgit = literalOsPath ".git"
+        ret = pure . newFrom . LocalUnknown
+        canondir = dropTrailingPathSeparator dir
 
 {- Local Repo constructor, requires an absolute path to the repo be
  - specified. -}
 fromAbsPath :: OsPath -> IO Repo
 fromAbsPath dir
-	| absoluteGitPath dir = fromPath dir
-	| otherwise =
-		giveup $ "internal error, " ++ show dir ++ " is not absolute"
+        | absoluteGitPath dir = fromPath dir
+        | otherwise =
+                giveup $ "internal error, " ++ show dir ++ " is not absolute"
 
 {- Construct a Repo for a remote's url.
  -
@@ -110,18 +110,18 @@ fromAbsPath dir
  -}
 fromUrl :: Bool -> String -> IO Repo
 fromUrl fileurlislocal url
-	| not (isURI url) = fromUrl' fileurlislocal $
-		escapeURIString isUnescapedInURI url
-	| otherwise = fromUrl' fileurlislocal url
+        | not (isURI url) = fromUrl' fileurlislocal $
+                escapeURIString isUnescapedInURI url
+        | otherwise = fromUrl' fileurlislocal url
 
 fromUrl' :: Bool -> String -> IO Repo
 fromUrl' fileurlislocal url
-	| "file://" `isPrefixOf` url && fileurlislocal = case parseURIPortable url of
-		Just u -> fromAbsPath $ toOsPath $ unEscapeString $ uriPath u
-		Nothing -> pure $ newFrom $ UnparseableUrl url
-	| otherwise = case parseURIPortable url of
-		Just u -> pure $ newFrom $ Url u
-		Nothing -> pure $ newFrom $ UnparseableUrl url
+        | "file://" `isPrefixOf` url && fileurlislocal = case parseURIPortable url of
+                Just u -> fromAbsPath $ toOsPath $ unEscapeString $ uriPath u
+                Nothing -> pure $ newFrom $ UnparseableUrl url
+        | otherwise = case parseURIPortable url of
+                Just u -> pure $ newFrom $ Url u
+                Nothing -> pure $ newFrom $ UnparseableUrl url
 
 {- Creates a repo that has an unknown location. -}
 fromUnknown :: Repo
@@ -131,20 +131,20 @@ fromUnknown = newFrom Unknown
  - which is assumed to be on the same host. -}
 localToUrl :: Repo -> Repo -> Repo
 localToUrl reference r
-	| not $ repoIsUrl reference = error "internal error; reference repo not url"
-	| repoIsUrl r = r
-	| otherwise = case (Url.authority reference, Url.scheme reference) of
-		(Just auth, Just s) -> 
-			let referencepath = fromMaybe "" $ Url.path reference
-			    absurl = concat
-				[ s
-				, "//"
-				, auth
-				, fromOsPath $ simplifyPath $
-					toOsPath referencepath </> repoPath r
-				]
-			in r { location = Url $ fromJust $ parseURIPortable absurl }
-		_ -> r
+        | not $ repoIsUrl reference = error "internal error; reference repo not url"
+        | repoIsUrl r = r
+        | otherwise = case (Url.authority reference, Url.scheme reference) of
+                (Just auth, Just s) -> 
+                        let referencepath = fromMaybe "" $ Url.path reference
+                            absurl = concat
+                                [ s
+                                , "//"
+                                , auth
+                                , fromOsPath $ simplifyPath $
+                                        toOsPath referencepath </> repoPath r
+                                ]
+                        in r { location = Url $ fromJust $ parseURIPortable absurl }
+                _ -> r
 
 {- Calculates a list of a repo's configured remotes, by parsing its config. -}
 fromRemotes :: Repo -> IO [Repo]
@@ -153,11 +153,11 @@ fromRemotes = fromRemotes' fromRemoteLocation
 fromRemotes' :: (String -> Bool -> Repo -> IO Repo) -> Repo -> IO [Repo]
 fromRemotes' fromremotelocation repo = catMaybes <$> mapM construct remotepairs
   where
-	filterconfig f = filter f $ M.toList $ config repo
-	filterkeys f = filterconfig (\(k,_) -> f k)
-	remotepairs = filterkeys isRemoteUrlKey
-	construct (k,v) = remoteNamedFromKey k $
-		fromremotelocation (fromConfigValue v) False repo
+        filterconfig f = filter f $ M.toList $ config repo
+        filterkeys f = filterconfig (\(k,_) -> f k)
+        remotepairs = filterkeys isRemoteUrlKey
+        construct (k,v) = remoteNamedFromKey k $
+                fromremotelocation (fromConfigValue v) False repo
 
 {- Calculates a list of a remote repo's configured remotes, by parsing its
  - config. Unlike fromRemotes, this does not do any local path checking. 
@@ -165,24 +165,24 @@ fromRemotes' fromremotelocation repo = catMaybes <$> mapM construct remotepairs
 fromRemoteUrlRemotes :: Repo -> IO [Repo]
 fromRemoteUrlRemotes = fromRemotes' go
   where
-	go s knownurl repo = 
-		case parseRemoteLocation s knownurl repo of
-			RemotePath p -> pure $ localToUrl repo $ 
-				newFrom $ LocalUnknown $ toOsPath p
-			RemoteUrl u -> fromUrl False u
+        go s knownurl repo = 
+                case parseRemoteLocation s knownurl repo of
+                        RemotePath p -> pure $ localToUrl repo $ 
+                                newFrom $ LocalUnknown $ toOsPath p
+                        RemoteUrl u -> fromUrl False u
 
 {- Sets the name of a remote when constructing the Repo to represent it. -}
 remoteNamed :: String -> IO Repo -> IO Repo
 remoteNamed n constructor = do
-	r <- constructor
-	return $ r { remoteName = Just n }
+        r <- constructor
+        return $ r { remoteName = Just n }
 
 {- Sets the name of a remote based on the git config key, such as
  - "remote.foo.url". -}
 remoteNamedFromKey :: ConfigKey -> IO Repo -> IO (Maybe Repo)
 remoteNamedFromKey k r = case remoteKeyToRemoteName k of
-	Nothing -> pure Nothing
-	Just n -> Just <$> remoteNamed n r
+        Nothing -> pure Nothing
+        Just n -> Just <$> remoteNamed n r
 
 {- Constructs a new Repo for one of a Repo's remotes using a given
  - location (ie, an url). 
@@ -195,15 +195,15 @@ remoteNamedFromKey k r = case remoteKeyToRemoteName k of
 fromRemoteLocation :: String -> Bool -> Repo -> IO Repo
 fromRemoteLocation s knownurl repo = gen $ parseRemoteLocation s knownurl repo
   where
-	gen (RemotePath p) = fromRemotePath p repo
-	gen (RemoteUrl u) = fromUrl True u
+        gen (RemotePath p) = fromRemotePath p repo
+        gen (RemoteUrl u) = fromUrl True u
 
 {- Constructs a Repo from the path specified in the git remotes of
  - another Repo. -}
 fromRemotePath :: FilePath -> Repo -> IO Repo
 fromRemotePath dir repo = do
-	dir' <- expandTilde dir
-	fromPath $ repoPath repo </> dir'
+        dir' <- expandTilde dir
+        fromPath $ repoPath repo </> dir'
 
 {- Git remotes can have a directory that is specified relative
  - to the user's home directory, or that contains tilde expansions.
@@ -212,73 +212,73 @@ fromRemotePath dir repo = do
  -}
 repoAbsPath :: OsPath -> IO OsPath
 repoAbsPath d = do
-	d' <- expandTilde (fromOsPath d)
-	h <- myHomeDir
-	return $ toOsPath h </> d'
+        d' <- expandTilde (fromOsPath d)
+        h <- myHomeDir
+        return $ toOsPath h </> d'
 
 expandTilde :: FilePath -> IO OsPath
 #ifdef mingw32_HOST_OS
 expandTilde = return . toOsPath
 #else
 expandTilde p = expandt True p
-	-- If unable to expand a tilde, eg due to a user not existing,
-	-- use the path as given.
-	`catchNonAsync` (const (return (toOsPath p)))
+        -- If unable to expand a tilde, eg due to a user not existing,
+        -- use the path as given.
+        `catchNonAsync` (const (return (toOsPath p)))
   where
-	expandt _ [] = return $ literalOsPath ""
-	expandt _ ('/':cs) = do
-		v <- expandt True cs
-		return $ literalOsPath "/" <> v
-	expandt True ('~':'/':cs) = do
-		h <- myHomeDir
-		return $ toOsPath h </> toOsPath cs
-	expandt True "~" = toOsPath <$> myHomeDir
-	expandt True ('~':cs) = do
-		let (name, rest) = findname "" cs
-		u <- getUserEntryForName name
-		return $ toOsPath (homeDirectory u) </> toOsPath rest
-	expandt _ (c:cs) = do
-		v <- expandt False cs
-		return $ toOsPath [c] <> v
-	findname n [] = (n, "")
-	findname n (c:cs)
-		| c == '/' = (n, cs)
-		| otherwise = findname (n++[c]) cs
+        expandt _ [] = return $ literalOsPath ""
+        expandt _ ('/':cs) = do
+                v <- expandt True cs
+                return $ literalOsPath "/" <> v
+        expandt True ('~':'/':cs) = do
+                h <- myHomeDir
+                return $ toOsPath h </> toOsPath cs
+        expandt True "~" = toOsPath <$> myHomeDir
+        expandt True ('~':cs) = do
+                let (name, rest) = findname "" cs
+                u <- getUserEntryForName name
+                return $ toOsPath (homeDirectory u) </> toOsPath rest
+        expandt _ (c:cs) = do
+                v <- expandt False cs
+                return $ toOsPath [c] <> v
+        findname n [] = (n, "")
+        findname n (c:cs)
+                | c == '/' = (n, cs)
+                | otherwise = findname (n++[c]) cs
 #endif
 
 {- Checks if a git repository exists in a directory. Does not find
  - git repositories in parent directories. -}
 checkForRepo :: OsPath -> IO (Maybe RepoLocation)
 checkForRepo dir = 
-	check isRepo $
-		check (checkGitDirFile dir) $
-			check (checkdir (isBareRepo dir)) $
-				return Nothing
+        check isRepo $
+                check (checkGitDirFile dir) $
+                        check (checkdir (isBareRepo dir)) $
+                                return Nothing
   where
-	check test cont = maybe cont (return . Just) =<< test
-	checkdir c = ifM c
-		( return $ Just $ LocalUnknown dir
-		, return Nothing
-		)
-	isRepo = checkdir $ 
-		doesFileExist (dir </> literalOsPath ".git" </> literalOsPath "config")
-			<||>
-		-- A git-worktree lacks .git/config, but has .git/gitdir.
-		-- (Normally the .git is a file, not a symlink, but it can
-		-- be converted to a symlink and git will still work;
-		-- this handles that case.)
-		doesFileExist (dir </>  literalOsPath ".git" </> literalOsPath "gitdir")
+        check test cont = maybe cont (return . Just) =<< test
+        checkdir c = ifM c
+                ( return $ Just $ LocalUnknown dir
+                , return Nothing
+                )
+        isRepo = checkdir $ 
+                doesFileExist (dir </> literalOsPath ".git" </> literalOsPath "config")
+                        <||>
+                -- A git-worktree lacks .git/config, but has .git/gitdir.
+                -- (Normally the .git is a file, not a symlink, but it can
+                -- be converted to a symlink and git will still work;
+                -- this handles that case.)
+                doesFileExist (dir </>  literalOsPath ".git" </> literalOsPath "gitdir")
 
 isBareRepo :: OsPath -> IO Bool
 isBareRepo dir = doesFileExist (dir </> literalOsPath "config")
-	<&&> doesDirectoryExist (dir </> literalOsPath "objects")
+        <&&> doesDirectoryExist (dir </> literalOsPath "objects")
 
 -- Check for a .git file.
 checkGitDirFile :: OsPath -> IO (Maybe RepoLocation)
 checkGitDirFile dir = adjustGitDirFile' $ Local 
-	{ gitdir = dir </> literalOsPath ".git"
-	, worktree = Just dir
-	}
+        { gitdir = dir </> literalOsPath ".git"
+        , worktree = Just dir
+        }
 
 -- git-submodule, git-worktree, and --separate-git-dir
 -- make .git be a file pointing to the real git directory.
@@ -289,32 +289,32 @@ adjustGitDirFile loc = fromMaybe loc <$> adjustGitDirFile' loc
 
 adjustGitDirFile' :: RepoLocation -> IO (Maybe RepoLocation)
 adjustGitDirFile' loc@(Local {}) = do
-	let gd = gitdir loc
-	c <- firstLine <$> catchDefaultIO "" (readFileString gd)
-	if gitdirprefix `isPrefixOf` c
-		then do
-			top <- takeDirectory <$> absPath gd
-			return $ Just $ loc
-				{ gitdir = absPathFrom top $ 
-					toOsPath $ drop (length gitdirprefix) c
-				}
-		else return Nothing
+        let gd = gitdir loc
+        c <- firstLine <$> catchDefaultIO "" (readFileString gd)
+        if gitdirprefix `isPrefixOf` c
+                then do
+                        top <- takeDirectory <$> absPath gd
+                        return $ Just $ loc
+                                { gitdir = absPathFrom top $ 
+                                        toOsPath $ drop (length gitdirprefix) c
+                                }
+                else return Nothing
  where
-	gitdirprefix :: String
-	gitdirprefix = "gitdir: "
+        gitdirprefix :: String
+        gitdirprefix = "gitdir: "
 adjustGitDirFile' _ = error "internal"
 
 newFrom :: RepoLocation -> Repo
 newFrom l = Repo
-	{ location = l
-	, config = M.empty
-	, fullconfig = M.empty
-	, remoteName = Nothing
-	, gitEnv = Nothing
-	, gitEnvOverridesGitDir = False
-	, gitGlobalOpts = []
-	, gitDirSpecifiedExplicitly = False
-	, repoPathSpecifiedExplicitly = False
-	, mainWorkTreePath = Nothing
-	}
+        { location = l
+        , config = M.empty
+        , fullconfig = M.empty
+        , remoteName = Nothing
+        , gitEnv = Nothing
+        , gitEnvOverridesGitDir = False
+        , gitGlobalOpts = []
+        , gitDirSpecifiedExplicitly = False
+        , repoPathSpecifiedExplicitly = False
+        , mainWorkTreePath = Nothing
+        }
 

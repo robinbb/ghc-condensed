@@ -11,22 +11,21 @@
  -}
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.FreeDesktop (
-	DesktopEntry,	
-	genDesktopEntry,
-	buildDesktopMenuFile,
-	writeDesktopMenuFile,
-	desktopMenuFilePath,
-	autoStartPath,
-	iconDir,
-	iconFilePath,
-	systemDataDir,
-	systemConfigDir,
-	userDataDir,
-	userConfigDir,
-	userDesktopDir
+        DesktopEntry,   
+        genDesktopEntry,
+        buildDesktopMenuFile,
+        writeDesktopMenuFile,
+        desktopMenuFilePath,
+        autoStartPath,
+        iconDir,
+        iconFilePath,
+        systemDataDir,
+        systemConfigDir,
+        userDataDir,
+        userConfigDir,
+        userDesktopDir
 ) where
 
 import Data.String (fromString)
@@ -53,51 +52,51 @@ data Value = StringV String | BoolV Bool | NumericV Float | ListV [Value]
 toString :: Value -> String
 toString (StringV s) = s
 toString (BoolV b)
-	| b = "true"
-	| otherwise = "false"
+        | b = "true"
+        | otherwise = "false"
 toString (NumericV f) = show f
 toString (ListV l)
-	| null l = ""
-	| otherwise = (intercalate ";" $ map (concatMap escapesemi . toString) l) ++ ";"
+        | null l = ""
+        | otherwise = (intercalate ";" $ map (concatMap escapesemi . toString) l) ++ ";"
   where
-	escapesemi ';' = "\\;"
-	escapesemi c = [c]
+        escapesemi ';' = "\\;"
+        escapesemi c = [c]
 
 genDesktopEntry :: String -> String -> Bool -> FilePath -> Maybe String -> [String] -> DesktopEntry
 genDesktopEntry name comment terminal program icon categories = catMaybes
-	[ item "Type" StringV "Application"
-	, item "Version" NumericV 1.0
-	, item "Name" StringV name
-	, item "Comment" StringV comment
-	, item "Terminal" BoolV terminal
-	, item "Exec" StringV program
-	, maybe Nothing (item "Icon" StringV) icon
-	, item "Categories" ListV (map StringV categories)
-	]
+        [ item "Type" StringV "Application"
+        , item "Version" NumericV 1.0
+        , item "Name" StringV name
+        , item "Comment" StringV comment
+        , item "Terminal" BoolV terminal
+        , item "Exec" StringV program
+        , maybe Nothing (item "Icon" StringV) icon
+        , item "Categories" ListV (map StringV categories)
+        ]
   where
-	item x c y = Just (x, c y)
+        item x c y = Just (x, c y)
 
 buildDesktopMenuFile :: DesktopEntry -> String
 buildDesktopMenuFile d = unlines ("[Desktop Entry]" : map keyvalue d) ++ "\n"
   where
-	keyvalue (k, v) = k ++ "=" ++ toString v
+        keyvalue (k, v) = k ++ "=" ++ toString v
 
 writeDesktopMenuFile :: DesktopEntry -> OsPath -> IO ()
 writeDesktopMenuFile d file = do
-	createDirectoryIfMissing True (takeDirectory file)
-	writeFileString file $ buildDesktopMenuFile d
+        createDirectoryIfMissing True (takeDirectory file)
+        writeFileString file $ buildDesktopMenuFile d
 
 {- Path to use for a desktop menu file, in either the systemDataDir or
  - the userDataDir -}
 desktopMenuFilePath :: String -> OsPath -> OsPath
 desktopMenuFilePath basename datadir = 
-	datadir </> literalOsPath "applications" </> desktopfile basename
+        datadir </> literalOsPath "applications" </> desktopfile basename
 
 {- Path to use for a desktop autostart file, in either the systemDataDir
  - or the userDataDir -}
 autoStartPath :: String -> OsPath -> OsPath
 autoStartPath basename configdir =
-	configdir </> literalOsPath "autostart" </> desktopfile basename
+        configdir </> literalOsPath "autostart" </> desktopfile basename
 
 {- Base directory to install an icon file, in either the systemDataDir
  - or the userDatadir. -}
@@ -109,7 +108,7 @@ iconDir datadir = datadir </> literalOsPath "icons" </> literalOsPath "hicolor"
  - The resolution is something like "48x48" or "scalable". -}
 iconFilePath :: OsPath -> String -> OsPath -> OsPath
 iconFilePath file resolution icondir =
-	icondir </> toOsPath resolution </> literalOsPath "apps" </> file
+        icondir </> toOsPath resolution </> literalOsPath "apps" </> file
 
 desktopfile :: FilePath -> OsPath
 desktopfile f = toOsPath $ f ++ ".desktop"
@@ -138,14 +137,14 @@ userConfigDir = toOsPath <$> xdgEnvHome "CONFIG_HOME" ".config"
 userDesktopDir :: IO FilePath
 userDesktopDir = maybe fallback return =<< (parse <$> xdg_user_dir)
   where
-	parse s = case lines <$> s of
-		Just (l:_) -> Just l
-		_ -> Nothing
-	xdg_user_dir = catchMaybeIO $ readProcess "xdg-user-dir" ["DESKTOP"]
-	fallback = xdgEnvHome "DESKTOP_DIR" "Desktop"
+        parse s = case lines <$> s of
+                Just (l:_) -> Just l
+                _ -> Nothing
+        xdg_user_dir = catchMaybeIO $ readProcess "xdg-user-dir" ["DESKTOP"]
+        fallback = xdgEnvHome "DESKTOP_DIR" "Desktop"
 
 xdgEnvHome :: String -> String -> IO String
 xdgEnvHome envbase homedef = do
-	home <- toOsPath <$> myHomeDir
-	catchDefaultIO (fromOsPath $ home </> toOsPath homedef) $
-		getEnv ("XDG_" ++ envbase)
+        home <- toOsPath <$> myHomeDir
+        catchDefaultIO (fromOsPath $ home </> toOsPath homedef) $
+                getEnv ("XDG_" ++ envbase)

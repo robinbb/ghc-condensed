@@ -12,4 +12,4 @@ import Data.Eq (Eq)
 import System.Posix
 
 data LockStatus = StatusUnLocked | StatusLockedBy ProcessID | StatusNoLockFile
-	deriving (Eq)
+        deriving (Eq)

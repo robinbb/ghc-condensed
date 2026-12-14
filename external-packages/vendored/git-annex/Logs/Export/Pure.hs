@@ -8,18 +8,18 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 module Logs.Export.Pure (
-	Exported,
-	mkExported,
-	updateExportedTreeish,
-	updateIncompleteExportedTreeish,
-	ExportParticipants(..),
-	ExportChange(..),
-	exportedTreeishes,
-	incompleteExportedTreeishes,
-	parseExportLog,
-	parseExportLogMap,
-	buildExportLog,
-	updateForExportChange,
+        Exported,
+        mkExported,
+        updateExportedTreeish,
+        updateIncompleteExportedTreeish,
+        ExportParticipants(..),
+        ExportChange(..),
+        exportedTreeishes,
+        incompleteExportedTreeishes,
+        parseExportLog,
+        parseExportLogMap,
+        buildExportLog,
+        updateForExportChange,
 ) where
 
 import Data.Bool (Bool(True), otherwise, (||))
@@ -42,10 +42,10 @@ import Data.ByteString.Builder
 -- This constructor is not itself exported to other modules, to enforce
 -- consistent use of exportedTreeishes.
 data Exported = Exported
-	{ exportedTreeish :: Git.Ref
-	, incompleteExportedTreeish :: [Git.Ref]
-	}
-	deriving (Eq, Show)
+        { exportedTreeish :: Git.Ref
+        , incompleteExportedTreeish :: [Git.Ref]
+        }
+        deriving (Eq, Show)
 
 mkExported :: Git.Ref -> [Git.Ref] -> Exported
 mkExported = Exported
@@ -68,15 +68,15 @@ incompleteExportedTreeishes :: [Exported] -> [Git.Ref]
 incompleteExportedTreeishes = concatMap incompleteExportedTreeish
 
 data ExportParticipants = ExportParticipants
-	{ exportFrom :: UUID
-	, exportTo :: UUID
-	}
-	deriving (Eq, Ord, Show)
+        { exportFrom :: UUID
+        , exportTo :: UUID
+        }
+        deriving (Eq, Ord, Show)
 
 data ExportChange = ExportChange
-	{ oldTreeish :: [Git.Ref]
-	, newTreeish :: Git.Ref
-	}
+        { oldTreeish :: [Git.Ref]
+        , newTreeish :: Git.Ref
+        }
 
 parseExportLog :: L.ByteString -> MapLog ExportParticipants Exported
 parseExportLog = parseMapLog exportParticipantsParser exportedParser
@@ -89,28 +89,28 @@ buildExportLog = buildMapLog buildExportParticipants buildExported
 
 buildExportParticipants :: ExportParticipants -> Builder
 buildExportParticipants ep = 
-	buildUUID (exportFrom ep) <> sep <> buildUUID (exportTo ep)
+        buildUUID (exportFrom ep) <> sep <> buildUUID (exportTo ep)
   where
-	sep = charUtf8 ':'
+        sep = charUtf8 ':'
 
 exportParticipantsParser :: A.Parser ExportParticipants
 exportParticipantsParser = ExportParticipants
-	<$> (toUUID <$> A8.takeWhile1 (/= ':'))
-	<* A8.char ':'
-	<*> (toUUID <$> A8.takeWhile1 (const True))
+        <$> (toUUID <$> A8.takeWhile1 (/= ':'))
+        <* A8.char ':'
+        <*> (toUUID <$> A8.takeWhile1 (const True))
 
 buildExported :: Exported -> Builder
 buildExported exported = go (exportedTreeish exported : incompleteExportedTreeish exported)
   where
-	go [] = mempty
-	go (r:rs) = rref r <> mconcat [ charUtf8 ' ' <> rref r' | r' <- rs ]
-	rref = byteString . Git.fromRef'
+        go [] = mempty
+        go (r:rs) = rref r <> mconcat [ charUtf8 ' ' <> rref r' | r' <- rs ]
+        rref = byteString . Git.fromRef'
 
 exportedParser :: A.Parser Exported
 exportedParser = Exported <$> refparser <*> many refparser
   where
-	refparser = (Git.Ref <$> A8.takeWhile1 (/= ' ') )
-		<* ((const () <$> A8.char ' ') <|> A.endOfInput)
+        refparser = (Git.Ref <$> A8.takeWhile1 (/= ' ') )
+                <* ((const () <$> A8.char ' ') <|> A.endOfInput)
 
 -- Used when recording that an export is under way.
 -- Any LogEntry for the oldTreeish will be updated to the newTreeish.
@@ -119,7 +119,7 @@ exportedParser = Exported <$> refparser <*> many refparser
 -- forward in lock-step.
 updateForExportChange :: UUID -> ExportChange -> CandidateVectorClock -> UUID -> ExportParticipants -> LogEntry Exported -> LogEntry Exported
 updateForExportChange remoteuuid ec c hereuuid ep le@(LogEntry lc exported@(Exported { exportedTreeish = t }))
-	| hereuuid == exportFrom ep || remoteuuid /= exportTo ep || t `notElem` oldTreeish ec = le
-	| otherwise = LogEntry c' (exported { exportedTreeish = newTreeish ec })
+        | hereuuid == exportFrom ep || remoteuuid /= exportTo ep || t `notElem` oldTreeish ec = le
+        | otherwise = LogEntry c' (exported { exportedTreeish = newTreeish ec })
   where
-	c' = advanceVectorClock c [lc]
+        c' = advanceVectorClock c [lc]

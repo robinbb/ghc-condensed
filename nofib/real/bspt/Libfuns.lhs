@@ -2,7 +2,7 @@
 
 	Module for local dummy parallel annotations
 
->		(par, plist, seq)
+>               (par, plist, seq)
 > where
 
 
@@ -10,9 +10,9 @@
 > par _ y =  y
 
 > plist l = par (pl l) l
->		where
->		pl [] = []
->		pl (a:l) = par a (pl l)
+>               where
+>               pl [] = []
+>               pl (a:l) = par a (pl l)
 
 	
 > --1.3:seq x y = y	

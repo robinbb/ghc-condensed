@@ -30,9 +30,9 @@ qpart le x [] rlt rge r =
     rqsort le rlt (x:rqsort le rge r)
 qpart le x (y:ys) rlt rge r =
     if le x y then
-	qpart le x ys rlt (y:rge) r
+        qpart le x ys rlt (y:rge) r
     else
-	qpart le x ys (y:rlt) rge r
+        qpart le x ys (y:rlt) rge r
 
 -- rqsort is as qsort but anti-stable, i.e. reverses equal elements
 rqsort _ []     r = r
@@ -43,7 +43,7 @@ rqpart le x [] rle rgt r =
     qsort le rle (x:qsort le rgt r)
 rqpart le x (y:ys) rle rgt r =
     if le y x then
-	rqpart le x ys (y:rle) rgt r
+        rqpart le x ys (y:rle) rgt r
     else
-	rqpart le x ys rle (y:rgt) r
+        rqpart le x ys rle (y:rgt) r
 

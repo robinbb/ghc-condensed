@@ -9,10 +9,10 @@
 {-# LANGUAGE CPP #-}
 
 module Config (
-	module Config,
-	annexConfig,
-	remoteAnnexConfig,
-	remoteConfig,
+        module Config,
+        annexConfig,
+        remoteAnnexConfig,
+        remoteConfig,
 ) where
 
 import Data.String (fromString)
@@ -52,12 +52,12 @@ getConfigMaybe key = fromRepo $ Git.Config.getMaybe key
 {- Changes a git config setting in both internal state and .git/config -}
 setConfig :: ConfigKey -> String -> Annex ()
 setConfig (ConfigKey key) value = do
-	inRepo $ Git.Command.run
-		[ Param "config"
-		, Param (decodeBS key)
-		, Param value
-		]
-	reloadConfig
+        inRepo $ Git.Command.run
+                [ Param "config"
+                , Param (decodeBS key)
+                , Param value
+                ]
+        reloadConfig
 
 reloadConfig :: Annex ()
 reloadConfig = Annex.changeGitRepo =<< inRepo Git.Config.reRead
@@ -76,7 +76,7 @@ remoteCost gc pc d = fromMaybe d <$> remoteCost' gc pc
 
 remoteCost' :: RemoteGitConfig -> ParsedRemoteConfig -> Annex (Maybe Cost)
 remoteCost' gc pc = maybe (getRemoteConfigValue costField pc) Just
-	<$> liftIO (getDynamicConfig $ remoteAnnexCost gc)
+        <$> liftIO (getDynamicConfig $ remoteAnnexCost gc)
 
 setRemoteCost :: RemoteNameable r => r -> Cost -> Annex ()
 setRemoteCost r c = setConfig (remoteAnnexConfig r "cost") (show c)
@@ -110,9 +110,9 @@ setRemoteSkipFetchAll r b = setConfig (remoteConfig r "skipFetchAll") (Git.Confi
 
 setRemoteConfigVerification :: RemoteNameable r => r -> RemoteConfigVerification -> Annex ()
 setRemoteConfigVerification r = 
-	maybe (unsetConfig c) (setConfig c) . formatRemoteConfigVerification
+        maybe (unsetConfig c) (setConfig c) . formatRemoteConfigVerification
   where
-	c = remoteAnnexConfig r "verified"
+        c = remoteAnnexConfig r "verified"
 
 isBareRepo :: Annex Bool
 isBareRepo = fromRepo Git.repoIsLocalBare
@@ -125,14 +125,14 @@ crippledFileSystem = annexCrippledFileSystem <$> Annex.getGitConfig
 
 setCrippledFileSystem :: Bool -> Annex ()
 setCrippledFileSystem b =
-	setConfig (annexConfig "crippledfilesystem") (Git.Config.boolConfig b)
+        setConfig (annexConfig "crippledfilesystem") (Git.Config.boolConfig b)
 
 pidLockFile :: Annex (Maybe OsPath)
 #ifndef mingw32_HOST_OS
 pidLockFile = ifM (annexPidLock <$> Annex.getGitConfig)
-	( Just <$> Annex.fromRepo gitAnnexPidLockFile
-	, pure Nothing
-	)
+        ( Just <$> Annex.fromRepo gitAnnexPidLockFile
+        , pure Nothing
+        )
 #else
 pidLockFile = pure Nothing
 #endif
@@ -140,8 +140,8 @@ pidLockFile = pure Nothing
 splitRemoteAnnexTrackingBranchSubdir :: Git.Ref -> (Git.Ref, Maybe TopFilePath)
 splitRemoteAnnexTrackingBranchSubdir tb = (branch, subdir)
   where
-	(b, p) = separate' (== (fromIntegral (ord ':'))) (Git.fromRef' tb)
-	branch = Git.Ref b
-	subdir = if S.null p
-		then Nothing
-		else Just (asTopFilePath (toOsPath p))
+        (b, p) = separate' (== (fromIntegral (ord ':'))) (Git.fromRef' tb)
+        branch = Git.Ref b
+        subdir = if S.null p
+                then Nothing
+                else Just (asTopFilePath (toOsPath p))

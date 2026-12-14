@@ -43,14 +43,14 @@ upgradeableVersions = map RepoVersion [2..10]
 
 autoUpgradeableVersions :: M.Map RepoVersion RepoVersion
 autoUpgradeableVersions = M.fromList
-	[ (RepoVersion 3, defaultVersion)
-	, (RepoVersion 4, defaultVersion)
-	, (RepoVersion 5, defaultVersion)
-	, (RepoVersion 6, defaultVersion)
-	, (RepoVersion 7, defaultVersion)
-	, (RepoVersion 8, defaultVersion)
-	, (RepoVersion 9, defaultVersion)
-	]
+        [ (RepoVersion 3, defaultVersion)
+        , (RepoVersion 4, defaultVersion)
+        , (RepoVersion 5, defaultVersion)
+        , (RepoVersion 6, defaultVersion)
+        , (RepoVersion 7, defaultVersion)
+        , (RepoVersion 8, defaultVersion)
+        , (RepoVersion 9, defaultVersion)
+        ]
 
 versionField :: ConfigKey
 versionField = annexConfig "version"
@@ -66,10 +66,10 @@ removeVersion = unsetConfig versionField
 
 versionSupportsFilterProcess :: Maybe RepoVersion -> Bool
 versionSupportsFilterProcess (Just v) 
-	| v >= RepoVersion 9 = True
+        | v >= RepoVersion 9 = True
 versionSupportsFilterProcess _ = False
 
 versionNeedsWritableContentFiles :: Maybe RepoVersion -> Bool
 versionNeedsWritableContentFiles (Just v) 
-	| v >= RepoVersion 10 = False
+        | v >= RepoVersion 10 = False
 versionNeedsWritableContentFiles _ = True

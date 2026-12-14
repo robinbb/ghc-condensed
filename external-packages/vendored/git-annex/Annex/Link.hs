@@ -79,41 +79,41 @@ isAnnexLink file = maybe Nothing parseLinkTargetOrPointer <$> getAnnexLinkTarget
  -}
 getAnnexLinkTarget :: OsPath -> Annex (Maybe LinkTarget)
 getAnnexLinkTarget f = getAnnexLinkTarget' f
-	=<< (coreSymlinks <$> Annex.getGitConfig)
+        =<< (coreSymlinks <$> Annex.getGitConfig)
 
 {- Pass False to force looking inside file, for when git checks out
  - symlinks as plain files. -}
 getAnnexLinkTarget' :: OsPath -> Bool -> Annex (Maybe LinkTarget)
 getAnnexLinkTarget' file coresymlinks = if coresymlinks
-	then check probesymlink $
-		return Nothing
-	else check probesymlink $
-		check probefilecontent $
-			return Nothing
+        then check probesymlink $
+                return Nothing
+        else check probesymlink $
+                check probefilecontent $
+                        return Nothing
   where
-	check getlinktarget fallback = 
-		liftIO (catchMaybeIO getlinktarget) >>= \case
-			Just l
-				| isLinkToAnnex l -> return (Just l)
-				| otherwise -> return Nothing
-			Nothing -> fallback
+        check getlinktarget fallback = 
+                liftIO (catchMaybeIO getlinktarget) >>= \case
+                        Just l
+                                | isLinkToAnnex l -> return (Just l)
+                                | otherwise -> return Nothing
+                        Nothing -> fallback
 
-	probesymlink = R.readSymbolicLink (fromOsPath file)
+        probesymlink = R.readSymbolicLink (fromOsPath file)
 
-	probefilecontent = F.withFile file ReadMode $ \h -> do
-		s <- S.hGet h maxSymlinkSz
-		-- If we got the full amount, the file is too large
-		-- to be a symlink target.
-		return $ if S.length s == maxSymlinkSz
-			then mempty
-			else 
-				-- If there are any NUL or newline
-				-- characters, or whitespace, we
-				-- certainly don't have a symlink to a
-				-- git-annex key.
-				if any (`S8.elem` s) ("\0\n\r \t" :: [Char])
-					then mempty
-					else s
+        probefilecontent = F.withFile file ReadMode $ \h -> do
+                s <- S.hGet h maxSymlinkSz
+                -- If we got the full amount, the file is too large
+                -- to be a symlink target.
+                return $ if S.length s == maxSymlinkSz
+                        then mempty
+                        else 
+                                -- If there are any NUL or newline
+                                -- characters, or whitespace, we
+                                -- certainly don't have a symlink to a
+                                -- git-annex key.
+                                if any (`S8.elem` s) ("\0\n\r \t" :: [Char])
+                                        then mempty
+                                        else s
 
 makeAnnexLink :: LinkTarget -> OsPath -> Annex ()
 makeAnnexLink = makeGitLink
@@ -127,30 +127,30 @@ makeAnnexLink = makeGitLink
  -}
 makeGitLink :: LinkTarget -> OsPath -> Annex ()
 makeGitLink linktarget file = ifM (coreSymlinks <$> Annex.getGitConfig)
-	( liftIO $ do
-		void $ tryIO $ removeFile file
-		R.createSymbolicLink linktarget (fromOsPath file)
-	, liftIO $ F.writeFile' file linktarget
-	)
+        ( liftIO $ do
+                void $ tryIO $ removeFile file
+                R.createSymbolicLink linktarget (fromOsPath file)
+        , liftIO $ F.writeFile' file linktarget
+        )
 
 {- Creates a link on disk, and additionally stages it in git. -}
 addAnnexLink :: LinkTarget -> OsPath -> Annex ()
 addAnnexLink linktarget file = do
-	makeAnnexLink linktarget file
-	stageSymlink file =<< hashSymlink linktarget
+        makeAnnexLink linktarget file
+        stageSymlink file =<< hashSymlink linktarget
 
 {- Injects a symlink target into git, returning its Sha. -}
 hashSymlink :: LinkTarget -> Annex Sha
 hashSymlink = go . fromOsPath . toInternalGitPath . toOsPath
   where
-	go :: LinkTarget -> Annex Sha
-	go = hashBlob
+        go :: LinkTarget -> Annex Sha
+        go = hashBlob
 
 {- Stages a symlink to an annexed object, using a Sha of its target. -}
 stageSymlink :: OsPath -> Sha -> Annex ()
 stageSymlink file sha =
-	Annex.Queue.addUpdateIndex =<<
-		inRepo (Git.UpdateIndex.stageSymlink file sha)
+        Annex.Queue.addUpdateIndex =<<
+                inRepo (Git.UpdateIndex.stageSymlink file sha)
 
 {- Injects a pointer file content into git, returning its Sha. -}
 hashPointerFile :: Key -> Annex Sha
@@ -159,22 +159,22 @@ hashPointerFile key = hashBlob $ formatPointer key
 {- Stages a pointer file, using a Sha of its content -}
 stagePointerFile :: OsPath -> Maybe FileMode -> Sha -> Annex ()
 stagePointerFile file mode sha =
-	Annex.Queue.addUpdateIndex =<<
-		inRepo (Git.UpdateIndex.stageFile sha treeitemtype file)
+        Annex.Queue.addUpdateIndex =<<
+                inRepo (Git.UpdateIndex.stageFile sha treeitemtype file)
   where
-	treeitemtype
-		| maybe False isExecutable mode = TreeExecutable
-		| otherwise = TreeFile
+        treeitemtype
+                | maybe False isExecutable mode = TreeExecutable
+                | otherwise = TreeFile
 
 writePointerFile :: OsPath -> Key -> Maybe FileMode -> IO ()
 writePointerFile file k mode = do
-	F.writeFile' file (formatPointer k)
-	maybe noop (R.setFileMode (fromOsPath file)) mode
+        F.writeFile' file (formatPointer k)
+        maybe noop (R.setFileMode (fromOsPath file)) mode
 
 data Restage
-	= NoRestage
-	| QueueRestage
-	| LaterRestage
+        = NoRestage
+        | QueueRestage
+        | LaterRestage
 
 {- Restage pointer file. This is used after updating a worktree file
  - when content is added/removed, to prevent git status from showing
@@ -205,25 +205,25 @@ data Restage
  -}
 restagePointerFile :: Restage -> OsPath -> InodeCache -> Annex ()
 restagePointerFile NoRestage f orig = do
-	flip writeRestageLog orig =<< inRepo (toTopFilePath f)
-	toplevelWarning True $ unableToRestage $ Just f
+        flip writeRestageLog orig =<< inRepo (toTopFilePath f)
+        toplevelWarning True $ unableToRestage $ Just f
 {- Using the git queue prevents building up too large a number of updates
  - when many files are being processed.  -}
 restagePointerFile QueueRestage f orig = do
-	flip writeRestageLog orig =<< inRepo (toTopFilePath f)
-	unlessM (Annex.getState Annex.insmudgecleanfilter) $
-		Annex.Queue.addFlushAction restagePointerFileRunner [f]
+        flip writeRestageLog orig =<< inRepo (toTopFilePath f)
+        unlessM (Annex.getState Annex.insmudgecleanfilter) $
+                Annex.Queue.addFlushAction restagePointerFileRunner [f]
 {- Defer the restage until the end. -}
 restagePointerFile LaterRestage f orig = do
-	flip writeRestageLog orig =<< inRepo (toTopFilePath f)
-	unlessM (Annex.getState Annex.insmudgecleanfilter) $
-		Annex.addCleanupAction RestagePointerFiles $ 
-			restagePointerFiles =<< Annex.gitRepo
+        flip writeRestageLog orig =<< inRepo (toTopFilePath f)
+        unlessM (Annex.getState Annex.insmudgecleanfilter) $
+                Annex.addCleanupAction RestagePointerFiles $ 
+                        restagePointerFiles =<< Annex.gitRepo
 
 restagePointerFileRunner :: Git.Queue.FlushActionRunner Annex
 restagePointerFileRunner = 
-	Git.Queue.FlushActionRunner "restagePointerFiles" $ \r _fs ->
-		restagePointerFiles r
+        Git.Queue.FlushActionRunner "restagePointerFiles" $ \r _fs ->
+                restagePointerFiles r
 
 -- Restage all files in the restage log that have not been modified.
 --
@@ -235,87 +235,87 @@ restagePointerFileRunner =
 -- updated index file.
 restagePointerFiles :: Git.Repo -> Annex ()
 restagePointerFiles r = checkcanrun $ do
-	-- Flush any queued changes to the keys database, so they
-	-- are visible to child processes.
-	-- The database is closed because that may improve behavior
-	-- when run in Windows's WSL1, which has issues with
-	-- multiple writers to SQL databases.
-	liftIO . Database.Keys.Handle.closeDbHandle
-		=<< Annex.getRead Annex.keysdbhandle
-	realindex <- liftIO $ Git.Index.currentIndexFile r
-	numsz@(numfiles, _) <- calcnumsz
-	let lock = Git.Index.indexFileLock realindex
-	    lockindex = liftIO $ catchMaybeIO $ Git.LockFile.openLock' lock
-	    unlockindex = liftIO . maybe noop Git.LockFile.closeLock
-	    showwarning = warning $ unableToRestage Nothing
-	    go Nothing = showwarning
-	    go (Just _) = withtmpdir $ \tmpdir -> do
-		tsd <- getTSDelta 
-		let tmpindex = tmpdir </> literalOsPath "index"
-		let replaceindex = liftIO $ moveFile tmpindex realindex
-		let updatetmpindex = do
-			r' <- liftIO $ Git.Env.addGitEnv r Git.Index.indexEnv
-				. fromOsPath
-				=<< Git.Index.indexEnvVal tmpindex
-			configfilterprocess numsz $
-				runupdateindex tsd r' replaceindex
-			return True
-		ok <- liftIO (createLinkOrCopy realindex tmpindex)
-			<&&> catchBoolIO updatetmpindex
-		unless ok showwarning
-	when (numfiles > 0) $
-		bracket lockindex unlockindex go
+        -- Flush any queued changes to the keys database, so they
+        -- are visible to child processes.
+        -- The database is closed because that may improve behavior
+        -- when run in Windows's WSL1, which has issues with
+        -- multiple writers to SQL databases.
+        liftIO . Database.Keys.Handle.closeDbHandle
+                =<< Annex.getRead Annex.keysdbhandle
+        realindex <- liftIO $ Git.Index.currentIndexFile r
+        numsz@(numfiles, _) <- calcnumsz
+        let lock = Git.Index.indexFileLock realindex
+            lockindex = liftIO $ catchMaybeIO $ Git.LockFile.openLock' lock
+            unlockindex = liftIO . maybe noop Git.LockFile.closeLock
+            showwarning = warning $ unableToRestage Nothing
+            go Nothing = showwarning
+            go (Just _) = withtmpdir $ \tmpdir -> do
+                tsd <- getTSDelta 
+                let tmpindex = tmpdir </> literalOsPath "index"
+                let replaceindex = liftIO $ moveFile tmpindex realindex
+                let updatetmpindex = do
+                        r' <- liftIO $ Git.Env.addGitEnv r Git.Index.indexEnv
+                                . fromOsPath
+                                =<< Git.Index.indexEnvVal tmpindex
+                        configfilterprocess numsz $
+                                runupdateindex tsd r' replaceindex
+                        return True
+                ok <- liftIO (createLinkOrCopy realindex tmpindex)
+                        <&&> catchBoolIO updatetmpindex
+                unless ok showwarning
+        when (numfiles > 0) $
+                bracket lockindex unlockindex go
   where
-	withtmpdir = withTmpDirIn
-		(Git.localGitDir r)
-		(literalOsPath "annexindex")
+        withtmpdir = withTmpDirIn
+                (Git.localGitDir r)
+                (literalOsPath "annexindex")
 
-	isunmodified tsd f orig = 
-		genInodeCache f tsd >>= return . \case
-			Nothing -> False
-			Just new -> compareStrong orig new
-			
-	{- Avoid git warning about CRLF munging -}
-	avoidcrlfwarning r' = r' { gitGlobalOpts = gitGlobalOpts r' ++
-		[ Param "-c"
-		, Param $ "core.safecrlf=" ++ boolConfig False
-		] }
-			
-	runupdateindex tsd r' replaceindex = 
-		runsGitAnnexChildProcessViaGit' (avoidcrlfwarning r') $ \r'' ->
-			Git.UpdateIndex.refreshIndex r'' $ \feeder -> do
-				let atend = do
-					-- wait for index write
-					liftIO $ feeder Nothing
-					replaceindex
-				streamRestageLog atend $ \topf ic -> do
-					let f = fromTopFilePath topf r''
-					liftIO $ whenM (isunmodified tsd f ic) $
-						feedupdateindex f feeder
-	
-	{- update-index is documented as picky about "./file" and it
+        isunmodified tsd f orig = 
+                genInodeCache f tsd >>= return . \case
+                        Nothing -> False
+                        Just new -> compareStrong orig new
+                        
+        {- Avoid git warning about CRLF munging -}
+        avoidcrlfwarning r' = r' { gitGlobalOpts = gitGlobalOpts r' ++
+                [ Param "-c"
+                , Param $ "core.safecrlf=" ++ boolConfig False
+                ] }
+                        
+        runupdateindex tsd r' replaceindex = 
+                runsGitAnnexChildProcessViaGit' (avoidcrlfwarning r') $ \r'' ->
+                        Git.UpdateIndex.refreshIndex r'' $ \feeder -> do
+                                let atend = do
+                                        -- wait for index write
+                                        liftIO $ feeder Nothing
+                                        replaceindex
+                                streamRestageLog atend $ \topf ic -> do
+                                        let f = fromTopFilePath topf r''
+                                        liftIO $ whenM (isunmodified tsd f ic) $
+                                                feedupdateindex f feeder
+        
+        {- update-index is documented as picky about "./file" and it
 	 - fails on "../../repo/path/file" when cwd is not in the repo 
 	 - being acted on. Avoid these problems with an absolute path.
 	 -}
-	feedupdateindex f feeder = do
-		absf <- absPath f
-		feeder (Just absf)
-	
-	calcnumsz = calcRestageLog (0, 0) $ \(_f, ic) (numfiles, sizefiles) ->
-		(numfiles+1, sizefiles + inodeCacheFileSize ic)
+        feedupdateindex f feeder = do
+                absf <- absPath f
+                feeder (Just absf)
+        
+        calcnumsz = calcRestageLog (0, 0) $ \(_f, ic) (numfiles, sizefiles) ->
+                (numfiles+1, sizefiles + inodeCacheFileSize ic)
 
-	{- filter.annex.process configured to use git-annex filter-process
+        {- filter.annex.process configured to use git-annex filter-process
 	 - is sometimes faster and sometimes slower than using
 	 - git-annex smudge. The latter is run once per file, while
 	 - the former has the content of files piped to it.
 	 -}
-	filterprocessfaster :: (Integer, FileSize) -> Bool
-	filterprocessfaster (numfiles, sizefiles) = 
-		let estimate_enabled = sizefiles `div` 191739611
-		    estimate_disabled = numfiles `div` 7
-		in estimate_enabled <= estimate_disabled
-	 
-	 {- This disables filter.annex.process if it's set when it would
+        filterprocessfaster :: (Integer, FileSize) -> Bool
+        filterprocessfaster (numfiles, sizefiles) = 
+                let estimate_enabled = sizefiles `div` 191739611
+                    estimate_disabled = numfiles `div` 7
+                in estimate_enabled <= estimate_disabled
+         
+         {- This disables filter.annex.process if it's set when it would
 	  - probably not be faster to use it. Unfortunately, simply
 	  - passing -c filter.annex.process= also prevents git from
 	  - running the smudge filter, so .git/config has to be modified
@@ -323,40 +323,40 @@ restagePointerFiles r = checkcanrun $ do
 	  - case this process is terminated early, the next time this
 	  - runs it will take care of reversing the modification.
 	  -}
-	configfilterprocess numsz = bracket setup cleanup . const
-	  where
-		setup
-			| filterprocessfaster numsz = return Nothing
-			| otherwise = fromRepo (Git.Config.getMaybe ck) >>= \case
-				Nothing -> return Nothing
-				Just v -> do
-					void $ inRepo (Git.Config.change ckd (fromConfigValue v))
-					void $ inRepo (Git.Config.unset ck)
-					return (Just v)
-		cleanup (Just v) = do
-			void $ inRepo $ Git.Config.change ck (fromConfigValue v)
-			void $ inRepo (Git.Config.unset ckd)
-		cleanup Nothing = fromRepo (Git.Config.getMaybe ckd) >>= \case
-			Nothing -> return ()
-			Just v -> do
-				whenM (isNothing <$> fromRepo (Git.Config.getMaybe ck)) $
-					void $ inRepo (Git.Config.change ck (fromConfigValue v))
-				void $ inRepo (Git.Config.unset ckd)
-		ck = ConfigKey "filter.annex.process"
-		ckd = ConfigKey "filter.annex.process-temp-disabled"
+        configfilterprocess numsz = bracket setup cleanup . const
+          where
+                setup
+                        | filterprocessfaster numsz = return Nothing
+                        | otherwise = fromRepo (Git.Config.getMaybe ck) >>= \case
+                                Nothing -> return Nothing
+                                Just v -> do
+                                        void $ inRepo (Git.Config.change ckd (fromConfigValue v))
+                                        void $ inRepo (Git.Config.unset ck)
+                                        return (Just v)
+                cleanup (Just v) = do
+                        void $ inRepo $ Git.Config.change ck (fromConfigValue v)
+                        void $ inRepo (Git.Config.unset ckd)
+                cleanup Nothing = fromRepo (Git.Config.getMaybe ckd) >>= \case
+                        Nothing -> return ()
+                        Just v -> do
+                                whenM (isNothing <$> fromRepo (Git.Config.getMaybe ck)) $
+                                        void $ inRepo (Git.Config.change ck (fromConfigValue v))
+                                void $ inRepo (Git.Config.unset ckd)
+                ck = ConfigKey "filter.annex.process"
+                ckd = ConfigKey "filter.annex.process-temp-disabled"
 
-	checkcanrun a = unlessM (Annex.getState Annex.insmudgecleanfilter) $
-		unlessM (Annex.getState Annex.inreconcilestaged) $ a
+        checkcanrun a = unlessM (Annex.getState Annex.insmudgecleanfilter) $
+                unlessM (Annex.getState Annex.inreconcilestaged) $ a
 
 unableToRestage :: Maybe OsPath -> StringContainingQuotedPath
 unableToRestage mf =
-	"git status will show " <> maybe "some files" QuotedPath mf
-	<> " to be modified, since content availability has changed"
-	<> " and git-annex was unable to update the index."
-	<> " This is only a cosmetic problem affecting git status; git add,"
-	<> " git commit, etc won't be affected."
-	<> " To fix the git status display, you can run:"
-	<> " git-annex restage"
+        "git status will show " <> maybe "some files" QuotedPath mf
+        <> " to be modified, since content availability has changed"
+        <> " and git-annex was unable to update the index."
+        <> " This is only a cosmetic problem affecting git status; git add,"
+        <> " git commit, etc won't be affected."
+        <> " To fix the git status display, you can run:"
+        <> " git-annex restage"
 
 {- Parses a symlink target or a pointer file to a Key.
  -
@@ -369,66 +369,66 @@ unableToRestage mf =
  -}
 parseLinkTargetOrPointer :: S.ByteString -> Maybe Key
 parseLinkTargetOrPointer = either (const Nothing) id
-	. parseLinkTargetOrPointer'
+        . parseLinkTargetOrPointer'
 
 data InvalidAppendedPointerFile = InvalidAppendedPointerFile
 
 parseLinkTargetOrPointer' :: S.ByteString -> Either InvalidAppendedPointerFile (Maybe Key)
 parseLinkTargetOrPointer' b = 
-	let (firstline, rest) = S8.span (/= '\n') b
-	in case parsekey $ droptrailing '\r' firstline of
-		Just k
-			| S.length b > maxValidPointerSz -> Left InvalidAppendedPointerFile
-			| restvalid (dropleading '\n' rest) -> Right (Just k)
-			| otherwise -> Left InvalidAppendedPointerFile
-		Nothing -> Right Nothing
+        let (firstline, rest) = S8.span (/= '\n') b
+        in case parsekey $ droptrailing '\r' firstline of
+                Just k
+                        | S.length b > maxValidPointerSz -> Left InvalidAppendedPointerFile
+                        | restvalid (dropleading '\n' rest) -> Right (Just k)
+                        | otherwise -> Left InvalidAppendedPointerFile
+                Nothing -> Right Nothing
   where
-	parsekey l
-		| isLinkToAnnex l = fileKey $ toOsPath $
-			snd $ S8.breakEnd pathsep l
-		| otherwise = Nothing
+        parsekey l
+                | isLinkToAnnex l = fileKey $ toOsPath $
+                        snd $ S8.breakEnd pathsep l
+                | otherwise = Nothing
 
-	restvalid r
-		| S.null r = True
-		| otherwise = 
-			let (l, r') = S8.span (/= '\n') r
-			in validPointerLineTag `S.isInfixOf` l
-				&& (not (S8.null r') && S8.head r' == '\n')
-				&& restvalid (S8.tail r')
+        restvalid r
+                | S.null r = True
+                | otherwise = 
+                        let (l, r') = S8.span (/= '\n') r
+                        in validPointerLineTag `S.isInfixOf` l
+                                && (not (S8.null r') && S8.head r' == '\n')
+                                && restvalid (S8.tail r')
 
-	dropleading c l
-		| S.null l = l
-		| S8.head l == c = S8.tail l
-		| otherwise = l
-	
-	droptrailing c l
-		| S.null l = l
-		| S8.last l == c = S8.init l
-		| otherwise = l
-	
-	pathsep '/' = True
+        dropleading c l
+                | S.null l = l
+                | S8.head l == c = S8.tail l
+                | otherwise = l
+        
+        droptrailing c l
+                | S.null l = l
+                | S8.last l == c = S8.init l
+                | otherwise = l
+        
+        pathsep '/' = True
 #ifdef mingw32_HOST_OS
-	pathsep '\\' = True
+        pathsep '\\' = True
 #endif
-	pathsep _ = False
+        pathsep _ = False
 
 {- Avoid looking at more of the lazy ByteString than necessary since it
  - could be reading from a large file that is not a pointer file. -}
 parseLinkTargetOrPointerLazy :: L.ByteString -> Maybe Key
 parseLinkTargetOrPointerLazy = either (const Nothing) id
-	. parseLinkTargetOrPointerLazy'
+        . parseLinkTargetOrPointerLazy'
 
 parseLinkTargetOrPointerLazy' :: L.ByteString -> Either InvalidAppendedPointerFile (Maybe Key)
 parseLinkTargetOrPointerLazy' b = 
-	let b' = L.take (fromIntegral maxPointerSz) b
-	in parseLinkTargetOrPointer' (L.toStrict b')
+        let b' = L.take (fromIntegral maxPointerSz) b
+        in parseLinkTargetOrPointer' (L.toStrict b')
 
 formatPointer :: Key -> S.ByteString
 formatPointer k = fromOsPath prefix <> fromOsPath (keyFile k) <> nl
   where
-	prefix = toInternalGitPath $
-		pathSeparator `OS.cons` objectDir standardGitLocationMaker
-	nl = S8.singleton '\n'
+        prefix = toInternalGitPath $
+                pathSeparator `OS.cons` objectDir standardGitLocationMaker
+        nl = S8.singleton '\n'
 
 {- Maximum size of a file that could be a pointer to a key.
  - Check to avoid buffering really big files in git into
@@ -462,17 +462,17 @@ maxSymlinkSz = 8192
 isPointerFile :: OsPath -> IO (Maybe Key)
 isPointerFile f = catchDefaultIO Nothing $
 #if defined(mingw32_HOST_OS)
-	F.withFile f ReadMode readhandle
+        F.withFile f ReadMode readhandle
 #else
-	let open = do
-		fd <- openFdWithMode (fromOsPath f) ReadOnly Nothing
-			(defaultFileFlags { nofollow = True })
-			(CloseOnExecFlag True)
-		fdToHandle fd
-	in bracket open hClose readhandle
+        let open = do
+                fd <- openFdWithMode (fromOsPath f) ReadOnly Nothing
+                        (defaultFileFlags { nofollow = True })
+                        (CloseOnExecFlag True)
+                fdToHandle fd
+        in bracket open hClose readhandle
 #endif
   where
-	readhandle h = parseLinkTargetOrPointer <$> S.hGet h maxPointerSz
+        readhandle h = parseLinkTargetOrPointer <$> S.hGet h maxPointerSz
 
 {- Checks a symlink target or pointer file first line to see if it
  - appears to point to annexed content.
@@ -484,14 +484,14 @@ isPointerFile f = catchDefaultIO Nothing $
 isLinkToAnnex :: S.ByteString -> Bool
 isLinkToAnnex s = p `OS.isInfixOf` s'
 #ifdef mingw32_HOST_OS
-	-- '/' is used inside pointer files on Windows, not the native '\'
-	|| p' `OS.isInfixOf` s'
+        -- '/' is used inside pointer files on Windows, not the native '\'
+        || p' `OS.isInfixOf` s'
 #endif
   where
-	s' = toOsPath s
-	p = pathSeparator `OS.cons` objectDir standardGitLocationMaker
+        s' = toOsPath s
+        p = pathSeparator `OS.cons` objectDir standardGitLocationMaker
 #ifdef mingw32_HOST_OS
-	p' = toInternalGitPath p
+        p' = toInternalGitPath p
 #endif
 
 {- String that must appear on every line of a valid pointer file. -}

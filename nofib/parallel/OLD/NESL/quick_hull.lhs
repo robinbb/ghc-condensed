@@ -58,7 +58,7 @@ get_maximum gt (x:xs) = get_maximum' x xs
 \begin{code}
 cross_product :: Point -> Line -> Coor
 cross_product pt@(xo,yo) line@((x1,y1),(x2,y2))  =
-	      (x1-xo)*(y2-yo) - (y1-yo)*(x2-xo)
+              (x1-xo)*(y2-yo) - (y1-yo)*(x2-xo)
 
 (*.) = cross_product
 \end{code}
@@ -80,15 +80,15 @@ hsplit points p1 p2 =
            result = left_res ++ right_res
 #if defined(GRAN)
            strategy x = rnf pm `par`
-	                parList rnf pts_cross `par`
+                        parList rnf pts_cross `par`
                         parList rnf left_res  `par`
                         parList rnf right_res `par`
-                        rwhnf x	
+                        rwhnf x 
        in
        strategy $ result
 #else
        in
-       result	
+       result   
 #endif
 \end{code}
 
@@ -107,9 +107,9 @@ quick_hull points =
       -- _parGlobal_ 22# 22# 0# 0# right_res $
       strategy x = rnf minx `par`
                    rnf maxx `par`
-		   rnf left_res `par`
+                   rnf left_res `par`
                    rnf right_res `par`
-                   x	
+                   x    
   in
   strategy $ (left_res ++ right_res)
 #else
@@ -136,19 +136,19 @@ The main function:
 
 \begin{code}
 args_to_IntList a = if length a < 2
-		      then error "Usage: qh <lst-length> <max-elem>\n"
-		      else map (\ a1 -> fst ((readDec a1) !! 0)) a
+                      then error "Usage: qh <lst-length> <max-elem>\n"
+                      else map (\ a1 -> fst ((readDec a1) !! 0)) a
 
 #if defined(ARGS)
-munch_args = 	getArgs >>= \ a ->
+munch_args =    getArgs >>= \ a ->
                 return (args_to_IntList a) >>= \[n,m] ->
                 getRandomDoubles (fromIntegral m) >>= \ random_list ->
-	        let
+                let
                   (l1, random_list') = splitAt n random_list
                   (l2, random_list'') = splitAt n random_list'
                   x = zip l1 l2
-		in
-		return (x)
+                in
+                return (x)
 #else
 munch_args = return (points)
 #endif

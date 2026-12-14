@@ -25,15 +25,15 @@ import Data.Char (isDigit)
 idatabase :: [Char] -> Array Int Int
 
 idatabase s = listArray (0,n-1) il
-	where
-	il = isource s
+        where
+        il = isource s
         n = length il
 
 rdatabase :: [Char] -> Array Int Float
 
 rdatabase s = listArray (0,n-1) rl
-	where
-	rl = rsource s
+        where
+        rl = rsource s
         n = length rl
 
 isource :: [Char] -> [Int]
@@ -49,7 +49,7 @@ irsource s = intreal (words s)
 intreal [] = ([], [])
 intreal (x:ls) = if (elem '.' x) then (idb, (realreal x) : rdb)
                  else ((intint x) : idb, rdb)
-		 where
+                 where
                  (idb,rdb) = intreal ls
 
 {- Mon May 27 11:27:43 BST 1991
@@ -97,7 +97,7 @@ realreal :: [Char] -> Float
 
 realreal (c:x) =
         if (c=='-') then ( - 1.0 ) * ( stor x )
-	else if (c=='+') then stor x
+        else if (c=='+') then stor x
         else stor (c:x)
 realreal _ = error "realreal: unexpected argument"
 

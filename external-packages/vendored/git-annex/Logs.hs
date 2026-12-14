@@ -24,30 +24,30 @@ import qualified Utility.OsString as OS
 
 {- There are several varieties of log file formats. -}
 data LogVariety
-	= OldUUIDBasedLog
-	| NewUUIDBasedLog
-	| ChunkLog Key
-	| LocationLog Key
-	| UrlLog Key
-	| RemoteMetaDataLog
-	| OtherLog
-	deriving (Show)
+        = OldUUIDBasedLog
+        | NewUUIDBasedLog
+        | ChunkLog Key
+        | LocationLog Key
+        | UrlLog Key
+        | RemoteMetaDataLog
+        | OtherLog
+        deriving (Show)
 
 {- Converts a path from the git-annex branch into one of the varieties
  - of logs used by git-annex, if it's a known path. -}
 getLogVariety :: GitConfig -> OsPath -> Maybe LogVariety
 getLogVariety config f
-	| f `elem` topLevelOldUUIDBasedLogs = Just OldUUIDBasedLog
-	| f `elem` topLevelNewUUIDBasedLogs = Just NewUUIDBasedLog
-	| isRemoteStateLog f = Just NewUUIDBasedLog
-	| isRemoteContentIdentifierLog f = Just NewUUIDBasedLog
-	| isRemoteMetaDataLog f = Just RemoteMetaDataLog
-	| isMetaDataLog f
-		|| f `elem` otherTopLevelLogs
-		|| isEquivilantKeyLog f = Just OtherLog
-	| otherwise = (LocationLog <$> locationLogFileKey config f)
-		<|> (ChunkLog <$> extLogFileKey chunkLogExt f)
-		<|> (UrlLog  <$> urlLogFileKey f)
+        | f `elem` topLevelOldUUIDBasedLogs = Just OldUUIDBasedLog
+        | f `elem` topLevelNewUUIDBasedLogs = Just NewUUIDBasedLog
+        | isRemoteStateLog f = Just NewUUIDBasedLog
+        | isRemoteContentIdentifierLog f = Just NewUUIDBasedLog
+        | isRemoteMetaDataLog f = Just RemoteMetaDataLog
+        | isMetaDataLog f
+                || f `elem` otherTopLevelLogs
+                || isEquivilantKeyLog f = Just OtherLog
+        | otherwise = (LocationLog <$> locationLogFileKey config f)
+                <|> (ChunkLog <$> extLogFileKey chunkLogExt f)
+                <|> (UrlLog  <$> urlLogFileKey f)
 
 {- Typical number of log files that may be read while processing a single
  - key. This is used to size a cache.
@@ -72,15 +72,15 @@ logFilesToCache = 2
 {- All the log files that might contain information about a key. -}
 keyLogFiles :: GitConfig -> Key -> [OsPath]
 keyLogFiles config k = 
-	[ locationLogFile config k
-	, urlLogFile config k
-	, remoteStateLogFile config k
-	, metaDataLogFile config k
-	, remoteMetaDataLogFile config k
-	, remoteContentIdentifierLogFile config k
-	, chunkLogFile config k
-	, equivilantKeysLogFile config k
-	] ++ oldurlLogs config k
+        [ locationLogFile config k
+        , urlLogFile config k
+        , remoteStateLogFile config k
+        , metaDataLogFile config k
+        , remoteMetaDataLogFile config k
+        , remoteContentIdentifierLogFile config k
+        , chunkLogFile config k
+        , equivilantKeysLogFile config k
+        ] ++ oldurlLogs config k
 
 {- All uuid-based logs stored in the top of the git-annex branch. -}
 topLevelUUIDBasedLogs :: [OsPath]
@@ -89,35 +89,35 @@ topLevelUUIDBasedLogs = topLevelNewUUIDBasedLogs ++ topLevelOldUUIDBasedLogs
 {- All the old-format uuid-based logs stored in the top of the git-annex branch. -}
 topLevelOldUUIDBasedLogs :: [OsPath]
 topLevelOldUUIDBasedLogs =
-	[ uuidLog
-	, remoteLog
-	, trustLog
-	, groupLog 
-	, preferredContentLog
-	, requiredContentLog
-	, scheduleLog
-	, activityLog
-	, differenceLog
-	, multicastLog
-	]
+        [ uuidLog
+        , remoteLog
+        , trustLog
+        , groupLog 
+        , preferredContentLog
+        , requiredContentLog
+        , scheduleLog
+        , activityLog
+        , differenceLog
+        , multicastLog
+        ]
 
 {- All the new-format uuid-based logs stored in the top of the git-annex branch. -}
 topLevelNewUUIDBasedLogs :: [OsPath]
 topLevelNewUUIDBasedLogs =
-	[ exportLog
-	, proxyLog
-	, clusterLog
-	, maxSizeLog
-	]
+        [ exportLog
+        , proxyLog
+        , clusterLog
+        , maxSizeLog
+        ]
 
 {- Other top-level logs. -}
 otherTopLevelLogs :: [OsPath]
 otherTopLevelLogs =
-	[ numcopiesLog
-	, mincopiesLog
-	, configLog
-	, groupPreferredContentLog
-	]
+        [ numcopiesLog
+        , mincopiesLog
+        , configLog
+        , groupPreferredContentLog
+        ]
 
 uuidLog :: OsPath
 uuidLog = literalOsPath "uuid.log"
@@ -186,7 +186,7 @@ migrationTreeGraftPoint = literalOsPath "migrate.tree"
 {- The pathname of the location log file for a given key. -}
 locationLogFile :: GitConfig -> Key -> OsPath
 locationLogFile config key =
-	branchHashDir config key </> keyFile key <> locationLogExt
+        branchHashDir config key </> keyFile key <> locationLogExt
 
 locationLogExt :: OsPath
 locationLogExt = literalOsPath ".log"
@@ -194,16 +194,16 @@ locationLogExt = literalOsPath ".log"
 {- The filename of the url log for a given key. -}
 urlLogFile :: GitConfig -> Key -> OsPath
 urlLogFile config key = 
-	branchHashDir config key </> keyFile key <> urlLogExt
+        branchHashDir config key </> keyFile key <> urlLogExt
 
 {- Old versions stored the urls elsewhere. -}
 oldurlLogs :: GitConfig -> Key -> [OsPath]
 oldurlLogs config key =
-	[ literalOsPath "remote/web" </> hdir </> toOsPath (serializeKey'' key) <> literalOsPath ".log"
-	, literalOsPath "remote/web" </> hdir </> keyFile key <> literalOsPath ".log"
-	]
+        [ literalOsPath "remote/web" </> hdir </> toOsPath (serializeKey'' key) <> literalOsPath ".log"
+        , literalOsPath "remote/web" </> hdir </> keyFile key <> literalOsPath ".log"
+        ]
   where
-	hdir = branchHashDir config key
+        hdir = branchHashDir config key
 
 urlLogExt :: OsPath
 urlLogExt = literalOsPath ".log.web"
@@ -215,8 +215,8 @@ isUrlLog file = urlLogExt `OS.isSuffixOf` file
 {- The filename of the remote state log for a given key. -}
 remoteStateLogFile :: GitConfig -> Key -> OsPath
 remoteStateLogFile config key = 
-	(branchHashDir config key </> keyFile key)
-		<> remoteStateLogExt
+        (branchHashDir config key </> keyFile key)
+                <> remoteStateLogExt
 
 remoteStateLogExt :: OsPath
 remoteStateLogExt = literalOsPath ".log.rmt"
@@ -227,8 +227,8 @@ isRemoteStateLog path = remoteStateLogExt `OS.isSuffixOf` path
 {- The filename of the chunk log for a given key. -}
 chunkLogFile :: GitConfig -> Key -> OsPath
 chunkLogFile config key = 
-	(branchHashDir config key </> keyFile key)
-		<> chunkLogExt
+        (branchHashDir config key </> keyFile key)
+                <> chunkLogExt
 
 chunkLogExt :: OsPath
 chunkLogExt = literalOsPath ".log.cnk"
@@ -236,8 +236,8 @@ chunkLogExt = literalOsPath ".log.cnk"
 {- The filename of the equivalent keys log for a given key. -}
 equivilantKeysLogFile :: GitConfig -> Key -> OsPath
 equivilantKeysLogFile config key = 
-	(branchHashDir config key </> keyFile key)
-		<> equivilantKeyLogExt
+        (branchHashDir config key </> keyFile key)
+                <> equivilantKeyLogExt
 
 equivilantKeyLogExt :: OsPath
 equivilantKeyLogExt = literalOsPath ".log.ek"
@@ -248,8 +248,8 @@ isEquivilantKeyLog path = equivilantKeyLogExt `OS.isSuffixOf` path
 {- The filename of the metadata log for a given key. -}
 metaDataLogFile :: GitConfig -> Key -> OsPath
 metaDataLogFile config key =
-	(branchHashDir config key </> keyFile key)
-		<> metaDataLogExt
+        (branchHashDir config key </> keyFile key)
+                <> metaDataLogExt
 
 metaDataLogExt :: OsPath
 metaDataLogExt = literalOsPath ".log.met"
@@ -260,8 +260,8 @@ isMetaDataLog path = metaDataLogExt `OS.isSuffixOf` path
 {- The filename of the remote metadata log for a given key. -}
 remoteMetaDataLogFile :: GitConfig -> Key -> OsPath
 remoteMetaDataLogFile config key = 
-	(branchHashDir config key </> keyFile key)
-		<> remoteMetaDataLogExt
+        (branchHashDir config key </> keyFile key)
+                <> remoteMetaDataLogExt
 
 remoteMetaDataLogExt :: OsPath
 remoteMetaDataLogExt = literalOsPath ".log.rmet"
@@ -272,8 +272,8 @@ isRemoteMetaDataLog path = remoteMetaDataLogExt `OS.isSuffixOf` path
 {- The filename of the remote content identifier log for a given key. -}
 remoteContentIdentifierLogFile :: GitConfig -> Key -> OsPath
 remoteContentIdentifierLogFile config key =
-	(branchHashDir config key </> keyFile key)
-		<> remoteContentIdentifierExt
+        (branchHashDir config key </> keyFile key)
+                <> remoteContentIdentifierExt
 
 remoteContentIdentifierExt :: OsPath
 remoteContentIdentifierExt = literalOsPath ".log.cid"
@@ -284,12 +284,12 @@ isRemoteContentIdentifierLog path = remoteContentIdentifierExt `OS.isSuffixOf` p
 {- From an extension and a log filename, get the key that it's a log for. -}
 extLogFileKey :: OsPath -> OsPath -> Maybe Key
 extLogFileKey expectedext path
-	| ext == expectedext = fileKey base
-	| otherwise = Nothing
+        | ext == expectedext = fileKey base
+        | otherwise = Nothing
   where
-	file = takeFileName path
-	(base, ext) = OS.splitAt (OS.length file - extlen) file
-	extlen = OS.length expectedext
+        file = takeFileName path
+        (base, ext) = OS.splitAt (OS.length file - extlen) file
+        extlen = OS.length expectedext
 
 {- Converts a url log file into a key.
  - (Does not work on oldurlLogs.) -}
@@ -299,8 +299,8 @@ urlLogFileKey = extLogFileKey urlLogExt
 {- Converts a pathname into a key if it's a location log. -}
 locationLogFileKey :: GitConfig -> OsPath -> Maybe Key
 locationLogFileKey config path
-	| length (splitDirectories path) /= locationLogFileDepth config = Nothing
-	| otherwise = extLogFileKey (literalOsPath ".log") path
+        | length (splitDirectories path) /= locationLogFileDepth config = Nothing
+        | otherwise = extLogFileKey (literalOsPath ".log") path
 
 {- Depth of location log files within the git-annex branch.
  -

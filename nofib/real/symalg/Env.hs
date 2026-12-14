@@ -19,13 +19,13 @@ initEnv _ = [("$prec", (Numb 20))]
 lookupEnv :: String -> Env -> BasicExp
 lookupEnv _ []     = BSError
 lookupEnv str ((s,bexp):es) = if s==str then bexp
-					else lookupEnv str es
+                                        else lookupEnv str es
 
 -- enter a new element to the environment, remove the duplicate if exists.
 enterEnv :: String -> BasicExp -> Env -> Env
 enterEnv str bexp env = (str, bexp):env1
-			where
-				env1 = filter (\(s,_) -> s/=str) env
+                        where
+                                env1 = filter (\(s,_) -> s/=str) env
 
 
 

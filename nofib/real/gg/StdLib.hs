@@ -27,30 +27,30 @@
  sort :: Ord a => [a] -> [a]
  sort [] = []
  sort (a:l) = (sort low) ++ [a] ++ (sort high)
- 	where 	(low,high) = group a l
+        where   (low,high) = group a l
  group :: Ord a => a -> [a] -> ([a],[a])
  group _ [] = ([],[])
  group i (a:l) = f (group i l)
-		where f (low,high) | a<i = (a:low,high)
-		 		   | otherwise = (low,a:high)
+                where f (low,high) | a<i = (a:low,high)
+                                   | otherwise = (low,a:high)
  insert :: Ord a => a -> [a] -> [a]
  insert a [] = [a]
  insert a as@(x:xs) | x>a = a:as
- 		     | otherwise = x:insert a xs
+                     | otherwise = x:insert a xs
  replace :: Eq a => a -> [a] -> [a]
  replace _ [] = []
  replace a (x:xs) | a == x = a:xs
- 		   | otherwise = x:replace a xs
+                   | otherwise = x:replace a xs
  remove :: Eq a => a -> [a] -> [a]
  remove _ [] = []
  remove a (x:xs) | a==x = xs
- 		  | otherwise = x:remove a xs
+                  | otherwise = x:remove a xs
  collect :: Ord a => (b->a) -> [a] -> [b] -> [b]
  collect _ [] _ = []
  collect _ _ [] = []
  collect p as@(a:l) bs@(b:k) | a==p b = b:collect p l k
-			      | p b > a = collect p l bs
-			      | otherwise = collect p as k
+                              | p b > a = collect p l bs
+                              | otherwise = collect p as k
  span' :: (a->Bool) -> [a] -> ([a],[a])
  span' _ [] = ([],[])
  span' p (x:xs') | p x = fixLeak x (span' p xs') where fixLeak x (xs,ys) = (x:xs,ys)

@@ -32,7 +32,7 @@ Library
                    , exceptions
                    , ram
                    , transformers
-  ghc-options:       -Wall -Wtabs
+  ghc-options:       -Wall
   default-language: Haskell2010
 
 test-suite crypton-conduit-test

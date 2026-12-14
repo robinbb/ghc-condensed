@@ -11,9 +11,9 @@
 -}
 
 module Defs (
-	Frac_type, My_Array, v_nodel, p_nodel,
-	large_scalor, small, large
-	) where
+        Frac_type, My_Array, v_nodel, p_nodel,
+        large_scalor, small, large
+        ) where
 
 import Prelude (fromInteger, fromRational)
 

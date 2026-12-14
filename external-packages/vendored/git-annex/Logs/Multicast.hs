@@ -6,9 +6,9 @@
  -}
 
 module Logs.Multicast (
-	Fingerprint(..),
-	recordFingerprint,
-	knownFingerPrints,
+        Fingerprint(..),
+        recordFingerprint,
+        knownFingerPrints,
 ) where
 
 import Data.Function (($), (.))
@@ -27,23 +27,23 @@ import qualified Data.Attoparsec.ByteString.Lazy as A
 import Data.ByteString.Builder
 
 newtype Fingerprint = Fingerprint String
-	deriving (Eq, Read, Show)
+        deriving (Eq, Read, Show)
 
 recordFingerprint :: Fingerprint -> UUID -> Annex ()
 recordFingerprint fp uuid = do
-	c <- currentVectorClock
-	Annex.Branch.change (Annex.Branch.RegardingUUID [uuid]) multicastLog $
-		buildLogOld buildFindgerPrint
-			. changeLog c uuid fp
-			. parseLogOld fingerprintParser
+        c <- currentVectorClock
+        Annex.Branch.change (Annex.Branch.RegardingUUID [uuid]) multicastLog $
+                buildLogOld buildFindgerPrint
+                        . changeLog c uuid fp
+                        . parseLogOld fingerprintParser
 
 knownFingerPrints :: Annex (M.Map UUID Fingerprint)
 knownFingerPrints = simpleMap . parseLogOld fingerprintParser
-	<$> Annex.Branch.get activityLog
+        <$> Annex.Branch.get activityLog
 
 fingerprintParser :: A.Parser Fingerprint
 fingerprintParser = maybe (fail "fingerprint parse failed") pure 
-	. readish . decodeBS =<< A.takeByteString
+        . readish . decodeBS =<< A.takeByteString
 
 buildFindgerPrint :: Fingerprint -> Builder
 buildFindgerPrint = byteString . encodeBS . show

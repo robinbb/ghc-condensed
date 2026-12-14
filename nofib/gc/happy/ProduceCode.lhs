@@ -6,15 +6,15 @@ The code generator.
 
 > module ProduceCode (produceParser, gotoVal) where
 
-> import Paths_happy		( version )
-> import Data.Version		( showVersion )
+> import Paths_happy            ( version )
+> import Data.Version           ( showVersion )
 > import Grammar
-> import Target			( Target(..) )
-> import GenUtils		( mapDollarDollar, str, char, nl, strspace,
+> import Target                 ( Target(..) )
+> import GenUtils               ( mapDollarDollar, str, char, nl, strspace,
 >                                 interleave, interleave', maybestr,
 >                                 brack, brack' )
 
-> import Data.Maybe		( isJust, isNothing )
+> import Data.Maybe             ( isJust, isNothing )
 > import Data.Char
 > import Prelude hiding (null, length, or, foldr, maximum, concat, concatMap, foldl, foldr1, foldl1, sum, all, elem, notElem)
 > import Data.List
@@ -29,58 +29,58 @@ The code generator.
 %-----------------------------------------------------------------------------
 Produce the complete output file.
 
-> produceParser :: Grammar 			-- grammar info
->		-> ActionTable 			-- action table
->		-> GotoTable 			-- goto table
->		-> String			-- stuff to go at the top
->		-> Maybe String			-- module header
->		-> Maybe String			-- module trailer
->		-> Target			-- type of code required
->		-> Bool				-- use coercions
->		-> Bool				-- use ghc extensions
->		-> Bool				-- strict parser
->		-> String
+> produceParser :: Grammar                      -- grammar info
+>               -> ActionTable                  -- action table
+>               -> GotoTable                    -- goto table
+>               -> String                       -- stuff to go at the top
+>               -> Maybe String                 -- module header
+>               -> Maybe String                 -- module trailer
+>               -> Target                       -- type of code required
+>               -> Bool                         -- use coercions
+>               -> Bool                         -- use ghc extensions
+>               -> Bool                         -- strict parser
+>               -> String
 
 > produceParser (Grammar
->		{ productions = prods
->		, lookupProdNo = _
->		, lookupProdsOfName = _
->		, non_terminals = nonterms
->		, terminals = terms
->		, types = nt_types
->		, token_names = _
->		, first_nonterm = first_nonterm
->		, eof_term = eof
->		, first_term = fst_term
->		, lexer = lexer
->		, imported_identity = imported_identity
->		, monad = (use_monad,monad_context,monad_tycon,monad_then,monad_return)
->		, token_specs = token_rep
->		, token_type = token_type
->		, starts = starts
->		, error_handler = error_handler
+>               { productions = prods
+>               , lookupProdNo = _
+>               , lookupProdsOfName = _
+>               , non_terminals = nonterms
+>               , terminals = terms
+>               , types = nt_types
+>               , token_names = _
+>               , first_nonterm = first_nonterm
+>               , eof_term = eof
+>               , first_term = fst_term
+>               , lexer = lexer
+>               , imported_identity = imported_identity
+>               , monad = (use_monad,monad_context,monad_tycon,monad_then,monad_return)
+>               , token_specs = token_rep
+>               , token_type = token_type
+>               , starts = starts
+>               , error_handler = error_handler
 >               , attributetype = attributetype
 >               , attributes = attributes
->		})
->	 	action goto top_options module_header module_trailer
->		target coerce ghc strict
->     =	( top_opts
->	. maybestr module_header . nl
->	. str comment
->		-- comment goes *after* the module header, so that we
->		-- don't screw up any OPTIONS pragmas in the header.
-> 	. produceAbsSynDecl . nl
->    	. produceTypes
->	. produceActionTable target
->	. produceReductions
->	. produceTokenConverter . nl
->	. produceIdentityStuff
->	. produceMonadStuff
->	. produceEntries
->	. produceStrict strict
+>               })
+>               action goto top_options module_header module_trailer
+>               target coerce ghc strict
+>     = ( top_opts
+>       . maybestr module_header . nl
+>       . str comment
+>               -- comment goes *after* the module header, so that we
+>               -- don't screw up any OPTIONS pragmas in the header.
+>       . produceAbsSynDecl . nl
+>       . produceTypes
+>       . produceActionTable target
+>       . produceReductions
+>       . produceTokenConverter . nl
+>       . produceIdentityStuff
+>       . produceMonadStuff
+>       . produceEntries
+>       . produceStrict strict
 >       . produceAttributes attributes attributetype . nl
->	. maybestr module_trailer . nl
->	) ""
+>       . maybestr module_trailer . nl
+>       ) ""
 >  where
 >    n_starts = length starts
 >
@@ -119,31 +119,31 @@ If we're using coercions, we need to generate the injections etc.
 	{-# INLINE happyOut<n> #-}
 
 >     | coerce
->	= let
->	      happy_item = str "HappyAbsSyn " . str_tyvars
->	      bhappy_item = brack' happy_item
+>       = let
+>             happy_item = str "HappyAbsSyn " . str_tyvars
+>             bhappy_item = brack' happy_item
 >
->	      inject n ty
->		= mkHappyIn n . str " :: " . type_param n ty
->		. str " -> " . bhappy_item . char '\n'
->		. mkHappyIn n . str " x = unsafeCoerce# x\n"
->		. str "{-# INLINE " . mkHappyIn n . str " #-}"
+>             inject n ty
+>               = mkHappyIn n . str " :: " . type_param n ty
+>               . str " -> " . bhappy_item . char '\n'
+>               . mkHappyIn n . str " x = unsafeCoerce# x\n"
+>               . str "{-# INLINE " . mkHappyIn n . str " #-}"
 >
->	      extract n ty
->		= mkHappyOut n . str " :: " . bhappy_item
->		. str " -> " . type_param n ty . char '\n'
->		. mkHappyOut n . str " x = unsafeCoerce# x\n"
->		. str "{-# INLINE " . mkHappyOut n . str " #-}"
->	  in
->	    str "newtype " . happy_item . str " = HappyAbsSyn (() -> ())\n" -- see NOTE below
->	  . interleave "\n"
->	    [ inject n ty . nl . extract n ty | (n,ty) <- assocs nt_types ]
->	  -- token injector
->	  . str "happyInTok :: " . str token_type . str " -> " . bhappy_item
->	  . str "\nhappyInTok x = unsafeCoerce# x\n{-# INLINE happyInTok #-}\n"
->	  -- token extractor
->	  . str "happyOutTok :: " . bhappy_item . str " -> " . str token_type
->	  . str "\nhappyOutTok x = unsafeCoerce# x\n{-# INLINE happyOutTok #-}\n"
+>             extract n ty
+>               = mkHappyOut n . str " :: " . bhappy_item
+>               . str " -> " . type_param n ty . char '\n'
+>               . mkHappyOut n . str " x = unsafeCoerce# x\n"
+>               . str "{-# INLINE " . mkHappyOut n . str " #-}"
+>         in
+>           str "newtype " . happy_item . str " = HappyAbsSyn (() -> ())\n" -- see NOTE below
+>         . interleave "\n"
+>           [ inject n ty . nl . extract n ty | (n,ty) <- assocs nt_types ]
+>         -- token injector
+>         . str "happyInTok :: " . str token_type . str " -> " . bhappy_item
+>         . str "\nhappyInTok x = unsafeCoerce# x\n{-# INLINE happyInTok #-}\n"
+>         -- token extractor
+>         . str "happyOutTok :: " . bhappy_item . str " -> " . str token_type
+>         . str "\nhappyOutTok x = unsafeCoerce# x\n{-# INLINE happyOutTok #-}\n"
 
 NOTE: in the coerce case we always coerce all the semantic values to
 HappyAbsSyn which is declared to be a synonym for () -> ().  Why don't
@@ -162,16 +162,16 @@ example where this matters.
 ... Otherwise, output the declaration in full...
 
 >     | otherwise
->	= str "data HappyAbsSyn " . str_tyvars
->	. str "\n\t= HappyTerminal " . str token_type
->	. str "\n\t| HappyErrorToken Int\n"
->	. interleave "\n"
+>       = str "data HappyAbsSyn " . str_tyvars
+>       . str "\n\t= HappyTerminal " . str token_type
+>       . str "\n\t| HappyErrorToken Int\n"
+>       . interleave "\n"
 >         [ str "\t| " . makeAbsSynCon n . strspace . type_param n ty
 >         | (n, ty) <- assocs nt_types,
->	    (nt_types_index ! n) == n]
+>           (nt_types_index ! n) == n]
 
 >     where all_tyvars = [ 't':show n | (n, Nothing) <- assocs nt_types ]
->	    str_tyvars = str (unwords all_tyvars)
+>           str_tyvars = str (unwords all_tyvars)
 
 %-----------------------------------------------------------------------------
 Type declarations of the form:
@@ -216,14 +216,14 @@ based parsers -- types aren't as important there).
 
 >     | otherwise = id
 
->	where intMaybeHash | ghc       = str "Int#"
->		           | otherwise = str "Int"
->	      token = brack token_type
->	      tokens =
->     		case lexer of
->	  		Nothing -> char '[' . token . str "] -> "
->	  		Just _ -> id
->	      result = (str "m HappyAbsSyn")
+>       where intMaybeHash | ghc       = str "Int#"
+>                          | otherwise = str "Int"
+>             token = brack token_type
+>             tokens =
+>               case lexer of
+>                       Nothing -> char '[' . token . str "] -> "
+>                       Just _ -> id
+>             result = (str "m HappyAbsSyn")
 
 %-----------------------------------------------------------------------------
 Next, the reduction functions.   Each one has the following form:
@@ -254,178 +254,178 @@ the whole thing is one recursive group, we'd need a type signature on
 happyMonadReduce to get polymorphic recursion.  Sigh.
 
 >    produceReductions =
-> 	interleave "\n\n"
->	   (zipWith produceReduction (drop n_starts prods) [ n_starts .. ])
+>       interleave "\n\n"
+>          (zipWith produceReduction (drop n_starts prods) [ n_starts .. ])
 
 >    produceReduction (nt, toks, (code,vars_used), _) i
 
 >     | is_monad_prod && (use_monad || imported_identity)
->	= mkReductionHdr (showInt lt) monad_reduce
->	. char '(' . interleave " `HappyStk`\n\t" tokPatterns
->	. str "happyRest) tk\n\t = happyThen ("
->	. tokLets (char '(' . str code' . char ')')
->	. (if monad_pass_token then str " tk" else id)
->	. str "\n\t) (\\r -> happyReturn (" . this_absSynCon . str " r))"
+>       = mkReductionHdr (showInt lt) monad_reduce
+>       . char '(' . interleave " `HappyStk`\n\t" tokPatterns
+>       . str "happyRest) tk\n\t = happyThen ("
+>       . tokLets (char '(' . str code' . char ')')
+>       . (if monad_pass_token then str " tk" else id)
+>       . str "\n\t) (\\r -> happyReturn (" . this_absSynCon . str " r))"
 
 >     | specReduceFun lt
->	= mkReductionHdr id ("happySpecReduce_" ++ show lt)
->	. interleave "\n\t" tokPatterns
->	. str " =  "
->	. tokLets (
->	    this_absSynCon . str "\n\t\t "
->	    . char '(' . str code' . str "\n\t)"
->	  )
->	. (if coerce || null toks || null vars_used then
->		  id
->	   else
->		  nl . reductionFun . strspace
-> 		. interleave " " (map str (take (length toks) (repeat "_")))
->		. str " = notHappyAtAll ")
+>       = mkReductionHdr id ("happySpecReduce_" ++ show lt)
+>       . interleave "\n\t" tokPatterns
+>       . str " =  "
+>       . tokLets (
+>           this_absSynCon . str "\n\t\t "
+>           . char '(' . str code' . str "\n\t)"
+>         )
+>       . (if coerce || null toks || null vars_used then
+>                 id
+>          else
+>                 nl . reductionFun . strspace
+>               . interleave " " (map str (take (length toks) (repeat "_")))
+>               . str " = notHappyAtAll ")
 
 >     | otherwise
-> 	= mkReductionHdr (showInt lt) "happyReduce"
->	. char '(' . interleave " `HappyStk`\n\t" tokPatterns
->	. str "happyRest)\n\t = "
->	. tokLets
->	   ( this_absSynCon . str "\n\t\t "
->	   . char '(' . str code'. str "\n\t) `HappyStk` happyRest"
->	   )
+>       = mkReductionHdr (showInt lt) "happyReduce"
+>       . char '(' . interleave " `HappyStk`\n\t" tokPatterns
+>       . str "happyRest)\n\t = "
+>       . tokLets
+>          ( this_absSynCon . str "\n\t\t "
+>          . char '(' . str code'. str "\n\t) `HappyStk` happyRest"
+>          )
 
 >       where
->		(code', is_monad_prod, monad_pass_token, monad_reduce)
+>               (code', is_monad_prod, monad_pass_token, monad_reduce)
 >                     = case code of
->			  '%':'%':code1 -> (code1, True, True, "happyMonad2Reduce")
->			  '%':'^':code1 -> (code1, True, True, "happyMonadReduce")
->			  '%':code1     -> (code1, True, False, "happyMonadReduce")
->			  _ -> (code, False, False, "")
+>                         '%':'%':code1 -> (code1, True, True, "happyMonad2Reduce")
+>                         '%':'^':code1 -> (code1, True, True, "happyMonadReduce")
+>                         '%':code1     -> (code1, True, False, "happyMonadReduce")
+>                         _ -> (code, False, False, "")
 
->		-- adjust the nonterminal number for the array-based parser
->		-- so that nonterminals start at zero.
->		adjusted_nt | target == TargetArrayBased = nt - first_nonterm
->			    | otherwise 	 	 = nt
+>               -- adjust the nonterminal number for the array-based parser
+>               -- so that nonterminals start at zero.
+>               adjusted_nt | target == TargetArrayBased = nt - first_nonterm
+>                           | otherwise                  = nt
 >
->		mkReductionHdr lt s =
->			mkReduceFun i . str " = "
->			. str s . strspace . lt . strspace . showInt adjusted_nt
->			. strspace . reductionFun . nl
->			. reductionFun . strspace
+>               mkReductionHdr lt s =
+>                       mkReduceFun i . str " = "
+>                       . str s . strspace . lt . strspace . showInt adjusted_nt
+>                       . strspace . reductionFun . nl
+>                       . reductionFun . strspace
 >
->		reductionFun = str "happyReduction_" . shows i
+>               reductionFun = str "happyReduction_" . shows i
 >
->		tokPatterns
->		 | coerce = reverse (map mkDummyVar [1 .. length toks])
->		 | otherwise = reverse (zipWith tokPattern [1..] toks)
+>               tokPatterns
+>                | coerce = reverse (map mkDummyVar [1 .. length toks])
+>                | otherwise = reverse (zipWith tokPattern [1..] toks)
 >
->		tokPattern n _ | n `notElem` vars_used = char '_'
->             	tokPattern n t | t >= firstStartTok && t < fst_term
->	      		= if coerce
->				then mkHappyVar n
->			  	else brack' (
->				     makeAbsSynCon t . str "  " . mkHappyVar n
->				     )
->		tokPattern n t
->			= if coerce
->				then mkHappyTerminalVar n t
->				else str "(HappyTerminal "
->				   . mkHappyTerminalVar n t
->				   . char ')'
+>               tokPattern n _ | n `notElem` vars_used = char '_'
+>               tokPattern n t | t >= firstStartTok && t < fst_term
+>                       = if coerce
+>                               then mkHappyVar n
+>                               else brack' (
+>                                    makeAbsSynCon t . str "  " . mkHappyVar n
+>                                    )
+>               tokPattern n t
+>                       = if coerce
+>                               then mkHappyTerminalVar n t
+>                               else str "(HappyTerminal "
+>                                  . mkHappyTerminalVar n t
+>                                  . char ')'
 >
->		tokLets code
->		   | coerce && not (null cases)
->			= interleave "\n\t" cases
->			. code . str (take (length cases) (repeat '}'))
->		   | otherwise = code
+>               tokLets code
+>                  | coerce && not (null cases)
+>                       = interleave "\n\t" cases
+>                       . code . str (take (length cases) (repeat '}'))
+>                  | otherwise = code
 >
->		cases = [ str "case " . extract t . strspace . mkDummyVar n
->			. str " of { " . tokPattern n t . str " -> "
->			| (n,t) <- zip [1..] toks,
->			  n `elem` vars_used ]
+>               cases = [ str "case " . extract t . strspace . mkDummyVar n
+>                       . str " of { " . tokPattern n t . str " -> "
+>                       | (n,t) <- zip [1..] toks,
+>                         n `elem` vars_used ]
 >
->		extract t | t >= firstStartTok && t < fst_term = mkHappyOut t
->			  | otherwise			  = str "happyOutTok"
+>               extract t | t >= firstStartTok && t < fst_term = mkHappyOut t
+>                         | otherwise                     = str "happyOutTok"
 >
->		lt = length toks
+>               lt = length toks
 
->		this_absSynCon | coerce    = mkHappyIn nt
->			       | otherwise = makeAbsSynCon nt
+>               this_absSynCon | coerce    = mkHappyIn nt
+>                              | otherwise = makeAbsSynCon nt
 
 %-----------------------------------------------------------------------------
 The token conversion function.
 
 >    produceTokenConverter
->	= case lexer of {
+>       = case lexer of {
 >
->	Nothing ->
->    	  str "happyNewToken action sts stk [] =\n\t"
->    	. eofAction "notHappyAtAll"
->	. str " []\n\n"
+>       Nothing ->
+>         str "happyNewToken action sts stk [] =\n\t"
+>       . eofAction "notHappyAtAll"
+>       . str " []\n\n"
 >       . str "happyNewToken action sts stk (tk:tks) =\n\t"
->	. str "let cont i = " . doAction . str " sts stk tks in\n\t"
->	. str "case tk of {\n\t"
->	. interleave ";\n\t" (map doToken token_rep)
->	. str "_ -> happyError' (tk:tks)\n\t"
->	. str "}\n\n"
+>       . str "let cont i = " . doAction . str " sts stk tks in\n\t"
+>       . str "case tk of {\n\t"
+>       . interleave ";\n\t" (map doToken token_rep)
+>       . str "_ -> happyError' (tk:tks)\n\t"
+>       . str "}\n\n"
 >       . str "happyError_ tk tks = happyError' (tk:tks)\n";
 
->	Just (lexer,eof) ->
->	  str "happyNewToken action sts stk\n\t= "
->	. str lexer
->	. str "(\\tk -> "
->	. str "\n\tlet cont i = "
->	. doAction
->	. str " sts stk in\n\t"
->	. str "case tk of {\n\t"
->	. str (eof ++ " -> ")
->    	. eofAction "tk" . str ";\n\t"
->	. interleave ";\n\t" (map doToken token_rep)
->	. str "_ -> happyError' tk\n\t"
->	. str "})\n\n"
+>       Just (lexer,eof) ->
+>         str "happyNewToken action sts stk\n\t= "
+>       . str lexer
+>       . str "(\\tk -> "
+>       . str "\n\tlet cont i = "
+>       . doAction
+>       . str " sts stk in\n\t"
+>       . str "case tk of {\n\t"
+>       . str (eof ++ " -> ")
+>       . eofAction "tk" . str ";\n\t"
+>       . interleave ";\n\t" (map doToken token_rep)
+>       . str "_ -> happyError' tk\n\t"
+>       . str "})\n\n"
 >       . str "happyError_ tk = happyError' tk\n";
->	}
+>       }
 
->	where
+>       where
 
->	  eofAction tk =
->	    (case target of
->	    	TargetArrayBased ->
->	   	  str "happyDoAction " . eofTok . strspace . str tk . str " action"
->	    	_ ->  str "action "	. eofTok . strspace . eofTok
->		    . strspace . str tk . str " (HappyState action)")
->	     . str " sts stk"
->	  eofTok = showInt (tokIndex eof)
+>         eofAction tk =
+>           (case target of
+>               TargetArrayBased ->
+>                 str "happyDoAction " . eofTok . strspace . str tk . str " action"
+>               _ ->  str "action "     . eofTok . strspace . eofTok
+>                   . strspace . str tk . str " (HappyState action)")
+>            . str " sts stk"
+>         eofTok = showInt (tokIndex eof)
 >
->	  doAction = case target of
->	    TargetArrayBased -> str "happyDoAction i tk action"
->	    _   -> str "action i i tk (HappyState action)"
+>         doAction = case target of
+>           TargetArrayBased -> str "happyDoAction i tk action"
+>           _   -> str "action i i tk (HappyState action)"
 >
->	  doToken (i,tok)
->		= str (removeDollarDollar tok)
->		. str " -> cont "
->		. showInt (tokIndex i)
+>         doToken (i,tok)
+>               = str (removeDollarDollar tok)
+>               . str " -> cont "
+>               . showInt (tokIndex i)
 
 Use a variable rather than '_' to replace '$$', so we can use it on
 the left hand side of '@'.
 
->	  removeDollarDollar xs = case mapDollarDollar xs of
->				   Nothing -> xs
->				   Just fn -> fn "happy_dollar_dollar"
+>         removeDollarDollar xs = case mapDollarDollar xs of
+>                                  Nothing -> xs
+>                                  Just fn -> fn "happy_dollar_dollar"
 
 >    mkHappyTerminalVar :: Int -> Int -> String -> String
 >    mkHappyTerminalVar i t =
 >     case tok_str_fn of
->	Nothing -> pat
->	Just fn -> brack (fn (pat []))
+>       Nothing -> pat
+>       Just fn -> brack (fn (pat []))
 >     where
->	  tok_str_fn = case lookup t token_rep of
->		      Nothing -> Nothing
->		      Just str -> mapDollarDollar str
->	  pat = mkHappyVar i
+>         tok_str_fn = case lookup t token_rep of
+>                     Nothing -> Nothing
+>                     Just str -> mapDollarDollar str
+>         pat = mkHappyVar i
 
 >    tokIndex
->	= case target of
->		TargetHaskell 	 -> id
->		TargetArrayBased -> \i -> i - n_nonterminals - n_starts - 2
->			-- tokens adjusted to start at zero, see ARRAY_NOTES
+>       = case target of
+>               TargetHaskell    -> id
+>               TargetArrayBased -> \i -> i - n_nonterminals - n_starts - 2
+>                       -- tokens adjusted to start at zero, see ARRAY_NOTES
 
 %-----------------------------------------------------------------------------
 Action Tables.
@@ -476,108 +476,108 @@ none exists, we'll get a parse error.  In theory, we won't need the
 machinery to discard states in the parser...
 
 >    produceActionTable TargetHaskell
->	= foldr (.) id (map (produceStateFunction goto) (assocs action))
+>       = foldr (.) id (map (produceStateFunction goto) (assocs action))
 >
 >    produceActionTable TargetArrayBased
-> 	= produceActionArray
->	. produceReduceArray
->	. str "happy_n_terms = " . shows n_terminals . str " :: Int\n"
->	. str "happy_n_nonterms = " . shows n_nonterminals . str " :: Int\n\n"
+>       = produceActionArray
+>       . produceReduceArray
+>       . str "happy_n_terms = " . shows n_terminals . str " :: Int\n"
+>       . str "happy_n_nonterms = " . shows n_nonterminals . str " :: Int\n\n"
 
 >    produceStateFunction goto (state, acts)
-> 	= foldr (.) id (map produceActions assocs_acts)
->	. foldr (.) id (map produceGotos   (assocs gotos))
->	. mkActionName state
->	. (if ghc
+>       = foldr (.) id (map produceActions assocs_acts)
+>       . foldr (.) id (map produceGotos   (assocs gotos))
+>       . mkActionName state
+>       . (if ghc
 >              then str " x = happyTcHack x "
 >              else str " _ = ")
->	. mkAction default_act
->	. str "\n\n"
+>       . mkAction default_act
+>       . str "\n\n"
 >
->	where gotos = goto ! state
+>       where gotos = goto ! state
 >
->	      produceActions (_, LR'Fail{-'-}) = id
->	      produceActions (t, action@(LR'Reduce{-'-} _ _))
->	      	 | action == default_act = id
->		 | otherwise = actionFunction t
->			     . mkAction action . str "\n"
->	      produceActions (t, action)
->	      	= actionFunction t
->		. mkAction action . str "\n"
+>             produceActions (_, LR'Fail{-'-}) = id
+>             produceActions (t, action@(LR'Reduce{-'-} _ _))
+>                | action == default_act = id
+>                | otherwise = actionFunction t
+>                            . mkAction action . str "\n"
+>             produceActions (t, action)
+>               = actionFunction t
+>               . mkAction action . str "\n"
 >
->	      produceGotos (t, Goto i)
->	        = actionFunction t
->		. str "happyGoto " . mkActionName i . str "\n"
->	      produceGotos (_, NoGoto) = id
+>             produceGotos (t, Goto i)
+>               = actionFunction t
+>               . str "happyGoto " . mkActionName i . str "\n"
+>             produceGotos (_, NoGoto) = id
 >
->	      actionFunction t
->	      	= mkActionName state . strspace
->		. ('(' :) . showInt t
->		. str ") = "
+>             actionFunction t
+>               = mkActionName state . strspace
+>               . ('(' :) . showInt t
+>               . str ") = "
 >
-> 	      default_act = getDefault assocs_acts
+>             default_act = getDefault assocs_acts
 >
->	      assocs_acts = assocs acts
+>             assocs_acts = assocs acts
 
 action array indexed by (terminal * last_state) + state
 
 >    produceActionArray
->	| ghc
->	    = str "happyActOffsets :: HappyAddr\n"
->	    . str "happyActOffsets = HappyA# \"" --"
->	    . str (hexChars act_offs)
->	    . str "\"#\n\n" --"
+>       | ghc
+>           = str "happyActOffsets :: HappyAddr\n"
+>           . str "happyActOffsets = HappyA# \"" --"
+>           . str (hexChars act_offs)
+>           . str "\"#\n\n" --"
 >
->	    . str "happyGotoOffsets :: HappyAddr\n"
->	    . str "happyGotoOffsets = HappyA# \"" --"
->	    . str (hexChars goto_offs)
->	    . str "\"#\n\n"  --"
+>           . str "happyGotoOffsets :: HappyAddr\n"
+>           . str "happyGotoOffsets = HappyA# \"" --"
+>           . str (hexChars goto_offs)
+>           . str "\"#\n\n"  --"
 >
->	    . str "happyDefActions :: HappyAddr\n"
->	    . str "happyDefActions = HappyA# \"" --"
->	    . str (hexChars defaults)
->	    . str "\"#\n\n" --"
+>           . str "happyDefActions :: HappyAddr\n"
+>           . str "happyDefActions = HappyA# \"" --"
+>           . str (hexChars defaults)
+>           . str "\"#\n\n" --"
 >
->	    . str "happyCheck :: HappyAddr\n"
->	    . str "happyCheck = HappyA# \"" --"
->	    . str (hexChars check)
->	    . str "\"#\n\n" --"
+>           . str "happyCheck :: HappyAddr\n"
+>           . str "happyCheck = HappyA# \"" --"
+>           . str (hexChars check)
+>           . str "\"#\n\n" --"
 >
->	    . str "happyTable :: HappyAddr\n"
->	    . str "happyTable = HappyA# \"" --"
->	    . str (hexChars table)
->	    . str "\"#\n\n" --"
+>           . str "happyTable :: HappyAddr\n"
+>           . str "happyTable = HappyA# \"" --"
+>           . str (hexChars table)
+>           . str "\"#\n\n" --"
 
->	| otherwise
->	    = str "happyActOffsets :: Array Int Int\n"
->	    . str "happyActOffsets = listArray (0,"
->		. shows (n_states) . str ") (["
->	    . interleave' "," (map shows act_offs)
->	    . str "\n\t])\n\n"
+>       | otherwise
+>           = str "happyActOffsets :: Array Int Int\n"
+>           . str "happyActOffsets = listArray (0,"
+>               . shows (n_states) . str ") (["
+>           . interleave' "," (map shows act_offs)
+>           . str "\n\t])\n\n"
 >
->	    . str "happyGotoOffsets :: Array Int Int\n"
->	    . str "happyGotoOffsets = listArray (0,"
->		. shows (n_states) . str ") (["
->	    . interleave' "," (map shows goto_offs)
->	    . str "\n\t])\n\n"
+>           . str "happyGotoOffsets :: Array Int Int\n"
+>           . str "happyGotoOffsets = listArray (0,"
+>               . shows (n_states) . str ") (["
+>           . interleave' "," (map shows goto_offs)
+>           . str "\n\t])\n\n"
 >
->	    . str "happyDefActions :: Array Int Int\n"
->	    . str "happyDefActions = listArray (0,"
->		. shows (n_states) . str ") (["
->	    . interleave' "," (map shows defaults)
->	    . str "\n\t])\n\n"
+>           . str "happyDefActions :: Array Int Int\n"
+>           . str "happyDefActions = listArray (0,"
+>               . shows (n_states) . str ") (["
+>           . interleave' "," (map shows defaults)
+>           . str "\n\t])\n\n"
 >
->	    . str "happyCheck :: Array Int Int\n"
->	    . str "happyCheck = listArray (0,"
->		. shows table_size . str ") (["
->	    . interleave' "," (map shows check)
->	    . str "\n\t])\n\n"
+>           . str "happyCheck :: Array Int Int\n"
+>           . str "happyCheck = listArray (0,"
+>               . shows table_size . str ") (["
+>           . interleave' "," (map shows check)
+>           . str "\n\t])\n\n"
 >
->	    . str "happyTable :: Array Int Int\n"
->	    . str "happyTable = listArray (0,"
->		. shows table_size . str ") (["
->	    . interleave' "," (map shows table)
->	    . str "\n\t])\n\n"
+>           . str "happyTable :: Array Int Int\n"
+>           . str "happyTable = listArray (0,"
+>               . shows table_size . str ") (["
+>           . interleave' "," (map shows table)
+>           . str "\n\t])\n\n"
 >
 >    (_, last_state) = bounds action
 >    n_states = last_state + 1
@@ -585,25 +585,25 @@ action array indexed by (terminal * last_state) + state
 >    n_nonterminals = length nonterms - n_starts -- lose %starts
 >
 >    (act_offs,goto_offs,table,defaults,check)
->	= mkTables action goto first_nonterm fst_term
->		n_terminals n_nonterminals n_starts
+>       = mkTables action goto first_nonterm fst_term
+>               n_terminals n_nonterminals n_starts
 >
 >    table_size = length table - 1
 >
 >    produceReduceArray
->   	= {- str "happyReduceArr :: Array Int a\n" -}
->	  str "happyReduceArr = array ("
->		. shows (n_starts :: Int) -- omit the %start reductions
->		. str ", "
->		. shows n_rules
->		. str ") [\n"
->	. interleave' ",\n" (map reduceArrElem [n_starts..n_rules])
->	. str "\n\t]\n\n"
+>       = {- str "happyReduceArr :: Array Int a\n" -}
+>         str "happyReduceArr = array ("
+>               . shows (n_starts :: Int) -- omit the %start reductions
+>               . str ", "
+>               . shows n_rules
+>               . str ") [\n"
+>       . interleave' ",\n" (map reduceArrElem [n_starts..n_rules])
+>       . str "\n\t]\n\n"
 
 >    n_rules = length prods - 1 :: Int
 
 >    showInt i | ghc       = shows i . showChar '#'
->	       | otherwise = shows i
+>              | otherwise = shows i
 
 This lets examples like:
 
@@ -628,29 +628,29 @@ outlaw them inside { }
 
 >    nt_types_index :: Array Int Int
 >    nt_types_index = array (bounds nt_types)
->			[ (a, fn a b) | (a, b) <- assocs nt_types ]
+>                       [ (a, fn a b) | (a, b) <- assocs nt_types ]
 >     where
->	fn n Nothing = n
->	fn _ (Just a) = case lookup a assoc_list of
->			  Just v -> v
->			  Nothing -> error ("cant find an item in list")
->	assoc_list = [ (b,a) | (a, Just b) <- assocs nt_types ]
+>       fn n Nothing = n
+>       fn _ (Just a) = case lookup a assoc_list of
+>                         Just v -> v
+>                         Nothing -> error ("cant find an item in list")
+>       assoc_list = [ (b,a) | (a, Just b) <- assocs nt_types ]
 
 >    makeAbsSynCon = mkAbsSynCon nt_types_index
 
 
 >    produceIdentityStuff | use_monad = id
 >     | imported_identity =
->	     str "type HappyIdentity = Identity\n"
->	   . str "happyIdentity = Identity\n"
->	   . str "happyRunIdentity = runIdentity\n\n"
+>            str "type HappyIdentity = Identity\n"
+>          . str "happyIdentity = Identity\n"
+>          . str "happyRunIdentity = runIdentity\n\n"
 >     | otherwise =
->	     str "newtype HappyIdentity a = HappyIdentity a\n"
->	   . str "happyIdentity = HappyIdentity\n"
->	   . str "happyRunIdentity (HappyIdentity a) = a\n\n"
->	   . str "instance Monad HappyIdentity where\n"
->	   . str "    return = HappyIdentity\n"
->	   . str "    (HappyIdentity p) >>= q = q p\n\n"
+>            str "newtype HappyIdentity a = HappyIdentity a\n"
+>          . str "happyIdentity = HappyIdentity\n"
+>          . str "happyRunIdentity (HappyIdentity a) = a\n\n"
+>          . str "instance Monad HappyIdentity where\n"
+>          . str "    return = HappyIdentity\n"
+>          . str "    (HappyIdentity p) >>= q = q p\n\n"
 
 MonadStuff:
 
@@ -677,53 +677,53 @@ MonadStuff:
 
 
 >    produceMonadStuff =
->	     let pcont = str monad_context in
->	     let pty = str monad_tycon in
->	     str "happyThen :: " . pcont . str " => " . pty
->	   . str " a -> (a -> "	 . pty
->	   . str " b) -> " . pty . str " b\n"
->	   . str "happyThen = " . brack monad_then . nl
->	   . str "happyReturn :: " . pcont . str " => a -> " . pty . str " a\n"
->	   . str "happyReturn = " . brack monad_return . nl
->	   . case lexer of
->		Nothing ->
->		   str "happyThen1 m k tks = (" . str monad_then
->		 . str ") m (\\a -> k a tks)\n"
->		 . str "happyReturn1 :: " . pcont . str " => a -> b -> " . pty . str " a\n"
->		 . str "happyReturn1 = \\a tks -> " . brack monad_return
->		 . str " a\n"
->		 . str "happyError' :: " . str monad_context . str " => ["
->		 . str token_type
->		 . str "] -> "
->		 . str monad_tycon
->		 . str " a\n"
->		 . str "happyError' = "
->		 . str (if use_monad then "" else "HappyIdentity . ")
->		 . errorHandler
->		 . str "\n\n"
->		_ ->
->		   str "happyThen1 = happyThen\n"
->	     	 . str "happyReturn1 :: " . pcont . str " => a -> " . pty . str " a\n"
->	     	 . str "happyReturn1 = happyReturn\n"
->	     	 . str "happyError' :: " . str monad_context . str " => "
->				         . str token_type . str " -> "
->	     	 . str monad_tycon
->	     	 . str " a\n"
->	     	 . str "happyError' tk = "
->	     	 . str (if use_monad then "" else "HappyIdentity ")
->		 . errorHandler . str " tk\n"
->	     	 . str "\n"
+>            let pcont = str monad_context in
+>            let pty = str monad_tycon in
+>            str "happyThen :: " . pcont . str " => " . pty
+>          . str " a -> (a -> "  . pty
+>          . str " b) -> " . pty . str " b\n"
+>          . str "happyThen = " . brack monad_then . nl
+>          . str "happyReturn :: " . pcont . str " => a -> " . pty . str " a\n"
+>          . str "happyReturn = " . brack monad_return . nl
+>          . case lexer of
+>               Nothing ->
+>                  str "happyThen1 m k tks = (" . str monad_then
+>                . str ") m (\\a -> k a tks)\n"
+>                . str "happyReturn1 :: " . pcont . str " => a -> b -> " . pty . str " a\n"
+>                . str "happyReturn1 = \\a tks -> " . brack monad_return
+>                . str " a\n"
+>                . str "happyError' :: " . str monad_context . str " => ["
+>                . str token_type
+>                . str "] -> "
+>                . str monad_tycon
+>                . str " a\n"
+>                . str "happyError' = "
+>                . str (if use_monad then "" else "HappyIdentity . ")
+>                . errorHandler
+>                . str "\n\n"
+>               _ ->
+>                  str "happyThen1 = happyThen\n"
+>                . str "happyReturn1 :: " . pcont . str " => a -> " . pty . str " a\n"
+>                . str "happyReturn1 = happyReturn\n"
+>                . str "happyError' :: " . str monad_context . str " => "
+>                                        . str token_type . str " -> "
+>                . str monad_tycon
+>                . str " a\n"
+>                . str "happyError' tk = "
+>                . str (if use_monad then "" else "HappyIdentity ")
+>                . errorHandler . str " tk\n"
+>                . str "\n"
 
 An error handler specified with %error is passed the current token
 when used with %lexer, but happyError (the old way but kept for
 compatibility) is not passed the current token.
 
 >    errorHandler =
->	case error_handler of
->		Just h  -> str h
->		Nothing -> case lexer of
->				Nothing -> str "happyError"
->				Just _  -> str "(\\token -> happyError)"
+>       case error_handler of
+>               Just h  -> str h
+>               Nothing -> case lexer of
+>                               Nothing -> str "happyError"
+>                               Just _  -> str "(\\token -> happyError)"
 
 >    reduceArrElem n
 >      = str "\t(" . shows n . str " , "
@@ -733,35 +733,35 @@ compatibility) is not passed the current token.
 -- Produce the parser entry and exit points
 
 >    produceEntries
->	= interleave "\n\n" (map produceEntry (zip starts [0..]))
+>       = interleave "\n\n" (map produceEntry (zip starts [0..]))
 >       . if null attributes then id else produceAttrEntries starts
 
 >    produceEntry ((name, _, accept_nonterm, _partial), no)
 >       = (if null attributes then str name else str "do_" . str name)
->	. maybe_tks
->	. str " = "
->	. str unmonad
->	. str "happySomeParser where\n"
->	. str "  happySomeParser = happyThen (happyParse "
->	. case target of
->	     TargetHaskell -> str "action_" . shows no
->	     TargetArrayBased
->		 | ghc       -> shows no . str "#"
->		 | otherwise -> shows no
->	. maybe_tks
->	. str ") "
->	. brack' (if coerce
->		     then str "\\x -> happyReturn (happyOut"
->			. shows accept_nonterm . str " x)"
->		     else str "\\x -> case x of {HappyAbsSyn"
->		        . shows (nt_types_index ! accept_nonterm)
->		        . str " z -> happyReturn z; _other -> notHappyAtAll }"
->		 )
+>       . maybe_tks
+>       . str " = "
+>       . str unmonad
+>       . str "happySomeParser where\n"
+>       . str "  happySomeParser = happyThen (happyParse "
+>       . case target of
+>            TargetHaskell -> str "action_" . shows no
+>            TargetArrayBased
+>                | ghc       -> shows no . str "#"
+>                | otherwise -> shows no
+>       . maybe_tks
+>       . str ") "
+>       . brack' (if coerce
+>                    then str "\\x -> happyReturn (happyOut"
+>                       . shows accept_nonterm . str " x)"
+>                    else str "\\x -> case x of {HappyAbsSyn"
+>                       . shows (nt_types_index ! accept_nonterm)
+>                       . str " z -> happyReturn z; _other -> notHappyAtAll }"
+>                )
 >     where
->	maybe_tks | isNothing lexer = str " tks"
->		  | otherwise = id
->	unmonad | use_monad = ""
->		  | otherwise = "happyRunIdentity "
+>       maybe_tks | isNothing lexer = str " tks"
+>                 | otherwise = id
+>       unmonad | use_monad = ""
+>                 | otherwise = "happyRunIdentity "
 
 >    produceAttrEntries starts
 >       = interleave "\n\n" (map f starts)
@@ -818,33 +818,33 @@ compatibility) is not passed the current token.
 -- Strict or non-strict parser
 
 > produceStrict strict
->	| strict    = str "happySeq = happyDoSeq\n\n"
->	| otherwise = str "happySeq = happyDontSeq\n\n"
+>       | strict    = str "happySeq = happyDoSeq\n\n"
+>       | otherwise = str "happySeq = happyDontSeq\n\n"
 
 -----------------------------------------------------------------------------
 Replace all the $n variables with happy_vars, and return a list of all the
 vars used in this piece of code.
 
 > actionVal :: LRAction -> Int
-> actionVal (LR'Shift  state _)	= state + 1
-> actionVal (LR'Reduce rule _) 	= -(rule + 1)
-> actionVal LR'Accept		= -1
-> actionVal (LR'Multiple _ a)	= actionVal a
-> actionVal LR'Fail		= 0
-> actionVal LR'MustFail		= 0
+> actionVal (LR'Shift  state _) = state + 1
+> actionVal (LR'Reduce rule _)  = -(rule + 1)
+> actionVal LR'Accept           = -1
+> actionVal (LR'Multiple _ a)   = actionVal a
+> actionVal LR'Fail             = 0
+> actionVal LR'MustFail         = 0
 
 > gotoVal :: Goto -> Int
-> gotoVal (Goto i)		= i
-> gotoVal NoGoto		= 0
+> gotoVal (Goto i)              = i
+> gotoVal NoGoto                = 0
 
-> mkAction (LR'Shift i _) 	= str "happyShift " . mkActionName i
-> mkAction LR'Accept	 	= str "happyAccept"
-> mkAction LR'Fail 	 	= str "happyFail"
-> mkAction LR'MustFail 	 	= str "happyFail"
-> mkAction (LR'Reduce i _) 	= str "happyReduce_" . shows i
-> mkAction (LR'Multiple _ a)	= mkAction a
+> mkAction (LR'Shift i _)       = str "happyShift " . mkActionName i
+> mkAction LR'Accept            = str "happyAccept"
+> mkAction LR'Fail              = str "happyFail"
+> mkAction LR'MustFail          = str "happyFail"
+> mkAction (LR'Reduce i _)      = str "happyReduce_" . shows i
+> mkAction (LR'Multiple _ a)    = mkAction a
 
-> mkActionName i		= str "action_" . shows i
+> mkActionName i                = str "action_" . shows i
 
 See notes under "Action Tables" above for some subtleties in this function.
 
@@ -852,22 +852,22 @@ See notes under "Action Tables" above for some subtleties in this function.
 >   -- pick out the action for the error token, if any
 >   case [ act | (e, act) <- actions, e == errorTok ] of
 >
->	-- use error reduction as the default action, if there is one.
->	act@(LR'Reduce _ _) : _ 		-> act
->	act@(LR'Multiple _ (LR'Reduce _ _)) : _ -> act
+>       -- use error reduction as the default action, if there is one.
+>       act@(LR'Reduce _ _) : _                 -> act
+>       act@(LR'Multiple _ (LR'Reduce _ _)) : _ -> act
 >
->	-- if the error token is shifted or otherwise, don't generate
->	--  a default action.  This is *important*!
->	(act : _) | act /= LR'Fail -> LR'Fail
+>       -- if the error token is shifted or otherwise, don't generate
+>       --  a default action.  This is *important*!
+>       (act : _) | act /= LR'Fail -> LR'Fail
 >
->	-- no error actions, pick a reduce to be the default.
->	_      -> case reduces of
->		      [] -> LR'Fail
->		      (act:_) -> act	-- pick the first one we see for now
+>       -- no error actions, pick a reduce to be the default.
+>       _      -> case reduces of
+>                     [] -> LR'Fail
+>                     (act:_) -> act    -- pick the first one we see for now
 >
 >   where reduces
->	    =  [ act | (_,act@(LR'Reduce _ _)) <- actions ]
->   	    ++ [ act | (_,(LR'Multiple _ act@(LR'Reduce _ _))) <- actions ]
+>           =  [ act | (_,act@(LR'Reduce _ _)) <- actions ]
+>           ++ [ act | (_,(LR'Multiple _ act@(LR'Reduce _ _))) <- actions ]
 
 -----------------------------------------------------------------------------
 -- Generate packed parsing tables.
@@ -916,16 +916,16 @@ See notes under "Action Tables" above for some subtleties in this function.
 
 
 > mkTables
->	 :: ActionTable -> GotoTable -> Name -> Int -> Int -> Int -> Int ->
->	 ([Int]		-- happyActOffsets
->	 ,[Int]		-- happyGotoOffsets
->	 ,[Int]		-- happyTable
->	 ,[Int]		-- happyDefAction
->	 ,[Int]		-- happyCheck
->	 )
+>        :: ActionTable -> GotoTable -> Name -> Int -> Int -> Int -> Int ->
+>        ([Int]         -- happyActOffsets
+>        ,[Int]         -- happyGotoOffsets
+>        ,[Int]         -- happyTable
+>        ,[Int]         -- happyDefAction
+>        ,[Int]         -- happyCheck
+>        )
 >
 > mkTables action goto first_nonterm fst_term
->		n_terminals n_nonterminals n_starts
+>               n_terminals n_nonterminals n_starts
 >  = ( elems act_offs,
 >      elems goto_offs,
 >      take max_off (elems table),
@@ -934,82 +934,82 @@ See notes under "Action Tables" above for some subtleties in this function.
 >   )
 >  where
 >
->	 (table,check,act_offs,goto_offs,max_off)
->		 = runST (genTables (length actions) max_token sorted_actions)
+>        (table,check,act_offs,goto_offs,max_off)
+>                = runST (genTables (length actions) max_token sorted_actions)
 >
->	 -- the maximum token number used in the parser
->	 max_token = max n_terminals (n_starts+n_nonterminals) - 1
+>        -- the maximum token number used in the parser
+>        max_token = max n_terminals (n_starts+n_nonterminals) - 1
 >
->	 def_actions = map (\(_,_,def,_,_,_) -> def) actions
+>        def_actions = map (\(_,_,def,_,_,_) -> def) actions
 >
->	 actions :: [TableEntry]
->	 actions =
->		 [ (ActionEntry,
->		    state,
->		    actionVal default_act,
->		    if null acts'' then 0
->			 else fst (maybe (error "last: empty list") NE.last (NE.nonEmpty acts'')) - fst (maybe (error "head: empty list") NE.head (NE.nonEmpty acts'')),
->		    length acts'',
->		    acts'')
->		 | (state, acts) <- assocs action,
->		   let (err, _dummy, vec) = case assocs acts of { err:_dummy:vec -> (err, _dummy, vec); _ -> error "actions: unexpected value" }
->		       vec' = drop (n_starts+n_nonterminals) vec
->		       acts' = filter (notFail) (err:vec')
->		       default_act = getDefault acts'
->		       acts'' = mkActVals acts' default_act
->		 ]
+>        actions :: [TableEntry]
+>        actions =
+>                [ (ActionEntry,
+>                   state,
+>                   actionVal default_act,
+>                   if null acts'' then 0
+>                        else fst (maybe (error "last: empty list") NE.last (NE.nonEmpty acts'')) - fst (maybe (error "head: empty list") NE.head (NE.nonEmpty acts'')),
+>                   length acts'',
+>                   acts'')
+>                | (state, acts) <- assocs action,
+>                  let (err, _dummy, vec) = case assocs acts of { err:_dummy:vec -> (err, _dummy, vec); _ -> error "actions: unexpected value" }
+>                      vec' = drop (n_starts+n_nonterminals) vec
+>                      acts' = filter (notFail) (err:vec')
+>                      default_act = getDefault acts'
+>                      acts'' = mkActVals acts' default_act
+>                ]
 >
->	 -- adjust terminals by -(fst_term+1), so they start at 1 (error is 0).
->	 --  (see ARRAY_NOTES)
->	 adjust token | token == errorTok = 0
->		      | otherwise         = token - fst_term + 1
+>        -- adjust terminals by -(fst_term+1), so they start at 1 (error is 0).
+>        --  (see ARRAY_NOTES)
+>        adjust token | token == errorTok = 0
+>                     | otherwise         = token - fst_term + 1
 >
->	 mkActVals assocs default_act =
->		 [ (adjust token, actionVal act)
->		 | (token, act) <- assocs
->		 , act /= default_act ]
+>        mkActVals assocs default_act =
+>                [ (adjust token, actionVal act)
+>                | (token, act) <- assocs
+>                , act /= default_act ]
 >
->	 gotos :: [TableEntry]
->	 gotos = [ (GotoEntry,
->		    state, 0,
->		    if null goto_vals then 0
->			 else fst (maybe (error "last: empty list") NE.last (NE.nonEmpty goto_vals)) - fst (maybe (error "head: empty list") NE.head (NE.nonEmpty goto_vals)),
->		    length goto_vals,
->		    goto_vals
->		   )
->		 | (state, goto_arr) <- assocs goto,
->		 let goto_vals = mkGotoVals (assocs goto_arr)
->		 ]
+>        gotos :: [TableEntry]
+>        gotos = [ (GotoEntry,
+>                   state, 0,
+>                   if null goto_vals then 0
+>                        else fst (maybe (error "last: empty list") NE.last (NE.nonEmpty goto_vals)) - fst (maybe (error "head: empty list") NE.head (NE.nonEmpty goto_vals)),
+>                   length goto_vals,
+>                   goto_vals
+>                  )
+>                | (state, goto_arr) <- assocs goto,
+>                let goto_vals = mkGotoVals (assocs goto_arr)
+>                ]
 >
->	 -- adjust nonterminals by -first_nonterm, so they start at zero
->	 --  (see ARRAY_NOTES)
->	 mkGotoVals assocs =
->		 [ (token-first_nonterm, i) | (token, Goto i) <- assocs ]
+>        -- adjust nonterminals by -first_nonterm, so they start at zero
+>        --  (see ARRAY_NOTES)
+>        mkGotoVals assocs =
+>                [ (token-first_nonterm, i) | (token, Goto i) <- assocs ]
 >
->	 sorted_actions = reverse (sortBy cmp_state (actions++gotos))
->	 cmp_state (_,_,_,width1,tally1,_) (_,_,_,width2,tally2,_)
->		 | width1 < width2  = LT
->		 | width1 == width2 = compare tally1 tally2
->		 | otherwise = GT
+>        sorted_actions = reverse (sortBy cmp_state (actions++gotos))
+>        cmp_state (_,_,_,width1,tally1,_) (_,_,_,width2,tally2,_)
+>                | width1 < width2  = LT
+>                | width1 == width2 = compare tally1 tally2
+>                | otherwise = GT
 
 > data ActionOrGoto = ActionEntry | GotoEntry
 > type TableEntry = (ActionOrGoto,
->			Int{-stateno-},
->			Int{-default-},
->			Int{-width-},
->			Int{-tally-},
->			[(Int,Int)])
+>                       Int{-stateno-},
+>                       Int{-default-},
+>                       Int{-width-},
+>                       Int{-tally-},
+>                       [(Int,Int)])
 
 > genTables
->	 :: Int				-- number of actions
->	 -> Int				-- maximum token no.
->	 -> [TableEntry]		-- entries for the table
->	 -> ST s (UArray Int Int,	-- table
->		  UArray Int Int,	-- check
->		  UArray Int Int,	-- action offsets
->		  UArray Int Int,	-- goto offsets
->		  Int 	   		-- highest offset in table
->	    )
+>        :: Int                         -- number of actions
+>        -> Int                         -- maximum token no.
+>        -> [TableEntry]                -- entries for the table
+>        -> ST s (UArray Int Int,       -- table
+>                 UArray Int Int,       -- check
+>                 UArray Int Int,       -- action offsets
+>                 UArray Int Int,       -- goto offsets
+>                 Int                   -- highest offset in table
+>           )
 >
 > genTables n_actions max_token entries = do
 >
@@ -1020,7 +1020,7 @@ See notes under "Action Tables" above for some subtleties in this function.
 >   off_arr    <- newArray (-max_token, mAX_TABLE_SIZE) 0
 >
 >   max_off <- genTables' table check act_offs goto_offs
->			off_arr entries max_token
+>                       off_arr entries max_token
 >
 >   table'     <- freeze table
 >   check'     <- freeze check
@@ -1029,64 +1029,64 @@ See notes under "Action Tables" above for some subtleties in this function.
 >   return (table',check',act_offs',goto_offs',max_off+1)
 
 >   where
->	 n_states = n_actions - 1
->	 mAX_TABLE_SIZE = n_states * (max_token + 1)
+>        n_states = n_actions - 1
+>        mAX_TABLE_SIZE = n_states * (max_token + 1)
 
 
 > genTables'
->	 :: STUArray s Int Int		-- table
->	 -> STUArray s Int Int		-- check
->	 -> STUArray s Int Int		-- action offsets
->	 -> STUArray s Int Int		-- goto offsets
->	 -> STUArray s Int Int		-- offset array
->	 -> [TableEntry]		-- entries for the table
->	 -> Int				-- maximum token no.
->	 -> ST s Int 	   		-- highest offset in table
+>        :: STUArray s Int Int          -- table
+>        -> STUArray s Int Int          -- check
+>        -> STUArray s Int Int          -- action offsets
+>        -> STUArray s Int Int          -- goto offsets
+>        -> STUArray s Int Int          -- offset array
+>        -> [TableEntry]                -- entries for the table
+>        -> Int                         -- maximum token no.
+>        -> ST s Int                    -- highest offset in table
 >
 > genTables' table check act_offs goto_offs off_arr entries max_token
->	= fit_all entries 0 1
+>       = fit_all entries 0 1
 >   where
 >
->	 fit_all [] max_off _ = return max_off
->	 fit_all (s:ss) max_off fst_zero = do
->	   (off, new_max_off, new_fst_zero) <- fit s max_off fst_zero
->	   ss' <- same_states s ss off
->	   writeArray off_arr off 1
->	   fit_all ss' new_max_off new_fst_zero
+>        fit_all [] max_off _ = return max_off
+>        fit_all (s:ss) max_off fst_zero = do
+>          (off, new_max_off, new_fst_zero) <- fit s max_off fst_zero
+>          ss' <- same_states s ss off
+>          writeArray off_arr off 1
+>          fit_all ss' new_max_off new_fst_zero
 >
->	 -- try to merge identical states.  We only try the next state(s)
->	 -- in the list, but the list is kind-of sorted so we shouldn't
->	 -- miss too many.
->	 same_states _ [] _ = return []
->	 same_states s@(_,_,_,_,_,acts) ss@((e,no,_,_,_,acts'):ss') off
->	   | acts == acts' = do writeArray (which_off e) no off
->				same_states s ss' off
->	   | otherwise = return ss
+>        -- try to merge identical states.  We only try the next state(s)
+>        -- in the list, but the list is kind-of sorted so we shouldn't
+>        -- miss too many.
+>        same_states _ [] _ = return []
+>        same_states s@(_,_,_,_,_,acts) ss@((e,no,_,_,_,acts'):ss') off
+>          | acts == acts' = do writeArray (which_off e) no off
+>                               same_states s ss' off
+>          | otherwise = return ss
 >
->	 which_off ActionEntry = act_offs
->	 which_off GotoEntry   = goto_offs
+>        which_off ActionEntry = act_offs
+>        which_off GotoEntry   = goto_offs
 >
->	 -- fit a vector into the table.  Return the offset of the vector,
->	 -- the maximum offset used in the table, and the offset of the first
->	 -- entry in the table (used to speed up the lookups a bit).
->	 fit (_,_,_,_,_,[]) max_off fst_zero = return (0,max_off,fst_zero)
+>        -- fit a vector into the table.  Return the offset of the vector,
+>        -- the maximum offset used in the table, and the offset of the first
+>        -- entry in the table (used to speed up the lookups a bit).
+>        fit (_,_,_,_,_,[]) max_off fst_zero = return (0,max_off,fst_zero)
 >
->	 fit (act_or_goto, state_no, _, _, _, state@((t,_):_))
->	    max_off fst_zero = do
->		 -- start at offset 1 in the table: all the empty states
->		 -- (states with just a default reduction) are mapped to
->		 -- offset zero.
->	   off <- findFreeOffset (-t+fst_zero) check off_arr state
->	   let new_max_off | furthest_right > max_off = furthest_right
->			   | otherwise                = max_off
->	       furthest_right = off + max_token
+>        fit (act_or_goto, state_no, _, _, _, state@((t,_):_))
+>           max_off fst_zero = do
+>                -- start at offset 1 in the table: all the empty states
+>                -- (states with just a default reduction) are mapped to
+>                -- offset zero.
+>          off <- findFreeOffset (-t+fst_zero) check off_arr state
+>          let new_max_off | furthest_right > max_off = furthest_right
+>                          | otherwise                = max_off
+>              furthest_right = off + max_token
 >
 >          -- trace ("fit: state " ++ show state_no ++ ", off " ++ show off ++ ", elems " ++ show state) $ do
 >
->	   writeArray (which_off act_or_goto) state_no off
->	   addState off table check state
->	   new_fst_zero <- findFstFreeSlot check fst_zero
->	   return (off, new_max_off, new_fst_zero)
+>          writeArray (which_off act_or_goto) state_no off
+>          addState off table check state
+>          new_fst_zero <- findFstFreeSlot check fst_zero
+>          return (off, new_max_off, new_fst_zero)
 
 When looking for a free offest in the table, we use the 'check' table
 rather than the main table.  The check table starts off with (-1) in
@@ -1118,7 +1118,7 @@ slot is free or not.
 > fits off ((t,_):rest) table = do
 >   i <- readArray table (off+t)
 >   if i /= -1 then return False
->	       else fits off rest table
+>              else fits off rest table
 
 > addState _ _ _ [] = return ()
 > addState off table check ((t,val):state) = do
@@ -1131,29 +1131,29 @@ slot is free or not.
 
 > findFstFreeSlot :: STUArray s Int Int -> Int -> ST s Int
 > findFstFreeSlot table n = do
->	 i <- readArray table n
->	 if i == -1 then return n
->		    else findFstFreeSlot table (n+1)
+>        i <- readArray table n
+>        if i == -1 then return n
+>                   else findFstFreeSlot table (n+1)
 
 -----------------------------------------------------------------------------
 -- Misc.
 
 > comment =
->	  "-- parser produced by Happy Version " ++ showVersion version ++ "\n\n"
+>         "-- parser produced by Happy Version " ++ showVersion version ++ "\n\n"
 
-> mkAbsSynCon fx t    	= str "HappyAbsSyn"   . shows (fx ! t)
-> mkHappyVar n     	= str "happy_var_"    . shows n
-> mkReduceFun n 	= str "happyReduce_"  . shows n
-> mkDummyVar n		= str "happy_x_"      . shows n
+> mkAbsSynCon fx t      = str "HappyAbsSyn"   . shows (fx ! t)
+> mkHappyVar n          = str "happy_var_"    . shows n
+> mkReduceFun n         = str "happyReduce_"  . shows n
+> mkDummyVar n          = str "happy_x_"      . shows n
 
-> mkHappyIn n 		= str "happyIn"  . shows (n :: Int)
-> mkHappyOut n 		= str "happyOut" . shows (n :: Int)
+> mkHappyIn n           = str "happyIn"  . shows (n :: Int)
+> mkHappyOut n          = str "happyOut" . shows (n :: Int)
 
 > type_param :: Int -> Maybe String -> ShowS
 > type_param n Nothing   = char 't' . shows (n :: Int)
 > type_param _ (Just ty) = brack ty
 
-> specReduceFun 	= (<= (3 :: Int))
+> specReduceFun         = (<= (3 :: Int))
 
 -----------------------------------------------------------------------------
 -- Convert an integer to a 16-bit number encoded in \xNN\xNN format suitable
@@ -1169,4 +1169,4 @@ slot is free or not.
 > toHex i = ['\\','x', hexDig (i `div` 16), hexDig (i `mod` 16)]
 
 > hexDig i | i <= 9    = chr (i + ord '0')
->	   | otherwise = chr (i - 10 + ord 'a')
+>          | otherwise = chr (i - 10 + ord 'a')

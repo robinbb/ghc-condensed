@@ -24,8 +24,8 @@ Only print the results of requested.
 >   let withPrint = elem "print" args
 >   let m = read n + i / 15 :: Double
 >   let results = ("result1 = " ++ show (result1 m) ++ "\n" ++
->	      "result2 = " ++ show (result2 m) ++ "\n" ++
->	      "result3 = " ++ show (result3 m) ++ "\n")
+>             "result2 = " ++ show (result2 m) ++ "\n" ++
+>             "result3 = " ++ show (result3 m) ++ "\n")
 >   if withPrint
 >     then putStr results
 >     else length (show results) `seq` return ()

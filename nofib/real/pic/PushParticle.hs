@@ -12,8 +12,8 @@ import Data.Ord (Ord(max, (<), (>=)))
 import Prelude (Fractional((/)), Integral(rem), Num(abs, (*), (+), (-)),
                 RealFrac(truncate), fromIntegral)
 
-import	PicType
-import	Consts
+import  PicType
+import  Consts
 import Data.Array--1.3
 
 -- Phase IV: Particle push
@@ -30,35 +30,35 @@ import Data.Array--1.3
 pushParticle :: ParticleHeap -> Electric -> Value -> Value -> Value -> (Value, Value, ParticleHeap)
 pushParticle ([], []) _ _ maxAcc maxVel = (maxAcc, maxVel, ([], []))
 pushParticle (((xPos,yPos):xyPos), ((xVel,yVel):xyVel))
-	     (xElec, yElec) dt maxAcc maxVel =
-	(maxAcc'', maxVel'',
-	    (((xPos',yPos'):xyPos'), ((xVel',yVel'):xyVel')))
-	where
-	    i = truncate xPos
-	    j = truncate yPos
-	    i1 = (i+1) `rem` nCell
-	    j1 = (j+1) `rem` nCell
-	    dx = xPos - fromIntegral i
-	    dy = yPos - fromIntegral j
-	    xAcc = (charge/mass) * (xElec!(i,j)*(1-dy) + xElec!(i,j1)*dy)
-	    yAcc = (charge/mass) * (yElec!(i,j)*(1-dx) + yElec!(i1,j)*dx)
-	    xTV = xAcc*dt + xVel
-	    yTV = yAcc*dt + yVel
-	    xT = xTV*dt + xPos
-	    yT = yTV*dt + yPos
-	    maxAcc' = max maxAcc (max (abs xAcc) (abs yAcc))
-	    maxVel' = max maxVel (max (abs xTV) (abs yTV))
-	    (xVel',yVel') = (xTV, yTV)
-	    xPos' = if (xT >= fromIntegral nCell)
-			then xT - fromIntegral nCell
-			else if (xT < 0.0)
-			    then xT + fromIntegral nCell
-			    else xT
-	    yPos' = if (yT >= fromIntegral nCell)
-			then yT - fromIntegral nCell
-			else if (yT < 0.0)
-			    then yT + fromIntegral nCell
-			    else yT
-	    (maxAcc'', maxVel'', (xyPos', xyVel')) =
-		pushParticle (xyPos, xyVel) (xElec, yElec) dt maxAcc' maxVel'
+             (xElec, yElec) dt maxAcc maxVel =
+        (maxAcc'', maxVel'',
+            (((xPos',yPos'):xyPos'), ((xVel',yVel'):xyVel')))
+        where
+            i = truncate xPos
+            j = truncate yPos
+            i1 = (i+1) `rem` nCell
+            j1 = (j+1) `rem` nCell
+            dx = xPos - fromIntegral i
+            dy = yPos - fromIntegral j
+            xAcc = (charge/mass) * (xElec!(i,j)*(1-dy) + xElec!(i,j1)*dy)
+            yAcc = (charge/mass) * (yElec!(i,j)*(1-dx) + yElec!(i1,j)*dx)
+            xTV = xAcc*dt + xVel
+            yTV = yAcc*dt + yVel
+            xT = xTV*dt + xPos
+            yT = yTV*dt + yPos
+            maxAcc' = max maxAcc (max (abs xAcc) (abs yAcc))
+            maxVel' = max maxVel (max (abs xTV) (abs yTV))
+            (xVel',yVel') = (xTV, yTV)
+            xPos' = if (xT >= fromIntegral nCell)
+                        then xT - fromIntegral nCell
+                        else if (xT < 0.0)
+                            then xT + fromIntegral nCell
+                            else xT
+            yPos' = if (yT >= fromIntegral nCell)
+                        then yT - fromIntegral nCell
+                        else if (yT < 0.0)
+                            then yT + fromIntegral nCell
+                            else yT
+            (maxAcc'', maxVel'', (xyPos', xyVel')) =
+                pushParticle (xyPos, xyVel) (xElec, yElec) dt maxAcc' maxVel'
 pushParticle _ _ _ _ _ = error "pushParticle: unexpected arguments"

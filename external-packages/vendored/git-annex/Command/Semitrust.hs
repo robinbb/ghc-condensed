@@ -15,10 +15,10 @@ import Command.Trust (trustCommand)
 
 cmd :: Command
 cmd = withAnnexOptions [jsonOptions] $
-	command "semitrust" SectionSetup 
-		"return repository to default trust level"
-		(paramRepeating paramRepository)
-		(withParams' seek completeRemotes)
+        command "semitrust" SectionSetup 
+                "return repository to default trust level"
+                (paramRepeating paramRepository)
+                (withParams' seek completeRemotes)
 
 seek :: CmdParams -> CommandSeek
 seek = trustCommand "semitrust" SemiTrusted

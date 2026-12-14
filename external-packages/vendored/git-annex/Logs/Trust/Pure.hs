@@ -34,16 +34,16 @@ parseTrustLog = parseLogOld trustLevelParser
 
 trustLevelParser :: A.Parser TrustLevel
 trustLevelParser = (totrust <$> A8.anyChar <* A.endOfInput)
-	-- The trust log used to only list trusted repos, without a 
-	-- value for the trust status
-	<|> (const Trusted <$> A.endOfInput)
+        -- The trust log used to only list trusted repos, without a 
+        -- value for the trust status
+        <|> (const Trusted <$> A.endOfInput)
   where
-	totrust '1' = Trusted
-	totrust '0' = UnTrusted
-	totrust 'X' = DeadTrusted
-	-- Allow for future expansion by treating unknown trust levels as
-	-- semitrusted.
-	totrust _ = SemiTrusted
+        totrust '1' = Trusted
+        totrust '0' = UnTrusted
+        totrust 'X' = DeadTrusted
+        -- Allow for future expansion by treating unknown trust levels as
+        -- semitrusted.
+        totrust _ = SemiTrusted
 
 buildTrustLevel :: TrustLevel -> Builder
 buildTrustLevel Trusted = byteString "1"
@@ -54,7 +54,7 @@ buildTrustLevel SemiTrusted = byteString "?"
 prop_parse_build_TrustLevelLog :: Bool
 prop_parse_build_TrustLevelLog = all check [minBound .. maxBound]
   where
-	check l = 
-		let v = A.parseOnly trustLevelParser $ L.toStrict $
-			toLazyByteString $ buildTrustLevel l
-		in v == Right l
+        check l = 
+                let v = A.parseOnly trustLevelParser $ L.toStrict $
+                        toLazyByteString $ buildTrustLevel l
+                in v == Right l

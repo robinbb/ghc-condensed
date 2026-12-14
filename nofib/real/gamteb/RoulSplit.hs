@@ -20,16 +20,16 @@ import Utils
 
 roulet :: Particle -> (Particle, [Stat], Bool)
 roulet (Part pos dir w e eIndx _ seed) =
-	if (r1 < 0.5)
-	    then -- not killed in russian roulette
-		(Part pos dir (2*w) e eIndx 1 seed',
-		[(nr,1), (wrg,w)], False)
-	    else -- killed in russian roulette
-		(Part pos dir 0 e eIndx 1 seed',
-		[(nr,1), (nrk,1), (wrl,w)], True)
-	where
-	    (r1, r2) = genRand seed
-	    (seed', _) = genRand r2
+        if (r1 < 0.5)
+            then -- not killed in russian roulette
+                (Part pos dir (2*w) e eIndx 1 seed',
+                [(nr,1), (wrg,w)], False)
+            else -- killed in russian roulette
+                (Part pos dir 0 e eIndx 1 seed',
+                [(nr,1), (nrk,1), (wrl,w)], True)
+        where
+            (r1, r2) = genRand seed
+            (seed', _) = genRand r2
 
 
 -- split a particle into two
@@ -37,7 +37,7 @@ roulet (Part pos dir w e eIndx _ seed) =
 
 split :: Particle -> (Particle, Particle)
 split (Part pos dir w e eIndx _ seed) =
-	(Part pos dir (0.5*w) e eIndx 2 seed1,
-	 Part pos dir (0.5*w) e eIndx 2 seed2)
-	where
-	    (seed1, seed2) = genRand seed
+        (Part pos dir (0.5*w) e eIndx 2 seed1,
+         Part pos dir (0.5*w) e eIndx 2 seed2)
+        where
+            (seed1, seed2) = genRand seed

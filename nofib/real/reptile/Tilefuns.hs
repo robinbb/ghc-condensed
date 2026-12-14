@@ -103,13 +103,13 @@ ineights ns = take 8 ns : ineights (drop 8 ns)
 
 rot :: Int -> Int
 rot n = case n of
-	  0 -> 0
-	  4 -> 1
-	  8 -> 7
-	  7 -> 6
-	  6 -> 5
-	  5 -> 8
-	  n -> n + 1
+          0 -> 0
+          4 -> 1
+          8 -> 7
+          7 -> 6
+          6 -> 5
+          5 -> 8
+          n -> n + 1
 
 turn :: Int -> Int
 turn n = if n==0 then 0 else
@@ -126,10 +126,10 @@ inv = turn --CR
 -- CR removed apparently redundant x' and y' and restructured conditional
 inbox :: [Int] -> Int
 inbox [xp,yp] = inbox' 1
-	        where
+                where
                 inbox' n =
                   if n > 8 then 0
-	          else if inrect x y w h xp yp then n
+                  else if inrect x y w h xp yp then n
                   else inbox' (n+1)
                   where
                   (x, y, w, h) = case picbox n of { [x,y,w,h] -> (x, y, w, h); _ -> error "inbox': unexpected value" }
@@ -138,10 +138,10 @@ inbox _ = error "inbox: unexpected argument"
 tpatformat :: [[Int]] -> [Char]
 tpatformat [] = ""
 tpatformat (ln:lns) = formline ln ++ "\n" ++ tpatformat lns
-	              where
+                      where
                       formline (n:ns) = if (ns /= []) then
                                           show n ++ " " ++ formline ns
-				        else show n
+                                        else show n
                       formline _ = error "formline: unexpected argument"
 
 pam :: (a -> b -> c) -> [a] -> b -> [c]

@@ -18,9 +18,9 @@ import Control.Concurrent.STM
 import Data.Function
 
 data RepoProblem = RepoProblem
-	{ problemUUID :: UUID
-	, afterFix :: IO ()
-	}
+        { problemUUID :: UUID
+        , afterFix :: IO ()
+        }
 
 {- The afterFix actions are assumed to all be equivalent. -}
 sameRepoProblem :: RepoProblem -> RepoProblem -> Bool

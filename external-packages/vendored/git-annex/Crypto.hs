@@ -10,27 +10,27 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 module Crypto (
-	EncryptionMethod(..),
-	Cipher,
-	KeyIds(..),
-	EncKey,
-	StorableCipher(..),
-	genEncryptedCipher,
-	genSharedCipher,
-	genSharedPubKeyCipher,
-	updateCipherKeyIds,
-	decryptCipher,
-	decryptCipher',
-	encryptKey,
-	isEncKey,
-	feedBytes,
-	readBytes,
-	readBytesStrictly,
-	encrypt,
-	decrypt,
-	LensEncParams(..),
+        EncryptionMethod(..),
+        Cipher,
+        KeyIds(..),
+        EncKey,
+        StorableCipher(..),
+        genEncryptedCipher,
+        genSharedCipher,
+        genSharedPubKeyCipher,
+        updateCipherKeyIds,
+        decryptCipher,
+        decryptCipher',
+        encryptKey,
+        isEncKey,
+        feedBytes,
+        readBytes,
+        readBytesStrictly,
+        encrypt,
+        decrypt,
+        LensEncParams(..),
 
-	prop_HmacSha1WithCipher_sane
+        prop_HmacSha1WithCipher_sane
 ) where
 
 import Data.String (fromString)
@@ -93,26 +93,26 @@ cipherMac (MacOnlyCipher c) = c
 {- Creates a new Cipher, encrypted to the specified key id. -}
 genEncryptedCipher :: LensEncParams c => Gpg.GpgCmd -> c -> Gpg.KeyId -> EncryptedCipherVariant -> Bool -> IO StorableCipher
 genEncryptedCipher cmd c keyid variant highQuality = do
-	ks <- Gpg.findPubKeys cmd keyid
-	random <- Gpg.genRandom cmd highQuality size
-	encryptCipher cmd c (mkCipher random) variant ks
+        ks <- Gpg.findPubKeys cmd keyid
+        random <- Gpg.genRandom cmd highQuality size
+        encryptCipher cmd c (mkCipher random) variant ks
   where
-	(mkCipher, size) = case variant of
-		Hybrid -> (Cipher, cipherSize) -- used for MAC + symmetric
-		PubKey -> (MacOnlyCipher, cipherBeginning) -- only used for MAC
+        (mkCipher, size) = case variant of
+                Hybrid -> (Cipher, cipherSize) -- used for MAC + symmetric
+                PubKey -> (MacOnlyCipher, cipherBeginning) -- only used for MAC
 
 {- Creates a new, shared Cipher. -}
 genSharedCipher :: Gpg.GpgCmd -> Bool -> IO StorableCipher
 genSharedCipher cmd highQuality =
-	SharedCipher <$> Gpg.genRandom cmd highQuality cipherSize
+        SharedCipher <$> Gpg.genRandom cmd highQuality cipherSize
 
 {- Creates a new, shared Cipher, and looks up the gpg public key that will
  - be used for encrypting content. -}
 genSharedPubKeyCipher :: Gpg.GpgCmd -> Gpg.KeyId -> Bool -> IO StorableCipher
 genSharedPubKeyCipher cmd keyid highQuality = do
-	ks <- Gpg.findPubKeys cmd keyid
-	random <- Gpg.genRandom cmd highQuality cipherSize
-	return $ SharedPubKeyCipher random ks
+        ks <- Gpg.findPubKeys cmd keyid
+        random <- Gpg.genRandom cmd highQuality cipherSize
+        return $ SharedPubKeyCipher random ks
 
 {- Updates an existing Cipher, making changes to its keyids.
  -
@@ -121,41 +121,41 @@ updateCipherKeyIds :: LensEncParams encparams => Gpg.GpgCmd -> encparams -> [(Bo
 updateCipherKeyIds _ _ _ SharedCipher{} = giveup "Cannot update shared cipher"
 updateCipherKeyIds _ _ [] c = return c
 updateCipherKeyIds cmd encparams changes encipher@(EncryptedCipher _ variant ks) = do
-	ks' <- updateCipherKeyIds' cmd changes ks
-	cipher <- decryptCipher cmd encparams encipher
-	encryptCipher cmd encparams cipher variant ks'
+        ks' <- updateCipherKeyIds' cmd changes ks
+        cipher <- decryptCipher cmd encparams encipher
+        encryptCipher cmd encparams cipher variant ks'
 updateCipherKeyIds cmd _ changes (SharedPubKeyCipher cipher ks) =
-	SharedPubKeyCipher cipher <$> updateCipherKeyIds' cmd changes ks
+        SharedPubKeyCipher cipher <$> updateCipherKeyIds' cmd changes ks
 
 updateCipherKeyIds' :: Gpg.GpgCmd -> [(Bool, Gpg.KeyId)] -> KeyIds -> IO KeyIds
 updateCipherKeyIds' cmd changes (KeyIds ks) = do
-	dropkeys <- listKeyIds [ k | (False, k) <- changes ]
-	forM_ dropkeys $ \k -> unless (k `elem` ks) $
-		giveup $ "Key " ++ k ++ " was not present; cannot remove."
-	addkeys <- listKeyIds [ k | (True, k) <- changes ]
-	let ks' = (addkeys ++ ks) \\ dropkeys
-	when (null ks') $
-		giveup "Cannot remove the last key."
-	return $ KeyIds ks'
+        dropkeys <- listKeyIds [ k | (False, k) <- changes ]
+        forM_ dropkeys $ \k -> unless (k `elem` ks) $
+                giveup $ "Key " ++ k ++ " was not present; cannot remove."
+        addkeys <- listKeyIds [ k | (True, k) <- changes ]
+        let ks' = (addkeys ++ ks) \\ dropkeys
+        when (null ks') $
+                giveup "Cannot remove the last key."
+        return $ KeyIds ks'
   where
-	listKeyIds = concat <$$> mapM (keyIds <$$> Gpg.findPubKeys cmd)
+        listKeyIds = concat <$$> mapM (keyIds <$$> Gpg.findPubKeys cmd)
 
 {- Encrypts a Cipher to the specified KeyIds. -}
 encryptCipher :: LensEncParams c => Gpg.GpgCmd -> c -> Cipher -> EncryptedCipherVariant -> KeyIds -> IO StorableCipher
 encryptCipher cmd c cip variant (KeyIds ks) = do
-	-- gpg complains about duplicate recipient keyids
-	let ks' = nub $ sort ks
-	let params = concat
-		[ getGpgEncParamsBase c
-		, Gpg.pkEncTo ks'
-		, Gpg.stdEncryptionParams False
-		]
-	encipher <- Gpg.pipeStrict cmd params cipher
-	return $ EncryptedCipher encipher variant (KeyIds ks')
+        -- gpg complains about duplicate recipient keyids
+        let ks' = nub $ sort ks
+        let params = concat
+                [ getGpgEncParamsBase c
+                , Gpg.pkEncTo ks'
+                , Gpg.stdEncryptionParams False
+                ]
+        encipher <- Gpg.pipeStrict cmd params cipher
+        return $ EncryptedCipher encipher variant (KeyIds ks')
   where
-	cipher = case cip of
-		Cipher x -> x
-		MacOnlyCipher x -> x
+        cipher = case cip of
+                Cipher x -> x
+                MacOnlyCipher x -> x
 
 {- Decrypting an EncryptedCipher is expensive; the Cipher should be cached. -}
 decryptCipher :: LensEncParams c => Gpg.GpgCmd -> c -> StorableCipher -> IO Cipher
@@ -165,12 +165,12 @@ decryptCipher' :: LensEncParams c => Gpg.GpgCmd -> Maybe [(String, String)] -> c
 decryptCipher' _ _ _ (SharedCipher t) = return $ Cipher t
 decryptCipher' _ _ _ (SharedPubKeyCipher t _) = return $ MacOnlyCipher t
 decryptCipher' cmd environ c (EncryptedCipher t variant _) =
-	mkCipher <$> Gpg.pipeStrict' cmd params environ t
+        mkCipher <$> Gpg.pipeStrict' cmd params environ t
   where
-	mkCipher = case variant of
-		Hybrid -> Cipher
-		PubKey -> MacOnlyCipher
-	params = Param "--decrypt" : getGpgDecParams c
+        mkCipher = case variant of
+                Hybrid -> Cipher
+                PubKey -> MacOnlyCipher
+        params = Param "--decrypt" : getGpgDecParams c
 
 type EncKey = Key -> Key
 
@@ -179,18 +179,18 @@ type EncKey = Key -> Key
  - on content. It does need to be repeatable. -}
 encryptKey :: Mac -> Cipher -> EncKey
 encryptKey mac c k = mkKey $ \d -> d
-	{ keyName = S.toShort $ encodeBS $ macWithCipher mac c (serializeKey' k)
-	, keyVariety = OtherKey $
-		encryptedBackendNamePrefix <> encodeBS (showMac mac)
-	}
+        { keyName = S.toShort $ encodeBS $ macWithCipher mac c (serializeKey' k)
+        , keyVariety = OtherKey $
+                encryptedBackendNamePrefix <> encodeBS (showMac mac)
+        }
 
 encryptedBackendNamePrefix :: S.ByteString
 encryptedBackendNamePrefix = "GPG"
 
 isEncKey :: Key -> Bool
 isEncKey k = case fromKey keyVariety k of
-	OtherKey s -> encryptedBackendNamePrefix `S.isPrefixOf` s
-	_ -> False
+        OtherKey s -> encryptedBackendNamePrefix `S.isPrefixOf` s
+        _ -> False
 
 type Feeder = Handle -> IO ()
 type Reader m a = Handle -> m a
@@ -212,19 +212,19 @@ readBytesStrictly a h = liftIO (S.hGetContents h) >>= a
  -}
 encrypt :: (MonadIO m, MonadMask m, LensEncParams c) => Gpg.GpgCmd -> c -> Cipher -> Feeder -> Reader m a -> m a
 encrypt gpgcmd c cipher feeder reader = case cipher of
-	Cipher{} -> 
-		let passphrase = cipherPassphrase cipher
-		in case statelessOpenPGPCommand c of
-			Just sopcmd -> withTmpDir (literalOsPath "sop") $ \d ->
-				SOP.encryptSymmetric sopcmd passphrase
-					(SOP.EmptyDirectory d)
-					(statelessOpenPGPProfile c)
-					(SOP.Armoring False)
-					feeder reader
-			Nothing -> Gpg.feedRead gpgcmd (params ++ Gpg.stdEncryptionParams True) passphrase feeder reader
-	MacOnlyCipher{} -> Gpg.feedRead' gpgcmd (params ++ Gpg.stdEncryptionParams False) feeder reader
+        Cipher{} -> 
+                let passphrase = cipherPassphrase cipher
+                in case statelessOpenPGPCommand c of
+                        Just sopcmd -> withTmpDir (literalOsPath "sop") $ \d ->
+                                SOP.encryptSymmetric sopcmd passphrase
+                                        (SOP.EmptyDirectory d)
+                                        (statelessOpenPGPProfile c)
+                                        (SOP.Armoring False)
+                                        feeder reader
+                        Nothing -> Gpg.feedRead gpgcmd (params ++ Gpg.stdEncryptionParams True) passphrase feeder reader
+        MacOnlyCipher{} -> Gpg.feedRead' gpgcmd (params ++ Gpg.stdEncryptionParams False) feeder reader
   where
-	params = getGpgEncParams c
+        params = getGpgEncParams c
 
 {- Runs a Feeder action, that generates content that is decrypted with the
  - Cipher (or using a private key if the Cipher is empty), and read by the
@@ -234,17 +234,17 @@ encrypt gpgcmd c cipher feeder reader = case cipher of
  - -}
 decrypt :: (MonadIO m, MonadMask m, LensEncParams c) => Gpg.GpgCmd -> c -> Cipher -> Feeder -> Reader m a -> m a
 decrypt cmd c cipher feeder reader = case cipher of
-	Cipher{} -> 
-		let passphrase = cipherPassphrase cipher
-		in case statelessOpenPGPCommand c of
-			Just sopcmd -> withTmpDir (literalOsPath "sop") $ \d ->
-				SOP.decryptSymmetric sopcmd passphrase
-					(SOP.EmptyDirectory d)
-					feeder reader
-			Nothing -> Gpg.feedRead cmd params passphrase feeder reader
-	MacOnlyCipher{} -> Gpg.feedRead' cmd params feeder reader
+        Cipher{} -> 
+                let passphrase = cipherPassphrase cipher
+                in case statelessOpenPGPCommand c of
+                        Just sopcmd -> withTmpDir (literalOsPath "sop") $ \d ->
+                                SOP.decryptSymmetric sopcmd passphrase
+                                        (SOP.EmptyDirectory d)
+                                        feeder reader
+                        Nothing -> Gpg.feedRead cmd params passphrase feeder reader
+        MacOnlyCipher{} -> Gpg.feedRead' cmd params feeder reader
   where
-	params = Param "--decrypt" : getGpgDecParams c
+        params = Param "--decrypt" : getGpgDecParams c
 
 macWithCipher :: Mac -> Cipher -> S.ByteString -> String
 macWithCipher mac c = macWithCipher' mac (cipherMac c)
@@ -255,56 +255,56 @@ macWithCipher' mac c s = calcMac (decodeBS  . hashByteString . digestToHash) mac
 prop_HmacSha1WithCipher_sane :: Bool
 prop_HmacSha1WithCipher_sane = known_good == macWithCipher' HmacSha1 "foo" "bar"
   where
-	known_good = "46b4ec586117154dacd49d664e5d63fdc88efb51"
+        known_good = "46b4ec586117154dacd49d664e5d63fdc88efb51"
 
 class LensEncParams a where
-	{- Base gpg parameters for encrypting. Does not include specification
+        {- Base gpg parameters for encrypting. Does not include specification
 	 - of recipient keys. -}
-	getGpgEncParamsBase :: a -> [CommandParam]
-	{- Gpg parameters for encrypting. When the remote is configured to use
+        getGpgEncParamsBase :: a -> [CommandParam]
+        {- Gpg parameters for encrypting. When the remote is configured to use
 	 - public-key encryption, includes specification of recipient keys. -}
-	getGpgEncParams :: a -> [CommandParam]
-	{- Gpg parameters for decrypting. -}
-	getGpgDecParams :: a -> [CommandParam]
-	{- Set when stateless OpenPGP should be used rather than gpg.
+        getGpgEncParams :: a -> [CommandParam]
+        {- Gpg parameters for decrypting. -}
+        getGpgDecParams :: a -> [CommandParam]
+        {- Set when stateless OpenPGP should be used rather than gpg.
 	 - It is currently only used for SharedEncryption and not the other
 	 - schemes which use public keys. -}
-	statelessOpenPGPCommand :: a -> Maybe SOP.SOPCmd
-	{- When using stateless OpenPGP, this may be set to a profile
+        statelessOpenPGPCommand :: a -> Maybe SOP.SOPCmd
+        {- When using stateless OpenPGP, this may be set to a profile
 	 - which should be used instead of the default. -}
-	statelessOpenPGPProfile :: a -> Maybe SOP.SOPProfile
+        statelessOpenPGPProfile :: a -> Maybe SOP.SOPProfile
 
 {- Extract the GnuPG options from a pair of a Remote Config and a Remote
  - Git Config. -}
 instance LensEncParams (ParsedRemoteConfig, RemoteGitConfig) where
-	getGpgEncParamsBase (_c,gc) = map Param (remoteAnnexGnupgOptions gc)
-	getGpgEncParams (c,gc) = getGpgEncParamsBase (c,gc) ++
- 		{- When the remote is configured to use public-key encryption,
+        getGpgEncParamsBase (_c,gc) = map Param (remoteAnnexGnupgOptions gc)
+        getGpgEncParams (c,gc) = getGpgEncParamsBase (c,gc) ++
+                {- When the remote is configured to use public-key encryption,
 		 - look up the recipient keys and add them to the option list. -}
-		case getRemoteConfigValue encryptionField c of
-			Just PubKeyEncryption -> 
-				Gpg.pkEncTo $ maybe [] (splitc ',') $
-					getRemoteConfigValue cipherkeysField c
-			Just SharedPubKeyEncryption ->
-				Gpg.pkEncTo $ maybe [] (splitc ',') $
-					getRemoteConfigValue pubkeysField c
-			_ -> []
-	getGpgDecParams (_c,gc) = map Param (remoteAnnexGnupgDecryptOptions gc)
-	statelessOpenPGPCommand (c,gc) = case remoteAnnexSharedSOPCommand gc of
-		Nothing -> Nothing
-		Just sopcmd ->
-			{- So far stateless OpenPGP is only supported
+                case getRemoteConfigValue encryptionField c of
+                        Just PubKeyEncryption -> 
+                                Gpg.pkEncTo $ maybe [] (splitc ',') $
+                                        getRemoteConfigValue cipherkeysField c
+                        Just SharedPubKeyEncryption ->
+                                Gpg.pkEncTo $ maybe [] (splitc ',') $
+                                        getRemoteConfigValue pubkeysField c
+                        _ -> []
+        getGpgDecParams (_c,gc) = map Param (remoteAnnexGnupgDecryptOptions gc)
+        statelessOpenPGPCommand (c,gc) = case remoteAnnexSharedSOPCommand gc of
+                Nothing -> Nothing
+                Just sopcmd ->
+                        {- So far stateless OpenPGP is only supported
 			 - for SharedEncryption, not other encryption
 			 - methods that involve public keys. -}
-			case getRemoteConfigValue encryptionField c of
-				Just SharedEncryption -> Just sopcmd
-				_ -> Nothing
-	statelessOpenPGPProfile (_c,gc) = remoteAnnexSharedSOPProfile gc
+                        case getRemoteConfigValue encryptionField c of
+                                Just SharedEncryption -> Just sopcmd
+                                _ -> Nothing
+        statelessOpenPGPProfile (_c,gc) = remoteAnnexSharedSOPProfile gc
 
 {- Extract the GnuPG options from a Remote. -}
 instance LensEncParams (RemoteA a) where
-	getGpgEncParamsBase r = getGpgEncParamsBase (config r, gitconfig r)
-	getGpgEncParams r = getGpgEncParams (config r, gitconfig r)
-	getGpgDecParams r = getGpgDecParams (config r, gitconfig r)
-	statelessOpenPGPCommand r = statelessOpenPGPCommand (config r, gitconfig r)
-	statelessOpenPGPProfile r  = statelessOpenPGPProfile (config r, gitconfig r)
+        getGpgEncParamsBase r = getGpgEncParamsBase (config r, gitconfig r)
+        getGpgEncParams r = getGpgEncParams (config r, gitconfig r)
+        getGpgDecParams r = getGpgDecParams (config r, gitconfig r)
+        statelessOpenPGPCommand r = statelessOpenPGPCommand (config r, gitconfig r)
+        statelessOpenPGPProfile r  = statelessOpenPGPProfile (config r, gitconfig r)

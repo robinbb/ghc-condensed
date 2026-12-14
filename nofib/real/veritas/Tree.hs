@@ -21,17 +21,17 @@ import Type_defs
 import X_interface
 
 data TREE a b c
-	= Tree a
-	       [TREE a b c]
-	       ( Option b )
-	       ( c -> TREE a b c -> TREE a b c )
-	       ( Option ( TREE a b c ))
-		
-		
+        = Tree a
+               [TREE a b c]
+               ( Option b )
+               ( c -> TREE a b c -> TREE a b c )
+               ( Option ( TREE a b c ))
+                
+                
 data Tree_state a b c
-	= TreeSt ( TREE a b c )
-		 [( Int , TREE a b c )]
-		 c
+        = TreeSt ( TREE a b c )
+                 [( Int , TREE a b c )]
+                 c
 
 {-
 (******************************************************************************)
@@ -50,9 +50,9 @@ data Tree_state a b c
 
 
 lift_non_io_tree_fn tree_fn t@(TreeSt tr tr_st gst)
-	= tree_fn tr |.|
-	  ( \ res -> reTurn ( TreeSt res tr_st gst ))
-	  `handle`
+        = tree_fn tr |.|
+          ( \ res -> reTurn ( TreeSt res tr_st gst ))
+          `handle`
           failtest t
 
 
@@ -67,30 +67,30 @@ lift_non_io_tree_fn tree_fn t@(TreeSt tr tr_st gst)
 -}
 
 lift_io_tree_fn tree_fn t@(TreeSt tr tr_st gst)
-	= tree_fn tr /./
-	  ( \ fn_res -> reTurn ( TreeSt fn_res tr_st gst ))
-	  `handle`
-	  failtest t
+        = tree_fn tr /./
+          ( \ fn_res -> reTurn ( TreeSt fn_res tr_st gst ))
+          `handle`
+          failtest t
 
 
 
 lift_non_io_tree_st_fn tree_fn tr_tr_st
-	= tree_fn tr_tr_st |.|
-	  reTurn
-	  `handle`
-	  failtest tr_tr_st
+        = tree_fn tr_tr_st |.|
+          reTurn
+          `handle`
+          failtest tr_tr_st
 
 
 
 lift_io_tree_st_fn tree_fn tr_tr_st
-	= tree_fn tr_tr_st
-	  `handle`
-	  (\ _  -> reTurn tr_tr_st )
+        = tree_fn tr_tr_st
+          `handle`
+          (\ _  -> reTurn tr_tr_st )
 
 
 failtest t s
-	= x_error s        /./
-	  ( \ _ -> reTurn t )
+        = x_error s        /./
+          ( \ _ -> reTurn t )
 
 
 
@@ -122,24 +122,24 @@ undo tr@(Tree _ _ _ _ NONE) = tr
 
 
 down i (TreeSt tr@(Tree _ trL _ _ _) tr_st gst)
-	= TreeSt (trL!!i) ((i,tr) : tr_st) gst
+        = TreeSt (trL!!i) ((i,tr) : tr_st) gst
 
 
 
 
 up (TreeSt tr ( (i, Tree x trL dn vf tropt) : tr_st) gst)
-	= replace tr i trL |||
-	  exp
-	  where
-	  exp rl = Ok ( TreeSt tr2 tr_st gst )
-		   where
-	  	   tr2 = if done && not (is_complete tr)
-		  	    then if is_complete tr
-			       then tr1
-			       else mk_incomplete tr1
-		      	    else (vf gst tr1 ) --`handle` \ _ -> tr1)
-	  	   tr1 = Tree x rl dn vf tropt
-	  	   done = is_complete tr1
+        = replace tr i trL |||
+          exp
+          where
+          exp rl = Ok ( TreeSt tr2 tr_st gst )
+                   where
+                   tr2 = if done && not (is_complete tr)
+                            then if is_complete tr
+                               then tr1
+                               else mk_incomplete tr1
+                            else (vf gst tr1 ) --`handle` \ _ -> tr1)
+                   tr1 = Tree x rl dn vf tropt
+                   done = is_complete tr1
 
 up tr_st = Ok tr_st
 
@@ -154,13 +154,13 @@ is_complete (Tree _ _ (SOME _) _ _) = True
 
 
 mk_incomplete (Tree x trL _ vf tropt)
-	= Tree x trL NONE vf tropt
+        = Tree x trL NONE vf tropt
 
 
 
 
 top (tr_st@(TreeSt _ (_:_) _))
-	= up tr_st ||| top
+        = up tr_st ||| top
 
 top tr_st = Ok tr_st
 
@@ -170,9 +170,9 @@ top tr_st = Ok tr_st
 search p f t = search_tree p f t []
 
 search_tree p f t@(Tree _ l _ _ _) il
-	= if p t
-		then (if f then search_sub_tree p f l 0 il else []) ++ [(il,t)]
-		else search_sub_tree p f l 0 il
+        = if p t
+                then (if f then search_sub_tree p f l 0 il else []) ++ [(il,t)]
+                else search_sub_tree p f l 0 il
 
 
 
@@ -180,7 +180,7 @@ search_tree p f t@(Tree _ l _ _ _) il
 search_sub_tree _ _ [] _ _ = []
 
 search_sub_tree p f (t:l) i il
-	= search_tree p f t (i:il) ++ search_sub_tree p f l (i+1) il
+        = search_tree p f t (i:il) ++ search_sub_tree p f l (i+1) il
 
 
 

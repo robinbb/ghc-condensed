@@ -6,8 +6,8 @@
  -}
 
 module Assistant.RemoteControl (
-	sendRemoteControl,
-	RemoteDaemon.Consumed(..)
+        sendRemoteControl,
+        RemoteDaemon.Consumed(..)
 ) where
 
 import Data.Function (($))
@@ -19,5 +19,5 @@ import Control.Concurrent
 
 sendRemoteControl :: RemoteDaemon.Consumed -> Assistant ()
 sendRemoteControl msg = do
-	clicker <- getAssistant remoteControl
-	liftIO $ writeChan clicker msg
+        clicker <- getAssistant remoteControl
+        liftIO $ writeChan clicker msg

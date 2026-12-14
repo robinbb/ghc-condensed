@@ -8,13 +8,13 @@
 {-# LANGUAGE CPP #-}
 
 module Utility.Batch (
-	batch,
-	BatchCommandMaker,
-	nonBatchCommandMaker,
-	getBatchCommandMaker,
-	toBatchCommand,
-	batchCommand,
-	batchCommandEnv,
+        batch,
+        BatchCommandMaker,
+        nonBatchCommandMaker,
+        getBatchCommandMaker,
+        toBatchCommand,
+        batchCommand,
+        batchCommandEnv,
 ) where
 
 import Prelude (fromInteger)
@@ -46,10 +46,10 @@ batch :: IO a -> IO a
 #if defined(linux_HOST_OS)
 batch a = wait =<< batchthread
   where
-	batchthread = asyncBound $ do
-		setProcessPriority 0 maxNice
-		a
-	maxNice = 19
+        batchthread = asyncBound $ do
+                setProcessPriority 0 maxNice
+                a
+        maxNice = 19
 #else
 batch a = a
 #endif
@@ -64,23 +64,23 @@ nonBatchCommandMaker = id
 getBatchCommandMaker :: IO BatchCommandMaker
 getBatchCommandMaker = do
 #ifndef mingw32_HOST_OS
-	nicers <- filterM (inSearchPath . fst)
-		[ ("nice", [])
-		, ("ionice", ["-c3"])
-		, ("nocache", [])
-		]
-	return $ \(command, params) ->
-		case nicers of
-			[] -> (command, params)
-			(first:rest) -> (fst first, map Param (snd first ++ concatMap (\p -> fst p : snd p) rest ++ [command]) ++ params)
+        nicers <- filterM (inSearchPath . fst)
+                [ ("nice", [])
+                , ("ionice", ["-c3"])
+                , ("nocache", [])
+                ]
+        return $ \(command, params) ->
+                case nicers of
+                        [] -> (command, params)
+                        (first:rest) -> (fst first, map Param (snd first ++ concatMap (\p -> fst p : snd p) rest ++ [command]) ++ params)
 #else
-	return id
+        return id
 #endif
 
 toBatchCommand :: (String, [CommandParam]) -> IO (String, [CommandParam])
 toBatchCommand v = do
-	batchmaker <- getBatchCommandMaker
-	return $ batchmaker v
+        batchmaker <- getBatchCommandMaker
+        return $ batchmaker v
 
 {- Runs a command in a way that's suitable for batch jobs that can be
  - interrupted. -}
@@ -89,6 +89,6 @@ batchCommand command params = batchCommandEnv command params Nothing
 
 batchCommandEnv :: String -> [CommandParam] -> Maybe [(String, String)] -> IO Bool
 batchCommandEnv command params environ = do
-	batchmaker <- getBatchCommandMaker
-	let (command', params') = batchmaker (command, params)
-	boolSystemEnv command' params' environ
+        batchmaker <- getBatchCommandMaker
+        let (command', params') = batchmaker (command, params)
+        boolSystemEnv command' params' environ

@@ -6,12 +6,12 @@
  -}
 
 module Utility.LockPool.Windows (
-	P.LockFile,
-	LockHandle,
-	lockShared,
-	lockExclusive,
-	dropLock,
-	waitToLock,
+        P.LockFile,
+        LockHandle,
+        lockShared,
+        lockExclusive,
+        dropLock,
+        waitToLock,
 ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
@@ -25,8 +25,8 @@ import Utility.LockPool.STM (LockFile, LockMode(..))
  - also lock it shared. Fails if the file is exclusively locked. -}
 lockShared :: LockFile -> IO (Maybe LockHandle)
 lockShared file = fmap fst <$> tryMakeLockHandle P.lockPool file
-	(\p f -> P.tryTakeLock p f LockShared)
-	(\f _ -> fmap mk <$> F.lockShared f)
+        (\p f -> P.tryTakeLock p f LockShared)
+        (\f _ -> fmap mk <$> F.lockShared f)
 
 {- Tries to take an exclusive lock on a file. Fails if another process has
  - a shared or exclusive lock.
@@ -36,8 +36,8 @@ lockShared file = fmap fst <$> tryMakeLockHandle P.lockPool file
  - content, a separate LockFile should be used. -}
 lockExclusive :: LockFile -> IO (Maybe LockHandle)
 lockExclusive file = fmap fst <$> tryMakeLockHandle P.lockPool file
-	(\p f -> P.tryTakeLock p f LockExclusive)
-	(\f _ -> fmap mk <$> F.lockExclusive f)
+        (\p f -> P.tryTakeLock p f LockExclusive)
+        (\f _ -> fmap mk <$> F.lockExclusive f)
 
 {- If the initial lock fails, this is a BUSY wait, and does not
  - guarantee FIFO order of waiters. In other news, Windows is a POS. -}
@@ -46,5 +46,5 @@ waitToLock = F.waitToLock
 
 mk :: F.LockHandle -> (FileLockOps, ())
 mk h = (FileLockOps
-	{ fDropLock = F.dropLock h
-	}, ())
+        { fDropLock = F.dropLock h
+        }, ())

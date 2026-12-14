@@ -8,18 +8,18 @@
 {-# LANGUAGE CPP #-}
 
 module Annex.LockFile (
-	lockFileCached,
-	unlockFile,
-	getLockCache,
-	fromLockCache,
-	withSharedLock,
-	withExclusiveLock,
-	takeExclusiveLock,
-	takeSharedLock,
-	tryExclusiveLock,
-	trySharedLock,
-	dropLock,
-	LockHandle,
+        lockFileCached,
+        unlockFile,
+        getLockCache,
+        fromLockCache,
+        withSharedLock,
+        withExclusiveLock,
+        takeExclusiveLock,
+        takeSharedLock,
+        tryExclusiveLock,
+        trySharedLock,
+        dropLock,
+        LockHandle,
 ) where
 
 import Data.Function (const, ($), (.))
@@ -37,22 +37,22 @@ import qualified Data.Map as M
 lockFileCached :: OsPath -> Annex ()
 lockFileCached file = go =<< fromLockCache file
   where
-	go (Just _) = noop -- already locked
-	go Nothing = do
+        go (Just _) = noop -- already locked
+        go Nothing = do
 #ifndef mingw32_HOST_OS
-		mode <- annexFileMode
-		lockhandle <- lockShared (Just mode) file
+                mode <- annexFileMode
+                lockhandle <- lockShared (Just mode) file
 #else
-		lockhandle <- liftIO $ waitToLock $ lockShared file
+                lockhandle <- liftIO $ waitToLock $ lockShared file
 #endif
-		changeLockCache $ M.insert file lockhandle
+                changeLockCache $ M.insert file lockhandle
 
 unlockFile :: OsPath -> Annex ()
 unlockFile file = maybe noop go =<< fromLockCache file
   where
-	go lockhandle = do
-		liftIO $ dropLock lockhandle
-		changeLockCache $ M.delete file
+        go lockhandle = do
+                liftIO $ dropLock lockhandle
+                changeLockCache $ M.delete file
 
 getLockCache :: Annex LockCache
 getLockCache = getState lockcache
@@ -62,73 +62,73 @@ fromLockCache file = M.lookup file <$> getLockCache
 
 changeLockCache :: (LockCache -> LockCache) -> Annex ()
 changeLockCache a = do
-	m <- getLockCache
-	changeState $ \s -> s { lockcache = a m }
+        m <- getLockCache
+        changeState $ \s -> s { lockcache = a m }
 
 {- Runs an action with a shared lock held. If an exclusive lock is held,
  - blocks until it becomes free. -}
 withSharedLock :: OsPath -> Annex a -> Annex a
 withSharedLock lockfile a = debugLocks $ do
-	createAnnexDirectory $ takeDirectory lockfile
-	mode <- annexFileMode
-	bracket (lock mode lockfile) (liftIO . dropLock) (const a)
+        createAnnexDirectory $ takeDirectory lockfile
+        mode <- annexFileMode
+        bracket (lock mode lockfile) (liftIO . dropLock) (const a)
   where
 #ifndef mingw32_HOST_OS
-	lock mode = lockShared (Just mode)
+        lock mode = lockShared (Just mode)
 #else
-	lock _mode = liftIO . waitToLock . lockShared
+        lock _mode = liftIO . waitToLock . lockShared
 #endif
 
 {- Runs an action with an exclusive lock held. If the lock is already
  - held, blocks until it becomes free. -}
 withExclusiveLock :: OsPath -> Annex a -> Annex a
 withExclusiveLock lockfile a = bracket
-	(takeExclusiveLock lockfile)
-	(liftIO . dropLock)
-	(const a)
+        (takeExclusiveLock lockfile)
+        (liftIO . dropLock)
+        (const a)
 
 {- Takes an exclusive lock, blocking until it's free. -}
 takeExclusiveLock :: OsPath -> Annex LockHandle
 takeExclusiveLock lockfile = debugLocks $ do
-	createAnnexDirectory $ takeDirectory lockfile
-	mode <- annexFileMode
-	lock mode lockfile
+        createAnnexDirectory $ takeDirectory lockfile
+        mode <- annexFileMode
+        lock mode lockfile
   where
 #ifndef mingw32_HOST_OS
-	lock mode = lockExclusive (Just mode)
+        lock mode = lockExclusive (Just mode)
 #else
-	lock _mode = liftIO . waitToLock . lockExclusive
+        lock _mode = liftIO . waitToLock . lockExclusive
 #endif
 
 {- Takes a shared lock, blocking until any exclusive lock is freed. -}
 takeSharedLock :: OsPath -> Annex LockHandle
 takeSharedLock lockfile = debugLocks $ do
-	createAnnexDirectory $ takeDirectory lockfile
-	mode <- annexFileMode
-	lock mode lockfile
+        createAnnexDirectory $ takeDirectory lockfile
+        mode <- annexFileMode
+        lock mode lockfile
   where
 #ifndef mingw32_HOST_OS
-	lock mode = lockShared (Just mode)
+        lock mode = lockShared (Just mode)
 #else
-	lock _mode = liftIO . waitToLock . lockShared
+        lock _mode = liftIO . waitToLock . lockShared
 #endif
 
 {- Tries to take an exclusive lock and run an action. If the lock is
  - already held, returns Nothing. -}
 tryExclusiveLock :: OsPath -> Annex a -> Annex (Maybe a)
 tryExclusiveLock lockfile a = debugLocks $ do
-	createAnnexDirectory $ takeDirectory lockfile
-	mode <- annexFileMode
-	bracket (lock mode lockfile) (liftIO . unlock) go
+        createAnnexDirectory $ takeDirectory lockfile
+        mode <- annexFileMode
+        bracket (lock mode lockfile) (liftIO . unlock) go
   where
 #ifndef mingw32_HOST_OS
-	lock mode = tryLockExclusive (Just mode)
+        lock mode = tryLockExclusive (Just mode)
 #else
-	lock _mode = liftIO . lockExclusive
+        lock _mode = liftIO . lockExclusive
 #endif
-	unlock = maybe noop dropLock
-	go Nothing = return Nothing
-	go (Just _) = Just <$> a
+        unlock = maybe noop dropLock
+        go Nothing = return Nothing
+        go (Just _) = Just <$> a
 
 {- Tries to take a shared lock, without blocking.
  -
@@ -138,7 +138,7 @@ tryExclusiveLock lockfile a = debugLocks $ do
 trySharedLock :: OsPath -> Annex (Maybe LockHandle)
 trySharedLock lockfile = debugLocks $
 #ifndef mingw32_HOST_OS
-	tryLockShared Nothing lockfile
+        tryLockShared Nothing lockfile
 #else
-	liftIO $ lockShared lockfile
+        liftIO $ lockShared lockfile
 #endif

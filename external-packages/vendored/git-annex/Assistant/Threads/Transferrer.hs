@@ -20,11 +20,11 @@ import Utility.Batch
 {- Dispatches transfers from the queue. -}
 transfererThread :: NamedThread
 transfererThread = namedThread "Transferrer" $ do
-	rt <- liftAnnex . mkRunTransferrer
-		=<< liftIO getBatchCommandMaker
-	forever $ inTransferSlot rt $
-		maybe (return Nothing) (uncurry genTransfer)
-			=<< getNextTransfer notrunning
+        rt <- liftAnnex . mkRunTransferrer
+                =<< liftIO getBatchCommandMaker
+        forever $ inTransferSlot rt $
+                maybe (return Nothing) (uncurry genTransfer)
+                        =<< getNextTransfer notrunning
   where
-	{- Skip transfers that are already running. -}
-	notrunning = isNothing . startedTime
+        {- Skip transfers that are already running. -}
+        notrunning = isNothing . startedTime

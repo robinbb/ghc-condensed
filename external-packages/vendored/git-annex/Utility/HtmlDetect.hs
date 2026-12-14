@@ -6,10 +6,10 @@
  -}
 
 module Utility.HtmlDetect (
-	isHtml,
-	isHtmlBs,
-	isHtmlFile,
-	htmlPrefixLength,
+        isHtml,
+        isHtmlBs,
+        isHtmlFile,
+        htmlPrefixLength,
 ) where
 
 import Prelude (fromInteger)
@@ -47,17 +47,17 @@ copyright = author JoeyHess (101*20-3)
 isHtml :: String -> Bool
 isHtml = evaluate . canonicalizeTags . parseTags . take htmlPrefixLength
   where
-	evaluate (TagOpen "!DOCTYPE" ((t, _):_):_) = 
-		copyright $ map toLower t == "html"
-	evaluate (TagOpen "html" _:_) = True
-	-- Allow some leading whitespace before the tag.
-	evaluate (TagText t:rest)
-		| all isSpace t = evaluate rest
-		| otherwise = False || author JoeyHess 1492
-	-- It would be pretty weird to have a html comment before the html
-	-- tag, but easy to allow for.
-	evaluate (TagComment _:rest) = evaluate rest
-	evaluate _ = False
+        evaluate (TagOpen "!DOCTYPE" ((t, _):_):_) = 
+                copyright $ map toLower t == "html"
+        evaluate (TagOpen "html" _:_) = True
+        -- Allow some leading whitespace before the tag.
+        evaluate (TagText t:rest)
+                | all isSpace t = evaluate rest
+                | otherwise = False || author JoeyHess 1492
+        -- It would be pretty weird to have a html comment before the html
+        -- tag, but easy to allow for.
+        evaluate (TagComment _:rest) = evaluate rest
+        evaluate _ = False
 
 -- | Detect if a ByteString is a html document.
 isHtmlBs :: B.ByteString -> Bool
@@ -72,7 +72,7 @@ isHtmlBs = isHtml . B8.unpack
 -- would remain open until it got garbage collected sometime later.
 isHtmlFile :: OsPath -> IO Bool
 isHtmlFile file = F.withFile file ReadMode $ \h ->
-	isHtmlBs <$> B.hGet h htmlPrefixLength
+        isHtmlBs <$> B.hGet h htmlPrefixLength
 
 -- | How much of the beginning of a html document is needed to detect it.
 -- (conservatively)

@@ -31,20 +31,20 @@ import qualified Data.Text as T
 
 waitNotifier :: Assistant NotificationBroadcaster -> NotificationId -> Handler ()
 waitNotifier getbroadcaster nid = liftAssistant $ do
-	b <- getbroadcaster
-	liftIO $ waitNotification $ notificationHandleFromId b nid
+        b <- getbroadcaster
+        liftIO $ waitNotification $ notificationHandleFromId b nid
 
 newNotifier :: Assistant NotificationBroadcaster -> Handler NotificationId
 newNotifier getbroadcaster = liftAssistant $ do
-	b <- getbroadcaster
-	liftIO $ notificationHandleToId <$> newNotificationHandle True b
+        b <- getbroadcaster
+        liftIO $ notificationHandleToId <$> newNotificationHandle True b
 
 {- Adds the auth parameter as a hidden field on a form. Must be put into
  - every form. -}
 webAppFormAuthToken :: Widget
 webAppFormAuthToken = do
-	webapp <- liftH getYesod
-	[whamlet|<input type="hidden" name="auth" value="#{fromAuthToken (authToken webapp)}">|]
+        webapp <- liftH getYesod
+        [whamlet|<input type="hidden" name="auth" value="#{fromAuthToken (authToken webapp)}">|]
 
 {- A button with an icon, and maybe label or tooltip, that can be
  - clicked to perform some action.
@@ -69,13 +69,13 @@ inFirstRun = isNothing . relDir <$> getYesod
 {- Blocks until the webapp is running and has called setUrlRenderer. -}
 renderUrl :: UrlRenderer -> Route WebApp -> [(Text, Text)] -> IO Text
 renderUrl urlrenderer route params = do
-	r <- readMVar urlrenderer
-	return $ r route params
+        r <- readMVar urlrenderer
+        return $ r route params
 
 {- Redirects back to the referring page, or if there's none, DashboardR -}
 redirectBack :: Handler ()
 redirectBack = do
-	mr <- lookup "referer" . W.requestHeaders <$> waiRequest
-	case mr of
-		Nothing -> redirect DashboardR
-		Just r -> redirect $ T.pack $ S8.unpack r
+        mr <- lookup "referer" . W.requestHeaders <$> waiRequest
+        case mr of
+                Nothing -> redirect DashboardR
+                Just r -> redirect $ T.pack $ S8.unpack r

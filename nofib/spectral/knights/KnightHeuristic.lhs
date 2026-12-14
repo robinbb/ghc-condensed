@@ -5,10 +5,10 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%M O D U L E%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{code}
 module KnightHeuristic(
-	ChessSet,
-	startTour,
-	descendents,
-	tourFinished
+        ChessSet,
+        startTour,
+        descendents,
+        tourFinished
 ) where
 \end{code}
 
@@ -129,13 +129,13 @@ descendents board
    | (canJumpFirst board) &&
      (deadEnd (addPiece (firstPiece board) board)) = []
    | otherwise          = case (length singles) of
-			     0  -> map snd (quickSort (descAndNo board))
-			     1  -> singles
-			     _  -> []		-- Going to be dead end
-		          where
-		             singles = singleDescend board
+                             0  -> map snd (quickSort (descAndNo board))
+                             1  -> singles
+                             _  -> []           -- Going to be dead end
+                          where
+                             singles = singleDescend board
 
-singleDescend::ChessSet -> [ChessSet]		
+singleDescend::ChessSet -> [ChessSet]           
 singleDescend board =[x | (y,x) <- descAndNo board, y==1]
 
 descAndNo::ChessSet -> [(Int,ChessSet)]

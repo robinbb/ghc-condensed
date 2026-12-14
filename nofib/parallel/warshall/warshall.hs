@@ -46,7 +46,7 @@ import Control.Parallel.Strategies
 gphRing np splitIn combOut ringF input
     =  combOut (outs `using` parList rdeepseq)
     where ringIns      = splitIn np input
-	  (outs,rComm) = foldl' fld ([],rComm) ringIns
+          (outs,rComm) = foldl' fld ([],rComm) ringIns
 --	  fld :: ([o],[r]) -> i -> ([o],[r])
           fld (outs,rIn) inp = let (out,rOut) = ringF (inp,rIn)
                                in (out:outs, rOut)
@@ -56,7 +56,7 @@ gphRing np splitIn combOut ringF input
 seqring np splitIn combOut ringF input
     = combOut outs
     where ringIns      = splitIn np input
-	  (outs,rComm) = foldl' fld ([],rComm) ringIns
+          (outs,rComm) = foldl' fld ([],rComm) ringIns
 --	  fld :: ([o],[r]) -> i -> ([o],[r])
           fld (outs,rIn) inp = let (out,rOut) = ringF (inp,rIn)
                                in (out:outs, rOut)
@@ -87,11 +87,11 @@ wr2 np mat = wr_ gphRing np mat
 wr_ ring np mat = ring np split concat ringf (mat,0) -- ring type issue, 0 is dummy parameter
     where split :: Int -> (Matrix Int, Int) -> [ (Matrix Int,    Int      )]
       --       ring size  all input    [ (some rows ,no. of 1st row)]
-	  split n (mat,_) = let inputrows = splitIntoN n mat -- [[r1..rk],[r(k+1)..r(2k)]..[r(i*k)..r(dim mat)]]
-			    in zip inputrows  (scanl (+) 1 (map length inputrows)) -- should be "(init (scanl (+)...)"
-	  ringf :: ((Matrix Int, Int), [[Int]] )  -> ( Matrix Int  ,   [[Int]])
+          split n (mat,_) = let inputrows = splitIntoN n mat -- [[r1..rk],[r(k+1)..r(2k)]..[r(i*k)..r(dim mat)]]
+                            in zip inputrows  (scanl (+) 1 (map length inputrows)) -- should be "(init (scanl (+)...)"
+          ringf :: ((Matrix Int, Int), [[Int]] )  -> ( Matrix Int  ,   [[Int]])
       --           ((some rows,start),more rows)  -> ( result rows , rows for ring)
-	  ringf ((rows,startrow), fromLeft) = create_procs (length $ head rows) startrow rows fromLeft --
+          ringf ((rows,startrow), fromLeft) = create_procs (length $ head rows) startrow rows fromLeft --
 
 -- sequential version from Clean book
 warshall :: Int -> Matrix Int -> Matrix Int
@@ -103,7 +103,7 @@ create_procs size k [rowN] inputleft = ([rowNsolution], output)
     where (rowNsolution, output) = ring_iterate size k 1 rowN inputleft
 create_procs size k (rowk:restmat) inputleft = (rowksolution:restsolutions, outputN)
     where (rowksolution, outputk) = ring_iterate size k 1 rowk inputleft
-	  (restsolutions, outputN) = create_procs size (k+1) restmat outputk
+          (restsolutions, outputN) = create_procs size (k+1) restmat outputk
 
 ring_iterate :: Int -> Int -> Int -> [Int] -> [[Int]] -> ([Int],[[Int]])
 ring_iterate size k i rowk rows
@@ -111,22 +111,22 @@ ring_iterate size k i rowk rows
     | i == k   =  (solution, rowk:restoutput) --  start_sending_this_row
     | otherwise = (solution, rowi:restoutput)
     where rowi:xs = rows
-	  (solution, restoutput) = rnf nextrowk `seq`
-				   ring_iterate size k (i+1) nextrowk xs
-	  nextrowk | i == k = rowk -- no update for own row
-		   | otherwise = updaterow rowk rowi distki
-	  distki  = rowk!!(i-1)
+          (solution, restoutput) = rnf nextrowk `seq`
+                                   ring_iterate size k (i+1) nextrowk xs
+          nextrowk | i == k = rowk -- no update for own row
+                   | otherwise = updaterow rowk rowi distki
+          distki  = rowk!!(i-1)
 
 --updaterow ::
 updaterow [] rowi distij = []
 updaterow (distjk:restrowj) (distik:restrowi) distji
-	= min distjk (distji + distik):updaterow restrowj restrowi distji
+        = min distjk (distji + distik):updaterow restrowj restrowi distji
 
 -------------------------------------------------------------------------------
 
 usage :: String
 usage = "Usage:\n" ++
-	"\t #> warshall <size> <ring size: default noPe> <..rest is ignored..>\n"
+        "\t #> warshall <size> <ring size: default noPe> <..rest is ignored..>\n"
 
 main =  do [size,noPe] <- fmap (map read) getArgs
            let res = wr2 noPe (m1 size)

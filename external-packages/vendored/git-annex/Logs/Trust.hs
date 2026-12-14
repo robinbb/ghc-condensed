@@ -6,16 +6,16 @@
  -}
 
 module Logs.Trust (
-	module X,
-	trustLog,
-	TrustLevel(..),
-	trustGet,
-	trustMap,
-	trustPartition,
-	trustExclude,
-	lookupTrust,
-	lookupTrust',
-	trustMapLoad,
+        module X,
+        trustLog,
+        TrustLevel(..),
+        trustGet,
+        trustMap,
+        trustPartition,
+        trustExclude,
+        lookupTrust,
+        lookupTrust',
+        trustMapLoad,
 ) where
 
 import Data.Tuple (snd)
@@ -48,15 +48,15 @@ lookupTrust' u m = fromMaybe def $ M.lookup u m
 {- Partitions a list of UUIDs to those matching a TrustLevel and not. -}
 trustPartition :: TrustLevel -> [UUID] -> Annex ([UUID], [UUID])
 trustPartition level ls
-	| level == SemiTrusted = do
-		t <- trustGet Trusted
-		u <- trustGet UnTrusted
-		d <- trustGet DeadTrusted
-		let uncandidates = t ++ u ++ d
-		return $ partition (`notElem` uncandidates) ls
-	| otherwise = do
-		candidates <- trustGet level
-		return $ partition (`elem` candidates) ls
+        | level == SemiTrusted = do
+                t <- trustGet Trusted
+                u <- trustGet UnTrusted
+                d <- trustGet DeadTrusted
+                let uncandidates = t ++ u ++ d
+                return $ partition (`notElem` uncandidates) ls
+        | otherwise = do
+                candidates <- trustGet level
+                return $ partition (`elem` candidates) ls
 
 {- Filters UUIDs to those not matching a TrustLevel. -}
 trustExclude :: TrustLevel -> [UUID] -> Annex [UUID]

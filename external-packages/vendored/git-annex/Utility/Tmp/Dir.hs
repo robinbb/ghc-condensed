@@ -6,12 +6,11 @@
  -}
 
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module Utility.Tmp.Dir (
-	withTmpDir,
-	withTmpDirIn,
+        withTmpDir,
+        withTmpDirIn,
 ) where
 
 import Control.Monad ((>>=), (>>))
@@ -44,17 +43,17 @@ import Utility.SystemDirectory
  - directory and all its contents. -}
 withTmpDir :: (MonadMask m, MonadIO m) => Template -> (OsPath -> m a) -> m a
 withTmpDir template a = do
-	topleveltmpdir <- liftIO $
-		catchDefaultIO (literalOsPath ".") getTemporaryDirectory
+        topleveltmpdir <- liftIO $
+                catchDefaultIO (literalOsPath ".") getTemporaryDirectory
 #ifndef mingw32_HOST_OS
-	let p = fromOsPath $ topleveltmpdir </> template
-	-- Use mkdtemp to create a temp directory securely in /tmp.
-	bracket
-		(liftIO $ toOsPath <$> mkdtemp p)
-		removeTmpDir
-		a
+        let p = fromOsPath $ topleveltmpdir </> template
+        -- Use mkdtemp to create a temp directory securely in /tmp.
+        bracket
+                (liftIO $ toOsPath <$> mkdtemp p)
+                removeTmpDir
+                a
 #else
-	withTmpDirIn topleveltmpdir template a
+        withTmpDirIn topleveltmpdir template a
 #endif
 
 {- Runs an action with a tmp directory located within a specified directory,
@@ -62,28 +61,28 @@ withTmpDir template a = do
 withTmpDirIn :: (MonadMask m, MonadIO m) => OsPath -> Template -> (OsPath -> m a) -> m a
 withTmpDirIn tmpdir template = bracketIO create removeTmpDir
   where
-	create = do
-		createDirectoryIfMissing True tmpdir
-		makenewdir (tmpdir </> template) (0 :: Int)
-	makenewdir t n = do
-		let dir = t <> toOsPath ("." ++ show n)
-		catchIOErrorType AlreadyExists (const $ makenewdir t $ n + 1) $ do
-			createDirectory dir
-			return dir
+        create = do
+                createDirectoryIfMissing True tmpdir
+                makenewdir (tmpdir </> template) (0 :: Int)
+        makenewdir t n = do
+                let dir = t <> toOsPath ("." ++ show n)
+                catchIOErrorType AlreadyExists (const $ makenewdir t $ n + 1) $ do
+                        createDirectory dir
+                        return dir
 
 {- Deletes the entire contents of the the temporary directory, if it
  - exists. -}
 removeTmpDir :: MonadIO m => OsPath -> m ()
 removeTmpDir tmpdir = liftIO $ whenM (doesDirectoryExist tmpdir) $ do
 #if mingw32_HOST_OS
-	-- Windows will often refuse to delete a file
-	-- after a process has just written to it and exited.
-	-- Because it's crap, presumably. So, ignore failure
-	-- to delete the temp directory.
-	_ <- tryIO $ go tmpdir
-	return ()
+        -- Windows will often refuse to delete a file
+        -- after a process has just written to it and exited.
+        -- Because it's crap, presumably. So, ignore failure
+        -- to delete the temp directory.
+        _ <- tryIO $ go tmpdir
+        return ()
 #else
-	go tmpdir
+        go tmpdir
 #endif
   where
-	go = removeDirectoryRecursive
+        go = removeDirectoryRecursive

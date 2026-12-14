@@ -8,24 +8,24 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 
 module Utility.SimpleProtocol (
-	Sendable(..),
-	Receivable(..),
-	SendableMessage,
-	mkMessage,
-	genMessage,
-	parseMessage,
-	Serializable(..),
-	Parser,
-	parseFail,
-	parse0,
-	parse1,
-	parse2,
-	parse3,
-	parse4,
-	parse5,
-	parseList,
-	dupIoHandles,
-	getProtocolLine,
+        Sendable(..),
+        Receivable(..),
+        SendableMessage,
+        mkMessage,
+        genMessage,
+        parseMessage,
+        Serializable(..),
+        Parser,
+        parseFail,
+        parse0,
+        parse1,
+        parse2,
+        parse3,
+        parse4,
+        parse5,
+        parseList,
+        dupIoHandles,
+        getProtocolLine,
 ) where
 
 import Prelude (fromInteger)
@@ -45,14 +45,14 @@ import Common
 
 -- Messages that can be sent.
 class Sendable m where
-	formatMessage :: m -> SendableMessage
+        formatMessage :: m -> SendableMessage
 
 -- Messages that can be received.
 class Receivable m where
-	-- Passed the first word of the message, returns
-	-- a Parser that can be be fed the rest of the message to generate
-	-- the value.
-	parseCommand :: String -> Parser m
+        -- Passed the first word of the message, returns
+        -- a Parser that can be be fed the rest of the message to generate
+        -- the value.
+        parseCommand :: String -> Parser m
 
 -- Destructor not exported,  to force use of genMessage.
 newtype SendableMessage = SendableMessage [String]
@@ -63,38 +63,38 @@ mkMessage = SendableMessage
 -- Generate a message to be sent, not including the trailing newline.
 genMessage :: Sendable m => m -> String
 genMessage m = 
-	let (SendableMessage l) = formatMessage m
-	in unwords $ map removeunsafe l
+        let (SendableMessage l) = formatMessage m
+        in unwords $ map removeunsafe l
   where
-  	-- Guard against a newline somehow slipping into the message,
-	-- which is not supported since this is a line-based protocol.
-	-- If it somehow happens, it's stripped, so the protocol may
-	-- request the wrong filename, for example, but at least won't
-	-- get messed up at the line level.
-	removeunsafe s = filter (/= '\n') s
+        -- Guard against a newline somehow slipping into the message,
+        -- which is not supported since this is a line-based protocol.
+        -- If it somehow happens, it's stripped, so the protocol may
+        -- request the wrong filename, for example, but at least won't
+        -- get messed up at the line level.
+        removeunsafe s = filter (/= '\n') s
 
 parseMessage :: (Receivable m) => String -> Maybe m
 parseMessage s = parseCommand command rest
   where
-	(command, rest) = splitWord s
+        (command, rest) = splitWord s
 
 class Serializable a where
-	serialize :: a -> String
-	deserialize :: String -> Maybe a
+        serialize :: a -> String
+        deserialize :: String -> Maybe a
 
 instance Serializable [Char] where
-	serialize = id
-	deserialize = Just
+        serialize = id
+        deserialize = Just
 
 instance Serializable Integer where
-	serialize = show
-	deserialize = readMaybe
+        serialize = show
+        deserialize = readMaybe
 
 instance Serializable ExitCode where
-	serialize ExitSuccess = "0"
-	serialize (ExitFailure n) = show n
-	deserialize "0" = Just ExitSuccess
-	deserialize s = ExitFailure <$> readMaybe s
+        serialize ExitSuccess = "0"
+        serialize (ExitFailure n) = show n
+        deserialize "0" = Just ExitSuccess
+        deserialize s = ExitFailure <$> readMaybe s
 
 {- Parsing the parameters of messages. Using the right parseN ensures
  - that the string is split into exactly the requested number of words,
@@ -116,28 +116,28 @@ parse1 mk p1 = mk <$> deserialize p1
 parse2 :: (Serializable p1, Serializable p2) => (p1 -> p2 -> a) -> Parser a
 parse2 mk s = mk <$> deserialize p1 <*> deserialize p2
   where
-	(p1, p2) = splitWord s
+        (p1, p2) = splitWord s
 
 parse3 :: (Serializable p1, Serializable p2, Serializable p3) => (p1 -> p2 -> p3 -> a) -> Parser a
 parse3 mk s = mk <$> deserialize p1 <*> deserialize p2 <*> deserialize p3
   where
-	(p1, rest) = splitWord s
-	(p2, p3) = splitWord rest
+        (p1, rest) = splitWord s
+        (p2, p3) = splitWord rest
 
 parse4 :: (Serializable p1, Serializable p2, Serializable p3, Serializable p4) => (p1 -> p2 -> p3 -> p4 -> a) -> Parser a
 parse4 mk s = mk <$> deserialize p1 <*> deserialize p2 <*> deserialize p3 <*> deserialize p4
   where
-	(p1, rest) = splitWord s
-	(p2, rest') = splitWord rest
-	(p3, p4) = splitWord rest'
+        (p1, rest) = splitWord s
+        (p2, rest') = splitWord rest
+        (p3, p4) = splitWord rest'
 
 parse5 :: (Serializable p1, Serializable p2, Serializable p3, Serializable p4, Serializable p5) => (p1 -> p2 -> p3 -> p4 -> p5 -> a) -> Parser a
 parse5 mk s = mk <$> deserialize p1 <*> deserialize p2 <*> deserialize p3 <*> deserialize p4 <*> deserialize p5
   where
-	(p1, rest) = splitWord s
-	(p2, rest') = splitWord rest
-	(p3, rest'') = splitWord rest'
-	(p4, p5) = splitWord rest''
+        (p1, rest) = splitWord s
+        (p2, rest') = splitWord rest
+        (p3, rest'') = splitWord rest'
+        (p4, p5) = splitWord rest''
 
 splitWord :: String -> (String, String)
 splitWord = separate isSpace
@@ -153,12 +153,12 @@ parseList mk v = mk <$> mapM deserialize (words v)
  - that are duplicates of the original (stdin, stdout). -}
 dupIoHandles :: IO (Handle, Handle)
 dupIoHandles = do
-	readh <- hDuplicate stdin
-	writeh <- hDuplicate stdout
-	nullh <- openFile devNull ReadMode
-	nullh `hDuplicateTo` stdin
-	stderr `hDuplicateTo` stdout
-	return (readh, writeh)
+        readh <- hDuplicate stdin
+        writeh <- hDuplicate stdout
+        nullh <- openFile devNull ReadMode
+        nullh `hDuplicateTo` stdin
+        stderr `hDuplicateTo` stdout
+        return (readh, writeh)
 
 {- Reads a line, but to avoid super-long lines eating memory, returns
  - Nothing if 32 kb have been read without seeing a '\n'
@@ -175,12 +175,12 @@ dupIoHandles = do
 getProtocolLine :: Handle -> IO (Maybe String)
 getProtocolLine h = go (32768 :: Int) []
   where
-	go 0 _ = return Nothing
-	go n l = do
-		c <- hGetChar h
-		if c == '\n'
-			then return $ Just $ reverse $ 
-				case l of
-					('\r':rest) -> rest
-					_ -> l
-			else go (n-1) (c:l)
+        go 0 _ = return Nothing
+        go n l = do
+                c <- hGetChar h
+                if c == '\n'
+                        then return $ Just $ reverse $ 
+                                case l of
+                                        ('\r':rest) -> rest
+                                        _ -> l
+                        else go (n-1) (c:l)

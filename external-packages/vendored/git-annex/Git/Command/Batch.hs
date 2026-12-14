@@ -18,5 +18,5 @@ import Utility.Batch
 {- Runs git in batch mode. -}
 run :: BatchCommandMaker -> [CommandParam] -> Repo -> IO Bool
 run batchmaker params repo = assertLocal repo $ do
-	let (cmd, params') = batchmaker ("git", gitCommandLine params repo)
-	boolSystemEnv cmd params' (gitEnv repo)
+        let (cmd, params') = batchmaker ("git", gitCommandLine params repo)
+        boolSystemEnv cmd params' (gitEnv repo)

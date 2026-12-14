@@ -6,8 +6,8 @@
  -}
 
 module Annex.Branch.Transitions (
-	getTransitionCalculator,
-	filterBranch,
+        getTransitionCalculator,
+        filterBranch,
 ) where
 
 import Data.Tuple (fst)
@@ -56,58 +56,58 @@ getTransitionCalculator ForgetDeadRemotes = Just dropDead
 -- is not changed.
 dropDead :: TrustMap -> M.Map UUID RemoteConfig -> GitConfig -> TransitionCalculator
 dropDead trustmap remoteconfigmap gc f content
-	| f == trustLog = PreserveFile
-	| f == remoteLog = ChangeFile $
-		Remote.buildRemoteConfigLog $
-			mapLogWithKey minimizesameasdead $
-				filterMapLog (notdead trustmap) id $
-					Remote.parseRemoteConfigLog content
-	| otherwise = filterBranch (notdead trustmap') gc f content
+        | f == trustLog = PreserveFile
+        | f == remoteLog = ChangeFile $
+                Remote.buildRemoteConfigLog $
+                        mapLogWithKey minimizesameasdead $
+                                filterMapLog (notdead trustmap) id $
+                                        Remote.parseRemoteConfigLog content
+        | otherwise = filterBranch (notdead trustmap') gc f content
   where
-	notdead m u = M.findWithDefault def u m /= DeadTrusted
-	trustmap' = trustmap `M.union`
-		M.map (const DeadTrusted) (M.filter sameasdead remoteconfigmap)
-	sameasdead cm =
-		case toUUID . fromProposedAccepted <$> M.lookup sameasUUIDField cm of
-			Nothing -> False
-			Just u' -> M.lookup u' trustmap == Just DeadTrusted
-	minimizesameasdead u l
-		| M.lookup u trustmap' == Just DeadTrusted =
-			l { UUIDBased.value = minimizesameasdead' (UUIDBased.value l) }
-		| otherwise = l
-	minimizesameasdead' c = M.restrictKeys c (S.singleton sameasUUIDField)
+        notdead m u = M.findWithDefault def u m /= DeadTrusted
+        trustmap' = trustmap `M.union`
+                M.map (const DeadTrusted) (M.filter sameasdead remoteconfigmap)
+        sameasdead cm =
+                case toUUID . fromProposedAccepted <$> M.lookup sameasUUIDField cm of
+                        Nothing -> False
+                        Just u' -> M.lookup u' trustmap == Just DeadTrusted
+        minimizesameasdead u l
+                | M.lookup u trustmap' == Just DeadTrusted =
+                        l { UUIDBased.value = minimizesameasdead' (UUIDBased.value l) }
+                | otherwise = l
+        minimizesameasdead' c = M.restrictKeys c (S.singleton sameasUUIDField)
 
 filterBranch :: (UUID -> Bool) -> GitConfig -> TransitionCalculator
 filterBranch wantuuid gc f content = case getLogVariety gc f of
-	Just OldUUIDBasedLog -> ChangeFile $
-		UUIDBased.buildLogOld byteString $
-			filterMapLog wantuuid id $
-				UUIDBased.parseLogOld A.takeByteString content
-	Just NewUUIDBasedLog -> ChangeFile $
-		UUIDBased.buildLogNew byteString $
-			filterMapLog wantuuid id $
-				UUIDBased.parseLogNew A.takeByteString content
-	Just (ChunkLog _) -> ChangeFile $
-		Chunk.buildLog $ filterMapLog wantuuid fst $
-			Chunk.parseLog content
-	Just (LocationLog _) -> ChangeFile $ Presence.buildLog $
-		Presence.compactLog $
-			filterLocationLog wantuuid $
-				Presence.parseLog content
-	Just (UrlLog _) -> PreserveFile
-	Just RemoteMetaDataLog -> ChangeFile $ MetaData.buildLog $
-		filterRemoteMetaDataLog wantuuid $
-			MetaData.simplifyLog $ MetaData.parseLog content
-	Just OtherLog -> PreserveFile
-	Nothing -> PreserveFile
+        Just OldUUIDBasedLog -> ChangeFile $
+                UUIDBased.buildLogOld byteString $
+                        filterMapLog wantuuid id $
+                                UUIDBased.parseLogOld A.takeByteString content
+        Just NewUUIDBasedLog -> ChangeFile $
+                UUIDBased.buildLogNew byteString $
+                        filterMapLog wantuuid id $
+                                UUIDBased.parseLogNew A.takeByteString content
+        Just (ChunkLog _) -> ChangeFile $
+                Chunk.buildLog $ filterMapLog wantuuid fst $
+                        Chunk.parseLog content
+        Just (LocationLog _) -> ChangeFile $ Presence.buildLog $
+                Presence.compactLog $
+                        filterLocationLog wantuuid $
+                                Presence.parseLog content
+        Just (UrlLog _) -> PreserveFile
+        Just RemoteMetaDataLog -> ChangeFile $ MetaData.buildLog $
+                filterRemoteMetaDataLog wantuuid $
+                        MetaData.simplifyLog $ MetaData.parseLog content
+        Just OtherLog -> PreserveFile
+        Nothing -> PreserveFile
 
 filterMapLog :: (UUID -> Bool) -> (k -> UUID) -> MapLog k v -> MapLog k v
 filterMapLog wantuuid getuuid = filterMapLogWith (\k _v -> wantuuid (getuuid k))
 
 filterLocationLog :: (UUID -> Bool) -> [Presence.LogLine] -> [Presence.LogLine]
 filterLocationLog wantuuid = filter $
-	wantuuid . toUUID . Presence.fromLogInfo . Presence.info
+        wantuuid . toUUID . Presence.fromLogInfo . Presence.info
 
 filterRemoteMetaDataLog :: (UUID -> Bool) -> MetaData.Log MetaData -> MetaData.Log MetaData
 filterRemoteMetaDataLog wantuuid = 
-	MetaData.filterOutEmpty . MetaData.filterRemoteMetaData wantuuid
+        MetaData.filterOutEmpty . MetaData.filterRemoteMetaData wantuuid

@@ -56,10 +56,10 @@ main              = --echo False abort
                     putStr ("Reading " ++ stdlib) >>
                     catchIOError (readFile stdlib)
                       (\_ -> putStr "...not found\n" >> return "")
-		      >>= \ is ->
-		    if null is then
-		       interpreter []
-		    else
+                      >>= \ is ->
+                    if null is then
+                       interpreter []
+                    else
                       let parse   = map clause (lines is)
                           clauses = [ r | ((r,""):_) <- parse ]
                           reading = ['.'| _ <- clauses] ++ "done\n"

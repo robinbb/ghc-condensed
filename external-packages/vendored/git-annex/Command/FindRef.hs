@@ -15,15 +15,15 @@ import qualified Git
 
 cmd :: Command
 cmd = withAnnexOptions [annexedMatchingOptions] $ Find.mkCommand $ 
-	command "findref" SectionPlumbing
-		"lists files in a git ref (deprecated)"
-		paramRef (seek <$$> Find.optParser)
+        command "findref" SectionPlumbing
+                "lists files in a git ref (deprecated)"
+                paramRef (seek <$$> Find.optParser)
 
 seek :: Find.FindOptions -> CommandSeek
 seek o = Find.seek o'
   where
-	o' = o 
-		{ Find.keyOptions = Just $ WantBranchKeys $
-			map (Git.Ref . encodeBS) (Find.findThese o)
-		, Find.findThese = []
-		}
+        o' = o 
+                { Find.keyOptions = Just $ WantBranchKeys $
+                        map (Git.Ref . encodeBS) (Find.findThese o)
+                , Find.findThese = []
+                }

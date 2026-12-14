@@ -26,8 +26,8 @@ import Utility.OsPath
  - files that may be made while they're in the process of being ingested.
  -}
 data KeySource = KeySource
-	{ keyFilename :: OsPath
-	, contentLocation :: OsPath
-	, inodeCache :: Maybe InodeCache
-	}
-	deriving (Show)
+        { keyFilename :: OsPath
+        , contentLocation :: OsPath
+        , inodeCache :: Maybe InodeCache
+        }
+        deriving (Show)

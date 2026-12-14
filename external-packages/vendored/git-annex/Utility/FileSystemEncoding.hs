@@ -6,19 +6,18 @@
  -}
 
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.FileSystemEncoding (
-	useFileSystemEncoding,
-	fileEncoding,
-	RawFilePath,
-	fromRawFilePath,
-	toRawFilePath,
-	decodeBL,
-	encodeBL,
-	decodeBS,
-	encodeBS,
-	truncateFilePath,
+        useFileSystemEncoding,
+        fileEncoding,
+        RawFilePath,
+        fromRawFilePath,
+        toRawFilePath,
+        decodeBL,
+        encodeBL,
+        decodeBS,
+        encodeBS,
+        truncateFilePath,
 ) where
 
 import Control.Monad ((>>))
@@ -64,16 +63,16 @@ type RawFilePath = S.ByteString
 useFileSystemEncoding :: IO ()
 useFileSystemEncoding = do
 #ifndef mingw32_HOST_OS
-	e <- Encoding.getFileSystemEncoding
+        e <- Encoding.getFileSystemEncoding
 #else
-	{- The file system encoding does not work well on Windows,
+        {- The file system encoding does not work well on Windows,
 	 - and Windows only has utf FilePaths anyway. -}
-	let e = Encoding.utf8
+        let e = Encoding.utf8
 #endif
-	hSetEncoding stdin e
-	hSetEncoding stdout e
-	hSetEncoding stderr e
-	Encoding.setLocaleEncoding e	
+        hSetEncoding stdin e
+        hSetEncoding stdout e
+        hSetEncoding stderr e
+        Encoding.setLocaleEncoding e    
 
 fileEncoding :: Handle -> IO ()
 #ifndef mingw32_HOST_OS
@@ -106,8 +105,8 @@ decodeBS :: S.ByteString -> FilePath
 -- with an identical implementation.
 {-# NOINLINE decodeBS #-}
 decodeBS b = unsafePerformIO $ do
-	enc <- Encoding.getFileSystemEncoding
-	S.useAsCStringLen b (GHC.peekCStringLen enc)
+        enc <- Encoding.getFileSystemEncoding
+        S.useAsCStringLen b (GHC.peekCStringLen enc)
 #else
 decodeBS = S8.toString
 #endif
@@ -118,8 +117,8 @@ encodeBS :: FilePath -> S.ByteString
 -- with an identical implementation.
 {-# NOINLINE encodeBS #-}
 encodeBS f = unsafePerformIO $ do
-	enc <- Encoding.getFileSystemEncoding
-	GHC.newCStringLen enc f >>= unsafePackMallocCStringLen
+        enc <- Encoding.getFileSystemEncoding
+        GHC.newCStringLen enc f >>= unsafePackMallocCStringLen
 #else
 encodeBS = S8.fromString
 #endif
@@ -144,38 +143,38 @@ truncateFilePath :: Int -> RawFilePath -> RawFilePath
 {- On unix, do not assume a unicode locale, but does assume ascii
  - characters are a single byte. -}
 truncateFilePath n b = 
-	let blen = S.length b
-	in if blen <= n
-		then b
-		else go blen (reverse (fromRawFilePath b))
+        let blen = S.length b
+        in if blen <= n
+                then b
+                else go blen (reverse (fromRawFilePath b))
   where
-	go blen f = case uncons f of
-		Just (c, f')
-			| isAscii c ->
-				let blen' = blen - 1
-				in if blen' <= n
-					then toRawFilePath (reverse f')
-					else go blen' f'
-			| otherwise ->
-				let blen' = S.length (toRawFilePath f')
-				in if blen' <= n 
-					then toRawFilePath (reverse f')
-					else go blen' f'
-		Nothing -> toRawFilePath (reverse f)
+        go blen f = case uncons f of
+                Just (c, f')
+                        | isAscii c ->
+                                let blen' = blen - 1
+                                in if blen' <= n
+                                        then toRawFilePath (reverse f')
+                                        else go blen' f'
+                        | otherwise ->
+                                let blen' = S.length (toRawFilePath f')
+                                in if blen' <= n 
+                                        then toRawFilePath (reverse f')
+                                        else go blen' f'
+                Nothing -> toRawFilePath (reverse f)
 #else
 {- On Windows, count the number of bytes used by each utf8 character. -}
 truncateFilePath n = toRawFilePath . reverse . go [] n
   where
-	go coll cnt bs
-		| cnt <= 0 = coll
-		| otherwise = case S8.decode bs of
-			Just (c, x)
-				| c /= S8.replacement_char ->
-					let x' = fromIntegral x
-					in if cnt - x' < 0
-						then coll
-						else go (c:coll) (cnt - x') (S8.drop 1 bs)
-				| otherwise ->
-					go ('_':coll) (cnt - 1) (S8.drop 1 bs)
-			_ -> coll
+        go coll cnt bs
+                | cnt <= 0 = coll
+                | otherwise = case S8.decode bs of
+                        Just (c, x)
+                                | c /= S8.replacement_char ->
+                                        let x' = fromIntegral x
+                                        in if cnt - x' < 0
+                                                then coll
+                                                else go (c:coll) (cnt - x') (S8.drop 1 bs)
+                                | otherwise ->
+                                        go ('_':coll) (cnt - 1) (S8.drop 1 bs)
+                        _ -> coll
 #endif

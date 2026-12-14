@@ -52,7 +52,7 @@ mksparse :: [[(Int,Int,[[Float]])]] -> Matrix
 mksparse m
    = mkmatrix (map (map f) m)
      where
-	f (r,c,b) = (r-1,c-1,mkblock b)
+        f (r,c,b) = (r-1,c-1,mkblock b)
 \end{code}
 
  #######################################################################

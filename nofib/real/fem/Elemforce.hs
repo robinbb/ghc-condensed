@@ -18,34 +18,34 @@ import DB_interface
 import Displacement
 
 forces :: (Array Int Int, Array Int Float) ->
-		Vec Float -> Vec Float
-	-- The vector which stores the internal forces of all elements
+                Vec Float -> Vec Float
+        -- The vector which stores the internal forces of all elements
 
 getefrc :: (Array Int Int, Array Int Float) -> Int ->
-		Vec Float -> Float
-	-- Return the internal force of given element
+                Vec Float -> Float
+        -- Return the internal force of given element
 
 forces db uvw =
-	makevec (nelem db) force_2d_bar_s
-	where
-	force_2d_bar_s = force_2d_bar db uvw
+        makevec (nelem db) force_2d_bar_s
+        where
+        force_2d_bar_s = force_2d_bar db uvw
 
 getefrc _ element frc =
-	vecsub frc element
+        vecsub frc element
 
 force_2d_bar  db  uvw element =
-	(ea / length) * ( (ur-ul)*c + (vr-vl)*s )
-	where
-	(nodel,noder) = getenlr db  element
-	(ea,_)        = getmpro db  ( getemat db  element)
-	(xl,yl)       = getnxy db  nodel
-	(xr,yr)       = getnxy db  noder
-	c             = det_x / length
-	s             = det_y / length
+        (ea / length) * ( (ur-ul)*c + (vr-vl)*s )
+        where
+        (nodel,noder) = getenlr db  element
+        (ea,_)        = getmpro db  ( getemat db  element)
+        (xl,yl)       = getnxy db  nodel
+        (xr,yr)       = getnxy db  noder
+        c             = det_x / length
+        s             = det_y / length
         det_x         = xr - xl
-	det_y         = yr - yl
-	length        = sqrt (det_x * det_x + det_y * det_y)
-	(ul,vl,_)      = getnuvw db  nodel uvw
-	(ur,vr,_)      = getnuvw db  noder uvw
+        det_y         = yr - yl
+        length        = sqrt (det_x * det_x + det_y * det_y)
+        (ul,vl,_)      = getnuvw db  nodel uvw
+        (ur,vr,_)      = getnuvw db  noder uvw
 
 

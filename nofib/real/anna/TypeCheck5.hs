@@ -101,18 +101,18 @@ tcShowtExpr t
        pretty' _ (TCons "bool" []) = " bool"
        pretty' _ (TCons "char" []) = " char"
        pretty' True (TArr t1 t2)
-	   = " (" ++ (pretty' True t1) ++ " -> " ++
-	     (pretty' False t2) ++ ")"
+           = " (" ++ (pretty' True t1) ++ " -> " ++
+             (pretty' False t2) ++ ")"
        pretty' False (TArr t1 t2)
-	   = (pretty' True t1) ++ " -> " ++
-	     (pretty' False t2)
+           = (pretty' True t1) ++ " -> " ++
+             (pretty' False t2)
        pretty' _ (TCons notArrow cl)
-	   = " (" ++ notArrow ++
-	      concat (map (pretty' True) cl) ++ ")"
+           = " (" ++ notArrow ++
+              concat (map (pretty' True) cl) ++ ")"
        lookup _ []
           = panic "tcShowtExpr: Type name lookup failed"
        lookup tvname (t:ts) | t==tvname = 1
-			    | otherwise = 1 + (lookup tvname ts)
+                            | otherwise = 1 + (lookup tvname ts)
        tvdict = nub (tvdict' t)
        tvdict' (TVar t) = [t]
        tvdict' (TCons _ ts) = concat (map tvdict' ts)
@@ -283,9 +283,9 @@ tcExtend phi tvn t
     = myFail
          (   "Type error in source program:\n\n"         ++
              "Circular substitution:\n      "            ++
-	      tcShowtExpr (TVar tvn)                     ++
+              tcShowtExpr (TVar tvn)                     ++
               "\n   going to\n"                          ++
-	      "      "                                   ++
+              "      "                                   ++
               tcShowtExpr t                              ++
               "\n")
 
@@ -301,8 +301,8 @@ tcUnify phi (TVar tvn, t)
        then tcExtend phi tvn phit
        else tcUnify phi (phitvn, phit)
      where
-	phitvn = tcApply_sub phi tvn
-	phit = tcSub_type phi t
+        phitvn = tcApply_sub phi tvn
+        phit = tcSub_type phi t
 
 tcUnify phi (p@(TCons _ _), q@(TVar _))
    = tcUnify phi (q, p)
@@ -337,8 +337,8 @@ tcUnifyl :: Subst ->
 tcUnifyl phi eqns
    = foldr unify' (Ok phi) eqns
      where
-	unify' eqn (Ok phi) = tcUnify phi eqn
-	unify' _ (Fail m) = Fail m
+        unify' eqn (Ok phi) = tcUnify phi eqn
+        unify' _ (Fail m) = Fail m
 
 
 
@@ -505,9 +505,9 @@ tcNSDouble []   = []
 tcNSDouble (n:ns)
     = 2*n': ns'
        where n' | n > tcNSdlimit  = n - tcNSdlimit
-		| otherwise       = n
-	     ns' | n' == n    = tcNSDouble ns
-		 | otherwise  = tcNSSucc (tcNSDouble ns)
+                | otherwise       = n
+             ns' | n' == n    = tcNSDouble ns
+                 | otherwise  = tcNSSucc (tcNSDouble ns)
 
 
 tcNSdlimit :: Int

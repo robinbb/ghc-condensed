@@ -20,7 +20,7 @@ Extra-Source-Files:
  LGPL-2.1
 
 Library
-  GHC-Options: -Wall -Wno-tabs
+  GHC-Options: -Wall
   Exposed-Modules: System.MountPoints
   Include-Dirs: cbits
   C-Sources: cbits/libmounts.c

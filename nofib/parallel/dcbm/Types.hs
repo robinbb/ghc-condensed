@@ -2,15 +2,15 @@ module Types where
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))
 import Prelude (fromInteger, fromRational, negate)
-data Fill =	Fill_Bra Int Int Int | Fill_Tel Int Int
-		deriving Eq
+data Fill =     Fill_Bra Int Int Int | Fill_Tel Int Int
+                deriving Eq
 
-data Entity =	Branch Int Int Fill | Teller Int Int Int Fill
-		deriving Eq
+data Entity =   Branch Int Int Fill | Teller Int Int Int Fill
+                deriving Eq
 
-data Tree =	Tip Entity | Tip_Acc Int Int | Node1 Tree Int Tree |
-			Node2 Tree Int Tree Int Tree
-		deriving Eq
+data Tree =     Tip Entity | Tip_Acc Int Int | Node1 Tree Int Tree |
+                        Node2 Tree Int Tree Int Tree
+                deriving Eq
 
 data BOOL = TRUE | FALSE | UNKNOWN deriving (Show{-was:Text-})
 
@@ -25,7 +25,7 @@ type Transaction = Dbt -> (Msgt,Dbt)
 -}
 
 data Histrt = His Int Int Int Int Int
-	deriving Eq
+        deriving Eq
 
 
 {-
@@ -44,7 +44,7 @@ data Histrt = His Int Int Int Int Int
 -}
 
 data Dbt = Root Tree Tree Tree [Histrt]
-	deriving Eq
+        deriving Eq
 
 
 {-
@@ -54,6 +54,6 @@ data Dbt = Root Tree Tree Tree [Histrt]
 -}
 
 data Msgt = Ok Int | Error Int
-	deriving (Eq,Show{-was:Text-})
+        deriving (Eq,Show{-was:Text-})
 
 

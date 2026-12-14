@@ -31,12 +31,12 @@ import System.PosixCompat.Files (modificationTime)
 -- any time.
 withOtherTmp :: (OsPath -> Annex a) -> Annex a
 withOtherTmp a = do
-	Annex.addCleanupAction OtherTmpCleanup cleanupOtherTmp
-	tmpdir <- fromRepo gitAnnexTmpOtherDir
-	tmplck <- fromRepo gitAnnexTmpOtherLock
-	withSharedLock tmplck $ do
-		void $ createAnnexDirectory tmpdir
-		a tmpdir
+        Annex.addCleanupAction OtherTmpCleanup cleanupOtherTmp
+        tmpdir <- fromRepo gitAnnexTmpOtherDir
+        tmplck <- fromRepo gitAnnexTmpOtherLock
+        withSharedLock tmplck $ do
+                void $ createAnnexDirectory tmpdir
+                a tmpdir
 
 -- | This uses an alternate temp directory. The action should normally
 -- clean up whatever files it writes there, but if it leaves files
@@ -49,11 +49,11 @@ withOtherTmp a = do
 withEventuallyCleanedOtherTmp :: (OsPath -> Annex a) -> Annex a
 withEventuallyCleanedOtherTmp = bracket setup cleanup
   where
-	setup = do
-		tmpdir <- fromRepo gitAnnexTmpOtherDirOld
-		void $ createAnnexDirectory tmpdir
-		return tmpdir
-	cleanup = liftIO . void . tryIO . removeDirectory
+        setup = do
+                tmpdir <- fromRepo gitAnnexTmpOtherDirOld
+                void $ createAnnexDirectory tmpdir
+                return tmpdir
+        cleanup = liftIO . void . tryIO . removeDirectory
 
 -- | Cleans up any tmp files that were left by a previous
 -- git-annex process that got interrupted or failed to clean up after
@@ -62,20 +62,20 @@ withEventuallyCleanedOtherTmp = bracket setup cleanup
 -- Does not do anything if withOtherTmp is running.
 cleanupOtherTmp :: Annex ()
 cleanupOtherTmp = do
-	tmplck <- fromRepo gitAnnexTmpOtherLock
-	void $ tryIO $ tryExclusiveLock tmplck $ do
-		tmpdir <- fromRepo gitAnnexTmpOtherDir
-		void $ liftIO $ tryIO $ removeDirectoryRecursive tmpdir
-		oldtmp <- fromRepo gitAnnexTmpOtherDirOld
-		liftIO $ mapM_ cleanold
-			=<< emptyWhenDoesNotExist (dirContentsRecursive oldtmp)
-		-- remove when empty
-		liftIO $ void $ tryIO $ removeDirectory oldtmp
+        tmplck <- fromRepo gitAnnexTmpOtherLock
+        void $ tryIO $ tryExclusiveLock tmplck $ do
+                tmpdir <- fromRepo gitAnnexTmpOtherDir
+                void $ liftIO $ tryIO $ removeDirectoryRecursive tmpdir
+                oldtmp <- fromRepo gitAnnexTmpOtherDirOld
+                liftIO $ mapM_ cleanold
+                        =<< emptyWhenDoesNotExist (dirContentsRecursive oldtmp)
+                -- remove when empty
+                liftIO $ void $ tryIO $ removeDirectory oldtmp
   where
-	cleanold f = do
-		now <- liftIO getPOSIXTime
-		let oldenough = now - (60 * 60 * 24 * 7)
-		catchMaybeIO (modificationTime <$> R.getSymbolicLinkStatus (fromOsPath f)) >>= \case
-			Just mtime | realToFrac mtime <= oldenough -> 
-				void $ tryIO $ removeWhenExistsWith removeFile f
-			_ -> return ()
+        cleanold f = do
+                now <- liftIO getPOSIXTime
+                let oldenough = now - (60 * 60 * 24 * 7)
+                catchMaybeIO (modificationTime <$> R.getSymbolicLinkStatus (fromOsPath f)) >>= \case
+                        Just mtime | realToFrac mtime <= oldenough -> 
+                                void $ tryIO $ removeWhenExistsWith removeFile f
+                        _ -> return ()

@@ -9,11 +9,11 @@
 {-# LANGUAGE PackageImports #-}
 
 module Utility.Glob (
-	Glob,
-	GlobCase(..),
-	GlobFilePath(..),
-	compileGlob,
-	matchGlob
+        Glob,
+        GlobCase(..),
+        GlobFilePath(..),
+        compileGlob,
+        matchGlob
 ) where
 
 import Data.List (concat, (++))
@@ -45,44 +45,44 @@ newtype GlobFilePath = GlobFilePath Bool
 {- Compiles a glob to a regex, that can be repeatedly used. -}
 compileGlob :: String -> GlobCase -> GlobFilePath -> Glob
 compileGlob glob globcase globfilepath = Glob $
-	case compile (defaultCompOpt {caseSensitive = casesentitive}) defaultExecOpt regex of
-		Right r -> r
-		Left _ -> giveup $ "failed to compile regex: " ++ regex
+        case compile (defaultCompOpt {caseSensitive = casesentitive}) defaultExecOpt regex of
+                Right r -> r
+                Left _ -> giveup $ "failed to compile regex: " ++ regex
   where
-	regex = '^' : wildToRegex globfilepath glob ++ "$"
-	casesentitive = case globcase of
-		CaseSensitive -> True
-		CaseInsensitive -> False
+        regex = '^' : wildToRegex globfilepath glob ++ "$"
+        casesentitive = case globcase of
+                CaseSensitive -> True
+                CaseInsensitive -> False
 
 wildToRegex :: GlobFilePath -> String -> String
 wildToRegex (GlobFilePath globfile) = concat . go
   where
-	go [] = []
-	go ('*':xs) = ".*" : go xs
-	go ('?':xs) = "." : go xs
-	go ('[':'!':xs) = "[^" : inpat xs
-	go ('[':xs) = "[" : inpat xs
+        go [] = []
+        go ('*':xs) = ".*" : go xs
+        go ('?':xs) = "." : go xs
+        go ('[':'!':xs) = "[^" : inpat xs
+        go ('[':xs) = "[" : inpat xs
 #ifdef mingw32_HOST_OS
-	go ('/':xs) | globfile = "[/\\]+" : go xs
-	go ('\\':xs) | globfile = "[/\\]+" : go xs
+        go ('/':xs) | globfile = "[/\\]+" : go xs
+        go ('\\':xs) | globfile = "[/\\]+" : go xs
 #else
-	go ('/':xs) | globfile = "[/]+" : go xs
-	go ('\\':xs) | globfile = "[\\]+" : go xs
+        go ('/':xs) | globfile = "[/]+" : go xs
+        go ('\\':xs) | globfile = "[\\]+" : go xs
 #endif
-	go (x:xs)
-		| isDigit x || isAlpha x = [x] : go xs
-		| otherwise = esc x : go xs
+        go (x:xs)
+                | isDigit x || isAlpha x = [x] : go xs
+                | otherwise = esc x : go xs
 
-	inpat [] = []
-	inpat (x:xs) = case x of
-		']' -> "]" : go xs
-		'\\' -> esc x : inpat xs
-		_ -> [x] : inpat xs
+        inpat [] = []
+        inpat (x:xs) = case x of
+                ']' -> "]" : go xs
+                '\\' -> esc x : inpat xs
+                _ -> [x] : inpat xs
 
-	esc c = ['\\', c]
+        esc c = ['\\', c]
 
 matchGlob :: Glob -> String -> Bool
 matchGlob (Glob regex) val = 
-	case execute regex val of
-		Right (Just _) -> True
-		_ -> False
+        case execute regex val of
+                Right (Just _) -> True
+                _ -> False

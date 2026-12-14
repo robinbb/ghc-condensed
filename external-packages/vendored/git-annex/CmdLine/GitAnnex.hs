@@ -156,138 +156,138 @@ import qualified Command.Benchmark
 
 cmds :: Parser TestOptions -> TestRunner -> MkBenchmarkGenerator -> [Command]
 cmds testoptparser testrunner mkbenchmarkgenerator = map addGitAnnexCommonOptions $
-	[ Command.Help.cmd
-	, Command.Add.cmd
-	, Command.Get.cmd
-	, Command.Drop.cmd
-	, Command.Move.cmd
-	, Command.Copy.cmd
-	, Command.Fsck.cmd
-	, Command.Unlock.cmd
-	, Command.Unlock.editcmd
-	, Command.Lock.cmd
-	, Command.Sync.cmd
-	, Command.Assist.cmd
-	, Command.Pull.cmd
-	, Command.Push.cmd
-	, Command.Put.cmd
-	, Command.Satisfy.cmd
-	, Command.Mirror.cmd
-	, Command.AddUrl.cmd
-	, Command.ImportFeed.cmd
-	, Command.RmUrl.cmd
-	, Command.Import.cmd
-	, Command.Export.cmd
-	, Command.Init.cmd
-	, Command.Describe.cmd
-	, Command.InitRemote.cmd
-	, Command.EnableRemote.cmd
-	, Command.VerifyRemote.cmd
-	, Command.ConfigRemote.cmd
-	, Command.RenameRemote.cmd
-	, Command.DisableRemote.cmd
-	, Command.EnableTor.cmd
-	, Command.Multicast.cmd
-	, Command.Reinject.cmd
-	, Command.Unannex.cmd
-	, Command.Uninit.cmd
-	, Command.Reinit.cmd
-	, Command.PreCommit.cmd
-	, Command.PrePush.cmd
-	, Command.PostReceive.cmd
-	, Command.NumCopies.cmd
-	, Command.MinCopies.cmd
-	, Command.Trust.cmd
-	, Command.Untrust.cmd
-	, Command.Semitrust.cmd
-	, Command.Dead.cmd
-	, Command.Group.cmd
-	, Command.Wanted.cmd
-	, Command.GroupWanted.cmd
-	, Command.Required.cmd
-	, Command.Schedule.cmd
-	, Command.Ungroup.cmd
-	, Command.Config.cmd
-	, Command.Vicfg.cmd
-	, Command.LookupKey.cmd
-	, Command.CalcKey.cmd
-	, Command.ContentLocation.cmd
-	, Command.ExamineKey.cmd
-	, Command.MatchExpression.cmd
-	, Command.FromKey.cmd
-	, Command.RegisterUrl.cmd
-	, Command.UnregisterUrl.cmd
-	, Command.ReregisterUrl.cmd
-	, Command.SetKey.cmd
-	, Command.DropKey.cmd
-	, Command.Transferrer.cmd
-	, Command.TransferKey.cmd
-	, Command.SetPresentKey.cmd
-	, Command.ReadPresentKey.cmd
-	, Command.CheckPresentKey.cmd
-	, Command.ReKey.cmd
-	, Command.Adjust.cmd
-	, Command.MetaData.cmd
-	, Command.View.cmd
-	, Command.VAdd.cmd
-	, Command.VFilter.cmd
-	, Command.VPop.cmd
-	, Command.VCycle.cmd
-	, Command.Fix.cmd
-	, Command.Expire.cmd
-	, Command.Repair.cmd
-	, Command.Unused.cmd
-	, Command.DropUnused.cmd
-	, Command.AddUnused.cmd
-	, Command.FilterBranch.cmd
-	, Command.Find.cmd
-	, Command.FindKeys.cmd
-	, Command.FindRef.cmd
-	, Command.Whereis.cmd
-	, Command.WhereUsed.cmd
-	, Command.List.cmd
-	, Command.Log.cmd
-	, Command.Merge.cmd
-	, Command.ResolveMerge.cmd
-	, Command.Info.cmd
-	, Command.Status.cmd
-	, Command.Inprogress.cmd
-	, Command.Migrate.cmd
-	, Command.Map.cmd
-	, Command.Upgrade.cmd
-	, Command.Forget.cmd
-	, Command.OldKeys.cmd
-	, Command.P2P.cmd
-	, Command.P2PHttp.cmd
-	, Command.DiffDriver.cmd
-	, Command.Smudge.cmd
-	, Command.FilterProcess.cmd
-	, Command.Restage.cmd
-	, Command.Undo.cmd
-	, Command.InitCluster.cmd
-	, Command.UpdateCluster.cmd
-	, Command.ExtendCluster.cmd
-	, Command.UpdateProxy.cmd
-	, Command.MaxSize.cmd
-	, Command.Sim.cmd
-	, Command.AddComputed.cmd
-	, Command.Recompute.cmd
-	, Command.FindComputed.cmd
-	, Command.Version.cmd
-	, Command.RemoteDaemon.cmd
+        [ Command.Help.cmd
+        , Command.Add.cmd
+        , Command.Get.cmd
+        , Command.Drop.cmd
+        , Command.Move.cmd
+        , Command.Copy.cmd
+        , Command.Fsck.cmd
+        , Command.Unlock.cmd
+        , Command.Unlock.editcmd
+        , Command.Lock.cmd
+        , Command.Sync.cmd
+        , Command.Assist.cmd
+        , Command.Pull.cmd
+        , Command.Push.cmd
+        , Command.Put.cmd
+        , Command.Satisfy.cmd
+        , Command.Mirror.cmd
+        , Command.AddUrl.cmd
+        , Command.ImportFeed.cmd
+        , Command.RmUrl.cmd
+        , Command.Import.cmd
+        , Command.Export.cmd
+        , Command.Init.cmd
+        , Command.Describe.cmd
+        , Command.InitRemote.cmd
+        , Command.EnableRemote.cmd
+        , Command.VerifyRemote.cmd
+        , Command.ConfigRemote.cmd
+        , Command.RenameRemote.cmd
+        , Command.DisableRemote.cmd
+        , Command.EnableTor.cmd
+        , Command.Multicast.cmd
+        , Command.Reinject.cmd
+        , Command.Unannex.cmd
+        , Command.Uninit.cmd
+        , Command.Reinit.cmd
+        , Command.PreCommit.cmd
+        , Command.PrePush.cmd
+        , Command.PostReceive.cmd
+        , Command.NumCopies.cmd
+        , Command.MinCopies.cmd
+        , Command.Trust.cmd
+        , Command.Untrust.cmd
+        , Command.Semitrust.cmd
+        , Command.Dead.cmd
+        , Command.Group.cmd
+        , Command.Wanted.cmd
+        , Command.GroupWanted.cmd
+        , Command.Required.cmd
+        , Command.Schedule.cmd
+        , Command.Ungroup.cmd
+        , Command.Config.cmd
+        , Command.Vicfg.cmd
+        , Command.LookupKey.cmd
+        , Command.CalcKey.cmd
+        , Command.ContentLocation.cmd
+        , Command.ExamineKey.cmd
+        , Command.MatchExpression.cmd
+        , Command.FromKey.cmd
+        , Command.RegisterUrl.cmd
+        , Command.UnregisterUrl.cmd
+        , Command.ReregisterUrl.cmd
+        , Command.SetKey.cmd
+        , Command.DropKey.cmd
+        , Command.Transferrer.cmd
+        , Command.TransferKey.cmd
+        , Command.SetPresentKey.cmd
+        , Command.ReadPresentKey.cmd
+        , Command.CheckPresentKey.cmd
+        , Command.ReKey.cmd
+        , Command.Adjust.cmd
+        , Command.MetaData.cmd
+        , Command.View.cmd
+        , Command.VAdd.cmd
+        , Command.VFilter.cmd
+        , Command.VPop.cmd
+        , Command.VCycle.cmd
+        , Command.Fix.cmd
+        , Command.Expire.cmd
+        , Command.Repair.cmd
+        , Command.Unused.cmd
+        , Command.DropUnused.cmd
+        , Command.AddUnused.cmd
+        , Command.FilterBranch.cmd
+        , Command.Find.cmd
+        , Command.FindKeys.cmd
+        , Command.FindRef.cmd
+        , Command.Whereis.cmd
+        , Command.WhereUsed.cmd
+        , Command.List.cmd
+        , Command.Log.cmd
+        , Command.Merge.cmd
+        , Command.ResolveMerge.cmd
+        , Command.Info.cmd
+        , Command.Status.cmd
+        , Command.Inprogress.cmd
+        , Command.Migrate.cmd
+        , Command.Map.cmd
+        , Command.Upgrade.cmd
+        , Command.Forget.cmd
+        , Command.OldKeys.cmd
+        , Command.P2P.cmd
+        , Command.P2PHttp.cmd
+        , Command.DiffDriver.cmd
+        , Command.Smudge.cmd
+        , Command.FilterProcess.cmd
+        , Command.Restage.cmd
+        , Command.Undo.cmd
+        , Command.InitCluster.cmd
+        , Command.UpdateCluster.cmd
+        , Command.ExtendCluster.cmd
+        , Command.UpdateProxy.cmd
+        , Command.MaxSize.cmd
+        , Command.Sim.cmd
+        , Command.AddComputed.cmd
+        , Command.Recompute.cmd
+        , Command.FindComputed.cmd
+        , Command.Version.cmd
+        , Command.RemoteDaemon.cmd
 #ifdef WITH_ASSISTANT
-	, Command.Watch.cmd
-	, Command.Assistant.cmd
+        , Command.Watch.cmd
+        , Command.Assistant.cmd
 #ifdef WITH_WEBAPP
-	, Command.WebApp.cmd
+        , Command.WebApp.cmd
 #endif
 #endif
-	, Command.Test.cmd testoptparser testrunner
-	, Command.FuzzTest.cmd
-	, Command.TestRemote.cmd
-	, Command.Benchmark.cmd $
-		mkbenchmarkgenerator $ cmds testoptparser testrunner (\_ _ -> return noop)
-	]
+        , Command.Test.cmd testoptparser testrunner
+        , Command.FuzzTest.cmd
+        , Command.TestRemote.cmd
+        , Command.Benchmark.cmd $
+                mkbenchmarkgenerator $ cmds testoptparser testrunner (\_ _ -> return noop)
+        ]
 
 addGitAnnexCommonOptions :: Command -> Command
 addGitAnnexCommonOptions c = c { cmdannexoptions = gitAnnexCommonOptions ++ cmdannexoptions c }
@@ -295,14 +295,14 @@ addGitAnnexCommonOptions c = c { cmdannexoptions = gitAnnexCommonOptions ++ cmda
 run :: Parser TestOptions -> TestRunner -> MkBenchmarkGenerator -> [String] -> IO ()
 run testoptparser testrunner mkbenchmarkgenerator args = go envmodes
   where
-	go [] = dispatch True True args 
-		(cmds testoptparser testrunner mkbenchmarkgenerator)
-		[] Git.CurrentRepo.get
-		"git-annex"
-		"manage files with git, without checking their contents in"
-	go ((v, a):rest) = maybe (go rest) a =<< getEnv v
-	envmodes =
-		[ (sshOptionsEnv, runSshOptions args)
-		, (sshAskPassEnv, runSshAskPass)
-		, (multicastReceiveEnv, runMulticastReceive args)
-		]
+        go [] = dispatch True True args 
+                (cmds testoptparser testrunner mkbenchmarkgenerator)
+                [] Git.CurrentRepo.get
+                "git-annex"
+                "manage files with git, without checking their contents in"
+        go ((v, a):rest) = maybe (go rest) a =<< getEnv v
+        envmodes =
+                [ (sshOptionsEnv, runSshOptions args)
+                , (sshAskPassEnv, runSshAskPass)
+                , (multicastReceiveEnv, runMulticastReceive args)
+                ]

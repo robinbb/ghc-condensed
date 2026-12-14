@@ -8,22 +8,22 @@
 {-# LANGUAGE BangPatterns #-}
 
 module Annex.CatFile (
-	catFile,
-	catFileDetails,
-	catObject,
-	catTree,
-	catCommit,
-	catObjectDetails,
-	withCatFileHandle,
-	catObjectMetaData,
-	catFileStop,
-	catKey,
-	catKey',
-	catSymLinkTarget,
-	catKeyFile,
-	catKeyFileHEAD,
-	catKeyFileHidden,
-	catObjectMetaDataHidden,
+        catFile,
+        catFileDetails,
+        catObject,
+        catTree,
+        catCommit,
+        catObjectDetails,
+        withCatFileHandle,
+        catObjectMetaData,
+        catFileStop,
+        catKey,
+        catKey',
+        catSymLinkTarget,
+        catKeyFile,
+        catKeyFileHEAD,
+        catKeyFileHidden,
+        catObjectMetaDataHidden,
 ) where
 
 import Prelude (fromInteger)
@@ -55,80 +55,80 @@ import Utility.ResourcePool
 
 catFile :: Git.Branch -> OsPath -> Annex L.ByteString
 catFile branch file = withCatFileHandle $ \h -> 
-	liftIO $ Git.CatFile.catFile h branch file
+        liftIO $ Git.CatFile.catFile h branch file
 
 catFileDetails :: Git.Branch -> OsPath -> Annex (Maybe (L.ByteString, Sha, ObjectType))
 catFileDetails branch file = withCatFileHandle $ \h -> 
-	liftIO $ Git.CatFile.catFileDetails h branch file
+        liftIO $ Git.CatFile.catFileDetails h branch file
 
 catObject :: Git.Ref -> Annex L.ByteString
 catObject ref = withCatFileHandle $ \h ->
-	liftIO $ Git.CatFile.catObject h ref
+        liftIO $ Git.CatFile.catObject h ref
 
 catObjectMetaData :: Git.Ref -> Annex (Maybe (Sha, Integer, ObjectType))
 catObjectMetaData ref = withCatFileMetaDataHandle $ \h ->
-	liftIO $ Git.CatFile.catObjectMetaData h ref
+        liftIO $ Git.CatFile.catObjectMetaData h ref
 
 catTree :: Git.Ref -> Annex [(FilePath, FileMode)]
 catTree ref = withCatFileHandle $ \h -> 
-	liftIO $ Git.CatFile.catTree h ref
+        liftIO $ Git.CatFile.catTree h ref
 
 catCommit :: Git.Ref -> Annex (Maybe Commit)
 catCommit ref = withCatFileHandle $ \h -> 
-	liftIO $ Git.CatFile.catCommit h ref
+        liftIO $ Git.CatFile.catCommit h ref
 
 catObjectDetails :: Git.Ref -> Annex (Maybe (L.ByteString, Sha, ObjectType))
 catObjectDetails ref = withCatFileHandle $ \h ->
-	liftIO $ Git.CatFile.catObjectDetails h ref
+        liftIO $ Git.CatFile.catObjectDetails h ref
 
 {- There can be multiple index files, and a different cat-file is needed
  - for each. That is selected by setting GIT_INDEX_FILE in the gitEnv
  - before running this. -}
 withCatFileHandle :: (Git.CatFile.CatFileHandle -> Annex a) -> Annex a
 withCatFileHandle = withCatFileHandle'
-	Git.CatFile.catFileStart
-	catFileMap
-	(\v m -> v { catFileMap = m })
+        Git.CatFile.catFileStart
+        catFileMap
+        (\v m -> v { catFileMap = m })
 
 withCatFileMetaDataHandle :: (Git.CatFile.CatFileMetaDataHandle -> Annex a) -> Annex a
 withCatFileMetaDataHandle = withCatFileHandle'
-	Git.CatFile.catFileMetaDataStart
-	catFileMetaDataMap
-	(\v m -> v { catFileMetaDataMap = m })
+        Git.CatFile.catFileMetaDataStart
+        catFileMetaDataMap
+        (\v m -> v { catFileMetaDataMap = m })
 
 withCatFileHandle'
-	:: (Repo -> IO hdl)
-	-> (CatMap -> M.Map FilePath (ResourcePool hdl))
-	-> (CatMap -> M.Map FilePath (ResourcePool hdl) -> CatMap)
-	-> (hdl -> Annex a)
-	-> Annex a
+        :: (Repo -> IO hdl)
+        -> (CatMap -> M.Map FilePath (ResourcePool hdl))
+        -> (CatMap -> M.Map FilePath (ResourcePool hdl) -> CatMap)
+        -> (hdl -> Annex a)
+        -> Annex a
 withCatFileHandle' startcat get set a = do
-	cfh <- Annex.getState Annex.catfilehandles
-	indexfile <- fromMaybe "" . maybe Nothing (lookup indexEnv)
-		<$> fromRepo gitEnv
-	p <- case cfh of
-		CatFileHandlesNonConcurrent m -> case M.lookup indexfile (get m) of
-			Just p -> return p
-			Nothing -> do
-				p <- mkResourcePoolNonConcurrent startcatfile
-				let !m' = set m (M.insert indexfile p (get m))
-				Annex.changeState $ \s -> s
-					{ Annex.catfilehandles = CatFileHandlesNonConcurrent m' }
-				return p
-		CatFileHandlesPool tm -> do
-			m <- liftIO $ atomically $ takeTMVar tm
-			case M.lookup indexfile (get m) of
-				Just p -> do
-					liftIO $ atomically $ putTMVar tm m
-					return p
-				Nothing -> do
-					p  <- mkResourcePool maxCatFiles
-					let !m' = set m (M.insert indexfile p (get m))
-					liftIO $ atomically $ putTMVar tm m'
-					return p
-	withResourcePool p startcatfile a
+        cfh <- Annex.getState Annex.catfilehandles
+        indexfile <- fromMaybe "" . maybe Nothing (lookup indexEnv)
+                <$> fromRepo gitEnv
+        p <- case cfh of
+                CatFileHandlesNonConcurrent m -> case M.lookup indexfile (get m) of
+                        Just p -> return p
+                        Nothing -> do
+                                p <- mkResourcePoolNonConcurrent startcatfile
+                                let !m' = set m (M.insert indexfile p (get m))
+                                Annex.changeState $ \s -> s
+                                        { Annex.catfilehandles = CatFileHandlesNonConcurrent m' }
+                                return p
+                CatFileHandlesPool tm -> do
+                        m <- liftIO $ atomically $ takeTMVar tm
+                        case M.lookup indexfile (get m) of
+                                Just p -> do
+                                        liftIO $ atomically $ putTMVar tm m
+                                        return p
+                                Nothing -> do
+                                        p  <- mkResourcePool maxCatFiles
+                                        let !m' = set m (M.insert indexfile p (get m))
+                                        liftIO $ atomically $ putTMVar tm m'
+                                        return p
+        withResourcePool p startcatfile a
   where
-	startcatfile = inRepo startcat
+        startcatfile = inRepo startcat
 
 {- A lot of git cat-file processes are unlikely to improve concurrency,
  - because a query to them takes only a little bit of CPU, and tends to be
@@ -147,40 +147,40 @@ maxCatFiles = 2
  - nothing is using the handles, eg at shutdown. -}
 catFileStop :: Annex ()
 catFileStop = do
-	cfh <- Annex.getState Annex.catfilehandles
-	m <- case cfh of
-		CatFileHandlesNonConcurrent m -> do
-			Annex.changeState $ \s -> s { Annex.catfilehandles = CatFileHandlesNonConcurrent emptyCatMap }
-			return m
-		CatFileHandlesPool tm ->
-			liftIO $ atomically $ swapTMVar tm emptyCatMap
-	liftIO $ forM_ (M.elems (catFileMap m)) $ \p ->
-		freeResourcePool p Git.CatFile.catFileStop
-	liftIO $ forM_ (M.elems (catFileMetaDataMap m)) $ \p ->
-		freeResourcePool p Git.CatFile.catFileMetaDataStop
+        cfh <- Annex.getState Annex.catfilehandles
+        m <- case cfh of
+                CatFileHandlesNonConcurrent m -> do
+                        Annex.changeState $ \s -> s { Annex.catfilehandles = CatFileHandlesNonConcurrent emptyCatMap }
+                        return m
+                CatFileHandlesPool tm ->
+                        liftIO $ atomically $ swapTMVar tm emptyCatMap
+        liftIO $ forM_ (M.elems (catFileMap m)) $ \p ->
+                freeResourcePool p Git.CatFile.catFileStop
+        liftIO $ forM_ (M.elems (catFileMetaDataMap m)) $ \p ->
+                freeResourcePool p Git.CatFile.catFileMetaDataStop
 
 {- From ref to a symlink or a pointer file, get the key. -}
 catKey :: Ref -> Annex (Maybe Key)
 catKey ref = catObjectMetaData ref >>= \case
-	Just (_, sz, _) -> catKey' ref sz
-	Nothing -> return Nothing
+        Just (_, sz, _) -> catKey' ref sz
+        Nothing -> return Nothing
 
 catKey' :: Ref -> FileSize -> Annex (Maybe Key)
 catKey' ref sz
-	-- Avoid catting large files, that cannot be symlinks or
-	-- pointer files, which would require buffering their
-	-- content in memory, as well as a lot of IO.
-	| sz <= fromIntegral maxPointerSz =
-		parseLinkTargetOrPointer . L.toStrict <$> catObject ref
+        -- Avoid catting large files, that cannot be symlinks or
+        -- pointer files, which would require buffering their
+        -- content in memory, as well as a lot of IO.
+        | sz <= fromIntegral maxPointerSz =
+                parseLinkTargetOrPointer . L.toStrict <$> catObject ref
 catKey' _ _ = return Nothing
 
 {- Gets a symlink target. -}
 catSymLinkTarget :: Sha -> Annex OsPath
 catSymLinkTarget sha = fromInternalGitPath . toOsPath . L.toStrict <$> get
   where
-	-- Avoid buffering the whole file content, which might be large.
-	-- 8192 is enough if it really is a symlink.
-	get = L.take 8192 <$> catObject sha
+        -- Avoid buffering the whole file content, which might be large.
+        -- 8192 is enough if it really is a symlink.
+        get = L.take 8192 <$> catObject sha
 
 {- From a file in the repository back to the key.
  -
@@ -205,13 +205,13 @@ catSymLinkTarget sha = fromInternalGitPath . toOsPath . L.toStrict <$> get
  -}
 catKeyFile :: OsPath -> Annex (Maybe Key)
 catKeyFile f = ifM (Annex.getState Annex.daemon)
-	( catKeyFileHEAD f
-	, maybe (pure Nothing) catKey =<< inRepo (Git.Ref.fileRef f)
-	)
+        ( catKeyFileHEAD f
+        , maybe (pure Nothing) catKey =<< inRepo (Git.Ref.fileRef f)
+        )
 
 catKeyFileHEAD :: OsPath -> Annex (Maybe Key)
 catKeyFileHEAD f = maybe (pure Nothing) catKey
-	=<< inRepo (Git.Ref.fileFromRef Git.Ref.headRef f)
+        =<< inRepo (Git.Ref.fileFromRef Git.Ref.headRef f)
 
 {- Look in the original branch from whence an adjusted branch is based
  - to find the file. But only when the adjustment hides some files. -}
@@ -223,7 +223,7 @@ catObjectMetaDataHidden = hiddenCat catObjectMetaData
 
 hiddenCat :: (Ref -> Annex (Maybe a)) -> OsPath -> CurrBranch -> Annex (Maybe a)
 hiddenCat a f (Just origbranch, Just adj)
-	| adjustmentHidesFiles adj = 
-		maybe (pure Nothing) a
-			=<< inRepo (Git.Ref.fileFromRef origbranch f)
+        | adjustmentHidesFiles adj = 
+                maybe (pure Nothing) a
+                        =<< inRepo (Git.Ref.fileFromRef origbranch f)
 hiddenCat _ _ _ = return Nothing

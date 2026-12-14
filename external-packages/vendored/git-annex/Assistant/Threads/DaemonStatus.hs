@@ -20,13 +20,13 @@ import Utility.NotificationBroadcaster
  -}
 daemonStatusThread :: NamedThread
 daemonStatusThread = namedThread "DaemonStatus" $ do
-	notifier <- liftIO . newNotificationHandle False
-		=<< changeNotifier <$> getDaemonStatus
-	checkpoint
-	runEvery (SecondsDelay tenMinutes) <~> do
-		liftIO $ waitNotification notifier
-		checkpoint
+        notifier <- liftIO . newNotificationHandle False
+                =<< changeNotifier <$> getDaemonStatus
+        checkpoint
+        runEvery (SecondsDelay tenMinutes) <~> do
+                liftIO $ waitNotification notifier
+                checkpoint
   where
-	checkpoint = do
-		file <- liftAnnex $ fromRepo gitAnnexDaemonStatusFile
-		liftIO . writeDaemonStatusFile file =<< getDaemonStatus
+        checkpoint = do
+                file <- liftAnnex $ fromRepo gitAnnexDaemonStatusFile
+                liftIO . writeDaemonStatusFile file =<< getDaemonStatus

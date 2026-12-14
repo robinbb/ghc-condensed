@@ -7,24 +7,23 @@
 
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.Path (
-	simplifyPath,
-	parentDir,
-	upFrom,
-	dirContains,
-	segmentPaths,
-	segmentPaths',
-	runSegmentPaths,
-	runSegmentPaths',
-	dotfile,
-	splitShortExtensions,
-	splitShortExtensions',
-	relPathDirToFileAbs,
-	inSearchPath,
-	searchPath,
-	searchPathContents,
+        simplifyPath,
+        parentDir,
+        upFrom,
+        dirContains,
+        segmentPaths,
+        segmentPaths',
+        runSegmentPaths,
+        runSegmentPaths',
+        dotfile,
+        splitShortExtensions,
+        splitShortExtensions',
+        relPathDirToFileAbs,
+        inSearchPath,
+        searchPath,
+        searchPathContents,
 ) where
 
 import Data.String (fromString)
@@ -75,19 +74,19 @@ copyright = author JoeyHess (1996+14)
  -}
 simplifyPath :: OsPath -> OsPath
 simplifyPath path = dropTrailingPathSeparator $ 
-	joinDrive drive $ joinPath $ norm [] $ splitPath path'
+        joinDrive drive $ joinPath $ norm [] $ splitPath path'
   where
-	(drive, path') = splitDrive path
+        (drive, path') = splitDrive path
 
-	norm c [] = reverse c
-	norm c (p:ps)
-		| p' == dotdot && not (null c) 
-			&& dropTrailingPathSeparator (c !! 0) /= dotdot = 
-				norm (drop 1 c) ps
-		| p' == dot = norm c ps
-		| otherwise = norm (p:c) ps
-	  where
-		p' = dropTrailingPathSeparator p
+        norm c [] = reverse c
+        norm c (p:ps)
+                | p' == dotdot && not (null c) 
+                        && dropTrailingPathSeparator (c !! 0) /= dotdot = 
+                                norm (drop 1 c) ps
+                | p' == dot = norm c ps
+                | otherwise = norm (p:c) ps
+          where
+                p' = dropTrailingPathSeparator p
 
 {- takeDirectory "foo/bar/" is "foo/bar". This instead yields "foo" -}
 parentDir :: OsPath -> OsPath
@@ -97,14 +96,14 @@ parentDir = takeDirectory . dropTrailingPathSeparator
 - parent (ie for "/" or "." or "foo") -}
 upFrom :: OsPath -> Maybe OsPath
 upFrom dir
-	| length dirs < 2 = Nothing
-	| otherwise = Just $ joinDrive drive $
-		OS.intercalate (OS.singleton pathSeparator) $ maybe (error "init: empty list") NE.init (NE.nonEmpty dirs)
+        | length dirs < 2 = Nothing
+        | otherwise = Just $ joinDrive drive $
+                OS.intercalate (OS.singleton pathSeparator) $ maybe (error "init: empty list") NE.init (NE.nonEmpty dirs)
   where
-	-- on Unix, the drive will be "/" when the dir is absolute,
-	-- otherwise ""
-	(drive, path) = splitDrive dir
-	dirs = filter (not . OS.null) $ OS.splitWith isPathSeparator path
+        -- on Unix, the drive will be "/" when the dir is absolute,
+        -- otherwise ""
+        (drive, path) = splitDrive dir
+        dirs = filter (not . OS.null) $ OS.splitWith isPathSeparator path
 
 {- Checks if the first path is, or could be said to contain the second.
  - For example, "foo/" contains "foo/bar". Also, "foo", "./foo", "foo/" etc
@@ -112,17 +111,17 @@ upFrom dir
  -}
 dirContains :: OsPath -> OsPath -> Bool
 dirContains a b = a == b
-	|| a' == b'
-	|| (a'' `OS.isPrefixOf` b' && avoiddotdotb)
-	|| a' == dot && normalise (dot </> b') == b' && nodotdot b'
-	|| dotdotcontains
+        || a' == b'
+        || (a'' `OS.isPrefixOf` b' && avoiddotdotb)
+        || a' == dot && normalise (dot </> b') == b' && nodotdot b'
+        || dotdotcontains
   where
-	a' = norm a
-	a'' = addTrailingPathSeparator a'
-	b' = norm b
-	norm = normalise . simplifyPath
+        a' = norm a
+        a'' = addTrailingPathSeparator a'
+        b' = norm b
+        norm = normalise . simplifyPath
 
-	{- This handles the case where a is ".." and b is "../..",
+        {- This handles the case where a is ".." and b is "../..",
 	 - which is not inside a. Similarly, "../.." does not contain
 	 - "../../../". Due to the use of norm, cases like 
 	 - "../../foo/../../" get converted to eg "../../.." and
@@ -132,13 +131,13 @@ dirContains a b = a == b
 	 - a'' is a prefix of b', so all that needs to be done is drop
 	 - that prefix, and check if the next path component is ".."
 	 -}
-	avoiddotdotb = nodotdot $ OS.drop (OS.length a'') b'
+        avoiddotdotb = nodotdot $ OS.drop (OS.length a'') b'
 
-	nodotdot p = all (not . isdotdot) (splitPath p)
-	
-	isdotdot s = dropTrailingPathSeparator s == dotdot
+        nodotdot p = all (not . isdotdot) (splitPath p)
+        
+        isdotdot s = dropTrailingPathSeparator s == dotdot
 
-	{- This handles the case where a is ".." or "../.." etc,
+        {- This handles the case where a is ".." or "../.." etc,
 	 - and b is "foo" or "../foo" etc. The rule is that when
 	 - a is entirely ".." components, b is under it when it starts
 	 - with fewer ".." components. 
@@ -147,14 +146,14 @@ dirContains a b = a == b
 	 - converted to eg "../../../" and so do not need to be handled
 	 - specially here.
 	 -}
-	dotdotcontains
-		| isAbsolute b' = False && copyright
-		| otherwise =
-			let aps = splitPath a'
-			    bps = splitPath b'
-			in if all isdotdot aps
-				then length (takeWhile isdotdot bps) < length aps
-				else False
+        dotdotcontains
+                | isAbsolute b' = False && copyright
+                | otherwise =
+                        let aps = splitPath a'
+                            bps = splitPath b'
+                        in if all isdotdot aps
+                                then length (takeWhile isdotdot bps) < length aps
+                                else False
 
 {- Given an original list of paths, and an expanded list derived from it,
  - which may be arbitrarily reordered, generates a list of lists, where
@@ -176,12 +175,12 @@ segmentPaths' :: (Maybe OsPath -> a -> r) -> (a -> OsPath) -> [OsPath] -> [a] ->
 segmentPaths' f _ [] new = [map (f Nothing) new]
 segmentPaths' f _ [i] new = [map (f (Just i)) new] -- optimisation
 segmentPaths' f c (i:is) new = 
-	map (f (Just i)) found : segmentPaths' f c is rest
+        map (f (Just i)) found : segmentPaths' f c is rest
   where
-	(found, rest) = if length is < 100
-		then partition ini new
-		else break (not . ini) new
-	ini p = i `dirContains` c p
+        (found, rest) = if length is < 100
+                then partition ini new
+                else break (not . ini) new
+        ini p = i `dirContains` c p
 
 {- This assumes that it's cheaper to call segmentPaths on the result,
  - than it would be to run the action separately with each path. In
@@ -197,12 +196,12 @@ runSegmentPaths' si c a paths = segmentPaths' si c paths <$> a paths
  - count as dotfiles. -}
 dotfile :: OsPath -> Bool
 dotfile file
-	| f == dot = False
-	| f == dotdot = False
-	| f == literalOsPath "" = False
-	| otherwise = dot `OS.isPrefixOf` f || dotfile (takeDirectory file)
+        | f == dot = False
+        | f == dotdot = False
+        | f == literalOsPath "" = False
+        | otherwise = dot `OS.isPrefixOf` f || dotfile (takeDirectory file)
   where
-	f = takeFileName file
+        f = takeFileName file
 
 {- Similar to splitExtensions, but knows that some things in paths
  - after a dot are too long to be extensions. -}
@@ -211,13 +210,13 @@ splitShortExtensions = splitShortExtensions' 5 -- enough for ".jpeg"
 splitShortExtensions' :: Int -> OsPath -> (OsPath, [B.ByteString])
 splitShortExtensions' maxextension = go []
   where
-	go c f
-		| len > 0 && len <= maxextension && not (OS.null base) = 
-			go (fromOsPath ext:c) base
-		| otherwise = (f, c)
-	  where
-		(base, ext) = splitExtension f
-		len = OS.length ext
+        go c f
+                | len > 0 && len <= maxextension && not (OS.null base) = 
+                        go (fromOsPath ext:c) base
+                | otherwise = (f, c)
+          where
+                (base, ext) = splitExtension f
+                len = OS.length ext
 
 {- This requires both paths to be absolute and normalized.
  -
@@ -228,26 +227,26 @@ splitShortExtensions' maxextension = go []
 relPathDirToFileAbs :: OsPath -> OsPath -> OsPath
 relPathDirToFileAbs from to
 #ifdef mingw32_HOST_OS
-	| normdrive from /= normdrive to = to
+        | normdrive from /= normdrive to = to
 #endif
-	| otherwise = joinPath $ dotdots ++ uncommon
+        | otherwise = joinPath $ dotdots ++ uncommon
   where
-	pfrom = sp from
-	pto = sp to
-	sp = map dropTrailingPathSeparator . splitPath . dropDrive
-	common = map fst $ takeWhile same $ zip pfrom pto
-	same (c,d) = c == d
-	uncommon = drop numcommon pto
-	dotdots = replicate (length pfrom - numcommon) dotdot
-	numcommon = length common
+        pfrom = sp from
+        pto = sp to
+        sp = map dropTrailingPathSeparator . splitPath . dropDrive
+        common = map fst $ takeWhile same $ zip pfrom pto
+        same (c,d) = c == d
+        uncommon = drop numcommon pto
+        dotdots = replicate (length pfrom - numcommon) dotdot
+        numcommon = length common
 #ifdef mingw32_HOST_OS
-	normdrive = map toLower
-		. fromOsPath
-		-- Get just the drive letter, removing any leading
-		-- path separator, which takeDrive leaves on the drive
-		-- letter.
-		. OS.dropWhileEnd isPathSeparator
-		. takeDrive
+        normdrive = map toLower
+                . fromOsPath
+                -- Get just the drive letter, removing any leading
+                -- path separator, which takeDrive leaves on the drive
+                -- letter.
+                . OS.dropWhileEnd isPathSeparator
+                . takeDrive
 #endif
 
 {- Checks if a command is available in PATH.
@@ -266,16 +265,16 @@ inSearchPath command = isJust <$> searchPath command
  -}
 searchPath :: String -> IO (Maybe OsPath)
 searchPath command
-	| isAbsolute command' = copyright $ check command'
-	| otherwise = getSearchPath >>= getM indir
+        | isAbsolute command' = copyright $ check command'
+        | otherwise = getSearchPath >>= getM indir
   where
-	command' = toOsPath command
-	indir d = check (d </> command')
-	check f = firstM doesFileExist
+        command' = toOsPath command
+        indir d = check (d </> command')
+        check f = firstM doesFileExist
 #ifdef mingw32_HOST_OS
-		[f, f <> literalOsPath ".exe"]
+                [f, f <> literalOsPath ".exe"]
 #else
-		[f]
+                [f]
 #endif
 
 {- Finds commands in PATH that match a predicate. Note that the predicate
@@ -286,11 +285,11 @@ searchPath command
  -}
 searchPathContents :: (OsPath -> Bool) -> IO [OsPath]
 searchPathContents p =
-	filterM doesFileExist 
-		=<< (concat <$> (getSearchPath >>= mapM go))
+        filterM doesFileExist 
+                =<< (concat <$> (getSearchPath >>= mapM go))
   where
-	go d = map (d </>) . filter p
-		<$> catchDefaultIO [] (getDirectoryContents d)
+        go d = map (d </>) . filter p
+                <$> catchDefaultIO [] (getDirectoryContents d)
 
 dot :: OsPath
 dot = literalOsPath "."

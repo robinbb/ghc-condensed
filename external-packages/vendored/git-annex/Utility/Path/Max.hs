@@ -6,7 +6,6 @@
  -}
 
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.Path.Max (fileNameLengthLimit) where
 
@@ -38,10 +37,10 @@ fileNameLengthLimit :: FilePath -> IO Int
 fileNameLengthLimit _ = return 255
 #else
 fileNameLengthLimit dir = do
-	-- getPathVar can fail due to statfs(2) overflow
-	l <- catchDefaultIO 0 $
-		fromIntegral <$> getPathVar dir FileNameLimit
-	if l <= 0
-		then return 255
-		else return $ minimum [l, 255]
+        -- getPathVar can fail due to statfs(2) overflow
+        l <- catchDefaultIO 0 $
+                fromIntegral <$> getPathVar dir FileNameLimit
+        if l <= 0
+                then return 255
+                else return $ minimum [l, 255]
 #endif

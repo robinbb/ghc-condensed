@@ -52,8 +52,8 @@ _ ^^^ Z   = S Z
 x ^^^ S y = x * (x ^^^ y)
 
 main = do
-	[power] <- getArgs
-	print $ int (3 ^^^ (fromInteger $ read power))
+        [power] <- getArgs
+        print $ int (3 ^^^ (fromInteger $ read power))
 
 --
 -- Timing for hbc version 0.997.2

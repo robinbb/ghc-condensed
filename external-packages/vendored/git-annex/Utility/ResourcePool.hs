@@ -8,11 +8,11 @@
 {-# LANGUAGE BangPatterns #-}
 
 module Utility.ResourcePool (
-	ResourcePool(..),
-	mkResourcePool,
-	mkResourcePoolNonConcurrent,
-	withResourcePool,
-	freeResourcePool,
+        ResourcePool(..),
+        mkResourcePool,
+        mkResourcePoolNonConcurrent,
+        withResourcePool,
+        freeResourcePool,
 ) where
 
 import Prelude (fromInteger)
@@ -29,16 +29,16 @@ import Control.Monad.IO.Class
 import Data.Either
 
 data ResourcePool r
-	= ResourcePool Int (TVar Int) (TVar [r])
-	| ResourcePoolNonConcurrent r
+        = ResourcePool Int (TVar Int) (TVar [r])
+        | ResourcePoolNonConcurrent r
 
 {- Make a new resource pool, that can grow to contain the specified number
  - of resources. -}
 mkResourcePool :: MonadIO m => Int -> m (ResourcePool r)
 mkResourcePool maxsz = liftIO $
-	ResourcePool maxsz
-		<$> newTVarIO 0
-		<*> newTVarIO []
+        ResourcePool maxsz
+                <$> newTVarIO 0
+                <*> newTVarIO []
 
 {- When there will not be multiple threads that may 
  - concurrently try to use it, using this is more
@@ -46,7 +46,7 @@ mkResourcePool maxsz = liftIO $
  -}
 mkResourcePoolNonConcurrent :: (MonadMask m, MonadIO m) => m r -> m (ResourcePool r)
 mkResourcePoolNonConcurrent allocresource =
-	ResourcePoolNonConcurrent <$> allocresource
+        ResourcePoolNonConcurrent <$> allocresource
 
 {- Runs an action with a resource.
  -
@@ -59,27 +59,27 @@ mkResourcePoolNonConcurrent allocresource =
 withResourcePool :: (MonadMask m, MonadIO m) => ResourcePool r -> m r -> (r -> m a) -> m a
 withResourcePool (ResourcePoolNonConcurrent r) _ a = a r
 withResourcePool (ResourcePool maxsz currsz p) allocresource a =
-	bracket setup cleanup a
+        bracket setup cleanup a
   where
-	setup = do
-		mr <- liftIO $ atomically $ do
-			l <- readTVar p
-			case l of
-				(r:rs) -> do
-					writeTVar p rs
-					return (Just r)
-				[] -> do
-					n <- readTVar currsz
-					if n < maxsz
-						then do
-							let !n' = succ n
-							writeTVar currsz n'
-							return Nothing
-						else retry
-		case mr of
-			Just r -> return r
-			Nothing -> allocresource
-	cleanup r = liftIO $ atomically $ modifyTVar' p (r:)
+        setup = do
+                mr <- liftIO $ atomically $ do
+                        l <- readTVar p
+                        case l of
+                                (r:rs) -> do
+                                        writeTVar p rs
+                                        return (Just r)
+                                [] -> do
+                                        n <- readTVar currsz
+                                        if n < maxsz
+                                                then do
+                                                        let !n' = succ n
+                                                        writeTVar currsz n'
+                                                        return Nothing
+                                                else retry
+                case mr of
+                        Just r -> return r
+                        Nothing -> allocresource
+        cleanup r = liftIO $ atomically $ modifyTVar' p (r:)
 
 {- Frees all resources in use in the pool, running the supplied action on
  - each. (If any of the actions throw an exception, it will be rethrown
@@ -91,11 +91,11 @@ withResourcePool (ResourcePool maxsz currsz p) allocresource a =
 freeResourcePool :: (MonadMask m, MonadIO m) => ResourcePool r -> (r -> m ()) -> m ()
 freeResourcePool (ResourcePoolNonConcurrent r) freeresource = freeresource r
 freeResourcePool (ResourcePool _ currsz p) freeresource = do
-	rs <- liftIO $ atomically $ do
-		writeTVar currsz 0
-		swapTVar p []
-	res <- forM rs $ tryNonAsync . freeresource
-	case lefts res of
-		[] -> return ()
-		(e:_) -> throwM e
+        rs <- liftIO $ atomically $ do
+                writeTVar currsz 0
+                swapTVar p []
+        res <- forM rs $ tryNonAsync . freeresource
+        case lefts res of
+                [] -> return ()
+                (e:_) -> throwM e
 

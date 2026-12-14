@@ -6,9 +6,9 @@
  -}
 
 module Utility.Percentage (
-	Percentage,
-	percentage,
-	showPercentage
+        Percentage,
+        percentage,
+        showPercentage
 ) where
 
 import Data.Eq ((==))
@@ -28,7 +28,7 @@ import Utility.HumanNumber
 newtype Percentage = Percentage (Ratio Integer)
 
 instance Show Percentage where
-	show = showPercentage 0
+        show = showPercentage 0
 
 {- Normally the big number comes first. But 110% is allowed if desired. :) -}
 percentage :: Integer -> Integer -> Percentage
@@ -39,5 +39,5 @@ percentage full have = Percentage $ have * 100 % full
 showPercentage :: Int -> Percentage -> String
 showPercentage precision (Percentage p) = v ++ "%"
   where
-	v = showImprecise precision n
-	n = fromRational p :: Double
+        v = showImprecise precision n
+        n = fromRational p :: Double

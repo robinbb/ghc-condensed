@@ -27,34 +27,34 @@ import Git.Types
 import qualified Git.Config
 
 data SharedRepository = UnShared | GroupShared | AllShared | UmaskShared FileMode
-	deriving (Eq)
+        deriving (Eq)
 
 getSharedRepository :: Repo -> SharedRepository
 getSharedRepository r =
-	case Git.Config.getMaybe "core.sharedrepository" r of
-		Just (ConfigValue v) -> case S8.map toLower v of
-			"1" -> GroupShared
-			"2" -> AllShared
-			"group" -> GroupShared
-			"true" -> GroupShared
-			"all" -> AllShared
-			"world" -> AllShared
-			"everybody" -> AllShared
-			_ -> maybe UnShared UmaskShared 
-				(fmap fst $ headMaybe $ readOct $ decodeBS v)
-		Just NoConfigValue -> UnShared
-		Nothing -> UnShared
+        case Git.Config.getMaybe "core.sharedrepository" r of
+                Just (ConfigValue v) -> case S8.map toLower v of
+                        "1" -> GroupShared
+                        "2" -> AllShared
+                        "group" -> GroupShared
+                        "true" -> GroupShared
+                        "all" -> AllShared
+                        "world" -> AllShared
+                        "everybody" -> AllShared
+                        _ -> maybe UnShared UmaskShared 
+                                (fmap fst $ headMaybe $ readOct $ decodeBS v)
+                Just NoConfigValue -> UnShared
+                Nothing -> UnShared
 
 data DenyCurrentBranch = UpdateInstead | RefusePush | WarnPush | IgnorePush
-	deriving (Eq)
+        deriving (Eq)
 
 getDenyCurrentBranch :: Repo -> DenyCurrentBranch
 getDenyCurrentBranch r = 
-	case Git.Config.getMaybe "receive.denycurrentbranch" r of
-		Just (ConfigValue v) -> case S8.map toLower v of
-			"updateinstead" -> UpdateInstead
-			"warn" -> WarnPush
-			"ignore" -> IgnorePush
-			_ -> RefusePush
-		Just NoConfigValue -> RefusePush
-		Nothing -> RefusePush
+        case Git.Config.getMaybe "receive.denycurrentbranch" r of
+                Just (ConfigValue v) -> case S8.map toLower v of
+                        "updateinstead" -> UpdateInstead
+                        "warn" -> WarnPush
+                        "ignore" -> IgnorePush
+                        _ -> RefusePush
+                Just NoConfigValue -> RefusePush
+                Nothing -> RefusePush

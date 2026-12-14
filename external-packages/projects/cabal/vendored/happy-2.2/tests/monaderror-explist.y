@@ -44,7 +44,7 @@ instance Error ParseError where
 data Token
         = TokenSucc
         | TokenZero
-	| TokenTest
+        | TokenTest
     deriving (Eq,Show)
 
 handleErrorExpList :: ([Token], [String]) -> ParseM a

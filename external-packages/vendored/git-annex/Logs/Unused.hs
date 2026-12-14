@@ -18,14 +18,14 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 module Logs.Unused (
-	UnusedMap,
-	updateUnusedLog,
-	readUnusedLog,
-	readUnusedMap,
-	dateUnusedLog,
-	unusedKeys,
-	unusedKeys',
-	setUnusedKeys,
+        UnusedMap,
+        updateUnusedLog,
+        readUnusedLog,
+        readUnusedMap,
+        dateUnusedLog,
+        unusedKeys,
+        unusedKeys',
+        setUnusedKeys,
 ) where
 
 import Data.String (fromString)
@@ -63,58 +63,58 @@ map2log t = M.fromList . map (\(i, k) -> (k, (i, Just t))) . M.toList
 preserveTimestamps :: UnusedLog -> UnusedLog -> UnusedLog
 preserveTimestamps oldl newl = M.intersection (M.unionWith oldts oldl newl) newl
   where
-	oldts _old@(_, ts) _new@(int, _) = (int, ts)
+        oldts _old@(_, ts) _new@(int, _) = (int, ts)
 
 updateUnusedLog :: OsPath -> UnusedMap -> Annex ()
 updateUnusedLog prefix m = do
-	oldl <- readUnusedLog prefix
-	newl <- preserveTimestamps oldl . flip map2log m <$> liftIO getPOSIXTime
-	writeUnusedLog prefix newl
+        oldl <- readUnusedLog prefix
+        newl <- preserveTimestamps oldl . flip map2log m <$> liftIO getPOSIXTime
+        writeUnusedLog prefix newl
 
 writeUnusedLog :: OsPath -> UnusedLog -> Annex ()
 writeUnusedLog prefix l = do
-	logfile <- fromRepo $ gitAnnexUnusedLog prefix
-	writeLogFile logfile $ unlines $ map format $ M.toList l
+        logfile <- fromRepo $ gitAnnexUnusedLog prefix
+        writeLogFile logfile $ unlines $ map format $ M.toList l
   where
-	format (k, (i, Just t)) = show i ++ " " ++ serializeKey k ++ " " ++ show t
-	format (k, (i, Nothing)) = show i ++ " " ++ serializeKey k
+        format (k, (i, Just t)) = show i ++ " " ++ serializeKey k ++ " " ++ show t
+        format (k, (i, Nothing)) = show i ++ " " ++ serializeKey k
 
 readUnusedLog :: OsPath -> Annex UnusedLog
 readUnusedLog prefix = do
-	f <- fromRepo (gitAnnexUnusedLog prefix)
-	ifM (liftIO $ doesFileExist f)
-		( M.fromList . mapMaybe (parse . decodeBS) . fileLines'
-			<$> liftIO (F.readFile' f)
-		, return M.empty
-		)
+        f <- fromRepo (gitAnnexUnusedLog prefix)
+        ifM (liftIO $ doesFileExist f)
+                ( M.fromList . mapMaybe (parse . decodeBS) . fileLines'
+                        <$> liftIO (F.readFile' f)
+                , return M.empty
+                )
   where
-	parse line = case (readish sint, deserializeKey skey, parsePOSIXTime (encodeBS ts)) of
-		(Just int, Just key, mtimestamp) -> Just (key, (int, mtimestamp))
-		_ -> Nothing
-	  where
-		(sint, rest) = separate (== ' ') line
-		(rts, rskey) = separate (== ' ') (reverse rest)
-		skey = reverse rskey
-		ts = reverse rts
+        parse line = case (readish sint, deserializeKey skey, parsePOSIXTime (encodeBS ts)) of
+                (Just int, Just key, mtimestamp) -> Just (key, (int, mtimestamp))
+                _ -> Nothing
+          where
+                (sint, rest) = separate (== ' ') line
+                (rts, rskey) = separate (== ' ') (reverse rest)
+                skey = reverse rskey
+                ts = reverse rts
 
 readUnusedMap :: OsPath -> Annex UnusedMap
 readUnusedMap = log2map <$$> readUnusedLog
 
 dateUnusedLog :: OsPath -> Annex (Maybe UTCTime)
 dateUnusedLog prefix = do
-	f <- fromRepo $ gitAnnexUnusedLog prefix
-	liftIO $ catchMaybeIO $ getModificationTime f
+        f <- fromRepo $ gitAnnexUnusedLog prefix
+        liftIO $ catchMaybeIO $ getModificationTime f
 
 {- Set of unused keys. This is cached for speed. -}
 unusedKeys :: Annex (S.Set Key)
 unusedKeys = maybe (setUnusedKeys =<< unusedKeys') return
-	=<< Annex.getState Annex.unusedkeys
+        =<< Annex.getState Annex.unusedkeys
 
 unusedKeys' :: Annex [Key]
 unusedKeys' = M.keys <$> readUnusedLog (literalOsPath "")
 
 setUnusedKeys :: [Key] -> Annex (S.Set Key)
 setUnusedKeys ks = do
-	let v = S.fromList ks
-	Annex.changeState $ \s -> s { Annex.unusedkeys = Just v }
-	return v
+        let v = S.fromList ks
+        Annex.changeState $ \s -> s { Annex.unusedkeys = Just v }
+        return v

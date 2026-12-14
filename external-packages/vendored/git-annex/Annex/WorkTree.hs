@@ -27,11 +27,11 @@ import qualified Database.Keys
 lookupKey :: OsPath -> Annex (Maybe Key)
 lookupKey = lookupKey' catkeyfile
   where
-	catkeyfile file =
-		ifM (liftIO $ doesFileExist file)
-			( catKeyFile file
-			, catKeyFileHidden file =<< getCurrentBranch
-			)
+        catkeyfile file =
+                ifM (liftIO $ doesFileExist file)
+                        ( catKeyFile file
+                        , catKeyFileHidden file =<< getCurrentBranch
+                        )
 
 {- Like lookupKey, but only looks at files staged in git, not at unstaged
  - changes in the work tree. This means it's slower, but it also has
@@ -39,23 +39,23 @@ lookupKey = lookupKey' catkeyfile
  -}
 lookupKeyStaged :: OsPath -> Annex (Maybe Key)
 lookupKeyStaged file = catKeyFile file >>= \case
-	Just k -> return (Just k)
-	Nothing -> catKeyFileHidden file =<< getCurrentBranch
+        Just k -> return (Just k)
+        Nothing -> catKeyFileHidden file =<< getCurrentBranch
 
 {- Like lookupKey, but does not find keys for hidden files. -}
 lookupKeyNotHidden :: OsPath -> Annex (Maybe Key)
 lookupKeyNotHidden = lookupKey' catkeyfile
   where
-	catkeyfile file =
-		ifM (liftIO $ doesFileExist file)
-			( catKeyFile file
-			, return Nothing
-			)
+        catkeyfile file =
+                ifM (liftIO $ doesFileExist file)
+                        ( catKeyFile file
+                        , return Nothing
+                        )
 
 lookupKey' :: (OsPath -> Annex (Maybe Key)) -> OsPath -> Annex (Maybe Key)
 lookupKey' catkeyfile file = isAnnexLink file >>= \case
-	Just key -> return (Just key)
-	Nothing -> catkeyfile file
+        Just key -> return (Just key)
+        Nothing -> catkeyfile file
 
 {- Find all annexed files and update the keys database for them. -}
 scanAnnexedFiles :: Annex ()

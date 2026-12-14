@@ -25,11 +25,11 @@ import Annex.Perms
  - are compared. -}
 compareInodeCaches :: InodeCache -> InodeCache -> Annex Bool
 compareInodeCaches x y
-	| compareStrong x y = return True
-	| otherwise = ifM inodesChanged
-		( return $ compareWeak x y
-		, return False
-		)
+        | compareStrong x y = return True
+        | otherwise = ifM inodesChanged
+                ( return $ compareWeak x y
+                , return False
+                )
 
 compareInodeCachesWith :: Annex InodeComparisonType
 compareInodeCachesWith = ifM inodesChanged ( return Weakly, return Strongly )
@@ -38,29 +38,29 @@ compareInodeCachesWith = ifM inodesChanged ( return Weakly, return Strongly )
  - version of a file. -}
 sameInodeCache :: OsPath -> [InodeCache] -> Annex Bool
 sameInodeCache file [] = do
-	fastDebug "Annex.InodeSentinal" $
-		fromOsPath file ++ " inode cache empty"
-	return False
+        fastDebug "Annex.InodeSentinal" $
+                fromOsPath file ++ " inode cache empty"
+        return False
 sameInodeCache file old = go =<< withTSDelta (liftIO . genInodeCache file)
   where
-	go Nothing = do
-		fastDebug "Annex.InodeSentinal" $
-			fromOsPath file ++ " not present, cannot compare with inode cache"
-		return False
-	go (Just curr) = ifM (elemInodeCaches curr old)
-		( return True
-		, do
-			fastDebug "Annex.InodeSentinal" $
-				fromOsPath file ++ " (" ++ show curr ++ ") does not match inode cache (" ++ show old ++ ")"
-			return False
-		)
+        go Nothing = do
+                fastDebug "Annex.InodeSentinal" $
+                        fromOsPath file ++ " not present, cannot compare with inode cache"
+                return False
+        go (Just curr) = ifM (elemInodeCaches curr old)
+                ( return True
+                , do
+                        fastDebug "Annex.InodeSentinal" $
+                                fromOsPath file ++ " (" ++ show curr ++ ") does not match inode cache (" ++ show old ++ ")"
+                        return False
+                )
 
 elemInodeCaches :: InodeCache -> [InodeCache] -> Annex Bool
 elemInodeCaches _ [] = return False
 elemInodeCaches c (l:ls) = ifM (compareInodeCaches c l)
-	( return True
-	, elemInodeCaches c ls
-	)
+        ( return True
+        , elemInodeCaches c ls
+        )
 
 {- Some filesystems get new inodes each time they are mounted.
  - In order to work on such a filesystem, a sentinal file is used to detect
@@ -85,34 +85,34 @@ getTSDelta = pure noTSDelta -- optimisation
 sentinalStatus :: Annex SentinalStatus
 sentinalStatus = maybe check return =<< Annex.getState Annex.sentinalstatus
   where
-	check = do
-		sc <- liftIO . checkSentinalFile =<< annexSentinalFile
-		Annex.changeState $ \s -> s { Annex.sentinalstatus = Just sc }
-		return sc
+        check = do
+                sc <- liftIO . checkSentinalFile =<< annexSentinalFile
+                Annex.changeState $ \s -> s { Annex.sentinalstatus = Just sc }
+                return sc
 
 {- The sentinal file is only created when first initializing a repository.
  - If there are any annexed objects in the repository already, creating
  - the file would invalidate their inode caches. -}
 createInodeSentinalFile :: Bool -> Annex ()
 createInodeSentinalFile evenwithobjects = 
-	unlessM (alreadyexists <||> hasobjects) $ do
-		s <- annexSentinalFile
-		createAnnexDirectory (parentDir (sentinalFile s))
-		liftIO $ writeSentinalFile s
-		setAnnexFilePerm (sentinalFile s)
-		setAnnexFilePerm (sentinalCacheFile s)
+        unlessM (alreadyexists <||> hasobjects) $ do
+                s <- annexSentinalFile
+                createAnnexDirectory (parentDir (sentinalFile s))
+                liftIO $ writeSentinalFile s
+                setAnnexFilePerm (sentinalFile s)
+                setAnnexFilePerm (sentinalCacheFile s)
   where
-	alreadyexists = liftIO. sentinalFileExists =<< annexSentinalFile
-	hasobjects
-		| evenwithobjects = pure False
-		| otherwise = liftIO . doesDirectoryExist
-			=<< fromRepo gitAnnexObjectDir
+        alreadyexists = liftIO. sentinalFileExists =<< annexSentinalFile
+        hasobjects
+                | evenwithobjects = pure False
+                | otherwise = liftIO . doesDirectoryExist
+                        =<< fromRepo gitAnnexObjectDir
 
 annexSentinalFile :: Annex SentinalFile
 annexSentinalFile = do
-	sentinalfile <- fromRepo gitAnnexInodeSentinal
-	sentinalcachefile <- fromRepo gitAnnexInodeSentinalCache
-	return SentinalFile
-		{ sentinalFile = sentinalfile
-		, sentinalCacheFile = sentinalcachefile
-		}
+        sentinalfile <- fromRepo gitAnnexInodeSentinal
+        sentinalcachefile <- fromRepo gitAnnexInodeSentinalCache
+        return SentinalFile
+                { sentinalFile = sentinalfile
+                , sentinalCacheFile = sentinalcachefile
+                }

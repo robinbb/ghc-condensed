@@ -11,4 +11,4 @@ import Data.Eq (Eq)
 import Text.Show (Show)
 
 data Availability = GloballyAvailable | LocallyAvailable | Unavailable
-	deriving (Eq, Show)
+        deriving (Eq, Show)

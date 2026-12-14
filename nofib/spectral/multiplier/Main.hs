@@ -119,10 +119,10 @@ main = do
 
 go wordsize =
   let
-    limit = 2000	-- how many clock cycles to run
-    verbose = True	-- want lots of output?
-    width = 10		-- output Int field size (verbose only)
-    xs =		-- pairs of integers to be multiplied
+    limit = 2000        -- how many clock cycles to run
+    verbose = True      -- want lots of output?
+    width = 10          -- output Int field size (verbose only)
+    xs =                -- pairs of integers to be multiplied
       [(2+3*i, 11+2*i) | i <- [1..]]
   in
     "Binary multiplier circuit simulation\n"
@@ -269,7 +269,7 @@ wlat :: Int -> [B] -> [B]
 wlat 0 _ = []
 --should be:wlat (k+1) (x:xs) = latch x : wlat k xs
 wlat k (x:xs) | k < 0 = error "wlat"
-	      | otherwise = latch x : wlat (k-1) xs
+              | otherwise = latch x : wlat (k-1) xs
 wlat _ _ = error "wlat: unexpected arguments"
 
 -------------------------------------------------------------------

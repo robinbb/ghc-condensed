@@ -46,7 +46,7 @@ library
     other-extensions: BangPatterns CPP DeriveGeneric
                       DeriveLift ForeignFunctionInterface PatternSynonyms
                       StandaloneDeriving
-    ghc-options: -Wall -Wtabs -O2 -Wno-missing-pattern-synonym-signatures
+    ghc-options: -Wall -O2 -Wno-missing-pattern-synonym-signatures
     build-depends:
         base >=4.9 && <5,
         binary >=0.5.1.0 && <0.9,

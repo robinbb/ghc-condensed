@@ -45,59 +45,59 @@ import qualified Utility.OsString as OS
  -}
 get :: IO Repo
 get = do
-	gd <- getpathenv "GIT_DIR"
-	r <- configure gd =<< fromCwd
-	prefix <- getpathenv "GIT_PREFIX"
-	wt <- maybe (worktree' (location r)) Just
-		<$> getpathenvprefix "GIT_WORK_TREE" prefix
-	case wt of
-		Nothing -> relPath r
-		Just d -> do
-			curr <- getCurrentDirectory
-			unless (d `dirContains` curr) $
-				setCurrentDirectory d
-			relPath $ addworktree wt r
+        gd <- getpathenv "GIT_DIR"
+        r <- configure gd =<< fromCwd
+        prefix <- getpathenv "GIT_PREFIX"
+        wt <- maybe (worktree' (location r)) Just
+                <$> getpathenvprefix "GIT_WORK_TREE" prefix
+        case wt of
+                Nothing -> relPath r
+                Just d -> do
+                        curr <- getCurrentDirectory
+                        unless (d `dirContains` curr) $
+                                setCurrentDirectory d
+                        relPath $ addworktree wt r
   where
-	getpathenv s = do
-		v <- getEnv s
-		case v of
-			Just d -> do
-				unsetEnv s
-				return (Just (toOsPath d))
-			Nothing -> return Nothing
-	
-	getpathenvprefix s (Just prefix) | not (OS.null prefix) =
-		getpathenv s >>= \case
-			Nothing -> return Nothing
-			Just d
-				| d == literalOsPath "." -> return (Just d)
-				| otherwise -> Just 
-					<$> absPath (prefix </> d)
-	getpathenvprefix s _ = getpathenv s
+        getpathenv s = do
+                v <- getEnv s
+                case v of
+                        Just d -> do
+                                unsetEnv s
+                                return (Just (toOsPath d))
+                        Nothing -> return Nothing
+        
+        getpathenvprefix s (Just prefix) | not (OS.null prefix) =
+                getpathenv s >>= \case
+                        Nothing -> return Nothing
+                        Just d
+                                | d == literalOsPath "." -> return (Just d)
+                                | otherwise -> Just 
+                                        <$> absPath (prefix </> d)
+        getpathenvprefix s _ = getpathenv s
 
-	configure Nothing (Just r) = Git.Config.read r
-	configure (Just d) _ = do
-		absd <- absPath d
-		curr <- getCurrentDirectory
-		loc <- adjustGitDirFile $ Local
-			{ gitdir = absd
-			, worktree = Just curr
-			}
-		r <- Git.Config.read $ (newFrom loc)
-			{ gitDirSpecifiedExplicitly = True }
-		return $ if fromMaybe False (Git.Config.isBare r)
-			then case location r of
-				loc'@(Local {}) -> r { location = loc' { worktree = Nothing } }
-				_ -> r
-			else r
-	configure Nothing Nothing = giveup "Not in a git repository."
+        configure Nothing (Just r) = Git.Config.read r
+        configure (Just d) _ = do
+                absd <- absPath d
+                curr <- getCurrentDirectory
+                loc <- adjustGitDirFile $ Local
+                        { gitdir = absd
+                        , worktree = Just curr
+                        }
+                r <- Git.Config.read $ (newFrom loc)
+                        { gitDirSpecifiedExplicitly = True }
+                return $ if fromMaybe False (Git.Config.isBare r)
+                        then case location r of
+                                loc'@(Local {}) -> r { location = loc' { worktree = Nothing } }
+                                _ -> r
+                        else r
+        configure Nothing Nothing = giveup "Not in a git repository."
 
-	addworktree w r = changelocation r $ Local
-		{ gitdir = gitdir' (location r)
-		, worktree = w
-		}
-	
-	changelocation r l = r { location = l }
+        addworktree w r = changelocation r $ Local
+                { gitdir = gitdir' (location r)
+                , worktree = w
+                }
+        
+        changelocation r l = r { location = l }
 
 {- A selector of a field that only a local repository location has is an
  - error in this compiler: its git directory and work tree, written out. -}

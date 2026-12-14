@@ -8,7 +8,7 @@ The target data type.
 
 > import Data.Eq (Eq)
 > data Target
-> 	= TargetHaskell			-- functions and things
-> 	| TargetArrayBased		-- arrays
+>       = TargetHaskell                 -- functions and things
+>       | TargetArrayBased              -- arrays
 
 >  deriving Eq

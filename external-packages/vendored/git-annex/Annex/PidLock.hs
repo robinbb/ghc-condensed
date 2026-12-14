@@ -43,37 +43,37 @@ import Config
  - situation.
  -}
 pidLockChildProcess
-	:: FilePath
-	-> [CommandParam]
-	-> (CreateProcess -> CreateProcess)
-	-> (Maybe Handle -> Maybe Handle -> Maybe Handle -> ProcessHandle -> IO a)
-	-> Annex a
+        :: FilePath
+        -> [CommandParam]
+        -> (CreateProcess -> CreateProcess)
+        -> (Maybe Handle -> Maybe Handle -> Maybe Handle -> ProcessHandle -> IO a)
+        -> Annex a
 pidLockChildProcess cmd ps f a = do
-	let p = f (proc cmd (toCommand ps))
-	let gonopidlock = withCreateProcess p a
+        let p = f (proc cmd (toCommand ps))
+        let gonopidlock = withCreateProcess p a
 #ifndef mingw32_HOST_OS
-	pidLockFile >>= liftIO . \case
-		Nothing -> gonopidlock
-		Just pidlock -> bracket
-			(setup pidlock)
-			cleanup
-			(go gonopidlock p pidlock)
+        pidLockFile >>= liftIO . \case
+                Nothing -> gonopidlock
+                Just pidlock -> bracket
+                        (setup pidlock)
+                        cleanup
+                        (go gonopidlock p pidlock)
   where
-  	setup pidlock = fmap fst <$> PidP.tryLock' pidlock
+        setup pidlock = fmap fst <$> PidP.tryLock' pidlock
 
-	cleanup (Just h) = dropLock h
-	cleanup Nothing = return ()
+        cleanup (Just h) = dropLock h
+        cleanup Nothing = return ()
 
-	go gonopidlock _ _ Nothing = gonopidlock
-	go _ p pidlock (Just _h) = do
-		v <- PidF.pidLockEnv pidlock
-		baseenv <- case env p of
-			Nothing -> getEnvironment
-			Just baseenv -> pure baseenv
-		let p' = p { env = Just ((v, PidF.pidLockEnvValue) : baseenv) }
-		withCreateProcess p' a
+        go gonopidlock _ _ Nothing = gonopidlock
+        go _ p pidlock (Just _h) = do
+                v <- PidF.pidLockEnv pidlock
+                baseenv <- case env p of
+                        Nothing -> getEnvironment
+                        Just baseenv -> pure baseenv
+                let p' = p { env = Just ((v, PidF.pidLockEnvValue) : baseenv) }
+                withCreateProcess p' a
 #else
-	liftIO gonopidlock
+        liftIO gonopidlock
 #endif
 
 {- Wrap around actions that may run a git-annex child process via a git
@@ -86,28 +86,28 @@ pidLockChildProcess cmd ps f a = do
 runsGitAnnexChildProcessViaGit :: Annex a -> Annex a
 #ifndef mingw32_HOST_OS
 runsGitAnnexChildProcessViaGit a = pidLockFile >>= \case
-	Nothing -> a
-	Just pidlock -> bracket (setup pidlock) cleanup (go pidlock)
+        Nothing -> a
+        Just pidlock -> bracket (setup pidlock) cleanup (go pidlock)
   where
-	setup pidlock = liftIO $ fmap fst <$> PidP.tryLock' pidlock
-	
-	cleanup (Just h) = liftIO $ dropLock h
-	cleanup Nothing = return ()
-	
-	go _ Nothing = a
-	go pidlock (Just _h) = do
-		v <- liftIO $ PidF.pidLockEnv pidlock
-		let addenv g = do
-			g' <- liftIO $ addGitEnv g v PidF.pidLockEnvValue
-			return (g', ())
-		let rmenv oldg g
-			| any (\(k, _) -> k == v) (fromMaybe [] (Git.gitEnv oldg)) = g
-			| otherwise = 
-				let e' = case Git.gitEnv g of
-					Just e -> Just (delEntry v e)
-					Nothing -> Nothing
-				in g { Git.gitEnv = e' }
-		withAltRepo addenv rmenv (const a)
+        setup pidlock = liftIO $ fmap fst <$> PidP.tryLock' pidlock
+        
+        cleanup (Just h) = liftIO $ dropLock h
+        cleanup Nothing = return ()
+        
+        go _ Nothing = a
+        go pidlock (Just _h) = do
+                v <- liftIO $ PidF.pidLockEnv pidlock
+                let addenv g = do
+                        g' <- liftIO $ addGitEnv g v PidF.pidLockEnvValue
+                        return (g', ())
+                let rmenv oldg g
+                        | any (\(k, _) -> k == v) (fromMaybe [] (Git.gitEnv oldg)) = g
+                        | otherwise = 
+                                let e' = case Git.gitEnv g of
+                                        Just e -> Just (delEntry v e)
+                                        Nothing -> Nothing
+                                in g { Git.gitEnv = e' }
+                withAltRepo addenv rmenv (const a)
 #else
 runsGitAnnexChildProcessViaGit a = a
 #endif
@@ -119,19 +119,19 @@ runsGitAnnexChildProcessViaGit a = a
 runsGitAnnexChildProcessViaGit' :: Git.Repo -> (Git.Repo -> Annex a) -> Annex a
 #ifndef mingw32_HOST_OS
 runsGitAnnexChildProcessViaGit' r a = pidLockFile >>= \case
-	Nothing -> a r
-	Just pidlock -> bracketIO (setup pidlock) cleanup (go pidlock)
+        Nothing -> a r
+        Just pidlock -> bracketIO (setup pidlock) cleanup (go pidlock)
   where
-	setup pidlock = fmap fst <$> PidP.tryLock' pidlock
-	
-	cleanup (Just h) = dropLock h
-	cleanup Nothing = return ()
-	
-	go _ Nothing = a r
-	go pidlock (Just _h) = do
-		v <- liftIO $ PidF.pidLockEnv pidlock
-		r' <- liftIO $ addGitEnv r v PidF.pidLockEnvValue
-		a r'
+        setup pidlock = fmap fst <$> PidP.tryLock' pidlock
+        
+        cleanup (Just h) = dropLock h
+        cleanup Nothing = return ()
+        
+        go _ Nothing = a r
+        go pidlock (Just _h) = do
+                v <- liftIO $ PidF.pidLockEnv pidlock
+                r' <- liftIO $ addGitEnv r v PidF.pidLockEnvValue
+                a r'
 #else
 runsGitAnnexChildProcessViaGit' r a = a r
 #endif

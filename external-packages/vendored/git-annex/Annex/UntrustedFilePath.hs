@@ -48,10 +48,10 @@ sanitizeFilePath = sanitizeLeadingFilePathCharacter . sanitizeFilePathComponent
 sanitizeFilePathComponent :: String -> String
 sanitizeFilePathComponent = map sanitize
   where
-	sanitize c
-		| c == '.' || c == '-' = c
-		| isSpace c || isPunctuation c || isSymbol c || isControl c || c == '/' = '_'
-		| otherwise = c
+        sanitize c
+                | c == '.' || c == '-' = c
+                | isSpace c || isPunctuation c || isSymbol c || isControl c || c == '/' = '_'
+                | otherwise = c
 
 sanitizeLeadingFilePathCharacter :: String -> FilePath
 sanitizeLeadingFilePathCharacter [] = "file"
@@ -63,7 +63,7 @@ sanitizeLeadingFilePathCharacter s = s
 controlCharacterInFilePath :: FilePath -> Bool
 controlCharacterInFilePath = any (not . safechar)
   where
-	safechar c = safeOutputChar c && c /= '\n'
+        safechar c = safeOutputChar c && c /= '\n'
 
 {- ../ is a path traversal, no matter where it appears.
  -
@@ -71,13 +71,13 @@ controlCharacterInFilePath = any (not . safechar)
  -}
 pathTraversalInFilePath :: FilePath -> Bool
 pathTraversalInFilePath f
-	| isAbsolute f = True
-	| any (== "..") (splitPath f) = True
-	-- On windows, C:foo with no directory is not considered absolute
-	| hasDrive f = True 
-	| otherwise = False
+        | isAbsolute f = True
+        | any (== "..") (splitPath f) = True
+        -- On windows, C:foo with no directory is not considered absolute
+        | hasDrive f = True 
+        | otherwise = False
 
 gitDirectoryInFilePath :: FilePath -> Bool
 gitDirectoryInFilePath = any (== ".git")
-	. map dropTrailingPathSeparator
-	. splitPath 
+        . map dropTrailingPathSeparator
+        . splitPath 

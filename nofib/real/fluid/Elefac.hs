@@ -18,7 +18,7 @@ import Data.Int (Int)
 import Prelude (Fractional((/)), Num(abs, (*), (-)))
 
 import Defs
-import S_Array	-- not needed w/ proper module handling
+import S_Array  -- not needed w/ proper module handling
 
 -----------------------------------------------------------
 -- Calculating linear shape function factor and area     --
@@ -28,34 +28,34 @@ import S_Array	-- not needed w/ proper module handling
 -----------------------------------------------------------
 
 get_el_det_fac
-	:: Int -> (My_Array Int (Frac_type,Frac_type))
-	-> (My_Array Int [Int])
-	-> (My_Array Int (Frac_type,((Frac_type,Frac_type,Frac_type),
-			(Frac_type,Frac_type,Frac_type))))
+        :: Int -> (My_Array Int (Frac_type,Frac_type))
+        -> (My_Array Int [Int])
+        -> (My_Array Int (Frac_type,((Frac_type,Frac_type,Frac_type),
+                        (Frac_type,Frac_type,Frac_type))))
 get_el_det_fac e_total coord p_steer =
-	s_listArray (1,e_total)
-	[
-		(coord!^n1)			`bindTo` ( \ (x1,y1) ->
-		(coord!^n2)			`bindTo` ( \ (x2,y2) ->
-		(coord!^n3)			`bindTo` ( \ (x3,y3) ->
-		((x2-x1)*(y3-y1)-(x1-x3)*(y1-y2)) `bindTo` ( \ e_det ->
-		
-		(
-			((abs (e_det)) / 2),
-			(
-				(
-				(y2-y3)/e_det,
-				(y3-y1)/e_det,
-				(y1-y2)/e_det
-				),
-				(
-				(x3-x2)/e_det,
-				(x1-x3)/e_det,
-				(x2-x1)/e_det
-				)
-			)
-		) ))))
-		| [n1,n2,n3] <- s_elems p_steer
-	]
+        s_listArray (1,e_total)
+        [
+                (coord!^n1)                     `bindTo` ( \ (x1,y1) ->
+                (coord!^n2)                     `bindTo` ( \ (x2,y2) ->
+                (coord!^n3)                     `bindTo` ( \ (x3,y3) ->
+                ((x2-x1)*(y3-y1)-(x1-x3)*(y1-y2)) `bindTo` ( \ e_det ->
+                
+                (
+                        ((abs (e_det)) / 2),
+                        (
+                                (
+                                (y2-y3)/e_det,
+                                (y3-y1)/e_det,
+                                (y1-y2)/e_det
+                                ),
+                                (
+                                (x3-x2)/e_det,
+                                (x1-x3)/e_det,
+                                (x2-x1)/e_det
+                                )
+                        )
+                ) ))))
+                | [n1,n2,n3] <- s_elems p_steer
+        ]
     where
-    	bindTo x k = k x
+        bindTo x k = k x

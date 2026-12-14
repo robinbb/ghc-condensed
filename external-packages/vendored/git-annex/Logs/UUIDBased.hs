@@ -17,18 +17,18 @@
 {-# LANGUAGE OverloadedStrings, TupleSections #-}
 
 module Logs.UUIDBased (
-	Log,
-	LogEntry(..),
-	VectorClock,
-	currentVectorClock,
-	parseLogOld,
-	parseLogNew,
-	parseLogOldWithUUID,
-	buildLogOld,
-	buildLogNew,
-	changeLog,
-	addLog,
-	simpleMap,
+        Log,
+        LogEntry(..),
+        VectorClock,
+        currentVectorClock,
+        parseLogOld,
+        parseLogNew,
+        parseLogOldWithUUID,
+        buildLogOld,
+        buildLogNew,
+        changeLog,
+        addLog,
+        simpleMap,
 ) where
 
 import Data.String (fromString)
@@ -56,15 +56,15 @@ type Log v = MapLog UUID v
 buildLogOld :: (v -> Builder) -> Log v -> Builder
 buildLogOld builder = mconcat . map genline . M.toList . fromMapLog
   where
-	genline (u, LogEntry c@(VectorClock {}) v) =
-		buildUUID u <> sp <> builder v <> sp
-			<> byteString "timestamp="
-			<> buildVectorClock c
-			<> nl
-	genline (u, LogEntry Unknown v) =
-		buildUUID u <> sp <> builder v <> nl
-	sp = charUtf8 ' '
-	nl = charUtf8 '\n'
+        genline (u, LogEntry c@(VectorClock {}) v) =
+                buildUUID u <> sp <> builder v <> sp
+                        <> byteString "timestamp="
+                        <> buildVectorClock c
+                        <> nl
+        genline (u, LogEntry Unknown v) =
+                buildUUID u <> sp <> builder v <> nl
+        sp = charUtf8 ' '
+        nl = charUtf8 '\n'
 
 parseLogOld :: A.Parser a -> L.ByteString -> Log a
 parseLogOld = parseLogOldWithUUID . const
@@ -74,18 +74,18 @@ parseLogOldWithUUID parser = parseMapLogWith (logParserOld parser)
 
 logParserOld :: (UUID -> A.Parser a) -> A.Parser (Log a)
 logParserOld parser = mapLogParser' $ do
-	u <- toUUID <$> A8.takeWhile1 (/= ' ')
-	(dl, ts) <- accumval D.empty
-	v <- either fail return $ A.parseOnly (parser u <* A.endOfInput)
-		(S.intercalate " " $ D.toList dl)
-	return (u, LogEntry ts v)
+        u <- toUUID <$> A8.takeWhile1 (/= ' ')
+        (dl, ts) <- accumval D.empty
+        v <- either fail return $ A.parseOnly (parser u <* A.endOfInput)
+                (S.intercalate " " $ D.toList dl)
+        return (u, LogEntry ts v)
   where
-	accumval dl =
-		((dl,) <$> parsetimestamp)
-		<|> (A8.char ' ' *> (A8.takeWhile (/= ' ')) >>= accumval . D.snoc dl)
-	parsetimestamp = 
-		(A8.string " timestamp=" *> vectorClockParser <* A.endOfInput)
-		<|> (const Unknown <$> A.endOfInput)
+        accumval dl =
+                ((dl,) <$> parsetimestamp)
+                <|> (A8.char ' ' *> (A8.takeWhile (/= ' ')) >>= accumval . D.snoc dl)
+        parsetimestamp = 
+                (A8.string " timestamp=" *> vectorClockParser <* A.endOfInput)
+                <|> (const Unknown <$> A.endOfInput)
 
 buildLogNew :: (v -> Builder) -> Log v -> Builder
 buildLogNew = buildMapLog buildUUID

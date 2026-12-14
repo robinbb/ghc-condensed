@@ -72,7 +72,7 @@ main = do
       title     = useDefault  "Haskell code" id        [ f | Input f   <- good ]
       ioWrapper = useDefaults (ttyInteract  outFile (guessLiterate lhs ""))
                               (fileInteract outFile annFile)   
-			      [(f, guessLiterate lhs f) | Input f <- good]
+                              [(f, guessLiterate lhs f) | Input f <- good]
   when (not (null bad)) $
        errorOut ("Unrecognised option(s): "++unwords bad++"\n"++usage prog)
   when (Help `elem` good)        $ writeResult [] (usage prog)

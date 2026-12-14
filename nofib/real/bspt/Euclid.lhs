@@ -4,11 +4,11 @@
 	functions relating to Euclidean Geometry
 
 
->	(	Point(..),Halfspace(..),Line,
-> 		Face(..),mkFace,getSegment,getMyLine,
->		Faces,Segment,eqn,solve,space,
->		convert,invert,triangleArea,
-> 		mkPoint,mkPolygon,drawSegment)
+>       (       Point(..),Halfspace(..),Line,
+>               Face(..),mkFace,getSegment,getMyLine,
+>               Faces,Segment,eqn,solve,space,
+>               convert,invert,triangleArea,
+>               mkPoint,mkPolygon,drawSegment)
 
 > where
 > import Data.Eq ((==))
@@ -77,9 +77,9 @@
 
 > space :: Line -> Point -> Halfspace
 > space line pt = if zerO val then Coin else
->		  if positive val then Fore
->		  else Rear
->			where val = eqn line pt
+>                 if positive val then Fore
+>                 else Rear
+>                       where val = eqn line pt
 
 	eqn produces the dot product value of a point in a line equation.
 
@@ -97,7 +97,7 @@
 > convert :: Point -> Point -> Line
 > convert (Pt x1 y1) (Pt x2 y2) = Ln (diffy) (-diffx) (diffx*y1-diffy*x1)
 >                                 where
->					dy=y2-y1
+>                                       dy=y2-y1
 >                                       dx=x2-x1
 >                                       (diffx,diffy) = ratio dx dy
 
@@ -115,16 +115,16 @@
 
 > solve :: Line -> Line -> Point
 > solve (Ln a b c) (Ln d e f) | zerO ((a*e)-(b*d)) = (Pt 0 0)
-> 			    | not (zerO a) 	= solveAux (Ln a b (-c)) (Ln d e (-f))
-> 			    | otherwise 	= solveAux (Ln d e (-f)) (Ln a b (-c))
+>                           | not (zerO a)      = solveAux (Ln a b (-c)) (Ln d e (-f))
+>                           | otherwise         = solveAux (Ln d e (-f)) (Ln a b (-c))
 
 > solveAux :: Line -> Line -> Point
 > solveAux (Ln a b c) (Ln 0 e f) = (Pt x y)
-> 					where y = f/e
-> 					      x = (c-b*y)/a
+>                                       where y = f/e
+>                                             x = (c-b*y)/a
 
 > solveAux (Ln a b c) (Ln d e f) = solveAux (Ln a b c) (Ln 0 (e-b*g) (f-c*g))
->					where g = d/a	
+>                                       where g = d/a   
 
 
 	triangleArea computes the area of a triangle defined by three
@@ -132,10 +132,10 @@
 	
 > triangleArea :: [Point] -> Numb
 > triangleArea [p1,p2,p3] = abs ((1/2) * (x1*y2-y1*x2))
->				where
->				(Pt x1 y1) = minus p2
->				(Pt x2 y2) = minus p3
->				minus x = minusPoint p1 x
+>                               where
+>                               (Pt x1 y1) = minus p2
+>                               (Pt x2 y2) = minus p3
+>                               minus x = minusPoint p1 x
 > triangleArea _ = error "triangleArea: unexpected argument"
 	
 	minusPoint performs vector subtraction
@@ -154,7 +154,7 @@
 > mkPoint :: String -> Point
 > mkPoint l = if and (map isDigit (a++b)) then
 >                  Pt (fromIntegral (numval a-mouseDispx))
-> 				(fromIntegral (numval b-mouseDispy))
+>                               (fromIntegral (numval b-mouseDispy))
 >                 else (Pt 0 0) -- Null Point
 >                                         where
 >                                         (a,b)= splitAt_YORK gap l
@@ -168,7 +168,7 @@
 > mkPolygon :: [Point] -> Faces
 > mkPolygon [] = []
 > mkPolygon (a:l) = map2 f (a:l) (l++[a])
->			where f x y = mkFace (x,y)
+>                       where f x y = mkFace (x,y)
 
 
 

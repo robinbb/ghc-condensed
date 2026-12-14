@@ -31,7 +31,7 @@ Library
                    , bytestring
                    , hourglass >= 0.2.6
                    , asn1-types >= 0.3.0 && < 0.4
-  ghc-options:       -Wall -Wtabs
+  ghc-options:       -Wall
   Default-Language:  Haskell2010
 
 Test-Suite tests-asn1-encoding

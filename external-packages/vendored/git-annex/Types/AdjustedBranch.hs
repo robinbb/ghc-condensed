@@ -14,68 +14,68 @@ import Data.Eq (Eq)
 import Text.Show (Show)
 
 data Adjustment
-	= LinkAdjustment LinkAdjustment
-	| PresenceAdjustment PresenceAdjustment (Maybe LinkAdjustment)
-	| LockUnlockPresentAdjustment LockUnlockPresentAdjustment
-	| WantedAdjustment WantedAdjustment (Maybe LinkAdjustment)
-	deriving (Show, Eq)
+        = LinkAdjustment LinkAdjustment
+        | PresenceAdjustment PresenceAdjustment (Maybe LinkAdjustment)
+        | LockUnlockPresentAdjustment LockUnlockPresentAdjustment
+        | WantedAdjustment WantedAdjustment (Maybe LinkAdjustment)
+        deriving (Show, Eq)
 
 data LinkAdjustment
-	= UnlockAdjustment
-	| LockAdjustment
-	| FixAdjustment
-	| UnFixAdjustment
-	deriving (Show, Eq)
+        = UnlockAdjustment
+        | LockAdjustment
+        | FixAdjustment
+        | UnFixAdjustment
+        deriving (Show, Eq)
 
 data PresenceAdjustment
-	= HideMissingAdjustment
-	| ShowMissingAdjustment
-	deriving (Show, Eq)
+        = HideMissingAdjustment
+        | ShowMissingAdjustment
+        deriving (Show, Eq)
 
 data LockUnlockPresentAdjustment
-	= UnlockPresentAdjustment
-	| LockPresentAdjustment
-	deriving (Show, Eq)
+        = UnlockPresentAdjustment
+        | LockPresentAdjustment
+        deriving (Show, Eq)
 
 data WantedAdjustment
-	= HideUnwantedAdjustment
-	| ShowUnwantedAdjustment
-	deriving (Show, Eq)
+        = HideUnwantedAdjustment
+        | ShowUnwantedAdjustment
+        deriving (Show, Eq)
 
 -- Adjustments have to be able to be reversed, so that commits made to the
 -- adjusted branch can be reversed to the commit that would have been made
 -- without the adjustment and applied to the original branch.
 class ReversableAdjustment t where
-	reverseAdjustment :: t -> t
+        reverseAdjustment :: t -> t
 
 instance ReversableAdjustment Adjustment where
-	reverseAdjustment (LinkAdjustment l) = 
-		LinkAdjustment (reverseAdjustment l)
-	reverseAdjustment (PresenceAdjustment p ml) =
-		PresenceAdjustment (reverseAdjustment p) (fmap reverseAdjustment ml)
-	reverseAdjustment (LockUnlockPresentAdjustment l) =
-		LockUnlockPresentAdjustment (reverseAdjustment l)
-	reverseAdjustment (WantedAdjustment l ml) = 
-		WantedAdjustment (reverseAdjustment l) (fmap reverseAdjustment ml)
+        reverseAdjustment (LinkAdjustment l) = 
+                LinkAdjustment (reverseAdjustment l)
+        reverseAdjustment (PresenceAdjustment p ml) =
+                PresenceAdjustment (reverseAdjustment p) (fmap reverseAdjustment ml)
+        reverseAdjustment (LockUnlockPresentAdjustment l) =
+                LockUnlockPresentAdjustment (reverseAdjustment l)
+        reverseAdjustment (WantedAdjustment l ml) = 
+                WantedAdjustment (reverseAdjustment l) (fmap reverseAdjustment ml)
 
 instance ReversableAdjustment LinkAdjustment where
-	reverseAdjustment UnlockAdjustment = LockAdjustment
-	-- Keep the file locked intentionally when reversing LockAdjustment.
-	reverseAdjustment LockAdjustment = LockAdjustment
-	reverseAdjustment FixAdjustment = UnFixAdjustment
-	reverseAdjustment UnFixAdjustment = FixAdjustment
+        reverseAdjustment UnlockAdjustment = LockAdjustment
+        -- Keep the file locked intentionally when reversing LockAdjustment.
+        reverseAdjustment LockAdjustment = LockAdjustment
+        reverseAdjustment FixAdjustment = UnFixAdjustment
+        reverseAdjustment UnFixAdjustment = FixAdjustment
 
 instance ReversableAdjustment PresenceAdjustment where
-	reverseAdjustment HideMissingAdjustment = ShowMissingAdjustment
-	reverseAdjustment ShowMissingAdjustment = HideMissingAdjustment
+        reverseAdjustment HideMissingAdjustment = ShowMissingAdjustment
+        reverseAdjustment ShowMissingAdjustment = HideMissingAdjustment
 
 instance ReversableAdjustment LockUnlockPresentAdjustment where
-	reverseAdjustment UnlockPresentAdjustment = LockPresentAdjustment
-	reverseAdjustment LockPresentAdjustment = UnlockPresentAdjustment
+        reverseAdjustment UnlockPresentAdjustment = LockPresentAdjustment
+        reverseAdjustment LockPresentAdjustment = UnlockPresentAdjustment
 
 instance ReversableAdjustment WantedAdjustment where
-	reverseAdjustment HideUnwantedAdjustment = ShowUnwantedAdjustment
-	reverseAdjustment ShowUnwantedAdjustment = HideUnwantedAdjustment
+        reverseAdjustment HideUnwantedAdjustment = ShowUnwantedAdjustment
+        reverseAdjustment ShowUnwantedAdjustment = HideUnwantedAdjustment
 
 adjustmentHidesFiles :: Adjustment -> Bool
 adjustmentHidesFiles (PresenceAdjustment HideMissingAdjustment _) = True

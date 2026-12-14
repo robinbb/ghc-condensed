@@ -6,8 +6,8 @@
  -}
 
 module Command (
-	module Command,
-	module ReExported
+        module Command,
+        module ReExported
 ) where
 
 import Data.Bool (Bool(False, True))
@@ -39,8 +39,8 @@ import Remote.List
 {- Generates a normal Command -}
 command :: String -> CommandSection -> String -> CmdParamsDesc -> (CmdParamsDesc -> CommandParser) -> Command
 command name section desc paramdesc mkparser =
-	Command commonChecks False False name paramdesc 
-		section desc (mkparser paramdesc) mempty [] Nothing
+        Command commonChecks False False name paramdesc 
+                section desc (mkparser paramdesc) mempty [] Nothing
 
 {- Simple option parser that takes all non-option params as-is. -}
 withParams :: (CmdParams -> v) -> CmdParamsDesc -> Parser v
@@ -48,18 +48,18 @@ withParams mkseek paramdesc = mkseek <$> cmdParams paramdesc
 
 withParams' :: (CmdParams -> v) -> Mod ArgumentFields String -> String -> Parser v
 withParams' mkseek completers paramdesc = mkseek
-	<$> cmdParamsWithCompleter paramdesc completers
+        <$> cmdParamsWithCompleter paramdesc completers
 
 {- Uses the supplied option parser, which yields a deferred parse,
  - and calls finishParse on the result before passing it to the
  - CommandSeek constructor. -}
 (<--<) :: DeferredParseClass a
-	=> (a -> CommandSeek) 
-	-> (CmdParamsDesc -> Parser a)
-	-> CmdParamsDesc
-	-> Parser CommandSeek
+        => (a -> CommandSeek) 
+        -> (CmdParamsDesc -> Parser a)
+        -> CmdParamsDesc
+        -> Parser CommandSeek
 (<--<) mkseek optparser paramsdesc = 
-	(mkseek <=< finishParse) <$> optparser paramsdesc
+        (mkseek <=< finishParse) <$> optparser paramsdesc
 
 {- Indicates that a command doesn't need to commit any changes to
  - the git-annex branch. -}
@@ -87,13 +87,13 @@ withAnnexOptions os c = c { cmdannexoptions = cmdannexoptions c ++ concat os }
 {- For start stage to indicate what will be done. -}
 starting:: MkActionItem actionitem => String -> actionitem -> SeekInput -> CommandPerform -> CommandStart
 starting msg ai si a = next
-	(StartMessage msg (mkActionItem ai) si, a)
+        (StartMessage msg (mkActionItem ai) si, a)
 
 {- Use when noMessages was used but the command is going to output
  - usual messages after all. -}
 startingUsualMessages :: MkActionItem t => String -> t -> SeekInput -> CommandPerform -> CommandStart
 startingUsualMessages msg t si a = next 
-	(StartUsualMessages msg (mkActionItem t) si, a)
+        (StartUsualMessages msg (mkActionItem t) si, a)
 
 {- When no message should be displayed at start/end, but messages can still 
  - be displayed when using eg includeCommandAction. -}
@@ -128,9 +128,9 @@ skipWhenDryRun (DryRun True) _ = next $ return True
 checkFailedTransferDirection :: ActionItem -> Direction -> Annex (Maybe a) -> Annex (Maybe a)
 checkFailedTransferDirection ai d = stopUnless (pure check)
   where
-	check = case actionItemTransferDirection ai of
-		Nothing -> True
-		Just d' -> d' == d
+        check = case actionItemTransferDirection ai of
+                Nothing -> True
+                Just d' -> d' == d
 
 commonChecks :: [CommandCheck]
 commonChecks = [repoExists]
@@ -143,20 +143,20 @@ notBareRepo = addCheck CheckNotBareRepo checkNotBareRepo
 
 checkNotBareRepo :: Annex ()
 checkNotBareRepo = whenM (fromRepo Git.repoIsLocalBare) $
-	giveup "You cannot run this command in a bare repository."
+        giveup "You cannot run this command in a bare repository."
 
 noDaemonRunning :: Command -> Command
 noDaemonRunning = addCheck NoDaemonRunning $ whenM (isJust <$> daemonpid) $
-	giveup "You cannot run this command while git-annex watch or git-annex assistant is running."
+        giveup "You cannot run this command while git-annex watch or git-annex assistant is running."
   where
-	daemonpid = liftIO . checkDaemon =<< fromRepo gitAnnexPidFile
+        daemonpid = liftIO . checkDaemon =<< fromRepo gitAnnexPidFile
 
 dontCheck :: CommandCheck -> Command -> Command
 dontCheck check cmd = mutateCheck cmd $ \c -> filter (/= check) c
 
 addCheck :: CommandCheckId -> Annex () -> Command -> Command
 addCheck cid check cmd = mutateCheck cmd $ \c ->
-	CommandCheck cid check : c
+        CommandCheck cid check : c
 
 mutateCheck :: Command -> ([CommandCheck] -> [CommandCheck]) -> Command
 mutateCheck cmd@(Command { cmdcheck = c }) a = cmd { cmdcheck = a c }

@@ -8,14 +8,14 @@
 {-# LANGUAGE CPP #-}
 
 module Utility.LockPool.LockHandle (
-	LockHandle(..),
-	FileLockOps(..),
-	dropLock,
+        LockHandle(..),
+        FileLockOps(..),
+        dropLock,
 #ifndef mingw32_HOST_OS
-	checkSaneLock,
+        checkSaneLock,
 #endif
-	makeLockHandle,
-	tryMakeLockHandle,
+        makeLockHandle,
+        tryMakeLockHandle,
 ) where
 
 import Control.Monad ((>>=), (>>))
@@ -37,11 +37,11 @@ import Control.Monad.IO.Class (liftIO, MonadIO)
 data LockHandle = LockHandle P.LockHandle FileLockOps
 
 data FileLockOps = FileLockOps
-	{ fDropLock :: IO ()
+        { fDropLock :: IO ()
 #ifndef mingw32_HOST_OS
-	, fCheckSaneLock :: LockFile -> IO Bool
+        , fCheckSaneLock :: LockFile -> IO Bool
 #endif
-	}
+        }
 
 dropLock :: LockHandle -> IO ()
 dropLock (LockHandle ph _) = P.releaseLock ph
@@ -55,45 +55,45 @@ checkSaneLock lockfile (LockHandle _ flo) = fCheckSaneLock flo lockfile
 -- lock. If taking the file lock fails for any reason, take care to
 -- release the lock in the lock pool.
 makeLockHandle
-	:: (MonadIO m, MonadMask m)
-	=> P.LockPool
-	-> LockFile
-	-> (P.LockPool -> LockFile -> STM (P.LockHandle, P.FirstLock))
-	-> (LockFile -> P.FirstLock -> m (FileLockOps, t))
-	-> m (LockHandle, t)
+        :: (MonadIO m, MonadMask m)
+        => P.LockPool
+        -> LockFile
+        -> (P.LockPool -> LockFile -> STM (P.LockHandle, P.FirstLock))
+        -> (LockFile -> P.FirstLock -> m (FileLockOps, t))
+        -> m (LockHandle, t)
 makeLockHandle pool file pa fa = bracketOnError setup cleanup go
   where
-	setup = debugLocks $ liftIO $ atomically (pa pool file)
-	cleanup (ph, _) = debugLocks $ liftIO $ P.releaseLock ph
-	go (ph, firstlock) = do
-		(flo, t) <- fa file firstlock
-		h <- liftIO $ mkLockHandle ph flo
-		return (h, t)
+        setup = debugLocks $ liftIO $ atomically (pa pool file)
+        cleanup (ph, _) = debugLocks $ liftIO $ P.releaseLock ph
+        go (ph, firstlock) = do
+                (flo, t) <- fa file firstlock
+                h <- liftIO $ mkLockHandle ph flo
+                return (h, t)
 
 tryMakeLockHandle
-	:: (MonadIO m, MonadMask m)
-	=> P.LockPool
-	-> LockFile
-	-> (P.LockPool -> LockFile -> STM (Maybe (P.LockHandle, P.FirstLock)))
-	-> (LockFile -> P.FirstLock -> m (Maybe (FileLockOps, t)))
-	-> m (Maybe (LockHandle, t))
+        :: (MonadIO m, MonadMask m)
+        => P.LockPool
+        -> LockFile
+        -> (P.LockPool -> LockFile -> STM (Maybe (P.LockHandle, P.FirstLock)))
+        -> (LockFile -> P.FirstLock -> m (Maybe (FileLockOps, t)))
+        -> m (Maybe (LockHandle, t))
 tryMakeLockHandle pool file pa fa = bracketOnError setup cleanup go
   where
-	setup = liftIO $ atomically (pa pool file)
-	cleanup Nothing = return ()
-	cleanup (Just (ph, _)) = liftIO $ P.releaseLock ph
-	go Nothing = return Nothing
-	go (Just (ph, firstlock)) = do
-		mfo <- fa file firstlock
-		case mfo of
-			Nothing -> do
-				liftIO $ cleanup (Just (ph, firstlock))
-				return Nothing
-			Just (fo, t) -> do
-				h <- liftIO $ mkLockHandle ph fo
-				return (Just (h, t))
+        setup = liftIO $ atomically (pa pool file)
+        cleanup Nothing = return ()
+        cleanup (Just (ph, _)) = liftIO $ P.releaseLock ph
+        go Nothing = return Nothing
+        go (Just (ph, firstlock)) = do
+                mfo <- fa file firstlock
+                case mfo of
+                        Nothing -> do
+                                liftIO $ cleanup (Just (ph, firstlock))
+                                return Nothing
+                        Just (fo, t) -> do
+                                h <- liftIO $ mkLockHandle ph fo
+                                return (Just (h, t))
 
 mkLockHandle :: P.LockHandle -> FileLockOps -> IO LockHandle
 mkLockHandle ph fo = do
-	atomically $ P.registerCloseLockFile ph (fDropLock fo)
-	return $ LockHandle ph fo
+        atomically $ P.registerCloseLockFile ph (fDropLock fo)
+        return $ LockHandle ph fo

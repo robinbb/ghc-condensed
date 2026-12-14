@@ -54,39 +54,39 @@ encryptedRemoteCostAdj = 50
 insertCostAfter :: [Cost] -> Int -> [Cost]
 insertCostAfter [] _ = []
 insertCostAfter l pos
-	| pos < 0 = costBetween 0 (l !! 0) : l
-	| nextpos > maxpos = l ++ [1 + l !! maxpos]
-	| item == nextitem = case insertCostAfter lastsegment 0 of
-		(_dup:new:l') -> firstsegment ++ [costBetween item new, new] ++ l'
-		_ -> error "insertCostAfter internal error"
-	| otherwise =
-		firstsegment ++ [costBetween item nextitem ] ++ lastsegment
+        | pos < 0 = costBetween 0 (l !! 0) : l
+        | nextpos > maxpos = l ++ [1 + l !! maxpos]
+        | item == nextitem = case insertCostAfter lastsegment 0 of
+                (_dup:new:l') -> firstsegment ++ [costBetween item new, new] ++ l'
+                _ -> error "insertCostAfter internal error"
+        | otherwise =
+                firstsegment ++ [costBetween item nextitem ] ++ lastsegment
   where
-	nextpos = pos + 1
-	maxpos = length l - 1
-	
-	item = l !! pos
-	nextitem = l !! nextpos
-		
-	(firstsegment, lastsegment) = splitAt (pos + 1) l
+        nextpos = pos + 1
+        maxpos = length l - 1
+        
+        item = l !! pos
+        nextitem = l !! nextpos
+                
+        (firstsegment, lastsegment) = splitAt (pos + 1) l
 
 costBetween :: Cost -> Cost -> Cost
 costBetween x y
-	| x == y = x
-	| x > y = -- avoid fractions unless needed
-		let mid = y + (x - y) / 2
-		    mid' = fromIntegral (floor mid :: Int)
-		in if mid' > y then mid' else mid
-	| otherwise = costBetween y x
+        | x == y = x
+        | x > y = -- avoid fractions unless needed
+                let mid = y + (x - y) / 2
+                    mid' = fromIntegral (floor mid :: Int)
+                in if mid' > y then mid' else mid
+        | otherwise = costBetween y x
 
 {- Make sure the remote cost numbers work out. -}
 prop_cost_sane :: Bool
 prop_cost_sane = False `notElem`
-	[ expensiveRemoteCost > 0
-	, cheapRemoteCost < nearlyCheapRemoteCost
-	, nearlyCheapRemoteCost < semiExpensiveRemoteCost
-	, semiExpensiveRemoteCost < expensiveRemoteCost
-	, cheapRemoteCost + encryptedRemoteCostAdj > nearlyCheapRemoteCost
-	, nearlyCheapRemoteCost + encryptedRemoteCostAdj < semiExpensiveRemoteCost
-	, nearlyCheapRemoteCost + encryptedRemoteCostAdj < expensiveRemoteCost
-	]
+        [ expensiveRemoteCost > 0
+        , cheapRemoteCost < nearlyCheapRemoteCost
+        , nearlyCheapRemoteCost < semiExpensiveRemoteCost
+        , semiExpensiveRemoteCost < expensiveRemoteCost
+        , cheapRemoteCost + encryptedRemoteCostAdj > nearlyCheapRemoteCost
+        , nearlyCheapRemoteCost + encryptedRemoteCostAdj < semiExpensiveRemoteCost
+        , nearlyCheapRemoteCost + encryptedRemoteCostAdj < expensiveRemoteCost
+        ]

@@ -59,7 +59,7 @@ collect _ [] = []
 collect n xs = take n xs : collect n (drop n xs)
 
 size :: Integer -> Int
-size n = (length (show n) * 47) `div` 100	-- log_128 10 = 0.4745
+size n = (length (show n) * 47) `div` 100       -- log_128 10 = 0.4745
 
 
 ------- Constructing keys -------------------------
@@ -68,7 +68,7 @@ makeKeys :: Integer -> Integer -> (Integer, Integer, Integer)
 makeKeys r s = (p*q, d, invert ((p-1)*(q-1)) d)
    where   p = nextPrime r
            q = nextPrime s
-	   d = nextPrime (p+q+1)
+           d = nextPrime (p+q+1)
 
 nextPrime :: Integer -> Integer
 nextPrime a = maybe (error "head: empty list") NE.head (NE.nonEmpty (filter prime [odd,odd+2..]))
@@ -89,7 +89,7 @@ iter g v h w = iter h w (g `mod` h) (v - (g `div` h)*w)
 power :: Integer -> Integer -> Integer -> Integer
 power 0 _ _          = 1
 power n m x | even n = sqr (power (n `div` 2) m x) `mod` m
-	    | True   = (x * power (n-1) m x) `mod` m
+            | True   = (x * power (n-1) m x) `mod` m
 
 sqr :: Integer -> Integer
 sqr x = x * x

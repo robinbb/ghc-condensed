@@ -59,5 +59,5 @@ nextSize (Wheel s ns) p =
               n' <- [n+o], n'`mod`p > 0]
 
 main = forM_ [1..100] $ const $ do
-	[arg] <- getArgs
-	print (prime (read arg))
+        [arg] <- getArgs
+        print (prime (read arg))

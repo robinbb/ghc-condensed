@@ -40,9 +40,9 @@ import Control.Exception
 -- @node Datatypes, Main fct, Imports
 -- @section Datatypes
 
-data	DIRS = RIGHT | DOWN | DOWNLEFT | UPLEFT
-	     | LEFT  | UP   | UPRIGHT  | DOWNRIGHT
-	     deriving (Show,Eq)
+data    DIRS = RIGHT | DOWN | DOWNLEFT | UPLEFT
+             | LEFT  | UP   | UPRIGHT  | DOWNRIGHT
+             deriving (Show,Eq)
 
 instance NFData DIRS
 
@@ -54,10 +54,10 @@ main = do
         grid <- mk_grid n           -- build a grid of the given size
         evaluate (rnf grid)
         let
-    	 r    = grid
-    	 d    = transpose grid
-    	 dl   = diagonals grid
-    	 ul   = diagonals (reverse grid)
+         r    = grid
+         d    = transpose grid
+         dl   = diagonals grid
+         ul   = diagonals (reverse grid)
 
          locate word grid = myfilter (any (contains word)) grid
 
@@ -90,7 +90,7 @@ main = do
                          res
          -}
 
-       	putStrLn res_str -- "done"
+        putStrLn res_str -- "done"
 
 myParList [] = ()
 myParList (x:xs) = x `par` myParList xs
@@ -101,10 +101,10 @@ myParList (x:xs) = x `par` myParList xs
 -- plain seq fct on a slightly weird list
 myfilter f [] = []
 myfilter f ((g,d):gds) = -- rest `par`
-		          (if cond then d : rest
-		     	           else rest)
-		     	  where cond = f g
-			        rest = myfilter f gds
+                          (if cond then d : rest
+                                   else rest)
+                          where cond = f g
+                                rest = myfilter f gds
 
 diagonals [r] = map (:[]) r
 diagonals (r:rs) = zipinit r ([]:diagonals rs)
@@ -148,13 +148,13 @@ mk_grid :: Int -> IO [[Char]]
 mk_grid size = do
                  let
                    g = mkStdGen 1701 -- deterministic input via fixed seed val
-	           cs :: [Char]
+                   cs :: [Char]
                    cs = filter isUpper (randoms g)
                    grid = mk_grid' size size cs []
                    mk_grid' 0 _ _ res = res
                    mk_grid' m n l res = mk_grid' (m-1) n l (l1:res)
                                         where (l1, l2) = splitAt n l
-	         return grid
+                 return grid
 
 -- show_grid :: [[Char]] -> String
 -- show_grid xss = foldl "" (\ s xs -> s ++ (foldl "" (\ x c -> (x ++ " " ++ [c]) xs)) ++ "\n") xss

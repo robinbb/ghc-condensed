@@ -15,17 +15,17 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 module Git.FilePath (
-	TopFilePath,
-	BranchFilePath(..),
-	descBranchFilePath,
-	getTopFilePath,
-	fromTopFilePath,
-	toTopFilePath,
-	asTopFilePath,
-	InternalGitPath,
-	toInternalGitPath,
-	fromInternalGitPath,
-	absoluteGitPath
+        TopFilePath,
+        BranchFilePath(..),
+        descBranchFilePath,
+        getTopFilePath,
+        fromTopFilePath,
+        toTopFilePath,
+        asTopFilePath,
+        InternalGitPath,
+        toInternalGitPath,
+        fromInternalGitPath,
+        absoluteGitPath
 ) where
 
 import Data.String (fromString)
@@ -45,18 +45,18 @@ import Control.DeepSeq
 
 {- A path relative to the top of the git repository. -}
 newtype TopFilePath = TopFilePath { getTopFilePath :: OsPath }
-	deriving (Show, Eq, Ord, Generic)
+        deriving (Show, Eq, Ord, Generic)
 
 instance NFData TopFilePath
 
 {- A file in a branch or other treeish. -}
 data BranchFilePath = BranchFilePath Ref TopFilePath
-	deriving (Show, Eq, Ord)
+        deriving (Show, Eq, Ord)
  
 {- Git uses the branch:file form to refer to a BranchFilePath -}
 descBranchFilePath :: BranchFilePath -> StringContainingQuotedPath
 descBranchFilePath (BranchFilePath b f) =
-	UnquotedByteString (fromRef' b) <> ":" <> QuotedPath (getTopFilePath f)
+        UnquotedByteString (fromRef' b) <> ":" <> QuotedPath (getTopFilePath f)
 
 {- Path to a TopFilePath, within the provided git repo. -}
 fromTopFilePath :: TopFilePath -> Git.Repo -> OsPath

@@ -850,7 +850,7 @@ happyReduction_55 happy_x_1
          =  case happyOutTok happy_x_1 of { (T _ (StringT happy_var_1)) ->
         happyIn30
                  (foldr (:%%) Eps
-					    (map (Ch . charSetSingleton) happy_var_1)
+                                            (map (Ch . charSetSingleton) happy_var_1)
         ); _ -> notHappyAtAll}
 
 happyReduce_56 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
@@ -945,8 +945,8 @@ happyReduction_65 (_ `HappyStk`
          = happyThen ((let { !(happy_var_1) = happyOutTok happy_x_1 } in 
         case happyOut33 happy_x_3 of { (HappyWrap33 happy_var_3) -> 
         ( do { dot <- lookupSMac (tokPosn happy_var_1, ".");
-		      	        return (dot `charSetMinus`
-			      		  foldr charSetUnion emptyCharSet happy_var_3) })})
+                                return (dot `charSetMinus`
+                                          foldr charSetUnion emptyCharSet happy_var_3) })})
         ) (\r -> happyReturn (happyIn32 r))
 
 happyReduce_66 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
@@ -957,7 +957,7 @@ happyReduction_66 (happy_x_2 `HappyStk`
          = happyThen ((let { !(happy_var_1) = happyOutTok happy_x_1 } in 
         case happyOut32 happy_x_2 of { (HappyWrap32 happy_var_2) -> 
         ( do { dot <- lookupSMac (tokPosn happy_var_1, ".");
-		      	        return (dot `charSetMinus` happy_var_2) })})
+                                return (dot `charSetMinus` happy_var_2) })})
         ) (\r -> happyReturn (happyIn32 r))
 
 happyReduce_67 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
@@ -1085,9 +1085,9 @@ repeat_rng :: Int -> Maybe (Maybe Int) -> (RExp->RExp)
 repeat_rng n (Nothing) re = foldr (:%%) Eps (replicate n re)
 repeat_rng n (Just Nothing) re = foldr (:%%) (Star re) (replicate n re)
 repeat_rng n (Just (Just m)) re = intl :%% rst
-	where
-	intl = repeat_rng n Nothing re
-	rst = foldr (\re re'->Ques(re :%% re')) Eps (replicate (m-n) re)
+        where
+        intl = repeat_rng n Nothing re
+        rst = foldr (\re re'->Ques(re :%% re')) Eps (replicate (m-n) re)
 
 replaceCodes codes rectx = rectx{ reCtxStartCodes = codes }
 

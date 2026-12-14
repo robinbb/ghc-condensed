@@ -27,7 +27,7 @@ newtype SshHost = SshHost String
 -- actually legal hostnames is quite complicated.
 mkSshHost :: String -> Either String SshHost
 mkSshHost h@('-':_) = Left $
-	"rejecting ssh hostname that starts with '-' : " ++ h
+        "rejecting ssh hostname that starts with '-' : " ++ h
 mkSshHost h = Right (SshHost h)
 
 fromSshHost :: SshHost -> String

@@ -5,9 +5,9 @@
 
 
 
->	(	mapcat,map2,mappair,seQuence,
-> 		middle,mkset,between,pair,--UNUSED: pairUp,curry,
-> 		{-const,-}const3,splitAt_YORK,numval,toNum,all_YORK)
+>       (       mapcat,map2,mappair,seQuence,
+>               middle,mkset,between,pair,--UNUSED: pairUp,curry,
+>               {-const,-}const3,splitAt_YORK,numval,toNum,all_YORK)
 
 > where
 

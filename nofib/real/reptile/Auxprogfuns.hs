@@ -36,8 +36,8 @@ concmap3 _ _      _       _     = []
 --CR numeric literals here not acceptable - needs abstraction
 display :: [(a, [[Int]])] -> [Char]
 display slist = concmap3 place [624,624,624,624,724,724,724,724]
-			      [676,776,876,976,676,776,876,976]
-				       (map snd slist)
+                              [676,776,876,976,676,776,876,976]
+                                       (map snd slist)
 
 -- These codings are used for the eight pictures,
 -- for the program state,
@@ -69,17 +69,17 @@ between n1 n2 n = (n1 <= n && n2 >= n) || (n1 >= n && n2 <= n)
 --CR k1 redefined to avoid explicit use of norm
 online :: [Int] -> Int -> Int -> Bool
 online [x0,y0,x1,y1] xp yp =
-	if y0 == y1 then between x0 x1 xp && abs (y0 - yp) < pixdist
-	else if x0 == x1 then between y0 y1 yp && abs (x0 - xp) < pixdist
+        if y0 == y1 then between x0 x1 xp && abs (y0 - yp) < pixdist
+        else if x0 == x1 then between y0 y1 yp && abs (x0 - xp) < pixdist
         else b2 <= a2 + c2 && c2 <= a2 + b2 && intval (rmin dx dy) < pixdist
         where
-	k1 = rdiv (torat (x0 - x1)) (torat (y0 - y1))
-	k0 = rsub (torat x0) (rmul k1 (torat y0))
-	xp' = radd k0 (rmul k1 (torat yp))
-	yp' = rdiv (rsub (torat xp)  k0) k1
-	a2 = square (diff x0 x1) + square (diff y0 y1)
-	b2 = square (diff x1 xp) + square (diff y1 yp)
-	c2 = square (diff x0 xp) + square (diff y0 yp)
+        k1 = rdiv (torat (x0 - x1)) (torat (y0 - y1))
+        k0 = rsub (torat x0) (rmul k1 (torat y0))
+        xp' = radd k0 (rmul k1 (torat yp))
+        yp' = rdiv (rsub (torat xp)  k0) k1
+        a2 = square (diff x0 x1) + square (diff y0 y1)
+        b2 = square (diff x1 xp) + square (diff y1 yp)
+        c2 = square (diff x0 xp) + square (diff y0 yp)
         dx = rabs (rsub (torat xp) xp')
         dy = rabs (rsub (torat yp) yp')
 online _ _ _ = error "online: unexpected arguments"
@@ -166,10 +166,10 @@ symcircs n = concat (zipWith circ6 (sympat n) (reverse (sympat n)))
 -- for the deficiencies of the cursor, and to fit into the grid
 cs :: [Int] -> ([Char], [Int])
 cs [x0,y0,x1,y1] =
-	(line [x0,y0,x1,y1] ++ circles0 ++ circles1, ids0++ids1)
-	where
-	(circles0,ids0) = circsym x0 y0
-	(circles1,ids1) = circsym x1 y1
+        (line [x0,y0,x1,y1] ++ circles0 ++ circles1, ids0++ids1)
+        where
+        (circles0,ids0) = circsym x0 y0
+        (circles1,ids1) = circsym x1 y1
 cs _ = error "cs: unexpected argument"
 
 decirc :: Int -> [Char]

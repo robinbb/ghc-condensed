@@ -81,7 +81,7 @@ maBaseAnns
       ("True",   HPoint One)
      ]
      where
-	strictUnaryFunc
+        strictUnaryFunc
            = HPoint (Rep (RepTwo
                       (Min1Max0 1 [MkFrel [One]]
                                   [MkFrel [Zero]])))
@@ -136,7 +136,7 @@ maStrictAn table flagsInit fileName
               else ""
 
          -- call the parser (never returns if cannot parse)
-	 (dar, (tds, expr)) = paParse fileName
+         (dar, (tds, expr)) = paParse fileName
 
          (progAfterLL, pseudoParams)
             = llMain builtInNames expr doPretty
@@ -149,7 +149,7 @@ maStrictAn table flagsInit fileName
             = f (tcCheck maBaseTypes ([1],[0]) prog)
          f (_, (Fail _))
             = panic "maStrictAn: Typecheck failed -- cannot proceed."
-	 f (words, Ok (rootTree, fullEnv))
+         f (words, Ok (rootTree, fullEnv))
             = (words, rootTree, fullEnv)
 
          -- augment type definitions to cover built-in type bool

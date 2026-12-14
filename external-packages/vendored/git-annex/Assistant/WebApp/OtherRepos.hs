@@ -26,22 +26,22 @@ import Assistant.Restart
 
 getRepositorySwitcherR :: Handler Html
 getRepositorySwitcherR = page "Switch repository" Nothing $ do
-	repolist <- liftIO listOtherRepos
-	$(widgetFile "control/repositoryswitcher")
+        repolist <- liftIO listOtherRepos
+        $(widgetFile "control/repositoryswitcher")
 
 listOtherRepos :: IO [(String, String)]
 listOtherRepos = do
-	dirs <- readAutoStartFile
-	pwd <- getCurrentDirectory
-	gooddirs <- filterM isrepo $
-		filter (\d -> not $ d `dirContains` pwd) dirs
-	names <- mapM relHome gooddirs
-	return $ sort $ zip (map fromOsPath names) (map fromOsPath gooddirs)
+        dirs <- readAutoStartFile
+        pwd <- getCurrentDirectory
+        gooddirs <- filterM isrepo $
+                filter (\d -> not $ d `dirContains` pwd) dirs
+        names <- mapM relHome gooddirs
+        return $ sort $ zip (map fromOsPath names) (map fromOsPath gooddirs)
   where
-	isrepo d = doesDirectoryExist (d </> literalOsPath ".git")
+        isrepo d = doesDirectoryExist (d </> literalOsPath ".git")
 
 getSwitchToRepositoryR :: FilePath -> Handler Html
 getSwitchToRepositoryR repo = do
-	let repo' = toOsPath repo
-	liftIO $ addAutoStartFile repo' -- make this the new default repo
-	redirect =<< liftIO (newAssistantUrl repo')
+        let repo' = toOsPath repo
+        liftIO $ addAutoStartFile repo' -- make this the new default repo
+        redirect =<< liftIO (newAssistantUrl repo')

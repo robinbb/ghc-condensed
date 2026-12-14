@@ -56,71 +56,71 @@ fromImportLocation = fromExportLocation
  - identifier. Or a hash if the remote's interface exposes hashes.
  -}
 newtype ContentIdentifier = ContentIdentifier S.ByteString
-	deriving (Eq, Ord, Show, Generic)
+        deriving (Eq, Ord, Show, Generic)
 
 instance NFData ContentIdentifier
 
 instance Arbitrary ContentIdentifier where
-	-- Avoid non-ascii ContentIdentifiers because fully arbitrary
-	-- strings may not be encoded using the filesystem
-	-- encoding, which is normally applied to all input.
-	arbitrary = ContentIdentifier . encodeBS
-		<$> arbitrary `suchThat` all isAscii
+        -- Avoid non-ascii ContentIdentifiers because fully arbitrary
+        -- strings may not be encoded using the filesystem
+        -- encoding, which is normally applied to all input.
+        arbitrary = ContentIdentifier . encodeBS
+                <$> arbitrary `suchThat` all isAscii
 
 {- List of files that can be imported from a remote, each with some added
  - information. -}
 data ImportableContents info = ImportableContents
-	{ importableContents :: [(ImportLocation, info)]
-	, importableHistory :: [ImportableContents info]
-	-- ^ Used by remotes that support importing historical versions of
-	-- files that are stored in them. This is equivalent to a git
-	-- commit history.
-	--
-	-- When retrieving a historical version of a file,
-	-- old ImportLocations from importableHistory are not used;
-	-- the content is no longer expected to be present at those
-	-- locations. So, if a remote does not support Key/Value access,
-	-- it should not populate the importableHistory.
-	}
-	deriving (Show, Generic, Functor)
+        { importableContents :: [(ImportLocation, info)]
+        , importableHistory :: [ImportableContents info]
+        -- ^ Used by remotes that support importing historical versions of
+        -- files that are stored in them. This is equivalent to a git
+        -- commit history.
+        --
+        -- When retrieving a historical version of a file,
+        -- old ImportLocations from importableHistory are not used;
+        -- the content is no longer expected to be present at those
+        -- locations. So, if a remote does not support Key/Value access,
+        -- it should not populate the importableHistory.
+        }
+        deriving (Show, Generic, Functor)
 
 instance NFData info => NFData (ImportableContents info)
 
 {- ImportableContents, but it can be chunked into subtrees to avoid
  - all needing to fit in memory at the same time. -}
 data ImportableContentsChunkable m info
-	= ImportableContentsComplete (ImportableContents info)
-	-- ^ Used when not chunking
-	| ImportableContentsChunked
-		{ importableContentsChunk :: ImportableContentsChunk m info
-		, importableHistoryComplete :: [ImportableContents info]
-		-- ^ Chunking the history is not supported
-		}
-	deriving (Functor)
+        = ImportableContentsComplete (ImportableContents info)
+        -- ^ Used when not chunking
+        | ImportableContentsChunked
+                { importableContentsChunk :: ImportableContentsChunk m info
+                , importableHistoryComplete :: [ImportableContents info]
+                -- ^ Chunking the history is not supported
+                }
+        deriving (Functor)
 
 {- A chunk of ImportableContents, which is the entire content of a subtree
  - of the main tree. Nested subtrees are not allowed. -}
 data ImportableContentsChunk m info = ImportableContentsChunk
-	{ importableContentsSubDir :: ImportChunkSubDir
-	, importableContentsSubTree :: [(OsPath, info)]
-	-- ^ locations are relative to importableContentsSubDir
-	, importableContentsNextChunk :: m (Maybe (ImportableContentsChunk m info))
-	-- ^ Continuation to get the next chunk.
-	-- Returns Nothing when there are no more chunks.
-	}
-	deriving (Functor)
+        { importableContentsSubDir :: ImportChunkSubDir
+        , importableContentsSubTree :: [(OsPath, info)]
+        -- ^ locations are relative to importableContentsSubDir
+        , importableContentsNextChunk :: m (Maybe (ImportableContentsChunk m info))
+        -- ^ Continuation to get the next chunk.
+        -- Returns Nothing when there are no more chunks.
+        }
+        deriving (Functor)
 
 newtype ImportChunkSubDir = ImportChunkSubDir { importChunkSubDir :: OsPath }
 
 importableContentsChunkFullLocation
-	:: ImportChunkSubDir
-	-> OsPath
-	-> ImportLocation
+        :: ImportChunkSubDir
+        -> OsPath
+        -> ImportLocation
 importableContentsChunkFullLocation (ImportChunkSubDir root) loc =
 #ifdef WITH_OSPATH
-	mkImportLocation $ toOsPath $ getPosixString $ Posix.combine 
-		(PosixString $ fromOsPath root)
-		(PosixString $ fromOsPath loc)
+        mkImportLocation $ toOsPath $ getPosixString $ Posix.combine 
+                (PosixString $ fromOsPath root)
+                (PosixString $ fromOsPath loc)
 #else
-	mkImportLocation $ Posix.combine root loc
+        mkImportLocation $ Posix.combine root loc
 #endif

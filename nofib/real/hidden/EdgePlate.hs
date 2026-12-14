@@ -1,5 +1,5 @@
 module EdgePlate(Edge,edgeT,edgeH, s,h,t, Plate(Plt),n,
-		 Input,Object,makeObject) where
+                 Input,Object,makeObject) where
 import Prelude (fromInteger)
 import Prelude (error)
 import Data.List (drop, reverse, take, zipWith, (++))
@@ -49,11 +49,11 @@ type Object = [Plate]
 -- `makeObject' transforms the input data to a proper object
 makeObject :: Input -> Object
 makeObject = zipWith borders [1..]
-	     where borders :: Int -> [Vector] -> Plate
-		   borders n ps = Plt n (zipWith edgeT ps (ror 1 ps))
+             where borders :: Int -> [Vector] -> Plate
+                   borders n ps = Plt n (zipWith edgeT ps (ror 1 ps))
 
 -- rotate right
 ror :: Int -> [a] -> [a]
 ror n xs =
-	reverse (take n rvxs) ++ reverse (drop n rvxs)
-	where rvxs = reverse xs
+        reverse (take n rvxs) ++ reverse (drop n rvxs)
+        where rvxs = reverse xs

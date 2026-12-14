@@ -26,11 +26,11 @@ import qualified Data.Set as S
  - the specified remote, or for the local repository. -}
 fsckNudge :: UrlRenderer -> Maybe Remote -> Assistant ()
 fsckNudge urlrenderer mr
-	| maybe True fsckableRemote mr =
-		whenM (liftAnnex $ annexFsckNudge <$> Annex.getGitConfig) $
-			unlessM (liftAnnex $ checkFscked mr) $
-				notFsckedNudge urlrenderer mr
-	| otherwise = noop
+        | maybe True fsckableRemote mr =
+                whenM (liftAnnex $ annexFsckNudge <$> Annex.getGitConfig) $
+                        unlessM (liftAnnex $ checkFscked mr) $
+                                notFsckedNudge urlrenderer mr
+        | otherwise = noop
 
 fsckableRemote :: Remote -> Bool
 fsckableRemote = isJust . Remote.remoteFsck
@@ -41,9 +41,9 @@ fsckableRemote = isJust . Remote.remoteFsck
 checkFscked :: Maybe Remote -> Annex Bool
 checkFscked mr = any wanted . S.toList <$> (scheduleGet =<< getUUID)
   where
-	wanted = case mr of
-		Nothing -> isSelfFsck
-		Just r -> flip isFsckOf (Remote.uuid r)
+        wanted = case mr of
+                Nothing -> isSelfFsck
+                Just r -> flip isFsckOf (Remote.uuid r)
 
 isSelfFsck :: ScheduledActivity -> Bool
 isSelfFsck (ScheduledSelfFsck _ _) = True

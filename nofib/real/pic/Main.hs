@@ -8,7 +8,7 @@ import Data.List (takeWhile, (++))
 import Data.Function (($))
 import Data.Eq (Eq((/=)))
 import Text.Read (read)
-import	Pic
+import  Pic
 import Control.Exception(evaluate)
 import Control.Monad(replicateM_)
 import System.Environment(getArgs)
@@ -17,5 +17,5 @@ import NofibUtils (hash)
 main = do
     (n:_) <- getArgs
     replicateM_ (read n) $ do
-		(_:s:_) <- getArgs
-		evaluate (hash (takeWhile ((/=) '\n') s ++ pic (read s)))
+                (_:s:_) <- getArgs
+                evaluate (hash (takeWhile ((/=) '\n') s ++ pic (read s)))

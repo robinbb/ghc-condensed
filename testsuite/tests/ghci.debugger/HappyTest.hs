@@ -11,12 +11,12 @@ import Control.Monad (liftM, ap)
 -- parser produced by Happy Version 1.16
 
 data HappyAbsSyn
-	= HappyTerminal Token
-	| HappyErrorToken Int
-	| HappyAbsSyn4 (Exp)
-	| HappyAbsSyn5 (Exp1)
-	| HappyAbsSyn6 (Term)
-	| HappyAbsSyn7 (Factor)
+        = HappyTerminal Token
+        | HappyErrorToken Int
+        | HappyAbsSyn4 (Exp)
+        | HappyAbsSyn5 (Exp1)
+        | HappyAbsSyn6 (Term)
+        | HappyAbsSyn7 (Factor)
 
 happyActOffsets :: HappyAddr
 happyActOffsets = HappyA# "\x01\x00\x25\x00\x1e\x00\x1b\x00\x1d\x00\x18\x00\x00\x00\x00\x00\x00\x00\x01\x00\xf8\xff\x03\x00\x03\x00\x03\x00\x03\x00\x20\x00\x01\x00\x18\x00\x18\x00\x00\x00\x00\x00\x00\x00\x0a\x00\x01\x00\x00\x00\x00\x00"#
@@ -34,131 +34,131 @@ happyTable :: HappyAddr
 happyTable = HappyA# "\x00\x00\x13\x00\x03\x00\x16\x00\x08\x00\x09\x00\x08\x00\x09\x00\x11\x00\x06\x00\x14\x00\x0a\x00\x18\x00\x0a\x00\x18\x00\x04\x00\x05\x00\x06\x00\x16\x00\x04\x00\x05\x00\x06\x00\x0a\x00\x04\x00\x05\x00\x06\x00\x03\x00\x04\x00\x05\x00\x06\x00\x12\x00\x06\x00\x0c\x00\x0d\x00\x10\x00\x0e\x00\x0f\x00\x11\x00\x03\x00\xff\xff\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"#
 
 happyReduceArr = array (1, 11) [
-	(1 , happyReduce_1),
-	(2 , happyReduce_2),
-	(3 , happyReduce_3),
-	(4 , happyReduce_4),
-	(5 , happyReduce_5),
-	(6 , happyReduce_6),
-	(7 , happyReduce_7),
-	(8 , happyReduce_8),
-	(9 , happyReduce_9),
-	(10 , happyReduce_10),
-	(11 , happyReduce_11)
-	]
+        (1 , happyReduce_1),
+        (2 , happyReduce_2),
+        (3 , happyReduce_3),
+        (4 , happyReduce_4),
+        (5 , happyReduce_5),
+        (6 , happyReduce_6),
+        (7 , happyReduce_7),
+        (8 , happyReduce_8),
+        (9 , happyReduce_9),
+        (10 , happyReduce_10),
+        (11 , happyReduce_11)
+        ]
 
 
 happyReduce_1 = happyReduce 6# 0# happyReduction_1
 happyReduction_1 ((HappyAbsSyn4  happy_var_6) `HappyStk`
-	_ `HappyStk`
-	(HappyAbsSyn4  happy_var_4) `HappyStk`
-	_ `HappyStk`
-	(HappyTerminal (TokenVar happy_var_2)) `HappyStk`
-	_ `HappyStk`
-	happyRest)
-	 = HappyAbsSyn4
-		 (Let happy_var_2 happy_var_4 happy_var_6
-	) `HappyStk` happyRest
+        _ `HappyStk`
+        (HappyAbsSyn4  happy_var_4) `HappyStk`
+        _ `HappyStk`
+        (HappyTerminal (TokenVar happy_var_2)) `HappyStk`
+        _ `HappyStk`
+        happyRest)
+         = HappyAbsSyn4
+                 (Let happy_var_2 happy_var_4 happy_var_6
+        ) `HappyStk` happyRest
 happyReduction_1 _ = error "happyReduction_1: unexpected argument"
 
 happyReduce_2 = happySpecReduce_1  0# happyReduction_2
 happyReduction_2 (HappyAbsSyn5  happy_var_1)
-	 =  HappyAbsSyn4
-		 (Exp1 happy_var_1
-	)
+         =  HappyAbsSyn4
+                 (Exp1 happy_var_1
+        )
 happyReduction_2 _  = notHappyAtAll
 
 happyReduce_3 = happySpecReduce_3  1# happyReduction_3
 happyReduction_3 (HappyAbsSyn6  happy_var_3)
-	_
-	(HappyAbsSyn5  happy_var_1)
-	 =  HappyAbsSyn5
-		 (Plus happy_var_1 happy_var_3
-	)
+        _
+        (HappyAbsSyn5  happy_var_1)
+         =  HappyAbsSyn5
+                 (Plus happy_var_1 happy_var_3
+        )
 happyReduction_3 _ _ _  = notHappyAtAll
 
 happyReduce_4 = happySpecReduce_3  1# happyReduction_4
 happyReduction_4 (HappyAbsSyn6  happy_var_3)
-	_
-	(HappyAbsSyn5  happy_var_1)
-	 =  HappyAbsSyn5
-		 (Minus happy_var_1 happy_var_3
-	)
+        _
+        (HappyAbsSyn5  happy_var_1)
+         =  HappyAbsSyn5
+                 (Minus happy_var_1 happy_var_3
+        )
 happyReduction_4 _ _ _  = notHappyAtAll
 
 happyReduce_5 = happySpecReduce_1  1# happyReduction_5
 happyReduction_5 (HappyAbsSyn6  happy_var_1)
-	 =  HappyAbsSyn5
-		 (Term happy_var_1
-	)
+         =  HappyAbsSyn5
+                 (Term happy_var_1
+        )
 happyReduction_5 _  = notHappyAtAll
 
 happyReduce_6 = happySpecReduce_3  2# happyReduction_6
 happyReduction_6 (HappyAbsSyn7  happy_var_3)
-	_
-	(HappyAbsSyn6  happy_var_1)
-	 =  HappyAbsSyn6
-		 (Times happy_var_1 happy_var_3
-	)
+        _
+        (HappyAbsSyn6  happy_var_1)
+         =  HappyAbsSyn6
+                 (Times happy_var_1 happy_var_3
+        )
 happyReduction_6 _ _ _  = notHappyAtAll
 
 happyReduce_7 = happySpecReduce_3  2# happyReduction_7
 happyReduction_7 (HappyAbsSyn7  happy_var_3)
-	_
-	(HappyAbsSyn6  happy_var_1)
-	 =  HappyAbsSyn6
-		 (Div happy_var_1 happy_var_3
-	)
+        _
+        (HappyAbsSyn6  happy_var_1)
+         =  HappyAbsSyn6
+                 (Div happy_var_1 happy_var_3
+        )
 happyReduction_7 _ _ _  = notHappyAtAll
 
 happyReduce_8 = happySpecReduce_1  2# happyReduction_8
 happyReduction_8 (HappyAbsSyn7  happy_var_1)
-	 =  HappyAbsSyn6
-		 (Factor happy_var_1
-	)
+         =  HappyAbsSyn6
+                 (Factor happy_var_1
+        )
 happyReduction_8 _  = notHappyAtAll
 
 happyReduce_9 = happySpecReduce_1  3# happyReduction_9
 happyReduction_9 (HappyTerminal (TokenInt happy_var_1))
-	 =  HappyAbsSyn7
-		 (Int happy_var_1
-	)
+         =  HappyAbsSyn7
+                 (Int happy_var_1
+        )
 happyReduction_9 _  = notHappyAtAll
 
 happyReduce_10 = happySpecReduce_1  3# happyReduction_10
 happyReduction_10 (HappyTerminal (TokenVar happy_var_1))
-	 =  HappyAbsSyn7
-		 (Var happy_var_1
-	)
+         =  HappyAbsSyn7
+                 (Var happy_var_1
+        )
 happyReduction_10 _  = notHappyAtAll
 
 happyReduce_11 = happySpecReduce_3  3# happyReduction_11
 happyReduction_11 _
-	(HappyAbsSyn4  happy_var_2)
-	_
-	 =  HappyAbsSyn7
-		 (Brack happy_var_2
-	)
+        (HappyAbsSyn4  happy_var_2)
+        _
+         =  HappyAbsSyn7
+                 (Brack happy_var_2
+        )
 happyReduction_11 _ _ _  = notHappyAtAll
 
 happyNewToken action sts stk [] =
-	happyDoAction 12# notHappyAtAll action sts stk []
+        happyDoAction 12# notHappyAtAll action sts stk []
 
 happyNewToken action sts stk (tk:tks) =
-	let cont i = happyDoAction i tk action sts stk tks in
-	case tk of {
-	TokenLet -> cont 1#;
-	TokenIn -> cont 2#;
-	TokenInt _ -> cont 3#;
-	TokenVar _ -> cont 4#;
-	TokenEq -> cont 5#;
-	TokenPlus -> cont 6#;
-	TokenMinus -> cont 7#;
-	TokenTimes -> cont 8#;
-	TokenDiv -> cont 9#;
-	TokenOB -> cont 10#;
-	TokenCB -> cont 11#;
-	}
+        let cont i = happyDoAction i tk action sts stk tks in
+        case tk of {
+        TokenLet -> cont 1#;
+        TokenIn -> cont 2#;
+        TokenInt _ -> cont 3#;
+        TokenVar _ -> cont 4#;
+        TokenEq -> cont 5#;
+        TokenPlus -> cont 6#;
+        TokenMinus -> cont 7#;
+        TokenTimes -> cont 8#;
+        TokenDiv -> cont 9#;
+        TokenOB -> cont 10#;
+        TokenCB -> cont 11#;
+        }
 
 happyError_ tk tks = happyError' (tk:tks)
 
@@ -203,26 +203,26 @@ data Factor = Int Int | Var String | Brack Exp
 
 
 data Token
-	= TokenLet
-	| TokenIn
-	| TokenInt Int
-	| TokenVar String
-	| TokenEq
-	| TokenPlus
-	| TokenMinus
-	| TokenTimes
-	| TokenDiv
-	| TokenOB
-	| TokenCB
+        = TokenLet
+        | TokenIn
+        | TokenInt Int
+        | TokenVar String
+        | TokenEq
+        | TokenPlus
+        | TokenMinus
+        | TokenTimes
+        | TokenDiv
+        | TokenOB
+        | TokenCB
 
 
 
 lexer :: String -> [Token]
 lexer [] = []
 lexer (c:cs)
-	| isSpace c = lexer cs
-	| isAlpha c = lexVar (c:cs)
-	| isDigit c = lexNum (c:cs)
+        | isSpace c = lexer cs
+        | isAlpha c = lexVar (c:cs)
+        | isDigit c = lexNum (c:cs)
 lexer ('=':cs) = TokenEq : lexer cs
 lexer ('+':cs) = TokenPlus : lexer cs
 lexer ('-':cs) = TokenMinus : lexer cs
@@ -233,13 +233,13 @@ lexer (')':cs) = TokenCB : lexer cs
 lexer _ = error "lexer: unexpected argument"
 
 lexNum cs = TokenInt (read num) : lexer rest
-	where (num,rest) = span isDigit cs
+        where (num,rest) = span isDigit cs
 
 lexVar cs =
    case span isAlpha cs of
-	("let",rest) -> TokenLet : lexer rest
-	("in",rest)  -> TokenIn : lexer rest
-	(var,rest)   -> TokenVar var : lexer rest
+        ("let",rest) -> TokenLet : lexer rest
+        ("in",rest)  -> TokenIn : lexer rest
+        (var,rest)   -> TokenVar var : lexer rest
 
 
 
@@ -250,14 +250,14 @@ runCalc = calc . lexer
 
 
 main = case runCalc "1 + 2 + 3" of {
-	(Exp1 (Plus (Plus (Term (Factor (Int 1))) (Factor (Int 2))) (Factor (Int 3))))  ->
-	case runCalc "1 * 2 + 3" of {
-	(Exp1 (Plus (Term (Times (Factor (Int 1)) (Int 2))) (Factor (Int 3)))) ->
-	case runCalc "1 + 2 * 3" of {
-	(Exp1 (Plus (Term (Factor (Int 1))) (Times (Factor (Int 2)) (Int 3)))) ->
-	case runCalc "let x = 2 in x * (x - 2)" of {
-	(Let "x" (Exp1 (Term (Factor (Int 2)))) (Exp1 (Term (Times (Factor (Var "x")) (Brack (Exp1 (Minus (Term (Factor (Var "x"))) (Factor (Int 2))))))))) -> print "Test works\n";
-	_ -> quit } ; _ -> quit } ; _ -> quit } ; _ -> quit }
+        (Exp1 (Plus (Plus (Term (Factor (Int 1))) (Factor (Int 2))) (Factor (Int 3))))  ->
+        case runCalc "1 * 2 + 3" of {
+        (Exp1 (Plus (Term (Times (Factor (Int 1)) (Int 2))) (Factor (Int 3)))) ->
+        case runCalc "1 + 2 * 3" of {
+        (Exp1 (Plus (Term (Factor (Int 1))) (Times (Factor (Int 2)) (Int 3)))) ->
+        case runCalc "let x = 2 in x * (x - 2)" of {
+        (Let "x" (Exp1 (Term (Factor (Int 2)))) (Exp1 (Term (Times (Factor (Var "x")) (Brack (Exp1 (Minus (Term (Factor (Var "x"))) (Factor (Int 2))))))))) -> print "Test works\n";
+        _ -> quit } ; _ -> quit } ; _ -> quit } ; _ -> quit }
 quit = print "Test failed\n"
 {-# LINE 1 "GenericTemplate.hs" #-}
 {-# LINE 1 "<built-in>" #-}
@@ -302,9 +302,9 @@ happyParse start_state = happyNewToken start_state notHappyAtAll notHappyAtAll
 -- parse (a %partial parser).  We must ignore the saved token on the top of
 -- the stack in this case.
 happyAccept 0# _ _ _ (_ `HappyStk` ans `HappyStk` _) =
-	happyReturn1 ans
+        happyReturn1 ans
 happyAccept j _ st _ (HappyStk ans _) =
-	(happyTcHack j (happyTcHack st)) (happyReturn1 ans)
+        (happyTcHack j (happyTcHack st)) (happyReturn1 ans)
 
 -----------------------------------------------------------------------------
 -- Arrays only: do the next action
@@ -312,41 +312,41 @@ happyAccept j _ st _ (HappyStk ans _) =
 
 
 happyDoAction i tk st
-	= (happyTrace ("state: " ++ show (I# (st)) ++  		      ",\ttoken: " ++ show (I# (i)) ++ 		      ",\taction: ")) $
+        = (happyTrace ("state: " ++ show (I# (st)) ++                 ",\ttoken: " ++ show (I# (i)) ++                ",\taction: ")) $
 
 
-	  case action of
-		0#		  -> (happyTrace ("fail.\n")) $
-				     happyFail i tk st
-		-1# 	  -> (happyTrace ("accept.\n")) $
-				     happyAccept i tk st
-		n | isTrue# (n <# (0# :: Int#)) -> (happyTrace ("reduce (rule " ++ show rule 						 ++ ")")) $
+          case action of
+                0#                -> (happyTrace ("fail.\n")) $
+                                     happyFail i tk st
+                -1#       -> (happyTrace ("accept.\n")) $
+                                     happyAccept i tk st
+                n | isTrue# (n <# (0# :: Int#)) -> (happyTrace ("reduce (rule " ++ show rule                                             ++ ")")) $
 
-				     (happyReduceArr ! rule) i tk st
-				     where rule = (I# ((negateInt# ((n +# (1# :: Int#))))))
-		n		  -> (happyTrace ("shift, enter state " 						 ++ show (I# (new_state)) 						 ++ "\n")) $
+                                     (happyReduceArr ! rule) i tk st
+                                     where rule = (I# ((negateInt# ((n +# (1# :: Int#))))))
+                n                 -> (happyTrace ("shift, enter state "                                                  ++ show (I# (new_state))                                                ++ "\n")) $
 
 
-				     happyShift new_state i tk st
-				     where new_state = (n -# (1# :: Int#))
+                                     happyShift new_state i tk st
+                                     where new_state = (n -# (1# :: Int#))
    where off    = indexShortOffAddr happyActOffsets st
-	 off_i  = (off +# i)
-	 check  = if isTrue# (off_i >=# (0# :: Int#))
-			then isTrue# (indexShortOffAddr happyCheck off_i ==#  i)
-			else False
- 	 action | check     = indexShortOffAddr happyTable off_i
-		| otherwise = indexShortOffAddr happyDefActions st
+         off_i  = (off +# i)
+         check  = if isTrue# (off_i >=# (0# :: Int#))
+                        then isTrue# (indexShortOffAddr happyCheck off_i ==#  i)
+                        else False
+         action | check     = indexShortOffAddr happyTable off_i
+                | otherwise = indexShortOffAddr happyDefActions st
 
 {-# LINE 127 "GenericTemplate.hs" #-}
 
 
 indexShortOffAddr (HappyA# arr) off =
-	narrow16Int# i
+        narrow16Int# i
   where
-	i = word2Int# ((high `uncheckedShiftL#` 8#) `or#` low)
-	high = int2Word# (ord# (indexCharOffAddr# arr (off' +# 1#)))
-	low  = int2Word# (ord# (indexCharOffAddr# arr off'))
-	off' = off *# 2#
+        i = word2Int# ((high `uncheckedShiftL#` 8#) `or#` low)
+        high = int2Word# (ord# (indexCharOffAddr# arr (off' +# 1#)))
+        low  = int2Word# (ord# (indexCharOffAddr# arr off'))
+        off' = off *# 2#
 
 
 
@@ -393,9 +393,9 @@ happyReduce _ _ _ 0# tk st sts stk
      = happyFail 0# tk st sts stk
 happyReduce k nt fn j tk _ sts stk
      = case happyDrop (k -# (1# :: Int#)) sts of
-	 !sts1@((HappyCons (st1) (_))) ->
-        	let r = fn stk in  -- it doesn't hurt to always seq here...
-       		happyDoSeq r (happyGoto nt j tk st1 sts1 r)
+         !sts1@((HappyCons (st1) (_))) ->
+                let r = fn stk in  -- it doesn't hurt to always seq here...
+                happyDoSeq r (happyGoto nt j tk st1 sts1 r)
 
 
 
@@ -415,8 +415,8 @@ happyGoto nt j tk st =
    (happyTrace (", goto state " ++ show (I# (new_state)) ++ "\n")) $
    happyDoAction j tk new_state
    where off    = indexShortOffAddr happyGotoOffsets st
-	 off_i  = (off +# nt)
- 	 new_state = indexShortOffAddr happyTable off_i
+         off_i  = (off +# nt)
+         new_state = indexShortOffAddr happyTable off_i
 
 
 
@@ -427,7 +427,7 @@ happyGoto nt j tk st =
 -- parse error if we are in recovery and we fail again
 happyFail  0# tk _ _ _ =
 --	trace "failing" $
-    	happyError_ tk
+        happyError_ tk
 
 {-  We don't need state discarding for our restricted implementation of
     "error".  In fact, it can cause some bogus parses, so I've disabled it
@@ -444,7 +444,7 @@ happyFail  0# tk old_st (HappyCons ((action)) (sts))
 --                       save the old token and carry on.
 happyFail  i tk (action) sts stk =
 --      trace "entering error recovery" $
-	happyDoAction 0# tk action sts ( (HappyErrorToken (I# (i))) `HappyStk` stk)
+        happyDoAction 0# tk action sts ( (HappyErrorToken (I# (i))) `HappyStk` stk)
 
 -- Internal happy errors:
 

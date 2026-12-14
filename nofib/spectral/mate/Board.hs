@@ -31,18 +31,18 @@ type Piece = (Colour,Kind)
 type Square = (Int,Int)
 
 data Board = Board
-		[(Kind,Square)] -- white
-		[(Kind,Square)] -- black
+                [(Kind,Square)] -- white
+                [(Kind,Square)] -- black
 
 showBoard bd =
-	unlines (map showRank (reverse [1..8]))
-	where
-	showRank r = foldr consFile [] [1..8]
-		where
-		consFile f s =
-			case pieceAt bd (f,r) of
-			Nothing -> " -" ++ s
-			Just p  -> ' ': pieceToChar p : s
+        unlines (map showRank (reverse [1..8]))
+        where
+        showRank r = foldr consFile [] [1..8]
+                where
+                consFile f s =
+                        case pieceAt bd (f,r) of
+                        Nothing -> " -" ++ s
+                        Just p  -> ' ': pieceToChar p : s
 
 pieceToChar :: Piece -> Char
 pieceToChar (Black,k) = kindToChar k
@@ -50,37 +50,37 @@ pieceToChar (White,k) = toLower (kindToChar k)
 
 kindToChar :: Kind -> Char
 kindToChar k =
-	case k of
-	King	-> 'K'
-	Queen	-> 'Q'
-	Rook	-> 'R'
-	Bishop	-> 'B'
-	Knight	-> 'N'
-	Pawn	-> 'P'
+        case k of
+        King    -> 'K'
+        Queen   -> 'Q'
+        Rook    -> 'R'
+        Bishop  -> 'B'
+        Knight  -> 'N'
+        Pawn    -> 'P'
 
 showPiece :: Piece -> String
 showPiece (_,k) = [kindToChar k]
 
 showSquare :: Colour -> Square -> String
 showSquare c (x,y) =
-	["QR","QN","QB","Q","K","KB","KN","KR"] !! (x-1) ++
-	show (  case c of
-		Black -> 9-y
-		White -> y )
+        ["QR","QN","QB","Q","K","KB","KN","KR"] !! (x-1) ++
+        show (  case c of
+                Black -> 9-y
+                White -> y )
 
 pieceAt :: Board -> Square -> Maybe Piece
 pieceAt (Board wkss bkss) sq =
         pieceAtWith White (pieceAtWith Black Nothing bkss) wkss
-	where
-	pieceAtWith _ n [] = n
-	pieceAtWith c n ((k,s):xs) = if s==sq then Just (c,k) else pieceAtWith c n xs
+        where
+        pieceAtWith _ n [] = n
+        pieceAtWith c n ((k,s):xs) = if s==sq then Just (c,k) else pieceAtWith c n xs
 
 emptyAtAll :: Board -> (Square->Bool) -> Bool
 emptyAtAll (Board wkss bkss) e =
-	emptyAtAllAnd (emptyAtAllAnd True bkss) wkss
-	where
-	emptyAtAllAnd b []         = b
-	emptyAtAllAnd b ((_,s):xs) = not (e s) && emptyAtAllAnd b xs
+        emptyAtAllAnd (emptyAtAllAnd True bkss) wkss
+        where
+        emptyAtAllAnd b []         = b
+        emptyAtAllAnd b ((_,s):xs) = not (e s) && emptyAtAllAnd b xs
 
 rmPieceAt White sq (Board wkss bkss) = Board (rPa sq wkss) bkss
 rmPieceAt Black sq (Board wkss bkss) = Board wkss (rPa sq bkss)

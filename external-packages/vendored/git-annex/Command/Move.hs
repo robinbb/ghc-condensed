@@ -39,41 +39,41 @@ import qualified Data.ByteString.Lazy as L
 
 cmd :: Command
 cmd = withAnnexOptions [jobsOption, jsonOptions, jsonProgressOption, annexedMatchingOptions] $
-	command "move" SectionCommon
-		"move content of files to/from another repository"
-		paramPaths (seek <--< optParser)
+        command "move" SectionCommon
+                "move content of files to/from another repository"
+                paramPaths (seek <--< optParser)
 
 data MoveOptions = MoveOptions
-	{ moveFiles :: CmdParams
-	, fromToOptions :: Maybe FromToHereOptions
-	, moveAction :: MoveAction
-	, keyOptions :: Maybe KeyOptions
-	, batchOption :: BatchMode
-	}
+        { moveFiles :: CmdParams
+        , fromToOptions :: Maybe FromToHereOptions
+        , moveAction :: MoveAction
+        , keyOptions :: Maybe KeyOptions
+        , batchOption :: BatchMode
+        }
 
 optParser :: CmdParamsDesc -> Parser MoveOptions
 optParser desc = MoveOptions
-	<$> cmdParams desc
-	<*> parseFromToHereOptions
-	<*> pure Move
-	<*> optional (parseKeyOptions <|> parseFailedTransfersOption)
-	<*> parseBatchOption True
+        <$> cmdParams desc
+        <*> parseFromToHereOptions
+        <*> pure Move
+        <*> optional (parseKeyOptions <|> parseFailedTransfersOption)
+        <*> parseBatchOption True
 
 instance DeferredParseClass MoveOptions where
-	finishParse v = MoveOptions
-		<$> pure (moveFiles v)
-		<*> maybe (pure Nothing) (Just <$$> finishParse)
-			(fromToOptions v)
-		<*> pure (moveAction v)
-		<*> pure (keyOptions v)
-		<*> pure (batchOption v)
+        finishParse v = MoveOptions
+                <$> pure (moveFiles v)
+                <*> maybe (pure Nothing) (Just <$$> finishParse)
+                        (fromToOptions v)
+                <*> pure (moveAction v)
+                <*> pure (keyOptions v)
+                <*> pure (batchOption v)
 
 data MoveAction
-	= Move
-	| Copy { copyFast :: Bool }
-	| Put
-	| Get
-	deriving (Show, Eq)
+        = Move
+        | Copy { copyFast :: Bool }
+        | Put
+        | Get
+        deriving (Show, Eq)
 
 describeMoveAction :: MoveAction -> String
 describeMoveAction Move = "move"
@@ -83,32 +83,32 @@ describeMoveAction Get = "get"
 
 seek :: MoveOptions -> CommandSeek
 seek o = case fromToOptions o of
-	Just fto -> seek' o fto
-	Nothing -> giveup "Specify --from or --to"
+        Just fto -> seek' o fto
+        Nothing -> giveup "Specify --from or --to"
 
 seek' :: MoveOptions -> FromToHereOptions -> CommandSeek
 seek' o fto = startConcurrency (stages fto) $ do
-	case batchOption o of
-		NoBatch -> withKeyOptions (keyOptions o) False seeker
-			(commandAction . keyaction)
-			(withFilesInGitAnnex ww seeker)
-			=<< workTreeItems ww (moveFiles o)
-		Batch fmt -> batchOnly (keyOptions o) (moveFiles o) $
-			batchAnnexed fmt seeker keyaction
+        case batchOption o of
+                NoBatch -> withKeyOptions (keyOptions o) False seeker
+                        (commandAction . keyaction)
+                        (withFilesInGitAnnex ww seeker)
+                        =<< workTreeItems ww (moveFiles o)
+                Batch fmt -> batchOnly (keyOptions o) (moveFiles o) $
+                        batchAnnexed fmt seeker keyaction
   where
-	seeker = AnnexedFileSeeker
-		{ startAction = startSingle $ 
-			const $ start NoLiveUpdate fto (moveAction o)
-		, checkContentPresent = case fto of
-			FromOrToRemote (FromRemote _) -> Nothing
-			FromOrToRemote (ToRemote _) -> Just True
-			ToHere -> Nothing
-			FromRemoteToRemote _ _ -> Nothing
-			FromAnywhereToRemote _ -> Nothing
-		, usesLocationLog = True
-		}
-	keyaction = startKey NoLiveUpdate fto (moveAction o)
-	ww = WarnUnmatchLsFiles "move"
+        seeker = AnnexedFileSeeker
+                { startAction = startSingle $ 
+                        const $ start NoLiveUpdate fto (moveAction o)
+                , checkContentPresent = case fto of
+                        FromOrToRemote (FromRemote _) -> Nothing
+                        FromOrToRemote (ToRemote _) -> Just True
+                        ToHere -> Nothing
+                        FromRemoteToRemote _ _ -> Nothing
+                        FromAnywhereToRemote _ -> Nothing
+                , usesLocationLog = True
+                }
+        keyaction = startKey NoLiveUpdate fto (moveAction o)
+        ww = WarnUnmatchLsFiles "move"
 
 stages :: FromToHereOptions -> UsedStages
 stages (FromOrToRemote (FromRemote _)) = transferStages
@@ -120,236 +120,236 @@ stages (FromAnywhereToRemote _) = transferStages
 start :: LiveUpdate -> FromToHereOptions -> MoveAction -> SeekInput -> OsPath -> Key -> CommandStart
 start lu fromto moveaction si f k = start' lu fromto moveaction afile si k ai
   where
-	afile = AssociatedFile (Just f)
-	ai = mkActionItem (k, afile)
+        afile = AssociatedFile (Just f)
+        ai = mkActionItem (k, afile)
 
 startKey :: LiveUpdate -> FromToHereOptions -> MoveAction -> (SeekInput, Key, ActionItem) -> CommandStart
 startKey lu fromto moveaction (si, k, ai) = 
-	start' lu fromto moveaction (AssociatedFile Nothing) si k ai
+        start' lu fromto moveaction (AssociatedFile Nothing) si k ai
 
 start' :: LiveUpdate -> FromToHereOptions -> MoveAction -> AssociatedFile -> SeekInput -> Key -> ActionItem -> CommandStart
 start' lu fromto moveaction afile si key ai =
-	case fromto of
-		FromOrToRemote (FromRemote src) ->
-			checkFailedTransferDirection ai Download $
-				fromStart lu moveaction afile key ai si =<< getParsed src
-		FromOrToRemote (ToRemote dest) ->
-			checkFailedTransferDirection ai Upload $
-				toStart lu moveaction afile key ai si =<< getParsed dest
-		ToHere ->
-			checkFailedTransferDirection ai Download $
-				toHereStart lu moveaction afile key ai si
-		FromRemoteToRemote src dest -> do
-			src' <- getParsed src
-			dest' <- getParsed dest
-			fromToStart lu moveaction afile key ai si src' dest'
-		FromAnywhereToRemote dest -> do
-			dest' <- getParsed dest
-			fromAnywhereToStart lu moveaction afile key ai si dest'
+        case fromto of
+                FromOrToRemote (FromRemote src) ->
+                        checkFailedTransferDirection ai Download $
+                                fromStart lu moveaction afile key ai si =<< getParsed src
+                FromOrToRemote (ToRemote dest) ->
+                        checkFailedTransferDirection ai Upload $
+                                toStart lu moveaction afile key ai si =<< getParsed dest
+                ToHere ->
+                        checkFailedTransferDirection ai Download $
+                                toHereStart lu moveaction afile key ai si
+                FromRemoteToRemote src dest -> do
+                        src' <- getParsed src
+                        dest' <- getParsed dest
+                        fromToStart lu moveaction afile key ai si src' dest'
+                FromAnywhereToRemote dest -> do
+                        dest' <- getParsed dest
+                        fromAnywhereToStart lu moveaction afile key ai si dest'
 
 toStart :: LiveUpdate -> MoveAction -> AssociatedFile -> Key -> ActionItem -> SeekInput -> Remote -> CommandStart
 toStart lu moveaction afile key ai si dest = do
-	u <- getUUID
-	if u == Remote.uuid dest
-		then stop
-		else toStart' lu dest moveaction afile key ai si
+        u <- getUUID
+        if u == Remote.uuid dest
+                then stop
+                else toStart' lu dest moveaction afile key ai si
 
 toStart' :: LiveUpdate -> Remote -> MoveAction -> AssociatedFile -> Key -> ActionItem -> SeekInput -> CommandStart
 toStart' lu dest moveaction afile key ai si =
-	case moveaction of
-		Move -> checkhaskey
-		Copy { copyFast = False } -> checkhaskey
-		_ -> ifM (expectedPresent dest key)
-			( stop
-			, go True (pure $ Right False)
-			)
+        case moveaction of
+                Move -> checkhaskey
+                Copy { copyFast = False } -> checkhaskey
+                _ -> ifM (expectedPresent dest key)
+                        ( stop
+                        , go True (pure $ Right False)
+                        )
   where
-	checkhaskey = go False (Remote.hasKey dest key)
-	go fastcheck isthere =
-		starting (describeMoveAction moveaction) (OnlyActionOn key ai) si $
-			toPerform lu dest moveaction key afile fastcheck =<< isthere
+        checkhaskey = go False (Remote.hasKey dest key)
+        go fastcheck isthere =
+                starting (describeMoveAction moveaction) (OnlyActionOn key ai) si $
+                        toPerform lu dest moveaction key afile fastcheck =<< isthere
 
 expectedPresent :: Remote -> Key -> Annex Bool
 expectedPresent dest key = do
-	remotes <- Remote.keyPossibilities (Remote.IncludeIgnored True) key
-	return $ dest `elem` remotes
+        remotes <- Remote.keyPossibilities (Remote.IncludeIgnored True) key
+        return $ dest `elem` remotes
 
 toPerform :: LiveUpdate -> Remote -> MoveAction -> Key -> AssociatedFile -> Bool -> Either String Bool -> CommandPerform
 toPerform = toPerform' Nothing
 
 toPerform' :: Maybe ContentRemovalLock -> LiveUpdate -> Remote -> MoveAction -> Key -> AssociatedFile -> Bool -> Either String Bool -> CommandPerform
 toPerform' mcontentlock lu dest moveaction key afile fastcheck isthere = do
-	srcuuid <- getUUID
-	case isthere of
-		Left err -> do
-			showNote (UnquotedString err)
-			stop
-		Right False -> logMove moveaction srcuuid destuuid False key $ \deststartedwithcopy -> do
-			showAction $ UnquotedString $ "to " ++ Remote.name dest
-			ok <- notifyTransfer Upload afile $
-				upload dest key afile stdRetry
-			if ok
-				then finish deststartedwithcopy $
-					Remote.logStatus lu dest key InfoPresent
-				else do
-					logMoveCleanup deststartedwithcopy
-					when fastcheck $
-						warning "This could have failed because --fast is enabled."
-					stop
-		Right True -> logMove moveaction srcuuid destuuid True key $ \deststartedwithcopy ->
-			finish deststartedwithcopy $
-				unlessM (expectedPresent dest key) $
-					Remote.logStatus lu dest key InfoPresent
+        srcuuid <- getUUID
+        case isthere of
+                Left err -> do
+                        showNote (UnquotedString err)
+                        stop
+                Right False -> logMove moveaction srcuuid destuuid False key $ \deststartedwithcopy -> do
+                        showAction $ UnquotedString $ "to " ++ Remote.name dest
+                        ok <- notifyTransfer Upload afile $
+                                upload dest key afile stdRetry
+                        if ok
+                                then finish deststartedwithcopy $
+                                        Remote.logStatus lu dest key InfoPresent
+                                else do
+                                        logMoveCleanup deststartedwithcopy
+                                        when fastcheck $
+                                                warning "This could have failed because --fast is enabled."
+                                        stop
+                Right True -> logMove moveaction srcuuid destuuid True key $ \deststartedwithcopy ->
+                        finish deststartedwithcopy $
+                                unlessM (expectedPresent dest key) $
+                                        Remote.logStatus lu dest key InfoPresent
   where
-	destuuid = Remote.uuid dest
-	finish deststartedwithcopy setpresentremote = case moveaction of
-		Move -> lockcontentforremoval $ \contentlock -> do
-			srcuuid <- getUUID
-			r <- willDropMakeItWorse lu srcuuid destuuid deststartedwithcopy key afile >>= \case
-				DropAllowed -> drophere setpresentremote contentlock "moved"
-				DropCheckNumCopies -> do
-					(numcopies, mincopies) <- getSafestNumMinCopies afile key
-					(tocheck, verified) <- verifiableCopies key [srcuuid]
-					verifyEnoughCopiesToDrop "" key (Just srcuuid) (Just contentlock)
-						 numcopies mincopies [srcuuid] verified
-						 (UnVerifiedRemote dest : tocheck)
-						 (drophere setpresentremote contentlock . showproof)
-						 (faileddrophere setpresentremote)
-				DropWorse -> faileddrophere setpresentremote
-			logMoveCleanup deststartedwithcopy
-			return r
-		_ -> do
-			setpresentremote
-			logMoveCleanup deststartedwithcopy
-			next $ return True
-	showproof proof = "proof: " ++ show proof
-	drophere setpresentremote contentlock reason = do
-		fastDebug "Command.Move" $ unwords
-			[ "Dropping from here"
-			, "(" ++ reason ++ ")"
-			]
-		-- Drop content before updating location logs,
-		-- in case disk space is very low this frees
-		-- up space before writing data to disk.
-		removeAnnex remoteList contentlock
-		next $ do
-			() <- setpresentremote
-			Command.Drop.cleanupLocal lu key (Command.Drop.DroppingUnused False)
-	faileddrophere setpresentremote = do
-		showLongNote "(Use --force to override this check, or adjust numcopies.)"
-		showLongNote "Content not dropped from here."
-		next $ do
-			() <- setpresentremote
-			return False
-	
-	lockcontentforremoval a = case mcontentlock of
-		Nothing -> lockContentForRemoval key lockfailed a
-		Just contentlock -> a contentlock
-	
-	-- This occurs when, for example, two files are being dropped
-	-- and have the same content. The seek stage checks if the content
-	-- is present, but due to buffering, may find it present for the
-	-- second file before the first is dropped. If so, nothing remains
-	-- to be done except for cleaning up.
-	lockfailed = next $ Command.Drop.cleanupLocal lu key
-		(Command.Drop.DroppingUnused False)
+        destuuid = Remote.uuid dest
+        finish deststartedwithcopy setpresentremote = case moveaction of
+                Move -> lockcontentforremoval $ \contentlock -> do
+                        srcuuid <- getUUID
+                        r <- willDropMakeItWorse lu srcuuid destuuid deststartedwithcopy key afile >>= \case
+                                DropAllowed -> drophere setpresentremote contentlock "moved"
+                                DropCheckNumCopies -> do
+                                        (numcopies, mincopies) <- getSafestNumMinCopies afile key
+                                        (tocheck, verified) <- verifiableCopies key [srcuuid]
+                                        verifyEnoughCopiesToDrop "" key (Just srcuuid) (Just contentlock)
+                                                 numcopies mincopies [srcuuid] verified
+                                                 (UnVerifiedRemote dest : tocheck)
+                                                 (drophere setpresentremote contentlock . showproof)
+                                                 (faileddrophere setpresentremote)
+                                DropWorse -> faileddrophere setpresentremote
+                        logMoveCleanup deststartedwithcopy
+                        return r
+                _ -> do
+                        setpresentremote
+                        logMoveCleanup deststartedwithcopy
+                        next $ return True
+        showproof proof = "proof: " ++ show proof
+        drophere setpresentremote contentlock reason = do
+                fastDebug "Command.Move" $ unwords
+                        [ "Dropping from here"
+                        , "(" ++ reason ++ ")"
+                        ]
+                -- Drop content before updating location logs,
+                -- in case disk space is very low this frees
+                -- up space before writing data to disk.
+                removeAnnex remoteList contentlock
+                next $ do
+                        () <- setpresentremote
+                        Command.Drop.cleanupLocal lu key (Command.Drop.DroppingUnused False)
+        faileddrophere setpresentremote = do
+                showLongNote "(Use --force to override this check, or adjust numcopies.)"
+                showLongNote "Content not dropped from here."
+                next $ do
+                        () <- setpresentremote
+                        return False
+        
+        lockcontentforremoval a = case mcontentlock of
+                Nothing -> lockContentForRemoval key lockfailed a
+                Just contentlock -> a contentlock
+        
+        -- This occurs when, for example, two files are being dropped
+        -- and have the same content. The seek stage checks if the content
+        -- is present, but due to buffering, may find it present for the
+        -- second file before the first is dropped. If so, nothing remains
+        -- to be done except for cleaning up.
+        lockfailed = next $ Command.Drop.cleanupLocal lu key
+                (Command.Drop.DroppingUnused False)
 
 fromStart :: LiveUpdate -> MoveAction -> AssociatedFile -> Key -> ActionItem -> SeekInput -> Remote -> CommandStart
 fromStart lu moveaction afile key ai si src = 
-	stopUnless (fromOk src key) $
-		starting (describeMoveAction moveaction) (OnlyActionOn key ai) si $
-			fromPerform lu src moveaction key afile
+        stopUnless (fromOk src key) $
+                starting (describeMoveAction moveaction) (OnlyActionOn key ai) si $
+                        fromPerform lu src moveaction key afile
 
 fromOk :: Remote -> Key -> Annex Bool
 fromOk src key
-	-- check if the remote contains the key, when it can be done cheaply
-	| Remote.hasKeyCheap src = 
-		Remote.hasKey src key >>= \case
-			Right True -> return True
-			-- Don't skip getting the key just because the
-			-- remote no longer contains it if the log
-			-- says the remote is supposed to contain it;
-			-- that would be surprising behavior.
-			_ -> checklog
-	| otherwise = checklog
+        -- check if the remote contains the key, when it can be done cheaply
+        | Remote.hasKeyCheap src = 
+                Remote.hasKey src key >>= \case
+                        Right True -> return True
+                        -- Don't skip getting the key just because the
+                        -- remote no longer contains it if the log
+                        -- says the remote is supposed to contain it;
+                        -- that would be surprising behavior.
+                        _ -> checklog
+        | otherwise = checklog
   where
-	checklog = do
-		u <- getUUID
-		remotes <- Remote.keyPossibilities (Remote.IncludeIgnored True) key
-		return $ u /= Remote.uuid src && elem src remotes
+        checklog = do
+                u <- getUUID
+                remotes <- Remote.keyPossibilities (Remote.IncludeIgnored True) key
+                return $ u /= Remote.uuid src && elem src remotes
 
 fromPerform :: LiveUpdate -> Remote -> MoveAction -> Key -> AssociatedFile -> CommandPerform
 fromPerform lu src moveaction key afile = do
-	present <- inAnnex key
-	finish <- fromPerform' lu present True src moveaction key afile
-	finish moveaction
+        present <- inAnnex key
+        finish <- fromPerform' lu present True src moveaction key afile
+        finish moveaction
 
 fromPerform' :: LiveUpdate -> Bool -> Bool -> Remote -> MoveAction -> Key -> AssociatedFile -> Annex (MoveAction -> CommandPerform)
 fromPerform' lu present updatelocationlog src moveaction key afile = do
-	showAction $ UnquotedString $ "from " ++ Remote.name src
-	destuuid <- getUUID
-	logMove moveaction (Remote.uuid src) destuuid present key $ \deststartedwithcopy ->
-		if present
-			then return $ finish deststartedwithcopy True
-			else do
-				got <- get
-				return $ finish deststartedwithcopy got
+        showAction $ UnquotedString $ "from " ++ Remote.name src
+        destuuid <- getUUID
+        logMove moveaction (Remote.uuid src) destuuid present key $ \deststartedwithcopy ->
+                if present
+                        then return $ finish deststartedwithcopy True
+                        else do
+                                got <- get
+                                return $ finish deststartedwithcopy got
   where
-	get = notifyTransfer Download afile $
-		logdownload .
-			download src key afile stdRetry
-	
-	logdownload a
-		| updatelocationlog = logStatusAfter lu key a
-		| otherwise = a
+        get = notifyTransfer Download afile $
+                logdownload .
+                        download src key afile stdRetry
+        
+        logdownload a
+                | updatelocationlog = logStatusAfter lu key a
+                | otherwise = a
 
-	finish deststartedwithcopy False _ = do
-		logMoveCleanup deststartedwithcopy
-		stop -- copy failed
-	finish deststartedwithcopy True Move = do
-		destuuid <- getUUID
-		lockContentShared key Nothing $ \_lck ->
-			fromDrop lu src destuuid deststartedwithcopy key afile id
-	finish deststartedwithcopy True _ = do
-		logMoveCleanup deststartedwithcopy
-		next $ return True -- copy complete
+        finish deststartedwithcopy False _ = do
+                logMoveCleanup deststartedwithcopy
+                stop -- copy failed
+        finish deststartedwithcopy True Move = do
+                destuuid <- getUUID
+                lockContentShared key Nothing $ \_lck ->
+                        fromDrop lu src destuuid deststartedwithcopy key afile id
+        finish deststartedwithcopy True _ = do
+                logMoveCleanup deststartedwithcopy
+                next $ return True -- copy complete
 
 fromDrop :: LiveUpdate -> Remote -> UUID -> DestStartedWithCopy -> Key -> AssociatedFile -> ([UnVerifiedCopy] -> [UnVerifiedCopy])-> CommandPerform
 fromDrop lu src destuuid deststartedwithcopy key afile adjusttocheck =
-	willDropMakeItWorse lu (Remote.uuid src) destuuid deststartedwithcopy key afile >>= \case
-		DropAllowed -> dropremote Nothing "moved"
-		DropCheckNumCopies -> do
-			(numcopies, mincopies) <- getSafestNumMinCopies afile key
-			(tocheck, verified) <- verifiableCopies key [Remote.uuid src]
-			verifyEnoughCopiesToDrop "" key
-				(Just (Remote.uuid src)) Nothing
-				numcopies mincopies [Remote.uuid src]
-				verified (adjusttocheck tocheck)
-				dropremotewithproof faileddropremote
-		DropWorse -> faileddropremote
+        willDropMakeItWorse lu (Remote.uuid src) destuuid deststartedwithcopy key afile >>= \case
+                DropAllowed -> dropremote Nothing "moved"
+                DropCheckNumCopies -> do
+                        (numcopies, mincopies) <- getSafestNumMinCopies afile key
+                        (tocheck, verified) <- verifiableCopies key [Remote.uuid src]
+                        verifyEnoughCopiesToDrop "" key
+                                (Just (Remote.uuid src)) Nothing
+                                numcopies mincopies [Remote.uuid src]
+                                verified (adjusttocheck tocheck)
+                                dropremotewithproof faileddropremote
+                DropWorse -> faileddropremote
   where
-	showproof proof = "proof: " ++ show proof
+        showproof proof = "proof: " ++ show proof
 
-	dropremotewithproof proof = 
-		dropremote (Just proof) (showproof proof)
+        dropremotewithproof proof = 
+                dropremote (Just proof) (showproof proof)
 
-	dropremote mproof reason = do
-		fastDebug "Command.Move" $ unwords
-			[ "Dropping from remote"
-			, show src
-			, "(" ++ reason ++ ")"
-			]
-		ok <- Remote.action (Remote.removeKey src mproof key)
-		when ok $
-			logMoveCleanup deststartedwithcopy
-		next $ Command.Drop.cleanupRemote lu key src
-			(Command.Drop.DroppingUnused False) ok
+        dropremote mproof reason = do
+                fastDebug "Command.Move" $ unwords
+                        [ "Dropping from remote"
+                        , show src
+                        , "(" ++ reason ++ ")"
+                        ]
+                ok <- Remote.action (Remote.removeKey src mproof key)
+                when ok $
+                        logMoveCleanup deststartedwithcopy
+                next $ Command.Drop.cleanupRemote lu key src
+                        (Command.Drop.DroppingUnused False) ok
 
-	faileddropremote = do
-		showLongNote "(Use --force to override this check, or adjust numcopies.)"
-		showLongNote $ UnquotedString $ "Content not dropped from " ++ Remote.name src ++ "."
-		logMoveCleanup deststartedwithcopy
-		next $ return False
+        faileddropremote = do
+                showLongNote "(Use --force to override this check, or adjust numcopies.)"
+                showLongNote $ UnquotedString $ "Content not dropped from " ++ Remote.name src ++ "."
+                logMoveCleanup deststartedwithcopy
+                next $ return False
 
 {- Moves (or copies) the content of an annexed file from reachable remotes
  - to the current repository.
@@ -358,55 +358,55 @@ fromDrop lu src destuuid deststartedwithcopy key afile adjusttocheck =
  - it can safely be removed from. -}
 toHereStart ::LiveUpdate -> MoveAction -> AssociatedFile -> Key -> ActionItem -> SeekInput -> CommandStart
 toHereStart lu moveaction afile key ai si = 
-	startingNoMessage (OnlyActionOn key ai) $ do
-		rs <- Remote.keyPossibilities (Remote.IncludeIgnored False) key
-		forM_ rs $ \r ->
-			includeCommandAction $
-				starting (describeMoveAction moveaction) ai si $
-					fromPerform lu r moveaction key afile
-		next $ return True
+        startingNoMessage (OnlyActionOn key ai) $ do
+                rs <- Remote.keyPossibilities (Remote.IncludeIgnored False) key
+                forM_ rs $ \r ->
+                        includeCommandAction $
+                                starting (describeMoveAction moveaction) ai si $
+                                        fromPerform lu r moveaction key afile
+                next $ return True
 
 fromToStart :: LiveUpdate -> MoveAction -> AssociatedFile -> Key -> ActionItem -> SeekInput -> Remote -> Remote -> CommandStart
 fromToStart lu moveaction afile key ai si src dest = 
-	stopUnless somethingtodo $ do
-		u <- getUUID
-		if u == Remote.uuid src
-			then toStart lu moveaction afile key ai si dest
-			else if u == Remote.uuid dest
-				then fromStart lu moveaction afile key ai si src
-				else stopUnless (fromOk src key) $
-					starting (describeMoveAction moveaction) (OnlyActionOn key ai) si $
-						fromToPerform lu src dest moveaction key afile
+        stopUnless somethingtodo $ do
+                u <- getUUID
+                if u == Remote.uuid src
+                        then toStart lu moveaction afile key ai si dest
+                        else if u == Remote.uuid dest
+                                then fromStart lu moveaction afile key ai si src
+                                else stopUnless (fromOk src key) $
+                                        starting (describeMoveAction moveaction) (OnlyActionOn key ai) si $
+                                                fromToPerform lu src dest moveaction key afile
   where
-	somethingtodo
-		| Remote.uuid src == Remote.uuid dest = return False
-		| otherwise = case moveaction of
-			Move -> return True
-			Copy { copyFast = False } -> return True
-			_ -> not <$> expectedPresent dest key
+        somethingtodo
+                | Remote.uuid src == Remote.uuid dest = return False
+                | otherwise = case moveaction of
+                        Move -> return True
+                        Copy { copyFast = False } -> return True
+                        _ -> not <$> expectedPresent dest key
 
 fromAnywhereToStart :: LiveUpdate -> MoveAction -> AssociatedFile -> Key -> ActionItem -> SeekInput -> Remote -> CommandStart
 fromAnywhereToStart lu moveaction afile key ai si dest =
-	stopUnless somethingtodo $ do
-		u <- getUUID
-		if u == Remote.uuid dest
-			then toHereStart lu moveaction afile key ai si
-			else startingNoMessage (OnlyActionOn key ai) $ do
-				rs <- filter (/= dest) 
-					<$> Remote.keyPossibilities (Remote.IncludeIgnored False) key
-				forM_ rs $ \r ->
-					includeCommandAction $
-						starting (describeMoveAction moveaction) ai si $
-							fromToPerform lu r dest moveaction key afile
-				whenM (inAnnex key) $
-					void $ includeCommandAction $
-						toStart lu moveaction afile key ai si dest 
-				next $ return True
+        stopUnless somethingtodo $ do
+                u <- getUUID
+                if u == Remote.uuid dest
+                        then toHereStart lu moveaction afile key ai si
+                        else startingNoMessage (OnlyActionOn key ai) $ do
+                                rs <- filter (/= dest) 
+                                        <$> Remote.keyPossibilities (Remote.IncludeIgnored False) key
+                                forM_ rs $ \r ->
+                                        includeCommandAction $
+                                                starting (describeMoveAction moveaction) ai si $
+                                                        fromToPerform lu r dest moveaction key afile
+                                whenM (inAnnex key) $
+                                        void $ includeCommandAction $
+                                                toStart lu moveaction afile key ai si dest 
+                                next $ return True
   where
-	somethingtodo = case moveaction of
-		Move -> return True
-		Copy { copyFast = False } -> return True
-		_ -> not <$> expectedPresent dest key
+        somethingtodo = case moveaction of
+                Move -> return True
+                Copy { copyFast = False } -> return True
+                _ -> not <$> expectedPresent dest key
 
 {- When there is a local copy, transfer it to the dest, and drop from the src.
  -
@@ -425,97 +425,97 @@ fromAnywhereToStart lu moveaction afile key ai si dest =
  -}
 fromToPerform :: LiveUpdate -> Remote -> Remote -> MoveAction -> Key -> AssociatedFile -> CommandPerform
 fromToPerform lu src dest moveaction key afile = do
-	hereuuid <- getUUID
-	loggedpresent <- any (== hereuuid)
-		<$> loggedLocations key
-	ispresent <- inAnnex key
-	go ispresent loggedpresent
+        hereuuid <- getUUID
+        loggedpresent <- any (== hereuuid)
+                <$> loggedLocations key
+        ispresent <- inAnnex key
+        go ispresent loggedpresent
   where
-	-- The content is present, and is logged as present, so it
-	-- can be sent to dest and dropped from src.
-	--
-	-- When resuming an interrupted move --from --to, where the content
-	-- was not present but got downloaded from src, it will not be
-	-- logged present, and so this won't be used. Instead, the local
-	-- content will get dropped after being copied to dest.
-	go True True = do
-		haskey <- Remote.hasKey dest key
-		-- Prepare to drop from src later. Doing this first
-		-- makes "from src" be shown consistently before
-		-- "to dest"
-		dropsrc <- fromsrc True
-		combinecleanups 
-			-- Send to dest, preserve local copy.
-			(todest Nothing (Copy False) haskey)
-			(\senttodest -> if senttodest
-				then dropsrc moveaction
-				else stop
-			)
-	go ispresent _loggedpresent = do
-		haskey <- Remote.hasKey dest key
-		case haskey of
-                	Left err -> do                   
-				showNote (UnquotedString err)
-				stop
-			Right True -> do
-				showAction $ UnquotedString $
-					"from " ++ Remote.name src
-				showAction $ UnquotedString $
-					"to " ++ Remote.name dest
-				-- The log may not indicate dest's copy
-				-- yet, so make sure it does.
-				logChange lu key (Remote.uuid dest) InfoPresent
-				-- Drop from src, checking copies including
-				-- the one already in dest.
-				dropfromsrc id
-			Right False -> do
-				-- Get local copy from src, defer dropping
-				-- from src until later. Note that fromsrc
-				-- does not update the location log.
-				cleanupfromsrc <- if ispresent
-					then return $ const $ next (return True)
-					else fromsrc False
-				-- Lock the local copy for removal early,
-				-- to avoid other processes relying on it
-				-- as a copy, and removing other copies
-				-- (such as the one in src), that prevents
-				-- dropping the local copy later.
-				lockContentForRemoval key stop $ \contentlock ->
-					combinecleanups
-						-- Send to dest and remove local copy.
-						(todest (Just contentlock) Move haskey)
-						(\senttodest ->
-							-- Drop from src, checking
-							-- copies including dest.
-							combinecleanups
-								(cleanupfromsrc (Copy False))
-								(\_ -> if senttodest
-									then dropfromsrc (\l -> UnVerifiedRemote dest : l)
-									else stop
-								)
-						)
+        -- The content is present, and is logged as present, so it
+        -- can be sent to dest and dropped from src.
+        --
+        -- When resuming an interrupted move --from --to, where the content
+        -- was not present but got downloaded from src, it will not be
+        -- logged present, and so this won't be used. Instead, the local
+        -- content will get dropped after being copied to dest.
+        go True True = do
+                haskey <- Remote.hasKey dest key
+                -- Prepare to drop from src later. Doing this first
+                -- makes "from src" be shown consistently before
+                -- "to dest"
+                dropsrc <- fromsrc True
+                combinecleanups 
+                        -- Send to dest, preserve local copy.
+                        (todest Nothing (Copy False) haskey)
+                        (\senttodest -> if senttodest
+                                then dropsrc moveaction
+                                else stop
+                        )
+        go ispresent _loggedpresent = do
+                haskey <- Remote.hasKey dest key
+                case haskey of
+                        Left err -> do                   
+                                showNote (UnquotedString err)
+                                stop
+                        Right True -> do
+                                showAction $ UnquotedString $
+                                        "from " ++ Remote.name src
+                                showAction $ UnquotedString $
+                                        "to " ++ Remote.name dest
+                                -- The log may not indicate dest's copy
+                                -- yet, so make sure it does.
+                                logChange lu key (Remote.uuid dest) InfoPresent
+                                -- Drop from src, checking copies including
+                                -- the one already in dest.
+                                dropfromsrc id
+                        Right False -> do
+                                -- Get local copy from src, defer dropping
+                                -- from src until later. Note that fromsrc
+                                -- does not update the location log.
+                                cleanupfromsrc <- if ispresent
+                                        then return $ const $ next (return True)
+                                        else fromsrc False
+                                -- Lock the local copy for removal early,
+                                -- to avoid other processes relying on it
+                                -- as a copy, and removing other copies
+                                -- (such as the one in src), that prevents
+                                -- dropping the local copy later.
+                                lockContentForRemoval key stop $ \contentlock ->
+                                        combinecleanups
+                                                -- Send to dest and remove local copy.
+                                                (todest (Just contentlock) Move haskey)
+                                                (\senttodest ->
+                                                        -- Drop from src, checking
+                                                        -- copies including dest.
+                                                        combinecleanups
+                                                                (cleanupfromsrc (Copy False))
+                                                                (\_ -> if senttodest
+                                                                        then dropfromsrc (\l -> UnVerifiedRemote dest : l)
+                                                                        else stop
+                                                                )
+                                                )
 
-	fromsrc present = fromPerform' lu present False src moveaction key afile
+        fromsrc present = fromPerform' lu present False src moveaction key afile
 
-	todest mcontentlock moveaction' = toPerform' mcontentlock lu dest moveaction' key afile False
+        todest mcontentlock moveaction' = toPerform' mcontentlock lu dest moveaction' key afile False
 
-	dropfromsrc adjusttocheck = case moveaction of
-		Move -> logMove moveaction (Remote.uuid src) (Remote.uuid dest) True key $ \deststartedwithcopy ->
-			fromDrop lu src (Remote.uuid dest) deststartedwithcopy key afile adjusttocheck
-		_ -> next (return True)
+        dropfromsrc adjusttocheck = case moveaction of
+                Move -> logMove moveaction (Remote.uuid src) (Remote.uuid dest) True key $ \deststartedwithcopy ->
+                        fromDrop lu src (Remote.uuid dest) deststartedwithcopy key afile adjusttocheck
+                _ -> next (return True)
 
-	combinecleanups a b = a >>= \case
-		Just cleanupa -> b True >>= \case
-			Just cleanupb -> return $ Just $ do
-				oka <- cleanupa
-				okb <- cleanupb
-				return (oka && okb)
-			Nothing -> return (Just cleanupa)
-		Nothing -> b False >>= \case
-			Just cleanupb -> return $ Just $ do
-				void cleanupb
-				return False
-			Nothing -> return Nothing
+        combinecleanups a b = a >>= \case
+                Just cleanupa -> b True >>= \case
+                        Just cleanupb -> return $ Just $ do
+                                oka <- cleanupa
+                                okb <- cleanupb
+                                return (oka && okb)
+                        Nothing -> return (Just cleanupa)
+                Nothing -> b False >>= \case
+                        Just cleanupb -> return $ Just $ do
+                                void cleanupb
+                                return False
+                        Nothing -> return Nothing
 
 {- The goal of this command is to allow the user maximum freedom to move
  - files as they like, while avoiding making bad situations any worse
@@ -546,24 +546,24 @@ fromToPerform lu src dest moveaction key afile = do
  -}
 willDropMakeItWorse :: LiveUpdate -> UUID -> UUID -> DestStartedWithCopy -> Key -> AssociatedFile -> Annex DropCheck
 willDropMakeItWorse lu srcuuid destuuid (DestStartedWithCopy deststartedwithcopy _) key afile =
-	ifM (Command.Drop.checkRequiredContent lu (Command.Drop.PreferredContentChecked False) srcuuid key afile)
-		( if deststartedwithcopy || isClusterUUID srcuuid
-			then unlessforced DropCheckNumCopies
-			else ifM checktrustlevel
-				( return DropAllowed
-				, unlessforced DropCheckNumCopies
-				)
-		, unlessforced DropWorse
-		)
+        ifM (Command.Drop.checkRequiredContent lu (Command.Drop.PreferredContentChecked False) srcuuid key afile)
+                ( if deststartedwithcopy || isClusterUUID srcuuid
+                        then unlessforced DropCheckNumCopies
+                        else ifM checktrustlevel
+                                ( return DropAllowed
+                                , unlessforced DropCheckNumCopies
+                                )
+                , unlessforced DropWorse
+                )
   where
-	unlessforced r = ifM (Annex.getRead Annex.force)
-		( return DropAllowed
-		, return r
-		)
-	checktrustlevel = do
-		desttrust <- lookupTrust destuuid
-		srctrust <- lookupTrust srcuuid
-		return (desttrust > UnTrusted || desttrust >= srctrust)
+        unlessforced r = ifM (Annex.getRead Annex.force)
+                ( return DropAllowed
+                , return r
+                )
+        checktrustlevel = do
+                desttrust <- lookupTrust destuuid
+                srctrust <- lookupTrust srcuuid
+                return (desttrust > UnTrusted || desttrust >= srctrust)
 
 data DropCheck = DropWorse | DropAllowed | DropCheckNumCopies
 
@@ -589,40 +589,40 @@ logMoveCleanup (DestStartedWithCopy _ a) = a
 logMove :: MoveAction -> UUID -> UUID -> Bool -> Key -> (DestStartedWithCopy -> Annex a) -> Annex a
 logMove Move srcuuid destuuid deststartedwithcopy key a = go =<< setup
   where
-	logline = L.fromStrict $ B8.unwords
-		[ fromUUID srcuuid
-		, fromUUID destuuid
-		, serializeKey' key
-		]
+        logline = L.fromStrict $ B8.unwords
+                [ fromUUID srcuuid
+                , fromUUID destuuid
+                , serializeKey' key
+                ]
 
-	setup = do
-		logf <- fromRepo gitAnnexMoveLog
-		lckf <- fromRepo gitAnnexMoveLock
-		-- Only log when there was no copy.
-		unless deststartedwithcopy $
-			appendLogFile logf lckf logline
-		return (logf, lckf)
+        setup = do
+                logf <- fromRepo gitAnnexMoveLog
+                lckf <- fromRepo gitAnnexMoveLock
+                -- Only log when there was no copy.
+                unless deststartedwithcopy $
+                        appendLogFile logf lckf logline
+                return (logf, lckf)
 
-	cleanup (logf, lckf) =
-		-- This buffers the log file content in memory.
-		-- The log file length is limited to the number of
-		-- concurrent jobs, times the number of times a move
-		-- (of different files) has been interrupted.
-		-- That could grow without bounds given enough time,
-		-- so the log is also truncated to the most recent
-		-- 100 items.
-		modifyLogFile logf lckf
-			(filter (/= logline) . reverse . take 100 . reverse)
+        cleanup (logf, lckf) =
+                -- This buffers the log file content in memory.
+                -- The log file length is limited to the number of
+                -- concurrent jobs, times the number of times a move
+                -- (of different files) has been interrupted.
+                -- That could grow without bounds given enough time,
+                -- so the log is also truncated to the most recent
+                -- 100 items.
+                modifyLogFile logf lckf
+                        (filter (/= logline) . reverse . take 100 . reverse)
 
-	go fs@(logf, lckf)
-		-- Only need to check log when there is a copy.
-		| deststartedwithcopy = do
-			wasnocopy <- checkLogFile logf lckf (== logline)
-			if wasnocopy
-				then go' fs False
-				else go' fs deststartedwithcopy
-		| otherwise = go' fs deststartedwithcopy
+        go fs@(logf, lckf)
+                -- Only need to check log when there is a copy.
+                | deststartedwithcopy = do
+                        wasnocopy <- checkLogFile logf lckf (== logline)
+                        if wasnocopy
+                                then go' fs False
+                                else go' fs deststartedwithcopy
+                | otherwise = go' fs deststartedwithcopy
 
-	go' fs deststartedwithcopy' = a $
-		DestStartedWithCopy deststartedwithcopy' (cleanup fs)
+        go' fs deststartedwithcopy' = a $
+                DestStartedWithCopy deststartedwithcopy' (cleanup fs)
 logMove _ _ _ _ _ a = a (DestStartedWithCopy False noop)

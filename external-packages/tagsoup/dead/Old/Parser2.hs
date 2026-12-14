@@ -53,10 +53,10 @@ class Str string where
 
 class Str string => P state string where
     -- uncons, standard
-	uncons :: state -> Maybe (Char, state)
+        uncons :: state -> Maybe (Char, state)
     empty :: state -> Bool
     
-	breakStr :: String -> state -> (string, state)
+        breakStr :: String -> state -> (string, state)
     spanF :: (Char -> Bool) -> state -> (string, state)
 
     warning :: String -> [Tag string] -> [Tag string]

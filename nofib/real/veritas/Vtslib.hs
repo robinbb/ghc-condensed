@@ -1,6 +1,6 @@
 module Vtslib( Option(..) , Sum(..) , vforall , exists , assoc ,
-		haskey , uncurry , curry , for , map' , module Core_datatype )
-	      where
+                haskey , uncurry , curry , for , map' , module Core_datatype )
+              where
 
 import Prelude (fromInteger)
 
@@ -56,8 +56,8 @@ assoc :: ( Eq a ) => a -> [(a,b)] -> Option b
 assoc _ [] = NONE
 
 assoc key ((key',entry):l')
-	| key == key' = SOME entry
-	| otherwise   = assoc key l'
+        | key == key' = SOME entry
+        | otherwise   = assoc key l'
 
 
 
@@ -70,9 +70,9 @@ assoc key ((key',entry):l')
 
 
 haskey key al
-	= case assoc key al of
-	      SOME _ -> True
-	      NONE   -> False
+        = case assoc key al of
+              SOME _ -> True
+              NONE   -> False
 
 
 
@@ -157,7 +157,7 @@ for i f y = for (i-1) f ( f y )
 map' :: (Int -> b -> c) -> [b] -> [c]
 
 map' f = mapf 0
-	 where
+         where
          mapf _ [] = []
 
          mapf i (x:l) = f i x : mapf (i+1) l

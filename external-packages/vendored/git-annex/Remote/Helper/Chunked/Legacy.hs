@@ -47,7 +47,7 @@ chunkStream = map (\n -> ".chunk" ++ show n) [1 :: Integer ..]
 listChunks :: FilePath -> String -> [FilePath]
 listChunks basedest chunkcount = take count $ map (basedest ++) chunkStream
   where
-	count = fromMaybe 0 $ readish chunkcount
+        count = fromMaybe 0 $ readish chunkcount
 
 {- For use when there is no chunkCount file; uses the action to find
  - chunks, and returns them, or Nothing if none found. Relies on
@@ -60,11 +60,11 @@ listChunks basedest chunkcount = take count $ map (basedest ++) chunkStream
 probeChunks :: FilePath -> (FilePath -> IO Bool) -> IO [FilePath]
 probeChunks basedest check = go [] $ map (basedest ++) chunkStream
   where
-	go l [] = return (reverse l)
-	go l (c:cs) = ifM (check c)
-		( go (c:l) cs
-		, go l []
-		)
+        go l [] = return (reverse l)
+        go l (c:cs) = ifM (check c)
+                ( go (c:l) cs
+                , go l []
+                )
 
 {- Given the base destination to use to store a value,
  - generates a stream of temporary destinations,
@@ -76,15 +76,15 @@ probeChunks basedest check = go [] $ map (basedest ++) chunkStream
  -}
 storeChunks :: Key -> FilePath -> FilePath -> ([FilePath] -> IO [FilePath]) -> (FilePath -> String -> IO ()) -> (FilePath -> FilePath -> IO ()) -> IO ()
 storeChunks key tmp dest storer recorder finalizer = do
-	stored <- storer tmpdests
-	let chunkcount = basef ++ chunkCount
-	recorder chunkcount (show $ length stored)
-	finalizer tmp dest
-	when (null stored) $
-		giveup "no chunks were stored"
+        stored <- storer tmpdests
+        let chunkcount = basef ++ chunkCount
+        recorder chunkcount (show $ length stored)
+        finalizer tmp dest
+        when (null stored) $
+                giveup "no chunks were stored"
   where
-	basef = tmp ++ fromOsPath (keyFile key)
-	tmpdests = map (basef ++ ) chunkStream
+        basef = tmp ++ fromOsPath (keyFile key)
+        tmpdests = map (basef ++ ) chunkStream
 
 {- Given a list of destinations to use, chunks the data according to the
  - ChunkSize, and runs the storer action to store each chunk. Returns
@@ -99,34 +99,34 @@ storeChunks key tmp dest storer recorder finalizer = do
  -}
 storeChunked :: (Annex () -> IO ()) -> ChunkSize -> [FilePath] -> (FilePath -> L.ByteString -> IO ()) -> L.ByteString -> IO [FilePath]
 storeChunked annexrunner chunksize dests storer content = 
-	either onerr return =<< tryNonAsync (go (Just chunksize) dests)
+        either onerr return =<< tryNonAsync (go (Just chunksize) dests)
   where
-	go _ [] = return [] -- no dests!?
-	go Nothing (d:_) = do
-		storer d content
-		return [d]
-	go (Just sz) _
-		-- always write a chunk, even if the data is 0 bytes
-		| L.null content = go Nothing dests
-		| otherwise = storechunks sz [] dests content
-		
-	onerr e = do
-		annexrunner $ warning (UnquotedString (show e))
-		return []
-	
-	storechunks _ _ [] _ = return [] -- ran out of dests
-	storechunks sz useddests (d:ds) b
-		| L.null b = return $ reverse useddests
-		| otherwise = do
-			let (chunk, b') = L.splitAt sz b
-			storer d chunk
-			storechunks sz (d:useddests) ds b'
+        go _ [] = return [] -- no dests!?
+        go Nothing (d:_) = do
+                storer d content
+                return [d]
+        go (Just sz) _
+                -- always write a chunk, even if the data is 0 bytes
+                | L.null content = go Nothing dests
+                | otherwise = storechunks sz [] dests content
+                
+        onerr e = do
+                annexrunner $ warning (UnquotedString (show e))
+                return []
+        
+        storechunks _ _ [] _ = return [] -- ran out of dests
+        storechunks sz useddests (d:ds) b
+                | L.null b = return $ reverse useddests
+                | otherwise = do
+                        let (chunk, b') = L.splitAt sz b
+                        storer d chunk
+                        storechunks sz (d:useddests) ds b'
 
 {- Writes a series of chunks to a file. The feeder is called to get
  - each chunk.
  -}
 meteredWriteFileChunks :: MeterUpdate -> FilePath -> [v] -> (v -> IO L.ByteString) -> IO ()
 meteredWriteFileChunks meterupdate dest chunks feeder =
-	F.withBinaryFile (toOsPath dest) WriteMode $ \h ->
-		forM_ chunks $
-			meteredWrite meterupdate (S.hPut h) <=< feeder
+        F.withBinaryFile (toOsPath dest) WriteMode $ \h ->
+                forM_ chunks $
+                        meteredWrite meterupdate (S.hPut h) <=< feeder

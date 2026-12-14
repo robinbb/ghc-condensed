@@ -92,7 +92,7 @@
 >     let (n,rest') = span isDigit rest
 >     in if null n
 >           then agLexUnknown cont s
->	    else agLexAttribute cont (\a -> AgTok_SubRef (read n,a)) rest'
+>           else agLexAttribute cont (\a -> AgTok_SubRef (read n,a)) rest'
 > agLexer' cont s@(c:rest)
 >     | isSpace c = agLexer' cont (dropWhile isSpace rest)
 >     | otherwise = agLexUnknown cont s
@@ -105,10 +105,10 @@
 >            | otherwise                    = (reverse t,'$':c:cs)
 >         aux t (c:cs)
 >            | isSpace c || c `elem` "{};=" = (reverse t,c:cs)
->	     | otherwise                    = aux (c:t) cs
+>            | otherwise                    = aux (c:t) cs
 
 > agLexAttribute :: (AgToken -> Pfunc a) -> (String -> AgToken) -> Pfunc a
 > agLexAttribute cont k ('.':x:xs)
->	 | isLower x = let (id,rest) = span (\x -> isAlphaNum x || x == '\'') xs in cont (k (x:id)) rest
->	 | otherwise = \_ -> FailP "bad attribute identifier"
+>        | isLower x = let (id,rest) = span (\x -> isAlphaNum x || x == '\'') xs in cont (k (x:id)) rest
+>        | otherwise = \_ -> FailP "bad attribute identifier"
 > agLexAttribute cont k rest = cont (k "") rest

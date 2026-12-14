@@ -6,15 +6,14 @@
  -}
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.Path.AbsRel (
-	absPathFrom,
-	absPath,
-	relPathCwdToFile,
-	relPathDirToFile,
-	relPathDirToFileAbs,
-	relHome,
+        absPathFrom,
+        absPath,
+        relPathCwdToFile,
+        relPathDirToFile,
+        relPathDirToFileAbs,
+        relHome,
 ) where
 
 import Control.Monad ((>>=))
@@ -56,13 +55,13 @@ absPathFrom dir path = simplifyPath (combine dir path)
  - already exists. -}
 absPath :: OsPath -> IO OsPath
 absPath file
-	-- Avoid unnecessarily getting the current directory when the path
-	-- is already absolute. absPathFrom uses simplifyPath
-	-- so also used here for consistency.
-	| isAbsolute file = return $ simplifyPath file
-	| otherwise = do
-		cwd <- getCurrentDirectory
-		return $ absPathFrom cwd file
+        -- Avoid unnecessarily getting the current directory when the path
+        -- is already absolute. absPathFrom uses simplifyPath
+        -- so also used here for consistency.
+        | isAbsolute file = return $ simplifyPath file
+        | otherwise = do
+                cwd <- getCurrentDirectory
+                return $ absPathFrom cwd file
 
 {- Constructs the minimal relative path from the CWD to a file.
  -
@@ -73,12 +72,12 @@ absPath file
  -}
 relPathCwdToFile :: OsPath -> IO OsPath
 relPathCwdToFile f
-	-- Optimisation: Avoid doing any IO when the path is relative
-	-- and does not contain any ".." component.
-	| isRelative f && not (".." `B.isInfixOf` fromOsPath f) = return f
-	| otherwise = do
-		c <- getCurrentDirectory
-		relPathDirToFile c f
+        -- Optimisation: Avoid doing any IO when the path is relative
+        -- and does not contain any ".." component.
+        | isRelative f && not (".." `B.isInfixOf` fromOsPath f) = return f
+        | otherwise = do
+                c <- getCurrentDirectory
+                relPathDirToFile c f
 
 {- Constructs a minimal relative path from a directory to a file. -}
 relPathDirToFile :: OsPath -> OsPath -> IO OsPath
@@ -87,7 +86,7 @@ relPathDirToFile from to = relPathDirToFileAbs <$> absPath from <*> absPath to
 {- Converts paths in the home directory to use ~/ -}
 relHome :: OsPath -> IO OsPath
 relHome path = do
-	home <- toOsPath <$> myHomeDir
-	return $ if dirContains home path
-		then literalOsPath "~/" <> relPathDirToFileAbs home path
-		else path
+        home <- toOsPath <$> myHomeDir
+        return $ if dirContains home path
+                then literalOsPath "~/" <> relPathDirToFileAbs home path
+                else path

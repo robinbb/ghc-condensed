@@ -26,7 +26,7 @@ import Utility.Exception
 #endif
 
 newtype MonotonicTimestamp = MonotonicTimestamp Integer
-	deriving (Show, Eq, Ord, Num)
+        deriving (Show, Eq, Ord, Num)
 
 -- On linux, this uses a clock that advances while the system is suspended,
 -- except for on very old kernels (eg 2.6.32).
@@ -34,10 +34,10 @@ newtype MonotonicTimestamp = MonotonicTimestamp Integer
 -- not advance while suspended.
 currentMonotonicTimestamp :: IO MonotonicTimestamp
 currentMonotonicTimestamp =
-	(MonotonicTimestamp . fromIntegral . Clock.sec) <$>
+        (MonotonicTimestamp . fromIntegral . Clock.sec) <$>
 #ifdef linux_HOST_OS
-		(tryNonAsync (Clock.getTime Clock.Boottime)
-			>>= either (const $ Clock.getTime Clock.Monotonic) return)
+                (tryNonAsync (Clock.getTime Clock.Boottime)
+                        >>= either (const $ Clock.getTime Clock.Monotonic) return)
 #else
-		Clock.getTime Clock.Monotonic
+                Clock.getTime Clock.Monotonic
 #endif

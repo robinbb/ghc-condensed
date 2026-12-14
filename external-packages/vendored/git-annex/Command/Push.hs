@@ -14,6 +14,6 @@ import Command.Sync hiding (cmd)
 
 cmd :: Command
 cmd = withAnnexOptions [jobsOption, backendOption] $
-	command "push" SectionCommon 
-		"push content to remotes"
-		(paramRepeating paramRemote) (seek <--< optParser PushMode)
+        command "push" SectionCommon 
+                "push content to remotes"
+                (paramRepeating paramRemote) (seek <--< optParser PushMode)

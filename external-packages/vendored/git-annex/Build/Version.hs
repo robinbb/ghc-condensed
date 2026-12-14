@@ -1,7 +1,6 @@
 {- Package version determination. -}
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Build.Version where
 
@@ -44,45 +43,45 @@ isReleaseBuild = (== Just "1") <$> catchMaybeIO (getEnv "RELEASE_BUILD")
  - or this is a release build, just use the version from the CHANGELOG. -}
 getVersion :: IO Version
 getVersion = do
-	changelogversion <- getChangelogVersion
-	ifM (isReleaseBuild)
-		( return changelogversion
-		, catchDefaultIO changelogversion $ do
-			gitversion <- takeWhile (\c -> isAlphaNum c) <$> readProcess "sh"
-				[ "-c"
-				, "git log -n 1 --format=format:'%H'"
-				]
-			return $ if null gitversion
-				then changelogversion
-				else concat
-					[ changelogversion
-					, "-g"
-					, gitversion
-					]
-		)
-	
+        changelogversion <- getChangelogVersion
+        ifM (isReleaseBuild)
+                ( return changelogversion
+                , catchDefaultIO changelogversion $ do
+                        gitversion <- takeWhile (\c -> isAlphaNum c) <$> readProcess "sh"
+                                [ "-c"
+                                , "git log -n 1 --format=format:'%H'"
+                                ]
+                        return $ if null gitversion
+                                then changelogversion
+                                else concat
+                                        [ changelogversion
+                                        , "-g"
+                                        , gitversion
+                                        ]
+                )
+        
 getChangelogVersion :: IO Version
 getChangelogVersion = do
-	changelog <- F.readFileString (literalOsPath "CHANGELOG")
-	let verline = takeWhile (/= '\n') changelog
-	return $ middle (words verline !! 1)
+        changelog <- F.readFileString (literalOsPath "CHANGELOG")
+        let verline = takeWhile (/= '\n') changelog
+        return $ middle (words verline !! 1)
   where
-	middle = drop 1 . (maybe (error "init: empty list") NE.init . NE.nonEmpty)
+        middle = drop 1 . (maybe (error "init: empty list") NE.init . NE.nonEmpty)
 
 writeVersion :: Version -> IO ()
 writeVersion ver = catchMaybeIO (F.readFile' f) >>= \case
-	Just s | s == body -> return ()
-	_ -> F.writeFile' f body
+        Just s | s == body -> return ()
+        _ -> F.writeFile' f body
   where
-	body = encodeBS $ unlines $ concat
-		[ header
-		, ["packageversion :: String"]
-		, ["packageversion = \"" ++ ver ++ "\""]
-		, footer
-		]
-	header = [
-		  "{- Automatically generated. -}"
-		, ""
-		]
-	footer = []
-	f = literalOsPath "Build/Version"
+        body = encodeBS $ unlines $ concat
+                [ header
+                , ["packageversion :: String"]
+                , ["packageversion = \"" ++ ver ++ "\""]
+                , footer
+                ]
+        header = [
+                  "{- Automatically generated. -}"
+                , ""
+                ]
+        footer = []
+        f = literalOsPath "Build/Version"

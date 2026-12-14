@@ -8,7 +8,7 @@
  -}
 
 module Utility.Android (
-	osAndroid
+        osAndroid
 ) where
 
 import Data.Bool (Bool(False))
@@ -25,7 +25,7 @@ import Common
 osAndroid :: IO Bool
 #ifdef linux_HOST_OS
 osAndroid = catchDefaultIO False $
-	("Android" `isPrefixOf` ) <$> readProcess "uname" ["-o"]
+        ("Android" `isPrefixOf` ) <$> readProcess "uname" ["-o"]
 #else
 osAndroid = return False
 #endif

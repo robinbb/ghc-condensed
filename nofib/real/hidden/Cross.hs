@@ -17,11 +17,11 @@ import Data.List(nub)--1.3
 
 cross :: Edge -> Edge -> [(Vector,Vector)]
 cross l k = [(s(l) + lambda`mulv`h(l), s(k) + mu`mulv`h(k))
-	    |(lambda,mu) <- solve (-h l) (h k) (s l - s k)
-	    ,0 <= lambda && lambda <= 1 && 0 <= mu && mu <= 1]
+            |(lambda,mu) <- solve (-h l) (h k) (s l - s k)
+            ,0 <= lambda && lambda <= 1 && 0 <= mu && mu <= 1]
 
 -- overlap computes the important points on the border of plate ls
 -- that are inside ks (and of course also inside ls)
 overlap :: Plate -> Plate -> [Vector]
 overlap (Plt _ ls) p2@(Plt _ ks)= nub ([s(l)| l<-ls, s(l)`into` p2] ++
-				       [p| l<-ls, k<-ks , (p,_)<-cross l k] )
+                                       [p| l<-ls, k<-ks , (p,_)<-cross l k] )

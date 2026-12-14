@@ -17,11 +17,11 @@ diff a b = if a>b then a-b else b-a
 
 bcroot :: Int -> Int
 bcroot n = root' 0 n
-	   where root' a b = if a+1>=b then b
+           where root' a b = if a+1>=b then b
                              else if s<n then root' m b
                              else if n<s then root' a m
                              else m
-	                     where
+                             where
                              m = (a+b) `div` 2
                              s = m*m
 

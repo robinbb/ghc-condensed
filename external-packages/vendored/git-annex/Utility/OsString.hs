@@ -8,13 +8,12 @@
 
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE PackageImports #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.OsString (
-	module X,
-	length,
+        module X,
+        length,
 #ifndef WITH_OSPATH
-	toChar,
+        toChar,
 #endif
 ) where
 

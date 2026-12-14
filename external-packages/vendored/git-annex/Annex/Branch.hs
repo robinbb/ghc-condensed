@@ -8,45 +8,45 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 module Annex.Branch (
-	fullname,
-	name,
-	hasOrigin,
-	hasSibling,
-	siblingBranches,
-	remoteTrackingBranch,
-	create,
-	getBranch,
-	UpdateMade(..),
-	update,
-	forceUpdate,
-	updateTo,
-	get,
-	getLocal,
-	getLocal',
-	getHistorical,
-	getRef,
-	getUnmergedRefs,
-	RegardingUUID(..),
-	change,
-	ChangeOrAppend(..),
-	changeOrAppend,
-	maybeChange,
-	commitMessage,
-	createMessage,
-	commit,
-	forceCommit,
-	files,
-	rememberTreeish,
-	performTransitions,
-	checkTransitionedRef,
-	withIndex,
-	precache,
-	UnmergedBranches(..),
-	FileContents,
-	overBranchFileContents,
-	overJournalFileContents,
-	combineStaleJournalWithBranch,
-	updatedFromTree,
+        fullname,
+        name,
+        hasOrigin,
+        hasSibling,
+        siblingBranches,
+        remoteTrackingBranch,
+        create,
+        getBranch,
+        UpdateMade(..),
+        update,
+        forceUpdate,
+        updateTo,
+        get,
+        getLocal,
+        getLocal',
+        getHistorical,
+        getRef,
+        getUnmergedRefs,
+        RegardingUUID(..),
+        change,
+        ChangeOrAppend(..),
+        changeOrAppend,
+        maybeChange,
+        commitMessage,
+        createMessage,
+        commit,
+        forceCommit,
+        files,
+        rememberTreeish,
+        performTransitions,
+        checkTransitionedRef,
+        withIndex,
+        precache,
+        UnmergedBranches(..),
+        FileContents,
+        overBranchFileContents,
+        overJournalFileContents,
+        combineStaleJournalWithBranch,
+        updatedFromTree,
 ) where
 
 import Data.String (fromString)
@@ -125,7 +125,7 @@ originTrackingBranch = Git.Ref $ "refs/remotes/origin/" <> fromRef' name
 {- Name of the remote tracking branch for a remote. -}
 remoteTrackingBranch :: RemoteName -> Git.Ref
 remoteTrackingBranch remotename = Git.Ref $ 
-	"refs/remotes/" <> encodeBS remotename <> "/" <> fromRef' name
+        "refs/remotes/" <> encodeBS remotename <> "/" <> fromRef' name
 
 {- Does origin/git-annex exist? -}
 hasOrigin :: Annex Bool
@@ -148,28 +148,28 @@ create = void getBranch
 getBranch :: Annex Git.Sha
 getBranch = maybe (hasOrigin >>= go >>= use) return =<< branchsha
   where
-	go True = do
-		inRepo $ Git.Command.run
-			[ Param "branch"
-			, Param "--no-track"
-			, Param $ fromRef name
-			, Param $ fromRef originTrackingBranch
-			]
-		fromMaybe (giveup $ "failed to create " ++ fromRef name)
-			<$> branchsha
-	go False = withIndex' True $ do
-		-- Create the index file. This is not necessary,
-		-- except to avoid a bug in git 2.37 that causes
-		-- git write-tree to segfault when the index file does not
-		-- exist.
-		inRepo $ flip Git.UpdateIndex.streamUpdateIndex []
-		cmode <- annexCommitMode <$> Annex.getGitConfig
-		cmessage <- createMessage
-		inRepo $ Git.Branch.commitAlways cmode cmessage fullname []
-	use sha = do
-		setIndexSha sha
-		return sha
-	branchsha = inRepo $ Git.Ref.sha fullname
+        go True = do
+                inRepo $ Git.Command.run
+                        [ Param "branch"
+                        , Param "--no-track"
+                        , Param $ fromRef name
+                        , Param $ fromRef originTrackingBranch
+                        ]
+                fromMaybe (giveup $ "failed to create " ++ fromRef name)
+                        <$> branchsha
+        go False = withIndex' True $ do
+                -- Create the index file. This is not necessary,
+                -- except to avoid a bug in git 2.37 that causes
+                -- git write-tree to segfault when the index file does not
+                -- exist.
+                inRepo $ flip Git.UpdateIndex.streamUpdateIndex []
+                cmode <- annexCommitMode <$> Annex.getGitConfig
+                cmessage <- createMessage
+                inRepo $ Git.Branch.commitAlways cmode cmessage fullname []
+        use sha = do
+                setIndexSha sha
+                return sha
+        branchsha = inRepo $ Git.Ref.sha fullname
 
 {- Ensures that the branch and index are up-to-date; should be
  - called before data is read from it. Runs only once per git-annex run. -}
@@ -198,124 +198,124 @@ forceUpdate = updateTo =<< siblingBranches
  -}
 updateTo :: [(Git.Sha, Git.Branch)] -> Annex UpdateMade
 updateTo pairs = ifM (annexMergeAnnexBranches <$> Annex.getGitConfig)
-	( updateTo' pairs
-	, return (UpdateMade False False)
-	)
+        ( updateTo' pairs
+        , return (UpdateMade False False)
+        )
 
 updateTo' :: [(Git.Sha, Git.Branch)] -> Annex UpdateMade
 updateTo' pairs = do
-	-- ensure branch exists, and get its current ref
-	branchref <- getBranch
-	ignoredrefs <- getIgnoredRefs
-	let unignoredrefs = excludeset ignoredrefs pairs
-	(tomerge, notnewer) <- if null unignoredrefs
-		then return ([], [])
-		else do
-			mergedrefs <- getMergedRefs
-			partitionM isnewer $
-				excludeset mergedrefs unignoredrefs
-	{- In a read-only repository, catching permission denied lets
+        -- ensure branch exists, and get its current ref
+        branchref <- getBranch
+        ignoredrefs <- getIgnoredRefs
+        let unignoredrefs = excludeset ignoredrefs pairs
+        (tomerge, notnewer) <- if null unignoredrefs
+                then return ([], [])
+                else do
+                        mergedrefs <- getMergedRefs
+                        partitionM isnewer $
+                                excludeset mergedrefs unignoredrefs
+        {- In a read-only repository, catching permission denied lets
 	 - query operations still work, although they will need to do
 	 - additional work since the refs are not merged. -}
-	catchPermissionDenied
-		(const (updatefailedperms tomerge))
-		(go branchref tomerge notnewer)
+        catchPermissionDenied
+                (const (updatefailedperms tomerge))
+                (go branchref tomerge notnewer)
   where
-	excludeset s = filter (\(r, _) -> S.notMember r s)
+        excludeset s = filter (\(r, _) -> S.notMember r s)
 
-	isnewer (r, _) = inRepo $ Git.Branch.changed fullname r
+        isnewer (r, _) = inRepo $ Git.Branch.changed fullname r
 
-	go branchref tomerge notnewer = do
-		dirty <- journalDirty gitAnnexJournalDir
-		journalcleaned <- if null tomerge
-			{- Even when no refs need to be merged, the index
+        go branchref tomerge notnewer = do
+                dirty <- journalDirty gitAnnexJournalDir
+                journalcleaned <- if null tomerge
+                        {- Even when no refs need to be merged, the index
 			 - may still be updated if the branch has gotten ahead 
 			 - of the index, or just if the journal is dirty. -}
-			then ifM (needUpdateIndex branchref)
-				( lockJournal $ \jl -> do
-					forceUpdateIndex jl branchref
-					{- When there are journalled changes
+                        then ifM (needUpdateIndex branchref)
+                                ( lockJournal $ \jl -> do
+                                        forceUpdateIndex jl branchref
+                                        {- When there are journalled changes
 					 - as well as the branch being updated,
 					 - a commit needs to be done. -}
-					when dirty $
-						go' branchref dirty [] jl
-					return True
-				, if dirty
-					then ifM (annexAlwaysCommit <$> Annex.getGitConfig)
-						( lockJournal $ \jl -> do
-							go' branchref dirty [] jl
-							return True
-						, return False
-						)
-					else return True
-				)
-			else lockJournal $ \jl -> do
-				go' branchref dirty tomerge jl
-				return True
-		journalclean <- if journalcleaned
-			then not <$> privateUUIDsKnown
-			else pure False
-		addMergedRefs notnewer
-		return $ UpdateMade
-			{ refsWereMerged = not (null tomerge)
-			, journalClean = journalclean 
-			}
-	
-	go' branchref dirty tomerge jl = stagejournalwhen dirty jl $ do
-		let (refs, branches) = unzip tomerge
-		merge_desc <- if null tomerge
-			then commitMessage
-			else return $ "merging " ++
-				unwords (map Git.Ref.describe branches) ++ 
-				" into " ++ fromRef name
-		localtransitions <- getLocalTransitions
-		unless (null tomerge) $ do
-			showSideAction (UnquotedString merge_desc)
-			mapM_ checkBranchDifferences refs
-			mergeIndex jl refs
-		let commitrefs = nub $ fullname:refs
-		ifM (handleTransitions jl localtransitions commitrefs)
-			( runAnnexHook postUpdateAnnexHook annexPostUpdateCommand
-			, do
-				ff <- if dirty
-					then return False
-					else inRepo $ Git.Branch.fastForward fullname refs
-				if ff
-					then updateIndex jl branchref
-					else commitIndex jl branchref merge_desc commitrefs
-			)
-		addMergedRefs tomerge
-		invalidateCacheAll
-	
-	stagejournalwhen dirty jl a
-		| dirty = stageJournal jl a
-		| otherwise = withIndex a
-	
-	-- Preparing for read-only branch access with unmerged remote refs.
-	updatefailedperms tomerge = do
-		let refs = map fst tomerge
-		-- Gather any transitions that are new to either the
-		-- local branch or a remote ref, which will need to be
-		-- applied on the fly.
-		localts <- getLocalTransitions
-		remotets <- mapM getRefTransitions refs
-		ts <- if all (localts ==) remotets
-			then return []
-			else 
-				let tcs = mapMaybe getTransitionCalculator $
-					knownTransitionList $
-						combineTransitions (localts:remotets)
-				in if null tcs
-					then return []
-					else do
-						config <- Annex.getGitConfig
-						trustmap <- calcTrustMap <$> getStaged trustLog
-						remoteconfigmap <- calcRemoteConfigMap <$> getStaged remoteLog
-						return $ map (\c -> c trustmap remoteconfigmap config) tcs
-		return $ UpdateFailedPermissions 
-			{ refsUnmerged = refs
-			, newTransitions = ts
-			}
+                                        when dirty $
+                                                go' branchref dirty [] jl
+                                        return True
+                                , if dirty
+                                        then ifM (annexAlwaysCommit <$> Annex.getGitConfig)
+                                                ( lockJournal $ \jl -> do
+                                                        go' branchref dirty [] jl
+                                                        return True
+                                                , return False
+                                                )
+                                        else return True
+                                )
+                        else lockJournal $ \jl -> do
+                                go' branchref dirty tomerge jl
+                                return True
+                journalclean <- if journalcleaned
+                        then not <$> privateUUIDsKnown
+                        else pure False
+                addMergedRefs notnewer
+                return $ UpdateMade
+                        { refsWereMerged = not (null tomerge)
+                        , journalClean = journalclean 
+                        }
+        
+        go' branchref dirty tomerge jl = stagejournalwhen dirty jl $ do
+                let (refs, branches) = unzip tomerge
+                merge_desc <- if null tomerge
+                        then commitMessage
+                        else return $ "merging " ++
+                                unwords (map Git.Ref.describe branches) ++ 
+                                " into " ++ fromRef name
+                localtransitions <- getLocalTransitions
+                unless (null tomerge) $ do
+                        showSideAction (UnquotedString merge_desc)
+                        mapM_ checkBranchDifferences refs
+                        mergeIndex jl refs
+                let commitrefs = nub $ fullname:refs
+                ifM (handleTransitions jl localtransitions commitrefs)
+                        ( runAnnexHook postUpdateAnnexHook annexPostUpdateCommand
+                        , do
+                                ff <- if dirty
+                                        then return False
+                                        else inRepo $ Git.Branch.fastForward fullname refs
+                                if ff
+                                        then updateIndex jl branchref
+                                        else commitIndex jl branchref merge_desc commitrefs
+                        )
+                addMergedRefs tomerge
+                invalidateCacheAll
+        
+        stagejournalwhen dirty jl a
+                | dirty = stageJournal jl a
+                | otherwise = withIndex a
+        
+        -- Preparing for read-only branch access with unmerged remote refs.
+        updatefailedperms tomerge = do
+                let refs = map fst tomerge
+                -- Gather any transitions that are new to either the
+                -- local branch or a remote ref, which will need to be
+                -- applied on the fly.
+                localts <- getLocalTransitions
+                remotets <- mapM getRefTransitions refs
+                ts <- if all (localts ==) remotets
+                        then return []
+                        else 
+                                let tcs = mapMaybe getTransitionCalculator $
+                                        knownTransitionList $
+                                                combineTransitions (localts:remotets)
+                                in if null tcs
+                                        then return []
+                                        else do
+                                                config <- Annex.getGitConfig
+                                                trustmap <- calcTrustMap <$> getStaged trustLog
+                                                remoteconfigmap <- calcRemoteConfigMap <$> getStaged remoteLog
+                                                return $ map (\c -> c trustmap remoteconfigmap config) tcs
+                return $ UpdateFailedPermissions 
+                        { refsUnmerged = refs
+                        , newTransitions = ts
+                        }
 
 {- Gets the content of a file, which may be in the journal, or in the index
  - (and committed to the branch). 
@@ -332,33 +332,33 @@ updateTo' pairs = do
  -}
 get :: OsPath -> Annex L.ByteString
 get file = do
-	st <- update
-	case getCache file st of
-		Just content -> return content
-		Nothing -> do
-			content <- if journalIgnorable st
-				then getRef fullname file
-				else if null (unmergedRefs st) 
-					then getLocal file
-					else unmergedbranchfallback st
-			setCache file content
-			return content
+        st <- update
+        case getCache file st of
+                Just content -> return content
+                Nothing -> do
+                        content <- if journalIgnorable st
+                                then getRef fullname file
+                                else if null (unmergedRefs st) 
+                                        then getLocal file
+                                        else unmergedbranchfallback st
+                        setCache file content
+                        return content
   where
-	unmergedbranchfallback st = do
-		l <- getLocal file
-		bs <- forM (unmergedRefs st) $ \ref -> getRef ref file
-		let content = l <> mconcat bs
-		return $ applytransitions (unhandledTransitions st) content
-	applytransitions [] content = content
-	applytransitions (changer:rest) content = case changer file content of
-		PreserveFile -> applytransitions rest content
-		ChangeFile builder -> do
-			let content' = toLazyByteString builder
-			if L.null content'
-				-- File is deleted, can't run any other
-				-- transitions on it.
-				then content'
-				else applytransitions rest content'
+        unmergedbranchfallback st = do
+                l <- getLocal file
+                bs <- forM (unmergedRefs st) $ \ref -> getRef ref file
+                let content = l <> mconcat bs
+                return $ applytransitions (unhandledTransitions st) content
+        applytransitions [] content = content
+        applytransitions (changer:rest) content = case changer file content of
+                PreserveFile -> applytransitions rest content
+                ChangeFile builder -> do
+                        let content' = toLazyByteString builder
+                        if L.null content'
+                                -- File is deleted, can't run any other
+                                -- transitions on it.
+                                then content'
+                                else applytransitions rest content'
 
 {- When the git-annex branch is unable to be updated due to permissions,
  - and there are other git-annex branches that have not been merged into
@@ -372,15 +372,15 @@ getUnmergedRefs = unmergedRefs <$> update
  -}
 precache :: OsPath -> L.ByteString -> Annex ()
 precache file branchcontent = do
-	st <- getState
-	content <- if journalIgnorable st
-		then pure branchcontent
-		else getJournalFileStale (GetPrivate True) file >>= return . \case
-			NoJournalledContent -> branchcontent
-			JournalledContent journalcontent -> journalcontent
-			PossiblyStaleJournalledContent journalcontent ->
-				branchcontent <> journalcontent
-	setCache file content
+        st <- getState
+        content <- if journalIgnorable st
+                then pure branchcontent
+                else getJournalFileStale (GetPrivate True) file >>= return . \case
+                        NoJournalledContent -> branchcontent
+                        JournalledContent journalcontent -> journalcontent
+                        PossiblyStaleJournalledContent journalcontent ->
+                                branchcontent <> journalcontent
+        setCache file content
 
 {- Like get, but does not merge the branch, so the info returned may not
  - reflect changes in remotes.
@@ -391,31 +391,31 @@ getLocal = getLocal' (GetPrivate True)
 
 getLocal' :: GetPrivate -> OsPath -> Annex L.ByteString
 getLocal' getprivate file = do
-	fastDebug "Annex.Branch" ("read " ++ fromOsPath file)
-	go =<< getJournalFileStale getprivate file
+        fastDebug "Annex.Branch" ("read " ++ fromOsPath file)
+        go =<< getJournalFileStale getprivate file
   where
-	go NoJournalledContent = getRef fullname file
-	go (JournalledContent journalcontent) = return journalcontent
-	go (PossiblyStaleJournalledContent journalcontent) = do
-		v <- getRef fullname file
-		return (v <> journalcontent)
+        go NoJournalledContent = getRef fullname file
+        go (JournalledContent journalcontent) = return journalcontent
+        go (PossiblyStaleJournalledContent journalcontent) = do
+                v <- getRef fullname file
+                return (v <> journalcontent)
 
 {- Gets the content of a file as staged in the branch's index. -}
 getStaged :: OsPath -> Annex L.ByteString
 getStaged = getRef indexref
   where
-	-- This makes git cat-file be run with ":file",
-	-- so it looks at the index.
-	indexref = Ref ""
+        -- This makes git cat-file be run with ":file",
+        -- so it looks at the index.
+        indexref = Ref ""
 
 getHistorical :: RefDate -> OsPath -> Annex L.ByteString
 getHistorical date file =
-	-- This check avoids some ugly error messages when the reflog
-	-- is empty.
-	ifM (null <$> inRepo (Git.RefLog.get' [Param (fromRef fullname), Param "-n1"]))
-		( giveup ("No reflog for " ++ fromRef fullname)
-		, getRef (Git.Ref.dateRef fullname date) file
-		)
+        -- This check avoids some ugly error messages when the reflog
+        -- is empty.
+        ifM (null <$> inRepo (Git.RefLog.get' [Param (fromRef fullname), Param "-n1"]))
+                ( giveup ("No reflog for " ++ fromRef fullname)
+                , getRef (Git.Ref.dateRef fullname date) file
+                )
 
 getRef :: Ref -> OsPath -> Annex L.ByteString
 getRef ref file = withIndex $ catFile ref file
@@ -435,17 +435,17 @@ change ru file f = lockJournal $ \jl -> f <$> getToChange ru file >>= set jl ru 
  - so another concurrent call to this cannot happen while it is running. -}
 maybeChange :: Journalable content => RegardingUUID -> OsPath -> (L.ByteString -> Maybe content) -> Annex () -> Annex Bool
 maybeChange ru file f onchange = lockJournal $ \jl -> do
-	v <- getToChange ru file
-	case f v of
-		Just jv ->
-			let b = journalableByteString jv
-			in if v /= b
-				then do
-					set jl ru file b
-					onchange
-					return True
-				else return False
-		_ -> return False
+        v <- getToChange ru file
+        case f v of
+                Just jv ->
+                        let b = journalableByteString jv
+                        in if v /= b
+                                then do
+                                        set jl ru file b
+                                        onchange
+                                        return True
+                                else return False
+                _ -> return False
 
 data ChangeOrAppend t = Change t | Append t
 
@@ -468,34 +468,34 @@ data ChangeOrAppend t = Change t | Append t
  -}
 changeOrAppend :: Journalable content => RegardingUUID -> OsPath -> (L.ByteString -> ChangeOrAppend content) -> Annex ()
 changeOrAppend ru file f = lockJournal $ \jl ->
-	checkCanAppendJournalFile jl ru file >>= \case
-		Just appendable -> ifM (annexAlwaysCompact <$> Annex.getGitConfig)
-			( do
-				oldc <- getToChange ru file
-				case f oldc of
-					Change newc -> set jl ru file newc
-					Append toappend -> 
-						set jl ru file $
-							oldc <> journalableByteString toappend
-						-- Use this instead in v11
-						-- or whatever.
-						-- append jl file appendable toappend
-			, case f mempty of
-				-- Append even though a change was
-				-- requested; since mempty was passed in,
-				-- the lines requested to change are
-				-- minimized.
-				Change newc -> append jl file appendable newc
-				Append toappend -> append jl file appendable toappend
-			)
-		Nothing -> do
-			oldc <- getToChange ru file
-			case f oldc of
-				Change newc -> set jl ru file newc
-				-- Journal file does not exist yet, so
-				-- cannot append and have to write it all.
-				Append toappend -> set jl ru file $
-					oldc <> journalableByteString toappend
+        checkCanAppendJournalFile jl ru file >>= \case
+                Just appendable -> ifM (annexAlwaysCompact <$> Annex.getGitConfig)
+                        ( do
+                                oldc <- getToChange ru file
+                                case f oldc of
+                                        Change newc -> set jl ru file newc
+                                        Append toappend -> 
+                                                set jl ru file $
+                                                        oldc <> journalableByteString toappend
+                                                -- Use this instead in v11
+                                                -- or whatever.
+                                                -- append jl file appendable toappend
+                        , case f mempty of
+                                -- Append even though a change was
+                                -- requested; since mempty was passed in,
+                                -- the lines requested to change are
+                                -- minimized.
+                                Change newc -> append jl file appendable newc
+                                Append toappend -> append jl file appendable toappend
+                        )
+                Nothing -> do
+                        oldc <- getToChange ru file
+                        case f oldc of
+                                Change newc -> set jl ru file newc
+                                -- Journal file does not exist yet, so
+                                -- cannot append and have to write it all.
+                                Append toappend -> set jl ru file $
+                                        oldc <> journalableByteString toappend
 
 {- Only get private information when the RegardingUUID is itself private. -}
 getToChange :: RegardingUUID -> OsPath -> Annex L.ByteString
@@ -512,22 +512,22 @@ getToChange ru f = flip getLocal' f . GetPrivate =<< regardingPrivateUUID ru
  -}
 set :: Journalable content => JournalLocked -> RegardingUUID -> OsPath -> content -> Annex ()
 set jl ru f c = do
-	journalChanged
-	setJournalFile jl ru f c
-	fastDebug "Annex.Branch" ("set " ++ fromOsPath f)
-	-- Could cache the new content, but it would involve
-	-- evaluating a Journalable Builder twice, which is not very
-	-- efficient. Instead, assume that it's not common to need to read
-	-- a log file immediately after writing it.
-	invalidateCache f
+        journalChanged
+        setJournalFile jl ru f c
+        fastDebug "Annex.Branch" ("set " ++ fromOsPath f)
+        -- Could cache the new content, but it would involve
+        -- evaluating a Journalable Builder twice, which is not very
+        -- efficient. Instead, assume that it's not common to need to read
+        -- a log file immediately after writing it.
+        invalidateCache f
 
 {- Appends content to the journal file. -}
 append :: Journalable content => JournalLocked -> OsPath -> AppendableJournalFile -> content -> Annex ()
 append jl f appendable toappend = do
-	journalChanged
-	appendJournalFile jl appendable toappend
-	fastDebug "Annex.Branch" ("append " ++ fromOsPath f)
-	invalidateCache f
+        journalChanged
+        appendJournalFile jl appendable toappend
+        fastDebug "Annex.Branch" ("append " ++ fromOsPath f)
+        invalidateCache f
 
 {- Commit message used when making a commit of whatever data has changed
  - to the git-annex branch. -}
@@ -540,10 +540,10 @@ createMessage = fromMaybe "branch created" <$> getCommitMessage
 
 getCommitMessage :: Annex (Maybe String)
 getCommitMessage = 
-	outputOfAnnexHook commitMessageAnnexHook annexCommitMessageCommand
-		>>= \case
-			Just msg -> return (Just msg)
-			Nothing -> annexCommitMessage <$> Annex.getGitConfig
+        outputOfAnnexHook commitMessageAnnexHook annexCommitMessageCommand
+                >>= \case
+                        Just msg -> return (Just msg)
+                        Nothing -> annexCommitMessage <$> Annex.getGitConfig
 
 {- Stages the journal, and commits staged changes to the branch. -}
 commit :: String -> Annex ()
@@ -553,9 +553,9 @@ commit = whenM (journalDirty gitAnnexJournalDir) . forceCommit
  - changes. -}
 forceCommit :: String -> Annex ()
 forceCommit message = lockJournal $ \jl ->
-	stageJournal jl $ do
-		ref <- getBranch
-		commitIndex jl ref message [fullname]
+        stageJournal jl $ do
+                ref <- getBranch
+                commitIndex jl ref message [fullname]
 
 {- Commits the staged changes in the index to the branch.
  - 
@@ -581,43 +581,43 @@ forceCommit message = lockJournal $ \jl ->
  -}
 commitIndex :: JournalLocked -> Git.Ref -> String -> [Git.Ref] -> Annex ()
 commitIndex jl branchref message parents = do
-	showStoringStateAction
-	commitIndex' jl branchref message message 0 parents
+        showStoringStateAction
+        commitIndex' jl branchref message message 0 parents
 commitIndex' :: JournalLocked -> Git.Ref -> String -> String -> Integer -> [Git.Ref] -> Annex ()
 commitIndex' jl branchref message basemessage retrynum parents = do
-	updateIndex jl branchref
-	cmode <- annexCommitMode <$> Annex.getGitConfig
-	committedref <- inRepo $ Git.Branch.commitAlways cmode message fullname parents
-	setIndexSha committedref
-	parentrefs <- commitparents <$> catObject committedref
-	when (racedetected branchref parentrefs) $
-		fixrace committedref parentrefs
+        updateIndex jl branchref
+        cmode <- annexCommitMode <$> Annex.getGitConfig
+        committedref <- inRepo $ Git.Branch.commitAlways cmode message fullname parents
+        setIndexSha committedref
+        parentrefs <- commitparents <$> catObject committedref
+        when (racedetected branchref parentrefs) $
+                fixrace committedref parentrefs
   where
-	-- look for "parent ref" lines and return the refs
-	commitparents = map (Git.Ref . snd) . filter isparent .
-		map (toassoc . L.toStrict) . L.split newline
-	newline = fromIntegral (ord '\n')
-	toassoc = separate' (== (fromIntegral (ord ' ')))
-	isparent (k,_) = k == "parent"
-		
-	{- The race can be detected by checking the commit's
+        -- look for "parent ref" lines and return the refs
+        commitparents = map (Git.Ref . snd) . filter isparent .
+                map (toassoc . L.toStrict) . L.split newline
+        newline = fromIntegral (ord '\n')
+        toassoc = separate' (== (fromIntegral (ord ' ')))
+        isparent (k,_) = k == "parent"
+                
+        {- The race can be detected by checking the commit's
 	 - parent, which will be the newly pushed branch,
 	 - instead of the expected ref that the index was updated to. -}
-	racedetected expectedref parentrefs
-		| expectedref `elem` parentrefs = False -- good parent
-		| otherwise = True -- race!
-		
-	{- To recover from the race, union merge the lost refs
+        racedetected expectedref parentrefs
+                | expectedref `elem` parentrefs = False -- good parent
+                | otherwise = True -- race!
+                
+        {- To recover from the race, union merge the lost refs
 	 - into the index. -}
-	fixrace committedref lostrefs = do
-		showSideAction "recovering from race"
-		let retrynum' = retrynum+1
-		-- small sleep to let any activity that caused
-		-- the race settle down
-		liftIO $ threadDelay (100000 + fromInteger retrynum')
-		mergeIndex jl lostrefs
-		let racemessage = basemessage ++ " (recovery from race #" ++ show retrynum' ++ "; expected commit parent " ++ show branchref ++ " but found " ++ show lostrefs ++ " )"
-		commitIndex' jl committedref racemessage basemessage retrynum' [committedref]
+        fixrace committedref lostrefs = do
+                showSideAction "recovering from race"
+                let retrynum' = retrynum+1
+                -- small sleep to let any activity that caused
+                -- the race settle down
+                liftIO $ threadDelay (100000 + fromInteger retrynum')
+                mergeIndex jl lostrefs
+                let racemessage = basemessage ++ " (recovery from race #" ++ show retrynum' ++ "; expected commit parent " ++ show branchref ++ " but found " ++ show lostrefs ++ " )"
+                commitIndex' jl committedref racemessage basemessage retrynum' [committedref]
 
 {- Lists all files on the branch. including ones in the journal
  - that have not been committed yet. 
@@ -631,19 +631,19 @@ commitIndex' jl branchref message basemessage retrynum parents = do
  -}
 files :: Annex (Maybe ([OsPath], IO Bool))
 files = do
-	st <- update
+        st <- update
         if not (null (unmergedRefs st))
-		then return Nothing
-		else do
-			(bfs, cleanup) <- branchFiles
-			jfs <- journalledFiles
-			pjfs <- journalledFilesPrivate
-			-- ++ forces the content of the first list to be
-			-- buffered in memory, so use journalledFiles,
-			-- which should be much smaller most of the time.
-			-- branchFiles will stream as the list is consumed.
-			let l = jfs ++ pjfs ++ bfs
-			return (Just (l, cleanup))
+                then return Nothing
+                else do
+                        (bfs, cleanup) <- branchFiles
+                        jfs <- journalledFiles
+                        pjfs <- journalledFilesPrivate
+                        -- ++ forces the content of the first list to be
+                        -- buffered in memory, so use journalledFiles,
+                        -- which should be much smaller most of the time.
+                        -- branchFiles will stream as the list is consumed.
+                        let l = jfs ++ pjfs ++ bfs
+                        return (Just (l, cleanup))
 
 {- Files in the branch, not including any from journalled changes,
  - and without updating the branch. -}
@@ -652,9 +652,9 @@ branchFiles = withIndex $ inRepo branchFiles'
 
 branchFiles' :: Git.Repo -> IO ([OsPath], IO Bool)
 branchFiles' = Git.Command.pipeNullSplit'' toOsPath $
-	lsTreeParams Git.LsTree.LsTreeRecursive (Git.LsTree.LsTreeLong False)
-		fullname
-		[Param "--name-only"]
+        lsTreeParams Git.LsTree.LsTreeRecursive (Git.LsTree.LsTreeLong False)
+                fullname
+                [Param "--name-only"]
 
 {- Populates the branch's index file with the current branch contents.
  - 
@@ -664,16 +664,16 @@ branchFiles' = Git.Command.pipeNullSplit'' toOsPath $
  -}
 genIndex :: Git.Repo -> IO ()
 genIndex g = Git.UpdateIndex.streamUpdateIndex g
-	[Git.UpdateIndex.lsTree fullname g]
+        [Git.UpdateIndex.lsTree fullname g]
 
 {- Merges the specified refs into the index.
  - Any changes staged in the index will be preserved. -}
 mergeIndex :: JournalLocked -> [Git.Ref] -> Annex ()
 mergeIndex jl branches = do
-	prepareModifyIndex jl
-	withHashObjectHandle $ \hashhandle ->
-		withCatFileHandle $ \ch ->
-			inRepo $ \g -> Git.UnionMerge.mergeIndex hashhandle ch g branches
+        prepareModifyIndex jl
+        withHashObjectHandle $ \hashhandle ->
+                withCatFileHandle $ \ch ->
+                        inRepo $ \g -> Git.UnionMerge.mergeIndex hashhandle ch g branches
 
 {- Removes any stale git lock file, to avoid git falling over when
  - updating the index.
@@ -687,20 +687,20 @@ mergeIndex jl branches = do
  -}
 prepareModifyIndex :: JournalLocked -> Annex ()
 prepareModifyIndex _jl = do
-	index <- fromRepo gitAnnexIndex
-	void $ liftIO $ tryIO $
-		removeFile (index <> literalOsPath ".lock")
+        index <- fromRepo gitAnnexIndex
+        void $ liftIO $ tryIO $
+                removeFile (index <> literalOsPath ".lock")
 
 {- Runs an action using the branch's index file. -}
 withIndex :: Annex a -> Annex a
 withIndex = withIndex' False
 withIndex' :: Bool -> Annex a -> Annex a
 withIndex' bootstrapping a = withIndexFile AnnexIndexFile $ \f -> do
-	checkIndexOnce $ unlessM (liftIO $ doesFileExist f) $ do
-		unless bootstrapping create
-		createAnnexDirectory $ takeDirectory f
-		unless bootstrapping $ inRepo genIndex
-	a
+        checkIndexOnce $ unlessM (liftIO $ doesFileExist f) $ do
+                unless bootstrapping create
+                createAnnexDirectory $ takeDirectory f
+                unless bootstrapping $ inRepo genIndex
+        a
 
 {- Updates the branch's index to reflect the current contents of the branch.
  - Any changes staged in the index will be preserved.
@@ -710,28 +710,28 @@ withIndex' bootstrapping a = withIndexFile AnnexIndexFile $ \f -> do
  -}
 updateIndex :: JournalLocked -> Git.Ref -> Annex ()
 updateIndex jl branchref = whenM (needUpdateIndex branchref) $
-	forceUpdateIndex jl branchref
+        forceUpdateIndex jl branchref
 
 forceUpdateIndex :: JournalLocked -> Git.Ref -> Annex ()
 forceUpdateIndex jl branchref = do
-	withIndex $ mergeIndex jl [fullname]
-	setIndexSha branchref
+        withIndex $ mergeIndex jl [fullname]
+        setIndexSha branchref
 
 {- Checks if the index needs to be updated. -}
 needUpdateIndex :: Git.Ref -> Annex Bool
 needUpdateIndex branchref = do
-	f <- fromRepo gitAnnexIndexStatus
-	committedref <- Git.Ref . firstLine' <$>
-		liftIO (catchDefaultIO mempty $ F.readFile' f)
-	return (committedref /= branchref)
+        f <- fromRepo gitAnnexIndexStatus
+        committedref <- Git.Ref . firstLine' <$>
+                liftIO (catchDefaultIO mempty $ F.readFile' f)
+        return (committedref /= branchref)
 
 {- Record that the branch's index has been updated to correspond to a
  - given sha of the branch. -}
 setIndexSha :: Git.Sha -> Annex ()
 setIndexSha ref = do
-	f <- fromRepo gitAnnexIndexStatus
-	writeLogFile f $ fromRef ref ++ "\n"
-	runAnnexHook postUpdateAnnexHook annexPostUpdateCommand
+        f <- fromRepo gitAnnexIndexStatus
+        writeLogFile f $ fromRef ref ++ "\n"
+        runAnnexHook postUpdateAnnexHook annexPostUpdateCommand
 
 {- Stages the journal into the index, and runs an action that
  - commits the index to the branch. Note that the action is run
@@ -746,46 +746,46 @@ setIndexSha ref = do
  -}
 stageJournal :: JournalLocked -> Annex () -> Annex ()
 stageJournal jl commitindex = withIndex $ withOtherTmp $ \tmpdir -> do
-	prepareModifyIndex jl
-	g <- gitRepo
-	st <- getState
-	let dir = gitAnnexJournalDir st g
-	(jlogf, jlogh) <- openjlog tmpdir
-	withHashObjectHandle $ \h ->
-		withJournalHandle gitAnnexJournalDir $ \jh ->
-			Git.UpdateIndex.streamUpdateIndex g
-				[genstream dir h jh jlogh]
-	commitindex
-	liftIO $ cleanup dir jlogh jlogf
+        prepareModifyIndex jl
+        g <- gitRepo
+        st <- getState
+        let dir = gitAnnexJournalDir st g
+        (jlogf, jlogh) <- openjlog tmpdir
+        withHashObjectHandle $ \h ->
+                withJournalHandle gitAnnexJournalDir $ \jh ->
+                        Git.UpdateIndex.streamUpdateIndex g
+                                [genstream dir h jh jlogh]
+        commitindex
+        liftIO $ cleanup dir jlogh jlogf
   where
-	genstream dir h jh jlogh streamer = readDirectory jh >>= \case
-		Nothing -> return ()
-		Just file -> do
-			let file' = toOsPath file
-			let path = dir </> file'
-			unless (file' `elem` dirCruft) $ whenM (isfile path) $ do
-				sha <- Git.HashObject.hashFile h path
-				B.hPutStr jlogh (file <> "\n")
-				streamer $ Git.UpdateIndex.updateIndexLine
-					sha TreeFile (asTopFilePath $ fileJournal file')
-			genstream dir h jh jlogh streamer
-	isfile file = isRegularFile <$> R.getFileStatus (fromOsPath file)
-	-- Clean up the staged files, as listed in the temp log file.
-	-- The temp file is used to avoid needing to buffer all the
-	-- filenames in memory.
-	cleanup dir jlogh jlogf = do
-		hFlush jlogh
-		hSeek jlogh AbsoluteSeek 0
-		stagedfs <- lines <$> hGetContents jlogh
-		mapM_ (removeFile . (dir </>) . toOsPath) stagedfs
-		hClose jlogh
-		removeWhenExistsWith removeFile jlogf
-	openjlog tmpdir = liftIO $ openTmpFileIn tmpdir (literalOsPath "jlog")
+        genstream dir h jh jlogh streamer = readDirectory jh >>= \case
+                Nothing -> return ()
+                Just file -> do
+                        let file' = toOsPath file
+                        let path = dir </> file'
+                        unless (file' `elem` dirCruft) $ whenM (isfile path) $ do
+                                sha <- Git.HashObject.hashFile h path
+                                B.hPutStr jlogh (file <> "\n")
+                                streamer $ Git.UpdateIndex.updateIndexLine
+                                        sha TreeFile (asTopFilePath $ fileJournal file')
+                        genstream dir h jh jlogh streamer
+        isfile file = isRegularFile <$> R.getFileStatus (fromOsPath file)
+        -- Clean up the staged files, as listed in the temp log file.
+        -- The temp file is used to avoid needing to buffer all the
+        -- filenames in memory.
+        cleanup dir jlogh jlogf = do
+                hFlush jlogh
+                hSeek jlogh AbsoluteSeek 0
+                stagedfs <- lines <$> hGetContents jlogh
+                mapM_ (removeFile . (dir </>) . toOsPath) stagedfs
+                hClose jlogh
+                removeWhenExistsWith removeFile jlogf
+        openjlog tmpdir = liftIO $ openTmpFileIn tmpdir (literalOsPath "jlog")
 
 getLocalTransitions :: Annex Transitions
 getLocalTransitions = 
-	parseTransitionsStrictly "local"
-		<$> getLocal transitionsLog
+        parseTransitionsStrictly "local"
+                <$> getLocal transitionsLog
 
 {- This is run after the refs have been merged into the index,
  - but before the result is committed to the branch.
@@ -805,73 +805,73 @@ getLocalTransitions =
  -}
 handleTransitions :: JournalLocked -> Transitions -> [Git.Ref] -> Annex Bool
 handleTransitions jl localts refs = do
-	remotets <- mapM getRefTransitions refs
-	if all (localts ==) remotets
-		then return False
-		else do
-			let m = M.fromList (zip refs remotets)
-			let allts = combineTransitions (localts:remotets)
-			let (transitionedrefs, untransitionedrefs) =
-				partition (\r -> M.lookup r m == Just allts) refs
-			performTransitionsLocked jl allts (localts /= allts) transitionedrefs
-			ignoreRefs untransitionedrefs
-			return True
+        remotets <- mapM getRefTransitions refs
+        if all (localts ==) remotets
+                then return False
+                else do
+                        let m = M.fromList (zip refs remotets)
+                        let allts = combineTransitions (localts:remotets)
+                        let (transitionedrefs, untransitionedrefs) =
+                                partition (\r -> M.lookup r m == Just allts) refs
+                        performTransitionsLocked jl allts (localts /= allts) transitionedrefs
+                        ignoreRefs untransitionedrefs
+                        return True
 
 {- Checks if the passed ref is to a sha that has been merged into the
  - git-annex branch already, but was not able to be listed as a parent due
  - to a transition. If so, returns the sha. -}
 checkTransitionedRef :: Git.Ref -> Annex (Maybe Git.Sha)
 checkTransitionedRef r = do
-	ir <- getIgnoredRefs
-	if S.null ir
-		then return Nothing
-		else inRepo (Git.Ref.sha r) >>= \case
-			Just sha | S.member sha ir -> return (Just sha)
-			_ -> return Nothing
+        ir <- getIgnoredRefs
+        if S.null ir
+                then return Nothing
+                else inRepo (Git.Ref.sha r) >>= \case
+                        Just sha | S.member sha ir -> return (Just sha)
+                        _ -> return Nothing
 
 {- Performs the specified transitions on the contents of the index file,
  - commits it to the branch, or creates a new branch.
  -}
 performTransitions :: Transitions -> Bool -> [Ref] -> Annex ()
 performTransitions ts neednewlocalbranch transitionedrefs = lockJournal $ \jl ->
-	performTransitionsLocked jl ts neednewlocalbranch transitionedrefs
+        performTransitionsLocked jl ts neednewlocalbranch transitionedrefs
 performTransitionsLocked :: JournalLocked -> Transitions -> Bool -> [Ref] -> Annex ()
 performTransitionsLocked jl ts neednewlocalbranch transitionedrefs = do
-	-- For simplicity & speed, we're going to use the Annex.Queue to
-	-- update the git-annex branch, while it usually holds changes
-	-- for the head branch. Flush any such changes.
-	Annex.Queue.flush
-	-- Stop any running git cat-files, to ensure that the
-	-- getStaged calls below use the current index, and not some older
-	-- one.
-	catFileStop
-	withIndex $ do
-		prepareModifyIndex jl
-		run $ mapMaybe getTransitionCalculator tlist
-		Annex.Queue.flush
-		if neednewlocalbranch
-			then do
-				cmode <- annexCommitMode <$> Annex.getGitConfig
-				-- Creating a new empty branch must happen
-				-- atomically, so if this is interrupted,
-				-- it will not leave the new branch created
-				-- but without exports grafted in.
-				c <- inRepo $ Git.Branch.commitShaAlways
-					cmode message transitionedrefs
-				void $ regraftexports c
-			else do
-				ref <- getBranch
-				ref' <- regraftexports ref
-				commitIndex jl ref' message
-					(nub $ fullname:transitionedrefs)
+        -- For simplicity & speed, we're going to use the Annex.Queue to
+        -- update the git-annex branch, while it usually holds changes
+        -- for the head branch. Flush any such changes.
+        Annex.Queue.flush
+        -- Stop any running git cat-files, to ensure that the
+        -- getStaged calls below use the current index, and not some older
+        -- one.
+        catFileStop
+        withIndex $ do
+                prepareModifyIndex jl
+                run $ mapMaybe getTransitionCalculator tlist
+                Annex.Queue.flush
+                if neednewlocalbranch
+                        then do
+                                cmode <- annexCommitMode <$> Annex.getGitConfig
+                                -- Creating a new empty branch must happen
+                                -- atomically, so if this is interrupted,
+                                -- it will not leave the new branch created
+                                -- but without exports grafted in.
+                                c <- inRepo $ Git.Branch.commitShaAlways
+                                        cmode message transitionedrefs
+                                void $ regraftexports c
+                        else do
+                                ref <- getBranch
+                                ref' <- regraftexports ref
+                                commitIndex jl ref' message
+                                        (nub $ fullname:transitionedrefs)
   where
-	message
-		| neednewlocalbranch && null transitionedrefs = "new branch for transition " ++ tdesc
-		| otherwise = "continuing transition " ++ tdesc
-	tdesc = intercalate ", " (map describeTransition tlist)
-	tlist = knownTransitionList ts
+        message
+                | neednewlocalbranch && null transitionedrefs = "new branch for transition " ++ tdesc
+                | otherwise = "continuing transition " ++ tdesc
+        tdesc = intercalate ", " (map describeTransition tlist)
+        tlist = knownTransitionList ts
 
-	{- The changes to make to the branch are calculated and applied to
+        {- The changes to make to the branch are calculated and applied to
 	 - the branch directly, rather than going through the journal,
 	 - which would be innefficient. (And the journal is not designed
 	 - to hold changes to every file in the branch at once.)
@@ -880,104 +880,104 @@ performTransitionsLocked jl ts neednewlocalbranch transitionedrefs = do
 	 - its new content is remembered and fed into the code for subsequent
 	 - transitions.
 	 -}
-	run [] = noop
-	run changers = do
-		config <- Annex.getGitConfig
-		trustmap <- calcTrustMap <$> getStaged trustLog
-		remoteconfigmap <- calcRemoteConfigMap <$> getStaged remoteLog
-		-- partially apply, improves performance
-		let changers' = map (\c -> c trustmap remoteconfigmap config) changers
-		(fs, cleanup) <- branchFiles
-		forM_ fs $ \f -> do
-			content <- getStaged f
-			apply changers' f content
-		liftIO $ void cleanup
-	
-	apply [] _ _ = return ()
-	apply (changer:rest) file content = case changer file content of
-		PreserveFile -> apply rest file content
-		ChangeFile builder -> do
-			let content' = toLazyByteString builder
-			if L.null content'
-				then do
-					Annex.Queue.addUpdateIndex
-						=<< inRepo (Git.UpdateIndex.unstageFile file)
-					-- File is deleted; can't run any other
-					-- transitions on it.
-					return ()
-				else do
-					sha <- hashBlob content'
-					Annex.Queue.addUpdateIndex $ Git.UpdateIndex.pureStreamer $
-						Git.UpdateIndex.updateIndexLine sha TreeFile (asTopFilePath file)
-					apply rest file content'
+        run [] = noop
+        run changers = do
+                config <- Annex.getGitConfig
+                trustmap <- calcTrustMap <$> getStaged trustLog
+                remoteconfigmap <- calcRemoteConfigMap <$> getStaged remoteLog
+                -- partially apply, improves performance
+                let changers' = map (\c -> c trustmap remoteconfigmap config) changers
+                (fs, cleanup) <- branchFiles
+                forM_ fs $ \f -> do
+                        content <- getStaged f
+                        apply changers' f content
+                liftIO $ void cleanup
+        
+        apply [] _ _ = return ()
+        apply (changer:rest) file content = case changer file content of
+                PreserveFile -> apply rest file content
+                ChangeFile builder -> do
+                        let content' = toLazyByteString builder
+                        if L.null content'
+                                then do
+                                        Annex.Queue.addUpdateIndex
+                                                =<< inRepo (Git.UpdateIndex.unstageFile file)
+                                        -- File is deleted; can't run any other
+                                        -- transitions on it.
+                                        return ()
+                                else do
+                                        sha <- hashBlob content'
+                                        Annex.Queue.addUpdateIndex $ Git.UpdateIndex.pureStreamer $
+                                                Git.UpdateIndex.updateIndexLine sha TreeFile (asTopFilePath file)
+                                        apply rest file content'
 
-	-- Trees mentioned in export.log were grafted into the old
-	-- git-annex branch to make sure they remain available.
-	-- Re-graft the trees.
-	regraftexports parent = do
-		l <- exportedTreeishes . M.elems . parseExportLogMap
-			<$> getStaged exportLog
-		c <- regraft l parent
-		inRepo $ Git.Branch.update' fullname c
-		setIndexSha c
-		return c
-	  where
-		regraft [] c = pure c
-		regraft (et:ets) c =
-			-- Verify that the tree object exists.
-			catObjectDetails et >>= \case
-				Just _ ->
-					prepRememberTreeish et graftpoint c
-						>>= regraft ets
-				Nothing -> regraft ets c
-		graftpoint = asTopFilePath exportTreeGraftPoint
+        -- Trees mentioned in export.log were grafted into the old
+        -- git-annex branch to make sure they remain available.
+        -- Re-graft the trees.
+        regraftexports parent = do
+                l <- exportedTreeishes . M.elems . parseExportLogMap
+                        <$> getStaged exportLog
+                c <- regraft l parent
+                inRepo $ Git.Branch.update' fullname c
+                setIndexSha c
+                return c
+          where
+                regraft [] c = pure c
+                regraft (et:ets) c =
+                        -- Verify that the tree object exists.
+                        catObjectDetails et >>= \case
+                                Just _ ->
+                                        prepRememberTreeish et graftpoint c
+                                                >>= regraft ets
+                                Nothing -> regraft ets c
+                graftpoint = asTopFilePath exportTreeGraftPoint
 
 checkBranchDifferences :: Git.Ref -> Annex ()
 checkBranchDifferences ref = do
-	theirdiffs <- allDifferences . parseDifferencesLog
-		<$> catFile ref differenceLog
-	mydiffs <- annexDifferences <$> Annex.getGitConfig
-	when (theirdiffs /= mydiffs) $
-		giveup "Remote repository is tuned in incompatible way; cannot be merged with local repository."
+        theirdiffs <- allDifferences . parseDifferencesLog
+                <$> catFile ref differenceLog
+        mydiffs <- annexDifferences <$> Annex.getGitConfig
+        when (theirdiffs /= mydiffs) $
+                giveup "Remote repository is tuned in incompatible way; cannot be merged with local repository."
 
 ignoreRefs :: [Git.Sha] -> Annex ()
 ignoreRefs rs = do
-	old <- getIgnoredRefs
-	let s = S.unions [old, S.fromList rs]
-	f <- fromRepo gitAnnexIgnoredRefs
-	writeLogFile f $
-		unlines $ map fromRef $ S.elems s
+        old <- getIgnoredRefs
+        let s = S.unions [old, S.fromList rs]
+        f <- fromRepo gitAnnexIgnoredRefs
+        writeLogFile f $
+                unlines $ map fromRef $ S.elems s
 
 getIgnoredRefs :: Annex (S.Set Git.Sha)
 getIgnoredRefs = 
-	S.fromList . mapMaybe Git.Sha.extractSha . fileLines' <$> content
+        S.fromList . mapMaybe Git.Sha.extractSha . fileLines' <$> content
   where
-	content = do
-		f <- fromRepo gitAnnexIgnoredRefs
-		liftIO $ catchDefaultIO mempty $ F.readFile' f
+        content = do
+                f <- fromRepo gitAnnexIgnoredRefs
+                liftIO $ catchDefaultIO mempty $ F.readFile' f
 
 addMergedRefs :: [(Git.Sha, Git.Branch)] -> Annex ()
 addMergedRefs [] = return ()
 addMergedRefs new = do
-	old <- getMergedRefs'
-	-- Keep only the newest sha for each branch.
-	let l = nubBy ((==) `on` snd) (new ++ old)
-	f <- fromRepo gitAnnexMergedRefs
-	writeLogFile f $
-		unlines $ map (\(s, b) -> fromRef s ++ '\t' : fromRef b) l
+        old <- getMergedRefs'
+        -- Keep only the newest sha for each branch.
+        let l = nubBy ((==) `on` snd) (new ++ old)
+        f <- fromRepo gitAnnexMergedRefs
+        writeLogFile f $
+                unlines $ map (\(s, b) -> fromRef s ++ '\t' : fromRef b) l
 
 getMergedRefs :: Annex (S.Set Git.Sha)
 getMergedRefs = S.fromList . map fst <$> getMergedRefs'
 
 getMergedRefs' :: Annex [(Git.Sha, Git.Branch)]
 getMergedRefs' = do
-	f <- fromRepo gitAnnexMergedRefs
-	s <- liftIO $ catchDefaultIO mempty $ F.readFile' f
-	return $ map parse $ fileLines' s
+        f <- fromRepo gitAnnexMergedRefs
+        s <- liftIO $ catchDefaultIO mempty $ F.readFile' f
+        return $ map parse $ fileLines' s
   where
-	parse l = 
-		let (s, b) = separate' (== (fromIntegral (ord '\t'))) l
-		in (Ref s, Ref b)
+        parse l = 
+                let (s, b) = separate' (== (fromIntegral (ord '\t'))) l
+                in (Ref s, Ref b)
 
 {- Grafts a treeish into the branch at the specified location,
  - and then removes it. This ensures that the treeish won't get garbage
@@ -988,28 +988,28 @@ getMergedRefs' = do
  -}
 rememberTreeish :: Git.Ref -> TopFilePath -> Annex Git.Sha
 rememberTreeish treeish graftpoint = lockJournal $ \jl -> do
-	branchref <- getBranch
-	updateIndex jl branchref
-	c <- prepRememberTreeish treeish graftpoint branchref
-	inRepo $ Git.Branch.update' fullname c
-	-- The tree in c is the same as the tree in branchref,
-	-- and the index was updated to that above, so it's safe to
-	-- say that the index contains c.
-	setIndexSha c
-	return c
+        branchref <- getBranch
+        updateIndex jl branchref
+        c <- prepRememberTreeish treeish graftpoint branchref
+        inRepo $ Git.Branch.update' fullname c
+        -- The tree in c is the same as the tree in branchref,
+        -- and the index was updated to that above, so it's safe to
+        -- say that the index contains c.
+        setIndexSha c
+        return c
 
 {- Create a series of commits that graft a tree onto the parent commit,
  - and then remove it. -}
 prepRememberTreeish :: Git.Ref -> TopFilePath -> Git.Ref -> Annex Git.Sha
 prepRememberTreeish treeish graftpoint parent = do
-	origtree <- fromMaybe (giveup "unable to determine git-annex branch tree") <$>
-		inRepo (Git.Ref.tree parent)
-	addedt <- inRepo $ Git.Tree.graftTree treeish graftpoint origtree
-	cmode <- annexCommitMode <$> Annex.getGitConfig
-	c <- inRepo $ Git.Branch.commitTree cmode
-		["graft"] [parent] addedt
-	inRepo $ Git.Branch.commitTree cmode
-		["graft cleanup"] [c] origtree
+        origtree <- fromMaybe (giveup "unable to determine git-annex branch tree") <$>
+                inRepo (Git.Ref.tree parent)
+        addedt <- inRepo $ Git.Tree.graftTree treeish graftpoint origtree
+        cmode <- annexCommitMode <$> Annex.getGitConfig
+        c <- inRepo $ Git.Branch.commitTree cmode
+                ["graft"] [parent] addedt
+        inRepo $ Git.Branch.commitTree cmode
+                ["graft cleanup"] [c] origtree
 
 {- UnmergedBranches is used to indicate when a value was calculated in a
  - read-only repository that has other git-annex branches that have not
@@ -1017,8 +1017,8 @@ prepRememberTreeish treeish graftpoint parent = do
  - branches.
  -}
 data UnmergedBranches t
-	= UnmergedBranches t 
-	| NoUnmergedBranches t
+        = UnmergedBranches t 
+        | NoUnmergedBranches t
 
 {- Runs an action on the content of selected files from the branch.
  - This is much faster than reading the content of each file in turn,
@@ -1032,80 +1032,80 @@ data UnmergedBranches t
  - the branch at the point it was read.
  -}
 overBranchFileContents
-	:: Bool
-	-- ^ Should files in the journal be ignored? When False,
-	-- the content of journalled files is combined with files in the
-	-- git-annex branch. And also, at the end, the callback is run
-	-- on each journalled file, in case some journalled files are new
-	-- files that do not yet appear in the branch. Note that this means
-	-- the callback can be run more than once on the same filename,
-	-- and in this case it's also possible for the callback to be
-	-- passed some of the same file content repeatedly.
-	-> (OsPath -> Maybe v)
-	-> (Annex (FileContents v Bool) -> Annex a)
-	-> Annex (UnmergedBranches (a, Git.Sha))
+        :: Bool
+        -- ^ Should files in the journal be ignored? When False,
+        -- the content of journalled files is combined with files in the
+        -- git-annex branch. And also, at the end, the callback is run
+        -- on each journalled file, in case some journalled files are new
+        -- files that do not yet appear in the branch. Note that this means
+        -- the callback can be run more than once on the same filename,
+        -- and in this case it's also possible for the callback to be
+        -- passed some of the same file content repeatedly.
+        -> (OsPath -> Maybe v)
+        -> (Annex (FileContents v Bool) -> Annex a)
+        -> Annex (UnmergedBranches (a, Git.Sha))
 overBranchFileContents ignorejournal select go = do
-	st <- update
-	let st' = if ignorejournal
-		then st { journalIgnorable = True }
-		else st
-	v <- overBranchFileContents' select go st'
-	return $ if not (null (unmergedRefs st))
-		then UnmergedBranches v
-		else NoUnmergedBranches v
+        st <- update
+        let st' = if ignorejournal
+                then st { journalIgnorable = True }
+                else st
+        v <- overBranchFileContents' select go st'
+        return $ if not (null (unmergedRefs st))
+                then UnmergedBranches v
+                else NoUnmergedBranches v
 
 overBranchFileContents'
-	:: (OsPath -> Maybe v)
-	-> (Annex (FileContents v Bool) -> Annex a)
-	-> BranchState
-	-> Annex (a, Git.Sha)
+        :: (OsPath -> Maybe v)
+        -> (Annex (FileContents v Bool) -> Annex a)
+        -> BranchState
+        -> Annex (a, Git.Sha)
 overBranchFileContents' select go st = do
-	g <- Annex.gitRepo
-	branchsha <- getBranch
-	(l, cleanup) <- inRepo $ Git.LsTree.lsTree
-		Git.LsTree.LsTreeRecursive
-		(Git.LsTree.LsTreeLong False)
-		branchsha
-	let select' f = fmap (\v -> (v, f)) (select f)
-	buf <- liftIO newEmptyMVar
-	let go' reader = go $ liftIO reader >>= \case
-		Just ((v, f), content) -> do
-			content' <- checkjournal f content >>= return . \case
-				Nothing -> Nothing
-				Just c -> Just (c, Just False)
-			return (Just (v, f, content'))
-		Nothing
-			| journalIgnorable st -> return Nothing
-			| otherwise ->
-				overJournalFileContents' buf False (handlestale branchsha) select
-	res <- catObjectStreamLsTree l (select' . getTopFilePath . Git.LsTree.file) g go'
-		`finally` liftIO (void cleanup)
-	return (res, branchsha)
+        g <- Annex.gitRepo
+        branchsha <- getBranch
+        (l, cleanup) <- inRepo $ Git.LsTree.lsTree
+                Git.LsTree.LsTreeRecursive
+                (Git.LsTree.LsTreeLong False)
+                branchsha
+        let select' f = fmap (\v -> (v, f)) (select f)
+        buf <- liftIO newEmptyMVar
+        let go' reader = go $ liftIO reader >>= \case
+                Just ((v, f), content) -> do
+                        content' <- checkjournal f content >>= return . \case
+                                Nothing -> Nothing
+                                Just c -> Just (c, Just False)
+                        return (Just (v, f, content'))
+                Nothing
+                        | journalIgnorable st -> return Nothing
+                        | otherwise ->
+                                overJournalFileContents' buf False (handlestale branchsha) select
+        res <- catObjectStreamLsTree l (select' . getTopFilePath . Git.LsTree.file) g go'
+                `finally` liftIO (void cleanup)
+        return (res, branchsha)
   where
-	checkjournal f branchcontent
-		| journalIgnorable st = return branchcontent
-		| otherwise = getJournalFileStale (GetPrivate True) f >>= return . \case
-			NoJournalledContent -> branchcontent
-			JournalledContent journalledcontent ->
-				Just journalledcontent
-			PossiblyStaleJournalledContent journalledcontent ->
-				Just (fromMaybe mempty branchcontent <> journalledcontent)
-	
-	handlestale branchsha f journalledcontent = do
-		-- This is expensive, but happens only when there is a
-		-- private journal file.
-		branchcontent <- getRef branchsha f
-		return (combineStaleJournalWithBranch branchcontent journalledcontent, Just True)
+        checkjournal f branchcontent
+                | journalIgnorable st = return branchcontent
+                | otherwise = getJournalFileStale (GetPrivate True) f >>= return . \case
+                        NoJournalledContent -> branchcontent
+                        JournalledContent journalledcontent ->
+                                Just journalledcontent
+                        PossiblyStaleJournalledContent journalledcontent ->
+                                Just (fromMaybe mempty branchcontent <> journalledcontent)
+        
+        handlestale branchsha f journalledcontent = do
+                -- This is expensive, but happens only when there is a
+                -- private journal file.
+                branchcontent <- getRef branchsha f
+                return (combineStaleJournalWithBranch branchcontent journalledcontent, Just True)
 
 combineStaleJournalWithBranch :: L.ByteString -> L.ByteString -> L.ByteString
 combineStaleJournalWithBranch branchcontent journalledcontent =
-	branchcontent <> journalledcontent
+        branchcontent <> journalledcontent
 
 {- Check if the git-annex branch has been updated from the oldtree.
  - If so, returns the tuple of the old and new trees. -}
 updatedFromTree :: Git.Sha -> Annex (Maybe (Git.Sha, Git.Sha))
 updatedFromTree oldtree =
-	inRepo (Git.Ref.tree fullname) >>= \case
-		Just currtree | currtree /= oldtree ->
-			return $ Just (oldtree, currtree)
-		_ -> return Nothing
+        inRepo (Git.Ref.tree fullname) >>= \case
+                Just currtree | currtree /= oldtree ->
+                        return $ Just (oldtree, currtree)
+                _ -> return Nothing

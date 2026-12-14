@@ -9,13 +9,13 @@
 {-# LANGUAGE CPP #-}
 
 module Annex.View.ViewedFile (
-	ViewedFile,
-	MkViewedFile,
-	viewedFileFromReference,
-	viewedFileFromReference',
-	viewedFileReuse,
-	dirFromViewedFile,
-	prop_viewedFile_roundtrips,
+        ViewedFile,
+        MkViewedFile,
+        viewedFileFromReference,
+        viewedFileFromReference',
+        viewedFileReuse,
+        dirFromViewedFile,
+        prop_viewedFile_roundtrips,
 ) where
 
 import Data.String (fromString)
@@ -52,43 +52,43 @@ type MkViewedFile = OsPath -> ViewedFile
  -}
 viewedFileFromReference :: GitConfig -> MkViewedFile
 viewedFileFromReference g = viewedFileFromReference'
-	(annexMaxExtensionLength g)
-	(annexMaxExtensions g)
+        (annexMaxExtensionLength g)
+        (annexMaxExtensions g)
 
 viewedFileFromReference' :: Maybe Int -> Maybe Int -> MkViewedFile
 viewedFileFromReference' maxextlen maxextensions f = toOsPath $ concat $
-	[ escape (fromOsPath base')
-	, if null dirs
-		then ""
-		else "_%" ++ intercalate "%" (map (escape . fromOsPath) dirs) ++ "%"
-	, escape $ fromRawFilePath $ S.concat extensions'
-	]
+        [ escape (fromOsPath base')
+        , if null dirs
+                then ""
+                else "_%" ++ intercalate "%" (map (escape . fromOsPath) dirs) ++ "%"
+        , escape $ fromRawFilePath $ S.concat extensions'
+        ]
   where
-	(path, basefile) = splitFileName f
-	dirs = filter (/= literalOsPath ".") $
-		map dropTrailingPathSeparator (splitPath path)
-	(base, extensions) = case maxextlen of
-		Nothing -> splitShortExtensions basefile'
-		Just n -> splitShortExtensions' (n+1) basefile'
-	{- Limit number of extensions. -}
-	maxextensions' = fromMaybe maxExtensions maxextensions
-	(base', extensions')
-		| length extensions <= maxextensions' = (base, extensions)
-		| otherwise = 
-			let (es,more) = splitAt maxextensions' (reverse extensions)
-			in (base <> toOsPath (mconcat (reverse more)), reverse es)
-	{- On Windows, if the filename looked like "dir/c:foo" then
+        (path, basefile) = splitFileName f
+        dirs = filter (/= literalOsPath ".") $
+                map dropTrailingPathSeparator (splitPath path)
+        (base, extensions) = case maxextlen of
+                Nothing -> splitShortExtensions basefile'
+                Just n -> splitShortExtensions' (n+1) basefile'
+        {- Limit number of extensions. -}
+        maxextensions' = fromMaybe maxExtensions maxextensions
+        (base', extensions')
+                | length extensions <= maxextensions' = (base, extensions)
+                | otherwise = 
+                        let (es,more) = splitAt maxextensions' (reverse extensions)
+                        in (base <> toOsPath (mconcat (reverse more)), reverse es)
+        {- On Windows, if the filename looked like "dir/c:foo" then
 	 - basefile would look like it contains a drive letter, which will
 	 - not work. There cannot really be a filename like that, probably,
 	 - but it prevents the test suite failing. -}
-	(_basedrive, basefile') = splitDrive basefile
+        (_basedrive, basefile') = splitDrive basefile
 
-	{- To avoid collisions with filenames or directories that contain
+        {- To avoid collisions with filenames or directories that contain
 	 - '%', and to allow the original directories to be extracted
 	 - from the ViewedFile, '%' is escaped. )
 	 -}
-	escape :: String -> String
-	escape = replace "%" (escchar:'%':[]) . replace [escchar] [escchar, escchar]
+        escape :: String -> String
+        escape = replace "%" (escchar:'%':[]) . replace [escchar] [escchar, escchar]
 
 escchar :: Char
 #ifndef mingw32_HOST_OS
@@ -108,21 +108,21 @@ viewedFileReuse = takeFileName
 dirFromViewedFile :: ViewedFile -> OsPath
 dirFromViewedFile = joinPath . map toOsPath . drop 1 . sep [] "" . fromOsPath
   where
-	sep l _ [] = reverse l
-	sep l curr (c:cs)
-		| c == '%' = sep (reverse curr:l) "" cs
-		| c == escchar = case cs of
-			(c':cs') -> sep l (c':curr) cs'
-			[] -> sep l curr cs
-		| otherwise = sep l (c:curr) cs
+        sep l _ [] = reverse l
+        sep l curr (c:cs)
+                | c == '%' = sep (reverse curr:l) "" cs
+                | c == escchar = case cs of
+                        (c':cs') -> sep l (c':curr) cs'
+                        [] -> sep l curr cs
+                | otherwise = sep l (c:curr) cs
 
 prop_viewedFile_roundtrips :: TestableFilePath -> Bool
 prop_viewedFile_roundtrips tf
-	-- Relative filenames wanted, not directories.
-	| OS.any isPathSeparator (toOsPath (end f ++ beginning f)) = True
-	| isAbsolute (toOsPath f) || isDrive (toOsPath f) = True
-	| otherwise = dir == dirFromViewedFile 
-		(viewedFileFromReference' Nothing Nothing (toOsPath f))
+        -- Relative filenames wanted, not directories.
+        | OS.any isPathSeparator (toOsPath (end f ++ beginning f)) = True
+        | isAbsolute (toOsPath f) || isDrive (toOsPath f) = True
+        | otherwise = dir == dirFromViewedFile 
+                (viewedFileFromReference' Nothing Nothing (toOsPath f))
   where
-	f = fromTestableFilePath tf
-	dir = joinPath $ beginning $ splitDirectories (toOsPath f)
+        f = fromTestableFilePath tf
+        dir = joinPath $ beginning $ splitDirectories (toOsPath f)

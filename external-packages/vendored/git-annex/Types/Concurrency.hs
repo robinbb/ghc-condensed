@@ -17,7 +17,7 @@ import Utility.PartialPrelude
 -- the former specifies 1 job of each particular kind, but there can be
 -- more than one kind of job running concurrently.
 data Concurrency = NonConcurrent | Concurrent Int | ConcurrentPerCpu
-	deriving (Eq)
+        deriving (Eq)
 
 parseConcurrency :: String -> Maybe Concurrency
 parseConcurrency "cpus" = Just ConcurrentPerCpu
@@ -26,12 +26,12 @@ parseConcurrency s = Concurrent <$> readish s
 
 -- Concurrency can be configured at the command line or by git config.
 data ConcurrencySetting
-	= ConcurrencyCmdLine Concurrency
-	| ConcurrencyGitConfig Concurrency
-	deriving (Eq)
+        = ConcurrencyCmdLine Concurrency
+        | ConcurrencyGitConfig Concurrency
+        deriving (Eq)
 
 newtype Cpus = Cpus Int
-	deriving (Eq)
+        deriving (Eq)
 
 parseCpus :: String -> Maybe Cpus
 parseCpus s = Cpus <$> readish s

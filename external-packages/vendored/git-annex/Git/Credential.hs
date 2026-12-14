@@ -41,39 +41,39 @@ credentialPassword = M.lookup "password" . fromCredential
 
 credentialBasicAuth :: Credential -> Maybe BasicAuth
 credentialBasicAuth cred = BasicAuth
-	<$> credentialUsername cred
-	<*> credentialPassword cred
+        <$> credentialUsername cred
+        <*> credentialPassword cred
 
 getBasicAuthFromCredential :: Repo -> TMVar CredentialCache -> GetBasicAuth
 getBasicAuthFromCredential r ccv u respheaders = do
-	(CredentialCache cc) <- atomically $ readTMVar ccv
-	case mkCredentialBaseURL r u of
-		Just bu -> case M.lookup bu cc of
-			Just c -> go (const noop) c
-			Nothing -> do
-				let storeincache = \c -> atomically $ do
-					CredentialCache cc' <- takeTMVar ccv
-					putTMVar ccv (CredentialCache (M.insert bu c cc'))
-				go storeincache =<< getUrlCredential u respheaders r
-		Nothing -> go (const noop) =<< getUrlCredential u respheaders r
+        (CredentialCache cc) <- atomically $ readTMVar ccv
+        case mkCredentialBaseURL r u of
+                Just bu -> case M.lookup bu cc of
+                        Just c -> go (const noop) c
+                        Nothing -> do
+                                let storeincache = \c -> atomically $ do
+                                        CredentialCache cc' <- takeTMVar ccv
+                                        putTMVar ccv (CredentialCache (M.insert bu c cc'))
+                                go storeincache =<< getUrlCredential u respheaders r
+                Nothing -> go (const noop) =<< getUrlCredential u respheaders r
   where
-	go storeincache c =
-		case credentialBasicAuth c of
-			Just ba -> return $ Just (ba, signalauthsuccess)
-			Nothing -> do
-				signalauthsuccess False
-				return Nothing
-	  where
-		signalauthsuccess True = do
-			() <- storeincache c
-			approveUrlCredential c r
-		signalauthsuccess False = rejectUrlCredential c r
+        go storeincache c =
+                case credentialBasicAuth c of
+                        Just ba -> return $ Just (ba, signalauthsuccess)
+                        Nothing -> do
+                                signalauthsuccess False
+                                return Nothing
+          where
+                signalauthsuccess True = do
+                        () <- storeincache c
+                        approveUrlCredential c r
+                signalauthsuccess False = rejectUrlCredential c r
 
 -- | This may prompt the user for the credential, or get a cached
 -- credential from git.
 getUrlCredential :: URLString -> ResponseHeaders -> Repo -> IO Credential
 getUrlCredential url respheaders = runCredential "fill" $ 
-	urlCredential url respheaders
+        urlCredential url respheaders
 
 -- | Call if the credential the user entered works, and can be cached for
 -- later use if git is configured to do so.
@@ -86,24 +86,24 @@ rejectUrlCredential c = void . runCredential "reject" c
 
 urlCredential :: URLString -> ResponseHeaders -> Credential
 urlCredential url respheaders = Credential $ M.fromList $
-	("url", url) : map wwwauth (filter iswwwauth respheaders)
+        ("url", url) : map wwwauth (filter iswwwauth respheaders)
   where
-	iswwwauth (h, _) = h == hWWWAuthenticate
-	wwwauth (_, v) = ("wwwauth[]", decodeBS v)
+        iswwwauth (h, _) = h == hWWWAuthenticate
+        wwwauth (_, v) = ("wwwauth[]", decodeBS v)
 
 runCredential :: String -> Credential -> Repo -> IO Credential
 runCredential action input r =
-	parseCredential . decodeBS <$> pipeWriteRead 
-		[ Param "credential"
-		, Param action
-		]
-		(Just (flip hPutStr formatinput))
-		r
+        parseCredential . decodeBS <$> pipeWriteRead 
+                [ Param "credential"
+                , Param action
+                ]
+                (Just (flip hPutStr formatinput))
+                r
   where
-	formatinput = concat
-		[ formatCredential input
-		, "\n" -- blank line signifies end of input
-		]
+        formatinput = concat
+                [ formatCredential input
+                , "\n" -- blank line signifies end of input
+                ]
 
 formatCredential :: Credential -> String
 formatCredential = unlines . map (\(k, v) -> k ++"=" ++ v) . M.toList . fromCredential
@@ -111,9 +111,9 @@ formatCredential = unlines . map (\(k, v) -> k ++"=" ++ v) . M.toList . fromCred
 parseCredential :: String -> Credential
 parseCredential = Credential . M.fromList . map go . lines
   where
-	go l = case break (== '=') l of
-		(k, _:v) -> (k, v)
-		(k, []) -> (k, "")
+        go l = case break (== '=') l of
+                (k, _:v) -> (k, v)
+                (k, []) -> (k, "")
 
 -- This is not the cache used by git, but is an in-process cache, 
 -- allowing a process to avoid prompting repeatedly when accessing related
@@ -129,15 +129,15 @@ data CredentialCache = CredentialCache (M.Map CredentialBaseURL Credential)
 -- for each git repo accessed, and there are a reasonably small number of
 -- those, so the cache will not grow too large.
 data CredentialBaseURL
-	= CredentialBaseURI URI
-	| CredentialBaseURL String
-	deriving (Show, Eq, Ord)
+        = CredentialBaseURI URI
+        | CredentialBaseURL String
+        deriving (Show, Eq, Ord)
 
 mkCredentialBaseURL :: Repo -> URLString -> Maybe CredentialBaseURL
 mkCredentialBaseURL r s = do
-	u <- parseURIPortable s
-	let usehttppath = fromMaybe False $ Config.isTrueFalse' $
-		Config.get (ConfigKey "credential.useHttpPath") (ConfigValue "") r
-	if usehttppath
-		then Nothing
-		else Just $ CredentialBaseURI $ u { uriPath = "" }
+        u <- parseURIPortable s
+        let usehttppath = fromMaybe False $ Config.isTrueFalse' $
+                Config.get (ConfigKey "credential.useHttpPath") (ConfigValue "") r
+        if usehttppath
+                then Nothing
+                else Just $ CredentialBaseURI $ u { uriPath = "" }

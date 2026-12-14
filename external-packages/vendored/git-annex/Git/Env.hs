@@ -19,9 +19,9 @@ import Utility.Env
  - does not have any gitEnv yet. -}
 adjustGitEnv :: Repo -> ([(String, String)] -> [(String, String)]) -> IO Repo
 adjustGitEnv g adj = do
-	e <- maybe getEnvironment return (gitEnv g)
-	let e' = adj e
-	return $ g { gitEnv = Just e' }
+        e <- maybe getEnvironment return (gitEnv g)
+        let e' = adj e
+        return $ g { gitEnv = Just e' }
   where
 
 addGitEnv :: Repo -> String -> String -> IO Repo
@@ -33,23 +33,23 @@ addGitEnv g var val = adjustGitEnv g (addEntry var val)
  - and a copy of the rest of the system environment. -}
 propGitEnv :: Repo -> IO [(String, String)]
 propGitEnv g = do
-	g' <- addGitEnv g "GIT_DIR" (fromOsPath (localGitDir g))
-	g'' <- maybe (pure g')
-		(addGitEnv g' "GIT_WORK_TREE" . fromOsPath)
-		(repoWorkTree g)
-	return $ fromMaybe [] (gitEnv g'')
+        g' <- addGitEnv g "GIT_DIR" (fromOsPath (localGitDir g))
+        g'' <- maybe (pure g')
+                (addGitEnv g' "GIT_WORK_TREE" . fromOsPath)
+                (repoWorkTree g)
+        return $ fromMaybe [] (gitEnv g'')
 
 {- Use with any action that makes a commit to set metadata. -}
 commitWithMetaData :: CommitMetaData -> CommitMetaData -> (Repo -> IO a) -> Repo -> IO a
 commitWithMetaData authormetadata committermetadata a g =
-	a =<< adjustGitEnv g adj
+        a =<< adjustGitEnv g adj
   where
-	adj = mkadj "AUTHOR" authormetadata
-		. mkadj "COMMITTER" committermetadata
-	mkadj p md = go "NAME" commitName
-		. go "EMAIL" commitEmail
-		. go "DATE" commitDate
-	  where
-		go s getv = case getv md of
-			Nothing -> id
-			Just v -> addEntry ("GIT_" ++ p ++ "_" ++ s) v
+        adj = mkadj "AUTHOR" authormetadata
+                . mkadj "COMMITTER" committermetadata
+        mkadj p md = go "NAME" commitName
+                . go "EMAIL" commitEmail
+                . go "DATE" commitDate
+          where
+                go s getv = case getv md of
+                        Nothing -> id
+                        Just v -> addEntry ("GIT_" ++ p ++ "_" ++ s) v

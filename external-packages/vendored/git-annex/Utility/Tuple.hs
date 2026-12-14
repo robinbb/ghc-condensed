@@ -6,9 +6,9 @@
  -}
 
 module Utility.Tuple (
-	fst3,
-	snd3,
-	thd3,
+        fst3,
+        snd3,
+        thd3,
 ) where
 
 fst3 :: (a,b,c) -> a

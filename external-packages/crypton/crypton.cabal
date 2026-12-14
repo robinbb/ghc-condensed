@@ -475,7 +475,7 @@ library
         cbits cbits/ed25519 cbits/decaf/include cbits/decaf/p448
         cbits/argon2
 
-    ghc-options:      -Wall -Wtabs -optc-O3
+    ghc-options:      -Wall -optc-O3
     build-depends:
         base >=4.13 && <5,
         bytestring <0.13,

@@ -6,10 +6,10 @@
  -}
 
 module Utility.TimeStamp (
-	parserPOSIXTime,
-	parsePOSIXTime,
-	formatPOSIXTime,
-	truncateResolution,
+        parserPOSIXTime,
+        parsePOSIXTime,
+        formatPOSIXTime,
+        truncateResolution,
 ) where
 
 import Control.Monad ((>>=))
@@ -41,32 +41,32 @@ import Data.Attoparsec.ByteString.Char8 (char, decimal, signed, isDigit_w8)
  - Also handles the format with no decimal seconds. -}
 parserPOSIXTime :: A.Parser POSIXTime
 parserPOSIXTime = mkPOSIXTime
-	<$> signed decimal
-	<*> (declen <|> pure (0, 0))
-	<* optional (char 's')
+        <$> signed decimal
+        <*> (declen <|> pure (0, 0))
+        <* optional (char 's')
   where
-	declen :: A.Parser (Integer, Int)
-	declen = do
-		_ <- char '.'
-		b <- A.takeWhile isDigit_w8
-		let len = B.length b
-		d <- either fail pure $
-			A.parseOnly (decimal <* A.endOfInput) b
-		return (d, len)
+        declen :: A.Parser (Integer, Int)
+        declen = do
+                _ <- char '.'
+                b <- A.takeWhile isDigit_w8
+                let len = B.length b
+                d <- either fail pure $
+                        A.parseOnly (decimal <* A.endOfInput) b
+                return (d, len)
 
 parsePOSIXTime :: B.ByteString -> Maybe POSIXTime
 parsePOSIXTime b = eitherToMaybe $ 
-	A.parseOnly (parserPOSIXTime <* A.endOfInput) b
+        A.parseOnly (parserPOSIXTime <* A.endOfInput) b
 
 {- This implementation allows for higher precision in a POSIXTime than
  - supported by the system's Double, and avoids the complications of
  - floating point. -}
 mkPOSIXTime :: Integer -> (Integer, Int) -> POSIXTime
 mkPOSIXTime n (d, dlen)
-	| n < 0 = fromIntegral n - fromRational r
-	| otherwise = fromIntegral n + fromRational r
+        | n < 0 = fromIntegral n - fromRational r
+        | otherwise = fromIntegral n + fromRational r
   where
-	r = d % (10 ^ dlen)
+        r = d % (10 ^ dlen)
 
 formatPOSIXTime :: String -> POSIXTime -> String
 formatPOSIXTime fmt t = formatTime defaultTimeLocale fmt (posixSecondsToUTCTime t)
@@ -74,6 +74,6 @@ formatPOSIXTime fmt t = formatTime defaultTimeLocale fmt (posixSecondsToUTCTime 
 {- Truncate the resolution to the specified number of decimal places. -}
 truncateResolution :: Int -> POSIXTime -> POSIXTime
 truncateResolution n t = secondsToNominalDiffTime $
-	fromIntegral ((truncate (nominalDiffTimeToSeconds t * d)) :: Integer) / d
+        fromIntegral ((truncate (nominalDiffTimeToSeconds t * d)) :: Integer) / d
   where
-	d = 10 ^ n
+        d = 10 ^ n

@@ -10,8 +10,8 @@
 {-# LANGUAGE CPP #-}
 
 module Utility.Url.Parse (
-	parseURIPortable,
-	parseURIRelaxed,
+        parseURIPortable,
+        parseURIRelaxed,
 ) where
 
 import Data.List (reverse, (++))
@@ -36,19 +36,19 @@ parseURIPortable :: String -> Maybe URI
 parseURIPortable = parseURI
 #else
 parseURIPortable s
-	| "file:" `isPrefixOf` s = do
-		u <- parseURI s
-		return $ case PW.splitDirectories (uriPath u) of
-			(p:d:_) | all PW.isPathSeparator p && PW.isDrive d ->
-				u { uriPath = dropWhile PW.isPathSeparator (uriPath u) }
-			_ -> u
-	| otherwise = parseURI s
+        | "file:" `isPrefixOf` s = do
+                u <- parseURI s
+                return $ case PW.splitDirectories (uriPath u) of
+                        (p:d:_) | all PW.isPathSeparator p && PW.isDrive d ->
+                                u { uriPath = dropWhile PW.isPathSeparator (uriPath u) }
+                        _ -> u
+        | otherwise = parseURI s
 #endif
 
 {- Allows for spaces and other stuff in urls, properly escaping them. -}
 parseURIRelaxed :: String -> Maybe URI
 parseURIRelaxed s = maybe (parseURIRelaxed' s) Just $
-	parseURIPortable $ escapeURIString isAllowedInURI s
+        parseURIPortable $ escapeURIString isAllowedInURI s
 
 {- Some characters like '[' are allowed in eg, the address of
  - an uri, but cannot appear unescaped further along in the uri.
@@ -58,11 +58,11 @@ parseURIRelaxed s = maybe (parseURIRelaxed' s) Just $
 parseURIRelaxed' :: String -> Maybe URI
 parseURIRelaxed' s = go [] (reverse s)
   where
-	go back [] = parseURI back
-	go back (c:cs) = case parseURI (escapeURIString isAllowedInURI (reverse (c:cs)) ++ back) of
-		Just u -> Just u
-		Nothing -> go (escapeURIChar escapemore c ++ back) cs
+        go back [] = parseURI back
+        go back (c:cs) = case parseURI (escapeURIString isAllowedInURI (reverse (c:cs)) ++ back) of
+                Just u -> Just u
+                Nothing -> go (escapeURIChar escapemore c ++ back) cs
 
-	escapemore '[' = False
-	escapemore ']' = False
-	escapemore c = isAllowedInURI c
+        escapemore '[' = False
+        escapemore ']' = False
+        escapemore c = isAllowedInURI c

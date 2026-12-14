@@ -3,14 +3,14 @@
 	Module that provides addition Euclidean operations.
 	Operations here are more application based.
 
->		(	Region,mkRegion,getRegion,newRegion,
->			Partition,mkPart,getPart,
-> 			Location(..),location, flip_YORK,
-> 			bisect,toBack,section,findVertices,
->			inScreen,renderBorder,
->			-- And the following to reduce imports higher up
->			Point(..),Halfspace(..),Line,Face(..),Faces,space,convert,
->			mkFace,mkPoint,drawSegment,triangleArea, Segment)
+>               (       Region,mkRegion,getRegion,newRegion,
+>                       Partition,mkPart,getPart,
+>                       Location(..),location, flip_YORK,
+>                       bisect,toBack,section,findVertices,
+>                       inScreen,renderBorder,
+>                       -- And the following to reduce imports higher up
+>                       Point(..),Halfspace(..),Line,Face(..),Faces,space,convert,
+>                       mkFace,mkPoint,drawSegment,triangleArea, Segment)
 
 > where
 > import Data.List (map, (++))
@@ -20,9 +20,9 @@
 > import Prelude (fromIntegral)
 > import GeomNum
 > import Euclid (Point(..),Line,Halfspace(..),Face(..),Faces,Segment,
->		 mkFace,getMyLine,getSegment,drawSegment,mkPoint,
->		 space,solve,invert,
->		 triangleArea,mkPolygon,convert)
+>                mkFace,getMyLine,getSegment,drawSegment,mkPoint,
+>                space,solve,invert,
+>                triangleArea,mkPolygon,convert)
 > import Params (renderTop,renderHeight,renderLeft,windowWidth)
 > import Stdlib (all_YORK,mkset)
 
@@ -65,14 +65,14 @@
 
 > location :: Line -> Segment -> Location
 > location line (p1,p2) = case (locale p1,locale p2) of
-> 				(Coin,Coin) 	-> Coincident
-> 				(Fore,Rear) 	-> Intersects
-> 				(Rear,Fore) 	-> Intersects
-> 				(Rear,_) 	-> ToTheRear
-> 				(_,Rear) 	-> ToTheRear
-> 				(_,_) 		-> ToTheFore
-> 			where
-> 			locale = space line
+>                               (Coin,Coin)     -> Coincident
+>                               (Fore,Rear)     -> Intersects
+>                               (Rear,Fore)     -> Intersects
+>                               (Rear,_)        -> ToTheRear
+>                               (_,Rear)        -> ToTheRear
+>                               (_,_)           -> ToTheFore
+>                       where
+>                       locale = space line
 
 
 	bisect : Returns a pair of faces formed by splitting the given face
@@ -85,11 +85,11 @@
 
 > bisect :: Face -> Line -> (Face,Face)
 > bisect (Fc (pt1,pt2) line1) line2 =
->		if toBack pt1 line2 then (face1,face2) else (face2,face1)
-> 		where
-> 		face1 = Fc (pt1,pti) line1
->		face2 = Fc (pti,pt2) line1
-> 		pti = solve line1 line2
+>               if toBack pt1 line2 then (face1,face2) else (face2,face1)
+>               where
+>               face1 = Fc (pt1,pti) line1
+>               face2 = Fc (pti,pt2) line1
+>               pti = solve line1 line2
 
 
 	flip_YORK : reverse the orientation of a face
@@ -117,11 +117,11 @@
 
 > renderBorder :: Region
 > renderBorder = mkRegion (mkPolygon [  Pt left top,
->					Pt right top,
->					Pt right bottom,
->					Pt left bottom])
->		 where
->		 top = fromIntegral renderTop
+>                                       Pt right top,
+>                                       Pt right bottom,
+>                                       Pt left bottom])
+>                where
+>                top = fromIntegral renderTop
 >                bottom = fromIntegral renderHeight
 >                left = fromIntegral renderLeft
 >                right = fromIntegral windowWidth
@@ -134,10 +134,10 @@
 
 > section :: Region -> Line -> Segment
 > section region line = f x
->	where
->	x = [x| x <- map (solve line . getPart) (getRegion region), inRegion region x]
->	f [pta,ptb] = (pta,ptb)
->	f a = f (mkset a)
+>       where
+>       x = [x| x <- map (solve line . getPart) (getRegion region), inRegion region x]
+>       f [pta,ptb] = (pta,ptb)
+>       f a = f (mkset a)
 
 
 

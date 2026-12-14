@@ -13,10 +13,10 @@
  -}
 
 module Logs.SingleValue (
-	module Logs.SingleValue.Pure,
-	readLog,
-	getLog,
-	setLog,
+        module Logs.SingleValue.Pure,
+        readLog,
+        getLog,
+        setLog,
 ) where
 
 import Data.Function (($))
@@ -38,8 +38,8 @@ getLog = newestValue <$$> readLog
 
 setLog :: (Ord v, SingleValueSerializable v) => Annex.Branch.RegardingUUID -> OsPath -> v -> Annex ()
 setLog ru f v = do
-	c <- currentVectorClock
-	Annex.Branch.change ru f $ \old ->
-		let oldcs = map changed ((parseLog' old) `asTypeOf` [ent])
-		    ent = LogEntry (advanceVectorClock c oldcs) v
-		in buildLog (S.singleton ent)
+        c <- currentVectorClock
+        Annex.Branch.change ru f $ \old ->
+                let oldcs = map changed ((parseLog' old) `asTypeOf` [ent])
+                    ent = LogEntry (advanceVectorClock c oldcs) v
+                in buildLog (S.singleton ent)

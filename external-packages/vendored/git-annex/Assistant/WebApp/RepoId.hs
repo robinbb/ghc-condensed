@@ -20,14 +20,14 @@ import qualified Remote
 {- Parts of the webapp need to be able to act on repositories that may or
  - may not have a UUID. -}
 data RepoId
-	= RepoUUID UUID
-	| RepoName RemoteName
-	deriving (Eq, Ord, Show, Read)
+        = RepoUUID UUID
+        | RepoName RemoteName
+        deriving (Eq, Ord, Show, Read)
 
 mkRepoId :: Remote -> RepoId
 mkRepoId r = case Remote.uuid r of
-	NoUUID -> RepoName (Remote.name r)
-	u -> RepoUUID u
+        NoUUID -> RepoName (Remote.name r)
+        u -> RepoUUID u
 
 
 describeRepoId :: RepoId -> Annex String

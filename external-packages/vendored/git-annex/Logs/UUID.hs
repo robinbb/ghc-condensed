@@ -10,11 +10,11 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 module Logs.UUID (
-	uuidLog,
-	describeUUID,
-	uuidDescMap,
-	uuidDescMapLoad,
-	uuidDescMapRaw,
+        uuidLog,
+        describeUUID,
+        uuidDescMap,
+        uuidDescMapLoad,
+        uuidDescMapRaw,
 ) where
 
 import Data.String (fromString)
@@ -41,16 +41,16 @@ import Data.Char
 {- Records a description for a uuid in the log. -}
 describeUUID :: UUID -> UUIDDesc -> Annex ()
 describeUUID uuid desc = do
-	c <- currentVectorClock
-	Annex.Branch.change (Annex.Branch.RegardingUUID [uuid]) uuidLog $
-		buildLogOld builder . changeLog c uuid desc . parseUUIDLog
-	Annex.changeState $ \s -> s { Annex.uuiddescmap = Nothing }
+        c <- currentVectorClock
+        Annex.Branch.change (Annex.Branch.RegardingUUID [uuid]) uuidLog $
+                buildLogOld builder . changeLog c uuid desc . parseUUIDLog
+        Annex.changeState $ \s -> s { Annex.uuiddescmap = Nothing }
   where
-	builder (UUIDDesc b) = byteString (escnewline b)
-	-- Escape any newline in the description, since newlines cannot
-	-- be present in the logged value. This is a one-way escaping.
-	escnewline = B.intercalate "\\n" . B.split newline
-	newline = fromIntegral (ord '\n')
+        builder (UUIDDesc b) = byteString (escnewline b)
+        -- Escape any newline in the description, since newlines cannot
+        -- be present in the logged value. This is a one-way escaping.
+        escnewline = B.intercalate "\\n" . B.split newline
+        newline = fromIntegral (ord '\n')
 
 {- The map is cached for speed. -}
 uuidDescMap :: Annex UUIDDescMap
@@ -62,13 +62,13 @@ uuidDescMap = maybe uuidDescMapLoad return =<< Annex.getState Annex.uuiddescmap
  - in the map with an empty description. -}
 uuidDescMapLoad :: Annex UUIDDescMap
 uuidDescMapLoad = do
-	m <- uuidDescMapRaw
-	u <- Annex.UUID.getUUID
-	let m' = M.insertWith preferold u mempty m
-	Annex.changeState $ \s -> s { Annex.uuiddescmap = Just m' }
-	return m'
+        m <- uuidDescMapRaw
+        u <- Annex.UUID.getUUID
+        let m' = M.insertWith preferold u mempty m
+        Annex.changeState $ \s -> s { Annex.uuiddescmap = Just m' }
+        return m'
   where
-	preferold = flip const
+        preferold = flip const
 
 {- Read the uuidLog into a map. Includes only actually set descriptions. -}
 uuidDescMapRaw :: Annex UUIDDescMap

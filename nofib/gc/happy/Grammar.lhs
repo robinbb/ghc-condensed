@@ -9,16 +9,16 @@ The Grammar data type.
 Here is our mid-section datatype
 
 > module Grammar (
-> 	Name, isEmpty,
+>       Name, isEmpty,
 >
->	Production, Grammar(..), mangler,
+>       Production, Grammar(..), mangler,
 >
->	LRAction(..), ActionTable, Goto(..), GotoTable, Priority(..),
+>       LRAction(..), ActionTable, Goto(..), GotoTable, Priority(..),
 >       Assoc(..),
 >
->	errorName, errorTok, startName, firstStartTok, dummyTok,
->	eofName, epsilonTok
->	) where
+>       errorName, errorTok, startName, firstStartTok, dummyTok,
+>       eofName, epsilonTok
+>       ) where
 
 > import GenUtils
 > import qualified Data.List.NonEmpty as NE
@@ -45,55 +45,55 @@ Here is our mid-section datatype
 
 > data Grammar
 >       = Grammar {
->		productions 	  :: [Production],
->		lookupProdNo 	  :: Int -> Production,
->		lookupProdsOfName :: Name -> [Int],
->               token_specs 	  :: [(Name,String)],
->               terminals 	  :: [Name],
->               non_terminals 	  :: [Name],
->		starts		  :: [(String,Name,Name,Bool)],
->		types 		  :: Array Int (Maybe String),
->               token_names 	  :: Array Int String,
->		first_nonterm	  :: Name,
->		first_term 	  :: Name,
->               eof_term	  :: Name,
+>               productions       :: [Production],
+>               lookupProdNo      :: Int -> Production,
+>               lookupProdsOfName :: Name -> [Int],
+>               token_specs       :: [(Name,String)],
+>               terminals         :: [Name],
+>               non_terminals     :: [Name],
+>               starts            :: [(String,Name,Name,Bool)],
+>               types             :: Array Int (Maybe String),
+>               token_names       :: Array Int String,
+>               first_nonterm     :: Name,
+>               first_term        :: Name,
+>               eof_term          :: Name,
 >               priorities        :: [(Name,Priority)],
->		token_type	  :: String,
->		imported_identity :: Bool,
->		monad		  :: (Bool,String,String,String,String),
->		expect		  :: Maybe Int,
+>               token_type        :: String,
+>               imported_identity :: Bool,
+>               monad             :: (Bool,String,String,String,String),
+>               expect            :: Maybe Int,
 >               attributes        :: [(String,String)],
 >               attributetype     :: String,
->		lexer		  :: Maybe (String,String),
->		error_handler	  :: Maybe String
->	}
+>               lexer             :: Maybe (String,String),
+>               error_handler     :: Maybe String
+>       }
 
 #ifdef DEBUG
 
 > instance Show Grammar where
 >       showsPrec _ (Grammar
->		{ productions		= p
->		, token_specs		= t
->               , terminals		= ts
->               , non_terminals		= nts
->		, starts		= starts
->		, types			= tys
->               , token_names		= e
->		, first_nonterm		= fnt
->		, first_term		= ft
->               , eof_term		= eof
->	 	})
->	 = showString "productions = "     . shows p
+>               { productions           = p
+>               , token_specs           = t
+>               , terminals             = ts
+>               , non_terminals         = nts
+>               , starts                = starts
+>               , types                 = tys
+>               , token_names           = e
+>               , first_nonterm         = fnt
+>               , first_term            = ft
+>               , eof_term              = eof
+>               })
+>        = showString "productions = "     . shows p
 >        . showString "\ntoken_specs = "   . shows t
 >        . showString "\nterminals = "     . shows ts
 >        . showString "\nnonterminals = "  . shows nts
 >        . showString "\nstarts = "        . shows starts
 >        . showString "\ntypes = "         . shows tys
 >        . showString "\ntoken_names = "   . shows e
->	 . showString "\nfirst_nonterm = " . shows fnt
->	 . showString "\nfirst_term = "    . shows ft
+>        . showString "\nfirst_nonterm = " . shows fnt
+>        . showString "\nfirst_term = "    . shows ft
 >        . showString "\neof = "           . shows eof
->	 . showString "\n"
+>        . showString "\n"
 
 #endif
 
@@ -101,7 +101,7 @@ Here is our mid-section datatype
 
 #ifdef DEBUG
 
->	deriving Show
+>       deriving Show
 
 #endif
 
@@ -109,7 +109,7 @@ Here is our mid-section datatype
 
 #ifdef DEBUG
 
->	deriving Show
+>       deriving Show
 
 #endif
 
@@ -156,12 +156,12 @@ In hindsight, this was probably a bad idea.
 > firstStartTok, dummyTok, errorTok, epsilonTok :: Name
 > firstStartTok   = 3
 > dummyTok        = 2
-> errorTok    	  = 1
-> epsilonTok 	  = 0
+> errorTok        = 1
+> epsilonTok      = 0
 
 > isEmpty :: Name -> Bool
 > isEmpty n | n == epsilonTok = True
->	    | otherwise       = False
+>           | otherwise       = False
 
 -----------------------------------------------------------------------------
 -- The Mangler
@@ -169,73 +169,73 @@ In hindsight, this was probably a bad idea.
 This bit is a real mess, mainly because of the error message support.
 
 > m `thenE` k
-> 	= case m of
->		Failed e    -> Failed e
->		Succeeded a -> case k a of
->				Failed e -> Failed e
->				Succeeded b -> Succeeded b
+>       = case m of
+>               Failed e    -> Failed e
+>               Succeeded a -> case k a of
+>                               Failed e -> Failed e
+>                               Succeeded b -> Succeeded b
 
 > m `parE` k
-> 	= case m of
->		Failed e    -> case k (error "parE") of
->				Failed e' -> Failed (e ++ e')
->				Succeeded _ -> Failed e
->		Succeeded a -> case k a of
->				Failed e -> Failed e
->				Succeeded b -> Succeeded b
+>       = case m of
+>               Failed e    -> case k (error "parE") of
+>                               Failed e' -> Failed (e ++ e')
+>                               Succeeded _ -> Failed e
+>               Succeeded a -> case k a of
+>                               Failed e -> Failed e
+>                               Succeeded b -> Succeeded b
 
 > parEs [] = Succeeded []
 > parEs (x:xs) = x `parE` \x' ->
->		 parEs xs `parE` \xs' ->
->		 Succeeded (x':xs')
+>                parEs xs `parE` \xs' ->
+>                Succeeded (x':xs')
 
 > failMap :: (b -> c) -> MaybeErr a [b] -> MaybeErr a [c]
 > failMap f e = case e of
->   		  Succeeded a -> Succeeded a
->		  Failed s -> Failed (map f s)
+>                 Succeeded a -> Succeeded a
+>                 Failed s -> Failed (map f s)
 
 
 > mangler :: FilePath -> AbsSyn -> MaybeErr Grammar [String]
 > mangler file (AbsSyn _ dirs rules _) =
 
->	  -- add filename to all error messages
->	failMap (\s -> file ++ ": " ++ s) $
+>         -- add filename to all error messages
+>       failMap (\s -> file ++ ": " ++ s) $
 
->	checkRules ([n | (n,_,_) <- rules]) "" [] `thenE` \nonterm_strs  ->
+>       checkRules ([n | (n,_,_) <- rules]) "" [] `thenE` \nonterm_strs  ->
 
->	let
+>       let
 
 >       terminal_strs  = concat (map getTerm dirs) ++ [eofName]
 
->	n_starts   = length starts
->	n_nts      = length nonterm_strs
->	n_ts       = length terminal_strs
->	first_nt   = firstStartTok + n_starts
->	first_t    = first_nt + n_nts
->	last_start = first_nt - 1
->	last_nt    = first_t  - 1
->	last_t     = first_t + n_ts - 1
+>       n_starts   = length starts
+>       n_nts      = length nonterm_strs
+>       n_ts       = length terminal_strs
+>       first_nt   = firstStartTok + n_starts
+>       first_t    = first_nt + n_nts
+>       last_start = first_nt - 1
+>       last_nt    = first_t  - 1
+>       last_t     = first_t + n_ts - 1
 
->	start_names    = [ firstStartTok .. last_start ]
+>       start_names    = [ firstStartTok .. last_start ]
 >       nonterm_names  = [ first_nt .. last_nt ]
 >       terminal_names = [ first_t .. last_t ]
 
->	starts	    = case getParserNames dirs of
->			[] -> [TokenName "happyParse" Nothing False]
->			ns -> ns
+>       starts      = case getParserNames dirs of
+>                       [] -> [TokenName "happyParse" Nothing False]
+>                       ns -> ns
 >
->	start_strs  = [ startName++'_':p  | (TokenName p _ _) <- starts ]
+>       start_strs  = [ startName++'_':p  | (TokenName p _ _) <- starts ]
 
 Build up a mapping from name values to strings.
 
 >       name_env = (errorTok, errorName) :
->		   (dummyTok, dummyName) :
->		   zip start_names    start_strs ++
->		   zip nonterm_names  nonterm_strs ++
->		   zip terminal_names terminal_strs
+>                  (dummyTok, dummyName) :
+>                  zip start_names    start_strs ++
+>                  zip nonterm_names  nonterm_strs ++
+>                  zip terminal_names terminal_strs
 
->	lookupName :: String -> [Name]
->	lookupName n = [ t | (t,r) <- name_env, r == n ]
+>       lookupName :: String -> [Name]
+>       lookupName n = [ t | (t,r) <- name_env, r == n ]
 
 >       mapToName str =
 >             case lookupName str  of
@@ -245,19 +245,19 @@ Build up a mapping from name values to strings.
 
 Start symbols...
 
->		-- default start token is the first non-terminal in the grammar
->	lookupStart (TokenName _ Nothing  _) = Succeeded first_nt
->	lookupStart (TokenName _ (Just n) _) = mapToName n
->	lookupStart _ = error "lookupStart: unexpected argument"
->	in
+>               -- default start token is the first non-terminal in the grammar
+>       lookupStart (TokenName _ Nothing  _) = Succeeded first_nt
+>       lookupStart (TokenName _ (Just n) _) = mapToName n
+>       lookupStart _ = error "lookupStart: unexpected argument"
+>       in
 
->	parEs (map lookupStart starts)	`thenE` \ start_toks ->
+>       parEs (map lookupStart starts)  `thenE` \ start_toks ->
 
->	let
->	parser_names   = [ s | TokenName s _ _ <- starts ]
->	start_partials = [ b | TokenName _ _ b <- starts ]
->	start_prods = zipWith (\nm tok -> (nm, [tok], ("no code",[]), No))
->			 start_names start_toks
+>       let
+>       parser_names   = [ s | TokenName s _ _ <- starts ]
+>       start_partials = [ b | TokenName _ _ b <- starts ]
+>       start_prods = zipWith (\nm tok -> (nm, [tok], ("no code",[]), No))
+>                        start_names start_toks
 
 Deal with priorities...
 
@@ -266,8 +266,8 @@ Deal with priorities...
 >       prios = [ (name,mkPrio i dir)
 >               | (i,dir) <- priodir
 >               , nm <- AbsSyn.getPrioNames dir
->		, name <- lookupName nm
->		]
+>               , name <- lookupName nm
+>               ]
 
 >       prioByString = [ (name, mkPrio i dir)
 >                      | (i,dir) <- priodir
@@ -276,23 +276,23 @@ Deal with priorities...
 
 Translate the rules from string to name-based.
 
->	convNT (nt, prods, ty)
->	  = mapToName nt `thenE` \nt' ->
->	    Succeeded (nt', prods, ty)
+>       convNT (nt, prods, ty)
+>         = mapToName nt `thenE` \nt' ->
+>           Succeeded (nt', prods, ty)
 >
 >       attrs = getAttributes dirs
 >       attrType = fromMaybe "HappyAttrs" (getAttributetype dirs)
 >
-> 	transRule (nt, prods, _)
->   	  = parEs (map (finishRule nt) prods)
+>       transRule (nt, prods, _)
+>         = parEs (map (finishRule nt) prods)
 >
->	finishRule nt (lhs,code,line,prec)
->	  = failMap (addLine line) $
+>       finishRule nt (lhs,code,line,prec)
+>         = failMap (addLine line) $
 >          parEs (map mapToName lhs)   `parE`  \lhs' ->
 >          checkCode (length lhs) lhs' nonterm_names code attrs `thenE`  \code' ->
->	    case mkPrec lhs' prec of
->		Left s  -> Failed ["Undeclared precedence token: " ++ s]
->		Right p -> Succeeded (nt, lhs', code', p)
+>           case mkPrec lhs' prec of
+>               Left s  -> Failed ["Undeclared precedence token: " ++ s]
+>               Right p -> Succeeded (nt, lhs', code', p)
 >
 >       mkPrec :: [Name] -> Maybe String -> Either String Priority
 >       mkPrec lhs prio =
@@ -305,64 +305,64 @@ Translate the rules from string to name-based.
 >               Just s -> case lookup s prioByString of
 >                           Nothing -> Left s
 >                           Just p -> Right p
->	in
+>       in
 
 >       parEs (map convNT rules)    `thenE` \rules1 ->
->	parEs (map transRule rules1) `thenE` \rules2 ->
+>       parEs (map transRule rules1) `thenE` \rules2 ->
 
->	let
->	tys = accumArray (\_ b -> b) Nothing (first_nt, last_nt)
->			[ (nm, Just ty) | (nm, _, Just ty) <- rules1 ]
+>       let
+>       tys = accumArray (\_ b -> b) Nothing (first_nt, last_nt)
+>                       [ (nm, Just ty) | (nm, _, Just ty) <- rules1 ]
 
->	env_array :: Array Int String
->	env_array = array (errorTok, last_t) name_env
->	in
+>       env_array :: Array Int String
+>       env_array = array (errorTok, last_t) name_env
+>       in
 
 Get the token specs in terms of Names.
 
->	let
->	fixTokenSpec (a,b) = mapToName a `thenE` \a -> Succeeded (a,b)
->	in
+>       let
+>       fixTokenSpec (a,b) = mapToName a `thenE` \a -> Succeeded (a,b)
+>       in
 >       parEs (map fixTokenSpec (getTokenSpec dirs)) `thenE` \tokspec ->
 
->	let
->	   ass = combinePairs [ (a,no)
->			      | ((a,_,_,_),no) <- zip productions [0..] ]
->	   arr = array (firstStartTok, length ass - 1 + firstStartTok) ass
+>       let
+>          ass = combinePairs [ (a,no)
+>                             | ((a,_,_,_),no) <- zip productions [0..] ]
+>          arr = array (firstStartTok, length ass - 1 + firstStartTok) ass
 
->	   lookup_prods :: Name -> [Int]
->	   lookup_prods x | x >= firstStartTok && x < first_t = arr ! x
->	   lookup_prods _ = error "lookup_prods"
+>          lookup_prods :: Name -> [Int]
+>          lookup_prods x | x >= firstStartTok && x < first_t = arr ! x
+>          lookup_prods _ = error "lookup_prods"
 >
->	   productions = start_prods ++ concat rules2
->	   prod_array  = listArray' (0,length productions-1) productions
->	in
+>          productions = start_prods ++ concat rules2
+>          prod_array  = listArray' (0,length productions-1) productions
+>       in
 
->	Succeeded (Grammar {
->		productions 	  = productions,
->		lookupProdNo   	  = (prod_array !),
->		lookupProdsOfName = lookup_prods,
->               token_specs	  = tokspec,
->               terminals	  = errorTok : terminal_names,
->               non_terminals	  = start_names ++ nonterm_names,
->				  	-- INCLUDES the %start tokens
->		starts		  = zip4 parser_names start_names start_toks
->					start_partials,
->		types		  = tys,
->               token_names	  = env_array,
->		first_nonterm	  = first_nt,
->		first_term	  = first_t,
->               eof_term	  = maybe (error "last: empty list") NE.last (NE.nonEmpty terminal_names),
+>       Succeeded (Grammar {
+>               productions       = productions,
+>               lookupProdNo      = (prod_array !),
+>               lookupProdsOfName = lookup_prods,
+>               token_specs       = tokspec,
+>               terminals         = errorTok : terminal_names,
+>               non_terminals     = start_names ++ nonterm_names,
+>                                       -- INCLUDES the %start tokens
+>               starts            = zip4 parser_names start_names start_toks
+>                                       start_partials,
+>               types             = tys,
+>               token_names       = env_array,
+>               first_nonterm     = first_nt,
+>               first_term        = first_t,
+>               eof_term          = maybe (error "last: empty list") NE.last (NE.nonEmpty terminal_names),
 >               priorities        = prios,
->		imported_identity		  = getImportedIdentity dirs,
->		monad		  = getMonad dirs,
->		lexer		  = getLexer dirs,
->		error_handler	  = getError dirs,
->		token_type	  = getTokenType dirs,
+>               imported_identity                 = getImportedIdentity dirs,
+>               monad             = getMonad dirs,
+>               lexer             = getLexer dirs,
+>               error_handler     = getError dirs,
+>               token_type        = getTokenType dirs,
 >               expect            = getExpect dirs,
 >               attributes        = attrs,
 >               attributetype     = attrType
->	})
+>       })
 
 For combining actions with possible error messages.
 
@@ -377,7 +377,7 @@ So is this.
 > checkRules (name:rest) above nonterms
 >       | name == above = checkRules rest name nonterms
 >       | name `elem` nonterms
->		= Failed ["Multiple rules for `" ++ name ++ "'"]
+>               = Failed ["Multiple rules for `" ++ name ++ "'"]
 >       | otherwise = checkRules rest name (name : nonterms)
 
 > checkRules [] _ nonterms = Succeeded (reverse nonterms)
@@ -526,35 +526,35 @@ So is this.
 > doCheckCode arity code = go code "" []
 >   where go code acc used =
 >           case code of
->		[] -> Succeeded (reverse acc, used)
+>               [] -> Succeeded (reverse acc, used)
 >
->		'"'  :r    -> case reads code :: [(String,String)] of
->				 []      -> go r ('"':acc) used
->				 (s,r):_ -> go r (reverse (show s) ++ acc) used
->		a:'\'' :r | isAlphaNum a -> go r ('\'':a:acc) used
->		'\'' :r    -> case reads code :: [(Char,String)] of
->				 []      -> go r ('\'':acc) used
->				 (c,r):_ -> go r (reverse (show c) ++ acc) used
->		'\\':'$':r -> go r ('$':acc) used
+>               '"'  :r    -> case reads code :: [(String,String)] of
+>                                []      -> go r ('"':acc) used
+>                                (s,r):_ -> go r (reverse (show s) ++ acc) used
+>               a:'\'' :r | isAlphaNum a -> go r ('\'':a:acc) used
+>               '\'' :r    -> case reads code :: [(Char,String)] of
+>                                []      -> go r ('\'':acc) used
+>                                (c,r):_ -> go r (reverse (show c) ++ acc) used
+>               '\\':'$':r -> go r ('$':acc) used
 >
->		'$':'>':r -- the "rightmost token"
->			| arity == 0 -> Failed [ "$> in empty rule" ]
->			| otherwise  -> go r (reverse (mkHappyVar arity) ++ acc)
->					 (arity : used)
+>               '$':'>':r -- the "rightmost token"
+>                       | arity == 0 -> Failed [ "$> in empty rule" ]
+>                       | otherwise  -> go r (reverse (mkHappyVar arity) ++ acc)
+>                                        (arity : used)
 >
->		'$':r@(i:_) | isDigit i ->
->			case reads r :: [(Int,String)] of
->			  (j,r):_ ->
->			     if j > arity
->			   	  then Failed [ '$': show j ++ " out of range" ]
->				 	`parE` \_ -> go r acc used
->			   	  else go r (reverse (mkHappyVar j) ++ acc)
->					 (j : used)
->			  _ -> error "a: unexpected value"
+>               '$':r@(i:_) | isDigit i ->
+>                       case reads r :: [(Int,String)] of
+>                         (j,r):_ ->
+>                            if j > arity
+>                                 then Failed [ '$': show j ++ " out of range" ]
+>                                       `parE` \_ -> go r acc used
+>                                 else go r (reverse (mkHappyVar j) ++ acc)
+>                                        (j : used)
+>                         _ -> error "a: unexpected value"
 >
->		c:r  -> go r (c:acc) used
+>               c:r  -> go r (c:acc) used
 
-> mkHappyVar n 	= "happy_var_" ++ show n
+> mkHappyVar n  = "happy_var_" ++ show n
 
 -----------------------------------------------------------------------------
 -- Internal Reduction Datatypes
@@ -564,16 +564,16 @@ So is this.
 >               | LR'Accept             -- :-)
 >               | LR'Fail               -- :-(
 >               | LR'MustFail           -- :-(
->		| LR'Multiple [LRAction] LRAction	-- conflict
+>               | LR'Multiple [LRAction] LRAction       -- conflict
 >       deriving(Eq
 
 #ifdef DEBUG
 
->	,Show
+>       ,Show
 
 #endif
 
->	)
+>       )
 
 > type ActionTable = Array Int{-state-} (Array Int{-terminal#-} LRAction)
 
@@ -590,10 +590,10 @@ So is this.
 
 #ifdef DEBUG
 
->	,Show
+>       ,Show
 
 #endif
 
->	)
+>       )
 
 > type GotoTable = Array Int{-state-} (Array Int{-nonterminal #-} Goto)

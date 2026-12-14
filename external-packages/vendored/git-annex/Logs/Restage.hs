@@ -31,9 +31,9 @@ import qualified Data.ByteString.Lazy as L
 -- still contains the content, and it's still safe to restage its pointer.
 writeRestageLog :: TopFilePath -> InodeCache -> Annex ()
 writeRestageLog f ic = do
-	logf <- fromRepo gitAnnexRestageLog
-	lckf <- fromRepo gitAnnexRestageLock
-	appendLogFile logf lckf $ L.fromStrict $ formatRestageLog f ic
+        logf <- fromRepo gitAnnexRestageLog
+        lckf <- fromRepo gitAnnexRestageLock
+        appendLogFile logf lckf $ L.fromStrict $ formatRestageLog f ic
 
 -- | Streams the content of the restage log.
 --
@@ -52,51 +52,51 @@ writeRestageLog f ic = do
 -- restage.old is left populated to be processed later.
 streamRestageLog :: Annex () -> (TopFilePath -> InodeCache -> Annex ()) -> Annex ()
 streamRestageLog finalizer processor = do
-	logf <- fromRepo gitAnnexRestageLog
-	oldf <- fromRepo gitAnnexRestageLogOld
-	lckf <- fromRepo gitAnnexRestageLock
-	
-	withExclusiveLock lckf $ liftIO $
-		whenM (doesPathExist logf) $
-			ifM (doesPathExist oldf)
-				( do
-					h <- F.openFile oldf AppendMode
-					hPutStr h =<< readFileString logf
-					hClose h
-					liftIO $ removeWhenExistsWith removeFile logf
-				, moveFile logf oldf
-				)
+        logf <- fromRepo gitAnnexRestageLog
+        oldf <- fromRepo gitAnnexRestageLogOld
+        lckf <- fromRepo gitAnnexRestageLock
+        
+        withExclusiveLock lckf $ liftIO $
+                whenM (doesPathExist logf) $
+                        ifM (doesPathExist oldf)
+                                ( do
+                                        h <- F.openFile oldf AppendMode
+                                        hPutStr h =<< readFileString logf
+                                        hClose h
+                                        liftIO $ removeWhenExistsWith removeFile logf
+                                , moveFile logf oldf
+                                )
 
-	streamLogFileUnsafe oldf finalizer $ \l -> 
-		case parseRestageLog l of
-			Just (f, ic) -> processor f ic
-			Nothing -> noop
-	
-	liftIO $ removeWhenExistsWith removeFile oldf
+        streamLogFileUnsafe oldf finalizer $ \l -> 
+                case parseRestageLog l of
+                        Just (f, ic) -> processor f ic
+                        Nothing -> noop
+        
+        liftIO $ removeWhenExistsWith removeFile oldf
 
 -- | Calculate over both the current restage log, and also over the old
 -- one if it had started to be processed but did not get finished due
 -- to an interruption.
 calcRestageLog :: t -> ((TopFilePath, InodeCache) -> t -> t) -> Annex t
 calcRestageLog start update = do
-	logf <- fromRepo gitAnnexRestageLog
-	oldf <- fromRepo gitAnnexRestageLogOld
-	lckf <- fromRepo gitAnnexRestageLock
-	withSharedLock lckf $ do
-		mid <- calcLogFileUnsafe logf start process
-		calcLogFileUnsafe oldf mid process
+        logf <- fromRepo gitAnnexRestageLog
+        oldf <- fromRepo gitAnnexRestageLogOld
+        lckf <- fromRepo gitAnnexRestageLock
+        withSharedLock lckf $ do
+                mid <- calcLogFileUnsafe logf start process
+                calcLogFileUnsafe oldf mid process
   where
-	process l v = case parseRestageLog (decodeBL l) of
-		Just pl -> update pl v
-		Nothing -> v
+        process l v = case parseRestageLog (decodeBL l) of
+                Just pl -> update pl v
+                Nothing -> v
 
 formatRestageLog :: TopFilePath -> InodeCache -> S.ByteString
 formatRestageLog f ic =
-	encodeBS (showInodeCache ic) <> ":" <> fromOsPath (getTopFilePath f)
+        encodeBS (showInodeCache ic) <> ":" <> fromOsPath (getTopFilePath f)
 
 parseRestageLog :: String -> Maybe (TopFilePath, InodeCache)
 parseRestageLog l = 
-	let (ics, f) = separate (== ':') l
-	in do
-		ic <- readInodeCache ics
-		return (asTopFilePath (toOsPath f), ic)
+        let (ics, f) = separate (== ':') l
+        in do
+                ic <- readInodeCache ics
+                return (asTopFilePath (toOsPath f), ic)

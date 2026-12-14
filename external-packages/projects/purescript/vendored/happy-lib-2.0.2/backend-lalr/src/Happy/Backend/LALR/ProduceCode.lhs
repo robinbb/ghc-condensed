@@ -423,7 +423,7 @@ The token conversion function.
 >         str "happyNewToken action sts stk\n" . indent . str "= "
 >       . str lexer''
 >       . str "(\\tk -> "
->       . str "\n\tlet cont i = "
+>       . str "\n        let cont i = "
 >       . doAction
 >       . str " sts stk in\n" . indent
 >       . str "case tk of {\n" . indent

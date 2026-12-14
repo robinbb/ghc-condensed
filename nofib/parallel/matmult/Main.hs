@@ -112,8 +112,8 @@ splitIntoClusters c m1 = mss
   where bh  = kPartition (length m1) c
         bhsplit [] [] = []
         bhsplit [] _  = error "some elements left over"
-	bhsplit (t:ts) xs = hs : (bhsplit ts rest)
-	  	  where (hs,rest) = splitAt t xs
+        bhsplit (t:ts) xs = hs : (bhsplit ts rest)
+                  where (hs,rest) = splitAt t xs
         ms  = bhsplit bh m1 -- blocks of rows
         mss = map (colsplit bh) ms
         colsplit [] _  = []
@@ -185,13 +185,13 @@ foldl1' _ _ = error "foldl1': unexpected arguments"
 foldl'           ::  NFData a => (a -> b -> a) -> a -> [b] -> a
 foldl' _ a []     = a
 foldl' f a (x:xs) = -- whnf, not enough( (foldl' f) $! (f a x)) xs
-		    let first = f a x
-		    in rnf first `seq` foldl' f first xs
+                    let first = f a x
+                    in rnf first `seq` foldl' f first xs
 
 
 usage :: String -> String
 usage name = "Cannon's algorithm: Usage:\n\t "++
-	     name ++ " <matrix size> <version> <blocksPerRow> \n" ++
+             name ++ " <matrix size> <version> <blocksPerRow> \n" ++
              "Version selects from " ++ show (zip [0..] names)
 
 main = do
@@ -203,10 +203,10 @@ main = do
                  else return () --putStrLn "Cannon's algorithm"
 
        let    size  = if null args then 100 else read (maybe (error "head: empty list") NE.head (NE.nonEmpty args))
-	      opt   = if length args < 2 then 0 else read (args!!1)
-	      chunk = if length args < 3 then 1
+              opt   = if length args < 2 then 0 else read (args!!1)
+              chunk = if length args < 3 then 1
                                          else read (args!!2)
-	      res = mult opt (mA size) (mB size) chunk
+              res = mult opt (mA size) (mB size) chunk
 #ifdef OUTPUT
        putStrLn "Output wanted, checking result for correctness..."
        let computed = map (map fromJust) res

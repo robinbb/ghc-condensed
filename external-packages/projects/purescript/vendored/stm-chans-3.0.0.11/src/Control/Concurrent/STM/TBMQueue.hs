@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wall -Wtabs #-}
+{-# OPTIONS_GHC -Wall #-}
 {-# LANGUAGE CPP #-}
 
 #if __GLASGOW_HASKELL__ < 912

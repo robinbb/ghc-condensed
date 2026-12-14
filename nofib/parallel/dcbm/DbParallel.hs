@@ -13,7 +13,7 @@ infixr  `seqe`
 _       `seqt` y = y
 
 (Branch _ _ _) `seqe` y = y
-_	       `seqe` y = y
+_              `seqe` y = y
 
 (Root _ _ _ _) `seqd` y = y
 _            `seqd` y = y

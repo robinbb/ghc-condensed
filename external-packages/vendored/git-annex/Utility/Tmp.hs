@@ -7,18 +7,17 @@
 
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.Tmp (
-	Template,
-	viaTmp,
-	withTmpFile,
-	withTmpFileIn,
-	openTmpFileIn,
-	removeTmpFile,
-	systemTmpDirectory,
-	relatedTemplate,
-	relatedTemplate',
+        Template,
+        viaTmp,
+        withTmpFile,
+        withTmpFileIn,
+        openTmpFileIn,
+        removeTmpFile,
+        systemTmpDirectory,
+        relatedTemplate,
+        relatedTemplate',
 ) where
 
 import Data.String (fromString)
@@ -59,11 +58,11 @@ type Template = OsString
  -}
 openTmpFileIn :: OsPath -> Template -> IO (OsPath, Handle)
 openTmpFileIn dir template = F.openTempFile dir template
-	`catchIO` decoraterrror
+        `catchIO` decoraterrror
   where
-	decoraterrror e = throwM $
-		let loc = ioeGetLocation e ++ " template " ++ decodeBS (fromOsPath template)
-		in annotateIOError e loc Nothing Nothing
+        decoraterrror e = throwM $
+                let loc = ioeGetLocation e ++ " template " ++ decodeBS (fromOsPath template)
+                in annotateIOError e loc Nothing Nothing
 
 {- Remove a temporary file if it is still present. -}
 removeTmpFile :: OsPath -> IO ()
@@ -80,34 +79,34 @@ removeTmpFile = void . tryIO . removeFile
 viaTmp :: (MonadMask m, MonadIO m) => (OsPath -> v -> m ()) -> OsPath -> v -> m ()
 viaTmp a file content = bracketIO setup cleanup use
   where
-	(dir, base) = splitFileName file
-	template = relatedTemplate (fromOsPath base <> ".tmp")
-	setup = do
-		createDirectoryIfMissing True dir
-		openTmpFileIn dir template
-	cleanup (tmpfile, h) = do
-		_ <- tryIO $ hClose h
-		tryIO $ removeFile tmpfile
-	use (tmpfile, h) = do
-		let tmpfile' = fromOsPath tmpfile
-		-- Make mode the same as if the file were created usually,
-		-- not as a temp file. (This may fail on some filesystems
-		-- that don't support file modes well, so ignore
-		-- exceptions.)
-		_ <- liftIO $ tryIO $
-			R.setFileMode (fromOsPath tmpfile)
-				=<< defaultFileMode
-		liftIO $ hClose h
-		a tmpfile content
-		liftIO $ R.rename tmpfile' (fromOsPath file)
+        (dir, base) = splitFileName file
+        template = relatedTemplate (fromOsPath base <> ".tmp")
+        setup = do
+                createDirectoryIfMissing True dir
+                openTmpFileIn dir template
+        cleanup (tmpfile, h) = do
+                _ <- tryIO $ hClose h
+                tryIO $ removeFile tmpfile
+        use (tmpfile, h) = do
+                let tmpfile' = fromOsPath tmpfile
+                -- Make mode the same as if the file were created usually,
+                -- not as a temp file. (This may fail on some filesystems
+                -- that don't support file modes well, so ignore
+                -- exceptions.)
+                _ <- liftIO $ tryIO $
+                        R.setFileMode (fromOsPath tmpfile)
+                                =<< defaultFileMode
+                liftIO $ hClose h
+                a tmpfile content
+                liftIO $ R.rename tmpfile' (fromOsPath file)
 
 {- Runs an action with a tmp file located in the system's tmp directory
  - (or in "." if there is none) then removes the file. -}
 withTmpFile :: (MonadIO m, MonadMask m) => Template -> (OsPath -> Handle -> m a) -> m a
 withTmpFile template a = do
-	tmpdir <- liftIO systemTmpDirectory
-	withTmpFileIn tmpdir template a
-	
+        tmpdir <- liftIO systemTmpDirectory
+        withTmpFileIn tmpdir template a
+        
 {- The system's tmp directory (or "." if there is none). -} 
 systemTmpDirectory :: IO OsPath
 systemTmpDirectory = catchDefaultIO (literalOsPath ".") getTemporaryDirectory
@@ -121,11 +120,11 @@ systemTmpDirectory = catchDefaultIO (literalOsPath ".") getTemporaryDirectory
 withTmpFileIn :: (MonadIO m, MonadMask m) => OsPath -> Template -> (OsPath -> Handle -> m a) -> m a
 withTmpFileIn tmpdir template a = bracket create remove use
   where
-	create = liftIO $ openTmpFileIn tmpdir template
-	remove (name, h) = liftIO $ do
-		hClose h
-		removeTmpFile name
-	use (name, h) = a name h
+        create = liftIO $ openTmpFileIn tmpdir template
+        remove (name, h) = liftIO $ do
+                hClose h
+                removeTmpFile name
+        use (name, h) = a name h
 
 {- It's not safe to use a FilePath of an existing file as the template
  - for openTempFile, because if the FilePath is really long, the tmpfile
@@ -139,15 +138,15 @@ relatedTemplate = toOsPath . relatedTemplate'
 relatedTemplate' :: RawFilePath -> RawFilePath
 #ifndef mingw32_HOST_OS
 relatedTemplate' f
-	| len > templateAddedLength = 
-		let p = fixend $ truncateFilePath (len - templateAddedLength) f
-		in if B.null p
-			then "t"
-			else p
-	| otherwise = f
+        | len > templateAddedLength = 
+                let p = fixend $ truncateFilePath (len - templateAddedLength) f
+                in if B.null p
+                        then "t"
+                        else p
+        | otherwise = f
   where
-	len = B.length f
-	{- Some filesystems like FAT have issues with filenames
+        len = B.length f
+        {- Some filesystems like FAT have issues with filenames
 	 - ending in ".", and others like VFAT don't allow a
 	 - filename to end with trailing whitespace, so avoid
 	 - truncating a filename to end that way.
@@ -156,16 +155,16 @@ relatedTemplate' f
 	 - character doesn't take wide characters into account,
 	 - so will have false positives, but it is fast.
 	 -}
-	fixend p = case B.unsnoc p of
-		Just (_, c) | disallowed c -> 
-			-- Convert to String to take wide characters into
-			-- account.
-			toRawFilePath $ reverse $
-				dropWhile (disallowed . fromIntegral . ord) $
-				reverse $ fromRawFilePath p
-		_ -> p
-	dot = fromIntegral (ord '.')
-	disallowed c = c == dot || isSpace (chr (fromIntegral c))
+        fixend p = case B.unsnoc p of
+                Just (_, c) | disallowed c -> 
+                        -- Convert to String to take wide characters into
+                        -- account.
+                        toRawFilePath $ reverse $
+                                dropWhile (disallowed . fromIntegral . ord) $
+                                reverse $ fromRawFilePath p
+                _ -> p
+        dot = fromIntegral (ord '.')
+        disallowed c = c == dot || isSpace (chr (fromIntegral c))
 #else
 -- Avoids a test suite failure on windows, reason unknown, but
 -- best to keep paths short on windows anyway.

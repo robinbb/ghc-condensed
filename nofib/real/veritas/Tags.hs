@@ -24,12 +24,12 @@ import Prelude (error)
 type Tag_table = [ Tag ]
 
 tgL = ( [ ("reflex" , [ Term_Arg ]            , [ Thm_Fn reflex_fn ] ) ,
-	  ("\226"   , [ Deriv_Arg , Int_Arg ] , [ Thm_Fn beta_fn ] ) ,
-	  ("\232"   , [ Deriv_Arg , Int_Arg ] , [ Thm_Fn eta_fn ] ) ,
-	  ("symmetry", [ Deriv_Arg ]          , [ Thm_Fn symmetry_fn ] ) ,
-	  ("\186"   , [ Term_Arg ]            , [ Thm_Fn taut_fn ] ) ,
-	  ("if_true" , [ Deriv_Arg , Deriv_Arg , Int_Arg ] , [ Thm_Fn if_true_fn] )
-	    ])
+          ("\226"   , [ Deriv_Arg , Int_Arg ] , [ Thm_Fn beta_fn ] ) ,
+          ("\232"   , [ Deriv_Arg , Int_Arg ] , [ Thm_Fn eta_fn ] ) ,
+          ("symmetry", [ Deriv_Arg ]          , [ Thm_Fn symmetry_fn ] ) ,
+          ("\186"   , [ Term_Arg ]            , [ Thm_Fn taut_fn ] ) ,
+          ("if_true" , [ Deriv_Arg , Deriv_Arg , Int_Arg ] , [ Thm_Fn if_true_fn] )
+            ])
 
 reflex_fn [ Tg_Trm tm ] = reflex tm
 reflex_fn _ = error "reflex_fn: unexpected argument"

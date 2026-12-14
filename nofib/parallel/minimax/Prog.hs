@@ -17,12 +17,12 @@ import Data.List
 -- First arg decaffinates game
 prog :: Int -> String
 prog decaf = showMove (head game)
-	       --"OXO\n" ++
-	       --concat (map showMove game)
-	       where
-	       game = if decaf == 0
-	                then error "Decaffination error\n"
-			else alternate decaf X maxE minE testBoard
+               --"OXO\n" ++
+               --concat (map showMove game)
+               where
+               game = if decaf == 0
+                        then error "Decaffination error\n"
+                        else alternate decaf X maxE minE testBoard
 
 -- X to play: find the best move
 solve :: Int -> Board -> String

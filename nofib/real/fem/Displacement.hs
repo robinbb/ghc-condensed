@@ -27,30 +27,30 @@ import Assemble_loadvec
 uvw     :: (Array Int Int, Array Int Float) -> Vec Float
 
 getnuvw :: (Array Int Int, Array Int Float) -> Int ->
-	    	Vec Float -> (Float, Float, Float)
+                Vec Float -> (Float, Float, Float)
 
 t_Ub s = vbllsolution (kdd s) (loadvec s)
 
 uvw s =
-	incrvec initial_value index_value_assoc
-	where
-	initial_value = makevec ( 3 * (nnode s) ) ( \ _ -> 0.0 )
-	index_value_assoc = concat (map f_s [1..(nnode s)])
-	f_s = f s tUb
-	tUb = t_Ub s
+        incrvec initial_value index_value_assoc
+        where
+        initial_value = makevec ( 3 * (nnode s) ) ( \ _ -> 0.0 )
+        index_value_assoc = concat (map f_s [1..(nnode s)])
+        f_s = f s tUb
+        tUb = t_Ub s
 
 f s tUb node =
-	azip [l,l+1,l+2] (map ff dgrs)
-	where
-	l = 3 * (node - 1) + 1
-	dgrs = getndgr s node
-	ff i = if ( i == 0 ) then 0.0 else vecsub tUb i
+        azip [l,l+1,l+2] (map ff dgrs)
+        where
+        l = 3 * (node - 1) + 1
+        dgrs = getndgr s node
+        ff i = if ( i == 0 ) then 0.0 else vecsub tUb i
 
 getnuvw _ node uvw =
-	(u,v,theta)
-	where
-	u = vecsub uvw index
-	v = vecsub uvw (index+1)
-	theta = vecsub uvw (index+2)
-	index = 3 * (node - 1) + 1
+        (u,v,theta)
+        where
+        u = vecsub uvw index
+        v = vecsub uvw (index+1)
+        theta = vecsub uvw (index+2)
+        index = 3 * (node - 1) + 1
 

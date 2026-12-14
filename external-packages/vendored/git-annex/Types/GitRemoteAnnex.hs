@@ -6,11 +6,11 @@
  -}
 
 module Types.GitRemoteAnnex 
-	( Manifest
-	, mkManifest
-	, inManifest
-	, outManifest
-	) where
+        ( Manifest
+        , mkManifest
+        , inManifest
+        , outManifest
+        ) where
 
 import Data.List (notElem)
 import Data.Semigroup (Semigroup((<>)))
@@ -27,23 +27,23 @@ import qualified Data.Set as S
 -- used and should be deleted. This list should never contain keys
 -- that are in the first list.
 data Manifest =
-	Manifest 
-		{ inManifest :: [Key]
-		, outManifest :: S.Set Key
-		}
-	deriving (Show)
+        Manifest 
+                { inManifest :: [Key]
+                , outManifest :: S.Set Key
+                }
+        deriving (Show)
 
 -- Smart constructor for Manifest. Preserves outManifest invariant.
 mkManifest
-	:: [Key] -- ^ inManifest
-	-> S.Set Key -- ^ outManifest
-	-> Manifest
+        :: [Key] -- ^ inManifest
+        -> S.Set Key -- ^ outManifest
+        -> Manifest
 mkManifest inks outks = Manifest inks (S.filter (`notElem` inks) outks)
 
 instance Monoid Manifest where
-	mempty = Manifest mempty mempty
+        mempty = Manifest mempty mempty
 
 instance Semigroup Manifest where
-	a <> b = mkManifest
-		(inManifest a <> inManifest b)
-		(S.union (outManifest a) (outManifest b))
+        a <> b = mkManifest
+                (inManifest a <> inManifest b)
+                (S.union (outManifest a) (outManifest b))

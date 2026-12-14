@@ -23,19 +23,19 @@ import Data.Char
 %tokentype { Token }
 
 %token
-	'*' 	{ Sym '*' }
-	'+' 	{ Sym '+' }
-	'-' 	{ Sym '-' }
-	'(' 	{ Sym '(' }
-	')' 	{ Sym ')' }
-	i 	{ AnInt $$ }
+        '*'     { Sym '*' }
+        '+'     { Sym '+' }
+        '-'     { Sym '-' }
+        '('     { Sym '(' }
+        ')'     { Sym ')' }
+        i       { AnInt $$ }
 
 %%
 
 E :: {Tree}
- : E '+' E	{ Plus  $1 $3 }
- | E '*' E	{ Times $1 $3 }
- | E '-' E     	{ Minus $1 $3 }
+ : E '+' E      { Plus  $1 $3 }
+ | E '*' E      { Times $1 $3 }
+ | E '-' E      { Minus $1 $3 }
  | '(' E ')'    { Pars  $2 }
  | i            { Const $1 }
 
@@ -44,17 +44,17 @@ E :: {Tree}
 {
 
 data Token
-	= TokenEOF
-	| Sym Char
-	| AnInt {getInt :: Int}
+        = TokenEOF
+        | Sym Char
+        | AnInt {getInt :: Int}
   deriving (Show,Eq, Ord)
 
 data Tree
-	= Plus Tree Tree
-	| Times Tree Tree
-	| Minus Tree Tree
-	| Pars Tree
-	| Const Int
+        = Plus Tree Tree
+        | Times Tree Tree
+        | Minus Tree Tree
+        | Pars Tree
+        | Const Int
   deriving Show
 
 lexer :: String -> [Token]

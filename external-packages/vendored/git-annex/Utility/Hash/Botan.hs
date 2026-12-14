@@ -8,29 +8,29 @@
 {-# LANGUAGE BangPatterns #-}
 
 module Utility.Hash.Botan (
-	sha1,
-	sha1_hasher,
-	sha1s,
-	sha2_224,
-	sha2_224_hasher,
-	sha2_256,
-	sha2_256_hasher,
-	sha2_384,
-	sha2_384_hasher,
-	sha2_512,
-	sha2_512_hasher,
-	sha3_224,
-	sha3_224_hasher,
-	sha3_256,
-	sha3_256_hasher,
-	sha3_384,
-	sha3_384_hasher,
-	sha3_512,
-	sha3_512_hasher,
-	skein512,
-	skein512_hasher,
-	blake2b_160,
-	blake2b_160_hasher,
+        sha1,
+        sha1_hasher,
+        sha1s,
+        sha2_224,
+        sha2_224_hasher,
+        sha2_256,
+        sha2_256_hasher,
+        sha2_384,
+        sha2_384_hasher,
+        sha2_512,
+        sha2_512_hasher,
+        sha3_224,
+        sha3_224_hasher,
+        sha3_256,
+        sha3_256_hasher,
+        sha3_384,
+        sha3_384_hasher,
+        sha3_512,
+        sha3_512_hasher,
+        skein512,
+        skein512_hasher,
+        blake2b_160,
+        blake2b_160_hasher,
         blake2b_224,
         blake2b_224_hasher,
         blake2b_256,
@@ -39,9 +39,9 @@ module Utility.Hash.Botan (
         blake2b_384_hasher,
         blake2b_512,
         blake2b_512_hasher,
-	md5,
-	md5_hasher,
-	md5s,
+        md5,
+        md5_hasher,
+        md5s,
 ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
@@ -160,33 +160,33 @@ md5s = hashStrict Botan.MD5
 
 hashLazy :: Botan.HashName -> L.ByteString -> HashDigest
 hashLazy h b = unsafePerformIO $ do
-	hasher <- Botan.hashInit h
-	forM_ (L.toChunks b) (Botan.hashUpdate hasher)
-	HashDigest <$> Botan.hashFinal hasher
+        hasher <- Botan.hashInit h
+        forM_ (L.toChunks b) (Botan.hashUpdate hasher)
+        HashDigest <$> Botan.hashFinal hasher
 
 hashStrict :: Botan.HashName -> S.ByteString -> HashDigest
 hashStrict h b = unsafePerformIO $ do
-	hasher <- Botan.hashInit h
-	Botan.hashUpdate hasher b
-	HashDigest <$> Botan.hashFinal hasher
+        hasher <- Botan.hashInit h
+        Botan.hashUpdate hasher b
+        HashDigest <$> Botan.hashFinal hasher
 
 mkIncrementalHasher :: Botan.HashName -> IO IncrementalHasher
 mkIncrementalHasher h = do
-	hasher <- Botan.hashInit h
-	v <- newIORef (Just 0)
-	return $ IncrementalHasher
-		{ updateIncrementalHasher = \b -> do
-			readIORef v >>= \case
-				Just n -> do
-					let !n' = n + fromIntegral (S.length b)
-					writeIORef v (Just n')
-					Botan.hashUpdate hasher b
-				Nothing -> return ()
-		, finalizeIncrementalHasher = do
-			readIORef v >>= \case
-				Just _ -> Just . HashDigest
-					<$> Botan.hashFinal hasher
-				Nothing -> return Nothing
-		, unableIncrementalHasher = writeIORef v Nothing
-		, positionIncrementalHasher = readIORef v
-		}
+        hasher <- Botan.hashInit h
+        v <- newIORef (Just 0)
+        return $ IncrementalHasher
+                { updateIncrementalHasher = \b -> do
+                        readIORef v >>= \case
+                                Just n -> do
+                                        let !n' = n + fromIntegral (S.length b)
+                                        writeIORef v (Just n')
+                                        Botan.hashUpdate hasher b
+                                Nothing -> return ()
+                , finalizeIncrementalHasher = do
+                        readIORef v >>= \case
+                                Just _ -> Just . HashDigest
+                                        <$> Botan.hashFinal hasher
+                                Nothing -> return Nothing
+                , unableIncrementalHasher = writeIORef v Nothing
+                , positionIncrementalHasher = readIORef v
+                }

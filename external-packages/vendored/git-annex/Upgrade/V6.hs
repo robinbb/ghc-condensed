@@ -21,9 +21,9 @@ import Annex.Hook
 
 upgrade :: Bool -> Annex UpgradeResult
 upgrade automatic = do
-	unless automatic $
-		showAction "v6 to v7"
-	unlessM isBareRepo $ do
-		hookWrite postCheckoutHook
-		hookWrite postMergeHook
-	return UpgradeSuccess
+        unless automatic $
+                showAction "v6 to v7"
+        unlessM isBareRepo $ do
+                hookWrite postCheckoutHook
+                hookWrite postMergeHook
+        return UpgradeSuccess

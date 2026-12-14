@@ -47,7 +47,6 @@ library
         ViewPatterns
     ghc-options:
         -Wall
-        -Wtabs
         -Wno-deriving-typeable
     c-sources: lib/cbits/HsTime.c
     build-depends:
@@ -123,7 +122,7 @@ test-suite ShowDefaultTZAbbreviations
     type: exitcode-stdio-1.0
     hs-source-dirs: test
     default-language: GHC2021
-    ghc-options: -Wall -Wtabs
+    ghc-options: -Wall
     build-depends:
         base,
         time
@@ -133,7 +132,7 @@ test-suite ShowTime
     type: exitcode-stdio-1.0
     hs-source-dirs: test
     default-language: GHC2021
-    ghc-options: -Wall -Wtabs
+    ghc-options: -Wall
     build-depends:
         base,
         time
@@ -143,7 +142,7 @@ test-suite ForeignCalls
     type: exitcode-stdio-1.0
     hs-source-dirs: test
     default-language: GHC2021
-    ghc-options: -Wall -Wtabs
+    ghc-options: -Wall
     build-depends:
         base,
         time
@@ -162,7 +161,7 @@ test-suite test-main
         DerivingStrategies
         RecordWildCards
         UndecidableInstances
-    ghc-options: -Wall -Wtabs
+    ghc-options: -Wall
     if !arch (wasm32)
         ghc-options: -threaded -rtsopts -with-rtsopts=-N
     build-depends:
@@ -223,7 +222,7 @@ test-suite test-template
         UndecidableInstances
         RecordWildCards
         TemplateHaskell
-    ghc-options: -Wall -Wtabs
+    ghc-options: -Wall
     build-depends:
         base,
         time,
@@ -240,7 +239,7 @@ test-suite test-unix
     default-language: GHC2021
     default-extensions:
         UndecidableInstances
-    ghc-options: -Wall -Wtabs
+    ghc-options: -Wall
     if !arch (wasm32)
         ghc-options: -threaded -rtsopts -with-rtsopts=-N
     c-sources: test/unix/Test/Format/FormatStuff.c
@@ -262,7 +261,7 @@ benchmark time-bench
     type: exitcode-stdio-1.0
     hs-source-dirs: benchmark
     default-language: GHC2021
-    ghc-options: -Wall -Wtabs
+    ghc-options: -Wall
     build-depends:
         base,
         time,

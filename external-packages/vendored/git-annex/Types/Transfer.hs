@@ -7,8 +7,8 @@
 
 
 module Types.Transfer (
-	module Types.Transfer,
-	module Types.Direction
+        module Types.Transfer,
+        module Types.Direction
 ) where
 
 import Data.Maybe (Maybe(Just, Nothing))
@@ -39,11 +39,11 @@ import Control.Concurrent
 
 {- Enough information to uniquely identify a transfer. -}
 data Transfer = Transfer
-	{ transferDirection :: Direction
-	, transferUUID :: UUID
-	, transferKeyData :: KeyData
-	}
-	deriving (Eq, Ord, Show, Read)
+        { transferDirection :: Direction
+        , transferUUID :: UUID
+        , transferKeyData :: KeyData
+        }
+        deriving (Eq, Ord, Show, Read)
 
 transferKey :: Transfer -> Key
 transferKey = mkKey . const . transferKeyData
@@ -55,62 +55,62 @@ transferKey = mkKey . const . transferKeyData
  - of some repository, that was acted on to initiate the transfer.
  -}
 data TransferInfo = TransferInfo
-	{ startedTime :: Maybe POSIXTime
-	, transferPid :: Maybe PID
-	, transferTid :: Maybe ThreadId
-	, transferRemote :: Maybe Remote
-	, bytesComplete :: Maybe Integer
-	, associatedFile :: AssociatedFile
-	, transferPaused :: Bool
-	}
-	deriving (Show, Eq, Ord)
+        { startedTime :: Maybe POSIXTime
+        , transferPid :: Maybe PID
+        , transferTid :: Maybe ThreadId
+        , transferRemote :: Maybe Remote
+        , bytesComplete :: Maybe Integer
+        , associatedFile :: AssociatedFile
+        , transferPaused :: Bool
+        }
+        deriving (Show, Eq, Ord)
 
 stubTransferInfo :: TransferInfo
 stubTransferInfo = TransferInfo Nothing Nothing Nothing Nothing Nothing (AssociatedFile Nothing) False
 
 instance Arbitrary TransferInfo where
-	arbitrary = TransferInfo
-		<$> arbitrary
-		<*> arbitrary
-		<*> pure Nothing -- cannot generate a ThreadID
-		<*> pure Nothing -- remote not needed
-		<*> arbitrary
-		<*> arbitrary
-		<*> arbitrary
+        arbitrary = TransferInfo
+                <$> arbitrary
+                <*> arbitrary
+                <*> pure Nothing -- cannot generate a ThreadID
+                <*> pure Nothing -- remote not needed
+                <*> arbitrary
+                <*> arbitrary
+                <*> arbitrary
 
 class Observable a where
-	observeBool :: a -> Bool
-	observeFailure :: a
+        observeBool :: a -> Bool
+        observeFailure :: a
 
 instance Observable Bool where
-	observeBool = id
-	observeFailure = False
+        observeBool = id
+        observeFailure = False
 
 instance Observable (Bool, Verification) where
-	observeBool = fst
-	observeFailure = (False, UnVerified)
+        observeBool = fst
+        observeFailure = (False, UnVerified)
 
 instance Observable (Either e Bool) where
-	observeBool (Left _) = False
-	observeBool (Right b) = b
-	observeFailure = Right False
+        observeBool (Left _) = False
+        observeBool (Right b) = b
+        observeFailure = Right False
 
 instance Observable (Maybe a) where
-	observeBool (Just _) = True
-	observeBool Nothing = False
-	observeFailure = Nothing
+        observeBool (Just _) = True
+        observeBool Nothing = False
+        observeFailure = Nothing
 
 instance Observable (Either e (Maybe a)) where
-	observeBool (Left _) = False
-	observeBool (Right Nothing) = False
-	observeBool (Right (Just _)) = True
-	observeFailure = Right Nothing
+        observeBool (Left _) = False
+        observeBool (Right Nothing) = False
+        observeBool (Right (Just _)) = True
+        observeFailure = Right Nothing
 
 class Transferrable t where
-	descTransfrerrable :: t -> Maybe String
+        descTransfrerrable :: t -> Maybe String
 
 instance Transferrable AssociatedFile where
-	descTransfrerrable (AssociatedFile af) = fromOsPath <$> af
+        descTransfrerrable (AssociatedFile af) = fromOsPath <$> af
 
 instance Transferrable URLString where
-	descTransfrerrable = Just
+        descTransfrerrable = Just

@@ -8,9 +8,9 @@
 {-# LANGUAGE OverloadedStrings, TupleSections #-}
 
 module Logs.Cluster.Basic (
-	module Types.Cluster,
-	getClustersWith,
-	recordCluster,	
+        module Types.Cluster,
+        getClustersWith,
+        recordCluster,  
 ) where
 
 import Data.String (fromString)
@@ -37,51 +37,51 @@ import qualified Data.ByteString.Lazy as L
  - unless a function is provided to remove them.
  -}
 getClustersWith
-	:: (M.Map ClusterUUID (S.Set ClusterNodeUUID)
-		-> M.Map ClusterUUID (S.Set ClusterNodeUUID))
-	-> Annex Clusters
+        :: (M.Map ClusterUUID (S.Set ClusterNodeUUID)
+                -> M.Map ClusterUUID (S.Set ClusterNodeUUID))
+        -> Annex Clusters
 getClustersWith removedeadnodes = do
-	m <- removedeadnodes 
-		. convclusteruuids 
-		. M.map value 
-		. fromMapLog 
-		. parseClusterLog
-		<$> Annex.Branch.get clusterLog
-	return $ Clusters
-		{ clusterUUIDs = m
-		, clusterNodeUUIDs = M.foldlWithKey inverter mempty m
-		}
+        m <- removedeadnodes 
+                . convclusteruuids 
+                . M.map value 
+                . fromMapLog 
+                . parseClusterLog
+                <$> Annex.Branch.get clusterLog
+        return $ Clusters
+                { clusterUUIDs = m
+                , clusterNodeUUIDs = M.foldlWithKey inverter mempty m
+                }
   where
-	convclusteruuids :: M.Map UUID (S.Set ClusterNodeUUID) -> M.Map ClusterUUID (S.Set ClusterNodeUUID)
-	convclusteruuids = M.fromList 
-		. mapMaybe (\(mk, v) -> (, v) <$> mk)
-		. M.toList . M.mapKeys mkClusterUUID
-	inverter m k v = M.unionWith (<>) m 
-		(M.fromList (map (, S.singleton k) (S.toList v)))
+        convclusteruuids :: M.Map UUID (S.Set ClusterNodeUUID) -> M.Map ClusterUUID (S.Set ClusterNodeUUID)
+        convclusteruuids = M.fromList 
+                . mapMaybe (\(mk, v) -> (, v) <$> mk)
+                . M.toList . M.mapKeys mkClusterUUID
+        inverter m k v = M.unionWith (<>) m 
+                (M.fromList (map (, S.singleton k) (S.toList v)))
 
 recordCluster :: ClusterUUID -> S.Set ClusterNodeUUID -> Annex ()
 recordCluster clusteruuid nodeuuids = do
-	-- If a private UUID has been configured as a cluster node, 
-	-- avoid leaking it into the git-annex log.
-	privateuuids <- annexPrivateRepos <$> Annex.getGitConfig
-	let nodeuuids' = S.filter
-		(\(ClusterNodeUUID n) -> S.notMember n privateuuids)
-		nodeuuids
-	
-	c <- currentVectorClock
-	Annex.Branch.change (Annex.Branch.RegardingUUID [fromClusterUUID clusteruuid]) clusterLog $
-		(buildLogNew buildClusterNodeList)
-			. changeLog c (fromClusterUUID clusteruuid) nodeuuids'
-			. parseClusterLog
+        -- If a private UUID has been configured as a cluster node, 
+        -- avoid leaking it into the git-annex log.
+        privateuuids <- annexPrivateRepos <$> Annex.getGitConfig
+        let nodeuuids' = S.filter
+                (\(ClusterNodeUUID n) -> S.notMember n privateuuids)
+                nodeuuids
+        
+        c <- currentVectorClock
+        Annex.Branch.change (Annex.Branch.RegardingUUID [fromClusterUUID clusteruuid]) clusterLog $
+                (buildLogNew buildClusterNodeList)
+                        . changeLog c (fromClusterUUID clusteruuid) nodeuuids'
+                        . parseClusterLog
 
 buildClusterNodeList :: S.Set ClusterNodeUUID -> Builder
 buildClusterNodeList = assemble 
-	. map (buildUUID . fromClusterNodeUUID) 
-	. S.toList
+        . map (buildUUID . fromClusterNodeUUID) 
+        . S.toList
   where
-	assemble [] = mempty
-	assemble (x:[]) = x
-	assemble (x:y:l) = x <> " " <> assemble (y:l)
+        assemble [] = mempty
+        assemble (x:[]) = x
+        assemble (x:y:l) = x <> " " <> assemble (y:l)
 
 parseClusterLog :: L.ByteString -> Log (S.Set ClusterNodeUUID)
 parseClusterLog = parseLogNew parseClusterNodeList
@@ -89,8 +89,8 @@ parseClusterLog = parseLogNew parseClusterNodeList
 parseClusterNodeList :: A.Parser (S.Set ClusterNodeUUID)
 parseClusterNodeList = S.fromList <$> many parseword
   where
-	parseword = parsenode
-		<* ((const () <$> A8.char ' ') <|> A.endOfInput)
-	parsenode = ClusterNodeUUID
-		<$> (toUUID <$> A8.takeWhile1 (/= ' '))
+        parseword = parsenode
+                <* ((const () <$> A8.char ' ') <|> A.endOfInput)
+        parsenode = ClusterNodeUUID
+                <$> (toUUID <$> A8.takeWhile1 (/= ' '))
 

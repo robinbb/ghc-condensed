@@ -6,8 +6,8 @@
  -}
 
 module Git.UnionMerge (
-	merge,
-	mergeIndex
+        merge,
+        mergeIndex
 ) where
 
 import Data.Either (Either(Left, Right), either)
@@ -41,14 +41,14 @@ import Git.FilePath
  -}
 merge :: Ref -> Ref -> Repo -> IO ()
 merge x y repo = do
-	hashhandle <- hashObjectStart True repo
-	ch <- catFileStart repo
-	streamUpdateIndex repo
-		[ lsTree x repo
-		, mergeTrees x y hashhandle ch repo
-		]
-	catFileStop ch
-	hashObjectStop hashhandle
+        hashhandle <- hashObjectStart True repo
+        ch <- catFileStart repo
+        streamUpdateIndex repo
+                [ lsTree x repo
+                , mergeTrees x y hashhandle ch repo
+                ]
+        catFileStop ch
+        hashObjectStop hashhandle
 
 {- Merges a list of branches into the index. Previously staged changes in
  - the index are preserved (and participate in the merge).
@@ -60,17 +60,17 @@ merge x y repo = do
  -}
 mergeIndex :: HashObjectHandle -> CatFileHandle -> Repo -> [Ref] -> IO ()
 mergeIndex hashhandle ch repo bs = forM_ bs $ \b ->
-	streamUpdateIndex repo [mergeTreeIndex b hashhandle ch repo]
+        streamUpdateIndex repo [mergeTreeIndex b hashhandle ch repo]
 
 {- For merging two trees. -}
 mergeTrees :: Ref -> Ref -> HashObjectHandle -> CatFileHandle -> Repo -> Streamer
 mergeTrees x y hashhandle ch = doMerge hashhandle ch
-	("diff-tree":diffOpts ++ [fromRef x, fromRef y, "--"])
+        ("diff-tree":diffOpts ++ [fromRef x, fromRef y, "--"])
 
 {- For merging a single tree into the index. -}
 mergeTreeIndex :: Ref -> HashObjectHandle -> CatFileHandle -> Repo -> Streamer
 mergeTreeIndex r hashhandle ch = doMerge hashhandle ch $
-	"diff-index" : diffOpts ++ ["--cached", fromRef r, "--"]
+        "diff-index" : diffOpts ++ ["--cached", fromRef r, "--"]
 
 diffOpts :: [String]
 diffOpts = ["--raw", "-z", "-r", "--no-renames", "-l0"]
@@ -79,35 +79,35 @@ diffOpts = ["--raw", "-z", "-r", "--no-renames", "-l0"]
  - using git to get a raw diff. -}
 doMerge :: HashObjectHandle -> CatFileHandle -> [String] -> Repo -> Streamer
 doMerge hashhandle ch differ repo streamer = do
-	(diff, cleanup) <- pipeNullSplit' (map Param differ) repo
-	go diff
-	void $ cleanup
+        (diff, cleanup) <- pipeNullSplit' (map Param differ) repo
+        go diff
+        void $ cleanup
   where
-	go [] = noop
-	go (info:file:rest) = mergeFile info (toOsPath file) hashhandle ch >>=
-		maybe (go rest) (\l -> streamer l >> go rest)
-	go (_:[]) = giveup $ "parse error " ++ show differ
+        go [] = noop
+        go (info:file:rest) = mergeFile info (toOsPath file) hashhandle ch >>=
+                maybe (go rest) (\l -> streamer l >> go rest)
+        go (_:[]) = giveup $ "parse error " ++ show differ
 
 {- Given an info line from a git raw diff, and the filename, generates
  - a line suitable for update-index that union merges the two sides of the
  - diff. -}
 mergeFile :: S.ByteString -> OsPath -> HashObjectHandle -> CatFileHandle -> IO (Maybe L.ByteString)
 mergeFile info file hashhandle h = case S8.words info of
-	[_colonmode, _bmode, asha, bsha, _status] -> 
-		case filter (`notElem` nullShas) [Ref asha, Ref bsha] of
-			[] -> return Nothing
-			(sha:[]) -> use sha
-			shas -> use
-				=<< either return (hashBlob hashhandle . L8.unlines)
-				=<< calcMerge . zip shas <$> mapM getcontents shas
-	_ -> return Nothing
+        [_colonmode, _bmode, asha, bsha, _status] -> 
+                case filter (`notElem` nullShas) [Ref asha, Ref bsha] of
+                        [] -> return Nothing
+                        (sha:[]) -> use sha
+                        shas -> use
+                                =<< either return (hashBlob hashhandle . L8.unlines)
+                                =<< calcMerge . zip shas <$> mapM getcontents shas
+        _ -> return Nothing
   where
-	use sha = return $ Just $
-		updateIndexLine sha TreeFile $ asTopFilePath file
-	-- Get file and split into lines to union merge.
-	-- The encoding of the file is assumed to be either ASCII or utf-8;
-	-- in either case it's safe to split on \n
-	getcontents s = L8.lines <$> catObject h s
+        use sha = return $ Just $
+                updateIndexLine sha TreeFile $ asTopFilePath file
+        -- Get file and split into lines to union merge.
+        -- The encoding of the file is assumed to be either ASCII or utf-8;
+        -- in either case it's safe to split on \n
+        getcontents s = L8.lines <$> catObject h s
 
 {- Calculates a union merge between a list of refs, with contents.
  -
@@ -116,9 +116,9 @@ mergeFile info file hashhandle h = case S8.words info of
  -}
 calcMerge :: [(Ref, [L8.ByteString])] -> Either Ref [L8.ByteString]
 calcMerge shacontents = case reusable of
-	[] -> Right new
-	(r:_) -> Left $ fst r
+        [] -> Right new
+        (r:_) -> Left $ fst r
   where
-	reusable = filter (\c -> sorteduniq (snd c) == new) shacontents
-	new = sorteduniq $ concat $ map snd shacontents
-	sorteduniq = S.toList . S.fromList
+        reusable = filter (\c -> sorteduniq (snd c) == new) shacontents
+        new = sorteduniq $ concat $ map snd shacontents
+        sorteduniq = S.toList . S.fromList

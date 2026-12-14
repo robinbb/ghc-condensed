@@ -39,20 +39,20 @@ make name n0 tbl seed0 = do
   B.putStrLn name
   let modulus = 139968
       fill ((c,p):cps) j =
-	let !k = min modulus (floor (fromIntegral modulus * (p::Float) + 1))
-	in B.replicate (k - j) c : fill cps k
+        let !k = min modulus (floor (fromIntegral modulus * (p::Float) + 1))
+        in B.replicate (k - j) c : fill cps k
       fill _ _ = []
       lookupTable = B.concat $ fill (scanl1 (\(_,p) (c,q) -> (c,p+q)) tbl) 0
       line = B.replicate 60 '\0'
   unsafeUseAsCString line $ \ptr -> do
     let make' n !i seed
-	    | n > (0::Int) = do
-		let newseed = rem (seed * 3877 + 29573) modulus
-		plusPtr ptr i `poke` unsafeIndex lookupTable newseed
-		if i+1 >= 60
-		    then puts line 60 >> make' (n-1) 0 newseed
-		    else make' (n-1) (i+1) newseed
-	    | otherwise = when (i > 0) (puts line i) >> return seed
+            | n > (0::Int) = do
+                let newseed = rem (seed * 3877 + 29573) modulus
+                plusPtr ptr i `poke` unsafeIndex lookupTable newseed
+                if i+1 >= 60
+                    then puts line 60 >> make' (n-1) 0 newseed
+                    else make' (n-1) (i+1) newseed
+            | otherwise = when (i > 0) (puts line i) >> return seed
     make' n0 0 seed0
 
 alu = "GGCCGGGCGCGGTGGCTCACGCCTGTAATCCCAGCACTTTGGGAGGCCGAGGCGGGCGGATCACCTGAGG\

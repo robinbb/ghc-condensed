@@ -13,21 +13,21 @@
 {-# LANGUAGE StandaloneDeriving #-}
 
 module Database.ContentIdentifier (
-	ContentIdentifierHandle,
-	databaseIsEmpty,
-	openDb,
-	closeDb,
-	flushDbQueue,
-	recordContentIdentifier,
-	getContentIdentifiers,
-	getContentIdentifierKeys,
-	recordAnnexBranchTree,
-	getAnnexBranchTree,
-	needsUpdateFromLog,
-	updateFromLog,
-	ContentIdentifiersId,
-	AnnexBranchId,
-	removeUUID,
+        ContentIdentifierHandle,
+        databaseIsEmpty,
+        openDb,
+        closeDb,
+        flushDbQueue,
+        recordContentIdentifier,
+        getContentIdentifiers,
+        getContentIdentifierKeys,
+        recordAnnexBranchTree,
+        getAnnexBranchTree,
+        needsUpdateFromLog,
+        updateFromLog,
+        ContentIdentifiersId,
+        AnnexBranchId,
+        removeUUID,
 ) where
 
 import Data.String (fromString)
@@ -93,18 +93,18 @@ AnnexBranch
  -}
 openDb :: Annex ContentIdentifierHandle
 openDb = do
-	dbdir <- calcRepo' gitAnnexContentIdentifierDbDir
-	let db = dbdir </> literalOsPath "db"
-	isnew <- liftIO $ not <$> doesFileExist db
-	if isnew
-		then initDb db $ void $ 
-			runMigrationSilent migrateContentIdentifier
-		-- Migrate from old versions of database, which had buggy
-		-- and suboptimal uniqueness constraints.
-		else liftIO $ runSqlite' (fromOsPath db) $ void $
-			runMigrationSilent migrateContentIdentifier
-	h <- liftIO $ H.openDbQueue db "content_identifiers"
-	return $ ContentIdentifierHandle h isnew
+        dbdir <- calcRepo' gitAnnexContentIdentifierDbDir
+        let db = dbdir </> literalOsPath "db"
+        isnew <- liftIO $ not <$> doesFileExist db
+        if isnew
+                then initDb db $ void $ 
+                        runMigrationSilent migrateContentIdentifier
+                -- Migrate from old versions of database, which had buggy
+                -- and suboptimal uniqueness constraints.
+                else liftIO $ runSqlite' (fromOsPath db) $ void $
+                        runMigrationSilent migrateContentIdentifier
+        h <- liftIO $ H.openDbQueue db "content_identifiers"
+        return $ ContentIdentifierHandle h isnew
 
 closeDb :: ContentIdentifierHandle -> Annex ()
 closeDb (ContentIdentifierHandle h _) = liftIO $ H.closeDbQueue h
@@ -112,10 +112,10 @@ closeDb (ContentIdentifierHandle h _) = liftIO $ H.closeDbQueue h
 queueDb :: ContentIdentifierHandle -> SqlPersistM () -> IO ()
 queueDb (ContentIdentifierHandle h _) = H.queueDb h checkcommit
   where
-	-- commit queue after 1000 changes
-	checkcommit sz _lastcommittime
-		| sz > 1000 = return True
-		| otherwise = return False
+        -- commit queue after 1000 changes
+        checkcommit sz _lastcommittime
+                | sz > 1000 = return True
+                | otherwise = return False
 
 flushDbQueue :: ContentIdentifierHandle -> IO ()
 flushDbQueue (ContentIdentifierHandle h _) = H.flushDbQueue h
@@ -123,73 +123,73 @@ flushDbQueue (ContentIdentifierHandle h _) = H.flushDbQueue h
 -- Be sure to also update the git-annex branch when using this.
 recordContentIdentifier :: ContentIdentifierHandle -> RemoteStateHandle -> ContentIdentifier -> Key -> IO ()
 recordContentIdentifier h (RemoteStateHandle u) cid k = queueDb h $ do
-	void $ insertUnique_ $ ContentIdentifiers u cid k
+        void $ insertUnique_ $ ContentIdentifiers u cid k
 
 getContentIdentifiers :: ContentIdentifierHandle -> RemoteStateHandle -> Key -> IO [ContentIdentifier]
 getContentIdentifiers (ContentIdentifierHandle h _) (RemoteStateHandle u) k = 
-	H.queryDbQueue h $ do
-		l <- selectList
-			[ ContentIdentifiersKey ==. k
-			, ContentIdentifiersRemote ==. u
-			] []
-		return $ map (contentIdentifiersCid . entityVal) l
+        H.queryDbQueue h $ do
+                l <- selectList
+                        [ ContentIdentifiersKey ==. k
+                        , ContentIdentifiersRemote ==. u
+                        ] []
+                return $ map (contentIdentifiersCid . entityVal) l
 
 getContentIdentifierKeys :: ContentIdentifierHandle -> RemoteStateHandle -> ContentIdentifier -> IO [Key]
 getContentIdentifierKeys (ContentIdentifierHandle h _) (RemoteStateHandle u) cid = 
-	H.queryDbQueue h $ do
-		l <- selectList
-			[ ContentIdentifiersCid ==. cid
-			, ContentIdentifiersRemote ==. u
-			] []
-		return $ map (contentIdentifiersKey . entityVal) l
+        H.queryDbQueue h $ do
+                l <- selectList
+                        [ ContentIdentifiersCid ==. cid
+                        , ContentIdentifiersRemote ==. u
+                        ] []
+                return $ map (contentIdentifiersKey . entityVal) l
 
 recordAnnexBranchTree :: ContentIdentifierHandle -> Sha -> IO ()
 recordAnnexBranchTree h s = queueDb h $ recordAnnexBranchTree' s
 
 recordAnnexBranchTree' :: Sha -> SqlPersistM ()
 recordAnnexBranchTree' s = do
-	deleteWhere ([] :: [Filter AnnexBranch])
-	void $ insertUnique_ $ AnnexBranch $ toSSha s
+        deleteWhere ([] :: [Filter AnnexBranch])
+        void $ insertUnique_ $ AnnexBranch $ toSSha s
 
 getAnnexBranchTree :: ContentIdentifierHandle -> IO Sha
 getAnnexBranchTree (ContentIdentifierHandle h _) = H.queryDbQueue h $ do
-	l <- selectList ([] :: [Filter AnnexBranch]) []
-	case l of
-		(s:[]) -> return $ fromSSha $ annexBranchTree $ entityVal s
-		_ -> return emptyTree
+        l <- selectList ([] :: [Filter AnnexBranch]) []
+        case l of
+                (s:[]) -> return $ fromSSha $ annexBranchTree $ entityVal s
+                _ -> return emptyTree
 
 {- Check if the git-annex branch has been updated and the database needs
  - to be updated with any new content identifiers in it. -}
 needsUpdateFromLog :: ContentIdentifierHandle -> Annex (Maybe (Sha, Sha))
 needsUpdateFromLog db = do
-	oldtree <- liftIO $ getAnnexBranchTree db
-	Annex.Branch.updatedFromTree oldtree
+        oldtree <- liftIO $ getAnnexBranchTree db
+        Annex.Branch.updatedFromTree oldtree
 
 {- The database should be locked for write when calling this. -}
 updateFromLog :: ContentIdentifierHandle -> (Sha, Sha) -> Annex ContentIdentifierHandle
 updateFromLog db@(ContentIdentifierHandle h _) (oldtree, currtree) = do
-	(l, cleanup) <- inRepo $
-		DiffTree.diffTreeRecursive oldtree currtree
-	mapM_ go l
-	void $ liftIO $ cleanup
-	liftIO $ do
-		recordAnnexBranchTree db currtree
-		flushDbQueue db
-	return (ContentIdentifierHandle h False)
+        (l, cleanup) <- inRepo $
+                DiffTree.diffTreeRecursive oldtree currtree
+        mapM_ go l
+        void $ liftIO $ cleanup
+        liftIO $ do
+                recordAnnexBranchTree db currtree
+                flushDbQueue db
+        return (ContentIdentifierHandle h False)
   where
-	go ti = case extLogFileKey remoteContentIdentifierExt (getTopFilePath (DiffTree.file ti)) of
-		Nothing -> return ()
-		Just k -> do
-			l <- Log.getContentIdentifiers k
-			liftIO $ forM_ l $ \(rs, cids) ->
-				forM_ cids $ \cid ->
-					recordContentIdentifier db rs cid k
+        go ti = case extLogFileKey remoteContentIdentifierExt (getTopFilePath (DiffTree.file ti)) of
+                Nothing -> return ()
+                Just k -> do
+                        l <- Log.getContentIdentifiers k
+                        liftIO $ forM_ l $ \(rs, cids) ->
+                                forM_ cids $ \cid ->
+                                        recordContentIdentifier db rs cid k
 
 removeUUID :: UUID -> Bool -> Annex ()
 removeUUID u avoidinvalidate = do
-	db <- openDb
-	liftIO $ queueDb db $ do
-		deleteWhere [ ContentIdentifiersRemote ==. u ]
-		unless avoidinvalidate $
-			recordAnnexBranchTree' emptyTree
-	closeDb db
+        db <- openDb
+        liftIO $ queueDb db $ do
+                deleteWhere [ ContentIdentifiersRemote ==. u ]
+                unless avoidinvalidate $
+                        recordAnnexBranchTree' emptyTree
+        closeDb db

@@ -12,31 +12,31 @@
 {-# LANGUAGE CPP #-}
 
 module Git (
-	Repo(..),
-	Ref(..),
-	fromRef,
-	fromRef',
-	Branch,
-	Sha,
-	Tag,
-	repoIsUrl,
-	repoIsSsh,
-	repoIsHttp,
-	repoIsLocal,
-	repoIsLocalBare,
-	repoIsLocalUnknown,
-	repoDescribe,
-	repoLocation,
-	repoLocationUserVisible,
-	repoPath,
-	repoWorkTree,
-	localGitDir,
-	attributes,
-	attributesLocal,
-	hookPath,
-	assertLocal,
-	adjustPath,
-	relPath,
+        Repo(..),
+        Ref(..),
+        fromRef,
+        fromRef',
+        Branch,
+        Sha,
+        Tag,
+        repoIsUrl,
+        repoIsSsh,
+        repoIsHttp,
+        repoIsLocal,
+        repoIsLocalBare,
+        repoIsLocalUnknown,
+        repoDescribe,
+        repoLocation,
+        repoLocationUserVisible,
+        repoPath,
+        repoWorkTree,
+        localGitDir,
+        attributes,
+        attributesLocal,
+        hookPath,
+        assertLocal,
+        adjustPath,
+        relPath,
 ) where
 
 import Data.String (fromString)
@@ -83,9 +83,9 @@ repoLocationUserVisible r = repoLocation r
  - host. -}
 repoPath :: Repo -> OsPath
 repoPath Repo { location = Url u } = toOsPath $ unEscapeString $
-	-- git allows the path of a ssh url to include both '?' and '#',
-	-- and treats them as part of the path
-	uriPath u ++ uriQuery u ++ uriFragment u
+        -- git allows the path of a ssh url to include both '?' and '#',
+        -- and treats them as part of the path
+        uriPath u ++ uriQuery u ++ uriFragment u
 repoPath Repo { location = Local { worktree = Just d } } = d
 repoPath Repo { location = Local { gitdir = d } } = d
 repoPath Repo { location = LocalUnknown dir } = dir
@@ -108,20 +108,20 @@ repoIsUrl _ = False
 
 repoIsSsh :: Repo -> Bool
 repoIsSsh Repo { location = Url url } 
-	| scheme == "ssh:" = True
-	-- git treats these the same as ssh
-	| scheme == "git+ssh:" = True
-	| scheme == "ssh+git:" = True
-	| otherwise = False
+        | scheme == "ssh:" = True
+        -- git treats these the same as ssh
+        | scheme == "git+ssh:" = True
+        | scheme == "ssh+git:" = True
+        | otherwise = False
   where
-	scheme = uriScheme url
+        scheme = uriScheme url
 repoIsSsh _ = False
 
 repoIsHttp :: Repo -> Bool
 repoIsHttp Repo { location = Url url } 
-	| uriScheme url == "http:" = True
-	| uriScheme url == "https:" = True
-	| otherwise = False
+        | uriScheme url == "http:" = True
+        | uriScheme url == "https:" = True
+        | otherwise = False
 repoIsHttp _ = False
 
 repoIsLocal :: Repo -> Bool
@@ -138,18 +138,18 @@ repoIsLocalUnknown _ = False
 
 assertLocal :: Repo -> a -> a
 assertLocal repo action
-	| repoIsUrl repo = giveup $ unwords
-		[ "acting on non-local git repo"
-		, repoDescribe repo
-		, "not supported"
-		]
-	| otherwise = action
+        | repoIsUrl repo = giveup $ unwords
+                [ "acting on non-local git repo"
+                , repoDescribe repo
+                , "not supported"
+                ]
+        | otherwise = action
 
 {- Path to a repository's gitattributes file. -}
 attributes :: Repo -> OsPath
 attributes repo
-	| repoIsLocalBare repo = attributesLocal repo
-	| otherwise = repoPath repo </> literalOsPath ".gitattributes"
+        | repoIsLocalBare repo = attributesLocal repo
+        | otherwise = repoPath repo </> literalOsPath ".gitattributes"
 
 attributesLocal :: Repo -> OsPath
 attributesLocal repo = localGitDir repo </> literalOsPath "info" </> literalOsPath "attributes"
@@ -158,40 +158,40 @@ attributesLocal repo = localGitDir repo </> literalOsPath "info" </> literalOsPa
  - and is executable. -}
 hookPath :: String -> Repo -> IO (Maybe OsPath)
 hookPath script repo = do
-	let hook = localGitDir repo </> literalOsPath "hooks" </> toOsPath script
-	ifM (catchBoolIO $ isexecutable hook)
-		( return $ Just hook , return Nothing )
+        let hook = localGitDir repo </> literalOsPath "hooks" </> toOsPath script
+        ifM (catchBoolIO $ isexecutable hook)
+                ( return $ Just hook , return Nothing )
   where
 #if mingw32_HOST_OS
-	isexecutable f = doesFileExist f
+        isexecutable f = doesFileExist f
 #else
-	isexecutable f = isExecutable . fileMode
-		<$> getSymbolicLinkStatus (fromOsPath f)
+        isexecutable f = isExecutable . fileMode
+                <$> getSymbolicLinkStatus (fromOsPath f)
 #endif
 
 {- Makes the path to a local Repo be relative to the cwd. -}
 relPath :: Repo -> IO Repo
 relPath = adjustPath torel
   where
-	torel p = do
-		p' <- relPathCwdToFile p
-		return $ if OS.null p'
-			then literalOsPath "."
-			else p'
+        torel p = do
+                p' <- relPathCwdToFile p
+                return $ if OS.null p'
+                        then literalOsPath "."
+                        else p'
 
 {- Adjusts the path to a local Repo using the provided function. -}
 adjustPath :: (OsPath -> IO OsPath) -> Repo -> IO Repo
 adjustPath f r@(Repo { location = l@(Local { gitdir = d, worktree = w }) }) = do
-	d' <- f d
-	w' <- maybe (pure Nothing) (Just <$$> f) w
-	return $ r 
-		{ location = l 
-			{ gitdir = d'
-			, worktree = w'
-			}
-		}
+        d' <- f d
+        w' <- maybe (pure Nothing) (Just <$$> f) w
+        return $ r 
+                { location = l 
+                        { gitdir = d'
+                        , worktree = w'
+                        }
+                }
   where
 adjustPath f r@(Repo { location = LocalUnknown d }) = do
-	d' <- f d
-	return $ r { location = LocalUnknown d' }
+        d' <- f d
+        return $ r { location = LocalUnknown d' }
 adjustPath _ r = pure r

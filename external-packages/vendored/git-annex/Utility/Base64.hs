@@ -25,4 +25,4 @@ fromB64Maybe = either (const Nothing) Just . B64.decode
 fromB64 :: B.ByteString -> B.ByteString
 fromB64 = fromMaybe bad . fromB64Maybe
   where
-	bad = giveup "bad base64 encoded data"
+        bad = giveup "bad base64 encoded data"

@@ -6,13 +6,13 @@
  -}
 
 module Remote.Helper.ReadOnly
-	( adjustReadOnly
-	, forceReadOnly
-	, readonlyStoreKey
-	, readonlyStorer
-	, readonlyRemoveKey
-	, readonlyWarning
-	) where
+        ( adjustReadOnly
+        , forceReadOnly
+        , readonlyStoreKey
+        , readonlyStorer
+        , readonlyRemoveKey
+        , readonlyWarning
+        ) where
 
 import Data.Bool (otherwise)
 import Data.String (String)
@@ -31,33 +31,33 @@ import Utility.Metered
  -}
 adjustReadOnly :: Remote -> Remote
 adjustReadOnly r
-	| remoteAnnexReadOnly (gitconfig r) = makeReadOnly readonlyWarning r
-	| otherwise = r
+        | remoteAnnexReadOnly (gitconfig r) = makeReadOnly readonlyWarning r
+        | otherwise = r
 
 {- Force a remote that would not usually be read-only to be read-only,
  - with a message explaining why. -}
 forceReadOnly :: String -> Remote -> Remote
 forceReadOnly msg r
-	| remoteAnnexReadOnly (gitconfig r) = makeReadOnly readonlyWarning r
-	| otherwise = makeReadOnly msg r
+        | remoteAnnexReadOnly (gitconfig r) = makeReadOnly readonlyWarning r
+        | otherwise = makeReadOnly msg r
 
 makeReadOnly :: String -> Remote -> Remote
 makeReadOnly msg r = r
-	{ storeKey = readonlyStoreKey msg
-	, removeKey = readonlyRemoveKey msg
-	, repairRepo = Nothing
-	, exportActions = (exportActions r)
-		{ storeExport = readonlyStoreExport msg
-		, removeExport = readonlyRemoveExport msg
-		, removeExportDirectory = Just (readonlyRemoveExportDirectory msg)
-		, renameExport = Nothing
-		}
-	, exportImportActions = (exportImportActions r)
-		{ storeExportWithContentIdentifier = readonlyStoreExportWithContentIdentifier msg
-		, removeExportWithContentIdentifier = readonlyRemoveExportWithContentIdentifier msg
-		, removeExportDirectoryWhenEmpty = Just (readonlyRemoveExportDirectory msg)
-		}
-	}
+        { storeKey = readonlyStoreKey msg
+        , removeKey = readonlyRemoveKey msg
+        , repairRepo = Nothing
+        , exportActions = (exportActions r)
+                { storeExport = readonlyStoreExport msg
+                , removeExport = readonlyRemoveExport msg
+                , removeExportDirectory = Just (readonlyRemoveExportDirectory msg)
+                , renameExport = Nothing
+                }
+        , exportImportActions = (exportImportActions r)
+                { storeExportWithContentIdentifier = readonlyStoreExportWithContentIdentifier msg
+                , removeExportWithContentIdentifier = readonlyRemoveExportWithContentIdentifier msg
+                , removeExportDirectoryWhenEmpty = Just (readonlyRemoveExportDirectory msg)
+                }
+        }
 
 readonlyStoreKey :: String -> Key -> AssociatedFile -> Maybe OsPath -> MeterUpdate -> Annex ()
 readonlyStoreKey msg _ _ _ _ = readonlyFail msg

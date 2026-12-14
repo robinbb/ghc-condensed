@@ -25,7 +25,7 @@ Library
   Exposed-modules:   Data.Byteable
   Build-depends:     base >= 4 && < 5
                    , bytestring
-  ghc-options:       -Wall -Wtabs
+  ghc-options:       -Wall
 
 source-repository head
   type: git

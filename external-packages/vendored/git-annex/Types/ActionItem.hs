@@ -7,8 +7,8 @@
 
 
 module Types.ActionItem (
-	module Types.ActionItem,
-	StringContainingQuotedPath(..),
+        module Types.ActionItem,
+        StringContainingQuotedPath(..),
 ) where
 
 import Data.Maybe (Maybe(Just, Nothing))
@@ -27,67 +27,67 @@ import Git.Quote (StringContainingQuotedPath(..))
 import Utility.OsPath
 
 data ActionItem 
-	= ActionItemAssociatedFile AssociatedFile Key
-	| ActionItemKey Key
-	| ActionItemBranchFilePath BranchFilePath Key
-	| ActionItemFailedTransfer Transfer TransferInfo
-	| ActionItemTreeFile OsPath
-	| ActionItemUUID UUID StringContainingQuotedPath
-	-- ^ UUID with a description or name of the repository
-	| ActionItemOther (Maybe StringContainingQuotedPath)
-	| ActionItemForUUID UUID ActionItem
-	| OnlyActionOn Key ActionItem
-	-- ^ Use to avoid more than one thread concurrently processing the
-	-- same Key.
-	deriving (Show, Eq)
+        = ActionItemAssociatedFile AssociatedFile Key
+        | ActionItemKey Key
+        | ActionItemBranchFilePath BranchFilePath Key
+        | ActionItemFailedTransfer Transfer TransferInfo
+        | ActionItemTreeFile OsPath
+        | ActionItemUUID UUID StringContainingQuotedPath
+        -- ^ UUID with a description or name of the repository
+        | ActionItemOther (Maybe StringContainingQuotedPath)
+        | ActionItemForUUID UUID ActionItem
+        | OnlyActionOn Key ActionItem
+        -- ^ Use to avoid more than one thread concurrently processing the
+        -- same Key.
+        deriving (Show, Eq)
 
 class MkActionItem t where
-	mkActionItem :: t -> ActionItem
+        mkActionItem :: t -> ActionItem
 
 instance MkActionItem ActionItem where
-	mkActionItem = id
+        mkActionItem = id
 
 instance MkActionItem (AssociatedFile, Key) where
-	mkActionItem = uncurry ActionItemAssociatedFile
+        mkActionItem = uncurry ActionItemAssociatedFile
 
 instance MkActionItem (Key, AssociatedFile) where
-	mkActionItem = uncurry $ flip ActionItemAssociatedFile
+        mkActionItem = uncurry $ flip ActionItemAssociatedFile
 
 instance MkActionItem (Key, OsPath) where
-	mkActionItem (key, file) = ActionItemAssociatedFile (AssociatedFile (Just file)) key
+        mkActionItem (key, file) = ActionItemAssociatedFile (AssociatedFile (Just file)) key
 
 instance MkActionItem (OsPath, Key) where
-	mkActionItem (file, key) = mkActionItem (key, file)
+        mkActionItem (file, key) = mkActionItem (key, file)
 
 instance MkActionItem Key where
-	mkActionItem = ActionItemKey
+        mkActionItem = ActionItemKey
 
 instance MkActionItem (BranchFilePath, Key) where
-	mkActionItem = uncurry ActionItemBranchFilePath
+        mkActionItem = uncurry ActionItemBranchFilePath
 
 instance MkActionItem (Transfer, TransferInfo) where
-	mkActionItem = uncurry ActionItemFailedTransfer
+        mkActionItem = uncurry ActionItemFailedTransfer
 
 instance MkActionItem MatchInfo where
-	mkActionItem (MatchingFile i) = ActionItemTreeFile (matchFile i)
-	mkActionItem (MatchingInfo i) = case providedFilePath i of
-		Just f -> ActionItemTreeFile f
-		Nothing -> case providedKey i of
-			Just k -> ActionItemKey k
-			Nothing -> ActionItemOther Nothing
-	mkActionItem (MatchingUserInfo _) = ActionItemOther Nothing
+        mkActionItem (MatchingFile i) = ActionItemTreeFile (matchFile i)
+        mkActionItem (MatchingInfo i) = case providedFilePath i of
+                Just f -> ActionItemTreeFile f
+                Nothing -> case providedKey i of
+                        Just k -> ActionItemKey k
+                        Nothing -> ActionItemOther Nothing
+        mkActionItem (MatchingUserInfo _) = ActionItemOther Nothing
 
 actionItemDesc :: ActionItem -> StringContainingQuotedPath
 actionItemDesc (ActionItemAssociatedFile (AssociatedFile (Just f)) _) = 
-	QuotedPath f
+        QuotedPath f
 actionItemDesc (ActionItemAssociatedFile (AssociatedFile Nothing) k) = 
-	UnquotedByteString (serializeKey' k)
+        UnquotedByteString (serializeKey' k)
 actionItemDesc (ActionItemKey k) =
-	UnquotedByteString (serializeKey' k)
+        UnquotedByteString (serializeKey' k)
 actionItemDesc (ActionItemBranchFilePath bfp _) =
-	descBranchFilePath bfp
+        descBranchFilePath bfp
 actionItemDesc (ActionItemFailedTransfer t i) = actionItemDesc $
-	ActionItemAssociatedFile (associatedFile i) (transferKey t)
+        ActionItemAssociatedFile (associatedFile i) (transferKey t)
 actionItemDesc (ActionItemTreeFile f) = QuotedPath f
 actionItemDesc (ActionItemUUID _ desc) = desc
 actionItemDesc (ActionItemOther Nothing) = mempty
@@ -122,7 +122,7 @@ actionItemUUID _ = Nothing
 
 actionItemTransferDirection :: ActionItem -> Maybe Direction
 actionItemTransferDirection (ActionItemFailedTransfer t _) = Just $
-	transferDirection t
+        transferDirection t
 actionItemTransferDirection (ActionItemForUUID _ ai) = actionItemTransferDirection ai
 actionItemTransferDirection (OnlyActionOn _ ai) = actionItemTransferDirection ai
 actionItemTransferDirection _ = Nothing

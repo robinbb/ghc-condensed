@@ -6,12 +6,12 @@
  -}
 
 module Logs.Config (
-	ConfigKey(..),
-	ConfigValue(..),
-	setGlobalConfig,
-	unsetGlobalConfig,
-	getGlobalConfig,
-	loadGlobalConfig,
+        ConfigKey(..),
+        ConfigValue(..),
+        setGlobalConfig,
+        unsetGlobalConfig,
+        getGlobalConfig,
+        loadGlobalConfig,
 ) where
 
 import Data.Bool (Bool(True), not)
@@ -32,22 +32,22 @@ import Data.ByteString.Builder
 
 setGlobalConfig :: ConfigKey -> ConfigValue -> Annex ()
 setGlobalConfig name new = do
-	curr <- getGlobalConfig name
-	when (curr /= Just new) $
-		setGlobalConfig' name new
+        curr <- getGlobalConfig name
+        when (curr /= Just new) $
+                setGlobalConfig' name new
 
 setGlobalConfig' :: ConfigKey -> ConfigValue -> Annex ()
 setGlobalConfig' name new = do
-	c <- currentVectorClock
-	Annex.Branch.change (Annex.Branch.RegardingUUID []) configLog $ 
-		buildGlobalConfig . changeMapLog c name new . parseGlobalConfig
+        c <- currentVectorClock
+        Annex.Branch.change (Annex.Branch.RegardingUUID []) configLog $ 
+                buildGlobalConfig . changeMapLog c name new . parseGlobalConfig
 
 unsetGlobalConfig :: ConfigKey -> Annex ()
 unsetGlobalConfig name = do
-	curr <- getGlobalConfig name
-	when (curr /= Nothing) $
-		-- set to empty string to unset
-		setGlobalConfig' name (ConfigValue mempty)
+        curr <- getGlobalConfig name
+        when (curr /= Nothing) $
+                -- set to empty string to unset
+                setGlobalConfig' name (ConfigValue mempty)
 
 -- Reads the global config log every time.
 -- It's more efficient to use Config.GitConfig.
@@ -57,21 +57,21 @@ getGlobalConfig name = M.lookup name <$> loadGlobalConfig
 buildGlobalConfig :: MapLog ConfigKey ConfigValue -> Builder
 buildGlobalConfig = buildMapLog configkeybuilder valuebuilder
   where
-	configkeybuilder (ConfigKey k) = byteString k
-	valuebuilder (ConfigValue v) = byteString v
-	valuebuilder NoConfigValue = mempty
+        configkeybuilder (ConfigKey k) = byteString k
+        valuebuilder (ConfigValue v) = byteString v
+        valuebuilder NoConfigValue = mempty
 
 parseGlobalConfig :: L.ByteString -> MapLog ConfigKey ConfigValue
 parseGlobalConfig = parseMapLog configkeyparser valueparser
   where
-	configkeyparser = ConfigKey <$> A.takeByteString
-	valueparser = ConfigValue <$> A.takeByteString
+        configkeyparser = ConfigKey <$> A.takeByteString
+        valueparser = ConfigValue <$> A.takeByteString
 
 loadGlobalConfig :: Annex (M.Map ConfigKey ConfigValue)
 loadGlobalConfig = M.filter nonempty 
-	. simpleMap
-	. parseGlobalConfig
-	<$> Annex.Branch.get configLog
+        . simpleMap
+        . parseGlobalConfig
+        <$> Annex.Branch.get configLog
   where
-	nonempty (ConfigValue v) = not (S.null v)
-	nonempty NoConfigValue = True
+        nonempty (ConfigValue v) = not (S.null v)
+        nonempty NoConfigValue = True

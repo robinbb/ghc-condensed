@@ -28,16 +28,16 @@ xxh3Supported = finiteBitSize (0 :: Int) >= 64
 xxh3 :: L.ByteString -> HashDigest
 xxh3 = convcanonical . Hashable.hashWithSalt 0 . XXH3.XXH3
   where
-	-- Convert to XXH3 canonical representation.
-	-- This is unfortunately not exposed by xxhash-ffi so has to
-	-- be re-implemented here.
-	-- See https://github.com/haskell-haskey/xxhash-ffi/issues/8
-	convcanonical = HashDigest 
-		. L.toStrict . toLazyByteString 
-		. word64BE . fromint
-	fromint :: Int -> Word64
-	fromint = fromIntegral
-	
+        -- Convert to XXH3 canonical representation.
+        -- This is unfortunately not exposed by xxhash-ffi so has to
+        -- be re-implemented here.
+        -- See https://github.com/haskell-haskey/xxhash-ffi/issues/8
+        convcanonical = HashDigest 
+                . L.toStrict . toLazyByteString 
+                . word64BE . fromint
+        fromint :: Int -> Word64
+        fromint = fromIntegral
+        
 -- The haskell library does not support incremental verification
 -- (without going too low-level to be appropriate here).
 -- https://github.com/haskell-haskey/xxhash-ffi/issues/7

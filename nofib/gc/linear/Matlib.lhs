@@ -75,7 +75,7 @@ bdscl m vs
         row_factor n = if (okindex n diag_inverses) then  diag_inverses !! n
                        else error "bdscl:dinverse in matrix"
 
-	diag_inverses = map inverse (diag_blocks m)
+        diag_inverses = map inverse (diag_blocks m)
         inverse (r,c,b) = binverse b
 \end{code}
 
@@ -344,7 +344,7 @@ diag_blocks m
    = if (length(diags) == numrows m) then concat diags
      else  error "matlib:diag_blocks:  given matrix with missing diagonal block"
      where
-	diags = [filter is_diag (getrow i m) | i <- blocknums m]
+        diags = [filter is_diag (getrow i m) | i <- blocknums m]
 
 is_diag :: Block_tuple -> Bool
 is_diag (r,c,b) = r==c
@@ -366,35 +366,35 @@ testmat m
    = if result == [] then  "Matrix is probably ok"
      else result
      where
-	result = (rowsnumbered m) ++ (symmetric m) ++ (sorted m)
+        result = (rowsnumbered m) ++ (symmetric m) ++ (sorted m)
 
 rowsnumbered :: Matrix -> [Char]
 rowsnumbered m
    = concat [ goodrow i (getrow i m) | i <- blocknums m ]
      where
-	goodrow i row = concat  (map (isrow i) row)
-	isrow i (r,c,b)
-	   =if i==r then  []
-	    else  ("Row " ++ (show i) ++ " is misnumbered\n")
+        goodrow i row = concat  (map (isrow i) row)
+        isrow i (r,c,b)
+           =if i==r then  []
+            else  ("Row " ++ (show i) ++ " is misnumbered\n")
 
 symmetric :: Matrix -> [Char]
 symmetric m
    = concat [ symmetric_row (getrow i m) | i <- blocknums m ]
      where
-	symmetric_row row = concat [ has_corresponding elem | elem <- row ]
-	has_corresponding (r,c,b)
-	   = if exists c r then []
-	     else "Cannot find corresponding block for " ++ (show (r,c))++"\n"
-	exists r c = (filter (iscol c) (getrow r m)) /= []
-	iscol c (i,j,b) = c==j
+        symmetric_row row = concat [ has_corresponding elem | elem <- row ]
+        has_corresponding (r,c,b)
+           = if exists c r then []
+             else "Cannot find corresponding block for " ++ (show (r,c))++"\n"
+        exists r c = (filter (iscol c) (getrow r m)) /= []
+        iscol c (i,j,b) = c==j
 
 sorted :: Matrix -> [Char]
 sorted m
    = concat [ sortedrow i (getrow i m) | i <- blocknums m ]
      where
-	sortedrow i row
-	   = if row == (sort row) then []
-	     else "Row number " ++ (show i) ++ " is not properly sorted.\n"
+        sortedrow i row
+           = if row == (sort row) then []
+             else "Row number " ++ (show i) ++ " is not properly sorted.\n"
 
 sort :: (Ord a) => [a] -> [a]
 sort xs = if (n == 1) then xs

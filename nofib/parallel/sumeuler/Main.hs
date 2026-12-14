@@ -108,11 +108,11 @@ main = do args <- getArgs
                     1 -> (sumEulerS1 n,     "parallel w/ parList strategy")
                     -- not bad:
                     2 -> (sumEulerS2 c n,   "parallel w/ parListChunk")
-		    3 -> (sumEulerChunk c n,"parallel w/ chunkify")
-		    4 -> (sumEulerShuffle c n,"parallel w/ shuffle")
-		    5 -> (sumEulerCluster c n,"parallel w/ generic clustering")
+                    3 -> (sumEulerChunk c n,"parallel w/ chunkify")
+                    4 -> (sumEulerShuffle c n,"parallel w/ shuffle")
+                    5 -> (sumEulerCluster c n,"parallel w/ generic clustering")
                     -- not bad:
-		    6 -> (sumEulerS6 c n,   "parallel w/ parListChunk over reversed list")
+                    6 -> (sumEulerS6 c n,   "parallel w/ parListChunk over reversed list")
 --		    7 -> (sumEulerS7 c n,   "parallel w/ parChunkFoldMap strategy")
                     18 -> (sumEulerJFP1 c n, "JFP1 paper version (splitIntoChunks)")
                     28 -> (sumEulerJFP0 c n, "JFP0 paper version (explicit list comprh)")
@@ -167,7 +167,7 @@ sumEulerJFP_Final c n = sum ([(sum . map euler) x | x <- splitAtN c [n,n-1..0]]
 sumEulerS1 :: Int -> Int
 sumEulerS1 n  = sum ( map euler (mkList n)
                         `using`
-	                parList rdeepseq )
+                        parList rdeepseq )
 
 -- NUKED:
 -- sumEulerS1 c n  = sum $|| (parListChunk c rnf) $ map euler $ mkList $ n
@@ -176,12 +176,12 @@ sumEulerS1 n  = sum ( map euler (mkList n)
 sumEulerS2 :: Int -> Int -> Int
 sumEulerS2 c n  = sum ( map euler (mkList n)
                         `using`
-	                parListChunk c rdeepseq )
+                        parListChunk c rdeepseq )
 
 -- using a parallel fold over a chunkified list
 sumEulerS6 :: Int -> Int -> Int
 sumEulerS6 c n  = sum (map (sum . map euler) (splitAtN c (mkList n))
-		       `using` parList rdeepseq)	
+                       `using` parList rdeepseq)        
 
 -- -- using a fold-of-map strategy over a chunkified list
 -- sumEulerS7 :: Int -> Int -> Int

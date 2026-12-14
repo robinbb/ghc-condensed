@@ -34,8 +34,8 @@ insertSort xs = foldr insertion [] xs
 insertion :: (Ord a) => a -> [a] -> [a]
 insertion x [] = [x]
 insertion x (y:ys)
-	| x <= y    = x:y:ys
-	| otherwise = y:insertion x ys
+        | x <= y    = x:y:ys
+        | otherwise = y:insertion x ys
 \end{code}
 %%%%%%%%%%%%%%%%%%%%%%%%%%M e r g e   S o r t%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Merge Sort}
@@ -45,20 +45,20 @@ lecture notes.
 \begin{code}
 mergeSort :: (Ord a) => [a] -> [a]
 mergeSort xs
-	= if (n <=1 ) then xs
+        = if (n <=1 ) then xs
           else
              (mergeList
-		( mergeSort (take (n `div` 2) xs))
-		( mergeSort (drop (n `div` 2) xs)))
-	  where
-	    	n = length xs
+                ( mergeSort (take (n `div` 2) xs))
+                ( mergeSort (drop (n `div` 2) xs)))
+          where
+                n = length xs
 
 mergeList :: (Ord a) => [a] -> [a] -> [a]
 mergeList []   ys = ys
 mergeList xs   [] = xs
 mergeList (x:xs) (y:ys)
-	| x <= y    = x:mergeList xs (y:ys)
-	| otherwise = y:mergeList (x:xs) ys
+        | x <= y    = x:mergeList xs (y:ys)
+        | otherwise = y:mergeList (x:xs) ys
 \end{code}
 %%%%%%%%%%%%%%%%%%%%%%%%%%Q u i c k   S o r t%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{A not so ``Quick Sort''}
@@ -110,18 +110,18 @@ qpart le x [] rlt rge r =
     rlazyQsort le rlt (x:rlazyQsort le rge r)
 qpart le x (y:ys) rlt rge r =
     if le x y then
-	qpart le x ys rlt (y:rge) r
+        qpart le x ys rlt (y:rge) r
     else
-	qpart le x ys (y:rlt) rge r
+        qpart le x ys (y:rlt) rge r
 
 rqpart :: (a -> a -> Bool) -> a -> [a] -> [a] -> [a] -> [a] -> [a]
 rqpart le x [] rle rgt r =
     lazyQsort le rle (x:lazyQsort le rgt r)
 rqpart le x (y:ys) rle rgt r =
     if le y x then
-	rqpart le x ys (y:rle) rgt r
+        rqpart le x ys (y:rle) rgt r
     else
-	rqpart le x ys rle (y:rgt) r
+        rqpart le x ys rle (y:rgt) r
 \end{code}
 %%%%%%%%%%%%%%%%%%%%%%R a n d o m  N u m b e r s%%%%%%%%%%%%%%%%%%%%%%%
 \section{Random Number Generator}
@@ -142,28 +142,28 @@ an infinite list of random Ints.
 randomInts :: Int -> Int -> [Int]
 randomInts s1 s2 =
     if 1 <= s1 && s1 <= 2147483562 then
-	if 1 <= s2 && s2 <= 2147483398 then
-	    rands s1 s2
-	else
-	    error "randomInts: Bad second seed."
+        if 1 <= s2 && s2 <= 2147483398 then
+            rands s1 s2
+        else
+            error "randomInts: Bad second seed."
     else
-	error "randomInts: Bad first seed."
+        error "randomInts: Bad first seed."
 
 rands :: Int -> Int -> [Int]
 rands s1 s2
    = if z < 1 then z + 2147483562 : rands s1'' s2''
      else
-	 z : rands s1'' s2''
-     where	
-	k    = s1 `div` 53668
-	s1'  = 40014 * (s1 - k * 53668) - k * 12211
-	s1'' = if s1' < 0 then s1' + 2147483563 else s1'
+         z : rands s1'' s2''
+     where      
+        k    = s1 `div` 53668
+        s1'  = 40014 * (s1 - k * 53668) - k * 12211
+        s1'' = if s1' < 0 then s1' + 2147483563 else s1'
 
-	k'   = s2 `div` 52774
-	s2'  = 40692 * (s2 - k' * 52774) - k' * 3791
-	s2'' = if s2' < 0 then s2' + 2147483399 else s2'
+        k'   = s2 `div` 52774
+        s2'  = 40692 * (s2 - k' * 52774) - k' * 3791
+        s2'' = if s2' < 0 then s2' + 2147483399 else s2'
 
-	z    = s1'' - s2''
+        z    = s1'' - s2''
 \end{code}
 
 \subsection{Random Doubles}
@@ -174,7 +174,7 @@ list of Doubles uniformly distibuted in (0,1).
 \begin{code}
 randomDoubles :: Int -> Int -> [Double]
 randomDoubles s1 s2 = map (\x -> (fromIntegral x * 4.6566130638969828e-10))
-			  (randomInts s1 s2)
+                          (randomInts s1 s2)
 \end{code}
 
 \section{Test Data}

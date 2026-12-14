@@ -7,11 +7,10 @@
  -}
 
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.SafeOutput (
-	safeOutput,
-	safeOutputChar,
+        safeOutput,
+        safeOutputChar,
 ) where
 
 import Prelude (fromInteger)
@@ -33,24 +32,24 @@ import Utility.OsPath
 #endif
 
 class SafeOutputtable t where
-	safeOutput :: t -> t
+        safeOutput :: t -> t
 
 instance SafeOutputtable String where
-	safeOutput = filter safeOutputChar
+        safeOutput = filter safeOutputChar
 
 instance SafeOutputtable S.ByteString where
-	safeOutput = S.filter (safeOutputChar . chr . fromIntegral)
+        safeOutput = S.filter (safeOutputChar . chr . fromIntegral)
 
 #ifdef WITH_OSPATH
 instance SafeOutputtable OsString where
-	safeOutput = OS.filter (safeOutputChar . toChar)
+        safeOutput = OS.filter (safeOutputChar . toChar)
 #endif
 
 safeOutputChar :: Char -> Bool
 safeOutputChar c
-	| not (isControl c) = True
-	| c == '\n' = True
-	| c == '\t' = True
-	| c == '\DEL' = False
-	| ord c > 31 = True
-	| otherwise = False
+        | not (isControl c) = True
+        | c == '\n' = True
+        | c == '\t' = True
+        | c == '\DEL' = False
+        | ord c > 31 = True
+        | otherwise = False

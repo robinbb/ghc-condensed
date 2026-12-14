@@ -86,7 +86,7 @@ cgiters scale precond a0 b0
         q0 = a `mvmult` p0
         precondition = precond a
         cgiter (Cg_stateC x r p q cnt)
-	     = (Cg_stateC x' r' p' q' cnt')
+             = (Cg_stateC x' r' p' q' cnt')
                where
                   qq = q `vdot` q
                   cnt' = cnt + 1

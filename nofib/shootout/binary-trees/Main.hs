@@ -60,9 +60,9 @@ main = do
 depth :: Int -> Int -> [(Int,Int,Int)]
 depth d m
     | d <= m    = let
-    	s = sumT d n 0
-    	rest = depth (d+2) m
-    	in s `par` ((2*n,d,s) : rest)
+        s = sumT d n 0
+        rest = depth (d+2) m
+        in s `par` ((2*n,d,s) : rest)
     | otherwise = []
   where n = bit (m - d + minN)
 
@@ -79,7 +79,7 @@ check = check' True 0
 -- traverse the tree, counting up the nodes
 check' :: Bool -> Int -> Tree -> Int
 check' !_ !z Nil          = z
-check' b z (Node i l r)	  = check' (not b) (check' b (if b then z+i else z-i) l) r
+check' b z (Node i l r)   = check' (not b) (check' b (if b then z+i else z-i) l) r
 
 -- build a tree
 make :: Int -> Int -> Tree

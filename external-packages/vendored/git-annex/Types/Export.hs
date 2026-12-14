@@ -9,13 +9,13 @@
 {-# LANGUAGE CPP #-}
 
 module Types.Export (
-	ExportLocation,
-	mkExportLocation,
-	fromExportLocation,
-	ExportDirectory,
-	mkExportDirectory,
-	fromExportDirectory,
-	exportDirectories,
+        ExportLocation,
+        mkExportLocation,
+        fromExportLocation,
+        ExportDirectory,
+        mkExportDirectory,
+        fromExportDirectory,
+        exportDirectories,
 ) where
 
 import Prelude (fromInteger)
@@ -48,7 +48,7 @@ import Utility.FileSystemEncoding
 -- problems with ByteString getting PINNED in memory which caused memory
 -- fragmentation and excessive memory use.
 newtype ExportLocation = ExportLocation OsPath
-	deriving (Show, Eq, Generic, Ord)
+        deriving (Show, Eq, Generic, Ord)
 
 instance NFData ExportLocation
 
@@ -59,7 +59,7 @@ fromExportLocation :: ExportLocation -> OsPath
 fromExportLocation (ExportLocation f) = f
 
 newtype ExportDirectory = ExportDirectory OsPath
-	deriving (Show, Eq)
+        deriving (Show, Eq)
 
 mkExportDirectory :: OsPath -> ExportDirectory
 mkExportDirectory = ExportDirectory . toInternalGitPath
@@ -71,20 +71,20 @@ fromExportDirectory (ExportDirectory f) = f
 -- last. Does not include the top of the export.
 exportDirectories :: ExportLocation -> [ExportDirectory]
 exportDirectories (ExportLocation f) =
-	map (ExportDirectory . fromposixpath . Posix.joinPath . reverse)
-		(subs [] dirs)
+        map (ExportDirectory . fromposixpath . Posix.joinPath . reverse)
+                (subs [] dirs)
   where
-	subs _ [] = []
-	subs ps (d:ds) = (d:ps) : subs (d:ps) ds
+        subs _ [] = []
+        subs ps (d:ds) = (d:ps) : subs (d:ps) ds
 
 #ifdef WITH_OSPATH
-	dirs = map Posix.dropTrailingPathSeparator $
-		dropFromEnd 1 $ Posix.splitPath $ PosixString $ fromOsPath f
+        dirs = map Posix.dropTrailingPathSeparator $
+                dropFromEnd 1 $ Posix.splitPath $ PosixString $ fromOsPath f
 
-	fromposixpath = toOsPath . getPosixString
+        fromposixpath = toOsPath . getPosixString
 #else
-	dirs = map Posix.dropTrailingPathSeparator $
-		dropFromEnd 1 $ Posix.splitPath $ fromOsPath f
+        dirs = map Posix.dropTrailingPathSeparator $
+                dropFromEnd 1 $ Posix.splitPath $ fromOsPath f
 
-	fromposixpath = encodeBS
+        fromposixpath = encodeBS
 #endif

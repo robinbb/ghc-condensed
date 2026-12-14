@@ -6,9 +6,9 @@
  -}
 
 module Utility.DirWatcher.Types (
-	Hook,
-	WatchHooks(..),
-	mkWatchHooks,
+        Hook,
+        WatchHooks(..),
+        mkWatchHooks,
 ) where
 
 import Data.String (String)
@@ -18,13 +18,13 @@ import Common
 type Hook a = Maybe (a -> Maybe FileStatus -> IO ())
 
 data WatchHooks = WatchHooks
-	{ addHook :: Hook OsPath
-	, addSymlinkHook :: Hook OsPath
-	, delHook :: Hook OsPath
-	, delDirHook :: Hook OsPath
-	, errHook :: Hook String -- error message
-	, modifyHook :: Hook OsPath
-	}
+        { addHook :: Hook OsPath
+        , addSymlinkHook :: Hook OsPath
+        , delHook :: Hook OsPath
+        , delDirHook :: Hook OsPath
+        , errHook :: Hook String -- error message
+        , modifyHook :: Hook OsPath
+        }
 
 mkWatchHooks :: WatchHooks
 mkWatchHooks = WatchHooks Nothing Nothing Nothing Nothing Nothing Nothing

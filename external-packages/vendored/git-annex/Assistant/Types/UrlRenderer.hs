@@ -8,8 +8,8 @@
 {-# LANGUAGE CPP #-}
 
 module Assistant.Types.UrlRenderer (
-	UrlRenderer,
-	newUrlRenderer
+        UrlRenderer,
+        newUrlRenderer
 ) where
 
 #ifdef WITH_WEBAPP

@@ -46,62 +46,62 @@ import System.Posix.Types
  - else known about it.
  -}
 data RepoLocation
-	= Local { gitdir :: OsPath, worktree :: Maybe OsPath }
-	| LocalUnknown OsPath
-	| Url URI
-	| UnparseableUrl String
-	| Unknown
-	deriving (Show, Eq, Ord)
+        = Local { gitdir :: OsPath, worktree :: Maybe OsPath }
+        | LocalUnknown OsPath
+        | Url URI
+        | UnparseableUrl String
+        | Unknown
+        deriving (Show, Eq, Ord)
 
 data Repo = Repo
-	{ location :: RepoLocation
-	, config :: RepoConfig
-	-- a given git config key can actually have multiple values
-	, fullconfig :: RepoFullConfig
-	-- remoteName holds the name used for this repo in some other
-	-- repo's list of remotes, when this repo is such a remote
-	, remoteName :: Maybe RemoteName
-	-- alternate environment to use when running git commands
-	, gitEnv :: Maybe [(String, String)]
-	, gitEnvOverridesGitDir :: Bool
-	-- global options to pass to git when running git commands
-	, gitGlobalOpts :: [CommandParam]
-	-- True only when --git-dir or GIT_DIR was used
-	, gitDirSpecifiedExplicitly :: Bool
-	-- Use when the path to the repository was specified explicitly,
-	-- eg in a git remote, and so it's safe to set 
-	-- -c safe.directory=* and -c safe.bareRepository=all 
-	-- when using this repository.
-	, repoPathSpecifiedExplicitly :: Bool
-	-- When a Repo is a linked git worktree, this is the path
-	-- from its gitdir to the git directory of the main worktree.
-	, mainWorkTreePath :: Maybe OsPath
-	} deriving (Show, Eq, Ord)
-	
+        { location :: RepoLocation
+        , config :: RepoConfig
+        -- a given git config key can actually have multiple values
+        , fullconfig :: RepoFullConfig
+        -- remoteName holds the name used for this repo in some other
+        -- repo's list of remotes, when this repo is such a remote
+        , remoteName :: Maybe RemoteName
+        -- alternate environment to use when running git commands
+        , gitEnv :: Maybe [(String, String)]
+        , gitEnvOverridesGitDir :: Bool
+        -- global options to pass to git when running git commands
+        , gitGlobalOpts :: [CommandParam]
+        -- True only when --git-dir or GIT_DIR was used
+        , gitDirSpecifiedExplicitly :: Bool
+        -- Use when the path to the repository was specified explicitly,
+        -- eg in a git remote, and so it's safe to set 
+        -- -c safe.directory=* and -c safe.bareRepository=all 
+        -- when using this repository.
+        , repoPathSpecifiedExplicitly :: Bool
+        -- When a Repo is a linked git worktree, this is the path
+        -- from its gitdir to the git directory of the main worktree.
+        , mainWorkTreePath :: Maybe OsPath
+        } deriving (Show, Eq, Ord)
+        
 type RepoConfig = M.Map ConfigKey ConfigValue
 
 type RepoFullConfig = M.Map ConfigKey (NE.NonEmpty ConfigValue)
 
 newtype ConfigKey = ConfigKey S.ByteString
-	deriving (Ord, Eq)
+        deriving (Ord, Eq)
 
 data ConfigValue
-	= ConfigValue S.ByteString
-	| NoConfigValue
-	-- ^ git treats a setting with no value as different than a setting
-	-- with an empty value
-	deriving (Ord, Eq)
+        = ConfigValue S.ByteString
+        | NoConfigValue
+        -- ^ git treats a setting with no value as different than a setting
+        -- with an empty value
+        deriving (Ord, Eq)
 
 instance Semigroup ConfigValue where
-	ConfigValue a <> ConfigValue b = ConfigValue (a <> b)
-	a <> NoConfigValue = a
-	NoConfigValue <> b = b
+        ConfigValue a <> ConfigValue b = ConfigValue (a <> b)
+        a <> NoConfigValue = a
+        NoConfigValue <> b = b
 
 instance Monoid ConfigValue where
-	mempty = ConfigValue mempty
+        mempty = ConfigValue mempty
 
 instance Default ConfigValue where
-	def = ConfigValue mempty
+        def = ConfigValue mempty
 
 fromConfigKey :: ConfigKey -> String
 fromConfigKey (ConfigKey s) = decodeBS s
@@ -110,37 +110,37 @@ fromConfigKey' :: ConfigKey -> S.ByteString
 fromConfigKey' (ConfigKey s) = s
 
 instance Show ConfigKey where
-	show = fromConfigKey
+        show = fromConfigKey
 
 class FromConfigValue a where
-	fromConfigValue :: ConfigValue -> a
+        fromConfigValue :: ConfigValue -> a
 
 instance FromConfigValue S.ByteString where
-	fromConfigValue (ConfigValue s) = s
-	fromConfigValue NoConfigValue = mempty
+        fromConfigValue (ConfigValue s) = s
+        fromConfigValue NoConfigValue = mempty
 
 instance FromConfigValue String where
-	fromConfigValue = decodeBS . fromConfigValue
+        fromConfigValue = decodeBS . fromConfigValue
 
 #ifdef WITH_OSPATH
 instance FromConfigValue OsPath where
-	fromConfigValue v = toOsPath (fromConfigValue v :: S.ByteString)
+        fromConfigValue v = toOsPath (fromConfigValue v :: S.ByteString)
 #endif
 
 instance Show ConfigValue where
-	show = fromConfigValue
+        show = fromConfigValue
 
 instance IsString ConfigKey where
-	fromString = ConfigKey . encodeBS
+        fromString = ConfigKey . encodeBS
 
 instance IsString ConfigValue where
-	fromString = ConfigValue . encodeBS
+        fromString = ConfigValue . encodeBS
 
 type RemoteName = String
 
 {- A git ref. Can be a sha1, or a branch or tag name. -}
 newtype Ref = Ref S.ByteString
-	deriving (Eq, Ord, Read, Show)
+        deriving (Eq, Ord, Read, Show)
 
 fromRef :: Ref -> String
 fromRef = decodeBS . fromRef'
@@ -159,7 +159,7 @@ newtype RefDate = RefDate String
 
 {- Types of objects that can be stored in git. -}
 data ObjectType = BlobObject | CommitObject | TreeObject
-	deriving (Show, Eq)
+        deriving (Show, Eq)
 
 readObjectType :: S.ByteString -> Maybe ObjectType
 readObjectType "blob" = Just BlobObject
@@ -174,12 +174,12 @@ fmtObjectType TreeObject = "tree"
 
 {- Types of items in a tree. -}
 data TreeItemType
-	= TreeFile
-	| TreeExecutable
-	| TreeSymlink
-	| TreeSubmodule
-	| TreeSubtree
-	deriving (Eq, Show)
+        = TreeFile
+        | TreeExecutable
+        | TreeSymlink
+        | TreeSubmodule
+        | TreeSubtree
+        deriving (Eq, Show)
 
 {- Git uses magic numbers to denote the type of a tree item. -}
 readTreeItemType :: S.ByteString -> Maybe TreeItemType
@@ -213,17 +213,17 @@ fromTreeItemType TreeSubmodule = 0o160000
 fromTreeItemType TreeSubtree = 0o040000
 
 data Commit = Commit
-	{ commitTree :: Sha
-	, commitParent :: [Sha]
-	, commitAuthorMetaData :: CommitMetaData
-	, commitCommitterMetaData :: CommitMetaData
-	, commitMessage :: String
-	}
-	deriving (Show)
+        { commitTree :: Sha
+        , commitParent :: [Sha]
+        , commitAuthorMetaData :: CommitMetaData
+        , commitCommitterMetaData :: CommitMetaData
+        , commitMessage :: String
+        }
+        deriving (Show)
 
 data CommitMetaData = CommitMetaData
-	{ commitName :: Maybe String
-	, commitEmail :: Maybe String
-	, commitDate :: Maybe String -- In raw git form, "epoch -tzoffset"
-	}
-	deriving (Show)
+        { commitName :: Maybe String
+        , commitEmail :: Maybe String
+        , commitDate :: Maybe String -- In raw git form, "epoch -tzoffset"
+        }
+        deriving (Show)

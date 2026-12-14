@@ -13,7 +13,7 @@ import qualified Data.ByteString.Lazy as L
 import Data.ByteString.Builder
 
 data FileTransition
-	= ChangeFile Builder
-	| PreserveFile
+        = ChangeFile Builder
+        | PreserveFile
 
 type TransitionCalculator = OsPath -> L.ByteString -> FileTransition

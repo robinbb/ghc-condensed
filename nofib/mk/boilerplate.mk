@@ -42,7 +42,7 @@ endif
 NoFibSubDirs = imaginary spectral real shootout
 
 # Haskell compiler options for nofib
-NoFibHcOpts = -O2 -Wno-tabs
+NoFibHcOpts = -O2
 
 # Number of times to run each program
 NoFibRuns = 5

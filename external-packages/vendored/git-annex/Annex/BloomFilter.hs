@@ -30,15 +30,15 @@ bloomAccuracy :: Annex Int
 bloomAccuracy = fromMaybe 10000000 . annexBloomAccuracy <$> Annex.getGitConfig
 bloomBitsHashes :: Annex (Int, Int)
 bloomBitsHashes = do
-	capacity <- bloomCapacity
-	accuracy <- bloomAccuracy
-	case safeSuggestSizing capacity (1 / fromIntegral accuracy) of
-		Left e -> do
-			warning $ UnquotedString $
-				"bloomfilter " ++ e ++ "; falling back to sane value"
-			-- precaulculated value for 500000 (1/10000000)
-			return (16777216,23)
-		Right v -> return v
+        capacity <- bloomCapacity
+        accuracy <- bloomAccuracy
+        case safeSuggestSizing capacity (1 / fromIntegral accuracy) of
+                Left e -> do
+                        warning $ UnquotedString $
+                                "bloomfilter " ++ e ++ "; falling back to sane value"
+                        -- precaulculated value for 500000 (1/10000000)
+                        return (16777216,23)
+                Right v -> return v
 
 {- Creates a bloom filter, and runs an action to populate it.
  -
@@ -50,12 +50,12 @@ bloomBitsHashes = do
  -}
 genBloomFilter :: Hashable v => ((v -> Annex ()) -> Annex ()) -> Annex (Bloom v)
 genBloomFilter populate = do
-	(numbits, numhashes) <- bloomBitsHashes
-	bloom <- lift $ newMB (cheapHashes numhashes) numbits
-	populate $ \v -> lift $ insertMB bloom v
-	lift $ unsafeFreezeMB bloom
+        (numbits, numhashes) <- bloomBitsHashes
+        bloom <- lift $ newMB (cheapHashes numhashes) numbits
+        populate $ \v -> lift $ insertMB bloom v
+        lift $ unsafeFreezeMB bloom
   where
-	lift = liftIO . stToIO
+        lift = liftIO . stToIO
 
 bloomFilter :: [v] -> Bloom v -> [v]
 bloomFilter l bloom = filter (\v -> v `notElemB` bloom) l

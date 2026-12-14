@@ -68,7 +68,7 @@ beam2d str element =
                         ( i==1 && j==5 ) || ( i==4 && j==2 ) then -b2
                 else if ( i==2 && j==5 ) || ( i==5 && j==2 ) then -b3
                 else 0.0  )
-	where
+        where
         a1      = ea / l
         b1      = a1 * c * c
         b2      = a1 * c * s

@@ -57,17 +57,17 @@ prAllPoints :: Domain -> [Char]
 prAllPoints d
    = "{" ++ interleave " " ((h . g . f) d) ++ "}"
      where
-	-- f creates the numbered version of a domain
-	f Two = [ [(-1) :: Int], [0 :: Int] ]
+        -- f creates the numbered version of a domain
+        f Two = [ [(-1) :: Int], [0 :: Int] ]
         f (Lift1 ds) = prLift (prCrossList (map f ds))
         f (Lift2 ds) = prLift (prLift (prCrossList (map f ds)))
-	f _ = error "f: unexpected argument"
+        f _ = error "f: unexpected argument"
 
         -- g normalises the numbers in a domain so the lowest is zero
         g d = map (map (mySubtract (minimum (concat d)))) d
 
-	-- h converts a domain of numbers into one of characters
-	h x = map (map k) (g x)
+        -- h converts a domain of numbers into one of characters
+        h x = map (map k) (g x)
 
         -- k turns a number into its ascii representation
         k :: Int -> Char

@@ -26,8 +26,8 @@ pretty x
              ++ f (n+x) (h+1) xs
 
 main
-   = putStr banner	>>
-     getContents	>>= \ inText ->
+   = putStr banner      >>
+     getContents        >>= \ inText ->
      let
          d = first (head (reads inText))
      in

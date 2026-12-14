@@ -81,7 +81,7 @@ library
     build-depends: ghc-prim
   if impl(ghc >= 7.2)
     default-extensions: DeriveGeneric
-  ghc-options: -Wall -Wtabs
+  ghc-options: -Wall
   default-language: Haskell98
 
   if impl(ghc >= 9.0)
@@ -103,7 +103,7 @@ test-suite uri
     tasty-quickcheck,
     QuickCheck
 
-  ghc-options: -Wall -Wtabs
+  ghc-options: -Wall
   default-language: Haskell98
 
 benchmark uri-bench
@@ -118,7 +118,7 @@ benchmark uri-bench
     criterion,
     deepseq
 
-  ghc-options: -Wall -Wtabs
+  ghc-options: -Wall
   default-language: Haskell98
 
 source-repository head

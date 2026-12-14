@@ -52,20 +52,20 @@ isGcryptInstalled = inSearchPath "git-remote-gcrypt"
 
 whenGcryptInstalled :: Handler Html -> Handler Html
 whenGcryptInstalled a = ifM (liftIO isGcryptInstalled)
-	( a
-	, page "Need git-remote-gcrypt" (Just Configuration) $
-		$(widgetFile "configurators/needgcrypt")
-	)
+        ( a
+        , page "Need git-remote-gcrypt" (Just Configuration) $
+                $(widgetFile "configurators/needgcrypt")
+        )
 
 withNewSecretKey :: (KeyId -> Handler Html) -> Handler Html
 withNewSecretKey use = do
-	cmd <- liftAnnex $ gpgCmd <$> Annex.getGitConfig
-	userid <- liftIO $ newUserId cmd
-	liftIO $ genSecretKey cmd "" userid
-	results <- M.keys . M.filter (== userid) <$> liftIO (secretKeys cmd)
-	case results of
-		[] -> giveup "Failed to generate gpg key!"
-		(key:_) -> use key
+        cmd <- liftAnnex $ gpgCmd <$> Annex.getGitConfig
+        userid <- liftIO $ newUserId cmd
+        liftIO $ genSecretKey cmd "" userid
+        results <- M.keys . M.filter (== userid) <$> liftIO (secretKeys cmd)
+        case results of
+                [] -> giveup "Failed to generate gpg key!"
+                (key:_) -> use key
 
 {- Tries to find the name used in remote.log for a gcrypt repository
  - with a given uuid.
@@ -77,23 +77,23 @@ withNewSecretKey use = do
  -}
 getGCryptRemoteName :: UUID -> String -> Annex RemoteName
 getGCryptRemoteName u repoloc = do
-	tmpremote <- uniqueRemoteName "tmpgcryptremote" 0 <$> Annex.getGitRemotes
-	void $ inRepo $ Git.Command.runBool
-		[ Param "remote"
-		, Param "add"
-		, Param tmpremote
-		, Param $ Git.GCrypt.urlPrefix ++ repoloc
-		]
-	mname <- ifM (inRepo $ Git.Command.runBool [Param "fetch", Param tmpremote])
-		( do
-			void Annex.Branch.forceUpdate
-			(lookupName <=< M.lookup u) <$> remoteConfigMap
-		, return Nothing
-		)
-	void $ inRepo $ Git.Remote.Remove.remove tmpremote
-	maybe missing return mname
+        tmpremote <- uniqueRemoteName "tmpgcryptremote" 0 <$> Annex.getGitRemotes
+        void $ inRepo $ Git.Command.runBool
+                [ Param "remote"
+                , Param "add"
+                , Param tmpremote
+                , Param $ Git.GCrypt.urlPrefix ++ repoloc
+                ]
+        mname <- ifM (inRepo $ Git.Command.runBool [Param "fetch", Param tmpremote])
+                ( do
+                        void Annex.Branch.forceUpdate
+                        (lookupName <=< M.lookup u) <$> remoteConfigMap
+                , return Nothing
+                )
+        void $ inRepo $ Git.Remote.Remove.remove tmpremote
+        maybe missing return mname
   where
-	missing = giveup $ "Cannot find configuration for the gcrypt remote at " ++ repoloc
+        missing = giveup $ "Cannot find configuration for the gcrypt remote at " ++ repoloc
 
 {- Checks to see if a repo is encrypted with gcrypt, and runs one action if
  - it's not an another if it is.
@@ -103,19 +103,19 @@ getGCryptRemoteName u repoloc = do
  -}
 checkGCryptRepoEncryption :: (Monad m, LiftAnnex m) => String -> m a -> m a -> m a -> m a
 checkGCryptRepoEncryption location notencrypted notinstalled encrypted = 
-	ifM (liftAnnex $ liftIO isGcryptInstalled)
-		( dispatch =<< liftAnnex (inRepo $ Git.GCrypt.probeRepo location)
-		, notinstalled
-		)
+        ifM (liftAnnex $ liftIO isGcryptInstalled)
+                ( dispatch =<< liftAnnex (inRepo $ Git.GCrypt.probeRepo location)
+                , notinstalled
+                )
   where
-	dispatch Git.GCrypt.Decryptable = encrypted
-	dispatch Git.GCrypt.NotEncrypted = notencrypted
-	dispatch Git.GCrypt.NotDecryptable =
-		giveup "This git repository is encrypted with a GnuPG key that you do not have."
+        dispatch Git.GCrypt.Decryptable = encrypted
+        dispatch Git.GCrypt.NotEncrypted = notencrypted
+        dispatch Git.GCrypt.NotDecryptable =
+                giveup "This git repository is encrypted with a GnuPG key that you do not have."
 
 {- Gets the UUID of the gcrypt repo at a location, which may not exist.
  - Only works if the gcrypt repo was created as a git-annex remote. -}
 probeGCryptRemoteUUID :: String -> Annex (Maybe UUID)
 probeGCryptRemoteUUID repolocation = do
-	r <- inRepo $ Git.Construct.fromRemoteLocation repolocation False
-	GCrypt.getGCryptUUID False r
+        r <- inRepo $ Git.Construct.fromRemoteLocation repolocation False
+        GCrypt.getGCryptUUID False r

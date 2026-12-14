@@ -36,8 +36,8 @@ import Data.Complex
 import System.Environment
 
 main = do
-	[arg] <- getArgs
-	print (round (realPart (sum [f n | n <- [1 .. (read arg)]])))
+        [arg] <- getArgs
+        print (round (realPart (sum [f n | n <- [1 .. (read arg)]])))
 
 f :: Int -> Complex Double
 f n = mkPolar 1 ((2*pi)/fromIntegral n) ^ n

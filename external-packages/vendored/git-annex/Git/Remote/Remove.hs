@@ -16,7 +16,7 @@ import qualified Git.Command
 
 remove :: RemoteName -> Repo -> IO ()
 remove remotename = Git.Command.run
-	[ Param "remote"
-	, Param "remove"
-	, Param remotename
-	]
+        [ Param "remote"
+        , Param "remove"
+        , Param remotename
+        ]

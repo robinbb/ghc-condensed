@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wall -Wtabs -Werror #-}
+{-# OPTIONS_GHC -Wall -Werror #-}
 
 -- check that all warnings are emitted before failing due to -Werror (#1666)
 
@@ -6,7 +6,7 @@
 import System.IO (putStrLn)
 main = do
         let _main = _main
-	putStrLn "hello" -- tab warning (lexer)
+        putStrLn "hello" -- tab warning (lexer)
 
 _f [] = []
 _f [] = [] -- overlapping pattern

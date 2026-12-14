@@ -22,10 +22,10 @@ alternate _ _ _ _ b | fullBoard b = []
 alternate _ _ _ _ b | static b == XWin = []
 alternate _ _ _ _ b | static b == OWin = []
 alternate depth player f g board = move : alternate depth opponent g f board'
-	where
-	move@(board',eval) = best f possibles scores
+        where
+        move@(board',eval) = best f possibles scores
         scores = map (bestMove depth opponent g f) possibles `using` parList rseq
-	possibles = newPositions player board
+        possibles = newPositions player board
         opponent = opposite player
 
 opposite :: Piece -> Piece
@@ -35,10 +35,10 @@ opposite O = X
 
 best :: Player -> [Board] -> [Evaluation] -> Move
 best f (b:bs) (s:ss) = best' b s bs ss
-	where
-	best' b s [] [] = (b,s)
-	best' b s (b':bs) (s':ss) | s==(f s s') = best' b s bs ss
-				  | otherwise 	= best' b' s' bs ss
+        where
+        best' b s [] [] = (b,s)
+        best' b s (b':bs) (s':ss) | s==(f s s') = best' b s bs ss
+                                  | otherwise   = best' b' s' bs ss
 
 showMove :: Move -> String
 showMove (b,e) = show e ++ "\n" ++ showBoard b

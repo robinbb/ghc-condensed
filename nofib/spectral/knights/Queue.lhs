@@ -6,10 +6,10 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{code}
 module Queue(
-		Queue, createQueue, addFront, addBack,
-		addAllFront, addAllBack, inquireFront,
-		inquireBack, removeFront, removeBack,
-		emptyQueue
+                Queue, createQueue, addFront, addBack,
+                addAllFront, addAllBack, inquireFront,
+                inquireBack, removeFront, removeBack,
+                emptyQueue
 , sizeQueue) where
 \end{code}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

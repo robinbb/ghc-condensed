@@ -6,8 +6,8 @@
  -}
 
 module Logs.Import (
-	recordContentIdentifierTree,
-	getContentIdentifierTree
+        recordContentIdentifierTree,
+        getContentIdentifierTree
 ) where
 
 import Data.Bool ((&&))
@@ -33,13 +33,13 @@ import qualified Data.Set as S
  -}
 recordContentIdentifierTree :: UUID -> Sha -> Annex ()
 recordContentIdentifierTree u t = do
-	l <- calcRepo' (gitAnnexImportLog u)
-	exported <- getExport u
-	writeLogFile l $ unlines
-		[ fromRef t
-		, unwords $ map fromRef $ exportedTreeishes exported
-		, unwords $ map fromRef $ incompleteExportedTreeishes exported
-		]
+        l <- calcRepo' (gitAnnexImportLog u)
+        exported <- getExport u
+        writeLogFile l $ unlines
+                [ fromRef t
+                , unwords $ map fromRef $ exportedTreeishes exported
+                , unwords $ map fromRef $ incompleteExportedTreeishes exported
+                ]
 
 {- Gets the ContentIdentifier tree last recorded for a remote.
  -
@@ -57,21 +57,21 @@ recordContentIdentifierTree u t = do
  -}
 getContentIdentifierTree :: UUID -> Annex (Maybe Sha)
 getContentIdentifierTree u = do
-	l <- calcRepo' (gitAnnexImportLog u)
-	-- This is safe because the log file is written atomically.
-	ls <- calcLogFileUnsafe l [] (\v ls -> L.toStrict v : ls)
-	exported <- getExport u
-	return $ case reverse ls of
-		-- Subsequent lines are ignored. This leaves room for future
-		-- expansion of what is logged.
-		(a:b:c:_) -> do
-			t <- extractSha a
-			exportedtreeishs <- mapM extractSha (S8.words b)
-			incompleteexportedtreeishs <- mapM extractSha (S8.words c)
-			if same exportedtreeishs (exportedTreeishes exported) && 
-			   same incompleteexportedtreeishs (incompleteExportedTreeishes exported)
-				then Just t
-				else Nothing
-		_ -> Nothing
+        l <- calcRepo' (gitAnnexImportLog u)
+        -- This is safe because the log file is written atomically.
+        ls <- calcLogFileUnsafe l [] (\v ls -> L.toStrict v : ls)
+        exported <- getExport u
+        return $ case reverse ls of
+                -- Subsequent lines are ignored. This leaves room for future
+                -- expansion of what is logged.
+                (a:b:c:_) -> do
+                        t <- extractSha a
+                        exportedtreeishs <- mapM extractSha (S8.words b)
+                        incompleteexportedtreeishs <- mapM extractSha (S8.words c)
+                        if same exportedtreeishs (exportedTreeishes exported) && 
+                           same incompleteexportedtreeishs (incompleteExportedTreeishes exported)
+                                then Just t
+                                else Nothing
+                _ -> Nothing
   where
-	same l1 l2 = S.fromList l1 == S.fromList l2
+        same l1 l2 = S.fromList l1 == S.fromList l2

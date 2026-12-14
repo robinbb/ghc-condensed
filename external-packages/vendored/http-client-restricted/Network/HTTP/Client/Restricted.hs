@@ -9,14 +9,14 @@
 {-# LANGUAGE PatternGuards #-}
 
 module Network.HTTP.Client.Restricted (
-	Restriction,
-	checkAddressRestriction,
-	addressRestriction,
-	mkRestrictedManagerSettings,
-	ConnectionRestricted(..),
-	connectionRestricted,
-	ProxyRestricted(..),
-	IPAddrString,
+        Restriction,
+        checkAddressRestriction,
+        addressRestriction,
+        mkRestrictedManagerSettings,
+        ConnectionRestricted(..),
+        connectionRestricted,
+        ProxyRestricted(..),
+        IPAddrString,
 ) where
 
 import Network.HTTP.Client
@@ -38,8 +38,8 @@ import Prelude
 -- | Configuration of which HTTP connections to allow and which to
 -- restrict.
 data Restriction = Restriction
-	{ checkAddressRestriction :: AddrInfo -> Maybe ConnectionRestricted
-	}
+        { checkAddressRestriction :: AddrInfo -> Maybe ConnectionRestricted
+        }
 
 -- | Decide if a HTTP connection is allowed based on the IP address
 -- of the server.
@@ -59,23 +59,23 @@ addressRestriction f = mempty { checkAddressRestriction = f }
 
 appendRestrictions :: Restriction -> Restriction -> Restriction
 appendRestrictions a b = Restriction
-	{ checkAddressRestriction = \addr ->
-		checkAddressRestriction a addr <|> checkAddressRestriction b addr
-	}
+        { checkAddressRestriction = \addr ->
+                checkAddressRestriction a addr <|> checkAddressRestriction b addr
+        }
 
 -- | mempty does not restrict HTTP connections in any way
 instance Monoid Restriction where
-	mempty = Restriction
-		{ checkAddressRestriction = \_ -> Nothing
-		}
+        mempty = Restriction
+                { checkAddressRestriction = \_ -> Nothing
+                }
 
 instance Sem.Semigroup Restriction where
-	(<>) = appendRestrictions
+        (<>) = appendRestrictions
 
 -- | Value indicating that a connection was restricted, and giving the
 -- reason why.
 data ConnectionRestricted = ConnectionRestricted String
-	deriving (Show, Typeable)
+        deriving (Show, Typeable)
 
 instance Exception ConnectionRestricted
 
@@ -86,11 +86,11 @@ type IPAddrString = String
 -- containing the IP address of the HTTP server.
 connectionRestricted :: (IPAddrString -> String) -> AddrInfo -> ConnectionRestricted
 connectionRestricted mkmessage = 
-	ConnectionRestricted . mkmessage . showSockAddress . addrAddress
+        ConnectionRestricted . mkmessage . showSockAddress . addrAddress
 
 -- | Value indicating that the http proxy will not be used.
 data ProxyRestricted = ProxyRestricted
-	deriving (Show)
+        deriving (Show)
 
 -- Adjusts a ManagerSettings to enforce a Restriction. The restriction
 -- will be checked each time a Request is made, and for each redirect
@@ -108,16 +108,16 @@ data ProxyRestricted = ProxyRestricted
 -- The http proxy is also checked against the Restriction, and if
 -- access to it is blocked, the http proxy will not be used.
 restrictManagerSettings
-	:: Maybe NC.ConnectionContext
-	-> Maybe NC.TLSSettings
-	-> Restriction
-	-> ManagerSettings
-	-> IO (ManagerSettings, Maybe ProxyRestricted)
+        :: Maybe NC.ConnectionContext
+        -> Maybe NC.TLSSettings
+        -> Restriction
+        -> ManagerSettings
+        -> IO (ManagerSettings, Maybe ProxyRestricted)
 restrictManagerSettings mcontext mtls cfg base = restrictProxy cfg $ base
-	{ managerRawConnection = restrictedRawConnection cfg
-	, managerTlsConnection = restrictedTlsConnection mcontext mtls cfg
-	, managerWrapException = wrapOurExceptions base
-	}
+        { managerRawConnection = restrictedRawConnection cfg
+        , managerTlsConnection = restrictedTlsConnection mcontext mtls cfg
+        , managerWrapException = wrapOurExceptions base
+        }
 
 -- | Makes a TLS-capable ManagerSettings with a Restriction applied to it.
 --
@@ -144,88 +144,88 @@ restrictManagerSettings mcontext mtls cfg base = restrictProxy cfg $ base
 -- 
 -- Note that SOCKS is not supported.
 mkRestrictedManagerSettings
-	:: Restriction
-	-> Maybe NC.ConnectionContext
-	-> Maybe NC.TLSSettings
-	-> IO (ManagerSettings, Maybe ProxyRestricted)
+        :: Restriction
+        -> Maybe NC.ConnectionContext
+        -> Maybe NC.TLSSettings
+        -> IO (ManagerSettings, Maybe ProxyRestricted)
 mkRestrictedManagerSettings cfg mcontext mtls =
-	restrictManagerSettings mcontext mtls cfg $
-		mkManagerSettingsContext mcontext (fromMaybe def mtls) Nothing
+        restrictManagerSettings mcontext mtls cfg $
+                mkManagerSettingsContext mcontext (fromMaybe def mtls) Nothing
 
 restrictProxy
-	:: Restriction
-	-> ManagerSettings
-	-> IO (ManagerSettings, Maybe ProxyRestricted)
-restrictProxy cfg base = do	
-	http_proxy_addr <- getproxyaddr False
-	https_proxy_addr <- getproxyaddr True
-	let (http_proxy, http_r) = mkproxy http_proxy_addr
-	let (https_proxy, https_r) = mkproxy https_proxy_addr
-	let ms = managerSetInsecureProxy http_proxy $ 
-		managerSetSecureProxy https_proxy base
-	return (ms, http_r <|> https_r)
+        :: Restriction
+        -> ManagerSettings
+        -> IO (ManagerSettings, Maybe ProxyRestricted)
+restrictProxy cfg base = do     
+        http_proxy_addr <- getproxyaddr False
+        https_proxy_addr <- getproxyaddr True
+        let (http_proxy, http_r) = mkproxy http_proxy_addr
+        let (https_proxy, https_r) = mkproxy https_proxy_addr
+        let ms = managerSetInsecureProxy http_proxy $ 
+                managerSetSecureProxy https_proxy base
+        return (ms, http_r <|> https_r)
   where
-	-- This does not use localhost because http-client may choose
-	-- not to use the proxy for localhost.
-	testnetip = "198.51.100.1"
-	dummyreq https = parseRequest_ $
-		"http" ++ (if https then "s" else "") ++ "://" ++ testnetip
+        -- This does not use localhost because http-client may choose
+        -- not to use the proxy for localhost.
+        testnetip = "198.51.100.1"
+        dummyreq https = parseRequest_ $
+                "http" ++ (if https then "s" else "") ++ "://" ++ testnetip
 
-	getproxyaddr https = extractproxy >>= \case
-		Nothing -> return Nothing
-		Just p -> do
-			proto <- getProtocolNumber "tcp"
-			let serv = show (proxyPort p)
-			let hints = defaultHints
-				{ addrFlags = [AI_ADDRCONFIG]
-				, addrProtocol = proto
-				, addrSocketType = Stream
-				}
-			let h = BU.toString $ proxyHost p
-			getAddrInfo (Just hints) (Just h) (Just serv) >>= \case
-				[] -> return Nothing
-				(addr:_) -> return $ Just addr
-	  where
-		-- These contortions are necessary until this issue
-		-- is fixed:
-		-- https://github.com/snoyberg/http-client/issues/355
-		extractproxy = do
-			let po = if https
-				then managerProxySecure base
-				else managerProxyInsecure base
-			f <- runProxyOverride po https
-			return $ proxy $ f $ dummyreq https
-	
-	mkproxy Nothing = (noProxy, Nothing)
-	mkproxy (Just proxyaddr) = case checkAddressRestriction cfg proxyaddr of
-		Nothing -> (addrtoproxy (addrAddress proxyaddr), Nothing)
-		Just _ -> (noProxy, Just ProxyRestricted)
-	
-	addrtoproxy addr = case addr of
-		SockAddrInet pn _ -> mk pn
-		SockAddrInet6 pn _ _ _ -> mk pn
-		_ -> noProxy
-	  where
-		mk pn = useProxy Network.HTTP.Client.Proxy
-			{ proxyHost = BU.fromString (showSockAddress addr)
-			, proxyPort = fromIntegral pn
-			}
+        getproxyaddr https = extractproxy >>= \case
+                Nothing -> return Nothing
+                Just p -> do
+                        proto <- getProtocolNumber "tcp"
+                        let serv = show (proxyPort p)
+                        let hints = defaultHints
+                                { addrFlags = [AI_ADDRCONFIG]
+                                , addrProtocol = proto
+                                , addrSocketType = Stream
+                                }
+                        let h = BU.toString $ proxyHost p
+                        getAddrInfo (Just hints) (Just h) (Just serv) >>= \case
+                                [] -> return Nothing
+                                (addr:_) -> return $ Just addr
+          where
+                -- These contortions are necessary until this issue
+                -- is fixed:
+                -- https://github.com/snoyberg/http-client/issues/355
+                extractproxy = do
+                        let po = if https
+                                then managerProxySecure base
+                                else managerProxyInsecure base
+                        f <- runProxyOverride po https
+                        return $ proxy $ f $ dummyreq https
+        
+        mkproxy Nothing = (noProxy, Nothing)
+        mkproxy (Just proxyaddr) = case checkAddressRestriction cfg proxyaddr of
+                Nothing -> (addrtoproxy (addrAddress proxyaddr), Nothing)
+                Just _ -> (noProxy, Just ProxyRestricted)
+        
+        addrtoproxy addr = case addr of
+                SockAddrInet pn _ -> mk pn
+                SockAddrInet6 pn _ _ _ -> mk pn
+                _ -> noProxy
+          where
+                mk pn = useProxy Network.HTTP.Client.Proxy
+                        { proxyHost = BU.fromString (showSockAddress addr)
+                        , proxyPort = fromIntegral pn
+                        }
 
 wrapOurExceptions :: ManagerSettings -> Request -> IO a -> IO a
 wrapOurExceptions base req a =
-	let wrapper se
-		| Just (_ :: ConnectionRestricted) <- fromException se = 
-	         	toException $ HttpExceptionRequest req $
-				InternalException se
-		| otherwise = se
-	 in managerWrapException base req (handle (throwIO . wrapper) a)
+        let wrapper se
+                | Just (_ :: ConnectionRestricted) <- fromException se = 
+                        toException $ HttpExceptionRequest req $
+                                InternalException se
+                | otherwise = se
+         in managerWrapException base req (handle (throwIO . wrapper) a)
 
 restrictedRawConnection :: Restriction -> IO (Maybe HostAddress -> String -> Int -> IO Connection)
 restrictedRawConnection cfg = getConnection cfg Nothing Nothing
 
 restrictedTlsConnection :: Maybe NC.ConnectionContext -> Maybe NC.TLSSettings -> Restriction -> IO (Maybe HostAddress -> String -> Int -> IO Connection)
 restrictedTlsConnection mcontext mtls cfg = 
-	getConnection cfg (Just (fromMaybe def mtls)) mcontext
+        getConnection cfg (Just (fromMaybe def mtls)) mcontext
 
 -- Based on Network.HTTP.Client.TLS.getTlsConnection.
 --
@@ -233,49 +233,49 @@ restrictedTlsConnection mcontext mtls cfg =
 --
 -- Does not support SOCKS.
 getConnection
-	:: Restriction
-	-> Maybe NC.TLSSettings
-	-> Maybe NC.ConnectionContext
-	-> IO (Maybe HostAddress -> String -> Int -> IO Connection)
+        :: Restriction
+        -> Maybe NC.TLSSettings
+        -> Maybe NC.ConnectionContext
+        -> IO (Maybe HostAddress -> String -> Int -> IO Connection)
 getConnection cfg tls mcontext = do
-	context <- maybe NC.initConnectionContext return mcontext
-	return $ \_ha h p -> bracketOnError
-		(go context h p)
-		NC.connectionClose
-		convertConnection
+        context <- maybe NC.initConnectionContext return mcontext
+        return $ \_ha h p -> bracketOnError
+                (go context h p)
+                NC.connectionClose
+                convertConnection
    where
-	go context h p = do
-		let connparams = NC.ConnectionParams
-			{ NC.connectionHostname = hstripped
-			, NC.connectionPort = fromIntegral p
-			, NC.connectionUseSecure = tls
-			, NC.connectionUseSocks = Nothing -- unsupprted
-			}
-		proto <- getProtocolNumber "tcp"
-		let serv = show p
-		let hints = defaultHints
-			{ addrFlags = [AI_ADDRCONFIG]
-			, addrProtocol = proto
-			, addrSocketType = Stream
-			}
-		addrs <- getAddrInfo (Just hints) (Just hstripped) (Just serv)
-		bracketOnError
-			(firstSuccessful $ map tryToConnect addrs)
-			close
-			(\sock -> NC.connectFromSocket context sock connparams)
-	  where
-		hstripped = strippedHostName h -- strip brackets of raw IPv6 hosts
-		tryToConnect addr = case checkAddressRestriction cfg addr of
-			Nothing -> bracketOnError
-				(socket (addrFamily addr) (addrSocketType addr) (addrProtocol addr))
-				close
-				(\sock -> connect sock (addrAddress addr) >> return sock)
-			Just r -> throwIO r
-		firstSuccessful [] = throwIO $ NC.HostNotResolved hstripped
-		firstSuccessful (a:as) = a `catch` \(e ::IOException) ->
-			case as of
-				[] -> throwIO e
-				_ -> firstSuccessful as
+        go context h p = do
+                let connparams = NC.ConnectionParams
+                        { NC.connectionHostname = hstripped
+                        , NC.connectionPort = fromIntegral p
+                        , NC.connectionUseSecure = tls
+                        , NC.connectionUseSocks = Nothing -- unsupprted
+                        }
+                proto <- getProtocolNumber "tcp"
+                let serv = show p
+                let hints = defaultHints
+                        { addrFlags = [AI_ADDRCONFIG]
+                        , addrProtocol = proto
+                        , addrSocketType = Stream
+                        }
+                addrs <- getAddrInfo (Just hints) (Just hstripped) (Just serv)
+                bracketOnError
+                        (firstSuccessful $ map tryToConnect addrs)
+                        close
+                        (\sock -> NC.connectFromSocket context sock connparams)
+          where
+                hstripped = strippedHostName h -- strip brackets of raw IPv6 hosts
+                tryToConnect addr = case checkAddressRestriction cfg addr of
+                        Nothing -> bracketOnError
+                                (socket (addrFamily addr) (addrSocketType addr) (addrProtocol addr))
+                                close
+                                (\sock -> connect sock (addrAddress addr) >> return sock)
+                        Just r -> throwIO r
+                firstSuccessful [] = throwIO $ NC.HostNotResolved hstripped
+                firstSuccessful (a:as) = a `catch` \(e ::IOException) ->
+                        case as of
+                                [] -> throwIO e
+                                _ -> firstSuccessful as
 
 -- Copied from Network.HTTP.Client.TLS, unfortunately not exported.
 convertConnection :: NC.Connection -> IO Connection
@@ -291,7 +291,7 @@ convertConnection conn = makeConnection
 -- omitting the port that the Show instance includes.
 showSockAddress :: SockAddr -> IPAddrString
 showSockAddress a@(SockAddrInet _ _) =
-	takeWhile (/= ':') $ show a
+        takeWhile (/= ':') $ show a
 showSockAddress a@(SockAddrInet6 _ _ _ _) =
-	takeWhile (/= ']') $ drop 1 $ show a
+        takeWhile (/= ']') $ drop 1 $ show a
 showSockAddress a = show a

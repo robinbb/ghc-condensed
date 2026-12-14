@@ -32,14 +32,14 @@ type RemoteConfig = M.Map RemoteConfigField (ProposedAccepted String)
 
 {- Before being used a RemoteConfig has to be parsed. -}
 data ParsedRemoteConfig = ParsedRemoteConfig
-	{ parsedRemoteConfigMap :: M.Map RemoteConfigField RemoteConfigValue
-	, unparsedRemoteConfig :: RemoteConfig
-	}
+        { parsedRemoteConfigMap :: M.Map RemoteConfigField RemoteConfigValue
+        , unparsedRemoteConfig :: RemoteConfig
+        }
 
 {- Remotes can have configuration values of many types, so use Typeable
  - to let them all be stored in here. -}
 data RemoteConfigValue where
-	RemoteConfigValue :: Typeable v => v -> RemoteConfigValue
+        RemoteConfigValue :: Typeable v => v -> RemoteConfigValue
 
 {- Parse a field's value provided by the user into a RemoteConfigValue.
  -
@@ -51,61 +51,61 @@ data RemoteConfigValue where
  - a parse failure.
  -}
 data RemoteConfigFieldParser = RemoteConfigFieldParser
-	{ parserForField :: RemoteConfigField
-	, valueParser :: Maybe (ProposedAccepted String) -> RemoteConfig -> Either String (Maybe RemoteConfigValue)
-	, fieldDesc :: FieldDesc
-	, valueDesc :: Maybe ValueDesc
-	}
+        { parserForField :: RemoteConfigField
+        , valueParser :: Maybe (ProposedAccepted String) -> RemoteConfig -> Either String (Maybe RemoteConfigValue)
+        , fieldDesc :: FieldDesc
+        , valueDesc :: Maybe ValueDesc
+        }
 
 data FieldDesc
-	= FieldDesc String
-	| HiddenField
-	| DeprecatedField
-	deriving (Eq)
+        = FieldDesc String
+        | HiddenField
+        | DeprecatedField
+        deriving (Eq)
 
 newtype ValueDesc = ValueDesc String
 
 data RemoteConfigParser = RemoteConfigParser
-	{ remoteConfigFieldParsers :: [RemoteConfigFieldParser]
-	, remoteConfigRestPassthrough :: Maybe (RemoteConfigField -> Bool, [(String, FieldDesc)])
-	}
+        { remoteConfigFieldParsers :: [RemoteConfigFieldParser]
+        , remoteConfigRestPassthrough :: Maybe (RemoteConfigField -> Bool, [(String, FieldDesc)])
+        }
 
 mkRemoteConfigParser :: Monad m => [RemoteConfigFieldParser] -> RemoteConfig -> m RemoteConfigParser
 mkRemoteConfigParser l _ = pure (RemoteConfigParser l Nothing)
 
 addRemoteConfigParser :: [RemoteConfigFieldParser] -> RemoteConfigParser -> RemoteConfigParser
 addRemoteConfigParser l rpc = rpc
-	{ remoteConfigFieldParsers = 
-		remoteConfigFieldParsers rpc ++ filter isnew l
-	}
+        { remoteConfigFieldParsers = 
+                remoteConfigFieldParsers rpc ++ filter isnew l
+        }
   where
-	s = S.fromList (map parserForField (remoteConfigFieldParsers rpc))
-	isnew p = not (S.member (parserForField p) s)
+        s = S.fromList (map parserForField (remoteConfigFieldParsers rpc))
+        isnew p = not (S.member (parserForField p) s)
 
 {- Has a RemoteConfig been verified to use the location that the user
  - expected? -}
 data RemoteConfigVerification
-	= RemoteConfigVerified
-	| RemoteConfigUnverifiedManualEnabled
-	| RemoteConfigUnverifiedAutoEnabled
-	| RemoteConfigUnverified
-	-- ^ one or the other, but which is not yet known
-	deriving (Eq)
+        = RemoteConfigVerified
+        | RemoteConfigUnverifiedManualEnabled
+        | RemoteConfigUnverifiedAutoEnabled
+        | RemoteConfigUnverified
+        -- ^ one or the other, but which is not yet known
+        deriving (Eq)
 
 parseRemoteConfigVerification :: Maybe String -> RemoteConfigVerification
 parseRemoteConfigVerification (Just "verified") =
-	RemoteConfigVerified
+        RemoteConfigVerified
 parseRemoteConfigVerification (Just "manual") =
-	RemoteConfigUnverifiedManualEnabled
+        RemoteConfigUnverifiedManualEnabled
 parseRemoteConfigVerification (Just "automatic") =
-	RemoteConfigUnverifiedAutoEnabled
+        RemoteConfigUnverifiedAutoEnabled
 parseRemoteConfigVerification _ = RemoteConfigUnverified
 
 formatRemoteConfigVerification :: RemoteConfigVerification -> Maybe String
 formatRemoteConfigVerification RemoteConfigVerified =
-	Just "verified"
+        Just "verified"
 formatRemoteConfigVerification RemoteConfigUnverifiedManualEnabled =
-	Just "manual"
+        Just "manual"
 formatRemoteConfigVerification RemoteConfigUnverifiedAutoEnabled =
-	Just "automatic"
+        Just "automatic"
 formatRemoteConfigVerification RemoteConfigUnverified = Nothing

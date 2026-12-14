@@ -1458,13 +1458,13 @@ A let may bind implicit parameters
 >       | exppragma                       { $1 }
 
 > optlayoutsemi :: { [S] }
->       : ';'				  {% checkEnabled DoAndIfThenElse >> return [$1] }
->	| {- empty -}			  { [] }
+>       : ';'                             {% checkEnabled DoAndIfThenElse >> return [$1] }
+>       | {- empty -}                     { [] }
 
 We won't come here unless XmlSyntax is already checked.
 > opthsxsemi :: { [S] }
->       : ';'				  { [$1] }
->	| {- empty -}			  { [] }
+>       : ';'                             { [$1] }
+>       | {- empty -}                     { [] }
 
 
 mdo blocks require the RecursiveDo extension enabled, but the lexer handles that.
@@ -1639,7 +1639,7 @@ Hsx Extensions - requires XmlSyntax, but the lexer handles all that.
 
 > xml :: { PExp L }
 >       : '<' name attrs mattr '>' children opthsxsemi '</' name '>'
->								 {% do { n <- checkEqNames $2 $9;
+>                                                                {% do { n <- checkEqNames $2 $9;
 >                                                                        let { cn = reverse $6;
 >                                                                              as = reverse $3;
 >                                                                              l  = $1 <^^> $10 <** [$1,$5] ++ $7 ++ [$8,srcInfoSpan (ann $9),$10] };
@@ -2027,8 +2027,8 @@ Identifiers and Symbols
 >       | 'unsafe'              { unsafe_name     (nIS $1) }
 >       | 'interruptible'       { interruptible_name (nIS $1) }
 >       | 'threadsafe'          { threadsafe_name (nIS $1) }
->	      | 'forall'                          { forall_name	  (nIS $1) }
->	      | 'family'                          { family_name     (nIS $1) }
+>             | 'forall'                          { forall_name   (nIS $1) }
+>             | 'family'                          { family_name     (nIS $1) }
 >       | 'role'                { role_name  (nIS $1) }
 
 

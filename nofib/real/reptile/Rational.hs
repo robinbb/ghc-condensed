@@ -17,13 +17,13 @@ norm :: (Int, Int) -> (Int, Int)
 norm (x,y) = (u `div` d, v `div` d)
              where
              u = if y > 0 then x else -x
-	     v = abs y
+             v = abs y
              d = gcd (abs u) v
 
-	     gcd :: Int -> Int -> Int
-	     gcd 0 n2  = n2
-	     gcd n1 0  = n1
-	     gcd n1 n2 = if n1 < n2 then gcd n1 (n2 `mod` n1) else gcd (n1 `mod` n2) n2
+             gcd :: Int -> Int -> Int
+             gcd 0 n2  = n2
+             gcd n1 0  = n1
+             gcd n1 n2 = if n1 < n2 then gcd n1 (n2 `mod` n1) else gcd (n1 `mod` n2) n2
 
 radd, rsub, rmul, rdiv :: (Int, Int) -> (Int, Int) -> (Int, Int)
 radd (x,y) (u,v) = norm (x * v + u * y, y * v)

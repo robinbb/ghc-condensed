@@ -50,13 +50,13 @@ chunk s = case Prelude.lex s of
 isLinearSpace c = c `elem` " \t\f" -- " \t\xa0"
 
 -- Glue sequences of tokens into more useful blobs
-glue (q:".":n:rest) | isUpper (maybe (error "head: empty list") NE.head (NE.nonEmpty q))	-- qualified names
+glue (q:".":n:rest) | isUpper (maybe (error "head: empty list") NE.head (NE.nonEmpty q))        -- qualified names
                     = glue ((q++"."++n): rest)
-glue ("`":rest) =				-- `varid` -> varop
+glue ("`":rest) =                               -- `varid` -> varop
   case glue rest of
     (qn:"`":rest) -> ("`"++qn++"`"): glue rest
     _             -> "`": glue rest
-glue (s:ss)       | all (=='-') s && length s >=2	-- eol comment
+glue (s:ss)       | all (=='-') s && length s >=2       -- eol comment
                   = (s++concat c): glue rest
                   where (c,rest) = break ('\n'`elem`) ss
 --glue ("{":"-":ss)  = ("{-"++c): glue rest	-- nested comment
@@ -100,7 +100,7 @@ classify s@(h:t)
     | isSpace h              = Space
     | all (=='-') s          = Comment
     | "--" `isPrefixOf` s
-      && any isSpace s       = Comment		-- not fully correct
+      && any isSpace s       = Comment          -- not fully correct
     | "{-" `isPrefixOf` s    = Comment
     | s `elem` keywords      = Keyword
     | s `elem` keyglyphs     = Keyglyph

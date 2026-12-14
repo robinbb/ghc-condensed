@@ -36,40 +36,40 @@ infixr 4 `andthen`
 
 
 orelse f1 f2 trst
-	= f1 trst
-	  `handle`
-	  ( \ _ -> f2 trst )
+        = f1 trst
+          `handle`
+          ( \ _ -> f2 trst )
 
 
 
 andthen f1 f2 trst
-	= f1 trst     /./
-	  subtrst f2
+        = f1 trst     /./
+          subtrst f2
 
 
 repeat_tac f trst
-	= f trst /./
-	  ( \ trst' -> subtrst (repeat_tac f) trst'
-	               `handle`
-	               ( \ _ -> reTurn trst ))
+        = f trst /./
+          ( \ trst' -> subtrst (repeat_tac f) trst'
+                       `handle`
+                       ( \ _ -> reTurn trst ))
 
 
 
 for' 0 _ trst = reTurn trst
 
 for' i f trst
-	= f trst                  /./
-	  subtrst (for' (i-1) f)
+        = f trst                  /./
+          subtrst (for' (i-1) f)
 
 
 
 subtrst f trst@(TreeSt (Tree _ trL _ _ _) _ _)
-	= subtrst' 0 (length trL) f trst
+        = subtrst' 0 (length trL) f trst
 
 
 subtrst' i j f trst
-	| i >= j    = reTurn trst
-	| otherwise = tree_down i trst   /./
+        | i >= j    = reTurn trst
+        | otherwise = tree_down i trst   /./
                       f                  /./
                       tree_up            /./
-		      subtrst' (i+1) j f
+                      subtrst' (i+1) j f

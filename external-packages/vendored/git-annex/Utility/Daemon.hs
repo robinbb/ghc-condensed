@@ -10,11 +10,11 @@
 
 module Utility.Daemon (
 #ifndef mingw32_HOST_OS
-	daemonize,
+        daemonize,
 #endif
-	foreground,
-	checkDaemon,
-	stopDaemon,
+        foreground,
+        checkDaemon,
+        stopDaemon,
 ) where
 
 import Data.String (fromString)
@@ -55,29 +55,29 @@ import System.Posix hiding (getEnv, getEnvironment)
  -}
 daemonize :: String -> [CommandParam] -> Maybe (IO Fd) -> Maybe OsPath -> Bool -> IO () -> IO ()
 daemonize cmd params openlogfd pidfile changedirectory a = do
-	maybe noop checkalreadyrunning pidfile
-	getEnv envvar >>= \case
-		Just s | s == cmd -> do
-			maybe noop lockPidFile pidfile 
-			a
-		_ -> do
-			nullfd <- openFdWithMode (toRawFilePath "/dev/null") ReadOnly Nothing defaultFileFlags 
-				(CloseOnExecFlag True)
-			redir nullfd stdInput
-			maybe noop (redirLog =<<) openlogfd
-			environ <- getEnvironment
-			_ <- createProcess $
-				(proc cmd (toCommand params))
-				{ env = Just (addEntry envvar cmd environ)
-				, create_group = True
-				, new_session = True
-				, cwd = if changedirectory then Just "/" else Nothing
-				}
-			return ()
+        maybe noop checkalreadyrunning pidfile
+        getEnv envvar >>= \case
+                Just s | s == cmd -> do
+                        maybe noop lockPidFile pidfile 
+                        a
+                _ -> do
+                        nullfd <- openFdWithMode (toRawFilePath "/dev/null") ReadOnly Nothing defaultFileFlags 
+                                (CloseOnExecFlag True)
+                        redir nullfd stdInput
+                        maybe noop (redirLog =<<) openlogfd
+                        environ <- getEnvironment
+                        _ <- createProcess $
+                                (proc cmd (toCommand params))
+                                { env = Just (addEntry envvar cmd environ)
+                                , create_group = True
+                                , new_session = True
+                                , cwd = if changedirectory then Just "/" else Nothing
+                                }
+                        return ()
   where
-	checkalreadyrunning f = maybe noop (const alreadyRunning) 
-		=<< checkDaemon f
-	envvar = "DAEMONIZED"
+        checkalreadyrunning f = maybe noop (const alreadyRunning) 
+                =<< checkDaemon f
+        envvar = "DAEMONIZED"
 #endif
 
 {- To run an action that is normally daemonized in the foreground. -}
@@ -88,16 +88,16 @@ foreground openlogfd pidfile a = do
 foreground :: Maybe OsPath -> IO () -> IO ()
 foreground pidfile a = do
 #endif
-	maybe noop lockPidFile pidfile
+        maybe noop lockPidFile pidfile
 #ifndef mingw32_HOST_OS
-	_ <- tryIO createSession
-	redirLog =<< openlogfd
+        _ <- tryIO createSession
+        redirLog =<< openlogfd
 #endif
-	a
+        a
 #ifndef mingw32_HOST_OS
-	exitImmediately ExitSuccess
+        exitImmediately ExitSuccess
 #else
-	exitWith ExitSuccess
+        exitWith ExitSuccess
 #endif
 
 {- Locks the pid file, with an exclusive, non-blocking lock,
@@ -109,31 +109,31 @@ foreground pidfile a = do
 lockPidFile :: OsPath -> IO ()
 lockPidFile pidfile = do
 #ifndef mingw32_HOST_OS
-	fd <- openFdWithMode (fromOsPath pidfile) ReadWrite (Just stdFileMode) defaultFileFlags
-		(CloseOnExecFlag False)
-	locked <- catchMaybeIO $ setLock fd (WriteLock, AbsoluteSeek, 0, 0)
-	fd' <- openFdWithMode (fromOsPath newfile) ReadWrite (Just stdFileMode)
-		(defaultFileFlags { trunc = True })
-		(CloseOnExecFlag True)
-	locked' <- catchMaybeIO $ setLock fd' (WriteLock, AbsoluteSeek, 0, 0)
-	case (locked, locked') of
-		(Nothing, _) -> alreadyRunning
-		(_, Nothing) -> alreadyRunning
-		_ -> do
-			_ <- fdWrite fd' =<< show <$> getPID
-			closeFd fd
-	renameFile newfile pidfile
+        fd <- openFdWithMode (fromOsPath pidfile) ReadWrite (Just stdFileMode) defaultFileFlags
+                (CloseOnExecFlag False)
+        locked <- catchMaybeIO $ setLock fd (WriteLock, AbsoluteSeek, 0, 0)
+        fd' <- openFdWithMode (fromOsPath newfile) ReadWrite (Just stdFileMode)
+                (defaultFileFlags { trunc = True })
+                (CloseOnExecFlag True)
+        locked' <- catchMaybeIO $ setLock fd' (WriteLock, AbsoluteSeek, 0, 0)
+        case (locked, locked') of
+                (Nothing, _) -> alreadyRunning
+                (_, Nothing) -> alreadyRunning
+                _ -> do
+                        _ <- fdWrite fd' =<< show <$> getPID
+                        closeFd fd
+        renameFile newfile pidfile
   where
-	newfile = pidfile <> literalOsPath ".new"
+        newfile = pidfile <> literalOsPath ".new"
 #else
-	{- Not atomic on Windows, oh well. -}
-	unlessM (isNothing <$> checkDaemon pidfile)
-		alreadyRunning
-	pid <- getPID
-	writeFileString pidfile (show pid)
-	lckfile <- winLockFile pid pidfile
-	writeFileString lckfile ""
-	void $ lockExclusive lckfile
+        {- Not atomic on Windows, oh well. -}
+        unlessM (isNothing <$> checkDaemon pidfile)
+                alreadyRunning
+        pid <- getPID
+        writeFileString pidfile (show pid)
+        lckfile <- winLockFile pid pidfile
+        writeFileString lckfile ""
+        void $ lockExclusive lckfile
 #endif
 
 alreadyRunning :: IO ()
@@ -147,51 +147,51 @@ checkDaemon :: OsPath -> IO (Maybe PID)
 #ifndef mingw32_HOST_OS
 checkDaemon pidfile = bracket setup cleanup go
   where
-	setup = catchMaybeIO $
-		openFdWithMode (fromOsPath pidfile) ReadOnly
-			(Just stdFileMode) 
-			defaultFileFlags
-			(CloseOnExecFlag True)
-	cleanup (Just fd) = closeFd fd
-	cleanup Nothing = return ()
-	go (Just fd) = catchDefaultIO Nothing $ do
-		locked <- getLock fd (ReadLock, AbsoluteSeek, 0, 0)
-		p <- readish <$> readFileString pidfile
-		return (check locked p)
-	go Nothing = return Nothing
+        setup = catchMaybeIO $
+                openFdWithMode (fromOsPath pidfile) ReadOnly
+                        (Just stdFileMode) 
+                        defaultFileFlags
+                        (CloseOnExecFlag True)
+        cleanup (Just fd) = closeFd fd
+        cleanup Nothing = return ()
+        go (Just fd) = catchDefaultIO Nothing $ do
+                locked <- getLock fd (ReadLock, AbsoluteSeek, 0, 0)
+                p <- readish <$> readFileString pidfile
+                return (check locked p)
+        go Nothing = return Nothing
 
-	check Nothing _ = Nothing
-	check _ Nothing = Nothing
-	check (Just (pid, _)) (Just pid')
-		| pid == pid' = Just pid
-		| otherwise = giveup $
-			"stale pid in " ++ fromOsPath pidfile ++ 
-			" (got " ++ show pid' ++ 
-			"; expected " ++ show pid ++ " )"
+        check Nothing _ = Nothing
+        check _ Nothing = Nothing
+        check (Just (pid, _)) (Just pid')
+                | pid == pid' = Just pid
+                | otherwise = giveup $
+                        "stale pid in " ++ fromOsPath pidfile ++ 
+                        " (got " ++ show pid' ++ 
+                        "; expected " ++ show pid ++ " )"
 #else
 checkDaemon pidfile = maybe (return Nothing) (check . readish)
-	=<< catchMaybeIO (readFileString pidfile)
+        =<< catchMaybeIO (readFileString pidfile)
   where
-	check Nothing = return Nothing
-	check (Just pid) = do
-		v <- lockShared =<< winLockFile pid pidfile
-		case v of
-			Just h -> do
-				dropLock h
-				return Nothing
-			Nothing -> return (Just pid)
+        check Nothing = return Nothing
+        check (Just pid) = do
+                v <- lockShared =<< winLockFile pid pidfile
+                case v of
+                        Just h -> do
+                                dropLock h
+                                return Nothing
+                        Nothing -> return (Just pid)
 #endif
 
 {- Stops the daemon, safely. -}
 stopDaemon :: OsPath -> IO ()
 stopDaemon pidfile = go =<< checkDaemon pidfile
   where
-	go Nothing = noop
-	go (Just pid) =
+        go Nothing = noop
+        go (Just pid) =
 #ifndef mingw32_HOST_OS
-		signalProcess sigTERM pid
+                signalProcess sigTERM pid
 #else
-		terminateProcessById pid
+                terminateProcessById pid
 #endif
 
 {- Windows locks a lock file that corresponds with the pid of the process.
@@ -201,12 +201,12 @@ stopDaemon pidfile = go =<< checkDaemon pidfile
 #ifdef mingw32_HOST_OS
 winLockFile :: PID -> OsPath -> IO OsPath
 winLockFile pid pidfile = do
-	cleanstale
-	return $ prefix <> toOsPath (show pid) <> suffix
+        cleanstale
+        return $ prefix <> toOsPath (show pid) <> suffix
   where
-	prefix = pidfile <> literalOsPath "."
-	suffix = literalOsPath ".lck"
-	cleanstale = mapM_ (void . tryIO . removeFile) =<<
-		(filter iswinlockfile <$> dirContents (parentDir pidfile))
-	iswinlockfile f = suffix `OS.isSuffixOf` f && prefix `OS.isPrefixOf` f
+        prefix = pidfile <> literalOsPath "."
+        suffix = literalOsPath ".lck"
+        cleanstale = mapM_ (void . tryIO . removeFile) =<<
+                (filter iswinlockfile <$> dirContents (parentDir pidfile))
+        iswinlockfile f = suffix `OS.isSuffixOf` f && prefix `OS.isPrefixOf` f
 #endif

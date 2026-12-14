@@ -6,12 +6,12 @@
  -}
 
 module Types.Group (
-	Group(..),
-	fromGroup,
-	toGroup,
-	GroupMap(..),
-	emptyGroupMap,
-	groupUUIDs
+        Group(..),
+        fromGroup,
+        toGroup,
+        GroupMap(..),
+        emptyGroupMap,
+        groupUUIDs
 ) where
 
 import Data.Function ((.))
@@ -31,7 +31,7 @@ import qualified Data.ByteString as BS
 import Data.Maybe
 
 newtype Group = Group BS.ByteString
-	deriving (Eq, Ord, Show, Read)
+        deriving (Eq, Ord, Show, Read)
 
 fromGroup :: Group -> String
 fromGroup (Group g) = decodeBS g
@@ -40,10 +40,10 @@ toGroup :: String -> Group
 toGroup = Group . encodeBS
 
 data GroupMap = GroupMap
-	{ groupsByUUID :: M.Map UUID (S.Set Group)
-	, uuidsByGroup :: M.Map Group (S.Set UUID)
-	, balancedPickerByGroup :: M.Map Group BalancedPicker
-	}
+        { groupsByUUID :: M.Map UUID (S.Set Group)
+        , uuidsByGroup :: M.Map Group (S.Set UUID)
+        , balancedPickerByGroup :: M.Map Group BalancedPicker
+        }
 
 emptyGroupMap :: GroupMap
 emptyGroupMap = GroupMap M.empty M.empty M.empty

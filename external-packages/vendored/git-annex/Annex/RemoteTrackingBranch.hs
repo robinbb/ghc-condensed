@@ -6,14 +6,14 @@
  -}
 
 module Annex.RemoteTrackingBranch
-	( RemoteTrackingBranch
-	, mkRemoteTrackingBranch
-	, fromRemoteTrackingBranch
-	, setRemoteTrackingBranch
-	, makeRemoteTrackingBranchMergeCommit
-	, makeRemoteTrackingBranchMergeCommit'
-	, getRemoteTrackingBranchImportHistory
-	) where
+        ( RemoteTrackingBranch
+        , mkRemoteTrackingBranch
+        , fromRemoteTrackingBranch
+        , setRemoteTrackingBranch
+        , makeRemoteTrackingBranchMergeCommit
+        , makeRemoteTrackingBranchMergeCommit'
+        , getRemoteTrackingBranchImportHistory
+        ) where
 
 import Prelude (fromInteger)
 
@@ -34,19 +34,19 @@ import qualified Types.Remote as Remote
 import qualified Data.Set as S
 
 newtype RemoteTrackingBranch = RemoteTrackingBranch
-	{ fromRemoteTrackingBranch :: Ref }
-	deriving (Show, Eq)
+        { fromRemoteTrackingBranch :: Ref }
+        deriving (Show, Eq)
 
 {- Makes a remote tracking branch corresponding to a local branch. 
  - Note that the local branch does not need to exist yet. -}
 mkRemoteTrackingBranch :: Remote -> Branch -> RemoteTrackingBranch
 mkRemoteTrackingBranch remote ref = RemoteTrackingBranch $
-	Git.Ref.underBase ("refs/remotes/" ++ Remote.name remote) ref
+        Git.Ref.underBase ("refs/remotes/" ++ Remote.name remote) ref
 
 {- Set remote tracking branch to point to a commit. -}
 setRemoteTrackingBranch :: RemoteTrackingBranch -> Sha -> Annex ()
 setRemoteTrackingBranch tb commit = 
-	inRepo $ Git.Branch.update' (fromRemoteTrackingBranch tb) commit
+        inRepo $ Git.Branch.update' (fromRemoteTrackingBranch tb) commit
 
 {- Makes a merge commit that preserves the import history of the
  - RemoteTrackingBranch, while grafting new git history into it.
@@ -61,43 +61,43 @@ setRemoteTrackingBranch tb commit =
  -}
 makeRemoteTrackingBranchMergeCommit :: RemoteTrackingBranch -> Sha -> Annex Sha
 makeRemoteTrackingBranchMergeCommit tb commitsha =
-	-- Check if the tracking branch exists.
-	inRepo (Git.Ref.sha (fromRemoteTrackingBranch tb)) >>= \case
-		Nothing -> return commitsha
-		Just _ -> inRepo (getHistoryToDepth 1 (fromRemoteTrackingBranch tb)) >>= \case
-			Nothing -> return commitsha
-			Just (History hc _) -> case historyCommitParents hc of
-				[_, importhistory] -> do
-					treesha <- maybe
-						(giveup $ "Unable to cat commit " ++ fromRef commitsha)
-						commitTree
-						<$> catCommit commitsha
-					makeRemoteTrackingBranchMergeCommit' commitsha importhistory treesha
-				-- Earlier versions of git-annex did not
-				-- make the merge commit, or perhaps
-				-- something else changed where the
-				-- tracking branch pointed.
-				_ -> return commitsha
+        -- Check if the tracking branch exists.
+        inRepo (Git.Ref.sha (fromRemoteTrackingBranch tb)) >>= \case
+                Nothing -> return commitsha
+                Just _ -> inRepo (getHistoryToDepth 1 (fromRemoteTrackingBranch tb)) >>= \case
+                        Nothing -> return commitsha
+                        Just (History hc _) -> case historyCommitParents hc of
+                                [_, importhistory] -> do
+                                        treesha <- maybe
+                                                (giveup $ "Unable to cat commit " ++ fromRef commitsha)
+                                                commitTree
+                                                <$> catCommit commitsha
+                                        makeRemoteTrackingBranchMergeCommit' commitsha importhistory treesha
+                                -- Earlier versions of git-annex did not
+                                -- make the merge commit, or perhaps
+                                -- something else changed where the
+                                -- tracking branch pointed.
+                                _ -> return commitsha
 
 makeRemoteTrackingBranchMergeCommit' :: Sha -> Sha -> Sha -> Annex Sha
 makeRemoteTrackingBranchMergeCommit' commitsha importedhistory treesha = do
-	cmode <- annexCommitMode <$> Annex.getGitConfig
-	inRepo $ Git.Branch.commitTree
-			cmode
-			["remote tracking branch"]
-			[commitsha, importedhistory]
-			treesha
+        cmode <- annexCommitMode <$> Annex.getGitConfig
+        inRepo $ Git.Branch.commitTree
+                        cmode
+                        ["remote tracking branch"]
+                        [commitsha, importedhistory]
+                        treesha
 
 {- When makeRemoteTrackingBranchMergeCommit was used, this finds the
  - import history, starting from the second parent of the merge commit.
  -}
 getRemoteTrackingBranchImportHistory :: History HistoryCommit -> Maybe (History HistoryCommit)
 getRemoteTrackingBranchImportHistory (History hc s) = 
-	case historyCommitParents hc of
-		[_, importhistory] -> go importhistory (S.toList s)
-		_ -> Nothing
+        case historyCommitParents hc of
+                [_, importhistory] -> go importhistory (S.toList s)
+                _ -> Nothing
   where
-	go _ [] = Nothing
-	go i (h@(History hc' _):hs)
-		| historyCommit hc' == i = Just h
-		| otherwise = go i hs
+        go _ [] = Nothing
+        go i (h@(History hc' _):hs)
+                | historyCommit hc' == i = Just h
+                | otherwise = go i hs

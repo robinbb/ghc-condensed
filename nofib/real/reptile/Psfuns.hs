@@ -21,14 +21,14 @@ concrep x y = concat (take x (repeat y))
 pos8head :: [[Int]] -> [Char]
 pos8head coords =  header ++ pamcat (map newf [1 .. 8]) coords
                    where
-		   header = "%!PS-Adobe-1.0\n0.75 setlinewidth\n" ++
-			    "/print0\n{\n} def\n"
-		   topos [x1,y1,x2,y2] = show x1++" "++show y1++" moveto\n"++
-				         show x2++" "++show y2++" lineto\n"
-		   topos _ = error "topos: unexpected argument"
-		   pamcat (f:fs) a = f a ++ pamcat fs a
-		   pamcat [] _ = []
-		   fpat h f coords = h ++
+                   header = "%!PS-Adobe-1.0\n0.75 setlinewidth\n" ++
+                            "/print0\n{\n} def\n"
+                   topos [x1,y1,x2,y2] = show x1++" "++show y1++" moveto\n"++
+                                         show x2++" "++show y2++" lineto\n"
+                   topos _ = error "topos: unexpected argument"
+                   pamcat (f:fs) a = f a ++ pamcat fs a
+                   pamcat [] _ = []
+                   fpat h f coords = h ++
                                      (concat . map topos . f) coords ++
                                      "stroke} def\n"
                    newf n = fpat ("/print" ++ show n ++ "\n{") (orient psmax n)
@@ -48,10 +48,10 @@ lf list = rowline ++ concat (map sq list)
 --CR this shouldn't be here :-)
 tile4 :: [Int] -> [Char]
 tile4 [n1,n2,n3,n4] = introline ++
-		      concrep 4 (posrow n1 n2 ++ posrow n3 n4) ++
+                      concrep 4 (posrow n1 n2 ++ posrow n3 n4) ++
                       "\nshowpage\n"
-		      where
-		      posrow i j = rowline ++ concrep 4 (sq i ++ sq j)
+                      where
+                      posrow i j = rowline ++ concrep 4 (sq i ++ sq j)
 tile4 _ = error "tile4: unexpected argument"
 
 -- 36 is the size of the postscript square

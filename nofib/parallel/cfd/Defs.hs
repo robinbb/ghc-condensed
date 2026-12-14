@@ -30,7 +30,7 @@ type Node_Lists = (My_Array Int P_Node, My_Array Int V_Node)
 type P_Node = ([(Elem,Int)],Bool)
 
 type V_Node =
-	([(Elem,Int)],((Frac_type,Frac_type),(Bool,(Bool,Bool))))
+        ([(Elem,Int)],((Frac_type,Frac_type),(Bool,(Bool,Bool))))
 
 type Triple_F = (Frac_type,Frac_type,Frac_type)
 
@@ -55,8 +55,8 @@ list_inner_prod x y = sum (zipWith (*) x y)
 -----------------------------------------------------------
 
 add_p
-	:: (My_Array Int Frac_type) -> (My_Array Int Frac_type)
-	-> (My_Array Int Frac_type)
+        :: (My_Array Int Frac_type) -> (My_Array Int Frac_type)
+        -> (My_Array Int Frac_type)
 add_p = arr_merg (+)
 
 -----------------------------------------------------------
@@ -65,15 +65,15 @@ add_p = arr_merg (+)
 -----------------------------------------------------------
 
 add_u
-	:: (My_Array Int (Frac_type,Frac_type))
-	-> (My_Array Int (Frac_type,Frac_type))
-	-> (My_Array Int (Frac_type,Frac_type))
+        :: (My_Array Int (Frac_type,Frac_type))
+        -> (My_Array Int (Frac_type,Frac_type))
+        -> (My_Array Int (Frac_type,Frac_type))
 add_u = arr_merg (\(x,y) (u,v)->(x+u,y+v))
 
 assemble :: (Normal a, Normal d) => ([a] -> c -> d) -> (b -> a) -> S_array ([b], c) -> S_array d
 
 assemble fn fe =
-	s_amap ( \(asb,rest)->
-	let l = map fe asb in
-	  (normal l) `par` (fn l rest))		-- FOR PARALLEL VERSION
-	
+        s_amap ( \(asb,rest)->
+        let l = map fe asb in
+          (normal l) `par` (fn l rest))         -- FOR PARALLEL VERSION
+        

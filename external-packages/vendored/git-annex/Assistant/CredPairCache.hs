@@ -8,9 +8,9 @@
 {-# LANGUAGE BangPatterns #-}
 
 module Assistant.CredPairCache (
-	cacheCred,
-	getCachedCred,
-	expireCachedCred,
+        cacheCred,
+        getCachedCred,
+        expireCachedCred,
 ) where
 
 import Data.Function (($))
@@ -31,25 +31,25 @@ import Control.Concurrent
  -}
 cacheCred :: CredPair -> SecondsDelay -> Assistant ()
 cacheCred (login, password) expireafter = do
-	cache <- getAssistant credPairCache
-	liftIO $ do
-		changeStrict cache $ M.insert login password
-		void $ forkIO $ do
-			threadDelaySeconds expireafter
-			changeStrict cache $ M.delete login
+        cache <- getAssistant credPairCache
+        liftIO $ do
+                changeStrict cache $ M.insert login password
+                void $ forkIO $ do
+                        threadDelaySeconds expireafter
+                        changeStrict cache $ M.delete login
 
 getCachedCred :: Login -> Assistant (Maybe Password)
 getCachedCred login = do
-	cache <- getAssistant credPairCache
-	liftIO $ M.lookup login <$> readMVar cache
+        cache <- getAssistant credPairCache
+        liftIO $ M.lookup login <$> readMVar cache
 
 expireCachedCred :: Login -> Assistant ()
 expireCachedCred login = do
-	cache <- getAssistant credPairCache
-	liftIO $ changeStrict cache $ M.delete login
+        cache <- getAssistant credPairCache
+        liftIO $ changeStrict cache $ M.delete login
 
 {- Update map strictly to avoid keeping references to old creds in memory. -}
 changeStrict :: CredPairCache -> (M.Map Login Password -> M.Map Login Password) -> IO ()
 changeStrict cache a = modifyMVar_ cache $ \m -> do
-	let !m' = a m
-	return m'
+        let !m' = a m
+        return m'

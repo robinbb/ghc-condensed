@@ -256,7 +256,7 @@ tokens :-
 -- StringLiteral = '"' ( {String Chars1} | '\' {Printable} )* '"'
 --                | '' ( {String Chars2} | '\' {Printable} )* ''
 <reg,divide>  $dq (@stringCharsDoubleQuote *) $dq
-            | $sq (@stringCharsSingleQuote *) $sq		{ adapt (mkString stringToken) }
+            | $sq (@stringCharsSingleQuote *) $sq               { adapt (mkString stringToken) }
 
 -- HexIntegerLiteral = '0x' {Hex Digit}+
 <reg,divide> ("0x"|"0X") $hex_digit+ { adapt (mkString hexIntegerToken) }
@@ -267,7 +267,7 @@ tokens :-
 -- RegExp         = '/' ({RegExp Chars} | '\' {Non Terminator})+ '/' ( 'g' | 'i' | 'm' )*
 
 <reg> "/"
-		("\" $regNonTerminator | @regCharClass | $RegExpFirstChar)
+                ("\" $regNonTerminator | @regCharClass | $RegExpFirstChar)
 		("\" $regNonTerminator | @regCharClass | $RegExpChars)* "/" ("g"|"i"|"m")* { adapt (mkString regExToken) }
 
 

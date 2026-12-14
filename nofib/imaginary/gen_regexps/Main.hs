@@ -35,23 +35,23 @@ main = replicateM_ 500 $ do
 numchars :: [String] -> Int
 numchars l = sum $ map length l
 
-expand []	= [""]
-expand ('<':x)	= numericRule x
-expand ('[':x)	= alphabeticRule x
-expand x	= constantRule x
+expand []       = [""]
+expand ('<':x)  = numericRule x
+expand ('[':x)  = alphabeticRule x
+expand x        = constantRule x
 
 constantRule (c:rest) = [ c:z | z <- expand rest ]
 constantRule _ = error "constantRule: unexpected argument"
 
 alphabeticRule (a:'-':b:']':rest)
-  | a <= b  	= [c:z | c <- [a..b],	      z <- expand rest]
-  | otherwise	= [c:z | c <- reverse [b..a], z <- expand rest]
+  | a <= b      = [c:z | c <- [a..b],         z <- expand rest]
+  | otherwise   = [c:z | c <- reverse [b..a], z <- expand rest]
 alphabeticRule _ = error "alphabeticRule: unexpected argument"
 
 numericRule x
   = [ pad (show i) ++ z
-	| i <- if u < v then [u..v] else [u,u-1..v]
-	, z <- expand s ]
+        | i <- if u < v then [u..v] else [u,u-1..v]
+        , z <- expand s ]
   where
     (p, q) = case span (/= '-') x of { (p,_:q) -> (p, q); _ -> error "alphabeticRule: unexpected value" }
     (r, s) = case span (/= '>') q of { (r,_:s) -> (r, s); _ -> error "alphabeticRule: unexpected value" }

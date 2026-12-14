@@ -15,39 +15,39 @@ Test for monadic Happy Parsers, Simon Marlow 1996.
 > %lexer { lexer } { TokenEOF }
 
 > %token
->	let		{ TokenLet }
->	in		{ TokenIn }
->	int		{ TokenInt $$ }
->	var		{ TokenVar $$ }
->	'='		{ TokenEq }
->	'+'		{ TokenPlus }
->	'-'		{ TokenMinus }
->	'*'		{ TokenTimes }
->	'/'		{ TokenDiv }
->	'('		{ TokenOB }
->	')'		{ TokenCB }
+>       let             { TokenLet }
+>       in              { TokenIn }
+>       int             { TokenInt $$ }
+>       var             { TokenVar $$ }
+>       '='             { TokenEq }
+>       '+'             { TokenPlus }
+>       '-'             { TokenMinus }
+>       '*'             { TokenTimes }
+>       '/'             { TokenDiv }
+>       '('             { TokenOB }
+>       ')'             { TokenCB }
 
 > %%
 
 > Exp :: {Exp}
->     : let var '=' Exp in Exp	{% \s l -> return (ParseOk (Let l $2 $4 $6)) }
->     | Exp1			{ Exp1 $1 }
+>     : let var '=' Exp in Exp  {% \s l -> return (ParseOk (Let l $2 $4 $6)) }
+>     | Exp1                    { Exp1 $1 }
 >
 > Exp1 :: {Exp1}
->      : Exp1 '+' Term		{ Plus $1 $3 }
->      | Exp1 '-' Term		{ Minus $1 $3 }
->      | Term			{ Term $1 }
+>      : Exp1 '+' Term          { Plus $1 $3 }
+>      | Exp1 '-' Term          { Minus $1 $3 }
+>      | Term                   { Term $1 }
 >
 > Term :: {Term}
->      : Term '*' Factor	{ Times $1 $3 }
->      | Term '/' Factor	{ Div $1 $3 }
->      | Factor			{ Factor $1 }
+>      : Term '*' Factor        { Times $1 $3 }
+>      | Term '/' Factor        { Div $1 $3 }
+>      | Factor                 { Factor $1 }
 >
 
 > Factor :: {Factor}
->        : int			{ Int $1 }
-> 	 | var			{ Var $1 }
-> 	 | '(' Exp ')'		{ Brack $2 }
+>        : int                  { Int $1 }
+>        | var                  { Var $1 }
+>        | '(' Exp ')'          { Brack $2 }
 
 > {
 
@@ -59,8 +59,8 @@ The monad serves three purposes:
 	* it deals with success/failure.
 
 > data ParseResult a
->	= ParseOk a
->	| ParseFail String
+>       = ParseOk a
+>       | ParseFail String
 
 > type P m a = String -> Int -> m (ParseResult a)
 
@@ -87,44 +87,44 @@ Now we declare the datastructure that we are parsing.
 The datastructure for the tokens...
 
 > data Token
->	= TokenLet
->	| TokenIn
->	| TokenInt Int
->	| TokenVar String
->	| TokenEq
->	| TokenPlus
->	| TokenMinus
->	| TokenTimes
->	| TokenDiv
->	| TokenOB
->	| TokenCB
->	| TokenEOF
+>       = TokenLet
+>       | TokenIn
+>       | TokenInt Int
+>       | TokenVar String
+>       | TokenEq
+>       | TokenPlus
+>       | TokenMinus
+>       | TokenTimes
+>       | TokenDiv
+>       | TokenOB
+>       | TokenCB
+>       | TokenEOF
 
 .. and a simple lexer that returns this datastructure.
 
 > lexer :: Monad m => (Token -> P m a) -> P m a
 > lexer cont s = case s of
-> 	[] -> cont TokenEOF []
->  	('\n':cs) -> \line -> lexer cont cs (line+1)
-> 	(c:cs)
+>       [] -> cont TokenEOF []
+>       ('\n':cs) -> \line -> lexer cont cs (line+1)
+>       (c:cs)
 >               | isSpace c -> lexer cont cs
 >               | isAlpha c -> lexVar (c:cs)
 >               | isDigit c -> lexNum (c:cs)
-> 	('=':cs) -> cont TokenEq cs
-> 	('+':cs) -> cont TokenPlus cs
-> 	('-':cs) -> cont TokenMinus cs
-> 	('*':cs) -> cont TokenTimes cs
-> 	('/':cs) -> cont TokenDiv cs
-> 	('(':cs) -> cont TokenOB cs
-> 	(')':cs) -> cont TokenCB cs
+>       ('=':cs) -> cont TokenEq cs
+>       ('+':cs) -> cont TokenPlus cs
+>       ('-':cs) -> cont TokenMinus cs
+>       ('*':cs) -> cont TokenTimes cs
+>       ('/':cs) -> cont TokenDiv cs
+>       ('(':cs) -> cont TokenOB cs
+>       (')':cs) -> cont TokenCB cs
 >  where
-> 	lexNum cs = cont (TokenInt (read num)) rest
-> 		where (num,rest) = span isDigit cs
-> 	lexVar cs =
->    	    case span isAlpha cs of
-> 		("let",rest) -> cont TokenLet rest
-> 		("in",rest)  -> cont TokenIn rest
-> 		(var,rest)   -> cont (TokenVar var) rest
+>       lexNum cs = cont (TokenInt (read num)) rest
+>               where (num,rest) = span isDigit cs
+>       lexVar cs =
+>           case span isAlpha cs of
+>               ("let",rest) -> cont TokenLet rest
+>               ("in",rest)  -> cont TokenIn rest
+>               (var,rest)   -> cont (TokenVar var) rest
 
 > runCalc :: Monad m => String -> m Exp
 > runCalc s =
@@ -147,7 +147,7 @@ the same type as the top-level parse function.
 
 > happyError :: P m a
 > happyError = \s i -> error (
->	"Parse error in line " ++ show (i::Int) ++ "\n")
+>       "Parse error in line " ++ show (i::Int) ++ "\n")
 
 -----------------------------------------------------------------------------
 

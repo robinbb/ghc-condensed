@@ -9,127 +9,127 @@
 {-# LANGUAGE CPP #-}
 
 module Annex.Locations (
-	GitLocationMaker(..),
-	standardGitLocationMaker,
-	repoGitLocationMaker,
-	keyFile,
-	fileKey,
-	keyPaths,
-	keyPath,
-	annexDir,
-	objectDir,
-	gitAnnexLocation,
-	gitAnnexLocation',
-	gitAnnexLocationDepth,
-	gitAnnexLink,
-	gitAnnexLinkCanonical,
-	gitAnnexContentLock,
-	gitAnnexContentRetentionTimestamp,
-	gitAnnexContentRetentionTimestampLock,
-	gitAnnexContentLockLock,
-	gitAnnexInodeSentinal,
-	gitAnnexInodeSentinalCache,
-	annexLocationsBare,
-	annexLocationsNonBare,
-	annexLocation,
-	exportAnnexObjectLocation,
-	gitAnnexDir,
-	gitAnnexObjectDir,
-	gitAnnexTmpOtherDir,
-	gitAnnexTmpOtherLock,
-	gitAnnexTmpOtherDirOld,
-	gitAnnexTmpWatcherDir,
-	gitAnnexTmpObjectDir,
-	gitAnnexTmpObjectLocation,
-	gitAnnexTmpWorkDir,
-	gitAnnexBadDir,
-	gitAnnexBadLocation,
-	gitAnnexUnusedLog,
-	gitAnnexFsckDbUUIDDir,
-	gitAnnexKeysDbDir,
-	gitAnnexKeysDbLock,
-	gitAnnexFsckStateDir,
-	gitAnnexFsckStateFile,
-	gitAnnexFsckDbDir,
-	gitAnnexFsckDbDirOld,
-	gitAnnexFsckDbLock,
-	gitAnnexFsckResultsLog,
-	gitAnnexUpgradeLog,
-	gitAnnexUpgradeLock,
-	gitAnnexSmudgeLog,
-	gitAnnexSmudgeLock,
-	gitAnnexRestageLog,
-	gitAnnexRestageLogOld,
-	gitAnnexRestageLock,
-	gitAnnexVerifiedRemoteLog,
-	gitAnnexVerifiedRemoteLock,
-	gitAnnexVerifyingRemoteLog,
-	gitAnnexVerifyingRemoteLock,
-	gitAnnexAdjustedBranchUpdateLog,
-	gitAnnexAdjustedBranchUpdateLock,
-	gitAnnexMigrateLog,
-	gitAnnexMigrateLock,
-	gitAnnexMigrationsLog,
-	gitAnnexMigrationsLock,
-	gitAnnexMoveLog,
-	gitAnnexMoveLock,
-	gitAnnexExportDir,
-	gitAnnexExportUUIDDir,
-	gitAnnexExportDbDir,
-	gitAnnexExportLock,
-	gitAnnexExportUpdateLock,
-	gitAnnexExportExcludeLog,
-	gitAnnexImportDir,
-	gitAnnexImportLog,
-	gitAnnexContentIdentifierDbDir,
-	gitAnnexContentIdentifierLock,
-	gitAnnexImportFeedDbDir,
-	gitAnnexImportFeedDbLock,
-	gitAnnexRepoSizeDbDir,
-	gitAnnexRepoSizeDbLock,
-	gitAnnexRepoSizeLiveDir,
-	gitAnnexScheduleState,
-	gitAnnexTransferDir,
-	gitAnnexTransferDirectionDir,
-	gitAnnexTransferUUIDDirectionDir,
-	gitAnnexFailedTransferDir,
-	gitAnnexFailedTransferFile,
-	gitAnnexCredsDir,
-	gitAnnexWebCertificate,
-	gitAnnexWebPrivKey,
-	gitAnnexFeedStateDir,
-	gitAnnexFeedState,
-	gitAnnexMergeDir,
-	gitAnnexJournalDir,
-	gitAnnexPrivateJournalDir,
-	gitAnnexJournalLock,
-	gitAnnexGitQueueLock,
-	gitAnnexIndex,
-	gitAnnexPrivateIndex,
-	gitAnnexIndexStatus,
-	gitAnnexViewIndex,
-	gitAnnexViewLog,
-	gitAnnexMergedRefs,
-	gitAnnexIgnoredRefs,
-	gitAnnexPidFile,
-	gitAnnexPidLockFile,
-	gitAnnexDaemonStatusFile,
-	gitAnnexDaemonLogFile,
-	gitAnnexFuzzTestLogFile,
-	gitAnnexHtmlShim,
-	gitAnnexUrlFile,
-	gitAnnexTmpCfgFile,
-	gitAnnexSshDir,
-	gitAnnexP2PDir,
-	gitAnnexRemoteLockFile,
-	gitAnnexRemoteStateFile,
-	gitAnnexAssistantDefaultDir,
-	gitAnnexSimDir,
-	HashLevels(..),
-	hashDirMixed,
-	hashDirLower,
-	preSanitizeKeyName,
-	reSanitizeKeyName,
+        GitLocationMaker(..),
+        standardGitLocationMaker,
+        repoGitLocationMaker,
+        keyFile,
+        fileKey,
+        keyPaths,
+        keyPath,
+        annexDir,
+        objectDir,
+        gitAnnexLocation,
+        gitAnnexLocation',
+        gitAnnexLocationDepth,
+        gitAnnexLink,
+        gitAnnexLinkCanonical,
+        gitAnnexContentLock,
+        gitAnnexContentRetentionTimestamp,
+        gitAnnexContentRetentionTimestampLock,
+        gitAnnexContentLockLock,
+        gitAnnexInodeSentinal,
+        gitAnnexInodeSentinalCache,
+        annexLocationsBare,
+        annexLocationsNonBare,
+        annexLocation,
+        exportAnnexObjectLocation,
+        gitAnnexDir,
+        gitAnnexObjectDir,
+        gitAnnexTmpOtherDir,
+        gitAnnexTmpOtherLock,
+        gitAnnexTmpOtherDirOld,
+        gitAnnexTmpWatcherDir,
+        gitAnnexTmpObjectDir,
+        gitAnnexTmpObjectLocation,
+        gitAnnexTmpWorkDir,
+        gitAnnexBadDir,
+        gitAnnexBadLocation,
+        gitAnnexUnusedLog,
+        gitAnnexFsckDbUUIDDir,
+        gitAnnexKeysDbDir,
+        gitAnnexKeysDbLock,
+        gitAnnexFsckStateDir,
+        gitAnnexFsckStateFile,
+        gitAnnexFsckDbDir,
+        gitAnnexFsckDbDirOld,
+        gitAnnexFsckDbLock,
+        gitAnnexFsckResultsLog,
+        gitAnnexUpgradeLog,
+        gitAnnexUpgradeLock,
+        gitAnnexSmudgeLog,
+        gitAnnexSmudgeLock,
+        gitAnnexRestageLog,
+        gitAnnexRestageLogOld,
+        gitAnnexRestageLock,
+        gitAnnexVerifiedRemoteLog,
+        gitAnnexVerifiedRemoteLock,
+        gitAnnexVerifyingRemoteLog,
+        gitAnnexVerifyingRemoteLock,
+        gitAnnexAdjustedBranchUpdateLog,
+        gitAnnexAdjustedBranchUpdateLock,
+        gitAnnexMigrateLog,
+        gitAnnexMigrateLock,
+        gitAnnexMigrationsLog,
+        gitAnnexMigrationsLock,
+        gitAnnexMoveLog,
+        gitAnnexMoveLock,
+        gitAnnexExportDir,
+        gitAnnexExportUUIDDir,
+        gitAnnexExportDbDir,
+        gitAnnexExportLock,
+        gitAnnexExportUpdateLock,
+        gitAnnexExportExcludeLog,
+        gitAnnexImportDir,
+        gitAnnexImportLog,
+        gitAnnexContentIdentifierDbDir,
+        gitAnnexContentIdentifierLock,
+        gitAnnexImportFeedDbDir,
+        gitAnnexImportFeedDbLock,
+        gitAnnexRepoSizeDbDir,
+        gitAnnexRepoSizeDbLock,
+        gitAnnexRepoSizeLiveDir,
+        gitAnnexScheduleState,
+        gitAnnexTransferDir,
+        gitAnnexTransferDirectionDir,
+        gitAnnexTransferUUIDDirectionDir,
+        gitAnnexFailedTransferDir,
+        gitAnnexFailedTransferFile,
+        gitAnnexCredsDir,
+        gitAnnexWebCertificate,
+        gitAnnexWebPrivKey,
+        gitAnnexFeedStateDir,
+        gitAnnexFeedState,
+        gitAnnexMergeDir,
+        gitAnnexJournalDir,
+        gitAnnexPrivateJournalDir,
+        gitAnnexJournalLock,
+        gitAnnexGitQueueLock,
+        gitAnnexIndex,
+        gitAnnexPrivateIndex,
+        gitAnnexIndexStatus,
+        gitAnnexViewIndex,
+        gitAnnexViewLog,
+        gitAnnexMergedRefs,
+        gitAnnexIgnoredRefs,
+        gitAnnexPidFile,
+        gitAnnexPidLockFile,
+        gitAnnexDaemonStatusFile,
+        gitAnnexDaemonLogFile,
+        gitAnnexFuzzTestLogFile,
+        gitAnnexHtmlShim,
+        gitAnnexUrlFile,
+        gitAnnexTmpCfgFile,
+        gitAnnexSshDir,
+        gitAnnexP2PDir,
+        gitAnnexRemoteLockFile,
+        gitAnnexRemoteStateFile,
+        gitAnnexAssistantDefaultDir,
+        gitAnnexSimDir,
+        HashLevels(..),
+        hashDirMixed,
+        hashDirLower,
+        preSanitizeKeyName,
+        reSanitizeKeyName,
 ) where
 
 import Data.String (fromString)
@@ -181,8 +181,8 @@ standardGitLocationMaker = GitLocationMaker id
 
 repoGitLocationMaker :: Git.Repo -> GitLocationMaker
 repoGitLocationMaker r = case Git.mainWorkTreePath r of
-	Nothing -> standardGitLocationMaker
-	Just p -> GitLocationMaker (p </>)
+        Nothing -> standardGitLocationMaker
+        Just p -> GitLocationMaker (p </>)
 
 {- Conventions:
  -
@@ -201,13 +201,13 @@ repoGitLocationMaker r = case Git.mainWorkTreePath r of
  - directory -}
 annexDir :: GitLocationMaker -> OsPath
 annexDir (GitLocationMaker glm) = addTrailingPathSeparator $
-	glm $ literalOsPath "annex"
+        glm $ literalOsPath "annex"
 
 {- The directory git annex uses for locally available object content,
  - relative to the .git directory -}
 objectDir :: GitLocationMaker -> OsPath
 objectDir glm = addTrailingPathSeparator $
-	annexDir glm </> literalOsPath "objects"
+        annexDir glm </> literalOsPath "objects"
 
 {- Annexed file's possible locations relative to the .git directory
  - in a non-bare repository.
@@ -217,31 +217,31 @@ objectDir glm = addTrailingPathSeparator $
  - filesystem setting changed, so still need to check both. -}
 annexLocationsNonBare :: GitLocationMaker -> GitConfig -> Key -> [OsPath]
 annexLocationsNonBare glm config key = 
-	map (annexLocation glm config key) [hashDirMixed, hashDirLower]
+        map (annexLocation glm config key) [hashDirMixed, hashDirLower]
 
 {- Annexed file's possible locations relative to a bare repository. -}
 annexLocationsBare :: GitLocationMaker -> GitConfig -> Key -> [OsPath]
 annexLocationsBare glm config key = 
-	map (annexLocation glm config key) [hashDirLower, hashDirMixed]
+        map (annexLocation glm config key) [hashDirLower, hashDirMixed]
 
 annexLocation :: GitLocationMaker -> GitConfig -> Key -> (HashLevels -> Hasher) -> OsPath
 annexLocation glm config key hasher = 
-	objectDir glm </> keyPath key (hasher $ objectHashLevels config)
+        objectDir glm </> keyPath key (hasher $ objectHashLevels config)
 
 {- For exportree remotes with annexobjects=true, objects are stored
  - in this location as well as in the exported tree. -}
 exportAnnexObjectLocation :: GitConfig -> Key -> ExportLocation
 exportAnnexObjectLocation gc k =
-	mkExportLocation $
-		literalOsPath ".git" 
-			</> annexLocation standardGitLocationMaker gc k hashDirLower
+        mkExportLocation $
+                literalOsPath ".git" 
+                        </> annexLocation standardGitLocationMaker gc k hashDirLower
 
 {- Number of subdirectories from the gitAnnexObjectDir
  - to the gitAnnexLocation. -}
 gitAnnexLocationDepth :: GitConfig -> Int
 gitAnnexLocationDepth config = hashlevels + 1
   where
-	HashLevels hashlevels = objectHashLevels config
+        HashLevels hashlevels = objectHashLevels config
 
 {- Annexed object's location in a repository.
  -
@@ -256,88 +256,88 @@ gitAnnexLocation = gitAnnexLocation' doesPathExist
 
 gitAnnexLocation' :: (OsPath -> IO Bool) -> Key -> Git.Repo -> GitConfig -> IO OsPath
 gitAnnexLocation' checker key r config = 
-	gitAnnexLocation'' key glm r config
-		(annexCrippledFileSystem config)
-		(coreSymlinks config)
-		checker
-		(Git.localGitDir r)
+        gitAnnexLocation'' key glm r config
+                (annexCrippledFileSystem config)
+                (coreSymlinks config)
+                checker
+                (Git.localGitDir r)
   where
-	glm = repoGitLocationMaker r
+        glm = repoGitLocationMaker r
 
 gitAnnexLocation'' :: Key -> GitLocationMaker -> Git.Repo -> GitConfig -> Bool -> Bool -> (OsPath -> IO Bool) -> OsPath -> IO OsPath
 gitAnnexLocation'' key glm r config crippled symlinkssupported checker gitdir
-	{- Bare repositories default to hashDirLower for new
+        {- Bare repositories default to hashDirLower for new
 	 - content, as it's more portable. But check all locations. -}
-	| Git.repoIsLocalBare r = checkall annexLocationsBare
-	{- If the repository is configured to only use lower, no need
+        | Git.repoIsLocalBare r = checkall annexLocationsBare
+        {- If the repository is configured to only use lower, no need
 	 - to check both. -}
-	| hasDifference ObjectHashLower (annexDifferences config) = 
-		only hashDirLower
-	{- Repositories on crippled filesystems use same layout as bare
+        | hasDifference ObjectHashLower (annexDifferences config) = 
+                only hashDirLower
+        {- Repositories on crippled filesystems use same layout as bare
 	 - repos for new content, unless symlinks are supported too. -}
-	| crippled = if symlinkssupported
-		then checkall annexLocationsNonBare
-		else checkall annexLocationsBare
-	| otherwise = checkall annexLocationsNonBare
+        | crippled = if symlinkssupported
+                then checkall annexLocationsNonBare
+                else checkall annexLocationsBare
+        | otherwise = checkall annexLocationsNonBare
   where
-	only = return . inrepo . annexLocation glm config key
-	checkall f = check $ map inrepo $ f glm config key
+        only = return . inrepo . annexLocation glm config key
+        checkall f = check $ map inrepo $ f glm config key
 
-	inrepo d = gitdir </> d
-	check locs@(l:_) = fromMaybe l <$> firstM checker locs
-	check [] = error "internal"
+        inrepo d = gitdir </> d
+        check locs@(l:_) = fromMaybe l <$> firstM checker locs
+        check [] = error "internal"
 
 {- Calculates a symlink target to link a file to an annexed object. -}
 gitAnnexLink :: OsPath -> Key -> Git.Repo -> GitConfig -> IO OsPath
 gitAnnexLink file key r config = do
-	currdir <- getCurrentDirectory
-	let absfile = absNormPathUnix currdir file
-	let gitdir = getgitdir currdir
-	loc <- gitAnnexLocation'' key standardGitLocationMaker r config False False (\_ -> return True) gitdir
-	toInternalGitPath <$> relPathDirToFile (parentDir absfile) loc
+        currdir <- getCurrentDirectory
+        let absfile = absNormPathUnix currdir file
+        let gitdir = getgitdir currdir
+        loc <- gitAnnexLocation'' key standardGitLocationMaker r config False False (\_ -> return True) gitdir
+        toInternalGitPath <$> relPathDirToFile (parentDir absfile) loc
   where
-	getgitdir currdir
-		{- This special case is for git submodules and worktrees
+        getgitdir currdir
+                {- This special case is for git submodules and worktrees
 		 - on filesystems not supporting symlinks; generate link
 		 - target that will work portably. -}
-		| not (coreSymlinks config) && (needsSubmoduleFixup r || isJust (Git.mainWorkTreePath r)) =
-			absNormPathUnix currdir (Git.repoPath r </> literalOsPath ".git")
-		| otherwise = Git.localGitDir r
-	absNormPathUnix d p = toInternalGitPath $
-		absPathFrom (toInternalGitPath d) (toInternalGitPath p)
+                | not (coreSymlinks config) && (needsSubmoduleFixup r || isJust (Git.mainWorkTreePath r)) =
+                        absNormPathUnix currdir (Git.repoPath r </> literalOsPath ".git")
+                | otherwise = Git.localGitDir r
+        absNormPathUnix d p = toInternalGitPath $
+                absPathFrom (toInternalGitPath d) (toInternalGitPath p)
 
 {- Calculates a symlink target as would be used in a typical git
  - repository, with .git in the top of the work tree. -}
 gitAnnexLinkCanonical :: OsPath -> Key -> Git.Repo -> GitConfig -> IO OsPath
 gitAnnexLinkCanonical file key r config = gitAnnexLink file key r' config'
   where
-	r' = case r of
-		Git.Repo { Git.location = l@Git.Local { Git.worktree = Just wt } } ->
-			r { Git.location = l { Git.gitdir = wt </> literalOsPath ".git" } }
-		_ -> r
-	config' = config
-		{ annexCrippledFileSystem = False
-		, coreSymlinks = True
-		}
+        r' = case r of
+                Git.Repo { Git.location = l@Git.Local { Git.worktree = Just wt } } ->
+                        r { Git.location = l { Git.gitdir = wt </> literalOsPath ".git" } }
+                _ -> r
+        config' = config
+                { annexCrippledFileSystem = False
+                , coreSymlinks = True
+                }
 
 {- File used to lock a key's content. -}
 gitAnnexContentLock :: Key -> Git.Repo -> GitConfig -> IO OsPath
 gitAnnexContentLock key r config = do
-	loc <- gitAnnexLocation key r config
-	return $ loc <> literalOsPath ".lck"
+        loc <- gitAnnexLocation key r config
+        return $ loc <> literalOsPath ".lck"
 
 {- File used to indicate a key's content should not be dropped until after
  - a specified time. -}
 gitAnnexContentRetentionTimestamp :: Key -> Git.Repo -> GitConfig -> IO OsPath
 gitAnnexContentRetentionTimestamp key r config = do
-	loc <- gitAnnexLocation key r config
-	return $ loc <> literalOsPath ".rtm"
+        loc <- gitAnnexLocation key r config
+        return $ loc <> literalOsPath ".rtm"
 
 {- Lock file for gitAnnexContentRetentionTimestamp -}
 gitAnnexContentRetentionTimestampLock :: Key -> Git.Repo -> GitConfig -> IO OsPath
 gitAnnexContentRetentionTimestampLock key r config = do
-	loc <- gitAnnexLocation key r config
-	return $ loc <> literalOsPath ".rtl"
+        loc <- gitAnnexLocation key r config
+        return $ loc <> literalOsPath ".rtl"
 
 {- Lock that is held when taking the gitAnnexContentLock to support the v10
  - upgrade.
@@ -355,31 +355,31 @@ gitAnnexInodeSentinal r = gitAnnexDir r </> literalOsPath "sentinal"
 
 gitAnnexInodeSentinalCache :: Git.Repo -> OsPath
 gitAnnexInodeSentinalCache r = 
-	gitAnnexInodeSentinal r <> literalOsPath ".cache"
+        gitAnnexInodeSentinal r <> literalOsPath ".cache"
 
 {- The annex directory of a repository. -}
 gitAnnexDir :: Git.Repo -> OsPath
 gitAnnexDir r = addTrailingPathSeparator $
-	Git.localGitDir r </> annexDir glm
+        Git.localGitDir r </> annexDir glm
   where
-	glm = repoGitLocationMaker r
+        glm = repoGitLocationMaker r
 
 {- The part of the annex directory where file contents are stored. -}
 gitAnnexObjectDir :: Git.Repo -> OsPath
 gitAnnexObjectDir r = addTrailingPathSeparator $
-	Git.localGitDir r </> objectDir glm
+        Git.localGitDir r </> objectDir glm
   where
-	glm = repoGitLocationMaker r
+        glm = repoGitLocationMaker r
 
 {- .git/annex/tmp/ is used for temp files for key's contents -}
 gitAnnexTmpObjectDir :: Git.Repo -> OsPath
 gitAnnexTmpObjectDir r = addTrailingPathSeparator $
-	gitAnnexDir r </> literalOsPath "tmp"
+        gitAnnexDir r </> literalOsPath "tmp"
 
 {- .git/annex/othertmp/ is used for other temp files -}
 gitAnnexTmpOtherDir :: Git.Repo -> OsPath
 gitAnnexTmpOtherDir r = addTrailingPathSeparator $
-	gitAnnexDir r </> literalOsPath "othertmp"
+        gitAnnexDir r </> literalOsPath "othertmp"
 
 {- Lock file for gitAnnexTmpOtherDir. -}
 gitAnnexTmpOtherLock :: Git.Repo -> OsPath
@@ -389,17 +389,17 @@ gitAnnexTmpOtherLock r = gitAnnexDir r </> literalOsPath "othertmp.lck"
  - used during initialization -}
 gitAnnexTmpOtherDirOld :: Git.Repo -> OsPath
 gitAnnexTmpOtherDirOld r = addTrailingPathSeparator $ 
-	gitAnnexDir r </> literalOsPath "misctmp"
+        gitAnnexDir r </> literalOsPath "misctmp"
 
 {- .git/annex/watchtmp/ is used by the watcher and assistant -}
 gitAnnexTmpWatcherDir :: Git.Repo -> OsPath
 gitAnnexTmpWatcherDir r = addTrailingPathSeparator $
-	gitAnnexDir r </> literalOsPath "watchtmp"
+        gitAnnexDir r </> literalOsPath "watchtmp"
 
 {- The temp file to use for a given key's content. -}
 gitAnnexTmpObjectLocation :: Key -> Git.Repo -> OsPath
 gitAnnexTmpObjectLocation key r =
-	gitAnnexTmpObjectDir r </> keyFile key
+        gitAnnexTmpObjectDir r </> keyFile key
 
 {- Given a temp file such as gitAnnexTmpObjectLocation, makes a name for a
  - subdirectory in the same location, that can be used as a work area
@@ -410,14 +410,14 @@ gitAnnexTmpObjectLocation key r =
  -}
 gitAnnexTmpWorkDir :: OsPath -> OsPath
 gitAnnexTmpWorkDir p =
-	let (dir, f) = splitFileName p
-	-- Using a prefix avoids name conflict with any other keys.
-	in dir </> literalOsPath "work." <> f
+        let (dir, f) = splitFileName p
+        -- Using a prefix avoids name conflict with any other keys.
+        in dir </> literalOsPath "work." <> f
 
 {- .git/annex/bad/ is used for bad files found during fsck -}
 gitAnnexBadDir :: Git.Repo -> OsPath
 gitAnnexBadDir r = addTrailingPathSeparator $
-	gitAnnexDir r </> literalOsPath "bad"
+        gitAnnexDir r </> literalOsPath "bad"
 
 {- The bad file to use for a given key. -}
 gitAnnexBadLocation :: Key -> Git.Repo -> OsPath
@@ -426,12 +426,12 @@ gitAnnexBadLocation key r = gitAnnexBadDir r </> keyFile key
 {- .git/annex/foounused is used to number possibly unused keys -}
 gitAnnexUnusedLog :: OsPath -> Git.Repo -> OsPath
 gitAnnexUnusedLog prefix r =
-	gitAnnexDir r </> (prefix <> literalOsPath "unused")
+        gitAnnexDir r </> (prefix <> literalOsPath "unused")
 
 {- .git/annex/keysdb/ contains a database of information about keys. -}
 gitAnnexKeysDbDir :: Git.Repo -> GitConfig -> OsPath
 gitAnnexKeysDbDir r c = 
-	fromMaybe (gitAnnexDir r) (annexDbDir c) </> literalOsPath "keysdb"
+        fromMaybe (gitAnnexDir r) (annexDbDir c) </> literalOsPath "keysdb"
 
 {- Lock file for the keys database. -}
 gitAnnexKeysDbLock :: Git.Repo -> GitConfig -> OsPath
@@ -439,10 +439,10 @@ gitAnnexKeysDbLock  r c = gitAnnexKeysDbDir r c <> literalOsPath ".lck"
 
 gitAnnexFsckDir :: UUID -> Git.Repo -> Maybe GitConfig -> OsPath
 gitAnnexFsckDir u r mc = case annexDbDir =<< mc of
-	Nothing -> go (gitAnnexDir r)
-	Just d -> go d
+        Nothing -> go (gitAnnexDir r)
+        Just d -> go d
   where
-	go d = d </> literalOsPath "fsck" </> uuidFile u
+        go d = d </> literalOsPath "fsck" </> uuidFile u
 
 {- .git/annex/fsck/uuid/ is used to store state of incremental fscks. -}
 gitAnnexFsckStateDir :: UUID -> Git.Repo -> OsPath
@@ -459,22 +459,22 @@ gitAnnexFsckDbUUIDDir u r c = gitAnnexFsckDir u r (Just c)
 {- Directory containing database used to record fsck info. -}
 gitAnnexFsckDbDir :: UUID -> Git.Repo -> GitConfig -> OsPath
 gitAnnexFsckDbDir u r c =
-	gitAnnexFsckDbUUIDDir u r c </> literalOsPath "fsckdb"
+        gitAnnexFsckDbUUIDDir u r c </> literalOsPath "fsckdb"
 
 {- Directory containing old database used to record fsck info. -}
 gitAnnexFsckDbDirOld :: UUID -> Git.Repo -> GitConfig -> OsPath
 gitAnnexFsckDbDirOld u r c =
-	gitAnnexFsckDir u r (Just c) </> literalOsPath "db"
+        gitAnnexFsckDir u r (Just c) </> literalOsPath "db"
 
 {- Lock file for the fsck database. -}
 gitAnnexFsckDbLock :: UUID -> Git.Repo -> GitConfig -> OsPath
 gitAnnexFsckDbLock u r c =
-	gitAnnexFsckDir u r (Just c) </> literalOsPath "fsck.lck"
+        gitAnnexFsckDir u r (Just c) </> literalOsPath "fsck.lck"
 
 {- .git/annex/fsckresults/uuid is used to store results of git fscks -}
 gitAnnexFsckResultsLog :: UUID -> Git.Repo -> OsPath
 gitAnnexFsckResultsLog u r = 
-	gitAnnexDir r </> literalOsPath "fsckresults" </> uuidFile u
+        gitAnnexDir r </> literalOsPath "fsckresults" </> uuidFile u
 
 {- .git/annex/upgrade.log is used to record repository version upgrades. -}
 gitAnnexUpgradeLog :: Git.Repo -> OsPath
@@ -554,7 +554,7 @@ gitAnnexMoveLock r = gitAnnexDir r </> literalOsPath "move.lck"
  - exports to special remotes. -}
 gitAnnexExportDir :: Git.Repo -> GitConfig -> OsPath
 gitAnnexExportDir r c = fromMaybe (gitAnnexDir r) (annexDbDir c)
-	</> literalOsPath "export"
+        </> literalOsPath "export"
 
 {- Per UUID export information directory. -}
 gitAnnexExportUUIDDir :: UUID -> Git.Repo -> GitConfig -> OsPath
@@ -563,7 +563,7 @@ gitAnnexExportUUIDDir u r c = gitAnnexExportDir r c </> uuidFile u
 {- Directory containing database used to record export info. -}
 gitAnnexExportDbDir :: UUID -> Git.Repo -> GitConfig -> OsPath
 gitAnnexExportDbDir u r c = 
-	gitAnnexExportUUIDDir u r c </> literalOsPath "exportdb"
+        gitAnnexExportUUIDDir u r c </> literalOsPath "exportdb"
 
 {- Lock file for export database. -}
 gitAnnexExportLock :: UUID -> Git.Repo -> GitConfig -> OsPath
@@ -578,7 +578,7 @@ gitAnnexExportUpdateLock u r c = gitAnnexExportDbDir u r c <> literalOsPath ".up
  - remote, but were excluded by its preferred content settings. -}
 gitAnnexExportExcludeLog :: UUID -> Git.Repo -> OsPath
 gitAnnexExportExcludeLog u r = gitAnnexDir r 
-	</> literalOsPath "export.ex" </> uuidFile u
+        </> literalOsPath "export.ex" </> uuidFile u
 
 {- Directory containing database used to record remote content ids.
  -
@@ -587,48 +587,48 @@ gitAnnexExportExcludeLog u r = gitAnnexDir r
  -}
 gitAnnexContentIdentifierDbDir :: Git.Repo -> GitConfig -> OsPath
 gitAnnexContentIdentifierDbDir r c =
-	fromMaybe (gitAnnexDir r) (annexDbDir c) </> literalOsPath "cidsdb"
+        fromMaybe (gitAnnexDir r) (annexDbDir c) </> literalOsPath "cidsdb"
 
 {- Lock file for writing to the content id database. -}
 gitAnnexContentIdentifierLock :: Git.Repo -> GitConfig -> OsPath
 gitAnnexContentIdentifierLock r c = 
-	gitAnnexContentIdentifierDbDir r c <> literalOsPath ".lck"
+        gitAnnexContentIdentifierDbDir r c <> literalOsPath ".lck"
 
 {- .git/annex/import/ is used to store information about
  - imports from special remotes. -}
 gitAnnexImportDir :: Git.Repo -> GitConfig -> OsPath
 gitAnnexImportDir r c =
-	fromMaybe (gitAnnexDir r) (annexDbDir c) </> literalOsPath "import"
+        fromMaybe (gitAnnexDir r) (annexDbDir c) </> literalOsPath "import"
 
 {- File containing state about the last import done from a remote. -}
 gitAnnexImportLog :: UUID -> Git.Repo -> GitConfig -> OsPath
 gitAnnexImportLog u r c =
-	gitAnnexImportDir r c </> uuidFile u </> literalOsPath "log"
+        gitAnnexImportDir r c </> uuidFile u </> literalOsPath "log"
 
 {- Directory containing database used by importfeed. -}
 gitAnnexImportFeedDbDir :: Git.Repo -> GitConfig -> OsPath
 gitAnnexImportFeedDbDir r c =
-	fromMaybe (gitAnnexDir r) (annexDbDir c) </> literalOsPath "importfeed"
+        fromMaybe (gitAnnexDir r) (annexDbDir c) </> literalOsPath "importfeed"
 
 {- Lock file for writing to the importfeed database. -}
 gitAnnexImportFeedDbLock :: Git.Repo -> GitConfig -> OsPath
 gitAnnexImportFeedDbLock r c =
-	gitAnnexImportFeedDbDir r c <> literalOsPath ".lck"
+        gitAnnexImportFeedDbDir r c <> literalOsPath ".lck"
 
 {- Directory containing reposize database. -}
 gitAnnexRepoSizeDbDir :: Git.Repo -> GitConfig -> OsPath
 gitAnnexRepoSizeDbDir r c =
-	fromMaybe (gitAnnexDir r) (annexDbDir c) </> literalOsPath "reposize" </> literalOsPath "db"
+        fromMaybe (gitAnnexDir r) (annexDbDir c) </> literalOsPath "reposize" </> literalOsPath "db"
 
 {- Lock file for the reposize database. -}
 gitAnnexRepoSizeDbLock :: Git.Repo -> GitConfig -> OsPath
 gitAnnexRepoSizeDbLock r c =
-	fromMaybe (gitAnnexDir r) (annexDbDir c) </> literalOsPath "reposize" </> literalOsPath "lock"
+        fromMaybe (gitAnnexDir r) (annexDbDir c) </> literalOsPath "reposize" </> literalOsPath "lock"
 
 {- Directory containing liveness pid files. -}
 gitAnnexRepoSizeLiveDir :: Git.Repo -> GitConfig -> OsPath
 gitAnnexRepoSizeLiveDir r c =
-	fromMaybe (gitAnnexDir r) (annexDbDir c) </> literalOsPath "reposize" </> literalOsPath "live"
+        fromMaybe (gitAnnexDir r) (annexDbDir c) </> literalOsPath "reposize" </> literalOsPath "live"
 
 {- .git/annex/schedulestate is used to store information about when
  - scheduled jobs were last run. -}
@@ -639,7 +639,7 @@ gitAnnexScheduleState r = gitAnnexDir r </> literalOsPath "schedulestate"
  - remotes. -}
 gitAnnexCredsDir :: Git.Repo -> OsPath
 gitAnnexCredsDir r = addTrailingPathSeparator $
-	gitAnnexDir r </> literalOsPath "creds"
+        gitAnnexDir r </> literalOsPath "creds"
 
 {- .git/annex/certificate.pem and .git/annex/key.pem are used by the webapp
  - when HTTPS is enabled -}
@@ -651,7 +651,7 @@ gitAnnexWebPrivKey r = gitAnnexDir r </> literalOsPath "privkey.pem"
 {- .git/annex/feeds/ is used to record per-key (url) state by importfeed -}
 gitAnnexFeedStateDir :: Git.Repo -> OsPath
 gitAnnexFeedStateDir r = addTrailingPathSeparator $
-	gitAnnexDir r </> literalOsPath "feedstate"
+        gitAnnexDir r </> literalOsPath "feedstate"
 
 gitAnnexFeedState :: Key -> Git.Repo -> OsPath
 gitAnnexFeedState k r = gitAnnexFeedStateDir r </> keyFile k
@@ -660,54 +660,54 @@ gitAnnexFeedState k r = gitAnnexFeedStateDir r </> keyFile k
  - adjusted branches. -}
 gitAnnexMergeDir :: Git.Repo -> OsPath
 gitAnnexMergeDir r = addTrailingPathSeparator $
-	gitAnnexDir r </> literalOsPath "merge"
+        gitAnnexDir r </> literalOsPath "merge"
 
 {- .git/annex/transfer/ is used to record keys currently
  - being transferred, and other transfer bookkeeping info. -}
 gitAnnexTransferDir :: Git.Repo -> OsPath
 gitAnnexTransferDir r =
-	addTrailingPathSeparator $ gitAnnexDir r </> literalOsPath "transfer"
+        addTrailingPathSeparator $ gitAnnexDir r </> literalOsPath "transfer"
 
 {- The directory holding transfer information files for a given Direction. -}
 gitAnnexTransferDirectionDir :: Direction -> Git.Repo -> OsPath
 gitAnnexTransferDirectionDir direction r = gitAnnexTransferDir r
-	</> toOsPath (formatDirection direction)
+        </> toOsPath (formatDirection direction)
 
 {- The directory holding transfer information files for a given Direction
  - and UUID. -}
 gitAnnexTransferUUIDDirectionDir :: UUID -> Direction -> Git.Repo -> OsPath
 gitAnnexTransferUUIDDirectionDir u direction r =
-	gitAnnexTransferDirectionDir direction r </> uuidFile u
+        gitAnnexTransferDirectionDir direction r </> uuidFile u
 
 {- The directory holding failed transfer information files for a given
  - Direction and UUID -}
 gitAnnexFailedTransferDir :: UUID -> Direction -> Git.Repo -> OsPath
 gitAnnexFailedTransferDir u direction r = gitAnnexTransferDir r
-	</> literalOsPath "failed"
-	</> toOsPath (formatDirection direction)
-	</> uuidFile u
+        </> literalOsPath "failed"
+        </> toOsPath (formatDirection direction)
+        </> uuidFile u
 
 {- The transfer information file to use to record a failed Transfer -}
 gitAnnexFailedTransferFile :: Transfer -> Git.Repo -> OsPath
 gitAnnexFailedTransferFile (Transfer direction u kd) r = 
-	gitAnnexFailedTransferDir u direction r
-		</> keyFile (mkKey (const kd))
+        gitAnnexFailedTransferDir u direction r
+                </> keyFile (mkKey (const kd))
 
 {- .git/annex/journal/ is used to journal changes made to the git-annex
  - branch -}
 gitAnnexJournalDir :: BranchState -> Git.Repo -> OsPath
 gitAnnexJournalDir st r = addTrailingPathSeparator $ 
-	case alternateJournal st of
-		Nothing -> gitAnnexDir r </> literalOsPath "journal"
-		Just d -> d
+        case alternateJournal st of
+                Nothing -> gitAnnexDir r </> literalOsPath "journal"
+                Just d -> d
 
 {- .git/annex/journal.private/ is used to journal changes regarding private
  - repositories. -}
 gitAnnexPrivateJournalDir :: BranchState -> Git.Repo -> OsPath
 gitAnnexPrivateJournalDir st r = addTrailingPathSeparator $
-	case alternateJournal st of
-		Nothing -> gitAnnexDir r </> literalOsPath "journal-private"
-		Just d -> d
+        case alternateJournal st of
+                Nothing -> gitAnnexDir r </> literalOsPath "journal-private"
+                Just d -> d
 
 {- Lock file for the journal. -}
 gitAnnexJournalLock :: Git.Repo -> OsPath
@@ -761,7 +761,7 @@ gitAnnexPidLockFile r = gitAnnexDir r </> literalOsPath "pidlock"
 {- Status file for daemon mode. -}
 gitAnnexDaemonStatusFile :: Git.Repo -> FilePath
 gitAnnexDaemonStatusFile r = fromOsPath $
-	gitAnnexDir r </> literalOsPath "daemon.status"
+        gitAnnexDir r </> literalOsPath "daemon.status"
 
 {- Log file for daemon mode. -}
 gitAnnexDaemonLogFile :: Git.Repo -> OsPath
@@ -770,7 +770,7 @@ gitAnnexDaemonLogFile r = gitAnnexDir r </> literalOsPath "daemon.log"
 {- Log file for fuzz test. -}
 gitAnnexFuzzTestLogFile :: Git.Repo -> FilePath
 gitAnnexFuzzTestLogFile r = fromOsPath $
-	gitAnnexDir r </> literalOsPath "fuzztest.log"
+        gitAnnexDir r </> literalOsPath "fuzztest.log"
 
 {- Html shim file used to launch the webapp. -}
 gitAnnexHtmlShim :: Git.Repo -> OsPath
@@ -787,24 +787,24 @@ gitAnnexTmpCfgFile r = gitAnnexDir r </> literalOsPath "config.tmp"
 {- .git/annex/ssh/ is used for ssh connection caching -}
 gitAnnexSshDir :: Git.Repo -> OsPath
 gitAnnexSshDir r = addTrailingPathSeparator $
-	gitAnnexDir r </> literalOsPath "ssh"
+        gitAnnexDir r </> literalOsPath "ssh"
 
 {- .git/annex/p2p/ is used for p2p network sockets -}
 gitAnnexP2PDir :: Git.Repo -> OsPath
 gitAnnexP2PDir r = addTrailingPathSeparator $
-	gitAnnexDir r </> literalOsPath "p2p"
+        gitAnnexDir r </> literalOsPath "p2p"
 
 {- Remote-specific lock files stored in .git/annex/remotes/. -}
 gitAnnexRemoteLockFile :: UUID -> Git.Repo -> OsPath
 gitAnnexRemoteLockFile u r =
-	gitAnnexDir r </> literalOsPath "remotes" 
-		</> uuidFile u <> literalOsPath ".lck"
+        gitAnnexDir r </> literalOsPath "remotes" 
+                </> uuidFile u <> literalOsPath ".lck"
 
 {- Remote-specific state files stored in .git/annex/remotes/. -}
 gitAnnexRemoteStateFile :: UUID -> Git.Repo -> OsPath
 gitAnnexRemoteStateFile u r =
-	gitAnnexDir r </> literalOsPath "remotes" 
-		</> uuidFile u <> literalOsPath ".state"
+        gitAnnexDir r </> literalOsPath "remotes" 
+                </> uuidFile u <> literalOsPath ".state"
 
 {- This is the base directory name used by the assistant when making
  - repositories, by default. -}
@@ -813,7 +813,7 @@ gitAnnexAssistantDefaultDir = literalOsPath "annex"
 
 gitAnnexSimDir :: Git.Repo -> OsPath
 gitAnnexSimDir r = addTrailingPathSeparator $
-	gitAnnexDir r </> literalOsPath "sim"
+        gitAnnexDir r </> literalOsPath "sim"
 
 {- Sanitizes a String that will be used as part of a Key's keyName,
  - dealing with characters that cause problems.
@@ -834,17 +834,17 @@ preSanitizeKeyName = preSanitizeKeyName' False
 preSanitizeKeyName' :: Bool -> String -> String
 preSanitizeKeyName' resanitize = concatMap escape
   where
-	escape c
-		| isAsciiUpper c || isAsciiLower c || isDigit c = [c]
-		| c `elem` ['.', '-', '_'] = [c] -- common, assumed safe
-		| c `elem` ['/', '%', ':'] = [c] -- handled by keyFile
-		-- , is safe and uncommon, so will be used to escape
-		-- other characters. By itself, it is escaped to 
-		-- doubled form.
-		| c == ',' = if not resanitize
-			then ",,"
-			else ","
-		| otherwise = ',' : show (ord c)
+        escape c
+                | isAsciiUpper c || isAsciiLower c || isDigit c = [c]
+                | c `elem` ['.', '-', '_'] = [c] -- common, assumed safe
+                | c `elem` ['/', '%', ':'] = [c] -- handled by keyFile
+                -- , is safe and uncommon, so will be used to escape
+                -- other characters. By itself, it is escaped to 
+                -- doubled form.
+                | c == ',' = if not resanitize
+                        then ",,"
+                        else ","
+                | otherwise = ',' : show (ord c)
 
 {- Converts a keyName that has been santizied with an old version of
  - preSanitizeKeyName to be sanitized with the new version. -}
@@ -867,36 +867,36 @@ reSanitizeKeyName = preSanitizeKeyName' True
  -}
 keyFile :: Key -> OsPath
 keyFile k = 
-	let b = serializeKey'' k
-	in toOsPath $ if anyneedesc b
-		then mconcat $ map esc (SB.unpack b)
-		else b
+        let b = serializeKey'' k
+        in toOsPath $ if anyneedesc b
+                then mconcat $ map esc (SB.unpack b)
+                else b
   where
-	esc w = case chr (fromIntegral w) of
-		'&' -> "&a"
-		'%' -> "&s"
-		':' -> "&c"
-		'/' -> "%"
-		_ -> SB.pack [w]
+        esc w = case chr (fromIntegral w) of
+                '&' -> "&a"
+                '%' -> "&s"
+                ':' -> "&c"
+                '/' -> "%"
+                _ -> SB.pack [w]
 
-	needesc = map (fromIntegral . ord) ['&', '%', ':', '/']
+        needesc = map (fromIntegral . ord) ['&', '%', ':', '/']
 
-	anyneedesc = SB.any (`elem` needesc)
+        anyneedesc = SB.any (`elem` needesc)
 
 {- Reverses keyFile, converting a filename fragment (ie, the basename of
  - the symlink target) into a key. -}
 fileKey :: OsPath -> Maybe Key
 fileKey = deserializeKey' . S8.intercalate "/" . map go . S8.split '%' . fromOsPath
   where
-	go = S8.concat . unescafterfirst . S8.split '&'
-	unescafterfirst [] = []
-	unescafterfirst (b:bs) = b : map (unesc . S8.uncons) bs
-	unesc :: Maybe (Char, S8.ByteString) -> S8.ByteString
-	unesc Nothing = mempty
-	unesc (Just ('c', b)) = S8.cons ':' b
-	unesc (Just ('s', b)) = S8.cons '%' b
-	unesc (Just ('a', b)) = S8.cons '&' b
-	unesc (Just (c, b)) = S8.cons c b
+        go = S8.concat . unescafterfirst . S8.split '&'
+        unescafterfirst [] = []
+        unescafterfirst (b:bs) = b : map (unesc . S8.uncons) bs
+        unesc :: Maybe (Char, S8.ByteString) -> S8.ByteString
+        unesc Nothing = mempty
+        unesc (Just ('c', b)) = S8.cons ':' b
+        unesc (Just ('s', b)) = S8.cons '%' b
+        unesc (Just ('a', b)) = S8.cons '&' b
+        unesc (Just (c, b)) = S8.cons c b
 
 {- A location to store a key on a special remote that uses a filesystem.
  - A directory hash is used, to protect against filesystems that dislike
@@ -908,7 +908,7 @@ fileKey = deserializeKey' . S8.intercalate "/" . map go . S8.split '%' . fromOsP
 keyPath :: Key -> Hasher -> OsPath
 keyPath key hasher = hasher key </> f </> f
   where
-	f = keyFile key
+        f = keyFile key
 
 {- All possible locations to store a key in a special remote
  - using different directory hashes.

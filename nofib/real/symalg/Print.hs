@@ -23,8 +23,8 @@ import NofibUtils
 printAst :: Ast -> Env -> String
 printAst (Set name bexp) env = "Set "++name++" to "++(printBasicExp bexp env)
 printAst (EvalSet name bexp) env =
-		"Eval\t"++(printBasicExp bexp env)++"\n"++
-		"Set\t"++name++" to "
+                "Eval\t"++(printBasicExp bexp env)++"\n"++
+                "Set\t"++name++" to "
 printAst (Eval bexp) env = "Eval "++(printBasicExp bexp env)
 printAst SyntaxError _ = "Syntax error"
 printAst NullCmd _ = ""
@@ -36,14 +36,14 @@ printBasicExp = printExp 10
 -- print an expression with a precedence argument
 printExp :: Int -> BasicExp -> Env -> String
 printExp p (Func name args) env =
-		case opname of
-		    ""	-> name++"("++(printArgs args env)++")"
-		    (_:_) -> printOp p opname args env
-		where
-		    opname = case args of
-				[_,_] -> toOp name
-				[_] 	    -> toOp1 name
-				_	    -> ""
+                case opname of
+                    ""  -> name++"("++(printArgs args env)++")"
+                    (_:_) -> printOp p opname args env
+                where
+                    opname = case args of
+                                [_,_] -> toOp name
+                                [_]         -> toOp1 name
+                                _           -> ""
 printExp _ (Numb n) env = mybasicNumber2str n (getPrec env)
 printExp _ (Var s) _ = s
 printExp _ (EVar s) _ = s
@@ -88,15 +88,15 @@ printOp _ _ _ _ = ""
 printEnv :: Env -> Env -> String
 printEnv [] _ = ""
 printEnv (e:es) env = pEnv e env ++ (printEnv es env)
-	where
-		pEnv (str, bexp) env =
-			str++"\t"++(printBasicExp bexp env)++"\n"
+        where
+                pEnv (str, bexp) env =
+                        str++"\t"++(printBasicExp bexp env)++"\n"
 
 mybasicNumber2str :: BasicNumber -> Integer -> String
 mybasicNumber2str (BasRationalC x) p =
-	if numerator sx == 0 then "0"
-	else if denominator sx == 1 then show (numerator sx)
-	     else "("++(basicNumber2str (BasRationalC sx) p)++")"
-		where sx = x/1
+        if numerator sx == 0 then "0"
+        else if denominator sx == 1 then show (numerator sx)
+             else "("++(basicNumber2str (BasRationalC sx) p)++")"
+                where sx = x/1
 -- mybasicNumber2str x p = basicNumber2str x p
 mybasicNumber2str x p = show (hash (basicNumber2str x p))

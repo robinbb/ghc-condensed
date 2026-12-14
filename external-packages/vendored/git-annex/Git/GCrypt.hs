@@ -52,32 +52,32 @@ isEncrypted _ = False
 encryptedRemote :: Repo -> Repo -> IO Repo
 encryptedRemote baserepo = go
   where
-	go Repo { location = Url url } = go' (show url)
-	go Repo { location = UnparseableUrl url } = go' url
-	go _ = notencrypted
+        go Repo { location = Url url } = go' (show url)
+        go Repo { location = UnparseableUrl url } = go' url
+        go _ = notencrypted
 
-	go' u
-		| urlPrefix `isPrefixOf` u =
-			let l = drop plen u
-			    -- Git.Construct.fromUrl escapes characters
-			    -- that are not allowed in URIs (though git
-			    -- allows them); need to de-escape any such
-			    -- to get back the path to the repository.
-			    l' = Network.URI.unEscapeString l
-			    -- gcrypt supports relative urls for rsync 
-			    -- like "rsync://host:relative/path"
-			    -- but that does not parse as a valid url
-			    -- (while the absolute urls it supports are
-			    -- valid). 
-			    -- In order to support it, force treating it as
-			    -- an url.
-			    knownurl = "rsync://" `isPrefixOf` l'
-			in fromRemoteLocation l' knownurl baserepo
-		| otherwise = notencrypted
+        go' u
+                | urlPrefix `isPrefixOf` u =
+                        let l = drop plen u
+                            -- Git.Construct.fromUrl escapes characters
+                            -- that are not allowed in URIs (though git
+                            -- allows them); need to de-escape any such
+                            -- to get back the path to the repository.
+                            l' = Network.URI.unEscapeString l
+                            -- gcrypt supports relative urls for rsync 
+                            -- like "rsync://host:relative/path"
+                            -- but that does not parse as a valid url
+                            -- (while the absolute urls it supports are
+                            -- valid). 
+                            -- In order to support it, force treating it as
+                            -- an url.
+                            knownurl = "rsync://" `isPrefixOf` l'
+                        in fromRemoteLocation l' knownurl baserepo
+                | otherwise = notencrypted
 
-	notencrypted = giveup "not a gcrypt encrypted repository"
+        notencrypted = giveup "not a gcrypt encrypted repository"
 
-	plen = length urlPrefix
+        plen = length urlPrefix
 
 data ProbeResult = Decryptable | NotDecryptable | NotEncrypted
 
@@ -88,17 +88,17 @@ data ProbeResult = Decryptable | NotDecryptable | NotEncrypted
  -}
 probeRepo :: String -> Repo -> IO ProbeResult
 probeRepo loc baserepo = do
-	let p = proc "git" $ toCommand $ Command.gitCommandLine
-		[ Param "remote-gcrypt"
-		, Param "--check"
-		, Param loc
-		] baserepo
-	withCreateProcess p $ \_ _ _ pid -> do
-		code <- waitForProcess pid
-		return $ case code of
-			ExitSuccess -> Decryptable
-			ExitFailure 1 -> NotDecryptable
-			ExitFailure _ -> NotEncrypted
+        let p = proc "git" $ toCommand $ Command.gitCommandLine
+                [ Param "remote-gcrypt"
+                , Param "--check"
+                , Param loc
+                ] baserepo
+        withCreateProcess p $ \_ _ _ pid -> do
+                code <- waitForProcess pid
+                return $ case code of
+                        ExitSuccess -> Decryptable
+                        ExitFailure 1 -> NotDecryptable
+                        ExitFailure _ -> NotEncrypted
 
 type GCryptId = String
 
@@ -110,23 +110,23 @@ remoteRepoId r n = fromConfigValue <$> getRemoteConfig "gcrypt-id" r n
 
 getRemoteConfig :: S.ByteString -> Repo -> Maybe RemoteName -> Maybe ConfigValue
 getRemoteConfig field repo remotename = do
-	n <- remotename
-	Config.getMaybe (remoteConfigKey field n) repo
+        n <- remotename
+        Config.getMaybe (remoteConfigKey field n) repo
 
 {- Gpg keys that the remote is encrypted for.
  - If empty, gcrypt uses --default-recipient-self -}
 getParticiantList :: Maybe Repo -> Repo -> Maybe RemoteName -> KeyIds
 getParticiantList globalconfigrepo repo remotename = KeyIds $ parse $ firstJust
-	[ getRemoteConfig "gcrypt-participants" repo remotename
-	, Config.getMaybe defaultkey repo
-	, Config.getMaybe defaultkey =<< globalconfigrepo
-	]
+        [ getRemoteConfig "gcrypt-participants" repo remotename
+        , Config.getMaybe defaultkey repo
+        , Config.getMaybe defaultkey =<< globalconfigrepo
+        ]
   where
-	defaultkey = "gcrypt.participants"
-	parse (Just (ConfigValue "simple")) = []
-	parse (Just (ConfigValue b)) = words (decodeBS b)
-	parse (Just NoConfigValue) = []
-	parse Nothing = []
+        defaultkey = "gcrypt.participants"
+        parse (Just (ConfigValue "simple")) = []
+        parse (Just (ConfigValue b)) = words (decodeBS b)
+        parse (Just NoConfigValue) = []
+        parse Nothing = []
 
 remoteParticipantConfigKey :: RemoteName -> ConfigKey
 remoteParticipantConfigKey = remoteConfigKey "gcrypt-participants"
@@ -139,4 +139,4 @@ remoteSigningKey = remoteConfigKey "gcrypt-signingkey"
 
 remoteConfigKey :: S.ByteString -> RemoteName -> ConfigKey
 remoteConfigKey key remotename = ConfigKey $
-	"remote." <> encodeBS remotename <> "." <> key
+        "remote." <> encodeBS remotename <> "." <> key

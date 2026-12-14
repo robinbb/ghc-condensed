@@ -37,24 +37,24 @@ instance Eq Vector where
 	v == w	= len(v-w) == 0
 -}
 instance Num Vector where
-	Vec v + Vec w	= Vec (zipWith (+) v w)
-	Vec v - Vec w	= Vec (zipWith (-) v w)
-	v * w	= Vec	[y(v)*z(w) - y(w)*z(v)
-			,z(v)*x(w) - z(w)*x(v)
-			,x(v)*y(w) - x(w)*y(v)]
-	negate (Vec v)	= Vec (map negate v)
-	abs v		= Vec [len v]
-	signum v	= norm v
-	fromInteger 0	= Vec [0,0,0]
-	fromInteger _ = error "fromInteger: unexpected argument"
+        Vec v + Vec w   = Vec (zipWith (+) v w)
+        Vec v - Vec w   = Vec (zipWith (-) v w)
+        v * w   = Vec   [y(v)*z(w) - y(w)*z(v)
+                        ,z(v)*x(w) - z(w)*x(v)
+                        ,x(v)*y(w) - x(w)*y(v)]
+        negate (Vec v)  = Vec (map negate v)
+        abs v           = Vec [len v]
+        signum v        = norm v
+        fromInteger 0   = Vec [0,0,0]
+        fromInteger _ = error "fromInteger: unexpected argument"
 
 instance Show Vector where
-	showsPrec p (Vec v) = showParen (p>9) (showString "vec ". showList v)
+        showsPrec p (Vec v) = showParen (p>9) (showString "vec ". showList v)
 instance Read Vector where
-	readsPrec p = readParen (p>9) rd
-		      where rd s = [(Vec ns,u) | ("vec",t) <- lex s,
-						 (ns,u)    <- readList t,
-						 length ns >= 2]
+        readsPrec p = readParen (p>9) rd
+                      where rd s = [(Vec ns,u) | ("vec",t) <- lex s,
+                                                 (ns,u)    <- readList t,
+                                                 length ns >= 2]
 
 vec :: [Number] -> Vector
 vec = Vec

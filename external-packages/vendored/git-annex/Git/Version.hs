@@ -5,13 +5,12 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Git.Version (
-	installed,
-	older,
-	normalize,
-	GitVersion,
+        installed,
+        older,
+        normalize,
+        GitVersion,
 ) where
 
 import Control.Monad ((>>=))
@@ -34,11 +33,11 @@ type GitVersion = DottedVersion
 installed :: IO GitVersion
 installed = normalize . extract <$> readProcess "git" ["--version"]
   where
-	extract s = case lines s of
-		[] -> ""
-		(l:_) -> unwords $ drop 2 $ words l
+        extract s = case lines s of
+                [] -> ""
+                (l:_) -> unwords $ drop 2 $ words l
 
 older :: String -> IO Bool
 older n = do
-	v <- installed
-	return $ v < normalize n
+        v <- installed
+        return $ v < normalize n

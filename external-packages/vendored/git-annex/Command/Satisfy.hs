@@ -14,6 +14,6 @@ import Command.Sync hiding (cmd)
 
 cmd :: Command
 cmd = withAnnexOptions [jobsOption, backendOption] $
-	command "satisfy" SectionCommon 
-		"transfer and drop content as configured"
-		(paramRepeating paramRemote) (seek <--< optParser SatisfyMode)
+        command "satisfy" SectionCommon 
+                "transfer and drop content as configured"
+                (paramRepeating paramRemote) (seek <--< optParser SatisfyMode)

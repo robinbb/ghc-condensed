@@ -27,7 +27,7 @@ import Control.Concurrent.STM
 
 -- The URI of a remote is used to uniquely identify it (names change..)
 newtype RemoteURI = RemoteURI URI
-	deriving (Show)
+        deriving (Show)
 
 -- A Transport for a particular git remote consumes some messages
 -- from a Chan, and emits others to another Chan.
@@ -49,69 +49,69 @@ data TransportHandle = TransportHandle LocalRepo (MVar Annex.AnnexState) Annex.A
 
 -- Messages that the daemon emits.
 data Emitted
-	= CONNECTED RemoteURI
-	| DISCONNECTED RemoteURI
-	| SYNCING RemoteURI
-	| DONESYNCING RemoteURI Bool
-	| WARNING RemoteURI String
-	deriving (Show)
+        = CONNECTED RemoteURI
+        | DISCONNECTED RemoteURI
+        | SYNCING RemoteURI
+        | DONESYNCING RemoteURI Bool
+        | WARNING RemoteURI String
+        deriving (Show)
 
 -- Messages that the daemon consumes.
 data Consumed
-	= PAUSE
-	| LOSTNET
-	| RESUME
-	| CHANGED ChangedRefs
-	| RELOAD
-	| STOP
-	deriving (Show)
+        = PAUSE
+        | LOSTNET
+        | RESUME
+        | CHANGED ChangedRefs
+        | RELOAD
+        | STOP
+        deriving (Show)
 
 instance Proto.Sendable Emitted where
-	formatMessage (CONNECTED remote) = Proto.mkMessage
-		["CONNECTED", Proto.serialize remote]
-	formatMessage (DISCONNECTED remote) = Proto.mkMessage
-		["DISCONNECTED", Proto.serialize remote]
-	formatMessage (SYNCING remote) = Proto.mkMessage
-		["SYNCING", Proto.serialize remote]
-	formatMessage (DONESYNCING remote status) = Proto.mkMessage
-		["DONESYNCING", Proto.serialize remote, Proto.serialize status]
-	formatMessage (WARNING remote message) = Proto.mkMessage
-		["WARNING", Proto.serialize remote, Proto.serialize message]
+        formatMessage (CONNECTED remote) = Proto.mkMessage
+                ["CONNECTED", Proto.serialize remote]
+        formatMessage (DISCONNECTED remote) = Proto.mkMessage
+                ["DISCONNECTED", Proto.serialize remote]
+        formatMessage (SYNCING remote) = Proto.mkMessage
+                ["SYNCING", Proto.serialize remote]
+        formatMessage (DONESYNCING remote status) = Proto.mkMessage
+                ["DONESYNCING", Proto.serialize remote, Proto.serialize status]
+        formatMessage (WARNING remote message) = Proto.mkMessage
+                ["WARNING", Proto.serialize remote, Proto.serialize message]
 
 instance Proto.Sendable Consumed where
-	formatMessage PAUSE = Proto.mkMessage ["PAUSE"]
-	formatMessage LOSTNET = Proto.mkMessage ["LOSTNET"]
-	formatMessage RESUME = Proto.mkMessage ["RESUME"]
-	formatMessage (CHANGED refs) = Proto.mkMessage
-		["CHANGED", Proto.serialize refs]
-	formatMessage RELOAD = Proto.mkMessage ["RELOAD"]
-	formatMessage STOP = Proto.mkMessage ["STOP"]
+        formatMessage PAUSE = Proto.mkMessage ["PAUSE"]
+        formatMessage LOSTNET = Proto.mkMessage ["LOSTNET"]
+        formatMessage RESUME = Proto.mkMessage ["RESUME"]
+        formatMessage (CHANGED refs) = Proto.mkMessage
+                ["CHANGED", Proto.serialize refs]
+        formatMessage RELOAD = Proto.mkMessage ["RELOAD"]
+        formatMessage STOP = Proto.mkMessage ["STOP"]
 
 instance Proto.Receivable Emitted where
-	parseCommand "CONNECTED" = Proto.parse1 CONNECTED
-	parseCommand "DISCONNECTED" = Proto.parse1 DISCONNECTED
-	parseCommand "SYNCING" = Proto.parse1 SYNCING
-	parseCommand "DONESYNCING" = Proto.parse2 DONESYNCING
-	parseCommand "WARNING" = Proto.parse2 WARNING
-	parseCommand _ = Proto.parseFail
+        parseCommand "CONNECTED" = Proto.parse1 CONNECTED
+        parseCommand "DISCONNECTED" = Proto.parse1 DISCONNECTED
+        parseCommand "SYNCING" = Proto.parse1 SYNCING
+        parseCommand "DONESYNCING" = Proto.parse2 DONESYNCING
+        parseCommand "WARNING" = Proto.parse2 WARNING
+        parseCommand _ = Proto.parseFail
 
 instance Proto.Receivable Consumed where
-	parseCommand "PAUSE" = Proto.parse0 PAUSE
-	parseCommand "LOSTNET" = Proto.parse0 LOSTNET
-	parseCommand "RESUME" = Proto.parse0 RESUME
-	parseCommand "CHANGED" = Proto.parse1 CHANGED
-	parseCommand "RELOAD" = Proto.parse0 RELOAD
-	parseCommand "STOP" = Proto.parse0 STOP
-	parseCommand _ = Proto.parseFail
+        parseCommand "PAUSE" = Proto.parse0 PAUSE
+        parseCommand "LOSTNET" = Proto.parse0 LOSTNET
+        parseCommand "RESUME" = Proto.parse0 RESUME
+        parseCommand "CHANGED" = Proto.parse1 CHANGED
+        parseCommand "RELOAD" = Proto.parse0 RELOAD
+        parseCommand "STOP" = Proto.parse0 STOP
+        parseCommand _ = Proto.parseFail
 
 instance Proto.Serializable RemoteURI where
-	serialize (RemoteURI u) = show u
-	deserialize = RemoteURI <$$> parseURIPortable
+        serialize (RemoteURI u) = show u
+        deserialize = RemoteURI <$$> parseURIPortable
 
 instance Proto.Serializable Bool where
-	serialize False = "0"
-	serialize True = "1"
+        serialize False = "0"
+        serialize True = "1"
 
-	deserialize "0" = Just False
-	deserialize "1" = Just True
-	deserialize _ = Nothing
+        deserialize "0" = Just False
+        deserialize "1" = Just True
+        deserialize _ = Nothing

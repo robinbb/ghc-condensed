@@ -269,9 +269,9 @@ main = hspecWith testConfig $ parallel $ do
       it "handles tabs" $ do
         let interpolated :: T.Text =
               [__i|
-		id :: a -> a
-		id x = y
-			where y = x
+                id :: a -> a
+                id x = y
+                        where y = x
               |]
             expected = "id :: a -> a\nid x = y\n\twhere y = x"
         interpolated `shouldBe` expected

@@ -706,7 +706,7 @@ CallExpression : MemberExpression Arguments
 --        ( ArgumentList )
 Arguments :: { JSArguments }
 Arguments : LParen RParen               { JSArguments $1 AST.JSLNil $2  {- 'Arguments1' -} }
-          | LParen ArgumentList RParen  { JSArguments $1 $2 $3			{- 'Arguments2' -} }
+          | LParen ArgumentList RParen  { JSArguments $1 $2 $3                  {- 'Arguments2' -} }
 
 -- ArgumentList :                                               See 11.2
 --        AssignmentExpression
@@ -1259,7 +1259,7 @@ ArrowParameterList : PrimaryExpression {%^ toArrowParameterList $1 }
                       { AST.JSParenthesizedArrowParameterList $1 AST.JSLNil $2 }
 
 StatementOrBlock :: { AST.JSStatement }
-StatementOrBlock : Block MaybeSemi		{ blockToStatement $1 $2 }
+StatementOrBlock : Block MaybeSemi              { blockToStatement $1 $2 }
                  | Expression MaybeSemi { expressionToStatement $1 $2 }
 
 -- StatementListItem :
@@ -1276,7 +1276,7 @@ NamedFunctionExpression : Function Identifier LParen RParen FunctionBody
 
 LambdaExpression :: { AST.JSExpression }
 LambdaExpression : Function LParen RParen FunctionBody
-                    { AST.JSFunctionExpression $1 AST.JSIdentNone $2 AST.JSLNil $3 $4	{- 'LambdaExpression1' -} }
+                    { AST.JSFunctionExpression $1 AST.JSIdentNone $2 AST.JSLNil $3 $4   {- 'LambdaExpression1' -} }
                  | Function LParen FormalParameterList RParen FunctionBody
                     { AST.JSFunctionExpression $1 AST.JSIdentNone $2 $3 $4 $5           {- 'LambdaExpression2' -} }
 
@@ -1371,8 +1371,8 @@ ClassElement : MethodDefinition        { AST.JSClassInstanceMethod $1 }
 --        SourceElementsopt
 
 Program :: { AST.JSAST }
-Program : StatementList Eof     	{ AST.JSAstProgram $1 $2   	{- 'Program1' -} }
-        | Eof                   	{ AST.JSAstProgram [] $1 	{- 'Program2' -} }
+Program : StatementList Eof             { AST.JSAstProgram $1 $2        {- 'Program1' -} }
+        | Eof                           { AST.JSAstProgram [] $1        {- 'Program2' -} }
 
 -- Module :                                                                   See 15.2
 --        ModuleBody[opt]
@@ -1380,8 +1380,8 @@ Program : StatementList Eof     	{ AST.JSAstProgram $1 $2   	{- 'Program1' -} }
 -- ModuleBody :
 --        ModuleItemList
 Module :: { AST.JSAST }
-Module : ModuleItemList Eof     	{ AST.JSAstModule $1 $2   	{- 'Module1' -} }
-        | Eof                   	{ AST.JSAstModule [] $1 	{- 'Module2' -} }
+Module : ModuleItemList Eof             { AST.JSAstModule $1 $2         {- 'Module1' -} }
+        | Eof                           { AST.JSAstModule [] $1         {- 'Module2' -} }
 
 -- ModuleItemList :
 --         ModuleItem
@@ -1506,13 +1506,13 @@ ExportSpecifier : IdentifierName
 
 -- For debugging/other entry points
 LiteralMain :: { AST.JSAST }
-LiteralMain : Literal Eof			{ AST.JSAstLiteral $1 $2	{- 'LiteralMain' -} }
+LiteralMain : Literal Eof                       { AST.JSAstLiteral $1 $2        {- 'LiteralMain' -} }
 
 ExpressionMain :: { AST.JSAST }
-ExpressionMain : Expression Eof					{ AST.JSAstExpression $1 $2 {- 'ExpressionMain' -} }
+ExpressionMain : Expression Eof                                 { AST.JSAstExpression $1 $2 {- 'ExpressionMain' -} }
 
 StatementMain :: { AST.JSAST }
-StatementMain : StatementNoEmpty Eof	{ AST.JSAstStatement $1 $2   	{- 'StatementMain' -} }
+StatementMain : StatementNoEmpty Eof    { AST.JSAstStatement $1 $2      {- 'StatementMain' -} }
 
 {
 

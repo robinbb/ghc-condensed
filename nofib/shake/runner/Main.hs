@@ -58,7 +58,7 @@ testRoots = words "imaginary spectral real shootout"
             -- therefore we skip these by default.
 
 defaultNoFibHcOpts :: [String]
-defaultNoFibHcOpts = words "-O2 -Wno-tabs"
+defaultNoFibHcOpts = words "-O2"
 
 {-  Note [Target Dependencies]
     ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -134,7 +134,7 @@ main = do
 
             let compiler_args' = case build_way of
                     Compiled -> compiler_args
-                    Interpreted -> compiler_args ++ ["-fbyte-code-and-object-code", "-Wno-tabs"]
+                    Interpreted -> compiler_args ++ ["-fbyte-code-and-object-code"]
             -- print shakeOpts
             shake shakeOpts $ buildRules (args {tests = tests', compiler_args = compiler_args'})
             putStrLn "Build completed"

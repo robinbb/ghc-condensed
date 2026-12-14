@@ -6,18 +6,18 @@
  -}
 
 module Types.Crypto (
-	EncryptionMethod(..),
-	Cipher(..),
-	StorableCipher(..),
-	EncryptedCipherVariant(..),
-	KeyIds(..),
-	cipherKeyIds,
-	Mac(..),
-	readMac,
-	showMac,
-	macMap,
-	defaultMac,
-	calcMac,
+        EncryptionMethod(..),
+        Cipher(..),
+        StorableCipher(..),
+        EncryptedCipherVariant(..),
+        KeyIds(..),
+        cipherKeyIds,
+        Mac(..),
+        readMac,
+        showMac,
+        macMap,
+        defaultMac,
+        calcMac,
 ) where
 
 import Data.Maybe (Maybe(Just, Nothing))
@@ -34,25 +34,25 @@ import qualified Data.Map as M
 import Data.ByteString (ByteString)
 
 data EncryptionMethod
-	= NoneEncryption
-	| SharedEncryption
-	| PubKeyEncryption
-	| SharedPubKeyEncryption
-	| HybridEncryption
-	deriving (Typeable, Eq, Show)
+        = NoneEncryption
+        | SharedEncryption
+        | PubKeyEncryption
+        | SharedPubKeyEncryption
+        | HybridEncryption
+        deriving (Typeable, Eq, Show)
 
 -- A base-64 encoded random value used for encryption.
 -- XXX ideally, this would be a locked memory region
 data Cipher = Cipher ByteString | MacOnlyCipher ByteString
 
 data StorableCipher
-	= EncryptedCipher ByteString EncryptedCipherVariant KeyIds
-	| SharedCipher ByteString
-	| SharedPubKeyCipher ByteString KeyIds
-	deriving (Ord, Eq)
+        = EncryptedCipher ByteString EncryptedCipherVariant KeyIds
+        | SharedCipher ByteString
+        | SharedPubKeyCipher ByteString KeyIds
+        deriving (Ord, Eq)
 
 data EncryptedCipherVariant = Hybrid | PubKey
-	deriving (Ord, Eq)
+        deriving (Ord, Eq)
 
 cipherKeyIds :: StorableCipher -> Maybe KeyIds
 cipherKeyIds (EncryptedCipher _ _ ks) = Just ks
@@ -76,9 +76,9 @@ readMac n = M.lookup n macMap
 
 macMap :: M.Map String Mac
 macMap = M.fromList
-	[ ("HMACSHA1", HmacSha1)
-	, ("HMACSHA224", HmacSha224)
-	, ("HMACSHA256", HmacSha256)
-	, ("HMACSHA384", HmacSha384)
-	, ("HMACSHA512", HmacSha512)
-	]
+        [ ("HMACSHA1", HmacSha1)
+        , ("HMACSHA224", HmacSha224)
+        , ("HMACSHA256", HmacSha256)
+        , ("HMACSHA384", HmacSha384)
+        , ("HMACSHA512", HmacSha512)
+        ]

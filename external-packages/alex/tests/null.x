@@ -44,24 +44,24 @@ alexEOF = return "stopped."
 
 scanner str = runAlex str $ do
   let loop = do tok <- alexMonadScan
-		if tok == "stopped." || tok == "error."
-			then return [tok]
-			else do toks <- loop
-				return (tok:toks)
+                if tok == "stopped." || tok == "error."
+                        then return [tok]
+                        else do toks <- loop
+                                return (tok:toks)
   loop
 
 main = do
   let test1 = scanner str1
   when (test1 /= out1) $
-	do hPutStrLn stderr "Test 1 failed:"
-	   print test1
-	   exitFailure
+        do hPutStrLn stderr "Test 1 failed:"
+           print test1
+           exitFailure
 
   let test2 = scanner str2
   when (test2 /= out2) $
-	do hPutStrLn stderr "Test 2 failed:"
-	   print test2
-	   exitFailure
+        do hPutStrLn stderr "Test 2 failed:"
+           print test2
+           exitFailure
 
 str1 = "a\0bb\0ccc\0\0\"\\\0\""
 out1 = Right ["a","\NUL","bb","\NUL","ccc","\NUL","\NUL","\\\NUL", "stopped."]

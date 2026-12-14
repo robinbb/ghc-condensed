@@ -12,13 +12,13 @@
 {-# LANGUAGE CPP #-}
 
 module Utility.DirWatcher (
-	canWatch,
-	eventsCoalesce,
-	closingTracked,
-	modifyTracked,
-	DirWatcherHandle,
-	watchDir,
-	stopWatchDir,
+        canWatch,
+        eventsCoalesce,
+        closingTracked,
+        modifyTracked,
+        DirWatcherHandle,
+        watchDir,
+        stopWatchDir,
 ) where
 
 import Control.Monad ((>>=), (>>))
@@ -122,28 +122,28 @@ modifyTracked = error "modifyTracked not defined"
 type DirWatcherHandle = INotify.INotify
 watchDir :: OsPath -> Pruner -> Bool -> WatchHooks -> (IO () -> IO ()) -> IO DirWatcherHandle
 watchDir dir prune scanevents hooks runstartup = do
-	i <- INotify.initINotify
-	runstartup $ INotify.watchDir i dir prune scanevents hooks
-	return i
+        i <- INotify.initINotify
+        runstartup $ INotify.watchDir i dir prune scanevents hooks
+        return i
 #else
 #if WITH_KQUEUE
 type DirWatcherHandle = ThreadId
 watchDir :: OsPath -> Pruner -> Bool -> WatchHooks -> (IO Kqueue.Kqueue -> IO Kqueue.Kqueue) -> IO DirWatcherHandle
 watchDir dir prune _scanevents hooks runstartup = do
-	kq <- runstartup $ Kqueue.initKqueue dir prune
-	forkIO $ Kqueue.runHooks kq hooks
+        kq <- runstartup $ Kqueue.initKqueue dir prune
+        forkIO $ Kqueue.runHooks kq hooks
 #else
 #if WITH_FSEVENTS
 type DirWatcherHandle = FSEvents.EventStream
 watchDir :: OsPath -> Pruner -> Bool -> WatchHooks -> (IO FSEvents.EventStream -> IO FSEvents.EventStream) -> IO DirWatcherHandle
 watchDir dir prune scanevents hooks runstartup =
-	runstartup $ FSEvents.watchDir dir prune scanevents hooks
+        runstartup $ FSEvents.watchDir dir prune scanevents hooks
 #else
 #if WITH_WIN32NOTIFY
 type DirWatcherHandle = Win32Notify.WatchManager
 watchDir :: OsPath -> Pruner -> Bool -> WatchHooks -> (IO Win32Notify.WatchManager -> IO Win32Notify.WatchManager) -> IO DirWatcherHandle
 watchDir dir prune scanevents hooks runstartup =
-	runstartup $ Win32Notify.watchDir dir prune scanevents hooks
+        runstartup $ Win32Notify.watchDir dir prune scanevents hooks
 #else
 type DirWatcherHandle = ()
 watchDir :: OsPath -> Pruner -> Bool -> WatchHooks -> (IO () -> IO ()) -> IO DirWatcherHandle

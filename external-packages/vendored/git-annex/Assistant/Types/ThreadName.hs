@@ -14,7 +14,7 @@ import Text.Read (Read)
 import Text.Show (Show)
 
 newtype ThreadName = ThreadName String
-	deriving (Eq, Read, Show, Ord)
+        deriving (Eq, Read, Show, Ord)
 
 fromThreadName :: ThreadName -> String
 fromThreadName (ThreadName n) = n

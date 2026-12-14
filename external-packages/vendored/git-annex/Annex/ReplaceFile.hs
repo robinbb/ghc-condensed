@@ -6,11 +6,11 @@
  -}
 
 module Annex.ReplaceFile (
-	replaceGitAnnexDirFile,
-	replaceGitDirFile,
-	replaceWorkTreeFile,
-	replaceFile,
-	replaceFile',
+        replaceGitAnnexDirFile,
+        replaceGitDirFile,
+        replaceWorkTreeFile,
+        replaceFile,
+        replaceFile',
 ) where
 
 import Data.Bool (Bool(True))
@@ -31,8 +31,8 @@ replaceGitAnnexDirFile = replaceFile createAnnexDirectory
 {- replaceFile on a file located inside the .git directory. -}
 replaceGitDirFile :: OsPath -> (OsPath -> Annex a) -> Annex a
 replaceGitDirFile = replaceFile $ \dir -> do
-	top <- fromRepo localGitDir
-	liftIO $ createDirectoryUnder [top] dir
+        top <- fromRepo localGitDir
+        liftIO $ createDirectoryUnder [top] dir
 
 {- replaceFile on a worktree file. -}
 replaceWorkTreeFile :: OsPath -> (OsPath -> Annex a) -> Annex a
@@ -58,18 +58,18 @@ replaceFile createdirectory file action = replaceFile' createdirectory file (con
 
 replaceFile' :: (OsPath -> Annex ()) -> OsPath -> (a -> Bool) -> (OsPath -> Annex a) -> Annex a
 replaceFile' createdirectory file checkres action = withOtherTmp $ \othertmpdir -> do
-	let basetmp = relatedTemplate (fromOsPath (takeFileName file))
-	withTmpDirIn othertmpdir basetmp $ \tmpdir -> do
-		let tmpfile = tmpdir </> basetmp
-		r <- action tmpfile
-		when (checkres r) $
-			replaceFileFrom tmpfile file createdirectory
-		return r
+        let basetmp = relatedTemplate (fromOsPath (takeFileName file))
+        withTmpDirIn othertmpdir basetmp $ \tmpdir -> do
+                let tmpfile = tmpdir </> basetmp
+                r <- action tmpfile
+                when (checkres r) $
+                        replaceFileFrom tmpfile file createdirectory
+                return r
 
 replaceFileFrom :: OsPath -> OsPath -> (OsPath -> Annex ()) -> Annex ()
 replaceFileFrom src dest createdirectory = go `catchIO` fallback
   where
-	go = liftIO $ moveFile src dest
-	fallback _ = do
-		createdirectory (parentDir dest)
-		go
+        go = liftIO $ moveFile src dest
+        fallback _ = do
+                createdirectory (parentDir dest)
+                go

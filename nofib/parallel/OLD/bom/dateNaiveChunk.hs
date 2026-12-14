@@ -75,20 +75,20 @@ rands s1 s2 = z' : rands s1'' s2''
 than n (the main part) and that hasn't been chosen already -}
 
 suitable n (r:rs) chosen = if r < n && notElem r chosen then
-		      	     (r,rs)
-		    	   else
-		      	     suitable n rs chosen
+                             (r,rs)
+                           else
+                             suitable n rs chosen
 
 
 genBetween lo hi rs
-	| lo == hi 	= []
-	| otherwise	= (lo,m1,2):(lo,m2,4):(lo,m3,1):
-	                  genBetween (lo+1) hi rs'''
-			  where
-			    (m1,rs') = suitable lo rs []
-			    (m2,rs'') = suitable lo rs' [m1]
-			    (m3,rs''') = suitable lo rs'' [m1,m2]
-	
+        | lo == hi      = []
+        | otherwise     = (lo,m1,2):(lo,m2,4):(lo,m3,1):
+                          genBetween (lo+1) hi rs'''
+                          where
+                            (m1,rs') = suitable lo rs []
+                            (m2,rs'') = suitable lo rs' [m1]
+                            (m3,rs''') = suitable lo rs'' [m1,m2]
+        
 explode r ass = nub [p | (m,s,n) <- r, m == ass, p <- (s:explode r s)]
 {- explode r ass = [p | (m,s,n) <- r, m == ass, p <- (s:explode r s)] -}
 
@@ -106,43 +106,43 @@ tuple is linked to the same child twice. e.g. generate 12 =
 
 generate :: Int -> IO [(Int, Int, Int)]
 generate n = getRandomInts n >>= \ rs ->
-	     return (genBetween (n `div` 3) n rs)
+             return (genBetween (n `div` 3) n rs)
 
 {- First create the list of tuples, then explode (some), finally print
 out how many in each explosion -}
 
 testChunk :: Int -> Int -> Int -> Int -> IO [Int]
 testChunk lo hi bomSize size =
-	  generate bomSize >>= \ bom ->
-	  let
-	    explodeList = map (explode bom) [lo..hi]
-	    result = map length explodeList
-	    strategy result = (seqList rnf bom) `seq`
-	                      (parListChunk size rnf explodeList) `seq`
-	                      result
-	  in
+          generate bomSize >>= \ bom ->
+          let
+            explodeList = map (explode bom) [lo..hi]
+            result = map length explodeList
+            strategy result = (seqList rnf bom) `seq`
+                              (parListChunk size rnf explodeList) `seq`
+                              result
+          in
           return (strategy result)
 
 # if defined(ARGS)
-main = 	getArgs >>=  \[a1, a2, a3] ->
-	let lo      = fst (head (readDec a1))
-	    hi      = fst (head (readDec a2))
-	    bomSize = fst (head (readDec a3))
-	in
-        testChunk lo hi bomSize 3 >>= \ l ->	
+main =  getArgs >>=  \[a1, a2, a3] ->
+        let lo      = fst (head (readDec a1))
+            hi      = fst (head (readDec a2))
+            bomSize = fst (head (readDec a3))
+        in
+        testChunk lo hi bomSize 3 >>= \ l ->    
 #  if defined(PRINT)
-	putStr (show l)
+        putStr (show l)
 #  else
         (rnf l) `seq` putStr "Done\n"
 #  endif
 # else
-main = 	let lo      = 80
-	    hi      = 90
-	    bomSize = 100
-	in
-        testChunk lo hi bomSize 3 >>= \ l ->	
+main =  let lo      = 80
+            hi      = 90
+            bomSize = 100
+        in
+        testChunk lo hi bomSize 3 >>= \ l ->    
 #  if defined(PRINT)
-	putStr (show l)
+        putStr (show l)
 #  else
         (rnf l) `seq` putStr "Done\n"
 #  endif
@@ -152,36 +152,36 @@ main = 	let lo      = 80
 
 generate :: Int -> [(Int, Int, Int)]
 generate n = genBetween (n `div` 3) n rs
-	       where
-		 rs = map (\x -> mod x n) (randomInts 53 107)
+               where
+                 rs = map (\x -> mod x n) (randomInts 53 107)
 
 {- First create the list of tuples, then explode (some), finally print
 out how many in each explosion -}
 
 testChunk lo hi bomSize size = let
-			 bom = generate bomSize
-			 explodeList = map (explode bom) [lo..hi]
-		    	 result = map length explodeList
-		       in
-			 (seqList rnf bom) `seq`
+                         bom = generate bomSize
+                         explodeList = map (explode bom) [lo..hi]
+                         result = map length explodeList
+                       in
+                         (seqList rnf bom) `seq`
                          (parListChunk size rnf explodeList) `seq`
-			 result
+                         result
 
 
 #if defined(ARGS)
-main = 	getArgs exit ( \[a1, a2, a3] ->
-	                  let lo      = fst (head (readDec a1))
-			      hi      = fst (head (readDec a2))
-			      bomSize = fst (head (readDec a3))
-			  in
-			    appendChan stdout (show (testChunk lo hi bomSize 3)) abort done
-		     )
+main =  getArgs exit ( \[a1, a2, a3] ->
+                          let lo      = fst (head (readDec a1))
+                              hi      = fst (head (readDec a2))
+                              bomSize = fst (head (readDec a3))
+                          in
+                            appendChan stdout (show (testChunk lo hi bomSize 3)) abort done
+                     )
 #else
-main = 	let lo      = 70
-	    hi      = 90
-	    bomSize = 100
-	in
-	  appendChan stdout (show (testChunk lo hi bomSize 3)) abort done
+main =  let lo      = 70
+            hi      = 90
+            bomSize = 100
+        in
+          appendChan stdout (show (testChunk lo hi bomSize 3)) abort done
 #endif
 
 #endif /* IO13 */

@@ -52,20 +52,20 @@ fft :: [Complex Double] -> [Complex Double] -> [Complex Double]
 fft a w
   | length a <= 1  =  a
   | otherwise      = let r0 = {-# SCC "head" #-} fft (even_elts a) (even_elts w)
-			 r1 = {-# SCC "head" #-} fft (odd_elts a) (even_elts w)
+                         r1 = {-# SCC "head" #-} fft (odd_elts a) (even_elts w)
                          z =  {-# SCC "zip3" #-}  zip3 (r0++r0) (r1++r1) w
-		     in
+                     in
 #if defined(GRAN)
                         parList rnf r0 `par`
                         parList rnf r1 `par`
-			parList rwhnf z  `par`
+                        parList rwhnf z  `par`
                         parList rnf
                         --_parGlobal_ 11# 11# 0# 0#  (rnf r0) $
                         --_parGlobal_ 12# 12# 0# 0#  (rnf r1) $
                         --_parGlobal_ 13# 13# 0# 0#  (rnf z) $
 #endif
-		        [ r0'+r1'*w'
-		    	| (r0',r1',w') <- z ]
+                        [ r0'+r1'*w'
+                        | (r0',r1',w') <- z ]
 
 complex_fft :: [Complex Double] -> [Complex Double]
 complex_fft a =
@@ -95,19 +95,19 @@ Main function.
 
 \begin{code}
 args_to_IntList a = if length a < 2
-		      then error "Usage: fft <lst-length> <max-elem>\n"
-		      else map (\ a1 -> fst ((readDec a1) !! 0)) a
+                      then error "Usage: fft <lst-length> <max-elem>\n"
+                      else map (\ a1 -> fst ((readDec a1) !! 0)) a
 
 #if defined(ARGS)
-munch_args = 	getArgs >>= \a ->
+munch_args =    getArgs >>= \a ->
                 return (args_to_IntList a) >>= \[n,m] ->
                 getRandomDoubles (fromIntegral m) >>= \ random_list ->
-	        let
+                let
                   (l1, random_list') = splitAt n random_list
                   (l2, random_list'') = splitAt n random_list'
                   x = zipWith (\ x y -> (x :+ y)) l1 l2
-		in
-		return (x)
+                in
+                return (x)
 
 #else
 munch_args = return (x1)

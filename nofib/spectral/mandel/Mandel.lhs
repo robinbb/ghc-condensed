@@ -55,7 +55,7 @@ manner that can be decomposed into the following stages :
 mandel::(Num a) => a -> [a]
 mandel c = infiniteMandel
            where
-		infiniteMandel = c : (map (\z -> z*z +c) infiniteMandel)
+                infiniteMandel = c : (map (\z -> z*z +c) infiniteMandel)
 \end{code}
 
 The definition of @mandel@ uses the numerically overloaded functions
@@ -96,9 +96,9 @@ whenDiverge::  Int -> Double -> Complex Double -> Int
 whenDiverge limit radius c
   = walkIt (take limit (mandel c))
   where
-     walkIt []     = 0					 -- Converged
-     walkIt (x:xs) | diverge x radius  = 0		 -- Diverged
-	           | otherwise		 = 1 + walkIt xs -- Keep walking
+     walkIt []     = 0                                   -- Converged
+     walkIt (x:xs) | diverge x radius  = 0               -- Diverged
+                   | otherwise           = 1 + walkIt xs -- Keep walking
 \end{code}
 
 \begin{equation}
@@ -153,14 +153,14 @@ function requires that a ``viewport'' on the complex plane is defined,
 such that the region bounded by the viewport will be rendered in a ``Window''
 represented by the pixmap.
 \begin{code}
-mandelset::Double -> 			-- Minimum X viewport
-	   Double -> 			-- Minimum Y viewport
-	   Double -> 			-- Maximum X viewport
-	   Double ->			-- maximum Y viewport
-	   Integer -> 			-- Window width
-	   Integer -> 			-- Window height
-	   Int -> 			-- Window depth
-	   PixMap			-- result pixmap
+mandelset::Double ->                    -- Minimum X viewport
+           Double ->                    -- Minimum Y viewport
+           Double ->                    -- Maximum X viewport
+           Double ->                    -- maximum Y viewport
+           Integer ->                   -- Window width
+           Integer ->                   -- Window height
+           Int ->                       -- Window depth
+           PixMap                       -- result pixmap
 mandelset x y x' y' screenX screenY lIMIT
    = createPixmap screenX screenY lIMIT (map prettyRGB result)
    where
@@ -174,7 +174,7 @@ and points on a complex plain.
 \begin{code}
       windowToViewport s t
            = ((x + (((coerce s) * (x' - x)) / (fromInteger screenX))) :+
-	      (y + (((coerce t) * (y' - y)) / (fromInteger screenY))))
+              (y + (((coerce t) * (y' - y)) / (fromInteger screenY))))
 
       coerce::Integer -> Double
       coerce  s   = encodeFloat (toInteger s) 0
@@ -183,9 +183,9 @@ and points on a complex plain.
 The complex plain is initialised, and the mandelbrot set is calculated.
 \begin{code}
       result = parallelMandel
-		  [windowToViewport s t | t <- [1..screenY] , s<-[1..screenX]]
- 		  lIMIT
-		  ((max (x'-x) (y'-y)) / 2.0)
+                  [windowToViewport s t | t <- [1..screenY] , s<-[1..screenX]]
+                  lIMIT
+                  ((max (x'-x) (y'-y)) / 2.0)
 
       prettyRGB::Int -> (Int,Int,Int)
       prettyRGB s = let t = (lIMIT - s) in (s,t,t)

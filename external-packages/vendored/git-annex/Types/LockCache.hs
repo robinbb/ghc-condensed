@@ -6,8 +6,8 @@
  -}
 
 module Types.LockCache (
-	LockCache,
-	LockHandle
+        LockCache,
+        LockHandle
 ) where
 
 import Utility.LockPool (LockHandle)

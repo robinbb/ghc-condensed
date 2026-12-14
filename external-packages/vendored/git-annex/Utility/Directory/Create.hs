@@ -6,11 +6,10 @@
  -}
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.Directory.Create (
-	createDirectoryUnder,
-	createDirectoryUnder',
+        createDirectoryUnder,
+        createDirectoryUnder',
 ) where
 
 import Data.String (fromString)
@@ -58,53 +57,53 @@ import Utility.PartialPrelude
  -}
 createDirectoryUnder :: [OsPath] -> OsPath -> IO ()
 createDirectoryUnder topdirs dir =
-	createDirectoryUnder' topdirs dir createDirectory
+        createDirectoryUnder' topdirs dir createDirectory
 
 createDirectoryUnder'
-	:: (MonadIO m, MonadCatch m)
-	=> [OsPath]
-	-> OsPath
-	-> (OsPath -> m ())
-	-> m ()
+        :: (MonadIO m, MonadCatch m)
+        => [OsPath]
+        -> OsPath
+        -> (OsPath -> m ())
+        -> m ()
 createDirectoryUnder' topdirs dir0 mkdir = do
-	relps <- liftIO $ forM topdirs $ \topdir -> relPathDirToFile topdir dir0
-	let relparts = map splitDirectories relps
-	-- Catch cases where dir0 is not beneath a topdir.
-	-- If the relative path between them starts with "..",
-	-- it's not. And on Windows, if they are on different drives,
-	-- the path will not be relative.
-	let notbeneath = \(_topdir, (relp, dirs)) -> 
-		headMaybe dirs /= Just (literalOsPath "..") && not (isAbsolute relp)
-	case filter notbeneath $ zip topdirs (zip relps relparts) of
-		((topdir, (_relp, dirs)):_)
-			-- If dir0 is the same as the topdir, don't try to
-			-- create it, but make sure it does exist.
-			| null dirs ->
-				liftIO $ unlessM (doesDirectoryExist topdir) $
-					ioError $ customerror doesNotExistErrorType $
-						"createDirectoryUnder: " ++ fromOsPath topdir ++ " does not exist"
-			| otherwise -> createdirs $
-					map (topdir </>) (reverse (scanl1 (</>) dirs))
-		_ -> liftIO $ ioError $ customerror userErrorType
-			("createDirectoryUnder: not located in " ++ unwords (map fromOsPath topdirs))
+        relps <- liftIO $ forM topdirs $ \topdir -> relPathDirToFile topdir dir0
+        let relparts = map splitDirectories relps
+        -- Catch cases where dir0 is not beneath a topdir.
+        -- If the relative path between them starts with "..",
+        -- it's not. And on Windows, if they are on different drives,
+        -- the path will not be relative.
+        let notbeneath = \(_topdir, (relp, dirs)) -> 
+                headMaybe dirs /= Just (literalOsPath "..") && not (isAbsolute relp)
+        case filter notbeneath $ zip topdirs (zip relps relparts) of
+                ((topdir, (_relp, dirs)):_)
+                        -- If dir0 is the same as the topdir, don't try to
+                        -- create it, but make sure it does exist.
+                        | null dirs ->
+                                liftIO $ unlessM (doesDirectoryExist topdir) $
+                                        ioError $ customerror doesNotExistErrorType $
+                                                "createDirectoryUnder: " ++ fromOsPath topdir ++ " does not exist"
+                        | otherwise -> createdirs $
+                                        map (topdir </>) (reverse (scanl1 (</>) dirs))
+                _ -> liftIO $ ioError $ customerror userErrorType
+                        ("createDirectoryUnder: not located in " ++ unwords (map fromOsPath topdirs))
   where
-	customerror t s = mkIOError t s Nothing (Just (fromOsPath dir0))
+        customerror t s = mkIOError t s Nothing (Just (fromOsPath dir0))
 
-	createdirs [] = pure ()
-	createdirs (dir:[]) = createdir dir (liftIO . ioError)
-	createdirs (dir:dirs) = createdir dir $ \_ -> do
-		createdirs dirs
-		createdir dir (liftIO . ioError)
+        createdirs [] = pure ()
+        createdirs (dir:[]) = createdir dir (liftIO . ioError)
+        createdirs (dir:dirs) = createdir dir $ \_ -> do
+                createdirs dirs
+                createdir dir (liftIO . ioError)
 
-	-- This is the same method used by createDirectoryIfMissing,
-	-- in particular the handling of errors that occur when the
-	-- directory already exists. See its source for explanation
-	-- of several subtleties.
-	createdir dir notexisthandler = tryIO (mkdir dir) >>= \case
-		Right () -> pure ()
-		Left e
-			| isDoesNotExistError e -> notexisthandler e
-			| isAlreadyExistsError e || isPermissionError e ->
-				liftIO $ unlessM (doesDirectoryExist dir) $
-					ioError e
-			| otherwise -> liftIO $ ioError e
+        -- This is the same method used by createDirectoryIfMissing,
+        -- in particular the handling of errors that occur when the
+        -- directory already exists. See its source for explanation
+        -- of several subtleties.
+        createdir dir notexisthandler = tryIO (mkdir dir) >>= \case
+                Right () -> pure ()
+                Left e
+                        | isDoesNotExistError e -> notexisthandler e
+                        | isAlreadyExistsError e || isPermissionError e ->
+                                liftIO $ unlessM (doesDirectoryExist dir) $
+                                        ioError e
+                        | otherwise -> liftIO $ ioError e

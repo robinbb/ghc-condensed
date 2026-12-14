@@ -24,10 +24,10 @@ source_data :: (Array Int Int, Array Int Float) -> [Char]
 source_data db
       =
         control_data db ++
-	node_data db ++
-	material_data db ++
-  	elements db ++
-	plds db
+        node_data db ++
+        material_data db ++
+        elements db ++
+        plds db
 
 control_data db
       = "\n\n\nCONTROL DATA :\n\n" ++
@@ -39,8 +39,8 @@ control_data db
 node_data db
       = "NODE INFORMATION  :\n\n" ++
         (concat ( map a_node_s [1..(nnode db)] )) ++ "\n\n"
-	where	
-	a_node_s = a_node db
+        where   
+        a_node_s = a_node db
 
 a_node db node
       = "  Node.no = " ++ (showlj 3 node) ++  "   x = "
@@ -53,40 +53,40 @@ a_node db node
 material_data db
       = "MATERIAL INFORMATION :\n\n"
         ++ (concat (map a_material_s [1..(nmats db)]))
-	where
-	a_material_s = a_material db
+        where
+        a_material_s = a_material db
 
 a_material db material =
         "  Material No.=" ++ (showlj 3 material) ++ "   EA = "
         ++ (showlj 8 ea) ++ "   EI = " ++ (showlj 8 ei) ++ "\n"
-	where
+        where
         (ea,ei) = getmpro db material
 
 elements db
       = "\nELEMENT DATA:\n\n" ++
         (concat (map (a_element_s) [1..(nelem db)])) ++ "\n\n"
-	where
-	a_element_s = a_element db
-	
+        where
+        a_element_s = a_element db
+        
 a_element db element =
-	"  Element No.=" ++ (showlj 3 element) ++ "   Node.L ="
-       	++ (showlj 3 nodel) ++ "   Node.R =" ++ (showlj 3 noder)
-       	++ "   Material No. =" ++ (showlj 3 material) ++ "\n"
-	where
+        "  Element No.=" ++ (showlj 3 element) ++ "   Node.L ="
+        ++ (showlj 3 nodel) ++ "   Node.R =" ++ (showlj 3 noder)
+        ++ "   Material No. =" ++ (showlj 3 material) ++ "\n"
+        where
         (nodel,noder) = getenlr db element
         material      = getemat db element
 
 plds db
       = "\nPOINT LOADS DATA:\n\n" ++
         (concat (map (a_load_s) [1..(nplds db)])) ++ "\n\n"
-	where
-	a_load_s = a_load db
+        where
+        a_load_s = a_load db
 
 a_load db n =
-	"  To_point No." ++ (showlj 3 to_point) ++ "  Px = "
-       	++ (showlj 9 px) ++ "  Py = " ++ (showlj 9 py)
-       	++ "  M = " ++ (showlj 9 m) ++ "\n"
-	where
+        "  To_point No." ++ (showlj 3 to_point) ++ "  Px = "
+        ++ (showlj 9 px) ++ "  Py = " ++ (showlj 9 py)
+        ++ "  M = " ++ (showlj 9 m) ++ "\n"
+        where
         (to_point,px,py,m) = getpld db n
 
 

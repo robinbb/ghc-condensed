@@ -6,8 +6,8 @@
  -}
 
 module Logs.RemoteState (
-	getRemoteState,
-	setRemoteState,
+        getRemoteState,
+        setRemoteState,
 ) where
 
 import Data.Function ((.))
@@ -30,23 +30,23 @@ type RemoteState = String
 
 setRemoteState :: RemoteStateHandle -> Key -> RemoteState -> Annex ()
 setRemoteState (RemoteStateHandle u) k s = do
-	c <- currentVectorClock
-	config <- Annex.getGitConfig
-	Annex.Branch.change
-		(Annex.Branch.RegardingUUID [u])
-		(remoteStateLogFile config k)
-		(buildRemoteState . changeLog c u s . parseRemoteState)
+        c <- currentVectorClock
+        config <- Annex.getGitConfig
+        Annex.Branch.change
+                (Annex.Branch.RegardingUUID [u])
+                (remoteStateLogFile config k)
+                (buildRemoteState . changeLog c u s . parseRemoteState)
 
 buildRemoteState :: Log RemoteState -> Builder
 buildRemoteState = buildLogNew (byteString . encodeBS)
 
 getRemoteState :: RemoteStateHandle -> Key -> Annex (Maybe RemoteState)
 getRemoteState (RemoteStateHandle u) k = do
-	config <- Annex.getGitConfig
-	extract . fromMapLog . parseRemoteState
-		<$> Annex.Branch.get (remoteStateLogFile config k)
+        config <- Annex.getGitConfig
+        extract . fromMapLog . parseRemoteState
+                <$> Annex.Branch.get (remoteStateLogFile config k)
   where
-	extract m = value <$> M.lookup u m
+        extract m = value <$> M.lookup u m
 
 parseRemoteState :: L.ByteString -> Log RemoteState
 parseRemoteState = parseLogNew (decodeBS <$> A.takeByteString)

@@ -22,14 +22,14 @@ import Data.Array((!))
 xsectInterp :: Energy -> (Indx, Probability)
 xsectInterp e =
         (eIndx, (pComp, pPair, pPhot, (pComp+pPair+pPhot)))
-	where
-	    logE = log e
-	    eIndx = findIndx 1
-		where
-		    findIndx i | (i < numLev) && (logE > ergs!i) =
-			findIndx (i+1)
-		    findIndx i = i
-	    i = (if (eIndx < 2) then 2 else eIndx)
+        where
+            logE = log e
+            eIndx = findIndx 1
+                where
+                    findIndx i | (i < numLev) && (logE > ergs!i) =
+                        findIndx (i+1)
+                    findIndx i = i
+            i = (if (eIndx < 2) then 2 else eIndx)
             f = (logE - ergs!(i-1)) / (ergs!i - ergs!(i-1))
             pComp = exp (xComp!(i-1) + f*(xComp!i - xComp!(i-1)))
             pPair = exp (xPair!(i-1) + f*(xPair!i - xPair!(i-1)))
@@ -41,7 +41,7 @@ xsectInterp e =
 genRand :: Random -> (Random, Random)
 genRand seed =
         (r1/65599, r2/71123)
-	where
+        where
             r1 = (314557*seed + 2711) `fiRem` 65599
             r2 = (2711*seed + 314557) `fiRem` 71123
-	    x `fiRem` m = x - fromIntegral ((truncate x `div` m) * m)
+            x `fiRem` m = x - fromIntegral ((truncate x `div` m) * m)

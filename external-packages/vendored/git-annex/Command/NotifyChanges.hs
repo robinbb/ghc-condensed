@@ -18,9 +18,9 @@ import Control.Concurrent.Async
 
 cmd :: Command
 cmd = noCommit $ 
-	command "notifychanges" SectionPlumbing
-		"sends notification when git refs are changed"
-		paramNothing (withParams seek)
+        command "notifychanges" SectionPlumbing
+                "sends notification when git refs are changed"
+                paramNothing (withParams seek)
 
 seek :: CmdParams -> CommandSeek
 seek = withNothing (commandAction start)
@@ -28,19 +28,19 @@ seek = withNothing (commandAction start)
 start :: CommandStart
 start = go =<< watchChangedRefs
   where
-	go (Just h) = do
-		-- No messages need to be received from the caller,
-		-- but when it closes the connection, notice and terminate.
-		let receiver = forever $ void $ getProtocolLine stdin
-		let sender = forever $ send . CHANGED =<< waitChangedRefs h
+        go (Just h) = do
+                -- No messages need to be received from the caller,
+                -- but when it closes the connection, notice and terminate.
+                let receiver = forever $ void $ getProtocolLine stdin
+                let sender = forever $ send . CHANGED =<< waitChangedRefs h
 
-		liftIO $ send READY
-		void $ liftIO $ concurrently sender receiver
-		liftIO $ stopWatchingChangedRefs h
-		stop
-	go Nothing = stop
+                liftIO $ send READY
+                void $ liftIO $ concurrently sender receiver
+                liftIO $ stopWatchingChangedRefs h
+                stop
+        go Nothing = stop
 
 send :: Notification -> IO ()
 send n = do
-	putStrLn $ genMessage n
-	hFlush stdout
+        putStrLn $ genMessage n
+        hFlush stdout

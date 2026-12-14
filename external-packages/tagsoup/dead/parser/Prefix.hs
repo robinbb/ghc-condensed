@@ -10,22 +10,22 @@ import Text.HTML.TagSoup.Entity
 
 data Tags
      = Comment String
-	 | OpenStart String
-	 | OpenShut
-	 | OpenFinish
-	 | OpenAtt String String
-	 | Text String
-	 | Close String
-	 | Warning String
-	 | Pos Position
-	   deriving Show
+         | OpenStart String
+         | OpenShut
+         | OpenFinish
+         | OpenAtt String String
+         | Text String
+         | Close String
+         | Warning String
+         | Pos Position
+           deriving Show
 
 
 
 endBy opts str (s0,p0,w0)
-	| str `isPrefixOf` s0 = ("",(drop (length str) s0,p0,w0))
-	| null s0 = ("",(s0,p0,w0))
-	| otherwise = (head s0:v,spw)
+        | str `isPrefixOf` s0 = ("",(drop (length str) s0,p0,w0))
+        | null s0 = ("",(s0,p0,w0))
+        | otherwise = (head s0:v,spw)
         where (v,spw) = endBy opts str (tail s0,p0,w0)
 
 literal opts str (s0,p0,w0)
@@ -36,10 +36,10 @@ clearWarn opts (s0,p0,w0) = ("",(s0,p0,[]))
 
 
 name opts (s0,p0,w0) = (a,(b,p0,w0))
-	where (a,b) = span isAlphaNum s0
+        where (a,b) = span isAlphaNum s0
 
 spaces opts (s0,p0,w0) = (a,(b,p0,w0))
-	where (a,b) = span isSpace s0
+        where (a,b) = span isSpace s0
 
 
 entityNameHashX x = entityName ("#x" ++ x)
@@ -48,7 +48,7 @@ entityName x = [Text $ "&" ++ x ++ ";"]
 
 
 takeWhileNot opts str (s0,p0,w0) = (a,(b,p0,w0))
-	where (a,b) = span (`notElem` str) s0
+        where (a,b) = span (`notElem` str) s0
 
 
 innerTexts xs = concat [x | Text x <- xs]

@@ -22,52 +22,52 @@ import Git.Types
 
 cmd :: Command
 cmd = withAnnexOptions [jsonOptions] $
-	command "merge" SectionMaintenance
-		"merge changes from remotes"
-		(paramOptional paramRef) (seek <$$> optParser)
+        command "merge" SectionMaintenance
+                "merge changes from remotes"
+                (paramOptional paramRef) (seek <$$> optParser)
 
 data MergeOptions = MergeOptions
-	{ mergeBranches :: [String]
-	, allowUnrelatedHistories :: Bool
-	}
+        { mergeBranches :: [String]
+        , allowUnrelatedHistories :: Bool
+        }
 
 optParser :: CmdParamsDesc -> Parser MergeOptions
 optParser desc = MergeOptions
-	<$> cmdParams desc
-	<*> parseUnrelatedHistoriesOption
+        <$> cmdParams desc
+        <*> parseUnrelatedHistoriesOption
 
 seek :: MergeOptions -> CommandSeek
 seek o
-	| mergeBranches o == [] = do
-		prepMerge
-		commandAction mergeAnnexBranch
-		commandAction (mergeSyncedBranch o)
-	| otherwise = do
-		prepMerge
-		forM_ (mergeBranches o) $
-			commandAction . mergeBranch o . Git.Ref . encodeBS
+        | mergeBranches o == [] = do
+                prepMerge
+                commandAction mergeAnnexBranch
+                commandAction (mergeSyncedBranch o)
+        | otherwise = do
+                prepMerge
+                forM_ (mergeBranches o) $
+                        commandAction . mergeBranch o . Git.Ref . encodeBS
 
 mergeAnnexBranch :: CommandStart
 mergeAnnexBranch = starting "merge" ai si $ do
-	_ <- Annex.Branch.update
-	-- commit explicitly, in case no remote branches were merged
-	Annex.Branch.commit =<< Annex.Branch.commitMessage
-	next $ return True
+        _ <- Annex.Branch.update
+        -- commit explicitly, in case no remote branches were merged
+        Annex.Branch.commit =<< Annex.Branch.commitMessage
+        next $ return True
   where
-	ai = ActionItemOther (Just (UnquotedString (fromRef Annex.Branch.name)))
-	si = SeekInput []
+        ai = ActionItemOther (Just (UnquotedString (fromRef Annex.Branch.name)))
+        si = SeekInput []
 
 mergeSyncedBranch :: MergeOptions -> CommandStart
 mergeSyncedBranch o = do
-	mc <- mergeConfig (allowUnrelatedHistories o)
-	mergeLocalLikePull mc def =<< getCurrentBranch
+        mc <- mergeConfig (allowUnrelatedHistories o)
+        mergeLocalLikePull mc def =<< getCurrentBranch
 
 mergeBranch :: MergeOptions -> Git.Ref -> CommandStart
 mergeBranch o r = starting "merge" ai si $ do
-	currbranch <- getCurrentBranch
-	mc <- mergeConfig (allowUnrelatedHistories o)
-	let so = def { notOnlyAnnexOption = True }
-	next $ merge currbranch mc so Git.Branch.ManualCommit [(r, noop)]
+        currbranch <- getCurrentBranch
+        mc <- mergeConfig (allowUnrelatedHistories o)
+        let so = def { notOnlyAnnexOption = True }
+        next $ merge currbranch mc so Git.Branch.ManualCommit [(r, noop)]
   where
-	ai = ActionItemOther (Just (UnquotedString (Git.fromRef r)))
-	si = SeekInput []
+        ai = ActionItemOther (Just (UnquotedString (Git.fromRef r)))
+        si = SeekInput []

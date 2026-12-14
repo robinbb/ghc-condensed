@@ -8,11 +8,11 @@
 {-# LANGUAGE OverloadedStrings, TupleSections #-}
 
 module Logs.Cluster (
-	module Types.Cluster,
-	getClusters,
-	loadClusters,
-	preLoadClusters,
-	recordCluster,
+        module Types.Cluster,
+        getClusters,
+        loadClusters,
+        preLoadClusters,
+        recordCluster,
 ) where
 
 import Data.Function (id, ($), (.))
@@ -32,7 +32,7 @@ getClusters = maybe loadClusters id =<< Annex.getState Annex.clusters
 {- This works around a module dependency loop. -}
 preLoadClusters :: Annex ()
 preLoadClusters = Annex.changeState $ \s ->
-	s { Annex.clusters = Just loadClusters }
+        s { Annex.clusters = Just loadClusters }
 
 {- Loads the clusters and caches it for later.
  -
@@ -42,8 +42,8 @@ preLoadClusters = Annex.changeState $ \s ->
  -}
 loadClusters :: Annex Clusters
 loadClusters = do
-	dead <- (S.fromList . map ClusterNodeUUID)
-		<$> trustGet DeadTrusted
-	clusters <- getClustersWith (M.map (`S.difference` dead))
-	Annex.changeState $ \s -> s { Annex.clusters = Just (pure clusters) }
-	return clusters
+        dead <- (S.fromList . map ClusterNodeUUID)
+                <$> trustGet DeadTrusted
+        clusters <- getClustersWith (M.map (`S.difference` dead))
+        Annex.changeState $ \s -> s { Annex.clusters = Just (pure clusters) }
+        return clusters

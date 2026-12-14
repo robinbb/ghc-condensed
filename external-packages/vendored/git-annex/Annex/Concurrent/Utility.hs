@@ -32,9 +32,9 @@ getConcurrency' (ConcurrencyGitConfig c) = c
  - CPU cores. Useful for things that are known to be CPU bound. -}
 concurrencyUpToCpus :: Concurrency -> IO Int
 concurrencyUpToCpus c = do
-	let cn = case c of
-		Concurrent n -> n
-		NonConcurrent -> 1
-		ConcurrentPerCpu -> 1
-	pn <- getNumProcessors
-	return (min cn pn)
+        let cn = case c of
+                Concurrent n -> n
+                NonConcurrent -> 1
+                ConcurrentPerCpu -> 1
+        pn <- getNumProcessors
+        return (min cn pn)

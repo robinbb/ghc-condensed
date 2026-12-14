@@ -8,8 +8,8 @@
 -- @chapter Chinese Remainder Algorithm
 
 module CRA (binCRA, seq_list_CRA0, seq_list_CRA,
-	    -- par_binCRA, tree_IMCRA0,
-	    isPrime) where
+            -- par_binCRA, tree_IMCRA0,
+            isPrime) where
 
 -- @menu
 -- * Imports::			
@@ -53,7 +53,7 @@ isPrime' n l1     | n < l1*l1        = True
 par_binCRA :: Integer -> Integer -> Integer -> Integer -> Integer -> Integer
 
 par_binCRA m1 m2 inv a1 a2 =
-			 (if d == 0 then a1
+                         (if d == 0 then a1
                                     else a)
                          `sparking` rnf a
                          where ab = modHom m2 a1
@@ -95,11 +95,11 @@ seq_list_CRA :: Integer -> [Integer] -> [Integer] -> [Integer] -> (Integer,Integ
 seq_list_CRA mBound (m:ms) (r:rs) (d:ds)  = seq_list_CRA' mBound ms rs ds m r
 
 seq_list_CRA' :: Integer -> [Integer] -> [Integer] -> [Integer] -> Integer -> Integer ->
-	    (Integer,Integer)
+            (Integer,Integer)
 seq_list_CRA' mBound (m:ms) (r:rs) (d:ds) accM accR
   | accM > mBound = (accM, accR)
-  | d == 0     	  = seq_list_CRA' mBound ms rs ds accM accR
-  | otherwise  	  = -- trace ("seq_list_CRA': (m,accM) = " ++ (show (m,accM))) $
+  | d == 0        = seq_list_CRA' mBound ms rs ds accM accR
+  | otherwise     = -- trace ("seq_list_CRA': (m,accM) = " ++ (show (m,accM))) $
                          seq_list_CRA' mBound ms rs ds (m*accM)
                                        (my_cra accM m (modInv m accM) accR r)
                          where my_cra = binCRA {- or par_binCRA -}
@@ -117,11 +117,11 @@ seq_list_CRA' mBound (m:ms) (r:rs) (d:ds) accM accR
 -- Note: ms as ds are infinte lists
 
 tree_IMCRA0 :: Integer -> [Integer] -> [Integer] -> [Integer] ->
-	       (Integer,Integer)
+               (Integer,Integer)
 
 
 tree_IMCRA0 n ms as ds =
-	let
+        let
          res@(m, a, fails) = {-parGlobal 11 11 (forcelist ms')
                                 (parGlobal 12 12 (forcelist as')
                                  (parGlobal 13 13 (forcelist ds') -}

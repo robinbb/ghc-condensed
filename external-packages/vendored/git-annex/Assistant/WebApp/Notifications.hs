@@ -39,10 +39,10 @@ import qualified Data.Aeson.Types as Aeson
  -}
 autoUpdate :: Text -> Route WebApp -> Int -> Int -> Widget
 autoUpdate tident geturl ms_delay ms_startdelay = do
-	let delay = Aeson.String (T.pack (show ms_delay))
-	let startdelay = Aeson.String (T.pack (show ms_startdelay))
-	let ident = Aeson.String tident
-	$(widgetFile "notifications/longpolling")
+        let delay = Aeson.String (T.pack (show ms_delay))
+        let startdelay = Aeson.String (T.pack (show ms_startdelay))
+        let ident = Aeson.String tident
+        $(widgetFile "notifications/longpolling")
 
 {- Notifier urls are requested by the javascript, to avoid allocation
  - of NotificationIds when noscript pages are loaded. This constructs a
@@ -50,14 +50,14 @@ autoUpdate tident geturl ms_delay ms_startdelay = do
  -}
 notifierUrl :: (NotificationId -> Route WebApp) -> Assistant NotificationBroadcaster -> Handler RepPlain
 notifierUrl route broadcaster = do
-	(urlbits, _params) <- renderRoute . route <$> newNotifier broadcaster
-	webapp <- getYesod
-	return $ RepPlain $ toContent $ T.concat
-		[ "/"
-		, T.intercalate "/" urlbits
-		, "?auth="
-		, fromAuthToken (authToken webapp)
-		]
+        (urlbits, _params) <- renderRoute . route <$> newNotifier broadcaster
+        webapp <- getYesod
+        return $ RepPlain $ toContent $ T.concat
+                [ "/"
+                , T.intercalate "/" urlbits
+                , "?auth="
+                , fromAuthToken (authToken webapp)
+                ]
 
 getNotifierTransfersR :: Handler RepPlain
 getNotifierTransfersR = notifierUrl TransfersR getTransferBroadcaster
@@ -68,7 +68,7 @@ getNotifierSideBarR = notifierUrl SideBarR getAlertBroadcaster
 getNotifierRepoListR :: RepoSelector -> Handler RepPlain
 getNotifierRepoListR reposelector = notifierUrl route getRepoListBroadcaster
   where
-	route nid = RepoListR nid reposelector
+        route nid = RepoListR nid reposelector
 
 getNotifierGlobalRedirR :: Handler RepPlain
 getNotifierGlobalRedirR = notifierUrl GlobalRedirR getGlobalRedirBroadcaster
@@ -87,6 +87,6 @@ getGlobalRedirBroadcaster =  globalRedirNotifier <$> getDaemonStatus
 
 getGlobalRedirR :: NotificationId -> Handler RepPlain
 getGlobalRedirR nid = do
-	waitNotifier getGlobalRedirBroadcaster nid
-	maybe (getGlobalRedirR nid) (return . RepPlain . toContent . T.pack)
-		=<< globalRedirUrl <$> liftAssistant getDaemonStatus
+        waitNotifier getGlobalRedirBroadcaster nid
+        maybe (getGlobalRedirR nid) (return . RepPlain . toContent . T.pack)
+                =<< globalRedirUrl <$> liftAssistant getDaemonStatus

@@ -20,15 +20,15 @@ import Assistant.WebApp.RepoList
 {- The main configuration screen. -}
 getConfigurationR :: Handler Html
 getConfigurationR = ifM inFirstRun
-	( redirect FirstRepositoryR
-	, page "Configuration" (Just Configuration) $ do
-		$(widgetFile "configurators/main")
-	)
+        ( redirect FirstRepositoryR
+        , page "Configuration" (Just Configuration) $ do
+                $(widgetFile "configurators/main")
+        )
 
 getAddRepositoryR :: Handler Html
 getAddRepositoryR = page "Add Repository" (Just Configuration) $ do
-	let repolist = repoListDisplay mainRepoSelector
-	$(widgetFile "configurators/addrepository")
+        let repolist = repoListDisplay mainRepoSelector
+        $(widgetFile "configurators/addrepository")
 
 makeMiscRepositories :: Widget
 makeMiscRepositories = $(widgetFile "configurators/addrepository/misc")

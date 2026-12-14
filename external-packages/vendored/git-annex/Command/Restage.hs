@@ -16,13 +16,13 @@ import Annex.Link
 
 cmd :: Command
 cmd = command "restage" SectionPlumbing 
-	"estages unlocked files in the git index"
-	paramNothing (withParams seek)
+        "estages unlocked files in the git index"
+        paramNothing (withParams seek)
 
 seek :: CmdParams -> CommandSeek
 seek = withNothing (commandAction start)
 
 start :: CommandStart
 start = starting "restage" (ActionItemOther Nothing) (SeekInput []) $ do
-	restagePointerFiles =<< Annex.gitRepo
-	next $ return True
+        restagePointerFiles =<< Annex.gitRepo
+        next $ return True

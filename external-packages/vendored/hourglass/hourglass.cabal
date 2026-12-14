@@ -42,7 +42,7 @@ Library
                    , Data.Hourglass.Utils
   Build-depends:     base >= 4 && < 5
                    , deepseq
-  ghc-options:       -Wall -Wtabs
+  ghc-options:       -Wall
   Default-Language:  Haskell2010
   if os(windows)
      cpp-options:    -DWINDOWS

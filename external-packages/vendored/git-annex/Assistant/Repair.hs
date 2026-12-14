@@ -48,76 +48,76 @@ import Control.Concurrent.Async
  - repair. If that fails, pops up an alert. -}
 repairWhenNecessary :: UrlRenderer -> UUID -> Maybe Remote -> FsckResults -> Assistant Bool
 repairWhenNecessary urlrenderer u mrmt fsckresults
-	| foundBroken fsckresults = do
-		liftAnnex $ writeFsckResults u fsckresults
-		repodesc <- liftAnnex $ Remote.prettyUUID u
-		ok <- alertWhile (repairingAlert repodesc)
-			(runRepair u mrmt False)
+        | foundBroken fsckresults = do
+                liftAnnex $ writeFsckResults u fsckresults
+                repodesc <- liftAnnex $ Remote.prettyUUID u
+                ok <- alertWhile (repairingAlert repodesc)
+                        (runRepair u mrmt False)
 #ifdef WITH_WEBAPP
-		unless ok $ do
-			button <- mkAlertButton True (T.pack "Click Here") urlrenderer $
-				RepairRepositoryR u
-			void $ addAlert $ brokenRepositoryAlert [button]
+                unless ok $ do
+                        button <- mkAlertButton True (T.pack "Click Here") urlrenderer $
+                                RepairRepositoryR u
+                        void $ addAlert $ brokenRepositoryAlert [button]
 #endif
-		return ok
-	| otherwise = return False
+                return ok
+        | otherwise = return False
 
 runRepair :: UUID -> Maybe Remote -> Bool -> Assistant Bool
 runRepair u mrmt destructiverepair = do
-	fsckresults <- liftAnnex $ readFsckResults u
-	myu <- liftAnnex getUUID
-	ok <- if u == myu
-		then localrepair fsckresults
-		else remoterepair fsckresults
-	liftAnnex $ clearFsckResults u
-	debug [ "Repaired", show u, show ok ]
+        fsckresults <- liftAnnex $ readFsckResults u
+        myu <- liftAnnex getUUID
+        ok <- if u == myu
+                then localrepair fsckresults
+                else remoterepair fsckresults
+        liftAnnex $ clearFsckResults u
+        debug [ "Repaired", show u, show ok ]
 
-	return ok
+        return ok
   where
-	localrepair fsckresults = do
-		-- Stop the watcher from running while running repairs.
-		changeSyncable Nothing False
+        localrepair fsckresults = do
+                -- Stop the watcher from running while running repairs.
+                changeSyncable Nothing False
 
-		-- This intentionally runs the repair inside the Annex
-		-- monad, which is not strictly necessary, but keeps
-		-- other threads that might be trying to use the Annex
-		-- from running until it completes.
-		ok <- liftAnnex $ repair fsckresults Nothing
+                -- This intentionally runs the repair inside the Annex
+                -- monad, which is not strictly necessary, but keeps
+                -- other threads that might be trying to use the Annex
+                -- from running until it completes.
+                ok <- liftAnnex $ repair fsckresults Nothing
 
-		-- Run a background fast fsck if a destructive repair had
-		-- to be done, to ensure that the git-annex branch
-		-- reflects the current state of the repo.
-		when destructiverepair $
-			backgroundfsck [ Param "--fast" ]
+                -- Run a background fast fsck if a destructive repair had
+                -- to be done, to ensure that the git-annex branch
+                -- reflects the current state of the repo.
+                when destructiverepair $
+                        backgroundfsck [ Param "--fast" ]
 
-		-- Start the watcher running again. This also triggers it to
-		-- do a startup scan, which is especially important if the
-		-- git repo repair removed files from the index file. Those
-		-- files will be seen as new, and re-added to the repository.
-		when (ok || destructiverepair) $
-			changeSyncable Nothing True
+                -- Start the watcher running again. This also triggers it to
+                -- do a startup scan, which is especially important if the
+                -- git repo repair removed files from the index file. Those
+                -- files will be seen as new, and re-added to the repository.
+                when (ok || destructiverepair) $
+                        changeSyncable Nothing True
 
-		return ok
+                return ok
 
-	remoterepair fsckresults = case Remote.repairRepo =<< mrmt of
-		Nothing -> return False
-		Just mkrepair -> do
-			thisrepopath <- liftIO . absPath
-				=<< liftAnnex (fromRepo Git.repoPath)
-			a <- liftAnnex $ mkrepair $
-				repair fsckresults (Just (fromOsPath thisrepopath))
-			liftIO $ catchBoolIO a
+        remoterepair fsckresults = case Remote.repairRepo =<< mrmt of
+                Nothing -> return False
+                Just mkrepair -> do
+                        thisrepopath <- liftIO . absPath
+                                =<< liftAnnex (fromRepo Git.repoPath)
+                        a <- liftAnnex $ mkrepair $
+                                repair fsckresults (Just (fromOsPath thisrepopath))
+                        liftIO $ catchBoolIO a
 
-	repair fsckresults referencerepo = do
-		(ok, modifiedbranches) <- inRepo $
-			runRepairOf fsckresults trackingOrSyncBranch destructiverepair referencerepo
-		when destructiverepair $
-			repairAnnexBranch modifiedbranches
-		return ok
-	
-	backgroundfsck params = liftIO $ void $ async $ do
-		program <- programPath
-		batchCommand (fromOsPath program) (Param "fsck" : params)
+        repair fsckresults referencerepo = do
+                (ok, modifiedbranches) <- inRepo $
+                        runRepairOf fsckresults trackingOrSyncBranch destructiverepair referencerepo
+                when destructiverepair $
+                        repairAnnexBranch modifiedbranches
+                return ok
+        
+        backgroundfsck params = liftIO $ void $ async $ do
+                program <- programPath
+                batchCommand (fromOsPath program) (Param "fsck" : params)
 
 {- Detect when a git lock file exists and has no git process currently
  - writing to it. This strongly suggests it is a stale lock file.
@@ -137,29 +137,29 @@ runRepair u mrmt destructiverepair = do
  -}
 repairStaleGitLocks :: Git.Repo -> Assistant Bool
 repairStaleGitLocks r = do
-	lockfiles <- liftIO $ filter islock
-		<$> emptyWhenDoesNotExist (findgitfiles r)
-	repairStaleLocks lockfiles
-	return $ not $ null lockfiles
+        lockfiles <- liftIO $ filter islock
+                <$> emptyWhenDoesNotExist (findgitfiles r)
+        repairStaleLocks lockfiles
+        return $ not $ null lockfiles
   where
-	findgitfiles = dirContentsRecursiveSkipping (== dropTrailingPathSeparator (annexDir standardGitLocationMaker)) True . Git.localGitDir
-	islock f
-		| literalOsPath "gc.pid" `OS.isInfixOf` f = False
-		| literalOsPath ".lock" `OS.isSuffixOf` f = True
-		| takeFileName f == literalOsPath "MERGE_HEAD" = True
-		| otherwise = False
+        findgitfiles = dirContentsRecursiveSkipping (== dropTrailingPathSeparator (annexDir standardGitLocationMaker)) True . Git.localGitDir
+        islock f
+                | literalOsPath "gc.pid" `OS.isInfixOf` f = False
+                | literalOsPath ".lock" `OS.isSuffixOf` f = True
+                | takeFileName f == literalOsPath "MERGE_HEAD" = True
+                | otherwise = False
 
 repairStaleLocks :: [OsPath] -> Assistant ()
 repairStaleLocks lockfiles = go =<< getsizes
   where
-	getsize lf = catchMaybeIO $ (\s -> (lf, s))
-		<$> getFileSize lf
-	getsizes = liftIO $ catMaybes <$> mapM getsize lockfiles
-	go [] = return ()
-	go l = whenM (liftIO $ null <$> Lsof.query ("--" : map (fromOsPath . fst) l)) $ do
-		debug ["Waiting for 60 seconds to check stale git lock file"]
-		liftIO $ threadDelaySeconds $ SecondsDelay 60
-		l' <- getsizes
-		if l' == l
-			then liftIO $ mapM_ (removeWhenExistsWith removeFile . fst) l
-			else go l'
+        getsize lf = catchMaybeIO $ (\s -> (lf, s))
+                <$> getFileSize lf
+        getsizes = liftIO $ catMaybes <$> mapM getsize lockfiles
+        go [] = return ()
+        go l = whenM (liftIO $ null <$> Lsof.query ("--" : map (fromOsPath . fst) l)) $ do
+                debug ["Waiting for 60 seconds to check stale git lock file"]
+                liftIO $ threadDelaySeconds $ SecondsDelay 60
+                l' <- getsizes
+                if l' == l
+                        then liftIO $ mapM_ (removeWhenExistsWith removeFile . fst) l
+                        else go l'

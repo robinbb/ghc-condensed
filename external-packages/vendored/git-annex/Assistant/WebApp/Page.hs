@@ -29,7 +29,7 @@ import qualified Text.Hamlet as Hamlet
 import Data.Text (Text)
 
 data NavBarItem = DashBoard | Configuration | About
-	deriving (Eq, Ord, Enum, Bounded)
+        deriving (Eq, Ord, Enum, Bounded)
 
 navBarName :: NavBarItem -> Text
 navBarName DashBoard = "Dashboard"
@@ -54,9 +54,9 @@ selectNavBar = ifM inFirstRun (return firstRunNavBar, return defaultNavBar)
  - be highlighted on the navbar. -}
 page :: Hamlet.Html -> Maybe NavBarItem -> Widget -> Handler Html
 page title navbaritem content = customPage navbaritem $ do
-	setTitle title
-	content
-	sideBarDisplay
+        setTitle title
+        content
+        sideBarDisplay
 
 {- A custom page, with no title or sidebar set. -}
 customPage :: Maybe NavBarItem -> Widget -> Handler Html
@@ -64,22 +64,22 @@ customPage = customPage' True
 
 customPage' :: Bool -> Maybe NavBarItem -> Widget -> Handler Html
 customPage' with_longpolling navbaritem content = do
-	webapp <- getYesod
-	case cannotRun webapp of
-		Nothing -> do
-			navbar <- map navdetails <$> selectNavBar
-			pageinfo <- widgetToPageContent $ do
-				addStylesheet $ StaticR css_bootstrap_css
-				addStylesheet $ StaticR css_bootstrap_theme_css
-				addScript $ StaticR js_jquery_full_js
-				addScript $ StaticR js_bootstrap_js
-				when with_longpolling $
-					addScript $ StaticR js_longpolling_js
-				$(widgetFile "page")
-			withUrlRenderer $(Hamlet.hamletFile $ hamletTemplate "bootstrap")
-		Just msg -> giveup msg
+        webapp <- getYesod
+        case cannotRun webapp of
+                Nothing -> do
+                        navbar <- map navdetails <$> selectNavBar
+                        pageinfo <- widgetToPageContent $ do
+                                addStylesheet $ StaticR css_bootstrap_css
+                                addStylesheet $ StaticR css_bootstrap_theme_css
+                                addScript $ StaticR js_jquery_full_js
+                                addScript $ StaticR js_bootstrap_js
+                                when with_longpolling $
+                                        addScript $ StaticR js_longpolling_js
+                                $(widgetFile "page")
+                        withUrlRenderer $(Hamlet.hamletFile $ hamletTemplate "bootstrap")
+                Just msg -> giveup msg
   where
-	navdetails i = (navBarName i, navBarRoute i, Just i == navbaritem)
+        navdetails i = (navBarName i, navBarRoute i, Just i == navbaritem)
 
 controlMenu :: Widget
 controlMenu = $(widgetFile "controlmenu")

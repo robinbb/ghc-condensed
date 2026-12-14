@@ -24,11 +24,11 @@ alternate _ _ _ b | fullBoard b = []
 alternate _ _ _ b | static b == XWin = []
 alternate _ _ _ b | static b == OWin = []
 alternate player f g board = move:alternate opposition g f board'
-	where
-	move@(board',_) = best f possibles scores
-	scores = map (bestMove opposition g f) possibles
-	possibles = newPositions player board
-	opposition = opposite player
+        where
+        move@(board',_) = best f possibles scores
+        scores = map (bestMove opposition g f) possibles
+        possibles = newPositions player board
+        opposition = opposite player
 
 opposite :: Piece -> Piece
 opposite X = O
@@ -38,11 +38,11 @@ opposite _ = error "opposite: unexpected argument"
 
 best :: Player -> [Board] -> [Evaluation] -> Move
 best f (b:bs) (s:ss) = best' b s bs ss
-	where
-	best' b s [] [] = (b,s)
-	best' b s (b':bs) (s':ss) | s==(f s s') = best' b s bs ss
-				  | otherwise 	    = best' b' s' bs ss
-	best' _ _ _ _ = error "best': unexpected arguments"
+        where
+        best' b s [] [] = (b,s)
+        best' b s (b':bs) (s':ss) | s==(f s s') = best' b s bs ss
+                                  | otherwise       = best' b' s' bs ss
+        best' _ _ _ _ = error "best': unexpected arguments"
 best _ _ _ = error "best: unexpected arguments"
 
 showMove :: Move -> String
@@ -69,14 +69,14 @@ max' XWin _ = XWin
 max' _ XWin = XWin
 max' b OWin = b
 max' OWin b = b
-max' a@(Score x) b@(Score y) 	| x>y = a
-			 	| otherwise = b
+max' a@(Score x) b@(Score y)    | x>y = a
+                                | otherwise = b
 
 min' :: Evaluation -> Evaluation -> Evaluation
 min' OWin _ = OWin
 min' _ OWin = OWin
 min' b XWin = b
 min' XWin b = b
-min' a@(Score x) b@(Score y) 	| x<y = a
-				| otherwise = b
+min' a@(Score x) b@(Score y)    | x<y = a
+                                | otherwise = b
 

@@ -394,8 +394,8 @@ data PartialExpr = NoOp
 
 type StaticComponent
     =  (
-     	 DExprEnv,
-     	 -- == AList Naam DExpr, the program's types
+         DExprEnv,
+         -- == AList Naam DExpr, the program's types
 
          DSubst,
          -- == AList Naam Domain, the simplest domains of functions

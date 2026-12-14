@@ -86,7 +86,7 @@ library
   else
     other-modules: Data.Memory.MemMap.Posix
 
-  ghc-options:      -Wall -Wtabs
+  ghc-options:      -Wall
   default-language: Haskell2010
 
 test-suite test-memory

@@ -6,11 +6,11 @@
  -}
 
 module Types.CatFileHandles (
-	CatFileHandles(..),
-	catFileHandlesNonConcurrent,
-	catFileHandlesPool,
-	CatMap(..),
-	emptyCatMap,
+        CatFileHandles(..),
+        catFileHandlesNonConcurrent,
+        catFileHandlesPool,
+        CatMap(..),
+        emptyCatMap,
 ) where
 
 import Data.Functor ((<$>))
@@ -23,13 +23,13 @@ import Utility.ResourcePool
 import Git.CatFile (CatFileHandle, CatFileMetaDataHandle)
 
 data CatFileHandles
-	= CatFileHandlesNonConcurrent CatMap
-	| CatFileHandlesPool (TMVar CatMap)
+        = CatFileHandlesNonConcurrent CatMap
+        | CatFileHandlesPool (TMVar CatMap)
 
 data CatMap = CatMap
-	{ catFileMap :: M.Map FilePath (ResourcePool CatFileHandle)
-	, catFileMetaDataMap :: M.Map FilePath (ResourcePool CatFileMetaDataHandle)
-	}
+        { catFileMap :: M.Map FilePath (ResourcePool CatFileHandle)
+        , catFileMetaDataMap :: M.Map FilePath (ResourcePool CatFileMetaDataHandle)
+        }
 
 emptyCatMap :: CatMap
 emptyCatMap = CatMap M.empty M.empty

@@ -8,16 +8,16 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 module Types.Difference (
-	Difference(..),
-	Differences(..),
-	readDifferences,
-	showDifferences,
-	getDifferences,
-	differenceConfigKey,
-	differenceConfigVal,
-	hasDifference,
-	listDifferences,
-	mkDifferences,
+        Difference(..),
+        Differences(..),
+        readDifferences,
+        showDifferences,
+        getDifferences,
+        differenceConfigKey,
+        differenceConfigVal,
+        hasDifference,
+        listDifferences,
+        mkDifferences,
 ) where
 
 import Data.String (fromString)
@@ -62,46 +62,46 @@ import qualified Data.Set as S
 -- ensure that any Difference that can be expressed is supported.
 -- So, a new repository version would be Version6, rather than Version Int.
 data Difference
-	= ObjectHashLower
-	| OneLevelObjectHash
-	| OneLevelBranchHash
-	| Simulation
-	deriving (Show, Read, Eq, Ord, Enum, Bounded)
+        = ObjectHashLower
+        | OneLevelObjectHash
+        | OneLevelBranchHash
+        | Simulation
+        deriving (Show, Read, Eq, Ord, Enum, Bounded)
 
 -- This type is used internally for efficient checking for differences,
 -- but converted to S.Set Difference for serialization.
 data Differences
-	= Differences
-		{ objectHashLower :: Bool
-		, oneLevelObjectHash :: Bool
-		, oneLevelBranchHash :: Bool
-		, simulation :: Bool
-		}
-	| UnknownDifferences
+        = Differences
+                { objectHashLower :: Bool
+                , oneLevelObjectHash :: Bool
+                , oneLevelBranchHash :: Bool
+                , simulation :: Bool
+                }
+        | UnknownDifferences
 
 -- UnknownDifferences cannot be equal
 instance Eq Differences where
-	UnknownDifferences == _ = False
-	_ == UnknownDifferences = False
-	a == b = objectHashLower a == objectHashLower b
-		&& oneLevelObjectHash a == oneLevelObjectHash b
-		&& oneLevelBranchHash a == oneLevelBranchHash b
-		&& simulation a == simulation b
+        UnknownDifferences == _ = False
+        _ == UnknownDifferences = False
+        a == b = objectHashLower a == objectHashLower b
+                && oneLevelObjectHash a == oneLevelObjectHash b
+                && oneLevelBranchHash a == oneLevelBranchHash b
+                && simulation a == simulation b
 
 appendDifferences :: Differences -> Differences -> Differences
 appendDifferences a@(Differences {}) b@(Differences {}) = a
-	{ objectHashLower = objectHashLower a || objectHashLower b
-	, oneLevelObjectHash = oneLevelObjectHash a || oneLevelObjectHash b
-	, oneLevelBranchHash = oneLevelBranchHash a || oneLevelBranchHash b
-	, simulation = simulation a || simulation b
-	}
+        { objectHashLower = objectHashLower a || objectHashLower b
+        , oneLevelObjectHash = oneLevelObjectHash a || oneLevelObjectHash b
+        , oneLevelBranchHash = oneLevelBranchHash a || oneLevelBranchHash b
+        , simulation = simulation a || simulation b
+        }
 appendDifferences _ _ = UnknownDifferences
 
 instance Semigroup Differences where
-	(<>) = appendDifferences
+        (<>) = appendDifferences
 
 instance Monoid Differences where
-	mempty = Differences False False False False
+        mempty = Differences False False False False
 
 readDifferences :: String -> Differences
 readDifferences = maybe UnknownDifferences mkDifferences . readish
@@ -111,11 +111,11 @@ showDifferences = show . S.fromList . listDifferences
 
 getDifferences :: Git.Repo -> Differences
 getDifferences r = mkDifferences $ S.fromList $
-	mapMaybe getmaybe [minBound .. maxBound]
+        mapMaybe getmaybe [minBound .. maxBound]
   where
-	getmaybe d = case Git.Config.isTrueFalse' =<< flip Git.Config.getMaybe r =<< differenceConfigKey d of
-		Just True -> Just d
-		_ -> Nothing
+        getmaybe d = case Git.Config.isTrueFalse' =<< flip Git.Config.getMaybe r =<< differenceConfigKey d of
+                Just True -> Just d
+                _ -> Nothing
 
 differenceConfigKey :: Difference -> Maybe ConfigKey
 differenceConfigKey ObjectHashLower = tunable "objecthashlower"
@@ -138,20 +138,20 @@ hasDifference Simulation ds = simulation ds
 
 listDifferences :: Differences -> [Difference]
 listDifferences d@(Differences {}) = map snd $
-	filter fst
-		[ (objectHashLower d, ObjectHashLower)
-		, (oneLevelObjectHash d, OneLevelObjectHash)
-		, (oneLevelBranchHash d, OneLevelBranchHash)
-		, (simulation d, Simulation)
-		]
+        filter fst
+                [ (objectHashLower d, ObjectHashLower)
+                , (oneLevelObjectHash d, OneLevelObjectHash)
+                , (oneLevelBranchHash d, OneLevelBranchHash)
+                , (simulation d, Simulation)
+                ]
 listDifferences UnknownDifferences = []
 
 mkDifferences :: S.Set Difference -> Differences
 mkDifferences s = Differences
-	{ objectHashLower = check ObjectHashLower
-	, oneLevelObjectHash = check OneLevelObjectHash
-	, oneLevelBranchHash = check OneLevelBranchHash
-	, simulation = check Simulation
-	}
+        { objectHashLower = check ObjectHashLower
+        , oneLevelObjectHash = check OneLevelObjectHash
+        , oneLevelBranchHash = check OneLevelBranchHash
+        , simulation = check Simulation
+        }
   where
-	check f = f `S.member` s
+        check f = f `S.member` s

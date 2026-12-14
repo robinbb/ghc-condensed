@@ -9,15 +9,14 @@
  - License: BSD-2-clause
  -}
 
-{-# OPTIONS_GHC -Wno-tabs #-}
 {-# LANGUAGE CPP #-}
 
 module Utility.FileIO.String
 (
 #ifdef WITH_OSPATH
-	readFileString,
-	writeFileString,
-	appendFileString,
+        readFileString,
+        writeFileString,
+        appendFileString,
 #endif
 ) where
 import Prelude  -- prelude-imports: no dump; list the names by hand

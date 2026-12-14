@@ -31,10 +31,10 @@ import qualified Data.DList as D
 parseLogLines :: A.Parser a -> A.Parser [a]
 parseLogLines parser = go D.empty
   where
-	go dl = do
-		line <- A.takeTill isEndOfLine
-		A.skipWhile isEndOfLine
-		let dl' = case A.parseOnly parser line of
-			Left _ -> dl
-			Right v -> D.snoc dl v
-		(A.endOfInput *> return (D.toList dl')) <|> go dl'
+        go dl = do
+                line <- A.takeTill isEndOfLine
+                A.skipWhile isEndOfLine
+                let dl' = case A.parseOnly parser line of
+                        Left _ -> dl
+                        Right v -> D.snoc dl v
+                (A.endOfInput *> return (D.toList dl')) <|> go dl'

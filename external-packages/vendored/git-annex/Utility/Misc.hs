@@ -6,26 +6,25 @@
  -}
 
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.Misc (
-	hGetContentsStrict,
-	separate,
-	separate',
-	separateEnd',
-	firstLine,
-	firstLine',
-	fileLines,
-	fileLines',
-	linesFile,
-	linesFile',
-	segment,
-	segmentDelim,
-	massReplace,
-	hGetSomeString,
-	exitBool,
+        hGetContentsStrict,
+        separate,
+        separate',
+        separateEnd',
+        firstLine,
+        firstLine',
+        fileLines,
+        fileLines',
+        linesFile,
+        linesFile',
+        segment,
+        segmentDelim,
+        massReplace,
+        hGetSomeString,
+        exitBool,
 
-	prop_segment_regressionTest,
+        prop_segment_regressionTest,
 ) where
 
 import Prelude (fromInteger)
@@ -63,22 +62,22 @@ hGetContentsStrict = hGetContents >=> \s -> length s `seq` return s
 separate :: (a -> Bool) -> [a] -> ([a], [a])
 separate c l = unbreak $ break c l
   where
-	unbreak (a, (_:b)) = (a, b)
-	unbreak r = r
+        unbreak (a, (_:b)) = (a, b)
+        unbreak r = r
 
 separate' :: (Word8 -> Bool) -> S.ByteString -> (S.ByteString, S.ByteString)
 separate' c l = unbreak $ S.break c l
   where
-	unbreak r@(a, b)
-		| S.null b = r
-		| otherwise = (a, S.tail b)
+        unbreak r@(a, b)
+                | S.null b = r
+                | otherwise = (a, S.tail b)
 
 separateEnd' :: (Word8 -> Bool) -> S.ByteString -> (S.ByteString, S.ByteString)
 separateEnd' c l = unbreak $ S.breakEnd c l
   where
-	unbreak r@(a, b)
-		| S.null a = r
-		| otherwise = (S.init a, b)
+        unbreak r@(a, b)
+                | S.null a = r
+                | otherwise = (S.init a, b)
 
 {- Breaks out the first line. -}
 firstLine :: String -> String
@@ -87,7 +86,7 @@ firstLine = takeWhile (/= '\n')
 firstLine' :: S.ByteString -> S.ByteString
 firstLine' = S.takeWhile (/= nl)
   where
-	nl = fromIntegral (ord '\n')
+        nl = fromIntegral (ord '\n')
 
 -- On windows, readFile does NewlineMode translation,
 -- stripping CR before LF. When converting to ByteString,
@@ -96,11 +95,11 @@ fileLines :: L.ByteString -> [L.ByteString]
 #ifdef mingw32_HOST_OS
 fileLines = map stripCR . L8.lines
   where
-	stripCR b = case L8.unsnoc b of
-		Nothing -> b
-		Just (b', e)
-			| e == '\r' -> b'
-			| otherwise -> b
+        stripCR b = case L8.unsnoc b of
+                Nothing -> b
+                Just (b', e)
+                        | e == '\r' -> b'
+                        | otherwise -> b
 #else
 fileLines = L8.lines
 #endif
@@ -109,11 +108,11 @@ fileLines' :: S.ByteString -> [S.ByteString]
 #ifdef mingw32_HOST_OS
 fileLines' = map stripCR . S8.lines
   where
-	stripCR b = case S8.unsnoc b of
-		Nothing -> b
-		Just (b', e)
-			| e == '\r' -> b'
-			| otherwise -> b
+        stripCR b = case S8.unsnoc b of
+                Nothing -> b
+                Just (b', e)
+                        | e == '\r' -> b'
+                        | otherwise -> b
 #else
 fileLines' = S8.lines
 #endif
@@ -140,27 +139,27 @@ linesFile' = S8.concat . concatMap (\x -> [x, S8.pack "\r\n"]) . fileLines'
 segment :: (a -> Bool) -> [a] -> [[a]]
 segment p l = map reverse $ go [] [] l
   where
-	go c r [] = reverse $ c:r
-	go c r (i:is)
-		| p i = go [] (c:r) is
-		| otherwise = go (i:c) r is
+        go c r [] = reverse $ c:r
+        go c r (i:is)
+                | p i = go [] (c:r) is
+                | otherwise = go (i:c) r is
 
 prop_segment_regressionTest :: Bool
 prop_segment_regressionTest = all id
-	-- Even an empty list is a segment.
-	[ segment (== "--") [] == [[]]
-	-- There are two segments in this list, even though the first is empty.
-	, segment (== "--") ["--", "foo", "bar"] == [[],["foo","bar"]]
-	]
+        -- Even an empty list is a segment.
+        [ segment (== "--") [] == [[]]
+        -- There are two segments in this list, even though the first is empty.
+        , segment (== "--") ["--", "foo", "bar"] == [[],["foo","bar"]]
+        ]
 
 {- Includes the delimiters as segments of their own. -}
 segmentDelim :: (a -> Bool) -> [a] -> [[a]]
 segmentDelim p l = map reverse $ go [] [] l
   where
-	go c r [] = reverse $ c:r
-	go c r (i:is)
-		| p i = go [] ([i]:c:r) is
-		| otherwise = go (i:c) r is
+        go c r [] = reverse $ c:r
+        go c r (i:is)
+                | p i = go [] ([i]:c:r) is
+                | otherwise = go (i:c) r is
 
 {- Replaces multiple values in a string.
  -
@@ -172,12 +171,12 @@ massReplace :: [(String, String)] -> String -> String
 massReplace vs = go [] vs
   where
 
-	go acc _ [] = concat $ reverse acc
-	go acc [] (c:cs) = go ([c]:acc) vs cs
-	go acc ((val, replacement):rest) s
-		| val `isPrefixOf` s =
-			go (replacement:acc) vs (drop (length val) s)
-		| otherwise = go acc rest s
+        go acc _ [] = concat $ reverse acc
+        go acc [] (c:cs) = go ([c]:acc) vs cs
+        go acc ((val, replacement):rest) s
+                | val `isPrefixOf` s =
+                        go (replacement:acc) vs (drop (length val) s)
+                | otherwise = go acc rest s
 
 {- Wrapper around hGetBufSome that returns a String.
  -
@@ -190,12 +189,12 @@ massReplace vs = go [] vs
  -}
 hGetSomeString :: Handle -> Int -> IO String
 hGetSomeString h sz = do
-	fp <- mallocForeignPtrBytes sz
-	len <- withForeignPtr fp $ \buf -> hGetBufSome h buf sz
-	map (chr . fromIntegral) <$> withForeignPtr fp (peekbytes len)
+        fp <- mallocForeignPtrBytes sz
+        len <- withForeignPtr fp $ \buf -> hGetBufSome h buf sz
+        map (chr . fromIntegral) <$> withForeignPtr fp (peekbytes len)
   where
-	peekbytes :: Int -> Ptr Word8 -> IO [Word8]
-	peekbytes len buf = mapM (peekElemOff buf) [0..pred len]
+        peekbytes :: Int -> Ptr Word8 -> IO [Word8]
+        peekbytes len buf = mapM (peekElemOff buf) [0..pred len]
 
 exitBool :: Bool -> IO a
 exitBool False = exitFailure

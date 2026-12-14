@@ -26,26 +26,26 @@ getRandomInts :: Int -> IO [Int]
 getRandomInts bound = getRandInt 2147483561 >>= \ s1 ->
                       getRandInt 2147483397 >>= \ s2 ->
                       let
-		        randomList = randomInts (s1+1) (s2+1)
+                        randomList = randomInts (s1+1) (s2+1)
                       in
                       return (map (`mod` bound) randomList )
 
 getRandomDoubles :: Double -> IO [Double]
 getRandomDoubles bound = getRandInt 2147483561 >>= \ s1 ->
-                      	 getRandInt 2147483397 >>= \ s2 ->
-                      	 let
+                         getRandInt 2147483397 >>= \ s2 ->
+                         let
                            -- Doubles uniformly distibuted in (0,1)
-		      	   randomList = randomDoubles (s1+1) (s2+1)
-                      	 in
-                      	 return (map (* bound) randomList)
+                           randomList = randomDoubles (s1+1) (s2+1)
+                         in
+                         return (map (* bound) randomList)
 
 getNormalRandomDoubles :: Double -> IO [Double]
 getNormalRandomDoubles bound = getRandInt 2147483561 >>= \ s1 ->
-                      	       getRandInt 2147483397 >>= \ s2 ->
-                      	       let
-		      	 	 randomList = normalRandomDoubles (s1+1) (s2+1)
-                      	       in
-                      	       return (map (* bound) randomList)
+                               getRandInt 2147483397 >>= \ s2 ->
+                               let
+                                 randomList = normalRandomDoubles (s1+1) (s2+1)
+                               in
+                               return (map (* bound) randomList)
 
 getRandInt :: Int -> IO Int
 getRandInt bound =
@@ -92,8 +92,8 @@ getStardate prec =
 stardate :: Int -> Stardate
 stardate tm = (issue, integer, fraction)
               where -- fraction = ( (tm%17280) *1000000) / 17280
-	            (tm_quot, tm_rem) = quotRem tm 17280
-	            fraction  = tm_rem * 3125 `div` 54
+                    (tm_quot, tm_rem) = quotRem tm 17280
+                    fraction  = tm_rem * 3125 `div` 54
                     integer'  = tm_quot + 9350
                     (int_quot, int_rem) = quotRem integer' 10000
                     integer   = int_rem

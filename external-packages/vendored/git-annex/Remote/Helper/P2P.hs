@@ -44,51 +44,51 @@ type WithConn a c = (ClosableConnection c -> Annex (ClosableConnection c, a)) ->
 
 store :: UUID -> RemoteGitConfig -> ProtoRunner (Maybe [UUID]) -> Key -> AssociatedFile -> Maybe OsPath -> MeterUpdate -> Annex ()
 store remoteuuid gc runner k af o p = do
-	let sizer = KeySizer k (fmap fst3 <$> prepSendAnnex k o)
-	let bwlimit = remoteAnnexBwLimitUpload gc <|> remoteAnnexBwLimit gc
-	metered (Just p) sizer bwlimit $ \_ p' ->
-		runner (P2P.put k af p') >>= \case
-			Just (Just fanoutuuids) -> 
-				storeFanout NoLiveUpdate k InfoPresent remoteuuid fanoutuuids
-			Just Nothing -> giveup "Transfer failed"
-			Nothing -> remoteUnavail
+        let sizer = KeySizer k (fmap fst3 <$> prepSendAnnex k o)
+        let bwlimit = remoteAnnexBwLimitUpload gc <|> remoteAnnexBwLimit gc
+        metered (Just p) sizer bwlimit $ \_ p' ->
+                runner (P2P.put k af p') >>= \case
+                        Just (Just fanoutuuids) -> 
+                                storeFanout NoLiveUpdate k InfoPresent remoteuuid fanoutuuids
+                        Just Nothing -> giveup "Transfer failed"
+                        Nothing -> remoteUnavail
 
 storeFanout :: LiveUpdate -> Key -> LogStatus -> UUID -> [UUID] -> Annex ()
 storeFanout lu k logstatus remoteuuid us = 
-	forM_ us $ \u ->
-		when (u /= remoteuuid) $
-			logChange lu k u logstatus
+        forM_ us $ \u ->
+                when (u /= remoteuuid) $
+                        logChange lu k u logstatus
 
 retrieve :: RemoteGitConfig -> (ProtoRunner (Bool, Verification)) -> Key -> AssociatedFile -> OsPath -> MeterUpdate -> VerifyConfig -> Annex Verification
 retrieve gc runner k af dest p verifyconfig = do
-	iv <- startVerifyKeyContentIncrementally verifyconfig k
-	let bwlimit = remoteAnnexBwLimitDownload gc <|> remoteAnnexBwLimit gc
-	metered (Just p) k bwlimit $ \m p' -> 
-		runner (P2P.get dest k iv af m p') >>= \case
-			Just (True, v) -> return v
-			Just (False, _) -> giveup "Transfer failed"
-			Nothing -> remoteUnavail
+        iv <- startVerifyKeyContentIncrementally verifyconfig k
+        let bwlimit = remoteAnnexBwLimitDownload gc <|> remoteAnnexBwLimit gc
+        metered (Just p) k bwlimit $ \m p' -> 
+                runner (P2P.get dest k iv af m p') >>= \case
+                        Just (True, v) -> return v
+                        Just (False, _) -> giveup "Transfer failed"
+                        Nothing -> remoteUnavail
 
 remove :: UUID -> ProtoRunner (Either String Bool, Maybe [UUID]) -> Maybe SafeDropProof -> Key -> Annex ()
 remove remoteuuid runner proof k = runner (P2P.remove proof k) >>= \case
-	Just (Right True, alsoremoveduuids) -> 
-		storeFanout NoLiveUpdate k InfoMissing remoteuuid
-			(fromMaybe [] alsoremoveduuids)
-	Just (Right False, alsoremoveduuids) -> do
-		storeFanout NoLiveUpdate k InfoMissing remoteuuid
-			(fromMaybe [] alsoremoveduuids)
-		giveup "removing content from remote failed"
-	Just (Left err, _) -> do
-		giveup (safeOutput err)
-	Nothing -> remoteUnavail
+        Just (Right True, alsoremoveduuids) -> 
+                storeFanout NoLiveUpdate k InfoMissing remoteuuid
+                        (fromMaybe [] alsoremoveduuids)
+        Just (Right False, alsoremoveduuids) -> do
+                storeFanout NoLiveUpdate k InfoMissing remoteuuid
+                        (fromMaybe [] alsoremoveduuids)
+                giveup "removing content from remote failed"
+        Just (Left err, _) -> do
+                giveup (safeOutput err)
+        Nothing -> remoteUnavail
 
 checkpresent :: ProtoRunner (Either String Bool) -> Key -> Annex Bool
 checkpresent runner k =
-	runner (P2P.checkPresent k)
-		>>= \case
-			Nothing -> remoteUnavail
-			Just (Right b) -> return b
-			Just (Left err) -> giveup (safeOutput err)
+        runner (P2P.checkPresent k)
+                >>= \case
+                        Nothing -> remoteUnavail
+                        Just (Right b) -> return b
+                        Just (Left err) -> giveup (safeOutput err)
 
 {- Locks the content on the remote while running an action with a
  - LockedCopy.
@@ -99,23 +99,23 @@ checkpresent runner k =
  -}
 lock :: WithConn a c -> ProtoConnRunner c -> UUID -> Key -> (VerifiedCopy -> Annex a) -> Annex a
 lock withconn connrunner u k callback = withconn $ \conn -> do
-	starttime <- liftIO getPOSIXTime
-	connv <- liftIO $ newMVar conn
-	let runproto d p = do
-		c <- liftIO $ takeMVar connv
-		(c', mr) <- connrunner p c
-		liftIO $ putMVar connv c'
-		return (fromMaybe d mr)
-	r <- P2P.lockContentWhile runproto k (go starttime)
-	conn' <- liftIO $ takeMVar connv
-	return (conn', r)
+        starttime <- liftIO getPOSIXTime
+        connv <- liftIO $ newMVar conn
+        let runproto d p = do
+                c <- liftIO $ takeMVar connv
+                (c', mr) <- connrunner p c
+                liftIO $ putMVar connv c'
+                return (fromMaybe d mr)
+        r <- P2P.lockContentWhile runproto k (go starttime)
+        conn' <- liftIO $ takeMVar connv
+        return (conn', r)
   where
-	go _ False = giveup "can't lock content"
-	go starttime True = do
-		let check = return $ Left $ starttime + retentionduration
-		withVerifiedCopy LockedCopy u check callback
-	retentionduration = fromIntegral $
-		durationSeconds p2pDefaultLockContentRetentionDuration
+        go _ False = giveup "can't lock content"
+        go starttime True = do
+                let check = return $ Left $ starttime + retentionduration
+                withVerifiedCopy LockedCopy u check callback
+        retentionduration = fromIntegral $
+                durationSeconds p2pDefaultLockContentRetentionDuration
 
 remoteUnavail :: a
 remoteUnavail = giveup "can't connect to remote"

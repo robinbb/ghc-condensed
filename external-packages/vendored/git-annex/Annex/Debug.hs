@@ -6,14 +6,14 @@
  -}
 
 module Annex.Debug (
-	DebugSelector(..),
-	DebugSource(..),
-	debug,
-	fastDebug,
-	fastDebug',
-	configureDebug,
-	debugSelectorFromGitConfig,
-	parseDebugSelector,
+        DebugSelector(..),
+        DebugSource(..),
+        debug,
+        fastDebug,
+        fastDebug',
+        configureDebug,
+        debugSelectorFromGitConfig,
+        parseDebugSelector,
 ) where
 
 import Data.Function (id, ($))
@@ -30,9 +30,9 @@ import Annex.Debug.Utility
 -- when debugging is not enabled.
 fastDebug :: DebugSource -> String -> Annex.Annex ()
 fastDebug src msg = do
-	rd <- Annex.getRead id
-	fastDebug' rd src msg
+        rd <- Annex.getRead id
+        fastDebug' rd src msg
 
 fastDebug' :: Annex.AnnexRead -> DebugSource -> String -> Annex.Annex ()
 fastDebug' rd src msg = when (Annex.debugenabled rd) $
-	liftIO $ Utility.Debug.fastDebug (Annex.debugselector rd) src msg
+        liftIO $ Utility.Debug.fastDebug (Annex.debugselector rd) src msg

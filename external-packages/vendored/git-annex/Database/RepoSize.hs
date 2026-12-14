@@ -14,22 +14,22 @@
 {-# LANGUAGE StandaloneDeriving #-}
 
 module Database.RepoSize (
-	RepoSizeHandle,
-	getRepoSizeHandle,
-	openDb,
-	closeDb,
-	isOpenDb,
-	lockDbWhile,
-	getRepoSizes,
-	setRepoSizes,
-	startingLiveSizeChange,
-	successfullyFinishedLiveSizeChange,
-	removeStaleLiveSizeChange,
-	removeStaleLiveSizeChanges,
-	recordedRepoOffsets,
-	liveRepoOffsets,
-	setSizeChanges,
-	removeUUID,
+        RepoSizeHandle,
+        getRepoSizeHandle,
+        openDb,
+        closeDb,
+        isOpenDb,
+        lockDbWhile,
+        getRepoSizes,
+        setRepoSizes,
+        startingLiveSizeChange,
+        successfullyFinishedLiveSizeChange,
+        removeStaleLiveSizeChange,
+        removeStaleLiveSizeChanges,
+        recordedRepoOffsets,
+        liveRepoOffsets,
+        setSizeChanges,
+        removeUUID,
 ) where
 
 import Data.String (fromString)
@@ -95,11 +95,11 @@ RecentChanges
 {- Gets a handle to the database. It's cached in Annex state. -}
 getRepoSizeHandle :: Annex RepoSizeHandle
 getRepoSizeHandle = Annex.getState Annex.reposizehandle >>= \case
-	Just h -> return h
-	Nothing -> do
-		h <- openDb
-		Annex.changeState $ \s -> s { Annex.reposizehandle = Just h }
-		return h
+        Just h -> return h
+        Nothing -> do
+                h <- openDb
+                Annex.changeState $ \s -> s { Annex.reposizehandle = Just h }
+                return h
 
 {- Opens the database, creating it if it doesn't exist yet.
  -
@@ -111,24 +111,24 @@ getRepoSizeHandle = Annex.getState Annex.reposizehandle >>= \case
  -}
 openDb :: Annex RepoSizeHandle
 openDb = lockDbWhile permerr $ do
-	dbdir <- calcRepo' gitAnnexRepoSizeDbDir
-	let db = dbdir </> literalOsPath "db"
-	unlessM (liftIO $ doesFileExist db) $ do
-		initDb db $ void $
-			runMigrationSilent migrateRepoSizes
-	h <- liftIO $ H.openDb db "repo_sizes"
-	mkhandle (Just h)
+        dbdir <- calcRepo' gitAnnexRepoSizeDbDir
+        let db = dbdir </> literalOsPath "db"
+        unlessM (liftIO $ doesFileExist db) $ do
+                initDb db $ void $
+                        runMigrationSilent migrateRepoSizes
+        h <- liftIO $ H.openDb db "repo_sizes"
+        mkhandle (Just h)
   where
-	mkhandle mh = do
-		livev <- liftIO $ newMVar Nothing
-		return $ RepoSizeHandle mh livev
-	
-	-- If permissions don't allow opening the database,
-	-- just don't use it. Since this database is just a cache
-	-- of information available in the git-annex branch, the same
-	-- information can be queried from the branch, though much less
-	-- efficiently.
-	permerr _e = mkhandle Nothing
+        mkhandle mh = do
+                livev <- liftIO $ newMVar Nothing
+                return $ RepoSizeHandle mh livev
+        
+        -- If permissions don't allow opening the database,
+        -- just don't use it. Since this database is just a cache
+        -- of information available in the git-annex branch, the same
+        -- information can be queried from the branch, though much less
+        -- efficiently.
+        permerr _e = mkhandle Nothing
 
 -- When the repository cannot be written to, openDb returns a
 -- RepoSizeHandle that is not actually open, all operations on it will do
@@ -145,32 +145,32 @@ closeDb (RepoSizeHandle Nothing _) = noop
 -- opened the db from changing it at the same time.
 lockDbWhile :: (IOException -> Annex a) -> Annex a -> Annex a
 lockDbWhile permerr a = do
-	lck <- calcRepo' gitAnnexRepoSizeDbLock
-	catchPermissionDenied permerr $ withExclusiveLock lck a
+        lck <- calcRepo' gitAnnexRepoSizeDbLock
+        catchPermissionDenied permerr $ withExclusiveLock lck a
 
 {- Gets the sizes of repositories as of a commit to the git-annex
  - branch. -}
 getRepoSizes :: RepoSizeHandle -> IO (M.Map UUID RepoSize, Maybe Sha)
 getRepoSizes (RepoSizeHandle (Just h) _) = H.queryDb h $ do
-	sizemap <- M.fromList <$> getRepoSizes'
-	annexbranchsha <- getAnnexBranchCommit
-	return (sizemap, annexbranchsha)
+        sizemap <- M.fromList <$> getRepoSizes'
+        annexbranchsha <- getAnnexBranchCommit
+        return (sizemap, annexbranchsha)
 getRepoSizes (RepoSizeHandle Nothing _) = return (mempty, Nothing)
 
 getRepoSizes' :: SqlPersistM [(UUID, RepoSize)]
 getRepoSizes' = map conv <$> selectList [] []
   where
-	conv entity = 
-		let RepoSizes u sz = entityVal entity
-		in (u, RepoSize sz)
+        conv entity = 
+                let RepoSizes u sz = entityVal entity
+                in (u, RepoSize sz)
 
 getAnnexBranchCommit :: SqlPersistM (Maybe Sha)
 getAnnexBranchCommit = do
-	l <- selectList ([] :: [Filter AnnexBranch]) []
-	case l of
-		(s:[]) -> return $ Just $ fromSSha $
-			annexBranchCommit $ entityVal s
-		_ -> return Nothing
+        l <- selectList ([] :: [Filter AnnexBranch]) []
+        case l of
+                (s:[]) -> return $ Just $ fromSSha $
+                        annexBranchCommit $ entityVal s
+                _ -> return Nothing
 
 {- Updates the recorded sizes of all repositories.
  -
@@ -183,46 +183,46 @@ getAnnexBranchCommit = do
  -}
 setRepoSizes :: RepoSizeHandle -> M.Map UUID RepoSize -> Sha -> IO ()
 setRepoSizes (RepoSizeHandle (Just h) _) sizemap branchcommitsha = 
-	H.commitDb h $ do
-		l <- getRepoSizes'
-		forM_ (map fst l) $ \u ->
-			unless (M.member u sizemap) $
-				unsetRepoSize u
-		forM_ (M.toList sizemap) $
-			uncurry setRepoSize
-		clearRecentChanges
-		recordAnnexBranchCommit branchcommitsha
+        H.commitDb h $ do
+                l <- getRepoSizes'
+                forM_ (map fst l) $ \u ->
+                        unless (M.member u sizemap) $
+                                unsetRepoSize u
+                forM_ (M.toList sizemap) $
+                        uncurry setRepoSize
+                clearRecentChanges
+                recordAnnexBranchCommit branchcommitsha
 setRepoSizes (RepoSizeHandle Nothing _) _ _ = noop
 
 setRepoSize :: UUID -> RepoSize -> SqlPersistM ()
 setRepoSize u (RepoSize sz) =
-	void $ upsertBy
-		(UniqueRepo u)
-		(RepoSizes u sz)
-		[RepoSizesSize =. sz]
+        void $ upsertBy
+                (UniqueRepo u)
+                (RepoSizes u sz)
+                [RepoSizesSize =. sz]
 
 unsetRepoSize :: UUID -> SqlPersistM ()
 unsetRepoSize u = deleteWhere [RepoSizesRepo ==. u]
 
 recordAnnexBranchCommit :: Sha -> SqlPersistM ()
 recordAnnexBranchCommit branchcommitsha = do
-	deleteWhere ([] :: [Filter AnnexBranch])
-	void $ insertUnique_ $ AnnexBranch $ toSSha branchcommitsha
+        deleteWhere ([] :: [Filter AnnexBranch])
+        void $ insertUnique_ $ AnnexBranch $ toSSha branchcommitsha
 
 startingLiveSizeChange :: RepoSizeHandle -> UUID -> Key -> SizeChange -> SizeChangeId -> IO ()
 startingLiveSizeChange (RepoSizeHandle (Just h) _) u k sc cid = 
-	H.commitDb h $ void $ upsertBy
-		(UniqueLiveSizeChange u k
-			(sizeChangeUniqueId cid)
-			(sizeChangeProcessId cid))
-		(LiveSizeChanges u k
-			(sizeChangeUniqueId cid)
-			(sizeChangeProcessId cid)
-			sc)
-		[ LiveSizeChangesChange =. sc
-		, LiveSizeChangesChangeid =. sizeChangeUniqueId cid
-		, LiveSizeChangesChangepid =. sizeChangeProcessId cid
-		]
+        H.commitDb h $ void $ upsertBy
+                (UniqueLiveSizeChange u k
+                        (sizeChangeUniqueId cid)
+                        (sizeChangeProcessId cid))
+                (LiveSizeChanges u k
+                        (sizeChangeUniqueId cid)
+                        (sizeChangeProcessId cid)
+                        sc)
+                [ LiveSizeChangesChange =. sc
+                , LiveSizeChangesChangeid =. sizeChangeUniqueId cid
+                , LiveSizeChangesChangepid =. sizeChangeProcessId cid
+                ]
 startingLiveSizeChange (RepoSizeHandle Nothing _) _ _ _ _ = noop
 
 {- A live size change has successfully finished.
@@ -237,58 +237,58 @@ startingLiveSizeChange (RepoSizeHandle Nothing _) _ _ _ _ = noop
  -}
 successfullyFinishedLiveSizeChange :: RepoSizeHandle -> UUID -> Key -> SizeChange -> SizeChangeId -> IO ()
 successfullyFinishedLiveSizeChange (RepoSizeHandle (Just h) _) u k sc cid =
-	H.commitDb h $ do
-		getRecentChange u k >>= \case
-			Just sc' | sc == sc' -> remove
-			_ -> go
+        H.commitDb h $ do
+                getRecentChange u k >>= \case
+                        Just sc' | sc == sc' -> remove
+                        _ -> go
   where
-	go = do
-		rollingtotal <- getSizeChangeFor u
-		setSizeChangeFor u (updateRollingTotal rollingtotal sc k)
-		addRecentChange u k sc
-		remove
-	remove = removeLiveSizeChange u k sc cid
+        go = do
+                rollingtotal <- getSizeChangeFor u
+                setSizeChangeFor u (updateRollingTotal rollingtotal sc k)
+                addRecentChange u k sc
+                remove
+        remove = removeLiveSizeChange u k sc cid
 successfullyFinishedLiveSizeChange (RepoSizeHandle Nothing _) _ _ _ _ = noop
 
 updateRollingTotal :: FileSize -> SizeChange -> Key -> FileSize
 updateRollingTotal t sc k = case sc of
-	AddingKey -> t + ksz
-	RemovingKey -> t - ksz
+        AddingKey -> t + ksz
+        RemovingKey -> t - ksz
   where
-	ksz = fromMaybe 0 $ fromKey keySize k
+        ksz = fromMaybe 0 $ fromKey keySize k
 
 removeStaleLiveSizeChange :: RepoSizeHandle -> UUID -> Key -> SizeChange -> SizeChangeId -> IO ()
 removeStaleLiveSizeChange (RepoSizeHandle (Just h) _) u k sc cid = 
-	H.commitDb h $ removeLiveSizeChange u k sc cid
+        H.commitDb h $ removeLiveSizeChange u k sc cid
 removeStaleLiveSizeChange (RepoSizeHandle Nothing _) _ _ _ _ = noop
 
 removeLiveSizeChange :: UUID -> Key -> SizeChange -> SizeChangeId -> SqlPersistM ()
 removeLiveSizeChange u k sc cid = 
-	deleteWhere 
-		[ LiveSizeChangesRepo ==. u
-		, LiveSizeChangesKey ==. k
-		, LiveSizeChangesChangeid ==. sizeChangeUniqueId cid
-		, LiveSizeChangesChangepid ==. sizeChangeProcessId cid
-		, LiveSizeChangesChange ==. sc
-		]
+        deleteWhere 
+                [ LiveSizeChangesRepo ==. u
+                , LiveSizeChangesKey ==. k
+                , LiveSizeChangesChangeid ==. sizeChangeUniqueId cid
+                , LiveSizeChangesChangepid ==. sizeChangeProcessId cid
+                , LiveSizeChangesChange ==. sc
+                ]
 
 removeStaleLiveSizeChanges :: RepoSizeHandle -> [StaleSizeChanger] -> IO ()
 removeStaleLiveSizeChanges (RepoSizeHandle (Just h) _) stale = do
-	let stalepids = map staleSizeChangerProcessId stale
-	H.commitDb h $ deleteWhere [ LiveSizeChangesChangepid <-. stalepids ]
+        let stalepids = map staleSizeChangerProcessId stale
+        H.commitDb h $ deleteWhere [ LiveSizeChangesChangepid <-. stalepids ]
 removeStaleLiveSizeChanges (RepoSizeHandle Nothing _) _ = noop
 
 getLiveSizeChangesMap :: SqlPersistM (M.Map UUID [(Key, (SizeChange, SizeChangeId))])
 getLiveSizeChangesMap = M.fromListWith (++) . map conv <$> getLiveSizeChanges
   where
-	conv (LiveSizeChanges u k cid pid sc) = (u, [(k, (sc, sid))])
-	  where
-		sid = SizeChangeId cid pid
+        conv (LiveSizeChanges u k cid pid sc) = (u, [(k, (sc, sid))])
+          where
+                sid = SizeChangeId cid pid
 
 getLiveSizeChangesList :: SqlPersistM [(UUID, Key, SizeChange)]
 getLiveSizeChangesList = map conv <$> getLiveSizeChanges
   where
-	conv (LiveSizeChanges u k _cid _pid sc) = (u, k, sc)
+        conv (LiveSizeChanges u k _cid _pid sc) = (u, k, sc)
 
 getLiveSizeChanges :: SqlPersistM [LiveSizeChanges]
 getLiveSizeChanges = map entityVal <$> selectList [] []
@@ -296,76 +296,76 @@ getLiveSizeChanges = map entityVal <$> selectList [] []
 getSizeChanges :: SqlPersistM (M.Map UUID FileSize)
 getSizeChanges = M.fromList . map conv <$> selectList [] []
   where
-	conv entity =
-		let SizeChanges u n = entityVal entity
-		in (u, n)
+        conv entity =
+                let SizeChanges u n = entityVal entity
+                in (u, n)
 
 getSizeChangeFor :: UUID -> SqlPersistM FileSize
 getSizeChangeFor u = do
-	l <- selectList [SizeChangesRepo ==. u] []
-	return $ case l of
-		(s:_) -> sizeChangesRollingtotal $ entityVal s
-		[] -> 0
+        l <- selectList [SizeChangesRepo ==. u] []
+        return $ case l of
+                (s:_) -> sizeChangesRollingtotal $ entityVal s
+                [] -> 0
 
 setSizeChangeFor :: UUID -> FileSize -> SqlPersistM ()
 setSizeChangeFor u sz = 
-	void $ upsertBy
-		(UniqueRepoRollingTotal u)
-		(SizeChanges u sz)
-		[SizeChangesRollingtotal =. sz]
+        void $ upsertBy
+                (UniqueRepoRollingTotal u)
+                (SizeChanges u sz)
+                [SizeChangesRollingtotal =. sz]
 
 setSizeChanges :: RepoSizeHandle -> M.Map UUID FileSize -> IO ()
 setSizeChanges (RepoSizeHandle (Just h) _) sizemap = 
-	H.commitDb h $ forM_ (M.toList sizemap) $ uncurry setSizeChangeFor
+        H.commitDb h $ forM_ (M.toList sizemap) $ uncurry setSizeChangeFor
 setSizeChanges (RepoSizeHandle Nothing _) _ = noop
 
 addRecentChange :: UUID -> Key -> SizeChange -> SqlPersistM ()
 addRecentChange u k sc =
-	void $ upsertBy
-		(UniqueRecentChange u k)
-		(RecentChanges u k sc)
-		[RecentChangesChange =. sc]
+        void $ upsertBy
+                (UniqueRecentChange u k)
+                (RecentChanges u k sc)
+                [RecentChangesChange =. sc]
 
 getRecentChange :: UUID -> Key -> SqlPersistM (Maybe SizeChange)
 getRecentChange u k = do
-	l <- selectList
-		[ RecentChangesRepo ==. u
-		, RecentChangesKey ==. k
-		] []
-	return $ case l of
-		(s:_) -> Just $ recentChangesChange $ entityVal s
-		[] -> Nothing
+        l <- selectList
+                [ RecentChangesRepo ==. u
+                , RecentChangesKey ==. k
+                ] []
+        return $ case l of
+                (s:_) -> Just $ recentChangesChange $ entityVal s
+                [] -> Nothing
 
 getRecentChanges :: SqlPersistM [(UUID, Key, SizeChange)]
 getRecentChanges = map conv <$> selectList [] []
   where
-	conv entity = 
-		let RecentChanges u k sc = entityVal entity
-		in (u, k, sc)
+        conv entity = 
+                let RecentChanges u k sc = entityVal entity
+                in (u, k, sc)
 
 {- Clears recent changes, except when there is a live change that is
  - redundant with a recent change. -}
 clearRecentChanges :: SqlPersistM ()
 clearRecentChanges = do
-	live <- getLiveSizeChangesList
-	if null live
-		then deleteWhere ([] :: [Filter RecentChanges])
-		else do
-			let liveset = S.fromList live
-			rcs <- getRecentChanges
-			forM_ rcs $ \rc@(u, k, sc) ->
-				when (S.notMember rc liveset) $
-					deleteWhere
-						[ RecentChangesRepo ==. u
-						, RecentChangesKey ==. k
-						, RecentChangesChange ==. sc
-						]
+        live <- getLiveSizeChangesList
+        if null live
+                then deleteWhere ([] :: [Filter RecentChanges])
+                else do
+                        let liveset = S.fromList live
+                        rcs <- getRecentChanges
+                        forM_ rcs $ \rc@(u, k, sc) ->
+                                when (S.notMember rc liveset) $
+                                        deleteWhere
+                                                [ RecentChangesRepo ==. u
+                                                , RecentChangesKey ==. k
+                                                , RecentChangesChange ==. sc
+                                                ]
 
 {- Gets the recorded offsets to sizes of Repos, not including live
  - changes. -}
 recordedRepoOffsets :: RepoSizeHandle -> IO (M.Map UUID SizeOffset)
 recordedRepoOffsets (RepoSizeHandle (Just h) _) = 
-	M.map SizeOffset <$> H.queryDb h getSizeChanges
+        M.map SizeOffset <$> H.queryDb h getSizeChanges
 recordedRepoOffsets (RepoSizeHandle Nothing _) = pure mempty
 
 {- Gets the offsets to sizes of Repos, including all live changes that
@@ -390,64 +390,64 @@ recordedRepoOffsets (RepoSizeHandle Nothing _) = pure mempty
  -}
 liveRepoOffsets :: RepoSizeHandle -> (SizeChange -> Bool) -> IO (M.Map UUID SizeOffset)
 liveRepoOffsets (RepoSizeHandle (Just h) _) wantedsizechange = H.queryDb h $ do
-	sizechanges <- getSizeChanges
-	livechanges <- getLiveSizeChangesMap
-	let us = S.toList $ S.fromList $
-		M.keys sizechanges ++ M.keys livechanges
-	M.fromList <$> forM us (go sizechanges livechanges)
+        sizechanges <- getSizeChanges
+        livechanges <- getLiveSizeChangesMap
+        let us = S.toList $ S.fromList $
+                M.keys sizechanges ++ M.keys livechanges
+        M.fromList <$> forM us (go sizechanges livechanges)
   where
-	go sizechanges livechanges u = do
-		let livechangesbykey = 
-			M.fromListWith (++) $
-				map (\(k, v) -> (k, [v])) $
-					fromMaybe [] $
-						M.lookup u livechanges
-		-- This could be optimised to a single SQL join, rather
-		-- than querying once for each live change. That would make
-		-- it less expensive when there are a lot happening at the
-		-- same time. Persistent is not capable of that join,
-		-- it would need a dependency on esquelito.
-		livechanges' <- combinelikelivechanges <$> 
-			filterM (nonredundantlivechange livechangesbykey u)
-				(fromMaybe [] $ M.lookup u livechanges)
-		let sizechange = foldl' 
-			(\t (k, sc) -> if wantedsizechange sc then updateRollingTotal t sc k else t)
-			(fromMaybe 0 (M.lookup u sizechanges))
-			livechanges'
-		return (u, SizeOffset sizechange)
-	
-	combinelikelivechanges = 
-		S.elems
-			. S.fromList 
-			. map (\(k, (sc, _)) -> (k, sc))
+        go sizechanges livechanges u = do
+                let livechangesbykey = 
+                        M.fromListWith (++) $
+                                map (\(k, v) -> (k, [v])) $
+                                        fromMaybe [] $
+                                                M.lookup u livechanges
+                -- This could be optimised to a single SQL join, rather
+                -- than querying once for each live change. That would make
+                -- it less expensive when there are a lot happening at the
+                -- same time. Persistent is not capable of that join,
+                -- it would need a dependency on esquelito.
+                livechanges' <- combinelikelivechanges <$> 
+                        filterM (nonredundantlivechange livechangesbykey u)
+                                (fromMaybe [] $ M.lookup u livechanges)
+                let sizechange = foldl' 
+                        (\t (k, sc) -> if wantedsizechange sc then updateRollingTotal t sc k else t)
+                        (fromMaybe 0 (M.lookup u sizechanges))
+                        livechanges'
+                return (u, SizeOffset sizechange)
+        
+        combinelikelivechanges = 
+                S.elems
+                        . S.fromList 
+                        . map (\(k, (sc, _)) -> (k, sc))
 
-	nonredundantlivechange livechangesbykey u (k, (sc, cid))
-		| null (competinglivechanges livechangesbykey k sc cid) =
-			getRecentChange u k >>= pure . \case
-				Nothing -> True
-				Just sc' -> sc /= sc'
-		| otherwise = pure False
-	
-	competinglivechanges livechangesbykey k RemovingKey cid =
-		filter (\(sc', cid') -> cid /= cid' && sc' == AddingKey)
-			(fromMaybe [] $ M.lookup k livechangesbykey)
-	competinglivechanges _ _ AddingKey _ = []
+        nonredundantlivechange livechangesbykey u (k, (sc, cid))
+                | null (competinglivechanges livechangesbykey k sc cid) =
+                        getRecentChange u k >>= pure . \case
+                                Nothing -> True
+                                Just sc' -> sc /= sc'
+                | otherwise = pure False
+        
+        competinglivechanges livechangesbykey k RemovingKey cid =
+                filter (\(sc', cid') -> cid /= cid' && sc' == AddingKey)
+                        (fromMaybe [] $ M.lookup k livechangesbykey)
+        competinglivechanges _ _ AddingKey _ = []
 liveRepoOffsets (RepoSizeHandle Nothing _) _ = pure mempty
 
 removeUUID :: UUID -> Annex ()
 removeUUID u = do
-	db <- openDb
-	case db of
-		RepoSizeHandle (Just h) _ -> liftIO $ H.commitDb h $ do
-			unsetRepoSize u
-			deleteWhere
-				[ LiveSizeChangesRepo ==. u
-				]
-			deleteWhere
-				[ SizeChangesRepo ==. u
-				]
-			deleteWhere
-				[ RecentChangesRepo ==. u
-				]
-		_ -> noop
-	closeDb db
+        db <- openDb
+        case db of
+                RepoSizeHandle (Just h) _ -> liftIO $ H.commitDb h $ do
+                        unsetRepoSize u
+                        deleteWhere
+                                [ LiveSizeChangesRepo ==. u
+                                ]
+                        deleteWhere
+                                [ SizeChangesRepo ==. u
+                                ]
+                        deleteWhere
+                                [ RecentChangesRepo ==. u
+                                ]
+                _ -> noop
+        closeDb db

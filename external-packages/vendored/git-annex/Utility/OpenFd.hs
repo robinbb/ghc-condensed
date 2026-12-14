@@ -6,7 +6,6 @@
  -}
 
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.OpenFd where
 
@@ -25,6 +24,6 @@ newtype CloseOnExecFlag = CloseOnExecFlag Bool
 
 openFdWithMode :: RawFilePath -> OpenMode -> Maybe FileMode -> OpenFileFlags -> CloseOnExecFlag -> IO Fd
 openFdWithMode f openmode filemode flags (CloseOnExecFlag closeonexec) = do
-	openFd f openmode (flags { creat = filemode, cloexec = closeonexec })
+        openFd f openmode (flags { creat = filemode, cloexec = closeonexec })
 
 #endif

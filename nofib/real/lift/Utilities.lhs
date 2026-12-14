@@ -2,13 +2,13 @@ Utilities module for the fully lazy lambda lifter
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 > module Utilities(
->	Assn, assLookup,
->	NameSupply, initialNameSupply, newName,
->	Set, setFromList, setEmpty, setSingleton, setToList,
->		setUnion, setIntersect, setDifference, setUnionList,
->	Bag, bagFromList, bagEmpty, bagSingleton, bagToList,
->		bagInsert, bagUnion,
->	mapAccuml
+>       Assn, assLookup,
+>       NameSupply, initialNameSupply, newName,
+>       Set, setFromList, setEmpty, setSingleton, setToList,
+>               setUnion, setIntersect, setDifference, setUnionList,
+>       Bag, bagFromList, bagEmpty, bagSingleton, bagToList,
+>               bagInsert, bagUnion,
+>       mapAccuml
 > ) where
 > import Prelude (error, maybe)
 >
@@ -59,7 +59,7 @@ exportable.  So I left out the |Ord =>|.
 Getting into and out of the representation is pretty easy.
 
 > setFromList xs = MkSet (sortNoDups xs)
-> setEmpty = MkSet []	
+> setEmpty = MkSet []   
 > setSingleton x = MkSet [x]
 > setToList (MkSet xs) = xs
 
@@ -67,30 +67,30 @@ Now the basic combining functions.
 
 > setUnion (MkSet xs) (MkSet ys) =
 >   MkSet (merge xs ys) where
->	merge xs [] = xs
->	merge [] ys = ys
->	merge xs@(x:xs') ys@(y:ys') | x<y   = x : merge xs' ys
->			    	    | x==y  = x : merge xs' ys'
->			    	    | x>y   = y : merge xs ys'
->	merge _ _ = error "merge: unexpected arguments"
+>       merge xs [] = xs
+>       merge [] ys = ys
+>       merge xs@(x:xs') ys@(y:ys') | x<y   = x : merge xs' ys
+>                                   | x==y  = x : merge xs' ys'
+>                                   | x>y   = y : merge xs ys'
+>       merge _ _ = error "merge: unexpected arguments"
 
 > setIntersect (MkSet xs) (MkSet ys) =
 >   MkSet (intersect xs ys) where
->	intersect [] _ = []
->	intersect _ [] = []
->	intersect xs@(x:xs') ys@(y:ys') | x<y   = intersect xs' ys
->					| x==y  = x : intersect xs' ys'
->					| x>y	= intersect xs ys'
->	intersect _ _ = error "intersect: unexpected arguments"
+>       intersect [] _ = []
+>       intersect _ [] = []
+>       intersect xs@(x:xs') ys@(y:ys') | x<y   = intersect xs' ys
+>                                       | x==y  = x : intersect xs' ys'
+>                                       | x>y   = intersect xs ys'
+>       intersect _ _ = error "intersect: unexpected arguments"
 
 > setDifference (MkSet xs) (MkSet ys) =
 >   MkSet (difference xs ys) where
->	difference [] _ = []
->	difference xs [] = xs
->	difference xs@(x:xs') ys@(y:ys') | x<y   = x : difference xs' ys
->					 | x==y  = difference xs' ys'
->					 | x>y	 = difference xs ys'
->	difference _ _ = error "difference: unexpected arguments"
+>       difference [] _ = []
+>       difference xs [] = xs
+>       difference xs@(x:xs') ys@(y:ys') | x<y   = x : difference xs' ys
+>                                        | x==y  = difference xs' ys'
+>                                        | x>y   = difference xs ys'
+>       difference _ _ = error "difference: unexpected arguments"
 
 > setUnionList ss = foldr setUnion setEmpty ss
 
@@ -109,24 +109,24 @@ MkBags are represented by unordered lists
 
 \section{Generally useful functions}
 
-> mapAccuml :: (b -> a -> (b, c)) 	-- Function of elt of input list
->					-- and accumulator, returning new
->					-- accumulator and elt of result list
->	    -> b 		-- Initial accumulator
->	    -> [a] 		-- Input list
->	    -> (b, [c])		-- Final accumulator and result list
+> mapAccuml :: (b -> a -> (b, c))       -- Function of elt of input list
+>                                       -- and accumulator, returning new
+>                                       -- accumulator and elt of result list
+>           -> b                -- Initial accumulator
+>           -> [a]              -- Input list
+>           -> (b, [c])         -- Final accumulator and result list
 >
 > mapAccuml _ b []     = (b, [])
 > mapAccuml f b (x:xs) = (b'', x':xs') where
->					  (b', x') = f b x
->					  (b'', xs') = mapAccuml f b' xs
+>                                         (b', x') = f b x
+>                                         (b'', xs') = mapAccuml f b' xs
 
 |sortNoDups| sorts a list and removes duplicates from it.
 
 > sortNoDups :: Ord a => [a] -> [a]
 > sortNoDups [] = []
 > sortNoDups (x:xs) = sortNoDups [y | y <- xs, y < x]
->		      ++ [x] ++
->		      sortNoDups [y | y <- xs, y > x]
+>                     ++ [x] ++
+>                     sortNoDups [y | y <- xs, y > x]
 
 

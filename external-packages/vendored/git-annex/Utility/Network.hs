@@ -5,7 +5,6 @@
  - License: BSD-2-clause
  -}
 
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.Network (getHostname) where
 
@@ -25,4 +24,4 @@ import Utility.Exception
 getHostname :: IO (Maybe String)
 getHostname = catchMaybeIO uname_node
   where
-	uname_node = takeWhile (/= '\n') <$> readProcess "uname" ["-n"]
+        uname_node = takeWhile (/= '\n') <$> readProcess "uname" ["-n"]

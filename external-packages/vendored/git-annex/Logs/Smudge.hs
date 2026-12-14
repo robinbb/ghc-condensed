@@ -23,10 +23,10 @@ import qualified Data.ByteString.Lazy as L
 -- | Log a smudged file.
 smudgeLog :: Key -> TopFilePath -> Annex ()
 smudgeLog k f = do
-	logf <- fromRepo gitAnnexSmudgeLog
-	lckf <- fromRepo gitAnnexSmudgeLock
-	appendLogFile logf lckf $ L.fromStrict $
-		serializeKey' k <> " " <> fromOsPath (getTopFilePath f)
+        logf <- fromRepo gitAnnexSmudgeLog
+        lckf <- fromRepo gitAnnexSmudgeLock
+        appendLogFile logf lckf $ L.fromStrict $
+                serializeKey' k <> " " <> fromOsPath (getTopFilePath f)
 
 -- | Streams all smudged files, and then empties the log at the end.
 --
@@ -37,15 +37,15 @@ smudgeLog k f = do
 -- is running.
 streamSmudged :: (Key -> TopFilePath -> Annex ()) -> Annex ()
 streamSmudged a = do
-	logf <- fromRepo gitAnnexSmudgeLog
-	lckf <- fromRepo gitAnnexSmudgeLock
-	streamLogFile logf lckf noop $ \l -> 
-		case parse l of
-			Nothing -> noop
-			Just (k, f) -> a k f
+        logf <- fromRepo gitAnnexSmudgeLog
+        lckf <- fromRepo gitAnnexSmudgeLock
+        streamLogFile logf lckf noop $ \l -> 
+                case parse l of
+                        Nothing -> noop
+                        Just (k, f) -> a k f
   where
-	parse l = 
-		let (ks, f) = separate (== ' ') l
-		in do
-			k <- deserializeKey ks
-			return (k, asTopFilePath (toOsPath f))
+        parse l = 
+                let (ks, f) = separate (== ' ') l
+                in do
+                        k <- deserializeKey ks
+                        return (k, asTopFilePath (toOsPath f))

@@ -6,15 +6,15 @@
  -}
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -Wno-tabs -w #-}
+{-# OPTIONS_GHC -w #-}
 
 module Utility.Debug (
-	DebugSource(..),
-	DebugSelector(..),
-	configureDebug,
-	getDebugSelector,
-	debug,
-	fastDebug
+        DebugSource(..),
+        DebugSelector(..),
+        configureDebug,
+        getDebugSelector,
+        debug,
+        fastDebug
 ) where
 
 import Data.Tuple (snd)
@@ -39,31 +39,31 @@ import Utility.FileSystemEncoding
 -- | The source of a debug message. For example, this could be a module or
 -- function name.
 newtype DebugSource = DebugSource S.ByteString
-	deriving (Eq, Show)
+        deriving (Eq, Show)
 
 instance IsString DebugSource where
-	fromString = DebugSource . encodeBS
+        fromString = DebugSource . encodeBS
 
 -- | Selects whether to display a message from a source.
 data DebugSelector 
-	= DebugSelector (DebugSource -> Bool)
-	| NoDebugSelector
+        = DebugSelector (DebugSource -> Bool)
+        | NoDebugSelector
 
 instance Semigroup DebugSelector where
-	DebugSelector a <> DebugSelector b = DebugSelector (\v -> a v || b v)
-	NoDebugSelector <> NoDebugSelector = NoDebugSelector
-	NoDebugSelector <> b = b
-	a <> NoDebugSelector = a
+        DebugSelector a <> DebugSelector b = DebugSelector (\v -> a v || b v)
+        NoDebugSelector <> NoDebugSelector = NoDebugSelector
+        NoDebugSelector <> b = b
+        a <> NoDebugSelector = a
 
 instance Monoid DebugSelector where
-	mempty = NoDebugSelector
+        mempty = NoDebugSelector
 
 -- | Configures debugging.
 configureDebug
-	:: (S.ByteString -> IO ())
-	-- ^ Used to display debug output.
-	-> DebugSelector
-	-> IO ()
+        :: (S.ByteString -> IO ())
+        -- ^ Used to display debug output.
+        -> DebugSelector
+        -> IO ()
 configureDebug src p = writeIORef debugConfigGlobal (src, p)
 
 -- | Gets the currently configured DebugSelector.
@@ -75,8 +75,8 @@ getDebugSelector = snd <$> readIORef debugConfigGlobal
 debugConfigGlobal :: IORef (S.ByteString -> IO (), DebugSelector)
 debugConfigGlobal = unsafePerformIO $ newIORef (dontshow, selectnone)
   where
-	dontshow _ = return ()
-	selectnone = NoDebugSelector
+        dontshow _ = return ()
+        selectnone = NoDebugSelector
 
 -- | Displays a debug message, if that has been enabled by configureDebug.
 --
@@ -85,11 +85,11 @@ debugConfigGlobal = unsafePerformIO $ newIORef (dontshow, selectnone)
 -- down the program.
 debug :: DebugSource -> String -> IO ()
 debug src msg = readIORef debugConfigGlobal >>= \case
-	(displayer, NoDebugSelector) ->
-		displayer =<< formatDebugMessage src msg
-	(displayer, DebugSelector p)
-		| p src -> displayer =<< formatDebugMessage src msg
-		| otherwise -> return ()
+        (displayer, NoDebugSelector) ->
+                displayer =<< formatDebugMessage src msg
+        (displayer, DebugSelector p)
+                | p src -> displayer =<< formatDebugMessage src msg
+                | otherwise -> return ()
 
 -- | Displays a debug message, if the DebugSelector allows.
 --
@@ -97,14 +97,14 @@ debug src msg = readIORef debugConfigGlobal >>= \case
 -- very quickly, allowing it to be used inside tight loops.
 fastDebug :: DebugSelector -> DebugSource -> String -> IO ()
 fastDebug NoDebugSelector src msg = do
-	(displayer, _) <- readIORef debugConfigGlobal
-	displayer =<< formatDebugMessage src msg
+        (displayer, _) <- readIORef debugConfigGlobal
+        displayer =<< formatDebugMessage src msg
 fastDebug (DebugSelector p) src msg
-	| p src = fastDebug NoDebugSelector src msg
-	| otherwise = return ()
+        | p src = fastDebug NoDebugSelector src msg
+        | otherwise = return ()
 
 formatDebugMessage :: DebugSource -> String -> IO S.ByteString
 formatDebugMessage (DebugSource src) msg = do
-	t <- encodeBS . formatTime defaultTimeLocale "[%F %X%Q]"
-		<$> getZonedTime
-	return (t <> " (" <> src <> ") " <> encodeBS msg)
+        t <- encodeBS . formatTime defaultTimeLocale "[%F %X%Q]"
+                <$> getZonedTime
+        return (t <> " (" <> src <> ") " <> encodeBS msg)

@@ -129,12 +129,12 @@ a new version
 
 > instance (NFData a, NFData b) => NFData (a,b) where
 >   rnf p@(x,y) = rnf x `seq`
-> 		  rnf y `seq`
+>                 rnf y `seq`
 >                 p
 >
 > instance (NFData a, NFData b, NFData c) => NFData (a,b,c) where
 >   rnf t@(x,y,z) = rnf x `seq`
->		    rnf y `seq`
+>                   rnf y `seq`
 >                   rnf z `seq`
 >                   t
 
@@ -155,12 +155,12 @@ enumerations like integers
 
 > instance (NFData a) => NFData (Ratio a) where
 >   rnf p@(x:%y) = rnf x `seq`
-> 		   rnf y `seq`
+>                  rnf y `seq`
 >                  p
 >
 > instance (NFData a) => NFData (Complex a) where
 >   rnf p@(x:+y) = rnf x `seq`
-> 		   rnf y `seq`
+>                  rnf y `seq`
 >                  p
 >
 
@@ -182,7 +182,7 @@ Applies a strategy to each element in a list in parallel
 > parList :: Strategy a -> Strategy [a]
 > parList strat nil@[]     = nil
 > parList strat xs@(x:rest) = strat x `par`
->			      (parList strat rest) `seq`
+>                             (parList strat rest) `seq`
 >                             xs
 
 Applies a strategy to the first  n elements of a list  in parallel
@@ -191,7 +191,7 @@ Applies a strategy to the first  n elements of a list  in parallel
 > parListN n strat nil@[]      = nil
 > parListN 0 strat xs          = xs
 > parListN n strat xs@(x:rest) = strat x `par`
->			         (parListN (n-1) strat rest) `seq`
+>                                (parListN (n-1) strat rest) `seq`
 >                                xs
 
 Evaluates just the Nth element of it's argument list (if there is
@@ -201,7 +201,7 @@ evaluates e2
 > parListNth :: Int -> Strategy a -> Strategy [a]
 > parListNth n strat xs
 >   | length (take n xs) >= n  = strat (xs !! (n-1)) `par` xs
->   | otherwise 	       = xs
+>   | otherwise                = xs
 
 parListChunk sequentially applies a strategy to chunks (sub-sequences)
 of a list in parallel. Useful to increase grain size.
@@ -209,7 +209,7 @@ of a list in parallel. Useful to increase grain size.
 > parListChunk :: (Integral b) => b -> Strategy a -> Strategy [a]
 > parListChunk n strat [] = []
 > parListChunk n strat xs = seqListN n strat xs `par`
->			    parListChunk n strat (drop n xs) `par`
+>                           parListChunk n strat (drop n xs) `par`
 >                           xs
 
 parMap semantics:  maps f over the list xs.
@@ -217,9 +217,9 @@ dynamic behaviour: evaluates each element of the result in parallel, to
 		      the degree specified by the strategy parameter, strat.
 
 > parMap :: Strategy b -> (a -> b) -> [a] -> [b]
-> parMap strat f xs 	= strategy (map f xs)
->		    	  where
->		      	    strategy = parList strat
+> parMap strat f xs     = strategy (map f xs)
+>                         where
+>                           strategy = parList strat
 
 > parFlatMap :: Strategy [b] -> (a -> [b]) -> [a] -> [b]
 > parFlatMap strat f xs = concat (parMap strat f xs)
@@ -233,7 +233,7 @@ Sequentially applies a strategy to each element of a list
 > seqList :: Strategy a -> Strategy [a]
 > seqList strat nil@[]      = nil
 > seqList strat xs@(x:rest) = strat x `seq`
->			      (seqList strat rest) `seq`
+>                             (seqList strat rest) `seq`
 >                             xs
 
 Sequentially applies a strategy to the first  n elements of a list. e.g.
@@ -243,7 +243,7 @@ seqListN 2 [e1, e2, e3] evaluates e1 and e2
 > seqListN n strat nil@[]      = nil
 > seqListN 0 strat xs          = xs
 > seqListN n strat xs@(x:rest) = strat x `seq`
->			         (seqListN (n-1) strat rest) `seq`
+>                                (seqListN (n-1) strat rest) `seq`
 >                                xs
 
 Applies a strategy to the Nth element of it's argument (if there is
@@ -252,7 +252,7 @@ evaluates e2
 
 > seqListNth n strat xs
 >  | length (take n xs) >= n  = strat (xs !! (n-1)) `seq` xs
->  | otherwise 		      = xs
+>  | otherwise                = xs
 
 Implements a `rolling buffer' of length n, i.e.applies a strategy
 to the nth element of list when the head is demanded.
@@ -273,15 +273,15 @@ important if the strategy is used as the 1st argument of a seq
 
 > parPair :: Strategy a -> Strategy b -> Strategy (a,b)
 > parPair strata stratb p@(x,y) = strata x `par`
->				  stratb y `par`
->				  p
+>                                 stratb y `par`
+>                                 p
 
 Sequentially applies a strategy to both elements of a pair.
 
 > seqPair :: Strategy a -> Strategy b -> Strategy (a,b)
 > seqPair strata stratb p@(x,y) = strata x `seq`
->			          stratb y `seq`
->     			          p
+>                                 stratb y `seq`
+>                                 p
 
 The above doesn't work if one strategy is r0 (seq is strict in its first arg). A more expensive but correct version is:
 
@@ -296,15 +296,15 @@ The same for triples:
 
 > parTriple :: Strategy a -> Strategy b -> Strategy c -> Strategy (a,b,c)
 > parTriple strata stratb stratc p@(x,y,z) = strata x `par`
->				           stratb y `par`
->				           stratc z `par`
->				           p
+>                                          stratb y `par`
+>                                          stratc z `par`
+>                                          p
 
 > seqTriple :: Strategy a -> Strategy b -> Strategy c -> Strategy (a,b,c)
 > seqTriple strata stratb stratc p@(x,y,z) = strata x `seq`
->			                     stratb y `seq`
->			                     stratc z `seq`
->     			                     p
+>                                            stratb y `seq`
+>                                            stratc z `seq`
+>                                            p
 
 ------------------------------------------------------------------------------
 			Arrays

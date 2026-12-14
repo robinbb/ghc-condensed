@@ -204,7 +204,7 @@ Library
     xmlhtml                    >= 0.2.3.5 && < 0.4,
     indexed-traversable        >= 0.1.1   && < 0.2
 
-  ghc-options: -Wall -Wtabs -funbox-strict-fields
+  ghc-options: -Wall -funbox-strict-fields
 
   default-extensions:
     UndecidableInstances 
@@ -257,7 +257,7 @@ Test-suite testsuite
   if impl(ghc >= 7.8) && impl(ghc < 7.10)
     build-depends: transformers-compat >= 0.3 && < 0.7
 
-  ghc-options: -Wall -Wtabs -funbox-strict-fields -threaded
+  ghc-options: -Wall -funbox-strict-fields -threaded
 
 Benchmark benchmark
   import: universal
@@ -304,7 +304,7 @@ Benchmark benchmark
   if impl(ghc >= 7.8) && impl(ghc < 7.10)
     build-depends: transformers-compat
 
-  ghc-options: -Wall -Wtabs -funbox-strict-fields -threaded -rtsopts
+  ghc-options: -Wall -funbox-strict-fields -threaded -rtsopts
 
   default-extensions:
     UndecidableInstances 

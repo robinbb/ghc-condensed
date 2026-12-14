@@ -1,6 +1,6 @@
 > module Rationals
 
->		(Rationals(..),rndNR)
+>               (Rationals(..),rndNR)
 
 > where
 
@@ -27,7 +27,7 @@
 	numerators are multiplied by opposite denumerators.
 
 > instance Ord Rationals where
->	(p :%% q) <= (r :%% s) = p*s <= q*r
+>       (p :%% q) <= (r :%% s) = p*s <= q*r
 
 > instance Num Rationals where
 	
@@ -38,38 +38,38 @@
 	is in normal form.
 	Unit denominators are treated as special cases.
 
->	(+) (p :%% 1) (r :%% 1) = (p+r) :%% 1
->	(+) (p :%% 1) (r :%% s) = simplify (p*s +r) s
->	(+) (p :%% q) (r :%% 1) = simplify (p+ q*r) q
->	(+) (p :%% q) (r :%% s) = simplify (p*s+q*r) (q*s)
+>       (+) (p :%% 1) (r :%% 1) = (p+r) :%% 1
+>       (+) (p :%% 1) (r :%% s) = simplify (p*s +r) s
+>       (+) (p :%% q) (r :%% 1) = simplify (p+ q*r) q
+>       (+) (p :%% q) (r :%% s) = simplify (p*s+q*r) (q*s)
 
 
 	Multiplication of rationals provided by degeneration
 	to Ints. Unit denominators are treated as special
 	cases.
 
->	(*) (p :%% 1) (r :%% 1) = (p*r) :%% 1
->	(*) (p :%% 1) (r :%% s) = simplify (p*r) s
->	(*) (p :%% q) (r :%% 1) = simplify (p*r) q
->	(*) (p :%% q) (r :%% s) = simplify (p*r) (q*s)
+>       (*) (p :%% 1) (r :%% 1) = (p*r) :%% 1
+>       (*) (p :%% 1) (r :%% s) = simplify (p*r) s
+>       (*) (p :%% q) (r :%% 1) = simplify (p*r) q
+>       (*) (p :%% q) (r :%% s) = simplify (p*r) (q*s)
 
 
 	negate: Simply change the sign of the numerator to negate
 
->	negate (x :%% y) = (negate x :%% y)
+>       negate (x :%% y) = (negate x :%% y)
 
 	abs: Take the abs value of the numerator and place over the
 		denominator
 
->	abs (x :%% y) = (abs x :%% y)
+>       abs (x :%% y) = (abs x :%% y)
 
 	signum: sign simply determined by sign of numerator
 
->	signum (x :%% _) = (signum x:%%1)
+>       signum (x :%% _) = (signum x:%%1)
 
 	fromInteger: Change to an Integer and stick it over one.
 
->	fromInteger x = (fromInteger x) :%% 1
+>       fromInteger x = (fromInteger x) :%% 1
 
 	defines LazyRational as a instance of the class Fractional
 
@@ -79,15 +79,15 @@
 		and multiplying.
 	Zero cases handled appropriately.
 
-> 	(/) x (r :%% s)	| r==0 = error "Attempt to divide by Zero"
->  				| otherwise = x * (s :%% r)
+>       (/) x (r :%% s) | r==0 = error "Attempt to divide by Zero"
+>                               | otherwise = x * (s :%% r)
 
 
 	fromRational : defines conversion of a Rational
 	(Ratio Integer) to  Rationals. NB Rational
 	is supposedly in normal form.
 
->	fromRational r = (fromInteger (numerator r)) :%% (fromInteger (denominator r))
+>       fromRational r = (fromInteger (numerator r)) :%% (fromInteger (denominator r))
 
 
 	simplify: produces a Rational in normal
@@ -97,22 +97,22 @@
 
 > simplify :: Int -> Int -> Rationals
 > simplify x y  = (signum bottom*top) :%% abs bottom
->			where
->			top = x `div` d
->			bottom = y `div` d
->			d = gcd x y
+>                       where
+>                       top = x `div` d
+>                       bottom = y `div` d
+>                       d = gcd x y
 
 
 	Defines Rationals as a member of the class Real.
 
 > instance Real Rationals where
-> 	toRational (x:%%y) = toInteger x % toInteger y
+>       toRational (x:%%y) = toInteger x % toInteger y
 
-> instance Enum Rationals where	-- partain
->    enumFrom		= error "Enum.Rationals.enumFrom"
->    enumFromThen	= error "Enum.Rationals.enumFromThen"
->    enumFromTo		= error "Enum.Rationals.enumFromTo"
->    enumFromThenTo	= error "Enum.Rationals.enumFromThenTo"
+> instance Enum Rationals where -- partain
+>    enumFrom           = error "Enum.Rationals.enumFrom"
+>    enumFromThen       = error "Enum.Rationals.enumFromThen"
+>    enumFromTo         = error "Enum.Rationals.enumFromTo"
+>    enumFromThenTo     = error "Enum.Rationals.enumFromThenTo"
 >    toEnum = error "toEnum: not implemented"
 >    fromEnum = error "fromEnum: not implemented"
 

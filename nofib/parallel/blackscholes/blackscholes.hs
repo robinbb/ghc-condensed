@@ -118,12 +118,12 @@ type FpType = Float
 
 -- This tuple contains the inputs for one invocation of our kernel
 data ParameterSet =  ParameterSet {
-	sptprice   :: FpType,
-	strike     :: FpType,
-	rate       :: FpType,
-	volatility :: FpType ,
-	otime      :: FpType,
-	otype      :: Bool
+        sptprice   :: FpType,
+        strike     :: FpType,
+        rate       :: FpType,
+        volatility :: FpType ,
+        otime      :: FpType,
+        otype      :: Bool
 } deriving Show
 
 
@@ -164,8 +164,8 @@ blkSchlsEqEuroNoDiv sptprice strike rate volatility time otype _ =
    if not otype
    then (sptprice * nofXd1) - (futureValueX * nofXd2)
    else let negNofXd1 = 1.0 - nofXd1
-	    negNofXd2 = 1.0 - nofXd2
-	in (futureValueX * negNofXd2) - (sptprice * negNofXd1)
+            negNofXd2 = 1.0 - nofXd2
+        in (futureValueX * negNofXd2) - (sptprice * negNofXd1)
  where
    logValues  = log( sptprice / strike )
    xPowerTerm = 0.5 * volatility * volatility
@@ -181,11 +181,11 @@ executeStep t granularity =
 --       stepPutStr$ "  Executing "++ show granularity ++ " iterations starting at "++ show t ++ "\n"
 --       let ls = map (\ j ->
        listArray (0, granularity-1) $
-		        Prelude.map (\i ->
+                        Prelude.map (\i ->
 --                              let OptionData { .. } = data_init ! (t+i `mod` size_init)
                               let ParameterSet { .. } = data_init ! ((t+i) `mod` size_init)
-			      in blkSchlsEqEuroNoDiv sptprice strike rate volatility otime otype 0)
-		            [0 .. granularity-1]
+                              in blkSchlsEqEuroNoDiv sptprice strike rate volatility otime otype 0)
+                            [0 .. granularity-1]
 --                     )
 --	         [0 .. num_runs-1]
 
@@ -197,29 +197,29 @@ blackscholes numOptions granularity =
               fork (return (executeStep t granularity))
 
       foldM (\ acc f ->
-		 do x <- join f
-		    return (acc + (x ! 0)))
-	        0 fs
+                 do x <- join f
+                    return (acc + (x ! 0)))
+                0 fs
 
 main = do args <- getArgs
           let (numOptions, granularity) =
                case args of
 --  	         []      -> (10, 5)
-  	         []      -> (10000, 1000)
-  	         [b]     -> (10, read b)
-	         [b,n] -> (read n, read b)
-  	         _ -> error "main: unexpected value"
+                 []      -> (10000, 1000)
+                 [b]     -> (10, read b)
+                 [b,n] -> (read n, read b)
+                 _ -> error "main: unexpected value"
 
           if granularity > numOptions
-	   then error "Granularity must be bigger than numOptions!!"
-	   else return ()
+           then error "Granularity must be bigger than numOptions!!"
+           else return ()
 
-	  putStrLn$ "Running blackscholes, numOptions "++ show numOptions ++ " and block size " ++ show granularity
+          putStrLn$ "Running blackscholes, numOptions "++ show numOptions ++ " and block size " ++ show granularity
           let result = runEval $ blackscholes numOptions granularity
 --          putStrLn$ "Final result, here's one price: "++ show ((result !! 0) ! 0)
           --putStrLn$ "Final result, here's one price: "++ show (result UB.! 0)
-	  putStrLn$ "Final result: "++ show result
-	  return result
+          putStrLn$ "Final result: "++ show result
+          return result
 
 
 

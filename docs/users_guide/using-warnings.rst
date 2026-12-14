@@ -9,50 +9,44 @@ Warnings and sanity-checking
 
 GHC has a number of options that select which types of non-fatal error
 messages, otherwise known as warnings, can be generated during compilation.
-Some options control individual warnings and others control collections
-of warnings.
-Use ``-W⟨wflag⟩`` to turn on an individual warning or a collection, or use
-``-Wno-⟨wflag⟩`` to turn it off.
-Use ``-Werror`` to make all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to
-make a specific warning into an error. Reverse this with ``-Wwarn`` to make all
-warnings non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Twenty-one former warnings are plain errors in this compiler and have no
-flag: an unused import (see :ref:`unused imports <unused-imports>`), a
-dodgy import (see :ref:`dodgy imports <dodgy-imports>`), a dodgy export
-(see :ref:`dodgy exports <dodgy-exports>`), a duplicate export (see
-:ref:`duplicate exports <duplicate-exports>`), an operator
-spelling that some extension reads as syntax (see
-:ref:`operator whitespace <operator-whitespace-ext-conflict>`), an
-unrecognised ``-W`` flag (see
-:ref:`unrecognised warning flags <unrecognised-warning-flags>`), an
-unused local binding (see
-:ref:`unused local bindings <unused-local-binds>`), an unused pattern
-variable (see :ref:`unused matches <unused-matches>`), an unused type
-variable of an explicit ``forall`` (see
-:ref:`unused foralls <unused-foralls>`), inaccessible code
-(see :ref:`inaccessible code <inaccessible-code>`), a redundant
-pattern match (see :ref:`overlapping patterns <overlapping-patterns>`),
-a pattern binding that binds no variable (see
-:ref:`unused pattern bindings <unused-pattern-binds>`), a pattern
-match that can fail (see :ref:`incomplete patterns <incomplete-patterns>`),
-a record construction that leaves a field out (see
-:ref:`missing fields <missing-fields>`), an instance that leaves out a
-method or an associated type (see :ref:`missing methods <missing-methods>`),
-a record selector applied where it may fail (see
-:ref:`incomplete record selectors <incomplete-record-selectors>`), a
-record update that may fail (see
+Some options control individual warnings and others control collections of
+warnings. Use ``-W⟨wflag⟩`` to turn on an individual warning or a
+collection, or use ``-Wno-⟨wflag⟩`` to turn it off. Use ``-Werror`` to make
+all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to make a specific
+warning into an error. Reverse this with ``-Wwarn`` to make all warnings
+non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
+Twenty-two former warnings are plain errors in this compiler and have no
+flag: an unused import (see :ref:`unused imports <unused-imports>`), a dodgy
+import (see :ref:`dodgy imports <dodgy-imports>`), a dodgy export (see
+:ref:`dodgy exports <dodgy-exports>`), a duplicate export (see
+:ref:`duplicate exports <duplicate-exports>`), an operator spelling that
+some extension reads as syntax (see :ref:`operator whitespace
+<operator-whitespace-ext-conflict>`), an unrecognised ``-W`` flag (see
+:ref:`unrecognised warning flags <unrecognised-warning-flags>`), an unused
+local binding (see :ref:`unused local bindings <unused-local-binds>`), an
+unused pattern variable (see :ref:`unused matches <unused-matches>`), an
+unused type variable of an explicit ``forall`` (see :ref:`unused foralls
+<unused-foralls>`), inaccessible code (see :ref:`inaccessible code
+<inaccessible-code>`), a redundant pattern match (see :ref:`overlapping
+patterns <overlapping-patterns>`), a pattern binding that binds no variable
+(see :ref:`unused pattern bindings <unused-pattern-binds>`), a pattern match
+that can fail (see :ref:`incomplete patterns <incomplete-patterns>`), a
+record construction that leaves a field out (see :ref:`missing fields
+<missing-fields>`), an instance that leaves out a method or an associated
+type (see :ref:`missing methods <missing-methods>`), a record selector
+applied where it may fail (see :ref:`incomplete record selectors
+<incomplete-record-selectors>`), a record update that may fail (see
 :ref:`incomplete record updates <incomplete-record-updates>`), a record
-wildcard that binds no variable (see
-:ref:`redundant record wildcards <redundant-record-wildcards>`), a
-record wildcard none of whose variables is used (see
-:ref:`unused record wildcards <unused-record-wildcards>`), a ``do``
-statement that discards a value (see
-:ref:`unused do bindings <unused-do-bind>`) and one that discards an
-action of its own monad (see :ref:`wrong do bindings <wrong-do-bind>`).
-A module that fails to compile still reports its warnings, beside the
-errors; GHC used to drop them. One warning keeps its flag but is an
-error unless told otherwise: :ghc-flag:`-Wunused-packages` is on and
-fatal by default, ``-Wwarn=unused-packages`` (or a bare ``-Wwarn``)
+wildcard that binds no variable (see :ref:`redundant record wildcards
+<redundant-record-wildcards>`), a record wildcard none of whose variables is
+used (see :ref:`unused record wildcards <unused-record-wildcards>`), a
+``do`` statement that discards a value (see :ref:`unused do bindings
+<unused-do-bind>`), one that discards an action of its own monad (see
+:ref:`wrong do bindings <wrong-do-bind>`) and a tab character in code (see
+:ref:`tabs <tabs>`). A module that fails to compile still reports its
+warnings, beside the errors; GHC used to drop them. One warning keeps its
+flag but is an error unless told otherwise: :ghc-flag:`-Wunused-packages` is
+on and fatal by default, ``-Wwarn=unused-packages`` (or a bare ``-Wwarn``)
 makes it a warning and ``-Wno-unused-packages`` turns it off.
 
 
@@ -92,7 +86,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Winline-rule-shadowing`
         * :ghc-flag:`-Wunsupported-llvm-version`
         * :ghc-flag:`-Wmissed-extra-shared-lib`
-        * :ghc-flag:`-Wtabs`
         * :ghc-flag:`-Wambiguous-fields`
         * :ghc-flag:`-Wunicode-bidirectional-format-characters`
         * :ghc-flag:`-Wgadt-mono-local-binds`
@@ -1422,18 +1415,19 @@ Char``, and ``u ~ Int``, and thus ``t ~ u`` cannot hold.
 
        f :: Eq a => a -> a
 
-.. ghc-flag:: -Wtabs
-    :shortdesc: warn if there are tabs in the source file
-    :type: dynamic
-    :reverse: -Wno-tabs
-    :category:
+.. _tabs:
 
-    :since: 6.8
+.. index::
+   single: tabs, error
 
-    .. index::
-       single: tabs, warning
-
-    Have the compiler warn if there are tabs in your source file.
+A tab character in the code of a source file is an error in this compiler,
+not a warning, and there is no flag for it: ``-Wtabs`` and its ``-Wno-``,
+``-Werror=`` and ``-Wwarn=`` forms no longer exist, and ``-W`` no longer
+lists it. The lexer reports the first tab of a module and counts the
+others ("and in N further locations"). A tab inside a comment, a string or
+a character literal is not code and is accepted; a tab in layout was read
+as advancing to the next multiple of eight columns, so spaces up to that
+column change nothing but the character.
 
 .. ghc-flag:: -Wtype-defaults
     :shortdesc: warn when defaulting happens

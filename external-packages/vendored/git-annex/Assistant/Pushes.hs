@@ -25,19 +25,19 @@ import qualified Data.Map as M
  - (This may be an empty list.) -}
 getFailedPushesBefore :: NominalDiffTime -> FailedPushMap -> Assistant [Remote]
 getFailedPushesBefore duration v = liftIO $ do
-	m <- atomically $ readTMVar v
-	now <- getCurrentTime
-	return $ M.keys $ M.filter (not . toorecent now) m
+        m <- atomically $ readTMVar v
+        now <- getCurrentTime
+        return $ M.keys $ M.filter (not . toorecent now) m
   where
-	toorecent now time = now `diffUTCTime` time < duration
+        toorecent now time = now `diffUTCTime` time < duration
 
 {- Modifies the map. -}
 changeFailedPushMap :: FailedPushMap -> (PushMap -> PushMap) -> Assistant ()
 changeFailedPushMap v f = liftIO $ atomically $
-	store . f . fromMaybe M.empty =<< tryTakeTMVar v
+        store . f . fromMaybe M.empty =<< tryTakeTMVar v
   where
-	{- tryTakeTMVar empties the TMVar; refill it only if
+        {- tryTakeTMVar empties the TMVar; refill it only if
 	 - the modified map is not itself empty -}
-	store m
-		| m == M.empty = noop
-		| otherwise = putTMVar v $! m
+        store m
+                | m == M.empty = noop
+                | otherwise = putTMVar v $! m

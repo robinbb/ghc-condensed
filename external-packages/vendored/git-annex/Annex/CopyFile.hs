@@ -46,43 +46,43 @@ newCopyCoWTried = CopyCoWTried <$> newEmptyMVar
  -}
 tryCopyCoW :: CopyCoWTried -> OsPath -> OsPath -> MeterUpdate -> IO Bool
 tryCopyCoW (CopyCoWTried copycowtried) src dest meterupdate =
-	-- If multiple threads reach this at the same time, they
-	-- will both try CoW, which is acceptable.
-	ifM (isEmptyMVar copycowtried)
-		( ifM destfilealreadypopulated
-			( return False
-			, do
-				ok <- docopycow
-				void $ tryPutMVar copycowtried ok
-				return ok
-			)
-		, ifM (readMVar copycowtried)
-			( do
-				-- CoW is known to work, so delete
-				-- dest if it exists in order to do a fast
-				-- CoW copy.
-				void $ tryIO $ removeFile dest
-				docopycow
-			, return False
-			)
-		)
+        -- If multiple threads reach this at the same time, they
+        -- will both try CoW, which is acceptable.
+        ifM (isEmptyMVar copycowtried)
+                ( ifM destfilealreadypopulated
+                        ( return False
+                        , do
+                                ok <- docopycow
+                                void $ tryPutMVar copycowtried ok
+                                return ok
+                        )
+                , ifM (readMVar copycowtried)
+                        ( do
+                                -- CoW is known to work, so delete
+                                -- dest if it exists in order to do a fast
+                                -- CoW copy.
+                                void $ tryIO $ removeFile dest
+                                docopycow
+                        , return False
+                        )
+                )
   where
-	docopycow = watchFileSize dest meterupdate $ const $
-		copyCoW CopyTimeStamps src dest
+        docopycow = watchFileSize dest meterupdate $ const $
+                copyCoW CopyTimeStamps src dest
 
-	-- Check if the dest file already exists, which would prevent
-	-- probing CoW. If the file exists but is empty, there's no benefit
-	-- to resuming from it when CoW does not work, so remove it.
-	destfilealreadypopulated = 
-		tryIO (R.getFileStatus (fromOsPath dest)) >>= \case
-			Left _ -> return False
-			Right st -> do
-				sz <- getFileSize' dest st
-				if sz == 0
-					then tryIO (removeFile dest) >>= \case
-						Right () -> return False
-						Left _ -> return True
-					else return True
+        -- Check if the dest file already exists, which would prevent
+        -- probing CoW. If the file exists but is empty, there's no benefit
+        -- to resuming from it when CoW does not work, so remove it.
+        destfilealreadypopulated = 
+                tryIO (R.getFileStatus (fromOsPath dest)) >>= \case
+                        Left _ -> return False
+                        Right st -> do
+                                sz <- getFileSize' dest st
+                                if sz == 0
+                                        then tryIO (removeFile dest) >>= \case
+                                                Right () -> return False
+                                                Left _ -> return True
+                                        else return True
 
 data CopyMethod = CopiedCoW | Copied
 
@@ -100,8 +100,8 @@ newtype FastCopy = FastCopy Bool
 
 getFastCopy :: RemoteGitConfig -> Annex FastCopy
 getFastCopy gc = case remoteAnnexFastCopy gc of
-	False -> FastCopy . annexFastCopy <$> Annex.getGitConfig
-	True -> return (FastCopy True)
+        False -> FastCopy . annexFastCopy <$> Annex.getGitConfig
+        True -> return (FastCopy True)
 
 {- Copies from src to dest, updating a meter. Preserves mode and mtime.
  - Uses copy-on-write if it is supported. If the the destination already
@@ -122,43 +122,43 @@ getFastCopy gc = case remoteAnnexFastCopy gc of
  -}
 fileCopier :: CopyCoWTried -> FastCopy -> OsPath -> OsPath -> MeterUpdate -> Maybe IncrementalVerifier -> IO CopyMethod
 fileCopier copycowtried (FastCopy True) src dest meterupdate iv = do
-	ok <- watchFileSize dest meterupdate $ const $
-		copyFileExternal CopyTimeStamps src dest
-	if ok
-		then do
-			maybe noop unableIncrementalVerifier iv
-			return CopiedCoW
-		else fileCopier copycowtried (FastCopy False) src dest meterupdate iv
+        ok <- watchFileSize dest meterupdate $ const $
+                copyFileExternal CopyTimeStamps src dest
+        if ok
+                then do
+                        maybe noop unableIncrementalVerifier iv
+                        return CopiedCoW
+                else fileCopier copycowtried (FastCopy False) src dest meterupdate iv
 #ifdef mingw32_HOST_OS
 fileCopier _ _ src dest meterupdate iv =
-	fileCopier' src dest meterupdate iv
+        fileCopier' src dest meterupdate iv
 #else
 fileCopier copycowtried _ src dest meterupdate iv =
-	ifM (tryCopyCoW copycowtried src dest meterupdate)
-		( do
-			maybe noop unableIncrementalVerifier iv
-			return CopiedCoW
-		, fileCopier' src dest meterupdate iv
-		)
+        ifM (tryCopyCoW copycowtried src dest meterupdate)
+                ( do
+                        maybe noop unableIncrementalVerifier iv
+                        return CopiedCoW
+                , fileCopier' src dest meterupdate iv
+                )
 #endif
 
 fileCopier' :: OsPath -> OsPath -> MeterUpdate -> Maybe IncrementalVerifier -> IO CopyMethod
 fileCopier' src dest meterupdate iv = do
-	-- The file might have had the write bit removed,
-	-- so make sure we can write to it.
-	void $ tryIO $ allowWrite dest
+        -- The file might have had the write bit removed,
+        -- so make sure we can write to it.
+        void $ tryIO $ allowWrite dest
 
-	F.withBinaryFile src ReadMode $ \hsrc ->
-		fileContentCopier hsrc dest meterupdate iv
-		
-	-- Copy src mode and mtime.
-	mode <- fileMode <$> R.getFileStatus (fromOsPath src)
-	mtime <- utcTimeToPOSIXSeconds <$> getModificationTime src
-	let dest' = fromOsPath dest
-	R.setFileMode dest' mode
-	touch dest' mtime False
+        F.withBinaryFile src ReadMode $ \hsrc ->
+                fileContentCopier hsrc dest meterupdate iv
+                
+        -- Copy src mode and mtime.
+        mode <- fileMode <$> R.getFileStatus (fromOsPath src)
+        mtime <- utcTimeToPOSIXSeconds <$> getModificationTime src
+        let dest' = fromOsPath dest
+        R.setFileMode dest' mode
+        touch dest' mtime False
 
-	return Copied
+        return Copied
 
 {- Copies content from a handle to a destination file. Does not
  - use copy-on-write, and does not copy file mode and mtime.
@@ -166,49 +166,49 @@ fileCopier' src dest meterupdate iv = do
  -}
 fileContentCopier :: Handle -> OsPath -> MeterUpdate -> Maybe IncrementalVerifier -> IO ()
 fileContentCopier hsrc dest meterupdate iv =
-	F.withBinaryFile dest ReadWriteMode $ \hdest -> do
-		sofar <- compareexisting hdest zeroBytesProcessed
-		docopy hdest sofar
+        F.withBinaryFile dest ReadWriteMode $ \hdest -> do
+                sofar <- compareexisting hdest zeroBytesProcessed
+                docopy hdest sofar
   where
-	docopy hdest sofar = do
-		s <- S.hGet hsrc defaultChunkSize
-		if s == S.empty
-			then return ()
-			else do
-				let sofar' = addBytesProcessed sofar (S.length s)
-				S.hPut hdest s
-				maybe noop (flip updateIncrementalVerifier s) iv
-				meterupdate sofar'
-				docopy hdest sofar'
+        docopy hdest sofar = do
+                s <- S.hGet hsrc defaultChunkSize
+                if s == S.empty
+                        then return ()
+                        else do
+                                let sofar' = addBytesProcessed sofar (S.length s)
+                                S.hPut hdest s
+                                maybe noop (flip updateIncrementalVerifier s) iv
+                                meterupdate sofar'
+                                docopy hdest sofar'
 
-	-- Leaves hdest and hsrc seeked to wherever the two diverge,
-	-- so typically hdest will be seeked to end, and hsrc to the same
-	-- position.
-	compareexisting hdest sofar = do
-		s <- S.hGet hdest defaultChunkSize
-		if s == S.empty
-			then return sofar
-			else do
-				s' <- getnoshort (S.length s) hsrc
-				if s == s'
-					then do
-						maybe noop (flip updateIncrementalVerifier s) iv
-						let sofar' = addBytesProcessed sofar (S.length s)
-						meterupdate sofar'
-						compareexisting hdest sofar'
-					else do
-						seekbefore hdest s
-						seekbefore hsrc s'
-						return sofar
-	
-	seekbefore h s = hSeek h RelativeSeek (fromIntegral (-1*S.length s))
-	
-	-- Like hGet, but never returns less than the requested number of
-	-- bytes, unless it reaches EOF.
-	getnoshort n h = do
-		s <- S.hGet h n
-		if S.length s == n || S.empty == s
-			then return s
-			else do
-				s' <- getnoshort (n - S.length s) h
-				return (s <> s')
+        -- Leaves hdest and hsrc seeked to wherever the two diverge,
+        -- so typically hdest will be seeked to end, and hsrc to the same
+        -- position.
+        compareexisting hdest sofar = do
+                s <- S.hGet hdest defaultChunkSize
+                if s == S.empty
+                        then return sofar
+                        else do
+                                s' <- getnoshort (S.length s) hsrc
+                                if s == s'
+                                        then do
+                                                maybe noop (flip updateIncrementalVerifier s) iv
+                                                let sofar' = addBytesProcessed sofar (S.length s)
+                                                meterupdate sofar'
+                                                compareexisting hdest sofar'
+                                        else do
+                                                seekbefore hdest s
+                                                seekbefore hsrc s'
+                                                return sofar
+        
+        seekbefore h s = hSeek h RelativeSeek (fromIntegral (-1*S.length s))
+        
+        -- Like hGet, but never returns less than the requested number of
+        -- bytes, unless it reaches EOF.
+        getnoshort n h = do
+                s <- S.hGet h n
+                if S.length s == n || S.empty == s
+                        then return s
+                        else do
+                                s' <- getnoshort (n - S.length s) h
+                                return (s <> s')

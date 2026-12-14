@@ -8,15 +8,15 @@
 {-# LANGUAGE PackageImports #-}
 
 module Annex.DirHashes (
-	Hasher,
-	HashLevels(..),
-	objectHashLevels,
-	branchHashLevels,
-	branchHashDir,
-	dirHashes,
-	hashDirMixed,
-	hashDirLower,
-	display_32bits_as_dir
+        Hasher,
+        HashLevels(..),
+        objectHashLevels,
+        branchHashLevels,
+        branchHashDir,
+        dirHashes,
+        hashDirMixed,
+        hashDirLower,
+        display_32bits_as_dir
 ) where
 
 import Data.Eq ((==))
@@ -45,7 +45,7 @@ type Hasher = Key -> OsPath
 newtype HashLevels = HashLevels Int
 
 instance Default HashLevels where
-	def = HashLevels 2
+        def = HashLevels 2
 
 objectHashLevels :: GitConfig -> HashLevels
 objectHashLevels = configHashLevels OneLevelObjectHash
@@ -55,8 +55,8 @@ branchHashLevels = configHashLevels OneLevelBranchHash
 
 configHashLevels :: Difference -> GitConfig -> HashLevels
 configHashLevels d config
-	| hasDifference d (annexDifferences config) = HashLevels 1
-	| otherwise = def
+        | hasDifference d (annexDifferences config) = HashLevels 1
+        | otherwise = def
 
 branchHashDir :: GitConfig -> Key -> OsPath
 branchHashDir = hashDirLower . branchHashLevels
@@ -73,25 +73,25 @@ dirHashes = hashDirLower NE.:| [hashDirMixed]
 
 hashDirs :: HashLevels -> Int -> S.ByteString -> OsPath
 hashDirs (HashLevels 1) sz s = addTrailingPathSeparator $
-	toOsPath (S.take sz s)
+        toOsPath (S.take sz s)
 hashDirs _ sz s = addTrailingPathSeparator $ toOsPath h </> toOsPath t
   where
-	(h, t) = S.splitAt sz s
+        (h, t) = S.splitAt sz s
 
 hashDirLower :: HashLevels -> Hasher
 hashDirLower n k = hashDirs n 3 $ S.take 6 $ hashByteString $ digestToHash $
-	md5s $ serializeKey' $ nonChunkKey k
+        md5s $ serializeKey' $ nonChunkKey k
 
 {- This was originally using Data.Hash.MD5 from MissingH. This new version
 - is faster, but ugly as it has to replicate the 4 Word32's that produced. -}
 hashDirMixed :: HashLevels -> Hasher
 hashDirMixed n k = hashDirs n 2 $ S.pack $ take 4 $
-	concatMap display_32bits_as_dir $
-		encodeWord32 $ map fromIntegral $ 
-			S.unpack $ hashDigestByteString $
-				md5s $ serializeKey' $ nonChunkKey k
+        concatMap display_32bits_as_dir $
+                encodeWord32 $ map fromIntegral $ 
+                        S.unpack $ hashDigestByteString $
+                                md5s $ serializeKey' $ nonChunkKey k
   where
-	encodeWord32 (b1:b2:b3:b4:rest) =
-		(shiftL b4 24 .|. shiftL b3 16 .|. shiftL b2 8 .|. b1)
-		: encodeWord32 rest
-	encodeWord32 _ = []
+        encodeWord32 (b1:b2:b3:b4:rest) =
+                (shiftL b4 24 .|. shiftL b3 16 .|. shiftL b2 8 .|. b1)
+                : encodeWord32 rest
+        encodeWord32 _ = []

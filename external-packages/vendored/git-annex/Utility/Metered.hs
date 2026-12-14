@@ -8,43 +8,43 @@
 {-# LANGUAGE BangPatterns #-}
 
 module Utility.Metered (
-	MeterUpdate,
-	MeterState(..),
-	nullMeterUpdate,
-	combineMeterUpdate,
-	TotalSize(..),
-	BytesProcessed(..),
-	toBytesProcessed,
-	fromBytesProcessed,
-	addBytesProcessed,
-	zeroBytesProcessed,
-	withMeteredFile,
-	meteredWrite,
-	meteredWrite',
-	meteredWriteFile,
-	offsetMeterUpdate,
-	hGetContentsMetered,
-	hGetMetered,
-	defaultChunkSize,
-	watchFileSize,
-	OutputHandler(..),
-	ProgressParser,
-	commandMeter,
-	commandMeter',
-	commandMeterExitCode,
-	commandMeterExitCode',
-	demeterCommand,
-	demeterCommandEnv,
-	avoidProgress,
-	rateLimitMeterUpdate,
-	bwLimitMeterUpdate,
-	Meter,
-	mkMeter,
-	setMeterTotalSize,
-	updateMeter,
-	displayMeterHandle,
-	clearMeterHandle,
-	bandwidthMeter,
+        MeterUpdate,
+        MeterState(..),
+        nullMeterUpdate,
+        combineMeterUpdate,
+        TotalSize(..),
+        BytesProcessed(..),
+        toBytesProcessed,
+        fromBytesProcessed,
+        addBytesProcessed,
+        zeroBytesProcessed,
+        withMeteredFile,
+        meteredWrite,
+        meteredWrite',
+        meteredWriteFile,
+        offsetMeterUpdate,
+        hGetContentsMetered,
+        hGetMetered,
+        defaultChunkSize,
+        watchFileSize,
+        OutputHandler(..),
+        ProgressParser,
+        commandMeter,
+        commandMeter',
+        commandMeterExitCode,
+        commandMeterExitCode',
+        demeterCommand,
+        demeterCommandEnv,
+        avoidProgress,
+        rateLimitMeterUpdate,
+        bwLimitMeterUpdate,
+        Meter,
+        mkMeter,
+        setMeterTotalSize,
+        updateMeter,
+        displayMeterHandle,
+        clearMeterHandle,
+        bandwidthMeter,
 ) where
 
 import Data.Bool (Bool(False, True), otherwise, (&&))
@@ -99,36 +99,36 @@ combineMeterUpdate a b = \n -> a n >> b n
 
 {- Total number of bytes processed so far. -}
 newtype BytesProcessed = BytesProcessed Integer
-	deriving (Eq, Ord, Show, Read)
+        deriving (Eq, Ord, Show, Read)
 
 class AsBytesProcessed a where
-	toBytesProcessed :: a -> BytesProcessed
-	fromBytesProcessed :: BytesProcessed -> a
+        toBytesProcessed :: a -> BytesProcessed
+        fromBytesProcessed :: BytesProcessed -> a
 
 instance AsBytesProcessed BytesProcessed where
-	toBytesProcessed = id
-	fromBytesProcessed = id
+        toBytesProcessed = id
+        fromBytesProcessed = id
 
 instance AsBytesProcessed Integer where
-	toBytesProcessed i = BytesProcessed i
-	fromBytesProcessed (BytesProcessed i) = i
+        toBytesProcessed i = BytesProcessed i
+        fromBytesProcessed (BytesProcessed i) = i
 
 instance AsBytesProcessed Int where
-	toBytesProcessed i = BytesProcessed $ toInteger i
-	fromBytesProcessed (BytesProcessed i) = fromInteger i
+        toBytesProcessed i = BytesProcessed $ toInteger i
+        fromBytesProcessed (BytesProcessed i) = fromInteger i
 
 instance AsBytesProcessed Int64 where
-	toBytesProcessed i = BytesProcessed $ toInteger i
-	fromBytesProcessed (BytesProcessed i) = fromInteger i
+        toBytesProcessed i = BytesProcessed $ toInteger i
+        fromBytesProcessed (BytesProcessed i) = fromInteger i
 
 instance AsBytesProcessed FileOffset where
-	toBytesProcessed sz = BytesProcessed $ toInteger sz
-	fromBytesProcessed (BytesProcessed sz) = fromInteger sz
+        toBytesProcessed sz = BytesProcessed $ toInteger sz
+        fromBytesProcessed (BytesProcessed sz) = fromInteger sz
 
 addBytesProcessed :: AsBytesProcessed v => BytesProcessed -> v -> BytesProcessed
 addBytesProcessed (BytesProcessed i) v = 
-	let (BytesProcessed n) = toBytesProcessed v
-	in BytesProcessed $! i + n
+        let (BytesProcessed n) = toBytesProcessed v
+        in BytesProcessed $! i + n
 
 zeroBytesProcessed :: BytesProcessed
 zeroBytesProcessed = BytesProcessed 0
@@ -137,7 +137,7 @@ zeroBytesProcessed = BytesProcessed 0
  - consumed. -}
 withMeteredFile :: OsPath -> MeterUpdate -> (L.ByteString -> IO a) -> IO a
 withMeteredFile f meterupdate a = F.withBinaryFile f ReadMode $ \h ->
-	hGetContentsMetered h meterupdate >>= a
+        hGetContentsMetered h meterupdate >>= a
 
 {- Calls the action repeatedly with chunks from the lazy ByteString.
  - Updates the meter after each chunk is processed. -}
@@ -147,16 +147,16 @@ meteredWrite meterupdate a = void . meteredWrite' meterupdate a
 meteredWrite' :: MeterUpdate -> (S.ByteString -> IO ()) -> L.ByteString -> IO BytesProcessed
 meteredWrite' meterupdate a = go zeroBytesProcessed . L.toChunks 
   where
-	go sofar [] = return sofar
-	go sofar (c:cs) = do
-		a c
-		let !sofar' = addBytesProcessed sofar $ S.length c
-		meterupdate sofar'
-		go sofar' cs
+        go sofar [] = return sofar
+        go sofar (c:cs) = do
+                a c
+                let !sofar' = addBytesProcessed sofar $ S.length c
+                meterupdate sofar'
+                go sofar' cs
 
 meteredWriteFile :: MeterUpdate -> OsPath -> L.ByteString -> IO ()
 meteredWriteFile meterupdate f b = F.withBinaryFile f WriteMode $ \h ->
-	meteredWrite meterupdate (S.hPut h) b
+        meteredWrite meterupdate (S.hPut h) b
 
 {- Applies an offset to a MeterUpdate. This can be useful when
  - performing a sequence of actions, such as multiple meteredWriteFiles,
@@ -186,45 +186,45 @@ hGetContentsMetered h = hGetMetered h Nothing
 hGetMetered :: Handle -> Maybe Integer -> MeterUpdate -> IO L.ByteString
 hGetMetered h wantsize meterupdate = lazyRead zeroBytesProcessed
   where
-	lazyRead sofar = unsafeInterleaveIO $ loop sofar
+        lazyRead sofar = unsafeInterleaveIO $ loop sofar
 
-	loop sofar = do
-		c <- S.hGet h (nextchunksize (fromBytesProcessed sofar))
-		if S.null c
-			then do
-				when (wantsize /= Just 0 && copyright) $
-					hClose h
-				return L.empty
-			else do
-				let !sofar' = addBytesProcessed sofar (S.length c)
-				meterupdate sofar'
-				if keepgoing (fromBytesProcessed sofar')
-					then do
-						{- unsafeInterleaveIO causes this to be
+        loop sofar = do
+                c <- S.hGet h (nextchunksize (fromBytesProcessed sofar))
+                if S.null c
+                        then do
+                                when (wantsize /= Just 0 && copyright) $
+                                        hClose h
+                                return L.empty
+                        else do
+                                let !sofar' = addBytesProcessed sofar (S.length c)
+                                meterupdate sofar'
+                                if keepgoing (fromBytesProcessed sofar')
+                                        then do
+                                                {- unsafeInterleaveIO causes this to be
 						 - deferred until the data is read from the
 						 - ByteString. -}
-						cs <- lazyRead sofar'
-						return $ L.append (L.fromChunks [c]) cs
-					else return $ L.fromChunks [c]
-	
-	keepgoing n = case wantsize of
-		Nothing -> True
-		Just sz -> n < sz
-	
-	nextchunksize n = case wantsize of
-		Nothing -> defaultChunkSize
-		Just sz -> 
-			let togo = sz - n
-			in if togo < toInteger defaultChunkSize
-				then fromIntegral togo
-				else defaultChunkSize
+                                                cs <- lazyRead sofar'
+                                                return $ L.append (L.fromChunks [c]) cs
+                                        else return $ L.fromChunks [c]
+        
+        keepgoing n = case wantsize of
+                Nothing -> True
+                Just sz -> n < sz
+        
+        nextchunksize n = case wantsize of
+                Nothing -> defaultChunkSize
+                Just sz -> 
+                        let togo = sz - n
+                        in if togo < toInteger defaultChunkSize
+                                then fromIntegral togo
+                                else defaultChunkSize
 
 {- Same default chunk size Lazy ByteStrings use. -}
 defaultChunkSize :: Int
 defaultChunkSize = 32 * k - chunkOverhead
   where
-	k = 1024
-	chunkOverhead = 2 * sizeOf (1 :: Int) -- GHC specific
+        k = 1024
+        chunkOverhead = 2 * sizeOf (1 :: Int) -- GHC specific
 
 {- Runs an action, watching a file as it grows and updating the meter.
  -
@@ -240,44 +240,44 @@ defaultChunkSize = 32 * k - chunkOverhead
  - the file when it's gotten ahead of that point.
  -}
 watchFileSize
-	:: (MonadIO m, MonadMask m)
-	=> OsPath
-	-> MeterUpdate
-	-> (MeterUpdate -> m a)
-	-> m a
+        :: (MonadIO m, MonadMask m)
+        => OsPath
+        -> MeterUpdate
+        -> (MeterUpdate -> m a)
+        -> m a
 watchFileSize f p a = do
-	sizevar <- liftIO $ newMVar zeroBytesProcessed
-	bracket 
-		(liftIO $ forkIO $ watcher (meterupdate sizevar True) =<< getsz)
-		(liftIO . void . tryIO . killThread)
-		(const (a (meterupdate sizevar False)))
+        sizevar <- liftIO $ newMVar zeroBytesProcessed
+        bracket 
+                (liftIO $ forkIO $ watcher (meterupdate sizevar True) =<< getsz)
+                (liftIO . void . tryIO . killThread)
+                (const (a (meterupdate sizevar False)))
   where
-	watcher p' oldsz = do
-		threadDelay 500000 -- 0.5 seconds
-		sz <- getsz
-		when (sz > oldsz) $
-			p' sz
-		watcher p' sz
-	getsz = catchDefaultIO zeroBytesProcessed $
-		toBytesProcessed <$> getFileSize f
+        watcher p' oldsz = do
+                threadDelay 500000 -- 0.5 seconds
+                sz <- getsz
+                when (sz > oldsz) $
+                        p' sz
+                watcher p' sz
+        getsz = catchDefaultIO zeroBytesProcessed $
+                toBytesProcessed <$> getFileSize f
 
-	meterupdate sizevar preventbacktracking n
-		| preventbacktracking = do
-			old <- takeMVar sizevar
-			if old > n
-				then putMVar sizevar old
-				else do
-					putMVar sizevar n
-					p n
-		| otherwise = do
-			void $ takeMVar sizevar
-			putMVar sizevar n
-			p n
+        meterupdate sizevar preventbacktracking n
+                | preventbacktracking = do
+                        old <- takeMVar sizevar
+                        if old > n
+                                then putMVar sizevar old
+                                else do
+                                        putMVar sizevar n
+                                        p n
+                | otherwise = do
+                        void $ takeMVar sizevar
+                        putMVar sizevar n
+                        p n
 
 data OutputHandler = OutputHandler
-	{ quietMode :: Bool
-	, stderrHandler :: String -> IO ()
-	}
+        { quietMode :: Bool
+        , stderrHandler :: String -> IO ()
+        }
 
 {- Parses the String looking for a command's progress output, and returns
  - Maybe the number of bytes done so far, optionally a total size, 
@@ -289,7 +289,7 @@ data OutputHandler = OutputHandler
 type ProgressParser = String -> (Maybe BytesProcessed, Maybe TotalSize, String)
 
 newtype TotalSize = TotalSize Integer
-	deriving (Show, Eq)
+        deriving (Show, Eq)
 
 {- Runs a command and runs a ProgressParser on its output, in order
  - to update a meter.
@@ -299,52 +299,52 @@ newtype TotalSize = TotalSize Integer
  -}
 commandMeter :: ProgressParser -> OutputHandler -> Maybe Meter -> MeterUpdate -> FilePath -> [CommandParam] -> IO Bool
 commandMeter progressparser oh meter meterupdate cmd params =
-	commandMeter' progressparser oh meter meterupdate cmd params id
+        commandMeter' progressparser oh meter meterupdate cmd params id
 
 commandMeter' :: ProgressParser -> OutputHandler -> Maybe Meter -> MeterUpdate -> FilePath -> [CommandParam] -> (CreateProcess -> CreateProcess) -> IO Bool
 commandMeter' progressparser oh meter meterupdate cmd params mkprocess = do
-	ret <- commandMeterExitCode' progressparser oh meter meterupdate cmd params mkprocess
-	return $ case ret of
-		Just ExitSuccess -> True
-		_ -> False
+        ret <- commandMeterExitCode' progressparser oh meter meterupdate cmd params mkprocess
+        return $ case ret of
+                Just ExitSuccess -> True
+                _ -> False
 
 commandMeterExitCode :: ProgressParser -> OutputHandler -> Maybe Meter -> MeterUpdate -> FilePath -> [CommandParam] -> IO (Maybe ExitCode)
 commandMeterExitCode progressparser oh meter meterupdate cmd params =
-	commandMeterExitCode' progressparser oh meter meterupdate cmd params id
+        commandMeterExitCode' progressparser oh meter meterupdate cmd params id
 
 commandMeterExitCode' :: ProgressParser -> OutputHandler -> Maybe Meter -> MeterUpdate -> FilePath -> [CommandParam] -> (CreateProcess -> CreateProcess) -> IO (Maybe ExitCode)
 commandMeterExitCode' progressparser oh mmeter meterupdate cmd params mkprocess = 
-	outputFilter cmd params mkprocess Nothing
-		(const $ feedprogress mmeter zeroBytesProcessed [])
-		handlestderr
+        outputFilter cmd params mkprocess Nothing
+                (const $ feedprogress mmeter zeroBytesProcessed [])
+                handlestderr
   where
-	feedprogress sendtotalsize prev buf h = do
-		b <- S.hGetSome h 80 >>= copyright
-		if S.null b
-			then return ()
-			else do
-				unless (quietMode oh) $ do
-					S.hPut stdout b
-					hFlush stdout
-				let s = decodeBS b
-				let (mbytes, mtotalsize, buf') = progressparser (buf++s)
-				sendtotalsize' <- case (sendtotalsize, mtotalsize) of
-					(Just meter, Just t) -> do
-						setMeterTotalSize meter t
-						return Nothing
-					_ -> return sendtotalsize
-				case mbytes of
-					Nothing -> feedprogress sendtotalsize' prev buf' h
-					(Just bytes) -> do
-						when (bytes /= prev) $
-							meterupdate bytes
-						feedprogress sendtotalsize' bytes buf' h
+        feedprogress sendtotalsize prev buf h = do
+                b <- S.hGetSome h 80 >>= copyright
+                if S.null b
+                        then return ()
+                        else do
+                                unless (quietMode oh) $ do
+                                        S.hPut stdout b
+                                        hFlush stdout
+                                let s = decodeBS b
+                                let (mbytes, mtotalsize, buf') = progressparser (buf++s)
+                                sendtotalsize' <- case (sendtotalsize, mtotalsize) of
+                                        (Just meter, Just t) -> do
+                                                setMeterTotalSize meter t
+                                                return Nothing
+                                        _ -> return sendtotalsize
+                                case mbytes of
+                                        Nothing -> feedprogress sendtotalsize' prev buf' h
+                                        (Just bytes) -> do
+                                                when (bytes /= prev) $
+                                                        meterupdate bytes
+                                                feedprogress sendtotalsize' bytes buf' h
 
-	handlestderr ph h = hGetLineUntilExitOrEOF ph h >>= \case
-		Just l -> do
-			stderrHandler oh l
-			handlestderr ph h
-		Nothing -> return ()
+        handlestderr ph h = hGetLineUntilExitOrEOF ph h >>= \case
+                Just l -> do
+                        stderrHandler oh l
+                        handlestderr ph h
+                Nothing -> return ()
 
 {- Runs a command, that may display one or more progress meters on
  - either stdout or stderr, and prevents the meters from being displayed.
@@ -356,16 +356,16 @@ demeterCommand oh cmd params = demeterCommandEnv oh cmd params Nothing
 
 demeterCommandEnv :: OutputHandler -> FilePath -> [CommandParam] -> Maybe [(String, String)] -> IO Bool
 demeterCommandEnv oh cmd params environ = do
-	ret <- outputFilter cmd params id environ
-		(\ph outh -> avoidProgress True ph outh stdouthandler)
-		(\ph errh -> avoidProgress True ph errh $ stderrHandler oh)
-	return $ case ret of
-		Just ExitSuccess -> True
-		_ -> False
+        ret <- outputFilter cmd params id environ
+                (\ph outh -> avoidProgress True ph outh stdouthandler)
+                (\ph errh -> avoidProgress True ph errh $ stderrHandler oh)
+        return $ case ret of
+                Just ExitSuccess -> True
+                _ -> False
   where
-	stdouthandler l = 
-		unless (quietMode oh) $
-			putStrLn (safeOutput l)
+        stdouthandler l = 
+                unless (quietMode oh) $
+                        putStrLn (safeOutput l)
 
 {- To suppress progress output, while displaying other messages,
  - filter out lines that contain \r (typically used to reset to the
@@ -373,37 +373,37 @@ demeterCommandEnv oh cmd params environ = do
  -}
 avoidProgress :: Bool -> ProcessHandle -> Handle -> (String -> IO ()) -> IO ()
 avoidProgress doavoid ph h emitter = hGetLineUntilExitOrEOF ph h >>= \case
-	Just s -> do
-		unless (doavoid && '\r' `elem` s) $
-			emitter s
-		avoidProgress doavoid ph h emitter
-	Nothing -> return ()
+        Just s -> do
+                unless (doavoid && '\r' `elem` s) $
+                        emitter s
+                avoidProgress doavoid ph h emitter
+        Nothing -> return ()
 
 outputFilter
-	:: FilePath
-	-> [CommandParam]
-	-> (CreateProcess -> CreateProcess)
-	-> Maybe [(String, String)]
-	-> (ProcessHandle -> Handle -> IO ())
-	-> (ProcessHandle -> Handle -> IO ())
-	-> IO (Maybe ExitCode)
+        :: FilePath
+        -> [CommandParam]
+        -> (CreateProcess -> CreateProcess)
+        -> Maybe [(String, String)]
+        -> (ProcessHandle -> Handle -> IO ())
+        -> (ProcessHandle -> Handle -> IO ())
+        -> IO (Maybe ExitCode)
 outputFilter cmd params mkprocess environ outfilter errfilter = 
-	catchMaybeIO $ withCreateProcess p go
+        catchMaybeIO $ withCreateProcess p go
   where
-	go _ (Just outh) (Just errh) ph = do
-		outt <- async $ tryIO (outfilter ph outh) >> hClose outh
-		errt <- async $ tryIO (errfilter ph errh) >> hClose errh
-		ret <- waitForProcess ph
-		wait outt
-		wait errt
-		return ret
-	go _ _ _ _ = error "internal"
-	
-	p = mkprocess (proc cmd (toCommand params))
-		{ env = environ
-		, std_out = CreatePipe
-		, std_err = CreatePipe
-		}
+        go _ (Just outh) (Just errh) ph = do
+                outt <- async $ tryIO (outfilter ph outh) >> hClose outh
+                errt <- async $ tryIO (errfilter ph errh) >> hClose errh
+                ret <- waitForProcess ph
+                wait outt
+                wait errt
+                return ret
+        go _ _ _ _ = error "internal"
+        
+        p = mkprocess (proc cmd (toCommand params))
+                { env = environ
+                , std_out = CreatePipe
+                , std_err = CreatePipe
+                }
 
 -- | Limit a meter to only update once per unit of time.
 --
@@ -412,19 +412,19 @@ outputFilter cmd params mkprocess environ outfilter errfilter =
 -- its total size.
 rateLimitMeterUpdate :: NominalDiffTime -> Meter -> MeterUpdate -> IO MeterUpdate
 rateLimitMeterUpdate delta (Meter totalsizev _ _ _) meterupdate = do
-	lastupdate <- newMVar (toEnum 0 :: POSIXTime)
-	return $ mu lastupdate
+        lastupdate <- newMVar (toEnum 0 :: POSIXTime)
+        return $ mu lastupdate
   where
-	mu lastupdate n@(BytesProcessed i) = readMVar totalsizev >>= \case
-		Just (TotalSize t) | i >= t -> meterupdate n
-		_ -> do
-			now <- getPOSIXTime
-			prev <- takeMVar lastupdate
-			if now - prev >= delta
-				then do
-					putMVar lastupdate now
-					meterupdate n
-				else putMVar lastupdate prev
+        mu lastupdate n@(BytesProcessed i) = readMVar totalsizev >>= \case
+                Just (TotalSize t) | i >= t -> meterupdate n
+                _ -> do
+                        now <- getPOSIXTime
+                        prev <- takeMVar lastupdate
+                        if now - prev >= delta
+                                then do
+                                        putMVar lastupdate now
+                                        meterupdate n
+                                else putMVar lastupdate prev
 
 -- | Bandwidth limiting by inserting a delay at the point that a meter is
 -- updated.
@@ -438,40 +438,40 @@ rateLimitMeterUpdate delta (Meter totalsizev _ _ _) meterupdate = do
 -- pause for twice as long as it took to get it.
 bwLimitMeterUpdate :: ByteSize -> Duration -> MeterUpdate -> IO MeterUpdate
 bwLimitMeterUpdate bwlimit duration meterupdate
-	| bwlimit <= 0 = return meterupdate
-	| otherwise = do
-		nowtime <- getPOSIXTime
-		mv <- newMVar (nowtime, Nothing)
-		return (mu mv)
+        | bwlimit <= 0 = return meterupdate
+        | otherwise = do
+                nowtime <- getPOSIXTime
+                mv <- newMVar (nowtime, Nothing)
+                return (mu mv)
   where
-	mu mv n@(BytesProcessed i) = do
-		endtime <- getPOSIXTime
-		(starttime, mprevi) <- takeMVar mv
+        mu mv n@(BytesProcessed i) = do
+                endtime <- getPOSIXTime
+                (starttime, mprevi) <- takeMVar mv
 
-		case mprevi of
-			Just previ -> do
-				let runtime = endtime - starttime
-				let currbw = fromIntegral (i - previ) / runtime
-				let pausescale = if currbw > bwlimit'
-					then (currbw / bwlimit') - 1
-					else 0
-				unboundDelay (floor (runtime * pausescale * msecs))
-			Nothing -> return ()
+                case mprevi of
+                        Just previ -> do
+                                let runtime = endtime - starttime
+                                let currbw = fromIntegral (i - previ) / runtime
+                                let pausescale = if currbw > bwlimit'
+                                        then (currbw / bwlimit') - 1
+                                        else 0
+                                unboundDelay (floor (runtime * pausescale * msecs))
+                        Nothing -> return ()
 
-		meterupdate n
+                meterupdate n
 
-		nowtime <- getPOSIXTime
-		putMVar mv (nowtime, Just i)
+                nowtime <- getPOSIXTime
+                putMVar mv (nowtime, Just i)
 
-	bwlimit' = fromIntegral (bwlimit * durationSeconds duration) 
-	msecs = fromIntegral oneSecond
+        bwlimit' = fromIntegral (bwlimit * durationSeconds duration) 
+        msecs = fromIntegral oneSecond
 
 data Meter = Meter (MVar (Maybe TotalSize)) (MVar MeterState) (MVar String) DisplayMeter
 
 data MeterState = MeterState
-	{ meterBytesProcessed :: BytesProcessed
-	, meterTimeStamp :: POSIXTime
-	} deriving (Show)
+        { meterBytesProcessed :: BytesProcessed
+        , meterTimeStamp :: POSIXTime
+        } deriving (Show)
 
 type DisplayMeter = MVar String -> Maybe TotalSize -> MeterState -> MeterState -> IO ()
 
@@ -480,12 +480,12 @@ type RenderMeter = Maybe TotalSize -> MeterState -> MeterState -> String
 -- | Make a meter. Pass the total size, if it's known.
 mkMeter :: Maybe TotalSize -> DisplayMeter -> IO Meter
 mkMeter totalsize displaymeter = do
-	ts <- getPOSIXTime
-	Meter
-		<$> newMVar totalsize
-		<*> newMVar (MeterState zeroBytesProcessed ts)
-		<*> newMVar ""
-		<*> pure displaymeter
+        ts <- getPOSIXTime
+        Meter
+                <$> newMVar totalsize
+                <*> newMVar (MeterState zeroBytesProcessed ts)
+                <*> newMVar ""
+                <*> pure displaymeter
 
 setMeterTotalSize :: Meter -> TotalSize -> IO ()
 setMeterTotalSize (Meter totalsizev _ _ _) = void . swapMVar totalsizev . Just
@@ -493,33 +493,33 @@ setMeterTotalSize (Meter totalsizev _ _ _) = void . swapMVar totalsizev . Just
 -- | Updates the meter, displaying it if necessary.
 updateMeter :: Meter -> MeterUpdate
 updateMeter (Meter totalsizev sv bv displaymeter) new = do
-	now <- getPOSIXTime
-	let curms = MeterState new now
-	oldms <- swapMVar sv curms
-	when (meterBytesProcessed oldms /= new) $ do
-		totalsize <- readMVar totalsizev
-		displaymeter bv totalsize oldms curms
+        now <- getPOSIXTime
+        let curms = MeterState new now
+        oldms <- swapMVar sv curms
+        when (meterBytesProcessed oldms /= new) $ do
+                totalsize <- readMVar totalsizev
+                displaymeter bv totalsize oldms curms
 
 -- | Display meter to a Handle.
 displayMeterHandle :: Handle -> RenderMeter -> DisplayMeter
 displayMeterHandle h rendermeter v msize old new = do
-	olds <- takeMVar v
-	let s = rendermeter msize old new
-	let padding = replicate (length olds - length s) ' '
-	let s' = s <> padding
-	putMVar v s'
-	-- Avoid writing when the rendered meter has not changed.
-	when (olds /= s') $ do
-		hPutStr h ('\r':s')
-		hFlush h
+        olds <- takeMVar v
+        let s = rendermeter msize old new
+        let padding = replicate (length olds - length s) ' '
+        let s' = s <> padding
+        putMVar v s'
+        -- Avoid writing when the rendered meter has not changed.
+        when (olds /= s') $ do
+                hPutStr h ('\r':s')
+                hFlush h
 
 -- | Clear meter displayed by displayMeterHandle. May be called before
 -- outputting something else, followed by more calls to displayMeterHandle.
 clearMeterHandle :: Meter -> Handle -> IO ()
 clearMeterHandle (Meter _ _ v _) h = do
-	olds <- readMVar v
-	hPutStr h $ '\r' : replicate (length olds) ' ' ++ "\r"
-	hFlush h
+        olds <- readMVar v
+        hPutStr h $ '\r' : replicate (length olds) ' ' ++ "\r"
+        hFlush h
 
 -- | Display meter in the form:
 --   10%  1.3MiB  300 KiB/s 16m40s
@@ -527,34 +527,34 @@ clearMeterHandle (Meter _ _ v _) h = do
 --   1.3 MiB      300 KiB/s
 bandwidthMeter :: RenderMeter
 bandwidthMeter mtotalsize (MeterState (BytesProcessed old) before) (MeterState (BytesProcessed new) now) =
-	unwords $ catMaybes
-		[ Just percentamount
-		-- Pad enough for max width: "100%  xxxx.xx KiB  xxxx KiB/s"
-		, Just $ replicate (29 - length percentamount - length rate) ' '
-		, Just rate
-		, estimatedcompletion
-		]
+        unwords $ catMaybes
+                [ Just percentamount
+                -- Pad enough for max width: "100%  xxxx.xx KiB  xxxx KiB/s"
+                , Just $ replicate (29 - length percentamount - length rate) ' '
+                , Just rate
+                , estimatedcompletion
+                ]
   where
-	amount = roughSize' committeeUnits True 2 new
-	percentamount = case mtotalsize of
-		Just (TotalSize totalsize) ->
-			let p = showPercentage 0 $
-				percentage totalsize (min new totalsize)
-			in p ++ replicate (6 - length p) ' ' ++ amount
-		Nothing -> amount
-	rate = roughSize' committeeUnits True 0 bytespersecond ++ "/s"
-	bytespersecond
-		| duration == 0 = fromIntegral transferred
-		| otherwise = floor $ fromIntegral transferred / duration
-	transferred = max 0 (new - old)
-	duration = max 0 (now - before)
-	estimatedcompletion = case mtotalsize of
-		Just (TotalSize totalsize)
-			| bytespersecond > 0 -> 
-				Just $ fromDuration $ Duration $
-					(totalsize - new) `div` bytespersecond
-		_ -> Nothing
+        amount = roughSize' committeeUnits True 2 new
+        percentamount = case mtotalsize of
+                Just (TotalSize totalsize) ->
+                        let p = showPercentage 0 $
+                                percentage totalsize (min new totalsize)
+                        in p ++ replicate (6 - length p) ' ' ++ amount
+                Nothing -> amount
+        rate = roughSize' committeeUnits True 0 bytespersecond ++ "/s"
+        bytespersecond
+                | duration == 0 = fromIntegral transferred
+                | otherwise = floor $ fromIntegral transferred / duration
+        transferred = max 0 (new - old)
+        duration = max 0 (now - before)
+        estimatedcompletion = case mtotalsize of
+                Just (TotalSize totalsize)
+                        | bytespersecond > 0 -> 
+                                Just $ fromDuration $ Duration $
+                                        (totalsize - new) `div` bytespersecond
+                _ -> Nothing
 
 instance Proto.Serializable BytesProcessed where
-	serialize (BytesProcessed n) = show n
-	deserialize = BytesProcessed <$$> readish
+        serialize (BytesProcessed n) = show n
+        deserialize = BytesProcessed <$$> readish

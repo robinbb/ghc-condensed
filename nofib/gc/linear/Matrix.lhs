@@ -149,19 +149,19 @@ mupdate m (i,j) val
      where
         f xs = (take j xs) ++ [(i, (j+1), val)] ++ (drop (j+1) xs)
 
-	
+        
 vupdate v i vc = (take i v) ++ [vc] ++ (drop (i+1) v)
 
 
 showmatrix m
    = concat [ (showrow i)++"\n" | i<-[0..length(m)-1] ]
      where
-	showrow i = concat [status i j | j<-[0..length(m)-1]]
-	status i j
-	   = if exist i j then "#"
-	     else "."
-	exist i j = j `elem` (row i)
-	row i = [ col | (r,col,b) <- (m!!i) ]
+        showrow i = concat [status i j | j<-[0..length(m)-1]]
+        status i j
+           = if exist i j then "#"
+             else "."
+        exist i j = j `elem` (row i)
+        row i = [ col | (r,col,b) <- (m!!i) ]
 
 showvector vs =  concat (map showvec vs)
 

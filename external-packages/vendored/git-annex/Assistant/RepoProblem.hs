@@ -19,7 +19,7 @@ import Control.Concurrent.STM
  - least one. -}
 getRepoProblems :: Assistant [RepoProblem]
 getRepoProblems = nubBy sameRepoProblem
-	<$> (atomically . getTList) <<~ repoProblemChan
+        <$> (atomically . getTList) <<~ repoProblemChan
 
 {- Indicates that there was a problem with a repository, and the problem
  - appears to not be a transient (eg network connection) problem.
@@ -30,7 +30,7 @@ getRepoProblems = nubBy sameRepoProblem
  -}
 repoHasProblem :: UUID -> Assistant () -> Assistant ()
 repoHasProblem u afterrepair = do
-	rp <- RepoProblem
-		<$> pure u
-		<*> asIO afterrepair
-	(atomically . flip consTList rp) <<~ repoProblemChan
+        rp <- RepoProblem
+                <$> pure u
+                <*> asIO afterrepair
+        (atomically . flip consTList rp) <<~ repoProblemChan

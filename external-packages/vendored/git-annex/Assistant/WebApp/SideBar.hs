@@ -35,33 +35,33 @@ import Control.Concurrent
 
 sideBarDisplay :: Widget
 sideBarDisplay = do
-	let content = do
-		{- Add newest alerts to the sidebar. -}
-		alertpairs <- liftH $ M.toList . alertMap
-			<$> liftAssistant getDaemonStatus
-		mapM_ renderalert $
-			take displayAlerts $ reverse $ sortAlertPairs alertpairs
-	let ident = "sidebar" :: Text
-	$(widgetFile "sidebar/main")
-	autoUpdate ident NotifierSideBarR (10 :: Int) (10 :: Int)
+        let content = do
+                {- Add newest alerts to the sidebar. -}
+                alertpairs <- liftH $ M.toList . alertMap
+                        <$> liftAssistant getDaemonStatus
+                mapM_ renderalert $
+                        take displayAlerts $ reverse $ sortAlertPairs alertpairs
+        let ident = "sidebar" :: Text
+        $(widgetFile "sidebar/main")
+        autoUpdate ident NotifierSideBarR (10 :: Int) (10 :: Int)
   where
-	bootstrapclass :: AlertClass -> Text
-	bootstrapclass Activity = "alert-info"
-	bootstrapclass Warning = "alert"
-	bootstrapclass Error = "alert-danger"
-	bootstrapclass Success = "alert-success"
-	bootstrapclass Message = "alert-info"
+        bootstrapclass :: AlertClass -> Text
+        bootstrapclass Activity = "alert-info"
+        bootstrapclass Warning = "alert"
+        bootstrapclass Error = "alert-danger"
+        bootstrapclass Success = "alert-success"
+        bootstrapclass Message = "alert-info"
 
-	renderalert (aid, alert) = do
-		let alertid = show aid
-		let closable = alertClosable alert
-		let block = alertBlockDisplay alert
-		let divclass = bootstrapclass $ alertClass alert
-		let message = renderAlertMessage alert
-		let messagelines = T.lines message
-		let multiline = length messagelines > 1
-		let buttons = zip (alertButtons alert) [1..]
-		$(widgetFile "sidebar/alert")
+        renderalert (aid, alert) = do
+                let alertid = show aid
+                let closable = alertClosable alert
+                let block = alertBlockDisplay alert
+                let divclass = bootstrapclass $ alertClass alert
+                let message = renderAlertMessage alert
+                let messagelines = T.lines message
+                let multiline = length messagelines > 1
+                let buttons = zip (alertButtons alert) [1..]
+                $(widgetFile "sidebar/alert")
 
 {- Called by client to get a sidebar display.
  -
@@ -73,17 +73,17 @@ sideBarDisplay = do
  -}
 getSideBarR :: NotificationId -> Handler Html
 getSideBarR nid = do
-	waitNotifier getAlertBroadcaster nid
+        waitNotifier getAlertBroadcaster nid
 
-	{- This 0.1 second delay avoids very transient notifications from
+        {- This 0.1 second delay avoids very transient notifications from
 	 - being displayed and churning the sidebar unnecessarily. 
 	 -
 	 - This needs to be below the level perceptable by the user,
 	 - to avoid slowing down user actions like closing alerts. -}
-	liftIO $ threadDelay 100000
+        liftIO $ threadDelay 100000
 
-	page <- widgetToPageContent sideBarDisplay
-	withUrlRenderer $ [hamlet|^{pageBody page}|]
+        page <- widgetToPageContent sideBarDisplay
+        withUrlRenderer $ [hamlet|^{pageBody page}|]
 
 {- Called by the client to close an alert. -}
 getCloseAlert :: AlertId -> Handler ()
@@ -92,19 +92,19 @@ getCloseAlert = liftAssistant . removeAlert
 {- When an alert with a button is clicked on, the button takes us here. -}
 getClickAlert :: AlertId -> Int -> Handler ()
 getClickAlert i bnum = do
-	m <- alertMap <$> liftAssistant getDaemonStatus
-	case M.lookup i m of
-		Just (Alert { alertButtons = bs })
-			| length bs >= bnum -> do
-				let b = bs !! (bnum - 1)
-				{- Spawn a thread to run the action
+        m <- alertMap <$> liftAssistant getDaemonStatus
+        case M.lookup i m of
+                Just (Alert { alertButtons = bs })
+                        | length bs >= bnum -> do
+                                let b = bs !! (bnum - 1)
+                                {- Spawn a thread to run the action
 				 - while redirecting. -}
-				case buttonAction b of
-					Nothing -> noop
-					Just a -> liftIO $ void $ forkIO $ a i
-				redirect $ buttonUrl b
-			| otherwise -> redirectBack
-		_ -> redirectBack
+                                case buttonAction b of
+                                        Nothing -> noop
+                                        Just a -> liftIO $ void $ forkIO $ a i
+                                redirect $ buttonUrl b
+                        | otherwise -> redirectBack
+                _ -> redirectBack
 
 htmlIcon :: AlertIcon -> Widget
 htmlIcon ActivityIcon = [whamlet|<img src="@{StaticR activityicon_gif}" alt="">|]

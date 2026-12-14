@@ -14,11 +14,11 @@
 {-# LANGUAGE StandaloneDeriving #-}
 
 module Database.ImportFeed (
-	ImportFeedDbHandle,
-	openDb,
-	closeDb,
-	isKnownUrl,
-	isKnownItemId,
+        ImportFeedDbHandle,
+        openDb,
+        closeDb,
+        isKnownUrl,
+        isKnownItemId,
 ) where
 
 import Data.String (fromString)
@@ -77,60 +77,60 @@ AnnexBranch
  - Updates the database from the git-annex branch. -}
 openDb :: Annex ImportFeedDbHandle
 openDb = do
-	dbdir <- calcRepo' gitAnnexImportFeedDbDir
-	let db = dbdir </> literalOsPath "db"
-	isnew <- liftIO $ not <$> doesFileExist db
-	when isnew $
-		initDb db $ void $ 
-			runMigrationSilent migrateImportFeed
-	dbh <- liftIO $ H.openDbQueue db "known_urls"
-	let h = ImportFeedDbHandle dbh
-	needsUpdateFromLog h >>= \case
-		Nothing -> return ()
-		Just v -> do
-			lck <- calcRepo' gitAnnexImportFeedDbLock
-                	withExclusiveLock lck $
-				updateFromLog h v
-	return h
+        dbdir <- calcRepo' gitAnnexImportFeedDbDir
+        let db = dbdir </> literalOsPath "db"
+        isnew <- liftIO $ not <$> doesFileExist db
+        when isnew $
+                initDb db $ void $ 
+                        runMigrationSilent migrateImportFeed
+        dbh <- liftIO $ H.openDbQueue db "known_urls"
+        let h = ImportFeedDbHandle dbh
+        needsUpdateFromLog h >>= \case
+                Nothing -> return ()
+                Just v -> do
+                        lck <- calcRepo' gitAnnexImportFeedDbLock
+                        withExclusiveLock lck $
+                                updateFromLog h v
+        return h
 
 closeDb :: ImportFeedDbHandle -> Annex ()
 closeDb (ImportFeedDbHandle h) = liftIO $ H.closeDbQueue h
 
 isKnownUrl :: ImportFeedDbHandle -> URLString -> IO Bool
 isKnownUrl (ImportFeedDbHandle h) u = 
-	H.queryDbQueue h $ do
-		l <- selectList
-			[ KnownUrlsUrl ==. SByteString (encodeBS u)
-			] []
-		return $ not (null l)
+        H.queryDbQueue h $ do
+                l <- selectList
+                        [ KnownUrlsUrl ==. SByteString (encodeBS u)
+                        ] []
+                return $ not (null l)
 
 isKnownItemId :: ImportFeedDbHandle -> B.ByteString -> IO Bool
 isKnownItemId (ImportFeedDbHandle h) i = 
-	H.queryDbQueue h $ do
-		l <- selectList
-			[ KnownItemIdsItemid ==. SByteString i
-			] []
-		return $ not (null l)
+        H.queryDbQueue h $ do
+                l <- selectList
+                        [ KnownItemIdsItemid ==. SByteString i
+                        ] []
+                return $ not (null l)
 
 recordKnownUrl :: ImportFeedDbHandle -> URLByteString -> IO ()
 recordKnownUrl h u = queueDb h $
-	void $ insertUnique_ $ KnownUrls $ SByteString u
+        void $ insertUnique_ $ KnownUrls $ SByteString u
 
 recordKnownItemId :: ImportFeedDbHandle -> SByteString -> IO ()
 recordKnownItemId h i = queueDb h $
-	void $ insertUnique_ $ KnownItemIds i
+        void $ insertUnique_ $ KnownItemIds i
 
 recordAnnexBranchTree :: ImportFeedDbHandle -> Sha -> IO ()
 recordAnnexBranchTree h s = queueDb h $ do
-	deleteWhere ([] :: [Filter AnnexBranch])
-	void $ insertUnique_ $ AnnexBranch $ toSSha s
+        deleteWhere ([] :: [Filter AnnexBranch])
+        void $ insertUnique_ $ AnnexBranch $ toSSha s
 
 getAnnexBranchTree :: ImportFeedDbHandle -> IO Sha
 getAnnexBranchTree (ImportFeedDbHandle h) = H.queryDbQueue h $ do
-	l <- selectList ([] :: [Filter AnnexBranch]) []
-	case l of
-		(s:[]) -> return $ fromSSha $ annexBranchTree $ entityVal s
-		_ -> return emptyTree
+        l <- selectList ([] :: [Filter AnnexBranch]) []
+        case l of
+                (s:[]) -> return $ fromSSha $ annexBranchTree $ entityVal s
+                _ -> return emptyTree
 
 queueDb :: ImportFeedDbHandle -> SqlPersistM () -> IO ()
 queueDb (ImportFeedDbHandle h) = H.queueDb h checkcommit
@@ -144,68 +144,68 @@ queueDb (ImportFeedDbHandle h) = H.queueDb h checkcommit
  - to be updated with any new information from it. -}
 needsUpdateFromLog :: ImportFeedDbHandle -> Annex (Maybe (Sha, Sha))
 needsUpdateFromLog db = do
-	oldtree <- liftIO $ getAnnexBranchTree db
-	Annex.Branch.updatedFromTree oldtree
+        oldtree <- liftIO $ getAnnexBranchTree db
+        Annex.Branch.updatedFromTree oldtree
 
 {- The database should be locked for write when calling this. -}
 updateFromLog :: ImportFeedDbHandle -> (Sha, Sha) -> Annex ()
 updateFromLog db@(ImportFeedDbHandle h) (oldtree, currtree)
-	| oldtree == emptyTree = do
-		scanbranch
-		out
-	| otherwise = do
-		scandiff
-		out
+        | oldtree == emptyTree = do
+                scanbranch
+                out
+        | otherwise = do
+                scandiff
+                out
   where
-  	out = liftIO $ do
-		recordAnnexBranchTree db currtree
-		H.flushDbQueue h
-	
-	knownitemids s = liftIO $ forM_ (S.toList s) $
-		recordKnownItemId db . SByteString . fromMetaValue
+        out = liftIO $ do
+                recordAnnexBranchTree db currtree
+                H.flushDbQueue h
+        
+        knownitemids s = liftIO $ forM_ (S.toList s) $
+                recordKnownItemId db . SByteString . fromMetaValue
 
-	knownurls us = liftIO $ forM_ us $
-		recordKnownUrl db
-		
-	scandiff = do
-		(l, cleanup) <- inRepo $
-			DiffTree.diffTreeRecursive oldtree currtree
-		mapM_ godiff l
-		void $ liftIO $ cleanup
-	
-	godiff ti = do
-		let f = getTopFilePath (DiffTree.file ti)
-		case extLogFileKey urlLogExt f of
-			Just k -> do
-				knownurls =<< getUrls' k
-			Nothing -> case extLogFileKey metaDataLogExt f of
-				Just k -> do
-					m <- getCurrentMetaData k
-					knownitemids (currentMetaDataValues itemIdField m)
-				Nothing -> return ()
+        knownurls us = liftIO $ forM_ us $
+                recordKnownUrl db
+                
+        scandiff = do
+                (l, cleanup) <- inRepo $
+                        DiffTree.diffTreeRecursive oldtree currtree
+                mapM_ godiff l
+                void $ liftIO $ cleanup
+        
+        godiff ti = do
+                let f = getTopFilePath (DiffTree.file ti)
+                case extLogFileKey urlLogExt f of
+                        Just k -> do
+                                knownurls =<< getUrls' k
+                        Nothing -> case extLogFileKey metaDataLogExt f of
+                                Just k -> do
+                                        m <- getCurrentMetaData k
+                                        knownitemids (currentMetaDataValues itemIdField m)
+                                Nothing -> return ()
 
-	-- When initially populating the database, this 
-	-- is faster than diffing from the empty tree
-	-- and looking up every log file.
-	scanbranch = Annex.Branch.overBranchFileContents False toscan goscan >>= \case
-		Annex.Branch.NoUnmergedBranches ((), _) -> return ()
-		Annex.Branch.UnmergedBranches ((), _) -> scandiff
-	
-	toscan f
-		| isUrlLog f = Just ()
-		| isMetaDataLog f = Just ()
-		| otherwise = Nothing
-	
-	goscan reader = reader >>= \case
-		Just ((), f, Just (content, _))
-			| isUrlLog f -> do
-				knownurls (parseUrlLog content)
-				goscan reader
-			| isMetaDataLog f -> do
-				knownitemids $
-					currentMetaDataValues itemIdField $
-						parseCurrentMetaData content
-				goscan reader
-			| otherwise -> goscan reader
-		Just ((), _, Nothing) -> goscan reader
-		Nothing -> return ()
+        -- When initially populating the database, this 
+        -- is faster than diffing from the empty tree
+        -- and looking up every log file.
+        scanbranch = Annex.Branch.overBranchFileContents False toscan goscan >>= \case
+                Annex.Branch.NoUnmergedBranches ((), _) -> return ()
+                Annex.Branch.UnmergedBranches ((), _) -> scandiff
+        
+        toscan f
+                | isUrlLog f = Just ()
+                | isMetaDataLog f = Just ()
+                | otherwise = Nothing
+        
+        goscan reader = reader >>= \case
+                Just ((), f, Just (content, _))
+                        | isUrlLog f -> do
+                                knownurls (parseUrlLog content)
+                                goscan reader
+                        | isMetaDataLog f -> do
+                                knownitemids $
+                                        currentMetaDataValues itemIdField $
+                                                parseCurrentMetaData content
+                                goscan reader
+                        | otherwise -> goscan reader
+                Just ((), _, Nothing) -> goscan reader
+                Nothing -> return ()

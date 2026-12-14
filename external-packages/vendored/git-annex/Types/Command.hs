@@ -52,54 +52,54 @@ type CommandCleanup = Annex Bool
 {- Input that was seeked on to make an ActionItem. Eg, the input filename,
  - or directory name. -}
 newtype SeekInput = SeekInput { fromSeekInput :: [String] }
-	deriving (Show)
+        deriving (Show)
 
 {- Message that is displayed when starting to perform an action on
  - something. The String is typically the name of the command or action
  - being performed.
  -}
 data StartMessage
-	= StartMessage String ActionItem SeekInput
-	| StartUsualMessages String ActionItem SeekInput
-	-- ^ Like StartMessage, but makes sure to enable usual message
-	-- display in case it was disabled by cmdnomessages.
-	| StartNoMessage ActionItem
-	-- ^ Starts, without displaying any message but also without
-	-- disabling display of any of the usual messages.
-	| CustomOutput ActionItem
-	-- ^ Prevents any start, end, or other usual messages from
-	-- being displayed, letting a command output its own custom format.
-	deriving (Show)
+        = StartMessage String ActionItem SeekInput
+        | StartUsualMessages String ActionItem SeekInput
+        -- ^ Like StartMessage, but makes sure to enable usual message
+        -- display in case it was disabled by cmdnomessages.
+        | StartNoMessage ActionItem
+        -- ^ Starts, without displaying any message but also without
+        -- disabling display of any of the usual messages.
+        | CustomOutput ActionItem
+        -- ^ Prevents any start, end, or other usual messages from
+        -- being displayed, letting a command output its own custom format.
+        deriving (Show)
 
 instance MkActionItem StartMessage where
-	mkActionItem (StartMessage _ ai _) = ai
-	mkActionItem (StartUsualMessages _ ai _) = ai
-	mkActionItem (StartNoMessage ai) = ai
-	mkActionItem (CustomOutput ai) = ai
+        mkActionItem (StartMessage _ ai _) = ai
+        mkActionItem (StartUsualMessages _ ai _) = ai
+        mkActionItem (StartNoMessage ai) = ai
+        mkActionItem (CustomOutput ai) = ai
 
 {- A command is defined by specifying these things. -}
 data Command = Command
-	{ cmdcheck :: [CommandCheck]
-	-- ^ check stage
-	, cmdnocommit :: Bool
-	-- ^ don't commit journalled state changes
-	, cmdnomessages :: Bool
-	-- ^ don't output normal messages
-	, cmdname :: String
-	, cmdparamdesc :: CmdParamsDesc
-	-- ^ description of params for usage
-	, cmdsection :: CommandSection
-	, cmddesc :: String
-	-- ^ description of command for usage
-	, cmdparser :: CommandParser
-	-- ^ command line parser
-	, cmdinfomod :: forall a. InfoMod a
-	-- ^ command-specific modifier for ParserInfo
-	, cmdannexoptions :: [AnnexOption]
-	-- ^ additional options not parsed by the CommandParser
-	, cmdnorepo :: Maybe (Parser (IO ()))
-	-- ^used when not in a repo
-	}
+        { cmdcheck :: [CommandCheck]
+        -- ^ check stage
+        , cmdnocommit :: Bool
+        -- ^ don't commit journalled state changes
+        , cmdnomessages :: Bool
+        -- ^ don't output normal messages
+        , cmdname :: String
+        , cmdparamdesc :: CmdParamsDesc
+        -- ^ description of params for usage
+        , cmdsection :: CommandSection
+        , cmddesc :: String
+        -- ^ description of command for usage
+        , cmdparser :: CommandParser
+        -- ^ command line parser
+        , cmdinfomod :: forall a. InfoMod a
+        -- ^ command-specific modifier for ParserInfo
+        , cmdannexoptions :: [AnnexOption]
+        -- ^ additional options not parsed by the CommandParser
+        , cmdnorepo :: Maybe (Parser (IO ()))
+        -- ^used when not in a repo
+        }
 
 {- Command-line parameters, after the command is selected and options
  - are parsed. -}
@@ -109,27 +109,27 @@ type CmdParamsDesc = String
 
 {- CommandCheck functions can be compared using their unique id. -}
 instance Eq CommandCheck where
-	a == b = idCheck a == idCheck b
+        a == b = idCheck a == idCheck b
 
 instance Eq Command where
-	a == b = cmdname a == cmdname b
+        a == b = cmdname a == cmdname b
 
 {- Order commands by name. -}
 instance Ord Command where
-	compare = comparing cmdname
+        compare = comparing cmdname
 
 {- The same sections are listed in doc/git-annex.mdwn -}
 data CommandSection 
-	= SectionCommon
-	| SectionSetup
-	| SectionMaintenance
-	| SectionQuery
-	| SectionMetaData
-	| SectionUtility
-	| SectionPlumbing
-	| SectionTesting
-	| SectionAddOn
-	deriving (Eq, Ord, Enum, Bounded)
+        = SectionCommon
+        | SectionSetup
+        | SectionMaintenance
+        | SectionQuery
+        | SectionMetaData
+        | SectionUtility
+        | SectionPlumbing
+        | SectionTesting
+        | SectionAddOn
+        deriving (Eq, Ord, Enum, Bounded)
 
 descSection :: CommandSection -> String
 descSection SectionCommon = "Commonly used commands"
@@ -143,12 +143,12 @@ descSection SectionTesting = "Testing commands"
 descSection SectionAddOn = "Addon commands"
 
 newtype DryRun = DryRun Bool
-	deriving (Show)
+        deriving (Show)
 
 data CommandCheckId 
-	= CheckNotBareRepo
-	| RepoExists
-	| NoDaemonRunning
-	| GitAnnexShellOk
-	| GitAnnexShellNotProxyable
-	deriving (Show, Ord, Eq)
+        = CheckNotBareRepo
+        | RepoExists
+        | NoDaemonRunning
+        | GitAnnexShellOk
+        | GitAnnexShellNotProxyable
+        deriving (Show, Ord, Eq)

@@ -46,7 +46,7 @@ library
                      , transformers >=0.2 && <0.7
 
   ghc-options:
-    -Wall -Wtabs
+    -Wall
     -O2 -fdicts-cheap -funbox-strict-fields
     -fmax-simplifier-iterations=10
 

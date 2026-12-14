@@ -9,24 +9,23 @@
  - License: BSD-3-clause
  -}
 
-{-# OPTIONS_GHC -Wno-tabs #-}
 {-# LANGUAGE CPP #-}
 
 module Utility.FileIO.CloseOnExec
 (
 #ifdef WITH_OSPATH
-	withFile,
-	withFile',
-	openFile,
-	withBinaryFile,
-	openBinaryFile,
-	readFile,
-	readFile',
-	writeFile,
-	writeFile',
-	appendFile,
-	appendFile',
-	openTempFile,
+        withFile,
+        withFile',
+        openFile,
+        withBinaryFile,
+        openBinaryFile,
+        readFile,
+        readFile',
+        writeFile,
+        writeFile',
+        appendFile,
+        appendFile',
+        openTempFile,
 #endif
 ) where
 import Control.Monad ((>>=))
@@ -58,7 +57,7 @@ withFile' osfp iomode act = (augmentError "withFile'" osfp
 
 openFile :: OsPath -> IOMode -> IO Handle
 openFile osfp iomode =  augmentError "openFile" osfp $
-	withOpenFile' osfp iomode False False closeOnExec pure False
+        withOpenFile' osfp iomode False False closeOnExec pure False
 
 withBinaryFile :: OsPath -> IOMode -> (Handle -> IO r) -> IO r
 withBinaryFile osfp iomode act = (augmentError "withBinaryFile" osfp
@@ -67,7 +66,7 @@ withBinaryFile osfp iomode act = (augmentError "withBinaryFile" osfp
 
 openBinaryFile :: OsPath -> IOMode -> IO Handle
 openBinaryFile osfp iomode = augmentError "openBinaryFile" osfp $
-	 withOpenFile' osfp iomode True False closeOnExec pure False
+         withOpenFile' osfp iomode True False closeOnExec pure False
 
 readFile :: OsPath -> IO BSL.ByteString
 readFile fp = withFile' fp ReadMode BSL.hGetContents
@@ -89,5 +88,5 @@ appendFile' fp contents = withFile fp AppendMode (`BS.hPut` contents)
 
 openTempFile :: OsPath -> OsString -> IO (OsPath, Handle)
 openTempFile tmp_dir template =
-	I.openTempFile' "openTempFile" tmp_dir template False 0o600 closeOnExec
+        I.openTempFile' "openTempFile" tmp_dir template False 0o600 closeOnExec
 #endif

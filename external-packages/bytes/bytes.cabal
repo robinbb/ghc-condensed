@@ -63,7 +63,7 @@ library
     Data.Bytes.Signed
     Data.Bytes.VarInt
 
-  ghc-options: -Wall -Wtabs -O2
+  ghc-options: -Wall -O2
   if impl(ghc >= 8.6)
   c-sources: cbits/i2d.c
   hs-source-dirs: src

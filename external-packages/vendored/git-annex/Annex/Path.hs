@@ -6,12 +6,12 @@
  -}
 
 module Annex.Path (
-	programPath,
-	readProgramFile,
-	gitAnnexChildProcess,
-	gitAnnexChildProcessParams,
-	gitAnnexDaemonizeParams,
-	cleanStandaloneEnvironment,
+        programPath,
+        readProgramFile,
+        gitAnnexChildProcess,
+        gitAnnexChildProcessParams,
+        gitAnnexDaemonizeParams,
+        cleanStandaloneEnvironment,
 ) where
 
 import Data.Bool (not, otherwise)
@@ -47,34 +47,34 @@ import qualified Data.Map as M
 programPath :: IO OsPath
 programPath = go =<< getEnv "GIT_ANNEX_DIR"
   where
-	go (Just dir) = do
-		name <- reqgitannex <$> getProgName
-		return (toOsPath dir </> toOsPath name)
-	go Nothing = do
-		name <- getProgName
-		exe <- if isgitannex name
-			then getExecutablePath
-			else pure "git-annex"
-		p <- if isAbsolute (toOsPath exe)
-			then return exe
-			else maybe exe fromOsPath <$> readProgramFile
-		maybe cannotFindProgram return =<< searchPath p
+        go (Just dir) = do
+                name <- reqgitannex <$> getProgName
+                return (toOsPath dir </> toOsPath name)
+        go Nothing = do
+                name <- getProgName
+                exe <- if isgitannex name
+                        then getExecutablePath
+                        else pure "git-annex"
+                p <- if isAbsolute (toOsPath exe)
+                        then return exe
+                        else maybe exe fromOsPath <$> readProgramFile
+                maybe cannotFindProgram return =<< searchPath p
 
-	reqgitannex name
-		| isgitannex name = name
-		| otherwise = "git-annex"
-	isgitannex = flip M.notMember otherMulticallCommands
+        reqgitannex name
+                | isgitannex name = name
+                | otherwise = "git-annex"
+        isgitannex = flip M.notMember otherMulticallCommands
 
 {- Returns the path for git-annex that is recorded in the programFile. -}
 readProgramFile :: IO (Maybe OsPath)
 readProgramFile = catchDefaultIO Nothing $ do
-	programfile <- programFile
-	fmap toOsPath . headMaybe . lines <$> readFileString programfile
+        programfile <- programFile
+        fmap toOsPath . headMaybe . lines <$> readFileString programfile
 
 cannotFindProgram :: IO a
 cannotFindProgram = do
-	f <- programFile
-	giveup $ "cannot find git-annex program in PATH or in " ++ fromOsPath f
+        f <- programFile
+        giveup $ "cannot find git-annex program in PATH or in " ++ fromOsPath f
 
 {- Runs a git-annex child process.
  -
@@ -84,15 +84,15 @@ cannotFindProgram = do
  - to avoid it deadlocking.
  -}
 gitAnnexChildProcess
-	:: String
-	-> [CommandParam]
-	-> (CreateProcess -> CreateProcess)
-	-> (Maybe Handle -> Maybe Handle -> Maybe Handle -> ProcessHandle -> IO a)
-	-> Annex a
+        :: String
+        -> [CommandParam]
+        -> (CreateProcess -> CreateProcess)
+        -> (Maybe Handle -> Maybe Handle -> Maybe Handle -> ProcessHandle -> IO a)
+        -> Annex a
 gitAnnexChildProcess subcmd ps f a = do
-	cmd <- liftIO programPath
-	ps' <- gitAnnexChildProcessParams subcmd ps
-	pidLockChildProcess (fromOsPath cmd) ps' f a
+        cmd <- liftIO programPath
+        ps' <- gitAnnexChildProcessParams subcmd ps
+        pidLockChildProcess (fromOsPath cmd) ps' f a
 
 {- Parameters to pass to a git-annex child process to run a subcommand
  - with some parameters.
@@ -102,27 +102,27 @@ gitAnnexChildProcess subcmd ps f a = do
  -}
 gitAnnexChildProcessParams :: String -> [CommandParam] -> Annex [CommandParam]
 gitAnnexChildProcessParams subcmd ps = do
-	cps <- gitAnnexGitConfigOverrides
-	force <- Annex.getRead Annex.force
-	let cps' = if force
-		then Param "--force" : cps
-		else cps
-	return (Param subcmd : cps' ++ ps)
+        cps <- gitAnnexGitConfigOverrides
+        force <- Annex.getRead Annex.force
+        let cps' = if force
+                then Param "--force" : cps
+                else cps
+        return (Param subcmd : cps' ++ ps)
 
 gitAnnexGitConfigOverrides :: Annex [CommandParam]
 gitAnnexGitConfigOverrides = concatMap (\c -> [Param "-c", Param c])
-	<$> Annex.getGitConfigOverrides
+        <$> Annex.getGitConfigOverrides
 
 {- Parameters to pass to git-annex when re-running the current command
  - to daemonize it. Used with Utility.Daemon.daemonize. -}
 gitAnnexDaemonizeParams :: Annex [CommandParam]
 gitAnnexDaemonizeParams = do
-	-- This includes -c parameters passed to git, as well as ones
-	-- passed to git-annex.
-	cps <- gitAnnexGitConfigOverrides
-	-- Get every parameter git-annex was run with.
-	ps <- liftIO getArgs
-	return (map Param ps ++ cps)
+        -- This includes -c parameters passed to git, as well as ones
+        -- passed to git-annex.
+        cps <- gitAnnexGitConfigOverrides
+        -- Get every parameter git-annex was run with.
+        ps <- liftIO getArgs
+        return (map Param ps ++ cps)
 
 {- Returns a cleaned up environment that lacks path and other settings
  - used to make the standalone builds use their bundled libraries and programs.
@@ -133,15 +133,15 @@ gitAnnexDaemonizeParams = do
 cleanStandaloneEnvironment :: IO (Maybe [(String, String)])
 cleanStandaloneEnvironment = clean <$> getEnvironment
   where
-	clean environ
-		| null vars = Nothing
-		| otherwise = Just $ catMaybes $ map (restoreorig environ) environ
-	  where
-		vars = words $ fromMaybe "" $
-			lookup "GIT_ANNEX_STANDLONE_ENV" environ
-		restoreorig oldenviron p@(k, _v)
-			| k `elem` vars = case lookup ("ORIG_" ++ k) oldenviron of
-				(Just v')
-					| not (null v') -> Just (k, v')
-				_ -> Nothing
-			| otherwise = Just p
+        clean environ
+                | null vars = Nothing
+                | otherwise = Just $ catMaybes $ map (restoreorig environ) environ
+          where
+                vars = words $ fromMaybe "" $
+                        lookup "GIT_ANNEX_STANDLONE_ENV" environ
+                restoreorig oldenviron p@(k, _v)
+                        | k `elem` vars = case lookup ("ORIG_" ++ k) oldenviron of
+                                (Just v')
+                                        | not (null v') -> Just (k, v')
+                                _ -> Nothing
+                        | otherwise = Just p

@@ -50,9 +50,9 @@ insertT k e (Node k' l r) | k <= k' = Node k' (insertT k e l) r
                           | otherwise = Node k' l (insertT k e r)
 
 insertT k e l@(Leaf k' _) | k < k' = Node k l' l
-			  | k > k' = Node k' l l'
-			  | otherwise = error ("Key Value " ++ show k ++ " already exists")
-			    where l' = Leaf k e
+                          | k > k' = Node k' l l'
+                          | otherwise = error ("Key Value " ++ show k ++ " already exists")
+                            where l' = Leaf k e
 
 insertT k e Empty = Leaf k e
 
@@ -65,10 +65,10 @@ insertT k e Empty = Leaf k e
 
 lookupT :: Key -> Tree entity -> Maybe entity
 lookupT k (Node k' l r) | k <= k' = lookupT k l
-		        | otherwise = lookupT k r
+                        | otherwise = lookupT k r
 
 lookupT k (Leaf k' e) | k == k' = Just e
-		      | otherwise = Nothing
+                      | otherwise = Nothing
 
 lookupT _ Empty = Nothing
 
@@ -94,16 +94,16 @@ readTree :: (Entity->Key) -> String -> Tree Entity -> Tree Entity
 readTree _ [] t = t
 readTree fk s t =
     let (f,s') = readInt s; (g,s'') = readInt s'; (h,s''') = readInt s''
-	e = (f,g,h)
-	k = fk e
+        e = (f,g,h)
+        k = fk e
     in
-	readTree fk s''' (insertT k e t)
+        readTree fk s''' (insertT k e t)
 
 
 readInt :: String -> (Int,String)
 readInt s = readInt' 0 s where
-	readInt' n (c:cs) | isDigit c = readInt' (n*10+fromEnum c-fromEnum '0') cs
-	readInt' n s = let s' = dropWhile isSpace s in (n,s')
+        readInt' n (c:cs) | isDigit c = readInt' (n*10+fromEnum c-fromEnum '0') cs
+        readInt' n s = let s' = dropWhile isSpace s in (n,s')
 
 
 {-
@@ -116,8 +116,8 @@ join :: Tree Entity -> Tree Entity -> Tree Join -> Tree Join
 join Empty _ j = j
 join _ Empty j = j
 join (Leaf _ (a,b,c)) t j =  case lookupT c t of
-			 Nothing -> j
-			 Just (d,e,_) -> insertT c (a,b,c,d,e) j
+                         Nothing -> j
+                         Just (d,e,_) -> insertT c (a,b,c,d,e) j
 join (Node _ l r) t j = join l t (join r t j)
 
 

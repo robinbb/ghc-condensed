@@ -21,10 +21,10 @@ import qualified Data.Map as M
 import qualified GHC.Exts as Exts
 
 data OMap k v = OMap !(Map k (Tag, v)) !(Map Tag (k, v))
-	deriving
-		( Functor -- ^ @since 0.2
-		, Typeable -- ^ @since 0.2
-		)
+        deriving
+                ( Functor -- ^ @since 0.2
+                , Typeable -- ^ @since 0.2
+                )
 
 -- | Values are produced in insertion order, not key order.
 instance Foldable (OMap k) where foldMap f (OMap _ kvs) = foldMap (f . snd) kvs
@@ -40,14 +40,14 @@ instance (Hashable k, Hashable v) => Hashable (OMap k v) where hashWithSalt s = 
 -- We provide limited reflection services for the sake of data abstraction.
 -- | @since 0.2
 instance (Data k, Data a, Ord k) => Data (OMap k a) where
-	gfoldl f z m   = z fromList `f` assocs m
-	toConstr _     = fromListConstr
-	gunfold k z c  = case constrIndex c of
-		1 -> k (z fromList)
-		_ -> error "gunfold"
-	dataTypeOf _   = oMapDataType
-	-- dataCast2 /must/ be eta-expanded in order to build on GHC 7.8.
-	dataCast2 f    = gcast2 f
+        gfoldl f z m   = z fromList `f` assocs m
+        toConstr _     = fromListConstr
+        gunfold k z c  = case constrIndex c of
+                1 -> k (z fromList)
+                _ -> error "gunfold"
+        dataTypeOf _   = oMapDataType
+        -- dataCast2 /must/ be eta-expanded in order to build on GHC 7.8.
+        dataCast2 f    = gcast2 f
 
 fromListConstr :: Constr
 fromListConstr = mkConstr oMapDataType "fromList" [] Prefix
@@ -60,21 +60,21 @@ oMapDataType = mkDataType "Data.Map.Ordered.Map" [fromListConstr]
 --
 -- @since 0.2.4
 instance Ord k => Exts.IsList (OMap k v) where
-	type Item (OMap k v) = (k, v)
-	fromList = fromList
-	toList = assocs
+        type Item (OMap k v) = (k, v)
+        fromList = fromList
+        toList = assocs
 
 #if MIN_VERSION_base(4,9,0)
 -- | Uses the value-lazy variant of 'unionWithL'.
 --
 -- @since 0.2
 instance (Ord k, Semigroup v) => Semigroup (Bias L (OMap k v)) where
-	Bias o <> Bias o' = Bias (unionWithL (const (<>)) o o')
+        Bias o <> Bias o' = Bias (unionWithL (const (<>)) o o')
 -- | Uses the value-lazy variant of 'unionWithR'.
 --
 -- @since 0.2
 instance (Ord k, Semigroup v) => Semigroup (Bias R (OMap k v)) where
-	Bias o <> Bias o' = Bias (unionWithR (const (<>)) o o')
+        Bias o <> Bias o' = Bias (unionWithR (const (<>)) o o')
 #endif
 
 -- | Empty maps and map union. When combining two sets that share elements, the
@@ -85,9 +85,9 @@ instance (Ord k, Semigroup v) => Semigroup (Bias R (OMap k v)) where
 --
 -- @since 0.2
 instance (Ord k, Monoid v) => Monoid (Bias L (OMap k v)) where
-	mempty = Bias empty
+        mempty = Bias empty
 #if !MIN_VERSION_base(4,11,0)
-	mappend (Bias o) (Bias o') = Bias (unionWithL (const mappend) o o')
+        mappend (Bias o) (Bias o') = Bias (unionWithL (const mappend) o o')
 #endif
 
 -- | Empty maps and map union. When combining two sets that share elements, the
@@ -98,9 +98,9 @@ instance (Ord k, Monoid v) => Monoid (Bias L (OMap k v)) where
 --
 -- @since 0.2
 instance (Ord k, Monoid v) => Monoid (Bias R (OMap k v)) where
-	mempty = Bias empty
+        mempty = Bias empty
 #if !MIN_VERSION_base(4,11,0)
-	mappend (Bias o) (Bias o') = Bias (unionWithR (const mappend) o o')
+        mappend (Bias o) (Bias o') = Bias (unionWithR (const mappend) o o')
 #endif
 
 -- | Values are traversed in insertion order, not key order.
@@ -109,7 +109,7 @@ instance (Ord k, Monoid v) => Monoid (Bias R (OMap k v)) where
 --
 -- @since 0.2
 instance Ord k => Traversable (OMap k) where
-	traverse f (OMap _ kvs) = fromKV <$> traverse (\(k,v) -> (,) k <$> f v) kvs
+        traverse f (OMap _ kvs) = fromKV <$> traverse (\(k,v) -> (,) k <$> f v) kvs
 
 -- these are here rather than in Data.Map.Ordered to support the IsList,
 -- Semigroup, and Monoid instances
@@ -135,18 +135,18 @@ infixr 6 <>|, |<> -- copy <>
 (|<>) :: Ord k => OMap k v -> OMap k v -> OMap k v
 
 (k, v) <| OMap tvs kvs = OMap (M.insert k (t, v) tvs) (M.insert t (k, v) kvs) where
-	t = maybe (nextLowerTag kvs) fst (M.lookup k tvs)
+        t = maybe (nextLowerTag kvs) fst (M.lookup k tvs)
 
 (k, v) |< o = OMap (M.insert k (t, v) tvs) (M.insert t (k, v) kvs) where
-	t = nextLowerTag kvs
-	OMap tvs kvs = delete k o
+        t = nextLowerTag kvs
+        OMap tvs kvs = delete k o
 
 o >| (k, v) = OMap (M.insert k (t, v) tvs) (M.insert t (k, v) kvs) where
-	t = nextHigherTag kvs
-	OMap tvs kvs = delete k o
+        t = nextHigherTag kvs
+        OMap tvs kvs = delete k o
 
 OMap tvs kvs |> (k, v) = OMap (M.insert k (t, v) tvs) (M.insert t (k, v) kvs) where
-	t = maybe (nextHigherTag kvs) fst (M.lookup k tvs)
+        t = maybe (nextHigherTag kvs) fst (M.lookup k tvs)
 
 (<>|) = unionWithR (const const)
 (|<>) = unionWithL (const const)
@@ -173,15 +173,15 @@ unionWithR = unionWithInternal (\_ t' -> t')
 
 unionWithInternal :: Ord k => (Tag -> Tag -> Tag) -> (k -> v -> v -> v) -> OMap k v -> OMap k v -> OMap k v
 unionWithInternal fT fKV (OMap tvs kvs) (OMap tvs' kvs') = fromTV tvs'' where
-	bump  = case maxTag kvs  of
-		Nothing -> 0
-		Just k  -> -k-1
-	bump' = case minTag kvs' of
-		Nothing -> 0
-		Just k  -> -k
-	tvs'' = M.unionWithKey (\k (t,v) (t',v') -> (fT t t', fKV k v v'))
-		(fmap (\(t,v) -> (bump +t,v)) tvs )
-		(fmap (\(t,v) -> (bump'+t,v)) tvs')
+        bump  = case maxTag kvs  of
+                Nothing -> 0
+                Just k  -> -k-1
+        bump' = case minTag kvs' of
+                Nothing -> 0
+                Just k  -> -k
+        tvs'' = M.unionWithKey (\k (t,v) (t',v') -> (fT t t', fKV k v v'))
+                (fmap (\(t,v) -> (bump +t,v)) tvs )
+                (fmap (\(t,v) -> (bump'+t,v)) tvs')
 
 -- | @m \\\\ n@ deletes all the keys that exist in @n@ from @m@
 --
@@ -189,8 +189,8 @@ unionWithInternal fT fKV (OMap tvs kvs) (OMap tvs' kvs') = fromTV tvs'' where
 -- of the larger map.
 (\\) :: Ord k => OMap k v -> OMap k v' -> OMap k v
 o@(OMap _ _) \\ o'@(OMap _ _) = if size o < size o'
-	then filter (const . (`notMember` o')) o
-	else foldr delete o (fmap fst (assocs o'))
+        then filter (const . (`notMember` o')) o
+        else foldr delete o (fmap fst (assocs o'))
 
 empty :: OMap k v
 empty = OMap M.empty M.empty
@@ -226,8 +226,8 @@ filter f (OMap tvs kvs) = OMap (M.filterWithKey (\k (_, v) -> f k v) tvs)
 
 delete :: Ord k => k -> OMap k v -> OMap k v
 delete k o@(OMap tvs kvs) = case M.lookup k tvs of
-	Nothing     -> o
-	Just (t, _) -> OMap (M.delete k tvs) (M.delete t kvs)
+        Nothing     -> o
+        Just (t, _) -> OMap (M.delete k tvs) (M.delete t kvs)
 
 -- | Intersection. (The @/\\@ is intended to look a bit like the standard
 -- mathematical notation for set intersection.)
@@ -255,29 +255,29 @@ o |/\ o' = intersectionWith (\_ v _ -> v) o o'
 --
 -- @since 0.2
 intersectionWith ::
-	Ord k =>
-	(k -> v -> v' -> v'') ->
-	OMap k v -> OMap k v' -> OMap k v''
+        Ord k =>
+        (k -> v -> v' -> v'') ->
+        OMap k v -> OMap k v' -> OMap k v''
 intersectionWith f (OMap tvs _) (OMap tvs' _) = fromTV
-	$ M.intersectionWithKey (\k (t,v) (_,v') -> (t, f k v v')) tvs tvs'
+        $ M.intersectionWithKey (\k (t,v) (_,v') -> (t, f k v v')) tvs tvs'
 
 fromTV :: Ord k => Map k (Tag, v) -> OMap k v
 fromTV tvs = OMap tvs kvs where
-	kvs = M.fromList [(t,(k,v)) | (k,(t,v)) <- M.toList tvs]
+        kvs = M.fromList [(t,(k,v)) | (k,(t,v)) <- M.toList tvs]
 
 fromKV :: Ord k => Map Tag (k, v) -> OMap k v
 fromKV kvs = OMap tvs kvs where
-	tvs = M.fromList [(k,(t,v)) | (t,(k,v)) <- M.toList kvs]
+        tvs = M.fromList [(k,(t,v)) | (t,(k,v)) <- M.toList kvs]
 
 findIndex :: Ord k => k -> OMap k v -> Maybe Index
 findIndex k (OMap tvs kvs) = do
-	(t, _) <- M.lookup k tvs
-	M.lookupIndex t kvs
+        (t, _) <- M.lookup k tvs
+        M.lookupIndex t kvs
 
 elemAt :: OMap k v -> Index -> Maybe (k, v)
 elemAt (OMap _ kvs) i = do
-	guard (0 <= i && i < M.size kvs)
-	return . snd $ M.elemAt i kvs
+        guard (0 <= i && i < M.size kvs)
+        return . snd $ M.elemAt i kvs
 
 -- | Return key-value pairs in the order they were inserted.
 assocs :: OMap k v -> [(k, v)]

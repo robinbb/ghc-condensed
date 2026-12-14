@@ -21,25 +21,25 @@ import Command.SendKey (fieldTransfer)
 
 cmd :: Command
 cmd = noCommit $ command "recvkey" SectionPlumbing 
-	"runs rsync in server mode to receive content"
-	paramKey (withParams seek)
+        "runs rsync in server mode to receive content"
+        paramKey (withParams seek)
 
 seek :: CmdParams -> CommandSeek
 seek = withKeys (commandAction . start)
 
 start :: (SeekInput, Key) -> CommandStart
 start (_, key) = fieldTransfer Download key $ \_p -> do
-	-- This matches the retrievalSecurityPolicy of Remote.Git
-	let rsp = RetrievalAllKeysSecure
-	ifM (getViaTmp rsp DefaultVerify key Nothing go)
-		( do
-			logStatus NoLiveUpdate key InfoPresent
-			_ <- quiesce True
-			return True
-		, return False
-		)
+        -- This matches the retrievalSecurityPolicy of Remote.Git
+        let rsp = RetrievalAllKeysSecure
+        ifM (getViaTmp rsp DefaultVerify key Nothing go)
+                ( do
+                        logStatus NoLiveUpdate key InfoPresent
+                        _ <- quiesce True
+                        return True
+                , return False
+                )
   where
-	go tmp = unVerified $ do
-		opts <- filterRsyncSafeOptions . maybe [] words
-			<$> getField "RsyncOptions"
-		liftIO $ rsyncServerReceive (map Param opts) (fromOsPath tmp)
+        go tmp = unVerified $ do
+                opts <- filterRsyncSafeOptions . maybe [] words
+                        <$> getField "RsyncOptions"
+                liftIO $ rsyncServerReceive (map Param opts) (fromOsPath tmp)

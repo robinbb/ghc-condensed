@@ -30,7 +30,7 @@ import Prelude (error)
 prog ::  String -> String
 prog rawinp =
   initialise ++ modeller (buildBSPT []) operations
- where 	
+ where  
   initialise = initialiseMouse ++ initialiseScreen
   (lined, head) = case lines rawinp of { lined@(head:_) -> (lined, head); _ -> error "lined: unexpected value" }
   operations =

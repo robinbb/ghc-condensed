@@ -42,9 +42,9 @@ deFreeVars (EAp e1 e2)
 deFreeVars (ECase e alts)
    = (utSetUnion (deFreeVarsOf e') free, ACase e' alts')
      where e'             = deFreeVars e
-	   alts'          = [(t, (ns, deFreeVars e)) | (t, (ns, e)) <- alts]
-	   free           = utSetUnionList (map f alts')
-	   f (_, (ns, e)) = utSetSubtraction (deFreeVarsOf e) (utSetFromList ns)
+           alts'          = [(t, (ns, deFreeVars e)) | (t, (ns, e)) <- alts]
+           free           = utSetUnionList (map f alts')
+           f (_, (ns, e)) = utSetSubtraction (deFreeVarsOf e) (utSetFromList ns)
 
 deFreeVars (ELam args body)
    = (utSetSubtraction (deFreeVarsOf body') (utSetFromList args), ALam args body')
@@ -53,14 +53,14 @@ deFreeVars (ELam args body)
 deFreeVars (ELet isRec defns body)
    = (utSetUnion defnsFree bodyFree, ALet isRec defns' body')
      where binders        = deBindersOf defns
-	   binderSet      = utSetFromList binders
-	   values'        = map deFreeVars (deValuesOf defns)
-	   defns'         = zip binders values'
-	   freeInValues   = utSetUnionList (map deFreeVarsOf values')
-	   defnsFree      | isRec      = utSetSubtraction freeInValues binderSet
-			  | otherwise  = freeInValues
-	   body'          = deFreeVars body
-	   bodyFree       = utSetSubtraction (deFreeVarsOf body') binderSet
+           binderSet      = utSetFromList binders
+           values'        = map deFreeVars (deValuesOf defns)
+           defns'         = zip binders values'
+           freeInValues   = utSetUnionList (map deFreeVarsOf values')
+           defnsFree      | isRec      = utSetSubtraction freeInValues binderSet
+                          | otherwise  = freeInValues
+           body'          = deFreeVars body
+           bodyFree       = utSetSubtraction (deFreeVarsOf body') binderSet
 
 
 -- ==========================================================--
@@ -89,8 +89,8 @@ deDepthFirstSearch
         where
         (visited', sequence')
          = deDepthFirstSearch relation
-	 		   (utSetUnion visited (utSetSingleton vertex), sequence)
-			   (relation vertex)
+                           (utSetUnion visited (utSetSingleton vertex), sequence)
+                           (relation vertex)
 
 
 
@@ -112,8 +112,8 @@ deSpanningSearch
         where
          (visited', sequence)
             = deDepthFirstSearch relation
-			  (utSetUnion visited (utSetSingleton vertex), [])
-			  (relation vertex)
+                          (utSetUnion visited (utSetSingleton vertex), [])
+                          (relation vertex)
 
 
 
@@ -128,7 +128,7 @@ deScc :: (Ord a) =>
 deScc ins outs
    = spanning . depthFirst
      where depthFirst = second . deDepthFirstSearch outs (utSetEmpty, [])
-	   spanning   = second . deSpanningSearch   ins  (utSetEmpty, [])
+           spanning   = second . deSpanningSearch   ins  (utSetEmpty, [])
 
 
 
@@ -158,14 +158,14 @@ deDepends (_, ALet isRec defns body)
      where
      binders    = deBindersOf defns
      binderSet  | isRec      = utSetFromList binders
-		| otherwise  = utSetEmpty
+                | otherwise  = utSetEmpty
      edges      = [(n, f) | (n, (free, _)) <- defns,
-			    f <- utSetToList (utSetIntersection free binderSet)]
+                            f <- utSetToList (utSetIntersection free binderSet)]
      ins  v     = [u | (u,w) <- edges, v==w]
      outs v     = [w | (u,w) <- edges, v==u]
      components = map utSetToList (deScc ins outs binders)
      defnGroups = [[(n, utSureLookup defns "depends`defnGroups" n)
-					 | n <- ns] | ns <- components]
+                                         | n <- ns] | ns <- components]
 
 
 

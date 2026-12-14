@@ -96,7 +96,7 @@ partition' p = foldr select ([],[])
 
 freqsorted :: [Key] -> [Key]
 freqsorted =
-	\x->x
+        \x->x
     {-foldr freqins []
     where
     freqins x [] = [x]

@@ -17,16 +17,16 @@ import qualified Data.Map as M
 -- can be renamed to any other name than these and will behave the same as
 -- git-annex.
 data OtherMultiCallCommand
-	= GitAnnexShell
-	| GitRemoteAnnex
-	| GitRemoteP2PAnnex
-	| GitRemoteTorAnnex
+        = GitAnnexShell
+        | GitRemoteAnnex
+        | GitRemoteP2PAnnex
+        | GitRemoteTorAnnex
 
 otherMulticallCommands :: M.Map String OtherMultiCallCommand
 otherMulticallCommands = M.fromList
-	[ ("git-annex-shell", GitAnnexShell)
-	, ("git-remote-annex", GitRemoteAnnex)
-	, ("git-remote-p2p-annex", GitRemoteP2PAnnex)
-	, ("git-remote-tor-annex", GitRemoteTorAnnex)
-	]
+        [ ("git-annex-shell", GitAnnexShell)
+        , ("git-remote-annex", GitRemoteAnnex)
+        , ("git-remote-p2p-annex", GitRemoteP2PAnnex)
+        , ("git-remote-tor-annex", GitRemoteTorAnnex)
+        ]
 

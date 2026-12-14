@@ -24,14 +24,14 @@ type TransportScheme = String
 
 remoteTransports :: M.Map TransportScheme Transport
 remoteTransports = M.fromList
-	[ ("ssh:", RemoteDaemon.Transport.Ssh.transport)
-	, (Git.GCrypt.urlScheme, RemoteDaemon.Transport.GCrypt.transport)
-	, (torAnnexScheme, RemoteDaemon.Transport.Tor.transport)
-	, (p2pAnnexScheme, RemoteDaemon.Transport.P2PGeneric.transport)
-	]
+        [ ("ssh:", RemoteDaemon.Transport.Ssh.transport)
+        , (Git.GCrypt.urlScheme, RemoteDaemon.Transport.GCrypt.transport)
+        , (torAnnexScheme, RemoteDaemon.Transport.Tor.transport)
+        , (p2pAnnexScheme, RemoteDaemon.Transport.P2PGeneric.transport)
+        ]
 
 remoteServers :: [Server]
 remoteServers = 
-	[ RemoteDaemon.Transport.Tor.server
-	, RemoteDaemon.Transport.P2PGeneric.server
-	]
+        [ RemoteDaemon.Transport.Tor.server
+        , RemoteDaemon.Transport.P2PGeneric.server
+        ]

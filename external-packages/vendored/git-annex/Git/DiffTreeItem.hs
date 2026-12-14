@@ -6,7 +6,7 @@
  -}
 
 module Git.DiffTreeItem (
-	DiffTreeItem(..),
+        DiffTreeItem(..),
 ) where
 
 import Text.Show (Show)
@@ -18,10 +18,10 @@ import Git.FilePath
 import Git.Types
 
 data DiffTreeItem = DiffTreeItem
-	{ srcmode :: FileMode
-	, dstmode :: FileMode
-	, srcsha :: Sha -- null sha if file was added
-	, dstsha :: Sha -- null sha if file was deleted
-	, status :: S.ByteString
-	, file :: TopFilePath
-	} deriving Show
+        { srcmode :: FileMode
+        , dstmode :: FileMode
+        , srcsha :: Sha -- null sha if file was added
+        , dstsha :: Sha -- null sha if file was deleted
+        , status :: S.ByteString
+        , file :: TopFilePath
+        } deriving Show

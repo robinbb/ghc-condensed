@@ -879,7 +879,6 @@ data WarningFlag =
    | Opt_WarnOrphans
    | Opt_WarnAutoOrphans
    | Opt_WarnIdentities
-   | Opt_WarnTabs
    | Opt_WarnUnrecognisedPragmas
    | Opt_WarnMisplacedPragmas
    | Opt_WarnDodgyForeignImports
@@ -985,7 +984,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnTrustworthySafe                         -> "trustworthy-safe" :| []
   Opt_WarnInferredSafeImports                     -> "inferred-safe-imports" :| []
   Opt_WarnMissingSafeHaskellMode                  -> "missing-safe-haskell-mode" :| []
-  Opt_WarnTabs                                    -> "tabs" :| []
   Opt_WarnTypeDefaults                            -> "type-defaults" :| []
   Opt_WarnTypedHoles                              -> "typed-holes" :| []
   Opt_WarnPartialTypeSignatures                   -> "partial-type-signatures" :| []
@@ -1144,7 +1142,6 @@ standardWarnings -- see Note [Documenting warning flags]
         Opt_WarnInlineRuleShadowing,
         Opt_WarnUnsupportedLlvmVersion,
         Opt_WarnMissedExtraSharedLib,
-        Opt_WarnTabs,
         Opt_WarnSimplifiableClassConstraints,
         Opt_WarnSpaceAfterBang,
         Opt_WarnNonCanonicalMonadInstances,

@@ -31,14 +31,14 @@ import System.PosixCompat.Files (fileMode)
 #endif
 
 data Hook = Hook
-	{ hookName :: OsPath
-	, hookScript :: String
-	, hookOldScripts :: [String]
-	}
-	deriving (Ord)
+        { hookName :: OsPath
+        , hookScript :: String
+        , hookOldScripts :: [String]
+        }
+        deriving (Ord)
 
 instance Eq Hook where
-	a == b = hookName a == hookName b
+        a == b = hookName a == hookName b
 
 hookFile :: Hook -> Repo -> OsPath
 hookFile h r = localGitDir r </> literalOsPath "hooks" </> hookName h
@@ -58,65 +58,65 @@ hookFile h r = localGitDir r </> literalOsPath "hooks" </> hookName h
  -}
 hookWrite :: Hook -> Repo -> IO Bool
 hookWrite h r = ifM (doesFileExist f)
-	( expectedContent h r >>= \case
-		UnexpectedContent -> return False
-		ExpectedContent -> return True
-		OldExpectedContent -> go
-	, go
-	)
+        ( expectedContent h r >>= \case
+                UnexpectedContent -> return False
+                ExpectedContent -> return True
+                OldExpectedContent -> go
+        , go
+        )
   where
-	f = hookFile h r
-	go = do
-		-- On Windows, using a ByteString as the file content
-		-- avoids the newline translation done by writeFileString.
-		-- Hook scripts on Windows could use CRLF endings, but
-		-- they typically use unix newlines, which does work there
-		-- and makes the repository more portable.
-		viaTmp F.writeFile' f (encodeBS (hookScript h))
-		void $ tryIO $ modifyFileMode f (addModes executeModes)
-		return True
+        f = hookFile h r
+        go = do
+                -- On Windows, using a ByteString as the file content
+                -- avoids the newline translation done by writeFileString.
+                -- Hook scripts on Windows could use CRLF endings, but
+                -- they typically use unix newlines, which does work there
+                -- and makes the repository more portable.
+                viaTmp F.writeFile' f (encodeBS (hookScript h))
+                void $ tryIO $ modifyFileMode f (addModes executeModes)
+                return True
 
 {- Removes a hook. Returns False if the hook contained something else, and
  - could not be removed. -}
 hookUnWrite :: Hook -> Repo -> IO Bool
 hookUnWrite h r = ifM (doesFileExist f)
-	( expectedContent h r >>= \case
-		UnexpectedContent -> return False
-		_ -> do
-			removeFile f
-			return True
-	, return True
-	)
+        ( expectedContent h r >>= \case
+                UnexpectedContent -> return False
+                _ -> do
+                        removeFile f
+                        return True
+        , return True
+        )
   where
-	f = hookFile h r
+        f = hookFile h r
 
 data ExpectedContent = UnexpectedContent | ExpectedContent | OldExpectedContent
 
 expectedContent :: Hook -> Repo -> IO ExpectedContent
 expectedContent h r = do
-	-- Note that on windows, this readFileString does newline translation,
-	-- and so a hook file that has CRLF will be treated the same as one
-	-- that has LF. That is intentional, since users may have a reason
-	-- to prefer one or the other.
-	content <- readFileString $ hookFile h r
-	return $ if content == hookScript h
-		then ExpectedContent
-		else if any (content ==) (hookOldScripts h)
-			then OldExpectedContent
-			else UnexpectedContent
+        -- Note that on windows, this readFileString does newline translation,
+        -- and so a hook file that has CRLF will be treated the same as one
+        -- that has LF. That is intentional, since users may have a reason
+        -- to prefer one or the other.
+        content <- readFileString $ hookFile h r
+        return $ if content == hookScript h
+                then ExpectedContent
+                else if any (content ==) (hookOldScripts h)
+                        then OldExpectedContent
+                        else UnexpectedContent
 
 hookExists :: Hook -> Repo -> IO Bool
 hookExists h r = do
-	let f = hookFile h r
-	catchBoolIO $
+        let f = hookFile h r
+        catchBoolIO $
 #ifndef mingw32_HOST_OS
-		isExecutable . fileMode <$> R.getFileStatus (fromOsPath f)
+                isExecutable . fileMode <$> R.getFileStatus (fromOsPath f)
 #else
-		doesFileExist f
+                doesFileExist f
 #endif
 
 runHook :: (FilePath -> [CommandParam] -> IO a) -> Hook -> [CommandParam] -> Repo -> IO a
 runHook runner h ps r = do
-	let f = hookFile h r
-	(c, cps) <- findShellCommand f
-	runner c (cps ++ ps)
+        let f = hookFile h r
+        (c, cps) <- findShellCommand f
+        runner c (cps ++ ps)

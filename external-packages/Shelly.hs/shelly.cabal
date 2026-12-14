@@ -148,7 +148,6 @@ Test-Suite shelly-testsuite
     -threaded
     -Wall
     -Wcompat
-    -Wtabs
     -funbox-strict-fields
     -Wno-type-defaults
 

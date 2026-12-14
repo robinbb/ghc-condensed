@@ -11,4 +11,4 @@ import Data.Eq (Eq)
 import Text.Show (Show)
 
 data AltIndexFile = AnnexIndexFile | ViewIndexFile
-	deriving (Eq, Show)
+        deriving (Eq, Show)

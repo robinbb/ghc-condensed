@@ -25,14 +25,14 @@
  -}
 
 module Logs.MetaData (
-	getCurrentMetaData,
-	parseCurrentMetaData,
-	getCurrentRemoteMetaData,
-	addMetaData,
-	addRemoteMetaData,
-	addMetaDataClocked,
-	currentMetaData,
-	copyMetaData,
+        getCurrentMetaData,
+        parseCurrentMetaData,
+        getCurrentRemoteMetaData,
+        addMetaData,
+        addRemoteMetaData,
+        addMetaDataClocked,
+        currentMetaData,
+        copyMetaData,
 ) where
 
 import Prelude (fromInteger, error)
@@ -68,40 +68,40 @@ getCurrentMetaData = getCurrentMetaData' metaDataLogFile
 
 getCurrentMetaData' :: (GitConfig -> Key -> OsPath) -> Key -> Annex MetaData
 getCurrentMetaData' getlogfile k = do
-	config <- Annex.getGitConfig
-	parseCurrentMetaData <$> Annex.Branch.get (getlogfile config k)
+        config <- Annex.getGitConfig
+        parseCurrentMetaData <$> Annex.Branch.get (getlogfile config k)
 
 parseCurrentMetaData :: L.ByteString -> MetaData
 parseCurrentMetaData content =
-	let ls = S.toAscList $ parseLog content
-	    loggedmeta = logToCurrentMetaData ls
-	in currentMetaData $ unionMetaData loggedmeta
-		(lastchanged ls loggedmeta)
+        let ls = S.toAscList $ parseLog content
+            loggedmeta = logToCurrentMetaData ls
+        in currentMetaData $ unionMetaData loggedmeta
+                (lastchanged ls loggedmeta)
   where
-	lastchanged [] _ = emptyMetaData
-	lastchanged ls (MetaData currentlyset) =
-		let m = foldl' (flip M.union) M.empty (map genlastchanged ls)
-		in MetaData $
-			-- Add a overall lastchanged using the oldest log
-			-- item (log is in ascending order).
-			M.insert lastChangedField (lastchangedval $ maybe (error "last: empty list") NE.last (NE.nonEmpty ls)) $
-			M.mapKeys mkLastChangedField $
-			-- Only include fields that are currently set.
-			m `M.intersection` currentlyset
-	-- Makes each field have the timestamp as its value.
-	genlastchanged l =
-		let MetaData m = value l
-		    ts = lastchangedval l
-		in M.map (const ts) m
-	lastchangedval l = S.singleton $ toMetaValue $ encodeBS $ showts $ 
-		case changed l of
-			VectorClock t -> t
-			Unknown -> 0
-	showts = formatPOSIXTime "%F@%H-%M-%S"
+        lastchanged [] _ = emptyMetaData
+        lastchanged ls (MetaData currentlyset) =
+                let m = foldl' (flip M.union) M.empty (map genlastchanged ls)
+                in MetaData $
+                        -- Add a overall lastchanged using the oldest log
+                        -- item (log is in ascending order).
+                        M.insert lastChangedField (lastchangedval $ maybe (error "last: empty list") NE.last (NE.nonEmpty ls)) $
+                        M.mapKeys mkLastChangedField $
+                        -- Only include fields that are currently set.
+                        m `M.intersection` currentlyset
+        -- Makes each field have the timestamp as its value.
+        genlastchanged l =
+                let MetaData m = value l
+                    ts = lastchangedval l
+                in M.map (const ts) m
+        lastchangedval l = S.singleton $ toMetaValue $ encodeBS $ showts $ 
+                case changed l of
+                        VectorClock t -> t
+                        Unknown -> 0
+        showts = formatPOSIXTime "%F@%H-%M-%S"
 
 getCurrentRemoteMetaData :: RemoteStateHandle -> Key -> Annex RemoteMetaData
 getCurrentRemoteMetaData (RemoteStateHandle u) k = extractRemoteMetaData u <$>
-	getCurrentMetaData' remoteMetaDataLogFile k
+        getCurrentMetaData' remoteMetaDataLogFile k
 
 {- Adds in some metadata, which can override existing values, or unset
  - them, but otherwise leaves any existing metadata as-is. -}
@@ -110,7 +110,7 @@ addMetaData = addMetaData' (Annex.Branch.RegardingUUID []) metaDataLogFile
 
 addMetaData' :: Annex.Branch.RegardingUUID -> (GitConfig -> Key -> OsPath) -> Key -> MetaData -> Annex ()
 addMetaData' ru getlogfile k metadata = 
-	addMetaDataClocked' ru getlogfile k metadata =<< currentVectorClock
+        addMetaDataClocked' ru getlogfile k metadata =<< currentVectorClock
 
 {- Reusing the same CandidateVectorClock when making changes to the metadata
  - of multiple keys is a nice optimisation. The same metadata lines
@@ -121,26 +121,26 @@ addMetaDataClocked = addMetaDataClocked' (Annex.Branch.RegardingUUID []) metaDat
 
 addMetaDataClocked' :: Annex.Branch.RegardingUUID -> (GitConfig -> Key -> OsPath) -> Key -> MetaData -> CandidateVectorClock -> Annex ()
 addMetaDataClocked' ru getlogfile k d@(MetaData m) c
-	| d == emptyMetaData = noop
-	| otherwise = do
-		config <- Annex.getGitConfig
-		Annex.Branch.change ru (getlogfile config k) $ \b ->
-			let s = parseLog b :: S.Set (LogEntry MetaData)
-			    c' = advanceVectorClock c (map changed (S.toList s))
-			    ent = LogEntry c' metadata
-			in buildLog $ simplifyLog $ S.insert ent s
+        | d == emptyMetaData = noop
+        | otherwise = do
+                config <- Annex.getGitConfig
+                Annex.Branch.change ru (getlogfile config k) $ \b ->
+                        let s = parseLog b :: S.Set (LogEntry MetaData)
+                            c' = advanceVectorClock c (map changed (S.toList s))
+                            ent = LogEntry c' metadata
+                        in buildLog $ simplifyLog $ S.insert ent s
   where
-	metadata = MetaData $ M.filterWithKey (\f _ -> not (isLastChangedField f)) m
+        metadata = MetaData $ M.filterWithKey (\f _ -> not (isLastChangedField f)) m
 
 addRemoteMetaData :: Key -> RemoteStateHandle -> MetaData -> Annex ()
 addRemoteMetaData k (RemoteStateHandle u) m = 
-	addMetaData' (Annex.Branch.RegardingUUID [u]) remoteMetaDataLogFile k $ fromRemoteMetaData $
-		RemoteMetaData u m
+        addMetaData' (Annex.Branch.RegardingUUID [u]) remoteMetaDataLogFile k $ fromRemoteMetaData $
+                RemoteMetaData u m
 
 getMetaDataLog :: Key -> Annex (Log MetaData)
 getMetaDataLog key = do
-	config <- Annex.getGitConfig
-	readLog $ metaDataLogFile config key
+        config <- Annex.getGitConfig
+        readLog $ metaDataLogFile config key
 
 {- Copies the metadata from the old key to the new key.
  -
@@ -154,18 +154,18 @@ getMetaDataLog key = do
  -}
 copyMetaData :: Key -> Key -> Annex Bool
 copyMetaData oldkey newkey
-	| oldkey == newkey = return False
-	| otherwise = do
-		l <- getMetaDataLog oldkey
-		if logToCurrentMetaData (S.toAscList l) == emptyMetaData
-			then return False
-			else do
-				config <- Annex.getGitConfig
-				Annex.Branch.change
-					(Annex.Branch.RegardingUUID [])
-					(metaDataLogFile config newkey)
-					(const $ buildLog l)
-				return True
+        | oldkey == newkey = return False
+        | otherwise = do
+                l <- getMetaDataLog oldkey
+                if logToCurrentMetaData (S.toAscList l) == emptyMetaData
+                        then return False
+                        else do
+                                config <- Annex.getGitConfig
+                                Annex.Branch.change
+                                        (Annex.Branch.RegardingUUID [])
+                                        (metaDataLogFile config newkey)
+                                        (const $ buildLog l)
+                                return True
 
 readLog :: OsPath -> Annex (Log MetaData)
 readLog = parseLog <$$> Annex.Branch.get

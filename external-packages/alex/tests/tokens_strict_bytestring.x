@@ -11,15 +11,15 @@ import Data.ByteString.Char8 (unpack)
 %wrapper "strict-bytestring"
 %encoding "ISO-8859-1"
 
-$digit = 0-9			-- digits
-$alpha = [a-zA-Z]		-- alphabetic characters
+$digit = 0-9                    -- digits
+$alpha = [a-zA-Z]               -- alphabetic characters
 
 tokens :-
 
-  $white+				;
-  "--".*				;
-  let					{ \_ -> Let }
-  in					{ \_ -> In }
+  $white+                               ;
+  "--".*                                ;
+  let                                   { \_ -> Let }
+  in                                    { \_ -> In }
   $digit+                               { \s -> Int (read (unpack s)) }
   [\=\+\-\*\/\(\)]                      { \s -> Sym ((maybe (error "head: empty list") NE.head . NE.nonEmpty) (unpack s)) }
   $alpha [$alpha $digit \_ \']*         { \s -> Var (unpack s) }
@@ -29,13 +29,13 @@ tokens :-
 
 -- The token type:
 data Token =
-	Let 		|
-	In  		|
-	Sym Char	|
-	Var String	|
-	Int Int		|
-	Err
-	deriving (Eq,Show)
+        Let             |
+        In              |
+        Sym Char        |
+        Var String      |
+        Int Int         |
+        Err
+        deriving (Eq,Show)
 
 main = if test1 /= result1 then exitFailure
                            else exitWith ExitSuccess

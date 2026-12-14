@@ -29,7 +29,7 @@ main = do
       case args of
         [sourceUrl,destBucket,destObj] -> do
           request <- parseUrl sourceUrl
-	  mgr <- newManager tlsManagerSettings
+          mgr <- newManager tlsManagerSettings
           runResourceT $ do
             source <- responseBody <$> http request mgr
             let initiator b o = (S3.postInitiateMultipartUpload b o){S3.imuAcl = Just S3.AclPublicRead}

@@ -26,17 +26,17 @@ getRepairRepositoryR :: UUID -> Handler Html
 getRepairRepositoryR = postRepairRepositoryR
 postRepairRepositoryR :: UUID -> Handler Html
 postRepairRepositoryR u = page "Repair repository" Nothing $ do
-	repodesc <- liftAnnex $ prettyUUID u
-	repairingmainrepo <- (==) u <$> liftAnnex getUUID
-	$(widgetFile "control/repairrepository")
+        repodesc <- liftAnnex $ prettyUUID u
+        repairingmainrepo <- (==) u <$> liftAnnex getUUID
+        $(widgetFile "control/repairrepository")
 
 getRepairRepositoryRunR :: UUID -> Handler Html
 getRepairRepositoryRunR = postRepairRepositoryRunR
 postRepairRepositoryRunR :: UUID -> Handler Html
 postRepairRepositoryRunR u = do
-	r <- liftAnnex $ remoteFromUUID u
-	void $ liftAssistant $ runRepair u r True
-	page "Repair repository" Nothing $ do
-		let repolist = repoListDisplay $
-			mainRepoSelector { nudgeAddMore = True }
-		$(widgetFile "control/repairrepository/done")
+        r <- liftAnnex $ remoteFromUUID u
+        void $ liftAssistant $ runRepair u r True
+        page "Repair repository" Nothing $ do
+                let repolist = repoListDisplay $
+                        mainRepoSelector { nudgeAddMore = True }
+                $(widgetFile "control/repairrepository/done")

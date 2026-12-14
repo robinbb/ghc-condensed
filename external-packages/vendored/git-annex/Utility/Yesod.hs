@@ -9,11 +9,11 @@
 
 
 module Utility.Yesod 
-	( module Y
-	, liftH
-	, widgetFile
-	, hamletTemplate
-	) where
+        ( module Y
+        , liftH
+        , widgetFile
+        , hamletTemplate
+        ) where
 
 import Data.Function (($))
 import Data.String (String)
@@ -28,10 +28,10 @@ import Text.Hamlet hiding (Html)
 
 widgetFile :: String -> Q Exp
 widgetFile = widgetFileNoReload $ def
-	{ wfsHamletSettings = defaultHamletSettings
-		{ hamletNewlines = AlwaysNewlines
-		}
-	}
+        { wfsHamletSettings = defaultHamletSettings
+                { hamletNewlines = AlwaysNewlines
+                }
+        }
 
 hamletTemplate :: FilePath -> FilePath
 hamletTemplate f = globFile "hamlet" f

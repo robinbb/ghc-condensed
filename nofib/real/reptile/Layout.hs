@@ -3,13 +3,13 @@
 
 module Layout( setup,dpxyorig, dpxygap, dpxynum,invisibletext,
                vistextreg, designarea,tilearea,inpicarea,picarea,
-	       textarea, helptextarea, dpgrid,tpgrid,picgrid,
-	       cleara, picxorig, picyorig, picbox,menumark,unmenumark,
-	       tpxorig, tpyorig, tpxygap,inrect, incirc,
-	       todesign, tofiddle, totile, tohelp, indgrid,
-	       inbigtile, indesign, indsave, indclear,
-	       indget, intsave, intclear, intget, intile4,
-	       inhelp, inquit, intodraw, intotile, intoalter) where
+               textarea, helptextarea, dpgrid,tpgrid,picgrid,
+               cleara, picxorig, picyorig, picbox,menumark,unmenumark,
+               tpxorig, tpyorig, tpxygap,inrect, incirc,
+               todesign, tofiddle, totile, tohelp, indgrid,
+               inbigtile, indesign, indsave, indclear,
+               indget, intsave, intclear, intget, intile4,
+               inhelp, inquit, intodraw, intotile, intoalter) where
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
@@ -143,37 +143,37 @@ cleara area = textregion area ++ clear ++ invisibletext
 -- these are strings to go in the menu boxes
 menustrings :: [Char]
 menustrings = func 4 ++
-	      font 8 ++
-	      stringto 0 405 64 "DRAW" ++
-	      stringto 0 405 121 "SAVE" ++
-	      stringto 0 410 178 "GET" ++
-	      stringto 0 402 235 "CLEAR" ++
-	      stringto 0 468 292 "TILE" ++
-	      stringto 0 462 349 "ALTER" ++
-	      stringto 0 468 404 "SAVE" ++
-	      stringto 0 471 463 "GET" ++
-	      stringto 0 464 520 "CLEAR" ++
-	      stringto 0 474 577 "T4" ++
-	      font 12 ++
-	      stringto 0 457 729 "HELP" ++
-	      stringto 0 457 829 "QUIT" ++
-	      font 13 ++
-	      stringto 0 112 450 "STAMP DESIGN"++
-	      stringto 0 730 666 "TILE DESIGN"++
-	      func 15
+              font 8 ++
+              stringto 0 405 64 "DRAW" ++
+              stringto 0 405 121 "SAVE" ++
+              stringto 0 410 178 "GET" ++
+              stringto 0 402 235 "CLEAR" ++
+              stringto 0 468 292 "TILE" ++
+              stringto 0 462 349 "ALTER" ++
+              stringto 0 468 404 "SAVE" ++
+              stringto 0 471 463 "GET" ++
+              stringto 0 464 520 "CLEAR" ++
+              stringto 0 474 577 "T4" ++
+              font 12 ++
+              stringto 0 457 729 "HELP" ++
+              stringto 0 457 829 "QUIT" ++
+              font 13 ++
+              stringto 0 112 450 "STAMP DESIGN"++
+              stringto 0 730 666 "TILE DESIGN"++
+              func 15
 
 -- invisibletext sets up a scrolling text region, then moves the
 -- text cursor out of it.
 
 invisibletext :: [Char]
 invisibletext = vistextreg ++
-  		go [500,500] ++
-  		aligntext ++ "\n"
+                go [500,500] ++
+                aligntext ++ "\n"
 
 
 inrect :: Int -> Int -> Int -> Int -> Int -> Int -> Bool
 inrect x y w h xp yp = xp > x && xp <= x + w &&
-		       yp > y && yp <= y + h
+                       yp > y && yp <= y + h
 
 dmcirc, tmcirc, amcirc, hmcirc :: [Char]
 dmcirc = circle [425,54,30]
@@ -183,12 +183,12 @@ hmcirc = circle [485,712,38]
 
 modemark :: [Char] -> [Char]
 modemark str =
-	case str of
-	  "draw" -> dmcirc ++ undo (tmcirc ++ amcirc ++ hmcirc)
-	  "tile" -> tmcirc ++ undo (dmcirc ++ amcirc ++ hmcirc)
-	  "alter"-> amcirc ++ undo (dmcirc ++ tmcirc ++ hmcirc)
-	  "help" -> hmcirc ++ undo (dmcirc ++ tmcirc ++ amcirc)
-	  _ -> error "modemark: unexpected value"
+        case str of
+          "draw" -> dmcirc ++ undo (tmcirc ++ amcirc ++ hmcirc)
+          "tile" -> tmcirc ++ undo (dmcirc ++ amcirc ++ hmcirc)
+          "alter"-> amcirc ++ undo (dmcirc ++ tmcirc ++ hmcirc)
+          "help" -> hmcirc ++ undo (dmcirc ++ tmcirc ++ amcirc)
+          _ -> error "modemark: unexpected value"
 
 menumark :: [Char] -> [Char]
 menumark "tsave" = circ 30 tmxorig (tmyorig + (2 * tmxygap))
@@ -212,8 +212,8 @@ indgrid _ = error "indgrid: unexpected argument"
 
 inbigtile, indesign :: Int -> Int -> Bool
 inbigtile = inrect tpxorig tpyorig tpwh tpwh
-	    where
-	    tpwh = tpxygap * (tpxynum - 1)
+            where
+            tpwh = tpxygap * (tpxynum - 1)
 indesign = inrect 0 0 390 390
 
 intodraw, indsave, indget, indclear :: Int -> Int -> Bool
@@ -241,16 +241,16 @@ buttons = circle [485,712,36] ++ circle [485,812,36]
 
 setup :: [Char]
 setup = textregion [0,0,0,0] ++
-	clear ++
- 	tpgrid ++
- 	dpgrid ++
- 	tmgrid ++
- 	dmgrid ++
- 	picgrid ++
-  	buttons ++
- 	invisibletext ++
- 	menustrings ++
-	todesign
+        clear ++
+        tpgrid ++
+        dpgrid ++
+        tmgrid ++
+        dmgrid ++
+        picgrid ++
+        buttons ++
+        invisibletext ++
+        menustrings ++
+        todesign
 
 -- cs shouldn't have an effect if all the coordinates are
 -- outside the design area

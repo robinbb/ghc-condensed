@@ -8,19 +8,19 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 module Backend (
-	builtinList,
-	defaultBackend,
-	hashBackend,
-	genKey,
-	getBackend,
-	chooseBackend,
-	lookupBackendVariety,
-	lookupBuiltinBackendVariety,
-	maybeLookupBackendVariety,
-	unknownBackendVarietyMessage,
-	isStableKey,
-	isCryptographicallySecureKey,
-	isCryptographicallySecure,
+        builtinList,
+        defaultBackend,
+        hashBackend,
+        genKey,
+        getBackend,
+        chooseBackend,
+        lookupBackendVariety,
+        lookupBuiltinBackendVariety,
+        maybeLookupBackendVariety,
+        unknownBackendVarietyMessage,
+        isStableKey,
+        isCryptographicallySecureKey,
+        isCryptographicallySecure,
 ) where
 
 import Data.String (fromString)
@@ -50,46 +50,46 @@ builtinList = regularBackendList ++ Backend.VURL.backends
 defaultBackend :: Annex Backend
 defaultBackend = maybe cache return =<< Annex.getState Annex.backend
   where
-	cache = do
-		n <- maybe (annexBackend <$> Annex.getGitConfig) (return . Just)
-			=<< Annex.getRead Annex.forcebackend
-		b <- case n of
-			Just name | valid name -> lookupname name
-			_ -> pure defaultHashBackend
-		Annex.changeState $ \s -> s { Annex.backend = Just b }
-		return b
-	valid name = not (null name)
-	lookupname = lookupBackendVariety . parseKeyVariety . encodeBS
+        cache = do
+                n <- maybe (annexBackend <$> Annex.getGitConfig) (return . Just)
+                        =<< Annex.getRead Annex.forcebackend
+                b <- case n of
+                        Just name | valid name -> lookupname name
+                        _ -> pure defaultHashBackend
+                Annex.changeState $ \s -> s { Annex.backend = Just b }
+                return b
+        valid name = not (null name)
+        lookupname = lookupBackendVariety . parseKeyVariety . encodeBS
 
 {- A hashing backend. Takes git config into account, but
  - guarantees the backend is cryptographically secure. -}
 hashBackend :: Annex Backend
 hashBackend = do
-	db <- defaultBackend
-	return $ if isCryptographicallySecure db
-		then db
-		else defaultHashBackend
+        db <- defaultBackend
+        return $ if isCryptographicallySecure db
+                then db
+                else defaultHashBackend
 
 {- Generates a key for a file. -}
 genKey :: KeySource -> MeterUpdate -> Backend -> Annex (Key, Backend)
 genKey source meterupdate b = case B.genKey b of
-	Just a -> do
-		k <- a source meterupdate
-		return (k, b)
-	Nothing -> giveup $ "Cannot generate a key for backend " ++
-		decodeBS (formatKeyVariety (B.backendVariety b))
+        Just a -> do
+                k <- a source meterupdate
+                return (k, b)
+        Nothing -> giveup $ "Cannot generate a key for backend " ++
+                decodeBS (formatKeyVariety (B.backendVariety b))
 
 getBackend :: OsPath -> Key -> Annex (Maybe Backend)
 getBackend file k = maybeLookupBackendVariety (fromKey keyVariety k) >>= \case
-	Just backend -> return $ Just backend
-	Nothing -> do
-		warning $ "skipping " <> QuotedPath file <> " (" <>
-			UnquotedString (unknownBackendVarietyMessage (fromKey keyVariety k)) <> ")"
-		return Nothing
+        Just backend -> return $ Just backend
+        Nothing -> do
+                warning $ "skipping " <> QuotedPath file <> " (" <>
+                        UnquotedString (unknownBackendVarietyMessage (fromKey keyVariety k)) <> ")"
+                return Nothing
 
 unknownBackendVarietyMessage :: KeyVariety -> String
 unknownBackendVarietyMessage v =
-	"unknown backend " ++ decodeBS (formatKeyVariety v)
+        "unknown backend " ++ decodeBS (formatKeyVariety v)
 
 {- Looks up the backend that should be used for a file.
  - That can be configured on a per-file basis in the gitattributes file,
@@ -97,22 +97,22 @@ unknownBackendVarietyMessage v =
 chooseBackend :: OsPath -> Annex Backend
 chooseBackend f = Annex.getRead Annex.forcebackend >>= go
   where
-	go Nothing = do
-		mb <- maybeLookupBackendVariety . parseKeyVariety . encodeBS
-			=<< checkAttr "annex.backend" f
-		case mb of
-			Just b -> return b
-			Nothing -> defaultBackend
-	go (Just _) = defaultBackend
+        go Nothing = do
+                mb <- maybeLookupBackendVariety . parseKeyVariety . encodeBS
+                        =<< checkAttr "annex.backend" f
+                case mb of
+                        Just b -> return b
+                        Nothing -> defaultBackend
+        go (Just _) = defaultBackend
 
 {- Looks up a backend by variety. May fail if unsupported or disabled. -}
 lookupBackendVariety :: KeyVariety -> Annex Backend
 lookupBackendVariety v = fromMaybe (giveup (unknownBackendVarietyMessage v))
-	<$> maybeLookupBackendVariety v
+        <$> maybeLookupBackendVariety v
 
 lookupBuiltinBackendVariety :: KeyVariety -> Backend
 lookupBuiltinBackendVariety v = fromMaybe (giveup (unknownBackendVarietyMessage v)) $
-	maybeLookupBuiltinBackendVariety v
+        maybeLookupBuiltinBackendVariety v
 
 maybeLookupBuiltinBackendVariety :: KeyVariety -> Maybe Backend
 maybeLookupBuiltinBackendVariety v = M.lookup v varietyMap
@@ -125,13 +125,13 @@ varietyMap = makeVarietyMap builtinList
 
 isStableKey :: Key -> Annex Bool
 isStableKey k = maybe False (`B.isStableKey` k) 
-	<$> maybeLookupBackendVariety (fromKey keyVariety k)
+        <$> maybeLookupBackendVariety (fromKey keyVariety k)
 
 isCryptographicallySecureKey :: Key -> Annex Bool
 isCryptographicallySecureKey k = maybe 
-	(pure False)
-	(\b -> B.isCryptographicallySecureKey b k)
-	=<< maybeLookupBackendVariety (fromKey keyVariety k)
+        (pure False)
+        (\b -> B.isCryptographicallySecureKey b k)
+        =<< maybeLookupBackendVariety (fromKey keyVariety k)
 
 isCryptographicallySecure :: Backend -> Bool
 isCryptographicallySecure = B.isCryptographicallySecure

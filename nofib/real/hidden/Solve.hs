@@ -14,10 +14,10 @@ import EdgePlate
 
 solve :: Vector -> Vector -> Vector -> [(Number,Number)]
 solve v1 v2 w =
-	let determinant = z (v1*v2) in
-	if determinant==0
-	then []
-	else [( z(w*v2) / determinant, z(v1*w) / determinant)]
+        let determinant = z (v1*v2) in
+        if determinant==0
+        then []
+        else [( z(w*v2) / determinant, z(v1*w) / determinant)]
 
 -- The point (x(p), y(p), alt ls p) lies in the plate in which ls lies.
 -- Hence proj p == proj (s(l1)+lambda*h(l1)+mu*h(l2) ) so use solve
@@ -25,10 +25,10 @@ solve v1 v2 w =
 
 alt :: Plate -> Vector -> Number
 alt (Plt _ (l1:l2:_)) p =
-	z( sl1 + lambda `mulv` hl1 + mu `mulv` hl2)
-	where
-	sl1 = s(l1) ; hl1 = h(l1) ; hl2 = h(l2)
-	(lambda, mu) = case solve hl1 hl2 (p-sl1) of { [(lambda,mu)] -> (lambda, mu); _ -> error "alt: unexpected value" }
+        z( sl1 + lambda `mulv` hl1 + mu `mulv` hl2)
+        where
+        sl1 = s(l1) ; hl1 = h(l1) ; hl2 = h(l2)
+        (lambda, mu) = case solve hl1 hl2 (p-sl1) of { [(lambda,mu)] -> (lambda, mu); _ -> error "alt: unexpected value" }
 alt _ _ = error "alt: unexpected arguments"
-	-- this is always solvable
+        -- this is always solvable
 

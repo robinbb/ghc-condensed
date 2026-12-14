@@ -2780,13 +2780,10 @@ addPsMessage srcspan msg = do
 
 addTabWarning :: RealSrcSpan -> P ()
 addTabWarning srcspan
- = P $ \s@PState{tab_first=tf, tab_count=tc, options=o} ->
+ = P $ \s@PState{tab_first=tf, tab_count=tc} ->
        let tf' = tf <|> Strict.Just srcspan
            tc' = tc + 1
-           s' = if warnopt Opt_WarnTabs o
-                then s{tab_first = tf', tab_count = tc'}
-                else s
-       in POk s' ()
+       in POk s{tab_first = tf', tab_count = tc'} ()
 
 -- | Get a bag of the errors that have been accumulated so far.
 --   Does not take -Werror into account.
@@ -2797,18 +2794,18 @@ getPsErrorMessages p = errors p
 --   Does not take -Werror into account.
 getPsMessages :: PState -> (Messages PsMessage, Messages PsMessage)
 getPsMessages p =
-  let ws = warnings p
-      diag_opts = pDiagOpts (options p)
-      -- we add the tabulation warning on the fly because
-      -- we count the number of occurrences of tab characters
-      ws' = case tab_first p of
-        Strict.Nothing -> ws
+  let es = errors p
+      -- we add the tabulation error on the fly because
+      -- we count the number of occurrences of tab characters; a tab in
+      -- code is an error with no flag in this compiler
+      es' = case tab_first p of
+        Strict.Nothing -> es
         Strict.Just tf ->
-          let msg = mkPlainMsgEnvelope diag_opts
+          let msg = mkPlainErrorMsgEnvelope
                           (RealSrcSpan tf Strict.Nothing)
                           (PsWarnTab (tab_count p))
-          in msg `addMessage` ws
-  in (ws', errors p)
+          in msg `addMessage` es
+  in (warnings p, es')
 
 getContext :: P [LayoutContext]
 getContext = P $ \s@PState{context=ctx} -> POk s ctx

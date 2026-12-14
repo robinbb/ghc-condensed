@@ -2,7 +2,7 @@
 
 	Module defines the functionality of the GMS.
 
->	(modeller)
+>       (modeller)
 
 > where
 
@@ -13,7 +13,7 @@
 > import Data.String (String)
 > import Text.Show (Show(show))
 > import Init (indicate,labelClassify,labelDefinePoly,unlabelButtons,clearRender,
->		clearText,toNoTextRegion,toTextRegion,reset,clearTree)
+>               clearText,toNoTextRegion,toTextRegion,reset,clearTree)
 > import Params (Command(..))
 > import Stdlib (mapcat)
 > import Euclid (Point(..),mkPolygon)
@@ -42,24 +42,24 @@
 		Causes the partitionings of the current of the
 		current object to displayed on the screen.
 	
-> modeller :: BSPT -> Operations -> String	
+> modeller :: BSPT -> Operations -> String      
 > modeller _ ((Quit,_):_) = reset
 > modeller current (operation@(op,_):more) =
->	indicate op actions ++ modeller newstate more
->	where
->	(actions,newstate) = perform current operation
+>       indicate op actions ++ modeller newstate more
+>       where
+>       (actions,newstate) = perform current operation
 > modeller _ _ = error "modeller: unexpected arguments"
 
 > perform :: BSPT -> Operation -> ([String],BSPT)
 > perform current (Partition,_)
->	= ([clearRender, partitionedDraw current],
->		current)
+>       = ([clearRender, partitionedDraw current],
+>               current)
 
 
 	Render: Fills in the current object with hashed pattern
 
 > perform current (Render,_)
->	= ([render current], current)
+>       = ([render current], current)
 
 
 	Classify: Labels the buttons for classify mode,
@@ -71,13 +71,13 @@
 		noText region.
 
 > perform current (Classify,points)
->	= ([ labelClassify, toTextRegion, clearText,
->	   (str ++ "\n"), unlabelButtons, toNoTextRegion],
->	   current)
->	where 	
->	str = mapcat printstatus points
->	printstatus pt = "Status: "++
->			 (show (classifyPoint pt current))++"\n"
+>       = ([ labelClassify, toTextRegion, clearText,
+>          (str ++ "\n"), unlabelButtons, toNoTextRegion],
+>          current)
+>       where   
+>       str = mapcat printstatus points
+>       printstatus pt = "Status: "++
+>                        (show (classifyPoint pt current))++"\n"
 
 
 	Area: Switches to the text region, displays the area
@@ -87,11 +87,11 @@
 		region of the object.
 
 > perform current (Area,_) =
->	([toTextRegion, "Area (pixels)\n",
->	  show (rnd objArea), toNoTextRegion],
->	  current)
->	where	
->	objArea = area current
+>       ([toTextRegion, "Area (pixels)\n",
+>         show (rnd objArea), toNoTextRegion],
+>         current)
+>       where   
+>       objArea = area current
 
 
 	Complement: Clears the tree-from window, draw the tree-form
@@ -100,11 +100,11 @@
 		object. The complemented object becomes current.
 		
 > perform current (Complement,_)
->	= ([clearTree,prettyPrintBSPT btree,clearRender,
->	    drawBSPT btree],
->	    btree)
->	where	
->	btree = complement current
+>       = ([clearTree,prettyPrintBSPT btree,clearRender,
+>           drawBSPT btree],
+>           btree)
+>       where   
+>       btree = complement current
 	
 
 	Polygon: clears the tree-from and render windows,
@@ -117,15 +117,15 @@
 		object is also displayed. The buttons are unlabelled.
 		
 > perform _ (Polygon,operand)
->	= ([clearRender, labelDefinePoly, drawFaces polygon,
->	    "\n", clearTree, grip_stats (prettyPrintBSPT btree),
->		clearRender, drawBSPT btree, unlabelButtons],
->	   btree)
->	where	
->	btree = buildBSPT (validate polygon)
->	polygon = mkPolygon (transform operand)
->	grip_stats :: String -> String	-- ******** partain **********
->	grip_stats s = s
+>       = ([clearRender, labelDefinePoly, drawFaces polygon,
+>           "\n", clearTree, grip_stats (prettyPrintBSPT btree),
+>               clearRender, drawBSPT btree, unlabelButtons],
+>          btree)
+>       where   
+>       btree = buildBSPT (validate polygon)
+>       polygon = mkPolygon (transform operand)
+>       grip_stats :: String -> String  -- ******** partain **********
+>       grip_stats s = s
 
 
 
@@ -150,13 +150,13 @@
 		BSP trees.
 		
 > perform current (cmd,operand)
->	= ([ labelDefinePoly, drawFaces polygon,
-> 	     "\n", clearTree, prettyPrintBSPT btree,
->	     clearRender, drawBSPT btree, unlabelButtons],
->	     btree)
->	where	
->	btree = boolOp cmd current (buildBSPT (validate polygon))
->	polygon = mkPolygon(transform operand)
+>       = ([ labelDefinePoly, drawFaces polygon,
+>            "\n", clearTree, prettyPrintBSPT btree,
+>            clearRender, drawBSPT btree, unlabelButtons],
+>            btree)
+>       where   
+>       btree = boolOp cmd current (buildBSPT (validate polygon))
+>       polygon = mkPolygon(transform operand)
 
 
 	boolOp: Takes two BSP trees and an operation and
@@ -179,4 +179,4 @@
 
 > transform :: [Point] -> [Point]
 > transform = map trans
->		  where trans (Pt x y) = Pt (grid x) (grid y)
+>                 where trans (Pt x y) = Pt (grid x) (grid y)

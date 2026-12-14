@@ -8,25 +8,25 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 
 module RemoteDaemon.Transport.Ssh.Types (
-	Notification(..),
-	Proto.serialize,
-	Proto.deserialize,
-	Proto.formatMessage,
+        Notification(..),
+        Proto.serialize,
+        Proto.deserialize,
+        Proto.formatMessage,
 ) where
 
 import qualified Utility.SimpleProtocol as Proto
 import Annex.ChangedRefs (ChangedRefs)
 
 data Notification
-	= READY
-	| CHANGED ChangedRefs
+        = READY
+        | CHANGED ChangedRefs
 
 instance Proto.Sendable Notification where
-	formatMessage READY = Proto.mkMessage ["READY"]
-	formatMessage (CHANGED shas) = Proto.mkMessage
-		["CHANGED", Proto.serialize shas]
+        formatMessage READY = Proto.mkMessage ["READY"]
+        formatMessage (CHANGED shas) = Proto.mkMessage
+                ["CHANGED", Proto.serialize shas]
 
 instance Proto.Receivable Notification where
-	parseCommand "READY" = Proto.parse0 READY
-	parseCommand "CHANGED" = Proto.parse1 CHANGED
-	parseCommand _ = Proto.parseFail
+        parseCommand "READY" = Proto.parse0 READY
+        parseCommand "CHANGED" = Proto.parse1 CHANGED
+        parseCommand _ = Proto.parseFail

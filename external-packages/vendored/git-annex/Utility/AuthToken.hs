@@ -8,15 +8,15 @@
 {-# LANGUAGE PackageImports #-}
 
 module Utility.AuthToken (
-	AuthToken,
-	toAuthToken,
-	fromAuthToken,
-	nullAuthToken,
-	displayAuthToken,
-	genAuthToken,
-	AllowedAuthTokens,
-	allowedAuthTokens,
-	isAllowedAuthToken,
+        AuthToken,
+        toAuthToken,
+        fromAuthToken,
+        nullAuthToken,
+        displayAuthToken,
+        genAuthToken,
+        AllowedAuthTokens,
+        allowedAuthTokens,
+        isAllowedAuthToken,
 ) where
 
 import Control.Monad ((>>=))
@@ -53,14 +53,14 @@ import "crypto-api" Crypto.Random
 -- of an AuthToken is limited to ASCII characters a-z, and 0-9.
 -- This is enforced by all exported AuthToken constructors.
 newtype AuthToken = AuthToken BA.ScrubbedBytes
-	deriving (Show, Eq)
+        deriving (Show, Eq)
 
 allowedChar :: Char -> Bool
 allowedChar c = isAsciiUpper c || isAsciiLower c || isDigit c
 
 instance Proto.Serializable AuthToken where
-	serialize = T.unpack . fromAuthToken
-	deserialize = toAuthToken . T.pack
+        serialize = T.unpack . fromAuthToken
+        deserialize = toAuthToken . T.pack
 
 fromAuthToken :: AuthToken -> T.Text
 fromAuthToken (AuthToken t ) = TE.decodeLatin1 (BA.convert t)
@@ -72,11 +72,11 @@ fromAuthToken (AuthToken t ) = TE.decodeLatin1 (BA.convert t)
 -- Returns Nothing if any disallowed characters are present.
 toAuthToken :: T.Text -> Maybe AuthToken
 toAuthToken t
-	| all allowedChar s = Just $ AuthToken $ 
-		BA.convert $ TE.encodeUtf8 $ T.pack s
-	| otherwise = Nothing
+        | all allowedChar s = Just $ AuthToken $ 
+                BA.convert $ TE.encodeUtf8 $ T.pack s
+        | otherwise = Nothing
   where
-	s = map toLower $ T.unpack t
+        s = map toLower $ T.unpack t
 
 -- | The empty AuthToken, for those times when you don't want any security.
 nullAuthToken :: AuthToken
@@ -94,14 +94,14 @@ displayAuthToken = AuthToken $ BA.convert $ TE.encodeUtf8 $ T.pack "<AUTHTOKEN>"
 -- that should be sufficient for any application.
 genAuthToken :: Int -> IO AuthToken
 genAuthToken len = do
-	g <- newGenIO :: IO SystemRandom
-	return $
-		case genBytes 512 g of
-			Left e -> giveup $ "failed to generate auth token: " ++ show e
-			Right (s, _) -> fromMaybe (giveup "auth token encoding failed") $
-				toAuthToken $ T.pack $ take len $
-					show $ digestToHash $ 
-						sha2_512 $ L.fromChunks [s]
+        g <- newGenIO :: IO SystemRandom
+        return $
+                case genBytes 512 g of
+                        Left e -> giveup $ "failed to generate auth token: " ++ show e
+                        Right (s, _) -> fromMaybe (giveup "auth token encoding failed") $
+                                toAuthToken $ T.pack $ take len $
+                                        show $ digestToHash $ 
+                                                sha2_512 $ L.fromChunks [s]
 
 -- | For when several AuthTokens are allowed to be used.
 newtype AllowedAuthTokens = AllowedAuthTokens [AuthToken]
@@ -114,7 +114,7 @@ allowedAuthTokens = AllowedAuthTokens
 isAllowedAuthToken :: AuthToken -> AllowedAuthTokens -> Bool
 isAllowedAuthToken t (AllowedAuthTokens l) = go False l
   where
-	go ok [] = ok
-	go ok (i:is)
-		| t == i = go True is
-		| otherwise = go ok is
+        go ok [] = ok
+        go ok (i:is)
+                | t == i = go True is
+                | otherwise = go ok is

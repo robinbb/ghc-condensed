@@ -43,11 +43,11 @@ import Core_datatype ()
 --data Trm = TM ITrm ITrm ISgn | {- the term, its type, and signature	-}
 --	   TM_Err String
 
-data Sgn = SG ISgn	|
-	   SG_Err String
+data Sgn = SG ISgn      |
+           SG_Err String
 
-data Dec = DC IDec ISgn	 |	{- the declaration, and its signature 	-}
-	   DC_Err String
+data Dec = DC IDec ISgn  |      {- the declaration, and its signature 	-}
+           DC_Err String
 
 --data Thm = TH ITrm ISgn	| {- the theorem, and its signature     	-}
 --	   TH_Err String
@@ -59,11 +59,11 @@ data Dec = DC IDec ISgn	 |	{- the declaration, and its signature 	-}
 {- Symbol formation -}
 
 symbol (SG sg) i j
-	= if share_map !! i == i
-		then TM (Sym i j [] []) (typ_of_sm sg i j) sg
-	        else TM_Err "Malformed symbol"
-	  where
-    	  share_map = get_share_map sg
+        = if share_map !! i == i
+                then TM (Sym i j [] []) (typ_of_sm sg i j) sg
+                else TM_Err "Malformed symbol"
+          where
+          share_map = get_share_map sg
 symbol _ _ _ = error "symbol: unexpected arguments"
 
 
@@ -73,8 +73,8 @@ symbol _ _ _ = error "symbol: unexpected arguments"
 {- Universe formation -}
 
 universe (SG sg) i
-	| i>=0 = TM (Constant (Univ i) [] []) (Constant (Univ (i+1)) [] []) sg
-	| i<0  = TM_Err "Malformed Universe"
+        | i>=0 = TM (Constant (Univ i) [] []) (Constant (Univ (i+1)) [] []) sg
+        | i<0  = TM_Err "Malformed Universe"
 universe _ _ = error "universe: unexpected arguments"
 
 
@@ -84,13 +84,13 @@ universe _ _ = error "universe: unexpected arguments"
 {- Pi formation -}
 
 pi' (TM tm (Constant (Univ i) _ _) (Extend dc sg _))
-	= case typ_of_trm sg (typ_of_dec dc) of
-	       Constant (Univ j) _ _
-		    -> TM tm1 tm2 sg
-		       where
-	       	       tm1 = Binder Pi dc tm [] []
-		       tm2 = Constant (Univ (max i j)) [] []
-	       _    -> TM_Err "Malformed pi expression"
+        = case typ_of_trm sg (typ_of_dec dc) of
+               Constant (Univ j) _ _
+                    -> TM tm1 tm2 sg
+                       where
+                       tm1 = Binder Pi dc tm [] []
+                       tm2 = Constant (Univ (max i j)) [] []
+               _    -> TM_Err "Malformed pi expression"
 
 pi' _ = TM_Err "Sort of pi exression is not a universe"
 
@@ -101,11 +101,11 @@ pi' _ = TM_Err "Sort of pi exression is not a universe"
 {- Pi introduction -}
 
 lambda (TM tm1 tm2 (Extend dc sg _))
-	= if is_sym_dec dc
-		then
-		    TM (Binder Lambda dc tm1 [] []) (Binder Pi dc tm2 [] []) sg
-	        else
-		    TM_Err "lambda: invalid declaration"
+        = if is_sym_dec dc
+                then
+                    TM (Binder Lambda dc tm1 [] []) (Binder Pi dc tm2 [] []) sg
+                else
+                    TM_Err "lambda: invalid declaration"
 
 lambda (TM_Err mesg ) = TM_Err mesg
 
@@ -118,13 +118,13 @@ lambda _ = TM_Err "Malformed lambda expression"
 {- PI elimination -}
 
 appl (TM tm1 (Binder Pi dc tm2 _ _) sg1) (TM tm3 tm4 sg2)
-	= if eq_sgn sg1 sg2 && eq_trm (typ_of_dec dc) tm4
-		then
-		    TM (App tm1 tm3 [] []) (subst_trm dc tm2 tm3) sg1
-	        else
-		    TM_Err "Malformed application"
+        = if eq_sgn sg1 sg2 && eq_trm (typ_of_dec dc) tm4
+                then
+                    TM (App tm1 tm3 [] []) (subst_trm dc tm2 tm3) sg1
+                else
+                    TM_Err "Malformed application"
 appl _ _
-	= TM_Err "Malformed application (2)"
+        = TM_Err "Malformed application (2)"
 
 
 
@@ -133,13 +133,13 @@ appl _ _
 {- Sigma formation -}
 
 sigma (TM tm (Constant (Univ i) _ _) (Extend dc sg _))
-	= case typ_of_trm sg (typ_of_dec dc) of
-	       Constant (Univ j) _ _
-		   -> TM tm1 tm2 sg
-		      where
-	       	      tm1 = Binder Sigma dc tm [] []
-		      tm2 = Constant (Univ (max i j)) [] []
-	       _   -> TM_Err "Malformed sigma"
+        = case typ_of_trm sg (typ_of_dec dc) of
+               Constant (Univ j) _ _
+                   -> TM tm1 tm2 sg
+                      where
+                      tm1 = Binder Sigma dc tm [] []
+                      tm2 = Constant (Univ (max i j)) [] []
+               _   -> TM_Err "Malformed sigma"
 
 sigma _ = TM_Err "Malformed sigma (2)"
 
@@ -150,12 +150,12 @@ sigma _ = TM_Err "Malformed sigma (2)"
 {- Sigma introduction -}
 
 pair (TM tm1 tm2 sg1) (TM tm3 tm4 sg2) (TM tm7@(Binder Sigma dc tm5 _ _) _ sg3)
-	= if eq_sgn sg1 sg2 && eq_sgn sg2 sg3 &&
-	       eq_trm tm2 (typ_of_dec dc) && eq_trm tm4 (subst_trm dc tm5 tm1)
-	    then
-		TM (Pair tm1 tm3 tm7 [] []) tm7 sg1
-	    else
-		TM_Err "Malformed pair"
+        = if eq_sgn sg1 sg2 && eq_sgn sg2 sg3 &&
+               eq_trm tm2 (typ_of_dec dc) && eq_trm tm4 (subst_trm dc tm5 tm1)
+            then
+                TM (Pair tm1 tm3 tm7 [] []) tm7 sg1
+            else
+                TM_Err "Malformed pair"
 
 pair _ _ _ = TM_Err "Malformed pair (2)"
 
@@ -166,11 +166,11 @@ pair _ _ _ = TM_Err "Malformed pair (2)"
 {- Subtype formation -}
 
 subtype (TM tm (Constant Bool' _ _) (Extend dc sg _))
-	= if eq_trm (typ_of_trm sg (typ_of_dec dc)) (Constant (Univ 0) [] [])
-	      then
-		  TM (Binder Subtype dc tm [] []) (Constant (Univ 0) [] []) sg
-	      else
-		  TM_Err "Malformed subtype"
+        = if eq_trm (typ_of_trm sg (typ_of_dec dc)) (Constant (Univ 0) [] [])
+              then
+                  TM (Binder Subtype dc tm [] []) (Constant (Univ 0) [] []) sg
+              else
+                  TM_Err "Malformed subtype"
 
 subtype _ = TM_Err "Malformed subtype (2)"
 
@@ -181,13 +181,13 @@ subtype _ = TM_Err "Malformed subtype (2)"
 {- Subtype introduction -}
 
 into (TM tm1 tm2 sg1) (TM tm3@(Binder Subtype dc tm4 _ _) _ sg2) (TH tm5 sg3)
-	= if eq_sgn sg1 sg2 && eq_sgn sg2 sg3 &&
-	    eq_trm (typ_of_trm sg2 (typ_of_dec dc)) (Constant (Univ 0) [] []) &&
-	    eq_trm tm2 (typ_of_dec dc) && eq_trm tm5 (subst_trm dc tm4 tm1)
-	    then
-	    	TM (add_type tm1 tm3) tm3 sg1
-	    else
-	    	TM_Err "Malformed subtype introduction "
+        = if eq_sgn sg1 sg2 && eq_sgn sg2 sg3 &&
+            eq_trm (typ_of_trm sg2 (typ_of_dec dc)) (Constant (Univ 0) [] []) &&
+            eq_trm tm2 (typ_of_dec dc) && eq_trm tm5 (subst_trm dc tm4 tm1)
+            then
+                TM (add_type tm1 tm3) tm3 sg1
+            else
+                TM_Err "Malformed subtype introduction "
 
 into _ _ _ = TM_Err "Malformed subtype introduction (2)"
 
@@ -198,9 +198,9 @@ into _ _ _ = TM_Err "Malformed subtype introduction (2)"
 {- Subtype elimination -}
 
 outof (TM tm1 (Binder Subtype dc _ _ _) sg)
-	= TM (add_type tm1 tm2) tm2 sg
-	  where
-    	  tm2 = typ_of_dec dc
+        = TM (add_type tm1 tm2) tm2 sg
+          where
+          tm2 = typ_of_dec dc
 
 outof _ = TM_Err " outof: argument invalid"
 
@@ -211,7 +211,7 @@ outof _ = TM_Err " outof: argument invalid"
 {- Bool formation -}
 
 bool_sm (SG sg)
-	= TM (Constant Bool' [] []) (Constant (Univ 0) [] []) sg
+        = TM (Constant Bool' [] []) (Constant (Univ 0) [] []) sg
 bool_sm _ = error "bool_sm: unexpected argument"
 
 
@@ -237,11 +237,11 @@ false_sm _ = error "false_sm: unexpected argument"
 {- Universal quantification formation -}
 
 universal (TM tm (Constant Bool' _ _) (Extend dc sg _))
-	= if is_sym_dec dc
-	    then
-	    	TM (Binder Forall dc tm [] []) (Constant Bool' [] []) sg
-	    else
-	    	TM_Err "Malformed universal quantification"
+        = if is_sym_dec dc
+            then
+                TM (Binder Forall dc tm [] []) (Constant Bool' [] []) sg
+            else
+                TM_Err "Malformed universal quantification"
 
 universal _ = TM_Err "Malformed universal quantification (2)"
 
@@ -252,11 +252,11 @@ universal _ = TM_Err "Malformed universal quantification (2)"
 {- Existential quantification formation -}
 
 existential (TM tm (Constant Bool' _ _) (Extend dc sg _))
-	= if is_sym_dec dc
-	    then
-	    	TM (Binder Exists dc tm [] []) (Constant Bool' [] []) sg
-	    else
-		TM_Err "Malformed existential quantification"
+        = if is_sym_dec dc
+            then
+                TM (Binder Exists dc tm [] []) (Constant Bool' [] []) sg
+            else
+                TM_Err "Malformed existential quantification"
 
 existential _ = TM_Err "Malformed existential quantification (2)"
 
@@ -267,13 +267,13 @@ existential _ = TM_Err "Malformed existential quantification (2)"
 {- Implication formation -}
 
 implication (TM tm (Constant Bool' _ _) (Extend dc sg _))
-	= if is_axm_dec dc
-	    then
-	    	TM (Binder Imp dc tm [] []) (Constant Bool' [] []) sg
-	    else
-		TM_Err "Malformed Implication"
+        = if is_axm_dec dc
+            then
+                TM (Binder Imp dc tm [] []) (Constant Bool' [] []) sg
+            else
+                TM_Err "Malformed Implication"
 
-implication _ =	TM_Err "Malformed Implication (2)"
+implication _ = TM_Err "Malformed Implication (2)"
 
 
 
@@ -282,11 +282,11 @@ implication _ =	TM_Err "Malformed Implication (2)"
 {- And formation -}
 
 conjunction (TM tm1 (Constant Bool' _ _) sg1) (TM tm2 (Constant Bool' _ _) sg2)
-	= if eq_sgn sg1 sg2
-	    then
-	    	TM (Binary' And tm1 tm2 [] []) (Constant Bool' [] []) sg1
-	    else
-		TM_Err "Malformed conjunction"
+        = if eq_sgn sg1 sg2
+            then
+                TM (Binary' And tm1 tm2 [] []) (Constant Bool' [] []) sg1
+            else
+                TM_Err "Malformed conjunction"
 
 conjunction _ _ = TM_Err "Malformed conjunction (2)"
 
@@ -297,11 +297,11 @@ conjunction _ _ = TM_Err "Malformed conjunction (2)"
 {- Or formation -}
 
 disjunction (TM tm1 (Constant Bool' _ _) sg1) (TM tm2 (Constant Bool' _ _) sg2)
-	= if eq_sgn sg1 sg2
-	    then
-	    	TM (Binary' Or tm1 tm2 [] []) (Constant Bool' [] []) sg1
-	    else
-		TM_Err "Malformed disjunction "
+        = if eq_sgn sg1 sg2
+            then
+                TM (Binary' Or tm1 tm2 [] []) (Constant Bool' [] []) sg1
+            else
+                TM_Err "Malformed disjunction "
 
 disjunction _ _ = TM_Err "Malformed disjunction (2)"
 
@@ -312,7 +312,7 @@ disjunction _ _ = TM_Err "Malformed disjunction (2)"
 {- Not formation -}
 
 negation (TM tm (Constant Bool' _ _) sg)
-	= TM (Unary Not tm [] []) (Constant Bool' [] []) sg
+        = TM (Unary Not tm [] []) (Constant Bool' [] []) sg
 
 negation _ = TM_Err "Malformed negation"
 
@@ -323,11 +323,11 @@ negation _ = TM_Err "Malformed negation"
 {- Eq formation -}
 
 equal (TM tm1 _ sg1) (TM tm2 _ sg2)
-	= if eq_sgn sg1 sg2
-	    then
-	    	TM (Binary' Eq' tm1 tm2 [] []) (Constant Bool' [] []) sg1
-	    else
-		TM_Err "Malformed equality"
+        = if eq_sgn sg1 sg2
+            then
+                TM (Binary' Eq' tm1 tm2 [] []) (Constant Bool' [] []) sg1
+            else
+                TM_Err "Malformed equality"
 equal _ _ = error "equal: unexpected arguments"
 
 
@@ -337,12 +337,12 @@ equal _ _ = error "equal: unexpected arguments"
 {- Issustype formation -}
 
 issubtype (TM tm1 (Constant (Univ 0) _ _) sg1)
-		(TM tm2 (Constant (Univ 0) _ _) sg2)
-	= if eq_sgn sg1 sg2
-	    then
-	    	TM (Binary' Issubtype tm1 tm2 [] []) (Constant Bool' [] []) sg1
-	    else
-		TM_Err "Malformed subtype"
+                (TM tm2 (Constant (Univ 0) _ _) sg2)
+        = if eq_sgn sg1 sg2
+            then
+                TM (Binary' Issubtype tm1 tm2 [] []) (Constant Bool' [] []) sg1
+            else
+                TM_Err "Malformed subtype"
 
 issubtype _ _ = TM_Err "Malformed subtype (2)"
 
@@ -353,13 +353,13 @@ issubtype _ _ = TM_Err "Malformed subtype (2)"
 {- Bool elimination (ie Conditionals) -}
 
 conditional (TM tm1 tm2 (Extend dc1 sg1 _)) (TM tm3 tm4 (Extend dc2 sg2 _))
-	= if eq_sgn sg1 sg2 &&
-	       eq_trm tm2 tm4 &&
-	       eq_trm (Unary Not (typ_of_dec dc1) [] []) (typ_of_dec dc2)
-	    then
-	    	TM (Cond dc1 tm1 tm3 [] []) tm2 sg1
-	    else
-		TM_Err "Malformed conditional"
+        = if eq_sgn sg1 sg2 &&
+               eq_trm tm2 tm4 &&
+               eq_trm (Unary Not (typ_of_dec dc1) [] []) (typ_of_dec dc2)
+            then
+                TM (Cond dc1 tm1 tm3 [] []) tm2 sg1
+            else
+                TM_Err "Malformed conditional"
 
 conditional _ _ = TM_Err "Malformed conditional (2)"
 
@@ -370,11 +370,11 @@ conditional _ _ = TM_Err "Malformed conditional (2)"
 {- Hilbert epsilon operator introduction -}
 
 choose (TH (Binder Exists dc tm _ _) sg)
-	= if eq_trm (typ_of_trm sg (typ_of_dec dc)) (Constant (Univ 0) [] [])
-	    then
-	    	TM (Binder Choose dc tm [] []) (Binder Subtype dc tm [] []) sg
-	    else
-		TM_Err "epsilon operator error"
+        = if eq_trm (typ_of_trm sg (typ_of_dec dc)) (Constant (Univ 0) [] [])
+            then
+                TM (Binder Choose dc tm [] []) (Binder Subtype dc tm [] []) sg
+            else
+                TM_Err "epsilon operator error"
 
 choose _ = TM_Err "epsilon operator error (2)"
 
@@ -385,13 +385,13 @@ choose _ = TM_Err "epsilon operator error (2)"
 {- Datatype constructor formation and introduction -}
 
 constructor (SG sg) i j k
-	= if share_map !! i == i
-	       then
-		   TM (Const i j k [] []) (typ_of_cn sg i j k) sg
-	       else
-		   TM_Err "Malformed constructor"
-	  where
-    	  share_map = get_share_map sg
+        = if share_map !! i == i
+               then
+                   TM (Const i j k [] []) (typ_of_cn sg i j k) sg
+               else
+                   TM_Err "Malformed constructor"
+          where
+          share_map = get_share_map sg
 constructor _ _ _ _ = error "constructor: unexpected arguments"
 
 
@@ -401,17 +401,17 @@ constructor _ _ _ _ = error "constructor: unexpected arguments"
 {- Datatype elimination -}
 
 recurse tmL (TM (tm@(Binder Pi (Symbol_dec tm1 _) _ _ _)) _ sg)
-	= if vforall ok (zip tmL tyL)
-	       then
-		   TM (Recurse (map fst tmL) tm [] []) tm sg
-	       else
-		   TM_Err "recurse error"
-	  where
-    	  (tyL,_) = clause_types sg tm1 tm
-	  ok (TM _ tm1 sg1 , tm2) = eq_sgn sg sg1 && eq_trm tm1 tm2
-	  ok _ = error "ok: unexpected argument"
-	  fst (TM tm _ _) = tm
-	  fst _ = error "fst: unexpected argument"
+        = if vforall ok (zip tmL tyL)
+               then
+                   TM (Recurse (map fst tmL) tm [] []) tm sg
+               else
+                   TM_Err "recurse error"
+          where
+          (tyL,_) = clause_types sg tm1 tm
+          ok (TM _ tm1 sg1 , tm2) = eq_sgn sg sg1 && eq_trm tm1 tm2
+          ok _ = error "ok: unexpected argument"
+          fst (TM tm _ _) = tm
+          fst _ = error "fst: unexpected argument"
 
 recurse _ _ = TM_Err "recurse error (2)"
 
@@ -422,11 +422,11 @@ recurse _ _ = TM_Err "recurse error (2)"
 {- Widen type -}
 
 widen (TM tm1 tm2 sg1) (TH (Binary' Issubtype tm3 tm4 _ _) sg2)
-	= if eq_sgn sg1 sg2 && eq_trm tm2 tm3
-	    then
-	    	TM (add_type tm1 tm4) tm4 sg1
-	    else
-		TM_Err "widen: error"
+        = if eq_sgn sg1 sg2 && eq_trm tm2 tm3
+            then
+                TM (add_type tm1 tm4) tm4 sg1
+            else
+                TM_Err "widen: error"
 
 widen _ _ = TM_Err "widen: error (2)"
 
@@ -437,7 +437,7 @@ widen _ _ = TM_Err "widen: error (2)"
 {- Set the attributes of a term -}
 
 set_Trm_att (TM tm1 tm2 sg) iL att
-	= TM (set_trm_att tm1 iL att) tm2 sg
+        = TM (set_trm_att tm1 iL att) tm2 sg
 
 set_Trm_att (TM_Err mesg) _ _ = TM_Err mesg
 
@@ -448,7 +448,7 @@ set_Trm_att (TM_Err mesg) _ _ = TM_Err mesg
 {- Get the attributes of a term -}
 
 get_Trm_att (TM tm _ _) iL
-	= get_trm_att tm iL
+        = get_trm_att tm iL
 get_Trm_att _ _ = error "get_Trm_att: unexpected arguments"
 
 
@@ -483,11 +483,11 @@ empty = SG (Empty [])
 {- Extend a signature with a declaration -}
 
 extend (DC dc sg1) (SG sg2)
-	 = if eq_sgn sg1 sg2
-	    then
-	    	SG (Extend dc sg2 [])
-	    else
-	    	SG_Err "Malformed signature extension"
+         = if eq_sgn sg1 sg2
+            then
+                SG (Extend dc sg2 [])
+            else
+                SG_Err "Malformed signature extension"
 
 extend _ _ = SG_Err "Invalid declaration in signature"
 
@@ -498,12 +498,12 @@ extend _ _ = SG_Err "Invalid declaration in signature"
 {- Combine two signatures -}
 
 combine (SG sg1) (SG sg2)
-	= SG (Combine sg1 sg2 (len_sgn sg2) (sm2 ++ map update sm1) [])
-	  where
-	  sm1 = get_share_map sg1
-	  sm2 = get_share_map sg2
-	  offset = length sm2
-	  update i = i + offset
+        = SG (Combine sg1 sg2 (len_sgn sg2) (sm2 ++ map update sm1) [])
+          where
+          sm1 = get_share_map sg1
+          sm2 = get_share_map sg2
+          offset = length sm2
+          update i = i + offset
 combine _ _ = error "combine: unexpected arguments"
 
 
@@ -513,16 +513,16 @@ combine _ _ = error "combine: unexpected arguments"
 {- Share two sub-sigantures within a signature -}
 
 share (SG sg) i j
-	= if eq_sgn sg1 sg2
-	       then
-		  SG (Share sg i j (len_sgn sg2)
-			(addequivL i j (len_sgn sg2) sm) [])
-	       else
-	       	  SG_Err "sg: Share"
-	  where
-    	  sg1 = nth_sgn i sg
-	  sg2 = nth_sgn j sg
-	  sm  = get_share_map sg
+        = if eq_sgn sg1 sg2
+               then
+                  SG (Share sg i j (len_sgn sg2)
+                        (addequivL i j (len_sgn sg2) sm) [])
+               else
+                  SG_Err "sg: Share"
+          where
+          sg1 = nth_sgn i sg
+          sg2 = nth_sgn j sg
+          sm  = get_share_map sg
 share _ _ _ = error "share: unexpected arguments"
 
 
@@ -567,9 +567,9 @@ restore_Sgn _ = SG_Err "restore_Sgn unimplemented"
 {- declare a new symbol -}
 
 symbol_dec (TM tm1 tm2 sg)
-	= case typ_of_trm sg tm2 of
-	      Constant (Univ _) _ _ -> DC (Symbol_dec tm1 []) sg
-	      _ 		    -> DC_Err "Malformed symbol declaration"
+        = case typ_of_trm sg tm2 of
+              Constant (Univ _) _ _ -> DC (Symbol_dec tm1 []) sg
+              _                     -> DC_Err "Malformed symbol declaration"
 symbol_dec _ = error "symbol_dec: unexpected argument"
 
 
@@ -579,7 +579,7 @@ symbol_dec _ = error "symbol_dec: unexpected argument"
 {- declare a new axiom -}
 
 axiom_dec (TM tm (Constant Bool' _ _) sg)
-	= DC (Axiom_dec tm []) sg
+        = DC (Axiom_dec tm []) sg
 
 axiom_dec _ = DC_Err "Malformed axiom declaration"
 
@@ -590,7 +590,7 @@ axiom_dec _ = DC_Err "Malformed axiom declaration"
 {- Define a new symbol -}
 
 def (TM tm1 tm2 sg)
-	= DC (Def tm1 tm2 []) sg
+        = DC (Def tm1 tm2 []) sg
 def _ = error "def: unexpected argument"
 
 
@@ -598,33 +598,33 @@ def _ = error "def: unexpected argument"
 
 
 make_data tmLL (TH tm sg)
-	= if vforall (vforall (wf_param sg1)) tmLL
-		then
-		   if exists (eq_trm tm) non_empty_thms
-		      then
-			  DC (Data [] (map (map fst) tmLL) []) sg
-		      else
-			  DC_Err "Malformed datatype"
-		else
-		   DC_Err "Malformed datatype (2)"
-	  where
-	  non_empty_thms = map gen_proof (filter is_base tmLL)
-	  wf_param _ (TM tm1 (Constant (Univ _) _ _) _)
-		= eq_trm tm1 (Sym 0 0 [] []) || not (occurs 0 tm1)
+        = if vforall (vforall (wf_param sg1)) tmLL
+                then
+                   if exists (eq_trm tm) non_empty_thms
+                      then
+                          DC (Data [] (map (map fst) tmLL) []) sg
+                      else
+                          DC_Err "Malformed datatype"
+                else
+                   DC_Err "Malformed datatype (2)"
+          where
+          non_empty_thms = map gen_proof (filter is_base tmLL)
+          wf_param _ (TM tm1 (Constant (Univ _) _ _) _)
+                = eq_trm tm1 (Sym 0 0 [] []) || not (occurs 0 tm1)
 
-	  wf_param _ _ = False
+          wf_param _ _ = False
 
-	  mk_exists tm1 tm2
-		= Binder Exists (Symbol_dec tm3 []) tm4 [] []
-		  where
-		  tm3 = shift_trm [] (-1) tm1
-		  tm4 = shift_trm [] 1 tm2
-	  fst (TM tm _ _) = tm
-	  fst _ = error "fst: unexpected argument"
-	  is_base tmL = not (exists (eq_trm (Sym 0 0 [] [])) (map fst tmL))
-	  gen_proof tmL = foldr mk_exists (Constant T [] [])
-				( reverse (map fst tmL))
-	  sg1 = Extend (Symbol_dec (Constant (Univ 0) [] []) []) sg []
+          mk_exists tm1 tm2
+                = Binder Exists (Symbol_dec tm3 []) tm4 [] []
+                  where
+                  tm3 = shift_trm [] (-1) tm1
+                  tm4 = shift_trm [] 1 tm2
+          fst (TM tm _ _) = tm
+          fst _ = error "fst: unexpected argument"
+          is_base tmL = not (exists (eq_trm (Sym 0 0 [] [])) (map fst tmL))
+          gen_proof tmL = foldr mk_exists (Constant T [] [])
+                                ( reverse (map fst tmL))
+          sg1 = Extend (Symbol_dec (Constant (Univ 0) [] []) []) sg []
 make_data _ _ = error "make_data: unexpected arguments"
 
 
@@ -632,11 +632,11 @@ make_data _ _ = error "make_data: unexpected arguments"
 
 
 polydata (DC (Data dcL tmLL _) (Extend dc sg _))
-	= if is_sym_dec dc
-	    then
-		DC (Data (dc:dcL) tmLL []) sg
-	    else
-		DC_Err "Malformed datatype (polydata)"
+        = if is_sym_dec dc
+            then
+                DC (Data (dc:dcL) tmLL []) sg
+            else
+                DC_Err "Malformed datatype (polydata)"
 
 polydata _ = DC_Err "Malformed datatype (polydata 2)"
 
@@ -647,7 +647,7 @@ polydata _ = DC_Err "Malformed datatype (polydata 2)"
 {- Declaration pair formation -}
 
 decpair (DC dc1 (Extend dc2 sg _))
-	= DC (Decpair dc2 dc1 []) sg
+        = DC (Decpair dc2 dc1 []) sg
 
 decpair _ = DC_Err "Malformed declaation pair"
 
@@ -658,7 +658,7 @@ decpair _ = DC_Err "Malformed declaation pair"
 {- Get the attributes of a declaration -}
 
 get_Dec_att (DC dc _)
-	= get_dec_att dc
+        = get_dec_att dc
 get_Dec_att _ = error "get_Dec_att: unexpected argument"
 
 
@@ -668,7 +668,7 @@ get_Dec_att _ = error "get_Dec_att: unexpected argument"
 {- Set the attributes of a declaration -}
 
 set_Dec_att (DC dc sg) att
-	= DC (set_dec_att dc att) sg
+        = DC (set_dec_att dc att) sg
 set_Dec_att _ _ = error "set_Dec_att: unexpected arguments"
 
 
@@ -686,7 +686,7 @@ internal_Dec _ = error "internal_Dec: unexpected argument"
 
 {- Restore a declaration from the database -}
 
-restore_Dec _ = error "BadDeclaration"	-- ** exn NOT IMPLEMENTED YET
+restore_Dec _ = error "BadDeclaration"  -- ** exn NOT IMPLEMENTED YET
 
 
 
@@ -695,13 +695,13 @@ restore_Dec _ = error "BadDeclaration"	-- ** exn NOT IMPLEMENTED YET
 {- Axiom formation -}
 
 axiom (SG sg) i j
-	= if share_map !! i == i
-	       then
-		   TH (typ_of_axm sg i j) sg
-	       else
-	           TH_Err "Malformed Axiom"
-	  where
-	  share_map = get_share_map sg
+        = if share_map !! i == i
+               then
+                   TH (typ_of_axm sg i j) sg
+               else
+                   TH_Err "Malformed Axiom"
+          where
+          share_map = get_share_map sg
 axiom _ _ _ = error "axiom: unexpected arguments"
 
 
@@ -711,11 +711,11 @@ axiom _ _ _ = error "axiom: unexpected arguments"
 {- Forall introduction -}
 
 generalise (TH tm (Extend dc sg _))
-	= if is_sym_dec dc
-	    then
-	    	TH (Binder Forall dc tm [] []) sg
-	    else
-		TH_Err "Malformed generalisation"
+        = if is_sym_dec dc
+            then
+                TH (Binder Forall dc tm [] []) sg
+            else
+                TH_Err "Malformed generalisation"
 
 generalise _ = TH_Err "Malformed generalisation (2)"
 
@@ -726,14 +726,14 @@ generalise _ = TH_Err "Malformed generalisation (2)"
 {- Forall elimination -}
 
 specialise (TH (Binder Forall dc tm1 _ _) sg1) (TM tm2 tm3 sg2)
-	= if eq_sgn sg1 sg2 && eq_trm (typ_of_dec dc) tm3
-	    then
-	    	TH (subst_trm dc tm1 tm2) sg1
-	    else
-		TH_Err "Malformed specialisation"
+        = if eq_sgn sg1 sg2 && eq_trm (typ_of_dec dc) tm3
+            then
+                TH (subst_trm dc tm1 tm2) sg1
+            else
+                TH_Err "Malformed specialisation"
 
 specialise _ _
-	= TH_Err "Malformed specialisation (2)"
+        = TH_Err "Malformed specialisation (2)"
 
 
 
@@ -742,14 +742,14 @@ specialise _ _
 {- Exists introduction -}
 
 exists_intro (TH tm1 sg1)
-	     (TM tm5@(Binder Exists dc tm2 _ _) _ sg2)
-	     (TM tm3 tm4 sg3)
-	= if eq_sgn sg1 sg2 && eq_sgn sg2 sg3 &&
-	       eq_trm (typ_of_dec dc) tm4 && eq_trm (subst_trm dc tm2 tm3) tm1
-	    then
-	    	TH tm5 sg2
-	    else
-		TH_Err "Malformed existential introduction"
+             (TM tm5@(Binder Exists dc tm2 _ _) _ sg2)
+             (TM tm3 tm4 sg3)
+        = if eq_sgn sg1 sg2 && eq_sgn sg2 sg3 &&
+               eq_trm (typ_of_dec dc) tm4 && eq_trm (subst_trm dc tm2 tm3) tm1
+            then
+                TH tm5 sg2
+            else
+                TH_Err "Malformed existential introduction"
 
 exists_intro _ _ _ = TH_Err "Malformed existential introduction (2)"
 
@@ -760,13 +760,13 @@ exists_intro _ _ _ = TH_Err "Malformed existential introduction (2)"
 {- Exists elimination -}
 
 exists_elim (TH (Binder Forall dc1 (Binder Imp dc tm2 _ _) _ _) sg1)
-	    (TH (Binder Exists dc2 tm3 _ _) sg2)
-	= if eq_sgn sg1 sg2 && eq_dec dc1 dc2 &&
-	       eq_trm ( typ_of_dec dc ) tm3 && not (occurs 0 tm2)
-	    then
-	    	TH tm2 sg1
-	    else
-		TH_Err "Invalid existential elimination"
+            (TH (Binder Exists dc2 tm3 _ _) sg2)
+        = if eq_sgn sg1 sg2 && eq_dec dc1 dc2 &&
+               eq_trm ( typ_of_dec dc ) tm3 && not (occurs 0 tm2)
+            then
+                TH tm2 sg1
+            else
+                TH_Err "Invalid existential elimination"
 
 exists_elim _ _ = TH_Err "Invalid existential elimination"
 
@@ -777,11 +777,11 @@ exists_elim _ _ = TH_Err "Invalid existential elimination"
 {- => introduction -}
 
 discharge (TH tm (Extend dc sg _))
-	= if is_axm_dec dc
-	    then
-	    	TH (Binder Imp dc tm [] [] ) sg
-	    else
-		TH_Err "Invalid implication introduction"
+        = if is_axm_dec dc
+            then
+                TH (Binder Imp dc tm [] [] ) sg
+            else
+                TH_Err "Invalid implication introduction"
 
 discharge _ = TH_Err "Invalid implication introduction (2)"
 
@@ -792,11 +792,11 @@ discharge _ = TH_Err "Invalid implication introduction (2)"
 {- => elimination -}
 
 modus_ponens (TH (Binder Imp dc tm2 _ _) sg1) (TH tm3 sg2)
-	= if eq_sgn sg1 sg2 && eq_trm ( typ_of_dec dc ) tm3
-	    then
-	    	TH tm2 sg1
-	    else
-		TH_Err "Invalid implication elimination"
+        = if eq_sgn sg1 sg2 && eq_trm ( typ_of_dec dc ) tm3
+            then
+                TH tm2 sg1
+            else
+                TH_Err "Invalid implication elimination"
 
 modus_ponens _ _ = TH_Err "Invalid implication elimination"
 
@@ -806,11 +806,11 @@ modus_ponens _ _ = TH_Err "Invalid implication elimination"
 {- Propositional tautologies -}
 
 taut (TM tm (Constant Bool' _ _) sg)
-	= if eval tm
-	    then
-	    	TH tm sg
-	    else
-		TH_Err "term is not a tautology"
+        = if eval tm
+            then
+                TH tm sg
+            else
+                TH_Err "term is not a tautology"
 
 taut _ = TH_Err "argument must be a term of sort `bool'"
 
@@ -821,7 +821,7 @@ taut _ = TH_Err "argument must be a term of sort `bool'"
 {- Reflexivity of equality -}
 
 reflex (TM tm _ sg)
-	= TH (Binary' Eq' tm tm [] []) sg
+        = TH (Binary' Eq' tm tm [] []) sg
 reflex _ = error "reflex: unexpected argument"
 
 
@@ -831,7 +831,7 @@ reflex _ = error "reflex: unexpected argument"
 {- Symmetry of equality -}
 
 symmetry (TH (Binary' Eq' tm1 tm2 _ _) sg)
-	= TH (Binary' Eq' tm2 tm1 [] []) sg
+        = TH (Binary' Eq' tm2 tm1 [] []) sg
 
 symmetry _ = TH_Err "symmetry: argument must be an equality term"
 
@@ -842,10 +842,10 @@ symmetry _ = TH_Err "symmetry: argument must be an equality term"
 {- Beta reduce a subterm of a theorem -}
 
 beta_rw (TH tm sg) i
-	= case select_trm tm i of
-	      (App (Binder Lambda dc tm1 _ _) tm2 _ _ ,_)
-		   -> TH (replace_trm tm (subst_trm dc tm1 tm2) i) sg
-	      _    -> TH_Err "Invalid beta reduction"
+        = case select_trm tm i of
+              (App (Binder Lambda dc tm1 _ _) tm2 _ _ ,_)
+                   -> TH (replace_trm tm (subst_trm dc tm1 tm2) i) sg
+              _    -> TH_Err "Invalid beta reduction"
 beta_rw _ _ = error "beta_rw: unexpected arguments"
 
 
@@ -855,14 +855,14 @@ beta_rw _ _ = error "beta_rw: unexpected arguments"
 {- Eta reduce a subterm of a theorem -}
 
 eta_rw (TH tm sg) i
-	= case select_trm tm i of
-	      (Binder Lambda dc (App tm1 tm2 _ _) _ _ ,_)
-		  -> if not (occurs 0 tm1) && eta_match dc tm2 1
-		     then
-		     	 TH (replace_trm tm (shift_trm [] (-1) tm1) i) sg
-		     else
-	                 TH_Err "Invalid eta reduction"
-	      _   -> TH_Err "Invlaid eta reduction (2)"
+        = case select_trm tm i of
+              (Binder Lambda dc (App tm1 tm2 _ _) _ _ ,_)
+                  -> if not (occurs 0 tm1) && eta_match dc tm2 1
+                     then
+                         TH (replace_trm tm (shift_trm [] (-1) tm1) i) sg
+                     else
+                         TH_Err "Invalid eta reduction"
+              _   -> TH_Err "Invlaid eta reduction (2)"
 eta_rw _ _ = error "eta_rw: unexpected arguments"
 
 
@@ -872,17 +872,17 @@ eta_rw _ _ = error "eta_rw: unexpected arguments"
 {- Rewrite conditional (condition is true) -}
 
 cond_true_rw (TH tm1 sg1) (TH tm2 sg2) i
-	= case select_trm tm2 i of
-	      (Cond dc tm3 _ _ _ ,dcL)
-		  -> if eq_sgn sg1 sg3 && eq_trm tm1 (typ_of_dec dc)
-			then
-		     	    TH (replace_trm tm2 (shift_trm [] (-1) tm3) i) sg1
-			else
-			    TH_Err "cond_true_rw: error"
-		     where
-	      	     sg3 = foldr (\ dc -> \ sg -> Extend dc sg []) sg2 dcL
+        = case select_trm tm2 i of
+              (Cond dc tm3 _ _ _ ,dcL)
+                  -> if eq_sgn sg1 sg3 && eq_trm tm1 (typ_of_dec dc)
+                        then
+                            TH (replace_trm tm2 (shift_trm [] (-1) tm3) i) sg1
+                        else
+                            TH_Err "cond_true_rw: error"
+                     where
+                     sg3 = foldr (\ dc -> \ sg -> Extend dc sg []) sg2 dcL
 
-	      _   -> TH_Err "cond_true_rw: error 2"
+              _   -> TH_Err "cond_true_rw: error 2"
 cond_true_rw _ _ _ = error "cond_true_rw: unexpected arguments"
 
 
@@ -892,18 +892,18 @@ cond_true_rw _ _ _ = error "cond_true_rw: unexpected arguments"
 {- Rewrite conditional (condition is false) -}
 
 cond_false_rw (TH tm1 sg1) (TH tm2 sg2) i
-	= case select_trm tm2 i of
-	      (Cond dc _ tm4 _ _ ,dcL)
-		  -> if eq_sgn sg1 sg3 &&
-		     	   eq_trm tm1 (Unary Not (typ_of_dec dc) [] [])
-			then
-			   TH (replace_trm tm2 (shift_trm [] (-1) tm4) i) sg1
-			else
-			   TH_Err "cond_false_rw: error"
-		     where
-	      	     sg3 = foldr (\ dc -> \ sg -> Extend dc sg []) sg2 dcL
+        = case select_trm tm2 i of
+              (Cond dc _ tm4 _ _ ,dcL)
+                  -> if eq_sgn sg1 sg3 &&
+                           eq_trm tm1 (Unary Not (typ_of_dec dc) [] [])
+                        then
+                           TH (replace_trm tm2 (shift_trm [] (-1) tm4) i) sg1
+                        else
+                           TH_Err "cond_false_rw: error"
+                     where
+                     sg3 = foldr (\ dc -> \ sg -> Extend dc sg []) sg2 dcL
 
-	      _   -> TH_Err "cond_false_rw: error 2"
+              _   -> TH_Err "cond_false_rw: error 2"
 cond_false_rw _ _ _ = error "cond_false_rw: unexpected arguments"
 
 
@@ -913,14 +913,14 @@ cond_false_rw _ _ _ = error "cond_false_rw: unexpected arguments"
 {- Substutution of equal terms -}
 
 subterm_rw (TH tm1 sg1) (TH (Binary' Eq' tm2 tm3 _ _) _) i
-	= if eq_sgn sg3 sg3 && eq_trm tm2 tm4
-	       then
-	    	   TH (replace_trm tm1 tm3 i) sg1
-	       else
-		   TH_Err "subterm_rw: terms or sigs unequal"
-	  where
-    	  (tm4,dcL) = select_trm tm1 i
-	  sg3 = foldr (\ dc -> \ sg -> Extend dc sg []) sg1 dcL
+        = if eq_sgn sg3 sg3 && eq_trm tm2 tm4
+               then
+                   TH (replace_trm tm1 tm3 i) sg1
+               else
+                   TH_Err "subterm_rw: terms or sigs unequal"
+          where
+          (tm4,dcL) = select_trm tm1 i
+          sg3 = foldr (\ dc -> \ sg -> Extend dc sg []) sg1 dcL
 
 subterm_rw _ _ _ = TH_Err "subterm_rw: Invalid argument"
 
@@ -931,34 +931,34 @@ subterm_rw _ _ _ = TH_Err "subterm_rw: Invalid argument"
 {- Injectivity of datatypes -}
 
 injection (TH (Binary' Eq' tm1 tm2 _ _) sg)
-	= case (reduce_app tm1 [], reduce_app tm2 []) of
-		 (c1@(Const i j _ _ _):tmL1 , c2@(Const _ _ _ _ _):tmL2)
-		     -> case extract_dc j (nth_dec i sg) of
-			   Data dcL _ _
-			       -> if length dcL < length tmL1 &&
-			 	    eq_trm c1 c2 &&
-				    length tmL1 == length tmL2
-				  then
-				      TH (foldr1 mk_and
-					   (map mk_eq (zip tmL11 tmL21))) sg
+        = case (reduce_app tm1 [], reduce_app tm2 []) of
+                 (c1@(Const i j _ _ _):tmL1 , c2@(Const _ _ _ _ _):tmL2)
+                     -> case extract_dc j (nth_dec i sg) of
+                           Data dcL _ _
+                               -> if length dcL < length tmL1 &&
+                                    eq_trm c1 c2 &&
+                                    length tmL1 == length tmL2
+                                  then
+                                      TH (foldr1 mk_and
+                                           (map mk_eq (zip tmL11 tmL21))) sg
 
-				  else
-				      TH_Err "Invalid injection"
-				  where
-				  tmL11 = drop (length dcL) tmL1
-				  tmL21 = drop (length dcL) tmL2
+                                  else
+                                      TH_Err "Invalid injection"
+                                  where
+                                  tmL11 = drop (length dcL) tmL1
+                                  tmL21 = drop (length dcL) tmL2
 
-			   _   -> TH_Err "Invalid injection: not a datatype"
+                           _   -> TH_Err "Invalid injection: not a datatype"
 
-		 _   -> TH_Err "Invalid injection (3)"
-	  where
-    	  reduce_app (App tm1 tm2 _ _) tmL
-		= reduce_app tm1 (tm2:tmL)
+                 _   -> TH_Err "Invalid injection (3)"
+          where
+          reduce_app (App tm1 tm2 _ _) tmL
+                = reduce_app tm1 (tm2:tmL)
 
-	  reduce_app tm tmL = tm:tmL
+          reduce_app tm tmL = tm:tmL
 
-	  mk_eq (tm1,tm2) = Binary' Eq' tm1 tm2 [] []
-	  mk_and tm1 tm2 = Binary' And tm1 tm2 [] []
+          mk_eq (tm1,tm2) = Binary' Eq' tm1 tm2 [] []
+          mk_and tm1 tm2 = Binary' And tm1 tm2 [] []
 
 injection _ = TH_Err "Invalid injection (4)"
 
@@ -969,9 +969,9 @@ injection _ = TH_Err "Invalid injection (4)"
 {- Induction over datatypes -}
 
 induction (TM tm@(Const _ _ 0 _ _) _  sg)
-	= TH ind_axm sg
-	  where
-	  ind_axm = induction_trm sg tm
+        = TH ind_axm sg
+          where
+          ind_axm = induction_trm sg tm
 
 induction _ = TH_Err "Invalid induction"
 
@@ -982,17 +982,17 @@ induction _ = TH_Err "Invalid induction"
 {- Issubtype introduction -}
 
 issubstype_intro (TH (Binder Forall dc1 tm1 _ _) sg)
-	= case tm1 of
-	       Binder Exists dc2 (Binary' Eq' tm2 tm3 _ _) _ _
-		  -> case (tm2,tm3) of
-			 (Sym 1 0 _ _ , Sym 0 0 _ _)
-	 		     -> TH (Binary' Issubtype tm4 tm5 [] []) sg
-		     	        where
-			 	tm4 = typ_of_dec dc1
-				tm5 = shift_trm [] (-1) (typ_of_dec dc2)
-			 _   -> TH_Err "issubtype_intro error (1)"
+        = case tm1 of
+               Binder Exists dc2 (Binary' Eq' tm2 tm3 _ _) _ _
+                  -> case (tm2,tm3) of
+                         (Sym 1 0 _ _ , Sym 0 0 _ _)
+                             -> TH (Binary' Issubtype tm4 tm5 [] []) sg
+                                where
+                                tm4 = typ_of_dec dc1
+                                tm5 = shift_trm [] (-1) (typ_of_dec dc2)
+                         _   -> TH_Err "issubtype_intro error (1)"
 
-	       _  -> TH_Err "issubtype_intro error (2)"
+               _  -> TH_Err "issubtype_intro error (2)"
 
 issubstype_intro _ = TH_Err "issubtype_intro error (3)"
 
@@ -1003,13 +1003,13 @@ issubstype_intro _ = TH_Err "issubtype_intro error (3)"
 {- Issubtype elimination -}
 
 issubstype_elim (TH (Binary' Issubtype tm1 tm2 _ _) sg)
-	= TH (Binder Forall dc1 tm5 [] []) sg
-	  where
-	  dc1 = Symbol_dec tm1 []
-	  dc2 = Symbol_dec (shift_trm [] 1 tm2) []
-	  tm3 = Sym 1 0 [] []
-	  tm4 = Sym 0 0 [] []
-	  tm5 = Binder Exists dc2 (Binary' Eq' tm3 tm4 [] []) [] []
+        = TH (Binder Forall dc1 tm5 [] []) sg
+          where
+          dc1 = Symbol_dec tm1 []
+          dc2 = Symbol_dec (shift_trm [] 1 tm2) []
+          tm3 = Sym 1 0 [] []
+          tm4 = Sym 0 0 [] []
+          tm5 = Binder Exists dc2 (Binary' Eq' tm3 tm4 [] []) [] []
 
 issubstype_elim _ = TH_Err "issubtype_elim error"
 
@@ -1020,12 +1020,12 @@ issubstype_elim _ = TH_Err "issubtype_elim error"
 {- Equality of types -}
 
 eq_of_ty (TH (Binary' Issubtype tm1 tm2 [] []) sg1)
-    	    (TH (Binary' Issubtype tm3 tm4 [] []) sg2)
-	= if eq_sgn sg1 sg2 && eq_trm tm1 tm4 && eq_trm tm2 tm3
-	    then
-	    	TH (Binary' Eq' tm1 tm2 [] []) sg1
-	    else
-	    	TH_Err "eq_of_ty error"
+            (TH (Binary' Issubtype tm3 tm4 [] []) sg2)
+        = if eq_sgn sg1 sg2 && eq_trm tm1 tm4 && eq_trm tm2 tm3
+            then
+                TH (Binary' Eq' tm1 tm2 [] []) sg1
+            else
+                TH_Err "eq_of_ty error"
 
 eq_of_ty _ _ = TH_Err "eq_of_ty error (2)"
 
@@ -1036,7 +1036,7 @@ eq_of_ty _ _ = TH_Err "eq_of_ty error (2)"
 {- project the theorem out of a terms subtype -}
 
 from (TM tm1 (Binder Subtype dc tm2 _ _) sg)
-	= TH (subst_trm dc tm2 tm1) sg
+        = TH (subst_trm dc tm2 tm1) sg
 
 from _ = TH_Err "from: argument must be term of subtype sort"
 
@@ -1047,13 +1047,13 @@ from _ = TH_Err "from: argument must be term of subtype sort"
 {- definition elimination -}
 
 def_elim_thm (TH tm (Extend dc sg _))
-	= if is_def_dec dc
-	    then
-		TH (subst_trm dc1 tm tm1) sg
-	    else
-		TH_Err "Definition elimination error"
-	  where
-	  (dc1,tm1,_) = split_def dc
+        = if is_def_dec dc
+            then
+                TH (subst_trm dc1 tm tm1) sg
+            else
+                TH_Err "Definition elimination error"
+          where
+          (dc1,tm1,_) = split_def dc
 
 def_elim_thm _ = TH_Err "Definition elimination error (2)"
 
@@ -1064,13 +1064,13 @@ def_elim_thm _ = TH_Err "Definition elimination error (2)"
 {- weaken a theorem -}
 
 weaken (SG sg1) (TH tm sg2)
-	= case is_sub_sgn sg2 sg1 of
-	      SOME i
-		  -> TH (shift_trm share_map i tm) sg1
-		     where
-	      	     share_map = get_share_map sg1
+        = case is_sub_sgn sg2 sg1 of
+              SOME i
+                  -> TH (shift_trm share_map i tm) sg1
+                     where
+                     share_map = get_share_map sg1
 
-	      NONE -> TH_Err "Weaken error"
+              NONE -> TH_Err "Weaken error"
 weaken _ _ = error "weaken: unexpected arguments"
 
 
@@ -1078,7 +1078,7 @@ weaken _ _ = error "weaken: unexpected arguments"
 
 
 set_Thm_att (TH tm sg) iL att
-	= TH (set_trm_att tm iL att) sg
+        = TH (set_trm_att tm iL att) sg
 set_Thm_att _ _ _ = error "set_Thm_att: unexpected arguments"
 
 
@@ -1086,7 +1086,7 @@ set_Thm_att _ _ _ = error "set_Thm_att: unexpected arguments"
 
 
 get_Thm_att (TH tm _) iL
-	= get_trm_att tm iL
+        = get_trm_att tm iL
 get_Thm_att _ _ = error "get_Thm_att: unexpected arguments"
 
 
@@ -1317,34 +1317,34 @@ write_obj magic_str type_str obj file
 -}
 
 eq_Trm (TM tm1 _ sg1 ) (TM tm2 _ sg2 )
-	= eq_trm tm1 tm2 && eq_sgn sg1 sg2
+        = eq_trm tm1 tm2 && eq_sgn sg1 sg2
 eq_Trm _ _ = error "eq_Trm: unexpected arguments"
 
 eq_Sgn (SG sg1) (SG sg2)
-	= eq_sgn sg1 sg2
+        = eq_sgn sg1 sg2
 eq_Sgn _ _ = error "eq_Sgn: unexpected arguments"
 
 eq_Dec (DC dc1 sg1 ) (DC dc2 sg2 )
-	= eq_dec dc1 dc2 && eq_sgn sg1 sg2
+        = eq_dec dc1 dc2 && eq_sgn sg1 sg2
 eq_Dec _ _ = error "eq_Dec: unexpected arguments"
 
 eq_Thm (TH tm1 sg1) (TH tm2 sg2)
-	= eq_trm tm1 tm2 && eq_sgn sg1 sg2
+        = eq_trm tm1 tm2 && eq_sgn sg1 sg2
 eq_Thm _ _ = error "eq_Thm: unexpected arguments"
 
 typ_of_Trm (TM _ tm sg)
-	= TM tm ( typ_of_trm sg tm ) sg
+        = TM tm ( typ_of_trm sg tm ) sg
 typ_of_Trm _ = error "typ_of_Trm: unexpected argument"
 
 typ_of_Dec ( DC dc sg )
-	= TM tm1 tm2 sg
-	  where
-	  tm1 = typ_of_dec dc
-	  tm2 = typ_of_trm sg tm1
+        = TM tm1 tm2 sg
+          where
+          tm1 = typ_of_dec dc
+          tm2 = typ_of_trm sg tm1
 typ_of_Dec _ = error "typ_of_Dec: unexpected argument"
 
 typ_of_Thm ( TH tm sg )
-	= TM tm ( Constant Bool' [] [] ) sg
+        = TM tm ( Constant Bool' [] [] ) sg
 typ_of_Thm _ = error "typ_of_Thm: unexpected argument"
 
 
@@ -1353,12 +1353,12 @@ typ_of_Thm _ = error "typ_of_Thm: unexpected argument"
 
 
 shift_Trm i (SG sg1) (TM tm1 tm2 sg2)
-	= if eq_sgn sg2 sg3
-		then TM (shift_trm sm i tm1) (shift_trm sm i tm2) sg1
-	        else TM_Err "shift_Trm: signatures unequal"
-	  where
-	  sg3 = nth_sgn i sg1
-	  sm  = get_share_map sg2
+        = if eq_sgn sg2 sg3
+                then TM (shift_trm sm i tm1) (shift_trm sm i tm2) sg1
+                else TM_Err "shift_Trm: signatures unequal"
+          where
+          sg3 = nth_sgn i sg1
+          sm  = get_share_map sg2
 shift_Trm _ _ _ = error "shift_Trm: unexpected arguments"
 
 
@@ -1369,9 +1369,9 @@ shift_Trm _ _ _ = error "shift_Trm: unexpected arguments"
 
 
 subst_Trm (TM tm1 tm2 (Extend dc sg1 _)) (TM tm3 tm4 sg2)
-	= if eq_sgn sg1 sg2 && eq_trm (typ_of_dec dc) tm4
-		then TM (subst_trm dc tm1 tm2) (subst_trm dc tm2 tm3) sg1
-	        else TM_Err "subst_Trm: signatures unequal or type of dc unequal to type of second argument"
+        = if eq_sgn sg1 sg2 && eq_trm (typ_of_dec dc) tm4
+                then TM (subst_trm dc tm1 tm2) (subst_trm dc tm2 tm3) sg1
+                else TM_Err "subst_Trm: signatures unequal or type of dc unequal to type of second argument"
 
 subst_Trm _ _ = TM_Err "subst_Trm: Invalid arguments"
 

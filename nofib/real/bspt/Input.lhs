@@ -8,8 +8,8 @@ import Params
 operationsBatch :: Operations
 -- Using more points makes the benchmark unstable wrt. GC.
 operationsBatch = [(Polygon,temp0++temp1++temp2++temp3++temp4++temp5++[]),
-	(Quit,[])
-	]
+        (Quit,[])
+        ]
 
 temp0 = [Pt 430 223,Pt 444 221,Pt 450 227,Pt 462 243,Pt 462 255,Pt 460 265,Pt 432 279,Pt 380 279,Pt 358 263,Pt 340 207]
 

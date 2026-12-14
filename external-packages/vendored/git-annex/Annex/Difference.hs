@@ -8,8 +8,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 module Annex.Difference (
-	module Types.Difference,
-	setDifferences,
+        module Types.Difference,
+        setDifferences,
 ) where
 
 import Data.String (fromString)
@@ -37,31 +37,31 @@ import qualified Data.Map as M
 -- time the repository is being initialized.
 setDifferences :: Annex ()
 setDifferences = do
-	u <- getUUID
-	otherds <- allDifferences <$> recordedDifferences
-	ds <- mappend otherds . annexDifferences <$> Annex.getGitConfig
-	when (ds /= mempty) $ do
-		ds' <- ifM (isJust <$> getVersion)
-			( do
-				oldds <- recordedDifferencesFor u
-				when (ds /= oldds) $
-					warning "Cannot change tunable parameters in already initialized repository."
-				return oldds
-			, if otherds == mempty
-				then ifM (any (/= u) . M.keys <$> uuidDescMap)
-					( do
-						warning "Cannot change tunable parameters in a clone of an existing repository."
-						return mempty
-					, return ds
-					)
-				else if otherds /= ds
-					then do
-						warning "The specified tunable parameters differ from values being used in other clones of this repository."
-						return otherds
-					else return ds
-			)
-		forM_ (listDifferences ds') $ \d ->
-			case differenceConfigKey d of
-				Nothing -> noop
-				Just ck -> setConfig ck (differenceConfigVal d)
-		recordDifferences ds' u
+        u <- getUUID
+        otherds <- allDifferences <$> recordedDifferences
+        ds <- mappend otherds . annexDifferences <$> Annex.getGitConfig
+        when (ds /= mempty) $ do
+                ds' <- ifM (isJust <$> getVersion)
+                        ( do
+                                oldds <- recordedDifferencesFor u
+                                when (ds /= oldds) $
+                                        warning "Cannot change tunable parameters in already initialized repository."
+                                return oldds
+                        , if otherds == mempty
+                                then ifM (any (/= u) . M.keys <$> uuidDescMap)
+                                        ( do
+                                                warning "Cannot change tunable parameters in a clone of an existing repository."
+                                                return mempty
+                                        , return ds
+                                        )
+                                else if otherds /= ds
+                                        then do
+                                                warning "The specified tunable parameters differ from values being used in other clones of this repository."
+                                                return otherds
+                                        else return ds
+                        )
+                forM_ (listDifferences ds') $ \d ->
+                        case differenceConfigKey d of
+                                Nothing -> noop
+                                Just ck -> setConfig ck (differenceConfigVal d)
+                recordDifferences ds' u

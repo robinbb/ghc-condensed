@@ -21,16 +21,16 @@ import Remote.External.Types
 
 remote :: RemoteType
 remote = specialRemoteType $ RemoteType
-	{ typename = "rclone"
-	, enumerate = const (findSpecialRemotes "rclone")
-	, generate = External.gen remote p
-	, configParser = External.remoteConfigParser p
-	, setup = External.externalSetup p setgitconfig 
-	, exportSupported = External.checkSupportedWith p External.checkExportSupported
-	, importSupported = External.checkSupportedWith p External.checkImportSupported
-	, exportImportSupported = exportImportUnsupported
-	, thirdPartyPopulated = False
-	}
+        { typename = "rclone"
+        , enumerate = const (findSpecialRemotes "rclone")
+        , generate = External.gen remote p
+        , configParser = External.remoteConfigParser p
+        , setup = External.externalSetup p setgitconfig 
+        , exportSupported = External.checkSupportedWith p External.checkExportSupported
+        , importSupported = External.checkSupportedWith p External.checkImportSupported
+        , exportImportSupported = exportImportUnsupported
+        , thirdPartyPopulated = False
+        }
   where
-	p = Just $ ExternalCommand "rclone" [Param "gitannex"]
-	setgitconfig = Just ("rclone", "true")
+        p = Just $ ExternalCommand "rclone" [Param "gitannex"]
+        setgitconfig = Just ("rclone", "true")

@@ -6,10 +6,10 @@
  -}
 
 module Git.CheckIgnore (
-	CheckIgnoreHandle,
-	checkIgnoreStart,
-	checkIgnoreStop,
-	checkIgnored
+        CheckIgnoreHandle,
+        checkIgnoreStart,
+        checkIgnoreStop,
+        checkIgnored
 ) where
 
 import Prelude (fromInteger)
@@ -41,16 +41,16 @@ type CheckIgnoreHandle = CoProcess.CoProcessHandle
 checkIgnoreStart :: Repo -> IO CheckIgnoreHandle
 checkIgnoreStart repo = gitCoProcessStart True params repo'
   where
-	params =
-		[ Param "check-ignore" 
-		, Param "-z"
-		, Param "--stdin"
-		, Param "--verbose"
-		, Param "--non-matching"
-		]
-	repo' = repo { gitGlobalOpts = filter (not . pathspecs) (gitGlobalOpts repo) }
-	pathspecs (Param "--literal-pathspecs") = True
-	pathspecs _ = False
+        params =
+                [ Param "check-ignore" 
+                , Param "-z"
+                , Param "--stdin"
+                , Param "--verbose"
+                , Param "--non-matching"
+                ]
+        repo' = repo { gitGlobalOpts = filter (not . pathspecs) (gitGlobalOpts repo) }
+        pathspecs (Param "--literal-pathspecs") = True
+        pathspecs _ = False
 
 {- For some reason, check-ignore --batch always exits nonzero, 
  - so ignore any error. -}
@@ -61,17 +61,17 @@ checkIgnoreStop = void . tryIO . CoProcess.stop
 checkIgnored :: CheckIgnoreHandle -> OsPath -> IO Bool
 checkIgnored h file = CoProcess.query h send (receive "")
   where
-	send to = do
-		B.hPutStr to $ fromOsPath file `B.snoc` 0
-		hFlush to
-	receive c from = do
-		s <- hGetSomeString from 1024
-		if null s
-			then eofError
-			else do
-				let v = c ++ s
-				maybe (receive v from) return (parse v)
-	parse s = case segment (== '\0') s of
-		(_source:_line:pattern:_pathname:_eol:[]) -> Just $ not $ null pattern
-		_ -> Nothing
-	eofError = ioError $ mkIOError userErrorType "git check-ignore EOF" Nothing Nothing
+        send to = do
+                B.hPutStr to $ fromOsPath file `B.snoc` 0
+                hFlush to
+        receive c from = do
+                s <- hGetSomeString from 1024
+                if null s
+                        then eofError
+                        else do
+                                let v = c ++ s
+                                maybe (receive v from) return (parse v)
+        parse s = case segment (== '\0') s of
+                (_source:_line:pattern:_pathname:_eol:[]) -> Just $ not $ null pattern
+                _ -> Nothing
+        eofError = ioError $ mkIOError userErrorType "git check-ignore EOF" Nothing Nothing

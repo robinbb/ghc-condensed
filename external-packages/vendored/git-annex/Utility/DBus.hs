@@ -8,11 +8,11 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 module Utility.DBus (
-	ServiceName,
-	listServiceNames,
-	callDBus,
-	runClient,
-	persistentClient,
+        ServiceName,
+        listServiceNames,
+        callDBus,
+        runClient,
+        persistentClient,
 ) where
 
 import Control.Monad ((>>=))
@@ -37,15 +37,15 @@ type ServiceName = String
 
 listServiceNames :: Client -> IO [ServiceName]
 listServiceNames client = do
-	reply <- callDBus client "ListNames" []
-	return $ fromMaybe [] $ fromVariant =<< headMaybe (methodReturnBody reply)
+        reply <- callDBus client "ListNames" []
+        return $ fromMaybe [] $ fromVariant =<< headMaybe (methodReturnBody reply)
 
 callDBus :: Client -> MemberName -> [Variant] -> IO MethodReturn
 callDBus client name params = call_ client $
-	(methodCall "/org/freedesktop/DBus" "org.freedesktop.DBus" name)
-		{ methodCallDestination = Just "org.freedesktop.DBus"
-		, methodCallBody = params
-		}
+        (methodCall "/org/freedesktop/DBus" "org.freedesktop.DBus" name)
+                { methodCallDestination = Just "org.freedesktop.DBus"
+                , methodCallBody = params
+                }
 
 {- Connects to the bus, and runs the client action.
  - 
@@ -56,27 +56,27 @@ callDBus client name params = call_ client $
  - runClient re-run as needed. -}
 runClient :: IO (Maybe Address) -> (Client -> IO ()) -> IO ()
 runClient getaddr clientaction = do
-	env <- getaddr
-	case env of
-		Nothing -> throwIO (clientError "runClient: unable to determine DBUS address")
-		Just addr -> do
-			{- The clientaction will set up listeners, which
+        env <- getaddr
+        case env of
+                Nothing -> throwIO (clientError "runClient: unable to determine DBUS address")
+                Just addr -> do
+                        {- The clientaction will set up listeners, which
 			 - run in a different thread. We block while
 			 - they're running, until our threadrunner catches
 			 - a ClientError, which it will put into the MVar
 			 - to be rethrown here. -}
-			mv <- newEmptyMVar
-			let tr = threadrunner (putMVar mv)
-			let opts = defaultClientOptions { clientThreadRunner = tr }
-			client <- connectWith opts addr
-			clientaction client
-			e <- takeMVar mv
-			disconnect client
-			throw e
+                        mv <- newEmptyMVar
+                        let tr = threadrunner (putMVar mv)
+                        let opts = defaultClientOptions { clientThreadRunner = tr }
+                        client <- connectWith opts addr
+                        clientaction client
+                        e <- takeMVar mv
+                        disconnect client
+                        throw e
   where
-	threadrunner storeerr io = loop
-	  where
-		loop = catchClientError (io >> loop) storeerr
+        threadrunner storeerr io = loop
+          where
+                loop = catchClientError (io >> loop) storeerr
 
 {- Connects to the bus, and runs the client action.
  -
@@ -86,15 +86,15 @@ runClient getaddr clientaction = do
  -}
 persistentClient :: IO (Maybe Address) -> v -> (SomeException -> v -> IO v) -> (Client -> IO ()) -> IO ()
 persistentClient getaddr v onretry clientaction =
-	{- runClient can fail with not just ClientError, but also other
+        {- runClient can fail with not just ClientError, but also other
 	 - things, if dbus is not running. Let async exceptions through. -}
-	runClient getaddr clientaction `catchNonAsync` retry
+        runClient getaddr clientaction `catchNonAsync` retry
   where
-	retry e = do
-		v' <- onretry e v
-		persistentClient getaddr v' onretry clientaction
+        retry e = do
+                v' <- onretry e v
+                persistentClient getaddr v' onretry clientaction
 
 {- Catches only ClientError -}
 catchClientError :: IO () -> (ClientError -> IO ()) -> IO ()
 catchClientError io handler =
-	either handler return =<< (E.try io :: IO (Either ClientError ()))
+        either handler return =<< (E.try io :: IO (Either ClientError ()))

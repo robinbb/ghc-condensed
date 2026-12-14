@@ -7,8 +7,8 @@ test('T14794f', normal, compile_fail, [''])
 
 test('T9178', [], multimod_compile, ['T9178', '-Wall'])
 
-# T9230.hs contains a tab character. Test that -Wtabs is enabled by default.
-test('T9230', normal, compile, [''])
+# T9230.hs contains a tab character, an error with no flag; shown with a caret.
+test('T9230', normal, compile_fail, ['-fdiagnostics-show-caret'])
 
 test('T10908', normal, compile, [''])
 test('T10930', normal, compile, [''])

@@ -6,12 +6,11 @@
  -}
 
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.UserInfo (
-	myHomeDir,
-	myUserName,
-	myUserGecos,
+        myHomeDir,
+        myUserName,
+        myUserGecos,
 ) where
 
 import Data.List ((++))
@@ -38,18 +37,18 @@ import System.Posix.User.ByteString (UserEntry)
 myHomeDir :: IO FilePath
 myHomeDir = either giveup return =<<
 #ifndef mingw32_HOST_OS
-	myVal ["HOME"] homeDirectory
+        myVal ["HOME"] homeDirectory
 #else
-	myVal ["USERPROFILE", "HOME"] -- HOME is used in Cygwin
+        myVal ["USERPROFILE", "HOME"] -- HOME is used in Cygwin
 #endif
 
 {- Current user's user name. -}
 myUserName :: IO (Either String String)
 myUserName =
 #ifndef mingw32_HOST_OS
-	myVal ["USER", "LOGNAME"] userName
+        myVal ["USER", "LOGNAME"] userName
 #else
-	myVal ["USERNAME", "USER", "LOGNAME"]
+        myVal ["USERNAME", "USER", "LOGNAME"]
 #endif
 
 myUserGecos :: IO (Maybe String)
@@ -64,16 +63,16 @@ myUserGecos = eitherToMaybe <$> myVal [] userGecos
 myVal :: [String] -> (UserEntry -> String) -> IO (Either String String)
 myVal envvars extract = go envvars
   where
-	go [] = either (const $ envnotset) (Right . extract) <$> get
-	go (v:vs) = maybe (go vs) (return . Right) =<< getEnv v
-	-- This may throw an exception if the system doesn't have a
-	-- passwd file etc; don't let it crash.
-	get = tryNonAsync $ getUserEntryForID =<< getEffectiveUserID
+        go [] = either (const $ envnotset) (Right . extract) <$> get
+        go (v:vs) = maybe (go vs) (return . Right) =<< getEnv v
+        -- This may throw an exception if the system doesn't have a
+        -- passwd file etc; don't let it crash.
+        get = tryNonAsync $ getUserEntryForID =<< getEffectiveUserID
 #else
 myVal :: [String] -> IO (Either String String)
 myVal envvars = go envvars
   where
-	go [] = return envnotset
-	go (v:vs) = maybe (go vs) (return . Right) =<< getEnv v
+        go [] = return envnotset
+        go (v:vs) = maybe (go vs) (return . Right) =<< getEnv v
 #endif
-	envnotset = Left ("environment not set: " ++ show envvars)
+        envnotset = Left ("environment not set: " ++ show envvars)

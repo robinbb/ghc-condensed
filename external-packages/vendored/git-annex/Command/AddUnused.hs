@@ -23,9 +23,9 @@ import Command.Unused (withUnusedMaps, UnusedMaps(..), startUnused)
 
 cmd :: Command
 cmd = withAnnexOptions [jsonOptions] $
-	command "addunused" SectionMaintenance 
-		"add back unused files"
-		(paramRepeating paramNumRange) (withParams seek)
+        command "addunused" SectionMaintenance 
+                "add back unused files"
+                (paramRepeating paramNumRange) (withParams seek)
 
 seek :: CmdParams -> CommandSeek
 seek = withUnusedMaps start
@@ -33,18 +33,18 @@ seek = withUnusedMaps start
 start :: UnusedMaps -> Int -> CommandStart
 start = startUnused go (other "bad") (other "tmp")
   where
-	go n key = do
-		let file = literalOsPath "unused." <> keyFile key
-		starting "addunused"
-			(ActionItemTreeFile file)
-			(SeekInput [show n]) $
-			next $ do
-				logStatus NoLiveUpdate key InfoPresent
-				addSymlink file key Nothing
-				return True
+        go n key = do
+                let file = literalOsPath "unused." <> keyFile key
+                starting "addunused"
+                        (ActionItemTreeFile file)
+                        (SeekInput [show n]) $
+                        next $ do
+                                logStatus NoLiveUpdate key InfoPresent
+                                addSymlink file key Nothing
+                                return True
 
-	{- The content is not in the annex, but in another directory, and
+        {- The content is not in the annex, but in another directory, and
 	 - it seems better to error out, rather than moving bad/tmp content
 	 - into the annex. -}
-	other n _ _ = giveup $ "cannot addunused " ++ n ++ "content"
+        other n _ _ = giveup $ "cannot addunused " ++ n ++ "content"
 

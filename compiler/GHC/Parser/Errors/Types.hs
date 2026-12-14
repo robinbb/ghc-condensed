@@ -80,8 +80,9 @@ data PsMessage
    -}
    | PsWarnBidirectionalFormatChars (NonEmpty (PsLoc, Char, String))
 
-   {-| PsWarnTab is a warning (controlled by the -Wwarn-tabs flag) that occurs
-       when tabulations (tabs) are found within a file.
+   {-| PsWarnTab is an error with no flag (the former -Wtabs warning) that
+       occurs when tabulations (tabs) are found in the code of a file; the
+       lexer counts them and reports the first.
 
        Test case(s): parser/should_fail/T12610
                      parser/should_compile/T9723b

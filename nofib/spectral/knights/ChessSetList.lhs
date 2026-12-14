@@ -10,17 +10,17 @@ abstracts data type specific operations used in the Heuristic part of the tour.
 
 \begin{code}
 module ChessSetList(Tile,
-		    ChessSet,
-		    createBoard,
-		    sizeBoard,
-		    addPiece,
-		    deleteFirst,
-		    noPieces,
-		    positionPiece,
-		    lastPiece,
-		    firstPiece,
-		    pieceAtTile,
-		    isSquareFree
+                    ChessSet,
+                    createBoard,
+                    sizeBoard,
+                    addPiece,
+                    deleteFirst,
+                    noPieces,
+                    positionPiece,
+                    lastPiece,
+                    firstPiece,
+                    pieceAtTile,
+                    isSquareFree
 ) where
 \end{code}
 
@@ -70,14 +70,14 @@ instance Eq ChessSet where
     _ == _ = True
 
 instance Ord ChessSet where
-    _ <= _ = True			
+    _ <= _ = True                       
 
 instance Show ChessSet where
    showsPrec _ (Board sze n _ ts)
       = showString (printBoard sze sortedTrail 1)
         where
-	   sortedTrail = quickSort
-			    (assignMoveNo ts sze n)
+           sortedTrail = quickSort
+                            (assignMoveNo ts sze n)
 \end{code}
 
 
@@ -104,8 +104,8 @@ depending on the representation ensures the remaining trail is valid
 \begin{code}
 deleteFirst::ChessSet -> ChessSet
 deleteFirst (Board s n _ ts) = Board s (n-1) (maybe (error "last: empty list") NE.last (NE.nonEmpty ts')) ts'
-			       where
-			           ts' = maybe (error "init: empty list") NE.init (NE.nonEmpty ts)
+                               where
+                                   ts' = maybe (error "init: empty list") NE.init (NE.nonEmpty ts)
 
 
 positionPiece::Int -> ChessSet -> Tile
@@ -122,10 +122,10 @@ pieceAtTile::Tile -> ChessSet -> Int
 pieceAtTile x (Board _ _ _ ts)
    = find x ts
      where
-	find _ [] = error "Tile not used"
-	find x (y:xs)
-	   | x == y    = 1 + length xs
-	   | otherwise = find x xs
+        find _ [] = error "Tile not used"
+        find x (y:xs)
+           | x == y    = 1 + length xs
+           | otherwise = find x xs
 
 isSquareFree::Tile -> ChessSet -> Bool
 isSquareFree x (Board _ _ _ ts) = x `notElem` ts
@@ -156,8 +156,8 @@ printBoard s trail@((i,j):xs) n
 printBoard _ _ _ = error "printBoard: unexpected arguments"
 
 spaces s y = take ((logTen s) - (logTen y) + 1) [' ',' '..]
-	     where
-	        logTen 0 = 0
-		logTen x = 1+ logTen (x `div` 10)
+             where
+                logTen 0 = 0
+                logTen x = 1+ logTen (x `div` 10)
 
 \end{code}

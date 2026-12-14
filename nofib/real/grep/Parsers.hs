@@ -37,7 +37,7 @@ succeed value tokens = [(value, tokens)]
 satisfy :: (alpha -> Bool) -> Parser alpha alpha
 satisfy _ [] = []
 satisfy p (token:tokens) | p token = succeed token tokens
-			 | otherwise = []
+                         | otherwise = []
 
 -- the parser
 --	literal word
@@ -52,21 +52,21 @@ literal token = satisfy (== token)
 
 thn :: Parser alpha beta -> Parser alpha gamma -> Parser alpha (beta, gamma)
 thn p1 p2 =
-	concat
-	. map (\ (v1, tokens1) -> map (\ (v2, tokens2) -> ((v1,v2), tokens2)) (p2 tokens1))
-	. p1
+        concat
+        . map (\ (v1, tokens1) -> map (\ (v2, tokens2) -> ((v1,v2), tokens2)) (p2 tokens1))
+        . p1
 
 thnx :: Parser alpha beta -> Parser alpha gamma -> Parser alpha beta
 thnx p1 p2 =
-	concat
-	. map (\ (v1, tokens1) -> map (\ (_, tokens2) -> (v1, tokens2)) (p2 tokens1))
-	. p1
+        concat
+        . map (\ (v1, tokens1) -> map (\ (_, tokens2) -> (v1, tokens2)) (p2 tokens1))
+        . p1
 
 xthn :: Parser alpha beta -> Parser alpha gamma -> Parser alpha gamma
 xthn p1 p2 =
-	concat
-	. map (\ (_, tokens1) -> map (\ (v2, tokens2) -> (v2, tokens2)) (p2 tokens1))
-	. p1
+        concat
+        . map (\ (_, tokens1) -> map (\ (v2, tokens2) -> (v2, tokens2)) (p2 tokens1))
+        . p1
 
 
 -- if p1 and p2 are parsers accepting L1 and L2 then

@@ -8,62 +8,62 @@
 {-# LANGUAGE BangPatterns, PackageImports, CPP #-}
 
 module Utility.Hash.Crypton (
-	sha1,
-	sha1_hasher,
-	sha1s,
-	sha2_224,
-	sha2_224_hasher,
-	sha2_256,
-	sha2_256_hasher,
-	sha2_384,
-	sha2_384_hasher,
-	sha2_512,
-	sha2_512_hasher,
-	sha3_224,
-	sha3_224_hasher,
-	sha3_256,
-	sha3_256_hasher,
-	sha3_384,
-	sha3_384_hasher,
-	sha3_512,
-	sha3_512_hasher,
-	skein256,
-	skein256_hasher,
-	skein512,
-	skein512_hasher,
-	blake2s_160,
-	blake2s_160_hasher,
-	blake2s_224,
-	blake2s_224_hasher,
-	blake2s_256,
-	blake2s_256_hasher,
-	blake2sp_224,
-	blake2sp_224_hasher,
-	blake2sp_256,
-	blake2sp_256_hasher,
-	blake2b_160,
-	blake2b_160_hasher,
-	blake2b_224,
-	blake2b_224_hasher,
-	blake2b_256,
-	blake2b_256_hasher,
-	blake2b_384,
-	blake2b_384_hasher,
-	blake2b_512,
-	blake2b_512_hasher,
-	blake2bp_512,
-	blake2bp_512_hasher,
-	md5,
-	md5_hasher,
-	md5s,
-	hashUpdate,
-	hashFinalize,
-	Digest,
-	HashAlgorithm,
-	Context,
-	mkIncrementalHasher,
-	mkIncrementalVerifier,
-	hashDigest,
+        sha1,
+        sha1_hasher,
+        sha1s,
+        sha2_224,
+        sha2_224_hasher,
+        sha2_256,
+        sha2_256_hasher,
+        sha2_384,
+        sha2_384_hasher,
+        sha2_512,
+        sha2_512_hasher,
+        sha3_224,
+        sha3_224_hasher,
+        sha3_256,
+        sha3_256_hasher,
+        sha3_384,
+        sha3_384_hasher,
+        sha3_512,
+        sha3_512_hasher,
+        skein256,
+        skein256_hasher,
+        skein512,
+        skein512_hasher,
+        blake2s_160,
+        blake2s_160_hasher,
+        blake2s_224,
+        blake2s_224_hasher,
+        blake2s_256,
+        blake2s_256_hasher,
+        blake2sp_224,
+        blake2sp_224_hasher,
+        blake2sp_256,
+        blake2sp_256_hasher,
+        blake2b_160,
+        blake2b_160_hasher,
+        blake2b_224,
+        blake2b_224_hasher,
+        blake2b_256,
+        blake2b_256_hasher,
+        blake2b_384,
+        blake2b_384_hasher,
+        blake2b_512,
+        blake2b_512_hasher,
+        blake2bp_512,
+        blake2bp_512_hasher,
+        md5,
+        md5_hasher,
+        md5s,
+        hashUpdate,
+        hashFinalize,
+        Digest,
+        HashAlgorithm,
+        Context,
+        mkIncrementalHasher,
+        mkIncrementalVerifier,
+        hashDigest,
 ) where
 
 import Prelude (fromInteger)
@@ -240,22 +240,22 @@ hashDigest = HashDigest . BA.convert
 
 mkIncrementalHasher :: HashAlgorithm h => Context h -> IO IncrementalHasher
 mkIncrementalHasher ctx = do
-	v <- newIORef (Just (ctx, 0))
-	return $ IncrementalHasher
-		{ updateIncrementalHasher = \b ->
-			modifyIORef' v $ \case
-				(Just (ctx', n)) -> 
-					let !ctx'' = hashUpdate ctx' b
-					    !n' = n + fromIntegral (S.length b)
-					in (Just (ctx'', n'))
-				Nothing -> Nothing
-		, finalizeIncrementalHasher =
-			readIORef v >>= \case
-				(Just (ctx', _)) -> return $ Just $
-					hashDigest $ hashFinalize ctx'
-				Nothing -> return Nothing
-		, unableIncrementalHasher = writeIORef v Nothing
-		, positionIncrementalHasher = readIORef v >>= \case
-			Just (_, n) -> return (Just n)
-			Nothing -> return Nothing
-		}
+        v <- newIORef (Just (ctx, 0))
+        return $ IncrementalHasher
+                { updateIncrementalHasher = \b ->
+                        modifyIORef' v $ \case
+                                (Just (ctx', n)) -> 
+                                        let !ctx'' = hashUpdate ctx' b
+                                            !n' = n + fromIntegral (S.length b)
+                                        in (Just (ctx'', n'))
+                                Nothing -> Nothing
+                , finalizeIncrementalHasher =
+                        readIORef v >>= \case
+                                (Just (ctx', _)) -> return $ Just $
+                                        hashDigest $ hashFinalize ctx'
+                                Nothing -> return Nothing
+                , unableIncrementalHasher = writeIORef v Nothing
+                , positionIncrementalHasher = readIORef v >>= \case
+                        Just (_, n) -> return (Just n)
+                        Nothing -> return Nothing
+                }

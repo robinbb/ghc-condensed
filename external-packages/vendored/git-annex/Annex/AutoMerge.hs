@@ -8,11 +8,11 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 module Annex.AutoMerge
-	( autoMergeFrom
-	, autoMergeFrom'
-	, resolveMerge
-	, commitResolvedMerge
-	) where
+        ( autoMergeFrom
+        , autoMergeFrom'
+        , resolveMerge
+        , commitResolvedMerge
+        ) where
 
 import Data.String (fromString)
 import Prelude (fromInteger)
@@ -57,47 +57,47 @@ import System.PosixCompat.Files (isSymbolicLink)
  -}
 autoMergeFrom :: Git.Ref -> Maybe Git.Ref -> [Git.Merge.MergeConfig] -> Git.Branch.CommitMode -> Bool -> Annex Bool
 autoMergeFrom branch currbranch mergeconfig commitmode canresolvemerge =
-	autoMergeFrom' branch currbranch mergeconfig commitmode canresolvemerge resolvemerge
+        autoMergeFrom' branch currbranch mergeconfig commitmode canresolvemerge resolvemerge
   where
-	resolvemerge old
-		| canresolvemerge = resolveMerge old branch False
-		| otherwise = return False 
+        resolvemerge old
+                | canresolvemerge = resolveMerge old branch False
+                | otherwise = return False 
 
 autoMergeFrom' :: Git.Ref -> Maybe Git.Ref -> [Git.Merge.MergeConfig] -> Git.Branch.CommitMode -> Bool -> (Maybe Git.Ref -> Annex Bool) -> Annex Bool
 autoMergeFrom' branch currbranch mergeconfig commitmode willresolvemerge toresolvemerge = do
-	showOutput
-	case currbranch of
-		Nothing -> go Nothing
-		Just b -> go =<< inRepo (Git.Ref.sha b)
+        showOutput
+        case currbranch of
+                Nothing -> go Nothing
+                Just b -> go =<< inRepo (Git.Ref.sha b)
   where
-	go old = do
-			-- merge.directoryRenames=conflict plus automatic
-			-- merge conflict resolution results in files in a
-			-- "renamed" directory getting variant names,
-			-- so is not a great combination. If the user has
-			-- explicitly set it, use it, but otherwise when
-			-- merge conflicts will be resolved, override
-			-- to merge.directoryRenames=false.
-			overridedirectoryrenames <- if willresolvemerge
-				then isNothing . mergeDirectoryRenames
-					<$> Annex.getGitConfig
-				else pure False
-			let f r 
-				| overridedirectoryrenames = r
-					{ Git.gitGlobalOpts = 
-						Param "-c"
-						: Param "merge.directoryRenames=false" 
-						: Git.gitGlobalOpts r
-					}
-				| otherwise = r
-			r <- inRepo (Git.Merge.merge branch mergeconfig commitmode . f)
-				<||> (toresolvemerge old <&&> commitResolvedMerge commitmode)
-			-- Merging can cause new associated files to appear
-			-- and the smudge filter will add them to the database.
-			-- To ensure that this process sees those changes,
-			-- close the database if it was open.
-			Database.Keys.closeDb
-			return r
+        go old = do
+                        -- merge.directoryRenames=conflict plus automatic
+                        -- merge conflict resolution results in files in a
+                        -- "renamed" directory getting variant names,
+                        -- so is not a great combination. If the user has
+                        -- explicitly set it, use it, but otherwise when
+                        -- merge conflicts will be resolved, override
+                        -- to merge.directoryRenames=false.
+                        overridedirectoryrenames <- if willresolvemerge
+                                then isNothing . mergeDirectoryRenames
+                                        <$> Annex.getGitConfig
+                                else pure False
+                        let f r 
+                                | overridedirectoryrenames = r
+                                        { Git.gitGlobalOpts = 
+                                                Param "-c"
+                                                : Param "merge.directoryRenames=false" 
+                                                : Git.gitGlobalOpts r
+                                        }
+                                | otherwise = r
+                        r <- inRepo (Git.Merge.merge branch mergeconfig commitmode . f)
+                                <||> (toresolvemerge old <&&> commitResolvedMerge commitmode)
+                        -- Merging can cause new associated files to appear
+                        -- and the smudge filter will add them to the database.
+                        -- To ensure that this process sees those changes,
+                        -- close the database if it was open.
+                        Database.Keys.closeDb
+                        return r
 
 {- Resolves a conflicted merge. It's important that any conflicts be
  - resolved in a way that itself avoids later merge conflicts, since
@@ -140,184 +140,184 @@ autoMergeFrom' branch currbranch mergeconfig commitmode willresolvemerge toresol
  -}
 resolveMerge :: Maybe Git.Ref -> Git.Ref -> Bool -> Annex Bool
 resolveMerge us them inoverlay = do
-	top <- if inoverlay
-		then pure (literalOsPath ".")
-		else fromRepo Git.repoPath
-	(fs, cleanup) <- inRepo (LsFiles.unmerged [top])
-	srcmap <- if inoverlay
-		then pure M.empty
-		else inodeMap $ pure (concatMap getunmergedfiles fs, return True)
-	(mergedks, mergedfs) <- unzip <$> mapM (resolveMerge' srcmap us them inoverlay) fs
-	let mergedks' = concat mergedks
-	let mergedfs' = catMaybes mergedfs
-	let merged = not (null mergedfs')
-	void $ liftIO cleanup
+        top <- if inoverlay
+                then pure (literalOsPath ".")
+                else fromRepo Git.repoPath
+        (fs, cleanup) <- inRepo (LsFiles.unmerged [top])
+        srcmap <- if inoverlay
+                then pure M.empty
+                else inodeMap $ pure (concatMap getunmergedfiles fs, return True)
+        (mergedks, mergedfs) <- unzip <$> mapM (resolveMerge' srcmap us them inoverlay) fs
+        let mergedks' = concat mergedks
+        let mergedfs' = catMaybes mergedfs
+        let merged = not (null mergedfs')
+        void $ liftIO cleanup
 
-	unless inoverlay $ do
-		(deleted, cleanup2) <- inRepo (LsFiles.deleted [] [top])
-		unless (null deleted) $
-			Annex.Queue.addCommand [] "rm"
-				[Param "--quiet", Param "-f", Param "--"]
-				(map fromOsPath deleted)
-		void $ liftIO cleanup2
+        unless inoverlay $ do
+                (deleted, cleanup2) <- inRepo (LsFiles.deleted [] [top])
+                unless (null deleted) $
+                        Annex.Queue.addCommand [] "rm"
+                                [Param "--quiet", Param "-f", Param "--"]
+                                (map fromOsPath deleted)
+                void $ liftIO cleanup2
 
-	when merged $ do
-		Annex.Queue.flush
-		unless inoverlay $ do
-			unstagedmap <- inodeMap $ inRepo $
-				LsFiles.notInRepo [] False [top]
-			cleanConflictCruft mergedks' mergedfs' unstagedmap
-		showLongNote "Merge conflict was automatically resolved; you may want to examine the result."
-	return merged
+        when merged $ do
+                Annex.Queue.flush
+                unless inoverlay $ do
+                        unstagedmap <- inodeMap $ inRepo $
+                                LsFiles.notInRepo [] False [top]
+                        cleanConflictCruft mergedks' mergedfs' unstagedmap
+                showLongNote "Merge conflict was automatically resolved; you may want to examine the result."
+        return merged
   where
-	getunmergedfiles u = catMaybes
-		[ Just (LsFiles.unmergedFile u)
-		, LsFiles.unmergedSiblingFile u
-		]
+        getunmergedfiles u = catMaybes
+                [ Just (LsFiles.unmergedFile u)
+                , LsFiles.unmergedSiblingFile u
+                ]
 
 resolveMerge' :: InodeMap -> Maybe Git.Ref -> Git.Ref -> Bool -> LsFiles.Unmerged -> Annex ([Key], Maybe OsPath)
 resolveMerge' _ Nothing _ _ _ = return ([], Nothing)
 resolveMerge' unstagedmap (Just us) them inoverlay u = do
-	kus <- getkey LsFiles.valUs
-	kthem <- getkey LsFiles.valThem
-	case (kus, kthem) of
-		-- Both sides of conflict are annexed files
-		(Just keyUs, Just keyThem)
-			| keyUs /= keyThem -> resolveby [keyUs, keyThem] $ do
-				makevariantannexlink keyUs LsFiles.valUs
-				makevariantannexlink keyThem LsFiles.valThem
-				-- cleanConflictCruft can't handle unlocked
-				-- files, so delete here.
-				unless inoverlay $
-					unless (islocked LsFiles.valUs) $
-						liftIO $ removeWhenExistsWith removeFile file
-			| otherwise -> resolveby [keyUs, keyThem] $
-				-- Only resolve using symlink when both
-				-- were locked, otherwise use unlocked
-				-- pointer.
-				-- In either case, keep original filename.
-				if islocked LsFiles.valUs && islocked LsFiles.valThem
-					then makesymlink keyUs file
-					else makepointer keyUs file (combinedmodes)
-		-- Our side is annexed file, other side is not.
-		-- Make the annexed file into a variant file and graft in the
-		-- other file/directory as it was.
-		(Just keyUs, Nothing) -> resolveby [keyUs] $ do
-			graftin them file LsFiles.valThem LsFiles.valThem LsFiles.valUs
-			makevariantannexlink keyUs LsFiles.valUs
-		-- Our side is not annexed file, other side is.
-		(Nothing, Just keyThem) -> resolveby [keyThem] $ do
-			graftin us file LsFiles.valUs LsFiles.valUs LsFiles.valThem
-			makevariantannexlink keyThem LsFiles.valThem
-		-- Neither side is annexed file; cannot resolve.
-		(Nothing, Nothing) -> return ([], Nothing)
+        kus <- getkey LsFiles.valUs
+        kthem <- getkey LsFiles.valThem
+        case (kus, kthem) of
+                -- Both sides of conflict are annexed files
+                (Just keyUs, Just keyThem)
+                        | keyUs /= keyThem -> resolveby [keyUs, keyThem] $ do
+                                makevariantannexlink keyUs LsFiles.valUs
+                                makevariantannexlink keyThem LsFiles.valThem
+                                -- cleanConflictCruft can't handle unlocked
+                                -- files, so delete here.
+                                unless inoverlay $
+                                        unless (islocked LsFiles.valUs) $
+                                                liftIO $ removeWhenExistsWith removeFile file
+                        | otherwise -> resolveby [keyUs, keyThem] $
+                                -- Only resolve using symlink when both
+                                -- were locked, otherwise use unlocked
+                                -- pointer.
+                                -- In either case, keep original filename.
+                                if islocked LsFiles.valUs && islocked LsFiles.valThem
+                                        then makesymlink keyUs file
+                                        else makepointer keyUs file (combinedmodes)
+                -- Our side is annexed file, other side is not.
+                -- Make the annexed file into a variant file and graft in the
+                -- other file/directory as it was.
+                (Just keyUs, Nothing) -> resolveby [keyUs] $ do
+                        graftin them file LsFiles.valThem LsFiles.valThem LsFiles.valUs
+                        makevariantannexlink keyUs LsFiles.valUs
+                -- Our side is not annexed file, other side is.
+                (Nothing, Just keyThem) -> resolveby [keyThem] $ do
+                        graftin us file LsFiles.valUs LsFiles.valUs LsFiles.valThem
+                        makevariantannexlink keyThem LsFiles.valThem
+                -- Neither side is annexed file; cannot resolve.
+                (Nothing, Nothing) -> return ([], Nothing)
   where
-	file = LsFiles.unmergedFile u
-	sibfile = LsFiles.unmergedSiblingFile u
+        file = LsFiles.unmergedFile u
+        sibfile = LsFiles.unmergedSiblingFile u
 
-	getkey select = 
-		case select (LsFiles.unmergedSha u) of
-			Just sha -> catKey sha
-			Nothing -> pure Nothing
-	
-	islocked select = select (LsFiles.unmergedTreeItemType u) == Just TreeSymlink
+        getkey select = 
+                case select (LsFiles.unmergedSha u) of
+                        Just sha -> catKey sha
+                        Nothing -> pure Nothing
+        
+        islocked select = select (LsFiles.unmergedTreeItemType u) == Just TreeSymlink
 
-	combinedmodes = case catMaybes [ourmode, theirmode] of
-		[] -> Nothing
-		l -> Just (combineModes l)
-	  where
-		ourmode = fromTreeItemType
-			<$> LsFiles.valUs (LsFiles.unmergedTreeItemType u)
-		theirmode = fromTreeItemType
-			<$> LsFiles.valThem (LsFiles.unmergedTreeItemType u)
+        combinedmodes = case catMaybes [ourmode, theirmode] of
+                [] -> Nothing
+                l -> Just (combineModes l)
+          where
+                ourmode = fromTreeItemType
+                        <$> LsFiles.valUs (LsFiles.unmergedTreeItemType u)
+                theirmode = fromTreeItemType
+                        <$> LsFiles.valThem (LsFiles.unmergedTreeItemType u)
 
-	makevariantannexlink key select
-		| islocked select = makesymlink key dest
-		| otherwise = makepointer key dest destmode
-	  where
-		dest = variantFile file key
-		destmode = fromTreeItemType <$> select (LsFiles.unmergedTreeItemType u)
+        makevariantannexlink key select
+                | islocked select = makesymlink key dest
+                | otherwise = makepointer key dest destmode
+          where
+                dest = variantFile file key
+                destmode = fromTreeItemType <$> select (LsFiles.unmergedTreeItemType u)
 
-	stagefile :: OsPath -> Annex OsPath
-	stagefile f
-		| inoverlay = (</> f) <$> fromRepo Git.repoPath
-		| otherwise = pure f
+        stagefile :: OsPath -> Annex OsPath
+        stagefile f
+                | inoverlay = (</> f) <$> fromRepo Git.repoPath
+                | otherwise = pure f
 
-	makesymlink key dest = do
-		l <- fromOsPath <$> calcRepo (gitAnnexLink dest key)
-		unless inoverlay $ replacewithsymlink dest l
-		dest' <- stagefile dest
-		stageSymlink dest' =<< hashSymlink l
+        makesymlink key dest = do
+                l <- fromOsPath <$> calcRepo (gitAnnexLink dest key)
+                unless inoverlay $ replacewithsymlink dest l
+                dest' <- stagefile dest
+                stageSymlink dest' =<< hashSymlink l
 
-	replacewithsymlink dest link = replaceWorkTreeFile dest $
-		makeGitLink link
+        replacewithsymlink dest link = replaceWorkTreeFile dest $
+                makeGitLink link
 
-	makepointer key dest destmode = do
-		unless inoverlay $ 
-			unlessM (reuseOldFile unstagedmap key file dest) $
-				linkFromAnnex key dest destmode >>= \case
-					LinkAnnexFailed -> liftIO $
-						writePointerFile dest key destmode
-					_ -> noop
-		dest' <- stagefile dest
-		stagePointerFile dest' destmode =<< hashPointerFile key
-		unless inoverlay $
-			Database.Keys.addAssociatedFile key
-				=<< inRepo (toTopFilePath dest)
+        makepointer key dest destmode = do
+                unless inoverlay $ 
+                        unlessM (reuseOldFile unstagedmap key file dest) $
+                                linkFromAnnex key dest destmode >>= \case
+                                        LinkAnnexFailed -> liftIO $
+                                                writePointerFile dest key destmode
+                                        _ -> noop
+                dest' <- stagefile dest
+                stagePointerFile dest' destmode =<< hashPointerFile key
+                unless inoverlay $
+                        Database.Keys.addAssociatedFile key
+                                =<< inRepo (toTopFilePath dest)
 
-	{- Stage a graft of a directory or file from a branch
+        {- Stage a graft of a directory or file from a branch
 	 - and update the work tree. -}
-	graftin b item selectwant selectwant' selectunwant = do
-		Annex.Queue.addUpdateIndex
-			=<< fromRepo (UpdateIndex.lsSubTree b (fromOsPath item))
-		
-		let replacefile isexecutable = case selectwant' (LsFiles.unmergedSha u) of
-			Nothing -> noop
-			Just sha -> replaceWorkTreeFile item $ \tmp -> do
-				c <- catObject sha
-				liftIO $ F.writeFile tmp c
-				when isexecutable $
-					liftIO $ void $ tryIO $ 
-						modifyFileMode tmp $
-							addModes executeModes
+        graftin b item selectwant selectwant' selectunwant = do
+                Annex.Queue.addUpdateIndex
+                        =<< fromRepo (UpdateIndex.lsSubTree b (fromOsPath item))
+                
+                let replacefile isexecutable = case selectwant' (LsFiles.unmergedSha u) of
+                        Nothing -> noop
+                        Just sha -> replaceWorkTreeFile item $ \tmp -> do
+                                c <- catObject sha
+                                liftIO $ F.writeFile tmp c
+                                when isexecutable $
+                                        liftIO $ void $ tryIO $ 
+                                                modifyFileMode tmp $
+                                                        addModes executeModes
 
-		-- Update the work tree to reflect the graft.
-		unless inoverlay $ case (selectwant (LsFiles.unmergedTreeItemType u), selectunwant (LsFiles.unmergedTreeItemType u)) of
-			(Just TreeSymlink, _) -> do
-				case selectwant' (LsFiles.unmergedSha u) of
-					Nothing -> noop
-					Just sha -> do
-						link <- catSymLinkTarget sha
-						replacewithsymlink item (fromOsPath link)
-			(Just TreeFile, Just TreeSymlink) -> replacefile False
-			(Just TreeExecutable, Just TreeSymlink) -> replacefile True
-			_ -> ifM (liftIO $ doesDirectoryExist item)
-				-- a conflict between a file and a directory
-				-- leaves the directory, so since a directory
-				-- is there, it must be what was wanted
-				( noop
-				-- probably a file with conflict markers is
-				-- in the work tree; replace with grafted
-				-- file content (this is needed when
-				-- the annexed file is unlocked)
-				, replacefile False
-				)
-	
-	resolveby ks a = do
-		{- Remove conflicted file from index so merge can be resolved.
+                -- Update the work tree to reflect the graft.
+                unless inoverlay $ case (selectwant (LsFiles.unmergedTreeItemType u), selectunwant (LsFiles.unmergedTreeItemType u)) of
+                        (Just TreeSymlink, _) -> do
+                                case selectwant' (LsFiles.unmergedSha u) of
+                                        Nothing -> noop
+                                        Just sha -> do
+                                                link <- catSymLinkTarget sha
+                                                replacewithsymlink item (fromOsPath link)
+                        (Just TreeFile, Just TreeSymlink) -> replacefile False
+                        (Just TreeExecutable, Just TreeSymlink) -> replacefile True
+                        _ -> ifM (liftIO $ doesDirectoryExist item)
+                                -- a conflict between a file and a directory
+                                -- leaves the directory, so since a directory
+                                -- is there, it must be what was wanted
+                                ( noop
+                                -- probably a file with conflict markers is
+                                -- in the work tree; replace with grafted
+                                -- file content (this is needed when
+                                -- the annexed file is unlocked)
+                                , replacefile False
+                                )
+        
+        resolveby ks a = do
+                {- Remove conflicted file from index so merge can be resolved.
 		 - If there's a sibling conflicted file, remove it too. -}
-		Annex.Queue.addCommand [] "rm"
-			[ Param "--quiet"
-			, Param "-f"
-			, Param "--cached"
-			, Param "--"
-			]
-			(map fromOsPath $ catMaybes [Just file, sibfile])
-		liftIO $ maybe noop
-			(removeWhenExistsWith removeFile)
-			sibfile
-		void a
-		return (ks, Just file)
+                Annex.Queue.addCommand [] "rm"
+                        [ Param "--quiet"
+                        , Param "-f"
+                        , Param "--cached"
+                        , Param "--"
+                        ]
+                        (map fromOsPath $ catMaybes [Just file, sibfile])
+                liftIO $ maybe noop
+                        (removeWhenExistsWith removeFile)
+                        sibfile
+                void a
+                return (ks, Just file)
 
 {- git-merge moves conflicting files away to files
  - named something like f~HEAD or f~branch or just f, but the
@@ -331,30 +331,30 @@ resolveMerge' unstagedmap (Just us) them inoverlay u = do
  -}
 cleanConflictCruft :: [Key] -> [OsPath] -> InodeMap -> Annex ()
 cleanConflictCruft resolvedks resolvedfs unstagedmap = do
-	is <- S.fromList . map (inodeCacheToKey Strongly) . concat 
-		<$> mapM Database.Keys.getInodeCaches resolvedks
-	forM_ (M.toList unstagedmap) $ \(i, f) ->
-		whenM (matchesresolved is i f) $
-			liftIO $ removeWhenExistsWith removeFile f
+        is <- S.fromList . map (inodeCacheToKey Strongly) . concat 
+                <$> mapM Database.Keys.getInodeCaches resolvedks
+        forM_ (M.toList unstagedmap) $ \(i, f) ->
+                whenM (matchesresolved is i f) $
+                        liftIO $ removeWhenExistsWith removeFile f
   where
-	fs = S.fromList resolvedfs
-	ks = S.fromList resolvedks
-	inks = maybe False (flip S.member ks)
-	matchesresolved is i f
-		| S.member f fs || S.member (conflictCruftBase f) fs = anyM id
-			[ pure $ either (const False) (`S.member` is) i
-			, inks <$> isAnnexLink f
-			, inks <$> liftIO (isPointerFile f)
-			]
-		| otherwise = return False
+        fs = S.fromList resolvedfs
+        ks = S.fromList resolvedks
+        inks = maybe False (flip S.member ks)
+        matchesresolved is i f
+                | S.member f fs || S.member (conflictCruftBase f) fs = anyM id
+                        [ pure $ either (const False) (`S.member` is) i
+                        , inks <$> isAnnexLink f
+                        , inks <$> liftIO (isPointerFile f)
+                        ]
+                | otherwise = return False
 
 conflictCruftBase :: OsPath -> OsPath
 conflictCruftBase = toOsPath
-	. reverse
-	. drop 1
-	. dropWhile (/= '~')
-	. reverse
-	. fromOsPath
+        . reverse
+        . drop 1
+        . dropWhile (/= '~')
+        . reverse
+        . fromOsPath
 
 {- When possible, reuse an existing file from the srcmap as the
  - content of a worktree file in the resolved merge. It must have the
@@ -362,42 +362,42 @@ conflictCruftBase = toOsPath
  - cruft. And, its inode cache must be a known one for the key. -}
 reuseOldFile :: InodeMap -> Key -> OsPath -> OsPath -> Annex Bool
 reuseOldFile srcmap key origfile destfile = do
-	is <- map (inodeCacheToKey Strongly)
-		<$> Database.Keys.getInodeCaches key
-	liftIO $ go $ mapMaybe (\i -> M.lookup (Right i) srcmap) is
+        is <- map (inodeCacheToKey Strongly)
+                <$> Database.Keys.getInodeCaches key
+        liftIO $ go $ mapMaybe (\i -> M.lookup (Right i) srcmap) is
   where
-	go [] = return False
-	go (f:fs)
-		| f == origfile || conflictCruftBase f == origfile = 
-			ifM (doesFileExist f)
-				( do
-					renameFile f destfile
-					return True
-				, go fs
-				)
-		| otherwise = go fs
-	
+        go [] = return False
+        go (f:fs)
+                | f == origfile || conflictCruftBase f == origfile = 
+                        ifM (doesFileExist f)
+                                ( do
+                                        renameFile f destfile
+                                        return True
+                                , go fs
+                                )
+                | otherwise = go fs
+        
 commitResolvedMerge :: Git.Branch.CommitMode -> Annex Bool
 commitResolvedMerge commitmode = do
-	commitquiet <- Git.Branch.CommitQuiet <$> commandProgressDisabled
-	inRepo $ Git.Branch.commitCommand commitmode commitquiet
-		[ Param "--no-verify"
-		, Param "-m"
-		, Param "git-annex automatic merge conflict fix"
-		]
+        commitquiet <- Git.Branch.CommitQuiet <$> commandProgressDisabled
+        inRepo $ Git.Branch.commitCommand commitmode commitquiet
+                [ Param "--no-verify"
+                , Param "-m"
+                , Param "git-annex automatic merge conflict fix"
+                ]
 
 type InodeMap = M.Map (Either OsPath InodeCacheKey) OsPath
 
 inodeMap :: Annex ([OsPath], IO Bool) -> Annex InodeMap
 inodeMap getfiles = do
-	(fs, cleanup) <- getfiles
-	fsis <- forM fs $ \f -> do
-		s <- liftIO $ R.getSymbolicLinkStatus (fromOsPath f)
-		if isSymbolicLink s
-			then pure $ Just (Left f, f)
-			else withTSDelta (\d -> liftIO $ toInodeCache d f s)
-				>>= return . \case
-					Just i -> Just (Right (inodeCacheToKey Strongly i), f)
-					Nothing -> Nothing
-	void $ liftIO cleanup
-	return $ M.fromList $ catMaybes fsis
+        (fs, cleanup) <- getfiles
+        fsis <- forM fs $ \f -> do
+                s <- liftIO $ R.getSymbolicLinkStatus (fromOsPath f)
+                if isSymbolicLink s
+                        then pure $ Just (Left f, f)
+                        else withTSDelta (\d -> liftIO $ toInodeCache d f s)
+                                >>= return . \case
+                                        Just i -> Just (Right (inodeCacheToKey Strongly i), f)
+                                        Nothing -> Nothing
+        void $ liftIO cleanup
+        return $ M.fromList $ catMaybes fsis

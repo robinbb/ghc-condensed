@@ -15,25 +15,25 @@
 -- > 	createProcessConcurrent (proc "ls" [])
 
 module System.Console.Concurrent (
-	-- * Concurrent output
-	withConcurrentOutput,
-	Outputable(..),
-	outputConcurrent,
-	errorConcurrent,
-	createProcessConcurrent,
-	createProcessForeground,
-	flushConcurrentOutput,
-	lockOutput,
-	ConcurrentProcessHandle,
-	waitForProcessConcurrent,
-	-- * Low level access to the output buffer
-	OutputBuffer,
-	StdHandle(..),
-	bufferOutputSTM,
-	outputBufferWaiterSTM,
-	waitAnyBuffer,
-	waitCompleteLines,
-	emitOutputBuffer,
+        -- * Concurrent output
+        withConcurrentOutput,
+        Outputable(..),
+        outputConcurrent,
+        errorConcurrent,
+        createProcessConcurrent,
+        createProcessForeground,
+        flushConcurrentOutput,
+        lockOutput,
+        ConcurrentProcessHandle,
+        waitForProcessConcurrent,
+        -- * Low level access to the output buffer
+        OutputBuffer,
+        StdHandle(..),
+        bufferOutputSTM,
+        outputBufferWaiterSTM,
+        waitAnyBuffer,
+        waitCompleteLines,
+        emitOutputBuffer,
 ) where
 
 import System.Console.Concurrent.Internal

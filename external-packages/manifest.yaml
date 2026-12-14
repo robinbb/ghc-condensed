@@ -989,6 +989,10 @@ packages:
     written out, and the flags go with the category; the
     checked-in parsers carry the edited template text (also its copies under
     projects/*/vendored/).
+    Later hunk: a tab character in code is an error in this compiler, so 686
+    tabs in 10 modules are spaces up to the next tab stop, as the lexer read
+    them; tabs in comments and strings stay; the cabal, libtests, purescript
+    copies carry the same edit.
   reason: >-
     the Makefile harness runs the happy found on PATH, which is the Nix shell's
     2.1.7 rather than the built 2.2, so its golden outputs cannot match; not this
@@ -1062,6 +1066,10 @@ packages:
     frontend/src/Happy/Frontend/Parser.hs go; ProduceCode.lhs emits
     happyInTok applying the HappyAbsSyn constructor; the copies under
     projects/*/vendored/ carry the same edit.
+    Later hunk: a tab character in code is an error in this compiler, so 654
+    tabs in 2 modules are spaces up to the next tab stop, as the lexer read
+    them; tabs in comments and strings stay; the purescript copy carries the
+    same edit.
 
 - name: hashable
   version: 1.5.1.0
@@ -1123,6 +1131,9 @@ packages:
     Language/Haskell/Lexer/Lex.hs join the export list; the
     -Wno-unused-top-binds pragma or flag of haskell-lexer.cabal goes; the
     copies under projects/*/vendored/ carry the same edit.
+    Later hunk: a tab character in code is an error in this compiler, so 1
+    tab in 1 module is spaces up to the next tab stop, as the lexer read it;
+    tabs in comments and strings stay.
 
 - name: haskell-src-exts
   version: 1.24.0
@@ -1156,6 +1167,9 @@ packages:
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category; the grammar
     InternalParser.ly is edited by hand.
+    Later hunk: a tab character in code is an error in this compiler, so 27
+    tabs in 1 module are spaces up to the next tab stop, as the lexer read
+    them; tabs in comments and strings stay.
 - name: haskell-src-meta
   version: 0.8.16
   tier: 1
@@ -2785,6 +2799,9 @@ packages:
     this compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: a tab character in code is an error in this compiler, so 51
+    tabs in 1 module are spaces up to the next tab stop, as the lexer read
+    them; tabs in comments and strings stay.
 - name: tagged
   version: '0.9'
   tier: 1
@@ -3420,6 +3437,10 @@ packages:
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category (also its copies under
     projects/*/vendored/).
+    Later hunk: a tab character in code is an error in this compiler, so 2
+    tabs in 1 module are spaces up to the next tab stop, as the lexer read
+    them; tabs in comments and strings stay; the libtests copy carries the
+    same edit.
 - name: zlib
   version: 0.7.1.1
   tier: 1
@@ -3542,6 +3563,10 @@ packages:
     Later hunk: the `pattern` namespace specifier of an import or export
     list is a parse error in this compiler, so 2 such items in 2 modules say
     `data` instead; the purescript copy carries the same edit.
+    Later hunk: a tab character in code is an error in this compiler, so
+    1582 tabs in 57 modules are spaces up to the next tab stop, as the lexer
+    read them; tabs in comments and strings stay; the purescript copy
+    carries the same edit.
 
 - name: ap-normalize
   version: 0.1.0.1
@@ -4412,6 +4437,9 @@ packages:
     init or last, so their uses are written with Data.List.NonEmpty through
     nonEmpty, the error written out, and the -Wno-x-partial flags go with
     the category.
+    Later hunk: a tab character in code is an error in this compiler, so
+    1439 tabs in 10 modules are spaces up to the next tab stop, as the lexer
+    read them; tabs in comments and strings stay.
 - name: conduit
   version: 1.3.6.1
   tier: 2
@@ -5151,6 +5179,9 @@ packages:
     Later hunk: an unused pattern variable is an error in this compiler, so
     Throws, CharMap, BootString, ByteSource and the test Tester write the
     pattern variables nothing uses as wildcards.
+    Later hunk: a tab character in code is an error in this compiler, so 186
+    tabs in 8 modules are spaces up to the next tab stop, as the lexer read
+    them; tabs in comments and strings stay.
 - name: entropy
   version: 0.4.1.11
   tier: 2
@@ -5487,6 +5518,9 @@ packages:
     Later hunk: an unexported top-level definition that nothing uses is an
     error in this compiler, so the 1 dead definition of
     src/Happstack/Server/FastCGI.hs joins the export list.
+    Later hunk: a tab character in code is an error in this compiler, so 1
+    tab in 1 module is spaces up to the next tab stop, as the lexer read it;
+    tabs in comments and strings stay.
 
 - name: happstack-hamlet
   version: 7.0.4
@@ -5909,6 +5943,9 @@ packages:
     and the flags go with the category.
     Later hunk: an unused pattern variable is an error in this compiler, so
     Classify, General write the pattern variables nothing uses as wildcards
+    Later hunk: a tab character in code is an error in this compiler, so 33
+    tabs in 6 modules are spaces up to the next tab stop, as the lexer read
+    them; tabs in comments and strings stay.
 - name: hslua-cli
   version: 1.4.4
   tier: 2
@@ -7018,6 +7055,9 @@ packages:
   patched: >-
     an unused pattern variable is an error in this compiler, so Internal,
     Strict, Ordered write the pattern variables nothing uses as wildcards
+    Later hunk: a tab character in code is an error in this compiler, so 247
+    tabs in 5 modules are spaces up to the next tab stop, as the lexer read
+    them; tabs in comments and strings stay.
 - name: pandoc
   version: '3.13'
   tier: 2
@@ -7945,6 +7985,9 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: a tab character in code is an error in this compiler, so 7
+    tabs in 1 module are spaces up to the next tab stop, as the lexer read
+    them; tabs in comments and strings stay.
 - name: string-qq
   version: 0.0.6
   tier: 2
@@ -8042,6 +8085,9 @@ packages:
     Later hunk: an unused pattern variable is an error in this compiler, so
     5 modules write the pattern variables nothing uses as wildcards; the
     purescript copy carries the same edit
+    Later hunk: a tab character in code is an error in this compiler, so 17
+    tabs in 2 modules are spaces up to the next tab stop, as the lexer read
+    them; tabs in comments and strings stay.
 - name: tar
   version: 0.7.2.0
   tier: 2
@@ -8937,6 +8983,10 @@ packages:
     sdist: xml-types-0.3.8
   note: no tag for 0.3.8 in https://git.singpolyma.net/xml-types-haskell.git
   tests: false
+  patched: >-
+    Later hunk: a tab character in code is an error in this compiler, so 158
+    tabs in 1 module are spaces up to the next tab stop, as the lexer read
+    them; tabs in comments and strings stay.
 - name: xmlhtml
   version: 0.2.5.4
   tier: 2
@@ -9171,6 +9221,9 @@ packages:
     it imports Later hunk: this compiler's base has no head, tail, init or
     last, so their uses are written with Data.List.NonEmpty through
     nonEmpty, the error written out, and the flags go with the category.
+    Later hunk: a tab character in code is an error in this compiler, so 20
+    tabs in 2 modules are spaces up to the next tab stop, as the lexer read
+    them; tabs in comments and strings stay.
 - name: bencode
   version: 0.6.1.1
   tier: 3
@@ -9410,6 +9463,9 @@ packages:
     Later hunk: an unexported top-level definition that nothing uses is an
     error in this compiler, so the 2 dead definitions of DBus/Notify.hs join
     the export list.
+    Later hunk: a tab character in code is an error in this compiler, so 3
+    tabs in 1 module are spaces up to the next tab stop, as the lexer read
+    them; tabs in comments and strings stay.
 
 - name: feed
   version: 1.3.2.1
@@ -9438,6 +9494,9 @@ packages:
   tests: false
   patched: >-
     deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses filepath, which no module of it imports
+    Later hunk: a tab character in code is an error in this compiler, so 302
+    tabs in 3 modules are spaces up to the next tab stop, as the lexer read
+    them; tabs in comments and strings stay.
 - name: git-annex
   version: '10.20261026'
   tier: 3
@@ -9491,6 +9550,9 @@ packages:
     the selectors Later hunk: this compiler's base has no head, tail, init
     or last, so their uses are written with Data.List.NonEmpty through
     nonEmpty, the error written out, and the flags go with the category.
+    Later hunk: a tab character in code is an error in this compiler, so
+    132509 tabs in 743 modules are spaces up to the next tab stop, as the
+    lexer read them; tabs in comments and strings stay.
 - name: git-lfs
   version: 1.2.5
   tier: 3
@@ -9503,6 +9565,9 @@ packages:
   tests: false
   patched: >-
     deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses http-types, which no module of it imports
+    Later hunk: a tab character in code is an error in this compiler, so 288
+    tabs in 1 module are spaces up to the next tab stop, as the lexer read
+    them; tabs in comments and strings stay.
 - name: hjsmin
   version: 0.2.1
   tier: 3
@@ -9528,6 +9593,10 @@ packages:
     submodule add failed: git submodule add --depth 1 -- https://git.joeyh.name/git/haskell-http-client-restricted.git
     external-packages/haskell-http-client-restricted failed:
   tests: false
+  patched: >-
+    Later hunk: a tab character in code is an error in this compiler, so 268
+    tabs in 1 module are spaces up to the next tab stop, as the lexer read
+    them; tabs in comments and strings stay.
 - name: IfElse
   version: '0.85'
   tier: 3
@@ -9572,6 +9641,10 @@ packages:
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category (also its copies under
     projects/*/vendored/).
+    Later hunk: a tab character in code is an error in this compiler, so 29
+    tabs in 2 modules are spaces up to the next tab stop, as the lexer read
+    them; tabs in comments and strings stay; the purescript copy carries the
+    same edit.
 - name: magic
   version: '1.1'
   tier: 3
@@ -9602,6 +9675,10 @@ packages:
     sdist: mountpoints-1.0.2
   note: no tag for 1.0.2 in https://git.joeyh.name/haskell-mountpoints.git
   tests: false
+  patched: >-
+    Later hunk: a tab character in code is an error in this compiler, so 78
+    tabs in 1 module are spaces up to the next tab stop, as the lexer read
+    them; tabs in comments and strings stay.
 - name: network-info
   version: 0.2.1
   tier: 3
@@ -9761,6 +9838,12 @@ packages:
     Later hunk: the `pattern` namespace specifier of an import or export
     list is a parse error in this compiler, so 48 such items in 35 modules
     say `data` instead.
+    Later hunk: a tab in code is an error in this compiler, and the private
+    happy-lib-2.0.2 copy's code generator wrote one before the let of
+    happyNewToken (the `\n\tlet cont i = ` string of
+    backend-lalr/src/Happy/Backend/LALR/ProduceCode.lhs; happy 2.2's
+    generator writes spaces), so every parser it generated failed with the
+    error: the string reads eight spaces now.
 
 - name: SafeSemaphore
   version: 0.10.1
@@ -9911,6 +9994,10 @@ packages:
     sdist: torrent-10000.1.3
   note: no tag for 10000.1.3 in https://git.joeyh.name/haskell-torrent.git
   tests: false
+  patched: >-
+    Later hunk: a tab character in code is an error in this compiler, so 133
+    tabs in 1 module are spaces up to the next tab stop, as the lexer read
+    them; tabs in comments and strings stay.
 - name: unbounded-delays
   version: 0.1.1.1
   tier: 3

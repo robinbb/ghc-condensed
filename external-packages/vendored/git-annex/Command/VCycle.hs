@@ -23,9 +23,9 @@ import Command.View (checkoutViewBranch)
 
 cmd :: Command
 cmd = notBareRepo $
-	command "vcycle" SectionMetaData
-		"switch view to next layout"
-		paramNothing (withParams seek)
+        command "vcycle" SectionMetaData
+                "switch view to next layout"
+                paramNothing (withParams seek)
 
 seek :: CmdParams -> CommandSeek
 seek = withNothing (commandAction start)
@@ -33,16 +33,16 @@ seek = withNothing (commandAction start)
 start ::CommandStart
 start = go =<< currentView
   where
-	go Nothing = giveup "Not in a view."
-	go (Just (v, madj)) = starting "vcycle" (ActionItemOther Nothing) (SeekInput []) $ do
-		let v' = v { viewComponents = vcycle [] (viewComponents v) }
-		if v == v'
-			then do
-				showNote "unchanged"
-				next $ return True
-			else next $ checkoutViewBranch v' madj narrowView
+        go Nothing = giveup "Not in a view."
+        go (Just (v, madj)) = starting "vcycle" (ActionItemOther Nothing) (SeekInput []) $ do
+                let v' = v { viewComponents = vcycle [] (viewComponents v) }
+                if v == v'
+                        then do
+                                showNote "unchanged"
+                                next $ return True
+                        else next $ checkoutViewBranch v' madj narrowView
 
-	vcycle rest (c:cs)
-		| viewVisible c = rest ++ cs ++ [c]
-		| otherwise = vcycle (c:rest) cs
-	vcycle rest c = rest ++ c
+        vcycle rest (c:cs)
+                | viewVisible c = rest ++ cs ++ [c]
+                | otherwise = vcycle (c:rest) cs
+        vcycle rest c = rest ++ c

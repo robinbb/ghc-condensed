@@ -95,8 +95,8 @@ ask info (Soln env vs) g =
    ans = answer (find info sp)
    sp  = showPhrase (subst env g)
 ask _ _ _ = error "ask: unexpected arguments"
-	-- SLPJ Nov 99
-	-- I've hauled out sp as a common sub expression; it was
-	-- duplicated before.  If we don't haul it out, it's a matter
-	-- of chance whether GHC spots it or not, and that makes the
-	-- numbers wobble around a lot.
+        -- SLPJ Nov 99
+        -- I've hauled out sp as a common sub expression; it was
+        -- duplicated before.  If we don't haul it out, it's a matter
+        -- of chance whether GHC spots it or not, and that makes the
+        -- numbers wobble around a lot.

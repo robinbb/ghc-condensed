@@ -53,8 +53,8 @@ leap year         = if year`mod`100 == 0 then year`mod`400 == 0
                                          else year`mod`4   == 0
 
 monthNames        = ["January","February","March","April",
-		     "May","June","July","August",
-		     "September","October","November","December"]
+                     "May","June","July","August",
+                     "September","October","November","December"]
 
 jan1st year       = (year + last`div`4 - last`div`100 + last`div`400) `mod` 7
                     where last = year - 1
@@ -97,8 +97,8 @@ main = do
 
 calFor year i | illFormed = fail (userError "Bad argument")
               | otherwise = print (length (cal yr))
-			  -- SDM: changed to print the length, otherwise
-			  -- stdout file is too huge.
+                          -- SDM: changed to print the length, otherwise
+                          -- stdout file is too huge.
                 where illFormed = null ds || not (null rs)
                       (ds,rs)   = span isDigit year
                       -- offset yr by the input parameter, so that this isn't

@@ -8,11 +8,11 @@
 {-# LANGUAGE BangPatterns #-}
 
 module Logs.EquivilantKeys (
-	getEquivilantKeys,
-	setEquivilantKey,
-	updateEquivilantKeys,
-	addEquivilantKey,
-	generateEquivilantKey,
+        getEquivilantKeys,
+        setEquivilantKey,
+        updateEquivilantKeys,
+        addEquivilantKey,
+        generateEquivilantKey,
 ) where
 
 import Data.Function (($), (.))
@@ -30,43 +30,43 @@ import Utility.Metered
 
 getEquivilantKeys :: Key -> Annex [Key]
 getEquivilantKeys key = do
-	config <- Annex.getGitConfig
-	nub . mapMaybe (deserializeKey' . fromLogInfo)
-		<$> presentLogInfo (equivilantKeysLogFile config key)
+        config <- Annex.getGitConfig
+        nub . mapMaybe (deserializeKey' . fromLogInfo)
+                <$> presentLogInfo (equivilantKeysLogFile config key)
 
 setEquivilantKey :: Key -> Key -> Annex ()
 setEquivilantKey key equivkey = do
-	config <- Annex.getGitConfig
-	addLog (Annex.Branch.RegardingUUID []) (equivilantKeysLogFile config key)
-		InfoPresent (LogInfo (serializeKey' equivkey))
+        config <- Annex.getGitConfig
+        addLog (Annex.Branch.RegardingUUID []) (equivilantKeysLogFile config key)
+                InfoPresent (LogInfo (serializeKey' equivkey))
 
 -- This returns Verified when when an equivilant key has been added to the
 -- log (or was already in the log). This is to avoid hashing the object
 -- again later.
 updateEquivilantKeys :: Backend -> OsPath -> Key -> [Key] -> Annex (Maybe Verification)
 updateEquivilantKeys b obj key eks = generateEquivilantKey b obj >>= \case
-	Nothing -> return Nothing
-	Just ek -> do
-		unless (ek `elem` eks) $
-			setEquivilantKey key ek
-		return (Just Verified)
+        Nothing -> return Nothing
+        Just ek -> do
+                unless (ek `elem` eks) $
+                        setEquivilantKey key ek
+                return (Just Verified)
 
 addEquivilantKey :: Backend -> Key -> OsPath -> Annex (Maybe Verification)
 addEquivilantKey b key obj = 
-	updateEquivilantKeys b obj key
-		=<< getEquivilantKeys key
+        updateEquivilantKeys b obj key
+                =<< getEquivilantKeys key
 
 -- The Backend must use a cryptographically secure hash.
 generateEquivilantKey :: Backend -> OsPath -> Annex (Maybe Key)
 generateEquivilantKey b obj =
-	case genKey b of
-		Just genkey -> do
-			showSideAction (UnquotedString Backend.Hash.descChecksum)
-			Just <$> genkey source nullMeterUpdate
-		Nothing -> return Nothing
+        case genKey b of
+                Just genkey -> do
+                        showSideAction (UnquotedString Backend.Hash.descChecksum)
+                        Just <$> genkey source nullMeterUpdate
+                Nothing -> return Nothing
   where
-	source = KeySource
-		{ keyFilename = mempty -- avoid adding any extension
-		, contentLocation = obj
-		, inodeCache = Nothing
-		}
+        source = KeySource
+                { keyFilename = mempty -- avoid adding any extension
+                , contentLocation = obj
+                , inodeCache = Nothing
+                }

@@ -6,11 +6,10 @@
  -}
 
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.Terminal (
-	IsTerminal(..),
-	checkIsTerminal,
+        IsTerminal(..),
+        checkIsTerminal,
 ) where
 
 import Control.Monad ((>>=))
@@ -31,19 +30,19 @@ newtype IsTerminal = IsTerminal Bool
 checkIsTerminal :: Handle -> IO IsTerminal
 checkIsTerminal h = do
 #ifndef mingw32_HOST_OS
-	b <- hIsTerminalDevice h
-	return (IsTerminal b)
+        b <- hIsTerminalDevice h
+        return (IsTerminal b)
 #else
-	b <- hIsTerminalDevice h
-	if b
-		then return (IsTerminal b)
-		else do
-			h' <- getStdHandle sTD_OUTPUT_HANDLE
-				`catch` \(_ :: IOError) ->
-					return nullHANDLE
-			if h' == nullHANDLE
-				then return (IsTerminal False)
-				else do
-					b' <- isMinTTYHandle h'
-					return (IsTerminal b')
+        b <- hIsTerminalDevice h
+        if b
+                then return (IsTerminal b)
+                else do
+                        h' <- getStdHandle sTD_OUTPUT_HANDLE
+                                `catch` \(_ :: IOError) ->
+                                        return nullHANDLE
+                        if h' == nullHANDLE
+                                then return (IsTerminal False)
+                                else do
+                                        b' <- isMinTTYHandle h'
+                                        return (IsTerminal b')
 #endif

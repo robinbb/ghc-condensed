@@ -8,10 +8,10 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 
 module Database.Types (
-	module Database.Types,
-	Key,
-	EpochTime,
-	FileSize,
+        module Database.Types,
+        Key,
+        EpochTime,
+        FileSize,
 ) where
 
 import Data.List ((++))
@@ -45,65 +45,65 @@ import Types.UUID
 import Types.Import
 
 instance PersistField Key where
-	toPersistValue = toPersistValue . serializeKey'
-	fromPersistValue b = fromPersistValue b >>= parse
-	  where
-		parse = either (Left . T.pack) Right . A.parseOnly keyParser
+        toPersistValue = toPersistValue . serializeKey'
+        fromPersistValue b = fromPersistValue b >>= parse
+          where
+                parse = either (Left . T.pack) Right . A.parseOnly keyParser
 
 -- A key can contain arbitrarily encoded characters, so store in sqlite as a
 -- blob to avoid encoding problems.
 instance PersistFieldSql Key where
-	sqlType _ = SqlBlob
+        sqlType _ = SqlBlob
 
 instance PersistField InodeCache where
-	toPersistValue = toPersistValue . showInodeCache 
-	fromPersistValue b = fromPersistValue b >>= parse
-	  where
-		parse s = maybe
-			(Left $ T.pack $ "bad serialized InodeCache "++ s)
-			Right
-			(readInodeCache s)
+        toPersistValue = toPersistValue . showInodeCache 
+        fromPersistValue b = fromPersistValue b >>= parse
+          where
+                parse s = maybe
+                        (Left $ T.pack $ "bad serialized InodeCache "++ s)
+                        Right
+                        (readInodeCache s)
 
 instance PersistFieldSql InodeCache where
-	sqlType _ = SqlString
+        sqlType _ = SqlString
 
 instance PersistField UUID where
-	toPersistValue u = toPersistValue b
-	  where
-		b :: S.ByteString
-		b = fromUUID u
-	fromPersistValue v = toUUID <$> go
-	  where
-	 	go :: Either T.Text S.ByteString
-		go = fromPersistValue v
+        toPersistValue u = toPersistValue b
+          where
+                b :: S.ByteString
+                b = fromUUID u
+        fromPersistValue v = toUUID <$> go
+          where
+                go :: Either T.Text S.ByteString
+                go = fromPersistValue v
 
 instance PersistFieldSql UUID where
-	sqlType _ = SqlBlob
+        sqlType _ = SqlBlob
 
 instance PersistField ContentIdentifier where
-	toPersistValue (ContentIdentifier b) = toPersistValue b
-	fromPersistValue v = ContentIdentifier <$> go
-	  where
-	 	go :: Either T.Text S.ByteString
-		go = fromPersistValue v
+        toPersistValue (ContentIdentifier b) = toPersistValue b
+        fromPersistValue v = ContentIdentifier <$> go
+          where
+                go :: Either T.Text S.ByteString
+                go = fromPersistValue v
 
 instance PersistFieldSql ContentIdentifier where
-	sqlType _ = SqlBlob
+        sqlType _ = SqlBlob
 
 -- A serialized bytestring.
 newtype SByteString = SByteString S.ByteString
-	deriving (Eq, Show)
+        deriving (Eq, Show)
 
 instance PersistField  SByteString where
-	toPersistValue (SByteString b) = toPersistValue b
-	fromPersistValue v = SByteString <$> fromPersistValue v
+        toPersistValue (SByteString b) = toPersistValue b
+        fromPersistValue v = SByteString <$> fromPersistValue v
 
 instance PersistFieldSql SByteString where
-	sqlType _ = SqlBlob
+        sqlType _ = SqlBlob
 
 -- A serialized git Sha
 newtype SSha = SSha String
-	deriving (Eq, Show)
+        deriving (Eq, Show)
 
 toSSha :: Sha -> SSha
 toSSha (Ref s) = SSha (decodeBS s)
@@ -112,31 +112,31 @@ fromSSha :: SSha -> Ref
 fromSSha (SSha s) = Ref (encodeBS s)
 
 instance PersistField SSha where
-	toPersistValue (SSha b) = toPersistValue b
-	fromPersistValue v = SSha <$> fromPersistValue v
+        toPersistValue (SSha b) = toPersistValue b
+        fromPersistValue v = SSha <$> fromPersistValue v
 
 instance PersistFieldSql SSha where
-	sqlType _ = SqlString
+        sqlType _ = SqlString
 
 -- A FileSize could be stored as an Int64, but some systems could
 -- conceivably have a larger filesize, and no math is ever done with them
 -- in sqlite, so store a string instead.
 instance PersistField FileSize where
-	toPersistValue = toPersistValue . show
-	fromPersistValue v = fromPersistValue v >>= parse
-	  where
-		parse = either (Left . T.pack) (Right . fst) . decimal
+        toPersistValue = toPersistValue . show
+        fromPersistValue v = fromPersistValue v >>= parse
+          where
+                parse = either (Left . T.pack) (Right . fst) . decimal
 
 instance PersistFieldSql FileSize where
-	sqlType _ = SqlString
+        sqlType _ = SqlString
 
 -- Store EpochTime as an Int64, to allow selecting values in a range.
 instance PersistField EpochTime where
-	toPersistValue (CTime t) = toPersistValue (fromIntegral t :: Int64)
-	fromPersistValue v = CTime . fromIntegral <$> go
-	  where
-		go :: Either T.Text Int64
-		go = fromPersistValue v
+        toPersistValue (CTime t) = toPersistValue (fromIntegral t :: Int64)
+        fromPersistValue v = CTime . fromIntegral <$> go
+          where
+                go :: Either T.Text Int64
+                go = fromPersistValue v
 
 instance PersistFieldSql EpochTime where
-	sqlType _ = SqlInt64
+        sqlType _ = SqlInt64

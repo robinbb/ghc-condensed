@@ -8,30 +8,29 @@
  -}
 
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.SystemDirectory (
-	createDirectory,
-	createDirectoryIfMissing,
-	removeDirectory,
-	removeDirectoryRecursive,
-	removePathForcibly,
-	renameDirectory,
-	listDirectory,
-	getDirectoryContents,
-	getCurrentDirectory,
-	setCurrentDirectory,
-	withCurrentDirectory,
-	getTemporaryDirectory,
-	removeFile,
-	renameFile,
-	renamePath,
-	copyFile,
-	canonicalizePath,
-	doesPathExist,
-	doesFileExist,
-	doesDirectoryExist,
-	getModificationTime,
+        createDirectory,
+        createDirectoryIfMissing,
+        removeDirectory,
+        removeDirectoryRecursive,
+        removePathForcibly,
+        renameDirectory,
+        listDirectory,
+        getDirectoryContents,
+        getCurrentDirectory,
+        setCurrentDirectory,
+        withCurrentDirectory,
+        getTemporaryDirectory,
+        removeFile,
+        renameFile,
+        renamePath,
+        copyFile,
+        canonicalizePath,
+        doesPathExist,
+        doesFileExist,
+        doesDirectoryExist,
+        getModificationTime,
 ) where
 
 #ifdef WITH_OSPATH

@@ -6,10 +6,10 @@
  -}
 
 module Utility.Lsof (
-	LsofOpenMode(..),
-	setup,
-	queryDir,
-	query,
+        LsofOpenMode(..),
+        setup,
+        queryDir,
+        query,
 ) where
 
 import Data.Bool (Bool(True), otherwise)
@@ -28,25 +28,25 @@ import qualified Utility.OsString as OS
 import System.Posix.Types
 
 data LsofOpenMode = OpenReadWrite | OpenReadOnly | OpenWriteOnly | OpenUnknown
-	deriving (Show, Eq)
+        deriving (Show, Eq)
 
 type CmdLine = String
 
 data ProcessInfo = ProcessInfo ProcessID CmdLine
-	deriving (Show)
+        deriving (Show)
 
 {- lsof is not in PATH on all systems, so BuildInfo may have the absolute
  - path where the program was found. Make sure at runtime that lsof is
  - available, and if it's not in PATH, adjust PATH to contain it. -}
 setup :: IO ()
 setup = when (isAbsolute cmd) $ do
-	path <- getSearchPath
-	let path' = fromOsPath $ OS.intercalate sep $
-		takeDirectory cmd : path
-	setEnv "PATH" path' True
+        path <- getSearchPath
+        let path' = fromOsPath $ OS.intercalate sep $
+                takeDirectory cmd : path
+        setEnv "PATH" path' True
   where
-	cmd = toOsPath $ fromMaybe "lsof" BuildInfo.lsof
-	sep = OS.singleton searchPathSeparator
+        cmd = toOsPath $ fromMaybe "lsof" BuildInfo.lsof
+        sep = OS.singleton searchPathSeparator
 
 {- Checks each of the files in a directory to find open files.
  - Note that this will find hard links to files elsewhere that are open. -}
@@ -62,14 +62,14 @@ queryDir path = query ["+d", path]
 query :: [String] -> IO [(FilePath, LsofOpenMode, ProcessInfo)]
 query opts = withCreateProcess p go
   where
-	p = (proc "lsof" ("-F0can" : opts))
-		{ std_out = CreatePipe }
-	
-	go _ (Just outh) _ pid = do
-		r <- parse <$> hGetContentsStrict outh
-		void $ waitForProcess pid
-		return r
-	go _ _ _ _ = error "internal"
+        p = (proc "lsof" ("-F0can" : opts))
+                { std_out = CreatePipe }
+        
+        go _ (Just outh) _ pid = do
+                r <- parse <$> hGetContentsStrict outh
+                void $ waitForProcess pid
+                return r
+        go _ _ _ _ = error "internal"
 
 type LsofParser = String -> [(FilePath, LsofOpenMode, ProcessInfo)]
 
@@ -86,39 +86,39 @@ type LsofParser = String -> [(FilePath, LsofOpenMode, ProcessInfo)]
 parse :: LsofParser
 parse s = bundle $ go [] $ lines s
   where
-	bundle = concatMap (\(fs, p) -> map (\(f, m) -> (f, m, p)) fs)
+        bundle = concatMap (\(fs, p) -> map (\(f, m) -> (f, m, p)) fs)
 
-	go c [] = c
-	go c ((t:r):ls)
-		| t == 'p' =
-			let (fs, ls') = parsefiles [] ls
-			in go ((fs, parseprocess r):c) ls'
-		| otherwise = parsefail
-	go _ _ = parsefail
+        go c [] = c
+        go c ((t:r):ls)
+                | t == 'p' =
+                        let (fs, ls') = parsefiles [] ls
+                        in go ((fs, parseprocess r):c) ls'
+                | otherwise = parsefail
+        go _ _ = parsefail
 
-	parseprocess l = case splitnull l of
-		[pid, 'c':cmdline, ""] ->
-			case readish pid of
-				(Just n) -> ProcessInfo n cmdline
-				Nothing -> parsefail
-		_ -> parsefail
+        parseprocess l = case splitnull l of
+                [pid, 'c':cmdline, ""] ->
+                        case readish pid of
+                                (Just n) -> ProcessInfo n cmdline
+                                Nothing -> parsefail
+                _ -> parsefail
 
-	parsefiles c [] = (c, [])
-	parsefiles c (l:ls) = parsefiles' c (splitnull l) l ls
+        parsefiles c [] = (c, [])
+        parsefiles c (l:ls) = parsefiles' c (splitnull l) l ls
 
-	parsefiles' c ['a':mode, 'n':file, ""] _ ls =
-		parsefiles ((file, parsemode mode):c) ls
-	parsefiles' c (('p':_):_) l ls = (c, l:ls)
-	-- Some buggy versions of lsof emit a f field
-	-- that was not requested, so ignore it.
-	parsefiles' c (('f':_):rest) l ls = parsefiles' c rest l ls
-	parsefiles' _ _ _ _ = parsefail
+        parsefiles' c ['a':mode, 'n':file, ""] _ ls =
+                parsefiles ((file, parsemode mode):c) ls
+        parsefiles' c (('p':_):_) l ls = (c, l:ls)
+        -- Some buggy versions of lsof emit a f field
+        -- that was not requested, so ignore it.
+        parsefiles' c (('f':_):rest) l ls = parsefiles' c rest l ls
+        parsefiles' _ _ _ _ = parsefail
 
-	parsemode ('r':_) = OpenReadOnly
-	parsemode ('w':_) = OpenWriteOnly
-	parsemode ('u':_) = OpenReadWrite
-	parsemode _ = OpenUnknown
+        parsemode ('r':_) = OpenReadOnly
+        parsemode ('w':_) = OpenWriteOnly
+        parsemode ('u':_) = OpenReadWrite
+        parsemode _ = OpenUnknown
 
-	splitnull = splitc '\0'
+        splitnull = splitc '\0'
 
-	parsefail = giveup $ "failed to parse lsof output: " ++ show s
+        parsefail = giveup $ "failed to parse lsof output: " ++ show s

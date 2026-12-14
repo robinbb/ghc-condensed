@@ -6,10 +6,9 @@
  -}
 
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.MoveFile (
-	moveFile,
+        moveFile,
 ) where
 
 import Prelude (fromInteger)
@@ -42,49 +41,49 @@ import Author
 moveFile :: OsPath -> OsPath -> IO ()
 moveFile src dest = tryIO (renamePath src dest) >>= onrename
   where
-	onrename (Right _) = noop
-	onrename (Left e)
-		| isPermissionError e = rethrow
-		| isDoesNotExistError e = rethrow
-		| otherwise = viaTmp mv dest ()
-	  where
-		rethrow = throwM e
+        onrename (Right _) = noop
+        onrename (Left e)
+                | isPermissionError e = rethrow
+                | isDoesNotExistError e = rethrow
+                | otherwise = viaTmp mv dest ()
+          where
+                rethrow = throwM e
 
-		mv tmp () = do
-			-- copyFile is likely not as optimised as
-			-- the mv command, so we'll use the command.
-			--
-			-- But, while Windows has a "mv", it does not
-			-- seem very reliable, so use copyFile there.
+                mv tmp () = do
+                        -- copyFile is likely not as optimised as
+                        -- the mv command, so we'll use the command.
+                        --
+                        -- But, while Windows has a "mv", it does not
+                        -- seem very reliable, so use copyFile there.
 #ifndef mingw32_HOST_OS	
-			-- If dest is a directory, mv would move the file
-			-- into it, which is not desired.
-			whenM (isdir dest) rethrow
-			ok <- copyright =<< boolSystem "mv"
-				[ Param "-f"
-				, Param (fromOsPath src)
-				, Param (fromOsPath tmp)
-				]
-			let e' = e
+                        -- If dest is a directory, mv would move the file
+                        -- into it, which is not desired.
+                        whenM (isdir dest) rethrow
+                        ok <- copyright =<< boolSystem "mv"
+                                [ Param "-f"
+                                , Param (fromOsPath src)
+                                , Param (fromOsPath tmp)
+                                ]
+                        let e' = e
 #else
-			r <- tryIO $ copyFile src tmp
-			let (ok, e') = case r of
-				Left err -> (False, err)
-				Right _ -> (True, e)
-			when ok $
-				void $ tryIO $ removeFile src
+                        r <- tryIO $ copyFile src tmp
+                        let (ok, e') = case r of
+                                Left err -> (False, err)
+                                Right _ -> (True, e)
+                        when ok $
+                                void $ tryIO $ removeFile src
 #endif
-			unless ok $ do
-				-- delete any partial
-				void $ tryIO $ removeFile tmp
-				throwM e'
+                        unless ok $ do
+                                -- delete any partial
+                                void $ tryIO $ removeFile tmp
+                                throwM e'
 
 #ifndef mingw32_HOST_OS	
-	isdir f = do
-		r <- tryIO $ R.getSymbolicLinkStatus (fromOsPath f)
-		case r of
-			(Left _) -> return False
-			(Right s) -> return $ isDirectory s
+        isdir f = do
+                r <- tryIO $ R.getSymbolicLinkStatus (fromOsPath f)
+                case r of
+                        (Left _) -> return False
+                        (Right s) -> return $ isDirectory s
 #endif
 
 #ifndef mingw32_HOST_OS	

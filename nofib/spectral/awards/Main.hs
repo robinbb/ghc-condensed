@@ -49,21 +49,21 @@ perms m (n:ns) = map ((:) n) (perms (m-1) ns) ++ perms m ns
 
 -- Find the (sorted) list of possible awards for a list of scores
 awards scores =
-	award ("Gold",70) ++ award ("Silver",60) ++ award ("Bronze",50)
-	where sumscores = map (\ p -> (sum p, p)) (perms 3 scores)
-	      atleast threshold = filter (\(sum,_) -> sum >= threshold) sumscores
-	      award (name,threshold) = map (\ ps -> (name,ps)) (sort (atleast threshold))
+        award ("Gold",70) ++ award ("Silver",60) ++ award ("Bronze",50)
+        where sumscores = map (\ p -> (sum p, p)) (perms 3 scores)
+              atleast threshold = filter (\(sum,_) -> sum >= threshold) sumscores
+              award (name,threshold) = map (\ ps -> (name,ps)) (sort (atleast threshold))
 
 -- Find all possible awards for a list of scores, counting each score once only
 findawards scores | null theawards = []
-  	          | otherwise = firstaward : findawards (scores \\ perm)
-	where firstaward@(_,(_,perm)) = maybe (error "head: empty list") NE.head (NE.nonEmpty theawards)
-	      theawards = awards scores
+                  | otherwise = firstaward : findawards (scores \\ perm)
+        where firstaward@(_,(_,perm)) = maybe (error "head: empty list") NE.head (NE.nonEmpty theawards)
+              theawards = awards scores
 
 -- Find the awards for all competitors, each competitor is a pair of
 -- (Name, list of scores)
 findallawards competitors =
-	map (\ (name,scores) -> (name,findawards scores)) competitors
+        map (\ (name,scores) -> (name,findawards scores)) competitors
 
 
 competitors i =

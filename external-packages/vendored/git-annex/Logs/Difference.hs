@@ -6,10 +6,10 @@
  -}
 
 module Logs.Difference (
-	recordDifferences,
-	recordedDifferences,
-	recordedDifferencesFor,
-	module Logs.Difference.Pure
+        recordDifferences,
+        recordedDifferences,
+        recordedDifferencesFor,
+        module Logs.Difference.Pure
 ) where
 
 import Data.Function (($), (.))
@@ -27,11 +27,11 @@ import Logs.Difference.Pure
 
 recordDifferences :: Differences -> UUID -> Annex ()
 recordDifferences ds@(Differences {}) uuid = do
-	c <- currentVectorClock
-	Annex.Branch.change (Annex.Branch.RegardingUUID [uuid]) differenceLog $
-		buildLogOld byteString 
-			. changeLog c uuid (encodeBS $ showDifferences ds) 
-			. parseLogOld A.takeByteString
+        c <- currentVectorClock
+        Annex.Branch.change (Annex.Branch.RegardingUUID [uuid]) differenceLog $
+                buildLogOld byteString 
+                        . changeLog c uuid (encodeBS $ showDifferences ds) 
+                        . parseLogOld A.takeByteString
 recordDifferences UnknownDifferences _ = return ()
 
 -- Map of UUIDs that have Differences recorded.

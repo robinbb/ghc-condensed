@@ -64,82 +64,82 @@ mkYesodDispatch "WebApp" $(parseRoutesFile "Assistant/WebApp/routes")
 type Url = String
 
 webAppThread
-	:: AssistantData
-	-> UrlRenderer
-	-> Bool
-	-> Maybe String
-	-> Maybe (IO Url)
-	-> Maybe HostName
-	-> Maybe PortNumber
-	-> Maybe (Url -> OsPath -> IO ())
-	-> NamedThread
+        :: AssistantData
+        -> UrlRenderer
+        -> Bool
+        -> Maybe String
+        -> Maybe (IO Url)
+        -> Maybe HostName
+        -> Maybe PortNumber
+        -> Maybe (Url -> OsPath -> IO ())
+        -> NamedThread
 webAppThread assistantdata urlrenderer noannex cannotrun postfirstrun listenhost listenport onstartup = thread $ liftIO $ do
-	listenhost' <- if isJust listenhost
-		then pure listenhost
-		else getAnnex $ annexListen <$> Annex.getGitConfig
-	listenport' <- if isJust listenport
-		then pure listenport
-		else getAnnex $ annexPort <$> Annex.getGitConfig
-	tlssettings <- getAnnex getTlsSettings
-	webapp <- WebApp
-		<$> pure assistantdata
-		<*> genAuthToken 128
-		<*> getreldir
-		<*> pure staticRoutes
-		<*> pure postfirstrun
-		<*> pure cannotrun
-		<*> pure noannex
-		<*> pure listenhost'
-		<*> newWormholePairingState
-	setUrlRenderer urlrenderer $ yesodRender webapp (pack "")
-	app <- toWaiAppPlain webapp
-	app' <- ifM (fromMaybe False <$> (getAnnex $ Just . annexDebug <$> Annex.getGitConfig))
-		( return $ logStdout app
-		, return app
-		)
-	runWebApp tlssettings listenhost' listenport' app' $ \addr -> if noannex
-		then withTmpFile (literalOsPath "webapp.html") $ \tmpfile h -> do
-			hClose h
-			go tlssettings addr webapp tmpfile Nothing
-		else do
-			htmlshim <- getAnnex' $ fromRepo gitAnnexHtmlShim
-			urlfile <- getAnnex' $ fromRepo gitAnnexUrlFile
-			go tlssettings addr webapp htmlshim (Just urlfile)
+        listenhost' <- if isJust listenhost
+                then pure listenhost
+                else getAnnex $ annexListen <$> Annex.getGitConfig
+        listenport' <- if isJust listenport
+                then pure listenport
+                else getAnnex $ annexPort <$> Annex.getGitConfig
+        tlssettings <- getAnnex getTlsSettings
+        webapp <- WebApp
+                <$> pure assistantdata
+                <*> genAuthToken 128
+                <*> getreldir
+                <*> pure staticRoutes
+                <*> pure postfirstrun
+                <*> pure cannotrun
+                <*> pure noannex
+                <*> pure listenhost'
+                <*> newWormholePairingState
+        setUrlRenderer urlrenderer $ yesodRender webapp (pack "")
+        app <- toWaiAppPlain webapp
+        app' <- ifM (fromMaybe False <$> (getAnnex $ Just . annexDebug <$> Annex.getGitConfig))
+                ( return $ logStdout app
+                , return app
+                )
+        runWebApp tlssettings listenhost' listenport' app' $ \addr -> if noannex
+                then withTmpFile (literalOsPath "webapp.html") $ \tmpfile h -> do
+                        hClose h
+                        go tlssettings addr webapp tmpfile Nothing
+                else do
+                        htmlshim <- getAnnex' $ fromRepo gitAnnexHtmlShim
+                        urlfile <- getAnnex' $ fromRepo gitAnnexUrlFile
+                        go tlssettings addr webapp htmlshim (Just urlfile)
   where
-	-- The webapp thread does not wait for the startupSanityCheckThread
-	-- to finish, so that the user interface remains responsive while
-	-- that's going on.
-	thread = namedThreadUnchecked "WebApp"
-	getreldir
-		| noannex = return Nothing
-		| otherwise = Just . fromOsPath <$>
-			(relHome =<< absPath =<< getAnnex' (fromRepo repoPath))
-	go tlssettings addr webapp htmlshim urlfile = do
-		let url = myUrl tlssettings webapp addr
-		maybe noop (`writeFileProtected` url) urlfile
-		writeHtmlShim "Starting webapp..." url htmlshim
-		maybe noop (\a -> a url htmlshim) onstartup
+        -- The webapp thread does not wait for the startupSanityCheckThread
+        -- to finish, so that the user interface remains responsive while
+        -- that's going on.
+        thread = namedThreadUnchecked "WebApp"
+        getreldir
+                | noannex = return Nothing
+                | otherwise = Just . fromOsPath <$>
+                        (relHome =<< absPath =<< getAnnex' (fromRepo repoPath))
+        go tlssettings addr webapp htmlshim urlfile = do
+                let url = myUrl tlssettings webapp addr
+                maybe noop (`writeFileProtected` url) urlfile
+                writeHtmlShim "Starting webapp..." url htmlshim
+                maybe noop (\a -> a url htmlshim) onstartup
 
-	getAnnex a
-		| noannex = pure Nothing
-		| otherwise = getAnnex' a
-	getAnnex' = runThreadState (threadState assistantdata)
+        getAnnex a
+                | noannex = pure Nothing
+                | otherwise = getAnnex' a
+        getAnnex' = runThreadState (threadState assistantdata)
 
 myUrl :: Maybe TLS.TLSSettings -> WebApp -> SockAddr -> Url
 myUrl tlssettings webapp addr = unpack $ yesodRender webapp urlbase DashboardR []
   where
-	urlbase = pack $ proto ++ "://" ++ show addr
-	proto
-		| isJust tlssettings = "https"
-		| otherwise = "http"
+        urlbase = pack $ proto ++ "://" ++ show addr
+        proto
+                | isJust tlssettings = "https"
+                | otherwise = "http"
 
 getTlsSettings :: Annex (Maybe TLS.TLSSettings)
 getTlsSettings = do
-	cert <- fromRepo gitAnnexWebCertificate
-	privkey <- fromRepo gitAnnexWebPrivKey
-	ifM (liftIO $ allM doesFileExist [cert, privkey])
-		( return $ Just $ TLS.tlsSettings
-			(fromOsPath cert)
-			(fromOsPath privkey)
-		, return Nothing
-		)
+        cert <- fromRepo gitAnnexWebCertificate
+        privkey <- fromRepo gitAnnexWebPrivKey
+        ifM (liftIO $ allM doesFileExist [cert, privkey])
+                ( return $ Just $ TLS.tlsSettings
+                        (fromOsPath cert)
+                        (fromOsPath privkey)
+                , return Nothing
+                )

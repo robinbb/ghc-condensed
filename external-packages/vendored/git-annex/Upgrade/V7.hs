@@ -37,64 +37,64 @@ import System.PosixCompat.Files (isSymbolicLink)
 
 upgrade :: Bool -> Annex UpgradeResult
 upgrade automatic = do
-	unless automatic $
-		showAction "v7 to v8"
+        unless automatic $
+                showAction "v7 to v8"
 
-	-- The fsck databases are not transitioned here; any running
-	-- incremental fsck can continue to write to the old database.
-	-- The next time an incremental fsck is started, it will delete the
-	-- old database, and just re-fsck the files.
-	
-	-- The old content identifier database is deleted here, but the
-	-- new database is not populated. It will be automatically
-	-- populated from the git-annex branch the next time it is used.
-	removeOldDb =<< fromRepo gitAnnexContentIdentifierDbDirOld
-	liftIO . removeWhenExistsWith removeFile
-		=<< fromRepo gitAnnexContentIdentifierLockOld
+        -- The fsck databases are not transitioned here; any running
+        -- incremental fsck can continue to write to the old database.
+        -- The next time an incremental fsck is started, it will delete the
+        -- old database, and just re-fsck the files.
+        
+        -- The old content identifier database is deleted here, but the
+        -- new database is not populated. It will be automatically
+        -- populated from the git-annex branch the next time it is used.
+        removeOldDb =<< fromRepo gitAnnexContentIdentifierDbDirOld
+        liftIO . removeWhenExistsWith removeFile
+                =<< fromRepo gitAnnexContentIdentifierLockOld
 
-	-- The export databases are deleted here. The new databases
-	-- will be populated by the next thing that needs them, the same
-	-- way as they would be in a fresh clone.
-	removeOldDb =<< calcRepo' gitAnnexExportDir
+        -- The export databases are deleted here. The new databases
+        -- will be populated by the next thing that needs them, the same
+        -- way as they would be in a fresh clone.
+        removeOldDb =<< calcRepo' gitAnnexExportDir
 
-	populateKeysDb
-	removeOldDb =<< fromRepo gitAnnexKeysDbOld
-	liftIO . removeWhenExistsWith removeFile
-		=<< fromRepo gitAnnexKeysDbIndexCacheOld
-	liftIO . removeWhenExistsWith removeFile
-		=<< fromRepo gitAnnexKeysDbLockOld
-	
-	updateSmudgeFilter
+        populateKeysDb
+        removeOldDb =<< fromRepo gitAnnexKeysDbOld
+        liftIO . removeWhenExistsWith removeFile
+                =<< fromRepo gitAnnexKeysDbIndexCacheOld
+        liftIO . removeWhenExistsWith removeFile
+                =<< fromRepo gitAnnexKeysDbLockOld
+        
+        updateSmudgeFilter
 
-	return UpgradeSuccess
+        return UpgradeSuccess
 
 gitAnnexKeysDbOld :: Git.Repo -> OsPath
 gitAnnexKeysDbOld r = gitAnnexDir r </> literalOsPath "keys"
 
 gitAnnexKeysDbLockOld :: Git.Repo -> OsPath
 gitAnnexKeysDbLockOld r =
-	gitAnnexKeysDbOld r <> literalOsPath ".lck"
+        gitAnnexKeysDbOld r <> literalOsPath ".lck"
 
 gitAnnexKeysDbIndexCacheOld :: Git.Repo -> OsPath
 gitAnnexKeysDbIndexCacheOld r =
-	gitAnnexKeysDbOld r <> literalOsPath ".cache"
+        gitAnnexKeysDbOld r <> literalOsPath ".cache"
 
 gitAnnexContentIdentifierDbDirOld :: Git.Repo -> OsPath
 gitAnnexContentIdentifierDbDirOld r =
-	gitAnnexDir r </> literalOsPath "cids"
+        gitAnnexDir r </> literalOsPath "cids"
 
 gitAnnexContentIdentifierLockOld :: Git.Repo -> OsPath
 gitAnnexContentIdentifierLockOld r =
-	gitAnnexContentIdentifierDbDirOld r <> literalOsPath ".lck"
+        gitAnnexContentIdentifierDbDirOld r <> literalOsPath ".lck"
 
 removeOldDb :: OsPath -> Annex ()
 removeOldDb db =
-	whenM (liftIO $ doesDirectoryExist db) $ do
-		v <- liftIO $ tryNonAsync $
-			removePathForcibly db
-		case v of
-			Left ex -> giveup $ "Failed removing old database directory " ++ fromOsPath db ++ " during upgrade (" ++ show ex ++ ") -- delete that and re-run git-annex to finish the upgrade."
-			Right () -> return ()
+        whenM (liftIO $ doesDirectoryExist db) $ do
+                v <- liftIO $ tryNonAsync $
+                        removePathForcibly db
+                case v of
+                        Left ex -> giveup $ "Failed removing old database directory " ++ fromOsPath db ++ " during upgrade (" ++ show ex ++ ") -- delete that and re-run git-annex to finish the upgrade."
+                        Right () -> return ()
 
 -- Populate the new keys database with associated files and inode caches.
 --
@@ -116,21 +116,21 @@ removeOldDb db =
 -- finally get its inode cached.
 populateKeysDb :: Annex ()
 populateKeysDb = unlessM isBareRepo $ do
-	top <- fromRepo Git.repoPath
-	(l, cleanup) <- inRepo $ LsFiles.inodeCaches [top]
-	forM_ l $ \case
-		(_f, Nothing) -> giveup "Unable to parse git ls-files --debug output while upgrading git-annex sqlite databases."
-		(f, Just ic) -> unlessM (liftIO $ catchBoolIO $ isSymbolicLink <$> R.getSymbolicLinkStatus (fromOsPath f)) $ do
-			catKeyFile f >>= \case
-				Nothing -> noop
-				Just k -> do
-					topf <- inRepo $ toTopFilePath f
-					Database.Keys.runWriter AssociatedTable $ \h -> liftIO $
-						Database.Keys.SQL.addAssociatedFile k topf h
-					Database.Keys.runWriter ContentTable $ \h -> liftIO $
-						Database.Keys.SQL.addInodeCaches k [ic] h
-	liftIO $ void cleanup
-	Database.Keys.closeDb
+        top <- fromRepo Git.repoPath
+        (l, cleanup) <- inRepo $ LsFiles.inodeCaches [top]
+        forM_ l $ \case
+                (_f, Nothing) -> giveup "Unable to parse git ls-files --debug output while upgrading git-annex sqlite databases."
+                (f, Just ic) -> unlessM (liftIO $ catchBoolIO $ isSymbolicLink <$> R.getSymbolicLinkStatus (fromOsPath f)) $ do
+                        catKeyFile f >>= \case
+                                Nothing -> noop
+                                Just k -> do
+                                        topf <- inRepo $ toTopFilePath f
+                                        Database.Keys.runWriter AssociatedTable $ \h -> liftIO $
+                                                Database.Keys.SQL.addAssociatedFile k topf h
+                                        Database.Keys.runWriter ContentTable $ \h -> liftIO $
+                                                Database.Keys.SQL.addInodeCaches k [ic] h
+        liftIO $ void cleanup
+        Database.Keys.closeDb
 
 -- The gitatrributes used to have a line that prevented filtering dotfiles,
 -- but now they are filtered and annex.dotfiles controls whether they get
@@ -140,14 +140,14 @@ populateKeysDb = unlessM isBareRepo $ do
 -- checked into the repository.
 updateSmudgeFilter :: Annex ()
 updateSmudgeFilter = do
-	lf <- Annex.fromRepo Git.attributesLocal
-	ls <- liftIO $ map decodeBS . fileLines'
-		<$> catchDefaultIO "" (F.readFile' lf)
-	let ls' = removedotfilter ls
-	when (ls /= ls') $
-		liftIO $ writeFileString lf (unlines ls')
+        lf <- Annex.fromRepo Git.attributesLocal
+        ls <- liftIO $ map decodeBS . fileLines'
+                <$> catchDefaultIO "" (F.readFile' lf)
+        let ls' = removedotfilter ls
+        when (ls /= ls') $
+                liftIO $ writeFileString lf (unlines ls')
   where
-	removedotfilter ("* filter=annex":".* !filter":rest) =
-		"* filter=annex" : removedotfilter rest
-	removedotfilter (l:ls) = l : removedotfilter ls
-	removedotfilter [] = []
+        removedotfilter ("* filter=annex":".* !filter":rest) =
+                "* filter=annex" : removedotfilter rest
+        removedotfilter (l:ls) = l : removedotfilter ls
+        removedotfilter [] = []

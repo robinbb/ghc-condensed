@@ -188,18 +188,18 @@ sqrtReal xr@(RealC x) =
         dx  = msd x 0
         hdx = if dx >= 0 then (dx+1) `quot` 2 else dx `quot` 2
 
-	f n dx xr m = if m >= 0
+        f n dx xr m = if m >= 0
               then 0
               else if m == -1
                    then scale ((round . sqrt . fromInteger)
 
-					(evalReal xr (dx - 10)))
-			      (5-hx+n)
+                                        (evalReal xr (dx - 10)))
+                              (5-hx+n)
                    else (fm + xv `quot` fm) `quot` 2
               where hm = (m-1) `quot` 2
                     fm = (f n dx xr hm)
                     xv = evalReal xr (n+n)
-		    hx = dx `quot` 2
+                    hx = dx `quot` 2
 
 -------------------------------------------------------------------------------
 

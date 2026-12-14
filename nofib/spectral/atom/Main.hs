@@ -46,7 +46,7 @@ test = runExperiment testforce 0.02 [1.0] (State [1.0] [0.0])
 testforce :: ForceLaw [Float]
 testforce _ [] = []
 testforce k ( (State pos _):atoms) = (-1.0) .* k * pos:
-		                       testforce k atoms
+                                       testforce k atoms
 
 {-
 The test force: K is a list of spring
@@ -122,8 +122,8 @@ runExperiment :: ForceLaw a -> Float -> a -> AtomState -> StateStream
 	but takes 3 seconds under hugs....
 -}
 runExperiment law dt param init = init : zipWith (propagate dt)
-              				     (law param stream)
-              				     stream
+                                             (law param stream)
+                                             stream
                    where  stream =
                              runExperiment law dt param init
 
@@ -177,17 +177,17 @@ Numerical Lists
 -}
 
 instance Num a => Num [a] where
-	negate (f:fs) = (negate f):(negate fs)
-	negate _ = error "negate: unexpected argument"
-	l + []        = l
-	[] + l	  = l
-	(f:fs) + (g:gs) = (f+g):fs+gs
-	_ * []     = []
-	[] * _	   = []
-	(f:_) * (g:gs) = (f*g):(gs*gs)
-	fromInteger c = fromInteger c : [0]
-	abs = error "abs: not implemented"
-	signum = error "signum: not implemented"
+        negate (f:fs) = (negate f):(negate fs)
+        negate _ = error "negate: unexpected argument"
+        l + []        = l
+        [] + l    = l
+        (f:fs) + (g:gs) = (f+g):fs+gs
+        _ * []     = []
+        [] * _     = []
+        (f:_) * (g:gs) = (f*g):(gs*gs)
+        fromInteger c = fromInteger c : [0]
+        abs = error "abs: not implemented"
+        signum = error "signum: not implemented"
 
 
 (.*):: Num a => a-> [a] -> [a]

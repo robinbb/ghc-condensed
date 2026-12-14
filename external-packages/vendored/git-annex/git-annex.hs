@@ -35,23 +35,23 @@ import Utility.Env.Set
 
 main :: IO ()
 main = sanitizeTopLevelExceptionMessages $ withSocketsDo $ do
-	useFileSystemEncoding
-	ps <- getArgs
+        useFileSystemEncoding
+        ps <- getArgs
 #ifdef mingw32_HOST_OS
-	winEnv
+        winEnv
 #endif
-	run ps =<< getProgName
+        run ps =<< getProgName
   where
-	run ps n = case M.lookup (takeFileName n) otherMulticallCommands of
-		Just GitAnnexShell -> CmdLine.GitAnnexShell.run ps
-		Just GitRemoteAnnex -> CmdLine.GitRemoteAnnex.run ps
-		Just GitRemoteP2PAnnex -> CmdLine.GitRemoteP2PAnnex.run ps
-		Just GitRemoteTorAnnex -> CmdLine.GitRemoteTorAnnex.run ps
-		Nothing -> CmdLine.GitAnnex.run
-			Test.optParser
-			Test.runner
-			Benchmark.mkGenerator
-			ps
+        run ps n = case M.lookup (takeFileName n) otherMulticallCommands of
+                Just GitAnnexShell -> CmdLine.GitAnnexShell.run ps
+                Just GitRemoteAnnex -> CmdLine.GitRemoteAnnex.run ps
+                Just GitRemoteP2PAnnex -> CmdLine.GitRemoteP2PAnnex.run ps
+                Just GitRemoteTorAnnex -> CmdLine.GitRemoteTorAnnex.run ps
+                Nothing -> CmdLine.GitAnnex.run
+                        Test.optParser
+                        Test.runner
+                        Benchmark.mkGenerator
+                        ps
 
 #ifdef mingw32_HOST_OS
 {- On Windows, if HOME is not set, probe it and set it.
@@ -64,8 +64,8 @@ main = sanitizeTopLevelExceptionMessages $ withSocketsDo $ do
  -}
 winEnv :: IO ()
 winEnv = do
-	home <- myHomeDir
-	setEnv "HOME" home False
-	setEnv "CYGWIN" "nodosfilewarning" True
-	unsetEnv "TZ"
+        home <- myHomeDir
+        setEnv "HOME" home False
+        setEnv "CYGWIN" "nodosfilewarning" True
+        unsetEnv "TZ"
 #endif

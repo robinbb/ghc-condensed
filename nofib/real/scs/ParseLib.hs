@@ -21,25 +21,25 @@ empty = (\x -> [([], x)])
 -- Parser Generators:
 
 character' :: Char -> Parser Char
-character' c x		| null x		= []
-			| c == maybe (error "head: empty list") NE.head (NE.nonEmpty x)		= [(maybe (error "head: empty list") NE.head (NE.nonEmpty x), maybe (error "tail: empty list") NE.tail (NE.nonEmpty x))]
-			| otherwise		= []
+character' c x          | null x                = []
+                        | c == maybe (error "head: empty list") NE.head (NE.nonEmpty x)         = [(maybe (error "head: empty list") NE.head (NE.nonEmpty x), maybe (error "tail: empty list") NE.tail (NE.nonEmpty x))]
+                        | otherwise             = []
 
 parse_if' :: (Char -> Bool) -> Parser Char
-parse_if' p x		| null x		= []
-			| p (maybe (error "head: empty list") NE.head (NE.nonEmpty x))		= [(maybe (error "head: empty list") NE.head (NE.nonEmpty x), maybe (error "tail: empty list") NE.tail (NE.nonEmpty x))]
-			| otherwise		= []
+parse_if' p x           | null x                = []
+                        | p (maybe (error "head: empty list") NE.head (NE.nonEmpty x))          = [(maybe (error "head: empty list") NE.head (NE.nonEmpty x), maybe (error "tail: empty list") NE.tail (NE.nonEmpty x))]
+                        | otherwise             = []
 
 string' :: String -> Parser String
-string' s x		| s == fst split	= [split]
-			| otherwise		= []
+string' s x             | s == fst split        = [split]
+                        | otherwise             = []
   where
-	split					= splitAt (length s) x
+        split                                   = splitAt (length s) x
 
 parse_while' :: (Char -> Bool) -> Parser String
-parse_while' p x	| null x		= []
-			| p (maybe (error "head: empty list") NE.head (NE.nonEmpty x))		= [span p x]
-			| otherwise		= []
+parse_while' p x        | null x                = []
+                        | p (maybe (error "head: empty list") NE.head (NE.nonEmpty x))          = [span p x]
+                        | otherwise             = []
 
 -- Elementary Parser Combinators:
 
@@ -58,10 +58,10 @@ transform :: (a -> b) -> Parser a -> Parser b
 transform f p s = [(f r, x) | (r, x) <- p s]
 
 allow_null :: Parser [a] -> Parser [a]
-allow_null p x	| null result	= [([], x)]
-		| otherwise	= result
+allow_null p x  | null result   = [([], x)]
+                | otherwise     = result
   where
-	result			= p x
+        result                  = p x
 
 forbid_null :: Parser [a] -> Parser [a]
 forbid_null p = filter (\(r, _) -> (not . null) r) . p
@@ -89,14 +89,14 @@ remove_right :: Parser a -> Parser b -> Parser a
 remove_right p1 p2 = transform fst (sequence2 p1 p2)
 
 enclose :: Parser a -> Parser b -> Parser c -> Parser b
-enclose p1 p2 p3 		= transform take_mid (sequence3 p1 p2 p3)
+enclose p1 p2 p3                = transform take_mid (sequence3 p1 p2 p3)
   where
-	take_mid (_, b, _)	= b
+        take_mid (_, b, _)      = b
 
 glue :: Parser a -> Parser b -> Parser c -> Parser (a, c)
-glue p1 p2 p3			= transform drop_mid (sequence3 p1 p2 p3)
+glue p1 p2 p3                   = transform drop_mid (sequence3 p1 p2 p3)
   where
-	drop_mid (a, _, c)	= (a, c)
+        drop_mid (a, _, c)      = (a, c)
 
 -- Elementary Parser:
 

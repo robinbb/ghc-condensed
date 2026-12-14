@@ -9,12 +9,12 @@
 {-# LANGUAGE CPP #-}
 
 module Annex.Magic (
-	Magic,
-	MimeType,
-	MimeEncoding,
-	initMagicMime,
-	getMagicMimeType,
-	getMagicMimeEncoding,
+        Magic,
+        MimeType,
+        MimeEncoding,
+        initMagicMime,
+        getMagicMimeType,
+        getMagicMimeEncoding,
 ) where
 
 import Data.String (fromString)
@@ -38,14 +38,14 @@ type Magic = ()
 initMagicMime :: IO (Maybe Magic)
 #ifdef WITH_MAGICMIME
 initMagicMime = catchMaybeIO $ do
-	m <- magicOpen [MagicMime]
-	liftIO $ getEnv "GIT_ANNEX_DIR" >>= \case
-		Nothing -> magicLoadDefault m
-		Just d -> magicLoad m $ fromOsPath $
-			toOsPath d
-				</> literalOsPath "magic"
-				</> literalOsPath "magic.mgc"
-	return m
+        m <- magicOpen [MagicMime]
+        liftIO $ getEnv "GIT_ANNEX_DIR" >>= \case
+                Nothing -> magicLoadDefault m
+                Just d -> magicLoad m $ fromOsPath $
+                        toOsPath d
+                                </> literalOsPath "magic"
+                                </> literalOsPath "magic.mgc"
+        return m
 #else
 initMagicMime = return Nothing
 #endif
@@ -54,12 +54,12 @@ getMagicMime :: Magic -> OsPath -> IO (Maybe (MimeType, MimeEncoding))
 #ifdef WITH_MAGICMIME
 getMagicMime m f = Just . parse <$> magicConcurrentSafe (magicFile m (fromOsPath f))
   where
-	parse s = 
-		let (mimetype, rest) = separate (== ';') s
-		in case rest of
-			(' ':'c':'h':'a':'r':'s':'e':'t':'=':mimeencoding) -> 
-				(mimetype, mimeencoding)
-			_ -> (mimetype, "")
+        parse s = 
+                let (mimetype, rest) = separate (== ';') s
+                in case rest of
+                        (' ':'c':'h':'a':'r':'s':'e':'t':'=':mimeencoding) -> 
+                                (mimetype, mimeencoding)
+                        _ -> (mimetype, "")
 #else
 getMagicMime _ _ = return Nothing
 #endif

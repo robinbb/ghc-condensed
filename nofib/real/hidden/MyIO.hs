@@ -14,14 +14,14 @@ type InputCont = [String] -> IO ()
 
 getFilename :: (String -> InputCont) -> InputCont
 getFilename success inp =
-	getArgs >>= \ args ->
-	case  args  of
-		"help":_ -> usage
-		[filename] -> success filename inp
-		[] -> fromInp inp
-		_ -> usage
+        getArgs >>= \ args ->
+        case  args  of
+                "help":_ -> usage
+                [filename] -> success filename inp
+                [] -> fromInp inp
+                _ -> usage
   where
-	fromInp = error "fromInp"
+        fromInp = error "fromInp"
 {-OLD:
 	fromInp [] = return ()
 	fromInp (filename:rest) =
@@ -34,9 +34,9 @@ usage = hPutStr stderr "Usage: hiddenline [filename of object]\n"
 
 getDirection,getit :: (Vector -> InputCont) -> InputCont
 getDirection success inp =
-	hPutStr stderr ("Give a view direction in the form of: x,y,z\n"++
-			   "or 'quit' to stop\n") >>
-	getit success inp
+        hPutStr stderr ("Give a view direction in the form of: x,y,z\n"++
+                           "or 'quit' to stop\n") >>
+        getit success inp
 
 getit _          [] = return ()
 getit _ ("quit":_) = return ()
@@ -48,11 +48,11 @@ getit success      (l:ls) =
 
 process :: (Vector -> String -> String) -> String -> InputCont
 process f filename =
-	getDirection
+        getDirection
                 (\ viewdir ls ->
-		   readFile filename >>= \ cs ->
-		   printFrom viewdir (process f filename) cs ls
-		)
-	where printFrom viewdir cont cs ls =
-		-- putStr (f viewdir cs) >> cont ls
-		evaluate (hash (f viewdir cs)) >> cont ls
+                   readFile filename >>= \ cs ->
+                   printFrom viewdir (process f filename) cs ls
+                )
+        where printFrom viewdir cont cs ls =
+                -- putStr (f viewdir cs) >> cont ls
+                evaluate (hash (f viewdir cs)) >> cont ls

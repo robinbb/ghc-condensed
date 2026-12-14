@@ -8,15 +8,15 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 module Annex.MetaData.StandardFields (
-	tagMetaField,
-	yearMetaField,
-	monthMetaField,
-	dayMetaField,
-	isDateMetaField,
-	lastChangedField,
-	mkLastChangedField,
-	isLastChangedField,
-	itemIdField
+        tagMetaField,
+        yearMetaField,
+        monthMetaField,
+        dayMetaField,
+        isDateMetaField,
+        lastChangedField,
+        mkLastChangedField,
+        isLastChangedField,
+        itemIdField
 ) where
 
 import Data.String (fromString)
@@ -43,10 +43,10 @@ dayMetaField = mkMetaFieldUnchecked "day"
 
 isDateMetaField :: MetaField -> Bool
 isDateMetaField f
-	| f == yearMetaField = True
-	| f == monthMetaField = True
-	| f == dayMetaField = True
-	| otherwise = False
+        | f == yearMetaField = True
+        | f == monthMetaField = True
+        | f == dayMetaField = True
+        | otherwise = False
 
 lastChangedField :: MetaField
 lastChangedField = mkMetaFieldUnchecked lastchanged
@@ -56,10 +56,10 @@ mkLastChangedField f = mkMetaFieldUnchecked (fromMetaField f <> lastchangedSuffi
 
 isLastChangedField :: MetaField -> Bool
 isLastChangedField f
-	| f == lastChangedField = True
-	| otherwise = lastchanged `T.isSuffixOf` s && s /= lastchangedSuffix
+        | f == lastChangedField = True
+        | otherwise = lastchanged `T.isSuffixOf` s && s /= lastchangedSuffix
   where
-	s = fromMetaField f
+        s = fromMetaField f
 
 lastchanged :: T.Text
 lastchanged = "lastchanged"

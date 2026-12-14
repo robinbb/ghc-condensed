@@ -57,5 +57,5 @@ Finally, we convert a continued fraction to digits by repeatedly multiplying by 
 > e n = takeDigits n eContFrac
 
 > main = replicateM_ 100 $ do
->	[digits] <- getArgs
->	print (hash (show (e (read digits))))
+>       [digits] <- getArgs
+>       print (hash (show (e (read digits))))

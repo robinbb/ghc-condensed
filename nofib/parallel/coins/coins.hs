@@ -104,9 +104,9 @@ pay pri val coins accum =
                                           ((dropWhile (>c) coins')\\[c])
                                     in
                                       pay (pri-1)
-				          (val-c)
+                                          (val-c)
                                           new_coins
-     	                                  (c:accum)
+                                          (c:accum)
                            )
                            coin_vals )
 
@@ -133,10 +133,10 @@ pay1 pri val coins accum = res
                                           new_accum =
                                             map (\ x'@(c',q') -> if c==c' then (c',q'+1) else x') accum
                                         in
-                                      	  pay1 (pri-1)
-				      	      (val-c)
-                                      	      new_coins
-     	                              	      new_accum
+                                          pay1 (pri-1)
+                                              (val-c)
+                                              new_coins
+                                              new_accum
                            )
                            coins' )
 

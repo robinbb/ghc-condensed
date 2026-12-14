@@ -27,30 +27,30 @@ import qualified Data.Map as M
 
 fixupRepo :: Repo -> GitConfig -> IO Repo
 fixupRepo r c = do
-	let r' = disableWildcardExpansion r
-	r'' <- fixupUnusualRepos r' c
-	if annexDirect c
-		then return (fixupDirect r'')
-		else return r''
+        let r' = disableWildcardExpansion r
+        r'' <- fixupUnusualRepos r' c
+        if annexDirect c
+                then return (fixupDirect r'')
+                else return r''
 
 {- Disable git's built-in wildcard expansion, which is not wanted
  - when using it as plumbing by git-annex. -}
 disableWildcardExpansion :: Repo -> Repo
 disableWildcardExpansion r = r
-	{ gitGlobalOpts = gitGlobalOpts r ++ [Param "--literal-pathspecs"] }
+        { gitGlobalOpts = gitGlobalOpts r ++ [Param "--literal-pathspecs"] }
 
 {- Direct mode repos have core.bare=true, but are not really bare.
  - Fix up the Repo to be a non-bare repo, and arrange for git commands
  - run by git-annex to be passed parameters that override this setting. -}
 fixupDirect :: Repo -> Repo
 fixupDirect r@(Repo { location = l@(Local { gitdir = d, worktree = Nothing }) }) = do
-	r
-		{ location = l { worktree = Just (parentDir d) }
-		, gitGlobalOpts = gitGlobalOpts r ++
-			[ Param "-c"
-			, Param $ fromConfigKey coreBare ++ "=" ++ boolConfig False
-			]
-		}
+        r
+                { location = l { worktree = Just (parentDir d) }
+                , gitGlobalOpts = gitGlobalOpts r ++
+                        [ Param "-c"
+                        , Param $ fromConfigKey coreBare ++ "=" ++ boolConfig False
+                        ]
+                }
 fixupDirect r = r
 
 {- Submodules have their gitdir containing ".git/modules/", and
@@ -86,77 +86,77 @@ fixupDirect r = r
  -}
 fixupUnusualRepos :: Repo -> GitConfig -> IO Repo
 fixupUnusualRepos r@(Repo { location = Local { worktree = Just w, gitdir = d } }) c
-	| isNothing (annexVersion c) =
-		ifM (needsGitLinkFixup r)
-			( setworktreepath r
-			, return r
-			)
-	| needsSubmoduleFixup r = do
-		when (coreSymlinks c) $
-			(replacedotgit >> unsetcoreworktree)
-				`catchNonAsync` \e -> hPutStrLn stderr $
-					"warning: unable to convert submodule to form that will work with git-annex: " ++ show e
-		return $ r
-			{ config = M.delete "core.worktree" (config r)
-			}
-	| otherwise = ifM (needsGitLinkFixup r)
-		( do
-			if coreSymlinks c
-				then do
-					(replacedotgit >> worktreefixup)
-						`catchNonAsync` \e -> hPutStrLn stderr $
-							"warning: unable to convert .git file to symlink that will work with git-annex: " ++ show e
-					setworktreepath r
-				else setworktreepath r
-		, return r
-		)
+        | isNothing (annexVersion c) =
+                ifM (needsGitLinkFixup r)
+                        ( setworktreepath r
+                        , return r
+                        )
+        | needsSubmoduleFixup r = do
+                when (coreSymlinks c) $
+                        (replacedotgit >> unsetcoreworktree)
+                                `catchNonAsync` \e -> hPutStrLn stderr $
+                                        "warning: unable to convert submodule to form that will work with git-annex: " ++ show e
+                return $ r
+                        { config = M.delete "core.worktree" (config r)
+                        }
+        | otherwise = ifM (needsGitLinkFixup r)
+                ( do
+                        if coreSymlinks c
+                                then do
+                                        (replacedotgit >> worktreefixup)
+                                                `catchNonAsync` \e -> hPutStrLn stderr $
+                                                        "warning: unable to convert .git file to symlink that will work with git-annex: " ++ show e
+                                        setworktreepath r
+                                else setworktreepath r
+                , return r
+                )
   where
-	dotgit = w </> literalOsPath ".git"
+        dotgit = w </> literalOsPath ".git"
 
-	replacedotgit = whenM (doesFileExist dotgit) $ do
-		linktarget <- relPathDirToFile w d
-		removeWhenExistsWith removeFile dotgit
-		R.createSymbolicLink (fromOsPath linktarget) (fromOsPath dotgit)
-	
-	-- Unsetting a config fails if it's not set, so ignore failure.
-	unsetcoreworktree = void $ Git.Config.unset "core.worktree" r
-		
-	-- git-worktree sets up a "commondir" file that contains
-	-- the path to the main git directory.
-	-- Using --separate-git-dir does not.
-	commondirfile = d </> literalOsPath "commondir"
-	
-	readcommondirfile = catchDefaultIO Nothing $
-		fmap toOsPath . headMaybe . lines
-			<$> readFileString commondirfile
+        replacedotgit = whenM (doesFileExist dotgit) $ do
+                linktarget <- relPathDirToFile w d
+                removeWhenExistsWith removeFile dotgit
+                R.createSymbolicLink (fromOsPath linktarget) (fromOsPath dotgit)
+        
+        -- Unsetting a config fails if it's not set, so ignore failure.
+        unsetcoreworktree = void $ Git.Config.unset "core.worktree" r
+                
+        -- git-worktree sets up a "commondir" file that contains
+        -- the path to the main git directory.
+        -- Using --separate-git-dir does not.
+        commondirfile = d </> literalOsPath "commondir"
+        
+        readcommondirfile = catchDefaultIO Nothing $
+                fmap toOsPath . headMaybe . lines
+                        <$> readFileString commondirfile
 
-	setworktreepath r' = readcommondirfile >>= \case
-		Just gd -> return $ r'
-			{ mainWorkTreePath = Just gd
-			}
-		Nothing -> return r'
+        setworktreepath r' = readcommondirfile >>= \case
+                Just gd -> return $ r'
+                        { mainWorkTreePath = Just gd
+                        }
+                Nothing -> return r'
 
-	worktreefixup = readcommondirfile >>= \case
-		Just gd -> do
-			-- Make the worktree's git directory
-			-- contain an annex symlink to the main
-			-- repository's annex directory.
-			let linktarget = gd </> literalOsPath "annex"
-			R.createSymbolicLink (fromOsPath linktarget) $
-				fromOsPath $ dotgit </> literalOsPath "annex"
-		Nothing -> return ()
+        worktreefixup = readcommondirfile >>= \case
+                Just gd -> do
+                        -- Make the worktree's git directory
+                        -- contain an annex symlink to the main
+                        -- repository's annex directory.
+                        let linktarget = gd </> literalOsPath "annex"
+                        R.createSymbolicLink (fromOsPath linktarget) $
+                                fromOsPath $ dotgit </> literalOsPath "annex"
+                Nothing -> return ()
 fixupUnusualRepos r _ = return r
 
 needsSubmoduleFixup :: Repo -> Bool
 needsSubmoduleFixup (Repo { location = (Local { worktree = Just _, gitdir = d }) }) =
-	(literalOsPath ".git" </> literalOsPath "modules") `OS.isInfixOf` d
+        (literalOsPath ".git" </> literalOsPath "modules") `OS.isInfixOf` d
 needsSubmoduleFixup _ = False
 
 needsGitLinkFixup :: Repo -> IO Bool
 needsGitLinkFixup (Repo { location = (Local { worktree = Just wt, gitdir = d }) })
-	-- Optimization: Avoid statting .git in the common case; only
-	-- when the gitdir is not in the usual place inside the worktree
-	-- might .git be a file.
-	| wt </> literalOsPath ".git" == d = return False
-	| otherwise = doesFileExist (wt </> literalOsPath ".git")
+        -- Optimization: Avoid statting .git in the common case; only
+        -- when the gitdir is not in the usual place inside the worktree
+        -- might .git be a file.
+        | wt </> literalOsPath ".git" == d = return False
+        | otherwise = doesFileExist (wt </> literalOsPath ".git")
 needsGitLinkFixup _ = return False

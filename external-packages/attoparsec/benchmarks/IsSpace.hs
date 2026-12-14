@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wall -Wtabs #-}
+{-# OPTIONS_GHC -Wall #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 ----------------------------------------------------------------
 --                                                    2010.10.09

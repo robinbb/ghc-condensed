@@ -12,16 +12,16 @@
  -}
 
 module Utility.NotificationBroadcaster (
-	NotificationBroadcaster,
-	NotificationHandle,
-	NotificationId,
-	newNotificationBroadcaster,
-	newNotificationHandle,
-	notificationHandleToId,
-	notificationHandleFromId,
-	sendNotification,
-	waitNotification,
-	checkNotification,
+        NotificationBroadcaster,
+        NotificationHandle,
+        NotificationId,
+        newNotificationBroadcaster,
+        newNotificationHandle,
+        notificationHandleToId,
+        notificationHandleFromId,
+        sendNotification,
+        waitNotification,
+        checkNotification,
 ) where
 
 import Data.Bool (Bool(False, True))
@@ -42,7 +42,7 @@ import Control.Concurrent.STM
 type NotificationBroadcaster = TMVar [TMVar ()]
 
 newtype NotificationId = NotificationId Int
-	deriving (Read, Show, Eq, Ord)
+        deriving (Read, Show, Eq, Ord)
 
 {- Handle given out to an individual client. -}
 data NotificationHandle = NotificationHandle NotificationBroadcaster NotificationId
@@ -60,16 +60,16 @@ newNotificationBroadcaster = atomically $ newTMVar []
  -}
 newNotificationHandle :: Bool -> NotificationBroadcaster -> IO NotificationHandle
 newNotificationHandle force b = NotificationHandle
-	<$> pure b
-	<*> addclient
+        <$> pure b
+        <*> addclient
   where
-	addclient = atomically $ do
-		s <- if force
-			then newTMVar ()
-			else newEmptyTMVar
-		l <- takeTMVar b
-		putTMVar b $ l ++ [s]
-		return $ NotificationId $ length l
+        addclient = atomically $ do
+                s <- if force
+                        then newTMVar ()
+                        else newEmptyTMVar
+                l <- takeTMVar b
+                putTMVar b $ l ++ [s]
+                return $ NotificationId $ length l
 
 {- Extracts the identifier from a notification handle.
  - This can be used to eg, pass the identifier through to a WebApp. -}
@@ -82,23 +82,23 @@ notificationHandleFromId = NotificationHandle
 {- Sends a notification to all clients. -}
 sendNotification :: NotificationBroadcaster -> IO ()
 sendNotification b = do
-	l <- atomically $ readTMVar b
-	mapM_ notify l
+        l <- atomically $ readTMVar b
+        mapM_ notify l
   where
-	notify s = atomically $
-		whenM (isEmptyTMVar s) $
-			putTMVar s ()
+        notify s = atomically $
+                whenM (isEmptyTMVar s) $
+                        putTMVar s ()
 
 {- Used by a client to block until a new notification is available since
  - the last time it tried. -}
 waitNotification :: NotificationHandle -> IO ()
 waitNotification (NotificationHandle b (NotificationId i)) = do
-	l <- atomically $ readTMVar b
-	atomically $ takeTMVar (l !! i)
+        l <- atomically $ readTMVar b
+        atomically $ takeTMVar (l !! i)
 
 {- Used by a client to check if there has been a new notification since the
  - last time it checked, without blocking. -}
 checkNotification :: NotificationHandle -> IO Bool
 checkNotification (NotificationHandle b (NotificationId i)) = do
-	l <- atomically $ readTMVar b
-	maybe False (const True) <$> atomically (tryTakeTMVar (l !! i))
+        l <- atomically $ readTMVar b
+        maybe False (const True) <$> atomically (tryTakeTMVar (l !! i))

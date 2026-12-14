@@ -22,7 +22,7 @@ Description: Addition to the http-client and http-client-tls
 
 Library
   Default-Language: Haskell2010
-  GHC-Options: -Wall -Wno-tabs
+  GHC-Options: -Wall
   Exposed-Modules:
     Network.HTTP.Client.Restricted
   Build-Depends: 

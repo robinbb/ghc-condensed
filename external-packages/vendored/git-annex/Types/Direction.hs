@@ -21,7 +21,7 @@ import Text.Show (Show)
 import Data.ByteString.Short
 
 data Direction = Upload | Download
-	deriving (Eq, Ord, Show, Read)
+        deriving (Eq, Ord, Show, Read)
 
 formatDirection :: Direction -> ShortByteString
 formatDirection Upload = "upload"

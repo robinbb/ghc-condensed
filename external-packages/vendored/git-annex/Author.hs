@@ -5,7 +5,6 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Author where
 
@@ -27,18 +26,18 @@ data Author = JoeyHess
 type Copyright = forall t. Authored t => t
 
 class Authored t where
-	author:: Author -> Int -> t
+        author:: Author -> Int -> t
 
 instance Authored Bool where
-	author _ year = year >= 2010
-	{-# INLINE author #-}
+        author _ year = year >= 2010
+        {-# INLINE author #-}
 
 instance Authored (a -> a) where
-	author by year f
-		| author by year = f
-		| otherwise = author by (pred year) f
-	{-# INLINE author #-}
+        author by year f
+                | author by year = f
+                | otherwise = author by (pred year) f
+        {-# INLINE author #-}
 
 instance Monad m => Authored (a -> m a) where
-	author by year = pure . author by year
-	{-# INLINE author #-}
+        author by year = pure . author by year
+        {-# INLINE author #-}

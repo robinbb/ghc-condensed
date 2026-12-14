@@ -23,25 +23,25 @@ import BuildFlags
  - be read in and displayed. -}
 licenseFile :: IO (Maybe OsPath)
 licenseFile = do
-	base <- standaloneAppBase
-	return $ (</> literalOsPath "LICENSE") <$> base
+        base <- standaloneAppBase
+        return $ (</> literalOsPath "LICENSE") <$> base
 
 getAboutR :: Handler Html
 getAboutR = page "About git-annex" (Just About) $ do
-	builtinlicense <- isJust <$> liftIO licenseFile
-	$(widgetFile "documentation/about")
+        builtinlicense <- isJust <$> liftIO licenseFile
+        $(widgetFile "documentation/about")
 
 getLicenseR :: Handler Html
 getLicenseR = do
-	v <- liftIO licenseFile
-	case v of
-		Nothing -> redirect AboutR
-		Just f -> customPage (Just About) $ do
-			-- no sidebar, just pages of legalese..
-			setTitle "License"
-			license <- liftIO $ readFileString f
-			$(widgetFile "documentation/license")
+        v <- liftIO licenseFile
+        case v of
+                Nothing -> redirect AboutR
+                Just f -> customPage (Just About) $ do
+                        -- no sidebar, just pages of legalese..
+                        setTitle "License"
+                        license <- liftIO $ readFileString f
+                        $(widgetFile "documentation/license")
 
 getRepoGroupR :: Handler Html
 getRepoGroupR = page "About repository groups" (Just About) $
-	$(widgetFile "documentation/repogroup")
+        $(widgetFile "documentation/repogroup")

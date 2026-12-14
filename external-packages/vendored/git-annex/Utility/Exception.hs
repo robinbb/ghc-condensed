@@ -5,25 +5,24 @@
  - License: BSD-2-clause
  -}
 
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.Exception (
-	module X,
-	giveup,
-	catchBoolIO,
-	catchMaybeIO,
-	catchDefaultIO,
-	catchMsgIO,
-	catchIO,
-	tryIO,
-	bracketIO,
-	catchNonAsync,
-	tryNonAsync,
-	nonAsyncHandler,
-	tryWhenExists,
-	catchIOErrorType,
-	IOErrorType(..),
-	catchPermissionDenied,
+        module X,
+        giveup,
+        catchBoolIO,
+        catchMaybeIO,
+        catchDefaultIO,
+        catchMsgIO,
+        catchIO,
+        tryIO,
+        bracketIO,
+        catchNonAsync,
+        tryNonAsync,
+        nonAsyncHandler,
+        tryWhenExists,
+        catchIOErrorType,
+        IOErrorType(..),
+        catchPermissionDenied,
 ) where
 
 import Data.Maybe (Maybe(Just, Nothing))
@@ -73,8 +72,8 @@ catchDefaultIO def a = catchIO a (const $ return def)
 {- Catches IO errors and returns the error message. -}
 catchMsgIO :: MonadCatch m => m a -> m (Either String a)
 catchMsgIO a = do
-	v <- tryIO a
-	return $ either (Left . show) Right v
+        v <- tryIO a
+        return $ either (Left . show) Right v
 
 {- catch specialized for IO errors only -}
 catchIO :: MonadCatch m => m a -> (IOException -> m a) -> m a
@@ -100,31 +99,31 @@ catchNonAsync a onerr = a `catches` (nonAsyncHandler onerr)
 tryNonAsync :: MonadCatch m => m a -> m (Either SomeException a)
 tryNonAsync a = go `catchNonAsync` (return . Left)
   where
-	go = do
-		v <- a
-		return (Right v)
+        go = do
+                v <- a
+                return (Right v)
 
 nonAsyncHandler :: MonadCatch m => (SomeException -> m a) -> [M.Handler m a]
 nonAsyncHandler onerr = 
-	[ M.Handler (\ (e :: AsyncException) -> throwM e)
-	, M.Handler (\ (e :: SomeAsyncException) -> throwM e)
-	, M.Handler (\ (e :: SomeException) -> onerr e)
-	]
+        [ M.Handler (\ (e :: AsyncException) -> throwM e)
+        , M.Handler (\ (e :: SomeAsyncException) -> throwM e)
+        , M.Handler (\ (e :: SomeException) -> onerr e)
+        ]
 
 {- Catches only DoesNotExist exceptions, and lets all others through. -}
 tryWhenExists :: MonadCatch m => m a -> m (Maybe a)
 tryWhenExists a = do
-	v <- tryJust (guard . isDoesNotExistError) a
-	return (eitherToMaybe v)
+        v <- tryJust (guard . isDoesNotExistError) a
+        return (eitherToMaybe v)
 
 {- Catches only IO exceptions of a particular type.
  - Ie, use HardwareFault to catch disk IO errors. -}
 catchIOErrorType :: MonadCatch m => IOErrorType -> (IOException -> m a) -> m a -> m a
 catchIOErrorType errtype onmatchingerr a = catchIO a onlymatching
   where
-	onlymatching e
-		| ioeGetErrorType e == errtype = onmatchingerr e
-		| otherwise = throwM e
+        onlymatching e
+                | ioeGetErrorType e == errtype = onmatchingerr e
+                | otherwise = throwM e
 
 catchPermissionDenied :: MonadCatch m => (IOException -> m a) -> m a -> m a
 catchPermissionDenied = catchIOErrorType PermissionDenied

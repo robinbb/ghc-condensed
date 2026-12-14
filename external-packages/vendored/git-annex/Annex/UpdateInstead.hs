@@ -22,6 +22,6 @@ import Git.ConfigTypes
 needUpdateInsteadEmulation :: Annex Bool
 needUpdateInsteadEmulation = updateinsteadset <&&> isadjusted
   where
-	updateinsteadset = (== UpdateInstead) . receiveDenyCurrentBranch
-		<$> Annex.getGitConfig
-	isadjusted = (maybe False (isJust . getAdjustment) <$> inRepo Git.Branch.current)
+        updateinsteadset = (== UpdateInstead) . receiveDenyCurrentBranch
+                <$> Annex.getGitConfig
+        isadjusted = (maybe False (isJust . getAdjustment) <$> inRepo Git.Branch.current)

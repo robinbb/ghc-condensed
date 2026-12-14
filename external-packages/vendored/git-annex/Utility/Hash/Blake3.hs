@@ -10,9 +10,9 @@
 {-# LANGUAGE BangPatterns #-}
 
 module Utility.Hash.Blake3 (
-	blake3,
-	blake3IncrementalVerifier,
-	blake3File,
+        blake3,
+        blake3IncrementalVerifier,
+        blake3File,
 ) where
 
 import Control.Monad ((>>))
@@ -59,21 +59,21 @@ blake3 = Hash . encodeBS . show . finalize . L.foldlChunks ((. pure) . BLAKE3.up
 
 blake3IncrementalVerifier :: String -> (Hash -> Bool) -> IO IncrementalVerifier
 blake3IncrementalVerifier desc samechecksum = do
-	v <- newIORef (Just (BLAKE3.init Nothing, 0))
-	return $ IncrementalVerifier
-		{ updateIncrementalVerifier = \b ->
-			modifyIORef' v $ \case
-				(Just (ctx', n)) ->
-					let !ctx'' = BLAKE3.update ctx' [b]
-					    !n' = n + fromIntegral (S.length b)
-					in (Just (ctx'', n'))
-				Nothing -> Nothing
-		, finalizeIncrementalVerifier =
-			fmap (samechecksum . Hash . encodeBS . show . finalize . fst) <$> readIORef v
-		, unableIncrementalVerifier = writeIORef v Nothing
-		, positionIncrementalVerifier = fmap snd <$> readIORef v
-		, descIncrementalVerifier = desc
-		}
+        v <- newIORef (Just (BLAKE3.init Nothing, 0))
+        return $ IncrementalVerifier
+                { updateIncrementalVerifier = \b ->
+                        modifyIORef' v $ \case
+                                (Just (ctx', n)) ->
+                                        let !ctx'' = BLAKE3.update ctx' [b]
+                                            !n' = n + fromIntegral (S.length b)
+                                        in (Just (ctx'', n'))
+                                Nothing -> Nothing
+                , finalizeIncrementalVerifier =
+                        fmap (samechecksum . Hash . encodeBS . show . finalize . fst) <$> readIORef v
+                , unableIncrementalVerifier = writeIORef v Nothing
+                , positionIncrementalVerifier = fmap snd <$> readIORef v
+                , descIncrementalVerifier = desc
+                }
 
 {- When b3sum is in the path, this uses it to hash a file. For large
  - files, that is much faster due to supporting parallelism.
@@ -83,37 +83,37 @@ blake3IncrementalVerifier desc samechecksum = do
  -}
 blake3File :: OsPath -> IO (Maybe Hash)
 blake3File file = takeMVar b3sumAvailable >>= \case
-	Just True -> do
-		putMVar b3sumAvailable (Just True)
-		runb3sum
-	Just False -> do
-		putMVar b3sumAvailable (Just False)
-		return Nothing
-	Nothing -> ifM (inSearchPath "b3sum")
-		( do
-			putMVar b3sumAvailable (Just True)
-			runb3sum
-		, do
-			putMVar b3sumAvailable (Just False)
-			return Nothing
-		)
+        Just True -> do
+                putMVar b3sumAvailable (Just True)
+                runb3sum
+        Just False -> do
+                putMVar b3sumAvailable (Just False)
+                return Nothing
+        Nothing -> ifM (inSearchPath "b3sum")
+                ( do
+                        putMVar b3sumAvailable (Just True)
+                        runb3sum
+                , do
+                        putMVar b3sumAvailable (Just False)
+                        return Nothing
+                )
   where
-	runb3sum = ifM filelargeenough
-		( tryNonAsync runb3sum' >>= return . \case
-			Right output -> case lines output of
-				(hash:[]) | length hash == 64 ->
-					Just $ Hash $ encodeBS hash
-				_ -> Nothing
-			Left _ ->  Nothing
-		, return Nothing
-		)
-	runb3sum' = readProcess "b3sum" ["--no-names", "--", fromOsPath file]
-	
-	-- A file needs to be about 3mb in size before the overhead of
-	-- starting a b3sum process is worthwhile.
-	filelargeenough = tryNonAsync (getFileSize file) >>= return . \case
-		Right sz -> sz > 3000000
-		Left _ -> False
+        runb3sum = ifM filelargeenough
+                ( tryNonAsync runb3sum' >>= return . \case
+                        Right output -> case lines output of
+                                (hash:[]) | length hash == 64 ->
+                                        Just $ Hash $ encodeBS hash
+                                _ -> Nothing
+                        Left _ ->  Nothing
+                , return Nothing
+                )
+        runb3sum' = readProcess "b3sum" ["--no-names", "--", fromOsPath file]
+        
+        -- A file needs to be about 3mb in size before the overhead of
+        -- starting a b3sum process is worthwhile.
+        filelargeenough = tryNonAsync (getFileSize file) >>= return . \case
+                Right sz -> sz > 3000000
+                Left _ -> False
 
 {- Used to avoid needing to check the PATH for b3sum each time
  - blake3File is called. -}

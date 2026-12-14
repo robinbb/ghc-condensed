@@ -6,20 +6,20 @@
  -}
 
 module Utility.LockPool.STM (
-	LockPool,
-	lockPool,
-	LockFile,
-	LockMode(..),
-	LockHandle,
-	FirstLock(..),
-	FirstLockSemVal(..),
-	waitTakeLock,
-	tryTakeLock,
-	getLockStatus,
-	releaseLock,
-	CloseLockFile,
-	registerCloseLockFile,
-	registerPostReleaseLock,
+        LockPool,
+        lockPool,
+        LockFile,
+        LockMode(..),
+        LockHandle,
+        FirstLock(..),
+        FirstLockSemVal(..),
+        waitTakeLock,
+        tryTakeLock,
+        getLockStatus,
+        releaseLock,
+        CloseLockFile,
+        registerCloseLockFile,
+        registerPostReleaseLock,
 ) where
 
 import Control.Monad ((>>=))
@@ -48,7 +48,7 @@ import Control.Exception
 type LockFile = OsPath
 
 data LockMode = LockExclusive | LockShared
-	deriving (Eq)
+        deriving (Eq)
 
 -- This TMVar is full when the handle is open, and is emptied when it's
 -- closed.
@@ -100,25 +100,25 @@ waitTakeLock pool file mode = maybe retry return =<< tryTakeLock pool file mode
 -- Avoids blocking if another thread is holding a conflicting lock.
 tryTakeLock :: LockPool -> LockFile -> LockMode -> STM (Maybe (LockHandle, FirstLock))
 tryTakeLock pool file mode = do
-	m <- takeTMVar pool
-	let success firstlock v = do
-		putTMVar pool (M.insert file v m)
-		tmv <- newTMVar (pool, file, noop)
-		return (Just (tmv, firstlock))
-	case M.lookup file m of
-		Just (LockStatus mode' n firstlocksem postreleaselock)
-			| mode == LockShared && mode' == LockShared -> do
-				fl@(FirstLock _ firstlocksem') <- if n == 0
-					then FirstLock True <$> newEmptyTMVar
-					else pure (FirstLock False firstlocksem)
-				success fl $ LockStatus mode (succ n) firstlocksem' postreleaselock
-			| n > 0 -> do
-				putTMVar pool m
-				return Nothing
-		_ -> do
-			firstlocksem <- newEmptyTMVar
-			success (FirstLock True firstlocksem) $
-				LockStatus mode 1 firstlocksem noop
+        m <- takeTMVar pool
+        let success firstlock v = do
+                putTMVar pool (M.insert file v m)
+                tmv <- newTMVar (pool, file, noop)
+                return (Just (tmv, firstlock))
+        case M.lookup file m of
+                Just (LockStatus mode' n firstlocksem postreleaselock)
+                        | mode == LockShared && mode' == LockShared -> do
+                                fl@(FirstLock _ firstlocksem') <- if n == 0
+                                        then FirstLock True <$> newEmptyTMVar
+                                        else pure (FirstLock False firstlocksem)
+                                success fl $ LockStatus mode (succ n) firstlocksem' postreleaselock
+                        | n > 0 -> do
+                                putTMVar pool m
+                                return Nothing
+                _ -> do
+                        firstlocksem <- newEmptyTMVar
+                        success (FirstLock True firstlocksem) $
+                                LockStatus mode 1 firstlocksem noop
 
 -- Call after waitTakeLock or tryTakeLock, to register a CloseLockFile
 -- action to run when releasing the lock. This action should only
@@ -126,21 +126,21 @@ tryTakeLock pool file mode = do
 -- leaving any other shared locks of the same file open.
 registerCloseLockFile :: LockHandle -> CloseLockFile -> STM ()
 registerCloseLockFile h closelockfile = do
-	(p, f, c) <- takeTMVar h
-	putTMVar h (p, f, c >> closelockfile)
+        (p, f, c) <- takeTMVar h
+        putTMVar h (p, f, c >> closelockfile)
 
 -- Register an action that should be run only once a lock has been
 -- released. When there are multiple shared locks of the same file,
 -- the action will only be run after all are released.
 registerPostReleaseLock :: LockHandle -> CloseLockFile -> STM ()
 registerPostReleaseLock h postreleaselock = do
-	(p, f, _) <- readTMVar h
-	m <- takeTMVar p
-	case M.lookup f m of
-		Nothing -> putTMVar p m
-		Just (LockStatus mode cnt firstlocksem c) -> do
-			let c' = c >> postreleaselock
-			putTMVar p $ M.insert f (LockStatus mode cnt firstlocksem c') m
+        (p, f, _) <- readTMVar h
+        m <- takeTMVar p
+        case M.lookup f m of
+                Nothing -> putTMVar p m
+                Just (LockStatus mode cnt firstlocksem c) -> do
+                        let c' = c >> postreleaselock
+                        putTMVar p $ M.insert f (LockStatus mode cnt firstlocksem c') m
 
 -- Checks if a lock is being held. If it's held by the current process,
 -- runs the getdefault action; otherwise runs the checker action.
@@ -152,19 +152,19 @@ registerPostReleaseLock h postreleaselock = do
 -- to take a lock will block, avoiding that race.
 getLockStatus :: LockPool -> LockFile -> IO v -> IO v -> IO v
 getLockStatus pool file getdefault checker = do
-	v <- atomically $ do
-		m <- takeTMVar pool
-		let threadlocked = case M.lookup file m of
-			Just (LockStatus _ n _ _) | n > 0 -> True
-			_ -> False
-		if threadlocked
-			then do
-				putTMVar pool m
-				return Nothing
-			else return $ Just $ atomically $ putTMVar pool m
-	case v of
-		Nothing -> getdefault
-		Just restore -> bracket_ (return ()) restore checker
+        v <- atomically $ do
+                m <- takeTMVar pool
+                let threadlocked = case M.lookup file m of
+                        Just (LockStatus _ n _ _) | n > 0 -> True
+                        _ -> False
+                if threadlocked
+                        then do
+                                putTMVar pool m
+                                return Nothing
+                        else return $ Just $ atomically $ putTMVar pool m
+        case v of
+                Nothing -> getdefault
+                Just restore -> bracket_ (return ()) restore checker
 
 -- Releases the lock. When it is a shared lock, it may remain locked by
 -- other LockHandles.
@@ -176,19 +176,19 @@ getLockStatus pool file getdefault checker = do
 releaseLock :: LockHandle -> IO ()
 releaseLock h = go =<< atomically (tryTakeTMVar h)
   where
-	go (Just (pool, file, closelockfile)) = do
-		(m, postreleaselock) <- atomically $ do
-			m <- takeTMVar pool
-			return $ case M.lookup file m of
-				Just (LockStatus mode n firstlocksem postreleaselock)
-					| n == 1 -> (M.delete file m, postreleaselock)
-					| otherwise ->
-						(M.insert file (LockStatus mode (pred n) firstlocksem postreleaselock) m, noop)
-				Nothing -> (m, noop)
-		() <- closelockfile
-		atomically $ putTMVar pool m
-		-- This action may access the pool, so run it only
-		-- after the pool is restored.
-		postreleaselock
-	-- The LockHandle was already closed.
-	go Nothing = return ()
+        go (Just (pool, file, closelockfile)) = do
+                (m, postreleaselock) <- atomically $ do
+                        m <- takeTMVar pool
+                        return $ case M.lookup file m of
+                                Just (LockStatus mode n firstlocksem postreleaselock)
+                                        | n == 1 -> (M.delete file m, postreleaselock)
+                                        | otherwise ->
+                                                (M.insert file (LockStatus mode (pred n) firstlocksem postreleaselock) m, noop)
+                                Nothing -> (m, noop)
+                () <- closelockfile
+                atomically $ putTMVar pool m
+                -- This action may access the pool, so run it only
+                -- after the pool is restored.
+                postreleaselock
+        -- The LockHandle was already closed.
+        go Nothing = return ()

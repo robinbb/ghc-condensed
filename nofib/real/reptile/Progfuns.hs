@@ -39,10 +39,10 @@ type Trans = State -> [[Char]] -> ([Char], State, [[Char]])
 tiletrans :: Trans
 
 tiletrans (dlist,sel,tilist) (('m':'s':'a':' ':rest):inpt) =
-    	if      intsave   x y then doo tsave
-     	else if intclear  x y then doo tclear
+        if      intsave   x y then doo tsave
+        else if intclear  x y then doo tclear
         else if intget    x y then doo tget
-	else if intile4   x y then doo t4'
+        else if intile4   x y then doo t4'
         else if inquit    x y then doo q
         else if inbigtile x y then doo delsq
         else if intoalter x y then doo tofiddle'
@@ -53,12 +53,12 @@ tiletrans (dlist,sel,tilist) (('m':'s':'a':' ':rest):inpt) =
         else tiletrans (dlist,sel,tilist) inpt
         where
         (x, y) = case stoil rest of { [x,y] -> (x, y); _ -> error "tiletrans: unexpected value" }
-	doo fun = fun rest (dlist,sel,tilist) inpt
+        doo fun = fun rest (dlist,sel,tilist) inpt
 
 tiletrans (dlist,sel,tilist) (('m':'s':'b':' ':rest):inpt) =
-	if inbigtile x y then inv' rest (dlist,sel,tilist) inpt
+        if inbigtile x y then inv' rest (dlist,sel,tilist) inpt
         else tiletrans (dlist,sel,tilist) (('m':'s':'a':' ':rest):inpt)
-	where
+        where
         (x, y) = case stoil rest of { [x,y] -> (x, y); _ -> error "tiletrans: unexpected value" }
 
 tiletrans (dlist,sel,tilist) (('m':'s':'c':' ':rest):inpt) =
@@ -77,67 +77,67 @@ tiletrans state (('m':'s':'d':' ':rest):inpt) =
        (x, y) = case stoil rest of { [x,y] -> (x, y); _ -> error "tiletrans: unexpected value" }
        cf str = clear ++ str
        out = if      intodraw  x y then cf helpdraw
-	     else if intotile  x y then cf helptile
-	     else if intoalter x y then cf helpalter
-	     else if intsave   x y then cf helptsave
-	     else if intclear  x y then cf helptclear
-	     else if intget    x y then cf helptget
-	     else if intile4   x y then cf helpt4
-	     else if inquit    x y then cf helpquit
-	     else if inbigtile x y then cf helpbt
-	     else if inpicarea x y then cf helppic
-	     else if indesign  x y then cf helpdesign
-	     else if indsave   x y then cf helpdsave
-	     else if indclear  x y then cf helpdclear
-	     else if indget    x y then cf helpdget
-	     else if inhelp    x y then cf inithelp
-	     else cf errmes
+             else if intotile  x y then cf helptile
+             else if intoalter x y then cf helpalter
+             else if intsave   x y then cf helptsave
+             else if intclear  x y then cf helptclear
+             else if intget    x y then cf helptget
+             else if intile4   x y then cf helpt4
+             else if inquit    x y then cf helpquit
+             else if inbigtile x y then cf helpbt
+             else if inpicarea x y then cf helppic
+             else if indesign  x y then cf helpdesign
+             else if indsave   x y then cf helpdsave
+             else if indclear  x y then cf helpdclear
+             else if indget    x y then cf helpdget
+             else if inhelp    x y then cf inithelp
+             else cf errmes
 
 tiletrans (dlist,sel,tilist) (('c':'s':' ':rest):inpt) =
-	if indgrid nstoilrest then
-	  (linecircs ++ wnstoilrest,(newele:dlist,sel,tilist),inpt)
-	else
-	  ("",(dlist,sel,tilist),inpt)
+        if indgrid nstoilrest then
+          (linecircs ++ wnstoilrest,(newele:dlist,sel,tilist),inpt)
+        else
+          ("",(dlist,sel,tilist),inpt)
         where
-	nearline [x0,y0,x1,y1] = [nearx x0, neary y0, nearx x1, neary y1]
-	nearline _ = error "nearline: unexpected argument"
-	nstoilrest = nearline (stoil rest)
-	wnstoilrest = wline nstoilrest
-	cssr = cs nstoilrest
+        nearline [x0,y0,x1,y1] = [nearx x0, neary y0, nearx x1, neary y1]
+        nearline _ = error "nearline: unexpected argument"
+        nstoilrest = nearline (stoil rest)
+        wnstoilrest = wline nstoilrest
+        cssr = cs nstoilrest
         newele  = (nstoilrest,snd cssr)
-	linecircs = fst cssr
+        linecircs = fst cssr
 
 
 tiletrans (dlist,sel,tilist) (('r':'o':'t':' ':rest):inpt) =
-  	if lsrest == [0,0] then
-  	  ("",(dlist,sel,tilist),inpt)
+        if lsrest == [0,0] then
+          ("",(dlist,sel,tilist),inpt)
         else
-  	  ( undo (put lsrest (orient xymax oldas wcoords)) ++
+          ( undo (put lsrest (orient xymax oldas wcoords)) ++
             put lsrest (orient xymax (rot oldas) wcoords)
           , (dlist,sel,newtilist)
           , inpt )
         where
-  	stoilrest = stoil rest
-	wcoords = map (map wscale) (map fst dlist)
-  	oldas = assoc (sqid stoilrest) tilist
-  	newtilist = newas (sqid stoilrest) (rot oldas) tilist
-  	lsrest = btlocate stoilrest
+        stoilrest = stoil rest
+        wcoords = map (map wscale) (map fst dlist)
+        oldas = assoc (sqid stoilrest) tilist
+        newtilist = newas (sqid stoilrest) (rot oldas) tilist
+        lsrest = btlocate stoilrest
 
 tiletrans (dlist,sel,tilist) (('p':'u':'t':' ':rest):inpt) =
         if lsrest == [0,0] then
-  	  ("",(dlist,sel,tilist),inpt)
+          ("",(dlist,sel,tilist),inpt)
         else
-	  ( undo (put lsrest (orient xymax oldas wcoords)) ++
+          ( undo (put lsrest (orient xymax oldas wcoords)) ++
             put lsrest (orient xymax sel wcoords)
           , (dlist,sel,newtilist)
           , inpt )
         where
-  	stoilrest = stoil rest
+        stoilrest = stoil rest
         newtilist = newas (sqid stoilrest) sel tilist
         lsrest = btlocate stoilrest
-	coords = map fst dlist
-	oldas = assoc (sqid stoilrest) tilist
-	wcoords = map (map wscale) coords
+        coords = map fst dlist
+        oldas = assoc (sqid stoilrest) tilist
+        wcoords = map (map wscale) coords
 
 tiletrans state ("":inpt) = (helpend ++ todesign,state,inpt)
 
@@ -147,7 +147,7 @@ tiletrans _ _ = error "tiletrans: unexpected arguments"
 todesign', totile', tofiddle', tohelp' :: [Char] -> Trans
 
 todesign' _ (dlist,sel,tilist) inpt =
-	( cleara picarea ++
+        ( cleara picarea ++
           picgrid ++
           cleara tilearea ++
           tpgrid ++
@@ -157,10 +157,10 @@ todesign' _ (dlist,sel,tilist) inpt =
         , inpt )
 
 totile' _  (dlist,sel,tilist) inpt =
-	( concat (map (showoris coords) [1..8]) ++ totile
+        ( concat (map (showoris coords) [1..8]) ++ totile
         , (dlist,sel,tilist)
         , inpt)
-	where
+        where
         coords = map fst dlist
 
 tofiddle' _  (dlist,sel,tilist) inpt = (tofiddle,(dlist,sel,tilist),inpt)
@@ -170,10 +170,10 @@ tohelp' _ (dlist,sel,tilist) inpt = (tohelp,(dlist,sel,tilist),inpt)
 rl, dsave, dclear, dget :: [Char] -> Trans
 
 rl rest (dlist,sel,tilist) inpt =
-	(out,(newdlist,sel,tilist),inpt)
-	where
+        (out,(newdlist,sel,tilist),inpt)
+        where
         (out,newdlist) = deline dlist (stoil rest)
-	
+        
 dsave _ state inpt = ("", state, inpt) --CR: dsave does nothing, for now
 -- dsave _ (dlist,sel,tilist) inpt =
 -- 	(out,(dlist,sel,tilist),t)
@@ -216,36 +216,36 @@ dget _ state inpt = ("", state, inpt) --CR: dget does nothing, for now
 sel', delsq, inv' :: [Char] -> Trans
 
 sel' rest (dlist,sel,slist) inpt =
-  	(unmark sel ++ mark newsel, (dlist,newsel,slist), inpt)
-	where
-  	new = inbox (stoil rest)
-  	newsel = if new == 0 then sel else new
+        (unmark sel ++ mark newsel, (dlist,newsel,slist), inpt)
+        where
+        new = inbox (stoil rest)
+        newsel = if new == 0 then sel else new
 
 delsq rest (dlist,sel,tilist) inpt =
-	( undo (put lsrest (orient xymax oldas wcoords))
+        ( undo (put lsrest (orient xymax oldas wcoords))
         , (dlist,sel,newtilist)
         , inpt )
         where
-	wcoords = map (map wscale) (map fst dlist)
-	stoilrest = stoil rest
-	oldas = assoc (sqid stoilrest) tilist
-	lsrest = btlocate stoilrest
-	newtilist = newas (sqid stoilrest) 0 tilist
+        wcoords = map (map wscale) (map fst dlist)
+        stoilrest = stoil rest
+        oldas = assoc (sqid stoilrest) tilist
+        lsrest = btlocate stoilrest
+        newtilist = newas (sqid stoilrest) 0 tilist
 
 inv' rest (dlist,sel,tilist) inpt =
-  	if lsrest == [0,0] then
-  	  ("",(dlist,sel,tilist),inpt)
+        if lsrest == [0,0] then
+          ("",(dlist,sel,tilist),inpt)
         else
-  	  ( undo (put lsrest (orient xymax oldas wcoords)) ++
+          ( undo (put lsrest (orient xymax oldas wcoords)) ++
             put lsrest (orient xymax (inv oldas) wcoords)
           , (dlist,sel,newtilist)
           , inpt )
         where
-  	stoilrest = stoil rest
-	wcoords = map (map wscale) (map fst dlist)
-  	oldas = assoc (sqid stoilrest) tilist
-  	newtilist = newas (sqid stoilrest) (inv oldas) tilist
-  	lsrest = btlocate stoilrest
+        stoilrest = stoil rest
+        wcoords = map (map wscale) (map fst dlist)
+        oldas = assoc (sqid stoilrest) tilist
+        newtilist = newas (sqid stoilrest) (inv oldas) tilist
+        lsrest = btlocate stoilrest
 
 tclear, tsave, tget, t4' :: [Char] -> Trans
 

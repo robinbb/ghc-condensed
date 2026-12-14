@@ -30,24 +30,24 @@ usage header cmds = unlines $ usageMessage header : commandList cmds
 commandList :: [Command] -> [String]
 commandList cmds = concatMap go [minBound..]
   where
-	go section
-		| null cs = []
-		| otherwise =
-			[ ""
-			, descSection section ++ ":"
-			, ""
-			] ++ map cmdline cs
-	  where
-		cs = filter (\c -> cmdsection c == section) scmds
-	cmdline c = concat
-		[ cmdname c
-		, namepad (cmdname c)
-		, cmddesc c
-		]
-	pad n s = replicate (n - length s) ' '
-	namepad = pad $ longest cmdname + 1
-	longest f = foldl max 0 $ map (length . f) cmds
-	scmds = sort cmds
+        go section
+                | null cs = []
+                | otherwise =
+                        [ ""
+                        , descSection section ++ ":"
+                        , ""
+                        ] ++ map cmdline cs
+          where
+                cs = filter (\c -> cmdsection c == section) scmds
+        cmdline c = concat
+                [ cmdname c
+                , namepad (cmdname c)
+                , cmddesc c
+                ]
+        pad n s = replicate (n - length s) ' '
+        namepad = pad $ longest cmdname + 1
+        longest f = foldl max 0 $ map (length . f) cmds
+        scmds = sort cmds
 
 {- Descriptions of params used in usage messages. -}
 paramPaths :: String

@@ -10,12 +10,12 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 module Upgrade.V5.Direct (
-	switchHEADBack,
-	setIndirect,
-	goodContent,
-	associatedFiles,
-	removeAssociatedFiles,
-	removeInodeCache,
+        switchHEADBack,
+        setIndirect,
+        goodContent,
+        associatedFiles,
+        removeAssociatedFiles,
+        removeInodeCache,
 ) where
 
 import Data.String (fromString)
@@ -38,26 +38,26 @@ import qualified Utility.FileIO as F
 
 setIndirect :: Annex ()
 setIndirect = do
-	setbare
-	switchHEADBack
-	setConfig (annexConfig "direct") val
+        setbare
+        switchHEADBack
+        setConfig (annexConfig "direct") val
   where
-	val = Git.Config.boolConfig False
-	coreworktree = ConfigKey "core.worktree"
-	indirectworktree = ConfigKey "core.indirect-worktree"
-	setbare = do
-		-- core.worktree is not compatible with
-		-- core.bare; git does not allow both to be set, so
-		-- unset it when enabling direct mode, caching in
-		-- core.indirect-worktree
-		moveconfig indirectworktree coreworktree
-		setConfig Git.Config.coreBare val
-	moveconfig src dest = getConfigMaybe src >>= \case
-		Nothing -> noop
-		Just wt -> do
-			unsetConfig src
-			setConfig dest (fromConfigValue wt)
-			reloadConfig
+        val = Git.Config.boolConfig False
+        coreworktree = ConfigKey "core.worktree"
+        indirectworktree = ConfigKey "core.indirect-worktree"
+        setbare = do
+                -- core.worktree is not compatible with
+                -- core.bare; git does not allow both to be set, so
+                -- unset it when enabling direct mode, caching in
+                -- core.indirect-worktree
+                moveconfig indirectworktree coreworktree
+                setConfig Git.Config.coreBare val
+        moveconfig src dest = getConfigMaybe src >>= \case
+                Nothing -> noop
+                Just wt -> do
+                        unsetConfig src
+                        setConfig dest (fromConfigValue wt)
+                        reloadConfig
 
 {- Converts a directBranch back to the original branch.
  -
@@ -65,46 +65,46 @@ setIndirect = do
  -}
 fromDirectBranch :: Ref -> Ref
 fromDirectBranch directhead = case splitc '/' $ fromRef directhead of
-	("refs":"heads":"annex":"direct":rest) -> 
-		Ref $ encodeBS $ "refs/heads/" ++ intercalate "/" rest
-	_ -> directhead
+        ("refs":"heads":"annex":"direct":rest) -> 
+                Ref $ encodeBS $ "refs/heads/" ++ intercalate "/" rest
+        _ -> directhead
 
 switchHEADBack :: Annex ()
 switchHEADBack = maybe noop switch =<< inRepo Git.Branch.currentUnsafe
   where
-	switch currhead = do
-		let orighead = fromDirectBranch currhead
-		inRepo (Git.Ref.sha currhead) >>= \case
-			Just headsha
-				| orighead == currhead -> noop
-				| otherwise -> do
-					inRepo $ Git.Branch.update "leaving direct mode" orighead headsha
-					inRepo $ Git.Branch.checkout orighead
-					inRepo $ Git.Branch.delete currhead
-			Nothing -> inRepo $ Git.Branch.checkout orighead
+        switch currhead = do
+                let orighead = fromDirectBranch currhead
+                inRepo (Git.Ref.sha currhead) >>= \case
+                        Just headsha
+                                | orighead == currhead -> noop
+                                | otherwise -> do
+                                        inRepo $ Git.Branch.update "leaving direct mode" orighead headsha
+                                        inRepo $ Git.Branch.checkout orighead
+                                        inRepo $ Git.Branch.delete currhead
+                        Nothing -> inRepo $ Git.Branch.checkout orighead
 
 {- Absolute FilePaths of Files in the tree that are associated with a key. -}
 associatedFiles :: Key -> Annex [OsPath]
 associatedFiles key = do
-	files <- associatedFilesRelative key
-	top <- fromRepo Git.repoPath
-	return $ map (top </>) files
+        files <- associatedFilesRelative key
+        top <- fromRepo Git.repoPath
+        return $ map (top </>) files
 
 {- List of files in the tree that are associated with a key, relative to
  - the top of the repo. -}
 associatedFilesRelative :: Key -> Annex [OsPath] 
 associatedFilesRelative key = do
-	mapping <- calcRepo (gitAnnexMapping key)
-	liftIO $ catchDefaultIO [] $ F.withFile mapping ReadMode $ \h ->
-		-- Read strictly to ensure the file is closed promptly
-		map toOsPath . lines <$> hGetContentsStrict h
+        mapping <- calcRepo (gitAnnexMapping key)
+        liftIO $ catchDefaultIO [] $ F.withFile mapping ReadMode $ \h ->
+                -- Read strictly to ensure the file is closed promptly
+                map toOsPath . lines <$> hGetContentsStrict h
 
 {- Removes the list of associated files. -}
 removeAssociatedFiles :: Key -> Annex ()
 removeAssociatedFiles key = do
-	mapping <- calcRepo $ gitAnnexMapping key
-	modifyContentDir mapping $
-		liftIO $ removeWhenExistsWith removeFile mapping
+        mapping <- calcRepo $ gitAnnexMapping key
+        modifyContentDir mapping $
+                liftIO $ removeWhenExistsWith removeFile mapping
 
 {- Checks if a file in the tree, associated with a key, has not been modified.
  -
@@ -121,14 +121,14 @@ goodContent key file = sameInodeCache file =<< recordedInodeCache key
  - one. -}
 recordedInodeCache :: Key -> Annex [InodeCache]
 recordedInodeCache key = withInodeCacheFile key $ \f ->
-	liftIO $ catchDefaultIO [] $
-		mapMaybe (readInodeCache . decodeBS) . fileLines'
-			<$> F.readFile' f
+        liftIO $ catchDefaultIO [] $
+                mapMaybe (readInodeCache . decodeBS) . fileLines'
+                        <$> F.readFile' f
 
 {- Removes an inode cache. -}
 removeInodeCache :: Key -> Annex ()
 removeInodeCache key = withInodeCacheFile key $ \f ->
-	modifyContentDir f $ liftIO $ removeWhenExistsWith removeFile f
+        modifyContentDir f $ liftIO $ removeWhenExistsWith removeFile f
 
 withInodeCacheFile :: Key -> (OsPath -> Annex a) -> Annex a
 withInodeCacheFile key a = a =<< calcRepo (gitAnnexInodeCache key)
@@ -136,12 +136,12 @@ withInodeCacheFile key a = a =<< calcRepo (gitAnnexInodeCache key)
 {- File that maps from a key to the file(s) in the git repository. -}
 gitAnnexMapping :: Key -> Git.Repo -> GitConfig -> IO OsPath
 gitAnnexMapping key r c = do
-	loc <- gitAnnexLocation key r c
-	return $ loc <> literalOsPath ".map"
+        loc <- gitAnnexLocation key r c
+        return $ loc <> literalOsPath ".map"
 
 {- File that caches information about a key's content, used to determine
  - if a file has changed. -}
 gitAnnexInodeCache :: Key -> Git.Repo -> GitConfig -> IO OsPath
 gitAnnexInodeCache key r c = do
-	loc <- gitAnnexLocation key r c
-	return $ loc <> literalOsPath ".cache"
+        loc <- gitAnnexLocation key r c
+        return $ loc <> literalOsPath ".cache"

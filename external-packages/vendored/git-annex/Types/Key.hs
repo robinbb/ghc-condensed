@@ -9,24 +9,24 @@
 {-# LANGUAGE OverloadedStrings, DeriveGeneric #-}
 
 module Types.Key (
-	KeyData(..),
-	Key,
-	fromKey,
-	keyData,
-	mkKey,
-	alterKey,
-	isKeyPrefix,
-	splitKeyNameExtension,
-	keyParser,
-	keySerialization,
-	AssociatedFile(..),
-	KeyVariety(..),
-	HasExt(..),
-	HashSize(..),
-	hasExt,
-	sameExceptExt,
-	formatKeyVariety,
-	parseKeyVariety,
+        KeyData(..),
+        Key,
+        fromKey,
+        keyData,
+        mkKey,
+        alterKey,
+        isKeyPrefix,
+        splitKeyNameExtension,
+        keyParser,
+        keySerialization,
+        AssociatedFile(..),
+        KeyVariety(..),
+        HasExt(..),
+        HashSize(..),
+        hasExt,
+        sameExceptExt,
+        formatKeyVariety,
+        parseKeyVariety,
 ) where
 
 import Control.Monad ((>>=))
@@ -69,13 +69,13 @@ import Control.DeepSeq
 {- A Key has a unique name, which is derived from a particular backend,
  - and may contain other optional metadata. -}
 data KeyData = Key
-	{ keyName :: S.ShortByteString
-	, keyVariety :: KeyVariety
-	, keySize :: Maybe Integer
-	, keyMtime :: Maybe EpochTime
-	, keyChunkSize :: Maybe Integer
-	, keyChunkNum :: Maybe Integer
-	} deriving (Eq, Ord, Read, Show, Generic)
+        { keyName :: S.ShortByteString
+        , keyVariety :: KeyVariety
+        , keySize :: Maybe Integer
+        , keyMtime :: Maybe EpochTime
+        , keyChunkSize :: Maybe Integer
+        , keyChunkNum :: Maybe Integer
+        } deriving (Eq, Ord, Read, Show, Generic)
 
 instance NFData KeyData
 
@@ -85,16 +85,16 @@ instance NFData KeyData
  - the serialization.
  -}
 data Key = MkKey
-	{ keyData :: KeyData
-	, keySerialization :: S.ShortByteString
-	} deriving (Show, Read, Generic)
+        { keyData :: KeyData
+        , keySerialization :: S.ShortByteString
+        } deriving (Show, Read, Generic)
 
 instance Eq Key where
-	-- comparing the serialization would be unnecessary work
-	a == b = keyData a == keyData b
+        -- comparing the serialization would be unnecessary work
+        a == b = keyData a == keyData b
 
 instance Ord Key where
-	compare a b = compare (keyData a) (keyData b)
+        compare a b = compare (keyData a) (keyData b)
 
 instance NFData Key
 
@@ -106,23 +106,23 @@ fromKey f = f . keyData
 {- Smart constructor for a Key. The provided KeyData has all values empty. -}
 mkKey :: (KeyData -> KeyData) -> Key
 mkKey f =
-	let d = f stub
-	in MkKey d (mkKeySerialization d)
+        let d = f stub
+        in MkKey d (mkKeySerialization d)
   where
-	stub = Key
-		{ keyName = mempty
-		, keyVariety = OtherKey mempty
-		, keySize = Nothing
-		, keyMtime = Nothing
-		, keyChunkSize = Nothing
-		, keyChunkNum = Nothing
-		}
+        stub = Key
+                { keyName = mempty
+                , keyVariety = OtherKey mempty
+                , keySize = Nothing
+                , keyMtime = Nothing
+                , keyChunkSize = Nothing
+                , keyChunkNum = Nothing
+                }
 
 {- Alter a Key's data. -}
 alterKey :: Key -> (KeyData -> KeyData) -> Key
 alterKey k f = 
-	let d = f (keyData k)
-	in MkKey d (mkKeySerialization d)
+        let d = f (keyData k)
+        in MkKey d (mkKeySerialization d)
 
 -- Checks if a string looks like at least the start of a key.
 isKeyPrefix :: String -> Bool
@@ -133,8 +133,8 @@ fieldSep = '-'
 
 mkKeySerialization :: KeyData -> S.ShortByteString
 mkKeySerialization = S.toShort . L.toStrict
-    	. toLazyByteStringWith (safeStrategy 128 smallChunkSize) L.empty
-	. buildKeyData
+        . toLazyByteStringWith (safeStrategy 128 smallChunkSize) L.empty
+        . buildKeyData
 
 {- Builds a ByteString from a KeyData.
  -
@@ -143,15 +143,15 @@ mkKeySerialization = S.toShort . L.toStrict
  -}
 buildKeyData :: KeyData -> Builder
 buildKeyData k = byteString (formatKeyVariety (keyVariety k))
-	<> 's' ?: (integerDec <$> keySize k)
-	<> 'm' ?: (integerDec . (\(CTime t) -> fromIntegral t) <$> keyMtime k)
-	<> 'S' ?: (integerDec <$> keyChunkSize k)
-	<> 'C' ?: (integerDec <$> keyChunkNum k)
-	<> sepbefore (sepbefore (shortByteString (keyName k)))
+        <> 's' ?: (integerDec <$> keySize k)
+        <> 'm' ?: (integerDec . (\(CTime t) -> fromIntegral t) <$> keyMtime k)
+        <> 'S' ?: (integerDec <$> keyChunkSize k)
+        <> 'C' ?: (integerDec <$> keyChunkNum k)
+        <> sepbefore (sepbefore (shortByteString (keyName k)))
   where
-	sepbefore s = char7 fieldSep <> s
-	c ?: (Just b) = sepbefore (char7 c <> b)
-	_ ?: Nothing = mempty
+        sepbefore s = char7 fieldSep <> s
+        c ?: (Just b) = sepbefore (char7 c <> b)
+        _ ?: Nothing = mempty
 
 {- This is a strict parser for security reasons; in addition to keyName,
  - a key can contain only 4 fields, which all consist only of numbers.
@@ -164,33 +164,33 @@ buildKeyData k = byteString (formatKeyVariety (keyVariety k))
  -}
 keyParser :: A.Parser Key
 keyParser = do
-	-- key variety cannot be empty
-	v <- (parseKeyVariety <$> A8.takeWhile1 (/= fieldSep))
-	s <- parsesize
-	m <- parsemtime
-	cs <- parsechunksize
-	cn <- parsechunknum
-	_ <- A8.char fieldSep
-	_ <- A8.char fieldSep
-	n <- A.takeByteString
-	if validKeyName v n
-		then 
-			let d = Key
-				{ keyName = S.toShort n
-				, keyVariety = v
-				, keySize = s
-				, keyMtime = m
-				, keyChunkSize = cs
-				, keyChunkNum = cn
-				}
-			in pure $ MkKey d (mkKeySerialization d)
-		else fail "invalid keyName"
+        -- key variety cannot be empty
+        v <- (parseKeyVariety <$> A8.takeWhile1 (/= fieldSep))
+        s <- parsesize
+        m <- parsemtime
+        cs <- parsechunksize
+        cn <- parsechunknum
+        _ <- A8.char fieldSep
+        _ <- A8.char fieldSep
+        n <- A.takeByteString
+        if validKeyName v n
+                then 
+                        let d = Key
+                                { keyName = S.toShort n
+                                , keyVariety = v
+                                , keySize = s
+                                , keyMtime = m
+                                , keyChunkSize = cs
+                                , keyChunkNum = cn
+                                }
+                        in pure $ MkKey d (mkKeySerialization d)
+                else fail "invalid keyName"
   where
-	parseopt p = (Just <$> (A8.char fieldSep *> p)) <|> pure Nothing
-	parsesize = parseopt $ A8.char 's' *> A8.decimal
-	parsemtime = parseopt $ CTime <$> (A8.char 'm' *> A8.decimal)
-	parsechunksize = parseopt $ A8.char 'S' *> A8.decimal
-	parsechunknum = parseopt $ A8.char 'C' *> A8.decimal
+        parseopt p = (Just <$> (A8.char fieldSep *> p)) <|> pure Nothing
+        parsesize = parseopt $ A8.char 's' *> A8.decimal
+        parsemtime = parseopt $ CTime <$> (A8.char 'm' *> A8.decimal)
+        parsechunksize = parseopt $ A8.char 'S' *> A8.decimal
+        parsechunknum = parseopt $ A8.char 'C' *> A8.decimal
 
 {- Limits the length of the extension in the keyName to mitigate against
  - SHA1 collision attacks.
@@ -206,10 +206,10 @@ keyParser = do
  -}
 validKeyName :: KeyVariety -> S.ByteString -> Bool
 validKeyName kv name
-	| hasExt kv = 
-		let ext = snd $ splitKeyNameExtension' name
-		in S.length ext <= 64
-	| otherwise = True
+        | hasExt kv = 
+                let ext = snd $ splitKeyNameExtension' name
+                in S.length ext <= 64
+        | otherwise = True
 
 {- This splits any extension out of the keyName, returning the 
  - keyName minus extension, and the extension (including leading dot).
@@ -222,48 +222,48 @@ splitKeyNameExtension' keyname = S8.span (/= '.') keyname
 
 {- A filename may be associated with a Key. -}
 newtype AssociatedFile = AssociatedFile (Maybe OsPath)
-	deriving (Show, Eq, Ord)
+        deriving (Show, Eq, Ord)
 
 {- There are several different varieties of keys. -}
 data KeyVariety
-	= SHA2Key HashSize HasExt
-	| SHA3Key HashSize HasExt
-	| SKEINKey HashSize HasExt
-	| Blake2bKey HashSize HasExt
-	| Blake2bpKey HashSize HasExt
-	| Blake2sKey HashSize HasExt
-	| Blake2spKey HashSize HasExt
+        = SHA2Key HashSize HasExt
+        | SHA3Key HashSize HasExt
+        | SKEINKey HashSize HasExt
+        | Blake2bKey HashSize HasExt
+        | Blake2bpKey HashSize HasExt
+        | Blake2sKey HashSize HasExt
+        | Blake2spKey HashSize HasExt
 #ifdef WITH_BLAKE3
-	| Blake3Key HasExt
+        | Blake3Key HasExt
 #endif
 #ifdef WITH_XXH3
-	| XXH3Key HasExt
+        | XXH3Key HasExt
 #endif
-	| SHA1Key HasExt
-	| MD5Key HasExt
-	| WORMKey
-	| URLKey
-	| VURLKey
-	| GitBundleKey
-	| GitManifestKey
-	-- A key that is handled by some external backend.
-	| ExternalKey S.ByteString HasExt
- 	-- Some repositories may contain keys of other varieties,
-	-- which can still be processed to some extent.
-	| OtherKey S.ByteString
-	deriving (Eq, Ord, Read, Show, Generic)
+        | SHA1Key HasExt
+        | MD5Key HasExt
+        | WORMKey
+        | URLKey
+        | VURLKey
+        | GitBundleKey
+        | GitManifestKey
+        -- A key that is handled by some external backend.
+        | ExternalKey S.ByteString HasExt
+        -- Some repositories may contain keys of other varieties,
+        -- which can still be processed to some extent.
+        | OtherKey S.ByteString
+        deriving (Eq, Ord, Read, Show, Generic)
 
 instance NFData KeyVariety
 
 {- Some varieties of keys may contain an extension at the end of the
  - keyName -}
 newtype HasExt = HasExt Bool
-	deriving (Eq, Ord, Read, Show, Generic)
+        deriving (Eq, Ord, Read, Show, Generic)
 
 instance NFData HasExt
 
 newtype HashSize = HashSize Int
-	deriving (Eq, Ord, Read, Show, Generic)
+        deriving (Eq, Ord, Read, Show, Generic)
 
 instance NFData HashSize
 
@@ -311,40 +311,40 @@ sameExceptExt _ _ = False
 
 formatKeyVariety :: KeyVariety -> S.ByteString
 formatKeyVariety v = case v of
-	SHA2Key sz e -> adde e (addsz sz "SHA")
-	SHA3Key sz e -> adde e (addsz sz "SHA3_")
-	SKEINKey sz e -> adde e (addsz sz "SKEIN")
-	Blake2bKey sz e -> adde e (addsz sz "BLAKE2B")
-	Blake2bpKey sz e -> adde e (addsz sz "BLAKE2BP")
-	Blake2sKey sz e -> adde e (addsz sz "BLAKE2S")
-	Blake2spKey sz e -> adde e (addsz sz "BLAKE2SP")
+        SHA2Key sz e -> adde e (addsz sz "SHA")
+        SHA3Key sz e -> adde e (addsz sz "SHA3_")
+        SKEINKey sz e -> adde e (addsz sz "SKEIN")
+        Blake2bKey sz e -> adde e (addsz sz "BLAKE2B")
+        Blake2bpKey sz e -> adde e (addsz sz "BLAKE2BP")
+        Blake2sKey sz e -> adde e (addsz sz "BLAKE2S")
+        Blake2spKey sz e -> adde e (addsz sz "BLAKE2SP")
 #ifdef WITH_BLAKE3
-	Blake3Key e -> adde e "BLAKE3_256"
+        Blake3Key e -> adde e "BLAKE3_256"
 #endif
 #ifdef WITH_XXH3
-	XXH3Key e -> adde e "XXH3"
+        XXH3Key e -> adde e "XXH3"
 #endif
-	SHA1Key e -> adde e "SHA1"
-	MD5Key e -> adde e "MD5"
-	WORMKey -> "WORM"
-	URLKey -> "URL"
-	VURLKey -> "VURL"
-	GitBundleKey -> "GITBUNDLE"
-	GitManifestKey -> "GITMANIFEST"
-	ExternalKey s e -> adde e ("X" <> s)
-	OtherKey s -> s
+        SHA1Key e -> adde e "SHA1"
+        MD5Key e -> adde e "MD5"
+        WORMKey -> "WORM"
+        URLKey -> "URL"
+        VURLKey -> "VURL"
+        GitBundleKey -> "GITBUNDLE"
+        GitManifestKey -> "GITMANIFEST"
+        ExternalKey s e -> adde e ("X" <> s)
+        OtherKey s -> s
   where
-	adde (HasExt False) s = s
-	adde (HasExt True) s = s <> "E"
-	addsz (HashSize n) s = s <> case n of
-		256 -> "256"
-		512 -> "512"
-		224 -> "224"
-		384 -> "384"
-		160 -> "160"
-		-- This is relatively slow, which is why the common hash
-		-- sizes are hardcoded above.
-		_ -> S8.pack (show n)
+        adde (HasExt False) s = s
+        adde (HasExt True) s = s <> "E"
+        addsz (HashSize n) s = s <> case n of
+                256 -> "256"
+                512 -> "512"
+                224 -> "224"
+                384 -> "384"
+                160 -> "160"
+                -- This is relatively slow, which is why the common hash
+                -- sizes are hardcoded above.
+                _ -> S8.pack (show n)
 
 parseKeyVariety :: S.ByteString -> KeyVariety
 parseKeyVariety "SHA256"       = SHA2Key (HashSize 256) (HasExt False)
@@ -407,9 +407,9 @@ parseKeyVariety "VURL"         = VURLKey
 parseKeyVariety "GITBUNDLE"    = GitBundleKey
 parseKeyVariety "GITMANIFEST"  = GitManifestKey
 parseKeyVariety b
-	| "X" `S.isPrefixOf` b = 
-		let b' = S.tail b
-		in if not (S.null b') && S.last b' == fromIntegral (ord 'E')
-			then ExternalKey (S.init b') (HasExt True)
-			else ExternalKey b' (HasExt False)
-	| otherwise = OtherKey b
+        | "X" `S.isPrefixOf` b = 
+                let b' = S.tail b
+                in if not (S.null b') && S.last b' == fromIntegral (ord 'E')
+                        then ExternalKey (S.init b') (HasExt True)
+                        else ExternalKey b' (HasExt False)
+        | otherwise = OtherKey b

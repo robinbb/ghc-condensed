@@ -210,8 +210,8 @@ llEqns (_, ALet _ defs body)
 -- fix up usages of functions.
 --
 llAddParams :: AList Naam (Set Naam) ->
-	       AnnExpr Naam (Set Naam) ->
-	       CExprP Naam
+               AnnExpr Naam (Set Naam) ->
+               CExprP Naam
 
 llAddParams _ (_, ANum n) = ENum n
 

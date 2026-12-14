@@ -8,8 +8,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 module Remote.P2P (
-	remote,
-	chainGen
+        remote,
+        chainGen
 ) where
 
 import Data.String (fromString)
@@ -42,62 +42,62 @@ import Control.Concurrent.STM
 
 remote :: RemoteType
 remote = RemoteType
-	{ typename = "p2p"
-	-- Remote.Git takes care of enumerating P2P remotes,
-	-- and will call chainGen on them.
-	, enumerate = const (return [])
-	, generate = \_ _ _ _ _ -> return Nothing
-	, configParser = mkRemoteConfigParser []
-	, setup = giveup "P2P remotes are set up using git-annex p2p"
-	, exportSupported = exportUnsupported
-	, importSupported = importUnsupported
-	, exportImportSupported = exportImportUnsupported
-	, thirdPartyPopulated = False
-	}
+        { typename = "p2p"
+        -- Remote.Git takes care of enumerating P2P remotes,
+        -- and will call chainGen on them.
+        , enumerate = const (return [])
+        , generate = \_ _ _ _ _ -> return Nothing
+        , configParser = mkRemoteConfigParser []
+        , setup = giveup "P2P remotes are set up using git-annex p2p"
+        , exportSupported = exportUnsupported
+        , importSupported = importUnsupported
+        , exportImportSupported = exportImportUnsupported
+        , thirdPartyPopulated = False
+        }
 
 chainGen :: P2PAddress -> Git.Repo -> UUID -> RemoteConfig -> RemoteGitConfig -> RemoteStateHandle -> Annex (Maybe Remote)
 chainGen addr r u rc gc rs = do
-	c <- parsedRemoteConfig remote rc
-	connpool <- mkConnectionPool
-	cst <- remoteCost gc c veryExpensiveRemoteCost
-	let protorunner = runProto u addr connpool
-	let withconn = withConnection u addr connpool
-	let this = Remote 
-		{ uuid = u
-		, cost = cst
-		, name = Git.repoDescribe r
-		, storeKey = store u gc protorunner
-		, retrieveKeyFile = retrieve gc protorunner
-		, retrieveKeyFileInOrder = pure True
-		, retrieveKeyFileCheap = Nothing
-		, retrievalSecurityPolicy = RetrievalAllKeysSecure
-		, removeKey = remove u protorunner
-		, lockContent = Just $ lock withconn runProtoConn u 
-		, checkPresent = checkpresent protorunner
-		, checkPresentCheap = False
-		, exportActions = exportUnsupported
-		, importActions = importUnsupported
-		, exportImportActions = exportImportUnsupported
-		, whereisKey = Nothing
-		, remoteFsck = Nothing
-		, repairKey = Nothing
-		, repairRepo = Nothing
-		, config = c
-		, localpath = Nothing
-		, getRepo = return r
-		, gitconfig = gc
-		, readonly = False
-		, appendonly = False
-		, untrustworthy = False
-		, availability = pure GloballyAvailable
-		, remotetype = remote
-		, mkUnavailable = return Nothing
-		, getInfo = gitRepoInfo this
-		, claimUrl = Nothing
-		, checkUrl = Nothing
-		, remoteStateHandle = rs
-	}
-	return (Just this)
+        c <- parsedRemoteConfig remote rc
+        connpool <- mkConnectionPool
+        cst <- remoteCost gc c veryExpensiveRemoteCost
+        let protorunner = runProto u addr connpool
+        let withconn = withConnection u addr connpool
+        let this = Remote 
+                { uuid = u
+                , cost = cst
+                , name = Git.repoDescribe r
+                , storeKey = store u gc protorunner
+                , retrieveKeyFile = retrieve gc protorunner
+                , retrieveKeyFileInOrder = pure True
+                , retrieveKeyFileCheap = Nothing
+                , retrievalSecurityPolicy = RetrievalAllKeysSecure
+                , removeKey = remove u protorunner
+                , lockContent = Just $ lock withconn runProtoConn u 
+                , checkPresent = checkpresent protorunner
+                , checkPresentCheap = False
+                , exportActions = exportUnsupported
+                , importActions = importUnsupported
+                , exportImportActions = exportImportUnsupported
+                , whereisKey = Nothing
+                , remoteFsck = Nothing
+                , repairKey = Nothing
+                , repairRepo = Nothing
+                , config = c
+                , localpath = Nothing
+                , getRepo = return r
+                , gitconfig = gc
+                , readonly = False
+                , appendonly = False
+                , untrustworthy = False
+                , availability = pure GloballyAvailable
+                , remotetype = remote
+                , mkUnavailable = return Nothing
+                , getInfo = gitRepoInfo this
+                , claimUrl = Nothing
+                , checkUrl = Nothing
+                , remoteStateHandle = rs
+        }
+        return (Just this)
 
 -- | A connection to the peer, which can be closed.
 type Connection = ClosableConnection (RunState, P2PConnection)
@@ -114,15 +114,15 @@ runProto u addr connpool a = withConnection u addr connpool (runProtoConn a)
 runProtoConn :: P2P.Proto a -> Connection -> Annex (Connection, Maybe a)
 runProtoConn _ ClosedConnection = return (ClosedConnection, Nothing)
 runProtoConn a c@(OpenConnection (runst, conn)) = do
-	v <- runFullProto runst (Annex.getState Annex.remotes) conn a
-	-- When runFullProto fails, the connection is no longer usable,
-	-- so close it.
-	case v of
-		Left e -> do
-			warning $ UnquotedString $ "Lost connection to peer (" ++ describeProtoFailure e ++ ")"
-			liftIO $ closeConnection conn
-			return (ClosedConnection, Nothing)
-		Right r -> return (c, Just r)
+        v <- runFullProto runst (Annex.getState Annex.remotes) conn a
+        -- When runFullProto fails, the connection is no longer usable,
+        -- so close it.
+        case v of
+                Left e -> do
+                        warning $ UnquotedString $ "Lost connection to peer (" ++ describeProtoFailure e ++ ")"
+                        liftIO $ closeConnection conn
+                        return (ClosedConnection, Nothing)
+                Right r -> return (c, Just r)
 
 -- Uses an open connection if one is available in the ConnectionPool;
 -- otherwise opens a new connection.
@@ -132,54 +132,54 @@ runProtoConn a c@(OpenConnection (runst, conn)) = do
 withConnection :: UUID -> P2PAddress -> ConnectionPool -> (Connection -> Annex (Connection, a)) -> Annex a
 withConnection u addr connpool a = bracketOnError get cache go
   where
-	get = do
-		mc <- liftIO $ atomically $ do
-			l <- readTVar connpool
-			case l of
-				[] -> do
-					writeTVar connpool []
-					return Nothing
-				(c:cs) -> do
-					writeTVar connpool cs
-					return (Just c)
-		maybe (openConnection u addr) return mc
-	
-	cache ClosedConnection = return ()
-	cache conn = liftIO $ atomically $ modifyTVar' connpool (conn:)
+        get = do
+                mc <- liftIO $ atomically $ do
+                        l <- readTVar connpool
+                        case l of
+                                [] -> do
+                                        writeTVar connpool []
+                                        return Nothing
+                                (c:cs) -> do
+                                        writeTVar connpool cs
+                                        return (Just c)
+                maybe (openConnection u addr) return mc
+        
+        cache ClosedConnection = return ()
+        cache conn = liftIO $ atomically $ modifyTVar' connpool (conn:)
 
-	go conn = do
-		(conn', r) <- a conn
-		cache conn'
-		return r
+        go conn = do
+                (conn', r) <- a conn
+                cache conn'
+                return r
 
 openConnection :: UUID -> P2PAddress -> Annex Connection
 openConnection u addr = do
-	g <- Annex.gitRepo
-	v <- liftIO $ tryNonAsync $ connectPeer (Just g) addr
-	case v of
-		Right conn -> do
-			myuuid <- getUUID
-			authtoken <- fromMaybe nullAuthToken
-				<$> loadP2PRemoteAuthToken addr
-			let proto = P2P.auth myuuid authtoken $
-				P2P.negotiateProtocolVersion P2P.maxProtocolVersion
-			runst <- liftIO $ mkRunState Client
-			res <- liftIO $ runNetProto runst conn proto
-			case res of
-				Right (Just theiruuid)
-					| u == theiruuid -> return (OpenConnection (runst, conn))
-					| otherwise -> do
-						liftIO $ closeConnection conn
-						warning "Remote peer uuid seems to have changed."
-						return ClosedConnection
-				Right Nothing -> do
-					warning "Unable to authenticate with peer."
-					liftIO $ closeConnection conn
-					return ClosedConnection
-				Left e -> do
-					warning $ UnquotedString $ "Problem communicating with peer. (" ++ describeProtoFailure e ++ ")"
-					liftIO $ closeConnection conn
-					return ClosedConnection
-		Left e -> do
-			warning $ UnquotedString $ "Unable to connect to peer. (" ++ show e ++ ")"
-			return ClosedConnection
+        g <- Annex.gitRepo
+        v <- liftIO $ tryNonAsync $ connectPeer (Just g) addr
+        case v of
+                Right conn -> do
+                        myuuid <- getUUID
+                        authtoken <- fromMaybe nullAuthToken
+                                <$> loadP2PRemoteAuthToken addr
+                        let proto = P2P.auth myuuid authtoken $
+                                P2P.negotiateProtocolVersion P2P.maxProtocolVersion
+                        runst <- liftIO $ mkRunState Client
+                        res <- liftIO $ runNetProto runst conn proto
+                        case res of
+                                Right (Just theiruuid)
+                                        | u == theiruuid -> return (OpenConnection (runst, conn))
+                                        | otherwise -> do
+                                                liftIO $ closeConnection conn
+                                                warning "Remote peer uuid seems to have changed."
+                                                return ClosedConnection
+                                Right Nothing -> do
+                                        warning "Unable to authenticate with peer."
+                                        liftIO $ closeConnection conn
+                                        return ClosedConnection
+                                Left e -> do
+                                        warning $ UnquotedString $ "Problem communicating with peer. (" ++ describeProtoFailure e ++ ")"
+                                        liftIO $ closeConnection conn
+                                        return ClosedConnection
+                Left e -> do
+                        warning $ UnquotedString $ "Unable to connect to peer. (" ++ show e ++ ")"
+                        return ClosedConnection

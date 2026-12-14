@@ -38,23 +38,23 @@ import Control.Concurrent
 {- A display of currently running and queued transfers. -}
 transfersDisplay :: Widget
 transfersDisplay = do
-	current <- liftAssistant $ M.toList <$> getCurrentTransfers
-	queued <- take 10 <$> liftAssistant getTransferQueue
-	autoUpdate ident NotifierTransfersR (10 :: Int) (10 :: Int)
-	let transfers = simplifyTransfers $ current ++ queued
-	let transfersrunning = not $ null transfers
-	scanrunning <- if transfersrunning
-		then return False
-		else liftAssistant $ transferScanRunning <$> getDaemonStatus
-	$(widgetFile "dashboard/transfers")
+        current <- liftAssistant $ M.toList <$> getCurrentTransfers
+        queued <- take 10 <$> liftAssistant getTransferQueue
+        autoUpdate ident NotifierTransfersR (10 :: Int) (10 :: Int)
+        let transfers = simplifyTransfers $ current ++ queued
+        let transfersrunning = not $ null transfers
+        scanrunning <- if transfersrunning
+                then return False
+                else liftAssistant $ transferScanRunning <$> getDaemonStatus
+        $(widgetFile "dashboard/transfers")
   where
-	ident :: Text
-	ident = "transfers"
-	isrunning info = not $
-		transferPaused info || isNothing (startedTime info)
-	desc transfer info = case associatedFile info of
-		AssociatedFile Nothing -> serializeKey $ transferKey transfer
-		AssociatedFile (Just af) -> fromOsPath af
+        ident :: Text
+        ident = "transfers"
+        isrunning info = not $
+                transferPaused info || isNothing (startedTime info)
+        desc transfer info = case associatedFile info of
+                AssociatedFile Nothing -> serializeKey $ transferKey transfer
+                AssociatedFile (Just af) -> fromOsPath af
 
 {- Simplifies a list of transfers, avoiding display of redundant
  - equivalent transfers. -}
@@ -62,8 +62,8 @@ simplifyTransfers :: [(Transfer, TransferInfo)] -> [(Transfer, TransferInfo)]
 simplifyTransfers [] = []
 simplifyTransfers (x:[]) = [x]
 simplifyTransfers (v@(t1, _):r@((t2, _):l))
-	| equivilantTransfer t1 t2 = simplifyTransfers (v:l)
-	| otherwise = v : simplifyTransfers r
+        | equivilantTransfer t1 t2 = simplifyTransfers (v:l)
+        | otherwise = v : simplifyTransfers r
 
 {- Called by client to get a display of currently in process transfers.
  -
@@ -75,24 +75,24 @@ simplifyTransfers (v@(t1, _):r@((t2, _):l))
  -}
 getTransfersR :: NotificationId -> Handler Html
 getTransfersR nid = do
-	waitNotifier getTransferBroadcaster nid
+        waitNotifier getTransferBroadcaster nid
 
-	p <- widgetToPageContent transfersDisplay
-	withUrlRenderer $ [hamlet|^{pageBody p}|]
+        p <- widgetToPageContent transfersDisplay
+        withUrlRenderer $ [hamlet|^{pageBody p}|]
 
 {- The main dashboard. -}
 dashboard :: Bool -> Widget
 dashboard warnNoScript = do
-	let repolist = repoListDisplay $
-		mainRepoSelector { nudgeAddMore = True }
-	let transferlist = transfersDisplay
-	$(widgetFile "dashboard/main")
+        let repolist = repoListDisplay $
+                mainRepoSelector { nudgeAddMore = True }
+        let transferlist = transfersDisplay
+        $(widgetFile "dashboard/main")
 
 getDashboardR :: Handler Html
 getDashboardR = ifM inFirstRun
-	( redirect ConfigurationR
-	, page "" (Just DashBoard) $ dashboard True
-	)
+        ( redirect ConfigurationR
+        , page "" (Just DashBoard) $ dashboard True
+        )
 
 {- Used to test if the webapp is running. -}
 headDashboardR :: Handler ()
@@ -105,10 +105,10 @@ getNoScriptR = page "" (Just DashBoard) $ dashboard False
 {- Same as DashboardR, except with autorefreshing via meta refresh. -}
 getNoScriptAutoR :: Handler Html
 getNoScriptAutoR = page "" (Just DashBoard) $ do
-	let delayseconds = 3 :: Int
-	let this = NoScriptAutoR
-	toWidgetHead $(Hamlet.hamletFile $ hamletTemplate "dashboard/metarefresh")
-	dashboard False
+        let delayseconds = 3 :: Int
+        let this = NoScriptAutoR
+        toWidgetHead $(Hamlet.hamletFile $ hamletTemplate "dashboard/metarefresh")
+        dashboard False
 
 {- The javascript code does a post. -}
 postFileBrowserR :: Handler ()
@@ -127,30 +127,30 @@ getFileBrowserR = whenM openFileBrowser redirectBack
  - blocking the response to the browser on it. -}
 openFileBrowser :: Handler Bool
 openFileBrowser = do
-	path <- fromOsPath 
-		<$> (liftIO . absPath =<< liftAnnex (fromRepo Git.repoPath))
+        path <- fromOsPath 
+                <$> (liftIO . absPath =<< liftAnnex (fromRepo Git.repoPath))
 #ifdef darwin_HOST_OS
-	let cmd = "open"
-	let p = proc cmd [path]
+        let cmd = "open"
+        let p = proc cmd [path]
 #else
 #ifdef mingw32_HOST_OS
-	{- Changing to the directory and then opening . works around
+        {- Changing to the directory and then opening . works around
 	 - spaces in directory name, etc. -}
-	let cmd = "cmd"
-	let p = (proc cmd ["/c start ."]) { cwd = Just path }
+        let cmd = "cmd"
+        let p = (proc cmd ["/c start ."]) { cwd = Just path }
 #else
-	let cmd = "xdg-open"
-	let p = proc cmd [path]
+        let cmd = "xdg-open"
+        let p = proc cmd [path]
 #endif
 #endif
-	ifM (liftIO $ inSearchPath cmd)
-		( do
-			let run = void $ liftIO $ forkIO $ do
-				withCreateProcess p $ \_ _ _ pid -> void $
-					waitForProcess pid
-			run
+        ifM (liftIO $ inSearchPath cmd)
+                ( do
+                        let run = void $ liftIO $ forkIO $ do
+                                withCreateProcess p $ \_ _ _ pid -> void $
+                                        waitForProcess pid
+                        run
 #ifdef mingw32_HOST_OS
-			{- On windows, if the file browser is not
+                        {- On windows, if the file browser is not
 			 - already open, it comes up below the
 			 - web browser when started. 
 			 -
@@ -160,14 +160,14 @@ openFileBrowser = do
 			 - Seems to need a delay long enough for the file
 			 - browser to be open in order to work. Here 1
 			 - second. -}
-			liftIO $ threadDelay 1000000
-			run
+                        liftIO $ threadDelay 1000000
+                        run
 #endif
-			return True
-		, do
-			void $ redirect $ "file://" ++ path
-			return False
-		)
+                        return True
+                , do
+                        void $ redirect $ "file://" ++ path
+                        return False
+                )
 
 {- Transfer controls. The GET is done in noscript mode and redirects back
  - to the referring page. The POST is called by javascript. -}

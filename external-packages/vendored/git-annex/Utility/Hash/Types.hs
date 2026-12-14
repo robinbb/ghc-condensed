@@ -20,20 +20,20 @@ import Prelude hiding (length)
 import Utility.FileSystemEncoding
 
 -- base16 encoded hash
-newtype Hash = Hash { hashByteString :: S.ByteString }	
-	deriving (Eq, Generic)
+newtype Hash = Hash { hashByteString :: S.ByteString }  
+        deriving (Eq, Generic)
 
 instance Show Hash where
-	show (Hash v) = decodeBS v
+        show (Hash v) = decodeBS v
 
 instance IsString Hash where
-	fromString = Hash . encodeBS
+        fromString = Hash . encodeBS
 
 instance NFData Hash
 
 -- the raw hash digest
 newtype HashDigest = HashDigest { hashDigestByteString :: S.ByteString }
-	deriving (Eq, Generic)
+        deriving (Eq, Generic)
 
 digestToHash :: HashDigest -> Hash
 digestToHash (HashDigest d) = Hash $ BAE.convertToBase BAE.Base16 d

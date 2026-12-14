@@ -6,8 +6,8 @@
  -}
 
 module Assistant.Drop (
-	handleDrops,
-	handleDropsFrom,
+        handleDrops,
+        handleDropsFrom,
 ) where
 
 import Data.Bool (Bool)
@@ -25,9 +25,9 @@ import Types.Command
  - numcopies settings. -}
 handleDrops :: Reason -> Bool -> Key -> AssociatedFile -> [VerifiedCopy] -> Assistant ()
 handleDrops reason fromhere key f preverified = do
-	syncrs <- syncDataRemotes <$> getDaemonStatus
-	locs <- liftAnnex $ loggedLocations key
-	liftAnnex $ handleDropsFrom
-		locs syncrs reason fromhere key f
-		(SeekInput [])
-		preverified callCommandAction
+        syncrs <- syncDataRemotes <$> getDaemonStatus
+        locs <- liftAnnex $ loggedLocations key
+        liftAnnex $ handleDropsFrom
+                locs syncrs reason fromhere key f
+                (SeekInput [])
+                preverified callCommandAction

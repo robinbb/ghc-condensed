@@ -18,7 +18,7 @@ import Data.Int (Int)
 import Prelude (Num((+)))
 
 import Defs
-import S_Array	-- not needed w/ proper module handling
+import S_Array  -- not needed w/ proper module handling
 
 -----------------------------------------------------------
 -- Element matrix L.                                     --
@@ -29,14 +29,14 @@ import S_Array	-- not needed w/ proper module handling
 
 l_mat :: (My_Array Int ((Frac_type,Frac_type,Frac_type) -> [Frac_type]))
 l_mat = -- element_factor
-	s_listArray (1,v_nodel) [
-		(\(gd1,_,_) -> [ gd1, 0.0, 0.0 ]),
-		(\(_,gd2,_) -> [ 0.0, gd2, 0.0 ]),
-		(\(_,_,gd3) -> [ 0.0, 0.0, gd3 ]),
-		(\(_,gd2,gd3) -> [gd2+gd3, gd2+gd3+gd3, gd3+gd2+gd2]),
-		(\(gd1,_,gd3) -> [gd1+gd3+gd3, gd1+gd3, gd3+gd1+gd1]),
-		(\(gd1,gd2,_) -> [gd1+gd2+gd2, gd1+gd1+gd2, gd1+gd2])
-	]
+        s_listArray (1,v_nodel) [
+                (\(gd1,_,_) -> [ gd1, 0.0, 0.0 ]),
+                (\(_,gd2,_) -> [ 0.0, gd2, 0.0 ]),
+                (\(_,_,gd3) -> [ 0.0, 0.0, gd3 ]),
+                (\(_,gd2,gd3) -> [gd2+gd3, gd2+gd3+gd3, gd3+gd2+gd2]),
+                (\(gd1,_,gd3) -> [gd1+gd3+gd3, gd1+gd3, gd3+gd1+gd1]),
+                (\(gd1,gd2,_) -> [gd1+gd2+gd2, gd1+gd1+gd2, gd1+gd2])
+        ]
 
 -----------------------------------------------------------
 -- Transposition of the element matrix L.                --
@@ -47,11 +47,11 @@ l_mat = -- element_factor
 
 l_mat' :: (My_Array Int ((Frac_type,Frac_type,Frac_type) -> [Frac_type]))
 l_mat' = -- element_factor
-	s_listArray (1,p_nodel) [
-		(\(gd1,gd2,gd3) ->
-			[ gd1, 0.0, 0.0, gd2+gd3, gd1+gd3+gd3, gd1+gd2+gd2 ]),
-		(\(gd1,gd2,gd3) ->
-			[ 0.0, gd2, 0.0, gd2+gd3+gd3, gd1+gd3, gd1+gd1+gd2 ]),
-		(\(gd1,gd2,gd3) ->
-			[ 0.0, 0.0, gd3, gd3+gd2+gd2, gd3+gd1+gd1, gd1+gd2 ])
-	]
+        s_listArray (1,p_nodel) [
+                (\(gd1,gd2,gd3) ->
+                        [ gd1, 0.0, 0.0, gd2+gd3, gd1+gd3+gd3, gd1+gd2+gd2 ]),
+                (\(gd1,gd2,gd3) ->
+                        [ 0.0, gd2, 0.0, gd2+gd3+gd3, gd1+gd3, gd1+gd1+gd2 ]),
+                (\(gd1,gd2,gd3) ->
+                        [ 0.0, 0.0, gd3, gd3+gd2+gd2, gd3+gd1+gd1, gd1+gd2 ])
+        ]

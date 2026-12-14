@@ -59,35 +59,35 @@ isok (Error k, t) =  False
 buildtree :: Int -> Int -> Int -> Int -> Tree
 
 buildtree lo u  lev nrec =
-	if diff <= nrec then
-		res_t
+        if diff <= nrec then
+                res_t
 
-	else if diff <= 2*nrec then
-		lt_1 `seqt` rt_1 `seqt` res_1
+        else if diff <= 2*nrec then
+                lt_1 `seqt` rt_1 `seqt` res_1
 
-	else if lev <= 5 then
-		rt_2 `seqt` res_2
+        else if lev <= 5 then
+                rt_2 `seqt` res_2
 
-	else
-		lt_2 `seqt` mt_2 `seqt` rt_2 `seqt` res_2
+        else
+                lt_2 `seqt` mt_2 `seqt` rt_2 `seqt` res_2
 
-	where
-		diff	= u - lo + 1
+        where
+                diff    = u - lo + 1
 
-		k_1	= lo + diff `quot` 2 - 1
-		lt_1	= buildtree  lo		k_1	(lev+1)	nrec
-		rt_1	= buildtree  (k_1+1)	u	(lev+1)	nrec
+                k_1     = lo + diff `quot` 2 - 1
+                lt_1    = buildtree  lo         k_1     (lev+1) nrec
+                rt_1    = buildtree  (k_1+1)    u       (lev+1) nrec
 
-		k1_2	= lo + diff `quot` 3 - 1
-		k2_2	= u  - diff `quot` 3
-		lt_2	= buildtree  lo		k1_2	(lev+1)	nrec
-		mt_2	= buildtree  (k1_2+1)	k2_2	(lev+1)	nrec
-		rt_2	= buildtree  (k2_2+1)	u	(lev+1)	nrec
+                k1_2    = lo + diff `quot` 3 - 1
+                k2_2    = u  - diff `quot` 3
+                lt_2    = buildtree  lo         k1_2    (lev+1) nrec
+                mt_2    = buildtree  (k1_2+1)   k2_2    (lev+1) nrec
+                rt_2    = buildtree  (k2_2+1)   u       (lev+1) nrec
 
-		res_t	= Tip_Acc lo diff
+                res_t   = Tip_Acc lo diff
 
-		res_1	= k_1 `seqi` Node1 lt_1 k_1 rt_1
-		res_2	= k1_2 `seqi` k2_2 `seqi` Node2 lt_2 k1_2 mt_2 k2_2 rt_2
+                res_1   = k_1 `seqi` Node1 lt_1 k_1 rt_1
+                res_2   = k1_2 `seqi` k2_2 `seqi` Node2 lt_2 k1_2 mt_2 k2_2 rt_2
 
 
 
@@ -103,14 +103,14 @@ buildtree lo u  lev nrec =
 
 build_tel_tree :: Int -> Int -> Int -> Tree
 build_tel_tree lo u tps =
-		if lo == u then
-			Tip (Teller lo (lo `mod` tps + 1) 0 (Fill_Tel 1 2))
-		else
-			Node1 lt k rt
-		where
-			k = (u - lo) `quot` 2 + lo
-			lt = build_tel_tree lo k	tps
-			rt = build_tel_tree (k+1) u	tps
+                if lo == u then
+                        Tip (Teller lo (lo `mod` tps + 1) 0 (Fill_Tel 1 2))
+                else
+                        Node1 lt k rt
+                where
+                        k = (u - lo) `quot` 2 + lo
+                        lt = build_tel_tree lo k        tps
+                        rt = build_tel_tree (k+1) u     tps
 
 
 {-
@@ -122,14 +122,14 @@ build_tel_tree lo u tps =
 
 build_bra_tree :: Int -> Int -> Tree
 build_bra_tree lo u =
-	if lo == u then
-		Tip (Branch lo 0 (Fill_Bra 1 2 3))
-	else
-		Node1 lt k rt
-	where
-		k = (u - lo) `quot` 2 + lo
-		lt = build_bra_tree lo k
-		rt = build_bra_tree (k+1) u
+        if lo == u then
+                Tip (Branch lo 0 (Fill_Bra 1 2 3))
+        else
+                Node1 lt k rt
+        where
+                k = (u - lo) `quot` 2 + lo
+                lt = build_bra_tree lo k
+                rt = build_bra_tree (k+1) u
 
 {-
   The following function builds the whole database required in the DebitCredit		
@@ -146,12 +146,12 @@ build_bra_tree lo u =
 builddb :: Int -> Int -> Dbt
 builddb tps nrec =
 --	par acc (par tel (seq bra (seq tel (seq acc db))))
-	acc `par` tel `par` (bra `seqt` db)
-	where
-		acc = buildtree 1 (tps*100000)	1	nrec
-		bra = build_bra_tree 1  tps
-		tel = build_tel_tree 1 (tps*10)	tps
-		db  = Root acc bra tel []
+        acc `par` tel `par` (bra `seqt` db)
+        where
+                acc = buildtree 1 (tps*100000)  1       nrec
+                bra = build_bra_tree 1  tps
+                tel = build_tel_tree 1 (tps*10) tps
+                db  = Root acc bra tel []
 
 {-
   The following function attempts to update the balance in a record with an identity	
@@ -167,56 +167,56 @@ builddb tps nrec =
 replace :: Int -> Int -> Tree -> (Msgt, Tree)
 
 replace key d nd@(Tip_Acc aid nrec) =
-	if not is_error && key >= aid && key <= aid+nrec then
-	     write_disk 14 (read_disk 13 (Ok key, (Tip_Acc aid nrec)))
-	else
-	     read_disk 13 (Error key, nd)
-	where
-		read_disk d cont  =  seqi (read_delay d) cont
-			where read_delay n =  delaya n key
-		write_disk d cont =  seqi (write_delay d) cont
-			where write_delay n = delaya n key
+        if not is_error && key >= aid && key <= aid+nrec then
+             write_disk 14 (read_disk 13 (Ok key, (Tip_Acc aid nrec)))
+        else
+             read_disk 13 (Error key, nd)
+        where
+                read_disk d cont  =  seqi (read_delay d) cont
+                        where read_delay n =  delaya n key
+                write_disk d cont =  seqi (write_delay d) cont
+                        where write_delay n = delaya n key
 
-		is_error = (key `quot` 10) `mod`  20 == 0
+                is_error = (key `quot` 10) `mod`  20 == 0
 
 replace key d (Tip e) =
-	if key == get_key e then	
-		(Ok key, (Tip (new_ent e)))
-	else
-		(Error key, (Tip e))
-	where
-		get_key (Teller a b c fll) = 	a
-		get_key (Branch a b fll) = 	a
+        if key == get_key e then        
+                (Ok key, (Tip (new_ent e)))
+        else
+                (Error key, (Tip e))
+        where
+                get_key (Teller a b c fll) =    a
+                get_key (Branch a b fll) =      a
 
-		new_ent (Teller tid bid bal fll) = 	Teller tid bid (bal+d) fll
-		new_ent (Branch bid bal fll) =		Branch bid (bal+d) fll
-				
+                new_ent (Teller tid bid bal fll) =      Teller tid bid (bal+d) fll
+                new_ent (Branch bid bal fll) =          Branch bid (bal+d) fll
+                                
 
 replace key d (Node1 lt k rt) =
-	if key > k then
-	    (msg_r, Node1 lt k new_rt)
-	else
-	    (msg_l, Node1 new_lt k rt)
+        if key > k then
+            (msg_r, Node1 lt k new_rt)
+        else
+            (msg_l, Node1 new_lt k rt)
 
-	where
-	 	(msg_r, new_rt) = replace key d rt
-		(msg_l, new_lt) = replace key d lt
+        where
+                (msg_r, new_rt) = replace key d rt
+                (msg_l, new_lt) = replace key d lt
 
 
 replace key d (Node2 lt k1 mt k2 rt) =
-	if key > k2 then
-	    (msg_r, Node2 lt k1 mt k2 new_rt)
+        if key > k2 then
+            (msg_r, Node2 lt k1 mt k2 new_rt)
 
-	else if key > k1 then
-	    (msg_m, Node2 lt k1 new_mt k2 rt)
+        else if key > k1 then
+            (msg_m, Node2 lt k1 new_mt k2 rt)
 
-	else
-	    (msg_l, Node2 new_lt k1 mt k2 rt)
+        else
+            (msg_l, Node2 new_lt k1 mt k2 rt)
 
-	where
-	       (msg_r, new_rt) = replace key d rt
-	       (msg_m, new_mt) = replace key d mt
-	       (msg_l, new_lt) = replace key d lt
+        where
+               (msg_r, new_rt) = replace key d rt
+               (msg_m, new_mt) = replace key d mt
+               (msg_l, new_lt) = replace key d lt
 
 
 {-
@@ -238,30 +238,30 @@ replace key d (Node2 lt k1 mt k2 rt) =
 dctrans :: Int -> Int -> Int -> Int-> Transaction
 
 dctrans aid bid tid delta db =
-	par ret_acc (par ret_bra (par ret_tel
+        par ret_acc (par ret_bra (par ret_tel
 --	(Ok aid, Root ret_acc ret_bra ret_tel ret_his )))
 --	(Ok (res `seqd` acct a_result), res)))
-	(Ok (acct a_result), Root ret_acc ret_bra ret_tel ret_his)))
-	where
-		(Root acc bra tel his) = db
+        (Ok (acct a_result), Root ret_acc ret_bra ret_tel ret_his)))
+        where
+                (Root acc bra tel his) = db
 --		res = ret_acc `seqt` ret_bra `seqt` ret_tel `seqt`
 --		      (ret_his `seql` Root ret_acc ret_bra ret_tel ret_his)
 
-		a_result = replace aid delta acc
-		b_result = replace bid delta bra
-		t_result = replace tid delta tel
-		h_result = (Ok 0, His aid bid tid delta 0:his)
+                a_result = replace aid delta acc
+                b_result = replace bid delta bra
+                t_result = replace tid delta tel
+                h_result = (Ok 0, His aid bid tid delta 0:his)
 
-		p = isok a_result && isok b_result && isok t_result
+                p = isok a_result && isok b_result && isok t_result
 
-		ret_acc = fwifdb p (snd a_result) acc
-		ret_bra = fwifdb p (snd b_result) bra
-		ret_tel = fwifdb p (snd t_result) tel
-		ret_his = if p then snd h_result else his
+                ret_acc = fwifdb p (snd a_result) acc
+                ret_bra = fwifdb p (snd b_result) bra
+                ret_tel = fwifdb p (snd t_result) tel
+                ret_his = if p then snd h_result else his
 
 
-acct (Ok aid,_) = 	aid
-acct (Error aid,_) = 	aid
+acct (Ok aid,_) =       aid
+acct (Error aid,_) =    aid
 
 
 {-
@@ -277,42 +277,42 @@ acct (Error aid,_) = 	aid
 randtxs :: Int -> Int -> [Transaction]
 
 randtxs n tps =
-	txs_maker n (my_rnds (tps*100000))
-	where
-		my_rnds r = f 4364567
-		  where
-			f a	= abs (((a `quot` m1)*r) `quot` m1) :  f ((mult a b + 1)  `mod`  m)
+        txs_maker n (my_rnds (tps*100000))
+        where
+                my_rnds r = f 4364567
+                  where
+                        f a     = abs (((a `quot` m1)*r) `quot` m1) :  f ((mult a b + 1)  `mod`  m)
 
-			b	= 31415821
-			m	= 100000000
-			m1	= 10000
-			b, m, m1 :: Int
+                        b       = 31415821
+                        m       = 100000000
+                        m1      = 10000
+                        b, m, m1 :: Int
 
-			mult :: Int -> Int -> Int
-			mult p q =  (((p0*q1+p1*q0)  `mod`  m1)*m1 + p0*q0) `mod` m
-			  where
-				p1 = p `quot` m1
-				p0 = p `mod` m1
-				q1 = q `quot` m1
-				q0 = q `mod` m1
+                        mult :: Int -> Int -> Int
+                        mult p q =  (((p0*q1+p1*q0)  `mod`  m1)*m1 + p0*q0) `mod` m
+                          where
+                                p1 = p `quot` m1
+                                p0 = p `mod` m1
+                                q1 = q `quot` m1
+                                q0 = q `mod` m1
 
-		txs_maker :: Int -> [Int] -> [Transaction]
-		txs_maker 0 a = []
+                txs_maker :: Int -> [Int] -> [Transaction]
+                txs_maker 0 a = []
 #ifdef PAR
-		txs_maker no (w:ws) =  seql rest (this:rest)
+                txs_maker no (w:ws) =  seql rest (this:rest)
 #else
-		txs_maker no (w:ws) =  this:rest
+                txs_maker no (w:ws) =  this:rest
 #endif
-		  where this =
-			  aid `seqi` bid `seqi` tid `seqi` delta `seqi` dctrans aid bid tid delta
-			  where	aid = w `mod` (tps*100000) + 1
-				tid = aid `mod` (tps*10) + 1
-				bid = tid `mod` tps + 1
-				delta = if aid `mod` 2 == 0 then aid `mod` 1000 else -(aid `mod` 1000)
-				aid, bid, tid, delta :: Int
+                  where this =
+                          aid `seqi` bid `seqi` tid `seqi` delta `seqi` dctrans aid bid tid delta
+                          where aid = w `mod` (tps*100000) + 1
+                                tid = aid `mod` (tps*10) + 1
+                                bid = tid `mod` tps + 1
+                                delta = if aid `mod` 2 == 0 then aid `mod` 1000 else -(aid `mod` 1000)
+                                aid, bid, tid, delta :: Int
 
-			rest = txs_maker (no-1) ws
-			rest :: [Transaction]; this :: Transaction
+                        rest = txs_maker (no-1) ws
+                        rest :: [Transaction]; this :: Transaction
 
 {-
 
@@ -334,11 +334,11 @@ randtxs n tps =
 -- manager :: a -> [a -> (b,a)] -> [b]
 manager :: Dbt -> [Transaction] -> [Msgt]
 
-manager d (f:fs) =  par ms ml		 -- The simplified & complete version.	
-	where 	fd = f d
-		(m,d') = fd
-		ms = manager d' fs
-		ml = m `seqm` (m:ms)
+manager d (f:fs) =  par ms ml            -- The simplified & complete version.	
+        where   fd = f d
+                (m,d') = fd
+                ms = manager d' fs
+                ml = m `seqm` (m:ms)
 
 manager d [] = []
 
@@ -354,7 +354,7 @@ manager d [] = []
 
 
 checksum :: [Msgt] -> Int
-checksum (Ok k:xs) =	  (k + checksum xs) `quot` 2
+checksum (Ok k:xs) =      (k + checksum xs) `quot` 2
 checksum (Error k:xs) =   (k + checksum xs) `quot` 2
 checksum [] = 0
 
@@ -365,5 +365,5 @@ checksum [] = 0
 
 stoi :: String -> Int
 stoi st = stoi' (reverse st)
-	where	stoi' [] = 0
-		stoi' (x:xs) = fromEnum x - fromEnum '0' + 10 * stoi' xs
+        where   stoi' [] = 0
+                stoi' (x:xs) = fromEnum x - fromEnum '0' + 10 * stoi' xs

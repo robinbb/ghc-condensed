@@ -28,30 +28,30 @@ import Prelude (error)
 
 getState :: Annex BranchState
 getState = do
-	v <- Annex.getRead Annex.branchstate
-	liftIO $ readMVar v
+        v <- Annex.getRead Annex.branchstate
+        liftIO $ readMVar v
 
 changeState :: (BranchState -> BranchState) -> Annex ()
 changeState changer = do
-	v <- Annex.getRead Annex.branchstate
-	liftIO $ modifyMVar_ v $ return . changer
+        v <- Annex.getRead Annex.branchstate
+        liftIO $ modifyMVar_ v $ return . changer
 
 {- Runs an action to check that the index file exists, if it's not been
  - checked before in this run of git-annex. -}
 checkIndexOnce :: Annex () -> Annex ()
 checkIndexOnce a = unlessM (indexChecked <$> getState) $ do
-	a
-	changeState $ \s -> s { indexChecked = True }
+        a
+        changeState $ \s -> s { indexChecked = True }
 
 data UpdateMade 
-	= UpdateMade
-		{ refsWereMerged :: Bool
-		, journalClean :: Bool
-		}
-	| UpdateFailedPermissions
-		{ refsUnmerged :: [Git.Sha]
-		, newTransitions :: [TransitionCalculator]
-		}
+        = UpdateMade
+                { refsWereMerged :: Bool
+                , journalClean :: Bool
+                }
+        | UpdateFailedPermissions
+                { refsUnmerged :: [Git.Sha]
+                , newTransitions :: [TransitionCalculator]
+                }
 
 {- Runs an action to update the branch, if it's not been updated before
  - in this run of git-annex. 
@@ -69,25 +69,25 @@ data UpdateMade
  -}
 runUpdateOnce :: Annex UpdateMade -> Annex BranchState
 runUpdateOnce update = do
-	st <- getState
-	if branchUpdated st || needInteractiveAccess st
-		then return st
-		else do
-			um <- update
-			let stf = case um of
-				UpdateMade {} -> \st' -> st'
-					{ branchUpdated = True
-					, journalIgnorable = journalClean um
-					}
-				UpdateFailedPermissions {} -> \st' -> st'
-					{ branchUpdated = True
-					, journalIgnorable = False
-					, unmergedRefs = refsUnmerged um
-					, unhandledTransitions = newTransitions um
-					, cachedFileContents = []
-					}
-			changeState stf
-			return (stf st)
+        st <- getState
+        if branchUpdated st || needInteractiveAccess st
+                then return st
+                else do
+                        um <- update
+                        let stf = case um of
+                                UpdateMade {} -> \st' -> st'
+                                        { branchUpdated = True
+                                        , journalIgnorable = journalClean um
+                                        }
+                                UpdateFailedPermissions {} -> \st' -> st'
+                                        { branchUpdated = True
+                                        , journalIgnorable = False
+                                        , unmergedRefs = refsUnmerged um
+                                        , unhandledTransitions = newTransitions um
+                                        , cachedFileContents = []
+                                        }
+                        changeState stf
+                        return (stf st)
 
 {- Avoids updating the branch. A useful optimisation when the branch
  - is known to have not changed, or git-annex won't be relying on info
@@ -98,18 +98,18 @@ disableUpdate = changeState $ \s -> s { branchUpdated = True }
 {- Called when a change is made to the journal. -}
 journalChanged :: Annex ()
 journalChanged = do
-	-- Optimisation: Typically journalIgnorable will already be True
-	-- (when one thing gets journalled, often other things do to),
-	-- so avoid an unnecessary write to the MVar that changeState
-	-- would do.
-	--
-	-- This assumes that another thread is not setting journalIgnorable
-	-- at the same time, but since runUpdateOnce is the only
-	-- thing that sets it, and it only runs once, that
-	-- should not happen.
-	st <- getState 
-	when (journalIgnorable st) $
-		changeState $ \st' -> st' { journalIgnorable = False }
+        -- Optimisation: Typically journalIgnorable will already be True
+        -- (when one thing gets journalled, often other things do to),
+        -- so avoid an unnecessary write to the MVar that changeState
+        -- would do.
+        --
+        -- This assumes that another thread is not setting journalIgnorable
+        -- at the same time, but since runUpdateOnce is the only
+        -- thing that sets it, and it only runs once, that
+        -- should not happen.
+        st <- getState 
+        when (journalIgnorable st) $
+                changeState $ \st' -> st' { journalIgnorable = False }
 
 {- When git-annex is somehow interactive, eg in --batch mode,
  - and needs to always notice changes made to the journal by other
@@ -121,31 +121,31 @@ journalChanged = do
  -}
 enableInteractiveBranchAccess :: Annex ()
 enableInteractiveBranchAccess = changeState $ \s -> s 
-	{ needInteractiveAccess = True
-	, journalIgnorable = False
-	}
+        { needInteractiveAccess = True
+        , journalIgnorable = False
+        }
 
 setCache :: OsPath -> L.ByteString -> Annex ()
 setCache file content = changeState $ \s -> s
-	{ cachedFileContents = add (cachedFileContents s) }
+        { cachedFileContents = add (cachedFileContents s) }
   where
-	add l
-		| length l < logFilesToCache = (file, content) : l
-		| otherwise = (file, content) : maybe (error "init: empty list") NE.init (NE.nonEmpty l)
+        add l
+                | length l < logFilesToCache = (file, content) : l
+                | otherwise = (file, content) : maybe (error "init: empty list") NE.init (NE.nonEmpty l)
 
 getCache :: OsPath -> BranchState -> Maybe L.ByteString
 getCache file state = go (cachedFileContents state)
   where
-	go [] = Nothing
-	go ((f,c):rest)
-		| f == file && not (needInteractiveAccess state) = Just c
-		| otherwise = go rest
+        go [] = Nothing
+        go ((f,c):rest)
+                | f == file && not (needInteractiveAccess state) = Just c
+                | otherwise = go rest
 
 invalidateCache :: OsPath -> Annex ()
 invalidateCache f = changeState $ \s -> s
-	{ cachedFileContents = filter (\(f', _) -> f' /= f) 
-		(cachedFileContents s)
-	}
+        { cachedFileContents = filter (\(f', _) -> f' /= f) 
+                (cachedFileContents s)
+        }
 
 invalidateCacheAll :: Annex ()
 invalidateCacheAll = changeState $ \s -> s { cachedFileContents = [] }

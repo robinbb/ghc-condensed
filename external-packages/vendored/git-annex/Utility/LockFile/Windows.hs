@@ -8,11 +8,11 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 module Utility.LockFile.Windows (
-	lockShared,
-	lockExclusive,
-	dropLock,
-	waitToLock,
-	LockHandle
+        lockShared,
+        lockExclusive,
+        dropLock,
+        waitToLock,
+        LockHandle
 ) where
 
 import Data.String (fromString)
@@ -63,13 +63,13 @@ lockExclusive = openLock fILE_SHARE_NONE
  -}
 openLock :: ShareMode -> LockFile -> IO (Maybe LockHandle)
 openLock sharemode f = do
-	f' <- convertToWindowsNativeNamespace (fromOsPath f)
-	r <- tryNonAsync $ createFile_NoRetry (fromRawFilePath f') gENERIC_READ sharemode 
-		Nothing oPEN_ALWAYS fILE_ATTRIBUTE_NORMAL
-		Nothing
-	return $ case r of
-		Left _ -> Nothing
-		Right h -> Just h
+        f' <- convertToWindowsNativeNamespace (fromOsPath f)
+        r <- tryNonAsync $ createFile_NoRetry (fromRawFilePath f') gENERIC_READ sharemode 
+                Nothing oPEN_ALWAYS fILE_ATTRIBUTE_NORMAL
+                Nothing
+        return $ case r of
+                Left _ -> Nothing
+                Right h -> Just h
 
 dropLock :: LockHandle -> IO ()
 dropLock = closeHandle
@@ -79,8 +79,8 @@ dropLock = closeHandle
 waitToLock :: IO (Maybe lockhandle) -> IO lockhandle
 waitToLock locker = takelock
   where
-	takelock = go =<< locker
-	go (Just lck) = return lck
-	go Nothing = do
-		threadDelay (500000) -- half a second
-		takelock
+        takelock = go =<< locker
+        go (Just lck) = return lck
+        go Nothing = do
+                threadDelay (500000) -- half a second
+                takelock

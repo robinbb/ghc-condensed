@@ -34,24 +34,24 @@ import qualified Data.Map as M
 {- This thread retries exports that failed before. -}
 exportRetryThread :: NamedThread
 exportRetryThread = namedThread "ExportRetrier" $ runEvery (SecondsDelay halfhour) <~> do
-	-- We already waited half an hour, now wait until there are failed
-	-- exports to retry.
-	toexport <- getFailedPushesBefore (fromIntegral halfhour) 
-		=<< getAssistant failedExportMap
-	unless (null toexport) $ do
-		debug ["retrying", show (length toexport), "failed exports"]
-		void $ exportToRemotes toexport
+        -- We already waited half an hour, now wait until there are failed
+        -- exports to retry.
+        toexport <- getFailedPushesBefore (fromIntegral halfhour) 
+                =<< getAssistant failedExportMap
+        unless (null toexport) $ do
+                debug ["retrying", show (length toexport), "failed exports"]
+                void $ exportToRemotes toexport
   where
-	halfhour = 1800
+        halfhour = 1800
 
 {- This thread updates exports soon after git commits are made. -}
 exportThread :: NamedThread
 exportThread = namedThread "Exporter" $ runEvery (SecondsDelay 30) <~> do
-	-- We already waited two seconds as a simple rate limiter.
-	-- Next, wait until at least one commit has been made
-	void getExportCommits
-	-- Now see if now's a good time to push.
-	void $ exportToRemotes =<< exportTargets
+        -- We already waited two seconds as a simple rate limiter.
+        -- Next, wait until at least one commit has been made
+        void getExportCommits
+        -- Now see if now's a good time to push.
+        void $ exportToRemotes =<< exportTargets
 
 {- We want to avoid exporting to remotes that are marked readonly.
  -
@@ -60,29 +60,29 @@ exportThread = namedThread "Exporter" $ runEvery (SecondsDelay 30) <~> do
  -}
 exportTargets :: Assistant [Remote]
 exportTargets = liftAnnex . filterM (Remote.checkAvailable True)
-	=<< candidates <$> getDaemonStatus
+        =<< candidates <$> getDaemonStatus
   where
-	candidates = filter (not . Remote.readonly) . exportRemotes
+        candidates = filter (not . Remote.readonly) . exportRemotes
 
 exportToRemotes :: [Remote] -> Assistant ()
 exportToRemotes rs = do
-	-- This is a long-duration action which runs in the Annex monad,
-	-- so don't just liftAnnex to run it; fork the Annex state.
-	runner <- liftAnnex $ forkState $
-		forM rs $ \r -> do
-			Annex.changeState $ \st -> st { Annex.errcounter = 0 }
-			start <- liftIO getCurrentTime
-			void $ Command.Sync.seekExportContent Nothing rs
-				=<< getCurrentBranch
-			-- Look at command error counter to see if the export
-			-- didn't work.
-			failed <- (> 0) <$> Annex.getState Annex.errcounter
-			Annex.changeState $ \st -> st { Annex.errcounter = 0 }
-			return $ if failed
-				then Just (r, start)
-				else Nothing
-	failed <- catMaybes
-		<$> (liftAnnex =<< liftIO . wait =<< liftIO (async runner))
-	unless (null failed) $ do
-		v <- getAssistant failedExportMap
-		changeFailedPushMap v $ M.union $ M.fromList failed
+        -- This is a long-duration action which runs in the Annex monad,
+        -- so don't just liftAnnex to run it; fork the Annex state.
+        runner <- liftAnnex $ forkState $
+                forM rs $ \r -> do
+                        Annex.changeState $ \st -> st { Annex.errcounter = 0 }
+                        start <- liftIO getCurrentTime
+                        void $ Command.Sync.seekExportContent Nothing rs
+                                =<< getCurrentBranch
+                        -- Look at command error counter to see if the export
+                        -- didn't work.
+                        failed <- (> 0) <$> Annex.getState Annex.errcounter
+                        Annex.changeState $ \st -> st { Annex.errcounter = 0 }
+                        return $ if failed
+                                then Just (r, start)
+                                else Nothing
+        failed <- catMaybes
+                <$> (liftAnnex =<< liftIO . wait =<< liftIO (async runner))
+        unless (null failed) $ do
+                v <- getAssistant failedExportMap
+                changeFailedPushMap v $ M.union $ M.fromList failed

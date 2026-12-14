@@ -45,12 +45,12 @@ inLocation d = inDAVLocation (`extendUrlWithPath` d)
 {- The directory where files(s) for a key are stored. -}
 keyDir :: Key -> DavLocation
 keyDir k = UrlPath.addTrailingPathSeparator $ 
-	hashdir UrlPath.</> fromOsPath (keyFile k)
+        hashdir UrlPath.</> fromOsPath (keyFile k)
   where
 #ifndef mingw32_HOST_OS
-	hashdir = fromOsPath $ hashDirLower def k
+        hashdir = fromOsPath $ hashDirLower def k
 #else
-	hashdir = replace "\\" "/" (fromOsPath $ hashDirLower def k)
+        hashdir = replace "\\" "/" (fromOsPath $ hashDirLower def k)
 #endif
 
 keyLocation :: Key -> DavLocation
@@ -60,12 +60,12 @@ keyLocation k = keyDir k ++ fromOsPath (keyFile k)
  - those. -}
 exportLocation :: ExportLocation -> Either String DavLocation
 exportLocation l =
-	let p = fromOsPath $ fromExportLocation l :: String
-	in if any (`elem` p) illegalinurl
-		then Left ("Cannot store file containing '#' or '?' on webdav: " ++ p)
-		else Right p
+        let p = fromOsPath $ fromExportLocation l :: String
+        in if any (`elem` p) illegalinurl
+                then Left ("Cannot store file containing '#' or '?' on webdav: " ++ p)
+                else Right p
   where
-	illegalinurl = ['#', '?'] :: [Char]
+        illegalinurl = ['#', '?'] :: [Char]
 
 {- Where we store temporary data for a key as it's being uploaded. -}
 keyTmpLocation :: Key -> DavLocation
@@ -81,22 +81,22 @@ keyTmpLocation = tmpLocation . fromOsPath . keyFile
  -}
 exportTmpLocation :: ExportLocation -> Key -> DavLocation
 exportTmpLocation l k
-	| length (UrlPath.splitDirectories p) > 1 = 
-		UrlPath.takeDirectory p UrlPath.</> keyTmpLocation k
-	| otherwise = keyTmpLocation k
+        | length (UrlPath.splitDirectories p) > 1 = 
+                UrlPath.takeDirectory p UrlPath.</> keyTmpLocation k
+        | otherwise = keyTmpLocation k
   where
-	p = fromOsPath (fromExportLocation l)
+        p = fromOsPath (fromExportLocation l)
 
 tmpLocation :: FilePath -> DavLocation
 tmpLocation f = "git-annex-webdav-tmp-" ++ f
 
 locationParent :: String -> Maybe String
 locationParent loc
-	| loc `elem` tops || parent `elem` tops = Nothing
-	| otherwise = Just parent
+        | loc `elem` tops || parent `elem` tops = Nothing
+        | otherwise = Just parent
   where
-	tops = ["/", "", "."]
-	parent = UrlPath.takeDirectory loc
+        tops = ["/", "", "."]
+        parent = UrlPath.takeDirectory loc
 
 locationUrl :: URLString -> DavLocation -> URLString
 locationUrl baseurl loc = baseurl UrlPath.</> loc

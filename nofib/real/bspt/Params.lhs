@@ -160,36 +160,36 @@
 
 > buttons :: [Button]
 > buttons = [primitiveButton,unionButton,intersectButton,subtractButton,
-> 		complementButton, partitionButton, renderButton,
-> 				classifyButton, areaButton, quitButton]
+>               complementButton, partitionButton, renderButton,
+>                               classifyButton, areaButton, quitButton]
 
 	Define each button.
 
 > primitiveButton :: Button
-> primitiveButton = (Polygon,10,	"   Polygon    ")
+> primitiveButton = (Polygon,10,        "   Polygon    ")
 > unionButton :: Button
-> unionButton = (Union,60,		"    Union     ")
+> unionButton = (Union,60,              "    Union     ")
 > intersectButton :: Button
-> intersectButton = (Intersect,110,	"  Intersect   ")
+> intersectButton = (Intersect,110,     "  Intersect   ")
 > subtractButton :: Button
-> subtractButton = (Subtract,160,	"   Subtract   ")
+> subtractButton = (Subtract,160,       "   Subtract   ")
 > complementButton :: Button
-> complementButton = (Complement,210,	"  Complement  ")
+> complementButton = (Complement,210,   "  Complement  ")
 > partitionButton :: Button
-> partitionButton = (Partition,260,	"Partitionings ")
+> partitionButton = (Partition,260,     "Partitionings ")
 > renderButton :: Button
-> renderButton = (Render,310,		"    Render    ")
+> renderButton = (Render,310,           "    Render    ")
 > classifyButton :: Button
-> classifyButton = (Classify,360,	"Classify Point")
+> classifyButton = (Classify,360,       "Classify Point")
 > areaButton :: Button
-> areaButton = (Area,410,		"     Area     ")
+> areaButton = (Area,410,               "     Area     ")
 > quitButton :: Button
-> quitButton = (Quit,460,		"     Quit     ")
+> quitButton = (Quit,460,               "     Quit     ")
 
 	Define button region.
 
 > button :: Int -> [Int]
-> button d = [buttonIndent,d,buttonWidth,buttonHeight]	
+> button d = [buttonIndent,d,buttonWidth,buttonHeight]  
 
 	Correction parameter to make mouse pointer possible to use
 	with accuracy.

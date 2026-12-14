@@ -83,19 +83,19 @@ tile _ _ _ 0 _ = ""
 tile _ _ 0 _ _ = ""
 tile x y c r coords = col x y r coords ++
                       row (x + 2*xymax) y (c-1) coords ++
-              	      tile (x + 2*xymax) (y + 2*xymax) (c-1)(r-1) coords
+                      tile (x + 2*xymax) (y + 2*xymax) (c-1)(r-1) coords
 
 col, row :: Int -> Int -> Int -> [[Int]] -> [Char]
 
 col _ _ 0 _ = ""
 col x y n coords = place x y coords ++ col x y' (n-1) coords
-	           where
+                   where
                    y' = y + (2 * xymax)
 
 row _ _ 0 _ = ""
 row x y n coords = place x y coords ++ row x' y (n-1) coords
-		   where
-	           x' = x + (2 * xymax)
+                   where
+                   x' = x + (2 * xymax)
 
 
 

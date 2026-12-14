@@ -82,17 +82,17 @@ adaptive1 f ab@(a, b) abs_accuracy =
 #if defined(GRAN) && defined(DC_PARALLEL)
          let
           -- _parGlobal_ 25# 25# 0# 0# integral $
- 	  -- _parGlobal_ 26# 26# 0# 0# integral2 $
+          -- _parGlobal_ 26# 26# 0# 0# integral2 $
           strategy x = rnf integral `par`
                        rnf integral2 `par`
-                       x	
+                       x        
          in
          strategy
 #endif
          ( (abs(integral2 - integral) > abs(accuracy1*integral)) &&
            (abs(integral2 - integral) > abs_accuracy) )
       then
-	  -- Parallel recursive calls on the two halves of the interval
+          -- Parallel recursive calls on the two halves of the interval
           {-	
             let (trace1, result1) = adaptive1 f (a, mid)
                 (trace2, result2) = adaptive1 f (mid, b)
@@ -103,16 +103,16 @@ adaptive1 f ab@(a, b) abs_accuracy =
 #if defined(GRAN) && defined(DC_PARALLEL)
          let
           -- _parGlobal_ 21# 21# 0# 0# left $
- 	  -- _parGlobal_ 22# 22# 0# 0# right $
+          -- _parGlobal_ 22# 22# 0# 0# right $
           strategy x = rnf left `par`
                        rnf right `par`
-                       x	
+                       x        
          in
           strategy
 #endif
-	  (left + right)
+          (left + right)
       else
-	  integral2
+          integral2
 
 -- integrate1 :: (Floating a) => (a->a) -> (a, a) -> a
 integrate1 f ab abs_accuracy  = adaptive1 f ab abs_accuracy
@@ -121,11 +121,11 @@ integrate1 f ab abs_accuracy  = adaptive1 f ab abs_accuracy
 The main function as a test wrapper for the code:
 \begin{code}
 #ifdef ARGS
-main = 	getArgs >>=  \[a1, a2, a3] ->
-	                  let x      = fst (head (readFloat a1))
-			      y      = fst (head (readFloat a2))
-			      acc    = fst (head (readFloat a3))
-			  in
+main =  getArgs >>=  \[a1, a2, a3] ->
+                          let x      = fst (head (readFloat a1))
+                              y      = fst (head (readFloat a2))
+                              acc    = fst (head (readFloat a3))
+                          in
                           print (integrate1 sinh (x, y) acc)
 #else
 main = print (integrate1 sinh (1.0, 1.2) abs_accuracy1)
@@ -162,15 +162,15 @@ adaptive2 func depth (a,b) =
       mid = (a+b)/2.0
   in
       if ( abs (integral2 - integral)  > abs (accuracy2*integral) )
-	 && (depth < max_depth)
+         && (depth < max_depth)
       then
-	  if depth < conv_depth
-	  then
-	      sum [ adaptive2 func (depth+1) interval
-		  | interval <- [(a,mid),(mid,b)] ]
-	  else
-	      adaptive2 func (depth+1) (a,mid) +
-	      adaptive2 func (depth+1) (mid,b)
+          if depth < conv_depth
+          then
+              sum [ adaptive2 func (depth+1) interval
+                  | interval <- [(a,mid),(mid,b)] ]
+          else
+              adaptive2 func (depth+1) (a,mid) +
+              adaptive2 func (depth+1) (mid,b)
       else integral2
 
 integrate2 func (a,b) = adaptive2 func 0 (a,b)

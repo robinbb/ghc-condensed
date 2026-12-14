@@ -10,18 +10,18 @@ import System.Exit
 
 %wrapper "gscan"
 
-$digit = 0-9			-- digits
-$alpha = [a-zA-Z]		-- alphabetic characters
+$digit = 0-9                    -- digits
+$alpha = [a-zA-Z]               -- alphabetic characters
 
 tokens :-
 
-  $white+				;
-  "--".*				;
-  let					{ tok (\p _ -> Let p) }
-  in					{ tok (\p _ -> In p) }
-  $digit+				{ tok (\p s -> Int p (read s)) }
-  [\=\+\-\*\/\(\)]			{ tok (\p s -> Sym p (head s)) }
-  $alpha [$alpha $digit \_ \']*		{ tok (\p s -> Var p s) }
+  $white+                               ;
+  "--".*                                ;
+  let                                   { tok (\p _ -> Let p) }
+  in                                    { tok (\p _ -> In p) }
+  $digit+                               { tok (\p s -> Int p (read s)) }
+  [\=\+\-\*\/\(\)]                      { tok (\p s -> Sym p (head s)) }
+  $alpha [$alpha $digit \_ \']*         { tok (\p s -> Var p s) }
 
 {
 -- Some action helpers:
@@ -29,16 +29,16 @@ tok f p _ str len cont (sc,state) = f p (take len str) : cont (sc,state)
 
 -- The token type:
 data Token =
-	Let AlexPosn		|
-	In  AlexPosn		|
-	Sym AlexPosn Char	|
-	Var AlexPosn String	|
-	Int AlexPosn Int	|
-	Err AlexPosn
-	deriving (Eq,Show)
+        Let AlexPosn            |
+        In  AlexPosn            |
+        Sym AlexPosn Char       |
+        Var AlexPosn String     |
+        Int AlexPosn Int        |
+        Err AlexPosn
+        deriving (Eq,Show)
 
 main = if test1 /= result1 then exitFailure
-			   else exitWith ExitSuccess
+                           else exitWith ExitSuccess
 
 test1 = alexGScan stop undefined "  let in 012334\n=+*foo bar__'"
 

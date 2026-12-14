@@ -1294,11 +1294,11 @@ hsDoExpr stack env toks =
               -> if assocS2 == InfixL &&
                     assocIn == InfixL
                  then reduce
-	         else
+                 else
                  if assocS2 == InfixR &&
                     assocIn == InfixR
                  then shift
-	         else PFail (maybe (error "head: empty list") NE.head (NE.nonEmpty toks)) -- Because of ambiguousness
+                 else PFail (maybe (error "head: empty list") NE.head (NE.nonEmpty toks)) -- Because of ambiguousness
            | not validIn && opS2
               -> reduce
              where
@@ -1332,18 +1332,18 @@ hsDoExpr stack env toks =
 
 hsPrecTable :: PEnv
 hsPrecTable = [
-  ("-",		(InfixL, 6)),
-  ("+",		(InfixL, 6)),
-  ("*",		(InfixL, 7)),
-  ("div",	(InfixN, 7)),
-  ("mod", 	(InfixN, 7)),
+  ("-",         (InfixL, 6)),
+  ("+",         (InfixL, 6)),
+  ("*",         (InfixL, 7)),
+  ("div",       (InfixN, 7)),
+  ("mod",       (InfixN, 7)),
 
-  ("<",		(InfixN, 4)),
-  ("<=",	(InfixN, 4)),
-  ("==",	(InfixN, 4)),
-  ("/=",	(InfixN, 4)),
-  (">=",	(InfixN, 4)),
-  (">",		(InfixN, 4)),
+  ("<",         (InfixN, 4)),
+  ("<=",        (InfixN, 4)),
+  ("==",        (InfixN, 4)),
+  ("/=",        (InfixN, 4)),
+  (">=",        (InfixN, 4)),
+  (">",         (InfixN, 4)),
 
   ("C:",        (InfixR, 5)),
   ("++",        (InfixR, 5)),
@@ -1354,8 +1354,8 @@ hsPrecTable = [
   ("elem",      (InfixN, 4)),
   ("notElem",   (InfixN, 4)),
 
-  ("||",	(InfixR, 2)),
-  ("&&",	(InfixR, 3))]
+  ("||",        (InfixR, 2)),
+  ("&&",        (InfixR, 3))]
 
 main = do
    input <- getContents

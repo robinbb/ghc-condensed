@@ -6,11 +6,11 @@
  -}
 
 module Annex.MetaData (
-	genMetaData,
-	dateMetaData,
-	parseModMeta,
-	parseMetaDataMatcher,
-	module X
+        genMetaData,
+        dateMetaData,
+        parseModMeta,
+        parseMetaDataMatcher,
+        module X
 ) where
 
 import Data.Either (Either)
@@ -50,33 +50,33 @@ import Text.Read
  -}
 genMetaData :: Key -> OsPath -> Maybe POSIXTime -> Annex ()
 genMetaData key file mmtime = do
-	catKeyFileHEAD file >>= \case
-		Nothing -> noop
-		Just oldkey ->
-			-- Have to copy first, before adding any
-			-- more metadata, because copyMetaData does not
-			-- preserve any metadata already on key.
-			whenM (copyMetaData oldkey key <&&> (not <$> onlydatemeta oldkey)) $
-				warncopied
-	whenM (annexGenMetaData <$> Annex.getGitConfig) $
-		case mmtime of
-			Just mtime -> do
-				old <- getCurrentMetaData key
-				addMetaData key $
-					dateMetaData (posixSecondsToUTCTime mtime) old
-			Nothing -> noop
+        catKeyFileHEAD file >>= \case
+                Nothing -> noop
+                Just oldkey ->
+                        -- Have to copy first, before adding any
+                        -- more metadata, because copyMetaData does not
+                        -- preserve any metadata already on key.
+                        whenM (copyMetaData oldkey key <&&> (not <$> onlydatemeta oldkey)) $
+                                warncopied
+        whenM (annexGenMetaData <$> Annex.getGitConfig) $
+                case mmtime of
+                        Just mtime -> do
+                                old <- getCurrentMetaData key
+                                addMetaData key $
+                                        dateMetaData (posixSecondsToUTCTime mtime) old
+                        Nothing -> noop
   where
-	warncopied = warning $ UnquotedString $
-		"Copied metadata from old version of " ++ fromOsPath file ++ " to new version. " ++ 
-		"If you don't want this copied metadata, run: git annex metadata --remove-all " ++ fromOsPath file
-	-- If the only fields copied were date metadata, and they'll
-	-- be overwritten with the current mtime, no need to warn about
-	-- copying.
-	onlydatemeta oldkey = ifM (annexGenMetaData <$> Annex.getGitConfig)
-		( null . filter (not . isDateMetaField . fst) . fromMetaData 
-			<$> getCurrentMetaData oldkey
-		, return False
-		)
+        warncopied = warning $ UnquotedString $
+                "Copied metadata from old version of " ++ fromOsPath file ++ " to new version. " ++ 
+                "If you don't want this copied metadata, run: git annex metadata --remove-all " ++ fromOsPath file
+        -- If the only fields copied were date metadata, and they'll
+        -- be overwritten with the current mtime, no need to warn about
+        -- copying.
+        onlydatemeta oldkey = ifM (annexGenMetaData <$> Annex.getGitConfig)
+                ( null . filter (not . isDateMetaField . fst) . fromMetaData 
+                        <$> getCurrentMetaData oldkey
+                , return False
+                )
 
 {- Generates metadata for a file's date stamp.
  -
@@ -86,46 +86,46 @@ genMetaData key file mmtime = do
  - only changes to add the date fields. -}
 dateMetaData :: UTCTime -> MetaData -> MetaData
 dateMetaData mtime old = modMeta old $
-	(SetMeta yearMetaField $ S.singleton $ toMetaValue $ encodeBS $ show y)
-		`ComposeModMeta`
-	(SetMeta monthMetaField $ S.singleton $ toMetaValue $ encodeBS $ show m)
-		`ComposeModMeta`
-	(SetMeta dayMetaField $ S.singleton $ toMetaValue $ encodeBS $ show d)
+        (SetMeta yearMetaField $ S.singleton $ toMetaValue $ encodeBS $ show y)
+                `ComposeModMeta`
+        (SetMeta monthMetaField $ S.singleton $ toMetaValue $ encodeBS $ show m)
+                `ComposeModMeta`
+        (SetMeta dayMetaField $ S.singleton $ toMetaValue $ encodeBS $ show d)
   where
-	(y, m, d) = toGregorian $ utctDay mtime
+        (y, m, d) = toGregorian $ utctDay mtime
 
 {- Parses field=value, field+=value, field-=value, field?=value -}
 parseModMeta :: String -> Either String ModMeta
 parseModMeta p = case lastMaybe f of
-	Just '+' -> AddMeta <$> mkMetaField (T.pack f') <*> v
-	Just '-' -> DelMeta <$> mkMetaField (T.pack f') <*> (Just <$> v)
-	Just '?' -> MaybeSetMeta <$> mkMetaField (T.pack f') <*> v
-	_ -> SetMeta <$> mkMetaField (T.pack f) <*> (S.singleton <$> v)
+        Just '+' -> AddMeta <$> mkMetaField (T.pack f') <*> v
+        Just '-' -> DelMeta <$> mkMetaField (T.pack f') <*> (Just <$> v)
+        Just '?' -> MaybeSetMeta <$> mkMetaField (T.pack f') <*> v
+        _ -> SetMeta <$> mkMetaField (T.pack f) <*> (S.singleton <$> v)
   where
-	(f, sv) = separate (== '=') p
-	f' = beginning f
-	v = pure (toMetaValue (encodeBS sv))
+        (f, sv) = separate (== '=') p
+        f' = beginning f
+        v = pure (toMetaValue (encodeBS sv))
 
 {- Parses field=value, field<value, field<=value, field>value, field>=value -}
 parseMetaDataMatcher :: String -> Either String (MetaField, MetaValue -> Bool)
 parseMetaDataMatcher p = (,)
-	<$> mkMetaField (T.pack f)
-	<*> pure matcher
+        <$> mkMetaField (T.pack f)
+        <*> pure matcher
   where
-	(f, op_v) = break (`elem` "=<>") p
-	matcher = case op_v of
-		('=':v) -> checkglob v
-		('<':'=':v) -> checkcmp (<=) (<=) v
-		('<':v) -> checkcmp (<) (<) v
-		('>':'=':v) -> checkcmp (>=) (>=) v
-		('>':v) -> checkcmp (>) (>) v
-		_ -> checkglob ""
-	checkglob v =
-		let cglob = compileGlob v CaseInsensitive (GlobFilePath False)
-		in matchGlob cglob . decodeBS . fromMetaValue
-	checkcmp cmp cmp' v mv' = 
-		let v' = decodeBS (fromMetaValue mv')
-		in case (doubleval v, doubleval v') of
-			(Just d, Just d') -> d' `cmp` d
-			_ -> v' `cmp'` v
-	doubleval v = readMaybe v :: Maybe Double
+        (f, op_v) = break (`elem` "=<>") p
+        matcher = case op_v of
+                ('=':v) -> checkglob v
+                ('<':'=':v) -> checkcmp (<=) (<=) v
+                ('<':v) -> checkcmp (<) (<) v
+                ('>':'=':v) -> checkcmp (>=) (>=) v
+                ('>':v) -> checkcmp (>) (>) v
+                _ -> checkglob ""
+        checkglob v =
+                let cglob = compileGlob v CaseInsensitive (GlobFilePath False)
+                in matchGlob cglob . decodeBS . fromMetaValue
+        checkcmp cmp cmp' v mv' = 
+                let v' = decodeBS (fromMetaValue mv')
+                in case (doubleval v, doubleval v') of
+                        (Just d, Just d') -> d' `cmp` d
+                        _ -> v' `cmp'` v
+        doubleval v = readMaybe v :: Maybe Double

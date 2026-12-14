@@ -23,38 +23,38 @@ import Criterion.Main.Options (parseWith)
 
 cmd :: BenchmarkGenerator -> Command
 cmd generator = command "benchmark" SectionTesting
-	"benchmark git-annex commands"
-	paramNothing
-	(seek generator <$$> optParser)
+        "benchmark git-annex commands"
+        paramNothing
+        (seek generator <$$> optParser)
 
 data BenchmarkOptions 
-	= BenchmarkOptions CmdParams CriterionMode
-	| BenchmarkDatabases CriterionMode Integer
+        = BenchmarkOptions CmdParams CriterionMode
+        | BenchmarkDatabases CriterionMode Integer
 
 optParser :: CmdParamsDesc -> Parser BenchmarkOptions
 optParser desc = benchmarkoptions <|> benchmarkdatabases
   where
-	benchmarkoptions = BenchmarkOptions
-		<$> cmdParams desc
-		<*> criterionopts
-	benchmarkdatabases = BenchmarkDatabases
-		<$> criterionopts
-		<*> option auto
-	                ( long "databases" 
-			<> metavar paramNumber
-			<> help "benchmark sqlite databases"
-                	)
+        benchmarkoptions = BenchmarkOptions
+                <$> cmdParams desc
+                <*> criterionopts
+        benchmarkdatabases = BenchmarkDatabases
+                <$> criterionopts
+                <*> option auto
+                        ( long "databases" 
+                        <> metavar paramNumber
+                        <> help "benchmark sqlite databases"
+                        )
 #ifdef WITH_BENCHMARK
-	criterionopts = parseWith defaultConfig
+        criterionopts = parseWith defaultConfig
 #else
-	criterionopts = pure ()
+        criterionopts = pure ()
 #endif
 
 seek :: BenchmarkGenerator -> BenchmarkOptions -> CommandSeek
 #ifdef WITH_BENCHMARK
 seek generator (BenchmarkOptions ps mode) = do
-	runner <- generator ps
-	liftIO $ runMode mode [ bench (unwords ps) $ nfIO runner ]
+        runner <- generator ps
+        liftIO $ runMode mode [ bench (unwords ps) $ nfIO runner ]
 seek _ (BenchmarkDatabases mode n) = benchmarkDbs mode n
 #else
 seek _ _ = giveup "git-annex is not built with benchmarking support"

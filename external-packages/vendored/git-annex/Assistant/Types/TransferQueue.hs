@@ -20,16 +20,16 @@ import Control.Concurrent.STM
 import Utility.TList
 
 data TransferQueue = TransferQueue
-	{ queuesize :: TVar Int
-	, queuelist :: TList (Transfer, TransferInfo)
-	, deferreddownloads :: TList (Key, AssociatedFile)
-	}
+        { queuesize :: TVar Int
+        , queuelist :: TList (Transfer, TransferInfo)
+        , deferreddownloads :: TList (Key, AssociatedFile)
+        }
 
 data Schedule = Next | Later
-	deriving (Eq)
+        deriving (Eq)
 
 newTransferQueue :: IO TransferQueue
 newTransferQueue = atomically $ TransferQueue
-	<$> newTVar 0
-	<*> newTList
-	<*> newTList
+        <$> newTVar 0
+        <*> newTList
+        <*> newTList

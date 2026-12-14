@@ -34,22 +34,22 @@ import Messages
 exportKey :: Git.Sha -> Annex Key
 exportKey sha = mk <$> catKey sha
   where
-	mk (Just k) = k
-	mk Nothing = gitShaKey sha
+        mk (Just k) = k
+        mk Nothing = gitShaKey sha
 
 warnExportImportConflict :: Remote -> Annex ()
 warnExportImportConflict r = do
-	isexport <- Remote.isExportSupported r
-	isimport <- Remote.isImportSupported r
-	isexportimport <- Remote.isExportImportSupported r
-	let (ops, resolvcmd) = case (isexport, isimport, isexportimport) of
-		(False, _, True) -> ("exported to and/or imported from", "git-annex import")
-		(True, _, False) -> ("exported to", "git-annex export")
-		(False, True, False) -> ("imported from", "git-annex import")
-		_ -> ("exported to and/or imported from", "git-annex export")
-	toplevelWarning True $ UnquotedString $ unwords
-		[ "Conflict detected. Different trees have been"
-		, ops, Remote.name r ++ ". Use"
-		, resolvcmd
-		, "to resolve this conflict."
-		]
+        isexport <- Remote.isExportSupported r
+        isimport <- Remote.isImportSupported r
+        isexportimport <- Remote.isExportImportSupported r
+        let (ops, resolvcmd) = case (isexport, isimport, isexportimport) of
+                (False, _, True) -> ("exported to and/or imported from", "git-annex import")
+                (True, _, False) -> ("exported to", "git-annex export")
+                (False, True, False) -> ("imported from", "git-annex import")
+                _ -> ("exported to and/or imported from", "git-annex export")
+        toplevelWarning True $ UnquotedString $ unwords
+                [ "Conflict detected. Different trees have been"
+                , ops, Remote.name r ++ ". Use"
+                , resolvcmd
+                , "to resolve this conflict."
+                ]

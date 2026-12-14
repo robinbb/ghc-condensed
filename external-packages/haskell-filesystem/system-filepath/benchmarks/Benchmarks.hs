@@ -74,44 +74,44 @@ nfMap n f x = let xs = replicate n x in xs `seq` nf (map f) xs
 
 benchmarks :: [Benchmark]
 benchmarks =
-	[ bgroup "posix"
-	  [ bgroup "to-text"
-	    [ bench "ascii" (nfMap 100 (toText posix) posix_ascii)
-	    , bench "utf8" (nfMap 100 (toText posix) posix_utf8)
-	    , bench "iso8859" (nfMap 100 (toText posix) posix_iso8859)
-	    ]
-	  , bgroup "to-bytes"
-	    [ bench "ascii" (nfMap 100 (encode posix) posix_ascii)
-	    , bench "utf8" (nfMap 100 (encode posix) posix_utf8)
-	    , bench "iso8859" (nfMap 100 (encode posix) posix_iso8859)
-	    ]
-	  , bgroup "to-ghc"
-	    [ bench "ascii" (nfMap 100 (encodeString posix_ghc702) posix_ascii)
-	    , bench "utf8" (nfMap 100 (encodeString posix_ghc702) posix_utf8)
-	    , bench "iso8859" (nfMap 100 (encodeString posix_ghc702) posix_iso8859)
-	    ]
-	  , bgroup "from-text"
-	    [ bench "ascii" (nfMap 100 (fromText posix) text_ascii)
-	    , bench "utf8" (nfMap 100 (fromText posix) text_utf8)
-	    , bench "iso8859" (nfMap 100 (fromText posix) text_iso8859)
-	    ]
-	  , bgroup "from-bytes"
-	    [ bench "ascii" (nfMap 100 (decode posix) bytes_ascii)
-	    , bench "utf8" (nfMap 100 (decode posix) bytes_utf8)
-	    , bench "iso8859" (nfMap 100 (decode posix) bytes_iso8859)
-	    ]
-	  ]
-	]
+        [ bgroup "posix"
+          [ bgroup "to-text"
+            [ bench "ascii" (nfMap 100 (toText posix) posix_ascii)
+            , bench "utf8" (nfMap 100 (toText posix) posix_utf8)
+            , bench "iso8859" (nfMap 100 (toText posix) posix_iso8859)
+            ]
+          , bgroup "to-bytes"
+            [ bench "ascii" (nfMap 100 (encode posix) posix_ascii)
+            , bench "utf8" (nfMap 100 (encode posix) posix_utf8)
+            , bench "iso8859" (nfMap 100 (encode posix) posix_iso8859)
+            ]
+          , bgroup "to-ghc"
+            [ bench "ascii" (nfMap 100 (encodeString posix_ghc702) posix_ascii)
+            , bench "utf8" (nfMap 100 (encodeString posix_ghc702) posix_utf8)
+            , bench "iso8859" (nfMap 100 (encodeString posix_ghc702) posix_iso8859)
+            ]
+          , bgroup "from-text"
+            [ bench "ascii" (nfMap 100 (fromText posix) text_ascii)
+            , bench "utf8" (nfMap 100 (fromText posix) text_utf8)
+            , bench "iso8859" (nfMap 100 (fromText posix) text_iso8859)
+            ]
+          , bgroup "from-bytes"
+            [ bench "ascii" (nfMap 100 (decode posix) bytes_ascii)
+            , bench "utf8" (nfMap 100 (decode posix) bytes_utf8)
+            , bench "iso8859" (nfMap 100 (decode posix) bytes_iso8859)
+            ]
+          ]
+        ]
 
 main :: IO ()
 main = do
-	args <- getArgs
-	case args of
-		"progression":extra -> withArgs extra $ P.defaultMain (bgroup "all" benchmarks)
-		"criterion":extra -> withArgs extra $ let
-			config = C.defaultConfig { C.cfgPerformGC = C.ljust True }
-			in C.defaultMainWith config (return ()) benchmarks
-		_ -> do
-			name <- getProgName
-			hPutStrLn stderr $ concat ["Usage: ", name, " <progression|criterion>"]
-			exitFailure
+        args <- getArgs
+        case args of
+                "progression":extra -> withArgs extra $ P.defaultMain (bgroup "all" benchmarks)
+                "criterion":extra -> withArgs extra $ let
+                        config = C.defaultConfig { C.cfgPerformGC = C.ljust True }
+                        in C.defaultMainWith config (return ()) benchmarks
+                _ -> do
+                        name <- getProgName
+                        hPutStrLn stderr $ concat ["Usage: ", name, " <progression|criterion>"]
+                        exitFailure

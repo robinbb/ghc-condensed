@@ -13,5 +13,5 @@ import qualified Command.Wanted
 
 cmd :: Command
 cmd = Command.Wanted.cmd' "required" "get or set required content expression"
-	requiredContentMapRaw
-	requiredContentSet
+        requiredContentMapRaw
+        requiredContentSet

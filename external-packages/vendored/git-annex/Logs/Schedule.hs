@@ -6,15 +6,15 @@
  -}
 
 module Logs.Schedule (
-	scheduleLog,
-	scheduleSet,
-	scheduleAdd,
-	scheduleRemove,
-	scheduleChange,
-	scheduleGet,
-	scheduleMap,
-	getLastRunTimes,
-	setLastRunTime,
+        scheduleLog,
+        scheduleSet,
+        scheduleAdd,
+        scheduleRemove,
+        scheduleChange,
+        scheduleGet,
+        scheduleMap,
+        getLastRunTimes,
+        setLastRunTime,
 ) where
 
 import Data.Either (either)
@@ -37,25 +37,25 @@ import Logs.File
 
 scheduleSet :: UUID -> [ScheduledActivity] -> Annex ()
 scheduleSet uuid@(UUID _) activities = do
-	c <- currentVectorClock
-	Annex.Branch.change (Annex.Branch.RegardingUUID [uuid]) scheduleLog $
-		buildLogOld byteString 
-			. changeLog c uuid (encodeBS val)
-			. parseLogOld A.takeByteString
+        c <- currentVectorClock
+        Annex.Branch.change (Annex.Branch.RegardingUUID [uuid]) scheduleLog $
+                buildLogOld byteString 
+                        . changeLog c uuid (encodeBS val)
+                        . parseLogOld A.takeByteString
   where
-	val = fromScheduledActivities activities
+        val = fromScheduledActivities activities
 scheduleSet NoUUID _ = error "unknown UUID; cannot modify"
 
 scheduleMap :: Annex (M.Map UUID [ScheduledActivity])
 scheduleMap = simpleMap . parseLogOld parser <$> Annex.Branch.get scheduleLog
   where
-	parser = either fail pure . parseScheduledActivities . decodeBS 
-		=<< A.takeByteString
+        parser = either fail pure . parseScheduledActivities . decodeBS 
+                =<< A.takeByteString
 
 scheduleGet :: UUID -> Annex (S.Set ScheduledActivity)
 scheduleGet u = do
-	m <- scheduleMap
-	return $ maybe S.empty S.fromList (M.lookup u m)
+        m <- scheduleMap
+        return $ maybe S.empty S.fromList (M.lookup u m)
 
 scheduleRemove :: UUID -> ScheduledActivity -> Annex ()
 scheduleRemove u activity = scheduleChange u $ S.delete activity
@@ -68,12 +68,12 @@ scheduleChange u a = scheduleSet u . S.toList . a =<< scheduleGet u
 
 getLastRunTimes :: Annex (M.Map ScheduledActivity LocalTime)
 getLastRunTimes = do
-	f <- fromRepo gitAnnexScheduleState
-	liftIO $ fromMaybe M.empty
-		<$> catchDefaultIO Nothing (readish <$> readFileString f)
+        f <- fromRepo gitAnnexScheduleState
+        liftIO $ fromMaybe M.empty
+                <$> catchDefaultIO Nothing (readish <$> readFileString f)
 
 setLastRunTime :: ScheduledActivity -> LocalTime -> Annex ()
 setLastRunTime activity lastrun = do
-	f <- fromRepo gitAnnexScheduleState
-	writeLogFile f . show . M.insert activity lastrun
-		=<< getLastRunTimes
+        f <- fromRepo gitAnnexScheduleState
+        writeLogFile f . show . M.insert activity lastrun
+                =<< getLastRunTimes

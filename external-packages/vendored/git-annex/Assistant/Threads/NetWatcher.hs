@@ -44,7 +44,7 @@ netWatcherThread = thread dbusThread
 netWatcherThread = thread noop
 #endif
   where
-	thread = namedThread "NetWatcher"
+        thread = namedThread "NetWatcher"
 
 {- This is a fallback for when dbus cannot be used to detect
  - network connection changes, but it also ensures that
@@ -57,59 +57,59 @@ netWatcherThread = thread noop
  -}
 netWatcherFallbackThread :: NamedThread
 netWatcherFallbackThread = namedThread "NetWatcherFallback" $
-	runEvery (SecondsDelay 3600) <~> handleConnection
+        runEvery (SecondsDelay 3600) <~> handleConnection
 
 #if WITH_DBUS
 
 dbusThread :: Assistant ()
 dbusThread = do
-	handleerr <- asIO2 onerr
-	runclient <- asIO1 go
-	liftIO $ persistentClient getSystemAddress () handleerr runclient
+        handleerr <- asIO2 onerr
+        runclient <- asIO1 go
+        liftIO $ persistentClient getSystemAddress () handleerr runclient
   where
-	go client = ifM (checkNetMonitor client)
-		( do
-			callback <- asIO1 connchange
-			liftIO $ do
-				listenNMConnections client callback
-				listenNDConnections client callback
-				listenWicdConnections client callback
-		, do
-			liftAnnex $
-				warning "No known network monitor available through dbus; falling back to polling"
-		)
-	connchange False = do
-		debug ["detected network disconnection"]
-		sendRemoteControl LOSTNET
-	connchange True = do
-		debug ["detected network connection"]
-		handleConnection
-		sendRemoteControl RESUME
-	onerr e _ = do
-		liftAnnex $
-			warning $ UnquotedString $ "lost dbus connection; falling back to polling (" ++ show e ++ ")"
-		{- Wait, in hope that dbus will come back -}
-		liftIO $ threadDelaySeconds (SecondsDelay 60)
+        go client = ifM (checkNetMonitor client)
+                ( do
+                        callback <- asIO1 connchange
+                        liftIO $ do
+                                listenNMConnections client callback
+                                listenNDConnections client callback
+                                listenWicdConnections client callback
+                , do
+                        liftAnnex $
+                                warning "No known network monitor available through dbus; falling back to polling"
+                )
+        connchange False = do
+                debug ["detected network disconnection"]
+                sendRemoteControl LOSTNET
+        connchange True = do
+                debug ["detected network connection"]
+                handleConnection
+                sendRemoteControl RESUME
+        onerr e _ = do
+                liftAnnex $
+                        warning $ UnquotedString $ "lost dbus connection; falling back to polling (" ++ show e ++ ")"
+                {- Wait, in hope that dbus will come back -}
+                liftIO $ threadDelaySeconds (SecondsDelay 60)
 
 {- Examine the list of services connected to dbus, to see if there
  - are any we can use to monitor network connections. -}
 checkNetMonitor :: Client -> Assistant Bool
 checkNetMonitor client = do
-	running <- liftIO $ filter (`elem` manager_addresses)
-		<$> listServiceNames client
-	case running of
-		[] -> return False
-		(service:_) -> do
-			debug [ "Using running DBUS service"
-				, service
-				, "to monitor network connection events."
-				]
-			return True
+        running <- liftIO $ filter (`elem` manager_addresses)
+                <$> listServiceNames client
+        case running of
+                [] -> return False
+                (service:_) -> do
+                        debug [ "Using running DBUS service"
+                                , service
+                                , "to monitor network connection events."
+                                ]
+                        return True
   where
-	manager_addresses = [networkmanager, networkd, wicd]
-	networkmanager = "org.freedesktop.NetworkManager"
-	networkd = "org.freedesktop.network1"
-	wicd = "org.wicd.daemon"
+        manager_addresses = [networkmanager, networkd, wicd]
+        networkmanager = "org.freedesktop.NetworkManager"
+        networkd = "org.freedesktop.network1"
+        wicd = "org.wicd.daemon"
 
 {- Listens for systemd-networkd connections and disconnections.
  -
@@ -121,21 +121,21 @@ checkNetMonitor client = do
  -}
 listenNDConnections :: Client -> (Bool -> IO ()) -> IO ()
 listenNDConnections client setconnected =
-	void $ addMatch client matcher
-		$ \event -> mapM_ handleevent
-			(map dictionaryItems $ mapMaybe fromVariant $ signalBody event)
+        void $ addMatch client matcher
+                $ \event -> mapM_ handleevent
+                        (map dictionaryItems $ mapMaybe fromVariant $ signalBody event)
   where
-	matcher = matchAny
-		{ matchInterface = Just "org.freedesktop.DBus.Properties"
-		, matchMember = Just "PropertiesChanged"
-		}
-	operational_state_key = toVariant ("OperationalState" :: String)
-	routable = toVariant $ toVariant ("routable" :: String)
-	handleevent m = case lookup operational_state_key m of
-				Just state -> if state == routable
-					then setconnected True
-					else setconnected False
-				Nothing -> noop
+        matcher = matchAny
+                { matchInterface = Just "org.freedesktop.DBus.Properties"
+                , matchMember = Just "PropertiesChanged"
+                }
+        operational_state_key = toVariant ("OperationalState" :: String)
+        routable = toVariant $ toVariant ("routable" :: String)
+        handleevent m = case lookup operational_state_key m of
+                                Just state -> if state == routable
+                                        then setconnected True
+                                        else setconnected False
+                                Nothing -> noop
 
 {- Listens for NetworkManager connections and disconnections.
  -
@@ -147,24 +147,24 @@ listenNDConnections client setconnected =
  -}
 listenNMConnections :: Client -> (Bool -> IO ()) -> IO ()
 listenNMConnections client setconnected =
-	void $ addMatch client matcher
-		$ \event -> mapM_ handleevent
-			(map dictionaryItems $ mapMaybe fromVariant $ signalBody event)
+        void $ addMatch client matcher
+                $ \event -> mapM_ handleevent
+                        (map dictionaryItems $ mapMaybe fromVariant $ signalBody event)
   where
-	matcher = matchAny
-		{ matchInterface = Just "org.freedesktop.NetworkManager"
-		, matchMember = Just "PropertiesChanged"
-		}
-	nm_active_connections_key = toVariant ("ActiveConnections" :: String)
-	nm_activatingconnection_key = toVariant ("ActivatingConnection" :: String)
-	noconnections = Just $ toVariant $ toVariant ([] :: [ObjectPath])
-	rootconnection = Just $ toVariant $ toVariant $ objectPath_ "/"
-	handleevent m
-		| lookup nm_active_connections_key m == noconnections =
-			setconnected False
-		| lookup nm_activatingconnection_key m == rootconnection =
-			setconnected True
-		| otherwise = noop
+        matcher = matchAny
+                { matchInterface = Just "org.freedesktop.NetworkManager"
+                , matchMember = Just "PropertiesChanged"
+                }
+        nm_active_connections_key = toVariant ("ActiveConnections" :: String)
+        nm_activatingconnection_key = toVariant ("ActivatingConnection" :: String)
+        noconnections = Just $ toVariant $ toVariant ([] :: [ObjectPath])
+        rootconnection = Just $ toVariant $ toVariant $ objectPath_ "/"
+        handleevent m
+                | lookup nm_active_connections_key m == noconnections =
+                        setconnected False
+                | lookup nm_activatingconnection_key m == rootconnection =
+                        setconnected True
+                | otherwise = noop
 
 {- Listens for Wicd connections and disconnections.
  -
@@ -178,34 +178,34 @@ listenNMConnections client setconnected =
  -}
 listenWicdConnections :: Client -> (Bool -> IO ()) -> IO ()
 listenWicdConnections client setconnected = do
-	match connmatcher $ \event ->
-		when (any (== wicd_success) (signalBody event)) $
-			setconnected True
-	match statusmatcher $ \event -> handleevent (signalBody event)
+        match connmatcher $ \event ->
+                when (any (== wicd_success) (signalBody event)) $
+                        setconnected True
+        match statusmatcher $ \event -> handleevent (signalBody event)
   where
-	connmatcher = matchAny
-		{ matchInterface = Just "org.wicd.daemon"
-		, matchMember = Just "ConnectResultsSent"
-		}
-	statusmatcher = matchAny
-		{ matchInterface = Just "org.wicd.daemon"
-		, matchMember = Just "StatusChanged"
-		}
-	wicd_success = toVariant ("success" :: String)
-	wicd_disconnected = toVariant [toVariant ("" :: String)]
-	handleevent status
-		| any (== wicd_disconnected) status = setconnected False
-		| otherwise = noop
-	match matcher a = 
-		void $ addMatch client matcher a
+        connmatcher = matchAny
+                { matchInterface = Just "org.wicd.daemon"
+                , matchMember = Just "ConnectResultsSent"
+                }
+        statusmatcher = matchAny
+                { matchInterface = Just "org.wicd.daemon"
+                , matchMember = Just "StatusChanged"
+                }
+        wicd_success = toVariant ("success" :: String)
+        wicd_disconnected = toVariant [toVariant ("" :: String)]
+        handleevent status
+                | any (== wicd_disconnected) status = setconnected False
+                | otherwise = noop
+        match matcher a = 
+                void $ addMatch client matcher a
 #endif
 
 handleConnection :: Assistant ()
 handleConnection = do
-	liftIO . sendNotification . networkConnectedNotifier =<< getDaemonStatus
-	reconnectRemotes =<< networkRemotes
+        liftIO . sendNotification . networkConnectedNotifier =<< getDaemonStatus
+        reconnectRemotes =<< networkRemotes
 
 {- Network remotes to sync with. -}
 networkRemotes :: Assistant [Remote]
 networkRemotes = filter (isNothing . Remote.localpath) . syncRemotes
-	<$> getDaemonStatus
+        <$> getDaemonStatus

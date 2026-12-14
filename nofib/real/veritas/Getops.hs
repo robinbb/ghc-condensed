@@ -34,18 +34,18 @@ data ArgType = Flag | Arg
 getops :: [Char] -> [[Char]] -> MayBe ([(Char, Option [Char])], [[Char]]) [Char]
 
 getops _ _
-	= Ok ( [ ('t',SOME "Trm")], ["hello"])
+        = Ok ( [ ('t',SOME "Trm")], ["hello"])
 --	= process_flags (gen_pattern template) argL
 
 
 
 process_flags :: [(Char, ArgType)] -> [[Char]]
-			    -> MayBe ([(Char, Option [Char])], [[Char]]) [Char]
+                            -> MayBe ([(Char, Option [Char])], [[Char]]) [Char]
 
 process_flags _ [] = Ok ([], [])
 
 process_flags _ ("--" : argL)
-	= Ok ([], argL)
+        = Ok ([], argL)
 process_flags _ _ = error "process_flags: unexpected arguments"
 
 {-
@@ -63,21 +63,21 @@ process_flags pattern (arg : argL)
 
 
 process_options :: [(Char, ArgType)] -> Bool -> [Char] -> [a]
-				      -> MayBe ([(Char, Option a)], [a]) [Char]
+                                      -> MayBe ([(Char, Option a)], [a]) [Char]
 
 process_options pattern allow_arg (opt : optL) argL
-	= case (assoc opt pattern, (allow_arg, optL, argL)) of
-	      (NONE,_)  -> Bad ( "Bad option: " <: opt )
-	      (SOME Flag,_)
-	                -> process_options pattern False optL argL        |@|
-			   ( \ opts argL' -> Ok ((opt,NONE):opts, argL') )
-			
-	      (SOME Arg, (True,[],arg:argL))
-			-> Ok ([(opt,SOME arg)], argL)
-	      (SOME Arg, (True,[],[]))
-			-> Bad (opt : " requires an argument")
-	      (SOME Arg, _)
-			-> Bad ("Option syntax error")
+        = case (assoc opt pattern, (allow_arg, optL, argL)) of
+              (NONE,_)  -> Bad ( "Bad option: " <: opt )
+              (SOME Flag,_)
+                        -> process_options pattern False optL argL        |@|
+                           ( \ opts argL' -> Ok ((opt,NONE):opts, argL') )
+                        
+              (SOME Arg, (True,[],arg:argL))
+                        -> Ok ([(opt,SOME arg)], argL)
+              (SOME Arg, (True,[],[]))
+                        -> Bad (opt : " requires an argument")
+              (SOME Arg, _)
+                        -> Bad ("Option syntax error")
 
 process_options _ _ "" argL = Ok ([],argL)
 
@@ -90,7 +90,7 @@ is_option :: [Char] -> Bool
 is_option ( '-' : _ ) = True
 
 is_option _ = False
-	
+        
 
 
 
@@ -100,10 +100,10 @@ gen_pattern :: [Char] -> [(Char, ArgType)]
 gen_pattern [] = []
 
 gen_pattern (opt : ':' : optL)
-	= (opt,Arg) : gen_pattern optL
+        = (opt,Arg) : gen_pattern optL
 
 gen_pattern (opt : optL)
-	= (opt,Flag) : gen_pattern optL
+        = (opt,Flag) : gen_pattern optL
 
 
 

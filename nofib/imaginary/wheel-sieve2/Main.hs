@@ -62,6 +62,6 @@ nextSize (Wheel s ms ns) p q =
     if n'`mod`p>0 then n':rs else rs
 
 main = forM_ [1..100] $ const $ do
-	[arg] <- getArgs
-	print (prime ((read arg) :: Int))
+        [arg] <- getArgs
+        print (prime ((read arg) :: Int))
 

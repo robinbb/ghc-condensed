@@ -26,9 +26,9 @@ variantMarker = literalOsPath ".variant-"
 
 mkVariant :: OsPath -> OsPath -> OsPath
 mkVariant file variant = takeDirectory file
-	</> dropExtension (takeFileName file)
-	<> variantMarker <> variant
-	<> takeExtension file
+        </> dropExtension (takeFileName file)
+        <> variantMarker <> variant
+        <> takeExtension file
 
 {- The filename to use when resolving a conflicted merge of a file,
  - that points to a key.
@@ -45,10 +45,10 @@ mkVariant file variant = takeDirectory file
  -}
 variantFile :: OsPath -> Key -> OsPath
 variantFile file key
-	| doubleconflict = mkVariant file (keyFile key)
-	| otherwise = mkVariant file (toOsPath (shortHash $ serializeKey' key))
+        | doubleconflict = mkVariant file (keyFile key)
+        | otherwise = mkVariant file (toOsPath (shortHash $ serializeKey' key))
   where
-	doubleconflict = variantMarker `OS.isInfixOf` file
+        doubleconflict = variantMarker `OS.isInfixOf` file
 
 shortHash :: S.ByteString -> S.ByteString
 shortHash = S.take 4 . hashByteString . digestToHash . md5s

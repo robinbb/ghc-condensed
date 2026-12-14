@@ -307,11 +307,11 @@ All we need do is parameterise the @Expression@ type with respect to the type
 of binders, thus:
 
 > data Expr binder
->	= EConst Constant
->	| EVar Name
->	| EAp (Expr binder) (Expr binder)
->	| ELam [binder] (Expr binder)
->	| ELet IsRec [Defn binder] (Expr binder)
+>       = EConst Constant
+>       | EVar Name
+>       | EAp (Expr binder) (Expr binder)
+>       | ELam [binder] (Expr binder)
+>       | ELet IsRec [Defn binder] (Expr binder)
 >
 > type Defn binder = (binder, Expr binder)
 
@@ -346,11 +346,11 @@ node.  Here are the corresponding \Haskell{} data type definitions:
 > type AnnExpr binder annot = (annot, AnnExpr' binder annot)
 >
 > data AnnExpr' binder annot
->	= AConst Constant
->	| AVar Name
->	| AAp (AnnExpr binder annot) (AnnExpr binder annot)
->	| ALam [binder] (AnnExpr binder annot)
->	| ALet IsRec [AnnDefn binder annot] (AnnExpr binder annot)
+>       = AConst Constant
+>       | AVar Name
+>       | AAp (AnnExpr binder annot) (AnnExpr binder annot)
+>       | ALam [binder] (AnnExpr binder annot)
+>       | ALet IsRec [AnnDefn binder annot] (AnnExpr binder annot)
 >
 > type AnnDefn binder annot = (binder, AnnExpr binder annot)
 
@@ -614,7 +614,7 @@ language notation.
 >   rhss' = map freeVars (rhssOf defns)
 >   freeInRhss = setUnionList (map freeVarsOf rhss')
 >   defnsFree | isRec     = setDifference freeInRhss binderSet
->	      | otherwise = freeInRhss
+>             | otherwise = freeInRhss
 >   body' = freeVars body
 >   bodyFree = setDifference (freeVarsOf body') binderSet
 
@@ -682,11 +682,11 @@ we define a function @collectSCs_e@
 which does all the work, with @collectSCs@ being defined in terms of it:
 
 > collectSCs_e :: NameSupply -> Expression
->	       -> (NameSupply, Bag SCDefn, Expression)
+>              -> (NameSupply, Bag SCDefn, Expression)
 
 > collectSCs e = [("$main", [], e')] ++ bagToList scs
->		 where
->		 (_, scs, e') = collectSCs_e initialNameSupply e
+>                where
+>                (_, scs, e') = collectSCs_e initialNameSupply e
 
 The name supply is
 represented by an abstract data type @NameSupply@, whose interface is
@@ -1046,7 +1046,7 @@ the section dealing with simple lambda lifting.
 The fully lazy lambda lifter is just the composition of these passes:
 
 > fullyLazyLift = lambdaLift . float . rename .
->		  identifyMFEs . addLevels . separateLams
+>                 identifyMFEs . addLevels . separateLams
 
 \subsection{Separating the lambdas}
 \label{separatelams}
@@ -1082,8 +1082,8 @@ free-variable annotations to level numbers.
 
 > freeSetToLevel :: Set Name -> Assn Name Level -> Level
 > freeSetToLevel free_vars env =
->	maximum (0 : map (assLookup env) (setToList free_vars))
->	-- If there are no free variables, return level zero
+>       maximum (0 : map (assLookup env) (setToList free_vars))
+>       -- If there are no free variables, return level zero
 
 The second complication concerns letrec expressions.
 What is the correct level number to attribute to the newly-introduced variables?
@@ -1107,10 +1107,10 @@ current level, and a
 mapping from variables to level numbers, so as usual we define @freeToLevel@
 in terms of @freeToLevel_e@ which does all the work.
 
-> freeToLevel_e :: Level			-- Level of context
->		-> Assn Name Level 		-- Level of in-scope names
->		-> AnnExpr Name (Set Name)	-- Input expression
->		-> AnnExpr (Name, Level) Level	-- Result expression
+> freeToLevel_e :: Level                        -- Level of context
+>               -> Assn Name Level              -- Level of in-scope names
+>               -> AnnExpr Name (Set Name)      -- Input expression
+>               -> AnnExpr (Name, Level) Level  -- Result expression
 
 > freeToLevel e = freeToLevel_e 0 [] e
 
@@ -1162,12 +1162,12 @@ section.
 >   binders = bindersOf defns
 >   freeRhsVars = setUnionList [free | (free, _) <- rhssOf defns]
 >   maxRhsLevel = freeSetToLevel freeRhsVars
->				 ([(name,0) | name <- binders] ++ env)
+>                                ([(name,0) | name <- binders] ++ env)
 >   defns' = map freeToLevel_d defns
 >   body' = freeToLevel_e level (bindersOf defns' ++ env) body
 >
 >   freeToLevel_d (name, rhs) = ((name, levelOf rhs'), rhs')
->				where rhs' = freeToLevel_e level envRhs rhs
+>                               where rhs' = freeToLevel_e level envRhs rhs
 >   envRhs | isRec     = [(name,maxRhsLevel) | name <- binders] ++ env
 >          | otherwise = env
 
@@ -1217,7 +1217,7 @@ deserve special treatment in a function @notMFECandidate@.
 
 > notMFECandidate (AConst _) = True
 > notMFECandidate (AVar _) = True
-> notMFECandidate _ = False	-- For now, everything else is a candidate
+> notMFECandidate _ = False     -- For now, everything else is a candidate
 
 @identifyMFEs_e@ works by comparing the level number of the expression with
 that of its context.  If they are the same, or for some other reason the
@@ -1435,11 +1435,11 @@ Next comes the code for @separateLams@.
 > separateLams (EVar v) = EVar v
 > separateLams (EAp e1 e2) = EAp (separateLams e1) (separateLams e2)
 > separateLams (ELam args body) = foldr mkLam (separateLams body) args
->   				  where
->				  mkLam arg body = ELam [arg] body
+>                                 where
+>                                 mkLam arg body = ELam [arg] body
 > separateLams (ELet isRec defns body) =
 >   ELet isRec [(name, separateLams rhs) | (name,rhs) <- defns]
->	       (separateLams body)
+>              (separateLams body)
 
 \subsection{@identifyMFEs_e1@}
 
@@ -1465,7 +1465,7 @@ number carried down as its first argument.
 >   where
 >   body' = identifyMFEs_e level body
 >   defns' = [ ((name,rhsLevel),identifyMFEs_e rhsLevel rhs)
->	     | ((name,rhsLevel),rhs) <- defns]
+>            | ((name,rhsLevel),rhs) <- defns]
 
 \subsection{@rename@}
 
@@ -1478,7 +1478,7 @@ the work:
 > rename e = e' where (_, e') = rename_e [] initialNameSupply e
 
 > rename_e :: Assn Name Name -> NameSupply -> Expr (Name,a)
->	   -> (NameSupply, Expr (Name,a))
+>          -> (NameSupply, Expr (Name,a))
 > rename_e _ ns (EConst k) = (ns, EConst k)
 > rename_e env ns (EVar v) = (ns, EVar (assLookup env v))
 > rename_e env ns (EAp e1 e2) =
@@ -1501,7 +1501,7 @@ the work:
 >   env' = assocBinders binders binders' ++ env
 >   (ns3, rhss') = mapAccuml (rename_e rhsEnv) ns2 (rhssOf defns)
 >   rhsEnv |     isRec = env'
->	   | otherwise = env
+>          | otherwise = env
 
 @newBinder@ is just like @newName@, but works over @(Name,a)@ binders.
 
@@ -1556,9 +1556,9 @@ variables, constants and applications are straightforward.
 > float_e (EConst k) = ([], EConst k)
 > float_e (EVar v) = ([], EVar v)
 > float_e (EAp e1 e2) = (fd1 ++ fd2, EAp e1' e2')
->			where
->			(fd1, e1') = float_e e1
->			(fd2, e2') = float_e e2
+>                       where
+>                       (fd1, e1') = float_e e1
+>                       (fd2, e2') = float_e e2
 
 How far out should a definition be floated?  There is more than
 one possible choice, but here we choose to install a definition
@@ -1573,7 +1573,7 @@ that all variables bound by a single
 >   (outerLevelDefns, ELam args' (install thisLevelDefns body'))
 >   where
 >   args' = [arg | (arg,_) <- args]
->   (_,thisLevel) = maybe (error "head: empty list") NE.head (NE.nonEmpty args)		-- Extract level of abstraction
+>   (_,thisLevel) = maybe (error "head: empty list") NE.head (NE.nonEmpty args)         -- Extract level of abstraction
 >   (floatedDefns, body') = float_e body
 >   thisLevelDefns  = filter groupIsThisLevel       floatedDefns
 >   outerLevelDefns = filter (not . groupIsThisLevel) floatedDefns

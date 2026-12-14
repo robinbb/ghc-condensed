@@ -14,14 +14,14 @@
 {-# LANGUAGE StandaloneDeriving #-}
 
 module Database.Fsck (
-	FsckHandle,
-	newPass,
-	openDb,
-	closeDb,
-	removeDb,
-	addDb,
-	inDb,
-	FsckedId,
+        FsckHandle,
+        newPass,
+        openDb,
+        closeDb,
+        removeDb,
+        addDb,
+        inDb,
+        FsckedId,
 ) where
 
 import Data.String (fromString)
@@ -63,53 +63,53 @@ Fscked
  -}
 newPass :: UUID -> Annex Bool
 newPass u = do
-	lck <- calcRepo' (gitAnnexFsckDbLock u)
-	isJust <$> tryExclusiveLock lck go
+        lck <- calcRepo' (gitAnnexFsckDbLock u)
+        isJust <$> tryExclusiveLock lck go
   where
-	go = do
-		removedb =<< calcRepo' (gitAnnexFsckDbDir u)
-		removedb =<< calcRepo' (gitAnnexFsckDbDirOld u)
-	removedb = liftIO . void . tryIO . removeDirectoryRecursive
+        go = do
+                removedb =<< calcRepo' (gitAnnexFsckDbDir u)
+                removedb =<< calcRepo' (gitAnnexFsckDbDirOld u)
+        removedb = liftIO . void . tryIO . removeDirectoryRecursive
 
 {- Opens the database, creating it if it doesn't exist yet. -}
 openDb :: UUID -> Annex FsckHandle
 openDb u = do
-	dbdir <- calcRepo' (gitAnnexFsckDbDir u)
-	let db = dbdir </> literalOsPath "db"
-	unlessM (liftIO $ doesFileExist db) $ do
-		initDb db $ void $
-			runMigrationSilent migrateFsck
-	lockFileCached =<< calcRepo' (gitAnnexFsckDbLock u)
-	h <- liftIO $ H.openDbQueue db "fscked"
-	return $ FsckHandle h u
+        dbdir <- calcRepo' (gitAnnexFsckDbDir u)
+        let db = dbdir </> literalOsPath "db"
+        unlessM (liftIO $ doesFileExist db) $ do
+                initDb db $ void $
+                        runMigrationSilent migrateFsck
+        lockFileCached =<< calcRepo' (gitAnnexFsckDbLock u)
+        h <- liftIO $ H.openDbQueue db "fscked"
+        return $ FsckHandle h u
 
 closeDb :: FsckHandle -> Annex ()
 closeDb (FsckHandle h u) = do
-	liftIO $ H.closeDbQueue h
-	unlockFile =<< calcRepo' (gitAnnexFsckDbLock u)
+        liftIO $ H.closeDbQueue h
+        unlockFile =<< calcRepo' (gitAnnexFsckDbLock u)
 
 removeDb :: UUID -> Annex ()
 removeDb u = do
-	lck <- calcRepo' (gitAnnexFsckDbLock u)
-	withExclusiveLock lck $ do
-		dir <- calcRepo' (gitAnnexFsckDbUUIDDir u)
-		liftIO $ whenM (doesDirectoryExist dir) $
-			removeDirectoryRecursive dir
-		liftIO $ void $ tryNonAsync $
-			removeWhenExistsWith removeFile lck
+        lck <- calcRepo' (gitAnnexFsckDbLock u)
+        withExclusiveLock lck $ do
+                dir <- calcRepo' (gitAnnexFsckDbUUIDDir u)
+                liftIO $ whenM (doesDirectoryExist dir) $
+                        removeDirectoryRecursive dir
+                liftIO $ void $ tryNonAsync $
+                        removeWhenExistsWith removeFile lck
 
 addDb :: FsckHandle -> Key -> IO ()
 addDb (FsckHandle h _) k = H.queueDb h checkcommit $
-	void $ insertUnique_ $ Fscked k
+        void $ insertUnique_ $ Fscked k
   where
-	-- Commit queue after 1000 changes or 5 minutes, whichever comes first.
-	-- The time based commit allows for an incremental fsck to be
-	-- interrupted and not lose much work.
-	checkcommit sz lastcommittime
-		| sz > 1000 = return True
-		| otherwise = do
-			now <- getCurrentTime
-			return $ diffUTCTime now lastcommittime > 300
+        -- Commit queue after 1000 changes or 5 minutes, whichever comes first.
+        -- The time based commit allows for an incremental fsck to be
+        -- interrupted and not lose much work.
+        checkcommit sz lastcommittime
+                | sz > 1000 = return True
+                | otherwise = do
+                        now <- getCurrentTime
+                        return $ diffUTCTime now lastcommittime > 300
 
 {- Doesn't know about keys that were just added with addDb. -}
 inDb :: FsckHandle -> Key -> IO Bool
@@ -117,5 +117,5 @@ inDb (FsckHandle h _) = H.queryDbQueue h . inDb'
 
 inDb' :: Key -> SqlPersistM Bool
 inDb' k = do
-	r <- selectList [FsckedKey ==. k] []
-	return $ not $ null r
+        r <- selectList [FsckedKey ==. k] []
+        return $ not $ null r

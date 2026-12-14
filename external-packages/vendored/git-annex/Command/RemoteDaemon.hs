@@ -23,25 +23,25 @@ import Utility.OpenFd
 
 cmd :: Command
 cmd = noCommit $
-	command "remotedaemon" SectionCommon
-		"persistent communication with remotes"
-		paramNothing (run <$$> const (parseDaemonOptions False))
+        command "remotedaemon" SectionCommon
+                "persistent communication with remotes"
+                paramNothing (run <$$> const (parseDaemonOptions False))
 
 run :: DaemonOptions -> CommandSeek
 run o
-	| stopDaemonOption o = giveup "--stop not implemented for remotedaemon"
-	| foregroundDaemonOption o = liftIO runInteractive
-	| otherwise = do
+        | stopDaemonOption o = giveup "--stop not implemented for remotedaemon"
+        | foregroundDaemonOption o = liftIO runInteractive
+        | otherwise = do
 #ifndef mingw32_HOST_OS
-		git_annex <- fromOsPath <$> liftIO programPath
-		ps <- gitAnnexDaemonizeParams
-		logfd <- ifM (Annex.getRead Annex.debugenabled) 
-			( return Nothing
-			, return $ Just $ openFdWithMode (toRawFilePath "/dev/null") WriteOnly Nothing 
-				defaultFileFlags
-				(CloseOnExecFlag True)
-			)
-		liftIO $ daemonize git_annex ps logfd Nothing False runNonInteractive
+                git_annex <- fromOsPath <$> liftIO programPath
+                ps <- gitAnnexDaemonizeParams
+                logfd <- ifM (Annex.getRead Annex.debugenabled) 
+                        ( return Nothing
+                        , return $ Just $ openFdWithMode (toRawFilePath "/dev/null") WriteOnly Nothing 
+                                defaultFileFlags
+                                (CloseOnExecFlag True)
+                        )
+                liftIO $ daemonize git_annex ps logfd Nothing False runNonInteractive
 #else
-		liftIO $ foreground Nothing runNonInteractive	
+                liftIO $ foreground Nothing runNonInteractive   
 #endif

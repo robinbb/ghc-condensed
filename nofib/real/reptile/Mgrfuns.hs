@@ -44,9 +44,9 @@ clearmode mode = escom "s" [mode]
 destroywin n = escom ",OZ" [n]
 
 dragcircle [x1,y1,x2,y2] =
-	circle [x1,y1,r]
+        circle [x1,y1,r]
         where
-	r = bcroot (square (diff x1 x2) + square (diff y1 y2))
+        r = bcroot (square (diff x1 x2) + square (diff y1 y2))
 dragcircle _ = error "dragcircle: unexpected argument"
 
 dragline = "%l\n"

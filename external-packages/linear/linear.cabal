@@ -104,7 +104,7 @@ library
     Linear.V4
     Linear.Vector
 
-  ghc-options: -Wall -Wtabs -O2 -fdicts-cheap -funbox-strict-fields -Wno-trustworthy-safe
+  ghc-options: -Wall -O2 -fdicts-cheap -funbox-strict-fields -Wno-trustworthy-safe
   hs-source-dirs: src
 
   default-language: Haskell2010

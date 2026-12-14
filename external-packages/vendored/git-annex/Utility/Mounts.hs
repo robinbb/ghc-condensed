@@ -5,7 +5,6 @@
  - License: BSD-2-clause
  -}
 
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.Mounts (getMounts, Mntent(..)) where
 
@@ -19,6 +18,6 @@ import Utility.Exception
 
 getMounts :: IO [Mntent] 
 getMounts = System.MountPoints.getMounts
-	-- That will crash when the linux build is running on Android,
-	-- so fall back to this.
-	`catchNonAsync` const System.MountPoints.getProcMounts
+        -- That will crash when the linux build is running on Android,
+        -- so fall back to this.
+        `catchNonAsync` const System.MountPoints.getProcMounts

@@ -3,10 +3,10 @@
 	Module that defines Binary Space Partitioning Trees and basic
 	operations thereon.
 
->	(	BSPT(..),Status(..),Point,Region,Line,
->		Face,Faces,buildBSPT,bsp',bsp'',mkCell, partFaces,
->		scanLine,countLeaves,classifyPoint,area,
->		foldBSPT, Partitioning)
+>       (       BSPT(..),Status(..),Point,Region,Line,
+>               Face,Faces,buildBSPT,bsp',bsp'',mkCell, partFaces,
+>               scanLine,countLeaves,classifyPoint,area,
+>               foldBSPT, Partitioning)
 
 > where
 > import Prelude (fromInteger)
@@ -18,11 +18,11 @@
 > import Data.Int (Int)
 > import Text.Show (Show)
 > import Prelude (Num((+)))
-> import EuclidGMS (	Location(..),Partition,Region,
->			 mkPart,getPart,newRegion,location,renderBorder,
->			 bisect,toBack,findVertices,flip_YORK,
->			 Point(..),Line,Face(..),Faces,Halfspace(..),
->			 space,convert,triangleArea )
+> import EuclidGMS (    Location(..),Partition,Region,
+>                        mkPart,getPart,newRegion,location,renderBorder,
+>                        bisect,toBack,findVertices,flip_YORK,
+>                        Point(..),Line,Face(..),Faces,Halfspace(..),
+>                        space,convert,triangleArea )
 > import GeomNum
 > import Stdlib (mapcat,const3)
 > import Libfuns
@@ -48,7 +48,7 @@
 				halfspaces formed by the partition at this node.
 
 > data BSPT = Cell Status Region Numb |
->		BSP Partition (Faces,Region) BSPT BSPT -- deriving (Text)
+>               BSP Partition (Faces,Region) BSPT BSPT -- deriving (Text)
 
 
 	Status is an enumeration of classifications of points with
@@ -89,11 +89,11 @@
 > buildBSPTAux status region [] = mkCell status region
 > buildBSPTAux _ region faces   = par right (seq left (BSP partition (coin,region) left right))
 >                       where
->			left = buildBSPTAux In (newRegion region partition) rear
-> 			right = buildBSPTAux Out (newRegion region (flip_YORK partition)) fore
->			(rear,coin,fore) = partFaces part faces
->			partition = mkPart region part
->			part = heuristic faces
+>                       left = buildBSPTAux In (newRegion region partition) rear
+>                       right = buildBSPTAux Out (newRegion region (flip_YORK partition)) fore
+>                       (rear,coin,fore) = partFaces part faces
+>                       partition = mkPart region part
+>                       part = heuristic faces
 
 
 	bsp' : Used to construct a BSPT when there is a possibility that
@@ -116,11 +116,11 @@
 
 > bsp'' :: Partition -> (Faces, Region) -> BSPT -> BSPT -> BSPT
 > bsp'' part (faces,region) left right
->		= if newfaces==[]
->	 	  then simplify part region left right
->		  else BSP part (newfaces,region) left right
->			where
->			newfaces = updateFaces left right faces
+>               = if newfaces==[]
+>                 then simplify part region left right
+>                 else BSP part (newfaces,region) left right
+>                       where
+>                       newfaces = updateFaces left right faces
 
 	simplify : implements the removal of a redundant partition.
 			Note need for region to be passed in. So that
@@ -128,9 +128,9 @@
 
 > simplify :: Partition -> Region -> BSPT -> BSPT -> BSPT
 > simplify _ region (Cell _ _ _) (BSP part (faces,_) left right)
->		= BSP (mkPart region (getPart part)) (faces,region) left right
+>               = BSP (mkPart region (getPart part)) (faces,region) left right
 > simplify _ region (BSP part (faces,_) left right) (Cell _ _ _)
->		= BSP (mkPart region (getPart part)) (faces,region) left right
+>               = BSP (mkPart region (getPart part)) (faces,region) left right
 > simplify part region tree1 tree2 = bsp' part ([],region) tree1 tree2
 
 	mkCell: construction function defined for simplification.
@@ -153,16 +153,16 @@
 > partFaces :: Line -> Faces -> (Faces,Faces,Faces)
 > partFaces _ [] = ([],[],[])
 > partFaces part (face@(Fc section _):faces)
->			      = par rest
->				(case (location part section) of
-> 					Coincident -> (rear,face:coin,fore)
-> 					Intersects -> (rearHalf:rear,coin,foreHalf:fore)
-> 					ToTheRear  -> (face:rear,coin,fore)
-> 					ToTheFore  -> (rear,coin,face:fore))
-> 				where
-> 				(rear,coin,fore) = rest
->				rest = partFaces part faces
-> 				(rearHalf,foreHalf) = bisect face part
+>                             = par rest
+>                               (case (location part section) of
+>                                       Coincident -> (rear,face:coin,fore)
+>                                       Intersects -> (rearHalf:rear,coin,foreHalf:fore)
+>                                       ToTheRear  -> (face:rear,coin,fore)
+>                                       ToTheFore  -> (rear,coin,face:fore))
+>                               where
+>                               (rear,coin,fore) = rest
+>                               rest = partFaces part faces
+>                               (rearHalf,foreHalf) = bisect face part
 
 
 	heuristic : decides according to some rule which faces to pick
@@ -199,8 +199,8 @@
 
 > classifyFace :: BSPT -> Faces -> [(Face,Status)]
 > classifyFace tree = mapcat (segments tagStatus tree)
-> 			where
-> 			tagStatus x face = [(face,x)]
+>                       where
+>                       tagStatus x face = [(face,x)]
 
 
 	rubout : Effectively classfies to the right and filters away faces
@@ -209,8 +209,8 @@
 
 > rubout :: BSPT -> (Face,Status) -> Faces
 > rubout tree (face,x) = segments (erase x) tree face
-> 	where erase x y face | x==y = []
-> 			      | otherwise = [face]
+>       where erase x y face | x==y = []
+>                             | otherwise = [face]
 
 
 	segments : Higher order generalised function.
@@ -228,14 +228,14 @@
 > segments :: (Status->Face->[a]) -> BSPT -> Face -> [a]
 > segments cellop (Cell status _ _) face = cellop status face
 > segments cellop (BSP (Fc _ p) _ left right) face@(Fc fs _)
->		= case (location p fs) of
-> 			Coincident -> cellop In face
-> 			Intersects -> segments cellop left leftside ++
-> 					segments cellop right rightside
-> 			ToTheRear  -> segments cellop left face
-> 			ToTheFore  -> segments cellop right face
-> 		where
-> 		(leftside,rightside) = bisect face p
+>               = case (location p fs) of
+>                       Coincident -> cellop In face
+>                       Intersects -> segments cellop left leftside ++
+>                                       segments cellop right rightside
+>                       ToTheRear  -> segments cellop left face
+>                       ToTheFore  -> segments cellop right face
+>               where
+>               (leftside,rightside) = bisect face p
 
 
 	scanLine : Uses segments to filter away parts of the face given
@@ -244,10 +244,10 @@
 
 > scanLine :: BSPT -> Face -> Faces
 > scanLine = segments filterInside
-> 		where
-> 		filterInside In face = [face]
-> 		filterInside Out _ = []
-> 		filterInside _ _ = error "filterInside: unexpected arguments"
+>               where
+>               filterInside In face = [face]
+>               filterInside Out _ = []
+>               filterInside _ _ = error "filterInside: unexpected arguments"
 
 
 	foldBSPT : folds up a BSPT applying nodeop to the partition, node
@@ -259,9 +259,9 @@
 > foldBSPT cellop nodeop (BSP part nodeinfo left right)
 >               = nodeop part nodeinfo left' right'
 >                 where
->		        left' = f left
->			right' = f right
->			f = foldBSPT cellop nodeop
+>                       left' = f left
+>                       right' = f right
+>                       f = foldBSPT cellop nodeop
 
 	countLeaves : Uses foldBSPT to fold up the tree into a count
 			of the number of Leaves. cellop counts one for
@@ -270,8 +270,8 @@
 
 > countLeaves :: BSPT -> Int
 > countLeaves = foldBSPT (const3 1) plus
->		where
->		plus _ _ = (+)
+>               where
+>               plus _ _ = (+)
 
 	area: determines the area of a BSPT represented object
 		does this by folding plus over the tree with In cells
@@ -279,10 +279,10 @@
 
 > area :: BSPT -> Numb
 > area = foldBSPT sumInRegions plus
->		where
->		sumInRegions In _ a = a
->		sumInRegions _ _ _ = 0
->		plus _ _ = (+)
+>               where
+>               sumInRegions In _ a = a
+>               sumInRegions _ _ _ = 0
+>               plus _ _ = (+)
 
 	areaRegion - calculates the area of an convex region.
 
@@ -308,10 +308,10 @@
 > partPoints :: Line -> [Point] -> ([Point],[Point])
 > partPoints _ [] = ([],[])
 > partPoints eqn (p:pts) = if toBack p eqn
->				then (p:left,right)
->				else (left,p:right)
-> 				where
-> 				(left,right) = partPoints eqn pts
+>                               then (p:left,right)
+>                               else (left,p:right)
+>                               where
+>                               (left,right) = partPoints eqn pts
 
 
 	classifyPoint - point classification w.r.t. object
@@ -320,9 +320,9 @@
 > classifyPoint pt = foldBSPT status (deter pt)
 >                       where
 >                       status s _ _ = s
->			deter pt (Fc _ part) _ = deter' (space part pt)
->			      where
->			      deter' Fore _ x = x
->			      deter' Rear x _ = x
->			      deter' Coin x y | x==y = x	-- was: At (no such thing)
->					      | otherwise = On
+>                       deter pt (Fc _ part) _ = deter' (space part pt)
+>                             where
+>                             deter' Fore _ x = x
+>                             deter' Rear x _ = x
+>                             deter' Coin x y | x==y = x        -- was: At (no such thing)
+>                                             | otherwise = On

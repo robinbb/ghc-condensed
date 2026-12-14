@@ -11,7 +11,7 @@ import Language.Haskell.HsColour.HTML (renderAnchors, renderComment,
 import Text.Printf
 
 -- | Formats Haskell source code as a complete HTML document with inline styling
-hscolour :: ColourPrefs	-- ^ Preferences for styling.
+hscolour :: ColourPrefs -- ^ Preferences for styling.
          -> Bool   -- ^ Whether to include anchors.
          -> Int    -- ^ Starting line number (for line anchors).
          -> String -- ^ Haskell source code.

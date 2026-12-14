@@ -46,14 +46,14 @@ indexEnvVal p = absPath p
  -}
 override :: OsPath -> Repo -> IO (IO ())
 override index _r = do
-	res <- getEnv var
-	val <- indexEnvVal index
-	setEnv var (fromOsPath val) True
-	return $ reset res
+        res <- getEnv var
+        val <- indexEnvVal index
+        setEnv var (fromOsPath val) True
+        return $ reset res
   where
-	var = "GIT_INDEX_FILE"
-	reset (Just v) = setEnv indexEnv v True
-	reset _ = unsetEnv var
+        var = "GIT_INDEX_FILE"
+        reset (Just v) = setEnv indexEnv v True
+        reset _ = unsetEnv var
 
 {- The normal index file. Does not check GIT_INDEX_FILE. -}
 indexFile :: Repo -> OsPath

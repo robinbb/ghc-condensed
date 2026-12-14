@@ -1,4 +1,4 @@
-module Auto where	
+module Auto where       
 
 import Core_datatype ()
 import Edlib ()

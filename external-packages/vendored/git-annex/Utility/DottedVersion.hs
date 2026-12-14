@@ -5,12 +5,11 @@
  - License: BSD-2-clause
  -}
 
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.DottedVersion (
-	DottedVersion,
-	fromDottedVersion,
-	normalize,
+        DottedVersion,
+        fromDottedVersion,
+        normalize,
 ) where
 
 import Prelude (fromInteger)
@@ -27,13 +26,13 @@ import Prelude (Integer, Num((*), (-)), (^))
 import Utility.Split
 
 data DottedVersion = DottedVersion String Integer
-	deriving (Eq)
+        deriving (Eq)
 
 instance Ord DottedVersion where
-	compare (DottedVersion _ x) (DottedVersion _ y) = compare x y
+        compare (DottedVersion _ x) (DottedVersion _ y) = compare x y
 
 instance Show DottedVersion where
-	show = fromDottedVersion
+        show = fromDottedVersion
 
 fromDottedVersion :: DottedVersion -> String
 fromDottedVersion (DottedVersion s _) = s
@@ -42,15 +41,15 @@ fromDottedVersion (DottedVersion s _) = s
  - a somewhat arbitrary integer representation. -}
 normalize :: String -> DottedVersion
 normalize v = DottedVersion v $ 
-	sum $ mult 1 $ reverse $ extend precision $ take precision $
-		map readi $ splitc '.' v
+        sum $ mult 1 $ reverse $ extend precision $ take precision $
+                map readi $ splitc '.' v
   where
-	extend n l = l ++ replicate (n - length l) 0
-	mult _ [] = []
-	mult n (x:xs) = (n*x) : mult (n*10^width) xs
-	readi :: String -> Integer
-	readi s = case reads s of
-		((x,_):_) -> x
-		_ -> 0
-	precision = 10 -- number of segments of the version to compare
-	width = length "yyyymmddhhmmss" -- maximum width of a segment
+        extend n l = l ++ replicate (n - length l) 0
+        mult _ [] = []
+        mult n (x:xs) = (n*x) : mult (n*10^width) xs
+        readi :: String -> Integer
+        readi s = case reads s of
+                ((x,_):_) -> x
+                _ -> 0
+        precision = 10 -- number of segments of the version to compare
+        width = length "yyyymmddhhmmss" -- maximum width of a segment

@@ -17,7 +17,7 @@ import PortablePixmap ()
 import System.IO
 import System.Environment
 
-main = 	do
+main =  do
   (minx_: miny_: maxx_: maxy_: screenX_ : screenY_ : limit_ : _) <- getArgs
 
   let (minx, miny, maxx, maxy) = case map read [minx_,miny_,maxx_,maxy_] of { [minx,miny,maxx,maxy] -> (minx, miny, maxx, maxy); _ -> error "main: unexpected value" }
@@ -32,10 +32,10 @@ readNum prompt inputLines succ
    = hPutStr stderr prompt >>
      case inputLines of
        (x:xs) -> case (reads x) of
-		   [(y,"")] -> succ y xs
-		   _	    -> hPutStr stderr "Error - retype the number\n" >>
-			       readNum prompt xs succ
-       _ 	-> hPutStr stderr "Early EOF"
+                   [(y,"")] -> succ y xs
+                   _        -> hPutStr stderr "Error - retype the number\n" >>
+                               readNum prompt xs succ
+       _        -> hPutStr stderr "Early EOF"
 
 {-
 Enter min x  = -1.5

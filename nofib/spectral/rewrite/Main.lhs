@@ -132,16 +132,16 @@ EXCEPTIONS
 EXPRESSIONS
 
 > data EXPR = Func FUNC [EXPR] | Var VAR
->	-- deriving Eq
+>       -- deriving Eq
 >
 > instance Eq EXPR where
 >   (Func f1 es1) == (Func f2 es2) = f1 == f2 && es1 == es2
 >   (Var v1) == (Var v2) = v1 == v2
 >   _ == _ = False
 >
-> type FUNC	= String
-> type VAR	= String
-> type NUM	= Int
+> type FUNC     = String
+> type VAR      = String
+> type NUM      = Int
 
 > type EXPR_PAIR = (EXPR, EXPR)
 > data EQUATION = Eqn NUM EXPR_PAIR
@@ -168,8 +168,8 @@ EXPRESSIONS
 
 PARSING
 
-> type PARSER	= String -> Maybe (SYNVAL, String)
-> data SYNVAL	= Expr EXPR | List [SYNVAL] | MkString String
+> type PARSER   = String -> Maybe (SYNVAL, String)
+> data SYNVAL   = Expr EXPR | List [SYNVAL] | MkString String
 
 > unExpr (Expr e)       = e
 > unExpr _ = error "unExpr: unexpected argument"
@@ -236,7 +236,7 @@ The parser itself:
 
 > p_name = build q_name p_ident
 > q_name (MkString s) = if s!!0 >= 'a' && s!!0 <= 'z' then Expr (Var s)
->			else Expr (Func s [])
+>                       else Expr (Func s [])
 > q_name _ = error "q_name: unexpected argument"
 
 > p_ident = sp (string_of alphanum)
@@ -440,17 +440,17 @@ default to use for variables) or a return of an equation list:
 RECURSIVE PATH ORDERING
 
 > data ANSWER = Equal | Greater | Less | Unrelated
->	-- deriving Eq
+>       -- deriving Eq
 >
 > instance Eq ANSWER where
->   Equal	== Equal	= True
->   Greater	== Greater	= True
->   Less	== Less		= True
->   Unrelated	== Unrelated	= True
->   _	== _	= False
+>   Equal       == Equal        = True
+>   Greater     == Greater      = True
+>   Less        == Less         = True
+>   Unrelated   == Unrelated    = True
+>   _   == _    = False
 
 > type ORDERING a   = (a, a) -> ANSWER
-> type PRED a	    = a -> Bool
+> type PRED a       = a -> Bool
 > type RELATION a b = a -> b -> Bool
 
 > eq ord x y = (ord (x, y) == Equal)
@@ -539,8 +539,8 @@ RECURSIVE PATH ORDERING
 AGENDA
 
 > type CRIT_PAIR    = EXPR_PAIR
-> data ITEM	    = Item NUM CRIT_PAIR
-> type AGENDA	    = [ITEM]
+> data ITEM         = Item NUM CRIT_PAIR
+> type AGENDA       = [ITEM]
 
 > item_cost (Item c _) = c
 
@@ -609,13 +609,13 @@ KNUTH-BENDIX COMPLETION
 >                                               -> CRIT_PAIR -> DNET
 > process1 datums n thy net todo (lhs, rhs)
 >       = case o of
->	    Unrelated -> process datums n thy net (add_agenda (const 1000) [(lhs, rhs)] todo)
->	    Equal ->     process datums n thy net todo
->           _ ->	 process2 datums (n+1) thy net todo eqn
+>           Unrelated -> process datums n thy net (add_agenda (const 1000) [(lhs, rhs)] todo)
+>           Equal ->     process datums n thy net todo
+>           _ ->         process2 datums (n+1) thy net todo eqn
 >         where o = (fst datums) (lhs, rhs)
 >               eqn = case o of Greater -> Eqn n (lhs, rhs)
 >                               Less    -> Eqn n (rhs, lhs)
->		                _ ->  error "eqn:not Greater or Less\n"
+>                               _ ->  error "eqn:not Greater or Less\n"
 
 > process2 :: KB_DATA -> NUM -> [EQUATION] -> DNET -> AGENDA
 >                                               -> EQUATION -> DNET
@@ -666,7 +666,7 @@ BENCHMARK
 
 > test n = all result xs
 >  where xs = take n (repeat ("I(a * b)", "I(b) * I(a)"))
->	 {-# NOINLINE xs #-}
+>        {-# NOINLINE xs #-}
 
 > main = do
 >   (n:_) <- getArgs

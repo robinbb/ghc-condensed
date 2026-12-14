@@ -23,9 +23,9 @@ main = do
   runalltests astart astep alim astart astep alim
 
 runalltests
-	:: Integer -> Integer -> Integer
-	-> Integer -> Integer -> Integer
-	-> IO ()
+        :: Integer -> Integer -> Integer
+        -> Integer -> Integer -> Integer
+        -> IO ()
 runalltests astart astep alim _ _ _ = do
   runbench (+) (+) "(+)" astart astep alim astart astep alim
   runbench (-) (-) "(-)" astart astep alim astart astep alim
@@ -46,34 +46,34 @@ runalltests astart astep alim _ _ _ = do
   runbench (>=) (>=) "(>=)" astart astep alim astart astep alim
 
 runbench
-	:: (Integer -> Integer -> a)
-	-> (Int -> Int -> b)
-	-> String
-	-> Integer -> Integer -> Integer
-	-> Integer -> Integer -> Integer
-	-> IO ()
+        :: (Integer -> Integer -> a)
+        -> (Int -> Int -> b)
+        -> String
+        -> Integer -> Integer -> Integer
+        -> Integer -> Integer -> Integer
+        -> IO ()
 runbench jop iop _ astart astep alim _ _ _ = do
  intbench iop astart astep alim astart astep alim
  integerbench jop astart astep alim astart astep alim
 
 integerbench :: (Integer -> Integer -> a)
-	-> Integer -> Integer -> Integer
-	-> Integer -> Integer -> Integer
-	-> IO ()
+        -> Integer -> Integer -> Integer
+        -> Integer -> Integer -> Integer
+        -> IO ()
 integerbench op astart astep alim bstart bstep blim = do
   seqlist ([ a `op` b
-	   | a <- [ astart,astart+astep..alim ]
-	   , b <- [ bstart,astart+bstep..blim ]])
+           | a <- [ astart,astart+astep..alim ]
+           , b <- [ bstart,astart+bstep..blim ]])
   return ()
 
 intbench :: (Int -> Int -> a)
-	-> Integer -> Integer -> Integer
-	-> Integer -> Integer -> Integer
-	-> IO ()
+        -> Integer -> Integer -> Integer
+        -> Integer -> Integer -> Integer
+        -> IO ()
 intbench op astart astep alim bstart bstep blim = do
   seqlist ([ a `op` b
-	   | a <- [ fromInteger astart,fromInteger astart + fromInteger astep .. fromInteger alim ]
-	   , b <- [ fromInteger bstart,fromInteger astart + fromInteger bstep .. fromInteger blim ]])
+           | a <- [ fromInteger astart,fromInteger astart + fromInteger astep .. fromInteger alim ]
+           , b <- [ fromInteger bstart,fromInteger astart + fromInteger bstep .. fromInteger blim ]])
   return ()
 
 seqlist [] = return ()

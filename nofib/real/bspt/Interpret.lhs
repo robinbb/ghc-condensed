@@ -3,7 +3,7 @@
 	Module that produces the interpretation of the users input
 	producing a list of human readable operation specifications
 
->		(Command, Operations, Operation, interpret)
+>               (Command, Operations, Operation, interpret)
 
 > where
 
@@ -18,7 +18,7 @@
 > import Data.String (String)
 > import Prelude (Num((+)), fromIntegral)
 > import Params (Button,Command(..),delimiter,buttonIndent,buttonWidth,buttons,
->		 buttonHeight)
+>                buttonHeight)
 > import EuclidGMS (inScreen,Point(..),mkPoint)
 > import GeomNum
 > import Stdlib (between,splitAt_YORK)
@@ -45,9 +45,9 @@
 
 > interpret :: [String] -> Operations
 > interpret (head:residue) = (operation:interpret residue' )
->				where
->				(operation,residue') = toOperation command residue
->				command = (toCommand . mkPoint) head
+>                               where
+>                               (operation,residue') = toOperation command residue
+>                               command = (toCommand . mkPoint) head
 > interpret _ = error "interpret: unexpected argument"
 
 	toOperation: Produces an operation from a command and a string
@@ -56,20 +56,20 @@
 
 > toOperation :: Command -> [String] -> (Operation,[String])
 > toOperation Polygon str = ((Polygon,mkPoints points),out)
->				where
->				(points,out) = splitAt_YORK delimiter str
+>                               where
+>                               (points,out) = splitAt_YORK delimiter str
 > toOperation Union str = ((Union,mkPoints points),out)
->				where
->				(points,out) = splitAt_YORK delimiter str
+>                               where
+>                               (points,out) = splitAt_YORK delimiter str
 > toOperation Intersect str = ((Intersect,mkPoints points),out)
->				where
->				(points,out) = splitAt_YORK delimiter str
+>                               where
+>                               (points,out) = splitAt_YORK delimiter str
 > toOperation Subtract str = ((Subtract,mkPoints points),out)
->				where
->				(points,out) = splitAt_YORK delimiter str
+>                               where
+>                               (points,out) = splitAt_YORK delimiter str
 > toOperation Classify str = ((Classify,mkPoints points),out)
->				where
->				(points,out) = splitAt_YORK delimiter str
+>                               where
+>                               (points,out) = splitAt_YORK delimiter str
 > toOperation Complement str = ((Complement,[]),str)
 > toOperation Partition str = ((Partition,[]),str)
 > toOperation Render str = ((Render,[]),str)
@@ -92,10 +92,10 @@
 
 > toCommand :: Point -> Command
 > toCommand (Pt x y) | x<fromIntegral buttonIndent ||
->				x>fromIntegral (buttonIndent+buttonWidth)
->					 = Null
->		   | otherwise = command
->				where (command,_,_) = search (y::Numb) buttons
+>                               x>fromIntegral (buttonIndent+buttonWidth)
+>                                        = Null
+>                  | otherwise = command
+>                               where (command,_,_) = search (y::Numb) buttons
 
 
 	search: Searches for a button at the height given by y. If no

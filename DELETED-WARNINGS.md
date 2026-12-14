@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**39 warning flags deleted.**
+**40 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -10,7 +10,8 @@ afterwards; the `-fwarn-` and `-fno-warn-` spellings of every flag went on
 2026-12-13, with `-Wnot`), its diagnostic is hard-coded or deleted, and
 the tree, the testsuite and the external package corpus are made clean in
 the same commit, whose message is the detailed record of what the removal
-touched. The entries below are alphabetical. For each flag it gives:
+touched. The entries below are in the order of their deletion. For each
+flag it gives:
 
 - **Deleted**: the date of the removal.
 - **Now**: what the diagnostic is without the flag: an error with no flag,
@@ -43,14 +44,441 @@ touched. The entries below are alphabetical. For each flag it gives:
   export) and GHC-10237 (a child the hidden parent lacks), errors with the
   warning's messages.
 - Groups: `-W`.
-- Files: compiler 36, docs 3, testsuite 15, libraries 61, utils 8, m4 1,
-  hadrian 3, flake.nix, flake.lock, README.md, CLAUDE.md,
-  `build-warnings/baseline.txt`; corpus 170 and the manifest,
-  `lib/strip.rb`.
-- Lines: +552 −647, net −95.
-- Notes: The bootstrap moves to GHC 9.14.1 in this commit (flake.nix pins
-  nixos-26.05): 9.12 has no `data` in those lists, and the stage-0 sources
-  hold 230 such items, which would otherwise need both forms under CPP.
+- Files: compiler 7, nofib 3, testsuite 51, docs 2, CLAUDE.md; corpus 34.
+- Lines: +133 −131, net +2 (the flag's tests became `compile_fail`, with
+  expectations).
+- Notes: Haskell 2010 already made the hiding case an error (report 5.3.1).
+  `dodgy-corpus.rb` in `baselines/dodgy-imports-2026-11-30/` finds sites
+  without a build, from import lists against `--show-iface` exports.
+
+`-Woperator-whitespace-ext-conflict`
+
+- Deleted: 2026-12-01.
+- Now: Error, no flag.
+- Codes: GHC-47082, `PsErrOperatorWhitespaceExtConflict` (the warning's
+  constructor, renamed): a prefix `$` or `$$` without TemplateHaskell, a
+  prefix `%` without LinearTypes or Modifiers and, new with the removal, a
+  prefix `.` (`(.f)`) or tight infix `.` (`f.g`) without
+  OverloadedRecordDot. The lexer still returns the operator token, so every
+  site of a module is reported at once.
+- Groups: `-Wdefault`.
+- Files: compiler 25, libraries 17, utils 1, `ghc/` 1, nofib 46, testsuite
+  43, docs 2; corpus 260.
+- Lines: +408 −348, net +60 (OpWsDot and NumericUnderscoresFail1b are new
+  tests).
+- Notes: `-Woperator-whitespace` still exempts `.`. The dependency scan
+  lexes the first token after the imports, so a conflict there is a module's
+  only error. `lexdots` under `baselines/` finds the sites without a build.
+
+`-Wunrecognised-warning-flags`
+
+- Deleted: 2026-12-01.
+- Now: Error, no flag.
+- Codes: GHC-93741, `DriverUnrecognisedFlag`: a `-W...` flag the compiler
+  does not know, on the command line, in a cabal file's `ghc-options` or in
+  an `OPTIONS_GHC` pragma, stops the compilation; a `-Wx-...` category name
+  is always recognised.
+- Groups: `-Wdefault`.
+- Files: compiler 6, libraries 5, testsuite 7, docs 1, CLAUDE.md; corpus 67.
+- Lines: +48 −63, net −15.
+- Notes: Every deleted flag's spellings now stop a build that still passes
+  them: the strip's `REMOVED_WARNINGS` lists them all, and the corpus
+  wrapper (`lib/ghcwrap.rb`) drops one from a module alex or happy wrote.
+
+`-Wunused-imports`
+
+- Deleted: 2026-11-30.
+- Now: Error, no flag; the SOURCE-import case a warning no flag controls.
+- Codes: `TcRnUnusedImport`: GHC-66111 (a whole import) and GHC-38856
+  (listed names), errors. GHC-88907, `DriverUnnecessarySourceImports` (a
+  `{-# SOURCE #-}` import no cycle needs), shared the flag and is a warning
+  no flag controls, since only `--make` logs it. GHC-52986,
+  `DodgyImportsWildcard`, retired: a wildcard matching nothing is this error
+  now.
+- Groups: `-W`.
+- Files: compiler 15, libraries 409, utils 227, `ghc/` 1, nofib 168,
+  testsuite 1,449, docs 1, linters 4, `prelude-imports/` 4, Hadrian 4,
+  `build-warnings/` 1, `.gitattributes` and CLAUDE.md; corpus 3,011.
+- Lines: +6,005 −7,158, net −1,153 (850 of the added lines are the
+  `prelude-imports/` tools, 1,797 the rn011 and rn012 expectations).
+- Notes: `import M ()` and `import Prelude hiding (..)` are never reported.
+  `prelude-imports/unused.rb` trims the sites a build log reports; Hadrian
+  and the corpus wrapper fix up generated modules.
+
+`-Wunused-foralls`
+
+- Deleted: 2026-12-12.
+- Now: Error, no flag.
+- Codes: GHC-54180, `TcRnUnusedQuantifiedTypeVar`: a type variable bound by
+  an explicit `forall` (a signature, a nested or an existential `forall`, a
+  kind signature, a rule's type binders; a visible `forall a ->` too) that
+  the rest of the type does not mention. A declaration head's binders stay
+  exempt, since dropping one changes the kind.
+- Groups: `-W`.
+- Files: compiler 5, libraries 1, utils 2, testsuite 162, docs 2,
+  CLAUDE.md; corpus 14.
+- Lines: +847 −1092, net −245.
+- Notes: Delete the binder (`_build-work/rewrite-uf.rb`), or use it: `k ->
+  t` for a kind's `forall (a :: k) -> t`, a `Proxy a` argument for a term's
+  required one. A kind signature cannot declare an invisible phantom
+  parameter; the head's `@a` does.
+
+`-Wunused-local-binds`
+
+- Deleted: 2026-12-04.
+- Now: Error, no flag.
+- Codes: GHC-40910, `TcRnUnusedName` with the `UnusedNameLocalBind`
+  provenance (the code stays live for the others): a let- or where-bound
+  function or variable, or a variable of a local pattern binding, that
+  nothing uses. A name beginning with an underscore is never reported; the
+  GHCi prompt counts a statement's binders as used (`tcUserStmt`).
+- Groups: `-W`, `-Wunused-binds` (which now means the top-level and pattern
+  flags).
+- Files: compiler 6, libraries 8, utils 2, nofib 70, testsuite 227, docs 1,
+  Hadrian 1, CLAUDE.md; corpus 80.
+- Lines: +805 −1,058, net −253.
+- Notes: Use is transitive from the body: `_x = f y` leaves `y` reported and
+  `!_ = e` keeps nothing in `e` alive. A test's dead subject takes an
+  underscore, as the renamer error preempts the typechecker's.
+
+`-Winaccessible-code`
+
+- Deleted: 2026-12-05.
+- Now: Error, no flag.
+- Codes: GHC-40564, `TcRnInaccessibleCode` (a pattern match whose
+  constructor brings a contradiction into scope) and GHC-28129,
+  `TcRnInaccessibleCoAxBranch` (an equation of a closed type family that
+  earlier equations overlap), errors with the warning's messages. Derived
+  instances stay exempt through a local-environment bit in place of the
+  flag.
+- Groups: `-Wdefault`.
+- Files: compiler 11, testsuite 41, docs 1, CLAUDE.md; corpus 1.
+- Lines: +230 −303, net −73.
+- Notes: `-fdefer-type-errors` does not defer it (a given error outside the
+  deferral path) and `considerAccessible` does not silence it. A pmcheck
+  test about such a branch loses its point to the typechecker.
+
+`-Woverlapping-patterns`
+
+- Deleted: 2026-12-05.
+- Now: Error, no flag.
+- Codes: GHC-53633, `DsOverlappingPatterns` (a clause that earlier clauses
+  make unreachable) and GHC-94210, `DsInaccessibleRhs` (a right-hand side
+  the checker proves inaccessible), errors with the warning's messages. The
+  checker now runs on every module; record updates and derived code stay
+  exempt.
+- Groups: `-Wdefault`.
+- Files: compiler 10, libraries 3, utils 5, nofib 5, testsuite 241, docs 1,
+  CLAUDE.md; corpus 22.
+- Lines: +1,483 −1,393, net +90 (99 compile_fail expectations gain the
+  warnings their modules always had, a driver change).
+- Notes: Correct a flagged match; never guard it with `considerAccessible`.
+  The checker sees literal scrutinees and bound values, a function result is
+  opaque. A failing module reports its warnings now, a driver change.
+
+`-Wunused-pattern-binds`
+
+- Deleted: 2026-12-05.
+- Now: Error, no flag.
+- Codes: GHC-61367, `TcRnUnusedPatternBinds` (a pattern binding that binds
+  no variable), an error with the warning's message. A lone `_`, a bang, a
+  splice, and any pattern but `~p` under `Strict` are exempt.
+- Groups: `-W` (`-Wextra`), `-Wunused-binds`.
+- Files: compiler 5, testsuite 31, docs 1, CLAUDE.md; corpus 3.
+- Lines: +149 −156, net −7.
+- Notes: Bang a binding kept as an assertion; delete one that was a no-op.
+  The `Strict` exemption is the fork's: the desugarer bangs the binding
+  after the renamer reports it. The renamer error hides typechecker ones.
+
+`-Wincomplete-patterns`
+
+- Deleted: 2026-12-06.
+- Now: Error, no flag.
+- Codes: GHC-62161, `DsNonExhaustivePatterns`, an error with the warning's
+  message in the contexts the flag covered: the equations of a function, the
+  alternatives of a `case`, `\case`, `\cases` or multi-way if, and the
+  guards of a pattern binding. The same code stayed a warning under
+  `-Wincomplete-uni-patterns` (deleted 2026-12-07) and stays one under
+  `-Wincomplete-record-updates`.
+- Groups: `-W` (`-Wextra`).
+- Files: compiler 8, libraries 16, utils 11, hadrian 1, nofib 184, testsuite
+  559, docs 5, CLAUDE.md; corpus 108.
+- Lines: +3,576 −1,551, net +2,025 (a catch-all equation or alternative per
+  site: 559 testsuite and 184 nofib files).
+- Notes: A catch-all after a bare variable pattern is a redundant match,
+  itself an error. happy's `$$` token cases are strict bindings (hadrian,
+  the corpus happy-lib copies). A warm Hadrian root hides library sites.
+
+`-Wincomplete-uni-patterns`
+
+- Deleted: 2026-12-07.
+- Now: Error, no flag.
+- Codes: GHC-62161, `DsNonExhaustivePatterns`, an error with the warning's
+  message in the contexts the flag covered: a lambda, a pattern binding and
+  a lazy pattern. The same code stays a warning only under
+  `-Wincomplete-record-updates`.
+- Groups: `-Wall`.
+- Files: compiler 45, libraries 29, utils 10, hadrian 2, nofib 61, testsuite
+  98, docs 3, CLAUDE.md; corpus 342.
+- Lines: +2,209 −1,816, net +393 (a `case` with an error alternative per
+  pattern binding, a `\case` with a catch-all per lambda; arity combinators
+  in the two primop modules).
+- Notes: `!(x, ())` keeps a strict binding's one binder lazy; `error` is
+  levity-polymorphic where `panic` is not (the lexer). happy's `$$` token
+  cases end with `_ -> notHappyAtAll` (hadrian, the corpus happy-lib
+  copies).
+
+`-Wdodgy-exports`
+
+- Deleted: 2026-12-08.
+- Now: Error, no flag.
+- Codes: `TcRnDodgyExports`: GHC-75356 (`DodgyExportsEmptyParent`, a
+  `T(..)` item with nothing to bring along: a synonym, a type or data
+  family, a class without methods, a type imported abstractly), GHC-64649
+  (`DodgyExportsNullModule`, a `module M` item that exports nothing; a
+  signature file's is exempt, being a requirement the merge fills) and
+  GHC-09224 (`DodgyExportsWildcard`, a `type ..` or `data ..` wildcard
+  matching nothing), errors with the warning's messages.
+- Groups: `-W`.
+- Files: compiler 6, libraries 1, nofib 2, testsuite 46, utils 5, docs 1,
+  `build-warnings/` 1, CLAUDE.md; corpus 546 (one commit with
+  `-Wduplicate-exports`).
+- Lines: +447 −313, net +134 (183 of the added lines are
+  `build-warnings/sweep.rb`; shared with `-Wduplicate-exports`).
+- Notes: `T(..)` of a type imported abstractly is the common case. Found
+  without a build from the dist's interface files
+  (`external-packages/export-scan.rb`) and by `build-warnings/sweep.rb`.
+
+`-Wduplicate-exports`
+
+- Deleted: 2026-12-08.
+- Now: Error, no flag.
+- Codes: GHC-47854, `TcRnDuplicateExport` (an entity named explicitly in
+  two items, or alone in one and covered by another), GHC-51876,
+  `TcRnDupeModuleExport` (`module M` twice), GHC-34992,
+  `TcRnDupeWildcardExport` (a namespace wildcard twice) and GHC-31584,
+  `TcRnDuplicateNamedDefaultExport` (a named default twice), errors with
+  the warning's messages.
+- Groups: `-Wdefault`.
+- Files: compiler 6, libraries 1, nofib 2, testsuite 46, utils 5, docs 1,
+  `build-warnings/` 1, CLAUDE.md; corpus 546 (one commit with
+  `-Wdodgy-exports`).
+- Lines: +447 −313, net +134 (shared with `-Wdodgy-exports`).
+- Notes: Two `module` items, `T(..)` beside `module M`, or a class beside
+  its associated type still pass (`dupExport_ok`). A pragma or `-w` hides
+  a site from the logs: `external-packages/typecheck.rb` forces the flags.
+
+`-Wmissing-fields`
+
+- Deleted: 2026-12-08.
+- Now: Error, no flag.
+- Codes: GHC-20125, `TcRnMissingFields` (a record construction that leaves a
+  lazy field uninitialised, `C {..}` with a field not in scope, `C {}` of a
+  constructor with fields), an error with the warning's message; a missing
+  strict field was already GHC-95909.
+- Groups: `-Wdefault`.
+- Files: compiler 5, testsuite 24, docs 1, `build-warnings/` 1, CLAUDE.md;
+  corpus 31.
+- Lines: +133 −116, net +17.
+- Notes: A field the program never forces is written out as `error`, what
+  the thunk was (a `QuasiQuoter` with only `quoteExp`). A test of the
+  missing field's bottom (`RecConError`) cannot be written here.
+
+`-Wmissing-methods`
+
+- Deleted: 2026-12-08.
+- Now: Error, no flag.
+- Codes: GHC-06201, `TcRnUnsatisfiedMinimalDef` (a method of the minimal
+  complete definition left out) and GHC-08585, `AssocInstanceMissing` (an
+  associated type without a default left out), errors with the warnings'
+  messages; an instance whose context has an `Unsatisfiable` or a
+  `TypeError` constraint is exempt, as is one in an hs-boot file or a
+  signature.
+- Groups: `-Wdefault`.
+- Files: compiler 8, libraries 5, nofib 10, testsuite 178, docs 2, haddock
+  fixtures 2, build-warnings 1, CLAUDE.md; corpus 28.
+- Lines: +889 −893, net −4.
+- Notes: A method the program never calls is written out as `error`, what
+  the thunk was, and the binder must be visible (the import item names it).
+  The runtime `NoMethodError` remains only through a loose `MINIMAL` pragma.
+
+`-Wincomplete-record-selectors`
+
+- Deleted: 2026-12-09.
+- Now: Error, no flag.
+- Codes: GHC-17335, `DsIncompleteRecordSelector` (a selector of a field that
+  not every constructor has, applied where the pattern-match checker cannot
+  rule the other constructors out, unsaturated, or reached through record
+  dot) and GHC-86894, `TcRnHasFieldResolvedIncomplete` (a `HasField`
+  constraint solved for such a field), errors with the warnings' messages; a
+  use after a match, or at a GADT result type, that rules the other
+  constructors out stays accepted.
+- Groups: `-Wall`.
+- Files: compiler 11, libraries 5, testsuite 16, docs 1, hadrian 1,
+  build-warnings 1, CLAUDE.md; corpus 44.
+- Lines: +359 −236, net +123 (ghc-heap's heap_all matches both closures per
+  constructor; T24891a is a new test).
+- Notes: An unsaturated selector is always reported. The fix is a match or
+  the selector written out as a total function with an error alternative; a
+  test of the selector's bottom cannot be written here.
+
+`-Wincomplete-record-updates`
+
+- Deleted: 2026-12-09.
+- Now: Error, no flag.
+- Codes: GHC-62161, `DsNonExhaustivePatterns` in the record-update context
+  (the code of every non-exhaustive match), an error with the warning's
+  message: an update of a field that not every constructor of its type has,
+  where the checker cannot prove the record is one of the constructors with
+  the field; an update after a match that rules the others out, or through
+  a pattern synonym a `COMPLETE` pragma covers, stays accepted.
+- Groups: `-Wall`.
+- Files: compiler 21, libraries 9, testsuite 25, docs 3, utils 9, hadrian 1,
+  CLAUDE.md; corpus 70.
+- Lines: +366 −288, net +78 (the matches before the updates, the Var
+  setters' panic equations, the users guide's accepted shapes).
+- Notes: The fix is a match before the update (an as-pattern, a case on the
+  other constructors, a `COMPLETE` pragma) or a constructor application; a
+  runtime `PatternMatchFail` now needs a `COMPLETE` pragma that lies.
+
+`-Wunused-matches`
+
+- Deleted: 2026-12-11.
+- Now: Error, no flag.
+- Codes: GHC-40910, `TcRnUnusedName` with the `UnusedNameMatch`
+  provenance (the code stays live for the top-level, imported and
+  type-pattern ones): a variable bound by a term-level pattern, an
+  invisible type pattern `@a` included, that the right-hand side does not
+  use. A name beginning with an underscore is never reported; a bind at
+  the GHCi prompt, a pattern quote, the fields a `{..}` binds and derived
+  code are exempt.
+- Groups: `-W`.
+- Files: compiler 12, libraries 53, utils 8, nofib 297, testsuite 1,125,
+  docs 1, Hadrian 2, CLAUDE.md; corpus 221.
+- Lines: +8,099 −7,948, net +151 (the CLAUDE.md paragraphs, the
+  derived-code exemption and the accepted expectations; the sites are
+  one-for-one rewrites).
+- Notes: A wildcard, or `_name` where an expectation names it; `x@p` loses
+  its `x@`. happy names every binder it generates: Hadrian's
+  `wildcardUnusedBinders` and the corpus happy-lib copies fix the shapes.
+
+`-Wunbanged-strict-patterns`
+
+- Deleted: 2026-12-12.
+- Now: Gone. A local pattern binding that binds an unlifted variable without
+  an outermost bang (`let I# y = x`) is accepted silently and matched
+  strictly, as every such binding always was; nothing asks for the `!`.
+- Codes: GHC-21030, `DsUnbangedStrictPatterns`, retired (`Outdated`).
+- Groups: `-W`.
+- Files: compiler 8, docs 3, testsuite 11, CLAUDE.md; corpus 1
+  (`strip.rb`).
+- Lines: +39 −189, net −150.
+- Notes: `looksLazyPatBind` and Pat.hs's import of GHC.Hs.Binds went with
+  the check; the unlifted clause of `ds_val_bind` is unchanged. A mandatory
+  `~` on lazy pattern bindings was considered, not done.
+
+`-Wunused-top-binds`
+
+- Deleted: 2026-12-13.
+- Now: Error, no flag.
+- Codes: GHC-40910, `TcRnUnusedName` with the `UnusedNameTopDecl`
+  provenance (the code stays live for the others): a top-level definition
+  that is neither exported nor used, a function or variable, a type
+  constructor or class, a data constructor, a record field or a class
+  method. A name beginning with an underscore is never reported; a module
+  without an export list is never affected; in an hs-boot file only a
+  definition without a parent is reported. The `UnusedNameImported`
+  provenance, which nothing produced, is gone.
+- Groups: `-W`, `-Wunused-binds`, which it was the last member of: the
+  group is gone too.
+- Files: compiler 14, libraries 24, utils 17, testsuite 347, nofib 61,
+  docs 1, hadrian 2, CLAUDE.md; corpus 160 (157 package files,
+  `manifest.yaml`, `strip.rb`, `ghcwrap.rb`).
+- Lines: +1450 −1785, net −335.
+- Notes: Use is transitive from the exports, instance bodies, rules and
+  annotations; a method definition and a deriving clause use nothing. A
+  generated parser's dead template bindings are deleted after generation.
+
+`-Whi-shadowing`
+
+- Deleted: 2026-12-13.
+- Now: Gone. The flag was deprecated at the fork point ("it is not used,
+  and was never implemented"): no check ran under it, so nothing changes
+  but the flag's recognition.
+- Codes: none; the flag controlled no diagnostic.
+- Groups: `-Wall`.
+- Files: compiler 2, docs 1; corpus 1 (`strip.rb`).
+- Lines: +0 −25, net −25.
+- Notes: No file of the tree, the testsuite or the corpus named the flag.
+
+`-Wredundant-record-wildcards`
+
+- Deleted: 2026-12-13.
+- Now: Error, no flag.
+- Codes: `TcRnRedundantRecordWildcard`: GHC-15932 (a `..` in a record
+  pattern that binds no variable: the pattern names every field, or the
+  constructor has none), an error with the warning's message.
+- Groups: `-Wall`.
+- Files: compiler 7, docs 1, testsuite 24, CLAUDE.md; corpus 6 (one commit
+  with `-Wunused-record-wildcards`).
+- Lines: +180 −119, net +61 (the expected outputs of the tests turned
+  compile_fail, two helper modules, the users guide's prose and the
+  CLAUDE.md paragraph; shared with `-Wunused-record-wildcards`).
+- Notes: A nullary record wildcard (`f T{..}` for `data T = T`, GHC
+  proposal 496) binds nothing, so it is always an error; a construction
+  `T{..}` is never checked. `sweep.rb` and `scan-corpus-rw.rb` find the
+  sites; a test suite the scan cannot typecheck shows its in the tier run.
+
+`-Wunused-record-wildcards`
+
+- Deleted: 2026-12-13.
+- Now: Error, no flag.
+- Codes: `TcRnUnusedRecordWildcard`: GHC-83475 (a `..` in a record pattern
+  none of whose bound variables the right-hand side uses), an error with
+  the warning's message.
+- Groups: `-Wall`.
+- Files: compiler 7, docs 1, testsuite 24, CLAUDE.md; corpus 6 (one commit
+  with `-Wredundant-record-wildcards`).
+- Lines: +180 −119, net +61 (shared with `-Wredundant-record-wildcards`).
+- Notes: The renamer reports it, so a module with one shows none of its
+  typechecker diagnostics; a construction `C{..}` in the right-hand side
+  uses the pattern's binders, and a GHCi prompt statement's binders count
+  as used.
+
+`-Wunused-do-bind`
+
+- Deleted: 2026-12-13.
+- Now: Error, no flag.
+- Codes: `DsUnusedDoBind`: GHC-81995 (a `do` statement other than the
+  last, or one at the GHCi prompt, whose result is neither bound nor of
+  type `()`), an error with the warning's message; its hint reads "Discard
+  it explicitly by saying ‘_ <- e’" now.
+- Groups: `-Wall`.
+- Files: compiler 8, docs 2, testsuite 163, library tests 37, nofib 8, utils
+  4, Cabal fixture 2, CLAUDE.md; corpus 248 and the manifest (one commit
+  with `-Wwrong-do-bind`).
+- Lines: +755 −672, net +83 (the flag tests' header comments and the
+  users guide's prose; shared with `-Wwrong-do-bind`).
+- Notes: A result of type `()`, `Any` or `UnusedType` passes. Fix by shape:
+  a combinator's underscore form (`mapM_`), a signature for a bare type
+  variable, `void e` where the file or package uses `void`, else `_ <- e`.
+
+`-Wwrong-do-bind`
+
+- Deleted: 2026-12-13.
+- Now: Error, no flag.
+- Codes: `DsWrongDoBind`: GHC-08838 (a `do` statement discarding an action
+  of the block's own monad, `do { return (return 3); blah }`), an error
+  with the warning's message, checked before GHC-81995 now that both are
+  always on, so the nested shape keeps its own code.
+- Groups: `-Wdefault`.
+- Files: compiler 8, docs 2, testsuite 163, library tests 37, nofib 8, utils
+  4, Cabal fixture 2, CLAUDE.md; corpus 248 and the manifest (one commit
+  with `-Wunused-do-bind`).
+- Lines: +755 −672, net +83 (shared with `-Wunused-do-bind`).
+- Notes: GHC reported the nested shape under the general code whenever
+  `-Wunused-do-bind` was on, and under this one otherwise; the checks are
+  reordered so that the code stays reachable (T3263-2 shows both).
 
 `-Wnot`
 
@@ -226,6 +654,87 @@ touched. The entries below are alphabetical. For each flag it gives:
 - Notes: `strip.rb` renames it in corpus pragmas and cabal options
   (`RENAMED_WARNINGS`); hspec-discover writes `-Wno-deprecations` into the
   Spec header it generates.
+
+`-Wpattern-namespace-specifier`
+
+- Deleted: 2026-12-14.
+- Now: Gone with the syntax: `import M (pattern P)` and `module M (pattern
+  P)` are parse errors, and `data P` is the form (ExplicitNamespaces is
+  hard-coded on); `-Wcompat` is empty.
+- Codes: `PsWarnPatternNamespaceSpecifier`: GHC-68383, `Outdated`; the
+  hints `SuggestDataKeyword` and `ImportItemRemovePattern` and the AST
+  constructor `IEPattern` went with it.
+- Groups: `-Wcompat`.
+- Files: compiler 36, docs 3, testsuite 15, libraries 61, utils 8, m4 1,
+  hadrian 3, flake.nix, flake.lock, README.md, CLAUDE.md,
+  `build-warnings/baseline.txt`; corpus 170 and the manifest,
+  `lib/strip.rb`.
+- Lines: +552 −647, net −95.
+- Notes: The bootstrap moves to GHC 9.14.1 in this commit (flake.nix pins
+  nixos-26.05): 9.12 has no `data` in those lists, and the stage-0 sources
+  hold 230 such items, which would otherwise need both forms under CPP.
+
+`-Wtabs`
+
+- Deleted: 2026-12-14.
+- Now: Error, no flag. A tab character the lexer meets as whitespace in code
+  stops the module (one report per module, with the count); a tab inside a
+  comment, a string or a character literal is accepted.
+- Codes: `PsWarnTab`: GHC-94817, an error with the warning's message and its
+  hint.
+- Groups: `-Wdefault`.
+- Files: compiler 5, docs 2, testsuite 34, nofib 324, libraries 14, utils 1,
+  hadrian 1, CLAUDE.md; corpus 958 and the manifest, `lib/strip.rb`.
+- Lines: +14,608 −14,606, net +2 (the tab tests' expectations).
+- Notes: A tab in layout was read as advancing to the next multiple of eight
+  columns, so `_build-work/detab.rb` replaces each reported tab with spaces
+  up to that column and nothing else moves; 141,243 tabs in 907 corpus
+  files, 132,509 of them git-annex's.
+
+## Changed defaults
+
+A flag kept, with its default changed; the fields are as above, with
+**Changed** for the date and **Now** for the new default.
+
+`-fmax-pmcheck-models`
+
+- Changed: 2026-12-09.
+- Now: 10,000 by default (GHC's 30), and a match that needs more models
+  than the limit allows is an error with no flag: the pattern-match
+  checker never continues with an unrefined model set, which could report
+  a match as non-exhaustive that is not or miss a redundant clause, each
+  an error here.
+- Codes: GHC-61505, `DsMaxPmCheckModelsReached`, an error naming the flag
+  (it was a warning with no flag, printed only when the approximate check
+  found something to report).
+- Groups: none (an `-f` flag).
+- Files: compiler 13, testsuite 10, nofib 1, docs 1, CLAUDE.md;
+  corpus 7 (`typecheck.rb`, `manifest.yaml`, five package files).
+- Lines: +949 −783, net +166 (ConstantFold's folding tables in chunks
+  of five rules, X86 CodeGen's dyadic MachOps moved to a function of their
+  own; pmcOrPatsLimit is a new test).
+- Notes: Three shapes defeat any limit: a guard chain or view-pattern
+  table, a string literal pattern (expanded per character), a where-bound
+  match inheriting its equation's uncovered set; five modules carry pragmas.
+
+`-Wunused-packages`
+
+- Changed: 2026-12-08.
+- Now: On, and an error, by default; `-Wwarn=unused-packages` (or a bare
+  `-Wwarn`) makes it a warning, `-Wno-unused-packages` turns it off.
+- Codes: GHC-42258, `DriverUnusedPackages`, kept; a package loaded with
+  `-fplugin`, re-exported with `-reexported-module` or exposed by a package
+  environment file is not reported, an indefinite Backpack dependency
+  neither, and the message names the home unit.
+- Groups: `-Wdefault`.
+- Files: compiler 6, libraries 19, utils 7, testsuite 22, docs 1,
+  build-warnings 3, README.md, CLAUDE.md; corpus 255 (253 package files,
+  `manifest.yaml`, `trim-deps.rb`).
+- Lines: +568 −143, net +425 (243 of the added lines are the two
+  measurement tools and the report under `build-warnings/`).
+- Notes: Checked in `--make` and `-M` only (cabal components, Hadrian's
+  dependency step), never one-shot. A re-export-only dependency is imported
+  empty, a macro-only one resolved; only three testsuite fixtures opt out.
 
 `-Wtrustworthy-safe`
 

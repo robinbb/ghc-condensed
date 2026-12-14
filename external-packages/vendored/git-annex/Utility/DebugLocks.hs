@@ -25,16 +25,16 @@ import System.IO
 #ifdef DEBUGLOCKS
 debugLocks :: HasCallStack => (MonadCatch m, MonadIO m) => m a -> m a
 debugLocks a = a `catches`
-	[ Handler (\ (e :: BlockedIndefinitelyOnMVar) -> go "MVar" e callStack)
-	, Handler (\ (e :: BlockedIndefinitelyOnSTM) -> go "STM" e callStack)
-	]
+        [ Handler (\ (e :: BlockedIndefinitelyOnMVar) -> go "MVar" e callStack)
+        , Handler (\ (e :: BlockedIndefinitelyOnSTM) -> go "STM" e callStack)
+        ]
   where
-	go ty e cs = do
-		liftIO $ do
-			hPutStrLn stderr $ 
-				ty ++ " deadlock detected " ++ prettyCallStack cs
-			hFlush stderr
-		throwM e
+        go ty e cs = do
+                liftIO $ do
+                        hPutStrLn stderr $ 
+                                ty ++ " deadlock detected " ++ prettyCallStack cs
+                        hFlush stderr
+                throwM e
 #else
 -- No HasCallStack constraint.
 debugLocks :: (MonadCatch m, MonadIO m) => m a -> m a

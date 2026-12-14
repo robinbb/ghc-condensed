@@ -60,29 +60,29 @@ rrAtom :: Parser Char ParseRegexp
 rrAtom =
      lit '\\' ..+ lit '(' ..+ rrRegexp +.. lit '\\' +.. lit ')'
  |||
-   ( lit '\\' ..+ butC "|()"	<<< lit
- ||| lit '.'			<<< const anyC
- ||| butC "\\.$"		<<< lit
- ||| lit '$' `followedBy` anyC	<<< lit
+   ( lit '\\' ..+ butC "|()"    <<< lit
+ ||| lit '.'                    <<< const anyC
+ ||| butC "\\.$"                <<< lit
+ ||| lit '$' `followedBy` anyC  <<< lit
    ) <<< (<<< unitL)
 
 rrExtAtom :: Parser Char ParseRegexp
 rrExtAtom =
      rrAtom +.+ opt (lit '*' <<< const star
-		|||  lit '+' <<< const plus
-		|||  lit '?' <<< const opt)
-	<<< helper
+                |||  lit '+' <<< const plus
+                |||  lit '?' <<< const opt)
+        <<< helper
      where
        helper (ea, []) = ea
        helper (ea, [f]) = f ea <<< concat
 
 rrFactor :: Parser Char ParseRegexp
 rrFactor =
-     plus rrExtAtom	<<< foldr (\ p1 p2 -> p1 +.+ p2 <<* (++)) (succeed "")
+     plus rrExtAtom     <<< foldr (\ p1 p2 -> p1 +.+ p2 <<* (++)) (succeed "")
 
 rrRegexp =
      rrFactor +.+ star (lit '\\' ..+ lit '|' ..+ rrFactor) +.+ opt (lit '$')
-	<<< helper
+        <<< helper
      where
        helper (ef, (efs, [])) = foldl (|||) ef efs +.. star anyC
        helper (ef, (efs, _ )) = foldl (|||) ef efs +.. noC
@@ -91,10 +91,10 @@ regexp0 :: Parser Char (Parser Char String)
 regexp0 =
      lit '^' ..+ rrRegexp
  ||| rrRegexp
-	 <<< (\p -> let p' = p ||| anyC ..+ p' in p')
+         <<< (\p -> let p' = p ||| anyC ..+ p' in p')
 
 stringMatch :: String -> String -> Bool
 stringMatch re subject = wellformed && not (null (filter (null . snd) (match subject)))
     where matches      = regexp0 re
-	  wellformed   = not (null matches) && null rest
-	  (match,rest) = head matches
+          wellformed   = not (null matches) && null rest
+          (match,rest) = head matches

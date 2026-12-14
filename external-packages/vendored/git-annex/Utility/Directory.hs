@@ -7,7 +7,6 @@
 
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.Directory where
 
@@ -41,7 +40,7 @@ dirCruft = [literalOsPath ".", literalOsPath ".."]
  - Unlike getDirectoryContents, paths are not relative to the directory. -}
 dirContents :: OsPath -> IO [OsPath]
 dirContents d = map (d </>) . filter (`notElem` dirCruft)
-	<$> getDirectoryContents d
+        <$> getDirectoryContents d
 
 {- Gets files in a directory, and then its subdirectories, recursively,
  - and lazily.
@@ -59,42 +58,42 @@ dirContentsRecursive = dirContentsRecursiveSkipping (const False) True
 {- Skips directories whose basenames match the skipdir. -}
 dirContentsRecursiveSkipping :: (OsPath -> Bool) -> Bool -> OsPath -> IO [OsPath]
 dirContentsRecursiveSkipping skipdir followsubdirsymlinks topdir
-	| skipdir (takeFileName topdir) = return []
-	| otherwise = do
-		-- Get the contents of the top directory outside of
-		-- unsafeInterleaveIO, which allows throwing exceptions if
-		-- it cannot be accessed.
-		(files, dirs) <- collect [] []
-			=<< dirContents topdir
-		files' <- go dirs
-		return (files ++ files')
+        | skipdir (takeFileName topdir) = return []
+        | otherwise = do
+                -- Get the contents of the top directory outside of
+                -- unsafeInterleaveIO, which allows throwing exceptions if
+                -- it cannot be accessed.
+                (files, dirs) <- collect [] []
+                        =<< dirContents topdir
+                files' <- go dirs
+                return (files ++ files')
   where
-	go [] = return []
-	go (dir:dirs)
-		| skipdir (takeFileName dir) = go dirs
-		| otherwise = unsafeInterleaveIO $ do
-			(files, dirs') <- collect [] []
-				=<< catchDefaultIO [] (dirContents dir)
-			files' <- go (dirs' ++ dirs)
-			return (files ++ files')
-	
-	collect :: [OsPath] -> [OsPath] -> [OsPath] -> IO ([OsPath], [OsPath])
-	collect files dirs' [] = return (reverse files, reverse dirs')
-	collect files dirs' (entry:entries)
-		| entry `elem` dirCruft = collect files dirs' entries
-		| otherwise = do
-			let skip = collect (entry:files) dirs' entries
-			let recurse = collect files (entry:dirs') entries
-			ms <- catchMaybeIO $ R.getSymbolicLinkStatus (fromOsPath entry)
-			case ms of
-				(Just s) 
-					| isDirectory s -> recurse
-					| isSymbolicLink s && followsubdirsymlinks ->
-						ifM (doesDirectoryExist entry)
-							( recurse
-							, skip
-							)
-				_ -> skip
+        go [] = return []
+        go (dir:dirs)
+                | skipdir (takeFileName dir) = go dirs
+                | otherwise = unsafeInterleaveIO $ do
+                        (files, dirs') <- collect [] []
+                                =<< catchDefaultIO [] (dirContents dir)
+                        files' <- go (dirs' ++ dirs)
+                        return (files ++ files')
+        
+        collect :: [OsPath] -> [OsPath] -> [OsPath] -> IO ([OsPath], [OsPath])
+        collect files dirs' [] = return (reverse files, reverse dirs')
+        collect files dirs' (entry:entries)
+                | entry `elem` dirCruft = collect files dirs' entries
+                | otherwise = do
+                        let skip = collect (entry:files) dirs' entries
+                        let recurse = collect files (entry:dirs') entries
+                        ms <- catchMaybeIO $ R.getSymbolicLinkStatus (fromOsPath entry)
+                        case ms of
+                                (Just s) 
+                                        | isDirectory s -> recurse
+                                        | isSymbolicLink s && followsubdirsymlinks ->
+                                                ifM (doesDirectoryExist entry)
+                                                        ( recurse
+                                                        , skip
+                                                        )
+                                _ -> skip
 
 {- Gets the directory tree from a point, recursively and lazily,
  - with leaf directories **first**, skipping any whose basenames
@@ -107,26 +106,26 @@ dirContentsRecursiveSkipping skipdir followsubdirsymlinks topdir
  -}
 dirTreeRecursiveSkipping :: (OsPath -> Bool) -> OsPath -> IO [OsPath]
 dirTreeRecursiveSkipping skipdir topdir
-	| skipdir (takeFileName topdir) = return []
-	| otherwise = do
-		subdirs <- filterM isdir =<< dirContents topdir
-		go [] subdirs
+        | skipdir (takeFileName topdir) = return []
+        | otherwise = do
+                subdirs <- filterM isdir =<< dirContents topdir
+                go [] subdirs
   where
-	go c [] = return c
-	go c (dir:dirs)
-		| skipdir (takeFileName dir) = go c dirs
-		| otherwise = unsafeInterleaveIO $ do
-			subdirs <- go []
-				=<< filterM isdir
-				=<< catchDefaultIO [] (dirContents dir)
-			go (subdirs++dir:c) dirs
-	isdir p = isDirectory <$> R.getSymbolicLinkStatus (fromOsPath p)
+        go c [] = return c
+        go c (dir:dirs)
+                | skipdir (takeFileName dir) = go c dirs
+                | otherwise = unsafeInterleaveIO $ do
+                        subdirs <- go []
+                                =<< filterM isdir
+                                =<< catchDefaultIO [] (dirContents dir)
+                        go (subdirs++dir:c) dirs
+        isdir p = isDirectory <$> R.getSymbolicLinkStatus (fromOsPath p)
 
 {- When the action fails due to the directory not existing, returns []. -}
 emptyWhenDoesNotExist :: IO [a] -> IO [a]
 emptyWhenDoesNotExist a = tryWhenExists a >>= return . \case
-	Just v -> v
-	Nothing -> []
+        Just v -> v
+        Nothing -> []
 
 {- Use with an action that removes something, which may or may not exist.
  -

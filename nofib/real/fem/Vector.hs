@@ -131,9 +131,9 @@ vecprod v1 v2 =
   n = boundvec v1
 
 displayvec v =
-	"< " ++
-	concat ([(showrj 8 (vecsub v i) ) | i<- [1..n] ] ) ++
-	">\n"
-	where
-	n = boundvec v
+        "< " ++
+        concat ([(showrj 8 (vecsub v i) ) | i<- [1..n] ] ) ++
+        ">\n"
+        where
+        n = boundvec v
 

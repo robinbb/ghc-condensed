@@ -14,6 +14,6 @@ import Command.Sync hiding (cmd)
 
 cmd :: Command
 cmd = withAnnexOptions [jobsOption, backendOption] $
-	command "pull" SectionCommon 
-		"pull content from remotes"
-		(paramRepeating paramRemote) (seek <--< optParser PullMode)
+        command "pull" SectionCommon 
+                "pull content from remotes"
+                (paramRepeating paramRemote) (seek <--< optParser PullMode)

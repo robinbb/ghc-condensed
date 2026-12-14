@@ -6,15 +6,14 @@
  -}
 
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.Env (
-	getEnv,
-	getEnvDefault,
-	getEnvironment,
-	addEntry,
-	addEntries,
-	delEntry,
+        getEnv,
+        getEnvDefault,
+        getEnvironment,
+        addEntry,
+        addEntries,
+        delEntry,
 ) where
 
 import Data.List (foldr, map, reverse)
@@ -71,5 +70,5 @@ addEntries = foldr (.) id . map (uncurry addEntry) . reverse
 delEntry :: Eq k => k -> [(k, v)] -> [(k, v)]
 delEntry _ []   = []
 delEntry k (x@(k1,_) : rest)
-	| k == k1 = rest
-	| otherwise = ( x : ) $! delEntry k rest
+        | k == k1 = rest
+        | otherwise = ( x : ) $! delEntry k rest

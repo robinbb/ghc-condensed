@@ -32,7 +32,7 @@ The lexer.
 >       = TokenInfo String TokenId
 >       | TokenNum  Int    TokenId
 >       | TokenKW          TokenId
->	| TokenEOF
+>       | TokenEOF
 
 > tokenToId :: Token -> TokenId
 > tokenToId (TokenInfo _ i) = i
@@ -74,11 +74,11 @@ The lexer.
 
 #ifdef DEBUG
 
->       	,Show
+>               ,Show
 
 #endif
 
->		)
+>               )
 
 ToDo: proper text instance here, for use in parser error messages.
 
@@ -93,41 +93,41 @@ ToDo: proper text instance here, for use in parser error messages.
 
 > nextLex :: (Token -> P a) -> Char -> String -> Int -> ParseResult a
 > nextLex cont c = case c of
->  	'\n' 	-> \rest line -> returnToken lexer cont rest (line+1)
->  	'%' 	-> lexPercent cont
->  	':' 	-> lexColon cont
->  	';' 	-> returnToken cont (TokenKW TokSemiColon)
+>       '\n'    -> \rest line -> returnToken lexer cont rest (line+1)
+>       '%'     -> lexPercent cont
+>       ':'     -> lexColon cont
+>       ';'     -> returnToken cont (TokenKW TokSemiColon)
 
->  	'|' 	-> returnToken cont (TokenKW TokBar)
->  	'\''	-> lexChar cont
->  	'"'{-"-}-> lexString cont
->  	'{' 	-> lexCode cont
->  	c 	
->	  | isSpace c -> runP (lexer cont)
->	  |  c >= 'a' && c <= 'z'
->	     || c >= 'A' && c <= 'Z' -> lexId cont c
+>       '|'     -> returnToken cont (TokenKW TokBar)
+>       '\''    -> lexChar cont
+>       '"'{-"-}-> lexString cont
+>       '{'     -> lexCode cont
+>       c       
+>         | isSpace c -> runP (lexer cont)
+>         |  c >= 'a' && c <= 'z'
+>            || c >= 'A' && c <= 'Z' -> lexId cont c
 >         | isDigit c -> lexNum cont c
->	c       -> lexError ("lexical error before `" ++ c : "'")
+>       c       -> lexError ("lexical error before `" ++ c : "'")
 
 Percents come in two forms, in pairs, or
 followed by a special identifier.
 
 > lexPercent cont s = case s of
-> 	'%':rest -> returnToken cont (TokenKW TokDoublePercent) rest
-> 	't':'o':'k':'e':'n':'t':'y':'p':'e':rest ->
->		returnToken cont (TokenKW TokSpecId_TokenType) rest
-> 	't':'o':'k':'e':'n':rest ->
-> 		returnToken cont (TokenKW TokSpecId_Token) rest
-> 	'n':'a':'m':'e':rest ->
-> 		returnToken cont (TokenKW TokSpecId_Name) rest
-> 	'p':'a':'r':'t':'i':'a':'l':rest ->
-> 		returnToken cont (TokenKW TokSpecId_Partial) rest
-> 	'i':'m':'p':'o':'r':'t':'e':'d':'i':'d':'e':'n':'t':'i':'t':'y':rest ->
-> 		returnToken cont (TokenKW TokSpecId_ImportedIdentity) rest
-> 	'm':'o':'n':'a':'d':rest ->
-> 		returnToken cont (TokenKW TokSpecId_Monad) rest
-> 	'l':'e':'x':'e':'r':rest ->
-> 		returnToken cont (TokenKW TokSpecId_Lexer) rest
+>       '%':rest -> returnToken cont (TokenKW TokDoublePercent) rest
+>       't':'o':'k':'e':'n':'t':'y':'p':'e':rest ->
+>               returnToken cont (TokenKW TokSpecId_TokenType) rest
+>       't':'o':'k':'e':'n':rest ->
+>               returnToken cont (TokenKW TokSpecId_Token) rest
+>       'n':'a':'m':'e':rest ->
+>               returnToken cont (TokenKW TokSpecId_Name) rest
+>       'p':'a':'r':'t':'i':'a':'l':rest ->
+>               returnToken cont (TokenKW TokSpecId_Partial) rest
+>       'i':'m':'p':'o':'r':'t':'e':'d':'i':'d':'e':'n':'t':'i':'t':'y':rest ->
+>               returnToken cont (TokenKW TokSpecId_ImportedIdentity) rest
+>       'm':'o':'n':'a':'d':rest ->
+>               returnToken cont (TokenKW TokSpecId_Monad) rest
+>       'l':'e':'x':'e':'r':rest ->
+>               returnToken cont (TokenKW TokSpecId_Lexer) rest
 >       'n':'o':'n':'a':'s':'s':'o':'c':rest ->
 >               returnToken cont (TokenKW TokSpecId_Nonassoc) rest
 >       'l':'e':'f':'t':rest ->
@@ -144,20 +144,20 @@ followed by a special identifier.
 >               returnToken cont (TokenKW TokSpecId_Attributetype) rest
 >       'a':'t':'t':'r':'i':'b':'u':'t':'e':rest ->
 >               returnToken cont (TokenKW TokSpecId_Attribute) rest
->	_ -> lexError ("unrecognised directive: %" ++
->				takeWhile (not . isSpace) s) s
+>       _ -> lexError ("unrecognised directive: %" ++
+>                               takeWhile (not . isSpace) s) s
 
 > lexColon cont (':':rest) = returnToken cont (TokenKW TokDoubleColon) rest
 > lexColon cont rest       = returnToken cont (TokenKW TokColon) rest
 
 > lexId cont c rest =
->	readId rest (\ id rest' -> returnToken cont (TokenInfo (c:id) TokId) rest')
+>       readId rest (\ id rest' -> returnToken cont (TokenInfo (c:id) TokId) rest')
 
 > lexChar cont rest = lexReadChar rest
->	(\ id -> returnToken cont (TokenInfo ("'" ++ id ++ "'") TokId))
+>       (\ id -> returnToken cont (TokenInfo ("'" ++ id ++ "'") TokId))
 
 > lexString cont rest = lexReadString rest
->	(\ id -> returnToken cont (TokenInfo ("\"" ++ id ++ "\"") TokId))
+>       (\ id -> returnToken cont (TokenInfo ("\"" ++ id ++ "\"") TokId))
 
 > lexCode cont rest = lexReadCode rest 0 "" cont
 
@@ -173,26 +173,26 @@ This has to match for @}@ that are {\em not} in strings.  The code
 here is a bit tricky, but should work in most cases.
 
 > lexReadCode s n c = case s of
->	'\n':r -> \cont l ->  lexReadCode r n ('\n':c) cont (l+1)
+>       '\n':r -> \cont l ->  lexReadCode r n ('\n':c) cont (l+1)
 >
-> 	'{' :r -> lexReadCode r (n+1) ('{':c)
+>       '{' :r -> lexReadCode r (n+1) ('{':c)
 >
-> 	'}' :r
->		| n == 0    -> \cont -> returnToken cont (TokenInfo (
->				cleanupCode (reverse c)) TokCodeQuote) r
->		| otherwise -> lexReadCode r (n-1) ('}':c)
+>       '}' :r
+>               | n == 0    -> \cont -> returnToken cont (TokenInfo (
+>                               cleanupCode (reverse c)) TokCodeQuote) r
+>               | otherwise -> lexReadCode r (n-1) ('}':c)
 >
-> 	'"'{-"-}:r -> lexReadString r (\ str r' ->
->         	      lexReadCode r' n ('"' : (reverse str) ++ '"' : c))
+>       '"'{-"-}:r -> lexReadString r (\ str r' ->
+>                     lexReadCode r' n ('"' : (reverse str) ++ '"' : c))
 >
-> 	a: '\'':r | isAlphaNum a -> lexReadCode r n ('\'':a:c)
+>       a: '\'':r | isAlphaNum a -> lexReadCode r n ('\'':a:c)
 >
-> 	'\'' :r	-> lexReadChar r (\ str r' ->
->         	   lexReadCode r' n ('\'' : (reverse str) ++ '\'' : c))
+>       '\'' :r -> lexReadChar r (\ str r' ->
+>                  lexReadCode r' n ('\'' : (reverse str) ++ '\'' : c))
 >
-> 	ch:r -> lexReadCode r n (ch:c)
+>       ch:r -> lexReadCode r n (ch:c)
 >
-> 	[] -> \_ -> lexError "No closing '}' in code segment" []
+>       [] -> \_ -> lexError "No closing '}' in code segment" []
 
 ----------------------------------------------------------------------------
 Utilities that read the rest of a token.
@@ -206,10 +206,10 @@ Utilities that read the rest of a token.
 
 > isIdPart :: Char -> Bool
 > isIdPart c =
->	   c >= 'a' && c <= 'z'
->	|| c >= 'A' && c <= 'Z'
->	|| c >= '0' && c <= '9'
->	|| c == '_'
+>          c >= 'a' && c <= 'z'
+>       || c >= 'A' && c <= 'Z'
+>       || c >= '0' && c <= '9'
+>       || c == '_'
 
 > lexReadChar :: String -> (String -> String -> a) -> a
 > lexReadChar ('\'':r)      fn = fn "" r
@@ -229,9 +229,9 @@ Utilities that read the rest of a token.
 
 > lexNestedComment l cont r =
 >   case r of
->	'-':'}':r -> cont r
->	'{':'-':r -> \line -> lexNestedComment line
->			(\r -> lexNestedComment l cont r) r line
->	'\n':r    -> \line -> lexNestedComment l cont r (line+1)
->	_:r       -> lexNestedComment l cont r
->	""	  -> \_ -> lexError "unterminated comment" r l
+>       '-':'}':r -> cont r
+>       '{':'-':r -> \line -> lexNestedComment line
+>                       (\r -> lexNestedComment l cont r) r line
+>       '\n':r    -> \line -> lexNestedComment l cont r (line+1)
+>       _:r       -> lexNestedComment l cont r
+>       ""        -> \_ -> lexError "unterminated comment" r l

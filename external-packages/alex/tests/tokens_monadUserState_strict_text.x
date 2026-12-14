@@ -10,15 +10,15 @@ import System.Exit
 %wrapper "monadUserState-strict-text"
 %encoding "iso-8859-1"
 
-$digit = 0-9			-- digits
-$alpha = [a-zA-Z]		-- alphabetic characters
+$digit = 0-9                    -- digits
+$alpha = [a-zA-Z]               -- alphabetic characters
 
 tokens :-
 
-  $white+				;
-  "--".*				;
-  let					{ tok (\p _ -> Let p) }
-  in					{ tok (\p _ -> In p) }
+  $white+                               ;
+  "--".*                                ;
+  let                                   { tok (\p _ -> Let p) }
+  in                                    { tok (\p _ -> In p) }
   $digit+                               { tok (\p s -> Int p (read (Data.Text.unpack s))) }
   [\=\+\-\*\/\(\)]                      { tok (\p s -> Sym p ((maybe (error "head: empty list") NE.head . NE.nonEmpty) (Data.Text.unpack s))) }
   $alpha [$alpha $digit \_ \']*         { tok (\p s -> Var p (Data.Text.unpack s)) }
@@ -31,11 +31,11 @@ tok f (p,_,_,input) len = return (f p (Data.Text.take (fromIntegral len) input))
 
 -- The token type:
 data Token =
-	Let AlexPosn		|
-	In  AlexPosn		|
-	Sym AlexPosn Char	|
+        Let AlexPosn            |
+        In  AlexPosn            |
+        Sym AlexPosn Char       |
     Var AlexPosn String     |
-	Int AlexPosn Int	|
+        Int AlexPosn Int        |
         Err AlexPosn            |
         EOF
         deriving (Eq,Show)
@@ -43,7 +43,7 @@ data Token =
 alexEOF = return EOF
 
 main = if test1 /= result1 then do print test1; exitFailure
-			   else exitWith ExitSuccess
+                           else exitWith ExitSuccess
 
 type AlexUserState = ()
 alexInitUserState = ()
@@ -52,7 +52,7 @@ scanner str = runAlex str $ do
   let loop = do tk <- alexMonadScan
                 if tk == EOF
                         then return [tk]
-			else do toks <- loop
+                        else do toks <- loop
                                 return (tk:toks)
   loop
 

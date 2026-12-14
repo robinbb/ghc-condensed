@@ -38,23 +38,23 @@ newChangePool :: IO ChangePool
 newChangePool = atomically newTList
 
 data Change
-	= Change 
-		{ changeTime :: UTCTime
-		, _changeFile :: OsPath
-		, changeInfo :: ChangeInfo
-		}
-	| PendingAddChange
-		{ changeTime ::UTCTime
-		, _changeFile :: OsPath
-		}
-	| InProcessAddChange
-		{ changeTime ::UTCTime
-		, lockedDown :: LockedDown
-		}
-	deriving (Show)
+        = Change 
+                { changeTime :: UTCTime
+                , _changeFile :: OsPath
+                , changeInfo :: ChangeInfo
+                }
+        | PendingAddChange
+                { changeTime ::UTCTime
+                , _changeFile :: OsPath
+                }
+        | InProcessAddChange
+                { changeTime ::UTCTime
+                , lockedDown :: LockedDown
+                }
+        deriving (Show)
 
 data ChangeInfo = AddKeyChange Key | AddFileChange | LinkChange (Maybe Key) | RmChange
-	deriving (Show, Eq, Ord)
+        deriving (Show, Eq, Ord)
 
 changeInfoKey :: ChangeInfo -> Maybe Key
 changeInfoKey (AddKeyChange k) = Just k
@@ -76,15 +76,15 @@ isInProcessAddChange _ = False
 
 retryChange :: Change -> Change
 retryChange c@(InProcessAddChange time _) =
-	PendingAddChange time $ changeFile c
+        PendingAddChange time $ changeFile c
 retryChange c = c
 
 finishedChange :: Change -> Key -> Change
 finishedChange c@(InProcessAddChange {}) k = Change
-	{ changeTime = changeTime c
-	, _changeFile = changeFile c
-	, changeInfo = AddKeyChange k
-	}
+        { changeTime = changeTime c
+        , _changeFile = changeFile c
+        , changeInfo = AddKeyChange k
+        }
 finishedChange c _ = c
 
 {- Combine PendingAddChanges that are for the same file.
@@ -94,14 +94,14 @@ simplifyChanges :: [Change] -> [Change]
 simplifyChanges [c] = [c]
 simplifyChanges cl = go cl S.empty []
   where
- 	go [] _ l = reverse l
-	go (c:cs) seen l
-		| isPendingAddChange c =
-			if S.member f seen 
-				then go cs seen l
-				else 
-					let !seen' = S.insert f seen
-					in go cs seen' (c:l)
-		| otherwise = go cs seen (c:l)
-	  where
-		f = changeFile c
+        go [] _ l = reverse l
+        go (c:cs) seen l
+                | isPendingAddChange c =
+                        if S.member f seen 
+                                then go cs seen l
+                                else 
+                                        let !seen' = S.insert f seen
+                                        in go cs seen' (c:l)
+                | otherwise = go cs seen (c:l)
+          where
+                f = changeFile c

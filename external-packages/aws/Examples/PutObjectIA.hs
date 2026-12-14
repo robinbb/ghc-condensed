@@ -36,12 +36,12 @@ main = do
     let body = RequestBodyStream (fromInteger size) streamer
     rsp <- Aws.pureAws cfg s3cfg mgr $
         (S3.putObject "joeyh-test-item" (T.pack file) body)
-		{ S3.poMetadata =
-			[ ("mediatype", "texts")
-			, ("meta-description", "test Internet Archive item made via haskell aws library")
-			]
-		-- Automatically creates bucket on IA if it does not exist,
-		-- and uses the above metadata as the bucket's metadata.
-		, S3.poAutoMakeBucket = True
-		}
+                { S3.poMetadata =
+                        [ ("mediatype", "texts")
+                        , ("meta-description", "test Internet Archive item made via haskell aws library")
+                        ]
+                -- Automatically creates bucket on IA if it does not exist,
+                -- and uses the above metadata as the bucket's metadata.
+                , S3.poAutoMakeBucket = True
+                }
     liftIO $ print rsp

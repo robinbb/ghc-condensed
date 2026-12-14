@@ -41,34 +41,34 @@ newtype BatchKeys = BatchKeys Bool
 
 parseBatchOption :: Bool -> Parser BatchMode
 parseBatchOption supportbatchkeysoption = go 
-	<$> switch
-		( long "batch"
-		<> help batchhelp
-		)
-	<*> batchkeysswitch
-	<*> flag BatchLine BatchNull
-		( short 'z'
-		<> help "null delimited batch input"
-		)
+        <$> switch
+                ( long "batch"
+                <> help batchhelp
+                )
+        <*> batchkeysswitch
+        <*> flag BatchLine BatchNull
+                ( short 'z'
+                <> help "null delimited batch input"
+                )
   where
-	go True False batchseparator = 
-		Batch (BatchFormat batchseparator (BatchKeys False))
-	go _ True batchseparator = 
-		Batch (BatchFormat batchseparator (BatchKeys True))
-	go _ _ _ = NoBatch
+        go True False batchseparator = 
+                Batch (BatchFormat batchseparator (BatchKeys False))
+        go _ True batchseparator = 
+                Batch (BatchFormat batchseparator (BatchKeys True))
+        go _ _ _ = NoBatch
 
-	batchhelp = "enable batch mode" ++
-		if supportbatchkeysoption
-			then ", with files input"
-			else ""
-	batchkeyshelp = "enable batch mode, with keys input"
+        batchhelp = "enable batch mode" ++
+                if supportbatchkeysoption
+                        then ", with files input"
+                        else ""
+        batchkeyshelp = "enable batch mode, with keys input"
 
-	batchkeysswitch
-		| supportbatchkeysoption = switch
-			( long "batch-keys"
-			<> help batchkeyshelp
-			)
-		| otherwise = pure False
+        batchkeysswitch
+                | supportbatchkeysoption = switch
+                        ( long "batch-keys"
+                        <> help batchkeyshelp
+                        )
+                | otherwise = pure False
 
 -- A batchable command can run in batch mode, or not.
 -- In batch mode, one line at a time is read, parsed, and a reply output to
@@ -79,20 +79,20 @@ parseBatchOption supportbatchkeysoption = go
 batchable :: (opts -> SeekInput -> String -> Annex Bool) -> Parser opts -> CmdParamsDesc -> CommandParser
 batchable handler parser paramdesc = batchseeker <$> batchparser
   where
-	batchparser = (,,)
-		<$> parser
-		<*> parseBatchOption False
-		<*> cmdParams paramdesc
-	
-	batchseeker (opts, NoBatch, params) =
-		mapM_ (\p -> go NoBatch opts (SeekInput [p], p)) params
-	batchseeker (opts, batchmode@(Batch fmt), params) = 
-		batchOnly Nothing params $
-			batchInput fmt (pure . Right) (go batchmode opts)
+        batchparser = (,,)
+                <$> parser
+                <*> parseBatchOption False
+                <*> cmdParams paramdesc
+        
+        batchseeker (opts, NoBatch, params) =
+                mapM_ (\p -> go NoBatch opts (SeekInput [p], p)) params
+        batchseeker (opts, batchmode@(Batch fmt), params) = 
+                batchOnly Nothing params $
+                        batchInput fmt (pure . Right) (go batchmode opts)
 
-	go batchmode opts (si, p) =
-		unlessM (handler opts si p) $
-			batchBadInput batchmode
+        go batchmode opts (si, p) =
+                unlessM (handler opts si p) $
+                        batchBadInput batchmode
 
 -- bad input is indicated by an empty line in batch mode. In non batch
 -- mode, exit on bad input.
@@ -110,40 +110,40 @@ batchBadInput _ = liftIO $ putStrLn ""
 batchInput :: BatchFormat -> (String -> Annex (Either String v)) -> ((SeekInput, v) -> Annex ()) -> Annex ()
 batchInput fmt parser a = go =<< batchLines fmt
   where
-	go [] = return ()
-	go (l:rest) = do
-		either parseerr (\v -> a (SeekInput [l], v)) =<< parser l
-		go rest
-	parseerr s = giveup $ "Batch input parse failure: " ++ s
+        go [] = return ()
+        go (l:rest) = do
+                either parseerr (\v -> a (SeekInput [l], v)) =<< parser l
+                go rest
+        parseerr s = giveup $ "Batch input parse failure: " ++ s
 
 batchLines :: BatchFormat -> Annex [String]
 batchLines (BatchFormat sep _) = do
-	checkBatchConcurrency
-	enableInteractiveBranchAccess
-	liftIO $ splitter <$> getContents
+        checkBatchConcurrency
+        enableInteractiveBranchAccess
+        liftIO $ splitter <$> getContents
   where
-	splitter = case sep of
-		BatchLine -> lines
-		BatchNull -> elimemptyend . splitc '\0'
+        splitter = case sep of
+                BatchLine -> lines
+                BatchNull -> elimemptyend . splitc '\0'
 
-	-- When there is a trailing null on the input, eliminate the empty
-	-- string that splitc generates. Other empty strings elsewhere in
-	-- the list are preserved. This is the same effect as how `lines`
-	-- handles a trailing newline.
-	elimemptyend [] = []
-	elimemptyend (x:[])
-		| null x = []
-		| otherwise = [x]
-	elimemptyend (x:rest) = x : elimemptyend rest
+        -- When there is a trailing null on the input, eliminate the empty
+        -- string that splitc generates. Other empty strings elsewhere in
+        -- the list are preserved. This is the same effect as how `lines`
+        -- handles a trailing newline.
+        elimemptyend [] = []
+        elimemptyend (x:[])
+                | null x = []
+                | otherwise = [x]
+        elimemptyend (x:rest) = x : elimemptyend rest
 
 -- When concurrency is enabled at the command line, it is used in batch
 -- mode. But, if it's only set in git config, don't use it, because the
 -- program using batch mode may not expect interleaved output.
 checkBatchConcurrency :: Annex ()
 checkBatchConcurrency = Annex.getState Annex.concurrency >>= \case
-	ConcurrencyCmdLine _ -> noop
-	ConcurrencyGitConfig _ -> 
-		setConcurrency (ConcurrencyGitConfig (Concurrent 1))
+        ConcurrencyCmdLine _ -> noop
+        ConcurrencyGitConfig _ -> 
+                setConcurrency (ConcurrencyGitConfig (Concurrent 1))
 
 batchCommandAction :: CommandStart -> Annex ()
 batchCommandAction = commandAction . batchCommandStart
@@ -154,10 +154,10 @@ batchCommandAction = commandAction . batchCommandStart
 -- any output. This modifies it so in that case, an empty line is printed.
 batchCommandStart :: CommandStart -> CommandStart
 batchCommandStart a = a >>= \case
-	Just v -> return (Just v)
-	Nothing -> do
-		batchBadInput (Batch (BatchFormat BatchLine (BatchKeys False)))
-		return Nothing
+        Just v -> return (Just v)
+        Nothing -> do
+                batchBadInput (Batch (BatchFormat BatchLine (BatchKeys False)))
+                return Nothing
 
 -- Reads lines of batch input and passes the filepaths to a CommandStart
 -- to handle them.
@@ -165,38 +165,38 @@ batchCommandStart a = a >>= \case
 -- File matching options are checked, and non-matching files skipped.
 batchFiles :: BatchFormat -> ((SeekInput, OsPath) -> CommandStart) -> Annex ()
 batchFiles fmt a = batchFilesKeys fmt $ \(si, v) -> 
-	return $ case v of
-		Right f -> [a (si, f)]
-		Left _k -> [return Nothing]
+        return $ case v of
+                Right f -> [a (si, f)]
+                Left _k -> [return Nothing]
 
 batchFilesKeys :: BatchFormat -> ((SeekInput, Either Key OsPath) -> Annex [CommandStart]) -> Annex ()
 batchFilesKeys fmt a = do
-	matcher <- getMatcher
-	go $ \si v -> case v of
-		Right f -> 
-			ifM (matcher $ MatchingFile $ FileInfo f f Nothing)
-				( a (si, Right f)
-				, return [return Nothing]
-				)
-		Left k -> a (si, Left k)
+        matcher <- getMatcher
+        go $ \si v -> case v of
+                Right f -> 
+                        ifM (matcher $ MatchingFile $ FileInfo f f Nothing)
+                                ( a (si, Right f)
+                                , return [return Nothing]
+                                )
+                Left k -> a (si, Left k)
   where
-	go a' = batchInput fmt parser $ \v ->
-		mapM_ batchCommandAction =<< uncurry a' v
-	parser = case fmt of
-		-- Absolute filepaths are converted to relative,
-		-- because in non-batch mode, that is done when
-		-- CmdLine.Seek uses git ls-files.
-		BatchFormat _ (BatchKeys False) -> 
-			Right . Right
-				<$$> liftIO . relPathCwdToFile . toOsPath
-		BatchFormat _ (BatchKeys True) -> \i ->
-			pure $ case deserializeKey i of
-				Just k -> Right (Left k)
-				Nothing -> Left "not a valid key"
+        go a' = batchInput fmt parser $ \v ->
+                mapM_ batchCommandAction =<< uncurry a' v
+        parser = case fmt of
+                -- Absolute filepaths are converted to relative,
+                -- because in non-batch mode, that is done when
+                -- CmdLine.Seek uses git ls-files.
+                BatchFormat _ (BatchKeys False) -> 
+                        Right . Right
+                                <$$> liftIO . relPathCwdToFile . toOsPath
+                BatchFormat _ (BatchKeys True) -> \i ->
+                        pure $ case deserializeKey i of
+                                Just k -> Right (Left k)
+                                Nothing -> Left "not a valid key"
 
 batchAnnexedFiles :: BatchFormat -> AnnexedFileSeeker -> Annex ()
 batchAnnexedFiles fmt seeker = 
-	batchAnnexed' fmt seeker (const (return [return Nothing]))
+        batchAnnexed' fmt seeker (const (return [return Nothing]))
 
 -- Reads lines of batch input and passes filepaths to the AnnexedFileSeeker
 -- to handle them. Or, with --batch-keys, passes keys to the keyaction.
@@ -204,38 +204,38 @@ batchAnnexedFiles fmt seeker =
 -- Matching options are checked, and non-matching items skipped.
 batchAnnexed :: BatchFormat -> AnnexedFileSeeker -> ((SeekInput, Key, ActionItem) -> CommandStart) -> Annex ()
 batchAnnexed fmt seeker keyaction =
-	batchAnnexed' fmt seeker $ \v -> return [keyaction v]
+        batchAnnexed' fmt seeker $ \v -> return [keyaction v]
 
 batchAnnexed' :: BatchFormat -> AnnexedFileSeeker -> ((SeekInput, Key, ActionItem) -> Annex [CommandStart]) -> Annex ()
 batchAnnexed' fmt seeker keyaction = do
-	matcher <- getMatcher
-	batchFilesKeys fmt $ \(si, v) ->
-		case v of
-			Right f -> lookupKeyStaged f >>= \case
-				Nothing -> return [return Nothing]
-				Just k -> checkpresent k $
-					startAction seeker Nothing si f k
-			Left k -> ifM (matcher (MatchingInfo (mkinfo k)))
-				( checkpresent k $
-					keyaction (si, k, mkActionItem k)
-				, return [return Nothing])
+        matcher <- getMatcher
+        batchFilesKeys fmt $ \(si, v) ->
+                case v of
+                        Right f -> lookupKeyStaged f >>= \case
+                                Nothing -> return [return Nothing]
+                                Just k -> checkpresent k $
+                                        startAction seeker Nothing si f k
+                        Left k -> ifM (matcher (MatchingInfo (mkinfo k)))
+                                ( checkpresent k $
+                                        keyaction (si, k, mkActionItem k)
+                                , return [return Nothing])
   where
-	checkpresent k cont = case checkContentPresent seeker of
-		Just v -> do
-			present <- inAnnex k
-			if present == v
-				then cont
-				else return [return Nothing]
-		Nothing -> cont
-	
-	mkinfo k = ProvidedInfo
-		{ providedFilePath = Nothing
-		, providedKey = Just k
-		, providedFileSize = Nothing
-		, providedMimeType = Nothing
-		, providedMimeEncoding = Nothing
-		, providedLinkType = Nothing
-		}
+        checkpresent k cont = case checkContentPresent seeker of
+                Just v -> do
+                        present <- inAnnex k
+                        if present == v
+                                then cont
+                                else return [return Nothing]
+                Nothing -> cont
+        
+        mkinfo k = ProvidedInfo
+                { providedFilePath = Nothing
+                , providedKey = Just k
+                , providedFileSize = Nothing
+                , providedMimeType = Nothing
+                , providedMimeEncoding = Nothing
+                , providedLinkType = Nothing
+                }
 
 batchOnly :: Maybe KeyOptions -> CmdParams -> Annex () -> Annex ()
 batchOnly Nothing [] a = a

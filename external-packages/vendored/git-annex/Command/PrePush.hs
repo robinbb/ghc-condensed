@@ -17,16 +17,16 @@ import Logs.VerifiedRemote
 
 cmd :: Command
 cmd = noCommit $ command "pre-push" SectionPlumbing
-	"run by git pre-push hook"
-	paramPaths
-	(withParams seek)
+        "run by git pre-push hook"
+        paramPaths
+        (withParams seek)
 
 seek :: CmdParams -> CommandSeek
 seek _ = do
-	rs <- map (\r -> (uuid r, gitconfig r, Just (name r))) <$> remoteList
-	m <- Logs.Remote.remoteConfigMap
-	unverifiedRemoteAmelioration rs m >>= \case
-		Nothing -> noop
-		Just amelioration ->
-			maybe noop giveup $
-				preventGitPush amelioration
+        rs <- map (\r -> (uuid r, gitconfig r, Just (name r))) <$> remoteList
+        m <- Logs.Remote.remoteConfigMap
+        unverifiedRemoteAmelioration rs m >>= \case
+                Nothing -> noop
+                Just amelioration ->
+                        maybe noop giveup $
+                                preventGitPush amelioration

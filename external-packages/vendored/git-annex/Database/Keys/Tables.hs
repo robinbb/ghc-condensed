@@ -14,22 +14,22 @@ import Data.Monoid (Monoid(mempty))
 import Text.Show (Show)
 
 data DbTable = AssociatedTable | ContentTable
-	deriving (Eq, Show)
+        deriving (Eq, Show)
 
 data DbTablesChanged = DbTablesChanged
-	{ associatedTable :: Bool
-	, contentTable :: Bool
-	}
-	deriving (Show)
+        { associatedTable :: Bool
+        , contentTable :: Bool
+        }
+        deriving (Show)
 
 instance Semigroup DbTablesChanged where
-	a <> b = DbTablesChanged
-		{ associatedTable = associatedTable a || associatedTable b
-		, contentTable = contentTable a || contentTable b
-		}
+        a <> b = DbTablesChanged
+                { associatedTable = associatedTable a || associatedTable b
+                , contentTable = contentTable a || contentTable b
+                }
 
 instance Monoid DbTablesChanged where
-	mempty = DbTablesChanged False False
+        mempty = DbTablesChanged False False
 
 addDbTable :: DbTablesChanged -> DbTable -> DbTablesChanged
 addDbTable ts AssociatedTable = ts { associatedTable = True }

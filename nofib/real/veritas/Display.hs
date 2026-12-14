@@ -52,27 +52,27 @@ select s (s' : l) = if s==s' then 0 else 1+select s l
 
 
 make_form ty sp win err
-	= [
-	        InComment "         Parse Object",
-		InRadio "Type of Object"
-			(case ty of
-				SOME x -> select x typeL
-				_      -> 0 )
-			typeL ,
-		InComment "",
-		InMultiText "Specification"
-			    ( case sp of
-				SOME x -> x
-				_      -> "" ),
-		InRadio "Display Window"
-			( case win of
-				SOME x -> select x wins
-				_      -> 0 )
-			wins
-	    ] ++
-	    (case err of
-		SOME err' -> [InComment err']
-		_         -> [])
+        = [
+                InComment "         Parse Object",
+                InRadio "Type of Object"
+                        (case ty of
+                                SOME x -> select x typeL
+                                _      -> 0 )
+                        typeL ,
+                InComment "",
+                InMultiText "Specification"
+                            ( case sp of
+                                SOME x -> x
+                                _      -> "" ),
+                InRadio "Display Window"
+                        ( case win of
+                                SOME x -> select x wins
+                                _      -> 0 )
+                        wins
+            ] ++
+            (case err of
+                SOME err' -> [InComment err']
+                _         -> [])
 
 {-
 unerr (Unbound s) = "Unbound symbol " ^ s
@@ -100,55 +100,55 @@ theory_form = [
               ]
 
 
-	
+        
 
 show_goal_cmd tr@(TreeSt t _ gst)
-	= x_display title display ./.
-	  reTurn tr
-	  where
-	  title   = (case obj of
-			ThmSpec _ -> "Thm Goal No: "
+        = x_display title display ./.
+          reTurn tr
+          where
+          title   = (case obj of
+                        ThmSpec _ -> "Thm Goal No: "
                         TrmSpec _ -> "Trm Goal No: "
                         SgnSpec _ -> "Sgn Goal No: "
                         DecSpec _ -> "Dec Goal No: " )
-		     ++ uid
-	  display = unparse_obj sg gst obj
-	  (Tree (Goal _ _ _ uid obj _ sg _) _ _ _ _ ) = t
+                     ++ uid
+          display = unparse_obj sg gst obj
+          (Tree (Goal _ _ _ uid obj _ sg _) _ _ _ _ ) = t
 
 
 
 show_subgoal_cmd :: Int -> (Tree_state GOAL b (c, d, e)) -> Xin
-			-> Xst ( MayBe (Tree_state GOAL b (c, d, e)) f )
+                        -> Xst ( MayBe (Tree_state GOAL b (c, d, e)) f )
 
 show_subgoal_cmd i tr@( TreeSt (Tree _ tl _ _ _) _ gst)
-	= x_display title display ./.
-	  reTurn tr
-	  where
-	  title = ( case obj of
- 			ThmSpec _ -> "Thm Goal No: "
+        = x_display title display ./.
+          reTurn tr
+          where
+          title = ( case obj of
+                        ThmSpec _ -> "Thm Goal No: "
                         TrmSpec _ -> "Trm Goal No: "
                         SgnSpec _ -> "Sgn Goal No: "
                         DecSpec _ -> "Dec Goal No: " )
-	           ++ uid
-	  display = unparse_obj sg gst obj
-	  ( Tree (Goal _ _ _ uid obj _ sg _) _ _ _ _ ) = tl !! i
+                   ++ uid
+          display = unparse_obj sg gst obj
+          ( Tree (Goal _ _ _ uid obj _ sg _) _ _ _ _ ) = tl !! i
 
 
 
 show_theory tr@( TreeSt (Tree g _ _ _ _) _ gst)
-	= x_form True theory_form /./
-	  disp
-	  where
-	  disp ( SOME [(OutRadio "Strcutured")] )
-		= show_theory' tr (unparse_Sgn (error "") (get_attributes gst)) g
+        = x_form True theory_form /./
+          disp
+          where
+          disp ( SOME [(OutRadio "Strcutured")] )
+                = show_theory' tr (unparse_Sgn (error "") (get_attributes gst)) g
           disp ( SOME [(OutRadio "Unstructered")] )
-		= show_theory' tr display_Sgn g
+                = show_theory' tr display_Sgn g
           disp ( SOME [(OutRadio "Just Names")] )
                 = show_theory' tr summary_Sgn g
           disp _ = reTurn tr
 
-	  display_Sgn = error "unimplemented in display"
-	  summary_Sgn = error "unimplemented in display"
+          display_Sgn = error "unimplemented in display"
+          summary_Sgn = error "unimplemented in display"
 
 
 
@@ -156,43 +156,43 @@ show_theory tr@( TreeSt (Tree g _ _ _ _) _ gst)
 
 
 show_theory' tr unparse_fn (Goal _ _ _ uid _ True sg _)
-	= x_display title display ./.
-	  reTurn tr
+        = x_display title display ./.
+          reTurn tr
           where
           title   = "Signature of Node No. " ++ uid
           display = unparse_fn sg
 
 show_theory' tr _ (Goal _ _ _ _ _ False _ _)
-	= x_set_status "Theory not yet defined" ./.
-	  reTurn tr
+        = x_set_status "Theory not yet defined" ./.
+          reTurn tr
 
 
 
 
-		
+                
 show_object tr@( TreeSt (Tree g _ _ _ _) _ gst)
-	= case g of
-              	Goal _ _ _ _ _ True sg _
-	            -> show_obj sg gst' sg att NONE NONE NONE NONE /./
-		       ( \ _ -> reTurn tr )
-		       where
+        = case g of
+                Goal _ _ _ _ _ True sg _
+                    -> show_obj sg gst' sg att NONE NONE NONE NONE /./
+                       ( \ _ -> reTurn tr )
+                       where
 --	               gst' = get_default_ps gst
-	               gst' = gst -- find get_default_ps
-		       att  = get_attributes gst
+                       gst' = gst -- find get_default_ps
+                       att  = get_attributes gst
                 Goal _ _ _ _ _ False _ _
-		    -> x_set_status "Theory not yet defined" ./.
-		       reTurn tr
+                    -> x_set_status "Theory not yet defined" ./.
+                       reTurn tr
 
 
 
 
 show_com t@(Tree (Goal _ _ (SOME com) uid _ _ _ _) _ _ _ _)
-	= x_display ("Comment for Node No: " ++ uid) com ./.	
-	  reTurn t
+        = x_display ("Comment for Node No: " ++ uid) com ./.    
+          reTurn t
 
 show_com t@(Tree (Goal _ _ NONE _ _ _ _ _) _ _ _ _)
-	= x_set_status "No Comment defined"  ./.
-	  reTurn t
+        = x_set_status "No Comment defined"  ./.
+          reTurn t
 
 
 get_comment (Tree (Goal _ _ NONE _ _ _ _ _) _ _ _ _) = ""
@@ -203,53 +203,53 @@ get_comment (Tree (Goal _ _ (SOME s) _ _ _ _ _) _ _ _ _) = s
 
 
 set_comment "" (Tree (Goal a b _ d e f g h) i j k l)
-	= Tree (Goal a b NONE d e f g h) i j k l
+        = Tree (Goal a b NONE d e f g h) i j k l
 
 set_comment c (Tree (Goal a b _ d e f g h) i j k l)
-	= Tree (Goal a b (SOME c) d e f g h) i j k l
+        = Tree (Goal a b (SOME c) d e f g h) i j k l
 
 
 
 
 unparse_obj sg gst (TrmSpec tm)
-	= unparse_trm sg (get_attributes gst) tm
+        = unparse_trm sg (get_attributes gst) tm
 
 unparse_obj sg gst (ThmSpec tm)
-	= unparse_trm sg (get_attributes gst) tm
+        = unparse_trm sg (get_attributes gst) tm
 
 unparse_obj sg gst (DecSpec dc)
-	= unparse_dec sg (get_attributes gst) dc
+        = unparse_dec sg (get_attributes gst) dc
 
 unparse_obj sg gst (SgnSpec isg)
-	= unparse_sgn sg (get_attributes gst) isg
+        = unparse_sgn sg (get_attributes gst) isg
 
 
 
 {- no - valid result (Ok "" ) returned - only possibility of error - deal with this ? -}
 
 show_obj sg ps lt attL ty sp win err
-	= x_form True (make_form ty sp win err) /./
-	  exp
-	  where
-	  exp NONE = reTurn ""
+        = x_form True (make_form ty sp win err) /./
+          exp
+          where
+          exp NONE = reTurn ""
 
-	  exp ( SOME [OutRadio obj_type, OutText obj_spec, OutRadio win] )
-		= display_fn (show_fn obj_spec) ./.
-	  	  reTurn ""
-	          where
-		  display_fn = case win of
-				       "Own"     -> own_win obj_type
-				       "Scratch" -> scratch_win obj_type
-				       _         -> own_win obj_type
-		  show_fn = case obj_type of
-				      "Trm" -> show_Trm sg ps lt attL
+          exp ( SOME [OutRadio obj_type, OutText obj_spec, OutRadio win] )
+                = display_fn (show_fn obj_spec) ./.
+                  reTurn ""
+                  where
+                  display_fn = case win of
+                                       "Own"     -> own_win obj_type
+                                       "Scratch" -> scratch_win obj_type
+                                       _         -> own_win obj_type
+                  show_fn = case obj_type of
+                                      "Trm" -> show_Trm sg ps lt attL
 {-
 				      "Thm" -> show_Thm sg ps lt attL
 				      "Sgn" -> show_Sgn sg ps lt attL
 				      "Dec" -> show_Dec sg ps lt attL
 -}
-				      _     -> show_error
-	  exp _ = error "exp: unexpected argument"
+                                      _     -> show_error
+          exp _ = error "exp: unexpected argument"
 
 --	  exp _ = reTurn ""
 
@@ -293,8 +293,8 @@ redo err whre (SOME [OutRadio obj_type, OutText obj_spec, OutRadio win])
 
 
 show_Trm sg _ _ attL tm_rep
-	= unparse_Trm sg attL
-		(parse_tm (tgL,sg) tm_rep )
+        = unparse_Trm sg attL
+                (parse_tm (tgL,sg) tm_rep )
 --		(parse_typed_Trm tm_rep ps sg)
 
 
@@ -337,40 +337,40 @@ split_line = split '\n'
 
 
 show_comment tr@(TreeSt t _ _)
-	= show_com t                /./
-	  (\ _ -> reTurn tr )
+        = show_com t                /./
+          (\ _ -> reTurn tr )
 
 
 
 edit_comment tr@(TreeSt t tl gst)
-	= x_form True [InComment "Edit Comment", InMultiText "Comment:" com] /./
-	  exp
-	  where
-	  exp (SOME [OutText com'])
-		= reTurn ( TreeSt (set_comment com' t) tl gst )
-	  exp _ = reTurn tr
+        = x_form True [InComment "Edit Comment", InMultiText "Comment:" com] /./
+          exp
+          where
+          exp (SOME [OutText com'])
+                = reTurn ( TreeSt (set_comment com' t) tl gst )
+          exp _ = reTurn tr
 
           com = get_comment t
 
 
 
 show_arguments tr@(TreeSt t _ _)
-	= show_args t      ./.
-	  reTurn tr
+        = show_args t      ./.
+          reTurn tr
 
 
 
 show_args (Tree (Goal (SOME tac) op_args _ uid _ _ _ _) _ _ _ _)
-	= x_display title concat_args
-	  where
-	  concat_args = case op_args of
-		             NONE      -> "NONE"
-		 	     SOME args -> foldr ((++) . (\s->s++ "\n\n")) "" args
-	  title = "Node: " ++ uid ++ "\nTactic: " ++ tac ++ "\nArguments:"
+        = x_display title concat_args
+          where
+          concat_args = case op_args of
+                             NONE      -> "NONE"
+                             SOME args -> foldr ((++) . (\s->s++ "\n\n")) "" args
+          title = "Node: " ++ uid ++ "\nTactic: " ++ tac ++ "\nArguments:"
 
 show_args (Tree (Goal _ _ _ _ _ _ _ _) _ _ _ _)
-	= x_set_status "No tactic applied!"
+        = x_set_status "No tactic applied!"
 
 
 show_tactics t = x_show_tactics ./.
-		 reTurn t
+                 reTurn t

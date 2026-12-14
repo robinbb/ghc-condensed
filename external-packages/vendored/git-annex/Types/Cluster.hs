@@ -8,14 +8,14 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 module Types.Cluster (
-	ClusterUUID,
-	mkClusterUUID,
-	genClusterUUID,
-	fromClusterUUID,
-	isClusterUUID,
-	ClusterNodeUUID(..),
-	Clusters(..),
-	noClusters,
+        ClusterUUID,
+        mkClusterUUID,
+        genClusterUUID,
+        fromClusterUUID,
+        isClusterUUID,
+        ClusterNodeUUID(..),
+        Clusters(..),
+        noClusters,
 ) where
 
 import Data.String (fromString)
@@ -45,20 +45,20 @@ import Data.Char
 -- They are a version 8 UUID with the first octet set to 'a' and the second
 -- to 'c'.
 newtype ClusterUUID = ClusterUUID UUID
-	deriving (Show, Eq, Ord)
+        deriving (Show, Eq, Ord)
 
 -- Smart constructor for a ClusterUUID. Only allows valid cluster UUIDs.
 mkClusterUUID :: UUID -> Maybe ClusterUUID
 mkClusterUUID u
-	| isClusterUUID u = Just (ClusterUUID u)
-	| otherwise = Nothing
+        | isClusterUUID u = Just (ClusterUUID u)
+        | otherwise = Nothing
 
 -- Check if it is a valid cluster UUID.
 isClusterUUID :: UUID -> Bool
 isClusterUUID (UUID b) 
-	| B.take 2 b == "ac" = B.indexMaybe b 14 == Just eight
+        | B.take 2 b == "ac" = B.indexMaybe b 14 == Just eight
   where
-	eight = fromIntegral (ord '8')
+        eight = fromIntegral (ord '8')
 isClusterUUID _ = False
 
 {-# INLINE isClusterUUID #-}
@@ -67,9 +67,9 @@ isClusterUUID _ = False
 -- It is converted to a valid cluster UUID.
 genClusterUUID :: UUID -> Maybe ClusterUUID
 genClusterUUID (UUID b)
-	| B.length b > 14 = Just $ ClusterUUID $ UUID $
-		"ac" <> B.drop 2 (B.take 14 b) <> "8" <> B.drop 15 b
-	| otherwise = Nothing
+        | B.length b > 14 = Just $ ClusterUUID $ UUID $
+                "ac" <> B.drop 2 (B.take 14 b) <> "8" <> B.drop 15 b
+        | otherwise = Nothing
 genClusterUUID NoUUID = Nothing
 
 fromClusterUUID :: ClusterUUID -> UUID
@@ -78,15 +78,15 @@ fromClusterUUID (ClusterUUID u) = u
 -- The UUID of a node in a cluster. The UUID can be either the UUID of a
 -- repository, or of another cluster. 
 newtype ClusterNodeUUID = ClusterNodeUUID { fromClusterNodeUUID :: UUID }
-	deriving (Show, Eq, Ord)
+        deriving (Show, Eq, Ord)
 
 -- The same information is indexed two ways to allow fast lookups in either
 -- direction.
 data Clusters = Clusters
-	{ clusterUUIDs :: M.Map ClusterUUID (S.Set ClusterNodeUUID)
-	, clusterNodeUUIDs :: M.Map ClusterNodeUUID (S.Set ClusterUUID)
-	}
-	deriving (Show)
+        { clusterUUIDs :: M.Map ClusterUUID (S.Set ClusterNodeUUID)
+        , clusterNodeUUIDs :: M.Map ClusterNodeUUID (S.Set ClusterUUID)
+        }
+        deriving (Show)
 
 noClusters :: Clusters
 noClusters = Clusters mempty mempty

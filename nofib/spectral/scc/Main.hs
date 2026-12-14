@@ -19,12 +19,12 @@ main = print (stronglyConnComp edges vertices)
     h = 7
     vertices = [a,b,c,d,f,g,h]
     edges = [(b, a),
-	     (c, b),
-	     (c, d),
-	     (c, h),
-	     (d, c),
-	     (f, a),
-	     (f, g),
-	     (f, h),
-	     (g, f),
-	     (h, g)]
+             (c, b),
+             (c, d),
+             (c, h),
+             (d, c),
+             (f, a),
+             (f, g),
+             (f, h),
+             (g, f),
+             (h, g)]

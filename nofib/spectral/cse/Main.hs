@@ -105,7 +105,7 @@ findCommon  = snd . foldr sim (id,[])
      else
        ((n +=> maybe (error "head: empty list") NE.head (NE.nonEmpty ms)) r, lg)
          where
-	   ms  = [m | (m,s',cs')<-lg, s==s', cs'==rcs]
+           ms  = [m | (m,s',cs')<-lg, s==s', cs'==rcs]
            rcs = map r cs
 
 (+=>) :: Eq a => a -> b -> (a -> b) -> (a -> b)

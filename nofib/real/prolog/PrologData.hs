@@ -72,7 +72,7 @@ addClause (Db rss) r@(Struct a _ :== _)
              where update []            = [(a,[r])]
                    update (h@(n,rs):rss')
                           | n==a        = (n,rs++[r]) : rss'
-		          | n<a         = h : update rss'
+                          | n<a         = h : update rss'
                           | otherwise   = (a,[r]) : h : rss'
 addClause _ _ = error "addClause: unexpected arguments"
 

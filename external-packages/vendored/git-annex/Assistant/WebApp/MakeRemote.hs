@@ -6,8 +6,8 @@
  -}
 
 module Assistant.WebApp.MakeRemote (
-	module Assistant.MakeRemote,
-	module Assistant.WebApp.MakeRemote
+        module Assistant.MakeRemote,
+        module Assistant.WebApp.MakeRemote
 ) where
 
 import Data.Function (($), (.))
@@ -34,15 +34,15 @@ import Utility.Yesod
 setupCloudRemote :: forall a. StandardGroup -> Maybe Cost -> Annex RemoteName -> Handler a
 setupCloudRemote = setupRemote postsetup . Just
   where
-	postsetup :: Remote -> Handler a
-	postsetup = redirect . EditNewCloudRepositoryR . Remote.uuid
+        postsetup :: Remote -> Handler a
+        postsetup = redirect . EditNewCloudRepositoryR . Remote.uuid
 
 setupRemote :: (Remote -> Handler a) -> Maybe StandardGroup -> Maybe Cost -> Annex RemoteName -> Handler a
 setupRemote postsetup mgroup mcost getname = do
-	r <- liftAnnex $ addRemote getname
-	repo <- liftAnnex $ Remote.getRepo r
-	liftAnnex $ do
-		maybe noop (defaultStandardGroup (Remote.uuid r)) mgroup
-		maybe noop (Config.setRemoteCost repo) mcost
-	liftAssistant $ syncRemote r
-	postsetup r
+        r <- liftAnnex $ addRemote getname
+        repo <- liftAnnex $ Remote.getRepo r
+        liftAnnex $ do
+                maybe noop (defaultStandardGroup (Remote.uuid r)) mgroup
+                maybe noop (Config.setRemoteCost repo) mcost
+        liftAssistant $ syncRemote r
+        postsetup r

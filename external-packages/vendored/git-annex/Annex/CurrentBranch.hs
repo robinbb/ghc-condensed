@@ -29,15 +29,15 @@ type CurrBranch = (Maybe Git.Branch, Maybe Adjustment)
  -}
 getCurrentBranch :: Annex CurrBranch
 getCurrentBranch = maybe cache return
-	=<< Annex.getState Annex.cachedcurrentbranch
+        =<< Annex.getState Annex.cachedcurrentbranch
   where
-	cache = inRepo Git.Branch.current >>= \case
-		Just b -> do
-			let v = case adjustedToOriginal b of 
-                        	Nothing -> (Just b, Nothing) 
+        cache = inRepo Git.Branch.current >>= \case
+                Just b -> do
+                        let v = case adjustedToOriginal b of 
+                                Nothing -> (Just b, Nothing) 
                                 Just (adj, origbranch) -> 
-                                	(Just origbranch, Just adj)
-			Annex.changeState $ \s ->
-				s { Annex.cachedcurrentbranch = Just v }
-			return v
-		Nothing -> return (Nothing, Nothing)
+                                        (Just origbranch, Just adj)
+                        Annex.changeState $ \s ->
+                                s { Annex.cachedcurrentbranch = Just v }
+                        return v
+                Nothing -> return (Nothing, Nothing)

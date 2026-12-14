@@ -8,7 +8,6 @@
 
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Build.DesktopFile where
 
@@ -38,56 +37,56 @@ systemwideInstall :: IO Bool
 #ifndef mingw32_HOST_OS 
 systemwideInstall = isroot <||> (not <$> userdirset)
   where
-	isroot = do
-		uid <- fromIntegral <$> getRealUserID
-		return $ uid == (0 :: Int)
-	userdirset = isJust <$> catchMaybeIO (getEnv "USERDIR")
+        isroot = do
+                uid <- fromIntegral <$> getRealUserID
+                return $ uid == (0 :: Int)
+        userdirset = isJust <$> catchMaybeIO (getEnv "USERDIR")
 #else
 systemwideInstall = return False
 #endif
 
 inDestDir :: OsPath -> IO OsPath
 inDestDir f = do
-	destdir <- catchDefaultIO "" (getEnv "DESTDIR")
-	return $ toOsPath destdir <> literalOsPath "/" <> f
+        destdir <- catchDefaultIO "" (getEnv "DESTDIR")
+        return $ toOsPath destdir <> literalOsPath "/" <> f
 
 writeFDODesktop :: FilePath -> IO ()
 writeFDODesktop command = do
-	systemwide <- systemwideInstall
+        systemwide <- systemwideInstall
 
-	datadir <- if systemwide then return systemDataDir else userDataDir
-	menufile <- inDestDir (desktopMenuFilePath "git-annex" datadir)
-	icondir <- inDestDir (iconDir datadir)
-	installMenu command menufile (literalOsPath "doc") icondir
+        datadir <- if systemwide then return systemDataDir else userDataDir
+        menufile <- inDestDir (desktopMenuFilePath "git-annex" datadir)
+        icondir <- inDestDir (iconDir datadir)
+        installMenu command menufile (literalOsPath "doc") icondir
 
-	configdir <- if systemwide then return systemConfigDir else userConfigDir
-	installAutoStart command 
-		=<< inDestDir (autoStartPath "git-annex" configdir)
+        configdir <- if systemwide then return systemConfigDir else userConfigDir
+        installAutoStart command 
+                =<< inDestDir (autoStartPath "git-annex" configdir)
 
 writeOSXDesktop :: FilePath -> IO ()
 writeOSXDesktop command = do
-	installAutoStart command =<< inDestDir =<< ifM systemwideInstall
-		( return $ systemAutoStart osxAutoStartLabel
-		, userAutoStart osxAutoStartLabel
-		)
+        installAutoStart command =<< inDestDir =<< ifM systemwideInstall
+                ( return $ systemAutoStart osxAutoStartLabel
+                , userAutoStart osxAutoStartLabel
+                )
 
 install :: FilePath -> IO ()
 install command = do
 #ifdef darwin_HOST_OS
-	writeOSXDesktop command
+        writeOSXDesktop command
 #else
-	writeFDODesktop command
+        writeFDODesktop command
 #endif
-	ifM systemwideInstall
-		( return ()
-		, do
-			programfile <- inDestDir =<< programFile
-			createDirectoryIfMissing True (parentDir programfile)
-			writeFileString programfile command
-		)
+        ifM systemwideInstall
+                ( return ()
+                , do
+                        programfile <- inDestDir =<< programFile
+                        createDirectoryIfMissing True (parentDir programfile)
+                        writeFileString programfile command
+                )
 
 installUser :: FilePath -> IO ()
 installUser command = ifM systemwideInstall
-	( return ()
-	, install command
-	)
+        ( return ()
+        , install command
+        )

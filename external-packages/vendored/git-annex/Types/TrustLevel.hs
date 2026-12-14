@@ -7,11 +7,11 @@
 
 
 module Types.TrustLevel (
-	TrustLevel(..),
-	TrustMap,
-	readTrustLevel,
-	showTrustLevel,
-	prop_read_show_TrustLevel
+        TrustLevel(..),
+        TrustMap,
+        readTrustLevel,
+        showTrustLevel,
+        prop_read_show_TrustLevel
 ) where
 
 import Data.List (all)
@@ -31,13 +31,13 @@ import Data.Ord
 import Types.UUID
 
 data TrustLevel = DeadTrusted | UnTrusted | SemiTrusted | Trusted
-	deriving (Eq, Enum, Ord, Bounded, Show, Read)
+        deriving (Eq, Enum, Ord, Bounded, Show, Read)
 
 instance Default TrustLevel  where
-	def = SemiTrusted
+        def = SemiTrusted
 
 instance Default (Down TrustLevel)  where
-	def = Down def
+        def = Down def
 
 type TrustMap = M.Map UUID TrustLevel
 
@@ -57,4 +57,4 @@ showTrustLevel DeadTrusted = "dead"
 prop_read_show_TrustLevel :: Bool
 prop_read_show_TrustLevel = all check [minBound .. maxBound]
   where
-	check l = readTrustLevel (showTrustLevel l) == Just l
+        check l = readTrustLevel (showTrustLevel l) == Just l

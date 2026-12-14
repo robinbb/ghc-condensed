@@ -130,7 +130,7 @@ library
     if os(windows)
         install-includes: afunix_compat.h
 
-    ghc-options:      -Wall -Wtabs
+    ghc-options:      -Wall
     build-depends:
         base >=4.9 && <5,
         bytestring >=0.10,

@@ -26,9 +26,9 @@ import qualified Backend.GitRemoteAnnex
 {- Regular backends. Does not include externals or VURL. -}
 regularBackendList :: [Backend]
 regularBackendList = Backend.Hash.backends 
-	++ Backend.WORM.backends 
-	++ Backend.URL.backends
-	++ Backend.GitRemoteAnnex.backends
+        ++ Backend.WORM.backends 
+        ++ Backend.URL.backends
+        ++ Backend.GitRemoteAnnex.backends
 
 {- The default hashing backend. -}
 defaultHashBackend :: Backend
@@ -39,6 +39,6 @@ makeVarietyMap l = M.fromList $ zip (map backendVariety l) l
 
 maybeLookupBackendVarietyMap :: KeyVariety -> M.Map KeyVariety Backend -> Annex (Maybe Backend)
 maybeLookupBackendVarietyMap (ExternalKey s hasext) _varitymap =
-	Just <$> Backend.External.makeBackend s hasext
+        Just <$> Backend.External.makeBackend s hasext
 maybeLookupBackendVarietyMap v varietymap = 
-	pure $ M.lookup v varietymap
+        pure $ M.lookup v varietymap

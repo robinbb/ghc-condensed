@@ -8,13 +8,13 @@ import Data.Bool (Bool)
 
 inter :: (a->[b]) -> (a->c->Bool) -> (a->c->([b],a,c)) -> (a->c->[b])
 inter prompt endp transact =
-	interprog
-	where
+        interprog
+        where
         interprog state inpt =
-	  prompt state ++
+          prompt state ++
           if endp state inpt then []
           else response ++ interprog newstate restofinput
-	       where
+               where
                (response,newstate,restofinput) = transact state inpt
 
 

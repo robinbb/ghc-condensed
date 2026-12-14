@@ -9,13 +9,13 @@ i it is not fully repoducibleI repeated the same steps
 {-# LANGUAGE BangPatterns #-}
 
 module Git.Fsck (
-	FsckResults(..),
-	MissingObjects,
-	findBroken,
-	foundBroken,
-	findMissing,
-	isMissing,
-	knownMissing,
+        FsckResults(..),
+        MissingObjects,
+        findBroken,
+        foundBroken,
+        findMissing,
+        isMissing,
+        knownMissing,
 ) where
 
 import Prelude (fromInteger)
@@ -40,17 +40,17 @@ import qualified Data.Set as S
 import Control.Concurrent.Async
 
 data FsckResults 
-	= FsckFoundMissing
-		{ missingObjects :: MissingObjects
-		, missingObjectsTruncated :: Bool
-		}
-	| FsckFailed
-	deriving (Show)
+        = FsckFoundMissing
+                { missingObjects :: MissingObjects
+                , missingObjectsTruncated :: Bool
+                }
+        | FsckFailed
+        deriving (Show)
 
 data FsckOutput 
-	= FsckOutput MissingObjects Truncated
-	| NoFsckOutput
-	| AllDuplicateEntriesWarning
+        = FsckOutput MissingObjects Truncated
+        | NoFsckOutput
+        | AllDuplicateEntriesWarning
 
 type MissingObjects = S.Set Sha
 
@@ -58,7 +58,7 @@ type Truncated = Bool
 
 appendFsckOutput :: FsckOutput -> FsckOutput -> FsckOutput
 appendFsckOutput (FsckOutput s1 t1) (FsckOutput s2 t2) =
-	FsckOutput (S.union s1 s2) (t1 || t2)
+        FsckOutput (S.union s1 s2) (t1 || t2)
 appendFsckOutput (FsckOutput s t) _ = FsckOutput s t
 appendFsckOutput _ (FsckOutput s t) = FsckOutput s t
 appendFsckOutput NoFsckOutput NoFsckOutput = NoFsckOutput
@@ -67,10 +67,10 @@ appendFsckOutput AllDuplicateEntriesWarning NoFsckOutput = AllDuplicateEntriesWa
 appendFsckOutput NoFsckOutput AllDuplicateEntriesWarning = AllDuplicateEntriesWarning
 
 instance Semigroup FsckOutput where
-	(<>) = appendFsckOutput
+        (<>) = appendFsckOutput
 
 instance Monoid FsckOutput where
-	mempty = NoFsckOutput
+        mempty = NoFsckOutput
 
 {- Runs fsck to find some of the broken objects in the repository.
  - May not find all broken objects, if fsck fails on bad data in some of
@@ -91,41 +91,41 @@ instance Monoid FsckOutput where
  -}
 findBroken :: Bool -> Bool -> Repo -> IO FsckResults
 findBroken batchmode ignorenonzeroexit r = do
-	let (command, params) = ("git", fsckParams r)
-	(command', params') <- if batchmode
-		then toBatchCommand (command, params)
-		else return (command, params)
-	
-	let p = (proc command' (toCommand params'))
-		{ std_out = CreatePipe
-		, std_err = CreatePipe
-		}
-	withCreateProcess p go
+        let (command, params) = ("git", fsckParams r)
+        (command', params') <- if batchmode
+                then toBatchCommand (command, params)
+                else return (command, params)
+        
+        let p = (proc command' (toCommand params'))
+                { std_out = CreatePipe
+                , std_err = CreatePipe
+                }
+        withCreateProcess p go
   where
-	go _ (Just outh) (Just errh) pid = do
-		(o1, o2) <- concurrently
-			(parseFsckOutput maxobjs r outh pid)
-			(parseFsckOutput maxobjs r errh pid)
-		fsckok <- checkSuccessProcess pid
-		case mappend o1 o2 of
-			FsckOutput badobjs truncated
-				| S.null badobjs && not fsckok -> return fsckfailed
-				| otherwise -> return $ FsckFoundMissing badobjs truncated
-			NoFsckOutput
-				| not fsckok -> return fsckfailed
-				| otherwise -> return noproblem
-			-- If all fsck output was duplicateEntries warnings,
-			-- the repository is not broken, it just has some
-			-- unusual tree objects in it. So ignore nonzero
-			-- exit status.
-			AllDuplicateEntriesWarning -> return noproblem
-	go _ _ _ _ = error "internal"
-	
-	maxobjs = 10000
-	noproblem = FsckFoundMissing S.empty False
-	fsckfailed
-		| ignorenonzeroexit = noproblem
-		| otherwise = FsckFailed
+        go _ (Just outh) (Just errh) pid = do
+                (o1, o2) <- concurrently
+                        (parseFsckOutput maxobjs r outh pid)
+                        (parseFsckOutput maxobjs r errh pid)
+                fsckok <- checkSuccessProcess pid
+                case mappend o1 o2 of
+                        FsckOutput badobjs truncated
+                                | S.null badobjs && not fsckok -> return fsckfailed
+                                | otherwise -> return $ FsckFoundMissing badobjs truncated
+                        NoFsckOutput
+                                | not fsckok -> return fsckfailed
+                                | otherwise -> return noproblem
+                        -- If all fsck output was duplicateEntries warnings,
+                        -- the repository is not broken, it just has some
+                        -- unusual tree objects in it. So ignore nonzero
+                        -- exit status.
+                        AllDuplicateEntriesWarning -> return noproblem
+        go _ _ _ _ = error "internal"
+        
+        maxobjs = 10000
+        noproblem = FsckFoundMissing S.empty False
+        fsckfailed
+                | ignorenonzeroexit = noproblem
+                | otherwise = FsckFailed
 
 foundBroken :: FsckResults -> Bool
 foundBroken FsckFailed = True
@@ -145,38 +145,38 @@ findMissing objs r = S.fromList <$> filterM (`isMissing` r) objs
 
 parseFsckOutput :: Int -> Repo -> Handle -> ProcessHandle -> IO FsckOutput
 parseFsckOutput maxobjs r h pid = do
-	ls <- getlines []
-	if null ls
-		then return NoFsckOutput
-		else if all ("duplicateEntries" `isInfixOf`) ls
-			then return AllDuplicateEntriesWarning
-			else do
-				let shas = findShas ls
-				let !truncated = length shas > maxobjs
-				missingobjs <- findMissing (take maxobjs shas) r
-				return $ FsckOutput missingobjs truncated
+        ls <- getlines []
+        if null ls
+                then return NoFsckOutput
+                else if all ("duplicateEntries" `isInfixOf`) ls
+                        then return AllDuplicateEntriesWarning
+                        else do
+                                let shas = findShas ls
+                                let !truncated = length shas > maxobjs
+                                missingobjs <- findMissing (take maxobjs shas) r
+                                return $ FsckOutput missingobjs truncated
   where
-	getlines c = hGetLineUntilExitOrEOF pid h >>= \case
-		Nothing -> return (reverse c)
-		Just l -> getlines (l:c)
+        getlines c = hGetLineUntilExitOrEOF pid h >>= \case
+                Nothing -> return (reverse c)
+                Just l -> getlines (l:c)
 
 isMissing :: Sha -> Repo -> IO Bool
 isMissing s r = either (const True) (const False) <$> tryIO dump
   where
-	dump = runQuiet
-		[ Param "show"
-		, Param (fromRef s)
-		] r
+        dump = runQuiet
+                [ Param "show"
+                , Param (fromRef s)
+                ] r
 
 findShas :: [String] -> [Sha]
 findShas = catMaybes . map (extractSha . encodeBS) 
-	. concat . map words . filter wanted
+        . concat . map words . filter wanted
   where
-	wanted l = not ("dangling " `isPrefixOf` l)
+        wanted l = not ("dangling " `isPrefixOf` l)
 
 fsckParams :: Repo -> [CommandParam]
 fsckParams = gitCommandLine $ map Param
-	[ "fsck"
-	, "--no-dangling"
-	, "--no-reflogs"
-	]
+        [ "fsck"
+        , "--no-dangling"
+        , "--no-reflogs"
+        ]

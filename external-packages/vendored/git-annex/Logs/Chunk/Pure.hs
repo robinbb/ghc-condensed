@@ -6,13 +6,13 @@
  -}
 
 module Logs.Chunk.Pure 
-	( ChunkMethod(..)
-	, ChunkSize
-	, ChunkCount
-	, ChunkLog
-	, parseLog
-	, buildLog
-	) where
+        ( ChunkMethod(..)
+        , ChunkSize
+        , ChunkCount
+        , ChunkLog
+        , parseLog
+        , buildLog
+        ) where
 
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord)
@@ -32,7 +32,7 @@ import Data.ByteString.Builder
 -- Currently chunks are all fixed size, but other chunking methods
 -- may be added.
 data ChunkMethod = FixedSizeChunks ChunkSize | UnknownChunks S.ByteString
-	deriving (Ord, Eq, Show)
+        deriving (Ord, Eq, Show)
 
 type ChunkSize = Int64
 
@@ -47,21 +47,21 @@ buildChunkMethod (UnknownChunks s) = byteString s
 
 chunkMethodParser :: A.Parser ChunkMethod
 chunkMethodParser =
-	(FixedSizeChunks <$> A8.decimal) <|> (UnknownChunks <$> A.takeByteString)
+        (FixedSizeChunks <$> A8.decimal) <|> (UnknownChunks <$> A.takeByteString)
 
 buildLog :: ChunkLog -> Builder
 buildLog = buildMapLog fieldbuilder valuebuilder
   where
-	fieldbuilder (u, m) = buildUUID u <> sep <> buildChunkMethod m
-	valuebuilder = integerDec
-	sep = charUtf8 ':'
+        fieldbuilder (u, m) = buildUUID u <> sep <> buildChunkMethod m
+        valuebuilder = integerDec
+        sep = charUtf8 ':'
 
 parseLog :: L.ByteString -> ChunkLog
 parseLog = parseMapLog fieldparser valueparser
   where
-	fieldparser = (,)
-		<$> (toUUID <$> A8.takeTill (== ':'))
-		<* A8.char ':'
-		<*> chunkMethodParser
-		<* A.endOfInput
-	valueparser = A8.decimal
+        fieldparser = (,)
+                <$> (toUUID <$> A8.takeTill (== ':'))
+                <* A8.char ':'
+                <*> chunkMethodParser
+                <* A.endOfInput
+        valueparser = A8.decimal

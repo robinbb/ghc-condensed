@@ -20,9 +20,9 @@ import Config.Smudge
 
 upgrade :: Bool -> Annex UpgradeResult
 upgrade automatic = do
-	unless automatic $
-		showAction "v8 to v9"
+        unless automatic $
+                showAction "v8 to v9"
 
-	configureSmudgeFilterProcess
+        configureSmudgeFilterProcess
 
-	return UpgradeSuccess
+        return UpgradeSuccess

@@ -6,12 +6,11 @@
  -}
 
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.FileSize (
-	FileSize,
-	getFileSize,
-	getFileSize',
+        FileSize,
+        getFileSize,
+        getFileSize',
 ) where
 
 import Data.Function (($), (.))

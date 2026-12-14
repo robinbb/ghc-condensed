@@ -6,7 +6,6 @@
  -}
 
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Assistant.Install.AutoStart where
 
@@ -23,11 +22,11 @@ import Utility.OSX
 installAutoStart :: String -> OsPath -> IO ()
 installAutoStart command file = do
 #ifdef darwin_HOST_OS
-	createDirectoryIfMissing True (parentDir file)
-	writeFileString file $ genOSXAutoStartFile osxAutoStartLabel command
-		["assistant", "--autostart"]
+        createDirectoryIfMissing True (parentDir file)
+        writeFileString file $ genOSXAutoStartFile osxAutoStartLabel command
+                ["assistant", "--autostart"]
 #else
-	writeDesktopMenuFile (fdoAutostart command) file
+        writeDesktopMenuFile (fdoAutostart command) file
 #endif
 
 osxAutoStartLabel :: String
@@ -35,9 +34,9 @@ osxAutoStartLabel = "com.branchable.git-annex.assistant"
 
 fdoAutostart :: FilePath -> DesktopEntry
 fdoAutostart command = genDesktopEntry
-	"Git Annex Assistant"
-	"Autostart"
-	False
-	(command ++ " assistant --autostart")
-	Nothing
-	[]
+        "Git Annex Assistant"
+        "Autostart"
+        False
+        (command ++ " assistant --autostart")
+        Nothing
+        []

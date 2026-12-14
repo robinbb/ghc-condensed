@@ -1574,8 +1574,8 @@ smallest subexpression that encloses that location on which to set the
 breakpoint. Note: GHC considers the TAB character to have a width of 1,
 wherever it occurs; in other words it counts characters, rather than
 columns. This matches what some editors do, and doesn't match others.
-The best advice is to avoid tab characters in your source code
-altogether (see :ghc-flag:`-Wtabs` in :ref:`options-sanity`).
+A tab character in the code of a source file is an error in this
+compiler (see :ref:`tabs <tabs>`).
 
 If the module is omitted, then the most recently-loaded module is used.
 

@@ -18,72 +18,72 @@
 {-# LANGUAGE GADTs #-}
 module Test (
 
-	-- Section headings are introduced with '-- *':
-	-- * Type declarations
+        -- Section headings are introduced with '-- *':
+        -- * Type declarations
 
-	-- Subsection headings are introduced with '-- **' and so on.
-	-- ** Data types
-	T(..), T2, T3(..), T4(..), T5(..), T6(..),
-	N1(..), N2(..), N3(..), N4, N5(..), N6(..), N7(..),
+        -- Subsection headings are introduced with '-- **' and so on.
+        -- ** Data types
+        T(..), T2, T3(..), T4(..), T5(..), T6(..),
+        N1(..), N2(..), N3(..), N4, N5(..), N6(..), N7(..),
 
-	-- ** Records
-	R(..), R1(..),
+        -- ** Records
+        R(..), R1(..),
 
-	-- * Class declarations
-	C(a,b), D(..), E, F(..),
+        -- * Class declarations
+        C(a,b), D(..), E, F(..),
 
-	-- * Function types
-	f, g,
+        -- * Function types
+        f, g,
 
-	-- * Auxiliary stuff
+        -- * Auxiliary stuff
 
-	-- $aux1
+        -- $aux1
 
-	-- $aux2
+        -- $aux2
 
-	-- $aux3
+        -- $aux3
 
-	-- $aux4
+        -- $aux4
 
-	-- $aux5
+        -- $aux5
 
-	-- $aux6
+        -- $aux6
 
-	-- $aux7
+        -- $aux7
 
-	-- $aux8
+        -- $aux8
 
-	-- $aux9
+        -- $aux9
 
-	-- $aux10
+        -- $aux10
 
-	-- $aux11
+        -- $aux11
 
-	-- $aux12
+        -- $aux12
 
-	-- | This is some inline documentation in the export list
-	--
-	-- > a code block using bird-tracks
-	-- > each line must begin with > (which isn't significant unless it
-	-- > is at the beginning of the line).
+        -- | This is some inline documentation in the export list
+        --
+        -- > a code block using bird-tracks
+        -- > each line must begin with > (which isn't significant unless it
+        -- > is at the beginning of the line).
 
-	-- * A hidden module
-	module Hidden,
+        -- * A hidden module
+        module Hidden,
 
-	-- * A visible module
-	module Visible,
+        -- * A visible module
+        module Visible,
 
-	{-| nested-style doc comments -}
+        {-| nested-style doc comments -}
 
-	-- * Existential \/ Universal types
-	Ex(..),
+        -- * Existential \/ Universal types
+        Ex(..),
 
-	-- * Type signatures with argument docs
-	k, l, m, o,
+        -- * Type signatures with argument docs
+        k, l, m, o,
 
-	-- * A section
-	-- and without an intervening comma:
-	-- ** A subsection
+        -- * A section
+        -- and without an intervening comma:
+        -- ** A subsection
 
 {-|
  > a literal line
@@ -91,7 +91,7 @@ module Test (
  $ a non /literal/ line $
 -}
 
-	f',
+        f',
 
   withType, withoutType
    ) where
@@ -142,23 +142,23 @@ newtype N2 a b = N2 {n :: a b}
 
 -- | A newtype with a fieldname, documentation on the field
 newtype N3 a b = N3 {n3 :: a b -- ^ this is the 'n3' field
-		    }
+                    }
 
 -- | An abstract newtype - we show this one as data rather than newtype because
 -- the difference isn\'t visible to the programmer for an abstract type.
 newtype N4 a b = N4 a
 
 newtype N5 a b = N5 {n5 :: a b -- ^ no docs on the datatype or the constructor
-		    }
+                    }
 
 newtype N6 a b = N6 {n6 :: a b
-		    }
-		 -- ^ docs on the constructor only
+                    }
+                 -- ^ docs on the constructor only
 
 -- | docs on the newtype and the constructor
 newtype N7 a b = N7 {n7 :: a b
-		    }
-		-- ^ The 'N7' constructor
+                    }
+                -- ^ The 'N7' constructor
 
 
 class (D a) => C a  where
@@ -211,13 +211,13 @@ data R =
 data R1
   -- | This is the 'C3' record constructor
   = C3 {
-	-- | The 's1' record selector
-	  s1 :: Int
-	-- | The 's2' record selector
-	, s2 :: Int
-	, s3 :: Int  -- NOTE: In the original examples/Test.hs in Haddock, there is an extra "," here.
+        -- | The 's1' record selector
+          s1 :: Int
+        -- | The 's2' record selector
+        , s2 :: Int
+        , s3 :: Int  -- NOTE: In the original examples/Test.hs in Haddock, there is an extra "," here.
                      -- Since GHC doesn't allow that, I have removed it in this file.
-	-- ^ The 's3' record selector
+        -- ^ The 's3' record selector
      }
 
 -- These section headers are only used when there is no export list to
@@ -359,13 +359,13 @@ data Ex a
   | Ex4 (forall a . a -> a)
 
 -- | This is a function with documentation for each argument
-k :: T () () 	  -- ^ This argument has type 'T'
+k :: T () ()      -- ^ This argument has type 'T'
   -> (T2 Int Int) -- ^ This argument has type 'T2 Int Int'
   -> (T3 Bool Bool -> T4 Float Float) -- ^ This argument has type @T3 Bool Bool -> T4 Float Float@
-  -> T5 () ()	  -- ^ This argument has a very long description that should
-		  -- hopefully cause some wrapping to happen when it is finally
-		  -- rendered by Haddock in the generated HTML page.
-  -> IO ()	  -- ^ This is the result type
+  -> T5 () ()     -- ^ This argument has a very long description that should
+                  -- hopefully cause some wrapping to happen when it is finally
+                  -- rendered by Haddock in the generated HTML page.
+  -> IO ()        -- ^ This is the result type
 
 -- This function has arg docs but no docs for the function itself
 l :: (Int, Int, Float) -- ^ takes a triple
@@ -373,14 +373,14 @@ l :: (Int, Int, Float) -- ^ takes a triple
 
 -- | This function has some arg docs
 m :: R
-  -> N1 ()	-- ^ one of the arguments
-  -> IO Int	-- ^ and the return value
+  -> N1 ()      -- ^ one of the arguments
+  -> IO Int     -- ^ and the return value
 
 -- | This function has some arg docs but not a return value doc
 
 -- can't use the original name ('n') with GHC
-_newn :: R		-- ^ one of the arguments, an 'R'
-     -> N1 ()		-- ^ one of the arguments
+_newn :: R              -- ^ one of the arguments, an 'R'
+     -> N1 ()           -- ^ one of the arguments
      -> IO Int
 _newn = undefined
 

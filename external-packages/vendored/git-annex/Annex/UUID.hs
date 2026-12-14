@@ -14,22 +14,22 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 module Annex.UUID (
-	configkeyUUID,
-	configRepoUUID,
-	getUUID,
-	getRepoUUID,
-	getUncachedUUID,
-	isUUIDConfigured,
-	prepUUID,
-	genUUID,
-	genUUIDInNameSpace,
-	gCryptNameSpace,
-	removeRepoUUID,
-	storeUUID,
-	storeUUIDIn,
-	setUUID,
-	webUUID,
-	bitTorrentUUID,
+        configkeyUUID,
+        configRepoUUID,
+        getUUID,
+        getRepoUUID,
+        getUncachedUUID,
+        isUUIDConfigured,
+        prepUUID,
+        genUUID,
+        genUUIDInNameSpace,
+        gCryptNameSpace,
+        removeRepoUUID,
+        storeUUID,
+        storeUUIDIn,
+        setUUID,
+        webUUID,
+        bitTorrentUUID,
 ) where
 
 import Data.Bool (Bool, (&&))
@@ -69,7 +69,7 @@ genUUIDInNameSpace namespace = toUUID . U5.generateNamed namespace . S.unpack
 {- Namespace used for UUIDs derived from git-remote-gcrypt ids. -}
 gCryptNameSpace :: U.UUID
 gCryptNameSpace = U5.generateNamed U5.namespaceURL $
-	S.unpack "http://git-annex.branchable.com/design/gcrypt/" 
+        S.unpack "http://git-annex.branchable.com/design/gcrypt/" 
 
 {- Get current repository's UUID. -}
 getUUID :: Annex UUID
@@ -79,24 +79,24 @@ getUUID = annexUUID <$> Annex.getGitConfig
  - it's not already. -}
 getRepoUUID :: Git.Repo -> Annex UUID
 getRepoUUID r = do
-	c <- toUUID <$> getConfig cachekey ""
-	let u = getUncachedUUID r
-	
-	if c /= u && u /= NoUUID
-		then do
-			updatecache u
-			return u
-		else return c
+        c <- toUUID <$> getConfig cachekey ""
+        let u = getUncachedUUID r
+        
+        if c /= u && u /= NoUUID
+                then do
+                        updatecache u
+                        return u
+                else return c
   where
-	updatecache u = do
-		g <- gitRepo
-		when (g /= r) $ storeUUIDIn cachekey u
-	cachekey = configRepoUUID r
+        updatecache u = do
+                g <- gitRepo
+                when (g /= r) $ storeUUIDIn cachekey u
+        cachekey = configRepoUUID r
 
 removeRepoUUID :: Annex ()
 removeRepoUUID = do
-	unsetConfig configkeyUUID
-	storeUUID NoUUID
+        unsetConfig configkeyUUID
+        storeUUID NoUUID
 
 getUncachedUUID :: Git.Repo -> UUID
 getUncachedUUID = toUUID . Git.Config.get configkeyUUID ""
@@ -109,7 +109,7 @@ isUUIDConfigured = isJust . Git.Config.getMaybe configkeyUUID
 {- Make sure that the repo has an annex.uuid setting. -}
 prepUUID :: Annex ()
 prepUUID = whenM ((==) NoUUID <$> getUUID) $
-	storeUUID =<< liftIO genUUID
+        storeUUID =<< liftIO genUUID
 
 storeUUID :: UUID -> Annex ()
 storeUUID = storeUUIDIn configkeyUUID
@@ -120,8 +120,8 @@ storeUUIDIn configfield = setConfig configfield . fromUUID
 {- Only sets the configkey in the Repo; does not change .git/config -}
 setUUID :: Git.Repo -> UUID -> IO Git.Repo
 setUUID r u = do
-	let s = encodeBS $ show configkeyUUID ++ "=" ++ fromUUID u
-	Git.Config.store s Git.Config.ConfigList r
+        let s = encodeBS $ show configkeyUUID ++ "=" ++ fromUUID u
+        Git.Config.store s Git.Config.ConfigList r
 
 -- Dummy uuid for the whole web. Do not alter.
 webUUID :: UUID

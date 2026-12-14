@@ -595,8 +595,8 @@ and then executes its continuation, \prog{c}.
 >              lit s  =  "> " ++ foldr ((++) . conv) "" s
 >              conv '\n'  =  "\n> "
 >              conv c     =  [c]
->	     in
->		f str' >> c env))
+>            in
+>               f str' >> c env))
 
 > nl :: Cont -> Cont
 > nl c = output (\f env -> f "\n" >> c env)

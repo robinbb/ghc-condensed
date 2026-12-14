@@ -24,7 +24,7 @@ type TransferSlots = MSemN.MSemN Int
 {- A special exception that can be thrown to pause or resume a transfer, while
  - keeping its slot in use. -}
 data TransferException = PauseTransfer | ResumeTransfer
-	deriving (Show, Eq, Typeable)
+        deriving (Show, Eq, Typeable)
 
 instance E.Exception TransferException
 

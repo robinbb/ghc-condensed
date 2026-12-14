@@ -17,8 +17,8 @@ import Prog (prog)
 -- #else
 -- suspect:main ~((Str str):_) = [ReadChan stdin, AppendChan stdout (prog str)]
 main = do
-	(n:_) <- getArgs
-	replicateM_ (read n) $ do
-		(s:_) <- getArgs
-		length (prog s) `seq` return ()
+        (n:_) <- getArgs
+        replicateM_ (read n) $ do
+                (s:_) <- getArgs
+                length (prog s) `seq` return ()
 -- #endif

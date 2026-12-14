@@ -36,7 +36,7 @@ attributes
 
 > ifx_bdr = ( Binder_Style , Infix_Binder )
 
-> pre_bdr = ( Binder_Style , Prefix_Binder )	
+> pre_bdr = ( Binder_Style , Prefix_Binder )    
 
 
 > rcrs_stl = ( Recurse_Style , Recursive )
@@ -64,7 +64,7 @@ attributes
 retrieve value associated with attribute tag
 
 > attval tag1 (( tag2 , val ) : attL )
->	| tag1 == tag2 = val
->	| otherwise    = attval tag1 attL
+>       | tag1 == tag2 = val
+>       | otherwise    = attval tag1 attL
 
 > attval _ [] = Symbol_Name ( Name "_" ) -- hack for temporary unparser -- should be Undefined

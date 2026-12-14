@@ -39,25 +39,25 @@ import GHC.IO.Encoding
  -}
 concurrentMessage :: MessageState -> Bool -> String -> Annex () -> Annex ()
 concurrentMessage s iserror msg fallback 
-	| concurrentOutputEnabled s =
-		go =<< consoleRegion <$> Annex.getState Annex.output
-	| otherwise = fallback
+        | concurrentOutputEnabled s =
+                go =<< consoleRegion <$> Annex.getState Annex.output
+        | otherwise = fallback
   where
-	go Nothing
-		| iserror = liftIO $ Console.errorConcurrent msg
-		| otherwise = liftIO $ Console.outputConcurrent msg
-	go (Just r) = do
-		-- Can't display the error to stdout while
-		-- console regions are in use, so set the errflag
-		-- to get it to display to stderr later.
-		when iserror $ do
-			Annex.changeState $ \st ->
-				st { Annex.output = (Annex.output st) { consoleRegionErrFlag = True } }
-		liftIO $ atomically $ do
-			Regions.appendConsoleRegion r msg
-			rl <- takeTMVar Regions.regionList
-			putTMVar Regions.regionList
-				(if r `elem` rl then rl else r:rl)
+        go Nothing
+                | iserror = liftIO $ Console.errorConcurrent msg
+                | otherwise = liftIO $ Console.outputConcurrent msg
+        go (Just r) = do
+                -- Can't display the error to stdout while
+                -- console regions are in use, so set the errflag
+                -- to get it to display to stderr later.
+                when iserror $ do
+                        Annex.changeState $ \st ->
+                                st { Annex.output = (Annex.output st) { consoleRegionErrFlag = True } }
+                liftIO $ atomically $ do
+                        Regions.appendConsoleRegion r msg
+                        rl <- takeTMVar Regions.regionList
+                        putTMVar Regions.regionList
+                                (if r `elem` rl then rl else r:rl)
 
 {- Runs an action in its own dedicated region of the console.
  -
@@ -70,51 +70,51 @@ concurrentMessage s iserror msg fallback
  -}
 inOwnConsoleRegion :: MessageState -> Annex a -> Annex a
 inOwnConsoleRegion s a
-	| concurrentOutputEnabled s = do
-		r <- mkregion
-		setregion (Just r)
-		eret <- tryNonAsync a `onException` rmregion r
-		case eret of
-			Left e -> do
-				-- Add error message to region before it closes.
-				concurrentMessage s True (show e) noop
-				rmregion r
-				throwM e
-			Right ret -> do
-				rmregion r
-				return ret
-	| otherwise = a
+        | concurrentOutputEnabled s = do
+                r <- mkregion
+                setregion (Just r)
+                eret <- tryNonAsync a `onException` rmregion r
+                case eret of
+                        Left e -> do
+                                -- Add error message to region before it closes.
+                                concurrentMessage s True (show e) noop
+                                rmregion r
+                                throwM e
+                        Right ret -> do
+                                rmregion r
+                                return ret
+        | otherwise = a
   where
-	-- The region is allocated here, but not displayed until 
-	-- a message is added to it. This avoids unnecessary screen
-	-- updates when a region does not turn out to need to be used.
-	mkregion = Regions.newConsoleRegion Regions.Linear ""
-	setregion r = Annex.changeState $ \st -> st
-		{ Annex.output = (Annex.output st) { consoleRegion = r } }
-	rmregion r = do
-		errflag <- consoleRegionErrFlag <$> Annex.getState Annex.output
-		let h = if errflag then Console.StdErr else Console.StdOut
-		Annex.changeState $ \st -> st
-			{ Annex.output = (Annex.output st) { consoleRegionErrFlag = False } }
-		setregion Nothing
-		liftIO $ atomically $ do
-			t <- Regions.getConsoleRegion r
-			unless (T.null t) $
-				Console.bufferOutputSTM h t
-			Regions.closeConsoleRegion r
+        -- The region is allocated here, but not displayed until 
+        -- a message is added to it. This avoids unnecessary screen
+        -- updates when a region does not turn out to need to be used.
+        mkregion = Regions.newConsoleRegion Regions.Linear ""
+        setregion r = Annex.changeState $ \st -> st
+                { Annex.output = (Annex.output st) { consoleRegion = r } }
+        rmregion r = do
+                errflag <- consoleRegionErrFlag <$> Annex.getState Annex.output
+                let h = if errflag then Console.StdErr else Console.StdOut
+                Annex.changeState $ \st -> st
+                        { Annex.output = (Annex.output st) { consoleRegionErrFlag = False } }
+                setregion Nothing
+                liftIO $ atomically $ do
+                        t <- Regions.getConsoleRegion r
+                        unless (T.null t) $
+                                Console.bufferOutputSTM h t
+                        Regions.closeConsoleRegion r
 
 {- The progress region is displayed inline with the current console region. -}
 withProgressRegion
-	:: (MonadIO m, MonadMask m)
-	=> MessageState 
-	-> (Regions.ConsoleRegion -> m a) -> m a
+        :: (MonadIO m, MonadMask m)
+        => MessageState 
+        -> (Regions.ConsoleRegion -> m a) -> m a
 withProgressRegion st a =
-	Regions.withConsoleRegion (maybe Regions.Linear Regions.InLine parent) a
+        Regions.withConsoleRegion (maybe Regions.Linear Regions.InLine parent) a
   where
-	parent = consoleRegion st
+        parent = consoleRegion st
 
 instance Regions.LiftRegion Annex where
-	liftRegion = liftIO . atomically
+        liftRegion = liftIO . atomically
 
 {- The concurrent-output library uses Text, which bypasses the normal use
  - of the fileSystemEncoding to roundtrip invalid characters, when in a
@@ -123,8 +123,8 @@ instance Regions.LiftRegion Annex where
 concurrentOutputSupported :: IO Bool
 #ifndef mingw32_HOST_OS
 concurrentOutputSupported = do
-	enc <- getLocaleEncoding
-	return ("UTF" `isInfixOf` textEncodingName enc)
+        enc <- getLocaleEncoding
+        return ("UTF" `isInfixOf` textEncodingName enc)
 #else
 concurrentOutputSupported = return True -- Windows is always unicode
 #endif
@@ -133,12 +133,12 @@ concurrentOutputSupported = return True -- Windows is always unicode
  - so that the action can use the console itself. -}
 hideRegionsWhile :: (MonadIO m, Monad m, MonadMask m) => MessageState -> m a -> m a
 hideRegionsWhile s a
-	| concurrentOutputEnabled s = bracket setup cleanup go
-	| otherwise = a
+        | concurrentOutputEnabled s = bracket setup cleanup go
+        | otherwise = a
   where
-	setup = liftIO $ 
-		Regions.waitDisplayChange $ swapTMVar Regions.regionList []
-	cleanup = liftIO . void . atomically . swapTMVar Regions.regionList
-	go _ = do
-		liftIO $ hFlush stdout
-		a
+        setup = liftIO $ 
+                Regions.waitDisplayChange $ swapTMVar Regions.regionList []
+        cleanup = liftIO . void . atomically . swapTMVar Regions.regionList
+        go _ = do
+                liftIO $ hFlush stdout
+                a

@@ -8,14 +8,14 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 
 module Logs.MetaData.Pure (
-	Log,
-	LogEntry(..),
-	parseLog,
-	buildLog,
-	logToCurrentMetaData,
-	simplifyLog,
-	filterRemoteMetaData,
-	filterOutEmpty,
+        Log,
+        LogEntry(..),
+        parseLog,
+        buildLog,
+        logToCurrentMetaData,
+        simplifyLog,
+        filterRemoteMetaData,
+        filterOutEmpty,
 ) where
 
 import Data.List (length, map)
@@ -33,8 +33,8 @@ import qualified Data.Set as S
 import qualified Data.Map.Strict as M
 
 instance SingleValueSerializable MetaData where
-	serialize = Types.MetaData.serialize
-	deserialize = Types.MetaData.deserialize
+        serialize = Types.MetaData.serialize
+        deserialize = Types.MetaData.deserialize
 
 logToCurrentMetaData :: [LogEntry MetaData] -> MetaData
 logToCurrentMetaData = currentMetaData . combineMetaData . map value
@@ -81,23 +81,23 @@ logToCurrentMetaData = currentMetaData . combineMetaData . map value
  -}
 simplifyLog :: Log MetaData -> Log MetaData
 simplifyLog s = case sl of
-	(newest:rest) -> 
-		let sl' = go [newest] (value newest) rest
-		in if length sl' < length sl
-			then S.fromList sl'
-			else s
-	_ -> s
+        (newest:rest) -> 
+                let sl' = go [newest] (value newest) rest
+                in if length sl' < length sl
+                        then S.fromList sl'
+                        else s
+        _ -> s
   where
-	sl = S.toDescList s
+        sl = S.toDescList s
 
-	go c _ [] = c
-	go c newer (l:ls)
-		| unique == emptyMetaData = go c newer ls
-		| otherwise = go (l { value = unique } : c)
-			(unionMetaData unique newer) ls
-	  where
-		older = value l
-		unique = older `differenceMetaData` newer
+        go c _ [] = c
+        go c newer (l:ls)
+                | unique == emptyMetaData = go c newer ls
+                | otherwise = go (l { value = unique } : c)
+                        (unionMetaData unique newer) ls
+          where
+                older = value l
+                unique = older `differenceMetaData` newer
 
 {- Filters per-remote metadata on the basis of UUID.
  -
@@ -107,11 +107,11 @@ simplifyLog s = case sl of
 filterRemoteMetaData :: (UUID -> Bool) -> Log MetaData -> Log MetaData
 filterRemoteMetaData p = S.map go
   where
-	go l@(LogEntry { value = MetaData m }) = 
-		l { value = MetaData $ M.filterWithKey fil m }
-	fil f _v = case splitRemoteMetaDataField f of
-		Just (u, _) -> p u
-		Nothing -> True
+        go l@(LogEntry { value = MetaData m }) = 
+                l { value = MetaData $ M.filterWithKey fil m }
+        fil f _v = case splitRemoteMetaDataField f of
+                Just (u, _) -> p u
+                Nothing -> True
 
 {- Filters out log lines that are empty. -}
 filterOutEmpty :: Log MetaData -> Log MetaData

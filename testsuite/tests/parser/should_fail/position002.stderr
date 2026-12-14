@@ -1,3 +1,7 @@
+position002.hs:8:13: error: [GHC-94817]
+    Tab character found here, and in two further locations.
+    Suggested fix: Please use spaces instead.
 
 position002.hs:8:33: error: [GHC-58481]
     parse error on input ‘module’
+

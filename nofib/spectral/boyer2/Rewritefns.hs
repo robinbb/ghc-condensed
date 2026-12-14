@@ -26,8 +26,8 @@ applysubst :: Lisplist -> Lisplist -> Lisplist
 applysubst _ Nil           = Nil
 applysubst alist term@(Atom _) =
     case assoc (term, alist) of
-    	Cons (_, yt) -> yt
-    	_             -> term
+        Cons (_, yt) -> yt
+        _             -> term
 applysubst alist (Cons (x, y)) = Cons (x, applysubstlst alist y)
 
 applysubstlst :: Lisplist -> Lisplist -> Lisplist
@@ -42,7 +42,7 @@ rewrite Nil _             = Nil
 rewrite expr@(Atom _) _   = expr
 rewrite (Cons (l1, l2)) term =
     rewritewithlemmas (Cons (l1, rewriteargs l2 term))
-	(getLUT (tv l1, term)) term
+        (getLUT (tv l1, term)) term
 
 rewriteargs :: Lisplist -> LUT -> Lisplist
 rewriteargs Nil _           = Nil
@@ -62,11 +62,11 @@ onewayunify t1 t2 = onewayunify1 t1 t2 Nil
 
 onewayunify1 :: Lisplist -> Lisplist -> Lisplist -> (Bool, Lisplist)
 onewayunify1 t1 t2 u | atom t2          = case assoc (t2, u) of
-		            Cons (_, y) -> (t1 == y, u)
-   	    		    _           -> (True, Cons (Cons (t2, t1), u))
+                            Cons (_, y) -> (t1 == y, u)
+                            _           -> (True, Cons (Cons (t2, t1), u))
                      | atom t1          = (False, u)
-    		     | car t1 == car t2 = onewayunify1lst (cdr t1) (cdr t2) u
-		     | otherwise        = (False, u)
+                     | car t1 == car t2 = onewayunify1lst (cdr t1) (cdr t2) u
+                     | otherwise        = (False, u)
 
 onewayunify1lst :: Lisplist -> Lisplist -> Lisplist -> (Bool, Lisplist)
 onewayunify1lst Nil _  u = (True, u)

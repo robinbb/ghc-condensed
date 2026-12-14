@@ -8,8 +8,8 @@
 {-# LANGUAGE CPP #-}
 
 module Utility.Touch (
-	touchBoth,
-	touch
+        touchBoth,
+        touch
 ) where
 
 import Data.Bool (Bool, otherwise)
@@ -26,8 +26,8 @@ import Utility.RawFilePath
    Can follow symlinks, or not. -}
 touchBoth :: RawFilePath -> POSIXTime -> POSIXTime -> Bool -> IO ()
 touchBoth file atime mtime follow
-	| follow = setFileTimesHiRes file atime mtime
-	| otherwise = setSymbolicLinkTimesHiRes file atime mtime
+        | follow = setFileTimesHiRes file atime mtime
+        | otherwise = setSymbolicLinkTimesHiRes file atime mtime
 
 {- Changes the access and modification times of an existing file
  - to the same value. Can follow symlinks, or not. -}

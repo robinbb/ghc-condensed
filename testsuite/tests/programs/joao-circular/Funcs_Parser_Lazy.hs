@@ -20,23 +20,23 @@ import Funcs_Lexer
 import Data_Lazy
 
 data HappyAbsSyn t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18
-	= HappyTerminal Token
-	| HappyErrorToken Int
-	| HappyAbsSyn4 t4
-	| HappyAbsSyn5 t5
-	| HappyAbsSyn6 t6
-	| HappyAbsSyn7 t7
-	| HappyAbsSyn8 t8
-	| HappyAbsSyn9 t9
-	| HappyAbsSyn10 t10
-	| HappyAbsSyn11 t11
-	| HappyAbsSyn12 t12
-	| HappyAbsSyn13 t13
-	| HappyAbsSyn14 t14
-	| HappyAbsSyn15 t15
-	| HappyAbsSyn16 t16
-	| HappyAbsSyn17 t17
-	| HappyAbsSyn18 t18
+        = HappyTerminal Token
+        | HappyErrorToken Int
+        | HappyAbsSyn4 t4
+        | HappyAbsSyn5 t5
+        | HappyAbsSyn6 t6
+        | HappyAbsSyn7 t7
+        | HappyAbsSyn8 t8
+        | HappyAbsSyn9 t9
+        | HappyAbsSyn10 t10
+        | HappyAbsSyn11 t11
+        | HappyAbsSyn12 t12
+        | HappyAbsSyn13 t13
+        | HappyAbsSyn14 t14
+        | HappyAbsSyn15 t15
+        | HappyAbsSyn16 t16
+        | HappyAbsSyn17 t17
+        | HappyAbsSyn18 t18
 
 action_0 (41) = happyShift action_6
 action_0 (42) = happyShift action_7
@@ -838,469 +838,469 @@ action_106 _ = happyReduce_23
 
 happyReduce_1 = happySpecReduce_1 4 happyReduction_1
 happyReduction_1 (HappyAbsSyn5  happy_var_1)
-	 =  HappyAbsSyn4
-		 (C_RootProd_1 happy_var_1
-	)
+         =  HappyAbsSyn4
+                 (C_RootProd_1 happy_var_1
+        )
 happyReduction_1 _  = notHappyAtAll 
 
 happyReduce_2 = happySpecReduce_3 5 happyReduction_2
 happyReduction_2 (HappyAbsSyn5  happy_var_3)
-	_
-	(HappyAbsSyn6  happy_var_1)
-	 =  HappyAbsSyn5
-		 (C_Defs2_1 happy_var_1 happy_var_3
-	)
+        _
+        (HappyAbsSyn6  happy_var_1)
+         =  HappyAbsSyn5
+                 (C_Defs2_1 happy_var_1 happy_var_3
+        )
 happyReduction_2 _ _ _  = notHappyAtAll 
 
 happyReduce_3 = happySpecReduce_0 5 happyReduction_3
 happyReduction_3  =  HappyAbsSyn5
-		 (C_NoDefs_1
-	)
+                 (C_NoDefs_1
+        )
 
 happyReduce_4 = happySpecReduce_2 6 happyReduction_4
 happyReduction_4 (HappyAbsSyn18  happy_var_2)
-	(HappyAbsSyn7  happy_var_1)
-	 =  HappyAbsSyn6
-		 (C_Vardecl_1 happy_var_1 happy_var_2
-	)
+        (HappyAbsSyn7  happy_var_1)
+         =  HappyAbsSyn6
+                 (C_Vardecl_1 happy_var_1 happy_var_2
+        )
 happyReduction_4 _ _  = notHappyAtAll 
 
 happyReduce_5 = happyReduce 5 6 happyReduction_5
 happyReduction_5 (_ `HappyStk`
-	(HappyTerminal (TintVal happy_var_4)) `HappyStk`
-	_ `HappyStk`
-	(HappyAbsSyn18  happy_var_2) `HappyStk`
-	(HappyAbsSyn7  happy_var_1) `HappyStk`
-	happyRest)
-	 = HappyAbsSyn6
-		 (C_Arraydecl_1 happy_var_1 happy_var_2 (toInteger happy_var_4)
-	) `HappyStk` happyRest
+        (HappyTerminal (TintVal happy_var_4)) `HappyStk`
+        _ `HappyStk`
+        (HappyAbsSyn18  happy_var_2) `HappyStk`
+        (HappyAbsSyn7  happy_var_1) `HappyStk`
+        happyRest)
+         = HappyAbsSyn6
+                 (C_Arraydecl_1 happy_var_1 happy_var_2 (toInteger happy_var_4)
+        ) `HappyStk` happyRest
 happyReduction_5 _ = error "happyReduction_5: unexpected argument"
 
 happyReduce_6 = happyReduce 9 6 happyReduction_6
 happyReduction_6 (_ `HappyStk`
-	(HappyAbsSyn11  happy_var_8) `HappyStk`
-	_ `HappyStk`
-	(HappyAbsSyn7  happy_var_6) `HappyStk`
-	_ `HappyStk`
-	_ `HappyStk`
-	(HappyAbsSyn8  happy_var_3) `HappyStk`
-	_ `HappyStk`
-	(HappyAbsSyn18  happy_var_1) `HappyStk`
-	happyRest)
-	 = HappyAbsSyn6
-		 (C_Declfunc_1 happy_var_6 happy_var_1 happy_var_3 happy_var_8
-	) `HappyStk` happyRest
+        (HappyAbsSyn11  happy_var_8) `HappyStk`
+        _ `HappyStk`
+        (HappyAbsSyn7  happy_var_6) `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        (HappyAbsSyn8  happy_var_3) `HappyStk`
+        _ `HappyStk`
+        (HappyAbsSyn18  happy_var_1) `HappyStk`
+        happyRest)
+         = HappyAbsSyn6
+                 (C_Declfunc_1 happy_var_6 happy_var_1 happy_var_3 happy_var_8
+        ) `HappyStk` happyRest
 happyReduction_6 _ = error "happyReduction_6: unexpected argument"
 
 happyReduce_7 = happySpecReduce_1 7 happyReduction_7
 happyReduction_7 _
-	 =  HappyAbsSyn7
-		 (C_Inttype_1
-	)
+         =  HappyAbsSyn7
+                 (C_Inttype_1
+        )
 
 happyReduce_8 = happySpecReduce_1 7 happyReduction_8
 happyReduction_8 _
-	 =  HappyAbsSyn7
-		 (C_Realtype_1
-	)
+         =  HappyAbsSyn7
+                 (C_Realtype_1
+        )
 
 happyReduce_9 = happySpecReduce_1 7 happyReduction_9
 happyReduction_9 _
-	 =  HappyAbsSyn7
-		 (C_Booltype_1
-	)
+         =  HappyAbsSyn7
+                 (C_Booltype_1
+        )
 
 happyReduce_10 = happySpecReduce_1 7 happyReduction_10
 happyReduction_10 _
-	 =  HappyAbsSyn7
-		 (C_Chartype_1
-	)
+         =  HappyAbsSyn7
+                 (C_Chartype_1
+        )
 
 happyReduce_11 = happySpecReduce_0 8 happyReduction_11
 happyReduction_11  =  HappyAbsSyn8
-		 (C_Emptyformpars_1
-	)
+                 (C_Emptyformpars_1
+        )
 
 happyReduce_12 = happySpecReduce_1 8 happyReduction_12
 happyReduction_12 (HappyAbsSyn9  happy_var_1)
-	 =  HappyAbsSyn8
-		 (happy_var_1
-	)
+         =  HappyAbsSyn8
+                 (happy_var_1
+        )
 happyReduction_12 _  = notHappyAtAll 
 
 happyReduce_13 = happySpecReduce_3 9 happyReduction_13
 happyReduction_13 (HappyAbsSyn9  happy_var_3)
-	_
-	(HappyAbsSyn10  happy_var_1)
-	 =  HappyAbsSyn9
-		 (C_Lstformpars_1 happy_var_1 happy_var_3
-	)
+        _
+        (HappyAbsSyn10  happy_var_1)
+         =  HappyAbsSyn9
+                 (C_Lstformpars_1 happy_var_1 happy_var_3
+        )
 happyReduction_13 _ _ _  = notHappyAtAll 
 
 happyReduce_14 = happySpecReduce_1 9 happyReduction_14
 happyReduction_14 (HappyAbsSyn10  happy_var_1)
-	 =  HappyAbsSyn9
-		 (C_Lstformpars_1 happy_var_1 C_Emptyformpars_1
-	)
+         =  HappyAbsSyn9
+                 (C_Lstformpars_1 happy_var_1 C_Emptyformpars_1
+        )
 happyReduction_14 _  = notHappyAtAll 
 
 happyReduce_15 = happySpecReduce_2 10 happyReduction_15
 happyReduction_15 (HappyAbsSyn18  happy_var_2)
-	(HappyAbsSyn7  happy_var_1)
-	 =  HappyAbsSyn10
-		 (C_Declformpar_1 happy_var_1 happy_var_2
-	)
+        (HappyAbsSyn7  happy_var_1)
+         =  HappyAbsSyn10
+                 (C_Declformpar_1 happy_var_1 happy_var_2
+        )
 happyReduction_15 _ _  = notHappyAtAll 
 
 happyReduce_16 = happySpecReduce_3 11 happyReduction_16
 happyReduction_16 (HappyAbsSyn11  happy_var_3)
-	_
-	(HappyAbsSyn12  happy_var_1)
-	 =  HappyAbsSyn11
-		 (C_Lststats_1 happy_var_1 happy_var_3
-	)
+        _
+        (HappyAbsSyn12  happy_var_1)
+         =  HappyAbsSyn11
+                 (C_Lststats_1 happy_var_1 happy_var_3
+        )
 happyReduction_16 _ _ _  = notHappyAtAll 
 
 happyReduce_17 = happySpecReduce_0 11 happyReduction_17
 happyReduction_17  =  HappyAbsSyn11
-		 (C_Emptystat_1
-	)
+                 (C_Emptystat_1
+        )
 
 happyReduce_18 = happySpecReduce_2 12 happyReduction_18
 happyReduction_18 (HappyAbsSyn18  happy_var_2)
-	(HappyAbsSyn7  happy_var_1)
-	 =  HappyAbsSyn12
-		 (C_LocalDecl_1 happy_var_1 happy_var_2
-	)
+        (HappyAbsSyn7  happy_var_1)
+         =  HappyAbsSyn12
+                 (C_LocalDecl_1 happy_var_1 happy_var_2
+        )
 happyReduction_18 _ _  = notHappyAtAll 
 
 happyReduce_19 = happySpecReduce_3 12 happyReduction_19
 happyReduction_19 (HappyAbsSyn13  happy_var_3)
-	_
-	(HappyAbsSyn18  happy_var_1)
-	 =  HappyAbsSyn12
-		 (C_Assign_1 happy_var_1 happy_var_3
-	)
+        _
+        (HappyAbsSyn18  happy_var_1)
+         =  HappyAbsSyn12
+                 (C_Assign_1 happy_var_1 happy_var_3
+        )
 happyReduction_19 _ _ _  = notHappyAtAll 
 
 happyReduce_20 = happySpecReduce_3 12 happyReduction_20
 happyReduction_20 (HappyAbsSyn13  happy_var_3)
-	_
-	(HappyAbsSyn15  happy_var_1)
-	 =  HappyAbsSyn12
-		 (C_ArrAssign_1 happy_var_1 happy_var_3
-	)
+        _
+        (HappyAbsSyn15  happy_var_1)
+         =  HappyAbsSyn12
+                 (C_ArrAssign_1 happy_var_1 happy_var_3
+        )
 happyReduction_20 _ _ _  = notHappyAtAll 
 
 happyReduce_21 = happyReduce 4 12 happyReduction_21
 happyReduction_21 (_ `HappyStk`
-	(HappyAbsSyn16  happy_var_3) `HappyStk`
-	_ `HappyStk`
-	(HappyAbsSyn18  happy_var_1) `HappyStk`
-	happyRest)
-	 = HappyAbsSyn12
-		 (C_Funccall_1 happy_var_1 happy_var_3
-	) `HappyStk` happyRest
+        (HappyAbsSyn16  happy_var_3) `HappyStk`
+        _ `HappyStk`
+        (HappyAbsSyn18  happy_var_1) `HappyStk`
+        happyRest)
+         = HappyAbsSyn12
+                 (C_Funccall_1 happy_var_1 happy_var_3
+        ) `HappyStk` happyRest
 happyReduction_21 _ = error "happyReduction_21: unexpected argument"
 
 happyReduce_22 = happyReduce 5 12 happyReduction_22
 happyReduction_22 (_ `HappyStk`
-	(HappyAbsSyn11  happy_var_4) `HappyStk`
-	_ `HappyStk`
-	(HappyAbsSyn13  happy_var_2) `HappyStk`
-	_ `HappyStk`
-	happyRest)
-	 = HappyAbsSyn12
-		 (C_While_1 happy_var_2 happy_var_4
-	) `HappyStk` happyRest
+        (HappyAbsSyn11  happy_var_4) `HappyStk`
+        _ `HappyStk`
+        (HappyAbsSyn13  happy_var_2) `HappyStk`
+        _ `HappyStk`
+        happyRest)
+         = HappyAbsSyn12
+                 (C_While_1 happy_var_2 happy_var_4
+        ) `HappyStk` happyRest
 happyReduction_22 _ = error "happyReduction_22: unexpected argument"
 
 happyReduce_23 = happyReduce 10 12 happyReduction_23
 happyReduction_23 (_ `HappyStk`
-	(HappyAbsSyn11  happy_var_9) `HappyStk`
-	_ `HappyStk`
-	_ `HappyStk`
-	_ `HappyStk`
-	(HappyAbsSyn11  happy_var_5) `HappyStk`
-	_ `HappyStk`
-	_ `HappyStk`
-	(HappyAbsSyn13  happy_var_2) `HappyStk`
-	_ `HappyStk`
-	happyRest)
-	 = HappyAbsSyn12
-		 (C_If_t_e_1 happy_var_2 happy_var_5 happy_var_9
-	) `HappyStk` happyRest
+        (HappyAbsSyn11  happy_var_9) `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        (HappyAbsSyn11  happy_var_5) `HappyStk`
+        _ `HappyStk`
+        _ `HappyStk`
+        (HappyAbsSyn13  happy_var_2) `HappyStk`
+        _ `HappyStk`
+        happyRest)
+         = HappyAbsSyn12
+                 (C_If_t_e_1 happy_var_2 happy_var_5 happy_var_9
+        ) `HappyStk` happyRest
 happyReduction_23 _ = error "happyReduction_23: unexpected argument"
 
 happyReduce_24 = happySpecReduce_2 12 happyReduction_24
 happyReduction_24 (HappyAbsSyn18  happy_var_2)
-	_
-	 =  HappyAbsSyn12
-		 (C_Input_1 happy_var_2
-	)
+        _
+         =  HappyAbsSyn12
+                 (C_Input_1 happy_var_2
+        )
 happyReduction_24 _ _  = notHappyAtAll 
 
 happyReduce_25 = happySpecReduce_2 12 happyReduction_25
 happyReduction_25 (HappyAbsSyn13  happy_var_2)
-	_
-	 =  HappyAbsSyn12
-		 (C_Print_1 happy_var_2
-	)
+        _
+         =  HappyAbsSyn12
+                 (C_Print_1 happy_var_2
+        )
 happyReduction_25 _ _  = notHappyAtAll 
 
 happyReduce_26 = happySpecReduce_1 13 happyReduction_26
 happyReduction_26 (HappyAbsSyn14  happy_var_1)
-	 =  HappyAbsSyn13
-		 (C_Factor_1 happy_var_1
-	)
+         =  HappyAbsSyn13
+                 (C_Factor_1 happy_var_1
+        )
 happyReduction_26 _  = notHappyAtAll 
 
 happyReduce_27 = happySpecReduce_3 13 happyReduction_27
 happyReduction_27 (HappyAbsSyn13  happy_var_3)
-	_
-	(HappyAbsSyn13  happy_var_1)
-	 =  HappyAbsSyn13
-		 (C_AddExp_1 happy_var_1 happy_var_3
-	)
+        _
+        (HappyAbsSyn13  happy_var_1)
+         =  HappyAbsSyn13
+                 (C_AddExp_1 happy_var_1 happy_var_3
+        )
 happyReduction_27 _ _ _  = notHappyAtAll 
 
 happyReduce_28 = happySpecReduce_3 13 happyReduction_28
 happyReduction_28 (HappyAbsSyn13  happy_var_3)
-	_
-	(HappyAbsSyn13  happy_var_1)
-	 =  HappyAbsSyn13
-		 (C_SubExp_1 happy_var_1 happy_var_3
-	)
+        _
+        (HappyAbsSyn13  happy_var_1)
+         =  HappyAbsSyn13
+                 (C_SubExp_1 happy_var_1 happy_var_3
+        )
 happyReduction_28 _ _ _  = notHappyAtAll 
 
 happyReduce_29 = happySpecReduce_3 13 happyReduction_29
 happyReduction_29 (HappyAbsSyn13  happy_var_3)
-	_
-	(HappyAbsSyn13  happy_var_1)
-	 =  HappyAbsSyn13
-		 (C_MulExp_1 happy_var_1 happy_var_3
-	)
+        _
+        (HappyAbsSyn13  happy_var_1)
+         =  HappyAbsSyn13
+                 (C_MulExp_1 happy_var_1 happy_var_3
+        )
 happyReduction_29 _ _ _  = notHappyAtAll 
 
 happyReduce_30 = happySpecReduce_3 13 happyReduction_30
 happyReduction_30 (HappyAbsSyn13  happy_var_3)
-	_
-	(HappyAbsSyn13  happy_var_1)
-	 =  HappyAbsSyn13
-		 (C_DivExp_1 happy_var_1 happy_var_3
-	)
+        _
+        (HappyAbsSyn13  happy_var_1)
+         =  HappyAbsSyn13
+                 (C_DivExp_1 happy_var_1 happy_var_3
+        )
 happyReduction_30 _ _ _  = notHappyAtAll 
 
 happyReduce_31 = happySpecReduce_3 13 happyReduction_31
 happyReduction_31 (HappyAbsSyn13  happy_var_3)
-	_
-	(HappyAbsSyn13  happy_var_1)
-	 =  HappyAbsSyn13
-		 (C_AndExp_1 happy_var_1 happy_var_3
-	)
+        _
+        (HappyAbsSyn13  happy_var_1)
+         =  HappyAbsSyn13
+                 (C_AndExp_1 happy_var_1 happy_var_3
+        )
 happyReduction_31 _ _ _  = notHappyAtAll 
 
 happyReduce_32 = happySpecReduce_3 13 happyReduction_32
 happyReduction_32 (HappyAbsSyn13  happy_var_3)
-	_
-	(HappyAbsSyn13  happy_var_1)
-	 =  HappyAbsSyn13
-		 (C_OrExp_1 happy_var_1 happy_var_3
-	)
+        _
+        (HappyAbsSyn13  happy_var_1)
+         =  HappyAbsSyn13
+                 (C_OrExp_1 happy_var_1 happy_var_3
+        )
 happyReduction_32 _ _ _  = notHappyAtAll 
 
 happyReduce_33 = happySpecReduce_3 13 happyReduction_33
 happyReduction_33 (HappyAbsSyn13  happy_var_3)
-	_
-	(HappyAbsSyn13  happy_var_1)
-	 =  HappyAbsSyn13
-		 (C_EqExp_1 happy_var_1 happy_var_3
-	)
+        _
+        (HappyAbsSyn13  happy_var_1)
+         =  HappyAbsSyn13
+                 (C_EqExp_1 happy_var_1 happy_var_3
+        )
 happyReduction_33 _ _ _  = notHappyAtAll 
 
 happyReduce_34 = happySpecReduce_3 13 happyReduction_34
 happyReduction_34 (HappyAbsSyn13  happy_var_3)
-	_
-	(HappyAbsSyn13  happy_var_1)
-	 =  HappyAbsSyn13
-		 (C_GTExp_1 happy_var_1 happy_var_3
-	)
+        _
+        (HappyAbsSyn13  happy_var_1)
+         =  HappyAbsSyn13
+                 (C_GTExp_1 happy_var_1 happy_var_3
+        )
 happyReduction_34 _ _ _  = notHappyAtAll 
 
 happyReduce_35 = happySpecReduce_3 13 happyReduction_35
 happyReduction_35 (HappyAbsSyn13  happy_var_3)
-	_
-	(HappyAbsSyn13  happy_var_1)
-	 =  HappyAbsSyn13
-		 (C_LTExp_1 happy_var_1 happy_var_3
-	)
+        _
+        (HappyAbsSyn13  happy_var_1)
+         =  HappyAbsSyn13
+                 (C_LTExp_1 happy_var_1 happy_var_3
+        )
 happyReduction_35 _ _ _  = notHappyAtAll 
 
 happyReduce_36 = happySpecReduce_2 13 happyReduction_36
 happyReduction_36 (HappyAbsSyn13  happy_var_2)
-	_
-	 =  HappyAbsSyn13
-		 (C_NotExp_1 happy_var_2
-	)
+        _
+         =  HappyAbsSyn13
+                 (C_NotExp_1 happy_var_2
+        )
 happyReduction_36 _ _  = notHappyAtAll 
 
 happyReduce_37 = happySpecReduce_2 13 happyReduction_37
 happyReduction_37 (HappyAbsSyn13  happy_var_2)
-	_
-	 =  HappyAbsSyn13
-		 (C_MinExp_1 happy_var_2
-	)
+        _
+         =  HappyAbsSyn13
+                 (C_MinExp_1 happy_var_2
+        )
 happyReduction_37 _ _  = notHappyAtAll 
 
 happyReduce_38 = happySpecReduce_1 14 happyReduction_38
 happyReduction_38 (HappyTerminal (TintVal happy_var_1))
-	 =  HappyAbsSyn14
-		 (C_IntConst_1 (toInteger happy_var_1)
-	)
+         =  HappyAbsSyn14
+                 (C_IntConst_1 (toInteger happy_var_1)
+        )
 happyReduction_38 _  = notHappyAtAll 
 
 happyReduce_39 = happySpecReduce_1 14 happyReduction_39
 happyReduction_39 (HappyTerminal (TrealVal happy_var_1))
-	 =  HappyAbsSyn14
-		 (C_RealConst_1 happy_var_1
-	)
+         =  HappyAbsSyn14
+                 (C_RealConst_1 happy_var_1
+        )
 happyReduction_39 _  = notHappyAtAll 
 
 happyReduce_40 = happySpecReduce_1 14 happyReduction_40
 happyReduction_40 _
-	 =  HappyAbsSyn14
-		 (C_BoolConst_1 True
-	)
+         =  HappyAbsSyn14
+                 (C_BoolConst_1 True
+        )
 
 happyReduce_41 = happySpecReduce_1 14 happyReduction_41
 happyReduction_41 _
-	 =  HappyAbsSyn14
-		 (C_BoolConst_1 False
-	)
+         =  HappyAbsSyn14
+                 (C_BoolConst_1 False
+        )
 
 happyReduce_42 = happySpecReduce_1 14 happyReduction_42
 happyReduction_42 (HappyAbsSyn15  happy_var_1)
-	 =  HappyAbsSyn14
-		 (C_ArrayConst_1 happy_var_1
-	)
+         =  HappyAbsSyn14
+                 (C_ArrayConst_1 happy_var_1
+        )
 happyReduction_42 _  = notHappyAtAll 
 
 happyReduce_43 = happySpecReduce_1 14 happyReduction_43
 happyReduction_43 (HappyAbsSyn18  happy_var_1)
-	 =  HappyAbsSyn14
-		 (C_CNIdent_1 happy_var_1
-	)
+         =  HappyAbsSyn14
+                 (C_CNIdent_1 happy_var_1
+        )
 happyReduction_43 _  = notHappyAtAll 
 
 happyReduce_44 = happyReduce 4 14 happyReduction_44
 happyReduction_44 (_ `HappyStk`
-	(HappyAbsSyn17  happy_var_3) `HappyStk`
-	_ `HappyStk`
-	(HappyAbsSyn18  happy_var_1) `HappyStk`
-	happyRest)
-	 = HappyAbsSyn14
-		 (C_Funcinv_1 happy_var_1 happy_var_3
-	) `HappyStk` happyRest
+        (HappyAbsSyn17  happy_var_3) `HappyStk`
+        _ `HappyStk`
+        (HappyAbsSyn18  happy_var_1) `HappyStk`
+        happyRest)
+         = HappyAbsSyn14
+                 (C_Funcinv_1 happy_var_1 happy_var_3
+        ) `HappyStk` happyRest
 happyReduction_44 _ = error "happyReduction_44: unexpected argument"
 
 happyReduce_45 = happySpecReduce_3 14 happyReduction_45
 happyReduction_45 _
-	(HappyAbsSyn13  happy_var_2)
-	_
-	 =  HappyAbsSyn14
-		 (C_Expr_1 happy_var_2
-	)
+        (HappyAbsSyn13  happy_var_2)
+        _
+         =  HappyAbsSyn14
+                 (C_Expr_1 happy_var_2
+        )
 happyReduction_45 _ _ _  = notHappyAtAll 
 
 happyReduce_46 = happyReduce 4 15 happyReduction_46
 happyReduction_46 (_ `HappyStk`
-	(HappyAbsSyn13  happy_var_3) `HappyStk`
-	_ `HappyStk`
-	(HappyAbsSyn18  happy_var_1) `HappyStk`
-	happyRest)
-	 = HappyAbsSyn15
-		 (C_ArrayInd_1 happy_var_1 happy_var_3
-	) `HappyStk` happyRest
+        (HappyAbsSyn13  happy_var_3) `HappyStk`
+        _ `HappyStk`
+        (HappyAbsSyn18  happy_var_1) `HappyStk`
+        happyRest)
+         = HappyAbsSyn15
+                 (C_ArrayInd_1 happy_var_1 happy_var_3
+        ) `HappyStk` happyRest
 happyReduction_46 _ = error "happyReduction_46: unexpected argument"
 
 happyReduce_47 = happySpecReduce_0 16 happyReduction_47
 happyReduction_47  =  HappyAbsSyn16
-		 (C_Emptyactpars_1
-	)
+                 (C_Emptyactpars_1
+        )
 
 happyReduce_48 = happySpecReduce_1 16 happyReduction_48
 happyReduction_48 (HappyAbsSyn17  happy_var_1)
-	 =  HappyAbsSyn16
-		 (happy_var_1
-	)
+         =  HappyAbsSyn16
+                 (happy_var_1
+        )
 happyReduction_48 _  = notHappyAtAll 
 
 happyReduce_49 = happySpecReduce_3 17 happyReduction_49
 happyReduction_49 (HappyAbsSyn17  happy_var_3)
-	_
-	(HappyAbsSyn13  happy_var_1)
-	 =  HappyAbsSyn17
-		 (C_Lstactpars_1 happy_var_1 happy_var_3
-	)
+        _
+        (HappyAbsSyn13  happy_var_1)
+         =  HappyAbsSyn17
+                 (C_Lstactpars_1 happy_var_1 happy_var_3
+        )
 happyReduction_49 _ _ _  = notHappyAtAll 
 
 happyReduce_50 = happySpecReduce_1 17 happyReduction_50
 happyReduction_50 (HappyAbsSyn13  happy_var_1)
-	 =  HappyAbsSyn17
-		 (C_Lstactpars_1 happy_var_1 C_Emptyactpars_1
-	)
+         =  HappyAbsSyn17
+                 (C_Lstactpars_1 happy_var_1 C_Emptyactpars_1
+        )
 happyReduction_50 _  = notHappyAtAll 
 
 happyReduce_51 = happySpecReduce_1 18 happyReduction_51
 happyReduction_51 (HappyTerminal (TIdent happy_var_1))
-	 =  HappyAbsSyn18
-		 (C_Ident_1 happy_var_1
-	)
+         =  HappyAbsSyn18
+                 (C_Ident_1 happy_var_1
+        )
 happyReduction_51 _  = notHappyAtAll 
 
 happyNewToken action sts stk [] =
-	action 54 54 (error "reading EOF!") (HappyState action) sts stk []
+        action 54 54 (error "reading EOF!") (HappyState action) sts stk []
 
 happyNewToken action sts stk (tk:tks) =
-	let cont i = action i i tk (HappyState action) sts stk tks in
-	case tk of {
-	Tsemicolon -> cont 19;
-	TopenB -> cont 20;
-	TcloseB -> cont 21;
-	TopenSB -> cont 22;
-	TcloseSB -> cont 23;
-	TopenCB -> cont 24;
-	TcloseCB -> cont 25;
-	Ttowdots -> cont 26;
-	Tcomma -> cont 27;
-	Tequal -> cont 28;
-	Tand -> cont 29;
-	Tor -> cont 30;
-	Tassing -> cont 31;
-	Tadd -> cont 32;
-	Tmul -> cont 33;
-	Tsub -> cont 34;
-	Tdiv -> cont 35;
-	Tgt -> cont 36;
-	Tlt -> cont 37;
-	Tnot -> cont 38;
-	Ttrue -> cont 39;
-	Tfalse -> cont 40;
-	Tint -> cont 41;
-	Treal -> cont 42;
-	Tbool -> cont 43;
-	Tchar -> cont 44;
-	Tif -> cont 45;
-	Tthen -> cont 46;
-	Telse -> cont 47;
-	Twhile -> cont 48;
-	Tinput -> cont 49;
-	Tprint -> cont 50;
-	TIdent _ -> cont 51;
-	TintVal _ -> cont 52;
-	TrealVal _ -> cont 53;
-	}
+        let cont i = action i i tk (HappyState action) sts stk tks in
+        case tk of {
+        Tsemicolon -> cont 19;
+        TopenB -> cont 20;
+        TcloseB -> cont 21;
+        TopenSB -> cont 22;
+        TcloseSB -> cont 23;
+        TopenCB -> cont 24;
+        TcloseCB -> cont 25;
+        Ttowdots -> cont 26;
+        Tcomma -> cont 27;
+        Tequal -> cont 28;
+        Tand -> cont 29;
+        Tor -> cont 30;
+        Tassing -> cont 31;
+        Tadd -> cont 32;
+        Tmul -> cont 33;
+        Tsub -> cont 34;
+        Tdiv -> cont 35;
+        Tgt -> cont 36;
+        Tlt -> cont 37;
+        Tnot -> cont 38;
+        Ttrue -> cont 39;
+        Tfalse -> cont 40;
+        Tint -> cont 41;
+        Treal -> cont 42;
+        Tbool -> cont 43;
+        Tchar -> cont 44;
+        Tif -> cont 45;
+        Tthen -> cont 46;
+        Telse -> cont 47;
+        Twhile -> cont 48;
+        Tinput -> cont 49;
+        Tprint -> cont 50;
+        TIdent _ -> cont 51;
+        TintVal _ -> cont 52;
+        TrealVal _ -> cont 53;
+        }
 
 happyThen = \m k -> k m
 happyReturn = \a -> a
@@ -1399,7 +1399,7 @@ happyParse start_state = happyNewToken start_state notHappyAtAll notHappyAtAll
 
 happyAccept _ _ _ _ (HappyStk ans _) = 
 
-					   (happyReturn1 ans)
+                                           (happyReturn1 ans)
 
 -----------------------------------------------------------------------------
 -- Arrays only: do the next action
@@ -1465,10 +1465,10 @@ happyReduce _ _ _ (1) tk st sts stk
      = happyFail (1) tk st sts stk
 happyReduce k nt fn j tk _ sts stk
      = case happyDrop (k - ((1) :: Int)) sts of
-	 sts1@(((st1@(HappyState (action))):(_))) ->
-        	let r = fn stk in  -- it doesn't hurt to always seq here...
-       		happyDoSeq r (action nt j tk st1 sts1 r)
-	 _ -> error "happyReduce: unexpected value"
+         sts1@(((st1@(HappyState (action))):(_))) ->
+                let r = fn stk in  -- it doesn't hurt to always seq here...
+                happyDoSeq r (action nt j tk st1 sts1 r)
+         _ -> error "happyReduce: unexpected value"
 
 
 happyDrop (0) l = l
@@ -1496,7 +1496,7 @@ happyGoto action j tk _ = action j j tk (HappyState action)
 -- parse error if we are in recovery and we fail again
 happyFail  (1) _ _ _ _ =
 --	trace "failing" $ 
-    	happyError
+        happyError
 
 
 {-  We don't need state discarding for our restricted implementation of
@@ -1514,7 +1514,7 @@ happyFail  (1) tk old_st (((HappyState (action))):(sts))
 --                       save the old token and carry on.
 happyFail  i tk (HappyState (action)) sts stk =
 --      trace "entering error recovery" $
-	action (1) (1) tk (HappyState (action)) sts ( (HappyErrorToken (i)) `HappyStk` stk)
+        action (1) (1) tk (HappyState (action)) sts ( (HappyErrorToken (i)) `HappyStk` stk)
 
 -- Internal happy errors:
 

@@ -34,27 +34,27 @@ ppPrintCExprMain (ELet isRec ds e)
        (rec `utiAppend`
            ((utiIndent
                 (utiInterleave (utiStr ";\n")
-	                      [(utiStr n) `utiAppend`
+                              [(utiStr n) `utiAppend`
                                ((utiStr " = ") `utiAppend`
-                     	       (ppPrintCExprMain e)) | (n,e) <- ds]
+                               (ppPrintCExprMain e)) | (n,e) <- ds]
                 )
             ) `utiAppend`
                 ((utiStr "\nin ") `utiAppend`  (ppPrintCExprMain e))))
 
      where rec | isRec      = utiStr "rec\n  "
-	       | otherwise  = utiStr "\n  "
+               | otherwise  = utiStr "\n  "
 
 ppPrintCExprMain (ELam vs e)
    = (utiStr "\\") `utiAppend`
-	((utiInterleave (utiStr " ") (map utiStr vs)) `utiAppend`
+        ((utiInterleave (utiStr " ") (map utiStr vs)) `utiAppend`
      ((utiStr " -> ") `utiAppend` (utiIndent (ppPrintCExprMain e))))
 
 ppPrintCExprMain (ECase sw al)
    = (utiStr "case ") `utiAppend` ((ppPrintCExprMain sw)
      `utiAppend` ((utiStr " of\n" ) `utiAppend`
      ((utiIndent
-	(utiInterleave (utiStr ";\n")
-	(map ppPrintAlter al) ) )
+        (utiInterleave (utiStr ";\n")
+        (map ppPrintAlter al) ) )
      `utiAppend` (utiStr "\nend"))))
 
 

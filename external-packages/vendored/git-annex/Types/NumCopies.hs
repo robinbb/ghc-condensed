@@ -6,28 +6,28 @@
  -}
 
 module Types.NumCopies (
-	NumCopies,
-	configuredNumCopies,
-	fromNumCopies,
-	MinCopies,
-	configuredMinCopies,
-	fromMinCopies,
-	VerifiedCopy(..),
-	checkVerifiedCopy,
-	invalidateVerifiedCopy,
-	strongestVerifiedCopy,
-	deDupVerifiedCopies,
-	mkVerifiedCopy,
-	invalidatableVerifiedCopy,
-	withVerifiedCopy,
-	isSafeDrop,
-	SafeDropProof,
-	safeDropProofEndTime,
-	mkSafeDropProof,
-	ContentRemovalLock(..),
-	p2pDefaultLockContentRetentionDuration,
-	safeDropAnalysis,
-	SafeDropAnalysis(..),
+        NumCopies,
+        configuredNumCopies,
+        fromNumCopies,
+        MinCopies,
+        configuredMinCopies,
+        fromMinCopies,
+        VerifiedCopy(..),
+        checkVerifiedCopy,
+        invalidateVerifiedCopy,
+        strongestVerifiedCopy,
+        deDupVerifiedCopies,
+        mkVerifiedCopy,
+        invalidatableVerifiedCopy,
+        withVerifiedCopy,
+        isSafeDrop,
+        SafeDropProof,
+        safeDropProofEndTime,
+        mkSafeDropProof,
+        ContentRemovalLock(..),
+        p2pDefaultLockContentRetentionDuration,
+        safeDropAnalysis,
+        SafeDropAnalysis(..),
 ) where
 
 import Control.Monad ((>>=))
@@ -62,25 +62,25 @@ import Control.Monad.IO.Class (MonadIO)
 import Data.Time.Clock.POSIX (POSIXTime)
 
 newtype NumCopies = NumCopies Int
-	deriving (Ord, Eq, Show, Read)
+        deriving (Ord, Eq, Show, Read)
 
 -- Smart constructor; prevent configuring numcopies to 0 which would
 -- cause data loss.
 configuredNumCopies :: Int -> NumCopies
 configuredNumCopies n
-	| n > 0 = NumCopies n
-	| otherwise = NumCopies 1
+        | n > 0 = NumCopies n
+        | otherwise = NumCopies 1
 
 fromNumCopies :: NumCopies -> Int
 fromNumCopies (NumCopies n) = n
 
 newtype MinCopies = MinCopies Int
-	deriving (Ord, Eq, Show, Read)
+        deriving (Ord, Eq, Show, Read)
 
 configuredMinCopies :: Int -> MinCopies
 configuredMinCopies n
-	| n > 0 = MinCopies n
-	| otherwise = MinCopies 1
+        | n > 0 = MinCopies n
+        | otherwise = MinCopies 1
 
 fromMinCopies :: MinCopies -> Int
 fromMinCopies (MinCopies n) = n
@@ -88,38 +88,38 @@ fromMinCopies (MinCopies n) = n
 -- Indicates that a key's content is exclusively
 -- locked locally, pending removal.
 newtype ContentRemovalLock = ContentRemovalLock Key
-	deriving (Show)
+        deriving (Show)
 
 -- A verification that a copy of a key exists in a repository.
 data VerifiedCopy
-	{- Represents a recent verification that a copy of an
+        {- Represents a recent verification that a copy of an
 	 - object exists in a repository with the given UUID. -}
-	= RecentlyVerifiedCopy V
-	{- Use when a repository cannot be accessed, but it's
+        = RecentlyVerifiedCopy V
+        {- Use when a repository cannot be accessed, but it's
 	 - a trusted repository, which is on record as containing a key
 	 - and is presumably not going to lose its copy. -}
-	| TrustedCopy V
- 	{- The strongest proof of the existence of a copy.
+        | TrustedCopy V
+        {- The strongest proof of the existence of a copy.
 	 - Until its associated action is called to unlock it,
 	 - or connection with a remote repository is lost,
 	 - the copy is locked in the repository and is guaranteed
 	 - not to be removed by any git-annex process. Use
 	 - checkVerifiedCopy to detect loss of connection. -}
-	| LockedCopy V
-	deriving (Show)
+        | LockedCopy V
+        deriving (Show)
 
 data V = V
-	{ _getUUID :: UUID
-	, _checkVerifiedCopy :: IO (Either POSIXTime Bool)
-	, _invalidateVerifiedCopy :: IO ()
-	}
+        { _getUUID :: UUID
+        , _checkVerifiedCopy :: IO (Either POSIXTime Bool)
+        , _invalidateVerifiedCopy :: IO ()
+        }
 
 instance Show V where
-	show v = show (_getUUID v)
+        show v = show (_getUUID v)
 
 instance ToUUID VerifiedCopy where
-	toUUID = _getUUID . toV
-	
+        toUUID = _getUUID . toV
+        
 toV :: VerifiedCopy -> V
 toV (TrustedCopy v) = v
 toV (RecentlyVerifiedCopy v) = v
@@ -153,36 +153,36 @@ strongestVerifiedCopy a@(RecentlyVerifiedCopy _) _ = a
 -- Retains stronger verifications over weaker for the same uuid.
 deDupVerifiedCopies :: [VerifiedCopy] -> [VerifiedCopy]
 deDupVerifiedCopies l = M.elems $
-	M.fromListWith strongestVerifiedCopy (zip (map toUUID l) l)
+        M.fromListWith strongestVerifiedCopy (zip (map toUUID l) l)
 
 mkVerifiedCopy :: ToUUID u => (V -> VerifiedCopy) -> u -> VerifiedCopy
 mkVerifiedCopy mk u = mk $ V (toUUID u) (return (Right True)) (return ())
 
 invalidatableVerifiedCopy :: ToUUID u => (V -> VerifiedCopy) -> u -> IO (Either POSIXTime Bool) -> IO VerifiedCopy
 invalidatableVerifiedCopy mk u check = do
-	v <- newEmptyMVar
-	let invalidate = do
-		_ <- tryPutMVar v ()
-		return ()
-	let check' = ifM (isEmptyMVar v)
-		( check
-		, pure (Right False)
-		)
-	return $ mk $ V (toUUID u) check' invalidate
+        v <- newEmptyMVar
+        let invalidate = do
+                _ <- tryPutMVar v ()
+                return ()
+        let check' = ifM (isEmptyMVar v)
+                ( check
+                , pure (Right False)
+                )
+        return $ mk $ V (toUUID u) check' invalidate
 
 -- Constructs a VerifiedCopy, and runs the action, ensuring that the
 -- verified copy is invalidated when the action returns, or on error.
 withVerifiedCopy 
-	:: (MonadMask m, MonadIO m, ToUUID u)
-	=> (V -> VerifiedCopy)
-	-> u
-	-> IO (Either POSIXTime Bool)
-	-> (VerifiedCopy -> m a)
-	-> m a
+        :: (MonadMask m, MonadIO m, ToUUID u)
+        => (V -> VerifiedCopy)
+        -> u
+        -> IO (Either POSIXTime Bool)
+        -> (VerifiedCopy -> m a)
+        -> m a
 withVerifiedCopy mk u check = bracketIO setup cleanup
   where
-	setup = invalidatableVerifiedCopy mk u check
-	cleanup = invalidateVerifiedCopy
+        setup = invalidatableVerifiedCopy mk u check
+        cleanup = invalidateVerifiedCopy
 
 {- Check whether enough verification has been done of copies to allow
  - dropping content safely.
@@ -196,14 +196,14 @@ withVerifiedCopy mk u check = bracketIO setup cleanup
  -}
 isSafeDrop :: NumCopies -> MinCopies -> [VerifiedCopy] -> Maybe ContentRemovalLock -> Bool
 isSafeDrop n m l lck = case safeDropAnalysis n m l lck of
-	UnsafeDrop -> False
-	SafeDrop -> True
-	SafeDropCheckTime -> True
+        UnsafeDrop -> False
+        SafeDrop -> True
+        SafeDropCheckTime -> True
 
 data SafeDropAnalysis
-	= UnsafeDrop
-	| SafeDrop
-	| SafeDropCheckTime
+        = UnsafeDrop
+        | SafeDrop
+        | SafeDropCheckTime
 
 safeDropAnalysis :: NumCopies -> MinCopies -> [VerifiedCopy] -> Maybe ContentRemovalLock -> SafeDropAnalysis
 {- When a ContentRemovalLock is provided, the content is being
@@ -212,9 +212,9 @@ safeDropAnalysis :: NumCopies -> MinCopies -> [VerifiedCopy] -> Maybe ContentRem
  - So, no additional locking is needed; all we need is verifications
  - of any kind of enough other copies of the content. -}
 safeDropAnalysis (NumCopies n) (MinCopies m) l (Just (ContentRemovalLock _)) =
-	if length (deDupVerifiedCopies l) >= max n m
-		then SafeDrop
-		else UnsafeDrop
+        if length (deDupVerifiedCopies l) >= max n m
+                then SafeDrop
+                else UnsafeDrop
 {- Dropping from a remote repo.
  -
  - To guarantee MinCopies is never violated, at least that many LockedCopy
@@ -228,11 +228,11 @@ safeDropAnalysis (NumCopies n) (MinCopies m) l (Just (ContentRemovalLock _)) =
  - all special remotes support locking.
  -}
 safeDropAnalysis (NumCopies n) (MinCopies m) l Nothing
-	| n == 0 && m == 0 = SafeDrop
-	| length (deDupVerifiedCopies l) >= n 
-		&& length (filter fullVerification l) >= m =
-			SafeDropCheckTime
-	| otherwise = UnsafeDrop
+        | n == 0 && m == 0 = SafeDrop
+        | length (deDupVerifiedCopies l) >= n 
+                && length (filter fullVerification l) >= m =
+                        SafeDropCheckTime
+        | otherwise = UnsafeDrop
 
 fullVerification :: VerifiedCopy -> Bool
 fullVerification (LockedCopy _) = True
@@ -252,7 +252,7 @@ p2pDefaultLockContentRetentionDuration = Duration (60*10)
 --
 -- It may only be safe up until a given POSIXTime.
 data SafeDropProof = SafeDropProof NumCopies MinCopies [VerifiedCopy] (Maybe POSIXTime) (Maybe ContentRemovalLock)
-	deriving (Show)
+        deriving (Show)
 
 safeDropProofEndTime :: SafeDropProof -> Maybe POSIXTime
 safeDropProofEndTime (SafeDropProof _ _ _ t _) = t
@@ -261,15 +261,15 @@ safeDropProofEndTime (SafeDropProof _ _ _ t _) = t
 -- before constructing the proof.
 mkSafeDropProof :: NumCopies -> MinCopies -> [VerifiedCopy] -> Maybe ContentRemovalLock -> IO (Either [VerifiedCopy] SafeDropProof)
 mkSafeDropProof need mincopies have removallock = do
-	l <- mapM checkVerifiedCopy have
-	let stillhave = map fst $ 
-		filter (either (const True) id . snd) (zip have l)
-	return $ case safeDropAnalysis need mincopies stillhave removallock of
-		SafeDrop -> Right $
-			SafeDropProof need mincopies stillhave Nothing removallock
-		SafeDropCheckTime -> Right $
-			let endtime = case lefts l of
-				[] -> Nothing
-				ts -> Just (minimum ts)
-			in SafeDropProof need mincopies stillhave endtime removallock
-		UnsafeDrop -> Left stillhave
+        l <- mapM checkVerifiedCopy have
+        let stillhave = map fst $ 
+                filter (either (const True) id . snd) (zip have l)
+        return $ case safeDropAnalysis need mincopies stillhave removallock of
+                SafeDrop -> Right $
+                        SafeDropProof need mincopies stillhave Nothing removallock
+                SafeDropCheckTime -> Right $
+                        let endtime = case lefts l of
+                                [] -> Nothing
+                                ts -> Just (minimum ts)
+                        in SafeDropProof need mincopies stillhave endtime removallock
+                UnsafeDrop -> Left stillhave

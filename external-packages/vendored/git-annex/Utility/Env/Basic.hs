@@ -5,11 +5,10 @@
  - License: BSD-2-clause
  -}
 
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.Env.Basic (
-	getEnv,
-	getEnvDefault,
+        getEnv,
+        getEnvDefault,
 ) where
 
 import Data.Function ((.))

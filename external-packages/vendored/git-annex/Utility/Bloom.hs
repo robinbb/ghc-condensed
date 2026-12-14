@@ -6,16 +6,16 @@
  -}
 
 module Utility.Bloom (
-	Bloom,
-	safeSuggestSizing,
-	Hashable(..),
-	cheapHashes,
-	elemB,
-	notElemB,
+        Bloom,
+        safeSuggestSizing,
+        Hashable(..),
+        cheapHashes,
+        elemB,
+        notElemB,
 
-	newMB,
-	insertMB,
-	unsafeFreezeMB,
+        newMB,
+        insertMB,
+        unsafeFreezeMB,
 ) where
 
 import Data.Bool (Bool)

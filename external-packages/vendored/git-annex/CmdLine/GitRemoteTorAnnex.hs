@@ -20,16 +20,16 @@ import CmdLine.GitRemoteP2PAnnex (runner)
 run :: [String] -> IO ()
 run = runner mkaddress
   where
- 	mkaddress address =
-		let (onionaddress, onionport)
-			| '/' `elem` address = parseAddressPort $
-				reverse $ takeWhile (/= '/') $ reverse address
-			| otherwise = parseAddressPort address
-		in TorAnnex onionaddress onionport
+        mkaddress address =
+                let (onionaddress, onionport)
+                        | '/' `elem` address = parseAddressPort $
+                                reverse $ takeWhile (/= '/') $ reverse address
+                        | otherwise = parseAddressPort address
+                in TorAnnex onionaddress onionport
 
 parseAddressPort :: String -> (OnionAddress, OnionPort)
 parseAddressPort s = 
-	let (a, sp) = separate (== ':') s
-	in case readish sp of
-		Nothing -> giveup "onion address must include port number"
-		Just p -> (OnionAddress a, p)
+        let (a, sp) = separate (== ':') s
+        in case readish sp of
+                Nothing -> giveup "onion address must include port number"
+                Just p -> (OnionAddress a, p)

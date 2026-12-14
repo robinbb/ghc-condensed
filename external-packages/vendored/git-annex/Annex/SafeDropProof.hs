@@ -8,10 +8,10 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 module Annex.SafeDropProof (
-	SafeDropProof,
-	safeDropProofEndTime,
-	safeDropProofExpired,
-	checkSafeDropProofEndTime,
+        SafeDropProof,
+        safeDropProofEndTime,
+        safeDropProofExpired,
+        checkSafeDropProofEndTime,
 ) where
 
 import Data.String (fromString)
@@ -27,14 +27,14 @@ import Data.Time.Clock.POSIX
 
 safeDropProofExpired :: Annex ()
 safeDropProofExpired = do
-	showNote "unsafe"
-	showLongNote $ UnquotedString
-		"Dropping took too long, and locks may have expired."
+        showNote "unsafe"
+        showLongNote $ UnquotedString
+                "Dropping took too long, and locks may have expired."
 
 checkSafeDropProofEndTime :: Maybe SafeDropProof -> IO Bool
 checkSafeDropProofEndTime p = case safeDropProofEndTime =<< p of
-	Nothing -> return True
-	Just endtime -> do
-		now <- getPOSIXTime
-		return (endtime > now)
+        Nothing -> return True
+        Just endtime -> do
+                now <- getPOSIXTime
+                return (endtime > now)
 

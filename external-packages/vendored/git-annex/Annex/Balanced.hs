@@ -39,23 +39,23 @@ type BalancedPicker = S.Set UUID -> Key -> Int -> [UUID]
 -- when later using the BalancedPicker. Neither set can be empty.
 balancedPicker :: S.Set UUID -> BalancedPicker
 balancedPicker s = \s' key num ->
-	let n = calcMac tointeger HmacSha256 combineduuids (serializeKey' key)
-	    m = fromIntegral (S.size s')
-	in map (\i -> S.elemAt (fromIntegral ((n + i) `mod` m)) s') 
-		[0..fromIntegral (num - 1)]
+        let n = calcMac tointeger HmacSha256 combineduuids (serializeKey' key)
+            m = fromIntegral (S.size s')
+        in map (\i -> S.elemAt (fromIntegral ((n + i) `mod` m)) s') 
+                [0..fromIntegral (num - 1)]
   where
-	combineduuids = mconcat (map fromUUID (S.toAscList s))
+        combineduuids = mconcat (map fromUUID (S.toAscList s))
 
-	tointeger :: HashDigest -> Integer
-	tointeger = L.foldl' (\i b -> (i `shiftL` 8) + fromIntegral b) 0 
-		. B.unpack . hashDigestByteString
+        tointeger :: HashDigest -> Integer
+        tointeger = L.foldl' (\i b -> (i `shiftL` 8) + fromIntegral b) 0 
+                . B.unpack . hashDigestByteString
 
 {- The selection for a given key never changes. -}
 prop_balanced_stable :: Bool
 prop_balanced_stable = and
-	[ balancedPicker us us k 1 == [toUUID "332"]
-	, balancedPicker us us k 3 == [toUUID "332", toUUID "333", toUUID "334"]
-	]
+        [ balancedPicker us us k 1 == [toUUID "332"]
+        , balancedPicker us us k 3 == [toUUID "332", toUUID "333", toUUID "334"]
+        ]
   where
-	us = S.fromList $ map (toUUID . show) [1..500 :: Int]
-	k = fromJust $ deserializeKey "WORM--test"
+        us = S.fromList $ map (toUUID . show) [1..500 :: Int]
+        k = fromJust $ deserializeKey "WORM--test"

@@ -24,21 +24,21 @@ data DynamicConfig a = DynamicConfig (IO a, TMVar a) | StaticConfig a
 mkDynamicConfig :: CommandRunner a -> Maybe String -> a -> STM (DynamicConfig a)
 mkDynamicConfig _ Nothing static = return $ StaticConfig static
 mkDynamicConfig cmdrunner (Just cmd) _ = do
-	tmvar <- newEmptyTMVar
-	return $ DynamicConfig (cmdrunner cmd, tmvar)
+        tmvar <- newEmptyTMVar
+        return $ DynamicConfig (cmdrunner cmd, tmvar)
 
 getDynamicConfig :: DynamicConfig a -> IO a
 getDynamicConfig (StaticConfig v) = return v
 getDynamicConfig (DynamicConfig (a, tmvar)) = 
-	go =<< atomically (tryReadTMVar tmvar)
+        go =<< atomically (tryReadTMVar tmvar)
   where
-	go Nothing = do
-		v <- a
-		atomically $ do
-			_ <- tryTakeTMVar tmvar
-			putTMVar tmvar v
-		return v
-	go (Just v) = return v
+        go Nothing = do
+                v <- a
+                atomically $ do
+                        _ <- tryTakeTMVar tmvar
+                        putTMVar tmvar v
+                return v
+        go (Just v) = return v
 
 type CommandRunner a = String -> IO a
 

@@ -6,10 +6,10 @@
  -}
 
 module Annex.Action (
-	action,
-	verifiedAction,
-	quiesce,
-	stopCoProcesses,
+        action,
+        verifiedAction,
+        quiesce,
+        stopCoProcesses,
 ) where
 
 import Data.Either (Either(Left, Right))
@@ -32,17 +32,17 @@ import qualified Database.Keys
 {- Runs an action that may throw exceptions, catching and displaying them. -}
 action :: Annex () -> Annex Bool
 action a = tryNonAsync a >>= \case
-	Right () -> return True
-	Left e -> do
-		warning (UnquotedString (show e))
-		return False
+        Right () -> return True
+        Left e -> do
+                warning (UnquotedString (show e))
+                return False
 
 verifiedAction :: Annex Verification -> Annex (Bool, Verification)
 verifiedAction a = tryNonAsync a >>= \case
-	Right v -> return (True, v)
-	Left e -> do
-		warning (UnquotedString (show e))
-		return (False, UnVerified)
+        Right v -> return (True, v)
+        Left e -> do
+                warning (UnquotedString (show e))
+                return (False, UnVerified)
 
 {- Rn all cleanup actions, save all state, stop all long-running child
  - processes.
@@ -55,20 +55,20 @@ verifiedAction a = tryNonAsync a >>= \case
  -}
 quiesce :: Bool -> Annex ()
 quiesce nocommit = do
-	cas <- Annex.withState $ \st -> return 
-		( st { Annex.cleanupactions = mempty }
-		, Annex.cleanupactions st
-		)
-	sequence_ (M.elems cas)
-	saveState nocommit
-	stopCoProcesses
-	Database.Keys.closeDb
+        cas <- Annex.withState $ \st -> return 
+                ( st { Annex.cleanupactions = mempty }
+                , Annex.cleanupactions st
+                )
+        sequence_ (M.elems cas)
+        saveState nocommit
+        stopCoProcesses
+        Database.Keys.closeDb
 
 {- Stops all long-running child processes, including git query processes. -}
 stopCoProcesses :: Annex ()
 stopCoProcesses = do
-	catFileStop
-	checkAttrStop
-	hashObjectStop
-	checkIgnoreStop
-	emptyTransferrerPool
+        catFileStop
+        checkAttrStop
+        hashObjectStop
+        checkIgnoreStop
+        emptyTransferrerPool

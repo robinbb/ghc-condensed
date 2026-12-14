@@ -491,7 +491,7 @@ instance Diagnostic PsMessage where
     PsUnknownMessage m                            -> diagnosticReason m
     PsHeaderMessage  m                            -> psHeaderMessageReason m
     PsWarnBidirectionalFormatChars{}              -> WarningWithFlag Opt_WarnUnicodeBidirectionalFormatCharacters
-    PsWarnTab{}                                   -> WarningWithFlag Opt_WarnTabs
+    PsWarnTab{}                                   -> ErrorWithoutFlag
     PsErrOperatorWhitespaceExtConflict{}          -> ErrorWithoutFlag
     PsWarnOperatorWhitespace{}                    -> WarningWithFlag Opt_WarnOperatorWhitespace
     PsWarnHaddockInvalidPos                       -> WarningWithFlag Opt_WarnInvalidHaddock

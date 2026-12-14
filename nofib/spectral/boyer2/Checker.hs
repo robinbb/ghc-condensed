@@ -29,14 +29,14 @@ tautologyp (term@(Cons (x, y)), truelst, falselst) =
     if truep (term, truelst) then True
     else if falsep (term, falselst) then False
     else case x of
-    	Atom "if" -> if truep (car y, truelst) then
-                     	tautologyp (cadr y, truelst, falselst)
+        Atom "if" -> if truep (car y, truelst) then
+                        tautologyp (cadr y, truelst, falselst)
                      else if falsep (car y, falselst) then
-                     	tautologyp (caddr y, truelst, falselst)
+                        tautologyp (caddr y, truelst, falselst)
                      else
                         (tautologyp (cadr y, Cons (car y, truelst), falselst)) &&
                         (tautologyp (caddr y, truelst, Cons (car y, falselst)))
-    	_         -> False
+        _         -> False
 
 truep :: (Lisplist, Lisplist) -> Bool
 truep (Nil, _) = False

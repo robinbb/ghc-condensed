@@ -11,15 +11,15 @@ import qualified Data.ByteString.Lazy.Char8 as B
 %wrapper "monad-bytestring"
 %encoding "Latin1"
 
-$digit = 0-9			-- digits
-$alpha = [a-zA-Z]		-- alphabetic characters
+$digit = 0-9                    -- digits
+$alpha = [a-zA-Z]               -- alphabetic characters
 
 tokens :-
 
-  $white+				;
-  "--".*				;
-  let					{ tok (\p _ -> Let p) }
-  in					{ tok (\p _ -> In p) }
+  $white+                               ;
+  "--".*                                ;
+  let                                   { tok (\p _ -> Let p) }
+  in                                    { tok (\p _ -> In p) }
   $digit+                               { tok (\p s -> Int p (read (B.unpack s))) }
   [\=\+\-\*\/\(\)]                      { tok (\p s -> Sym p ((maybe (error "head: empty list") NE.head . NE.nonEmpty) (B.unpack s))) }
   $alpha [$alpha $digit \_ \']*         { tok (\p s -> Var p (B.unpack s)) }
@@ -32,11 +32,11 @@ tok f (p,_,input,_) len = return (f p (B.take (fromIntegral len) input))
 
 -- The token type:
 data Token =
-	Let AlexPosn		|
-	In  AlexPosn		|
-	Sym AlexPosn Char	|
+        Let AlexPosn            |
+        In  AlexPosn            |
+        Sym AlexPosn Char       |
         Var AlexPosn String     |
-	Int AlexPosn Int	|
+        Int AlexPosn Int        |
         Err AlexPosn            |
         EOF
         deriving (Eq,Ord,Show)
@@ -46,13 +46,13 @@ data Token =
 alexEOF = return EOF
 
 main = if test1 /= result1 then do print test1; exitFailure
-			   else exitWith ExitSuccess
+                           else exitWith ExitSuccess
 
 scanner str = runAlex str $ do
   let loop = do tk <- alexMonadScan
                 if tk == EOF
                         then return [tk]
-			else do toks <- loop
+                        else do toks <- loop
                                 return (tk:toks)
   loop
 

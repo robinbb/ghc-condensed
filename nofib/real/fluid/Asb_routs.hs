@@ -11,8 +11,8 @@
 -}
 
 module Asb_routs
-	( get_asb_table, get_val, list_inner_prod, list_match_prod, add_mat, add_u, mult )
-	where
+        ( get_asb_table, get_val, list_inner_prod, list_match_prod, add_mat, add_u, mult )
+        where
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
@@ -23,7 +23,7 @@ import Data.Int (Int)
 import Prelude (Num((*), (+)))
 
 import Defs
-import S_Array	-- not needed w/ proper module handling
+import S_Array  -- not needed w/ proper module handling
 import Data.Ix
 
 -----------------------------------------------------------
@@ -38,19 +38,19 @@ import Data.Ix
 -----------------------------------------------------------
 
 get_asb_table :: Int -> Int -> Int -> (My_Array Int [Int]) ->
-	(My_Array Int [(Int,Int)])
+        (My_Array Int [(Int,Int)])
 
 get_asb_table total e_total nodel steer =
-	s_accumArray (++) [] (1,total)
-	(
-		concat
-		[ zipWith f1 (steer!^e) (map (\z->[(e,z)]) range_nodel)
-			| e <- range (1,e_total)
-		]
-	)
-	where
-	range_nodel = range (1,nodel)
-	f1 = \x y->(x,y)
+        s_accumArray (++) [] (1,total)
+        (
+                concat
+                [ zipWith f1 (steer!^e) (map (\z->[(e,z)]) range_nodel)
+                        | e <- range (1,e_total)
+                ]
+        )
+        where
+        range_nodel = range (1,nodel)
+        f1 = \x y->(x,y)
 
 -----------------------------------------------------------
 -- syntaxes for generating velocity and pressure         --
@@ -81,7 +81,7 @@ list_inner_prod = \x y -> sum (zipWith (*) x y)
 
 list_match_prod :: [Frac_type] -> [Frac_type] -> Frac_type
 list_match_prod =
-	\x y -> sum (zipWith mult x y)
+        \x y -> sum (zipWith mult x y)
 
 -----------------------------------------------------------
 -- modified (*): check first if the 2nd arg is 0         --
@@ -95,10 +95,10 @@ mult x y = x * y
 -----------------------------------------------------------
 
 add_mat
-	:: (My_Array Int Frac_type) -> (My_Array Int Frac_type)
-	-> (My_Array Int Frac_type)
+        :: (My_Array Int Frac_type) -> (My_Array Int Frac_type)
+        -> (My_Array Int Frac_type)
 add_mat a b =
-	s_listArray (s_bounds a) (zipWith (+) (s_elems a) (s_elems b))
+        s_listArray (s_bounds a) (zipWith (+) (s_elems a) (s_elems b))
 
 -----------------------------------------------------------
 -- Adding 2 vector pairs.  Used in TG iteration and      --
@@ -106,11 +106,11 @@ add_mat a b =
 -----------------------------------------------------------
 
 add_u
-	:: (My_Array Int Frac_type,My_Array Int Frac_type)
-	-> (My_Array Int Frac_type,My_Array Int Frac_type)
-	-> (My_Array Int Frac_type,My_Array Int Frac_type)
+        :: (My_Array Int Frac_type,My_Array Int Frac_type)
+        -> (My_Array Int Frac_type,My_Array Int Frac_type)
+        -> (My_Array Int Frac_type,My_Array Int Frac_type)
 add_u = \ a b ->
-	(
-		add_mat (fst a) (fst b),
-		add_mat (snd a) (snd b)
-	)
+        (
+                add_mat (fst a) (fst b),
+                add_mat (snd a) (snd b)
+        )

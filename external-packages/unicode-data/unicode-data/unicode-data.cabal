@@ -56,7 +56,6 @@ common default-extensions
 common compile-options
   ghc-options: -Wall
                -Widentities
-               -Wtabs
   default-language: Haskell2010
 
 flag dev-has-icu

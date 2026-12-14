@@ -13,41 +13,41 @@ import Defs
 -----------------------------------------------------------
 
 cc_list :: () ->
-	[
-		(
-			[Frac_type],
-			[Frac_type],
-			[Frac_type],
-			[(Frac_type,Frac_type)],
-			[(Frac_type,Frac_type)],
-			[(Frac_type,Frac_type)]
-		)
-	]
+        [
+                (
+                        [Frac_type],
+                        [Frac_type],
+                        [Frac_type],
+                        [(Frac_type,Frac_type)],
+                        [(Frac_type,Frac_type)],
+                        [(Frac_type,Frac_type)]
+                )
+        ]
 cc_list () =
-	[
-		select [a11 (),a12 (),a13 (),a14 (),a15 (),a16 ()],
-		select [a12 (),a22 (),a23 (),a24 (),a25 (),a26 ()],
-		select [a13 (),a23 (),a33 (),a34 (),a35 (),a36 ()],
-		select [a14 (),a24 (),a34 (),a44 (),a45 (),a46 ()],
-		select [a15 (),a25 (),a35 (),a45 (),a55 (),a56 ()],
-		select [a16 (),a26 (),a36 (),a46 (),a56 (),a66 ()]
-	]
-	where
-	select tup_list =
-		(
-			map select1 tup_list,
-			map select2 tup_list,
-			map select3 tup_list,
-			map select4 tup_list,
-			map select5 tup_list,
-			map select6 tup_list
-		)
-	select1 = \(x,_,_,_,_,_) -> x
-	select2 = \(_,x,_,_,_,_) -> x
-	select3 = \(_,_,x,_,_,_) -> x
-	select4 = \(_,_,_,x,_,_) -> x
-	select5 = \(_,_,_,_,x,_) -> x
-	select6 = \(_,_,_,_,_,x) -> x
+        [
+                select [a11 (),a12 (),a13 (),a14 (),a15 (),a16 ()],
+                select [a12 (),a22 (),a23 (),a24 (),a25 (),a26 ()],
+                select [a13 (),a23 (),a33 (),a34 (),a35 (),a36 ()],
+                select [a14 (),a24 (),a34 (),a44 (),a45 (),a46 ()],
+                select [a15 (),a25 (),a35 (),a45 (),a55 (),a56 ()],
+                select [a16 (),a26 (),a36 (),a46 (),a56 (),a66 ()]
+        ]
+        where
+        select tup_list =
+                (
+                        map select1 tup_list,
+                        map select2 tup_list,
+                        map select3 tup_list,
+                        map select4 tup_list,
+                        map select5 tup_list,
+                        map select6 tup_list
+                )
+        select1 = \(x,_,_,_,_,_) -> x
+        select2 = \(_,x,_,_,_,_) -> x
+        select3 = \(_,_,x,_,_,_) -> x
+        select4 = \(_,_,_,x,_,_) -> x
+        select5 = \(_,_,_,_,x,_) -> x
+        select6 = \(_,_,_,_,_,x) -> x
 
 c4 = 4 :: Frac_type
 c9 = (-9) :: Frac_type
@@ -117,25 +117,25 @@ a66 () = (c160,c160,c96,(c128,c384),(c128,c384),(c384,c384))
 -----------------------------------------------------------
 
 c_mat :: () ->
-	My_Array Int (((Frac_type,Frac_type,Frac_type),
-		(Frac_type,Frac_type,Frac_type))
-	-> ([Frac_type],[Frac_type]) -> [Frac_type])
+        My_Array Int (((Frac_type,Frac_type,Frac_type),
+                (Frac_type,Frac_type,Frac_type))
+        -> ([Frac_type],[Frac_type]) -> [Frac_type])
 
 c_mat () = -- parameter: element_factors velocities
-	s_listArray bnds (map f1 (cc_list ()))
-	where
-	f1 (col1,col2,col3,col4,col5,col6) =
-		\(y1,y2) (u1,u2) -> zipWith (+) (f3 y1 u1) (f3 y2 u2)
-		where
-		f3 = \(gd1,gd2,gd3) u ->
-			map (\col->list_inner_prod col u)
-			[
-				map ((*) gd1) col1,
-				map ((*) gd2) col2,
-				map ((*) gd3) col3,
-				map (f2 gd2 gd3) col4,
-				map (f2 gd1 gd3) col5,
-				map (f2 gd1 gd2) col6
-			]
-	f2 = \g1 g2 x -> (fst x) * g1 + (snd x) * g2
-	bnds = (1,v_nodel)
+        s_listArray bnds (map f1 (cc_list ()))
+        where
+        f1 (col1,col2,col3,col4,col5,col6) =
+                \(y1,y2) (u1,u2) -> zipWith (+) (f3 y1 u1) (f3 y2 u2)
+                where
+                f3 = \(gd1,gd2,gd3) u ->
+                        map (\col->list_inner_prod col u)
+                        [
+                                map ((*) gd1) col1,
+                                map ((*) gd2) col2,
+                                map ((*) gd3) col3,
+                                map (f2 gd2 gd3) col4,
+                                map (f2 gd1 gd3) col5,
+                                map (f2 gd1 gd2) col6
+                        ]
+        f2 = \g1 g2 x -> (fst x) * g1 + (snd x) * g2
+        bnds = (1,v_nodel)

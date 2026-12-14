@@ -35,17 +35,17 @@ import qualified Data.Map as M
 {- Generates a gpg user id that is not used by any existing secret key -}
 newUserId :: GpgCmd -> IO UserId
 newUserId cmd = do
-	oldkeys <- secretKeys cmd
-	username <- either (const "unknown") id <$> myUserName
-	let basekeyname = username ++ "'s git-annex encryption key"
-	return $ fromMaybe (error "internal") $ headMaybe $
-		filter (\n -> M.null $ M.filter (== n) oldkeys)
-			( basekeyname
-			: map (\n -> basekeyname ++ show n) ([2..] :: [Int])
-			)
+        oldkeys <- secretKeys cmd
+        username <- either (const "unknown") id <$> myUserName
+        let basekeyname = username ++ "'s git-annex encryption key"
+        return $ fromMaybe (error "internal") $ headMaybe $
+                filter (\n -> M.null $ M.filter (== n) oldkeys)
+                        ( basekeyname
+                        : map (\n -> basekeyname ++ show n) ([2..] :: [Int])
+                        )
 
 data EnableEncryption = HybridEncryption | SharedEncryption | NoEncryption
-	deriving (Eq)
+        deriving (Eq)
 
 {- Generates Remote configuration for encryption. -}
 configureEncryption :: EnableEncryption -> (RemoteConfigField, ProposedAccepted String)

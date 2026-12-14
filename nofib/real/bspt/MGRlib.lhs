@@ -4,9 +4,9 @@
 	Window manager functions by picking up escaped command
 	from standard output.
 
->		(setTextRegion, textReset, clear, clearEvent, func,
-> 		 line, setCursor, setEvent, setMode, shapeWindow,
-> 		 stringTo, printOver, movePrintTo,writeVert)
+>               (setTextRegion, textReset, clear, clearEvent, func,
+>                line, setCursor, setEvent, setMode, shapeWindow,
+>                stringTo, printOver, movePrintTo,writeVert)
 
 > where
 
@@ -23,8 +23,8 @@
 > import Prelude (Num((+), (-)))
 > command :: String -> [Int] -> String
 > command str ns = ('\ESC':foldr f "" ns)
-> 		where f n "" = show n ++ str
-> 		      f n s  = show n ++ "," ++ s
+>               where f n "" = show n ++ str
+>                     f n s  = show n ++ "," ++ s
 
 	
 
@@ -110,8 +110,8 @@
 	
 > printOver :: Int -> Int -> String -> String
 > printOver w h str = concat [func 0, stringTo 0 w h (take (length str) spaces),func 4,stringTo 0 w h str,func 15]
->		where
-> 		spaces = ' ':spaces
+>               where
+>               spaces = ' ':spaces
 
         movePrintTo : Puts print in a text Region
 

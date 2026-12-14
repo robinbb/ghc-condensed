@@ -48,7 +48,6 @@ library
   ghc-options:
     -Wall
     -fno-ignore-asserts
-    -Wtabs
     -Wno-unticked-promoted-constructors
 
   if impl(ghc >= 8.0)

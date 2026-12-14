@@ -50,116 +50,116 @@ modifyDaemonStatus_ a = modifyDaemonStatus $ \s -> (a s, ())
 
 modifyDaemonStatus :: (DaemonStatus -> (DaemonStatus, b)) -> Assistant b
 modifyDaemonStatus a = do
-	dstatus <- getAssistant daemonStatusHandle
-	liftIO $ do
-		(s, b) <- atomically $ do
-			r@(!s, _) <- a <$> readTVar dstatus
-			writeTVar dstatus s
-			return r
-		sendNotification $ changeNotifier s
-		return b
+        dstatus <- getAssistant daemonStatusHandle
+        liftIO $ do
+                (s, b) <- atomically $ do
+                        r@(!s, _) <- a <$> readTVar dstatus
+                        writeTVar dstatus s
+                        return r
+                sendNotification $ changeNotifier s
+                return b
 
 {- Returns a function that updates the lists of syncable remotes
  - and other associated information. -}
 calcSyncRemotes :: Annex (DaemonStatus -> DaemonStatus)
 calcSyncRemotes = do
-	rs <- filterM (liftIO . getDynamicConfig . remoteAnnexSync . Remote.gitconfig)
-		=<< (concat . Remote.byCost <$> Remote.remoteList)
-	alive <- trustExclude DeadTrusted (map Remote.uuid rs)
-	let good r = Remote.uuid r `elem` alive
-	let syncable = filter good rs
-	contentremotes <- filterM (not <$$> liftIO . getDynamicConfig . remoteAnnexIgnore . Remote.gitconfig) $
-		filter (\r -> Remote.uuid r /= NoUUID) syncable
-	let (exportremotes, nonexportremotes) = partition (exportTree . Remote.config) contentremotes
-	let isimport r = importTree (Remote.config r) || Remote.thirdPartyPopulated (Remote.remotetype r)
-	let dataremotes = filter (not . isimport) nonexportremotes
-	tocloud <- anyM iscloud contentremotes
+        rs <- filterM (liftIO . getDynamicConfig . remoteAnnexSync . Remote.gitconfig)
+                =<< (concat . Remote.byCost <$> Remote.remoteList)
+        alive <- trustExclude DeadTrusted (map Remote.uuid rs)
+        let good r = Remote.uuid r `elem` alive
+        let syncable = filter good rs
+        contentremotes <- filterM (not <$$> liftIO . getDynamicConfig . remoteAnnexIgnore . Remote.gitconfig) $
+                filter (\r -> Remote.uuid r /= NoUUID) syncable
+        let (exportremotes, nonexportremotes) = partition (exportTree . Remote.config) contentremotes
+        let isimport r = importTree (Remote.config r) || Remote.thirdPartyPopulated (Remote.remotetype r)
+        let dataremotes = filter (not . isimport) nonexportremotes
+        tocloud <- anyM iscloud contentremotes
 
-	return $ \dstatus -> dstatus
-		{ syncRemotes = syncable
-		, syncGitRemotes = filter Remote.gitSyncableRemote syncable
-		, syncDataRemotes = dataremotes
-		, exportRemotes = exportremotes
-		, downloadRemotes = contentremotes
-		, syncingToCloudRemote = tocloud
-		}
+        return $ \dstatus -> dstatus
+                { syncRemotes = syncable
+                , syncGitRemotes = filter Remote.gitSyncableRemote syncable
+                , syncDataRemotes = dataremotes
+                , exportRemotes = exportremotes
+                , downloadRemotes = contentremotes
+                , syncingToCloudRemote = tocloud
+                }
   where
-	iscloud r
-		| Remote.readonly r = pure False
-		| otherwise = tryNonAsync (Remote.availability r) >>= return . \case
-			Right GloballyAvailable -> True
-			_ -> False
+        iscloud r
+                | Remote.readonly r = pure False
+                | otherwise = tryNonAsync (Remote.availability r) >>= return . \case
+                        Right GloballyAvailable -> True
+                        _ -> False
 
 {- Updates the syncRemotes list from the list of all remotes in Annex state. -}
 updateSyncRemotes :: Assistant ()
 updateSyncRemotes = do
-	modifyDaemonStatus_ =<< liftAnnex calcSyncRemotes
-	status <- getDaemonStatus
-	liftIO $ sendNotification $ syncRemotesNotifier status
+        modifyDaemonStatus_ =<< liftAnnex calcSyncRemotes
+        status <- getDaemonStatus
+        liftIO $ sendNotification $ syncRemotesNotifier status
 
-	when (syncingToCloudRemote status) $
-		updateAlertMap $
-			M.filter $ \alert ->
-				alertName alert /= Just CloudRepoNeededAlert
+        when (syncingToCloudRemote status) $
+                updateAlertMap $
+                        M.filter $ \alert ->
+                                alertName alert /= Just CloudRepoNeededAlert
 
 changeCurrentlyConnected :: (S.Set UUID -> S.Set UUID) -> Assistant ()
 changeCurrentlyConnected sm = do
-	modifyDaemonStatus_ $ \ds -> ds
-		{ currentlyConnectedRemotes = sm (currentlyConnectedRemotes ds)
-		}
-	v <- currentlyConnectedRemotes <$> getDaemonStatus
-	debug [show v]
-	liftIO . sendNotification =<< syncRemotesNotifier <$> getDaemonStatus
+        modifyDaemonStatus_ $ \ds -> ds
+                { currentlyConnectedRemotes = sm (currentlyConnectedRemotes ds)
+                }
+        v <- currentlyConnectedRemotes <$> getDaemonStatus
+        debug [show v]
+        liftIO . sendNotification =<< syncRemotesNotifier <$> getDaemonStatus
 
 updateScheduleLog :: Assistant ()
 updateScheduleLog =
-	liftIO . sendNotification =<< scheduleLogNotifier <$> getDaemonStatus
+        liftIO . sendNotification =<< scheduleLogNotifier <$> getDaemonStatus
 
 {- Load any previous daemon status file, and store it in a MVar for this
  - process to use as its DaemonStatus. Also gets current transfer status. -}
 startDaemonStatus :: Annex DaemonStatusHandle
 startDaemonStatus = do
-	file <- fromRepo gitAnnexDaemonStatusFile
-	status <- liftIO $
-		flip catchDefaultIO (readDaemonStatusFile file) =<< newDaemonStatus
-	transfers <- M.fromList <$> getTransfers
-	addsync <- calcSyncRemotes
-	liftIO $ atomically $ newTVar $ addsync $ status
-		{ scanComplete = False
-		, sanityCheckRunning = False
-		, currentTransfers = transfers
-		}
+        file <- fromRepo gitAnnexDaemonStatusFile
+        status <- liftIO $
+                flip catchDefaultIO (readDaemonStatusFile file) =<< newDaemonStatus
+        transfers <- M.fromList <$> getTransfers
+        addsync <- calcSyncRemotes
+        liftIO $ atomically $ newTVar $ addsync $ status
+                { scanComplete = False
+                , sanityCheckRunning = False
+                , currentTransfers = transfers
+                }
 
 {- Don't just dump out the structure, because it will change over time,
  - and parts of it are not relevant. -}
 writeDaemonStatusFile :: FilePath -> DaemonStatus -> IO ()
 writeDaemonStatusFile file status = 
-	viaTmp F.writeFile' (toOsPath (toRawFilePath file)) =<< serialized <$> getPOSIXTime
+        viaTmp F.writeFile' (toOsPath (toRawFilePath file)) =<< serialized <$> getPOSIXTime
   where
-	serialized now = encodeBS $ unlines
-		[ "lastRunning:" ++ show now
-		, "scanComplete:" ++ show (scanComplete status)
-		, "sanityCheckRunning:" ++ show (sanityCheckRunning status)
-		, "lastSanityCheck:" ++ maybe "" show (lastSanityCheck status)
-		]
+        serialized now = encodeBS $ unlines
+                [ "lastRunning:" ++ show now
+                , "scanComplete:" ++ show (scanComplete status)
+                , "sanityCheckRunning:" ++ show (sanityCheckRunning status)
+                , "lastSanityCheck:" ++ maybe "" show (lastSanityCheck status)
+                ]
 
 readDaemonStatusFile :: FilePath -> IO DaemonStatus
 readDaemonStatusFile file = parse <$> newDaemonStatus <*> readFileString (toOsPath file)
   where
-	parse status = foldr parseline status . lines
-	parseline line status
-		| key == "lastRunning" = parseval (parsePOSIXTime . encodeBS) $ \v ->
-			status { lastRunning = Just v }
-		| key == "scanComplete" = parseval readish $ \v ->
-			status { scanComplete = v }
-		| key == "sanityCheckRunning" = parseval readish $ \v ->
-			status { sanityCheckRunning = v }
-		| key == "lastSanityCheck" = parseval (parsePOSIXTime . encodeBS) $ \v ->
-			status { lastSanityCheck = Just v }
-		| otherwise = status -- unparsable line
-	  where
-		(key, value) = separate (== ':') line
-		parseval parser a = maybe status a (parser value)
+        parse status = foldr parseline status . lines
+        parseline line status
+                | key == "lastRunning" = parseval (parsePOSIXTime . encodeBS) $ \v ->
+                        status { lastRunning = Just v }
+                | key == "scanComplete" = parseval readish $ \v ->
+                        status { scanComplete = v }
+                | key == "sanityCheckRunning" = parseval readish $ \v ->
+                        status { sanityCheckRunning = v }
+                | key == "lastSanityCheck" = parseval (parsePOSIXTime . encodeBS) $ \v ->
+                        status { lastSanityCheck = Just v }
+                | otherwise = status -- unparsable line
+          where
+                (key, value) = separate (== ':') line
+                parseval parser a = maybe status a (parser value)
 
 {- Checks if a time stamp was made after the daemon was lastRunning.
  -
@@ -172,8 +172,8 @@ readDaemonStatusFile file = parse <$> newDaemonStatus <*> readFileString (toOsPa
 afterLastDaemonRun :: EpochTime -> DaemonStatus -> Bool
 afterLastDaemonRun timestamp status = maybe False (< t) (lastRunning status)
   where
-	t = realToFrac (timestamp + slop) :: POSIXTime
-	slop = fromIntegral tenMinutes
+        t = realToFrac (timestamp + slop) :: POSIXTime
+        slop = fromIntegral tenMinutes
 
 tenMinutes :: Int
 tenMinutes = 10 * 60
@@ -184,14 +184,14 @@ tenMinutes = 10 * 60
  - to the caller. -}
 adjustTransfersSTM :: DaemonStatusHandle -> (TransferMap -> TransferMap) -> STM ()
 adjustTransfersSTM dstatus a = do
-	s <- readTVar dstatus
-	let !v = a (currentTransfers s)
-	writeTVar dstatus $ s { currentTransfers = v }
+        s <- readTVar dstatus
+        let !v = a (currentTransfers s)
+        writeTVar dstatus $ s { currentTransfers = v }
 
 {- Checks if a transfer is currently running. -}
 checkRunningTransferSTM :: DaemonStatusHandle -> Transfer -> STM Bool
 checkRunningTransferSTM dstatus t = M.member t . currentTransfers
-	<$> readTVar dstatus
+        <$> readTVar dstatus
 
 {- Alters a transfer's info, if the transfer is in the map. -}
 alterTransferInfo :: Transfer -> (TransferInfo -> TransferInfo) -> Assistant ()
@@ -203,49 +203,49 @@ alterTransferInfo t a = updateTransferInfo' $ M.adjust a t
 updateTransferInfo :: Transfer -> TransferInfo -> Assistant ()
 updateTransferInfo t info = updateTransferInfo' $ M.insertWith merge t info
   where
-	merge new old = new
-		{ transferTid = maybe (transferTid new) Just (transferTid old)
-		, transferPaused = transferPaused new || transferPaused old
-		, bytesComplete = maybe (bytesComplete new) Just (bytesComplete old)
-		}
+        merge new old = new
+                { transferTid = maybe (transferTid new) Just (transferTid old)
+                , transferPaused = transferPaused new || transferPaused old
+                , bytesComplete = maybe (bytesComplete new) Just (bytesComplete old)
+                }
 
 updateTransferInfo' :: (TransferMap -> TransferMap) -> Assistant ()
 updateTransferInfo' a = notifyTransfer `after` modifyDaemonStatus_ update
   where
-	update s = s { currentTransfers = a (currentTransfers s) }
+        update s = s { currentTransfers = a (currentTransfers s) }
 
 {- Removes a transfer from the map, and returns its info. -}
 removeTransfer :: Transfer -> Assistant (Maybe TransferInfo)
 removeTransfer t = notifyTransfer `after` modifyDaemonStatus remove
   where
-	remove s =
-		let (info, ts) = M.updateLookupWithKey
-			(\_k _v -> Nothing)
-			t (currentTransfers s)
-		in (s { currentTransfers = ts }, info)
+        remove s =
+                let (info, ts) = M.updateLookupWithKey
+                        (\_k _v -> Nothing)
+                        t (currentTransfers s)
+                in (s { currentTransfers = ts }, info)
 
 {- Send a notification when a transfer is changed. -}
 notifyTransfer :: Assistant ()
 notifyTransfer = do
-	dstatus <- getAssistant daemonStatusHandle
-	liftIO $ sendNotification
-		=<< transferNotifier <$> atomically (readTVar dstatus)
+        dstatus <- getAssistant daemonStatusHandle
+        liftIO $ sendNotification
+                =<< transferNotifier <$> atomically (readTVar dstatus)
 
 {- Send a notification when alerts are changed. -}
 notifyAlert :: Assistant ()
 notifyAlert = do
-	dstatus <- getAssistant daemonStatusHandle
-	liftIO $ sendNotification
-		=<< alertNotifier <$> atomically (readTVar dstatus)
+        dstatus <- getAssistant daemonStatusHandle
+        liftIO $ sendNotification
+                =<< alertNotifier <$> atomically (readTVar dstatus)
 
 {- Returns the alert's identifier, which can be used to remove it. -}
 addAlert :: Alert -> Assistant AlertId
 addAlert alert = notifyAlert `after` modifyDaemonStatus add
   where
-	add s = (s { lastAlertId = i, alertMap = m }, i)
-	  where
-		!i = nextAlertId $ lastAlertId s
-		!m = mergeAlert i alert (alertMap s)
+        add s = (s { lastAlertId = i, alertMap = m }, i)
+          where
+                !i = nextAlertId $ lastAlertId s
+                !m = mergeAlert i alert (alertMap s)
 
 removeAlert :: AlertId -> Assistant ()
 removeAlert i = updateAlert i (const Nothing)
@@ -256,9 +256,9 @@ updateAlert i a = updateAlertMap $ \m -> M.update a i m
 updateAlertMap :: (AlertMap -> AlertMap) -> Assistant ()
 updateAlertMap a = notifyAlert `after` modifyDaemonStatus_ update
   where
-	update s = 
-		let !m = a (alertMap s)
-		in s { alertMap = m }
+        update s = 
+                let !m = a (alertMap s)
+                in s { alertMap = m }
 
 {- Displays an alert while performing an activity that returns True on
  - success.
@@ -267,20 +267,20 @@ updateAlertMap a = notifyAlert `after` modifyDaemonStatus_ update
  - Old filler is pruned, to prevent the map growing too large. -}
 alertWhile :: Alert -> Assistant Bool -> Assistant Bool
 alertWhile alert a = alertWhile' alert $ do
-	r <- a
-	return (r, r)
+        r <- a
+        return (r, r)
 
 {- Like alertWhile, but allows the activity to return a value too. -}
 alertWhile' :: Alert -> Assistant (Bool, a) -> Assistant a
 alertWhile' alert a = do
-	let alert' = alert { alertClass = Activity }
-	i <- addAlert alert'
-	(ok, r) <- a
-	updateAlertMap $ mergeAlert i $ makeAlertFiller ok alert'
-	return r
+        let alert' = alert { alertClass = Activity }
+        i <- addAlert alert'
+        (ok, r) <- a
+        updateAlertMap $ mergeAlert i $ makeAlertFiller ok alert'
+        return r
 
 {- Displays an alert while performing an activity, then removes it. -}
 alertDuring :: Alert -> Assistant a -> Assistant a
 alertDuring alert a = do
-	i <- addAlert $ alert { alertClass = Activity }
-	removeAlert  i `after` a
+        i <- addAlert $ alert { alertClass = Activity }
+        removeAlert  i `after` a

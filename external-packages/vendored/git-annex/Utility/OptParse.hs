@@ -6,8 +6,8 @@
  -}
 
 module Utility.OptParse (
-	invertableSwitch,
-	invertableSwitch',
+        invertableSwitch,
+        invertableSwitch',
 ) where
 
 import Data.List ((++))
@@ -30,26 +30,26 @@ import Prelude (maybe, error)
 -- This example makes --recursive enabled by default, so 
 -- the help is shown only for --no-recursive.
 invertableSwitch 
-	:: String -- ^ long option
-	-> Bool -- ^ is switch enabled by default?
-	-> Mod FlagFields Bool -- ^ option modifier
-	-> Parser Bool
+        :: String -- ^ long option
+        -> Bool -- ^ is switch enabled by default?
+        -> Mod FlagFields Bool -- ^ option modifier
+        -> Parser Bool
 invertableSwitch longopt defv optmod = invertableSwitch' longopt defv
-	(if defv then mempty else optmod)
-	(if defv then optmod else mempty)
+        (if defv then mempty else optmod)
+        (if defv then optmod else mempty)
 
 -- | Allows providing option modifiers for both --foo and --no-foo.
 invertableSwitch'
-	:: String -- ^ long option (eg "foo")
-	-> Bool -- ^ is switch enabled by default?
-	-> Mod FlagFields Bool -- ^ option modifier for --foo
-	-> Mod FlagFields Bool -- ^ option modifier for --no-foo
-	-> Parser Bool
+        :: String -- ^ long option (eg "foo")
+        -> Bool -- ^ is switch enabled by default?
+        -> Mod FlagFields Bool -- ^ option modifier for --foo
+        -> Mod FlagFields Bool -- ^ option modifier for --no-foo
+        -> Parser Bool
 invertableSwitch' longopt defv enmod dismod = collapse <$> many
-	( flag' True (enmod <> long longopt)
-	<|> flag' False (dismod <> long nolongopt)
-	)
+        ( flag' True (enmod <> long longopt)
+        <|> flag' False (dismod <> long nolongopt)
+        )
   where
-	nolongopt = "no-" ++ longopt
-	collapse [] = defv
-	collapse l = maybe (error "last: empty list") NE.last (NE.nonEmpty l)
+        nolongopt = "no-" ++ longopt
+        collapse [] = defv
+        collapse l = maybe (error "last: empty list") NE.last (NE.nonEmpty l)

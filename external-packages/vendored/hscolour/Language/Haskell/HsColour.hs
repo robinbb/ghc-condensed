@@ -36,7 +36,7 @@ hscolour :: Output      -- ^ Output format.
          -> ColourPrefs -- ^ Colour preferences (for formats that support them).
          -> Bool        -- ^ Whether to include anchors.
          -> Bool        -- ^ Whether output document is partial or complete.
-         -> String	-- ^ Title for output.
+         -> String      -- ^ Title for output.
          -> Bool        -- ^ Whether input document is literate haskell or not
          -> String      -- ^ Haskell source code.
          -> String      -- ^ Coloured Haskell source code.
@@ -91,9 +91,9 @@ inlines :: String -> [String]
 inlines s = lines' s id
   where
   lines' []             acc = [acc []]
-  lines' ('\^M':'\n':s) acc = acc ['\n'] : lines' s id	-- DOS
+  lines' ('\^M':'\n':s) acc = acc ['\n'] : lines' s id  -- DOS
 --lines' ('\^M':s)      acc = acc ['\n'] : lines' s id	-- MacOS
-  lines' ('\n':s)       acc = acc ['\n'] : lines' s id	-- Unix
+  lines' ('\n':s)       acc = acc ['\n'] : lines' s id  -- Unix
   lines' (c:s)          acc = lines' s (acc . (c:))
 
 

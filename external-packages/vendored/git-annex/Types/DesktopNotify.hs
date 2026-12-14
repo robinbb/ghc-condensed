@@ -13,17 +13,17 @@ import Data.Monoid (Monoid(mempty))
 import Text.Show (Show)
 
 data DesktopNotify = DesktopNotify
-	{ notifyStart :: Bool
-	, notifyFinish :: Bool
-	}
-	deriving (Show)
+        { notifyStart :: Bool
+        , notifyFinish :: Bool
+        }
+        deriving (Show)
 
 instance Semigroup DesktopNotify where
-	(DesktopNotify s1 f1) <> (DesktopNotify s2 f2) =
-		DesktopNotify (s1 || s2) (f1 || f2)
+        (DesktopNotify s1 f1) <> (DesktopNotify s2 f2) =
+                DesktopNotify (s1 || s2) (f1 || f2)
 
 instance Monoid DesktopNotify where
-	mempty = DesktopNotify False False
+        mempty = DesktopNotify False False
 
 mkNotifyStart :: DesktopNotify
 mkNotifyStart = DesktopNotify True False

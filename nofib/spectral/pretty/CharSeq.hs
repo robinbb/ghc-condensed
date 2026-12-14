@@ -29,12 +29,12 @@ cAbove  :: CSeq -> CSeq -> CSeq       -- Separate them with a newline unless
 cBeside :: CSeq -> CSeq -> CSeq       -- Similar; separates with a space.
 -}
 data CSeq = CNil
-	  | CAppend CSeq CSeq
-	  | CIndent Int CSeq
-	  | CNewline
-	  | CStr [Char]
-	  | CCh Char
-	  deriving ()
+          | CAppend CSeq CSeq
+          | CIndent Int CSeq
+          | CNewline
+          | CStr [Char]
+          | CCh Char
+          deriving ()
 cNil      = CNil
 -- cAppend CNil cs2  = cs2
 -- cAppend cs1  CNil = cs1
@@ -60,10 +60,10 @@ cBeside cs1  cs2 = CAppend cs1 (case cs2 of CNil -> CNil; other -> CAppend (CCh 
 -}
 cShow seq = flatten 0 True seq []
 flatten :: Int                -- Indentation
-	-> Bool               -- True => just had a newline
-	-> CSeq               -- Current seq to flatten
-	-> [(Int,CSeq)]       -- Work list with indentation
-	-> String
+        -> Bool               -- True => just had a newline
+        -> CSeq               -- Current seq to flatten
+        -> [(Int,CSeq)]       -- Work list with indentation
+        -> String
 flatten _ nlp CNil seqs = flattenS nlp seqs
 flatten n nlp (CAppend seq1 seq2) seqs = flatten n nlp seq1 ((n,seq2) : seqs)
 flatten n nlp (CIndent n' seq) seqs = flatten (n'+n) nlp seq seqs
@@ -79,5 +79,5 @@ mkIndent :: Int -> String -> String
 mkIndent 0 s = s
 mkIndent n s
  = if (n >= 8) then '\t' : mkIndent (n-8) s
-	       else ' '  : mkIndent (n-1) s
+               else ' '  : mkIndent (n-1) s
 -- A little Unix-y; ToDo: something?

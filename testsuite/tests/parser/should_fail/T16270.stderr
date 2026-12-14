@@ -1,7 +1,7 @@
 T16270.hs:3:13: warning: [GHC-53692] [-Wdeprecated-flags (in -Wdefault)]
     -Werror=missing-space-after-bang is deprecated: bang patterns can no longer be written with a space
 
-T16270.hs:10:1: warning: [GHC-94817] [-Wtabs (in -Wdefault)]
+T16270.hs:10:1: error: [GHC-94817]
     Tab character found here, and in five further locations.
     Suggested fix: Please use spaces instead.
 

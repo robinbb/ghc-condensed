@@ -10,28 +10,28 @@ All the code below is understood to be in the public domain.
 >       assocMaybeErr,
 >       arrElem,
 >       memoise,
->	returnMaybe,handleMaybe, findJust,
+>       returnMaybe,handleMaybe, findJust,
 >       MaybeErr(..),
 >       mapMaybe,
 >       maybeMap,
 >       joinMaybe,
 >       mkClosure,
 >       foldb,
->	listArray',
+>       listArray',
 >       cjustify,
 >       ljustify,
 >       rjustify,
 >       space,
 >       copy,
->	combinePairs,
->	--trace,		-- re-export it
->	fst3,
->	snd3,
->	thd3,
->	mapDollarDollar,
->	str, char, nl, brack, brack',
->	interleave, interleave',
->	strspace, maybestr
+>       combinePairs,
+>       --trace,		-- re-export it
+>       fst3,
+>       snd3,
+>       thd3,
+>       mapDollarDollar,
+>       str, char, nl, brack, brack',
+>       interleave, interleave',
+>       strspace, maybestr
 >        ) where
 
 > import Data.Char  (isAlphaNum)
@@ -127,11 +127,11 @@ Gofer-like stuff:
 
 > combinePairs :: (Ord a) => [(a,b)] -> [(a,[b])]
 > combinePairs xs =
->	combine [ (a,[b]) | (a,b) <- sortBy (\ (a,_) (b,_) -> compare a b) xs]
+>       combine [ (a,[b]) | (a,b) <- sortBy (\ (a,_) (b,_) -> compare a b) xs]
 >  where
->	combine [] = []
->	combine ((a,b):(c,d):r) | a == c = combine ((a,b++d) : r)
->	combine (a:r) = a : combine r
+>       combine [] = []
+>       combine ((a,b):(c,d):r) | a == c = combine ((a,b++d) : r)
+>       combine (a:r) = a : combine r
 >
 
 > assocMaybeErr :: (Eq a) => [(a,b)] -> a -> MaybeErr b String
@@ -168,8 +168,8 @@ will give a very efficent variation of the fib function.
 
 > listArray' :: (Int,Int) -> [a] -> Array Int a
 > listArray' (low,up) elems =
->	if length elems /= up-low+1 then error "wibble" else
->	listArray (low,up) elems
+>       if length elems /= up-low+1 then error "wibble" else
+>       listArray (low,up) elems
 
 
 
@@ -179,18 +179,18 @@ Replace $$ with an arbitrary string, being careful to avoid ".." and '.'.
 > mapDollarDollar code = go code ""
 >   where go code acc =
 >           case code of
->		[] -> Nothing
+>               [] -> Nothing
 >
->		'"'  :r    -> case reads code :: [(String,String)] of
->				 []      -> go r ('"':acc)
->				 (s,r):_ -> go r (reverse (show s) ++ acc)
->		a:'\'' :r | isAlphaNum a -> go r ('\'':a:acc)
->		'\'' :r    -> case reads code :: [(Char,String)] of
->				 []      -> go r ('\'':acc)
->				 (c,r):_ -> go r (reverse (show c) ++ acc)
->		'\\':'$':r -> go r ('$':acc)
->		'$':'$':r  -> Just (\repl -> reverse acc ++ repl ++ r)
->		c:r  -> go r (c:acc)
+>               '"'  :r    -> case reads code :: [(String,String)] of
+>                                []      -> go r ('"':acc)
+>                                (s,r):_ -> go r (reverse (show s) ++ acc)
+>               a:'\'' :r | isAlphaNum a -> go r ('\'':a:acc)
+>               '\'' :r    -> case reads code :: [(Char,String)] of
+>                                []      -> go r ('\'':acc)
+>                                (c,r):_ -> go r (reverse (show c) ++ acc)
+>               '\\':'$':r -> go r ('$':acc)
+>               '$':'$':r  -> Just (\repl -> reverse acc ++ repl ++ r)
+>               c:r  -> go r (c:acc)
 
 
 %-------------------------------------------------------------------------------
@@ -204,8 +204,8 @@ Fast string-building functions.
 > strspace = char ' '
 > nl = char '\n'
 
-> maybestr (Just s)	= str s
-> maybestr _		= id
+> maybestr (Just s)     = str s
+> maybestr _            = id
 
 > brack s = str ('(' : s) . char ')'
 > brack' s = char '(' . s . char ')'

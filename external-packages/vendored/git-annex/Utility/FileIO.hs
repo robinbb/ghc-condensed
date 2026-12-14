@@ -16,26 +16,25 @@
  - License: BSD-2-clause
  -}
 
-{-# OPTIONS_GHC -Wno-tabs #-}
 {-# LANGUAGE CPP #-}
 
 module Utility.FileIO
 (
-	withFile,
-	openFile,
-	withBinaryFile,
-	openBinaryFile,
-	readFile,
-	readFile',
-	writeFile,
-	writeFile',
-	appendFile,
-	appendFile',
-	openTempFile,
+        withFile,
+        openFile,
+        withBinaryFile,
+        openBinaryFile,
+        readFile,
+        readFile',
+        writeFile,
+        writeFile',
+        appendFile,
+        appendFile',
+        openTempFile,
 
-	readFileString,
-	writeFileString,
-	appendFileString,
+        readFileString,
+        writeFileString,
+        appendFileString,
 ) where
 
 #ifdef WITH_OSPATH
@@ -90,11 +89,11 @@ appendFile' = O.appendFile'
 -- https://github.com/haskell/file-io/issues/39
 openTempFile :: OsPath -> OsPath -> IO (OsPath, Handle)
 openTempFile p s = do
-	p' <- toOsPath <$> convertToWindowsNativeNamespace (fromOsPath p)
-	(t, h) <- O.openTempFile p' s
-	-- Avoid returning mangled path from convertToWindowsNativeNamespace
-	let t' = p </> takeFileName t
-	return (t', h)
+        p' <- toOsPath <$> convertToWindowsNativeNamespace (fromOsPath p)
+        (t, h) <- O.openTempFile p' s
+        -- Avoid returning mangled path from convertToWindowsNativeNamespace
+        let t' = p </> takeFileName t
+        return (t', h)
 
 readFileString :: OsPath -> IO String
 readFileString = O.readFileString
@@ -151,10 +150,10 @@ appendFile' = B.appendFile . fromRawFilePath
 
 openTempFile :: OsPath -> OsPath -> IO (OsPath, Handle)
 openTempFile p s = do
-	(t, h) <- System.IO.openTempFile
-		(fromRawFilePath p)
-		(fromRawFilePath s)
-	return (toRawFilePath t, h)
+        (t, h) <- System.IO.openTempFile
+                (fromRawFilePath p)
+                (fromRawFilePath s)
+        return (toRawFilePath t, h)
 
 readFileString :: OsPath -> IO String
 readFileString = P.readFile . fromRawFilePath

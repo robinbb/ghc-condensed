@@ -37,70 +37,70 @@ import Config
  - exists, returns False. -}
 makeRepo :: OsPath -> Bool -> IO Bool
 makeRepo path bare = ifM (probeRepoExists path)
-	( return False
-	, do
-		(transcript, ok) <-
-			processTranscript "git" (toCommand params) Nothing
-		unless ok $
-			giveup $ "git init failed!\nOutput:\n" ++ transcript
-		return True
-	)
+        ( return False
+        , do
+                (transcript, ok) <-
+                        processTranscript "git" (toCommand params) Nothing
+                unless ok $
+                        giveup $ "git init failed!\nOutput:\n" ++ transcript
+                return True
+        )
   where
-	baseparams = [Param "init", Param "--quiet"]
-	params
-		| bare = baseparams ++ [Param "--bare", File (fromOsPath path)]
-		| otherwise = baseparams ++ [File (fromOsPath path)]
+        baseparams = [Param "init", Param "--quiet"]
+        params
+                | bare = baseparams ++ [Param "--bare", File (fromOsPath path)]
+                | otherwise = baseparams ++ [File (fromOsPath path)]
 
 {- Runs an action in the git repository in the specified directory. -}
 inDir :: OsPath -> Annex a -> IO a
 inDir dir a = do
-	state <- Annex.new
-		=<< Git.Config.read
-		=<< Git.Construct.fromPath dir
-	Annex.eval state $ a `finally` quiesce True
+        state <- Annex.new
+                =<< Git.Config.read
+                =<< Git.Construct.fromPath dir
+        Annex.eval state $ a `finally` quiesce True
 
 {- Creates a new repository, and returns its UUID. -}
 initRepo :: Bool -> Bool -> OsPath -> Maybe String -> Maybe StandardGroup -> IO UUID
 initRepo True primary_assistant_repo dir desc mgroup = inDir dir $ do
-	initRepo' desc mgroup
-	{- Initialize the master branch, so things that expect
+        initRepo' desc mgroup
+        {- Initialize the master branch, so things that expect
 	 - to have it will work, before any files are added. -}
-	unlessM (fromMaybe False . Git.Config.isBare <$> gitRepo) $ do
-		cmode <- annexCommitMode <$> Annex.getGitConfig
-		void $ inRepo $ Git.Branch.commitCommand cmode
-			(Git.Branch.CommitQuiet True)
-			[ Param "--allow-empty"
-			, Param "-m"
-			, Param "created repository"
-			]
-	{- Repositories directly managed by the assistant use 
+        unlessM (fromMaybe False . Git.Config.isBare <$> gitRepo) $ do
+                cmode <- annexCommitMode <$> Annex.getGitConfig
+                void $ inRepo $ Git.Branch.commitCommand cmode
+                        (Git.Branch.CommitQuiet True)
+                        [ Param "--allow-empty"
+                        , Param "-m"
+                        , Param "created repository"
+                        ]
+        {- Repositories directly managed by the assistant use 
 	 - an adjusted unlocked branch with annex.thin set.
 	 - 
 	 - Automatic gc is disabled, as it can be slow. Instead, gc is done
 	 - once a day.
 	 -}
-	when primary_assistant_repo $ do
-		void $ enterAdjustedBranch (LinkAdjustment UnlockAdjustment) getAdjustTreeItem
-		setConfig (annexConfig "thin") (Git.Config.boolConfig True)
-		inRepo $ Git.Command.run
-			[Param "config", Param "gc.auto", Param "0"]
-	getUUID
+        when primary_assistant_repo $ do
+                void $ enterAdjustedBranch (LinkAdjustment UnlockAdjustment) getAdjustTreeItem
+                setConfig (annexConfig "thin") (Git.Config.boolConfig True)
+                inRepo $ Git.Command.run
+                        [Param "config", Param "gc.auto", Param "0"]
+        getUUID
 {- Repo already exists, could be a non-git-annex repo though so
  - still initialize it. -}
 initRepo False _ dir desc mgroup = inDir dir $ do
-	initRepo' desc mgroup
-	getUUID
+        initRepo' desc mgroup
+        getUUID
 
 initRepo' :: Maybe String -> Maybe StandardGroup -> Annex ()
 initRepo' desc mgroup = unlessM isInitialized $ do
-	initialize startupAnnex desc Nothing
-	u <- getUUID
-	maybe noop (defaultStandardGroup u) mgroup
-	{- Ensure branch gets committed right away so it is
+        initialize startupAnnex desc Nothing
+        u <- getUUID
+        maybe noop (defaultStandardGroup u) mgroup
+        {- Ensure branch gets committed right away so it is
 	 - available for merging immediately. -}
-	Annex.Branch.commit =<< Annex.Branch.commitMessage
+        Annex.Branch.commit =<< Annex.Branch.commitMessage
 
 {- Checks if a git repo exists at a location. -}
 probeRepoExists :: OsPath -> IO Bool
 probeRepoExists dir = isJust <$>
-	catchDefaultIO Nothing (Git.Construct.checkForRepo dir)
+        catchDefaultIO Nothing (Git.Construct.checkForRepo dir)

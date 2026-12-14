@@ -200,9 +200,9 @@ notify cl = replace cl (Notification { notificationId=0 })
 
 callNotificationMethod client methodName args =
     call_ client $ (methodCall path iface methodName)
-	{ methodCallDestination=Just busname
-	, methodCallBody=args
-	}
+        { methodCallDestination=Just busname
+        , methodCallBody=args
+        }
     where
         busname = "org.freedesktop.Notifications"
         path = "/org/freedesktop/Notifications"

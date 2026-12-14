@@ -23,9 +23,9 @@ import Types.UUID
 import Data.Either
 
 data ScheduledActivity 
-	= ScheduledSelfFsck Schedule Duration
-	| ScheduledRemoteFsck UUID Schedule Duration
-	deriving (Eq, Read, Show, Ord)
+        = ScheduledSelfFsck Schedule Duration
+        | ScheduledRemoteFsck UUID Schedule Duration
+        deriving (Eq, Read, Show, Ord)
 
 {- Activities that run on a remote, within a time window, so
  - should be run when the remote gets connected. -}
@@ -43,34 +43,34 @@ getDuration (ScheduledRemoteFsck _ _ d) = d
 
 fromScheduledActivity :: ScheduledActivity -> String
 fromScheduledActivity (ScheduledSelfFsck s d) = unwords
-	[ "fsck self", fromDuration d, fromSchedule s ]
+        [ "fsck self", fromDuration d, fromSchedule s ]
 fromScheduledActivity (ScheduledRemoteFsck u s d) = unwords
-	[ "fsck", fromUUID u, fromDuration d, fromSchedule s ]
+        [ "fsck", fromUUID u, fromDuration d, fromSchedule s ]
 
 toScheduledActivity :: String -> Maybe ScheduledActivity
 toScheduledActivity = eitherToMaybe . parseScheduledActivity
 
 parseScheduledActivity :: String -> Either String ScheduledActivity
 parseScheduledActivity s = case words s of
-	("fsck":"self":d:rest) -> qualified $ ScheduledSelfFsck
-		<$> parseSchedule (unwords rest)
-		<*> parseDuration d
-	("fsck":u:d:rest) -> qualified $ ScheduledRemoteFsck
-		<$> pure (toUUID u)
-		<*> parseSchedule (unwords rest)
-		<*> parseDuration d
-	_ -> qualified $ Left "unknown activity"
+        ("fsck":"self":d:rest) -> qualified $ ScheduledSelfFsck
+                <$> parseSchedule (unwords rest)
+                <*> parseDuration d
+        ("fsck":u:d:rest) -> qualified $ ScheduledRemoteFsck
+                <$> pure (toUUID u)
+                <*> parseSchedule (unwords rest)
+                <*> parseDuration d
+        _ -> qualified $ Left "unknown activity"
   where
-	qualified (Left e) = Left $ e ++ " in \"" ++ s ++ "\""
-	qualified v = v
+        qualified (Left e) = Left $ e ++ " in \"" ++ s ++ "\""
+        qualified v = v
 
 fromScheduledActivities :: [ScheduledActivity] -> String
 fromScheduledActivities = intercalate "; " . map fromScheduledActivity
 
 parseScheduledActivities :: String -> Either String [ScheduledActivity]
 parseScheduledActivities s
-	| null bad = Right good
-	| otherwise = Left $ intercalate "; " bad
+        | null bad = Right good
+        | otherwise = Left $ intercalate "; " bad
   where
-	(bad, good) = partitionEithers $
-		map parseScheduledActivity $ split "; " s
+        (bad, good) = partitionEithers $
+                map parseScheduledActivity $ split "; " s

@@ -6,8 +6,8 @@
  -}
 
 module Logs.Difference.Pure (
-	allDifferences,
-	parseDifferencesLog,
+        allDifferences,
+        parseDifferencesLog,
 ) where
 
 import Data.Function ((.))
@@ -22,7 +22,7 @@ import Logs.UUIDBased
 
 parseDifferencesLog :: L.ByteString -> (M.Map UUID Differences)
 parseDifferencesLog = simpleMap
-	. parseLogOld (readDifferences . decodeBS <$> A.takeByteString)
+        . parseLogOld (readDifferences . decodeBS <$> A.takeByteString)
 
 -- The sum of all recorded differences, across all UUIDs.
 allDifferences :: M.Map UUID Differences -> Differences

@@ -34,7 +34,7 @@ type Z = Integer
 
 main =  do
         (arg:_) <- getArgs
-	-- compute  extendedGCD x y = (g,u,v)
+        -- compute  extendedGCD x y = (g,u,v)
         -- for many  x,y  and find  maximum [abs (g+u+v)]
         let
           d      = fromIntegral (read arg :: Int) :: Z
@@ -51,7 +51,7 @@ main =  do
           max' _ = error "max': unexpected argument"
 
           -- boo = all test tripls    -- this tests gcdE
-	--
+        --
         putStr (shows (max' rs) "\n")
 
 

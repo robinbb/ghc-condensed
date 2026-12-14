@@ -13,4 +13,4 @@ import Text.Show (Show)
 -- A locked link is stored in git as a symlink, while an unlocked link is
 -- stored as a pointer file.
 data LinkType = LockedLink | UnlockedLink
-	deriving (Show, Eq)
+        deriving (Show, Eq)

@@ -45,20 +45,20 @@ import qualified Data.Set as S
 configMonitorThread :: NamedThread
 configMonitorThread = namedThread "ConfigMonitor" $ loop =<< getConfigs
   where
-	loop old = do
-		waitBranchChange
-		new <- getConfigs
-		when (old /= new) $ do
-			let changedconfigs = new `S.difference` old
-			debug $ "reloading config" : 
-				map (fromOsPath . fst)
-				(S.toList changedconfigs)
-			reloadConfigs new
-			{- Record a commit to get this config
+        loop old = do
+                waitBranchChange
+                new <- getConfigs
+                when (old /= new) $ do
+                        let changedconfigs = new `S.difference` old
+                        debug $ "reloading config" : 
+                                map (fromOsPath . fst)
+                                (S.toList changedconfigs)
+                        reloadConfigs new
+                        {- Record a commit to get this config
 			 - change pushed out to remotes. -}
-			recordCommit
-		liftIO $ threadDelaySeconds (SecondsDelay 60)
-		loop new
+                        recordCommit
+                liftIO $ threadDelaySeconds (SecondsDelay 60)
+                loop new
 
 {- Config files, and their checksums. -}
 type Configs = S.Set (OsPath, Sha)
@@ -66,37 +66,37 @@ type Configs = S.Set (OsPath, Sha)
 {- All git-annex's config files, and actions to run when they change. -}
 configFilesActions :: [(OsPath, Assistant ())]
 configFilesActions =
-	[ (uuidLog, void $ liftAnnex uuidDescMapLoad)
-	, (remoteLog, void $ liftAnnex remotesChanged)
-	, (trustLog, void $ liftAnnex trustMapLoad)
-	, (groupLog, void $ liftAnnex groupMapLoad)
-	, (numcopiesLog, void $ liftAnnex globalNumCopiesLoad)
-	, (mincopiesLog, void $ liftAnnex globalMinCopiesLoad)
-	, (scheduleLog, void updateScheduleLog)
-	-- Preferred and required content settings depend on most of the
-	-- other configs, so will be reloaded whenever any configs change.
-	, (preferredContentLog, noop)
-	, (requiredContentLog, noop)
-	, (groupPreferredContentLog, noop)
-	]
+        [ (uuidLog, void $ liftAnnex uuidDescMapLoad)
+        , (remoteLog, void $ liftAnnex remotesChanged)
+        , (trustLog, void $ liftAnnex trustMapLoad)
+        , (groupLog, void $ liftAnnex groupMapLoad)
+        , (numcopiesLog, void $ liftAnnex globalNumCopiesLoad)
+        , (mincopiesLog, void $ liftAnnex globalMinCopiesLoad)
+        , (scheduleLog, void updateScheduleLog)
+        -- Preferred and required content settings depend on most of the
+        -- other configs, so will be reloaded whenever any configs change.
+        , (preferredContentLog, noop)
+        , (requiredContentLog, noop)
+        , (groupPreferredContentLog, noop)
+        ]
 
 reloadConfigs :: Configs -> Assistant ()
 reloadConfigs changedconfigs = do
-	sequence_ as
-	void $ liftAnnex $ preferredRequiredMapsLoad preferredContentTokens
-	{- Changes to the remote log, or the trust log, can affect the
+        sequence_ as
+        void $ liftAnnex $ preferredRequiredMapsLoad preferredContentTokens
+        {- Changes to the remote log, or the trust log, can affect the
 	 - syncRemotes list. Changes to the uuid log may affect its
 	 - display so are also included. -}
-	when (any (`elem` fs) [remoteLog, trustLog, uuidLog])
-		updateSyncRemotes
+        when (any (`elem` fs) [remoteLog, trustLog, uuidLog])
+                updateSyncRemotes
   where
-	(fs, as) = unzip $ filter (flip S.member changedfiles . fst)
-		configFilesActions
-	changedfiles = S.map fst changedconfigs
+        (fs, as) = unzip $ filter (flip S.member changedfiles . fst)
+                configFilesActions
+        changedfiles = S.map fst changedconfigs
 
 getConfigs :: Assistant Configs
 getConfigs = S.fromList . map extract
-	<$> liftAnnex (inRepo $ LsTree.lsTreeFiles (LsTree.LsTreeLong False) Annex.Branch.fullname files)
+        <$> liftAnnex (inRepo $ LsTree.lsTreeFiles (LsTree.LsTreeLong False) Annex.Branch.fullname files)
   where
-	files = map (fromOsPath . fst) configFilesActions
-	extract treeitem = (getTopFilePath $ LsTree.file treeitem, LsTree.sha treeitem)
+        files = map (fromOsPath . fst) configFilesActions
+        extract treeitem = (getTopFilePath $ LsTree.file treeitem, LsTree.sha treeitem)

@@ -38,33 +38,33 @@ import Data.Text (Text)
  -}
 textField :: MkField Text
 textField = F.textField
-	{ fieldView = \theId name attrs val _isReq -> [whamlet|
+        { fieldView = \theId name attrs val _isReq -> [whamlet|
 <input id="#{theId}" name="#{name}" *{attrs} type="text" value="#{either id id val}">
 |]
-	}
+        }
 
 readonlyTextField :: MkField Text
 readonlyTextField = F.textField
-	{ fieldView = \theId name attrs val _isReq -> [whamlet|
+        { fieldView = \theId name attrs val _isReq -> [whamlet|
 <input id="#{theId}" name="#{name}" *{attrs} type="text" value="#{either id id val}" readonly="true">
 |]
-	}
+        }
 
 {- Also without required attribute. -}
 passwordField :: MkField Text
 passwordField = F.passwordField
-	{ fieldView = \theId name attrs val _isReq -> toWidget [hamlet|
+        { fieldView = \theId name attrs val _isReq -> toWidget [hamlet|
 <input id="#{theId}" name="#{name}" *{attrs} type="password" value="#{either id id val}">
 |]
-	}
+        }
 
 {- Makes a note widget be displayed after a field. -}
 withNote :: (ToWidget (HandlerSite m) a) => Field m v -> a -> Field m v
 withNote field note = field { fieldView = newview }
   where
-	newview theId name attrs val isReq = 
-		let fieldwidget = (fieldView field) theId name attrs val isReq
-		in [whamlet|^{fieldwidget}&nbsp;&nbsp;<span>^{note}</span>|]
+        newview theId name attrs val isReq = 
+                let fieldwidget = (fieldView field) theId name attrs val isReq
+                in [whamlet|^{fieldwidget}&nbsp;&nbsp;<span>^{note}</span>|]
 
 {- Note that the toggle string must be unique on the form. -}
 withExpandableNote :: (ToWidget (HandlerSite m) w) => Field m v -> (String, w) -> Field m v
@@ -74,17 +74,17 @@ withExpandableNote field (toggle, note) = withNote field $ [whamlet|
   ^{note}
 |]
   where
-	ident = "toggle_" ++ toggle
+        ident = "toggle_" ++ toggle
 
 {- Adds a check box to an AForm to control encryption. -}
 enableEncryptionField :: (RenderMessage site FormMessage) => AForm (HandlerFor site) EnableEncryption
 enableEncryptionField = areq (selectFieldList choices) (bfs "Encryption") (Just SharedEncryption)
   where
-	choices :: [(Text, EnableEncryption)]
-	choices =
-		[ ("Encrypt all data", SharedEncryption)
-		, ("Disable encryption", NoEncryption)
-		]
+        choices :: [(Text, EnableEncryption)]
+        choices =
+                [ ("Encrypt all data", SharedEncryption)
+                , ("Disable encryption", NoEncryption)
+                ]
 
 {- Defines the layout used by the Bootstrap3 form helper -}
 bootstrapFormLayout :: BootstrapFormLayout
@@ -96,9 +96,9 @@ bootstrapFormLayout = BootstrapHorizontalForm (ColSm 0) (ColSm 2) (ColSm 0) (Col
  -}
 bfs :: Text -> FieldSettings master
 bfs msg = FieldSettings
-	{ fsLabel = SomeMessage msg
-	, fsName  = Nothing
-	, fsId    = Nothing
-	, fsAttrs = [("class", "form-control")]
-	, fsTooltip = Nothing
-	}
+        { fsLabel = SomeMessage msg
+        , fsName  = Nothing
+        , fsId    = Nothing
+        , fsAttrs = [("class", "form-control")]
+        , fsTooltip = Nothing
+        }

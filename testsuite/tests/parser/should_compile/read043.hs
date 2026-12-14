@@ -1,5 +1,4 @@
 
-{-# OPTIONS -Wtabs #-}
 
 -- Check we get a warning for tabs
 

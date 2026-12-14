@@ -6,9 +6,9 @@
  -}
 
 module Annex.Debug.Utility (
-	debugSelectorFromGitConfig,
-	parseDebugSelector,
-	DebugSelector,
+        debugSelectorFromGitConfig,
+        parseDebugSelector,
+        DebugSelector,
 ) where
 
 import Data.List (any, map)
@@ -26,7 +26,7 @@ import qualified Data.ByteString as S
 
 debugSelectorFromGitConfig :: GitConfig -> DebugSelector
 debugSelectorFromGitConfig = 
-	maybe NoDebugSelector parseDebugSelector . annexDebugFilter
+        maybe NoDebugSelector parseDebugSelector . annexDebugFilter
 
 parseDebugSelector :: String -> DebugSelector
 parseDebugSelector = DebugSelector . matchDebugSource . splitSelectorNames

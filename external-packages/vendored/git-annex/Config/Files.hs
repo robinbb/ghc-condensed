@@ -6,7 +6,6 @@
  -}
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Config.Files where
 
@@ -21,8 +20,8 @@ import Utility.FreeDesktop
 {- ~/.config/git-annex/file -}
 userConfigFile :: OsPath -> IO OsPath
 userConfigFile file = do
-	dir <- userConfigDir
-	return $ dir </> literalOsPath "git-annex" </> file
+        dir <- userConfigDir
+        return $ dir </> literalOsPath "git-annex" </> file
 
 autoStartFile :: IO OsPath
 autoStartFile = userConfigFile (literalOsPath "autostart")
@@ -36,5 +35,5 @@ programFile = userConfigFile (literalOsPath "program")
  - initializing that repository. The content of the file is returned. -}
 noAnnexFileContent :: Maybe OsPath -> IO (Maybe String)
 noAnnexFileContent repoworktree = case repoworktree of
-	Nothing -> return Nothing
-	Just wt -> catchMaybeIO (readFileString (wt </> literalOsPath ".noannex"))
+        Nothing -> return Nothing
+        Just wt -> catchMaybeIO (readFileString (wt </> literalOsPath ".noannex"))

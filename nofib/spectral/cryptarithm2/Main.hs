@@ -33,14 +33,14 @@ type DigitState a = StateT Digits [] a
 --   for the chars that have been mapped so far.
 
 data Digits = Digits {
-		digits :: [Int],
-		digitEnv :: [(Char,Int)]
-	} deriving Show
+                digits :: [Int],
+                digitEnv :: [(Char,Int)]
+        } deriving Show
 
 initState = Digits {
-		digits = [0..9],
-		digitEnv = []
-		}
+                digits = [0..9],
+                digitEnv = []
+                }
 
 -- permute adds a mapping from a char to each of the
 -- remaining allocable digits.
@@ -50,11 +50,11 @@ initState = Digits {
 permute :: Char -> DigitState Int
 permute c =
      do st <- get
-	let xs = digits st
-	(i,is) <- lift [ (x,xs \\ [x]) | x <-  xs]
-	put (st { digits = is,
-		  digitEnv = (c,i):digitEnv st })
-	return i
+        let xs = digits st
+        (i,is) <- lift [ (x,xs \\ [x]) | x <-  xs]
+        put (st { digits = is,
+                  digitEnv = (c,i):digitEnv st })
+        return i
 
 -- select attempt first checks to see if a mapping
 -- from a specific char to digit already has been
@@ -64,9 +64,9 @@ permute c =
 select :: Char -> DigitState Int
 select c =
      do st <- get
-	case lookup c (digitEnv st) of
-	  Just r -> return r
-	  Nothing -> permute c
+        case lookup c (digitEnv st) of
+          Just r -> return r
+          Nothing -> permute c
 
 -- solve takes a list of list of (backwards) letters,
 -- and a list of (backwards) letters, and tries
@@ -82,12 +82,12 @@ select c =
 solve :: [[Char]] -> [Char] -> Int -> DigitState ()
 solve tops (bot:bots) carry =
   do topN <- (case tops of
-		   [] -> return carry
-		   (top:_) ->
-		     do topNS <- mapM select top
-	     	        return (sum topNS + carry))
+                   [] -> return carry
+                   (top:_) ->
+                     do topNS <- mapM select top
+                        return (sum topNS + carry))
      botN <- select bot
-     guard (topN `mod` 10 == botN)	-- key optimization
+     guard (topN `mod` 10 == botN)      -- key optimization
      solve (rest tops) bots (topN `div` 10)
   where
      rest []     = []
@@ -100,25 +100,25 @@ solve _  _  _ = mzero
 
 puzzle :: [[Char]] -> [Char] -> String
 puzzle top bot =
-	     if length (nub (concat top ++ bot)) > 10
-	     then error "can not map more than 10 chars"
-	else if topVal /= botVal
-	     then error ("Internal Error")
-	else unlines [ [c] ++ " => " ++ show i |
-			(c,i) <- digitEnv answer
-		   ]
+             if length (nub (concat top ++ bot)) > 10
+             then error "can not map more than 10 chars"
+        else if topVal /= botVal
+             then error ("Internal Error")
+        else unlines [ [c] ++ " => " ++ show i |
+                        (c,i) <- digitEnv answer
+                   ]
    where
-	solution = solve (transpose (map reverse top))
-			 (reverse bot)
-			 0
-	answer  = case (execStateT solution initState) of
-		     (a:_) -> a
-		     [] -> error "can not find a solution"
-	env    = digitEnv answer
-	look c = fromJust (lookup c env)
-	topVal = sum [expand xs | xs <- top]
-	botVal = expand bot
-	expand = foldl (\ a b -> a * 10 + look b) 0
+        solution = solve (transpose (map reverse top))
+                         (reverse bot)
+                         0
+        answer  = case (execStateT solution initState) of
+                     (a:_) -> a
+                     [] -> error "can not find a solution"
+        env    = digitEnv answer
+        look c = fromJust (lookup c env)
+        topVal = sum [expand xs | xs <- top]
+        botVal = expand bot
+        expand = foldl (\ a b -> a * 10 + look b) 0
 
 main = do
   (n:_) <- getArgs

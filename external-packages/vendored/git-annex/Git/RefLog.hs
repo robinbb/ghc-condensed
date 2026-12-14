@@ -28,8 +28,8 @@ getMulti bs = get' (map (Param . fromRef) bs)
 get' :: [CommandParam] -> Repo -> IO [Sha]
 get' ps = mapMaybe (extractSha . S.copy) . S8.lines <$$> pipeReadStrict ps'
   where
-	ps' = catMaybes
-		[ Just $ Param "log"
-		, Just $ Param "-g"
-		, Just $ Param "--format=%H"
-		] ++ ps
+        ps' = catMaybes
+                [ Just $ Param "log"
+                , Just $ Param "-g"
+                , Just $ Param "--format=%H"
+                ] ++ ps

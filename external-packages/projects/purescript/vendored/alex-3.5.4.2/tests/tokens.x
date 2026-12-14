@@ -15,13 +15,13 @@ $alpha = [a-zA-Z]               -- alphabetic characters
 
 tokens :-
 
-  $white+				;
-  "--".*				;
-  let					{ \_ -> Let }
-  in					{ \_ -> In }
-  $digit+				{ \s -> Int (read s) }
-  [\=\+\-\*\/\(\)]			{ \s -> Sym (head s) }
-  $alpha [$alpha $digit \_ \']*		{ \s -> Var s }
+  $white+                               ;
+  "--".*                                ;
+  let                                   { \_ -> Let }
+  in                                    { \_ -> In }
+  $digit+                               { \s -> Int (read s) }
+  [\=\+\-\*\/\(\)]                      { \s -> Sym (head s) }
+  $alpha [$alpha $digit \_ \']*         { \s -> Var s }
 
   -- a left-context pattern for testing
   ^ \#                                  ;
@@ -31,16 +31,16 @@ tokens :-
 
 -- The token type:
 data Token =
-	Let 		|
-	In  		|
-	Sym Char	|
-	Var String	|
-	Int Int		|
-	Err
-	deriving (Eq,Show)
+        Let             |
+        In              |
+        Sym Char        |
+        Var String      |
+        Int Int         |
+        Err
+        deriving (Eq,Show)
 
 main = if test1 /= result1 then exitFailure
-			   else exitWith ExitSuccess
+                           else exitWith ExitSuccess
 
 test1 = alexScanTokens "  let in 012334\n=+*foo bar__'"
 result1 = identifierWithLotsOfQuotes''

@@ -27,22 +27,22 @@ import qualified Data.Map as M
  - The list has higher priority remotes listed first. -}
 getScanRemote :: Assistant [(Remote, ScanInfo)]
 getScanRemote = do
-	v <- getAssistant scanRemoteMap
-	liftIO $ atomically $
-		reverse . sortBy (compare `on` scanPriority . snd) . M.toList
-			<$> takeTMVar v
+        v <- getAssistant scanRemoteMap
+        liftIO $ atomically $
+                reverse . sortBy (compare `on` scanPriority . snd) . M.toList
+                        <$> takeTMVar v
 
 {- Adds new remotes that need scanning. -}
 addScanRemotes :: Bool -> [Remote] -> Assistant ()
 addScanRemotes _ [] = noop
 addScanRemotes full rs = do
-	v <- getAssistant scanRemoteMap
-	liftIO $ atomically $ do
-		m <- fromMaybe M.empty <$> tryTakeTMVar v
-		putTMVar v $ M.unionWith merge (M.fromList $ zip rs (map info rs)) m
+        v <- getAssistant scanRemoteMap
+        liftIO $ atomically $ do
+                m <- fromMaybe M.empty <$> tryTakeTMVar v
+                putTMVar v $ M.unionWith merge (M.fromList $ zip rs (map info rs)) m
   where
-	info r = ScanInfo (-1 * Remote.cost r) full
-	merge x y = ScanInfo
-		{ scanPriority = max (scanPriority x) (scanPriority y)
-		, fullScan = fullScan x || fullScan y 
-		}
+        info r = ScanInfo (-1 * Remote.cost r) full
+        merge x y = ScanInfo
+                { scanPriority = max (scanPriority x) (scanPriority y)
+                , fullScan = fullScan x || fullScan y 
+                }

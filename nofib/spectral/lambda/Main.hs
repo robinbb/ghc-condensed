@@ -68,15 +68,15 @@ main = replicateM_ 100 $ do { mainSimple ; mainMonad }
 
 mainSimple =
     do  args <- getArgs
-	if null args
-	   then putStrLn "Args: number-to-sum-up-to"
-	   else putStrLn (show (simpleEval [] (App sum0 (Con (read(maybe (error "head: empty list") NE.head (NE.nonEmpty args)))))))
+        if null args
+           then putStrLn "Args: number-to-sum-up-to"
+           else putStrLn (show (simpleEval [] (App sum0 (Con (read(maybe (error "head: empty list") NE.head (NE.nonEmpty args)))))))
 
 mainMonad =
     do  args <- getArgs
-	if null args
-	   then putStrLn "Args: number-to-sum-up-to"
-	   else (ev (App sum0 (Con (read(maybe (error "head: empty list") NE.head (NE.nonEmpty args)))))) >> return ()
+        if null args
+           then putStrLn "Args: number-to-sum-up-to"
+           else (ev (App sum0 (Con (read(maybe (error "head: empty list") NE.head (NE.nonEmpty args)))))) >> return ()
 
 
 ------------------------------------------------------------
@@ -107,8 +107,8 @@ type Env = [(String,Term)]
 ev :: Term -> IO (Env,Term)
 ev t =
     do  let (t2, env) = runState (traverseTerm t :: State Env Term) []
-	putStrLn (pp t2 ++ "  " ++ ppenv env)
-	return (env,t2)
+        putStrLn (pp t2 ++ "  " ++ ppenv env)
+        return (env,t2)
 
 
 -----------------------------------------------------------------
@@ -132,7 +132,7 @@ instance EvalEnvMonad (State Env) where
     lookupVar v = do
           env <- get
           return $ lookup2 env
-	where
+        where
           lookup2 env = maybe (error ("undefined var: " ++ v)) id (lookup v env)
     currEnv = get
     withEnv tmp m = return (evalState m tmp)
@@ -151,32 +151,32 @@ eval (Var x)   =
        traverseTerm t
 eval (Add u v) =
     do {u' <- traverseCon u;
-	v' <- traverseCon v;
-	return (Con (u'+v'))}
+        v' <- traverseCon v;
+        return (Con (u'+v'))}
 eval (Thunk t e) =
     withEnv e (traverseTerm t)
 eval f@(Lam _ _) =
     do  env <- currEnv
-	return (Thunk f env)  -- return a closure!
+        return (Thunk f env)  -- return a closure!
 eval (App u v) =
     do {u' <- traverseTerm u;
-	-- call-by-name, so we do not evaluate the argument v
-	apply u' v
+        -- call-by-name, so we do not evaluate the argument v
+        apply u' v
        }
 eval (IfZero c a b) =
     do {val <- traverseTerm c;
-	if val == Con 0
-	   then traverseTerm a
-	   else traverseTerm b}
+        if val == Con 0
+           then traverseTerm a
+           else traverseTerm b}
 eval (Con i)   = return (Con i)
 eval (Incr)    = incr >> return (Con 0)
 
 --apply :: Term -> Term -> StateMonad2 Term
 apply (Thunk (Lam x b) e) a =
     do  orig <- currEnv
-	withEnv e (pushVar x (Thunk a orig) (traverseTerm b))
+        withEnv e (pushVar x (Thunk a orig) (traverseTerm b))
 apply a b         = error ("bad application: " ++ pp a ++
-			      "  [ " ++ pp b ++ " ].")
+                              "  [ " ++ pp b ++ " ].")
 
 
 
@@ -207,20 +207,20 @@ simpleEval _ Incr =
     return (Con 0)
 simpleEval env (Add u v) =
     do {u' <- simpleEvalCon env u;
-	v' <- simpleEvalCon env v;
-	return (Con (u' + v'))}
+        v' <- simpleEvalCon env v;
+        return (Con (u' + v'))}
 simpleEval env f@(Lam _ _) =
     return (Thunk f env)  -- return a closure!
 simpleEval env (App u v) =
     do {u' <- simpleEval env u;
-	-- call-by-name, so we do not evaluate the argument v
-	simpleApply env u' v
+        -- call-by-name, so we do not evaluate the argument v
+        simpleApply env u' v
        }
 simpleEval env (IfZero c a b) =
     do {val <- simpleEval env c;
-	if val == Con 0
-	   then simpleEval env a
-	   else simpleEval env b}
+        if val == Con 0
+           then simpleEval env a
+           else simpleEval env b}
 simpleEval _ (Thunk t e) =
     simpleEval e t
 
@@ -230,7 +230,7 @@ simpleApply env (Thunk (Lam x b) e) a =
     where
     env2 = (x, Thunk a env) : e
 simpleApply _ a b         = error ("bad application: " ++ pp a ++
-			      "  [ " ++ pp b ++ " ].")
+                              "  [ " ++ pp b ++ " ].")
 
 ------------------------------------------------------------
 -- Utility functions for printing terms and envs.
@@ -258,7 +258,7 @@ ppn n (IfZero c a b) = bracket n 0
 ppn n (Thunk t e) = bracket n 0 (ppn 3 t ++ "::" ++ ppenv e)
 
 bracket outer this t | this <= outer = "(" ++ t ++ ")"
-		     | otherwise     = t
+                     | otherwise     = t
 
 
 ------------------------------------------------------------
@@ -277,10 +277,10 @@ iffalse = (IfZero (Con 1) (Con 2) (Con 1))
 sum0 :: Term
 sum0 = (App fix partialSum0)
 partialSum0 = (Lam "sum"
-		  (Lam "n"
-		   (IfZero (Var "n")
-		    (Con 0)
-		    (Add (Var "n") (App (Var "sum") nMinus1)))))
+                  (Lam "n"
+                   (IfZero (Var "n")
+                    (Con 0)
+                    (Add (Var "n") (App (Var "sum") nMinus1)))))
 nMinus1 = (Add (Var "n") (Con (-1)))
 
 lfxx :: Term

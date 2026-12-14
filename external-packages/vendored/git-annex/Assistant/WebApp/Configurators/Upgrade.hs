@@ -22,20 +22,20 @@ import Config
 {- Start the upgrade process. -}
 getConfigStartUpgradeR :: GitAnnexDistribution -> Handler Html
 getConfigStartUpgradeR d = do
-	liftAssistant $ startDistributionDownload d
-	redirect DashboardR
+        liftAssistant $ startDistributionDownload d
+        redirect DashboardR
 
 {- Finish upgrade by starting the new assistant in the same repository this
  - one is running in, and redirecting to it. -}
 getConfigFinishUpgradeR :: Handler Html
 getConfigFinishUpgradeR = do
-	liftAssistant prepUpgrade
-	url <- liftAssistant runRestart
-	liftAssistant $ postUpgrade url
-	redirect url
+        liftAssistant prepUpgrade
+        url <- liftAssistant runRestart
+        liftAssistant $ postUpgrade url
+        redirect url
 
 getConfigEnableAutomaticUpgradeR :: Handler Html
 getConfigEnableAutomaticUpgradeR = do
-	liftAnnex $ setConfig (annexConfig "autoupgrade")
-		(fromAutoUpgrade AutoUpgrade)
-	redirect DashboardR
+        liftAnnex $ setConfig (annexConfig "autoupgrade")
+                (fromAutoUpgrade AutoUpgrade)
+        redirect DashboardR

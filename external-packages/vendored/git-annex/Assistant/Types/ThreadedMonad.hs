@@ -25,13 +25,13 @@ type ThreadState = MVar (Annex.AnnexState, Annex.AnnexRead)
  -}
 withThreadState :: (ThreadState -> Annex a) -> Annex a
 withThreadState a = do
-	state <- Annex.getState id
-	rd <- Annex.getRead id
-	mvar <- liftIO $ newMVar (state, rd)
-	r <- a mvar
-	newstate <- liftIO $ fst <$> takeMVar mvar
-	Annex.changeState (const newstate)
-	return r
+        state <- Annex.getState id
+        rd <- Annex.getRead id
+        mvar <- liftIO $ newMVar (state, rd)
+        r <- a mvar
+        newstate <- liftIO $ fst <$> takeMVar mvar
+        Annex.changeState (const newstate)
+        return r
 
 {- Runs an Annex action, using the state from the MVar. 
  -

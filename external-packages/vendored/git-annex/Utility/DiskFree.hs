@@ -5,12 +5,11 @@
  - License: BSD-2-clause
  -}
 
-{-# OPTIONS_GHC -Wno-tabs #-}
 {-# LANGUAGE CPP #-}
 
 module Utility.DiskFree (
-	getDiskFree,
-	getDiskSize
+        getDiskFree,
+        getDiskSize
 ) where
 
 import Data.Maybe (Maybe)

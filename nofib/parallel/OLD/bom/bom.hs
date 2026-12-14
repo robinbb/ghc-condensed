@@ -82,20 +82,20 @@ rands s1 s2 = z' : rands s1'' s2''
 than n (the main part) and that hasn't been chosen already -}
 
 suitable n (r:rs) chosen = if r < n && notElem r chosen then
-		      	     (r,rs)
-		    	   else
-		      	     suitable n rs chosen
+                             (r,rs)
+                           else
+                             suitable n rs chosen
 
 
 genBetween lo hi rs
-	| lo == hi 	= []
-	| otherwise	= (lo,m1,2):(lo,m2,4):(lo,m3,1):
-	                  genBetween (lo+1) hi rs'''
-			  where
-			    (m1,rs') = suitable lo rs []
-			    (m2,rs'') = suitable lo rs' [m1]
-			    (m3,rs''') = suitable lo rs'' [m1,m2]
-	
+        | lo == hi      = []
+        | otherwise     = (lo,m1,2):(lo,m2,4):(lo,m3,1):
+                          genBetween (lo+1) hi rs'''
+                          where
+                            (m1,rs') = suitable lo rs []
+                            (m2,rs'') = suitable lo rs' [m1]
+                            (m3,rs''') = suitable lo rs'' [m1,m2]
+        
 {- Generates 2n tuples in a directed acyclic graph. Each tuple in the
 range (n..n/3] is linked to 3 other tuples smaller than it, and no
 tuple is linked to the same child twice. e.g. generate 12 =
@@ -114,7 +114,7 @@ generate n = genBetween (n `div` 3) n rs
 #if defined(IO13)
 generate :: Int -> IO [(Int, Int, Int)]
 generate n = getRandomInts n >>= \ rs ->
-	     return (genBetween (n `div` 3) n rs)
+             return (genBetween (n `div` 3) n rs)
 
 explode :: [(Int,Int,Int)] -> Int -> [Int]
 explode r ass = nub [p | (m,s,n) <- r, m == ass, p <- (s:explode r s)]
@@ -126,35 +126,35 @@ out how many in each explosion -}
 doQuery :: Int -> Int -> Int -> IO [Int]
 doQuery lo hi bomSize = generate bomSize >>= \ bom ->
                         let
-			 explodeList = map (explode bom) [lo..hi]
-			 strategy result =
-			   (seqList rnf bom) `seq`
+                         explodeList = map (explode bom) [lo..hi]
+                         strategy result =
+                           (seqList rnf bom) `seq`
                            (parList rnf explodeList) `seq`
-			   result
+                           result
                         in
-	                return( strategy (map length explodeList) )
+                        return( strategy (map length explodeList) )
 
 # if defined(ARGS)
-main = 	getArgs >>=  \[a1, a2, a3] ->
-	let lo      = fst (head (readDec a1))
-	    hi      = fst (head (readDec a2))
-	    bomSize = fst (head (readDec a3))
-	in
+main =  getArgs >>=  \[a1, a2, a3] ->
+        let lo      = fst (head (readDec a1))
+            hi      = fst (head (readDec a2))
+            bomSize = fst (head (readDec a3))
+        in
         doQuery lo hi bomSize >>= \ l ->
 #  if defined(PRINT)
-	putStr (show l)
+        putStr (show l)
 #  else
         (rnf l) `seq` putStr "Done\n"
 #  endif
 
 # else
-main = 	let lo      = 70
-	    hi      = 90
-	    bomSize = 100
-	in
+main =  let lo      = 70
+            hi      = 90
+            bomSize = 100
+        in
         doQuery lo hi bomSize >>= \ l ->
 #  if defined(PRINT)
-	putStr (show l)
+        putStr (show l)
 #  else
         (rnf l) `seq` putStr "Done\n"
 #  endif
@@ -164,31 +164,31 @@ main = 	let lo      = 70
 
 generate :: Int -> [(Int, Int, Int)]
 generate n = genBetween (n `div` 3) n rs
-	     where rs = unsafeGetRandomInts n
+             where rs = unsafeGetRandomInts n
 
 doQuery lo hi bomSize = strategy (map length explodeList)
-		       where
-			 bom = generate bomSize
-			 explodeList = map (explode bom) [lo..hi]
-			 strategy result =
-			   (seqList rnf bom) `seq`
+                       where
+                         bom = generate bomSize
+                         explodeList = map (explode bom) [lo..hi]
+                         strategy result =
+                           (seqList rnf bom) `seq`
                            (parList rnf explodeList) `seq`
-			   result
+                           result
 
 # if defined(ARGS)
 main = do
-  [a1,a2,a3] <-	getArgs
+  [a1,a2,a3] <- getArgs
   let lo      = fst (head (readDec a1))
       hi      = fst (head (readDec a2))
       bomSize = fst (head (readDec a3))
   print (doQuery lo hi bomSize)
-		     )
+                     )
 # else
-main = 	let lo      = 70
-	    hi      = 90
-	    bomSize = 100
-	in
-	print (doQuery lo hi bomSize)
+main =  let lo      = 70
+            hi      = 90
+            bomSize = 100
+        in
+        print (doQuery lo hi bomSize)
 # endif
 
 #endif /* IO13 */

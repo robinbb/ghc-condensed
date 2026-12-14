@@ -24,13 +24,13 @@ import Text.Show (Show(show))
 import Prelude (Floating(sqrt), Fractional((/)), Integral(rem),
                 Num((*), (+), (-)), fromIntegral)
 
-import	PicType
-import	Consts
-import	Utils
-import	ChargeDensity
-import	Potential
-import	ElecField
-import	PushParticle
+import  PicType
+import  Consts
+import  Utils
+import  ChargeDensity
+import  Potential
+import  ElecField
+import  PushParticle
 import Data.Array
 
 -- PIC, particle in cell, a basic electrodynamics application
@@ -43,12 +43,12 @@ import Data.Array
 
 pic :: Indx -> [Char]
 pic nPart =
-	show dt'
-	where
-	    partHeap = initParticles nPart
-	    dt = 0.001
-	    phi = initPhi partHeap
-	    (dt', _, _) = timeStep partHeap phi dt 0 nStep
+        show dt'
+        where
+            partHeap = initParticles nPart
+            dt = 0.001
+            phi = initPhi partHeap
+            (dt', _, _) = timeStep partHeap phi dt 0 nStep
 
 
 -- during each time step perform the following calculations
@@ -71,36 +71,36 @@ pic nPart =
 
 timeStep :: ParticleHeap -> Phi -> Value -> Indx -> Indx -> (Value, Phi, ParticleHeap)
 timeStep partHeap phi dt depth step
-	| step == 0		= (dt, phi, partHeap)
-	| otherwise		=
-	    timeStep partHeap' phi' dt' depth' (step-1)
-	    where
-		rho = chargeDensity partHeap
-		phi' = potential phi rho depth 1
-		xyElec = elecField phi'
-		(maxVel, maxAcc, partHeap') =pushParticle partHeap xyElec dt 0 0
-		dt' = (sqrt (maxVel*maxVel + 2*maxAcc) - maxVel) / maxAcc
-		depth' = (depth+1) `rem` maxDepth
+        | step == 0             = (dt, phi, partHeap)
+        | otherwise             =
+            timeStep partHeap' phi' dt' depth' (step-1)
+            where
+                rho = chargeDensity partHeap
+                phi' = potential phi rho depth 1
+                xyElec = elecField phi'
+                (maxVel, maxAcc, partHeap') =pushParticle partHeap xyElec dt 0 0
+                dt' = (sqrt (maxVel*maxVel + 2*maxAcc) - maxVel) / maxAcc
+                depth' = (depth+1) `rem` maxDepth
 
 
 initParticles :: Indx -> ParticleHeap
 initParticles nPart =
-	(xyPos, xyVel)
-	where
-	    nCellD = fromIntegral nCell
-	    nPartD = fromIntegral (nPart+1)
-	    xyPos = [(xPos,yPos) |
-			i <- [1..nPart],
-			xPos <- [nCellD * genRand (fromIntegral i/ nPartD)],
-			yPos <- [nCellD * genRand xPos]]
-	    xyVel = [(0.0,0.0) | _ <- [1..nPart]]
+        (xyPos, xyVel)
+        where
+            nCellD = fromIntegral nCell
+            nPartD = fromIntegral (nPart+1)
+            xyPos = [(xPos,yPos) |
+                        i <- [1..nPart],
+                        xPos <- [nCellD * genRand (fromIntegral i/ nPartD)],
+                        yPos <- [nCellD * genRand xPos]]
+            xyVel = [(0.0,0.0) | _ <- [1..nPart]]
 
 
 initPhi :: ParticleHeap -> Phi
 initPhi partHeap =
-	potential phi0 rho maxDepth 1
-	where
-	    rho = chargeDensity partHeap
-	    phi0 = array ((0,0), (n,n))
-		   [((i,j), 0.0) | i <- [0..n], j <- [0..n]]
-	    n = nCell-1
+        potential phi0 rho maxDepth 1
+        where
+            rho = chargeDensity partHeap
+            phi0 = array ((0,0), (n,n))
+                   [((i,j), 0.0) | i <- [0..n], j <- [0..n]]
+            n = nCell-1

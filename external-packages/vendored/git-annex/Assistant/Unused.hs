@@ -47,50 +47,50 @@ describeUnusedWhenBig = describeUnused' True
 describeUnused' :: Bool -> Assistant (Maybe TenseText)
 describeUnused' whenbig = liftAnnex $ go =<< readUnusedLog (literalOsPath "")
   where
-	go m = do
-		let num = M.size m
-		let diskused = foldl' sumkeysize 0 (M.keys m)
-		df <- forpath getDiskFree
-		disksize <- forpath getDiskSize
-		return $ if num == 0
-			then Nothing
-			else if not whenbig || moreused df diskused || tenthused disksize diskused
-				then Just $ tenseWords
-					[ UnTensed $ T.pack $ roughSize storageUnits False diskused
-					, Tensed "are" "were"
-					, "taken up by unused files"
-					]
-				else if num > 1000
-					then Just $ tenseWords
-						[ UnTensed $ T.pack $ show num ++ " unused files"
-						, Tensed "exist" "existed"
-						]
-					else Nothing
+        go m = do
+                let num = M.size m
+                let diskused = foldl' sumkeysize 0 (M.keys m)
+                df <- forpath getDiskFree
+                disksize <- forpath getDiskSize
+                return $ if num == 0
+                        then Nothing
+                        else if not whenbig || moreused df diskused || tenthused disksize diskused
+                                then Just $ tenseWords
+                                        [ UnTensed $ T.pack $ roughSize storageUnits False diskused
+                                        , Tensed "are" "were"
+                                        , "taken up by unused files"
+                                        ]
+                                else if num > 1000
+                                        then Just $ tenseWords
+                                                [ UnTensed $ T.pack $ show num ++ " unused files"
+                                                , Tensed "exist" "existed"
+                                                ]
+                                        else Nothing
 
-	moreused Nothing _ = False
-	moreused (Just df) used = df <= used
+        moreused Nothing _ = False
+        moreused (Just df) used = df <= used
 
-	tenthused Nothing _ = False
-	tenthused (Just disksize) used = used >= disksize `div` 10
+        tenthused Nothing _ = False
+        tenthused (Just disksize) used = used >= disksize `div` 10
 
-	sumkeysize s k = s + fromMaybe 0 (fromKey keySize k)
+        sumkeysize s k = s + fromMaybe 0 (fromKey keySize k)
 
-	forpath a = inRepo $ liftIO . a . fromOsPath . Git.repoPath
+        forpath a = inRepo $ liftIO . a . fromOsPath . Git.repoPath
 
 {- With a duration, expires all unused files that are older.
  - With Nothing, expires *all* unused files. -}
 expireUnused :: Maybe Duration -> Assistant ()
 expireUnused duration = do
-	m <- liftAnnex $ readUnusedLog (literalOsPath "")
-	now <- liftIO getPOSIXTime
-	let oldkeys = M.keys $ M.filter (tooold now) m
-	forM_ oldkeys $ \k -> do
-		debug ["removing old unused key", serializeKey k]
-		liftAnnex $ tryNonAsync $ do
-			lockContentForRemoval k noop (removeAnnex remoteList)
-			logStatus NoLiveUpdate k InfoMissing
+        m <- liftAnnex $ readUnusedLog (literalOsPath "")
+        now <- liftIO getPOSIXTime
+        let oldkeys = M.keys $ M.filter (tooold now) m
+        forM_ oldkeys $ \k -> do
+                debug ["removing old unused key", serializeKey k]
+                liftAnnex $ tryNonAsync $ do
+                        lockContentForRemoval k noop (removeAnnex remoteList)
+                        logStatus NoLiveUpdate k InfoMissing
   where
-	boundary = durationToPOSIXTime <$> duration
-	tooold now (_, mt) = case boundary of
-		Nothing -> True
-		Just b -> maybe False (\t -> now - t >= b) mt
+        boundary = durationToPOSIXTime <$> duration
+        tooold now (_, mt) = case boundary of
+                Nothing -> True
+                Just b -> maybe False (\t -> now - t >= b) mt

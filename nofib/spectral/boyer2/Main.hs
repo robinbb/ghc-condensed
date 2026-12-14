@@ -56,7 +56,7 @@ addlemma Nil           term = term
 addlemma (Atom _)      _ = error "Atoms can't be lemmas"
 addlemma (Cons (x, y)) term
     | tv x == "equal" && not (atom z) = addtoLUT (tv (car z), Cons(x, y), term)
-    | otherwise 		      = error "Malformed lemma"
+    | otherwise                       = error "Malformed lemma"
       where z = car y
 
 {-

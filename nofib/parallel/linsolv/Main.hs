@@ -39,7 +39,7 @@ import ModArithm
 -- @include Matrix-list.hs
 import Matrix (SqMatrix, Vector,
                vector,
-	       lolSqMatrix,listSqMatrix,maxElemVec)
+               lolSqMatrix,listSqMatrix,maxElemVec)
 
 #if defined(STRATEGIES)
 import Control.Parallel
@@ -90,23 +90,23 @@ main = do
         let
          v = read (args!!0) :: Int -- version (i.e. strategy to use)
          n = read (args!!1) :: Int -- input
-	 -- Pick input based on command line argument
+         -- Pick input based on command line argument
          (a, b) = get_input n
          x = linSolv v a b
 #ifdef TEST
-	putStrLn ( case determinant a of
-			0 -> error "determinant 0, no solution"
-			x -> "determinant: " ++ show x)
+        putStrLn ( case determinant a of
+                        0 -> error "determinant 0, no solution"
+                        x -> "determinant: " ++ show x)
 #endif
 # if defined(OUTPUT)
-	putStr ("Testing linSolv with various matrices:\n" ++
-		"\nSolving a*x=b for a = " ++
-		show a ++
-		"b = " ++
-		show b ++
-		"\nSolution: " ++
-		show x ++
-	        "\n")
+        putStr ("Testing linSolv with various matrices:\n" ++
+                "\nSolving a*x=b for a = " ++
+                show a ++
+                "b = " ++
+                show b ++
+                "\nSolution: " ++
+                show x ++
+                "\n")
 # else
         putStrLn (x `deepseq` "done" )
 #endif /* OUTPUT */

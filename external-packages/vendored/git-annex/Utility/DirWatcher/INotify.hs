@@ -58,151 +58,151 @@ import Control.Exception (throw)
  -}
 watchDir :: INotify -> OsPath -> (OsPath -> Bool) -> Bool -> WatchHooks -> IO ()
 watchDir i dir ignored scanevents hooks
-	| ignored dir = noop
-	| otherwise = do
-		-- Use a lock to make sure events generated during initial
-		-- scan come before real inotify events.
-		lock <- newLock
-		let handler event = withLock lock (void $ go event)
-		flip catchNonAsync failedwatch $ do
-			void (addWatch i watchevents (fromOsPath dir) handler)
-				`catchIO` failedaddwatch
-			withLock lock $
-				mapM_ scan =<< filter (`notElem` dirCruft) <$>
-					getDirectoryContents dir
+        | ignored dir = noop
+        | otherwise = do
+                -- Use a lock to make sure events generated during initial
+                -- scan come before real inotify events.
+                lock <- newLock
+                let handler event = withLock lock (void $ go event)
+                flip catchNonAsync failedwatch $ do
+                        void (addWatch i watchevents (fromOsPath dir) handler)
+                                `catchIO` failedaddwatch
+                        withLock lock $
+                                mapM_ scan =<< filter (`notElem` dirCruft) <$>
+                                        getDirectoryContents dir
   where
-	recurse d = watchDir i d ignored scanevents hooks
+        recurse d = watchDir i d ignored scanevents hooks
 
-	-- Select only inotify events required by the enabled
-	-- hooks, but always include Create so new directories can
-	-- be scanned.
-	watchevents = Create : addevents ++ delevents ++ modifyevents
-	addevents
-		| hashook addHook || hashook addSymlinkHook = [MoveIn, CloseWrite]
-		| otherwise = []
-	delevents
-		| hashook delHook || hashook delDirHook = [MoveOut, Delete]
-		| otherwise = []
-	modifyevents
-		| hashook modifyHook = [Modify]
-		| otherwise = []
+        -- Select only inotify events required by the enabled
+        -- hooks, but always include Create so new directories can
+        -- be scanned.
+        watchevents = Create : addevents ++ delevents ++ modifyevents
+        addevents
+                | hashook addHook || hashook addSymlinkHook = [MoveIn, CloseWrite]
+                | otherwise = []
+        delevents
+                | hashook delHook || hashook delDirHook = [MoveOut, Delete]
+                | otherwise = []
+        modifyevents
+                | hashook modifyHook = [Modify]
+                | otherwise = []
 
-	scan f = unless (ignored f) $ do
-		ms <- getstatus f
-		case ms of
-			Nothing -> return ()
-			Just s
-				| Files.isDirectory s ->
-					recurse $ indir f
-				| Files.isSymbolicLink s ->
-					when scanevents $
-						runhook addSymlinkHook f ms
-				| Files.isRegularFile s ->
-					when scanevents $
-						runhook addHook f ms
-				| otherwise ->
-					noop
+        scan f = unless (ignored f) $ do
+                ms <- getstatus f
+                case ms of
+                        Nothing -> return ()
+                        Just s
+                                | Files.isDirectory s ->
+                                        recurse $ indir f
+                                | Files.isSymbolicLink s ->
+                                        when scanevents $
+                                                runhook addSymlinkHook f ms
+                                | Files.isRegularFile s ->
+                                        when scanevents $
+                                                runhook addHook f ms
+                                | otherwise ->
+                                        noop
 
-	go (Created { isDirectory = isd, filePath = fi })
-		| isd = recurse $ indir f
-		| otherwise = do
-			ms <- getstatus f
-			case ms of
-				Just s
-					| Files.isSymbolicLink s -> 
-						when (hashook addSymlinkHook) $
-							runhook addSymlinkHook f ms
-					| Files.isRegularFile s ->
-						when (hashook addHook) $
-							runhook addHook f ms
-				_ -> noop
-	  where
-		f = toOsPath fi
+        go (Created { isDirectory = isd, filePath = fi })
+                | isd = recurse $ indir f
+                | otherwise = do
+                        ms <- getstatus f
+                        case ms of
+                                Just s
+                                        | Files.isSymbolicLink s -> 
+                                                when (hashook addSymlinkHook) $
+                                                        runhook addSymlinkHook f ms
+                                        | Files.isRegularFile s ->
+                                                when (hashook addHook) $
+                                                        runhook addHook f ms
+                                _ -> noop
+          where
+                f = toOsPath fi
 
-	-- Closing a file is assumed to mean it's done being written,
-	-- so a new add event is sent.
-	go (Closed { isDirectory = False, maybeFilePath = Just fi }) =
-			checkfiletype Files.isRegularFile addHook (toOsPath fi)
+        -- Closing a file is assumed to mean it's done being written,
+        -- so a new add event is sent.
+        go (Closed { isDirectory = False, maybeFilePath = Just fi }) =
+                        checkfiletype Files.isRegularFile addHook (toOsPath fi)
 
-	-- When a file or directory is moved in, scan it to add new
-	-- stuff.
-	go (MovedIn { filePath = fi }) = scan (toOsPath fi)
-	go (MovedOut { isDirectory = isd, filePath = fi })
-		| isd = runhook delDirHook f Nothing
-		| otherwise = runhook delHook f Nothing
-	  where
-		f = toOsPath fi
+        -- When a file or directory is moved in, scan it to add new
+        -- stuff.
+        go (MovedIn { filePath = fi }) = scan (toOsPath fi)
+        go (MovedOut { isDirectory = isd, filePath = fi })
+                | isd = runhook delDirHook f Nothing
+                | otherwise = runhook delHook f Nothing
+          where
+                f = toOsPath fi
 
-	-- Verify that the deleted item really doesn't exist,
-	-- since there can be spurious deletion events for items
-	-- in a directory that has been moved out, but is still
-	-- being watched.
-	go (Deleted { isDirectory = isd, filePath = fi })
-		| isd = guarded $ runhook delDirHook f Nothing
-		| otherwise = guarded $ runhook delHook f Nothing
-	  where
-		guarded = unlessM (filetype (const True) f)
-		f = toOsPath fi
+        -- Verify that the deleted item really doesn't exist,
+        -- since there can be spurious deletion events for items
+        -- in a directory that has been moved out, but is still
+        -- being watched.
+        go (Deleted { isDirectory = isd, filePath = fi })
+                | isd = guarded $ runhook delDirHook f Nothing
+                | otherwise = guarded $ runhook delHook f Nothing
+          where
+                guarded = unlessM (filetype (const True) f)
+                f = toOsPath fi
 
-	go (Modified { isDirectory = isd, maybeFilePath = Just fi })
-		| isd = noop
-		| otherwise = runhook modifyHook (toOsPath fi) Nothing
+        go (Modified { isDirectory = isd, maybeFilePath = Just fi })
+                | isd = noop
+                | otherwise = runhook modifyHook (toOsPath fi) Nothing
 
-	go _ = noop
+        go _ = noop
 
-	hashook h = isJust $ h hooks
+        hashook h = isJust $ h hooks
 
-	runhook h f s
-		| ignored f = noop
-		| otherwise = maybe noop (\a -> a (indir f) s) (h hooks)
+        runhook h f s
+                | ignored f = noop
+                | otherwise = maybe noop (\a -> a (indir f) s) (h hooks)
 
-	indir f = dir </> f
+        indir f = dir </> f
 
-	getstatus f = catchMaybeIO $ R.getSymbolicLinkStatus $ fromOsPath $ indir f
-	
-	checkfiletype check h f = do
-		ms <- getstatus f
-		case ms of
-			Just s
-				| check s -> runhook h f ms
-			_ -> noop
-	filetype t f = catchBoolIO $ t <$> R.getSymbolicLinkStatus (fromOsPath (indir f))
+        getstatus f = catchMaybeIO $ R.getSymbolicLinkStatus $ fromOsPath $ indir f
+        
+        checkfiletype check h f = do
+                ms <- getstatus f
+                case ms of
+                        Just s
+                                | check s -> runhook h f ms
+                        _ -> noop
+        filetype t f = catchBoolIO $ t <$> R.getSymbolicLinkStatus (fromOsPath (indir f))
 
-	failedaddwatch e
-		-- Inotify fails when there are too many watches with a
-		-- disk full error.
-		| isFullError e =
-			case errHook hooks of
-				Nothing -> giveup $ "failed to add inotify watch on directory " ++ fromOsPath dir ++ " (" ++ show e ++ ")"
-				Just hook -> tooManyWatches hook dir
-		-- The directory could have been deleted.
-		| isDoesNotExistError e = return ()
-		| otherwise = throw e
+        failedaddwatch e
+                -- Inotify fails when there are too many watches with a
+                -- disk full error.
+                | isFullError e =
+                        case errHook hooks of
+                                Nothing -> giveup $ "failed to add inotify watch on directory " ++ fromOsPath dir ++ " (" ++ show e ++ ")"
+                                Just hook -> tooManyWatches hook dir
+                -- The directory could have been deleted.
+                | isDoesNotExistError e = return ()
+                | otherwise = throw e
 
-	failedwatch e = hPutStrLn stderr $ "failed to add watch on directory " ++ fromOsPath dir ++ " (" ++ show e ++ ")"
+        failedwatch e = hPutStrLn stderr $ "failed to add watch on directory " ++ fromOsPath dir ++ " (" ++ show e ++ ")"
 
 tooManyWatches :: (String -> Maybe FileStatus -> IO ()) -> OsPath -> IO ()
 tooManyWatches hook dir = do
-	sysctlval <- querySysctl [Param maxwatches] :: IO (Maybe Integer)
-	hook (unlines $ basewarning : maybe withoutsysctl withsysctl sysctlval) Nothing
+        sysctlval <- querySysctl [Param maxwatches] :: IO (Maybe Integer)
+        hook (unlines $ basewarning : maybe withoutsysctl withsysctl sysctlval) Nothing
   where
-	maxwatches = "fs.inotify.max_user_watches"
-	basewarning = "Too many directories to watch! (Not watching " ++ fromOsPath dir ++")"
-	withoutsysctl = ["Increase the value in /proc/sys/fs/inotify/max_user_watches"]
-	withsysctl n = let new = n * 10 in
-		[ "Increase the limit permanently by running:"
-		, "  echo " ++ maxwatches ++ "=" ++ show new ++
-		  " | sudo tee -a /etc/sysctl.conf; sudo sysctl -p"
-		, "Or temporarily by running:"
-		, "  sudo sysctl -w " ++ maxwatches ++ "=" ++ show new
-		]
+        maxwatches = "fs.inotify.max_user_watches"
+        basewarning = "Too many directories to watch! (Not watching " ++ fromOsPath dir ++")"
+        withoutsysctl = ["Increase the value in /proc/sys/fs/inotify/max_user_watches"]
+        withsysctl n = let new = n * 10 in
+                [ "Increase the limit permanently by running:"
+                , "  echo " ++ maxwatches ++ "=" ++ show new ++
+                  " | sudo tee -a /etc/sysctl.conf; sudo sysctl -p"
+                , "Or temporarily by running:"
+                , "  sudo sysctl -w " ++ maxwatches ++ "=" ++ show new
+                ]
 
 querySysctl :: Read a => [CommandParam] -> IO (Maybe a)
 querySysctl ps = getM go ["sysctl", "/sbin/sysctl", "/usr/sbin/sysctl"]
   where
-	go p = do
-		v <- catchMaybeIO $ readProcess p (toCommand ps)
-		case v of
-			Nothing -> return Nothing
-			Just s -> return $ parsesysctl s
-	parsesysctl s = readish =<< lastMaybe (words s)
+        go p = do
+                v <- catchMaybeIO $ readProcess p (toCommand ps)
+                case v of
+                        Nothing -> return Nothing
+                        Just s -> return $ parsesysctl s
+        parsesysctl s = readish =<< lastMaybe (words s)

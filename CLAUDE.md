@@ -22,37 +22,37 @@ Read first:
 ## Ground rules
 
 - Do not start a Hadrian build, a testsuite run or a corpus run unless
-  asked. Make the change, say what is unverified and which checks a later
-  build needs, and wait; the user batches several changes per build.
-- When asked to build and test, run the whole set unless told otherwise:
-  build, warnings comparison, a hand check with small programs, the
-  testsuite, and corpus tiers 1 to 3 with their timings.
-- Commit only when asked. Write the commit message in the style of the
-  previous removal commits: behaviour, compiler sites, docs, testsuite,
-  corpus, `DELETED-EXTENSIONS.md`, each in its own paragraph.
-- Every removal adds an entry to `DELETED-EXTENSIONS.md` (a warning flag's
-  to `DELETED-WARNINGS.md`) and bumps the count at its top. The Notes field
-  is three lines at most. The Lines field counts
-  `git diff --numstat` over the whole tree except `hadrian/`,
-  `external-packages/` and that file; remove stray build artifacts before
-  counting.
-- The Stability field comes from GHC proposal 669 (Categorization of
-  Language Extensions); for an Uncategorized extension add the user's guide
-  `:status:` or say it has none. The other references are the GHC2021 and
-  GHC2024 edition proposals (380 and 613) and the extension lifecycle
-  framework (601).
-- Decisions already taken, not to be reopened: RecursiveDo is hard-coded off
-  (it was first done on and reverted); OverloadedStrings was withdrawn after
-  measuring its blast radius; Elm was dropped from the corpus; stage-0
-  warnings stay out of the baseline and the sources stay unfixed;
-  MonomorphismRestriction stays hard-coded off (decided 2026-11-28 with
-  the blast radius known: 44 corpus packages and the in-tree test suites
-  carry annotations, and each new harness brings more), so a binding
-  that generalises into ambiguity gets a signature or an annotation, as
-  a corpus patch or an in-tree edit, never a reconsideration. The
-  pattern-match checker never approximates (decided 2026-12-09): a match
-  over `-fmax-pmcheck-models` is an error, not a throttled check, and
-  the default limit is 10,000, measured the same day.
+asked. Make the change, say what is unverified and which checks a later
+build needs, and wait; the user batches several changes per build. - When
+asked to build and test, run the whole set unless told otherwise: build,
+warnings comparison, a hand check with small programs, the testsuite, and
+corpus tiers 1 to 3 with their timings. - Commit only when asked. Write the
+commit message in the style of the previous removal commits: behaviour,
+compiler sites, docs, testsuite, corpus, `DELETED-EXTENSIONS.md`, each in
+its own paragraph. - Every removal adds an entry to `DELETED-EXTENSIONS.md`
+(a warning flag's to `DELETED-WARNINGS.md`) and bumps the count at its top.
+The Notes field is three lines at most. The Lines field counts `git diff
+--numstat` over the whole tree except `hadrian/`, `external-packages/` and
+that file; remove stray build artifacts before counting. A flag's entry goes
+at the end of the deletions, before the `## Changed defaults` heading, and
+the file's headers are listed after the edit: an append had put 21 entries
+after that heading, and the pattern-namespace edit of 2026-12-14 replaced
+486 lines of the file, both repaired in the tabs commit. - The Stability
+field comes from GHC proposal 669 (Categorization of Language Extensions);
+for an Uncategorized extension add the user's guide `:status:` or say it has
+none. The other references are the GHC2021 and GHC2024 edition proposals
+(380 and 613) and the extension lifecycle framework (601). - Decisions
+already taken, not to be reopened: RecursiveDo is hard-coded off (it was
+first done on and reverted); OverloadedStrings was withdrawn after measuring
+its blast radius; Elm was dropped from the corpus; stage-0 warnings stay out
+of the baseline and the sources stay unfixed; MonomorphismRestriction stays
+hard-coded off (decided 2026-11-28 with the blast radius known: 44 corpus
+packages and the in-tree test suites carry annotations, and each new harness
+brings more), so a binding that generalises into ambiguity gets a signature
+or an annotation, as a corpus patch or an in-tree edit, never a
+reconsideration. The pattern-match checker never approximates (decided
+2026-12-09): a match over `-fmax-pmcheck-models` is an error, not a
+throttled check, and the default limit is 10,000, measured the same day.
 
 ## Layout facts
 
@@ -834,6 +834,37 @@ backend prints a module's export list from the exported entities, a pattern
 synonym as `pattern X` whatever keyword the source used, so no reference
 changes (a prediction to the contrary failed haddockLatexTest); the HTML
 backend renders declarations only.
+
+A tab character in code is an error with no flag as well (2026-12-14,
+`DELETED-WARNINGS.md`): the lexer reports the first tab of a module and
+counts the rest (GHC-94817, the former `-Wtabs`, which was on by default); a
+tab inside a comment, a string or a character literal (a string gap and a
+multiline literal included) is not code and stays. The fix is
+`_build-work/detab.rb` (`scan` lists, `fix` expands): a tab in layout was
+read as advancing to the next multiple of eight columns (`advanceSrcLoc`),
+so spaces up to that column change neither the layout nor any reported
+column, and the tool masks comments, strings and `#` lines and takes the
+bird-track lines and the `\begin{code}` blocks of a literate source as code
+(the blocks were added after the first run: five nofib programs keep their
+code in them, 27 files with 533 tabs the scanner had read as prose). The
+compiler-side scans are weak for this one: `-Wtabs` reports once per module,
+a module that fails to parse hides its tabs, and the corpus typecheck tool
+reached few components, so the text scanner is the record (907 corpus files,
+322 nofib files, 24 testsuite files, haddock's html-test fixture Test.hs),
+and the compiler confirms it after the fact; a code generator can write a
+tab too: purescript's private happy-lib 2.0.2 wrote one before
+`happyNewToken`'s `let cont i` line (happy 2.2 writes spaces), found by the
+tier run in every parser it generated. Cabal-tests' parser fixtures keep
+their `-fwarn-tabs`, data about other compilers with goldens that name it,
+as they keep the old spellings. Tests about tabs keep theirs and are
+compile_fail (T9723a, T9723b, read043, T9230 with a caret, T12610, T16270,
+position002); CaretDiagnostics1 loses its tab case, since a lexer error
+pre-empts every later diagnostic the test is about; werror's lexer-warning
+sample is gone the same way. nofib's `-Wno-tabs` (boilerplate.mk, the shake
+runner) and the libraries' `-Wtabs` cabal options are gone, the libtests
+wrappers regenerated, and alex's `-fno-warn-tabs` pragma is deleted by
+Hadrian's table instead of respelt. `manifest-tabs.rb` writes the manifest
+notes from the scan.
 
 The `-fwarn-⟨wflag⟩` and `-fno-warn-⟨wflag⟩` spellings, `-Wnot` and twelve
 deprecated warning names are gone (2026-12-13, `DELETED-WARNINGS.md`): a

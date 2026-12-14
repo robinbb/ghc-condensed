@@ -34,18 +34,18 @@ import qualified Data.Set as S
 glacierThread :: NamedThread
 glacierThread = namedThread "Glacier" $ runEvery (SecondsDelay 3600) <~> go
   where
-	isglacier r = Remote.remotetype r == Glacier.remote
-	go = do
-		rs <- filter isglacier . downloadRemotes <$> getDaemonStatus
-		forM_ rs $ \r -> 
-			check r =<< liftAnnex (getFailedTransfers $ Remote.uuid r)
-	check _ [] = noop
-	check r l = do
-		let keys = map getkey l
-		(availkeys, failedkeys) <- liftAnnex $ Glacier.jobList r keys
-		let s = S.fromList (failedkeys ++ availkeys)
-		let l' = filter (\p -> S.member (getkey p) s) l
-		forM_ l' $ \(t, info) -> do
-			liftAnnex $ removeFailedTransfer t
-			queueTransferWhenSmall "object available from glacier" (associatedFile info) t r
-	getkey = transferKey . fst
+        isglacier r = Remote.remotetype r == Glacier.remote
+        go = do
+                rs <- filter isglacier . downloadRemotes <$> getDaemonStatus
+                forM_ rs $ \r -> 
+                        check r =<< liftAnnex (getFailedTransfers $ Remote.uuid r)
+        check _ [] = noop
+        check r l = do
+                let keys = map getkey l
+                (availkeys, failedkeys) <- liftAnnex $ Glacier.jobList r keys
+                let s = S.fromList (failedkeys ++ availkeys)
+                let l' = filter (\p -> S.member (getkey p) s) l
+                forM_ l' $ \(t, info) -> do
+                        liftAnnex $ removeFailedTransfer t
+                        queueTransferWhenSmall "object available from glacier" (associatedFile info) t r
+        getkey = transferKey . fst

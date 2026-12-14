@@ -25,5 +25,5 @@ prime :: Int -> Int
 prime n = map (maybe (error "head: empty list") NE.head . NE.nonEmpty) (iterate the_filter [2..n*n]) !! n
 
 main = forM_ [1..100] $ const $ do
-	[arg] <- getArgs
-	print $ prime (read arg)
+        [arg] <- getArgs
+        print $ prime (read arg)

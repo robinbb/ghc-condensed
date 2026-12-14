@@ -27,18 +27,18 @@ bundledPrograms = preferredBundledPrograms ++ extraBundledPrograms
  -}
 extraBundledPrograms :: [FilePath]
 extraBundledPrograms = catMaybes
-	[ Nothing
+        [ Nothing
 #ifndef darwin_HOST_OS
 #ifndef mingw32_HOST_OS
-	-- OS X has ssh installed by default.
-	-- On Windows, git provides ssh.
-	-- Linux probably has ssh installed system wide,
-	-- and if so the user probably wants to use that one.
-	, Just "ssh"
-	, Just "ssh-keygen"
+        -- OS X has ssh installed by default.
+        -- On Windows, git provides ssh.
+        -- Linux probably has ssh installed system wide,
+        -- and if so the user probably wants to use that one.
+        , Just "ssh"
+        , Just "ssh-keygen"
 #endif
 #endif
-	]
+        ]
 
 {- Programs that should be preferred for use from the bundle, over
  - any that might be installed on the system otherwise. These come before
@@ -48,40 +48,40 @@ extraBundledPrograms = catMaybes
  -}
 preferredBundledPrograms :: [FilePath]
 preferredBundledPrograms = catMaybes
-	[ Nothing
+        [ Nothing
 #ifndef mingw32_HOST_OS
-	-- git is not included in the windows bundle; git for windows is used
-	, Just "git"
-	-- Not strictly needed in PATH by git-annex, but called
-	-- by git when it sshes to a remote.
-	, Just "git-upload-pack"
-	, Just "git-receive-pack"
-	, Just "git-shell"
-	-- using xargs on windows led to problems, so it's not used there
-	, Just "xargs"
-	-- rsync is not a core dependency, but good to have.
-	-- On windows, bundling rsync required the build be used with a
-	-- particular version of git for windows, so not included there.
-	, Just "rsync"
-	, Just "sh"
-	-- used by git-annex when available
-	, Just "uname"
-	-- Included in git for Windows
-	, Just "cp"
+        -- git is not included in the windows bundle; git for windows is used
+        , Just "git"
+        -- Not strictly needed in PATH by git-annex, but called
+        -- by git when it sshes to a remote.
+        , Just "git-upload-pack"
+        , Just "git-receive-pack"
+        , Just "git-shell"
+        -- using xargs on windows led to problems, so it's not used there
+        , Just "xargs"
+        -- rsync is not a core dependency, but good to have.
+        -- On windows, bundling rsync required the build be used with a
+        -- particular version of git for windows, so not included there.
+        , Just "rsync"
+        , Just "sh"
+        -- used by git-annex when available
+        , Just "uname"
+        -- Included in git for Windows
+        , Just "cp"
 #endif
-	, BuildInfo.lsof
-	, BuildInfo.gcrypt
+        , BuildInfo.lsof
+        , BuildInfo.gcrypt
 #ifdef linux_HOST_OS
-	-- used to unpack the tarball when upgrading
-	, Just "gunzip"
-	, Just "tar"
-	-- used by runshell to generate locales
-	, Just "localedef"
+        -- used to unpack the tarball when upgrading
+        , Just "gunzip"
+        , Just "tar"
+        -- used by runshell to generate locales
+        , Just "localedef"
 #endif
-	-- nice, ionice, and nocache are not included in the bundle;
-	-- we rely on the system's own version, which may better match
-	-- its kernel, and avoid using them if not available.
-	]
+        -- nice, ionice, and nocache are not included in the bundle;
+        -- we rely on the system's own version, which may better match
+        -- its kernel, and avoid using them if not available.
+        ]
 
 magicDLLs :: [FilePath]
 #ifdef mingw32_HOST_OS

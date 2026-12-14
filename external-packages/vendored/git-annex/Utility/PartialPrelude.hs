@@ -5,17 +5,16 @@
  - them being accidentally used.
  -}
 
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.PartialPrelude (
-	Utility.PartialPrelude.read,
-	Utility.PartialPrelude.init,
-	Utility.PartialPrelude.last,
-	Utility.PartialPrelude.readish,
-	Utility.PartialPrelude.headMaybe,
-	Utility.PartialPrelude.lastMaybe,
-	Utility.PartialPrelude.beginning,
-	Utility.PartialPrelude.end,
+        Utility.PartialPrelude.read,
+        Utility.PartialPrelude.init,
+        Utility.PartialPrelude.last,
+        Utility.PartialPrelude.readish,
+        Utility.PartialPrelude.headMaybe,
+        Utility.PartialPrelude.lastMaybe,
+        Utility.PartialPrelude.beginning,
+        Utility.PartialPrelude.end,
 ) where
 
 import Data.Maybe (Maybe(Just, Nothing), maybe)
@@ -51,8 +50,8 @@ last = (maybe (error "last: empty list") NE.last . NE.nonEmpty)
  -}
 readish :: Read a => String -> Maybe a
 readish s = case reads s of
-	((x,_):_) -> Just x
-	_ -> Nothing
+        ((x,_):_) -> Just x
+        _ -> Nothing
 
 {- Like head but Nothing on empty list. -}
 headMaybe :: [a] -> Maybe a

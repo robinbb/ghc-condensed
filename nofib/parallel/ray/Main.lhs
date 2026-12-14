@@ -37,7 +37,7 @@ identifier i, with normal vector N and vertices Vs.
 > data Object = Polygon Int Vector [Coord]
 
 > data Impact = Impact Double Int
->	    | NoImpact
+>           | NoImpact
 
 Polygon inside-outside testing.
 
@@ -57,7 +57,7 @@ point the same way, say 'up' from the polygon.
 If the point is outside the polygon then some will point up and some down.
 
 > jot :: Double
-> jot = 1.0e-8 		-- small value used to prevent real rounding errors
+> jot = 1.0e-8          -- small value used to prevent real rounding errors
 
 in_poly_range (p,q,r) Vs
    where Vs is a list of the vertices of a Polygon,
@@ -72,9 +72,9 @@ in_poly_range (p,q,r) Vs
 > in_poly_range :: Coord -> [Vector] -> (Bool,Bool,Bool,Bool,Bool,Bool)
 > in_poly_range (_,_,_) [] = (True,True,True,True,True,True)
 > in_poly_range (p,q,r) ((u,v,w):vs) =
->	        (xbig && p>u+jot,xsmall && p<u-jot,
->		 ybig && q>v+jot,ysmall && q<v-jot,
->		 zbig && r>w+jot,zsmall && r<w-jot)
+>               (xbig && p>u+jot,xsmall && p<u-jot,
+>                ybig && q>v+jot,ysmall && q<v-jot,
+>                zbig && r>w+jot,zsmall && r<w-jot)
 >    where (xbig,xsmall,ybig,ysmall,zbig,zsmall) = in_poly_range (p,q,r) vs
 
 
@@ -86,11 +86,11 @@ in_poly_range (p,q,r) Vs
 
 > cross_dot_sign :: Vector -> Vector -> Vector -> Int
 > cross_dot_sign (a,b,c) (d,e,f) (a',b',c') =
->	if cd<0 then -1 else 1
-> 	where	p = b*f-e*c
->		q = d*c-a*f
->		r = a*e-d*b
->           	cd = p*a'+q*b'+r*c'
+>       if cd<0 then -1 else 1
+>       where   p = b*f-e*c
+>               q = d*c-a*f
+>               r = a*e-d*b
+>               cd = p*a'+q*b'+r*c'
 
 
 really_in_poly (p,q,r) (A,B,C) Vs
@@ -100,12 +100,12 @@ really_in_poly (p,q,r) (A,B,C) Vs
 
 > really_in_poly :: Vector -> Vector -> [Coord] -> (Bool,Int)
 > really_in_poly (p,q,r) (a,b,c) [(x1,y1,z1),(x2,y2,z2)] =
->	(True,cross_dot_sign (x2-p,y2-q,z2-r) (x2-x1,y2-y1,z2-z1) (a,b,c))
+>       (True,cross_dot_sign (x2-p,y2-q,z2-r) (x2-x1,y2-y1,z2-z1) (a,b,c))
 > really_in_poly (p,q,r) (a,b,c) ((x1,y1,z1):(x2,y2,z2):vs)
->	| in_poly =   if s1 == s then (True,s1) else (False,0)
->	| otherwise = is
->	where is@(in_poly,s) = really_in_poly (p,q,r) (a,b,c) ((x2,y2,z2):vs)
-> 	      s1 =             cross_dot_sign (x2-p,y2-q,z2-r) (x2-x1,y2-y1,z2-z1) (a,b,c)
+>       | in_poly =   if s1 == s then (True,s1) else (False,0)
+>       | otherwise = is
+>       where is@(in_poly,s) = really_in_poly (p,q,r) (a,b,c) ((x2,y2,z2):vs)
+>             s1 =             cross_dot_sign (x2-p,y2-q,z2-r) (x2-x1,y2-y1,z2-z1) (a,b,c)
 > really_in_poly _ _ _ = error "really_in_poly: unexpected arguments"
 
 in_poly_test (p,q,r) (A,B,C) Vs
@@ -115,8 +115,8 @@ in_poly_test (p,q,r) (A,B,C) Vs
    if passes this test, do accurate test
 
 > in_poly_test (p,q,r) (a,b,c) vs = if b1 || b2 || b3 || b4 || b5 || b6 then False else in_poly
->	where (b1,b2,b3,b4,b5,b6) = in_poly_range (p,q,r) vs
->	      (in_poly,_) = 	    really_in_poly (p,q,r) (a,b,c) vs
+>       where (b1,b2,b3,b4,b5,b6) = in_poly_range (p,q,r) vs
+>             (in_poly,_) =         really_in_poly (p,q,r) (a,b,c) vs
 
 (*** following functions are after Kelly's ray-tracing example in
   'Functional Programming for Loosely Coupled Multiprocessors' ***)
@@ -129,21 +129,21 @@ in_poly_test (p,q,r) (A,B,C) Vs
 
 > testForImpact :: Ray -> Object -> Impact
 > testForImpact ((u,v,w),(l,m,n)) (Polygon i (a,b,c) vs@((px,py,pz):_))
->	| in_poly_test (p,q,r) (a,b,c) vs = Impact distance i
->	| otherwise = 			    NoImpact
->	    where distance = (a*(px-u)+b*(py-v)+c*(pz-w))/(a*l+b*m+c*n)
->		  p = u+distance*l
->		  q = v+distance*m
->		  r = w+distance*n
+>       | in_poly_test (p,q,r) (a,b,c) vs = Impact distance i
+>       | otherwise =                       NoImpact
+>           where distance = (a*(px-u)+b*(py-v)+c*(pz-w))/(a*l+b*m+c*n)
+>                 p = u+distance*l
+>                 q = v+distance*m
+>                 r = w+distance*n
 > testForImpact _ _ = error "testForImpact: unexpected arguments"
 
 
 (* return impact with small distance *)
 
-> earlier :: Impact -> 	   Impact -> 	      Impact
+> earlier :: Impact ->     Impact ->          Impact
 > earlier NoImpact         NoImpact =         NoImpact
-> earlier i1               NoImpact = 	      i1
-> earlier NoImpact         i2 = 	      i2
+> earlier i1               NoImpact =         i1
+> earlier NoImpact         i2 =               i2
 > earlier i1@(Impact d1 _) i2@(Impact d2 _) = if d1 <= d2 then i1 else i2
 
 > insert :: (Impact -> Impact -> Impact) -> Impact -> [Impact] -> Impact
@@ -152,7 +152,7 @@ in_poly_test (p,q,r) (A,B,C) Vs
 
 > firstImpact :: [Object] -> Ray -> Impact
 > firstImpact os r =  earliest (map (testForImpact r) os)
-> 	where earliest = insert earlier NoImpact
+>       where earliest = insert earlier NoImpact
 
 > findImpacts :: [Ray] -> [Object] -> [Impact]
 > findImpacts rays objects  = parallel $
@@ -178,7 +178,7 @@ in_poly_test (p,q,r) (A,B,C) Vs
 > root :: Double -> Double -> Double
 > root 0 _ = 0
 > root x r | abs ((r*r-x)/x) < 0.0000001 = r
->	   | otherwise =                   root x ((r+x/r)/2.0)
+>          | otherwise =                   root x ((r+x/r)/2.0)
 
 > vadd :: Coord -> Vector -> Vector
 > vadd (a,b,c) (d,e,f) = (a+d,b+e,c+f)
@@ -188,43 +188,43 @@ in_poly_test (p,q,r) (A,B,C) Vs
 
 > ray_points :: (Int,Int) -> Int -> Coord -> Vector -> Vector -> [Vector]
 > ray_points (i,j) detail (p,q,r) vx vy | j == detail = []
->				        | i == detail = ray_points (0,j+1) detail (p,q,r) vx vy
->					| otherwise = ps : ray_points (i+1,j) detail (p,q,r) vx vy
->	where ivx = vmult (fromIntegral i/fromIntegral (detail-1)) vx
-> 	      jvy = vmult (fromIntegral j/fromIntegral (detail-1)) vy
->	      ps =  vadd (vadd (p,q,r) ivx) jvy
+>                                       | i == detail = ray_points (0,j+1) detail (p,q,r) vx vy
+>                                       | otherwise = ps : ray_points (i+1,j) detail (p,q,r) vx vy
+>       where ivx = vmult (fromIntegral i/fromIntegral (detail-1)) vx
+>             jvy = vmult (fromIntegral j/fromIntegral (detail-1)) vy
+>             ps =  vadd (vadd (p,q,r) ivx) jvy
 
 > generateRays det x y z =
-> 	map (\ (x',y',z') -> ((x,y,z),(x'-x,y'-y,z'-z))) rps
->	where
->	        d = root (x*x+y*y+z*z) 1.0
->	        (vza,vzb,vzc) = ((-4.0)*x/d,(-4.0)*y/d,(-4.0)*z/d)
->	        ab = root (vza*vza + vzb*vzb) 1.0
->	        (vxa,vxb,vxc) = (vzb/ab,(-vza)/ab,0)
->		(ya,yb,yc) = (vzb*vxc-vxb*vzc,vxa*vzc-vza*vxc,vza*vxb-vxa*vzb)
->             	ysize = root (ya*ya+yb*yb+yc*yc) 1.0
-> 	    	(vya,vyb,vyc)  = (ya/ysize,yb/ysize,yc/ysize)
->		((vxa',vxb',vxc'),(vya',vyb',vyc')) | vyc > 0 =    ((-vxa,-vxb,-vxc),(-vya,-vyb,-vyc))
->						    | otherwise =  ((vxa,vxb,vxc),(vya,vyb,vyc))
->	    	(p,q,r) = (x+vza-(vxa'+vya')/2.0,
-> 			   y+vzb-(vxb'+vyb')/2.0,
->			   z+vzc-(vxc'+vyc')/2.0)
->	        rps = ray_points (0,0) det (p,q,r) (vxa',vxb',vxc') (vya',vyb',vyc')
+>       map (\ (x',y',z') -> ((x,y,z),(x'-x,y'-y,z'-z))) rps
+>       where
+>               d = root (x*x+y*y+z*z) 1.0
+>               (vza,vzb,vzc) = ((-4.0)*x/d,(-4.0)*y/d,(-4.0)*z/d)
+>               ab = root (vza*vza + vzb*vzb) 1.0
+>               (vxa,vxb,vxc) = (vzb/ab,(-vza)/ab,0)
+>               (ya,yb,yc) = (vzb*vxc-vxb*vzc,vxa*vzc-vza*vxc,vza*vxb-vxa*vzb)
+>               ysize = root (ya*ya+yb*yb+yc*yc) 1.0
+>               (vya,vyb,vyc)  = (ya/ysize,yb/ysize,yc/ysize)
+>               ((vxa',vxb',vxc'),(vya',vyb',vyc')) | vyc > 0 =    ((-vxa,-vxb,-vxc),(-vya,-vyb,-vyc))
+>                                                   | otherwise =  ((vxa,vxb,vxc),(vya,vyb,vyc))
+>               (p,q,r) = (x+vza-(vxa'+vya')/2.0,
+>                          y+vzb-(vxb'+vyb')/2.0,
+>                          z+vzc-(vxc'+vyc')/2.0)
+>               rps = ray_points (0,0) det (p,q,r) (vxa',vxb',vxc') (vya',vyb',vyc')
 
 > show_imps :: Int -> Int -> [Impact] -> String
 > show_imps _ _ [] = ""
 > show_imps dv 0 imps = '\n' : show_imps dv dv imps
 > show_imps dv i (imp:imps) = simp imp ++ ' ' :  show_imps dv (i-1) imps
-> 	where simp NoImpact = "."
-> 	      simp (Impact _ p) = show p
+>       where simp NoImpact = "."
+>             simp (Impact _ p) = show p
 
 (*** top level function ***)
 
 > top :: Int -> Double -> Double -> Double -> [Object] -> String
 > top detail viewx viewy viewz scene =
->	show_imps detail detail imps
->	where rays = generateRays detail viewx viewy viewz
->	      imps = findImpacts rays scene
+>       show_imps detail detail imps
+>       where rays = generateRays detail viewx viewy viewz
+>             imps = findImpacts rays scene
 
 
 (*** Example scene : consists of 6 squares, arranged something like:
@@ -246,10 +246,10 @@ in_poly_test (p,q,r) (A,B,C) Vs
 > sc = [
 >       Polygon 1 (1.0,0.0,0.0) [(1.0,0.0,-0.5), (1.0,0.0,0.5),   (1.0,-1.0,0.5), (1.0,-1.0,-0.5), (1.0,0.0,-0.5)],
 >       Polygon 2 (0.0,0.0,1.0) [(1.0,0.0,0.5),  (0.0,0.0,0.5),   (0.0,-1.0,0.5), (1.0,-1.0,0.5),  (1.0,0.0,0.5)],
-> 	Polygon 3 (0.0,1.0,0.0) [(0.0,0.0,-0.5), (0.0,0.0,0.5),   (1.0,0.0,0.5),  (1.0,0.0,-0.5),  (0.0,0.0,-0.5)],
-> 	Polygon 4 (1.0,0.0,0.0) [(0.0,0.0,-0.5), (0.0,1.3,-0.5),  (0.0,1.3,0.8),  (0.0,0.0,0.8),   (0.0,0.0,-0.5)],
-> 	Polygon 5 (0.0,0.0,1.0) [(0.0,0.0,0.8),  (0.0,1.3,0.8),   (-1.3,1.3,0.8), (-1.3,0.0,0.8),  (0.0,0.0,0.8)],
-> 	Polygon 6 (0.0,1.0,0.0) [(0.0,1.3,-0.5), (-1.3,1.3,-0.5), (-1.3,1.3,0.8), (0.0,1.3,0.8),   (0.0,1.3,-0.5)]
+>       Polygon 3 (0.0,1.0,0.0) [(0.0,0.0,-0.5), (0.0,0.0,0.5),   (1.0,0.0,0.5),  (1.0,0.0,-0.5),  (0.0,0.0,-0.5)],
+>       Polygon 4 (1.0,0.0,0.0) [(0.0,0.0,-0.5), (0.0,1.3,-0.5),  (0.0,1.3,0.8),  (0.0,0.0,0.8),   (0.0,0.0,-0.5)],
+>       Polygon 5 (0.0,0.0,1.0) [(0.0,0.0,0.8),  (0.0,1.3,0.8),   (-1.3,1.3,0.8), (-1.3,0.0,0.8),  (0.0,0.0,0.8)],
+>       Polygon 6 (0.0,1.0,0.0) [(0.0,1.3,-0.5), (-1.3,1.3,-0.5), (-1.3,1.3,0.8), (0.0,1.3,0.8),   (0.0,1.3,-0.5)]
 >      ]
 > {-
 > sc = [

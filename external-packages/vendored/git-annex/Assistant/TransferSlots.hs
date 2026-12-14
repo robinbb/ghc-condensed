@@ -64,15 +64,15 @@ type TransferGenerator = Assistant (Maybe (Transfer, TransferInfo, Transferrer -
  -}
 inTransferSlot :: RunTransferrer -> TransferGenerator -> Assistant ()
 inTransferSlot rt gen = do
-	flip MSemN.wait 1 <<~ transferSlots
-	runTransferThread rt =<< gen
+        flip MSemN.wait 1 <<~ transferSlots
+        runTransferThread rt =<< gen
 
 {- Runs a TransferGenerator, and its transfer action,
  - without waiting for a slot to become available. -}
 inImmediateTransferSlot :: RunTransferrer -> TransferGenerator -> Assistant ()
 inImmediateTransferSlot rt gen = do
-	flip MSemN.signal (-1) <<~ transferSlots
-	runTransferThread rt =<< gen
+        flip MSemN.signal (-1) <<~ transferSlots
+        runTransferThread rt =<< gen
 
 {- Runs a transfer action, in an already allocated transfer slot.
  - Once it finishes, frees the transfer slot.
@@ -87,74 +87,74 @@ inImmediateTransferSlot rt gen = do
 runTransferThread :: RunTransferrer -> Maybe (Transfer, TransferInfo, Transferrer -> Assistant ()) -> Assistant ()
 runTransferThread _ Nothing = flip MSemN.signal 1 <<~ transferSlots
 runTransferThread rt (Just (t, info, a)) = do
-	d <- getAssistant id
-	mkcheck <- checkNetworkConnections 
-		<$> getAssistant daemonStatusHandle
-	aio <- asIO1 a
-	tid <- liftIO $ forkIO $ runTransferThread' mkcheck rt d aio
-	updateTransferInfo t $ info { transferTid = Just tid }
+        d <- getAssistant id
+        mkcheck <- checkNetworkConnections 
+                <$> getAssistant daemonStatusHandle
+        aio <- asIO1 a
+        tid <- liftIO $ forkIO $ runTransferThread' mkcheck rt d aio
+        updateTransferInfo t $ info { transferTid = Just tid }
 
 runTransferThread' :: MkCheckTransferrer -> RunTransferrer -> AssistantData -> (Transferrer -> IO ()) -> IO ()
 runTransferThread' mkcheck rt d run = go
   where
-	go = catchPauseResume $ do
-		p <- runAssistant d $ liftAnnex $ 
-			Annex.getRead Annex.transferrerpool
-		signalactonsvar <- runAssistant d $ liftAnnex $
-			Annex.getRead Annex.signalactions
-		withTransferrer' True signalactonsvar mkcheck rt p run
-	pause = catchPauseResume $
-		runEvery (SecondsDelay 86400) noop
-	{- Note: This must use E.try, rather than E.catch.
+        go = catchPauseResume $ do
+                p <- runAssistant d $ liftAnnex $ 
+                        Annex.getRead Annex.transferrerpool
+                signalactonsvar <- runAssistant d $ liftAnnex $
+                        Annex.getRead Annex.signalactions
+                withTransferrer' True signalactonsvar mkcheck rt p run
+        pause = catchPauseResume $
+                runEvery (SecondsDelay 86400) noop
+        {- Note: This must use E.try, rather than E.catch.
 	 - When E.catch is used, and has called go in its exception
 	 - handler, Control.Concurrent.throwTo will block sometimes
 	 - when signaling. Using E.try avoids the problem. -}
-	catchPauseResume a' = do
-		r <- E.try a' :: IO (Either E.SomeException ())
-		case r of
-			Left e -> case E.fromException e of
-				Just PauseTransfer -> pause
-				Just ResumeTransfer -> go
-				_ -> done
-			_ -> done
-	done = runAssistant d $ 
-		flip MSemN.signal 1 <<~ transferSlots
+        catchPauseResume a' = do
+                r <- E.try a' :: IO (Either E.SomeException ())
+                case r of
+                        Left e -> case E.fromException e of
+                                Just PauseTransfer -> pause
+                                Just ResumeTransfer -> go
+                                _ -> done
+                        _ -> done
+        done = runAssistant d $ 
+                flip MSemN.signal 1 <<~ transferSlots
 
 {- By the time this is called, the daemonstatus's currentTransfers map should
  - already have been updated to include the transfer. -}
 genTransfer :: Transfer -> TransferInfo -> TransferGenerator
 genTransfer t info = case transferRemote info of
-	Just remote -> ifM (unpluggedremovabledrive remote)
-		( do
-			-- optimisation, since the transfer would fail
-			liftAnnex $ recordFailedTransfer t info
-			void $ removeTransfer t
-			return Nothing
-		, ifM (liftAnnex $ shouldTransfer t info)
-			( do
-				qp <- liftAnnex $ coreQuotePath <$> Annex.getGitConfig
-				debug [ "Transferring:" , describeTransfer qp t info ]
-				notifyTransfer
-				let sd = getStallDetection (transferDirection t) remote
-				return $ Just (t, info, go remote sd)
-			, do
-				qp <- liftAnnex $ coreQuotePath <$> Annex.getGitConfig
-				debug [ "Skipping unnecessary transfer:",
-					describeTransfer qp t info ]
-				void $ removeTransfer t
-				finishedTransfer t (Just info)
-				return Nothing
-			)
-		)
-	_ -> return Nothing
+        Just remote -> ifM (unpluggedremovabledrive remote)
+                ( do
+                        -- optimisation, since the transfer would fail
+                        liftAnnex $ recordFailedTransfer t info
+                        void $ removeTransfer t
+                        return Nothing
+                , ifM (liftAnnex $ shouldTransfer t info)
+                        ( do
+                                qp <- liftAnnex $ coreQuotePath <$> Annex.getGitConfig
+                                debug [ "Transferring:" , describeTransfer qp t info ]
+                                notifyTransfer
+                                let sd = getStallDetection (transferDirection t) remote
+                                return $ Just (t, info, go remote sd)
+                        , do
+                                qp <- liftAnnex $ coreQuotePath <$> Annex.getGitConfig
+                                debug [ "Skipping unnecessary transfer:",
+                                        describeTransfer qp t info ]
+                                void $ removeTransfer t
+                                finishedTransfer t (Just info)
+                                return Nothing
+                        )
+                )
+        _ -> return Nothing
   where
-	direction = transferDirection t
-	isdownload = direction == Download
+        direction = transferDirection t
+        isdownload = direction == Download
 
-	unpluggedremovabledrive remote = Git.repoIsLocalUnknown
-		<$> liftAnnex (Remote.getRepo remote)
+        unpluggedremovabledrive remote = Git.repoIsLocalUnknown
+                <$> liftAnnex (Remote.getRepo remote)
 
-	{- Alerts are only shown for successful transfers.
+        {- Alerts are only shown for successful transfers.
 	 - Transfers can temporarily fail for many reasons,
 	 - so there's no point in bothering the user about
 	 - those. The assistant should recover.
@@ -176,23 +176,23 @@ genTransfer t info = case transferRemote info of
 	 - usual cleanup. However, first check if something else is
 	 - running the transfer, to avoid removing active transfers.
 	 -}
-	go remote sd transferrer = ifM (isRight <$> performTransfer sd AssistantLevel liftAnnex (transferRemote info) t info transferrer)
-		( do
-			case associatedFile info of
-				AssociatedFile Nothing -> noop
-				AssociatedFile (Just af) -> void $ 
-					addAlert $ makeAlertFiller True $
-						transferFileAlert direction True (fromOsPath af)
-			unless isdownload $
-				handleDrops
-					("object uploaded to " ++ show remote)
-					True (transferKey t)
-					(associatedFile info)
-					[mkVerifiedCopy RecentlyVerifiedCopy remote]
-			void recordCommit
-		, whenM (liftAnnex $ isNothing <$> checkTransfer t) $
-			void $ removeTransfer t
-		)
+        go remote sd transferrer = ifM (isRight <$> performTransfer sd AssistantLevel liftAnnex (transferRemote info) t info transferrer)
+                ( do
+                        case associatedFile info of
+                                AssociatedFile Nothing -> noop
+                                AssociatedFile (Just af) -> void $ 
+                                        addAlert $ makeAlertFiller True $
+                                                transferFileAlert direction True (fromOsPath af)
+                        unless isdownload $
+                                handleDrops
+                                        ("object uploaded to " ++ show remote)
+                                        True (transferKey t)
+                                        (associatedFile info)
+                                        [mkVerifiedCopy RecentlyVerifiedCopy remote]
+                        void recordCommit
+                , whenM (liftAnnex $ isNothing <$> checkTransfer t) $
+                        void $ removeTransfer t
+                )
 
 {- Called right before a transfer begins, this is a last chance to avoid
  - unnecessary transfers.
@@ -217,20 +217,20 @@ genTransfer t info = case transferRemote info of
  -}
 shouldTransfer :: Transfer -> TransferInfo -> Annex Bool
 shouldTransfer t info
-	| transferDirection t == Download =
-		(not <$> inAnnex key) <&&> wantGet NoLiveUpdate True (Just key) file
-	| transferDirection t == Upload = case transferRemote info of
-		Nothing -> return False
-		Just r -> notinremote r
-			<&&> wantGetBy NoLiveUpdate True (Just key) file (Remote.uuid r)
-	| otherwise = return False
+        | transferDirection t == Download =
+                (not <$> inAnnex key) <&&> wantGet NoLiveUpdate True (Just key) file
+        | transferDirection t == Upload = case transferRemote info of
+                Nothing -> return False
+                Just r -> notinremote r
+                        <&&> wantGetBy NoLiveUpdate True (Just key) file (Remote.uuid r)
+        | otherwise = return False
   where
-	key = transferKey t
-	file = associatedFile info
+        key = transferKey t
+        file = associatedFile info
 
-	{- Trust the location log to check if the remote already has
+        {- Trust the location log to check if the remote already has
 	 - the key. This avoids a roundtrip to the remote. -}
-	notinremote r = notElem (Remote.uuid r) <$> loggedLocations key
+        notinremote r = notElem (Remote.uuid r) <$> loggedLocations key
 
 {- Queue uploads of files downloaded to us, spreading them
  - out to other reachable remotes.
@@ -243,19 +243,19 @@ shouldTransfer t info
  -}
 finishedTransfer :: Transfer -> Maybe TransferInfo -> Assistant ()
 finishedTransfer t (Just info)
-	| transferDirection t == Download =
-		whenM (liftAnnex $ inAnnex $ transferKey t) $ do
-			dodrops False
-			void $ queueTransfersMatching (/= transferUUID t)
-				"newly received object"
-				Later (transferKey t) (associatedFile info) Upload
-	| otherwise = dodrops True
+        | transferDirection t == Download =
+                whenM (liftAnnex $ inAnnex $ transferKey t) $ do
+                        dodrops False
+                        void $ queueTransfersMatching (/= transferUUID t)
+                                "newly received object"
+                                Later (transferKey t) (associatedFile info) Upload
+        | otherwise = dodrops True
   where
-	dodrops fromhere = do
-		qp <- liftAnnex $ coreQuotePath <$> Annex.getGitConfig
-		handleDrops
-			("drop wanted after " ++ describeTransfer qp t info)
-			fromhere (transferKey t) (associatedFile info) []
+        dodrops fromhere = do
+                qp <- liftAnnex $ coreQuotePath <$> Annex.getGitConfig
+                handleDrops
+                        ("drop wanted after " ++ describeTransfer qp t info)
+                        fromhere (transferKey t) (associatedFile info) []
 finishedTransfer _ _ = noop
 
 {- Pause a running transfer. -}
@@ -265,65 +265,65 @@ pauseTransfer = cancelTransfer True
 {- Cancel a running transfer. -}
 cancelTransfer :: Bool -> Transfer -> Assistant ()
 cancelTransfer pause t = do
-	m <- getCurrentTransfers
-	unless pause $
-		{- remove queued transfer -}
-		void $ dequeueTransfers $ equivilantTransfer t
-	{- stop running transfer -}
-	maybe noop stop (M.lookup t m)
+        m <- getCurrentTransfers
+        unless pause $
+                {- remove queued transfer -}
+                void $ dequeueTransfers $ equivilantTransfer t
+        {- stop running transfer -}
+        maybe noop stop (M.lookup t m)
   where
-	stop info = do
-		{- When there's a thread associated with the
+        stop info = do
+                {- When there's a thread associated with the
 		 - transfer, it's signaled first, to avoid it
 		 - displaying any alert about the transfer having
 		 - failed when the transfer process is killed. -}
-		liftIO $ maybe noop signalthread $ transferTid info
-		liftIO $ maybe noop killproc $ transferPid info
-		if pause
-			then void $ alterTransferInfo t $
-				\i -> i { transferPaused = True }
-			else void $ removeTransfer t
-	signalthread tid
-		| pause = throwTo tid PauseTransfer
-		| otherwise = killThread tid
-	killproc pid = void $ tryIO $ do
+                liftIO $ maybe noop signalthread $ transferTid info
+                liftIO $ maybe noop killproc $ transferPid info
+                if pause
+                        then void $ alterTransferInfo t $
+                                \i -> i { transferPaused = True }
+                        else void $ removeTransfer t
+        signalthread tid
+                | pause = throwTo tid PauseTransfer
+                | otherwise = killThread tid
+        killproc pid = void $ tryIO $ do
 #ifndef mingw32_HOST_OS
-		{- In order to stop helper processes like rsync,
+                {- In order to stop helper processes like rsync,
 		 - kill the whole process group of the process
 		 - running the transfer. -}
-		g <- getProcessGroupIDOf pid
-		let signal sig = void $ tryIO $ signalProcessGroup sig g
-		signal sigTERM
-		threadDelay 50000 -- 0.05 second grace period
-		signal sigKILL
+                g <- getProcessGroupIDOf pid
+                let signal sig = void $ tryIO $ signalProcessGroup sig g
+                signal sigTERM
+                threadDelay 50000 -- 0.05 second grace period
+                signal sigKILL
 #else
-		terminateProcessById pid
+                terminateProcessById pid
 #endif
 
 {- Start or resume a transfer. -}
 startTransfer :: Transfer -> Assistant ()
 startTransfer t = do
-	m <- getCurrentTransfers
-	maybe startqueued go (M.lookup t m)
+        m <- getCurrentTransfers
+        maybe startqueued go (M.lookup t m)
   where
-	go info = maybe (start info) resume $ transferTid info
-	startqueued = do
-		is <- map snd <$> getMatchingTransfers (== t)
-		maybe noop start $ headMaybe is
-	resume tid = do
-		alterTransferInfo t $ \i -> i { transferPaused = False }
-		liftIO $ throwTo tid ResumeTransfer
-	start info = do
-		rt <- liftAnnex . mkRunTransferrer
-			=<< liftIO getBatchCommandMaker
-		inImmediateTransferSlot rt $
-			genTransfer t info
+        go info = maybe (start info) resume $ transferTid info
+        startqueued = do
+                is <- map snd <$> getMatchingTransfers (== t)
+                maybe noop start $ headMaybe is
+        resume tid = do
+                alterTransferInfo t $ \i -> i { transferPaused = False }
+                liftIO $ throwTo tid ResumeTransfer
+        start info = do
+                rt <- liftAnnex . mkRunTransferrer
+                        =<< liftIO getBatchCommandMaker
+                inImmediateTransferSlot rt $
+                        genTransfer t info
 
 getCurrentTransfers :: Assistant TransferMap
 getCurrentTransfers = currentTransfers <$> getDaemonStatus
 
 checkNetworkConnections :: DaemonStatusHandle -> MkCheckTransferrer
 checkNetworkConnections dstatushandle = do
-	dstatus <- atomically $ readTVar dstatushandle
-	h <- newNotificationHandle False (networkConnectedNotifier dstatus)
-	return $ not <$> checkNotification h
+        dstatus <- atomically $ readTVar dstatushandle
+        h <- newNotificationHandle False (networkConnectedNotifier dstatus)
+        return $ not <$> checkNotification h

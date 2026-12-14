@@ -32,36 +32,36 @@ import System.Posix.User
 server :: Server
 server ichan th@(TransportHandle (LocalRepo r) _ _) = go
   where
-	go = checkstartservice >>= handlecontrol
+        go = checkstartservice >>= handlecontrol
 
-	checkstartservice = do
-		u <- liftAnnex th getUUID
-		msock <- liftAnnex th torSocketFile
-		case msock of
-			Nothing ->
-				return False
-			Just socketfile -> do
-				void $ async $ startservice socketfile u
-				return True
-	
-	startservice socketfile u = do
-		sock <- listenUnixSocket socketfile
-		P2PGeneric.serveConnections
-			loadP2PAuthTokensTor
-			(P2PNetName "tor")
-			th u r sock
+        checkstartservice = do
+                u <- liftAnnex th getUUID
+                msock <- liftAnnex th torSocketFile
+                case msock of
+                        Nothing ->
+                                return False
+                        Just socketfile -> do
+                                void $ async $ startservice socketfile u
+                                return True
+        
+        startservice socketfile u = do
+                sock <- listenUnixSocket socketfile
+                P2PGeneric.serveConnections
+                        loadP2PAuthTokensTor
+                        (P2PNetName "tor")
+                        th u r sock
 
-	handlecontrol servicerunning = do
-		msg <- atomically $ readTChan ichan
-		case msg of
-			-- On reload, the configuration may have changed to
-			-- enable the tor hidden service. If it was not
-			-- enabled before, start it,
-			RELOAD | not servicerunning -> go
-			-- We can ignore all other messages; no need
-			-- to restart the hidden service when the network
-			-- changes as tor takes care of all that.
-			_ -> handlecontrol servicerunning
+        handlecontrol servicerunning = do
+                msg <- atomically $ readTChan ichan
+                case msg of
+                        -- On reload, the configuration may have changed to
+                        -- enable the tor hidden service. If it was not
+                        -- enabled before, start it,
+                        RELOAD | not servicerunning -> go
+                        -- We can ignore all other messages; no need
+                        -- to restart the hidden service when the network
+                        -- changes as tor takes care of all that.
+                        _ -> handlecontrol servicerunning
 
 -- Connect to peer's tor hidden service. P2PGeneric can do this,
 -- since it uses connectPeer which also supports tor.
@@ -70,11 +70,11 @@ transport = P2PGeneric.transport
 
 torSocketFile :: Annex (Maybe OsPath)
 torSocketFile = do
-	u <- getUUID
-	let ident = fromUUID u
+        u <- getUUID
+        let ident = fromUUID u
 #ifndef mingw32_HOST_OS
-	uid <- liftIO getRealUserID
+        uid <- liftIO getRealUserID
 #else
-	let uid = 0
+        let uid = 0
 #endif
-	liftIO $ getHiddenServiceSocketFile torAppName uid ident
+        liftIO $ getHiddenServiceSocketFile torAppName uid ident

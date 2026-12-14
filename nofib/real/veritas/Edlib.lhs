@@ -49,15 +49,15 @@
 > (\\\) :: Xio -> Xio_fn -> Xio
 
 > ( xin , xout ) \\\ g
->	= ( xin2 , xout ++ xout2 )
+>       = ( xin2 , xout ++ xout2 )
 >         where
->	  ( xin2, xout2  ) = g xin
+>         ( xin2, xout2  ) = g xin
 	
 
 > (...) :: Xio_fn -> Xio_fn -> Xin -> Xio
 
 > (...) f g xin
->	= f xin \\\ g
+>       = f xin \\\ g
 
 
 composition f - output fn, g - input fn with state (st)
@@ -65,10 +65,10 @@ composition f - output fn, g - input fn with state (st)
 > (./.) :: Xio_fn -> ( Xin -> Xst ( MayBe a b )) -> Xin -> Xst ( MayBe a b )
 
 > (./.) f g xin
->	= ( xin2 , st, xout' ++ xout2 )
+>       = ( xin2 , st, xout' ++ xout2 )
 >         where
 >         ( xin', xout' )  = f xin
->	  ( xin2, st, xout2  ) = g xin'
+>         ( xin2, st, xout2  ) = g xin'
 
 
 utility to apply a list of functions to a state
@@ -86,7 +86,7 @@ utility to apply a list of functions to a state
 > (|||) :: MayBe a b -> ( a -> MayBe c b ) -> MayBe c b
 
 > ( Ok s ) ||| f
-> 	= f s
+>       = f s
 
 > ( Bad mesg ) ||| _ = Bad mesg
 
@@ -98,9 +98,9 @@ utility to apply a list of functions to a state
 vanilla Maybe composed with IO fn
 
 > s |.| f
-> 	= case s of
->		Ok t    -> f t
->		Bad err -> return_err err
+>       = case s of
+>               Ok t    -> f t
+>               Bad err -> return_err err
 
 
 
@@ -108,7 +108,7 @@ vanilla Maybe composed with IO fn
 
 
 > ( Ok ( s , u )) |@| f
-> 	= f s u
+>       = f s u
 
 > ( Bad mesg ) |@| _ = Bad mesg
 
@@ -116,9 +116,9 @@ vanilla Maybe composed with IO fn
 
 
 > ( Ok ( s , u )) |>| f
->	= case f u of
->		Ok t    -> Ok (( s , t ) , u )
->		Bad err -> Bad err
+>       = case f u of
+>               Ok t    -> Ok (( s , t ) , u )
+>               Bad err -> Bad err
 > _ |>| _ = error "|>|: unexpected arguments"
 
 
@@ -130,11 +130,11 @@ vanilla Maybe composed with IO fn
 > (///) :: Xst (MayBe a b) -> ( a -> Xin -> Xst (MayBe c b)) -> Xst (MayBe c b)
 
 > x@( xin , st , _ ) /// f
->	= sendout x x'
->	  where
->	  x' = case st of
->	 	   Ok val   -> f val xin
->		   Bad mesg -> ( xin , Bad mesg , [] )
+>       = sendout x x'
+>         where
+>         x' = case st of
+>                  Ok val   -> f val xin
+>                  Bad mesg -> ( xin , Bad mesg , [] )
 
 
 
@@ -142,10 +142,10 @@ vanilla Maybe composed with IO fn
 as above except second argument not fully evaluated
 
 > (/./) :: (Xin -> Xst (MayBe a b)) -> ( a -> Xin -> Xst (MayBe c b))
->					           -> Xin -> Xst (MayBe c b)
+>                                                  -> Xin -> Xst (MayBe c b)
 
 > (/./) f g xin
->	= f xin /// g
+>       = f xin /// g
 
 
 
@@ -153,26 +153,26 @@ as above except second argument not fully evaluated
 > (/>/) :: Xst (MayBe a b) -> ( Xin -> Xst (MayBe c b)) -> Xst (MayBe (a,c) b)
 
 > x1@( xin , st , _ ) />/ f
->	= sendout x1 x1'
->	  where
->	  x1' = case st of
->		  Ok val -> ( xin2, st2', xout2 )
->			    where
->			    st2' = case st2 of
->				    Ok val2  -> Ok ( val, val2 )
->				    Bad mesg -> Bad mesg
->		  Bad mesg -> ( xin, Bad mesg, [] )
->	  ( xin2, st2, xout2 ) = f xin
+>       = sendout x1 x1'
+>         where
+>         x1' = case st of
+>                 Ok val -> ( xin2, st2', xout2 )
+>                           where
+>                           st2' = case st2 of
+>                                   Ok val2  -> Ok ( val, val2 )
+>                                   Bad mesg -> Bad mesg
+>                 Bad mesg -> ( xin, Bad mesg, [] )
+>         ( xin2, st2, xout2 ) = f xin
 
 
 
 
 
 > (/.>/) :: (Xin -> Xst (MayBe a b)) -> ( Xin -> Xst (MayBe c b))
->					       -> Xin -> Xst (MayBe (a,c) b)
+>                                              -> Xin -> Xst (MayBe (a,c) b)
 
 > (/.>/) f g xin
->	= f xin />/ g
+>       = f xin />/ g
 
 
 
@@ -181,37 +181,37 @@ as above except form list as state output rather than nested two tuples
 
 
 > x1@( xin , st , _ ) /:>/ f
->	= sendout x1 x1'
->	  where
->	  x1' = case st of
->		  Ok val -> ( xin2, st2', xout2 )
->			    where
->			    st2' = case st2 of
->				    Ok val2  -> Ok ( val : val2 )
->				    Bad mesg -> Bad mesg
->		  Bad mesg -> ( xin, Bad mesg, [] )
->	  ( xin2, st2, xout2 ) = f xin
+>       = sendout x1 x1'
+>         where
+>         x1' = case st of
+>                 Ok val -> ( xin2, st2', xout2 )
+>                           where
+>                           st2' = case st2 of
+>                                   Ok val2  -> Ok ( val : val2 )
+>                                   Bad mesg -> Bad mesg
+>                 Bad mesg -> ( xin, Bad mesg, [] )
+>         ( xin2, st2, xout2 ) = f xin
 
 
 
 > (/.:>/) :: (Xin -> Xst (MayBe a b)) -> ( Xin -> Xst (MayBe [a] b))
->					       -> Xin -> Xst (MayBe [a] b)
+>                                              -> Xin -> Xst (MayBe [a] b)
 
 > (/.:>/) f g xin
->	= f xin /:>/ g
+>       = f xin /:>/ g
 
 
 error handler
 
 > handle f handler xin
->	= f xin `ihandle` handler
+>       = f xin `ihandle` handler
 
 > ihandle x@( xin , st , _ ) handler
->	= sendout x x'
->	  where
->	  x' = case st of
->		  Ok val   -> ( xin, Ok val, [] )
->		  Bad mesg -> handler mesg xin
+>       = sendout x x'
+>         where
+>         x' = case st of
+>                 Ok val   -> ( xin, Ok val, [] )
+>                 Bad mesg -> handler mesg xin
 
 
 
@@ -222,7 +222,7 @@ push non-MayBe Xio fn into valid MayBe result with unused non-xio
 result
 
 > mk_ok x_fn arg
->	= Ok ( x_fn arg )
+>       = Ok ( x_fn arg )
 
 
 
@@ -231,10 +231,10 @@ split a list on a given element
 > split :: ( Eq a ) => a -> [a] -> [[a]]
 
 > split c ( a : x )
->	| a == c = [] : split c x
->	| a /= c = case split c x of
->			b : y -> ( a : b ) : y
->			[]    -> [[a]]
+>       | a == c = [] : split c x
+>       | a /= c = case split c x of
+>                       b : y -> ( a : b ) : y
+>                       []    -> [[a]]
 
 > split _ [] = []
 > split _ _ = error "split: unexpected arguments"
@@ -253,9 +253,9 @@ append a character to the end of a list
 
 
 > sendout ( _, _, xout ) x
->	= ( xin, st, xout ++ xout2 )
->	  where
->	  ( xin, st, xout2 ) = x
+>       = ( xin, st, xout ++ xout2 )
+>         where
+>         ( xin, st, xout2 ) = x
 
 
 
@@ -268,7 +268,7 @@ append a character to the end of a list
 
 
 > genuid ( ins , rsps , ( gno : gnoL ) )
->	= ( ( ins , rsps , gnoL ) , Ok ( show gno ) , [] )
+>       = ( ( ins , rsps , gnoL ) , Ok ( show gno ) , [] )
 > genuid _ = error "genuid: unexpected argument"
 
 

@@ -80,7 +80,7 @@ toHappstackRequest rq = do
   b <- cgiBody rq
   return $ Request { rqMethod  = cgiMethod  rq
                    , rqPaths   = cgiPaths   rq
-                   , rqUri	   = cgiUri     rq
+                   , rqUri         = cgiUri     rq
                    , rqQuery   = cgiQuery   rq
                    , rqInputsQuery  = i
                    , rqInputsBody = rqib

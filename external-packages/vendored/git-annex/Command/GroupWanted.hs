@@ -17,19 +17,19 @@ import Types.Group
 
 cmd :: Command
 cmd = noMessages $ command "groupwanted" SectionSetup 
-	"get or set groupwanted expression"
-	(paramPair paramGroup (paramOptional paramExpression))
-	(withParams seek)
+        "get or set groupwanted expression"
+        (paramPair paramGroup (paramOptional paramExpression))
+        (withParams seek)
 
 seek :: CmdParams -> CommandSeek
 seek = withWords (commandAction . start)
 
 start :: [String] -> CommandStart
 start (g:[]) = startingCustomOutput (ActionItemOther Nothing) $
-	performGet groupPreferredContentMapRaw (toGroup g)
+        performGet groupPreferredContentMapRaw (toGroup g)
 start ps@(g:expr:[]) = startingUsualMessages "groupwanted" ai si $
-	performSet groupPreferredContentSet expr (toGroup g)
+        performSet groupPreferredContentSet expr (toGroup g)
   where
-	ai = ActionItemOther (Just (UnquotedString g))
-	si = SeekInput ps
+        ai = ActionItemOther (Just (UnquotedString g))
+        si = SeekInput ps
 start _ = giveup "Specify a group."

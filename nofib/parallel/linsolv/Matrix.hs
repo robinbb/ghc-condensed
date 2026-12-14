@@ -17,7 +17,7 @@ module Matrix(SqMatrix, Vector, {- MatBounds, -}
               determinant, transp, replaceColumn, size,
               maxElem, maxElemVec, scalarMult, vecScalarQuot,
               matGcd, vecGcd, matHom, vecHom, matBounds, matCont,
-	       matMult, matCompact
+               matMult, matCompact
               )
               {- showsMatrix, matEqual, matSum, matMult)
                  matSum',matSum'',showIt,makeUnique) -}                   where
@@ -97,16 +97,16 @@ instance (NFData a, Integral a) => NFData (SqMatrix a) where
 lol :: (Integral a) => Int -> [a] -> [[a]]
 lol _ [] = []
 lol n l = let
-	    (line, rest) = splitAt n l
+            (line, rest) = splitAt n l
           in
-	    line : (lol n rest)
+            line : (lol n rest)
 
 
 mat_map = map
 
 listCompwiseComp :: (a -> b -> c) -> [a] -> [b] -> [c]
 listCompwiseComp = zipWith
-			  		{- map f' (zip l l')
+                                        {- map f' (zip l l')
 			  		where f' (a,b) = a `f` b -}
 
 -- ----------------------------------------------------------------------------
@@ -117,7 +117,7 @@ listCompwiseComp = zipWith
 sqMatrix :: (Integral a)  =>  Array (Int,Int) a -> SqMatrix a
 sqMatrix arr = SqMatrixC b [ [ (arr!(i,j)) | j <- [jLo..jHi] ]
                            | i <- [iLo..iHi] ]
-	       where b@((iLo,jLo),(iHi,jHi)) = (bounds arr)
+               where b@((iLo,jLo),(iHi,jHi)) = (bounds arr)
 
 unSqMatrix :: (Integral a)  =>  SqMatrix a -> Array (Int,Int) a
 unSqMatrix (SqMatrixC b@((iLo,jLo),(iHi,jHi)) m)
@@ -126,8 +126,8 @@ unSqMatrix (SqMatrixC b@((iLo,jLo),(iHi,jHi)) m)
 
 listSqMatrix :: (Integral a)  =>  MatBounds -> [a] -> SqMatrix a
 listSqMatrix b@((iLo,jLo),(iHi,jHi)) l = SqMatrixC b (take m (lol n l))
-					 where m = iHi - iLo +1
-					       n = jHi - jLo + 1
+                                         where m = iHi - iLo +1
+                                               n = jHi - jLo + 1
 
 lolSqMatrix :: (Integral a)  =>  MatBounds -> [[a]] -> SqMatrix a
 lolSqMatrix b l = SqMatrixC b l
@@ -160,18 +160,18 @@ matMapUnary :: (Integral a)  =>
                (a -> a) -> SqMatrix a -> SqMatrix a
 
 matMapUnary f (SqMatrixC b mat) =
-	SqMatrixC b (mat_map (mat_map f) mat)
+        SqMatrixC b (mat_map (mat_map f) mat)
 
 matCompwiseComp :: (Integral a, Integral b, Integral c
 #if defined(STRATEGIES)
-		      ,NFData a, NFData b, NFData c
+                      ,NFData a, NFData b, NFData c
 #endif
                    )  =>
                    (a -> b -> c) -> SqMatrix a -> SqMatrix b -> SqMatrix c
 matCompwiseComp f (SqMatrixC bnds@((iLo,jLo),(iHi,jHi)) mat) (SqMatrixC bnds' mat') =
        if (bnds==bnds')
          then SqMatrixC bnds [ listCompwiseComp f (mat!!(k-1)) (mat'!!(k-1))
-			     | k <- [iLo..iHi] ]
+                             | k <- [iLo..iHi] ]
          else error "matCompwiseComp: Matrices have different bounds\n"
 
 #if defined(STRATEGIES)
@@ -204,7 +204,7 @@ matCompact x = matFold max 0 (matMapUnary signum x)
 
 size :: (Integral a)  =>  SqMatrix a -> Int
 size (SqMatrixC ((iLo,jLo),(iHi,jHi)) mat) =
-			if (iLo==jLo) && (iHi==jHi)
+                        if (iLo==jLo) && (iHi==jHi)
                          then iHi-iLo+1
                          else error "size: Matrix doesn't have size ((1,1),(n,n))\n"
 
@@ -216,12 +216,12 @@ replaceColumn :: (Integral a) => Int -> SqMatrix a -> Vector a -> SqMatrix a
 -- This is definitely more elegant. But is it as efficient?
 
 replaceColumn j (SqMatrixC b m)(VectorC _ v) =
-		SqMatrixC b (transpose (replaceLine j v (transpose m)))
-		where   replaceLine :: Int -> [a] -> [[a]] -> [[a]]
-			replaceLine j v m = ( take (j-1) m ) ++
-					  [v] ++
-					  ( drop (j) m )
-			
+                SqMatrixC b (transpose (replaceLine j v (transpose m)))
+                where   replaceLine :: Int -> [a] -> [[a]] -> [[a]]
+                        replaceLine j v m = ( take (j-1) m ) ++
+                                          [v] ++
+                                          ( drop (j) m )
+                        
 {-
 replaceColumn j (SqMatrixC b@((iLo,jLo),(iHi,jHi)) mat) (VectorC _ v) =
      if (not (inRange (jLo,jHi) j))
@@ -237,7 +237,7 @@ replaceColumn j (SqMatrixC b@((iLo,jLo),(iHi,jHi)) mat) (VectorC _ v) =
 
 transp :: (Integral a) => SqMatrix a -> SqMatrix a
 transp (SqMatrixC b@((iLo,jLo),(iHi,jHi)) mat) = SqMatrixC b (transpose mat)
-	{-
+        {-
 	SqMatrixC b [ [ line !! (j-1) | line <- mat ] | j <- [jLo..jHi] ]
 	-}
 
@@ -270,7 +270,7 @@ scalarMult :: (Integral a, NFData a) => a -> SqMatrix a -> SqMatrix a
 scalarMult :: (Integral a) => a -> SqMatrix a -> SqMatrix a
 #endif
 scalarMult x = matMapUnary (x*)
-		{-
+                {-
 	      	SqMatrixC b [ mat_map (x*) line | line <- mat ]
 		-}
 
@@ -288,60 +288,60 @@ crossProd :: (Integral a, NFData a) => Vector a -> Vector a -> a
 crossProd :: (Integral a) => Vector a -> Vector a -> a
 #endif
 crossProd (VectorC _ vec) (VectorC _ vec') = sum (zipWith (+) vec vec')
-	-- foldl (+) 0 (listCompwiseComp (*) vec vec')
+        -- foldl (+) 0 (listCompwiseComp (*) vec vec')
 
 -- @cindex determinant
 
 -- determinant :: (Ix a, Ix b, Num c) => Array (a,b) c -> c
 
 determinant :: (
-		  Integral a
+                  Integral a
                 , NFData a
                ) => SqMatrix a -> a
 
 determinant (SqMatrixC ((iLo,jLo),(iHi,jHi)) mat)
-	| jHi-jLo+1 == 1 =  let
-			      [[mat_1_1]] = mat
-			    in
-			      mat_1_1
-	| jHi-jLo+1 == 2 =  let
-			      [[mat_1_1,mat_1_2],
-			       [mat_2_1,mat_2_2] ] = mat
-			    in
-			      mat_1_1 * mat_2_2 -  mat_1_2 * mat_2_1
-	| otherwise      =  sum l_par
-	     where
-	      l_par =   map determine1 [jLo..jHi]
-	      determine1 j =
-	                 (if pivot > 0 then
-	     		   sign*pivot*det'
-	     		 else
-	     		   0) -- `sparking` rnf sign
-	     		 where
-	     		    sign = if (even (j-jLo)) then 1 else -1
-	     		    pivot = (head mat) !! (j-1)
-			    mat_h' = (map (newLine j) (tail mat))
-	     		    mat' = SqMatrixC ((iLo,jLo),(iHi-1,jHi-1))
-	     				     mat_h'
-	     		    det' = determinant mat'
+        | jHi-jLo+1 == 1 =  let
+                              [[mat_1_1]] = mat
+                            in
+                              mat_1_1
+        | jHi-jLo+1 == 2 =  let
+                              [[mat_1_1,mat_1_2],
+                               [mat_2_1,mat_2_2] ] = mat
+                            in
+                              mat_1_1 * mat_2_2 -  mat_1_2 * mat_2_1
+        | otherwise      =  sum l_par
+             where
+              l_par =   map determine1 [jLo..jHi]
+              determine1 j =
+                         (if pivot > 0 then
+                           sign*pivot*det'
+                         else
+                           0) -- `sparking` rnf sign
+                         where
+                            sign = if (even (j-jLo)) then 1 else -1
+                            pivot = (head mat) !! (j-1)
+                            mat_h' = (map (newLine j) (tail mat))
+                            mat' = SqMatrixC ((iLo,jLo),(iHi-1,jHi-1))
+                                             mat_h'
+                            det' = determinant mat'
 
 #if 0
-	     		    strategyD r =
-	     		      parList (parList rnf) mat_h'  `par`
-	     		      rnf det'         `par`
-	     		      r0 r
+                            strategyD r =
+                              parList (parList rnf) mat_h'  `par`
+                              rnf det'         `par`
+                              r0 r
 #endif
-	      tree_sum [] = 0
-	      tree_sum [x] = x
-	      tree_sum xs = (left+right)
-			    where (l,r) = splitAt (length xs `div` 2) xs
-				  left = tree_sum l
-				  right = tree_sum r
-	      newLine _ [] = []
-	      newLine j line = (pre ++ post)
-                               where				
+              tree_sum [] = 0
+              tree_sum [x] = x
+              tree_sum xs = (left+right)
+                            where (l,r) = splitAt (length xs `div` 2) xs
+                                  left = tree_sum l
+                                  right = tree_sum r
+              newLine _ [] = []
+              newLine j line = (pre ++ post)
+                               where                            
                                 pre  = [ line !! (k-1) | k <- [jLo..j-1] ]
-	      			post = [ line !! (k-1) | k <- [j+1..jHi] ]
+                                post = [ line !! (k-1) | k <- [j+1..jHi] ]
 
 {- seq determinant! -}
 
@@ -378,25 +378,25 @@ matMult (SqMatrixC bnds mat) (SqMatrixC bnds' mat') =
         SqMatrixC resultBounds
 #if defined(__PARALLEL_HASKELL__) || defined(__GRANSIM__)
         (parMap rwhnf
-	   (\i ->
-	    parMap rnf
-	      (\j ->
+           (\i ->
+            parMap rnf
+              (\j ->
 #else
-	(map (\i -> map (\j ->
+        (map (\i -> map (\j ->
 #endif
-	      let
-		line =    (VectorC ((jLo),(jHi)) (getLine i mat))
-		column =  (VectorC ((iLo'),(iHi')) (getColumn j mat'))
-	      in
-		crossProd line column
+              let
+                line =    (VectorC ((jLo),(jHi)) (getLine i mat))
+                column =  (VectorC ((iLo'),(iHi')) (getColumn j mat'))
+              in
+                crossProd line column
               )
               [iLo..iHi]
            )
            [jLo..jHi]
         )
-	where getLine i mat = mat !! (i-1)
-	      getColumn j mat = [ line !! (j-1) | line <- mat ]
-              size = iHi - iLo + 1	
+        where getLine i mat = mat !! (i-1)
+              getColumn j mat = [ line !! (j-1) | line <- mat ]
+              size = iHi - iLo + 1      
               ((iLo,jLo),(iHi,jHi)) = bnds
               ((iLo',jLo'),(iHi',jHi')) = bnds'
               resultBounds
@@ -453,7 +453,7 @@ showsMatrix (SqMatrixC _ mat) = ( (++) ("Matrix: \n" ++
 
 showsVector :: (Integral a) => Vector a -> ShowS
 showsVector (VectorC _ vec) =
-	( (++) ("Vector: " ++ show vec) )
+        ( (++) ("Vector: " ++ show vec) )
 
 -- ----------------------------------------------------------------------------
 -- @node Instances,  , I/O Operations, ADT Matrix

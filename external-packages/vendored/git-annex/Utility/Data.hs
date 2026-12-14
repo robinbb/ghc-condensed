@@ -5,11 +5,10 @@
  - License: BSD-2-clause
  -}
 
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.Data (
-	firstJust,
-	eitherToMaybe,
+        firstJust,
+        eitherToMaybe,
 ) where
 
 import Data.List (dropWhile)
@@ -21,8 +20,8 @@ import Data.Eq (Eq((==)))
 {- First item in the list that is not Nothing. -}
 firstJust :: Eq a => [Maybe a] -> Maybe a
 firstJust ms = case dropWhile (== Nothing) ms of
-	[] -> Nothing
-	(md:_) -> md
+        [] -> Nothing
+        (md:_) -> md
 
 eitherToMaybe :: Either a b -> Maybe b
 eitherToMaybe = either (const Nothing) Just

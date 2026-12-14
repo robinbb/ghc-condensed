@@ -68,7 +68,7 @@ compute vecList tag =
 
 -- #define OLD_VER
 #ifdef OLD_VER
-	     pairWiseAccel :: Float3D -> Float3D -> Float3D
+             pairWiseAccel :: Float3D -> Float3D -> Float3D
              pairWiseAccel (x,y,z) (x',y',z') = let dx = x'-x
                                                     dy = y'-y
                                                     dz = z'-z
@@ -79,35 +79,35 @@ compute vecList tag =
                                                 in multTriple factor (dx,dy,dz)
 
              sumTriples = foldr (\(x,y,z) (x',y',z') -> (x+x',y+y',z+z')) (0,0,0)
-	     accel vector vecList = multTriple g $ sumTriples $ List.map (pairWiseAccel vector) vecList
+             accel vector vecList = multTriple g $ sumTriples $ List.map (pairWiseAccel vector) vecList
 #else
 -- Making this much leCss haskell like to avoid allocation:
              (strt,end) = Array.bounds vecList
 
              accel :: Float3D -> (Array.Array Int Float3D) -> Float3D
-	     accel vector vecList =
+             accel vector vecList =
 
              -- Manually inlining to see if the tuples unbox:
-	        let (# sx,sy,sz #) = loop strt 0 0 0
-		    loop !i !ax !ay !az
+                let (# sx,sy,sz #) = loop strt 0 0 0
+                    loop !i !ax !ay !az
                       | i == end = (# ax,ay,az #)
-		      | otherwise =
+                      | otherwise =
                        let ( x,y,z )    = vector
-			   ( x',y',z' ) = vecList Array.! i
+                           ( x',y',z' ) = vecList Array.! i
 
                            (# dx,dy,dz #) = (# x'-x, y'-y, z'-z #)
-			   eps = 0.005
+                           eps = 0.005
 #if 1
-			   distanceSq = dx^2 + dy^2 + dz^2 + eps
-			   factor = 1/sqrt(distanceSq ^ 3)
+                           distanceSq = dx^2 + dy^2 + dz^2 + eps
+                           factor = 1/sqrt(distanceSq ^ 3)
 #else
-			   distanceSq = dx*dx + dy*dy + dz*dz + eps
-			   factor = 1/sqrt(distanceSq * distanceSq * distanceSq)
+                           distanceSq = dx*dx + dy*dy + dz*dz + eps
+                           factor = 1/sqrt(distanceSq * distanceSq * distanceSq)
 #endif
-			   (# px,py,pz #) = (# factor * dx, factor * dy, factor *dz #)
+                           (# px,py,pz #) = (# factor * dx, factor * dy, factor *dz #)
 
-		       in loop (i+1) (ax+px) (ay+py) (az+pz)
-		in ( g*sx, g*sy, g*sz )
+                       in loop (i+1) (ax+px) (ay+py) (az+pz)
+                in ( g*sx, g*sy, g*sz )
 #endif
 
 
@@ -134,7 +134,7 @@ main =
     do args <- getArgs
        let accList = case args of
                       []  -> run (3::Int)
-		      [s] -> run (read s)
+                      [s] -> run (read s)
                       _ -> error "main: unexpected value"
        --putStrLn $ show accList;
        -- Do a meaningless sum to generate a small output:

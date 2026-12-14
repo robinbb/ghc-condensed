@@ -9,9 +9,9 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 module Assistant.Threads.SanityChecker (
-	sanityCheckerStartupThread,
-	sanityCheckerDailyThread,
-	sanityCheckerHourlyThread
+        sanityCheckerStartupThread,
+        sanityCheckerDailyThread,
+        sanityCheckerHourlyThread
 ) where
 
 import Data.String (fromString)
@@ -73,157 +73,157 @@ import System.PosixCompat.Files (statusChangeTime, isSymbolicLink)
  - being nonresponsive.) -}
 sanityCheckerStartupThread :: Maybe Duration -> NamedThread
 sanityCheckerStartupThread startupdelay = namedThreadUnchecked "SanityCheckerStartup" $ do
-	{- Stale git locks can prevent commits from happening, etc. -}
-	void $ repairStaleGitLocks =<< liftAnnex gitRepo
+        {- Stale git locks can prevent commits from happening, etc. -}
+        void $ repairStaleGitLocks =<< liftAnnex gitRepo
 
-	{- A corrupt index file can prevent the assistant from working at
+        {- A corrupt index file can prevent the assistant from working at
 	 - all, so detect and repair. -}
-	ifM (not <$> liftAnnex (inRepo checkIndexFast))
-		( do
-			debug ["corrupt index file found at startup; removing and restaging"]
-			liftAnnex $ inRepo $ removeWhenExistsWith removeFile . indexFile
-			{- Normally the startup scan avoids re-staging files,
+        ifM (not <$> liftAnnex (inRepo checkIndexFast))
+                ( do
+                        debug ["corrupt index file found at startup; removing and restaging"]
+                        liftAnnex $ inRepo $ removeWhenExistsWith removeFile . indexFile
+                        {- Normally the startup scan avoids re-staging files,
 			 - but with the index deleted, everything needs to be
 			 - restaged. -}
-			modifyDaemonStatus_ $ \s -> s { forceRestage = True }
-		, whenM (liftAnnex $ inRepo missingIndex) $ do
-			debug ["no index file; restaging"]
-			modifyDaemonStatus_ $ \s -> s { forceRestage = True }
-		)
-	{- If the git-annex index file is corrupt, it's ok to remove it;
+                        modifyDaemonStatus_ $ \s -> s { forceRestage = True }
+                , whenM (liftAnnex $ inRepo missingIndex) $ do
+                        debug ["no index file; restaging"]
+                        modifyDaemonStatus_ $ \s -> s { forceRestage = True }
+                )
+        {- If the git-annex index file is corrupt, it's ok to remove it;
 	 - the data from the git-annex branch will be used, and the index
 	 - will be automatically regenerated. -}
-	unlessM (liftAnnex $ Annex.Branch.withIndex $ inRepo $ Git.Repair.checkIndexFast) $ do
-		debug ["corrupt annex/index file found at startup; removing"]
-		liftAnnex $ liftIO . removeWhenExistsWith removeFile =<< fromRepo gitAnnexIndex
+        unlessM (liftAnnex $ Annex.Branch.withIndex $ inRepo $ Git.Repair.checkIndexFast) $ do
+                debug ["corrupt annex/index file found at startup; removing"]
+                liftAnnex $ liftIO . removeWhenExistsWith removeFile =<< fromRepo gitAnnexIndex
 
-	{- Fix up ssh remotes set up by past versions of the assistant. -}
-	liftIO $ fixUpSshRemotes
+        {- Fix up ssh remotes set up by past versions of the assistant. -}
+        liftIO $ fixUpSshRemotes
 
-	{- Clean up old temp files. -}
-	void $ liftAnnex $ tryNonAsync $ cleanupOtherTmp
+        {- Clean up old temp files. -}
+        void $ liftAnnex $ tryNonAsync $ cleanupOtherTmp
 
-	{- If there's a startup delay, it's done here. -}
-	liftIO $ maybe noop (threadDelaySeconds . SecondsDelay . fromIntegral . durationSeconds) startupdelay
+        {- If there's a startup delay, it's done here. -}
+        liftIO $ maybe noop (threadDelaySeconds . SecondsDelay . fromIntegral . durationSeconds) startupdelay
 
-	{- Notify other threads that the startup sanity check is done. -}
-	status <- getDaemonStatus
-	liftIO $ sendNotification $ startupSanityCheckNotifier status
+        {- Notify other threads that the startup sanity check is done. -}
+        status <- getDaemonStatus
+        liftIO $ sendNotification $ startupSanityCheckNotifier status
 
 {- This thread wakes up hourly for inxepensive frequent sanity checks. -}
 sanityCheckerHourlyThread :: NamedThread
 sanityCheckerHourlyThread = namedThread "SanityCheckerHourly" $ forever $ do
-	liftIO $ threadDelaySeconds $ SecondsDelay oneHour
-	hourlyCheck
+        liftIO $ threadDelaySeconds $ SecondsDelay oneHour
+        hourlyCheck
 
 {- This thread wakes up daily to make sure the tree is in good shape. -}
 sanityCheckerDailyThread :: UrlRenderer -> NamedThread
 sanityCheckerDailyThread urlrenderer = namedThread "SanityCheckerDaily" $ forever $ do
-	waitForNextCheck
+        waitForNextCheck
 
-	debug ["starting sanity check"]
-	void $ alertWhile sanityCheckAlert go
-	debug ["sanity check complete"]
+        debug ["starting sanity check"]
+        void $ alertWhile sanityCheckAlert go
+        debug ["sanity check complete"]
   where
-	go = do
-		modifyDaemonStatus_ $ \s -> s { sanityCheckRunning = True }
+        go = do
+                modifyDaemonStatus_ $ \s -> s { sanityCheckRunning = True }
 
-		now <- liftIO getPOSIXTime -- before check started
-		r <- either showerr return 
-			=<< (tryIO . batch) <~> dailyCheck urlrenderer
+                now <- liftIO getPOSIXTime -- before check started
+                r <- either showerr return 
+                        =<< (tryIO . batch) <~> dailyCheck urlrenderer
 
-		modifyDaemonStatus_ $ \s -> s
-			{ sanityCheckRunning = False
-			, lastSanityCheck = Just now
-			}
+                modifyDaemonStatus_ $ \s -> s
+                        { sanityCheckRunning = False
+                        , lastSanityCheck = Just now
+                        }
 
-		return r
+                return r
 
-	showerr e = do
-		liftAnnex $ warning $ UnquotedString $ show e
-		return False
+        showerr e = do
+                liftAnnex $ warning $ UnquotedString $ show e
+                return False
 
 {- Only run one check per day, from the time of the last check. -}
 waitForNextCheck :: Assistant ()
 waitForNextCheck = do
-	v <- lastSanityCheck <$> getDaemonStatus
-	now <- liftIO getPOSIXTime
-	liftIO $ threadDelaySeconds $ SecondsDelay $ calcdelay now v
+        v <- lastSanityCheck <$> getDaemonStatus
+        now <- liftIO getPOSIXTime
+        liftIO $ threadDelaySeconds $ SecondsDelay $ calcdelay now v
   where
-	calcdelay _ Nothing = oneDay
-	calcdelay now (Just lastcheck)
-		| lastcheck < now = max oneDay $
-			oneDay - truncate (now - lastcheck)
-		| otherwise = oneDay
+        calcdelay _ Nothing = oneDay
+        calcdelay now (Just lastcheck)
+                | lastcheck < now = max oneDay $
+                        oneDay - truncate (now - lastcheck)
+                | otherwise = oneDay
 
 {- It's important to stay out of the Annex monad as much as possible while
  - running potentially expensive parts of this check, since remaining in it
  - will block the watcher. -}
 dailyCheck :: UrlRenderer -> Assistant Bool
 dailyCheck urlrenderer = do
-	checkRepoExists
+        checkRepoExists
 
-	g <- liftAnnex gitRepo
-	batchmaker <- liftIO getBatchCommandMaker
+        g <- liftAnnex gitRepo
+        batchmaker <- liftIO getBatchCommandMaker
 
-	-- Find old unstaged symlinks, and add them to git.
-	(unstaged, cleanup) <- liftIO $ Git.LsFiles.notInRepo [] False [literalOsPath "."] g
-	now <- liftIO getPOSIXTime
-	forM_ unstaged $ \file -> do
-		ms <- liftIO $ catchMaybeIO $ R.getSymbolicLinkStatus $ fromOsPath file
-		case ms of
-			Just s	| toonew (statusChangeTime s) now -> noop
-				| isSymbolicLink s -> addsymlink file ms
-			_ -> noop
-	liftIO $ void cleanup
+        -- Find old unstaged symlinks, and add them to git.
+        (unstaged, cleanup) <- liftIO $ Git.LsFiles.notInRepo [] False [literalOsPath "."] g
+        now <- liftIO getPOSIXTime
+        forM_ unstaged $ \file -> do
+                ms <- liftIO $ catchMaybeIO $ R.getSymbolicLinkStatus $ fromOsPath file
+                case ms of
+                        Just s  | toonew (statusChangeTime s) now -> noop
+                                | isSymbolicLink s -> addsymlink file ms
+                        _ -> noop
+        liftIO $ void cleanup
 
-	{- Allow git-gc to run once per day. More frequent gc is avoided
+        {- Allow git-gc to run once per day. More frequent gc is avoided
 	 - by default to avoid slowing things down. Only run repacks when 100x
 	 - the usual number of loose objects are present; we tend
 	 - to have a lot of small objects and they should not be a
 	 - significant size. -}
-	when (Git.Config.getMaybe "gc.auto" g == Just "0") $
-		liftIO $ void $ Git.Command.Batch.run batchmaker
-			[ Param "-c", Param "gc.auto=670000"
-			, Param "gc"
-			, Param "--auto"
-			] g
+        when (Git.Config.getMaybe "gc.auto" g == Just "0") $
+                liftIO $ void $ Git.Command.Batch.run batchmaker
+                        [ Param "-c", Param "gc.auto=670000"
+                        , Param "gc"
+                        , Param "--auto"
+                        ] g
 
-	{- Check if the unused files found last time have been dealt with. -}
-	checkOldUnused urlrenderer
+        {- Check if the unused files found last time have been dealt with. -}
+        checkOldUnused urlrenderer
 
-	{- Run git-annex unused once per day. This is run as a separate
+        {- Run git-annex unused once per day. This is run as a separate
 	 - process to stay out of the annex monad and so it can run as a
 	 - batch job. -}
-	program <- fromOsPath <$> liftIO programPath
-	let (program', params') = batchmaker (program, [Param "unused"])
-	void $ liftIO $ boolSystem program' params'
-	{- Invalidate unused keys cache, and queue transfers of all unused
+        program <- fromOsPath <$> liftIO programPath
+        let (program', params') = batchmaker (program, [Param "unused"])
+        void $ liftIO $ boolSystem program' params'
+        {- Invalidate unused keys cache, and queue transfers of all unused
 	 - keys, or if no transfers are called for, drop them. -}
-	unused <- liftAnnex unusedKeys'
-	void $ liftAnnex $ setUnusedKeys unused
-	forM_ unused $ \k -> do
-		unlessM (queueTransfers "unused" Later k (AssociatedFile Nothing) Upload) $
-			handleDrops "unused" True k (AssociatedFile Nothing) []
+        unused <- liftAnnex unusedKeys'
+        void $ liftAnnex $ setUnusedKeys unused
+        forM_ unused $ \k -> do
+                unlessM (queueTransfers "unused" Later k (AssociatedFile Nothing) Upload) $
+                        handleDrops "unused" True k (AssociatedFile Nothing) []
 
-	return True
+        return True
   where
-	toonew timestamp now = now < (realToFrac (timestamp + slop) :: POSIXTime)
-	slop = fromIntegral tenMinutes
-	insanity msg = do
-		liftAnnex $ warning (UnquotedString msg)
-		void $ addAlert $ sanityCheckFixAlert msg
-	addsymlink file s = do
-		Watcher.runHandler Watcher.onAddSymlink file s
-		insanity $ "found unstaged symlink: " ++ fromOsPath file
+        toonew timestamp now = now < (realToFrac (timestamp + slop) :: POSIXTime)
+        slop = fromIntegral tenMinutes
+        insanity msg = do
+                liftAnnex $ warning (UnquotedString msg)
+                void $ addAlert $ sanityCheckFixAlert msg
+        addsymlink file s = do
+                Watcher.runHandler Watcher.onAddSymlink file s
+                insanity $ "found unstaged symlink: " ++ fromOsPath file
 
 hourlyCheck :: Assistant ()
 hourlyCheck = do
-	checkRepoExists
+        checkRepoExists
 #ifndef mingw32_HOST_OS
-	checkLogSize 0
+        checkLogSize 0
 #else
-	noop
+        noop
 #endif
 
 #ifndef mingw32_HOST_OS
@@ -235,22 +235,22 @@ hourlyCheck = do
  -}
 checkLogSize :: Int -> Assistant ()
 checkLogSize n = do
-	f <- liftAnnex $ fromRepo gitAnnexDaemonLogFile
-	logs <- liftIO $ listLogs (fromOsPath f)
-	totalsize <- liftIO $ sum <$> mapM (getFileSize . toOsPath) logs
-	when (totalsize > 2 * oneMegabyte) $ do
-		debug ["Rotated logs due to size:", show totalsize]
-		liftIO $ openLog (fromOsPath f) >>= handleToFd >>= redirLog
-		when (n < maxLogs + 1) $ do
-			df <- liftIO $ getDiskFree $ fromOsPath $ takeDirectory f
-			case df of
-				Just free
-					| free < fromIntegral totalsize ->
-						checkLogSize (n + 1)
-				_ -> noop
+        f <- liftAnnex $ fromRepo gitAnnexDaemonLogFile
+        logs <- liftIO $ listLogs (fromOsPath f)
+        totalsize <- liftIO $ sum <$> mapM (getFileSize . toOsPath) logs
+        when (totalsize > 2 * oneMegabyte) $ do
+                debug ["Rotated logs due to size:", show totalsize]
+                liftIO $ openLog (fromOsPath f) >>= handleToFd >>= redirLog
+                when (n < maxLogs + 1) $ do
+                        df <- liftIO $ getDiskFree $ fromOsPath $ takeDirectory f
+                        case df of
+                                Just free
+                                        | free < fromIntegral totalsize ->
+                                                checkLogSize (n + 1)
+                                _ -> noop
   where
-	oneMegabyte :: Integer
-	oneMegabyte = 1000000
+        oneMegabyte :: Integer
+        oneMegabyte = 1000000
 #endif
 
 oneHour :: Int
@@ -267,21 +267,21 @@ oneDay = 24 * oneHour
 checkOldUnused :: UrlRenderer -> Assistant ()
 checkOldUnused urlrenderer = go =<< annexExpireUnused <$> liftAnnex Annex.getGitConfig
   where
-	go (Just Nothing) = noop
-	go (Just (Just expireunused)) = expireUnused (Just expireunused)
-	go Nothing = maybe noop promptconfig =<< describeUnusedWhenBig
+        go (Just Nothing) = noop
+        go (Just (Just expireunused)) = expireUnused (Just expireunused)
+        go Nothing = maybe noop promptconfig =<< describeUnusedWhenBig
 
-	promptconfig msg = 
+        promptconfig msg = 
 #ifdef WITH_WEBAPP
-		do
-			button <- mkAlertButton True (T.pack "Configure") urlrenderer ConfigUnusedR
-			void $ addAlert $ unusedFilesAlert [button] $ T.unpack $ renderTense Present msg
+                do
+                        button <- mkAlertButton True (T.pack "Configure") urlrenderer ConfigUnusedR
+                        void $ addAlert $ unusedFilesAlert [button] $ T.unpack $ renderTense Present msg
 #else
-		debug [show $ renderTense Past msg]
+                debug [show $ renderTense Past msg]
 #endif
 
 checkRepoExists :: Assistant ()
 checkRepoExists = do
-	g <- liftAnnex gitRepo
-	liftIO $ unlessM (doesDirectoryExist $ Git.repoPath g) $
-		terminateSelf
+        g <- liftAnnex gitRepo
+        liftIO $ unlessM (doesDirectoryExist $ Git.repoPath g) $
+                terminateSelf

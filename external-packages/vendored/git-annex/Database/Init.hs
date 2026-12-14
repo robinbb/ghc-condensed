@@ -34,20 +34,20 @@ import qualified Data.Text as T
  -}
 initDb :: OsPath -> SqlPersistM () -> Annex ()
 initDb db migration = do
-	let dbdir = takeDirectory db
-	let tmpdbdir = dbdir <> literalOsPath ".tmp"
-	let tmpdb = tmpdbdir </> literalOsPath "db"
-	let tmpdb' = fromOsPath tmpdb
-	createAnnexDirectory tmpdbdir
-	liftIO $ runSqliteInfo' tmpdb' (enableWAL tmpdb) migration
-	setAnnexDirPerm tmpdbdir
-	-- Work around sqlite bug that prevents it from honoring
-	-- less restrictive umasks.
-	liftIO $ R.setFileMode tmpdb' =<< defaultFileMode
-	setAnnexFilePerm tmpdb
-	liftIO $ do
-		void $ tryIO $ removeDirectoryRecursive dbdir
-		R.rename (fromOsPath tmpdbdir) (fromOsPath dbdir)
+        let dbdir = takeDirectory db
+        let tmpdbdir = dbdir <> literalOsPath ".tmp"
+        let tmpdb = tmpdbdir </> literalOsPath "db"
+        let tmpdb' = fromOsPath tmpdb
+        createAnnexDirectory tmpdbdir
+        liftIO $ runSqliteInfo' tmpdb' (enableWAL tmpdb) migration
+        setAnnexDirPerm tmpdbdir
+        -- Work around sqlite bug that prevents it from honoring
+        -- less restrictive umasks.
+        liftIO $ R.setFileMode tmpdb' =<< defaultFileMode
+        setAnnexFilePerm tmpdb
+        liftIO $ do
+                void $ tryIO $ removeDirectoryRecursive dbdir
+                R.rename (fromOsPath tmpdbdir) (fromOsPath dbdir)
 
 {- Make sure that the database uses WAL mode, to prevent readers
  - from blocking writers, and prevent a writer from blocking readers.
@@ -59,4 +59,4 @@ initDb db migration = do
  - database is opened. -}
 enableWAL :: OsPath -> SqliteConnectionInfo
 enableWAL db = over walEnabled (const True) $ 
-	mkSqliteConnectionInfo (T.pack (fromOsPath db))
+        mkSqliteConnectionInfo (T.pack (fromOsPath db))

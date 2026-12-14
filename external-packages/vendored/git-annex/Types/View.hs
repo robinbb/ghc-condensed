@@ -33,43 +33,43 @@ import qualified Data.Set as S
 {- A view is a list of fields with filters on their allowed values,
  - which are applied to files in a parent git branch. -}
 data View = View
-	{ viewParentBranch :: Git.Branch
-	, viewComponents :: [ViewComponent]
-	}
-	deriving (Eq, Read, Show)
+        { viewParentBranch :: Git.Branch
+        , viewComponents :: [ViewComponent]
+        }
+        deriving (Eq, Read, Show)
 
 instance Arbitrary View where
-	arbitrary = View (Git.Ref "foo")
-		<$> resize 10 (listOf arbitrary)
+        arbitrary = View (Git.Ref "foo")
+                <$> resize 10 (listOf arbitrary)
 
 data ViewComponent = ViewComponent
-	{ viewField :: MetaField
-	, viewFilter :: ViewFilter
-	, viewVisible :: Bool
-	}
-	deriving (Eq, Read, Show)
+        { viewField :: MetaField
+        , viewFilter :: ViewFilter
+        , viewVisible :: Bool
+        }
+        deriving (Eq, Read, Show)
 
 instance Arbitrary ViewComponent where
-	arbitrary = ViewComponent <$> arbitrary <*> arbitrary <*> arbitrary
+        arbitrary = ViewComponent <$> arbitrary <*> arbitrary <*> arbitrary
 
 data ViewFilter
-	= FilterValues (S.Set MetaValue)
-	| FilterGlob String
-	| ExcludeValues (S.Set MetaValue)
-	| FilterValuesOrUnset (S.Set MetaValue) ViewUnset
-	| FilterGlobOrUnset String ViewUnset
-	deriving (Eq, Read, Show)
+        = FilterValues (S.Set MetaValue)
+        | FilterGlob String
+        | ExcludeValues (S.Set MetaValue)
+        | FilterValuesOrUnset (S.Set MetaValue) ViewUnset
+        | FilterGlobOrUnset String ViewUnset
+        deriving (Eq, Read, Show)
 
 newtype ViewUnset = ViewUnset String
-	deriving (Eq, Read, Show)
+        deriving (Eq, Read, Show)
 
 instance Arbitrary ViewFilter where
-	arbitrary = do
-		s <- S.fromList <$> resize 10 (listOf arbitrary)
-		ifM arbitrary
-			( return (FilterValues s)
-			, return (ExcludeValues s)
-			)
+        arbitrary = do
+                s <- S.fromList <$> resize 10 (listOf arbitrary)
+                ifM arbitrary
+                        ( return (FilterValues s)
+                        , return (ExcludeValues s)
+                        )
 
 mkViewComponent :: MetaField -> ViewFilter -> ViewComponent
 mkViewComponent f vf = ViewComponent f vf (multiValue vf)

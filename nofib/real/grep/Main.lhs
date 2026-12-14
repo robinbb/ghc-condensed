@@ -47,13 +47,13 @@
 
 > parse_args :: String -> [String] -> IO ()
 > parse_args input (regexp: _) =
-> 	let acc = acceptor (fst(maybe (error "head: empty list") NE.head (NE.nonEmpty (nnRegexp regexp))))
-> 	    acc' = unlines . filter acc . lines
-> 	in
-> 	    print (hash (acc' input))
+>       let acc = acceptor (fst(maybe (error "head: empty list") NE.head (NE.nonEmpty (nnRegexp regexp))))
+>           acc' = unlines . filter acc . lines
+>       in
+>           print (hash (acc' input))
 > parse_args _ _ =
-> 	getProgName >>= \progName ->
->	hPutStr stderr ("Usage: " ++ progName ++ " regexp\n")
+>       getProgName >>= \progName ->
+>       hPutStr stderr ("Usage: " ++ progName ++ " regexp\n")
 
 {-
   Atom		= character | "\\" character | "." | "\\(" Regexp "\\) .
@@ -63,12 +63,12 @@
 -}
 
 > data NFANode
->      	= NFAChar Char NFANode
-> 	| NFAAny  NFANode
->	| NFAEps  [NFANode]
-> 	| NFAEnd  NFANode
-> 	| NFAFinal
->	| NFATable [(Char, NFANode)] [NFANode] [NFANode] Bool
+>       = NFAChar Char NFANode
+>       | NFAAny  NFANode
+>       | NFAEps  [NFANode]
+>       | NFAEnd  NFANode
+>       | NFAFinal
+>       | NFATable [(Char, NFANode)] [NFANode] [NFANode] Bool
 
 NFAChar c next	- a state with arc on character c to next state
 NFAAny next	- a state with arc on any character
@@ -107,23 +107,23 @@ non-deterministic automaton.
 > nnAtom :: Parser Char NFAproducer
 > nnAtom =
 >      lit '\\' ..+ lit '(' ..+ nnRegexp +.. lit '\\' +.. lit ')'
->  ||| lit '\\' ..+ butC "|()"	 <<< nfaChar
->  ||| lit '.'			 <<< const NFAAny
->  ||| butC "\\.$"		 <<< nfaChar
+>  ||| lit '\\' ..+ butC "|()"   <<< nfaChar
+>  ||| lit '.'                   <<< const NFAAny
+>  ||| butC "\\.$"               <<< nfaChar
 >  ||| lit '$' `followedBy` anyC <<< nfaChar
 
 > nnExtAtom :: Parser Char NFAproducer
 > nnExtAtom =
 >      nnAtom +.+ opt (lit '*' <<< const (\ at final ->
-> 					 let at_init = at (nfaEps [final, at_init])
-> 					 in  nfaEps [at_init, final])
-> 		|||  lit '+' <<< const (\ at final ->
-> 					 let at_init = at (nfaEps [final, at_init])
-> 					 in  nfaEps [at_init])
-> 		|||  lit '?' <<< const (\ at final ->
-> 					 let at_init = at (nfaEps [final])
-> 					 in  nfaEps [final, at_init]))
-> 	<<< helper
+>                                        let at_init = at (nfaEps [final, at_init])
+>                                        in  nfaEps [at_init, final])
+>               |||  lit '+' <<< const (\ at final ->
+>                                        let at_init = at (nfaEps [final, at_init])
+>                                        in  nfaEps [at_init])
+>               |||  lit '?' <<< const (\ at final ->
+>                                        let at_init = at (nfaEps [final])
+>                                        in  nfaEps [final, at_init]))
+>       <<< helper
 >      where
 >        helper (ea, []) = ea
 >        helper (ea, [f]) = f ea
@@ -131,16 +131,16 @@ non-deterministic automaton.
 >
 > nnFactor :: Parser Char NFAproducer
 > nnFactor =
->      plus nnExtAtom	<<< foldr (.) id
+>      plus nnExtAtom   <<< foldr (.) id
 
 > nnRegexp :: Parser Char NFAproducer
 > nnRegexp =
 >      nnFactor +.+ star (lit '\\' ..+ lit '|' ..+ nnFactor) +.+ opt (lit '$')
-> 	<<< helper
+>       <<< helper
 >      where
 >        helper (ef, (efs, [])) = foldl combine ef efs
 >        helper (ef, (efs, _ )) = foldl combine ef efs . nfaEnd
->	 combine f1 f2 final = nfaEps [f1 final, f2 final]
+>        combine f1 f2 final = nfaEps [f1 final, f2 final]
 
 Step function for the NFA interpreter.
 Note if epsilon compression is removed above, all {- epsClosure -} must

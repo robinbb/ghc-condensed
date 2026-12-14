@@ -6,9 +6,9 @@
  -}
 
 module Logs.ContentIdentifier (
-	module X,
-	recordContentIdentifier,
-	getContentIdentifiers,
+        module X,
+        recordContentIdentifier,
+        getContentIdentifiers,
 ) where
 
 import Data.Bool (otherwise)
@@ -33,26 +33,26 @@ import qualified Data.List.NonEmpty as NonEmpty
 -- so ones that were recorded before are preserved.
 recordContentIdentifier :: RemoteStateHandle -> ContentIdentifier -> Key -> Annex ()
 recordContentIdentifier (RemoteStateHandle u) cid k = do
-	c <- currentVectorClock
-	config <- Annex.getGitConfig
-	void $ Annex.Branch.maybeChange
-		(Annex.Branch.RegardingUUID [u])
-		(remoteContentIdentifierLogFile config k)
-		(addcid c . parseLog)
-		noop
+        c <- currentVectorClock
+        config <- Annex.getGitConfig
+        void $ Annex.Branch.maybeChange
+                (Annex.Branch.RegardingUUID [u])
+                (remoteContentIdentifierLogFile config k)
+                (addcid c . parseLog)
+                noop
   where
-	addcid c v
-		| cid `elem` l = Nothing -- no change needed
-		| otherwise = Just $ buildLog $
-			changeMapLog c u (cid :| l) v
-	  where
-		m = simpleMap v
-		l = contentIdentifierList (M.lookup u m)
+        addcid c v
+                | cid `elem` l = Nothing -- no change needed
+                | otherwise = Just $ buildLog $
+                        changeMapLog c u (cid :| l) v
+          where
+                m = simpleMap v
+                l = contentIdentifierList (M.lookup u m)
 
 -- | Get all known content identifiers for a key.
 getContentIdentifiers :: Key -> Annex [(RemoteStateHandle, [ContentIdentifier])]
 getContentIdentifiers k = do
-	config <- Annex.getGitConfig
-	map (\(u, l) -> (RemoteStateHandle u, NonEmpty.toList l) )
-		. M.toList . simpleMap . parseLog
-		<$> Annex.Branch.get (remoteContentIdentifierLogFile config k)
+        config <- Annex.getGitConfig
+        map (\(u, l) -> (RemoteStateHandle u, NonEmpty.toList l) )
+                . M.toList . simpleMap . parseLog
+                <$> Annex.Branch.get (remoteContentIdentifierLogFile config k)

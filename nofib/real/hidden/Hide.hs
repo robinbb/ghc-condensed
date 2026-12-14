@@ -21,15 +21,15 @@ import Data.Array
 -- The following function does the entire job...
 hiddenline :: Vector -> Input -> Output
 hiddenline v corners
-	= (draw . scale factor base . hideObj . makeObject) rotated
-	  where rotated = v `rot` corners
-		(base,factor) = getExtremes (concat rotated)
+        = (draw . scale factor base . hideObj . makeObject) rotated
+          where rotated = v `rot` corners
+                (base,factor) = getExtremes (concat rotated)
 
 -- `hide' calculates the leftovers of plate bottom as compared to plates tops
 hide :: Array (Triangle Int) Bool -> Object -> Plate -> [Edge]
 hide memory obj bottom@(Plt _ ls) =
-	foldr cmp ls tops
-	where tops = [top| top <- obj, lazyAbove memory top bottom]
+        foldr cmp ls tops
+        where tops = [top| top <- obj, lazyAbove memory top bottom]
 
 -- `hideObj' hides edgeparts in an object, with view direction vec[0,0,1]
 hideObj :: Object -> [Edge]

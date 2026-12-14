@@ -50,11 +50,11 @@ type AlertPair = (AlertId, Alert)
  -}
 compareAlertPairs :: AlertPair -> AlertPair -> Ordering
 compareAlertPairs
-	(aid, Alert { alertClass = aclass, alertPriority = aprio })
-	(bid, Alert { alertClass = bclass, alertPriority = bprio })
-	 = compare aprio bprio
-		`mappend` compare aid bid
-			`mappend` compare aclass bclass
+        (aid, Alert { alertClass = aclass, alertPriority = aprio })
+        (bid, Alert { alertClass = bclass, alertPriority = bprio })
+         = compare aprio bprio
+                `mappend` compare aid bid
+                        `mappend` compare aclass bclass
 
 sortAlertPairs :: [AlertPair] -> [AlertPair]
 sortAlertPairs = sortBy compareAlertPairs
@@ -66,45 +66,45 @@ renderAlertHeader alert = renderTense (alertTense alert) <$> alertHeader alert
 {- Renders an alert's message for display. -}
 renderAlertMessage :: Alert -> Text
 renderAlertMessage alert = renderTense (alertTense alert) $
-	(alertMessageRender alert) alert
+        (alertMessageRender alert) alert
 
 showAlert :: Alert -> String
 showAlert alert = T.unpack $ T.unwords $ catMaybes
-	[ renderAlertHeader alert
-	, Just $ renderAlertMessage alert
-	]
+        [ renderAlertHeader alert
+        , Just $ renderAlertMessage alert
+        ]
 
 alertTense :: Alert -> Tense
 alertTense alert
-	| alertClass alert == Activity = Present
-	| otherwise = Past
+        | alertClass alert == Activity = Present
+        | otherwise = Past
 
 {- Checks if two alerts display the same. -}
 effectivelySameAlert :: Alert -> Alert -> Bool
 effectivelySameAlert x y = all id 
-	[ alertClass x == alertClass y
-	, alertHeader x == alertHeader y
-	, alertData x == alertData y
-	, alertBlockDisplay x == alertBlockDisplay y
-	, alertClosable x == alertClosable y
-	, alertPriority x == alertPriority y
-	]
+        [ alertClass x == alertClass y
+        , alertHeader x == alertHeader y
+        , alertData x == alertData y
+        , alertBlockDisplay x == alertBlockDisplay y
+        , alertClosable x == alertClosable y
+        , alertPriority x == alertPriority y
+        ]
 
 makeAlertFiller :: Bool -> Alert -> Alert
 makeAlertFiller success alert
-	| isFiller alert = alert
-	| otherwise = alert
-		{ alertClass = if c == Activity then c' else c
-		, alertPriority = Filler
-		, alertClosable = True
-		, alertButtons = []
-		, alertIcon = Just $ if success then SuccessIcon else ErrorIcon
-		}
+        | isFiller alert = alert
+        | otherwise = alert
+                { alertClass = if c == Activity then c' else c
+                , alertPriority = Filler
+                , alertClosable = True
+                , alertButtons = []
+                , alertIcon = Just $ if success then SuccessIcon else ErrorIcon
+                }
   where
-	c = alertClass alert
-	c'
-		| success = Success
-		| otherwise = Error
+        c = alertClass alert
+        c'
+                | success = Success
+                | otherwise = Error
 
 isFiller :: Alert -> Bool
 isFiller alert = alertPriority alert == Filler
@@ -122,18 +122,18 @@ isFiller alert = alertPriority alert == Filler
 mergeAlert :: AlertId -> Alert -> AlertMap -> AlertMap
 mergeAlert i al m = maybe updatePrune updateCombine (alertCombiner al)
   where
-	pruneSame k al' = k == i || not (effectivelySameAlert al al')
-	pruneBloat m'
-		| bloat > 0 = M.fromList $ pruneold $ M.toList m'
-		| otherwise = m'
-	  where
-		bloat = M.size m' - maxAlerts
-		pruneold l =
-			let (f, rest) = partition (\(_, a) -> isFiller a) l
-			in drop bloat f ++ rest
-	updatePrune = pruneBloat $ M.filterWithKey pruneSame $ M.insert i al m
-	updateCombine combiner = 
-		let combined = M.mapMaybe (combiner al) m
-		in if M.null combined
-			then updatePrune
-			else M.delete i $ M.union combined m
+        pruneSame k al' = k == i || not (effectivelySameAlert al al')
+        pruneBloat m'
+                | bloat > 0 = M.fromList $ pruneold $ M.toList m'
+                | otherwise = m'
+          where
+                bloat = M.size m' - maxAlerts
+                pruneold l =
+                        let (f, rest) = partition (\(_, a) -> isFiller a) l
+                        in drop bloat f ++ rest
+        updatePrune = pruneBloat $ M.filterWithKey pruneSame $ M.insert i al m
+        updateCombine combiner = 
+                let combined = M.mapMaybe (combiner al) m
+                in if M.null combined
+                        then updatePrune
+                        else M.delete i $ M.union combined m

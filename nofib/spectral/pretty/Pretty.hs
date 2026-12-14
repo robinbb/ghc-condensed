@@ -44,13 +44,13 @@ ppNest        :: Int -> Pretty -> Pretty
 ppShow        :: Int -> Pretty -> [Char]
 ppUnformatted :: Pretty -> [Char]
 type Pretty = Int             -- The width to print in
-	    -> Bool           -- True => vertical context
-	    -> PrettyRep
+            -> Bool           -- True => vertical context
+            -> PrettyRep
 data PrettyRep
   = MkPrettyRep       CSeq    -- The text
-		      Int     -- No of chars in last line
-		      Bool    -- True if empty object
-		      Bool    -- Fits on a single line in specified width
+                      Int     -- No of chars in last line
+                      Bool    -- True if empty object
+                      Bool    -- Fits on a single line in specified width
   deriving ()
 ppShow width p
  = cShow seq
@@ -65,11 +65,11 @@ ppUnformatted p
  where (MkPrettyRep seq _ _ _) = p 80 False
       -- ToDo: ppUnformatted doesn't do anything yet
 ppNil    width _ = MkPrettyRep cNil 0 True (width >= 0)
-			 -- Doesn't fit if width < 0, otherwise, ppNil
-			 -- will make ppBesides always return True.
+                         -- Doesn't fit if width < 0, otherwise, ppNil
+                         -- will make ppBesides always return True.
 
 ppStr  s width _ = MkPrettyRep (cStr s) ls False (width >= ls)
-			 where ls = length s
+                         where ls = length s
 ppChar c width _ = MkPrettyRep (cCh c) 1 False (width >= 1)
 ppInt  n               = ppStr (show n)
 ppInteger n            = ppStr (show n)
@@ -89,11 +89,11 @@ ppInterleave sep ps   = ppSep (pi ps)
   pi (x:xs)   = (ppBeside x sep) : pi xs
 ppBeside p1 p2 width _
  = MkPrettyRep (seq1 `cAppend` (cIndent ll1 seq2))
-	       (ll1 + ll2)
-	       (emp1 `andL` emp2)
-	       ((width >= 0) `andL` (sl1 `andL` sl2))
-		      -- This sequence of andL's ensures that ppBeside
-		      -- returns a False for sl as soon as possible.
+               (ll1 + ll2)
+               (emp1 `andL` emp2)
+               ((width >= 0) `andL` (sl1 `andL` sl2))
+                      -- This sequence of andL's ensures that ppBeside
+                      -- returns a False for sl as soon as possible.
  where
   MkPrettyRep seq1 ll1 emp1 sl1 = p1 width       False
   MkPrettyRep seq2 ll2 emp2 sl2 = p2 (width-ll1) False
@@ -103,9 +103,9 @@ ppBesides [] = ppNil
 ppBesides ps = foldr1 ppBeside ps
 ppBesideSP p1 p2 width _
  = MkPrettyRep (seq1 `cAppend` (sp `cAppend` (cIndent li seq2)))
-	       (li + ll2)
-	       (emp1 `andL` emp2)
-	       ((width >= wi) `andL` (sl1 `andL` sl2))
+               (li + ll2)
+               (emp1 `andL` emp2)
+               ((width >= wi) `andL` (sl1 `andL` sl2))
  where
   MkPrettyRep seq1 ll1 emp1 sl1 = p1 width      False
   MkPrettyRep seq2 ll2 emp2 sl2 = p2 (width-li) False
@@ -117,10 +117,10 @@ ppCat []  = ppNil
 ppCat ps  = foldr1 ppBesideSP ps
 ppAbove p1 p2 width _
  = MkPrettyRep (seq1 `cAppend` (nl `cAppend` seq2))
-	       ll2
-	      -- ToDo: make ll depend on empties?
-	       (emp1 `andL` emp2)
-	       False
+               ll2
+              -- ToDo: make ll depend on empties?
+               (emp1 `andL` emp2)
+               False
  where
   nl = if emp1 `orL` emp2 then cNil else cNL
   MkPrettyRep seq1 _ emp1 _ = p1 width True
@@ -134,23 +134,23 @@ ppNest n p width True
  where
   MkPrettyRep seq ll emp sl = p (width-n) True
 ppHang p1 n p2 width is_vert  -- This is a little bit stricter than it could
-			      -- be made with a little more effort.
-			      -- Eg the output always starts with seq1
+                              -- be made with a little more effort.
+                              -- Eg the output always starts with seq1
  = if emp1 then
       p2 width is_vert
    else
    if (ll1 <= n) `orL` sl2 then       -- very ppBesideSP'ish
       -- Hang it if p1 shorter than indent or if it doesn't fit
       MkPrettyRep (seq1 `cAppend` (cCh ' ') `cAppend` (cIndent (ll1+1) seq2))
-		(ll1 + 1 + ll2)
-		False
-		(sl1 `andL` sl2)
+                (ll1 + 1 + ll2)
+                False
+                (sl1 `andL` sl2)
   else
       -- Nest it (pretty ppAbove-ish)
       MkPrettyRep (seq1 `cAppend` (cNL `cAppend` (cIndent n seq2')))
-		ll2' -- ToDo: depend on empties
-		False
-		False
+                ll2' -- ToDo: depend on empties
+                False
+                False
  where
   MkPrettyRep seq1 ll1 emp1 sl1 = p1 width      False
   MkPrettyRep seq2 ll2 _ sl2 = p2 (width-(ll1+1)) False
@@ -183,9 +183,9 @@ orL True  _ = True
 orL False x = x
 data PprStyle
   = PprForUser -- Pretty-print in a way that will make sense
-	       -- to the ordinary user; must be very close to Haskell
-	       -- syntax, etc.
-	       -- ToDo: how diff is this from what pprInterface must do?
+               -- to the ordinary user; must be very close to Haskell
+               -- syntax, etc.
+               -- ToDo: how diff is this from what pprInterface must do?
   | PprDebug   -- Standard debugging output
   | PprShowAll -- Debugging output which leaves nothing to the imagination
   | PprInterface -- Interface generation

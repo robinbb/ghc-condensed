@@ -6,17 +6,16 @@
  -}
 
 {-# OPTIONS_GHC -Wno-orphans #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 {-# LANGUAGE CPP #-}
 
 module Utility.QuickCheck
-	( module X
-	, TestableString
-	, fromTestableString
-	, TestableFilePath(..)
-	, nonNegative
-	, positive
-	) where
+        ( module X
+        , TestableString
+        , fromTestableString
+        , TestableFilePath(..)
+        , nonNegative
+        , positive
+        ) where
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger)
@@ -52,11 +51,11 @@ import Data.List.NonEmpty (NonEmpty(..))
  - so use this instead to avoid quickcheck tests breaking unnecessarily.
  -} 
 newtype TestableString = TestableString
-	{ fromTestableString :: String }
-	deriving (Show)
+        { fromTestableString :: String }
+        deriving (Show)
 
 instance Arbitrary TestableString where
-	arbitrary = TestableString . filter isAscii <$> arbitrary
+        arbitrary = TestableString . filter isAscii <$> arbitrary
 
 {- FilePath constrained to not be the empty string, not contain a NUL, 
  - and contain only ascii.
@@ -66,39 +65,39 @@ instance Arbitrary TestableString where
  - tests breaking unnecessarily.
  -} 
 newtype TestableFilePath = TestableFilePath
-	{ fromTestableFilePath :: FilePath }
-	deriving (Show)
+        { fromTestableFilePath :: FilePath }
+        deriving (Show)
 
 instance Arbitrary TestableFilePath where
-	arbitrary = (TestableFilePath . fromTestableString <$> arbitrary)
-		`suchThat` (not . null . fromTestableFilePath)
-		`suchThat` (not . any (== '\NUL') . fromTestableFilePath)
+        arbitrary = (TestableFilePath . fromTestableString <$> arbitrary)
+                `suchThat` (not . null . fromTestableFilePath)
+                `suchThat` (not . any (== '\NUL') . fromTestableFilePath)
 
 {- Times before the epoch are excluded. Half with decimal and half without. -}
 instance Arbitrary POSIXTime where
-	arbitrary = do
-		n <- nonNegative arbitrarySizedBoundedIntegral :: Gen Int
-		d <- nonNegative arbitrarySizedIntegral
-		withd <- arbitrary
-		return $ if withd
-			then fromIntegral n + fromRational (1 % max d 1)
-			else fromIntegral n
+        arbitrary = do
+                n <- nonNegative arbitrarySizedBoundedIntegral :: Gen Int
+                d <- nonNegative arbitrarySizedIntegral
+                withd <- arbitrary
+                return $ if withd
+                        then fromIntegral n + fromRational (1 % max d 1)
+                        else fromIntegral n
 
 {- Pids are never negative, or 0. -}
 instance Arbitrary ProcessID where
-	arbitrary = positive arbitrarySizedBoundedIntegral
+        arbitrary = positive arbitrarySizedBoundedIntegral
 
 {- Inodes are never negative. -}
 instance Arbitrary FileID where
-	arbitrary = nonNegative arbitrarySizedIntegral
+        arbitrary = nonNegative arbitrarySizedIntegral
 
 {- File sizes are never negative. -}
 instance Arbitrary FileOffset where
-	arbitrary = nonNegative arbitrarySizedIntegral
+        arbitrary = nonNegative arbitrarySizedIntegral
 
 #if ! MIN_VERSION_QuickCheck(2,17,0)
 instance Arbitrary l => Arbitrary (NonEmpty l) where
-	arbitrary = (:|) <$> arbitrary <*> arbitrary
+        arbitrary = (:|) <$> arbitrary <*> arbitrary
 #endif
 
 nonNegative :: (Num a, Ord a) => Gen a -> Gen a

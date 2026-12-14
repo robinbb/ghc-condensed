@@ -20,20 +20,20 @@ cmp p ls = concat [comp l p| l<-ls]
 
 comp :: Edge -> Plate -> [Edge]
 comp l p@(Plt _ ks) =
-	if          inS &&     inT	then []
-	else if crosses==[]		then [l]
-	else if     inS && not inT	then [edgeT w (t l)]
-	else if not inS &&     inT	then [edgeT (s l) v]
-					else [edgeT (s l) v, edgeT w (t l)]
-	where
-	inS	= s(l) `into` p
-	inT	= t(l) `into` p
-	crosses	= nub [p| k<-ks, (p,_)<-cross l k]
-	cr1	= maybe (error "head: empty list") NE.head (NE.nonEmpty crosses)
-	cr2	= maybe (error "last: empty list") NE.last (NE.nonEmpty crosses)
-	(v,w)	= if len(s(l)-cr1) <= len(s(l)-cr2)
-		  then (cr1,cr2)
-		  else (cr2,cr1)
+        if          inS &&     inT      then []
+        else if crosses==[]             then [l]
+        else if     inS && not inT      then [edgeT w (t l)]
+        else if not inS &&     inT      then [edgeT (s l) v]
+                                        else [edgeT (s l) v, edgeT w (t l)]
+        where
+        inS     = s(l) `into` p
+        inT     = t(l) `into` p
+        crosses = nub [p| k<-ks, (p,_)<-cross l k]
+        cr1     = maybe (error "head: empty list") NE.head (NE.nonEmpty crosses)
+        cr2     = maybe (error "last: empty list") NE.last (NE.nonEmpty crosses)
+        (v,w)   = if len(s(l)-cr1) <= len(s(l)-cr2)
+                  then (cr1,cr2)
+                  else (cr2,cr1)
 
 
 -- ls `above` ks means that the edges of ks have to be inspected

@@ -181,7 +181,7 @@ lookupCache :: CSP -> Transform (State, Table) ((State, ConflictSet), Table)
 lookupCache csp t = mapTree f t
   where f ([], tbl)      = (([], Unknown), tbl)
         f (s@(a:_), tbl) = ((s, cs), tbl)
-	     where cs = if tableEntry == Unknown then checkComplete csp s else tableEntry
+             where cs = if tableEntry == Unknown then checkComplete csp s else tableEntry
                    tableEntry = (maybe (error "head: empty list") NE.head (NE.nonEmpty tbl))!!(value a-1)
 
 --------------------------------------------

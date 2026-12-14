@@ -50,13 +50,13 @@ maxTag m = fmap (fst . fst) (M.maxViewWithKey m)
 
 showsPrecList :: Show a => (b -> [a]) -> Int -> b -> ShowS
 showsPrecList toList d o = showParen (d > 10) $
-	showString "fromList " . shows (toList o)
+        showString "fromList " . shows (toList o)
 
 readsPrecList :: Read a => ([a] -> b) -> Int -> ReadS b
 readsPrecList fromList d = readParen (d > 10) $ \r -> do
-	("fromList", s) <- lex r
-	(xs, t) <- reads s
-	return (fromList xs, t)
+        ("fromList", s) <- lex r
+        (xs, t) <- reads s
+        return (fromList xs, t)
 
 -- | A newtype to hang a 'Monoid' instance on. The phantom first parameter
 -- tells whether 'mappend' will prefer the indices of its first or second
@@ -64,9 +64,9 @@ readsPrecList fromList d = readParen (d > 10) $ \r -> do
 --
 -- @since 0.2
 newtype Bias (dir :: IndexPreference) a = Bias { unbiased :: a }
-	deriving (Data, Eq, Foldable, Functor, Ord, Read, Show, Traversable, Typeable)
+        deriving (Data, Eq, Foldable, Functor, Ord, Read, Show, Traversable, Typeable)
 -- | @since 0.2
 data IndexPreference = L | R
-	deriving Typeable
+        deriving Typeable
 type L = 'L
 type R = 'R

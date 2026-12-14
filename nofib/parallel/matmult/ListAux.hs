@@ -25,7 +25,7 @@ unSplit = concat
 splitAtN :: Int -> [a] -> [[a]]
 splitAtN _ [] = []
 splitAtN n xs = ys : splitAtN n zs
-	        where (ys,zs) = splitAt n xs
+                where (ys,zs) = splitAt n xs
 
 ----------------------------------------
 

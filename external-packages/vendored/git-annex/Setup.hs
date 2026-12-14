@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 {- cabal setup file -}
 
@@ -11,7 +10,7 @@ import qualified Build.Configure as Configure
 
 main :: IO ()
 main = defaultMainWithHooks simpleUserHooks
-	{ preConf = \_ _ -> do
-		Configure.run Configure.tests
-		return (Nothing, [])	
-	}
+        { preConf = \_ _ -> do
+                Configure.run Configure.tests
+                return (Nothing, [])    
+        }

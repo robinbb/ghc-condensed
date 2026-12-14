@@ -47,9 +47,9 @@ import Network.URI
  -}
 prepRestart :: Assistant ()
 prepRestart = do
-	liftIO . maybe noop (`throwTo` PauseWatcher) =<< namedThreadId watchThread
-	liftIO . removeWhenExistsWith removeFile =<< liftAnnex (fromRepo gitAnnexUrlFile)
-	liftIO . removeWhenExistsWith removeFile =<< liftAnnex (fromRepo gitAnnexPidFile)
+        liftIO . maybe noop (`throwTo` PauseWatcher) =<< namedThreadId watchThread
+        liftIO . removeWhenExistsWith removeFile =<< liftAnnex (fromRepo gitAnnexUrlFile)
+        liftIO . removeWhenExistsWith removeFile =<< liftAnnex (fromRepo gitAnnexPidFile)
 
 {- To finish a restart, send a global redirect to the new url
  - to any web browsers that are displaying the webapp.
@@ -57,46 +57,46 @@ prepRestart = do
  - Wait for browser to update before terminating this process. -}
 postRestart :: URLString -> Assistant ()
 postRestart url = do
-	modifyDaemonStatus_ $ \status -> status { globalRedirUrl = Just url }
-	liftIO . sendNotification . globalRedirNotifier =<< getDaemonStatus
-	void $ liftIO $ forkIO $ do
-		threadDelaySeconds (SecondsDelay 120)
-		terminateSelf
+        modifyDaemonStatus_ $ \status -> status { globalRedirUrl = Just url }
+        liftIO . sendNotification . globalRedirNotifier =<< getDaemonStatus
+        void $ liftIO $ forkIO $ do
+                threadDelaySeconds (SecondsDelay 120)
+                terminateSelf
 
 terminateSelf :: IO ()
 terminateSelf =
 #ifndef mingw32_HOST_OS
-		signalProcess sigTERM =<< getPID
+                signalProcess sigTERM =<< getPID
 #else
-		terminateProcessById =<< getPID
+                terminateProcessById =<< getPID
 #endif
 
 runRestart :: Assistant URLString
 runRestart = liftIO . newAssistantUrl
-	=<< liftAnnex (Git.repoPath <$> Annex.gitRepo)
+        =<< liftAnnex (Git.repoPath <$> Annex.gitRepo)
 
 {- Starts up the assistant in the repository, and waits for it to create
  - a gitAnnexUrlFile. Waits for the assistant to be up and listening for
  - connections by testing the url. -}
 newAssistantUrl :: OsPath -> IO URLString
 newAssistantUrl repo = do
-	startAssistant repo
-	geturl
+        startAssistant repo
+        geturl
   where
-	geturl = do
-		r <- Git.Config.read =<< Git.Construct.fromPath repo
-		waiturl $ gitAnnexUrlFile r
-	waiturl urlfile = do
-		v <- tryIO $ readFileString urlfile
-		case v of
-			Left _ -> delayed $ waiturl urlfile
-			Right url -> ifM (assistantListening url)
-				( return url
-				, delayed $ waiturl urlfile
-				)
-	delayed a = do
-		threadDelay 100000 -- 1/10th of a second
-		a
+        geturl = do
+                r <- Git.Config.read =<< Git.Construct.fromPath repo
+                waiturl $ gitAnnexUrlFile r
+        waiturl urlfile = do
+                v <- tryIO $ readFileString urlfile
+                case v of
+                        Left _ -> delayed $ waiturl urlfile
+                        Right url -> ifM (assistantListening url)
+                                ( return url
+                                , delayed $ waiturl urlfile
+                                )
+        delayed a = do
+                threadDelay 100000 -- 1/10th of a second
+                a
 
 {- Checks if the assistant is listening on an url.
  -
@@ -105,14 +105,14 @@ newAssistantUrl repo = do
  -}
 assistantListening :: URLString -> IO Bool
 assistantListening url = catchBoolIO $ do
-	uo <- defUrlOptions
-	(== Right True) <$> exists url' uo
+        uo <- defUrlOptions
+        (== Right True) <$> exists url' uo
   where
-	url' = case parseURIPortable url of
-		Nothing -> url
-		Just uri -> show $ uri
-			{ uriScheme = "http:"
-			}
+        url' = case parseURIPortable url of
+                Nothing -> url
+                Just uri -> show $ uri
+                        { uriScheme = "http:"
+                        }
 
 {- Does not wait for assistant to be listening for web connections. 
  -
@@ -121,6 +121,6 @@ assistantListening url = catchBoolIO $ do
  -}
 startAssistant :: OsPath -> IO ()
 startAssistant repo = void $ forkIO $ do
-	program <- fromOsPath <$> programPath
-	let p = (proc program ["assistant"]) { cwd = Just (fromOsPath repo) }
-	withCreateProcess p $ \_ _ _ pid -> void $ checkSuccessProcess pid
+        program <- fromOsPath <$> programPath
+        let p = (proc program ["assistant"]) { cwd = Just (fromOsPath repo) }
+        withCreateProcess p $ \_ _ _ pid -> void $ checkSuccessProcess pid

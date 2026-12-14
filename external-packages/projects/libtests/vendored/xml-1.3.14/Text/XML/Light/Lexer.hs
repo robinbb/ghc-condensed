@@ -118,9 +118,9 @@ special c cs =
                    } : tokens' ts
   where munch acc nesting ((_,'>') : ds) 
          | nesting == (0::Int) = ('>':acc,ds)
-	 | otherwise           = munch ('>':acc) (nesting-1) ds
+         | otherwise           = munch ('>':acc) (nesting-1) ds
         munch acc nesting ((_,'<') : ds)
-	 = munch ('<':acc) (nesting+1) ds
+         = munch ('<':acc) (nesting+1) ds
         munch acc n ((_,x) : ds) = munch (x:acc) n ds
         munch acc _ [] = (acc,[]) -- unterminated DTD markup
 

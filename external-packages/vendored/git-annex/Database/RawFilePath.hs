@@ -53,48 +53,48 @@ import Control.Monad.Trans.Reader (ReaderT)
 import UnliftIO.Resource (ResourceT, runResourceT)
 
 openWith'
-	:: RawFilePath 
-	-> (SqlBackend -> Sqlite.Connection -> r)
-	-> SqliteConnectionInfo
-	-> LogFunc
-	-> IO r
+        :: RawFilePath 
+        -> (SqlBackend -> Sqlite.Connection -> r)
+        -> SqliteConnectionInfo
+        -> LogFunc
+        -> IO r
 openWith' db f connInfo logFunc = do
-	conn <- Sqlite.open' db
-	backend <- wrapConnectionInfo connInfo conn logFunc `E.onException` Sqlite.close conn
-	return $ f backend conn
+        conn <- Sqlite.open' db
+        backend <- wrapConnectionInfo connInfo conn logFunc `E.onException` Sqlite.close conn
+        return $ f backend conn
 
 runSqlite' :: (MonadUnliftIO m)
-	=> RawFilePath
-	-> ReaderT SqlBackend (NoLoggingT (ResourceT m)) a
-	-> m a
+        => RawFilePath
+        -> ReaderT SqlBackend (NoLoggingT (ResourceT m)) a
+        -> m a
 runSqlite' connstr = runResourceT
-	. runNoLoggingT
-	. withSqliteConn' connstr
-	. runSqlConn
+        . runNoLoggingT
+        . withSqliteConn' connstr
+        . runSqlConn
 
 withSqliteConn'
-	:: (MonadUnliftIO m, MonadLoggerIO m)
-	=> RawFilePath
-	-> (SqlBackend -> m a)
-	-> m a
+        :: (MonadUnliftIO m, MonadLoggerIO m)
+        => RawFilePath
+        -> (SqlBackend -> m a)
+        -> m a
 withSqliteConn' connstr = withSqliteConnInfo' connstr $
-	mkSqliteConnectionInfo mempty
+        mkSqliteConnectionInfo mempty
 
 runSqliteInfo'
-	:: (MonadUnliftIO m)
-	=> RawFilePath
-	-> SqliteConnectionInfo
-	-> ReaderT SqlBackend (NoLoggingT (ResourceT m)) a
-	-> m a
+        :: (MonadUnliftIO m)
+        => RawFilePath
+        -> SqliteConnectionInfo
+        -> ReaderT SqlBackend (NoLoggingT (ResourceT m)) a
+        -> m a
 runSqliteInfo' db conInfo = runResourceT
-	. runNoLoggingT
-	. withSqliteConnInfo' db conInfo
-	. runSqlConn
+        . runNoLoggingT
+        . withSqliteConnInfo' db conInfo
+        . runSqlConn
 
 withSqliteConnInfo'
-	:: (MonadUnliftIO m, MonadLoggerIO m)
+        :: (MonadUnliftIO m, MonadLoggerIO m)
         => RawFilePath
-	-> SqliteConnectionInfo
-	-> (SqlBackend -> m a)
-	-> m a
+        -> SqliteConnectionInfo
+        -> (SqlBackend -> m a)
+        -> m a
 withSqliteConnInfo' db = withSqlConn . openWith' db const

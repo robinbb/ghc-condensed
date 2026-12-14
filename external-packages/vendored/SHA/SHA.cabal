@@ -31,7 +31,7 @@ Library
                  bytestring > 0.8 && < 10000
   exposed-modules: Data.Digest.Pure.SHA
   GHC-Options: -Wall -fno-ignore-asserts -Wno-orphans
-               -funbox-strict-fields -Wtabs
+               -funbox-strict-fields
   extensions: BangPatterns
   if impl(ghc >= 6.12) && impl(ghc < 7.7)
     Ghc-Options: -fregs-graph
@@ -50,7 +50,7 @@ test-suite test-sha
                  test-framework-quickcheck2 >= 0.3.0.2 && < 10000
   extensions: BangPatterns
   GHC-Options: -O2 -Wall -fno-ignore-asserts -Wno-orphans
-               -funbox-strict-fields -Wtabs
+               -funbox-strict-fields
   cpp-options: -DSHA_TEST
   if impl(ghc >= 6.12) && impl(ghc < 7.7)
     Ghc-Options: -fregs-graph
@@ -65,7 +65,7 @@ Executable sha1
                    SHA > 1.6 && < 10000
     extensions: CPP
     GHC-Options: -O2 -Wall -fno-ignore-asserts -Wno-orphans
-                 -funbox-strict-fields -Wtabs
+                 -funbox-strict-fields
     cpp-options: -DALGORITHM=sha1
     if impl(ghc >= 6.12) && impl(ghc < 7.7)
       Ghc-Options: -fregs-graph
@@ -82,7 +82,7 @@ Executable sha224
                    SHA > 1.6 && < 10000
     extensions: CPP
     GHC-Options: -O2 -Wall -fno-ignore-asserts -Wno-orphans
-                 -funbox-strict-fields -Wtabs
+                 -funbox-strict-fields
     cpp-options: -DALGORITHM=sha224
     if impl(ghc >= 6.12) && impl(ghc < 7.7)
       Ghc-Options: -fregs-graph
@@ -99,7 +99,7 @@ Executable sha256
                    SHA > 1.6 && < 10000
     extensions: CPP
     GHC-Options: -O2 -Wall -fno-ignore-asserts -Wno-orphans
-                 -funbox-strict-fields -Wtabs
+                 -funbox-strict-fields
     cpp-options: -DALGORITHM=sha256
     if impl(ghc >= 6.12) && impl(ghc < 7.7)
       Ghc-Options: -fregs-graph
@@ -116,7 +116,7 @@ Executable sha384
                    SHA > 1.6 && < 10000
     extensions: CPP
     GHC-Options: -O2 -Wall -fno-ignore-asserts -Wno-orphans
-                 -funbox-strict-fields -Wtabs
+                 -funbox-strict-fields
     cpp-options: -DALGORITHM=sha384
     if impl(ghc >= 6.12) && impl(ghc < 7.7)
       Ghc-Options: -fregs-graph
@@ -133,7 +133,7 @@ Executable sha512
                    SHA > 1.6 && < 10000
     extensions: CPP
     GHC-Options: -O2 -Wall -fno-ignore-asserts -Wno-orphans
-                 -funbox-strict-fields -Wtabs
+                 -funbox-strict-fields
     cpp-options: -DALGORITHM=sha512
     if impl(ghc >= 6.12) && impl(ghc < 7.7)
       Ghc-Options: -fregs-graph

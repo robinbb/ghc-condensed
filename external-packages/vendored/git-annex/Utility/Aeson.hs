@@ -10,12 +10,12 @@
 {-# LANGUAGE CPP #-}
 
 module Utility.Aeson (
-	module X,
-	ToJSON'(..),
-	encode,
-	packString,
-	packByteString,
-	textKey,
+        module X,
+        ToJSON'(..),
+        encode,
+        packString,
+        packByteString,
+        textKey,
 ) where
 
 import Data.List (map)
@@ -55,24 +55,24 @@ encode = Data.Aeson.encode . toJSON'
 -- Since we can't replace that with a instance that does the right
 -- thing, instead here's a new class that handles String right.
 class ToJSON' a where
-	toJSON' :: a -> Value
+        toJSON' :: a -> Value
 
 instance ToJSON' T.Text where
-	toJSON' = toJSON
+        toJSON' = toJSON
 
 instance ToJSON' String where
-	toJSON' = toJSON . packString
+        toJSON' = toJSON . packString
 
 -- | Aeson does not have a ToJSON instance for ByteString;
 -- this one assumes that the ByteString contains text, and will
 -- have the same effect as toJSON' . decodeBS, but with a more efficient
 -- implementation.
 instance ToJSON' S.ByteString where
-	toJSON' = toJSON . packByteString
+        toJSON' = toJSON . packByteString
 
 #ifdef WITH_OSPATH
 instance ToJSON' OsPath where
-	toJSON' p = toJSON' (fromOsPath p :: S.ByteString)
+        toJSON' p = toJSON' (fromOsPath p :: S.ByteString)
 #endif
 
 -- | Pack a String to Text, correctly handling the filesystem encoding.
@@ -83,8 +83,8 @@ instance ToJSON' OsPath where
 -- the FileSystemEncoding, this is the same as Data.Text.pack.
 packString :: String -> T.Text
 packString s = case T.decodeUtf8' (encodeBS s) of
-	Right t -> t
-	Left _ -> T.pack s
+        Right t -> t
+        Left _ -> T.pack s
 
 textKey :: T.Text -> AK.Key
 textKey = AK.fromText
@@ -93,38 +93,38 @@ textKey = AK.fromText
 -- case.
 packByteString :: S.ByteString -> T.Text
 packByteString b = case T.decodeUtf8' b of
-	Right t -> t
-	Left _ -> T.pack (decodeBS b)
+        Right t -> t
+        Left _ -> T.pack (decodeBS b)
 
 -- | An instance for lists cannot be included as it would overlap with
 -- the String instance. Instead, you can use a Vector.
 instance ToJSON' s => ToJSON' (Data.Vector.Vector s) where
-	toJSON' = toJSON . map toJSON' . Data.Vector.toList
+        toJSON' = toJSON . map toJSON' . Data.Vector.toList
 
 -- Aeson generates the same JSON for a Set as for a list.
 instance ToJSON' s => ToJSON' (Data.Set.Set s) where
-	toJSON' = toJSON . map toJSON' . Data.Set.toList
+        toJSON' = toJSON . map toJSON' . Data.Set.toList
 
 instance (ToJSON' v) => ToJSON' (Data.Map.Map T.Text v) where
-	toJSON' m = object $ map go (Data.Map.toList m)
-	  where
-		go (k, v) = (textKey k, toJSON' v)
+        toJSON' m = object $ map go (Data.Map.toList m)
+          where
+                go (k, v) = (textKey k, toJSON' v)
 
 instance (ToJSON' a, ToJSON a) => ToJSON' (Maybe a) where
-	toJSON' (Just a) = toJSON (Just (toJSON' a))
-	toJSON' v@Nothing = toJSON v
+        toJSON' (Just a) = toJSON (Just (toJSON' a))
+        toJSON' v@Nothing = toJSON v
 
 instance (ToJSON' a, ToJSON a, ToJSON' b, ToJSON b) => ToJSON' (a, b) where
-	toJSON' (a, b) = toJSON ((toJSON' a, toJSON' b))
+        toJSON' (a, b) = toJSON ((toJSON' a, toJSON' b))
 
 instance ToJSON' Bool where
-	toJSON' = toJSON
+        toJSON' = toJSON
 
 instance ToJSON' Integer where
-	toJSON' = toJSON
+        toJSON' = toJSON
 
 instance ToJSON' Object where
-	toJSON' = toJSON
+        toJSON' = toJSON
 
 instance ToJSON' Value where
-	toJSON' = toJSON
+        toJSON' = toJSON

@@ -40,7 +40,7 @@ wantGetBy lu d key file to = isPreferredContent lu (Just to) mempty key file d
  -}
 wantDrop :: LiveUpdate -> Bool -> Maybe UUID -> Maybe Key -> AssociatedFile -> (Maybe [AssociatedFile]) -> Annex Bool
 wantDrop lu d from key file others =
-	isNothing <$> checkDrop isPreferredContent lu d from key file others
+        isNothing <$> checkDrop isPreferredContent lu d from key file others
 
 {- Generalization of wantDrop that can also be used with isRequiredContent.
  -
@@ -49,31 +49,31 @@ wantDrop lu d from key file others =
  -}
 checkDrop :: (LiveUpdate -> Maybe UUID -> AssumeNotPresent -> Maybe Key -> AssociatedFile -> Bool -> Annex Bool) -> LiveUpdate -> Bool -> Maybe UUID -> Maybe Key -> AssociatedFile -> (Maybe [AssociatedFile]) -> Annex (Maybe AssociatedFile)
 checkDrop checker lu d from key file others = do
-	u <- maybe getUUID (pure . id) from
-	let notpresent = AssumeNotPresent (S.singleton u)
-	let checker' f = checker lu (Just u) notpresent key f d
-	ifM (checker' file)
-		( return (Just file)
-		, do
-			others' <- case others of
-				Just afs -> pure (filter (/= file) afs)
-				Nothing -> case key of
-					Just k ->
-						mapM (\f -> AssociatedFile . Just <$> fromRepo (fromTopFilePath f))
-							=<< Database.Keys.getAssociatedFiles k
-					Nothing -> pure []
-			l <- filterM checker' others'
-			if null l
-				then return Nothing
-				else checkassociated l
-		)
+        u <- maybe getUUID (pure . id) from
+        let notpresent = AssumeNotPresent (S.singleton u)
+        let checker' f = checker lu (Just u) notpresent key f d
+        ifM (checker' file)
+                ( return (Just file)
+                , do
+                        others' <- case others of
+                                Just afs -> pure (filter (/= file) afs)
+                                Nothing -> case key of
+                                        Just k ->
+                                                mapM (\f -> AssociatedFile . Just <$> fromRepo (fromTopFilePath f))
+                                                        =<< Database.Keys.getAssociatedFiles k
+                                        Nothing -> pure []
+                        l <- filterM checker' others'
+                        if null l
+                                then return Nothing
+                                else checkassociated l
+                )
   where
-	-- Some associated files that are in the keys database may no
-	-- longer correspond to files in the repository, and should
-	-- not prevent dropping.
-	checkassociated [] = return Nothing
-	checkassociated (af@(AssociatedFile (Just f)):fs) =
-		catKeyFile f >>= \case
-			Just k | Just k == key -> return (Just af)
-			_ -> checkassociated fs
-	checkassociated (AssociatedFile Nothing:fs) = checkassociated fs
+        -- Some associated files that are in the keys database may no
+        -- longer correspond to files in the repository, and should
+        -- not prevent dropping.
+        checkassociated [] = return Nothing
+        checkassociated (af@(AssociatedFile (Just f)):fs) =
+                catKeyFile f >>= \case
+                        Just k | Just k == key -> return (Just af)
+                        _ -> checkassociated fs
+        checkassociated (AssociatedFile Nothing:fs) = checkassociated fs

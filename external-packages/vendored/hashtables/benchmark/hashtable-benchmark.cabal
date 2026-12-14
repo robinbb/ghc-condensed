@@ -42,5 +42,5 @@ Executable hashtable-benchmark
                      data-accessor     == 0.2.*
     Cpp-options:     -DCHART
 
-  ghc-options: -O2 -Wall -Wtabs -funbox-strict-fields -threaded -rtsopts
+  ghc-options: -O2 -Wall -funbox-strict-fields -threaded -rtsopts
                -with-rtsopts=-H2G -with-rtsopts=-A4M

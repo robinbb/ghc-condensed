@@ -9,22 +9,22 @@
 {-# LANGUAGE BangPatterns #-}
 
 module Database.Keys (
-	DbHandle,
-	closeDb,
-	flushDb,
-	addAssociatedFile,
-	getAssociatedFiles,
-	getAssociatedFilesIncluding,
-	getAssociatedKey,
-	removeAssociatedFile,
-	storeInodeCaches,
-	addInodeCaches,
-	getInodeCaches,
-	removeInodeCaches,
-	removeInodeCache,
-	isInodeKnown,
-	runWriter,
-	updateDatabase,
+        DbHandle,
+        closeDb,
+        flushDb,
+        addAssociatedFile,
+        getAssociatedFiles,
+        getAssociatedFilesIncluding,
+        getAssociatedKey,
+        removeAssociatedFile,
+        storeInodeCaches,
+        addInodeCaches,
+        getInodeCaches,
+        removeInodeCaches,
+        removeInodeCache,
+        isInodeKnown,
+        runWriter,
+        updateDatabase,
 ) where
 
 import Data.String (fromString)
@@ -77,24 +77,24 @@ import Control.Concurrent.Async
  -}
 runReader :: Monoid v => DbTable -> (SQL.ReadHandle -> Annex v) -> Annex v
 runReader t a = do
-	h <- Annex.getRead Annex.keysdbhandle
-	withDbState h go
+        h <- Annex.getRead Annex.keysdbhandle
+        withDbState h go
   where
-	go DbUnavailable = return (mempty, DbUnavailable)
-	go (DbOpen (qh, tableschanged)) = do
-		tableschanged' <- if isDbTableChanged tableschanged t
-			then do
-				liftIO $ H.flushDbQueue qh
-				return mempty
-			else return tableschanged
-		v <- a (SQL.ReadHandle qh)
-		return (v, DbOpen (qh, tableschanged'))
-	go startst@(DbClosed _) = do
-		st <- openDb False startst
-		v <- case st of
-			(DbOpen (qh, _)) -> a (SQL.ReadHandle qh)
-			_ -> return mempty
-		return (v, st)
+        go DbUnavailable = return (mempty, DbUnavailable)
+        go (DbOpen (qh, tableschanged)) = do
+                tableschanged' <- if isDbTableChanged tableschanged t
+                        then do
+                                liftIO $ H.flushDbQueue qh
+                                return mempty
+                        else return tableschanged
+                v <- a (SQL.ReadHandle qh)
+                return (v, DbOpen (qh, tableschanged'))
+        go startst@(DbClosed _) = do
+                st <- openDb False startst
+                v <- case st of
+                        (DbOpen (qh, _)) -> a (SQL.ReadHandle qh)
+                        _ -> return mempty
+                return (v, st)
 
 runReaderIO :: Monoid v => DbTable -> (SQL.ReadHandle -> IO v) -> Annex v
 runReaderIO t a = runReader t (liftIO . a)
@@ -105,18 +105,18 @@ runReaderIO t a = runReader t (liftIO . a)
  - The database is created if it doesn't exist yet. -}
 runWriter :: DbTable -> (SQL.WriteHandle -> Annex ()) -> Annex ()
 runWriter t a = do
-	h <- Annex.getRead Annex.keysdbhandle
-	withDbState h go
+        h <- Annex.getRead Annex.keysdbhandle
+        withDbState h go
   where
-	go (DbOpen (qh, tableschanged)) = do
-		v <- a (SQL.WriteHandle qh)
-		return (v, DbOpen (qh, addDbTable tableschanged t))
-	go st = do
-		st' <- openDb True st
-		v <- case st' of
-			DbOpen (qh, _) -> a (SQL.WriteHandle qh)
-			_ -> error "internal"
-		return (v, st')
+        go (DbOpen (qh, tableschanged)) = do
+                v <- a (SQL.WriteHandle qh)
+                return (v, DbOpen (qh, addDbTable tableschanged t))
+        go st = do
+                st' <- openDb True st
+                v <- case st' of
+                        DbOpen (qh, _) -> a (SQL.WriteHandle qh)
+                        _ -> error "internal"
+                return (v, st')
 
 runWriterIO :: DbTable -> (SQL.WriteHandle -> IO ()) -> Annex ()
 runWriterIO t a = runWriter t (liftIO . a)
@@ -137,27 +137,27 @@ openDb forwrite DbUnavailable = openDb' forwrite (DbWasOpen False)
 
 openDb' :: Bool -> DbWasOpen -> Annex DbState
 openDb' forwrite wasopen = do
-	lck <- calcRepo' gitAnnexKeysDbLock
-	catchPermissionDenied permerr $ withExclusiveLock lck $ do
-		dbdir <- calcRepo' gitAnnexKeysDbDir
-		let db = dbdir </> literalOsPath "db"
-		dbexists <- liftIO $ doesFileExist db
-		case dbexists of
-			True -> open db False
-			False -> do
-				initDb db SQL.createTables
-				open db True
+        lck <- calcRepo' gitAnnexKeysDbLock
+        catchPermissionDenied permerr $ withExclusiveLock lck $ do
+                dbdir <- calcRepo' gitAnnexKeysDbDir
+                let db = dbdir </> literalOsPath "db"
+                dbexists <- liftIO $ doesFileExist db
+                case dbexists of
+                        True -> open db False
+                        False -> do
+                                initDb db SQL.createTables
+                                open db True
   where
-	-- If permissions don't allow opening the database, and it's being
-	-- opened for read, treat it as if it does not exist.
-	permerr e
-		| forwrite = throwM e
-		| otherwise = return DbUnavailable
-	
-	open db dbisnew = do
-		qh <- liftIO $ H.openDbQueue db SQL.containedTable
-		tc <- reconcileStaged dbisnew qh wasopen
-		return $ DbOpen (qh, tc)
+        -- If permissions don't allow opening the database, and it's being
+        -- opened for read, treat it as if it does not exist.
+        permerr e
+                | forwrite = throwM e
+                | otherwise = return DbUnavailable
+        
+        open db dbisnew = do
+                qh <- liftIO $ H.openDbQueue db SQL.containedTable
+                tc <- reconcileStaged dbisnew qh wasopen
+                return $ DbOpen (qh, tc)
 
 {- Closes the database if it was open. Any writes will be flushed to it.
  -
@@ -178,7 +178,7 @@ addAssociatedFile k f = runWriterIO AssociatedTable $ SQL.addAssociatedFile k f
  - some of them may not be any longer. -}
 getAssociatedFiles :: Key -> Annex [TopFilePath]
 getAssociatedFiles k = emptyWhenBare $ runReaderIO AssociatedTable $
-	SQL.getAssociatedFiles k
+        SQL.getAssociatedFiles k
 
 {- Queries for associated files never return anything when in a bare
  - repository, since without a work tree there can be no associated files. 
@@ -188,34 +188,34 @@ getAssociatedFiles k = emptyWhenBare $ runReaderIO AssociatedTable $
  - converted to bare. -}
 emptyWhenBare :: Annex [a] -> Annex [a]
 emptyWhenBare a = ifM isBareRepo
-	( return []
-	, a
-	)
+        ( return []
+        , a
+        )
 
 {- Include a known associated file along with any recorded in the database. -}
 getAssociatedFilesIncluding :: AssociatedFile -> Key -> Annex [OsPath]
 getAssociatedFilesIncluding afile k = emptyWhenBare $ do
-	g <- Annex.gitRepo
-	l <- map (`fromTopFilePath` g) <$> getAssociatedFiles k
-	return $ case afile of
-		AssociatedFile (Just f) -> f : filter (/= f) l
-		AssociatedFile Nothing -> l
+        g <- Annex.gitRepo
+        l <- map (`fromTopFilePath` g) <$> getAssociatedFiles k
+        return $ case afile of
+                AssociatedFile (Just f) -> f : filter (/= f) l
+                AssociatedFile Nothing -> l
 
 {- Gets any keys that are on record as having a particular associated file.
  - (Should be one or none but the database doesn't enforce that.) -}
 getAssociatedKey :: TopFilePath -> Annex [Key]
 getAssociatedKey f = emptyWhenBare $ runReaderIO AssociatedTable $
-	SQL.getAssociatedKey f
+        SQL.getAssociatedKey f
 
 removeAssociatedFile :: Key -> TopFilePath -> Annex ()
 removeAssociatedFile k = runWriterIO AssociatedTable .
-	SQL.removeAssociatedFile k
+        SQL.removeAssociatedFile k
 
 {- Stats the files, and stores their InodeCaches. -}
 storeInodeCaches :: Key -> [OsPath] -> Annex ()
 storeInodeCaches k fs = withTSDelta $ \d ->
-	addInodeCaches k . catMaybes
-		=<< liftIO (mapM (\f -> genInodeCache f d) fs)
+        addInodeCaches k . catMaybes
+                =<< liftIO (mapM (\f -> genInodeCache f d) fs)
 
 addInodeCaches :: Key -> [InodeCache] -> Annex ()
 addInodeCaches k is = runWriterIO ContentTable $ SQL.addInodeCaches k is
@@ -242,7 +242,7 @@ removeInodeCache = runWriterIO ContentTable . SQL.removeInodeCache
 
 isInodeKnown :: InodeCache -> SentinalStatus -> Annex Bool
 isInodeKnown i s = or <$> runReaderIO ContentTable 
-	((:[]) <$$> SQL.isInodeKnown i s)
+        ((:[]) <$$> SQL.isInodeKnown i s)
 
 {- Looks at staged changes to annexed files, and updates the keys database,
  - so that its information is consistent with the state of the repository.
@@ -273,247 +273,247 @@ isInodeKnown i s = or <$> runReaderIO ContentTable
  -}
 reconcileStaged :: Bool -> H.DbQueue -> DbWasOpen -> Annex DbTablesChanged
 reconcileStaged _ _ (DbWasOpen True) =
-	return (DbTablesChanged False False)
+        return (DbTablesChanged False False)
 reconcileStaged dbisnew qh _ = ifM isBareRepo
-	( return mempty
-	, inReconcileStaged $ go =<< getindextree
-	)
+        ( return mempty
+        , inReconcileStaged $ go =<< getindextree
+        )
   where
-	lastindexref = Ref "refs/annex/last-index"
+        lastindexref = Ref "refs/annex/last-index"
 
-	getoldtree = fromMaybe emptyTree <$> inRepo (Git.Ref.sha lastindexref)
-	
-	go (Just newtree) = do
-		oldtree <- getoldtree
-		when (oldtree /= newtree) $ do
-			fastDebug "Database.Keys" "reconcileStaged start"
-			g <- Annex.gitRepo
-			void $ catstream $ \mdfeeder -> 
-				void $ updatetodiff g
-					(Just (fromRef oldtree)) 
-					(fromRef newtree)
-					(procdiff mdfeeder)
-			-- Storing the tree in a ref makes sure it does not
-			-- get garbage collected, and is available to diff
-			-- against next time.
-			inRepo $ update' lastindexref newtree
-			fastDebug "Database.Keys" "reconcileStaged end"
-		return (DbTablesChanged True True)
-	-- Was not able to run git write-tree, or it failed due to the
-	-- index being locked or a merge conflict. To get up-to-date with
-	-- the current index, diff --staged with the old index tree. The
-	-- current index tree is not known, so not recorded, and the inode
-	-- cache is not updated, so the next time git-annex runs, it will
-	-- diff again, even if the index is unchanged.
-	--
-	-- When there is a merge conflict, that will not see the new local
-	-- version of the files that are conflicted. So a second diff
-	-- is done, with --staged but no old tree.
-	go Nothing = do
-		fastDebug "Database.Keys" "reconcileStaged start (in conflict)"
-		oldtree <- getoldtree
-		g <- Annex.gitRepo
-		catstream $ \mdfeeder -> do
-			conflicted <- updatetodiff g
-				(Just (fromRef oldtree)) "--staged" (procdiff mdfeeder)
-			when conflicted $
-				void $ updatetodiff g Nothing "--staged"
-					(procmergeconflictdiff mdfeeder)
-		fastDebug "Database.Keys" "reconcileStaged end"
-		return (DbTablesChanged True True)
-	
-	updatetodiff g old new processor = do
-		(l, cleanup) <- pipeNullSplit' (diff old new) g
-		processor l False
-			`finally` void cleanup
-	
-	-- This avoids running git write-tree when run by the smudge clean
-	-- filter, in order to work around a bug in git. That causes
-	-- git merge to fail with an internal error when git write-tree is
-	-- run by the smudge clean filter in conflicted merge situation.
-	--
-	-- When running git write-tree, avoid it running the smudge clean
-	-- filter, which would block trying to access the locked database. 
-	-- git write-tree sometimes calls it, even though it is not adding
-	-- work tree files to the index, and so the filter cannot have an 
-	-- effect on the contents of the index or on the tree that gets
-	-- written from it.
-	getindextree = ifM (Annex.getState Annex.insmudgecleanfilter)
-		( return Nothing
-		, inRepo $ \r -> writeTreeQuiet $ r
-			{ gitGlobalOpts = gitGlobalOpts r ++ bypassSmudgeConfig }
-		)
-	
-	diff old new =
-		-- Avoid running smudge clean filter, since we want the
-		-- raw output, and it would block trying to access the
-		-- locked database. The --raw normally avoids git diff
-		-- running them, but older versions of git need this.
-		bypassSmudgeConfig ++
-		-- Avoid using external diff command, which would be slow.
-		-- (The -G option may make it be used otherwise.)
-		[ Param "-c", Param "diff.external="
-		, Param "diff"
-		] ++ maybeToList (Param <$> old) ++
-		[ Param new
-		, Param "--raw"
-		, Param "-z"
-		, Param "--no-abbrev"
-		-- Optimization: Limit to pointer files and annex symlinks.
-		-- This is not perfect. A file could contain this and not
-		-- be a pointer file. And a pointer file that is replaced with
-		-- a non-pointer file will match this. This is only a
-		-- prefilter so that's ok.
-		, Param $ "-G" ++ 
-			fromOsPath (toInternalGitPath $
-				pathSeparator `OS.cons` objectDir standardGitLocationMaker)
-		-- Disable rename detection.
-		, Param "--no-renames"
-		-- Avoid other complications.
-		, Param "--ignore-submodules=all"
-		-- Avoid using external textconv command, which would be slow
-		-- and possibly wrong.
-		, Param "--no-textconv"
-		, Param "--no-ext-diff"
-		]
-	
-	procdiff mdfeeder (info:file:rest) conflicted
-		| ":" `S.isPrefixOf` info = case S8.words info of
-			(_colonsrcmode:dstmode:srcsha:dstsha:status:[]) -> do
-				let file' = asTopFilePath (toOsPath file)
-				let conflicted' = status == "U"
-				-- avoid removing associated file when
-				-- there is a merge conflict
-				unless conflicted' $
-					send mdfeeder (Ref srcsha) $ \case
-						Just oldkey -> do
-							liftIO $ SQL.removeAssociatedFile oldkey
-								file' (SQL.WriteHandle qh)
-							return True
-						Nothing -> return False
-				send mdfeeder (Ref dstsha) $ \case
-					Just key -> do
-						liftIO $ addassociatedfile key
-							file' (SQL.WriteHandle qh)
-						when (dstmode /= fmtTreeItemType TreeSymlink) $
-							reconcilepointerfile file' key
-						return True
-					Nothing -> return False
-				procdiff mdfeeder rest
-					(conflicted || conflicted')
-			_ -> return conflicted -- parse failed
-	procdiff _ _ conflicted = return conflicted
+        getoldtree = fromMaybe emptyTree <$> inRepo (Git.Ref.sha lastindexref)
+        
+        go (Just newtree) = do
+                oldtree <- getoldtree
+                when (oldtree /= newtree) $ do
+                        fastDebug "Database.Keys" "reconcileStaged start"
+                        g <- Annex.gitRepo
+                        void $ catstream $ \mdfeeder -> 
+                                void $ updatetodiff g
+                                        (Just (fromRef oldtree)) 
+                                        (fromRef newtree)
+                                        (procdiff mdfeeder)
+                        -- Storing the tree in a ref makes sure it does not
+                        -- get garbage collected, and is available to diff
+                        -- against next time.
+                        inRepo $ update' lastindexref newtree
+                        fastDebug "Database.Keys" "reconcileStaged end"
+                return (DbTablesChanged True True)
+        -- Was not able to run git write-tree, or it failed due to the
+        -- index being locked or a merge conflict. To get up-to-date with
+        -- the current index, diff --staged with the old index tree. The
+        -- current index tree is not known, so not recorded, and the inode
+        -- cache is not updated, so the next time git-annex runs, it will
+        -- diff again, even if the index is unchanged.
+        --
+        -- When there is a merge conflict, that will not see the new local
+        -- version of the files that are conflicted. So a second diff
+        -- is done, with --staged but no old tree.
+        go Nothing = do
+                fastDebug "Database.Keys" "reconcileStaged start (in conflict)"
+                oldtree <- getoldtree
+                g <- Annex.gitRepo
+                catstream $ \mdfeeder -> do
+                        conflicted <- updatetodiff g
+                                (Just (fromRef oldtree)) "--staged" (procdiff mdfeeder)
+                        when conflicted $
+                                void $ updatetodiff g Nothing "--staged"
+                                        (procmergeconflictdiff mdfeeder)
+                fastDebug "Database.Keys" "reconcileStaged end"
+                return (DbTablesChanged True True)
+        
+        updatetodiff g old new processor = do
+                (l, cleanup) <- pipeNullSplit' (diff old new) g
+                processor l False
+                        `finally` void cleanup
+        
+        -- This avoids running git write-tree when run by the smudge clean
+        -- filter, in order to work around a bug in git. That causes
+        -- git merge to fail with an internal error when git write-tree is
+        -- run by the smudge clean filter in conflicted merge situation.
+        --
+        -- When running git write-tree, avoid it running the smudge clean
+        -- filter, which would block trying to access the locked database. 
+        -- git write-tree sometimes calls it, even though it is not adding
+        -- work tree files to the index, and so the filter cannot have an 
+        -- effect on the contents of the index or on the tree that gets
+        -- written from it.
+        getindextree = ifM (Annex.getState Annex.insmudgecleanfilter)
+                ( return Nothing
+                , inRepo $ \r -> writeTreeQuiet $ r
+                        { gitGlobalOpts = gitGlobalOpts r ++ bypassSmudgeConfig }
+                )
+        
+        diff old new =
+                -- Avoid running smudge clean filter, since we want the
+                -- raw output, and it would block trying to access the
+                -- locked database. The --raw normally avoids git diff
+                -- running them, but older versions of git need this.
+                bypassSmudgeConfig ++
+                -- Avoid using external diff command, which would be slow.
+                -- (The -G option may make it be used otherwise.)
+                [ Param "-c", Param "diff.external="
+                , Param "diff"
+                ] ++ maybeToList (Param <$> old) ++
+                [ Param new
+                , Param "--raw"
+                , Param "-z"
+                , Param "--no-abbrev"
+                -- Optimization: Limit to pointer files and annex symlinks.
+                -- This is not perfect. A file could contain this and not
+                -- be a pointer file. And a pointer file that is replaced with
+                -- a non-pointer file will match this. This is only a
+                -- prefilter so that's ok.
+                , Param $ "-G" ++ 
+                        fromOsPath (toInternalGitPath $
+                                pathSeparator `OS.cons` objectDir standardGitLocationMaker)
+                -- Disable rename detection.
+                , Param "--no-renames"
+                -- Avoid other complications.
+                , Param "--ignore-submodules=all"
+                -- Avoid using external textconv command, which would be slow
+                -- and possibly wrong.
+                , Param "--no-textconv"
+                , Param "--no-ext-diff"
+                ]
+        
+        procdiff mdfeeder (info:file:rest) conflicted
+                | ":" `S.isPrefixOf` info = case S8.words info of
+                        (_colonsrcmode:dstmode:srcsha:dstsha:status:[]) -> do
+                                let file' = asTopFilePath (toOsPath file)
+                                let conflicted' = status == "U"
+                                -- avoid removing associated file when
+                                -- there is a merge conflict
+                                unless conflicted' $
+                                        send mdfeeder (Ref srcsha) $ \case
+                                                Just oldkey -> do
+                                                        liftIO $ SQL.removeAssociatedFile oldkey
+                                                                file' (SQL.WriteHandle qh)
+                                                        return True
+                                                Nothing -> return False
+                                send mdfeeder (Ref dstsha) $ \case
+                                        Just key -> do
+                                                liftIO $ addassociatedfile key
+                                                        file' (SQL.WriteHandle qh)
+                                                when (dstmode /= fmtTreeItemType TreeSymlink) $
+                                                        reconcilepointerfile file' key
+                                                return True
+                                        Nothing -> return False
+                                procdiff mdfeeder rest
+                                        (conflicted || conflicted')
+                        _ -> return conflicted -- parse failed
+        procdiff _ _ conflicted = return conflicted
 
-	-- Processing a diff --index when there is a merge conflict.
-	-- This diff will have the new local version of a file as the
-	-- first sha, and a null sha as the second sha, and we only
-	-- care about files that are in conflict.
-	procmergeconflictdiff mdfeeder (info:file:rest) conflicted
-		| ":" `S.isPrefixOf` info = case S8.words info of
-			(_colonmode:_mode:sha:_sha:status:[]) -> do
-				let file' = asTopFilePath (toOsPath file)
-				send mdfeeder (Ref sha) $ \case
-					Just key -> do
-						liftIO $ SQL.addAssociatedFile key
-							file' (SQL.WriteHandle qh)
-						return True
-					Nothing -> return False
-				let conflicted' = status == "U"
-				procmergeconflictdiff mdfeeder rest
-					(conflicted || conflicted')
-			_ -> return conflicted -- parse failed
-	procmergeconflictdiff _ _ conflicted = return conflicted
+        -- Processing a diff --index when there is a merge conflict.
+        -- This diff will have the new local version of a file as the
+        -- first sha, and a null sha as the second sha, and we only
+        -- care about files that are in conflict.
+        procmergeconflictdiff mdfeeder (info:file:rest) conflicted
+                | ":" `S.isPrefixOf` info = case S8.words info of
+                        (_colonmode:_mode:sha:_sha:status:[]) -> do
+                                let file' = asTopFilePath (toOsPath file)
+                                send mdfeeder (Ref sha) $ \case
+                                        Just key -> do
+                                                liftIO $ SQL.addAssociatedFile key
+                                                        file' (SQL.WriteHandle qh)
+                                                return True
+                                        Nothing -> return False
+                                let conflicted' = status == "U"
+                                procmergeconflictdiff mdfeeder rest
+                                        (conflicted || conflicted')
+                        _ -> return conflicted -- parse failed
+        procmergeconflictdiff _ _ conflicted = return conflicted
 
-	reconcilepointerfile file key = do
-		ics <- liftIO $ SQL.getInodeCaches key (SQL.ReadHandle qh)
-		obj <- calcRepo (gitAnnexLocation key)
-		mobjic <- withTSDelta (liftIO . genInodeCache obj)
-		let addinodecaches k v = liftIO $
-			SQL.addInodeCaches k v (SQL.WriteHandle qh)
-		-- Like inAnnex, check the annex object is unmodified
-		-- when annex.thin is set.
-		keypopulated <- ifM (annexThin <$> Annex.getGitConfig)
-			( case mobjic of
-				Just objic -> isUnmodifiedLowLevel addinodecaches key obj objic ics
-				Nothing -> pure False
-			, pure (isJust mobjic)
-			)
-		p <- fromRepo $ fromTopFilePath file
-		filepopulated <- sameInodeCache p ics
-		case (keypopulated, filepopulated) of
-			(True, False) ->
-				populatePointerFile restage key obj p >>= \case
-					Nothing -> return ()
-					Just ic -> addinodecaches key
-						(catMaybes [Just ic, mobjic])
-			(False, True) -> depopulatePointerFile restage key p
-			_ -> return ()
-	
-	-- Cannot use QueueRestage here, because it could deadlock;
-	-- restagePointerFiles tries to close the database handle,
-	-- but the database handle is open while reconcileStaged 
-	-- is running.
-	restage = LaterRestage
+        reconcilepointerfile file key = do
+                ics <- liftIO $ SQL.getInodeCaches key (SQL.ReadHandle qh)
+                obj <- calcRepo (gitAnnexLocation key)
+                mobjic <- withTSDelta (liftIO . genInodeCache obj)
+                let addinodecaches k v = liftIO $
+                        SQL.addInodeCaches k v (SQL.WriteHandle qh)
+                -- Like inAnnex, check the annex object is unmodified
+                -- when annex.thin is set.
+                keypopulated <- ifM (annexThin <$> Annex.getGitConfig)
+                        ( case mobjic of
+                                Just objic -> isUnmodifiedLowLevel addinodecaches key obj objic ics
+                                Nothing -> pure False
+                        , pure (isJust mobjic)
+                        )
+                p <- fromRepo $ fromTopFilePath file
+                filepopulated <- sameInodeCache p ics
+                case (keypopulated, filepopulated) of
+                        (True, False) ->
+                                populatePointerFile restage key obj p >>= \case
+                                        Nothing -> return ()
+                                        Just ic -> addinodecaches key
+                                                (catMaybes [Just ic, mobjic])
+                        (False, True) -> depopulatePointerFile restage key p
+                        _ -> return ()
+        
+        -- Cannot use QueueRestage here, because it could deadlock;
+        -- restagePointerFiles tries to close the database handle,
+        -- but the database handle is open while reconcileStaged 
+        -- is running.
+        restage = LaterRestage
 
-	send :: ((Maybe Key -> Annex a, Ref) -> IO ()) -> Ref -> (Maybe Key -> Annex a) -> IO ()
-	send feeder r withk = feeder (withk, r)
+        send :: ((Maybe Key -> Annex a, Ref) -> IO ()) -> Ref -> (Maybe Key -> Annex a) -> IO ()
+        send feeder r withk = feeder (withk, r)
 
-	-- Streaming through git cat-file like this is significantly
-	-- faster than using catKey.
-	catstream a = do
-		g <- Annex.gitRepo
-		catObjectMetaDataStream g $ \mdfeeder mdcloser mdreader ->
-			catObjectStream g $ \catfeeder catcloser catreader -> do
-				feedt <- liftIO $ async $
-					a mdfeeder
-						`finally` void mdcloser
-				proct <- liftIO $ async $
-					procthread mdreader catfeeder
-						`finally` void catcloser
-				dbchanged <- dbwriter False largediff catreader
-				-- Flush database changes now
-				-- so other processes can see them.
-				when dbchanged $
-					liftIO $ H.flushDbQueue qh
-				() <- liftIO $ wait feedt
-				liftIO $ wait proct
-				return ()
-	  where
-		procthread mdreader catfeeder = mdreader >>= \case
-			Just (ka, Just (sha, size, _type))
-				| size <= fromIntegral maxPointerSz -> do
-					() <- catfeeder (ka, sha)
-					procthread mdreader catfeeder
-			Just _ -> procthread mdreader catfeeder
-			Nothing -> return ()
+        -- Streaming through git cat-file like this is significantly
+        -- faster than using catKey.
+        catstream a = do
+                g <- Annex.gitRepo
+                catObjectMetaDataStream g $ \mdfeeder mdcloser mdreader ->
+                        catObjectStream g $ \catfeeder catcloser catreader -> do
+                                feedt <- liftIO $ async $
+                                        a mdfeeder
+                                                `finally` void mdcloser
+                                proct <- liftIO $ async $
+                                        procthread mdreader catfeeder
+                                                `finally` void catcloser
+                                dbchanged <- dbwriter False largediff catreader
+                                -- Flush database changes now
+                                -- so other processes can see them.
+                                when dbchanged $
+                                        liftIO $ H.flushDbQueue qh
+                                () <- liftIO $ wait feedt
+                                liftIO $ wait proct
+                                return ()
+          where
+                procthread mdreader catfeeder = mdreader >>= \case
+                        Just (ka, Just (sha, size, _type))
+                                | size <= fromIntegral maxPointerSz -> do
+                                        () <- catfeeder (ka, sha)
+                                        procthread mdreader catfeeder
+                        Just _ -> procthread mdreader catfeeder
+                        Nothing -> return ()
 
-		dbwriter dbchanged n catreader = liftIO catreader >>= \case
-			Just (ka, content) -> do
-				changed <- ka (parseLinkTargetOrPointerLazy =<< content)
-				n' <- countdownToMessage n $
-					showSideAction "scanning for annexed files"
-				dbwriter (dbchanged || changed) n' catreader
-			Nothing -> return dbchanged
+                dbwriter dbchanged n catreader = liftIO catreader >>= \case
+                        Just (ka, content) -> do
+                                changed <- ka (parseLinkTargetOrPointerLazy =<< content)
+                                n' <- countdownToMessage n $
+                                        showSideAction "scanning for annexed files"
+                                dbwriter (dbchanged || changed) n' catreader
+                        Nothing -> return dbchanged
 
-	-- How large is large? Too large and there will be a long
-	-- delay before the message is shown; too short and the message
-	-- will clutter things up unnecessarily. It's uncommon for 1000
-	-- files to change in the index, and processing that many files
-	-- takes less than half a second, so that seems about right.
-	largediff :: Int
-	largediff = 1000
+        -- How large is large? Too large and there will be a long
+        -- delay before the message is shown; too short and the message
+        -- will clutter things up unnecessarily. It's uncommon for 1000
+        -- files to change in the index, and processing that many files
+        -- takes less than half a second, so that seems about right.
+        largediff :: Int
+        largediff = 1000
 
-	-- When the database is known to have been newly created and empty
-	-- before reconcileStaged started, it is more efficient to use 
-	-- newAssociatedFile. It's safe to use it here because this is run
-	-- with a lock held that blocks any other process that opens the
-	-- database, and when the database is newly created, there is no
-	-- existing process that has it open already. And it's not possible
-	-- for reconcileStaged to call this twice on the same filename with
-	-- two different keys.
-	addassociatedfile
-		| dbisnew = SQL.newAssociatedFile
-		| otherwise = SQL.addAssociatedFile
+        -- When the database is known to have been newly created and empty
+        -- before reconcileStaged started, it is more efficient to use 
+        -- newAssociatedFile. It's safe to use it here because this is run
+        -- with a lock held that blocks any other process that opens the
+        -- database, and when the database is newly created, there is no
+        -- existing process that has it open already. And it's not possible
+        -- for reconcileStaged to call this twice on the same filename with
+        -- two different keys.
+        addassociatedfile
+                | dbisnew = SQL.newAssociatedFile
+                | otherwise = SQL.addAssociatedFile
 
 -- Avoid a potential deadlock.
 inReconcileStaged :: Annex a -> Annex a

@@ -6,9 +6,9 @@
  -}
 
 module Logs.MaxSize (
-	MaxSize(..),
-	getMaxSizes,
-	recordMaxSize,
+        MaxSize(..),
+        getMaxSizes,
+        recordMaxSize,
 ) where
 
 import Data.Function (($), (.))
@@ -30,23 +30,23 @@ getMaxSizes = maybe loadMaxSizes return =<< Annex.getState Annex.maxsizes
 
 loadMaxSizes :: Annex (M.Map UUID MaxSize)
 loadMaxSizes = do
-	maxsizes <- M.map value . fromMapLog . parseLogNew parseMaxSize
-		<$> Annex.Branch.get maxSizeLog
-	Annex.changeState $ \s -> s { Annex.maxsizes = Just maxsizes }
-	return maxsizes
+        maxsizes <- M.map value . fromMapLog . parseLogNew parseMaxSize
+                <$> Annex.Branch.get maxSizeLog
+        Annex.changeState $ \s -> s { Annex.maxsizes = Just maxsizes }
+        return maxsizes
 
 recordMaxSize :: UUID -> MaxSize -> Annex ()
 recordMaxSize uuid maxsize = do
-	c <- currentVectorClock
-	Annex.Branch.change (Annex.Branch.RegardingUUID [uuid]) maxSizeLog $
-		(buildLogNew buildMaxSize)
-			. changeLog c uuid maxsize
-			. parseLogNew parseMaxSize
-	Annex.changeState $ \s -> s { Annex.maxsizes = Nothing }
+        c <- currentVectorClock
+        Annex.Branch.change (Annex.Branch.RegardingUUID [uuid]) maxSizeLog $
+                (buildLogNew buildMaxSize)
+                        . changeLog c uuid maxsize
+                        . parseLogNew parseMaxSize
+        Annex.changeState $ \s -> s { Annex.maxsizes = Nothing }
 
 buildMaxSize :: MaxSize -> Builder
 buildMaxSize (MaxSize n) = byteString (encodeBS (show n))
 
 parseMaxSize :: A.Parser MaxSize
 parseMaxSize = maybe (fail "maxsize parse failed") (pure . MaxSize)
-	. readish . decodeBS =<< A.takeByteString
+        . readish . decodeBS =<< A.takeByteString

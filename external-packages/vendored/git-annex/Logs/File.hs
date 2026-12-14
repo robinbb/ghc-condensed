@@ -8,20 +8,20 @@
 {-# LANGUAGE CPP, BangPatterns #-}
 
 module Logs.File (
-	writeLogFile,
-	writeLogFile',
-	withLogHandle,
-	appendLogFile,
-	appendLogFile',
-	modifyLogFile,
-	readLogFile,
-	streamLogFile,
-	streamLogFileUnsafe,
-	checkLogFile,
-	calcLogFile,
-	calcLogFileUnsafe,
-	fileLines,
-	fileLines',
+        writeLogFile,
+        writeLogFile',
+        withLogHandle,
+        appendLogFile,
+        appendLogFile',
+        modifyLogFile,
+        readLogFile,
+        streamLogFile,
+        streamLogFileUnsafe,
+        checkLogFile,
+        calcLogFile,
+        calcLogFileUnsafe,
+        fileLines,
+        fileLines',
 ) where
 
 import Data.Bool (Bool(False))
@@ -48,22 +48,22 @@ writeLogFile f c = writeLogFile' f (\tmp -> writeFileString tmp c)
 writeLogFile' :: OsPath -> (OsPath -> IO ()) -> Annex ()
 writeLogFile' f writer = createDirWhenNeeded f $ viaTmp writelog f ()
   where
-	writelog tmp () = do
-		liftIO $ writer tmp
-		setAnnexFilePerm tmp
+        writelog tmp () = do
+                liftIO $ writer tmp
+                setAnnexFilePerm tmp
 
 -- | Runs the action with a handle connected to a temp file.
 -- The temp file replaces the log file once the action succeeds.
 withLogHandle :: OsPath -> (Handle -> Annex a) -> Annex a
 withLogHandle f a = do
-	createAnnexDirectory (parentDir f)
-	replaceGitAnnexDirFile f $ \tmp ->
-		bracket (setup tmp) cleanup a
+        createAnnexDirectory (parentDir f)
+        replaceGitAnnexDirFile f $ \tmp ->
+                bracket (setup tmp) cleanup a
   where
-	setup tmp = do
-		setAnnexFilePerm tmp
-		liftIO $ F.openFile tmp WriteMode
-	cleanup h = liftIO $ hClose h
+        setup tmp = do
+                setAnnexFilePerm tmp
+                liftIO $ F.openFile tmp WriteMode
+        cleanup h = liftIO $ hClose h
 
 -- | Appends a line to a log file, first locking it to prevent
 -- concurrent writers.
@@ -74,10 +74,10 @@ appendLogFile f lck c = withExclusiveLock lck $ appendLogFile' f c
 -- to prevent concurrent writes.
 appendLogFile' :: OsPath -> L.ByteString -> Annex ()
 appendLogFile' f c = 
-	createDirWhenNeeded f $ do
-		liftIO $ F.withFile f AppendMode $
-			\h -> L8.hPutStrLn h c
-		setAnnexFilePerm f
+        createDirWhenNeeded f $ do
+                liftIO $ F.withFile f AppendMode $
+                        \h -> L8.hPutStrLn h c
+                setAnnexFilePerm f
 
 -- | Modifies a log file.
 --
@@ -89,16 +89,16 @@ appendLogFile' f c =
 -- atomically.
 modifyLogFile :: OsPath -> OsPath -> ([L.ByteString] -> [L.ByteString]) -> Annex ()
 modifyLogFile f lck modf = withExclusiveLock lck $ do
-	ls <- liftIO $ fromMaybe []
-		<$> tryWhenExists (fileLines <$> F.readFile f)
-	let ls' = modf ls
-	when (ls' /= ls) $
-		createDirWhenNeeded f $
-			viaTmp writelog f (L8.unlines ls')
+        ls <- liftIO $ fromMaybe []
+                <$> tryWhenExists (fileLines <$> F.readFile f)
+        let ls' = modf ls
+        when (ls' /= ls) $
+                createDirWhenNeeded f $
+                        viaTmp writelog f (L8.unlines ls')
   where
-	writelog lf b = do
-		liftIO $ F.writeFile lf b
-		setAnnexFilePerm lf
+        writelog lf b = do
+                liftIO $ F.writeFile lf b
+                setAnnexFilePerm lf
 
 -- | Reads a log file if it exists.
 readLogFile :: OsPath -> OsPath -> Annex (Maybe L.ByteString)
@@ -108,32 +108,32 @@ readLogFile f lck = withSharedLock lck $ liftIO $ tryWhenExists $ F.readFile f
 checkLogFile :: OsPath -> OsPath -> (L.ByteString -> Bool) -> Annex Bool
 checkLogFile f lck matchf = withSharedLock lck $ bracket setup cleanup go
   where
-	setup = liftIO $ tryWhenExists $ F.openFile f ReadMode
-	cleanup Nothing = noop
-	cleanup (Just h) = liftIO $ hClose h
-	go Nothing = return False
-	go (Just h) = do
-		!r <- liftIO (any matchf . fileLines <$> L.hGetContents h)
-		return r
+        setup = liftIO $ tryWhenExists $ F.openFile f ReadMode
+        cleanup Nothing = noop
+        cleanup (Just h) = liftIO $ hClose h
+        go Nothing = return False
+        go (Just h) = do
+                !r <- liftIO (any matchf . fileLines <$> L.hGetContents h)
+                return r
 
 -- | Folds a function over lines of a log file to calculate a value.
 calcLogFile :: OsPath -> OsPath -> t -> (L.ByteString -> t -> t) -> Annex t
 calcLogFile f lck start update =
-	withSharedLock lck $ calcLogFileUnsafe f start update
+        withSharedLock lck $ calcLogFileUnsafe f start update
 
 -- | Unsafe version that does not do locking.
 calcLogFileUnsafe :: OsPath -> t -> (L.ByteString -> t -> t) -> Annex t
 calcLogFileUnsafe f start update = bracket setup cleanup go
   where
-	setup = liftIO $ tryWhenExists $ F.openFile f ReadMode
-	cleanup Nothing = noop
-	cleanup (Just h) = liftIO $ hClose h
-	go Nothing = return start
-	go (Just h) = go' start =<< liftIO (fileLines <$> L.hGetContents h)
-	go' v [] = return v
-	go' v (l:ls) = do
-		let !v' = update l v
-		go' v' ls
+        setup = liftIO $ tryWhenExists $ F.openFile f ReadMode
+        cleanup Nothing = noop
+        cleanup (Just h) = liftIO $ hClose h
+        go Nothing = return start
+        go (Just h) = go' start =<< liftIO (fileLines <$> L.hGetContents h)
+        go' v [] = return v
+        go' v (l:ls) = do
+                let !v' = update l v
+                go' v' ls
 
 -- | Streams lines from a log file, passing each line to the processor,
 -- and then empties the file at the end.
@@ -149,29 +149,29 @@ calcLogFileUnsafe f start update = bracket setup cleanup go
 -- is running.
 streamLogFile :: OsPath -> OsPath -> Annex () -> (String -> Annex ()) -> Annex ()
 streamLogFile f lck finalizer processor = 
-	withExclusiveLock lck $ do
-		streamLogFileUnsafe f finalizer processor
-		liftIO $ F.writeFile' f mempty
-		setAnnexFilePerm f
+        withExclusiveLock lck $ do
+                streamLogFileUnsafe f finalizer processor
+                liftIO $ F.writeFile' f mempty
+                setAnnexFilePerm f
 
 -- Unsafe version that does not do locking, and does not empty the file
 -- at the end.
 streamLogFileUnsafe :: OsPath -> Annex () -> (String -> Annex ()) -> Annex ()
 streamLogFileUnsafe f finalizer processor = bracketOnError setup cleanup go
   where
-	setup = liftIO $ tryWhenExists $ F.openFile f ReadMode 
-	cleanup Nothing = noop
-	cleanup (Just h) = liftIO $ hClose h
-	go Nothing = finalizer
-	go (Just h) = do
-		liftIO $ fileEncoding h
-		mapM_ processor =<< liftIO (lines <$> hGetContents h)
-		liftIO $ hClose h
-		finalizer
+        setup = liftIO $ tryWhenExists $ F.openFile f ReadMode 
+        cleanup Nothing = noop
+        cleanup (Just h) = liftIO $ hClose h
+        go Nothing = finalizer
+        go (Just h) = do
+                liftIO $ fileEncoding h
+                mapM_ processor =<< liftIO (lines <$> hGetContents h)
+                liftIO $ hClose h
+                finalizer
 
 createDirWhenNeeded :: OsPath -> Annex () -> Annex ()
 createDirWhenNeeded f a = a `catchNonAsync` \_e -> do
-	-- Most of the time, the directory will exist, so this is only
-	-- done if writing the file fails.
-	createAnnexDirectory (parentDir f)
-	a
+        -- Most of the time, the directory will exist, so this is only
+        -- done if writing the file fails.
+        createAnnexDirectory (parentDir f)
+        a

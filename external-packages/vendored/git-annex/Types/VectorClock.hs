@@ -22,7 +22,7 @@ import Utility.QuickCheck
 -- | Some very old logs did not have any time stamp at all;
 -- Unknown is used for those.
 data VectorClock = Unknown | VectorClock POSIXTime
-	deriving (Eq, Ord, Show)
+        deriving (Eq, Ord, Show)
 
 -- | This is a candidate value to use in a VectorClock. It
 -- may not be suitable to use this, when a previously used VectorClock
@@ -34,4 +34,4 @@ prop_VectorClock_sane :: Bool
 prop_VectorClock_sane = Unknown < VectorClock 1
 
 instance Arbitrary  VectorClock where
-	arbitrary = VectorClock <$> arbitrary
+        arbitrary = VectorClock <$> arbitrary

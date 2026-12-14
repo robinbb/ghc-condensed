@@ -7,18 +7,17 @@
 
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE PackageImports #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.OsPath (
-	OsPath,
-	OsString,
-	literalOsPath,
-	stringToOsPath,
-	toOsPath,
-	fromOsPath,
-	module X,
-	getSearchPath,
-	unsafeFromChar,
+        OsPath,
+        OsString,
+        literalOsPath,
+        stringToOsPath,
+        toOsPath,
+        fromOsPath,
+        module X,
+        getSearchPath,
+        unsafeFromChar,
 ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
@@ -46,35 +45,35 @@ import Data.Word
 #endif
 
 class OsPathConv t where
-	toOsPath :: t -> OsPath
-	fromOsPath :: OsPath -> t
+        toOsPath :: t -> OsPath
+        fromOsPath :: OsPath -> t
 
 instance OsPathConv FilePath where
-	toOsPath = toOsPath . toRawFilePath
-	fromOsPath = fromRawFilePath . fromOsPath
+        toOsPath = toOsPath . toRawFilePath
+        fromOsPath = fromRawFilePath . fromOsPath
 
 #ifdef WITH_OSPATH
 instance OsPathConv RawFilePath where
 #if defined(mingw32_HOST_OS)
-	toOsPath = bytesToOsPath
-	fromOsPath = bytesFromOsPath
+        toOsPath = bytesToOsPath
+        fromOsPath = bytesFromOsPath
 #else
-	toOsPath = bytesToOsPath . S.toShort
-	fromOsPath = S.fromShort . bytesFromOsPath
+        toOsPath = bytesToOsPath . S.toShort
+        fromOsPath = S.fromShort . bytesFromOsPath
 #endif
 
 instance OsPathConv ShortByteString where
 #if defined(mingw32_HOST_OS)
-	toOsPath = bytesToOsPath . S.fromShort
-	fromOsPath = S.toShort . bytesFromOsPath
+        toOsPath = bytesToOsPath . S.fromShort
+        fromOsPath = S.toShort . bytesFromOsPath
 #else
-	toOsPath = bytesToOsPath
-	fromOsPath = bytesFromOsPath
+        toOsPath = bytesToOsPath
+        fromOsPath = bytesFromOsPath
 #endif
 
 instance OsPathConv L.ByteString where
-	toOsPath = toOsPath . L.toStrict
-	fromOsPath = L.fromStrict . fromOsPath
+        toOsPath = toOsPath . L.toStrict
+        fromOsPath = L.fromStrict . fromOsPath
 
 #if defined(mingw32_HOST_OS)
 -- On Windows, OsString contains a ShortByteString that is
@@ -116,16 +115,16 @@ type OsPath = RawFilePath
 type OsString = ByteString
 
 instance OsPathConv RawFilePath where
-	toOsPath = id
-	fromOsPath = id
+        toOsPath = id
+        fromOsPath = id
 
 instance OsPathConv ShortByteString where
-	toOsPath = S.fromShort
-	fromOsPath = S.toShort
+        toOsPath = S.fromShort
+        fromOsPath = S.toShort
 
 instance OsPathConv L.ByteString where
-	toOsPath = L.toStrict
-	fromOsPath = L.fromStrict
+        toOsPath = L.toStrict
+        fromOsPath = L.fromStrict
 
 unsafeFromChar :: Char -> Word8
 unsafeFromChar = fromIntegral . ord

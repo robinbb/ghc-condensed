@@ -37,10 +37,10 @@ algb xs ys
     algb1 (x:xs) ys'
       = algb1 xs (algb2 0 0 ys')
       where
-	algb2 _ _ [] = []
-	algb2 k0j1 k1j1 ((y,k0j):ys)
-	  = let kjcurr = if x == y then k0j1+1 else max k1j1 k0j
-	    in (y,kjcurr) : algb2 k0j kjcurr ys
+        algb2 _ _ [] = []
+        algb2 k0j1 k1j1 ((y,k0j):ys)
+          = let kjcurr = if x == y then k0j1+1 else max k1j1 k0j
+            in (y,kjcurr) : algb2 k0j kjcurr ys
 
 algc :: (Eq a) => Int -> Int -> [a] -> [a] -> [a] -> [a]
 algc _ _ _ []  = id

@@ -16,17 +16,17 @@ initial_gst :: Global_state
 
 initial_gst = ( -1 , [] , default_tag_tbl )
 
-set_print_depth	pd   ( _  , attL , tags ) = ( pd , attL , tags )
+set_print_depth pd   ( _  , attL , tags ) = ( pd , attL , tags )
 
-set_attributes	attL ( pd , _    , tags ) = ( pd , attL , tags )
+set_attributes  attL ( pd , _    , tags ) = ( pd , attL , tags )
 
 set_tag_table   tags ( pd , attL , _    ) = ( pd , attL , tags )
 
-get_print_depth	( pd , _   , _    ) = pd
+get_print_depth ( pd , _   , _    ) = pd
 
-get_attributes	( _ , attL , _    ) = attL
+get_attributes  ( _ , attL , _    ) = attL
 
-get_tag_table	( _ , _    , tags ) = tags
+get_tag_table   ( _ , _    , tags ) = tags
 
 --different :: Global_state -> Global_state -> Bool
 

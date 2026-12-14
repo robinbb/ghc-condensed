@@ -7,17 +7,17 @@
  -}
 
 module Annex.LockPool.PosixOrPid (
-	LockFile,
-	LockHandle,
-	lockShared,
-	lockExclusive,
-	tryLockShared,
-	tryLockExclusive,
-	dropLock,
-	checkLocked,
-	LockStatus(..),
-	getLockStatus,
-	checkSaneLock,
+        LockFile,
+        LockHandle,
+        lockShared,
+        lockExclusive,
+        tryLockShared,
+        tryLockExclusive,
+        dropLock,
+        checkLocked,
+        LockStatus(..),
+        getLockStatus,
+        checkSaneLock,
 ) where
 
 import Data.Bool (Bool)
@@ -55,39 +55,39 @@ tryLockExclusive m f = tryPidLock m f LockExclusive $ Posix.tryLockExclusive m f
 checkLocked :: LockFile -> Annex (Maybe Bool)
 checkLocked f = Posix.checkLocked f `pidLockCheck` checkpid
   where
-	checkpid pidlock = Pid.checkLocked pidlock >>= \case
-		-- Only return true when the posix lock file exists.
-		Just _ -> Posix.checkLocked f
-		Nothing -> return Nothing
+        checkpid pidlock = Pid.checkLocked pidlock >>= \case
+                -- Only return true when the posix lock file exists.
+                Just _ -> Posix.checkLocked f
+                Nothing -> return Nothing
 
 getLockStatus :: LockFile -> Annex LockStatus
 getLockStatus f = Posix.getLockStatus f
-	`pidLockCheck` Pid.getLockStatus
+        `pidLockCheck` Pid.getLockStatus
 
 checkSaneLock :: LockFile -> LockHandle -> Annex Bool
 checkSaneLock f h = H.checkSaneLock f h
-	`pidLockCheck` flip Pid.checkSaneLock h
+        `pidLockCheck` flip Pid.checkSaneLock h
 
 pidLockCheck :: IO a -> (LockFile -> IO a) -> Annex a
 pidLockCheck posixcheck pidcheck = debugLocks $
-	liftIO . maybe posixcheck pidcheck =<< pidLockFile
+        liftIO . maybe posixcheck pidcheck =<< pidLockFile
 
 pidLock :: Maybe ModeSetter -> LockFile -> LockMode -> IO LockHandle -> Annex LockHandle
 pidLock m f lockmode posixlock = debugLocks $ go =<< pidLockFile
   where
-	go Nothing = liftIO posixlock
-	go (Just pidlock) = do
-		timeout <- annexPidLockTimeout <$> Annex.getGitConfig
-		liftIO $ dummyPosixLock m f
-		Pid.waitLock f lockmode timeout pidlock (warning . UnquotedString)
+        go Nothing = liftIO posixlock
+        go (Just pidlock) = do
+                timeout <- annexPidLockTimeout <$> Annex.getGitConfig
+                liftIO $ dummyPosixLock m f
+                Pid.waitLock f lockmode timeout pidlock (warning . UnquotedString)
 
 tryPidLock :: Maybe ModeSetter -> LockFile -> LockMode -> IO (Maybe LockHandle) -> Annex (Maybe LockHandle)
 tryPidLock m f lockmode posixlock = debugLocks $ liftIO . go =<< pidLockFile
   where
-	go Nothing = posixlock
-	go (Just pidlock) = do
-		dummyPosixLock m f
-		Pid.tryLock f lockmode pidlock
+        go Nothing = posixlock
+        go (Just pidlock) = do
+                dummyPosixLock m f
+                Pid.tryLock f lockmode pidlock
 
 -- The posix lock file is created even when using pid locks, in order to
 -- avoid complicating any code that might expect to be able to see that

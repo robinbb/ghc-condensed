@@ -16,16 +16,16 @@ import Utility.Url
 import Utility.Process (Pid)
 
 data CleanupAction
-	= RemoteCleanup UUID
-	| StopHook UUID
-	| FsckCleanup
-	| SshCachingCleanup
-	| AdjustedBranchUpdate
-	| TorrentCleanup URLString
-	| OtherTmpCleanup
-	| RestagePointerFiles
-	deriving (Eq, Ord)
+        = RemoteCleanup UUID
+        | StopHook UUID
+        | FsckCleanup
+        | SshCachingCleanup
+        | AdjustedBranchUpdate
+        | TorrentCleanup URLString
+        | OtherTmpCleanup
+        | RestagePointerFiles
+        deriving (Eq, Ord)
 
 data SignalAction
-	= PropagateSignalProcessGroup Pid
-	deriving (Eq, Ord)
+        = PropagateSignalProcessGroup Pid
+        deriving (Eq, Ord)

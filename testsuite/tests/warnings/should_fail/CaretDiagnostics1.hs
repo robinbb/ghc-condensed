@@ -28,7 +28,7 @@ fóo :: Int
 fóo = ()
 
 tabby :: Int
-tabby =  	()
+tabby =         ()
 
 tabby2 :: Int
-tabby2 =		()
+tabby2 =                ()

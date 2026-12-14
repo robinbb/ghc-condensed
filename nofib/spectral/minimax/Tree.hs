@@ -23,5 +23,5 @@ prune :: Int -> (Tree a) -> (Tree a)
 prune 0 (Branch a _) = Branch a []
 --should be:prune (n+1) (Branch a l) = Branch a (map (prune n) l)
 prune n (Branch a l) | n < 0     = error "Tree.prune: < 0"
-		     | otherwise = Branch a (map (prune (n-1)) l)
+                     | otherwise = Branch a (map (prune (n-1)) l)
 

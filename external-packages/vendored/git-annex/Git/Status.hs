@@ -18,17 +18,17 @@ import Git.Command
 import Git.FilePath
 
 data Status
-	= Modified TopFilePath
-	| Deleted TopFilePath
-	| Added TopFilePath
-	| Renamed TopFilePath TopFilePath
-	| TypeChanged TopFilePath
-	| Untracked TopFilePath
+        = Modified TopFilePath
+        | Deleted TopFilePath
+        | Added TopFilePath
+        | Renamed TopFilePath TopFilePath
+        | TypeChanged TopFilePath
+        | Untracked TopFilePath
 
 data StagedUnstaged a = StagedUnstaged
-	{ staged :: Maybe a
-	, unstaged :: Maybe a
-	}
+        { staged :: Maybe a
+        , unstaged :: Maybe a
+        }
 
 statusChar :: Status -> Char
 statusChar (Modified _) = 'M'
@@ -49,36 +49,36 @@ statusFile (Untracked f) = f
 parseStatusZ :: [String] -> [StagedUnstaged Status]
 parseStatusZ = go []
   where
-	go c [] = reverse c
-	go c (x:xs) = case x of
-		(sstaged:sunstaged:' ':f) -> 
-			case (cparse sstaged f xs, cparse sunstaged f xs) of
-				((vstaged, xs1), (vunstaged, xs2)) ->
-					let v = StagedUnstaged
-						{ staged = vstaged
-						, unstaged = vunstaged
-						}
-					    xs' = fromMaybe xs (xs1 <|> xs2)
-					in go (v : c) xs'
-		_ -> go c xs
+        go c [] = reverse c
+        go c (x:xs) = case x of
+                (sstaged:sunstaged:' ':f) -> 
+                        case (cparse sstaged f xs, cparse sunstaged f xs) of
+                                ((vstaged, xs1), (vunstaged, xs2)) ->
+                                        let v = StagedUnstaged
+                                                { staged = vstaged
+                                                , unstaged = vunstaged
+                                                }
+                                            xs' = fromMaybe xs (xs1 <|> xs2)
+                                        in go (v : c) xs'
+                _ -> go c xs
 
-	cparse 'M' f _ = (Just (Modified (asTopFilePath (toOsPath f))), Nothing)
-	cparse 'A' f _ = (Just (Added (asTopFilePath (toOsPath f))), Nothing)
-	cparse 'D' f _ = (Just (Deleted (asTopFilePath (toOsPath f))), Nothing)
-	cparse 'T' f _ = (Just (TypeChanged (asTopFilePath (toOsPath f))), Nothing)
-	cparse '?' f _ = (Just (Untracked (asTopFilePath (toOsPath f))), Nothing)
-	cparse 'R' f (oldf:xs) =
-		(Just (Renamed (asTopFilePath (toOsPath oldf)) (asTopFilePath (toOsPath f))), Just xs)
-	cparse _ _ _ = (Nothing, Nothing)
+        cparse 'M' f _ = (Just (Modified (asTopFilePath (toOsPath f))), Nothing)
+        cparse 'A' f _ = (Just (Added (asTopFilePath (toOsPath f))), Nothing)
+        cparse 'D' f _ = (Just (Deleted (asTopFilePath (toOsPath f))), Nothing)
+        cparse 'T' f _ = (Just (TypeChanged (asTopFilePath (toOsPath f))), Nothing)
+        cparse '?' f _ = (Just (Untracked (asTopFilePath (toOsPath f))), Nothing)
+        cparse 'R' f (oldf:xs) =
+                (Just (Renamed (asTopFilePath (toOsPath oldf)) (asTopFilePath (toOsPath f))), Just xs)
+        cparse _ _ _ = (Nothing, Nothing)
 
 getStatus :: [CommandParam] -> [FilePath] -> Repo -> IO ([StagedUnstaged Status], IO Bool)
 getStatus ps fs r = do
-	(ls, cleanup) <- pipeNullSplit ps' r
-	return (parseStatusZ (map decodeBL ls), cleanup)
+        (ls, cleanup) <- pipeNullSplit ps' r
+        return (parseStatusZ (map decodeBL ls), cleanup)
   where
-	ps' = concat
-		[ [Param "status"]
-		, ps
-		, [ Param "-uall" , Param "-z"]
-		, map File fs
-		]
+        ps' = concat
+                [ [Param "status"]
+                , ps
+                , [ Param "-uall" , Param "-z"]
+                , map File fs
+                ]

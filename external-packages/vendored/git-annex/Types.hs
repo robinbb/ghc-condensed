@@ -6,16 +6,16 @@
  -}
 
 module Types (
-	Annex,
-	Backend,
-	Key,
-	AssociatedFile(..),
-	UUID(..),
-	GitConfig(..),
-	RemoteGitConfig(..),
-	Remote,
-	RemoteType,
-	VerifyConfig,
+        Annex,
+        Backend,
+        Key,
+        AssociatedFile(..),
+        UUID(..),
+        GitConfig(..),
+        RemoteGitConfig(..),
+        Remote,
+        RemoteType,
+        VerifyConfig,
 ) where
 
 import Annex

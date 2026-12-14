@@ -5,13 +5,12 @@
  - License: BSD-2-clause
  -}
 
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.Split (
-	split,
-	splitc,
-	replace,
-	dropFromEnd,
+        split,
+        splitc,
+        replace,
+        dropFromEnd,
 ) where
 
 import Data.List (break, drop, zipWith)
@@ -32,8 +31,8 @@ split = splitOn
 -- split on a list of length 1, while producing identical results. -}
 splitc :: Eq c => c -> [c] -> [[c]]
 splitc c s = case break (== c) s of
-	(i, _c:rest) -> i : splitc c rest
-	(i, []) -> i : []
+        (i, _c:rest) -> i : splitc c rest
+        (i, []) -> i : []
 
 -- | same as Data.List.Utils.replace
 replace :: Eq a => [a] -> [a] -> [a] -> [a] 

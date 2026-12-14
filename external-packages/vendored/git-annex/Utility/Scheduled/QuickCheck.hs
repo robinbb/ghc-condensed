@@ -21,36 +21,36 @@ import Utility.Scheduled
 import Utility.QuickCheck
 
 instance Arbitrary Schedule where
-	arbitrary = Schedule <$> arbitrary <*> arbitrary
+        arbitrary = Schedule <$> arbitrary <*> arbitrary
 
 instance Arbitrary ScheduledTime where
-	arbitrary = oneof
-		[ pure AnyTime
-		, SpecificTime 
-			<$> choose (0, 23)
-			<*> choose (1, 59)
-		]
+        arbitrary = oneof
+                [ pure AnyTime
+                , SpecificTime 
+                        <$> choose (0, 23)
+                        <*> choose (1, 59)
+                ]
 
 instance Arbitrary Recurrence where
-	arbitrary = oneof
-		[ pure Daily
-		, Weekly <$> arbday
-		, Monthly <$> arbday
-		, Yearly <$> arbday
-		, Divisible
-			<$> positive arbitrary
-			<*> oneof -- no nested Divisibles
-				[ pure Daily
-				, Weekly <$> arbday
-				, Monthly <$> arbday
-				, Yearly <$> arbday
-				]
-		]
-	  where
-		arbday = oneof
-			[ Just <$> nonNegative arbitrary
-			, pure Nothing
-			]
+        arbitrary = oneof
+                [ pure Daily
+                , Weekly <$> arbday
+                , Monthly <$> arbday
+                , Yearly <$> arbday
+                , Divisible
+                        <$> positive arbitrary
+                        <*> oneof -- no nested Divisibles
+                                [ pure Daily
+                                , Weekly <$> arbday
+                                , Monthly <$> arbday
+                                , Yearly <$> arbday
+                                ]
+                ]
+          where
+                arbday = oneof
+                        [ Just <$> nonNegative arbitrary
+                        , pure Nothing
+                        ]
 
 prop_schedule_roundtrips :: Schedule -> Bool
 prop_schedule_roundtrips s = toSchedule (fromSchedule s) == Just s

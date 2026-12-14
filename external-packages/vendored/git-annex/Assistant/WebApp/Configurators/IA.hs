@@ -46,11 +46,11 @@ iaConfigurator :: Widget -> Handler Html
 iaConfigurator = page "Add an Internet Archive repository" (Just Configuration)
 
 data IAInput = IAInput
-	{ accessKeyID :: Text
-	, secretAccessKey :: Text
-	, mediaType :: MediaType
-	, itemName :: Text
-	}
+        { accessKeyID :: Text
+        , secretAccessKey :: Text
+        , mediaType :: MediaType
+        , itemName :: Text
+        }
 
 extractCreds :: IAInput -> AWS.AWSCreds
 extractCreds i = AWS.AWSCreds (accessKeyID i) (secretAccessKey i)
@@ -62,7 +62,7 @@ extractCreds i = AWS.AWSCreds (accessKeyID i) (secretAccessKey i)
  - is the closest match.
  -}
 data MediaType = MediaImages | MediaAudio | MediaVideo | MediaText | MediaSoftware | MediaOmitted
-	deriving (Eq, Ord, Enum, Bounded)
+        deriving (Eq, Ord, Enum, Bounded)
 
 {- Format a MediaType for entry into the IA metadata -}
 formatMediaType :: MediaType -> String
@@ -93,13 +93,13 @@ showMediaType MediaOmitted = "other"
 
 iaInputAForm :: Maybe CredPair -> MkAForm IAInput
 iaInputAForm defcreds = IAInput
-	<$> accessKeyIDFieldWithHelp (T.pack . fst <$> defcreds)
-	<*> AWS.secretAccessKeyField (T.pack . snd <$> defcreds)
-	<*> areq (selectFieldList mediatypes) (bfs "Media Type") (Just MediaOmitted)
-	<*> areq (textField `withExpandableNote` ("Help", itemNameHelp)) (bfs "Item Name") Nothing
+        <$> accessKeyIDFieldWithHelp (T.pack . fst <$> defcreds)
+        <*> AWS.secretAccessKeyField (T.pack . snd <$> defcreds)
+        <*> areq (selectFieldList mediatypes) (bfs "Media Type") (Just MediaOmitted)
+        <*> areq (textField `withExpandableNote` ("Help", itemNameHelp)) (bfs "Item Name") Nothing
   where
-	mediatypes :: [(Text, MediaType)]
-	mediatypes = map (\t -> (T.pack $ showMediaType t, t)) [minBound..]
+        mediatypes :: [(Text, MediaType)]
+        mediatypes = map (\t -> (T.pack $ showMediaType t, t)) [minBound..]
 
 itemNameHelp :: Widget
 itemNameHelp = [whamlet|
@@ -113,17 +113,17 @@ itemNameHelp = [whamlet|
 
 iaCredsAForm :: Maybe CredPair -> MkAForm AWS.AWSCreds
 iaCredsAForm defcreds = AWS.AWSCreds
-	<$> accessKeyIDFieldWithHelp (T.pack . fst <$> defcreds)
-	<*> AWS.secretAccessKeyField (T.pack . snd <$> defcreds)
+        <$> accessKeyIDFieldWithHelp (T.pack . fst <$> defcreds)
+        <*> AWS.secretAccessKeyField (T.pack . snd <$> defcreds)
 
 previouslyUsedIACreds :: Annex (Maybe CredPair)
 previouslyUsedIACreds = previouslyUsedCredPair AWS.creds S3.remote $
-	S3.configIA . Remote.config
+        S3.configIA . Remote.config
 
 accessKeyIDFieldWithHelp :: Maybe Text -> MkAForm Text
 accessKeyIDFieldWithHelp = AWS.accessKeyIDField help
   where
-	help = [whamlet|
+        help = [whamlet|
 <a href="http://archive.org/account/s3.php">
   Get Internet Archive access keys
 |]
@@ -133,29 +133,29 @@ getAddIAR = postAddIAR
 
 postAddIAR :: Handler Html
 postAddIAR = iaConfigurator $ do
-	defcreds <- liftAnnex previouslyUsedIACreds
-	((result, form), enctype) <- liftH $
-		runFormPostNoToken $ renderBootstrap3 bootstrapFormLayout $ iaInputAForm defcreds
-	case result of
-		FormSuccess input -> liftH $ do
-			let name = escapeBucket $ T.unpack $ itemName input
-			let wrap (k, v) = (Proposed k, Proposed v)
-			let c = map wrap $ catMaybes
-				[ Just ("type", "S3")
-				, Just ("host", S3.iaHost)
-				, Just ("bucket", escapeHeader name)
-				, Just ("x-archive-meta-title", escapeHeader $ T.unpack $ itemName input)
-				, if mediaType input == MediaOmitted
-					then Nothing
-					else Just ("x-archive-mediatype", formatMediaType $ mediaType input)
-				, (,) <$> pure "x-archive-meta-collection" <*> collectionMediaType (mediaType input)
-				-- Make item show up ASAP.
-				, Just ("x-archive-interactive-priority", "1")
-				, Just ("preferreddir", name)
-				]
-			AWS.makeAWSRemote initSpecialRemote S3.remote PublicGroup (extractCreds input) name $
-				M.fromList $ configureEncryption NoEncryption : c
-		_ -> $(widgetFile "configurators/addia")
+        defcreds <- liftAnnex previouslyUsedIACreds
+        ((result, form), enctype) <- liftH $
+                runFormPostNoToken $ renderBootstrap3 bootstrapFormLayout $ iaInputAForm defcreds
+        case result of
+                FormSuccess input -> liftH $ do
+                        let name = escapeBucket $ T.unpack $ itemName input
+                        let wrap (k, v) = (Proposed k, Proposed v)
+                        let c = map wrap $ catMaybes
+                                [ Just ("type", "S3")
+                                , Just ("host", S3.iaHost)
+                                , Just ("bucket", escapeHeader name)
+                                , Just ("x-archive-meta-title", escapeHeader $ T.unpack $ itemName input)
+                                , if mediaType input == MediaOmitted
+                                        then Nothing
+                                        else Just ("x-archive-mediatype", formatMediaType $ mediaType input)
+                                , (,) <$> pure "x-archive-meta-collection" <*> collectionMediaType (mediaType input)
+                                -- Make item show up ASAP.
+                                , Just ("x-archive-interactive-priority", "1")
+                                , Just ("preferreddir", name)
+                                ]
+                        AWS.makeAWSRemote initSpecialRemote S3.remote PublicGroup (extractCreds input) name $
+                                M.fromList $ configureEncryption NoEncryption : c
+                _ -> $(widgetFile "configurators/addia")
 
 getEnableIAR :: UUID -> Handler Html
 getEnableIAR = postEnableIAR
@@ -165,19 +165,19 @@ postEnableIAR = iaConfigurator . enableIARemote
 
 enableIARemote :: UUID -> Widget
 enableIARemote uuid = do
-	defcreds <- liftAnnex previouslyUsedIACreds
-	((result, form), enctype) <- liftH $
-		runFormPostNoToken $ renderBootstrap3 bootstrapFormLayout $ iaCredsAForm defcreds
-	case result of
-		FormSuccess creds -> liftH $ do
-			m <- liftAnnex remoteConfigMap
-			let name = fromJust $ lookupName $
-				fromJust $ M.lookup uuid m
-			AWS.makeAWSRemote enableSpecialRemote S3.remote PublicGroup creds name M.empty
-		_ -> do
-			description <- liftAnnex $
-				T.pack <$> Remote.prettyUUID uuid
-			$(widgetFile "configurators/enableia")
+        defcreds <- liftAnnex previouslyUsedIACreds
+        ((result, form), enctype) <- liftH $
+                runFormPostNoToken $ renderBootstrap3 bootstrapFormLayout $ iaCredsAForm defcreds
+        case result of
+                FormSuccess creds -> liftH $ do
+                        m <- liftAnnex remoteConfigMap
+                        let name = fromJust $ lookupName $
+                                fromJust $ M.lookup uuid m
+                        AWS.makeAWSRemote enableSpecialRemote S3.remote PublicGroup creds name M.empty
+                _ -> do
+                        description <- liftAnnex $
+                                T.pack <$> Remote.prettyUUID uuid
+                        $(widgetFile "configurators/enableia")
 
 {- Convert a description into a bucket item name, which will also be
  - used as the repository name, and the preferreddir.
@@ -191,9 +191,9 @@ escapeHeader = escapeURIString (\c -> isUnescapedInURI c && c /= ' ')
 
 getRepoInfo :: RemoteConfig -> Widget
 getRepoInfo c = do
-	uo <- liftAnnex $ Url.getUrlOptions Nothing
-	urlexists <- liftAnnex $ catchDefaultIO False $ Url.exists url uo
-	[whamlet|
+        uo <- liftAnnex $ Url.getUrlOptions Nothing
+        urlexists <- liftAnnex $ catchDefaultIO False $ Url.exists url uo
+        [whamlet|
 <a href="#{url}">
   Internet Archive item
 $if (not urlexists)
@@ -202,5 +202,5 @@ $if (not urlexists)
     have been uploaded, and the Internet Archive has processed them.
 |]
   where
-	bucket = maybe "" fromProposedAccepted $ M.lookup (Accepted "bucket") c
-	url = S3.iaItemUrl bucket
+        bucket = maybe "" fromProposedAccepted $ M.lookup (Accepted "bucket") c
+        url = S3.iaItemUrl bucket

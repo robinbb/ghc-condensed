@@ -38,54 +38,54 @@ data Lisplist = Nil | Atom Token | Cons (Lisplist, Lisplist) deriving (Eq,Show{-
 
 mkLisplist :: [Token] -> Lisplist
 mkLisplist ("(":t) = if r /= [] then Nil else l
-		     where (r, l) = sublist t
+                     where (r, l) = sublist t
 mkLisplist _       = Nil
 
 sublist :: [Token] -> ([Token], Lisplist)
 sublist []      = ([], Nil)
 sublist ("(":t) = (r2, Cons (l1, l2))
-		  where (r1, l1) = sublist t
-		        (r2, l2) = sublist r1
+                  where (r1, l1) = sublist t
+                        (r2, l2) = sublist r1
 sublist (")":t) = (t, Nil)
 sublist (h:t)   = (r, Cons (Atom h, l))
-		  where (r, l) = sublist t
+                  where (r, l) = sublist t
 
 strToToken :: String -> [Token]
 strToToken "" = []
 strToToken s  = a : strToToken b
-		where (a, b) = getToken s
+                where (a, b) = getToken s
 
 getToken :: String -> (Token, String)
 getToken ""                           = ([], "")
 getToken (h:t) | h == ' '             = getToken t
-	       | h == '(' || h == ')' = ([h], t)
-	       | otherwise            = (h:a, b)
-		 where (a, b) = restOfToken t
+               | h == '(' || h == ')' = ([h], t)
+               | otherwise            = (h:a, b)
+                 where (a, b) = restOfToken t
 
 restOfToken :: String -> (Token, String)
 restOfToken ""                                       = ([], "")
 restOfToken (h:t) | h == '(' || h == ')' || h == ' ' = ([], h:t)
-		  | otherwise                        = (h:a, b)
-		    where (a, b) = restOfToken t
+                  | otherwise                        = (h:a, b)
+                    where (a, b) = restOfToken t
 
 tv :: Lisplist -> Token
 tv (Atom x) = x
-tv _ 	    = error "Not an atom"
+tv _        = error "Not an atom"
 
 
 -- These functions provide simple Lisplist operations
 
 atom :: Lisplist -> Bool
 atom (Atom _) = True
-atom _ 	      = False
+atom _        = False
 
 car :: Lisplist -> Lisplist
 car (Cons (x, _)) = x
-car _ 	    	  = Nil
+car _             = Nil
 
 cdr :: Lisplist -> Lisplist
 cdr (Cons (_, y)) = y
-cdr _ 	    	  = Nil
+cdr _             = Nil
 
 cadr :: Lisplist -> Lisplist
 cadr = car . cdr
@@ -99,9 +99,9 @@ cadddr = car . cdr . cdr . cdr
 assoc :: (Lisplist, Lisplist) -> Lisplist
 assoc (term, Cons (x, y)) = case x of
     Cons (head@(Atom _), _) | term == head -> x
-    	    	    	    	 | otherwise -> assoc (term, y)
+                                 | otherwise -> assoc (term, y)
     _ -> Nil
-assoc (_, _) 	    	  = Nil
+assoc (_, _)              = Nil
 
 {-
   These functions provide more complex operations based on a Lisp-like

@@ -18,14 +18,14 @@ import Types.Command
 import Git.Types
 
 data TestOptions = TestOptions
-	{ tastyOptionSet :: OptionSet
-	, keepFailuresOption :: Bool
-	, fakeSsh :: Bool
-	, concurrentJobs :: Maybe Concurrency
-	, testGitConfig :: [(ConfigKey, ConfigValue)]
-	, testDebug :: Bool
-	, tapOutput :: Bool
-	, internalData :: CmdParams
-	}
+        { tastyOptionSet :: OptionSet
+        , keepFailuresOption :: Bool
+        , fakeSsh :: Bool
+        , concurrentJobs :: Maybe Concurrency
+        , testGitConfig :: [(ConfigKey, ConfigValue)]
+        , testDebug :: Bool
+        , tapOutput :: Bool
+        , internalData :: CmdParams
+        }
 
 type TestRunner = TestOptions -> IO ()

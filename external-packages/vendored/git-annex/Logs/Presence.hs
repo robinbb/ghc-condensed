@@ -12,15 +12,15 @@
  -}
 
 module Logs.Presence (
-	module X,
-	addLog,
-	addLog',
-	maybeAddLog,
-	readLog,
-	presentLogInfo,
-	notPresentLogInfo,
-	historicalLogInfo,
-	parseLogInfo,
+        module X,
+        addLog,
+        addLog',
+        maybeAddLog,
+        readLog,
+        presentLogInfo,
+        notPresentLogInfo,
+        historicalLogInfo,
+        parseLogInfo,
 ) where
 
 import Data.Bool (Bool)
@@ -38,17 +38,17 @@ import qualified Data.ByteString.Lazy as L
 {- Adds to the log, removing any LogLines that are obsoleted. -}
 addLog :: Annex.Branch.RegardingUUID -> OsPath -> LogStatus -> LogInfo -> Annex ()
 addLog ru file logstatus loginfo = 
-	addLog' ru file logstatus loginfo =<< currentVectorClock
+        addLog' ru file logstatus loginfo =<< currentVectorClock
 
 addLog' :: Annex.Branch.RegardingUUID -> OsPath -> LogStatus -> LogInfo -> CandidateVectorClock -> Annex ()
 addLog' ru file logstatus loginfo c = 
-	Annex.Branch.changeOrAppend ru file $ \b ->
-		let old = parseLog b
-		    line = genLine logstatus loginfo c old
-		in if isNewInfo line old
-			then Annex.Branch.Append $ buildLog [line]
-			else Annex.Branch.Change $ buildLog $
-				compactLog (line : old)
+        Annex.Branch.changeOrAppend ru file $ \b ->
+                let old = parseLog b
+                    line = genLine logstatus loginfo c old
+                in if isNewInfo line old
+                        then Annex.Branch.Append $ buildLog [line]
+                        else Annex.Branch.Change $ buildLog $
+                                compactLog (line : old)
 
 {- When a LogLine already exists with the same status and info, but an
  - older timestamp, that LogLine is preserved, rather than updating the log
@@ -59,20 +59,20 @@ addLog' ru file logstatus loginfo c =
  -}
 maybeAddLog :: Annex.Branch.RegardingUUID -> OsPath -> LogStatus -> LogInfo -> Annex () -> Annex Bool
 maybeAddLog ru file logstatus loginfo onchange = do
-	c <- currentVectorClock
-	let f = \b ->
-		let old = parseLog b
-		    line = genLine logstatus loginfo c old
-		in do
-			m <- insertNewStatus line $ logMap old
-			return $ buildLog $ mapLog m
-	Annex.Branch.maybeChange ru file f onchange
+        c <- currentVectorClock
+        let f = \b ->
+                let old = parseLog b
+                    line = genLine logstatus loginfo c old
+                in do
+                        m <- insertNewStatus line $ logMap old
+                        return $ buildLog $ mapLog m
+        Annex.Branch.maybeChange ru file f onchange
 
 genLine :: LogStatus -> LogInfo -> CandidateVectorClock -> [LogLine] -> LogLine
 genLine logstatus loginfo c old = LogLine c' logstatus loginfo
   where
-	oldcs = map date (filter (\l -> info l == loginfo) old)
-	c' = advanceVectorClock c oldcs
+        oldcs = map date (filter (\l -> info l == loginfo) old)
+        c' = advanceVectorClock c oldcs
 
 {- Reads a log file.
  - Note that the LogLines returned may be in any order. -}
@@ -94,7 +94,7 @@ notPresentLogInfo file = map info . filterNotPresent <$> readLog file
  -}
 historicalLogInfo :: RefDate -> OsPath -> Annex [LogInfo]
 historicalLogInfo refdate file = parseLogInfo
-	<$> Annex.Branch.getHistorical refdate file
+        <$> Annex.Branch.getHistorical refdate file
 
 parseLogInfo :: L.ByteString -> [LogInfo]
 parseLogInfo = map info . filterPresent . parseLog

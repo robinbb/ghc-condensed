@@ -81,7 +81,7 @@ grid m n segments a b c
  = [tup2
    (a `vec_add` (scale_vec2 b x0 m) `vec_add` (scale_vec2 c y0 n))
    (a `vec_add` (scale_vec2 b x1 m) `vec_add` (scale_vec2 c y1 n))
-	| (x0, y0, x1, y1) <- segments]
+        | (x0, y0, x1, y1) <- segments]
 
 rot p a b c = p (a `vec_add` b) c ((0, 0) `vec_sub` b)
 
@@ -123,7 +123,7 @@ nonet p1 p2 p3 p4 p5 p6 p7 p8 p9
    (above 1 1 (beside 1 2 p4 (beside 1 1 p5 p6))
     (beside 1 2 p7 (beside 1 1 p8 p9)))
 corner = nonet corner2 side2 side2 (rot side2) u (rot t) (rot side2) (rot t)
-	 (rot q)
+         (rot q)
 squarelimit = cycle' corner
 
 -- sof: to make it easier to compare outputs, format the vector pairs on sep. lines
@@ -132,11 +132,11 @@ fmt (x:xs) = (showString "[\n" . showsPrec 0 x . showl xs) ""
   where
     showl []     s = showChar ']' s
     showl (x:xs) s = (showString ",\n" . showsPrec 0 x . showl xs) s
-	-- SLPJ Nov 99.
-	-- This showl function used to be curried, but that makes it really
-	-- hard for GHC to do a good job.  Alas, pre 4.05 versions of GHC had a
-	-- bug that made showl look good.  So I've "optimised" it by hand
-	-- to avoid bizarre comparison numbers
+        -- SLPJ Nov 99.
+        -- This showl function used to be curried, but that makes it really
+        -- hard for GHC to do a good job.  Alas, pre 4.05 versions of GHC had a
+        -- bug that made showl look good.  So I've "optimised" it by hand
+        -- to avoid bizarre comparison numbers
 
 main = do
   (n:_) <- getArgs

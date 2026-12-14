@@ -26,45 +26,45 @@ import Data.Ord
  - it's used. -}
 remotesChanged :: Annex ()
 remotesChanged = do
-	newg <- inRepo Git.Config.reRead
-	Annex.changeState $ \s -> s 
-		{ Annex.remotes = []
-		, Annex.gitremotes = Nothing
-		, Annex.repo = newg
-		}
+        newg <- inRepo Git.Config.reRead
+        Annex.changeState $ \s -> s 
+                { Annex.remotes = []
+                , Annex.gitremotes = Nothing
+                , Annex.repo = newg
+                }
 
 {- Whether to include remotes that have annex-ignore set. -}
 newtype IncludeIgnored = IncludeIgnored Bool
 
 keyPossibilities'
-	:: IncludeIgnored
-	-> Key
-	-> [UUID]
-	-- ^ uuids of remotes that are recorded to have the key
-	-> [Remote]
-	-- ^ all remotes
-	-> Annex [Remote]
+        :: IncludeIgnored
+        -> Key
+        -> [UUID]
+        -- ^ uuids of remotes that are recorded to have the key
+        -> [Remote]
+        -- ^ all remotes
+        -> Annex [Remote]
 keyPossibilities' ii _key remotelocations rs = do
-	u <- getUUID
-	let locations = filter (/= u) remotelocations
-	let speclocations = map uuid
-		$ filter (remoteAnnexSpeculatePresent . gitconfig) rs
-	-- there are unlikely to be many speclocations, so building a Set
-	-- is not worth the expense
-	let locations' = speclocations ++ filter (`notElem` speclocations) locations
-	fst <$> remoteLocations' ii locations' [] rs
+        u <- getUUID
+        let locations = filter (/= u) remotelocations
+        let speclocations = map uuid
+                $ filter (remoteAnnexSpeculatePresent . gitconfig) rs
+        -- there are unlikely to be many speclocations, so building a Set
+        -- is not worth the expense
+        let locations' = speclocations ++ filter (`notElem` speclocations) locations
+        fst <$> remoteLocations' ii locations' [] rs
 
 remoteLocations' :: IncludeIgnored -> [UUID] -> [UUID] -> [Remote] -> Annex ([Remote], [UUID])
 remoteLocations' (IncludeIgnored ii) locations trusted rs = do
-	let validtrustedlocations = nub locations `intersect` trusted
+        let validtrustedlocations = nub locations `intersect` trusted
 
-	-- remotes that match uuids that have the key
-	allremotes <- if not ii
-		then filterM (not <$$> liftIO . getDynamicConfig . remoteAnnexIgnore . gitconfig) rs
-		else return rs
-	let validremotes = remotesWithUUID allremotes locations
+        -- remotes that match uuids that have the key
+        allremotes <- if not ii
+                then filterM (not <$$> liftIO . getDynamicConfig . remoteAnnexIgnore . gitconfig) rs
+                else return rs
+        let validremotes = remotesWithUUID allremotes locations
 
-	return (sortBy (comparing cost) validremotes, validtrustedlocations)
+        return (sortBy (comparing cost) validremotes, validtrustedlocations)
 
 {- Filters a list of remotes to ones that have the listed uuids. -}
 remotesWithUUID :: [Remote] -> [UUID] -> [Remote]

@@ -27,44 +27,44 @@ import Data.Time.Clock.POSIX
 
 -- A change made to a file.
 data LoggedFileChange t = LoggedFileChange
-	{ changetime :: POSIXTime
-	, changed :: t
-	, changedfile :: OsPath
-	, oldref :: Ref
-	, newref :: Ref
-	}
-	deriving (Show)
+        { changetime :: POSIXTime
+        , changed :: t
+        , changedfile :: OsPath
+        , oldref :: Ref
+        , newref :: Ref
+        }
+        deriving (Show)
 
 -- Get the git log of changes to files. 
 -- 
 -- Note that the returned cleanup action should only be
 -- run after processing the returned list.
 getGitLog
-	:: Ref
-	-> Maybe Ref
-	-> [FilePath]
-	-> [CommandParam]
-	-> (Sha -> OsPath -> Maybe t)
-	-> Repo
-	-> IO ([LoggedFileChange t], IO Bool)
+        :: Ref
+        -> Maybe Ref
+        -> [FilePath]
+        -> [CommandParam]
+        -> (Sha -> OsPath -> Maybe t)
+        -> Repo
+        -> IO ([LoggedFileChange t], IO Bool)
 getGitLog ref stopref fs os selector repo = do
-	(ls, cleanup) <- pipeNullSplit ps repo
-	return (parseGitRawLog selector (map decodeBL ls), cleanup)
+        (ls, cleanup) <- pipeNullSplit ps repo
+        return (parseGitRawLog selector (map decodeBL ls), cleanup)
   where
-	ps =
-		[ Param "log"
-		, Param "-z"
-		, Param ("--pretty=format:"++commitinfoFormat)
-		, Param "--raw"
-		, Param "--no-abbrev"
-		, Param "--no-renames"
-		] ++ os ++
-		[ case stopref of
-			Just stopref' -> Param $
-				fromRef stopref' <> ".." <> fromRef ref
-			Nothing -> Param (fromRef ref)
-		, Param "--"
-		] ++ map Param fs 
+        ps =
+                [ Param "log"
+                , Param "-z"
+                , Param ("--pretty=format:"++commitinfoFormat)
+                , Param "--raw"
+                , Param "--no-abbrev"
+                , Param "--no-renames"
+                ] ++ os ++
+                [ case stopref of
+                        Just stopref' -> Param $
+                                fromRef stopref' <> ".." <> fromRef ref
+                        Nothing -> Param (fromRef ref)
+                , Param "--"
+                ] ++ map Param fs 
 
 -- The commitinfo is the commit hash followed by its timestamp.
 commitinfoFormat :: String
@@ -88,39 +88,39 @@ commitinfoFormat = "%H %ct"
 parseGitRawLog :: (Ref -> OsPath -> Maybe t) -> [String] -> [LoggedFileChange t]
 parseGitRawLog selector = parse (deleteSha, epoch)
   where
-	epoch = toEnum 0 :: POSIXTime
-	parse old ([]:rest) = parse old rest
-	parse (oldcommitsha, oldts) (c1:c2:rest) = case mrc of
-		Just rc -> rc : parse (commitsha, ts) rest
-		Nothing -> parse (commitsha, ts) (c2:rest)
-	  where
-		(commitsha, ts, cl) = case separate (== '\n') c1 of
-			(cl', []) -> (oldcommitsha, oldts, cl')
-			(ci, cl') -> case words ci of
-				(css:tss:[]) -> (Ref (encodeBS css), parseTimeStamp tss, cl')
-				_ -> (oldcommitsha, oldts, cl')
-	  	mrc = do
-			(old, new) <- parseRawChangeLine cl
-			let c2' = toOsPath c2
-			v <- selector commitsha c2'
-			return $ LoggedFileChange
-				{ changetime = ts
-				, changed = v
-				, changedfile = c2'
-				, oldref = old
-				, newref = new
-				}
-	parse _ _ = []
+        epoch = toEnum 0 :: POSIXTime
+        parse old ([]:rest) = parse old rest
+        parse (oldcommitsha, oldts) (c1:c2:rest) = case mrc of
+                Just rc -> rc : parse (commitsha, ts) rest
+                Nothing -> parse (commitsha, ts) (c2:rest)
+          where
+                (commitsha, ts, cl) = case separate (== '\n') c1 of
+                        (cl', []) -> (oldcommitsha, oldts, cl')
+                        (ci, cl') -> case words ci of
+                                (css:tss:[]) -> (Ref (encodeBS css), parseTimeStamp tss, cl')
+                                _ -> (oldcommitsha, oldts, cl')
+                mrc = do
+                        (old, new) <- parseRawChangeLine cl
+                        let c2' = toOsPath c2
+                        v <- selector commitsha c2'
+                        return $ LoggedFileChange
+                                { changetime = ts
+                                , changed = v
+                                , changedfile = c2'
+                                , oldref = old
+                                , newref = new
+                                }
+        parse _ _ = []
 
 -- Parses something like ":100644 100644 oldsha newsha M"
 -- extracting the shas.
 parseRawChangeLine :: String -> Maybe (Git.Ref, Git.Ref)
 parseRawChangeLine = go . words
   where
-	go (_:_:oldsha:newsha:_) = 
-		Just (Git.Ref (encodeBS oldsha), Git.Ref (encodeBS newsha))
-	go _ = Nothing
+        go (_:_:oldsha:newsha:_) = 
+                Just (Git.Ref (encodeBS oldsha), Git.Ref (encodeBS newsha))
+        go _ = Nothing
 
 parseTimeStamp :: String -> POSIXTime
 parseTimeStamp = utcTimeToPOSIXSeconds . fromMaybe (giveup "bad timestamp") .
-	parseTimeM True defaultTimeLocale "%s"
+        parseTimeM True defaultTimeLocale "%s"

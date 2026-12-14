@@ -47,4 +47,4 @@ renumberStates ((start,final),DFA detm) =
     subst st =
       case OM.lookup st newstate of
         Just s -> s
-	Nothing -> error ("No mapping for "++show st)
+        Nothing -> error ("No mapping for "++show st)

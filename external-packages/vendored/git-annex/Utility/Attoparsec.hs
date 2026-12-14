@@ -24,5 +24,5 @@ import qualified Data.ByteString as B
 octal :: Integral a => A.Parser a
 octal = B.foldl' step 0 `fmap` A.takeWhile1 isOctDigit
   where
-	isOctDigit w = w >= 48 && w <= 55
-	step a w = a * 8 + fromIntegral (w - 48)
+        isOctDigit w = w >= 48 && w <= 55
+        step a w = a * 8 + fromIntegral (w - 48)

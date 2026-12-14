@@ -6,16 +6,16 @@
  -}
 
 module Logs.Remote (
-	remoteLog,
-	remoteConfigMap,
-	readRemoteLog,
-	configSet,
-	keyValToConfig,
-	configToKeyVal,
-	showConfig,
+        remoteLog,
+        remoteConfigMap,
+        readRemoteLog,
+        configSet,
+        keyValToConfig,
+        configToKeyVal,
+        showConfig,
 
-	prop_isomorphic_configEscape,
-	prop_parse_show_Config,
+        prop_isomorphic_configEscape,
+        prop_parse_show_Config,
 ) where
 
 import Data.Function (($), (.))
@@ -35,12 +35,12 @@ import qualified Data.Map as M
 {- Adds or updates a remote's config in the log. -}
 configSet :: UUID -> RemoteConfig -> Annex ()
 configSet u cfg = do
-	c <- currentVectorClock
-	Annex.Branch.change (Annex.Branch.RegardingUUID [u]) remoteLog $
-		buildRemoteConfigLog
-			. changeLog c u (removeSameasInherited cfg)
-			. parseRemoteConfigLog
-	Annex.changeState $ \s -> s { Annex.remoteconfigmap = Nothing }
+        c <- currentVectorClock
+        Annex.Branch.change (Annex.Branch.RegardingUUID [u]) remoteLog $
+                buildRemoteConfigLog
+                        . changeLog c u (removeSameasInherited cfg)
+                        . parseRemoteConfigLog
+        Annex.changeState $ \s -> s { Annex.remoteconfigmap = Nothing }
 
 {- Map of remotes by uuid with their RemoteConfigs. Cached for speed.
  -
@@ -54,16 +54,16 @@ configSet u cfg = do
 remoteConfigMap :: Annex (M.Map UUID RemoteConfig)
 remoteConfigMap = maybe load return =<< Annex.getState Annex.remoteconfigmap
   where
-	load = do
-		logged <- readRemoteLog
-		verified <- Logs.VerifiedRemote.addUnverifiableFields logged
-			. fromMaybe mempty
-			<$> Logs.VerifiedRemote.remoteConfigMap
-		let m = M.union verified logged
-		Annex.changeState $ \s ->
-			s { Annex.remoteconfigmap = Just m }
-		return m
+        load = do
+                logged <- readRemoteLog
+                verified <- Logs.VerifiedRemote.addUnverifiableFields logged
+                        . fromMaybe mempty
+                        <$> Logs.VerifiedRemote.remoteConfigMap
+                let m = M.union verified logged
+                Annex.changeState $ \s ->
+                        s { Annex.remoteconfigmap = Just m }
+                return m
 
 readRemoteLog :: Annex (M.Map UUID RemoteConfig)
 readRemoteLog = calcRemoteConfigMap
-	<$> Annex.Branch.get remoteLog
+        <$> Annex.Branch.get remoteLog

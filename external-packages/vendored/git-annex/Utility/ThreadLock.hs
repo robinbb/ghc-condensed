@@ -6,9 +6,9 @@
  -}
 
 module Utility.ThreadLock (
-	Lock,
-	newLock,
-	withLock,
+        Lock,
+        newLock,
+        withLock,
 ) where
 
 import Data.Function (const, (.))

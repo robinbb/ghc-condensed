@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 import Control.Monad ((>>))
 import Data.List (map, unlines, unwords)
@@ -112,7 +111,7 @@ example_3 =
     """
 
 example_4 =
-	"""
+        """
 	        a
 	 	b
 	    	c

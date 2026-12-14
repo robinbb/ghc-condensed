@@ -5,10 +5,9 @@
  - License: BSD-2-clause
  -}
 
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.Applicative (
-	(<$$>),
+        (<$$>),
 ) where
 
 import Data.Function ((.))

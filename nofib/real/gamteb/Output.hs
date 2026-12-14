@@ -14,60 +14,60 @@ import Data.Int (Int)
 import Text.Show (Show(show))
 import Prelude (Num((+)))
 
-import	GamtebType
-import	Consts
-import	InitTable
+import  GamtebType
+import  Consts
+import  InitTable
 import Data.Array
 
 outGamteb :: Int -> [Stat] -> [Result] -> [Char]
 outGamteb nPart stats results =
-	   "Number of particles " ++ show nPart ++ "\n"
-	++ outXsectTbl
-	++ outResultsRaw results
-	++ outStats stats
-	++ outResults results
+           "Number of particles " ++ show nPart ++ "\n"
+        ++ outXsectTbl
+        ++ outResultsRaw results
+        ++ outStats stats
+        ++ outResults results
 
 
 -- output the result of particle transformations
 -- outResults :: [Result] -> [Char]
 outResults results =
-	"\nScatter, Escape, Transit tables:\n" ++ show resArray
-	where
-	    resArray = accumArray (+) 0 ((1, 1), (numExit, numLev)) results
+        "\nScatter, Escape, Transit tables:\n" ++ show resArray
+        where
+            resArray = accumArray (+) 0 ((1, 1), (numExit, numLev)) results
 
 
 -- print statistics
 -- outStats :: [Stat] -> [Char]
 outStats stats =
-	showStats titles statList
-	where
-	    statArray = accumArray (+) 0 (1, numStat) stats
-	    statList = elems statArray
-	    titles = ["Number of escapes: ",
-		      "Number of transits: ",
-		      "Number of scatters: ",
-		      "Number of energy kills: ",
-		      "Number of weight kills: ",
-		      "Number of roulettes: ",
-		      "Number of splits: ",
-		      "Number of collisions: ",
-		      "Number of noncollisions: ",
-		      "Number of roulettes kills: ",
-		      "Weight of roulette kills: ",
-		      "Weight of roulette gains: "]
-	    showStats [] [] = ""
-	    showStats (t:ts) (s:ss) = t ++ show s ++ "\n" ++ showStats ts ss
-	    showStats _ _ = error "showStats: unexpected arguments"
+        showStats titles statList
+        where
+            statArray = accumArray (+) 0 (1, numStat) stats
+            statList = elems statArray
+            titles = ["Number of escapes: ",
+                      "Number of transits: ",
+                      "Number of scatters: ",
+                      "Number of energy kills: ",
+                      "Number of weight kills: ",
+                      "Number of roulettes: ",
+                      "Number of splits: ",
+                      "Number of collisions: ",
+                      "Number of noncollisions: ",
+                      "Number of roulettes kills: ",
+                      "Weight of roulette kills: ",
+                      "Weight of roulette gains: "]
+            showStats [] [] = ""
+            showStats (t:ts) (s:ss) = t ++ show s ++ "\n" ++ showStats ts ss
+            showStats _ _ = error "showStats: unexpected arguments"
 
 
 -- output result list
 outResultsRaw :: [Result] -> [Char]
 outResultsRaw [] = []
 outResultsRaw (((i, t), w):rs) =
-	   "Result: index " ++ show i
-	++ "  type " ++ show t
-	++ "  weight " ++ show w ++ "\n"
-	++ outResultsRaw rs
+           "Result: index " ++ show i
+        ++ "  type " ++ show t
+        ++ "  weight " ++ show w ++ "\n"
+        ++ outResultsRaw rs
 
 
 -- print cross section tables of constant data

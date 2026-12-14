@@ -16,16 +16,16 @@ import qualified Git
 import qualified Types.Remote as Remote
 
 class Describable a where
-	describe :: a -> String
+        describe :: a -> String
 
 instance Describable Git.Repo where
-	describe = Git.repoDescribe
+        describe = Git.repoDescribe
 
 instance Describable (Remote.RemoteA a) where
-	describe = Remote.name
+        describe = Remote.name
 
 instance Describable String where
-	describe = id
+        describe = id
 
 cantCheck :: Describable a => a -> e
 cantCheck v = giveup $ "unable to check " ++ describe v

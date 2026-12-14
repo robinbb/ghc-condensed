@@ -32,7 +32,6 @@ common shared
 
   ghc-options:
     -Wall
-    -Wtabs
     -Wno-unticked-promoted-constructors
 
 

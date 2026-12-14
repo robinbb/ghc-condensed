@@ -37,8 +37,8 @@ import System.PosixCompat.Files (fileMode)
 populatePointerFile :: Restage -> Key -> OsPath -> OsPath -> Annex (Maybe InodeCache)
 populatePointerFile restage k obj f = go =<< liftIO (isPointerFile f)
   where
-	go (Just k') | k == k' = populatePointerFile' restage k obj f
-	go _ = return Nothing
+        go (Just k') | k == k' = populatePointerFile' restage k obj f
+        go _ = return Nothing
 
 {- Before calling, must verify that the pointer file is a pointer to the key.
  -
@@ -47,36 +47,36 @@ populatePointerFile restage k obj f = go =<< liftIO (isPointerFile f)
  -}
 populatePointerFile' :: Restage -> Key -> OsPath -> OsPath -> Annex (Maybe InodeCache)
 populatePointerFile' restage k obj f = do
-	destmode <- liftIO $ catchMaybeIO $
-		fileMode <$> R.getFileStatus (fromOsPath f)
-	(ic, populated) <- replaceWorkTreeFile f $ \tmp -> do
-		ok <- linkOrCopy k obj tmp destmode >>= \case
-			Just _ -> thawContent tmp >> return True
-			Nothing -> liftIO (writePointerFile tmp k destmode) >> return False
-		ic <- withTSDelta (liftIO . genInodeCache tmp)
-		return (ic, ok)
-	maybe noop (restagePointerFile restage f) ic
-	if populated
-		then return ic
-		else return Nothing
+        destmode <- liftIO $ catchMaybeIO $
+                fileMode <$> R.getFileStatus (fromOsPath f)
+        (ic, populated) <- replaceWorkTreeFile f $ \tmp -> do
+                ok <- linkOrCopy k obj tmp destmode >>= \case
+                        Just _ -> thawContent tmp >> return True
+                        Nothing -> liftIO (writePointerFile tmp k destmode) >> return False
+                ic <- withTSDelta (liftIO . genInodeCache tmp)
+                return (ic, ok)
+        maybe noop (restagePointerFile restage f) ic
+        if populated
+                then return ic
+                else return Nothing
 
 {- Removes the content from a pointer file, replacing it with a pointer.
  -
  - Does not check if the pointer file is modified. -}
 depopulatePointerFile :: Restage -> Key -> OsPath -> Annex ()
 depopulatePointerFile restage key file = do
-	st <- liftIO $ catchMaybeIO $ R.getFileStatus (fromOsPath file)
-	let mode = fmap fileMode st
-	secureErase file
-	liftIO $ removeWhenExistsWith removeFile file
-	ic <- replaceWorkTreeFile file $ \tmp -> do
-		liftIO $ writePointerFile tmp key mode
+        st <- liftIO $ catchMaybeIO $ R.getFileStatus (fromOsPath file)
+        let mode = fmap fileMode st
+        secureErase file
+        liftIO $ removeWhenExistsWith removeFile file
+        ic <- replaceWorkTreeFile file $ \tmp -> do
+                liftIO $ writePointerFile tmp key mode
 #if ! defined(mingw32_HOST_OS)
-		-- Don't advance mtime; this avoids unnecessary re-smudging
-		-- by git in some cases.
-		liftIO $ maybe noop
-			(\t -> touch (fromOsPath tmp) t False)
-			(fmap Posix.modificationTimeHiRes st)
+                -- Don't advance mtime; this avoids unnecessary re-smudging
+                -- by git in some cases.
+                liftIO $ maybe noop
+                        (\t -> touch (fromOsPath tmp) t False)
+                        (fmap Posix.modificationTimeHiRes st)
 #endif
-		withTSDelta (liftIO . genInodeCache tmp)
-	maybe noop (restagePointerFile restage file) ic
+                withTSDelta (liftIO . genInodeCache tmp)
+        maybe noop (restagePointerFile restage file) ic

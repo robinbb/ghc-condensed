@@ -6,18 +6,18 @@
  -}
 
 module Utility.LockFile.Posix (
-	LockHandle,
-	lockShared,
-	lockExclusive,
-	tryLockShared,
-	tryLockExclusive,
-	checkLocked,
-	getLockStatus,
-	LockStatus(..),
-	dropLock,
-	checkSaneLock,
-	LockRequest(..),
-	openLockFile,
+        LockHandle,
+        lockShared,
+        lockExclusive,
+        tryLockShared,
+        tryLockExclusive,
+        checkLocked,
+        getLockStatus,
+        LockStatus(..),
+        dropLock,
+        checkSaneLock,
+        LockRequest(..),
+        openLockFile,
 ) where
 
 import Control.Monad ((>>=), (>>))
@@ -68,31 +68,31 @@ tryLockExclusive = tryLock WriteLock
 -- If it's Nothing then this only succeeds when the lock file already exists.
 lock :: LockRequest -> Maybe ModeSetter -> LockFile -> IO LockHandle
 lock lockreq mode lockfile = do
-	l <- openLockFile lockreq mode lockfile
-	waitToSetLock l (lockreq, AbsoluteSeek, 0, 0)
-	return (LockHandle l)
+        l <- openLockFile lockreq mode lockfile
+        waitToSetLock l (lockreq, AbsoluteSeek, 0, 0)
+        return (LockHandle l)
 
 -- Tries to take an lock, but does not block.
 tryLock :: LockRequest -> Maybe ModeSetter -> LockFile -> IO (Maybe LockHandle)
 tryLock lockreq mode lockfile = uninterruptibleMask_ $ do
-	l <- openLockFile lockreq mode lockfile
-	v <- tryIO $ setLock l (lockreq, AbsoluteSeek, 0, 0)
-	case v of
-		Left _ -> do
-			closeFd l
-			return Nothing
-		Right _ -> return $ Just $ LockHandle l
+        l <- openLockFile lockreq mode lockfile
+        v <- tryIO $ setLock l (lockreq, AbsoluteSeek, 0, 0)
+        case v of
+                Left _ -> do
+                        closeFd l
+                        return Nothing
+                Right _ -> return $ Just $ LockHandle l
 
 -- Close on exec flag is set so child processes do not inherit the lock.
 openLockFile :: LockRequest -> Maybe ModeSetter -> LockFile -> IO Fd
 openLockFile lockreq filemode lockfile =
-	applyModeSetter filemode lockfile $ \filemode' ->
-		openFdWithMode (fromOsPath lockfile) openfor filemode'
-			defaultFileFlags (CloseOnExecFlag True)
+        applyModeSetter filemode lockfile $ \filemode' ->
+                openFdWithMode (fromOsPath lockfile) openfor filemode'
+                        defaultFileFlags (CloseOnExecFlag True)
   where
-	openfor = case lockreq of
-		ReadLock -> ReadOnly
-		_ -> ReadWrite
+        openfor = case lockreq of
+                ReadLock -> ReadOnly
+                _ -> ReadWrite
 
 -- Returns Nothing when the file doesn't exist, for cases where
 -- that is different from it not being locked.
@@ -101,24 +101,24 @@ checkLocked = maybe Nothing (Just . isJust) <$$> getLockStatus'
 
 getLockStatus :: LockFile -> IO LockStatus
 getLockStatus lockfile = do
-	v <- getLockStatus' lockfile
-	return $ case v of
-		Nothing -> StatusNoLockFile
-		Just Nothing -> StatusUnLocked
-		Just (Just pid) -> StatusLockedBy pid
+        v <- getLockStatus' lockfile
+        return $ case v of
+                Nothing -> StatusNoLockFile
+                Just Nothing -> StatusUnLocked
+                Just (Just pid) -> StatusLockedBy pid
 
 getLockStatus' :: LockFile -> IO (Maybe (Maybe ProcessID))
 getLockStatus' lockfile = bracket open close go
   where
-	open = catchMaybeIO $ openLockFile ReadLock Nothing lockfile
+        open = catchMaybeIO $ openLockFile ReadLock Nothing lockfile
 
-	close (Just h) = closeFd h
-	close Nothing = return ()
+        close (Just h) = closeFd h
+        close Nothing = return ()
 
-	go (Just h) = do
-		v <- getLock h (ReadLock, AbsoluteSeek, 0, 0)
-		return (Just (fmap fst v))
-	go Nothing = return Nothing
+        go (Just h) = do
+                v <- getLock h (ReadLock, AbsoluteSeek, 0, 0)
+                return (Just (fmap fst v))
+        go Nothing = return Nothing
 
 dropLock :: LockHandle -> IO ()
 dropLock (LockHandle fd) = closeFd fd
@@ -130,9 +130,9 @@ dropLock (LockHandle fd) = closeFd fd
 -- else.
 checkSaneLock :: LockFile -> LockHandle -> IO Bool
 checkSaneLock lockfile (LockHandle fd) =
-	go =<< catchMaybeIO (getFileStatus (fromOsPath lockfile))
+        go =<< catchMaybeIO (getFileStatus (fromOsPath lockfile))
   where
-	go Nothing = return False
-	go (Just st) = do
-		fdst <- getFdStatus fd
-		return $ deviceID fdst == deviceID st && fileID fdst == fileID st
+        go Nothing = return False
+        go (Just st) = do
+                fdst <- getFdStatus fd
+                return $ deviceID fdst == deviceID st && fileID fdst == fileID st

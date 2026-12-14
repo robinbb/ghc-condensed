@@ -23,52 +23,52 @@
 -- filtering children.
 --
 module Data.XML.Types
-	( -- * Types
+        ( -- * Types
 
-	  -- ** Document prologue
-	  Document (..)
-	, Prologue (..)
-	, Instruction (..)
-	, Miscellaneous (..)
+          -- ** Document prologue
+          Document (..)
+        , Prologue (..)
+        , Instruction (..)
+        , Miscellaneous (..)
 
-	-- ** Document body
-	, Node (..)
-	, Element (..)
-	, Content (..)
-	, Name (..)
+        -- ** Document body
+        , Node (..)
+        , Element (..)
+        , Content (..)
+        , Name (..)
 
-	-- ** Doctypes
-	, Doctype (..)
-	, ExternalID (..)
+        -- ** Doctypes
+        , Doctype (..)
+        , ExternalID (..)
 
-	-- ** Incremental processing
-	, Event (..)
+        -- ** Incremental processing
+        , Event (..)
 
-	-- * Combinators
+        -- * Combinators
 
-	-- ** Filters
-	, isElement
-	, isInstruction
-	, isContent
-	, isComment
-	, isNamed
+        -- ** Filters
+        , isElement
+        , isInstruction
+        , isContent
+        , isComment
+        , isNamed
 
-	-- ** Element traversal
-	, elementChildren
-	, elementContent
-	, elementText
+        -- ** Element traversal
+        , elementChildren
+        , elementContent
+        , elementText
 
-	-- ** Node traversal
-	, nodeChildren
-	, nodeContent
-	, nodeText
+        -- ** Node traversal
+        , nodeChildren
+        , nodeContent
+        , nodeText
 
-	-- ** Attributes
-	, hasAttribute
-	, hasAttributeText
-	, attributeContent
-	, attributeText
-	) where
+        -- ** Attributes
+        , hasAttribute
+        , hasAttributeText
+        , attributeContent
+        , attributeText
+        ) where
 
 import Prelude (fromInteger)
 
@@ -101,129 +101,129 @@ import           GHC.Generics (Generic)
 #endif
 
 data Document = Document
-	{ documentPrologue :: Prologue
-	, documentRoot :: Element
-	, documentEpilogue :: [Miscellaneous]
-	}
-	deriving (Eq, Ord, Show
+        { documentPrologue :: Prologue
+        , documentRoot :: Element
+        , documentEpilogue :: [Miscellaneous]
+        }
+        deriving (Eq, Ord, Show
 #if __GLASGOW_HASKELL__
-	, Data, Typeable
+        , Data, Typeable
 #if MIN_VERSION_base(4,4,0)
-	, Generic
+        , Generic
 #endif
 #endif
-	)
+        )
 
 instance NFData Document where
-	rnf (Document a b c) = rnf a `seq` rnf b `seq` rnf c `seq` ()
+        rnf (Document a b c) = rnf a `seq` rnf b `seq` rnf c `seq` ()
 
 data Prologue = Prologue
-	{ prologueBefore :: [Miscellaneous]
-	, prologueDoctype :: Maybe Doctype
-	, prologueAfter :: [Miscellaneous]
-	}
-	deriving (Eq, Ord, Show
+        { prologueBefore :: [Miscellaneous]
+        , prologueDoctype :: Maybe Doctype
+        , prologueAfter :: [Miscellaneous]
+        }
+        deriving (Eq, Ord, Show
 #if __GLASGOW_HASKELL__
-	, Data, Typeable
+        , Data, Typeable
 #if MIN_VERSION_base(4,4,0)
-	, Generic
+        , Generic
 #endif
 #endif
-	)
+        )
 
 instance NFData Prologue where
-	rnf (Prologue a b c) = rnf a `seq` rnf b `seq` rnf c `seq` ()
+        rnf (Prologue a b c) = rnf a `seq` rnf b `seq` rnf c `seq` ()
 
 data Instruction = Instruction
-	{ instructionTarget :: Text
-	, instructionData :: Text
-	}
-	deriving (Eq, Ord, Show
+        { instructionTarget :: Text
+        , instructionData :: Text
+        }
+        deriving (Eq, Ord, Show
 #if __GLASGOW_HASKELL__
-	, Data, Typeable
+        , Data, Typeable
 #if MIN_VERSION_base(4,4,0)
-	, Generic
+        , Generic
 #endif
 #endif
-	)
+        )
 
 instance NFData Instruction where
-	rnf (Instruction a b) = rnf a `seq` rnf b `seq` ()
+        rnf (Instruction a b) = rnf a `seq` rnf b `seq` ()
 
 data Miscellaneous
-	= MiscInstruction Instruction
-	| MiscComment Text
-	deriving (Eq, Ord, Show
+        = MiscInstruction Instruction
+        | MiscComment Text
+        deriving (Eq, Ord, Show
 #if __GLASGOW_HASKELL__
-	, Data, Typeable
+        , Data, Typeable
 #if MIN_VERSION_base(4,4,0)
-	, Generic
+        , Generic
 #endif
 #endif
-	)
+        )
 
 instance NFData Miscellaneous where
-	rnf (MiscInstruction a) = rnf a `seq` ()
-	rnf (MiscComment a)     = rnf a `seq` ()
+        rnf (MiscInstruction a) = rnf a `seq` ()
+        rnf (MiscComment a)     = rnf a `seq` ()
 
 data Node
-	= NodeElement Element
-	| NodeInstruction Instruction
-	| NodeContent Content
-	| NodeComment Text
-	deriving (Eq, Ord, Show
+        = NodeElement Element
+        | NodeInstruction Instruction
+        | NodeContent Content
+        | NodeComment Text
+        deriving (Eq, Ord, Show
 #if __GLASGOW_HASKELL__
-	, Data, Typeable
+        , Data, Typeable
 #if MIN_VERSION_base(4,4,0)
-	, Generic
+        , Generic
 #endif
 #endif
-	)
+        )
 
 instance NFData Node where
-	rnf (NodeElement a)     = rnf a `seq` ()
-	rnf (NodeInstruction a) = rnf a `seq` ()
-	rnf (NodeContent a)     = rnf a `seq` ()
-	rnf (NodeComment a)     = rnf a `seq` ()
+        rnf (NodeElement a)     = rnf a `seq` ()
+        rnf (NodeInstruction a) = rnf a `seq` ()
+        rnf (NodeContent a)     = rnf a `seq` ()
+        rnf (NodeComment a)     = rnf a `seq` ()
 
 instance IsString Node where
-	fromString = NodeContent . fromString
+        fromString = NodeContent . fromString
 
 data Element = Element
-	{ elementName :: Name
-	, elementAttributes :: [(Name, [Content])]
-	, elementNodes :: [Node]
-	}
-	deriving (Eq, Ord, Show
+        { elementName :: Name
+        , elementAttributes :: [(Name, [Content])]
+        , elementNodes :: [Node]
+        }
+        deriving (Eq, Ord, Show
 #if __GLASGOW_HASKELL__
-	, Data, Typeable
+        , Data, Typeable
 #if MIN_VERSION_base(4,4,0)
-	, Generic
+        , Generic
 #endif
 #endif
-	)
+        )
 
 instance NFData Element where
-	rnf (Element a b c) = rnf a `seq` rnf b `seq` rnf c `seq` ()
+        rnf (Element a b c) = rnf a `seq` rnf b `seq` rnf c `seq` ()
 
 data Content
-	= ContentText Text
-	| ContentEntity Text -- ^ For pass-through parsing
-	deriving (Eq, Ord, Show
+        = ContentText Text
+        | ContentEntity Text -- ^ For pass-through parsing
+        deriving (Eq, Ord, Show
 #if __GLASGOW_HASKELL__
-	, Data, Typeable
+        , Data, Typeable
 #if MIN_VERSION_base(4,4,0)
-	, Generic
+        , Generic
 #endif
 #endif
-	)
+        )
 
 instance NFData Content where
-	rnf (ContentText a)   = rnf a `seq` ()
-	rnf (ContentEntity a) = rnf a `seq` ()
+        rnf (ContentText a)   = rnf a `seq` ()
+        rnf (ContentEntity a) = rnf a `seq` ()
 
 instance IsString Content where
-	fromString = ContentText . fromString
+        fromString = ContentText . fromString
 
 -- | A fully qualified name.
 --
@@ -241,34 +241,34 @@ instance IsString Content where
 -- > myname = "{http://example.com/ns/my-namespace}my-name"
 --
 data Name = Name
-	{ nameLocalName :: Text
-	, nameNamespace :: Maybe Text
-	, namePrefix :: Maybe Text
-	}
-	deriving (Show
+        { nameLocalName :: Text
+        , nameNamespace :: Maybe Text
+        , namePrefix :: Maybe Text
+        }
+        deriving (Show
 #if __GLASGOW_HASKELL__
-	, Data, Typeable
+        , Data, Typeable
 #if MIN_VERSION_base(4,4,0)
-	, Generic
+        , Generic
 #endif
 #endif
-	)
+        )
 
 instance Eq Name where
-	(==) = (==) `on` (\x -> (nameNamespace x, nameLocalName x))
+        (==) = (==) `on` (\x -> (nameNamespace x, nameLocalName x))
 
 instance Ord Name where
-	compare = compare `on` (\x -> (nameNamespace x, nameLocalName x))
+        compare = compare `on` (\x -> (nameNamespace x, nameLocalName x))
 
 instance IsString Name where
-	fromString "" = Name T.empty Nothing Nothing
-	fromString full@('{':rest) = case break (== '}') rest of
-		(_, "") -> error ("Invalid Clark notation: " ++ show full)
-		(ns, local) -> Name (T.pack (drop 1 local)) (Just (T.pack ns)) Nothing
-	fromString local = Name (T.pack local) Nothing Nothing
+        fromString "" = Name T.empty Nothing Nothing
+        fromString full@('{':rest) = case break (== '}') rest of
+                (_, "") -> error ("Invalid Clark notation: " ++ show full)
+                (ns, local) -> Name (T.pack (drop 1 local)) (Just (T.pack ns)) Nothing
+        fromString local = Name (T.pack local) Nothing Nothing
 
 instance NFData Name where
-	rnf (Name a b c) = rnf a `seq` rnf b `seq` rnf c `seq` ()
+        rnf (Name a b c) = rnf a `seq` rnf b `seq` rnf c `seq` ()
 
 -- | Note: due to the incredible complexity of DTDs, this type only supports
 -- external subsets. I've tried adding internal subset types, but they
@@ -277,36 +277,36 @@ instance NFData Name where
 -- It is possible that some future version of this library might support
 -- internal subsets, but I am no longer actively working on adding them.
 data Doctype = Doctype
-	{ doctypeName :: Text
-	, doctypeID :: Maybe ExternalID
-	}
-	deriving (Eq, Ord, Show
+        { doctypeName :: Text
+        , doctypeID :: Maybe ExternalID
+        }
+        deriving (Eq, Ord, Show
 #if __GLASGOW_HASKELL__
-	, Data, Typeable
+        , Data, Typeable
 #if MIN_VERSION_base(4,4,0)
-	, Generic
+        , Generic
 #endif
 #endif
-	)
+        )
 
 instance NFData Doctype where
-	rnf (Doctype a b) = rnf a `seq` rnf b `seq` ()
+        rnf (Doctype a b) = rnf a `seq` rnf b `seq` ()
 
 data ExternalID
-	= SystemID Text
-	| PublicID Text Text
-	deriving (Eq, Ord, Show
+        = SystemID Text
+        | PublicID Text Text
+        deriving (Eq, Ord, Show
 #if __GLASGOW_HASKELL__
-	, Data, Typeable
+        , Data, Typeable
 #if MIN_VERSION_base(4,4,0)
-	, Generic
+        , Generic
 #endif
 #endif
-	)
+        )
 
 instance NFData ExternalID where
-	rnf (SystemID a)   = rnf a `seq` ()
-	rnf (PublicID a b) = rnf a `seq` rnf b `seq` ()
+        rnf (SystemID a)   = rnf a `seq` ()
+        rnf (PublicID a b) = rnf a `seq` rnf b `seq` ()
 
 -- | Some XML processing tools are incremental, and work in terms of events
 -- rather than node trees. The 'Event' type allows a document to be fully
@@ -321,34 +321,34 @@ instance NFData ExternalID where
 -- * <http://hackage.haskell.org/package/expat-enumerator>
 --
 data Event
-	= EventBeginDocument
-	| EventEndDocument
-	| EventBeginDoctype Text (Maybe ExternalID)
-	| EventEndDoctype
-	| EventInstruction Instruction
-	| EventBeginElement Name [(Name, [Content])]
-	| EventEndElement Name
-	| EventContent Content
-	| EventComment Text
-	| EventCDATA Text
-	deriving (Eq, Ord, Show
+        = EventBeginDocument
+        | EventEndDocument
+        | EventBeginDoctype Text (Maybe ExternalID)
+        | EventEndDoctype
+        | EventInstruction Instruction
+        | EventBeginElement Name [(Name, [Content])]
+        | EventEndElement Name
+        | EventContent Content
+        | EventComment Text
+        | EventCDATA Text
+        deriving (Eq, Ord, Show
 #if __GLASGOW_HASKELL__
-	, Data, Typeable
+        , Data, Typeable
 #if MIN_VERSION_base(4,4,0)
-	, Generic
+        , Generic
 #endif
 #endif
-	)
+        )
 
 instance NFData Event where
-	rnf (EventBeginDoctype a b) = rnf a `seq` rnf b `seq` ()
-	rnf (EventInstruction a)    = rnf a `seq` ()
-	rnf (EventBeginElement a b) = rnf a `seq` rnf b `seq` ()
-	rnf (EventEndElement a)     = rnf a `seq` ()
-	rnf (EventContent a)        = rnf a `seq` ()
-	rnf (EventComment a)        = rnf a `seq` ()
-	rnf (EventCDATA a)          = rnf a `seq` ()
-	rnf _                       = ()
+        rnf (EventBeginDoctype a b) = rnf a `seq` rnf b `seq` ()
+        rnf (EventInstruction a)    = rnf a `seq` ()
+        rnf (EventBeginElement a b) = rnf a `seq` rnf b `seq` ()
+        rnf (EventEndElement a)     = rnf a `seq` ()
+        rnf (EventContent a)        = rnf a `seq` ()
+        rnf (EventComment a)        = rnf a `seq` ()
+        rnf (EventCDATA a)          = rnf a `seq` ()
+        rnf _                       = ()
 
 isElement :: Node -> [Element]
 isElement (NodeElement e) = [e]

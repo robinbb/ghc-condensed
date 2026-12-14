@@ -18,38 +18,38 @@ import Parse
 
 
 activityGraph ordering selectpes statFile =
-				--show (pes,ticks) ++
-				--show "DEBUG " ++ show (aggs) ++
-			  	initGraph "Processor Activity Graph"
-				 (pes,selectpes) (ticks*100,100) ("Time (ms)","% Activity")
-						(map f ordering)
-				
-				++ scale (my_fromInt dimX/my_fromInt 100)
-						(my_fromInt dimY/my_fromInt (maxticks))
-				++ concat (map2 plotCurve (map colour order)
-						  (outlinesTrace traces))
-	where
-	f a = (colour a,display a,aggr a aggs)
-	active = if selectpes==[] then length pes-1 else length selectpes
-	maxticks = active*ticks
-	(pes,ticks,orderedStats) = getParameters stats
-	(traces,aggs) = (akkumulate (processAct (map extractor order)) nullstate.
-					gatherAct (Act 0 0 0 0 0 0).
-					map (scaleAct ticks).
-					getAct selectpes) orderedStats
-	order = reverse ordering
-	stats = parseFile statFile
+                                --show (pes,ticks) ++
+                                --show "DEBUG " ++ show (aggs) ++
+                                initGraph "Processor Activity Graph"
+                                 (pes,selectpes) (ticks*100,100) ("Time (ms)","% Activity")
+                                                (map f ordering)
+                                
+                                ++ scale (my_fromInt dimX/my_fromInt 100)
+                                                (my_fromInt dimY/my_fromInt (maxticks))
+                                ++ concat (map2 plotCurve (map colour order)
+                                                  (outlinesTrace traces))
+        where
+        f a = (colour a,display a,aggr a aggs)
+        active = if selectpes==[] then length pes-1 else length selectpes
+        maxticks = active*ticks
+        (pes,ticks,orderedStats) = getParameters stats
+        (traces,aggs) = (akkumulate (processAct (map extractor order)) nullstate.
+                                        gatherAct (Act 0 0 0 0 0 0).
+                                        map (scaleAct ticks).
+                                        getAct selectpes) orderedStats
+        order = reverse ordering
+        stats = parseFile statFile
 
 processAct :: [Activities->Int] -> State -> Activities -> (Trace,State)
 processAct extractors (i,r,g,f,t) a@(Act n i' r' g' f' t')
                         = (trace, (i'+i,r'+r,g'+g,f'+f,t+t'))
-		where
-		trace = case makeTrace extractors n a of { trace@(T _ (_:_)) -> trace; _ -> error "trace: unexpected value" }
+                where
+                trace = case makeTrace extractors n a of { trace@(T _ (_:_)) -> trace; _ -> error "trace: unexpected value" }
 
 makeTrace fs n s = T n (f fs)
-	where
-	f [] = []
-	f ex@(_:es) = sum (pam ex s):f es
+        where
+        f [] = []
+        f ex@(_:es) = sum (pam ex s):f es
 
 
 type State = (Int,Int,Int,Int,Int)
@@ -73,7 +73,7 @@ gatherAct :: Activities -> [Activities] -> [Activities]
 gatherAct t [] = [t,(Act (numberAct t+1) 0 0 0 0 0)]
 gatherAct t l@(a:as) | numberAct t==numberAct a = gatherAct (addAct t a) as
                      | otherwise = t:gatherAct (Act (n+1) 0 0 0 0 0) l
-					where 	n=numberAct t
+                                        where   n=numberAct t
 
 
 pam [] _ = []
@@ -93,15 +93,15 @@ colour FLUSH = 5
 colour GC = 2
 
 instance Parse Activity where
-	parseType ('R':string) = (REDN,string)
-	parseType ('G':string) = (GC,string)
-	parseType ('F':string) = (FLUSH,string)
-	parseType ('I':string) = (IDLE,string)
-	parseType (string) = error ("No such Activity : "++show string++"\n")
+        parseType ('R':string) = (REDN,string)
+        parseType ('G':string) = (GC,string)
+        parseType ('F':string) = (FLUSH,string)
+        parseType ('I':string) = (IDLE,string)
+        parseType (string) = error ("No such Activity : "++show string++"\n")
 
 display REDN = "Reduction"
 display GC = "Garbage Collection"
 display FLUSH = "Flush Read/Write"
 display IDLE = "Idle"
-	
+        
 addAct (Act _ a b c d t1) (Act n e f g h t2) = Act n (a+e) (b+f) (c+g) (d+h) (t1+t2)

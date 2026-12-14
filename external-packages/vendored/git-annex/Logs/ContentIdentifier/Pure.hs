@@ -44,40 +44,40 @@ buildLog = buildLogNew buildContentIdentifierList
 
 buildContentIdentifierList :: (NonEmpty ContentIdentifier) -> Builder
 buildContentIdentifierList l = case l of
-	c :| [] -> buildcid c
-	(c :| cs) -> go (c:cs)
+        c :| [] -> buildcid c
+        (c :| cs) -> go (c:cs)
   where
-	buildcid (ContentIdentifier c)
-		| S8.any (`elem` [':', '\r', '\n']) c || "!" `S8.isPrefixOf` c =
-			charUtf8 '!' <> byteString (toB64 c)
-		| otherwise = byteString c
-	go [] = mempty
-	go (c:[]) = buildcid c
-	go (c:cs) = buildcid c <> charUtf8 ':' <> go cs
+        buildcid (ContentIdentifier c)
+                | S8.any (`elem` [':', '\r', '\n']) c || "!" `S8.isPrefixOf` c =
+                        charUtf8 '!' <> byteString (toB64 c)
+                | otherwise = byteString c
+        go [] = mempty
+        go (c:[]) = buildcid c
+        go (c:cs) = buildcid c <> charUtf8 ':' <> go cs
 
 parseLog :: L.ByteString -> ContentIdentifierLog
 parseLog = parseLogNew parseContentIdentifierList
 
 parseContentIdentifierList :: A.Parser (NonEmpty ContentIdentifier)
 parseContentIdentifierList = do
-	first <- cidparser
-	listparser first []
+        first <- cidparser
+        listparser first []
   where
-	cidparser = do
-		b <- A8.takeWhile (/= ':')
-		return $ if "!" `S8.isPrefixOf` b
-			then ContentIdentifier $ fromMaybe b (fromB64Maybe (S.drop 1 b))
-			else ContentIdentifier b
-	listparser first rest = ifM A8.atEnd
-		( return (first :| reverse rest)
-		, do
-			_ <- A8.char ':'
-			cid <- cidparser
-			listparser first (cid:rest)
-		)
+        cidparser = do
+                b <- A8.takeWhile (/= ':')
+                return $ if "!" `S8.isPrefixOf` b
+                        then ContentIdentifier $ fromMaybe b (fromB64Maybe (S.drop 1 b))
+                        else ContentIdentifier b
+        listparser first rest = ifM A8.atEnd
+                ( return (first :| reverse rest)
+                , do
+                        _ <- A8.char ':'
+                        cid <- cidparser
+                        listparser first (cid:rest)
+                )
 
 prop_parse_build_contentidentifier_log :: NonEmpty ContentIdentifier -> Bool
 prop_parse_build_contentidentifier_log l =
-	let v = A.parseOnly parseContentIdentifierList $ L.toStrict $ 
-		toLazyByteString $ buildContentIdentifierList l
-	in v == Right l
+        let v = A.parseOnly parseContentIdentifierList $ L.toStrict $ 
+                toLazyByteString $ buildContentIdentifierList l
+        in v == Right l

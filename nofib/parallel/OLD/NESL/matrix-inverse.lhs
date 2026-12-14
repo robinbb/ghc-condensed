@@ -31,18 +31,18 @@ gauss_jordan a i
  | i == length a = a
  | otherwise =
     let
-	(irow:ap) = a                     -- pivot row
-	val = irow !! i                   -- pivot elem
-	irow' = if val ==(0:%1)
-	          then error "val==0"
-		  else [ v/val | v <- irow ]     -- normalised pivot row
-	ap' = [ let scale = jrow !! i
-	        in [ v - scale*x | (x, v) <- zip irow' jrow ]
-	      | jrow <- ap ]
+        (irow:ap) = a                     -- pivot row
+        val = irow !! i                   -- pivot elem
+        irow' = if val ==(0:%1)
+                  then error "val==0"
+                  else [ v/val | v <- irow ]     -- normalised pivot row
+        ap' = [ let scale = jrow !! i
+                in [ v - scale*x | (x, v) <- zip irow' jrow ]
+              | jrow <- ap ]
 
         strategy x = parList rnf irow' `par`
                      parList rnf ap'   `par`
-                     x	
+                     x  
     in
 #if defined(GRAN)
     strategy $
@@ -57,7 +57,7 @@ matrix_inverse a =
 
     -- Pad the matrix with the identity matrix (i.e. A ++ I)
     ap = [ row ++ ((take i zeros)++[fromIntegral 1]++(take (n-i-1) zeros))
-	 | (row, i) <- zip a [0..n-1] ]
+         | (row, i) <- zip a [0..n-1] ]
 
     -- Run Gauss-Jordan elimination on padded matrix
     ap' = gauss_jordan ap 0
@@ -110,11 +110,11 @@ main =
 #endif
      where
            a :: [[Rational]]
-	   a = [[1, 2, 1],
-		[2, 1, 1],
-		[1, 1, 2]]
-	   ai = matrix_inverse a
-	   aii = matrix_inverse ai
+           a = [[1, 2, 1],
+                [2, 1, 1],
+                [1, 1, 2]]
+           ai = matrix_inverse a
+           aii = matrix_inverse ai
            {- Result:
              ai = [ -.2500000000   .7500000000  -.2500000000 ]
                   [                                          ]
@@ -125,13 +125,13 @@ main =
            -}
 
            a0 :: [[Rational]]
-	   a0 = [[ 4,  0, -2, 1],
-		 [ 1,  3,  1, 0],
-		 [ 0, -1,  2, 1],
+           a0 = [[ 4,  0, -2, 1],
+                 [ 1,  3,  1, 0],
+                 [ 0, -1,  2, 1],
                  [-1,  2, -3, 0]]
-	   a0i = matrix_inverse a0
-	   a0ii = matrix_inverse a0i
-        	
+           a0i = matrix_inverse a0
+           a0ii = matrix_inverse a0i
+                
            {- Result:
               a0i =
                         [   11             11      13  ]
@@ -152,13 +152,13 @@ main =
 
            b :: [[Rational]]
            b = [ [ 10,  4,  2, -3,   9, -12 ],
-		 [  5,  2, 21, -1,  35,  23 ],
-		 [ -6, -8,  4, 11,  17,  -9 ],
-		 [  5, 37, -4, 21, -16,  28 ],
-		 [ 29,  4,  5, -2,  22,  16 ],
-		 [ -3,  1,  8,  3,  -2,   1 ] ]
-	   bi = matrix_inverse b
-	   bii = matrix_inverse bi
+                 [  5,  2, 21, -1,  35,  23 ],
+                 [ -6, -8,  4, 11,  17,  -9 ],
+                 [  5, 37, -4, 21, -16,  28 ],
+                 [ 29,  4,  5, -2,  22,  16 ],
+                 [ -3,  1,  8,  3,  -2,   1 ] ]
+           bi = matrix_inverse b
+           bii = matrix_inverse bi
            {- NB: b can't be inverted using gauss-jordan!!!!!!
 	      Result:
               bi =
@@ -186,7 +186,7 @@ main =
    [  - -------   --------   - --------   -------    --------    - ------- ]
    [    6743021   13486042     13486042   6743021    13486042      6743021 ]
 
-           -}	
+           -}   
 
            n = 8
            c_l = take (n*n) (r_list 99)
@@ -194,8 +194,8 @@ main =
                | otherwise    = let (a,b) = (splitAt n l) in (map fromIntegral a) : f b
            c :: [[Rational]]
            c = f c_l
-           ci = matrix_inverse c	
-           cii = matrix_inverse ci	
+           ci = matrix_inverse c        
+           cii = matrix_inverse ci      
 \end{code}
 
 -----------------------------------------------------------------------------

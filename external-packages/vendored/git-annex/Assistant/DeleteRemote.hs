@@ -34,19 +34,19 @@ import qualified Data.Text as T
  - Remote data. -}
 disableRemote :: UUID -> Assistant Remote
 disableRemote uuid = do
-	remote <- fromMaybe (giveup "unknown remote")
-		<$> liftAnnex (Remote.remoteFromUUID uuid)
-	liftAnnex $ do
-		inRepo $ Git.Remote.Remove.remove (Remote.name remote)
-		remotesChanged
-	updateSyncRemotes
-	return remote
+        remote <- fromMaybe (giveup "unknown remote")
+                <$> liftAnnex (Remote.remoteFromUUID uuid)
+        liftAnnex $ do
+                inRepo $ Git.Remote.Remove.remove (Remote.name remote)
+                remotesChanged
+        updateSyncRemotes
+        return remote
 
 {- Removes a remote, marking it dead .-}
 removeRemote :: UUID -> Assistant Remote
 removeRemote uuid = do
-	liftAnnex $ trustSet uuid DeadTrusted
-	disableRemote uuid
+        liftAnnex $ trustSet uuid DeadTrusted
+        disableRemote uuid
 
 {- Called when a Remote is probably empty, to remove it.
  -
@@ -57,23 +57,23 @@ removeRemote uuid = do
  -}
 removableRemote :: UrlRenderer -> UUID -> Assistant ()
 removableRemote urlrenderer uuid = getkeys >>= \case
-	Just keys
-		| null keys -> finishRemovingRemote urlrenderer uuid
-		| otherwise -> do
-			r <- fromMaybe (giveup "unknown remote")
-				<$> liftAnnex (Remote.remoteFromUUID uuid)
-			mapM_ (queueremaining r) keys
-	Nothing -> noop
+        Just keys
+                | null keys -> finishRemovingRemote urlrenderer uuid
+                | otherwise -> do
+                        r <- fromMaybe (giveup "unknown remote")
+                                <$> liftAnnex (Remote.remoteFromUUID uuid)
+                        mapM_ (queueremaining r) keys
+        Nothing -> noop
   where
-	queueremaining r k = 
-		queueTransferWhenSmall "remaining object in unwanted remote"
-			(AssociatedFile Nothing) (Transfer Download uuid (fromKey id k)) r
-	{- Scanning for keys can take a long time; do not tie up
+        queueremaining r k = 
+                queueTransferWhenSmall "remaining object in unwanted remote"
+                        (AssociatedFile Nothing) (Transfer Download uuid (fromKey id k)) r
+        {- Scanning for keys can take a long time; do not tie up
 	 - the Annex monad while doing it, so other threads continue to
 	 - run. -}
-	getkeys = do
-		a <- liftAnnex $ Annex.withCurrentState $ loggedKeysFor uuid
-		liftIO a
+        getkeys = do
+                a <- liftAnnex $ Annex.withCurrentState $ loggedKeysFor uuid
+                liftIO a
 
 {- With the webapp, this asks the user to click on a button to finish
  - removing the remote.
@@ -83,10 +83,10 @@ removableRemote urlrenderer uuid = getkeys >>= \case
 finishRemovingRemote :: UrlRenderer -> UUID -> Assistant ()
 #ifdef WITH_WEBAPP
 finishRemovingRemote urlrenderer uuid = do
-	desc <- liftAnnex $ Remote.prettyUUID uuid
-	button <- mkAlertButton True (T.pack "Finish deletion process") urlrenderer $
-		FinishDeleteRepositoryR uuid
-	void $ addAlert $ remoteRemovalAlert desc button
+        desc <- liftAnnex $ Remote.prettyUUID uuid
+        button <- mkAlertButton True (T.pack "Finish deletion process") urlrenderer $
+                FinishDeleteRepositoryR uuid
+        void $ addAlert $ remoteRemovalAlert desc button
 #else
 finishRemovingRemote _ uuid = void $ removeRemote uuid
 #endif

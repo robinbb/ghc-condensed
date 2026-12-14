@@ -284,22 +284,22 @@ isExtSeparator = (== extSeparator)
 splitSearchPath :: ByteString -> [RawFilePath]
 splitSearchPath = f
   where
-	f x = case B.break isSearchPathSeparator x of
-		(pre, post)
-			| B.null post -> g pre
-			| otherwise -> g pre ++ f (B.drop 1 post)
+        f x = case B.break isSearchPathSeparator x of
+                (pre, post)
+                        | B.null post -> g pre
+                        | otherwise -> g pre ++ f (B.drop 1 post)
 
-	g "" = ["." | isPosix]
-	g x
-		| isWindows = case B.uncons x of
-			Just (q, x') | q == quote ->
-				case B.unsnoc x' of
-					Just (x'', q') | q' == quote -> [x'']
-					_ -> [x]
-			_  -> [x]
-		| otherwise = [x]
-	
-	quote = fromIntegral (ord '"')
+        g "" = ["." | isPosix]
+        g x
+                | isWindows = case B.uncons x of
+                        Just (q, x') | q == quote ->
+                                case B.unsnoc x' of
+                                        Just (x'', q') | q' == quote -> [x'']
+                                        _ -> [x]
+                        _  -> [x]
+                | otherwise = [x]
+        
+        quote = fromIntegral (ord '"')
 
 
 -- | Get a list of 'RawFilePath's in the $PATH variable.
@@ -324,11 +324,11 @@ getSearchPath = fmap (splitSearchPath . encodeFilePath) (getEnv "PATH")
 -- > splitExtension "file/path.txt/" == ("file/path.txt/","")
 splitExtension :: RawFilePath -> (ByteString, ByteString)
 splitExtension x = if B.null nameDot
-	then (x,mempty)
-	else (dir <> B.init nameDot, extSeparator `B.cons` ext)
+        then (x,mempty)
+        else (dir <> B.init nameDot, extSeparator `B.cons` ext)
   where
-	(dir,file) = splitFileName_ x
-	(nameDot,ext) = B.breakEnd isExtSeparator file
+        (dir,file) = splitFileName_ x
+        (nameDot,ext) = B.breakEnd isExtSeparator file
 
 -- | Get the extension of a file, returns @\"\"@ for no extension, @.ext@ otherwise.
 --
@@ -386,13 +386,13 @@ dropExtension = fst . splitExtension
 -- > Windows: addExtension "\\\\share" ".txt" == "\\\\share\\.txt"
 addExtension :: RawFilePath -> ByteString -> RawFilePath
 addExtension file ext = case B.uncons ext of
-	Nothing -> file
-	Just (x,_xs) -> joinDrive a $
-		if isExtSeparator x
-			then b <> ext
-			else b <> (extSeparator `B.cons` ext)
+        Nothing -> file
+        Just (x,_xs) -> joinDrive a $
+                if isExtSeparator x
+                        then b <> ext
+                        else b <> (extSeparator `B.cons` ext)
   where
-	(a,b) = splitDrive file
+        (a,b) = splitDrive file
 
 -- | Does the given filename have an extension?
 --
@@ -414,9 +414,9 @@ hasExtension = B.any isExtSeparator . takeFileName
 isExtensionOf :: ByteString -> RawFilePath -> Bool
 isExtensionOf ext = B.isSuffixOf ext' . takeExtensions
   where
-	ext' = case B.uncons ext of
-		Just (h, _) | isExtSeparator h -> ext
-		_ -> extSeparator `B.cons` ext
+        ext' = case B.uncons ext of
+                Just (h, _) | isExtSeparator h -> ext
+                _ -> extSeparator `B.cons` ext
 
 -- | Drop the given extension from a FilePath, and the @\".\"@ preceding it.
 --   Returns 'Nothing' if the FilePath does not have the given extension, or
@@ -436,12 +436,12 @@ isExtensionOf ext = B.isSuffixOf ext' . takeExtensions
 -- > stripExtension ""     x          == Just x
 stripExtension :: ByteString -> RawFilePath -> Maybe RawFilePath
 stripExtension ext path = case B.uncons ext of
-	Nothing -> Just path
-	Just (x, _) -> 
-		let dotExt = if isExtSeparator x
-			then ext
-			else extSeparator `B.cons` ext
-		in B.stripSuffix dotExt path
+        Nothing -> Just path
+        Just (x, _) -> 
+                let dotExt = if isExtSeparator x
+                        then ext
+                        else extSeparator `B.cons` ext
+                in B.stripSuffix dotExt path
 
 
 -- | Split on all extensions.
@@ -454,8 +454,8 @@ stripExtension ext path = case B.uncons ext of
 splitExtensions :: RawFilePath -> (RawFilePath, ByteString)
 splitExtensions x = (a <> c, d)
   where
-	(a,b) = splitFileName_ x
-	(c,d) = B.break isExtSeparator b
+        (a,b) = splitFileName_ x
+        (c,d) = B.break isExtSeparator b
 
 -- | Drop all extensions.
 --
@@ -522,66 +522,66 @@ splitDrive x = (B.empty,x)
 addSlash :: RawFilePath -> RawFilePath -> (RawFilePath, RawFilePath)
 addSlash a xs = (a <> c,d)
   where
-	(c,d) = B.span isPathSeparator xs
+        (c,d) = B.span isPathSeparator xs
 
 -- See [1].
 -- "\\?\D:\<path>" or "\\?\UNC\<server>\<share>"
 readDriveUNC :: RawFilePath -> Maybe (RawFilePath, RawFilePath)
 readDriveUNC p = do
-	(s1, p') <- B.uncons p
-	(s2, p'') <- B.uncons p'
-	(q, p''') <- B.uncons p''
-	(s3, rest) <- B.uncons p'''
-	if q == fromIntegral (ord '?') && all isPathSeparator [s1,s2,s3]
-		then case breakunc rest of
-			Just (unc,r) -> 
-				let (a,b) = readDriveShareName r
-				in Just (B.pack [s1,s2,q,s3] <> unc <> a, b)
-			Nothing -> case readDriveLetter rest of
-				-- Extended-length path.
-				Just (a,b) -> Just (B.pack [s1,s2,q,s3] <> a, b)
-				Nothing -> Nothing
-		else Nothing
+        (s1, p') <- B.uncons p
+        (s2, p'') <- B.uncons p'
+        (q, p''') <- B.uncons p''
+        (s3, rest) <- B.uncons p'''
+        if q == fromIntegral (ord '?') && all isPathSeparator [s1,s2,s3]
+                then case breakunc rest of
+                        Just (unc,r) -> 
+                                let (a,b) = readDriveShareName r
+                                in Just (B.pack [s1,s2,q,s3] <> unc <> a, b)
+                        Nothing -> case readDriveLetter rest of
+                                -- Extended-length path.
+                                Just (a,b) -> Just (B.pack [s1,s2,q,s3] <> a, b)
+                                Nothing -> Nothing
+                else Nothing
   where
-	breakunc b = do
-		(u, b') <- B.uncons b
-		(n, b'') <- B.uncons b'
-		(c, b''') <- B.uncons b''
-		(s, rest) <- B.uncons b'''
-		let isup v ch = toUpper (chr (fromIntegral v)) == ch
-		if isPathSeparator s && isup u 'U' && isup n 'N' && isup c 'C'
-			then Just (B.take 4 b, rest)
-			else Nothing
+        breakunc b = do
+                (u, b') <- B.uncons b
+                (n, b'') <- B.uncons b'
+                (c, b''') <- B.uncons b''
+                (s, rest) <- B.uncons b'''
+                let isup v ch = toUpper (chr (fromIntegral v)) == ch
+                if isPathSeparator s && isup u 'U' && isup n 'N' && isup c 'C'
+                        then Just (B.take 4 b, rest)
+                        else Nothing
 
 {- c:\ -}
 readDriveLetter :: RawFilePath -> Maybe (RawFilePath, RawFilePath)
 readDriveLetter p = case B.uncons p of
-	Just (x, t) | isLetter x -> case B.uncons t of
-		Just (c, t') | c == colon -> case B.uncons t' of
-			Just (y, _) | isPathSeparator y ->
-				Just $ addSlash (B.pack [x, colon]) t'
-			_ -> Just (B.pack [x, colon], t')
-		_ -> Nothing
-	_ -> Nothing
+        Just (x, t) | isLetter x -> case B.uncons t of
+                Just (c, t') | c == colon -> case B.uncons t' of
+                        Just (y, _) | isPathSeparator y ->
+                                Just $ addSlash (B.pack [x, colon]) t'
+                        _ -> Just (B.pack [x, colon], t')
+                _ -> Nothing
+        _ -> Nothing
   where
-	colon = fromIntegral (ord ':')
+        colon = fromIntegral (ord ':')
 
 {- \\sharename\ -}
 readDriveShare :: ByteString -> Maybe (RawFilePath, RawFilePath)
 readDriveShare p = do
-	(s1, p') <- B.uncons p
-	(s2, p'') <- B.uncons p'
-	let (a,b) = readDriveShareName p''
-	if isPathSeparator s1 && isPathSeparator s2
-		then Just (s1 `B.cons` s2 `B.cons` a,b)
-		else Nothing
+        (s1, p') <- B.uncons p
+        (s2, p'') <- B.uncons p'
+        let (a,b) = readDriveShareName p''
+        if isPathSeparator s1 && isPathSeparator s2
+                then Just (s1 `B.cons` s2 `B.cons` a,b)
+                else Nothing
 
 {- assume you have already seen \\ -}
 {- share\bob -> "share\", "bob" -}
 readDriveShareName :: ByteString -> (RawFilePath, RawFilePath)
 readDriveShareName name = addSlash a b
   where
-	(a,b) = B.break isPathSeparator name
+        (a,b) = B.break isPathSeparator name
 
 
 -- | Join a drive and the rest of the path.
@@ -644,7 +644,7 @@ isDrive x = not (B.null x) && B.null (dropDrive x)
 splitFileName :: RawFilePath -> (ByteString, ByteString)
 splitFileName x = (if B.null dir then "./" else dir, name)
   where
-	(dir, name) = splitFileName_ x
+        (dir, name) = splitFileName_ x
 
 -- version of splitFileName where, if the FilePath has no directory
 -- component, the returned directory is "" rather than "./".  This
@@ -655,8 +655,8 @@ splitFileName x = (if B.null dir then "./" else dir, name)
 splitFileName_ :: RawFilePath -> (ByteString, ByteString)
 splitFileName_ x = (drv <> dir, file)
   where
-	(drv,pth) = splitDrive x
-	(dir,file) = B.breakEnd isPathSeparator pth
+        (drv,pth) = splitDrive x
+        (dir,file) = B.breakEnd isPathSeparator pth
 
 -- | Set the filename.
 --
@@ -707,8 +707,8 @@ takeBaseName = dropExtension . takeFileName
 replaceBaseName :: RawFilePath -> ByteString -> RawFilePath
 replaceBaseName pth nam = combineAlways a (nam <.> ext)
   where
-	(a,b) = splitFileName_ pth
-	ext = takeExtension b
+        (a,b) = splitFileName_ pth
+        ext = takeExtension b
 
 -- | Is an item either a directory or the last character a path separator?
 --
@@ -716,14 +716,14 @@ replaceBaseName pth nam = combineAlways a (nam <.> ext)
 -- > hasTrailingPathSeparator "test/" == True
 hasTrailingPathSeparator :: RawFilePath -> Bool
 hasTrailingPathSeparator x = case B.unsnoc x of
-	Nothing -> False
-	Just (_i, l) -> isPathSeparator l
+        Nothing -> False
+        Just (_i, l) -> isPathSeparator l
 
 
 hasLeadingPathSeparator :: RawFilePath -> Bool
 hasLeadingPathSeparator x = case B.uncons x of
-	Nothing -> False
-	Just (h,_t) -> isPathSeparator h
+        Nothing -> False
+        Just (h,_t) -> isPathSeparator h
 
 -- | Add a trailing file path separator if one is not already present.
 --
@@ -732,8 +732,8 @@ hasLeadingPathSeparator x = case B.uncons x of
 -- > Posix:    addTrailingPathSeparator "test/rest" == "test/rest/"
 addTrailingPathSeparator :: RawFilePath -> RawFilePath
 addTrailingPathSeparator x
-	| hasTrailingPathSeparator x = x
-	| otherwise = B.snoc x pathSeparator
+        | hasTrailingPathSeparator x = x
+        | otherwise = B.snoc x pathSeparator
 
 
 -- | Remove any trailing path separators
@@ -744,10 +744,10 @@ addTrailingPathSeparator x
 -- > Posix:    not (hasTrailingPathSeparator (dropTrailingPathSeparator x)) || isDrive x
 dropTrailingPathSeparator :: RawFilePath -> RawFilePath
 dropTrailingPathSeparator x
-	| hasTrailingPathSeparator x && not (isDrive x) = 
-		let x' = dropWhileEnd isPathSeparator x
-		in if B.null x' then B.singleton (B.last x) else x'
-	| otherwise = x
+        | hasTrailingPathSeparator x && not (isDrive x) = 
+                let x' = dropWhileEnd isPathSeparator x
+                in if B.null x' then B.singleton (B.last x) else x'
+        | otherwise = x
 
 -- | Get the directory name, move up one level.
 --
@@ -776,19 +776,19 @@ replaceDirectory x dir = combineAlways dir (takeFileName x)
 -- | An alias for '</>'.
 combine :: RawFilePath -> RawFilePath -> RawFilePath
 combine a b
-	| hasLeadingPathSeparator b || (not isPosix && hasDrive b) = b
-	| otherwise = combineAlways a b
+        | hasLeadingPathSeparator b || (not isPosix && hasDrive b) = b
+        | otherwise = combineAlways a b
 
 -- | Combine two paths, assuming rhs is NOT absolute.
 combineAlways :: RawFilePath -> RawFilePath -> RawFilePath
 combineAlways a b
-	| B.null a = b
-	| B.null b = a
-	| hasTrailingPathSeparator a = a <> b
-	| isWindows && B.length a == 2
-		&& B.last a == fromIntegral (ord ':')
-		&& isLetter (B.head a) = a <> b
-	| otherwise = a <> B.singleton pathSeparator <> b
+        | B.null a = b
+        | B.null b = a
+        | hasTrailingPathSeparator a = a <> b
+        | isWindows && B.length a == 2
+                && B.last a == fromIntegral (ord ':')
+                && isLetter (B.head a) = a <> b
+        | otherwise = a <> B.singleton pathSeparator <> b
 
 -- | Combine two paths with a path separator.
 --   If the second path starts with a path separator or a drive letter, then it returns the second.
@@ -846,14 +846,14 @@ combineAlways a b
 splitPath :: RawFilePath -> [RawFilePath]
 splitPath x = [drive | not (B.null drive)] ++ f path
   where
-	(drive,path) = splitDrive x
+        (drive,path) = splitDrive x
 
-	f y
-		| B.null y = []
-		| otherwise = (a<>c) : f d
-	  where
-		(a,b) = B.break isPathSeparator y
-		(c,d) = B.span  isPathSeparator b
+        f y
+                | B.null y = []
+                | otherwise = (a<>c) : f d
+          where
+                (a,b) = B.break isPathSeparator y
+                (c,d) = B.span  isPathSeparator b
 
 -- | Just as 'splitPath', but don't add the trailing slashes to each element.
 --
@@ -897,10 +897,10 @@ joinPath = foldr combine mempty
 equalFilePath :: RawFilePath -> RawFilePath -> Bool
 equalFilePath a b = f a == f b
   where
-	f x
-		| isWindows = dropTrailingPathSeparator $ encodeFilePath $
-			map toLower $ decodeFilePath $ normalise x
-		| otherwise = dropTrailingPathSeparator $ normalise x
+        f x
+                | isWindows = dropTrailingPathSeparator $ encodeFilePath $
+                        map toLower $ decodeFilePath $ normalise x
+                | otherwise = dropTrailingPathSeparator $ normalise x
 
 -- | Contract a filename, based on a relative path. Note that the resulting path
 --   will never introduce @..@ paths, as the presence of symlinks means @..\/b@
@@ -928,28 +928,28 @@ equalFilePath a b = f a == f b
 -- > Posix:   makeRelative "some/path" "some/path/a/b/c" == "a/b/c"
 makeRelative :: RawFilePath -> RawFilePath -> RawFilePath
 makeRelative root path
-	| equalFilePath root path = "."
-	| takeAbs root /= takeAbs path = path
-	| otherwise = f (dropAbs root) (dropAbs path)
+        | equalFilePath root path = "."
+        | takeAbs root /= takeAbs path = path
+        | otherwise = f (dropAbs root) (dropAbs path)
   where
-	f "" y = B.dropWhile isPathSeparator y
-	f x y =
-		let (x1,x2) = g x
-		    (y1,y2) = g y
-		in if equalFilePath x1 y1 then f x2 y2 else path
+        f "" y = B.dropWhile isPathSeparator y
+        f x y =
+                let (x1,x2) = g x
+                    (y1,y2) = g y
+                in if equalFilePath x1 y1 then f x2 y2 else path
 
-	g x = (B.dropWhile isPathSeparator a, B.dropWhile isPathSeparator b)
-	  where
-		(a,b) = B.break isPathSeparator $ B.dropWhile isPathSeparator x
+        g x = (B.dropWhile isPathSeparator a, B.dropWhile isPathSeparator b)
+          where
+                (a,b) = B.break isPathSeparator $ B.dropWhile isPathSeparator x
 
-	-- on windows, need to drop '/' which is kind of absolute, but not a drive
-	dropAbs x | hasLeadingPathSeparator x && not (hasDrive x) = B.tail x
-	dropAbs x = dropDrive x
+        -- on windows, need to drop '/' which is kind of absolute, but not a drive
+        dropAbs x | hasLeadingPathSeparator x && not (hasDrive x) = B.tail x
+        dropAbs x = dropDrive x
 
-	takeAbs x | hasLeadingPathSeparator x && not (hasDrive x) = B.singleton pathSeparator
-	-- A Windows drive letter is an ascii character, so it's safe to
-	-- operate on the ByteString containing it using B8.
-	takeAbs x = B8.map (\y -> if isPathSeparator (fromIntegral (ord y)) then chr (fromIntegral pathSeparator) else toLower y) $ takeDrive x
+        takeAbs x | hasLeadingPathSeparator x && not (hasDrive x) = B.singleton pathSeparator
+        -- A Windows drive letter is an ascii character, so it's safe to
+        -- operate on the ByteString containing it using B8.
+        takeAbs x = B8.map (\y -> if isPathSeparator (fromIntegral (ord y)) then chr (fromIntegral pathSeparator) else toLower y) $ takeDrive x
 
 -- | Normalise a file
 --
@@ -983,34 +983,34 @@ makeRelative root path
 -- > Posix:   normalise "//home" == "/home"
 normalise :: RawFilePath -> RawFilePath
 normalise path
-	| addPathSeparator = result <> B.singleton pathSeparator
-	| otherwise = result
+        | addPathSeparator = result <> B.singleton pathSeparator
+        | otherwise = result
     where
-	(drv,pth) = splitDrive path
-	result = joinDrive' (normaliseDrive drv) (f pth)
+        (drv,pth) = splitDrive path
+        result = joinDrive' (normaliseDrive drv) (f pth)
 
-	joinDrive' "" "" = "."
-	joinDrive' d p = joinDrive d p
+        joinDrive' "" "" = "."
+        joinDrive' d p = joinDrive d p
 
-	addPathSeparator = isDirPath pth
-		&& not (hasTrailingPathSeparator result)
-		&& not (isRelativeDrive drv)
+        addPathSeparator = isDirPath pth
+                && not (hasTrailingPathSeparator result)
+                && not (isRelativeDrive drv)
 
-	isDirPath xs = hasTrailingPathSeparator xs
-		|| not (B.null xs) && B.last xs == extSeparator
-		&& hasTrailingPathSeparator (B.init xs)
+        isDirPath xs = hasTrailingPathSeparator xs
+                || not (B.null xs) && B.last xs == extSeparator
+                && hasTrailingPathSeparator (B.init xs)
 
-	f :: RawFilePath -> RawFilePath
-	f = joinPath . dropDots . propSep . splitDirectories
+        f :: RawFilePath -> RawFilePath
+        f = joinPath . dropDots . propSep . splitDirectories
 
-	propSep :: [RawFilePath] -> [RawFilePath]
-	propSep (x:xs)
-		| B.all isPathSeparator x = B.singleton pathSeparator : xs
-		| otherwise = x : xs
-	propSep [] = []
+        propSep :: [RawFilePath] -> [RawFilePath]
+        propSep (x:xs)
+                | B.all isPathSeparator x = B.singleton pathSeparator : xs
+                | otherwise = x : xs
+        propSep [] = []
 
-	dropDots :: [RawFilePath] -> [RawFilePath]
-	dropDots = filter ("." /=)
+        dropDots :: [RawFilePath] -> [RawFilePath]
+        dropDots = filter ("." /=)
 
 normaliseDrive :: RawFilePath -> RawFilePath
 normaliseDrive "" = ""
@@ -1024,27 +1024,27 @@ normaliseDrive drive =
         (x:_) -> B.pack [upcasedriveletter x, colon, pathSeparator]
         _ -> error "impossible"
   where
-	x2 = B.map repSlash drive
+        x2 = B.map repSlash drive
 
-	repSlash x = if isPathSeparator x then pathSeparator else x
+        repSlash x = if isPathSeparator x then pathSeparator else x
 
-	-- A Windows drive letter is an ascii character, so it's safe to
-	-- operate on the ByteString containing it using B8.
-	upcasedriveletter = fromIntegral . ord . toUpper . chr . fromIntegral
-	colon = fromIntegral (ord ':')
+        -- A Windows drive letter is an ascii character, so it's safe to
+        -- operate on the ByteString containing it using B8.
+        upcasedriveletter = fromIntegral . ord . toUpper . chr . fromIntegral
+        colon = fromIntegral (ord ':')
 
 -- Information for validity functions on Windows. See [1].
 isBadCharacter :: Word8 -> Bool
 isBadCharacter x = x >= 0 && x <= 31 || x `elem` l
   where
-	l = map (fromIntegral . ord) ":*?><|\""
+        l = map (fromIntegral . ord) ":*?><|\""
 
 badElements :: [FilePath]
 badElements =
-	["CON","PRN","AUX","NUL","CLOCK$"
-	,"COM1","COM2","COM3","COM4","COM5","COM6","COM7","COM8","COM9"
-	,"LPT1","LPT2","LPT3","LPT4","LPT5","LPT6","LPT7","LPT8","LPT9"
-	]
+        ["CON","PRN","AUX","NUL","CLOCK$"
+        ,"COM1","COM2","COM3","COM4","COM5","COM6","COM7","COM8","COM9"
+        ,"LPT1","LPT2","LPT3","LPT4","LPT5","LPT6","LPT7","LPT8","LPT9"
+        ]
 
 -- | Is a RawFilePath valid, i.e. could you create a file like it? This function checks for invalid names,
 --   and invalid characters, but does not check if length limits are exceeded, as these are typically
@@ -1068,17 +1068,17 @@ badElements =
 -- > Windows: isValid " nul.txt" == True
 isValid :: RawFilePath -> Bool
 isValid path
-	| B.null path = False
-	| B.elem 0 path = False
-	| isPosix = True
-	| otherwise = 
-		not (B.any isBadCharacter x2) &&
-		not (any f $ splitDirectories x2) &&
-		not (isJust (readDriveShare x1) && B.all isPathSeparator x1) &&
-		not (isJust (readDriveUNC x1) && not (hasTrailingPathSeparator x1))
+        | B.null path = False
+        | B.elem 0 path = False
+        | isPosix = True
+        | otherwise = 
+                not (B.any isBadCharacter x2) &&
+                not (any f $ splitDirectories x2) &&
+                not (isJust (readDriveShare x1) && B.all isPathSeparator x1) &&
+                not (isJust (readDriveUNC x1) && not (hasTrailingPathSeparator x1))
   where
-	(x1,x2) = splitDrive path
-	f x = map toUpper (decodeFilePath $ dropWhileEnd (== 32) $ dropExtensions x) `elem` badElements
+        (x1,x2) = splitDrive path
+        f x = map toUpper (decodeFilePath $ dropWhileEnd (== 32) $ dropExtensions x) `elem` badElements
 
 -- | Take a FilePath and make it valid; does not change already valid FilePaths.
 --
@@ -1107,8 +1107,8 @@ makeValid path
     where
         (drv,pth) = splitDrive path
 
-	underscore :: Word8
-	underscore = fromIntegral (ord '_')
+        underscore :: Word8
+        underscore = fromIntegral (ord '_')
 
         validChars = B.map f
         f x = if isBadCharacter x then underscore else x
@@ -1144,7 +1144,7 @@ makeValid path
 isRelative :: RawFilePath -> Bool
 isRelative x = B.null drive || isRelativeDrive drive
   where
-	drive = takeDrive x
+        drive = takeDrive x
 
 
 {- c:foo -}
@@ -1153,8 +1153,8 @@ isRelative x = B.null drive || isRelativeDrive drive
 -- current directory on the drive with the specified letter."
 isRelativeDrive :: RawFilePath -> Bool
 isRelativeDrive x =
-	maybe False (not . hasTrailingPathSeparator . fst)
-		(readDriveLetter x)
+        maybe False (not . hasTrailingPathSeparator . fst)
+                (readDriveLetter x)
 
 -- | @not . 'isRelative'@
 --

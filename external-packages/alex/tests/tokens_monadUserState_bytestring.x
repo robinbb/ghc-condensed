@@ -11,15 +11,15 @@ import qualified Data.ByteString.Lazy.Char8 as B
 %wrapper "monadUserState-bytestring"
 %encoding "iso-8859-1"
 
-$digit = 0-9			-- digits
-$alpha = [a-zA-Z]		-- alphabetic characters
+$digit = 0-9                    -- digits
+$alpha = [a-zA-Z]               -- alphabetic characters
 
 tokens :-
 
-  $white+				;
-  "--".*				;
-  let					{ tok (\p _ -> Let p) }
-  in					{ tok (\p _ -> In p) }
+  $white+                               ;
+  "--".*                                ;
+  let                                   { tok (\p _ -> Let p) }
+  in                                    { tok (\p _ -> In p) }
   $digit+                               { tok (\p s -> Int p (read (B.unpack s))) }
   [\=\+\-\*\/\(\)]                      { tok (\p s -> Sym p ((maybe (error "head: empty list") NE.head . NE.nonEmpty) (B.unpack s))) }
   $alpha [$alpha $digit \_ \']*         { tok (\p s -> Var p (B.unpack s)) }

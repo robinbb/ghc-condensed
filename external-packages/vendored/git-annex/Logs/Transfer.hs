@@ -45,26 +45,26 @@ import Control.Concurrent.STM
 
 describeTransfer :: Git.Quote.QuotePath -> Transfer -> TransferInfo -> String
 describeTransfer qp t info = unwords
-	[ show $ transferDirection t
-	, show $ transferUUID t
-	, decodeBS $ quote qp $ actionItemDesc $ ActionItemAssociatedFile
-		(associatedFile info)
-		(transferKey t)
-	, show $ bytesComplete info
-	]
+        [ show $ transferDirection t
+        , show $ transferUUID t
+        , decodeBS $ quote qp $ actionItemDesc $ ActionItemAssociatedFile
+                (associatedFile info)
+                (transferKey t)
+        , show $ bytesComplete info
+        ]
 
 {- Transfers that will accomplish the same task. -}
 equivilantTransfer :: Transfer -> Transfer -> Bool
 equivilantTransfer t1 t2
-	| transferDirection t1 == Download && transferDirection t2 == Download &&
-	  transferKeyData t1 == transferKeyData t2 = True
-	| otherwise = t1 == t2
+        | transferDirection t1 == Download && transferDirection t2 == Download &&
+          transferKeyData t1 == transferKeyData t2 = True
+        | otherwise = t1 == t2
 
 percentComplete :: Transfer -> TransferInfo -> Maybe Percentage
 percentComplete t info =
-	percentage
-		<$> keySize (transferKeyData t)
-		<*> Just (fromMaybe 0 $ bytesComplete info)
+        percentage
+                <$> keySize (transferKeyData t)
+                <*> Just (fromMaybe 0 $ bytesComplete info)
 
 {- Generates a callback that can be called as transfer progresses to update
  - the transfer info file. Also returns an action that sets up the file with
@@ -73,41 +73,41 @@ percentComplete t info =
  - read the number of bytes processed so far. -}
 mkProgressUpdater :: Transfer -> TransferInfo -> OsPath -> Annex (MeterUpdate, Annex (), TVar (Maybe BytesProcessed))
 mkProgressUpdater t info tfile = do
-	let createtfile = void $ tryNonAsync $
-		writeTransferInfoFile info tfile
-	tvar <- liftIO $ newTVarIO Nothing
-	loggedtvar <- liftIO $ newTVarIO (0 :: Integer)
-	return (liftIO . updater tvar loggedtvar, createtfile, tvar)
+        let createtfile = void $ tryNonAsync $
+                writeTransferInfoFile info tfile
+        tvar <- liftIO $ newTVarIO Nothing
+        loggedtvar <- liftIO $ newTVarIO (0 :: Integer)
+        return (liftIO . updater tvar loggedtvar, createtfile, tvar)
   where
-	updater tvar loggedtvar new = do
-		old <- atomically $ swapTVar tvar (Just new)
-		let oldbytes = maybe 0 fromBytesProcessed old
-		let newbytes = fromBytesProcessed new
-		when (newbytes - oldbytes >= mindelta) $ do
-			let info' = info { bytesComplete = Just newbytes }
-			_ <- tryIO $ updateTransferInfoFile info' tfile
-			atomically $ writeTVar loggedtvar newbytes
+        updater tvar loggedtvar new = do
+                old <- atomically $ swapTVar tvar (Just new)
+                let oldbytes = maybe 0 fromBytesProcessed old
+                let newbytes = fromBytesProcessed new
+                when (newbytes - oldbytes >= mindelta) $ do
+                        let info' = info { bytesComplete = Just newbytes }
+                        _ <- tryIO $ updateTransferInfoFile info' tfile
+                        atomically $ writeTVar loggedtvar newbytes
 
-	{- The minimum change in bytesComplete that is worth
+        {- The minimum change in bytesComplete that is worth
 	 - updating a transfer info file for is 1% of the total
 	 - keySize, rounded down. -}
-	mindelta = case keySize (transferKeyData t) of
-		Just sz -> sz `div` 100
-		Nothing -> 100 * 1024 -- arbitrarily, 100 kb
+        mindelta = case keySize (transferKeyData t) of
+                Just sz -> sz `div` 100
+                Nothing -> 100 * 1024 -- arbitrarily, 100 kb
 
 startTransferInfo :: AssociatedFile -> IO TransferInfo
 startTransferInfo afile = TransferInfo
-	<$> (Just . utcTimeToPOSIXSeconds <$> getCurrentTime)
+        <$> (Just . utcTimeToPOSIXSeconds <$> getCurrentTime)
 #ifndef mingw32_HOST_OS
-	<*> pure Nothing -- pid not stored in file, so omitted for speed
+        <*> pure Nothing -- pid not stored in file, so omitted for speed
 #else
-	<*> (Just <$> getPID)
+        <*> (Just <$> getPID)
 #endif
-	<*> pure Nothing -- tid ditto
-	<*> pure Nothing -- not 0; transfer may be resuming
-	<*> pure Nothing
-	<*> pure afile
-	<*> pure False
+        <*> pure Nothing -- tid ditto
+        <*> pure Nothing -- not 0; transfer may be resuming
+        <*> pure Nothing
+        <*> pure afile
+        <*> pure False
 
 {- If a transfer is still running, returns its TransferInfo.
  - 
@@ -117,45 +117,45 @@ startTransferInfo afile = TransferInfo
  -}
 checkTransfer :: Transfer -> Annex (Maybe TransferInfo)
 checkTransfer t = debugLocks $ do
-	(tfile, lck, moldlck) <- fromRepo $ transferFileAndLockFile t
-	let deletestale = do
-		void $ tryIO $ removeFile tfile
-		void $ tryIO $ removeFile lck
-		maybe noop (void . tryIO . removeFile) moldlck
+        (tfile, lck, moldlck) <- fromRepo $ transferFileAndLockFile t
+        let deletestale = do
+                void $ tryIO $ removeFile tfile
+                void $ tryIO $ removeFile lck
+                maybe noop (void . tryIO . removeFile) moldlck
 #ifndef mingw32_HOST_OS
-	v <- getLockStatus lck
-	v' <- case (moldlck, v) of
-		(Nothing, _) -> pure v
-		(_, StatusLockedBy pid) -> pure (StatusLockedBy pid)
-		(Just oldlck, _) -> getLockStatus oldlck
-	case v' of
-		StatusLockedBy pid -> liftIO $ catchDefaultIO Nothing $
-			readTransferInfoFile (Just pid) tfile
-		_ -> do
-			mode <- annexFileMode
-			-- Ignore failure due to permissions, races, etc.
-			void $ tryIO $ tryLockExclusive (Just mode) lck >>= \case
-				Just lockhandle -> case moldlck of
-					Nothing -> liftIO $ do
-						deletestale
-						dropLock lockhandle
-					Just oldlck -> tryLockExclusive (Just mode) oldlck >>= \case
-						Just oldlockhandle -> liftIO $ do
-							deletestale
-							dropLock oldlockhandle
-							dropLock lockhandle
-						Nothing -> liftIO $ dropLock lockhandle
-				Nothing -> noop
-			return Nothing
+        v <- getLockStatus lck
+        v' <- case (moldlck, v) of
+                (Nothing, _) -> pure v
+                (_, StatusLockedBy pid) -> pure (StatusLockedBy pid)
+                (Just oldlck, _) -> getLockStatus oldlck
+        case v' of
+                StatusLockedBy pid -> liftIO $ catchDefaultIO Nothing $
+                        readTransferInfoFile (Just pid) tfile
+                _ -> do
+                        mode <- annexFileMode
+                        -- Ignore failure due to permissions, races, etc.
+                        void $ tryIO $ tryLockExclusive (Just mode) lck >>= \case
+                                Just lockhandle -> case moldlck of
+                                        Nothing -> liftIO $ do
+                                                deletestale
+                                                dropLock lockhandle
+                                        Just oldlck -> tryLockExclusive (Just mode) oldlck >>= \case
+                                                Just oldlockhandle -> liftIO $ do
+                                                        deletestale
+                                                        dropLock oldlockhandle
+                                                        dropLock lockhandle
+                                                Nothing -> liftIO $ dropLock lockhandle
+                                Nothing -> noop
+                        return Nothing
 #else
-	v <- liftIO $ lockShared lck
-	liftIO $ case v of
-		Nothing -> catchDefaultIO Nothing $
-			readTransferInfoFile Nothing tfile
-		Just lockhandle -> do
-			dropLock lockhandle
-			deletestale
-			return Nothing
+        v <- liftIO $ lockShared lck
+        liftIO $ case v of
+                Nothing -> catchDefaultIO Nothing $
+                        readTransferInfoFile Nothing tfile
+                Just lockhandle -> do
+                        dropLock lockhandle
+                        deletestale
+                        return Nothing
 #endif
 
 {- Gets all currently running transfers. -}
@@ -164,61 +164,61 @@ getTransfers = getTransfers' [Download, Upload] (const True)
 
 getTransfers' :: [Direction] -> (Key -> Bool) -> Annex [(Transfer, TransferInfo)]
 getTransfers' dirs wanted = do
-	transfers <- filter (wanted . transferKey)
-		<$> mapMaybe parseTransferFile . concat <$> findfiles
-	infos <- mapM checkTransfer transfers
-	return $ mapMaybe running $ zip transfers infos
+        transfers <- filter (wanted . transferKey)
+                <$> mapMaybe parseTransferFile . concat <$> findfiles
+        infos <- mapM checkTransfer transfers
+        return $ mapMaybe running $ zip transfers infos
   where
-	findfiles = liftIO . mapM (emptyWhenDoesNotExist . dirContentsRecursive)
-		=<< mapM (fromRepo . gitAnnexTransferDirectionDir) dirs
-	running (t, Just i) = Just (t, i)
-	running (_, Nothing) = Nothing
+        findfiles = liftIO . mapM (emptyWhenDoesNotExist . dirContentsRecursive)
+                =<< mapM (fromRepo . gitAnnexTransferDirectionDir) dirs
+        running (t, Just i) = Just (t, i)
+        running (_, Nothing) = Nothing
 
 {- Number of bytes remaining to download from matching downloads that are in
  - progress. -}
 sizeOfDownloadsInProgress :: (Key -> Bool) -> Annex Integer
 sizeOfDownloadsInProgress wanted = sum . map remaining
-	<$> getTransfers' [Download] wanted
+        <$> getTransfers' [Download] wanted
   where
-	remaining (t, info) =
-		case (fromKey keySize (transferKey t), bytesComplete info) of
-			(Just sz, Just done) -> sz - done
-			(Just sz, Nothing) -> sz
-			(Nothing, _) -> 0
+        remaining (t, info) =
+                case (fromKey keySize (transferKey t), bytesComplete info) of
+                        (Just sz, Just done) -> sz - done
+                        (Just sz, Nothing) -> sz
+                        (Nothing, _) -> 0
 
 {- Gets failed transfers for a given remote UUID. -}
 getFailedTransfers :: UUID -> Annex [(Transfer, TransferInfo)]
 getFailedTransfers u = catMaybes <$> (liftIO . getpairs =<< concat <$> findfiles)
   where
-	getpairs = mapM $ \f -> do
-		let mt = parseTransferFile f
-		mi <- readTransferInfoFile Nothing f
-		return $ case (mt, mi) of
-			(Just t, Just i) -> Just (t, i)
-			_ -> Nothing
-	findfiles = liftIO . mapM (emptyWhenDoesNotExist . dirContentsRecursive)
-		=<< mapM (fromRepo . gitAnnexFailedTransferDir u) [Download, Upload]
+        getpairs = mapM $ \f -> do
+                let mt = parseTransferFile f
+                mi <- readTransferInfoFile Nothing f
+                return $ case (mt, mi) of
+                        (Just t, Just i) -> Just (t, i)
+                        _ -> Nothing
+        findfiles = liftIO . mapM (emptyWhenDoesNotExist . dirContentsRecursive)
+                =<< mapM (fromRepo . gitAnnexFailedTransferDir u) [Download, Upload]
 
 clearFailedTransfers :: UUID -> Annex ()
 clearFailedTransfers u = do
-	failed <- getFailedTransfers u
-	mapM_ (removeFailedTransfer . fst) failed
+        failed <- getFailedTransfers u
+        mapM_ (removeFailedTransfer . fst) failed
 
 tryClearFailedTransfers :: UUID -> Annex [(Transfer, TransferInfo)]
 tryClearFailedTransfers u = do
-	failed <- getFailedTransfers u
-	mapM_ (tryIO . removeFailedTransfer . fst) failed
-	return failed
+        failed <- getFailedTransfers u
+        mapM_ (tryIO . removeFailedTransfer . fst) failed
+        return failed
 
 removeFailedTransfer :: Transfer -> Annex ()
 removeFailedTransfer t = do
-	f <- fromRepo $ gitAnnexFailedTransferFile t
-	liftIO $ removeWhenExistsWith removeFile f
+        f <- fromRepo $ gitAnnexFailedTransferFile t
+        liftIO $ removeWhenExistsWith removeFile f
 
 recordFailedTransfer :: Transfer -> TransferInfo -> Annex ()
 recordFailedTransfer t info = do
-	failedtfile <- fromRepo $ gitAnnexFailedTransferFile t
-	writeTransferInfoFile info failedtfile
+        failedtfile <- fromRepo $ gitAnnexFailedTransferFile t
+        writeTransferInfoFile info failedtfile
 
 {- The transfer information file and transfer lock file 
  - to use for a given Transfer. 
@@ -242,29 +242,29 @@ recordFailedTransfer t info = do
  -}
 transferFileAndLockFile :: Transfer -> Git.Repo -> (OsPath, OsPath, Maybe OsPath)
 transferFileAndLockFile (Transfer direction u kd) r =
-	case direction of
-		Upload -> (transferfile, uuidlockfile, Nothing)
-		Download -> (transferfile, nouuidlockfile, Just uuidlockfile)
+        case direction of
+                Upload -> (transferfile, uuidlockfile, Nothing)
+                Download -> (transferfile, nouuidlockfile, Just uuidlockfile)
   where
-	td = gitAnnexTransferUUIDDirectionDir u direction r
-	kf = keyFile (mkKey (const kd))
-	lckkf = literalOsPath "lck." <> kf
-	transferfile = td </> kf
-	uuidlockfile = td </> lckkf
-	nouuidlockfile = gitAnnexTransferDirectionDir direction r </> literalOsPath "lck" </> lckkf
+        td = gitAnnexTransferUUIDDirectionDir u direction r
+        kf = keyFile (mkKey (const kd))
+        lckkf = literalOsPath "lck." <> kf
+        transferfile = td </> kf
+        uuidlockfile = td </> lckkf
+        nouuidlockfile = gitAnnexTransferDirectionDir direction r </> literalOsPath "lck" </> lckkf
 
 {- Parses a transfer information filename to a Transfer. -}
 parseTransferFile :: OsPath -> Maybe Transfer
 parseTransferFile file
-	| literalOsPath "lck." `OS.isPrefixOf` takeFileName file = Nothing
-	| otherwise = case drop (length bits - 3) bits of
-		[direction, u, key] -> Transfer
-			<$> parseDirection (fromOsPath direction)
-			<*> pure (toUUID u)
-			<*> fmap (fromKey id) (fileKey key)
-		_ -> Nothing
+        | literalOsPath "lck." `OS.isPrefixOf` takeFileName file = Nothing
+        | otherwise = case drop (length bits - 3) bits of
+                [direction, u, key] -> Transfer
+                        <$> parseDirection (fromOsPath direction)
+                        <*> pure (toUUID u)
+                        <*> fmap (fromKey id) (fileKey key)
+                _ -> Nothing
   where
-	bits = splitDirectories file
+        bits = splitDirectories file
 
 writeTransferInfoFile :: TransferInfo -> OsPath -> Annex ()
 writeTransferInfoFile info tfile = writeLogFile tfile $ writeTransferInfo info
@@ -273,7 +273,7 @@ writeTransferInfoFile info tfile = writeLogFile tfile $ writeTransferInfo info
 -- after it's been created with the right perms by writeTransferInfoFile.
 updateTransferInfoFile :: TransferInfo -> OsPath -> IO ()
 updateTransferInfoFile info tfile = 
-	writeFileString tfile $ writeTransferInfo info
+        writeFileString tfile $ writeTransferInfo info
 
 {- File format is a header line containing the startedTime and any
  - bytesComplete value. Followed by a newline and the associatedFile.
@@ -285,64 +285,64 @@ updateTransferInfoFile info tfile =
  -}
 writeTransferInfo :: TransferInfo -> String
 writeTransferInfo info = unlines
-	[ (maybe "" show $ startedTime info) ++
-	  (maybe "" (\b -> ' ' : show b) (bytesComplete info))
+        [ (maybe "" show $ startedTime info) ++
+          (maybe "" (\b -> ' ' : show b) (bytesComplete info))
 #ifdef mingw32_HOST_OS
-	, maybe "" show (transferPid info)
+        , maybe "" show (transferPid info)
 #endif
-	-- comes last; arbitrary content
-	, let AssociatedFile afile = associatedFile info
-	  in maybe "" fromOsPath afile
-	]
+        -- comes last; arbitrary content
+        , let AssociatedFile afile = associatedFile info
+          in maybe "" fromOsPath afile
+        ]
 
 readTransferInfoFile :: Maybe PID -> OsPath -> IO (Maybe TransferInfo)
 readTransferInfoFile mpid tfile = catchDefaultIO Nothing $
-	readTransferInfo mpid . decodeBS <$> F.readFile' tfile
+        readTransferInfo mpid . decodeBS <$> F.readFile' tfile
 
 readTransferInfo :: Maybe PID -> String -> Maybe TransferInfo
 readTransferInfo mpid s = TransferInfo
-	<$> time
+        <$> time
 #ifdef mingw32_HOST_OS
-	<*> pure (if isJust mpid then mpid else mpid')
+        <*> pure (if isJust mpid then mpid else mpid')
 #else
-	<*> pure mpid
+        <*> pure mpid
 #endif
-	<*> pure Nothing
-	<*> pure Nothing
-	<*> bytes
-	<*> pure af
-	<*> pure False
+        <*> pure Nothing
+        <*> pure Nothing
+        <*> bytes
+        <*> pure af
+        <*> pure False
   where
-	af = AssociatedFile $
-		if null filename
-			then Nothing
-			else Just (toOsPath filename)
+        af = AssociatedFile $
+                if null filename
+                        then Nothing
+                        else Just (toOsPath filename)
 #ifdef mingw32_HOST_OS
-	(firstliner, otherlines) = separate (== '\n') s
-	(secondliner, rest) = separate (== '\n') otherlines
-	firstline = dropWhileEnd (== '\r') firstliner
-	secondline = dropWhileEnd (== '\r') secondliner
-	mpid' = readish secondline
+        (firstliner, otherlines) = separate (== '\n') s
+        (secondliner, rest) = separate (== '\n') otherlines
+        firstline = dropWhileEnd (== '\r') firstliner
+        secondline = dropWhileEnd (== '\r') secondliner
+        mpid' = readish secondline
 #else
-	(firstline, rest) = separate (== '\n') s
+        (firstline, rest) = separate (== '\n') s
 #endif
-	filename
-		| end rest == "\n" = beginning rest
-		| otherwise = rest
-	bits = splitc ' ' firstline
-	numbits = length bits
-	time = if numbits > 0
-		then Just <$> parsePOSIXTime . encodeBS =<< headMaybe bits
-		else pure Nothing -- not failure
-	bytes = if numbits > 1
-		then Just <$> readish =<< headMaybe (drop 1 bits)
-		else pure Nothing -- not failure
+        filename
+                | end rest == "\n" = beginning rest
+                | otherwise = rest
+        bits = splitc ' ' firstline
+        numbits = length bits
+        time = if numbits > 0
+                then Just <$> parsePOSIXTime . encodeBS =<< headMaybe bits
+                else pure Nothing -- not failure
+        bytes = if numbits > 1
+                then Just <$> readish =<< headMaybe (drop 1 bits)
+                else pure Nothing -- not failure
 
 prop_read_write_transferinfo :: TransferInfo -> Bool
 prop_read_write_transferinfo info
-	| isJust (transferRemote info) = True -- remote not stored
-	| isJust (transferTid info) = True -- tid not stored
-	| otherwise = Just (info { transferPaused = False }) == info'
+        | isJust (transferRemote info) = True -- remote not stored
+        | isJust (transferTid info) = True -- tid not stored
+        | otherwise = Just (info { transferPaused = False }) == info'
   where
-	info' = readTransferInfo (transferPid info) (writeTransferInfo info)
+        info' = readTransferInfo (transferPid info) (writeTransferInfo info)
 

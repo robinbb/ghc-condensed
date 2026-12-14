@@ -84,7 +84,7 @@ instance (EquivResult a c, EquivResult b d) => EquivResult (a, b) (c, d) where
 instance (EquivResult a b) => EquivResult (Maybe a) (Maybe b) where
         equivresult Nothing Nothing = True
         equivresult (Just a) (Just b) = equivresult a b
-	equivresult _ _ = False
+        equivresult _ _ = False
 
 instance (EquivResult a b) => EquivResult [a] [b] where
         equivresult a b = and (map (uncurry equivresult) (zip a b))

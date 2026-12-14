@@ -11,8 +11,8 @@ import Data.List ((++))
 import Prelude (Integral(rem), Num((*), (+), (-)), RealFrac(truncate),
                 fromIntegral)
 
-import	PicType
-import	Consts
+import  PicType
+import  Consts
 import Data.Array
 
 -- Phase I: calculate the charge density rho
@@ -30,9 +30,9 @@ import Data.Array
 
 chargeDensity :: ParticleHeap -> Rho
 chargeDensity (xyPos, _) =
-	accumArray (+) 0 ((0,0), (n,n)) (accumCharge xyPos)
-	where
-	    n = nCell-1
+        accumArray (+) 0 ((0,0), (n,n)) (accumCharge xyPos)
+        where
+            n = nCell-1
 
 
 -- for each particle, calculate the distribution of density
@@ -41,15 +41,15 @@ chargeDensity (xyPos, _) =
 accumCharge :: [Position] -> [MeshAssoc]
 accumCharge [] = []
 accumCharge ((x,y):xys) =
-	[((i ,j ) , charge * (1-dx) * (1-dy))] ++
-	[((i',j ) , charge * dx * (1-dy))] ++
-	[((i ,j') , charge * (1-dx) * dy)] ++
-	[((i',j') , charge * dx * dy)] ++
-	accumCharge xys
-	where
-	    i = truncate x
-	    i' = (i+1) `rem` nCell
-	    j = truncate y
-	    j' = (j+1) `rem` nCell
-	    dx = x - fromIntegral i
-	    dy = y - fromIntegral j
+        [((i ,j ) , charge * (1-dx) * (1-dy))] ++
+        [((i',j ) , charge * dx * (1-dy))] ++
+        [((i ,j') , charge * (1-dx) * dy)] ++
+        [((i',j') , charge * dx * dy)] ++
+        accumCharge xys
+        where
+            i = truncate x
+            i' = (i+1) `rem` nCell
+            j = truncate y
+            j' = (j+1) `rem` nCell
+            dx = x - fromIntegral i
+            dy = y - fromIntegral j

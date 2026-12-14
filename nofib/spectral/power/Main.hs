@@ -33,15 +33,15 @@ rnfListOfRational :: [Rational] -> ()
 rnfListOfRational = foldr (\a b -> a `seq` b) ()
 
 main = replicateM_ 200 $ do {
-		(n:_) <- getArgs ;
-	    let { p = read n :: Int } ;
-	    let { salt = fromIntegral (min 0 p) } ;
-	    let { rnf = rnfListOfRational } ;
-	    rnf (extract p (sinx - sqrt (1-cosx^(2+salt)))) `seq` return ();
-	    rnf (extract p (sinx/cosx - revert (integral (1/(1+x^(2+salt)))))) `seq` return ();
-	    rnf (extract p ts) `seq` return ();
-	    rnf (extract p tree) `seq` return ();
-	  }
+                (n:_) <- getArgs ;
+            let { p = read n :: Int } ;
+            let { salt = fromIntegral (min 0 p) } ;
+            let { rnf = rnfListOfRational } ;
+            rnf (extract p (sinx - sqrt (1-cosx^(2+salt)))) `seq` return ();
+            rnf (extract p (sinx/cosx - revert (integral (1/(1+x^(2+salt)))))) `seq` return ();
+            rnf (extract p ts) `seq` return ();
+            rnf (extract p tree) `seq` return ();
+          }
 
 
 -- From Section 6
@@ -56,8 +56,8 @@ ts = 1 :+: ts^2
 data Ps a = Pz | a :+: Ps a
 
 extract :: Int -> Ps a -> [a]
-extract 0 _ 	     = []
-extract _ Pz 	     = []
+extract 0 _          = []
+extract _ Pz         = []
 extract n (x :+: ps) = x : extract (n-1) ps
 
 deriv:: Num a => Ps a -> Ps a
@@ -75,89 +75,89 @@ c .* (f :+: fs) = c*f :+: c.*fs
 
 x = 0 :+: 1 :+: Pz
 
-toList Pz = []						--(0)
+toList Pz = []                                          --(0)
 toList (f :+: fs) = f : (toList fs)
 
 takePs n fs = take n (toList fs)
 
-instance (Eq a, Num a) => Eq (Ps a) where			--(1)
-	Pz == Pz = True
-	Pz == (f :+: fs) = f==0 && Pz==fs
-	fs == Pz = Pz==fs
-	(f :+: fs) == (g :+: gs) = f==g && fs==gs
+instance (Eq a, Num a) => Eq (Ps a) where                       --(1)
+        Pz == Pz = True
+        Pz == (f :+: fs) = f==0 && Pz==fs
+        fs == Pz = Pz==fs
+        (f :+: fs) == (g :+: gs) = f==g && fs==gs
 
-instance (Show a, Num a) => Show (Ps a) where			--(2)
-	showsPrec p Pz = showsPrec p [0]
-	showsPrec p fs = showsPrec p (toList fs)
+instance (Show a, Num a) => Show (Ps a) where                   --(2)
+        showsPrec p Pz = showsPrec p [0]
+        showsPrec p fs = showsPrec p (toList fs)
 
 instance Num a => Num (Ps a) where
-	negate Pz = Pz
-	negate (f :+: fs) = -f :+: -fs
+        negate Pz = Pz
+        negate (f :+: fs) = -f :+: -fs
 
-	Pz + gs = gs
-	fs + Pz = fs
-	(f :+: fs) + (g :+: gs) = f+g :+: fs+gs
+        Pz + gs = gs
+        fs + Pz = fs
+        (f :+: fs) + (g :+: gs) = f+g :+: fs+gs
 
-	Pz * _ = Pz
-	_ * Pz = Pz
-	(f :+: fs) * (g :+: gs) =
-		f*g :+: f.*gs + g.*fs + x*fs*gs		--(3)
+        Pz * _ = Pz
+        _ * Pz = Pz
+        (f :+: fs) * (g :+: gs) =
+                f*g :+: f.*gs + g.*fs + x*fs*gs         --(3)
 
-	fromInteger 0 = Pz
-	fromInteger c = fromInteger c :+: Pz
-	abs = error "abs: not implemented"
-	signum = error "signum: not implemented"
+        fromInteger 0 = Pz
+        fromInteger c = fromInteger c :+: Pz
+        abs = error "abs: not implemented"
+        signum = error "signum: not implemented"
 
 instance (Eq a, Fractional a) => Fractional (Ps a) where
-	recip fs = 1/fs
+        recip fs = 1/fs
 
-	Pz/Pz = error "power series 0/0"
-	Pz / (0 :+: gs) = Pz / gs
-	Pz / _ = Pz
-	(0 :+: fs) / (0 :+: gs) = fs / gs
-	(f :+: fs) / (g :+: gs) = let q = f/g in
-		q :+: (fs - q.*gs)/(g :+: gs)
-	_ / _ = error "/: unexpected arguments"
-	fromRational = error "fromRational: not implemented"
+        Pz/Pz = error "power series 0/0"
+        Pz / (0 :+: gs) = Pz / gs
+        Pz / _ = Pz
+        (0 :+: fs) / (0 :+: gs) = fs / gs
+        (f :+: fs) / (g :+: gs) = let q = f/g in
+                q :+: (fs - q.*gs)/(g :+: gs)
+        _ / _ = error "/: unexpected arguments"
+        fromRational = error "fromRational: not implemented"
 
 compose Pz _ = Pz
 compose (f :+: _) Pz = f :+: Pz
 compose (f :+: fs) (0 :+: gs) = f :+: gs*(compose fs (0 :+: gs))
-compose (f :+: fs) gs = (f :+: Pz) + gs*(compose fs gs)	--(4)
+compose (f :+: fs) gs = (f :+: Pz) + gs*(compose fs gs) --(4)
 
 revert (0 :+: fs) = rs where
-	rs = 0 :+: 1/(compose fs rs)
-revert (_ :+: f1 :+: Pz) = -1/f1 :+: 1/f1 :+: Pz	--(5)
+        rs = 0 :+: 1/(compose fs rs)
+revert (_ :+: f1 :+: Pz) = -1/f1 :+: 1/f1 :+: Pz        --(5)
 revert _ = error "revert: unexpected argument"
 
 deriv Pz = Pz
 deriv (_ :+: fs) = deriv1 fs 1 where
-	deriv1 Pz _ = Pz
-	deriv1 (f :+: fs) n = n*f :+: (deriv1 fs (n+1))
+        deriv1 Pz _ = Pz
+        deriv1 (f :+: fs) n = n*f :+: (deriv1 fs (n+1))
 
-integral fs = 0 :+: (int1 fs 1) where			--(6)
-	int1 Pz _ = Pz
-	int1 (f :+: fs) n = f/n :+: (int1 fs (n+1))
+integral fs = 0 :+: (int1 fs 1) where                   --(6)
+        int1 Pz _ = Pz
+        int1 (f :+: fs) n = f/n :+: (int1 fs (n+1))
 
 instance (Eq a, Fractional a) => Floating (Ps a) where
-	sqrt Pz = Pz
-	sqrt (0 :+: 0 :+: fs) = 0 :+: (sqrt fs)
-	sqrt (1 :+: fs) = qs where
-		qs = 1 + integral((deriv (1:+:fs))/(2.*qs))
-	sqrt _ = error "sqrt: unexpected argument"
-	pi = error "pi: not implemented"
-	exp = error "exp: not implemented"
-	log = error "log: not implemented"
-	sin = error "sin: not implemented"
-	cos = error "cos: not implemented"
-	asin = error "asin: not implemented"
-	acos = error "acos: not implemented"
-	atan = error "atan: not implemented"
-	sinh = error "sinh: not implemented"
-	cosh = error "cosh: not implemented"
-	asinh = error "asinh: not implemented"
-	acosh = error "acosh: not implemented"
-	atanh = error "atanh: not implemented"
+        sqrt Pz = Pz
+        sqrt (0 :+: 0 :+: fs) = 0 :+: (sqrt fs)
+        sqrt (1 :+: fs) = qs where
+                qs = 1 + integral((deriv (1:+:fs))/(2.*qs))
+        sqrt _ = error "sqrt: unexpected argument"
+        pi = error "pi: not implemented"
+        exp = error "exp: not implemented"
+        log = error "log: not implemented"
+        sin = error "sin: not implemented"
+        cos = error "cos: not implemented"
+        asin = error "asin: not implemented"
+        acos = error "acos: not implemented"
+        atan = error "atan: not implemented"
+        sinh = error "sinh: not implemented"
+        cosh = error "cosh: not implemented"
+        asinh = error "asinh: not implemented"
+        acosh = error "acosh: not implemented"
+        atanh = error "atanh: not implemented"
 
 expx = 1 + (integral expx)
 sinx = integral cosx

@@ -42,44 +42,44 @@ data LockHandle = LockHandle OsPath HANDLE
 openLock :: OsPath -> IO LockHandle
 openLock lck = openLock' lck `catchNonAsync` lckerr
   where
-	lckerr e = do
-		-- Same error message displayed by git.
-		whenM (doesFileExist lck) $
-			hPutStrLn stderr $ unlines
-				[ "fatal: Unable to create '" ++ fromOsPath lck ++ "': " ++ show e
-				, ""
-				, "If no other git process is currently running, this probably means a"
-				, "git process crashed in this repository earlier. Make sure no other git"
-				, "process is running and remove the file manually to continue."
-				]
-		throwM e
+        lckerr e = do
+                -- Same error message displayed by git.
+                whenM (doesFileExist lck) $
+                        hPutStrLn stderr $ unlines
+                                [ "fatal: Unable to create '" ++ fromOsPath lck ++ "': " ++ show e
+                                , ""
+                                , "If no other git process is currently running, this probably means a"
+                                , "git process crashed in this repository earlier. Make sure no other git"
+                                , "process is running and remove the file manually to continue."
+                                ]
+                throwM e
 
 openLock' :: OsPath -> IO LockHandle
 openLock' lck = do
 #ifndef mingw32_HOST_OS
-	-- On unix, git simply uses O_EXCL
-	h <- openFdWithMode (fromOsPath lck) ReadWrite (Just 0O666)
-		(defaultFileFlags { exclusive = True }) (CloseOnExecFlag True)
+        -- On unix, git simply uses O_EXCL
+        h <- openFdWithMode (fromOsPath lck) ReadWrite (Just 0O666)
+                (defaultFileFlags { exclusive = True }) (CloseOnExecFlag True)
 #else
-	-- It's not entirely clear how git manages locking on Windows,
-	-- since it's buried in the portability layer, and different
-	-- versions of git for windows use different portability layers.
-	-- But, we can be fairly sure that holding the lock file open on
-	-- windows is enough to prevent another process from opening it.
-	--
-	-- So, all that's needed is a way to open the file, that fails
-	-- if the file already exists. Using CreateFile with CREATE_NEW 
-	-- accomplishes that.
-	h <- createFile (fromOsPath lck) gENERIC_WRITE fILE_SHARE_NONE Nothing
-		cREATE_NEW fILE_ATTRIBUTE_NORMAL Nothing
+        -- It's not entirely clear how git manages locking on Windows,
+        -- since it's buried in the portability layer, and different
+        -- versions of git for windows use different portability layers.
+        -- But, we can be fairly sure that holding the lock file open on
+        -- windows is enough to prevent another process from opening it.
+        --
+        -- So, all that's needed is a way to open the file, that fails
+        -- if the file already exists. Using CreateFile with CREATE_NEW 
+        -- accomplishes that.
+        h <- createFile (fromOsPath lck) gENERIC_WRITE fILE_SHARE_NONE Nothing
+                cREATE_NEW fILE_ATTRIBUTE_NORMAL Nothing
 #endif
-	return (LockHandle lck h)
+        return (LockHandle lck h)
 
 closeLock :: LockHandle -> IO ()
 closeLock (LockHandle lck h) = do
 #ifndef mingw32_HOST_OS
-	closeFd h
+        closeFd h
 #else
-	closeHandle h
+        closeHandle h
 #endif
-	removeFile lck
+        removeFile lck

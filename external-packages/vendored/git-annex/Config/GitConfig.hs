@@ -22,20 +22,20 @@ import Logs.Config
  -}
 getGitConfigVal :: (GitConfig -> GlobalConfigurable a) -> Annex a
 getGitConfigVal f = getGitConfigVal' f >>= \case
-	HasGlobalConfig c -> return c
-	DefaultConfig d -> return d
-	HasGitConfig c -> return c
+        HasGlobalConfig c -> return c
+        DefaultConfig d -> return d
+        HasGitConfig c -> return c
 
 getGitConfigVal' :: (GitConfig -> GlobalConfigurable a) -> Annex (GlobalConfigurable a)
 getGitConfigVal' f = (f <$> Annex.getGitConfig) >>= \case
-	DefaultConfig _ -> do
-		r <- Annex.gitRepo
-		m <- loadGlobalConfig
-		let globalgc = extractGitConfig FromGlobalConfig (r { config = m })
-		-- This merge of the repo-global config and the git
-		-- config makes all repository-global default
-		-- values populate the GitConfig with HasGlobalConfig
-		-- values, so it will only need to be done once.
-		Annex.overrideGitConfig (\gc -> mergeGitConfig gc globalgc)
-		f <$> Annex.getGitConfig
-	c -> return c
+        DefaultConfig _ -> do
+                r <- Annex.gitRepo
+                m <- loadGlobalConfig
+                let globalgc = extractGitConfig FromGlobalConfig (r { config = m })
+                -- This merge of the repo-global config and the git
+                -- config makes all repository-global default
+                -- values populate the GitConfig with HasGlobalConfig
+                -- values, so it will only need to be done once.
+                Annex.overrideGitConfig (\gc -> mergeGitConfig gc globalgc)
+                f <$> Annex.getGitConfig
+        c -> return c

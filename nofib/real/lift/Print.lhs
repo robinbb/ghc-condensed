@@ -27,50 +27,50 @@ pprintLevel prints expressions whose binder is an (Expr, Level) pair.
 > pprintLevel :: (Expr ([Char], Integer)) -> [Char]
 >
 > pprintLevel = pprint (\(name,level) -> i_concat [ i_str name, i_str "{",
->						    i_num level, i_str "}" ])
+>                                                   i_num level, i_str "}" ])
 
 Now we have to print supercombinators too:
 
 > pprintSCs scs = i_mkstr (i_concat (map ppsc scs))
 > ppsc (name, args, rhs) =
->	i_concat [ i_newline, i_str name, i_str " ",
->		   i_interleave (i_str " ") (map i_str args),
->		   i_str " = ",
->		   i_indent 6 (ppr i_str rhs) ]
+>       i_concat [ i_newline, i_str name, i_str " ",
+>                  i_interleave (i_str " ") (map i_str args),
+>                  i_str " = ",
+>                  i_indent 6 (ppr i_str rhs) ]
 
 The function @ppr@ does most of the work.
 
 > ppr pb (EAp e1 e2) = i_concat [ppr pb e1, i_space, ppr_atomic pb e2]
 > ppr pb (ELet isrec defs e) =
->   i_concat [	i_str keyword, i_newline,
->		i_indent 4 (i_interleave (i_str ";\n") (map (ppr_def pb) defs)),
->		i_str "\nin ",
->		ppr pb e
+>   i_concat [  i_str keyword, i_newline,
+>               i_indent 4 (i_interleave (i_str ";\n") (map (ppr_def pb) defs)),
+>               i_str "\nin ",
+>               ppr pb e
 >   ]
 >   where
 >   keyword | isrec     = "letrec"
->	    | otherwise = "let"
+>           | otherwise = "let"
 > ppr pb (ELam args body) =
 >   i_concat [ i_str "\\[",
->	       i_interleave (i_str ",") (map pb args),
->	       i_str "] ", ppr pb body ]
+>              i_interleave (i_str ",") (map pb args),
+>              i_str "] ", ppr pb body ]
 >
 > ppr pb e = ppr_atomic pb e
 >
-> ppr_atomic _ (EConst (CNum n)) 	= i_num n
-> ppr_atomic _ (EConst (CFun name))	= i_str name
-> ppr_atomic _ (EConst (CBool b))	= i_str (show b)
-> ppr_atomic _ (EVar v) 		= i_str v
+> ppr_atomic _ (EConst (CNum n))        = i_num n
+> ppr_atomic _ (EConst (CFun name))     = i_str name
+> ppr_atomic _ (EConst (CBool b))       = i_str (show b)
+> ppr_atomic _ (EVar v)                 = i_str v
 > ppr_atomic pb e = i_concat [i_str "(", ppr pb e, i_str ")"]
 
 @ppr_def@ constructs the @iseq@ for a definition.  The only
 complication is that the arguments may be annotated.
 
 > ppr_def pb (binder, (ELam args body)) =
->   i_concat [	pb binder, i_space,
->		i_interleave i_space (map pb args),
->		i_str " = ",
->		ppr pb body
+>   i_concat [  pb binder, i_space,
+>               i_interleave i_space (map pb args),
+>               i_str " = ",
+>               ppr pb body
 >   ]
 > ppr_def pb (binder, rhs) = i_concat [pb binder, i_str " = ", ppr pb rhs]
 >
@@ -122,9 +122,9 @@ above.
 > i_interleave :: Iseq -> [Iseq] -> Iseq
 > i_interleave _ []  = i_nil
 > i_interleave is iss = foldr1 glue iss
->		    	where glue is1 is2 = is1 `i_append` (is `i_append` is2)
+>                       where glue is1 is2 = is1 `i_append` (is `i_append` is2)
 >                             foldr1 _ [x] = x
->			      foldr1 f (x:xs) = f x (foldr1 f xs)
+>                             foldr1 f (x:xs) = f x (foldr1 f xs)
 >                             foldr1 _ _ = error "foldr1: unexpected arguments"
 
 Finally @i_num@ converts an integer  to an @Iseq@.
@@ -132,8 +132,8 @@ Finally @i_num@ converts an integer  to an @Iseq@.
 > i_num :: (Show a, Num a) => a -> Iseq
 > i_num = i_str . show
 
-> i_newline 	= i_str "\n"
-> i_space 	= i_str " "
+> i_newline     = i_str "\n"
+> i_space       = i_str " "
 
 
 An @Oseq@ is a function whose arguments are a number giving the
@@ -171,8 +171,8 @@ return the character:
 
 > i_char :: Char -> Iseq
 > i_char '\n' rest indent _ = '\n' : rest indent True
-> i_char c    rest indent False	= c    : rest indent False
-> i_char c    rest indent True	= pspaces indent (c : rest indent False)
+> i_char c    rest indent False = c    : rest indent False
+> i_char c    rest indent True  = pspaces indent (c : rest indent False)
 
 The @i_indent@ function manipulates the @indent@ arguments of its
 component @Oseq@s:

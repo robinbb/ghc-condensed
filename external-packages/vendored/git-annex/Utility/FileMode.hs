@@ -6,11 +6,10 @@
  -}
 
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.FileMode (
-	module Utility.FileMode,
-	FileMode,
+        module Utility.FileMode,
+        FileMode,
 ) where
 
 import Prelude (fromInteger)
@@ -44,22 +43,22 @@ modifyFileMode f convert = void $ modifyFileMode' f convert
 
 modifyFileMode' :: OsPath -> (FileMode -> FileMode) -> IO FileMode
 modifyFileMode' f convert = do
-	s <- R.getFileStatus f'
-	let old = fileMode s
-	let new = convert old
-	when (new /= old) $
-		R.setFileMode f' new
-	return old
+        s <- R.getFileStatus f'
+        let old = fileMode s
+        let new = convert old
+        when (new /= old) $
+                R.setFileMode f' new
+        return old
   where
-	f' = fromOsPath f
+        f' = fromOsPath f
 
 {- Runs an action after changing a file's mode, then restores the old mode. -}
 withModifiedFileMode :: OsPath -> (FileMode -> FileMode) -> IO a -> IO a
 withModifiedFileMode file convert a = bracket setup cleanup go
   where
-	setup = modifyFileMode' file convert
-	cleanup oldmode = modifyFileMode file (const oldmode)
-	go _ = a
+        setup = modifyFileMode' file convert
+        cleanup oldmode = modifyFileMode file (const oldmode)
+        go _ = a
 
 {- Adds the specified FileModes to the input mode, leaving the rest
  - unchanged. -}
@@ -81,10 +80,10 @@ executeModes = [ownerExecuteMode, groupExecuteMode, otherExecuteMode]
 
 otherGroupModes :: [FileMode]
 otherGroupModes = 
-	[ groupReadMode, otherReadMode
-	, groupWriteMode, otherWriteMode
-	, groupExecuteMode, otherExecuteMode
-	]
+        [ groupReadMode, otherReadMode
+        , groupWriteMode, otherWriteMode
+        , groupExecuteMode, otherExecuteMode
+        ]
 
 {- Removes the write bits from a file. -}
 preventWrite :: OsPath -> IO ()
@@ -101,9 +100,9 @@ allowRead f = modifyFileMode f $ addModes [ownerReadMode]
 {- Allows owner and group to read and write to a file. -}
 groupSharedModes :: [FileMode]
 groupSharedModes =
-	[ ownerWriteMode, groupWriteMode
-	, ownerReadMode, groupReadMode
-	]
+        [ ownerWriteMode, groupWriteMode
+        , ownerReadMode, groupReadMode
+        ]
 
 groupWriteRead :: OsPath -> IO ()
 groupWriteRead f = modifyFileMode f $ addModes groupSharedModes
@@ -123,19 +122,19 @@ data ModeSetter = ModeSetter FileMode (OsPath -> IO ())
  - created with the right mode. -}
 applyModeSetter :: Maybe ModeSetter -> OsPath -> (Maybe FileMode -> IO a) -> IO a
 applyModeSetter (Just (ModeSetter mode modeaction)) file a = do
-	r <- a (Just mode)
-	void $ tryIO $ modeaction file
-	return r
+        r <- a (Just mode)
+        void $ tryIO $ modeaction file
+        return r
 applyModeSetter Nothing _ a = 
-	a Nothing
+        a Nothing
 
 withUmask :: (MonadIO m, MonadMask m) => FileMode -> m a -> m a
 #ifndef mingw32_HOST_OS
 withUmask umask a = bracket setup cleanup go
   where
-	setup = liftIO $ setFileCreationMask umask
-	cleanup = liftIO . setFileCreationMask
-	go _ = a
+        setup = liftIO $ setFileCreationMask umask
+        cleanup = liftIO . setFileCreationMask
+        go _ = a
 #else
 withUmask _ a = a
 #endif
@@ -144,16 +143,16 @@ getUmask :: IO FileMode
 #ifndef mingw32_HOST_OS
 getUmask = bracket setup cleanup return
   where
-	setup = setFileCreationMask nullFileMode
-	cleanup = setFileCreationMask
+        setup = setFileCreationMask nullFileMode
+        cleanup = setFileCreationMask
 #else
 getUmask = return nullFileMode
 #endif
 
 defaultFileMode :: IO FileMode
 defaultFileMode = do
-	umask <- getUmask
-	return $ intersectFileModes (complement umask) stdFileMode
+        umask <- getUmask
+        return $ intersectFileModes (complement umask) stdFileMode
 
 combineModes :: [FileMode] -> FileMode
 combineModes [] = 0
@@ -184,16 +183,16 @@ setSticky f = modifyFileMode f $ addModes [stickyMode]
  -}
 writeFileProtected :: OsPath -> String -> IO ()
 writeFileProtected file content = writeFileProtected' file 
-	(\h -> hPutStr h content)
+        (\h -> hPutStr h content)
 
 writeFileProtected' :: OsPath -> (Handle -> IO ()) -> IO ()
 writeFileProtected' file writer = bracket setup cleanup writer
   where
-	setup = do
-		h <- protectedOutput $ F.openFile file WriteMode
-		void $ tryIO $ modifyFileMode file $ removeModes otherGroupModes
-		return h
-	cleanup = hClose
+        setup = do
+                h <- protectedOutput $ F.openFile file WriteMode
+                void $ tryIO $ modifyFileMode file $ removeModes otherGroupModes
+                return h
+        cleanup = hClose
 
 protectedOutput :: IO a -> IO a
 protectedOutput = withUmask 0o0077

@@ -15,8 +15,8 @@ import Types.Availability
 
 checkPathAvailability :: Bool -> OsPath -> Annex Availability
 checkPathAvailability islocal d
-	| not islocal = return GloballyAvailable
-	| otherwise = ifM (liftIO $ doesDirectoryExist d)
-		( return LocallyAvailable
-		, return Unavailable
-		)
+        | not islocal = return GloballyAvailable
+        | otherwise = ifM (liftIO $ doesDirectoryExist d)
+                ( return LocallyAvailable
+                , return Unavailable
+                )
