@@ -18,8 +18,8 @@
 -- Split off from "Distribution.Simple.Setup" to break import cycles.
 module Distribution.Simple.Flag
   ( Flag
-  , pattern Flag
-  , pattern NoFlag
+  , data Flag
+  , data NoFlag
   , allFlags
   , toFlag
   , fromFlag

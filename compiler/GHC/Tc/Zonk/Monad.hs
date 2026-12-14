@@ -6,7 +6,7 @@
 -- See Note [Module structure for zonking] in GHC.Tc.Zonk.Type.
 module GHC.Tc.Zonk.Monad
   ( -- * The 'ZonkM' monad, a stripped down 'TcM' for zonking
-    ZonkM, pattern ZonkM, runZonkM
+    ZonkM, data ZonkM, runZonkM
   , ZonkGblEnv(..), getZonkGblEnv, getZonkTcLevel
 
    -- ** Logging within 'ZonkM'

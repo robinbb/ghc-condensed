@@ -3,7 +3,7 @@ module Data.Time.Calendar.OrdinalDate.Compat (
     Day, Year, DayOfYear, WeekOfYear,
     toOrdinalDate,
     fromOrdinalDate,
-    pattern YearDay,
+    data YearDay,
     fromOrdinalDateValid,
     showOrdinalDate,
     isLeapYear,

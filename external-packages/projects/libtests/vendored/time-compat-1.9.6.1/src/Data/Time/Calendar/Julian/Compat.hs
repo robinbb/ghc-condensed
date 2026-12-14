@@ -15,7 +15,7 @@ module Data.Time.Calendar.Julian.Compat (
 
     toJulian,fromJulian,
 #if __GLASGOW_HASKELL__ >= 710
-    pattern JulianYearMonthDay,
+    data JulianYearMonthDay,
 #endif
     fromJulianValid,showJulian,julianMonthLength,
 

@@ -15,8 +15,8 @@ module Data.ByteString.Lens
   ( IsByteString(..)
   , unpackedBytes
   , unpackedChars
-  , pattern Bytes
-  , pattern Chars
+  , data Bytes
+  , data Chars
   ) where
 
 import Data.Char (Char)

@@ -36,7 +36,7 @@ import Distribution.Simple.Program
 import Distribution.Simple.Compiler
 import Distribution.Verbosity
 import Distribution.System
-import Distribution.Simple.Setup (pattern Flag)
+import Distribution.Simple.Setup (data Flag)
 
 import qualified Data.Monoid as M
 

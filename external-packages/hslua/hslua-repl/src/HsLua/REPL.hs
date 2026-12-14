@@ -39,7 +39,7 @@ import Control.Applicative ((<|>))
 import Control.Monad (void, when)
 import Data.ByteString (ByteString)
 import Data.Text (Text)
-import Lua (pattern LUA_COPYRIGHT)
+import Lua (data LUA_COPYRIGHT)
 import HsLua.Core
 import System.Console.Isocline
 import qualified Data.ByteString.Char8 as Char8

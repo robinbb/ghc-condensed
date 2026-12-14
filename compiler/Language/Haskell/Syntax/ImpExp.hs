@@ -173,7 +173,6 @@ data IEWildcard
 data IEWrappedName p
   = IEName    (XIEName p)    (LIdP p)  -- ^ unadorned name, e.g @myFun@
   | IEDefault (XIEDefault p) (LIdP p)  -- ^ @default X ()@, see Note [Named default declarations] in GHC.Tc.Gen.Default
-  | IEPattern (XIEPattern p) (LIdP p)  -- ^ @pattern X@
   | IEType    (XIEType p)    (LIdP p)  -- ^ @type (:+:)@
   | IEData    (XIEData p)    (LIdP p)  -- ^ @data (:+:)@
   | XIEWrappedName !(XXIEWrappedName p)

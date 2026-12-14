@@ -63,9 +63,9 @@ module Data.Text
     , empty
 
     -- * Pattern matching
-    , pattern Empty
-    , pattern (:<)
-    , pattern (:>)
+    , data Empty
+    , data (:<)
+    , data (:>)
 
     -- * Basic interface
     , cons

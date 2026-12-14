@@ -23,7 +23,7 @@ import Test.Hspec
 import Test.Hspec.QuickCheck
 import Test.HUnit ((@?=))
 import Test.QuickCheck hiding (NonEmptyList(..))
-import Test.QuickCheck.Function (pattern Fn)
+import Test.QuickCheck.Function (data Fn)
 import qualified Test.QuickCheck.Modifiers as QCM
 
 import Data.Text (Text)

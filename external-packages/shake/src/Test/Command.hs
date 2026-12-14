@@ -52,7 +52,9 @@ main = testBuild test $ do
             ,"main = do"
             ,"    args <- getArgs"
             ,"    exe <- getExecutablePath"
-            ,"    forM_ args $ \\(a:rg) -> do"
+            ,"    forM_ args $ \\arg -> case arg of"
+            ,"      [] -> error \"shake_helper: empty argument\""
+            ,"      (a:rg) -> do"
             ,"        case a of"
             ,"            'o' -> putStrLn rg"
             ,"            'e' -> hPutStrLn stderr rg"
@@ -63,6 +65,7 @@ main = testBuild test $ do
             ,"            'r' -> LBS.putStr $ LBS.replicate (read rg) 'x'"
             ,"            'i' -> putStr =<< getContents"
             ,"            's' -> void $ readProcess exe [rg] \"\""
+            ,"            _ -> error (\"shake_helper: unknown argument \" ++ arg)"
             ,"        hFlush stdout"
             ,"        hFlush stderr"
             ]

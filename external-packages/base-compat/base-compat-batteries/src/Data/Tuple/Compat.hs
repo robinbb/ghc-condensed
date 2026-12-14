@@ -8,7 +8,7 @@ module Data.Tuple.Compat
     Solo(MkSolo, Solo)
 #elif 1
     Solo(Solo)
-  , pattern MkSolo
+  , data MkSolo
 #else
     Solo(MkSolo, Solo)
 #endif
@@ -26,10 +26,10 @@ module Data.Tuple.Compat
 import "base-compat" Data.Tuple.Compat
 #elif 1
 import "base-compat" Data.Tuple.Compat
-import "OneTuple" Data.Tuple.Solo (pattern MkSolo)
+import "OneTuple" Data.Tuple.Solo (data MkSolo)
 #elif 1
 import "base-compat" Data.Tuple.Compat
-import "OneTuple" Data.Tuple.Solo (pattern MkSolo, getSolo)
+import "OneTuple" Data.Tuple.Solo (data MkSolo, getSolo)
 #else
 import "base" Data.Tuple
 import "OneTuple" Data.Tuple.Solo

@@ -174,8 +174,8 @@ import Distribution.Simple.Flag
   , maybeToFlag
   , mergeListFlag
   , toFlag
-  , pattern Flag
-  , pattern NoFlag
+  , data Flag
+  , data NoFlag
   )
 import Distribution.Simple.InstallDirs
   ( InstallDirs (..)

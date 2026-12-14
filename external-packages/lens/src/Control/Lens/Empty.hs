@@ -20,7 +20,7 @@
 module Control.Lens.Empty
   (
     AsEmpty(..)
-  , pattern Empty
+  , data Empty
   ) where
 
 import Control.Lens.Iso

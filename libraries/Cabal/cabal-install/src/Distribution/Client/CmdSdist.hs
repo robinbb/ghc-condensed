@@ -104,7 +104,7 @@ import Distribution.Simple.Setup
   , optionVerbosity
   , toFlag
   , trueArg
-  , pattern Flag
+  , data Flag
   )
 import Distribution.Simple.SrcDist
   ( listPackageSourcesWithDie

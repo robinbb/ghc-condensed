@@ -1,13 +1,5 @@
 -- The following program should trigger all warnings in the -Wcompat
--- warning group.
+-- warning group. The group is empty in this compiler, so it triggers
+-- none.
 
-{-# LANGUAGE PatternSynonyms #-}
-
-module WCompatWarningsOnOff
-  ( pattern Just, pattern Left, pattern (:|)    -- triggers -Wpattern-namespace-specifier
-  ) where
-
-import Prelude  -- prelude-imports: no dump; list the names by hand
-
-import Data.List.NonEmpty (pattern (:|))        -- triggers -Wpattern-namespace-specifier
-
+module WCompatWarningsOnOff where

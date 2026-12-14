@@ -16,9 +16,9 @@ module Numeric.Natural.Lens
   ( _Pair
   , _Sum
   , _Naturals
-  , pattern Pair
-  , pattern Sum
-  , pattern Naturals
+  , data Pair
+  , data Sum
+  , data Naturals
   ) where
 
 import Data.Eq ((==))

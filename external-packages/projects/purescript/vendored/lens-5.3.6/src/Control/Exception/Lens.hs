@@ -43,106 +43,106 @@ module Control.Exception.Lens
   , mappedException, mappedException'
   -- * Exceptions
   , exception
-  , pattern Exception
+  , data Exception
   -- * Exception Handlers
   , Handleable(..)
   -- ** IOExceptions
   , AsIOException(..)
-  , pattern IOException_
+  , data IOException_
   -- ** Arithmetic Exceptions
   , AsArithException(..)
   , _Overflow, _Underflow, _LossOfPrecision, _DivideByZero, _Denormal
   , _RatioZeroDenominator
-  , pattern ArithException_
-  , pattern Overflow_
-  , pattern Underflow_
-  , pattern LossOfPrecision_
-  , pattern DivideByZero_
-  , pattern Denormal_
-  , pattern RatioZeroDenominator_
+  , data ArithException_
+  , data Overflow_
+  , data Underflow_
+  , data LossOfPrecision_
+  , data DivideByZero_
+  , data Denormal_
+  , data RatioZeroDenominator_
   -- ** Array Exceptions
   , AsArrayException(..)
   , _IndexOutOfBounds
   , _UndefinedElement
-  , pattern ArrayException_
-  , pattern IndexOutOfBounds_
-  , pattern UndefinedElement_
+  , data ArrayException_
+  , data IndexOutOfBounds_
+  , data UndefinedElement_
   -- ** Assertion Failed
   , AsAssertionFailed(..)
-  , pattern AssertionFailed__
-  , pattern AssertionFailed_
+  , data AssertionFailed__
+  , data AssertionFailed_
   -- ** Async Exceptions
   , AsAsyncException(..)
   , _StackOverflow
   , _HeapOverflow
   , _ThreadKilled
   , _UserInterrupt
-  , pattern AsyncException_
-  , pattern StackOverflow_
-  , pattern HeapOverflow_
-  , pattern ThreadKilled_
-  , pattern UserInterrupt_
+  , data AsyncException_
+  , data StackOverflow_
+  , data HeapOverflow_
+  , data ThreadKilled_
+  , data UserInterrupt_
   -- ** Non-Termination
   , AsNonTermination(..)
-  , pattern NonTermination__
-  , pattern NonTermination_
+  , data NonTermination__
+  , data NonTermination_
   -- ** Nested Atomically
   , AsNestedAtomically(..)
-  , pattern NestedAtomically__
-  , pattern NestedAtomically_
+  , data NestedAtomically__
+  , data NestedAtomically_
   -- ** Blocked Indefinitely
   -- *** on MVar
   , AsBlockedIndefinitelyOnMVar(..)
-  , pattern BlockedIndefinitelyOnMVar__
-  , pattern BlockedIndefinitelyOnMVar_
+  , data BlockedIndefinitelyOnMVar__
+  , data BlockedIndefinitelyOnMVar_
   -- *** on STM
   , AsBlockedIndefinitelyOnSTM(..)
-  , pattern BlockedIndefinitelyOnSTM__
-  , pattern BlockedIndefinitelyOnSTM_
+  , data BlockedIndefinitelyOnSTM__
+  , data BlockedIndefinitelyOnSTM_
   -- ** Deadlock
   , AsDeadlock(..)
-  , pattern Deadlock__
-  , pattern Deadlock_
+  , data Deadlock__
+  , data Deadlock_
   -- ** No Such Method
   , AsNoMethodError(..)
-  , pattern NoMethodError__
-  , pattern NoMethodError_
+  , data NoMethodError__
+  , data NoMethodError_
   -- ** Pattern Match Failure
   , AsPatternMatchFail(..)
-  , pattern PatternMatchFail__
-  , pattern PatternMatchFail_
+  , data PatternMatchFail__
+  , data PatternMatchFail_
   -- ** Record
   , AsRecConError(..)
   , AsRecSelError(..)
   , AsRecUpdError(..)
-  , pattern RecConError__
-  , pattern RecConError_
-  , pattern RecSelError__
-  , pattern RecSelError_
-  , pattern RecUpdError__
-  , pattern RecUpdError_
+  , data RecConError__
+  , data RecConError_
+  , data RecSelError__
+  , data RecSelError_
+  , data RecUpdError__
+  , data RecUpdError_
   -- ** Error Call
   , AsErrorCall(..)
-  , pattern ErrorCall__
-  , pattern ErrorCall_
+  , data ErrorCall__
+  , data ErrorCall_
   -- ** Allocation Limit Exceeded
   , AsAllocationLimitExceeded(..)
-  , pattern AllocationLimitExceeded__
-  , pattern AllocationLimitExceeded_
+  , data AllocationLimitExceeded__
+  , data AllocationLimitExceeded_
   -- ** Type Error
   , AsTypeError(..)
-  , pattern TypeError__
-  , pattern TypeError_
+  , data TypeError__
+  , data TypeError_
 #if MIN_VERSION_base(4,10,0)
   -- ** Compaction Failed
   , AsCompactionFailed(..)
-  , pattern CompactionFailed__
-  , pattern CompactionFailed_
+  , data CompactionFailed__
+  , data CompactionFailed_
 #endif
   -- * Handling Exceptions
   , AsHandlingException(..)
-  , pattern HandlingException__
-  , pattern HandlingException_
+  , data HandlingException__
+  , data HandlingException_
   ) where
 
 import Control.Applicative

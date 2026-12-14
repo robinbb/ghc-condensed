@@ -47,56 +47,56 @@ module Lua
   , Number (..)
     -- *** Booleans
   , LuaBool (..)
-  , pattern TRUE
-  , pattern FALSE
+  , data TRUE
+  , data FALSE
     -- ** Stack indices
   , StackIndex (..)
-  , pattern LUA_REGISTRYINDEX
+  , data LUA_REGISTRYINDEX
     -- ** Function calling
   , NumArgs (..)
   , NumResults (..)
-  , pattern LUA_MULTRET
+  , data LUA_MULTRET
     -- ** Basic types
   , TypeCode (..)
-  , pattern LUA_TNONE
-  , pattern LUA_TNIL
-  , pattern LUA_TBOOLEAN
-  , pattern LUA_TLIGHTUSERDATA
-  , pattern LUA_TNUMBER
-  , pattern LUA_TSTRING
-  , pattern LUA_TTABLE
-  , pattern LUA_TFUNCTION
-  , pattern LUA_TUSERDATA
-  , pattern LUA_TTHREAD
+  , data LUA_TNONE
+  , data LUA_TNIL
+  , data LUA_TBOOLEAN
+  , data LUA_TLIGHTUSERDATA
+  , data LUA_TNUMBER
+  , data LUA_TSTRING
+  , data LUA_TTABLE
+  , data LUA_TFUNCTION
+  , data LUA_TUSERDATA
+  , data LUA_TTHREAD
     -- ** Relational operator codes
   , OPCode (..)
-  , pattern LUA_OPEQ
-  , pattern LUA_OPLT
-  , pattern LUA_OPLE
+  , data LUA_OPEQ
+  , data LUA_OPLT
+  , data LUA_OPLE
     -- ** Codes for arithmetic operations
-  , pattern LUA_OPADD
-  , pattern LUA_OPSUB
-  , pattern LUA_OPMUL
-  , pattern LUA_OPDIV
-  , pattern LUA_OPIDIV
-  , pattern LUA_OPMOD
-  , pattern LUA_OPPOW
-  , pattern LUA_OPUNM
-  , pattern LUA_OPBNOT
-  , pattern LUA_OPBAND
-  , pattern LUA_OPBOR
-  , pattern LUA_OPBXOR
-  , pattern LUA_OPSHL
-  , pattern LUA_OPSHR
+  , data LUA_OPADD
+  , data LUA_OPSUB
+  , data LUA_OPMUL
+  , data LUA_OPDIV
+  , data LUA_OPIDIV
+  , data LUA_OPMOD
+  , data LUA_OPPOW
+  , data LUA_OPUNM
+  , data LUA_OPBNOT
+  , data LUA_OPBAND
+  , data LUA_OPBOR
+  , data LUA_OPBXOR
+  , data LUA_OPSHL
+  , data LUA_OPSHR
     -- ** Status codes
   , StatusCode (..)
-  , pattern LUA_OK
-  , pattern LUA_YIELD
-  , pattern LUA_ERRRUN
-  , pattern LUA_ERRSYNTAX
-  , pattern LUA_ERRMEM
-  , pattern LUA_ERRERR
-  , pattern LUA_ERRFILE
+  , data LUA_OK
+  , data LUA_YIELD
+  , data LUA_ERRRUN
+  , data LUA_ERRSYNTAX
+  , data LUA_ERRMEM
+  , data LUA_ERRERR
+  , data LUA_ERRFILE
 
     -- * Stack index helpers
   , nthTop
@@ -187,17 +187,17 @@ module Lua
     -- ** Garbage-collection
   , lua_gc
   , GCCode (..)
-  , pattern LUA_GCSTOP
-  , pattern LUA_GCRESTART
-  , pattern LUA_GCCOLLECT
-  , pattern LUA_GCCOUNT
-  , pattern LUA_GCCOUNTB
-  , pattern LUA_GCSTEP
-  , pattern LUA_GCSETPAUSE
-  , pattern LUA_GCSETSTEPMUL
-  , pattern LUA_GCISRUNNING
-  , pattern LUA_GCGEN
-  , pattern LUA_GCINC
+  , data LUA_GCSTOP
+  , data LUA_GCRESTART
+  , data LUA_GCCOLLECT
+  , data LUA_GCCOUNT
+  , data LUA_GCCOUNTB
+  , data LUA_GCSTEP
+  , data LUA_GCSETPAUSE
+  , data LUA_GCSETSTEPMUL
+  , data LUA_GCISRUNNING
+  , data LUA_GCGEN
+  , data LUA_GCINC
     -- ** Warning-related functions
   , lua_warning
   , lua_setwarnf
@@ -220,8 +220,8 @@ module Lua
   , preloadTableRegistryField
     -- ** References
   , Reference (..)
-  , pattern LUA_REFNIL
-  , pattern LUA_NOREF
+  , data LUA_REFNIL
+  , data LUA_NOREF
   , fromReference
   , toReference
 
@@ -262,12 +262,12 @@ module Lua
   , hslua_pushhsfunction
 
     -- * Predefined values in the registry
-  , pattern LUA_RIDX_GLOBALS
+  , data LUA_RIDX_GLOBALS
 
     -- * Version and copyright info
-  , pattern LUA_VERSION
-  , pattern LUA_RELEASE
-  , pattern LUA_COPYRIGHT
+  , data LUA_VERSION
+  , data LUA_RELEASE
+  , data LUA_COPYRIGHT
   ) where
 
 import Control.Monad ((>>), (>>=))

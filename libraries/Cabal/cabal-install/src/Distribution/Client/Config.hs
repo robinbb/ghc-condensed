@@ -196,8 +196,8 @@ import Distribution.Simple.Setup
   , programDbOptions
   , programDbPaths'
   , toFlag
-  , pattern Flag
-  , pattern NoFlag
+  , data Flag
+  , data NoFlag
   )
 import Distribution.Simple.Utils
   ( cabalVersion

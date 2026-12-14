@@ -25,7 +25,7 @@ import Distribution.Simple.Setup
   , flagToList
   , toFlag
   , trueArg
-  , pattern Flag
+  , data Flag
   )
 
 import Distribution.Client.Types.InstallMethod

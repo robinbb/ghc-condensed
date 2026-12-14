@@ -31,7 +31,7 @@ import Data.ByteString.Lazy
 import Data.ByteString.Lazy.Internal
 #endif
 import Data.Bits (FiniteBits, isSigned)
-import Data.ByteString.Internal (pattern BS, plusForeignPtr)
+import Data.ByteString.Internal (data BS, plusForeignPtr)
 import Data.Int
 import Data.Word
 import Foreign.ForeignPtr (ForeignPtr)

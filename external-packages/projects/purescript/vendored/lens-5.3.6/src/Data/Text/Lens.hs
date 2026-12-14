@@ -15,7 +15,7 @@ module Data.Text.Lens
   ( IsText(..)
   , unpacked
   , _Text
-  , pattern Text
+  , data Text
   ) where
 
 import Data.Char (Char)

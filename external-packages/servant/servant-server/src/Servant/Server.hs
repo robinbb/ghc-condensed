@@ -22,7 +22,7 @@ module Servant.Server
   , emptyServer
   , Handler (..)
   , runHandler
-  , pattern MkHandler
+  , data MkHandler
 
     -- * Debugging the server layout
   , layout

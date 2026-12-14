@@ -12,7 +12,7 @@ module GHC.Tc.Zonk.Env
   , initZonkEnv
 
     -- * The 'ZonkT' and 'ZonkBndrT' zonking monad transformers
-  , ZonkT, pattern ZonkT, runZonkT, ZonkBndrT(..)
+  , ZonkT, data ZonkT, runZonkT, ZonkBndrT(..)
 
     -- ** Going between 'ZonkT' and 'ZonkBndrT'
   , runZonkBndrT

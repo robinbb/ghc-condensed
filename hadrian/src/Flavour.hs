@@ -147,10 +147,7 @@ werror = addArgs $ do
   mconcat
     [ builder Ghc
         ? notStage0
-        ? mconcat
-          [ arg "-Werror"
-          , arg "-Wno-error=pattern-namespace-specifier"   -- not until the boot compiler is >=9.14
-          ]
+        ? arg "-Werror"
     , builder Ghc
         ? package rts
         ? mconcat

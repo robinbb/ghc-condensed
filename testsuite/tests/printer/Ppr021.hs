@@ -13,7 +13,7 @@
                                  , Ba   ( ..),Ca(Cc,Cd)   ,
                                      bbb ,  aaa
                                   , module  Data.List
-                                    , pattern  Bar
+                                    , data  Bar
                                     )
     where
 

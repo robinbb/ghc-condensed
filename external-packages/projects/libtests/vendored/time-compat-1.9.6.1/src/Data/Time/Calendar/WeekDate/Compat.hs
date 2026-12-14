@@ -16,7 +16,7 @@ module Data.Time.Calendar.WeekDate.Compat (
     toWeekDate,
     fromWeekDate,
 #if __GLASGOW_HASKELL__ >= 710
-    pattern YearWeekDay,
+    data YearWeekDay,
 #endif
     fromWeekDateValid,
     showWeekDate,

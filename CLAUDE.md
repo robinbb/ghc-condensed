@@ -62,56 +62,56 @@ Read first:
   extending the skip lists of the testsuite linters:
   `testsuite/tests/linters/Makefile`, `regex-linters/check-cpp.py` beside
   it, and `linters/lint-notes/Main.hs` (which reads `git ls-tree HEAD`, not
-  the working tree).
-- nofib is a testsuite root: `hadrian/build test` runs its 151 programs
-  (about 20 seconds) from the `all.T` beside each, which
+  the working tree). - nofib is a testsuite root: `hadrian/build test` runs
+  its 151 programs (about 20 seconds) from the `all.T` beside each, which
   `nofib/make-tests.rb` generates from the program's Makefile and files;
   rerun it after changing either, and run `--test-root-dirs=nofib` to run
-  nofib alone. The parallel package's modules live in
-  `nofib/nofib-common`; programs needing random, old-time or unboxed-ref
-  are skipped (see `nofib/README.md`, "Testsuite").
-- `changelog.d` entries need upstream MR and issue numbers, which fork
-  changes do not have, so the fork adds none. A library API change goes in
-  that library's `changelog.md` under the in-tree version.
-- The compiler is built with GHC2024. Stage 0 is everything the bootstrap
-  compiler builds: the stage 1 compiler itself, its library dependencies and
-  the build utilities. The bootstrap compiler still has every extension, and
-  gets the removed ones back through `stage0Ghc ? arg "-X..."` in
-  `hadrian/src/Settings/Packages.hs` wherever a stage 0 module needs one.
-  Changing that file rebuilds all of stage 0 (about 19 minutes). Hadrian
-  itself is built by cabal from `hadrian/cabal.project`, which also compiles
-  `libraries/ghc-platform` and `utils/ghc-toolchain` with the bootstrap
-  compiler: a removed extension those sources use needs a `package` stanza
-  with `ghc-options: -X...` there as well, or `hadrian/build` fails before
-  any stage is built.
-- Extension strips apply only to what Hadrian compiles: the compiler, the
-  libraries including `Cabal-syntax` and `Cabal` (Cabal validates
-  `other-extensions` against the compiler), the testsuite. Never
-  cabal-install, benchmarks, test fixtures, or `hadrian/` itself, whose
-  sources are bootstrap-compiled and keep their pragmas. `Win32` is
-  Windows-only, unbuildable here, and has not been kept in step.
-- happy writes a LANGUAGE pragma for each of MagicHash, BangPatterns,
-  TypeSynonymInstances, FlexibleInstances, PatternGuards, NoStrictData,
-  UnboxedTuples and PartialTypeSignatures at the top of every parser it
-  generates, and the compiler's two parsers are compiled by the stage 0
-  compiler, which rejects a removed name. `dropRemovedPragmas` in
-  `hadrian/src/Rules/Generate.hs` deletes the removed ones after happy runs,
-  and the corpus's two happy-lib copies carry the same deletion in their
-  `langExtsToInject`; removing another name from that list means extending
-  both. alex and happy also write a fixed block of imports into every lexer
-  and parser, and an unused import is an error here:
-  `dropUnusedTemplateImports` beside it holds, per generator and generated
-  file, the lines the build reported unused and alex's
-  `-fno-warn-unused-imports` pragma line (delete the generated file for
-  the table to apply), and the corpus wrapper (`lib/ghcwrap.rb`) trims them
-  from a generated module itself when a compilation fails on nothing else,
-  and likewise drops a removed warning flag from a generated module's
+  nofib alone. The parallel package's modules live in `nofib/nofib-common`;
+  programs needing random, old-time or unboxed-ref are skipped (see
+  `nofib/README.md`, "Testsuite"). - `changelog.d` entries need upstream MR
+  and issue numbers, which fork changes do not have, so the fork adds none.
+  A library API change goes in that library's `changelog.md` under the
+  in-tree version. - The compiler is built with GHC2024. Stage 0 is
+  everything the bootstrap compiler builds: the stage 1 compiler itself, its
+  library dependencies and the build utilities. The bootstrap compiler still
+  has every extension, and gets the removed ones back through `stage0Ghc ?
+  arg "-X..."` in `hadrian/src/Settings/Packages.hs` wherever a stage 0
+  module needs one. Changing that file rebuilds all of stage 0 (about 19
+  minutes). Hadrian itself is built by cabal from `hadrian/cabal.project`,
+  which also compiles `libraries/ghc-platform` and `utils/ghc-toolchain`
+  with the bootstrap compiler: a removed extension those sources use needs a
+  `package` stanza with `ghc-options: -X...` there as well, or
+  `hadrian/build` fails before any stage is built; configure compiles
+  ghc-toolchain with the bootstrap compiler as well (`m4/ghc_toolchain.m4`),
+  with the same flags, which the first configure since the LambdaCase
+  removal, for the bootstrap move of 2026-12-14, found missing. - Extension
+  strips apply only to what Hadrian compiles: the compiler, the libraries
+  including `Cabal-syntax` and `Cabal` (Cabal validates `other-extensions`
+  against the compiler), the testsuite. Never cabal-install, benchmarks,
+  test fixtures, or `hadrian/` itself, whose sources are bootstrap-compiled
+  and keep their pragmas. `Win32` is Windows-only, unbuildable here, and has
+  not been kept in step. - happy writes a LANGUAGE pragma for each of
+  MagicHash, BangPatterns, TypeSynonymInstances, FlexibleInstances,
+  PatternGuards, NoStrictData, UnboxedTuples and PartialTypeSignatures at
+  the top of every parser it generates, and the compiler's two parsers are
+  compiled by the stage 0 compiler, which rejects a removed name.
+  `dropRemovedPragmas` in `hadrian/src/Rules/Generate.hs` deletes the
+  removed ones after happy runs, and the corpus's two happy-lib copies carry
+  the same deletion in their `langExtsToInject`; removing another name from
+  that list means extending both. alex and happy also write a fixed block of
+  imports into every lexer and parser, and an unused import is an error
+  here: `dropUnusedTemplateImports` beside it holds, per generator and
+  generated file, the lines the build reported unused and alex's
+  `-fno-warn-unused-imports` pragma line (delete the generated file for the
+  table to apply), and the corpus wrapper (`lib/ghcwrap.rb`) trims them from
+  a generated module itself when a compilation fails on nothing else, and
+  likewise drops a removed warning flag from a generated module's
   OPTIONS_GHC pragma (the alex on the PATH, which generates alex's own
   lexer, writes `-fno-warn-unused-imports`; an unrecognised flag is an
-  error), and deletes the wildcard alternative happy writes at the end
-  of every parser's token case when the grammar's token patterns cover
-  every token (purescript's CST parser; a redundant match is an error).
-  A corpus package that runs happy at build time must name it in
+  error), and deletes the wildcard alternative happy writes at the end of
+  every parser's token case when the grammar's token patterns cover every
+  token (purescript's CST parser; a redundant match is an error). A corpus
+  package that runs happy at build time must name it in
   `build-tool-depends`, or cabal takes the unpatched happy on the nix PATH
   (alex's cabal file carries the field). alex injects only CPP and
   MagicHash.
@@ -135,44 +135,64 @@ ruby external-packages/check.rb --tier N --build-root _build-lateccs
 - A clean build takes about 20 minutes on this 28-core machine, the
   testsuite about 10. Hadrian exits 1 on any unexpected failure. Use
   `--keep-going` after a typechecker change so every independent failure
-  shows in one pass.
-- Spell `--skip-test=` out: `--skip=` is ambiguous with `--skip-perf` and
-  `--skip-depends`. Pass `--build-root` consistently; the flavour is cached
-  per root and the wrong one is silently reused. Pass `--summary` too:
-  without it the driver writes `testsuite_summary.txt` into the repo root.
-- After changing an interface-format `Binary` instance (anything stored in
-  `.hi` files: `GHC.Iface.Syntax`, `FieldLabel`, and so on) wipe
-  `_build-lateccs/stage1` first. Stale `.hi` files pass the version check
-  and then panic with `Ix{Int}.index: Index ... out of range`.
-- Warnings: compare the log of a plain build, never of a `test` run
+  shows in one pass. - Spell `--skip-test=` out: `--skip=` is ambiguous with
+  `--skip-perf` and `--skip-depends`. Pass `--build-root` consistently; the
+  flavour is cached per root and the wrong one is silently reused. Pass
+  `--summary` too: without it the driver writes `testsuite_summary.txt` into
+  the repo root. - After changing an interface-format `Binary` instance
+  (anything stored in `.hi` files: `GHC.Iface.Syntax`, `FieldLabel`, and so
+  on) wipe `_build-lateccs/stage1` first. Stale `.hi` files pass the version
+  check and then panic with `Ix{Int}.index: Index ... out of range`. - A new
+  bootstrap compiler (`bootghc` in `flake.nix`) needs `./boot &&
+  configure_ghc` again, since `hadrian/cfg/system.config` records the old
+  compiler's path, and the build root's `hadrian/.shake.database`, `stage0/`
+  and `stageBoot/` deleted: a Hadrian rebuilt by the new compiler cannot
+  decode the old database (`Data.Binary.Get.runGet ... not enough bytes`),
+  the stage-0 and stage-boot package databases hold the old bootstrap's
+  packages, which beside the new one's global database are two of each ("No
+  (or multiple) GHC rts package is registered"), and the whole root rebuilds
+  anyway, every generated parser and lexer included, so a fix-up table
+  regression that a stale object hid shows then: the unused-top-binds commit
+  had dropped the wildcard entry for `happyDontSeq`'s argument, which hpc's
+  parser, a module without an export list that keeps the dead binding, needs
+  (restored 2026-12-14). A toolchain change also strands the binaries a
+  corpus test suite keeps in the source tree: shake's
+  `external-packages/shake/output/` holds helper programs its own build
+  database considers up to date, linked against the old glibc, which
+  fsatrace's preload from the new one refuses (`GLIBC_ABI_DT_X86_64_PLT not
+  found`); delete the directory and rerun `check.rb --tier 1 --only shake`;
+  the rebuilt helper then showed what the stale binary had hidden since the
+  incomplete-patterns removal, a lambda `\(a:rg)` and a `case` on a
+  character without a catch-all in the source the test writes
+  (Test/Command.hs), both total now. Done 2026-12-14 for 9.12.2 to 9.14.1. -
+  Warnings: compare the log of a plain build, never of a `test` run
   (haddock's typecheck-only pass adds about 76 selector warnings). When
   stage 0 rebuilt, up to 15 pre-existing stage-0 sites appear above the
   baseline: report them as pre-existing and move on. The 54 cpp `error:`
   lines about `HAVE_LIBZSTD` redefinition are in every log. Refresh the
   baseline with `warnings.rb extract` only when a change is meant to alter
-  it, and say so in the commit.
-- The testsuite comparison collapses all whitespace before comparing, so the
-  `diff -uw` it prints never fails on blank lines or re-wrapping: look for
-  shifted line numbers and real text. `--test-accept --only=...` rewrites
-  the expected files with the raw actual output.
-- Performance metrics are saved to git notes (`refs/notes/perf`) only when
-  the working tree is clean, so a run on a dirty tree compares against the
-  last clean-tree run. A `Metric Increase:` or `Metric Decrease:` block (one
-  test per line) is read from HEAD's commit message only, so it must be
-  committed before the suite runs. Size metrics named `*_dir` sit 6 to 17
-  percent above the baseline because of the flavour's profiling objects;
-  `*_so` is unchanged. A residency metric that was stable to 0.1 percent and
-  then jumps is a leak, not noise.
-- `RestartEventLogging(threaded1)` fails occasionally with an RTS assertion
-  in `rts/Stats.c`; rerun before believing it.
-- The `codes` test (`testsuite/tests/diagnostic-codes`) insists that every
-  live diagnostic code has a test and every retired one is marked `Outdated`
-  in `GHC.Types.Error.Codes`. After deleting tests, grep their stderr files
-  for `[GHC-nnnnn]` and check each code still has a test.
-- The haddock html and hoogle accept via `make` leaves two 15 MB runner
-  binaries in `testsuite/tests/haddock/haddock_testsuite`; delete them.
-  Compiling testsuite sources in place leaves untracked dump files that
-  `git add -A` would commit. Check `git status` before counting lines.
+  it, and say so in the commit. - The testsuite comparison collapses all
+  whitespace before comparing, so the `diff -uw` it prints never fails on
+  blank lines or re-wrapping: look for shifted line numbers and real text.
+  `--test-accept --only=...` rewrites the expected files with the raw actual
+  output. - Performance metrics are saved to git notes (`refs/notes/perf`)
+  only when the working tree is clean, so a run on a dirty tree compares
+  against the last clean-tree run. A `Metric Increase:` or `Metric
+  Decrease:` block (one test per line) is read from HEAD's commit message
+  only, so it must be committed before the suite runs. Size metrics named
+  `*_dir` sit 6 to 17 percent above the baseline because of the flavour's
+  profiling objects; `*_so` is unchanged. A residency metric that was stable
+  to 0.1 percent and then jumps is a leak, not noise. -
+  `RestartEventLogging(threaded1)` fails occasionally with an RTS assertion
+  in `rts/Stats.c`; rerun before believing it. - The `codes` test
+  (`testsuite/tests/diagnostic-codes`) insists that every live diagnostic
+  code has a test and every retired one is marked `Outdated` in
+  `GHC.Types.Error.Codes`. After deleting tests, grep their stderr files for
+  `[GHC-nnnnn]` and check each code still has a test. - The haddock html and
+  hoogle accept via `make` leaves two 15 MB runner binaries in
+  `testsuite/tests/haddock/haddock_testsuite`; delete them. Compiling
+  testsuite sources in place leaves untracked dump files that `git add -A`
+  would commit. Check `git status` before counting lines.
 
 ### Cheap check before a build
 
@@ -784,6 +804,37 @@ test suite of tls (HandshakeSpec's `takeMVar` and `join $ takeMVar`), fixed
 by text with the same tools, one package per round since a failing
 dependency blocks the rest; and indexed-profunctors's configure-step race.
 
+The `pattern` namespace specifier of import and export lists is gone
+(2026-12-14, `DELETED-WARNINGS.md`): `import M (pattern P)` and `module M
+(pattern P)` are parse errors, `data P` is the form (ExplicitNamespaces is
+hard-coded on), and `-Wpattern-namespace-specifier`, GHC 9.14's deprecation
+warning for the specifier, went with the syntax, leaving `-Wcompat` empty;
+the AST constructor `IEPattern` is gone with every case on it. The bootstrap
+compiler was GHC 9.12, which has no `data` in those lists, and the stage-0
+sources (the compiler, Cabal, os-string, semaphore-compat, time, unix,
+haddock-api) hold 230 such items, so the bootstrap moved to GHC 9.14.1 with
+the removal: ghc.nix's own nixpkgs (nixos-25.11) stops at 9.12.2, so
+`flake.nix` pins nixpkgs to nixos-26.05, makes ghc.nix follow it and sets
+`bootghc`; a new bootstrap means `./boot && configure_ghc` again, since
+`hadrian/cfg/system.config` records the old compiler's path, and a full
+rebuild. Before deleting syntax, check what the bootstrap accepts in the
+`stage0Packages` set of `hadrian/src/Settings/Default.hs`, which both
+compilers compile. Every source says `data`, the cabal-install and
+cabal-testsuite sources under `libraries/Cabal`, which the corpus's cabal
+project compiles through symlinks, included. `rewrite-pns.rb scan` finds the
+sites by text (the module's export list and each import declaration's item
+list, comments, strings and `#` lines masked; a site inside a subordinate
+list is listed for a hand edit, being a parse error already), which the
+sweep and `_build-work/scan-corpus-pns.rb` (typecheck.rb with the flag
+forced) confirmed site for site; the sweep passes a makefile_test's target
+name as a flag, so it never parses those files (Ppr017, Test13163,
+PprExportWarn, Ppr021), and only the text scan sees them.
+`_build-work/manifest-pns.rb` writes the manifest notes. Haddock's LaTeX
+backend prints a module's export list from the exported entities, a pattern
+synonym as `pattern X` whatever keyword the source used, so no reference
+changes (a prediction to the contrary failed haddockLatexTest); the HTML
+backend renders declarations only.
+
 The `-fwarn-⟨wflag⟩` and `-fno-warn-⟨wflag⟩` spellings, `-Wnot` and twelve
 deprecated warning names are gone (2026-12-13, `DELETED-WARNINGS.md`): a
 flag is spelt `-W`, `-Wno-`, `-Werror=`, `-Wwarn=` or `-Wno-error=` only,
@@ -1085,60 +1136,62 @@ corpus copies and their checked-in parsers) and the generated `happyReport`
 drops its token with `drop 1` (`ProduceCode.lhs`). The tests of the four
 functions went (list001's sections); T10501, break009 and print027 use other
 bottoms or functions, json_warn's categorised example is gone, and a stderr
-that showed the warning lost that block.
-The build then taught four things the scans could not: the bootstrap
-compiler's base still has the four, so a stage-0 module that defines its own
-(`GHC.Prelude.Basic`, `BooleanFormula`, os-string's Word16, Cabal-syntax's
-compat Prelude) keeps its hiding clause under `#if MIN_VERSION_base(4,23,0)
-.. #else .. #endif`, while a clause hiding Cabal's compat Prelude's `head`,
-`init`, `last` or `tail` (NonEmpty's, in both bases: HcPkg, cabal-install)
-stays as it is, since a hiding scan by name cannot tell the two apart;
-ghc-internal's modules cannot use the NonEmpty functions, which are base's
-own (Float's `dropLast`, Monad.Fix's `listHead`, TH.Syntax's pattern guard
-on the reversed list), and Float importing `GHC.Internal.Data.List.NonEmpty`
-closed a module cycle through `Data.List`, `Storable` and `Read`; Hadrian
-links the bootstrap compiler's Cabal, whose `Paths_*` template takes a
-directory's last character with `List.last`, so `dropNoRebindableSyntax` in
+that showed the warning lost that block. The build then taught four things
+the scans could not: the bootstrap compiler's base still has the four, so a
+stage-0 module that defines its own (`GHC.Prelude.Basic`, `BooleanFormula`,
+os-string's Word16, Cabal-syntax's compat Prelude) keeps its hiding clause
+under `#if MIN_VERSION_base(4,23,0) .. #else .. #endif`, while a clause
+hiding Cabal's compat Prelude's `head`, `init`, `last` or `tail`
+(NonEmpty's, in both bases: HcPkg, cabal-install) stays as it is, since a
+hiding scan by name cannot tell the two apart; ghc-internal's modules cannot
+use the NonEmpty functions, which are base's own (Float's `dropLast`,
+Monad.Fix's `listHead`, TH.Syntax's pattern guard on the reversed list), and
+Float importing `GHC.Internal.Data.List.NonEmpty` closed a module cycle
+through `Data.List`, `Storable` and `Read`; Hadrian links the bootstrap
+compiler's Cabal, whose `Paths_*` template takes a directory's last
+character with `List.last`, so `dropNoRebindableSyntax` in
 `Hadrian/Haskell/Cabal/Parse.hs` rewrites that block and drops the
-`Data.List` import; and Shake reruns no rule for a code change alone, so a
-fix-up table applies only after the generated file (and, for a Paths module,
-its directory's `cabal_macros.h`) is deleted, and a table string must spell
-the generated text's backslashes doubled (`\n`, `\t`).
-A flag strip over cabal files must remove the token alone: a `ghc-options:`
-whose value sits on the next line is not empty, and the manifest's own notes
-name the flags.
-The corpus's HIE scan covered only the components `typecheck.rb` could
-typecheck, and the tier runs then failed in test suites, benchmarks, Setup
-scripts and happy grammars that import the four by name:
-`_build-work/xp-text-fix/scan-corpus-imports.rb` finds the import items
-and hiding entries of the list modules over the corpus text (each is an
-error of its own) and the bare uses in modules importing Prelude whole,
-`fix-xp-corpus.rb` drops the items and entries and rewrites each bare or
-alias-qualified use to `(maybe (error "head: empty list") NE.head .
+`Data.List` import (Cabal up to 3.14; the 3.16 template of the 9.14
+bootstrap keeps the last character itself, and the rewrite applies only when
+the old line is in the file, since its `where` block beside the new
+template's own was a parse error on 2026-12-14); and Shake reruns no rule
+for a code change alone, so a fix-up table applies only after the generated
+file (and, for a Paths module, its directory's `cabal_macros.h`) is deleted,
+and a table string must spell the generated text's backslashes doubled
+(`\n`, `\t`). A flag strip over cabal files must remove the token alone: a
+`ghc-options:` whose value sits on the next line is not empty, and the
+manifest's own notes name the flags. The corpus's HIE scan covered only the
+components `typecheck.rb` could typecheck, and the tier runs then failed in
+test suites, benchmarks, Setup scripts and happy grammars that import the
+four by name: `_build-work/xp-text-fix/scan-corpus-imports.rb` finds the
+import items and hiding entries of the list modules over the corpus text
+(each is an error of its own) and the bare uses in modules importing Prelude
+whole, `fix-xp-corpus.rb` drops the items and entries and rewrites each bare
+or alias-qualified use to `(maybe (error "head: empty list") NE.head .
 NE.nonEmpty)`, adding the NE import and the Prelude names it needs, unless
 the file binds the name itself or another import provides it (Data.Text,
 Data.ByteString, Data.Vector; a mutable vector's init and tail), and
 `verify-xp-sites.rb` rechecks every site against a nesting-aware mask and
-reverts one in a comment, a string or a binding position, since the
-fixer's mask missed a nested block comment, a quote inside a char literal,
-a string gap and a pattern variable in a cons or infix constructor pattern
+reverts one in a comment, a string or a binding position, since the fixer's
+mask missed a nested block comment, a quote inside a char literal, a string
+gap and a pattern variable in a cons or infix constructor pattern
 (ShellCheck binds `head`, `tail` and `last` as variables); a reverted
-pattern variable's uses go back by hand. A RULES pragma is a comment to
-both (Protolude's scanl rule takes `drop 1`); a re-exporting prelude loses
-its export items (base-compat's four); a package that makes a prepositive
-`qualified` an error gets the postpositive import (resource-pool); a
-module with a whole import of a package-local prelude may get a redundant
-Prelude item, which the build reports and `unused.rb` trims.
-The fixer is not idempotent: once it has dropped a `hiding` entry, a second
-run sees a whole Prelude import and rewrites the names that entry hid
-(dlist's own `head` and `tail`), so a repeat run is checked against HEAD's
-hiding lists, and the repair rebuilds each changed line from git's hunk
-against HEAD, rewriting only the tokens qualified with an alias of a list
-module (`List.head`, `Prelude.last`), since a line can hold both a list use
-and the module's own name (`List.head (head . fromList)`, `head =
-Data.List.head`). An import inserted after a file's first import can land
-inside a CPP branch (bytestring's test template): it goes after the
-unconditional `import Prelude`.
+pattern variable's uses go back by hand. A RULES pragma is a comment to both
+(Protolude's scanl rule takes `drop 1`); a re-exporting prelude loses its
+export items (base-compat's four); a package that makes a prepositive
+`qualified` an error gets the postpositive import (resource-pool); a module
+with a whole import of a package-local prelude may get a redundant Prelude
+item, which the build reports and `unused.rb` trims. The fixer is not
+idempotent: once it has dropped a `hiding` entry, a second run sees a whole
+Prelude import and rewrites the names that entry hid (dlist's own `head` and
+`tail`), so a repeat run is checked against HEAD's hiding lists, and the
+repair rebuilds each changed line from git's hunk against HEAD, rewriting
+only the tokens qualified with an alias of a list module (`List.head`,
+`Prelude.last`), since a line can hold both a list use and the module's own
+name (`List.head (head . fromList)`, `head = Data.List.head`). An import
+inserted after a file's first import can land inside a CPP branch
+(bytestring's test template): it goes after the unconditional `import
+Prelude`.
 
 An unused package is an error by default (`-Wunused-packages`, kept as a
 flag: `-Wwarn=unused-packages` makes it a warning, `-Wno-` turns it off;

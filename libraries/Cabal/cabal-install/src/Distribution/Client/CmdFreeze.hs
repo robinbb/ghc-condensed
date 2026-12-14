@@ -51,7 +51,7 @@ import Distribution.PackageDescription
   ( FlagAssignment
   , nullFlagAssignment
   )
-import Distribution.Simple.Flag (pattern Flag)
+import Distribution.Simple.Flag (data Flag)
 import Distribution.Simple.Utils
   ( dieWithException
   , notice

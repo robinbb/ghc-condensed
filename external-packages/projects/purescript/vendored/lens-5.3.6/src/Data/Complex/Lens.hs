@@ -22,10 +22,10 @@ module Data.Complex.Lens
   , _phase
   , _conjugate
   -- * Pattern Synonyms
-  , pattern Polar
-  , pattern Real
-  , pattern Imaginary
-  , pattern Conjugate
+  , data Polar
+  , data Real
+  , data Imaginary
+  , data Conjugate
   ) where
 
 import Control.Lens

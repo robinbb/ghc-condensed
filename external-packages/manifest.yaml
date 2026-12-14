@@ -639,6 +639,10 @@ packages:
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category (also its copies under
     projects/*/vendored/).
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 2 such items in 1 module say
+    `data` instead; the cabal, libtests, purescript copies carry the same
+    edit.
 - name: enclosed-exceptions
   version: 1.0.3
   tier: 1
@@ -1705,6 +1709,9 @@ packages:
     15 modules marked Trustworthy that it infers Safe are marked Safe (Safe
     also makes the instances safe-overlap ones, which the tier runs check);
     the purescript copy carries the same edit.
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 79 such items in 16 modules
+    say `data` instead; the purescript copy carries the same edit.
 
 - name: lifted-async
   version: 0.11.0
@@ -1784,6 +1791,9 @@ packages:
     compiler, so 13 such statements in 3 modules discard the result
     explicitly, 5 under void, 8 bound to a wildcard (_ <- e), the imports
     adjusted.
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 110 such items in 2 modules
+    say `data` instead.
 - name: megaparsec
   version: 9.8.3
   tier: 1
@@ -1916,6 +1926,10 @@ packages:
   patched: >-
     test/instances.hs loses its -Wno-incomplete-patterns pragma, a flag this
     compiler lacks; the three private copies carry the same edit
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 1 such item in 1 module says
+    `data` instead; the cabal, libtests, purescript copies carry the same
+    edit.
 - name: optparse-applicative
   version: 0.19.0.0
   tier: 1
@@ -2151,6 +2165,10 @@ packages:
     compiler, so 4 such statements in 4 modules discard the result
     explicitly, 2 under void, 2 bound to a wildcard (_ <- e), the imports
     adjusted; the cabal, libtests, purescript copies carry the same edit.
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 6 such items in 2 modules say
+    `data` instead; the cabal, libtests, purescript copies carry the same
+    edit.
   reason: test suite test-quickcheck-instances needs hint
 - name: quickcheck-classes-base
   version: 0.6.2.0
@@ -2489,6 +2507,14 @@ packages:
     adjusted; the 24 test drivers `test build` take the signature ([String]
     -> IO ()) -> IO () that testBuild requires, so their build statements,
     whose result type was only a type variable, need no annotation.
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 4 such items in 1 module say
+    `data` instead.
+    Later hunk: the test suite writes its helper program's source
+    (Test/Command.hs) and compiles it with the compiler under test, and a
+    lambda or case that can fail is an error in this compiler, so the helper
+    matches its argument with a case that has an empty-list alternative and
+    its flag character with a catch-all.
 
 - name: shakespeare
   version: 2.2.0
@@ -2988,6 +3014,10 @@ packages:
     Later hunk: a do statement that discards a value is an error in this
     compiler, so 5 such statements in 1 module discard the result
     explicitly, 5 bound to a wildcard (_ <- e), the imports adjusted.
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 2 such items in 1 module say
+    `data` instead; the cabal, libtests, purescript copies carry the same
+    edit.
 
 - name: th-compat
   version: 0.1.7
@@ -3108,6 +3138,10 @@ packages:
     or last, so their uses are written with Data.List.NonEmpty through
     nonEmpty, the error written out, and the flags go with the category
     (also its copies under projects/*/vendored/).
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 42 such items in 9 modules
+    say `data` instead; the cabal, libtests, purescript copies carry the
+    same edit.
 - name: time-tests
   version: '1.15'
   tier: 1
@@ -3239,6 +3273,10 @@ packages:
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category (also its copies under
     projects/*/vendored/).
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 4 such items in 2 modules say
+    `data` instead; the cabal, libtests, purescript copies carry the same
+    edit.
 - name: utf8-string
   version: 1.0.2
   tier: 1
@@ -3340,6 +3378,9 @@ packages:
     test/Spec/ModuleRoot/InstanceNotRoot.hs, test/Spec/ModuleRoot/M.hs goes,
     and the ModuleRoot fixture's weed, the test's subject, is _weed in M.hs,
     its expected output and its graph.
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 3 such items in 1 module say
+    `data` instead.
 
 - name: wherefrom-compat
   version: 0.2.0.0
@@ -3498,6 +3539,9 @@ packages:
     the -fno-warn- spelling of a warning flag is gone in this compiler, so
     the two pragmas alex writes into every lexer (missing-signatures, tabs)
     are spelt -Wno- in src/Main.hs; the PureScript copy the same.
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 2 such items in 2 modules say
+    `data` instead; the purescript copy carries the same edit.
 
 - name: ap-normalize
   version: 0.1.0.1
@@ -3658,6 +3702,9 @@ packages:
     2 modules marked Trustworthy that it infers Safe are marked Safe (Safe
     also makes the instances safe-overlap ones, which the tier runs check);
     the libtests copy carries the same edit.
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 3 such items in 1 module say
+    `data` instead; the libtests copy carries the same edit.
 
 - name: base-unicode-symbols
   version: 0.2.4.2
@@ -5344,6 +5391,9 @@ packages:
     error in this compiler, so the -Wno-unused-top-binds pragma or flag of
     src/Hackage/Security/Util/Checked.hs goes; the copies under
     projects/*/vendored/ carry the same edit.
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 3 such items in 1 module say
+    `data` instead; the cabal copy carries the same edit.
 
 - name: haddock-library
   version: 1.11.0
@@ -5395,6 +5445,9 @@ packages:
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the -Wno-x-partial flags go with the category (also its copies under
     projects/*/vendored/).
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 22 such items in 2 modules
+    say `data` instead; the purescript copy carries the same edit.
 - name: happstack
   version: 7.0.2
   tier: 2
@@ -5557,6 +5610,9 @@ packages:
     no head, tail, init or last, so their uses are written with
     Data.List.NonEmpty through nonEmpty, the error written out, and the
     flags go with the category.
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 2 such items in 1 module say
+    `data` instead.
 - name: heist
   version: 1.1.1.2
   tier: 2
@@ -5866,6 +5922,9 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 1 such item in 1 module says
+    `data` instead.
 - name: hslua-list
   version: 1.1.4
   tier: 2
@@ -5970,6 +6029,9 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 1 such item in 1 module says
+    `data` instead.
 - name: HsOpenSSL
   version: 0.11.7.11
   tier: 2
@@ -6790,6 +6852,9 @@ packages:
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category (also its copies under
     projects/*/vendored/).
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 1 such item in 1 module says
+    `data` instead; the purescript copy carries the same edit.
   reason: >-
     test/Main.hs binds its Containers helper test with let and no signature and
     applies it at Map, IntMap and HashMap; this compiler infers it monomorphic
@@ -6896,6 +6961,10 @@ packages:
     git: https://github.com/well-typed/optics.git
     tag: optics-core-0.4.2
   tests: false
+  patched: >-
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 4 such items in 3 modules say
+    `data` instead.
 - name: optics-extra
   version: 0.4.2.1
   tier: 2
@@ -6906,6 +6975,10 @@ packages:
     git: https://github.com/well-typed/optics.git
     tag: optics-core-0.4.2
   tests: false
+  patched: >-
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 12 such items in 8 modules
+    say `data` instead.
 - name: optics-th
   version: 0.4.1
   tier: 2
@@ -6992,6 +7065,9 @@ packages:
     underscore form of their combinator (skipMany 16, skipMany1 7), the
     imports adjusted; the cabal file loses -Wno-unused-do-bind, a flag this
     compiler lacks; 1 module loses the -Wno-unused-do-bind pragma.
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 4 such items in 2 modules say
+    `data` instead.
 - name: pandoc-cli
   version: '3.13'
   tier: 2
@@ -7070,6 +7146,9 @@ packages:
     deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports
     Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
     compiler lacks.
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 1 such item in 1 module says
+    `data` instead.
 - name: parseargs
   version: 0.2.0.9
   tier: 2
@@ -7495,6 +7574,9 @@ packages:
     this compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 1311 such items in 2 modules
+    say `data` instead.
 - name: semigroups
   version: 0.20.1
   tier: 2
@@ -7570,6 +7652,9 @@ packages:
     lacks
     Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
     compiler lacks.
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 1 such item in 1 module says
+    `data` instead.
 - name: servant-swagger
   version: 1.2.3
   tier: 2
@@ -7684,6 +7769,9 @@ packages:
   patched: >-
     Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
     compiler lacks.
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 1 such item in 1 module says
+    `data` instead.
 - name: skylighting-format-ansi
   version: '0.1'
   tier: 2
@@ -8294,6 +8382,9 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 37 such items in 1 module say
+    `data` instead.
 - name: unicode-transforms
   version: 0.4.0.1
   tier: 2
@@ -8911,6 +9002,10 @@ packages:
     git: https://github.com/arybczak/yamlet.git
     tag: yamlet-1.0.0.1
   tests: false
+  patched: >-
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 38 such items in 1 module say
+    `data` instead.
 - name: yamlet-aeson
   version: 1.0.0.1
   tier: 2
@@ -9663,6 +9758,9 @@ packages:
     Text/PrettyPrint/Boxes.hs join the export list.
     Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
     compiler lacks.
+    Later hunk: the `pattern` namespace specifier of an import or export
+    list is a parse error in this compiler, so 48 such items in 35 modules
+    say `data` instead.
 
 - name: SafeSemaphore
   version: 0.10.1

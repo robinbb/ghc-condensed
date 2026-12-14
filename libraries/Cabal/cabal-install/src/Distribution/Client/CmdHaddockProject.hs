@@ -67,8 +67,8 @@ import Distribution.Simple.Command
 import Distribution.Simple.Flag
   ( fromFlag
   , fromFlagOrDefault
-  , pattern Flag
-  , pattern NoFlag
+  , data Flag
+  , data NoFlag
   )
 import Distribution.Simple.Haddock (createHaddockIndex)
 import Distribution.Simple.InstallDirs

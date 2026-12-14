@@ -1,4 +1,3 @@
-{-# OPTIONS -Wcompat -Wno-error=pattern-namespace-specifier #-}
 {-# LANGUAGE PatternSynonyms #-}
 
 module T25900 ( pattern Just

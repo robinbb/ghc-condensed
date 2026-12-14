@@ -182,7 +182,7 @@ import Distribution.Simple.Setup
   , fromFlag
   , fromFlagOrDefault
   , toFlag
-  , pattern Flag
+  , data Flag
   )
 import Distribution.System
   ( Platform

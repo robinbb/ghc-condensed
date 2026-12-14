@@ -26,7 +26,7 @@ module Numeric.Lens
   , dividing
   , exponentiating
   , negated
-  , pattern Integral
+  , data Integral
   ) where
 
 import Data.List ((++))

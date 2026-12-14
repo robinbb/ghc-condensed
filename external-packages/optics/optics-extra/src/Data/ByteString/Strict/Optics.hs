@@ -1,8 +1,8 @@
 module Data.ByteString.Strict.Optics
   ( packedBytes, unpackedBytes, bytes
   , packedChars, unpackedChars, chars
-  , pattern Bytes
-  , pattern Chars
+  , data Bytes
+  , data Chars
   ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

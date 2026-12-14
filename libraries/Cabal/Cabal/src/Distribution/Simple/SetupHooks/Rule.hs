@@ -152,7 +152,7 @@ import qualified Type.Reflection as Typeable
   , typeRep
   , typeRepKind
   , withTypeable
-  , pattern App
+  , data App
   )
 
 import System.FilePath

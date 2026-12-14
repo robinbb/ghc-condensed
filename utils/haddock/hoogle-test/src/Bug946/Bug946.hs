@@ -2,7 +2,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Bug946 (
   AnInt(AnInt, Zero),
-  pattern TwoPointFive,
+  data TwoPointFive,
 ) where
 
 import Prelude

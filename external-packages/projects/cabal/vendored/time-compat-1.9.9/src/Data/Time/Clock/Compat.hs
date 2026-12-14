@@ -7,10 +7,10 @@ module Data.Time.Clock.Compat (
 
     -- * Absolute intervals, DiffTime
     DiffTime,
-    pattern Picoseconds,
-    pattern Seconds,
-    pattern Minutes,
-    pattern Hours,
+    data Picoseconds,
+    data Seconds,
+    data Minutes,
+    data Hours,
     secondsToDiffTime,
     picosecondsToDiffTime,
     diffTimeToPicoseconds,
@@ -20,7 +20,7 @@ module Data.Time.Clock.Compat (
 
     -- * NominalDiffTime
     NominalDiffTime,
-    pattern Nominal,
+    data Nominal,
     secondsToNominalDiffTime,
     nominalDiffTimeToSeconds,
     nominalDay,

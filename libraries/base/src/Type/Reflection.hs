@@ -36,12 +36,12 @@ module Type.Reflection
      -- *  Type representations
      -- **  Type-Indexed
      TypeRep,
-     pattern TypeRep,
+     data TypeRep,
      typeOf,
-     pattern App,
-     pattern Con,
-     pattern Con',
-     pattern Fun,
+     data App,
+     data Con,
+     data Con',
+     data Fun,
      typeRepTyCon,
      rnfTypeRep,
      eqTypeRep,

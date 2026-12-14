@@ -17,8 +17,8 @@ module System.Exit.Lens
   ( AsExitCode(..)
   , _ExitFailure
   , _ExitSuccess
-  , pattern ExitFailure_
-  , pattern ExitSuccess_
+  , data ExitFailure_
+  , data ExitSuccess_
   ) where
 
 import Control.Exception

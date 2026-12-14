@@ -7,7 +7,7 @@ module GHC.StgToJS.Regs
   , sp
   , stack
   , r1, r2, r3, r4
-  , pattern R1, pattern R2, pattern R3, pattern R4
+  , data R1, data R2, data R3, data R4
   , regsFromR1
   , regsFromR2
   , regsFromTo

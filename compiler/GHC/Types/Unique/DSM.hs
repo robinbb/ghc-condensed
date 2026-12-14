@@ -5,7 +5,7 @@ module GHC.Types.Unique.DSM
     DUniqSupply
   , UniqDSM(UDSM)
   , DUniqResult
-  , pattern DUniqResult
+  , data DUniqResult
 
   -- ** UniqDSM and DUniqSupply operations
   , getUniqueDSM

@@ -116,7 +116,7 @@ import GHC.Parser.Annotation
 import GHC.Tc.Types.Evidence
 
 import GHC.Core.Coercion( isReflCo )
-import GHC.Core.Multiplicity ( pattern ManyTy )
+import GHC.Core.Multiplicity ( data ManyTy )
 import GHC.Core.DataCon
 import GHC.Core.ConLike
 import GHC.Core.Type   ( Type, isUnliftedType )

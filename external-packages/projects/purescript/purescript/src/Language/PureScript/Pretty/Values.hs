@@ -18,7 +18,7 @@ import Data.List.NonEmpty qualified as NEL
 import Data.Monoid qualified as Monoid ((<>))
 import Data.Text qualified as T
 
-import Language.PureScript.AST (AssocList(..), Binder(..), CaseAlternative(..), Declaration(..), DoNotationElement(..), Expr(..), Guard(..), GuardedExpr(..), Literal(..), PathNode(..), PathTree(..), TypeDeclarationData(..), pattern ValueDecl, WhereProvenance(..))
+import Language.PureScript.AST (AssocList(..), Binder(..), CaseAlternative(..), Declaration(..), DoNotationElement(..), Expr(..), Guard(..), GuardedExpr(..), Literal(..), PathNode(..), PathTree(..), TypeDeclarationData(..), data ValueDecl, WhereProvenance(..))
 import Language.PureScript.Crash (internalError)
 import Language.PureScript.Names (OpName(..), ProperName(..), Qualified(..), disqualify, runModuleName, showIdent)
 import Language.PureScript.Pretty.Common (before, beforeWithSpace, parensT)

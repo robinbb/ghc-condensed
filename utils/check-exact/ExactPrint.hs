@@ -4615,10 +4615,6 @@ instance ExactPrint (IEWrappedName GhcPs) where
     r' <- markEpToken r
     n' <- markAnnotated n
     return (IEDefault r' n')
-  exact (IEPattern r n) = do
-    r' <- markEpToken r
-    n' <- markAnnotated n
-    return (IEPattern r' n')
   exact (IEType r n) = do
     r' <- markEpToken r
     n' <- markAnnotated n

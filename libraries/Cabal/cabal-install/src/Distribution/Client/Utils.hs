@@ -67,7 +67,7 @@ import Data.List
 import Distribution.Client.Errors
 import Distribution.Compat.Environment
 import Distribution.Compat.Time (getModTime)
-import Distribution.Simple.Setup (Flag, pattern Flag, pattern NoFlag)
+import Distribution.Simple.Setup (Flag, data Flag, data NoFlag)
 import Distribution.Simple.Utils (dieWithException, findPackageDesc, noticeNoWrap)
 import Distribution.Utils.Path
   ( CWD

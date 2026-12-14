@@ -52,7 +52,7 @@ import "os-string" System.OsString.Data.ByteString.Short as BSS
 import "filepath" System.OsPath.Data.ByteString.Short as BSS
 #endif
 import Prelude hiding (FilePath)
-import System.OsString.Internal.Types (PosixString(..), pattern PS)
+import System.OsString.Internal.Types (PosixString(..), data PS)
 import GHC.IO.Exception
 
 #if !MIN_VERSION_base(4, 11, 0)

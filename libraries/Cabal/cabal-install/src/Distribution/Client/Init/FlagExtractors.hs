@@ -50,7 +50,7 @@ import Distribution.Client.Init.Types
 import Distribution.FieldGrammar.Newtypes (SpecLicense)
 import Distribution.ModuleName (ModuleName)
 import Distribution.Simple.Flag (flagElim)
-import Distribution.Simple.Setup (Flag, flagToMaybe, fromFlagOrDefault, pattern Flag, pattern NoFlag)
+import Distribution.Simple.Setup (Flag, flagToMaybe, fromFlagOrDefault, data Flag, data NoFlag)
 import Distribution.Types.Dependency (Dependency (..))
 import Distribution.Types.PackageName (PackageName)
 import Distribution.Version (Version)

@@ -6,7 +6,7 @@
 module Skylighting.Regex (
                 Regex(..)
               , RE
-              , pattern RE, reCaseSensitive, reMinimal, reString
+              , data RE, reCaseSensitive, reMinimal, reString
               , compileRE
               , compileRegex
               , matchRegex

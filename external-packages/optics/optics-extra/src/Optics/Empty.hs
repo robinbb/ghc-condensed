@@ -14,7 +14,7 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Optics.Empty
   ( AsEmpty(..)
-  , pattern Empty
+  , data Empty
   ) where
 
 import GHC.OverloadedLabels (fromLabel)

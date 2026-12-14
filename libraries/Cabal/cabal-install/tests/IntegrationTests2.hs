@@ -97,7 +97,7 @@ import System.IO.Silently
 
 import qualified Data.ByteString as BS
 import Data.Maybe (fromJust)
-import Distribution.Simple.Flag (Flag, pattern Flag, pattern NoFlag)
+import Distribution.Simple.Flag (Flag, data Flag, data NoFlag)
 import Distribution.Types.ParStrat
 
 main :: IO ()

@@ -57,7 +57,7 @@ module Text.Pandoc.Definition ( Pandoc(..)
                               , docAuthors
                               , docDate
                               , Block(..)
-                              , pattern SimpleFigure
+                              , data SimpleFigure
                               , Inline(..)
                               , ListAttributes
                               , ListNumberStyle(..)

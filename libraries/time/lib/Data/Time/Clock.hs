@@ -9,10 +9,10 @@ module Data.Time.Clock (
 
     -- * Absolute intervals
     DiffTime,
-    pattern Picoseconds,
-    pattern Seconds,
-    pattern Minutes,
-    pattern Hours,
+    data Picoseconds,
+    data Seconds,
+    data Minutes,
+    data Hours,
     secondsToDiffTime,
     picosecondsToDiffTime,
     diffTimeToPicoseconds,
@@ -29,7 +29,7 @@ module Data.Time.Clock (
     -- and you'll be fine.
     UTCTime (..),
     NominalDiffTime,
-    pattern Nominal,
+    data Nominal,
     secondsToNominalDiffTime,
     nominalDiffTimeToSeconds,
     nominalDay,

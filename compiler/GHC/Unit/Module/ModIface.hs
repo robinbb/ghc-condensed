@@ -37,7 +37,7 @@ module GHC.Unit.Module.ModIface
       , mi_export_warn_fn
       , mi_hash_fn
       )
-   , pattern ModIface
+   , data ModIface
    , set_mi_mod_info
    , set_mi_module
    , set_mi_sig_of

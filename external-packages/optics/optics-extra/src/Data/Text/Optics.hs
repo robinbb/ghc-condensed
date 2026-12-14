@@ -14,7 +14,7 @@ module Data.Text.Optics
   ( IsText(..)
   , unpacked
   , _Text
-  , pattern Text
+  , data Text
   ) where
 
 import GHC.OverloadedLabels (fromLabel)

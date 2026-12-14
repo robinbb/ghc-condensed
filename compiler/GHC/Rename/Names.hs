@@ -1114,7 +1114,7 @@ if they are exported bundled with a type.
 A simplified example, based on #11959:
 
   {-# LANGUAGE PatternSynonyms #-}
-  module M (T(P), pattern P) where  -- Duplicate export warning, but allowed
+  module M (T(P), data P) where  -- Duplicate export warning, but allowed
     data T = MkT
     pattern P = MkT
 
@@ -1756,7 +1756,6 @@ lookupChildren all_kids rdr_items = (fails, successes)
           | (gre:_)    <- typ_gres -> Failed $ LookupChildNonData item gre
           | otherwise              -> Failed $ LookupChildNotFound item
 
-        IEPattern{} -> panic "lookupChildren: IEPattern"  -- Never happens (invalid syntax)
         IEDefault{} -> panic "lookupChildren: IEDefault"  -- Never happens (invalid syntax)
       where
         fs = (occNameFS . rdrNameOcc . ieWrappedName) r
@@ -2404,7 +2403,7 @@ printMinimalImports hsc_src imports_w_usage
 
 to_ie_post_rn_var :: LocatedA (IdP GhcRn) -> LIEWrappedName GhcRn
 to_ie_post_rn_var (L l n)
-  | isDataOcc $ occName n = L l (IEPattern noAnn      (L (l2l l) n))
+  | isDataOcc $ occName n = L l (IEData    noAnn      (L (l2l l) n))
   | otherwise             = L l (IEName    noExtField (L (l2l l) n))
 
 

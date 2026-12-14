@@ -49,7 +49,7 @@ import GHC.Core.Class
 import GHC.Core.DataCon
 import GHC.Core.TyCon
 import GHC.Core
-import GHC.Core.Type( pattern ManyTy, mkFunTy )
+import GHC.Core.Type( data ManyTy, mkFunTy )
 import GHC.Core.Make
 import GHC.Core.Utils
 

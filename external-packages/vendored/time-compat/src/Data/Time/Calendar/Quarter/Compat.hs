@@ -2,7 +2,7 @@
 module Data.Time.Calendar.Quarter.Compat (
     QuarterOfYear(..), addQuarters, diffQuarters,
     Quarter(..),
-    pattern YearQuarter,
+    data YearQuarter,
     monthOfYearQuarter,
     monthQuarter,
     dayQuarter,

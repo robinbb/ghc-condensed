@@ -33,7 +33,7 @@ import Prelude (Integral(div), Num((*), (+)), seq, undefined)
 
 import Control.Monad       ( liftM, ap, when )
 import Data.Map            ( Map )
-import Data.List.NonEmpty  ( pattern (:|) )
+import Data.List.NonEmpty  ( data (:|) )
 import Data.Word           ( Word8 )
 import qualified Data.Map as Map
 

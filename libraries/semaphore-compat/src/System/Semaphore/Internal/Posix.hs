@@ -68,8 +68,8 @@ import System.Semaphore.Internal.DomainSocket
   , fdShutdown )
 import System.Semaphore.Internal.Posix.Server
   ( serverLoop
-  , pattern CmdWait, pattern CmdTryWait, pattern CmdRelease
-  , pattern RspOk, pattern RspFail
+  , data CmdWait, data CmdTryWait, data CmdRelease
+  , data RspOk, data RspFail
   )
 
 --------------------------------------------------------------------------------

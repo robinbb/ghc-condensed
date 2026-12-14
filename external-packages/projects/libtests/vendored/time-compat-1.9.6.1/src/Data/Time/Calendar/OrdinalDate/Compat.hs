@@ -8,7 +8,7 @@ module Data.Time.Calendar.OrdinalDate.Compat (
     toOrdinalDate,
     fromOrdinalDate,
 #if __GLASGOW_HASKELL__ >= 710
-    pattern YearDay,
+    data YearDay,
 #endif
     fromOrdinalDateValid,
     showOrdinalDate,

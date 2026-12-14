@@ -17,7 +17,7 @@ module Numeric.Optics
   , dividing
   , exponentiating
   , negated
-  , pattern Integral
+  , data Integral
   ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

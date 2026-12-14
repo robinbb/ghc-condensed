@@ -78,7 +78,7 @@ module Strip
                         missing-exported-sigs missing-local-sigs
                         forall-identifier loopy-superclass-solve
                         badly-staged-types unused-do-bind
-                        wrong-do-bind].freeze
+                        wrong-do-bind pattern-namespace-specifier].freeze
   REMOVED_WARNING_FLAG = /\s*-(?:W(?:no-|error=|warn=|no-error=)?|f(?:no-)?warn-)(?:#{REMOVED_WARNINGS.join('|')})\b/
   # The spellings gone on 2026-12-13: the old -fwarn-/-fno-warn- form of
   # every flag, -Wnot, and the alias -Wwarnings-deprecations, rewritten to

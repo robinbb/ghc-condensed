@@ -162,8 +162,8 @@ import Distribution.Simple.Program.Db
 import Distribution.Simple.Setup
   ( Flag
   , installDirsOptions
-  , pattern Flag
-  , pattern NoFlag
+  , data Flag
+  , data NoFlag
   )
 import Distribution.Simple.Utils
   ( createDirectoryIfMissingVerbose

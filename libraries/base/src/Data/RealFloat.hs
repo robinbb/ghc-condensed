@@ -18,9 +18,9 @@ module Data.RealFloat (
   RealFloat (..),
 
   -- * Infinity + NaN
-  pattern Infinity,
-  pattern NegInfinity,
-  pattern NaN,
+  data Infinity,
+  data NegInfinity,
+  data NaN,
 ) where
 
 import GHC.Internal.Num (fromInteger, negate)

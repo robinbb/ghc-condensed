@@ -1,5 +1,5 @@
 {-# LANGUAGE PatternSynonyms #-}
-module Imports( f, type (+), pattern Single ) where
+module Imports( f, type (+), data Single ) where
 
 import GHC.TypeLits
 

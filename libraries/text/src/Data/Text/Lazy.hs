@@ -62,9 +62,9 @@ module Data.Text.Lazy
     , foldlChunks
 
     -- * Pattern matching
-    , pattern Empty
-    , pattern (:<)
-    , pattern (:>)
+    , data Empty
+    , data (:<)
+    , data (:>)
 
     -- * Basic interface
     , cons

@@ -20,9 +20,9 @@ module Text.Pandoc.Options ( module Text.Pandoc.Extensions
                            , CiteMethod (..)
                            , ObfuscationMethod (..)
                            , HighlightMethod (..)
-                           , pattern NoHighlightingString
-                           , pattern DefaultHighlightingString
-                           , pattern IdiomaticHighlightingString
+                           , data NoHighlightingString
+                           , data DefaultHighlightingString
+                           , data IdiomaticHighlightingString
                            , HTMLSlideVariant (..)
                            , EPUBVersion (..)
                            , WrapOption (..)

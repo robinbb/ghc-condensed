@@ -29,8 +29,8 @@ module Language.Haskell.TH.Datatype.TyVarBndr (
   , BndrVis(..)
 #else
   , BndrVis
-  , pattern BndrReq
-  , pattern BndrInvis
+  , data BndrReq
+  , data BndrInvis
 #endif
   , DefaultBndrFlag(..)
 

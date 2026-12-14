@@ -13,7 +13,7 @@ import Data.Maybe (catMaybes)
 import Language.PureScript.AST
 import Language.PureScript.Environment (NameKind(..))
 import Language.PureScript.Errors (MultipleErrors, rethrowWithPosition)
-import Language.PureScript.Names (pattern ByNullSourcePos, Ident, Qualified(..), freshIdent')
+import Language.PureScript.Names (data ByNullSourcePos, Ident, Qualified(..), freshIdent')
 import Language.PureScript.PSString (PSString)
 
 

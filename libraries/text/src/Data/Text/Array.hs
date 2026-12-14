@@ -30,9 +30,9 @@ module Data.Text.Array
     (
     -- * Types
       Array
-    , pattern ByteArray
+    , data ByteArray
     , MArray
-    , pattern MutableByteArray
+    , data MutableByteArray
     -- * Functions
     , resizeM
     , shrinkM

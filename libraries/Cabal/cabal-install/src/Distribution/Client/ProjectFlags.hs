@@ -26,8 +26,8 @@ import Distribution.Simple.Setup
   , flagToMaybe
   , toFlag
   , trueArg
-  , pattern Flag
-  , pattern NoFlag
+  , data Flag
+  , data NoFlag
   )
 
 data ProjectFlags = ProjectFlags

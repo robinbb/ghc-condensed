@@ -123,7 +123,7 @@ import Distribution.Simple.PackageDescription
   ( parseString
   )
 import Distribution.Simple.Setup
-  ( pattern Flag
+  ( data Flag
   )
 import Distribution.Simple.Utils
   ( createDirectoryIfMissingVerbose

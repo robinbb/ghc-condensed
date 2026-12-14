@@ -68,7 +68,7 @@ import Text.Pandoc.Options (TopLevelDivision (TopLevelDefault),
                             CaptionPosition (..),
                             ObfuscationMethod (NoObfuscation),
                             CiteMethod (Citeproc),
-                            pattern DefaultHighlightingString)
+                            data DefaultHighlightingString)
 import Text.Pandoc.Class (readFileStrict, fileExists, setVerbosity, report,
                           PandocMonad(lookupEnv), getUserDataDir)
 import Text.Pandoc.Error (PandocError (PandocParseError, PandocSomeError))

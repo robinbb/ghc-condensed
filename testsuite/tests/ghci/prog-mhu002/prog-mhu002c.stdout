@@ -18,7 +18,6 @@ other dynamic, non-language, flag settings:
   -fbreak-points
 warning settings:
   -Wno-unused-packages
-  -Wpattern-namespace-specifier
 === :set
 options currently set: none.
 Unit ID: a-0.0.0
@@ -40,7 +39,6 @@ other dynamic, non-language, flag settings:
   -fbreak-points
 warning settings:
   -Wno-unused-packages
-  -Wpattern-namespace-specifier
 Unit ID: b-0.0.0
 base language is: GHC2021
 with the following modifiers:
@@ -60,7 +58,6 @@ other dynamic, non-language, flag settings:
   -fbreak-points
 warning settings:
   -Wno-unused-packages
-  -Wpattern-namespace-specifier
 Unit ID: c-0.0.0
 base language is: GHC2021
 with the following modifiers:
@@ -80,7 +77,6 @@ other dynamic, non-language, flag settings:
   -fbreak-points
 warning settings:
   -Wno-unused-packages
-  -Wpattern-namespace-specifier
 Unit ID: d-0.0.0
 base language is: GHC2021
 with the following modifiers:
@@ -100,4 +96,3 @@ other dynamic, non-language, flag settings:
   -fbreak-points
 warning settings:
   -Wno-unused-packages
-  -Wpattern-namespace-specifier

@@ -26,8 +26,8 @@ import Data.Hashable               (Hashable (hashWithSalt))
 import Data.HashMap.Internal.Debug (Validity (..), valid)
 import Data.Maybe                  (isJust)
 import Data.Ord                    (comparing)
-import Test.QuickCheck             (Arbitrary (..), Fun, Property, pattern Fn,
-                                    pattern Fn2, pattern Fn3, (===), (==>))
+import Test.QuickCheck             (Arbitrary (..), Fun, Property, data Fn,
+                                    data Fn2, data Fn3, (===), (==>))
 import Test.QuickCheck.Poly        (A, B, C)
 import Test.Tasty                  (TestTree, testGroup)
 import Test.Tasty.QuickCheck       (testProperty)

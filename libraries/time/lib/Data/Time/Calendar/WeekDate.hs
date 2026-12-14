@@ -14,7 +14,7 @@ module Data.Time.Calendar.WeekDate (
     -- * ISO 8601 Week Date format
     toWeekDate,
     fromWeekDate,
-    pattern YearWeekDay,
+    data YearWeekDay,
     fromWeekDateValid,
     showWeekDate,
 ) where

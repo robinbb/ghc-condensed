@@ -325,8 +325,6 @@ instance Outputable GhcHint where
       -> text "Parenthesize the RHS of the view pattern"
     SuggestSplittingIntoSeveralSpecialisePragmas
       -> text "Split the SPECIALISE pragma into multiple pragmas, one for each type signature"
-    SuggestDataKeyword
-      -> text "Use the" <+> quotes (text "data") <+> "keyword instead."
     SuggestModifierSignature (HsModifier _ ty) name
       -> hang
            (text "Perhaps it should have a kind signature, like")
@@ -405,7 +403,6 @@ pprImportSuggestion occ_name (CouldChangeImportItem mod kw)
   = case kw of
       ImportItemRemoveType    -> remove "type"
       ImportItemRemoveData    -> remove "data"
-      ImportItemRemovePattern -> remove "pattern"
       ImportItemRemoveSubordinateType nontype1 -> remove_subordinate "type" (NE.toList nontype1)
       ImportItemRemoveSubordinateData nondata1 -> remove_subordinate "data" (NE.toList nondata1)
       ImportItemAddType       -> add "type"

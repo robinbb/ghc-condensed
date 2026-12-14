@@ -31,8 +31,8 @@ module Distribution.Simple.Setup.Common
   , extraCompilationArtifacts
   , optionDistPref
   , Flag
-  , pattern Flag
-  , pattern NoFlag
+  , data Flag
+  , data NoFlag
   , toFlag
   , fromFlag
   , fromFlagOrDefault

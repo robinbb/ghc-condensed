@@ -9,7 +9,7 @@
 #endif
 module Hedgehog.Internal.Tree (
     Tree
-  , pattern Tree
+  , data Tree
   , TreeT(..)
   , runTree
   , mapTreeT
@@ -17,7 +17,7 @@ module Hedgehog.Internal.Tree (
   , treeChildren
 
   , Node
-  , pattern Node
+  , data Node
   , NodeT(..)
   , fromNodeT
 

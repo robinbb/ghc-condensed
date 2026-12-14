@@ -61,8 +61,8 @@ module Control.Lens.Wrapped
   , op
   , ala, alaf
   -- * Pattern Synonyms
-  , pattern Wrapped
-  , pattern Unwrapped
+  , data Wrapped
+  , data Unwrapped
   -- * Generics
   , _GWrapped'
   ) where

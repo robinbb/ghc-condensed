@@ -142,7 +142,7 @@ import Distribution.Simple.Program.GHC
   )
 import Distribution.Simple.Setup
   ( CommonSetupFlags (..)
-  , pattern Flag
+  , data Flag
   , GlobalFlags (..)
   , globalCommand
   )

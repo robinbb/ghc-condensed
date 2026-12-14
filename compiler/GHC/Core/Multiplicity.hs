@@ -11,8 +11,8 @@ mkMultMul perform simplifications such as Many * x = Many on the fly.
 -}
 module GHC.Core.Multiplicity
   ( Mult
-  , pattern OneTy
-  , pattern ManyTy
+  , data OneTy
+  , data ManyTy
   , isMultMul
   , mkMultAdd
   , mkMultMul

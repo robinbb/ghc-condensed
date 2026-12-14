@@ -11,7 +11,7 @@ import Distribution.Compat.Prelude
 
 import Distribution.PackageDescription
 import Distribution.Simple.Compiler
-import Distribution.Simple.Flag (Flag, pattern Flag, pattern NoFlag)
+import Distribution.Simple.Flag (Flag, data Flag, data NoFlag)
 import qualified Distribution.Simple.InstallDirs as InstallDirs
 import Distribution.Simple.LocalBuildInfo
 import Distribution.Types.ComponentId

@@ -32,7 +32,7 @@ import GHC.Driver.Config.Diagnostic (initDiagOpts)
 import qualified GHC.Driver.DynFlags as DynFlags
 import GHC.Driver.Session (safeImportsOn)
 import GHC.Iface.Ext.Binary (hie_file_result, readHieFile)
-import GHC.Iface.Ext.Types (HieAST (..), HieASTs (..), HieFile (..), SourcedNodeInfo (..), pattern HiePath)
+import GHC.Iface.Ext.Types (HieAST (..), HieASTs (..), HieFile (..), SourcedNodeInfo (..), data HiePath)
 import GHC.Parser.Lexer as Lexer
 import GHC.Types.SrcLoc (mkRealSrcLoc, realSrcLocSpan, srcSpanFile)
 import GHC.Unit.Module (Module, moduleName)

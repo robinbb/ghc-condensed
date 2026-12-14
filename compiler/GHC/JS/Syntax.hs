@@ -54,27 +54,27 @@ module GHC.JS.Syntax
   , Ident(..)
   , JLabel
   -- * pattern synonyms over JS operators
-  , pattern New
-  , pattern Not
-  , pattern Negate
-  , pattern Add
-  , pattern Sub
-  , pattern Mul
-  , pattern Div
-  , pattern Mod
-  , pattern BOr
-  , pattern BAnd
-  , pattern BXor
-  , pattern BNot
-  , pattern LOr
-  , pattern LAnd
-  , pattern Int
-  , pattern String
-  , pattern Var
-  , pattern PreInc
-  , pattern PostInc
-  , pattern PreDec
-  , pattern PostDec
+  , data New
+  , data Not
+  , data Negate
+  , data Add
+  , data Sub
+  , data Mul
+  , data Div
+  , data Mod
+  , data BOr
+  , data BAnd
+  , data BXor
+  , data BNot
+  , data LOr
+  , data LAnd
+  , data Int
+  , data String
+  , data Var
+  , data PreInc
+  , data PostInc
+  , data PreDec
+  , data PostDec
   -- * Utility
   , SaneDouble(..)
   , var

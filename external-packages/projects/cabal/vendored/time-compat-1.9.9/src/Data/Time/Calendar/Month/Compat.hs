@@ -1,9 +1,9 @@
 {-# LANGUAGE CPP                #-}
 module Data.Time.Calendar.Month.Compat (
     Month(..), addMonths, diffMonths,
-    pattern YearMonth,
+    data YearMonth,
     fromYearMonthValid,
-    pattern MonthDay,
+    data MonthDay,
     fromMonthDayValid,
     -- * time-compat extras
     fromYearMonth,

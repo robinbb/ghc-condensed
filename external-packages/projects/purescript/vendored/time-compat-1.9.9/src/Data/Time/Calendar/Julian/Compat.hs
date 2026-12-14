@@ -10,7 +10,7 @@ module Data.Time.Calendar.Julian.Compat (
     isJulianLeapYear,
 
     toJulian,fromJulian,
-    pattern JulianYearMonthDay,
+    data JulianYearMonthDay,
     fromJulianValid,showJulian,julianMonthLength,
 
     -- calendrical arithmetic

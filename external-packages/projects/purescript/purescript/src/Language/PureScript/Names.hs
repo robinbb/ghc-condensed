@@ -22,7 +22,7 @@ import Data.Aeson.TH (deriveJSON)
 import Data.Text (Text)
 import Data.Text qualified as T
 
-import Language.PureScript.AST.SourcePos (SourcePos, pattern SourcePos)
+import Language.PureScript.AST.SourcePos (SourcePos, data SourcePos)
 
 -- | A sum of the possible name types, useful for error and lint messages.
 data Name

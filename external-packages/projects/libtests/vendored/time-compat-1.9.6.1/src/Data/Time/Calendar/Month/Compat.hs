@@ -6,11 +6,11 @@
 module Data.Time.Calendar.Month.Compat (
     Month(..), addMonths, diffMonths,
 #if __GLASGOW_HASKELL__ >= 710
-    pattern YearMonth,
+    data YearMonth,
 #endif
     fromYearMonthValid,
 #if __GLASGOW_HASKELL__ >= 710
-    pattern MonthDay,
+    data MonthDay,
 #endif
     fromMonthDayValid,
     -- * time-compat extras

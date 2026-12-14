@@ -25,7 +25,7 @@ module Control.Lens.Cons
   , uncons
   , _head, _tail
   , (<|~), (<|=), (<<|~), (<<|=), (<<<|~), (<<<|=)
-  , pattern (:<)
+  , data (:<)
   -- * Snoc
   , Snoc(..)
   , (|>)
@@ -33,7 +33,7 @@ module Control.Lens.Cons
   , unsnoc
   , _init, _last
   , (|>~), (|>=), (<|>~), (<|>=), (<<|>~), (<<|>=)
-  , pattern (:>)
+  , data (:>)
 
   ) where
 

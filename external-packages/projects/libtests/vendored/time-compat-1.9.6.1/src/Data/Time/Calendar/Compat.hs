@@ -31,7 +31,7 @@ module Data.Time.Calendar.Compat (
     -- * Type aliases
     DayOfMonth, MonthOfYear, Year,
 #if __GLASGOW_HASKELL__ >= 710
-    pattern YearMonthDay,
+    data YearMonthDay,
 #endif
     ) where
 

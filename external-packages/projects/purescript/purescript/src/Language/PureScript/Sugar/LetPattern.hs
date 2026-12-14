@@ -11,7 +11,7 @@ import Prelude
 import Data.List (groupBy)
 import Data.Function (on)
 
-import Language.PureScript.AST (Binder, CaseAlternative(..), Declaration(..), Expr(..), pattern MkUnguarded, Module(..), SourceAnn, WhereProvenance, everywhereOnValues)
+import Language.PureScript.AST (Binder, CaseAlternative(..), Declaration(..), Expr(..), data MkUnguarded, Module(..), SourceAnn, WhereProvenance, everywhereOnValues)
 import Language.PureScript.Crash (internalError)
 
 -- | Replace every @BoundValueDeclaration@ in @Let@ expressions with @Case@

@@ -14,14 +14,14 @@ module Optics.Cons
   , cons
   , uncons
   , _head, _tail
-  , pattern (:<)
+  , data (:<)
   -- * Snoc
   , Snoc(..)
   , (|>)
   , snoc
   , unsnoc
   , _init, _last
-  , pattern (:>)
+  , data (:>)
   ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

@@ -112,7 +112,7 @@ module Development.Shake(
     -- * Deprecated
     askOracleWith,
     deprioritize,
-    pattern Quiet, pattern Normal, pattern Loud, pattern Chatty,
+    data Quiet, data Normal, data Loud, data Chatty,
     putLoud, putNormal, putQuiet
     ) where
 

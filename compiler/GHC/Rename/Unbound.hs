@@ -69,7 +69,7 @@ import GHC.Data.Bag
 import Language.Haskell.Syntax.ImpExp
 
 import Data.List (sortBy, partition)
-import Data.List.NonEmpty ( pattern (:|), NonEmpty )
+import Data.List.NonEmpty ( data (:|), NonEmpty )
 import qualified Data.List.NonEmpty as NE ( nonEmpty )
 import Data.Function ( on )
 import qualified Data.Semigroup as S

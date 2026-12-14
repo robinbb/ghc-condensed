@@ -140,7 +140,7 @@ module GHC (
                  , mi_export_warn_fn
                  , mi_hash_fn
                  ),
-        pattern ModIface,
+        data ModIface,
         SafeHaskellMode(..),
 
         -- * Printing

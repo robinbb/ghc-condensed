@@ -24,8 +24,8 @@
 -- @waitOnSemaphore@) has its own connection.
 module System.Semaphore.Internal.Posix.Server
   ( serverLoop
-  , pattern CmdWait, pattern CmdTryWait, pattern CmdRelease
-  , pattern RspOk, pattern RspFail
+  , data CmdWait, data CmdTryWait, data CmdRelease
+  , data RspOk, data RspFail
   ) where
 
 import Control.Monad ((>>), (>>=))

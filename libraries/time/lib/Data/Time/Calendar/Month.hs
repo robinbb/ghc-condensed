@@ -5,9 +5,9 @@ module Data.Time.Calendar.Month (
     Month (..),
     addMonths,
     diffMonths,
-    pattern YearMonth,
+    data YearMonth,
     fromYearMonthValid,
-    pattern MonthDay,
+    data MonthDay,
     fromMonthDayValid,
 ) where
 

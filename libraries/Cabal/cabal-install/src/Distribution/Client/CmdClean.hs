@@ -44,7 +44,7 @@ import Distribution.Simple.Setup
   , optionDistPref
   , optionVerbosity
   , toFlag
-  , pattern NoFlag
+  , data NoFlag
   )
 import Distribution.Simple.Utils
   ( dieWithException

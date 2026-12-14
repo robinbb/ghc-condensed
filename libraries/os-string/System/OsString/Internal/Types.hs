@@ -10,18 +10,18 @@
 module System.OsString.Internal.Types
   (
     WindowsString(..)
-  , pattern WS
+  , data WS
   , unWS
   , PosixString(..)
   , unPS
-  , pattern PS
+  , data PS
   , PlatformString
   , WindowsChar(..)
   , unWW
-  , pattern WW
+  , data WW
   , PosixChar(..)
   , unPW
-  , pattern PW
+  , data PW
   , PlatformChar
   , OsString(..)
   , OsChar(..)

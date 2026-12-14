@@ -214,7 +214,6 @@ instance (OutputableBndrId p
 
 type instance XIEName    (GhcPass _) = NoExtField
 type instance XIEDefault (GhcPass _) = EpToken "default"
-type instance XIEPattern (GhcPass _) = EpToken "pattern"
 type instance XIEType    (GhcPass _) = EpToken "type"
 type instance XIEData    (GhcPass _) = EpToken "data"
 type instance XXIEWrappedName (GhcPass _) = DataConCantHappen
@@ -328,7 +327,6 @@ ieDeprecation = fmap unLoc . ie_deprecation (ghcPass @p)
 ieWrappedLName :: IEWrappedName (GhcPass p) -> LIdP (GhcPass p)
 ieWrappedLName (IEDefault _ (L l n)) = L l n
 ieWrappedLName (IEName    _ (L l n)) = L l n
-ieWrappedLName (IEPattern _ (L l n)) = L l n
 ieWrappedLName (IEType    _ (L l n)) = L l n
 ieWrappedLName (IEData    _ (L l n)) = L l n
 
@@ -345,7 +343,6 @@ ieLWrappedName (L _ n) = ieWrappedLName n
 replaceWrappedName :: IEWrappedName GhcPs -> IdP GhcRn -> IEWrappedName GhcRn
 replaceWrappedName (IEDefault r (L l _)) n = IEDefault r (L l n)
 replaceWrappedName (IEName    x (L l _)) n = IEName    x (L l n)
-replaceWrappedName (IEPattern r (L l _)) n = IEPattern r (L l n)
 replaceWrappedName (IEType    r (L l _)) n = IEType    r (L l n)
 replaceWrappedName (IEData    r (L l _)) n = IEData    r (L l n)
 
@@ -402,7 +399,6 @@ instance OutputableBndrId p => OutputableBndr (IEWrappedName (GhcPass p)) where
 instance OutputableBndrId p => Outputable (IEWrappedName (GhcPass p)) where
   ppr (IEDefault _ (L _ n)) = text "default" <+> pprPrefixOcc n
   ppr (IEName    _ (L _ n)) = pprPrefixOcc n
-  ppr (IEPattern _ (L _ n)) = text "pattern" <+> pprPrefixOcc n
   ppr (IEType    _ (L _ n)) = text "type"    <+> pprPrefixOcc n
   ppr (IEData    _ (L _ n)) = text "data"    <+> pprPrefixOcc n
 

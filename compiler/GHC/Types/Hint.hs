@@ -535,9 +535,6 @@ data GhcHint
   -}
   | SuggestSplittingIntoSeveralSpecialisePragmas
 
-  {-| Suggest using the `data` keyword -}
-  | SuggestDataKeyword
-
   {-| Suggest adding signature to modifier -}
   | SuggestModifierSignature (HsModifier GhcRn) Name
 
@@ -610,7 +607,6 @@ data InstantiationSuggestion = InstantiationSuggestion !ModuleName !Module
 data ImportItemSuggestion =
     ImportItemRemoveType
   | ImportItemRemoveData
-  | ImportItemRemovePattern
   | ImportItemRemoveSubordinateType (NE.NonEmpty OccName)
   | ImportItemRemoveSubordinateData (NE.NonEmpty OccName)
   | ImportItemAddType

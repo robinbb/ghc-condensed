@@ -7,8 +7,8 @@ module Data.Time.Calendar.Types (
     DayOfMonth,
     DayOfYear,
     WeekOfYear,
-    pattern CommonEra,
-    pattern BeforeCommonEra,
+    data CommonEra,
+    data BeforeCommonEra,
 ) where
 
 #if MIN_VERSION_time(1,11,0)
@@ -19,7 +19,7 @@ import Data.Time.Calendar.WeekDate (WeekOfYear)
 #endif
 
 #if MIN_VERSION_time(1,12,1)
-import Data.Time.Calendar (pattern CommonEra, pattern BeforeCommonEra)
+import Data.Time.Calendar (data CommonEra, data BeforeCommonEra)
 #endif
 
 #if !MIN_VERSION_time(1,11,0)

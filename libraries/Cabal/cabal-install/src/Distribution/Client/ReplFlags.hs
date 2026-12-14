@@ -28,7 +28,7 @@ import Distribution.Simple.Setup
   , falseArg
   , replOptions
   , toFlag
-  , pattern NoFlag
+  , data NoFlag
   )
 import Distribution.Types.Dependency
   ( Dependency (..)

@@ -48,7 +48,7 @@ import Distribution.Simple.Command
   )
 import Distribution.Simple.Flag
   ( Flag
-  , pattern Flag
+  , data Flag
   )
 import Distribution.Simple.Setup
   ( TestFlags (..)

@@ -218,6 +218,10 @@ dropUnusedTemplateImports builder file = do
           , ( "happyDropStk n  (x `HappyStk` xs) = happyDropStk MINUS(n,(1#::Happy_Int)) xs"
             , "happyDropStk n  (_ `HappyStk` xs) = happyDropStk MINUS(n,(1#::Happy_Int)) xs" )
           , ( "happyTcHack x y = y", "happyTcHack _ y = y" )
+            -- dead under --strict (happySeq = happyDoSeq) and deleted from the
+            -- compiler's parsers below, but kept in a parser that exports
+            -- everything (hpc's), where its argument is an unused binder
+          , ( "happyDontSeq a b = b", "happyDontSeq _ b = b" )
             -- in coerce mode nothing applies the HappyAbsSyn newtype's
             -- constructor (every accessor coerces), and an unused constructor
             -- is an error here; the template's note wants the newtype kept, so

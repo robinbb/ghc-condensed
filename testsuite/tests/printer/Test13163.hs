@@ -3,7 +3,7 @@
 module T13163
   ( Record(..)
   , type (?)(..)
-  , f, type (+), pattern Single
+  , f, type (+), data Single
   ) where
 
 import Data.Promotion.Prelude (type (:+$), type (:*$), type (:^$), type (:-$))

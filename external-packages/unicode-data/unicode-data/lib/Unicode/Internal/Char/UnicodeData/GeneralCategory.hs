@@ -15,45 +15,45 @@ module Unicode.Internal.Char.UnicodeData.GeneralCategory
 , generalCategoryPlanes0To3
 
   -- * General categories
-, pattern UppercaseLetter
-, pattern LowercaseLetter
-, pattern TitlecaseLetter
-, pattern ModifierLetter
-, pattern OtherLetter
-, pattern NonSpacingMark
-, pattern SpacingCombiningMark
-, pattern EnclosingMark
-, pattern DecimalNumber
-, pattern LetterNumber
-, pattern OtherNumber
-, pattern ConnectorPunctuation
-, pattern DashPunctuation
-, pattern OpenPunctuation
-, pattern ClosePunctuation
-, pattern InitialQuote
-, pattern FinalQuote
-, pattern OtherPunctuation
-, pattern MathSymbol
-, pattern CurrencySymbol
-, pattern ModifierSymbol
-, pattern OtherSymbol
-, pattern Space
-, pattern LineSeparator
-, pattern ParagraphSeparator
-, pattern Control
-, pattern Format
-, pattern Surrogate
-, pattern PrivateUse
-, pattern NotAssigned
+, data UppercaseLetter
+, data LowercaseLetter
+, data TitlecaseLetter
+, data ModifierLetter
+, data OtherLetter
+, data NonSpacingMark
+, data SpacingCombiningMark
+, data EnclosingMark
+, data DecimalNumber
+, data LetterNumber
+, data OtherNumber
+, data ConnectorPunctuation
+, data DashPunctuation
+, data OpenPunctuation
+, data ClosePunctuation
+, data InitialQuote
+, data FinalQuote
+, data OtherPunctuation
+, data MathSymbol
+, data CurrencySymbol
+, data ModifierSymbol
+, data OtherSymbol
+, data Space
+, data LineSeparator
+, data ParagraphSeparator
+, data Control
+, data Format
+, data Surrogate
+, data PrivateUse
+, data NotAssigned
 
   -- * Characters bounds for predicates
-, pattern MaxIsLetter
-, pattern MaxIsAlphaNum
-, pattern MaxIsLower
-, pattern MaxIsUpper
-, pattern MaxIsNumber
-, pattern MaxIsSpace
-, pattern MaxIsSeparator
+, data MaxIsLetter
+, data MaxIsAlphaNum
+, data MaxIsLower
+, data MaxIsUpper
+, data MaxIsNumber
+, data MaxIsSpace
+, data MaxIsSeparator
 ) where
 
 import Data.Eq ((==))

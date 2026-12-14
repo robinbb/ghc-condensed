@@ -116,8 +116,8 @@ module Distribution.Simple.Setup
   , defaultDistPref
   , optionDistPref
   , Flag
-  , pattern Flag
-  , pattern NoFlag
+  , data Flag
+  , data NoFlag
   , toFlag
   , fromFlag
   , fromFlagOrDefault

@@ -11,7 +11,7 @@
 -- | Provide trees (of instructions), so that lists of instructions can be
 -- appended in linear time.
 module GHC.Data.OrdList (
-        OrdList, pattern NilOL, pattern ConsOL, pattern SnocOL,
+        OrdList, data NilOL, data ConsOL, data SnocOL,
         nilOL, isNilOL, unitOL, appOL, consOL, snocOL, concatOL, lastOL,
         headOL,
         mapOL, mapOL', fromOL, toOL, foldrOL, foldlOL,

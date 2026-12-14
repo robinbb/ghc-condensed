@@ -20,21 +20,21 @@ module Data.Time.Calendar.Compat (
 
     -- * Year, month and day
     Year,
-    pattern CommonEra,
-    pattern BeforeCommonEra,
+    data CommonEra,
+    data BeforeCommonEra,
     MonthOfYear,
-    pattern January,
-    pattern February,
-    pattern March,
-    pattern April,
-    pattern May,
-    pattern June,
-    pattern July,
-    pattern August,
-    pattern September,
-    pattern October,
-    pattern November,
-    pattern December,
+    data January,
+    data February,
+    data March,
+    data April,
+    data May,
+    data June,
+    data July,
+    data August,
+    data September,
+    data October,
+    data November,
+    data December,
     DayOfMonth,
 
     -- * Gregorian calendar
@@ -58,7 +58,7 @@ module Data.Time.Calendar.Compat (
     weekLastDay,
 
     -- * Type aliases
-    pattern YearMonthDay,
+    data YearMonthDay,
 ) where
 
 #if MIN_VERSION_time(1,9,0) && !MIN_VERSION_time(1,14,0)

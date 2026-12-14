@@ -16,7 +16,7 @@ module Data.Text.Lazy.Lens
   , text
   , builder
   , utf8
-  , pattern Text
+  , data Text
   ) where
 
 import Prelude (fromInteger)

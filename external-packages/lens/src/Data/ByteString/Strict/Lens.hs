@@ -15,8 +15,8 @@
 module Data.ByteString.Strict.Lens
   ( packedBytes, unpackedBytes, bytes
   , packedChars, unpackedChars, chars
-  , pattern Bytes
-  , pattern Chars
+  , data Bytes
+  , data Chars
   ) where
 
 import Data.Char (Char)

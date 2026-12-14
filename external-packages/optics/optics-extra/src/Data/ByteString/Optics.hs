@@ -2,8 +2,8 @@ module Data.ByteString.Optics
   ( IsByteString(..)
   , unpackedBytes
   , unpackedChars
-  , pattern Bytes
-  , pattern Chars
+  , data Bytes
+  , data Chars
   ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

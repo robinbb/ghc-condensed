@@ -67,8 +67,8 @@ import Distribution.Simple.Flag
   ( Flag
   , flagToList
   , fromFlagOrDefault
-  , pattern Flag
-  , pattern NoFlag
+  , data Flag
+  , data NoFlag
   )
 import Distribution.Simple.Program
 import Distribution.Simple.Utils

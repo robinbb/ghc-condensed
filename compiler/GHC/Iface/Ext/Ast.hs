@@ -2244,9 +2244,6 @@ instance ToHie (IEContext (LocatedA (IEWrappedName GhcRn))) where
       IEName _ (L l n) ->
         [ toHie $ C (IEThing c) (L l n)
         ]
-      IEPattern _ (L l p) ->
-        [ toHie $ C (IEThing c) (L l p)
-        ]
       IEType _ (L l n) ->
         [ toHie $ C (IEThing c) (L l n)
         ]

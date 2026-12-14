@@ -4,11 +4,11 @@
 {-# LANGUAGE GADTs #-}
 
 module ConstructorPatternExport (
-    pattern FooCons
-  , pattern MyRecCons
-  , pattern (:+)
-  , pattern BlubCons
-  , pattern MyGADTCons
+    data FooCons
+  , data MyRecCons
+  , data (:+)
+  , data BlubCons
+  , data MyGADTCons
   ) where
 
 import Prelude

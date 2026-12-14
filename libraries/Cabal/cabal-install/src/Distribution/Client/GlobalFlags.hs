@@ -29,7 +29,7 @@ import Distribution.Simple.Setup
   ( Flag
   , flagToMaybe
   , fromFlag
-  , pattern Flag
+  , data Flag
   )
 import Distribution.Simple.Utils
   ( info

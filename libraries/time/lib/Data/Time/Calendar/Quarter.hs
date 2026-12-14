@@ -6,12 +6,12 @@ module Data.Time.Calendar.Quarter (
     addQuarters,
     diffQuarters,
     Quarter (..),
-    pattern YearQuarter,
+    data YearQuarter,
     monthOfYearQuarter,
     monthQuarter,
     dayQuarter,
     DayOfQuarter,
-    pattern QuarterDay,
+    data QuarterDay,
 ) where
 
 import Data.Eq ((==))

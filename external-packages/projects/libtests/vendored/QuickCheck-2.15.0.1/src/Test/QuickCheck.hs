@@ -201,9 +201,9 @@ module Test.QuickCheck
   , applyFun2
   , applyFun3
 #if defined(__GLASGOW_HASKELL__) && __GLASGOW_HASKELL__ >= 708
-  , pattern Fn
-  , pattern Fn2
-  , pattern Fn3
+  , data Fn
+  , data Fn2
+  , data Fn3
 #endif
   , Function (..)
   , functionMap

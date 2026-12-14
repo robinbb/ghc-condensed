@@ -18,7 +18,7 @@
 {-# LANGUAGE CPP #-}
 module Optics.Empty.Core
   ( AsEmpty(..)
-  , pattern Empty
+  , data Empty
   ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

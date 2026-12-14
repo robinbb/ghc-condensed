@@ -40,7 +40,7 @@ import Data.ByteString (ByteString)
 import Data.Maybe (listToMaybe)
 import Data.Text (Text)
 import Foreign.C.String (withCString)
-import Lua (pattern LUA_COPYRIGHT)
+import Lua (data LUA_COPYRIGHT)
 import HsLua.Core (LuaE, LuaError)
 import HsLua.REPL (Config (..), defaultConfig, repl, setup)
 import System.Console.GetOpt

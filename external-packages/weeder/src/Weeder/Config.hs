@@ -25,9 +25,9 @@ module Weeder.Config
   , instancePattern
   , classPattern
   , showInstancePattern
-  , pattern InstanceOnly
-  , pattern ClassOnly
-  , pattern ModuleOnly
+  , data InstanceOnly
+  , data ClassOnly
+  , data ModuleOnly
   )
    where
 

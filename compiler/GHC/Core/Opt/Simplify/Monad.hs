@@ -40,7 +40,7 @@ import GHC.Utils.Misc      ( count )
 import GHC.Utils.Panic     (throwGhcExceptionIO, GhcException (..))
 import GHC.Types.Basic     ( IntWithInf, treatZeroAsInf, mkIntWithInf )
 import Control.Monad       ( ap )
-import GHC.Core.Multiplicity        ( pattern ManyTy )
+import GHC.Core.Multiplicity        ( data ManyTy )
 import GHC.Exts( oneShot )
 
 {-

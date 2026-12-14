@@ -139,9 +139,11 @@ The default shell is deliberately lean. Two variants add more:
 
 With [direnv][15], `echo 'use flake' > .envrc && direnv allow` loads the
 default shell automatically on entering the directory (`.envrc` and
-`.direnv/` are git-ignored). The ghc.nix revision, and through it the
-nixpkgs snapshot and the bootstrap GHC version, is pinned in `flake.lock`;
-`nix flake update` advances the pins.
+`.direnv/` are git-ignored). The nixpkgs snapshot (nixos-26.05, which
+ghc.nix follows) and the ghc.nix revision are pinned in `flake.lock`, and
+`flake.nix` names the bootstrap GHC (`bootghc`, 9.14.1); `nix flake update`
+advances the pins. After a bootstrap change, run `./boot && configure_ghc`
+again, since `hadrian/cfg/system.config` records the compiler's path.
 
 Filing bugs and feature requests
 ================================

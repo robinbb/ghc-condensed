@@ -65,42 +65,25 @@ and the following imports: ::
   import Data.Proxy (Proxy)         -- imports the type constructor only
   import Data.Proxy (type Proxy)    -- imports the type constructor only
 
-However, how would one import only the data constructor? There are two options: ::
+However, how would one import only the data constructor? With the ``data``
+keyword: ::
 
   import Data.Proxy (data Proxy)     -- imports the data constructor only
-  import Data.Proxy (pattern Proxy)  -- imports the data constructor only
 
 The ``data`` keyword allows a data constructor to be imported or exported without its
-parent type constructor.
+parent type constructor. It is also permitted in subordinate import/export
+lists, and is applicable to term declarations (functions and constants) and
+field selectors: ::
 
-The ``pattern`` keyword does the same, with only a few differences:
+  import N (data P)         -- ok  (top-level)
+  import N (T(data P))      -- ok  (subordinate)
+  import N (data f)         -- ok  (term or field selector)
 
-* Required compiler versions and flags
-
-  - ``pattern`` is provided by the :extension:`PatternSynonyms` extension and requires GHC ≥7.8
-  - ``data`` requires GHC ≥9.14
-
-  See :ref:`patsyn-impexp`.
-
-* Restrictions on use
-
-  - ``pattern`` is restricted to top-level imports of pattern synonyms and data
-    constructors: ::
-
-      import N (pattern P)      -- ok    (top-level)
-      import N (T(pattern P))   -- error (subordinate)
-      import N (pattern f)      -- error (term or field selector)
-
-  - ``data`` is also permitted in subordinate import/export lists, and is
-    applicable to term declarations (functions and constants) and field
-    selectors: ::
-
-      import N (data P)         -- ok  (top-level)
-      import N (T(data P))      -- ok  (subordinate)
-      import N (data f)         -- ok  (term or field selector)
-
-The ``data`` keyword is preferred over ``pattern`` in import/export lists unless
-there is a need to support older GHC versions.
+GHC also accepted ``pattern`` as a namespace specifier for a top-level import
+or export of a pattern synonym or data constructor (``import N (pattern P)``,
+since GHC 7.8 under :extension:`PatternSynonyms`); this compiler does not: the
+item is a parse error, and ``pattern`` begins a pattern synonym declaration or
+signature only.
 
 Wildcards in import/export lists
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -126,8 +126,8 @@ import Distribution.Simple.Setup
   , splitArgs
   , testOptions'
   , toFlag
-  , pattern Flag
-  , pattern NoFlag
+  , data Flag
+  , data NoFlag
   )
 import Distribution.Simple.Utils
   ( debug

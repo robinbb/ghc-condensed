@@ -142,7 +142,7 @@ module GHC.Core.Type (
         isMultiplicityTy, isMultiplicityVar,
         unrestricted, linear, tymult,
         mkScaled, irrelevantMult, scaledSet,
-        pattern OneTy, pattern ManyTy,
+        data OneTy, data ManyTy,
         isOneTy, isManyTy,
         isLinearType,
 

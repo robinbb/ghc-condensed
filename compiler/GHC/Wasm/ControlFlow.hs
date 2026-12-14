@@ -1,7 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 
 module GHC.Wasm.ControlFlow
-  ( WasmControl(..), (<>), pattern WasmIf
+  ( WasmControl(..), (<>), data WasmIf
   , BrTableInterval(..), inclusiveInterval
 
   , WasmType, WasmTypeTag(..)

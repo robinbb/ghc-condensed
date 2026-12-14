@@ -40,7 +40,7 @@ import Distribution.Simple.Setup
   ( flagToMaybe
   , fromFlag
   , fromFlagOrDefault
-  , pattern NoFlag
+  , data NoFlag
   )
 import Distribution.Simple.Utils
   ( dieWithException

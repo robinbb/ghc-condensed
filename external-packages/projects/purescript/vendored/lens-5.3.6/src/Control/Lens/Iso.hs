@@ -46,15 +46,15 @@ module Control.Lens.Iso
   , curried, uncurried
   , flipped
   , swapped
-  , pattern Swapped
+  , data Swapped
   , strict, lazy
-  , pattern Strict
-  , pattern Lazy
+  , data Strict
+  , data Lazy
   , Reversing(..)
   , reversed
-  , pattern Reversed
+  , data Reversed
   , involuted
-  , pattern List
+  , data List
   -- ** Uncommon Isomorphisms
   , magma
   , imagma

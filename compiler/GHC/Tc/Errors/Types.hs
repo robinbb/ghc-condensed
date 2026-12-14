@@ -5603,9 +5603,6 @@ but name resolution could not use it. Possible reasons for that:
     used the `data` keyword, which restricted the lookup to the value namespace.
     Suggested fix: remove 'data'; no need to add 'type' for non-operators.
 
-- Case (PatternKw) `import M (pattern T)`
-    Same as the (DataKw) case, mutatis mutandis.
-
 Any other case would not have resulted in BadImportAvailTyCon.
 -}
 

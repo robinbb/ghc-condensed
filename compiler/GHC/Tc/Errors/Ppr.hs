@@ -671,7 +671,6 @@ instance Diagnostic TcRnMessage where
                 case unLoc wname of
                   IEName{} -> isLexCon child_name_fs
                   IEData{} -> isLexCon child_name_fs
-                  IEPattern{} -> True
                   IEType{}    -> False
                   IEDefault{} -> False
               basic_msg =
@@ -3122,13 +3121,12 @@ instance Diagnostic TcRnMessage where
         BadImportAvailVar -> could_change_item ImportItemRemoveType
         BadImportNotExported suggs -> suggs
         BadImportAvailTyCon
-          -- The three cases (TyOp, DataKw, PatternKw) are laid out
+          -- The two cases (TyOp, DataKw) are laid out
           -- in Note [Reasons for BadImportAvailTyCon] in GHC.Tc.Errors.Types
           | isSymOcc occ    -> could_change_item ImportItemAddType        -- Case (TyOp)
           | otherwise       ->  -- Non-operator cases
               case unLoc (ieLIEWrappedName ie) of
                 IEData{}    -> could_change_item ImportItemRemoveData     -- Case (DataKw)
-                IEPattern{} -> could_change_item ImportItemRemovePattern  -- Case (PatternKw)
                 _           -> panic "diagnosticHints: unexpected BadImportAvailTyCon"
 
         BadImportAvailDataCon par  ->

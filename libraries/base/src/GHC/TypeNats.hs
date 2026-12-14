@@ -24,7 +24,7 @@ module GHC.TypeNats
      decideNat,
      -- **  Singleton values
      SNat,
-     pattern SNat,
+     data SNat,
      fromSNat,
      withSomeSNat,
      withKnownNat,

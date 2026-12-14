@@ -472,17 +472,22 @@ buildAutogenFiles context = do
 -- the names, and the overloaded literal extensions a package may enable by
 -- default are switched off in the module, so that it needs no `fromString`
 -- or `fromListN` import (an unused import is an error). The bootstrap
--- compiler's Cabal, which Hadrian links, writes a @joinFileName@ that takes
--- the directory's last character with @List.last@: this base has no partial
--- list functions, so the equation matches the directory and keeps the last
--- character itself, as the in-tree Cabal's template does, and the
--- @Data.List@ import, used nowhere else in the module, goes with it. The
+-- compiler's Cabal, which Hadrian links, wrote a @joinFileName@ that takes
+-- the directory's last character with @List.last@ up to Cabal 3.14 (GHC
+-- 9.12's): this base has no partial list functions, so the equation matches
+-- the directory and keeps the last character itself, as the in-tree
+-- Cabal's template does, and the @Data.List@ import, used nowhere else in
+-- the module, goes with it; Cabal 3.16's template (GHC 9.14's) already
+-- keeps the character itself, and the rewrite applies only when the old
+-- @List.last@ line is in the file. The
 -- @-fno-warn-missing-import-lists@ pragma of both templates is respelt
 -- @-Wno-@, since the @-fno-warn-@ spelling is gone (DELETED-WARNINGS.md).
 dropNoRebindableSyntax :: FilePath -> IO ()
 dropNoRebindableSyntax file = do
     src <- BS.readFile file
-    let fix l | l == BS.pack "{-# LANGUAGE NoRebindableSyntax #-}"
+    let ls = BS.lines src
+        oldLast = BS.pack "  | isPathSeparator (List.last dir) = dir ++ fname" `elem` ls
+        fix l | l == BS.pack "{-# LANGUAGE NoRebindableSyntax #-}"
                 = map BS.pack ["{-# LANGUAGE NoOverloadedStrings #-}", "{-# LANGUAGE NoOverloadedLists #-}"]
               | l == BS.pack "{-# OPTIONS_GHC -fno-warn-missing-import-lists #-}"
                 = [BS.pack "{-# OPTIONS_GHC -Wno-missing-import-lists #-}"]
@@ -490,13 +495,13 @@ dropNoRebindableSyntax file = do
               | l == BS.pack "joinFileName dir fname" = [BS.pack "joinFileName dir@(c:cs) fname"]
               | l == BS.pack "  | isPathSeparator (List.last dir) = dir ++ fname"
                 = [BS.pack "  | isPathSeparator (lastChar c cs) = dir ++ fname"]
-              | l == BS.pack "  | otherwise                       = dir ++ pathSeparator : fname"
+              | l == BS.pack "  | otherwise                       = dir ++ pathSeparator : fname", oldLast
                 = map BS.pack [ "  | otherwise                       = dir ++ pathSeparator : fname"
                               , " where"
                               , "  lastChar x [] = x"
                               , "  lastChar _ (x:xs) = lastChar x xs" ]
               | otherwise = [l]
-    BS.writeFile file (BS.unlines (concatMap fix (BS.lines src)))
+    BS.writeFile file (BS.unlines (concatMap fix ls))
 
 -- | Write a .conf file for the inplace package database which points into the
 -- build directories rather than the final install locations.

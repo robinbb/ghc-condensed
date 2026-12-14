@@ -5,18 +5,25 @@
 # happy, autotools, and the C libraries GHC links against (gmp, ncurses,
 # libffi, libdw, libnuma, zstd). See README.md, section "Nix", for usage.
 #
-# ghc.nix pins its own nixpkgs and bootstrap GHC; flake.lock pins ghc.nix.
-# Run `nix flake update` to move all of them forward together.
+# ghc.nix pins its own nixpkgs and bootstrap GHC, but that nixpkgs
+# (nixos-25.11) has no GHC newer than 9.12.2, and the bootstrap compiler
+# must accept the `data` namespace specifier of import and export lists
+# (GHC 9.14), so the nixpkgs is pinned here, to nixos-26.05, and ghc.nix
+# follows it for everything else as well. flake.lock pins both; run
+# `nix flake update` to move them forward together.
 {
   description = "Build environment for GHC-Condensed";
 
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
   inputs.ghc-nix.url = "gitlab:ghc/ghc.nix?host=gitlab.haskell.org";
+  inputs.ghc-nix.inputs.nixpkgs.follows = "nixpkgs";
 
   outputs = { ghc-nix, ... }:
     let
       # Settings shared by every shell. The full list of knobs is in the
       # table in ghc.nix's README (bootghc, withLlvm, withDwarf, ...).
       common = {
+        bootghc = "ghc914"; # 9.14.1: `data` in import and export lists
         withHadrianDeps = true; # most of Hadrian's deps via Nix
         withDocs = false; # Sphinx + XeLaTeX: see the `docs` shell
         withIde = false; # haskell-language-server: see `ide`

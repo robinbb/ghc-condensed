@@ -86,7 +86,6 @@ module GHC.Parser.PostProcess (
         mkWholeDataWcImpExp,
         mkPlainWcImpExp,
         mkImpExpSubSpec,
-        warnPatternNamespaceSpecifier,
 
         -- Token symbols
 
@@ -3220,9 +3219,6 @@ unsupportedExplicitNamespaceKeyword kw pos =
     loc = case kw of
       ExplicitTypeNamespace tok -> getEpTokenSrcSpan tok
       ExplicitDataNamespace tok -> getEpTokenSrcSpan tok
-
-warnPatternNamespaceSpecifier :: MonadP m => SrcSpan -> m ()
-warnPatternNamespaceSpecifier l = addPsMessage l PsWarnPatternNamespaceSpecifier
 
 -----------------------------------------------------------------------------
 -- Misc utils

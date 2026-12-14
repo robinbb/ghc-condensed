@@ -16,7 +16,7 @@ module Data.Text.Strict.Optics
   , text
   , utf8
   , _Text
-  , pattern Text
+  , data Text
   ) where
 
 import GHC.OverloadedLabels (fromLabel)

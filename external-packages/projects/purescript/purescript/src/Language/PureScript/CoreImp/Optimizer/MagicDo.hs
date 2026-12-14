@@ -10,7 +10,7 @@ import Protolude (ordNub)
 import Data.Maybe (fromJust, isJust)
 
 import Language.PureScript.CoreImp.AST (AST(..), InitializerEffects(..), UnaryOperator(..), everything, everywhere, everywhereTopDown)
-import Language.PureScript.CoreImp.Optimizer.Common (pattern Ref)
+import Language.PureScript.CoreImp.Optimizer.Common (data Ref)
 import Language.PureScript.Names (ModuleName)
 import Language.PureScript.PSString (mkString)
 import Language.PureScript.Constants.Libs qualified as C

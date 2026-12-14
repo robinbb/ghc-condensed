@@ -16,7 +16,7 @@ module Data.Text.Lazy.Optics
   , text
   , builder
   , utf8
-  , pattern Text
+  , data Text
   ) where
 
 import GHC.OverloadedLabels (fromLabel)

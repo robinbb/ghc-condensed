@@ -29,7 +29,7 @@ module System.Posix.User (
     groupPassword,
     groupID,
     groupMembers,
-    pattern GroupEntry,
+    data GroupEntry,
     getGroupEntryForID,
     getGroupEntryForName,
     getAllGroupEntries,
@@ -42,7 +42,7 @@ module System.Posix.User (
     userGecos,
     homeDirectory,
     userShell,
-    pattern UserEntry,
+    data UserEntry,
 
     getUserEntryForID,
     getUserEntryForName,

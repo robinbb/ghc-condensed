@@ -51,8 +51,8 @@ module Data.DList
 -- CPP: GHC >= 7.8 && <= 8 for 'pattern' required in the export list
 #if __GLASGOW_HASKELL__ >= 708
     -- ** Bundled Patterns
-    pattern Nil,
-    pattern Cons,
+    data Nil,
+    data Cons,
 #endif
 
 #endif

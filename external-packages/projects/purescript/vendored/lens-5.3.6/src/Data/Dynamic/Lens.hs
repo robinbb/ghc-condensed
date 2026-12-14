@@ -12,7 +12,7 @@
 ----------------------------------------------------------------------------
 module Data.Dynamic.Lens
   ( AsDynamic(..)
-  , pattern Data.Dynamic.Lens.Dynamic
+  , data Data.Dynamic.Lens.Dynamic
   ) where
 
 import Data.Maybe (Maybe(Just))

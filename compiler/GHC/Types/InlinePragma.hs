@@ -72,7 +72,7 @@ module GHC.Types.InlinePragma
     -- *** Data-type
   , ActivationGhc
   , ActivationX(AlwaysActive, NeverActive, ActiveAfter, ActiveBefore)
-  , pattern ActiveFinal
+  , data ActiveFinal
   , PhaseNum
     -- *** Construction
   , activeAfter

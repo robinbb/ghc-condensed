@@ -98,7 +98,7 @@ import GHC.Core.Coercion ( MCoercion(..), MCoercionR, mkSymMCo )
 import GHC.Core.DataCon ( DataCon, dataConTyCon )
 import GHC.Core.Type    ( Type, mightBeUnliftedType, typeHasFixedRuntimeRep
                         , mkTyConTy, getRuntimeRep )
-import GHC.Core.Multiplicity     ( pattern ManyTy )
+import GHC.Core.Multiplicity     ( data ManyTy )
 
 import GHC.Types.Id
 import GHC.Types.Id.Info

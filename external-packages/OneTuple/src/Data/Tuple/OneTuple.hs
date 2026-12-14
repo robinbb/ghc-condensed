@@ -7,7 +7,7 @@ module Data.Tuple.OneTuple
 {-# DEPRECATED "Use Data.Tuple.Solo" #-}
 (
     OneTuple,
-    pattern OneTuple,
+    data OneTuple,
     only,
 ) where
 

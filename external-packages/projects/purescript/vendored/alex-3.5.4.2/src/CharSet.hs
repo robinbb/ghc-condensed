@@ -58,7 +58,7 @@ import           Data.Array         ( Array, array )
 import           Data.Char          ( chr, ord )
 import           Data.Maybe         ( catMaybes )
 import           Data.Word          ( Word8 )
-import           Data.List.NonEmpty ( pattern (:|), (<|) )
+import           Data.List.NonEmpty ( data (:|), (<|) )
 import qualified Data.List.NonEmpty as List1
 
 import           UTF8               ( List1, encode )

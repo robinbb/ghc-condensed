@@ -33,7 +33,7 @@ import {-# SOURCE #-} GHC.CoreToIface
 import {-# SOURCE #-} GHC.Core.DataCon
    ( dataConFullSig , dataConUserTyVarBinders, DataCon )
 
-import GHC.Core.Type ( pickyIsLiftedTypeKind, pattern OneTy, pattern ManyTy,
+import GHC.Core.Type ( pickyIsLiftedTypeKind, data OneTy, data ManyTy,
                        splitForAllReqTyBinders, splitForAllInvisTyBinders )
 
 import GHC.Core.TyCon

@@ -813,7 +813,6 @@ ieWrappedNameWhatLooking = \case
   IEDefault {} -> WL_TyCon
   IEType {}    -> WL_Type
   IEData {}    -> WL_Term
-  IEPattern {} -> WL_ConLike
 
 ieLWrappedNameWhatLooking :: LIEWrappedName GhcPs -> WhatLooking
 ieLWrappedNameWhatLooking = ieWrappedNameWhatLooking . unLoc

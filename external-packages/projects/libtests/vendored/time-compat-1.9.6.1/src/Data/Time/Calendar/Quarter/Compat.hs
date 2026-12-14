@@ -7,7 +7,7 @@ module Data.Time.Calendar.Quarter.Compat (
     QuarterOfYear(..), addQuarters, diffQuarters,
     Quarter(..),
 #if __GLASGOW_HASKELL__ >= 710
-    pattern YearQuarter,
+    data YearQuarter,
 #endif
     monthOfYearQuarter,
     monthQuarter,

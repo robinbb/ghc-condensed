@@ -277,10 +277,9 @@ constructors. Like normal data constructors, pattern synonyms can be imported
 and exported through association with a type constructor or independently.
 
 To export them on their own, in an export or import specification, you must
-prefix pattern names with either the ``data`` or the ``pattern`` keyword, e.g.: ::
+prefix pattern names with the ``data`` keyword, e.g.: ::
 
       module Example (data Zero) where
-        -- alternatively: pattern Zero
 
       data MyNum = MkNum Int
 
@@ -290,11 +289,11 @@ prefix pattern names with either the ``data`` or the ``pattern`` keyword, e.g.: 
 Without the ``data`` namespace specifier, ``Zero`` would be interpreted as a
 type constructor in the export list.
 
-The ``data`` keyword in import/export lists requires GHC ≥9.14, and is
-preferred over ``pattern`` unless there is a need to support older GHC
-versions.
+The ``pattern`` keyword that GHC accepted in the same position (``module
+Example (pattern Zero)``) is a parse error in this compiler: ``pattern``
+begins a pattern synonym declaration or signature only.
 
-You may also use the ``data`` (or ``pattern``) keyword in an import/export
+You may also use the ``data`` keyword in an import/export
 specification to import or export an ordinary data constructor. For example: ::
 
       import Data.Maybe( data Just )

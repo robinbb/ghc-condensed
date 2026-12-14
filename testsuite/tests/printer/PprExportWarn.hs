@@ -10,10 +10,10 @@ module PprExportWarning (
                         "Another reason"] #-}
         Baz,
         {-# DEPRECATED [ ] #-} module GHC,
-        {-# WARNING "Dummy Pattern" #-} pattern Dummy,
+        {-# WARNING "Dummy Pattern" #-} data Dummy,
         Foo'(..),
         reallyreallyreallyreallyreallyreallyreallyreallylongname',
-        Bar'(Bar1, Bar2), name', Baz', module Data.List, pattern Dummy'
+        Bar'(Bar1, Bar2), name', Baz', module Data.List, data Dummy'
     ) where
 import GHC
 import Data.List

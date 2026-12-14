@@ -46,7 +46,7 @@ import Distribution.Simple.Command
   , option
   , usageAlternatives
   )
-import Distribution.Simple.Flag (Flag, pattern Flag)
+import Distribution.Simple.Flag (Flag, data Flag)
 import Distribution.Simple.Program.Builtin
   ( haddockProgram
   )
