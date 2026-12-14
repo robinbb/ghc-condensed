@@ -155,9 +155,9 @@ type Value = Text
 
 setting :: T2T (Keyword, Value)
 setting = do
-  string "%!"
+  void (string "%!")
   keyword <- ignoreSpacesCap (takeWhile1P isAlphaNum)
-  char ':'
+  void (char ':')
   value <- ignoreSpacesCap (manyTillChar anyChar newline)
   return (keyword, value)
 
@@ -187,12 +187,12 @@ title = try $ balancedTitle '+' <|> balancedTitle '='
 
 balancedTitle :: Char -> T2T Blocks
 balancedTitle c = try $ do
-  spaces
+  void spaces
   level <- length <$> many1 (char c)
   guard (level <= 5) -- Max header level 5
   heading <- manyTillChar (noneOf "\n\r") (count level (char c))
   label <- optionMaybe (enclosed (char '[') (char ']') (alphaNum <|> oneOf "_-"))
-  many spaceChar *> newline
+  void (many spaceChar *> newline)
   let attr = maybe nullAttr (\x -> (T.pack x, [], [])) label
   return $ B.headerWith attr level (trimInlines $ B.text heading)
 
@@ -210,14 +210,14 @@ commentBlock = try (blockMarkupArea anyLine (const mempty) "%%%") <|> comment
 -- Separator and Strong line treated the same
 hrule :: T2T Blocks
 hrule = try $ do
-  spaces
+  void spaces
   line <- many1 (oneOf "=-_")
   guard (length line >= 20)
   B.horizontalRule <$ blankline
 
 quote :: T2T Blocks
 quote = try $ do
-  lookAhead tab
+  void (lookAhead tab)
   rawQuote <-  many1 (tab *> optional spaces *> anyLine)
   contents <- parseFromString' parseBlocks (T.intercalate "\n" rawQuote <> "\n\n")
   return $ B.blockQuote contents
@@ -323,7 +323,7 @@ tableRow = genericRow (char '|')
 
 genericRow :: T2T a -> T2T [(Alignment, Blocks)]
 genericRow start = try $ do
-  spaces *> start
+  void (spaces *> start)
   manyTill tableCell newline <?> "genericRow"
 
 
@@ -365,7 +365,7 @@ genericBlock p f s = blockMarkupArea p f s <|> blockMarkupLine p f s
 
 blockMarkupArea :: Monoid a => T2T a -> (a -> Blocks) -> Text -> T2T Blocks
 blockMarkupArea p f s = try (do
-  textStr s *> blankline
+  void (textStr s *> blankline)
   f . mconcat <$> manyTill p (eof <|> void (textStr s *> blankline)))
 
 blockMarkupLine :: T2T a -> (a -> Blocks) -> Text -> T2T Blocks
@@ -472,11 +472,11 @@ link = try imageLink <|> titleLink
 -- Link with title
 titleLink :: T2T Inlines
 titleLink = try $ do
-  char '['
+  void (char '[')
   notFollowedBy space
   tokens <- sepBy1 (manyChar $ noneOf " ]") space
   guard (length tokens >= 2)
-  char ']'
+  void (char ']')
   let link' = maybe (error "last: empty list") NE.last (NE.nonEmpty tokens)
   guard $ not $ T.null link'
   let tit = T.unwords (maybe (error "init: empty list") NE.init (NE.nonEmpty tokens))
@@ -485,9 +485,9 @@ titleLink = try $ do
 -- Link with image
 imageLink :: T2T Inlines
 imageLink = try $ do
-  char '['
+  void (char '[')
   body <- image
-  many1 space
+  skipMany1 space
   l <- manyTillChar (noneOf "\n\r ") (char ']')
   return (B.link l "" body)
 
@@ -495,7 +495,7 @@ macro :: T2T Inlines
 macro = try $ do
   name <- string "%%" *> oneOfStringsCI (map fst commands)
   optional (try $ enclosed (char '(') (char ')') anyChar)
-  lookAhead (spaceChar <|> oneOf specialChars <|> newline)
+  void (lookAhead (spaceChar <|> oneOf specialChars <|> newline))
   maybe (return mempty) (\f -> asks (B.str . f)) (lookup name commands)
   where
     commands = [ ("date", date), ("mtime", mtime)
@@ -515,14 +515,14 @@ emailAddress' = do
 
 emailQuery :: T2T Text
 emailQuery = do
-  char '?'
+  void (char '?')
   parts <- kv `sepBy1` (char '&')
   return $ "?" <> T.intercalate "&" parts
 
 kv :: T2T Text
 kv = do
   k <- T.pack <$> many1 alphaNum
-  char '='
+  void (char '=')
   let vchar = alphaNum <|> try (oneOf "%._/~:,=$@&+-;*" <* lookAhead alphaNum)
   v <- T.pack <$> many1 vchar
   return (k <> "=" <> v)
@@ -564,9 +564,9 @@ image :: T2T Inlines
 image =  try $ do
   -- List taken from txt2tags source
   let extensions = [".jpg", ".jpeg", ".gif", ".png", ".eps", ".bmp"]
-  char '['
+  void (char '[')
   (path, ext) <- manyUntilChar (noneOf "\n\t\r ") (oneOfStrings extensions)
-  char ']'
+  void (char ']')
   return $ B.image (path <> ext) "" mempty
 
 -- Characters used in markup
@@ -605,7 +605,7 @@ spaces = manyChar space
 
 endline :: T2T Inlines
 endline = try $ do
-  newline
+  void newline
   notFollowedBy blankline
   notFollowedBy hrule
   notFollowedBy title

@@ -24,12 +24,12 @@ main = chanTest 300000
 chanTest :: Int -> IO ()
 chanTest n = do
   chan <- newEmptyMVar
-  forkIO (writer chan n)
+  _ <- forkIO (writer chan n)
   reader chan n
 
 reader _ 0 = return ()
 reader chan n = do
-  takeMVar chan
+  _ <- takeMVar chan
   reader chan (n-1)
 
 writer _ 0 = return ()

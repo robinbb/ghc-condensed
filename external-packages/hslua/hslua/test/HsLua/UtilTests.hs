@@ -12,7 +12,7 @@ Tests for utility types and functions
 -}
 module HsLua.UtilTests (tests) where
 
-import Control.Monad ((>>))
+import Control.Monad (void, (>>))
 import Data.String (fromString)
 import Prelude (fromInteger)
 
@@ -54,7 +54,7 @@ tests = testGroup "Util"
       Just "new value" `shouldBeResultOf` do
         pushstring "new value"
         setglobal' "new"
-        getglobal "new"
+        void (getglobal "new")
         tostring top
 
     , "can change nested values" =:
@@ -62,8 +62,8 @@ tests = testGroup "Util"
         openlibs
         pushstring "euler"
         setglobal' "math.test"
-        getglobal "math"
-        getfield top "test"
+        void (getglobal "math")
+        void (getfield top "test")
         tostring top
 
     , "can modify 3rd level fields" =:
@@ -71,10 +71,10 @@ tests = testGroup "Util"
         openlibs
         pushinteger 42
         setglobal' "package.loaded.math.foo"
-        getglobal "package"
-        getfield top "loaded"
-        getfield top "math"
-        getfield top "foo"
+        void (getglobal "package")
+        void (getfield top "loaded")
+        void (getfield top "math")
+        void (getfield top "foo")
         tointeger top
     ]
   ]

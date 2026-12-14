@@ -8,6 +8,6 @@ import Control.Concurrent
 
 main = do
   m <- newEmptyMVar
-  forkIO $ threadDelay 500000 >> putMVar m Nothing
-  forkIO $ hReady stdin >>= putMVar m . Just
+  _ <- forkIO $ threadDelay 500000 >> putMVar m Nothing
+  _ <- forkIO $ hReady stdin >>= putMVar m . Just
   takeMVar m >>= print

@@ -164,7 +164,7 @@ many xs = unsafePerformIO $ do
 addAnn :: (Data val, Data ann) => val -> ann -> val
 addAnn x y = unsafePerformIO $ do
     add (Ann $ Any y)
-    evaluate x
+    _ <- evaluate x
     return x
 
 

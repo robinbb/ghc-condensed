@@ -21,11 +21,11 @@ foreign import ccall safe "sleep" sleepBlock :: Int -> IO ()
 main :: IO ()
 main = do
   th <- newEmptyMVar
-  forkIO $ do
-     putStrLn "newThread started"
-     sleepBlock 1
-     putStrLn "newThread back again"
-     putMVar th "1 sec later"
+  _ <- forkIO $ do
+          putStrLn "newThread started"
+          sleepBlock 1
+          putStrLn "newThread back again"
+          putMVar th "1 sec later"
   threadDelay 200000  -- make sure the newly created thread is run.
   putStrLn "mainThread"
   x <- takeMVar th

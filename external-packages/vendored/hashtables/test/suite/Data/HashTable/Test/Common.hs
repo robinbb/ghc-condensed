@@ -360,7 +360,7 @@ foreign import ccall safe "suicide"
 timeout_ t m = do
     ptr <- malloc
     poke ptr 1
-    forkOS $ suicide ptr
+    _ <- forkOS $ suicide ptr
     threadDelay 1000
     r <- timeout t m
     poke ptr 0

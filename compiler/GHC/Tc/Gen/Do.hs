@@ -322,11 +322,12 @@ The `fail`-block wrapping is done by `GHC.Tc.Gen.Do.mk_failable_expr`.
   pattern `p`.  Hence, we wrap the `fail` alternative expression with a `ExpandedPatRn`
   that tags the fail expression with the failable pattern. (See testcase MonadFailErrors.hs)
 
-Part 2. Generate warnings for discarded body statement results
---------------------------------------------------------------
+Part 2. Report discarded body statement results
+-----------------------------------------------
 If the `do`-blocks' body statement is an expression that returns a
-value that is not of type `()`, we need to warn the user about discarded
-the value when the `-Wunused-do-bind` flag is turned on. (See testcase T3263-2.hs)
+value that is not of type `()`, the discarded value is an error with no
+flag (the former -Wunused-do-bind and -Wwrong-do-bind warnings,
+hard-coded on; see testcases T3263-1.hs and T3263-2.hs).
 
 For example the `do`-block
 
@@ -336,11 +337,11 @@ expands to
 
     (>>) e1 e2
 
-* If `e1` returns a non-() value we want to emit a warning, telling the user that they
+* If `e1` returns a non-() value we report an error, telling the user that they
   are discarding the value returned by e1. This is done by `HsToCore.dsExpr` in the `HsApp`
-  with a call to `HsToCore.warnUnusedBindValue`.
+  with a call to `HsToCore.warnDiscardedDoBindings`.
 
-* The decision to trigger the warning is: if the function is a compiler generated `(>>)`,
+* The decision to report is: if the function is a compiler generated `(>>)`,
   and its first argument `e1` has a non-() type
 
 Part 3. Blaming Offending Source Code and Generating Appropriate Error Messages

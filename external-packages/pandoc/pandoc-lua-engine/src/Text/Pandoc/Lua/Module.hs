@@ -24,7 +24,7 @@ import Control.Monad (Monad((>>=)), (=<<))
 import Data.Eq (Eq((==)))
 import Prelude (Num((+)), fromIntegral)
 
-import Control.Monad (forM_, when)
+import Control.Monad (void, forM_, when)
 import Data.Version (makeVersion)
 import HsLua as Lua
 import Text.Pandoc.Error (PandocError)
@@ -67,7 +67,7 @@ initPandocModule = liftPandocLua $ do
     registerModule mdl
     -- pandoc.text must be require-able as 'text' for backwards compat.
     when (moduleName mdl == "pandoc.text") $ do
-      getfield registryindex loaded
+      void (getfield registryindex loaded)
       pushvalue (nth  2)
       setfield (nth 2) "text"
       pop 1 -- _LOADED
@@ -134,14 +134,14 @@ setGlobalModules = liftPandocLua $ do
       Lua.pcall 0 1 Nothing >>= \case
         OK -> do               -- all good, loading succeeded
           -- register as loaded module so later modules can rely on this
-          Lua.getfield Lua.registryindex Lua.loaded
+          void (Lua.getfield Lua.registryindex Lua.loaded)
           Lua.pushvalue (Lua.nth 2)
           Lua.setfield (Lua.nth 2) pkgname
           Lua.pop 1  -- pop _LOADED
         _  -> do               -- built-in library failed, load system lib
           Lua.pop 1  -- ignore error message
           -- Try loading via the normal package loading mechanism.
-          Lua.getglobal "require"
+          void (Lua.getglobal "require")
           Lua.pushName pkgname
           Lua.call 1 1  -- Throws an exception if loading failed again!
 
@@ -160,6 +160,6 @@ installLpegSearcher = liftPandocLua $ do
 initJsonMetatable :: PandocLua ()
 initJsonMetatable = liftPandocLua $ do
   pushPandocList (const pushnil) []
-  getmetatable top
+  void (getmetatable top)
   setfield registryindex HsLua.Aeson.jsonarray
   Lua.pop 1

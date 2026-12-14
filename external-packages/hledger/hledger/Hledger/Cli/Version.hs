@@ -162,25 +162,25 @@ parseHledgerVersion s =
 hledgerversionp :: Parser HledgerBinaryInfo
 hledgerversionp = do
   progName <- (<>) <$> string "hledger" <*> many (letterChar <|> char '-')
-  some $ char ' '
+  _ <- some $ char ' '
   pkgversion <- packageversionp
   mgithash <- optional $ try $ string "-g" *> some hexDigitChar
   mreldate <- optional $ do
-    string "-"
+    _ <- string "-"
     datestr <- (:) <$> digitChar <*> some (digitChar <|> char '-')
     maybe (fail "invalid date") pure $ parsedate $ datestr
   -- Oh oh. hledger --version prints OS-ARCH, but it turns out OS can contain hyphens (eg linux-android).
   -- Based on the "common values" in System.Info docs, it seems ARCH typically does not contain hyphens;
   -- we'll assume that here, and split at the rightmost hyphen.
   mosarch <- optional $ do
-    string ","
-    some (char ' ')
+    _ <- string ","
+    _ <- some (char ' ')
     some (letterChar <|> digitChar <|> char '-' <|> char '_')
   let
     (march, mos) = case mosarch of
       Nothing -> (Nothing, Nothing)
       Just osarch -> bimap (Just . reverse) (Just . reverse) $ second (drop 1) $ break (== '-') $ reverse osarch
-  many spaceChar
+  skipMany spaceChar
   eof
   return $ HledgerBinaryInfo
     { hbinVersionOutput = ""

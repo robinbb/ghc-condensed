@@ -116,9 +116,9 @@ blockElements = choice [ table
 --
 hr :: PandocMonad m => TikiWikiParser m B.Blocks
 hr = try $ do
-  string "----"
-  many (char '-')
-  newline
+  void (string "----")
+  skipMany (char '-')
+  void newline
   return B.horizontalRule
 
 -- ! header
@@ -167,10 +167,10 @@ tableRow = try $ do
 --
 table :: PandocMonad m => TikiWikiParser m B.Blocks
 table = try $ do
-  string "||"
+  void (string "||")
   rows <- sepBy1 tableRow (try $ string "\n" <|> (string "||" <* notFollowedBy (string "\n")))
-  string "||"
-  newline
+  void (string "||")
+  void newline
   -- return $ B.simpleTable (headers rows) $ trace ("rows: " ++ (show rows)) rows
   return $ B.simpleTable (headers rows) rows
   where
@@ -202,7 +202,7 @@ definitionList = tryMsg "definitionList" $ do
   where
     parseDefinitionListItem :: PandocMonad m => TikiWikiParser m (B.Inlines, [B.Blocks])
     parseDefinitionListItem = do
-      skipSpaces >> char ';' <* skipSpaces
+      void (skipSpaces >> char ';' <* skipSpaces)
       term <- many1Till inline $ char ':' <* skipSpaces
       line <- listItemLine 1
       return (mconcat term, [B.plain line])
@@ -326,7 +326,7 @@ listItem = choice [
 bulletItem :: PandocMonad m => TikiWikiParser m (ListNesting, B.Blocks)
 bulletItem = try $ do
   prefix <- many1 $ char '*'
-  many $ char ' '
+  skipMany $ char ' '
   content <- listItemLine (length prefix)
   return (LN Bullet (length prefix), B.plain content)
 
@@ -338,7 +338,7 @@ bulletItem = try $ do
 numberedItem :: PandocMonad m => TikiWikiParser m (ListNesting, B.Blocks)
 numberedItem = try $ do
   prefix <- many1 $ char '#'
-  many $ char ' '
+  skipMany $ char ' '
   content <- listItemLine (length prefix)
   return (LN Numbered (length prefix), B.plain content)
 
@@ -373,11 +373,11 @@ mungeAttrs rawAttrs = ("", classes, rawAttrs)
 
 codeMacro :: PandocMonad m => TikiWikiParser m B.Blocks
 codeMacro = try $ do
-  string "{CODE("
+  void (string "{CODE(")
   rawAttrs <- macroAttrs
-  string ")}"
+  void (string ")}")
   body <- T.pack <$> manyTill anyChar (try (string "{CODE}"))
-  newline
+  void newline
   if not (null rawAttrs)
     then
       return $ B.codeBlockWith (mungeAttrs rawAttrs) body
@@ -425,7 +425,7 @@ whitespace = lb <|> regsp
 -- for this
 nbsp :: PandocMonad m => TikiWikiParser m B.Inlines
 nbsp = try $ do
-  string "~hs~"
+  void (string "~hs~")
   return $ B.str " NOT SUPPORTED BEGIN: ~hs~ (non-breaking space) :END "
 
 -- UNSUPPORTED, as the desired behaviour (that the data be
@@ -433,9 +433,9 @@ nbsp = try $ do
 -- silently throwing data out seemed bad.
 htmlComment :: PandocMonad m => TikiWikiParser m B.Inlines
 htmlComment = try $ do
-  string "~hc~"
+  void (string "~hc~")
   inner <- fmap T.pack $ many1 $ noneOf "~"
-  string "~/hc~"
+  void (string "~/hc~")
   return $ B.str $ " NOT SUPPORTED: ~hc~ (html comment opener) BEGIN: " <> inner <> " ~/hc~ :END "
 
 linebreak :: PandocMonad m => TikiWikiParser m B.Inlines
@@ -468,9 +468,9 @@ nestedInlines end = innerSpace <|> nestedInline
 --
 image :: PandocMonad m => TikiWikiParser m B.Inlines
 image = try $ do
-  string "{img "
+  void (string "{img ")
   rawAttrs <- sepEndBy1 imageAttr spaces
-  string "}"
+  void (string "}")
   let src = fromMaybe "" $ lookup "src" rawAttrs
   let title = fromMaybe src $ lookup "desc" rawAttrs
   let alt = fromMaybe title $ lookup "alt" rawAttrs
@@ -486,7 +486,7 @@ image = try $ do
 imageAttr :: PandocMonad m => TikiWikiParser m (Text, Text)
 imageAttr = try $ do
   key <- many1 (noneOf "=} \t\n")
-  char '='
+  void (char '=')
   optional $ char '"'
   value <- many1 (noneOf "}\"\n")
   optional $ char '"'
@@ -505,9 +505,9 @@ emph = try $ fmap B.emph (enclosed (string "''") nestedInlines)
 -- ~246~
 escapedChar :: PandocMonad m => TikiWikiParser m B.Inlines
 escapedChar = try $ do
-  string "~"
+  void (string "~")
   mNumber <- safeRead . T.pack <$> many1 digit
-  string "~"
+  void (string "~")
   return $ B.str $
     case mNumber of
       Just number -> T.singleton $ toEnum (number :: Int)
@@ -517,18 +517,18 @@ escapedChar = try $ do
 -- for this
 centered :: PandocMonad m => TikiWikiParser m B.Inlines
 centered = try $ do
-  string "::"
+  void (string "::")
   inner <- fmap T.pack $ many1 $ noneOf ":\n"
-  string "::"
+  void (string "::")
   return $ B.str $ " NOT SUPPORTED: :: (centered) BEGIN: ::" <> inner <> ":: :END "
 
 -- UNSUPPORTED, as there doesn't seem to be any facility in calibre
 -- for this
 colored :: PandocMonad m => TikiWikiParser m B.Inlines
 colored = try $ do
-  string "~~"
+  void (string "~~")
   inner <- fmap T.pack $ many1 $ noneOf "~\n"
-  string "~~"
+  void (string "~~")
   return $ B.str $ " NOT SUPPORTED: ~~ (colored) BEGIN: ~~" <> inner <> "~~ :END "
 
 -- ===underlined===
@@ -539,9 +539,9 @@ underlined = try $ B.underline <$> enclosed (string "===") nestedInlines
 -- for this
 boxed :: PandocMonad m => TikiWikiParser m B.Inlines
 boxed = try $ do
-  string "^"
+  void (string "^")
   inner <- fmap T.pack $ many1 $ noneOf "^\n"
-  string "^"
+  void (string "^")
   return $ B.str $ " NOT SUPPORTED: ^ (boxed) BEGIN: ^" <> inner <> "^ :END "
 
 -- --text--
@@ -562,8 +562,8 @@ superTag = try $  fmap (B.superscript . B.text . fromEntities) ( between (string
 
 superMacro :: PandocMonad m => TikiWikiParser m B.Inlines
 superMacro = try $ do
-  string "{SUP("
-  manyTill anyChar (string ")}")
+  void (string "{SUP(")
+  void (manyTill anyChar (string ")}"))
   body <- manyTill anyChar (string "{SUP}")
   return $ B.superscript $ B.text $ T.pack body
 
@@ -573,8 +573,8 @@ subTag = try $  fmap (B.subscript . B.text . fromEntities) ( between (string "{T
 
 subMacro :: PandocMonad m => TikiWikiParser m B.Inlines
 subMacro = try $ do
-  string "{SUB("
-  manyTill anyChar (string ")}")
+  void (string "{SUB(")
+  void (manyTill anyChar (string ")}"))
   body <- manyTill anyChar (string "{SUB}")
   return $ B.subscript $ B.text $ T.pack body
 
@@ -585,7 +585,7 @@ code = try $  fmap (B.code . fromEntities) ( between (string "-+") (string "+-")
 macroAttr :: PandocMonad m => TikiWikiParser m (Text, Text)
 macroAttr = try $ do
   key <- many1 (noneOf "=)")
-  char '='
+  void (char '=')
   optional $ char '"'
   value <- many1 (noneOf " )\"")
   optional $ char '"'
@@ -597,7 +597,7 @@ macroAttrs = try $ sepEndBy macroAttr spaces
 -- ~np~ __not bold__ ~/np~
 noparse :: PandocMonad m => TikiWikiParser m B.Inlines
 noparse = try $ do
-  string "~np~"
+  void (string "~np~")
   body <- manyTill anyChar (string "~/np~")
   return $ B.str $ T.pack body
 
@@ -632,11 +632,11 @@ makeLink start middle end = try $ do
 
 wikiLinkText :: PandocMonad m => Text -> Text -> Text -> TikiWikiParser m (Text, Text, Text)
 wikiLinkText start middle end = do
-  string (T.unpack start)
+  void (string (T.unpack start))
   url <- takeWhile1P (`notElem` (T.unpack middle ++ "\n"))
   seg1 <- option url linkContent
   seg2 <- option "" linkContent
-  string (T.unpack end)
+  void (string (T.unpack end))
   if seg2 /= ""
     then
       return (url, seg2, seg1)
@@ -644,7 +644,7 @@ wikiLinkText start middle end = do
       return (url, seg1, "")
   where
     linkContent      = do
-      char '|'
+      void (char '|')
       takeWhileP (`notElem` T.unpack middle)
 
 externalLink :: PandocMonad m => TikiWikiParser m B.Inlines

@@ -123,7 +123,7 @@ stream_ useBoundThreads producer workerInput worker = do
       case v of
         Nothing -> return ()
         Just t -> do
-          unmask (worker s t)
+          void (unmask (worker s t))
           runWorker unmask q s
 
 -- | Concurrent map over a list of values, using a bounded number of threads.

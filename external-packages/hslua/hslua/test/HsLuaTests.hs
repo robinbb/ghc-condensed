@@ -73,13 +73,13 @@ tests = testGroup "Lua integration tests"
       liftIO (assertEqual "Wrong value for firstname" (Just "Jane") firstname)
 
       pushstring "surname"
-      rawget (-2)
+      void (rawget (-2))
       surname <- tostring top <* pop 1
       liftIO (assertEqual "Wrong value for surname" surname (Just "Doe"))
 
       hasMetaTable <- getmetatable (-1)
       liftIO (assertBool "getmetatable returned wrong result" hasMetaTable)
-      rawgeti (-1) 1
+      void (rawgeti (-1) 1)
       mt1 <- tostring top <* pop 1
       liftIO (assertEqual "Metatable content not as expected " mt1 (Just "yup"))
 

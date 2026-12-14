@@ -58,7 +58,7 @@ import Data.Acid.Abstract
 import Control.Concurrent             ( newEmptyMVar, putMVar, takeMVar, MVar )
 import Control.Exception              ( onException, evaluate, Exception, throwIO )
 import Control.Monad.State            ( runState )
-import Control.Monad                  ( join )
+import Control.Monad                  (void, join )
 import Data.ByteString.Lazy           ( ByteString )
 import qualified Data.ByteString.Lazy as Lazy ( length )
 
@@ -119,7 +119,7 @@ scheduleLocalUpdate acidState event
 
          -- It is important that we encode the event now so that we can catch
          -- any exceptions (see nestedStateError in examples/errors/Exceptions.hs)
-         evaluate (Lazy.length encoded)
+         void (evaluate (Lazy.length encoded))
 
          modifyCoreState_ (localCore acidState) $ \st ->
            do let !(result, !st') = runState hotMethod st
@@ -142,7 +142,7 @@ scheduleLocalUpdate' acidState event mvar
 
          -- It is important that we encode the event now so that we can catch
          -- any exceptions (see nestedStateError in examples/errors/Exceptions.hs)
-         evaluate (Lazy.length encoded)
+         void (evaluate (Lazy.length encoded))
 
          act <- modifyCoreState (localCore acidState) $ \st ->
            do let !(result, !st') = runState hotMethod st
@@ -211,7 +211,7 @@ localQueryCold acidState event
 --   This call will not return until the operation has succeeded.
 createLocalCheckpoint :: IsAcidic st => LocalState st -> IO ()
 createLocalCheckpoint acidState
-    = do cutFileLog (localEvents acidState)
+    = do void (cutFileLog (localEvents acidState))
          mvar <- newEmptyMVar
          withCoreState (localCore acidState) $ \st ->
            do eventId <- askCurrentEntryId (localEvents acidState)

@@ -38,7 +38,7 @@ main = defaultErrorHandler defaultFatalMessager defaultFlushOut
     liftIO $ putStrLn "Setting Target"
     setTargets [Target (TargetModule mod_nm) True (homeUnitId_ dflags) Nothing]
     liftIO $ putStrLn "Loading Targets"
-    load LoadAllTargets
+    _ <- load LoadAllTargets
 
     liftIO $ putStrLn "Finding Module"
     mod <- findModule mod_nm Nothing

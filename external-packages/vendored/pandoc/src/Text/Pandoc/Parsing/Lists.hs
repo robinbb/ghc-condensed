@@ -44,7 +44,7 @@ import Data.Char
   , ord
   , toLower
   )
-import Control.Monad (mzero)
+import Control.Monad (void, mzero)
 import Data.Maybe (fromMaybe)
 import Text.Pandoc.Definition
   ( ListNumberDelim(..)
@@ -84,7 +84,7 @@ romanNumeral upperCase = do
     let hundred     = rchar 'C'
     let fivehundred = rchar 'D'
     let thousand    = rchar 'M'
-    lookAhead $ choice [one, five, ten, fifty, hundred, fivehundred, thousand]
+    void $ lookAhead $ choice [one, five, ten, fifty, hundred, fivehundred, thousand]
     thousands <- (1000 *) . length <$> many thousand
     ninehundreds <- option 0 $ try $ hundred >> thousand >> return 900
     fivehundreds <- option 0 $ 500 <$ fivehundred
@@ -131,7 +131,7 @@ exampleNum :: (Stream s m Char, UpdateSourcePos s Char)
            => ParsecT s ParserState m (ListNumberStyle, Int)
 exampleNum = do
   mbNum <- safeRead . T.pack <$> many digit
-  char '@'
+  void (char '@')
   lab <- T.pack . concat <$>
                     many (many1 alphaNum <|>
                           try (do c <- char '_' <|> char '-'
@@ -156,7 +156,7 @@ exampleNum = do
 -- | Parses a '#' returns (DefaultStyle, 1).
 defaultNum :: (Stream s m Char, UpdateSourcePos s Char) => ParsecT s st m (ListNumberStyle, Int)
 defaultNum = do
-  char '#'
+  void (char '#')
   return (DefaultStyle, 1)
 
 -- | Parses a lowercase letter and returns (LowerAlpha, number).
@@ -208,7 +208,7 @@ inPeriod :: (Stream s m Char, UpdateSourcePos s Char)
          -> ParsecT s st m ListAttributes
 inPeriod num = try $ do
   (style, start) <- num
-  char '.'
+  void (char '.')
   let delim = if style == DefaultStyle
                  then DefaultDelim
                  else Period
@@ -220,7 +220,7 @@ inOneParen :: (Stream s m Char, UpdateSourcePos s Char)
            -> ParsecT s st m ListAttributes
 inOneParen num = try $ do
   (style, start) <- num
-  char ')'
+  void (char ')')
   return (start, style, OneParen)
 
 -- | Parses a list number (num) enclosed in parens, returns list attributes.
@@ -228,9 +228,9 @@ inTwoParens :: (Stream s m Char, UpdateSourcePos s Char)
             => ParsecT s st m (ListNumberStyle, Int)
             -> ParsecT s st m ListAttributes
 inTwoParens num = try $ do
-  char '('
+  void (char '(')
   (style, start) <- num
-  char ')'
+  void (char ')')
   return (start, style, TwoParens)
 
 -- | Parses an ordered list marker with a given style and delimiter,

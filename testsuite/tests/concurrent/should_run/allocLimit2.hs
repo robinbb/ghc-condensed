@@ -20,7 +20,7 @@ main = do
   let action =  do setAllocationCounter (10*1024)
                    enableAllocationLimit
                    print (length [1..])
-  forkFinally action (putMVar m)
+  _ <- forkFinally action (putMVar m)
   r <- takeMVar m
   case r of
     Left e | Just AllocationLimitExceeded <- fromException e -> return ()

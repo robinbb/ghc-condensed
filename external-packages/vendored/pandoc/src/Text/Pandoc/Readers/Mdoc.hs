@@ -262,14 +262,14 @@ argsToInlines = do
 
 parsePrologue :: PandocMonad m => MdocParser m ()
 parsePrologue = do
-  macro "Dd"
+  void (macro "Dd")
   date <- argsToInlines
-  macro "Dt"
+  void (macro "Dt")
   (Lit title _) <- lit
   (Lit section _) <- lit
   arch <- optionMaybe (toString <$> lit)
   eol
-  emptyMacro "Os"
+  void (emptyMacro "Os")
   let adjust = B.setMeta "title" (B.str title)
              . B.setMeta "date" date
              . B.setMeta "section" (B.str section)
@@ -296,12 +296,12 @@ parseNameSection = do
   sec <- currentSection <$> getState
   guard $ sec == ShName
   nms <- mconcat . intersperse B.space <$> many nameNm
-  macro "Nd"
+  void (macro "Nd")
   desc <- argsToInlines
   return $ B.para $ nms <> B.space <> "—" <> B.space <> desc
  where
    nameNm = do
-     macro "Nm"
+     void (macro "Nm")
      nms <- many1 aNm
      eol
      return $ mconcat $ intersperse B.space nms
@@ -322,16 +322,16 @@ parseSynopsisSection = do
 
 parseMiniSynopsis :: PandocMonad m => MdocParser m Blocks
 parseMiniSynopsis = do
-  macro "nr"
-  literal "nS"
-  literal "1"
+  void (macro "nr")
+  void (literal "nS")
+  void (literal "1")
   eol
   parseSynopsis (sectionEnd <|> end)
   where
     end = do
-      macro "nr"
-      literal "nS"
-      literal "0"
+      void (macro "nr")
+      void (literal "nS")
+      void (literal "0")
       eol
       return ()
 
@@ -483,7 +483,7 @@ delimitedArgs p = do
 
 simpleInline :: PandocMonad m => T.Text -> (Inlines -> Inlines) -> MdocParser m Inlines
 simpleInline nm xform = do
-  macro nm
+  void (macro nm)
   segs <- manyTill segment inlineContextEnd
   spacify segs
  where
@@ -506,7 +506,7 @@ spanLikeInline nm = simpleInline nm (eliminateEmpty (B.spanWith (cls nm)))
 -- the outermost enclosure. Hence we respect and set inLineEnclosure.
 lineEnclosure :: PandocMonad m => T.Text -> (Inlines -> Inlines) -> MdocParser m Inlines
 lineEnclosure nm xform = do
-  macro nm
+  void (macro nm)
   amNested <- inLineEnclosure <$> getState
   modifyState $ \s -> s{inLineEnclosure = True}
   first <- openingDelimiters
@@ -596,14 +596,14 @@ spacify x = do
 -- but pandoc inlines inside of these multiline enclosures.
 multilineEnclosure :: PandocMonad m => T.Text -> T.Text -> (Inlines -> Inlines) -> MdocParser m Inlines
 multilineEnclosure op cl xform = do
-  macro op
+  void (macro op)
   amNested <- inLineEnclosure <$> getState
   -- we're now "protected" from any outer enclosure or .It
   modifyState $ \s -> s{inLineEnclosure = False}
   openDelim <- mconcat <$> many (parseDelim Open)
   optional eol
   contents <- parseInlines
-  (macro cl <?> show cl)
+  void (macro cl <?> show cl)
   closeDelim <-
     if amNested
        then mempty
@@ -613,11 +613,11 @@ multilineEnclosure op cl xform = do
 
 parseEo :: PandocMonad m => MdocParser m Inlines
 parseEo = do
-  macro "Eo"
+  void (macro "Eo")
   odel <- del
   optional eol
   inner <- parseInlines
-  macro "Ec"
+  void (macro "Ec")
   cdel <- del
   optional eol
   return $ odel <> inner <> cdel
@@ -667,7 +667,7 @@ parseAn :: PandocMonad m => MdocParser m Inlines
 parseAn = try anSplit <|> anRegular
   where
     anSplit = do
-      macro "An"
+      void (macro "An")
       mode <- literal "-split" $> True <|> literal "-nosplit" $> False
       modifyState $ \s -> s{authorNameSplit = mode}
       return mempty
@@ -701,22 +701,22 @@ parsePa = simpleInline "Pa" p
 -- enough to handle it. Could conceivably be better.
 parseFl :: PandocMonad m => MdocParser m Inlines
 parseFl = do
-  macro "Fl"
+  void (macro "Fl")
   start <- option mempty (emptyWithDelim <|> flfl <|> emptyWithMacro <|> emptyEmpty)
   segs <- manyTill segment inlineContextEnd
   spacify ([start] <> segs)
  where
    emptyWithDelim = do
-     lookAhead $ many1 (delim Middle <|> delim Close)
+     void $ lookAhead $ many1 (delim Middle <|> delim Close)
      ds <- closingDelimiters
      return $ fl "-" <> ds
    flfl = do
-     lookAhead (macro "Fl")
+     void (lookAhead (macro "Fl"))
      x:xs <- B.toList <$> parseFl
      let xx = B.codeWith (cls "Fl") $ "-" <> stringify x
      return $ xx <> B.fromList xs
    emptyWithMacro = do
-     lookAhead anyMacro
+     void (lookAhead anyMacro)
      rest <- parseInline
      return $ fl "-" <> rest
    emptyEmpty = lookAhead eol $> fl "-"
@@ -812,7 +812,7 @@ parseD1 = do
 
 parseNm :: PandocMonad m => MdocParser m Inlines
 parseNm = do
-  macro "Nm"
+  void (macro "Nm")
   mnm <- (progName <$> getState)
   (op, rg, cl) <- delimitedArgs $ option mempty litsToInlines
   return $ case (mnm, rg) of
@@ -826,7 +826,7 @@ parseNm = do
 
 parseXr :: PandocMonad m => MdocParser m Inlines
 parseXr = do
-  macro "Xr"
+  void (macro "Xr")
   (open, (name, section), close) <- delimitedArgs f
   let ref = name <> "(" <> section <> ")"
   return $ open <> B.spanWith (cls "Xr") (B.str ref) <> close
@@ -838,7 +838,7 @@ parseXr = do
 
 parseIn :: PandocMonad m => MdocParser m Inlines
 parseIn = do
-  macro "In"
+  void (macro "In")
   openClose <- closingDelimiters
   openOpen <- openingDelimiters
   header <- toString <$> lit
@@ -865,7 +865,7 @@ formatFunction nm args = B.codeWith (cls "Fn") nm <> "(" <> args' <> ")"
 
 parseFn :: PandocMonad m => MdocParser m Inlines
 parseFn = do
-  macro "Fn"
+  void (macro "Fn")
   (op, (nm, args), cl) <- delimitedArgs f
   return $ op <> formatFunction nm (fmap (B.codeWith (cls "variable")) args) <> cl
   where
@@ -879,16 +879,16 @@ parseFa = codeLikeInline' "Fa" "variable"
 
 parseFo :: PandocMonad m => MdocParser m Inlines
 parseFo = do
-  macro "Fo"
+  void (macro "Fo")
   nm <- toString <$> lit
   eol
   args <- many (parseFa <* eol)
-  macro "Fc"
+  void (macro "Fc")
   return $ formatFunction nm args
 
 parseLk :: PandocMonad m => MdocParser m Inlines
 parseLk = do
-  macro "Lk"
+  void (macro "Lk")
   openClose <- closingDelimiters
   openOpen <- openingDelimiters
   url <- toString <$> lit
@@ -926,7 +926,7 @@ parseNs = macro "Ns" >> return noSpace
 -- the input
 parsePf :: PandocMonad m => MdocParser m Inlines
 parsePf = do
-  macro "Pf"
+  void (macro "Pf")
   t <- toString <$> anyToken
   rest <- getInput
   pos <- getPosition
@@ -938,8 +938,8 @@ parseAp = macro "Ap" >> return apMacro
 
 parseEx :: PandocMonad m => MdocParser m Inlines
 parseEx = do
-  macro "Ex"
-  literal "-std"
+  void (macro "Ex")
+  void (literal "-std")
   args <- fmap toString <$> many lit
   pn <- progName <$> getState
   eol
@@ -964,8 +964,8 @@ parseEx = do
 
 parseRv :: (PandocMonad m) => MdocParser m Inlines
 parseRv = do
-  macro "Rv"
-  literal "-std"
+  void (macro "Rv")
+  void (literal "-std")
   args <- fmap toString <$> many lit
   pn <- progName <$> getState
   eol
@@ -999,7 +999,7 @@ parseRv = do
 
 parseSt :: PandocMonad m => MdocParser m Inlines
 parseSt = do
-  macro "St"
+  void (macro "St")
   (Lit std pos) <- lit
   case standard std of
     Nothing -> do
@@ -1011,13 +1011,13 @@ parseSt = do
 -- from mandoc lib.in expected in FreeBSD LIBRARY section, at minimum.
 parseLb :: PandocMonad m => MdocParser m Inlines
 parseLb = do
-  macro "Lb"
+  void (macro "Lb")
   library <- toString <$> lit
   return $ "library" <> B.space <> B.doubleQuoted (B.str library)
 
 unixVersion :: PandocMonad m => T.Text -> T.Text -> MdocParser m Inlines
 unixVersion m s = do
-  macro m
+  void (macro m)
   (o, v, c) <- delimitedArgs (option mempty (toString <$> lit))
   return $ o <> B.str s <> f v <> c
   where
@@ -1026,7 +1026,7 @@ unixVersion m s = do
 
 parseAt :: PandocMonad m => MdocParser m Inlines
 parseAt = do
-  macro "At"
+  void (macro "At")
   (o, v, c) <-  delimitedArgs (optionMaybe (toString <$> lit))
   let v' = maybe "AT&T UNIX" attVer v
   return $ o <> B.text v' <> c
@@ -1047,7 +1047,7 @@ parseBsx = unixVersion "Bsx" "BSD/OS"
 
 parseBx :: PandocMonad m => MdocParser m Inlines
 parseBx = do
-  macro "Bx"
+  void (macro "Bx")
   (o, v, c) <- delimitedArgs zeroToTwoLits
   return $ o <> bsd v <> c
   where
@@ -1072,7 +1072,7 @@ parseFx = unixVersion "Fx" "FreeBSD"
 -- references in man page history sections to 0.9A etc.
 parseNx :: PandocMonad m => MdocParser m Inlines
 parseNx = do
-  macro "Nx"
+  void (macro "Nx")
   (o, v, c) <-  delimitedArgs (option mempty (toString <$> lit))
   return $ o <> "NetBSD" <> f v <> c
   where
@@ -1183,8 +1183,8 @@ parsePara = B.para . B.trimInlines <$> parseInlines <*
 -- divs. Centered is discouraged and rarely seen.
 parseDisplay :: PandocMonad m => MdocParser m Blocks
 parseDisplay = do
-  literal "-filled" <|> literal "-ragged" <|> literal "-centered"
-  many $ (literal "-offset" *> lit) <|> (literal "-compact")
+  void (literal "-filled" <|> literal "-ragged" <|> literal "-centered")
+  skipMany $ (literal "-offset" *> lit) <|> (literal "-compact")
   eol
   B.divWith (cls "display") . mconcat <$> many parseRegularBlock
 
@@ -1193,8 +1193,8 @@ parseDisplay = do
 -- that newlines inside of multiline enclosures won't be preserved.
 parseUnfilled :: PandocMonad m => MdocParser m Blocks
 parseUnfilled = do
-  literal "-unfilled"
-  many $ (literal "-offset" *> lit) <|> (literal "-compact")
+  void (literal "-unfilled")
+  skipMany $ (literal "-offset" *> lit) <|> (literal "-compact")
   eol
   lns <- many $ Just <$> parseStrPreserveSpace
             <|> Nothing <$ parseSmToggle
@@ -1206,8 +1206,8 @@ parseUnfilled = do
 
 parseCodeBlock :: PandocMonad m => MdocParser m Blocks
 parseCodeBlock = do
-  literal "-literal"
-  many $ (literal "-offset" *> lit) <|> (literal "-compact")
+  void (literal "-literal")
+  skipMany $ (literal "-offset" *> lit) <|> (literal "-compact")
   eol
   lns <- many $ Just . toString <$> (str <|> blank)
             <|> Nothing <$ parseSmToggle
@@ -1217,9 +1217,9 @@ parseCodeBlock = do
 
 parseBd :: PandocMonad m => MdocParser m Blocks
 parseBd = do
-  macro "Bd"
+  void (macro "Bd")
   blk <- parseCodeBlock <|> parseDisplay <|> parseUnfilled
-  emptyMacro "Ed"
+  void (emptyMacro "Ed")
   return blk
 
 -- This is a bit of a best effort version. Hypothetically multiple blocks
@@ -1227,13 +1227,13 @@ parseBd = do
 -- know if that's observed in the wild.
 parseBf :: PandocMonad m => MdocParser m Inlines
 parseBf = do
-  macro "Bf"
+  void (macro "Bf")
   xform <-   B.strong <$ (literal "Sy" <|> literal "-symbolic")
          <|> B.emph   <$ (literal "Em" <|> literal "-emphasis")
          <|> code     <$ (literal "Li" <|> literal "-literal")
   eol
   ins <- parseInlines
-  emptyMacro "Ef"
+  void (emptyMacro "Ef")
   return $ xform ins
   where
     code = B.code . stringifyInlines
@@ -1250,13 +1250,13 @@ parseItemList :: PandocMonad m => MdocParser m Blocks
 parseItemList = do
   f <- (choice (map literal ["-bullet", "-dash", "-hyphen", "-item"]) $> B.bulletList)
        <|> literal "-enum" $> B.orderedList
-  many skipListArgument
+  skipMany skipListArgument
   eol
   items <- many bulletItem
   return $ f items
   where
     bulletItem = do
-      emptyMacro "It"
+      void (emptyMacro "It")
       mconcat <$> many parseRegularBlock
 
 -- Despite some ambiguous documentation to the contrary the Xo/Xc macros
@@ -1267,7 +1267,7 @@ parseItemList = do
 parseDefinitionList :: PandocMonad m => MdocParser m Blocks
 parseDefinitionList = do
   headParser <- (choice . map literal) ["-hang", "-inset", "-ohang", "-tag"] $> parsedHead <|> literal "-diag" $> diagHead
-  many skipListArgument
+  skipMany skipListArgument
   eol
   items <- many (parseSmToggle *> mempty <|> dlItem headParser)
   return $ B.definitionList items
@@ -1283,14 +1283,14 @@ parseDefinitionList = do
     dlItem hed = do
       -- Some manuals have an evidently useless .Pp before .It
       -- e.g. OpenBSD ld(1), just deal with it.
-      many ((void . emptyMacro) "Pp" <|> skipUnsupportedMacro "Tg")
-      macro "It"
+      skipMany ((void . emptyMacro) "Pp" <|> skipUnsupportedMacro "Tg")
+      void (macro "It")
       dt <- hed
       dd <- mconcat <$> many parseRegularBlock
       return (dt, [dd])
     xoListHead = do
       before <- option mempty parseInline
-      macro "Xo"
+      void (macro "Xo")
       optional eol
       after <- many1Till parseInlines (emptyMacro "Xc")
       spacify (before:after)
@@ -1302,28 +1302,28 @@ parseDefinitionList = do
 -- and support literal tabs
 parseColumnList :: PandocMonad m => MdocParser m Blocks
 parseColumnList = do
-  literal "-column"
-  many skipListArgument
-  many $ arg <|> delim Open <|> delim Middle <|> delim Close
+  void (literal "-column")
+  skipMany skipListArgument
+  skipMany $ arg <|> delim Open <|> delim Middle <|> delim Close
   eol
   rows <- many listRow
   return $ B.simpleTable [] rows
   where
     listRow = do
       optional (emptyMacro "Pp")
-      macro "It"
+      void (macro "It")
       fmap B.plain <$> sepBy (parseInlines <|> pure mempty) (macro "Ta" <* optional eol)
 
 parseBl :: PandocMonad m => MdocParser m Blocks
 parseBl = do
-  macro "Bl"
+  void (macro "Bl")
   blk <- parseItemList <|> parseDefinitionList <|> parseColumnList
-  emptyMacro "El"
+  void (emptyMacro "El")
   return blk
 
 referenceField :: PandocMonad m => T.Text -> ReferenceField -> MdocParser m ()
 referenceField m field = do
-  macro m
+  void (macro m)
   reference <- currentReference <$> getState
   contents <- stringifyInlines <$> litsAndDelimsToInlines
   eol
@@ -1399,10 +1399,10 @@ parseRsInline = do
 
 parseRs :: PandocMonad m => MdocParser m Inlines
 parseRs = do
-  emptyMacro "Rs"
+  void (emptyMacro "Rs")
   modifyState $ \s -> s{currentReference = M.empty}
-  many1 parseReferenceField
-  emptyMacro "Re"
+  skipMany1 parseReferenceField
+  void (emptyMacro "Re")
   ref <- currentReference <$> getState
   -- TODO formatting fields correctly
   return $ B.text $ (M.foldl f mempty ref) <> "."
@@ -1427,7 +1427,7 @@ skipBlanks = many1 blank *> mempty
 -- turned off and on within a stretch of inlines.
 parseSmToggle :: PandocMonad m => MdocParser m Inlines
 parseSmToggle = do
-  macro "Sm"
+  void (macro "Sm")
   cur <- spacingMode <$> getState
   mode <- optionMaybe (literal "on" $> True <|> literal "off" $> False)
   eol
@@ -1442,7 +1442,7 @@ parseSmToggle = do
 skipUnsupportedMacro :: PandocMonad m => T.Text -> MdocParser m ()
 skipUnsupportedMacro nm = do
   (Macro _ pos) <- macro nm
-  manyTill anyToken eol
+  void (manyTill anyToken eol)
   logMessage $ SkippedContent ("unsupported macro: " <> nm) pos
 
 
@@ -1457,7 +1457,7 @@ skipUnknownMacro :: PandocMonad m => MdocParser m Blocks
 skipUnknownMacro = do
   pos <- getPosition
   m <- anyMacro
-  manyTill anyToken eol
+  void (manyTill anyToken eol)
   logMessage $ SkippedContent ("unsupported macro: " <> toString m) pos
   return mempty
 

@@ -371,12 +371,12 @@ rawFieldListItem :: Monad m => Int -> RSTParser m (Text, Text)
 rawFieldListItem minIndent = try $ do
   indent <- length <$> many (char ' ')
   guard $ indent >= minIndent
-  char ':'
+  void (char ':')
   name <- takeWhile1P (\c -> c /= '\n' && c /= ':')
-  char ':'
+  void (char ':')
   (void (lookAhead newline)) <|> skipMany1 spaceChar
   first <- anyLine
-  rest <- option "" $ try $ do lookAhead (count indent (char ' ') >> spaceChar)
+  rest <- option "" $ try $ do void (lookAhead (count indent (char ' ') >> spaceChar))
                                indentedBlock
   let raw = (if T.null first then "" else first <> "\n") <> rest <>
             (if T.null first && T.null rest then "" else "\n")
@@ -421,8 +421,8 @@ optionListItem = try $ do
 
 shortOpt :: PandocMonad m => RSTParser m ()
 shortOpt = try $ do
-  char '-'
-  alphaNum
+  void (char '-')
+  void alphaNum
   optional $ try (optional (char ' ') *> optArg)
 
 optArg :: PandocMonad m => RSTParser m ()
@@ -434,16 +434,16 @@ optArg = do
 
 longOpt :: PandocMonad m => RSTParser m ()
 longOpt = try $ do
-  char '-'
-  char '-'
-  alphaNum
+  void (char '-')
+  void (char '-')
+  void alphaNum
   skipMany1 (alphaNum <|> char '-' <|> char '_')
   optional $ try (oneOf " =" *> optArg)
 
 dosOpt :: PandocMonad m => RSTParser m ()
 dosOpt = try $ do
-  char '/'
-  alphaNum <|> char '?'
+  void (char '/')
+  void (alphaNum <|> char '?')
   optional $ try (char ' ' *> optArg)
 
 --
@@ -470,8 +470,8 @@ para :: PandocMonad m => RSTParser m Blocks
 para = try $ do
   result <- trimInlines . mconcat <$> many1 inline
   option (B.plain result) $ try $ do
-    newline
-    blanklines
+    void newline
+    void blanklines
     case viewr (B.unMany result) of
          ys :> Str xs | "::" `T.isSuffixOf` xs -> do
               raw <- option mempty codeBlockBody
@@ -513,14 +513,14 @@ doubleHeader' = try $ do
   rest <- many (char c)  -- the top line
   let lenTop = length (c:rest)
   skipSpaces
-  newline
+  void newline
   txt <- trimInlines . mconcat <$> many1 (notFollowedBy blankline >> inline)
   pos <- getPosition
   let len = sourceColumn pos - 1
   when (len > lenTop) $ Prelude.fail "title longer than border"
-  blankline              -- spaces and newline
-  count lenTop (char c)  -- the bottom line
-  blanklines
+  void blankline              -- spaces and newline
+  void (count lenTop (char c))  -- the bottom line
+  void blanklines
   return (txt, c)
 
 -- a header with line on the bottom only
@@ -545,19 +545,19 @@ singleHeader' = try $ do
   -- check that the next line is a full underline before committing
   -- to parsing the header text (otherwise we'd parse the first line
   -- of many paragraphs twice):
-  lookAhead $ do
-    anyLine
-    c <- oneOf underlineChars
-    skipMany (char c)
-    blankline
+  void $ lookAhead $ do
+           void anyLine
+           c <- oneOf underlineChars
+           skipMany (char c)
+           blankline
   txt <- trimInlines . mconcat <$> many1 (notFollowedBy blankline >> inline)
   pos <- getPosition
   let len = sourceColumn pos - 1
-  blankline
+  void blankline
   c <- oneOf underlineChars
-  count (len - 1) (char c)
-  many (char c)
-  blanklines
+  void (count (len - 1) (char c))
+  skipMany (char c)
+  void blanklines
   return (txt, c)
 
 --
@@ -567,10 +567,10 @@ singleHeader' = try $ do
 hrule :: Monad m => ParsecT Sources st m Blocks
 hrule = try $ do
   chr <- oneOf underlineChars
-  count 3 (char chr)
+  void (count 3 (char chr))
   skipMany (char chr)
-  blankline
-  blanklines
+  void blankline
+  void blanklines
   return B.horizontalRule
 
 --
@@ -581,8 +581,8 @@ hrule = try $ do
 indentedLine :: (HasReaderOptions st, Monad m)
              => Int -> ParsecT Sources st m Text
 indentedLine indents = try $ do
-  lookAhead spaceChar
-  gobbleAtMostSpaces indents
+  void (lookAhead spaceChar)
+  void (gobbleAtMostSpaces indents)
   anyLine
 
 -- one or more indented lines, possibly separated by blank lines.
@@ -622,13 +622,13 @@ lhsCodeBlock = try $ do
   guardEnabled Ext_literate_haskell
   optional codeBlockStart
   lns <- latexCodeBlock <|> birdCodeBlock
-  blanklines
+  void blanklines
   return $ B.codeBlockWith ("", ["haskell","literate"], [])
          $ T.intercalate "\n" lns
 
 latexCodeBlock :: Monad m => ParsecT Sources st m [Text]
 latexCodeBlock = try $ do
-  try (latexBlockLine "\\begin{code}")
+  void (try (latexBlockLine "\\begin{code}"))
   many1Till anyLine (try $ latexBlockLine "\\end{code}")
  where
   latexBlockLine s = skipMany spaceChar >> string s >> blankline
@@ -738,7 +738,7 @@ orderedListStart style delim = try $ do
 listLine :: Monad m => Int -> RSTParser m Text
 listLine markerLength = try $ do
   notFollowedBy blankline
-  indentWith markerLength
+  void (indentWith markerLength)
   anyLineNewline
 
 -- parse raw text for one list item, excluding start marker and continuations
@@ -802,7 +802,7 @@ bulletList = B.bulletList . compactify <$> many1 (listItem bulletListStart)
 
 comment :: Monad m => RSTParser m Blocks
 comment = try $ do
-  string ".."
+  void (string "..")
   skipMany1 spaceChar <|> void (lookAhead newline)
   -- notFollowedBy' directiveLabel -- comment comes after directive so unnec.
   _ <- anyLine
@@ -816,7 +816,7 @@ directiveLabel = T.toLower
 
 directive :: PandocMonad m => RSTParser m Blocks
 directive = try $ do
-  string ".."
+  void (string "..")
   directive'
 
 directive' :: PandocMonad m => RSTParser m Blocks
@@ -829,7 +829,7 @@ directive' = do
                       notFollowedBy' (rawFieldListItem 1) <*
                       many1 (char ' ') <*
                       notFollowedBy blankline)
-  newline
+  void newline
   fields <- do
     fieldIndent <- length <$> lookAhead (many (char ' '))
     if fieldIndent == 0
@@ -1284,7 +1284,7 @@ citationBlock = try $ do
 noteBlock' :: Monad m
            => RSTParser m Text -> RSTParser m (Text, Text)
 noteBlock' marker = try $ do
-  string ".."
+  void (string "..")
   spaceChar >> skipMany spaceChar
   ref <- marker
   first <- (spaceChar >> skipMany spaceChar >> anyLine)
@@ -1296,19 +1296,19 @@ noteBlock' marker = try $ do
 
 citationMarker :: Monad m => RSTParser m Text
 citationMarker = do
-  char '['
+  void (char '[')
   res <- simpleReferenceName
-  char ']'
+  void (char ']')
   return res
 
 noteMarker :: Monad m => RSTParser m Text
 noteMarker = do
-  char '['
+  void (char '[')
   res <- takeWhile1P isDigit
       <|>
                   try (char '#' >> liftM ("#" <>) simpleReferenceName)
       <|> countChar 1 (oneOf "#*")
-  char ']'
+  void (char ']')
   return res
 
 --
@@ -1347,7 +1347,7 @@ targetURI = do
   contents <- trim . mconcat <$>
      many1 (takeWhile1P (/='\n')
      <|> T.singleton <$> try (newline >> many1 spaceChar >> noneOf " \t\n"))
-  blanklines
+  void blanklines
   return $ stripBackticks contents
   where
     stripBackticks t
@@ -1357,7 +1357,7 @@ targetURI = do
 
 substKey :: PandocMonad m => RSTParser m ()
 substKey = try $ do
-  string ".."
+  void (string "..")
   skipMany1 spaceChar
   (alt,ref) <- withRaw $ trimInlines . mconcat
                       <$> enclosed (char '|') (char '|') inline
@@ -1375,7 +1375,7 @@ substKey = try $ do
 
 anonymousKey :: PandocMonad m => RSTParser m ()
 anonymousKey = try $ do
-  oneOfStrings [".. __:", "__"]
+  void (oneOfStrings [".. __:", "__"])
   skipMany1 spaceChar
   src <- targetURI
   -- we need to ensure that the keys are ordered by occurrence in
@@ -1388,7 +1388,7 @@ anonymousKey = try $ do
 referenceNames :: PandocMonad m => RSTParser m [Text]
 referenceNames = do
   let rn = try $ do
-             string ".. _"
+             void (string ".. _")
              ref <- quotedReferenceName
                   <|> manyChar (  noneOf "\\:\n"
                               <|> try (char '\n' <*
@@ -1397,7 +1397,7 @@ referenceNames = do
                               <|> try (char '\\' *> char ':')
                               <|> try (char ':' <* lookAhead alphaNum)
                                )
-             char ':'
+             void (char ':')
              return ref
   first <- rn
   rest  <- many (try (blanklines *> rn))
@@ -1419,7 +1419,7 @@ regularKey = try $ do
 anchor :: PandocMonad m => RSTParser m Blocks
 anchor = try $ do
   refs <- referenceNames
-  blanklines
+  void blanklines
   forM_ refs $ \rawkey ->
     updateState $ \s -> s { stateKeys =
        M.insert (toKey rawkey) (("#" <> rawkey,""), nullAttr)
@@ -1462,7 +1462,7 @@ simpleDashedLines :: Monad m => Char -> ParsecT Sources st m [(Int,Int)]
 simpleDashedLines ch = try $ do
   lines' <- many1 (dashedLine ch)
   skipMany spaceChar
-  newline
+  void newline
   return $ addSpaces lines'
  where
   addSpaces [] = []
@@ -1655,7 +1655,7 @@ quotedSymbol = try $ do
 -- parses inline code, between codeStart and codeEnd
 code :: Monad m => RSTParser m Inlines
 code = try $ do
-  string "``"
+  void (string "``")
   result <- manyTillChar anyChar (try (string "``"))
   return $ B.code
          $ trim $ T.unwords $ T.lines result
@@ -1792,7 +1792,7 @@ roleAfter = try $ do
 
 unmarkedInterpretedText :: PandocMonad m => RSTParser m Text
 unmarkedInterpretedText = try $ do
-  atStart (char '`')
+  void (atStart (char '`'))
   contents <- mconcat <$> many1
        (  many1 (noneOf "`\\\n")
       <|> (char '\\' >> ((\c -> ['\\',c]) <$> noneOf "\n"))
@@ -1801,7 +1801,7 @@ unmarkedInterpretedText = try $ do
                 notFollowedBy (void roleMarker) <*
                 lookAhead (satisfy isAlphaNum))
        )
-  char '`'
+  void (char '`')
   return $ T.pack contents
 
 whitespace :: PandocMonad m => RSTParser m Inlines
@@ -1818,7 +1818,7 @@ str = do
 -- an endline character that can be treated as a space, not a structural break
 endline :: Monad m => RSTParser m Inlines
 endline = try $ do
-  newline
+  void newline
   notFollowedBy blankline
   -- parse potential list-starts at beginning of line differently in a list:
   st <- getState
@@ -1856,7 +1856,7 @@ linkPossible = do
 
 explicitLink :: PandocMonad m => RSTParser m Inlines
 explicitLink = try $ do
-  char '`'
+  void (char '`')
   notFollowedBy (char '`') -- `` marks start of inline code
   label' <- trimInlines . mconcat <$>
               manyTill (notFollowedBy (char '`') >> inlineContent) (char '<')
@@ -1864,7 +1864,7 @@ explicitLink = try $ do
            manyTill (noneOf ">\n" <|> (char '\n' <* notFollowedBy blankline))
                     (char '>')
   skipSpaces
-  string "`_"
+  void (string "`_")
   optional $ char '_' -- anonymous form
   let src' | isURI src = escapeURI src
            | otherwise =
@@ -1953,7 +1953,7 @@ note :: PandocMonad m => RSTParser m Inlines
 note = try $ do
   optional whitespace
   ref <- noteMarker
-  char '_'
+  void (char '_')
   pure $ B.linkWith nullAttr ("##NOTE##" <> ref) "" (B.text ref)
 
 smart :: PandocMonad m => RSTParser m Inlines
@@ -1961,7 +1961,7 @@ smart = smartPunctuation inline
 
 inlineAnchor :: PandocMonad m => RSTParser m Inlines
 inlineAnchor = try $ do
-  char '_'
+  void (char '_')
   name <- quotedReferenceName <|> simpleReferenceName
   let ident = textToIdentifier mempty name
   updateState $ \s ->

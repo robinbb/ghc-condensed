@@ -20,7 +20,7 @@ import Control.Monad.RWS
 import Control.Applicative
 import qualified Data.Map as M
 import Data.List (intercalate)
-import Control.Monad (guard, unless, replicateM)
+import Control.Monad (replicateM_, guard, unless)
 
 import Debug.Trace
 
@@ -117,8 +117,8 @@ containerContinue c =
                          <|>
                          (do scanSpacesToColumn
                                 (markerColumn li + 1)
-                             upToCountChars (padding li - 1)
-                                (==' ')
+                             _ <- upToCountChars (padding li - 1)
+                                     (==' ')
                              return ())
        Reference{}    -> nfb scanBlankline >>
                          nfb (scanNonindentSpace *> scanReference)
@@ -410,7 +410,7 @@ processLine (lineNumber, txt) = do
        -- otherwise, close all the unmatched containers, add the new
        -- containers, and finally add the new leaf:
        (ns, lf) -> do -- close unmatched containers, add new ones
-           replicateM numUnmatched closeContainer
+           replicateM_ numUnmatched closeContainer
            mapM_ addContainer ns
            case (reverse ns, lf) of
              -- don't add extra blank at beginning of fenced code block
@@ -487,7 +487,7 @@ scanBlockquoteStart = scanChar '>' >> option () (scanChar ' ')
 -- a header.
 parseAtxHeaderStart :: Parser Int
 parseAtxHeaderStart = do
-  char '#'
+  _ <- char '#'
   hashes <- upToCountChars 5 (== '#')
   -- hashes must be followed by space unless empty header:
   notFollowedBy (skip (/= ' '))
@@ -507,7 +507,7 @@ parseSetextHeaderLine = do
 scanHRuleLine :: Scanner
 scanHRuleLine = do
   c <- satisfy (\c -> c == '*' || c == '_' || c == '-')
-  count 2 $ scanSpaces >> skip (== c)
+  _ <- count 2 $ scanSpaces >> skip (== c)
   skipWhile (\x -> x == ' ' || x == c)
   endOfInput
 

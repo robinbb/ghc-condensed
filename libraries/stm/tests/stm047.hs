@@ -25,7 +25,7 @@ deadlock1 v1 = do _ <- readTVar v1
                   retry
 
 -- Basic single-threaded operations with retry
-main = do newStablePtr stdout
+main = do _ <- newStablePtr stdout
           putStr "Before\n"
           t1 <- atomically ( newTVar 0 )
 

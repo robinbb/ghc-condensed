@@ -11,8 +11,8 @@ main = do
      fin1 <- newEmptyMVar
      fin2 <- newEmptyMVar
 
-     forkIO $ ping >>= putMVar fin1
-     forkIO $ ping >>= putMVar fin2
+     _ <- forkIO $ ping >>= putMVar fin1
+     _ <- forkIO $ ping >>= putMVar fin2
 
      takeMVar fin1
      takeMVar fin2

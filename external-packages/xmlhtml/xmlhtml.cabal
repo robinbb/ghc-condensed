@@ -879,4 +879,3 @@ Test-suite testsuite
                                Text.XmlHtml.Tests
 
   ghc-options: -Wall -Wtabs -funbox-strict-fields -threaded
-               -Wno-unused-do-bind

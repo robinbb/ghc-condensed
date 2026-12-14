@@ -53,8 +53,8 @@ wikilinksSpec titlepos = mempty
   }
   where
    pWikilink = try $ do
-     symbol '['
-     symbol '['
+     _ <- symbol '['
+     _ <- symbol '['
      notFollowedBy (symbol '[')
      toks <- many (satisfyTok (not . hasType (Symbol ']')))
      let isPipe (Tok (Symbol '|') _ _) = True
@@ -66,6 +66,6 @@ wikilinksSpec titlepos = mempty
                 case titlepos of
                   TitleBeforePipe -> (unEntity xs, unEntity ys)
                   TitleAfterPipe  -> (unEntity ys, unEntity xs)
-     symbol ']'
-     symbol ']'
+     _ <- symbol ']'
+     _ <- symbol ']'
      return $ wikilink (strip url) (str (strip title))

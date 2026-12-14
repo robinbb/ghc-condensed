@@ -26,6 +26,6 @@ main = do
   [n, m] <- fmap (fmap read) getArgs
   ms <- replicateM m $ do
     v <- newEmptyMVar
-    forkIO $ do mapM out [0..n]; putMVar v ()
+    _ <- forkIO $ do mapM_ out [0..n]; putMVar v ()
     return v
   mapM_ takeMVar ms

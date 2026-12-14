@@ -23,7 +23,7 @@ foreign import ccall interruptible "sleep" sleepBlock :: Int -> IO ()
 
 main :: IO ()
 main = do
-  newStablePtr stdout -- prevent stdout being finalized
+  _ <- newStablePtr stdout -- prevent stdout being finalized
   th <- newEmptyMVar
 
   tid <- forkIO $ do
@@ -35,7 +35,7 @@ main = do
   -- if the killThread below gets blocked for more than a second, then
   -- this thread will kill the main thread and the test will fail.
   main <- myThreadId
-  forkIO $ do threadDelay 1000000; throwTo main (ErrorCall "still waiting")
+  _ <- forkIO $ do threadDelay 1000000; throwTo main (ErrorCall "still waiting")
 
   yield
   threadDelay 500000

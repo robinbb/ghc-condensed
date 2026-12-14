@@ -366,7 +366,7 @@ parseAttr = try $ do
   kRest <- many (alphaNum <|> oneOf "_-:.")
   let k = T.pack (kFirst : kRest)
   skipMany spaceChar
-  char '='
+  void (char '=')
   skipMany spaceChar
   v <- (char '"' >> manyTillChar (satisfy (/='\n')) (char '"'))
        <|> takeWhile1P (\c -> not (isSpace c) && c /= '|')
@@ -448,9 +448,9 @@ parseWidth s =
 
 template :: PandocMonad m => MWParser m Text
 template = try $ do
-  string "{{"
+  void (string "{{")
   notFollowedBy (char '{')
-  lookAhead $ letter <|> digit <|> char ':'
+  void $ lookAhead $ letter <|> digit <|> char ':'
   let chunk = template <|> variable <|> takeWhile1P (\c -> c /= '{' && c /= '}')
                 <|> countChar 1 anyChar
   contents <- manyTill chunk (try $ string "}}")
@@ -495,7 +495,7 @@ guardColumnOne = getPosition >>= \pos -> guard (sourceColumn pos == 1)
 preformatted :: PandocMonad m => MWParser m Blocks
 preformatted = try $ do
   guardColumnOne
-  char ' '
+  void (char ' ')
   let endline' = B.linebreak <$ try (newline <* char ' ')
   let whitespace' = B.str <$> many1Char ('\160' <$ spaceChar)
   let spToNbsp ' ' = '\160'
@@ -567,7 +567,7 @@ defListItem = try $ do
 defListTerm  :: PandocMonad m => MWParser m Inlines
 defListTerm = do
   guardColumnOne
-  char ';'
+  void (char ';')
   skipMany spaceChar
   trimInlines . mconcat <$> many (notFollowedBy (oneOf ":\r\n") *> inline) <*
     optional newline
@@ -674,7 +674,7 @@ math = (B.displayMath . trim <$> try (many1 (char ':') >> textInTags "math"))
 
 variable :: PandocMonad m => MWParser m Text
 variable = try $ do
-  string "{{{"
+  void (string "{{{")
   contents <- manyTillChar anyChar (try $ string "}}}")
   return $ "{{{" <> contents <> "}}}"
 
@@ -808,11 +808,11 @@ internalLink = try $ do
 
 externalLink :: PandocMonad m => MWParser m Inlines
 externalLink = try $ do
-  char '['
+  void (char '[')
   (_, src) <- uri
   lab <- try (trimInlines . mconcat <$>
               (skipMany1 spaceChar *> manyTill inline (char ']')))
-       <|> do char ']'
+       <|> do void (char ']')
               num <- mwNextLinkNumber <$> getState
               updateState $ \st -> st{ mwNextLinkNumber = num + 1 }
               return $ B.str $ tshow num
@@ -872,9 +872,9 @@ behaviorSwitch = try $ do
               , "ARCHIVEDTALK"
               , "NOTALK"
               ]
-  string "__"
+  void (string "__")
   name <- many1 alphaNum
-  string "__"
+  void (string "__")
   case name `elem` reservedMagicWords of
     True -> do
       updateState $ \st -> st{ mwMeta = B.setMeta (T.toLower $ T.pack name) True (mwMeta st) }

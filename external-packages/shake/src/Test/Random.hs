@@ -76,6 +76,7 @@ asDuration x
     | otherwise = Nothing
 
 
+test :: ([String] -> IO ()) -> IO ()
 test build = do
     limit <- do
         args <- getArgs

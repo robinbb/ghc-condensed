@@ -711,6 +711,79 @@ the 90 files with a wildcard typechecked, the last uses its binders) and
 `_build-work/scan-corpus-rw.rb` over every corpus component (3 sites,
 shake's), and the five GHCi scripts with a wildcard were run by hand.
 
+A `do` statement that discards a value is an error with no flag as well
+(`DELETED-WARNINGS.md`, 2026-12-13): a body statement other than the last of
+a `do` block, or at the GHCi prompt, whose type is not `m ()` stops the
+module, under `-w` too, as GHC-81995, or as GHC-08838 when the discarded
+value is an action of the block's own monad (`do { return (return 3); blah
+}`, the former `-Wwrong-do-bind`, checked first now that both are always on,
+and only for a monad that is not a newtype, since the type is normalised
+first: a nested `IO` action is the general code); a result of type `()`,
+`Any` or `UnusedType` passes, and the check sees only the standard `>>` the
+expansion of a `do` block applies. The fix depends on the statement's shape,
+never `_ <- e` alone: a `mapM`, `forM`, `sequence`, `replicateM` or parsec
+`many` whose application is the whole statement (also under `liftIO $`)
+takes its underscore form (`mapM_`, `skipMany`), the item joining the import
+that lists the plain name, which goes when nothing else uses it; a statement
+whose discarded type is a type variable only because the enclosing function
+has no signature gets the signature (shake's 24 test drivers `test build`,
+whose `testBuild` fixes `build :: [String] -> IO ()`; conc066's `loop`,
+hTell001's helpers, rebindable2's `test_do`, whose `f;` is the test's use of
+`>>`); otherwise `void e` (`void (e)` on one line, `void $ e` for a `$`
+chain or a multi-line statement) where the file at HEAD, else its package,
+already uses `void`, with `void` joining an import of Control.Monad or
+Data.Functor the module has, and `_ <- e` where the file or package writes
+discards that way or `void` is out of reach. `_build-work/revisit-db.rb`
+does that from the diff against HEAD (`inventory` classifies and decides,
+`apply` rewrites, `unmap` undoes a rename), `sig-db.rb` the signatures and
+`fix-imports-db.rb` the import consequences from a typecheck round: a bind
+statement needs `>>=` in scope and a body statement `>>`, each error visible
+only once the other is fixed, so the rounds cascade; a rename must cover the
+whole statement (`many p >> string s` discards the chain's result, not
+`many`'s), a name the file defines itself is not the library's (ShellCheck's
+where-bound `for`), an import inside a CPP branch is not in scope (shake's
+FileLock), and a re-exporting module may leave a name out (pandoc's Org
+parsing module has `skipMany1` but not `skipMany`). Measured with
+`build-warnings/sweep.rb --flag unused-do-bind --flag wrong-do-bind --code
+81995 --code 08838` (331 sites in 176 files of the test roots) and
+`_build-work/scan-corpus-db.rb` (1,562 sites in 186 files of 47 components;
+a `-Wno-` pragma file is reported through the tool's mirror copy, whose path
+the resolver must map back, and `typecheck.rb` prints each error's first
+line only, so its "not in scope" names nothing), haddock's three packages,
+which carried `-Wno-unused-do-bind`, typechecked by hand (none), and the 21
+GHCi scripts with a `do` block run by hand (none).
+
+The build and the testsuite run then found what the sweep could not: the Cmm
+parser's hand-written `cmmIfThenElse` (Cmm/Parser.y), whose `then_part` and
+`else_part` were type variables for want of a signature, since a generated
+parser's `-w` hid the warning from the baseline and only the compiler's
+`-Wall` modules had been measured (a grammar's hand-written code is
+typechecked with the flag forced before a removal, as for
+unused-local-binds); and 37 sites in 21 files outside the sweep's reach:
+ghc-api programs that need `-package ghc` (`load LoadAllTargets`,
+`execStmt`, `runDecls`, a plugin loader), `.hsc` files (IOManager, T23697),
+programs a Makefile `pre_cmd` builds (ffi023, hs_try_putmvar002 and 003),
+rts and linker tests, nofib's k-nucleotide and the Eval monad's `rpar` and
+`rseq` in EvalTest, which took `_ <- e` through the same tools, `void` where
+the file already used it and `mapM_` for ffi023's inner `mapM`, with the
+imports repaired from a typecheck of each file (`-package ghc`, hsc2hs first
+for a `.hsc`). hTell001 reads its own source, so any edit moves the
+positions its stdout prints (accepted), and T19926's stderr gained the
+trustworthy-safe warning of the previous commit, whose compiler had not been
+built before this round (accepted). The tier runs then found what
+`typecheck.rb` cannot typecheck: QuickCheck's Test.hs under its CPP (the
+`tryEvaluateIO` of a failed callback, in all four copies, each after its own
+version's style) entropy's nix-only EntropyNix.hs (an `evaluate` for
+effect), the megaparsec sites of hledger's Hledger.Cli.Version and
+Hledger.Cli.Commands (a component the scan could not typecheck at all:
+`typecheck.rb` trips on Version.hs's `.` before any site; one module per
+round, since cabal stops at the first failing module, so `check.rb --tier 2
+--only hledger` is the loop) and then hledger-ui's ErrorScreen behind it
+(eight megaparsec sites in two rounds, `void`, its package's style), and the
+test suite of tls (HandshakeSpec's `takeMVar` and `join $ takeMVar`), fixed
+by text with the same tools, one package per round since a failing
+dependency blocks the rest; and indexed-profunctors's configure-step race.
+
 The `-fwarn-⟨wflag⟩` and `-fno-warn-⟨wflag⟩` spellings, `-Wnot` and twelve
 deprecated warning names are gone (2026-12-13, `DELETED-WARNINGS.md`): a
 flag is spelt `-W`, `-Wno-`, `-Werror=`, `-Wwarn=` or `-Wno-error=` only,

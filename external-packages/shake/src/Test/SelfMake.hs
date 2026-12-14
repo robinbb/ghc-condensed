@@ -7,7 +7,7 @@ import Control.Monad ((>>=), (>>))
 import Data.Tuple (snd)
 import Data.Function (($), (.))
 import Data.Functor ((<$>))
-import Control.Monad ((=<<))
+import Control.Monad (void, (=<<))
 import Control.Applicative (Applicative(pure))
 import Data.String (String)
 import System.IO (readFile)
@@ -42,7 +42,7 @@ main = testBuild (notCI . defaultTest) $ do
     let ghc args = do
             trackAllow ["**/package.cache", "**/.ghc.environment.*"]
             -- since ghc-pkg includes the ghc package, it changes if the version does
-            ghcPkg $ GhcPkg ()
+            void $ ghcPkg $ GhcPkg ()
             flags <- ghcFlags $ GhcFlags ()
             cmd "ghc" flags args
 

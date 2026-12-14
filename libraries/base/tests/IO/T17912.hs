@@ -39,11 +39,11 @@ main = do
               ThreadDied     -> return ()
               _              -> threadDelay 100 >> waitUntilBlocked
       waitUntilBlocked
-      forkIO $ killThread opener
-      forkIO $ do
-        threadDelay (10^6)
-        putStrLn "timeout!"
-        putMVar passed False
+      _ <- forkIO $ killThread opener
+      _ <- forkIO $ do
+             threadDelay (10^6)
+             putStrLn "timeout!"
+             putMVar passed False
       res <- readMVar passed
       case res of
         True -> exitSuccess

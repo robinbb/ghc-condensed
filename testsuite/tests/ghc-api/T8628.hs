@@ -27,11 +27,11 @@ main
 
           setContext [ IIDecl (simpleImportDecl pRELUDE_NAME)
                      , IIDecl (simpleImportDecl (mkModuleNameFS (fsLit "System.IO")))]
-          runDecls "data X = Y ()"
-          execStmt "print True" execOptions
-          MC.try $ execStmt "print (Y ())" execOptions :: GhcMonad m => m (Either SomeException ExecResult)
-          runDecls "data X = Y () deriving Show"
+          _ <- runDecls "data X = Y ()"
+          _ <- execStmt "print True" execOptions
+          _ <- MC.try $ execStmt "print (Y ())" execOptions :: GhcMonad m => m (Either SomeException ExecResult)
+          _ <- runDecls "data X = Y () deriving Show"
           _ <- dynCompileExpr "'x'"
-          execStmt "print (Y ())" execOptions
+          _ <- execStmt "print (Y ())" execOptions
           execStmt "System.IO.hFlush System.IO.stdout" execOptions
         print "done"

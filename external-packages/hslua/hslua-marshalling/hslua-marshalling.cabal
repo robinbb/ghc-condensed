@@ -68,7 +68,7 @@ test-suite test-hslua
   type:                exitcode-stdio-1.0
   main-is:             test-hslua-marshalling.hs
   hs-source-dirs:      test
-  ghc-options:         -threaded -Wno-unused-do-bind
+  ghc-options:         -threaded
   other-modules:       HsLua.MarshallingTests
                      , HsLua.Marshalling.PeekTests
                      , HsLua.Marshalling.PeekersTests

@@ -46,7 +46,7 @@ import Text.Pandoc.Builder
 import Text.Pandoc.Shared (toRomanNumeral, safeRead)
 import Text.Pandoc.TeX (Tok (..), TokType (..))
 import Control.Applicative (optional, (<|>))
-import Control.Monad (guard, mzero, mplus, unless)
+import Control.Monad (void, guard, mzero, mplus, unless)
 import Text.Pandoc.Class.PandocMonad (PandocMonad (..))
 import Text.Pandoc.Translations (translateTerm)
 import Text.Pandoc.Readers.LaTeX.Parsing
@@ -149,11 +149,11 @@ romanNumeralArg :: (PandocMonad m) => LP m Int
 romanNumeralArg = spaces *> (parser <|> inBraces)
   where
     inBraces = do
-      symbol '{'
+      void (symbol '{')
       spaces
       res <- parser
       spaces
-      symbol '}'
+      void (symbol '}')
       return res
     parser = do
       s <- untokenize <$> many1 (satisfyTok isWordTok)
@@ -294,7 +294,7 @@ charCommands = M.fromList
   , ("/", pure mempty) -- italic correction
   , ("\\", linebreak <$ (do inTableCell <- sInTableCell <$> getState
                             guard $ not inTableCell
-                            optional rawopt
+                            void (optional rawopt)
                             spaces))
   , (",", lit "\8198")
   , ("@", pure mempty)

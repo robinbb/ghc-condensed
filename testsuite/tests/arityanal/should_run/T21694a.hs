@@ -1,6 +1,6 @@
 module Main (main) where
 
-import Control.Monad ((>>))
+import Control.Monad ((>>=))
 import Prelude (fromInteger)
 
 import Data.Function (($))
@@ -28,7 +28,7 @@ f b z =
 
 main :: IO Int
 main = do
-    return $! force $! f False (error "Urkh! But expected!")
+    _ <- return $! force $! f False (error "Urkh! But expected!")
     return 0
 
 

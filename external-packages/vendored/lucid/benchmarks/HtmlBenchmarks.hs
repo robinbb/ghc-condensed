@@ -3,7 +3,6 @@
 --
 {-# LANGUAGE ExtendedDefaultRules #-}
 {-# LANGUAGE OverloadedStrings, ExistentialQuantification #-}
-{-# OPTIONS_GHC -Wno-unused-do-bind #-}
 module HtmlBenchmarks where
 
 import Data.String (fromString)

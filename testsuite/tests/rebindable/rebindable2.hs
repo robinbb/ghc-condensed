@@ -54,6 +54,7 @@ module Main where
         (-) _ y = y; -- changed function
 
 
+        test_do :: TM () -> TM (Maybe a) -> TM a;
         test_do f g = do
                 {
                 f;                              -- >>

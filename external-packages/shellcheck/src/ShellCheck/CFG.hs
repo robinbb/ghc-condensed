@@ -396,7 +396,7 @@ subshell id reason p = do
     start <- newNode $ CFEntryPoint $ "Subshell " ++ show id ++ ": " ++ reason
     end <- newNode CFStructuralNode
     middle <- local (\c -> c { cfExitTarget = Just end, cfReturnTarget = Just end}) p
-    linkRanges [nodeToRange start, middle, nodeToRange end]
+    void (linkRanges [nodeToRange start, middle, nodeToRange end])
     newNodeRange $ CFExecuteSubshell reason start end
 
 
@@ -509,7 +509,7 @@ build t = do
             ifthen <- build a
             elsethen <- build b
             end <- newStructuralNode
-            linkRanges [condition, ifthen, end]
+            void (linkRanges [condition, ifthen, end])
             linkRanges [condition, elsethen, end]
 
         TA_Variable id name indices -> do
@@ -539,7 +539,7 @@ build t = do
             right <- build rhs
             end <- newStructuralNode
             -- complete
-            linkRanges [left, right, end]
+            void (linkRanges [left, right, end])
             -- short circuit
             linkRange left end
 
@@ -563,7 +563,7 @@ build t = do
             right <- build rhs
             end <- newStructuralNode
             -- complete
-            linkRanges [left, right, end]
+            void (linkRanges [left, right, end])
             -- short circuit
             linkRange left end
 
@@ -580,8 +580,8 @@ build t = do
             left <- build lhs
             right <- build rhs
             end <- newStructuralNode
-            linkRange left right
-            linkRange right end
+            void (linkRange left right)
+            void (linkRange right end)
             linkRange left end
 
         T_Array _ list -> sequentially list
@@ -594,9 +594,9 @@ build t = do
             pid <- newNodeRange $ CFSetBackgroundPid id
             status <- newNodeRange $ CFSetExitCode id
 
-            linkRange start fork
+            void (linkRange start fork)
             -- Add a join from the fork to warn about variable changes
-            linkRangeAs CFEFalseFlow fork pid
+            void (linkRangeAs CFEFalseFlow fork pid)
             linkRanges [start, pid, status]
 
         T_Backticked id body ->
@@ -632,10 +632,10 @@ build t = do
             let (_, firstCond, _) = NE.head branches
             let (_, _, lastBody) = NE.last branches
 
-            linkRange start token
-            linkRange token firstCond
+            void (linkRange start token)
+            void (linkRange token firstCond)
             mapM_ (uncurry $ linkBranch end) neighbors
-            linkRange lastBody end
+            void (linkRange lastBody end)
 
             unless (any hasCatchAll list) $
                 -- There's no *) branch, so assume we can fall through
@@ -649,19 +649,19 @@ build t = do
                 start <- newStructuralNode
                 conds <- mapM build list
                 end <- newStructuralNode
-                linkRanges (start:conds)
+                void (linkRanges (start:conds))
                 mapM_ (`linkRange` end) conds
                 return $ spanRange start end
 
             buildBranch (typ, cond, body) = do
                 c <- buildCond cond
                 b <- sequentially body
-                linkRange c b
+                void (linkRange c b)
                 return (typ, c, b)
 
             linkBranch end (typ, cond, body) (_, nextCond, nextBody) = do
                 -- Failure case
-                linkRange cond nextCond
+                void (linkRange cond nextCond)
                 -- After body
                 case typ of
                     CaseBreak -> linkRange body end
@@ -695,10 +695,10 @@ build t = do
             child <- subshell id "coproc" $ build t
             end <- newNodeRange $ CFSetExitCode id
 
-            linkRange start parent
-            linkRange start child
-            linkRange parent end
-            linkRangeAs CFEFalseFlow child end
+            void (linkRange start parent)
+            void (linkRange start child)
+            void (linkRange parent end)
+            void (linkRangeAs CFEFalseFlow child end)
 
             return $ spanRange start end
         T_CoProcBody _ t -> build t
@@ -724,7 +724,7 @@ build t = do
               then do
                 optionalAssign <- newNodeRange (applySingle $ IdTagged id $ CFWriteVariable reference CFValueString)
                 result <- newStructuralNode
-                linkRange optionalAssign result
+                void (linkRange optionalAssign result)
                 linkRange totalRead result
               else return totalRead
 
@@ -760,10 +760,10 @@ build t = do
             end <- newStructuralNode
 
             -- Forward edges
-            linkRanges [init, cond, body, inc]
-            linkRange cond end
+            void (linkRanges [init, cond, body, inc])
+            void (linkRange cond end)
             -- Backward edge
-            linkRange inc cond
+            void (linkRange inc cond)
             return $ spanRange init end
 
         T_ForIn id name words body -> forInHelper id name words body
@@ -794,15 +794,15 @@ build t = do
             doBranches start ((conds, thens):rest) elses result = do
                 cond <- asCondition $ sequentially conds
                 action <- sequentially thens
-                linkRange start cond
-                linkRange cond action
+                void (linkRange start cond)
+                void (linkRange cond action)
                 doBranches cond rest elses (action:result)
             doBranches start [] elses result = do
                 rest <-
                     if null elses
                     then newNodeRange (CFSetExitCode id)
                     else sequentially elses
-                linkRange start rest
+                void (linkRange start rest)
                 return (rest:result)
 
         T_Include _ t -> build t
@@ -827,8 +827,8 @@ build t = do
             left <- build lhs
             right <- build rhs
             end <- newStructuralNode
-            linkRange left right
-            linkRange right end
+            void (linkRange left right)
+            void (linkRange right end)
             linkRange left end
 
         T_Pipeline _ _ [cmd] -> build cmd
@@ -857,8 +857,8 @@ build t = do
             body <- subshell id (op ++ "() process substitution") $ sequentially cmds
             end <- newStructuralNode
 
-            linkRange start body
-            linkRangeAs CFEFalseFlow body end
+            void (linkRange start body)
+            void (linkRangeAs CFEFalseFlow body end)
             linkRange start end
 
         T_Redirecting _ redirs cmd -> do
@@ -885,8 +885,8 @@ build t = do
             cmd <- build originalCommand
             end <- newStructuralNode
             inline <- withReturn end $ build inlinedSource
-            linkRange cmd inline
-            linkRange inline end
+            void (linkRange cmd inline)
+            void (linkRange inline end)
             return $ spanRange cmd inline
 
         T_Subshell id body -> do
@@ -922,12 +922,12 @@ build t = do
         body <- sequentially body
         exit <- newStructuralNode
         -- Forward edges
-        linkRanges [entry, expansion, assignmentChoice]
+        void (linkRanges [entry, expansion, assignmentChoice])
         mapM_ (\t -> linkRanges [assignmentChoice, t, body]) assignments
-        linkRange body exit
-        linkRange expansion exit
+        void (linkRange body exit)
+        void (linkRange expansion exit)
         -- Backward edge
-        linkRange body assignmentChoice
+        void (linkRange body assignmentChoice)
         return $ spanRange entry exit
 
     whileHelper id cond body = do
@@ -935,8 +935,8 @@ build t = do
         bodyRange <- sequentially body
         end <- newNodeRange (CFSetExitCode id)
 
-        linkRange condRange bodyRange
-        linkRange bodyRange condRange
+        void (linkRange condRange bodyRange)
+        void (linkRange bodyRange condRange)
         linkRange condRange end
 
 

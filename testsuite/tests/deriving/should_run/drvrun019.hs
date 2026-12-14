@@ -6,7 +6,7 @@
 module Main where
 
 import Data.Eq ((==))
-import Control.Monad ((>>))
+import Control.Monad ((>>=), (>>))
 import Prelude (fromInteger)
 
 import Data.Functor (Functor)
@@ -22,6 +22,6 @@ newtype Wrap m a = Wrap { unWrap :: m a }
 
 foo :: Int -> Wrap IO a -> Wrap IO ()
 foo 0 _ = return ()
-foo n a = do { a; foo (n-1) a }
+foo n a = do { _ <- a; foo (n-1) a }
 
 main = do { unWrap (foo 3 (Wrap (putChar 'x'))); putChar '\n' }

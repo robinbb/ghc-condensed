@@ -31,7 +31,7 @@ main = do
                                          , targetAllowObjCode = True
                                          , targetUnitId = homeUnitId_ dflags
                                          , targetContents = Nothing}
-                        load LoadAllTargets
+                        _ <- load LoadAllTargets
                         modSum <- getModSummary m
                         p <- parseModule modSum
                         t <- typecheckModule StartAndKeepRunningTcMPlugins p

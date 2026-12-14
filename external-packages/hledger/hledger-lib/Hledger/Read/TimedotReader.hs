@@ -160,7 +160,7 @@ dayp = label "timedot day entry" $ do
 datelinep :: JournalParser m (Day,Text,Text,[Tag])
 datelinep = do
   dp "datelinep"
-  lift $ optional orgheadingprefixp
+  void $ lift $ optional orgheadingprefixp
   date <- datep
   desc <- T.strip <$> lift descriptionp
   (comment, tags) <- lift transactioncommentp
@@ -190,7 +190,7 @@ timedotentryp :: JournalParser m [Posting]
 timedotentryp = do
   dp "timedotentryp"
   notFollowedBy datelinep
-  lift $ optional $ choice [orgheadingprefixp, skipNonNewlineSpaces1]
+  void $ lift $ optional $ choice [orgheadingprefixp, skipNonNewlineSpaces1]
   a <- modifiedaccountnamep False
   lift skipNonNewlineSpaces
   taggedhours <- lift durationsp
@@ -271,7 +271,7 @@ timeUnits =
 dotquantityp :: TextParser m Hours
 dotquantityp = do
   -- dp "dotquantityp"
-  char '.'
+  void (char '.')
   dots <- many (oneOf ['.', ' ']) <&> filter (not . isSpace)
   return $ fromIntegral (1 + length dots) / 4
 

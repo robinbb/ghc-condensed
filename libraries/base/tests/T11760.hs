@@ -45,16 +45,16 @@ main = do
     s1 <- newIORef (map pred (1 : res))
     m0 <- newMVar ()
     m1 <- newMVar ()
-    forkIO $ do
-        putMVar m0 ()
-        readIORef s0 >>= evaluate . foldl' (+) 0
-        putMVar m0 ()
-    forkIO $ do
-        putMVar m1 ()
-        readIORef s1 >>= evaluate . foldl' (+) 0
-        putMVar m1 ()
+    _ <- forkIO $ do
+             putMVar m0 ()
+             _ <- readIORef s0 >>= evaluate . foldl' (+) 0
+             putMVar m0 ()
+    _ <- forkIO $ do
+             putMVar m1 ()
+             _ <- readIORef s1 >>= evaluate . foldl' (+) 0
+             putMVar m1 ()
     threadDelay 10000
-    replicateM 3 $ takeMVar m0 >> takeMVar m1
+    replicateM_ 3 $ takeMVar m0 >> takeMVar m1
     v0 <- (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) <$> readIORef s0
     v1 <- (maybe (error "tail: empty list") NE.tail . NE.nonEmpty) <$> readIORef s1
     print (v0 == v1)

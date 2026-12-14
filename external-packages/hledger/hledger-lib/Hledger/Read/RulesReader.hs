@@ -298,7 +298,7 @@ runCommandAsFilter rulesfile cmd input = do
   withCreateProcess process $ \mhin mhout mherr phandle -> do
     case (mhin, mhout, mherr) of
       (Just hin, Just hout, Just herr) -> do
-        forkIO $ T.hPutStr hin input >> hClose hin
+        void $ forkIO $ T.hPutStr hin input >> hClose hin
         out <- T.hGetContents hout
         err <- hGetContents' herr
         exitCode <- waitForProcess phandle
@@ -782,13 +782,13 @@ directivevalp = T.pack <$> anySingle `manyTill` lift eolof
 fieldnamelistp :: CsvRulesParser [CsvFieldName]
 fieldnamelistp = (do
   lift $ dbgparse 8 "trying fieldnamelist"
-  string "fields"
-  optional $ char ':'
+  void (string "fields")
+  void $ optional $ char ':'
   lift skipNonNewlineSpaces1
   let separator = lift skipNonNewlineSpaces >> char ',' >> lift skipNonNewlineSpaces
   f <- fromMaybe "" <$> optional fieldnamep
   fs <- some $ (separator >> fromMaybe "" <$> optional fieldnamep)
-  lift restofline
+  void (lift restofline)
   return . map T.toLower $ f:fs
   ) <?> "field name list"
 
@@ -866,8 +866,8 @@ conditionalblockp = do
   lift $ dbgparse 8 "trying conditionalblockp"
   -- "if\nMATCHER" or "if    \nMATCHER" or "if MATCHER"
   start <- getOffset
-  string "if" >> ( (newline >> return Nothing)
-                  <|> (lift skipNonNewlineSpaces1 >> optional newline))
+  void $ string "if" >> ( (newline >> return Nothing)
+                         <|> (lift skipNonNewlineSpaces1 >> optional newline))
   ms <- some matcherp
   as <- catMaybes <$>
     many (lift skipNonNewlineSpaces1 >>
@@ -887,10 +887,10 @@ conditionaltablep :: CsvRulesParser [ConditionalBlock]
 conditionaltablep = do
   lift $ dbgparse 8 "trying conditionaltablep"
   start <- getOffset
-  string "if"
+  void (string "if")
   sep <- lift $ satisfy (\c -> not (isAlphaNum c || isSpace c))
   fields <- journalfieldnamep `sepBy1` (char sep)
-  newline
+  void newline
   body <- catMaybes <$> (flip manyTill (lift eolof) $
           choice [ commentlinep >> return Nothing
                  , fmap Just $ bodylinep sep fields
@@ -968,7 +968,7 @@ matcherprefixp = do
 csvfieldreferencep :: CsvRulesParser CsvFieldReference
 csvfieldreferencep = do
   lift $ dbgparse 8 "trying csvfieldreferencep"
-  char '%'
+  void (char '%')
   T.cons '%' . textQuoteIfNeeded <$> fieldnamep
     -- XXX this parses any generic field name, which may not actually be a valid CSV field name [#2289]
 

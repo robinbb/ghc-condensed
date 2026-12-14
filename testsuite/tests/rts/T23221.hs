@@ -41,13 +41,13 @@ loop f lower_bound upper_bound n = do
   traceMarkerIO "Allocated_all"
   performGC
   let !ba' = take (n `div` 4) ba
-  evaluate (length ba')
+  _ <- evaluate (length ba')
   traceMarkerIO "GC_4"
   performGC
-  evaluate (length (reverse ba'))
+  _ <- evaluate (length (reverse ba'))
   replicateM_ 20 performGC
   total_mem <- checkStats lower_bound upper_bound (n `div` 4)
-  evaluate (length (reverse ba'))
+  _ <- evaluate (length (reverse ba'))
   return total_mem
 
 checkStats :: HasCallStack => Double -> Double -> Int -> IO ()

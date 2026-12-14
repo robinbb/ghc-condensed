@@ -10,7 +10,7 @@ import Prelude (fromInteger)
 
 import Data.Tuple (fst, snd)
 import Data.Function (($), (.))
-import Control.Monad (mapM_)
+import Control.Monad (void, mapM_)
 import Control.Applicative (Applicative(pure))
 import Data.Int (Int)
 import System.IO (IO)
@@ -70,5 +70,5 @@ allocate :: Cleanup -> IO a -> (a -> IO ()) -> IO a
 allocate cleanup acquire release =
     mask_ $ do
         v <- acquire
-        register cleanup $ release v
+        void $ register cleanup $ release v
         pure v

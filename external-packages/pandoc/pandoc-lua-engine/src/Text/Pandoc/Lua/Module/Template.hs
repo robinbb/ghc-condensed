@@ -11,7 +11,7 @@ module Text.Pandoc.Lua.Module.Template
   ( documentedModule
   ) where
 
-import Control.Monad ((>>=), (>>))
+import Control.Monad (void, (>>=), (>>))
 import Data.String (fromString)
 import Prelude (fromInteger)
 
@@ -88,7 +88,7 @@ functions =
   , defun "default"
      ### (\mformat -> unPandocLua $ do
            let getFORMAT = liftPandocLua $ do
-                 getglobal "FORMAT"
+                 void (getglobal "FORMAT")
                  forcePeek $ peekText top `lastly` pop 1
            format <- maybe getFORMAT pure mformat
            getDefaultTemplate format)

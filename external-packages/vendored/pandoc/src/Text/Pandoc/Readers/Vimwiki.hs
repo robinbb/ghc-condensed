@@ -58,7 +58,7 @@ import Data.Bool (Bool(False, True), not, otherwise, (&&))
 import Data.Char (Char)
 import Data.Function (($), (.))
 import Data.Functor (Functor((<$)), (<$>))
-import Control.Monad (Monad(return))
+import Control.Monad (void, Monad(return))
 import Control.Applicative (Applicative((*>), (<*), (<*>)))
 import Data.Eq (Eq((/=)))
 import Data.Ord (Ord((<), (<=), (>), (>=)))
@@ -81,7 +81,7 @@ import Text.Pandoc.Definition (Attr, Block (BulletList, OrderedList),
                                ListNumberStyle (..), Pandoc (..),
                                nullMeta)
 import Text.Pandoc.Options (ReaderOptions)
-import Text.Pandoc.Parsing (ParserState, ParsecT, blanklines, emailAddress,
+import Text.Pandoc.Parsing (skipMany, ParserState, ParsecT, blanklines, emailAddress,
                             many1Till, orderedListMarker, readWithM,
                             registerHeader, spaceChar, stateMeta,
                             stateOptions, uri, manyTillChar, textStr,
@@ -186,7 +186,7 @@ header :: PandocMonad m => VwParser m Blocks
 header = try $ do
   sp <- many spaceChar
   eqs <- many1 (char '=')
-  spaceChar
+  void spaceChar
   let lev = length eqs
   guard $ lev <= 6
   contents <- trimInlines . mconcat <$> manyTill inline (try $ spaceChar
@@ -207,12 +207,12 @@ hrule = try $ B.horizontalRule <$ (string "----" >> many (char '-') >> newline)
 
 comment :: PandocMonad m => VwParser m ()
 comment = try $ do
-  many spaceChar >> string "%%" >> many (noneOf "\n")
+  void (many spaceChar >> string "%%" >> many (noneOf "\n"))
   return ()
 
 blockQuote :: PandocMonad m => VwParser m Blocks
 blockQuote = try $ do
-  string "    "
+  void (string "    ")
   contents <- trimInlines . mconcat <$> many1 inlineBQ
   if all (==Space) (toList contents)
      then return mempty
@@ -271,9 +271,9 @@ hasDefMarkerM = manyTillChar (noneOf "\n") (try defMarkerM)
 
 preformatted :: PandocMonad m => VwParser m Blocks
 preformatted = try $ do
-  many spaceChar >> string "{{{"
+  void (many spaceChar >> string "{{{")
   attrText <- takeWhileP (/= '\n')
-  lookAhead newline
+  void (lookAhead newline)
   contents <- manyTillChar anyChar (try (char '\n' >> many spaceChar >> string "}}}"
     >> many spaceChar >> newline))
   if (contents /= "") && (T.head contents == '\n')
@@ -304,9 +304,9 @@ nameValue s =
 
 displayMath :: PandocMonad m => VwParser m Blocks
 displayMath = try $ do
-  many spaceChar >> string "{{$"
+  void (many spaceChar >> string "{{$")
   mathTag <- option "" mathTagParser
-  many space
+  skipMany space
   contents <- manyTillChar anyChar (try (char '\n' >> many spaceChar >> string "}}$"
     >> many spaceChar >> newline))
   let contentsWithTags
@@ -344,7 +344,7 @@ mixedList' prevInd = do
   if curInd < prevInd
      then return ([], curInd)
      else do
-          listStart
+          void listStart
           curLine <- listItemContent
           let listBuilder =
                 if builder == "ul" then B.bulletList else B.orderedList
@@ -366,7 +366,7 @@ mixedList' prevInd = do
 plainInlineML' :: PandocMonad m => Inlines -> VwParser m Blocks
 plainInlineML' w = do
   xs <- many inlineML
-  newline
+  void newline
   return $ B.plain $ trimInlines $ mconcat $ w:xs
 
 plainInlineML :: PandocMonad m => VwParser m Blocks
@@ -419,7 +419,7 @@ listStart :: PandocMonad m => VwParser m (Int, Text)
 listStart = try $ do
   s <- many spaceChar
   listType <- bulletListMarkers <|> orderedListMarkers
-  spaceChar
+  void spaceChar
   return (length s, listType)
 
 bulletListMarkers :: PandocMonad m => VwParser m Text
@@ -444,7 +444,7 @@ table = try $ do
 table1 :: PandocMonad m => VwParser m ([Blocks], [[Blocks]])
 table1 = try $ do
   th <- tableRow
-  many1 tableHeaderSeparator
+  skipMany1 tableHeaderSeparator
   trs <- many tableRow
   return (th, trs)
 
@@ -456,13 +456,13 @@ table2 = try $ do
 
 tableHeaderSeparator :: PandocMonad m => VwParser m ()
 tableHeaderSeparator = try $ do
-  many spaceChar >> char '|' >> many1 (many1 (char '-') >> char '|')
-    >> many spaceChar >> newline
+  void $ many spaceChar >> char '|' >> many1 (many1 (char '-') >> char '|')
+           >> many spaceChar >> newline
   return ()
 
 tableRow :: PandocMonad m => VwParser m [Blocks]
 tableRow = try $ do
-  many spaceChar >> char '|'
+  void (many spaceChar >> char '|')
   s <- lookAhead $ manyTill anyChar (try (char '|' >> many spaceChar
     >> newline))
   guard $ not $ "||" `isInfixOf` ("|" ++ s ++ "|")
@@ -478,7 +478,7 @@ placeholder = try $
 
 ph :: PandocMonad m => Text -> VwParser m ()
 ph s = try $ do
-  many spaceChar >> textStr (T.cons '%' s) >> spaceChar
+  void (many spaceChar >> textStr (T.cons '%' s) >> spaceChar)
   contents <- trimInlines . mconcat <$> manyTill inline (lookAhead newline)
     --use lookAhead because of placeholder in the whitespace parser
   let meta' = B.setMeta s contents nullMeta
@@ -551,7 +551,7 @@ bareURL = try $ do
 
 strong :: PandocMonad m => VwParser m Inlines
 strong = try $ do
-  char '*'
+  void (char '*')
   notFollowedBy (oneOf spaceChars)
   contents <- mconcat <$> many1Till inline'
                            (try (char '*' *> notFollowedBy alphaNum))
@@ -563,7 +563,7 @@ makeId i = stringifyInlines i
 
 emph :: PandocMonad m => VwParser m Inlines
 emph = try $ do
-  char '_'
+  void (char '_')
   notFollowedBy (oneOf spaceChars)
   contents <- mconcat <$> many1Till inline'
                            (try (char '_' *> notFollowedBy alphaNum))
@@ -572,13 +572,13 @@ emph = try $ do
 
 strikeout :: PandocMonad m => VwParser m Inlines
 strikeout = try $ do
-  string "~~"
+  void (string "~~")
   contents <- mconcat <$>many1Till inline' (string "~~")
   return $ B.strikeout contents
 
 code :: PandocMonad m => VwParser m Inlines
 code = try $ do
-  char '`'
+  void (char '`')
   contents <- many1TillChar (noneOf "\n") (char '`')
   return $ B.code contents
 
@@ -593,7 +593,7 @@ subscript = try $
 
 link :: PandocMonad m => VwParser m Inlines
 link = try $ do
-  string "[["
+  void (string "[[")
   contents <- lookAhead $ manyTillChar anyChar (string "]]")
   if T.any (== '|') contents
                   then do
@@ -601,7 +601,7 @@ link = try $ do
                     lab <- mconcat <$> manyTill inline (string "]]")
                     return $ B.linkWith (attr url) (procLink url) "" lab
                   else do
-                    manyTill anyChar (string "]]")
+                    void (manyTill anyChar (string "]]"))
 -- not using try here because [[hell]o]] is not rendered as a link in vimwiki
                     return $ B.linkWith (attr contents) (procLink contents) "" (B.str contents)
   where
@@ -610,7 +610,7 @@ link = try $ do
 
 image :: PandocMonad m => VwParser m Inlines
 image = try $ do
-  string "{{"
+  void (string "{{")
   contentText <- lookAhead $ manyTill (noneOf "\n") (try $ string "}}")
   images $ length $ filter (== '|') contentText
 
@@ -632,7 +632,7 @@ images k
            imgurl <- manyTillChar anyChar (char '|')
            alt <- mconcat <$> manyTill inline (char '|')
            attrText <- manyTillChar anyChar (char '|')
-           manyTill anyChar (try $ string "}}")
+           void (manyTill anyChar (try $ string "}}"))
            return $ B.imageWith (makeAttr attrText) (procImgurl imgurl) "" alt
 
 procLink' :: Text -> Text
@@ -659,7 +659,7 @@ inlineMath = try $
 
 tag :: PandocMonad m => VwParser m Inlines
 tag = try $ do
-  char ':'
+  void (char ':')
   s <- manyTillChar (noneOf spaceChars) (try (char ':' >> lookAhead space))
   guard $ not $ "::" `T.isInfixOf` (":" <> s <> ":")
   case splitTextBy (==':') s of
@@ -668,7 +668,7 @@ tag = try $ do
 
 todoMark :: PandocMonad m => VwParser m Inlines
 todoMark = try $ do
-  string "TODO:"
+  void (string "TODO:")
   return $ B.spanWith ("", ["todo"], []) (B.str "TODO:")
 
 -- helper functions and parsers
@@ -707,5 +707,5 @@ mathTagParser :: PandocMonad m => VwParser m Text
 mathTagParser = do
   s <- try $ lookAhead (char '%' >> manyTillChar (noneOf spaceChars)
     (try $ char '%' >> many (noneOf $ '%':spaceChars) >> space))
-  char '%' >> textStr s >> char '%'
+  void (char '%' >> textStr s >> char '%')
   return $ mathTagLaTeX s

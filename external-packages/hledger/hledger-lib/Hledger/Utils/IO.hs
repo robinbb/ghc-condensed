@@ -519,7 +519,7 @@ textToHandle t = do
   hSetEncoding r utf8
   hSetEncoding w utf8
   -- use a separate thread so that we don't deadlock if we can't write all of the text at once
-  forkIO $ T.hPutStr w t >> hClose w
+  void $ forkIO $ T.hPutStr w t >> hClose w
   return r
 
 -- | Like embedFile, but takes a path relative to the package directory.

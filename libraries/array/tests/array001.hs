@@ -25,7 +25,7 @@ main = do
   -- Read in almost all of the array
   h_in <- openBinaryFile "array001.data" ReadMode
   wrote_size <- hFileSize h_in
-  hGetArray h_in the_array 10
+  _ <- hGetArray h_in the_array 10
   hClose h_in
 
   

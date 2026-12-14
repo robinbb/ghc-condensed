@@ -1536,6 +1536,7 @@ data BoolExpr
 
 -- ToDo: smart constructors which simplify the boolean expression.
 
+cmmIfThenElse :: CmmParse BoolExpr -> CmmParse () -> CmmParse () -> Maybe Bool -> CmmParse ()
 cmmIfThenElse cond then_part else_part likely = do
      then_id <- newBlockId
      join_id <- newBlockId

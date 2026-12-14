@@ -1,6 +1,6 @@
 module Main where
 
-import Control.Monad ((>>))
+import Control.Monad ((>>=), (>>))
 import Prelude (fromInteger)
 
 import Data.Function (($))
@@ -15,6 +15,6 @@ main = do
   print "before SPP.forkProcess"
   hFlush stdout
   threadDelay (2*1000*1000)
-  SPP.forkProcess $ pure ()
+  _ <- SPP.forkProcess $ pure ()
   threadDelay (2*1000*1000)
   print "after SPP.forkProcess"

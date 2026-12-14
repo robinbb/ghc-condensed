@@ -36,7 +36,7 @@ import Text.Show (Show(show))
 import Prelude (Num((+)))
 
 import Control.Arrow ((***), first)
-import Control.Monad (guard, mplus)
+import Control.Monad (void, guard, mplus)
 import Data.List (intersperse)
 import Data.Maybe (mapMaybe)
 import Data.Text (Text)
@@ -61,7 +61,7 @@ documentTree :: PandocMonad m
              -> OrgParser m (F Inlines)
              -> OrgParser m (F Headline)
 documentTree blocks inline = do
-  many commentLine
+  void (many commentLine)
   properties <- option mempty propertiesDrawer
   initialBlocks <- blocks
   headlines <- sequence <$> manyTill (headline blocks inline 1) eof
@@ -158,12 +158,12 @@ headline blocks inline lvl = try $ do
    endOfTitle = try $ do
      skipSpaces
      tags <- option [] (headerTags <* skipSpaces)
-     newline
+     void newline
      return tags
 
    headerTags :: Monad m => OrgParser m [Tag]
    headerTags = try $ do
-     char ':'
+     void (char ':')
      endBy1 (toTag <$> orgTagWord) (char ':')
 
    manyThen :: Monad m

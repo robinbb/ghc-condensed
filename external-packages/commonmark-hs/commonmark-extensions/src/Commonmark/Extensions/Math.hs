@@ -54,7 +54,7 @@ instance (HasMath i, Monoid i) => HasMath (WithSourceMap i) where
 
 parseMath :: (Monad m, HasMath a) => InlineParser m a
 parseMath = try $ do
-  symbol '$'
+  _ <- symbol '$'
   display <- (True <$ symbol '$') <|> (False <$ notFollowedBy whitespace)
   contents <- try $ untokenize <$> pDollarsMath display 0
   let isWs c = c == ' ' || c == '\t' || c == '\r' || c == '\n'

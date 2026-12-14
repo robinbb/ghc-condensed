@@ -1,7 +1,7 @@
 module Main where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad (fail, (>>=))
 import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just, Nothing))
@@ -13,6 +13,6 @@ import Control.Concurrent
 main = do
     m <- newMVar (0 :: Int)
     Just 0 <- tryReadMVar m
-    takeMVar m
+    _ <- takeMVar m
     Nothing <- tryReadMVar m
     return ()

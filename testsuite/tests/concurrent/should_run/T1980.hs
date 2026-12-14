@@ -1,5 +1,5 @@
 import Data.Eq ((==))
-import Control.Monad ((>>), (>>=))
+import Control.Monad ((>>=))
 import Prelude (fromInteger)
 import Data.Function (($))
 import Control.Monad (Monad(return))
@@ -9,7 +9,7 @@ import Control.Concurrent
 
 main = do
   thr <- myThreadId
-  evaluate $ increase_stack 1000
+  _ <- evaluate $ increase_stack 1000
   throwTo thr ThreadKilled
         `Control.Exception.catch` (\e -> case e of
                          ThreadKilled -> return ()

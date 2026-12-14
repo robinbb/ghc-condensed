@@ -148,7 +148,7 @@ romanNumeral upperCase = do
     let hundred     = rchar 'C'
     let fivehundred = rchar 'D'
     let thousand    = rchar 'M'
-    lookAhead $ choice [one, five, ten, fifty, hundred, fivehundred, thousand]
+    _ <- lookAhead $ choice [one, five, ten, fifty, hundred, fivehundred, thousand]
     thousands <- ((1000 *) . length) <$> many thousand
     ninehundreds <- option 0 $ try $ hundred >> thousand >> return 900
     fivehundreds <- option 0 $ 500 <$ fivehundred

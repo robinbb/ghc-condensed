@@ -9,7 +9,6 @@
 
 module EvalTest where
 
-import Control.Monad ((>>))
 import Prelude (fromInteger)
 
 import Data.Bool (otherwise)
@@ -56,8 +55,8 @@ parListTreeLike min max fn
  | max - min <= threshold = ASing (fn max)
  | otherwise  =
       runEval $ do
-        rpar rght
-        rseq left
+        _ <- rpar rght
+        _ <- rseq left
         return (left `append` rght)
     where
       mid  = min + ((max - min) `quot` 2)

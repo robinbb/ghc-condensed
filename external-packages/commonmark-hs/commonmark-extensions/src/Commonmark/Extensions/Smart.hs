@@ -5,7 +5,7 @@ module Commonmark.Extensions.Smart
   , smartPunctuationSpec )
 where
 
-import Control.Monad ((>>=), (>>))
+import Control.Monad ((>>=))
 import Data.String (fromString)
 import Prelude (fromInteger)
 
@@ -57,12 +57,12 @@ doubleQuotedSpec = FormattingSpec '"' False False (Just doubleQuoted) Nothing 'â
 
 pEllipses :: (Monad m, IsInline a) => InlineParser m a
 pEllipses = try $ do
-  count 3 (symbol '.')
+  _ <- count 3 (symbol '.')
   return $! str "â€¦"
 
 pDash :: (Monad m, IsInline a) => InlineParser m a
 pDash = try $ do
-  symbol '-'
+  _ <- symbol '-'
   numhyphens <- (+1) . length <$> many1 (symbol '-')
   let (emcount, encount) =
         case numhyphens of

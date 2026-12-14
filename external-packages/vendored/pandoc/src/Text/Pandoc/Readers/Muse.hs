@@ -128,7 +128,7 @@ updateLastSpacePos = getPosition >>= \pos ->
 -- | Parse Muse document
 parseMuse :: PandocMonad m => MuseParser m Pandoc
 parseMuse = do
-  many directive
+  skipMany directive
   blocks <- (:) <$> parseBlocks <*> many parseSection
   eof
   st <- getState
@@ -309,7 +309,7 @@ listItemContentsUntil col pre end = p
       return (f B.<> r, e)
     continuation = try $ do blank <- optionMaybe blankline
                             skipMany blankline
-                            indentWith col
+                            void (indentWith col)
                             local (\s -> s { museInPara = museInPara s && isNothing blank }) p
 
 parseBlock :: PandocMonad m => MuseParser m (F Blocks)
@@ -559,7 +559,7 @@ bulletListItemsUntil :: PandocMonad m
                      -> MuseParser m a -- ^ Terminator parser
                      -> MuseParser m ([F Blocks], a)
 bulletListItemsUntil indent end = try $ do
-  char '-'
+  void (char '-')
   void spaceChar <|> lookAhead eol
   (x, (xs, e)) <- allowPara $ listItemContentsUntil (indent + 2) (try (optional blankline *> indentWith indent *> bulletListItemsUntil indent end)) (([],) <$> end)
   return (x:xs, e)
@@ -608,7 +608,7 @@ orderedListUntil end = try $ do
   indent <- getIndent
   guard $ indent /= 0
   (style, start) <- decimal <|> lowerRoman <|> upperRoman <|> lowerAlpha <|> upperAlpha
-  char '.'
+  void (char '.')
   first (fmap (B.orderedListWith (start, style, Period)) . sequence)
     <$> orderedListItemsUntil indent style end
 
@@ -711,7 +711,7 @@ museGridTableRow :: PandocMonad m
 museGridTableRow indent indices = try $ do
   lns <- many1 $ try (indentWith indent *> museGridTableRawLine indices)
   let cols = map (T.unlines . map trimr) $ transpose lns
-  indentWith indent *> museGridTableHeader
+  void (indentWith indent *> museGridTableHeader)
   sequence <$> mapM (parseFromString' parseBlocks) cols
 
 museGridTableRawLine :: PandocMonad m
@@ -998,18 +998,18 @@ link :: PandocMonad m => Text -> MuseParser m (F Inlines)
 link prefix = try $ do
   inLink <- asks museInLink
   guard $ not inLink
-  textStr $ "[[" <> prefix
+  void $ textStr $ "[[" <> prefix
   url <- manyTillChar anyChar $ char ']'
   content <- option (pure $ B.str url) (local (\s -> s { museInLink = True }) linkContent)
-  char ']'
+  void (char ']')
   return $ B.link url "" <$> content
 
 image :: PandocMonad m => MuseParser m (F Inlines)
 image = try $ do
-  string "[["
+  void (string "[[")
   (url, (ext, width, align)) <- manyUntilChar (noneOf "]") (imageExtensionAndOptions <* char ']')
   content <- option mempty linkContent
-  char ']'
+  void (char ']')
   let widthAttr = case align of
                     Just 'f' -> [("width", fromMaybe "100" width <> "%"), ("height", "75%")]
                     _ -> maybeToList (("width",) . (<> "%") <$> width)

@@ -2,7 +2,7 @@
 
 module General.FileLock(usingLockFile) where
 
-import Control.Monad ((>>=), (>>))
+import Control.Monad (void, (>>=), (>>))
 import Prelude (fromInteger)
 
 import Data.List ((++))
@@ -66,7 +66,7 @@ usingLockFile b file = do
 
 usingLockFile cleanup file = do
     createDirectoryRecursive $ takeDirectory file
-    tryIO $ writeFile file ""
+    void $ tryIO $ writeFile file ""
 
     fd <- allocate cleanup (openSimpleFd file ReadWrite) closeFd
     let lock = (WriteLock, AbsoluteSeek, 0, 0)

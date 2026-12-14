@@ -62,8 +62,8 @@ main = do
 
   !before <- getAvgCpuUsage
 
-  registerFd eventMgr callback fd evtRead OneShot
-  registerFd eventMgr callback fd evtWrite OneShot
+  void (registerFd eventMgr callback fd evtRead OneShot)
+  void (registerFd eventMgr callback fd evtWrite OneShot)
 
   -- use this to test that this test works
   --forkIO $ forever $ do

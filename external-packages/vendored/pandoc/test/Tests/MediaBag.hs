@@ -8,7 +8,7 @@ import Data.List (notElem)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (not, (&&))
 import Data.Function (($))
-import Data.Functor ((<$>))
+import Data.Functor (void, (<$>))
 import Data.Eq (Eq((/=)))
 import Data.Monoid (Monoid(mempty))
 
@@ -71,9 +71,9 @@ tests = [
                   -- the data: scheme is case-insensitive
                   B.para (B.image "DATA:image/gif;base64,dXBwZXJjYXNlIGRhdGEgdXJpIHRlc3QK" "" mempty)
         let fooDir = absTmpdir </> "foo"
-        runIOorExplode $ do
-          fillMediaBag d
-          extractMedia fooDir d
+        void $ runIOorExplode $ do
+                 void (fillMediaBag d)
+                 extractMedia fooDir d
         exists1 <- doesFileExist (fooDir </> "lalune.jpg")
         assertBool "file in directory is not extracted with original name" exists1
         exists2 <- doesFileExist (fooDir </> "f9d88c3dbe18f6a7f5670e994a947d51216cdf0e.jpg")
@@ -91,9 +91,9 @@ tests = [
         let e = B.doc $
                   B.para (B.image "data:image/png;base64,cHJpbnQgInB3bmVkIgo=;.lua+%252f%252e%252e%252f%252e%252e%252fb%252elua" "" mempty)
         let barDir = absTmpdir </> "bar"
-        runIOorExplode $ do
-          fillMediaBag e
-          extractMedia barDir e
+        void $ runIOorExplode $ do
+                 void (fillMediaBag e)
+                 extractMedia barDir e
         exists6 <- doesFileExist (barDir </> "772ceca21a2751863ec46cb23db0e7fc35b9cff8.png")
         exists7 <- doesFileExist (absTmpdir </> "b.lua")
         assertBool "data uri with double-encoded malicious payload gets written outside of destination dir"

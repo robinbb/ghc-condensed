@@ -15,9 +15,9 @@ main = do
     ref <- newIORef (42 :: Int)
     dones <- replicateM nThreads $ do
         done <- newEmptyMVar
-        forkIO $ do
-           replicateM_ nIncrs $ atomicModifyIORef' ref $ \old -> (old + 1, ())
-           putMVar done ()
+        _ <- forkIO $ do
+                replicateM_ nIncrs $ atomicModifyIORef' ref $ \old -> (old + 1, ())
+                putMVar done ()
         putStrLn "."
         return done
 

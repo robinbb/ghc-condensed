@@ -14,7 +14,7 @@ import Control.Concurrent
 
 main = do
     m <- newMVar (0 :: Int)
-    forkIO $ putMVar m 1
+    _ <- forkIO $ putMVar m 1
     yield
     _ <- readMVar m
     _ <- takeMVar m

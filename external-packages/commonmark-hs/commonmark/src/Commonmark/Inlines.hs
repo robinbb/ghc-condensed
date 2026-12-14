@@ -157,7 +157,7 @@ defaultInlineParser =
        return (entity ("&" <> untokenize ent))
      doAutolink = try $ do
        (target, lab) <- pUri <|> pEmail
-       symbol '>'
+       _ <- symbol '>'
        return $ link target "" (str lab)
      doHtml tok = rawInline (Format "html") . untokenize . (tok:) <$>
                   try htmlTag

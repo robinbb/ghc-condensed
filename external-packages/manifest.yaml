@@ -129,6 +129,11 @@ packages:
     sdist: async-2.2.6
   note: no tag for 2.2.6 in https://github.com/simonmar/async.git
   tests: false
+  patched: >-
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 4 such statements in 4 modules discard the result
+    explicitly, 4 under void, the imports adjusted; the cabal, libtests,
+    purescript copies carry the same edit.
 - name: attoparsec
   version: 0.14.4
   tier: 1
@@ -332,6 +337,7 @@ packages:
     Later hunk: this compiler's base has no head, tail, init or last, so
     their uses are written with Data.List.NonEmpty through nonEmpty, the
     error written out, and the -Wno-x-partial flags go with the category.
+    Later hunk: 3 modules lose the -Wno-unused-do-bind pragma.
 - name: boring
   version: 0.2.2.1
   tier: 1
@@ -426,6 +432,10 @@ packages:
     Test/ChasingBottoms/ContinuousFunctions.hs,
     Test/ChasingBottoms/TimeOut.hs join the export lists; the copies under
     projects/*/vendored/ carry the same edit.
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 2 such statements in 2 modules discard the result
+    explicitly, 2 bound to a wildcard (_ <- e), the imports adjusted; the
+    libtests copy carries the same edit.
 
 - name: clock
   version: 0.8.4
@@ -683,6 +693,10 @@ packages:
     Later hunk: an unused pattern variable is an error in this compiler, so
     Extra, Test, TestGen write the pattern variables nothing uses as
     wildcards
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 10 such statements in 4 modules discard the result
+    explicitly, 5 under void, 5 bound to a wildcard (_ <- e), the imports
+    adjusted.
 - name: fgl
   version: 5.8.3.1
   tier: 1
@@ -1219,6 +1233,8 @@ packages:
     -Wincomplete-uni-patterns.
     Later hunk: an unused package is an error in this compiler, so the test-suite 'hpc-test' loses text, which no module of it imports.
     Later hunk: a dodgy export is an error in this compiler, so the private ansi-wl-pprint-1.1.1 copy's Text/PrettyPrint/ANSI/Leijen.hs exports the synonym SimpleDoc without (..)
+    Later hunk: the private parsers-0.12.12 copy's cabal file loses
+    -Wno-unused-do-bind, a flag this compiler lacks.
   note: >-
     in-tree test package, linked by intree.rb; its harness takes the compiler
     and the hpc binary from GHC and HPC
@@ -1282,6 +1298,10 @@ packages:
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks.
     Later hunk: an unused package is an error in this compiler, so src/HsLua.hs imports HsLua.Typing () so that hslua-typing, whose modules the library only re-exports, counts as used
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 9 such statements in 2 modules discard the result
+    explicitly, 9 under void, the imports adjusted; the cabal file loses
+    -Wno-unused-do-bind, a flag this compiler lacks.
 - name: hslua-aeson
   version: 2.3.2
   tier: 1
@@ -1310,6 +1330,8 @@ packages:
     lacks Later hunk: this compiler's base has no head, tail, init or last,
     so their uses are written with Data.List.NonEmpty through nonEmpty, the
     error written out, and the -Wno-x-partial flags go with the category.
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 - name: hslua-core
   version: 2.3.2.1
   tier: 1
@@ -1323,6 +1345,8 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 - name: hslua-marshalling
   version: 2.3.2
   tier: 1
@@ -1336,6 +1360,8 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 - name: hslua-objectorientation
   version: 2.5.0
   tier: 1
@@ -1349,6 +1375,8 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 - name: hslua-packaging
   version: 2.4.1
   tier: 1
@@ -1375,6 +1403,8 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 - name: hspec
   version: 2.11.18
   tier: 1
@@ -1750,6 +1780,10 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 13 such statements in 3 modules discard the result
+    explicitly, 5 under void, 8 bound to a wildcard (_ <- e), the imports
+    adjusted.
 - name: megaparsec
   version: 9.8.3
   tier: 1
@@ -2113,6 +2147,10 @@ packages:
     All, Function, Test and Text write the pattern variables nothing uses
     as wildcards (the cabal copy's Features too); the cabal, libtests and
     purescript copies carry the same edit.
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 4 such statements in 4 modules discard the result
+    explicitly, 2 under void, 2 bound to a wildcard (_ <- e), the imports
+    adjusted; the cabal, libtests, purescript copies carry the same edit.
   reason: test suite test-quickcheck-instances needs hint
 - name: quickcheck-classes-base
   version: 0.6.2.0
@@ -2445,6 +2483,12 @@ packages:
     error in this compiler, so Core/Action.hs's parallel drops its Global{..}
     bind, which used no field, and Rules/File.hs's defaultRuleFile and
     Core/Run.hs's withInit bind their ShakeOptions as opts alone.
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 75 such statements in 30 modules discard the result
+    explicitly, 71 under void, 4 bound to a wildcard (_ <- e), the imports
+    adjusted; the 24 test drivers `test build` take the signature ([String]
+    -> IO ()) -> IO () that testBuild requires, so their build statements,
+    whose result type was only a type variable, need no annotation.
 
 - name: shakespeare
   version: 2.2.0
@@ -2567,6 +2611,10 @@ packages:
     src/ShellCheck/CFGAnalysis.hs, src/ShellCheck/Debug.hs,
     src/ShellCheck/Formatter/Diff.hs, src/ShellCheck/Parser.hs join the
     export lists; the dead definition getOptions of shellcheck.hs goes.
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 278 such statements in 8 modules discard the result
+    explicitly, 264 under void, 14 with the underscore form of their
+    combinator (skipMany 10, skipMany1 3, mapM_ 1), the imports adjusted.
 
 - name: shelly
   version: 1.12.1.1
@@ -2844,6 +2892,12 @@ packages:
     git: https://github.com/biegunka/terminal-size.git
     tag: 0.3.4
   tests: false
+  patched: >-
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 3 such statements in 3 modules discard the result
+    explicitly, 3 bound to a wildcard (_ <- e), the imports adjusted; the
+    cabal files lose -Wno-unused-do-bind, a flag this compiler lacks; the
+    cabal, libtests, purescript copies carry the same edit.
 - name: test-framework
   version: 0.8.2.3
   tier: 1
@@ -2931,6 +2985,9 @@ packages:
     Later hunk: an unexported top-level definition that nothing uses is an
     error in this compiler, so the 1 dead definition of test/Main.hs joins
     the export list.
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 5 such statements in 1 module discard the result
+    explicitly, 5 bound to a wildcard (_ <- e), the imports adjusted.
 
 - name: th-compat
   version: 0.1.7
@@ -2992,6 +3049,9 @@ packages:
     Instances/Internal.hs gives the Quasi instances it splices qRunQ, lifted
     through the transformer, the method of template-haskell 2.25 that 0.13.17
     predates
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 1 such statement in 1 module discards the result
+    explicitly, 1 bound to a wildcard (_ <- e), the imports adjusted.
 - name: th-reify-many
   version: 0.1.10
   tier: 1
@@ -3362,6 +3422,11 @@ packages:
     error written out, and the flags go with the category.
     Later hunk: an unused pattern variable is an error in this compiler, so
     6 modules write the pattern variables nothing uses as wildcards
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 9 such statements in 4 modules discard the result
+    explicitly, 7 under void, 2 bound to a wildcard (_ <- e), the imports
+    adjusted; the cabal file loses -Wno-unused-do-bind, a flag this compiler
+    lacks.
 - name: aeson-pretty
   version: 0.8.11
   tier: 2
@@ -3969,6 +4034,9 @@ packages:
     tree: libraries/Cabal/Cabal-tests
   tests: true
   note: package of the in-tree Cabal repository, linked by intree.rb
+  patched: >-
+    Later hunk: the private parsers-0.12.12 copy's cabal file loses
+    -Wno-unused-do-bind, a flag this compiler lacks.
 - name: cabal-testsuite
   version: '3'
   tier: 2
@@ -4211,6 +4279,9 @@ packages:
     System/Console/CmdArgs/Test/Implicit/HLint.hs,
     System/Console/CmdArgs/Test/Implicit/Maker.hs,
     System/Console/CmdArgs/Test/Implicit/Tests.hs goes.
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 1 such statement in 1 module discards the result
+    explicitly, 1 bound to a wildcard (_ <- e), the imports adjusted.
 
 - name: commonmark
   version: 0.3.1
@@ -4233,6 +4304,11 @@ packages:
     Later hunk: this compiler's base has no head, tail, init or last, so
     their uses are written with Data.List.NonEmpty through nonEmpty, the
     error written out, and the flags go with the category.
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 20 such statements in 3 modules discard the result
+    explicitly, 19 under void, 1 bound to a wildcard (_ <- e), the imports
+    adjusted; the cabal file loses -Wno-unused-do-bind, a flag this compiler
+    lacks.
 - name: commonmark-extensions
   version: 0.2.7.3
   tier: 2
@@ -4251,6 +4327,11 @@ packages:
     Later hunk: this compiler's base has no head, tail, init or last, so
     their uses are written with Data.List.NonEmpty through nonEmpty, the
     error written out, and the flags go with the category.
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 36 such statements in 10 modules discard the result
+    explicitly, 15 under void, 21 bound to a wildcard (_ <- e), the imports
+    adjusted; the cabal file loses -Wno-unused-do-bind, a flag this compiler
+    lacks.
 - name: commonmark-pandoc
   version: 0.3.0.2
   tier: 2
@@ -4265,6 +4346,8 @@ packages:
     deliberate exception to the no-modification rule: Commonmark.Pandoc.Cm declares
     its phantom first parameter at kind Type; generalised, pandoc's Typeable constraints
     on it became unsatisfiable
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 - name: concurrent-output
   version: 1.10.21
   tier: 2
@@ -4882,6 +4965,8 @@ packages:
     gives its let-bound prefix the type a, since it generalised into HasChars
     ambiguity without the monomorphism restriction, which this compiler no longer
     has
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 - name: docopt
   version: 0.7.0.8
   tier: 2
@@ -4896,6 +4981,9 @@ packages:
     this compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 17 such statements in 2 modules discard the result
+    explicitly, 17 bound to a wildcard (_ <- e), the imports adjusted.
 - name: doctemplates
   version: 0.11.1
   tier: 2
@@ -4912,6 +5000,10 @@ packages:
     it imports Later hunk: this compiler's base has no head, tail, init or
     last, so their uses are written with Data.List.NonEmpty through
     nonEmpty, the error written out, and the flags go with the category.
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 16 such statements in 1 module discard the result
+    explicitly, 16 bound to a wildcard (_ <- e), the imports adjusted; the
+    cabal file loses -Wno-unused-do-bind, a flag this compiler lacks.
 - name: easy-file
   version: 0.2.6
   tier: 2
@@ -4980,6 +5072,9 @@ packages:
     git: https://github.com/jgm/emojis.git
     tag: 0.1.6
   tests: false
+  patched: >-
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 - name: encoding
   version: 0.10.3
   tier: 2
@@ -5021,6 +5116,9 @@ packages:
   tests: false
   patched: >-
     deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the custom-setup loses directory, process, which no module of it imports
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 1 such statement in 1 module discards the result
+    explicitly, 1 bound to a wildcard (_ <- e), the imports adjusted.
   note: >-
     custom Setup probes rdrand/getrandom/getentropy (all detected) and injects
     -D flags through the program db; in builds run with the driver environment
@@ -5307,6 +5405,9 @@ packages:
     sdist: happstack-7.0.2
   note: 'not a git repository: http://hub.darcs.net/stepcut/happstack'
   tests: false
+  patched: >-
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 - name: happstack-fastcgi
   version: 0.1.5
   tier: 2
@@ -5374,6 +5475,10 @@ packages:
     a dodgy import is an error in this compiler, so the Prelude imports of
     TLS.hs and TimeoutSocketTLS.hs lose their hiding of catch, which Prelude
     does not export
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 2 such statements in 1 module discard the result
+    explicitly, 2 bound to a wildcard (_ <- e), the imports adjusted; the
+    cabal file loses -Wno-unused-do-bind, a flag this compiler lacks.
 - name: harp
   version: 0.4.3.6
   tier: 2
@@ -5405,6 +5510,10 @@ packages:
     compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the -Wno-x-partial flags go with the category.
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 1 such statement in 1 module discards the result
+    explicitly, 1 bound to a wildcard (_ <- e), the imports adjusted; the
+    cabal files lose -Wno-unused-do-bind, a flag this compiler lacks.
 - name: haskell-src
   version: 1.0.4.2
   tier: 2
@@ -5462,6 +5571,8 @@ packages:
     this compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the -Wno-x-partial flags go with the category.
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 - name: hinotify
   version: 0.4.2
   tier: 2
@@ -5526,6 +5637,12 @@ packages:
     error in this compiler, so the -Wno-unused-top-binds pragma or flag of
     Hledger/Cli/Commands/Setup.hs goes and its 14 dead version helpers join
     its export list.
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 8 such statements in 3 modules discard the result
+    explicitly, 2 under void, 5 bound to a wildcard (_ <- e), 1 with the
+    underscore form of their combinator (skipMany 1), the imports adjusted;
+    the cabal file loses -Wno-unused-do-bind, a flag this compiler lacks; 1
+    module loses the -Wno-unused-do-bind pragma.
 
 - name: hledger-flow
   version: 0.18.0
@@ -5622,6 +5739,11 @@ packages:
     imports Later hunk: this compiler's base has no head, tail, init or
     last, so their uses are written with Data.List.NonEmpty through
     nonEmpty, the error written out, and the flags go with the category.
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 77 such statements in 9 modules discard the result
+    explicitly, 72 under void, 2 bound to a wildcard (_ <- e), 3 with the
+    underscore form of their combinator (skipMany 3), the imports adjusted;
+    the cabal file loses -Wno-unused-do-bind, a flag this compiler lacks.
 - name: hledger-stockquotes
   version: 0.1.3.2
   tier: 2
@@ -5665,6 +5787,10 @@ packages:
     compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the -Wno-x-partial flags go with the category.
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 8 such statements in 1 module discard the result
+    explicitly, 8 under void, the imports adjusted; the cabal file loses
+    -Wno-unused-do-bind, a flag this compiler lacks.
 - name: hledger-web
   version: 1.52.4
   tier: 2
@@ -5689,6 +5815,8 @@ packages:
     hunk: this compiler's base has no head, tail, init or last, so their
     uses are written with Data.List.NonEmpty through nonEmpty, the error
     written out, and the -Wno-x-partial flags go with the category.
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 - name: hourglass
   version: 0.2.12
   tier: 2
@@ -5955,6 +6083,9 @@ packages:
     tail, init or last, so their uses are written with Data.List.NonEmpty
     through nonEmpty, the error written out, and the flags go with the
     category.
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 1 such statement in 1 module discards the result
+    explicitly, 1 bound to a wildcard (_ <- e), the imports adjusted.
 - name: http-client-tls
   version: 0.4.0
   tier: 2
@@ -6140,6 +6271,9 @@ packages:
     Later hunk: an unexported top-level definition that nothing uses is an
     error in this compiler, so the 9 dead definitions of
     haskell/System/Console/Isocline.hs join the export list.
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 3 such statements in 1 module discard the result
+    explicitly, 3 bound to a wildcard (_ <- e), the imports adjusted.
 
 - name: ixset-typed
   version: '0.6'
@@ -6248,6 +6382,9 @@ packages:
     sdist: jwt-0.12.0
   note: no tag for 0.12.0 in https://github.com/puffnfresh/haskell-jwt.git
   tests: false
+  patched: >-
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 - name: libyaml
   version: 0.1.4
   tier: 2
@@ -6354,6 +6491,7 @@ packages:
     compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the -Wno-x-partial flags go with the category.
+    Later hunk: 1 module loses the -Wno-unused-do-bind pragma.
 - name: managed
   version: 1.0.11
   tier: 2
@@ -6374,6 +6512,9 @@ packages:
     git: https://github.com/mightybyte/map-syntax.git
     tag: '0.3'
   tests: false
+  patched: >-
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 - name: math-functions
   version: 0.3.4.4
   tier: 2
@@ -6608,6 +6749,12 @@ packages:
     sdist: monad-loops-0.4.3
   note: no tag for 0.4.3 in https://github.com/mokus0/monad-loops.git
   tests: false
+  patched: >-
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 12 such statements in 2 modules discard the result
+    explicitly, 12 under void, the imports adjusted; the cabal files lose
+    -Wno-unused-do-bind, a flag this compiler lacks; the purescript copy
+    carries the same edit.
 - name: monad-peel
   version: '0.3'
   tier: 2
@@ -6839,6 +6986,12 @@ packages:
     compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 674 such statements in 52 modules discard the result
+    explicitly, 575 under void, 76 bound to a wildcard (_ <- e), 23 with the
+    underscore form of their combinator (skipMany 16, skipMany1 7), the
+    imports adjusted; the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks; 1 module loses the -Wno-unused-do-bind pragma.
 - name: pandoc-cli
   version: '3.13'
   tier: 2
@@ -6852,6 +7005,8 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 - name: pandoc-lua-engine
   version: 0.5.4.2
   tier: 2
@@ -6868,6 +7023,10 @@ packages:
     brought in clashed with the Prelude's for the module's literals. Later
     hunk: the cabal file loses -Wincomplete-uni-patterns, a flag this
     compiler lacks
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 22 such statements in 11 modules discard the result
+    explicitly, 22 under void, the imports adjusted; the cabal file loses
+    -Wno-unused-do-bind, a flag this compiler lacks.
 - name: pandoc-lua-marshal
   version: 0.3.2.1
   tier: 2
@@ -6895,6 +7054,8 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 - name: pandoc-types
   version: 1.23.1.2
   tier: 2
@@ -6907,6 +7068,8 @@ packages:
   tests: false
   patched: >-
     deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 - name: parseargs
   version: 0.2.0.9
   tier: 2
@@ -7390,6 +7553,8 @@ packages:
     compiler lacks Later hunk: this compiler's base has no head, tail, init
     or last, so their uses are written with Data.List.NonEmpty through
     nonEmpty, the error written out, and the flags go with the category.
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 - name: servant-server
   version: 0.20.3.0
   tier: 2
@@ -7403,6 +7568,8 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 - name: servant-swagger
   version: 1.2.3
   tier: 2
@@ -7514,6 +7681,9 @@ packages:
     git: https://github.com/jgm/skylighting.git
     tag: 0.15.0.1
   tests: true
+  patched: >-
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 - name: skylighting-format-ansi
   version: '0.1'
   tier: 2
@@ -7669,6 +7839,10 @@ packages:
     error in this compiler, so the 1 dead definition of
     Data/Streaming/Text.hs joins the export list; the copies under
     projects/*/vendored/ carry the same edit.
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 4 such statements in 2 modules discard the result
+    explicitly, 4 bound to a wildcard (_ <- e), the imports adjusted; the
+    purescript copy carries the same edit.
 
 - name: string-interpolate
   version: 1.0.0.0
@@ -7836,6 +8010,10 @@ packages:
     has no head, tail, init or last, so their uses are written with
     Data.List.NonEmpty through nonEmpty, the error written out, and the
     flags go with the category.
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 38 such statements in 2 modules discard the result
+    explicitly, 38 bound to a wildcard (_ <- e), the imports adjusted; the
+    cabal file loses -Wno-unused-do-bind, a flag this compiler lacks.
 - name: text-ansi
   version: 0.3.0.1
   tier: 2
@@ -8003,6 +8181,9 @@ packages:
     compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 2 such statements in 1 module discard the result
+    explicitly, 2 under void, the imports adjusted.
 - name: toml-parser
   version: 2.0.2.0
   tier: 2
@@ -8254,6 +8435,10 @@ packages:
   patched: >-
     src/Data/Unique/Really/Core.h, the included template that is the module, imports
     the Prelude: the import tool rewrites Haskell sources only
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 1 such statement in 1 module discards the result
+    explicitly, 1 with the underscore form of their combinator (sequence_
+    1), the imports adjusted.
 - name: vector-algorithms
   version: 0.9.1.0
   tier: 2
@@ -8686,6 +8871,8 @@ packages:
     compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 - name: xss-sanitize
   version: 0.3.7.2
   tier: 2
@@ -8943,6 +9130,12 @@ packages:
   tests: false
   patched: >-
     deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses syb, which no module of it imports
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so 16 such statements in 2 modules discard the result
+    explicitly, 12 under void, 3 bound to a wildcard (_ <- e), 1 with the
+    underscore form of their combinator (replicateM_ 1), the imports
+    adjusted; the cabal file loses -Wno-unused-do-bind, a flag this compiler
+    lacks.
   note: >-
     the fork purescript pins in its cabal.project; the Hackage release is unmaintained
 - name: code-page
@@ -9468,6 +9661,8 @@ packages:
     Later hunk: an unexported top-level definition that nothing uses is an
     error in this compiler, so the 2 dead definitions of
     Text/PrettyPrint/Boxes.hs join the export list.
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 
 - name: SafeSemaphore
   version: 0.10.1
@@ -9510,6 +9705,8 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 - name: servant-client-core
   version: 0.20.3.0
   tier: 3
@@ -9529,6 +9726,8 @@ packages:
     compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
+    compiler lacks.
 - name: socks
   version: 0.6.1
   tier: 3

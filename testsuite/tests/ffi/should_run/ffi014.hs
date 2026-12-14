@@ -16,7 +16,7 @@ import Data.IORef
 main = do
   ms <- replicateM 100 $ do putStrLn "."
                             m <- newEmptyMVar
-                            forkOS (thread >> putMVar m ())
+                            _ <- forkOS (thread >> putMVar m ())
                             thread
                             return m
   mapM takeMVar ms

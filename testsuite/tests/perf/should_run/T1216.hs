@@ -63,7 +63,7 @@ matA :: MatrixA s -> VectorA s -> VectorA s -> ST s (VectorA s)
 
 loopA _ _ q n | n==0 = return q
 loopA a p q n        = do
-  (a `matA` p) q
+  _ <- (a `matA` p) q
   loopA a p q (n-1)
 
 testA c = runSTUArray (do

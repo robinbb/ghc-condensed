@@ -43,7 +43,7 @@ token =
   <|>  do { ts <- brackets tokenList          ; return (TArray ts) }
   <|> (do { s  <- gmlString                   ; return (TString s) } <?> "string")
   <|> (do { t <- pident False                 ; return t }           <?> "identifier")
-  <|> (do { char '/'   -- No whitespace after slash
+  <|> (do { _ <- char '/'   -- No whitespace after slash
           ; t <- pident True                  ; return t } <?> "binding identifier")
   <|> (do { n <- number                       ; return n } <?> "number")
 
@@ -79,7 +79,7 @@ number :: Parser GMLToken
 number = lexeme $
   do { s <- optSign
      ; n <- decimal
-     ;     do { string "."
+     ;     do { _ <- string "."
               ; m <- decimal
               ; e <- option "" exponent'
               ; return (TReal (read (s ++ n ++ "." ++ m ++ e)))  -- FIXME: Handle error conditions
@@ -117,7 +117,7 @@ lexeme p = do{ x <- p; whiteSpace; return x  }
 whiteSpace  = skipMany (simpleSpace <|> oneLineComment <?> "")
   where simpleSpace = skipMany1 (oneOf " \t\n\r\v")
         oneLineComment =
-            do{ string "%"
+            do{ _ <- string "%"
               ; skipMany (noneOf "\n\r\v")
               ; return ()
               }

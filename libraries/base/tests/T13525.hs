@@ -9,5 +9,5 @@ main :: IO ()
 main = do
     createNamedPipe "test" accessModes
     h <- openFile "test" ReadMode
-    hWaitForInput h (5 * 1000)
+    _ <- hWaitForInput h (5 * 1000)
     return ()

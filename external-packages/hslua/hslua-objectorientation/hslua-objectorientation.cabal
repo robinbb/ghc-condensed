@@ -72,7 +72,7 @@ test-suite test-hslua-objectorientation
   type:                exitcode-stdio-1.0
   main-is:             test-hslua-objectorientation.hs
   hs-source-dirs:      test
-  ghc-options:         -threaded -Wno-unused-do-bind
+  ghc-options:         -threaded
   other-modules:       HsLua.ObjectOrientationTests
   build-depends:       hslua-objectorientation
                      , bytestring           >= 0.10.2 && < 0.13

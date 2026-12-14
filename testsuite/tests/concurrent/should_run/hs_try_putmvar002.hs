@@ -65,6 +65,6 @@ experiment2 :: Int -> IO () -> IO ()
 experiment2 m exp = do
   mvars <- replicateM m $ do
     m <- newEmptyMVar
-    forkFinally exp (\_ -> putMVar m ())
+    void (forkFinally exp (\_ -> putMVar m ()))
     return m
   mapM_ takeMVar mvars

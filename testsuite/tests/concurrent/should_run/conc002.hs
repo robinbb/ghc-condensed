@@ -11,7 +11,7 @@ import Control.Concurrent
 main = do
   c <- newChan
   let  writer = writeList2Chan c "Hello World\n"
-  forkIO writer
+  _ <- forkIO writer
   let  reader = do  char <- readChan c
                     if (char == '\n')
                         then return ()

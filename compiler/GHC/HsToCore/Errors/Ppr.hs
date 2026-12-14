@@ -258,8 +258,8 @@ instance Diagnostic DsMessage where
     DsNotYetHandledByTH{}                       -> ErrorWithoutFlag
     DsAggregatedViewExpressions{}               -> WarningWithoutFlag
     DsCannotMixPolyAndUnliftedBindings{}        -> ErrorWithoutFlag
-    DsWrongDoBind{}                             -> WarningWithFlag Opt_WarnWrongDoBind
-    DsUnusedDoBind{}                            -> WarningWithFlag Opt_WarnUnusedDoBind
+    DsWrongDoBind{}                             -> ErrorWithoutFlag
+    DsUnusedDoBind{}                            -> ErrorWithoutFlag
     DsRecBindsNotAllowedForUnliftedTys{}        -> ErrorWithoutFlag
     DsRuleMightInlineFirst{}                    -> WarningWithFlag Opt_WarnInlineRuleShadowing
     DsAnotherRuleMightFireFirst{}               -> WarningWithFlag Opt_WarnInlineRuleShadowing

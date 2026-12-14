@@ -1,4 +1,3 @@
-import Control.Monad ((>>))
 import Data.Function (($))
 import Control.Monad (Monad((>>=)))
 import System.IO (print)
@@ -16,7 +15,7 @@ main = do
      -- subthread, and "prevent* the main thread from getting
      -- BlockedIndefinitely when we're not in GHCi, which is what the
      -- following hack does:
-  myThreadId >>= newStablePtr
+  _ <- myThreadId >>= newStablePtr
 
   m <- newEmptyMVar
   _ <- forkIO $ do

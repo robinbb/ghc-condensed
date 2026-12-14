@@ -21,7 +21,7 @@ import Prelude (fromInteger)
 
 import Data.Maybe (maybe)
 import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>=)), mapM_, (=<<))
+import Control.Monad (void, Monad(return, (>>=)), mapM_, (=<<))
 import Text.Show (Show(show))
 import System.IO (FilePath)
 
@@ -87,7 +87,7 @@ setGlobal global = case global of
     -- is for backwards compatibility, as the state used to be exposed
     -- as a read-only object.
     Lua.newtable
-    Lua.newmetatable "CommonStateInterface"
+    void (Lua.newmetatable "CommonStateInterface")
     Lua.pushHaskellFunction $ do
       Lua.forcePeek (peekText (Lua.nthBottom 2)) >>= \case
         "input_files" -> do

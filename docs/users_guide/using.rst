@@ -1419,28 +1419,29 @@ messages and in GHCi:
     :category: verbosity
 
     When enabled, GHC also prints extra information from the typechecker in
-    warnings. For example: ::
+    diagnostics. For example: ::
 
         main :: IO ()
         main = do
           return $ let a = "hello" in a
           return ()
 
-    This warning message:
+    This error message (a discarded value, see
+    :ref:`unused do bindings <unused-do-bind>`):
 
     .. code-block:: none
 
         A do-notation statement discarded a result of type ‘[Char]’
-        Suppress this warning by saying
-          ‘_ <- ($) return let a = "hello" in a’
-        or by using the flag -Wno-unused-do-bind
+        Suggested fix:
+          Discard it explicitly by saying
+            ‘_ <- return $ let a = "hello" in a’
 
     Becomes this:
 
     .. code-block:: none
 
         A do-notation statement discarded a result of type ‘[Char]’
-        Suppress this warning by saying
+        Discard it explicitly by saying
           ‘_ <- ($)
                   return
                   let
@@ -1451,7 +1452,6 @@ messages and in GHCi:
                                        [LclId, Str=DmdType]
                        Binds: a = "hello"}
                   in a’
-        or by using the flag -Wno-unused-do-bind
 
 .. ghc-flag:: -fdefer-diagnostics
     :shortdesc: Defer and group diagnostic messages by severity

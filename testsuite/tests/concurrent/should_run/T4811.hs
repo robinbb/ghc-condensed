@@ -8,9 +8,9 @@ import Control.Monad
 
 main = do
   m <- newEmptyMVar
-  forkOn 0 $ do
-     replicateM_ 1000 $ do
-       t <- forkOn 1 $ return ()
-       killThread t
-     putMVar m ()
+  _ <- forkOn 0 $ do
+          replicateM_ 1000 $ do
+            t <- forkOn 1 $ return ()
+            killThread t
+          putMVar m ()
   takeMVar m

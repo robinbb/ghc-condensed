@@ -176,7 +176,7 @@ filetime _ = do
     files <- concatForM (drop1 args) $ \file ->
         BS.lines . BS.filter (/= '\r') <$> BS.readFile file
     let n = length files
-    evaluate n
+    void (evaluate n)
     addTiming "Modtime"
     let (a,bcd) = splitAt (n `div` 4) files
     let (b,cd) = splitAt (n `div` 4) bcd

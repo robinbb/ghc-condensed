@@ -12,8 +12,8 @@ import System.Mem
 -- a signal.
 
 main = do
-  forkIO (Control.Exception.catch (do { m <- newEmptyMVar; takeMVar m })
-                $ \e -> putStrLn ("caught: " ++ show (e::SomeException)))
+  _ <- forkIO (Control.Exception.catch (do { m <- newEmptyMVar; takeMVar m })
+                     $ \e -> putStrLn ("caught: " ++ show (e::SomeException)))
   threadDelay 10000
   System.Mem.performGC
   threadDelay 10000

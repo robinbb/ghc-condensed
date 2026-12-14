@@ -117,7 +117,7 @@ import Data.Maybe (Maybe(Just, Nothing))
 import Data.Char (Char)
 import Data.Function (($), (.))
 import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)))
+import Control.Monad (void, Monad(return, (>>=)))
 import Control.Applicative (Applicative((*>), (<*)))
 import Data.Eq (Eq((==)))
 
@@ -237,9 +237,9 @@ orgTagWordChar = alphaNum <|> oneOf "@%#_"
 
 orgAnchor :: Monad m => OrgParser m Text
 orgAnchor = try $ do
-  string "<<"
+  void (string "<<")
   anchorId <- takeWhile1P (`notElem` ("\t\n\r<>\"' " :: [Char]))
-  string ">>"
+  void (string ">>")
   skipSpaces
   recordAnchorId anchorId
   return anchorId

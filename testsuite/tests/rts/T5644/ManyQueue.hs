@@ -56,8 +56,8 @@ testManyQueue'1P1C = do
                   reader q' (acc+x) (n-1)
 
   --forkIO $ writer mq iTERATIONS
-  forkIO $ writer' mq elements
-  forkIO $ reader mq 0 iTERATIONS
+  void $ forkIO $ writer' mq elements
+  void $ forkIO $ reader mq 0 iTERATIONS
 
   takeMVar finished
   takeMVar finished
@@ -79,9 +79,9 @@ testManyQueue'1P3C = do
                   (q', x) <- readMQueue q
                   reader q' (acc+x) (n-1)
 
-  forkIO $ writer mqs elements
+  void $ forkIO $ writer mqs elements
   mapM_ (\ mq -> forkIO $ reader mq 0 iTERATIONS) mqs
 
-  replicateM (tCount+1) (takeMVar finished)
+  replicateM_ (tCount+1) (takeMVar finished)
 
   return ()

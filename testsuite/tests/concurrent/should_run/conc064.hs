@@ -6,9 +6,9 @@ import Prelude (fromInteger)
 import Data.List (replicate)
 import Data.Either (Either(Left, Right))
 import Data.Function (($))
-import Control.Monad (Monad(return), sequence)
+import Control.Monad (Monad(return))
 import Data.Int (Int)
-import Prelude (Num((*), (-)))
+import Prelude (sequence_, Num((*), (-)))
 import Control.Concurrent
 import Control.Exception
 
@@ -26,12 +26,12 @@ test tid n = do
     Left NonTermination -> test tid (n-1)
     Right _ -> return ()
  where
-    threads = do sequence $ replicate 3 $
-                         forkIO $ do _ <- myThreadId
+    threads = do sequence_ $ replicate 3 $
+                          forkIO $ do _ <- myThreadId
                                      --putStrLn ("Start " ++ show t)
-                                     threadDelay one_second
+                                      threadDelay one_second
                                      --putStrLn ("End " ++ show t)
-                                     throwTo tid NonTermination
+                                      throwTo tid NonTermination
                                      --putStrLn ("Thrown " ++ show t)
                  threadDelay (10 * one_second)
 

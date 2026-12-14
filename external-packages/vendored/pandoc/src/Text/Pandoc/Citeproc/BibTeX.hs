@@ -1,6 +1,5 @@
 {-# LANGUAGE ViewPatterns      #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -Wno-unused-do-bind #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Text.CSL.Input.Bibtex
@@ -838,30 +837,30 @@ comment = char '%' *> void anyLine
 
 bibComment :: BibParser ()
 bibComment = do
-  cistring "comment"
+  void (cistring "comment")
   spaces'
   void inBraces
 
 bibPreamble :: BibParser ()
 bibPreamble = do
-  cistring "preamble"
+  void (cistring "preamble")
   spaces'
   void inBraces
 
 bibString :: BibParser ()
 bibString = do
-  cistring "string"
+  void (cistring "string")
   spaces'
-  char '{'
+  void (char '{')
   spaces'
   (k,v) <- entField
-  char '}'
+  void (char '}')
   updateState (\(l,m) -> (l, Map.insert k v m))
   return ()
 
 inBraces :: BibParser Text
 inBraces = do
-  char '{'
+  void (char '{')
   res <- manyTill
          (  takeWhile1P (\c -> c /= '{' && c /= '}' && c /= '\\')
         <|> (char '\\' >> T.cons '\\' . T.singleton <$> anyChar)
@@ -874,7 +873,7 @@ braced = T.cons '{' . flip T.snoc '}'
 
 inQuotes :: BibParser Text
 inQuotes = do
-  char '"'
+  void (char '"')
   T.concat <$> manyTill
              ( takeWhile1P (\c -> c /= '{' && c /= '"' && c /= '\\')
                <|> (char '\\' >> T.cons '\\' . T.singleton <$> anyChar)
@@ -895,26 +894,26 @@ spaces' = skipMany (void (satisfy isSpace) <|> comment)
 
 bibItem :: BibParser Item
 bibItem = do
-  char '@'
+  void (char '@')
   pos <- getPosition
   enttype <- T.toLower <$> takeWhile1P isLetter
   spaces'
-  char '{'
+  void (char '{')
   spaces'
   entid <- takeWhile1P isBibtexKeyChar
   spaces'
-  char ','
+  void (char ',')
   spaces'
   entfields <- entField `sepEndBy` (char ',' >> spaces')
   spaces'
-  char '}'
+  void (char '}')
   return $ Item entid pos enttype (Map.fromList entfields)
 
 entField :: BibParser (Text, Text)
 entField = do
   k <- fieldName
   spaces'
-  char '='
+  void (char '=')
   spaces'
   vs <- (expandString <|> inQuotes <|> inBraces <|> rawWord) `sepBy`
             try (spaces' >> char '#' >> spaces')

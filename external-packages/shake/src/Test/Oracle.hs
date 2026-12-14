@@ -13,7 +13,7 @@ import Data.Functor ((<$>))
 import Control.Applicative (Applicative(pure))
 import Data.Int (Int)
 import Data.String (String)
-import System.IO (appendFile, writeFile)
+import System.IO (IO, appendFile, writeFile)
 import Prelude (type (~))
 
 import Development.Shake
@@ -49,14 +49,14 @@ data Define = Define String String -- this type produces this result
 opt = [Option "" ["def"] (ReqArg (Right . uncurry Define . second tailErr . breakOn "=") "type=value") ""]
 
 main = testBuildArgs test opt $ \args -> do
-    addOracle $ \(T.RandomType _) -> pure 42
-    addOracle $ \(RandomType _) -> pure (-42)
+    void $ addOracle $ \(T.RandomType _) -> pure 42
+    void $ addOracle $ \(RandomType _) -> pure (-42)
     "randomtype.txt" %> \out -> do
         a <- askOracle $ T.RandomType $ BinarySentinel ()
         b <- askOracle $ RandomType $ BinarySentinel ()
         writeFile' out $ show (a,b)
 
-    addOracle $ \b -> pure $ not b
+    void $ addOracle $ \b -> pure $ not b
     "true.txt" %> \out -> writeFile' out . show =<< askOracle False
 
     let add :: forall a . (ShakeValue a, RuleResult a ~ String) => String -> a -> Rules ()
@@ -70,14 +70,15 @@ main = testBuildArgs test opt $ \args -> do
     add "unit" ()
     add "int" (0 :: Int)
 
-    addOracleCache $ \(FileLen file) -> do
-        liftIO $ appendFile ".log" "#"
-        length <$> readFile' file
+    void $ addOracleCache $ \(FileLen file) -> do
+               liftIO $ appendFile ".log" "#"
+               length <$> readFile' file
     "cache_out.txt" %> \out -> do
         o <- askOracle (FileLen "cache_in.txt")
         liftIO $ appendFile ".log" "!"
         writeFile' out $ show o
 
+test :: ([String] -> IO ()) -> IO ()
 test build = do
     build ["clean"]
 

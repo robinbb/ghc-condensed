@@ -207,7 +207,7 @@ anyLine = do
                  T.pack <$> manyTill anyChar newline
              | otherwise -> do --  either end of inputs or newline in rest
                  setInput $ Sources ((fp, rest):inps)
-                 char '\n' -- needed so parsec knows we won't match empty string
+                 void (char '\n') -- needed so parsec knows we won't match empty string
                            -- and so source pos is updated
                  return this
 
@@ -381,12 +381,12 @@ gobbleSpaces 0 = return ()
 gobbleSpaces n
   | n < 0     = Prelude.fail "gobbleSpaces called with negative number"
   | otherwise = try $ do
-      char ' ' <|> eatOneSpaceOfTab
+      void (char ' ' <|> eatOneSpaceOfTab)
       gobbleSpaces (n - 1)
 
 eatOneSpaceOfTab :: (HasReaderOptions st, Monad m) => ParsecT Sources st m Char
 eatOneSpaceOfTab = do
-  lookAhead (char '\t')
+  void (lookAhead (char '\t'))
   pos <- getPosition
   tabstop <- getOption readerTabStop
   -- replace the tab on the input stream with spaces
@@ -407,7 +407,7 @@ gobbleAtMostSpaces 0 = return 0
 gobbleAtMostSpaces n
   | n < 0     = Prelude.fail "gobbleAtMostSpaces called with negative number"
   | otherwise = option 0 $ do
-      char ' ' <|> eatOneSpaceOfTab
+      void (char ' ' <|> eatOneSpaceOfTab)
       (+ 1) <$> gobbleAtMostSpaces (n - 1)
 
 -- | Parses material enclosed between start and end parsers.
@@ -472,12 +472,12 @@ lineClump = blanklines
 charsInBalanced :: (Stream s m Char, UpdateSourcePos s Char)
                 => Char -> Char -> ParsecT s st m Text -> ParsecT s st m Text
 charsInBalanced open close parser = try $ do
-  char open
+  void (char open)
   let isDelim c = c == open || c == close
   raw <- many $ mconcat <$> many1 (notFollowedBy (satisfy isDelim) >> parser)
              <|> (do res <- charsInBalanced open close parser
                      return $ T.singleton open <> res <> T.singleton close)
-  char close
+  void (char close)
   return $ mconcat raw
 
 -- Parsers for email addresses and URIs
@@ -544,7 +544,7 @@ uriScheme = TL.toStrict . TB.toLazyText <$> try (go mempty schemeTrie)
 uri :: (Stream s m Char, UpdateSourcePos s Char) => ParsecT s st m (Text, Text)
 uri = try $ do
   scheme <- uriScheme
-  char ':'
+  void (char ':')
   -- Avoid parsing e.g. "**Notes:**" as a raw URI:
   notFollowedBy $ satisfy (\c -> c == '*' || c == '_' || c == ']')
   -- We allow sentence punctuation except at the end, since
@@ -632,7 +632,7 @@ escaped parser = try $ char '\\' >> parser
 -- | Parse character entity.
 characterReference :: (Stream s m Char, UpdateSourcePos s Char) => ParsecT s st m Text
 characterReference = try $ do
-  char '&'
+  void (char '&')
   ent <- many1TillChar nonspaceChar (char ';')
   case lookupEntity (ent <> ";") of
        Just t       -> return t
@@ -644,8 +644,8 @@ charRef = Str <$> characterReference
 
 lineBlockLine :: Monad m => ParsecT Sources st m Text
 lineBlockLine = try $ do
-  char '|'
-  char ' '
+  void (char '|')
+  void (char ' ')
   white <- T.pack <$> many (spaceChar >> return '\160')
   notFollowedBy newline
   line <- anyLine

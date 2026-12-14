@@ -1,6 +1,5 @@
 {-# LANGUAGE ViewPatterns      #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -Wno-unused-do-bind #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Text.CSL.Input.Name

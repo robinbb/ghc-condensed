@@ -194,7 +194,7 @@ parse iopts fp t = initialiseAndParseJournal (timeclockfilep iopts) iopts fp t
 
 timeclockfilep :: MonadIO m => InputOpts -> JournalParser m ParsedJournal
 timeclockfilep iopts = do
-  many timeclockitemp
+  skipMany timeclockitemp
   eof
   j@Journal{jparsetimeclockentries=es} <- get
   -- Convert timeclock entries in this journal to transactions, closing any unfinished sessions.

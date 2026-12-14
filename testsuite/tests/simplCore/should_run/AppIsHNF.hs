@@ -1,6 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 
-import Control.Monad ((>>))
+import Control.Monad ((>>=), (>>))
 import Prelude (fromInteger)
 import Data.List ((++))
 import Data.Function (($))
@@ -34,14 +34,14 @@ main = do
   -- For the expressions considered, both checks should agree.
   -- Furthermore, a specification for these examples is given in
   -- Note [exprIsHNF for function applications].
-  evaluate $ f (expensive# 1) 1         -- not HNF
-  evaluate $ f 2# (expensive 2)         -- HNF
-  evaluate $ K1 1 (expensive 3)         -- HNF
-  evaluate $ K1 (expensive 4) 2         -- Not HNF
-  evaluate $ K1 (expensive 5)           -- HNF
-  evaluate $ K2 1# (expensive 6)        -- HNF
-  evaluate $ K2 (expensive# 7) 2        -- Not HNF
-  evaluate $ K2 (expensive# 8)          -- Not HNF
+  _ <- evaluate $ f (expensive# 1) 1         -- not HNF
+  _ <- evaluate $ f 2# (expensive 2)         -- HNF
+  _ <- evaluate $ K1 1 (expensive 3)         -- HNF
+  _ <- evaluate $ K1 (expensive 4) 2         -- Not HNF
+  _ <- evaluate $ K1 (expensive 5)           -- HNF
+  _ <- evaluate $ K2 1# (expensive 6)        -- HNF
+  _ <- evaluate $ K2 (expensive# 7) 2        -- Not HNF
+  _ <- evaluate $ K2 (expensive# 8)          -- Not HNF
   f (expensive# 11) 1  `seq` return ()  -- not HNF
   f 2# (expensive 12)  `seq` return ()  -- HNF
   K1 1 (expensive 13)  `seq` return ()  -- HNF

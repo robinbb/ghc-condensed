@@ -70,5 +70,5 @@ main = do
         evaluateThunks arr [0..5]
     _ <- forkIO $ do
         evaluateThunks arr [5,4..0]
-    forkIO $ mkThunks arr
+    _ <- forkIO $ mkThunks arr
     threadDelay 10_000_000

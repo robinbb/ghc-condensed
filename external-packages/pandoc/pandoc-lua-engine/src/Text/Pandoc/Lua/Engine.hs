@@ -26,7 +26,7 @@ import Text.Show (Show(show))
 import System.IO (FilePath)
 
 import Control.Exception (throw)
-import Control.Monad ((>=>))
+import Control.Monad (void, (>=>))
 import Control.Monad.IO.Class (MonadIO (liftIO))
 import HsLua.Core (getglobal, openlibs, run, top, tostring)
 import Text.Pandoc.Class (PandocMonad)
@@ -47,7 +47,7 @@ getEngine :: MonadIO m => m ScriptingEngine
 getEngine = do
   versionName <- liftIO . run @PandocError $ do
     openlibs
-    getglobal "_VERSION"
+    void (getglobal "_VERSION")
     tostring top
   pure $ ScriptingEngine
     { engineName = maybe "Lua (unknown version)" UTF8.toText versionName

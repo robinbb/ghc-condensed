@@ -105,10 +105,10 @@ lookupMacro name = do
 
 letmacro :: PandocMonad m => LP m [(Text, Macro)]
 letmacro = do
-  controlSeq "let"
+  _ <- controlSeq "let"
   withVerbatimMode $ do
     Tok _ (CtrlSeq name) _ <- anyControlSeq
-    optional $ symbol '='
+    _ <- optional $ symbol '='
     spaces
     -- we first parse in verbatim mode, and then expand macros,
     -- because we don't want \let\foo\bar to turn into
@@ -162,7 +162,7 @@ defmacro = do
 -- \foofalse to be a command that defines \iffoo to be \iffalse
 newif :: PandocMonad m => LP m [(Text, Macro)]
 newif = try $ do
-  controlSeq "newif"
+  _ <- controlSeq "newif"
   withVerbatimMode $ do
     Tok pos (CtrlSeq name) _ <- anyControlSeq
     guard $ "if" `T.isPrefixOf` name
@@ -210,7 +210,7 @@ newcommand = do
                              controlSeq "DeclareRobustCommand"
   withVerbatimMode $ do
     Tok _ (CtrlSeq name) txt <- do
-      optional (symbol '*')
+      _ <- optional (symbol '*')
       anyControlSeq <|>
         (symbol '{' *> spaces *> anyControlSeq <* spaces <* symbol '}')
     spaces
@@ -231,7 +231,7 @@ newcommand = do
                    [ Tok pos Symbol "}", Tok pos Symbol "}" ])
               _                     -> contents'
     let macro = Macro GroupScope ExpandWhenUsed argspecs optarg contents
-    (do lookupMacro name
+    (do _ <- lookupMacro name
         case mtype of
           "providecommand" -> return []
           "renewcommand" -> return [(name, macro)]
@@ -263,7 +263,7 @@ newDocumentCommand = try $ do
     spaces
     contents <- bracedOrToken
     let macro = Macro GroupScope ExpandWhenUsed argspecs Nothing contents
-    (do lookupMacro name
+    (do _ <- lookupMacro name
         if "Provide" `T.isPrefixOf` mtype
            then return []
            else if "New" `T.isPrefixOf` mtype
@@ -321,7 +321,7 @@ newDocumentEnvironment = try $ do
                  (bg : defHelper ++ startcontents))
             , ("end" <> name,
                Macro GroupScope ExpandWhenUsed [] Nothing [helper, eg]) ]
-    (do lookupMacro name
+    (do _ <- lookupMacro name
         if "Provide" `T.isPrefixOf` mtype
            then return []
            else if "New" `T.isPrefixOf` mtype
@@ -348,7 +348,7 @@ commandCopy = try $ do
                   pure [(name, m)])
           <|> pure [(name, Macro GroupScope ExpandWhenDefined [] Nothing
                              [target])]
-    (do lookupMacro name
+    (do _ <- lookupMacro name
         if "New" `T.isPrefixOf` mtype
            then [] <$ report (MacroAlreadyDefined txt pos)
            else return result) -- Renew or Declare
@@ -378,7 +378,7 @@ environmentCopy = try $ do
     endmacro <- copyOne ("end" <> name) ("end" <> target)
                         ("\\end{" <> target <> "}")
     let result = [beginmacro, endmacro]
-    (do lookupMacro name
+    (do _ <- lookupMacro name
         if "New" `T.isPrefixOf` mtype
            then [] <$ report (MacroAlreadyDefined name pos)
            else return result) -- Renew or Declare
@@ -480,7 +480,7 @@ newenvironment = do
                              controlSeq "renewenvironment" <|>
                              controlSeq "provideenvironment"
   withVerbatimMode $ do
-    optional $ symbol '*'
+    _ <- optional $ symbol '*'
     spaces
     name <- untokenize <$> braced
     spaces
@@ -499,7 +499,7 @@ newenvironment = do
                       (bg:startcontents),
                     Macro GroupScope ExpandWhenUsed [] Nothing
                       (endcontents ++ [eg]))
-    (do lookupMacro name
+    (do _ <- lookupMacro name
         case mtype of
           "provideenvironment" -> return Nothing
           "renewenvironment" -> return (Just result)

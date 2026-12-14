@@ -61,8 +61,8 @@ test('ds062', normal, compile, [''])
 test('ds063', normal, compile, [''])
 
 test('T2409', normal, compile_fail, [''])
-test('T3263-1', normal, compile, ['-Wunused-do-bind'])
-test('T3263-2', normal, compile, ['-Wwrong-do-bind'])
+test('T3263-1', normal, compile_fail, [''])
+test('T3263-2', normal, compile_fail, [''])
 
 test('GadtOverlap', normal, compile_fail, ['-Wall'])
 test('T2395', normal, compile_fail, [''])
@@ -83,7 +83,7 @@ test('T8470', normal, compile, [''])
 test('T10251', normal, compile, [''])
 test('T10767', normal, compile, [''])
 test('DsStrictWarn', normal, compile_fail, [''])
-test('T10662', normal, compile, ['-Wall'])
+test('T10662', normal, compile_fail, [''])
 test('T11414', normal, compile, [''])
 test('T12944', normal, compile, [''])
 test('T12950', normal, compile, [''])
@@ -110,7 +110,7 @@ test('T22719', normal, compile, ['-ddump-simpl -dsuppress-uniques -dno-typeable-
 test('T23550', normal, compile, [''])
 test('T24489', normal, compile, ['-O'])
 test('T25065a', normal, compile, [''])
-test('T25996', normal, compile, [''])
+test('T25996', normal, compile_fail, [''])
 test('T27383',
      [collect_compiler_stats('bytes allocated', 10)],
      compile,

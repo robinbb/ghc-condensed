@@ -35,7 +35,7 @@ Library
     hs-source-dirs:    tests
 
   if impl(ghc >= 6.12)
-     ghc-options:      -Wall -Wno-unused-do-bind
+     ghc-options:      -Wall
   else
      ghc-options:      -Wall
 

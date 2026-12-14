@@ -14,7 +14,7 @@ main = do
   unregister
   result0 <- atomically $ (fmap (const False) waitread) `orElse` return True
   print result0
-  fdWrite wfd "test"
+  _ <- fdWrite wfd "test"
   threadDelay 20000
   result1 <- atomically $ (fmap (const False) waitread) `orElse` return True
   print result1

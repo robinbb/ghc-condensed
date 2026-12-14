@@ -252,7 +252,7 @@ escapedChar =
 
 escapedLink :: PandocMonad m => CRLParser m B.Inlines
 escapedLink = try $ do
-  char '~'
+  void (char '~')
   (orig, _) <- uri
   return $ B.str orig
 
@@ -264,10 +264,10 @@ image = try $ do
     linkSrc = takeWhileP (`notElem` ("|}\n\r\t" :: [Char]))
     linkDsc = char '|' >> takeWhileP (`notElem` ("}\n\r\t" :: [Char]))
     wikiImg = try $ do
-      string "{{"
+      void (string "{{")
       src <- linkSrc
       dsc <- option "" linkDsc
-      string "}}"
+      void (string "}}")
       return (dsc, src)
 
 link :: PandocMonad m => CRLParser m B.Inlines
@@ -282,10 +282,10 @@ link = try $ do
                          (char '|' >> takeWhileP (`notElem` ("]\n\r\t" :: [Char]))))
     linkImg = try $ char '|' >> image
     wikiLink = try $ do
-      string "[["
+      void (string "[[")
       src <- linkSrc
       dsc <- linkImg <|> linkDsc src
-      string "]]"
+      void (string "]]")
       return (dsc, src)
     uriLink = try $ do
       (orig, src) <- uri

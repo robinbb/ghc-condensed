@@ -59,17 +59,17 @@ term    = factor `chainl1` addop
 factor :: CharParser st Expr
 factor  = parens _expr <|> integer <|> anti
 
-mulop   =   do{ symbol "*"; return $ BinopExpr MulOp }
-        <|> do{ symbol "/"; return $ BinopExpr DivOp }
+mulop   =   do{ _ <- symbol "*"; return $ BinopExpr MulOp }
+        <|> do{ _ <- symbol "/"; return $ BinopExpr DivOp }
 
-addop   =   do{ symbol "+"; return $ BinopExpr AddOp }
-        <|> do{ symbol "-"; return $ BinopExpr SubOp }
+addop   =   do{ _ <- symbol "+"; return $ BinopExpr AddOp }
+        <|> do{ _ <- symbol "-"; return $ BinopExpr SubOp }
 
 integer :: CharParser st Expr
 integer  = lexeme $ do{ ds <- many1 digit ; return $ IntExpr (read ds) }
 
 anti   = lexeme $
-         do  symbol "$"
+         do  _ <- symbol "$"
              c <- small
              cs <- many idchar
              return $ AntiIntExpr (c : cs)

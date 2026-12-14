@@ -9,7 +9,7 @@
 
 module T3100 where
 
-import Control.Monad ((>>), (>>=))
+import Control.Monad ((>>=))
 
 import Control.Monad (Monad(return))
 import Data.Eq (Eq)
@@ -26,4 +26,4 @@ $(do { _ <- reify 'flop; return [] })
 
 type T a = Eq a => a
 
-$(do { reify ''T; return []})
+$(do { _ <- reify ''T; return []})

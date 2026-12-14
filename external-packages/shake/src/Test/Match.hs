@@ -6,6 +6,8 @@ import Control.Monad ((>>))
 import Prelude (fromInteger)
 
 import Data.Function (($))
+import Data.String (String)
+import System.IO (IO)
 
 import Development.Shake
 import Test.Type
@@ -46,6 +48,7 @@ main = testBuild test $ do
     priority 9 $ "change" %> output "9"
 
 
+test :: ([String] -> IO ()) -> IO ()
 test build = do
     build ["clean"]
     build ["or"]

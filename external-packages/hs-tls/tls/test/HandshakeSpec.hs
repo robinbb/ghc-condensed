@@ -3434,11 +3434,11 @@ post_handshake_auth_async_finished = do
         sendData ctx "response 1"
         received <- newEmptyMVar
         _ <- forkIO $ recvData ctx >>= putMVar received
-        takeMVar cvSeen
+        void (takeMVar cvSeen)
         threadDelay 100000 -- for CertificateVerify to be processed
         check False `shouldReturn` PHAPending
         getClientCertificateChain ctx `shouldReturn` Nothing
-        join $ takeMVar held
+        void $ join $ takeMVar held
         check True `shouldReturn` PHAAccepted (fst cred)
         getClientCertificateChain ctx `shouldReturn` Just (fst cred)
         sendData ctx "response 2"

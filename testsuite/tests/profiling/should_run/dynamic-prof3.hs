@@ -1,7 +1,7 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
-import Control.Monad ((>>))
+import Control.Monad ((>>=), (>>))
 import Prelude (fromInteger)
 
 import Data.List (length)
@@ -12,9 +12,9 @@ import Control.Exception
 main = do
   startHeapProfTimer
   let !t = [0..1000000]
-  evaluate (length t)
+  _ <- evaluate (length t)
   requestHeapCensus
-  evaluate (length t)
+  _ <- evaluate (length t)
   stopHeapProfTimer
 
 

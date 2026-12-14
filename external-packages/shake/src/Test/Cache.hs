@@ -8,7 +8,8 @@ import Data.Function (($), (.))
 import Control.Monad ((=<<))
 import Control.Applicative (Applicative(pure))
 import Text.Show (Show(show))
-import System.IO (appendFile, writeFile)
+import System.IO (IO, appendFile, writeFile)
+import Data.String (String)
 
 import Development.Shake
 import Development.Shake.FilePath
@@ -42,6 +43,7 @@ main = testBuild test $ do
         writeFile' out $ a ++ b
 
 
+test :: ([String] -> IO ()) -> IO ()
 test build = do
     build ["clean"]
     writeFile "trace.txt" ""

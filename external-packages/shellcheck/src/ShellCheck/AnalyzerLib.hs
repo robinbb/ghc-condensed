@@ -162,7 +162,7 @@ pScript s =
 producesComments :: Checker -> String -> Maybe Bool
 producesComments c s = do
         let pr = pScript s
-        prRoot pr
+        void (prRoot pr)
         let spec = defaultSpec pr
         let params = makeParameters spec
         return . not . null $ filterByAnnotation spec params $ runChecker params c

@@ -1,5 +1,5 @@
 {-# LANGUAGE CPP #-}
-import Control.Monad ((>>=), (>>))
+import Control.Monad ((>>=))
 import Prelude (fromInteger, maybe, error)
 import Data.List ((++))
 import Data.Either (Either)
@@ -19,7 +19,7 @@ import qualified Data.List.NonEmpty as NE
 -- to run" instead).
 
 main = do
-  Foreign.newStablePtr stdout
+  _ <- Foreign.newStablePtr stdout
         -- HACK, because when these two threads get blocked on each other,
         -- there's nothing keeping stdout alive so it will get finalized.
         -- SDM 12/3/2004
@@ -29,7 +29,7 @@ main = do
         -- can't see that a and b are both bottom, otherwise the
         -- simplifier will go to town here, resulting in something like
         -- a = a and b = a.
-  forkIO (print a `catch` \NonTermination -> return ())
+  _ <- forkIO (print a `catch` \NonTermination -> return ())
         -- we need to catch in the child thread too, because it might
         -- get sent the NonTermination exception first.
   r <- Control.Exception.try (print b)

@@ -14,7 +14,7 @@ main = (`mapM_` [1..3]) $ \_ -> do
 
   x <- newTVarIO False
 
-  forkIO $ atomically $ writeTVar x True
+  _ <- forkIO $ atomically $ writeTVar x True
 
   traceEventIO "----"
 

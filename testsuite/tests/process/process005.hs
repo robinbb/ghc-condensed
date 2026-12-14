@@ -16,8 +16,8 @@ main :: IO ()
 main = do p <- foldl (>>=) (return stdin) (replicate 10 docat) >>= docat0
           t <- myThreadId
                -- timeout
-          forkIO $ do threadDelay 5000000; killThread t
-          waitForProcess p
+          _ <- forkIO $ do threadDelay 5000000; killThread t
+          _ <- waitForProcess p
           putStrLn "end"
           return ()
 

@@ -6,7 +6,7 @@ import Data.Function (($), (.))
 import Data.Eq (Eq((/=)))
 import Data.String (String)
 import Text.Show (Show(show))
-import System.IO (putStrLn, writeFile)
+import System.IO (IO, putStrLn, writeFile)
 
 import Development.Shake
 import Development.Shake.FilePath
@@ -51,6 +51,7 @@ main = testBuildArgs test opts $ \xs -> do
                                       _ -> error "want: unexpected value"
 
 
+test :: ([String] -> IO ()) -> IO ()
 test build = do
     build ["clean"]
     -- Useful, if the error message starts crashing...

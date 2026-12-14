@@ -20,7 +20,7 @@ import Control.Applicative (Applicative(pure, (<*)))
 import Data.Eq (Eq((/=)))
 import System.IO (FilePath)
 import Control.Exception
-import Control.Monad ((<=<), (<$!>))
+import Control.Monad (void, (<=<), (<$!>))
 import Control.Monad.IO.Class (MonadIO)
 import Data.Maybe (fromMaybe)
 import HsLua as Lua hiding (Operation (Div))
@@ -106,7 +106,7 @@ loadCustom luaFile = do
             -- Call writer with document and writer options as arguments.
             liftIO $ withGCManagedState luaState $ do
               unPandocLua (PandocMonad.putCommonState st)
-              getfield registryindex writerField
+              void (getfield registryindex writerField)
               push doc
               pushWriterOptions opts
               callTrace 2 1
@@ -121,7 +121,7 @@ loadCustom luaFile = do
           st <- PandocMonad.getCommonState
           liftIO $ withGCManagedState luaState $ do
             unPandocLua (PandocMonad.putCommonState st)
-            getfield registryindex writerField
+            void (getfield registryindex writerField)
             push doc
             pushWriterOptions opts
             callTrace 2 1
@@ -171,7 +171,7 @@ inLua st luaAction = do
 -- | Returns the ByteStringReader function
 byteStringReader :: (PandocMonad m, MonadIO m) => GCManagedState -> Reader m
 byteStringReader st = ByteStringReader $ \ropts input -> inLua st $ do
-  getfield registryindex readerField
+  void (getfield registryindex readerField)
   push input
   push ropts
   pcallTrace 2 1 >>= \case
@@ -182,7 +182,7 @@ byteStringReader st = ByteStringReader $ \ropts input -> inLua st $ do
 textReader :: (PandocMonad m, MonadIO m) => GCManagedState -> Reader m
 textReader st = TextReader $ \ropts srcs -> inLua st $ do
   let input = toSources srcs
-  getfield registryindex readerField
+  void (getfield registryindex readerField)
   push input
   push ropts
   pcallTrace 2 1 >>= \case

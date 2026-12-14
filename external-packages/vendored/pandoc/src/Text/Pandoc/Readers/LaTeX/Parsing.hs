@@ -1401,7 +1401,7 @@ specialChars = Set.fromList "#$%&~_^\\{}"
 endline :: PandocMonad m => LP m ()
 endline = try $ do
   newlineTok
-  lookAhead anyTok
+  void (lookAhead anyTok)
   notFollowedBy blankline
 
 blankline :: PandocMonad m => LP m ()
@@ -1443,7 +1443,7 @@ egroup = do
 
 grouped :: (PandocMonad m,  Monoid a) => LP m a -> LP m a
 grouped parser = try $ do
-  bgroup
+  void bgroup
   -- first we check for an inner 'grouped', because
   -- {{a,b}} should be parsed the same as {a,b}
   try (grouped parser <* egroup) <|> (mconcat <$> manyTill parser egroup)
@@ -1482,12 +1482,12 @@ bracedOrToken = braced <|> ((:[]) <$> (anyControlSeq <|> singleChar))
 
 bracketed :: PandocMonad m => Monoid a => LP m a -> LP m a
 bracketed parser = try $ do
-  symbol '['
+  void (symbol '[')
   mconcat <$> manyTill parser (symbol ']')
 
 bracketedToks :: PandocMonad m => LP m [Tok]
 bracketedToks = do
-  symbol '['
+  void (symbol '[')
   concat <$> manyTill ((snd <$> withRaw (try braced)) <|> count 1 anyTok)
                       (symbol ']')
 
@@ -1655,7 +1655,7 @@ verbTok stopchar = do
 
 parenWrapped :: PandocMonad m => Monoid a => LP m a -> LP m a
 parenWrapped parser = try $ do
-  symbol '('
+  void (symbol '(')
   mconcat <$> manyTill parser (symbol ')')
 
 dimenarg :: PandocMonad m => LP m Text
@@ -1670,7 +1670,7 @@ dimenarg = try $ do
                      Nothing -> False)
             pure s1)
   s2 <- option "" $ try $ do
-          symbol '.'
+          void (symbol '.')
           Tok _ _ t <-  satisfyTok isWordTok
           return ("." <> t)
   let s = s1 <> s2
@@ -1710,7 +1710,7 @@ keyval = try $ do
                          (symbol '-' <|> symbol '_' <|> satisfyTok isWordTok))
   sp
   val <- option mempty $ do
-           symbol '='
+           void (symbol '=')
            sp
            (untokenize <$> braced) <|>
              (mconcat <$> many1 (
@@ -1751,14 +1751,14 @@ stripTrailingNewline t =
 
 begin_ :: PandocMonad m => Text -> LP m ()
 begin_ t = try (do
-  controlSeq "begin"
+  void (controlSeq "begin")
   spaces
   txt <- untokenize <$> braced
   guard (t == txt)) <?> ("\\begin{" ++ T.unpack t ++ "}")
 
 end_ :: PandocMonad m => Text -> LP m ()
 end_ t = try (do
-  controlSeq "end"
+  void (controlSeq "end")
   spaces
   txt <- untokenize <$> braced
   guard $ t == txt) <?> ("\\end{" ++ T.unpack t ++ "}")
@@ -1783,18 +1783,18 @@ getRawCommand name txt = do
              | name `elem` ["hfil", "hfill", "vfil", "vfill",
                             "hfilneg", "vfilneg"] -> return ()
              | name `elem` ["hskip", "vskip", "mskip"] -> do
-                 dimenarg
+                 void dimenarg
                  skipMany $ try $ do
                    sp
-                   satisfyTok $
-                     \case
-                       Tok _ Word "plus" -> True
-                       Tok _ Word "minus" -> True
-                       _ -> False
+                   void $ satisfyTok $
+                            \case
+                              Tok _ Word "plus" -> True
+                              Tok _ Word "minus" -> True
+                              _ -> False
                    dimenarg
              | otherwise -> do
                skipopts
-               option "" (try dimenarg)
+               void (option "" (try dimenarg))
                void $ many braced
   return $ txt <> untokenize rawargs
 
@@ -1812,7 +1812,7 @@ skipopts = skipMany (void overlaySpecification <|> void rawopt)
 -- opts in angle brackets are used in beamer
 overlaySpecification :: PandocMonad m => LP m Text
 overlaySpecification = try $ do
-  symbol '<'
+  void (symbol '<')
   t <- untokenize <$> manyTill overlayTok (symbol '>')
   -- see issue #3368
   guard $ not (T.all isLetter t) ||
@@ -1875,7 +1875,7 @@ getNextNumber getCurrentNum = do
 
 label :: PandocMonad m => LP m ()
 label = do
-  controlSeq "label"
+  void (controlSeq "label")
   t <- braced
   updateState $ \st -> st{ sLastLabel = Just $ untokenize t }
 

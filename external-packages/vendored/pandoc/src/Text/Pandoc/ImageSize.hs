@@ -348,9 +348,9 @@ pPdfSize :: A.Parser ImageSize
 pPdfSize =
   (A.takeWhile1 (/= '/') *> pPdfSize)
   <|>
-  (do A.string "/MediaBox"
+  (do _ <- A.string "/MediaBox"
       A.skipSpace
-      A.char8 '['
+      _ <- A.char8 '['
       A.skipSpace
       [x1,y1,x2,y2] <- A.count 4 $ do
         A.skipSpace
@@ -359,7 +359,7 @@ pPdfSize =
           Just (r :: Double) -> return $ floor r
           Nothing            -> mzero
       A.skipSpace
-      A.char8 ']'
+      _ <- A.char8 ']'
       return $ ImageSize{
               pxX  = x2 - x1
             , pxY  = y2 - y1
@@ -367,9 +367,9 @@ pPdfSize =
             , dpiY = 72 }
   )
   <|> -- if we encounter a compressed object stream, uncompress it (#10902)
-  (do A.string "/Type"
+  (do _ <- A.string "/Type"
       A.skipSpace
-      A.string "/ObjStm"
+      _ <- A.string "/ObjStm"
       _ <- A.manyTill pLine (A.string "stream" *> pEol)
       stream <- pTakeUntil "endstream"
       case A.parseOnly pPdfSize <$> safeDecompress stream of
@@ -656,9 +656,9 @@ emfSize img =
 -- and RFC 6386
 pWebpSize :: AW.Parser ImageSize
 pWebpSize = do
-  AW.string "RIFF"
-  AW.take 4
-  AW.string "WEBP"
+  _ <- AW.string "RIFF"
+  _ <- AW.take 4
+  _ <- AW.string "WEBP"
   (w, h) <- lossy <|> lossless <|> extended
   return $ def
     { pxX = w
@@ -671,14 +671,14 @@ pWebpSize = do
       word <- getWord16le
       return $ word .&. 0x3FFF
     lossy = do
-      AW.string "VP8 "
-      AW.take 4 -- length in bytes of VP8 Lossy stream size
+      _ <- AW.string "VP8 "
+      _ <- AW.take 4 -- length in bytes of VP8 Lossy stream size
       keyFrame <-  AW.anyWord8
       guard $ keyFrame .&. 1 == 0
-      AW.take 2 -- remaining bytes of frame header
-      AW.word8 0x9d  -- VP8 keyframe magic
-      AW.word8 0x01
-      AW.word8 0x2a
+      _ <- AW.take 2 -- remaining bytes of frame header
+      _ <- AW.word8 0x9d  -- VP8 keyframe magic
+      _ <- AW.word8 0x01
+      _ <- AW.word8 0x2a
       width16 <- AW.take 2
       height16 <- AW.take 2
       case (decode lossySize width16, decode lossySize height16) of
@@ -690,9 +690,9 @@ pWebpSize = do
     losslessSizes = runGetOrFail getWord32le
     losslessSize word = 1 + (word .&. 0x3FFF)
     lossless = do
-      AW.string "VP8L"
-      AW.take 4 -- length in bytes of VP8 Lossless chunk size
-      AW.word8 0x2f  -- webp lossless stream magic
+      _ <- AW.string "VP8L"
+      _ <- AW.take 4 -- length in bytes of VP8 Lossless chunk size
+      _ <- AW.word8 0x2f  -- webp lossless stream magic
       sizes <- AW.take 4
       case decode losslessSizes sizes of
         Just word -> return ( toInteger $ losslessSize word
@@ -703,8 +703,8 @@ pWebpSize = do
       high <- toInteger <$> getWord8
       return $ 1 + (high `shiftL` 16) + (low)
     extended = do
-      AW.string "VP8X"
-      AW.take 8  -- VP8X chunk length, flags and reserved area
+      _ <- AW.string "VP8X"
+      _ <- AW.take 8  -- VP8X chunk length, flags and reserved area
       width24 <- AW.take 3
       height24 <- AW.take 3
       case (decode extendedSize width24, decode extendedSize height24) of

@@ -1,6 +1,6 @@
 {-# LANGUAGE DeriveTraversable #-}
 
-import Control.Monad ((>>))
+import Control.Monad ((>>=))
 import Prelude (fromInteger)
 import Data.List (sum)
 import Data.Function (($))
@@ -31,5 +31,5 @@ replaceManyTimes xs = appEndo
 
 main :: IO ()
 main = do
-  evaluate $ sum $ replaceManyTimes t7
+  _ <- evaluate $ sum $ replaceManyTimes t7
   pure ()

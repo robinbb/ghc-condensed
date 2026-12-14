@@ -66,7 +66,7 @@ snapshot v1 v2 = do s1 <- readTVar v1
                     return (s1, s2)
 
 main :: IO ()
-main = do newStablePtr stdout
+main = do _ <- newStablePtr stdout
           iteration 10
 
 iteration :: Int -> IO ()

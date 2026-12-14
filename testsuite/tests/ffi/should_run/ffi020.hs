@@ -10,7 +10,7 @@ main = do
   let finalize p = do
         putStrLn ("finalize: " ++ show p)
         free p
-  allocToForeignPtr finalize (mallocBytes 4096)
+  _ <- allocToForeignPtr finalize (mallocBytes 4096)
   forever performGC
 
 allocToForeignPtr :: (Ptr a -> IO ())    -- finalizer

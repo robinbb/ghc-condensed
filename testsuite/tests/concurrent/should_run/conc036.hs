@@ -18,12 +18,12 @@ foreign import ccall unsafe "sleep" sleepBlock :: Int -> IO ()
 
 main :: IO ()
 main = do
-  newStablePtr stdout -- prevent stdout being finalized, sigh
+  _ <- newStablePtr stdout -- prevent stdout being finalized, sigh
   th <- newEmptyMVar
-  forkIO $ do
-     putStrLn "newThread started"
-     sleep 1
-     putMVar th "child"
+  _ <- forkIO $ do
+          putStrLn "newThread started"
+          sleep 1
+          putMVar th "child"
   threadDelay 500000
   yield -- another hack, just in case child yields right after "sleep 1"
   putMVar th "main" `catch` (\BlockedIndefinitelyOnMVar -> return ())

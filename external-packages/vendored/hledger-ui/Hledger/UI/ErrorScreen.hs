@@ -25,7 +25,7 @@ import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False, True), not, otherwise)
 import Data.Function (($), (.))
 import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)))
+import Control.Monad (void, Monad(return, (>>=)))
 import Data.Int (Int)
 import Data.String (String)
 import Data.Semigroup (Semigroup((<>)))
@@ -110,12 +110,12 @@ esHandle ev = do
 
             -- E: run editor, reload the journal.
             VtyEvent (EvKey (KChar 'E') []) -> do
-              suspendAndResume' $ do
-                let
-                  (pos,f) = case parsewithString hledgerparseerrorpositionp _essError of
-                              Right (f',l,c) -> (Just (l, Just c),f')
-                              Left  _       -> (endPosition, journalFilePath j)
-                runEditor pos f
+              void $ suspendAndResume' $ do
+                       let
+                         (pos,f) = case parsewithString hledgerparseerrorpositionp _essError of
+                                     Right (f',l,c) -> (Just (l, Just c),f')
+                                     Left  _       -> (endPosition, journalFilePath j)
+                       runEditor pos f
               esReloadIfFileChanged copts d j ui
 
             VtyEvent (EvKey (KChar 'I') []) -> uiToggleBalanceAssertions d (popScreen ui)
@@ -145,21 +145,21 @@ esHandle ev = do
 -- Keep in sync with 'Hledger.Data.Transaction.showGenericSourcePos'
 hledgerparseerrorpositionp :: ParsecT Void String t (String, Int, Int)
 hledgerparseerrorpositionp = do
-  anySingle `manyTill` char '"'
+  void (anySingle `manyTill` char '"')
   f <- anySingle `manyTill` (oneOf ['"','\n'])
   choice [
       do
-          string " (line "
+          void (string " (line ")
           l <- read <$> some digitChar
-          string ", column "
+          void (string ", column ")
           c <- read <$> some digitChar
           return (f, l, c),
       do
-          string " (lines "
+          void (string " (lines ")
           l <- read <$> some digitChar
-          char '-'
-          some digitChar
-          char ')'
+          void (char '-')
+          void (some digitChar)
+          void (char ')')
           return (f, l, 1)
       ]
 

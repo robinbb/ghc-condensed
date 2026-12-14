@@ -101,13 +101,13 @@ definitionListDefinitionBlockSpec = BlockSpec
      { blockType           = "DefinitionListDefinition"
      , blockStart          = try $ do
          initcol <- sourceColumn <$> getPosition
-         gobbleUpToSpaces 3
+         _ <- gobbleUpToSpaces 3
          pos <- getPosition
-         symbol ':' <|> symbol '~'
-         lookAhead whitespace
-         try (gobbleUpToSpaces 4 <* notFollowedBy whitespace)
-           <|> gobbleSpaces 1
-           <|> 1 <$ lookAhead lineEnd
+         _ <- symbol ':' <|> symbol '~'
+         _ <- lookAhead whitespace
+         _ <- try (gobbleUpToSpaces 4 <* notFollowedBy whitespace)
+                <|> gobbleSpaces 1
+                <|> 1 <$ lookAhead lineEnd
          finalcol <- sourceColumn <$> getPosition
          (Node bdata children : rest) <- nodeStack <$> getState
          let definitionIndent :: Int
@@ -176,7 +176,7 @@ definitionListDefinitionBlockSpec = BlockSpec
      , blockContinue       = \node@(Node ndata _cs) -> do
          pos <- getPosition
          let definitionIndent = fromDyn (blockData ndata) 0
-         gobbleSpaces definitionIndent <|> 0 <$ lookAhead blankLine
+         _ <- gobbleSpaces definitionIndent <|> 0 <$ lookAhead blankLine
          return $! (pos, node)
      , blockConstructor    = fmap mconcat . renderChildren
      , blockFinalize       = defaultFinalizer

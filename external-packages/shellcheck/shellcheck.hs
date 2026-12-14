@@ -317,7 +317,7 @@ parseOption flag options =
             throwError NoProblems
 
         Flag "list-optional" _ -> do
-            liftIO printOptional
+            void (liftIO printOptional)
             throwError NoProblems
 
         Flag "help" _ -> do

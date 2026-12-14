@@ -504,7 +504,7 @@ completeWord cenv input isWordChar completer
   = completeWordPrim cenv input isWordChar cenvCompleter
   where
     cenvCompleter cenv input
-      = do addCompletions cenv (completer input)
+      = do _ <- addCompletions cenv (completer input)
            return ()
 
 -- | @completeQuotedWord compl input isWordChar completer@: 
@@ -529,7 +529,7 @@ completeQuotedWord cenv input isWordChar completer
   = completeWordPrim cenv input isWordChar cenvCompleter
   where
     cenvCompleter cenv input
-      = do addCompletions cenv (completer input)
+      = do _ <- addCompletions cenv (completer input)
            return ()
   
 -- | @completeQuotedWordEx compl input isWordChar escapeChar quoteChars completer@: 
@@ -545,7 +545,7 @@ completeQuotedWordEx cenv input isWordChar escapeChar quoteChars completer
   = completeQuotedWordPrimEx cenv input isWordChar escapeChar quoteChars cenvCompleter 
   where
     cenvCompleter cenv input 
-      = do addCompletions cenv (completer input)
+      = do _ <- addCompletions cenv (completer input)
            return ()
 
 

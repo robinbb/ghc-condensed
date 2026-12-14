@@ -22,5 +22,5 @@ main = do
 async :: IO a -> IO (MVar a)
 async io = do
   m <- newEmptyMVar
-  forkIO (io >>= putMVar m)
+  void (forkIO (io >>= putMVar m))
   return m

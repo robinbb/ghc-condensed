@@ -11,7 +11,7 @@ import Data.Bounded (Bounded)
 import Data.Enum (Enum)
 import Data.String (String)
 import Text.Show (Show)
-import System.IO (FilePath, writeFile)
+import System.IO (IO, FilePath, writeFile)
 import Prelude (error)
 
 import Control.Monad.Extra
@@ -54,6 +54,7 @@ main = testBuildArgs test optionsEnum $ \args -> do
                                                  copyFile' "In.txt" out2
                                                 _ -> error "die: unexpected value"
 
+test :: ([String] -> IO ()) -> IO ()
 test build =
     forM_ [[],["--share-copy"]] $ \args -> do
         let setIn = writeFile "In.txt"

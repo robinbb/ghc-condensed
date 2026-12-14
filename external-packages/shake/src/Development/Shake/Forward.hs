@@ -154,11 +154,11 @@ newtype With a = With a
 --   information changes, the 'Action' will be rerun.
 cacheActionWith :: (Typeable a, Binary a, Show a, Typeable b, Binary b, Show b, Typeable c, Binary c, Show c) => a -> b ->  Action c -> Action c
 cacheActionWith key argument action = do
-    cacheAction (With argument) $ do
-        alwaysRerun
-        pure argument
+    void $ cacheAction (With argument) $ do
+               alwaysRerun
+               pure argument
     cacheAction key $ do
-        apply1 $ mkForward $ With argument
+        void $ apply1 $ mkForward $ With argument
         action
 
 -- | Apply caching to an external command using the same arguments as 'cmd'.

@@ -66,7 +66,7 @@ main = do
 time :: IO a -> IO Double
 time action = do
     start <- getCPUTime
-    action
+    _ <- action
     end   <- getCPUTime
     return $! (fromIntegral (end - start)) / (10^12)
 

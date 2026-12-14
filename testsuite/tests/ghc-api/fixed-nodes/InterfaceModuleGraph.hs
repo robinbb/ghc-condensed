@@ -54,7 +54,7 @@ main = do
       setTargets targets
 
       -- Compile interfaces for our modules
-      load LoadAllTargets
+      _ <- load LoadAllTargets
 
       hsc_env <- getSession
       setSession $ hsc_env { hsc_dflags = (hsc_dflags hsc_env) { ghcMode = OneShot } }

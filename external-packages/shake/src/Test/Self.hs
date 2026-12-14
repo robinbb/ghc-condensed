@@ -44,7 +44,7 @@ main = testBuild (notCI . defaultTest) $ do
     let ghc args = do
             trackAllow ["**/package.cache", "**/.ghc.environment.*"]
             -- since ghc-pkg includes the ghc package, it changes if the version does
-            ghcPkg $ GhcPkg ()
+            void $ ghcPkg $ GhcPkg ()
             flags <- ghcFlags $ GhcFlags ()
             cmd "ghc" flags args
 

@@ -18,25 +18,28 @@ getPosnAndPrint h = do
   putStrLn ("At position: " ++ show x ++ ", found: " ++ show v)
   return x
 
+recordDoAndRepos :: Handle -> IO () -> IO ()
 recordDoAndRepos h a = do
   x <- getPosnAndPrint h
   a 
   hSeek h AbsoluteSeek x
-  getPosnAndPrint h
+  _ <- getPosnAndPrint h
   return ()
 
+recordDoAndRepos2 :: Handle -> IO () -> IO ()
 recordDoAndRepos2 h a = do
   x <- getPosnAndPrint h
   a 
   hSeek h AbsoluteSeek x
-  getPosnAndPrint h
+  _ <- getPosnAndPrint h
   return ()
 
+recordDoAndRepos3 :: Handle -> IO () -> IO ()
 recordDoAndRepos3 h a = do
   x <- getPosnAndPrint h
   a 
   hSeek h SeekFromEnd (negate (x + 1))
-  getPosnAndPrint h
+  _ <- getPosnAndPrint h
   return ()
 
 file = "hTell001.hs"

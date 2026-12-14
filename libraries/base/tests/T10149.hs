@@ -12,11 +12,11 @@ main = do
       unmask $ restore $ getMaskingState >>= print
 
     mv <- newEmptyMVar
-    mask_ $ -- start with exceptions masked
-      mask $ \restore -> forkIOWithUnmask $ \unmask -> unmask $
-        restore $ getMaskingState >>= print >> putMVar mv ()
+    _ <- mask_ $ -- start with exceptions masked
+           mask $ \restore -> forkIOWithUnmask $ \unmask -> unmask $
+             restore $ getMaskingState >>= print >> putMVar mv ()
     takeMVar mv
-    uninterruptibleMask_ $ -- start with exceptions uninterruptibly masked
-      uninterruptibleMask $ \restore -> forkIOWithUnmask $ \unmask -> unmask $
-        restore $ getMaskingState >>= print >> putMVar mv ()
+    _ <- uninterruptibleMask_ $ -- start with exceptions uninterruptibly masked
+           uninterruptibleMask $ \restore -> forkIOWithUnmask $ \unmask -> unmask $
+             restore $ getMaskingState >>= print >> putMVar mv ()
     takeMVar mv

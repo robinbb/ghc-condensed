@@ -39,7 +39,7 @@ testOneFile libdir fileName = do
                          , targetAllowObjCode = True
                          , targetUnitId = homeUnitId_ dflags
                          , targetContents = Nothing }
-        load LoadAllTargets
+        _ <- load LoadAllTargets
         modSum <- getModSummary m
         p <- GHC.parseModule modSum
         return p

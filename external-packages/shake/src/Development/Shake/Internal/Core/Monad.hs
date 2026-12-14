@@ -215,7 +215,7 @@ throwRAW = liftIO . throwIO
 finallyRAW :: RAW k v ro rw a -> RAW k v ro rw b -> RAW k v ro rw a
 finallyRAW a undo = do
     r <- catchRAW a (\e -> undo >> throwRAW e)
-    undo
+    void undo
     pure r
 
 

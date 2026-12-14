@@ -30,9 +30,9 @@ main = do
    alloca $ \ptr_i -> do
       poke ptr_i (1 :: Word)
       w1 <- newEmptyMVar :: IO (MVar Word)
-      forkIO $ do
-         v <- swapN 50000 2 ptr_i
-         putMVar w1 v
+      _ <- forkIO $ do
+              v <- swapN 50000 2 ptr_i
+              putMVar w1 v
 
       v2 <- swapN 50000 3 ptr_i
       v1 <- takeMVar w1

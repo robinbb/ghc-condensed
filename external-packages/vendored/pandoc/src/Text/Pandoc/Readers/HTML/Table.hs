@@ -89,7 +89,7 @@ pCol = try $ do
 
 pColgroup :: PandocMonad m => TagParser m [Either Int ColWidth]
 pColgroup = try $ do
-  pSatisfy (matchTagOpen "colgroup" [])
+  _ <- pSatisfy (matchTagOpen "colgroup" [])
   skipMany pBlank
   manyTill pCol (pCloses "colgroup" <|> eof) <* skipMany pBlank
 

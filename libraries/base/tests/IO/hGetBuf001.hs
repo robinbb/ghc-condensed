@@ -21,9 +21,9 @@ import Control.Monad
 main = do
   -- test should run quickly, but arrange to kill it if it hangs for any reason:
   main_t <- myThreadId
-  forkIO $ do
-        threadDelay 10000000
-        throwTo main_t (ErrorCall "killed")
+  _ <- forkIO $ do
+             threadDelay 10000000
+             throwTo main_t (ErrorCall "killed")
 
   zipWithM_ ($)
           [ f rbuf wbuf
@@ -62,7 +62,7 @@ hGetBufTest rbuf wbuf n = do
   finished <- newEmptyMVar
   hSetBuffering hread rbuf
   hSetBuffering hwrite wbuf
-  forkIO (readProc m1 m2 finished hread)
+  _ <- forkIO (readProc m1 m2 finished hread)
   writeProc m1 m2 hwrite
   takeMVar finished
   putStrLn ("test " ++ show n ++ " OK")
@@ -124,7 +124,7 @@ hGetBufNBTest rbuf wbuf n = do
   finished <- newEmptyMVar
   hSetBuffering hread rbuf
   hSetBuffering hwrite wbuf
-  forkIO (readProcNB m1 m2 finished hread)
+  _ <- forkIO (readProcNB m1 m2 finished hread)
   writeProcNB m1 m2 hwrite
   takeMVar finished
   putStrLn ("test " ++ show n ++ " OK")
@@ -168,7 +168,7 @@ writeProcNB m1 m2 h = do
     loop n =
         withCStringLen msg  $ \ (s,len) -> do
           takeMVar m2
-          hPutBufNonBlocking h s len
+          _ <- hPutBufNonBlocking h s len
           hFlush h
           putMVar m1 ()
           loop (n-1)
@@ -193,7 +193,7 @@ hGetBufSomeTest rbuf wbuf n = do
   finished <- newEmptyMVar
   hSetBuffering hread rbuf
   hSetBuffering hwrite wbuf
-  forkIO (readProcSome m1 m2 finished hread)
+  _ <- forkIO (readProcSome m1 m2 finished hread)
   writeProcNB m1 m2 hwrite
   takeMVar finished
   putStrLn ("test " ++ show n ++ " OK")

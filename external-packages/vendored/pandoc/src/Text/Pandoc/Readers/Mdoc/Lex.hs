@@ -116,9 +116,9 @@ eofline = do
 
 lexComment :: PandocMonad m => Lexer m MdocTokens
 lexComment = do
-  try $ string ".\\\""
+  void $ try $ string ".\\\""
   skipMany $ noneOf "\n"
-  eofline
+  void eofline
   return mempty
 
 argText :: PandocMonad m => Lexer m T.Text
@@ -132,14 +132,14 @@ spaceTabChar = T.singleton <$> spaceChar
 
 quotedArg :: PandocMonad m => Lexer m T.Text
 quotedArg = do
-  quoteChar
+  void quoteChar
   t <- mconcat <$> many (try innerQuote <|> escape <|> regularText <|> spaceTabChar)
-  quoteChar
+  void quoteChar
   notFollowedBy quoteChar
   return t
   where
     innerQuote = do
-      string "\"\""
+      void (string "\"\"")
       return "\""
 
 anyText :: PandocMonad m => Lexer m T.Text
@@ -206,7 +206,7 @@ lexTextLine = do
   pos <- getPosition
   guard $ sourceColumn pos == 1
   t <- mconcat <$> many anyText
-  eofline
+  void eofline
   if T.null $ T.strip t
      then return $ singleTok $ Blank pos
      else return $ singleTok $ Str t pos
@@ -215,7 +215,7 @@ lexControlLine :: PandocMonad m => Lexer m MdocTokens
 lexControlLine = do
   pos <- getPosition
   guard $ sourceColumn pos == 1
-  char '.'
+  void (char '.')
   eofline *> mempty <|> do
     m@(Macro name _) <- lexMacro
     -- .Ns macros at the start of a line are ignored. We'd have to look behind

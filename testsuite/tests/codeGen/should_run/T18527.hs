@@ -2,7 +2,7 @@
 
 module Main where
 
-import Control.Monad ((>>), (>>=))
+import Control.Monad ((>>=))
 import Prelude (fromInteger)
 
 import Control.Monad (Monad(return))
@@ -20,7 +20,7 @@ offending :: Int64 -> Int64 -> Word32 -> IO ()
 offending h i id = do
     oldMask <- sendMessage h (2245) i 0
     let newMask = setBit oldMask (fromIntegral id)
-    sendMessage h (2244) i newMask
+    _ <- sendMessage h (2244) i newMask
     return ()
 
 foreign import ccall "func"

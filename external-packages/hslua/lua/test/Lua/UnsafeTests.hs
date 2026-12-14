@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -Wno-deprecations #-}
-{-# OPTIONS_GHC -Wno-unused-do-bind        #-}
 {-|
 Module      : Lua.UnsafeTests
 Copyright   : © 2021-2026 Albert Krewinkel
@@ -88,7 +87,7 @@ tests = testGroup "Unsafe"
 
           lua_pop l 1               -- drop table t
           lua_pushinteger l 1
-          lua_rawget l (nth 2)
+          _ <- lua_rawget l (nth 2)
           lua_tointegerx l top nullPtr
     ]
 
@@ -106,7 +105,7 @@ tests = testGroup "Unsafe"
         lua_pushglobaltable l
         withCStringLen "foo" $ \(ptr, len) ->
           lua_pushlstring l ptr (fromIntegral len)
-        lua_rawget l (nth 2)
+        _ <- lua_rawget l (nth 2)
         lua_tonumberx l top nullPtr
     ]
 

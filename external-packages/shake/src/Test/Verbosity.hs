@@ -8,6 +8,8 @@ import Data.Function (($))
 import Data.Functor (Functor(fmap))
 import Control.Applicative (Applicative(pure))
 import Text.Show (Show(show))
+import Data.String (String)
+import System.IO (IO)
 
 import Development.Shake
 import Test.Type
@@ -31,6 +33,7 @@ main = testBuild test $ do
         z <- getVerbosity
         writeFile' out $ unwords $ map show $ [x] ++ ys ++ [z]
 
+test :: ([String] -> IO ()) -> IO ()
 test build = do
     build ["out.txt","--clean"]
     assertContents "in.txt" "Info Info"

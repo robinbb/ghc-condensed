@@ -171,9 +171,9 @@ pEnclosed parser = P.try $ do
 
 pParens :: Monad m => Parser m a -> Parser m a
 pParens parser = do
-  P.char '('
+  _ <- P.char '('
   result <- parser
-  P.char ')'
+  _ <- P.char ')'
   return result
 
 pInside :: Monad m
@@ -195,14 +195,14 @@ pConditional = do
     -- if newline after the "if", then a newline after "endif" will be swallowed
     ifContents <- pTemplate
     elseContents <- P.option mempty (pElse multiline <|> pElseIf)
-    pEnclosed (P.string "endif")
+    _ <- pEnclosed (P.string "endif")
     when multiline $ P.option () skipEndline
     return $ Conditional v ifContents elseContents
 
 pElse :: (TemplateTarget a, TemplateMonad m)
       => Bool -> Parser m (Template a)
 pElse multiline = do
-  pEnclosed (P.string "else")
+  _ <- pEnclosed (P.string "else")
   when multiline $ P.option () skipEndline
   pTemplate
 
@@ -216,7 +216,7 @@ pElseIf = do
 
 skipEndline :: Monad m => Parser m ()
 skipEndline = do
-  pEndline
+  _ <- pEndline
   pos <- P.lookAhead $ do
            P.skipMany (P.char ' ' <|> P.char '\t')
            P.getPosition
@@ -225,14 +225,14 @@ skipEndline = do
 pReflowToggle :: (Monoid a, Semigroup a, TemplateMonad m)
               => Parser m (Template a)
 pReflowToggle = do
-  pEnclosed $ P.char '~'
+  _ <- pEnclosed $ P.char '~'
   P.modifyState $ \st -> st{ breakingSpaces = not (breakingSpaces st) }
   return mempty
 
 pNested :: (TemplateTarget a, TemplateMonad m) => Parser m (Template a)
 pNested = do
   col <- P.sourceColumn <$> P.getPosition
-  pEnclosed $ P.char '^'
+  _ <- pEnclosed $ P.char '^'
   oldNested <- nestedCol <$> P.getState
   P.updateState $ \st -> st{ nestedCol = Just col }
   x <- pTemplate
@@ -252,10 +252,10 @@ pForLoop = do
     multiline <- P.option False $ skipEndline >> return True
     contents <- pTemplate
     sep <- P.option mempty $
-             do pEnclosed (P.string "sep")
+             do _ <- pEnclosed (P.string "sep")
                 when multiline $ P.option () skipEndline
                 pTemplate
-    pEnclosed (P.string "endfor")
+    _ <- pEnclosed (P.string "endfor")
     when multiline $ P.option () skipEndline
     return $ Iterate v contents sep
 
@@ -318,7 +318,7 @@ pPartialName :: TemplateMonad m
              => Parser m FilePath
 pPartialName = P.try $ do
   fp <- P.many1 (P.alphaNum <|> P.oneOf ['_','-','.','/','\\'])
-  P.string "()"
+  _ <- P.string "()"
   return fp
 
 pPartial :: (TemplateTarget a, TemplateMonad m)
@@ -360,9 +360,9 @@ removeFinalNewline t =
 
 pSep :: (TemplateTarget a, Monad m) => Parser m (Template a)
 pSep = do
-    P.char '['
+    _ <- P.char '['
     xs <- P.many (P.satisfy (/= ']'))
-    P.char ']'
+    _ <- P.char ']'
     return $ Literal (fromString xs)
 
 pSpaceOrTab :: Monad m => Parser m Char
@@ -371,7 +371,7 @@ pSpaceOrTab = P.satisfy (\c -> c == ' ' || c == '\t')
 pComment :: Monad m => Parser m ()
 pComment = do
   pos <- P.getPosition
-  P.try (P.string "$--")
+  _ <- P.try (P.string "$--")
   P.skipMany (P.satisfy (/='\n'))
   -- If the comment begins in the first column, the line ending
   -- will be consumed; otherwise not.
@@ -402,7 +402,7 @@ pVar = do
 
 pPipe :: Monad m => Parser m Pipe
 pPipe = do
-  P.char '/'
+  _ <- P.char '/'
   pipeName <- P.many1 P.letter
   P.notFollowedBy P.letter
   case pipeName of
@@ -437,9 +437,9 @@ pBlockBorders :: Monad m => Parser m Border
 pBlockBorders = do
   P.skipMany P.space
   let pBorder = do
-        P.char '"'
+        _ <- P.char '"'
         cs <- P.many $ (P.noneOf ['"','\\']) <|> (P.char '\\' >> P.anyChar)
-        P.char '"'
+        _ <- P.char '"'
         P.skipMany P.space
         return $ T.pack cs
   Border <$> P.option mempty pBorder <*> P.option mempty pBorder

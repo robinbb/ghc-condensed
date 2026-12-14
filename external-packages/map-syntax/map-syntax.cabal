@@ -41,7 +41,7 @@ Library
     containers                 >= 0.3 && < 0.6,
     mtl                        >= 2.0 && < 2.3
 
-  ghc-options: -Wall -Wtabs -funbox-strict-fields -Wno-unused-do-bind
+  ghc-options: -Wall -Wtabs -funbox-strict-fields
 
   -- See https://ghc.haskell.org/trac/ghc/wiki/Migration/8.0#base-4.9.0.0
   if impl(ghc >= 8.0)

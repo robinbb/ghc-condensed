@@ -53,7 +53,7 @@ import Text.Parsec (anyChar, char, eof, string, try)
 import Text.Read (readMaybe)
 import Text.Pandoc.Chunks (toTOCTree, SecInfo (..))
 import Data.Tree (Tree(..))
-import Data.Functor ((<&>))
+import Data.Functor (void, (<&>))
 import Data.Sequence (Seq, (|>), (<|))
 import qualified Data.Sequence as Seq
 import Data.Foldable (toList)
@@ -621,16 +621,16 @@ inlineToVimdoc (Span _ inlines) = inlineListToVimdoc inlines
 
 refdocLinkToLink :: Text -> Either PandocError Text
 refdocLinkToLink x = (\parser -> readWith parser Nothing x) $ do
-  string "http" >> optional (char 's') >> string "://"
+  void (string "http" >> optional (char 's') >> string "://")
 
   let vimhelpP = do
-        try (string "vimhelp.org/") <|> string "neo.vimhelp.org/"
+        void (try (string "vimhelp.org/") <|> string "neo.vimhelp.org/")
 
         try (many1Till anyChar (char '#') >> many1TillChar anyChar eof)
           <|> many1TillChar anyChar (try $ string ".html" >> eof)
 
   let neovimP = do
-        string "neovim.io/doc/user/"
+        void (string "neovim.io/doc/user/")
         try (many1Till anyChar (char '#') >> many1TillChar anyChar eof)
           <|> do base <- many1TillChar anyChar (try $ string ".html" >> eof)
                  pure $ base <> ".txt"

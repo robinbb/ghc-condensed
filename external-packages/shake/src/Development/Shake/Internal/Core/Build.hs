@@ -331,8 +331,8 @@ historySave (Ver -> ver) store = whenM historyIsEnabled $ Action $ do
     Local{localProduces, localDepends, localBuiltinVersion, localStack} <- getRW
     liftIO $ do
         -- make sure we throw errors before we get into the history
-        evaluate ver
-        evaluate store
+        void (evaluate ver)
+        void (evaluate store)
         key <- evaluate $ fromMaybe (error "Can't call historySave outside a rule") $ topStack localStack
 
         let produced = reverse $ map snd localProduces

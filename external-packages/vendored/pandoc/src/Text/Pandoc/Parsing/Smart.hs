@@ -118,13 +118,13 @@ singleQuoteStart = do
   -- single quote start can't be right after str
   guard =<< notAfterString
   try $ do
-    char '\''
+    void (char '\'')
     void $ lookAhead (satisfy (not . isSpaceChar))
 
 singleQuoteEnd :: (Stream s m Char, UpdateSourcePos s Char)
                => ParsecT s st m ()
 singleQuoteEnd = try $ do
-  char '\''
+  void (char '\'')
   notFollowedBy alphaNum
 
 -- | Succeeds if the parser is
@@ -144,7 +144,7 @@ doubleQuoteStart :: (HasLastStrPosition st,
 doubleQuoteStart = do
   failIfInQuoteContext InDoubleQuote
   guard =<< notAfterString
-  try $ do char '"'
+  try $ do void (char '"')
            void $ lookAhead (satisfy (not . isSpaceChar))
 
 -- | Parses a closing quote character.
@@ -180,10 +180,10 @@ dash = try $ do
   oldDashes <- extensionEnabled Ext_old_dashes <$> getOption readerExtensions
   if oldDashes
      then do
-       char '-'
+       void (char '-')
        (char '-' >> return (B.str "\8212"))
          <|> (lookAhead digit >> return (B.str "\8211"))
      else do
-       string "--"
+       void (string "--")
        (char '-' >> return (B.str "\8212"))
          <|> return (B.str "\8211")

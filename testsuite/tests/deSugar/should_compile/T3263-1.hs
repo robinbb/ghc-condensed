@@ -1,4 +1,5 @@
--- #3263.  New kind of warning on ignored monadic bindings
+-- #3263.  An ignored monadic binding is an error (GHC-81995, the former
+-- -Wunused-do-bind warning, hard-coded on).
 
 module T3263 where
 
@@ -15,24 +16,24 @@ nullM = return ()
 nonNullM :: IO Int
 nonNullM = return 10
 
--- No warning
+-- No error
 t1 = do
   nonNullM
 
--- No warning
+-- No error
 t2 = nonNullM
 
--- No warning
+-- No error
 t3 = do
   nullM
   nonNullM
 
--- Warning
+-- Error
 t4 = do
   nonNullM
   nullM
 
--- No warning
+-- No error
 t5 = do
   _ <- nonNullM
   nullM

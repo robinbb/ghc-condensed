@@ -298,14 +298,14 @@ eSwitch :: (PandocMonad m, Monoid a)
         -> TagParser m a
 eSwitch constructor parser = try $ do
   guardEnabled Ext_epub_html_exts
-  pSatisfy (matchTagOpen "switch" [])
+  void (pSatisfy (matchTagOpen "switch" []))
   cases <- getFirst . mconcat <$>
             manyTill (First <$> (eCase <* skipMany pBlank) )
               (lookAhead $ try $ pSatisfy (matchTagOpen "default" []))
   skipMany pBlank
   fallback <- pInTags "default" (skipMany pBlank *> parser <* skipMany pBlank)
   skipMany pBlank
-  pSatisfy (matchTagClose "switch")
+  void (pSatisfy (matchTagClose "switch"))
   return $ maybe fallback constructor cases
 
 eCase :: PandocMonad m => TagParser m (Maybe Inlines)
@@ -383,7 +383,7 @@ eTOC = try $ do
 
 pBulletList :: PandocMonad m => TagParser m Blocks
 pBulletList = try $ do
-  pSatisfy (matchTagOpen "ul" [])
+  void (pSatisfy (matchTagOpen "ul" []))
   -- note: if they have an <ol> or <ul> not in scope of a <li>,
   -- treat it as a list item, though it's not valid xhtml...
   skipMany pBlank
@@ -476,7 +476,7 @@ pOrderedList = try $ do
 
 pDefinitionList :: PandocMonad m => TagParser m Blocks
 pDefinitionList = try $ do
-  pSatisfy (matchTagOpen "dl" [])
+  void (pSatisfy (matchTagOpen "dl" []))
   items <- manyTill pDefListItem (pCloses "dl")
   return $ B.definitionList items
 
@@ -655,7 +655,7 @@ pHeader = try $ do
 
 pHrule :: PandocMonad m => TagParser m Blocks
 pHrule = do
-  pSelfClosing (=="hr") (const True)
+  void (pSelfClosing (=="hr") (const True))
   inNotes <- inFootnotes <$> getState
   return $ if inNotes
               then mempty
@@ -694,7 +694,7 @@ pFigure = do
 
 pPreBlock :: PandocMonad m => TagParser m Blocks
 pPreBlock = try $ do
-  pSatisfy (matchTagOpen "pre" [])
+  void (pSatisfy (matchTagOpen "pre" []))
   oldInPre <- inPre <$> getState
   updateState $ \st -> st{ inPre = True }
   contents <- mconcat <$> manyTill block (pCloses "pre" <|> eof)
@@ -836,7 +836,7 @@ pStrikeout =
   pInlinesInTags "s" B.strikeout <|>
     pInlinesInTags "strike" B.strikeout <|>
     pInlinesInTags "del" B.strikeout <|>
-    try (do pSatisfy (matchTagOpen "span" [("class","strikeout")])
+    try (do void (pSatisfy (matchTagOpen "span" [("class","strikeout")]))
             contents <- mconcat <$> manyTill inline (pCloses "span")
             return $ B.strikeout contents)
 
@@ -845,7 +845,7 @@ pUnderline = pInlinesInTags "u" B.underline <|> pInlinesInTags "ins" B.underline
 
 pLineBreak :: PandocMonad m => TagParser m Inlines
 pLineBreak = do
-  pSelfClosing (=="br") (const True)
+  void (pSelfClosing (=="br") (const True))
   return B.linebreak
 
 pLink :: PandocMonad m => TagParser m Inlines
@@ -1062,9 +1062,9 @@ pTagContents =
 
 pRawTeX :: PandocMonad m => InlinesParser m Inlines
 pRawTeX = do
-  lookAhead $ try $ do
-    char '\\'
-    choice $ map (try . string) ["begin", "eqref", "ref"]
+  void $ lookAhead $ try $ do
+           void (char '\\')
+           choice $ map (try . string) ["begin", "eqref", "ref"]
   guardEnabled Ext_raw_tex
   inp <- getInput
   st <- getState
@@ -1193,7 +1193,7 @@ htmlInBalanced :: Monad m
                => (Tag Text -> Bool)
                -> ParsecT Sources st m Text
 htmlInBalanced f = try $ do
-  lookAhead (char '<')
+  void (lookAhead (char '<'))
   sources <- getInput
   let ts = canonicalizeTags
         $ parseTagsOptions parseOptions{ optTagWarning = True,
@@ -1213,7 +1213,7 @@ htmlInBalanced f = try $ do
                           cscontents <- count cs anyChar
                           closetag <- do
                             x <- many (satisfy (/='>'))
-                            char '>'
+                            void (char '>')
                             return (x <> ">")
                           return $ lscontents <> T.pack cscontents <> T.pack closetag
                         _ -> mzero
@@ -1242,7 +1242,7 @@ htmlTag :: (HasReaderOptions st, Monad m)
         => (Tag Text -> Bool)
         -> ParsecT Sources st m (Tag Text, Text)
 htmlTag f = try $ do
-  lookAhead (char '<')
+  void (lookAhead (char '<'))
   startpos <- getPosition
   sources <- getInput
   let inp = sourcesToText sources
@@ -1282,7 +1282,7 @@ htmlTag f = try $ do
                                         (sourceLine startpos + (ln - 1)))
                          col
   let endAngle = try $
-        do char '>'
+        do void (char '>')
            pos <- getPosition
            guard $ pos >= endpos
 
@@ -1294,15 +1294,15 @@ htmlTag f = try $ do
        -- <https://example.org> should NOT be a tag either.
        -- tagsoup will parse it as TagOpen "https:" [("example.org","")]
        guard $ T.last tagname /= ':'
-       char '<'
+       void (char '<')
        rendered <- manyTill anyChar endAngle
        return (next, T.pack $ "<" ++ rendered ++ ">")
   case next of
        TagComment s
          | "<!--" `T.isPrefixOf` inp -> do
-          string "<!--"
-          count (T.length s) anyChar
-          string "-->"
+          void (string "<!--")
+          void (count (T.length s) anyChar)
+          void (string "-->")
           stripComments <- getOption readerStripComments
           if stripComments
              then return (next, "")

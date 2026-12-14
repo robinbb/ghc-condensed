@@ -35,7 +35,7 @@ doit = do
   _ <- getSessionDynFlags
   target <- guessTarget "X.hs" Nothing Nothing
   setTargets [target]
-  load LoadAllTargets
+  _ <- load LoadAllTargets
 
   () <- chaseConstructor (unsafeCoerce False)
   () <- chaseConstructor (unsafeCoerce [1,2,3])

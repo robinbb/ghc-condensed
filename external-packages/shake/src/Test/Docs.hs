@@ -10,7 +10,7 @@ import Data.Tuple (fst)
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))
-import Control.Monad ((=<<))
+import Control.Monad (void, (=<<))
 import Control.Applicative (Applicative(pure))
 import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord((<=), (>), (>=)))
@@ -191,7 +191,7 @@ main = testBuild (notCI . defaultTest) $ do
 
     "Success.txt" %> \out -> do
         putInfo . ("Checking documentation for:\n" ++) =<< readFile' "Files.lst"
-        needModules
+        void needModules
         need ["Main.hs"]
         trackIgnore
         needSource

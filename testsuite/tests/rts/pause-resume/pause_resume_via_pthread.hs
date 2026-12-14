@@ -32,6 +32,6 @@ main = do
     safe_pauseAndResumeViaThread_c countPtr
 
     -- Test rts_pause/rts_resume from a unbound (worker) thread.
-    forkIO $ safe_pauseAndResumeViaThread_c countPtr
+    _ <- forkIO $ safe_pauseAndResumeViaThread_c countPtr
 
     threadDelay 5000000 -- 5 seconds

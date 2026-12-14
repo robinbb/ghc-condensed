@@ -32,7 +32,7 @@ import Text.Parsec
 import qualified Data.Text as T
 import Data.Text (Text)
 import qualified Data.Text.Read as TR
-import Control.Monad (guard, mzero)
+import Control.Monad (void, guard, mzero)
 import Unicode.Char (chr, isDigit, isHexDigit)
 import Data.Maybe (isJust)
 
@@ -2356,7 +2356,7 @@ unEntity ts = untokenize $
 pEntity :: Monad m => ParsecT [Tok] s m Tok
 pEntity = try $ do
   pos <- getPosition
-  symbol '&'
+  void (symbol '&')
   ent <- untokenize <$> (numEntity <|> charEntity)
   case lookupEntity ent of
         Just s  -> return $ Tok WordChars pos s

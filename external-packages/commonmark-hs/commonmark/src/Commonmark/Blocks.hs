@@ -224,7 +224,7 @@ doBlockStarts specs = do
     case res of
       BlockStartMatch -> return ()
       BlockStartNoMatchBefore pos -> do
-        setParserState pst
+        void (setParserState pst)
         unless (pos == initPos) $
           updateState $ \st ->
              st{ failurePositions =
@@ -650,7 +650,7 @@ linkReferenceDef attrParser = try $ do
   startpos <- getPosition
   lab <- pLinkLabel
   guard $ not $ T.all isSpace lab
-  symbol ':'
+  void (symbol ':')
   optional whitespace
   linkpos <- getPosition
   dest <- pLinkDestination
@@ -908,11 +908,11 @@ itemStart :: Monad m
           -> BlockParser m il bl (SourcePos, ListItemData)
 itemStart parseListMarker = do
   beforecol <- sourceColumn <$> getPosition
-  gobbleUpToSpaces 3
+  void (gobbleUpToSpaces 3)
   pos <- getPosition
   ty <- parseListMarker
   aftercol <- sourceColumn <$> getPosition
-  lookAhead whitespace
+  void (lookAhead whitespace)
   numspaces <- try (gobbleUpToSpaces 4 <* notFollowedBy whitespace)
            <|> gobbleSpaces 1
            <|> 1 <$ lookAhead lineEnd
@@ -997,9 +997,9 @@ thematicBreakSpec = BlockSpec
                               <|> symbol '*'
             skipWhile (hasType Spaces)
             let tbchar = symbol c <* skipWhile (hasType Spaces)
-            count 2 tbchar
+            void (count 2 tbchar)
             skipMany tbchar
-            (do lookAhead lineEnd
+            (do void (lookAhead lineEnd)
                 addNodeToStack (Node (defBlockData thematicBreakSpec){
                                    blockStartPos = [pos] } [])
                 return BlockStartMatch) <|>
@@ -1124,7 +1124,7 @@ rawHtmlSpec = BlockSpec
          pos <- getPosition
          (rawHtmlType, toks) <- withRaw $
            do nonindentSpaces
-              symbol '<'
+              void (symbol '<')
               ty <- choice $ map (\n -> n <$ startCond n) [1..7]
               -- some blocks can end on same line
               finished <- option False $ do
@@ -1172,36 +1172,36 @@ rawHtmlSpec = BlockSpec
 
 startCond :: Monad m => Int -> BlockParser m il bl ()
 startCond 1 = void $ try $ do
-  satisfyWord (isOneOfCI ["script","pre","style","textarea"])
+  void (satisfyWord (isOneOfCI ["script","pre","style","textarea"]))
   spaceTok
      <|> symbol '>'
      <|> lookAhead lineEnd
 startCond 2 = void $ try $ do
-  symbol '!'
-  symbol '-'
+  void (symbol '!')
+  void (symbol '-')
   symbol '-'
 startCond 3 = void $ symbol '?'
 startCond 4 = void $ try $ do
-  symbol '!'
+  void (symbol '!')
   satisfyWord (\t -> case T.uncons t of
                           Just (c, _) -> isAsciiLetter c
                           _           -> False)
 startCond 5 = void $ try $ do
-  symbol '!'
-  symbol '['
-  satisfyWord (== "CDATA")
+  void (symbol '!')
+  void (symbol '[')
+  void (satisfyWord (== "CDATA"))
   symbol '['
 startCond 6 = void $ try $ do
   optional (symbol '/')
-  satisfyWord (isOneOfCI ["address", "article", "aside", "base",
-    "basefont", "blockquote", "body", "caption", "center", "col",
-    "colgroup", "dd", "details", "dialog", "dir", "div", "dl",
-    "dt", "fieldset", "figcaption", "figure", "footer", "form", "frame",
-    "frameset", "h1", "h2", "h3", "h4", "h5", "h6", "head", "header",
-    "hr", "html", "iframe", "legend", "li", "link", "main", "menu",
-    "menuitem", "nav", "noframes", "ol", "optgroup", "option",
-    "p", "param", "search", "section", "summary", "table", "tbody",
-    "td", "tfoot", "th", "thead", "title", "tr", "track", "ul"])
+  void $ satisfyWord (isOneOfCI ["address", "article", "aside", "base",
+           "basefont", "blockquote", "body", "caption", "center", "col",
+           "colgroup", "dd", "details", "dialog", "dir", "div", "dl",
+           "dt", "fieldset", "figcaption", "figure", "footer", "form", "frame",
+           "frameset", "h1", "h2", "h3", "h4", "h5", "h6", "head", "header",
+           "hr", "html", "iframe", "legend", "li", "link", "main", "menu",
+           "menuitem", "nav", "noframes", "ol", "optgroup", "option",
+           "p", "param", "search", "section", "summary", "table", "tbody",
+           "td", "tfoot", "th", "thead", "title", "tr", "track", "ul"])
   spaceTok
     <|> lookAhead lineEnd
     <|> symbol '>'
@@ -1216,9 +1216,9 @@ startCond n = fail $ "Unknown HTML block type " ++ show n
 endCond :: Monad m => Int -> BlockParser m il bl ()
 endCond 1 = try $ do
   let closer = try $ do
-        symbol '<'
-        symbol '/'
-        satisfyWord (isOneOfCI ["script","pre","style","textarea"])
+        void (symbol '<')
+        void (symbol '/')
+        void (satisfyWord (isOneOfCI ["script","pre","style","textarea"]))
         symbol '>'
   skipManyTill (satisfyTok (not . hasType LineEnd)) closer
 endCond 2 = try $ do

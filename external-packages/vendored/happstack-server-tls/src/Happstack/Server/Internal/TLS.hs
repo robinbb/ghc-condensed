@@ -122,7 +122,7 @@ listenTLS tlsConf hand =
 listenTLS' :: Int -> Maybe (LogAccess UTCTime) -> HTTPS -> (Request -> IO Response) -> IO ()
 listenTLS' timeout mlog https@(HTTPS lsocket _) handler = do
 #ifndef mingw32_HOST_OS
-  installHandler openEndedPipe Ignore Nothing
+  _ <- installHandler openEndedPipe Ignore Nothing
 #endif
   tm <- initialize (timeout * (10^(6 :: Int)))
   do let work :: (Socket, SSL, HostName, PortNumber) -> IO ()
@@ -148,12 +148,12 @@ listenTLS' timeout mlog https@(HTTPS lsocket _) handler = do
          loop :: IO ()
          loop = forever $ do -- do a normal accept
                              (sck, peer, port) <- acceptLite (httpsSocket https)
-                             forkIO $ do -- do the TLS accept/handshake
-                                         ssl <- acceptTLS sck (sslContext https)
-                                         work (sck, ssl, peer, port)
-                                           `catch` (\(e :: SomeException) -> do
-                                                          shutdownClose sck ssl
-                                                          throwIO e)
+                             _ <- forkIO $ do -- do the TLS accept/handshake
+                                              ssl <- acceptTLS sck (sslContext https)
+                                              work (sck, ssl, peer, port)
+                                                `catch` (\(e :: SomeException) -> do
+                                                               shutdownClose sck ssl
+                                                               throwIO e)
                              return ()
          pe e = log' ERROR ("ERROR in https accept thread: " ++ show e)
          infi = loop `catchSome` pe >> infi

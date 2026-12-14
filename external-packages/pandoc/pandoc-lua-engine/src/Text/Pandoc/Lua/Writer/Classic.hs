@@ -21,7 +21,7 @@ import Data.List (map)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return), mapM, (=<<))
+import Control.Monad (void, Monad(return), mapM, (=<<))
 import Data.String (String)
 import Data.Semigroup (Semigroup((<>)))
 import Data.Monoid (Monoid(mconcat, mempty))
@@ -121,7 +121,7 @@ docToCustom opts (Pandoc (Meta metamap) blocks) = do
   body <- blockListToCustom blocks
   -- invoke doesn't work with multiple return values, so we have to call
   -- `Doc` manually.
-  Lua.getglobal "Doc"                 -- function
+  void (Lua.getglobal "Doc")                 -- function
   push body                           -- argument 1
   push (fmap Stringify  metamap)      -- argument 2
   push (writerVariables opts)         -- argument 3

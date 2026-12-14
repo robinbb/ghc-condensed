@@ -251,28 +251,28 @@ pAttributes :: forall u m . Monad m => ParsecT [Tok] u m Attributes
 pAttributes = mconcat <$> many1 pattr
   where
     pattr = try $ do
-      symbol '{'
+      void (symbol '{')
       optional whitespace
       let pAttribute = pIdentifier <|> pClass <|> pKeyValue
       a <- pAttribute
       as <- many $ try (whitespace *> (pIdentifier <|> pClass <|> pKeyValue))
       optional whitespace
-      symbol '}'
+      void (symbol '}')
       return $! (a:as)
 
 pRawAttribute :: Monad m => ParsecT [Tok] u m Format
 pRawAttribute = try $ do
-  symbol '{'
+  void (symbol '{')
   optional whitespace
-  symbol '='
+  void (symbol '=')
   Tok _ _ t <- satisfyWord (const True)
   optional whitespace
-  symbol '}'
+  void (symbol '}')
   return $! Format t
 
 pIdentifier :: Monad m => ParsecT [Tok] u m Attribute
 pIdentifier = try $ do
-  symbol '#'
+  void (symbol '#')
   xs <- many1 $
         satisfyWord (const True)
     <|> satisfyTok (\c -> hasType (Symbol '-') c || hasType (Symbol '_') c
@@ -281,7 +281,7 @@ pIdentifier = try $ do
 
 pClass :: Monad m => ParsecT [Tok] u m Attribute
 pClass = do
-  symbol '.'
+  void (symbol '.')
   xs <- many1 $
         satisfyWord (const True)
     <|> satisfyTok (\c -> hasType (Symbol '-') c || hasType (Symbol '_') c)
@@ -290,7 +290,7 @@ pClass = do
 pKeyValue :: Monad m => ParsecT [Tok] u m Attribute
 pKeyValue = do
   name <- htmlAttributeName
-  symbol '='
+  void (symbol '=')
   val <- htmlDoubleQuotedAttributeValue
        <|> many1 (noneOfToks [Spaces, LineEnd, Symbol '<', Symbol '>',
                       Symbol '=', Symbol '`', Symbol '\'', Symbol '"',

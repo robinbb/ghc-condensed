@@ -72,10 +72,10 @@ pCSVQuotedCell opts =
   case csvQuote opts of
     Nothing -> mzero
     Just quotechar -> do
-      char quotechar
+      void (char quotechar)
       res <- many (satisfy (\c -> c /= quotechar &&
                                   Just c /= csvEscape opts) <|> escaped opts)
-      char quotechar
+      void (char quotechar)
       return $ T.pack res
 
 escaped :: CSVOptions -> Parser Char
@@ -93,7 +93,7 @@ pCSVUnquotedCell opts = T.pack <$>
 
 pCSVDelim :: CSVOptions -> Parser ()
 pCSVDelim opts = do
-  char (csvDelim opts)
+  void (char (csvDelim opts))
   let sp = case csvDelim opts of
               '\t' -> char ' '
               _    -> oneOf " \t"

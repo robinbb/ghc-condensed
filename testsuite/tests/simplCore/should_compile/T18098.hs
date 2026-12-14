@@ -71,7 +71,7 @@ gmvmunstreamUnknown :: GVector v a => Stream Identity (Chunk v a) -> v a
 gmvmunstreamUnknown (Stream vstep u)
   = runST (do
       v <- gmbasicUnsafeNew
-      sfoldlM copyChunk (runIdentity . vstep) (v,0) u
+      _ <- sfoldlM copyChunk (runIdentity . vstep) (v,0) u
       gbasicUnsafeFreeze v)
   where
     {-# INLINE [0] copyChunk #-}

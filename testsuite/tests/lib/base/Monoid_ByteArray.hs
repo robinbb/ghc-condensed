@@ -77,8 +77,8 @@ main = do
           actual   = toList (stimes n x)
       when (expected /= actual) $
         putStrLn $ unwords ["stimes", show n, show xli, "/=", show actual]
-  evaluate $ stimes @ByteArray @Int maxBound []
-  evaluate $ stimes @ByteArray @Integer (10^100) []
+  void $ evaluate $ stimes @ByteArray @Int maxBound []
+  void $ evaluate $ stimes @ByteArray @Integer (10^100) []
 
   -- test mconcat
   testConcat []

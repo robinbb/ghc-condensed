@@ -1,6 +1,6 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 
-import Control.Monad ((>>))
+import Control.Monad ((>>=), (>>))
 import Prelude (fromInteger)
 import Data.Function (($))
 import System.IO (IO)
@@ -19,7 +19,7 @@ main = alloca $ \donePtr -> do
   -- We don't expect a deadlock, but we want to avoid one in the case of a
   -- failed test.
   poke donePtr 0
-  forkIO $ safe_assertDoneAfterOneSecond_c donePtr
+  _ <- forkIO $ safe_assertDoneAfterOneSecond_c donePtr
 
   -- The actual test.
   safe_pauseThenLock_c donePtr

@@ -4,10 +4,10 @@
 import Control.Monad ((>>), (>>=))
 import Prelude (fromInteger)
 import Data.Function (($))
-import Control.Monad (Monad(return), mapM)
+import Control.Monad (Monad(return))
 import Data.Eq (Eq((==)))
 import System.IO (print)
-import Control.Monad (unless)
+import Control.Monad (mapM_, unless)
 import GHC.Exts
 import GHC.Types
 
@@ -21,7 +21,7 @@ main = do
             shrink ba# n
             sz <- getSize ba#
             unless (sz == n) $ print (sz, n)
-    mapM go [128, 64, 63, 32, 2, 1]
+    mapM_ go [128, 64, 63, 32, 2, 1]
     return ()
 
 shrink :: ByteArray RealWorld -> Int -> IO ()

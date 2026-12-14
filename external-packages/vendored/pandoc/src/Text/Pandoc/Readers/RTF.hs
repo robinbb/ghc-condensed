@@ -311,7 +311,7 @@ tok = do
                                      else i
            _ -> return Nothing
   hexVal = do
-    char '\''
+    void (char '\'')
     x <- hexDigit
     y <- hexDigit
     return $ hexToWord (T.pack [x,y])
@@ -321,7 +321,7 @@ tok = do
            takeWhile1P (\c -> not (isSpecial c) || c == '\r' || c == '\n')
     return $! UnformattedText ts
   grouped = do
-    char '{'
+    void (char '{')
     skipMany nl
     ts <- manyTill tok (char '}')
     case ts of
@@ -536,7 +536,7 @@ processTok bs (Tok pos tok') = do
         Tok _ (ControlWord "nesttableprops" _) ->
           bs <$ inGroup (handleNestedTableProperties toks)
         _ -> bs <$ (do oldTextContent <- sTextContent <$> getState
-                       processTok mempty (Tok pos (Grouped toks))
+                       void (processTok mempty (Tok pos (Grouped toks)))
                        updateState $ \st -> st{ sTextContent = oldTextContent })
     Grouped (Tok _ (ControlWord "shp" _) : toks) ->
       inGroup (foldM processTok bs toks)

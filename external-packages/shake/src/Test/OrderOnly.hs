@@ -5,7 +5,8 @@ import Control.Monad ((>>))
 
 import Data.Function (($))
 import Control.Monad ((=<<))
-import System.IO (appendFile, readFile, writeFile)
+import System.IO (IO, appendFile, readFile, writeFile)
+import Data.String (String)
 
 import Development.Shake
 import Test.Type
@@ -38,6 +39,7 @@ main = testBuild test $ do
         copyFile' "source.txt" out
 
 
+test :: ([String] -> IO ()) -> IO ()
 test build = do
     writeFile "bar.in" "in"
     build ["foo.txt","--sleep"]

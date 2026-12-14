@@ -30,5 +30,5 @@ main = do
         putMVar datum c
         writer cs
 
-  forkIO reader
+  _ <- forkIO reader
   writer "Hello World"

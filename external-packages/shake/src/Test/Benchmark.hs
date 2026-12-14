@@ -10,6 +10,8 @@ import Data.Ord (Ord((<)))
 import Data.Int (Int)
 import Text.Show (Show(show))
 import Prelude (Num((+)))
+import Data.String (String)
+import System.IO (IO)
 
 import General.GetOpt
 import Development.Shake
@@ -34,6 +36,7 @@ main = testBuildArgs test opts $ \opts -> do
         need [show (d + 1) ++ "." ++ show i | d < depth, i <- [1..breadth]]
         writeFile' out ""
 
+test :: ([String] -> IO ()) -> IO ()
 test build = do
     -- these help to test the stack limit
     build ["clean"]

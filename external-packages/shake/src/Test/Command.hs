@@ -101,7 +101,7 @@ main = testBuild test $ do
 
     let checkTimeout act = do
             offset <- liftIO offsetTime
-            act
+            void act
             t <- liftIO offset
             putInfo $ "Timed out in " ++ showDuration t
             when (t < 2 || t > 8) $ error $ "failed to timeout, took " ++ show t

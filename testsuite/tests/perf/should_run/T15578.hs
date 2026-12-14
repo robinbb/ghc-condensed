@@ -5,7 +5,7 @@
 
 module Main where
 
-import Control.Monad ((>>), (>>=))
+import Control.Monad ((>>=))
 import Data.String (fromString)
 import Prelude (fromInteger)
 import Prelude (error)
@@ -93,5 +93,5 @@ test3 src =
 main :: IO ()
 main = do
     srcx <- evaluate $ force src1
-    evaluate $ force $ test3 srcx
+    _ <- evaluate $ force $ test3 srcx
     pure ()

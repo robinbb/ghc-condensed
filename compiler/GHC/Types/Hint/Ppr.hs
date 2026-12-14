@@ -129,7 +129,7 @@ instance Outputable GhcHint where
                     , nameList
                     , text "a type signature"]
     SuggestBindToWildcard rhs
-      -> hang (text "Suppress this warning by saying") 2 (quotes $ text "_ <-" <+> ppr rhs)
+      -> hang (text "Discard it explicitly by saying") 2 (quotes $ text "_ <-" <+> ppr rhs)
     SuggestAddInlineOrNoInlinePragma lhs_id rule_act
       -> vcat [ text "Add an INLINE[n] or NOINLINE[n] pragma for" <+> quotes (ppr lhs_id)
               , whenPprDebug (ppr (idInlineActivation lhs_id) $$ ppr rule_act)

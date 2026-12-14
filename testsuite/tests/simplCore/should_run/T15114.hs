@@ -3,7 +3,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
+import Control.Monad ((>>=))
 
 import Data.Bool (Bool(True))
 import Data.Char (Char)
@@ -15,7 +15,7 @@ import qualified Control.Exception as Exception
 
 main :: IO ()
 main = do
-    unserialize
+    _ <- unserialize
     putStrLn "all is well"
 
 unserialize :: IO Char

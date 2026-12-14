@@ -37,7 +37,7 @@ main = do
            Right _ ->
              fail "didn't catch AllocationLimitExceeded"
 
-  forkFinally action (putMVar m)
+  _ <- forkFinally action (putMVar m)
   r <- takeMVar m
   case r of
     Left e | Just AllocationLimitExceeded <- fromException e -> return ()

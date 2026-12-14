@@ -24,7 +24,7 @@ import Control.Monad (Monad(return), (=<<))
 import Control.Applicative (Applicative((<*)))
 import Data.Eq (Eq((==)))
 
-import Control.Monad (guard, MonadPlus(mzero))
+import Control.Monad (void, guard, MonadPlus(mzero))
 import Data.Char (isAlphaNum , isSpace)
 import Data.Text (Text)
 import Text.Pandoc.Sources
@@ -48,7 +48,7 @@ citeKey :: (Stream s m Char, UpdateSourcePos s Char, HasLastStrPosition st)
 citeKey allowBraced = try $ do
   guard =<< notAfterString
   suppress_author <- option False (True <$ char '-')
-  char '@'
+  void (char '@')
   key <- simpleCiteIdentifier
         <|> if allowBraced
                then charsInBalanced '{' '}'

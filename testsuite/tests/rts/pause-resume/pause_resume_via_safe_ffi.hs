@@ -32,9 +32,9 @@ main = do
 
     -- Test rts_pause/rts_resume from a unbound (worker) thread.
     mvar <- newEmptyMVar
-    forkIO $ do
-      safe_pauseAndResume_c cTrue countPtr
-      putMVar mvar ()
+    _ <- forkIO $ do
+           safe_pauseAndResume_c cTrue countPtr
+           putMVar mvar ()
     takeMVar mvar
 
 cTrue :: CBool

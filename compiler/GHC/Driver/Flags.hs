@@ -883,8 +883,6 @@ data WarningFlag =
    | Opt_WarnUnrecognisedPragmas
    | Opt_WarnMisplacedPragmas
    | Opt_WarnDodgyForeignImports
-   | Opt_WarnUnusedDoBind
-   | Opt_WarnWrongDoBind
    | Opt_WarnUnsafe
    | Opt_WarnSafe
    | Opt_WarnTrustworthySafe
@@ -999,11 +997,9 @@ warnFlagNames wflag = case wflag of
   Opt_WarnUnsupportedLlvmVersion                  -> "unsupported-llvm-version" :| []
   Opt_WarnMissedExtraSharedLib                    -> "missed-extra-shared-lib" :| []
   Opt_WarnUntickedPromotedConstructors            -> "unticked-promoted-constructors" :| []
-  Opt_WarnUnusedDoBind                            -> "unused-do-bind" :| []
   Opt_WarnUnusedTypePatterns                      -> "unused-type-patterns" :| []
   Opt_WarnRedundantBangPatterns                   -> "redundant-bang-patterns" :| []
   Opt_WarnRedundantStrictnessFlags                -> "redundant-strictness-flags" :| []
-  Opt_WarnWrongDoBind                             -> "wrong-do-bind" :| []
   Opt_WarnMissingPatternSynonymSignatures         -> "missing-pattern-synonym-signatures" :| []
   Opt_WarnMissingDerivingStrategies               -> "missing-deriving-strategies" :| []
   Opt_WarnSimplifiableClassConstraints            -> "simplifiable-class-constraints" :| []
@@ -1145,7 +1141,6 @@ standardWarnings -- see Note [Documenting warning flags]
         Opt_WarnOverflowedLiterals,
         Opt_WarnEmptyEnumerations,
         Opt_WarnAmbiguousFields,
-        Opt_WarnWrongDoBind,
         Opt_WarnUnsupportedCallingConventions,
         Opt_WarnDodgyForeignImports,
         Opt_WarnInlineRuleShadowing,
@@ -1194,7 +1189,6 @@ minusWallOpts
         Opt_WarnNameShadowing,
         Opt_WarnMissingSignatures,
         Opt_WarnOrphans,
-        Opt_WarnUnusedDoBind,
         Opt_WarnMissingPatternSynonymSignatures,
         Opt_WarnIncompleteExportWarnings,
         Opt_WarnDerivingTypeable

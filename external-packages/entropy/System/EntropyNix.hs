@@ -16,7 +16,7 @@ module System.EntropyNix
         , hardwareRandom
         ) where
 
-import Control.Monad ((>>=), (>>))
+import Control.Monad ((>>=))
 import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just, Nothing))
@@ -88,7 +88,7 @@ openHandle =
 
 openRandomFile :: IO Fd
 openRandomFile = do
-  evaluate ensurePoolInitialized
+  _ <- evaluate ensurePoolInitialized
 #if MIN_VERSION_unix(2,8,0)
   openFd source ReadOnly defaultFileFlags { creat = Nothing }
 #else

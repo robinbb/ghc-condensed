@@ -108,7 +108,7 @@ parsePod = do
   -- We don't actually start processing Pod until we encounter a Pod command.
   -- If we never encounter a Pod command, the document is still valid Pod, it
   -- just contains no content.
-  notPod
+  void notPod
   bs <- manyTill block eof
   reportLogMessages
   return $ B.doc $ mconcat bs
@@ -123,21 +123,21 @@ command = do
 
 cmd :: PandocMonad m => T.Text -> PodParser m ()
 cmd nm = do
-  textStr nm
+  void (textStr nm)
   notFollowedBy nonspaceChar
   void $ many spaceChar
 
 encoding :: PandocMonad m => PodParser m Blocks
 encoding = do
   cmd "encoding"
-  anyLine
+  void anyLine
   optional blanklines
   logMessage $ IgnoredElement "=encoding; Pandoc requires UTF-8 input"
   return mempty
 
 header :: PandocMonad m => PodParser m Blocks
 header = do
-  string "head"
+  void (string "head")
   dig <- oneOf "123456"
   void blankline <|> skipMany1 spaceChar
   ins <- inlines
@@ -157,17 +157,17 @@ cut = cmd "cut" *> notPod
 
 notPod :: PandocMonad m => PodParser m Blocks
 notPod = do
-  manyTill anyLine (eof <|> void (try (lookAhead (char '=' *> letter))))
+  void (manyTill anyLine (eof <|> void (try (lookAhead (char '=' *> letter)))))
   return mempty
 
 over :: PandocMonad m => PodParser m Blocks
 over = do
   cmd "over"
-  anyLine
-  blanklines
+  void anyLine
+  void blanklines
   optional $ try (char '=' *> cut)
   bs <- list <|> blockquote
-  string "=back" <* blanklines
+  void (string "=back" <* blanklines)
   return bs
 
 list :: PandocMonad m => PodParser m Blocks
@@ -189,7 +189,7 @@ item :: PandocMonad m => PodParser m () -> PodParser m Blocks
 item p = do
   try (cmd "=item")
   p
-  blanklines
+  void blanklines
   mconcat <$> many block <?> "runaway item"
 
 definitionList :: PandocMonad m => PodParser m Blocks
@@ -199,7 +199,7 @@ definitionList = B.definitionList <$> many1 dlItem
       try (cmd "=item")
       spaces
       term <- inlines
-      blanklines
+      void blanklines
       -- perlpodspec sez the /section part of a link can refer to either
       -- a header or a dl item, hence treating it as a "header" here
       attrs <- registerHeader B.nullAttr term
@@ -226,7 +226,7 @@ format :: PandocMonad m => PodParser m Inlines
 format = try $ do
   ctrl <- satisfy isAsciiUpper
   p <- getPosition
-  lookAhead (char '<')
+  void (lookAhead (char '<'))
   case ctrl of
     'B' -> B.strong <$> argument
     'C' -> B.code . stringifyInlines <$> argument
@@ -256,15 +256,15 @@ format = try $ do
     argument = try expandedArg <|> compactArg <?> "argument"
     innerStr =  B.str <$> many1Char (podCharLess ">")
     compactArg = do
-      char '<'
+      void (char '<')
       mconcat <$> manyTill (format <|> whitespace <|> innerStr) (char '>')
     expandedArg = do
       openLen <- length <$> many1 (char '<')
       let close = T.pack $ replicate openLen '>'
       skipMany1 spaceChar <|> void blankline
       arg <- mconcat <$> many (format <|> try (whitespace <* notFollowedBy (textStr close)) <|> str)
-      many1 spaceChar
-      textStr close
+      skipMany1 spaceChar
+      void (textStr close)
       return arg
     -- Some legacy entity names are required to be parsed by Pod formatters
     oct = listToMaybe . readOct @Integer
@@ -294,10 +294,10 @@ link = do
   return $ mkLink identifier name dest
   where
     compactLinkArg = do
-      char '<'
+      void (char '<')
       name <- linkName whitespace ">"
       dest <- linkDest whitespace (char '>') ">"
-      char '>'
+      void (char '>')
       return (mconcat <$> name, dest)
     expandedLinkArg = do
       openLen <- length <$> many1 (char '<')
@@ -305,10 +305,10 @@ link = do
       let close :: PandocMonad m => PodParser m T.Text
           close = skipMany1 spaceChar *> closeStr
       let sp = try $ many1 spaceChar *> notFollowedBy closeStr $> B.space
-      many1 spaceChar
+      skipMany1 spaceChar
       name <- linkName sp ""
       dest <- linkDest sp close ""
-      close
+      void close
       return (mconcat <$> name, dest)
     mkLink identifier name dest =
       let name' = fromMaybe (defaultLinkName dest) name in
@@ -340,13 +340,13 @@ link = do
                  (scheme <> colon <> stringifyInlines (mconcat rst))
     quotedSection sp close ex = do
       let mystr = B.str <$> many1Char (podCharLess ('\"':ex) <|> try (char '"' <* notFollowedBy close))
-      char '"'
+      void (char '"')
       ins <- mconcat <$> many1 (format <|> sp <|> mystr)
-      char '"'
+      void (char '"')
       return ins
     section sp close ex = try (quotedSection sp close ex) <|> mconcat <$> many1 (format <|> sp <|> B.str <$> many1Char (podCharLess ex))
     internal sp close ex = do
-      char '/'
+      void (char '/')
       LinkInternal <$> section sp close ex
     notSlash sp ex = format <|> sp <|> B.str <$> many1Char (podCharLess ('/':ex))
     man sp close ex = do
@@ -414,15 +414,15 @@ regionIdentifier = takeWhile1P (\c -> isAlphaNum c || c == '-' || c == '_')
 
 for :: PandocMonad m => PodParser m Blocks
 for = do
-  string "for"
-  many1 spaceChar
+  void (string "for")
+  skipMany1 spaceChar
   forDiv <|> forData
 
 forDiv :: PandocMonad m => PodParser m Blocks
 forDiv = do
-  char ':'
+  void (char ':')
   cls <- regionIdentifier
-  many1 spaceChar
+  skipMany1 spaceChar
   B.divWith (mempty, [cls], mempty) <$> paragraph
 
 forData :: PandocMonad m => PodParser m Blocks
@@ -440,26 +440,26 @@ begin = do
 
 beginDiv :: PandocMonad m => PodParser m Blocks
 beginDiv = do
-  char ':'
+  void (char ':')
   cls <- regionIdentifier
-  anyLine  -- "parameters" may appear in this position
-  blanklines
+  void anyLine  -- "parameters" may appear in this position
+  void blanklines
   bs <- mconcat <$> many block
-  textStr ("=end :" <> cls) <* blanklines
+  void (textStr ("=end :" <> cls) <* blanklines)
   return $ B.divWith (mempty, [cls], mempty) bs
 
 beginData :: PandocMonad m => PodParser m Blocks
 beginData = do
   fmt <- regionIdentifier
-  anyLine
-  blanklines
+  void anyLine
+  void blanklines
   lns <- mconcat <$> many (try rawCut <|> rawLine)
-  textStr ("=end " <> fmt) <* blanklines
+  void (textStr ("=end " <> fmt) <* blanklines)
   return $ B.rawBlock fmt lns
   where
     rawCut = do
-      char '=' *> cut
-      pod <?> "=pod to close =cut within =begin/=end"
+      void (char '=' *> cut)
+      void (pod <?> "=pod to close =cut within =begin/=end")
       return mempty
     rawLine = do
       try (notFollowedBy (char '=' *> letter))

@@ -24,7 +24,7 @@ import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False), not, otherwise, (&&), (||))
 import Data.Function (const, ($), (.))
 import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)), mapM)
+import Control.Monad (void, Monad(return, (>>=)), mapM)
 import Control.Applicative (Applicative((<*)))
 import Data.Eq (Eq((/=), (==)))
 import Data.Int (Int)
@@ -324,11 +324,11 @@ pCSSImport :: PandocMonad m
            => FilePath
            -> ParsecT ByteString () (StateT ConvertState m) ByteString
 pCSSImport d = P.try $ do
-  P.string "@import"
+  void (P.string "@import")
   P.spaces
   res <- (pQuoted <|> pUrl) >>= handleCSSUrl d
   P.spaces
-  P.char ';'
+  void (P.char ';')
   case res of
        Left b       -> return $ B.pack "@import " <> b <> B.pack ";"
        Right (_, b) -> return b
@@ -339,8 +339,8 @@ pCSSWhite = B.singleton <$> P.space <* P.spaces
 
 pCSSComment :: PandocMonad m => ParsecT ByteString () m ByteString
 pCSSComment = P.try $ do
-  P.string "/*"
-  P.manyTill P.anyChar (P.try (P.string "*/"))
+  void (P.string "/*")
+  void (P.manyTill P.anyChar (P.try (P.string "*/")))
   return B.empty
 
 pCSSOther :: PandocMonad m => ParsecT ByteString () m ByteString
@@ -371,12 +371,12 @@ pQuoted = P.try $ do
 pUrl :: PandocMonad m
      => ParsecT ByteString () m (T.Text, ByteString)
 pUrl = P.try $ do
-  P.string "url("
+  void (P.string "url(")
   P.spaces
   quote <- P.option Nothing (Just <$> P.oneOf "\"'")
   url <- T.pack <$> P.manyTill P.anyChar (maybe (P.lookAhead (P.char ')')) P.char quote)
   P.spaces
-  P.char ')'
+  void (P.char ')')
   let fallback = fromText ("url(" <> maybe "" T.singleton quote <> trim url <>
                             maybe "" T.singleton quote <> ")")
   return (url, fallback)

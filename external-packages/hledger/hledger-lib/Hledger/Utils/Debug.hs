@@ -218,7 +218,7 @@ import Prelude (fromInteger)
 
 import Data.Bool (Bool(False, True), otherwise, (&&))
 import Data.Function (const, id, ($))
-import Control.Monad (Monad(return))
+import Control.Monad (void, Monad(return))
 import Data.Eq (Eq((/=)))
 import Data.Ord (Ord(max, (<), (>)))
 import Data.Int (Int)
@@ -340,7 +340,7 @@ debugLogFile = progName ++ ".log"
 -- Uses unsafePerformIO.
 log' :: String -> a -> a
 log' s x = unsafePerformIO $ do
-  evaluate (force s)  -- to complete any previous logging before we attempt more
+  void (evaluate (force s))  -- to complete any previous logging before we attempt more
   appendFile debugLogFile (s ++ "\n")
   return x
 
@@ -355,7 +355,7 @@ logAt level str
 -- | Like log' but sequences properly in IO.
 logIO :: MonadIO m => String -> m ()
 logIO s = do
-  liftIO $ evaluate (force s)  -- to complete any previous logging before we attempt more
+  void $ liftIO $ evaluate (force s)  -- to complete any previous logging before we attempt more
   liftIO $ appendFile debugLogFile (s ++ "\n")
 
 -- | Like logAt, but convenient to use in IO.

@@ -43,7 +43,7 @@ main = hspec $ do
                         ast <- lift (LitE (BytesPrimL (bsToBytes testBytes)))
                         runIO performMajorGC
                         return ast)
-                runIO $ evaluate result
+                _ <- runIO $ evaluate result
                 runIO performMajorGC
                 return result)
         bs <- addrToBs addr (BS.length testBytes)

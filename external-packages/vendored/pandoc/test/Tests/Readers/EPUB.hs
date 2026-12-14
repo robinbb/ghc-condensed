@@ -11,12 +11,12 @@ Tests for the EPUB mediabag.
 -}
 module Tests.Readers.EPUB (tests) where
 
-import Control.Monad ((>>=), (>>))
+import Control.Monad ((>>), (>>=))
 import Prelude (fromInteger)
 
 import Data.List (map, (++))
 import Data.Function (($))
-import Data.Functor ((<$>))
+import Data.Functor (void, (<$>))
 import Data.Eq (Eq((==)))
 import Data.Int (Int)
 import Data.String (String)
@@ -36,7 +36,7 @@ getMediaBag :: FilePath -> IO MediaBag
 getMediaBag fp = do
   bs <- BL.readFile fp
   P.runIOorExplode $ do
-    readEPUB def bs
+    void (readEPUB def bs)
     P.getMediaBag
 
 testMediaBag :: FilePath -> [(String, String, Int)] -> IO ()

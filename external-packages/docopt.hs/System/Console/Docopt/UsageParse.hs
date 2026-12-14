@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-unused-do-bind #-}
 
 module System.Console.Docopt.UsageParse
   where
@@ -62,14 +61,14 @@ saveOptionsExpectVal t pairs = updateState $ \st -> foldl save st pairs
 
 
 pShortOption :: CharParser OptInfoMap (Char, Bool)
-pShortOption = try $ do char '-'
+pShortOption = try $ do _ <- char '-'
                         ch <- letter
                         expectsVal <- pOptionArgument
                         return (ch, expectsVal)
 
 pStackedShortOption :: CharParser OptInfoMap OptPattern
 pStackedShortOption = try $ do
-    char '-'
+    _ <- char '-'
     chars <- many1 letter
     lastExpectsVal <- pOptionArgument
     let (firstChars, lastChar) = (maybe (error "init: empty list") NE.init (NE.nonEmpty chars), maybe (error "last: empty list") NE.last (NE.nonEmpty chars))
@@ -83,7 +82,7 @@ pStackedShortOption = try $ do
 
 pLongOption :: CharParser OptInfoMap (Name, Bool)
 pLongOption = try $ do
-    string "--"
+    _ <- string "--"
     name <- many1 $ oneOf alphanumerics
     expectsVal <- pOptionArgument
     --let expectsVal = False
@@ -94,9 +93,9 @@ pAnyOption = try (string "options")
 
 pOptionArgument :: CharParser OptInfoMap Bool -- True if one is encountered, else False
 pOptionArgument = option False $ try $ do
-    try (char '=') <|> try inlineSpace
+    _ <- try (char '=') <|> try inlineSpace
     notFollowedBy (char '-')
-    try pArgument <|> try (many1 $ oneOf alphanumerics)
+    _ <- try pArgument <|> try (many1 $ oneOf alphanumerics)
     return True
 
 pArgument :: CharParser OptInfoMap String
@@ -147,13 +146,13 @@ pUsageLine :: CharParser OptInfoMap OptPattern
 pUsageLine =
     try $ do
         inlineSpaces
-        many1 (satisfy (not . isSpace)) -- prog name
+        _ <- many1 (satisfy (not . isSpace)) -- prog name
         pLine
 
 pUsagePatterns :: CharParser OptInfoMap OptPattern
 pUsagePatterns = do
-        many (notFollowedBy pUsageHeader >> anyChar)
-        pUsageHeader
+        _ <- many (notFollowedBy pUsageHeader >> anyChar)
+        _ <- pUsageHeader
         optionalEndline
         usageLines <- pUsageLine `sepEndBy` endline
         return $ flatten . OneOf $ usageLines
@@ -176,10 +175,10 @@ pOptSynonyms = do inlineSpaces
 
 pDefaultTag :: CharParser OptInfoMap String
 pDefaultTag = do
-    caseInsensitive "[default:"
+    _ <- caseInsensitive "[default:"
     inlineSpaces
     def <- many (noneOf "]")
-    char ']'
+    _ <- char ']'
     return def
 
 pOptDefault :: CharParser OptInfoMap (Maybe String)

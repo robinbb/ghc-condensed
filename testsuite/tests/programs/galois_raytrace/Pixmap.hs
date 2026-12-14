@@ -27,7 +27,7 @@ writePPM f ppm
 -- parsing
 
 parsePPM
-  = do  string "P6"
+  = do  _ <- string "P6"
         whiteSpace
         width <- number
         whiteSpace
@@ -54,7 +54,7 @@ whiteSpace
   = skipMany (simpleSpace <|> oneLineComment <?> "")
     where simpleSpace = skipMany1 (oneOf " \t\n\r\v")
           oneLineComment =
-              do  char '#'
+              do  _ <- char '#'
                   skipMany (noneOf "\n\r\v")
                   return ()
 

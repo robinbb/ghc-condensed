@@ -219,5 +219,5 @@ elispBoolean = try $ do
 optionString :: Monad m => Text -> OrgParser m Text
 optionString s = try $ do
   _ <- string (unpack s)
-  lookAhead (newline <|> spaceChar)
+  void (lookAhead (newline <|> spaceChar))
   return s

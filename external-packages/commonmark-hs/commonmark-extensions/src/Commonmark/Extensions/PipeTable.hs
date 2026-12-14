@@ -106,7 +106,7 @@ pCells = try $ do
 pCell :: Monad m => ParsecT [Tok] s m [Tok]
 pCell = mconcat <$> many1
   ( try
-      (do symbol '\\'
+      (do void (symbol '\\')
           tok <- symbol '|'
           return $! [tok])
   <|> (do tok <- (satisfyTok $ \t -> not (hasType (Symbol '|') t ||

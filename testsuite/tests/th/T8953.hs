@@ -11,7 +11,7 @@ import Data.Char (Char)
 import Data.Function (($), (.))
 import Control.Monad (Monad(return), mapM)
 import Data.Int (Int)
-import Prelude (Double, undefined)
+import Prelude (mapM_, Double, undefined)
 
 import Data.Proxy
 import Language.Haskell.TH hiding (Type)
@@ -45,6 +45,6 @@ type instance G T1 = T2
 type instance F Char = (G T1 Bool :: (Type -> Type) -> Type)
 
 $( do infos <- mapM reify [''Poly, ''Silly, 'a, 'b, ''StarProxy, ''PC, ''F, ''G]
-      runIO $ mapM (putStrLn . pprint) infos
+      runIO $ mapM_ (putStrLn . pprint) infos
       runIO $ hFlush stdout
       return [] )

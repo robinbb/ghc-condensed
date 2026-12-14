@@ -182,7 +182,7 @@ ensureLeastEntryId fLog youngestEntry = do
   atomically $ do
     entryId <- readTVar (logNextEntryId fLog)
     writeTVar (logNextEntryId fLog) (max entryId youngestEntry)
-  cutFileLog fLog
+  _ <- cutFileLog fLog
   return ()
 
 -- | Read all durable entries younger than the given 'EntryId'. Note that

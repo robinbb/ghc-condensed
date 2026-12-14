@@ -52,7 +52,7 @@ passTheParcel n = do
       killThread tid1
       forM_ rs $ \(mv, _) -> takeMVar mv
 
-  fdWrite (snd p1) "a"
+  _ <- fdWrite (snd p1) "a"
   pure cleanup
 
 

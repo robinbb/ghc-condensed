@@ -18,15 +18,15 @@ inc tv = do
 
 bad :: MVar () -> IO ()
 bad m = handle (\(_ :: SomeException) -> putStrLn "bad" >> putMVar m ()) $ do
-  evaluate (1 `quot` 0)
+  _ <- evaluate (1 `quot` 0)
   return ()
 
 main :: IO ()
 main = do
   tv <- atomically (newTVar 0)
   m <- newEmptyMVar
-  forkOS (sequence_ $ repeat $ atomically (inc tv))
-  forkOS (bad m)
+  _ <- forkOS (sequence_ $ repeat $ atomically (inc tv))
+  _ <- forkOS (bad m)
   takeMVar m
   threadDelay 100000 -- allow time for the exception to be printed
 

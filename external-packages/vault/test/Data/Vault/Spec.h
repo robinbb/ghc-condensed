@@ -44,9 +44,9 @@ spec = describe TEST_NAME $ do
 race :: [IO ()] -> IO ()
 race xs = do
     mvars <- mapM (\_ -> newEmptyMVar :: IO (MVar ())) xs
-    sequence $
-        zipWith
-          (\mvar m -> forkFinally (threadDelay 10 >> m) (const $ putMVar mvar ()))
-          mvars
-          xs
+    sequence_ $
+         zipWith
+           (\mvar m -> forkFinally (threadDelay 10 >> m) (const $ putMVar mvar ()))
+           mvars
+           xs
     mapM_ takeMVar mvars

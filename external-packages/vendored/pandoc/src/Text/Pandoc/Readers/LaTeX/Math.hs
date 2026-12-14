@@ -40,7 +40,7 @@ import Text.Pandoc.Shared (trimMath, trimr)
 import Text.Pandoc.Parsing hiding (blankline, mathDisplay, mathInline,
                             optional, space, spaces, withRaw, (<|>))
 import Control.Applicative ((<|>), optional)
-import Control.Monad (guard, mzero)
+import Control.Monad (void, guard, mzero)
 import qualified Data.Map as M
 import Data.Text (Text)
 
@@ -54,7 +54,7 @@ withMathMode p = do
 
 dollarsMath :: PandocMonad m => LP m Inlines
 dollarsMath = do
-  symbol '$'
+  void (symbol '$')
   display <- option False (True <$ symbol '$')
   (do contents <- try $ untokenize <$> withMathMode (pDollarsMath 0)
       if display
@@ -95,13 +95,13 @@ mathEnvWith f innerEnv name = f . mathDisplay . inner <$> mathEnv name
 
 mathEnv :: PandocMonad m => Text -> LP m Text
 mathEnv name = withMathMode $ do
-  optional blankline
+  void (optional blankline)
   res <- manyTill anyTok (end_ name)
   return $ trimr $ untokenize res
 
 inlineEnvironment :: PandocMonad m => LP m Inlines
 inlineEnvironment = try $ do
-  controlSeq "begin"
+  void (controlSeq "begin")
   name <- untokenize <$> braced
   M.findWithDefault mzero name inlineEnvironments
 

@@ -23,7 +23,7 @@ import Data.Either (Either(Left, Right), either)
 import Data.Bool (Bool(True), not, (&&))
 import Data.Function (const, id, ($), (.))
 import Data.Functor ((<$>))
-import Control.Monad (Monad(return), mapM)
+import Control.Monad (void, Monad(return), mapM)
 import Data.Eq (Eq((==)))
 import Data.Monoid (Monoid(mempty))
 import Prelude (RealFrac(floor))
@@ -62,7 +62,7 @@ import Text.Pandoc.Error
 writeChunkedHTML :: PandocMonad m
                  => WriterOptions -> Pandoc -> m BL.ByteString
 writeChunkedHTML opts (Pandoc meta blocks) = do
-  walkM addMedia (Pandoc meta blocks)
+  void (walkM addMedia (Pandoc meta blocks))
   epochtime <- floor <$> getPOSIXTime
   let toMediaEntry (fp, _mt, bs) = toEntry fp epochtime bs
   mediaEntries <- map toMediaEntry . mediaItems <$> getMediaBag

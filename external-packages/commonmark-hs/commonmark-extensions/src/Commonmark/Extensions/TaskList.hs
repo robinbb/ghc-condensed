@@ -213,15 +213,15 @@ itemStart :: Monad m
           => BlockParser m il bl (SourcePos, ListItemData)
 itemStart = do
   beforecol <- sourceColumn <$> getPosition
-  gobbleUpToSpaces 3
+  _ <- gobbleUpToSpaces 3
   pos <- getPosition
   ty <- bulletListMarker
   aftercol <- sourceColumn <$> getPosition
-  lookAhead whitespace
+  _ <- lookAhead whitespace
   numspaces <- try (gobbleUpToSpaces 4 <* notFollowedBy whitespace)
            <|> gobbleSpaces 1
   checked <- parseCheckbox
-  lookAhead whitespace
+  _ <- lookAhead whitespace
   return $! (pos, ListItemData{
             listItemType = ty
           , listItemChecked = checked
@@ -232,11 +232,11 @@ itemStart = do
 
 parseCheckbox :: Monad m => BlockParser m il bl Bool
 parseCheckbox = do
-  gobbleUpToSpaces 3
-  symbol '['
+  _ <- gobbleUpToSpaces 3
+  _ <- symbol '['
   checked <- (False <$ satisfyTok (hasType Spaces))
          <|> (True  <$ satisfyTok (textIs (\t -> t == "x" || t == "X")))
-  symbol ']'
+  _ <- symbol ']'
   return checked
 
 class IsBlock il bl => HasTaskList il bl where

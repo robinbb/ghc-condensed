@@ -7,7 +7,7 @@ module Data.IORef.Extra(
     atomicModifyIORef_, atomicModifyIORef'_
     ) where
 
-import Control.Monad ((>>))
+import Control.Monad ((>>), void)
 
 import Data.Function (($))
 import System.IO (IO)
@@ -19,13 +19,13 @@ import Control.Exception
 -- | Evaluates the value before calling 'writeIORef'.
 writeIORef' :: IORef a -> a -> IO ()
 writeIORef' ref x = do
-    evaluate x
+    void (evaluate x)
     writeIORef ref x
 
 -- | Evaluates the value before calling 'atomicWriteIORef'.
 atomicWriteIORef' :: IORef a -> a -> IO ()
 atomicWriteIORef' ref x = do
-    evaluate x
+    void (evaluate x)
     atomicWriteIORef ref x
 
 

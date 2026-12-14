@@ -84,31 +84,31 @@ fieldInfo = do
 
 addIn :: Parser FieldInfo
 addIn = do
-  string "ADDIN"
+  void (string "ADDIN")
   spaces
   try cslCitation <|> cslBibliography <|> endnoteCite <|> endnoteRefList
 
 cslCitation :: Parser FieldInfo
 cslCitation = do
   optional (string "ZOTERO_ITEM" *> spaces)
-  string "CSL_CITATION"
+  void (string "CSL_CITATION")
   spaces
   CslCitation <$> getInput
 
 cslBibliography :: Parser FieldInfo
 cslBibliography = do
-  string "ZOTERO_BIBL" <|> string "Mendeley Bibliography CSL_BIBLIOGRAPHY"
+  void (string "ZOTERO_BIBL" <|> string "Mendeley Bibliography CSL_BIBLIOGRAPHY")
   return CslBibliography
 
 endnoteCite :: Parser FieldInfo
 endnoteCite = try $ do
-  string "EN.CITE"
+  void (string "EN.CITE")
   spaces
   EndNoteCite <$> getInput
 
 endnoteRefList :: Parser FieldInfo
 endnoteRefList = try $ do
-  string "EN.REFLIST"
+  void (string "EN.REFLIST")
   return EndNoteRefList
 
 
@@ -121,7 +121,7 @@ inQuotes =
 
 quotedString :: Parser T.Text
 quotedString = do
-  char '"'
+  void (char '"')
   T.concat <$> manyTill inQuotes (try (char '"'))
 
 unquotedString :: Parser T.Text
@@ -134,7 +134,7 @@ fieldArgument = do
 
 hyperlink :: Parser FieldInfo
 hyperlink = do
-  string "HYPERLINK"
+  void (string "HYPERLINK")
   spaces
   farg <- option "" $ notFollowedBy (char '\\') *> fieldArgument
   switches <- many fieldSwitch
@@ -147,7 +147,7 @@ hyperlink = do
 fieldSwitch :: Parser (Char, T.Text)
 fieldSwitch = try $ do
   spaces
-  char '\\'
+  void (char '\\')
   c <- anyChar
   spaces
   farg <- option mempty fieldArgument
@@ -155,7 +155,7 @@ fieldSwitch = try $ do
 
 pageref :: Parser FieldInfo
 pageref = do
-  string "PAGEREF"
+  void (string "PAGEREF")
   spaces
   farg <- fieldArgument
   switches <- many fieldSwitch
@@ -164,7 +164,7 @@ pageref = do
 
 crossref :: Parser FieldInfo
 crossref = do
-  string "REF"
+  void (string "REF")
   spaces
   farg <- fieldArgument
   switches <- many fieldSwitch
@@ -174,7 +174,7 @@ crossref = do
 -- second element of tuple is optional "see".
 indexref :: Parser FieldInfo
 indexref = do
-  string "XE"
+  void (string "XE")
   spaces
   farg <- fieldArgument
   switches <- spaces *> many fieldSwitch

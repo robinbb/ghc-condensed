@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-unused-do-bind #-}
 {-# LANGUAGE CPP #-}
 {-|
 Module      : Main
@@ -197,7 +196,7 @@ tests = testGroup "lua"
           lua_pushinteger l (-23)
           lua_rawset l (nth 3)
           lua_pushinteger l 5
-          lua_rawget l (nth 2)
+          void (lua_rawget l (nth 2))
           lua_tointegerx l top nullPtr
     ]
 
@@ -248,7 +247,7 @@ tests = testGroup "lua"
           lua_pushglobaltable l
           withCStringLen "type" $ \(ptr, len) ->
             lua_pushlstring l ptr (fromIntegral len)
-          lua_rawget l (nth 2)
+          void (lua_rawget l (nth 2))
           -- push boolean
           lua_pushboolean l TRUE
           status <- lua_pcall l (NumArgs 1) (NumResults 1) 0
@@ -262,7 +261,7 @@ tests = testGroup "lua"
           lua_pushglobaltable l
           withCStringLen "error" $ \(ptr, len) ->
             lua_pushlstring l ptr (fromIntegral len)
-          lua_rawget l (nth 2)
+          void (lua_rawget l (nth 2))
           -- push boolean
           lua_pushboolean l TRUE
           lua_pcall l (NumArgs 1) (NumResults 1) 0
@@ -284,7 +283,7 @@ tests = testGroup "lua"
           lua_pushglobaltable l
           withCStringLen "foo" $ \(ptr, len) ->
             lua_pushlstring l ptr (fromIntegral len)
-          lua_rawget l (nth 2)
+          void (lua_rawget l (nth 2))
           lua_tonumberx l top nullPtr
       ]
 
@@ -338,7 +337,7 @@ tests = testGroup "lua"
 
           lua_pop l 1               -- drop table t
           lua_pushinteger l 1
-          lua_rawget l (nth 2)
+          void (lua_rawget l (nth 2))
           lua_tointegerx l top nullPtr
       ]
     ]

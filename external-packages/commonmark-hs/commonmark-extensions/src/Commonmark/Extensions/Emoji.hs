@@ -3,7 +3,7 @@ module Commonmark.Extensions.Emoji
   ( HasEmoji(..)
   , emojiSpec )
 where
-import Control.Monad ((>>=), (>>))
+import Control.Monad ((>>=))
 import Data.String (fromString)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(True))
@@ -44,12 +44,12 @@ instance (HasEmoji i, Monoid i) => HasEmoji (WithSourceMap i) where
 
 parseEmoji :: (Monad m, HasEmoji a) => InlineParser m a
 parseEmoji = try $ do
-  symbol ':'
+  _ <- symbol ':'
   ts <- many1 $ satisfyWord (const True)
              <|> symbol '_'
              <|> symbol '+'
              <|> symbol '-'
-  symbol ':'
+  _ <- symbol ':'
   let kw = untokenize ts
   case emojiFromAlias kw of
     Nothing -> fail "emoji not found"

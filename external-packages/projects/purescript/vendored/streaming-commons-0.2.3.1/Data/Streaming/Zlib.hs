@@ -178,8 +178,8 @@ initDeflateWithDictionary level bs w = do
     fzstr <- newForeignPtr c_free_z_stream_deflate zstr
     fbuff <- mallocForeignPtrBytes defaultChunkSize
 
-    unsafeUseAsCStringLen bs $ \(cstr, len) -> do
-        c_call_deflate_set_dictionary zstr cstr $ fromIntegral len
+    _ <- unsafeUseAsCStringLen bs $ \(cstr, len) -> do
+             c_call_deflate_set_dictionary zstr cstr $ fromIntegral len
 
     withForeignPtr fbuff $ \buff ->
         c_set_avail_out zstr buff $ fromIntegral defaultChunkSize
@@ -217,7 +217,7 @@ feedInflate (Inflate (fzstr, fbuff) lastBS complete inflateDictionary) bs = do
         res2 <- if (res == zNeedDict)
             then maybe (return zNeedDict)
                        (\dict -> (unsafeUseAsCStringLen dict $ \(cstr, len) -> do
-                                    c_call_inflate_set_dictionary zstr cstr $ fromIntegral len
+                                    _ <- c_call_inflate_set_dictionary zstr cstr $ fromIntegral len
                                     c_call_inflate_noflush zstr))
                        inflateDictionary
             else return res

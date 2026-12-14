@@ -208,7 +208,7 @@ parseTable = do
 
 parseNewParagraph :: PandocMonad m => ManParser m Blocks
 parseNewParagraph = do
-  mmacro "P" <|> mmacro "PP" <|> mmacro "LP" <|> memptyLine
+  void (mmacro "P" <|> mmacro "PP" <|> mmacro "LP" <|> memptyLine)
   return mempty
 
 --
@@ -468,7 +468,7 @@ parseBlockQuote = blockQuote <$>
    )
  where
   parseIndentedParagraphs = try $ do
-    bareIP
+    void bareIP
     first <- parsePara <|> parseCodeBlock
     rest <- many $ try (memptyLine *> (parsePara <|> parseCodeBlock))
     pure (first <> mconcat rest)
@@ -533,12 +533,12 @@ continuation =
 definitionListItem :: PandocMonad m
                    => ManParser m (Inlines, [Blocks])
 definitionListItem = try $ do
-  mmacro "TP"  -- args specify indent level, can ignore
+  void (mmacro "TP")  -- args specify indent level, can ignore
   skipMany memptyLine
   term <- parseInline
   skipMany memptyLine
   moreterms <- many $ try $ do
-                 mmacro "TQ"
+                 void (mmacro "TQ")
                  parseInline
   skipMany memptyLine
   firstBlock <- parseBlock

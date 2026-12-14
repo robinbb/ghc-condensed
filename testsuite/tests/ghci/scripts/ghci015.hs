@@ -16,7 +16,7 @@ runTest loop = do
         return (tc1, tc2, tmv) 
         ) 
     myTId <- myThreadId 
-    forkIO (forked loop (tc1, tc2, tmv, myTId)) 
+    _ <- forkIO (forked loop (tc1, tc2, tmv, myTId)) 
     atomically (writeTChan tc1 "blah") 
     atomically (writeTChan tc1 "blah2") 
     return "done" 

@@ -71,7 +71,7 @@ usingWriteChunks cleanup Chunks{..} = do
         allocateThread cleanup $ forever $ do
             takeMVar kick
             sleep flush
-            tryTakeMVar kick
+            _ <- tryTakeMVar kick
             writeChan chan $ hFlush h >> pure True
 
     -- pump the thread while we are running
@@ -79,7 +79,7 @@ usingWriteChunks cleanup Chunks{..} = do
     -- the mask_ is very important - we don't want to abort until everything finishes
     allocateThread cleanup $ mask_ $ whileM $ join $ readChan chan
     -- this cleanup will run before we attempt to kill the thread
-    register cleanup $ writeChan chan $ pure False
+    _ <- register cleanup $ writeChan chan $ pure False
 
     pure $ \s -> do
         out <- evaluate $ writeChunkDirect h s -- ensure exceptions occur on this thread

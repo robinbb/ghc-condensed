@@ -213,10 +213,10 @@ footnote = try $ B.note . B.para <$> between (string "((") (try $ string "))") n
 
 inlineRaw :: PandocMonad m => DWParser m B.Inlines
 inlineRaw = try $ do
-  char '<'
+  void (char '<')
   fmt <- oneOfStrings ["html", "php", "latex"]
   -- LaTeX via https://www.dokuwiki.org/plugin:latex
-  char '>'
+  void (char '>')
   contents <- manyTillChar anyChar
                 (try $ string "</" *> string (T.unpack fmt) *> char '>')
   return $
@@ -509,10 +509,10 @@ quote = go <$> many1 blockQuoteLine
 
 blockRaw :: PandocMonad m => DWParser m B.Blocks
 blockRaw = try $ do
-  char '<'
+  void (char '<')
   fmt <- oneOfStrings ["HTML", "PHP", "LATEX"]
   -- LaTeX via https://www.dokuwiki.org/plugin:latex
-  char '>'
+  void (char '>')
   optional (manyTill spaceChar eol)
   contents <- manyTillChar anyChar
                (try $ string "</" *> string (T.unpack fmt) *> char '>')

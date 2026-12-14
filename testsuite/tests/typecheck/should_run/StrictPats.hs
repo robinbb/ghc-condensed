@@ -19,7 +19,7 @@ import GHC.Exts
 
 ok :: a -> IO ()
 ok x = do
-  evaluate x
+  _ <- evaluate x
   putStrLn "Evaluation successful."
 
 bad :: a -> IO ()

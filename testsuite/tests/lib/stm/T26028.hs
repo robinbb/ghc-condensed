@@ -24,7 +24,7 @@ delay s = threadDelay (1000000 * s)
 async :: IO a -> IO (STM a)
 async a = do
   var <- atomically (newTVar Nothing)
-  forkIO (a >>= atomically . writeTVar var . Just)
+  _ <- forkIO (a >>= atomically . writeTVar var . Just)
   pure (readTVar var >>= maybe retry pure)
 
 main :: IO ()

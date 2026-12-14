@@ -77,7 +77,7 @@ main = do
   ls  <- hGetContents stdin
   ls' <- putLine ls
   hSetBuffering stdin NoBuffering
-  putLine ls'
+  _ <- putLine ls'
   return ()
 
 putLine :: String -> IO String

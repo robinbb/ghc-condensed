@@ -371,11 +371,11 @@ readWriteTest = do
     writeIntArray mba 0 0
     latch <- newEmptyMVar
     done <- newEmptyMVar
-    forkIO $ do
-        takeMVar latch
-        n <- atomicReadIntArray mba 0
-        assertEq 1 n "readWriteTest"
-        putMVar done ()
+    _ <- forkIO $ do
+             takeMVar latch
+             n <- atomicReadIntArray mba 0
+             assertEq 1 n "readWriteTest"
+             putMVar done ()
     atomicWriteIntArray mba 0 1
     putMVar latch ()
     takeMVar done
@@ -386,11 +386,11 @@ readWriteAddrTest = do
     poke ptr 0
     latch <- newEmptyMVar
     done <- newEmptyMVar
-    forkIO $ do
-        takeMVar latch
-        n <- atomicReadWordPtr ptr
-        assertEq 1 n "readWriteAddrTest"
-        putMVar done ()
+    _ <- forkIO $ do
+             takeMVar latch
+             n <- atomicReadWordPtr ptr
+             assertEq 1 n "readWriteAddrTest"
+             putMVar done ()
     atomicWriteWordPtr ptr 1
     putMVar latch ()
     takeMVar done
@@ -406,8 +406,8 @@ race n0 thread1 thread2 = do
     done2 <- newEmptyMVar
     mba <- newByteArray (sizeOf (undefined :: Int))
     writeIntArray mba 0 n0
-    forkIO $ thread1 mba >> putMVar done1 ()
-    forkIO $ thread2 mba >> putMVar done2 ()
+    _ <- forkIO $ thread1 mba >> putMVar done1 ()
+    _ <- forkIO $ thread2 mba >> putMVar done2 ()
     mapM_ takeMVar [done1, done2]
     readIntArray mba 0
 
@@ -420,8 +420,8 @@ race8 n0 thread1 thread2 = do
     done2 <- newEmptyMVar
     mba <- newByteArray (sizeOf (undefined :: Int8))
     writeInt8Array mba 0 n0
-    forkIO $ thread1 mba >> putMVar done1 ()
-    forkIO $ thread2 mba >> putMVar done2 ()
+    _ <- forkIO $ thread1 mba >> putMVar done1 ()
+    _ <- forkIO $ thread2 mba >> putMVar done2 ()
     mapM_ takeMVar [done1, done2]
     readInt8Array mba 0
 
@@ -434,8 +434,8 @@ race16 n0 thread1 thread2 = do
     done2 <- newEmptyMVar
     mba <- newByteArray (sizeOf (undefined :: Int16))
     writeInt16Array mba 0 n0
-    forkIO $ thread1 mba >> putMVar done1 ()
-    forkIO $ thread2 mba >> putMVar done2 ()
+    _ <- forkIO $ thread1 mba >> putMVar done1 ()
+    _ <- forkIO $ thread2 mba >> putMVar done2 ()
     mapM_ takeMVar [done1, done2]
     readInt16Array mba 0
 
@@ -448,8 +448,8 @@ race32 n0 thread1 thread2 = do
     done2 <- newEmptyMVar
     mba <- newByteArray (sizeOf (undefined :: Int32))
     writeInt32Array mba 0 n0
-    forkIO $ thread1 mba >> putMVar done1 ()
-    forkIO $ thread2 mba >> putMVar done2 ()
+    _ <- forkIO $ thread1 mba >> putMVar done1 ()
+    _ <- forkIO $ thread2 mba >> putMVar done2 ()
     mapM_ takeMVar [done1, done2]
     readInt32Array mba 0
 
@@ -464,8 +464,8 @@ raceAddr n0 thread1 thread2 = do
     done2 <- newEmptyMVar
     ptr <- castPtr <$> callocBytes (sizeOf (undefined :: Word))
     poke ptr n0
-    forkIO $ thread1 ptr >> putMVar done1 ()
-    forkIO $ thread2 ptr >> putMVar done2 ()
+    _ <- forkIO $ thread1 ptr >> putMVar done1 ()
+    _ <- forkIO $ thread2 ptr >> putMVar done2 ()
     mapM_ takeMVar [done1, done2]
     peek ptr
 
@@ -478,8 +478,8 @@ race8Addr n0 thread1 thread2 = do
     done2 <- newEmptyMVar
     ptr <- castPtr <$> callocBytes (sizeOf (undefined :: Word8))
     poke ptr n0
-    forkIO $ thread1 ptr >> putMVar done1 ()
-    forkIO $ thread2 ptr >> putMVar done2 ()
+    _ <- forkIO $ thread1 ptr >> putMVar done1 ()
+    _ <- forkIO $ thread2 ptr >> putMVar done2 ()
     mapM_ takeMVar [done1, done2]
     peek ptr
 
@@ -492,8 +492,8 @@ race16Addr n0 thread1 thread2 = do
     done2 <- newEmptyMVar
     ptr <- castPtr <$> callocBytes (sizeOf (undefined :: Word16))
     poke ptr n0
-    forkIO $ thread1 ptr >> putMVar done1 ()
-    forkIO $ thread2 ptr >> putMVar done2 ()
+    _ <- forkIO $ thread1 ptr >> putMVar done1 ()
+    _ <- forkIO $ thread2 ptr >> putMVar done2 ()
     mapM_ takeMVar [done1, done2]
     peek ptr
 
@@ -506,8 +506,8 @@ race32Addr n0 thread1 thread2 = do
     done2 <- newEmptyMVar
     ptr <- castPtr <$> callocBytes (sizeOf (undefined :: Word32))
     poke ptr n0
-    forkIO $ thread1 ptr >> putMVar done1 ()
-    forkIO $ thread2 ptr >> putMVar done2 ()
+    _ <- forkIO $ thread1 ptr >> putMVar done1 ()
+    _ <- forkIO $ thread2 ptr >> putMVar done2 ()
     mapM_ takeMVar [done1, done2]
     peek ptr
 
@@ -520,8 +520,8 @@ race64Addr n0 thread1 thread2 = do
     done2 <- newEmptyMVar
     ptr <- castPtr <$> callocBytes (sizeOf (undefined :: Word64))
     poke ptr n0
-    forkIO $ thread1 ptr >> putMVar done1 ()
-    forkIO $ thread2 ptr >> putMVar done2 ()
+    _ <- forkIO $ thread1 ptr >> putMVar done1 ()
+    _ <- forkIO $ thread2 ptr >> putMVar done2 ()
     mapM_ takeMVar [done1, done2]
     peek ptr
 

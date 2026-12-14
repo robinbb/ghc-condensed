@@ -29,7 +29,7 @@ import Data.Tuple (fst)
 import Data.Bool (Bool(False, True), not, otherwise)
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>)), mapM, sequence)
+import Control.Monad (void, Monad(return, (>>)), mapM, sequence)
 import Control.Applicative (Applicative(pure))
 import Data.Eq (Eq((==)))
 import Data.Int (Int)
@@ -185,8 +185,8 @@ yamlMetaBlock :: (HasLastStrPosition st, PandocMonad m)
               -> ParsecT Sources st m (Future st Meta)
 yamlMetaBlock parser = try $ do
   pos <- getPosition
-  string "---"
-  blankline
+  void (string "---")
+  void blankline
   notFollowedBy blankline  -- if --- is followed by a blank it's an HRULE
   rawYamlLines <- manyTill anyLine stopLine
   -- by including --- and ..., we allow yaml blocks with just comments:

@@ -55,7 +55,7 @@ main = do
     let hello = mkHello ptr
     hello
 
-    withPathString objPath unloadObj
+    void (withPathString objPath unloadObj)
     when (r /= 1) $ error "unloadObj failed"
 
     -- Perform a major GC to ensure that the object can be unloaded.

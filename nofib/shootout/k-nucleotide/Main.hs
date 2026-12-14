@@ -42,9 +42,9 @@ parallel :: [IO a] -> IO [a]
 parallel actions = do
     vars <- forM actions $ \action -> do
         var <- newEmptyMVar
-        forkIO $ do
-            answer <- action
-            putMVar var answer
+        _ <- forkIO $ do
+                 answer <- action
+                 putMVar var answer
         return var
     forM vars takeMVar
 
@@ -119,7 +119,7 @@ htNew' :: Int -> Int -> IO Hashtable
 htNew' slots ksz = do
     let ssz = spineSize ksz slots
     sp <- mallocBytes ssz
-    memset sp 0 (fromIntegral ssz)
+    _ <- memset sp 0 (fromIntegral ssz)
     return $ Hashtable {
             keySize   = ksz,
             noOfSlots = slots,
@@ -300,7 +300,7 @@ allocEntry :: Hashtable -> Ptr Word8 -> IO Entry
 allocEntry !ht !key = do
     let esz = slotSize $ keySize ht
     ePtr <- mallocBytes esz
-    memset ePtr 0 (fromIntegral esz)
+    _ <- memset ePtr 0 (fromIntegral esz)
     let entry = Entry ePtr
     memcpy (keyOf entry) key (fromIntegral $ keySize ht)
     return entry

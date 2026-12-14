@@ -103,10 +103,10 @@ atchan i o = do
 atsync :: Synchronizer -> Abort -> IO () -> IO ()
 atsync r a x = do
   (t,s) <- takeMVar r
-  forkIO $ fix $ \z -> do
-    (_,s') <- takeMVar r
-    forkIO z
-    putMVar s' Nothing
+  _ <- forkIO $ fix $ \z -> do
+         (_,s') <- takeMVar r
+         _ <- forkIO z
+         putMVar s' Nothing
   c <- newEmptyMVar
   putMVar s (Just c)
   b <- takeMVar c
@@ -115,7 +115,7 @@ atsync r a x = do
       putMVar t ()
       fix $ \z -> do
         (tL,f) <- takeMVar a
-        forkIO z
+        _ <- forkIO z
         if elem t tL
           then return ()
           else f
@@ -162,7 +162,7 @@ channel :: IO (Channel a)
 channel = do
   i <- newEmptyMVar
   o <- newEmptyMVar
-  forkIO $ forever $ atchan i o
+  _ <- forkIO $ forever $ atchan i o
   m <- newEmptyMVar
   return (Channel i o m)
 
@@ -176,7 +176,7 @@ receive :: Channel a -> (a -> Bool) -> Event a
 receive (Channel i _ m) patt = Event efun where
   efun r _ n = do
     t <- newEmptyMVar
-    forkIO (putMVar n [t])
+    _ <- forkIO (putMVar n [t])
     atpointI r t i patt (takeMVar m)
 
 -- | Transmit a message over a channel.
@@ -188,7 +188,7 @@ transmit :: Channel a -> a -> Event ()
 transmit (Channel _ o m) y = Event efun where
   efun r _ n = do
     t <- newEmptyMVar
-    forkIO (putMVar n [t])
+    _ <- forkIO (putMVar n [t])
     atpointO r t o y (putMVar m y)
 
 -- $events
@@ -206,12 +206,12 @@ choose vL = Event efun where
     j <- newEmptyMVar
     tL <- foldM (\tL -> \(Event v) -> do
         n' <- newEmptyMVar
-        forkIO $ v r a n' >>= putMVar j
+        _ <- forkIO $ v r a n' >>= putMVar j
         tL' <- takeMVar n'
         putMVar n' tL'
         return (tL' ++ tL)
       ) [] vL
-    forkIO (putMVar n tL)
+    _ <- forkIO (putMVar n tL)
     takeMVar j
 
 -- | Specify a post-synchronization action.
@@ -245,10 +245,10 @@ guard vs = Event efun where
 wrapabort :: IO () -> Event a -> Event a
 wrapabort f (Event v) = Event efun where
   efun r a n = do
-    forkIO $ do
-      tL <- takeMVar n
-      putMVar n tL
-      putMVar a (tL, f)
+    _ <- forkIO $ do
+           tL <- takeMVar n
+           putMVar n tL
+           putMVar a (tL, f)
     v r a n
 
 -- | Synchronize an event.
@@ -257,13 +257,13 @@ wrapabort f (Event v) = Event efun where
 sync :: Event a -> IO a
 sync (Event v) = do
   j <- newEmptyMVar
-  forkIO $ fix $ \z -> do
-    r <- newEmptyMVar
-    a <- newEmptyMVar
-    n <- newEmptyMVar
-    forkIO $ atsync r a z
-    x <- v r a n
-    putMVar j x
+  _ <- forkIO $ fix $ \z -> do
+         r <- newEmptyMVar
+         a <- newEmptyMVar
+         n <- newEmptyMVar
+         _ <- forkIO $ atsync r a z
+         x <- v r a n
+         putMVar j x
   takeMVar j
 
 -- | A synonym for 'forkIO'.

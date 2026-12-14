@@ -7,7 +7,8 @@ import Prelude (fromRational)
 import Data.List ((++))
 import Data.Function (($))
 import Control.Applicative (Applicative(pure))
-import System.IO (writeFile)
+import System.IO (IO, writeFile)
+import Data.String (String)
 
 import Development.Shake
 import Development.Shake.Classes
@@ -24,10 +25,10 @@ newtype Zero = Zero () deriving (Eq, Show, NFData, Typeable, Hashable, Binary)
 type instance RuleResult Zero = Zero
 
 main = testBuild test $ do
-    addOracle $ \Zero{} -> do
-        liftIO $ createDirectoryRecursive "dir"
-        liftIO $ setCurrentDirectory "dir"
-        pure $ Zero ()
+    void $ addOracle $ \Zero{} -> do
+               liftIO $ createDirectoryRecursive "dir"
+               liftIO $ setCurrentDirectory "dir"
+               pure $ Zero ()
 
     "changedir" %> \out -> do
         Zero () <- askOracle $ Zero ()
@@ -65,12 +66,12 @@ main = testBuild test $ do
 
     "listing" %> \out -> do
         writeFile' (out <.> "ls1") ""
-        getDirectoryFiles "" ["//*.ls*"]
+        void (getDirectoryFiles "" ["//*.ls*"])
         writeFile' (out <.> "ls2") ""
         writeFile' out ""
 
     "existance" %> \out -> do
-        Development.Shake.doesFileExist "exists"
+        void (Development.Shake.doesFileExist "exists")
         writeFile' "exists" ""
         writeFile' out ""
 
@@ -132,6 +133,7 @@ main = testBuild test $ do
                      else cmd_ Shell "cat" f "> /dev/null"
 
 
+test :: ([String] -> IO ()) -> IO ()
 test build = do
     dir <- getCurrentDirectory
     let crash args parts =

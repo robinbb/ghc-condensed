@@ -17,13 +17,13 @@ main = do
   m1 <- newEmptyMVar
   m2 <- newEmptyMVar
   m3 <- newEmptyMVar
-  forkIO (do
-             takeMVar m1
-             throwTo main_thread (ErrorCall "foo")
-             takeMVar m2
-             throwTo main_thread (ErrorCall "bar")
-             putMVar m3 ()
-         )
+  _ <- forkIO (do
+                  takeMVar m1
+                  throwTo main_thread (ErrorCall "foo")
+                  takeMVar m2
+                  throwTo main_thread (ErrorCall "bar")
+                  putMVar m3 ()
+              )
   (do
     mask $ \restore -> do
         (do putMVar m1 ()
@@ -48,5 +48,5 @@ main = do
 -- on Windows with the threaded RTS in 6.6.
 myDelay usec = do
   m <- newEmptyMVar
-  forkIO $ do threadDelay usec; putMVar m ()
+  _ <- forkIO $ do threadDelay usec; putMVar m ()
   takeMVar m

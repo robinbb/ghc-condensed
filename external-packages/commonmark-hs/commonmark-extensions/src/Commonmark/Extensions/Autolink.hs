@@ -62,7 +62,7 @@ guardPreceded = do
 wwwAutolink :: Monad m => InlineParser m Text
 wwwAutolink = try $ do
   guardPreceded
-  lookAhead $ satisfyWord (== "www")
+  void $ lookAhead $ satisfyWord (== "www")
   validDomain
   linkPath 0 0
   return "http://"
@@ -119,10 +119,10 @@ isTrailingPunctuation =
 urlAutolink :: Monad m => InlineParser m Text
 urlAutolink = try $ do
   guardPreceded
-  satisfyWord (`elem` ["http", "https", "ftp"])
-  symbol ':'
-  symbol '/'
-  symbol '/'
+  void (satisfyWord (`elem` ["http", "https", "ftp"]))
+  void (symbol ':')
+  void (symbol '/')
+  void (symbol '/')
   validDomain
   linkPath 0 0
   return ""
@@ -134,6 +134,6 @@ emailAutolink = try $ do
          c == '.' || c == '-' || c == '_' || c == '+'
       emailNameTok _ = False
   skipMany1 $ satisfyTok emailNameTok
-  symbol '@'
+  void (symbol '@')
   validDomain
   return "mailto:"

@@ -1,6 +1,6 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 
-import Control.Monad ((>>))
+import Control.Monad ((>>=), (>>))
 import System.IO (IO)
 import System.IO.Unsafe
 import System.Mem
@@ -15,7 +15,7 @@ foreign import ccall "performGC_" f :: IO ()
 m = unsafePerformIO newEmptyMVar
 
 main = do
-  forkIO f
+  _ <- forkIO f
   takeMVar m
 
 -- This tests for a bug in the garbage collector, whereby a main

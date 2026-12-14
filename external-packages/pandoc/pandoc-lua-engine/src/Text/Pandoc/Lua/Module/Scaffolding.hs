@@ -11,7 +11,7 @@ module Text.Pandoc.Lua.Module.Scaffolding
   ( documentedModule
   ) where
 
-import Control.Monad ((>>))
+import Control.Monad (void, (>>))
 import Data.String (fromString)
 import Prelude (fromInteger)
 
@@ -39,9 +39,9 @@ writerScaffolding = deffield "Writer"
     , "AST elements"
     ]
   `withValue` do
-      pushWriterScaffolding
+      void pushWriterScaffolding
       -- pretend that it's a submodule so we get better error messages
-      getfield registryindex loaded
+      void (getfield registryindex loaded)
       pushvalue (nth 2)
       setfield (nth 2) (submod "Writer")
       -- same for fields "Block" and "Inline"

@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-unused-do-bind #-}
 
 module System.Console.Docopt.OptParse
   where
@@ -59,7 +58,7 @@ buildOptParser delim (pattern, infomap) =
             inner_pats = (\pat -> (pat, infomap)) `map` pats
             ps = (buildOptParser delim) `map` inner_pats
             andThen = \p1 p2 -> do
-              p1
+              _ <- p1
               argDelimIfNotInShortOptStack
               p2
   (OneOf pats) ->
@@ -84,15 +83,15 @@ buildOptParser delim (pattern, infomap) =
                           makeParser $ Optional $ Unordered rest
           _ -> optional $ try $ makeParser pat
   (Repeated pat) -> do
-      case pat of
-        (Optional p) -> (try $ makeParser p) `sepBy` argDelimIfNotInShortOptStack
-        _            -> (try $ makeParser pat) `sepBy1` argDelimIfNotInShortOptStack
+      _ <- case pat of
+             (Optional p) -> (try $ makeParser p) `sepBy` argDelimIfNotInShortOptStack
+             _            -> (try $ makeParser pat) `sepBy1` argDelimIfNotInShortOptStack
       return ()
   (Atom pat) -> case pat of
       o@(ShortOption c) ->
             do  st <- getState
                 if inShortOptStack st then return () else char '-' >> return ()
-                char c
+                _ <- char c
                 updateState $ updateInShortOptStack True
                 val <- if expectsVal $ M.findWithDefault (fromSynList []) o infomap
                   then try $ do
@@ -108,11 +107,11 @@ buildOptParser delim (pattern, infomap) =
                               \pa syn info -> saveOccurrence syn info val pa
           <?> humanize o
       o@(LongOption name) ->
-            do string "--"
-               string name
+            do _ <- string "--"
+               _ <- string name
                val <- if expectsVal $ M.findWithDefault (fromSynList []) o infomap
                  then do
-                   string "=" <|> argDelim
+                   _ <- string "=" <|> argDelim
                    --many (notFollowedBy (string delim) >> anyChar)
                    manyTill1 anyChar (lookAhead_ argDelim <|> eof)
                  else return ""
@@ -134,7 +133,7 @@ buildOptParser delim (pattern, infomap) =
                updateSt_inShortOptStack False
           <?> humanize o
       o@(Command name) ->
-            do string name
+            do _ <- string name
                updateSt_assertPresent o
                updateSt_inShortOptStack False
           <?> humanize o

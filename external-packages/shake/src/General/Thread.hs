@@ -44,7 +44,7 @@ newThreadFinally act cleanup = do
 stopThreads :: [Thread] -> IO ()
 stopThreads threads = do
     -- if a thread is in a masked action, killing it may take some time, so kill them in parallel
-    bars <- sequence [do forkIO $ killThread t; pure bar | Thread t bar <- threads]
+    bars <- sequence [do void $ forkIO $ killThread t; pure bar | Thread t bar <- threads]
     mapM_ waitBarrier bars
 
 
@@ -72,9 +72,9 @@ withThreadsBoth act1 act2 = do
             pure (v1,v2)
         writeVar ignore True
         killThread t1
-        forkIO $ killThread t2
-        waitBarrier bar1
-        waitBarrier bar2
+        void $ forkIO $ killThread t2
+        void (waitBarrier bar1)
+        void (waitBarrier bar2)
         either throwIO pure res
 
 

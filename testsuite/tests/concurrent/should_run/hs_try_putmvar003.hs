@@ -96,5 +96,5 @@ experiment use_foreign_export x y z = do
 async :: IO () -> IO (MVar ())
 async io = do
   m <- newEmptyMVar
-  forkFinally io (\_ -> putMVar m ())
+  void (forkFinally io (\_ -> putMVar m ()))
   return m

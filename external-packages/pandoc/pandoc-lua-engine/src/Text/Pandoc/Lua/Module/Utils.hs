@@ -36,7 +36,7 @@ import Text.Show (Show(show))
 import Prelude (Double)
 
 import Control.Applicative ((<|>))
-import Control.Monad ((<$!>))
+import Control.Monad (void, (<$!>))
 import Control.Monad.Except (MonadError (throwError))
 import Crypto.Hash (hashWith, SHA1(SHA1))
 import Data.Data (showConstr, toConstr)
@@ -334,7 +334,7 @@ run_json_filter = defun "run_json_filter"
           args <- case margs of
                     Just xs -> return xs
                     Nothing -> do
-                      Lua.getglobal "FORMAT"
+                      void (Lua.getglobal "FORMAT")
                       (forcePeek ((:[]) <$!> peekString top) <* pop 1)
           applyJSONFilter def args filterPath doc
       )

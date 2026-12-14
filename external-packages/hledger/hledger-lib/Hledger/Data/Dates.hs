@@ -890,7 +890,7 @@ smartdate = choice'
     ]
   where
     relativeinterval = do
-        optional $ string' "in" <* skipNonNewlineSpaces
+        _ <- optional $ string' "in" <* skipNonNewlineSpaces
         num      <- relativenump <* skipNonNewlineSpaces
         interval <- intervalp <* skipNonNewlineSpaces
         sign     <- choice [negate <$ string' "ago", id <$ string' "ahead", pure id]
@@ -967,7 +967,7 @@ ymd = do
 md :: TextParser m (Month, MonthDay)
 md = do
   m <- decimal
-  datesepchar
+  _ <- datesepchar
   d <- decimal
   _ <- failIfInvalidDate $ SmartFromReference (Just m) d
   return (m, d)

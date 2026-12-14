@@ -20,7 +20,7 @@ main = do
   let
     loadAndCall obj = do
       loadObj obj
-      resolveObjs
+      _ <- resolveObjs
       r <- lookupSymbol "getX"
       case r of
         Nothing -> die "cannot find getX"

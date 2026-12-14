@@ -18,6 +18,6 @@ main = do
     t <- forkIO (print a)
     threadDelay (100*1000)
     killThread t
-    forkIO $ print a
+    _ <- forkIO $ print a
     putMVar v ()
 

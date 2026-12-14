@@ -456,7 +456,7 @@ isHledgerExeName = isRight . parsewith hledgerexenamep . T.pack
     _ <- string $ T.pack progname
     _ <- char '-'
     _ <- some $ noneOf ['.']
-    optional (string "." >> choice' (map (string . T.pack) addonExtensions))
+    _ <- optional (string "." >> choice' (map (string . T.pack) addonExtensions))
     eof
 
 -- stripAddonExtension :: String -> String

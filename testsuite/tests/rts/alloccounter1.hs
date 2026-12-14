@@ -17,7 +17,7 @@ main = do
     testAlloc n = do
       let start = 999999
       setAllocationCounter start
-      evaluate (maybe (error "last: empty list") NE.last (NE.nonEmpty [1..n]))
+      _ <- evaluate (maybe (error "last: empty list") NE.last (NE.nonEmpty [1..n]))
       c <- getAllocationCounter
       -- print (start - c)
       return (start - c)

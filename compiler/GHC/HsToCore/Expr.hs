@@ -1213,31 +1213,27 @@ Other places that requires from the same treatment:
 ************************************************************************
 -}
 
--- Warn about certain types of values discarded in monadic bindings (#3263)
+-- Report a value discarded by a body statement of a `do` block (#3263).
+-- An error with no flag: the former -Wunused-do-bind and -Wwrong-do-bind
+-- warnings, hard-coded on.
 warnDiscardedDoBindings :: LHsExpr GhcTc -> Type -> Type -> DsM ()
 warnDiscardedDoBindings rhs@(L rhs_loc _) m_ty elt_ty
-  = putSrcSpanDsA rhs_loc $ do { warn_unused <- woptM Opt_WarnUnusedDoBind
-       ; warn_wrong <- woptM Opt_WarnWrongDoBind
-       ; when (warn_unused || warn_wrong) $
+  = putSrcSpanDsA rhs_loc $
     do { fam_inst_envs <- dsGetFamInstEnvs
        ; let norm_elt_ty = topNormaliseType fam_inst_envs elt_ty
              supressible_ty =
                isUnitTy norm_elt_ty || isAnyTy norm_elt_ty || isUnusedTypeTy norm_elt_ty
-         -- Warn about discarding things in 'monadic' binding,
+         -- Discarding a value in a 'monadic' binding is an error,
          -- however few types are excluded:
          --   * Unit type `()`
          --   * `UnusedType` or `Any` type see (Any5) of Note [The types Any and UnusedType]
-       ; if warn_unused && not supressible_ty
-         then diagnosticDs (DsUnusedDoBind rhs elt_ty)
-         else
-
-           -- Warn about discarding m a things in 'monadic' binding of the same type,
-           -- but only if we didn't already warn due to Opt_WarnUnusedDoBind
-           -- Example:   do { return 3; blah }
-           -- We get   (>>) @m d @(m Int) (return 3) blah
-           when warn_wrong $
+       ; unless supressible_ty $
            case tcSplitAppTy_maybe norm_elt_ty of
+             -- Discarding an m a thing in a 'monadic' binding of the same
+             -- monad m, the statement that lacks its binding:
+             -- Example:   do { return (return 3); blah }
+             -- We get   (>>) @m d @(m Int) (return (return 3)) blah
              Just (elt_m_ty, _)
                 | m_ty `eqType` topNormaliseType fam_inst_envs elt_m_ty
                 -> diagnosticDs (DsWrongDoBind rhs elt_ty)
-             _ -> return () } }
+             _ -> diagnosticDs (DsUnusedDoBind rhs elt_ty) }

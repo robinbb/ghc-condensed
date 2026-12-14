@@ -30,7 +30,7 @@ main = do
   largeObject <- newLargeObject
 
   -- Add the large object a few times to our compact region:
-  replicateM 510 $ void $ compactAdd region largeObject
+  replicateM_ 510 $ void $ compactAdd region largeObject
 
   -- Now check how many blocks were allocated,
   -- and how much data they each contain

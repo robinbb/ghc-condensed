@@ -1,4 +1,4 @@
-import Control.Monad ((>>))
+import Control.Monad ((>>=))
 import Prelude (fromInteger)
 import Data.List (length)
 import Data.Function (($))
@@ -14,8 +14,8 @@ infiniteList = [1..]
 
 heapOverflow :: IO ()
 heapOverflow = do
-  evaluate $ length infiniteList -- Force the list
-  evaluate infiniteList -- So that the list cannot be garbage collected.
+  _ <- evaluate $ length infiniteList -- Force the list
+  _ <- evaluate infiniteList -- So that the list cannot be garbage collected.
   return ()
 
 main :: IO ()

@@ -577,11 +577,11 @@ statusp =
 
 codep :: TextParser m Text
 codep = option "" $ do
-  try $ do
-    skipNonNewlineSpaces1
-    char '('
+  void $ try $ do
+           skipNonNewlineSpaces1
+           char '('
   code <- takeWhileP Nothing $ \c -> c /= ')' && c /= '\n'
-  char ')' <?> "closing bracket ')' for transaction code"
+  void (char ')' <?> "closing bracket ')' for transaction code")
   pure code
 
 -- | Parse possibly empty text until a semicolon or newline.
@@ -660,7 +660,7 @@ datetimep' mYear = do
   day <- datep' mYear
   skipNonNewlineSpaces1
   time <- timeOfDay
-  optional timeZone -- ignoring time zones
+  void (optional timeZone) -- ignoring time zones
   pure $ LocalTime day time
 
   where
@@ -672,7 +672,7 @@ datetimep' mYear = do
       unless (h' >= 0 && h' <= 23) $ customFailure $
         parseErrorAtRegion off1 off2 "invalid time (bad hour)"
 
-      char ':' <?> "':' (hour-minute separator)"
+      void (char ':' <?> "':' (hour-minute separator)")
       off3 <- getOffset
       m' <- twoDigitDecimal <?> "minute"
       off4 <- getOffset
@@ -680,7 +680,7 @@ datetimep' mYear = do
         parseErrorAtRegion off3 off4 "invalid time (bad minute)"
 
       s' <- option 0 $ do
-        char ':' <?> "':' (minute-second separator)"
+        void (char ':' <?> "':' (minute-second separator)")
         off5 <- getOffset
         s' <- twoDigitDecimal <?> "second"
         off6 <- getOffset
@@ -1014,7 +1014,7 @@ costp baseAmt =
   label "transaction price" $ do
   -- https://www.ledger-cli.org/3.0/doc/ledger3.html#Virtual-posting-costs
   parenthesised <- option False $ char '(' >> pure True
-  char '@'
+  void (char '@')
   totalCost <- char '@' $> True <|> pure False
   when parenthesised $ void $ char ')'
 
@@ -1033,15 +1033,15 @@ valuationexprp :: JournalParser m ()
 valuationexprp =
   -- dbg "valuationexprp" $
   label "valuation expression" $ do
-  string "(("
+  void (string "((")
   _ <- T.strip . T.pack <$> (many $ noneOf [')','\n'])  -- XXX other line endings ?
-  string "))"
+  void (string "))")
   return ()
 
 balanceassertionp :: JournalParser m BalanceAssertion
 balanceassertionp = do
   sourcepos <- getSourcePos
-  char '='
+  void (char '=')
   istotal <- fmap isJust $ optional $ try $ char '='
   isinclusive <- fmap isJust $ optional $ try $ char '*'
   lift skipNonNewlineSpaces
@@ -1062,14 +1062,14 @@ lotcostp :: Quantity -> JournalParser m (Maybe Amount)
 lotcostp postingqty =
   -- dbg "lotcostp" $
   label "ledger-style lot cost" $ do
-  char '{'
+  void (char '{')
   doublebrace <- option False $ char '{' >> pure True
   lift skipNonNewlineSpaces
   _fixed <- fmap isJust $ optional $ char '='
   lift skipNonNewlineSpaces
   ma <- optional $ simpleamountp False
   lift skipNonNewlineSpaces
-  char '}'
+  void (char '}')
   when (doublebrace) $ void $ char '}'
   pure $ fmap (convertToUnitCost doublebrace) ma
   where
@@ -1084,11 +1084,11 @@ lotdatep :: JournalParser m Day
 lotdatep =
   -- dbg "lotdatep" $
   label "ledger-style lot date" $ do
-  char '['
+  void (char '[')
   lift skipNonNewlineSpaces
   d <- datep
   lift skipNonNewlineSpaces
-  char ']'
+  void (char ']')
   return d
 
 -- Parse a Ledger-style (LOT NOTE).
@@ -1096,10 +1096,10 @@ lotnotep :: JournalParser m Text
 lotnotep =
   -- dbg "lotnotep" $
   label "ledger-style lot note" $ do
-  char '('
+  void (char '(')
   lift skipNonNewlineSpaces
   note <- stripEnd . T.pack <$> (many $ noneOf [')','\n'])  -- XXX other line endings ?
-  char ')'
+  void (char ')')
   return note
 
 -- | Parse a string representation of a number for its value and display
@@ -1357,9 +1357,9 @@ emptyorcommentlinep = do
   where
     skiplinecommentp :: TextParser m ()
     skiplinecommentp = do
-      satisfy isLineCommentStart
+      void (satisfy isLineCommentStart)
       void $ takeWhileP Nothing (/= '\n')
-      optional newline
+      void (optional newline)
       pure ()
 
 {-# INLINABLE emptyorcommentlinep #-}
@@ -1375,7 +1375,7 @@ emptyorcommentlinep2 cs =
     void newline <|> void commentp
     where
       commentp = do
-        choice (map (some . char) cs)
+        void (choice (map (some . char) cs))
         takeWhileP Nothing (/='\n') <* optional newline
 
 -- | Is this a character that, as the first non-whitespace on a line,
@@ -1687,7 +1687,7 @@ basicaliasp :: TextParser m AccountAlias
 basicaliasp = do
   -- dbgparse 0 "basicaliasp"
   old <- rstrip <$> (some $ noneOf ("=" :: [Char]))
-  char '='
+  void (char '=')
   skipNonNewlineSpaces
   new <- rstrip <$> anySingle `manyTill` eolof  -- eol in journal, eof in command lines, normally
   return $ BasicAlias (T.pack old) (T.pack new)
@@ -1704,7 +1704,7 @@ regexaliasp = do
     off2 <- getOffset
     return (off1, off2, re)
   skipNonNewlineSpaces
-  char '='
+  void (char '=')
   skipNonNewlineSpaces
   repl <- anySingle `manyTill` eolof
   case toRegexCI re of

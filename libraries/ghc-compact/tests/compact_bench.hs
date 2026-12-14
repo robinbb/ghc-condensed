@@ -3,7 +3,7 @@ import Prelude (fromInteger)
 import Data.List (map)
 import Data.Function (($))
 import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)))
+import Control.Monad (void, Monad(return, (>>=)))
 import Data.String (String)
 import Text.Read (read)
 import System.IO (IO, print)
@@ -23,7 +23,7 @@ import Control.DeepSeq
 main = do
   [n] <- map read <$> getArgs
   let m = Map.fromList [(x,[x*1000..x*1000+10]) | x <- [1..(n::Integer)]]
-  evaluate (force m)
+  void (evaluate (force m))
   timeIt "compact" $ compact m >>= compactSize >>= print
   timeIt "compactWithSharing" $ compactWithSharing m >>= compactSize >>= print
 

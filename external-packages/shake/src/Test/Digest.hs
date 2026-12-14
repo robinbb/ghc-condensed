@@ -8,7 +8,8 @@ import Data.List (replicate, (++))
 import Data.Function (($))
 import Control.Applicative (Applicative(pure))
 import Data.Eq (Eq((/=)))
-import System.IO (appendFile, writeFile)
+import System.IO (IO, appendFile, writeFile)
+import Data.String (String)
 
 import Control.Monad
 import Development.Shake
@@ -43,6 +44,7 @@ main = testBuild test $ do
         forM_ outs $ \out -> writeFile' out "rewrite"
 
 
+test :: ([String] -> IO ()) -> IO ()
 test build = do
     let outs = ["Out.txt","Out1.txt","Out2.txt"]
     let writeOut x = forM_ outs $ \out -> writeFile out x

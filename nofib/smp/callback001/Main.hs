@@ -30,7 +30,7 @@ main = do
   let n    = read s :: Int
       fork = if rtsSupportsBoundThreads then forkOS else forkIO
   sem <- newQSemN 0
-  replicateM n $ putStr "." >> hFlush stdout >> fork (thread sem) >> thread sem
+  replicateM_ n $ putStr "." >> hFlush stdout >> fork (thread sem) >> thread sem
   putChar '\n'
   waitQSemN sem (n*2)
 

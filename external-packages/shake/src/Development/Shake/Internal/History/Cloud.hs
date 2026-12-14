@@ -45,9 +45,9 @@ data Cloud = Cloud Server (Locked () -> IO ()) (Fence Locked Initial)
 newLaterFence :: (Locked () -> IO ()) -> Seconds -> a -> IO a -> IO (Fence Locked a)
 newLaterFence relock maxTime def act = do
     fence <- newFence
-    forkFinally (timeout maxTime act) $ \res -> relock $ signalFence fence $ case res of
-        Right (Just v) -> v
-        _ -> def
+    void $ forkFinally (timeout maxTime act) $ \res -> relock $ signalFence fence $ case res of
+               Right (Just v) -> v
+               _ -> def
     pure fence
 
 laterFence :: MonadIO m => Fence m a -> Wait m a

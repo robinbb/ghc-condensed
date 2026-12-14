@@ -4,7 +4,7 @@
 module Main (main) where
 
 import Data.Eq ((==))
-import Control.Monad ((>>), (>>=))
+import Control.Monad ((>>=))
 import Prelude (fromInteger)
 
 import Data.Function (($))
@@ -35,10 +35,10 @@ main = do
     fname = "foo"
 
   -- test: openat(AT_FDCWD...), write, close
-  withCString fname $ \cstr -> do
-    fd <- checkErr <$> openat (#const AT_FDCWD) cstr (o_WRONLY .|. o_CREAT) 0o666
-    checkErr <$> write fd (Ptr "123456"##) 6
-    checkErr <$> close fd
+  _ <- withCString fname $ \cstr -> do
+         fd <- checkErr <$> openat (#const AT_FDCWD) cstr (o_WRONLY .|. o_CREAT) 0o666
+         _ <- checkErr <$> write fd (Ptr "123456"##) 6
+         checkErr <$> close fd
 
   putStrLn =<< readFile fname
 

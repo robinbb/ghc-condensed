@@ -63,10 +63,10 @@ main = do
     
     -- How we deal with decoding errors in the various modes:
     putStrLn $ "== " ++ name ++ ": decoding"
-    forM encs $ \enc -> decode enc invalid_bytes >>= print
+    forM_ encs $ \enc -> decode enc invalid_bytes >>= print
     
     -- How about encoding errors, particularly those from embedded surrogates?
     putStrLn $ "== " ++ name ++ ": encoding"
-    forM encs $ \enc -> encode enc "Hi\xDC80!" >>= print
+    forM_ encs $ \enc -> encode enc "Hi\xDC80!" >>= print
     
     putStrLn ""

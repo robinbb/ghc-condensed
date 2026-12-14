@@ -30,7 +30,7 @@ import Control.Monad ((>>), (>>=))
 import Data.Maybe (Maybe)
 import Data.Function (($), (.))
 import Data.Functor ((<$>))
-import Control.Monad (mapM_)
+import Control.Monad (void, mapM_)
 import Control.Applicative (Applicative(pure))
 import Data.String (String)
 import System.IO (FilePath, IO)
@@ -59,7 +59,7 @@ readConfigFileWithEnv :: [(String, String)] -> FilePath -> IO (Map.HashMap Strin
 readConfigFileWithEnv vars file = do
     env <- Ninja.newEnv
     mapM_ (uncurry (Ninja.addEnv env) . (UTF8.fromString *** UTF8.fromString)) vars
-    Ninja.parse file env
+    void (Ninja.parse file env)
     mp <- Ninja.fromEnv env
     pure $ Map.fromList $ map (UTF8.toString *** UTF8.toString) $ Map.toList mp
 
@@ -78,8 +78,8 @@ usingConfigFile file = do
     mp <- newCache $ \() -> do
         need [file]
         liftIO $ readConfigFile file
-    addOracle $ \(Config x) -> Map.lookup x <$> mp ()
-    addOracle $ \(ConfigKeys ()) -> sort . Map.keys <$> mp ()
+    void $ addOracle $ \(Config x) -> Map.lookup x <$> mp ()
+    void $ addOracle $ \(ConfigKeys ()) -> sort . Map.keys <$> mp ()
     pure ()
 
 
@@ -88,8 +88,8 @@ usingConfigFile file = do
 --   of variables outside 'Action'.
 usingConfig :: Map.HashMap String String -> Rules ()
 usingConfig mp = do
-    addOracle $ \(Config x) -> pure $ Map.lookup x mp
-    addOracle $ \(ConfigKeys ()) -> pure $ sort $ Map.keys mp
+    void $ addOracle $ \(Config x) -> pure $ Map.lookup x mp
+    void $ addOracle $ \(ConfigKeys ()) -> pure $ sort $ Map.keys mp
     pure ()
 
 

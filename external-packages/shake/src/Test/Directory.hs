@@ -5,8 +5,9 @@ module Test.Directory(main) where
 import Data.Bool (Bool(False, True))
 import Data.Eq (Eq((/=), (==)))
 import Text.Show (Show(show))
-import System.IO (writeFile)
+import System.IO (IO, writeFile)
 import Prelude (error)
+import Data.String (String)
 
 import Development.Shake
 import Development.Shake.FilePath
@@ -59,6 +60,7 @@ main = testBuild test $ do
         b5 <- liftM2 (==) (getDirectoryFiles "." ["//*.txt"]) (getDirectoryFiles "" ["//*.txt"])
         writeFileLines out $ map show [b1,b2,b3,b4,b5]
 
+test :: ([String] -> IO ()) -> IO ()
 test build = do
     let demand x ys = let f = showEsc x in do build [f]; assertContents f $ unlines $ words ys
     build ["clean"]

@@ -21,7 +21,7 @@ main = do
              (do threadDelay 3000000; return 42)
              `onException` return ()
 
-  t <- forkIO $ do evaluate x; return ()
+  t <- forkIO $ do _ <- evaluate x; return ()
   threadDelay 6000
   killThread t
 

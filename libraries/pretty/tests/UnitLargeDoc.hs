@@ -1,6 +1,6 @@
 module UnitLargeDoc where
 
-import Control.Monad ((>>))
+import Control.Monad ((>>=), (>>))
 import Prelude (fromInteger)
 
 import Data.List (replicate)
@@ -17,7 +17,7 @@ import Control.Exception
 testLargeDoc :: IO ()
 testLargeDoc = do
   putStrLn "Testing large doc..."
-  evaluate largeDocRender
+  _ <- evaluate largeDocRender
   return ()
 
 largeDocRender :: String

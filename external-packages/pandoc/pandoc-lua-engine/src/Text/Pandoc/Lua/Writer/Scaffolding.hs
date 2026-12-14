@@ -63,7 +63,7 @@ pushWriterScaffolding = do
   addField "Pandoc"  $ pushDocumentedFunction $ lambda
     ### (\(Pandoc _ blks) -> do
             pushWriterTable writer
-            getfield' top "Blocks"
+            void (getfield' top "Blocks")
             pushBlocks blks
             callTrace 1 1
             pure (NumResults 1))
@@ -121,7 +121,7 @@ pushWriterMT = do
 addField :: LuaError e => Name -> LuaE e a -> LuaE e ()
 addField name action = do
   pushName name
-  action
+  void action
   rawset (nth 3)
 
 getfield' :: LuaError e => StackIndex -> Name -> LuaE e HsLua.Type
@@ -217,7 +217,7 @@ pandocToCustom :: WriterTable -> Pandoc
                -> Peek PandocError (Doc Text, Maybe (Context Text))
 pandocToCustom writer doc = withContext "rendering Pandoc" $ do
   callStatus <- liftLua $ do
-    getWriterField writer "Pandoc"
+    void (getWriterField writer "Pandoc")
     pushPandoc doc
     pushOpts
     pcallTrace 2 2

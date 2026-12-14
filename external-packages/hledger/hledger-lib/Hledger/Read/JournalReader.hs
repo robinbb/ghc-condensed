@@ -251,7 +251,7 @@ parse iopts f = parseAndFinaliseJournal journalp' iopts f
 --
 journalp :: MonadIO m => InputOpts -> ErroringJournalParser m ParsedJournal
 journalp iopts = do
-  many $ addJournalItemP iopts
+  skipMany $ addJournalItemP iopts
   eof
   get
 
@@ -278,7 +278,7 @@ addJournalItemP iopts =
 -- http://ledger-cli.org/3.0/doc/ledger3.html#Command-Directives
 directivep :: MonadIO m => InputOpts -> ErroringJournalParser m ()
 directivep iopts = (do
-  optional $ oneOf ['!','@']
+  void $ optional $ oneOf ['!','@']
   choice [
     includedirectivep iopts
    ,aliasdirectivep
@@ -325,12 +325,12 @@ includedirectivep iopts = do
   let errorNoArg = customFailure $ parseErrorAt eoff "include needs a file path or glob pattern argument"
 
   -- parse the directive
-  string "include"
+  void (string "include")
   -- notFollowedBy newline <?> "a file path or glob pattern argument"
   prefixedglob <- (do
     lift skipNonNewlineSpaces1
     prefixedglob <- rstrip . T.unpack <$> takeWhileP Nothing (`notElem` [';','\n'])
-    lift followingcommentp
+    void (lift followingcommentp)
     return prefixedglob
     ) <|> errorNoArg
 
@@ -534,7 +534,7 @@ accountdirectivep = do
   off <- getOffset -- XXX figure out a more precise position later
   pos <- getSourcePos
 
-  string "account"
+  void (string "account")
   lift skipNonNewlineSpaces1
 
   -- the account name, possibly modified by preceding alias or apply account directives
@@ -641,7 +641,7 @@ commoditydirectivep = commoditydirectiveonelinep <|> commoditydirectivemultiline
 commoditydirectiveonelinep :: JournalParser m ()
 commoditydirectiveonelinep = do
   (off, Amount{acommodity,astyle}) <- try $ do
-    string "commodity"
+    void (string "commodity")
     lift skipNonNewlineSpaces1
     off <- getOffset
     amt <- amountp
@@ -671,7 +671,7 @@ pleaseincludedecimalpoint = chomp $ unlines [
 -- >>> Right _ <- rjp commoditydirectivemultilinep "commodity $ ; blah \n  format $1.00 ; blah"
 commoditydirectivemultilinep :: JournalParser m ()
 commoditydirectivemultilinep = do
-  string "commodity"
+  void (string "commodity")
   lift skipNonNewlineSpaces1
   sym <- lift commoditysymbolp
   (comment, tags) <- lift transactioncommentp
@@ -689,7 +689,7 @@ commoditydirectivemultilinep = do
 -- symbol does not match the one given.
 formatdirectivep :: CommoditySymbol -> JournalParser m AmountStyle
 formatdirectivep expectedsym = do
-  string "format"
+  void (string "format")
   lift skipNonNewlineSpaces1
   off <- getOffset
   Amount{acommodity,astyle} <- amountp
@@ -724,8 +724,8 @@ valuedirectivep         = do string "value"   >> lift restofline >> return ()
 evaldirectivep          = do string "eval"   >> lift restofline >> return ()
 commandlineflagdirectivep = do string "--" >> lift restofline >> return ()
 pythondirectivep = do
-  string "python" >> lift restofline
-  many $ indentedline <|> blankline
+  void (string "python" >> lift restofline)
+  skipMany $ indentedline <|> blankline
   return ()
   where
     indentedline = lift skipNonNewlineSpaces1 >> lift restofline
@@ -746,7 +746,7 @@ applyaccountdirectivep = do
   keywordsp "apply account" <?> "apply account directive"
   lift skipNonNewlineSpaces1
   parent <- lift accountnamep
-  newline
+  void newline
   pushParentAccount parent
 
 endapplyaccountdirectivep :: JournalParser m ()
@@ -756,7 +756,7 @@ endapplyaccountdirectivep = do
 
 aliasdirectivep :: JournalParser m ()
 aliasdirectivep = do
-  string "alias"
+  void (string "alias")
   lift skipNonNewlineSpaces1
   alias <- lift accountaliasp
   addAccountAlias alias
@@ -768,7 +768,7 @@ endaliasesdirectivep = do
 
 tagdirectivep :: JournalParser m ()
 tagdirectivep = do
-  string "tag" <?> "tag directive"
+  void (string "tag" <?> "tag directive")
   lift skipNonNewlineSpaces1
   tagname <- lift $ T.pack <$> some nonspace
   (comment, _) <- lift transactioncommentp
@@ -779,18 +779,18 @@ tagdirectivep = do
 -- end tag or end apply tag
 endtagdirectivep :: JournalParser m ()
 endtagdirectivep = (do
-  string "end"
+  void (string "end")
   lift skipNonNewlineSpaces1
-  optional $ string "apply" >> lift skipNonNewlineSpaces1
-  string "tag"
+  void $ optional $ string "apply" >> lift skipNonNewlineSpaces1
+  void (string "tag")
   lift skipNonNewlineSpaces
-  eol
+  void eol
   return ()
   ) <?> "end tag or end apply tag directive"
 
 payeedirectivep :: JournalParser m ()
 payeedirectivep = do
-  string "payee" <?> "payee directive"
+  void (string "payee" <?> "payee directive")
   lift skipNonNewlineSpaces1
   payee <- lift $ T.strip <$> (try doublequotedtextp <|> noncommenttext1p)
   (comment, tags) <- lift transactioncommentp
@@ -800,17 +800,17 @@ payeedirectivep = do
 
 defaultyeardirectivep :: JournalParser m ()
 defaultyeardirectivep = do
-  (string "Y" <|> string "year" <|> string "apply year") <?> "default year"
+  void ((string "Y" <|> string "year" <|> string "apply year") <?> "default year")
   lift skipNonNewlineSpaces
   setYear =<< lift yearp
 
 defaultcommoditydirectivep :: JournalParser m ()
 defaultcommoditydirectivep = do
-  char 'D' <?> "default commodity"
+  void (char 'D' <?> "default commodity")
   lift skipNonNewlineSpaces1
   off <- getOffset
   Amount{acommodity,astyle} <- amountp
-  lift restofline
+  void (lift restofline)
   if isNothing $ asdecimalmark astyle
   then customFailure $ parseErrorAt off pleaseincludedecimalpoint
   else setDefaultCommodityAndStyle (acommodity, astyle)
@@ -818,34 +818,34 @@ defaultcommoditydirectivep = do
 marketpricedirectivep :: JournalParser m PriceDirective
 marketpricedirectivep = do
   pos <- getSourcePos
-  char 'P' <?> "market price"
+  void (char 'P' <?> "market price")
   lift skipNonNewlineSpaces
   date <- try (do {LocalTime d _ <- datetimep; return d}) <|> datep -- a time is ignored
   lift skipNonNewlineSpaces1
   symbol <- lift commoditysymbolp
   lift skipNonNewlineSpaces1
   price <- amountp
-  lift restofline
+  void (lift restofline)
   return $ PriceDirective pos date symbol price
 
 ignoredpricecommoditydirectivep :: JournalParser m ()
 ignoredpricecommoditydirectivep = do
-  char 'N' <?> "ignored-price commodity"
+  void (char 'N' <?> "ignored-price commodity")
   lift skipNonNewlineSpaces1
-  lift commoditysymbolp
-  lift restofline
+  void (lift commoditysymbolp)
+  void (lift restofline)
   return ()
 
 commodityconversiondirectivep :: JournalParser m ()
 commodityconversiondirectivep = do
-  char 'C' <?> "commodity conversion"
+  void (char 'C' <?> "commodity conversion")
   lift skipNonNewlineSpaces1
-  amountp
+  void amountp
   lift skipNonNewlineSpaces
-  char '='
+  void (char '=')
   lift skipNonNewlineSpaces
-  amountp
-  lift restofline
+  void amountp
+  void (lift restofline)
   return ()
 
 -- | Read a valid decimal mark from the decimal-mark directive e.g
@@ -853,11 +853,11 @@ commodityconversiondirectivep = do
 -- decimal-mark ,
 decimalmarkdirectivep :: JournalParser m ()
 decimalmarkdirectivep = do
-  string "decimal-mark" <?> "decimal mark"
+  void (string "decimal-mark" <?> "decimal mark")
   lift skipNonNewlineSpaces1
   mark <- satisfy isDecimalMark
   modify' $ \j -> j{jparsedecimalmark=Just mark}
-  lift restofline
+  void (lift restofline)
   return ()
 
 --- *** transactions
@@ -865,7 +865,7 @@ decimalmarkdirectivep = do
 -- | Parse a transaction modifier (auto postings) rule.
 transactionmodifierp :: JournalParser m TransactionModifier
 transactionmodifierp = do
-  char '=' <?> "modifier transaction"
+  void (char '=' <?> "modifier transaction")
   lift skipNonNewlineSpaces
   querytxt <- lift $ T.strip <$> descriptionp
   (_comment, _tags) <- lift transactioncommentp   -- TODO apply these to modified txns ?
@@ -886,7 +886,7 @@ periodictransactionp = do
   startpos <- getSourcePos
 
   -- first line
-  char '~' <?> "periodic transaction"
+  void (char '~' <?> "periodic transaction")
   lift $ skipNonNewlineSpaces
 
   -- if there's a default year in effect, use Y/1/1 as base for partial/relative dates
@@ -944,7 +944,7 @@ transactionp = do
   startpos <- getSourcePos
   date <- datep <?> "transaction"
   edate <- optional (lift $ secondarydatep date) <?> "secondary date"
-  lookAhead (lift spacenonewline <|> newline) <?> "whitespace or newline"
+  void (lookAhead (lift spacenonewline <|> newline) <?> "whitespace or newline")
   status <- lift statusp <?> "cleared status"
   code <- lift codep <?> "transaction code"
   description <- lift $ T.strip <$> descriptionp

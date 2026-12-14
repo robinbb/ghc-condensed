@@ -19,5 +19,5 @@ main = do
          threadDelay 1000
          throwTo rid ThreadKilled
          putStr "."
-         readChan chan
+         void (readChan chan)
          throwTo wid ThreadKilled

@@ -16,7 +16,7 @@ Use ``-W⟨wflag⟩`` to turn on an individual warning or a collection, or use
 Use ``-Werror`` to make all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to
 make a specific warning into an error. Reverse this with ``-Wwarn`` to make all
 warnings non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Nineteen former warnings are plain errors in this compiler and have no
+Twenty-one former warnings are plain errors in this compiler and have no
 flag: an unused import (see :ref:`unused imports <unused-imports>`), a
 dodgy import (see :ref:`dodgy imports <dodgy-imports>`), a dodgy export
 (see :ref:`dodgy exports <dodgy-exports>`), a duplicate export (see
@@ -43,9 +43,12 @@ a record selector applied where it may fail (see
 record update that may fail (see
 :ref:`incomplete record updates <incomplete-record-updates>`), a record
 wildcard that binds no variable (see
-:ref:`redundant record wildcards <redundant-record-wildcards>`) and a
+:ref:`redundant record wildcards <redundant-record-wildcards>`), a
 record wildcard none of whose variables is used (see
-:ref:`unused record wildcards <unused-record-wildcards>`).
+:ref:`unused record wildcards <unused-record-wildcards>`), a ``do``
+statement that discards a value (see
+:ref:`unused do bindings <unused-do-bind>`) and one that discards an
+action of its own monad (see :ref:`wrong do bindings <wrong-do-bind>`).
 A module that fails to compile still reports its warnings, beside the
 errors; GHC used to drop them. One warning keeps its flag but is an
 error unless told otherwise: :ghc-flag:`-Wunused-packages` is on and
@@ -80,7 +83,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wderiving-defaults`
         * :ghc-flag:`-Woverflowed-literals`
         * :ghc-flag:`-Wempty-enumerations`
-        * :ghc-flag:`-Wwrong-do-bind`
         * :ghc-flag:`-Wsimplifiable-class-constraints`
         * :ghc-flag:`-Wtyped-holes`
         * :ghc-flag:`-Wdeferred-type-errors`
@@ -146,7 +148,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wname-shadowing`
         * :ghc-flag:`-Worphans`
         * :ghc-flag:`-Wtype-defaults`
-        * :ghc-flag:`-Wunused-do-bind`
         * :ghc-flag:`-Wincomplete-export-warnings`
         * :ghc-flag:`-Wderiving-typeable`
 
@@ -1635,33 +1636,34 @@ Variables that arise from type-level patterns, as found in type family
 and data family instances, are not reported here; see
 :ghc-flag:`-Wunused-type-patterns`.
 
-.. ghc-flag:: -Wunused-do-bind
-    :shortdesc: warn about do bindings that appear to throw away values of types
-        other than ``()``
-    :type: dynamic
-    :reverse: -Wno-unused-do-bind
-    :category:
+.. _unused-do-bind:
 
-    :since: 6.12
+.. index::
+   single: unused do binding, error
+   single: do binding, unused
 
-    .. index::
-       single: unused do binding, warning
-       single: do binding, unused
+A ``do`` statement that discards a value is an error in this compiler,
+not a warning, and there is no flag for it: ``-Wunused-do-bind`` and its
+``-Wno-``, ``-Werror=`` and ``-Wwarn=`` forms no longer exist, and
+``-Wall`` no longer lists it. A statement of a ``do`` block other than
+the last that is not a binding and whose type is not ``m ()`` silently
+throws information away; for instance in
+``do { mapM popInt xs ; return 10 }`` the first statement has the type
+``StackM [Int]`` and not ``StackM ()``, and the ``[Int]`` value is not
+bound to anything, so the module stops, under ``-w`` too (GHC-81995). A
+statement at the GHCi prompt is checked the same way. The fix is to say
+in the source that the program throws the value away: ::
 
-    Report expressions occurring in ``do`` blocks that
-    appear to silently throw information away. For instance
-    ``do { mapM popInt xs ; return 10 }`` would report the first
-    statement in the ``do`` block as suspicious, as it has the type
-    ``StackM [Int]`` and not ``StackM ()``, but that ``[Int]`` value is
-    not bound to anything. The warning is suppressed by explicitly
-    mentioning in the source code that your program is throwing
-    something away: ::
+    do { _ <- mapM popInt xs ; return 10 }
 
-        do { _ <- mapM popInt xs ; return 10 }
+Of course, in this particular situation you can do even better: ::
 
-    Of course, in this particular situation you can do even better: ::
+    do { mapM_ popInt xs ; return 10 }
 
-        do { mapM_ popInt xs ; return 10 }
+A result of type ``()`` passes, and so does one whose type nothing
+constrains (that of a deferred out-of-scope variable, for instance). A
+statement that discards an action of the monad of its own block is the
+related error described under :ref:`wrong do bindings <wrong-do-bind>`.
 
 .. ghc-flag:: -Wunused-type-patterns
     :shortdesc: warn about unused type variables which arise from patterns in
@@ -1828,35 +1830,35 @@ for a constructor without fields).
 
         data T = T !Int#
 
-.. ghc-flag:: -Wwrong-do-bind
-    :shortdesc: warn about do bindings that appear to throw away monadic values
-        that you should have bound instead
-    :type: dynamic
-    :reverse: -Wno-wrong-do-bind
-    :category:
+.. _wrong-do-bind:
 
-    :since: 6.12
+.. index::
+   single: apparently erroneous do binding, error
+   single: do binding, apparently erroneous
 
-    .. index::
-       single: apparently erroneous do binding, warning
-       single: do binding, apparently erroneous
+A ``do`` statement that discards an action of the monad of its own block
+is an error in this compiler, not a warning, and there is no flag for
+it: ``-Wwrong-do-bind`` and its ``-Wno-``, ``-Werror=`` and ``-Wwarn=``
+forms no longer exist, and ``-Wdefault`` no longer lists it. For
+instance in ``do { return (popInt 10) ; return 10 }`` the first
+statement has the type ``StackM (StackM Int)``, two nested applications
+of the same monad constructor, and the inner action is not "unpacked" by
+binding the result, so the module stops, under ``-w`` too (GHC-08838).
+The statement is reported with this error rather than as a discarded
+value (:ref:`unused do bindings <unused-do-bind>`) because for almost
+all sensible programs it indicates a bug: you probably intended to
+write ::
 
-    Report expressions occurring in ``do`` blocks that
-    appear to lack a binding. For instance
-    ``do { return (popInt 10) ; return 10 }`` would report the first
-    statement in the ``do`` block as suspicious, as it has the type
-    ``StackM (StackM Int)`` (which consists of two nested applications
-    of the same monad constructor), but which is not then "unpacked" by
-    binding the result. The warning is suppressed by explicitly
-    mentioning in the source code that your program is throwing
-    something away: ::
+    do { popInt 10 ; return 10 }
 
-        do { _ <- return (popInt 10) ; return 10 }
+The statement's type is normalised first, through type synonyms, type
+families and newtypes, so a nested action of a monad that is a newtype,
+``IO`` included, is reported as a discarded value (GHC-81995) instead; the
+two errors stop the module alike.
 
-    For almost all sensible programs this will indicate a bug, and you
-    probably intended to write: ::
+A program that means to throw the inner action away says so: ::
 
-        do { popInt 10 ; return 10 }
+    do { _ <- return (popInt 10) ; return 10 }
 
 .. ghc-flag:: -Winline-rule-shadowing
     :shortdesc: Warn if a rewrite RULE might fail to fire because the

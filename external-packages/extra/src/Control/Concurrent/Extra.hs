@@ -80,7 +80,7 @@ data Once a = OncePending | OnceRunning (Barrier a) | OnceDone a
 onceFork :: IO a -> IO (IO a)
 onceFork act = do
     bar <- newBarrier
-    forkFinally act $ signalBarrier bar
+    _ <- forkFinally act $ signalBarrier bar
     pure $ eitherM throwIO pure $ waitBarrier bar
 
 
@@ -171,7 +171,7 @@ modifyVar' x f = do
     (newContents, res) <- modifyVar x $ \v -> do
         (newContents, res) <- f v
         pure (newContents, (newContents, res))
-    evaluate newContents
+    _ <- evaluate newContents
     pure res
 
 -- | Modify a 'Var', a restricted version of 'modifyVar'.

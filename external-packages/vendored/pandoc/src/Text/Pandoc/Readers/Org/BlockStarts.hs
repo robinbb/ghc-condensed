@@ -47,7 +47,7 @@ import Data.Text (Text)
 import Text.Pandoc.Readers.Org.Parsing
 import Text.Pandoc.Definition as Pandoc
 import Text.Pandoc.Shared (safeRead)
-import Text.Pandoc.Parsing (lowerAlpha, upperAlpha)
+import Text.Pandoc.Parsing (skipMany, lowerAlpha, upperAlpha)
 import Text.Pandoc.Extensions
 import Text.Pandoc.Readers.LaTeX.Math (inlineEnvironmentNames)
 import Data.Functor (($>))
@@ -56,10 +56,10 @@ import Data.Functor (($>))
 hline :: Monad m => OrgParser m ()
 hline = try $ do
   skipSpaces
-  string "-----"
-  many (char '-')
+  void (string "-----")
+  skipMany (char '-')
   skipSpaces
-  newline
+  void newline
   return ()
 
 -- | Read the start of a header line, return the header level
@@ -77,9 +77,9 @@ gridTableStart = try $ skipSpaces <* char '+' <* char '-'
 latexEnvStart :: Monad m => OrgParser m Text
 latexEnvStart = try $ do
   skipSpaces
-  string "\\begin{"
+  void (string "\\begin{")
   name <- latexEnvName
-  char '}'
+  void (char '}')
   guard $ name `notElem` inlineEnvironmentNames
   pure name
  where
@@ -99,9 +99,9 @@ bulletListStart :: Monad m => OrgParser m Int
 bulletListStart = try $ do
   ind <- length <$> many spaceChar
    -- Unindented lists cannot use '*' bullets.
-  oneOf (if ind == 0 then "+-" else "*+-")
+  void (oneOf (if ind == 0 then "+-" else "*+-"))
   skipSpaces1 <|> lookAhead eol
-  optionMaybe listCounterCookie
+  void (optionMaybe listCounterCookie)
   return (ind + 1)
 
 eol :: Monad m => OrgParser m ()
@@ -149,7 +149,7 @@ exampleLineStart = () <$ try (skipSpaces *> char ':' *> (void (char ' ') <|> loo
 
 noteMarker :: Monad m => OrgParser m Text
 noteMarker = try $ do
-  char '['
+  void (char '[')
   choice [ many1TillChar digit (char ']')
          , (<>) <$> textStr "fn:"
                 <*> many1TillChar (noneOf "\n\r\t ") (char ']')

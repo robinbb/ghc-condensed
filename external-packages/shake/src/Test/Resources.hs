@@ -10,6 +10,8 @@ import Data.Ord (Ord((<), (>=)))
 import Text.Read (read)
 import Text.Show (Show(show))
 import Prelude (Num((+), (-)))
+import Data.String (String)
+import System.IO (IO)
 
 import Development.Shake
 import Test.Type
@@ -40,7 +42,7 @@ main = testBuild test $ do
                 old <- liftIO $ atomicModifyIORef inside $ \i -> (i+1,i)
                 when (old >= cap) $ fail "Too many resources in use at one time"
                 liftIO $ sleep 0.1
-                liftIO $ atomicModifyIORef inside $ \i -> (i-1,i)
+                void $ liftIO $ atomicModifyIORef inside $ \i -> (i-1,i)
                 writeFile' out ""
 
     -- test things can still run while you are blocked on a resource
@@ -71,6 +73,7 @@ main = testBuild test $ do
             writeFile' out ""
 
 
+test :: ([String] -> IO ()) -> IO ()
 test build = do
     build ["-j2","cap","--clean"]
     build ["-j4","cap","--clean"]

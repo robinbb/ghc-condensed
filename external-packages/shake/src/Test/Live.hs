@@ -5,6 +5,8 @@ import Control.Monad ((>>))
 
 import Data.List (words)
 import Data.Function (($))
+import Data.String (String)
+import System.IO (IO)
 
 import Development.Shake
 import Test.Type
@@ -19,6 +21,7 @@ main = testBuild test $ do
     "baz" %> \out -> writeFile' out ""
 
 
+test :: ([String] -> IO ()) -> IO ()
 test build = do
     build ["clean"]
     build ["foo","baz","--live=live.txt"]

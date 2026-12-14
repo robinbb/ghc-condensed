@@ -6,6 +6,7 @@ import Data.Function (($), (.))
 import Data.Bounded (Bounded(maxBound, minBound))
 import Data.String (String)
 import Text.Show (Show(show))
+import System.IO (IO)
 
 import Development.Shake
 import Test.Type
@@ -31,6 +32,7 @@ main = testBuildArgs test opts $ \args -> do
         src <- readFile' "c.txt"
         writeFile' out $ src ++ timestamp
 
+test :: ([String] -> IO ()) -> IO ()
 test build =
     forM_ [minBound..maxBound :: Pat] $ \pat -> do
         build ["clean"]

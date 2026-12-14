@@ -203,9 +203,9 @@ testReadProcess = run "readProcess" $ do
 testInterruptWith :: IO ()
 testInterruptWith = unless isWindows $ run "interrupt withCreateProcess" $ do
     mpid <- newEmptyMVar
-    forkIO $ do
-        pid <- takeMVar mpid
-        void $ readProcess "kill" ["-INT", show pid] ""
+    void $ forkIO $ do
+               pid <- takeMVar mpid
+               void $ readProcess "kill" ["-INT", show pid] ""
 
     -- collect unhandled exceptions in any threads (specifically
     -- the asynchronous 'waitForProcess' call from 'cleanupProcess')
@@ -227,7 +227,7 @@ testInterruptWith = unless isWindows $ run "interrupt withCreateProcess" $ do
         flip finally (setUncaughtExceptionHandler oldHandler) $ do
             exceptions <- newIORef ([] :: [SomeException])
             setUncaughtExceptionHandler (\e -> atomicModifyIORef exceptions $ \es -> (e:es, ()))
-            action
+            void action
             threadDelay 1000 -- give some time for threads to finish
             readIORef exceptions
 

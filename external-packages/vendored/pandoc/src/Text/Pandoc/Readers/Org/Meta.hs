@@ -262,7 +262,7 @@ todoSequence :: Monad m => OrgParser m TodoSequence
 todoSequence = try $ do
   todoKws <- todoKeywords
   doneKws <- optionMaybe $ todoDoneSep *> doneKeywords
-  newline
+  void newline
   -- There must be at least one DONE keyword. The last TODO keyword is
   -- taken if necessary.
   case doneKws of

@@ -42,7 +42,7 @@ main = do
 
 immediatelyBlocking :: MVar Int -> IO ()
 immediatelyBlocking mVarToBeBlockedOn = do
-  takeMVar mVarToBeBlockedOn
+  _ <- takeMVar mVarToBeBlockedOn
   return ()
 
 waitUntilBlocked :: ThreadId -> IO ()

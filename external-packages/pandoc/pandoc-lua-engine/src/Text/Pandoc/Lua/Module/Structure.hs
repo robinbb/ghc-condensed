@@ -11,7 +11,6 @@ module Text.Pandoc.Lua.Module.Structure
   ( documentedModule
   ) where
 
-import Control.Monad ((>>))
 import Data.String (fromString)
 import Prelude (fromInteger)
 
@@ -20,7 +19,7 @@ import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False, True))
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)))
+import Control.Monad ((>>), void, Monad(return, (>>=)))
 import Control.Applicative (Applicative(pure, (<*>)))
 import Data.Ord (Ord((<=)))
 import Data.Semigroup (Semigroup((<>)))
@@ -111,13 +110,13 @@ make_sections = defun "make_sections"
     defNumSec = False
     peekOpts idx = do
       numberSections <- fromMaybe defNumSec <$> do
-        liftLua $ getfield idx "number_sections"
+        void $ liftLua $ getfield idx "number_sections"
         optional (peekBool top `lastly` pop 1)
       baseLevel <- do
-        liftLua $ getfield idx "base_level"
+        void $ liftLua $ getfield idx "base_level"
         optional (peekIntegral top `lastly` pop 1)
       slideLevel <- do
-        liftLua $ getfield idx "slide_level"
+        void $ liftLua $ getfield idx "slide_level"
         optional (peekIntegral top `lastly` pop 1)
       return (numberSections, baseLevel, slideLevel)
 

@@ -11,7 +11,7 @@ import Prelude (fromInteger, maybe, error)
 import Data.List (drop, map, take, (++))
 import Data.Bool (Bool(False, True))
 import Data.Function (id, ($))
-import Control.Monad (Monad(return, (>>)))
+import Control.Monad (Monad(return, (>>=), (>>)))
 import Data.Eq (Eq((==)))
 import Data.Int (Int)
 import Data.String (String)
@@ -112,7 +112,7 @@ writeDefinitions out =
                    ++ v ++ " <= " ++ (maybe (error "head: empty list") NE.head (NE.nonEmpty args)) ++ ";\n"
 
             port _ _ = undefined
-     netlistIO define (struct out)
+     _ <- netlistIO define (struct out)
      return ()
 
 netlistIO :: (v -> S v -> IO ()) -> f Symbol -> IO (f v)

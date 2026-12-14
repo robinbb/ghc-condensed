@@ -1,4 +1,5 @@
 
-T3263-1.hs:32:3: warning: [GHC-81995] [-Wunused-do-bind (in -Wall)]
+T3263-1.hs:33:3: error: [GHC-81995]
     A do-notation statement discarded a result of type ‘Int’
-    Suggested fix: Suppress this warning by saying ‘_ <- nonNullM’
+    Suggested fix: Discard it explicitly by saying ‘_ <- nonNullM’
+

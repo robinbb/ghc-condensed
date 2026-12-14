@@ -24,7 +24,7 @@ import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False, True), not, (||))
 import Data.Function (($), (.))
 import Data.Functor ((<$>))
-import Control.Monad (MonadFail(fail))
+import Control.Monad (void, MonadFail(fail))
 import Control.Applicative (Applicative(pure, (*>)))
 import Data.Eq (Eq((/=), (==)))
 import Data.Semigroup (Semigroup((<>)))
@@ -139,21 +139,21 @@ pBase64DataURI :: A.Parser (B.ByteString, MimeType)
 pBase64DataURI = base64uri
  where
   base64uri = do
-    A.asciiCI "data:"  -- the scheme is case-insensitive (RFC 3986)
+    void (A.asciiCI "data:")  -- the scheme is case-insensitive (RFC 3986)
     mime <- do
       n1 <- restrictedName
-      A.char '/'
+      void (A.char '/')
       n2 <- restrictedName
       mps <- many mediaParam
       pure $ n1 <> "/" <> n2 <> mconcat mps
-    A.string ";base64,"
+    void (A.string ";base64,")
     b64 <- mconcat <$> many
               (A.takeWhile1 (A.inClass "A-Za-z0-9/+ \t\r\n") <|> percentOctet)
     A.skipWhile (== '=')
     -- this decode should be lazy:
     pure (decodeLenient (encodeUtf8 b64), mime)
   percentOctet = do
-    A.char '%'
+    void (A.char '%')
     x <- A.satisfy isHexDigit
     y <- A.satisfy isHexDigit
     case readMay ['0','x',x,y] of
@@ -164,9 +164,9 @@ pBase64DataURI = base64uri
     rest <- A.takeWhile (A.inClass "A-Za-z0-9!#$&^_.+-")
     pure $ T.singleton c <> rest
   mediaParam = do
-    A.char ';'
+    void (A.char ';')
     A.skipWhile isSpace
     k <- restrictedName
-    A.char '='
+    void (A.char '=')
     v <- A.takeWhile (/=';')
     pure $ ";" <> k <> "=" <> v

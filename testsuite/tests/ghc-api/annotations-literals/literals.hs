@@ -35,7 +35,7 @@ testOneFile libdir fileName = do
                          , targetAllowObjCode = True
                          , targetUnitId = homeUnitId_ dflags
                          , targetContents = Nothing }
-        load LoadAllTargets
+        _ <- load LoadAllTargets
         modSum <- getModSummary m
         toks <- liftIO $ getRichTokenStream modSum
         return toks

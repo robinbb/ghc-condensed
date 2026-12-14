@@ -29,12 +29,12 @@ main = do (_,Just hout,_,p) <- createProcess (proc "./T3994app" ["start", "10000
             interruptProcessGroupOf p
             t <- myThreadId
                  -- timeout
-            forkIO $ do
-              threadDelay 5000000
-              putStrLn "Interrupting a Running Process Failed"
-              hFlush stdout
-              killThread t
-            waitForProcess p
+            void $ forkIO $ do
+                     threadDelay 5000000
+                     putStrLn "Interrupting a Running Process Failed"
+                     hFlush stdout
+                     killThread t
+            void (waitForProcess p)
             return ()
 
           putStrLn "end"

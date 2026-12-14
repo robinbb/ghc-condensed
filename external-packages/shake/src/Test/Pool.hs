@@ -100,9 +100,9 @@ main = testSimple $ do
         -- check that killing a thread pool aborts all threads before it returns
         started <- newBarrier
         var <- newVar False
-        try_ $ runPool deterministic 2 $ \pool -> do
-            add pool $ try_ $ (do signalBarrier started (); sleep 10) `finally` (do sleep 1; writeVar var True)
-            add pool $ do waitBarrier started; throw Overflow
+        void $ try_ $ runPool deterministic 2 $ \pool -> do
+                   add pool $ try_ $ (do signalBarrier started (); sleep 10) `finally` (do sleep 1; writeVar var True)
+                   add pool $ do waitBarrier started; throw Overflow
         (=== True) =<< readVar var
 
     -- benchmark for testing thread performance, see https://github.com/ndmitchell/shake/pull/751

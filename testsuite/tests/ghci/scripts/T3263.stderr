@@ -1,5 +1,5 @@
-T3263.hs:13:12: warning: [GHC-81995] [-Wunused-do-bind (in -Wall)]
+T3263.hs:13:12: error: [GHC-81995]
     A do-notation statement discarded a result of type
       ‘GHC.Internal.Types.Char’
-    Suggested fix: Suppress this warning by saying ‘_ <- getChar’
+    Suggested fix: Discard it explicitly by saying ‘_ <- getChar’
 

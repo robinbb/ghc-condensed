@@ -939,7 +939,7 @@ localSocketPair =
         c_socketpair sockdomain socktype sockproto sv
       [a,b] <- peekArray 2 sv
       forM_ [Fd a, Fd b] $ \fd@(Fd fdcint) -> do
-          c_fcntl_write fdcint #{const F_SETFL} #{const O_NONBLOCK}
+          _ <- c_fcntl_write fdcint #{const F_SETFL} #{const O_NONBLOCK}
           let bufsize = 1024
           setsockopt fd #{const SOL_SOCKET} #{const SO_SNDBUF} bufsize
           setsockopt fd #{const SOL_SOCKET} #{const SO_RCVBUF} bufsize

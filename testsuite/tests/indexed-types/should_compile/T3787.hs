@@ -71,8 +71,8 @@ instance ParallelizableMonad Maybe where
 instance ParallelizableMonad IO where
    parallelize ma mb = do va <- newEmptyMVar
                           vb <- newEmptyMVar
-                          forkIO (ma >>= putMVar va)
-                          forkIO (mb >>= putMVar vb)
+                          _ <- forkIO (ma >>= putMVar va)
+                          _ <- forkIO (mb >>= putMVar vb)
                           a <- takeMVar va
                           b <- takeMVar vb
                           return (a, b)

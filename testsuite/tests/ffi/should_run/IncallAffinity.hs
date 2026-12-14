@@ -35,9 +35,9 @@ capTest = catch go handle
       mvar <- newEmptyMVar
       mvar2 <- newEmptyMVar
       (cap, locked) <- threadCapability =<< myThreadId
-      forkOn cap $ do
-        putMVar mvar =<< getCap
-        takeMVar mvar2
+      _ <- forkOn cap $ do
+             putMVar mvar =<< getCap
+             takeMVar mvar2
       -- if cap is locked, then this would get scheduled on a different
       -- capacity.
       fCap <- takeMVar mvar

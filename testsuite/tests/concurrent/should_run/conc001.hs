@@ -1,6 +1,6 @@
 module Main where
 
-import Control.Monad ((>>=), (>>))
+import Control.Monad ((>>=))
 
 import System.IO (putStr)
 
@@ -14,6 +14,6 @@ main = do
     write = do
         putMVar s "hello world\n"
 
-  forkIO write
+  _ <- forkIO write
   str <- takeMVar s
   putStr str

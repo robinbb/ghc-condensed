@@ -143,8 +143,14 @@ data DsMessage
 
   | DsCannotMixPolyAndUnliftedBindings !(HsBindLR GhcTc GhcTc)
 
+  -- | A body statement of a @do@ block discarding a value of the same
+  --   monad, @do { return (return 3); blah }@: an error with no flag
+  --   (the former -Wwrong-do-bind warning, hard-coded on).
   | DsWrongDoBind !(LHsExpr GhcTc) !Type
 
+  -- | A body statement of a @do@ block discarding a value of a type
+  --   other than @()@: an error with no flag (the former -Wunused-do-bind
+  --   warning, hard-coded on).
   | DsUnusedDoBind !(LHsExpr GhcTc) !Type
 
   | DsRecBindsNotAllowedForUnliftedTys ![LHsBindLR GhcTc GhcTc]

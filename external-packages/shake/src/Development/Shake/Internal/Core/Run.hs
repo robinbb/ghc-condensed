@@ -109,10 +109,10 @@ run RunState{..} oneshot actions2 =
         timingsToShow <- newIORef Nothing
 
         res <- withCleanup $ \cleanup -> do
-            register cleanup $ do
-                when (shakeTimings && shakeVerbosity >= Info) $
-                    writeIORef timingsToShow . Just =<< getTimings
-                resetTimings
+            void $ register cleanup $ do
+                       when (shakeTimings && shakeVerbosity >= Info) $
+                           writeIORef timingsToShow . Just =<< getTimings
+                       resetTimings
 
             start <- offsetTime
             except <- newIORef (Nothing :: Maybe (String, ShakeException))

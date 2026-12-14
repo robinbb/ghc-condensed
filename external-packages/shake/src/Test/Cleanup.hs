@@ -50,11 +50,11 @@ main = testSimple $ do
                 ms <- getMaskingState
                 unless (ms == MaskedUninterruptible) $
                     error $ show (name, ms)
-        withCleanup $ \cleanup -> do
-            register cleanup (checkMasked "release") >>= release
-            register cleanup (checkMasked "normal")
+        _ <- withCleanup $ \cleanup -> do
+                 register cleanup (checkMasked "release") >>= release
+                 register cleanup (checkMasked "normal")
         Left Dummy <- try $ withCleanup $ \cleanup -> do
-            register cleanup (checkMasked "exception")
+            _ <- register cleanup (checkMasked "exception")
             throwIO Dummy
         pure ()
 

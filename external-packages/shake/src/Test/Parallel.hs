@@ -81,7 +81,7 @@ main = testBuild test $ do
         peak <- liftIO $ newIORef 0
         void $ parallel $ replicate 8 $ liftIO $ do
             now <- atomicModifyIORef active $ dupe . succ
-            atomicModifyIORef peak $ dupe . max now
+            void $ atomicModifyIORef peak $ dupe . max now
             sleep 0.1
             atomicModifyIORef active $ dupe . pred
         peak <- liftIO $ readIORef peak

@@ -419,23 +419,23 @@ t43Test :: IO ()
 t43Test =
   $(do [decPlain] <- [d| data T43Plain where MkT43Plain :: T43Plain |]
        infoPlain  <- normalizeDec decPlain
-       validateDI infoPlain
-         DatatypeInfo
-           { datatypeName      = mkName "T43Plain"
-           , datatypeContext   = []
-           , datatypeVars      = []
-           , datatypeInstTypes = []
-           , datatypeVariant   = Datatype
-           , datatypeReturnKind = starK
-           , datatypeCons      =
-               [ ConstructorInfo
-                   { constructorName       = mkName "MkT43Plain"
-                   , constructorVars       = []
-                   , constructorContext    = []
-                   , constructorFields     = []
-                   , constructorStrictness = []
-                   , constructorVariant    = NormalConstructor } ]
-           }
+       _ <- validateDI infoPlain
+              DatatypeInfo
+                { datatypeName      = mkName "T43Plain"
+                , datatypeContext   = []
+                , datatypeVars      = []
+                , datatypeInstTypes = []
+                , datatypeVariant   = Datatype
+                , datatypeReturnKind = starK
+                , datatypeCons      =
+                    [ ConstructorInfo
+                        { constructorName       = mkName "MkT43Plain"
+                        , constructorVars       = []
+                        , constructorContext    = []
+                        , constructorFields     = []
+                        , constructorStrictness = []
+                        , constructorVariant    = NormalConstructor } ]
+                }
 
        [decFam] <- [d| data instance T43Fam where  MkT43Fam :: T43Fam |]
        infoFam  <- normalizeDec decFam
@@ -987,42 +987,42 @@ t37Test =
            aSig        = SigT aVar kVar
            kTvb        = kindedTV k starK
            aTvb        = kindedTV a kVar
-       validateDI infoA
-         DatatypeInfo
-           { datatypeContext   = []
-           , datatypeName      = ''T37a
-           , datatypeVars      = [kTvb, aTvb]
-           , datatypeInstTypes = [kSig, aSig]
-           , datatypeVariant   = Datatype
-           , datatypeReturnKind = starK
-           , datatypeCons      =
-               [ ConstructorInfo
-                   { constructorName       = 'MkT37a
-                   , constructorVars       = []
-                   , constructorContext    = [equalPred kVar (ConT ''Bool)]
-                   , constructorFields     = []
-                   , constructorStrictness = []
-                   , constructorVariant    = NormalConstructor } ]
-           }
+       _ <- validateDI infoA
+              DatatypeInfo
+                { datatypeContext   = []
+                , datatypeName      = ''T37a
+                , datatypeVars      = [kTvb, aTvb]
+                , datatypeInstTypes = [kSig, aSig]
+                , datatypeVariant   = Datatype
+                , datatypeReturnKind = starK
+                , datatypeCons      =
+                    [ ConstructorInfo
+                        { constructorName       = 'MkT37a
+                        , constructorVars       = []
+                        , constructorContext    = [equalPred kVar (ConT ''Bool)]
+                        , constructorFields     = []
+                        , constructorStrictness = []
+                        , constructorVariant    = NormalConstructor } ]
+                }
 
        infoB <- reifyDatatype ''T37b
-       validateDI infoB
-         DatatypeInfo
-           { datatypeContext   = []
-           , datatypeName      = ''T37b
-           , datatypeVars      = [kTvb, aTvb]
-           , datatypeInstTypes = [aSig]
-           , datatypeVariant   = Datatype
-           , datatypeReturnKind = starK
-           , datatypeCons      =
-               [ ConstructorInfo
-                   { constructorName       = 'MkT37b
-                   , constructorVars       = []
-                   , constructorContext    = [equalPred kVar (ConT ''Bool)]
-                   , constructorFields     = []
-                   , constructorStrictness = []
-                   , constructorVariant    = NormalConstructor } ]
-           }
+       _ <- validateDI infoB
+              DatatypeInfo
+                { datatypeContext   = []
+                , datatypeName      = ''T37b
+                , datatypeVars      = [kTvb, aTvb]
+                , datatypeInstTypes = [aSig]
+                , datatypeVariant   = Datatype
+                , datatypeReturnKind = starK
+                , datatypeCons      =
+                    [ ConstructorInfo
+                        { constructorName       = 'MkT37b
+                        , constructorVars       = []
+                        , constructorContext    = [equalPred kVar (ConT ''Bool)]
+                        , constructorFields     = []
+                        , constructorStrictness = []
+                        , constructorVariant    = NormalConstructor } ]
+                }
 
        infoC <- reifyDatatype ''T37c
        validateDI infoC
@@ -1049,23 +1049,23 @@ polyKindedExTyvarTest =
   $(do info <- reifyDatatype ''T48
        let (a, x) = case map mkName ["a","x"] of { [a,x] -> (a, x); _ -> error "polyKindedExTyvarTest: unexpected value" }
            aVar  = VarT a
-       validateDI info
-         DatatypeInfo
-           { datatypeContext   = []
-           , datatypeName      = ''T48
-           , datatypeVars      = [kindedTV a starK]
-           , datatypeInstTypes = [SigT aVar starK]
-           , datatypeVariant   = Datatype
-           , datatypeReturnKind = starK
-           , datatypeCons      =
-               [ ConstructorInfo
-                   { constructorName       = 'MkT48
-                   , constructorVars       = [kindedTV x aVar]
-                   , constructorContext    = []
-                   , constructorFields     = [ConT ''Prox `AppT` VarT x]
-                   , constructorStrictness = [notStrictAnnot]
-                   , constructorVariant    = NormalConstructor } ]
-           }
+       _ <- validateDI info
+              DatatypeInfo
+                { datatypeContext   = []
+                , datatypeName      = ''T48
+                , datatypeVars      = [kindedTV a starK]
+                , datatypeInstTypes = [SigT aVar starK]
+                , datatypeVariant   = Datatype
+                , datatypeReturnKind = starK
+                , datatypeCons      =
+                    [ ConstructorInfo
+                        { constructorName       = 'MkT48
+                        , constructorVars       = [kindedTV x aVar]
+                        , constructorContext    = []
+                        , constructorFields     = [ConT ''Prox `AppT` VarT x]
+                        , constructorStrictness = [notStrictAnnot]
+                        , constructorVariant    = NormalConstructor } ]
+                }
        -- Because validateCI uses a type variable substitution to normalize
        -- away any alpha-renaming differences between constructors, it
        -- unfortunately does not check if the uses of `a` in datatypeVars and
@@ -1206,7 +1206,7 @@ t100Test =
                }
 
        t100Info <- reifyDatatype ''T100
-       validateDI t100Info expectedInfo
+       _ <- validateDI t100Info expectedInfo
 
        mkT100Info <- reifyDatatype ''MkT100
        validateDI mkT100Info expectedInfo

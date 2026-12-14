@@ -9,8 +9,9 @@ import Data.Function (($), (.))
 import Data.Eq (Eq((/=)))
 import Text.Read (read)
 import Text.Show (Show(show))
-import System.IO (writeFile)
+import System.IO (IO, writeFile)
 import Prelude (even)
+import Data.String (String)
 
 import Development.Shake
 import Development.Shake.FilePath
@@ -56,6 +57,7 @@ main = testBuild test $ do
         mapM_ (`writeFile'` "") outs
 
 
+test :: ([String] -> IO ()) -> IO ()
 test build = do
     forM_ [[],["--usepredicate"]] $ \args -> do
         let nums = unlines . map show

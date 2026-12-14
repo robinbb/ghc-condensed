@@ -6,11 +6,12 @@ import Control.Monad ((>>), (>>=))
 import Prelude (fromInteger)
 
 import Data.Function (($), (.))
-import Data.Functor (Functor(fmap))
+import Data.Functor (void, Functor(fmap))
 import Control.Applicative (Applicative(pure))
 import Data.Int (Int)
-import System.IO (appendFile, writeFile)
+import System.IO (IO, appendFile, writeFile)
 import Prelude (Integral(mod))
+import Data.String (String)
 
 import Development.Shake
 import Development.Shake.Classes
@@ -35,14 +36,15 @@ main = testBuildArgs test opts $ \opts -> do
     let ver = headDef 0 [x | Ver x <- opts]
     versioned ver $ "ver.txt" %> \out -> liftIO $ appendFile out $ show ver
 
-    versioned ver $ addOracleCache $ \(Oracle ()) -> do
-        liftIO $ appendFile "oracle.in" $ show ver
-        pure $ ver `mod` 2
+    void $ versioned ver $ addOracleCache $ \(Oracle ()) -> do
+               liftIO $ appendFile "oracle.in" $ show ver
+               pure $ ver `mod` 2
     "oracle.txt" %> \out -> do
         v <- askOracle $ Oracle ()
         liftIO $ appendFile out $ show v
 
 
+test :: ([String] -> IO ()) -> IO ()
 test build = do
     writeFile "foo.txt" ""
     v1 <- getHashedShakeVersion ["foo.txt"]

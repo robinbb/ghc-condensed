@@ -28,7 +28,7 @@ common common-options
   build-depends:       base                 >= 4.11   && < 5
   other-extensions:    DeriveGeneric
                      , OverloadedStrings
-  ghc-options:         -Wall -Wno-unused-do-bind
+  ghc-options:         -Wall
                        -Wcpp-undef
                        -Widentities
                        -Wmissing-export-lists

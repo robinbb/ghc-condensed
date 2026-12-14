@@ -5,7 +5,7 @@
 
 module Main where
 
-import Control.Monad ((>>))
+import Control.Monad ((>>=))
 import Prelude (fromInteger)
 
 import Data.Int (Int)
@@ -14,7 +14,7 @@ import Prelude (Num((+)))
 
 foo :: ((?x :: Int) => IO a) -> Int -> IO a
         -- Note the rank2 type
-foo s z = do  let ?x = z   in s         -- Should pick up ?x = z
+foo s z = do  _ <- let ?x = z   in s         -- Should pick up ?x = z
               let ?x = z+3 in s         -- Ditto z+3
 
 main = foo (print ?x) 42

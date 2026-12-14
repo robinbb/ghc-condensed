@@ -25,7 +25,7 @@ import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False, True), (&&))
 import Data.Function (($), (.))
 import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>)))
+import Control.Monad (void, Monad(return, (>>)))
 import Control.Applicative (Applicative((<*)))
 import Data.Eq (Eq((/=)))
 import Data.Int (Int)
@@ -143,13 +143,13 @@ formatliteralp = do
 
 formatfieldp :: SimpleTextParser StringFormatComponent
 formatfieldp = do
-    char '%'
+    void (char '%')
     leftJustified <- optional (char '-')
     minWidth <- optional (some $ digitChar)
-    maxWidth <- optional (do char '.'; some $ digitChar) -- TODO: Can this be (char '1') *> (some digitChar)
-    char '('
+    maxWidth <- optional (do void (char '.'); some $ digitChar) -- TODO: Can this be (char '1') *> (some digitChar)
+    void (char '(')
     f <- fieldp
-    char ')'
+    void (char ')')
     return $ FormatField (isJust leftJustified) (parseDec minWidth <|> Just 0) (parseDec maxWidth) f
     where
       parseDec s = case s of

@@ -92,8 +92,8 @@ instance RoffLikeLexer RoffTokens where
   emit t = [RoffStr t]
   expandString = try $ do
     pos <- getPosition
-    char '\\'
-    char '*'
+    void (char '\\')
+    void (char '*')
     cs <- escapeArg <|> countChar 1 anyChar
     s <- linePartsToText <$> resolveText cs pos
     addToInput s
@@ -103,7 +103,7 @@ instance RoffLikeLexer RoffTokens where
         resolveText cs pos)
       <|> mempty <$ char 'S'
   backslash = do
-    char '\\'
+    void (char '\\')
     mode <- roffMode <$> getState
     case mode of
       -- experimentally, it seems you don't always need to double
@@ -210,7 +210,7 @@ spacetab = char ' ' <|> char '\t'
 -- follow the rules
 lexComment :: PandocMonad m => RoffLexer m RoffTokens
 lexComment = do
-  try $ string ".\\\""
+  void $ try $ string ".\\\""
   skipMany $ noneOf "\n"
   eofline
   return mempty
@@ -220,7 +220,7 @@ lexMacro = do
   pos <- getPosition
   st <- getState
   guard $ sourceColumn pos == 1 || afterConditional st
-  char '.' <|> char '\''
+  void (char '.' <|> char '\'')
   skipMany spacetab
   macroName <- takeWhileP isAlphaNum
   case macroName of
@@ -258,11 +258,11 @@ lexTable pos = do
   spaces
   rows <- lexTableRows
   morerows <- many $ try $ do
-    string ".T&"
+    void (string ".T&")
     skipMany spacetab
-    newline
+    void newline
     lexTableRows
-  string ".TE"
+  void (string ".TE")
   skipMany spacetab
   eofline
   return $ singleTok $ Tbl opts (rows <> concat morerows) pos
@@ -284,7 +284,7 @@ tableCell = do
   (enclosedCell <|> simpleCell) >>= lexRoff pos . T.pack
   where
   enclosedCell = do
-    try (string "T{")
+    void (try (string "T{"))
     manyTill anyChar (try (string "T}"))
   simpleCell = do
     tabChar <- tableTabChar <$> getState
@@ -309,7 +309,7 @@ tableOption = do
   k <- takeWhile1P isLetter
   v <- option "" $ try $ do
          skipMany spacetab
-         char '('
+         void (char '(')
          manyTillChar anyChar (char ')')
   skipMany spacetab
   optional (char ',' >> skipMany spacetab)
@@ -321,7 +321,7 @@ tableFormatSpec = do
   rest <- many $ try $ (newline <|> char ',') *> tableFormatSpecLine
   let speclines = first:rest
   spaces
-  char '.'
+  void (char '.')
   return $ speclines <> repeat (lastDef [] speclines) -- last line is default
 
 tableFormatSpecLine :: PandocMonad m => RoffLexer m [CellFormat]
@@ -339,7 +339,7 @@ tableColFormat = do
                   'p','P','t','T','u','U','v','V','w','W','x','X', 'z','Z']
           num <- case toLower x of
                    'w' -> many1 digit <|>
-                           (do char '('
+                           (do void (char '(')
                                xs <- manyTill anyChar (char ')')
                                return ("(" <> xs <> ")")) <|>
                            return ""
@@ -400,7 +400,7 @@ expression = do
 
 lexGroup :: PandocMonad m => RoffLexer m RoffTokens
 lexGroup = do
-  groupstart
+  void groupstart
   mconcat <$> manyTill manToken groupend
   where
     groupstart = try $ string "\\{" <* optional (try (string "\\\n"))
@@ -458,9 +458,9 @@ lexMacroDef args = do -- macro definition
        (x:_)       -> return (linePartsToText x, ".")
        []          -> Prelude.fail "No argument to .de"
    let stop = try $ do
-         char '.' <|> char '\''
+         void (char '.' <|> char '\'')
          skipMany spacetab
-         textStr stopMacro
+         void (textStr stopMacro)
          _ <- lexArgs
          return ()
    ts <- mconcat <$> manyTill manToken stop
@@ -494,16 +494,16 @@ lexArgs = do
   quotedArg :: PandocMonad m => RoffLexer m [LinePart]
   quotedArg = do
     skipMany spacetab
-    char '"'
+    void (char '"')
     xs <- mconcat <$>
            many (macroArg <|> escape <|> regularText
                  <|> spaceTabChar <|> escapedQuote)
-    char '"'
+    void (char '"')
     return xs
     where
       escapedQuote = try $ do
-        char '"'
-        char '"'
+        void (char '"')
+        void (char '"')
         return [RoffStr "\""]
 
 -- strings and macros share namespace
@@ -540,7 +540,7 @@ macroArg :: PandocMonad m => RoffLexer m [LinePart]
 macroArg = try $ do
   pos <- getPosition
   backslash
-  char '$'
+  void (char '$')
   x <- escapeArg <|> countChar 1 digit
   case safeRead x of
     Just i  -> return [MacroArg i]
@@ -556,7 +556,7 @@ regularText = do
 
 quoteChar :: PandocMonad m => RoffLexer m [LinePart]
 quoteChar = do
-  char '"'
+  void (char '"')
   return [RoffStr "\""]
 
 spaceTabChar :: PandocMonad m => RoffLexer m [LinePart]

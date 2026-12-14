@@ -13,11 +13,11 @@ import Control.Exception
 main = do
   main_thread <- myThreadId
   m <- newEmptyMVar
-  forkIO (do { takeMVar m;  throwTo main_thread (ErrorCall "foo") })
+  _ <- forkIO (do { takeMVar m;  throwTo main_thread (ErrorCall "foo") })
   (do { throwIO (ErrorCall "wibble")
           `Control.Exception.catch`
             (\e -> let _ = e::ErrorCall in
-                   do putMVar m (); evaluate (sum [1..10000]); putStrLn "done.")
+                   do putMVar m (); _ <- evaluate (sum [1..10000]); putStrLn "done.")
        ; myDelay 500000 })
     `Control.Exception.catch`
        \e -> putStrLn ("caught: " ++ show (e::SomeException))
@@ -26,6 +26,6 @@ main = do
 -- on Windows with the threaded RTS in 6.6.
 myDelay usec = do
   m <- newEmptyMVar
-  forkIO $ do threadDelay usec; putMVar m ()
+  _ <- forkIO $ do threadDelay usec; putMVar m ()
   takeMVar m
 

@@ -192,7 +192,7 @@ usingLineBuffering cleanup = do
     out <- hGetBuffering stdout
     err <- hGetBuffering stderr
     when (out /= LineBuffering || err /= LineBuffering) $ do
-        register cleanup $ hSetBuffering stdout out >> hSetBuffering stderr err
+        void $ register cleanup $ hSetBuffering stdout out >> hSetBuffering stderr err
         hSetBuffering stdout LineBuffering >> hSetBuffering stderr LineBuffering
 
 
@@ -226,7 +226,7 @@ usingNumCapabilities :: Cleanup -> Int -> IO ()
 usingNumCapabilities cleanup new = when rtsSupportsBoundThreads $ do
     old <- getNumCapabilities
     when (old /= new) $ do
-        register cleanup $ setNumCapabilities old
+        void $ register cleanup $ setNumCapabilities old
         setNumCapabilities new
 
 

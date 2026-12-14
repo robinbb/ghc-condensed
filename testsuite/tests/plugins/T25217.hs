@@ -43,7 +43,7 @@ main = do
 
       dflags <- getSessionDynFlags
       setSessionDynFlags dflags { outputFile_ = Nothing }
-      load LoadAllTargets
+      _ <- load LoadAllTargets
       liftIO (putStrLn "loading done")
 
 

@@ -56,7 +56,7 @@ t10138 = testCaseInfo "T10138" $ runCommands . pure $ hpc . intercalate " " $
 
 t2991 :: TestTree
 t2991 = testCaseInfo "T2991" $ do
-    runCommands commands
+    void (runCommands commands)
     clean
     pure ""
   where
@@ -95,8 +95,8 @@ t11798 = goldenVsString "T11798" (goldFile "T11798.stdout") $ do
         out1 <- readCreateProcess ((shell c1) { cwd = Just inputDir }) ""
         c2 <- ghc "-fhpc T11798.hs"
         out2 <- readCreateProcess ((shell c2) { cwd = Just inputDir }) ""
-        fmap (assertBool ".hpc/T11798.mix does not exist") $ doesFileExist $ 
-            ".hpc" FP.</> "T11798.mix"
+        void $ fmap (assertBool ".hpc/T11798.mix does not exist") $ doesFileExist $ 
+                   ".hpc" FP.</> "T11798.mix"
         clean
         pure $ BS.fromString $ unlines [(maybe (error "last: empty list") NE.last . NE.nonEmpty) . lines $ out1,  (maybe (error "last: empty list") NE.last . NE.nonEmpty) . lines $ out2]
   where

@@ -50,8 +50,8 @@ instance Storable CWin where
 
 fdSize :: Integral n => Fd -> IO (Maybe (Window n))
 fdSize (Fd fd) = with (CWin 0 0) $ \ws -> do
-  throwErrnoIfMinus1 "ioctl" $
-    ioctl fd (#const TIOCGWINSZ) ws
+  _ <- throwErrnoIfMinus1 "ioctl" $
+         ioctl fd (#const TIOCGWINSZ) ws
   CWin row col <- peek ws
   return . Just $ Window (fromIntegral row) (fromIntegral col)
  `catch`

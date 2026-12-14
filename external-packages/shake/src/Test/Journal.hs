@@ -5,8 +5,9 @@ import Prelude (fromInteger)
 
 import Data.Function (($))
 import Data.Int (Int)
-import System.IO (writeFile)
+import System.IO (IO, writeFile)
 import Prelude (Num((+), (-)))
+import Data.String (String)
 
 import Control.Monad
 import Data.IORef
@@ -28,6 +29,7 @@ main = testBuild test $ do
         copyFile' (out -<.> "in") out
 
 
+test :: ([String] -> IO ()) -> IO ()
 test build = do
     let change x = writeFile (x <.> "in") x
     let count x = do

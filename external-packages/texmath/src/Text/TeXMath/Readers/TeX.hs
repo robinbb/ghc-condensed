@@ -185,7 +185,7 @@ showParseError inp pe =
 
 anyCtrlSeq :: TP Text
 anyCtrlSeq = lexeme $ try $ do
-  char '\\'
+  _ <- char '\\'
   res <- count 1 (satisfy (not . isLetter)) <|> many1 (satisfy isLetter)
   return $ T.pack $ '\\' : res
 
@@ -195,7 +195,7 @@ ctrlseq s = lexeme $ try $ do
   case s of
        [c] | not (isLetter c) -> return ()
        _ -> (do pos <- getPosition
-                letter
+                _ <- letter
                 setPosition pos
                 mzero <?> ("non-letter after \\" ++ s))
             <|> return ()
@@ -241,7 +241,7 @@ expr = do
 
 hyperref :: TP Exp
 hyperref = do
-  ctrlseq "hyperref"  -- we just ignore hyperref, see #186
+  _ <- ctrlseq "hyperref"  -- we just ignore hyperref, see #186
   optional inbrackets
   inbraces
 
@@ -282,7 +282,7 @@ command = try $ do
 --     - False otherwise
 operatorname :: TP (Exp, Bool)
 operatorname = do
-    ctrlseq "operatorname"
+    _ <- ctrlseq "operatorname"
     -- these are slightly different but we won't worry about that here...
     convertible <- (char '*' >> spaces >> return True) <|> return False
     tok' <- texSymbol <|> braces (manyExp expr1) <|> texChar
@@ -433,7 +433,7 @@ basicEnclosure = try $ do
 
 fence :: String -> TP Text
 fence cmd = do
-  symbol cmd
+  _ <- symbol cmd
   let nullDelim = try (ESymbol Open "" <$ symbol ".")
       angleDelim = try $ choice
         [ ESymbol Open "\x27E8" <$ symbol "<"
@@ -479,7 +479,7 @@ scaled cmd = do
 
 endLine :: TP Char
 endLine = try (do
-  symbol "\\\\"
+  _ <- symbol "\\\\"
   optional inbrackets  -- can contain e.g. [1.0in] for a line height, not yet supported
   return '\n') <|> ('\n' <$ ctrlseq "cr")
 
@@ -487,7 +487,7 @@ endLine = try (do
 -- the double-backslash command and its optional argument.
 endLineAMS :: TP Char
 endLineAMS = lexeme (try $ do
-  string "\\\\"
+  _ <- string "\\\\"
   skipMany comment
   optional inbrackets  -- can contain e.g. [1.0in] for a line height, not yet supported
   return '\n') <|> ('\n' <$ ctrlseq "cr")
@@ -511,7 +511,7 @@ arrayAlignments = mconcat <$>
             <|> ([] <$ oneOf " \t")
             <|> ([] <$ ((char '@' <|> char '!') <* inbraces))
             <|> ([] <$ ((char '>' <|> char '<') <* skipBraces))
-            <|> (do char '*'
+            <|> (do _ <- char '*'
                     num <- T.pack <$> braces (many1 digit)
                     cols <- arrayAlignments
                     case decimal num of
@@ -538,8 +538,8 @@ environment "\\begin" = do
         Just env -> do
           result <- env
           spaces
-          ctrlseq "end"
-          braces (textStr name <* optional (char '*'))
+          _ <- ctrlseq "end"
+          _ <- braces (textStr name <* optional (char '*'))
           spaces
           return result
         Nothing  -> mzero  -- should not happen
@@ -734,7 +734,7 @@ textContents op = char '{' *> manyTill chunk (char '}')
 
 textSpaceCommand :: TP Exp
 textSpaceCommand = try $ do
-  char '\\'
+  _ <- char '\\'
   choice
    [ ESpace (2 % 9) <$ char ' '
    , ESpace ((-1) % 6) <$ char '!'
@@ -765,9 +765,9 @@ innermath = choice $ map innerMathWith
 
 innerMathWith :: (String, String) -> TP Exp
 innerMathWith (opener, closer) = do
-  try (string opener)
+  _ <- try (string opener)
   e <- manyExp expr
-  string closer
+  _ <- string closer
   return e
 
 styled :: Text -> TP Exp
@@ -798,7 +798,7 @@ xspace "\\enspace" = return $ ESpace (1/2)
 xspace "\\mspace" =
   braces $ do
     len <- many1 digit
-    lexeme $ string "mu"
+    _ <- lexeme $ string "mu"
     case reads len of
        ((n :: Integer,[]):_) -> return $ ESpace (fromIntegral n/18)
        _                     -> mzero
@@ -930,7 +930,7 @@ oneOfCommands cmds = try $ do
   case T.unpack cmd of
     ['\\',c] | not (isLetter c) -> return ()
     cmd' -> (do pos <- getPosition
-                letter
+                _ <- letter
                 setPosition pos
                 mzero <?> ("non-letter after " <> cmd'))
          <|> return ()

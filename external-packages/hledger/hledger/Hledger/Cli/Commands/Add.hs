@@ -2,7 +2,7 @@
 A history-aware, tab-completing interactive add command to help with data entry.
 -}
 
-{-# OPTIONS_GHC -Wno-missing-signatures -Wno-unused-do-bind #-}
+{-# OPTIONS_GHC -Wno-missing-signatures #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PackageImports #-}
 {-# LANGUAGE RecordWildCards #-}

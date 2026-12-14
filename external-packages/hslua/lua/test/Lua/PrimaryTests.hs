@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-unused-do-bind #-}
 {-|
 Module      : Lua.PrimaryTests
 Copyright   : © 2021-2026 Albert Krewinkel
@@ -38,7 +37,7 @@ tests = testGroup "Primary"
     [ "can push and call luaopen_math" =: do
         LUA_TTABLE `shouldBeResultOf` \l -> do
           lua_pushcfunction l luaopen_math
-          lua_pcall l 0 1 0
+          _ <- lua_pcall l 0 1 0
           lua_type l (-1)
     ]
 
@@ -73,7 +72,7 @@ tests = testGroup "Primary"
     [ "LUA_RIDX_GLOBALS" =:
       TRUE `shouldBeResultOf` \l -> do
         lua_pushvalue l LUA_REGISTRYINDEX
-        lua_rawgeti l (-1) LUA_RIDX_GLOBALS
+        _ <- lua_rawgeti l (-1) LUA_RIDX_GLOBALS
         lua_pushglobaltable l
         lua_rawequal l (-1) (-2)
     ]
@@ -98,8 +97,8 @@ tests = testGroup "Primary"
           let State ud = l
           lua_setwarnf l warnf ud
           withCString "my warning" $ \w -> lua_warning l w FALSE
-          withCString "previous-warning" $ lua_pushstring l
-          lua_rawget l LUA_REGISTRYINDEX
+          _ <- withCString "previous-warning" $ lua_pushstring l
+          _ <- lua_rawget l LUA_REGISTRYINDEX
           lua_type l top >>= \case
             LUA_TSTRING -> peekCString =<< lua_tolstring l top nullPtr
             _ -> pure ""
@@ -125,8 +124,8 @@ shouldHoldForResultOf predicate luaOp = do
 warn :: Ptr () -> CString -> LuaBool -> IO ()
 warn udPtr msg _cont = do
   let l = State udPtr
-  withCString "previous-warning" $ lua_pushstring l
-  lua_pushstring l msg
+  _ <- withCString "previous-warning" $ lua_pushstring l
+  _ <- lua_pushstring l msg
   lua_rawset l LUA_REGISTRYINDEX
 
 foreign import ccall "wrapper"

@@ -50,9 +50,9 @@ testCustom = do
 
     testRaw "barrier" $ do
         bar <- newBarrier
-        (==== Nothing) <$> waitBarrierMaybe bar
+        _ <- (==== Nothing) <$> waitBarrierMaybe bar
         signalBarrier bar 1
-        (==== Just 1) <$> waitBarrierMaybe bar
-        (==== 1) <$> waitBarrier bar
+        _ <- (==== Just 1) <$> waitBarrierMaybe bar
+        _ <- (==== 1) <$> waitBarrier bar
         Left _ <- try_ $ signalBarrier bar 2
         pure ()

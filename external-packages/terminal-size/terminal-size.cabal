@@ -55,4 +55,3 @@ library
 
   ghc-options:
     -Wall
-    -Wno-unused-do-bind

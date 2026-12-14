@@ -8,7 +8,7 @@ import Prelude (fromInteger, fromRational, negate, maybe, error)
 import Data.List (map, take, unlines, zipWith, (++))
 import Data.Bool (otherwise, (&&))
 import Data.Function (id, ($))
-import Control.Monad (sequence, sequence_)
+import Control.Monad (sequence_)
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord((<)))
 import Data.Int (Int)
@@ -198,7 +198,7 @@ mkDouble :: [Word8] -> Double
 mkDouble ls =
  runST (( do
    arr <- newArray_ (0,7)
-   sequence (zipWith (writeArray arr) [(0::Int)..] (take 8 ls))
+   sequence_ (zipWith (writeArray arr) [(0::Int)..] (take 8 ls))
    arr' <- castSTUArray arr
    readArray arr' 0
  ) :: ST s Double )

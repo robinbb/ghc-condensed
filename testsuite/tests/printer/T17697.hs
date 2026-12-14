@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wunused-do-bind -fdefer-out-of-scope-variables #-}
+{-# OPTIONS_GHC -fdefer-out-of-scope-variables #-}
 module T17697 where
 
 import Control.Monad (Monad(return))

@@ -185,16 +185,16 @@ resolveFootnoteMarks _ x = x
 rawLaTeXBlock :: (PandocMonad m, HasMacros s, HasReaderOptions s)
               => ParsecT Sources s m Text
 rawLaTeXBlock = do
-  lookAhead (try (char '\\' >> letter))
+  void (lookAhead (try (char '\\' >> letter)))
   toks <- getInputTokens
   snd <$> (
           rawLaTeXParser latexEnv toks
              (makeAtLetterSection <|>
               macroDef (const mempty) <|>
-              do choice (map controlSeq
-                   ["include", "input", "subfile", "usepackage"])
+              do void $ choice (map controlSeq
+                          ["include", "input", "subfile", "usepackage"])
                  skipMany opt
-                 braced
+                 void braced
                  return mempty) blocks
       <|> rawLaTeXParser latexEnv toks
            (void (environment <|> blockCommand))
@@ -202,7 +202,7 @@ rawLaTeXBlock = do
 
 makeAtLetterSection :: PandocMonad m => LP m ()
 makeAtLetterSection = try $ do
-  controlSeq "makeatletter"
+  void (controlSeq "makeatletter")
   void $ manyTill
     (   whitespace
     <|> newlineTok
@@ -228,7 +228,7 @@ beginOrEndCommand = try $ do
 rawLaTeXInline :: (PandocMonad m, HasMacros s, HasReaderOptions s)
                => ParsecT Sources s m Text
 rawLaTeXInline = do
-  lookAhead (try (char '\\' >> letter))
+  void (lookAhead (try (char '\\' >> letter)))
   toks <- getInputTokens
   raw <- snd <$>
           (   rawLaTeXParser latexEnv toks
@@ -241,7 +241,7 @@ rawLaTeXInline = do
 
 inlineCommand :: PandocMonad m => ParsecT Sources ParserState m Inlines
 inlineCommand = do
-  lookAhead (try (char '\\' >> letter))
+  void (lookAhead (try (char '\\' >> letter)))
   toks <- getInputTokens
   fst <$> rawLaTeXParser latexEnv toks
           (void (inlineEnvironment <|> inlineCommand'))
@@ -352,7 +352,7 @@ blockquote cvariant mblang = do
                       Just l  -> divWith ("",[],[("lang", renderLang l)])
   _closingPunct <- option mempty $ bracketed inline -- currently ignored
   bs <- grouped block
-  optional $ symbolIn (".:;?!" :: [Char])  -- currently ignored
+  void $ optional $ symbolIn (".:;?!" :: [Char])  -- currently ignored
   return $ blockQuote . langdiv $ (bs <> citepar)
 
 inlineCommand' :: PandocMonad m => LP m Inlines
@@ -594,7 +594,7 @@ resolveNoteLabel il = return il
 
 lettrine :: PandocMonad m => LP m Inlines
 lettrine = do
-  optional rawopt
+  void (optional rawopt)
   x <- tok
   y <- tok
   return $ extractSpaces (spanWith ("",["lettrine"],[])) x <> smallcaps y
@@ -828,7 +828,7 @@ inline = do
   let eatOneToken = satisfyTok (const True)
   let symbolAsString = str t <$ eatOneToken
   let unescapedSymbolAsString =
-        do eatOneToken
+        do void eatOneToken
            report $ ParsingUnescaped t pos
            return $ str t
   ligatures <- sLigatures <$> getState
@@ -897,7 +897,7 @@ preamble = mconcat <$> many preambleBlock
                      <|> (mempty <$ blockCommand)
                      <|> (mempty <$ braced)
                      <|> (do notFollowedBy (begin_ "document")
-                             anyTok
+                             void anyTok
                              return mempty)
 
 rule :: PandocMonad m => LP m Blocks
@@ -1013,10 +1013,10 @@ insertIncluded f = do
 
 authors :: PandocMonad m => LP m ()
 authors = try $ do
-  bgroup
+  void bgroup
   let oneAuthor = blocksToInlines' . B.toList . mconcat <$> many1 block
   auths <- sepBy oneAuthor (controlSeq "and")
-  egroup
+  void egroup
   addMeta "author" (map trimInlines auths)
 
 looseItem :: PandocMonad m => LP m Blocks
@@ -1104,7 +1104,7 @@ closing = do
 parbox :: PandocMonad m => LP m Blocks
 parbox = try $ do
   skipopts
-  braced -- size
+  void braced -- size
   oldInTableCell <- sInTableCell <$> getState
   -- see #5711
   updateState $ \st -> st{ sInTableCell = False }
@@ -1300,7 +1300,7 @@ langEnvironment name =
 
 filecontents :: PandocMonad m => LP m Blocks
 filecontents = try $ do
-  controlSeq "begin"
+  void (controlSeq "begin")
   name <- untokenize <$> braced
   guard $ name == "filecontents" || name == "filecontents*"
   skipopts
@@ -1312,7 +1312,7 @@ filecontents = try $ do
 
 environment :: PandocMonad m => LP m Blocks
 environment = try $ do
-  controlSeq "begin"
+  void (controlSeq "begin")
   name <- untokenize <$> braced
   envMap <- envEnvironments <$> askEnv
   M.findWithDefault mzero name envMap <|>
@@ -1513,8 +1513,8 @@ item = void blocks *> controlSeq "item" *> skipopts *> blocks
 
 descItem :: PandocMonad m => LP m (Inlines, [Blocks])
 descItem = do
-  optional spaces1
-  controlSeq "item"
+  void (optional spaces1)
+  void (controlSeq "item")
   sp
   ils <- opt
   bs <- blocks
@@ -1532,7 +1532,7 @@ orderedList' :: PandocMonad m => LP m Blocks
 orderedList' = try $ do
   spaces
   let markerSpec = do
-        symbol '['
+        void (symbol '[')
         ts <- untokenize <$> manyTill anyTok (symbol ']')
         case runParser anyOrderedListMarker def "option" ts of
              Right r -> return r
@@ -1542,12 +1542,12 @@ orderedList' = try $ do
                return (1, DefaultStyle, DefaultDelim)
   (_, style, delim) <- option (1, DefaultStyle, DefaultDelim) markerSpec
   spaces
-  optional $ try $ controlSeq "setlength"
-                   *> grouped (count 1 $ controlSeq "itemindent")
-                   *> braced
+  void $ optional $ try $ controlSeq "setlength"
+                          *> grouped (count 1 $ controlSeq "itemindent")
+                          *> braced
   spaces
   start <- option 1 $ try $ do pos <- getPosition
-                               controlSeq "setcounter"
+                               void (controlSeq "setcounter")
                                ctr <- untokenize <$> braced
                                guard $ "enum" `T.isPrefixOf` ctr
                                guard $ T.all (`elem` ['i','v']) (T.drop 4 ctr)

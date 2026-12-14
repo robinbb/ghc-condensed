@@ -1,6 +1,6 @@
 module Main where
 
-import Control.Monad ((>>=), (>>))
+import Control.Monad ((>>=))
 import Prelude (fromInteger)
 
 import Data.List (sum)
@@ -21,10 +21,10 @@ test = sum [1..10000]
 
 main = do
   x <- newEmptyMVar
-  forkIO (if test > 0
-                then putMVar x test
-                else error "proc"
-         )
+  _ <- forkIO (if test > 0
+                     then putMVar x test
+                     else error "proc"
+              )
   if test > 0   -- evaluate test
         then do result <- takeMVar x
                 print result

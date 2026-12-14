@@ -3,7 +3,7 @@
 
 module T7021a where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad (fail, (>>=))
 
 import Data.Maybe (Maybe(Just))
 import Text.Read (Read)
@@ -32,8 +32,8 @@ test = do
     Just fooName <- lookupValueName "foo"
     Just bazName <- lookupValueName "baz"
     Just barName <- lookupValueName "bar"
-    reify fooName
-    reify bazName
-    reify barName
-    [t| forall a. (Show a, (Read a, Num a)) => a -> a |]
+    _ <- reify fooName
+    _ <- reify bazName
+    _ <- reify barName
+    _ <- [t| forall a. (Show a, (Read a, Num a)) => a -> a |]
     [| \_ -> 0 |]

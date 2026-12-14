@@ -50,7 +50,7 @@ main = testSimple $ do
     assertContents "log.txt" "x"
 
     writeFile "a.in" "A"
-    shakeRunDatabase db [need ["a.out","b.out"]]
+    void (shakeRunDatabase db [need ["a.out","b.out"]])
     assertContents "a.out" "A"
     assertContents "log.txt" "xxx"
 
@@ -111,5 +111,5 @@ main = testSimple $ do
     waitBarrier bar
     sleep 0.1
     killThread t
-    waitBarrier bar2
+    void (waitBarrier bar2)
     (=== 3) =<< readIORef ref

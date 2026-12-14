@@ -123,16 +123,16 @@ samples zero
 
 table1 :: (Show a, Show b) => String -> (a -> b) -> [a] -> IO ()
 table1 nm f xs = do
-  sequence [ f' x | x <- xs ]
+  sequence_ [ f' x | x <- xs ]
   putStrLn "#"
  where
   f' x = putStrLn (nm ++ " " ++ show x ++ " = " ++ show (f x))
 
 table2 :: (Show a, Show b, Show c) => String -> (a -> b -> c) -> [a] -> [b] -> IO ()
 table2 nm op xs ys = do
-  sequence [ sequence [ op' x y | y <- ys ] >> putStrLn " "
-           | x <- xs
-           ]
+  sequence_ [ sequence [ op' x y | y <- ys ] >> putStrLn " "
+            | x <- xs
+            ]
   putStrLn "#"
  where
   op' x y = do s <- Control.Exception.catch

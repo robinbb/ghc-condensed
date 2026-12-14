@@ -670,7 +670,7 @@ callbackPostFinalFailure st res = do
   case x of
     Left err -> do
       putLine (terminal st) "*** Exception running callback: "
-      tryEvaluateIO $ putLine (terminal st) (show err)
+      _ <- tryEvaluateIO $ putLine (terminal st) (show err)
       return ()
     Right () -> return ()
 

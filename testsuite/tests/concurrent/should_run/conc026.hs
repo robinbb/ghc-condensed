@@ -7,5 +7,5 @@ import Control.Concurrent
 
 main = do
   m <- newMVar ()
-  forkIO (threadDelay 100000 >> takeMVar m)
+  _ <- forkIO (threadDelay 100000 >> takeMVar m)
   putMVar m ()  

@@ -216,7 +216,7 @@ litChar = T.singleton <$> escapedChar'
 
 litBetween :: PandocMonad m => Char -> Char -> MarkdownParser m Text
 litBetween op cl = try $ do
-  char op
+  void (char op)
   mconcat <$> (manyTill litChar (char cl))
 
 litCharNoSpace :: PandocMonad m => MarkdownParser m Text
@@ -233,7 +233,7 @@ litCharNoSpace = T.singleton <$> escapedChar''
 
 litBetweenNoSpace :: PandocMonad m => Char -> Char -> MarkdownParser m Text
 litBetweenNoSpace op cl = try $ do
-  char op
+  void (char op)
   mconcat <$> (manyTill litCharNoSpace (char cl))
 
 -- | Parse a sequence of elements between square brackets,
@@ -258,7 +258,7 @@ inBalancedBrackets innerParser =
                 rawHtmlInline <|>
                 rawLaTeXInline') >> go openBrackets)
           <|>
-          (do char ']'
+          (do void (char ']')
               Control.Monad.when (openBrackets > 1) $ go (openBrackets - 1))
           <|>
           (char '[' >> go (openBrackets + 1))
@@ -271,10 +271,10 @@ inBalancedBrackets innerParser =
 
 rawTitleBlockLine :: PandocMonad m => MarkdownParser m Text
 rawTitleBlockLine = do
-  char '%'
+  void (char '%')
   skipSpaces
   first <- anyLine
-  rest <- many $ try $ do spaceChar
+  rest <- many $ try $ do void spaceChar
                           notFollowedBy blankline
                           skipSpaces
                           anyLine
@@ -308,7 +308,7 @@ titleBlock = pandocTitleBlock <|> mmdTitleBlock
 pandocTitleBlock :: PandocMonad m => MarkdownParser m ()
 pandocTitleBlock = do
   guardEnabled Ext_pandoc_title_block
-  lookAhead (char '%')
+  void (lookAhead (char '%'))
   try $ do
     title <- option mempty titleLine
     author <- option (return []) authorsLine
@@ -345,7 +345,7 @@ mmdTitleBlock = do
     firstPair <- kvPair False
     restPairs <- many (kvPair True)
     let kvPairs = firstPair : restPairs
-    blanklines
+    void blanklines
     updateState $ \st -> st{ stateMeta' = stateMeta' st <>
                                return (Meta $ M.fromList kvPairs) }
 
@@ -385,10 +385,10 @@ checkNotes = do
 referenceKey :: PandocMonad m => MarkdownParser m (F Blocks)
 referenceKey = try $ do
   pos <- getPosition
-  skipNonindentSpaces
+  void skipNonindentSpaces
   notFollowedBy (void cite)
   (_,raw) <- reference
-  char ':'
+  void (char ':')
   skipSpaces >> optional newline >> skipSpaces >> notFollowedBy (char '[')
   let sourceURL = fmap T.unwords $ many $ try $ do
                     skipMany spaceChar
@@ -409,7 +409,7 @@ referenceKey = try $ do
                  attributes
   addKvs <- option [] $ guardEnabled Ext_mmd_link_attributes
                           >> many (try $ spnl >> keyValAttr)
-  blanklines
+  void blanklines
   let attr'  = extractIdClass $ L.foldl' (\x f -> f x) attr addKvs
       target = (escapeURI $ trimr src, tit)
   st <- getState
@@ -433,7 +433,7 @@ referenceTitle = try $ do
 -- A link title in quotes
 quotedTitle :: PandocMonad m => Char -> MarkdownParser m Text
 quotedTitle c = try $ do
-  char c
+  void (char c)
   notFollowedBy spaces
   let pEnder = try $ char c >> notFollowedBy (satisfy isAlphaNum)
   let regChunk = takeWhile1P (`notElem` ['\\','\n','&',c]) <|> litChar
@@ -447,11 +447,11 @@ abbrevKey :: PandocMonad m => MarkdownParser m (F Blocks)
 abbrevKey = do
   guardEnabled Ext_abbreviations
   try $ do
-    char '*'
-    reference
-    char ':'
+    void (char '*')
+    void reference
+    void (char ':')
     skipMany (satisfy (/= '\n'))
-    blanklines
+    void blanklines
     return $ return mempty
 
 noteMarker :: PandocMonad m => MarkdownParser m Text
@@ -478,9 +478,9 @@ noteBlock = do
   guardEnabled Ext_footnotes
   try $ do
      pos <- getPosition
-     skipNonindentSpaces
+     void skipNonindentSpaces
      ref <- noteMarker
-     char ':'
+     void (char ':')
      optional blankline
      optional indentSpaces
      updateState $ \st -> st{ stateInNote = True }
@@ -577,7 +577,7 @@ atxClosing = try $ do
   skipSpaces
   attr <- option attr'
              (guardEnabled Ext_header_attributes >> attributes)
-  blanklines
+  void blanklines
   return attr
 
 setextHeaderEnd :: PandocMonad m => MarkdownParser m Attr
@@ -585,7 +585,7 @@ setextHeaderEnd = try $ do
   attr <- option nullAttr
           $ (guardEnabled Ext_mmd_header_identifiers >> mmdHeaderIdentifier)
            <|> (guardEnabled Ext_header_attributes >> attributes)
-  blanklines
+  void blanklines
   return attr
 
 mmdHeaderIdentifier :: PandocMonad m => MarkdownParser m Attr
@@ -603,14 +603,14 @@ setextUnderline :: PandocMonad m => MarkdownParser m Char
 setextUnderline = do
   underlineChar <- oneOf setextHChars
   skipMany (char underlineChar)
-  blanklines
+  void blanklines
   pure underlineChar
 
 setextHeader :: PandocMonad m => MarkdownParser m (F Blocks)
 setextHeader = try $ do
   -- This lookahead prevents us from wasting time parsing Inlines
   -- unless necessary -- it gives a significant performance boost.
-  lookAhead $ anyLine >> setextUnderline
+  void $ lookAhead $ anyLine >> setextUnderline
   skipSpaces
   (text, raw) <- withRaw $ do
     oldAllowLineBreaks <- stateAllowLineBreaks <$> getState
@@ -645,9 +645,9 @@ hrule :: PandocMonad m => ParsecT Sources st m (F Blocks)
 hrule = try $ do
   skipSpaces
   start <- satisfy isHruleChar
-  count 2 (skipSpaces >> char start)
+  void (count 2 (skipSpaces >> char start))
   skipMany (spaceChar <|> char start)
-  newline
+  void newline
   optional blanklines
   return $ return B.horizontalRule
 
@@ -663,7 +663,7 @@ blockDelimiter :: PandocMonad m
                -> Maybe Int
                -> ParsecT Sources ParserState m Int
 blockDelimiter f len = try $ do
-  skipNonindentSpaces
+  void skipNonindentSpaces
   c <- lookAhead (satisfy f)
   case len of
       Just l  -> count l (char c) >> many (char c) >> return l
@@ -671,10 +671,10 @@ blockDelimiter f len = try $ do
 
 attributes :: PandocMonad m => MarkdownParser m Attr
 attributes = try $ do
-  char '{'
+  void (char '{')
   spnl
   attrs <- many (attribute <* spnl)
-  char '}'
+  void (char '}')
   return $ L.foldl' (\x f -> f x) nullAttr attrs
 
 attribute :: PandocMonad m => MarkdownParser m (Attr -> Attr)
@@ -688,20 +688,20 @@ identifier = do
 
 identifierAttr :: PandocMonad m => MarkdownParser m (Attr -> Attr)
 identifierAttr = try $ do
-  char '#'
+  void (char '#')
   result <- takeWhile1P (\x -> isAlphaNum x || x `elem` ("-_:." :: [Char])) -- see #7920
   return $ \(_,cs,kvs) -> (result,cs,kvs)
 
 classAttr :: PandocMonad m => MarkdownParser m (Attr -> Attr)
 classAttr = try $ do
-  char '.'
+  void (char '.')
   result <- identifier
   return $ \(id',cs,kvs) -> (id',cs ++ [result],kvs)
 
 keyValAttr :: PandocMonad m => MarkdownParser m (Attr -> Attr)
 keyValAttr = try $ do
   key <- identifier
-  char '='
+  void (char '=')
   val <- mconcat <$> enclosed (char '"') (char '"') litChar
      <|> mconcat <$> enclosed (char '\'') (char '\'') litChar
      <|> ("" <$ try (string "\"\""))
@@ -715,17 +715,17 @@ keyValAttr = try $ do
 
 specialAttr :: PandocMonad m => MarkdownParser m (Attr -> Attr)
 specialAttr = do
-  char '-'
+  void (char '-')
   return $ \(id',cs,kvs) -> (id',cs ++ ["unnumbered"],kvs)
 
 rawAttribute :: PandocMonad m => MarkdownParser m Text
 rawAttribute = do
-  char '{'
+  void (char '{')
   skipMany spaceChar
-  char '='
+  void (char '=')
   format <- takeWhile1P (\c -> isAlphaNum c || c `elem` ['-', '_'])
   skipMany spaceChar
-  char '}'
+  void (char '}')
   return format
 
 codeBlockFenced :: PandocMonad m => MarkdownParser m (F Blocks)
@@ -750,11 +750,11 @@ codeBlockFenced = try $ do
            Nothing -> ("", maybeToList mbLanguageId, [])
            Just (elementId, classes, attrs) ->
              (elementId, (maybe id (:) mbLanguageId) classes, attrs))
-  blankline
+  void blankline
   contents <- T.intercalate "\n" <$>
                  manyTill (gobbleAtMostSpaces indentLevel >> anyLine)
                           (try $ do
-                            blockDelimiter (== c) (Just size)
+                            void (blockDelimiter (== c) (Just size))
                             blanklines)
   return $ return $
     case rawattr of
@@ -789,10 +789,10 @@ lhsCodeBlock = do
 
 lhsCodeBlockLaTeX :: PandocMonad m => MarkdownParser m Text
 lhsCodeBlockLaTeX = try $ do
-  string "\\begin{code}"
-  manyTill spaceChar newline
+  void (string "\\begin{code}")
+  void (manyTill spaceChar newline)
   contents <- many1TillChar anyChar (try $ string "\\end{code}")
-  blanklines
+  void blanklines
   return $ stripTrailingNewlines contents
 
 lhsCodeBlockBird :: PandocMonad m => MarkdownParser m Text
@@ -810,12 +810,12 @@ lhsCodeBlockBirdWith c = try $ do
   let lns' = if all (\ln -> T.null ln || T.head ln == ' ') lns
                 then map (T.drop 1) lns
                 else lns
-  blanklines
+  void blanklines
   return $ T.intercalate "\n" lns'
 
 birdTrackLine :: PandocMonad m => Char -> ParsecT Sources st m Text
 birdTrackLine c = try $ do
-  char c
+  void (char c)
   -- allow html tags on left margin:
   when (c == '<') $ notFollowedBy letter
   anyLine
@@ -829,7 +829,7 @@ emailBlockQuoteStart = try $ skipNonindentSpaces >> char '>' <* optional (char '
 
 emailBlockQuote :: PandocMonad m => MarkdownParser m [Text]
 emailBlockQuote = try $ do
-  emailBlockQuoteStart
+  void emailBlockQuoteStart
   let emailLine = manyChar $ nonEndline <|> try
                               (endline >> notFollowedBy emailBlockQuoteStart >>
                                return '\n')
@@ -837,7 +837,7 @@ emailBlockQuote = try $ do
   first <- emailLine
   rest <- many $ try $ emailSep >> emailLine
   let raw = first:rest
-  newline <|> (eof >> return '\n')
+  void (newline <|> (eof >> return '\n'))
   optional blanklines
   return raw
 
@@ -876,9 +876,9 @@ blockQuote = do
 bulletListStart :: PandocMonad m => MarkdownParser m ()
 bulletListStart = try $ do
   optional newline -- if preceded by a Plain block in a list context
-  skipNonindentSpaces
+  void skipNonindentSpaces
   notFollowedBy' (() <$ hrule)     -- because hrules start out just like lists
-  satisfy isBulletListMarker
+  void (satisfy isBulletListMarker)
   gobbleSpaces 1 <|> () <$ lookAhead newline
   try (gobbleAtMostSpaces 3 >> notFollowedBy spaceChar) <|> return ()
 
@@ -887,11 +887,11 @@ orderedListStart :: PandocMonad m
                  -> MarkdownParser m (Int, ListNumberStyle, ListNumberDelim)
 orderedListStart mbstydelim = try $ do
   optional newline -- if preceded by a Plain block in a list context
-  skipNonindentSpaces
+  void skipNonindentSpaces
   notFollowedBy $ string "p." >> spaceChar >> digit  -- page number
   (do guardDisabled Ext_fancy_lists
       start <- takeWhile1P isDigit >>= safeRead
-      char '.'
+      void (char '.')
       gobbleSpaces 1 <|> () <$ lookAhead newline
       optional $ try (gobbleAtMostSpaces 3 >> notFollowedBy spaceChar)
       return (start, DefaultStyle, DefaultDelim))
@@ -933,7 +933,7 @@ rawListItem :: PandocMonad m
             -> MarkdownParser m (Text, Int)
 rawListItem fourSpaceRule start = try $ do
   pos1 <- getPosition
-  start
+  void start
   pos2 <- getPosition
   let continuationIndent = if fourSpaceRule
                               then 4
@@ -1041,8 +1041,8 @@ bulletList = do
 
 defListStart :: PandocMonad m => MarkdownParser m ()
 defListStart = do
-  nonindentSpaces
-  char ':' <|> char '~'
+  void nonindentSpaces
+  void (char ':' <|> char '~')
   gobbleSpaces 1 <|> () <$ lookAhead newline
   try (gobbleAtMostSpaces 3 >> notFollowedBy spaceChar) <|> return ()
 
@@ -1091,7 +1091,7 @@ para = try $ do
 
   option (figureOr B.plain <$> result)
     $ try $ do
-            newline
+            void newline
             (mempty <$ blanklines)
               <|> (guardDisabled Ext_blank_before_blockquote
                    <* lookAhead blockQuote)
@@ -1207,7 +1207,7 @@ rawHtmlBlocks = do
   skipMany spaceChar
   tabStop <- getOption readerTabStop
   indentlevel <- option 0 $
-                 do blankline
+                 do void blankline
                     sum <$> many ( (1 <$ char ' ')
                                    <|>
                                    (tabStop <$ char '\t') )
@@ -1218,7 +1218,7 @@ rawHtmlBlocks = do
   updateState $ \st -> st{ stateInHtmlBlock = Just tagtype }
   let closer = htmlTag (~== TagClose tagtype)
   let block' = try $ do
-                 gobbleAtMostSpaces indentlevel
+                 void (gobbleAtMostSpaces indentlevel)
                  notFollowedBy' closer
                  block
   contents <- if selfClosing || tagtype `Set.member` voidTags
@@ -1226,7 +1226,7 @@ rawHtmlBlocks = do
                  else mconcat <$> many block'
   result <-
     try
-    (do gobbleAtMostSpaces indentlevel
+    (do void (gobbleAtMostSpaces indentlevel)
         (_, rawcloser) <- closer
         return (return (B.rawBlock "html" $ stripMarkdownAttribute raw) <>
                 contents <>
@@ -1284,7 +1284,7 @@ simpleTableHeader headless = try $ do
                     else anyLine
   initSp      <- nonindentSpaces
   dashes      <- many1 (dashedLine '-')
-  newline
+  void newline
   let (lengths, lines') = unzip dashes
   let indices  = scanl (+) (T.length initSp) lines'
   -- If no header, calculate alignment on basis of first row of text
@@ -1360,14 +1360,14 @@ tableCaption :: PandocMonad m => MarkdownParser m (F Inlines, Attr)
 tableCaption = do
   guardEnabled Ext_table_captions
   try $ do
-    skipNonindentSpaces
-    (string ":" <* notFollowedBy (satisfy isPunctuation)) <|>
-      (oneOf ['T','t'] >> string "able:")
+    void skipNonindentSpaces
+    void $ (string ":" <* notFollowedBy (satisfy isPunctuation)) <|>
+             (oneOf ['T','t'] >> string "able:")
     let attributes' = guardEnabled Ext_table_attributes *> attributes
     ils <- trimInlinesF . mconcat <$>
                many (notFollowedBy (attributes' *> blanklines) *> inline)
     attr <- option nullAttr attributes'
-    blanklines
+    void blanklines
     pure (ils, attr)
 
 -- Parse a simple table with '---' header and one line per row.
@@ -1409,7 +1409,7 @@ multilineTableHeader headless = try $ do
                     else many1 $ notFollowedBy tableSep >> anyLine
   initSp      <- nonindentSpaces
   dashes      <- many1 (dashedLine '-')
-  newline
+  void newline
   let (lengths, lines') = unzip dashes
   let indices  = scanl (+) (T.length initSp) lines'
   -- compensate for the fact that intercolumn spaces are
@@ -1454,20 +1454,20 @@ gridTable = try $ do
 
 pipeBreak :: PandocMonad m => MarkdownParser m ([Alignment], [Int])
 pipeBreak = try $ do
-  nonindentSpaces
+  void nonindentSpaces
   openPipe <- (True <$ char '|') <|> return False
   first <- pipeTableHeaderPart
   rest <- many $ sepPipe *> pipeTableHeaderPart
   closePipe <- (True <$ char '|') <|> return False
   -- at least one pipe needed for a one-column table:
   guard $ not (null rest && not (openPipe || closePipe))
-  blankline
+  void blankline
   return $ unzip (first:rest)
 
 pipeTable :: PandocMonad m => MarkdownParser m (F TableComponents)
 pipeTable = try $ do
-  nonindentSpaces
-  lookAhead nonspaceChar
+  void nonindentSpaces
+  void (lookAhead nonspaceChar)
   (heads,(aligns, seplengths)) <- (,) <$> pipeTableRow <*> pipeBreak
   let cellContents = parseFromString' pipeTableCell . trim
   let numcols = length aligns
@@ -1491,7 +1491,7 @@ pipeTable = try $ do
 
 sepPipe :: PandocMonad m => MarkdownParser m ()
 sepPipe = try $ do
-  char '|' <|> char '+'
+  void (char '|' <|> char '+')
   notFollowedBy blankline
 
 -- parse a row, returning raw cell contents
@@ -1508,7 +1508,7 @@ pipeTableRow = try $ do
   closePipe <- (True <$ char '|') <|> return False
   -- at least one pipe needed for a one-column table:
   guard $ not (length cells == 1 && not (openPipe || closePipe))
-  blankline
+  void blankline
   return cells
 
 pipeTableCell :: PandocMonad m => MarkdownParser m (F Blocks)
@@ -1613,7 +1613,7 @@ inline = do
 
 escapedChar' :: PandocMonad m => MarkdownParser m Char
 escapedChar' = try $ do
-  char '\\'
+  void (char '\\')
   (guardEnabled Ext_all_symbols_escapable >>
      satisfy (\c -> c /= '\n' && c /= '\r' && not (isAlphaNum c)))
      <|> (guardEnabled Ext_angle_brackets_escapable >>
@@ -1624,8 +1624,8 @@ escapedNewline :: PandocMonad m => MarkdownParser m (F Inlines)
 escapedNewline = do
   guardEnabled Ext_escaped_line_breaks
   try $ do
-    char '\\'
-    lookAhead (char '\n') -- don't consume the newline (see #3730)
+    void (char '\\')
+    void (lookAhead (char '\n')) -- don't consume the newline (see #3730)
     return $ return B.linebreak
 
 escapedChar :: PandocMonad m => MarkdownParser m (F Inlines)
@@ -1639,7 +1639,7 @@ ltSign :: PandocMonad m => MarkdownParser m (F Inlines)
 ltSign = do
   guardDisabled Ext_raw_html
     <|> (notFollowedByHtmlCloser >> notFollowedBy' (htmlTag isBlockTag))
-  char '<'
+  void (char '<')
   return $ return $ B.str "<"
 
 -- Note that if the citations extension is enabled, example refs will be
@@ -1651,7 +1651,7 @@ exampleRef :: PandocMonad m => MarkdownParser m (F Inlines)
 exampleRef = do
   guardEnabled Ext_example_lists
   try $ do
-    char '@'
+    void (char '@')
     lab <- T.pack . concat <$>
                       many (many1 alphaNum <|>
                             try (do c <- char '_' <|> char '-'
@@ -1666,7 +1666,7 @@ exampleRef = do
 symbol :: PandocMonad m => MarkdownParser m (F Inlines)
 symbol = do
   result <- noneOf "<\\\n\t "
-         <|> try (do lookAhead $ char '\\'
+         <|> try (do void $ lookAhead $ char '\\'
                      notFollowedBy' (() <$ rawTeXBlock)
                      char '\\')
   return $ return $ B.str $! T.singleton result
@@ -1725,7 +1725,7 @@ enclosure c = do
 
 ender :: PandocMonad m => Char -> Int -> MarkdownParser m ()
 ender c n = try $ do
-  count n (char c)
+  void (count n (char c))
   guard (c == '*')
     <|> guardDisabled Ext_intraword_underscores
     <|> notFollowedBy alphaNum
@@ -1800,7 +1800,7 @@ superscript = do
           litBetweenNoSpace '^' '^' >>= parseFromString inlines
         mmdShortSuperscript = try $ do
           guardEnabled Ext_short_subsuperscripts
-          char '^'
+          void (char '^')
           result <- T.pack <$> many1 alphaNum
           return $ return $ B.str result
 
@@ -1813,7 +1813,7 @@ subscript = do
           litBetweenNoSpace '~' '~' >>= parseFromString inlines
         mmdShortSubscript = try $ do
           guardEnabled Ext_short_subsuperscripts
-          char '~'
+          void (char '~')
           result <- takeWhile1P isAlphaNum
           return $ return $ B.str result
 
@@ -1853,7 +1853,7 @@ str = do
 -- an endline character that can be treated as a space, not a structural break
 endline :: PandocMonad m => MarkdownParser m (F Inlines)
 endline = try $ do
-  newline
+  void newline
   notFollowedBy blankline
   getState >>= guard . stateAllowLineBreaks
   -- parse potential list-starts differently if in a list:
@@ -1883,7 +1883,7 @@ reference = do
 -- source for a link, with optional title
 source :: PandocMonad m => MarkdownParser m (Text, Text)
 source = do
-  char '('
+  void (char '(')
   skipSpaces
   let parenthesizedChars = do
         result <- charsInBalanced '(' ')' litChar
@@ -1899,7 +1899,7 @@ source = do
   src <- try (litBetween '<' '>') <|> try base64DataURI <|> sourceURL
   tit <- option "" linkTitle'
   skipSpaces
-  char ')'
+  void (char ')')
   return (escapeURI $ trimr src, tit)
 
 base64DataURI :: PandocMonad m => ParsecT Sources s m Text
@@ -2011,7 +2011,7 @@ referenceLink constructor (lab, raw) = do
   (_,!raw') <- option (mempty, "") $
       lookAhead (try (do guardEnabled Ext_citations
                          guardDisabled Ext_spaced_reference_links <|> spnl
-                         normalCite
+                         void normalCite
                          return (mempty, "")))
       <|>
       try ((guardDisabled Ext_spaced_reference_links <|> spnl) >> reference)
@@ -2084,7 +2084,7 @@ bareURL = do
 autoLink :: PandocMonad m => MarkdownParser m (F Inlines)
 autoLink = try $ do
   getState >>= guard . stateAllowLinks
-  char '<'
+  void (char '<')
   (cls, (orig, src)) <- (("uri",) <$> uri) <|> (("email",) <$> emailAddress)
   -- in rare cases, something may remain after the uri parser
   -- is finished, because the uri parser tries to avoid parsing
@@ -2117,7 +2117,7 @@ rebasePath pos path = do
 
 image :: PandocMonad m => MarkdownParser m (F Inlines)
 image = try $ do
-  char '!'
+  void (char '!')
   wikilink B.imageWith <|>
     do (lab,raw) <- reference
        defaultExt <- getOption readerDefaultImageExtension
@@ -2158,7 +2158,7 @@ inlineNote :: PandocMonad m => MarkdownParser m (F Inlines)
 inlineNote = do
   guardEnabled Ext_inline_notes
   try $ do
-    char '^'
+    void (char '^')
     updateState $ \st -> st{ stateInNote = True
                            , stateNoteNumber = stateNoteNumber st + 1 }
     contents <- withQuoteContext NoQuote $ inBalancedBrackets inlines
@@ -2176,7 +2176,7 @@ rawLaTeXInline' = do
 
 rawConTeXtEnvironment :: PandocMonad m => ParsecT Sources st m Text
 rawConTeXtEnvironment = try $ do
-  string "\\start"
+  void (string "\\start")
   completion <- inBrackets (letter <|> digit <|> spaceChar)
                <|> takeWhile1P isLetter
   !contents <- manyTill (rawConTeXtEnvironment <|> countChar 1 anyChar)
@@ -2185,9 +2185,9 @@ rawConTeXtEnvironment = try $ do
 
 inBrackets :: PandocMonad m => ParsecT Sources st m Char -> ParsecT Sources st m Text
 inBrackets parser = do
-  char '['
+  void (char '[')
   contents <- manyChar parser
-  char ']'
+  void (char ']')
   return $! "[" <> contents <> "]"
 
 spanHtml :: PandocMonad m => MarkdownParser m (F Inlines)
@@ -2228,7 +2228,7 @@ divFenced = do
   guardEnabled Ext_fenced_divs
   try $ do
     openpos <- getPosition
-    string ":::"
+    void (string ":::")
     skipMany (char ':')
     skipMany spaceChar
     attribs <- attributes <|> ((\x -> ("",[x],[])) <$>
@@ -2236,7 +2236,7 @@ divFenced = do
                                      x /= '\n' && x /= '\r'))
     skipMany spaceChar
     skipMany (char ':')
-    blankline
+    void blankline
     updateState $ \st ->
       st{ stateFencedDivLevel = stateFencedDivLevel st + 1 }
     bs <- mconcat <$> many (notFollowedBy divFenceEnd >> block)
@@ -2247,9 +2247,9 @@ divFenced = do
 
 divFenceEnd :: PandocMonad m => MarkdownParser m ()
 divFenceEnd = try $ do
-  string ":::"
+  void (string ":::")
   skipMany (char ':')
-  blanklines
+  void blanklines
   return ()
 
 rawHtmlInline :: PandocMonad m => MarkdownParser m (F Inlines)
@@ -2277,9 +2277,9 @@ emoji :: PandocMonad m => MarkdownParser m (F Inlines)
 emoji = do
   guardEnabled Ext_emoji
   try $ do
-    char ':'
+    void (char ':')
     emojikey <- takeWhile1P (\x -> isAlphaNum x || x `elem` ("_+-" :: [Char]))
-    char ':'
+    void (char ':')
     case emojiToInline emojikey of
       Just i -> return (return $ B.singleton i)
       Nothing -> mzero
@@ -2346,12 +2346,12 @@ textualCite = try $ do
 bareloc :: PandocMonad m => Citation -> MarkdownParser m (F [Citation])
 bareloc c = try $ do
   spnl
-  char '['
+  void (char '[')
   notFollowedBy $ char '^'
   suff <- suffix
   rest <- option (return []) $ try $ char ';' >> spnl >> citeList
   spnl
-  char ']'
+  void (char ']')
   notFollowedBy $ oneOf "[({"
   return $ do
     suff' <- suff
@@ -2360,11 +2360,11 @@ bareloc c = try $ do
 
 normalCite :: PandocMonad m => MarkdownParser m (F [Citation])
 normalCite = try $ do
-  char '['
+  void (char '[')
   spnl
   citations <- citeList
   spnl
-  char ']'
+  void (char ']')
   -- not a link or a bracketed span
   notFollowedBy (try (void source) <|>
                   (guardEnabled Ext_bracketed_spans *> void attributes) <|>
@@ -2386,7 +2386,7 @@ prefix = trimInlinesF . mconcat <$>
   manyTill (notFollowedBy (char ';') >> inline) (char ']'
    <|> lookAhead
          (try $ do optional (try (char ';' >> spnl))
-                   citeKey True
+                   void (citeKey True)
                    return ']'))
 
 citeList :: PandocMonad m => MarkdownParser m (F [Citation])

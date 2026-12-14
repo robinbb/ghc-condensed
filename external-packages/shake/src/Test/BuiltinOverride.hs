@@ -3,7 +3,7 @@
 
 module Test.BuiltinOverride (main) where
 
-import Control.Monad ((>>), (>>=))
+import Control.Monad (void, (>>), (>>=))
 import Prelude (fromInteger)
 
 import Data.Function (($))
@@ -38,7 +38,7 @@ setRules resultsStore = do
   action $ apply1 $ Key 1
 
 test store build = do
-  build ["--allow-redefine-rules"]
+  void (build ["--allow-redefine-rules"])
 
   res <- takeMVar store
   assertBool (res == 2) "Rule was not overridden"

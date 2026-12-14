@@ -20,7 +20,7 @@ silly = foldr go (pure ())
   where
     go x r = do
       x' <- (coerce (evaluate :: Foo -> IO Foo) :: Int -> IO Int) x
-      evaluate (x' + 3)  -- GHC should know that x' has been evaluated,
+      _ <- evaluate (x' + 3)  -- GHC should know that x' has been evaluated,
                          -- so this calculation will be erased entirely.
                          -- Otherwise, we'll create a thunk to pass to
                          -- evaluate.

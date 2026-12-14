@@ -1,7 +1,7 @@
 module Main where
 
 import Data.Eq ((==))
-import Control.Monad ((>>), (>>=))
+import Control.Monad ((>>=))
 import Prelude (fromInteger)
 
 import Data.Function (($))
@@ -16,11 +16,11 @@ main = do
     m <- newMVar (0 :: Int)
     let readloop 0 = return ()
         readloop i = do
-            readMVar m
+            _ <- readMVar m
             readloop (i-1)
         writeloop 0 = return ()
         writeloop i = do
-            readMVar m
+            _ <- readMVar m
             writeloop (i-1)
-    forkIO $ readloop i
+    _ <- forkIO $ readloop i
     writeloop i

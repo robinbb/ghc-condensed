@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**36 warning flags deleted.**
+**38 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -488,6 +488,41 @@ A flag kept, with its default changed; the fields are as above, with
   typechecker diagnostics; a construction `C{..}` in the right-hand side
   uses the pattern's binders, and a GHCi prompt statement's binders count
   as used.
+
+`-Wunused-do-bind`
+
+- Deleted: 2026-12-13.
+- Now: Error, no flag.
+- Codes: `DsUnusedDoBind`: GHC-81995 (a `do` statement other than the
+  last, or one at the GHCi prompt, whose result is neither bound nor of
+  type `()`), an error with the warning's message; its hint reads "Discard
+  it explicitly by saying ‘_ <- e’" now.
+- Groups: `-Wall`.
+- Files: compiler 8, docs 2, testsuite 163, library tests 37, nofib 8, utils
+  4, Cabal fixture 2, CLAUDE.md; corpus 248 and the manifest (one commit
+  with `-Wwrong-do-bind`).
+- Lines: +755 −672, net +83 (the flag tests' header comments and the
+  users guide's prose; shared with `-Wwrong-do-bind`).
+- Notes: A result of type `()`, `Any` or `UnusedType` passes. Fix by shape:
+  a combinator's underscore form (`mapM_`), a signature for a bare type
+  variable, `void e` where the file or package uses `void`, else `_ <- e`.
+
+`-Wwrong-do-bind`
+
+- Deleted: 2026-12-13.
+- Now: Error, no flag.
+- Codes: `DsWrongDoBind`: GHC-08838 (a `do` statement discarding an action
+  of the block's own monad, `do { return (return 3); blah }`), an error
+  with the warning's message, checked before GHC-81995 now that both are
+  always on, so the nested shape keeps its own code.
+- Groups: `-Wdefault`.
+- Files: compiler 8, docs 2, testsuite 163, library tests 37, nofib 8, utils
+  4, Cabal fixture 2, CLAUDE.md; corpus 248 and the manifest (one commit
+  with `-Wunused-do-bind`).
+- Lines: +755 −672, net +83 (shared with `-Wunused-do-bind`).
+- Notes: GHC reported the nested shape under the general code whenever
+  `-Wunused-do-bind` was on, and under this one otherwise; the checks are
+  reordered so that the code stays reachable (T3263-2 shows both).
 
 `-Wnot`
 

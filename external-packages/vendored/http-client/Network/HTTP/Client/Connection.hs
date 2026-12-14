@@ -228,7 +228,7 @@ openSocket tweakSocket addr =
         NS.close
         (\sock -> do
             NS.setSocketOption sock NS.NoDelay 1
-            tweakSocket sock
+            _ <- tweakSocket sock
             NS.connect sock (NS.addrAddress addr)
             return sock)
 

@@ -155,12 +155,12 @@ main = testBuildArgs test optionsEnum $ \args -> do
         liftIO $ sleep 20
         writeFile' out ""
 
-    addOracle $ \(BadBinary x) -> pure $ BadBinary $ 'b':x
+    void $ addOracle $ \(BadBinary x) -> pure $ BadBinary $ 'b':x
     "badinput" %> \out -> do
-        askOracle $ BadBinary "bad"
+        void $ askOracle $ BadBinary "bad"
         liftIO $ appendFile out "x"
     "badoutput" %> \out -> do
-        askOracle $ BadBinary "ad"
+        void $ askOracle $ BadBinary "ad"
         liftIO $ appendFile out "x"
     "badnone" %> \out -> do
         alwaysRerun

@@ -13,15 +13,15 @@ import System.Directory
 
 main = do
     hSetBuffering stdout NoBuffering
-    forkIO $ f "foo1.txt"
-    forkIO $ f "foo2.txt"
+    _ <- forkIO $ f "foo1.txt"
+    _ <- forkIO $ f "foo2.txt"
     threadDelay $ 2*1000000
     putStrLn "Finished successfully"
 
 f file = do
     h <- openFile file WriteMode
     hPutStrLn h "fjkladsf"
-    system "sleep 1"
+    _ <- system "sleep 1"
     -- putChar '.'
     hClose h
     removeFile file

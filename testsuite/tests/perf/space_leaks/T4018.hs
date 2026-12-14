@@ -1,6 +1,6 @@
 module Main (main) where
 
- import Control.Monad ((>>), (>>=))
+ import Control.Monad ((>>=))
  import Prelude (fromInteger)
 
  import Data.Function (($))
@@ -22,13 +22,13 @@ module Main (main) where
 
  spawner :: IO ()
  spawner = always $ do
-     forkIO $ always $ allocaBytes 4 $ \_ -> return ()
+     _ <- forkIO $ always $ allocaBytes 4 $ \_ -> return ()
      -- putStrLn "Delaying"
      threadDelay 1000000
 
  main :: IO ()
  main = do
      -- putStrLn "Spawning"
-     forkIO spawner
+     _ <- forkIO spawner
      -- putStrLn "Delaying main"
      threadDelay 3000000

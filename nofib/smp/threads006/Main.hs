@@ -61,6 +61,6 @@ main = do
     tids <- replicateM nthreads . mask_ $ forkIO $ return ()
     m <- newEmptyMVar
     -- do it in a subthread to avoid bound-thread overhead
-    forkIO $ do mapM_ killThread tids; putMVar m ()
+    _ <- forkIO $ do mapM_ killThread tids; putMVar m ()
     takeMVar m
     return ()

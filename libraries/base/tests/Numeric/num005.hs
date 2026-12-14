@@ -5,7 +5,7 @@ module Main(main) where
 import Control.Monad ((>>))
 
 import Data.List (map, (++))
-import Control.Monad (sequence)
+import Control.Monad (sequence_)
 import Data.Int (Int)
 import Text.Read (ReadS)
 import Text.Show (Show(show))
@@ -18,7 +18,7 @@ main =
   let
    ls = ["3489348394032498320438240938403","0","-1","1","34323","2L","012","0x23","3243ab"]
    present str f ls =
-    sequence (map (\ v -> putStr ('\n':str ++
+    sequence_ (map (\ v -> putStr ('\n':str ++
                                   ' ': v   ++
                                   " = "    ++
                                   (show (f v)))) ls)

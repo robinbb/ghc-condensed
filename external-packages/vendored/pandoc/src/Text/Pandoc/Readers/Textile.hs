@@ -97,7 +97,7 @@ type TextileParser = ParsecT Sources ParserState
 -- | Generate a Pandoc ADT from a textile document
 parseTextile :: PandocMonad m => TextileParser m Pandoc
 parseTextile = do
-  many blankline
+  skipMany blankline
   startPos <- getPosition
   -- go through once just to get list of reference keys and notes
   -- docMinusKeys is the raw document with blanks where the keys/notes were...
@@ -116,7 +116,7 @@ parseTextile = do
 noteMarker :: PandocMonad m => TextileParser m Text
 noteMarker = do
   skipMany spaceChar
-  string "fn"
+  _ <- string "fn"
   T.pack <$> manyTill digit (string "." <|> try (string "^."))
 
 noteBlock :: PandocMonad m => TextileParser m Text
@@ -136,7 +136,7 @@ noteBlock = try $ do
 referenceKey :: PandocMonad m => TextileParser m Text
 referenceKey = try $ do
   pos <- getPosition
-  char '['
+  _ <- char '['
   refName <- T.pack <$> many1Till nonspaceChar (char ']')
   refDestination <- T.pack <$> many1Till anyChar newline
   st <- getState
@@ -183,8 +183,8 @@ block = do
 
 commentBlock :: PandocMonad m => TextileParser m Blocks
 commentBlock = try $ do
-  string "###."
-  manyTill anyLine blanklines
+  _ <- string "###."
+  _ <- manyTill anyLine blanklines
   return mempty
 
 codeBlock :: PandocMonad m => TextileParser m Blocks
@@ -192,9 +192,9 @@ codeBlock = codeBlockTextile <|> codeBlockHtml
 
 codeBlockTextile :: PandocMonad m => TextileParser m Blocks
 codeBlockTextile = try $ do
-  string "bc." <|> string "pre."
+  _ <- string "bc." <|> string "pre."
   extended <- option False (True <$ char '.')
-  char ' '
+  _ <- char ' '
   let starts = ["p", "table", "bq", "bc", "pre", "h1", "h2", "h3",
                 "h4", "h5", "h6", "pre", "###", "notextile"]
   let ender = () <$ choice (map explicitBlockStart starts)
@@ -230,11 +230,11 @@ codeBlockHtml = try $ do
 -- | Header of the form "hN. content" with N in 1..6
 header :: PandocMonad m => TextileParser m Blocks
 header = try $ do
-  char 'h'
+  _ <- char 'h'
   level <- digitToInt <$> oneOf "123456"
   attr <- attributes
-  char '.'
-  lookAhead whitespace
+  _ <- char '.'
+  _ <- lookAhead whitespace
   name <- trimInlines . mconcat <$> many inline
   attr' <- registerHeader attr name
   return $ B.headerWith attr' level name
@@ -242,7 +242,7 @@ header = try $ do
 -- | Blockquote of the form "bq. content"
 blockQuote :: PandocMonad m => TextileParser m Blocks
 blockQuote = try $ do
-  string "bq" >> attributes >> char '.' >> whitespace
+  _ <- string "bq" >> attributes >> char '.' >> whitespace
   B.blockQuote <$> para
 
 -- Horizontal rule
@@ -251,9 +251,9 @@ hrule :: PandocMonad m => TextileParser m Blocks
 hrule = try $ do
   skipSpaces
   start <- oneOf "-*"
-  count 2 (skipSpaces >> char start)
+  _ <- count 2 (skipSpaces >> char start)
   skipMany (spaceChar <|> char start)
-  newline
+  _ <- newline
   optional blanklines
   return B.horizontalRule
 
@@ -305,7 +305,7 @@ firstOrderedListItemAtDepth depth = try $ do
 -- leading '#'
 orderedListItemAtDepth :: PandocMonad m => Int -> TextileParser m Blocks
 orderedListItemAtDepth depth = try $ do
-  orderedListStartAtDepth depth
+  _ <- orderedListStartAtDepth depth
   genericListItemContentsAtDepth depth
 
 -- | Lists always start with a number of leading characters '#' or '*'
@@ -327,7 +327,7 @@ genericListItemContentsAtDepth :: PandocMonad m => Int
 genericListItemContentsAtDepth depth = do
   contents <- mconcat <$> many ((B.plain . mconcat <$> many1 inline) <|>
                                 try (newline >> codeBlockHtml))
-  newline
+  _ <- newline
   sublist <- option mempty (anyListAtDepth (depth + 1))
   return $ contents <> sublist
 
@@ -352,8 +352,8 @@ orderedListStart = () <$ try (many1 (char '#') >>
 
 basicDLStart :: PandocMonad m => TextileParser m ()
 basicDLStart = do
-  char '-'
-  whitespace
+  _ <- char '-'
+  _ <- whitespace
   notFollowedBy newline
 
 definitionListStart :: PandocMonad m => TextileParser m Inlines
@@ -379,7 +379,7 @@ definitionListItem = try $ do
                     $ optional whitespace >> (trimInlines . mconcat <$> many inline) <* newline
         multilineDef :: PandocMonad m => TextileParser m [Blocks]
         multilineDef = try $ do
-          optional whitespace >> newline
+          _ <- optional whitespace >> newline
           s <- T.pack <$> many1Till anyChar (try (string "=:" >> newline))
           -- this <> "\n\n" does not look very good
           ds <- parseFromString' parseBlocks (s <> "\n\n")
@@ -423,13 +423,13 @@ cellAttributes = try $ do
   alignment <- option AlignDefault $ toAlignment <$> oneOf "<>="
   -- ignore other attributes for now:
   _ <- attributes
-  char '.'
+  _ <- char '.'
   return (isHeader, alignment)
 
 -- | A table cell spans until a pipe |
 tableCell :: PandocMonad m => TextileParser m ((Bool, Alignment), Blocks)
 tableCell = try $ do
-  char '|'
+  _ <- char '|'
   (isHeader, alignment) <- option (False, AlignDefault) cellAttributes
   notFollowedBy blankline
   raw <- trim . T.pack <$>
@@ -447,7 +447,7 @@ tableRow = try $ do
   -- skip optional row attributes
   optional $ try $ do
     _ <- attributes
-    char '.'
+    _ <- char '.'
     many1 spaceChar
   many1 tableCell <* char '|' <* blankline
 
@@ -456,14 +456,14 @@ table :: PandocMonad m => TextileParser m Blocks
 table = try $ do
   -- ignore table attributes
   caption <- option mempty $ try $ do
-    string "table"
+    _ <- string "table"
     _ <- attributes
-    char '.'
+    _ <- char '.'
     rawcapt <- trim <$> anyLine
     parseFromString' (mconcat <$> many inline) rawcapt
   rawrows <- many1 $ skipMany ignorableRow >> tableRow
   skipMany ignorableRow
-  blanklines
+  _ <- blanklines
   let (headers, rows) = case rawrows of
                              (toprow:rest) | any (fst . fst) toprow ->
                                 (toprow, rest)
@@ -483,18 +483,18 @@ table = try $ do
 -- | Ignore markers for cols, thead, tfoot.
 ignorableRow :: PandocMonad m => TextileParser m ()
 ignorableRow = try $ do
-  char '|'
-  oneOf ":^-~"
+  _ <- char '|'
+  _ <- oneOf ":^-~"
   _ <- attributes
-  char '.'
+  _ <- char '.'
   _ <- anyLine
   return ()
 
 explicitBlockStart :: PandocMonad m => Text -> TextileParser m Attr
 explicitBlockStart name = try $ do
-  string (T.unpack name)
+  _ <- string (T.unpack name)
   attr <- attributes
-  char '.'
+  _ <- char '.'
   optional whitespace
   optional endline
   return attr
@@ -574,21 +574,21 @@ mark = try $ char '(' >> (try tm <|> try reg <|> copy)
 
 reg :: PandocMonad m => TextileParser m Inlines
 reg = do
-  oneOf "Rr"
-  char ')'
+  _ <- oneOf "Rr"
+  _ <- char ')'
   return $ B.str "\174"
 
 tm :: PandocMonad m => TextileParser m Inlines
 tm = do
-  oneOf "Tt"
-  oneOf "Mm"
-  char ')'
+  _ <- oneOf "Tt"
+  _ <- oneOf "Mm"
+  _ <- char ')'
   return $ B.str "\8482"
 
 copy :: PandocMonad m => TextileParser m Inlines
 copy = do
-  oneOf "Cc"
-  char ')'
+  _ <- oneOf "Cc"
+  _ <- char ')'
   return $ B.str "\169"
 
 note :: PandocMonad m => TextileParser m Inlines
@@ -719,7 +719,7 @@ whitespace = many1 spaceChar >> return B.space <?> "whitespace"
 -- | In Textile, an isolated endline character is a line break
 endline :: PandocMonad m => TextileParser m Inlines
 endline = try $ do
-  newline
+  _ <- newline
   notFollowedBy blankline
   notFollowedBy listStart
   notFollowedBy rawHtmlBlock
@@ -751,7 +751,7 @@ link = try $ do
 
 linkUrl :: PandocMonad m => Bool -> TextileParser m Text
 linkUrl bracketed = do
-  char ':'
+  _ <- char ':'
   let stop = if bracketed
                 then char ']'
                 else lookAhead $ space <|> eof' <|> oneOf "[]" <|>
@@ -773,7 +773,7 @@ image = try $ do
                Nothing   -> (ident, cls, kvs)
   src <- takeWhile1P (`notElem` (" \t\n\r!(" :: [Char]))
   alt <- fmap T.pack $ option "" $ try $ char '(' *> manyTill anyChar (char ')')
-  char '!'
+  _ <- char '!'
   let img = B.imageWith attr src alt (B.str alt)
   try (do -- image link
          url <- linkUrl False
@@ -817,7 +817,7 @@ code1 = B.code . T.pack <$> surrounded (char '@') anyChar'
 
 code2 :: PandocMonad m => TextileParser m Inlines
 code2 = do
-  htmlTag (tagOpen (=="tt") null)
+  _ <- htmlTag (tagOpen (=="tt") null)
   B.code . T.pack <$> manyTill anyChar' (try $ htmlTag $ tagClose (=="tt"))
 
 orderedListStartAttr :: PandocMonad m => TextileParser m Int
@@ -849,7 +849,7 @@ attribute = try $
 
 classIdAttr :: PandocMonad m => TextileParser m (Attr -> Attr)
 classIdAttr = try $ do -- (class class #id)
-  char '('
+  _ <- char '('
   ws <- T.words `fmap` T.pack <$> manyTill anyChar' (char ')')
   case reverse ws of
        []
@@ -904,11 +904,11 @@ simpleInline border construct = try $ do
 
 groupedInlineMarkup :: PandocMonad m => TextileParser m Inlines
 groupedInlineMarkup = try $ do
-    char '['
+    _ <- char '['
     sp1 <- option mempty $ B.space <$ whitespace
     result <- withQuoteContext InSingleQuote inlineMarkup
     sp2 <- option mempty $ B.space <$ whitespace
-    char ']'
+    _ <- char ']'
     return $ sp1 <> result <> sp2
 
 eof' :: Monad m => ParsecT Sources s m Char

@@ -18,7 +18,7 @@ main = do
    hSeek hdl SeekFromEnd (-1)
    flg <- hIsEOF hdl
    print flg
-   hGetChar hdl
+   _ <- hGetChar hdl
    flg <- hIsEOF hdl
    print flg
    hSeek hdl SeekFromEnd (-1)

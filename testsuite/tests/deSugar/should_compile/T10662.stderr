@@ -1,7 +1,8 @@
-T10662.hs:7:3: warning: [GHC-81995] [-Wunused-do-bind (in -Wall)]
+
+T10662.hs:7:3: error: [GHC-81995]
     A do-notation statement discarded a result of type
       ‘GHC.Internal.Base.String’
     Suggested fix:
-      Suppress this warning by saying
+      Discard it explicitly by saying
         ‘_ <- return $ let a = "hello" in a’
 

@@ -74,11 +74,11 @@ main = do putStrLn "SlowCheckpoint test"
           putStrLn ""
           doTick acid
           update acid SetComputationallyHeavyData
-          forkIO $ do putStrLn "Serializing checkpoint..."
-                      t <- timeIt $ createCheckpoint acid
-                      n <- query acid AskTick
-                      putStrLn $ "Checkpoint created in: " ++ show t ++ " (saw " ++ show n ++ " ticks)"
-                      when (n < threshold) $ error $ "Not enough ticks! Expected at least " ++ show threshold
+          _ <- forkIO $ do putStrLn "Serializing checkpoint..."
+                           t <- timeIt $ createCheckpoint acid
+                           n <- query acid AskTick
+                           putStrLn $ "Checkpoint created in: " ++ show t ++ " (saw " ++ show n ++ " ticks)"
+                           when (n < threshold) $ error $ "Not enough ticks! Expected at least " ++ show threshold
           replicateM_ 20 $
             do doTick acid
                threadDelay (10^5)

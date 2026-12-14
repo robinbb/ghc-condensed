@@ -48,11 +48,11 @@ forkMapM :: (a -> IO b) -> [a] -> IO [Either SomeException b]
 forkMapM f xs = do
         mvars <- forM xs $ \x -> do
                 mvar <- newEmptyMVar
-                forkIO $ do
-                        result <- handle (return . Left) $ do
-                                y <- f x
-                                return (Right y)
-                        putMVar mvar result
+                void $ forkIO $ do
+                               result <- handle (return . Left) $ do
+                                       y <- f x
+                                       return (Right y)
+                               putMVar mvar result
                 return mvar
         
         mapM takeMVar mvars
@@ -62,14 +62,14 @@ forkMapM_ :: (a -> IO b) -> [a] -> IO [Maybe SomeException]
 forkMapM_ f xs = do
         mvars <- forM xs $ \x -> do
                 mvar <- newEmptyMVar
-                forkIO $ do
+                void $ forkIO $ do
                         -- in base >=4, need to nail down the type of 'handle'
-                        let handleAny :: (SomeException -> IO a) -> IO a -> IO a
-                            handleAny = handle
-                        result <- handleAny (return . Just) $ do
-                                f x
-                                return Nothing
-                        putMVar mvar result
+                               let handleAny :: (SomeException -> IO a) -> IO a -> IO a
+                                   handleAny = handle
+                               result <- handleAny (return . Just) $ do
+                                       void (f x)
+                                       return Nothing
+                               putMVar mvar result
                 return mvar
         
         mapM takeMVar mvars
@@ -80,14 +80,14 @@ forkMapM__ :: (a -> IO b) -> [a] -> IO ()
 forkMapM__ f xs = do
         mvars <- forM xs $ \x -> do
                 mvar <- newEmptyMVar
-                forkIO $ do
+                void $ forkIO $ do
                         -- in base >=4, need to nail down the type of 'handle'
-                        let handleAny :: (SomeException -> IO a) -> IO a -> IO a
-                            handleAny = handle
-                        handleAny (\_ -> return ()) $ do
-                                f x
-                                return ()
-                        putMVar mvar ()
+                               let handleAny :: (SomeException -> IO a) -> IO a -> IO a
+                                   handleAny = handle
+                               handleAny (\_ -> return ()) $ do
+                                       void (f x)
+                                       return ()
+                               putMVar mvar ()
                 return mvar
         
         mapM_ takeMVar mvars
@@ -220,7 +220,7 @@ whileJust_ p f = go
             case x of
                 Nothing -> return ()
                 Just x  -> do
-                        f x
+                        void (f x)
                         go
 
 -- |Run the supplied "Maybe" computation repeatedly until it returns a

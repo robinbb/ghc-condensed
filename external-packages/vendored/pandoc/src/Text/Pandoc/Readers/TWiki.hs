@@ -143,7 +143,7 @@ separator = tryMsg "separator" $ string "---" >> newline >> return B.horizontalR
 
 header :: PandocMonad m => TWParser m B.Blocks
 header = tryMsg "header" $ do
-  string "---"
+  void (string "---")
   level <- length <$> many1 (char '+')
   guard $ level <= 6
   classes <- option [] $ string "!!" >> return ["unnumbered"]
@@ -250,11 +250,11 @@ table = try $ do
 
 tableParseHeader :: PandocMonad m => TWParser m ((Alignment, ColWidth), B.Blocks)
 tableParseHeader = try $ do
-  char '|'
+  void (char '|')
   leftSpaces <- length <$> many spaceChar
-  char '*'
+  void (char '*')
   content <- tableColumnContent (char '*' >> skipSpaces >> char '|')
-  char '*'
+  void (char '*')
   rightSpaces <- length <$> many spaceChar
   optional tableEndOfRow
   return (tableAlign leftSpaces rightSpaces, content)
@@ -366,10 +366,10 @@ macro = macroWithParameters <|> withoutParameters
 
 macroWithParameters :: PandocMonad m => TWParser m B.Inlines
 macroWithParameters = try $ do
-  char '%'
+  void (char '%')
   name <- macroName
   (content, kvs) <- attributes
-  char '%'
+  void (char '%')
   return $ buildSpan name kvs $ B.str content
 
 buildSpan :: Text -> [(Text, Text)] -> B.Inlines -> B.Inlines
@@ -399,7 +399,7 @@ attribute = withKey <|> withoutKey
   where
     withKey = try $ do
       key <- macroName
-      char '='
+      void (char '=')
       curry Right key <$> parseValue False
     withoutKey = try $ Left <$> parseValue True
     parseValue allowSpaces = fromEntities <$> (withQuotes <|> withoutQuotes allowSpaces)
@@ -495,10 +495,10 @@ link = try $ do
 
 linkText :: PandocMonad m => TWParser m (Text, Text, [Text], B.Inlines)
 linkText = do
-  string "[["
+  void (string "[[")
   url <- T.pack <$> many1Till anyChar (char ']')
   content <- option (B.str url) (mconcat <$> linkContent)
-  char ']'
+  void (char ']')
   return (url, "", [], content)
   where
     linkContent      = char '[' >> many1Till anyChar (char ']') >>= parseLinkContent . T.pack

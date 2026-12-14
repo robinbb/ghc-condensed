@@ -9,6 +9,7 @@ import Control.Applicative (Applicative(pure))
 
 import Data.Char
 import Data.List.Extra
+import Data.String (String)
 import Development.Shake
 import System.Info.Extra
 import Development.Shake.Forward
@@ -41,6 +42,7 @@ checkVaild act = do
      else
         act
 
+test :: ([String] -> IO ()) -> IO ()
 test build = checkVaild $ do
     -- first clean then copy the source files over
     build ["clean"]

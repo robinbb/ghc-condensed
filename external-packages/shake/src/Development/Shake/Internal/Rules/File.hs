@@ -405,7 +405,7 @@ need = withFrozenCallStack $ void . apply_ fileNameFromString
 --   To detect the latter case you may wish to use 'resultHasChanged'.
 needHasChanged :: Partial => [FilePath] -> Action [FilePath]
 needHasChanged paths = withFrozenCallStack $ do
-    apply_ fileNameFromString paths
+    void (apply_ fileNameFromString paths)
     self <- getCurrentKey
     selfVal <- case self of
         Nothing -> pure Nothing

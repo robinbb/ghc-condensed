@@ -29,7 +29,7 @@ main = do
  -- Increasing this number increases the amount of fragmentation (but not
  -- linearly)
  _ <- replicateM 500 one
- replicateM 100 performMajorGC
+ replicateM_ 100 performMajorGC
  s <- getRTSStats
  let mblocks = (gcdetails_mem_in_use_bytes (gc s) `div` mblockSize)
  if mblocks < 15

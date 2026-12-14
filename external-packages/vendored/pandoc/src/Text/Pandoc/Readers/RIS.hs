@@ -83,15 +83,15 @@ risLine :: PandocMonad m => RISParser m (Text, Text)
 risLine = do
   key <- T.pack <$> count 2 (satisfy (\c -> isAsciiUpper c || isDigit c))
   _ <- many1 spaceChar
-  char '-'
+  _ <- char '-'
   val <- (many1 spaceChar *> anyLine) <|> mempty <$ newline
   return (key, T.strip val)
 
 risSeparator :: PandocMonad m => RISParser m ()
 risSeparator = do
-  try $ string "ER"
+  _ <- try $ string "ER"
   _ <- many1 spaceChar
-  char '-'
+  _ <- char '-'
   _ <- anyLine
   optional blanklines
 

@@ -38,13 +38,13 @@ main = do
   done <- newMVar () -- we use this lock to wait for the worker to finish
   started <- newEmptyMVar
   let runWorker = do
-        forkIO . withMVar done $ \_ -> flip onException (hPutStrLn stderr "worker died") $ do
-          hPutStrLn stderr "worker starting"
-          putMVar started ()
-          setAllocationCounter 1_000_000
-          enableAllocationLimit
-          worker
-          hPutStrLn stderr "worker done"
+        _ <- forkIO . withMVar done $ \_ -> flip onException (hPutStrLn stderr "worker died") $ do
+               hPutStrLn stderr "worker starting"
+               putMVar started ()
+               setAllocationCounter 1_000_000
+               enableAllocationLimit
+               worker
+               hPutStrLn stderr "worker done"
         takeMVar started
         readMVar done
         hFlush stderr

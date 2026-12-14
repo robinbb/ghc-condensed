@@ -103,7 +103,7 @@ import Control.Exception                             ( AsyncException(ThreadKill
                                                      , Exception(fromException), IOException, Handler(..)
                                                      , SomeException, catch, catches, throw, bracketOnError )
 import Control.Exception                             ( throwIO, finally )
-import Control.Monad                                 ( forever, liftM, join, when )
+import Control.Monad                                 (void, forever, liftM, join, when )
 import Control.Concurrent                            ( ThreadId, forkIO, threadDelay, killThread, myThreadId )
 import Control.Concurrent.MVar                       ( MVar, newEmptyMVar, putMVar, takeMVar )
 import Control.Concurrent.Chan                       ( newChan, readChan, writeChan )
@@ -352,8 +352,8 @@ process :: CommChannel  -- ^ a connected, authenticated communication channel
         -> IO ()
 process CommChannel{..} acidState
   = do chan <- newChan
-       forkIO $ forever $ do response <- join (readChan chan)
-                             ccPut (encode response)
+       void $ forkIO $ forever $ do response <- join (readChan chan)
+                                    ccPut (encode response)
        worker chan (runGetPartial get Strict.empty)
   where worker chan inp
           = case inp of
@@ -458,7 +458,7 @@ processRemoteState reconnect
                   case mCallback of
                     Nothing         -> return ()
                     (Just callback) ->
-                        do callback ConnectionError
+                        do void (callback ConnectionError)
                            expireQueue listenQueue
 
            handleReconnect :: SomeException -> IO ()
@@ -571,10 +571,10 @@ scheduleRemoteUpdate (RemoteState fn _shutdown) mmap event
   = do let encoded = encodeMethod ms event
        parsed <- newEmptyMVar
        respRef <- fn (RunUpdate (methodTag event, encoded))
-       forkIO $ do Result resp <- takeMVar respRef
-                   putMVar parsed (case decodeResult ms resp of
-                                      Left msg -> error $ "Data.Acid.Remote: " <> msg
-                                      Right result -> result)
+       void $ forkIO $ do Result resp <- takeMVar respRef
+                          putMVar parsed (case decodeResult ms resp of
+                                             Left msg -> error $ "Data.Acid.Remote: " <> msg
+                                             Right result -> result)
        return parsed
   where
     (_, ms) = lookupHotMethodAndSerialiser mmap event
@@ -583,8 +583,8 @@ scheduleRemoteColdUpdate :: RemoteState st -> Tagged Lazy.ByteString -> IO (MVar
 scheduleRemoteColdUpdate (RemoteState fn _shutdown) event
   = do parsed <- newEmptyMVar
        respRef <- fn (RunUpdate event)
-       forkIO $ do Result resp <- takeMVar respRef
-                   putMVar parsed resp
+       void $ forkIO $ do Result resp <- takeMVar respRef
+                          putMVar parsed resp
        return parsed
 
 closeRemoteState :: RemoteState st -> IO ()

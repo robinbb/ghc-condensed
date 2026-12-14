@@ -268,9 +268,9 @@ confp = do
 sectionstartp :: TextParser Identity (String, Maybe String)
 sectionstartp = do
   dp "sectionstartp"
-  char '['
+  void (char '[')
   n <- fmap strip $ some $ noneOf "]#\n"
-  char ']'
+  void (char ']')
   -- dp "sectionstartp2"
   whitespacep
   -- dp "sectionstartp3"

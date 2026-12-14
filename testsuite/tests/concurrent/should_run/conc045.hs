@@ -36,8 +36,8 @@ main = do
   t1c <- newEmptyMVar
   t2c <- newEmptyMVar
 
-  forkIO (twiddle t1c t1 t2 1000)
-  forkIO (twiddle t2c t1 t2 1000)
+  _ <- forkIO (twiddle t1c t1 t2 1000)
+  _ <- forkIO (twiddle t2c t1 t2 1000)
 
   -- Wait for threads to exit
   takeMVar t1c

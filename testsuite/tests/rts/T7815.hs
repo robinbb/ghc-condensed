@@ -22,8 +22,8 @@ test n = do
         writeTVar cat False
 
   replicateM_ n (do
-    forkIO (atomically setDog)
-    forkIO (atomically setCat)
+    _ <- forkIO (atomically setDog)
+    _ <- forkIO (atomically setCat)
     atomically reset
     atomically reset)
 

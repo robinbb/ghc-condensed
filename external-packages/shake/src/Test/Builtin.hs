@@ -11,7 +11,8 @@ import Data.Function (const, ($), (.))
 import Data.Functor (Functor(fmap))
 import Control.Monad ((=<<))
 import Control.Applicative (Applicative(pure))
-import System.IO (FilePath, appendFile, readFile, writeFile)
+import System.IO (IO, FilePath, appendFile, readFile, writeFile)
+import Data.String (String)
 
 import Development.Shake
 import Development.Shake.Classes
@@ -67,6 +68,7 @@ main = testBuild test $ do
     action $ fileNeed "b.txt"
 
 
+test :: ([String] -> IO ()) -> IO ()
 test build = do
     writeFile "log.txt" ""
     writeFile "a.txt" "test"

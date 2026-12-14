@@ -15,12 +15,12 @@ foo = when True do
 
 foo' :: IO ()
 foo' = do
-  forM [1 .. 10] \x ->
-    print x
+  forM_ [1 .. 10] \x ->
+     print x
 
-  forM [1 .. 10] \x -> do
-    print x
-    print x
+  forM_ [1 .. 10] \x -> do
+     print x
+     print x
 
   return ()
 

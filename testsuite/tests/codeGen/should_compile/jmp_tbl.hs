@@ -115,7 +115,7 @@ eqPhase StopLn      StopLn      = True
 eqPhase _           _           = False
 
 compileFile start_phase state = do
-  unP (pipeLoop start_phase) state
+  _ <- unP (pipeLoop start_phase) state
   getOutputFilename undefined undefined undefined undefined undefined undefined
 
 pipeLoop phase = do

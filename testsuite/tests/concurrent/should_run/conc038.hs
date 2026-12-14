@@ -32,14 +32,14 @@ foreign import ccall safe "sleep" sleepBlock :: Int -> IO ()
 main :: IO ()
 main = do
   th <- newEmptyMVar
-  forkIO $ do
-     putStrLn "newThread started"
-     sleepBlock 2
-     putStrLn "newThread back again"
-     putMVar th "2 secs later"
+  _ <- forkIO $ do
+          putStrLn "newThread started"
+          sleepBlock 2
+          putStrLn "newThread back again"
+          putMVar th "2 secs later"
   threadDelay 500000 >> putStrLn "mainThread"
         -- this will not be blocked in the threaded RTS
-  forkIO $ (hFun 2)
+  _ <- forkIO $ (hFun 2)
         -- neither will this
   x <- takeMVar th
   putStrLn x

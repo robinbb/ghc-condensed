@@ -14,7 +14,7 @@ tmpfile = "process007.tmp"
 main = do
   writeFile tmpfile "You bad pie-rats!\n"
   fd <- handleToFd =<< openFile tmpfile ReadMode
-  rawSystem "./process007_fd" [show fd]
+  _ <- rawSystem "./process007_fd" [show fd]
   closeFd fd
 
   fd <- handleToFd =<< openFile tmpfile ReadMode

@@ -39,7 +39,7 @@ newGhcServer :: IO GhcServerHandle
 newGhcServer = do (libdir:_) <- getArgs
                   pChan <- newChan
                   let be_a_server = forever $ join (GHC.liftIO $ readChan pChan)
-                  forkIO $ ghc be_a_server libdir
+                  _ <- forkIO $ ghc be_a_server libdir
                   return pChan
   where ghc action libdir = GHC.runGhc (Just libdir) (init >> action)
         init = do df <- GHC.getSessionDynFlags

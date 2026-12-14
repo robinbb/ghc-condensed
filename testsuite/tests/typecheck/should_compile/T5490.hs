@@ -8,7 +8,7 @@
 module Bug (await, bug, pPred, HList(..), (.*), (.*.), hListWitness, HListInst(..), hListInst, hHead, hTail, HDropInst(..), hDrop, hNextDropInst) where
 
 
-import Control.Monad ((>>=), (>>))
+import Control.Monad ((>>=))
 import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just, Nothing))
@@ -61,7 +61,7 @@ class WaitOp op where
 await ∷ WaitOp op ⇒ op → IO (WaitOpResult op)
 await op = do
   let fut = FakeFuture
-  registerWaitOp op fut
+  _ <- registerWaitOp op fut
   fromAttempt =<< awaitResult fut
 
 data FakeOp (α :: Type) = FakeOp

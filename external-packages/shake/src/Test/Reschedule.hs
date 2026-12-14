@@ -5,7 +5,8 @@ import Control.Monad ((>>), (>>=))
 import Prelude (fromInteger)
 
 import Data.Function (($))
-import System.IO (appendFile)
+import System.IO (IO, appendFile)
+import Data.String (String)
 
 import Development.Shake
 import Test.Type
@@ -27,6 +28,7 @@ main = testBuild test $ do
         writeFile' out ""
 
 
+test :: ([String] -> IO ()) -> IO ()
 test build = do
     build ["clean"]
     build ["foo.p1","bar.p1","baz.p0","qux.p2"]

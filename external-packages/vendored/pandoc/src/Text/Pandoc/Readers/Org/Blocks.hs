@@ -234,7 +234,7 @@ orgBlock = try $ do
    blockHeaderStart = try $ do
      skipSpaces
      metaLineStart
-     stringAnyCase "begin_"
+     void (stringAnyCase "begin_")
      takeWhile1P (not . isSpace)
 
 admonitionBlock :: PandocMonad m
@@ -251,7 +251,7 @@ exampleBlock :: PandocMonad m => BlockAttributes -> Text -> OrgParser m (F Block
 exampleBlock blockAttrs _label = do
   skipSpaces
   (classes, kv) <- switchesAsAttributes
-  newline
+  void newline
   content <- rawBlockContent "example"
   let id' = fromMaybe mempty $ blockAttrName blockAttrs
   let codeBlck = B.codeBlockWith (id', classes, kv) content
@@ -380,7 +380,7 @@ codeBlock blockAttrs blockType = do
 -- | Parse the result of an evaluated babel code block.
 babelResultsBlock :: PandocMonad m => OrgParser m (F Blocks)
 babelResultsBlock = try $ do
-  blanklines
+  void blanklines
   resultsMarker <|>
     (lookAhead . void . try $
       manyTill (metaLineStart *> anyLineNewline) resultsMarker)
@@ -435,7 +435,7 @@ switch = try $ lineNumberSwitch <|> labelSwitch
 
 whitespaceSwitch :: Monad m => OrgParser m (Char, Maybe Text, SwitchPolarity)
 whitespaceSwitch = do
-  string "-i"
+  void (string "-i")
   updateState $ \s -> s { orgStateTrimLeadBlkIndent = False }
   return ('i', Nothing, SwitchMinus)
 
@@ -632,7 +632,7 @@ include = try $ do
  where
   includeTarget :: PandocMonad m => OrgParser m FilePath
   includeTarget = do
-    char '"'
+    void (char '"')
     manyTill (noneOf "\n\r\t") (char '"')
 
   parseRaw :: PandocMonad m => OrgParser m Text
@@ -736,7 +736,7 @@ table = try $ do
 -- | A normal org table
 orgTable :: PandocMonad m => OrgParser m (F Blocks)
 orgTable = do
-  lookAhead tableStart
+  void (lookAhead tableStart)
   rows <- tableRows
   let orgTbl = normalizeTable <$> rowsToTable rows
   return $ orgToPandocTable <$> orgTbl
@@ -777,7 +777,7 @@ tableContentCell = try $
 
 tableAlignRow :: Monad m => OrgParser m OrgTableRow
 tableAlignRow = try $ do
-  tableStart
+  void tableStart
   colProps <- many1Till columnPropertyCell newline
   -- Empty rows are regular (i.e. content) rows, not alignment rows.
   guard $ any (/= def) colProps

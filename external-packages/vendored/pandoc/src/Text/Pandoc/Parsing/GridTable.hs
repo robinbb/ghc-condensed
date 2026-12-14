@@ -27,7 +27,7 @@ module Text.Pandoc.Parsing.GridTable
   )
 where
 
-import Control.Monad ((>>=), (>>))
+import Control.Monad ((>>), (>>=))
 import Data.String (fromString)
 import Prelude (fromInteger, fromRational)
 
@@ -39,7 +39,7 @@ import Data.Bool (Bool(False, True), not, otherwise, (&&))
 import Data.Char (Char)
 import Data.Function (flip, ($), (.))
 import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return), mapM, sequence)
+import Control.Monad (void, Monad(return), mapM, sequence)
 import Control.Applicative (Applicative((<*), (<*>)))
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord(max, (<), (<=), (>)))
@@ -265,7 +265,7 @@ tableWithSpans' :: (Stream s m Char, UpdateSourcePos s Char,
 tableWithSpans' n11n headerParser rowParser lineParser footerParser = try $ do
   (heads, aligns, indices) <- headerParser
   lines' <- sequence <$> rowParser indices `sepEndBy1` lineParser
-  footerParser
+  void footerParser
   numColumns <- getOption readerColumns
   let widths = if null indices
                then replicate (length aligns) 0.0

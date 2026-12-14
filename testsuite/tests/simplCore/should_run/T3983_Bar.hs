@@ -1,5 +1,5 @@
 module T3983_Bar where
-import Control.Monad ((>>))
+import Control.Monad ((>>=))
 import Data.Bool (Bool(False, True))
 import Data.Function ((.))
 import Control.Monad (Monad(return))
@@ -17,4 +17,4 @@ instance Exception X
 
 throwX = throw . X
 
-catchX action = do { action; return True; } `catches` [Handler (\(X _) -> return False)]
+catchX action = do { _ <- action; return True; } `catches` [Handler (\(X _) -> return False)]

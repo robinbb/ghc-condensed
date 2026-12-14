@@ -30,7 +30,7 @@ import Data.Int (Int)
 import Data.Semigroup (Semigroup((<>)))
 import Prelude (Num((+), (-)))
 
-import Control.Monad (when, guard)
+import Control.Monad (void, when, guard)
 import Data.Text (Text)
 import Text.Parsec ((<|>), ParsecT, Stream(..), notFollowedBy, manyTill,
                     many1, try)
@@ -50,7 +50,7 @@ import qualified Data.Text.Lazy.Builder as TB
 mathWith :: (Stream s m Char, UpdateSourcePos s Char)
                => Text -> Text -> ParsecT s st m Text
 mathWith op cl = try $ do
-  textStr op
+  void (textStr op)
   when (op == "$") $ notFollowedBy space
   words' <- many1Till (
                        mathComment
@@ -72,7 +72,7 @@ mathWith op cl = try $ do
 mathComment :: (Stream s m Char, UpdateSourcePos s Char)
             => ParsecT s st m Text
 mathComment = do
-  char '%'
+  void (char '%')
   content <- manyTill anyChar newline
   notFollowedBy' blankline
   return $ T.pack ('%' : content ++ "\n")
@@ -82,7 +82,7 @@ mathComment = do
 -- Escaped braces do not change the nesting depth.
 mathGroup :: (Stream s m Char, UpdateSourcePos s Char) => ParsecT s st m Text
 mathGroup = do
-  char '{'
+  void (char '{')
   TL.toStrict . TB.toLazyText <$> go (1 :: Int) False (TB.singleton '{')
  where
   -- go depth lastWasBackslash accumulator

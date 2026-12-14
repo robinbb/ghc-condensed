@@ -1,4 +1,4 @@
-import Control.Monad ((>>))
+import Control.Monad ((>>=))
 import Prelude (fromInteger, negate)
 import Data.Maybe (Maybe(Just))
 import Data.Bool (otherwise)
@@ -27,7 +27,7 @@ assertFailure msg = E.throw (HUnitFailure msg)
 main :: IO ()
 main =
     handleJust errorCalls (const (return ())) (do
-        evaluate (throwIfNegative (-1)) -- Pure expression evaluated in IO
+        _ <- evaluate (throwIfNegative (-1)) -- Pure expression evaluated in IO
         assertFailure "must throw when given a negative number")
   where errorCalls (ErrorCall _) = Just ()
 

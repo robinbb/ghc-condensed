@@ -1,5 +1,11 @@
 
-T3263-2.hs:29:3: warning: [GHC-08838] [-Wwrong-do-bind (in -Wdefault)]
+T3263-2.hs:25:3: error: [GHC-81995]
+    A do-notation statement discarded a result of type
+      ‘GHC.Internal.Bignum.Integer.Integer’
+    Suggested fix: Discard it explicitly by saying ‘_ <- return 10’
+
+T3263-2.hs:31:3: error: [GHC-08838]
     A do-notation statement discarded a result of type ‘m Int’
     Suggested fix:
-      Suppress this warning by saying ‘_ <- return (return 10 :: m Int)’
+      Discard it explicitly by saying ‘_ <- return (return 10 :: m Int)’
+

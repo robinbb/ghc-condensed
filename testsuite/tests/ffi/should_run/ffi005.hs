@@ -20,7 +20,7 @@ main = do
 
   putStrLn "\nTesting puts (and withString)"
   hFlush stdout
-  withCString "Test puts successful" puts
+  _ <- withCString "Test puts successful" puts
   flushStdout  -- Flush the libc output buffer
 
   putStrLn "\nTesting peekArray0"

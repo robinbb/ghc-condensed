@@ -223,9 +223,9 @@ directoryService
       let state = DirectoryState c t cnt
 
       done <- atomically (newTVar False)
-      forkIO (directoryListener (n*2) state done)
-      forkIO (directoryPoster1 n state)
-      forkIO (directoryPoster2 n state)
+      _ <- forkIO (directoryListener (n*2) state done)
+      _ <- forkIO (directoryPoster1 n state)
+      _ <- forkIO (directoryPoster2 n state)
       directoryFinder state done
       -- directoryDumper state
 

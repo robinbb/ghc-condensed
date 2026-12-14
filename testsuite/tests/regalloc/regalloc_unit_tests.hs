@@ -206,8 +206,8 @@ testGraphNoSpills logger home_unit dflags' path us = do
         colorStats <- fst . concatTupledMaybes <$>
                         compileCmmForRegAllocStats logger home_unit dflags path X86.ncgX86 us
 
-        assertIO "testGraphNoSpills: color stats should not be empty"
-                        $ not (null colorStats)
+        void $ assertIO "testGraphNoSpills: color stats should not be empty"
+                               $ not (null colorStats)
 
         -- spill, reload, and reg-reg moves for the cmm file we just
         -- compiled

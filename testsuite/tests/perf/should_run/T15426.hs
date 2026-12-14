@@ -3,7 +3,7 @@
     -- tests in this module, and we don't want them to interact.
     -- See #23925
 
-import Control.Monad ((>>))
+import Control.Monad ((>>=))
 import Prelude (fromInteger, maybe, error)
 import Data.Function (($), (.))
 import Data.Ord (Ord((>=)))
@@ -17,10 +17,10 @@ import qualified Data.List.NonEmpty as NE
 
 unsafeFindIndex p = (maybe (error "head: empty list") NE.head . NE.nonEmpty) . L.findIndices p
 
-main = do evaluate $ L.elemIndex 999999 [(1::Int)..1000000]
-          evaluate $ L.elemIndices 999999 [(1::Int)..1000000]
-          evaluate $ L.findIndex (>=999999) [(1::Int)..1000000]
-          evaluate $ L.findIndices (>=999999) [(1::Int)..1000000]
+main = do _ <- evaluate $ L.elemIndex 999999 [(1::Int)..1000000]
+          _ <- evaluate $ L.elemIndices 999999 [(1::Int)..1000000]
+          _ <- evaluate $ L.findIndex (>=999999) [(1::Int)..1000000]
+          _ <- evaluate $ L.findIndices (>=999999) [(1::Int)..1000000]
           evaluate $ unsafeFindIndex (>=999999) [(1::Int)..1000000]
 
 {- Note; see !7997.

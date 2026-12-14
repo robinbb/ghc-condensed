@@ -71,7 +71,7 @@ hline = try $ do
       (True <$ controlSeq "midrule") <|>
       (True <$ controlSeq "endhead") <|>
       (True <$ controlSeq "endfirsthead")
-  optional rawopt
+  void (optional rawopt)
   when hasParenArg $ void $ optional (parenWrapped (() <$ singleChar))
 
 lbreak :: PandocMonad m => LP m Tok
@@ -126,7 +126,7 @@ parseAligns = try $ do
         suff <- option [] alignSuffix
         return (al, width, (pref, suff))
   let starAlign = do -- '*{2}{r}' == 'rr', we just expand like a macro
-        symbol '*'
+        void (symbol '*')
         spaces
         ds <- trim . untokenize <$> bracedOrToken
         spaces
@@ -136,13 +136,13 @@ parseAligns = try $ do
                TokStream _ ts <- getInput
                setInput $ TokStream False (mconcat (replicate n spec) ++ ts)
              Nothing -> Prelude.fail $ "Could not parse " <> T.unpack ds <> " as number"
-  bgroup
+  void bgroup
   spaces
   maybeBar
   aligns' <- many $ try $ spaces >> optional starAlign >>
                             (alignSpec <* maybeBar)
   spaces
-  egroup
+  void egroup
   spaces
   return $ map toSpec aligns'
   where
@@ -185,7 +185,7 @@ parseTableRow block inline envname prefsufs = do
                        count 1 anyTok) )
 
         suffpos <- getPosition
-        option [] (count 1 amp)
+        void (option [] (count 1 amp))
         return $ map (setpos prefpos) pref ++ contents ++ map (setpos suffpos) suff
   rawcells <- mapM celltoks prefsufs
   cells <- mapM (parseFromToks (parseTableCell block)) rawcells
@@ -344,11 +344,11 @@ simpTable block inline envname hasWidthParameter = try $ do
   skipopts
   colspecs <- parseAligns
   let (aligns, widths, prefsufs) = unzip3 colspecs
-  optional $ controlSeq "caption" *> setCaption inline
+  void $ optional $ controlSeq "caption" *> setCaption inline
   spaces
-  optional label
+  void (optional label)
   spaces
-  optional lbreak
+  void (optional lbreak)
   spaces
   skipMany hline
   spaces
@@ -359,13 +359,13 @@ simpTable block inline envname hasWidthParameter = try $ do
   rows <- sepEndBy (parseTableRow block inline envname prefsufs)
                     (lbreak <* optional (skipMany hline))
   spaces
-  optional $ controlSeq "caption" *> setCaption inline
+  void $ optional $ controlSeq "caption" *> setCaption inline
   spaces
-  optional label
+  void (optional label)
   spaces
-  optional lbreak
+  void (optional lbreak)
   spaces
-  lookAhead $ controlSeq "end" -- make sure we're at end
+  void $ lookAhead $ controlSeq "end" -- make sure we're at end
   let th  = fixTableHead $ TableHead nullAttr header'
   let tbs = [fixTableBody $ TableBody nullAttr 0 [] rows]
   let tf  = TableFoot nullAttr []

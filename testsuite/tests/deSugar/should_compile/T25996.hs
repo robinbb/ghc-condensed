@@ -1,5 +1,3 @@
-{-# OPTIONS_GHC -Wall #-}
-
 import Control.Monad ((>>))
 import Prelude (fromInteger)
 import Control.Applicative (Applicative(pure))

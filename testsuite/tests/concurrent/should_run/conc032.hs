@@ -11,7 +11,7 @@ import Data.Bool (Bool(False, True), otherwise)
 import Control.Monad (Monad(return), sequence)
 import Text.Show (Show(show))
 import System.IO (putStrLn)
-import Prelude (Num((-)), odd)
+import Prelude (sequence_, Num((-)), odd)
 import Control.Concurrent
 import System.IO.Unsafe
 import qualified Data.List.NonEmpty as NE
@@ -59,7 +59,7 @@ ppm' fs as = do m <- newEmptyMVar
                 let s = putMVar m
                 hs <- sequence [forkIO (f as s)|f <- fs]
                 result <- assess (length fs) m
-                sequence (map killThread hs)
+                sequence_ (map killThread hs)
                 return result
                   where assess 0 _ = return True
                         assess n m = do h <- takeMVar m

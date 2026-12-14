@@ -123,7 +123,7 @@ isBottomTimeOutIO timeOutLimit f =
   where
   maybeTimeOut io = case timeOutLimit of
     Nothing -> do
-      io
+      _ <- io
       return False
     Just lim -> do
       result <- T.timeOut lim io

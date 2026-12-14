@@ -24,7 +24,7 @@ import Text.Pandoc.Builder as B
 import qualified Data.Map as M
 import Data.Text (Text)
 import Control.Applicative ((<|>), optional, many)
-import Control.Monad (mzero)
+import Control.Monad (void, mzero)
 import Text.Pandoc.Parsing hiding (blankline, many, mathDisplay, mathInline,
                             optional, space, spaces, withRaw, (<|>))
 import qualified Data.List.NonEmpty as NE
@@ -200,11 +200,11 @@ complexNatbibCitation :: PandocMonad m
 complexNatbibCitation inline mode = try $ do
   (cs, raw) <-
     withRaw $ concat <$> do
-      bgroup
+      void bgroup
       items <- mconcat <$>
                 many1 (notFollowedBy (symbol ';') >> inline)
                   `sepBy1` symbol ';'
-      egroup
+      void egroup
       return $ map handleCitationPart items
   case cs of
        []       -> mzero

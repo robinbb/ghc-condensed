@@ -74,24 +74,24 @@ demo auto = do
     let build = if isWindows then "build" else "./build.sh"
 
     putStrLn "\n% [1/5] Building an example project with Shake."
-    pause
+    void pause
     putStrLn $ "% RUNNING: cd " ++ dir
     execute build
 
     putStrLn "\n% [2/5] Running the produced example."
-    pause
+    void pause
     execute $ "_build" </> "run" <.> exe
 
     putStrLn "\n% [3/5] Rebuilding an example project with Shake (nothing should change)."
-    pause
+    void pause
     execute build
 
     putStrLn "\n% [4/5] Cleaning the build."
-    pause
+    void pause
     execute $ build ++ " clean"
 
     putStrLn "\n% [5/5] Rebuilding with 2 threads and profiling."
-    pause
+    void pause
     execute $ build ++ " -j2 --report --report=-"
     putStrLn "\n% See the profiling summary above, or look at the HTML profile report in"
     putStrLn $ "%     " ++ dir </> "report.html"

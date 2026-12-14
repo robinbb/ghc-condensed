@@ -134,18 +134,18 @@ applyMacrosOnce ms s =
 ctrlseq :: (Monad m, Stream s m Char)
         => ParsecT s st m String
 ctrlseq = do
-          char '\\'
+          _ <- char '\\'
           res <- many1 letter <|> count 1 anyChar
           return $ '\\' : res
 
 newcommand :: (Monad m, Stream s m Char)
            => ParsecT s st m Macro
 newcommand = try $ do
-  char '\\'
+  _ <- char '\\'
   -- we ignore differences between these so far:
-  try (string "newcommand")
-    <|> try (string "renewcommand")
-    <|> string "providecommand"
+  _ <- try (string "newcommand")
+         <|> try (string "renewcommand")
+         <|> string "providecommand"
   optional (char '*')
   pSkipSpaceComments
   name <- inbraces <|> ctrlseq
@@ -166,8 +166,8 @@ newcommand = try $ do
              case optarg of { Nothing -> ""; Just x -> "[" ++ x ++ "]"} ++
              "{" ++ body ++ "}"
   return $ Macro (T.pack defn) $ fmap T.pack $ try $ do
-    char '\\'
-    string name'
+    _ <- char '\\'
+    _ <- string name'
     when (all isLetter name') $
       notFollowedBy letter
     pSkipSpaceComments
@@ -184,10 +184,10 @@ newcommand = try $ do
 newenvironment :: (Monad m, Stream s m Char)
                => ParsecT s st m Macro
 newenvironment = try $ do
-  char '\\'
+  _ <- char '\\'
   -- we ignore differences between these so far:
   optional (string "re")
-  string "newenvironment"
+  _ <- string "newenvironment"
   optional (char '*')
   pSkipSpaceComments
   name <- inbraces <|> ctrlseq
@@ -208,12 +208,12 @@ newenvironment = try $ do
              "%\n{" ++ opener ++ "}%\n" ++ "{" ++ closer ++ "}"
   return $ Macro (T.pack defn) $ fmap T.pack $
     let pEnv = try $ do
-          string "\\begin"
+          _ <- string "\\begin"
           pSkipSpaceComments
-          char '{'
-          string name
+          _ <- char '{'
+          _ <- string name
           pSkipSpaceComments
-          char '}'
+          _ <- char '}'
           opt <- case optarg of
                       Nothing  -> return Nothing
                       Just _   -> liftM (`mplus` optarg) optArg
@@ -226,10 +226,10 @@ newenvironment = try $ do
           return $ apply args'
                  $ opener ++ body ++ closer
         ender = try $ do
-          string "\\end"
+          _ <- string "\\end"
           pSkipSpaceComments
-          char '{'
-          string name
+          _ <- char '{'
+          _ <- string name
           char '}'
         -- Expand nested environments with the same name recursively,
         -- so that the body isn't ended at a nested \end.
@@ -240,7 +240,7 @@ newenvironment = try $ do
 declareMathOperator :: (Monad m, Stream s m Char)
                     => ParsecT s st m Macro
 declareMathOperator = try $ do
-  string "\\DeclareMathOperator"
+  _ <- string "\\DeclareMathOperator"
   pSkipSpaceComments
   star <- option "" (string "*")
   pSkipSpaceComments
@@ -252,8 +252,8 @@ declareMathOperator = try $ do
   let defn = "\\DeclareMathOperator" ++ star ++ "{" ++ name ++ "}" ++
              "{" ++ body ++ "}"
   return $ Macro (T.pack defn) $ fmap T.pack $ try $ do
-    char '\\'
-    string name'
+    _ <- char '\\'
+    _ <- string name'
     when (all isLetter name') $
       notFollowedBy letter
     pSkipSpaceComments
@@ -277,20 +277,20 @@ skipComment = skipMany comment
 comment :: (Monad m, Stream s m Char)
         => ParsecT s st m ()
 comment = do
-  char '%'
+  _ <- char '%'
   skipMany (notFollowedBy newline >> anyChar)
-  newline
+  _ <- newline
   return ()
 
 numArgs :: (Monad m, Stream s m Char)
         => ParsecT s st m Int
 numArgs = option 0 $ try $ do
   pSkipSpaceComments
-  char '['
+  _ <- char '['
   pSkipSpaceComments
   n <- digit
   pSkipSpaceComments
-  char ']'
+  _ <- char ']'
   return $ read [n]
 
 optArg :: (Monad m, Stream s m Char)
@@ -304,7 +304,7 @@ escaped xs = try $ char '\\' >> oneOf xs >>= \x -> return ['\\',x]
 inBrackets :: (Monad m, Stream s m Char)
            => ParsecT s st m String
 inBrackets = try $ do
-  char '['
+  _ <- char '['
   pSkipSpaceComments
   res <- manyTill (skipComment >> (escaped "[]" <|> count 1 anyChar))
           (try $ pSkipSpaceComments >> char ']')
@@ -313,7 +313,7 @@ inBrackets = try $ do
 inbraces :: (Monad m, Stream s m Char)
          => ParsecT s st m String
 inbraces = try $ do
-  char '{'
+  _ <- char '{'
   res <- manyTill (skipComment >>
             (inbraces' <|> escaped "{}" <|> count 1 anyChar))
     (try $ skipComment >> char '}')

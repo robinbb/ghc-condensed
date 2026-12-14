@@ -112,7 +112,7 @@ main = do
    let bk = fact `quot` 4
    vars <- forM [0,bk..fact-1] $ \ ix -> do
    	var <- newEmptyMVar
-   	forkIO (unrank ix n $ \ p -> genPermutations n ix (min fact (ix + bk)) p >=> putMVar var)
+   	_ <- forkIO (unrank ix n $ \ p -> genPermutations n ix (min fact (ix + bk)) p >=> putMVar var)
    	return var
    F chksm mflops <- liftM mconcat (mapM takeMVar vars)
    putStrLn $ (show chksm) ++ "\nPfannkuchen(" ++ (show n) ++ ") = " ++ (show $ mflops)

@@ -2353,11 +2353,9 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnUnsupportedLlvmVersion -> warnSpec x
   Opt_WarnMissedExtraSharedLib -> warnSpec x
   Opt_WarnUntickedPromotedConstructors -> warnSpec x
-  Opt_WarnUnusedDoBind -> warnSpec x
   Opt_WarnUnusedTypePatterns -> warnSpec x
   Opt_WarnRedundantBangPatterns -> warnSpec x
   Opt_WarnRedundantStrictnessFlags -> warnSpec x
-  Opt_WarnWrongDoBind -> warnSpec x
   Opt_WarnMissingPatternSynonymSignatures -> warnSpec x
   Opt_WarnMissingDerivingStrategies -> warnSpec x
   Opt_WarnSimplifiableClassConstraints -> warnSpec x

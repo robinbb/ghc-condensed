@@ -42,7 +42,6 @@
 
 module Main where
 
-import Control.Monad ((>>))
 import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just, Nothing))
@@ -204,18 +203,18 @@ pipe producer consumer = coupleNestedFinite (producer sink) (consumer source) wh
                 canPut= liftOut (local canYield :: Trampoline m (EitherFunctor a (TryYield x)) Bool)} :: Sink m a x
    source = Source (liftOut (local await :: Trampoline m (EitherFunctor a (Await (Maybe x))) (Maybe x))) :: Source m a x
 
-pipeProducer sink = do put sink 1
+pipeProducer sink = do _ <- put sink 1
                        (c, d) <- pipe
-                                    (\sink'-> do put sink' 2
-                                                 put sink 3
-                                                 put sink' 4
+                                    (\sink'-> do _ <- put sink' 2
+                                                 _ <- put sink 3
+                                                 _ <- put sink' 4
                                                  return 5)
                                     (\source'-> do Just n <- get source'
-                                                   put sink n
-                                                   put sink 6
+                                                   _ <- put sink n
+                                                   _ <- put sink 6
                                                    return n)
-                       put sink c
-                       put sink d
+                       _ <- put sink c
+                       _ <- put sink d
                        return (c, d)
 
 testPipe = print $

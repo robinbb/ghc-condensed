@@ -29,15 +29,15 @@ thread :: MVar Int -> MVar Int -> IO ()
 thread inp out = do x <- takeMVar inp; putMVar out $! x+1; thread inp out
 
 spawn cur _ = do next <- newEmptyMVar
-                 forkIO $ thread cur next
+                 _ <- forkIO $ thread cur next
                  return next
 
 main = do n <- getArgs >>= readIO . (maybe (error "head: empty list") NE.head . NE.nonEmpty)
           s <- newEmptyMVar
           e <- foldM spawn s [1..500]
           f <- newEmptyMVar
-          forkIO $ replicateM n (takeMVar e) >>= putMVar f . sum
-          replicateM n (forkIO $ putMVar s 0)
+          _ <- forkIO $ replicateM n (takeMVar e) >>= putMVar f . sum
+          replicateM_ n (forkIO $ putMVar s 0)
 -- ***    replicateM n (putMVar s 0)
           takeMVar f
 

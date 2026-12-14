@@ -93,7 +93,7 @@ testInts = do
             x <- intValues
             y <- intValues
             return $ testInt x y op op_desc
-    sequence tests
+    sequence_ tests
 
 wordOps :: [(Word64# -> Word64# -> Int#, String)]
 wordOps = [(lt_u, "lt_u")
@@ -111,7 +111,7 @@ testWords = do
             x <- wordValues
             y <- wordValues
             return $ testWord x y op op_desc
-    sequence tests
+    sequence_ tests
 
 main = do
     testInts

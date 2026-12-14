@@ -34,7 +34,7 @@ main = do
  let !_ = (length ba)
  -- Each major GC should free some amount of memory, 100 is just a large
  -- number
- replicateM 100 performMajorGC
+ replicateM_ 100 performMajorGC
  s <- getRTSStats
  let mblocks = (gcdetails_mem_in_use_bytes (gc s) `div` mblockSize)
      live = (gcdetails_live_bytes (gc s) `div` mblockSize)

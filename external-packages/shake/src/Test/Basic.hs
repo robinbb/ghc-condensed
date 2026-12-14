@@ -11,7 +11,8 @@ import Control.Applicative (Applicative(pure))
 import Data.Eq (Eq((/=)))
 import Data.Ord (Ord((>)))
 import Text.Show (Show(show))
-import System.IO (appendFile, putStrLn, writeFile)
+import System.IO (IO, appendFile, putStrLn, writeFile)
+import Data.String (String)
 
 import Development.Shake
 import System.FilePath
@@ -105,6 +106,7 @@ main = testBuild test $ do
         liftIO $ appendFile "order.log" "Y"
         need ["ordering2"]
 
+test :: ([String] -> IO ()) -> IO ()
 test build = do
     build ["clean"]
     writeFile "A.txt" "AAA"

@@ -15,7 +15,7 @@ import Text.Show (Show(show))
 import Prelude (Integral(div), Num((-)))
 
 import System.IO
-import Control.Monad ( sequence )
+import Control.Monad (sequence_, sequence )
 
 testPosns :: Handle -> BufferMode -> IO ()
 testPosns hdl bmo = do
@@ -28,7 +28,7 @@ bmo_ls = [NoBuffering, LineBuffering, BlockBuffering Nothing,
 
 main = do
   hdl  <- openFile "hSeek003.hs" ReadMode
-  sequence (zipWith testPosns (repeat hdl) bmo_ls)
+  sequence_ (zipWith testPosns (repeat hdl) bmo_ls)
   hClose hdl
 
 testPositioning hdl = do
@@ -58,6 +58,6 @@ getFilePosns :: Int -> Handle -> IO [HandlePosn]
 getFilePosns 0 _ = return []
 getFilePosns x h = do
    p <- hGetPosn h
-   hGetChar h
+   _ <- hGetChar h
    ps <- getFilePosns (x-1) h
    return (p:ps)

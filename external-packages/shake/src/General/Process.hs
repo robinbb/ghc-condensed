@@ -125,9 +125,9 @@ withExceptions :: IO () -> IO a -> IO a
 withExceptions stop go = do
     bar <- newBarrier
     v <- mask $ \unmask -> do
-        forkFinally (unmask go) $ signalBarrier bar
+        void $ forkFinally (unmask go) $ signalBarrier bar
         unmask (waitBarrier bar) `onException` do
-            forkIO stop
+            void (forkIO stop)
             waitBarrier bar
     either throwIO pure v
 

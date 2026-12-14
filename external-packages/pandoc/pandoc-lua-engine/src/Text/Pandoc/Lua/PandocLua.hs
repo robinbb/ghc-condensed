@@ -23,7 +23,7 @@ import Prelude (fromInteger)
 import Data.Either (Either(Left, Right))
 import Data.Function (($), (.))
 import Data.Functor (Functor((<$)))
-import Control.Monad (Monad(return, (>>=)))
+import Control.Monad (void, Monad(return, (>>=)))
 import Control.Applicative (Applicative)
 
 import Control.Monad.Catch (MonadCatch, MonadMask, MonadThrow)
@@ -84,7 +84,7 @@ instance PandocMonad PandocLua where
   getModificationTime = IO.getModificationTime
 
   getCommonState = PandocLua $ do
-    Lua.getfield registryindex "PANDOC_STATE"
+    void (Lua.getfield registryindex "PANDOC_STATE")
     forcePeek $ peekCommonState Lua.top `lastly` pop 1
   putCommonState cst = PandocLua $ do
     pushCommonState cst
