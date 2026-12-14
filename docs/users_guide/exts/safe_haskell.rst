@@ -782,7 +782,8 @@ And five warning flags:
     Issue a warning if the module being compiled is marked as
     -XTrustworthy but it could instead be marked as
     -XSafe , a more informative bound. Can be used to detect once a Safe Haskell
-    bound can be improved as dependencies are updated.
+    bound can be improved as dependencies are updated. On by default in
+    this compiler; upstream GHC has it in :ghc-flag:`-Wall`.
 
 .. ghc-flag:: -Winferred-safe-imports
     :shortdesc: warn when an explicitly Safe Haskell module imports a Safe-Inferred one

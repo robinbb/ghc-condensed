@@ -103,6 +103,7 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wimplicit-rhs-quantification`
         * :ghc-flag:`-Wunusable-unpack-pragmas`
         * :ghc-flag:`-Wunused-packages`
+        * :ghc-flag:`-Wtrustworthy-safe`
 
 .. ghc-flag:: -W
     :shortdesc: enable normal warnings
@@ -144,7 +145,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wmissing-signatures`
         * :ghc-flag:`-Wname-shadowing`
         * :ghc-flag:`-Worphans`
-        * :ghc-flag:`-Wtrustworthy-safe`
         * :ghc-flag:`-Wtype-defaults`
         * :ghc-flag:`-Wunused-do-bind`
         * :ghc-flag:`-Wincomplete-export-warnings`

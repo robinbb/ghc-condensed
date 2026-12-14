@@ -1,4 +1,4 @@
-{-# LANGUAGE Trustworthy #-}
+{-# LANGUAGE Safe #-}
 module Foreign.Marshal.Compat (
   module Base
 , module Alloc

@@ -2,7 +2,7 @@
              TypeOperators,
              GADTs #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
-{-# LANGUAGE Trustworthy #-}
+{-# LANGUAGE Safe #-}
 
 ------------------------------------------------------------------------
 -- |

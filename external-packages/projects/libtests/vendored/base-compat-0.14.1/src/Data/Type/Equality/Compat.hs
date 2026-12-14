@@ -1,4 +1,4 @@
-{-# LANGUAGE Trustworthy #-}
+{-# LANGUAGE Safe #-}
 module Data.Type.Equality.Compat (
   module Base
 ) where

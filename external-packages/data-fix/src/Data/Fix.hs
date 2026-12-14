@@ -1,7 +1,7 @@
 {-# LANGUAGE CPP                       #-}
 {-# LANGUAGE DeriveGeneric             #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE Trustworthy               #-}
+{-# LANGUAGE Safe                      #-}
 
 -- needed for Data instance
 {-# LANGUAGE UndecidableInstances      #-}

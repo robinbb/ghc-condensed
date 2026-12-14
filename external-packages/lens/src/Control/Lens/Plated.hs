@@ -3,7 +3,7 @@
 {-# LANGUAGE TypeOperators #-}
 
 #ifdef TRUSTWORTHY
-{-# LANGUAGE Trustworthy #-} -- template-haskell
+{-# LANGUAGE Safe #-} -- template-haskell
 #endif
 
 #include "lens-common.h"

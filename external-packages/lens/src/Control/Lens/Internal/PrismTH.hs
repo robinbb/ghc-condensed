@@ -1,6 +1,6 @@
 {-# LANGUAGE CPP #-}
 #ifdef TRUSTWORTHY
-{-# LANGUAGE Trustworthy #-}
+{-# LANGUAGE Safe #-}
 #endif
 
 #include "lens-common.h"

@@ -1,5 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Trustworthy #-}
+{-# LANGUAGE Safe #-}
 #if MIN_VERSION_base(4,10,0)
 {-# LANGUAGE MagicHash #-}
 # if __GLASGOW_HASKELL__ < 806

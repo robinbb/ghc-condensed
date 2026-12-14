@@ -1,4 +1,4 @@
-{-# LANGUAGE Trustworthy #-}
+{-# LANGUAGE Safe #-}
 -- | 'These'-based aligning and unaligning of functors with non-uniform
 -- shapes.
 --

@@ -1,5 +1,5 @@
 {-# LANGUAGE CPP, PackageImports #-}
-{-# LANGUAGE Trustworthy #-}
+{-# LANGUAGE Safe #-}
 module Data.Type.Equality.Compat (
   -- * The equality types
   (:~:)(..),

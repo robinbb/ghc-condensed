@@ -1170,6 +1170,7 @@ standardWarnings -- see Note [Documenting warning flags]
         Opt_WarnUnusableUnpackPragmas,
         Opt_WarnUnrecognisedModifiers,
         Opt_WarnSemaphoreOpenFailure,
+        Opt_WarnTrustworthySafe, -- in -Wall upstream; on by default in this fork since 2026-12-13
         Opt_WarnUnusedPackages -- on, and an error, by default in this fork; see standardFatalWarnings
       ]
 
@@ -1194,7 +1195,6 @@ minusWallOpts
         Opt_WarnMissingSignatures,
         Opt_WarnOrphans,
         Opt_WarnUnusedDoBind,
-        Opt_WarnTrustworthySafe,
         Opt_WarnMissingPatternSynonymSignatures,
         Opt_WarnIncompleteExportWarnings,
         Opt_WarnDerivingTypeable

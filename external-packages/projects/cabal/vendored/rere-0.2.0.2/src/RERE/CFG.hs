@@ -1,6 +1,6 @@
 {-# LANGUAGE CPP                 #-}
 {-# LANGUAGE GADTs               #-}
-{-# LANGUAGE Trustworthy         #-}
+{-# LANGUAGE Safe                #-}
 -- | Context free grammars, where
 -- each production is a regular-expression.
 module RERE.CFG (

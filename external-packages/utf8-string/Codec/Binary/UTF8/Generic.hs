@@ -1,6 +1,6 @@
 {-# LANGUAGE CPP, FunctionalDependencies #-}
 #if __GLASGOW_HASKELL__ >= 701
-{-# LANGUAGE Trustworthy #-}
+{-# LANGUAGE Safe #-}
 #endif
 --
 -- |

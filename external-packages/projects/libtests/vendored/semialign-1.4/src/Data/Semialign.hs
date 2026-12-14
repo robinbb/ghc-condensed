@@ -1,4 +1,4 @@
-{-# LANGUAGE Trustworthy #-}
+{-# LANGUAGE Safe #-}
 -- | Zipping and aligning of functors with non-uniform shapes.
 --
 --

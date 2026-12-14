@@ -1,4 +1,4 @@
-{-# LANGUAGE Trustworthy #-}
+{-# LANGUAGE Safe #-}
 -- | This module provides
 --
 -- * specialised versions of class members e.g. 'bitraverseThese'

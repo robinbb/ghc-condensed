@@ -664,6 +664,23 @@ A flag kept, with its default changed; the fields are as above, with
   (`RENAMED_WARNINGS`); hspec-discover writes `-Wno-deprecations` into the
   Spec header it generates.
 
+`-Wtrustworthy-safe`
+
+- Changed: 2026-12-13.
+- Now: On by default (`-Wdefault`; upstream has it in `-Wall`): a module
+  marked `Trustworthy` that safe inference finds `Safe` warns under plain
+  flags; `-Wno-trustworthy-safe` turns it off.
+- Codes: GHC-19244, `DriverMarkedTrustworthyButInferredSafe`, kept; its
+  bracket says `(in -Wdefault)`.
+- Groups: `-Wdefault` (was `-Wall`).
+- Files: compiler 1, docs 2, testsuite 5; corpus 182 (181 modules of 17
+  packages and their project copies marked Safe, `manifest.yaml`).
+- Lines: +15 −6, net +9.
+- Notes: Only a Haskell2010 or Haskell98 module can warn (GHC2021's
+  GeneralizedNewtypeDeriving and DerivingVia are unsafe for inference). The
+  corpus modules that warned are marked Safe, but for eight with RULES,
+  which Safe drops.
+
 ## Deleted warning categories
 
 A warning category is a name a `WARNING in "x-name"` pragma gives and a

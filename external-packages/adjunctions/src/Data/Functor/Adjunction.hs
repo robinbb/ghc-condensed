@@ -2,7 +2,7 @@
            , TypeOperators
            , UndecidableInstances #-}
 
-{-# LANGUAGE Trustworthy #-}
+{-# LANGUAGE Safe #-}
 {-# LANGUAGE EmptyCase #-}
 
 -------------------------------------------------------------------------------------------

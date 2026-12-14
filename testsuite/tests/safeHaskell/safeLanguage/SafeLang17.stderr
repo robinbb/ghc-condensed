@@ -1,4 +1,7 @@
 [1 of 4] Compiling SafeLang17_A     ( SafeLang17_A.hs, SafeLang17_A.o )
+
+SafeLang17_A.hs:2:14: warning: [GHC-19244] [-Wtrustworthy-safe (in -Wdefault)]
+    ‘SafeLang17_A’ is marked as Trustworthy but has been inferred as safe!
 [2 of 4] Compiling SafeLang17_B     ( SafeLang17_B.hs, SafeLang17_B.o )
 [3 of 4] Compiling Main             ( SafeLang17.hs, SafeLang17.o )
 SafeLang17.hs:19:13: error: [GHC-43085]

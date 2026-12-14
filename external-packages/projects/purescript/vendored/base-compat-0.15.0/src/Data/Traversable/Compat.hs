@@ -1,5 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Trustworthy #-}
+{-# LANGUAGE Safe #-}
 #if !(MIN_VERSION_base(4,18,0))
 #endif
 module Data.Traversable.Compat (

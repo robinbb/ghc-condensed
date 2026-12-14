@@ -1,4 +1,4 @@
-{-# LANGUAGE PatternGuards, BangPatterns, Trustworthy #-}
+{-# LANGUAGE PatternGuards, BangPatterns, Safe #-}
 
 module Text.EditDistance.SquareSTUArray (
         levenshteinDistance, levenshteinDistanceWithLengths, restrictedDamerauLevenshteinDistance, restrictedDamerauLevenshteinDistanceWithLengths

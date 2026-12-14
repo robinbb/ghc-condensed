@@ -1,5 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Trustworthy #-}
+{-# LANGUAGE Safe #-}
 #if MIN_VERSION_base(4,10,0) && !(MIN_VERSION_base(4,19,0))
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE TypeApplications #-}

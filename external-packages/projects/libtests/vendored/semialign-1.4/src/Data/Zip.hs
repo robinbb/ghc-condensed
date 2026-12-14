@@ -1,6 +1,6 @@
 {-# LANGUAGE CPP           #-}
 {-# LANGUAGE DeriveFunctor #-}
-{-# LANGUAGE Trustworthy   #-}
+{-# LANGUAGE Safe          #-}
 -- | Zipping and unzipping of functors with non-uniform shapes.
 --
 module Data.Zip (

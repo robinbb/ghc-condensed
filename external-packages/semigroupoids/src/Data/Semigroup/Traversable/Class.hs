@@ -1,5 +1,5 @@
 {-# LANGUAGE CPP, TypeOperators #-}
-{-# LANGUAGE Trustworthy #-}
+{-# LANGUAGE Safe #-}
 
 
 -----------------------------------------------------------------------------
