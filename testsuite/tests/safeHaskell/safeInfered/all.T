@@ -52,7 +52,7 @@ test('TrustworthySafe02', normal, compile, [''])
 test('TrustworthySafe03', normal, compile, [''])
 test('TrustworthySafe04', normal, compile, [''])
 
-# Check -fwarn-unsafe works
+# Check -Wunsafe works
 test('UnsafeWarn01', normal, compile, [''])
 test('UnsafeWarn02', normal, compile, [''])
 test('UnsafeWarn03', normal, compile, [''])

@@ -42,7 +42,7 @@ TEST_HC_OPTS = -dcore-lint -dstg-lint -dcmm-lint -fno-dump-with-ways \
 
 # Don't warn about missing specialisations. They can only occur with `-O`, but
 # we want tests to produce the same output for all test ways.
-TEST_HC_OPTS += -fno-warn-missed-specialisations
+TEST_HC_OPTS += -Wno-missed-specialisations
 TEST_HC_OPTS += -fshow-warning-groups
 TEST_HC_OPTS += -fno-hide-source-paths
 

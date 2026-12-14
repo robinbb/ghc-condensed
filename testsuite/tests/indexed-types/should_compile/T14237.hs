@@ -1,5 +1,5 @@
 {-# LANGUAGE TypeFamilies #-}
-{-# OPTIONS_GHC -fwarn-redundant-constraints #-}
+{-# OPTIONS_GHC -Wredundant-constraints #-}
 
 module T14237 where
 

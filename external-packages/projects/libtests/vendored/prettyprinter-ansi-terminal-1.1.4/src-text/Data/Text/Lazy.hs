@@ -3,7 +3,7 @@
 -- circumstances, when prettyprinter is built with -text flag.
 --
 
-{-# OPTIONS_GHC -fno-warn-missing-signatures #-}
+{-# OPTIONS_GHC -Wno-missing-signatures #-}
 
 module Data.Text.Lazy where
 

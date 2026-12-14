@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fwarn-missing-import-lists #-}
+{-# OPTIONS_GHC -Wmissing-import-lists #-}
 module T4489 where
 
 import Data.Maybe

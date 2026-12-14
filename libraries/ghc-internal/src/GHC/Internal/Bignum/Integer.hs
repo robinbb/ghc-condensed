@@ -1642,7 +1642,7 @@ call to `intToWord`, which is a no-op when compiled into machine code. Nowadays
 need N^2 pragmas to cover every case and it wouldn't cover user defined numeric
 types which don't belong to base.
 
-- `-fwarn-identities` enables a warning to detect useless conversions via
+- `-Widentities` enables a warning to detect useless conversions via
 fromIntegral (since 0656c72a8f):
 
   > fromIntegral (1 :: Int) :: Int

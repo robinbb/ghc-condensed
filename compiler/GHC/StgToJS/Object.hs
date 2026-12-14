@@ -4,7 +4,7 @@
 {-# LANGUAGE MultiWayIf                 #-}
 
 -- only for DB.Binary instances on Module
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 
 -----------------------------------------------------------------------------
 -- |

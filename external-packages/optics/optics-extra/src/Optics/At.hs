@@ -1,5 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 -- |
 -- Module: Optics.At
 -- Description: Optics for 'Data.Map.Map' and 'Data.Set.Set'-like containers.

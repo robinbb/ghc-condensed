@@ -70,8 +70,20 @@ module Strip
                         unused-foralls unbanged-strict-patterns
                         hi-shadowing unused-top-binds unused-binds
                         unused-record-wildcards
-                        redundant-record-wildcards].freeze
+                        redundant-record-wildcards
+                        compat-unqualified-imports
+                        noncanonical-monadfail-instances
+                        missing-monadfail-instances semigroup
+                        duplicate-constraints implicit-kind-vars
+                        missing-exported-sigs missing-local-sigs
+                        forall-identifier loopy-superclass-solve
+                        badly-staged-types].freeze
   REMOVED_WARNING_FLAG = /\s*-(?:W(?:no-|error=|warn=|no-error=)?|f(?:no-)?warn-)(?:#{REMOVED_WARNINGS.join('|')})\b/
+  # The spellings gone on 2026-12-13: the old -fwarn-/-fno-warn- form of
+  # every flag, -Wnot, and the alias -Wwarnings-deprecations, rewritten to
+  # the current ones in an OPTIONS pragma or a ghc-options field.
+  OLD_SPELLING = /-f(no-)?warn-([a-z][a-z0-9-]*)/
+  RENAMED_WARNINGS = { 'warnings-deprecations' => 'deprecations' }.freeze
 
 
   SOURCE_GLOB = '**/*.{hs,lhs,hsc,hs-boot,hsig,x,y,chs,cpphs,bkp,cabal}'
@@ -112,7 +124,8 @@ module Strip
   end
 
   def text(text, names = REMOVED, renamed = RENAMED, cabal: false)
-    return text unless (names + renamed.keys + REMOVED_WARNINGS).any? { |n| text.include?(n) }
+    return text unless (names + renamed.keys + REMOVED_WARNINGS + RENAMED_WARNINGS.keys).any? { |n| text.include?(n) } ||
+                       text.match?(/-f(?:no-)?warn-|-Wnot\b/)
 
     out = cabal ? cabal_text(text, names, renamed) : haskell_text(text, names, renamed)
     drop_marked_lines(out)
@@ -199,11 +212,17 @@ module Strip
     end
   end
 
-  # Removes -XName and -XNoName flags, and the removed warning flags, from
-  # an OPTIONS body. nil when nothing is left.
+  # Removes -XName and -XNoName flags and the removed warning flags from an
+  # OPTIONS body, and rewrites the old warning spellings. nil when nothing
+  # is left.
   def drop_flags(body, names)
     names.each { |n| body = body.gsub(/\s*-X(No)?#{n}\b/, '') }
     body = body.gsub(REMOVED_WARNING_FLAG, '')
+    body = body.gsub(OLD_SPELLING) { "-W#{Regexp.last_match(1) ? 'no-' : ''}#{Regexp.last_match(2)}" }
+    RENAMED_WARNINGS.each do |old, new|
+      body = body.gsub(/-W(no-|error=|warn=|no-error=)?#{old}\b/) { "-W#{Regexp.last_match(1)}#{new}" }
+    end
+    body = body.gsub(/-Wnot\b/, '-w')
     body.match?(/\A\s*\z/) ? nil : body
   end
 

@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-missing-signatures #-}
+{-# OPTIONS_GHC -Wno-missing-signatures #-}
 module Packages (
     -- * GHC packages
     array, base, binary, bytestring, cabal, cabalSyntax, changelogD, checkPpr,

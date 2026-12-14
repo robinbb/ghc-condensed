@@ -1,7 +1,7 @@
 -- Test :instances
 :instances Maybe
 
-:set -XPartialTypeSignatures -fno-warn-partial-type-signatures
+:set -XPartialTypeSignatures -Wno-partial-type-signatures
 -- Test queries with holes
 :instances Maybe _
 

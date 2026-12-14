@@ -65,9 +65,9 @@ library
   default-language:    Haskell2010
   ghc-options:        -Wall
                       --Werror
-                      -fno-warn-unused-do-bind
-                      -fno-warn-orphans
-                      -fno-warn-name-shadowing
+                      -Wno-unused-do-bind
+                      -Wno-orphans
+                      -Wno-name-shadowing
 
 test-suite testsuite
   default-language:    Haskell2010

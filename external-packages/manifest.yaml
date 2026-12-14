@@ -1437,6 +1437,9 @@ packages:
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category (also its copies under
     projects/*/vendored/).
+    Later hunk: the -fno-warn- spelling and the alias -Wwarnings-deprecations
+    are gone from this compiler, so the Spec header Run.hs writes says
+    -Wno-deprecations, in both copies.
 - name: hspec-expectations
   version: 0.8.4
   tier: 1
@@ -3359,7 +3362,10 @@ packages:
     -fno-warn-unused-binds, so tests/default_typeclass.x exports everything,
     its StateT helpers being dead under Main (main); the copies under
     projects/*/vendored/ carry the same edit, and the corpus wrapper pruned
-    the PureScript copy's checked-in src/Parser.hs in place.
+    the PureScript copy's checked-in src/Parser.hs in place. Later hunk:
+    the -fno-warn- spelling of a warning flag is gone in this compiler, so
+    the two pragmas alex writes into every lexer (missing-signatures, tabs)
+    are spelt -Wno- in src/Main.hs; the PureScript copy the same.
 
 - name: ap-normalize
   version: 0.1.0.1
@@ -3833,7 +3839,12 @@ packages:
     loses -Wincomplete-uni-patterns; the private rere-0.2.0.2 copy's
     src/RERE/CFG.hs get an error alternative; the private resolv-0.2.0.3
     copy's src-test/Tests1.hs get an error alternative.
-    Later hunk: an unused package is an error in this compiler, so the the private ed25519-0.0.5.0 copy's library loses ghc-prim, which no module of it imports
+    Later hunk: an unused package is an error in this compiler, so the the private ed25519-0.0.5.0 copy's library loses ghc-prim, which no module of it imports.
+    Later hunk: the unused-top-binds rewrite of 2026-12-13 appended the private
+    rere-0.2.0.2 copy's dead LaTeX macros to the export list of
+    src/RERE/LaTeX.hs with a leading comma after a CPP branch whose last item
+    ends in one, a parse error that blocked Cabal-described and
+    buildinfo-reference-generator unnoticed until 2026-12-13; the comma goes.
   flags: "-git-rev"
   note: >-
     git-rev off: the fork's Cabal is not a git checkout of its own; semaphore-compat

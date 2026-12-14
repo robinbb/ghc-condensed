@@ -163,7 +163,7 @@ test-suite hashable-tests
     other-modules:    Regress.Mmap
     other-extensions: CApiFFI
 
-  ghc-options:      -Wall -fno-warn-orphans
+  ghc-options:      -Wall -Wno-orphans
   default-language: Haskell2010
 
 test-suite xxhash-tests

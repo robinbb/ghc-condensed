@@ -8,7 +8,7 @@
 -- Tests for Math.NumberTheory.Logarithms
 --
 
-{-# OPTIONS_GHC -fno-warn-type-defaults #-}
+{-# OPTIONS_GHC -Wno-type-defaults #-}
 
 module Math.NumberTheory.LogarithmsTests
   ( testSuite

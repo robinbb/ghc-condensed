@@ -1,4 +1,4 @@
-{-# OPTIONS -fwarn-name-shadowing #-}
+{-# OPTIONS -Wname-shadowing #-}
 
 -- #3262: report shadowing in g but not f
  

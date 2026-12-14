@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# OPTIONS_GHC -fwarn-unsafe #-}
+{-# OPTIONS_GHC -Wunsafe #-}
 module SH_Overlap6_B (
     C(..)
   ) where

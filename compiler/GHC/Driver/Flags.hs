@@ -865,8 +865,7 @@ codeGenFlags = EnumSet.fromList
 
 data WarningFlag =
 -- See Note [Updating flag description in the User's Guide] in GHC.Driver.Session
-     Opt_WarnDuplicateConstraints
-   | Opt_WarnRedundantConstraints
+     Opt_WarnRedundantConstraints
    | Opt_WarnOverflowedLiterals
    | Opt_WarnEmptyEnumerations
    | Opt_WarnMissingImportList
@@ -877,8 +876,6 @@ data WarningFlag =
    | Opt_WarnUnusedTypePatterns
    | Opt_WarnRedundantBangPatterns
    | Opt_WarnDeprecatedFlags
-   | Opt_WarnMissingMonadFailInstances               -- since 8.0, has no effect since 8.8
-   | Opt_WarnSemigroup                               -- since 8.0, has no effect since 9.8
    | Opt_WarnOrphans
    | Opt_WarnAutoOrphans
    | Opt_WarnIdentities
@@ -905,7 +902,6 @@ data WarningFlag =
    | Opt_WarnDeferredTypeErrors
    | Opt_WarnDeferredOutOfScopeVariables
    | Opt_WarnNonCanonicalMonadInstances              -- ^ @since 8.0
-   | Opt_WarnNonCanonicalMonadFailInstances          -- ^ @since 8.0, has no effect since 8.8
    | Opt_WarnNonCanonicalMonoidInstances             -- ^ @since 8.0
    | Opt_WarnMissingPatternSynonymSignatures         -- ^ @since 8.0
    | Opt_WarnSimplifiableClassConstraints            -- ^ @since 8.2
@@ -913,14 +909,12 @@ data WarningFlag =
    | Opt_WarnMissingHomeModules                      -- ^ @since 8.2
    | Opt_WarnPartialFields                           -- ^ @since 8.4
    | Opt_WarnMissingExportList
-   | Opt_WarnImplicitKindVars                        -- ^ @since 8.6
    | Opt_WarnSpaceAfterBang
    | Opt_WarnMissingDerivingStrategies               -- ^ @since 8.8
    | Opt_WarnPrepositiveQualifiedModule              -- ^ @since 8.10
    | Opt_WarnUnusedPackages                          -- ^ @since 8.10
    | Opt_WarnInferredSafeImports                     -- ^ @since 8.10
    | Opt_WarnMissingSafeHaskellMode                  -- ^ @since 8.10
-   | Opt_WarnCompatUnqualifiedImports                -- ^ @since 8.10
    | Opt_WarnDerivingDefaults
    | Opt_WarnInvalidHaddock                          -- ^ @since 9.0
    | Opt_WarnOperatorWhitespace                      -- ^ @since 9.2
@@ -930,12 +924,10 @@ data WarningFlag =
    | Opt_WarnMissingPolyKindSignatures               -- ^ @since 9.8
    | Opt_WarnMissingExportedPatternSynonymSignatures -- ^ @since 9.2
    | Opt_WarnRedundantStrictnessFlags                -- ^ @since 9.4
-   | Opt_WarnForallIdentifier                        -- ^ @since 9.4
    | Opt_WarnUnicodeBidirectionalFormatCharacters    -- ^ @since 9.0.2
    | Opt_WarnGADTMonoLocalBinds                      -- ^ @since 9.4
    | Opt_WarnTypeEqualityOutOfScope                  -- ^ @since 9.4
    | Opt_WarnTypeEqualityRequiresOperators           -- ^ @since 9.4
-   | Opt_WarnLoopySuperclassSolve                    -- ^ @since 9.6, has no effect since 9.10
    | Opt_WarnTermVariableCapture                     -- ^ @since 9.8
    | Opt_WarnMissingRoleAnnotations                  -- ^ @since 9.8
    | Opt_WarnImplicitRhsQuantification               -- ^ @since 9.8
@@ -975,23 +967,18 @@ warnFlagNames wflag = case wflag of
   Opt_WarnDerivingTypeable                        -> "deriving-typeable" :| []
   Opt_WarnDodgyForeignImports                     -> "dodgy-foreign-imports" :| []
   Opt_WarnEmptyEnumerations                       -> "empty-enumerations" :| []
-  Opt_WarnDuplicateConstraints                    -> "duplicate-constraints" :| []
   Opt_WarnRedundantConstraints                    -> "redundant-constraints" :| []
-  Opt_WarnImplicitKindVars                        -> "implicit-kind-vars" :| []
   Opt_WarnInlineRuleShadowing                     -> "inline-rule-shadowing" :| []
   Opt_WarnIdentities                              -> "identities" :| []
   Opt_WarnMissingImportList                       -> "missing-import-lists" :| []
   Opt_WarnMissingExportList                       -> "missing-export-lists" :| []
   Opt_WarnMissingLocalSignatures                  -> "missing-local-signatures" :| []
-  Opt_WarnMissingMonadFailInstances               -> "missing-monadfail-instances" :| []
-  Opt_WarnSemigroup                               -> "semigroup" :| []
   Opt_WarnMissingSignatures                       -> "missing-signatures" :| []
   Opt_WarnMissingKindSignatures                   -> "missing-kind-signatures" :| []
   Opt_WarnMissingPolyKindSignatures               -> "missing-poly-kind-signatures" :| []
   Opt_WarnMissingExportedSignatures               -> "missing-exported-signatures" :| []
   Opt_WarnNameShadowing                           -> "name-shadowing" :| []
   Opt_WarnNonCanonicalMonadInstances              -> "noncanonical-monad-instances" :| []
-  Opt_WarnNonCanonicalMonadFailInstances          -> "noncanonical-monadfail-instances" :| []
   Opt_WarnNonCanonicalMonoidInstances             -> "noncanonical-monoid-instances" :| []
   Opt_WarnOrphans                                 -> "orphans" :| []
   Opt_WarnOverflowedLiterals                      -> "overflowed-literals" :| []
@@ -1025,16 +1012,13 @@ warnFlagNames wflag = case wflag of
   Opt_WarnPartialFields                           -> "partial-fields" :| []
   Opt_WarnPrepositiveQualifiedModule              -> "prepositive-qualified-module" :| []
   Opt_WarnUnusedPackages                          -> "unused-packages" :| []
-  Opt_WarnCompatUnqualifiedImports                -> "compat-unqualified-imports" :| []
   Opt_WarnInvalidHaddock                          -> "invalid-haddock" :| []
   Opt_WarnOperatorWhitespace                      -> "operator-whitespace" :| []
   Opt_WarnImplicitLift                            -> "implicit-lift" :| []
   Opt_WarnMissingExportedPatternSynonymSignatures -> "missing-exported-pattern-synonym-signatures" :| []
-  Opt_WarnForallIdentifier                        -> "forall-identifier" :| []
   Opt_WarnUnicodeBidirectionalFormatCharacters    -> "unicode-bidirectional-format-characters" :| []
   Opt_WarnGADTMonoLocalBinds                      -> "gadt-mono-local-binds" :| []
   Opt_WarnTypeEqualityOutOfScope                  -> "type-equality-out-of-scope" :| []
-  Opt_WarnLoopySuperclassSolve                    -> "loopy-superclass-solve" :| []
   Opt_WarnTypeEqualityRequiresOperators           -> "type-equality-requires-operators" :| []
   Opt_WarnMissingRoleAnnotations                  -> "missing-role-annotations" :| []
   Opt_WarnImplicitRhsQuantification               -> "implicit-rhs-quantification" :| []

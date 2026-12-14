@@ -2,7 +2,7 @@
 {-# LANGUAGE EmptyCase #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# OPTIONS_GHC -fno-warn-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 -- | n-ary sums (and sums of products)
 module Data.SOP.NS
   ( -- * Datatypes

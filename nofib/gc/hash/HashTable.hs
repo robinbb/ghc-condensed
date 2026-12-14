@@ -1,6 +1,6 @@
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -funbox-strict-fields -fno-warn-name-shadowing #-}
+{-# OPTIONS_GHC -funbox-strict-fields -Wno-name-shadowing #-}
 
 -----------------------------------------------------------------------------
 -- |

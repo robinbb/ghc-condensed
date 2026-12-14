@@ -1,6 +1,6 @@
 -- | Core options, i.e. the options used by tasty itself
 {-# LANGUAGE CPP, GeneralizedNewtypeDeriving #-}
-{-# OPTIONS_GHC -fno-warn-type-defaults #-} -- for (^)
+{-# OPTIONS_GHC -Wno-type-defaults #-} -- for (^)
 module Test.Tasty.Options.Core
   ( NumThreads(..)
   , Timeout(..)

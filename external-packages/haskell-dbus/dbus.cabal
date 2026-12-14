@@ -124,7 +124,7 @@ test-suite dbus_tests
   main-is: DBusTests.hs
   hs-source-dirs: tests
   default-language: Haskell2010
-  ghc-options: -W -Wall -fno-warn-orphans
+  ghc-options: -W -Wall -Wno-orphans
 
   build-depends:
       dbus

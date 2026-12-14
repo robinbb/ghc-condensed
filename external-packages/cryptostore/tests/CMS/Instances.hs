@@ -1,5 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -fno-warn-orphans -Wno-deprecations #-}
+{-# OPTIONS_GHC -Wno-orphans -Wno-deprecations #-}
 -- | Orphan instances.
 module CMS.Instances
     ( arbitraryPassword

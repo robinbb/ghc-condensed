@@ -1,6 +1,6 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 -- | A full tutorial for this module is available at:
 -- <https://github.com/snoyberg/conduit/blob/master/PROCESS.md>.
 --

@@ -1,7 +1,7 @@
 -- | Log filenames in current directory sorted by name.
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE ExtendedDefaultRules #-}
-{-# OPTIONS_GHC -fno-warn-type-defaults #-}
+{-# OPTIONS_GHC -Wno-type-defaults #-}
 module Main where
 
 import Data.Eq ((==))

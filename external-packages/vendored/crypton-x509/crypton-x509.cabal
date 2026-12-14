@@ -57,7 +57,7 @@ test-suite test-x509
     other-modules:    MLDSAKeys
     hs-source-dirs:   Tests
     default-language: Haskell2010
-    ghc-options:      -Wall -fno-warn-orphans -fno-warn-missing-signatures
+    ghc-options:      -Wall -Wno-orphans -Wno-missing-signatures
     build-depends:
         base >=3 && <5,
         bytestring,

@@ -186,7 +186,7 @@ library
       Data.Functor.Contravariant.Decide
       Data.Functor.Contravariant.Divise
 
-  ghc-options: -Wall -Wno-warnings-deprecations -Wno-trustworthy-safe
+  ghc-options: -Wall -Wno-deprecations -Wno-trustworthy-safe
 
   if impl(ghc >= 9.0)
     -- these flags may abort compilation with GHC-8.10

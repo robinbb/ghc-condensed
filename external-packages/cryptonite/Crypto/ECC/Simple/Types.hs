@@ -9,7 +9,7 @@
 -- References:
 --   <https://tools.ietf.org/html/rfc5915>
 --
-{-# OPTIONS_GHC -fno-warn-missing-signatures #-}
+{-# OPTIONS_GHC -Wno-missing-signatures #-}
 module Crypto.ECC.Simple.Types
     ( Curve(..)
     , Point(..)

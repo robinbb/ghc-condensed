@@ -1,6 +1,6 @@
 {-# LANGUAGE CPP               #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-} -- orphan Arbitrary instance is fine
+{-# OPTIONS_GHC -Wno-orphans #-} -- orphan Arbitrary instance is fine
 
 import Data.String (fromString)
 import Prelude  -- prelude-imports: no dump; list the names by hand

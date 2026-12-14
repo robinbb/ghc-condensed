@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-missing-signatures #-}
+{-# OPTIONS_GHC -Wno-missing-signatures #-}
 {-# LANGUAGE BangPatterns #-}
 --------------------------------------------------------------------------------
 --  $Id: URITest.hs,v 1.8 2005/07/19 22:01:27 gklyne Exp $

@@ -2,7 +2,7 @@
 
 {-# LANGUAGE ViewPatterns #-}
 
-{-# OPTIONS_GHC -fno-warn-missing-signatures #-}
+{-# OPTIONS_GHC -Wno-missing-signatures #-}
 module Tests.Properties.Substrings
     ( testSubstrings
     ) where

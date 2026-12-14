@@ -50,5 +50,5 @@ test-suite tests
                    , unordered-containers -any
                    , tasty -any
                    , tasty-hunit -any
-  ghc-options:       -Wall -fno-warn-missing-signatures
+  ghc-options:       -Wall -Wno-missing-signatures
   default-language:  Haskell2010

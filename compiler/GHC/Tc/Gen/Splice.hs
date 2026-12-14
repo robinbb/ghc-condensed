@@ -3,14 +3,14 @@
 {-# LANGUAGE MultiWayIf             #-}
 {-# LANGUAGE TypeFamilies           #-}
 
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 
 #if __GLASGOW_HASKELL__ < 914
 -- In GHC 9.14, GHC.Desugar will be removed from base in favour of
 -- ghc-internal's GHC.Internal.Desugar. However, because of bootstrapping
 -- concerns, we will only depend on ghc-internal when the boot compiler is
 -- certain to have it.
-{-# OPTIONS_GHC -Wno-warnings-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 #endif
 
 {-

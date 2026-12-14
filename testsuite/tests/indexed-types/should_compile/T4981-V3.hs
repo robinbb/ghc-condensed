@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
+{-# OPTIONS_GHC -Wno-redundant-constraints #-}
 {-# LANGUAGE CPP, TypeFamilies #-}
 
 module Class ( cleverNamedResolve , WithName(..), FL(..)) where

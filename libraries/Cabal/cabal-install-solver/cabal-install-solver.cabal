@@ -40,9 +40,6 @@ library
     -Wall -Wcompat -Wnoncanonical-monad-instances
     -Wtabs
 
-  if impl(ghc < 8.8)
-    ghc-options: -Wnoncanonical-monadfail-instances
-
   exposed-modules:
     Distribution.Client.Utils.Assertion
 

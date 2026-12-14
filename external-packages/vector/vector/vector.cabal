@@ -95,7 +95,7 @@ Flag Wall
 common flag-Wall
   Ghc-Options: -Wall
   if !flag(Wall)
-    Ghc-Options: -fno-warn-orphans
+    Ghc-Options: -Wno-orphans
     if impl(ghc >= 8.0) && impl(ghc < 8.1)
       Ghc-Options:   -Wno-redundant-constraints
 
@@ -175,7 +175,7 @@ Library
 -- rewrite rules
 common tests-common
   Default-Language: Haskell2010
-  Ghc-Options:      -fno-warn-missing-signatures
+  Ghc-Options:      -Wno-missing-signatures
   hs-source-dirs:   tests
   Build-Depends: base >= 4.5 && < 5
                , template-haskell

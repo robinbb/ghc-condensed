@@ -11,7 +11,7 @@
 -- >>> case Nothing of { Empty -> True; _ -> False }
 -- True
 --
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 module Optics.Empty
   ( AsEmpty(..)
   , pattern Empty

@@ -1,6 +1,6 @@
 {-# LANGUAGE OverloadedStrings    #-}
 {-# LANGUAGE TupleSections        #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 {- |
    Module      : Text.Pandoc.Lua.Marshaling.Format
    Copyright   : © 2022-2024 Albert Krewinkel

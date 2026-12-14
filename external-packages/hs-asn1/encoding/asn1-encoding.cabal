@@ -31,7 +31,7 @@ Library
                    , bytestring
                    , hourglass >= 0.2.6
                    , asn1-types >= 0.3.0 && < 0.4
-  ghc-options:       -Wall -fwarn-tabs
+  ghc-options:       -Wall -Wtabs
   Default-Language:  Haskell2010
 
 Test-Suite tests-asn1-encoding
@@ -46,7 +46,7 @@ Test-Suite tests-asn1-encoding
                    , asn1-types
                    , asn1-encoding
                    , hourglass
-  ghc-options:       -Wall -fno-warn-orphans -fno-warn-missing-signatures
+  ghc-options:       -Wall -Wno-orphans -Wno-missing-signatures
   Default-Language:  Haskell2010
 
 source-repository head

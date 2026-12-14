@@ -1,5 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS -fno-warn-type-defaults #-}
+{-# OPTIONS -Wno-type-defaults #-}
 
 -- | Html5 terms.
 

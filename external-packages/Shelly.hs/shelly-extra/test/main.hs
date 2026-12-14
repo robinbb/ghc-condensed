@@ -1,6 +1,6 @@
 {-# Language OverloadedStrings #-}
 {-# Language ExtendedDefaultRules #-}
-{-# OPTIONS_GHC -fno-warn-type-defaults #-}
+{-# OPTIONS_GHC -Wno-type-defaults #-}
 
 import Data.String (fromString)
 import Prelude  -- prelude-imports: no dump; list the names by hand

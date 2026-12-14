@@ -1,5 +1,5 @@
 {-# LANGUAGE PatternSynonyms #-}
--- turn on with -fwarn-missing-pattern-synonym-signatures
+-- turn on with -Wmissing-pattern-synonym-signatures
 
 module Foo where
 

@@ -1,5 +1,5 @@
 {-# LANGUAGE CPP, TypeFamilies #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 {- |
    Module      : Data.Graph.Inductive.Arbitrary
    Description : Arbitrary definition for fgl graphs

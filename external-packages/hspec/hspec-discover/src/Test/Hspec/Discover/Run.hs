@@ -1,5 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 -- | A preprocessor that finds and combines specs.
 --
 -- /NOTE:/ This module is not meant for public consumption.  For user
@@ -63,7 +63,7 @@ mkSpecModule :: FilePath -> Config -> Maybe [Spec] -> String
 mkSpecModule src conf nodes =
   ( "{-# LINE 1 " . shows src . " #-}\n"
   . showString "\n"
-  . showString "{-# OPTIONS_GHC -w -Wall -fno-warn-warnings-deprecations #-}\n"
+  . showString "{-# OPTIONS_GHC -w -Wall -Wno-deprecations #-}\n"
   . showString ("module " ++ moduleName src conf ++ " where\n")
   . importList nodes
   . showString "import Test.Hspec.Discover\n"

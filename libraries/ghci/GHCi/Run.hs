@@ -1,6 +1,6 @@
 {-# LANGUAGE GADTs, RecordWildCards, MagicHash, CPP,
     UnboxedTuples, UnliftedFFITypes #-}
-{-# OPTIONS_GHC -fno-warn-name-shadowing #-}
+{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 -- |
 -- Execute GHCi messages.

@@ -5,8 +5,8 @@
  - License: BSD-2-clause
  -}
 
-{-# OPTIONS_GHC -fno-warn-orphans #-}
-{-# OPTIONS_GHC -fno-warn-tabs #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
+{-# OPTIONS_GHC -Wno-tabs #-}
 {-# LANGUAGE CPP #-}
 
 module Utility.QuickCheck

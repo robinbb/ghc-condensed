@@ -20,7 +20,7 @@
 --
 -----------------------------------------------------------------------------
 
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 module Data.Generics.Instances () where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

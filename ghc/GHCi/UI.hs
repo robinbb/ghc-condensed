@@ -6,7 +6,7 @@
 {-# LANGUAGE ViewPatterns #-}
 {-# LANGUAGE TypeFamilies #-}
 
-{-# OPTIONS -fno-warn-name-shadowing #-}
+{-# OPTIONS -Wno-name-shadowing #-}
 -- This module does a lot of it
 
 -----------------------------------------------------------------------------

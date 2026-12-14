@@ -851,7 +851,7 @@ Library
     PatternGuards,
     ExistentialQuantification
 
-  ghc-options:         -Wall -fwarn-tabs -fno-warn-orphans
+  ghc-options:         -Wall -Wtabs -Wno-orphans
 
 Test-suite testsuite
   import: universal
@@ -878,5 +878,5 @@ Test-suite testsuite
                                Text.XmlHtml.TestCommon,
                                Text.XmlHtml.Tests
 
-  ghc-options: -Wall -fwarn-tabs -funbox-strict-fields -threaded
-               -fno-warn-unused-do-bind
+  ghc-options: -Wall -Wtabs -funbox-strict-fields -threaded
+               -Wno-unused-do-bind

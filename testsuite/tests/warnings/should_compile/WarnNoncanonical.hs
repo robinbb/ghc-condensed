@@ -12,7 +12,7 @@ import Prelude (Num((+)), undefined)
 
 import qualified Data.Semigroup as Semi
 
--- -fwarn-noncanonical-monoid-instances
+-- -Wnoncanonical-monoid-instances
 newtype S = S Int
 
 instance Semi.Semigroup S where

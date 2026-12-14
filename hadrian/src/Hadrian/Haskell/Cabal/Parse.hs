@@ -460,9 +460,12 @@ buildAutogenFiles context = do
           C.createDirectoryIfMissingVerbose C.silent True (C.getSymbolicPath (componentBuildDir lbi' clbi))
           C.writeBuiltinAutogenFiles C.silent pd lbi' clbi
           -- Cabal writes {-# LANGUAGE NoRebindableSyntax #-} into Paths_*.hs for
-          -- any GHC newer than 7.0.1; this compiler has no such extension.
+          -- any GHC newer than 7.0.1; this compiler has no such extension. It
+          -- also spells a warning pragma -fno-warn- in Paths_*.hs and
+          -- PackageInfo_*.hs, a spelling this compiler has no longer.
           let autogenDir = C.getSymbolicPath (autogenComponentModulesDir lbi' clbi)
-          pathsModules <- filter ("Paths_" `isPrefixOf`) <$> listDirectory autogenDir
+          pathsModules <- filter (\f -> any (`isPrefixOf` f) ["Paths_", "PackageInfo_"])
+                            <$> listDirectory autogenDir
           mapM_ (dropNoRebindableSyntax . ((autogenDir ++ "/") ++)) pathsModules
 
 -- The module's literals rebind to whatever is in scope: `import Prelude` has
@@ -473,12 +476,16 @@ buildAutogenFiles context = do
 -- the directory's last character with @List.last@: this base has no partial
 -- list functions, so the equation matches the directory and keeps the last
 -- character itself, as the in-tree Cabal's template does, and the
--- @Data.List@ import, used nowhere else in the module, goes with it.
+-- @Data.List@ import, used nowhere else in the module, goes with it. The
+-- @-fno-warn-missing-import-lists@ pragma of both templates is respelt
+-- @-Wno-@, since the @-fno-warn-@ spelling is gone (DELETED-WARNINGS.md).
 dropNoRebindableSyntax :: FilePath -> IO ()
 dropNoRebindableSyntax file = do
     src <- BS.readFile file
     let fix l | l == BS.pack "{-# LANGUAGE NoRebindableSyntax #-}"
                 = map BS.pack ["{-# LANGUAGE NoOverloadedStrings #-}", "{-# LANGUAGE NoOverloadedLists #-}"]
+              | l == BS.pack "{-# OPTIONS_GHC -fno-warn-missing-import-lists #-}"
+                = [BS.pack "{-# OPTIONS_GHC -Wno-missing-import-lists #-}"]
               | l == BS.pack "import qualified Data.List as List" = []
               | l == BS.pack "joinFileName dir fname" = [BS.pack "joinFileName dir@(c:cs) fname"]
               | l == BS.pack "  | isPathSeparator (List.last dir) = dir ++ fname"

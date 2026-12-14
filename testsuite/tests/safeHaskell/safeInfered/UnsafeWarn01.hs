@@ -1,6 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# OPTIONS_GHC -fwarn-safe #-}
-{-# OPTIONS_GHC -fwarn-unsafe #-}
+{-# OPTIONS_GHC -Wsafe #-}
+{-# OPTIONS_GHC -Wunsafe #-}
 
 -- | Trivial Unsafe Module
 module UnsafeWarn01 where

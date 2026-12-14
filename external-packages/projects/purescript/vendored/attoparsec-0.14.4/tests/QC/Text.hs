@@ -1,5 +1,5 @@
 {-# LANGUAGE BangPatterns, CPP, OverloadedStrings #-}
-{-# OPTIONS_GHC -fno-warn-warnings-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 module QC.Text (tests) where
 import Data.String (fromString)
 

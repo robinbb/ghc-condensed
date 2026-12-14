@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# OPTIONS_GHC -fwarn-unsafe -Werror #-}
+{-# OPTIONS_GHC -Wunsafe -Werror #-}
 module UnsafeInfered15 where
 
 import Data.String (String)

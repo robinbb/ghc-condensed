@@ -1,7 +1,7 @@
 {- Package version determination. -}
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -fno-warn-tabs #-}
+{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Build.Version where
 

@@ -30,7 +30,7 @@ Extra-Source-Files:
 
 Library
   Default-Language: Haskell2010
-  GHC-Options: -Wall -fno-warn-tabs -O2
+  GHC-Options: -Wall -Wno-tabs -O2
   Build-Depends: base (>= 4.6), base < 5
     , text (>= 0.11.0 && < 2.2)
     , async (>= 2.0 && < 2.3)

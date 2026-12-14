@@ -1,9 +1,9 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
 -- For PackageDescription and friends
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 -- For encodeCtrN/decodeCtrBodyN/etc
-{-# OPTIONS_GHC -fno-warn-missing-signatures #-}
+{-# OPTIONS_GHC -Wno-missing-signatures #-}
 module Macro.CBOR (serialise, deserialise, deserialiseNull) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

@@ -1,6 +1,6 @@
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE UndecidableSuperClasses #-}
-{-# OPTIONS_GHC -fno-warn-orphans -fno-warn-deprecations #-}
+{-# OPTIONS_GHC -Wno-orphans -Wno-deprecations #-}
 -- | Constraints for indexed datatypes.
 --
 -- This module contains code that helps to specify that all

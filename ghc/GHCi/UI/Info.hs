@@ -1,7 +1,7 @@
 {-# LANGUAGE OverloadedStrings   #-}
 {-# LANGUAGE ViewPatterns        #-}
 
-{-# OPTIONS -fno-warn-name-shadowing #-}
+{-# OPTIONS -Wno-name-shadowing #-}
 
 -- | Get information on modules, expressions, and identifiers
 module GHCi.UI.Info

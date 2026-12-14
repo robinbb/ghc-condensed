@@ -12,7 +12,7 @@
 #endif
 
 -- For Data.Aeson.Types.camelTo
-{-# OPTIONS_GHC -fno-warn-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 
 
 module UnitTests

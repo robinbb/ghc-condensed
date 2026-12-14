@@ -23,7 +23,7 @@ library
                      , monad-control
                      , deepseq
                      , transformers-base
-  ghc-options:         -Wall -fno-warn-orphans
+  ghc-options:         -Wall -Wno-orphans
 
 test-suite test
     hs-source-dirs: src, test

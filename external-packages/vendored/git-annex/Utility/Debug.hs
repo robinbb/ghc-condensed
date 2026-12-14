@@ -6,7 +6,7 @@
  -}
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -fno-warn-tabs -w #-}
+{-# OPTIONS_GHC -Wno-tabs -w #-}
 
 module Utility.Debug (
 	DebugSource(..),

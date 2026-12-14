@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fwarn-redundant-constraints #-}
+{-# OPTIONS_GHC -Wredundant-constraints #-}
 module T10770b where
 
 import Data.Maybe (Maybe)

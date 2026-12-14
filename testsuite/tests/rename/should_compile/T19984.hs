@@ -8,7 +8,7 @@ import Data.Int (Int)
 data D a = (:-) a a
 
 -- promoted datacons missing promotion tick
--- (should give warnings with -fwarn-unticked-promoted-constructors)
+-- (should give warnings with -Wunticked-promoted-constructors)
 type A1 = Int : '[]
 type B1 = [Int, Bool]
 type C1 = (:) Int '[]

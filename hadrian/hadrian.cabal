@@ -175,7 +175,7 @@ executable hadrian
     ghc-options:       -Wall
                        -Wincomplete-record-updates
                        -Wredundant-constraints
-                       -fno-warn-name-shadowing
+                       -Wno-name-shadowing
                        -rtsopts
                        -fno-ignore-asserts
 

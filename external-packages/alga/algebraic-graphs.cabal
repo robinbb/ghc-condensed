@@ -89,7 +89,7 @@ common common-settings
     ghc-options:        -Wall
                         -Wcompat
                         -Wredundant-constraints
-                        -fno-warn-name-shadowing
+                        -Wno-name-shadowing
                         -fspec-constr
 
 library

@@ -148,9 +148,9 @@ Test-Suite shelly-testsuite
     -threaded
     -Wall
     -Wcompat
-    -fwarn-tabs
+    -Wtabs
     -funbox-strict-fields
-    -fno-warn-type-defaults
+    -Wno-type-defaults
 
   default-language: Haskell2010
   default-extensions:

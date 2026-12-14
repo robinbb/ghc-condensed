@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -w -fno-warn-redundant-constraints #-}
+{-# OPTIONS_GHC -w -Wno-redundant-constraints #-}
 {-# LANGUAGE FunctionalDependencies,
              UndecidableInstances #-}
 

@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wno-warnings-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-|
 Module      : HsLua.Core.UnsafeTests

@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 module Test.Hspec.Core.Extension.Config.Type (
   Option(..)
 , Config(..)

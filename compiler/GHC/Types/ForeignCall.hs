@@ -12,7 +12,7 @@ Orphan 'Binary' and 'Outputable' instances for the following types:
 To be resolved at a later time, see TODO at the end of this module.
 
 -}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 
 {-
 (c) The GRASP/AQUA Project, Glasgow University, 1992-1998

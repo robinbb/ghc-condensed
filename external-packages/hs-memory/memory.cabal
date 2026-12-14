@@ -96,7 +96,7 @@ Library
   Build-depends:   basement >= 0.0.7
   exposed-modules: Data.ByteArray.Sized
 
-  ghc-options:       -Wall -fwarn-tabs
+  ghc-options:       -Wall -Wtabs
   default-language:  Haskell2010
 
 Test-Suite test-memory
@@ -114,7 +114,7 @@ Test-Suite test-memory
                    , memory
                    , basement >= 0.0.7
                    , foundation
-  ghc-options:       -Wall -fno-warn-orphans -fno-warn-missing-signatures -threaded
+  ghc-options:       -Wall -Wno-orphans -Wno-missing-signatures -threaded
   default-language:  Haskell2010
   CPP-options:     -DWITH_BASEMENT_SUPPORT
 

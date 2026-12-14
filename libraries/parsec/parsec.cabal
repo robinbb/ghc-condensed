@@ -98,9 +98,6 @@ library
   ghc-options:
     -Wcompat -Wnoncanonical-monad-instances -Wno-trustworthy-safe
 
-  if impl(ghc <8.8)
-    ghc-options: -Wnoncanonical-monadfail-instances
-
 -- these flags may abort compilation with GHC-8.10
 -- https://gitlab.haskell.org/ghc/ghc/-/merge_requests/3295
 -- https://gitlab.haskell.org/ghc/ghc/-/issues/22728
@@ -136,7 +133,6 @@ test-suite parsec-tests
   if impl(ghc >=8.0)
     ghc-options:
       -Wcompat -Wnoncanonical-monad-instances
-      -Wnoncanonical-monadfail-instances
 
   else
     build-depends: semigroups

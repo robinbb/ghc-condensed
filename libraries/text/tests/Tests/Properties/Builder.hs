@@ -1,7 +1,7 @@
 -- | Test @Builder@
 
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -fno-warn-missing-signatures #-}
+{-# OPTIONS_GHC -Wno-missing-signatures #-}
 module Tests.Properties.Builder
     ( testBuilder
     ) where

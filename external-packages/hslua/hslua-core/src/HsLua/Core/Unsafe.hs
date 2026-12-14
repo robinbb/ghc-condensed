@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wno-warnings-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 {-|
 Module      : HsLua.Core.Unsafe
 Copyright   : © 2019-2026 Albert Krewinkel

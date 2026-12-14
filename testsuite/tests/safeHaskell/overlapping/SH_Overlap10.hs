@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# OPTIONS_GHC -fwarn-unsafe #-}
+{-# OPTIONS_GHC -Wunsafe #-}
 
 -- | Same as `SH_Overlap6`, but now we are inferring safety. Safe since
 -- overlapped instance declares itself overlappable.

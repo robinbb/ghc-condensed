@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 
 -- | This module re-exports the 'Extension' type along with an orphan 'Binary'
 -- instance for it.

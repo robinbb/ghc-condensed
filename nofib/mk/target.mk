@@ -67,7 +67,7 @@ runtests ::
 			-i $(STDIN) \
 	  		$(addprefix -o1 ,$(wildcard $(NOFIB_PROG).$(mode)stdout*)) \
 	  		$(addprefix -o2 ,$(wildcard $(NOFIB_PROG).$(mode)stderr*)) \
-			-- --interactive -v0 -Wnot \
+			-- --interactive -v0 -w \
 			$(GHCI_HC_OPTS) Main
 	@$(RM) $(STDIN)
 else

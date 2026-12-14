@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-tabs #-}
+{-# OPTIONS_GHC -Wno-tabs #-}
 
 {- cabal setup file -}
 

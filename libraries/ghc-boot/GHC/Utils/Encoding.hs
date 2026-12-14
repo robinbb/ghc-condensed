@@ -1,6 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE BangPatterns, MagicHash, UnboxedTuples, MultiWayIf #-}
-{-# OPTIONS_GHC -O2 -fno-warn-name-shadowing #-}
+{-# OPTIONS_GHC -O2 -Wno-name-shadowing #-}
 -- We always optimise this, otherwise performance of a non-optimised
 -- compiler is severely affected. This module used to live in the `ghc`
 -- package but has been moved to `ghc-boot` because the definition

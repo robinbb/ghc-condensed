@@ -6,7 +6,7 @@
 -- extracts 'each' element of a (potentially monomorphic) container.
 --
 {-# LANGUAGE UndecidableInstances #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 module Optics.Each
   (
   -- * Each

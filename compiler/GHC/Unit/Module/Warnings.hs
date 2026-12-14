@@ -2,7 +2,7 @@
 {-# LANGUAGE TypeFamilies #-}
 
 -- Eq instances for WarningTxt, InWarningCategory
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 
 -- | Warnings for a module
 module GHC.Unit.Module.Warnings

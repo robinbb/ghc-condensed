@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
+{-# OPTIONS_GHC -Wno-redundant-constraints #-}
 
 -- This test has a deep nest of join points, which led to
 -- an exponential blow-up in GHC.Core.Opt.SpecConstr

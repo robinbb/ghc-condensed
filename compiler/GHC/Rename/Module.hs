@@ -990,7 +990,7 @@ See related Note [Wildcards in visible kind application] in GHC.Tc.Gen.HsType
 
 Note [Unused type variables in family instances]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-When the flag -fwarn-unused-type-patterns is on, the compiler reports
+When the flag -Wunused-type-patterns is on, the compiler reports
 warnings about unused type variables in type-family instances. A
 tpye variable is considered used (i.e. cannot be turned into a wildcard)
 when

@@ -1,5 +1,5 @@
 {-# LANGUAGE GADTs, TypeOperators, TypeFamilies #-}
-{-# OPTIONS_GHC -fwarn-unticked-promoted-constructors #-}
+{-# OPTIONS_GHC -Wunticked-promoted-constructors #-}
 
 module RaeBlogPost where
 

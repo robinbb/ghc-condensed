@@ -114,7 +114,7 @@ Library
                  Network.HTTP.MD5Aux,
                  Network.HTTP.Utils,
                  Paths_HTTP
-  GHC-options: -fwarn-missing-signatures -Wall
+  GHC-options: -Wmissing-signatures -Wall
 
   -- note the test harness constraints should be kept in sync with these
   -- where dependencies are shared

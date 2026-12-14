@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 module Test.Hspec.Contrib.HUnitSpec (spec) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

@@ -9,7 +9,7 @@
 
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 
 module Math.NumberTheory.TestUtils
   ( module Test.SmallCheck.Series

@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fwarn-missing-import-lists #-}
+{-# OPTIONS_GHC -Wmissing-import-lists #-}
 
 -- Test #1789
 module T1789 where

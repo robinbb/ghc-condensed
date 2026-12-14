@@ -1,4 +1,4 @@
-{-# OPTIONS -fno-warn-redundant-constraints #-}
+{-# OPTIONS -Wno-redundant-constraints #-}
 
 -- !!! canonical weird example for "deriving"
 module ShouldSucceed where

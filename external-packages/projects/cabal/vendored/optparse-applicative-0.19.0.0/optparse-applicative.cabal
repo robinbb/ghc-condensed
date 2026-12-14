@@ -90,7 +90,6 @@ library
   if impl(ghc >= 8.0)
     ghc-options:  -Wno-redundant-constraints -Wcompat -Wnoncanonical-monad-instances
     if impl(ghc < 8.8)
-      ghc-options: -Wnoncanonical-monadfail-instances
 
   exposed-modules:     Options.Applicative
                      , Options.Applicative.Arrows

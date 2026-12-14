@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-deprecated-flags #-}
+{-# OPTIONS_GHC -Wno-deprecated-flags #-}
 
 module PList2 where
 import Data.List (reverse, (++))

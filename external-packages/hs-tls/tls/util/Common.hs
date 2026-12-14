@@ -1,6 +1,6 @@
 {-# LANGUAGE CPP #-}
 -- Disable this warning so we can still test deprecated functionality.
-{-# OPTIONS_GHC -fno-warn-warnings-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 
 module Common (
     printDHParams,

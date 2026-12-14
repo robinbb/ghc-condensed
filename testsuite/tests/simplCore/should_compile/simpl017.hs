@@ -1,4 +1,4 @@
-{-# OPTIONS -fno-warn-deprecated-flags -XEmptyDataDecls -XGADTs -XLiberalTypeSynonyms #-}
+{-# OPTIONS -Wno-deprecated-flags -XEmptyDataDecls -XGADTs -XLiberalTypeSynonyms #-}
 
 -- See #1627.  The point is that we should get nice
 --                  compact code for Foo

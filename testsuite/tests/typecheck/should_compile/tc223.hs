@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 {-# LANGUAGE FunctionalDependencies #-}
 module Foo where
 

@@ -1,4 +1,4 @@
-{-# OPTIONS -fwarn-tabs #-}
+{-# OPTIONS -Wtabs #-}
 module T12610 where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

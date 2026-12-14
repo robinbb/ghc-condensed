@@ -218,7 +218,7 @@ A ``WARNING`` pragma (but not a ``DEPRECATED`` pragma) may optionally specify a
 the warning.  The examples above do not specify a category, so the default
 category ``deprecations`` applies, and they can be suppressed with the flag
 :ghc-flag:`-Wno-deprecations <-Wdeprecations>` (and its synonym
-:ghc-flag:`-Wno-warnings-deprecations <-Wwarnings-deprecations>`).
+:ghc-flag:`-Wno-deprecations <-Wdeprecations>`).
 
 If a category is specified, the warning can instead be suppressed with the flag
 ``-Wno-x-⟨category⟩``, for example warnings from the following pragma can be

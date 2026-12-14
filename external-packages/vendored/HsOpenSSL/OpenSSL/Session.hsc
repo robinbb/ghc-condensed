@@ -6,7 +6,7 @@
 {-# LANGUAGE ForeignFunctionInterface    #-}
 {-# LANGUAGE CApiFFI                     #-}
 {-# LANGUAGE NamedFieldPuns              #-}
-{-# OPTIONS_GHC -fno-warn-name-shadowing #-}
+{-# OPTIONS_GHC -Wno-name-shadowing #-}
 -- | Functions for handling SSL connections. These functions use GHC specific
 --   calls to cooperative the with the scheduler so that 'blocking' functions
 --   only actually block the Haskell thread, not a whole OS thread.

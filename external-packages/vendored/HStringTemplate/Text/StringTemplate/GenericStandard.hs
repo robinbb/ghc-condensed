@@ -1,5 +1,5 @@
 {-# LANGUAGE UndecidableInstances #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 --------------------------------------------------------------------
 -- | Generic Instance for ToSElem using standard Data.Generic libraries.
 --------------------------------------------------------------------}

@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wall -fwarn-tabs #-}
+{-# OPTIONS_GHC -Wall -Wtabs #-}
 {-# LANGUAGE CPP #-}
 ----------------------------------------------------------------
 --                                                    2021.10.17

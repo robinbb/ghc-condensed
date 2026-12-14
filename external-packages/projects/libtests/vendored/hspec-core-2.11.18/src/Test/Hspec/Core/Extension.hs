@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 -- | Stability: unstable
 -- @since 2.11.10
 module Test.Hspec.Core.Extension {-# WARNING "This API is experimental." #-} (

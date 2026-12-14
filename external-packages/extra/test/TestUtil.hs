@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-orphans #-} -- OK because a test module
+{-# OPTIONS_GHC -Wno-orphans #-} -- OK because a test module
 
 module TestUtil
     (runTests

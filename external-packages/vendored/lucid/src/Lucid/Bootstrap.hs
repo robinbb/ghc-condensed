@@ -1,4 +1,4 @@
-{-# OPTIONS -fno-warn-type-defaults #-}
+{-# OPTIONS -Wno-type-defaults #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE ExtendedDefaultRules #-}
 

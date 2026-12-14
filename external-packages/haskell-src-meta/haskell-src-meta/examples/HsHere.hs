@@ -1,5 +1,5 @@
 -- TODO: knock out these warnings
-{-# OPTIONS_GHC -fno-warn-name-shadowing #-}
+{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 {-# LANGUAGE CPP                #-}
 {-# LANGUAGE PatternGuards      #-}

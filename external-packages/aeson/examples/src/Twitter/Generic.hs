@@ -1,6 +1,6 @@
 -- Use GHC generics to automatically generate good instances.
 
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 
 module Twitter.Generic
     (

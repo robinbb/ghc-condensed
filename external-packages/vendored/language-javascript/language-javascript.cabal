@@ -59,13 +59,13 @@ Library
                        Language.JavaScript.Parser.ParseError
                        Language.JavaScript.Parser.ParserMonad
                        Language.JavaScript.Parser.Token
-  ghc-options:         -Wall -fwarn-tabs
+  ghc-options:         -Wall -Wtabs
 
 Test-Suite testsuite
   Type: exitcode-stdio-1.0
   Main-is: testsuite.hs
   hs-source-dirs: test
-  ghc-options:   -Wall -fwarn-tabs
+  ghc-options:   -Wall -Wtabs
   build-depends: base, Cabal >= 1.9.2
                  , QuickCheck >= 2
                  , hspec

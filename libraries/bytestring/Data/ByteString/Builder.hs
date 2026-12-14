@@ -1,6 +1,6 @@
 {-# LANGUAGE Trustworthy #-}
 
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
   --instance Show Builder, instance IsString Builder
 
 {- | Copyright   : (c) 2010 Jasper Van der Jeugt

@@ -1,6 +1,6 @@
 {- ORMOLU_DISABLE -}
 -- Options passed to GHC
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 
 --------------------------------------------------------------------------------
 

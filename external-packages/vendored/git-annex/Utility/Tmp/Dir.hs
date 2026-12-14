@@ -6,7 +6,7 @@
  -}
 
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -fno-warn-tabs #-}
+{-# OPTIONS_GHC -Wno-tabs #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module Utility.Tmp.Dir (

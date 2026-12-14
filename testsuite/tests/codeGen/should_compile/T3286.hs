@@ -1,4 +1,4 @@
-{-# OPTIONS -fno-warn-redundant-constraints #-}
+{-# OPTIONS -Wno-redundant-constraints #-}
 
 module T3286 (train) where
 

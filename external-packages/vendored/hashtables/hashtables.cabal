@@ -218,10 +218,10 @@ Library
      ghc-prof-options: -auto-all
 
   if impl(ghc >= 6.12.0)
-    ghc-options: -Wall -fwarn-tabs -funbox-strict-fields
-                 -fno-warn-unused-do-bind
+    ghc-options: -Wall -Wtabs -funbox-strict-fields
+                 -Wno-unused-do-bind
   else
-    ghc-options: -Wall -fwarn-tabs -funbox-strict-fields
+    ghc-options: -Wall -Wtabs -funbox-strict-fields
 
 test-suite testsuite
   Default-Language: Haskell2010
@@ -286,10 +286,10 @@ test-suite testsuite
     ghc-options: -rtsopts
 
   if impl(ghc >= 6.12.0)
-    ghc-options: -Wall -fwarn-tabs -funbox-strict-fields
-                 -fno-warn-unused-do-bind
+    ghc-options: -Wall -Wtabs -funbox-strict-fields
+                 -Wno-unused-do-bind
   else
-    ghc-options: -Wall -fwarn-tabs -funbox-strict-fields
+    ghc-options: -Wall -Wtabs -funbox-strict-fields
 
   if !arch(wasm32)
     ghc-options: -threaded

@@ -38,7 +38,7 @@ Library
 
   GHC-options:
     -Wall
-    -fno-warn-name-shadowing
+    -Wno-name-shadowing
 
   if impl(GHC >= 8.0)
     GHC-options:

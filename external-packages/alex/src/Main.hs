@@ -394,7 +394,7 @@ optsToInject target _ = concat
 --
 optNoWarnings :: [String]
 optNoWarnings =
-  map (("{-# OPTIONS_GHC -fno-warn-" ++) . (++ " #-}"))
+  map (("{-# OPTIONS_GHC -Wno-" ++) . (++ " #-}")) -- -fno-warn- is gone here
     [ "missing-signatures"
     , "tabs"
     -- not unused-binds: an unused top-level binding is an error with no

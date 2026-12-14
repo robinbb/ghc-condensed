@@ -139,8 +139,12 @@ dropRemovedPragmas file = do
 -- alex 3.5 leaves the same ones unused in every lexer of this tree; happy's
 -- depend on the grammar and are listed per generated file. Both are filled
 -- from what the build reports; a changed grammar or generator version shows
--- up the same way. happy's template also binds @happy_list_to_list@ under
--- @happyResume@ for its @DEBUG_TRACE@ output alone, and an unused local
+-- up the same way. alex also writes an OPTIONS_GHC pragma per warning its
+-- code raises under -Wall: the two naming flags this compiler no longer has
+-- go, and the other two are respelt @-Wno-@, since the @-fno-warn-@
+-- spelling is gone (DELETED-WARNINGS.md). happy's template also binds
+-- @happy_list_to_list@ under @happyResume@ for its @DEBUG_TRACE@ output
+-- alone, and an unused local
 -- binding is an error here too, so that binding goes under the template's
 -- own @HAPPY_DEBUG@ conditional in every parser.
 dropUnusedTemplateImports :: Builder -> FilePath -> Action ()
@@ -160,6 +164,10 @@ dropUnusedTemplateImports builder file = do
       [ ( Alex, ""
         , [ ("{-# OPTIONS_GHC -fno-warn-unused-imports #-}", "") -- the flag is gone
           , ("{-# OPTIONS_GHC -fno-warn-unused-binds #-}", "") -- the flag is gone
+          , ( "{-# OPTIONS_GHC -fno-warn-missing-signatures #-}"
+            , "{-# OPTIONS_GHC -Wno-missing-signatures #-}" ) -- the spelling is gone
+          , ( "{-# OPTIONS_GHC -fno-warn-tabs #-}"
+            , "{-# OPTIONS_GHC -Wno-tabs #-}" )
           , ("import qualified Data.Char", "")
           , ( "import GHC.Exts (Addr#,Int#,Int(I#),(*#),(+#),(-#),(==#),(>=#),indexCharOffAddr#,indexInt16OffAddr#,indexInt32OffAddr#,int2Word#,narrow16Int#,narrow32Int#,negateInt#,or#,ord#,uncheckedShiftL#,word2Int#)"
             , "import GHC.Exts (Addr#,Int#,Int(I#),(+#),(==#),(>=#),indexInt16OffAddr#,indexInt32OffAddr#)" ) ] )

@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-orphans #-} -- In the test suite, so OK
+{-# OPTIONS_GHC -Wno-orphans #-} -- In the test suite, so OK
 
 module Main(main) where
 

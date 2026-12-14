@@ -240,7 +240,7 @@ library
   if impl(ghc < 9.4)
     build-depends: data-array-byte >= 0.1 && < 0.2
 
-  ghc-options: -Wall -fwarn-tabs -funbox-strict-fields -O2
+  ghc-options: -Wall -Wtabs -funbox-strict-fields -O2
   if flag(developer)
     ghc-options: -fno-ignore-asserts
     cpp-options: -DASSERTS

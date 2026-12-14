@@ -1,5 +1,5 @@
 
-{-# OPTIONS_GHC -fwarn-type-defaults #-}
+{-# OPTIONS_GHC -Wtype-defaults #-}
 
 module B (b, b_unused_bind, b_missing_sig) where
 

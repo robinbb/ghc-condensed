@@ -1,5 +1,5 @@
 {-# LANGUAGE TypeOperators, ConstraintKinds, TypeFamilies, NoMonoLocalBinds #-}
-{-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
+{-# OPTIONS_GHC -Wno-redundant-constraints #-}
 
 module T10134 where
 

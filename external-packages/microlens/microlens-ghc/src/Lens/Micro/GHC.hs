@@ -7,7 +7,7 @@
 #define MIN_VERSION_base(x,y,z) 1
 #endif
 
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 
 
 {- |

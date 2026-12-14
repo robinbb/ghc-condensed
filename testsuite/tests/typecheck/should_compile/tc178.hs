@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
+{-# OPTIONS_GHC -Wno-redundant-constraints #-}
 
 -- This one tickled the kind-check in GHC.Tc.Utils.TcType.matchTys,
 -- which should use sub-kinding

@@ -1,6 +1,6 @@
 {-# LANGUAGE Safe #-}
 
-{-# OPTIONS -fno-warn-orphans #-}
+{-# OPTIONS -Wno-orphans #-}
 
 module Data.Time.Format.ISO8601 (
     -- * Format

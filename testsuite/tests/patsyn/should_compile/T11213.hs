@@ -1,5 +1,5 @@
 {-# LANGUAGE PatternSynonyms, GADTs #-}
-{-# OPTIONS_GHC -fwarn-missing-pattern-synonym-signatures #-}
+{-# OPTIONS_GHC -Wmissing-pattern-synonym-signatures #-}
 
 {-
 Test the printing of pattern synonym types (pprPatSynType)

@@ -116,7 +116,6 @@ Library
 
   if impl(ghc >= 8.8)
   else
-    ghc-options: -Wnoncanonical-monadfail-instances
 
   if impl(ghc >= 8.2)
     ghc-options: -Wcpp-undef
@@ -155,4 +154,3 @@ Test-suite unit-tests
 
   if impl(ghc >= 8.8)
   else
-    ghc-options: -Wnoncanonical-monadfail-instances

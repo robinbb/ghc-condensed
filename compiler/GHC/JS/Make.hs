@@ -1,7 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PatternSynonyms   #-}
 
-{-# OPTIONS_GHC -fno-warn-orphans #-} -- only for Num, Fractional on JStgExpr
+{-# OPTIONS_GHC -Wno-orphans #-} -- only for Num, Fractional on JStgExpr
 
 -----------------------------------------------------------------------------
 -- |

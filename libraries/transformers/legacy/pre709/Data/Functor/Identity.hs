@@ -13,7 +13,7 @@
 #endif
 #if MIN_VERSION_base(4,7,0)
 -- We need to implement bitSize for the Bits instance, but it's deprecated.
-{-# OPTIONS_GHC -fno-warn-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 #endif
 -----------------------------------------------------------------------------
 -- |

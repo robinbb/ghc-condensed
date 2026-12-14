@@ -4,7 +4,7 @@
 -- Type - public interface
 
 {-# LANGUAGE PatternSynonyms, ViewPatterns, MultiWayIf #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 
 -- | Simple contructors and simple views for types and coercions
 --   In particular, no use of substitution

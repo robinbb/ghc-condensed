@@ -1,5 +1,5 @@
 
-{-# OPTIONS -fwarn-tabs #-}
+{-# OPTIONS -Wtabs #-}
 
 -- Check we get a warning for a single tab
 

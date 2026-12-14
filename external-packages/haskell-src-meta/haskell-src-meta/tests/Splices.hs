@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-type-defaults #-}
+{-# OPTIONS_GHC -Wno-type-defaults #-}
 {-# LANGUAGE CPP                   #-}
 #if __GLASGOW_HASKELL__ >= 904
 {-# LANGUAGE TypeOperators         #-}

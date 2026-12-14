@@ -1,5 +1,5 @@
 
-{-# OPTIONS_GHC -fwarn-missing-signatures #-}
+{-# OPTIONS_GHC -Wmissing-signatures #-}
 
 module Main (main, c_type_default, c_unused_bind) where
 

@@ -1,5 +1,5 @@
 {-# LANGUAGE AllowAmbiguousTypes, TypeOperators, TypeFamilies #-}
-{-# OPTIONS_GHC -fplugin DefaultLifted -fwarn-type-defaults #-}
+{-# OPTIONS_GHC -fplugin DefaultLifted -Wtype-defaults #-}
 
 -- Tests defaulting plugins
 module Main where

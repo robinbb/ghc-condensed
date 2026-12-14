@@ -1,5 +1,5 @@
 {-# LANGUAGE TemplateHaskell, CPP #-}
-{-# OPTIONS_GHC -fno-warn-missing-signatures #-}
+{-# OPTIONS_GHC -Wno-missing-signatures #-}
 -- | We can't warn about missing sigs as we have a group of decls in
 -- quasi-quotes that we're going to put in a class instance
 

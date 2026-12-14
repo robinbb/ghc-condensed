@@ -1,6 +1,6 @@
 {-# LANGUAGE BangPatterns, GADTs, OverloadedStrings,
     RecordWildCards, TypeFamilies #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 -- |
 -- Module      :  Data.Attoparsec.Text.Internal
 -- Copyright   :  Bryan O'Sullivan 2007-2015

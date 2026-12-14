@@ -4,7 +4,7 @@
 --   <http://www.opengroup.org/onlinepubs/9699919799/functions/clock_getres.html#>
 
 {-# LANGUAGE CApiFFI #-}
-{-# OPTIONS_GHC -fno-warn-type-defaults #-}
+{-# OPTIONS_GHC -Wno-type-defaults #-}
 -- To allow importing Data.Int and Data.Word indiscriminately on all platforms,
 -- since we can't systematically predict what typedef's expand to.
 

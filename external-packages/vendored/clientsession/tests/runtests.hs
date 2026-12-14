@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 import Control.Monad ((>>), (>>=))
 import Prelude (fromInteger)
 import Data.List (replicate, (++))

@@ -1,6 +1,6 @@
 {-# LANGUAGE PatternSynonyms     #-}
 
-{-# OPTIONS_GHC -fno-warn-orphans            #-} -- because of the Arbitrary instances
+{-# OPTIONS_GHC -Wno-orphans            #-} -- because of the Arbitrary instances
  -- https://github.com/nick8325/quickcheck/issues/344
 
 -- | Tests for the 'Data.HashSet' module.  We test functions by

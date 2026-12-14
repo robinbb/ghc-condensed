@@ -12,7 +12,7 @@ Extra-Source-Files: CHANGELOG
 Synopsis: BitTorrent file parser and generater
 
 Library
-  GHC-Options: -Wall -fno-warn-tabs
+  GHC-Options: -Wall -Wno-tabs
   Hs-Source-Dirs: src
   Default-Language: Haskell2010
   Exposed-Modules:

@@ -12,7 +12,7 @@ description:
 Executable TestPathsModule
     main-is: Main.hs
     if impl(ghc >= 8.10.0)
-        ghc-options: -Werror -fwarn-prepositive-qualified-module
+        ghc-options: -Werror -Wprepositive-qualified-module
     other-modules:
         PackageInfo_PathsModule
         Paths_PathsModule

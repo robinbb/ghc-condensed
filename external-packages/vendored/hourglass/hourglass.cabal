@@ -42,7 +42,7 @@ Library
                    , Data.Hourglass.Utils
   Build-depends:     base >= 4 && < 5
                    , deepseq
-  ghc-options:       -Wall -fwarn-tabs
+  ghc-options:       -Wall -Wtabs
   Default-Language:  Haskell2010
   if os(windows)
      cpp-options:    -DWINDOWS
@@ -66,7 +66,7 @@ Test-Suite test-hourglass
                    -- to test against some other reference
                    , time < 1.10
                    , old-locale
-  ghc-options:       -Wall -fno-warn-orphans -fno-warn-missing-signatures
+  ghc-options:       -Wall -Wno-orphans -Wno-missing-signatures
   Default-Language:  Haskell2010
   if os(windows)
      cpp-options:    -DWINDOWS

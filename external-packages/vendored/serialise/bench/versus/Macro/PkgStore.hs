@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-orphans -fsimpl-tick-factor=500 #-}
+{-# OPTIONS_GHC -Wno-orphans -fsimpl-tick-factor=500 #-}
 module Macro.PkgStore where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

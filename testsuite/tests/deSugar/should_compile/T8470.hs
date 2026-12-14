@@ -1,5 +1,5 @@
 {-# LANGUAGE TypeFamilies #-}
-{-# OPTIONS_GHC -fwarn-unused-do-bind #-}
+{-# OPTIONS_GHC -Wunused-do-bind #-}
 module T8470 where
 
 import Control.Monad ((>>))

@@ -71,7 +71,7 @@ library
     MagicHash,
     BangPatterns
 
-  ghc-options: -Wall -O2 -fwarn-tabs -ferror-spans
+  ghc-options: -Wall -O2 -Wtabs -ferror-spans
 
   if flag(debug)
     cpp-options: -DASSERTS

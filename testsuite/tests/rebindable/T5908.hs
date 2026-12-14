@@ -1,5 +1,5 @@
-{-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
-{-# OPTIONS_GHC -fno-warn-name-shadowing #-}
+{-# OPTIONS_GHC -Wno-redundant-constraints #-}
+{-# OPTIONS_GHC -Wno-name-shadowing #-}
 {-# LANGUAGE GADTs
  #-}
 module T5908

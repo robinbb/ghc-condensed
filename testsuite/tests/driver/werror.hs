@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wall -fwarn-tabs -Werror #-}
+{-# OPTIONS_GHC -Wall -Wtabs -Werror #-}
 
 -- check that all warnings are emitted before failing due to -Werror (#1666)
 

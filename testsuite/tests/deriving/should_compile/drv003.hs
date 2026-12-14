@@ -1,4 +1,4 @@
-{-# OPTIONS -fno-warn-redundant-constraints #-}
+{-# OPTIONS -Wno-redundant-constraints #-}
 
 -- !!! This is the example given in GHC.Tc.Deriv
 --

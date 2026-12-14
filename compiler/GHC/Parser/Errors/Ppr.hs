@@ -3,7 +3,7 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE OverloadedStrings #-}
 
-{-# OPTIONS_GHC -fno-warn-orphans #-} -- instance Diagnostic PsMessage
+{-# OPTIONS_GHC -Wno-orphans #-} -- instance Diagnostic PsMessage
 
 module GHC.Parser.Errors.Ppr where
 

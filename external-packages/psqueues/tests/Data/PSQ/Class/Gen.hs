@@ -1,7 +1,7 @@
 -- | Higher-quality random generator for PSQ structures which generates a PSQ
 -- from a series of actions
 {-# LANGUAGE TypeFamilies        #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 module Data.PSQ.Class.Gen
     ( arbitraryPSQ
     ) where

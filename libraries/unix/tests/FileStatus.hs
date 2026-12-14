@@ -1,7 +1,7 @@
 
 -- GHC trac #2969
 
-{-# OPTIONS_GHC -fno-warn-missing-signatures #-}
+{-# OPTIONS_GHC -Wno-missing-signatures #-}
 
 module FileStatus (main) where
 

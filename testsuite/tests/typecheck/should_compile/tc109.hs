@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
+{-# OPTIONS_GHC -Wno-redundant-constraints #-}
 {-# LANGUAGE FunctionalDependencies,
              UndecidableInstances #-}
 -- UndecidableInstances because 'b' appears in the context but not the head

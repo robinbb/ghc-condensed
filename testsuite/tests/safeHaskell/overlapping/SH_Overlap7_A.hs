@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# OPTIONS_GHC -fwarn-unsafe #-}
+{-# OPTIONS_GHC -Wunsafe #-}
 {-# LANGUAGE Safe #-}
 module SH_Overlap7_A (
     C(..)

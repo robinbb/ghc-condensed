@@ -3,7 +3,7 @@
 -- #1935
 -- See Note [Superclasses of derived instance] in GHC.Tc.Deriv
 
-{-# OPTIONS -fno-warn-redundant-constraints #-}
+{-# OPTIONS -Wno-redundant-constraints #-}
 
 module Foo where
 

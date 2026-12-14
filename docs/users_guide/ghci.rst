@@ -2612,7 +2612,7 @@ commonly used commands.
          instance Show (Maybe (Maybe Int)) -- Defined in ‘GHC.Show’
          instance Read (Maybe (Maybe Int)) -- Defined in ‘GHC.Read’
 
-         > :set -XPartialTypeSignatures -fno-warn-partial-type-signatures
+         > :set -XPartialTypeSignatures -Wno-partial-type-signatures
 
          > :instances Maybe _
          instance Eq _ => Eq (Maybe _) -- Defined in ‘GHC.Maybe’

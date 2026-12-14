@@ -1,5 +1,5 @@
 
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 {-|
 Module      :  HsLua.Core.RunTests
 Copyright   :  © 2017-2026 Albert Krewinkel

@@ -1,5 +1,5 @@
-{-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
-{-# OPTIONS_GHC -fwarn-missing-signatures #-}
+{-# OPTIONS_GHC -Wno-redundant-constraints #-}
+{-# OPTIONS_GHC -Wmissing-signatures #-}
 {-# LANGUAGE FunctionalDependencies, UndecidableInstances #-}
 
 module Bug where

@@ -1,4 +1,4 @@
-{-# OPTIONS -fno-warn-deprecated-flags #-}
+{-# OPTIONS -Wno-deprecated-flags #-}
 
 module ShouldFail where
 

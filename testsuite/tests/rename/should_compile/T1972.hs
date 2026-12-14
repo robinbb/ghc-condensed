@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# OPTIONS_GHC -fwarn-name-shadowing #-}
+{-# OPTIONS_GHC -Wname-shadowing #-}
 
 -- #1972
 

@@ -2033,8 +2033,6 @@ dynamic_flags_deps = [
                           ; unSetFatalWarningGroup W_everything }))
                           -- Opt_WarnIsError is still needed to pass -Werror
                           -- to CPP; see runCpp in SysTools
-  , make_dep_flag defFlag "Wnot"    (NoArg (unSetWarningGroup W_everything))
-                                             "Use -w or -Wno-everything instead"
   , make_ord_flag defFlag "w"       (NoArg (unSetWarningGroup W_everything))
   ]
 
@@ -2043,17 +2041,12 @@ dynamic_flags_deps = [
      -- Note that -Weverything > -Wall > -Wextra > -Wdefault > -Wno-everything
  ++ warningControls setWarningGroup unSetWarningGroup setWErrorWarningGroup unSetFatalWarningGroup warningGroupsDeps
  ++ warningControls setWarningFlag unSetWarningFlag setWErrorFlag unSetFatalWarningFlag wWarningFlagsDeps
- ++ warningControls setCustomWarningFlag unSetCustomWarningFlag setCustomWErrorFlag unSetCustomFatalWarningFlag
-      [(NotDeprecated, FlagSpec "warnings-deprecations" defaultWarningCategory nop AllModes)]
-      -- See Note [Warning categories] in GHC.Unit.Module.Warnings.
 
  ++ [ (NotDeprecated, customOrUnrecognisedWarning "Wno-"       unSetCustomWarningFlag)
     , (NotDeprecated, customOrUnrecognisedWarning "Werror="    setCustomWErrorFlag)
     , (NotDeprecated, customOrUnrecognisedWarning "Wwarn="     unSetCustomFatalWarningFlag)
     , (NotDeprecated, customOrUnrecognisedWarning "Wno-error=" unSetCustomFatalWarningFlag)
     , flagW
-    , (Deprecated,    customOrUnrecognisedWarning "fwarn-"     setCustomWarningFlag)
-    , (Deprecated,    customOrUnrecognisedWarning "fno-warn-"  unSetCustomWarningFlag)
     ]
 
      ------ JavaScript flags -----------------------------------------------
@@ -2069,9 +2062,9 @@ dynamic_flags_deps = [
  ++ map (mkFlag turnOn  "X"         setLanguage       ) languageFlagsDeps
  ++ map (mkFlag turnOn  "X"         setSafeHaskell    ) safeHaskellFlagsDeps
 
--- | Warnings have both new-style flags to control their state (@-W@, @-Wno-@,
--- @-Werror=@, @-Wwarn=@) and old-style flags (@-fwarn-@, @-fno-warn-@).  We
--- define these uniformly for individual warning flags and groups of warnings.
+-- | The flags that control a warning's state (@-W@, @-Wno-@, @-Werror=@,
+-- @-Wwarn=@, @-Wno-error=@), defined uniformly for individual warning flags
+-- and groups of warnings.
 warningControls :: (warn_flag -> DynP ()) -- ^ Set the warning
                 -> (warn_flag -> DynP ()) -- ^ Unset the warning
                 -> (warn_flag -> DynP ()) -- ^ Make the warning an error
@@ -2084,8 +2077,6 @@ warningControls set unset set_werror unset_fatal xs =
  ++ map (mkFlag turnOn  "Werror="    set_werror      ) xs
  ++ map (mkFlag turnOn  "Wwarn="     unset_fatal     ) xs
  ++ map (mkFlag turnOn  "Wno-error=" unset_fatal     ) xs
- ++ map (mkFlag turnOn  "fwarn-"     set   . hideFlag) xs
- ++ map (mkFlag turnOff "fno-warn-"  unset . hideFlag) xs
 
 -- | The "W" flag is special in that it can mean enable extra warnings ('W_extra')
 -- or enable a custom warning, if the suffix is non-empty.
@@ -2232,11 +2223,6 @@ depWarnSpec flag dep = [ depFlagSpecOp name flag nop dep
                        | name <- NE.toList (warnFlagNames flag)
                        ]
 
--- | Define a deprecated warning name substituted by another.
-subWarnSpec :: String -> WarningFlag -> String
-            -> [(Deprecation, FlagSpec WarningFlag)]
-subWarnSpec oldname flag dep = [ depFlagSpecOp oldname flag nop dep ]
-
 
 -- | Define a new deprecated flag with an effect where the deprecation message
 -- depends on the flag value
@@ -2275,13 +2261,6 @@ flagHiddenSpec' :: String -> flag -> (TurnOnFlag -> DynP ())
                 -> (Deprecation, FlagSpec flag)
 flagHiddenSpec' name flag act = (NotDeprecated, FlagSpec name flag act
                                                                      HiddenFlag)
-
--- | Hide a 'FlagSpec' from being displayed in @--show-options@.
---
--- This is for example useful for flags that are obsolete, but should not
--- (yet) be deprecated for compatibility reasons.
-hideFlag :: (Deprecation, FlagSpec a) -> (Deprecation, FlagSpec a)
-hideFlag (dep, fs) = (dep, fs { flagSpecGhcMode = HiddenFlag })
 
 mkFlag :: TurnOnFlag            -- ^ True <=> it should be turned on
        -> String                -- ^ The flag prefix
@@ -2333,9 +2312,7 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnAmbiguousFields -> warnSpec x
   Opt_WarnAutoOrphans -> depWarnSpec x "it has no effect"
   Opt_WarnCPPUndef -> warnSpec x
-  Opt_WarnBadlyLevelledTypes ->
-    warnSpec x ++
-    subWarnSpec "badly-staged-types" x "it is renamed to -Wbadly-levelled-types"
+  Opt_WarnBadlyLevelledTypes -> warnSpec x
   Opt_WarnDeferredTypeErrors -> warnSpec x
   Opt_WarnDeferredOutOfScopeVariables -> warnSpec x
   Opt_WarnDeprecatedFlags -> warnSpec x
@@ -2343,34 +2320,19 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnDerivingTypeable -> warnSpec x
   Opt_WarnDodgyForeignImports -> warnSpec x
   Opt_WarnEmptyEnumerations -> warnSpec x
-  Opt_WarnDuplicateConstraints
-    -> subWarnSpec "duplicate-constraints" x "it is subsumed by -Wredundant-constraints"
   Opt_WarnRedundantConstraints -> warnSpec x
-  Opt_WarnImplicitKindVars -> depWarnSpec x "it is now an error"
   Opt_WarnInconsistentFlags -> warnSpec x
   Opt_WarnInlineRuleShadowing -> warnSpec x
   Opt_WarnIdentities -> warnSpec x
-  Opt_WarnLoopySuperclassSolve -> depWarnSpec x "it is now an error"
   Opt_WarnMissingImportList -> warnSpec x
   Opt_WarnMissingExportList -> warnSpec x
-  Opt_WarnMissingLocalSignatures
-    -> subWarnSpec "missing-local-sigs" x
-                   "it is replaced by -Wmissing-local-signatures"
-       ++ warnSpec x
-  Opt_WarnMissingMonadFailInstances
-    -> depWarnSpec x "fail is no longer a method of Monad"
-  Opt_WarnSemigroup -> depWarnSpec x "Semigroup is now a superclass of Monoid"
+  Opt_WarnMissingLocalSignatures -> warnSpec x
   Opt_WarnMissingSignatures -> warnSpec x
   Opt_WarnMissingKindSignatures -> warnSpec x
   Opt_WarnMissingPolyKindSignatures -> warnSpec x
-  Opt_WarnMissingExportedSignatures
-    -> subWarnSpec "missing-exported-sigs" x
-                   "it is replaced by -Wmissing-exported-signatures"
-       ++ warnSpec x
+  Opt_WarnMissingExportedSignatures -> warnSpec x
   Opt_WarnNameShadowing -> warnSpec x
   Opt_WarnNonCanonicalMonadInstances -> warnSpec x
-  Opt_WarnNonCanonicalMonadFailInstances
-    -> depWarnSpec x "fail is no longer a method of Monad"
   Opt_WarnNonCanonicalMonoidInstances -> warnSpec x
   Opt_WarnOrphans -> warnSpec x
   Opt_WarnOverflowedLiterals -> warnSpec x
@@ -2405,14 +2367,10 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnPartialFields -> warnSpec x
   Opt_WarnPrepositiveQualifiedModule -> warnSpec x
   Opt_WarnUnusedPackages -> warnSpec x
-  Opt_WarnCompatUnqualifiedImports ->
-    depWarnSpec x "This warning no longer does anything; see GHC #24904"
   Opt_WarnInvalidHaddock -> warnSpec x
   Opt_WarnOperatorWhitespace -> warnSpec x
   Opt_WarnImplicitLift -> warnSpec x
   Opt_WarnMissingExportedPatternSynonymSignatures -> warnSpec x
-  Opt_WarnForallIdentifier
-    -> depWarnSpec x "forall is no longer a valid identifier"
   Opt_WarnUnicodeBidirectionalFormatCharacters -> warnSpec x
   Opt_WarnGADTMonoLocalBinds -> warnSpec x
   Opt_WarnTypeEqualityOutOfScope -> warnSpec x

@@ -1,5 +1,5 @@
 {-# LANGUAGE TypeOperators, TypeFamilies #-}
-{-# OPTIONS_GHC -fwarn-redundant-constraints #-}
+{-# OPTIONS_GHC -Wredundant-constraints #-}
 module TcTypeNatSimple where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
@@ -20,7 +20,7 @@ type family SomeFun (n :: Nat)
 -- this failed again
 
 -- 2016-01-23: it just started passing again, when
--- -fwarn-redundant-constraints was removed from the default warning set.
+-- -Wredundant-constraints was removed from the default warning set.
 -- Turning the warning back on for this module, ghc reports (and probably has
 -- for some time):
 --      Redundant constraints: (x <= y, y <= x)

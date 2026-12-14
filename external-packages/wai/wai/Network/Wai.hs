@@ -1,5 +1,5 @@
 -- Ignore deprecations, because this module needs to use the deprecated requestBody to construct a response.
-{-# OPTIONS_GHC -fno-warn-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 
 -- |
 --

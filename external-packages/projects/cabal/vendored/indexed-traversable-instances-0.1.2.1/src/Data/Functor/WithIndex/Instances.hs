@@ -3,7 +3,7 @@
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE Trustworthy            #-}
 {-# LANGUAGE UndecidableInstances   #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 -- | Extra instances for 'FunctorWithIndex', 'FoldableWithIndex',
 -- and 'TraversableWithIndex' type classes.
 module Data.Functor.WithIndex.Instances () where

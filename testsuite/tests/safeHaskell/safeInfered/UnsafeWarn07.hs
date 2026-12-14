@@ -1,8 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE Trustworthy #-}
 {-# OPTIONS_GHC -fenable-rewrite-rules #-}
-{-# OPTIONS_GHC -fwarn-safe #-}
-{-# OPTIONS_GHC -fwarn-unsafe #-}
+{-# OPTIONS_GHC -Wsafe #-}
+{-# OPTIONS_GHC -Wunsafe #-}
 
 -- | Unsafe as uses RULES
 module UnsafeWarn07 where

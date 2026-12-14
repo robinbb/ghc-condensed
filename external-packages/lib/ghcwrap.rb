@@ -170,16 +170,17 @@ module GhcWrap
         false
       end
 
-      HEALED = %w[66111 38856 93741 53633 40910].freeze
+      HEALED = %w[66111 38856 93741 04924 53633 40910].freeze
       5.times do
         status, err = run(#{real.inspect})
         exit(status.exitstatus || 1) if status.success?
         codes = err.scan(/^\\S+:\\d+:\\d+(?:-\\d+)?: error: \\[GHC-(\\d+)\\]/).flatten
         exit(status.exitstatus || 1) if codes.empty? || !(codes - HEALED).empty?
         healed = []
-        # a warning flag this compiler lacks, in the OPTIONS_GHC pragma of a
-        # generated module: the alex on the PATH writes -fno-warn-unused-imports
-        err.scan(/^(\\S+):(\\d+):\\d+(?:-\\d+)?: error: \\[GHC-93741\\]\\n[ \\t]*unrecognised warning flag: (\\S+)/).each do |path, line, flag|
+        # a warning flag this compiler lacks, or the -fno-warn- spelling it no
+        # longer has (GHC-04924), in the OPTIONS_GHC pragma of a generated
+        # module: the alex on the PATH writes -fno-warn-unused-imports
+        err.scan(/^(\\S+):(\\d+):\\d+(?:-\\d+)?: error: \\[GHC-(?:93741|04924)\\]\\n[ \\t]*(?:unrecognised warning flag|Unknown flag in  \\{-# OPTIONS_GHC #-\\} pragma): (\\S+)/).each do |path, line, flag|
           f = File.expand_path(path, Dir.pwd)
           next unless generated?(f)
           lines = File.readlines(f)

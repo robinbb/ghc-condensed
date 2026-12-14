@@ -52,7 +52,7 @@ executable hjsmin
 
 test-suite test-cli
   type:                 exitcode-stdio-1.0
-  ghc-options:          -Wall -fwarn-tabs
+  ghc-options:          -Wall -Wtabs
   default-language:     Haskell2010
   hs-source-dirs:       test
   main-is:              test-cli.hs

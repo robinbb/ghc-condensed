@@ -7,7 +7,7 @@
 {-# LANGUAGE QuantifiedConstraints #-}
 #endif
 
-{-# OPTIONS_GHC -Wno-warnings-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 --------------------------------------------------------------------
 -- |
 -- Copyright :  (c) Edward Kmett 2013-2015

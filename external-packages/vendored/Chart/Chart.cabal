@@ -34,7 +34,7 @@ library
     build-depends: semigroups >= 0.18.4 && <0.19
 
 
-  Ghc-options: -Wall -fno-warn-orphans
+  Ghc-options: -Wall -Wno-orphans
 
   Exposed-modules:
         Graphics.Rendering.Chart,

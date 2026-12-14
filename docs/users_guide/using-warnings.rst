@@ -52,13 +52,6 @@ error unless told otherwise: :ghc-flag:`-Wunused-packages` is on and
 fatal by default, ``-Wwarn=unused-packages`` (or a bare ``-Wwarn``)
 makes it a warning and ``-Wno-unused-packages`` turns it off.
 
-.. note::
-   In GHC < 8 the syntax for ``-W⟨wflag⟩`` was ``-fwarn-⟨wflag⟩``
-   (e.g. ``-fwarn-unused-do-bind``).
-   This spelling is deprecated, but still accepted for backwards compatibility.
-   Likewise, ``-Wno-⟨wflag⟩`` used to be ``fno-warn-⟨wflag⟩``
-   (e.g. ``-fno-warn-unused-do-bind``).
-
 
 Warning groups
 ==============
@@ -81,7 +74,6 @@ as ``-Wno-...`` for every individual warning in the group.
     .. hlist::
         :columns: 3
 
-        * :ghc-flag:`-Wwarnings-deprecations`
         * :ghc-flag:`-Wdeprecations`
         * :ghc-flag:`-Wdeprecated-flags`
         * :ghc-flag:`-Wunrecognised-pragmas`
@@ -197,12 +189,6 @@ as ``-Wno-...`` for every individual warning in the group.
     Turns off all warnings, including the standard ones and those that
     :ghc-flag:`-Wall` doesn't enable.
 
-.. ghc-flag:: -Wnot
-    :shortdesc: *(deprecated)* Alias for :ghc-flag:`-w`
-    :type: dynamic
-
-    Deprecated alias for :ghc-flag:`-w`
-
 When a warning is emitted, the specific warning flag which controls
 it is shown, but the group can optionally be shown as well:
 
@@ -308,18 +294,6 @@ its ``-Wno-``, ``-Werror=`` and ``-Wwarn=`` forms no longer exist, and are
 themselves rejected this way, on the command line, in a cabal file's
 ``ghc-options`` or in an ``OPTIONS_GHC`` pragma alike. A flag naming a
 custom warning category (``-Wx-...``) is always recognised.
-
-.. ghc-flag:: -Wcompat-unqualified-imports
-    :shortdesc: *(deprecated)*
-        Report unqualified imports of core libraries which are expected
-        to cause compatibility problems in future releases.
-    :type: dynamic
-    :reverse: -Wno-compat-unqualified-imports
-    :category:
-
-    :since: 8.10
-
-    This warning is deprecated. It no longer has any effect since GHC 9.12.
 
 .. ghc-flag:: -Wprepositive-qualified-module
     :shortdesc: Report imports with a leading/prepositive "qualified"
@@ -600,26 +574,6 @@ custom warning category (``-Wx-...``) is always recognised.
     category, is used. See :ref:`warning-deprecated-pragma` for more details on
     the pragmas.
 
-.. ghc-flag:: -Wwarnings-deprecations
-    :shortdesc: warn about uses of functions & types that have DEPRECATED pragmas,
-        or WARNING pragmas with the ``deprecated`` category.
-        Alias for :ghc-flag:`-Wdeprecations`.
-    :type: dynamic
-    :reverse: -Wno-warnings-deprecations
-    :category:
-
-    :since: 6.10
-
-    :default: on
-
-    .. index::
-       pair: deprecations; warnings
-
-    Causes a warning to be emitted when a module, function or type with
-    ``DEPRECATED pragma``, or a ``WARNING`` pragma with the ``deprecated``
-    category, is used. See :ref:`warning-deprecated-pragma` for more details on
-    the pragmas. An alias for :ghc-flag:`-Wdeprecations`.
-
 .. ghc-flag:: -Wnoncanonical-monad-instances
     :shortdesc: warn when ``Applicative`` or ``Monad`` instances have
         noncanonical definitions of ``return``, ``pure``, ``(>>)``,
@@ -649,22 +603,6 @@ custom warning category (``-Wx-...``) is always recognised.
      * Warn if ``pure`` is defined backwards (i.e. ``pure = return``).
      * Warn if ``(*>)`` is defined backwards (i.e. ``(*>) = (>>)``).
 
-.. ghc-flag:: -Wnoncanonical-monadfail-instances
-    :shortdesc: *(deprecated)*
-        warn when ``Monad`` or ``MonadFail`` instances have
-        noncanonical definitions of ``fail``.
-    :type: dynamic
-    :reverse: -Wno-noncanonical-monadfail-instances
-    :category:
-
-    :since: 8.0
-
-    This warning is deprecated. It no longer has any effect since GHC 8.8.
-    It was used during the transition period of the MonadFail proposal,
-    to detect when an instance of the ``Monad`` class was not defined
-    via ``MonadFail``, or when a ``MonadFail`` instance was defined
-    backwards, using the method in ``Monad``.
-
 .. ghc-flag:: -Wnoncanonical-monoid-instances
     :shortdesc: warn when ``Semigroup`` or ``Monoid`` instances have
         noncanonical definitions of ``(<>)`` or ``mappend``.
@@ -691,40 +629,6 @@ custom warning category (``-Wx-...``) is always recognised.
     Moreover, in ``Semigroup`` instance declarations:
 
      * Warn if ``(<>)`` is defined backwards (i.e. ``(<>) = mappend``).
-
-.. ghc-flag:: -Wmissing-monadfail-instances
-    :shortdesc: *(deprecated)*
-        Warn when a failable pattern is used in a do-block that does
-        not have a ``MonadFail`` instance.
-    :type: dynamic
-    :reverse: -Wno-missing-monadfail-instances
-    :category:
-
-    :since: 8.0
-
-    This warning is deprecated. It no longer has any effect since GHC 8.8.
-    It was used during the transition period of the MonadFail proposal,
-    to warn when a failable pattern is used in a do-block that does not have
-    a ``MonadFail`` instance.
-
-.. ghc-flag:: -Wsemigroup
-    :shortdesc: *(deprecated)*
-        Warn when a ``Monoid`` is not ``Semigroup``, and on non-``Semigroup``
-        definitions of ``(<>)``
-    :type: dynamic
-    :reverse: -Wno-semigroup
-    :category:
-
-    :since: 8.0
-
-    .. index::
-       single: semigroup; warning
-
-    This warning is deprecated. It no longer has any effect since GHC 9.8.
-    It was used during the transition period of the semigroup proposal,
-    to warn when an instance of ``Monoid`` was not an instance of ``Semigroup``,
-    or when a custom local operator ``(<>)`` could clash with `(<>)`,
-    now exported from ``Prelude``.
 
 .. ghc-flag:: -Wdeprecated-flags
     :shortdesc: warn about uses of commandline flags that are deprecated
@@ -862,27 +766,6 @@ cases are:
         class C a
         newtype T a = MkT a deriving C
 
-.. ghc-flag:: -Wduplicate-constraints
-    :shortdesc: warn when a constraint appears duplicated in a type signature
-    :type: dynamic
-    :reverse: -Wno-duplicate-constraints
-    :category:
-
-    :since: 7.8
-
-    .. index::
-       single: duplicate constraints, warning
-
-    Have the compiler warn about duplicate constraints in a type
-    signature. For example ::
-
-        f :: (Eq a, Show a, Eq a) => a -> a
-
-    The warning will indicate the duplicated ``Eq a`` constraint.
-
-    This option is now deprecated in favour of
-    :ghc-flag:`-Wredundant-constraints`.
-
 .. ghc-flag:: -Wredundant-constraints
     :shortdesc: Have the compiler warn about redundant constraints in type
         signatures.
@@ -965,30 +848,6 @@ declarations]`` in ``GHC.Tc.Gen.Export``.
     conversion converts a type ``T`` to the same type ``T``; such calls are
     probably no-ops and can be omitted. The functions checked for are:
     ``toInteger``, ``toRational``, ``fromIntegral``, and ``realToFrac``.
-
-.. ghc-flag:: -Wimplicit-kind-vars
-    :shortdesc: *(deprecated)* warn when kind variables are
-        implicitly quantified over.
-    :type: dynamic
-    :reverse: -Wno-implicit-kind-vars
-    :category:
-
-    :since: 8.6
-
-    This warning is deprecated. It no longer has any effect since GHC 8.10.
-    It was used to detect if a kind variable is not explicitly quantified
-    over. For instance, the following would produce a warning: ::
-
-        f :: forall (a :: k). Proxy a
-
-    This is now an error and can be fixed by explicitly quantifying
-    over ``k``: ::
-
-        f :: forall k (a :: k). Proxy a
-
-    or ::
-
-        f :: forall {k} (a :: k). Proxy a
 
 .. ghc-flag:: -Wimplicit-lift
     :shortdesc: warn about implicit ``lift`` in Template Haskell quotes
@@ -1272,22 +1131,6 @@ declaration (GHC-13511, no flag), and a call to such a method is still
     has a type signature, use the :ghc-flag:`-Wmissing-signatures` option.
     As part of the warning GHC also reports the inferred type.
 
-.. ghc-flag:: -Wmissing-exported-sigs
-    :shortdesc: *(deprecated)*
-        warn about top-level functions without signatures, only if they
-        are exported. takes precedence over -Wmissing-signatures
-    :type: dynamic
-    :reverse: -Wno-missing-exported-sigs
-    :category:
-
-    :since: 7.10
-
-    .. index::
-       single: type signatures, missing
-
-    This option is now deprecated in favour of
-    :ghc-flag:`-Wmissing-exported-signatures`.
-
 .. ghc-flag:: -Wmissing-exported-signatures
     :shortdesc: warn about top-level functions without signatures, only if they
         are exported
@@ -1309,21 +1152,6 @@ declaration (GHC-13511, no flag), and a call to such a method is still
     :ghc-flag:`-Wmissing-signatures` then every top-level function/value
     must have a type signature. As part of the warning GHC also
     reports the inferred type.
-
-.. ghc-flag:: -Wmissing-local-sigs
-    :shortdesc: *(deprecated)*
-        warn about polymorphic local bindings without signatures
-    :type: dynamic
-    :reverse: -Wno-missing-local-sigs
-    :category:
-
-    :since: 7.0
-
-    .. index::
-       single: type signatures, missing
-
-    This option is now deprecated in favour of
-    :ghc-flag:`-Wmissing-local-signatures`.
 
 .. ghc-flag:: -Wmissing-local-signatures
     :shortdesc: warn about polymorphic local bindings without signatures
@@ -2238,26 +2066,6 @@ operator.
     <https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0366-no-ambiguous-field-access.rst>`_
     and :ref:`duplicate-record-fields` for further details.
 
-.. ghc-flag:: -Wforall-identifier
-    :shortdesc: *(deprecated)* Does nothing
-    :type: dynamic
-
-    :since: 9.4
-
-    This warning is deprecated. It no longer has any effect since GHC 9.10.
-
-    In the past, GHC used to accept ``forall`` as a term-level identifier:
-    ::
-
-        -- from constraints-0.13
-        forall :: forall p. (forall a. Dict (p a)) -> Dict (Forall p)
-        forall d = ...
-
-    In accordance with `GHC Proposal #281 <https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0281-visible-forall.rst>`__,
-    this is no longer possible, as ``forall`` has become a proper keyword.
-    :ghc-flag:`-Wforall-identifier` was used in the migration period before the
-    breaking change took place.
-
 .. ghc-flag:: -Wunicode-bidirectional-format-characters
     :shortdesc: warn about the usage of unicode bidirectional layout override characters
     :type: dynamic
@@ -2339,19 +2147,6 @@ operator.
     be used even when :extension:`TypeOperators` is disabled. The warning is
     triggered whenever this happens, and can be addressed by enabling the
     extension.
-
-.. ghc-flag:: -Wloopy-superclass-solve
-    :shortdesc: *(deprecated)* warn when creating potentially-loopy superclass constraint evidence
-    :type: dynamic
-    :reverse: -Wno-loopy-superclass-solve
-
-    :since: 9.6.1
-
-    This warning is deprecated. It no longer has any effect since GHC 9.10.
-    In the past, :extension:`UndecidableInstances` allowed potentially
-    non-terminating evidence for certain superclass constraints.
-    This is no longer allowed, as explained in :ref:`undecidable-instances`.
-    This warning was used during the transition period.
 
 .. ghc-flag:: -Wterm-variable-capture
     :shortdesc: warn when an implicitly quantified type variable captures a term's name
@@ -2477,16 +2272,6 @@ operator.
 
     This is a badly levelled program, and the ``tardy (Proxy @Int)`` won't produce
     a type representation of ``Int``, but rather a local name ``a``.
-
-.. ghc-flag:: -Wbadly-staged-types
-    :shortdesc: A deprecated alias for :ghc-flag:`-Wbadly-levelled-types`
-    :type: dynamic
-    :reverse: -Wno-badly-staged-types
-
-    :since: 9.10.1
-
-    A deprecated alias for :ghc-flag:`-Wbadly-levelled-types`
-
 
 .. ghc-flag:: -Winconsistent-flags
     :shortdesc: warn when command line options are inconsistent in some way.

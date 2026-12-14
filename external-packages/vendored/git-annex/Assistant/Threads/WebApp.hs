@@ -7,7 +7,7 @@
 
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE ViewPatterns, OverloadedStrings #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 
 module Assistant.Threads.WebApp where
 

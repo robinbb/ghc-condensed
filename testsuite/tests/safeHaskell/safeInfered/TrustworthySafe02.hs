@@ -1,6 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE Trustworthy #-}
-{-# OPTIONS_GHC -fwarn-trustworthy-safe #-}
+{-# OPTIONS_GHC -Wtrustworthy-safe #-}
 
 -- | This module is marked trustworthy but should be inferable as -XSafe.
 -- Warning enabled.

@@ -5,7 +5,7 @@
 -- This module defines the 'Cons' and 'Snoc' classes, which provide 'Prism's for
 -- the leftmost and rightmost elements of a container, respectively.
 --
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 module Optics.Cons
   (
   -- * Cons

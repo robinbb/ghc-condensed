@@ -1,6 +1,6 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-} -- XOverlapMode, XXOverlapMode
-{-# OPTIONS_GHC -fno-warn-orphans #-} -- XOverlapMode, XXOverlapMode
+{-# OPTIONS_GHC -Wno-orphans #-} -- XOverlapMode, XXOverlapMode
 
 {- |
 Data-types describing the overlap annotations for instances as well as

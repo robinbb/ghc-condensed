@@ -124,7 +124,7 @@ test-suite test-main
     TypeApplications
     UndecidableInstances
 
-  ghc-options:        -Wall -fwarn-tabs
+  ghc-options:        -Wall -Wtabs
   build-depends:
       base
     , deepseq

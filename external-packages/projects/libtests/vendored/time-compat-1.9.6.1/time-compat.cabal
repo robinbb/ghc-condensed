@@ -134,7 +134,7 @@ test-suite main
     TupleSections
     UndecidableInstances
 
-  ghc-options:        -Wall -fwarn-tabs
+  ghc-options:        -Wall -Wtabs
   build-depends:
       base
     , base-compat       >=0.10.5 && <0.14

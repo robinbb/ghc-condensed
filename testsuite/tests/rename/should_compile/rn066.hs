@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fwarn-warnings-deprecations #-}
+{-# OPTIONS_GHC -Wdeprecations #-}
 
 -- Test warnings on constructors and class ops
 

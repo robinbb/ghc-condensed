@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 {- |
 /DEPRECATED/: Use "Data.Generics.Uniplate.Operations" instead.
 

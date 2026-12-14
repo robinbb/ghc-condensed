@@ -1,6 +1,6 @@
 {-# LANGUAGE OverloadedStrings, StandaloneDeriving #-}
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wall -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wall -Wno-orphans #-}
 -- | This Module provides interface for the instance of 'MonadIO' instead of 'MonadIO'.
 -- What this module do is just adding 'withManager' or 'runResourceT'.
 module Web.Authenticate.OAuth.IO

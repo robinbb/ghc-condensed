@@ -2,7 +2,7 @@
 {-# LANGUAGE UnboxedSums, UnboxedTuples #-}
 
 -- needed on 32bit
-{-# OPTIONS_GHC -fno-warn-overflowed-literals #-}
+{-# OPTIONS_GHC -Wno-overflowed-literals #-}
 
 module Ex where
 

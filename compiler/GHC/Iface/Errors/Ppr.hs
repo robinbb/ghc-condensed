@@ -2,7 +2,7 @@
 {-# LANGUAGE ViewPatterns #-}
 {-# LANGUAGE TypeFamilies #-}
 
-{-# OPTIONS_GHC -fno-warn-orphans #-} -- instance Diagnostic IfaceMessage
+{-# OPTIONS_GHC -Wno-orphans #-} -- instance Diagnostic IfaceMessage
 
 module GHC.Iface.Errors.Ppr
   ( IfaceMessageOpts(..)

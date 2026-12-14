@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 
 {- BlockId module should probably go away completely, being superseded by Label -}
 module GHC.Cmm.BlockId

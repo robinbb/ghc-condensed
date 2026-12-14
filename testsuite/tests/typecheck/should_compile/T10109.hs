@@ -1,6 +1,6 @@
 {-# LANGUAGE FunctionalDependencies,
              UndecidableInstances #-}
-{-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
+{-# OPTIONS_GHC -Wno-redundant-constraints #-}
 
 module T10109 where
 

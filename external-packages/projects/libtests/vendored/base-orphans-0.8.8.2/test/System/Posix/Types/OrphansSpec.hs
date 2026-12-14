@@ -1,5 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -fno-warn-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 module System.Posix.Types.OrphansSpec (main, spec) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

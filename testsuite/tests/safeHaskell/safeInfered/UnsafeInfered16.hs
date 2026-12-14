@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# OPTIONS_GHC -fwarn-unsafe -Werror #-}
+{-# OPTIONS_GHC -Wunsafe -Werror #-}
 module UnsafeInfered16 where
 
 import Data.Bool (Bool)

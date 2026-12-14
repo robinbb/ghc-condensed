@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 
 -- | Native code generator for RiscV64 architectures
 module GHC.CmmToAsm.RV64 (ncgRV64) where

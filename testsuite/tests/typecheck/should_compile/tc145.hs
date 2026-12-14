@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
+{-# OPTIONS_GHC -Wno-redundant-constraints #-}
 {-# LANGUAGE ImplicitParams, UnboxedTuples #-}
 
 -- Test two slightly exotic things about type signatures

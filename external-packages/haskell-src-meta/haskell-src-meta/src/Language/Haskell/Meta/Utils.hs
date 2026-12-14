@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-orphans #-} -- TODO
+{-# OPTIONS_GHC -Wno-orphans #-} -- TODO
 {-# LANGUAGE CPP                  #-}
 {-# LANGUAGE PatternGuards        #-}
 {-# LANGUAGE StandaloneDeriving   #-}

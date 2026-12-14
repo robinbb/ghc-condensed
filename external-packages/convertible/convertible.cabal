@@ -51,7 +51,7 @@ library
                  mtl,
                  text >= 0.8
 
-  GHC-Options: -Wall -fno-warn-orphans -Wcpp-undef -Widentities -Wpartial-fields -Wredundant-constraints -Winvalid-haddock -Wunused-packages -Wmissing-export-lists
+  GHC-Options: -Wall -Wno-orphans -Wcpp-undef -Widentities -Wpartial-fields -Wredundant-constraints -Winvalid-haddock -Wunused-packages -Wmissing-export-lists
 
   Exposed-Modules: Data.Convertible,
                    Data.Convertible.Base,

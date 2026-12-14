@@ -51,9 +51,6 @@ common warnings
       -Wnoncanonical-monad-instances
       -Wno-unticked-promoted-constructors
 
-    if impl(ghc < 8.8)
-      ghc-options: -Wnoncanonical-monadfail-instances
-
 common base-dep
     build-depends:
       , base >=4.13 && <4.22

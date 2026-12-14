@@ -1,7 +1,7 @@
 {-# LANGUAGE ExistentialQuantification #-}
 {-# LANGUAGE ForeignFunctionInterface  #-}
 {-# LANGUAGE CApiFFI                   #-}
-{-# OPTIONS_GHC -fno-warn-orphans      #-}
+{-# OPTIONS_GHC -Wno-orphans      #-}
 -- |An interface to asymmetric cipher keypair.
 module OpenSSL.EVP.PKey
     ( PublicKey(..)

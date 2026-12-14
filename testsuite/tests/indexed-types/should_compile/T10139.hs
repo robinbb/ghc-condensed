@@ -1,6 +1,6 @@
 {-# LANGUAGE TypeFamilies, UndecidableInstances,
              FunctionalDependencies #-}
-{-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
+{-# OPTIONS_GHC -Wno-redundant-constraints #-}
 
 module T10139 where
 

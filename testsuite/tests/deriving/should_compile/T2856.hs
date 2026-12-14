@@ -1,4 +1,4 @@
-{-# OPTIONS -fno-warn-redundant-constraints #-}
+{-# OPTIONS -Wno-redundant-constraints #-}
 {-# LANGUAGE TypeFamilies, GeneralizedNewtypeDeriving, StandaloneDeriving #-}
 
 -- Test #2856

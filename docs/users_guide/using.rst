@@ -1433,7 +1433,7 @@ messages and in GHCi:
         A do-notation statement discarded a result of type ‘[Char]’
         Suppress this warning by saying
           ‘_ <- ($) return let a = "hello" in a’
-        or by using the flag -fno-warn-unused-do-bind
+        or by using the flag -Wno-unused-do-bind
 
     Becomes this:
 
@@ -1451,7 +1451,7 @@ messages and in GHCi:
                                        [LclId, Str=DmdType]
                        Binds: a = "hello"}
                   in a’
-        or by using the flag -fno-warn-unused-do-bind
+        or by using the flag -Wno-unused-do-bind
 
 .. ghc-flag:: -fdefer-diagnostics
     :shortdesc: Defer and group diagnostic messages by severity

@@ -1,6 +1,6 @@
 {- Checks system configuration and generates Build/SysConfig and Build/Version. -}
 
-{-# OPTIONS_GHC -fno-warn-tabs #-}
+{-# OPTIONS_GHC -Wno-tabs #-}
 {-# LANGUAGE CPP #-}
 
 module Build.Configure where

@@ -1,7 +1,7 @@
 -- | This is a collection of HTML benchmarks for BlazeMarkup.
 --
 {-# LANGUAGE OverloadedStrings, ExistentialQuantification #-}
-{-# OPTIONS_GHC -fno-warn-unused-do-bind #-}
+{-# OPTIONS_GHC -Wno-unused-do-bind #-}
 module HtmlBenchmarks where
 
 import Data.String (fromString)

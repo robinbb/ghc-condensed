@@ -1,6 +1,6 @@
 {- Tests the system and generates SysConfig. -}
 
-{-# OPTIONS_GHC -fno-warn-tabs #-}
+{-# OPTIONS_GHC -Wno-tabs #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module Build.TestConfig where

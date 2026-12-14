@@ -10,7 +10,7 @@ data Dependent a (x :: a)
 :k Proxy (Maybe :: _)
 :k Dependent _
 
-:set -fno-warn-partial-type-signatures
+:set -Wno-partial-type-signatures
 :k Proxy _
 :k Proxy (Maybe :: _)
 :k Dependent _

@@ -10,7 +10,7 @@
 #if MIN_VERSION_base(4,7,0)
 {-# LANGUAGE StandaloneDeriving #-}
 #endif
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 -- This is a module full of orphans, so don't warn about them
 
 module Data.Generics.SYB.WithClass.Instances () where

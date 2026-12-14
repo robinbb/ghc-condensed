@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
+{-# OPTIONS_GHC -Wno-redundant-constraints #-}
 {-# LANGUAGE FunctionalDependencies,
              UndecidableInstances #-}
 -- UndecidableInstances because (L a b) is no smaller than (C a b)

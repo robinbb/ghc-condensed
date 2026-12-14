@@ -1,4 +1,4 @@
-{-# OPTIONS -fwarn-identities #-}
+{-# OPTIONS -Widentities #-}
 
 -- Test warnings about identities
 

@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fwarn-missing-exported-signatures #-}
+{-# OPTIONS_GHC -Wmissing-exported-signatures #-}
 
 module Bug (Data.List.intercalate, x) where
 

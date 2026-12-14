@@ -55,4 +55,4 @@ library
 
   ghc-options:
     -Wall
-    -fno-warn-unused-do-bind
+    -Wno-unused-do-bind

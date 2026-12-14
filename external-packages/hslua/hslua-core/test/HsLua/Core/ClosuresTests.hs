@@ -1,5 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -fno-warn-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 {-|
 Module      :  HsLua.Core.ClosuresTests
 Copyright   :  © 2017-2026 Albert Krewinkel

@@ -24,8 +24,8 @@
 #if __GLASGOW_HASKELL__ >= 800 && __GLASGOW_HASKELL__ < 806
 #endif
 
-{-# OPTIONS_GHC -fno-warn-deprecations #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 {-|
 Exports orphan instances that mimic instances available in later versions of @base@.
 To use them, simply @import Data.Orphans ()@.

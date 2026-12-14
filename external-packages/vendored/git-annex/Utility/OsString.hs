@@ -8,7 +8,7 @@
 
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE PackageImports #-}
-{-# OPTIONS_GHC -fno-warn-tabs #-}
+{-# OPTIONS_GHC -Wno-tabs #-}
 
 module Utility.OsString (
 	module X,

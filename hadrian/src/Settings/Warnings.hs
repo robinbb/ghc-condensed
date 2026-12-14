@@ -26,9 +26,9 @@ ghcWarningsArgs :: Args
 ghcWarningsArgs = do
     mconcat
         [ stage0 ? mconcat
-        [ libraryPackage       ? pure [ "-fno-warn-deprecated-flags" ]
-        , package terminfo     ? pure [ "-fno-warn-unused-imports", "-Wno-deriving-typeable"]
-        , package transformers ? pure [ "-fno-warn-unused-imports" ]
+        [ libraryPackage       ? pure [ "-Wno-deprecated-flags" ]
+        , package terminfo     ? pure [ "-Wno-unused-imports", "-Wno-deriving-typeable"]
+        , package transformers ? pure [ "-Wno-unused-imports" ]
         , package stm          ? pure [ "-Wno-deriving-typeable" ]
         , package osString     ? pure [ "-Wno-deriving-typeable" ]
         , package parsec       ? pure [ "-Wno-deriving-typeable" ]

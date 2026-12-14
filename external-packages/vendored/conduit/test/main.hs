@@ -1,6 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 import Data.String (fromString)
 import Prelude (fromInteger, negate, error)
 import Data.List (concat, concatMap, filter, length, map, product, repeat,

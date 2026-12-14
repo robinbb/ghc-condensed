@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# OPTIONS_GHC -fwarn-safe #-}
+{-# OPTIONS_GHC -Wsafe #-}
 -- | Basic test to see if Safe warning flags compile
 -- Warn if module is inferred safe
 -- In this test the warning _should_ fire

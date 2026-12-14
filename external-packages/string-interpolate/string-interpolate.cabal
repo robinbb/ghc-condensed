@@ -63,7 +63,7 @@ library
     hs-source-dirs:
         src/lib
     ghc-options: -Wall -Wcompat -Wredundant-constraints
-                 -Wnoncanonical-monad-instances -fno-warn-name-shadowing
+                 -Wnoncanonical-monad-instances -Wno-name-shadowing
     if flag(text-builder)
       cpp-options: -DTEXT_BUILDER
     if flag(bytestring-builder)

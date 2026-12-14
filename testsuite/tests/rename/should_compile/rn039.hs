@@ -1,4 +1,4 @@
-{-# OPTIONS -fwarn-name-shadowing #-}
+{-# OPTIONS -Wname-shadowing #-}
 module Main (main) where
 
 import Data.Eq ((==))

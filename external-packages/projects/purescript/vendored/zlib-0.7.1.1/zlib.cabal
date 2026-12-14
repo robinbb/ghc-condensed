@@ -96,7 +96,7 @@ library
 
   include-dirs:    cbits-extra
   c-sources:       cbits-extra/hs-zlib.c
-  ghc-options:     -Wall -fwarn-tabs
+  ghc-options:     -Wall -Wtabs
   if flag(non-blocking-ffi)
     cpp-options:   -DNON_BLOCKING_FFI
 

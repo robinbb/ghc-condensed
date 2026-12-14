@@ -13,13 +13,13 @@ test('T9230', normal, compile, [''])
 test('T10908', normal, compile, [''])
 test('T10930', normal, compile, [''])
 test('T10930b', normal, compile, [''])
-test('T11077', normal, compile, ['-fwarn-missing-exported-signatures'])
+test('T11077', normal, compile, ['-Wmissing-exported-signatures'])
 test('T13256', normal, compile, [''])
 test('T15460', normal, compile, [''])
 test('PluralS', normal, compile, [''])
 
 # T12574 Test that suggest current flag over deprecated
-test('T12574',normal, compile, ['-fwarn-missing-local-signatures'])
+test('T12574',normal, compile, ['-Wmissing-local-signatures'])
 
 test('DeprU', [extra_files(['DeprM.hs'])], multimod_compile, ['DeprU', '-Wall'])
 

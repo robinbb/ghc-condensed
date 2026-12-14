@@ -4,7 +4,7 @@ In the usual Yesod style, this defines the web app's core types and configuratio
 and then Application.hs completes the job.
 -}
 
-{-# OPTIONS_GHC -fno-warn-orphans  #-}
+{-# OPTIONS_GHC -Wno-orphans  #-}
 {-# LANGUAGE NamedFieldPuns        #-}
 {-# LANGUAGE OverloadedStrings     #-}
 {-# LANGUAGE QuasiQuotes           #-}

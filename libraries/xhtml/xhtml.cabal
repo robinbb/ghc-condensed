@@ -63,4 +63,4 @@ library
                     Text.XHtml.Extras,
                     Text.XHtml.Internals
 
-    ghc-options:    -Wall -fwarn-tabs
+    ghc-options:    -Wall -Wtabs

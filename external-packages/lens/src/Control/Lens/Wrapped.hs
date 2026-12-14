@@ -11,7 +11,7 @@
 #endif
 
 #if !(MIN_VERSION_base(4,16,0)) || !MIN_VERSION_transformers(0,6,0)
-{-# OPTIONS_GHC -Wno-warnings-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 #endif
 
 #include "lens-common.h"

@@ -26,6 +26,6 @@ Library
                                 smallcheck >= 1.0,
                                 base >= 4.8 && < 5,
                                 optparse-applicative
-        ghc-options: -Wall -fno-warn-orphans
+        ghc-options: -Wall -Wno-orphans
         default-language: Haskell2010
         default-extensions: CPP

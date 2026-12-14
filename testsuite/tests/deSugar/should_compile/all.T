@@ -61,8 +61,8 @@ test('ds062', normal, compile, [''])
 test('ds063', normal, compile, [''])
 
 test('T2409', normal, compile_fail, [''])
-test('T3263-1', normal, compile, ['-fwarn-unused-do-bind'])
-test('T3263-2', normal, compile, ['-fwarn-wrong-do-bind'])
+test('T3263-1', normal, compile, ['-Wunused-do-bind'])
+test('T3263-2', normal, compile, ['-Wwrong-do-bind'])
 
 test('GadtOverlap', normal, compile_fail, ['-Wall'])
 test('T2395', normal, compile_fail, [''])

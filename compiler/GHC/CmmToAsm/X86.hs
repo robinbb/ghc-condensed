@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 
 -- | Native code generator for x86 and x86-64 architectures
 module GHC.CmmToAsm.X86

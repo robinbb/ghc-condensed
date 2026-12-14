@@ -1,6 +1,6 @@
 {-# LANGUAGE TemplateHaskell,
              UndecidableInstances, CPP #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 -- This is a module full of orphans, so don't warn about them
 
 module T1735_Help.Instances () where

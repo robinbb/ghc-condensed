@@ -12,7 +12,7 @@
 {-# LANGUAGE ViewPatterns #-}
 
 -- TODO: Drop this when we remove support for Data.Attoparsec.Number
-{-# OPTIONS_GHC -fno-warn-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 
 module Data.Aeson.Types.FromJSON
     (

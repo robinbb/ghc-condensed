@@ -55,7 +55,7 @@ runTestGhcFlags stage = do
         , pure ghcOpts
         , pure ghcExtraFlags
         , pure keepTmpFilesFlag
-        , ifMinGhcVer "711" "-fno-warn-missed-specialisations"
+        , ifMinGhcVer "711" "-Wno-missed-specialisations"
         , ifMinGhcVer "711" "-fshow-warning-groups"
         , ifMinGhcVer "801" "-fdiagnostics-color=never"
         , ifMinGhcVer "801" "-fno-diagnostics-show-caret"

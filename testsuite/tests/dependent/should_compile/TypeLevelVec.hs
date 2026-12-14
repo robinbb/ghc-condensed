@@ -1,6 +1,6 @@
 {-# LANGUAGE UnicodeSyntax, GADTs,
              TypeOperators, TypeFamilies #-}
-{-# OPTIONS_GHC -fno-warn-unticked-promoted-constructors #-}
+{-# OPTIONS_GHC -Wno-unticked-promoted-constructors #-}
 
 module TypeLevelVec where
 

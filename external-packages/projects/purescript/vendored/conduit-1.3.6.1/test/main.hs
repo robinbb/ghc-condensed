@@ -1,6 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 import Data.String (fromString)
 import qualified Data.List.NonEmpty as NE
 import Prelude (fromInteger, negate, error)

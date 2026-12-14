@@ -1,7 +1,7 @@
 -- All instructions will be rendered eventually. Thus, there's no benefit in
 -- being lazy in data types.
 {-# LANGUAGE StrictData #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 
 module GHC.CmmToAsm.RV64.Instr where
 

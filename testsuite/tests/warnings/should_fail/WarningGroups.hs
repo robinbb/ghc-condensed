@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wwarn=everything -fwarn-all -fno-warn-compat -Werror=all #-}
+{-# OPTIONS_GHC -Wwarn=everything -Wall -Wno-compat -Werror=all #-}
 module WarningGroups () where
 
 unused = let _useless = () in ()

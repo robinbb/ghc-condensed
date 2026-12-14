@@ -1,6 +1,6 @@
 {-# LANGUAGE CPP #-}
 
-{-# OPTIONS_GHC -fno-warn-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 
 #include "HsUnix.h"
 

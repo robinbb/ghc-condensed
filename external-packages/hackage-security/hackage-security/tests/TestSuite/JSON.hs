@@ -1,5 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 module TestSuite.JSON (
     prop_roundtrip_canonical,
     prop_roundtrip_pretty,

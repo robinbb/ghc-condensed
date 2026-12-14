@@ -1,5 +1,5 @@
 {-# LANGUAGE TypeFamilies, FunctionalDependencies #-}
-{-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
+{-# OPTIONS_GHC -Wno-redundant-constraints #-}
 module T10753 where
 
 import Prelude (error)

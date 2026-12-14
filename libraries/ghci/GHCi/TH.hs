@@ -1,6 +1,6 @@
 {-# LANGUAGE StandaloneDeriving, DeriveGeneric,
     TupleSections, RecordWildCards, CPP #-}
-{-# OPTIONS_GHC -fno-warn-name-shadowing #-}
+{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 -- |
 -- Running TH splices

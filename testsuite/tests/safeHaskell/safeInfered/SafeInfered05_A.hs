@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# OPTIONS_GHC -fwarn-safe #-}
+{-# OPTIONS_GHC -Wsafe #-}
 module SafeInfered05_A where
 
 import Data.Int (Int)

@@ -106,7 +106,7 @@ test-suite tests
 
   default-language:  Haskell2010
   ghc-options:
-    -Wall -fno-warn-orphans
+    -Wall -Wno-orphans
     -threaded -rtsopts "-with-rtsopts=-N2"
 
   other-modules:
@@ -153,7 +153,7 @@ benchmark instances
 
   default-language:  Haskell2010
   ghc-options:
-    -Wall -rtsopts -fno-cse -fno-ignore-asserts -fno-warn-orphans
+    -Wall -rtsopts -fno-cse -fno-ignore-asserts -Wno-orphans
 
   other-modules:
     Instances.Float
@@ -187,7 +187,7 @@ benchmark micro
 
   default-language:  Haskell2010
   ghc-options:
-    -Wall -rtsopts -fno-cse -fno-ignore-asserts -fno-warn-orphans
+    -Wall -rtsopts -fno-cse -fno-ignore-asserts -Wno-orphans
 
   other-modules:
     Micro
@@ -229,7 +229,7 @@ benchmark versus
 
   default-language:  Haskell2010
   ghc-options:
-    -Wall -rtsopts -fno-cse -fno-ignore-asserts -fno-warn-orphans
+    -Wall -rtsopts -fno-cse -fno-ignore-asserts -Wno-orphans
 
   other-modules:
     Utils

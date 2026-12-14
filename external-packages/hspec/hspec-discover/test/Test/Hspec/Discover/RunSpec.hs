@@ -19,7 +19,7 @@ spec = do
       readFile "out" `shouldReturn` unlines [
           "{-# LINE 1 \"test/Spec.hs\" #-}"
         , ""
-        , "{-# OPTIONS_GHC -w -Wall -fno-warn-warnings-deprecations #-}"
+        , "{-# OPTIONS_GHC -w -Wall -Wno-deprecations #-}"
         , "module Main where"
         , "import qualified FooSpec"
         , "import qualified Foo.BarSpec"
@@ -43,7 +43,7 @@ spec = do
       readFile "out" `shouldReturn` unlines [
           "{-# LINE 1 \"test/Spec.hs\" #-}"
         , ""
-        , "{-# OPTIONS_GHC -w -Wall -fno-warn-warnings-deprecations #-}"
+        , "{-# OPTIONS_GHC -w -Wall -Wno-deprecations #-}"
         , "module Spec where"
         , "import qualified FooSpec"
         , "import qualified Foo.BarSpec"
@@ -67,7 +67,7 @@ spec = do
       readFile "out" `shouldReturn` unlines [
           "{-# LINE 1 \"test/Spec.hs\" #-}"
         , ""
-        , "{-# OPTIONS_GHC -w -Wall -fno-warn-warnings-deprecations #-}"
+        , "{-# OPTIONS_GHC -w -Wall -Wno-deprecations #-}"
         , "module Main where"
         , "import qualified SpecHook"
         , "import qualified FooSpec"
@@ -91,7 +91,7 @@ spec = do
       readFile "out" `shouldReturn` unlines [
           "{-# LINE 1 \"test/Spec.hs\" #-}"
         , ""
-        , "{-# OPTIONS_GHC -w -Wall -fno-warn-warnings-deprecations #-}"
+        , "{-# OPTIONS_GHC -w -Wall -Wno-deprecations #-}"
         , "module Main where"
         , "import Test.Hspec.Discover"
         , "main :: IO ()"

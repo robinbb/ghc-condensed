@@ -1,5 +1,5 @@
 {-# LANGUAGE OverloadedStrings    #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 {-|
 Module      : Main
 Copyright   : © 2023-2026 Albert Krewinkel

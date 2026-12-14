@@ -36,6 +36,6 @@ executable lint-codes
     -O1
     -Wall
     -Wcompat
-    -fwarn-missing-local-signatures
-    -fwarn-missing-deriving-strategies
-    -fno-warn-unticked-promoted-constructors
+    -Wmissing-local-signatures
+    -Wmissing-deriving-strategies
+    -Wno-unticked-promoted-constructors

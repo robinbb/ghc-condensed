@@ -1,5 +1,5 @@
 {-# LANGUAGE TypeFamilies, UndecidableInstances #-}
-{-# OPTIONS_GHC -Wnot #-}
+{-# OPTIONS_GHC -w #-}
 
 module Main where
 

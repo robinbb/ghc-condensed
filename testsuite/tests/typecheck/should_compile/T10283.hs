@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fdefer-type-errors -fno-warn-deferred-type-errors #-}
+{-# OPTIONS_GHC -fdefer-type-errors -Wno-deferred-type-errors #-}
 
 module T9834 where
 import Data.Function ((.))

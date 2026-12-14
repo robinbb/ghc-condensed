@@ -79,7 +79,6 @@ test-suite parsec-tests
   if impl(ghc >=8.0)
     ghc-options:
       -Wcompat -Wnoncanonical-monad-instances
-      -Wnoncanonical-monadfail-instances
 
   else
     build-depends: semigroups

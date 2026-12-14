@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-redundant-constraints -haddock #-}
+{-# OPTIONS_GHC -Wno-redundant-constraints -haddock #-}
 -- | Haddock comment,
 -- coming before the module
 module Haddock1 (

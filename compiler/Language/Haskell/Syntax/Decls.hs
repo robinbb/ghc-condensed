@@ -1457,8 +1457,6 @@ Thus the '-Wdeprecations' flag will enable all of the following:
     {-# WARNING in "deprecations" foo "This function is deprecated..." #-}
     {-# WARNING foo "This function is deprecated..." #-}
     {-# DEPRECATED foo "This function is deprecated..." #-}
-The '-Wwarnings-deprecations' flag is supported for backwards compatibility
-purposes as being equivalent to '-Wdeprecations'.
 
 The '-Wextended-warnings' warning group collects together all warnings with
 user-defined categories, so they can be enabled or disabled

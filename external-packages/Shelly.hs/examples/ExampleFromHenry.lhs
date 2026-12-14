@@ -17,7 +17,7 @@ Shelly tells you to start with this, so here it is:
 
 > {-# LANGUAGE OverloadedStrings #-}
 > {-# LANGUAGE ExtendedDefaultRules #-}
-> {-# OPTIONS_GHC -fno-warn-type-defaults #-}
+> {-# OPTIONS_GHC -Wno-type-defaults #-}
 > import Data.Eq ((==))
 > import Control.Monad (fail, (>>=), (>>))
 > import Data.String (fromString)

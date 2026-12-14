@@ -54,7 +54,7 @@ Test-Suite test-x509
                    , asn1-types
                    , x509
                    , cryptonite
-  ghc-options:       -Wall -fno-warn-orphans -fno-warn-missing-signatures
+  ghc-options:       -Wall -Wno-orphans -Wno-missing-signatures
 
 source-repository head
   type:     git

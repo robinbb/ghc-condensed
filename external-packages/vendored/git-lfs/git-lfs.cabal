@@ -16,7 +16,7 @@ Extra-Source-Files:
  CHANGELOG
 
 Library
-  GHC-Options: -Wall -fno-warn-tabs
+  GHC-Options: -Wall -Wno-tabs
   Default-Language: Haskell2010
   Exposed-Modules: Network.GitLFS
   Build-Depends:

@@ -5,7 +5,7 @@
 {-# LANGUAGE Trustworthy #-}
 
 -- This is needed because ErrorT is deprecated.
-{-# OPTIONS_GHC -fno-warn-warnings-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 
 
 {- |

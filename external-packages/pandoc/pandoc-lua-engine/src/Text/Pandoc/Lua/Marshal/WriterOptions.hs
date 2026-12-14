@@ -1,5 +1,5 @@
 {-# LANGUAGE OverloadedStrings    #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 {- |
    Module      : Text.Pandoc.Lua.Marshaling.WriterOptions
    Copyright   : © 2021-2024 Albert Krewinkel, John MacFarlane

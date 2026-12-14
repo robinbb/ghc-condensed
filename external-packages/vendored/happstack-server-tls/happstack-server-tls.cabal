@@ -37,7 +37,7 @@ source-repository head
 Library
     Default-language:    Haskell2010
     hs-source-dirs:    src
-    ghc-options:       -Wall -fno-warn-unused-do-bind
+    ghc-options:       -Wall -Wno-unused-do-bind
     Exposed-modules:   Happstack.Server.Internal.TimeoutSocketTLS
                        Happstack.Server.Internal.TLS
                        Happstack.Server.SimpleHTTPS

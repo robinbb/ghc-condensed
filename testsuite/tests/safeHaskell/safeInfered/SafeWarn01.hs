@@ -1,7 +1,7 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE Unsafe #-}
-{-# OPTIONS_GHC -fwarn-safe #-}
-{-# OPTIONS_GHC -fwarn-unsafe #-}
+{-# OPTIONS_GHC -Wsafe #-}
+{-# OPTIONS_GHC -Wunsafe #-}
 {-# OPTIONS_GHC -fenable-rewrite-rules #-}
 
 -- | Trivial Safe Module

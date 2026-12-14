@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-orphans #-} -- Not good reasons, but shouldn't be too fatal
+{-# OPTIONS_GHC -Wno-orphans #-} -- Not good reasons, but shouldn't be too fatal
 {-
 Sample renderings:
 

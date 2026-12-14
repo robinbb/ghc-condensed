@@ -1,7 +1,7 @@
 {-# LANGUAGE BangPatterns,
              TypeOperators,
              GADTs #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 {-# LANGUAGE Trustworthy #-}
 
 ------------------------------------------------------------------------

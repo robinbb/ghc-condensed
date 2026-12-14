@@ -1,12 +1,12 @@
 {-# LANGUAGE BangPatterns, OverloadedStrings, TemplateHaskell #-}
-{-# OPTIONS_GHC -fno-warn-missing-signatures #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-missing-signatures #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 
 {- 
 - Turn of deprecation warnings as these tests deliberately use 
 - deprecated types/functions to ensure that the library is backward compatible 
 -}
-{-# OPTIONS_GHC -fno-warn-warnings-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 
 module Web.JWTTestsCompat
   (

@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 module Spec.Stateful where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

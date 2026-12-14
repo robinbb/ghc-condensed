@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Werror -fwarn-missing-export-lists #-}
+{-# OPTIONS_GHC -Werror -Wmissing-export-lists #-}
 module ShouldCompile (foo) where
 
 import Data.String (String)

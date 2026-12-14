@@ -1,7 +1,7 @@
 -- | Tests for readers
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -fno-warn-missing-signatures #-}
+{-# OPTIONS_GHC -Wno-missing-signatures #-}
 module Tests.Properties.Read
     ( testRead
     ) where

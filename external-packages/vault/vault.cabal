@@ -65,7 +65,7 @@ library
     , hashable              >=1.1.2.5 && <1.6
     , unordered-containers  >=0.2.3.0 && <0.3
 
-  ghc-options:        -Wall -fno-warn-missing-signatures
+  ghc-options:        -Wall -Wno-missing-signatures
   hs-source-dirs:     src
   exposed-modules:
     Data.Unique.Really

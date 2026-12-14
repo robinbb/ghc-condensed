@@ -3,7 +3,7 @@
 {-# LANGUAGE Trustworthy #-} -- Imports internal modules
 #endif
 
-{-# OPTIONS_GHC -fno-warn-warnings-deprecations #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 -- |
 -- Module      :  Data.Attoparsec.Text.Lazy
 -- Copyright   :  Bryan O'Sullivan 2007-2015

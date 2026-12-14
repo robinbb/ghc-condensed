@@ -1,7 +1,7 @@
 {-# LANGUAGE GADTs, DeriveGeneric, StandaloneDeriving,
     GeneralizedNewtypeDeriving, ExistentialQuantification, RecordWildCards,
     CPP, NamedFieldPuns #-}
-{-# OPTIONS_GHC -fno-warn-name-shadowing -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-name-shadowing -Wno-orphans #-}
 
 -- |
 -- Remote GHCi message types and serialization.

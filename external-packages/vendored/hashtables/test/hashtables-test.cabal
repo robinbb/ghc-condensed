@@ -78,8 +78,8 @@ Executable compute-overhead
     ghc-options: -rtsopts
 
   if impl(ghc >= 6.12.0)
-    ghc-options: -Wall -fwarn-tabs -funbox-strict-fields -O2
-                 -fno-warn-unused-do-bind -threaded
+    ghc-options: -Wall -Wtabs -funbox-strict-fields -O2
+                 -Wno-unused-do-bind -threaded
   else
-    ghc-options: -Wall -fwarn-tabs -funbox-strict-fields -O2 -threaded
+    ghc-options: -Wall -Wtabs -funbox-strict-fields -O2 -threaded
 

@@ -1,6 +1,6 @@
 {-# LANGUAGE BangPatterns, OverloadedStrings, TemplateHaskell #-}
-{-# OPTIONS_GHC -fno-warn-missing-signatures #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-missing-signatures #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 module Web.JWTTests
   (
     main

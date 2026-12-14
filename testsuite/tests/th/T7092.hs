@@ -1,5 +1,5 @@
 {-# LANGUAGE TemplateHaskell #-}
-{-# OPTIONS_GHC -fwarn-name-shadowing #-}
+{-# OPTIONS_GHC -Wname-shadowing #-}
 
 -- Should not produce a name-shadowing warning (GHC 7.4 did)
 

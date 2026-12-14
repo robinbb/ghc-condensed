@@ -6,7 +6,7 @@
 --
 {-# LANGUAGE BangPatterns, CPP, GADTs, MagicHash #-}
 {-# LANGUAGE DeriveGeneric, RecordWildCards #-}
-{-# OPTIONS_GHC -fno-warn-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 module Benchmarks.Pure
     ( initEnv
     , benchmark
