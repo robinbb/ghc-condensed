@@ -120,7 +120,7 @@ test('T26072', js_broken(26578), compile, [''])                              ##
 test('T26072b', js_broken(26578), compile, [''])                             ##
 test('RepPolyArgument2', normal, compile, [''])                              ##
 test('RepPolyCase2', js_broken(26578), compile, [''])                        ##
-test('RepPolyRule3', normal, compile, [''])                                  ##
+test('RepPolyRule3', normal, compile_fail, [''])                                  ##
 test('RepPolyTuple2', normal, compile_and_run, [''])                         ##
 test('RepPolyTuple2b', normal, compile_and_run, [''])                        ##
 test('RepPolyTuple3', normal, compile_fail, [''])                            ##

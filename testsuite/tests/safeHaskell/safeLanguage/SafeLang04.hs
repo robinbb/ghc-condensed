@@ -20,6 +20,7 @@ lookupx [] _                      = Nothing
 lookupx ((t,a):xs) t' | t == t'   = Just a
                       | otherwise = lookupx xs t'
 
+{-# NOINLINE lookupx #-}
 {-# RULES "lookupx/T" lookupx = tLookup #-}
 tLookup :: [(T,a)] -> T -> Maybe a
 tLookup [] _                      = Nothing

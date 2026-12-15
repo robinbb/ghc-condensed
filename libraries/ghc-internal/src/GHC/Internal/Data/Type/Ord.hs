@@ -132,6 +132,6 @@ type Min m n = OrdCond (Compare m n) m m n
 -- @since base-4.16.0.0
 type OrdCond :: Ordering -> k -> k -> k -> k
 type family OrdCond o lt eq gt where
-  OrdCond 'LT lt eq gt = lt
-  OrdCond 'EQ lt eq gt = eq
-  OrdCond 'GT lt eq gt = gt
+  OrdCond 'LT lt _ _ = lt
+  OrdCond 'EQ _ eq _ = eq
+  OrdCond 'GT _ _ gt = gt

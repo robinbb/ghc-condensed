@@ -777,6 +777,7 @@ unconsEitherM (SealedConduitT p) = go p
 -- Since 1.2.3
 fuse :: Monad m => ConduitT a b m () -> ConduitT b c m r -> ConduitT a c m r
 fuse = (=$=)
+{-# INLINE [1] fuse #-}
 
 -- | Combine two @Conduit@s together into a new @Conduit@ (aka 'fuse').
 --
@@ -810,7 +811,7 @@ fuse = (=$=)
      -> ConduitT b c m r -- ^ downstream
      -> ConduitT a c m r
 (.|) = fuse
-{-# INLINE (.|) #-}
+{-# INLINE [1] (.|) #-}
 
 -- | The connect operator, which pulls data from a source and pushes to a sink.
 -- If you would like to keep the @Source@ open to be used for other
@@ -879,16 +880,6 @@ ConduitT left0 =$= ConduitT right0 = ConduitT $ \rest ->
 await :: Monad m => ConduitT i o m (Maybe i)
 await = ConduitT $ \f -> NeedInput (f . Just) (const $ f Nothing)
 {-# INLINE [0] await #-}
-
-await' :: Monad m
-       => ConduitT i o m r
-       -> (i -> ConduitT i o m r)
-       -> ConduitT i o m r
-await' f g = ConduitT $ \rest -> NeedInput
-    (\i -> unConduitT (g i) rest)
-    (const $ unConduitT f rest)
-{-# INLINE await' #-}
-{-# RULES "conduit: await >>= maybe" forall x y. await >>= maybe x y = await' x y #-}
 
 -- | Send a value downstream to the next component to consume. If the
 -- downstream component terminates, this call will never return control.
@@ -1329,7 +1320,7 @@ fuseUpstream up down = fmap fst (fuseBoth up down)
 -- @since 1.2.8
 runConduitPure :: ConduitT () Void Identity r -> r
 runConduitPure = runIdentity . runConduit
-{-# INLINE runConduitPure #-}
+{-# INLINE [0] runConduitPure #-}
 
 -- | Run a pipeline which acquires resources with @ResourceT@, and
 -- then run the @ResourceT@ transformer. This is equivalent to
@@ -1340,4 +1331,4 @@ runConduitRes :: MonadUnliftIO m
               => ConduitT () Void (ResourceT m) r
               -> m r
 runConduitRes = runResourceT . runConduit
-{-# INLINE runConduitRes #-}
+{-# INLINE [0] runConduitRes #-}

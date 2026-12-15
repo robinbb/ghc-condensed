@@ -233,7 +233,7 @@ type family GhcDiagnosticCode c = n | n -> c where
     -- Constructors of 'UselessSpecialisePragmaReason'
   GhcDiagnosticCode "UselessSpecialiseForClassMethodSelector"       = 93315
   GhcDiagnosticCode "UselessSpecialiseForNoInlineFunction"          = 38524
-  GhcDiagnosticCode "UselessSpecialiseNoSpecialisation"             = 66582
+  GhcDiagnosticCode "UselessSpecialiseNoSpecialisation"             = Outdated 66582
 
   -- Parser diagnostic codes
   GhcDiagnosticCode "PsErrParseLanguagePragma"                      = 68686

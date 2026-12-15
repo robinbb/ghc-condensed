@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Werror #-}
 
 module T3966 where
 

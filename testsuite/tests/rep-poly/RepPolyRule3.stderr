@@ -1,6 +1,5 @@
-RepPolyRule3.hs:19:11: warning: [GHC-53522] [-Wrule-lhs-equalities (in -Wdefault)]
-    Discarding RULE "g_id".
-    The LHS of this rule gave rise to equality constraints
+RepPolyRule3.hs:19:11: error: [GHC-53522]
+    The LHS of RULE "g_id" gave rise to equality constraints
     that GHC was unable to quantify over:
         (F WordRep ~ LiftedRep)
           arising from a representation-polymorphism check
@@ -8,11 +7,9 @@ RepPolyRule3.hs:19:11: warning: [GHC-53522] [-Wrule-lhs-equalities (in -Wdefault
         (IntRep ~ F WordRep)
           arising from a type equality TYPE IntRep ~ TYPE (F LiftedRep)
           at RepPolyRule3.hs:19:59
-    NB: this warning will become an error starting from GHC 9.18
 
-RepPolyRule3.hs:25:11: warning: [GHC-53522] [-Wrule-lhs-equalities (in -Wdefault)]
-    Discarding RULE "h_id".
-    The LHS of this rule gave rise to equality constraints
+RepPolyRule3.hs:25:11: error: [GHC-53522]
+    The LHS of RULE "h_id" gave rise to equality constraints
     that GHC was unable to quantify over:
         (F WordRep ~ LiftedRep)
           arising from a representation-polymorphism check
@@ -20,5 +17,4 @@ RepPolyRule3.hs:25:11: warning: [GHC-53522] [-Wrule-lhs-equalities (in -Wdefault
         (IntRep ~ F WordRep)
           arising from a type equality TYPE IntRep ~ TYPE (F LiftedRep)
           at RepPolyRule3.hs:25:54
-    NB: this warning will become an error starting from GHC 9.18
 

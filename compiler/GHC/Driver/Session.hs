@@ -2320,7 +2320,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnDodgyForeignImports -> warnSpec x
   Opt_WarnRedundantConstraints -> warnSpec x
   Opt_WarnInconsistentFlags -> warnSpec x
-  Opt_WarnInlineRuleShadowing -> warnSpec x
   Opt_WarnMissingImportList -> warnSpec x
   Opt_WarnMissingExportList -> warnSpec x
   Opt_WarnMissingLocalSignatures -> warnSpec x
@@ -2347,7 +2346,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnMissedExtraSharedLib -> warnSpec x
   Opt_WarnUntickedPromotedConstructors -> warnSpec x
   Opt_WarnRedundantBangPatterns -> warnSpec x
-  Opt_WarnRedundantStrictnessFlags -> warnSpec x
   Opt_WarnMissingPatternSynonymSignatures -> warnSpec x
   Opt_WarnMissingDerivingStrategies -> warnSpec x
   Opt_WarnSimplifiableClassConstraints -> warnSpec x
@@ -2371,10 +2369,7 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnIncompleteExportWarnings -> warnSpec x
   Opt_WarnDefaultedExceptionContext -> warnSpec x
   Opt_WarnViewPatternSignatures -> warnSpec x
-  Opt_WarnUselessSpecialisations -> warnSpec x
   Opt_WarnDeprecatedPragmas -> warnSpec x
-  Opt_WarnRuleLhsEqualities -> warnSpec x
-  Opt_WarnUnusableUnpackPragmas -> warnSpec x
   Opt_WarnUnrecognisedModifiers -> warnSpec x
   Opt_WarnSemaphoreOpenFailure -> warnSpec x
   Opt_WarnDefaultedCallStack -> warnSpec x

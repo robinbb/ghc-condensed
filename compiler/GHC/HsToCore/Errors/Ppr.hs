@@ -74,15 +74,9 @@ instance Diagnostic DsMessage where
               hang (text "Top-level" <+> text desc <+> text "aren't allowed:") 2 (ppr bind)
     DsUselessSpecialisePragma poly_nm is_dfun rea ->
       mkSimpleDecorated $
-        vcat [ what <+> pragma <+> text "pragma" <> why
-             , additional ]
+        text "Useless" <+> pragma <+> text "pragma" <> why
       where
         quoted_nm = quotes (ppr poly_nm)
-        what
-          | uselessSpecialisePragmaKeepAnyway rea
-          = text "Dubious"
-          | otherwise
-          = text "Ignoring useless"
         pragma = if is_dfun
                  then text "SPECIALISE instance"
                  else text "SPECIALISE"
@@ -91,27 +85,6 @@ instance Diagnostic DsMessage where
             text " for class selector:" <+> quoted_nm
           UselessSpecialiseForNoInlineFunction ->
             text " for NOINLINE function:" <+> quoted_nm
-          UselessSpecialiseNoSpecialisation ->
-            -- Omit the Name for a DFunId, as it will be internal and not
-            -- very illuminating to users who don't know what a DFunId is.
-            (if is_dfun then empty else text " for" <+> quoted_nm) <> dot
-
-        additional
-          | uselessSpecialisePragmaKeepAnyway rea
-          = -- No specialisation happening, but the pragma may still be useful.
-            -- For example (#25389):
-            --
-            --   data G a where { G1 :: G Int, G2 :: G Bool }
-            --   f :: G a -> a
-            --   f G1 = <branch1>; f G2 = <branch2>
-            --   {-# SPECIALISE f :: G Int -> Int #-}
-            --     -- In $sf, we get rid of dead code in <branch2>
-            vcat
-              [ text "The pragma does not specialise away any class dictionaries,"
-              , text "and neither is there any value specialisation."
-              ]
-          | otherwise
-          = empty
     DsOrphanRule rule
       -> mkSimpleDecorated $ text "Orphan rule:" <+> ppr rule
     DsRuleLhsTooComplicated orig_lhs lhs2
@@ -249,7 +222,7 @@ instance Diagnostic DsMessage where
     DsMaxPmCheckModelsReached{} -> ErrorWithoutFlag
     DsNonExhaustivePatterns{}   -> ErrorWithoutFlag
     DsTopLevelBindsNotAllowed{}                 -> ErrorWithoutFlag
-    DsUselessSpecialisePragma{}                 -> WarningWithFlag Opt_WarnUselessSpecialisations
+    DsUselessSpecialisePragma{}                 -> ErrorWithoutFlag
     DsOrphanRule{}                              -> WarningWithFlag Opt_WarnOrphans
     DsRuleLhsTooComplicated{}                   -> WarningWithoutFlag
     DsRuleIgnoredDueToConstructor{}             -> WarningWithoutFlag
@@ -261,8 +234,8 @@ instance Diagnostic DsMessage where
     DsWrongDoBind{}                             -> ErrorWithoutFlag
     DsUnusedDoBind{}                            -> ErrorWithoutFlag
     DsRecBindsNotAllowedForUnliftedTys{}        -> ErrorWithoutFlag
-    DsRuleMightInlineFirst{}                    -> WarningWithFlag Opt_WarnInlineRuleShadowing
-    DsAnotherRuleMightFireFirst{}               -> WarningWithFlag Opt_WarnInlineRuleShadowing
+    DsRuleMightInlineFirst{}                    -> ErrorWithoutFlag
+    DsAnotherRuleMightFireFirst{}               -> ErrorWithoutFlag
     DsIncompleteRecordSelector{}                -> ErrorWithoutFlag
 
   diagnosticHints = \case

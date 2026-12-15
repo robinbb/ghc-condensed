@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-inline-rule-shadowing #-}
 module Bug where
 
 -- regression test for #504:
@@ -10,8 +9,9 @@ import Prelude (fromInteger)
 import Prelude (error)
 
 {-# RULES
-  "foo" foo 1 = 1
+  "foo" forall x. foo (foo x) = foo x
 #-}
 
 foo 1 = 1
 foo _ = error "foo: unexpected argument"
+{-# NOINLINE foo #-}

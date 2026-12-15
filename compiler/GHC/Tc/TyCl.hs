@@ -90,7 +90,6 @@ import GHC.Types.SourceFile
 import GHC.Types.TypeEnv
 import GHC.Types.Unique
 import GHC.Types.Basic
-import GHC.Types.Error
 import qualified GHC.LanguageExtensions as LangExt
 
 import GHC.Data.FastString
@@ -248,14 +247,12 @@ The algorithm works as follows:
    See Note [Put instances at the end] in GHC.Rename.Module
 
 3. (in tcTyAndClassDecls)
-   Check all SCCs in order, skipping any that are blocked (FVs not in env),
-   flawed (unusable unpack pragmas), or fail (type errors)
+   Check all SCCs in order, skipping any that are blocked (FVs not in env)
+   or fail (type errors, an unusable unpack pragma among them)
    (3a) if none were skipped, we are done
-   (3b) if all were skipped and none are flawed, we are stuck;
-        report errors and exit (tcFailedTyClGroups)
-   (3c) if all were skipped and some are flawed, redo the pass
-        allowing flawed SCCs (tcTyClGroupsPass.go with strict=False)
-   (3d) if some were skipped and some weren't, we've made progress; iterate
+   (3b) if all were skipped, we are stuck; report errors and exit
+        (tcFailedTyClGroups)
+   (3c) if some were skipped and some weren't, we've made progress; iterate
 
 In the common case of lexical dependencies only, the algorithm is linear in the
 number of groups: it completes in one pass if the program is kind-correct, or
@@ -265,23 +262,17 @@ In the less common case of non-lexical dependencies, the algorithm is worst-case
 quadratic in the number of groups: if each pass manages to check only one group,
 we end up doing a pass per group.
 
-Now, regarding the "flawed" groups. These are the ones where the programmer used
-the {-# UNPACK #-} pragma on a field, yet we could not unpack (#3990)
-
-* One possible reason for this is that we lack a data instance in the
-  environment that would allow for the field to be unpacked, so it is beneficial
-  to treat this like a kind error: skip the flawed group and retry it in a later
-  pass, when we might have more data instances in the env.
-
-* However, if the /only/ reason a pass gets stuck is due to flawed groups,
-  then we can make progress by treating unpacking failure is a warning.
-
-This way we maximize unpacking with explicit {-# UNPACK #-} pragmas.
-Unfortunately, it does not help with -funbox-strict-fields.
+An {-# UNPACK #-} pragma on a field we cannot unpack (#3990) is an error in
+this compiler, so a group with one fails like a group with a kind error and
+is retried in a later pass the same way: one reason for the failure is that
+we lack a data instance in the environment that would allow the field to be
+unpacked, and a later pass may have it. A group whose pragma stays unusable
+fails in the end, with the error (tcFailedTyClGroups). GHC counted such a
+group as "flawed" rather than failed and, when flawed groups were all that
+was left, redid the pass accepting them with a warning; the warning is gone.
+This retrying maximizes unpacking with explicit {-# UNPACK #-} pragmas, but
+does not help with -funbox-strict-fields.
 See Note [Flaky -funbox-strict-fields with type/data families]
-
-Later we might check TyClGroups for other "flaws", but for now the property is
-just about unusable unpack pragmas.
 
 Finally, a short comment on why it is necessary to check whether a group is
 ready (FVs in the env) or blocked (FVs not in the env) using isReadyTyClGroup.
@@ -378,7 +369,7 @@ tcTyAndClassDecls tyclds_s
           -- The pass made no progress. We are stuck. Report errors and exit.
           tcFailedTyClGroups gs'
         else
-          -- Case (3b) of the algorithm in Note [Retrying TyClGroups]
+          -- Case (3c) of the algorithm in Note [Retrying TyClGroups]
           -- The pass made some progress. Iterate.
           go (acc' S.<> acc) gs'
 
@@ -405,42 +396,32 @@ tcTyClGroupsPass :: forall a.
       -> [TyClGroup GhcRn] -- Remaining groups in lexical dependency order
       -> TcM a)
   -> TcM a
-tcTyClGroupsPass all_gs thing_inside = go True ttcgs_zero mempty nilOL all_gs
+tcTyClGroupsPass all_gs thing_inside = go ttcgs_zero mempty nilOL all_gs
   where
-    go :: Bool                -- Strict pass, True <=> fail on unusable {-# UNPACK #-}
-       -> TcTyClGroupsStats
+    go :: TcTyClGroupsStats
        -> TcTyClGroupsAccum
        -> OrdList (TyClGroup GhcRn)  -- Skipped groups (accumulator)
        -> [TyClGroup GhcRn]          -- Groups to check
        -> TcM a
-    go strict !stats acc skipped_gs []
-      | strict, ttcgs_n_success stats == 0, ttcgs_n_flawed stats > 0 = do
-          -- Case (3b) of the algorithm in Note [Retrying TyClGroups]
-          -- The strict pass made no progress but found flawed groups;
-          -- now do a lax pass to allow them to succeed.
-          traceTc "tcTyClGroupsPass end of strict pass" (ppr stats)
-          go False ttcgs_zero acc nilOL (fromOL skipped_gs)
-      | otherwise = do
-          traceTc "tcTyClGroupsPass done" (ppr stats)
-          thing_inside acc (ttcgs_n_success stats) (fromOL skipped_gs)
-    go strict !stats acc skipped_gs (g:gs) = do
-      (stats', m_result) <- try_tc_group strict stats (null skipped_gs) g
+    go !stats acc skipped_gs [] = do
+      traceTc "tcTyClGroupsPass done" (ppr stats)
+      thing_inside acc (ttcgs_n_success stats) (fromOL skipped_gs)
+    go !stats acc skipped_gs (g:gs) = do
+      (stats', m_result) <- try_tc_group stats (null skipped_gs) g
       case m_result of
         Nothing ->
-          go strict stats' acc (skipped_gs `snocOL` g) gs
+          go stats' acc (skipped_gs `snocOL` g) gs
         Just (tcg_env, acc') ->
           setGblEnv tcg_env $
-          go strict stats' (acc' S.<> acc) skipped_gs gs
+          go stats' (acc' S.<> acc) skipped_gs gs
 
-    try_tc_group :: Bool   -- Strict pass, True <=> fail on unusable {-# UNPACK #-}
-                 -> TcTyClGroupsStats
+    try_tc_group :: TcTyClGroupsStats
                  -> Bool   -- True <=> No groups skipped this pass (yet)
                  -> TyClGroup GhcRn
                  -> TcM (TcTyClGroupsStats, Maybe (TcGblEnv, TcTyClGroupsAccum))
-    try_tc_group strict stats no_skipped g = do
+    try_tc_group stats no_skipped g = do
       tcg_env <- getGblEnv
-      let on_flawed    = (ttcgs_inc_flawed  stats, Nothing)
-          on_failed    = (ttcgs_inc_failed  stats, Nothing)
+      let on_failed    = (ttcgs_inc_failed  stats, Nothing)
           on_blocked   = (ttcgs_inc_blocked stats, Nothing)
           on_success r = (ttcgs_inc_success stats, Just r)
           ready = no_skipped || isReadyTyClGroup tcg_env g
@@ -449,73 +430,30 @@ tcTyClGroupsPass all_gs thing_inside = go True ttcgs_zero mempty nilOL all_gs
               -- satisfied by the preceding groups; no need for the ready check,
               -- this avoids some lookups in tcg_env
 
-          -- See Note [Expedient use of diagnostics in tcTyClGroupsPass]
-          set_opts action
-            | strict    = setWOptM Opt_WarnUnusableUnpackPragmas action
-            | otherwise = action
-          validate _ msgs _
-            | strict    = not (unpackErrorsFound msgs)
-            | otherwise = True
-
       if not ready then return on_blocked else
-        tryTcDiscardingErrs' validate
-                             (return on_flawed)
-                             (return on_failed)
-                             (on_success <$> set_opts (tcTyClGroup g))
+        tryTcDiscardingErrs (return on_failed)
+                            (on_success <$> tcTyClGroup g)
 
 data TcTyClGroupsStats =
   TcTyClGroupsStats
     { ttcgs_n_success   :: !Int   -- ^ Number of successfully checked groups
     , ttcgs_n_blocked   :: !Int   -- ^ Number of groups whose FVs are not in the env
     , ttcgs_n_failed    :: !Int   -- ^ Number of groups that failed with an error
-    , ttcgs_n_flawed    :: !Int   -- ^ Number of groups that did not pass validation
     }
 
 ttcgs_zero :: TcTyClGroupsStats
-ttcgs_zero = TcTyClGroupsStats 0 0 0 0
+ttcgs_zero = TcTyClGroupsStats 0 0 0
 
-ttcgs_inc_success, ttcgs_inc_blocked, ttcgs_inc_failed, ttcgs_inc_flawed :: TcTyClGroupsStats -> TcTyClGroupsStats
+ttcgs_inc_success, ttcgs_inc_blocked, ttcgs_inc_failed :: TcTyClGroupsStats -> TcTyClGroupsStats
 ttcgs_inc_success stats = stats { ttcgs_n_success = 1 + ttcgs_n_success stats }
 ttcgs_inc_blocked stats = stats { ttcgs_n_blocked = 1 + ttcgs_n_blocked stats }
 ttcgs_inc_failed  stats = stats { ttcgs_n_failed  = 1 + ttcgs_n_failed stats }
-ttcgs_inc_flawed  stats = stats { ttcgs_n_flawed  = 1 + ttcgs_n_flawed stats }
 
 instance Outputable TcTyClGroupsStats where
   ppr stats =
     vcat [ text "n_success =" <+> ppr (ttcgs_n_success stats)
          , text "n_blocked =" <+> ppr (ttcgs_n_blocked stats)
-         , text "n_failed  =" <+> ppr (ttcgs_n_failed  stats)
-         , text "n_flawed  =" <+> ppr (ttcgs_n_flawed  stats) ]
-
--- See Note [Expedient use of diagnostics in tcTyClGroupsPass]
-unpackErrorsFound :: Messages TcRnMessage -> Bool
-unpackErrorsFound = any is_unpack_error
-  where
-    is_unpack_error :: TcRnMessage -> Bool
-    is_unpack_error (TcRnMessageWithInfo _ (TcRnMessageDetailed _ msg)) = is_unpack_error msg
-    is_unpack_error (TcRnWithHsDocContext _ msg) = is_unpack_error msg
-    is_unpack_error (TcRnBadFieldAnnotation _ _ UnusableUnpackPragma) = True
-    is_unpack_error _ = False
-
-{- Note [Expedient use of diagnostics in tcTyClGroupsPass]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In tcTyClGroupsPass.go with strict=True, we want to skip "flawed" groups, i.e.
-groups with unusable unpack pragmas, as explained in Note [Retrying TyClGroups].
-To detect these unusable {-# UNPACK #-} pragmas, we currently piggy-back on the
-diagnostics infrastructure:
-
-  1. (setWOptM Opt_WarnUnusableUnpackPragmas) to enable the warning.
-     The warning is on by default, but the user may have disabled it with
-     -Wno-unusable-unpack-pragmas, in which case we need to turn it back on.
-
-  2. (unpackErrorsFound msgs) to check if UnusableUnpackPragma is one of the
-     collected diagnostics.  This is somewhat unpleasant because of the need to
-     recurse into TcRnMessageWithInfo and TcRnWithHsDocContext.
-
-Arguably, this is not a principled solution, because diagnostics are meant for
-the user and here we inspect them to determine the order of type-checking. The
-only reason for the current setup is that it was the easy thing to do.
--}
+         , text "n_failed  =" <+> ppr (ttcgs_n_failed  stats) ]
 
 isReadyTyClGroup :: TcGblEnv -> TyClGroup GhcRn -> Bool
 isReadyTyClGroup tcg_env TyClGroup{group_ext = deps} =
@@ -5028,7 +4966,7 @@ checkValidTyCon tc
 --
 -- Only fields whose type is known to be lifted are collected: unlifted
 -- fields are unconditionally strict, and annotating one with @!@ or
--- @~@ would trigger @-Wredundant-strictness-flags@.
+-- @~@ is an error ('TcRnBangOnUnliftedType').
 conImplicitStrictnessFields :: DataCon -> Maybe (Name, NonEmpty ImplicitStrictnessField)
 conImplicitStrictnessFields con
   | Just ne_fields <- NE.nonEmpty fields
@@ -5171,19 +5109,19 @@ checkValidDataCon dflags existential_ok tc con
                , not (isUnliftedType orig_arg_ty)
                = addDiagnosticTc (bad_bang n UnpackWithoutStrictness)
 
-               -- Warn about a redundant ! on an unlifted type
+               -- Reject a redundant ! on an unlifted type
                -- e.g.   data T = MkT !Int#
                | HsSrcBang _ _ SrcStrict <- bang
                , isUnliftedType orig_arg_ty
                = addDiagnosticTc $ TcRnBangOnUnliftedType orig_arg_ty
 
-               -- Warn about a ~ on an unlifted type (#21951)
+               -- Reject a ~ on an unlifted type (#21951)
                -- e.g.   data T = MkT ~Int#
                | HsSrcBang _ _ SrcLazy <- bang
                , isUnliftedType orig_arg_ty
                = addDiagnosticTc $ TcRnLazyBangOnUnliftedType orig_arg_ty
 
-               -- Warn about unusable UNPACK pragmas
+               -- Reject unusable UNPACK pragmas
                -- e.g.   data T a = MkT {-# UNPACK #-} !a      -- Can't unpack
                | HsSrcBang _ want_unpack _ <- bang
 
@@ -5195,7 +5133,7 @@ checkValidDataCon dflags existential_ok tc con
                -- may attempt to UNPACK an abstract type.  The test here will
                -- conclude that this is unusable, but it might become usable
                -- when we actually fill in the abstract type.  As such, don't
-               -- warn in this case (it gives users the wrong idea about whether
+               -- complain in this case (it gives users the wrong idea about whether
                -- or not UNPACK on abstract types is supported; it is!)
                , isHomeUnitDefinite (hsc_home_unit hsc_env)
                = addDiagnosticTc (bad_bang n UnusableUnpackPragma)

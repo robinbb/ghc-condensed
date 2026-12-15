@@ -884,7 +884,6 @@ data WarningFlag =
    | Opt_WarnUnsupportedCallingConventions
    | Opt_WarnUnsupportedLlvmVersion
    | Opt_WarnMissedExtraSharedLib
-   | Opt_WarnInlineRuleShadowing
    | Opt_WarnTypedHoles
    | Opt_WarnPartialTypeSignatures
    | Opt_WarnMissingExportedSignatures
@@ -913,7 +912,6 @@ data WarningFlag =
    | Opt_WarnMissingKindSignatures                   -- ^ @since 9.2
    | Opt_WarnMissingPolyKindSignatures               -- ^ @since 9.8
    | Opt_WarnMissingExportedPatternSynonymSignatures -- ^ @since 9.2
-   | Opt_WarnRedundantStrictnessFlags                -- ^ @since 9.4
    | Opt_WarnUnicodeBidirectionalFormatCharacters    -- ^ @since 9.0.2
    | Opt_WarnGADTMonoLocalBinds                      -- ^ @since 9.4
    | Opt_WarnTypeEqualityOutOfScope                  -- ^ @since 9.4
@@ -926,13 +924,10 @@ data WarningFlag =
    | Opt_WarnInconsistentFlags                       -- ^ @since 9.8
    | Opt_WarnDefaultedExceptionContext               -- ^ @since 9.10
    | Opt_WarnViewPatternSignatures                   -- ^ @since 9.12
-   | Opt_WarnUselessSpecialisations                  -- ^ @since 9.14
    | Opt_WarnDeprecatedPragmas                       -- ^ @since 9.14
-   | Opt_WarnRuleLhsEqualities
        -- ^ @since 9.14, scheduled to be removed in 9.18
        --
        -- See Note [Quantifying over equalities in RULES] in GHC.Tc.Gen.Sig
-   | Opt_WarnUnusableUnpackPragmas                   -- ^ @since 9.14
    | Opt_WarnUnrecognisedModifiers                   -- ^ @since 10.0
    | Opt_WarnSemaphoreOpenFailure                   -- Since 10.0.1
    | Opt_WarnDefaultedCallStack                      -- ^ @since 10.2
@@ -955,7 +950,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnDerivingDefaults                        -> "deriving-defaults" :| []
   Opt_WarnDodgyForeignImports                     -> "dodgy-foreign-imports" :| []
   Opt_WarnRedundantConstraints                    -> "redundant-constraints" :| []
-  Opt_WarnInlineRuleShadowing                     -> "inline-rule-shadowing" :| []
   Opt_WarnMissingImportList                       -> "missing-import-lists" :| []
   Opt_WarnMissingExportList                       -> "missing-export-lists" :| []
   Opt_WarnMissingLocalSignatures                  -> "missing-local-signatures" :| []
@@ -982,7 +976,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnMissedExtraSharedLib                    -> "missed-extra-shared-lib" :| []
   Opt_WarnUntickedPromotedConstructors            -> "unticked-promoted-constructors" :| []
   Opt_WarnRedundantBangPatterns                   -> "redundant-bang-patterns" :| []
-  Opt_WarnRedundantStrictnessFlags                -> "redundant-strictness-flags" :| []
   Opt_WarnMissingPatternSynonymSignatures         -> "missing-pattern-synonym-signatures" :| []
   Opt_WarnMissingDerivingStrategies               -> "missing-deriving-strategies" :| []
   Opt_WarnSimplifiableClassConstraints            -> "simplifiable-class-constraints" :| []
@@ -1007,10 +1000,7 @@ warnFlagNames wflag = case wflag of
   Opt_WarnInconsistentFlags                       -> "inconsistent-flags" :| []
   Opt_WarnDefaultedExceptionContext               -> "defaulted-exception-context" :| []
   Opt_WarnViewPatternSignatures                   -> "view-pattern-signatures" :| []
-  Opt_WarnUselessSpecialisations                  -> "useless-specialisations" :| ["useless-specializations"]
   Opt_WarnDeprecatedPragmas                       -> "deprecated-pragmas" :| []
-  Opt_WarnRuleLhsEqualities                       -> "rule-lhs-equalities" :| []
-  Opt_WarnUnusableUnpackPragmas                   -> "unusable-unpack-pragmas" :| []
   Opt_WarnUnrecognisedModifiers                   -> "unrecognised-modifiers" :| []
   Opt_WarnSemaphoreOpenFailure                   -> "semaphore-open-failure" :| []
   Opt_WarnDefaultedCallStack                      -> "defaulted-callstack" :| []
@@ -1121,7 +1111,6 @@ standardWarnings -- see Note [Documenting warning flags]
         Opt_WarnAmbiguousFields,
         Opt_WarnUnsupportedCallingConventions,
         Opt_WarnDodgyForeignImports,
-        Opt_WarnInlineRuleShadowing,
         Opt_WarnUnsupportedLlvmVersion,
         Opt_WarnMissedExtraSharedLib,
         Opt_WarnSimplifiableClassConstraints,
@@ -1136,10 +1125,7 @@ standardWarnings -- see Note [Documenting warning flags]
         Opt_WarnTypeEqualityOutOfScope,
         Opt_WarnImplicitRhsQuantification, -- was in -Wcompat since 9.8, enabled by default since 9.14, to turn into a hard error in 10.2 (#25911)
         Opt_WarnViewPatternSignatures,
-        Opt_WarnUselessSpecialisations,
         Opt_WarnDeprecatedPragmas,
-        Opt_WarnRuleLhsEqualities,
-        Opt_WarnUnusableUnpackPragmas,
         Opt_WarnUnrecognisedModifiers,
         Opt_WarnSemaphoreOpenFailure,
         Opt_WarnTrustworthySafe, -- in -Wall upstream; on by default in this fork since 2026-12-13

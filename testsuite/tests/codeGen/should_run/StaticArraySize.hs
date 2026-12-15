@@ -72,7 +72,7 @@ sumArray marr = go 0 0
       | otherwise = return acc
     len = lengthM marr
 
-data MArray = MArray { unMArray :: !(MutableArray# RealWorld Int) }
+data MArray = MArray { unMArray :: MutableArray# RealWorld Int }
 
 newArray :: Int -> IO MArray
 newArray (I# sz#) = IO $ \s -> case newArray# sz# 1 s of

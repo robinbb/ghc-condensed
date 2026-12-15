@@ -451,8 +451,8 @@ instance Binary ByteArray where
             freezeByteArray arr
 
 -- wrapper for ByteArray#
-data ByteArray = BA  {-# UNPACK #-} !ByteArray#
-data MBA       = MBA {-# UNPACK #-} !(MutableByteArray# RealWorld)
+data ByteArray = BA  ByteArray#
+data MBA       = MBA (MutableByteArray# RealWorld)
 
 newByteArray :: Int# -> IO MBA
 newByteArray sz = IO $ \s ->

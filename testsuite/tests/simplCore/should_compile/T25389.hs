@@ -1,6 +1,5 @@
 {-# LANGUAGE GADTs #-}
 
-{-# OPTIONS_GHC -Wno-useless-specialisations #-}
 
 module T25389 where
 

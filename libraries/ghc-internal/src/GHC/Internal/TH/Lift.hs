@@ -10,7 +10,6 @@
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE DeriveLift #-}
 {-# LANGUAGE StandaloneDeriving #-}
-{-# OPTIONS_GHC -Wno-inline-rule-shadowing #-}
 
 {-# OPTIONS_GHC -fdefines-known-key-names #-}
     -- Defines Lift

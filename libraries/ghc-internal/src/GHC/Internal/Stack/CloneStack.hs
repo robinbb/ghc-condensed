@@ -30,7 +30,7 @@ import GHC.Internal.Stable
 -- | A frozen snapshot of the state of an execution stack.
 --
 -- @since base-4.17.0.0
-data StackSnapshot = StackSnapshot !StackSnapshot#
+data StackSnapshot = StackSnapshot StackSnapshot#
 
 foreign import prim "stg_cloneMyStackzh" cloneMyStack# :: State# RealWorld -> (# State# RealWorld, StackSnapshot# #)
 

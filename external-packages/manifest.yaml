@@ -21,6 +21,11 @@ packages:
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 1 module has a wildcard for its; the cabal, purescript
     copies carry the same edit.
+    Later hunk: a rule that may never fire is an error in this compiler, so
+    the "tabulate/index" rules of Data.Functor.Rep and
+    Data.Functor.Contravariant.Rep, on the class method `index`, are
+    deleted, and the cabal file's -Wno-inline-rule-shadowing with them; the
+    cabal, purescript copies carry the same edit.
 
 - name: aeson
   version: 2.3.2.0
@@ -3517,6 +3522,9 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 1
     module loses its fromIntegral, realToFrac, toInteger or toRational calls
     at one type.
+    Later hunk: a strictness flag on an unlifted field is an error in this
+    compiler, so the two array fields of Data.HashMap.Internal.Array lose
+    their bangs; the cabal, libtests, purescript copies carry the same edit.
 - name: utf8-string
   version: 1.0.2
   tier: 1
@@ -4081,6 +4089,9 @@ packages:
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 2 modules have wildcards for theirs; the purescript
     copy carries the same edit.
+    Later hunk: a strictness flag on an unlifted field is an error in this
+    compiler, so Basement.UTF8.Table's `unTable` loses its bang; the
+    purescript copy carries the same edit.
 
 - name: bimap
   version: 0.5.0
@@ -4200,6 +4211,9 @@ packages:
     git: https://github.com/vincenthz/hs-byteable.git
     tag: v0.1.1
   tests: false
+  patched: >-
+    Later hunk: a rule that may never fire is an error in this compiler, so
+    `constEqBytes` takes a NOINLINE [1] pragma for its rule.
 - name: byteorder
   version: 1.0.4
   tier: 2
@@ -4784,6 +4798,11 @@ packages:
     2 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used); the purescript copy carries
     the same edit.
+    Later hunk: a rule that may never fire is an error in this compiler, so
+    `fuse`, `(.|)`, `runConduitPure` and `runConduitRes` take phased INLINE
+    pragmas for the fusion rules that mention them, and the three rules on
+    base's `maybe` and `either`, which cannot take one, are deleted with the
+    helper `await'`; the purescript copy carries the same edit.
 - name: conduit-extra
   version: 1.3.8
   tier: 2
@@ -7420,6 +7439,10 @@ packages:
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 1 module has a wildcard for its; the purescript copy
     carries the same edit.
+    Later hunk: a rule whose left-hand side gives rise to equality
+    constraints is an error in this compiler, so the five `ointercalate`
+    rules of Data.MonoTraversable, which GHC dropped, are deleted; the
+    purescript copy carries the same edit.
   reason: >-
     test/Main.hs binds its Containers helper test with let and no signature and
     applies it at Map, IntMap and HashMap; this compiler infers it monomorphic
@@ -9213,6 +9236,9 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 1
     module loses its fromIntegral, realToFrac, toInteger or toRational calls
     at one type; the purescript copy carries the same edit.
+    Later hunk: a rule that may never fire is an error in this compiler, so
+    the rule on base's `fromIntegral`, which cannot take a phase, is
+    deleted; the purescript copy carries the same edit.
 - name: unliftio
   version: 0.2.25.1
   tier: 2
@@ -10376,6 +10402,8 @@ packages:
   tests: false
   patched: >-
     deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses mtl, which no module of it imports
+    Later hunk: a rule that may never fire is an error in this compiler, so
+    `maybeMP` takes a phased INLINE pragma for its rule.
 - name: js-chart
   version: 2.9.4.1
   tier: 3

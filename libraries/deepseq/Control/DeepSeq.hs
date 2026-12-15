@@ -156,7 +156,7 @@ data One
 
 data family RnfArgs arity a
 
-data instance RnfArgs Zero a = RnfArgs0
+data instance RnfArgs Zero _ = RnfArgs0
 
 newtype instance RnfArgs One a = RnfArgs1 (a -> ())
 

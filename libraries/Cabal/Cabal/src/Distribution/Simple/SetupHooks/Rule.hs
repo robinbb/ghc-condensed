@@ -549,7 +549,7 @@ computeRules verbosity inputs (Rules rs) = do
 data family Static (scope :: Scope) :: Hs.Type -> Hs.Type
 
 newtype instance Static User fnTy = UserStatic {userStaticPtr :: StaticPtr fnTy}
-newtype instance Static System fnTy = SystemStatic {userStaticKey :: StaticKey}
+newtype instance Static System _ = SystemStatic {userStaticKey :: StaticKey}
   deriving newtype (Eq, Ord, Show, Binary)
 
 systemStatic :: Static User fnTy -> Static System fnTy

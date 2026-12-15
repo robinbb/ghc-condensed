@@ -1398,7 +1398,7 @@ data TcRnMessage where
                           -> NE.NonEmpty CoAxBranch -- ^ the family equations
                           -> TcRnMessage
 
-  {-| TcRnBangOnUnliftedType is a warning (controlled by -Wredundant-strictness-flags) that
+  {-| TcRnBangOnUnliftedType is an error, with no flag, that
       occurs when a strictness annotation is applied to an unlifted type.
 
       Example(s):
@@ -1409,7 +1409,7 @@ data TcRnMessage where
   -}
   TcRnBangOnUnliftedType :: !Type -> TcRnMessage
 
-  {-| TcRnLazyBangOnUnliftedType is a warning (controlled by -Wredundant-strictness-flags) that
+  {-| TcRnLazyBangOnUnliftedType is an error, with no flag, that
       occurs when a lazy annotation is applied to an unlifted type.
 
       Example(s):
@@ -3125,8 +3125,8 @@ data TcRnMessage where
     -> HsExpr GhcRn -- ^ Bad expression
     -> TcRnMessage
 
-  {-| TcRnRuleLhsEqualities is a warning, controlled by '-Wrule-lhs-equalities',
-      that is triggered by a RULE whose LHS contains equality constraints
+  {-| TcRnRuleLhsEqualities is an error, with no flag, that is triggered by
+      a RULE whose LHS contains equality constraints
       (of a certain form, such as @F a ~ b@ for a type family @F@).
 
       Test case: typecheck/should_compile/RuleEqs
@@ -6094,7 +6094,7 @@ data BadFieldAnnotationReason where
   UnpackWithoutStrictness :: BadFieldAnnotationReason
   {-| An UNPACK pragma is unusable.
 
-    A possible reason for this warning is that the UNPACK pragma was applied to
+    A possible reason for this error is that the UNPACK pragma was applied to
     one of the following:
 
       * a function type @a -> b@

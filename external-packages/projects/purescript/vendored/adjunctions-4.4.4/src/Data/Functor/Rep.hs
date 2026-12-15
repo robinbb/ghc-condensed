@@ -231,9 +231,6 @@ instance GIndex f => GIndex (M1 i c f) where
 -- An infinite type! 'WrappedRep' breaks the potentially infinite loop.
 newtype WrappedRep f = WrapRep { unwrapRep :: Rep f }
 
-{-# RULES
-"tabulate/index" forall t. tabulate (index t) = t #-}
-
 -- | 'tabulate' and 'index' form two halves of an isomorphism.
 --
 -- This can be used with the combinators from the @lens@ package.

@@ -1430,15 +1430,12 @@ instance Diagnostic TcRnMessage where
           UnboundVariable uv nis -> pprScopeError uv nis
           IllegalExpression -> text "Illegal expression:" <+> ppr bad_e
     TcRnRuleLhsEqualities ruleName _lhs cts -> mkSimpleDecorated $
-      text "Discarding RULE" <+> doubleQuotes (ftext ruleName) <> dot
-      $$
       hang
-        (sep [ text "The LHS of this rule gave rise to equality constraints"
+        (sep [ text "The LHS of RULE" <+> doubleQuotes (ftext ruleName)
+                 <+> text "gave rise to equality constraints"
              , text "that GHC was unable to quantify over:" ]
         )
         4 (pprWithArising $ NE.toList cts)
-      $$
-      text "NB: this warning will become an error starting from GHC 9.18"
     TcRnDuplicateRoleAnnot list -> mkSimpleDecorated $
       hang (text "Duplicate role annotations for" <+>
             quotes (ppr $ roleAnnotDeclName first_decl) <> colon)
@@ -2099,9 +2096,9 @@ instance Diagnostic TcRnMessage where
     TcRnFamInstNotInjective{}
       -> ErrorWithoutFlag
     TcRnBangOnUnliftedType{}
-      -> WarningWithFlag Opt_WarnRedundantStrictnessFlags
+      -> ErrorWithoutFlag
     TcRnLazyBangOnUnliftedType{}
-      -> WarningWithFlag Opt_WarnRedundantStrictnessFlags
+      -> ErrorWithoutFlag
     TcRnMultipleDefaultDeclarations{}
       -> ErrorWithoutFlag
     TcRnBadDefaultType{}
@@ -2359,7 +2356,7 @@ instance Diagnostic TcRnMessage where
     TcRnIllegalRuleLhs{}
       -> ErrorWithoutFlag
     TcRnRuleLhsEqualities{}
-      -> WarningWithFlag Opt_WarnRuleLhsEqualities
+      -> ErrorWithoutFlag
     TcRnDuplicateRoleAnnot{}
       -> ErrorWithoutFlag
     TcRnDuplicateKindSig{}
@@ -2405,7 +2402,7 @@ instance Diagnostic TcRnMessage where
     TcRnBadFieldAnnotation _ _ LazyFieldsDisabled
       -> ErrorWithoutFlag
     TcRnBadFieldAnnotation _ _ UnusableUnpackPragma
-      -> WarningWithFlag Opt_WarnUnusableUnpackPragmas
+      -> ErrorWithoutFlag
     TcRnBadFieldAnnotation{}
       -> WarningWithoutFlag
     TcRnSuperclassCycle{}
@@ -6066,7 +6063,7 @@ pprBadFieldAnnotationReason = \case
   UnpackWithoutStrictness ->
     text "UNPACK pragma lacks '!'"
   UnusableUnpackPragma ->
-    text "Ignoring unusable UNPACK pragma"
+    text "Unusable UNPACK pragma"
 
 pprSuperclassCycleDetail :: SuperclassCycleDetail -> SDoc
 pprSuperclassCycleDetail = \case

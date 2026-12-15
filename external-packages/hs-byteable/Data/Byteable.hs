@@ -51,6 +51,7 @@ instance Byteable ByteString where
 -- overall result early in the processing.
 constEqBytes :: Byteable a => a -> a -> Bool
 constEqBytes a b = constEqByteString (toBytes a) (toBytes b)
+{-# NOINLINE [1] constEqBytes #-}
 {-# RULES "constEqBytes/ByteString" constEqBytes = constEqByteString #-}
 
 {-# INLINE constEqByteString #-}

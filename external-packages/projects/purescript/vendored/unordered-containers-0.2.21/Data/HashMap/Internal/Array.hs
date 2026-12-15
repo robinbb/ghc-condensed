@@ -126,7 +126,7 @@ if not ((_lhs_) _op_ (_rhs_)) then error ("Data.HashMap.Internal.Array." ++ (_fu
 #endif
 
 data Array a = Array {
-      unArray :: !(SmallArray# a)
+      unArray :: SmallArray# a
     }
 
 instance Show a => Show (Array a) where
@@ -158,7 +158,7 @@ length ary = I# (sizeofSmallArray# (unArray ary))
 {-# INLINE length #-}
 
 data MArray s a = MArray {
-      unMArray :: !(SmallMutableArray# s a)
+      unMArray :: SmallMutableArray# s a
     }
 
 lengthM :: MArray s a -> ST s Int

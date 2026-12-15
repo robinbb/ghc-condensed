@@ -4,7 +4,7 @@ module Data.Sum.Experimental where
   type Sum# :: forall (reps :: [GHC.Internal.Types.RuntimeRep]). TupleArgKind# reps -> TYPE (GHC.Internal.Types.SumRep reps)
   type family Sum# ts where
       Sum# '() = (TypeError ...)
-    forall (r :: GHC.Internal.Types.RuntimeRep) (a :: TYPE r). Sum# a = (TypeError ...)
+    forall (_1 :: GHC.Internal.Types.RuntimeRep) (_2 :: TYPE _1). Sum# _2 = (TypeError ...)
     forall (k0 :: GHC.Internal.Types.RuntimeRep) (k1 :: GHC.Internal.Types.RuntimeRep) (a :: TYPE k0) (b :: TYPE k1). Sum# '(a, b) = (# a | b #)
     forall (k0 :: GHC.Internal.Types.RuntimeRep) (k1 :: GHC.Internal.Types.RuntimeRep) (k2 :: GHC.Internal.Types.RuntimeRep) (a :: TYPE k0) (b :: TYPE k1) (c :: TYPE k2). Sum# '(a, b, c) = (# a | b | c #)
     forall (k0 :: GHC.Internal.Types.RuntimeRep) (k1 :: GHC.Internal.Types.RuntimeRep) (k2 :: GHC.Internal.Types.RuntimeRep) (k3 :: GHC.Internal.Types.RuntimeRep) (a :: TYPE k0) (b :: TYPE k1) (c :: TYPE k2) (d :: TYPE k3). Sum# '(a, b, c, d) = (# a | b | c | d #)
@@ -3543,7 +3543,7 @@ module Data.Tuple.Experimental where
   type Tuple# :: forall (reps :: [GHC.Internal.Types.RuntimeRep]). TupleArgKind# reps -> TYPE (GHC.Internal.Types.TupleRep reps)
   type family Tuple# ts where
       Tuple# '() = (# #)
-    forall (r :: GHC.Internal.Types.RuntimeRep) (a :: TYPE r). Tuple# a = (TypeError ...)
+    forall (_1 :: GHC.Internal.Types.RuntimeRep) (_2 :: TYPE _1). Tuple# _2 = (TypeError ...)
     forall (k0 :: GHC.Internal.Types.RuntimeRep) (k1 :: GHC.Internal.Types.RuntimeRep) (a :: TYPE k0) (b :: TYPE k1). Tuple# '(a, b) = (# a, b #)
     forall (k0 :: GHC.Internal.Types.RuntimeRep) (k1 :: GHC.Internal.Types.RuntimeRep) (k2 :: GHC.Internal.Types.RuntimeRep) (a :: TYPE k0) (b :: TYPE k1) (c :: TYPE k2). Tuple# '(a, b, c) = (# a, b, c #)
     forall (k0 :: GHC.Internal.Types.RuntimeRep) (k1 :: GHC.Internal.Types.RuntimeRep) (k2 :: GHC.Internal.Types.RuntimeRep) (k3 :: GHC.Internal.Types.RuntimeRep) (a :: TYPE k0) (b :: TYPE k1) (c :: TYPE k2) (d :: TYPE k3). Tuple# '(a, b, c, d) = (# a, b, c, d #)
@@ -6010,8 +6010,8 @@ module GHC.PrimOps where
   type family MultMul a b where
     forall (x :: Multiplicity). MultMul One x = x
     forall (x :: Multiplicity). MultMul x One = x
-    forall (x :: Multiplicity). MultMul Many x = Many
-    forall (x :: Multiplicity). MultMul x Many = Many
+    forall (_1 :: Multiplicity). MultMul Many _1 = Many
+    forall (_1 :: Multiplicity). MultMul _1 Many = Many
   type Multiplicity :: Type
   data Multiplicity = One | Many
   type role MutVar# nominal representational
@@ -9399,7 +9399,7 @@ module Prelude.Experimental where
   type Sum# :: forall (reps :: [GHC.Internal.Types.RuntimeRep]). TupleArgKind# reps -> TYPE (GHC.Internal.Types.SumRep reps)
   type family Sum# ts where
       Sum# '() = (TypeError ...)
-    forall (r :: GHC.Internal.Types.RuntimeRep) (a :: TYPE r). Sum# a = (TypeError ...)
+    forall (_1 :: GHC.Internal.Types.RuntimeRep) (_2 :: TYPE _1). Sum# _2 = (TypeError ...)
     forall (k0 :: GHC.Internal.Types.RuntimeRep) (k1 :: GHC.Internal.Types.RuntimeRep) (a :: TYPE k0) (b :: TYPE k1). Sum# '(a, b) = (# a | b #)
     forall (k0 :: GHC.Internal.Types.RuntimeRep) (k1 :: GHC.Internal.Types.RuntimeRep) (k2 :: GHC.Internal.Types.RuntimeRep) (a :: TYPE k0) (b :: TYPE k1) (c :: TYPE k2). Sum# '(a, b, c) = (# a | b | c #)
     forall (k0 :: GHC.Internal.Types.RuntimeRep) (k1 :: GHC.Internal.Types.RuntimeRep) (k2 :: GHC.Internal.Types.RuntimeRep) (k3 :: GHC.Internal.Types.RuntimeRep) (a :: TYPE k0) (b :: TYPE k1) (c :: TYPE k2) (d :: TYPE k3). Sum# '(a, b, c, d) = (# a | b | c | d #)
@@ -11339,7 +11339,7 @@ module Prelude.Experimental where
   type Tuple# :: forall (reps :: [GHC.Internal.Types.RuntimeRep]). TupleArgKind# reps -> TYPE (GHC.Internal.Types.TupleRep reps)
   type family Tuple# ts where
       Tuple# '() = (# #)
-    forall (r :: GHC.Internal.Types.RuntimeRep) (a :: TYPE r). Tuple# a = (TypeError ...)
+    forall (_1 :: GHC.Internal.Types.RuntimeRep) (_2 :: TYPE _1). Tuple# _2 = (TypeError ...)
     forall (k0 :: GHC.Internal.Types.RuntimeRep) (k1 :: GHC.Internal.Types.RuntimeRep) (a :: TYPE k0) (b :: TYPE k1). Tuple# '(a, b) = (# a, b #)
     forall (k0 :: GHC.Internal.Types.RuntimeRep) (k1 :: GHC.Internal.Types.RuntimeRep) (k2 :: GHC.Internal.Types.RuntimeRep) (a :: TYPE k0) (b :: TYPE k1) (c :: TYPE k2). Tuple# '(a, b, c) = (# a, b, c #)
     forall (k0 :: GHC.Internal.Types.RuntimeRep) (k1 :: GHC.Internal.Types.RuntimeRep) (k2 :: GHC.Internal.Types.RuntimeRep) (k3 :: GHC.Internal.Types.RuntimeRep) (a :: TYPE k0) (b :: TYPE k1) (c :: TYPE k2) (d :: TYPE k3). Tuple# '(a, b, c, d) = (# a, b, c, d #)

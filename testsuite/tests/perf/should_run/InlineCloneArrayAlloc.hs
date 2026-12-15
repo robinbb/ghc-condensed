@@ -21,7 +21,7 @@ main = do
     loop 0 _    = return ()
     loop i marr = freezeArray marr >> loop (i-1) marr
 
-data MArray = MArray { unMArray :: !(MutableArray# RealWorld ()) }
+data MArray = MArray { unMArray :: MutableArray# RealWorld () }
 
 newArray :: IO MArray
 newArray = IO $ \s -> case newArray# 16# () s of

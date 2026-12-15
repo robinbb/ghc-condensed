@@ -156,7 +156,7 @@ f `returning` x = f x >> return x
 
 
 -- | This conversion is common enough to make a name for.
-{-# INLINE maybeMP #-}
+{-# INLINE [1] maybeMP #-}
 maybeMP :: (MonadPlus m) => Maybe a -> m a
 maybeMP  = maybe mzero return
 

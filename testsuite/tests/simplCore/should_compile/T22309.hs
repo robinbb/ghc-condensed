@@ -11,8 +11,8 @@ data UA = Mk_A !Int
 data UB = Mk_B !Int64
 data UC = Mk_C !Int32
 data UD = Mk_D !Int32 !Int32
-data UE = Mk_E !(# Int# #)
-data UF = Mk_F !(# Double #)
+data UE = Mk_E (# Int# #)
+data UF = Mk_F (# Double #)
 
 -- These should not be unpacked into another constructor.
 data NU_A = NU_MkA (# Int64, Int64 #)

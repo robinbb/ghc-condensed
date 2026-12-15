@@ -4,12 +4,11 @@
 
 module Pragma002 (f) where
 
--- This will make a warning (a rule that may never fire, since f might
--- inline first) if the pragma isn't picked up
+-- This will make a warning (a use of a deprecated function) if the pragma
+-- isn't picked up
 
+import Data.Bits (bitSize)
 import Prelude (Int)
 
 f :: Int -> Int
-f x = x
-{-# INLINE f #-}
-{-# RULES "f/id" forall x. f x = x #-}
+f = bitSize

@@ -38,11 +38,11 @@ type Hash   = Word
 type Bitmap = Word
 
 data Array a = Array {
-      unArray :: !(SmallArray# a)
+      unArray :: SmallArray# a
     }
 
 data MArray s a = MArray {
-      unMArray :: !(SmallMutableArray# s a)
+      unMArray :: SmallMutableArray# s a
     }
 
 indexM :: Array a -> Int -> ST s a

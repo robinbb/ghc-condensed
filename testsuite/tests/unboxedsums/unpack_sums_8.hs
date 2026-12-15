@@ -34,5 +34,5 @@ wv = BoxWithVoid (LV undefined)
 data BoxVoid = BoxVoid {-# UNPACK #-} Void
 bv = BoxVoid undefined
 
-data BoxSum = BoxS {-# UNPACK #-} !(# Int | Char #)
+data BoxSum = BoxS (# Int | Char #)
 bs = BoxS (# 1 | #)

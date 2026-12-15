@@ -1812,15 +1812,15 @@ module Data.Type.Bool where
   -- Safety: Safe
   type (&&) :: GHC.Internal.Types.Bool -> GHC.Internal.Types.Bool -> GHC.Internal.Types.Bool
   type family (&&) a b where
-    forall (a :: GHC.Internal.Types.Bool). (&&) GHC.Internal.Types.False a = GHC.Internal.Types.False
+    forall (_1 :: GHC.Internal.Types.Bool). (&&) GHC.Internal.Types.False _1 = GHC.Internal.Types.False
     forall (a :: GHC.Internal.Types.Bool). (&&) GHC.Internal.Types.True a = a
-    forall (a :: GHC.Internal.Types.Bool). (&&) a GHC.Internal.Types.False = GHC.Internal.Types.False
+    forall (_1 :: GHC.Internal.Types.Bool). (&&) _1 GHC.Internal.Types.False = GHC.Internal.Types.False
     forall (a :: GHC.Internal.Types.Bool). (&&) a GHC.Internal.Types.True = a
     forall (a :: GHC.Internal.Types.Bool). (&&) a a = a
   type If :: forall {k}. GHC.Internal.Types.Bool -> k -> k -> k
   type family If cond tru fls where
-    forall k (tru :: k) (fls :: k). If GHC.Internal.Types.True tru fls = tru
-    forall k (tru :: k) (fls :: k). If GHC.Internal.Types.False tru fls = fls
+    forall k (_1 :: k) (tru :: k). If GHC.Internal.Types.True tru _1 = tru
+    forall k (_1 :: k) (fls :: k). If GHC.Internal.Types.False _1 fls = fls
   type Not :: GHC.Internal.Types.Bool -> GHC.Internal.Types.Bool
   type family Not a = res | res -> a where
       Not GHC.Internal.Types.False = GHC.Internal.Types.True
@@ -1828,9 +1828,9 @@ module Data.Type.Bool where
   type (||) :: GHC.Internal.Types.Bool -> GHC.Internal.Types.Bool -> GHC.Internal.Types.Bool
   type family (||) a b where
     forall (a :: GHC.Internal.Types.Bool). (||) GHC.Internal.Types.False a = a
-    forall (a :: GHC.Internal.Types.Bool). (||) GHC.Internal.Types.True a = GHC.Internal.Types.True
+    forall (_1 :: GHC.Internal.Types.Bool). (||) GHC.Internal.Types.True _1 = GHC.Internal.Types.True
     forall (a :: GHC.Internal.Types.Bool). (||) a GHC.Internal.Types.False = a
-    forall (a :: GHC.Internal.Types.Bool). (||) a GHC.Internal.Types.True = GHC.Internal.Types.True
+    forall (_1 :: GHC.Internal.Types.Bool). (||) _1 GHC.Internal.Types.True = GHC.Internal.Types.True
     forall (a :: GHC.Internal.Types.Bool). (||) a a = a
 
 module Data.Type.Coercion where
@@ -1907,9 +1907,9 @@ module Data.Type.Ord where
   type Min m n = OrdCond (Compare m n) m m n
   type OrdCond :: forall k. GHC.Internal.Types.Ordering -> k -> k -> k -> k
   type family OrdCond o lt eq gt where
-    forall k (lt :: k) (eq :: k) (gt :: k). OrdCond GHC.Internal.Types.LT lt eq gt = lt
-    forall k (lt :: k) (eq :: k) (gt :: k). OrdCond GHC.Internal.Types.EQ lt eq gt = eq
-    forall k (lt :: k) (eq :: k) (gt :: k). OrdCond GHC.Internal.Types.GT lt eq gt = gt
+    forall k (_1 :: k) (_2 :: k) (lt :: k). OrdCond GHC.Internal.Types.LT lt _1 _2 = lt
+    forall k (_1 :: k) (_2 :: k) (eq :: k). OrdCond GHC.Internal.Types.EQ _1 eq _2 = eq
+    forall k (_1 :: k) (_2 :: k) (gt :: k). OrdCond GHC.Internal.Types.GT _1 _2 gt = gt
   type role OrderingI nominal nominal
   type OrderingI :: forall {k}. k -> k -> Type
   data OrderingI a b where
@@ -3460,8 +3460,8 @@ module GHC.Base where
   type family MultMul a b where
     forall (x :: Multiplicity). MultMul One x = x
     forall (x :: Multiplicity). MultMul x One = x
-    forall (x :: Multiplicity). MultMul Many x = Many
-    forall (x :: Multiplicity). MultMul x Many = Many
+    forall (_1 :: Multiplicity). MultMul Many _1 = Many
+    forall (_1 :: Multiplicity). MultMul _1 Many = Many
   type Multiplicity :: Type
   data Multiplicity = One | Many
   type role MutVar# nominal representational
@@ -5603,8 +5603,8 @@ module GHC.Exts where
   type family MultMul a b where
     forall (x :: Multiplicity). MultMul One x = x
     forall (x :: Multiplicity). MultMul x One = x
-    forall (x :: Multiplicity). MultMul Many x = Many
-    forall (x :: Multiplicity). MultMul x Many = Many
+    forall (_1 :: Multiplicity). MultMul Many _1 = Many
+    forall (_1 :: Multiplicity). MultMul _1 Many = Many
   type Multiplicity :: Type
   data Multiplicity = One | Many
   type role MutVar# nominal representational
@@ -7539,36 +7539,36 @@ module GHC.Generics where
   type role U1 phantom
   type U1 :: forall k. k -> Type
   data U1 p = U1
-  UAddr :: forall k (p :: k). GHC.Internal.Prim.Addr# -> URec (GHC.Internal.Ptr.Ptr ()) p
+  UAddr :: forall k (_ :: k). GHC.Internal.Prim.Addr# -> URec (GHC.Internal.Ptr.Ptr ()) _
   type UAddr :: forall {k}. k -> Type
   type UAddr = URec (GHC.Internal.Ptr.Ptr ())
-  UChar :: forall k (p :: k). GHC.Internal.Prim.Char# -> URec GHC.Internal.Types.Char p
+  UChar :: forall k (_ :: k). GHC.Internal.Prim.Char# -> URec GHC.Internal.Types.Char _
   type UChar :: forall {k}. k -> Type
   type UChar = URec GHC.Internal.Types.Char
-  UDouble :: forall k (p :: k). GHC.Internal.Prim.Double# -> URec GHC.Internal.Types.Double p
+  UDouble :: forall k (_ :: k). GHC.Internal.Prim.Double# -> URec GHC.Internal.Types.Double _
   type UDouble :: forall {k}. k -> Type
   type UDouble = URec GHC.Internal.Types.Double
-  UFloat :: forall k (p :: k). GHC.Internal.Prim.Float# -> URec GHC.Internal.Types.Float p
+  UFloat :: forall k (_ :: k). GHC.Internal.Prim.Float# -> URec GHC.Internal.Types.Float _
   type UFloat :: forall {k}. k -> Type
   type UFloat = URec GHC.Internal.Types.Float
-  UInt :: forall k (p :: k). GHC.Internal.Prim.Int# -> URec GHC.Internal.Types.Int p
+  UInt :: forall k (_ :: k). GHC.Internal.Prim.Int# -> URec GHC.Internal.Types.Int _
   type UInt :: forall {k}. k -> Type
   type UInt = URec GHC.Internal.Types.Int
   type URec :: forall k. Type -> k -> Type
   data family URec a p
-  UWord :: forall k (p :: k). GHC.Internal.Prim.Word# -> URec GHC.Internal.Types.Word p
+  UWord :: forall k (_ :: k). GHC.Internal.Prim.Word# -> URec GHC.Internal.Types.Word _
   type UWord :: forall {k}. k -> Type
   type UWord = URec GHC.Internal.Types.Word
   type role V1 phantom
   type V1 :: forall k. k -> Type
   data V1 p
   prec :: Fixity -> GHC.Internal.Types.Int
-  uAddr# :: forall k (p :: k). URec (GHC.Internal.Ptr.Ptr ()) p -> GHC.Internal.Prim.Addr#
-  uChar# :: forall k (p :: k). URec GHC.Internal.Types.Char p -> GHC.Internal.Prim.Char#
-  uDouble# :: forall k (p :: k). URec GHC.Internal.Types.Double p -> GHC.Internal.Prim.Double#
-  uFloat# :: forall k (p :: k). URec GHC.Internal.Types.Float p -> GHC.Internal.Prim.Float#
-  uInt# :: forall k (p :: k). URec GHC.Internal.Types.Int p -> GHC.Internal.Prim.Int#
-  uWord# :: forall k (p :: k). URec GHC.Internal.Types.Word p -> GHC.Internal.Prim.Word#
+  uAddr# :: forall k (_ :: k). URec (GHC.Internal.Ptr.Ptr ()) _ -> GHC.Internal.Prim.Addr#
+  uChar# :: forall k (_ :: k). URec GHC.Internal.Types.Char _ -> GHC.Internal.Prim.Char#
+  uDouble# :: forall k (_ :: k). URec GHC.Internal.Types.Double _ -> GHC.Internal.Prim.Double#
+  uFloat# :: forall k (_ :: k). URec GHC.Internal.Types.Float _ -> GHC.Internal.Prim.Float#
+  uInt# :: forall k (_ :: k). URec GHC.Internal.Types.Int _ -> GHC.Internal.Prim.Int#
+  uWord# :: forall k (_ :: k). URec GHC.Internal.Types.Word _ -> GHC.Internal.Prim.Word#
 
 module GHC.IO where
   -- Safety: None
@@ -11417,12 +11417,12 @@ instance forall k (f :: k -> Type) (p :: k). GHC.Internal.Classes.Eq (f p) => GH
 instance GHC.Internal.Classes.Eq GHC.Internal.Generics.SourceStrictness -- Defined in ‘GHC.Internal.Generics’
 instance GHC.Internal.Classes.Eq GHC.Internal.Generics.SourceUnpackedness -- Defined in ‘GHC.Internal.Generics’
 instance forall k (p :: k). GHC.Internal.Classes.Eq (GHC.Internal.Generics.U1 p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Classes.Eq (GHC.Internal.Generics.URec GHC.Internal.Types.Word p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Classes.Eq (GHC.Internal.Generics.URec GHC.Internal.Types.Int p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Classes.Eq (GHC.Internal.Generics.URec GHC.Internal.Types.Float p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Classes.Eq (GHC.Internal.Generics.URec GHC.Internal.Types.Double p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Classes.Eq (GHC.Internal.Generics.URec GHC.Internal.Types.Char p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Classes.Eq (GHC.Internal.Generics.URec (GHC.Internal.Ptr.Ptr ()) p) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Classes.Eq (GHC.Internal.Generics.URec GHC.Internal.Types.Word _) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Classes.Eq (GHC.Internal.Generics.URec GHC.Internal.Types.Int _) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Classes.Eq (GHC.Internal.Generics.URec GHC.Internal.Types.Float _) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Classes.Eq (GHC.Internal.Generics.URec GHC.Internal.Types.Double _) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Classes.Eq (GHC.Internal.Generics.URec GHC.Internal.Types.Char _) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Classes.Eq (GHC.Internal.Generics.URec (GHC.Internal.Ptr.Ptr ()) _) -- Defined in ‘GHC.Internal.Generics’
 instance forall k (p :: k). GHC.Internal.Classes.Eq (GHC.Internal.Generics.V1 p) -- Defined in ‘GHC.Internal.Generics’
 instance GHC.Internal.Classes.Eq GHC.Internal.IO.Buffer.BufferState -- Defined in ‘GHC.Internal.IO.Buffer’
 instance GHC.Internal.Classes.Eq GHC.Internal.IO.Device.IODeviceType -- Defined in ‘GHC.Internal.IO.Device’
@@ -11581,12 +11581,12 @@ instance forall k (f :: k -> Type) (p :: k). GHC.Internal.Classes.Ord (f p) => G
 instance GHC.Internal.Classes.Ord GHC.Internal.Generics.SourceStrictness -- Defined in ‘GHC.Internal.Generics’
 instance GHC.Internal.Classes.Ord GHC.Internal.Generics.SourceUnpackedness -- Defined in ‘GHC.Internal.Generics’
 instance forall k (p :: k). GHC.Internal.Classes.Ord (GHC.Internal.Generics.U1 p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Classes.Ord (GHC.Internal.Generics.URec GHC.Internal.Types.Word p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Classes.Ord (GHC.Internal.Generics.URec GHC.Internal.Types.Int p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Classes.Ord (GHC.Internal.Generics.URec GHC.Internal.Types.Float p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Classes.Ord (GHC.Internal.Generics.URec GHC.Internal.Types.Double p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Classes.Ord (GHC.Internal.Generics.URec GHC.Internal.Types.Char p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Classes.Ord (GHC.Internal.Generics.URec (GHC.Internal.Ptr.Ptr ()) p) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Classes.Ord (GHC.Internal.Generics.URec GHC.Internal.Types.Word _) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Classes.Ord (GHC.Internal.Generics.URec GHC.Internal.Types.Int _) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Classes.Ord (GHC.Internal.Generics.URec GHC.Internal.Types.Float _) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Classes.Ord (GHC.Internal.Generics.URec GHC.Internal.Types.Double _) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Classes.Ord (GHC.Internal.Generics.URec GHC.Internal.Types.Char _) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Classes.Ord (GHC.Internal.Generics.URec (GHC.Internal.Ptr.Ptr ()) _) -- Defined in ‘GHC.Internal.Generics’
 instance forall k (p :: k). GHC.Internal.Classes.Ord (GHC.Internal.Generics.V1 p) -- Defined in ‘GHC.Internal.Generics’
 instance GHC.Internal.Classes.Ord GHC.Internal.IO.Device.SeekMode -- Defined in ‘GHC.Internal.IO.Device’
 instance GHC.Internal.Classes.Ord GHC.Internal.IO.Handle.Types.BufferMode -- Defined in ‘GHC.Internal.IO.Handle.Types’
@@ -12260,12 +12260,12 @@ instance forall a b c d e f g. GHC.Internal.Generics.Generic (a, b, c, d, e, f, 
 instance forall a b c d e f g h. GHC.Internal.Generics.Generic (a, b, c, d, e, f, g, h) -- Defined in ‘GHC.Internal.Generics’
 instance forall a b c d e f g h i. GHC.Internal.Generics.Generic (a, b, c, d, e, f, g, h, i) -- Defined in ‘GHC.Internal.Generics’
 instance forall k (p :: k). GHC.Internal.Generics.Generic (GHC.Internal.Generics.U1 p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Generics.Generic (GHC.Internal.Generics.URec GHC.Internal.Types.Word p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Generics.Generic (GHC.Internal.Generics.URec GHC.Internal.Types.Int p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Generics.Generic (GHC.Internal.Generics.URec GHC.Internal.Types.Float p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Generics.Generic (GHC.Internal.Generics.URec GHC.Internal.Types.Double p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Generics.Generic (GHC.Internal.Generics.URec GHC.Internal.Types.Char p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Generics.Generic (GHC.Internal.Generics.URec (GHC.Internal.Ptr.Ptr ()) p) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Generics.Generic (GHC.Internal.Generics.URec GHC.Internal.Types.Word _) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Generics.Generic (GHC.Internal.Generics.URec GHC.Internal.Types.Int _) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Generics.Generic (GHC.Internal.Generics.URec GHC.Internal.Types.Float _) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Generics.Generic (GHC.Internal.Generics.URec GHC.Internal.Types.Double _) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Generics.Generic (GHC.Internal.Generics.URec GHC.Internal.Types.Char _) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Generics.Generic (GHC.Internal.Generics.URec (GHC.Internal.Ptr.Ptr ()) _) -- Defined in ‘GHC.Internal.Generics’
 instance GHC.Internal.Generics.Generic () -- Defined in ‘GHC.Internal.Generics’
 instance forall k (p :: k). GHC.Internal.Generics.Generic (GHC.Internal.Generics.V1 p) -- Defined in ‘GHC.Internal.Generics’
 instance GHC.Internal.Generics.Generic GHC.Internal.Data.Version.Version -- Defined in ‘GHC.Internal.Generics’
@@ -12924,11 +12924,11 @@ instance forall k (f :: k -> Type) (p :: k). GHC.Internal.Show.Show (f p) => GHC
 instance GHC.Internal.Show.Show GHC.Internal.Generics.SourceStrictness -- Defined in ‘GHC.Internal.Generics’
 instance GHC.Internal.Show.Show GHC.Internal.Generics.SourceUnpackedness -- Defined in ‘GHC.Internal.Generics’
 instance forall k (p :: k). GHC.Internal.Show.Show (GHC.Internal.Generics.U1 p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Show.Show (GHC.Internal.Generics.URec GHC.Internal.Types.Word p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Show.Show (GHC.Internal.Generics.URec GHC.Internal.Types.Int p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Show.Show (GHC.Internal.Generics.URec GHC.Internal.Types.Float p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Show.Show (GHC.Internal.Generics.URec GHC.Internal.Types.Double p) -- Defined in ‘GHC.Internal.Generics’
-instance forall k (p :: k). GHC.Internal.Show.Show (GHC.Internal.Generics.URec GHC.Internal.Types.Char p) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Show.Show (GHC.Internal.Generics.URec GHC.Internal.Types.Word _) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Show.Show (GHC.Internal.Generics.URec GHC.Internal.Types.Int _) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Show.Show (GHC.Internal.Generics.URec GHC.Internal.Types.Float _) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Show.Show (GHC.Internal.Generics.URec GHC.Internal.Types.Double _) -- Defined in ‘GHC.Internal.Generics’
+instance forall k (_ :: k). GHC.Internal.Show.Show (GHC.Internal.Generics.URec GHC.Internal.Types.Char _) -- Defined in ‘GHC.Internal.Generics’
 instance forall k (p :: k). GHC.Internal.Show.Show (GHC.Internal.Generics.UAddr p) -- Defined in ‘GHC.Internal.Generics’
 instance forall k (p :: k). GHC.Internal.Show.Show (GHC.Internal.Generics.V1 p) -- Defined in ‘GHC.Internal.Generics’
 instance GHC.Internal.Show.Show GHC.Internal.IO.Device.SeekMode -- Defined in ‘GHC.Internal.IO.Device’

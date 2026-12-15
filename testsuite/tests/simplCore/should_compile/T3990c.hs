@@ -1,4 +1,3 @@
-{-# OPTIONS -Wno-unusable-unpack-pragmas #-}
     -- The warning is disabled, but this should not affect unpacking
 
 {-# LANGUAGE TypeFamilies #-}

@@ -1082,14 +1082,11 @@ dsSpec_help poly_nm poly_id poly_rhs spec_inl orig_bndrs ds_call
 
        ; dsWarnOrphanRule rule
 
-       ; case checkUselessSpecPrag poly_id rule_lhs_args spec_bndrs
-                 no_act_spec spec_inl rule_act of
+       ; case checkUselessSpecPrag poly_id no_act_spec rule_act of
            Nothing -> return (Just result)
 
            Just reason -> do { diagnosticDs $ DsUselessSpecialisePragma poly_nm is_dfun reason
-                             ; if uselessSpecialisePragmaKeepAnyway reason
-                               then return (Just result)
-                               else return Nothing } } } }
+                             ; return Nothing } } } }
 
   where
     -- See Note [Activation pragmas for SPECIALISE]
@@ -1136,12 +1133,12 @@ decomposeCall poly_id ds_call
       | otherwise
       = Nothing
 
-    -- Is this SPECIALISE pragma useless?
-checkUselessSpecPrag :: Id -> [CoreExpr]
-   -> [Var] -> Bool -> InlinePragma (GhcPass p) -> ActivationGhc
+    -- Is this SPECIALISE pragma useless?  One that specialises no
+    -- dictionary away and fixes no value argument is not reported: the
+    -- instantiation alone can enable simplification (#25389).
+checkUselessSpecPrag :: Id -> Bool -> ActivationGhc
    ->  Maybe UselessSpecialisePragmaReason
-checkUselessSpecPrag poly_id rule_lhs_args
-                     spec_bndrs no_act_spec spec_inl rule_act
+checkUselessSpecPrag poly_id no_act_spec rule_act
   | isJust (isClassOpId_maybe poly_id)
   -- There is no point in trying to specialise a class op
   -- Moreover, classops don't (currently) have an inl_sat arity set
@@ -1153,21 +1150,8 @@ checkUselessSpecPrag poly_id rule_lhs_args
   -- See Note [Activation pragmas for SPECIALISE]
   = Just UselessSpecialiseForNoInlineFunction
 
-  | all is_nop_arg rule_lhs_args, not (isInlinePragma spec_inl)
-  -- The specialisation does nothing.
-  -- But don't complain if it is SPECIALISE INLINE (#4444)
-  = Just UselessSpecialiseNoSpecialisation
-
   | otherwise
   = Nothing
-
-  where
-    is_nop_arg (Type {})     = True
-    is_nop_arg (Coercion {}) = True
-    is_nop_arg (Cast e _)    = is_nop_arg e
-    is_nop_arg (Tick _ e)    = is_nop_arg e
-    is_nop_arg (Var x)       = x `elem` spec_bndrs
-    is_nop_arg _             = False
 
 
 getRenamings :: [Var] -> [CoreBind]  -- orig_bndrs and bindings

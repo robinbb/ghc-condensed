@@ -10,3 +10,4 @@ import Data.Int (Int)
 
 f :: Int -> Int
 f _x = 0
+{-# NOINLINE f #-}

@@ -1,11 +1,11 @@
 {-# LANGUAGE TypeFamilies #-}
-{-# OPTIONS_GHC -O -Wno-inline-rule-shadowing #-}
+{-# OPTIONS_GHC -O #-}
 -- Rules are ignored without -O
 
 module Orphans where
 
 import Data.Bool (Bool)
-import Data.Function (id)
+import OrphansLib (g)
 import Data.Int (Int)
 import Prelude (Double, undefined)
 
@@ -17,7 +17,7 @@ instance IsList Bool where
   fromList = undefined
   toList = undefined
 
-{-# RULES "myrule1" id id = id #-}
+{-# RULES "myrule1" g g = g #-}
 
 -- And some non-orphan things
 data X = X [Int]
@@ -28,4 +28,5 @@ instance IsList X where
 
 f :: X -> X
 f x = x
-{-# RULES "myrule2" id f = f #-}
+{-# NOINLINE f #-}
+{-# RULES "myrule2" g f = f #-}

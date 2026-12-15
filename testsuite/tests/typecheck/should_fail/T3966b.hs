@@ -1,4 +1,3 @@
-{-# OPTIONS -Werror=unusable-unpack-pragmas #-}
 {-# LANGUAGE TypeFamilies #-}
 
 module T3966b where

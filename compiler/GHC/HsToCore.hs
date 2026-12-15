@@ -69,7 +69,7 @@ import GHC.Builtin.WiredIn.Prim
 import GHC.Builtin.WiredIn.Types
 import GHC.Builtin.WiredIn.Ids ( mkRepPolyIdConcreteTyVars )
 
-import GHC.Data.Maybe    ( expectJust, MaybeErr (..) )
+import GHC.Data.Maybe    ( expectJust, isJust, MaybeErr (..) )
 import GHC.Data.OrdList
 import GHC.Data.SizedSeq ( sizeSS )
 import GHC.Data.FastString (mkFastStringShortText)
@@ -495,7 +495,14 @@ dsWarnRuleShadowing fn_id
 
     get_bad_rules lhs_id
       = [ rule | rule <- idCoreRules lhs_id
-               , ruleActivation rule `competesWith` rule_act ]
+               , ruleActivation rule `competesWith` rule_act
+               , not (isBuiltinRule rule) || isJust (isClassOpId_maybe lhs_id) ]
+          -- A built-in rule of a primitive or wired-in function rewrites a
+          -- constant shape, a literal argument say, so it cannot pre-empt a
+          -- rule whose pattern has a variable there; a class method's
+          -- built-in rule rewrites every application at a known instance,
+          -- so it competes like a rule the user wrote.
+          -- See Note [Rules and inlining/other rules]
 
 dsWarnRuleShadowing _ _ = return () -- Not expecting built-in rules here
 
@@ -581,17 +588,20 @@ active; or perhaps after "rule-for-g" has become inactive. This is checked
 by 'competesWith'
 
 Class methods have a built-in RULE to select the method from the dictionary,
-so you can't change the phase on this.  That makes id very dubious to
-match on class methods in RULE lhs's.   See #10595.   I'm not happy
-about this. For example in Control.Arrow we have
+so you can't change the phase on this.  That makes it very dubious to
+match on class methods in RULE lhs's.   See #10595.  Control.Arrow had
 
 {-# RULES "compose/arr"   forall f g .
                           (arr f) . (arr g) = arr (f . g) #-}
 
-and similar, which will elicit exactly these warnings, and risk never
-firing.  But it's not clear what to do instead.  We could make the
-class method rules inactive in phase 2, but that would delay when
-subsequent transformations could fire.
+and similar, which elicited exactly these warnings and risked never
+firing; both checks are errors with no flag in this compiler, and those
+rules are gone.  The other built-in rules, those of primitive operations
+and wired-in functions (GHC.Core.Opt.ConstantFold), rewrite a constant
+shape, such as a literal argument, so they cannot pre-empt a rule whose
+pattern has a variable there, and get_bad_rules leaves them out:
+GHC.Internal.Prim.Ext's cast-cancelling rules, intToInt8# (int8ToInt# x) = x
+and the like, mention primops that have folding rules.
 -}
 
 {-

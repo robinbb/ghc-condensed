@@ -1054,6 +1054,69 @@ run: `.bkp` files, a `.hs-boot`, GHCi scripts typing instances, TH builders
 and reifiers (T6018th, TH_reifyDecl1), determ004, and haddock's html-test
 and hoogle-test fixtures, whose refs are accepted.
 
+A rewrite rule that may never fire, a rule whose left-hand side needs
+equalities, a SPECIALISE pragma GHC cannot act on, an UNPACK pragma GHC
+cannot honour and a strictness flag on an unlifted field are errors with no
+flag as well (2026-12-15, `DELETED-WARNINGS.md`):
+`-Winline-rule-shadowing`'s two checks (GHC-95396, the head or an argument
+function might inline first; GHC-87502, another rule for an argument
+function might fire first), `-Wrule-lhs-equalities` (GHC-53522),
+`-Wuseless-specialisations` for a class method selector (GHC-93315) or a
+NOINLINE function (GHC-38524), `-Wunusable-unpack-pragmas` (GHC-40091) and
+`-Wredundant-strictness-flags` (GHC-55666, GHC-71444; GHC had it off by
+default). Two refinements: a primitive operation's built-in folding rule
+does not count as competing (`get_bad_rules` in GHC.HsToCore), since it
+rewrites a literal argument only, so GHC.Internal.Prim.Ext's 43
+cast-cancelling rules stay and T7287 loses its warning; and the "dubious"
+SPECIALISE (GHC-66582, no dictionary specialised away) is accepted silently,
+its check deleted, since GHC kept the specialisation for the dead-code
+elimination of #25389. A class method's selector rule competes and has no
+phase, so a rule on `arr`, `id` or `index` applied at a known instance can
+never fire: ghc-internal's 16 Arrow and Category rules and adjunctions'
+"tabulate/index" are deleted; so is a rule on base's `maybe`, `either` or
+`fromIntegral` (conduit, unix-time), since an imported function's pragma
+cannot be changed; a rule on the package's own function takes `INLINE [n]`
+or `NOINLINE [n]` on it (conduit's `fuse`, `.|`, `runConduitPure`,
+`runConduitRes`; hs-byteable; IfElse; the tests), and a rule whose argument
+is a literal (`foo 1`) competes with `fromInteger`'s selector rule. The
+UNPACK error simplifies the group retry of GHC.Tc.TyCl: a group with one
+fails like a group with a kind error, is retried when a later group may
+supply the instance (T3990c still unpacks through its type family) and fails
+for good otherwise, so the strict and lax passes, `unpackErrorsFound` and
+the flag's `setWOptM` are gone. Measured with the sweep (56 sites in 40
+test-root files), a Hadrian build into `_build-measure` with
+`-Wredundant-strictness-flags` appended (no site, since the root recompiled
+only what had changed: see below) and again with the five
+`-Wno-inline-rule-shadowing` suppressions dropped (118 sites, all
+ghc-internal's; bytestring's Hadrian suppression was stale), the corpus
+typecheck scan and a wrapper-root build (78 sites in 8 packages; the wrapper
+missed unordered-containers' two bangs, which the scan found, and a
+typecheck at -O0 sees no rule on an imported function, whose unfolding
+-fignore-interface-pragmas hides, so the scan found 2 of the wrapper's 60
+inline-first sites). The `-w` canary of pragma001/002 is a use of base's
+deprecated `bitSize` now: `-Wdeprecations` is a warning category, not a
+`WarningFlag`, and unlikely to go. A Hadrian measurement root reports only
+the modules GHC recompiles: its recompilation check ignores warning flags,
+so `*.*.ghc.hs.opts += -Wflag` on a root built earlier compiles nothing that
+is up to date (4,910 of 5,110 stage-1 modules were skipped in the
+unused-type-patterns measurement, 4,238 in this round's), and the live root
+never recompiles an unchanged library module with a new compiler either; a
+flag's tree count needs the root's `stage1` wiped first, as the identities
+round's fresh root was, and a round that rebuilds Hadrian gets a clean stage
+1 and shows the earlier rounds' latent sites: deepseq's `RnfArgs Zero a`, 18
+URec and Sing data instances of GHC.Internal.Generics, the If, OrdCond,
+MultMul, `&&` and `||` equations, ghc-experimental's `Tuple#` and `Sum#`
+equations and Cabal's `Static System fnTy` were unused type patterns (39;
+`scan-tf-text.rb` over `libraries/` and `utils/` found 29, rewritten to `_`,
+and misjudges an operator-form equation, a GADT-style instance head, whose
+constructor signatures quantify their own variables, so every variable of
+such a head is unused, and a kind variable in a pattern's annotation), and
+six bangs on unlifted fields were this round's own hidden sites
+(Unicode.Bits, Stack.CloneStack, ghci's ResolvedBCO, binary's two UNPACKed
+array fields, the compiler's FastMutInt); the declarations of wired-in types
+are ignored for the wired-in definitions (Note [Declarations for wired-in
+things]), so Integer's `IS !Int#` is never checked and stays.
+
 The `-fwarn-⟨wflag⟩` and `-fno-warn-⟨wflag⟩` spellings, `-Wnot` and twelve
 deprecated warning names are gone (2026-12-13, `DELETED-WARNINGS.md`): a
 flag is spelt `-W`, `-Wno-`, `-Werror=`, `-Wwarn=` or `-Wno-error=` only,

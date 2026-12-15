@@ -109,13 +109,17 @@ data DsMessage
 
   | DsTopLevelBindsNotAllowed !BindsType !(HsBindLR GhcTc GhcTc)
 
-    {-| DsUselessSpecialisePragma is a warning (controlled by the -Wuseless-specialisations flag)
-        that is emitted for SPECIALISE pragmas that (most likely) don't do anything.
+    {-| DsUselessSpecialisePragma is an error, with no flag, for a SPECIALISE
+        pragma that GHC cannot act on: one for a class method selector, or one
+        for a NOINLINE function, whose specialisation inherits the NOINLINE.
+        A pragma that specialises no dictionary away is accepted silently: the
+        instantiation alone can enable simplification (#25389).
 
-        Examples:
+        Example:
 
-          foo :: forall a. a -> a
-          {-# SPECIALISE foo :: Int -> Int #-}
+          foo :: Show a => a -> String
+          {-# NOINLINE foo #-}
+          {-# SPECIALISE foo :: Int -> String #-}
     -}
   | DsUselessSpecialisePragma
       !Name
@@ -224,18 +228,7 @@ data UselessSpecialisePragmaReason
   = UselessSpecialiseForClassMethodSelector
   -- | Useless @SPECIALISE@ pragma for a function with NOINLINE
   | UselessSpecialiseForNoInlineFunction
-  -- | Useless @SPECIALISE@ pragma which generates a specialised function
-  -- which is identical to the original function at runtime.
-  | UselessSpecialiseNoSpecialisation
   deriving Generic
-
-uselessSpecialisePragmaKeepAnyway :: UselessSpecialisePragmaReason -> Bool
-uselessSpecialisePragmaKeepAnyway = \case
-  UselessSpecialiseForClassMethodSelector -> False
-  UselessSpecialiseForNoInlineFunction    -> False
-  UselessSpecialiseNoSpecialisation       -> True
-    -- See #25389/T25389 for why we might want to keep this specialisation
-    -- around even if it seemingly does nothing.
 
 data NegLiteralExtEnabled
   = YesUsingNegLiterals

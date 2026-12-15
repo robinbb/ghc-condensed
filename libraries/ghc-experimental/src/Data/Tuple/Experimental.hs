@@ -517,7 +517,7 @@ type family TupleArgKind# reps where
 type Tuple# :: forall (reps :: List RuntimeRep). TupleArgKind# reps -> TYPE (TupleRep reps)
 type family Tuple# ts where
   Tuple# '() = Unit#
-  Tuple# (a :: TYPE r) = TypeError (Text "Tuple# does not work for 1-tuples; use Solo#.")
+  Tuple# (_ :: TYPE _) = TypeError (Text "Tuple# does not work for 1-tuples; use Solo#.")
   Tuple# '(a, b) = Tuple2# a b
   Tuple# '(a, b, c) = Tuple3# a b c
   Tuple# '(a, b, c, d) = Tuple4# a b c d

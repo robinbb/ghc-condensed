@@ -15,7 +15,7 @@ collection, or use ``-Wno-⟨wflag⟩`` to turn it off. Use ``-Werror`` to make
 all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to make a specific
 warning into an error. Reverse this with ``-Wwarn`` to make all warnings
 non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Twenty-nine former warnings are plain errors in this compiler and have no
+Thirty-four former warnings are plain errors in this compiler and have no
 flag: an unused import (see :ref:`unused imports <unused-imports>`), a dodgy
 import (see :ref:`dodgy imports <dodgy-imports>`), a dodgy export (see
 :ref:`dodgy exports <dodgy-exports>`), a duplicate export (see
@@ -49,13 +49,21 @@ used (see :ref:`unused record wildcards <unused-record-wildcards>`), a
 of its type (see :ref:`overflowed literals <overflowed-literals>`), an empty
 enumeration (see :ref:`empty enumerations <empty-enumerations>`), a derived
 ``Typeable`` instance (see :ref:`deriving Typeable <useless-typeable>`), an
-identity conversion (see :ref:`identities <identities>`) and an unused type
+identity conversion (see :ref:`identities <identities>`), an unused type
 variable of a family instance (see :ref:`unused type patterns
-<unused-type-patterns>`). A module that fails to compile still reports its
-warnings, beside the errors; GHC used to drop them. One warning keeps its
-flag but is an error unless told otherwise: :ghc-flag:`-Wunused-packages` is
-on and fatal by default, ``-Wwarn=unused-packages`` (or a bare ``-Wwarn``)
-makes it a warning and ``-Wno-unused-packages`` turns it off.
+<unused-type-patterns>`), a rewrite rule that may never fire (see
+:ref:`inline rule shadowing <inline-rule-shadowing>`), a rule whose
+left-hand side needs equalities (see :ref:`rule equalities
+<rule-lhs-equalities>`), a SPECIALISE pragma GHC cannot act on (see
+:ref:`useless specialisations <useless-specialisations>`), an UNPACK pragma
+GHC cannot honour (see :ref:`unusable UNPACK pragmas
+<unusable-unpack-pragmas>`) and a strictness flag on an unlifted field (see
+:ref:`redundant strictness flags <redundant-strictness-flags>`). A module
+that fails to compile still reports its warnings, beside the errors; GHC
+used to drop them. One warning keeps its flag but is an error unless told
+otherwise: :ghc-flag:`-Wunused-packages` is on and fatal by default,
+``-Wwarn=unused-packages`` (or a bare ``-Wwarn``) makes it a warning and
+``-Wno-unused-packages`` turns it off.
 
 
 Warning groups
@@ -88,7 +96,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wpartial-type-signatures`
         * :ghc-flag:`-Wunsupported-calling-conventions`
         * :ghc-flag:`-Wdodgy-foreign-imports`
-        * :ghc-flag:`-Winline-rule-shadowing`
         * :ghc-flag:`-Wunsupported-llvm-version`
         * :ghc-flag:`-Wmissed-extra-shared-lib`
         * :ghc-flag:`-Wambiguous-fields`
@@ -101,7 +108,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wnoncanonical-monoid-instances`
         * :ghc-flag:`-Wnoncanonical-monad-instances`
         * :ghc-flag:`-Wimplicit-rhs-quantification`
-        * :ghc-flag:`-Wunusable-unpack-pragmas`
         * :ghc-flag:`-Wunused-packages`
         * :ghc-flag:`-Wtrustworthy-safe`
 
@@ -390,23 +396,21 @@ custom warning category (``-Wx-...``) is always recognised.
     uses multiple comma-separated type signatures (deprecated and scheduled
     to be removed in GHC 9.18).
 
-.. ghc-flag:: -Wrule-lhs-equalities
-    :shortdesc: warn about rules whose LHS contains equality constraints
-    :type: dynamic
-    :reverse: -Wno-rule-lhs-equalities
-    :category:
+.. _rule-lhs-equalities:
 
-    :since: 9.14
+.. index::
+   single: rules, equality constraints on the left-hand side
 
-    :default: on
+A RULE whose left-hand side gives rise to equality constraints that GHC
+cannot quantify over is an error in this compiler, not a warning, and there
+is no flag for it: ``-Wrule-lhs-equalities`` and its forms no longer exist.
+GHC up to 9.12 quantified the rule over such equalities (a type family
+application in the rule's type, say) and produced a rule that could never
+fire; GHC 9.14 dropped the rule with a warning instead, meaning to make it
+an error in 9.18. The error names the constraints; fix the rule's type, for
+instance by instantiating the function with a type application on the
+left-hand side so that the family reduces, or delete the rule.
 
-    When GHC encounters a RULE whose left-hand side gives rise to equality
-    constraints that previous GHC versions (``<= 9.12``) accepted quantifying
-    over, GHC will instead drop the rule and emit a warning message, with the
-    warning message being controlled by this flag.
-
-    This warning is intended to give visibility to the fact that the RULES that
-    previous GHC versions generated in such circumstances could never fire.
 
 .. ghc-flag:: -Wmissed-specialisations
     :shortdesc: warn when specialisation of an imported, overloaded function
@@ -462,26 +466,23 @@ custom warning category (``-Wx-...``) is always recognised.
 
     Alias for :ghc-flag:`-Wall-missed-specialisations`
 
-.. ghc-flag:: -Wuseless-specialisations
-    :shortdesc: warn on useless SPECIALISE pragmas
-    :type: dynamic
-    :reverse: -Wno-useless-specialisations
-    :category:
 
-    :since: 9.14
+.. _useless-specialisations:
 
-    :default: on
+.. index::
+   single: SPECIALISE pragma, useless
 
-    Emits a warning if GHC detects a useless SPECIALISE pragma, such as a
-    SPECIALISE pragma on a non-overloaded function, for example
-    ``{-# SPECIALISE id :: Int -> Int #-}``.
+A SPECIALISE pragma that GHC cannot act on is an error in this compiler, not
+a warning, and there is no flag for it: ``-Wuseless-specialisations``, its
+alias ``-Wuseless-specializations`` and their forms no longer exist. The two
+cases are a pragma for a class method selector and one for a NOINLINE
+function, whose specialisation would inherit the NOINLINE; GHC ignored both.
+A pragma that specialises no class dictionary away, such as ``{-# SPECIALISE
+foo :: Int -> Int #-}`` for ``foo :: a -> a``, is accepted silently: GHC
+warned about it as dubious but kept the specialisation, since instantiating
+the type alone can let the simplifier remove dead branches, and this
+compiler keeps it without the warning.
 
-.. ghc-flag:: -Wuseless-specializations
-    :shortdesc: alias for :ghc-flag:`-Wuseless-specialisations`
-    :type: dynamic
-    :reverse: -Wno-useless-specializations
-
-    Alias for :ghc-flag:`-Wuseless-specialisations`
 
 .. ghc-flag:: -Wextended-warnings
     :shortdesc: warn about uses of functions & types that have WARNING or
@@ -1801,20 +1802,21 @@ GHC proposal 496) is rejected too. For instance: ::
 reports the ``P{x, y, ..}`` match. The fix is to omit the ``..`` (``T{}``
 for a constructor without fields).
 
-.. ghc-flag:: -Wredundant-strictness-flags
-    :shortdesc: Warn about redundant strictness flags.
-    :type: dynamic
-    :reverse: -Wno-redundant-strictness-flags
-    :category:
+.. _redundant-strictness-flags:
 
-    :since: 9.4
+.. index::
+   single: strictness flag, on an unlifted type
 
-    Report strictness flags applied to unlifted types. An unlifted type is
-    always strict, and applying a strictness flag has no effect.
+A strictness flag on a field of unlifted type is an error in this compiler,
+not a warning, and there is no flag for it: ``-Wredundant-strictness-flags``
+and its forms no longer exist, and the check, which GHC left off by default,
+is always on. An unlifted type is always strict, so ``!`` on such a field
+has no effect, and a lazy annotation ``~`` on one cannot be honoured: ::
 
-    For example: ::
+    data T = T !Int#        -- error: the bang has no effect
+    data U = U ~(Array# a)  -- error: the field cannot be lazy
 
-        data T = T !Int#
+Drop the flag: ``data T = T Int#``.
 
 .. _wrong-do-bind:
 
@@ -1846,19 +1848,26 @@ A program that means to throw the inner action away says so: ::
 
     do { _ <- return (popInt 10) ; return 10 }
 
-.. ghc-flag:: -Winline-rule-shadowing
-    :shortdesc: Warn if a rewrite RULE might fail to fire because the
-        function might be inlined before the rule has a chance to fire.
-        See :ref:`rules-inline`.
-    :type: dynamic
-    :reverse: -Wno-inline-rule-shadowing
-    :category:
+.. _inline-rule-shadowing:
 
-    :since: 7.8
+.. index::
+   single: rules, shadowed by inlining
 
-    Warn if a rewrite RULE might fail to fire because the function might
-    be inlined before the rule has a chance to fire. See
-    :ref:`rules-inline`.
+A rewrite RULE that may never fire is an error in this compiler, not a
+warning, and there is no flag for it: ``-Winline-rule-shadowing`` and its
+forms no longer exist. The rule's head function, or a function applied in
+one of the rule's argument patterns, might be inlined before the rule has a
+chance to fire, when its inlining is active in the phase in which the rule
+becomes active (see :ref:`rules-inline`); or another rule for such a
+function, one the user wrote or a class method's built-in selector rule,
+might fire first. The fix is an ``INLINE [n]`` or ``NOINLINE [n]`` pragma on
+the function, a phase on the competing rule, or deleting the rule; a rule
+whose argument pattern is a class method applied at a known instance cannot
+be rescued, since the selector rule has no phase. The built-in rules of
+primitive operations, which fold constant arguments, do not count as
+competing: ``intToInt8# (int8ToInt# x) = x`` is accepted although
+``int8ToInt#`` has folding rules.
+
 
 .. ghc-flag:: -Wcpp-undef
     :shortdesc: warn on uses of the `#if` directive on undefined identifiers
@@ -2339,37 +2348,32 @@ operator.
     To make the code forwards-compatible and silence the warning, users are
     advised to add parentheses manually.
 
-.. ghc-flag:: -Wunusable-unpack-pragmas
-    :shortdesc: warn when an ``{-# UNPACK #-}`` pragma is unusable
-    :type: dynamic
-    :reverse: -Wno-unusable-unpack-pragmas
+.. _unusable-unpack-pragmas:
 
-    :since: 9.14.1
-    :default: on
+.. index::
+   single: UNPACK pragma, unusable
 
-    Warn on unusable ``{-# UNPACK #-}`` pragmas in data type declarations.
-    Examples::
+An ``{-# UNPACK #-}`` pragma that GHC cannot honour is an error in this
+compiler, not a warning, and there is no flag for it:
+``-Wunusable-unpack-pragmas`` and its forms no longer exist. ::
 
-        data T = MkT {-# UNPACK #-} !(Int -> Bool)
+    data T = MkT {-# UNPACK #-} !(Int -> Bool)
 
-        data G where
-          MkG :: {-# UNPACK #-} !G -> G
+    data G where
+      MkG :: {-# UNPACK #-} !G -> G
 
-        type family F a where {}
-        data R a = MkR { fld :: {-# UNPACK #-} !(F a) }
+    type family F a where {}
+    data R a = MkR { fld :: {-# UNPACK #-} !(F a) }
 
-    A possible reason for this warning is that the ``{-# UNPACK #-}`` pragma was
-    applied to one of the following:
+The pragma was applied to a function type, to a recursive use of the type
+being defined, to a sum type that cannot be unpacked, or to a type or data
+family application with no matching instance in the environment; a group of
+declarations whose pragma needs an instance declared later in the module is
+retried once the instance is known, as before. The error is not reported in
+an indefinite Backpack package, where the abstract type may become
+unpackable, and a pragma that is usable but not acted on because unpacking
+is disabled by :ghc-flag:`-O0` is accepted.
 
-      * a function type ``a -> b``
-      * a recursive use of the data type being defined
-      * a sum type that cannot be unpacked
-      * a type/data family application with no matching instance in the environment
-
-    However, it is deliberately **not** emitted if:
-
-      * the failure occurs in an indefinite package in Backpack
-      * the pragma is usable, but unpacking is disabled by :ghc-flag:`-O0`
 
 .. ghc-flag:: -Wunrecognised-modifiers
     :shortdesc: warn when an unrecognised modifier is used

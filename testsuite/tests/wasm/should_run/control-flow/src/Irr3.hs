@@ -8,7 +8,7 @@ where
 import GHC.Exts hiding (List)
 
 type List :: TYPE UnliftedRep
-data List = Nil | Cons !List
+data List = Nil | Cons List
 
 length'' :: Int# -> List -> Int#
 length'' trigger xs =

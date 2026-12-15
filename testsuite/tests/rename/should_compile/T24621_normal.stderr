@@ -1,0 +1,22 @@
+T24621_normal.hs:12:11: error: [GHC-87502]
+    Rule "" may never fire
+      because rule "Class op *" for ‘*’ might fire first
+    Suggested fix: Add phase [n] or [~n] to the competing rule
+
+T24621_normal.hs:13:11: error: [GHC-95396]
+    Rule "." may never fire because ‘foo’ might inline first
+    Suggested fix: Add an INLINE[n] or NOINLINE[n] pragma for ‘foo’
+
+T24621_normal.hs:14:11: error: [GHC-95396]
+    Rule "foo" may never fire because ‘foo’ might inline first
+    Suggested fix: Add an INLINE[n] or NOINLINE[n] pragma for ‘foo’
+
+T24621_normal.hs:15:11: error: [GHC-95396]
+    Rule "on" may never fire because ‘foo’ might inline first
+    Suggested fix: Add an INLINE[n] or NOINLINE[n] pragma for ‘foo’
+
+T24621_normal.hs:15:11: error: [GHC-87502]
+    Rule "on" may never fire
+      because rule "Class op compare" for ‘compare’ might fire first
+    Suggested fix: Add phase [n] or [~n] to the competing rule
+

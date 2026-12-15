@@ -88,7 +88,7 @@ data ResolvedBCO
 -- where the underlying 'ByteArray#' can be unpacked.
 data BCOByteArray a
   = BCOByteArray {
-        getBCOByteArray :: !ByteArray#
+        getBCOByteArray :: ByteArray#
   }
 
 #if SIZEOF_HSWORD == 4

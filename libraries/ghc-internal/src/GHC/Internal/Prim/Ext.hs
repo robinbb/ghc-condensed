@@ -7,7 +7,7 @@
 {-# OPTIONS_GHC -dno-typeable-binds #-}
   -- See (KKN4) in Note [Overview of known entities]
 
-{-# OPTIONS_GHC -Wno-orphans -Wno-inline-rule-shadowing #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 
 -- We need platform defines (tests for mingw32 below).
 #include "ghcplatform.h"

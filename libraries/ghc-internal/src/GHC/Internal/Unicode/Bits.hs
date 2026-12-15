@@ -79,7 +79,7 @@ lookupIntN addr# (I# index#) =
   let word## = word8ToWord# (indexWord8OffAddr# addr# index#)
   in I# (word2Int# word##)
 
-data UnicodeByteArray = UnicodeByteArray !ByteArray#
+data UnicodeByteArray = UnicodeByteArray ByteArray#
 
 byteArrayLookupIntN :: UnicodeByteArray -> Int -> Int
 byteArrayLookupIntN ba idx

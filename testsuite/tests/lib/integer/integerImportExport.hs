@@ -31,8 +31,8 @@ importIntegerAddr :: Addr# -> Word# -> Int# -> IO Integer
 importIntegerAddr a l = I.integerFromAddr l a
 
 -- helpers
-data MBA = MBA { unMBA :: !(MutableByteArray# RealWorld) }
-data BA  = BA  { unBA  :: !ByteArray# }
+data MBA = MBA { unMBA :: MutableByteArray# RealWorld }
+data BA  = BA  { unBA  :: ByteArray# }
 
 newByteArray :: Word# -> IO MBA
 newByteArray sz = IO $ \s -> case newPinnedByteArray# (word2Int# sz) s of (# s, arr #) -> (# s, MBA arr #)

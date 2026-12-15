@@ -11,7 +11,7 @@ import           Prelude          hiding (filter, length, foldr)
 
 data Leaf k v = L !k v
 
-data Array a = Array { unArray :: !(SmallArray# a) }
+data Array a = Array { unArray :: SmallArray# a }
 
 data HashMap k v
     = Empty

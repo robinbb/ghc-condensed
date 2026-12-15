@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**47 warning flags deleted.**
+**52 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -810,6 +810,90 @@ flag it gives:
 - Notes: The last unused-binder flag. The fix is `_`, or `_name` for a
   binder of an explicit `forall`, which a wildcard cannot be;
   `rewrite-utp.rb` does both.
+
+`-Winline-rule-shadowing`
+
+- Deleted: 2026-12-15.
+- Now: Error, no flag. A RULE whose head function, or a function applied in
+  one of its argument patterns, may inline before the rule can fire, or
+  whose argument function has a competing rule, one the user wrote or a
+  class method's selector rule, stops the module; a primitive operation's
+  folding rules do not compete.
+- Codes: `DsRuleMightInlineFirst`: GHC-95396 and
+  `DsAnotherRuleMightFireFirst`: GHC-87502, errors with the warnings'
+  messages and hints.
+- Groups: `-Wdefault`.
+- Files: compiler 12, libraries 16, docs 2, testsuite 70, hadrian 1,
+  CLAUDE.md; corpus 22 modules of 8 packages, 3 cabal files and strip.rb,
+  and the manifest.
+- Lines: +485 −613, net −128 (the Arrow and Category rules and the group
+  pass's lax mode gone).
+- Notes: The fix is an `INLINE [n]` or `NOINLINE [n]` pragma on the
+  function, or deleting the rule: ghc-internal's 16 Arrow and Category rules
+  on class methods are gone, Prim.Ext's 43 cast-cancelling rules stay.
+
+`-Wrule-lhs-equalities`
+
+- Deleted: 2026-12-15.
+- Now: Error, no flag. A RULE whose left-hand side gives rise to equality
+  constraints GHC cannot quantify over stops the module; GHC 9.14 dropped
+  the rule with a warning, planning the error for 9.18.
+- Codes: `TcRnRuleLhsEqualities`: GHC-53522, an error with the warning's
+  message less its "Discarding" and "NB" lines.
+- Groups: `-Wdefault`.
+- Files: as for `-Winline-rule-shadowing` (one commit).
+- Lines: as for `-Winline-rule-shadowing`.
+- Notes: A type application on the left-hand side does not help, the
+  equality arises before the family reduces; delete the rule, as
+  mono-traversable's five.
+
+`-Wuseless-specialisations`
+
+- Deleted: 2026-12-15, with its alias `-Wuseless-specializations`.
+- Now: Error, no flag, for a SPECIALISE pragma GHC cannot act on: one for a
+  class method selector or one for a NOINLINE function. A pragma that
+  specialises no dictionary away is accepted silently: GHC warned about it
+  as dubious but kept the specialisation (#25389), and that check is
+  deleted.
+- Codes: `DsUselessSpecialisePragma` for a class method: GHC-93315, for a
+  NOINLINE function: GHC-38524, errors with the warning's message; the
+  dubious case's GHC-66582 is Outdated.
+- Groups: `-Wdefault`.
+- Files: as for `-Winline-rule-shadowing` (one commit).
+- Lines: as for `-Winline-rule-shadowing`.
+- Notes: Five tests lose their GHC-66582 warning (T10251, T8537, T13123,
+  TcSpecPragmas, SpecMultipleTysMono); OpaqueParseWarn1 is compile_fail.
+
+`-Wunusable-unpack-pragmas`
+
+- Deleted: 2026-12-15.
+- Now: Error, no flag. An `{-# UNPACK #-}` pragma GHC cannot honour, on a
+  function type, a recursive use of the type, a sum it cannot unpack or a
+  family application with no instance in scope, stops the module; an
+  indefinite Backpack unit and `-O0` stay exempt.
+- Codes: `TcRnBadFieldAnnotation` with `UnusableUnpackPragma`: GHC-40091, an
+  error with the warning's message less its "Ignoring".
+- Groups: `-Wdefault`.
+- Files: as for `-Winline-rule-shadowing` (one commit).
+- Lines: as for `-Winline-rule-shadowing`.
+- Notes: GHC.Tc.TyCl's group retry loses its strict and lax passes: a group
+  with such a pragma fails like one with a kind error, is retried, and fails
+  for good if the pragma stays unusable.
+
+`-Wredundant-strictness-flags`
+
+- Deleted: 2026-12-15.
+- Now: Error, no flag. A `!` or `~` on a field of unlifted type stops the
+  module; GHC had the check off by default.
+- Codes: `TcRnBangOnUnliftedType`: GHC-55666 and
+  `TcRnLazyBangOnUnliftedType`: GHC-71444, errors with the warnings'
+  messages.
+- Groups: none (off by default).
+- Files: as for `-Winline-rule-shadowing` (one commit).
+- Lines: as for `-Winline-rule-shadowing`.
+- Notes: Measured with the sweep (15 test sites), the corpus scan (basement,
+  unordered-containers) and a clean rebuild of stage 1, which found six tree
+  sites a warm measurement root had skipped; the fix drops the flag.
 
 ## Changed defaults
 

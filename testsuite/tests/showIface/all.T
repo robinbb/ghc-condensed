@@ -1,4 +1,4 @@
-test('Orphans', normal, makefile_test, ['Orphans'])
+test('Orphans', extra_files(['OrphansLib.hs']), makefile_test, ['Orphans'])
 test('DocsInHiFile0', extra_files(['DocsInHiFile.hs']), makefile_test, [])
 test('DocsInHiFile1', extra_files(['DocsInHiFile.hs']), makefile_test, [])
 test('T17871', [extra_files(['T17871a.hs'])], multimod_compile, ['T17871', '-v0'])

@@ -1,16 +1,6 @@
 SpecMultipleTysMono.hs:11:1: warning: [GHC-35827]
     SPECIALISE pragma for non-overloaded function ‘foo’
 
-SpecMultipleTysMono.hs:11:1: warning: [GHC-66582] [-Wuseless-specialisations (in -Wdefault)]
-    Dubious SPECIALISE pragma for ‘foo’.
-    The pragma does not specialise away any class dictionaries,
-    and neither is there any value specialisation.
-
-SpecMultipleTysMono.hs:11:1: warning: [GHC-66582] [-Wuseless-specialisations (in -Wdefault)]
-    Dubious SPECIALISE pragma for ‘foo’.
-    The pragma does not specialise away any class dictionaries,
-    and neither is there any value specialisation.
-
 SpecMultipleTysMono.hs:11:20: warning: [GHC-73026] [-Wdeprecated-pragmas (in -Wdefault)]
     SPECIALISE pragmas with multiple type ascriptions are deprecated, and will be removed in GHC 9.18
     Suggested fix:

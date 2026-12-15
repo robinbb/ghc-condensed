@@ -17,7 +17,7 @@ import GHC.Prelude.Basic
 
 import GHC.Base
 
-data FastMutInt = FastMutInt !(MutableByteArray# RealWorld)
+data FastMutInt = FastMutInt (MutableByteArray# RealWorld)
 
 newFastMutInt :: Int -> IO FastMutInt
 newFastMutInt n = do

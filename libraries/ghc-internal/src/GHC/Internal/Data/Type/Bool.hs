@@ -28,14 +28,14 @@ import GHC.Internal.Types
 
 -- | Type-level "If". @If True a b@ ==> @a@; @If False a b@ ==> @b@
 type family If cond tru fls where
-  If 'True  tru  fls = tru
-  If 'False tru  fls = fls
+  If 'True  tru  _ = tru
+  If 'False _  fls = fls
 
 -- | Type-level "and"
 type family a && b where
-  'False && a      = 'False
+  'False && _      = 'False
   'True  && a      = a
-  a      && 'False = 'False
+  _      && 'False = 'False
   a      && 'True  = a
   a      && a      = a
 infixr 3 &&
@@ -43,9 +43,9 @@ infixr 3 &&
 -- | Type-level "or"
 type family a || b where
   'False || a      = a
-  'True  || a      = 'True
+  'True  || _      = 'True
   a      || 'False = a
-  a      || 'True  = 'True
+  _      || 'True  = 'True
   a      || a      = a
 infixr 2 ||
 

@@ -1,10 +1,6 @@
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE GADTs #-}
 
-{-# OPTIONS_GHC -Wno-inline-rule-shadowing #-}
-    -- The RULES for the methods of class Category may never fire
-    -- e.g. identity/left, identity/right, association;  see #10528
-
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  GHC.Internal.Control.Category
@@ -104,15 +100,6 @@ class Category cat where
     -- This means that the way morphisms are grouped is irrelevant, so it is unambiguous
     -- to write a composition of morphisms as @f '.' g '.' h@, without parentheses.
     (.) :: cat b c -> cat a b -> cat a c
-
-{-# RULES
-"identity/left" forall p .
-                id . p = p
-"identity/right"        forall p .
-                p . id = p
-"association"   forall p q r .
-                (p . q) . r = p . (q . r)
- #-}
 
 -- | @since base-3.0
 instance Category (->) where

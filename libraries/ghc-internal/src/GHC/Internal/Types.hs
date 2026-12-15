@@ -281,8 +281,8 @@ data Multiplicity = Many | One
 type family MultMul (a :: Multiplicity) (b :: Multiplicity) :: Multiplicity where
   MultMul 'One x = x
   MultMul x 'One = x
-  MultMul 'Many x = 'Many
-  MultMul x 'Many = 'Many
+  MultMul 'Many _ = 'Many
+  MultMul _ 'Many = 'Many
 
 {- *********************************************************************
 *                                                                      *

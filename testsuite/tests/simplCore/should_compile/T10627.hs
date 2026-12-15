@@ -14,6 +14,7 @@ class C a where
 
 roundSimple :: (C a) => a -> b
 roundSimple _ = error "rik"
+{-# NOINLINE roundSimple #-}
 
 {-# RULES
      "rs"  roundSimple = (fromIntegral :: Int -> Word) . roundSimple;

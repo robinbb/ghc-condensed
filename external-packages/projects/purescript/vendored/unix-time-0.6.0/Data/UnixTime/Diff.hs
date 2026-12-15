@@ -86,8 +86,6 @@ instance Num UnixDiffTime where
         UnixDiffTime s u = normalize x
     fromInteger i = UnixDiffTime (fromInteger i) 0
 
-{-# RULES "Integral->UnixDiffTime" fromIntegral = secondsToUnixDiffTime #-}
-
 instance Real UnixDiffTime where
     toRational = toFractional
 

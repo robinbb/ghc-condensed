@@ -53,9 +53,6 @@ class Contravariant f => Representable f where
   contramapWithRep :: (b -> Either a (Rep f)) -> f a -> f b
   contramapWithRep f p = tabulate $ either (index p) id . f
 
-{-# RULES
-"tabulate/index" forall t. tabulate (index t) = t #-}
-
 -- | 'tabulate' and 'index' form two halves of an isomorphism.
 --
 -- This can be used with the combinators from the @lens@ package.

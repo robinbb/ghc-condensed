@@ -1,7 +1,5 @@
-RuleEqs.hs:26:11: warning: [GHC-53522] [-Wrule-lhs-equalities (in -Wdefault)]
-    Discarding RULE "ointercalate list".
-    The LHS of this rule gave rise to equality constraints
+RuleEqs.hs:26:11: error: [GHC-53522]
+    The LHS of RULE "ointercalate list" gave rise to equality constraints
     that GHC was unable to quantify over:
         [a0] ~ Element mono0
-    NB: this warning will become an error starting from GHC 9.18
 

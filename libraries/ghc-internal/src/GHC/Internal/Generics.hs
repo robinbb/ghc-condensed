@@ -1031,7 +1031,7 @@ data family URec (a :: Type) (p :: k)
 -- | Used for marking occurrences of 'Addr#'
 --
 -- @since base-4.9.0.0
-data instance URec (Ptr ()) (p :: k) = UAddr { uAddr# :: Addr# }
+data instance URec (Ptr ()) (_ :: _) = UAddr { uAddr# :: Addr# }
   deriving ( Eq       -- ^ @since base-4.9.0.0
            , Ord      -- ^ @since base-4.9.0.0
            , Functor  -- ^ @since base-4.9.0.0
@@ -1050,7 +1050,7 @@ instance Show (UAddr p) where
 -- | Used for marking occurrences of 'Char#'
 --
 -- @since base-4.9.0.0
-data instance URec Char (p :: k) = UChar { uChar# :: Char# }
+data instance URec Char (_ :: _) = UChar { uChar# :: Char# }
   deriving ( Eq       -- ^ @since base-4.9.0.0
            , Ord      -- ^ @since base-4.9.0.0
            , Show     -- ^ @since base-4.9.0.0
@@ -1062,7 +1062,7 @@ data instance URec Char (p :: k) = UChar { uChar# :: Char# }
 -- | Used for marking occurrences of 'Double#'
 --
 -- @since base-4.9.0.0
-data instance URec Double (p :: k) = UDouble { uDouble# :: Double# }
+data instance URec Double (_ :: _) = UDouble { uDouble# :: Double# }
   deriving ( Eq       -- ^ @since base-4.9.0.0
            , Ord      -- ^ @since base-4.9.0.0
            , Show     -- ^ @since base-4.9.0.0
@@ -1074,7 +1074,7 @@ data instance URec Double (p :: k) = UDouble { uDouble# :: Double# }
 -- | Used for marking occurrences of 'Float#'
 --
 -- @since base-4.9.0.0
-data instance URec Float (p :: k) = UFloat { uFloat# :: Float# }
+data instance URec Float (_ :: _) = UFloat { uFloat# :: Float# }
   deriving ( Eq, Ord, Show
            , Functor  -- ^ @since base-4.9.0.0
            , Generic
@@ -1084,7 +1084,7 @@ data instance URec Float (p :: k) = UFloat { uFloat# :: Float# }
 -- | Used for marking occurrences of 'Int#'
 --
 -- @since base-4.9.0.0
-data instance URec Int (p :: k) = UInt { uInt# :: Int# }
+data instance URec Int (_ :: _) = UInt { uInt# :: Int# }
   deriving ( Eq       -- ^ @since base-4.9.0.0
            , Ord      -- ^ @since base-4.9.0.0
            , Show     -- ^ @since base-4.9.0.0
@@ -1096,7 +1096,7 @@ data instance URec Int (p :: k) = UInt { uInt# :: Int# }
 -- | Used for marking occurrences of 'Word#'
 --
 -- @since base-4.9.0.0
-data instance URec Word (p :: k) = UWord { uWord# :: Word# }
+data instance URec Word (_ :: _) = UWord { uWord# :: Word# }
   deriving ( Eq       -- ^ @since base-4.9.0.0
            , Ord      -- ^ @since base-4.9.0.0
            , Show     -- ^ @since base-4.9.0.0
@@ -1736,7 +1736,7 @@ class SingKind k where
   fromSing :: Sing (a :: k) -> DemoteRep k
 
 -- Singleton symbols
-data instance Sing (s :: Symbol) where
+data instance Sing (_ :: Symbol) where
   SSym :: KnownSymbol s => Sing s
 
 -- | @since base-4.9.0.0
@@ -1748,7 +1748,7 @@ instance SingKind Symbol where
   fromSing (SSym :: Sing s) = symbolVal (Proxy :: Proxy s)
 
 -- Singleton booleans
-data instance Sing (a :: Bool) where
+data instance Sing (_ :: Bool) where
   STrue  :: Sing 'True
   SFalse :: Sing 'False
 
@@ -1765,7 +1765,7 @@ instance SingKind Bool where
   fromSing SFalse = False
 
 -- Singleton Maybe
-data instance Sing (b :: Maybe a) where
+data instance Sing (_ :: Maybe _) where
   SNothing :: Sing 'Nothing
   SJust    :: Sing a -> Sing ('Just a)
 
@@ -1782,7 +1782,7 @@ instance SingKind a => SingKind (Maybe a) where
   fromSing (SJust a) = Just (fromSing a)
 
 -- Singleton Fixity
-data instance Sing (a :: FixityI) where
+data instance Sing (_ :: FixityI) where
   SPrefix :: Sing 'PrefixI
   SInfix  :: Sing a -> Integer -> Sing ('InfixI a n)
 
@@ -1800,7 +1800,7 @@ instance SingKind FixityI where
   fromSing (SInfix a n) = Infix (fromSing a) (integerToInt n)
 
 -- Singleton Associativity
-data instance Sing (a :: Associativity) where
+data instance Sing (_ :: Associativity) where
   SLeftAssociative  :: Sing 'LeftAssociative
   SRightAssociative :: Sing 'RightAssociative
   SNotAssociative   :: Sing 'NotAssociative
@@ -1822,7 +1822,7 @@ instance SingKind Associativity where
   fromSing SNotAssociative   = NotAssociative
 
 -- Singleton SourceUnpackedness
-data instance Sing (a :: SourceUnpackedness) where
+data instance Sing (_ :: SourceUnpackedness) where
   SNoSourceUnpackedness :: Sing 'NoSourceUnpackedness
   SSourceNoUnpack       :: Sing 'SourceNoUnpack
   SSourceUnpack         :: Sing 'SourceUnpack
@@ -1844,7 +1844,7 @@ instance SingKind SourceUnpackedness where
   fromSing SSourceUnpack         = SourceUnpack
 
 -- Singleton SourceStrictness
-data instance Sing (a :: SourceStrictness) where
+data instance Sing (_ :: SourceStrictness) where
   SNoSourceStrictness :: Sing 'NoSourceStrictness
   SSourceLazy         :: Sing 'SourceLazy
   SSourceStrict       :: Sing 'SourceStrict
@@ -1866,7 +1866,7 @@ instance SingKind SourceStrictness where
   fromSing SSourceStrict       = SourceStrict
 
 -- Singleton DecidedStrictness
-data instance Sing (a :: DecidedStrictness) where
+data instance Sing (_ :: DecidedStrictness) where
   SDecidedLazy   :: Sing 'DecidedLazy
   SDecidedStrict :: Sing 'DecidedStrict
   SDecidedUnpack :: Sing 'DecidedUnpack

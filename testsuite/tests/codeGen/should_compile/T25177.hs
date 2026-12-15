@@ -10,7 +10,7 @@ import System.IO (IO)
 
 import GHC.Exts
 
-data D = D !Word# !Int#
+data D = D Word# Int#
 
 {-# OPAQUE foo #-}
 -- foo has an absent demand on D's Int#

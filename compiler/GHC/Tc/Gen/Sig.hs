@@ -1276,8 +1276,8 @@ tcRule (HsRule { rd_ext  = ext
                                   vcat [ ppr id <+> dcolon <+> ppr (idType id) | id <- tpl_ids ]
                   ])
 
-       -- /Temporarily/ deal with the fact that we previously accepted
-       -- rules that quantify over certain equality constraints.
+       -- Reject a rule that quantifies over equality constraints GHC 9.12
+       -- and earlier accepted, with a message that names them.
        --
        -- See Note [Quantifying over equalities in RULES].
        ; case allPreviouslyQuantifiableEqualities residual_lhs_wanted of {
@@ -1618,12 +1618,11 @@ getRuleQuantCts wc
 Up until version 9.12 (inclusive), GHC would happily quantify over certain Wanted
 equalities in the LHS of a RULE. This was incorrect behaviour that led to a RULE
 that would never fire, so GHC 9.14 and above no longer allow such RULES.
-However, instead of throwing an error, GHC will /temporarily/ emit a warning
-and drop the rule instead, in order to ease migration for library maintainers
-(NB: this warning is not emitted when the RHS constraints are insoluble; in that
-case we simply report those constraints as errors instead).
-This warning is scheduled to be turned into an error, and the warning flag
-removed (becoming a normal typechecker error), starting from version 9.18.
+GHC 9.14 emitted a warning (-Wrule-lhs-equalities) and dropped the rule, to
+ease migration, planning an error from 9.18; this compiler reports the error
+now, TcRnRuleLhsEqualities, with no flag, naming the equalities (NB: it is not
+reported when the RHS constraints are insoluble; in that case we simply report
+those constraints as errors instead).
 
 The function 'allPreviouslyQuantifiableEqualities' computes the equality
 constraints that previous (<= 9.12) versions of GHC accepted quantifying over.

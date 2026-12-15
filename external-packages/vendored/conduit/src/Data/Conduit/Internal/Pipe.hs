@@ -44,7 +44,7 @@ module Data.Conduit.Internal.Pipe
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)
 import Data.Bool (otherwise)
-import Data.Function (const, flip, id, ($), (.))
+import Data.Function (flip, id, ($), (.))
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return, (>>), (>>=)))
 import Control.Applicative (Applicative)
@@ -221,7 +221,6 @@ instance MonadError e m => MonadError e (Pipe l i o u m) where
 -- Since 0.5.0
 await :: Pipe l i o u m (Maybe i)
 await = NeedInput (Done . Just) (\_ -> Done Nothing)
-{-# RULES "conduit: CI.await >>= maybe" forall x y. await >>= maybe x y = NeedInput y (const x) #-}
 {-# INLINE [1] await #-}
 
 -- | This is similar to @await@, but will return the upstream result value as
@@ -230,7 +229,6 @@ await = NeedInput (Done . Just) (\_ -> Done Nothing)
 -- Since 0.5.0
 awaitE :: Pipe l i o u m (Either u i)
 awaitE = NeedInput (Done . Right) (Done . Left)
-{-# RULES "conduit: awaitE >>= either" forall x y. awaitE >>= either x y = NeedInput y x #-}
 {-# INLINE [1] awaitE #-}
 
 -- | Wait for input forever, calling the given inner @Pipe@ for each piece of

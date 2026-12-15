@@ -21,7 +21,7 @@ data C2 = C2 A2
 
 type F2' :: forall {k}. k -> TYPE WordRep
 type family F2' a where {}
-data A2' = A2' !B2'
+data A2' = A2' B2'
 newtype B2' where { B2' :: forall (x :: C2'). F2' x -> B2' }
 data C2' = C2' A2'
 

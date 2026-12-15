@@ -3964,8 +3964,8 @@ module GHC.Types where
   type family MultMul a b where
     forall (x :: Multiplicity). MultMul One x = x
     forall (x :: Multiplicity). MultMul x One = x
-    forall (x :: Multiplicity). MultMul Many x = Many
-    forall (x :: Multiplicity). MultMul x Many = Many
+    forall (_1 :: Multiplicity). MultMul Many _1 = Many
+    forall (_1 :: Multiplicity). MultMul _1 Many = Many
   type Multiplicity :: Type
   data Multiplicity = One | Many
   type Ordering :: Type

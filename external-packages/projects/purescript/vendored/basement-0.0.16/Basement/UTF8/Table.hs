@@ -73,7 +73,7 @@ getNbBytes# :: Word8# -> Int#
 getNbBytes# w = word8ToInt# (indexWord8OffAddr# (unTable headTable) (word2Int# (word8ToWord# w)))
 {-# INLINE getNbBytes# #-}
 
-data Table = Table { unTable :: !Addr# }
+data Table = Table { unTable :: Addr# }
 
 contTable :: Table
 contTable = Table

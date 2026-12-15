@@ -95,7 +95,7 @@ default ()
 type Sum# :: forall (reps :: List RuntimeRep). TupleArgKind# reps -> TYPE (SumRep reps)
 type family Sum# ts where
   Sum# '() = TypeError (Text "GHC does not support empty unboxed sums. Consider Data.Void.Void instead.")
-  Sum# (a :: TYPE r) = TypeError (Text "GHC does not support unary unboxed sums. Consider Data.Tuple.Solo# instead.")
+  Sum# (_ :: TYPE _) = TypeError (Text "GHC does not support unary unboxed sums. Consider Data.Tuple.Solo# instead.")
   Sum# '(a, b) = Sum2# a b
   Sum# '(a, b, c) = Sum3# a b c
   Sum# '(a, b, c, d) = Sum4# a b c d

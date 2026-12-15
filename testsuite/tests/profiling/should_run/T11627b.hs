@@ -34,7 +34,7 @@ main = do
 
 ------------------------------------------------------------------------------
 
-data Blob = Blob# !(MutableByteArray# RealWorld)
+data Blob = Blob# (MutableByteArray# RealWorld)
 
 newBlob :: Int -> IO Blob
 newBlob (I# n#) =
