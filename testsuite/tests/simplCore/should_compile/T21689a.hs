@@ -44,7 +44,7 @@ type family Peano (n :: Nat) :: PeanoNum where
   Peano n = 'S (Peano (n - 1))
 
 type family Fn (n :: PeanoNum) (a :: Type) (b :: Type) where
-  Fn 'Z     a b = b
+  Fn 'Z     _ b = b
   Fn ('S n) a b = a -> Fn n a b
 
 newtype Fun n a b = Fun { unFun :: Fn n a b }

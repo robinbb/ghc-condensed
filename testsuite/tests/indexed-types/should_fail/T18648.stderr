@@ -1,6 +1,6 @@
 T18648.hs:9:4: error: [GHC-41522]
-    • Illegal argument ‘f a’ in:
-        ‘type Bar1 (f a) = ...’
+    • Illegal argument ‘_ a’ in:
+        ‘type Bar1 (_ a) = ...’
         The arguments to ‘Bar1’ must all be distinct type variables.
     • In the default associated type family instance declaration for ‘Bar1’
       In the class declaration for ‘Foo1’

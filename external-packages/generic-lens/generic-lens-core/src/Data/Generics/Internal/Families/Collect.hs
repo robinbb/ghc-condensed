@@ -71,7 +71,7 @@ type family CountType t f :: Count where
     = 'One
   CountType t (l :*: r)
     = CountType t l <|> CountType t r
-  CountType t _
+  CountType _ _
     = 'None
 
 type family CountField (field :: Symbol) f :: Count where
@@ -98,7 +98,7 @@ data Count
 type family (a :: Count) <|> (b :: Count) :: Count where
   'None <|> b     = b
   a     <|> 'None = a
-  a     <|> b     = 'Multiple
+  _     <|> _     = 'Multiple
 
 type family (a :: Count) <&> (b :: Count) :: Count where
   a <&> a = a
@@ -109,7 +109,7 @@ type family CollectFieldsOrdered (r :: Type -> Type) :: [Symbol] where
     = Merge (CollectFieldsOrdered l) (CollectFieldsOrdered r)
   CollectFieldsOrdered (S1 ('MetaSel ('Just name) _ _ _) _)
     = '[name]
-  CollectFieldsOrdered (M1 _ m a)
+  CollectFieldsOrdered (M1 _ _ a)
     = CollectFieldsOrdered a
   CollectFieldsOrdered _
     = '[]
@@ -125,7 +125,7 @@ type family Merge' (ord :: Ordering) (x :: Symbol) (y :: Symbol) (xs :: [Symbol]
 
 type family (xs :: [Symbol]) \\ (ys :: [Symbol]) :: [Symbol] where
   xs \\ '[] = xs
-  '[] \\ xs = '[]
+  '[] \\ _ = '[]
   (x ': xs) \\ (y ': ys) = Sub' (CmpSymbol x y) x y xs ys
 
 infixr 5 \\

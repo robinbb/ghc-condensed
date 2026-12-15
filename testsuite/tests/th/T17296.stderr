@@ -1,5 +1,5 @@
 data family T17296.Foo1 :: Type -> Type
-data instance forall (a_0 :: Type). T17296.Foo1 (GHC.Internal.Maybe.Maybe a_0)
+data instance forall (_1_0 :: Type). T17296.Foo1 (GHC.Internal.Maybe.Maybe _1_0)
 data instance T17296.Foo1 GHC.Internal.Types.Bool = T17296.Foo1Bool
 
 data family T17296.Foo2 :: k_0 -> Type
@@ -7,7 +7,7 @@ data instance T17296.Foo2 :: (GHC.Internal.Types.Char ->
                               GHC.Internal.Types.Char) ->
                              Type
 data instance T17296.Foo2 :: GHC.Internal.Types.Char -> Type
-data instance forall (a_1 :: Type). T17296.Foo2 (GHC.Internal.Maybe.Maybe a_1 :: Type)
+data instance forall (_1_1 :: Type). T17296.Foo2 (GHC.Internal.Maybe.Maybe _1_1 :: Type)
 data instance T17296.Foo2 GHC.Internal.Types.Bool = T17296.Foo2Bool
 
 data family T17296.Foo3 :: k_0
@@ -15,7 +15,7 @@ data instance T17296.Foo3 :: GHC.Internal.Types.Char -> Type
 data instance T17296.Foo3 :: (GHC.Internal.Types.Char ->
                               GHC.Internal.Types.Char) ->
                              Type
-data instance forall (a_1 :: Type). T17296.Foo3 (GHC.Internal.Maybe.Maybe a_1 :: Type)
+data instance forall (_1_1 :: Type). T17296.Foo3 (GHC.Internal.Maybe.Maybe _1_1 :: Type)
 data instance T17296.Foo3 GHC.Internal.Types.Bool = T17296.Foo3Bool
 data instance T17296.Foo3 :: Type
 

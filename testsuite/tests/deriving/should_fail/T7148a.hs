@@ -20,13 +20,13 @@ class Convert a where
   coerce :: Proxy b -> a -> Result a b
  
 newtype SAFE a = SAFE a
-type instance Result (SAFE a) b = a
+type instance Result (SAFE a) _ = a
  
 instance Convert (SAFE a) where
   coerce _ (SAFE a) = a
 
 newtype IS_NO_LONGER a = IS_NO_LONGER a deriving Convert
-type instance Result (IS_NO_LONGER a) b = b
+type instance Result (IS_NO_LONGER _) b = b
 
 --inferred type is 
 unsafeCoerce :: forall a b. a -> b

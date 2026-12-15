@@ -24,14 +24,14 @@ instance (AllEqF xs ys, SameShapeAs xs ys) => AllEq xs ys
 
 type family SameShapeAs (xs :: [a]) (ys :: [a]) :: Constraint where
   SameShapeAs '[]      ys = (ys ~ '[])
-  SameShapeAs (x : xs) ys = (ys ~ (Head ys : Tail ys))
+  SameShapeAs (_ : _) ys = (ys ~ (Head ys : Tail ys))
 
 type family AllEqF (xs :: [a]) (ys :: [a]) :: Constraint where
   AllEqF '[]      '[]      = ()
   AllEqF (x : xs) (y : ys) = (x ~ y, AllEq xs ys)
 
 type family Head (xs :: [a]) :: a where
-  Head (x : xs) = x
+  Head (x : _) = x
 
 type family Tail (xs :: [a]) :: [a] where
-  Tail (x : xs) = xs
+  Tail (_ : xs) = xs

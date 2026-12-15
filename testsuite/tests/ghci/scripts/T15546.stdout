@@ -1,11 +1,11 @@
 type E :: forall {k}. k -> k -> Type
 type family E a b where
   forall k (a :: k). E a a = ()
-  forall k (a :: k) (b :: k). E a b = Bool
+  forall k (_1 :: k) (_2 :: k). E _1 _2 = Bool
   	-- Defined at <interactive>:3:1
 type E :: forall {k}. k -> k -> Type
 type family E a b where
   {- #0 -} forall k (a :: k). E a a = ()
-  {- #1 -} forall k (a :: k) (b :: k). E a b = Bool
+  {- #1 -} forall k (_1 :: k) (_2 :: k). E _1 _2 = Bool
       -- incompatible with: #0
   	-- Defined at <interactive>:3:1

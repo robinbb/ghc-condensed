@@ -22,12 +22,12 @@ H :: Bool -> Bool
 type J :: forall {a}. [a] -> Bool
 type family J a1 where
     J '[] = False
-  forall a (h :: a) (t :: [a]). J (h : t) = True
+  forall a (_1 :: a) (_2 :: [a]). J (_1 : _2) = True
   	-- Defined at T7939.hs:21:1
 J :: [a] -> Bool
 type K :: forall {a}. [a] -> Maybe a
 type family K a1 where
     K '[] = Nothing
-  forall a (h :: a) (t :: [a]). K (h : t) = Just h
+  forall a (_1 :: [a]) (h :: a). K (h : _1) = Just h
   	-- Defined at T7939.hs:25:1
 K :: [a] -> Maybe a

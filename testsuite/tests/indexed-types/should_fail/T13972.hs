@@ -16,4 +16,4 @@ class C (a :: k) where
 -- but now it succeeds fine
 
 instance C Left where
-  type T (a -> Either a b) = Int
+  type T (a -> Either a _) = Int

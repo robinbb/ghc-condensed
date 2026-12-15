@@ -38,7 +38,7 @@ type GhcRn   = GhcPass 'Renamed     -- Output of renamer
 type GhcTc   = GhcPass 'Typechecked -- Output of typechecker
 
 -- See Note [XRec and Anno in the AST] in GHC.Parser.Annotation
-type instance XRec (GhcPass p) a = XRecGhc a
+type instance XRec (GhcPass _) a = XRecGhc a
 
 -- (XRecGhc tree) wraps `tree` in a GHC-specific,
 -- but pass-independent, source location

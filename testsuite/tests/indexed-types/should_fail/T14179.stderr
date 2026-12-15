@@ -1,7 +1,7 @@
 T14179.hs:10:15: error: [GHC-34447]
     Conflicting family instance declarations:
-      Foo1 a -- Defined at T14179.hs:10:15
-      Foo1 a -- Defined at T14179.hs:11:15
+      Foo1 _ -- Defined at T14179.hs:10:15
+      Foo1 _ -- Defined at T14179.hs:11:15
 
 T14179.hs:14:15: error: [GHC-34447]
     Conflicting family instance declarations:
@@ -10,6 +10,6 @@ T14179.hs:14:15: error: [GHC-34447]
 
 T14179.hs:18:15: error: [GHC-34447]
     Conflicting family instance declarations:
-      Foo3 [a] -- Defined at T14179.hs:18:15
-      Foo3 [a] -- Defined at T14179.hs:21:15
+      Foo3 [_] -- Defined at T14179.hs:18:15
+      Foo3 [_] -- Defined at T14179.hs:21:15
 

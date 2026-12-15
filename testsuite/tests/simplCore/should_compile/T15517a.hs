@@ -49,8 +49,8 @@ data Singl (kon :: Kon) :: Type where
   SInt :: Int -> Singl KInt
 
 type family Lkup (n :: Nat) (ks :: [k]) :: k where
-  Lkup Z     (k : ks) = k
-  Lkup (S n) (k : ks) = Lkup n ks
+  Lkup Z     (k : _) = k
+  Lkup (S n) (_ : ks) = Lkup n ks
 
 data El :: [Type] -> Nat -> Type where
   El :: IsNat ix => Lkup ix fam -> El fam ix

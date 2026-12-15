@@ -24,8 +24,8 @@ data Index :: Nat -> [Type] -> Type where
   ISucc :: Index n l -> Index (Succ n) (h ': l)
 
 type family Lookup (n :: Nat) (l :: [Type]) :: Type
-type instance Lookup Zero (h ': t) = h
-type instance Lookup (Succ n) (h ': t) = Lookup n t
+type instance Lookup Zero (h ': _) = h
+type instance Lookup (Succ n) (_ ': t) = Lookup n t
 
 hLookup :: Index n l -> HList l -> Lookup n l
 hLookup IZero (HCons h _) = h

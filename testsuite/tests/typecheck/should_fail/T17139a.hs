@@ -19,7 +19,7 @@ data TyFun :: Type -> Type -> Type
 type a ~> b = TyFun a b -> Type
 infixr 0 ~>
 type family Apply (f :: k1 ~> k2) (x :: k1) :: k2
-newtype instance Sing (f :: k1 ~> k2) =
+newtype instance Sing (f :: _ ~> _) =
   SLambda { applySing :: forall t. Sing t -> Sing (Apply f t) }
 instance (SingKind k1, SingKind k2) => SingKind (k1 ~> k2) where
   type Demote (k1 ~> k2) = Demote k1 -> Demote k2

@@ -12,10 +12,10 @@ T12045TH1.hs:(11,2)-(14,53): Splicing declarations
 T12045TH1.hs:17:2-32: Splicing declarations
     [d| data family D (a :: k) |] ======> data family D (a :: k)
 T12045TH1.hs:19:2-41: Splicing declarations
-    [d| data instance D @Type a = DBool |]
+    [d| data instance D @Type _ = DBool |]
   ======>
-    data instance D @Type a = DBool
+    data instance D @Type _ = DBool
 T12045TH1.hs:21:2-51: Splicing declarations
-    [d| data instance D @(Type -> Type) b = DChar |]
+    [d| data instance D @(Type -> Type) _ = DChar |]
   ======>
-    data instance D @(Type -> Type) b = DChar
+    data instance D @(Type -> Type) _ = DChar

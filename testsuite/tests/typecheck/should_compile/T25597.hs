@@ -30,7 +30,7 @@ instance t ~ (as ':~> a) => LiftOfLength DimSimple as t where
 data EnvI (sem :: [k] -> k -> Type) (a :: k)
 
 type family Func sem as r where
-  Func sem '[] r       = r
+  Func _ '[] r       = r
   Func sem (a ': as) r = sem a -> Func sem as r
 
 

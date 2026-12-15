@@ -338,7 +338,7 @@ type instance XLHsRecUpdLabels GhcRn = NonEmpty (HsRecUpdParent GhcRn)
                                       -- Possible parents for the record update.
 type instance XLHsRecUpdLabels GhcTc = DataConCantHappen
 
-type instance XLHsOLRecUpdLabels p = NoExtField
+type instance XLHsOLRecUpdLabels _ = NoExtField
 
 type instance XGetField     GhcPs = NoExtField
 type instance XGetField     GhcRn = NoExtField
@@ -1412,10 +1412,10 @@ support (see https://gitlab.haskell.org/ghc/ghc/-/issues/16232).
 ************************************************************************
 -}
 
-type instance XMG         GhcPs b = (Origin, MatchGroupAnn)
-type instance XMG         GhcRn b = (Origin, -- See Note [Generated code and pattern-match checking]
+type instance XMG         GhcPs _ = (Origin, MatchGroupAnn)
+type instance XMG         GhcRn _ = (Origin, -- See Note [Generated code and pattern-match checking]
                                      MatchGroupAnn)
-type instance XMG         GhcTc b = MatchGroupTc
+type instance XMG         GhcTc _ = MatchGroupTc
 
 type MatchGroupAnn = AnnList
 
@@ -1426,10 +1426,10 @@ data MatchGroupTc
        , mg_origin  :: Origin  -- Origin (Generated vs FromSource)
        } deriving Data
 
-type instance XXMatchGroup (GhcPass _) b = DataConCantHappen
+type instance XXMatchGroup (GhcPass _) _ = DataConCantHappen
 
-type instance XCMatch (GhcPass _) b = NoExtField
-type instance XXMatch (GhcPass _) b = DataConCantHappen
+type instance XCMatch (GhcPass _) _ = NoExtField
+type instance XXMatch (GhcPass _) _ = DataConCantHappen
 
 instance (OutputableBndrId pr, Outputable body)
             => Outputable (Match (GhcPass pr) body) where
@@ -1482,7 +1482,7 @@ type instance XCGRHS (GhcPass _) _ = EpAnn GrhsAnn
                                    -- Location of matchSeparator
                                    -- TODO:AZ does this belong on the GRHS, or GRHSs?
 
-type instance XXGRHS (GhcPass _) b = DataConCantHappen
+type instance XXGRHS (GhcPass _) _ = DataConCantHappen
 
 pprMatches :: (OutputableBndrId idR, Outputable body)
            => MatchGroup (GhcPass idR) body -> SDoc
@@ -1590,11 +1590,11 @@ instance Outputable GrhsAnn where
 ************************************************************************
 -}
 
-type instance XLastStmt        (GhcPass _) (GhcPass _) b = NoExtField
+type instance XLastStmt        (GhcPass _) (GhcPass _) _ = NoExtField
 
-type instance XBindStmt        (GhcPass _) GhcPs b = EpUniToken "<-" "←"
-type instance XBindStmt        (GhcPass _) GhcRn b = XBindStmtRn
-type instance XBindStmt        (GhcPass _) GhcTc b = XBindStmtTc
+type instance XBindStmt        (GhcPass _) GhcPs _ = EpUniToken "<-" "←"
+type instance XBindStmt        (GhcPass _) GhcRn _ = XBindStmtRn
+type instance XBindStmt        (GhcPass _) GhcTc _ = XBindStmtTc
 
 data XBindStmtRn = XBindStmtRn
   { xbsrn_bindOp :: SyntaxExpr GhcRn
@@ -1608,21 +1608,21 @@ data XBindStmtTc = XBindStmtTc
   , xbstc_failOp :: FailOperator GhcTc
   }
 
-type instance XBodyStmt        (GhcPass _) GhcPs b = NoExtField
-type instance XBodyStmt        (GhcPass _) GhcRn b = NoExtField
-type instance XBodyStmt        (GhcPass _) GhcTc b = Type
+type instance XBodyStmt        (GhcPass _) GhcPs _ = NoExtField
+type instance XBodyStmt        (GhcPass _) GhcRn _ = NoExtField
+type instance XBodyStmt        (GhcPass _) GhcTc _ = Type
 
-type instance XLetStmt         (GhcPass _) (GhcPass _) b = EpToken "let"
+type instance XLetStmt         (GhcPass _) (GhcPass _) _ = EpToken "let"
 
-type instance XParStmt         (GhcPass _) GhcPs b = NoExtField
-type instance XParStmt         (GhcPass _) GhcRn b = NoExtField
-type instance XParStmt         (GhcPass _) GhcTc b = Type
+type instance XParStmt         (GhcPass _) GhcPs _ = NoExtField
+type instance XParStmt         (GhcPass _) GhcRn _ = NoExtField
+type instance XParStmt         (GhcPass _) GhcTc _ = Type
 
-type instance XTransStmt       (GhcPass _) GhcPs b = AnnTransStmt
-type instance XTransStmt       (GhcPass _) GhcRn b = NoExtField
-type instance XTransStmt       (GhcPass _) GhcTc b = Type
+type instance XTransStmt       (GhcPass _) GhcPs _ = AnnTransStmt
+type instance XTransStmt       (GhcPass _) GhcRn _ = NoExtField
+type instance XTransStmt       (GhcPass _) GhcTc _ = Type
 
-type instance XXStmtLR         (GhcPass _) (GhcPass _) b = DataConCantHappen
+type instance XXStmtLR         (GhcPass _) (GhcPass _) _ = DataConCantHappen
 
 data AnnTransStmt
   = AnnTransStmt {
@@ -1636,8 +1636,8 @@ instance NoAnn AnnTransStmt where
   noAnn = AnnTransStmt noAnn noAnn noAnn noAnn
 
 
-type instance XParStmtBlock  (GhcPass pL) (GhcPass pR) = NoExtField
-type instance XXParStmtBlock (GhcPass pL) (GhcPass pR) = DataConCantHappen
+type instance XParStmtBlock  (GhcPass _) (GhcPass _) = NoExtField
+type instance XXParStmtBlock (GhcPass _) (GhcPass _) = DataConCantHappen
 
 instance (Outputable (StmtLR (GhcPass idL) (GhcPass idL) (LHsExpr (GhcPass idL))),
           Outputable (XXParStmtBlock (GhcPass idL) (GhcPass idR)))
@@ -2185,27 +2185,27 @@ instance UnXRec p => Outputable (DotFieldOcc p) where
 ************************************************************************
 -}
 
-type instance Anno (HsExpr (GhcPass p)) = SrcSpanAnnA
-type instance Anno [LocatedA (HsExpr (GhcPass p))] = SrcSpanAnnA
-type instance Anno [LocatedA (StmtLR (GhcPass pl) (GhcPass pr) (LocatedA (HsExpr (GhcPass pr))))] = SrcSpanAnnA
+type instance Anno (HsExpr (GhcPass _)) = SrcSpanAnnA
+type instance Anno [LocatedA (HsExpr (GhcPass _))] = SrcSpanAnnA
+type instance Anno [LocatedA (StmtLR (GhcPass _) (GhcPass pr) (LocatedA (HsExpr (GhcPass pr))))] = SrcSpanAnnA
 type instance Anno [LocatedA (Match (GhcPass p) (LocatedA (HsExpr (GhcPass p))))] = SrcSpanAnnA
 type instance Anno (Match (GhcPass p) (LocatedA (HsExpr (GhcPass p)))) = SrcSpanAnnA
-type instance Anno [LocatedA (Pat (GhcPass p))] = SrcSpanAnnA
+type instance Anno [LocatedA (Pat (GhcPass _))] = SrcSpanAnnA
 type instance Anno (GRHS (GhcPass p) (LocatedA (HsExpr (GhcPass p)))) = EpAnnCO
-type instance Anno (StmtLR (GhcPass pl) (GhcPass pr) (LocatedA (body (GhcPass pr)))) = SrcSpanAnnA
+type instance Anno (StmtLR (GhcPass _) (GhcPass pr) (LocatedA (_ (GhcPass pr)))) = SrcSpanAnnA
 
-type instance Anno (HsUntypedSplice (GhcPass p)) = SrcSpanAnnA
+type instance Anno (HsUntypedSplice (GhcPass _)) = SrcSpanAnnA
 
-type instance Anno [LocatedA (StmtLR (GhcPass pl) (GhcPass pr) (LocatedA (body (GhcPass pr))))] = SrcSpanAnnA
+type instance Anno [LocatedA (StmtLR (GhcPass _) (GhcPass pr) (LocatedA (_ (GhcPass pr))))] = SrcSpanAnnA
 
-type instance Anno (FieldLabelStrings (GhcPass p)) = EpAnnCO
+type instance Anno (FieldLabelStrings (GhcPass _)) = EpAnnCO
 type instance Anno FieldLabelString                = SrcSpanAnnN
 
 type instance Anno FastString                      = EpAnnCO
 type instance Anno HText                           = EpAnnCO
   -- Used in HsQuasiQuote and perhaps elsewhere
 
-type instance Anno (DotFieldOcc (GhcPass p))       = EpAnnCO
+type instance Anno (DotFieldOcc (GhcPass _))       = EpAnnCO
 
 instance (HasAnnotation (Anno a))
    => WrapXRec (GhcPass p) a where

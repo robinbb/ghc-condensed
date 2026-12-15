@@ -12,4 +12,4 @@ type Mod n = GenMod (FiniteRing n) Integer
 
 data Modulus n = FiniteRing n
 
-data instance GenMod (FiniteRing n) Integer = Mod Integer Integer
+data instance GenMod (FiniteRing _) Integer = Mod Integer Integer

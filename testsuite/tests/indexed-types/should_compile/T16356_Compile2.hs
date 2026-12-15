@@ -1,6 +1,5 @@
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# OPTIONS_GHC -Wunused-type-patterns #-}
 module T16356_Compile2 where
 
 import Data.Int (Int)

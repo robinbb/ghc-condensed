@@ -18,8 +18,8 @@ data Nil
 data a ::: b
 
 type family Lookup ts fn :: Type
-type instance Lookup (t ::: ts) FZ = t
-type instance Lookup (t ::: ts) (FS fn) = Lookup ts fn
+type instance Lookup (t ::: _) FZ = t
+type instance Lookup (_ ::: ts) (FS fn) = Lookup ts fn
 
 data Tuple n ts where
   Nil   :: Tuple Zero Nil

@@ -287,7 +287,7 @@ instance Representable V0 where
   index xs (E l) = view l xs
   {-# INLINE index #-}
 
-type instance Index (V0 a) = E V0
+type instance Index (V0 _) = E V0
 type instance IxValue (V0 a) = a
 
 instance Ixed (V0 a) where
@@ -298,8 +298,8 @@ instance Each (V0 a) (V0 b) a b where
   each = traverse
   {-# INLINE each #-}
 
-newtype instance U.Vector    (V0 a) = V_V0 Int
-newtype instance U.MVector s (V0 a) = MV_V0 Int
+newtype instance U.Vector    (V0 _) = V_V0 Int
+newtype instance U.MVector _ (V0 _) = MV_V0 Int
 instance U.Unbox (V0 a)
 
 instance M.MVector U.MVector (V0 a) where

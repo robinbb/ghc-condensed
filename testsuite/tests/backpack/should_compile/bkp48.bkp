@@ -10,7 +10,7 @@ unit q where
         import Prelude
         import Data.Kind (Type)
         type family K (a :: Type) :: Type where
-            K a = Int
+            K _ = Int
 
 unit r where
     dependency p[A=<A>]
@@ -21,7 +21,7 @@ unit i where
         import Prelude
         import Data.Kind (Type)
         type family K (a :: Type) :: Type where
-            K a = Int
+            K _ = Int
 
 unit m where
     dependency r[A=i:A]

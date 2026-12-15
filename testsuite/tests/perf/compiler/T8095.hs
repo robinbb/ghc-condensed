@@ -9,7 +9,7 @@ data Nat1 = Zero | Succ Nat1
 type family Replicate1 (n :: Nat1) (x::a) :: [a]
 type instance Replicate1 n x = Replicate1' '[] n x
 type family Replicate1' (acc::[a]) (n :: Nat1) (x::a)  :: [a]
-type instance Replicate1' acc Zero x = acc
+type instance Replicate1' acc Zero _ = acc
 type instance Replicate1' acc (Succ n) x = Replicate1' (x ': acc) n x
 class Class a where
     f :: a -> a

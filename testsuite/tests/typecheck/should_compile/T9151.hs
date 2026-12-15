@@ -12,6 +12,6 @@ import Data.Proxy
 type PEnum :: KProxy a -> Constraint
 class PEnum @a kproxy where
   type ToEnum (x :: a) :: Bool
-  type ToEnum x = TEHelper
+  type ToEnum _ = TEHelper
 
 type TEHelper = ToEnum Int

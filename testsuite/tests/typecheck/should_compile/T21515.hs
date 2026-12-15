@@ -14,7 +14,7 @@ type IsWrappedType a x = Code a ~ '[ '[ x ] ]
 type IsProductType a xs = Code a ~ '[ xs ]
 
 type family Head (xs :: [a]) :: a where
-  Head (x : xs) = x
+  Head (x : _) = x
 
 type ProductCode a = Head (Code a)
 type WrappedCode a = Head (Head (Code a))

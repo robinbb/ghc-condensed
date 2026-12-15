@@ -7,4 +7,4 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 data family Sing (a :: k)
 
 data Foo a = a ~ Bool => MkFoo
-data instance Sing (z :: Foo a) = (z ~ MkFoo) => SMkFoo
+data instance Sing (z :: Foo _) = (z ~ MkFoo) => SMkFoo

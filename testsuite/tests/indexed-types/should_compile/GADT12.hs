@@ -18,7 +18,7 @@ data Untyped
 
 type family TU a b :: K.Type
 type instance TU Typed b = b
-type instance TU Untyped b = ()
+type instance TU Untyped _ = ()
 
 -- A type witness type, use eg. for pattern-matching on types
 data Type a where

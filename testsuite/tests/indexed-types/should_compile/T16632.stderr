@@ -1,5 +1,5 @@
 
-T16632.hs:8:17: warning: [GHC-40910] [-Wunused-type-patterns]
+T16632.hs:8:17: error: [GHC-40910]
     Defined but not used on the right hand side: type variable ‘b’
   |
 8 | type instance F Char b Int = ()

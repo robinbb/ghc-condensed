@@ -9,7 +9,7 @@ import Data.Kind (Type)
 
 class R m where
   type D m a :: Type
-  type D m a = ()                -- (1)
+  type D _ _ = ()                -- (1)
   f :: m a -> D m a -> ()
 
 instance R Maybe where

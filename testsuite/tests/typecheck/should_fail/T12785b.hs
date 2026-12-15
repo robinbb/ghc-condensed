@@ -44,4 +44,4 @@ hmap f (a `Branch` tr) = f a `Branch` hmap (hmap f) tr
 type Payload :: forall x. forall (n :: Peano) -> HTree n x -> x
 type family Payload n s where
   Payload Z (Point a) = a
-  Payload (S n) (a `Branch` stru) = a
+  Payload (S _) (a `Branch` _) = a

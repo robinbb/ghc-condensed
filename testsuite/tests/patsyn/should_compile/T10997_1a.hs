@@ -11,7 +11,7 @@ import Data.Kind
 type Showable :: k -> Constraint
 type family Showable a where
   Showable (a :: Type) = (Show a)
-  Showable a           = ()
+  Showable _           = ()
 
 extractJust :: Maybe a -> (Bool, a)
 extractJust (Just a) = (True, a)

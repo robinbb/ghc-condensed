@@ -30,5 +30,5 @@ type family Lgo f
                 xs0
                 (a1 :: b)
                 (a2 :: [a]) :: b where
-  Lgo f z0 xs0 z '[]         = z
+  Lgo _ _ _ z '[]         = z
   Lgo f z0 xs0 z ('(:) x xs) = Apply (Apply (Lgo1 f z0 xs0) (Apply (Apply f z) x)) xs

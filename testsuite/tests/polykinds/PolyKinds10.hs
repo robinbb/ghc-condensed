@@ -26,8 +26,8 @@ type T2 = Su T1
 
 -- (!) at the type level
 type family El (n :: Nat) (l :: [Type]) :: Type
-type instance El Ze     (h ': t) = h
-type instance El (Su n) (h ': t) = El n t
+type instance El Ze     (h ': _) = h
+type instance El (Su n) (_ ': t) = El n t
 
 {-
 -- The following might be useful, but are not used at the moment

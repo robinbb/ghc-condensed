@@ -26,7 +26,7 @@ type family DemoteRep (kproxy :: KProxy k) :: Type
 data Foo = Bar Nat
 data FooTerm = BarTerm Integer
 
-data instance Sing (x :: Foo) where
+data instance Sing (_ :: Foo) where
   SBar :: Sing n -> Sing (Bar n)
 
 type instance DemoteRep ('KProxy :: KProxy Nat) = Integer

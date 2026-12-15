@@ -13,20 +13,20 @@ import Data.Kind
 -- From Proposal 0007
 
 data family F a
-data instance forall (x :: Bool). F (Proxy x) = MkF
+data instance forall (_x :: Bool). F (Proxy _x) = MkF
 
 class C a where
   type G a b
 instance forall a. C [a] where
-  type forall b. G [a] b = Int
+  type forall _b. G [a] _b = Int
 
 type family H a b where
-  forall x y. H [x] (Proxy y) = Double
+  forall _x _y. H [_x] (Proxy _y) = Double
   forall z.   H z   z         = Bool
 
 -- More tests
 
 type family D a b where
-  forall (a :: Type -> Type) (b :: a Int) k (c :: k). D (Proxy b) (Proxy c) = ()
-  forall (a :: Bool) (b :: Proxy a). D (Proxy b) () = Int
+  forall (_a :: Type -> Type) (_b :: _a Int) _k (_c :: _k). D (Proxy _b) (Proxy _c) = ()
+  forall (_a :: Bool) (_b :: Proxy _a). D (Proxy _b) () = Int
   forall (a :: Type). D a a = Maybe a

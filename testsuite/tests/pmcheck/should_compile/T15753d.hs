@@ -26,7 +26,7 @@ data instance Sing :: forall a. [a] -> Type where
   SCons :: Sing x -> Sing xs -> Sing (x:xs)
 data instance Sing :: forall a b. (a, b) -> Type where
   STuple2 :: Sing x -> Sing y -> Sing '(x, y)
-newtype instance Sing (f :: k1 ~> k2) =
+newtype instance Sing (f :: _ ~> _) =
   SLambda { (@@) :: forall t. Sing t -> Sing (f @@ t) }
 
 data TyFun :: Type -> Type -> Type

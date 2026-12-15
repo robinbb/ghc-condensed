@@ -28,7 +28,7 @@ class Varpi (f :: i ~> j) where
   varpa :: Dom f a a' -> Cod f (Apply f a) (Apply f a')
 
 type family Idd (a::k) :: k where
-  Idd (a::k) = a
+  Idd (a::_) = a
 
 data IddSym0 :: k ~> k where
   IddSym0KindInference :: IddSym0 l

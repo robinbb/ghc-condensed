@@ -10,8 +10,8 @@ newtype Id1 a = MkId1 a
 newtype Id2 a = MkId2 (Id1 a) deriving (UnsafeCast b)
 
 type family Discern a b
-type instance Discern (Id1 a) b = a
-type instance Discern (Id2 a) b = b
+type instance Discern (Id1 a) _ = a
+type instance Discern (Id2 _) b = b
 
 class UnsafeCast to from where
   unsafe :: from -> Discern from to

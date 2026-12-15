@@ -17,7 +17,7 @@ data Code i o = F (Code (Sum i o) o)
 -- An interpretation for `Code` using a data family works:
 data family In (f :: Code i o) :: (i -> Type) -> (o -> Type)
 
-data instance In (F f) r o where
+data instance In (F _) _ _ where
   MkIn :: In f (Sum1 r (In (F f) r)) o -> In (F f) r o
 
 -- Requires polymorphic recursion

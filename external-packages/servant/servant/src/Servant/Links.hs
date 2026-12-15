@@ -593,7 +593,7 @@ instance HasLink sub => HasLink (BasicAuth realm a :> sub) where
     toLink = simpleToLink (Proxy :: Proxy sub)
 
 instance HasLink EmptyAPI where
-    type MkLink EmptyAPI a = EmptyAPI
+    type MkLink EmptyAPI _ = EmptyAPI
     toLink _ _ _ = EmptyAPI
 
 -- Verb (terminal) instances

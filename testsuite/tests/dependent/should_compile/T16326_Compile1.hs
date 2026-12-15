@@ -20,8 +20,8 @@ type DComp a
 type ElimList :: forall (a :: Type) (p :: [a] -> Type) (s :: [a]) ->
   p '[] -> (forall (x :: a) (xs :: [a]) -> p xs -> p (x:xs)) -> p s
 type family ElimList a p s pNil pCons where
-  forall a p pNil (pCons :: forall (x :: a) (xs :: [a]) -> p xs -> p (x:xs)).
-    ElimList a p '[] pNil pCons =
+  forall _a _p pNil (_pCons :: forall (x :: _a) (xs :: [_a]) -> _p xs -> _p (x:xs)).
+    ElimList _a _p '[] pNil _pCons =
       pNil
   forall a p x xs pNil (pCons :: forall (x :: a) (xs :: [a]) -> p xs -> p (x:xs)).
     ElimList a p (x:xs) pNil pCons =

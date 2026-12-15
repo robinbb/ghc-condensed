@@ -56,8 +56,8 @@ type FoldDescription mods = FoldDescription' "" mods
 -- | Implementation of 'FoldDescription'.
 type family FoldDescription' (acc :: Symbol) (mods ::  [Type]) :: Symbol where
     FoldDescription' acc '[]                        = acc
-    FoldDescription' acc (Description desc ': mods) = FoldDescription' desc mods
-    FoldDescription' acc (mod     ': mods)          = FoldDescription' acc mods
+    FoldDescription' _ (Description desc ': mods) = FoldDescription' desc mods
+    FoldDescription' acc (_     ': mods)          = FoldDescription' acc mods
 
 -- | Reflect description to the term level.
 --

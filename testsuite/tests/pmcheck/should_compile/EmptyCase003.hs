@@ -20,7 +20,7 @@ f1 = \case
 data Void
 
 type family B (a :: Type) :: Type
-type instance B a = Void
+type instance B _ = Void
 
 -- Exhaustive
 f2 :: B a -> b
@@ -79,7 +79,7 @@ type instance Add Zero     m = m
 type instance Add (Succ n) m = Succ (Add n m)
 
 type family Mult (a :: Type) (b :: Type) :: Type
-type instance Mult Zero     m = Zero
+type instance Mult Zero     _ = Zero
 type instance Mult (Succ n) m = Add m (Mult n m)
 
 type Five = Succ (Succ (Succ (Succ (Succ Zero))))

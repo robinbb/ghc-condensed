@@ -72,13 +72,13 @@ Global bindings (where clauses)
 -- the ...LR datatypes are parameterized by two id types,
 -- one for the left and one for the right.
 
-type instance XHsValBinds      (GhcPass pL) (GhcPass pR) = (EpAnn AnnList, EpToken "where")
-type instance XHsIPBinds       (GhcPass pL) (GhcPass pR) = (EpAnn AnnList, EpToken "where")
-type instance XEmptyLocalBinds (GhcPass pL) (GhcPass pR) = NoExtField
-type instance XXHsLocalBindsLR (GhcPass pL) (GhcPass pR) = DataConCantHappen
+type instance XHsValBinds      (GhcPass _) (GhcPass _) = (EpAnn AnnList, EpToken "where")
+type instance XHsIPBinds       (GhcPass _) (GhcPass _) = (EpAnn AnnList, EpToken "where")
+type instance XEmptyLocalBinds (GhcPass _) (GhcPass _) = NoExtField
+type instance XXHsLocalBindsLR (GhcPass _) (GhcPass _) = DataConCantHappen
 
 -- ---------------------------------------------------------------------
-type instance XValBinds    (GhcPass pL) (GhcPass pR) = NoExtField
+type instance XValBinds    (GhcPass _) (GhcPass _) = NoExtField
 
 type instance XXValBindsLR (GhcPass pL) _ = HsValBindGroups pL
 
@@ -92,13 +92,13 @@ type instance HsValBindGroup GhcTc = (RecFlag, LHsBinds GhcTc)
 
 -- ---------------------------------------------------------------------
 
-type instance XFunBind    (GhcPass pL) GhcPs = NoExtField
-type instance XFunBind    (GhcPass pL) GhcRn = NameSet
+type instance XFunBind    (GhcPass _) GhcPs = NoExtField
+type instance XFunBind    (GhcPass _) GhcRn = NameSet
 -- ^ After the renamer (but before the type-checker), the FunBind
 -- extension field contains the locally-bound free variables of this
 -- defn. See Note [Bind free vars]
 
-type instance XFunBind    (GhcPass pL) GhcTc = (HsWrapper, [CoreTickish])
+type instance XFunBind    (GhcPass _) GhcTc = (HsWrapper, [CoreTickish])
 -- ^ After the type-checker, the FunBind extension field contains
 -- the ticks to put on the rhs, if any, and a coercion from the
 -- type of the MatchGroup to the type of the Id.
@@ -115,9 +115,9 @@ type instance XFunBind    (GhcPass pL) GhcTc = (HsWrapper, [CoreTickish])
 -- type         Int -> forall a'. a' -> a'
 -- Notice that the coercion captures the free a'.
 
-type instance XPatBind    GhcPs (GhcPass pR) = NoExtField
-type instance XPatBind    GhcRn (GhcPass pR) = NameSet -- See Note [Bind free vars]
-type instance XPatBind    GhcTc (GhcPass pR) = XPatBindTc
+type instance XPatBind    GhcPs (GhcPass _) = NoExtField
+type instance XPatBind    GhcRn (GhcPass _) = NameSet -- See Note [Bind free vars]
+type instance XPatBind    GhcTc (GhcPass _) = XPatBindTc
 
 data XPatBindTc = XPatBindTc
   { patBindGRHSType :: Type -- ^ Type of the GRHSs
@@ -131,17 +131,17 @@ type family XVarBindGhc pL pR where
   XVarBindGhc 'Typechecked 'Typechecked = NoExtField
   XVarBindGhc _     _                   = DataConCantHappen
 
-type instance XPatSynBind (GhcPass pL) (GhcPass pR) = NoExtField
+type instance XPatSynBind (GhcPass _) (GhcPass _) = NoExtField
 
-type instance XXHsBindsLR GhcPs pR = DataConCantHappen
-type instance XXHsBindsLR GhcRn pR = DataConCantHappen
-type instance XXHsBindsLR GhcTc pR = AbsBinds
+type instance XXHsBindsLR GhcPs _ = DataConCantHappen
+type instance XXHsBindsLR GhcRn _ = DataConCantHappen
+type instance XXHsBindsLR GhcTc _ = AbsBinds
 
-type instance XPSB         (GhcPass idL) GhcPs = AnnPSB
-type instance XPSB         (GhcPass idL) GhcRn = NameSet -- Post renaming, FVs. See Note [Bind free vars]
-type instance XPSB         (GhcPass idL) GhcTc = NameSet
+type instance XPSB         (GhcPass _) GhcPs = AnnPSB
+type instance XPSB         (GhcPass _) GhcRn = NameSet -- Post renaming, FVs. See Note [Bind free vars]
+type instance XPSB         (GhcPass _) GhcTc = NameSet
 
-type instance XXPatSynBind (GhcPass idL) (GhcPass idR) = DataConCantHappen
+type instance XXPatSynBind (GhcPass _) (GhcPass _) = DataConCantHappen
 
 data AnnPSB
   = AnnPSB {
@@ -687,7 +687,7 @@ type instance XIPBinds       GhcTc = TcEvBinds -- binds uses of the
                                                -- implicit parameters
 
 
-type instance XXHsIPBinds    (GhcPass p) = DataConCantHappen
+type instance XXHsIPBinds    (GhcPass _) = DataConCantHappen
 
 isEmptyIPBindsPR :: HsIPBinds (GhcPass p) -> Bool
 isEmptyIPBindsPR (IPBinds _ is) = null is
@@ -699,7 +699,7 @@ isEmptyIPBindsTc (IPBinds ds is) = null is && isEmptyTcEvBinds ds
 type instance XCIPBind GhcPs = EpToken "="
 type instance XCIPBind GhcRn = NoExtField
 type instance XCIPBind GhcTc = Id
-type instance XXIPBind    (GhcPass p) = DataConCantHappen
+type instance XXIPBind    (GhcPass _) = DataConCantHappen
 
 instance OutputableBndrId p
        => Outputable (HsIPBinds (GhcPass p)) where
@@ -721,16 +721,16 @@ instance OutputableBndrId p => Outputable (IPBind (GhcPass p)) where
 ************************************************************************
 -}
 
-type instance XTypeSig          (GhcPass p) = AnnSig
-type instance XPatSynSig        (GhcPass p) = AnnSig
-type instance XClassOpSig       (GhcPass p) = AnnSig
-type instance XFixSig           (GhcPass p) = ((EpaLocation, Maybe EpaLocation), SourceText)
-type instance XInlineSig        (GhcPass p) = (EpaLocation, EpToken "#-}", ActivationAnn)
-type instance XSpecSig          (GhcPass p) = AnnSpecSig
-type instance XSpecInstSig      (GhcPass p) = ((EpaLocation, EpToken "instance", EpToken "#-}"), SourceText)
-type instance XMinimalSig       (GhcPass p) = ((EpaLocation, EpToken "#-}"), SourceText)
-type instance XSCCFunSig        (GhcPass p) = ((EpaLocation, EpToken "#-}"), SourceText)
-type instance XCompleteMatchSig (GhcPass p) = ((EpaLocation, Maybe TokDcolon, EpToken "#-}"), SourceText)
+type instance XTypeSig          (GhcPass _) = AnnSig
+type instance XPatSynSig        (GhcPass _) = AnnSig
+type instance XClassOpSig       (GhcPass _) = AnnSig
+type instance XFixSig           (GhcPass _) = ((EpaLocation, Maybe EpaLocation), SourceText)
+type instance XInlineSig        (GhcPass _) = (EpaLocation, EpToken "#-}", ActivationAnn)
+type instance XSpecSig          (GhcPass _) = AnnSpecSig
+type instance XSpecInstSig      (GhcPass _) = ((EpaLocation, EpToken "instance", EpToken "#-}"), SourceText)
+type instance XMinimalSig       (GhcPass _) = ((EpaLocation, EpToken "#-}"), SourceText)
+type instance XSCCFunSig        (GhcPass _) = ((EpaLocation, EpToken "#-}"), SourceText)
+type instance XCompleteMatchSig (GhcPass _) = ((EpaLocation, Maybe TokDcolon, EpToken "#-}"), SourceText)
 
 type instance XSpecSigE         GhcPs = AnnSpecSig
 type instance XSpecSigE         GhcRn = Name
@@ -741,8 +741,8 @@ type instance XXSig             GhcPs = DataConCantHappen
 type instance XXSig             GhcRn = IdSig
 type instance XXSig             GhcTc = IdSig
 
-type instance XFixitySig  (GhcPass p) = NoExtField
-type instance XXFixitySig (GhcPass p) = DataConCantHappen
+type instance XFixitySig  (GhcPass _) = NoExtField
+type instance XXFixitySig (GhcPass _) = DataConCantHappen
 
 data AnnSpecSig
   = AnnSpecSig {
@@ -1033,11 +1033,11 @@ instance (OutputableBndrId p) => Outputable (RuleBndr (GhcPass p)) where
 ************************************************************************
 -}
 
-type instance Anno (HsBindLR (GhcPass idL) (GhcPass idR)) = SrcSpanAnnA
-type instance Anno (IPBind (GhcPass p)) = SrcSpanAnnA
-type instance Anno (Sig (GhcPass p)) = SrcSpanAnnA
-type instance Anno (RuleBndr (GhcPass p)) = EpAnnCO
+type instance Anno (HsBindLR (GhcPass _) (GhcPass _)) = SrcSpanAnnA
+type instance Anno (IPBind (GhcPass _)) = SrcSpanAnnA
+type instance Anno (Sig (GhcPass _)) = SrcSpanAnnA
+type instance Anno (RuleBndr (GhcPass _)) = EpAnnCO
 
-type instance Anno (FixitySig (GhcPass p)) = SrcSpanAnnA
+type instance Anno (FixitySig (GhcPass _)) = SrcSpanAnnA
 
-type instance Anno (StringLiteral (GhcPass p)) = SrcSpanAnnA
+type instance Anno (StringLiteral (GhcPass _)) = SrcSpanAnnA

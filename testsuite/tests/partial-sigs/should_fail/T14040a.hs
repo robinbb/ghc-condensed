@@ -13,7 +13,7 @@ data WeirdList :: Type -> Type where
   WeirdNil  :: WeirdList a
   WeirdCons :: a -> WeirdList (WeirdList a) -> WeirdList a
 
-data instance Sing (z :: WeirdList a) where
+data instance Sing (_ :: WeirdList _) where
   SWeirdNil  :: Sing WeirdNil
   SWeirdCons :: Sing w -> Sing wws -> Sing (WeirdCons w wws)
 

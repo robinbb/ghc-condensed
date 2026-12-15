@@ -59,7 +59,7 @@ class Example e where
   -- `Test.Hspec.Core.Hooks.before', `Test.Hspec.Core.Hooks.mapSubject' and
   -- similar.
   type Arg e
-  type Arg e = ()
+  type Arg _ = ()
 #else
 type Arg e = ()
 

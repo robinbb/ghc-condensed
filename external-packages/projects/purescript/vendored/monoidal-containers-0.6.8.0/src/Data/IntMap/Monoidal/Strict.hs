@@ -176,7 +176,7 @@ deriving instance Eq1 MonoidalIntMap
 deriving instance Ord1 MonoidalIntMap
 deriving instance Show1 MonoidalIntMap
 
-type instance Index (MonoidalIntMap a) = Int
+type instance Index (MonoidalIntMap _) = Int
 type instance IxValue (MonoidalIntMap a) = a
 instance Ixed (MonoidalIntMap a) where
     ix k f (MonoidalIntMap m) = case M.lookup k m of

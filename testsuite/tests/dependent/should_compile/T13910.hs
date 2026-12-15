@@ -70,7 +70,7 @@ instance AppType (:~>) where
 infixr 0 -?>
 type (-?>) (k1 :: Type) (k2 :: Type) (arr :: FunArrow) = Fun k1 arr k2
 
-data instance Sing (z :: a :~: b) where
+data instance Sing (_ :: _ :~: _) where
   SRefl :: Sing Refl
 
 instance SingKind (a :~: b) where

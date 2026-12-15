@@ -13,7 +13,7 @@ type instance I Int  Char Int  = Bool
 type instance I Bool Int  Int  = Int
 
 type family J a (b :: k) = r | r -> a
-type instance J Int b = Char
+type instance J Int _ = Char
 
 type MaybeSyn a = Maybe a
 type family K a = r | r -> a

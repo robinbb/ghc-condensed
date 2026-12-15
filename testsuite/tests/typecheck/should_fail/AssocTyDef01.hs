@@ -8,5 +8,5 @@ class OtherCls a where
 
 class Cls a where
     type Typ a
-    type OtherType a = Int
+    type OtherType _ = Int
       -- Default for another class AT: want error

@@ -50,8 +50,8 @@ type T9 @a _ = forall (x :: a). Int
 -- Equatuions should not affect invisible binders for type families, but the arity matters
 type TF1 :: forall a (b :: Type). a -> forall (d :: Type). Type
 type family TF1 @a @b c @d where
-  forall   b d. TF1 @Type @b Int      @d = ()
-  forall a b d. TF1 @a    @b (_ :: a) @d = Bool
+  forall   _b _d. TF1 @Type @_b Int      @_d = ()
+  forall a _b _d. TF1 @a    @_b (_ :: a) @_d = Bool
 
 -- Injectivity annotations should affect invisible binders. Also check that positioning works
 type TF2 :: forall (a :: Type) (b :: Type). Type -> forall (d :: Type). Type

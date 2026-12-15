@@ -16,8 +16,8 @@ instance TBool TFalse where onTBool f _ = Tagged $ f
 instance TBool TTrue where onTBool _ t = Tagged $ t
 
 type family CondV c f t
-type instance CondV TFalse f t = f
-type instance CondV TTrue f t = t
+type instance CondV TFalse f _ = f
+type instance CondV TTrue _ t = t
 
 newtype Cond c f a = Cond {getCond :: CondV c a (f a)}
 cond :: forall c f a g. (TBool c, Functor g) => (c ~ TFalse => g a) -> (c ~ TTrue => g (f a)) -> g (Cond c f a)

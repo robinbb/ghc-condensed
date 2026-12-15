@@ -304,8 +304,8 @@ Wrinkles
      type family Param :: Type -> Type   -- arity 0
 
      type family LookupParam (a :: Type) :: Type where
-       LookupParam (f Char) = Bool
-       LookupParam x        = Int
+       LookupParam (_ Char) = Bool
+       LookupParam _        = Int
 
      foo :: LookupParam (Param ())
      foo = 42

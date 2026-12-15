@@ -9,4 +9,4 @@ import Data.Kind
 -- pertitent to the issue at hand
 class C (a :: j) where
   type T (a :: j) (b :: Type)
-  type T a Int = Int
+  type T _ Int = Int

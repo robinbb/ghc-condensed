@@ -196,9 +196,9 @@ type instance XHsOuterExplicit GhcTc flag = [VarBndr TyVar flag]
 
 type instance XXHsOuterTyVarBndrs (GhcPass _) = DataConCantHappen
 
-type instance XHsWC              GhcPs b = NoExtField
-type instance XHsWC              GhcRn b = [Name]
-type instance XHsWC              GhcTc b = [Name]
+type instance XHsWC              GhcPs _ = NoExtField
+type instance XHsWC              GhcRn _ = [Name]
+type instance XHsWC              GhcTc _ = [Name]
 
 type instance XXHsWildCardBndrs (GhcPass _) _ = DataConCantHappen
 
@@ -347,17 +347,17 @@ hsIPNameFS (HsIPName n) = mkFastStringShortText n
 type instance XTyVarBndr    (GhcPass _) = AnnTyVarBndr
 type instance XXTyVarBndr   (GhcPass _) = DataConCantHappen
 
-type instance XBndrKind   (GhcPass p) = NoExtField
-type instance XBndrNoKind (GhcPass p) = NoExtField
-type instance XXBndrKind  (GhcPass p) = DataConCantHappen
+type instance XBndrKind   (GhcPass _) = NoExtField
+type instance XBndrNoKind (GhcPass _) = NoExtField
+type instance XXBndrKind  (GhcPass _) = DataConCantHappen
 
-type instance XBndrVar (GhcPass p) = NoExtField
+type instance XBndrVar (GhcPass _) = NoExtField
 
 type instance XBndrWildCard GhcPs = HoleKind
 type instance XBndrWildCard GhcRn = HoleKind
 type instance XBndrWildCard GhcTc = NoExtField
 
-type instance XXBndrVar (GhcPass p) = DataConCantHappen
+type instance XXBndrVar (GhcPass _) = DataConCantHappen
 
 data AnnTyVarBndr
   = AnnTyVarBndr {
@@ -764,10 +764,10 @@ type instance XGadtPar GhcTc = NoExtField
 
 type instance XXGadtArg (GhcPass _) = DataConCantHappen
 
-type instance XPrefixCon      (GhcPass p) = NoExtField
-type instance XInfixCon       (GhcPass p) = NoExtField
-type instance XRecCon         (GhcPass p) = (EpToken "{", EpToken "}")
-type instance XXHsConDetails  (GhcPass p) = DataConCantHappen
+type instance XPrefixCon      (GhcPass _) = NoExtField
+type instance XInfixCon       (GhcPass _) = NoExtField
+type instance XRecCon         (GhcPass _) = (EpToken "{", EpToken "}")
+type instance XXHsConDetails  (GhcPass _) = DataConCantHappen
 
 -- | Compute the 'SrcSpan' associated with an 'LHsTypeArg'.
 lhsTypeArgSrcSpan :: LHsTypeArg GhcPs -> SrcSpan
@@ -1161,7 +1161,7 @@ type instance XCFieldOcc GhcPs = NoExtField -- RdrName is stored in the proper I
 type instance XCFieldOcc GhcRn = RdrName
 type instance XCFieldOcc GhcTc = RdrName
 
-type instance XXFieldOcc (GhcPass p) = DataConCantHappen
+type instance XXFieldOcc (GhcPass _) = DataConCantHappen
 
 --------------------------------------------------------------------------------
 
@@ -1619,10 +1619,10 @@ parenthesizeHsContext p lctxt@(L loc (HsContext x ctxt)) =
 ************************************************************************
 -}
 
-type instance Anno (HsContextDetails (GhcPass p) a) = SrcSpanAnnA
-type instance Anno (HsType (GhcPass p)) = SrcSpanAnnA
-type instance Anno (HsSigType (GhcPass p)) = SrcSpanAnnA
-type instance Anno (HsKind (GhcPass p)) = SrcSpanAnnA
+type instance Anno (HsContextDetails (GhcPass _) _) = SrcSpanAnnA
+type instance Anno (HsType (GhcPass _)) = SrcSpanAnnA
+type instance Anno (HsSigType (GhcPass _)) = SrcSpanAnnA
+type instance Anno (HsKind (GhcPass _)) = SrcSpanAnnA
 
 type instance Anno (HsTyVarBndr _flag (GhcPass _)) = SrcSpanAnnA
   -- Explicit pass Anno instances needed because of the NoGhcTc field
@@ -1632,9 +1632,9 @@ type instance Anno (HsTyVarBndr _flag GhcTc) = SrcSpanAnnA
 
 type instance Anno (HsOuterTyVarBndrs _ (GhcPass _)) = SrcSpanAnnA
 type instance Anno HsIPName = EpAnnCO
-type instance Anno (HsConDeclRecField (GhcPass p)) = SrcSpanAnnA
+type instance Anno (HsConDeclRecField (GhcPass _)) = SrcSpanAnnA
 
-type instance Anno (FieldOcc (GhcPass p)) = SrcSpanAnnA
-type instance Anno (HsModifierOf ty (GhcPass p)) = SrcSpanAnnA
+type instance Anno (FieldOcc (GhcPass _)) = SrcSpanAnnA
+type instance Anno (HsModifierOf _ (GhcPass _)) = SrcSpanAnnA
 
-type instance Anno (HsGadtTelescope (GhcPass p)) = SrcSpanAnnA
+type instance Anno (HsGadtTelescope (GhcPass _)) = SrcSpanAnnA

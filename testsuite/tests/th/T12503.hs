@@ -20,7 +20,7 @@ $(do TyConI (DataD [] tName [KindedTV kName BndrReq kKind] _ _ _)
      return [d])
 
 data family T2 (a :: b)
-data instance T2 b
+data instance T2 _
 class C2 a
 
 $(do FamilyI (DataFamilyD _ _ _) [DataInstD [] _ tyVar _ _ _]

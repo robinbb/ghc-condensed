@@ -14,13 +14,13 @@ type f ~~> g = forall a b. f a b -> g a b
 
 data    family   Free k :: FREE k
 
-newtype instance Free Type k p where
+newtype instance Free Type _ _ where
   Free0 :: (forall q. k q => (p  -> q) -> q) -> Free Type k p
 
-newtype instance Free (j -> Type) k p a where
+newtype instance Free (_ -> Type) _ _ _ where
   Free1 :: (forall q. k q => (p  ~> q) -> q a) -> Free (j -> Type) k p a
 
-newtype instance Free (j1 -> j2 -> Type) k p a b where
+newtype instance Free (_ -> _ -> Type) _ _ _ _ where
   Free2 :: (forall q. k q => (p ~~> q) -> q a b) -> Free (j1 -> j2 -> Type) k p a b
 
 data family Free2 :: FREE k

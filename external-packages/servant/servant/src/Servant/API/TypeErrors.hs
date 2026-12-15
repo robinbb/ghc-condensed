@@ -48,7 +48,7 @@ data T1 a
 
 type family Break err a :: Constraint where
   Break _ T1 = ((), ())
-  Break _ a  = ()
+  Break _ _  = ()
 
 type family NoGeneric (routes :: Type -> Type) where
   NoGeneric routes = TypeError

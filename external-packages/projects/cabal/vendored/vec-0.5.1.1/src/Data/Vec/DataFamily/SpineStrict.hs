@@ -175,7 +175,7 @@ infixr 5 :::
 
 -- | Vector, i.e. length-indexed list.
 data family   Vec (n :: Nat) a
-data instance Vec 'Z     a = VNil
+data instance Vec 'Z     _ = VNil
 data instance Vec ('S n) a = a ::: !(Vec n a)
 
 -------------------------------------------------------------------------------

@@ -19,7 +19,7 @@ data instance Nullary Int  = C1 | C2 | C3 deriving (Eq, Show)
 data instance Nullary Char = C4           deriving (Eq, Show)
 
 data family SomeType a b c
-data instance SomeType c () a = Nullary
+data instance SomeType _ () a = Nullary
                               | Unary Int
                               | Product String (Maybe Char) a
                               | Record { testOne   :: Double
@@ -37,7 +37,7 @@ instance (ApproxEq a) => Eq (Approx a) where
     Approx a == Approx b = a =~ b
 
 data family GADT a
-data instance GADT a where
+data instance GADT _ where
     GADT :: { gadt :: String } -> GADT String
 
 deriving instance Eq   (GADT a)

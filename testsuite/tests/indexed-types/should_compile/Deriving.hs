@@ -21,7 +21,7 @@ instance Eq (T Char) where
   C == C = False
 
 data family R a
-data instance R [a] = R
+data instance R [_] = R
 
 deriving instance Eq (R [a])
 

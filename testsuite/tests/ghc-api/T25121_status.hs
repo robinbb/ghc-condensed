@@ -104,8 +104,8 @@ type family Replace t where
 
 -- The argument and the result of a constructor's kind: what the
 -- required constructor arguments below are for.
-type family ArgK (con :: x -> r) where ArgK (_ :: x -> r) = x
-type family ResK (con :: x -> r) where ResK (_ :: x -> r) = r
+type family ArgK (con :: x -> r) where ArgK (_ :: x -> _) = x
+type family ResK (con :: x -> r) where ResK (_ :: _ -> r) = r
 
 checkDirectFields :: String ->
   forall (con1 :: x1 -> r1) (con2 :: x2 -> r2) ->

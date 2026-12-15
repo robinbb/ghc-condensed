@@ -9,7 +9,7 @@ import Data.Proxy
 
 type family F a b c where
   F a a Int = Int
-  F b c d   = Bool
+  F _ _ _   = Bool
 
 foo :: Proxy b -> F b [b] Bool
 foo _ = False

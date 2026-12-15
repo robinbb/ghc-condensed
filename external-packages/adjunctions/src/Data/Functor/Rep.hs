@@ -200,7 +200,7 @@ instance Representable f => GIndex (Rec1 f) where
   gindex' = coerce (index :: f a -> Rep f -> a)
                  :: forall a . Rec1 f a -> WrappedRep f -> a
 
-type instance GRep' (M1 i c f) = GRep' f
+type instance GRep' (M1 _ _ f) = GRep' f
 instance GTabulate f => GTabulate (M1 i c f) where
   gtabulate' = M1 #. gtabulate'
 instance GIndex f => GIndex (M1 i c f) where

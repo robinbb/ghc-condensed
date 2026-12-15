@@ -453,7 +453,7 @@ instance Lens.FoldableWithIndex    (E Plucker) Plucker where ifoldMap  = WithInd
 instance Lens.TraversableWithIndex (E Plucker) Plucker where itraverse = WithIndex.itraverse
 #endif
 
-type instance Index (Plucker a) = E Plucker
+type instance Index (Plucker _) = E Plucker
 type instance IxValue (Plucker a) = a
 
 instance Ixed (Plucker a) where

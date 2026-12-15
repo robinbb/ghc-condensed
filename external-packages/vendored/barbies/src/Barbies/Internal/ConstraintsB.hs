@@ -304,7 +304,7 @@ gbaddDictsDefault
 type P = Param
 
 -- Break recursive case
-type instance GAll 0 c (Self (b' (P 0 X)) (b X)) = ()
+type instance GAll 0 _ (Self (_ (P 0 X)) (_ X)) = ()
 
 instance
   ( ConstraintsB b
@@ -320,7 +320,7 @@ instance
   {-# INLINE gaddDicts #-}
 
 
-type instance GAll 0 c (Other (b' (P 0 X)) (b X)) = AllB c b
+type instance GAll 0 c (Other (_ (P 0 X)) (b X)) = AllB c b
 
 
 instance
@@ -342,7 +342,7 @@ instance
 -- --------------------------------
 
 instance ConstraintsB Proxy where
-  type AllB c Proxy = ()
+  type AllB _ Proxy = ()
 
   baddDicts _ = Proxy
   {-# INLINE baddDicts #-}
@@ -361,7 +361,7 @@ instance (ConstraintsB a, ConstraintsB b) => ConstraintsB (Sum a b) where
   {-# INLINE baddDicts #-}
 
 instance ConstraintsB (Const a) where
-  type AllB c (Const a) = ()
+  type AllB _ (Const a) = ()
 
   baddDicts (Const x) = Const x
   {-# INLINE baddDicts #-}
@@ -407,11 +407,11 @@ type family TagSelf0' (b :: kf -> Type) (repbf :: Type -> Type) :: Type -> Type 
             )
     = (SelfOrOther b b') (b' f) (b'' g)
 
-  TagSelf0' b (Rec x y)
+  TagSelf0' _ (Rec x y)
     = Rec x y
 
-  TagSelf0' b U1
+  TagSelf0' _ U1
     = U1
 
-  TagSelf0' b V1
+  TagSelf0' _ V1
     = V1

@@ -16,8 +16,8 @@ data Vec :: Type -> Nat -> Type where
   Cons :: a -> Vec a n -> Vec a (Succ n)
 
 type family (m :: Nat) :< (n :: Nat) :: Bool
-type instance m :< Zero = False
-type instance Zero :< Succ n = True
+type instance _ :< Zero = False
+type instance Zero :< Succ _ = True
 type instance Succ n :< Succ m = n :< m
 
 data SNat :: Nat -> Type where

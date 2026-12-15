@@ -59,9 +59,9 @@ type FoldRequired mods = FoldRequired' 'False mods
 -- | Implementation of 'FoldRequired'.
 type family FoldRequired' (acc :: Bool) (mods :: [Type]) :: Bool where
     FoldRequired' acc '[]                = acc
-    FoldRequired' acc (Required ': mods) = FoldRequired' 'True mods
-    FoldRequired' acc (Optional ': mods) = FoldRequired' 'False mods
-    FoldRequired' acc (mod      ': mods) = FoldRequired' acc mods
+    FoldRequired' _ (Required ': mods) = FoldRequired' 'True mods
+    FoldRequired' _ (Optional ': mods) = FoldRequired' 'False mods
+    FoldRequired' acc (_      ': mods) = FoldRequired' acc mods
 
 -- | Leniently parsed argument, i.e. parsing never fail. Wrapped in @'Either' 'Text'@.
 data Lenient
@@ -80,9 +80,9 @@ type FoldLenient mods = FoldLenient' 'False mods
 -- | Implementation of 'FoldLenient'.
 type family FoldLenient' (acc :: Bool) (mods ::  [Type]) :: Bool where
     FoldLenient' acc '[]               = acc
-    FoldLenient' acc (Lenient ': mods) = FoldLenient' 'True mods
-    FoldLenient' acc (Strict  ': mods) = FoldLenient' 'False mods
-    FoldLenient' acc (mod     ': mods) = FoldLenient' acc mods
+    FoldLenient' _ (Lenient ': mods) = FoldLenient' 'True mods
+    FoldLenient' _ (Strict  ': mods) = FoldLenient' 'False mods
+    FoldLenient' acc (_     ': mods) = FoldLenient' acc mods
 
 -- | Helper type alias.
 --

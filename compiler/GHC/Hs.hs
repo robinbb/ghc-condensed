@@ -78,7 +78,7 @@ data XModulePs
 type instance XCModule GhcPs = XModulePs
 type instance XCModule GhcRn = DataConCantHappen
 type instance XCModule GhcTc = DataConCantHappen
-type instance XXModule p = DataConCantHappen
+type instance XXModule _ = DataConCantHappen
 
 deriving instance Data (HsModule GhcPs)
 

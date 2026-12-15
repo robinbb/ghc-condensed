@@ -152,8 +152,8 @@ instance {-# OVERLAPPABLE #-} BaseCaseSearching a 0 => BaseCase a where
 
 
 type family IfM (b :: Maybe t) (c :: k) (d :: k) :: k
-type instance IfM ('Just t) c d = c
-type instance IfM 'Nothing c d = d
+type instance IfM ('Just _) c _ = c
+type instance IfM 'Nothing _ d = d
 
 type (==) m n = IsEQ (CmpNat m n)
 
@@ -169,22 +169,22 @@ type instance 'Nothing ||? n = n
 
 type family (&&?) (b :: Maybe Nat) (c :: Maybe Nat) :: Maybe Nat
 type instance 'Just m &&? 'Just n = 'Just (Max m n)
-type instance m &&? 'Nothing = 'Nothing
-type instance 'Nothing &&? n = 'Nothing
+type instance _ &&? 'Nothing = 'Nothing
+type instance 'Nothing &&? _ = 'Nothing
 
 type Max m n = MaxOf (CmpNat m n) m n
 
 type family MaxOf (e :: Ordering) (m :: k) (n :: k) :: k
-type instance MaxOf 'GT m n = m
-type instance MaxOf 'EQ m n = m
-type instance MaxOf 'LT m n = n
+type instance MaxOf 'GT m _ = m
+type instance MaxOf 'EQ m _ = m
+type instance MaxOf 'LT _ n = n
 
 type Min m n = MinOf (CmpNat m n) m n
 
 type family MinOf (e :: Ordering) (m :: k) (n :: k) :: k
-type instance MinOf 'GT m n = n
-type instance MinOf 'EQ m n = n
-type instance MinOf 'LT m n = m
+type instance MinOf 'GT _ n = n
+type instance MinOf 'EQ _ n = n
+type instance MinOf 'LT m _ = m
 
 class Alternative (IfM y Weighted Proxy)
   => GBCS (f :: k -> Type) (z :: Nat) (y :: Maybe Nat) (e :: Type) where

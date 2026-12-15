@@ -342,7 +342,7 @@ type family ColNotIn name s where
 -- predicate to check that two schemas are disjoint
 type family Disjoint s1 s2 where
   Disjoint '[]      _ = 'True
-  Disjoint ((Col name ty) ': t) s = (ColNotIn name s) && (Disjoint t s)
+  Disjoint ((Col name _) ': t) s = (ColNotIn name s) && (Disjoint t s)
 
 -- A Row is one row of our database table, keyed by its schema.
 data Row :: TSchema -> Type where

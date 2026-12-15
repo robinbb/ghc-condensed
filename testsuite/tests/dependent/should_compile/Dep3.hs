@@ -13,7 +13,7 @@ data Id1' :: Star1 -> Type where
   Id1' :: a -> Id1' a
 
 type family Star2 x where
-  Star2 x = Type
+  Star2 _ = Type
 
 data Id2a (a :: Star2 Constraint) = Id2a a
 

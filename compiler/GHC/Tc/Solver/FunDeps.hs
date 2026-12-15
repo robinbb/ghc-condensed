@@ -1169,7 +1169,7 @@ Suppose we have
     type family F a b where
        F Int Bool = Bool  -- (F1)
        F Int Char = Char  -- (F2)
-       F Bool a   = Char  -- (F3)
+       F Bool _   = Char  -- (F3)
 
     [W]  F Int alpha ~ Char
 
@@ -1306,7 +1306,7 @@ Key point: equations that are not relevant do not need to be considered for fund
 
 (CF5) Consider (see "Yikes5" in #23162):
       type family F a where
-         F (Just x) = Int
+         F (Just _) = Int
 
       [W] F alpha ~ F (G beta)
       [W] alpha ~ G beta

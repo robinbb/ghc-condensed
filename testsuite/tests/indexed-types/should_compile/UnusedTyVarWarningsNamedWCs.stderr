@@ -1,12 +1,12 @@
 
-UnusedTyVarWarningsNamedWCs.hs:11:5: warning: [GHC-40910] [-Wunused-type-patterns]
+UnusedTyVarWarningsNamedWCs.hs:11:5: error: [GHC-40910]
     Defined but not used on the right hand side: type variable ‘b’
 
-UnusedTyVarWarningsNamedWCs.hs:14:18: warning: [GHC-40910] [-Wunused-type-patterns]
+UnusedTyVarWarningsNamedWCs.hs:14:18: error: [GHC-40910]
     Defined but not used on the right hand side: type variable ‘b’
 
-UnusedTyVarWarningsNamedWCs.hs:30:5: warning: [GHC-40910] [-Wunused-type-patterns]
+UnusedTyVarWarningsNamedWCs.hs:30:5: error: [GHC-40910]
     Defined but not used on the right hand side: type variable ‘a’
 
-UnusedTyVarWarningsNamedWCs.hs:36:17: warning: [GHC-40910] [-Wunused-type-patterns]
+UnusedTyVarWarningsNamedWCs.hs:36:17: error: [GHC-40910]
     Defined but not used on the right hand side: type variable ‘b’

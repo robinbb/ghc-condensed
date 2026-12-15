@@ -23,7 +23,7 @@ type family Apply (f :: k1 ~> k2) (x :: k1) :: k2
 type f @@ x = f `Apply` x
 infixl 9 @@
 
-newtype instance Sing (f :: k1 ~> k2) =
+newtype instance Sing (f :: _ ~> _) =
   SLambda { applySing :: forall t. Sing t -> Sing (f @@ t) }
 
 type SingFunction1 f = forall t. Sing t -> Sing (f @@ t)

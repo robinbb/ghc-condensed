@@ -11,7 +11,7 @@ import Prelude (Double)
 
 type family F a b where
   F a a = Int
-  F a b = Bool
+  F _ _ = Bool
 
 g :: F Char Double
 g = False

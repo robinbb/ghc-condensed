@@ -33,11 +33,11 @@ type family (args :: [Type]) --> (ret :: Type) :: Type
 type family AllArguments (func :: Type) :: [Type]
   where
     AllArguments (arg -> func) = arg ': AllArguments func
-    AllArguments ret           = '[]
+    AllArguments _           = '[]
 
 type family FinalReturn (func :: Type) :: Type
   where
-    FinalReturn (arg -> func) = FinalReturn func
+    FinalReturn (_ -> func) = FinalReturn func
     FinalReturn ret           = ret
 
 type IsFullFunction f
@@ -49,8 +49,8 @@ type family SConstructor (struct :: Type) :: Type
 
 type family GPrependFields (gstruct :: Type) (tail :: [Type]) :: [Type]
   where
-    GPrependFields (M1  i t f p) tail = GPrependFields (f p) tail
-    GPrependFields (K1    i c p) tail = c ': tail
+    GPrependFields (M1  _ _ f p) tail = GPrependFields (f p) tail
+    GPrependFields (K1    _ c _) tail = c ': tail
     GPrependFields ((:*:) f g p) tail =
       GPrependFields (f p) (GPrependFields (g p) tail)
 

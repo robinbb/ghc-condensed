@@ -56,13 +56,13 @@ class Ix f where
   (!) :: f a -> Index f -> a
   infixl 9 !
 
-type instance IndexRep ( V n ) = LiftedRep
+type instance IndexRep ( V _ ) = LiftedRep
 instance Ix ( V n ) where
   type Index ( V n ) = Fin n
   V v ! Fin !i = indexPrimArray v i
   {-# INLINE (!) #-}
 
-type instance IndexRep ( M m ) = TupleRep [ LiftedRep, LiftedRep ]
+type instance IndexRep ( M _ ) = TupleRep [ LiftedRep, LiftedRep ]
 
 instance KnownNat n => Ix ( M n ) where
   type Index ( M n ) = (# Fin n, Fin n #)

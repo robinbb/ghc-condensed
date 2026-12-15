@@ -228,8 +228,8 @@ data Lexeme = Lexeme
 
 data family MyType3 (a :: v) (b :: w) (c :: x) (d :: y) (e :: z)
 newtype instance MyType3 (f p) (f p) f p (q :: Type) = MyType3Newtype q
-data    instance MyType3 Bool  ()    f p q        = MyType3True | MyType3False
-data    instance MyType3 Int   ()    f p (q :: Type) = MyType3Hash q Addr# Char# Double# Float# Int# Word#
+data    instance MyType3 Bool  ()    _ _ _        = MyType3True | MyType3False
+data    instance MyType3 Int   ()    _ _ (q :: Type) = MyType3Hash q Addr# Char# Double# Float# Int# Word#
 
 $(deriveAll0And1 ''Empty)
 $(deriveAll0And1 ''(:/:))

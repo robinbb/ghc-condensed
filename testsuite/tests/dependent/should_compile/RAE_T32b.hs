@@ -20,7 +20,7 @@ data Sigma (p :: Type) (r :: TyArr p Type -> Type) :: Type where
            Sing (r @@ a) b -> Sigma p r
 $(return [])
 
-data instance Sing (Sigma p r) (x :: Sigma p r) :: Type where
+data instance Sing (Sigma p r) (_ :: Sigma p r) :: Type where
   SSigma :: forall (p :: Type) (r :: TyArr p Type -> Type)
                    (a :: p) (b :: r @@ a)
                    (sp :: Sing Type p) (sr :: Sing (TyArr p Type -> Type) r)

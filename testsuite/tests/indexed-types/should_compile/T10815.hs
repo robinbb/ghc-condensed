@@ -15,5 +15,5 @@ class kproxy ~ 'KProxy => C (kproxy :: KProxy k) where
   type G a :: k
 
 instance C ('KProxy :: KProxy Bool) where
-  type F a = Int
-  type G a = Any
+  type F _ = Int
+  type G _ = Any

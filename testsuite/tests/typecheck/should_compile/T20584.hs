@@ -7,5 +7,5 @@ data Decision_Wrap
 data Decision_Map
 
 type family DecideFn p where
-  DecideFn (r -> p) = Decision_Map
-  DecideFn p = Decision_Wrap
+  DecideFn (_ -> _) = Decision_Map
+  DecideFn _ = Decision_Wrap

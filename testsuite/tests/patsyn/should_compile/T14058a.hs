@@ -8,7 +8,7 @@ import Prelude (type (~))
 
 data family Sing (a :: k)
 
-data instance Sing (z :: [a]) where
+data instance Sing (_ :: [_]) where
   SNil :: Sing '[]
   (:%) :: Sing x -> Sing xs -> Sing (x:xs)
 

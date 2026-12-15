@@ -55,7 +55,7 @@ import Language.Haskell.Syntax.Doc (LHsDoc)
 One per import declaration in a module.
 -}
 
-type instance Anno (ImportDecl (GhcPass p)) = SrcSpanAnnA
+type instance Anno (ImportDecl (GhcPass _)) = SrcSpanAnnA
 
 
 
@@ -225,7 +225,7 @@ type instance XXNamespaceSpecifier    (GhcPass _) = DataConCantHappen
 
 type instance Anno (IEWrappedName (GhcPass _)) = SrcSpanAnnA
 
-type instance Anno (IE (GhcPass p)) = SrcSpanAnnA
+type instance Anno (IE (GhcPass _)) = SrcSpanAnnA
 
 -- The additional field of type 'Maybe (WarningTxt pass)' holds information
 -- about export deprecation annotations and is thus set to Nothing when `IE`
@@ -285,7 +285,7 @@ type instance XIEDoc             (GhcPass _) = NoExtField
 type instance XIEDocNamed        (GhcPass _) = NoExtField
 type instance XXIE               (GhcPass _) = DataConCantHappen
 
-type instance Anno (LocatedA (IE (GhcPass p))) = SrcSpanAnnA
+type instance Anno (LocatedA (IE (GhcPass _))) = SrcSpanAnnA
 
 ieLIEWrappedName :: IE (GhcPass p) -> LIEWrappedName (GhcPass p)
 ieLIEWrappedName (IEVar _ n _)           = n

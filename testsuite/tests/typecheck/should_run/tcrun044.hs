@@ -17,7 +17,7 @@ class RMonad m where
 
 
 instance RMonad [] where
-    type RMonadCtxt [] a = ()
+    type RMonadCtxt [] _ = ()
     returnR x = [x]
     bindR = flip concatMap
 

@@ -113,7 +113,7 @@ instance (Data a, Unbox a) => Data (Vector a) where
 -- Unit
 -- ----
 
-newtype instance MVector s () = MV_Unit Int
+newtype instance MVector _ () = MV_Unit Int
 newtype instance Vector    () = V_Unit Int
 
 instance Unbox ()
@@ -354,8 +354,8 @@ idU = id
 -- @since 0.13.0.0
 newtype As (a :: Type) (b :: Type) = As a
 
-newtype instance MVector s (As a b) = MV_UnboxAs (MVector s b)
-newtype instance Vector    (As a b) = V_UnboxAs  (Vector b)
+newtype instance MVector s (As _ b) = MV_UnboxAs (MVector s b)
+newtype instance Vector    (As _ b) = V_UnboxAs  (Vector b)
 
 instance (IsoUnbox a b, Unbox b) => M.MVector MVector (As a b) where
   -- Methods that just use underlying vector
@@ -1040,7 +1040,7 @@ deriveNewtypeInstances((), All, Bool, All, V_All, MV_All)
 -- Const
 -- -------
 
-deriveNewtypeInstances(Unbox a, Const a b, a, Const, V_Const, MV_Const)
+deriveNewtypeInstances(Unbox a, Const a _b, a, Const, V_Const, MV_Const)
 
 -- ---
 -- Alt

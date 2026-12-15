@@ -194,7 +194,7 @@ instance Lens.FoldableWithIndex    (E Quaternion) Quaternion where ifoldMap  = W
 instance Lens.TraversableWithIndex (E Quaternion) Quaternion where itraverse = WithIndex.itraverse
 #endif
 
-type instance Index (Quaternion a) = E Quaternion
+type instance Index (Quaternion _) = E Quaternion
 type instance IxValue (Quaternion a) = a
 
 instance Ixed (Quaternion a) where

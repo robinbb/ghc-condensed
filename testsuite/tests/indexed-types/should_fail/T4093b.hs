@@ -14,8 +14,8 @@ data C
 data O
 
 type family   EitherCO e a b :: Type
-type instance EitherCO C a b = a
-type instance EitherCO O a b = b
+type instance EitherCO C a _ = a
+type instance EitherCO O _ b = b
 
 data MaybeC ex t where
   JustC    :: t -> MaybeC C t

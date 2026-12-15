@@ -9,5 +9,5 @@ import Prelude (Double)
 
 type family F a where
   F [Int] = Bool
-  F [a]   = Double
-  F (a b) = Char
+  F [_]   = Double
+  F (_ _) = Char

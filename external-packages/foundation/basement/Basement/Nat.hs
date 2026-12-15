@@ -103,8 +103,8 @@ type instance NatNumMaxBound Word   = NatNumMaxBound Word32
 
 -- | Check if a Nat is in bounds of another integral / natural types
 type family NatInBoundOf ty n where
-    NatInBoundOf Integer n = 'True
-    NatInBoundOf Natural n = 'True
+    NatInBoundOf Integer _ = 'True
+    NatInBoundOf Natural _ = 'True
     NatInBoundOf ty      n = n <=? NatNumMaxBound ty
 
 -- | Constraint to check if a natural is within a specific bounds of a type.

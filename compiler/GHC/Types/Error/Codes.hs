@@ -1334,11 +1334,11 @@ type family HasTypeQ (ty :: Type) f :: Maybe Type where
     = Alt (HasTypeQ typ l) (HasTypeQ typ r)
   HasTypeQ typ (l :+: r)
     = Both (HasTypeQ typ l) (HasTypeQ typ r)
-  HasTypeQ typ (K1 _ _)
+  HasTypeQ _ (K1 _ _)
     = 'Nothing
-  HasTypeQ typ U1
+  HasTypeQ _ U1
     = 'Nothing
-  HasTypeQ typ V1
+  HasTypeQ _ V1
     = 'Nothing
 
 type family Both (m1 :: Maybe a) (m2 :: Maybe a) :: Maybe a where
@@ -1472,5 +1472,5 @@ type ValidNameSpaceOrErr err s = (Assert err s, KnownSymbol s)
 type Assert :: Constraint -> k -> Constraint
 type family Assert err n where
   Assert _ Dummy = Dummy
-  Assert _ n     = ()
+  Assert _ _     = ()
 data family Dummy :: k

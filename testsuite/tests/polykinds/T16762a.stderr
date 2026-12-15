@@ -1,6 +1,6 @@
 T16762a.hs:14:22: error: [GHC-97739]
-    • These kind and type variables: a k (b :: k)
+    • These kind and type variables: _a _k (_b :: _k)
       are out of dependency order. Perhaps try this ordering:
-        k (a :: k) (b :: k)
+        _k (_a :: _k) (_b :: _k)
     • In the type family instance declaration for ‘F’
 

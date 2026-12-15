@@ -2,7 +2,7 @@ T15473.hs:11:3: error: [GHC-22979]
     • Variable ‘a’ occurs more often
         in the type-family application ‘Undefined’
         than in the LHS of the family instance ‘LetInterleave
-                                                  xs t ts is y z’
+                                                  _1 _2 _3 _4 y z’
     • In the equations for closed type family ‘LetInterleave’
       In the type family declaration for ‘LetInterleave’
     Suggested fix:

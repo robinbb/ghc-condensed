@@ -106,8 +106,8 @@ type Let_1627403919Scrutinee_1627403894 f_a3Dd
     Apply (Apply (Apply ScanrSym0 f_a3Dd) q0_a3De) xs_a3Dg
 
 type family Case f q0 x xs t :: [k] where
-  Case f q0 x xs '[]       = ErrorSym0 @@ "empty list"
-  Case f q0 x xs (q ': qs) = ConsSym0 @@ (f @@ x @@ q) @@ (ConsSym0 @@ q @@ qs)
+  Case _ _ _ _ '[]       = ErrorSym0 @@ "empty list"
+  Case f _ x _ (q ': qs) = ConsSym0 @@ (f @@ x @@ q) @@ (ConsSym0 @@ q @@ qs)
 
 -- type-level scanr
 type ScanrSym3 (t1 :: TyFun a (TyFun b b -> Type) -> Type)

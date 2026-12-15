@@ -19,7 +19,7 @@ type PY = Proxy (() -> () -> ())
 
 data family F p a b
 
-newtype instance F a b PX = ID (a -> a)
+newtype instance F a _ PX = ID (a -> a)
 newtype instance F a b PY = UC (a -> b)
 
 {-# NOINLINE ecast #-}

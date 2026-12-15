@@ -6,5 +6,5 @@ import Data.Bool (Bool)
 import Data.Int (Int)
 
 type family F a where
-  F a = Int
+  F _ = Int
   F Bool = Bool

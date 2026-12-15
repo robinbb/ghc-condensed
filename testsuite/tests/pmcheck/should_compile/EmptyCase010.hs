@@ -61,7 +61,7 @@ f27 = \case
 f28 :: Baz (DC ()) a -> ()
 f28 = \case
 
-data instance DC Bool a where
+data instance DC Bool _ where
   MkDC1 :: DC Bool Int
   MkDC2 :: DC Bool [a]
 

@@ -14,4 +14,4 @@ class C (a :: Type) where
 
 class D (a :: Type) where
   type family T a :: Type
-  type instance T a = Int
+  type instance T _ = Int

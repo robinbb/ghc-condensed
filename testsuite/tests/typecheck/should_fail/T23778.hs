@@ -6,4 +6,4 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Kind
 
 data family D :: Type -> Type
-data instance forall d u v. D u = MkD1 | MkD2 u
+data instance forall _d u _v. D u = MkD1 | MkD2 u

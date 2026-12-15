@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**46 warning flags deleted.**
+**47 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -792,6 +792,24 @@ flag it gives:
   the two `unsetWOptM` of the flag were; a `dsl_generated` bit exempts
   derived code. Platform-dependent identities (ghc-internal's FD.hs) are the
   x86_64 ones.
+
+`-Wunused-type-patterns`
+
+- Deleted: 2026-12-14.
+- Now: Error, no flag. A type variable bound by the patterns of a type
+  family or data family instance and not used on the right-hand side stops
+  the module; one used twice in the patterns, or a class instance variable
+  of an associated type, is used, and an underscore name is never reported.
+- Codes: `TcRnUnusedName` with the `UnusedNameTypePattern` provenance:
+  GHC-40910, an error with the warning's message.
+- Groups: none (outside `-Wall`).
+- Files: compiler 20, libraries 2, utils 8, docs 2, testsuite 444,
+  CLAUDE.md; corpus 84 modules of 28 packages, 2 cabal files and strip.rb,
+  and the manifest.
+- Lines: +1248 −1241, net +7.
+- Notes: The last unused-binder flag. The fix is `_`, or `_name` for a
+  binder of an explicit `forall`, which a wildcard cannot be;
+  `rewrite-utp.rb` does both.
 
 ## Changed defaults
 

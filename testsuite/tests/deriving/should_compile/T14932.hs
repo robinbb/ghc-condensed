@@ -14,7 +14,7 @@ class Zero a where
  zero = undefined
 
 type family All c xs :: Constraint where
- All c '[] = ()
+ All _ '[] = ()
  All c (x : xs) = (c x, All c xs)
 
 type family Code (a :: Type) :: [[Type]]

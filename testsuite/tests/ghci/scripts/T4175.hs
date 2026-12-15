@@ -13,7 +13,7 @@ import Data.Kind
 type family A a b
 type instance A Int Int = ()
 type instance A (Maybe a) a = a
-type instance A (B a) b = ()
+type instance A (B _) _ = ()
 
 data family B a
 data instance B () = MkB

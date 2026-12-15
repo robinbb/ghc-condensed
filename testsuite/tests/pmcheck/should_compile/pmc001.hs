@@ -8,7 +8,7 @@ import Data.Int (Int)
 
 data family T a
 
-data instance T [a] where
+data instance T [_] where
   MkT1 :: T [Int]
   MkT2 :: Char -> T [Char]
   MkT3 :: T [a]

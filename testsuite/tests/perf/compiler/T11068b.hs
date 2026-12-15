@@ -163,7 +163,7 @@ data Path = PathLeft | PathRight
 -- | Compute paths to a field for a generic representation of a data type.
 type family GetPathTree (name :: Symbol) g :: PathTree where
   GetPathTree name (M1 D _ g)  = GetPathTree name g
-  GetPathTree name V1          = 'NoPath
+  GetPathTree _ V1          = 'NoPath
   GetPathTree name (g1 :+: g2) = 'PathTree (GetPathTree name g1)
                                            (GetPathTree name g2)
   GetPathTree name (M1 C _ g)  = 'PathLeaf (GetPath name g '[])

@@ -1,7 +1,7 @@
 TyFamUndec.hs:8:15: error: [GHC-22979]
     • Variable ‘b’ occurs more often
         in the type-family application ‘T (b, b)’
-        than in the LHS of the family instance ‘T (a, [b])’
+        than in the LHS of the family instance ‘T (_1, [b])’
     • In the type family instance declaration for ‘T’
     Suggested fix:
       Perhaps you intended to use the ‘UndecidableInstances’ extension

@@ -17,8 +17,8 @@ data SList (a :: [k]) where
   SNil :: SList '[]
   SCons :: Sing h h -> SList t -> SList (h ': t)
 
-type instance Sing (a :: Nat) = SNat
-type instance Sing (a :: [k]) = SList
+type instance Sing (_ :: Nat) = SNat
+type instance Sing (_ :: [_]) = SList
 
 nil :: SList '[]
 nil = SNil

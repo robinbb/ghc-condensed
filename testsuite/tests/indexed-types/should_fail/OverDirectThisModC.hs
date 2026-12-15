@@ -8,6 +8,6 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import OverDirectThisModB
 import OverDirectThisModA (C, D)
 
-data instance C [a] [Int] = C9ListList
+data instance C [_] [Int] = C9ListList
 
-type instance D [a] [Int] = Char
+type instance D [_] [Int] = Char

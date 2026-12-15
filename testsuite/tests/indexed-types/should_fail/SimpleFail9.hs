@@ -17,4 +17,4 @@ instance C7 Char (a, Bool) where
 -- Fails because the arg to S7 should be the
 -- same as that to C7
 instance C7 Char (a, Int) where
-  data S7 (b, Int) = S7_2
+  data S7 (_b, Int) = S7_2

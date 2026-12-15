@@ -1,7 +1,7 @@
 T15828.hs:11:3: error: [GHC-95424]
     • Type indexes must match class instance head
       Expected: T (Maybe a) _
-        Actual: T (Maybe a1) b
+        Actual: T (Maybe _a) b
     • In the associated type family instance declaration for ‘T’
       In the instance declaration for ‘C (Maybe a)’
 

@@ -2489,7 +2489,7 @@ instance Diagnostic TcRnMessage where
     TcRnUnusedName _ prov
       -> case prov of
         UnusedNameTopDecl -> ErrorWithoutFlag
-        UnusedNameTypePattern -> WarningWithFlag Opt_WarnUnusedTypePatterns
+        UnusedNameTypePattern -> ErrorWithoutFlag
         UnusedNameMatch -> ErrorWithoutFlag
         UnusedNameLocalBind -> ErrorWithoutFlag
     TcRnQualifiedBinder{}

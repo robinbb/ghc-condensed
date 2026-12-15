@@ -22,17 +22,17 @@ data GHC6'8 m
 data GHC6'10 m
 
 type family a :<=: b :: {-Bool-} Type
-type instance GHC6'10 m1 :<=: GHC6'8 m2 = False
+type instance GHC6'10 _ :<=: GHC6'8 _ = False
 
 type a :>=: b = b :<=: a
 
 data Way ghcVersion tablesNextToCode profiling threaded
 
 type family GHCVersion way :: {-GHCVersion-} Type
-type instance GHCVersion (Way v n p t) = v
+type instance GHCVersion (Way v _ _ _) = v
 
 type family Threaded way :: {-Bool-} Type
-type instance Threaded (Way v n p t) = t
+type instance Threaded (Way _ _ _ t) = t
 
 data Field w s t
 data SmStep

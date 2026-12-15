@@ -13,10 +13,10 @@ type Wrap (t :: k) = PolyType k t
 type Unwrap pt = (GetType pt :: GetKind pt)
 
 type family GetKind (pt :: Type) :: Type where
-  GetKind (PolyType k t) = k
+  GetKind (PolyType k _) = k
 
 type family GetType (pt :: Type) :: k where
-  GetType (PolyType k t) = t
+  GetType (PolyType _ t) = t
 
 data Composite :: a -> b -> Type
 

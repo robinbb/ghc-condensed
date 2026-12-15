@@ -8,4 +8,4 @@ class C a where
   type T a b
 
 instance C (Maybe a) where
-  type forall a b. T (Maybe a) b = b
+  type forall _a b. T (Maybe _a) b = b

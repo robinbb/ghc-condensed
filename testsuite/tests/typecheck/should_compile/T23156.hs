@@ -15,7 +15,7 @@ type instance BooleanOf2 Double = Double
 type TensorOf2 :: Nat -> Type -> Type
 type family TensorOf2 k a
 
-type instance TensorOf2 n Double = Double
+type instance TensorOf2 _ Double = Double
 
 
 -- With GHC 9.4 and 9.6, typechecking was

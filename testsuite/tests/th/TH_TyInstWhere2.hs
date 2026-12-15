@@ -14,7 +14,7 @@ import Data.Kind
 
 $( do { decs <- [d| type family F (a :: k) (b :: k) :: Bool where
                       F a a = True
-                      F a b = False |]
+                      F _ _ = False |]
       ; reportWarning (pprint decs)
       ; return [] })
 

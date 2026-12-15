@@ -25,13 +25,13 @@ type family C a b where
   C _a _b = _a -> _a
 
 type family D a b where
-  D _a b = _a -> (_a, Int)
+  D _a _ = _a -> (_a, Int)
 
 data family E a b
 data instance E a _b = ECon a (a, Int)
 
 data family F a b
-data instance F _a b = FCon _a _a Bool
+data instance F _a _ = FCon _a _a Bool
 
 class G _a where
     gfoo :: _a -> _a

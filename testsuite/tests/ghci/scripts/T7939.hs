@@ -20,11 +20,11 @@ type family H a where
 
 type family J a where
   J '[] = False
-  J (h ': t) = True
+  J (_ ': _) = True
 
 type family K a where
   K '[] = Nothing
-  K (h ': t) = Just h
+  K (h ': _) = Just h
 
 type L :: k -> Type -> k
 type family L a b where

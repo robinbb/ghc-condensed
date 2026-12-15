@@ -204,21 +204,21 @@ type family
 type family
   SameShapeAs (xs :: [a]) (ys :: [b]) :: Constraint where
   SameShapeAs '[]       ys = (ys ~ '[])
-  SameShapeAs (x ': xs) ys = (ys ~ (Head ys ': Tail ys))
+  SameShapeAs (_ ': _) ys = (ys ~ (Head ys ': Tail ys))
 
 -- | Utility function to compute the head of a type-level list.
 --
 -- @since 0.3.1.0
 --
 type family Head (xs :: [a]) :: a where
-  Head (x ': xs) = x
+  Head (x ': _) = x
 
 -- | Utility function to compute the tail of a type-level list.
 --
 -- @since 0.3.1.0
 --
 type family Tail (xs :: [a]) :: [a] where
-  Tail (x ': xs) = xs
+  Tail (_ ': xs) = xs
 
 -- | The constraint @'LiftedCoercible' f g x y@ is equivalent
 -- to @'Data.Coerce.Coercible' (f x) (g y)@.

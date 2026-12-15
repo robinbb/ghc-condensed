@@ -12,7 +12,7 @@ data Proxy p = Proxy
 -----
 
 data family Sing :: forall k. k -> Type
-data instance Sing x = STuple
+data instance Sing _ = STuple
 
 -----
 

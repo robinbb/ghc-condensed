@@ -784,7 +784,7 @@ rnFamEqn doc atfi
        ; let -- The SrcSpan that bindHsOuterFamEqnTyVarBndrs will attach to each
              -- implicitly bound type variable Name in outer_bndrs' will
              -- span the entire type family instance, which will be reflected in
-             -- -Wunused-type-patterns warnings. We can be a little more precise
+             -- the unused-type-pattern errors. We can be a little more precise
              -- than that by pointing to the LHS of the instance instead, which
              -- is what lhs_loc corresponds to.
              rn_outer_bndrs' = mapHsOuterImplicit (map (`setNameLoc` lhs_loc))
@@ -990,10 +990,9 @@ See related Note [Wildcards in visible kind application] in GHC.Tc.Gen.HsType
 
 Note [Unused type variables in family instances]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-When the flag -Wunused-type-patterns is on, the compiler reports
-warnings about unused type variables in type-family instances. A
-tpye variable is considered used (i.e. cannot be turned into a wildcard)
-when
+An unused type variable in a type-family instance is an error with no
+flag (it was the -Wunused-type-patterns warning). A type variable is
+considered used (i.e. cannot be turned into a wildcard) when
 
  * it occurs on the RHS of the family instance
    e.g.   type instance F a b = a    -- a is used on the RHS
@@ -1009,7 +1008,7 @@ when
             type T (a,_) = a
    would be rejected.  So we should not complain about an unused variable b
 
-As usual, the warnings are not reported for type variables with names
+As usual, the error is not reported for type variables with names
 beginning with an underscore.
 
 Extra-constraints wild cards are not supported in type/data family

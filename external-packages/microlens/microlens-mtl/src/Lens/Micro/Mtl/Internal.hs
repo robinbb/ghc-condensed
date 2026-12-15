@@ -97,12 +97,12 @@ type family Zoomed (m :: Type -> Type) :: Type -> Type -> Type
 #else
 type family Zoomed (m :: * -> *) :: * -> * -> *
 #endif
-type instance Zoomed (Strict.StateT s z) = Focusing z
-type instance Zoomed (Lazy.StateT s z) = Focusing z
-type instance Zoomed (ReaderT e m) = Zoomed m
+type instance Zoomed (Strict.StateT _ z) = Focusing z
+type instance Zoomed (Lazy.StateT _ z) = Focusing z
+type instance Zoomed (ReaderT _ m) = Zoomed m
 type instance Zoomed (IdentityT m) = Zoomed m
-type instance Zoomed (Strict.RWST r w s z) = FocusingWith w z
-type instance Zoomed (Lazy.RWST r w s z) = FocusingWith w z
+type instance Zoomed (Strict.RWST _ w _ z) = FocusingWith w z
+type instance Zoomed (Lazy.RWST _ w _ z) = FocusingWith w z
 type instance Zoomed (Strict.WriterT w m) = FocusingPlus w (Zoomed m)
 type instance Zoomed (Lazy.WriterT w m) = FocusingPlus w (Zoomed m)
 #if !MIN_VERSION_transformers(0, 6, 0)
@@ -436,10 +436,10 @@ type family Magnified (m :: Type -> Type) :: Type -> Type -> Type
 #else
 type family Magnified (m :: * -> *) :: * -> * -> *
 #endif
-type instance Magnified (ReaderT b m) = Effect m
-type instance Magnified ((->)b) = Const
-type instance Magnified (Strict.RWST a w s m) = EffectRWS w s m
-type instance Magnified (Lazy.RWST a w s m) = EffectRWS w s m
+type instance Magnified (ReaderT _ m) = Effect m
+type instance Magnified ((->)_) = Const
+type instance Magnified (Strict.RWST _ w s m) = EffectRWS w s m
+type instance Magnified (Lazy.RWST _ w s m) = EffectRWS w s m
 type instance Magnified (IdentityT m) = Magnified m
 
 ------------------------------------------------------------------------------

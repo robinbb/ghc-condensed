@@ -16,7 +16,7 @@ type family F a :: Type -> Type
 type instance F () = Maybe
 
 type family G a
-type instance G (Maybe a) = Int
+type instance G (Maybe _) = Int
 
 foo :: G (F () a) -> Int
 foo x = x

@@ -7,7 +7,7 @@ unit common where
     import Prelude
     class Show (T x) => C x where
       type T x
-      type T x = ()
+      type T _ = ()
       def :: T x
 unit consumer-impl where
   dependency common

@@ -1,4 +1,4 @@
 ExplicitForAllFams4a.hs:9:12: error: [GHC-54180]
-    Unused quantified type variable ‘b’
+    Unused quantified type variable ‘_b’
     In the declaration for type synonym ‘H’
 

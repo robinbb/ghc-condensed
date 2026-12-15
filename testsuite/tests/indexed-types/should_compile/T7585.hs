@@ -18,8 +18,8 @@ data SList :: [Bool] -> Type where
 
 type family (a :: [k]) :==: (b :: [k]) :: Bool where
   '[] :==: '[] = True
-  (h1 ': t1) :==: (h2 ': t2) = True
-  a :==: b = False
+  (_ ': _) :==: (_ ': _) = True
+  _ :==: _ = False
 
 (%==%) :: SList ls1 -> SList ls2 -> SBool (ls1 :==: ls2)
 SNil %==% (SCons _ _) = SFalse

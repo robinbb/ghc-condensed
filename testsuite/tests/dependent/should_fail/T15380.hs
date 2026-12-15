@@ -19,4 +19,4 @@ type family MDefault x where
 
 class C a where
   type M (x :: a) :: a
-  type M (x :: a) = MDefault x
+  type M (x :: _) = MDefault x

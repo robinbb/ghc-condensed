@@ -21,7 +21,7 @@ type a :+: b = Either a b
 data a :*: b = a :*: b
 newtype a :%: b = Percent (a, b)
 data family a :?: b
-type family a :@: b where a :@: b = Int
+type family a :@: b where _ :@: _ = Int
 
 fixityExp :: Name -> Q Exp
 fixityExp n = reifyFixity n >>= stringE . show

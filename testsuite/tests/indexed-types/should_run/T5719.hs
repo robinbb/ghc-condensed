@@ -10,7 +10,7 @@ import qualified Data.Set as S (map, fromList)
 
 class Functor f where
     type C f a :: Constraint
-    type C f a = ()
+    type C _ _ = ()
 
     fmap :: (C f a, C f b) => (a -> b) -> f a -> f b
 

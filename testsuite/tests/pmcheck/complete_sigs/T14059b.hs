@@ -9,7 +9,7 @@ import Prelude (type (~))
 
 data family Sing (a :: k)
 
-data instance Sing (z :: Bool) where
+data instance Sing (_ :: Bool) where
   SFalse :: Sing False
   STrue  :: Sing True
 

@@ -1,6 +1,6 @@
 type F :: Type -> Type
 type family F a where
     F [Int] = Bool
-    F [a] = Double
-  forall k (a :: k -> Type) (b :: k). F (a b) = Char
+    F [_1] = Double
+  forall k (_1 :: k -> Type) (_2 :: k). F (_1 _2) = Char
   	-- Defined at T13420.hs:10:1

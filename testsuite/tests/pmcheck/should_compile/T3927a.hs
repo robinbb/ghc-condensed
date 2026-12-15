@@ -5,7 +5,7 @@ module T3927a where
 import Data.Int (Int)
 
 type family F a
-type instance F a = ()
+type instance F _ = ()
 
 data Foo a where
   FooA :: Foo ()

@@ -34,15 +34,15 @@ T6018fail.hs:40:15: error: [GHC-05175]
 
 T6018fail.hs:45:15: error: [GHC-05175]
     Type family equation violates the family's injectivity annotation.
-    Type variable ‘b’ cannot be inferred from the right-hand side.
+    Type variable ‘_1’ cannot be inferred from the right-hand side.
     In the type family equation:
-      J Int b c = Char -- Defined at T6018fail.hs:45:15
+      J Int _ _ = Char -- Defined at T6018fail.hs:45:15
 
 T6018fail.hs:49:15: error: [GHC-05175]
     Type family equation violates the family's injectivity annotation.
-    Type variable ‘n’ cannot be inferred from the right-hand side.
+    Type variable ‘_1’ cannot be inferred from the right-hand side.
     In the type family equation:
-      K (S n) m = S m -- Defined at T6018fail.hs:49:15
+      K (S _) m = S m -- Defined at T6018fail.hs:49:15
 
 T6018fail.hs:54:15: error: [GHC-05175]
     Type family equation violates the family's injectivity annotation.
@@ -69,16 +69,14 @@ T6018fail.hs:69:15: error: [GHC-05175]
     Type family equation violates the family's injectivity annotation.
     Type/kind variable ‘k’ cannot be inferred from the right-hand side.
     In the type family equation:
-      forall {k} {a :: k} {b :: k}.
-        Fc @k a b = Int -- Defined at T6018fail.hs:69:15
+      Fc @k _ _ = Int -- Defined at T6018fail.hs:69:15
 
 T6018fail.hs:73:15: error: [GHC-05175]
     Type family equation violates the family's injectivity annotation.
-    Type/kind variables ‘k’, ‘a’, ‘b’
+    Type/kind variables ‘k’, ‘_1’, ‘_2’
     cannot be inferred from the right-hand side.
     In the type family equation:
-      forall {k} {a :: k} {b :: k}.
-        Gc @k a b = Int -- Defined at T6018fail.hs:73:15
+      Gc @k _ _ = Int -- Defined at T6018fail.hs:73:15
 
 T6018fail.hs:78:15: error: [GHC-05175]
     Type family equation right-hand sides overlap; this violates
@@ -117,9 +115,9 @@ T6018fail.hs:106:15: error: [GHC-05175]
 
 T6018fail.hs:109:15: error: [GHC-05175]
     Type family equation violates the family's injectivity annotation.
-    Type variable ‘b’ cannot be inferred from the right-hand side.
+    Type variable ‘_1’ cannot be inferred from the right-hand side.
     In the type family equation:
-      G4 a b = [a] -- Defined at T6018fail.hs:109:15
+      G4 a _ = [a] -- Defined at T6018fail.hs:109:15
 
 T6018fail.hs:113:15: error: [GHC-05175]
     Type family equation right-hand sides overlap; this violates

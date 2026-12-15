@@ -11,7 +11,7 @@ type HR :: j -> k -> Type
 data HR a b where
   HRefl :: HR a a
 
-data instance Sing (z :: HR a b) where
+data instance Sing (_ :: HR _ _) where
   SHRefl :: Sing HRefl
 
 foo :: forall (j :: Type) (k :: Type) (a :: j)

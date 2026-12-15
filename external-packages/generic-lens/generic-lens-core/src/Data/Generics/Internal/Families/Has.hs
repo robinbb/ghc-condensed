@@ -49,17 +49,17 @@ type family HasTotalFieldP (field :: Symbol) f :: Maybe Type where
     = Alt (HasTotalFieldP field l) (HasTotalFieldP field r)
   HasTotalFieldP field (l :+: r)
     = Both (HasTotalFieldP field l) (HasTotalFieldP field r)
-  HasTotalFieldP field (S1 _ _)
+  HasTotalFieldP _ (S1 _ _)
     = 'Nothing
   HasTotalFieldP field (C1 _ f)
     = HasTotalFieldP field f
   HasTotalFieldP field (D1 _ f)
     = HasTotalFieldP field f
-  HasTotalFieldP field (K1 _ _)
+  HasTotalFieldP _ (K1 _ _)
     = 'Nothing
-  HasTotalFieldP field U1
+  HasTotalFieldP _ U1
     = 'Nothing
-  HasTotalFieldP field V1
+  HasTotalFieldP _ V1
     = 'Nothing
 
 type family HasTotalTypeP (typ :: Type) f :: Maybe Type where
@@ -69,17 +69,17 @@ type family HasTotalTypeP (typ :: Type) f :: Maybe Type where
     = Alt (HasTotalTypeP typ l) (HasTotalTypeP typ r)
   HasTotalTypeP typ (l :+: r)
     = Both (HasTotalTypeP typ l) (HasTotalTypeP typ r)
-  HasTotalTypeP typ (S1 _ _)
+  HasTotalTypeP _ (S1 _ _)
     = 'Nothing
   HasTotalTypeP typ (C1 _ f)
     = HasTotalTypeP typ f
   HasTotalTypeP typ (D1 _ f)
     = HasTotalTypeP typ f
-  HasTotalTypeP typ (K1 _ _)
+  HasTotalTypeP _ (K1 _ _)
     = 'Nothing
-  HasTotalTypeP typ U1
+  HasTotalTypeP _ U1
     = 'Nothing
-  HasTotalTypeP typ V1
+  HasTotalTypeP _ V1
     = 'Nothing
 
 data Pos (p :: Nat)
@@ -91,27 +91,27 @@ type family HasTotalPositionP (pos :: Nat) f :: Maybe Type where
     = Alt (HasTotalPositionP pos l) (HasTotalPositionP pos r)
   HasTotalPositionP pos (l :+: r)
     = Both (HasTotalPositionP pos l) (HasTotalPositionP pos r)
-  HasTotalPositionP pos (S1 _ _)
+  HasTotalPositionP _ (S1 _ _)
     = 'Nothing
   HasTotalPositionP pos (C1 _ f)
     = HasTotalPositionP pos f
   HasTotalPositionP pos (D1 _ f)
     = HasTotalPositionP pos f
-  HasTotalPositionP pos (K1 _ _)
+  HasTotalPositionP _ (K1 _ _)
     = 'Nothing
-  HasTotalPositionP pos U1
+  HasTotalPositionP _ U1
     = 'Nothing
-  HasTotalPositionP pos V1
+  HasTotalPositionP _ V1
     = 'Nothing
 
 type family HasPartialTypeP a f :: Bool where
   HasPartialTypeP t (l :+: r)
     = HasPartialTypeP t l || HasPartialTypeP t r
-  HasPartialTypeP t (C1 m f)
+  HasPartialTypeP t (C1 _ f)
     = t == GTypes f
   HasPartialTypeP t (M1 _ _ f)
     = HasPartialTypeP t f
-  HasPartialTypeP t _
+  HasPartialTypeP _ _
     = 'False
 
 type family HasCtorP (ctor :: Symbol) f :: Bool where
@@ -119,9 +119,9 @@ type family HasCtorP (ctor :: Symbol) f :: Bool where
     = 'True
   HasCtorP ctor (f :+: g)
     = HasCtorP ctor f || HasCtorP ctor g
-  HasCtorP ctor (D1 m f)
+  HasCtorP ctor (D1 _ f)
     = HasCtorP ctor f
-  HasCtorP ctor _
+  HasCtorP _ _
     = 'False
 
 type family GTypes (rep :: Type -> Type) :: [Type] where
@@ -129,7 +129,7 @@ type family GTypes (rep :: Type -> Type) :: [Type] where
     = GTypes l ++ GTypes r
   GTypes (K1 _ a)
     = '[ a]
-  GTypes (M1 _ m a)
+  GTypes (M1 _ _ a)
     = GTypes a
   GTypes U1 = '[]
 

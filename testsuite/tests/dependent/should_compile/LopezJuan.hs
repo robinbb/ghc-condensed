@@ -67,7 +67,7 @@ f _ = HRefl
 
 type family Idish guard a where
   Idish True a = a
-  Idish False a = Int
+  Idish False _ = Int
 
 g :: (:~~:) @(Idish _alpha Type)
             @Type

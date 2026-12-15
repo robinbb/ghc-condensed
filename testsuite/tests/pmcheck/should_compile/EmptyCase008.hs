@@ -32,7 +32,7 @@ f13 = \case
 -- ----------------
 data family DB a :: Type -> Type
 
-data instance DB Int a where
+data instance DB Int _ where
   MkDB1 :: DB Int ()
   MkDB2 :: DB Int Bool
 

@@ -11,7 +11,7 @@ import Data.Kind
 
 -- Kind annotation on type family instance equation
 type family Foo a where
-  Foo a = Int :: Type
+  Foo _ = Int :: Type
 
 -- Kind annotation on component of tuple type
 type Bar a = ( Int :: Type, Bool, Maybe a :: Type )

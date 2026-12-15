@@ -4,10 +4,10 @@ unit p where
     signature A where
         import Prelude
         type family F a where
-            F a = Bool
+            F _ = Bool
 unit q where
     dependency p[A=<A>]
     signature A where
         import Prelude
         type family F a where
-            F a = Int
+            F _ = Int

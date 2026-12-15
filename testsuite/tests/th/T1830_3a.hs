@@ -30,10 +30,10 @@ data Empty deriving Lift
 
 data family DataFam a b c
 
-data instance DataFam Int b c = DF1 Int | DF2 b
+data instance DataFam Int b _ = DF1 Int | DF2 b
   deriving (Eq, Lift)
 
-newtype instance DataFam Char b c = DF3 Char
+newtype instance DataFam Char _ _ = DF3 Char
   deriving (Eq, Lift)
 
 algDT1, algDT2, algDT3 :: AlgDT Int String ()

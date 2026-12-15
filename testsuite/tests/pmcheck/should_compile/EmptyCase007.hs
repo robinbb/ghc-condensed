@@ -13,7 +13,7 @@ type family FA a :: Type -- just an open type family
 type instance FA Int     = (Char, Bool)
 type instance FA Char    = Char
 type instance FA [a]     = [FA a]
-type instance FA (a,b,b) = Void1
+type instance FA (_,b,b) = Void1
 
 newtype Foo2 a = Foo2 (FA a)
 

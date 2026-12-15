@@ -6,7 +6,7 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 class Foo1 a where
    type Bar1 a
-   type Bar1 (f a) = Bar1 a
+   type Bar1 (_ a) = Bar1 a
 
 class Foo2 a where
    type Bar2 a

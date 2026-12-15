@@ -8,7 +8,7 @@ import Prelude (undefined, type (~))
 data family Sing (a :: k)
 data Proxy a = Proxy
 
-data instance Sing (a :: Maybe k) where
+data instance Sing (_ :: Maybe _) where
   SJust :: Sing h -> Sing (Just h)
 
 data Dict c where

@@ -92,8 +92,8 @@ newtype MonoidalHashMap k a = MonoidalHashMap { getMonoidalHashMap :: M.HashMap 
              , Witherable.Filterable
              )
 
-type instance Index (MonoidalHashMap k a) = k
-type instance IxValue (MonoidalHashMap k a) = a
+type instance Index (MonoidalHashMap k _) = k
+type instance IxValue (MonoidalHashMap _ a) = a
 instance (Eq k, Hashable k) => Ixed (MonoidalHashMap k a) where
     ix k f (MonoidalHashMap m) = case M.lookup k m of
       Just v  -> f v <&> \v' -> MonoidalHashMap (M.insert k v' m)

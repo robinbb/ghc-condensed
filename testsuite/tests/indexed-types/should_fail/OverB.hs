@@ -5,6 +5,6 @@ where
 import Data.Int (Int)
 import OverA (C, D)
 
-data instance C [Int] [a] = CListList2
+data instance C [Int] [_] = CListList2
 
-type instance D [Int] [a] = Int
+type instance D [Int] [_] = Int

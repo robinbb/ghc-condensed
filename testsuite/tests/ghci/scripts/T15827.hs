@@ -5,10 +5,10 @@ import Data.Kind
 import Data.Proxy
 
 type family F1 (a :: k)
-type instance forall k (a :: k). F1 a = Proxy a
+type instance forall _k (a :: _k). F1 a = Proxy a
 
 type family F2 (a :: k) :: Type where
-  forall k (a :: k). F2 a = Proxy a
+  forall _k (a :: _k). F2 a = Proxy a
 
 data family D (a :: k)
-data instance forall k (a :: k). D a = MkD (Proxy a)
+data instance forall _k (a :: _k). D a = MkD (Proxy a)

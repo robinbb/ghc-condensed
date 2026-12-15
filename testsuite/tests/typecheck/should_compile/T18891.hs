@@ -7,7 +7,7 @@ import Data.Maybe (Maybe)
 import GHC.Exts( TYPE )
 
 data family T2 (a :: k)
-data instance T2 a where
+data instance T2 _ where
   MkT2 :: T2 Maybe
 
 newtype N3 :: forall k -> TYPE k where

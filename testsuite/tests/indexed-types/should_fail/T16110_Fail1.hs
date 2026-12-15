@@ -10,10 +10,10 @@ class C (a :: Type) where
   type forall. T1 a b = Either a b
 
   type T2 a b
-  type forall dup dup dup a b. T2 a b = Either a b
+  type forall _dup _dup _dup a b. T2 a b = Either a b
 
   type T3 a b
   type forall (a :: a) b. T3 a b = Either a b
 
   type T4 a b
-  type forall (a :: k) k b. T4 a b = Either a b
+  type forall (a :: _k) _k b. T4 a b = Either a b

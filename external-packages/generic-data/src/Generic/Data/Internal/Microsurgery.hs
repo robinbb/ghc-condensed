@@ -180,8 +180,8 @@ type instance GRenameFields rnm (f :+: g) = GRenameFields rnm f :+: GRenameField
 type instance GRenameFields rnm (f :*: g) = GRenameFields rnm f :*: GRenameFields rnm g
 type instance GRenameFields rnm (M1 C m f) = M1 C m (GRenameFields rnm f)
 type instance GRenameFields rnm (M1 S ('MetaSel ('Just nm) su ss ds) f) = M1 S ('MetaSel ('Just (rnm @@ nm)) su ss ds) f
-type instance GRenameFields rnm V1 = V1
-type instance GRenameFields rnm U1 = U1
+type instance GRenameFields _ V1 = V1
+type instance GRenameFields _ U1 = U1
 
 -- | Rename constructors using the function @rnm@ given as a parameter.
 --
@@ -200,7 +200,7 @@ type instance GRenameConstrs rnm (M1 D m f) = M1 D m (GRenameConstrs rnm f)
 type instance GRenameConstrs rnm (f :+: g) = GRenameConstrs rnm f :+: GRenameConstrs rnm g
 type instance GRenameConstrs rnm (f :*: g) = GRenameConstrs rnm f :*: GRenameConstrs rnm g
 type instance GRenameConstrs rnm (M1 C ('MetaCons nm fi ir) f) = M1 C ('MetaCons (rnm @@ nm) fi ir) f
-type instance GRenameConstrs rnm V1 = V1
+type instance GRenameConstrs _ V1 = V1
 
 -- ** Defining symbol functions
 
@@ -293,8 +293,8 @@ type instance GOnFields f (M1 s m r) = M1 s m (GOnFields f r)
 type instance GOnFields f (r :+: s) = GOnFields f r :+: GOnFields f s
 type instance GOnFields f (r :*: s) = GOnFields f r :*: GOnFields f s
 type instance GOnFields f (K1 i a) = K1 i (f a)
-type instance GOnFields f U1 = U1
-type instance GOnFields f V1 = V1
+type instance GOnFields _ U1 = U1
+type instance GOnFields _ V1 = V1
 
 -- | Apply a type constructor @f@ to every field type of a type @a@ to make a
 -- synthetic type.
@@ -319,14 +319,14 @@ type instance GSurgery (OnField s f) g = GOnField s f g
 
 type family GOnField (x :: Symbol) (f :: Type -> Type) (g :: k -> Type) :: k -> Type where
   GOnField x f (M1 S ('MetaSel ('Just x) a b c) (K1 i t)) = M1 S ('MetaSel ('Just x) a b c) (K1 i (f t))
-  GOnField x f (M1 S m r) = M1 S m r
+  GOnField _ _ (M1 S m r) = M1 S m r
   GOnField x f (M1 C m r) = M1 C m (GOnField x f r)
   GOnField x f (M1 D m r) = M1 D m (GOnField x f r)
   GOnField x f (r :+: s) = GOnField x f r :+: GOnField x f s
   GOnField x f (r :*: s) = GOnField x f r :*: GOnField x f s
-  GOnField x f (K1 i a) = K1 i (f a)
-  GOnField x f U1 = U1
-  GOnField x f V1 = V1
+  GOnField _ f (K1 i a) = K1 i (f a)
+  GOnField _ _ U1 = U1
+  GOnField _ _ V1 = V1
 
 -- | Infix name for 'OnField'. To be used with 'Surgeries' or 'Cat'.
 --

@@ -202,7 +202,7 @@ _GWrapped' = iso Generic.from Generic.to . iso remitter reviewer
 {-# INLINE _GWrapped' #-}
 
 type family GUnwrapped (rep :: Type -> Type) :: Type
-type instance GUnwrapped (D1 d (C1 c (S1 s (Rec0 a)))) = a
+type instance GUnwrapped (D1 _ (C1 _ (S1 _ (Rec0 a)))) = a
 
 pattern Wrapped :: Rewrapped s s => Unwrapped s -> s
 pattern Wrapped a <- (view _Wrapped -> a) where

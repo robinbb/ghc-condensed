@@ -5,10 +5,10 @@ module T19682b where
 import Prelude (undefined, type (~))
 
 type family Arg x where
-  Arg (a -> b) = a
+  Arg (a -> _) = a
 
 type family Res x where
-  Res (a -> b) = b
+  Res (_ -> b) = b
 
 class C a
 instance C (a -> b)

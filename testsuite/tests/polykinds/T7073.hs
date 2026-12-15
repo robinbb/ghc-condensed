@@ -6,5 +6,5 @@ import Data.Int (Int)
 
 class Foo a where
    type Bar a
-   type Bar a = Int
+   type Bar _ = Int
 

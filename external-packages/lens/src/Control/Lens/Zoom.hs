@@ -74,12 +74,12 @@ infixr 2 `zoom`, `magnify`
 
 -- | This type family is used by 'Control.Lens.Zoom.Zoom' to describe the common effect type.
 type family Zoomed (m :: Type -> Type) :: Type -> Type -> Type
-type instance Zoomed (Strict.StateT s z) = Focusing z
-type instance Zoomed (Lazy.StateT s z) = Focusing z
-type instance Zoomed (ReaderT e m) = Zoomed m
+type instance Zoomed (Strict.StateT _ z) = Focusing z
+type instance Zoomed (Lazy.StateT _ z) = Focusing z
+type instance Zoomed (ReaderT _ m) = Zoomed m
 type instance Zoomed (IdentityT m) = Zoomed m
-type instance Zoomed (Strict.RWST r w s z) = FocusingWith w z
-type instance Zoomed (Lazy.RWST r w s z) = FocusingWith w z
+type instance Zoomed (Strict.RWST _ w _ z) = FocusingWith w z
+type instance Zoomed (Lazy.RWST _ w _ z) = FocusingWith w z
 type instance Zoomed (Strict.WriterT w m) = FocusingPlus w (Zoomed m)
 type instance Zoomed (Lazy.WriterT w m) = FocusingPlus w (Zoomed m)
 type instance Zoomed (MaybeT m) = FocusingMay (Zoomed m)
@@ -96,12 +96,12 @@ type instance Zoomed (ListT m) = FocusingOn [] (Zoomed m)
 
 -- | This type family is used by 'Control.Lens.Zoom.Magnify' to describe the common effect type.
 type family Magnified (m :: Type -> Type) :: Type -> Type -> Type
-type instance Magnified (ReaderT b m) = Effect m
-type instance Magnified ((->)b) = Const
-type instance Magnified (Strict.RWST a w s m) = EffectRWS w s m
-type instance Magnified (Lazy.RWST a w s m) = EffectRWS w s m
+type instance Magnified (ReaderT _ m) = Effect m
+type instance Magnified ((->)_) = Const
+type instance Magnified (Strict.RWST _ w s m) = EffectRWS w s m
+type instance Magnified (Lazy.RWST _ w s m) = EffectRWS w s m
 #if MIN_VERSION_mtl(2,3,0)
-type instance Magnified (CPS.RWST a w s m) = EffectRWS w s m
+type instance Magnified (CPS.RWST _ w s m) = EffectRWS w s m
 #endif
 type instance Magnified (IdentityT m) = Magnified m
 

@@ -22,7 +22,7 @@ inj1 Refl = Refl
 
 type family Arg fa
 
-type instance Arg (f a) = a
+type instance Arg (_ a) = a
 
 newtype Helper fa fa' = Helper { runHelper :: Arg fa :=: Arg fa' }
 

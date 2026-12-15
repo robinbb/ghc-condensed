@@ -99,22 +99,22 @@ import Data.Traversable
 #endif
 
 
-type instance Index   (Map k a) = k
-type instance IxValue (Map k a) = a
-type instance Index   (IntMap a) = Int
+type instance Index   (Map k _) = k
+type instance IxValue (Map _ a) = a
+type instance Index   (IntMap _) = Int
 type instance IxValue (IntMap a) = a
 type instance Index   (Set a) = a
-type instance IxValue (Set a) = ()
+type instance IxValue (Set _) = ()
 type instance Index   IntSet = Int
 type instance IxValue IntSet = ()
-type instance Index   (Seq a) = Int
+type instance Index   (Seq _) = Int
 type instance IxValue (Seq a) = a
-type instance Index   (Tree a) = [Int]
+type instance Index   (Tree _) = [Int]
 type instance IxValue (Tree a) = a
-type instance Index   (Array.Array i e) = i
-type instance IxValue (Array.Array i e) = e
-type instance Index   (UArray i e) = i
-type instance IxValue (UArray i e) = e
+type instance Index   (Array.Array i _) = i
+type instance IxValue (Array.Array _ e) = e
+type instance Index   (UArray i _) = i
+type instance IxValue (UArray _ e) = e
 type instance Index   B.ByteString = Int
 type instance IxValue B.ByteString = Word8
 type instance Index   BL.ByteString = Int64

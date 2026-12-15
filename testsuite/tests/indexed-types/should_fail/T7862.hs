@@ -13,7 +13,7 @@ type family Scalar t
 
 newtype Tower s a = Tower [a]
 
-type instance Scalar (Tower s a) = a
+type instance Scalar (Tower _ a) = a
 
 class (Num (Scalar t), Num t) => Mode t where
     (<+>) :: t -> t -> t

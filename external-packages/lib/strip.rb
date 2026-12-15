@@ -81,7 +81,8 @@ module Strip
                         wrong-do-bind pattern-namespace-specifier
                         tabs unrecognised-pragmas misplaced-pragmas
                         empty-enumerations overflowed-literals
-                        deriving-typeable identities].freeze
+                        deriving-typeable identities
+                        unused-type-patterns].freeze
   REMOVED_WARNING_FLAG = /\s*-(?:W(?:no-|error=|warn=|no-error=)?|f(?:no-)?warn-)(?:#{REMOVED_WARNINGS.join('|')})\b/
   # The spellings gone on 2026-12-13: the old -fwarn-/-fno-warn- form of
   # every flag, -Wnot, and the alias -Wwarnings-deprecations, rewritten to

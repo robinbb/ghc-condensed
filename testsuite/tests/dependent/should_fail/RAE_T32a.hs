@@ -18,7 +18,7 @@ type family (a :: TyPi k1 k2) @@@ (b :: k1) :: k2 @@ b
 $(return [])
 
 data MkStar (p :: Type) (x :: TyArr' p Type)
-type instance MkStar p @@ x = Type
+type instance MkStar _ @@ _ = Type
 $(return [])
 
 data Sigma (p :: Type) (r :: TyPi p (MkStar p)) :: Type where
@@ -28,7 +28,7 @@ data Sigma (p :: Type) (r :: TyPi p (MkStar p)) :: Type where
     Sing (r @@@ a) b -> Sigma p r
 $(return [])
 
-data instance Sing Sigma (Sigma p r) x where
+data instance Sing Sigma (Sigma _ _) _ where
   SSigma ::
     forall (p :: Type) (r :: TyPi p (MkStar p)) (a :: p) (b :: r @@@ a)
            (sp :: Sing Type p) (sr :: Sing (TyPi p (MkStar p)) r)

@@ -23,7 +23,7 @@ foo = let f = map negate
 
 type family Domain (f :: Type -> Type) a :: Constraint
 
-type instance Domain [] a = ()
+type instance Domain [] _ = ()
 
 instance MyFunctor [] where
   myfmap = map

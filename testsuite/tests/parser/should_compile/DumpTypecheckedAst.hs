@@ -9,7 +9,7 @@ data Peano = Zero | Succ Peano
 
 type Length :: [k] -> Peano
 type family Length (as :: [k]) :: Peano where
-  Length (a : as) = Succ (Length as)
+  Length (_ : as) = Succ (Length as)
   Length '[]      = Zero
 
 data T f (a :: k) = MkT (f a)

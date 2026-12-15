@@ -33,7 +33,7 @@ instance SingKind Type where
 
 data N = Z | S N
 
-data instance Sing (z :: N) where
+data instance Sing (_ :: N) where
   SZ :: Sing Z
   SS :: Sing n -> Sing (S n)
 type instance Promote N = N

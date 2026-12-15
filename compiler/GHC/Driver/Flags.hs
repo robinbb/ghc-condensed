@@ -871,7 +871,6 @@ data WarningFlag =
    | Opt_WarnMissingLocalSignatures
    | Opt_WarnNameShadowing
    | Opt_WarnTypeDefaults
-   | Opt_WarnUnusedTypePatterns
    | Opt_WarnRedundantBangPatterns
    | Opt_WarnDeprecatedFlags
    | Opt_WarnOrphans
@@ -982,7 +981,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnUnsupportedLlvmVersion                  -> "unsupported-llvm-version" :| []
   Opt_WarnMissedExtraSharedLib                    -> "missed-extra-shared-lib" :| []
   Opt_WarnUntickedPromotedConstructors            -> "unticked-promoted-constructors" :| []
-  Opt_WarnUnusedTypePatterns                      -> "unused-type-patterns" :| []
   Opt_WarnRedundantBangPatterns                   -> "redundant-bang-patterns" :| []
   Opt_WarnRedundantStrictnessFlags                -> "redundant-strictness-flags" :| []
   Opt_WarnMissingPatternSynonymSignatures         -> "missing-pattern-synonym-signatures" :| []

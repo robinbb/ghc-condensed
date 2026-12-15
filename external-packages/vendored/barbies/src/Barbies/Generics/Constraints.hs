@@ -32,7 +32,7 @@ data family Y :: k
 -- Trivial cases
 -- ----------------------------------
 
-type instance GAll n c (M1 i k repbf) = GAll n c repbf
+type instance GAll n c (M1 _ _ repbf) = GAll n c repbf
 
 instance
   GConstraints n c f repbx repbf repbdf
@@ -46,14 +46,14 @@ instance
 
 
 
-type instance GAll n c V1 = ()
+type instance GAll _ _ V1 = ()
 
 instance GConstraints n c f V1 V1 V1 where
   gaddDicts _ = undefined
 
 
 
-type instance GAll n c U1 = ()
+type instance GAll _ _ U1 = ()
 
 instance GConstraints n c f U1 U1 U1 where
   gaddDicts = id
@@ -145,4 +145,4 @@ data Other (p :: Type) (a :: Type) (x :: Type)
 
 type family SelfOrOther (b :: k) (b' :: k) :: Type -> Type -> Type -> Type where
   SelfOrOther b b = Self
-  SelfOrOther b b' = Other
+  SelfOrOther _ _ = Other

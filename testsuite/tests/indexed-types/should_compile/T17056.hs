@@ -30,7 +30,7 @@ type WhyCastWith    (e :: IsInt b) = b
 --   WhyCastWith b (e :: IsInt b) = b
 
 type family   Apply (e :: IsInt b) :: Type
-type instance Apply (e :: IsInt b) = WhyCastWith e
+type instance Apply (e :: IsInt _) = WhyCastWith e
 
 -- axiom   Apply (b :: *) (e :: IsInt b) ~ WhyCastWith e
 

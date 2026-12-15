@@ -8,8 +8,8 @@ import Data.Int (Int)
 
 type family F a b where
   F a a = Int
-  F a Int = Int
-  F a b = b
+  F _ Int = Int
+  F _ b = b
 
 g :: a -> F a Int
 g _ = (5 :: Int)

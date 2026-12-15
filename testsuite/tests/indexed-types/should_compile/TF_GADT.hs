@@ -11,11 +11,11 @@ import Data.Int (Int)
 
 data family T a
 
-data instance T [a] where
+data instance T [_] where
   T1 :: a -> T [a]
 
 
-data instance T (Maybe a) where
+data instance T (Maybe _) where
   T3 :: Int -> T (Maybe Int)
   T4 :: a -> b -> T (Maybe (a,b))
 

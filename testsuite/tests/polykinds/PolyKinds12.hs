@@ -10,8 +10,8 @@ import Data.Char (Char)
 import Data.Int (Int)
 
 type family If1 (b::Bool) (t::k) (f::k) :: k
-type instance If1 True t f = t
-type instance If1 False t f = f
+type instance If1 True t _ = t
+type instance If1 False _ f = f
 
 data SBool b where
   STrue :: SBool True

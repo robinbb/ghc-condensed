@@ -80,7 +80,7 @@ type family ChildrenDefault (a :: Type) :: [Type] where
   ChildrenDefault Word32  = '[]
   ChildrenDefault Word64  = '[]
   ChildrenDefault T.Text  = '[]
-  ChildrenDefault (Param n _) = '[]
+  ChildrenDefault (Param _ _) = '[]
   ChildrenDefault a
    = Defined (Rep a)
     (NoGeneric a
@@ -109,7 +109,7 @@ type family NoChildren (ch :: Type) (a :: Type) :: Constraint where
                     
 
 type family Interesting' (ch :: Type) (a :: Type) (seen :: [Type]) (ts :: [Type]) :: Maybe [Type] where
-  Interesting' ch _ seen '[] = 'Just seen
+  Interesting' _ _ seen '[] = 'Just seen
   Interesting' ch a seen (t ': ts) =
     InterestingOr ch a (InterestingUnless ch a seen t (Elem t seen)) ts
 
@@ -118,8 +118,8 @@ type family Interesting' (ch :: Type) (a :: Type) (seen :: [Type]) (ts :: [Type]
 type family InterestingUnless
     (ch :: Type) (a :: Type) (seen :: [Type]) (t :: Type) (alreadySeen :: Bool) ::
     Maybe [Type] where
-  InterestingUnless ch a seen a _ = 'Nothing
-  InterestingUnless ch a seen t 'True = 'Just seen
+  InterestingUnless _ a _ a _ = 'Nothing
+  InterestingUnless _ _ seen _ 'True = 'Just seen
   InterestingUnless ch a seen t 'False
     = Defined_list (Children ch t) (NoChildren ch t)
       (Interesting' ch a (t ': seen) (Children ch t))
@@ -128,13 +128,13 @@ type family InterestingUnless
 type family InterestingOr
     (ch :: Type) (a :: Type) (seen' :: Maybe [Type]) (ts :: [Type]) ::
     Maybe [Type] where
-  InterestingOr ch a 'Nothing _ = 'Nothing
+  InterestingOr _ _ 'Nothing _ = 'Nothing
   InterestingOr ch a ('Just seen) ts = Interesting' ch a seen ts
 
 type family Elem a as where
   Elem a (a ': _) = 'True
   Elem a (_ ': as) = Elem a as
-  Elem a '[] = 'False
+  Elem _ '[] = 'False
 
 type family IsNothing a where
   IsNothing ('Just _) = 'False

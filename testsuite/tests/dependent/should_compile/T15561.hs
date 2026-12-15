@@ -18,5 +18,5 @@ type family UnwrapAnyWrapperLikeThing (a :: t) :: k
 data IndexWrapper a where
     Wrap :: Index a -> IndexWrapper a
 
-type instance UnwrapAnyWrapperLikeThing ('Wrap a :: IndexWrapper [b]) = a
+type instance UnwrapAnyWrapperLikeThing ('Wrap a :: IndexWrapper [_]) = a
 

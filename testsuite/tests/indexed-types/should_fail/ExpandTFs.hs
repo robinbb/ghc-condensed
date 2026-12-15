@@ -8,4 +8,4 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 -- where it is requested to expand (Foo Int) in the error message
 
 type family Foo a where Foo Int = String
-type family Bar a :: Maybe (Foo Int) where Bar a = '()
+type family Bar a :: Maybe (Foo Int) where Bar _ = '()

@@ -5,9 +5,9 @@ module Overlap12 where
 import Data.Bool (Bool(False, True))
 
 type family And (a :: Bool) (b :: Bool) :: Bool where
-  And False x = False
+  And False _ = False
   And True x = x
-  And x False = False
+  And _ False = False
   And x True = x
   And x x = x
 

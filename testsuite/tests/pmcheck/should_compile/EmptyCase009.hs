@@ -11,7 +11,7 @@ import Data.Kind (Type)
 
 data family DB a :: Type -> Type
 
-data instance DB Int a where
+data instance DB Int _ where
   MkDB1 :: DB Int ()
   MkDB2 :: DB Int Bool
 
@@ -27,7 +27,7 @@ f17 x = case x of {}
 f18 :: Bar (DB Int) -> ()
 f18 x = case x of {}
 
-data instance DB () a where
+data instance DB () _ where
   MkDB1_u :: DB () ()
   MkDB2_u :: DB () Int
 

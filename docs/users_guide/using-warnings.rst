@@ -15,7 +15,7 @@ collection, or use ``-Wno-⟨wflag⟩`` to turn it off. Use ``-Werror`` to make
 all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to make a specific
 warning into an error. Reverse this with ``-Wwarn`` to make all warnings
 non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Twenty-eight former warnings are plain errors in this compiler and have no
+Twenty-nine former warnings are plain errors in this compiler and have no
 flag: an unused import (see :ref:`unused imports <unused-imports>`), a dodgy
 import (see :ref:`dodgy imports <dodgy-imports>`), a dodgy export (see
 :ref:`dodgy exports <dodgy-exports>`), a duplicate export (see
@@ -48,13 +48,14 @@ used (see :ref:`unused record wildcards <unused-record-wildcards>`), a
 :ref:`misplaced pragmas <misplaced-pragmas>`), a literal outside the range
 of its type (see :ref:`overflowed literals <overflowed-literals>`), an empty
 enumeration (see :ref:`empty enumerations <empty-enumerations>`), a derived
-``Typeable`` instance (see :ref:`deriving Typeable <useless-typeable>`) and
-an identity conversion (see :ref:`identities <identities>`). A module that
-fails to compile still reports its warnings, beside the errors; GHC used to
-drop them. One warning keeps its flag but is an error unless told otherwise:
-:ghc-flag:`-Wunused-packages` is on and fatal by default,
-``-Wwarn=unused-packages`` (or a bare ``-Wwarn``) makes it a warning and
-``-Wno-unused-packages`` turns it off.
+``Typeable`` instance (see :ref:`deriving Typeable <useless-typeable>`), an
+identity conversion (see :ref:`identities <identities>`) and an unused type
+variable of a family instance (see :ref:`unused type patterns
+<unused-type-patterns>`). A module that fails to compile still reports its
+warnings, beside the errors; GHC used to drop them. One warning keeps its
+flag but is an error unless told otherwise: :ghc-flag:`-Wunused-packages` is
+on and fatal by default, ``-Wwarn=unused-packages`` (or a bare ``-Wwarn``)
+makes it a warning and ``-Wno-unused-packages`` turns it off.
 
 
 Warning groups
@@ -1447,6 +1448,21 @@ are exempt, since their purpose is to optimise such a conversion, and so is
 the code the compiler generates for a derived instance (a newtype-derived
 ``Integral`` calls ``toInteger`` at its representation type).
 
+.. _unused-type-patterns:
+
+.. index::
+   single: type patterns, unused
+
+A type variable bound by the patterns of a type family or data family
+instance and not used on the right-hand side is an error in this compiler,
+not a warning, and there is no flag for it: ``-Wunused-type-patterns`` and
+its forms no longer exist. ``type instance F x y = []`` reports ``x`` and
+``y``; a variable that occurs on the right-hand side, that occurs twice in
+the patterns, or that belongs to the enclosing class instance of an
+associated type is used; a name beginning with an underscore is never
+reported, so ``type instance F _x _y = []`` or ``type instance F _ _ = []``
+is the form.
+
 .. ghc-flag:: -Wtype-defaults
     :shortdesc: warn when defaulting happens
     :type: dynamic
@@ -1671,43 +1687,6 @@ A result of type ``()`` passes, and so does one whose type nothing
 constrains (that of a deferred out-of-scope variable, for instance). A
 statement that discards an action of the monad of its own block is the
 related error described under :ref:`wrong do bindings <wrong-do-bind>`.
-
-.. ghc-flag:: -Wunused-type-patterns
-    :shortdesc: warn about unused type variables which arise from patterns in
-        in type family and data family instances
-    :type: dynamic
-    :reverse: -Wno-unused-type-patterns
-    :category:
-
-    :since: 8.0
-
-    .. index::
-       single: unused type patterns, warning
-       single: type patterns, unused
-
-    Report all unused implicitly bound type variables which arise from
-    patterns in type family and data family instances. For instance: ::
-
-        type instance F x y = []
-
-    would report ``x`` and ``y`` as unused on the right hand side. The warning
-    is suppressed if the type variable name begins with an underscore, like
-    so: ::
-
-        type instance F _x _y = []
-
-    Explicitly quantified type variables may also be identified as unused.
-    For instance: ::
-
-        type instance forall x y. F x y = []
-
-    would still report ``x`` and ``y`` as unused on the right hand side
-
-    :ghc-flag:`-Wunused-type-patterns` is not implied by :ghc-flag:`-Wall`,
-    unlike the term-level check. The rationale for this decision is that
-    unlike term-level pattern names, type names are often chosen expressly for
-    documentation purposes, so using underscores in type names can make the
-    documentation harder to read.
 
 .. _unused-foralls:
 

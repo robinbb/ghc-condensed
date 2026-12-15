@@ -74,7 +74,7 @@ data Cons x xs = Cons x xs
 
 type family All l :: Type
 type instance All Nil = True
-type instance All (Cons False xs) = False
+type instance All (Cons False _) = False
 type instance All (Cons True xs) = All xs
 
 type family ListConcat xs ys :: Type
@@ -82,7 +82,7 @@ type instance ListConcat Nil ys = ys
 type instance ListConcat (Cons x xs) ys = Cons x (ListConcat xs ys)
 
 type family AppendIf b a as :: Type
-type instance AppendIf False a as = as
+type instance AppendIf False _ as = as
 type instance AppendIf True a as = Cons a as
 
 data Rotate
@@ -97,7 +97,7 @@ type instance Apply Flip   (Cube u f r b l d) = (Cube d l b r f u)
 -- orientations c = [ z | x <- [ c, flip c ], y <- [ x, twist x, twist (twist x) ], z <- [y, rot y, rot(rot y), rot(rot(rot(y))) ] ]
 
 type family Map f as :: Type
-type instance Map f Nil = Nil
+type instance Map _ Nil = Nil
 type instance Map f (Cons a as) = Cons (Apply f a) (Map f as)
 
 type family MapAppend f as :: Type
@@ -110,7 +110,7 @@ type family MapAppend3 f as :: Type
 type instance MapAppend3 f xs = ListConcat xs (MapAppend2 f (Map f xs))
 
 type family Iterate2 f as :: Type
-type instance Iterate2 f Nil = Nil
+type instance Iterate2 _ Nil = Nil
 type instance Iterate2 f (Cons a as) = ListConcat (Cons (Apply f a) (Cons a Nil)) (Iterate2 f as)
 
 type family Iterate3 f as :: Type
@@ -122,7 +122,7 @@ type instance Iterate3 f (Cons a as) =
              (Iterate3 f as)
 
 type family Iterate4 f as :: Type
-type instance Iterate4 f Nil = Nil
+type instance Iterate4 _ Nil = Nil
 type instance Iterate4 f (Cons a as) =
    ListConcat (Cons a
               (Cons (Apply f a)
@@ -143,19 +143,19 @@ type Cube4 = Cube B R G G W W
 type Cubes = Cons Cube1 (Cons Cube2 (Cons Cube3 (Cons Cube4 Nil)))
 
 type family Compatible c d :: Type
-type instance Compatible (Cube u1 f1 r1 b1 l1 d1) (Cube u2 f2 r2 b2 l2 d2) =
+type instance Compatible (Cube _ f1 r1 b1 l1 _) (Cube _ f2 r2 b2 l2 _) =
   All (Cons (NE f1 f2) (Cons (NE r1 r2) (Cons (NE b1 b2) (Cons (NE l1 l2) Nil))))
 
 type family Allowed c cs :: Type
-type instance Allowed c Nil = True
+type instance Allowed _ Nil = True
 type instance Allowed c (Cons s ss) = And (Compatible c s) (Allowed c ss)
 
 type family MatchingOrientations as sol :: Type
-type instance MatchingOrientations Nil sol = Nil
+type instance MatchingOrientations Nil _ = Nil
 type instance MatchingOrientations (Cons o os) sol = AppendIf (Allowed o sol) (Cons o sol) (MatchingOrientations os sol)
 
 type family AllowedCombinations os sols :: Type
-type instance AllowedCombinations os Nil = Nil
+type instance AllowedCombinations _ Nil = Nil
 type instance AllowedCombinations os (Cons sol sols) = ListConcat (MatchingOrientations os sol) (AllowedCombinations os sols)
 
 type family Solutions c :: Type

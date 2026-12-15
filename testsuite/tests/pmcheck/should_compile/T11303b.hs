@@ -10,7 +10,7 @@ import Prelude (Num((+)))
 
 data family Letter a
 
-data instance Letter a = A | B | C | D | E | F | G | H | I | J
+data instance Letter _ = A | B | C | D | E | F | G | H | I | J
 
 f :: [Letter a] -> Int
 f = foldl go 0

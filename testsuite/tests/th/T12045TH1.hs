@@ -16,6 +16,6 @@ $([d| type F :: k -> Type
 
 $([d| data family D (a :: k) |])
 
-$([d| data instance D @Type a = DBool |])
+$([d| data instance D @Type _ = DBool |])
 
-$([d| data instance D @(Type -> Type) b = DChar |])
+$([d| data instance D @(Type -> Type) _ = DChar |])

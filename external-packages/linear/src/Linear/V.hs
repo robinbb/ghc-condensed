@@ -430,8 +430,8 @@ instance Dim n => Representable (V n) where
   index (V xs) i = xs V.! i
   {-# INLINE index #-}
 
-type instance Index (V n a) = Int
-type instance IxValue (V n a) = a
+type instance Index (V _ _) = Int
+type instance IxValue (V _ a) = a
 
 instance Ixed (V n a) where
   ix i f v@(V as)
@@ -513,8 +513,8 @@ instance Dim n => Read1 (V n) where
     , P.length as == reflectDim (Proxy :: Proxy n)
     ]
 
-data instance U.Vector    (V n a) =  V_VN {-# UNPACK #-} !Int !(U.Vector    a)
-data instance U.MVector s (V n a) = MV_VN {-# UNPACK #-} !Int !(U.MVector s a)
+data instance U.Vector    (V _ a) =  V_VN {-# UNPACK #-} !Int !(U.Vector    a)
+data instance U.MVector s (V _ a) = MV_VN {-# UNPACK #-} !Int !(U.MVector s a)
 instance (Dim n, U.Unbox a) => U.Unbox (V n a)
 
 instance (Dim n, U.Unbox a) => M.MVector U.MVector (V n a) where

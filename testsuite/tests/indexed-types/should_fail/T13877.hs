@@ -12,7 +12,7 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Kind
 
 data family Sing (a :: k)
-data instance Sing (z :: [a]) where
+data instance Sing (_ :: [_]) where
   SNil  :: Sing '[]
   SCons :: Sing x -> Sing xs -> Sing (x:xs)
 

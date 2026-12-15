@@ -9,7 +9,7 @@ import A
 import C
 
 data Y
-type instance A (a, Y) = Bool
+type instance A (_, Y) = Bool
 
 y :: Proxy a -> Bool -> A (a, Y)
 y _ = id

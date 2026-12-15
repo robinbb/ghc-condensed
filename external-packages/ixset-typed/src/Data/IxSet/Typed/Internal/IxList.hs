@@ -79,7 +79,7 @@ infixr 5 !:::
 --
 type All :: (Type -> Constraint) -> [Type] -> Constraint
 type family All c xs :: Constraint where
-  All c '[]       = ()
+  All _ '[]       = ()
   All c (x ': xs) = (c x, All c xs)
 
 -- | Associate indices with a given type. The constraint

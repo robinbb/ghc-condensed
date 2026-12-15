@@ -38,7 +38,7 @@ import Language.Haskell.Syntax.BooleanFormula
 -- Boolean formula type and smart constructors
 ----------------------------------------------------------------------
 
-type instance Anno (BooleanFormula (GhcPass p)) = SrcSpanAnnA
+type instance Anno (BooleanFormula (GhcPass _)) = SrcSpanAnnA
 
 type instance XBFVar           (GhcPass _) = NoExtField
 type instance XBFAnd           (GhcPass _) = NoExtField

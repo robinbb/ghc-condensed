@@ -170,18 +170,18 @@ type family TraverseProd (c :: G -> G -> G) (a :: (G, Nat)) (r :: G) :: (G, Nat)
 -- Utilities
 
 type family Fst (p :: (a, b)) :: a where
-  Fst '(a, b) = a
+  Fst '(a, _) = a
 
 type family Size f :: Nat where
   Size (l :*: r)
     = Size l + Size r
   Size (l :+: r)
     = Min (Size l) (Size r)
-  Size (D1 meta f)
+  Size (D1 _ f)
     = Size f
-  Size (C1 meta f)
+  Size (C1 _ f)
     = Size f
-  Size f
+  Size _
     = 1
 
 type x <? y = Not (y <=? x)

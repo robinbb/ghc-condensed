@@ -11,7 +11,7 @@ class A (m :: Type -> Type)
 class B (m :: Type -> Type)
 
 type family F cs (m :: Type -> Type) :: Constraint where
-  F '[]      m = ()
+  F '[]      _ = ()
   F (c : cs) m = (c m, F cs m)
 
 test :: F [Monad, A, B] m => m ()

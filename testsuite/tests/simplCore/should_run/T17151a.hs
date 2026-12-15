@@ -126,7 +126,7 @@ instance Index ix => Load D ix e where
 
 data P = P deriving Show
 
-data instance Array P ix e = PArray ix ByteArray
+data instance Array P ix _ = PArray ix ByteArray
 
 instance (Prim e, Index ix) => Construct P ix e where
   makeArray _ sz f = computeS (makeArray D sz f)

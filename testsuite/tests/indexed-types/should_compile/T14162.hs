@@ -12,7 +12,7 @@ data SubList (a :: Maybe w) :: Type where
 
 data family Sing (a :: k)
 
-data instance Sing (x :: SubList ys) where
+data instance Sing (_ :: SubList _) where
   SSubNil :: Sing SubNil
 
 {-

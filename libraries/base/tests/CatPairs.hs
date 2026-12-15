@@ -12,8 +12,8 @@ import Control.Category
 
 type family Fst (xy :: (Type, Type)) :: Type
 type family Snd (xy :: (Type, Type)) :: Type
-type instance Fst '(x,y) = x
-type instance Snd '(x,y) = y
+type instance Fst '(x,_) = x
+type instance Snd '(_,y) = y
 
 -- Ceci n'est pas une pipe
 data Pipe i o u m r = Pipe { runPipe :: Either i u -> m (Either o r) }

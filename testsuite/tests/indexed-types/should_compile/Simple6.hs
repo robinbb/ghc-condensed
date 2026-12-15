@@ -10,7 +10,7 @@ import Data.IORef
 import Data.Kind (Type)
 
 data family T a
-data instance T a = T
+data instance T _ = T
 
 foo :: T Int -> T Char
 foo T = T

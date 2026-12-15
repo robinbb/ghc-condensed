@@ -5,4 +5,4 @@ type family Knd (h :: k) :: Type
 type family Foo (h :: k) (d :: Knd h) :: Type
 data X
 type instance Knd X = Type
-type instance Foo X (d :: Type) = X
+type instance Foo X (_ :: Type) = X

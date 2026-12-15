@@ -41,7 +41,7 @@ type instance Apply IdentitySym0 x = 'Identity x
 
 type Aux :: Rep1 Identity a -> Rep1 Identity a -> Identity a
 type family Aux x y where
-  Aux x ('Par1 wombat) = Apply IdentitySym0 wombat
+  Aux _ ('Par1 wombat) = Apply IdentitySym0 wombat
 
 type instance Rep1 Identity = Par1
 type instance To1 @Identity y = Aux y y

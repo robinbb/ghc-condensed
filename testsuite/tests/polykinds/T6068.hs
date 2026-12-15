@@ -13,7 +13,7 @@ data Maybe :: Type -> Type where
 
 data family Sing (a :: k)
 
-data instance Sing (a :: Maybe k) where
+data instance Sing (_ :: Maybe _) where
   SNothing :: Sing Nothing
 
 data KProxy (a :: Type) = KProxy

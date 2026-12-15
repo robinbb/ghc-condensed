@@ -19,8 +19,8 @@ import Data.Kind (Type)
 import System.IO
 
 type family Poly (a :: k) :: Type
-type instance Poly (x :: Bool) = Int
-type instance Poly (x :: Maybe k) = Double
+type instance Poly (_ :: Bool) = Int
+type instance Poly (_ :: Maybe _) = Double
 
 type family Silly :: k -> Type
 type instance Silly = (Proxy :: Type -> Type)

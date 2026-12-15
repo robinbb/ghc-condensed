@@ -21,6 +21,6 @@ data T a = A
 pattern P{x} = x
 
 data family F a
-data instance F a where
+data instance F _ where
   F1 :: { f1 :: Int } -> F Int
   F2 :: { f2 :: Int } -> F Char

@@ -45,7 +45,7 @@ $( let fixKs :: String -> String -- need to remove TH renaming index from k vari
                      SNothing :: SMaybe s 'Nothing
                      SJust :: s a -> SMaybe s ('Just a)
 
-                   type instance Map f '[] = '[]
+                   type instance Map _ '[] = '[]
                    type instance Map f (h ': t) = ((f h) ': (Map f t))
                    |]
       reportWarning (fixKs (pprint decls))

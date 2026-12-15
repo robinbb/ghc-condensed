@@ -7,10 +7,10 @@ bkpfail42.bkp:12:9: error: [GHC-15843]
       and its hsig file.
       Main module: type F :: forall {k}. k -> Type
                    type family F a where
-                     forall k (a :: k). F a = Int
+                     forall k (_1 :: k). F _1 = Int
         Hsig file: type F :: forall {k}. k -> Type
                    type family F a where
-                     forall k (a :: k). F a = Bool
+                     forall k (_1 :: k). F _1 = Bool
       Type family equations do not match:
         The second equations do not match.
           The equation right-hand sides don't match.

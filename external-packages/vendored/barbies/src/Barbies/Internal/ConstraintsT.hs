@@ -281,7 +281,7 @@ gtaddDictsDefault
 type P = Param
 
 -- Break recursive case
-type instance GAll 1 c (Self (t' (P 1 X) Y) (t X Y)) = ()
+type instance GAll 1 _ (Self (_ (P 1 X) Y) (_ X Y)) = ()
 
 instance
   ( ConstraintsT t
@@ -297,7 +297,7 @@ instance
   {-# INLINE gaddDicts #-}
 
 
-type instance GAll 1 c (Other (t' (P 1 X) Y) (t X Y)) = AllT c t
+type instance GAll 1 c (Other (_ (P 1 X) Y) (t X Y)) = AllT c t
 
 instance
   ( ConstraintsT t
@@ -337,16 +337,16 @@ type family TagSelf1' (b :: kf -> kg -> Type) (repbf :: Type -> Type) :: Type ->
     = TagSelf1' b l :*: TagSelf1' b r
 
   TagSelf1' (b :: kf -> kg -> Type)
-            (Rec ((b'  :: kf -> kg -> Type) fl fr)
+            (Rec ((b'  :: kf -> kg -> Type) fl _)
                  ((b'' :: kf -> kg -> Type) gl gr)
             )
     = (SelfOrOther b b') (b' fl gr) (b'' gl gr)
 
-  TagSelf1' b (Rec x y)
+  TagSelf1' _ (Rec x y)
     = Rec x y
 
-  TagSelf1' b U1
+  TagSelf1' _ U1
     = U1
 
-  TagSelf1' b V1
+  TagSelf1' _ V1
     = V1

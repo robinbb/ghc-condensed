@@ -23,4 +23,4 @@ instance C Type where
 
 class Z a where
   type ZT a
-  type ZT a = Proxy (Nothing :: Maybe x)
+  type ZT _ = Proxy (Nothing :: Maybe x)

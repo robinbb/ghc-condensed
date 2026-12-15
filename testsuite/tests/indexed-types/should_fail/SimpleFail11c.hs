@@ -10,7 +10,7 @@ import Data.Kind (Type)
 
 data family C9 a b :: Type
 data instance C9 Int Int = C9IntInt
-data instance C9 [a] Int = C9ListInt
+data instance C9 [_] Int = C9ListInt
 -- must fail: conflicting
 data instance C9 [Int] Int = C9ListInt2
 

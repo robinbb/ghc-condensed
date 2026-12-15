@@ -7,6 +7,6 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 data Foo = Bar
 
 data family Fam a
-data instance Fam a where
+data instance Fam _ where
   MkFam :: Foo
   

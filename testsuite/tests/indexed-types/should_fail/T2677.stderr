@@ -1,5 +1,5 @@
-
 T2677.hs:8:15: error: [GHC-34447]
     Conflicting family instance declarations:
-      A a = Bool -- Defined at T2677.hs:8:15
+      A _ = Bool -- Defined at T2677.hs:8:15
       A Int = Char -- Defined at T2677.hs:9:15
+

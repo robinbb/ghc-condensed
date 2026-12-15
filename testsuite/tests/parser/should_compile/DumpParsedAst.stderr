@@ -477,19 +477,17 @@
                     []
                     (EpaComments
                      []))
-                   (HsTyVar
-                    (EpTok
-                     (EpaSpan { <no location info> }))
-                    (NotPromoted)
-                    (L
-                     (EpAnn
-                      (EpaSpan { DumpParsedAst.hs:12:11 })
-                      (NameAnnTrailing
-                       [])
-                      (EpaComments
-                       []))
-                     (Unqual
-                      {OccName: a}))))
+                   (HsWildCardTy
+                    (HoleVar
+                     (L
+                      (EpAnn
+                       (EpaSpan { DumpParsedAst.hs:12:11 })
+                       (NameAnnTrailing
+                        [])
+                       (EpaComments
+                        []))
+                      (Unqual
+                       {OccName: _})))))
                   (L
                    (EpAnn
                     (EpaSpan { DumpParsedAst.hs:12:13 })
@@ -1778,19 +1776,17 @@
                 []
                 (EpaComments
                  []))
-               (HsTyVar
-                (EpTok
-                 (EpaSpan { <no location info> }))
-                (NotPromoted)
-                (L
-                 (EpAnn
-                  (EpaSpan { DumpParsedAst.hs:23:23 })
-                  (NameAnnTrailing
-                   [])
-                  (EpaComments
-                   []))
-                 (Unqual
-                  {OccName: a}))))
+               (HsWildCardTy
+                (HoleVar
+                 (L
+                  (EpAnn
+                   (EpaSpan { DumpParsedAst.hs:23:23 })
+                   (NameAnnTrailing
+                    [])
+                   (EpaComments
+                    []))
+                  (Unqual
+                   {OccName: _})))))
               (L
                (EpAnn
                 (EpaSpan { DumpParsedAst.hs:23:28-36 })

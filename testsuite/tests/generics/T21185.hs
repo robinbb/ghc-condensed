@@ -16,7 +16,7 @@ data D (b :: Type) where
   deriving Generic1
 
 data family DF (a :: Type)
-data instance DF (b :: Type) where
+data instance DF (_ :: Type) where
   MkDF :: c -> FakeOut c -> DF c
   deriving Generic1
 

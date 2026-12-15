@@ -48,7 +48,7 @@ data instance Bat X
 data instance Bat Y = BatY Y -- ^ Doc for: BatY Y
 
 -- | Doc for: data instance Bat Z
-data instance Bat (z :: Z) where
+data instance Bat (_ :: Z) where
   BatZ1 :: Z -> Bat ZA
   BatZ2 :: { batx :: X, baty :: Y } -> Bat ZB
 
@@ -76,11 +76,11 @@ instance Assoc Y where
 -- | Doc for: type family Bar b
 type family Bar b where
   Bar X = X
-  Bar y = Y
+  Bar _ = Y
 
 type family (<>) (a :: k) (b :: k) :: k
 
-type instance X <> a = X
+type instance X <> _ = X
 type instance Y <> a = a
 
 type instance XXX <> XX = 'X

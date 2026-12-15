@@ -14,4 +14,4 @@ f1 = Nothing
 
 type family
   F2 :: forall (a :: Type). Maybe a where
-  F2 @a = 'Nothing
+  F2 @_ = 'Nothing

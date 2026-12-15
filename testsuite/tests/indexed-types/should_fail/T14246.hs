@@ -19,10 +19,10 @@ data L
 
 type KLN :: k -> Nat
 type family KLN n where
-    KLN (f :: v -> k) = S (KLN (forall t. f t))
-    KLN (f :: Type) = Z
+    KLN (f :: _ -> _) = S (KLN (forall t. f t))
+    KLN (_ :: Type) = Z
 
 type Reveal :: forall k. forall (n :: k) -> Vect (KLN n) L -> Type
 type family Reveal n l where
-    Reveal (f :: v -> k) (Cons (Label (t :: v)) l) = Reveal (f t) l
+    Reveal (f :: v -> _) (Cons (Label (t :: v)) l) = Reveal (f t) l
     Reveal (a :: Type) Nil = a

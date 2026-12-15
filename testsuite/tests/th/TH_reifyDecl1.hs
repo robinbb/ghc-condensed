@@ -68,8 +68,8 @@ data family DF2 a
 data instance DF2 Bool = DBool
 
 data family DF3 (a :: k)
-data instance DF3 @K.Type a = DF3Bool
-data instance DF3 @(K.Type -> K.Type) b = DF3Char
+data instance DF3 @K.Type _a = DF3Bool
+data instance DF3 @(K.Type -> K.Type) _b = DF3Char
 
 $(return [])
 

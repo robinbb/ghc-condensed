@@ -10,4 +10,4 @@ data family F1 (k :: Type) :: k
 
 type F3 :: forall (a :: Type) -> Type -> a
 type family F3 a where
-  F3 a = F1
+  F3 _ = F1

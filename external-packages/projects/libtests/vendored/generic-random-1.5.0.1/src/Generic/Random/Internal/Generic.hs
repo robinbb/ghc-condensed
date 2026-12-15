@@ -212,7 +212,7 @@ type family First a :: Symbol where
 
 type family First' w where
   First' (Weights a) = First (Weights_ (Rep a))
-  First' (a, Int, r) = First a
+  First' (a, Int, _) = First a
 
 type family Prec' w where
   Prec' (Weights a) = Prec (Weights_ (Rep a)) ()
@@ -359,10 +359,10 @@ type family SizingOf opts :: Sizing
 type instance SizingOf (Options _c s _g) = s
 
 type family SetSized (o :: Type) :: Type
-type instance SetSized (Options c s g) = Options c 'Sized g
+type instance SetSized (Options c _ g) = Options c 'Sized g
 
 type family SetUnsized (o :: Type) :: Type
-type instance SetUnsized (Options c s g) = Options c 'Unsized g
+type instance SetUnsized (Options c _ g) = Options c 'Unsized g
 
 setSized :: Options c s g -> Options c 'Sized g
 setSized = coerce
@@ -720,7 +720,7 @@ instance {-# INCOHERENT #-} (a ~ a')
 
 -- | Get the name contained in a 'Meta' tag.
 type family Name (d :: Meta) :: Maybe Symbol
-type instance Name ('MetaSel mn su ss ds) = mn
+type instance Name ('MetaSel mn _ _ _) = mn
 type instance Name ('MetaCons n _f _s) = 'Just n
 
 -- COHERENT
@@ -733,11 +733,11 @@ instance FindGen ('MatchCoh (Matches (ASelOf s) g a)) s g gs a
 
 type family Matches (s :: ASel) (g :: Type) (a :: Type) :: Bool where
   Matches _sel (Gen b) a = b == a
-  Matches _sel (Gen1_ f) (f a) = 'True
-  Matches _sel (Gen1_ f) a = 'False
-  Matches _sel (Gen1 f) (f a) = 'True
-  Matches _sel (Gen1 f) a = 'False
-  Matches '(_c, i,  s) (FieldGen s1 b) a = s == 'Just s1 && b == a
+  Matches _sel (Gen1_ f) (f _) = 'True
+  Matches _sel (Gen1_ _) _ = 'False
+  Matches _sel (Gen1 f) (f _) = 'True
+  Matches _sel (Gen1 _) _ = 'False
+  Matches '(_c, _,  s) (FieldGen s1 b) a = s == 'Just s1 && b == a
   Matches '( c, i, _s) (ConstrGen c1 j b) a = c == 'Just c1 && i == j && b == a
 
 -- If there is no match, skip and shift.

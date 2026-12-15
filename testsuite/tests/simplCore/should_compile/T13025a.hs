@@ -16,8 +16,8 @@ data Field :: (k,Type) -> Type where
   Field :: a -> Field '(s,a)
 
 type family Index r rs :: Nat where
-  Index r (r ': rs) = 'Z
-  Index r (s ': rs) = 'S (Index r rs)
+  Index r (r ': _) = 'Z
+  Index r (_ ': rs) = 'S (Index r rs)
 
 data Rec (rs :: [ (k,Type) ]) where
   Nil :: Rec '[]

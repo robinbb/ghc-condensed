@@ -47,7 +47,7 @@ $( return
        (Just $ InjectivityAnn (mkName "r") [mkName "a"]))
    , TySynInstD
        (TySynEqn Nothing (AppT (AppT (ConT (mkName "J")) (ConT (mkName "Int")))
-                       (VarT (mkName "b")))
+                       (VarT (mkName "_b")))
                  (ConT (mkName "Char")))
    ] )
 

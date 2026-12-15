@@ -432,8 +432,8 @@ tcOverLitVal = convertOverLitVal
 -- -----------------------------------------------------------------------------
 -- FractionalLit
 
-type instance XFractionalLit  (GhcPass p) = SourceText
-type instance XXFractionalLit (GhcPass p) = DataConCantHappen
+type instance XFractionalLit  (GhcPass _) = SourceText
+type instance XXFractionalLit (GhcPass _) = DataConCantHappen
 
 -- Comparison operations are needed when grouping literals
 -- for compiling pattern-matching (module GHC.HsToCore.Match.Literal)
@@ -599,8 +599,8 @@ tcFractionalLit = convertFractionalLit
 -- -----------------------------------------------------------------------------
 -- IntegralLit
 
-type instance XIntegralLit  (GhcPass p) = SourceText
-type instance XXIntegralLit (GhcPass p) = DataConCantHappen
+type instance XIntegralLit  (GhcPass _) = SourceText
+type instance XXIntegralLit (GhcPass _) = DataConCantHappen
 
 instance Eq (IntegralLit (GhcPass p)) where
   (==) x y = il_value x == il_value y
@@ -655,8 +655,8 @@ tcIntegralLit = convertIntegralLit
 -- -----------------------------------------------------------------------------
 -- StringLit
 
-type instance XStringLit  (GhcPass p) = SourceText
-type instance XXStringLit (GhcPass p) = DataConCantHappen
+type instance XStringLit  (GhcPass _) = SourceText
+type instance XXStringLit (GhcPass _) = DataConCantHappen
 
 instance Eq (StringLiteral (GhcPass p)) where
   (StringLiteral _ a) == (StringLiteral _ b) = a == b

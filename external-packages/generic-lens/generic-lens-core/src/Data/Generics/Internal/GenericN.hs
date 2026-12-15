@@ -29,7 +29,7 @@ import Data.Coerce
 
 data family Param :: Nat -> j -> k
 
-newtype instance Param n (a :: Type)
+newtype instance Param _ (a :: Type)
   = StarParam { getStarParam :: a}
 
 type Indexed :: k -> Nat -> k

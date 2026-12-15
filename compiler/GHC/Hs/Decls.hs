@@ -814,7 +814,7 @@ type instance XStandaloneKindSig GhcPs = (EpToken "type", TokDcolon)
 type instance XStandaloneKindSig GhcRn = NoExtField
 type instance XStandaloneKindSig GhcTc = NoExtField
 
-type instance XXStandaloneKindSig (GhcPass p) = DataConCantHappen
+type instance XXStandaloneKindSig (GhcPass _) = DataConCantHappen
 
 standaloneKindSigName :: StandaloneKindSig (GhcPass p) -> IdP (GhcPass p)
 standaloneKindSigName (StandaloneKindSig _ lname _) = unLoc lname
@@ -1003,8 +1003,8 @@ ppr_con_names = pprWithCommas (pprPrefixOcc . unLoc)
 ************************************************************************
 -}
 
-type instance XCFamEqn    (GhcPass _) r = ([EpToken "("], [EpToken ")"], EpToken "=")
-type instance XXFamEqn    (GhcPass _) r = DataConCantHappen
+type instance XCFamEqn    (GhcPass _) _ = ([EpToken "("], [EpToken ")"], EpToken "=")
+type instance XXFamEqn    (GhcPass _) _ = DataConCantHappen
 
 ----------------- Class instances -------------
 
@@ -1587,38 +1587,38 @@ roleAnnotDeclName (RoleAnnotDecl _ (L _ name) _) = name
 -}
 
 type instance Anno (HsDecl (GhcPass _)) = SrcSpanAnnA
-type instance Anno (SpliceDecl (GhcPass p)) = SrcSpanAnnA
-type instance Anno (TyClDecl (GhcPass p)) = SrcSpanAnnA
-type instance Anno (FunDep (GhcPass p)) = SrcSpanAnnA
-type instance Anno (FamilyResultSig (GhcPass p)) = EpAnnCO
-type instance Anno (FamilyDecl (GhcPass p)) = SrcSpanAnnA
-type instance Anno (InjectivityAnn (GhcPass p)) = EpAnnCO
-type instance Anno (CType (GhcPass p)) = SrcSpanAnnA
-type instance Anno (HsDerivingClause (GhcPass p)) = EpAnnCO
+type instance Anno (SpliceDecl (GhcPass _)) = SrcSpanAnnA
+type instance Anno (TyClDecl (GhcPass _)) = SrcSpanAnnA
+type instance Anno (FunDep (GhcPass _)) = SrcSpanAnnA
+type instance Anno (FamilyResultSig (GhcPass _)) = EpAnnCO
+type instance Anno (FamilyDecl (GhcPass _)) = SrcSpanAnnA
+type instance Anno (InjectivityAnn (GhcPass _)) = EpAnnCO
+type instance Anno (CType (GhcPass _)) = SrcSpanAnnA
+type instance Anno (HsDerivingClause (GhcPass _)) = EpAnnCO
 type instance Anno (DerivClauseTys (GhcPass _)) = SrcSpanAnnA
-type instance Anno (StandaloneKindSig (GhcPass p)) = SrcSpanAnnA
-type instance Anno (ConDecl (GhcPass p)) = SrcSpanAnnA
+type instance Anno (StandaloneKindSig (GhcPass _)) = SrcSpanAnnA
+type instance Anno (ConDecl (GhcPass _)) = SrcSpanAnnA
 type instance Anno Bool = EpAnnCO
 type instance Anno [LocatedA (HsConDeclRecField (GhcPass _))] = SrcSpanAnnA
 type instance Anno (FamEqn p (LocatedA (HsType p))) = SrcSpanAnnA
-type instance Anno (TyFamInstDecl (GhcPass p)) = SrcSpanAnnA
-type instance Anno (DataFamInstDecl (GhcPass p)) = SrcSpanAnnA
-type instance Anno (FamEqn (GhcPass p) _) = SrcSpanAnnA
-type instance Anno (ClsInstDecl (GhcPass p)) = SrcSpanAnnA
-type instance Anno (InstDecl (GhcPass p)) = SrcSpanAnnA
-type instance Anno (DocDecl (GhcPass p)) = SrcSpanAnnA
-type instance Anno (DerivDecl (GhcPass p)) = SrcSpanAnnA
-type instance Anno (OverlapMode (GhcPass p)) = SrcSpanAnnA
-type instance Anno (DerivStrategy (GhcPass p)) = EpAnnCO
-type instance Anno (DefaultDecl (GhcPass p)) = SrcSpanAnnA
-type instance Anno (ForeignDecl (GhcPass p)) = SrcSpanAnnA
-type instance Anno (RuleDecls (GhcPass p)) = SrcSpanAnnA
-type instance Anno (RuleDecl (GhcPass p)) = SrcSpanAnnA
+type instance Anno (TyFamInstDecl (GhcPass _)) = SrcSpanAnnA
+type instance Anno (DataFamInstDecl (GhcPass _)) = SrcSpanAnnA
+type instance Anno (FamEqn (GhcPass _) _) = SrcSpanAnnA
+type instance Anno (ClsInstDecl (GhcPass _)) = SrcSpanAnnA
+type instance Anno (InstDecl (GhcPass _)) = SrcSpanAnnA
+type instance Anno (DocDecl (GhcPass _)) = SrcSpanAnnA
+type instance Anno (DerivDecl (GhcPass _)) = SrcSpanAnnA
+type instance Anno (OverlapMode (GhcPass _)) = SrcSpanAnnA
+type instance Anno (DerivStrategy (GhcPass _)) = EpAnnCO
+type instance Anno (DefaultDecl (GhcPass _)) = SrcSpanAnnA
+type instance Anno (ForeignDecl (GhcPass _)) = SrcSpanAnnA
+type instance Anno (RuleDecls (GhcPass _)) = SrcSpanAnnA
+type instance Anno (RuleDecl (GhcPass _)) = SrcSpanAnnA
 type instance Anno (SourceText, RuleName) = EpAnnCO
-type instance Anno (WarnDecls (GhcPass p)) = SrcSpanAnnA
-type instance Anno (WarnDecl (GhcPass p)) = SrcSpanAnnA
-type instance Anno (AnnDecl (GhcPass p)) = SrcSpanAnnA
-type instance Anno (RoleAnnotDecl (GhcPass p)) = SrcSpanAnnA
+type instance Anno (WarnDecls (GhcPass _)) = SrcSpanAnnA
+type instance Anno (WarnDecl (GhcPass _)) = SrcSpanAnnA
+type instance Anno (AnnDecl (GhcPass _)) = SrcSpanAnnA
+type instance Anno (RoleAnnotDecl (GhcPass _)) = SrcSpanAnnA
 type instance Anno (Maybe Role) = EpAnnCO
 type instance Anno CCallConv   = SrcSpanAnnA
 type instance Anno Safety      = SrcSpanAnnA

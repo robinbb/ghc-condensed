@@ -11,7 +11,7 @@ import Data.String (String)
 import Prelude (Num((*)), even)
 
 data family T a
-data instance T a where
+data instance T _ where
   Typed :: forall a -> a -> T a
 
 t1 = Typed Int 42

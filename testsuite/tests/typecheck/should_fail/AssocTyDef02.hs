@@ -6,6 +6,6 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 class Cls a where
     type Typ a
-    type Typ [b] = Int
+    type Typ [_] = Int
       -- Default is not parametric in type class params
 

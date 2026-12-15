@@ -15,8 +15,8 @@ import Data.Kind (Type)
 
 type F :: k -> Type
 type family F a where
-    F (a :: Type -> Type) = Int
-    F (a :: k) = Char
+    F (_ :: Type -> Type) = Int
+    F (_ :: _) = Char
 
 $(do info <- reify ''F
      runIO $ putStrLn $ pprint info

@@ -128,7 +128,7 @@ data family   IntFunDFam a b
 data instance IntFunDFam a b = IntFunDFam (IntFun a b)
 
 data family   TyFamily18 x y z
-data instance TyFamily18 a b c = TyFamily18 c (TyFamily18 a a c)
+data instance TyFamily18 a _ c = TyFamily18 c (TyFamily18 a a c)
 
 data family   TyFamily19 x y
 data instance TyFamily19 a b

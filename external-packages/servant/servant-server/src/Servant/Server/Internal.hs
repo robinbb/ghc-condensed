@@ -1055,7 +1055,7 @@ instance TypeError (PartialApplication
 --
 instance TypeError (HasServerArrowTypeError a b) => HasServer (a -> b) context
   where
-    type ServerT (a -> b) m = TypeError (HasServerArrowTypeError a b)
+    type ServerT (a -> b) _ = TypeError (HasServerArrowTypeError a b)
     route _ _ _ = error "servant-server panic: impossible happened in HasServer (a -> b)"
     hoistServerWithContext _ _ _ = id
 

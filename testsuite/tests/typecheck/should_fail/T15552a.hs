@@ -14,7 +14,7 @@ data EntryOfVal (v :: Type) (kvs :: [Type]) where
                 Elem (k, v) kvs -> EntryOfVal v kvs
 
 type family EntryOfValKey (eov :: EntryOfVal v kvs) :: Type where
-  EntryOfValKey ('EntryOfVal (_ :: Elem (k, v) kvs)) = k
+  EntryOfValKey ('EntryOfVal (_ :: Elem (k, _) _)) = k
 
 type family GetEntryOfVal (eov :: EntryOfVal v kvs)
             :: Elem (EntryOfValKey eov, v) kvs

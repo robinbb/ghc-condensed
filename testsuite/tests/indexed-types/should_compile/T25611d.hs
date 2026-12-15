@@ -12,7 +12,7 @@ data family T :: forall k. (k->v) -> k -> v
 -- ensure the kind specialization is correctly handled in the GADT-style data instance
 -- see Note [Kind inference for data family instances]
 -- p will specialize differently in the two constructors
-data instance T p q where
+data instance T _ _ where
       MkkT :: forall r. r Int -> T r Int
       MkkV :: forall l. l Int# -> T l Int#
 

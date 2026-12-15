@@ -10,13 +10,13 @@ data Peano = Zero | Succ Peano
 
 type Length :: [k] -> Peano
 type family Length (as :: [k]) :: Peano where
-  Length (a : as) = Succ (Length as)
+  Length (_ : as) = Succ (Length as)
   Length '[]      = Zero
 
 data family Nat :: k -> k -> Type
 -- Ensure that the `k` in the type pattern and `k` in the kind signature have
 -- the same binding site.
-newtype instance Nat (a :: k -> Type) :: (k -> Type) -> Type where
+newtype instance Nat (_ :: k -> Type) :: (k -> Type) -> Type where
   Nat :: (forall xx. f xx -> g xx) -> Nat f g
 
 data T f (a :: k) = MkT (f a)

@@ -490,7 +490,7 @@ class GenericYamlOptions a where
   -- | How a tagged constructor goes in a mapping, 'TaggedObject' by default.
   type SumEncoding a :: SumEncodingKind
 
-  type SumEncoding a = TaggedObject
+  type SumEncoding _ = TaggedObject
 
   -- | The options of the type, 'defaultYamlOptions' by default.
   yamlOptions :: YamlOptions
@@ -684,28 +684,28 @@ data Shape
 -- that mixes named fields with a field without a name, are type errors.
 type family GShape (e :: SumEncodingKind) (f :: Type -> Type) :: Shape where
   GShape e (f :+: g) = CombineShapes (GShape e f) (GShape e g)
-  GShape TaggedFlat (C1 (MetaCons name fixity True) f) =
+  GShape TaggedFlat (C1 (MetaCons name _ True) _) =
     TypeError
       ( Text "TaggedFlat needs constructors with one field without a name, but the constructor "
           :<>: Text name
           :<>: Text " has named fields."
           :$$: FlatFieldsFix
       )
-  GShape e (C1 (MetaCons name fixity True) f) = NamedFields name
-  GShape e (C1 (MetaCons name fixity False) U1) = NoFields
-  GShape e (C1 (MetaCons name fixity False) (S1 m f)) = UnnamedField name
-  GShape e (C1 (MetaCons name fixity False) (f :*: g)) =
+  GShape _ (C1 (MetaCons name _ True) _) = NamedFields name
+  GShape _ (C1 (MetaCons _ _ False) U1) = NoFields
+  GShape _ (C1 (MetaCons name _ False) (S1 _ _)) = UnnamedField name
+  GShape e (C1 (MetaCons name _ False) (_ :*: _)) =
     TypeError
       ( Text "The constructor "
           :<>: Text name
           :<>: Text " has several fields without names."
           :$$: SeveralFieldsFix e
       )
-  GShape e V1 = TypeError NoConstructors
+  GShape _ V1 = TypeError NoConstructors
 
 type family SeveralFieldsFix (e :: SumEncodingKind) :: ErrorMessage where
   SeveralFieldsFix TaggedFlat = FlatFieldsFix
-  SeveralFieldsFix e = Text "Give the fields names."
+  SeveralFieldsFix _ = Text "Give the fields names."
 
 type FlatFieldsFix =
   Text "Put the fields in a record type, and make it the one field of the constructor."

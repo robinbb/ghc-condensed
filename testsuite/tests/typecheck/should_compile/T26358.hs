@@ -31,7 +31,7 @@ TF1 is similar.
 
 type TF1 :: Type -> Type -> Type -> Type
 type family TF1 a b c where
-  TF1 Bool Char a = Word
+  TF1 Bool Char _ = Word
   TF1 a    b    c = (a,b,c)
 
 type F :: Type -> Type

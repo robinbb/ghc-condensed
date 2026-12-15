@@ -19,7 +19,7 @@ runInstrImpl m MAP = C m
 
 type MapOpRes :: T -> T -> T
 type family MapOpRes c :: T -> T
-type instance MapOpRes ('TOption x) = 'TOption
+type instance MapOpRes ('TOption _) = 'TOption
 
 mm :: Value (TOption TUnit)
 mm = VOption

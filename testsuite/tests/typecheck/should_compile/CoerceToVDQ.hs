@@ -17,7 +17,7 @@ type family S where
 
 type ArgKind :: Type -> Type
 type family ArgKind a where
-  ArgKind (_ (arg :: k)) = k
+  ArgKind (_ (_ :: k)) = k
 
 type S0Inhabitant :: S0
 data family S0Inhabitant a b

@@ -272,8 +272,8 @@ natValCountOf n = CountOf $ Prelude.fromIntegral (natVal n)
 natValOffset :: forall n ty proxy . (KnownNat n, NatWithinBound (Offset ty) n) => proxy n -> Offset ty
 natValOffset n = Offset $ Prelude.fromIntegral (natVal n)
 
-type instance NatNumMaxBound (CountOf x) = NatNumMaxBound Int
-type instance NatNumMaxBound (Offset x) = NatNumMaxBound Int
+type instance NatNumMaxBound (CountOf _) = NatNumMaxBound Int
+type instance NatNumMaxBound (Offset _) = NatNumMaxBound Int
 
 type Countable ty n = NatWithinBound (CountOf ty) n
 type Offsetable ty n = NatWithinBound (Offset ty) n

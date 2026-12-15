@@ -1,8 +1,8 @@
 T23778.hs:9:22: error: [GHC-54180]
-    Unused quantified type variable ‘d’
+    Unused quantified type variable ‘_d’
     In the data type declaration for ‘D’
 
-T23778.hs:9:26: error: [GHC-54180]
-    Unused quantified type variable ‘v’
+T23778.hs:9:27: error: [GHC-54180]
+    Unused quantified type variable ‘_v’
     In the data type declaration for ‘D’
 

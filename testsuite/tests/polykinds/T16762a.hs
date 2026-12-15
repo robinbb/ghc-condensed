@@ -11,4 +11,4 @@ data SameKind :: k -> k -> Type
 type family F a
 
 -- This should jolly well be rejected!
-type instance forall a k (b::k). F (SameKind a b) = Int
+type instance forall _a _k (_b::_k). F (SameKind _a _b) = Int

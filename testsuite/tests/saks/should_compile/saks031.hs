@@ -9,7 +9,7 @@ import GHC.Exts
 type T1 :: Type -> TYPE 'IntRep
 data family T1
 
-newtype instance T1 a = MkT1 Int#
+newtype instance T1 _ = MkT1 Int#
 
 type T2 :: TYPE IntRep
 newtype T2 = MkT2 Int#

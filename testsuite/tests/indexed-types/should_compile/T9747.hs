@@ -21,7 +21,7 @@ data HList :: [Type] -> Type where
 
 type family HListAll (c :: Type -> Constraint)
                      (ts :: [Type]) :: Constraint where
-  HListAll c '[] = ()
+  HListAll _ '[] = ()
   HListAll c (t ': ts) = (c t, HListAll c ts)
 
 showHList :: HListAll Show ts => HList ts -> String

@@ -17,7 +17,7 @@ data X a where
 
 type family Frob a where
   Frob Int = Int
-  Frob x   = Char
+  Frob _   = Char
 
 frob :: X a -> X (Frob a)
 frob XInt = XInt

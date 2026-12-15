@@ -5,7 +5,7 @@ module T13881 where
 
 data family Sing (a :: k)
 
-data instance Sing (z :: [a]) where
+data instance Sing (_ :: [_]) where
   SNil  :: Sing '[]
   SCons :: Sing x -> Sing xs -> Sing (x ': xs)
 

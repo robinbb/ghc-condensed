@@ -13,7 +13,7 @@ class MyClass (f :: k -> Type) where
   myMethod :: MyTypeFamily f i -> Proxy f -> Proxy i -> ()
 
 instance MyClass Maybe where
-  type MyTypeFamily Maybe i = ()
+  type MyTypeFamily Maybe _ = ()
   myMethod = undefined
 
 newtype MyMaybe a = MyMaybe (Maybe a)

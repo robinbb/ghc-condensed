@@ -9,7 +9,7 @@ type family Sing (a :: b)
 data SMaybe (a :: Maybe c) where
    SNothing :: SMaybe Nothing
    SJust :: Sing a -> SMaybe (Just a)
-type instance Sing (a :: Maybe d) = SMaybe a
+type instance Sing (a :: Maybe _) = SMaybe a
 
 sIsJust :: forall e (a :: Maybe e). Sing a -> ()
 sIsJust SNothing = ()

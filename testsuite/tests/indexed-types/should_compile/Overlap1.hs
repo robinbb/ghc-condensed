@@ -10,7 +10,7 @@ import Data.Int (Int)
 
 type family F a where
   F Int = Int
-  F a = Bool
+  F _ = Bool
 
 g :: F Int
 g = 5

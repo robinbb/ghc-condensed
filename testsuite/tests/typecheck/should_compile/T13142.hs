@@ -117,7 +117,7 @@ genericSize = contramapSize from gsize
 {-# INLINE genericSize #-}
 
 type family SumArity (a :: K.Type -> K.Type) :: Nat where
-    SumArity (C1 c a) = 1
+    SumArity (C1 _ _) = 1
     SumArity (x :+: y) = SumArity x + SumArity y
 
 class GStoreSize f where gsize :: Size (f a)

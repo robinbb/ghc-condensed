@@ -36,9 +36,9 @@ derived = repIso . gWrapped
 {-# INLINE derived #-}
 
 type family ErrorUnlessOnlyOne a b :: Constraint where
-  ErrorUnlessOnlyOne t (M1 i k a) = ErrorUnlessOnlyOne t a
-  ErrorUnlessOnlyOne t (K1 i a) = ()
-  ErrorUnlessOnlyOne t a =
+  ErrorUnlessOnlyOne t (M1 _ _ a) = ErrorUnlessOnlyOne t a
+  ErrorUnlessOnlyOne _ (K1 _ _) = ()
+  ErrorUnlessOnlyOne t _ =
     TypeError ('ShowType t ':<>: 'Text " is not a single-constructor, single-field datatype")
 
 --------------------------------------------------------------------------------

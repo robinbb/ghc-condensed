@@ -58,7 +58,7 @@ withSomeSing _ _ = error "urk"
 
 data SubscriptionChannel = BookingsChannel
 type BookingsChannelSym0 = BookingsChannel
-data instance Sing (z_a5I7 :: SubscriptionChannel) where
+data instance Sing (_ :: SubscriptionChannel) where
    SBookingsChannel :: Sing BookingsChannel
 
 instance SingKind ('KProxy :: KProxy SubscriptionChannel) where

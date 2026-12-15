@@ -42,11 +42,11 @@ type instance P (S n) m = S (P n m)
 -- this is not injective - not all injective type variables mentioned
 -- on LHS are mentioned on RHS
 type family J a b c = r | r -> a b
-type instance J Int b c = Char
+type instance J Int _ _ = Char
 
 -- same as above, but tyvar is now nested inside a tycon
 type family K (a :: N) (b :: N) = (r :: N) | r -> a b
-type instance K (S n) m = S m
+type instance K (S _) m = S m
 
 -- Make sure we look through type synonyms to catch errors
 type MaybeSyn a = Id a
@@ -66,11 +66,11 @@ type instance PolyKindVars '[] = '[]
 
 -- This should fail because there is no way to determine k from the RHS
 type family Fc (a :: k) (b :: k) = r | r -> k
-type instance Fc a b = Int
+type instance Fc _ _ = Int
 
 -- This should fail because there is no way to determine a, b and k from the RHS
 type family Gc (a :: k) (b :: k) = r | r -> a b
-type instance Gc a b = Int
+type instance Gc _ _ = Int
 
 -- fails because injectivity is not compositional in this case
 type family F1 a = r | r -> a
@@ -106,7 +106,7 @@ type instance G3 a Int  = (a, Int)
 type instance G3 a Bool = (Bool, a)
 
 type family G4 a b = r | r -> a b
-type instance G4 a b = [a]
+type instance G4 a _ = [a]
 
 type family G5 a = r | r -> a
 type instance G5 [a] = [GF1 a] -- GF1 injective
@@ -122,7 +122,7 @@ type instance G7 a b c = [G7a a b c]
 
 class C a b where
     type FC a (b :: Type) = r | r -> b
-    type instance FC a b = b
+    type instance FC _ b = b
 
 instance C Int Char where
     type FC Int Char = Bool

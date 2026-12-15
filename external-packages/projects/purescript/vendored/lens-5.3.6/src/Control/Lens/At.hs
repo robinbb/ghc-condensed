@@ -85,37 +85,37 @@ import Data.Word
 import Foreign.Storable (Storable)
 
 type family Index (s :: Type) :: Type
-type instance Index (e -> a) = e
+type instance Index (e -> _) = e
 type instance Index IntSet = Int
 type instance Index (Set a) = a
 type instance Index (HashSet a) = a
-type instance Index [a] = Int
-type instance Index (NonEmpty a) = Int
-type instance Index (Seq a) = Int
-type instance Index (a,b) = Int
-type instance Index (a,b,c) = Int
-type instance Index (a,b,c,d) = Int
-type instance Index (a,b,c,d,e) = Int
-type instance Index (a,b,c,d,e,f) = Int
-type instance Index (a,b,c,d,e,f,g) = Int
-type instance Index (a,b,c,d,e,f,g,h) = Int
-type instance Index (a,b,c,d,e,f,g,h,i) = Int
-type instance Index (IntMap a) = Int
-type instance Index (Map k a) = k
-type instance Index (HashMap k a) = k
-type instance Index (Array.Array i e) = i
-type instance Index (UArray i e) = i
-type instance Index (Vector.Vector a) = Int
-type instance Index (Prim.Vector a) = Int
-type instance Index (Storable.Vector a) = Int
-type instance Index (Unboxed.Vector a) = Int
+type instance Index [_] = Int
+type instance Index (NonEmpty _) = Int
+type instance Index (Seq _) = Int
+type instance Index (_,_) = Int
+type instance Index (_,_,_) = Int
+type instance Index (_,_,_,_) = Int
+type instance Index (_,_,_,_,_) = Int
+type instance Index (_,_,_,_,_,_) = Int
+type instance Index (_,_,_,_,_,_,_) = Int
+type instance Index (_,_,_,_,_,_,_,_) = Int
+type instance Index (_,_,_,_,_,_,_,_,_) = Int
+type instance Index (IntMap _) = Int
+type instance Index (Map k _) = k
+type instance Index (HashMap k _) = k
+type instance Index (Array.Array i _) = i
+type instance Index (UArray i _) = i
+type instance Index (Vector.Vector _) = Int
+type instance Index (Prim.Vector _) = Int
+type instance Index (Storable.Vector _) = Int
+type instance Index (Unboxed.Vector _) = Int
 #if MIN_VERSION_vector(0,13,2)
-type instance Index (VectorStrict.Vector a) = Int
+type instance Index (VectorStrict.Vector _) = Int
 #endif
-type instance Index (Complex a) = Int
-type instance Index (Identity a) = ()
-type instance Index (Maybe a) = ()
-type instance Index (Tree a) = [Int]
+type instance Index (Complex _) = Int
+type instance Index (Identity _) = ()
+type instance Index (Maybe _) = ()
+type instance Index (Tree _) = [Int]
 type instance Index StrictT.Text = Int
 type instance Index LazyT.Text = Int64
 type instance Index StrictB.ByteString = Int
@@ -252,7 +252,7 @@ ixAt :: At m => Index m -> Traversal' m (IxValue m)
 ixAt i = at i . traverse
 {-# INLINE ixAt #-}
 
-type instance IxValue (e -> a) = a
+type instance IxValue (_ -> a) = a
 instance Eq e => Ixed (e -> a) where
   ix e p f = p (f e) <&> \a e' -> if e == e' then a else f e'
   {-# INLINE ix #-}
@@ -308,21 +308,21 @@ instance Ixed (IntMap a) where
      Nothing -> pure m
   {-# INLINE ix #-}
 
-type instance IxValue (Map k a) = a
+type instance IxValue (Map _ a) = a
 instance Ord k => Ixed (Map k a) where
   ix k f m = case Map.lookup k m of
      Just v  -> f v <&> \v' -> Map.insert k v' m
      Nothing -> pure m
   {-# INLINE ix #-}
 
-type instance IxValue (HashMap k a) = a
+type instance IxValue (HashMap _ a) = a
 instance (Eq k, Hashable k) => Ixed (HashMap k a) where
   ix k f m = case HashMap.lookup k m of
      Just v  -> f v <&> \v' -> HashMap.insert k v' m
      Nothing -> pure m
   {-# INLINE ix #-}
 
-type instance IxValue (Set k) = ()
+type instance IxValue (Set _) = ()
 instance Ord k => Ixed (Set k) where
   ix k f m = if Set.member k m
      then f () $> m
@@ -336,14 +336,14 @@ instance Ixed IntSet where
      else pure m
   {-# INLINE ix #-}
 
-type instance IxValue (HashSet k) = ()
+type instance IxValue (HashSet _) = ()
 instance (Eq k, Hashable k) => Ixed (HashSet k) where
   ix k f m = if HashSet.member k m
      then f () $> m
      else pure m
   {-# INLINE ix #-}
 
-type instance IxValue (Array.Array i e) = e
+type instance IxValue (Array.Array _ e) = e
 -- |
 -- @
 -- arr '!' i ≡ arr 'Control.Lens.Getter.^.' 'ix' i
@@ -355,7 +355,7 @@ instance Ix i => Ixed (Array.Array i e) where
     | otherwise              = pure arr
   {-# INLINE ix #-}
 
-type instance IxValue (UArray i e) = e
+type instance IxValue (UArray _ e) = e
 -- |
 -- @
 -- arr '!' i ≡ arr 'Control.Lens.Getter.^.' 'ix' i
@@ -557,41 +557,41 @@ instance (Eq k, Hashable k) => At (HashSet k) where
 
 
 -- | @'ix' :: 'Int' -> 'Traversal'' (a,a) a@
-type instance IxValue (a,a2) = a
+type instance IxValue (a,_) = a
 instance (a~a2) => Ixed (a,a2) where
   ix p = elementOf each p
 
 -- | @'ix' :: 'Int' -> 'Traversal'' (a,a,a) a@
-type instance IxValue (a,a2,a3) = a
+type instance IxValue (a,_,_) = a
 instance (a~a2, a~a3) => Ixed (a,a2,a3) where
   ix p = elementOf each p
 
 -- | @'ix' :: 'Int' -> 'Traversal'' (a,a,a,a) a@
-type instance IxValue (a,a2,a3,a4) = a
+type instance IxValue (a,_,_,_) = a
 instance (a~a2, a~a3, a~a4) => Ixed (a,a2,a3,a4) where
   ix p = elementOf each p
 
 -- | @'ix' :: 'Int' -> 'Traversal'' (a,a,a,a,a) a@
-type instance IxValue (a,a2,a3,a4,a5) = a
+type instance IxValue (a,_,_,_,_) = a
 instance (a~a2, a~a3, a~a4, a~a5) => Ixed (a,a2,a3,a4,a5) where
   ix p = elementOf each p
 
 -- | @'ix' :: 'Int' -> 'Traversal'' (a,a,a,a,a,a) a@
-type instance IxValue (a,a2,a3,a4,a5,a6) = a
+type instance IxValue (a,_,_,_,_,_) = a
 instance (a~a2, a~a3, a~a4, a~a5, a~a6) => Ixed (a,a2,a3,a4,a5,a6) where
   ix p = elementOf each p
 
 -- | @'ix' :: 'Int' -> 'Traversal'' (a,a,a,a,a,a,a) a@
-type instance IxValue (a,a2,a3,a4,a5,a6,a7) = a
+type instance IxValue (a,_,_,_,_,_,_) = a
 instance (a~a2, a~a3, a~a4, a~a5, a~a6, a~a7) => Ixed (a,a2,a3,a4,a5,a6,a7) where
   ix p = elementOf each p
 
 -- | @'ix' :: 'Int' -> 'Traversal'' (a,a,a,a,a,a,a,a) a@
-type instance IxValue (a,a2,a3,a4,a5,a6,a7,a8) = a
+type instance IxValue (a,_,_,_,_,_,_,_) = a
 instance (a~a2, a~a3, a~a4, a~a5, a~a6, a~a7, a~a8) => Ixed (a,a2,a3,a4,a5,a6,a7,a8) where
   ix p = elementOf each p
 
 -- | @'ix' :: 'Int' -> 'Traversal'' (a,a,a,a,a,a,a,a,a) a@
-type instance IxValue (a,a2,a3,a4,a5,a6,a7,a8,a9) = a
+type instance IxValue (a,_,_,_,_,_,_,_,_) = a
 instance (a~a2, a~a3, a~a4, a~a5, a~a6, a~a7, a~a8, a~a9) => Ixed (a,a2,a3,a4,a5,a6,a7,a8,a9) where
   ix p = elementOf each p

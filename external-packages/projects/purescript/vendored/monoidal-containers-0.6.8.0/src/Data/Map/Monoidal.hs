@@ -192,8 +192,8 @@ deriving instance (Ord k) => Eq1 (MonoidalMap k)
 deriving instance (Ord k) => Ord1 (MonoidalMap k)
 deriving instance (Show k) => Show1 (MonoidalMap k)
 
-type instance Index (MonoidalMap k a) = k
-type instance IxValue (MonoidalMap k a) = a
+type instance Index (MonoidalMap k _) = k
+type instance IxValue (MonoidalMap _ a) = a
 instance Ord k => Ixed (MonoidalMap k a) where
     ix k f (MonoidalMap m) = case M.lookup k m of
       Just v  -> f v <&> \v' -> MonoidalMap (M.insert k v' m)

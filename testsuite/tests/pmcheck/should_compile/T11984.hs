@@ -9,10 +9,10 @@ data family Sing (a :: k)
 
 data Schema = Sch [Bool]
 
-data instance Sing (x :: Schema) where
+data instance Sing (_ :: Schema) where
   SSch :: Sing x -> Sing ('Sch x)
 
-data instance Sing (x :: [k]) where
+data instance Sing (_ :: [_]) where
   SNil :: Sing '[]
   SCons :: Sing a -> Sing b -> Sing (a ': b)
 

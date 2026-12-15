@@ -20,7 +20,7 @@ class SingKind k where
   fromSing :: Sing (a :: k) -> Demote k
   toSing   :: Demote k -> SomeSing k
 
-data instance Sing (x :: Proxy k) where
+data instance Sing (_ :: Proxy _) where
   SProxy :: Sing 'Proxy
 
 instance SingKind (Proxy k) where
@@ -36,7 +36,7 @@ type family Apply (f :: k1 ~> k2) (x :: k1) :: k2
 type a @@ b = Apply a b
 infixl 9 @@
 
-newtype instance Sing (f :: k1 ~> k2) =
+newtype instance Sing (f :: _ ~> _) =
   SLambda { applySing :: forall t. Sing t -> Sing (f @@ t) }
 
 instance (SingKind k1, SingKind k2) => SingKind (k1 ~> k2) where

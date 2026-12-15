@@ -11,6 +11,6 @@ type family DemoteX (a :: k) :: Demote k
 
 data Prox (a :: k) = P
 
-type instance Demote (Prox (a :: k)) = Prox (DemoteX a)
+type instance Demote (Prox (a :: _)) = Prox (DemoteX a)
 $(return [])
 type instance DemoteX P = P

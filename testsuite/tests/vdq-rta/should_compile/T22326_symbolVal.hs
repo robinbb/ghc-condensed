@@ -57,7 +57,7 @@ instance forall x xs. WithSpine xs => WithSpine (x : xs) where
 
 type All :: (k -> Constraint) -> [k] -> Constraint
 type family All c xs where
-  All c '[] = ()
+  All _ '[] = ()
   All c (a : as) = (c a, All c as)
 
 type KnownSymbols :: [Symbol] -> Constraint

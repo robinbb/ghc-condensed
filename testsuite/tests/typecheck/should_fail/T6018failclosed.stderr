@@ -24,20 +24,19 @@ T6018failclosed.hs:23:5: error: [GHC-05175]
 
 T6018failclosed.hs:29:5: error: [GHC-05175]
     • Type family equation violates the family's injectivity annotation.
-      Type/kind variables ‘k1’, ‘b’
+      Type/kind variables ‘k1’, ‘_1’
       cannot be inferred from the right-hand side.
       In the type family equation:
-        forall {k1} {k2} {b :: k1} {c :: k2}.
-          JClosed @{k1} @{k2} Int b c = Char
-            -- Defined at T6018failclosed.hs:29:5
+        JClosed @{k1} @{k2} Int _ _ = Char
+          -- Defined at T6018failclosed.hs:29:5
     • In the equations for closed type family ‘JClosed’
       In the type family declaration for ‘JClosed’
 
 T6018failclosed.hs:34:5: error: [GHC-05175]
     • Type family equation violates the family's injectivity annotation.
-      Type variable ‘n’ cannot be inferred from the right-hand side.
+      Type variable ‘_1’ cannot be inferred from the right-hand side.
       In the type family equation:
-        KClosed (S n) m = S m -- Defined at T6018failclosed.hs:34:5
+        KClosed (S _) m = S m -- Defined at T6018failclosed.hs:34:5
     • In the equations for closed type family ‘KClosed’
       In the type family declaration for ‘KClosed’
 
@@ -69,15 +68,15 @@ T6018failclosed.hs:53:3: error: [GHC-05175]
     • Type family equation right-hand sides overlap; this violates
       the family's injectivity annotation:
         E2 True = False -- Defined at T6018failclosed.hs:53:3
-        E2 a = False -- Defined at T6018failclosed.hs:54:3
+        E2 _ = False -- Defined at T6018failclosed.hs:54:3
     • In the equations for closed type family ‘E2’
       In the type family declaration for ‘E2’
 
 T6018failclosed.hs:54:3: error: [GHC-05175]
     • Type family equation violates the family's injectivity annotation.
-      Type variable ‘a’ cannot be inferred from the right-hand side.
+      Type variable ‘_1’ cannot be inferred from the right-hand side.
       In the type family equation:
-        E2 a = False -- Defined at T6018failclosed.hs:54:3
+        E2 _ = False -- Defined at T6018failclosed.hs:54:3
     • In the equations for closed type family ‘E2’
       In the type family declaration for ‘E2’
 
@@ -93,8 +92,7 @@ T6018failclosed.hs:70:5: error: [GHC-05175]
     • Type family equation violates the family's injectivity annotation.
       Type/kind variable ‘k’ cannot be inferred from the right-hand side.
       In the type family equation:
-        forall {k} {a :: k} {b :: k}.
-          Gc @k a b = Int -- Defined at T6018failclosed.hs:70:5
+        Gc @k _ _ = Int -- Defined at T6018failclosed.hs:70:5
     • In the equations for closed type family ‘Gc’
       In the type family declaration for ‘Gc’
 

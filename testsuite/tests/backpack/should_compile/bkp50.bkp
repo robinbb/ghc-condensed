@@ -3,7 +3,7 @@ unit p where
     signature A where
         import Prelude
         type family F a where
-            F a = Int
+            F _ = Int
 unit q where
     dependency p[A=<A>]
     signature A(F) where

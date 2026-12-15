@@ -90,7 +90,7 @@ instance NFDataHList xs => NFData (HList xs) where
     rnf = rnfHList
 
 type family HeaderValMap (f :: Type -> Type) (xs :: [Type]) where
-    HeaderValMap f '[]                = '[]
+    HeaderValMap _ '[]                = '[]
     HeaderValMap f (Header' mods h x ': xs) = Header' mods h (f x) ': HeaderValMap f xs
 
 

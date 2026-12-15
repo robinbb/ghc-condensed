@@ -8,4 +8,4 @@ type family G a
 type family F a where
   F Int = Bool
   G Int = Char
-  F a = Int
+  F _ = Int

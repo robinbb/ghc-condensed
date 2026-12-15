@@ -29,22 +29,22 @@ data False
 
 type family And b1 b2 :: Type where
     And True True = True
-    And b1 b2 = False
+    And _ _ = False
 
 type family NE x y :: Type where
     NE x x = False
-    NE x y = True
+    NE _ _ = True
 
 type family EQ x y :: Type where
     EQ a a = True
-    EQ a b = False
+    EQ _ _ = False
 
 data Nil = Nil
 data Cons x xs = Cons x xs
 
 type family All l :: Type where
     All Nil = True
-    All (Cons False xs) = False
+    All (Cons False _) = False
     All (Cons True xs) = All xs
 
 type family ListConcat xs ys :: Type where
@@ -52,7 +52,7 @@ type family ListConcat xs ys :: Type where
     ListConcat (Cons x xs) ys = Cons x (ListConcat xs ys)
 
 type family AppendIf b a as :: Type where
-    AppendIf False a as = as
+    AppendIf False _ as = as
     AppendIf True a as = Cons a as
 
 data Rotate
@@ -65,7 +65,7 @@ type family Apply f a :: Type where
     Apply Flip   (Cube u f r b l d) = (Cube d l b r f u)
 
 type family Map f as :: Type where
-    Map f Nil = Nil
+    Map _ Nil = Nil
     Map f (Cons a as) = Cons (Apply f a) (Map f as)
 
 type family MapAppend f as :: Type where
@@ -78,7 +78,7 @@ type family MapAppend3 f as :: Type where
     MapAppend3 f xs = ListConcat xs (MapAppend2 f (Map f xs))
 
 type family Iterate2 f as :: Type where
-    Iterate2 f Nil = Nil
+    Iterate2 _ Nil = Nil
     Iterate2 f (Cons a as) = ListConcat (Cons (Apply f a) (Cons a Nil)) (Iterate2 f as)
 
 type family Iterate3 f as :: Type where
@@ -90,7 +90,7 @@ type family Iterate3 f as :: Type where
                    (Iterate3 f as)
 
 type family Iterate4 f as :: Type where
-    Iterate4 f Nil = Nil
+    Iterate4 _ Nil = Nil
     Iterate4 f (Cons a as) =
         ListConcat (Cons a
                     (Cons (Apply f a)
@@ -110,20 +110,20 @@ type Cube4 = Cube B R G G W W
 type Cubes = Cons Cube1 (Cons Cube2 (Cons Cube3 (Cons Cube4 Nil)))
 
 type family Compatible c d :: Type where
-    Compatible (Cube u1 f1 r1 b1 l1 d1) (Cube u2 f2 r2 b2 l2 d2) =
+    Compatible (Cube _ f1 r1 b1 l1 _) (Cube _ f2 r2 b2 l2 _) =
         All (Cons (NE f1 f2) (Cons (NE r1 r2) (Cons (NE b1 b2) (Cons (NE l1 l2) Nil))))
 
 type family Allowed c cs :: Type where
-    Allowed c Nil = True
+    Allowed _ Nil = True
     Allowed c (Cons s ss) = And (Compatible c s) (Allowed c ss)
 
 type family MatchingOrientations as sol :: Type where
-    MatchingOrientations Nil sol = Nil
+    MatchingOrientations Nil _ = Nil
     MatchingOrientations (Cons o os) sol =
         AppendIf (Allowed o sol) (Cons o sol) (MatchingOrientations os sol)
 
 type family AllowedCombinations os sols :: Type where
-    AllowedCombinations os Nil = Nil
+    AllowedCombinations _ Nil = Nil
     AllowedCombinations os (Cons sol sols) =
         ListConcat (MatchingOrientations os sol) (AllowedCombinations os sols)
 

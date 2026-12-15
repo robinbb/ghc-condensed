@@ -16,9 +16,9 @@ type family Max m n where
 
 type OrdCond :: Ordering -> Nat -> Nat -> Nat -> Nat
 type family OrdCond o lt eq gt where
-  OrdCond LT lt eq gt = lt
-  OrdCond EQ lt eq gt = eq
-  OrdCond GT lt eq gt = gt
+  OrdCond LT lt _ _ = lt
+  OrdCond EQ _ eq _ = eq
+  OrdCond GT _ _ gt = gt
 
 data Instruction routine = OP | RUN routine
 

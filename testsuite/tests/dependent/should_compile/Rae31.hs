@@ -19,7 +19,7 @@ $(return [])
 
 data A (a :: Type) (b :: a) (c :: TyFun' a Type)
   -- A :: forall a -> a -> a ~> Type
-type instance (@@) (A a b) c = Type
+type instance (@@) (A _ _) _ = Type
 $(return [])
 data B (a :: Type) (b :: TyFun' a Type)
   -- B :: forall a -> a ~> Type

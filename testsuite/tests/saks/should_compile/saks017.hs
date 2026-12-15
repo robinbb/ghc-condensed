@@ -10,7 +10,7 @@ import Data.Kind (Type)
 
 type family F a where
   F Bool = Type
-  F (f a) = F a
+  F (_ a) = F a
 
 type family G a where
   G Int = Type

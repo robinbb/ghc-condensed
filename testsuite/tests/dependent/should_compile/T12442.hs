@@ -32,13 +32,13 @@ data EFFECT :: Type where
 data EffElem :: (Type ~> Type ~> Type ~> Type) -> Type -> [EFFECT] -> Type where
   Here :: EffElem x a (MkEff a x ': xs)
 
-data instance Sing (elem :: EffElem x a xs) where
+data instance Sing (_ :: EffElem _ _ _) where
   SHere :: Sing Here
 
 type UpdateResTy :: forall e a. forall b t xs ->
                     EffElem e a xs -> e @@ a @@ b @@ t -> [EFFECT]
 type family UpdateResTy b t xs elem thing where
-  UpdateResTy b _ (MkEff a e ': xs) Here n = MkEff b e ': xs
+  UpdateResTy b _ (MkEff _ e ': xs) Here _ = MkEff b e ': xs
 
 data EffM :: (Type ~> Type) -> [EFFECT] -> [EFFECT] -> Type -> Type
 
@@ -51,7 +51,7 @@ effect = undefined
 data State :: Type -> Type -> Type -> Type where
   Get :: State a a a
 
-data instance Sing (e :: State a b c) where
+data instance Sing (_ :: State _ _ _) where
   SGet :: Sing Get
 
 type STATE t = MkEff t (TyCon3 State)

@@ -14,5 +14,5 @@ data Q
 
 type instance Open Q = Bool
 
-data instance F Q r where
+data instance F Q _ where
   F0 :: F Q 'True

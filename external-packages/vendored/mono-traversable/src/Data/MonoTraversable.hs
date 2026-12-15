@@ -137,45 +137,45 @@ type instance Element (Option a) = a
 #endif
 type instance Element (NonEmpty a) = a
 type instance Element (Identity a) = a
-type instance Element (r -> a) = a
-type instance Element (Either a b) = b
-type instance Element (a, b) = b
-type instance Element (Const m a) = a
-type instance Element (WrappedMonad m a) = a
-type instance Element (Map k v) = v
-type instance Element (HashMap k v) = v
+type instance Element (_ -> a) = a
+type instance Element (Either _ b) = b
+type instance Element (_, b) = b
+type instance Element (Const _ a) = a
+type instance Element (WrappedMonad _ a) = a
+type instance Element (Map _ v) = v
+type instance Element (HashMap _ v) = v
 type instance Element (Set e) = e
 type instance Element (HashSet e) = e
 type instance Element (Vector a) = a
-type instance Element (WrappedArrow a b c) = c
-type instance Element (MaybeT m a) = a
+type instance Element (WrappedArrow _ _ c) = c
+type instance Element (MaybeT _ a) = a
 #if !MIN_VERSION_transformers(0,6,0)
 type instance Element (ListT m a) = a
 #endif
-type instance Element (IdentityT m a) = a
-type instance Element (WriterT w m a) = a
-type instance Element (Strict.WriterT w m a) = a
-type instance Element (StateT s m a) = a
-type instance Element (Strict.StateT s m a) = a
-type instance Element (RWST r w s m a) = a
-type instance Element (Strict.RWST r w s m a) = a
-type instance Element (ReaderT r m a) = a
-type instance Element (ContT r m a) = a
-type instance Element (Compose f g a) = a
-type instance Element (Product f g a) = a
+type instance Element (IdentityT _ a) = a
+type instance Element (WriterT _ _ a) = a
+type instance Element (Strict.WriterT _ _ a) = a
+type instance Element (StateT _ _ a) = a
+type instance Element (Strict.StateT _ _ a) = a
+type instance Element (RWST _ _ _ _ a) = a
+type instance Element (Strict.RWST _ _ _ _ a) = a
+type instance Element (ReaderT _ _ a) = a
+type instance Element (ContT _ _ a) = a
+type instance Element (Compose _ _ a) = a
+type instance Element (Product _ _ a) = a
 type instance Element (U.Vector a) = a
 type instance Element (VS.Vector a) = a
 #if MIN_VERSION_vector(0,13,2)
 -- | @since 1.0.21.0
 type instance Element (VSC.Vector a) = a
 #endif
-type instance Element (Arg a b) = b
-type instance Element ((f :.: g) a) = a
-type instance Element ((f :*: g) a) = a
-type instance Element ((f :+: g) a) = a
-type instance Element (K1 i c a)    = a
-type instance Element (M1 i c f a)  = a
-type instance Element (Rec1 f a)    = a
+type instance Element (Arg _ b) = b
+type instance Element ((_ :.: _) a) = a
+type instance Element ((_ :*: _) a) = a
+type instance Element ((_ :+: _) a) = a
+type instance Element (K1 _ _ a)    = a
+type instance Element (M1 _ _ _ a)  = a
+type instance Element (Rec1 _ a)    = a
 type instance Element (Par1 a)      = a
 type instance Element (U1 a)        = a
 type instance Element (V1 a)        = a
@@ -1451,7 +1451,7 @@ ointercalate x = mconcat . List.intersperse x . otoList
 newtype WrappedPoly f a = WrappedPoly { unwrapPoly :: f a }
     deriving newtype (F.Foldable, Functor, Applicative, Monad)
 
-type instance Element (WrappedPoly f a) = a
+type instance Element (WrappedPoly _ a) = a
 instance F.Foldable f  => MonoFoldable (WrappedPoly f a)
 instance Functor f     => MonoFunctor (WrappedPoly f a)
 instance Applicative f => MonoPointed (WrappedPoly f a)
@@ -1470,7 +1470,7 @@ unwrapMono :: WrappedMono mono a -> mono
 unwrapMono (WrappedMono mono) = mono
 {-# INLINE unwrapMono #-}
 
-type instance Element (WrappedMono mono a) = Element mono
+type instance Element (WrappedMono mono _) = Element mono
 
 instance MonoFoldable mono => MonoFoldable (WrappedMono mono a) where
     ofoldMap f = ofoldMap f . unwrapMono

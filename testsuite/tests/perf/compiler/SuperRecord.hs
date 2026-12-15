@@ -195,12 +195,12 @@ type family SortInsert' (b :: Ordering) (x :: Type) (y :: Type) (ys :: [Type]) w
     SortInsert' _    x y ys = y ': SortInsert x ys
 
 type family KeyDoesNotExist (l :: Symbol) (lts :: [Type]) :: Constraint where
-    KeyDoesNotExist l '[] = 'True ~ 'True
-    KeyDoesNotExist l (l := t ': lts) =
+    KeyDoesNotExist _ '[] = 'True ~ 'True
+    KeyDoesNotExist l (l := _ ': _) =
         TypeError
         ( 'Text "Duplicate key " ':<>: 'Text l
         )
-    KeyDoesNotExist q (l := t ': lts) = KeyDoesNotExist q lts
+    KeyDoesNotExist q (_ := _ ': lts) = KeyDoesNotExist q lts
 
 type RecAppend lhs rhs = RecAppendH lhs rhs rhs '[]
 
@@ -214,20 +214,20 @@ type family ListReverse (xs :: [Type]) :: [Type] where
     ListReverse '[] = '[]
 
 type family RecAppendH (lhs ::[Type]) (rhs :: [Type]) (rhsall :: [Type]) (accum :: [Type]) :: [Type] where
-    RecAppendH (l := t ': lhs) (m := u ': rhs) rhsall acc = RecAppendH (l := t ': lhs) rhs rhsall acc
+    RecAppendH (l := t ': lhs) (_ := _ ': rhs) rhsall acc = RecAppendH (l := t ': lhs) rhs rhsall acc
     RecAppendH (l := t ': lhs) '[] rhsall acc = RecAppendH lhs rhsall rhsall (l := t ': acc)
-    RecAppendH '[] rhs rhsall acc = ListConcat (ListReverse acc) rhsall
+    RecAppendH '[] _ rhsall acc = ListConcat (ListReverse acc) rhsall
 
 type family RecSize (lts :: [Type]) :: Nat where
     RecSize '[] = 0
-    RecSize (l := t ': lts) = 1 + RecSize lts
+    RecSize (_ := _ ': lts) = 1 + RecSize lts
 
 type RecVecIdxPos l lts = RecSize lts - RecTyIdxH 0 l lts - 1
 
 type family RecTyIdxH (i :: Nat) (l :: Symbol) (lts :: [Type]) :: Nat where
-    RecTyIdxH idx l (l := t ': lts) = idx
-    RecTyIdxH idx m (l := t ': lts) = RecTyIdxH (1 + idx) m lts
-    RecTyIdxH idx m '[] =
+    RecTyIdxH idx l (l := _ ': _) = idx
+    RecTyIdxH idx m (_ := _ ': lts) = RecTyIdxH (1 + idx) m lts
+    RecTyIdxH _ m '[] =
         TypeError
         ( 'Text "Could not find label "
           ':<>: 'Text m
@@ -235,13 +235,13 @@ type family RecTyIdxH (i :: Nat) (l :: Symbol) (lts :: [Type]) :: Nat where
 
 type RecTy :: forall k. Symbol -> [Type] -> k
 type family RecTy l lts where
-    RecTy l (l := t ': lts) = t
-    RecTy q (l := t ': lts) = RecTy q lts
+    RecTy l (l := t ': _) = t
+    RecTy q (_ := _ ': lts) = RecTy q lts
 
 -- | Require a record to contain at least the listed labels
 type family HasOf (req :: [Type]) (lts :: [Type]) :: Constraint where
     HasOf (l := t ': req) lts = (Has l lts t, HasOf req lts)
-    HasOf '[] lts = 'True ~ 'True
+    HasOf '[] _ = 'True ~ 'True
 
 -- | Require a record to contain a label
 type Has l lts v =
@@ -326,9 +326,9 @@ fld = id
 
 type RecDeepTy :: forall r. r -> [Type] -> Type
 type family RecDeepTy ps lts where
-    RecDeepTy (l :& more) (l := Rec t ': lts) = RecDeepTy more t
-    RecDeepTy (l :& more) (l := t ': lts) = t
-    RecDeepTy (l :& more) (q := t ': lts) = RecDeepTy (l :& more) lts
+    RecDeepTy (l :& more) (l := Rec t ': _) = RecDeepTy more t
+    RecDeepTy (l :& _) (l := t ': _) = t
+    RecDeepTy (l :& more) (_ := _ ': lts) = RecDeepTy (l :& more) lts
     RecDeepTy (FldProxy l) '[l := t] = t
     RecDeepTy l '[l := t] = t
 
@@ -525,9 +525,9 @@ instance
        in res && recEq r1 r2 pNext
 
 type family RemoveAccessTo (l :: Symbol) (lts :: [Type]) :: [Type] where
-    RemoveAccessTo l (l := t ': lts) = RemoveAccessTo l lts
-    RemoveAccessTo q (l := t ': lts) = (l := t ': RemoveAccessTo l lts)
-    RemoveAccessTo q '[] = '[]
+    RemoveAccessTo l (l := _ ': lts) = RemoveAccessTo l lts
+    RemoveAccessTo _ (l := t ': lts) = (l := t ': RemoveAccessTo l lts)
+    RemoveAccessTo _ '[] = '[]
 
 -- | Conversion helper to bring a Haskell type to a record. Note that the
 -- native Haskell type must be an instance of 'Generic'

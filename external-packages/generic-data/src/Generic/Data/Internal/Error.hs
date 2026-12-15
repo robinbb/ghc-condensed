@@ -26,10 +26,10 @@ import GHC.TypeLits
 type family HasSum f where
   HasSum V1 = 'False
   HasSum U1 = 'False
-  HasSum (K1 i c) = 'False
-  HasSum (M1 i c f) = HasSum f
+  HasSum (K1 _ _) = 'False
+  HasSum (M1 _ _ f) = HasSum f
   HasSum (f :*: g) = HasSum f || HasSum g
-  HasSum (f :+: g) = 'True
+  HasSum (_ :+: _) = 'True
 
 class Assert (pred :: Bool) (msg :: ErrorMessage)
 instance Assert 'True msg

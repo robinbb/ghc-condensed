@@ -6,4 +6,4 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 class C a where
   type D a
-  type instance D a x = x
+  type instance D _ x = x

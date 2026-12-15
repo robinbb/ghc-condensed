@@ -26,12 +26,12 @@ type family PClosed (a :: N) (b :: N) = (r :: N) | r -> a b where
 -- this is not injective - not all injective type variables mentioned
 -- on LHS are mentioned on RHS
 type family JClosed a b c = r | r -> a b where
-    JClosed Int b c = Char
+    JClosed Int _ _ = Char
 
 -- this is not injective - not all injective type variables mentioned
 -- on LHS are mentioned on RHS (tyvar is now nested inside a tycon)
 type family KClosed (a :: N) (b :: N) = (r :: N) | r -> a b where
-    KClosed (S n) m = S m
+    KClosed (S _) m = S m
 
 -- hiding a type family application behind a type synonym should be rejected
 type MaybeSynClosed a = IdClosed a
@@ -51,7 +51,7 @@ type family IClosed a b c = r | r -> a b where
 type family E2 (a :: Bool) = r | r -> a where
   E2 False = True
   E2 True  = False
-  E2 a     = False
+  E2 _     = False
 
 -- This exposed a subtle bug in the implementation during development. After
 -- unifying the RHS of (1) and (2) the LHS substitution was done only in (2)
@@ -67,4 +67,4 @@ type family F a b  = r | r -> a b where
 
 -- This should fail because there is no way to determine a, b and k from the RHS
 type family Gc (a :: k) (b :: k) = r | r -> k where
-    Gc a b = Int
+    Gc _ _ = Int

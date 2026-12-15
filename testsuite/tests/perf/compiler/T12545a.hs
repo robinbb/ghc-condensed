@@ -26,9 +26,9 @@ data MaybeElemPath = NotElem
                    | Elem ElemPath
 
 type family FindElem (p :: ElemPath) (a :: k) (l :: [k]) :: MaybeElemPath where
-  FindElem p a (a ': t) = 'Elem p
-  FindElem p a (b ': t) = FindElem ('TailElem p) a t
-  FindElem p a '[] = 'NotElem
+  FindElem p a (a ': _) = 'Elem p
+  FindElem p a (_ ': t) = FindElem ('TailElem p) a t
+  FindElem _ _ '[] = 'NotElem
 
 type family JustElemPath (p :: MaybeElemPath) :: ElemPath where
   JustElemPath ('Elem p) = p

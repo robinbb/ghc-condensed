@@ -24,4 +24,4 @@ type
   ObjectFam :: Cat ob -> Type
 type family
   ObjectFam cat where
-  ObjectFam @ob cat = ob
+  ObjectFam @ob _ = ob

@@ -19,22 +19,22 @@ data Succ (a :: Type)
 
 type family Equals (m :: Type) (n :: Type) :: Type
 type instance Equals Zero Zero = TRUE
-type instance Equals (Succ a) Zero = FALSE
-type instance Equals Zero (Succ a) = FALSE
+type instance Equals (Succ _) Zero = FALSE
+type instance Equals Zero (Succ _) = FALSE
 type instance Equals (Succ a) (Succ b) = Equals a b
 
 type family LessThan (m :: Type) (n :: Type) :: Type
 type instance LessThan Zero Zero = FALSE
-type instance LessThan (Succ n) Zero = FALSE
-type instance LessThan Zero (Succ n) = TRUE
+type instance LessThan (Succ _) Zero = FALSE
+type instance LessThan Zero (Succ _) = TRUE
 type instance LessThan (Succ m) (Succ n) = LessThan m n
 
 newtype Tagged (n :: Type) (a :: Type) = Tagged a deriving (Show,Eq)
 
 type family Cond (p :: Type) (a :: Type) (b :: Type) :: Type
 
-type instance Cond TRUE a b = a
-type instance Cond FALSE a b = b
+type instance Cond TRUE a _ = a
+type instance Cond FALSE _ b = b
 
 class Merger (a :: Type) where
     type Merged a

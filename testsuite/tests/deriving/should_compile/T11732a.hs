@@ -7,4 +7,4 @@ import GHC.Generics
 data Proxy k (a :: k) deriving Generic1
 
 data family ProxyFam (a :: y) (b :: z)
-data instance ProxyFam k (a :: k) deriving Generic1
+data instance ProxyFam k (_ :: k) deriving Generic1

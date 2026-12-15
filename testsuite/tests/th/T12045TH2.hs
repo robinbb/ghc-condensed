@@ -17,10 +17,10 @@ import System.IO
 
 type Foo :: k -> Type
 type family Foo a where
-  Foo @Type a = Bool
+  Foo @Type _ = Bool
 
 type family Baz (a :: k)
-type instance Baz @(Type->Type->Type) a = Char
+type instance Baz @(Type->Type->Type) _ = Char
 
 $( do FamilyI foo@(ClosedTypeFamilyD (TypeFamilyHead _ tvbs1 res1 m_kind1)
                    [TySynEqn (Just bndrs1) (AppT _ lhs1) rhs1])

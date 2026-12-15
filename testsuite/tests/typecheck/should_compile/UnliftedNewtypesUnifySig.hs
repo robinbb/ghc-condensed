@@ -13,7 +13,7 @@ type KindOf (a :: TYPE k) = k
 
 data family D (a :: TYPE r) :: TYPE r
 
-newtype instance D (a :: TYPE 'WordRep) = MkWordD Word#
+newtype instance D (_ :: TYPE 'WordRep) = MkWordD Word#
 
 newtype instance D (a :: TYPE 'IntRep) :: TYPE (KindOf a) where
   MkIntD :: forall (b :: TYPE 'IntRep). Int# -> D b

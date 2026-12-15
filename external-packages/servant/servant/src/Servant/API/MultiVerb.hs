@@ -137,11 +137,11 @@ instance MonadPlus UnrenderResult where
 
 type family ResponseType a :: Type
 
-type instance ResponseType (Respond s description a) = a
+type instance ResponseType (Respond _ _ a) = a
 
-type instance ResponseType (RespondAs responseContentType s description a) = a
+type instance ResponseType (RespondAs _ _ _ a) = a
 
-type instance ResponseType (RespondStreaming s description framing ct) = SourceIO ByteString
+type instance ResponseType (RespondStreaming _ _ _ _) = SourceIO ByteString
 
 
 -- | This type adds response headers to a 'MultiVerb' response.
@@ -231,7 +231,7 @@ instance
 instance (ServantHeader h name x) => ServantHeader (OptHeader h) name (Maybe x) where
   constructHeader = foldMap (constructHeader @h)
 
-type instance ResponseType (WithHeaders headers returnType response) = returnType
+type instance ResponseType (WithHeaders _ returnType _) = returnType
 
 
 type family ResponseTypes (as :: [Type]) where

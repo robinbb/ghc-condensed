@@ -21,10 +21,10 @@ import Data.Data
 import Data.Kind
 
 type family FirstSelector (f :: Type -> Type) :: Meta
-type instance FirstSelector (M1 D x f) = FirstSelector f
-type instance FirstSelector (M1 C x f) = FirstSelector f
-type instance FirstSelector (a :*: b)  = FirstSelector a
-type instance FirstSelector (M1 S s f) = s
+type instance FirstSelector (M1 D _ f) = FirstSelector f
+type instance FirstSelector (M1 C _ f) = FirstSelector f
+type instance FirstSelector (a :*: _)  = FirstSelector a
+type instance FirstSelector (M1 S s _) = s
 
 data SelectorProxy (s :: Meta) (f :: Type -> Type) a = SelectorProxy
 type SelectorProxy' (s :: Meta) = SelectorProxy s Proxy ()

@@ -129,17 +129,17 @@ type family IsElem' a s :: Constraint
 type family IsElem endpoint api :: Constraint where
   IsElem e (sa :<|> sb)                   = Or (IsElem e sa) (IsElem e sb)
   IsElem (e :> sa) (e :> sb)              = IsElem sa sb
-  IsElem sa (Header sym x :> sb)          = IsElem sa sb
-  IsElem sa (Header' mods sym x :> sb)    = IsElem sa sb
-  IsElem sa (ReqBody y x :> sb)           = IsElem sa sb
-  IsElem (CaptureAll z y :> sa) (CaptureAll x y :> sb)
+  IsElem sa (Header _ _ :> sb)          = IsElem sa sb
+  IsElem sa (Header' _ _ _ :> sb)    = IsElem sa sb
+  IsElem sa (ReqBody _ _ :> sb)           = IsElem sa sb
+  IsElem (CaptureAll _ y :> sa) (CaptureAll _ y :> sb)
                                           = IsElem sa sb
-  IsElem (Capture z y :> sa) (Capture x y :> sb)
+  IsElem (Capture _ y :> sa) (Capture _ y :> sb)
                                           = IsElem sa sb
-  IsElem sa (QueryParam x y :> sb)        = IsElem sa sb
-  IsElem sa (QueryParams x y :> sb)       = IsElem sa sb
-  IsElem sa (QueryFlag x :> sb)           = IsElem sa sb
-  IsElem sa (Fragment x :> sb)            = IsElem sa sb
+  IsElem sa (QueryParam _ _ :> sb)        = IsElem sa sb
+  IsElem sa (QueryParams _ _ :> sb)       = IsElem sa sb
+  IsElem sa (QueryFlag _ :> sb)           = IsElem sa sb
+  IsElem sa (Fragment _ :> sb)            = IsElem sa sb
   IsElem (Verb m s ct typ) (Verb m s ct' typ)
                                           = IsSubList ct ct'
   IsElem e e                              = ()
@@ -162,7 +162,7 @@ type family IsSubAPI sub api :: Constraint where
 
 -- | Check that every element of @xs@ is an endpoint of @api@ (using @'IsElem'@).
 type family AllIsElem xs api :: Constraint where
-  AllIsElem '[] api = ()
+  AllIsElem '[] _ = ()
   AllIsElem (x ': xs) api = (IsElem x api, AllIsElem xs api)
 
 -- ** Strict inclusion
@@ -195,7 +195,7 @@ type family IsStrictSubAPI sub api :: Constraint where
 -- >>> ok (Proxy :: Proxy (AllIsIn (Endpoints SampleAPI) SampleAPI))
 -- OK
 type family AllIsIn xs api :: Constraint where
-  AllIsIn '[] api = ()
+  AllIsIn '[] _ = ()
   AllIsIn (x ': xs) api = (IsIn x api, AllIsIn xs api)
 
 -- * Helpers
@@ -204,7 +204,7 @@ type family AllIsIn xs api :: Constraint where
 
 -- | Apply @(e :>)@ to every API in @xs@.
 type family MapSub e xs where
-  MapSub e '[] = '[]
+  MapSub _ '[] = '[]
   MapSub e (x ': xs) = (e :> x) ': MapSub e xs
 
 -- | Append two type-level lists.
@@ -213,7 +213,7 @@ type family AppendList xs ys where
   AppendList (x ': xs) ys = x ': AppendList xs ys
 
 type family IsSubList a b :: Constraint where
-  IsSubList '[] b          = ()
+  IsSubList '[] _          = ()
   IsSubList (x ': xs) y    = Elem x y `And` IsSubList xs y
 
 -- | Check that a value is an element of a list:
@@ -229,8 +229,8 @@ type Elem e es = ElemGo e es es
 
 -- 'orig' is used to store original list for better error messages
 type family ElemGo e es orig :: Constraint where
-  ElemGo x (x ': xs) orig = ()
-  ElemGo y (x ': xs) orig = ElemGo y xs orig
+  ElemGo x (x ': _) _ = ()
+  ElemGo y (_ ': xs) orig = ElemGo y xs orig
   -- Note [Custom Errors]
   ElemGo x '[] orig       = TypeError ('ShowType x
                                  ':<>: 'Text " expected in list "
@@ -242,8 +242,8 @@ type family ElemGo e es orig :: Constraint where
 type family Or (a :: Constraint) (b :: Constraint) :: Constraint where
     -- This works because of:
     -- https://ghc.haskell.org/trac/ghc/wiki/NewAxioms/CoincidentOverlap
-  Or () b       = ()
-  Or a ()       = ()
+  Or () _       = ()
+  Or _ ()       = ()
 
 -- | If both 'a' or 'b' produce an empty constraint, produce an empty constraint.
 type family And (a :: Constraint) (b :: Constraint) :: Constraint where
@@ -276,17 +276,17 @@ instance AtMostOneFragment (Fragment a)
 type family FragmentUnique api :: Constraint where
   FragmentUnique (sa :<|> sb)       = And (FragmentUnique sa) (FragmentUnique sb)
   FragmentUnique (Fragment a :> sa) = FragmentNotIn sa (Fragment a :> sa)
-  FragmentUnique (x :> sa)          = FragmentUnique sa
-  FragmentUnique (Fragment a)       = ()
-  FragmentUnique x                  = ()
+  FragmentUnique (_ :> sa)          = FragmentUnique sa
+  FragmentUnique (Fragment _)       = ()
+  FragmentUnique _                  = ()
 
 type family FragmentNotIn api orig :: Constraint where
   FragmentNotIn (sa :<|> sb)       orig =
     And (FragmentNotIn sa orig) (FragmentNotIn sb orig)
-  FragmentNotIn (Fragment c :> sa) orig = TypeError (NotUniqueFragmentInApi orig)
-  FragmentNotIn (x :> sa)          orig = FragmentNotIn sa orig
-  FragmentNotIn (Fragment c)       orig = TypeError (NotUniqueFragmentInApi orig)
-  FragmentNotIn x                  orig = ()
+  FragmentNotIn (Fragment _ :> _) orig = TypeError (NotUniqueFragmentInApi orig)
+  FragmentNotIn (_ :> sa)          orig = FragmentNotIn sa orig
+  FragmentNotIn (Fragment _)       orig = TypeError (NotUniqueFragmentInApi orig)
+  FragmentNotIn _                  _ = ()
 
 type NotUniqueFragmentInApi api =
     'Text "Only one Fragment allowed per endpoint in api ‘"

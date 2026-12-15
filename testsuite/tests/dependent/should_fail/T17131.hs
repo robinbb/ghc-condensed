@@ -8,7 +8,7 @@ import GHC.Exts
 
 type family TypeReps xs where
    TypeReps '[]                 = '[]
-   TypeReps ((a::TYPE k) ': as) = k ': TypeReps as
+   TypeReps ((_::TYPE k) ': as) = k ': TypeReps as
 
 type family Tuple# xs = (t :: TYPE ('TupleRep (TypeReps xs))) where
    Tuple# '[a]                 = (# a #)

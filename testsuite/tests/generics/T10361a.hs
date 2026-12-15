@@ -7,15 +7,15 @@ import Data.Char (Char)
 
 class C1 a where
   type T1 a
-  type instance T1 a = Char
+  type instance T1 _ = Char
 
 class C2 a where -- equivalent to C1
   type T2 a
-  type instance T2 a = Char
+  type instance T2 _ = Char
 
 class C3 a where -- equivalent to C1, C2
   type T3 a
-  type instance T3 a = Char
+  type instance T3 _ = Char
 
 data A = B
   deriving C1

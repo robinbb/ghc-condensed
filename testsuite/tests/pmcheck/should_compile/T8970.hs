@@ -18,7 +18,7 @@ class C (a :: K -> Type) where
     foo :: a k -> D2 a k -> Bool
 
 instance C D1 where
-    data D2 D1 k where
+    data D2 D1 _ where
               F2 :: D2 D1 Foo
               B2 :: D2 D1 Bar
     foo F1 F2 = True

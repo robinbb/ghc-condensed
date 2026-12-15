@@ -33,7 +33,7 @@ data Covered
 -- B { f1 :: 5, f2 = 'True' } :: B 'Bare' f
 -- @
 type family Wear t f a where
-  Wear Bare        f a = a
+  Wear Bare        _ a = a
   Wear Covered     f a = f a
   Wear (Param _ t) f a = Wear t f a
   Wear t       _ _ = TypeError (     'Text "`Wear` should only be used with "
@@ -77,7 +77,7 @@ type family Wear t f a where
 -- we can use to merge two (covered) barbies,
 -- while `WearTwo` removes the wrapper for the bare barbie.
 type family WearTwo t f g a where
-  WearTwo Bare        f g a = a
+  WearTwo Bare        _ _ a = a
   WearTwo Covered     f g a = f (g a)
   WearTwo (Param _ t) f g a = WearTwo t f g a
   WearTwo t           _ _ _ =

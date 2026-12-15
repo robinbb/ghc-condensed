@@ -160,13 +160,12 @@ which are not already in scope must be bound by the ``forall``: ::
     data instance forall   (a :: k). F a = FOtherwise  -- rejected: k not in scope
     data instance forall k (a :: k). F a = FOtherwise  -- accepted
 
-When the flag :ghc-flag:`-Wunused-type-patterns` is enabled, type
-variables that are mentioned in the patterns on the left hand side, but not
-used on the right hand side are reported. Variables that occur multiple times
-on the left hand side are also considered used. To suppress the warnings,
-unused variables should be either replaced or prefixed with underscores. Type
-variables starting with an underscore (``_x``) are otherwise treated as
-ordinary type variables.
+A type variable that is mentioned in the patterns on the left hand side but
+not used on the right hand side is an error in this compiler, with no flag
+(see :ref:`unused-type-patterns`). Variables that occur multiple times on
+the left hand side are considered used. An unused variable is replaced by a
+wildcard or prefixed with an underscore. Type variables starting with an
+underscore (``_x``) are otherwise treated as ordinary type variables.
 
 This resembles the wildcards that can be used in
 :ref:`partial-type-signatures`. However, there are some differences.
@@ -357,12 +356,12 @@ for data instances. For example, the ``[e]`` instance for ``Elem`` is ::
 
     type instance Elem [e] = e
 
-Type arguments can be replaced with underscores (``_``) if the names of
-the arguments don't matter. This is the same as writing type variables
-with unique names. Unused type arguments can be replaced or prefixed
-with underscores to avoid warnings when the
-:ghc-flag:`-Wunused-type-patterns` flag is enabled. The same rules apply
-as for :ref:`data-instance-declarations`.
+Type arguments can be replaced with underscores (``_``) if the names of the
+arguments don't matter. This is the same as writing type variables with
+unique names. An unused type argument is replaced by an underscore or
+prefixed with one, since an unused type pattern is an error (see
+:ref:`unused-type-patterns`). The same rules apply as for
+:ref:`data-instance-declarations`.
 
 Also in the same way as :ref:`data-instance-declarations`, type and kind
 variables can be explicitly bound in a type instance declaration.

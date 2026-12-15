@@ -85,18 +85,18 @@ import Control.Applicative
 #endif
 
 
-type instance Index   (HashMap k a) = k
-type instance IxValue (HashMap k a) = a
+type instance Index   (HashMap k _) = k
+type instance IxValue (HashMap _ a) = a
 type instance Index   (HashSet a) = a
-type instance IxValue (HashSet a) = ()
-type instance IxValue (HashMap k a) = a
-type instance Index   (Vector.Vector a) = Int
+type instance IxValue (HashSet _) = ()
+type instance IxValue (HashMap _ a) = a
+type instance Index   (Vector.Vector _) = Int
 type instance IxValue (Vector.Vector a) = a
-type instance Index   (Prim.Vector a) = Int
+type instance Index   (Prim.Vector _) = Int
 type instance IxValue (Prim.Vector a) = a
-type instance Index   (Storable.Vector a) = Int
+type instance Index   (Storable.Vector _) = Int
 type instance IxValue (Storable.Vector a) = a
-type instance Index   (Unboxed.Vector a) = Int
+type instance Index   (Unboxed.Vector _) = Int
 type instance IxValue (Unboxed.Vector a) = a
 type instance Index   T.Text = Int
 type instance IxValue T.Text = Char

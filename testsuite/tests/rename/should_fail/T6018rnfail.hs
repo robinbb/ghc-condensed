@@ -30,14 +30,14 @@ class Gclb a where -- here we want two errors
 -- not in-scope tyvar in RHS of IA
 type family I a b = r | r -> c
 type family Ic a b = r | r -> c where
-  Ic a b = a
+  Ic a _ = a
 class Icl a b where
   type It a b = r | r -> c
 
 -- not in-scope tyvar in LHS of IA
 type family L a b = r | c -> a
 type family Lc a b = r | c -> a where
-  Lc a b = a
+  Lc a _ = a
 class Lcl a b where
   type Lt a b = r | c -> a
 

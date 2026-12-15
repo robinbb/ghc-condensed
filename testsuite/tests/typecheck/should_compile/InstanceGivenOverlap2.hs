@@ -22,7 +22,7 @@ class R a b
 newtype Tagged (t :: k) a = Tagged a
 
 type family F a
-type instance F (Tagged @Bool t a) = [a]
+type instance F (Tagged @Bool _ a) = [a]
 
 instance P x => Q [x]
 instance (x ~ y) => R y [x]

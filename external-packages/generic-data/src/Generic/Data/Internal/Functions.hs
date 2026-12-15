@@ -25,9 +25,9 @@ import GHC.TypeLits
 
 -- | Number of constructors of a data type.
 type family   NConstructors (r :: k -> Type) :: Nat
-type instance NConstructors (M1 D c f) = NConstructors f
+type instance NConstructors (M1 D _ f) = NConstructors f
 type instance NConstructors (f :+: g)  = NConstructors f + NConstructors g
-type instance NConstructors (M1 C c f) = 1
+type instance NConstructors (M1 C _ _) = 1
 
 -- | Number of constructors of a data type.
 nconstructors :: forall r. KnownNat (NConstructors r) => Integer
@@ -35,9 +35,9 @@ nconstructors = natVal @(NConstructors r) Proxy
 
 -- | Arity of a constructor.
 type family   NFields (r :: k -> Type) :: Nat
-type instance NFields (M1 C c f) = NFields f
+type instance NFields (M1 C _ f) = NFields f
 type instance NFields (f :*: g)  = NFields f + NFields g
-type instance NFields (M1 S c f) = 1
+type instance NFields (M1 S _ _) = 1
 
 -- | Arity of a constructor.
 nfields :: forall r. KnownNat (NFields r) => Integer

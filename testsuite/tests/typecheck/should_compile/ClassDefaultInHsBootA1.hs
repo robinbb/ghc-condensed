@@ -8,5 +8,5 @@ import Text.Show (Show)
 
 class Show (T x) => C x where
   type T x
-  type T x = Int
+  type T _ = Int
   def :: T x

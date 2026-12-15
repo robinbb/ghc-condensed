@@ -9,15 +9,15 @@ import Prelude (Double)
 import Data.Proxy
 
 data family F1 a
-data instance forall (x :: Bool). F1 (Proxy x) = MkF
+data instance forall (_x :: Bool). F1 (Proxy _x) = MkF
 
 class C a where
   type F2 a b
 
 instance forall a. C [a] where
-  type forall b. F2 [a] b = Int
+  type forall _b. F2 [a] _b = Int
 
 
 type family G a b where
-  forall x y. G [x] (Proxy y) = Double
+  forall _x _y. G [_x] (Proxy _y) = Double
   forall z.   G z   z         = Bool

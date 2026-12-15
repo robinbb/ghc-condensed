@@ -11,7 +11,7 @@ type family F a where
 
 type G :: Type -> RuntimeRep -> Type
 type family G a where
-  G (a b) = a
+  G (a _) = a
 
 -- Now (Nov 2025) accepted
 foo :: (F (G Constraint)) -> Bool
@@ -20,7 +20,7 @@ foo x = x
 
 type family H a b where
   H a a = Int
-  H a b = Bool
+  H _ _ = Bool
 
 -- Now (Nov 2025) accepted
 bar1 :: H TYPE CONSTRAINT -> Bool

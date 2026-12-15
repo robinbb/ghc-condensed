@@ -61,7 +61,7 @@ type Indexed t = Indexed' t 0
 
 type Indexed' :: k -> Nat -> k
 type family Indexed' (t :: k) (next :: Nat) :: k where
-  Indexed' (t (a :: j) :: k) next = (Indexed' t (next + 1)) (P next a 'PTag)
+  Indexed' (t (a :: _) :: _) next = (Indexed' t (next + 1)) (P next a 'PTag)
   Indexed' t _ = t
 
 data Sub where
@@ -69,7 +69,7 @@ data Sub where
 
 type Unify :: k -> k -> [Sub]
 type family Unify (a :: k) (b :: k) :: [Sub] where
-  Unify (p n _ 'PTag) a' = '[ 'Sub n a']
+  Unify (_ n _ 'PTag) a' = '[ 'Sub n a']
   Unify (a x) (b y) = Unify x y ++ Unify a b
   Unify a a = '[]
   Unify a b = TypeError
@@ -103,7 +103,7 @@ type family Infer (s :: Type) (a' :: Type) (b :: Type) :: Type where
 
 type ReplaceArg :: k -> Nat -> j -> k
 type family ReplaceArg (t :: k) (pos :: Nat) (to :: j) :: k where
-  ReplaceArg (t a) 0 to = t to
+  ReplaceArg (t _) 0 to = t to
   ReplaceArg (t a) pos to = ReplaceArg t (pos - 1) to a
   ReplaceArg t _ _ = t
 
@@ -113,10 +113,10 @@ type family ReplaceArgs (t :: k) (subs :: [Sub]) :: k where
 
 type LookupParam :: k -> Nat -> Maybe Nat
 type family LookupParam (a :: k) (p :: Nat) :: Maybe Nat where
-  LookupParam (param (n :: Nat)) m = 'Nothing
+  LookupParam (_ (_ :: Nat)) _ = 'Nothing
   LookupParam (a (_ (m :: Nat))) n = IfEq m n ('Just 0) (MaybeAdd (LookupParam a n) 1)
   LookupParam (a _) n = MaybeAdd (LookupParam a n) 1
-  LookupParam a _ = 'Nothing
+  LookupParam _ _ = 'Nothing
 
 type family MaybeAdd (a :: Maybe Nat) (b :: Nat) :: Maybe Nat where
   MaybeAdd 'Nothing _  = 'Nothing
@@ -128,13 +128,13 @@ type family IfEq (a :: k) (b :: k) (t :: l) (f :: l) :: l where
 
 type ArgCount :: k -> Nat
 type family ArgCount (t :: k) :: Nat where
-  ArgCount (f a) = 1 + ArgCount f
-  ArgCount a = 0
+  ArgCount (f _) = 1 + ArgCount f
+  ArgCount _ = 0
 
 type ArgAt :: k -> Nat -> j
 type family ArgAt (t :: k) (n :: Nat) :: j where
-  ArgAt (t a) 0 = a
-  ArgAt (t a) n = ArgAt t (n - 1)
+  ArgAt (_ a) 0 = a
+  ArgAt (t _) n = ArgAt t (n - 1)
 
 
 -- | Ensure that the types @a@ and @b@ are both applications of the same

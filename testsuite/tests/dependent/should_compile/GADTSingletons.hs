@@ -374,8 +374,8 @@ data SProx :: forall k (a :: k). Prox a -> Type where
   SP :: SProx P
 type instance Sing = SProx
 
-type instance Demote (Prox (a :: k)) = Prox (DemoteX a)
-type instance Promote (Prox (a :: k)) = Prox (PromoteX a)
+type instance Demote (Prox (a :: _)) = Prox (DemoteX a)
+type instance Promote (Prox (a :: _)) = Prox (PromoteX a)
 
 instance SingKindCX a => SingKind (Prox (a :: k)) where
   fromSing SP = P
@@ -528,8 +528,8 @@ instance (SingKindCX a, SingKindCX b) => SingKind (PArr a b) where
   fromSing (SMkArr x) = MkArr (fromSing x)
   toSing (MkArr x) = withSomeSing x $ SomeSing . SMkArr
 
-type instance DemoteX  (MkArr x :: PArr a b) = MkArr (DemoteX  x)
-type instance PromoteX (MkArr x :: Arr  a b) = MkArr (PromoteX x)
+type instance DemoteX  (MkArr x :: PArr _ _) = MkArr (DemoteX  x)
+type instance PromoteX (MkArr x :: Arr  _ _) = MkArr (PromoteX x)
 
 type instance SingKindC (MkArr x) = SingKindC x
 

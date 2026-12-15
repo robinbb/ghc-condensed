@@ -99,10 +99,10 @@ data instance DF1 (b :: Type) = DF1 b
 data family Quoted (a :: Type)
 
 data family Poly (a :: k)
-data instance Poly a = MkPoly
+data instance Poly _ = MkPoly
 
 data family GadtFam (a :: Type) (b :: Type)
-data instance GadtFam c d where
+data instance GadtFam _ _ where
   MkGadtFam1 :: x   -> y                     -> GadtFam y x
   (:&&:)     :: e   -> f                     -> GadtFam [e] f     -- This is declard infix
   (:^^:)     :: Int -> Int                   -> GadtFam Int Int   -- This is not

@@ -20,9 +20,9 @@ data SocketType = Dealer | Push | Pull
 data SocketOperation = Read | Write
 
 type family Restrict (a :: SocketOperation) (as :: [SocketOperation]) :: Constraint where
-    Restrict a (a ': as) = ()
-    Restrict x (a ': as) = Restrict x as
-    Restrict x '[] = ("Error!" ~ "Tried to apply a restricted type!")
+    Restrict a (a ': _) = ()
+    Restrict x (_ ': as) = Restrict x as
+    Restrict _ '[] = ("Error!" ~ "Tried to apply a restricted type!")
 
 type family Implements (t :: SocketType) :: [SocketOperation] where
     Implements Dealer = ['Read, Write]

@@ -1,7 +1,7 @@
 type family T8953.Poly (a_0 :: k_1) :: Type
-type instance forall (k_2 :: Type)
-                     (x_3 :: GHC.Internal.Maybe.Maybe k_2). T8953.Poly (x_3 :: GHC.Internal.Maybe.Maybe k_2) = GHC.Internal.Types.Double
-type instance forall (x_4 :: GHC.Internal.Types.Bool). T8953.Poly (x_4 :: GHC.Internal.Types.Bool) = GHC.Internal.Types.Int
+type instance forall (_1_2 :: Type)
+                     (_2_3 :: GHC.Internal.Maybe.Maybe _1_2). T8953.Poly (_2_3 :: GHC.Internal.Maybe.Maybe _1_2) = GHC.Internal.Types.Double
+type instance forall (_1_4 :: GHC.Internal.Types.Bool). T8953.Poly (_1_4 :: GHC.Internal.Types.Bool) = GHC.Internal.Types.Int
 type family T8953.Silly :: k_0 -> Type
 type instance T8953.Silly = (GHC.Internal.Data.Proxy.Proxy :: (Type ->
                                                                Type) ->

@@ -252,13 +252,13 @@ type family Index (s :: *) :: *
 type family IxValue (m :: *) :: *
 #endif
 
-type instance Index   (e -> a) = e
-type instance IxValue (e -> a) = a
-type instance Index   [a] = Int
+type instance Index   (e -> _) = e
+type instance IxValue (_ -> a) = a
+type instance Index   [_] = Int
 type instance IxValue [a] = a
 
 #if __GLASGOW_HASKELL__ >= 800
-type instance Index   (NonEmpty a) = Int
+type instance Index   (NonEmpty _) = Int
 type instance IxValue (NonEmpty a) = a
 #endif
 

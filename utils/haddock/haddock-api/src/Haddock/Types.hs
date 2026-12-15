@@ -830,7 +830,7 @@ instance WrapXRec DocNameI (HsType DocNameI) where
   wrapXRec = noLocA
 
 type instance Anno DocName = SrcSpanAnnN
-type instance Anno (HsTyVarBndr flag DocNameI) = SrcSpanAnnA
+type instance Anno (HsTyVarBndr _ DocNameI) = SrcSpanAnnA
 type instance Anno [LocatedA (HsType DocNameI)] = SrcSpanAnnA
 type instance Anno (HsType DocNameI) = SrcSpanAnnA
 type instance Anno (DataFamInstDecl DocNameI) = SrcSpanAnnA
@@ -857,7 +857,7 @@ type instance Anno (OverlapMode DocNameI) = SrcSpanAnnA
 type instance Anno (CType DocNameI) = SrcSpanAnnA
 type instance Anno (Header DocNameI) = SrcSpanAnnA
 type instance Anno (HsModifierOf (LocatedA (HsType DocNameI)) DocNameI) = SrcSpanAnnA
-type instance Anno (HsContextDetails DocNameI a) = SrcSpanAnnA
+type instance Anno (HsContextDetails DocNameI _) = SrcSpanAnnA
 type instance Anno (HsGadtTelescope DocNameI) = SrcSpanAnnA
 
 type XRecCond a =
@@ -1047,7 +1047,7 @@ type instance XGeneratedDocString DocNameI = NoExtField
 type instance XXHsDocString       DocNameI = DataConCantHappen
 
 type instance XXPat DocNameI = DataConCantHappen
-type instance XXHsBindsLR DocNameI a = DataConCantHappen
+type instance XXHsBindsLR DocNameI _ = DataConCantHappen
 
 type instance XSplicePat DocNameI = DataConCantHappen
 

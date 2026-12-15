@@ -310,14 +310,14 @@ data CTypeGhc = CTypeGhc
 type instance XStaticTarget   GhcPs      = SourceText
 type instance XStaticTarget   GhcRn      = StaticTargetGhc
 type instance XStaticTarget   GhcTc      = StaticTargetGhc
-type instance XDynamicTarget (GhcPass p) = NoExtField
-type instance XXCCallTarget  (GhcPass p) = DataConCantHappen
+type instance XDynamicTarget (GhcPass _) = NoExtField
+type instance XXCCallTarget  (GhcPass _) = DataConCantHappen
 
-type instance XCType   (GhcPass p) = CTypeGhc
-type instance XXCType  (GhcPass p) = DataConCantHappen
+type instance XCType   (GhcPass _) = CTypeGhc
+type instance XXCType  (GhcPass _) = DataConCantHappen
 
-type instance XHeader  (GhcPass p) = SourceText
-type instance XXHeader (GhcPass p) = DataConCantHappen
+type instance XHeader  (GhcPass _) = SourceText
+type instance XXHeader (GhcPass _) = DataConCantHappen
 
 deriving instance Eq (Header (GhcPass p))
 

@@ -251,7 +251,7 @@ class (Outputable (DiagnosticHint a), HasDefaultDiagnosticOpts (DiagnosticOpts a
   -- | Type of hint this diagnostic can provide.
   -- By default, this is 'GhcHint'.
   type DiagnosticHint a
-  type DiagnosticHint a = GhcHint
+  type DiagnosticHint _ = GhcHint
 
   -- | Extract the error message text from a 'Diagnostic'.
   diagnosticMessage :: DiagnosticOpts a -> a -> DecoratedSDoc
@@ -374,8 +374,8 @@ mkDecoratedError hints docs = DiagnosticMessage (mkDecorated docs) ErrorWithoutF
 -- no matter what), or influenced by the specific state of the 'DynFlags' at
 -- the moment of the creation of a new 'Diagnostic'. For example, a parsing
 -- error is /always/ going to be an error, whereas a 'WarningWithFlag
--- Opt_WarnUnusedTypePatterns' might turn into an error due to '-Werror' or
--- '-Werror=unused-type-patterns'. Interpreting a 'DiagnosticReason' together
+-- Opt_WarnTypeDefaults' might turn into an error due to '-Werror' or
+-- '-Werror=type-defaults'. Interpreting a 'DiagnosticReason' together
 -- with its associated 'Severity' gives us the full picture.
 data DiagnosticReason
   = WarningWithoutFlag

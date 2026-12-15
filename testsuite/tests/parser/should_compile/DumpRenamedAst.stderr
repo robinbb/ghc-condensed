@@ -332,8 +332,7 @@
                  []))
                {Name: DumpRenamedAst.Length})
               (HsOuterImplicit
-               [{Name: a}
-               ,{Name: as}])
+               [{Name: as}])
               [(HsValArg
                 (NoExtField)
                 (L
@@ -360,21 +359,17 @@
                       []
                       (EpaComments
                        []))
-                     (HsTyVar
-                      (EpTok
-                       (EpaSpan { <no location info> }))
-                      (NotPromoted)
-                      (L
-                       (EpAnn
-                        (EpaSpan { DumpRenamedAst.hs:13:11 })
-                        (NameAnnTrailing
-                         [])
-                        (EpaComments
-                         []))
-                       (WithUserRdr
+                     (HsWildCardTy
+                      (HoleVar
+                       (L
+                        (EpAnn
+                         (EpaSpan { DumpRenamedAst.hs:13:11 })
+                         (NameAnnTrailing
+                          [])
+                         (EpaComments
+                          []))
                         (Unqual
-                         {OccName: a})
-                        {Name: a}))))
+                         {OccName: _})))))
                     (L
                      (EpAnn
                       (EpaSpan { DumpRenamedAst.hs:13:13 })
@@ -2190,8 +2185,7 @@
              []))
            {Name: DumpRenamedAst.Nat})
           (HsOuterImplicit
-           [{Name: a}
-           ,{Name: k}])
+           [{Name: k}])
           [(HsValArg
             (NoExtField)
             (L
@@ -2220,21 +2214,17 @@
                   []
                   (EpaComments
                    []))
-                 (HsTyVar
-                  (EpTok
-                   (EpaSpan { <no location info> }))
-                  (NotPromoted)
-                  (L
-                   (EpAnn
-                    (EpaSpan { DumpRenamedAst.hs:19:23 })
-                    (NameAnnTrailing
-                     [])
-                    (EpaComments
-                     []))
-                   (WithUserRdr
+                 (HsWildCardTy
+                  (HoleVar
+                   (L
+                    (EpAnn
+                     (EpaSpan { DumpRenamedAst.hs:19:23 })
+                     (NameAnnTrailing
+                      [])
+                     (EpaComments
+                      []))
                     (Unqual
-                     {OccName: a})
-                    {Name: a}))))
+                     {OccName: _})))))
                 (L
                  (EpAnn
                   (EpaSpan { DumpRenamedAst.hs:19:28-36 })

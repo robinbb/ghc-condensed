@@ -356,7 +356,7 @@ instance Lens.FoldableWithIndex    (E V2) V2 where ifoldMap  = WithIndex.ifoldMa
 instance Lens.TraversableWithIndex (E V2) V2 where itraverse = WithIndex.itraverse
 #endif
 
-type instance Index (V2 a) = E V2
+type instance Index (V2 _) = E V2
 type instance IxValue (V2 a) = a
 
 instance Ixed (V2 a) where

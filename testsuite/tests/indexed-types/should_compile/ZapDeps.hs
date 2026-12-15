@@ -23,7 +23,7 @@ type instance F (HList xs) = HList (FX xs)
 type FX :: forall k. k -> F k
 type family FX a
 type instance FX @Type a = F a
-type instance FX @[k] (x:xs) = FX x : FX xs
+type instance FX @[_] (x:xs) = FX x : FX xs
 
 myToSing :: FX (FX xs) ~ xs => F (HList xs) -> ()
 myToSing (HCons x) = withSomeSing x

@@ -10,7 +10,7 @@ import Data.Int (Int)
 import Prelude (error, type (~))
 
 type family IsJust (m :: Maybe k) :: Bool where
-  IsJust ('Just x) = 'True
+  IsJust ('Just _) = 'True
   IsJust 'Nothing  = 'False
 
 f :: forall k (m :: Maybe k). (IsJust m ~ 'True) => Int -> Int

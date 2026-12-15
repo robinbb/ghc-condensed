@@ -210,7 +210,7 @@ data instance StrangeFunctionsFam a b c
   deriving Functor
 
 data family   StrangeGADTFam x y
-data instance StrangeGADTFam a b where
+data instance StrangeGADTFam _ _ where
     T10Fam :: Ord d            => d        -> StrangeGADTFam c d
     T11Fam ::                     Int      -> StrangeGADTFam e Int
     T12Fam :: c ~ Int          => c        -> StrangeGADTFam f Int

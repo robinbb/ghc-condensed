@@ -45,7 +45,7 @@ type family GOld (f :: Type -> Type) where
 type Newtype' a = NewtypeErr a (MetaDataNewtype (MetaOf (Rep a)))
 
 type family NewtypeErr a (b :: Bool) :: Constraint where
-  NewtypeErr a 'True = ()
+  NewtypeErr _ 'True = ()
   NewtypeErr a 'False = TypeError
     ('Text "The type " ':<>: 'ShowType a ':<>: 'Text " is not a newtype.")
 

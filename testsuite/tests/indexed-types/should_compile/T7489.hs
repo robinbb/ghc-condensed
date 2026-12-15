@@ -11,6 +11,6 @@ data Debit
 
 data family Account (s :: Type) (t :: Type)
 
-data instance Account Int t where
+data instance Account Int _ where
   CAccount :: Account Int Credit
   DAccount :: {  debitAccountPostings :: [Int] } -> Account Int Debit

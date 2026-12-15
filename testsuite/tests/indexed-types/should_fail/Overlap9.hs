@@ -13,7 +13,7 @@ import Text.Show (Show(show))
 
 type family F a where
   F Int = Bool
-  F a   = Int
+  F _   = Int
 
 g :: Show a => a -> F a
 g x = length (show x)

@@ -12,6 +12,6 @@ class C (a :: Type) where
   type U z :: a
 
 instance C () where
-  type U z = '()
+  type U _ = '()
 
 deriving instance C (Identity a)

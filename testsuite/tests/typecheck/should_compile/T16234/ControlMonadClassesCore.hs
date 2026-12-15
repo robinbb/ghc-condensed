@@ -17,7 +17,7 @@ type family FindTrue
   (bs :: [Bool])
   :: Peano
   where
-  FindTrue ('True ': t) = 'Zero
+  FindTrue ('True ': _) = 'Zero
   FindTrue ('False ': t) = 'Succ (FindTrue t)
 
 type Find eff (m :: Type -> Type) =

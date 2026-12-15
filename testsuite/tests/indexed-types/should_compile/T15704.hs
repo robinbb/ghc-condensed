@@ -12,4 +12,4 @@ data family D :: k
 type family F (a :: k) :: Type
 
 type instance F D = Int
-type instance F (D a) = Char
+type instance F (D _) = Char

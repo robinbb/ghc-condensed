@@ -40,7 +40,7 @@ data FConst (a :: Type) (b :: Fields)
 data FApply (a :: Type -> Type -> Type) b c (d :: Fields)
 data FMap (a :: Type -> Type) b (d :: Fields)
 
-type instance MyFun (FConst a b) = a
+type instance MyFun (FConst a _) = a
 type instance MyFun (FApply b c d a) = b (MyFun (c a)) (MyFun (d a))
 type instance MyFun (FMap b c a) = b (MyFun (c a))
 

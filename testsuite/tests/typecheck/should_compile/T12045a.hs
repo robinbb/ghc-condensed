@@ -65,8 +65,8 @@ foo :: T2 @Type Maybe -> T2 @(Type -> Type) Int -> Type
 foo _ _ = undefined
 
 data family D (a :: k)
-data instance D @Type a = DBool
-data instance D @(Type -> Type) b = DChar
+data instance D @Type _ = DBool
+data instance D @(Type -> Type) _ = DChar
 
 class C a where
   tc :: (D a) -> Int

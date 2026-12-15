@@ -19,7 +19,7 @@ $( return [ KiSigD (mkName "Equals")
               (TypeFamilyHead
                 (mkName "Equals")
                 [ KindedTV (mkName "a") BndrReq (VarT (mkName "k"))
-                , KindedTV (mkName "b") BndrReq (VarT (mkName "k")) ]
+                , KindedTV (mkName "_") BndrReq (VarT (mkName "k")) ]
                 ( TyVarSig (KindedTV (mkName "r") () (VarT (mkName "k"))))
                 Nothing)
               [ TySynEqn Nothing
@@ -27,8 +27,8 @@ $( return [ KiSigD (mkName "Equals")
                                (VarT (mkName "a")))
                          (ConT (mkName "Int"))
               , TySynEqn Nothing
-                         (AppT (AppT (ConT (mkName "Equals")) (VarT (mkName "a")))
-                               (VarT (mkName "b")))
+                         (AppT (AppT (ConT (mkName "Equals")) (VarT (mkName "_a")))
+                               (VarT (mkName "_b")))
                          (ConT (mkName "Bool")) ] ])
 
 a :: Equals b b
@@ -41,15 +41,15 @@ $( return [ KiSigD (mkName "Foo") (ArrowT `AppT` VarT (mkName "k") `AppT` StarT)
           , ClosedTypeFamilyD
                (TypeFamilyHead
                 (mkName "Foo")
-                [ KindedTV (mkName "a") BndrReq (VarT (mkName "k"))]
+                [ KindedTV (mkName "_") BndrReq (VarT (mkName "k"))]
                 (KindSig StarT ) Nothing )
                 [ TySynEqn Nothing
                            (AppT (AppKindT (ConT (mkName "Foo")) StarT)
-                                 (VarT (mkName "a")))
+                                 (VarT (mkName "_a")))
                            (ConT (mkName "Int"))
                 , TySynEqn Nothing
                            (AppT (AppKindT (ConT (mkName "Foo")) (AppT (AppT ArrowT StarT) (StarT)))
-                                 (VarT (mkName "a")))
+                                 (VarT (mkName "_a")))
                            (ConT (mkName "Bool")) ] ])
 c :: Foo Int
 c = 5

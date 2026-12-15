@@ -7,4 +7,4 @@ import Data.Bool (Bool)
 data Foo a = Bar (F a)
 
 type family F a where
-  F (Foo a) = Bool
+  F (Foo _) = Bool

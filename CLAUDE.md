@@ -995,6 +995,65 @@ longer uses; a CPP macro instantiated at several types (binary's
 yields `Int`) are written out by hand or healed in the generated module by
 the corpus wrapper.
 
+An unused type pattern is an error with no flag as well (2026-12-15,
+`DELETED-WARNINGS.md`): a type variable bound by the patterns of a type
+family or data family instance (a `type instance`, a `data instance`, an
+equation of a closed family, an associated instance or default) and not used
+on the right-hand side stops the module (GHC-40910 with the
+`UnusedNameTypePattern` provenance), under `-w` too; a variable that occurs
+twice in the patterns is an equality and counts as a use, the class variable
+of an associated instance is used, and an underscore name is never reported.
+The compiler reports the site at the equation's first type pattern, not at
+the variable, and names the variable in the message. The fix is `_`,
+accepted in every such position (a data or newtype instance head, a
+GADT-style head, a kind annotation: `(_ :: _)`), or `_name` for a variable
+an explicit `forall` binds, since a wildcard cannot be a telescope binder
+and the binder occurs twice (telescope and pattern, or telescope and a
+binder's kind): `_build-work/rewrite-utp.rb` does both from a site list
+(`path<TAB>line<TAB>col<TAB>name`), reading the left-hand side forward to
+its `=`, `where` or `::`, and logs each replacement for `shift-utp.rb`,
+which moves the columns an expected output names after it on the same line.
+A CPP macro whose argument serves a class instance head too takes `_name`
+(vector's `deriveNewtypeInstances`), a Template Haskell test that builds an
+equation from `mkName` strings names its variable `_a`, and a reified
+instance re-spliced with its binders made explicit binds its kind variable,
+so the source names it `(x :: _k)` (T8884). Measured with the Hadrian
+measurement root (8 tree sites), the sweep (877 variables at 667 positions
+in 357 test-root files; the code is shared with the other unused-binder
+errors, so the sites are filtered by the flag's tag in the task outputs) and
+a wrapper-root corpus build with the typecheck scan beside it (445 corpus
+sites in 84 files; the scan found eleven the build had not reported, in
+generic-random, ixset-typed and servant). Two defects of that measurement,
+found by the first test run: the corpus site parser kept one variable per
+position, where the compiler reports every unused variable of an equation at
+the same position (254 names recovered by re-parsing the wrapper's logs;
+`utp-sites.rb` is keyed by position and name now, and reads a long name the
+message wraps onto its next line, which hid servant's `description` and
+`responseContentType`), and the compiler's own sources are compiled by the
+bootstrap compiler, whose check does not report a variable nested in a
+pattern (`XRec (GhcPass p) a = XRecGhc a` passes GHC 9.14.1), so only
+haddock's typecheck pass of a test run reads them with the fork's compiler,
+stopping at the first failing module: `_build-work/scan-tf-text.rb` scans
+`compiler/` and `ghc/` by text for such variables (168 sites in 13 files,
+nearly all `(GhcPass p)` extension-point instances of GHC.Hs), and the
+haddock command of a failed run, rerun from the repo root with
+`--optghc=-fkeep-going` (35 s), confirms the sources clean. The testsuite
+run then taught the rewriter three rules: a binder of an explicit `forall`
+is renamed over the whole left-hand side from the `forall` itself, whether
+it is reported inside its parentheses (`(x :: k)`), occurs only in the
+telescope or three times (`forall dup dup dup`), since a wildcard binder is
+an error and `-Wunused-foralls`' error does not exempt an underscore name
+(`_b` keeps a should_fail test's GHC-54180 point and loses the GHC-40910
+beside it); a site reported at a splice (`$(`, `[d|` with nothing before the
+column) belongs to the spliced equation, rewritten in the quote or the
+`mkName` string, never to the text at the splice (the first pass wrote `_`
+into a quoted family head); and a should_fail test whose error a wildcard
+would change takes `_name` (SimpleFail13's illegal family application,
+SimpleFail2a's mismatched index). Outside the sweep's reach, found by the
+run: `.bkp` files, a `.hs-boot`, GHCi scripts typing instances, TH builders
+and reifiers (T6018th, TH_reifyDecl1), determ004, and haddock's html-test
+and hoogle-test fixtures, whose refs are accepted.
+
 The `-fwarn-⟨wflag⟩` and `-fno-warn-⟨wflag⟩` spellings, `-Wnot` and twelve
 deprecated warning names are gone (2026-12-13, `DELETED-WARNINGS.md`): a
 flag is spelt `-W`, `-Wno-`, `-Werror=`, `-Wwarn=` or `-Wno-error=` only,

@@ -11,7 +11,7 @@ import GHC.TypeLits
 type family IsTypeLit a where
   IsTypeLit Nat    = 'True
   IsTypeLit Symbol = 'True
-  IsTypeLit a      = 'False
+  IsTypeLit _      = 'False
 
 data T :: forall a. (IsTypeLit a ~ 'True) => a -> Type where
   MkNat    :: T 42

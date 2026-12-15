@@ -17,17 +17,17 @@ data family Sing (a :: k)
 
 data Inventory a = Empty | More (Inventory a) a
 
-data instance Sing (l :: Inventory a) where
+data instance Sing (_ :: Inventory _) where
   Nil :: Sing Empty
   Snoc :: Sing bs -> Sing b -> Sing (More bs b)
 
 data KeySegment = Numic Nat | Symic Symbol
 
-data instance Sing (n :: KeySegment) where
+data instance Sing (_ :: KeySegment) where
   Numic' :: Sing n -> Sing (Numic n)
   Symic' :: Sing ss -> Sing (Symic ss)
 
-data instance Sing (k :: [KeySegment]) where
+data instance Sing (_ :: [KeySegment]) where
   Root' :: Sing ('[] :: [KeySegment])
   Symic'' :: Sing p -> Sing k -> Sing (Symic k ': p)
   Numic'' :: Sing p -> Sing k -> Sing (Numic k ': p)
@@ -59,23 +59,23 @@ type key `KeyNotIn` inv = Intersect (More Empty key) inv ~ Empty
 type (lhs `UnderDisjoint` post) rhs = Intersect ((lhs `BuriedUnder` post) Empty) rhs ~ Empty
 
 type family Intersect (l :: Inventory a) (r :: Inventory a) :: Inventory a where
-  Intersect Empty r = Empty
-  Intersect l Empty = Empty
+  Intersect Empty _ = Empty
+  Intersect _ Empty = Empty
   Intersect (More ls l) r = InterAppend (Intersect ls r) r l
 
 type family InterAppend (l :: Inventory a)
                         (r :: Inventory a)
                         (one :: a)
             :: Inventory a where
-  InterAppend acc Empty one = acc
-  InterAppend acc (More rs one) one = More acc one
-  InterAppend acc (More rs r) one = InterAppend acc rs one
+  InterAppend acc Empty _ = acc
+  InterAppend acc (More _ one) one = More acc one
+  InterAppend acc (More rs _) one = InterAppend acc rs one
 
 type family BuriedUnder (sub :: Inventory [KeySegment])
                         (post :: [KeySegment])
                         (inv :: Inventory [KeySegment])
             :: Inventory [KeySegment] where
-  BuriedUnder Empty post inv = inv
+  BuriedUnder Empty _ inv = inv
   BuriedUnder (More ps p) post inv = More ((ps `BuriedUnder` post) inv) (p `Under` post)
 
 

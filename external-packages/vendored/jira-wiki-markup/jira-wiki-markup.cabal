@@ -38,7 +38,6 @@ common common-options
   ghc-options:         -Wall
                        -Wmissing-export-lists
                        -Wredundant-constraints
-                       -Wunused-type-patterns
   if impl(ghc >= 8.2)
     ghc-options:         -Wmissing-home-modules
   if impl(ghc >= 8.4)

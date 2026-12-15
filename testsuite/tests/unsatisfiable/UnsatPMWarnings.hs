@@ -15,7 +15,7 @@ data MyGADT a where
 type IsBool :: Type -> Constraint
 type family IsBool a where
   IsBool Bool = ()
-  IsBool a    = Unsatisfiable (Text "Must be Bool")
+  IsBool _    = Unsatisfiable (Text "Must be Bool")
 
 foo :: IsBool a => MyGADT a -> Void
 foo x = case x of {}

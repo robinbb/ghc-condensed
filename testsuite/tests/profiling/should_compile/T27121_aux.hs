@@ -289,9 +289,9 @@ data ServerNotOrReq m where
 
 type TMessage :: forall f t. Method f t -> Type
 type family TMessage m where
-  TMessage (Method_CustomMethod s :: Method f t) = ()
-  TMessage (m :: Method f Request) = TRequestMessage m
-  TMessage (m :: Method f Notification) = TNotificationMessage m
+  TMessage (Method_CustomMethod _ :: Method _ _) = ()
+  TMessage (m :: Method _ Request) = TRequestMessage m
+  TMessage (m :: Method _ Notification) = TNotificationMessage m
 
 
 data TNotificationMessage (m :: Method f Notification) = TNotificationMessage

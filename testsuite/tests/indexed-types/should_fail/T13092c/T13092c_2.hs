@@ -7,4 +7,4 @@ import Data.Bool (Bool)
 import T13092c_1
 
 data X
-type instance F (X, b) = Bool
+type instance F (X, _) = Bool

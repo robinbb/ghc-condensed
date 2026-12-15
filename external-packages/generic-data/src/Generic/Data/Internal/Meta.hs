@@ -265,7 +265,7 @@ type family GConIdNamed' (n :: Symbol) (f :: k -> Type) (i :: Nat) (o :: Maybe N
   GConIdNamed' n (M1 D _c f) i r = GConIdNamed' n f i r
   GConIdNamed' n (f :+: g) i r = GConIdNamed' n f i (GConIdNamed' n g (i + NConstructors f) r)
   GConIdNamed' n (M1 C ('MetaCons n _f _s) _g) i _r = 'Just i
-  GConIdNamed' n (M1 C ('MetaCons _n _f _s) _g) _i r = r
+  GConIdNamed' _ (M1 C ('MetaCons _n _f _s) _g) _i r = r
   GConIdNamed' _n V1 _i r = r
 
 type family GConIdNamedIf (n :: Symbol) (t :: Type) (o :: Maybe Nat) :: Nat where
@@ -326,13 +326,13 @@ type family ErrorIfEmpty (fname :: Symbol) (a :: Type) (b :: Bool) :: () where
   ErrorIfEmpty fname a 'True = TypeError
     ('Text "The function '" ':<>: 'Text fname
     ':<>: 'Text "' cannot be used with the empty type " ':<>: 'ShowType a)
-  ErrorIfEmpty fname a 'False = '()
+  ErrorIfEmpty _ _ 'False = '()
 
 -- * Type families
 
 -- | 'Meta' field of the 'M1' type constructor.
 type family MetaOf (f :: Type -> Type) :: Meta where
-  MetaOf (M1 i d f) = d
+  MetaOf (M1 _ d _) = d
 
 -- Variable names borrowed from the documentation on 'Meta'.
 
@@ -358,7 +358,7 @@ type family MetaConsName (m :: Meta) :: Symbol where
 
 -- | Fixity of the constructor ('MetaCons').
 type family MetaConsFixity (m :: Meta) :: FixityI where
-  MetaConsFixity ('MetaCons _n f s) = f
+  MetaConsFixity ('MetaCons _n f _) = f
 
 -- | @True@ for a record constructor ('MetaCons').
 type family MetaConsRecord (m :: Meta) :: Bool where
@@ -389,4 +389,4 @@ type DummyMeta = 'MetaData "" "" "" 'False
 
 -- | Remove an 'M1' type constructor.
 type family   UnM1 (f :: k -> Type) :: k -> Type
-type instance UnM1 (M1 i c f) = f
+type instance UnM1 (M1 _ _ f) = f

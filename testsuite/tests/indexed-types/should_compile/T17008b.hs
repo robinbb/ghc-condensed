@@ -9,7 +9,7 @@ type family ConstType1 (a :: Type) :: Type where
 
 type F1 :: ConstType1 a -> Type
 type family F1 x where
-  F1 @a (x :: ConstType1 a) = a
+  F1 @a (_ :: ConstType1 a) = a
 
 type F2 :: ConstType1 a -> ConstType1 a
 type family F2 x where
@@ -22,7 +22,7 @@ type ConstType2 (a :: Type) = Type
 
 type G1 :: ConstType2 a -> Type
 type family G1 x where
-  G1 @a (x :: ConstType2 a) = a
+  G1 @a (_ :: ConstType2 a) = a
 
 type G2 :: ConstType2 a -> Type
 type family G2 x where
@@ -36,10 +36,10 @@ type Id1 (a :: Type) = a
 type family H (a :: Type) :: Type where
   H (Id1 a) = a
 type family I (x :: Id1 a) :: Type where
-  I (x :: Id1 a) = a
+  I (_ :: Id1 a) = a
 
 type family Id2 (a :: Type) :: Type where
   Id2 a = a
 
 type family J (x :: Id2 a) :: Type where
-  J (x :: Id2 a) = a
+  J (_ :: Id2 a) = a

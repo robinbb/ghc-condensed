@@ -1163,8 +1163,8 @@ ix n f = fmap to . gix n f . from
 
 type family GSize (f :: Type -> Type)
 type instance GSize U1 = Z
-type instance GSize (K1 i c) = S Z
-type instance GSize (M1 i c f) = GSize f
+type instance GSize (K1 _ _) = S Z
+type instance GSize (M1 _ _ f) = GSize f
 type instance GSize (a :*: b) = Add (GSize a) (GSize b)
 
 class GIxed n s t a b | n s -> a, n t -> b, n s b -> t, n t a -> s where
@@ -1229,8 +1229,8 @@ type instance Subtract Z x = x
 type instance Subtract (S x) (S y) = Subtract x y
 
 type family GT x y
-type instance GT Z x = F
-type instance GT (S x) Z = T
+type instance GT Z _ = F
+type instance GT (S _) Z = T
 type instance GT (S x) (S y) = GT x y
 
 type N0 = Z

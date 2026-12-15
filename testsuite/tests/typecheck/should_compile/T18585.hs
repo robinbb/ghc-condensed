@@ -25,7 +25,7 @@ instance Category (->)
 type SelfDom :: (i -> j) -> Cat i -> Cat i
 type family SelfDom (f :: i -> j) (k :: Cat i) :: Cat i where
   SelfDom p p = Op p
-  SelfDom f p = p
+  SelfDom _ p = p
 
 type family DefaultCat (i :: Type) = (res :: Cat i) | res -> i
 type instance DefaultCat Type = (->)
@@ -36,9 +36,9 @@ class
   ) => Functor (f :: i -> j) where
 
   type Dom f :: Cat i
-  type Dom (f :: i -> j) = SelfDom f (DefaultCat i)
+  type Dom (f :: i -> _) = SelfDom f (DefaultCat i)
 
   type Cod f :: Cat j
-  type Cod (f :: i -> j) = DefaultCat j
+  type Cod (_ :: _ -> j) = DefaultCat j
 
 instance Functor IO

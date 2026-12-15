@@ -17,7 +17,7 @@ data Foo a b c d
     E a b c d |
     F a b c d
 
-data instance Sing (z_awDE :: Foo a b c d) where
+data instance Sing (_ :: Foo _ _ _ _) where
     SA :: Sing a -> Sing b -> Sing c -> Sing d -> Sing ('A a b c d)
     SB :: Sing a -> Sing b -> Sing c -> Sing d -> Sing ('B a b c d)
     SC :: Sing a -> Sing b -> Sing c -> Sing d -> Sing ('C a b c d)

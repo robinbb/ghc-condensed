@@ -9,7 +9,7 @@ import Data.Kind
 import Data.Proxy
 
 type family TrivialFamily t :: Type
-type instance TrivialFamily (t :: Type) = Bool
+type instance TrivialFamily (_ :: Type) = Bool
 
 data R where
     R :: Proxy Bool -> R

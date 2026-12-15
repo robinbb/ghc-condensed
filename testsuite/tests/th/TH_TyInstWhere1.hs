@@ -7,7 +7,7 @@ import Data.Int (Int)
 
 $([d| type family F (a :: k) (b :: k) :: Bool where
         F a a = True
-        F a b = False |])
+        F _ _ = False |])
 
 data Proxy a = P
 

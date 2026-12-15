@@ -12,7 +12,7 @@ class C a where
   type St a :: Type
 
 instance C Int where
-  data    Sd a = MkSd -- :: Type   -- Looks like a nullary data instance decl
+  data    Sd _a = MkSd -- :: Type   -- Looks like a nullary data instance decl
   data    Sd Int = SdC Char
   newtype Sn Int = SnC Char
   type    St Int = Char

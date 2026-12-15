@@ -8,5 +8,5 @@ type family IxKind (m :: Type) :: Type
 type family Value (m :: Type) :: IxKind m -> Type
 data T (k :: Type) (f :: k -> Type) = MkT
 
-type instance IxKind (T k f) = k
-type instance Value (T k f) = f
+type instance IxKind (T k _) = k
+type instance Value (T _ f) = f

@@ -14,8 +14,8 @@ import Data.Type.Bool
 
 
 type family Bar x y where
-  Bar (x :: a) (y :: b) = Int
-  Bar (x :: c) (y :: d) = Bool   -- a,b,c,d should be TyVarTvs and unify appropriately
+  Bar (_ :: _) (_ :: _) = Int
+  Bar (_ :: _) (_ :: _) = Bool   -- a,b,c,d should be TyVarTvs and unify appropriately
 
 
   -- the two k's, even though they have different scopes, should unify in the
@@ -31,8 +31,8 @@ data T0 a = forall k (b :: k). MkT0 (T0 b) Int
 
   -- k and j should unify
 type family G x a where
-  G Int (b :: k) = Int
-  G Bool (c :: j) = Bool
+  G Int (_ :: _) = Int
+  G Bool (_ :: _) = Bool
 
 -- this last example just checks that GADT pattern-matching on kinds still works.
 -- nothing new here.

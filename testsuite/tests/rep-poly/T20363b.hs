@@ -14,7 +14,7 @@ data Nat = Zero | Suc Nat
 
 type NestedTupleRep :: Nat -> RuntimeRep -> RuntimeRep
 type family NestedTupleRep n r where
-  NestedTupleRep Zero    r = TupleRep '[]
+  NestedTupleRep Zero    _ = TupleRep '[]
   NestedTupleRep (Suc n) r = TupleRep '[ r, NestedTupleRep n r ]
 
 type NestedTuple
@@ -23,7 +23,7 @@ type NestedTuple
         .  TYPE r
         -> TYPE ( NestedTupleRep n r )
 type family NestedTuple n a where
-  NestedTuple Zero    @r a = (# #)
+  NestedTuple Zero    @_ _ = (# #)
   NestedTuple (Suc n) @r a = (# a, NestedTuple n @r a #)
 
 type NestedTupleNT

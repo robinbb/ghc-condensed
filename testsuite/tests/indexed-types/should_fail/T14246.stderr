@@ -1,5 +1,5 @@
 T14246.hs:22:5: error: [GHC-91510]
-    • Illegal polymorphic type: forall (t :: v). f t
+    • Illegal polymorphic type: forall (t :: _1). f t
     • In the equations for closed type family ‘KLN’
       In the type family declaration for ‘KLN’
 

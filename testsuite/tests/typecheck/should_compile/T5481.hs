@@ -5,6 +5,6 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 class Foo a b where
     type X a
-    type X a = b
+    type X _ = b
     type Y b
-    type Y b = a
+    type Y _ = a

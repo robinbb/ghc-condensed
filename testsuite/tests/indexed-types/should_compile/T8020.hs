@@ -8,7 +8,7 @@ import Data.Int (Int)
 
 type family F a b where
   F (Maybe a) [a] = Int
-  F b c           = Bool
+  F _ _           = Bool
 
 data Proxy a = P
 

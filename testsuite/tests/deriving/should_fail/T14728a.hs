@@ -14,7 +14,7 @@ class C (a :: Type) where
 
 instance C () where
   type T () '() = Bool
-  type U z = '()
+  type U _ = '()
 
 deriving instance C (Identity a)
 

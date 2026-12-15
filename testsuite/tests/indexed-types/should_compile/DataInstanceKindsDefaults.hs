@@ -17,8 +17,8 @@ data family B :: k -> k
 data instance B a = MkB a
 
 data family C :: k -> k
-data instance C a where MkC :: a -> C a
+data instance C _ where MkC :: a -> C a
 
 data family D :: k -> k
-newtype instance D a where MkD :: a -> D a
+newtype instance D _ where MkD :: a -> D a
 

@@ -62,7 +62,7 @@ class Eq a => RenderRouteNested a where
     --
     -- @since 1.7.0.0
     type ParentArgs a :: Type
-    type ParentArgs a = ()
+    type ParentArgs _ = ()
 
     -- | Render the fragment of the route. To form a complete route, you'll
     -- need to 'mappend' this with the result from the parent 'renderRoute'

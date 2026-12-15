@@ -36,13 +36,13 @@ type family (as :: [k]) ++ (bs :: [k]) :: [k] where
 infixr 5 ++
 
 type family Head (xs :: [k]) :: k where
-    Head (x ': xs) = x
+    Head (x ': _) = x
     Head '[]       = TypeError ( 'Text
       "Head -- empty type-level list."
      )
 
 type family Tail (xs :: [k]) :: [k] where
-    Tail (x ': xs) = xs
+    Tail (_ ': xs) = xs
     Tail '[]       = TypeError ( 'Text
       "Tail -- empty type-level list."
      )

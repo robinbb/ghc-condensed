@@ -21,8 +21,8 @@ evil = eqTypeRep (case (typeRepKind (typeRep :: TypeRep Dat)) of
 
 
 data family Cast k l r
-newtype instance Cast Nat l r = CastNat { runCastNat :: l }
-newtype instance Cast Symbol l r = CastSymbol { runCastSymbol :: r }
+newtype instance Cast Nat l _ = CastNat { runCastNat :: l }
+newtype instance Cast Symbol _ r = CastSymbol { runCastSymbol :: r }
 
 {-# NOINLINE castHelper #-}
 castHelper :: Maybe (a :~~: b) -> Cast a l r -> Cast b l r

@@ -9,7 +9,7 @@ import Data.Kind (Type)
 
 data family Sing (a :: k)
 
-newtype instance Sing (f :: k1 ~> k2) =
+newtype instance Sing (f :: _ ~> _) =
   SLambda { applySing :: forall t. Sing t -> Sing (Apply f t) }
 
 data TyFun :: Type -> Type -> Type

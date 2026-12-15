@@ -15,7 +15,7 @@ import Data.Maybe (Maybe(Just, Nothing))
 
 data family Sing (a :: k)
 
-data instance Sing (z :: Maybe a) where
+data instance Sing (_ :: Maybe _) where
   SNothing :: Sing Nothing
   SJust :: Sing x -> Sing (Just x)
 

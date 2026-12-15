@@ -32,7 +32,7 @@ instance Eq ( Concrete2 a ) where
 type X :: Type -> TK
 type family X a
 
-type instance X (target y) = y
+type instance X (_ y) = y
 type instance X (a, b) = TKProduct (X a) (X b)
 type instance X (a, b, c) = TKProduct (TKProduct (X a) (X b)) (X c)
 

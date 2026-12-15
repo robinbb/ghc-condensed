@@ -7,4 +7,4 @@ import Data.Kind
 
 type F :: (forall a. g a) -> Type
 type family F f :: Type where
-  F (f :: forall a. g a) = Int
+  F (_ :: forall a. _ a) = Int

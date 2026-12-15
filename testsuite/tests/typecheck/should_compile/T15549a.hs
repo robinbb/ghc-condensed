@@ -6,7 +6,7 @@ import Data.Proxy
 import Data.Void
 
 data family Sing (a :: k)
-data instance Sing (z :: Void)
+data instance Sing (_ :: Void)
 
 type family Rep a
 class SGeneric a where

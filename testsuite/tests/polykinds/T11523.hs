@@ -25,7 +25,7 @@ class (Functor p, Dom p ~ Op p, Cod p ~ Nat p (->)) => Category @i p where
   type Op p :: Cat i
   type Op p = Y p
   type Ob p :: i -> Constraint
-  type Ob p = Vacuous
+  type Ob _ = Vacuous
 
 class (Category (Dom f), Category (Cod f)) => Functor (f :: i -> j) where
   type Dom f :: Cat i

@@ -10,7 +10,7 @@ import Data.Proxy
 
 type family TEq t s where
   TEq t t = 'True
-  TEq t s = 'False
+  TEq _ _ = 'False
 data family T a
 
 foo :: Proxy (TEq (T Int) (T Bool)) -> Proxy 'False

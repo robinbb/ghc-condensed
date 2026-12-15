@@ -18,8 +18,8 @@ deriving instance Generic (P Int)
 
 -- This gets trickier for data families
 data family D a b
-data instance D Char b
-data instance D Int b
+data instance D Char _
+data instance D Int _
 data instance D () ()
 
 -- Bad: second argument is instantiated

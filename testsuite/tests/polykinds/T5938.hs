@@ -9,6 +9,6 @@ import Data.Int (Int)
 import Data.Kind (Type)
 
 type family KindFam (a :: k)
-type instance KindFam (a :: Type) = Int
-type instance KindFam (a :: Bool) = Bool
-type instance KindFam (a :: Maybe k) = Char -- doesn't work
+type instance KindFam (_ :: Type) = Int
+type instance KindFam (_ :: Bool) = Bool
+type instance KindFam (_ :: Maybe _) = Char -- doesn't work

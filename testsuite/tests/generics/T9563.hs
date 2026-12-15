@@ -16,6 +16,6 @@ data instance F A a = AData a
   deriving (Generic, Generic1)
 
 data family G a b c d
-data instance G Int b Float d = H deriving Generic
+data instance G Int _ Float _ = H deriving Generic
 
 deriving instance Generic1 (G Int b Float)

@@ -169,7 +169,7 @@ type instance ConLikeP GhcPs = RdrName          -- IdOccP GhcPs
 type instance ConLikeP GhcRn = WithUserRdr Name -- IdOccP GhcRn
 type instance ConLikeP GhcTc = ConLike
 
-type instance XHsRecFields (GhcPass p) = (EpToken "{", EpToken  "}")
+type instance XHsRecFields (GhcPass _) = (EpToken "{", EpToken  "}")
 
 type instance XHsFieldBind _ = Maybe (EpToken "=")
 
@@ -184,8 +184,8 @@ type instance XModifiedPat GhcPs = NoExtField
 type instance XModifiedPat GhcRn = NoExtField
 type instance XModifiedPat GhcTc = NoExtField
 
-type instance XPrefixCon (LocatedA (Pat (GhcPass p))) = NoExtField
-type instance XInfixCon  (LocatedA (Pat (GhcPass p))) = NoExtField
+type instance XPrefixCon (LocatedA (Pat (GhcPass _))) = NoExtField
+type instance XInfixCon  (LocatedA (Pat (GhcPass _))) = NoExtField
 
 {- Note [Invisible binders in functions]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1131,8 +1131,8 @@ collectEvVarsPat pat =
 ************************************************************************
 -}
 
-type instance Anno (Pat (GhcPass p)) = SrcSpanAnnA
-type instance Anno (HsOverLit (GhcPass p)) = EpAnnCO
+type instance Anno (Pat (GhcPass _)) = SrcSpanAnnA
+type instance Anno (HsOverLit (GhcPass _)) = EpAnnCO
 type instance Anno ConLike = SrcSpanAnnN
-type instance Anno (HsFieldBind lhs rhs) = SrcSpanAnnA
+type instance Anno (HsFieldBind _ _) = SrcSpanAnnA
 type instance Anno RecFieldsDotDot = SrcSpanAnnA

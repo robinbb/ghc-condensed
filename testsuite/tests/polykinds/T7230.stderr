@@ -8,13 +8,13 @@ T7230.hs:57:33: error: [GHC-05617]
         at T7230.hs:56:1-68
       or from: xs ~ (x : xs1)
         bound by a pattern with constructor:
-                   SCons :: forall {k} (x :: k) (xs :: [k]).
+                   SCons :: forall {_} (x :: _) (xs :: [_]).
                             Sing x -> Sing xs -> Sing (x : xs),
                  in an equation for ‘crash’
         at T7230.hs:57:8-28
       or from: xs1 ~ (x1 : xs2)
         bound by a pattern with constructor:
-                   SCons :: forall {k} (x :: k) (xs :: [k]).
+                   SCons :: forall {_} (x :: _) (xs :: [_]).
                             Sing x -> Sing xs -> Sing (x : xs),
                  in an equation for ‘crash’
         at T7230.hs:57:17-27

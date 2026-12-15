@@ -165,9 +165,9 @@ type instance XInWarningCategory   (GhcPass _) = (EpToken "in", SourceText)
 type instance XXInWarningCategory  (GhcPass _) = DataConCantHappen
 
 type instance Anno (WithHsDocIdentifiers (StringLiteral pass) pass) = SrcSpanAnnA
-type instance Anno (InWarningCategory (GhcPass pass)) = SrcSpanAnnA
+type instance Anno (InWarningCategory (GhcPass _)) = SrcSpanAnnA
 type instance Anno (WarningCategory) = SrcSpanAnnA
-type instance Anno (WarningTxt (GhcPass pass)) = SrcSpanAnnA
+type instance Anno (WarningTxt (GhcPass _)) = SrcSpanAnnA
 
 deriving stock instance Eq (WarningTxt GhcPs)
 deriving stock instance Eq (WarningTxt GhcRn)

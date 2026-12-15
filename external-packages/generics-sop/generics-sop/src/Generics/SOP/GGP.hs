@@ -49,9 +49,9 @@ type instance ToSumCode (M1 C _c a) xs = ToProductCode a '[] ': xs
 data InfoProxy (c :: Meta) (f :: Type -> Type) (x :: Type) = InfoProxy
 
 type family ToInfo (a :: Type -> Type) :: SOP.T.DatatypeInfo
-type instance ToInfo (M1 D (MetaData n m p False) a) =
+type instance ToInfo (M1 D (MetaData n m _ False) a) =
   SOP.T.ADT m n (ToSumInfo a '[]) (ToStrictnessInfoss a '[])
-type instance ToInfo (M1 D (MetaData n m p True) a) =
+type instance ToInfo (M1 D (MetaData n m _ True) a) =
   SOP.T.Newtype m n (ToSingleConstructorInfo a)
 
 type family ToStrictnessInfoss (a :: Type -> Type) (xss :: [[SOP.T.StrictnessInfo]]) :: [[SOP.T.StrictnessInfo]]
@@ -62,7 +62,7 @@ type instance ToStrictnessInfoss (M1 C _ a) xss = ToStrictnessInfos a '[] ': xss
 type family ToStrictnessInfos (a :: Type -> Type) (xs :: [SOP.T.StrictnessInfo]) :: [SOP.T.StrictnessInfo]
 type instance ToStrictnessInfos (a :*: b)  xs = ToStrictnessInfos a (ToStrictnessInfos b xs)
 type instance ToStrictnessInfos U1         xs = xs
-type instance ToStrictnessInfos (M1 S s a) xs = ToStrictnessInfo s ': xs
+type instance ToStrictnessInfos (M1 S s _) xs = ToStrictnessInfo s ': xs
 
 type family ToStrictnessInfo (s :: Meta) :: SOP.T.StrictnessInfo
 type instance ToStrictnessInfo (MetaSel _ su ss ds) = 'SOP.T.StrictnessInfo su ss ds
@@ -73,11 +73,11 @@ type instance ToSumInfo V1         xs = xs
 type instance ToSumInfo (M1 C c a) xs = ToSingleConstructorInfo (M1 C c a) ': xs
 
 type family ToSingleConstructorInfo (a :: Type -> Type) :: SOP.T.ConstructorInfo
-type instance ToSingleConstructorInfo (M1 C (MetaCons n PrefixI False) a) =
+type instance ToSingleConstructorInfo (M1 C (MetaCons n PrefixI False) _) =
   SOP.T.Constructor n
-type instance ToSingleConstructorInfo (M1 C (MetaCons n (InfixI assoc fix) False) a) =
+type instance ToSingleConstructorInfo (M1 C (MetaCons n (InfixI assoc fix) False) _) =
   SOP.T.Infix n assoc fix
-type instance ToSingleConstructorInfo (M1 C (MetaCons n f True) a) =
+type instance ToSingleConstructorInfo (M1 C (MetaCons n _ True) a) =
   SOP.T.Record n (ToProductInfo a '[])
 
 type family ToProductInfo (a :: Type -> Type) (xs :: [SOP.T.FieldInfo]) :: [SOP.T.FieldInfo]
@@ -86,7 +86,7 @@ type instance ToProductInfo U1         xs = xs
 type instance ToProductInfo (M1 S c a) xs = ToSingleInfo (M1 S c a) ': xs
 
 type family ToSingleInfo (a :: Type -> Type) :: SOP.T.FieldInfo
-type instance ToSingleInfo (M1 S (MetaSel (Just n) _su _ss _ds) a) = 'SOP.T.FieldInfo n
+type instance ToSingleInfo (M1 S (MetaSel (Just n) _su _ss _ds) _) = 'SOP.T.FieldInfo n
 
 class GFieldInfos (a :: Type -> Type) where
   gFieldInfos :: proxy a -> NP FieldInfo xs -> NP FieldInfo (ToProductCode a xs)

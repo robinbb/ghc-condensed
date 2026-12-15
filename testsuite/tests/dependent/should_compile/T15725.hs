@@ -15,7 +15,7 @@ import Data.Kind (Type)
 -- The important bits
 -----
 
-type instance Meth (x :: Identity a) = GenericMeth x
+type instance Meth (x :: Identity _) = GenericMeth x
 instance SC Identity
 
 -------------------------------------------------------------------------------
@@ -66,6 +66,6 @@ class SC f where
   dummy :: f a -> ()
   dummy _ = ()
 
-type instance Meth (x :: Par1 p) = x
+type instance Meth (x :: Par1 _) = x
 instance SC Par1 where
   sMeth x = x

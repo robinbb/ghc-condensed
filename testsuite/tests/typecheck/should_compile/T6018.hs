@@ -65,7 +65,7 @@ type instance I Bool Int  Int  = Int
 -- this is injective - a type variable introduced in the LHS is not mentioned on
 -- RHS but we don't claim injectivity in that argument.
 type family J a (b :: k) = r | r -> a
-type instance J Int b = Char
+type instance J Int _ = Char
 
 type MaybeSyn a = Maybe a
 newtype MaybeNew a = MaybeNew (Maybe a)
@@ -94,7 +94,7 @@ type family IClosed (a :: Type) (b :: Type) (c :: Type) = r | r -> a b where
     IClosed Bool Int  Int  = Int
 
 type family JClosed a (b :: k) = r | r -> a where
-    JClosed Int b = Char
+    JClosed Int _ = Char
 
 type family KClosed a = r | r -> a where
     KClosed a = MaybeSyn a
@@ -240,7 +240,7 @@ type instance IdProxySyn a b = (IdSyn a) b
 -- this has bare variable in the RHS but all LHS variables are also bare so it
 -- should be accepted
 type family Fa (a :: k) (b :: k) = (r :: k2) | r -> k
-type instance Fa a b = a
+type instance Fa a _ = a
 
 -- Taken from #9587. This exposed a bug in the solver.
 type family Arr (repr :: Type -> Type) (a :: Type) (b :: Type)

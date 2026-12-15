@@ -264,7 +264,7 @@ data Zero
 data One
 
 data family HashArgs arity a :: Type
-data instance HashArgs Zero a = HashArgs0
+data instance HashArgs Zero _ = HashArgs0
 newtype instance HashArgs One  a = HashArgs1 (Int -> a -> Int)
 
 -- | The class of types that can be generically hashed.

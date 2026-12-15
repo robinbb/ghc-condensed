@@ -23,7 +23,7 @@ class DOps a where
   plus :: a -> D a -> a
 
 type family D a :: Type
-type instance D (FingerTree (Size Int, v) (Sized a)) = [Diff (Normal a)]
+type instance D (FingerTree (Size Int, _) (Sized a)) = [Diff (Normal a)]
 
 type family Normal a :: Type
 

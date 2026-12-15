@@ -86,8 +86,8 @@ instance Norf Int Bool where
     type Plugh Int [a] Bool = a
     type Plugh Int (a, b) Bool = (a, [b])
 
-    data Thud Int (Quux a [a] c) = Thuud a | Thuuud Int Int
-    data Thud Int [a] = Thuuuud Bool
+    data Thud Int (Quux a [a] _) = Thuud a | Thuuud Int Int
+    data Thud Int [_] = Thuuuud Bool
 
 
 instance Norf [a] [b] where

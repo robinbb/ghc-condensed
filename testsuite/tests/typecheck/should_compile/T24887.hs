@@ -17,7 +17,7 @@ newtype Ranked b a = MkRanked (Mixed b a)
 
 data family Mixed (b :: Bool) a
 
-newtype instance Mixed b1 (Mixed b2 a) = M_Nest (Mixed False a)
+newtype instance Mixed _ (Mixed _ a) = M_Nest (Mixed False a)
 
 newtype instance Mixed b (Ranked c a) = M_Ranked (Mixed b (Mixed (Id c) a))
 --

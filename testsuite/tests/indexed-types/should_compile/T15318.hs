@@ -6,5 +6,5 @@ import Data.Either (Either)
 import Data.Char (Char)
 
 data family Sn a
-newtype instance Sn (Either a b) where
+newtype instance Sn (Either _ _) where
   SnC :: forall b a. Char -> Sn (Either a b)

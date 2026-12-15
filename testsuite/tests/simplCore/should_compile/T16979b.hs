@@ -164,10 +164,10 @@ iso sa bt = dimap sa (fmap bt)
 
 type LookupParam :: k -> Nat -> Maybe Nat
 type family LookupParam a p where
-  LookupParam (param (n :: Nat)) m = 'Nothing
+  LookupParam (_ (_ :: Nat)) _ = 'Nothing
   LookupParam (a (_ (m :: Nat))) n = IfEq m n ('Just 0) (MaybeAdd (LookupParam a n) 1)
   LookupParam (a _) n = MaybeAdd (LookupParam a n) 1
-  LookupParam a _ = 'Nothing
+  LookupParam _ _ = 'Nothing
 
 type family MaybeAdd (a :: Maybe Nat) (b :: Nat) :: Maybe Nat where
   MaybeAdd 'Nothing _  = 'Nothing
@@ -182,7 +182,7 @@ data Sub where
 
 type ReplaceArg :: k -> Nat -> j -> k
 type family ReplaceArg t pos to where
-  ReplaceArg (t a) 0 to = t to
+  ReplaceArg (t _) 0 to = t to
   ReplaceArg (t a) pos to = ReplaceArg t (pos - 1) to a
   ReplaceArg t _ _ = t
 
@@ -193,12 +193,12 @@ type family ReplaceArgs t subs where
 
 type ArgAt :: k -> Nat -> j
 type family ArgAt t n where
-  ArgAt (t a) 0 = a
-  ArgAt (t a) n = ArgAt t (n - 1)
+  ArgAt (_ a) 0 = a
+  ArgAt (t _) n = ArgAt t (n - 1)
 
 type Unify :: k -> k -> [Sub]
 type family Unify a b where
-  Unify (p n _ 'PTag) a' = '[ 'Sub n a']
+  Unify (_ n _ 'PTag) a' = '[ 'Sub n a']
   Unify (a x) (b y) = Unify x y ++ Unify a b
   Unify a a = '[]
 
@@ -217,7 +217,7 @@ type family Param :: Nat -> k where
 
 type Indexed :: k -> Nat -> k
 type family Indexed t i where
-  Indexed (t a) i = Indexed t (i + 1) (Param i)
+  Indexed (t _) i = Indexed t (i + 1) (Param i)
   Indexed t _     = t
 
 newtype Rec (p :: Type) a x = Rec { unRec :: K1 R a x }

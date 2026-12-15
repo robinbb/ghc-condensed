@@ -3,12 +3,12 @@ type family A a b
   	-- Defined at T4175.hs:13:1
 type instance A Int Int = () 	-- Defined at T4175.hs:14:15
 type instance A (Maybe a) a = a 	-- Defined at T4175.hs:15:15
-type instance A (B a) b = () 	-- Defined at T4175.hs:16:15
+type instance A (B _1) _2 = () 	-- Defined at T4175.hs:16:15
 type B :: Type -> Type
 data family B a
   	-- Defined at T4175.hs:18:1
 instance [safe] G B -- Defined at T4175.hs:40:10
-type instance A (B a) b = () 	-- Defined at T4175.hs:16:15
+type instance A (B _1) _2 = () 	-- Defined at T4175.hs:16:15
 data instance B () = MkB 	-- Defined at T4175.hs:19:15
 type C :: forall {k}. k -> Constraint
 class C a where

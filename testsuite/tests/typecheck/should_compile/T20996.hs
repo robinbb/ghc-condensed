@@ -87,19 +87,19 @@ type family MakeRep1' (rep :: Type -> Type) :: k -> Type where
 
 type MarkOtherPars :: forall k. k -> k
 type family MarkOtherPars (f :: k) :: k where
-  MarkOtherPars ((f :: j -> k) (a :: j)) = MarkOtherPars f (OtherPar a)
+  MarkOtherPars ((f :: j -> _) (a :: j)) = MarkOtherPars f (OtherPar a)
   MarkOtherPars f = f
 
 type Unmark :: forall k. k -> k
 type family Unmark (f :: k) :: k where
   Unmark LastPar = TypeError ('Text "Cannot create Generic1 instance: the last parameter appears in an invalid location.")
   Unmark (OtherPar a) = a
-  Unmark ((f :: j -> k) (a :: j)) = Unmark f (Unmark a)
+  Unmark ((f :: j -> _) (a :: j)) = Unmark f (Unmark a)
   Unmark a = a
 
 type MakeRep1Field :: forall j k. (k -> Type) -> (j -> Type) -> j -> k -> Type
 type family MakeRep1Field fk acc c where
-  MakeRep1Field fk (_ :: b -> Type) (OtherPar _) = fk
+  MakeRep1Field fk (_ :: _ -> Type) (OtherPar _) = fk
   MakeRep1Field fk (acc :: b -> Type) ((f :: a -> b) (x :: a)) = MakeRep1Field fk (acc :.: Unmark f) x
-  MakeRep1Field fk (acc :: k -> Type) (LastPar :: k) = acc
+  MakeRep1Field _ (acc :: k -> Type) (LastPar :: k) = acc
   MakeRep1Field fk _ _ = fk

@@ -1383,7 +1383,7 @@ class HttpBody body where
 -- with 'GET' method and other methods that should not have body.
 type family ProvidesBody body :: CanHaveBody where
   ProvidesBody NoReqBody = 'NoBody
-  ProvidesBody body = 'CanHaveBody
+  ProvidesBody _ = 'CanHaveBody
 
 -- | This type function allows any HTTP body if method says it
 -- 'CanHaveBody'. When the method says it should have 'NoBody', the only
@@ -1395,7 +1395,7 @@ type family
     Constraint
   where
   HttpBodyAllowed 'NoBody 'NoBody = ()
-  HttpBodyAllowed 'CanHaveBody body = ()
+  HttpBodyAllowed 'CanHaveBody _ = ()
   HttpBodyAllowed 'NoBody 'CanHaveBody =
     TypeError
       ('Text "This HTTP method does not allow attaching a request body.")

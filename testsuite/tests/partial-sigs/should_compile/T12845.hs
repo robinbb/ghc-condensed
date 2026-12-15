@@ -11,7 +11,7 @@ import Data.Proxy
 
 data Foo (m :: Bool)
 
-type family Head (xs :: [(Bool, Bool)]) where Head (x ': xs) = x
+type family Head (xs :: [(Bool, Bool)]) where Head (x ': _) = x
 
 type family Bar (x :: Bool) (y :: Bool) :: Bool
 

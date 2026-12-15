@@ -12,10 +12,10 @@ import Language.Haskell.TH
 import System.IO
 
 type family Foo a = r | r -> a where
-  Foo x = x
+  Foo (x :: _k) = x
 
 type family Baz (a :: k) = (r :: k) | r -> a
-type instance Baz x = x
+type instance Baz (x :: _k) = x
 
 $( do FamilyI foo@(ClosedTypeFamilyD (TypeFamilyHead _ tvbs1 res1 m_kind1)
                    [TySynEqn (Just bndrs1) (AppT _ lhs1) rhs1])

@@ -16,8 +16,8 @@ import Data.Proxy
 type family F1 a b :: Type -> Type
 -- | 'F2' docs
 type family F2 a b :: Type -> Type where
-  F2 Int b = Maybe
-  F2 a   b = []
+  F2 Int _ = Maybe
+  F2 _   _ = []
 -- | 'D' docs
 data family D a :: Type -> Type
 
@@ -28,4 +28,4 @@ v = 42
 class C a where
   -- | 'AT' docs
   type AT a
-  type AT a = Proxy (Proxy (Proxy (Proxy (Proxy (Proxy (Proxy (Proxy (Proxy (Proxy :: Type -> Type)))))))))
+  type AT _ = Proxy (Proxy (Proxy (Proxy (Proxy (Proxy (Proxy (Proxy (Proxy (Proxy :: Type -> Type)))))))))

@@ -7,9 +7,9 @@ data Foo1 a where
 type Foo2 :: forall k. k -> Type
 data family Foo2 a
   	-- Defined at T16030.hs:13:1
-data instance forall k (a :: k). Foo2 a where
-  MkFoo2a :: forall {k} (a :: k). Proxy a -> Int -> Foo2 a
-  MkFoo2b :: forall {k} (a :: k). {c :: Proxy a, d :: Int} -> Foo2 a
+data instance forall k (_ :: k). Foo2 _ where
+  MkFoo2a :: forall {k} (a :: k). Proxy a -> Int -> Foo2 _
+  MkFoo2b :: forall {k} (a :: k). {c :: Proxy a, d :: Int} -> Foo2 _
   	-- Defined at T16030.hs:14:15
 type role Foo1 nominal phantom
 type Foo1 :: forall k. k -> Type
@@ -21,8 +21,8 @@ data Foo1 @k a where
 type Foo2 :: forall k. k -> Type
 data family Foo2 @k a
   	-- Defined at T16030.hs:13:1
-data instance forall k (a :: k). Foo2 @k a where
-  MkFoo2a :: forall {k} (a :: k). Proxy @{k} a -> Int -> Foo2 @k a
+data instance forall k (_ :: k). Foo2 @k _ where
+  MkFoo2a :: forall {k} (a :: k). Proxy @{k} a -> Int -> Foo2 @k _
   MkFoo2b :: forall {k} (a :: k).
-             {c :: Proxy @{k} a, d :: Int} -> Foo2 @k a
+             {c :: Proxy @{k} a, d :: Int} -> Foo2 @k _
   	-- Defined at T16030.hs:14:15

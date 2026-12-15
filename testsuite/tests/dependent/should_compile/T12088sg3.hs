@@ -36,4 +36,4 @@ type PArr = Arr (~>@#@$)
 
 type instance Promote (Arr (TyCon2 (->)) a b) = PArr (PromoteX a) (PromoteX b)
 -- $(return [])
-type instance PromoteX (MkArr x :: Arr (TyCon2 (->)) a b) = MkArr (PromoteX x)
+type instance PromoteX (MkArr x :: Arr (TyCon2 (->)) _ _) = MkArr (PromoteX x)

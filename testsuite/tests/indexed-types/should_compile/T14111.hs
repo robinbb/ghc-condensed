@@ -12,8 +12,8 @@ import GHC.Types
 
 data family Maybe(x :: TYPE (r :: RuntimeRep))
 
-data instance Maybe (a :: Type ) where
+data instance Maybe (_ :: Type ) where
   MaybeSum :: (# a  | (# #) #) -> Maybe a
 
-data instance Maybe (x :: TYPE ('BoxedRep 'Unlifted)) where
+data instance Maybe (_ :: TYPE ('BoxedRep 'Unlifted)) where
   MaybeSumU :: (# x | (# #) #) -> Maybe x
