@@ -8,17 +8,17 @@ import Data.Generics
 import Data.Generics.PlaySYB
 
 data Company = C [Dept]
-    deriving (Typeable,Data)
+    deriving (Data)
 data Dept = D Name Manager [Unt]
-    deriving (Typeable,Data)
+    deriving (Data)
 data Unt = PU Employee | DU Dept
-    deriving (Typeable,Data)
+    deriving (Data)
 data Employee = E Person Salary
-    deriving (Typeable,Data)
+    deriving (Data)
 data Person = P Name Address
-    deriving (Typeable,Data)
+    deriving (Data)
 data Salary = S Float
-    deriving (Typeable,Data)
+    deriving (Data)
 type Manager = Employee
 type Name = String
 type Address = String

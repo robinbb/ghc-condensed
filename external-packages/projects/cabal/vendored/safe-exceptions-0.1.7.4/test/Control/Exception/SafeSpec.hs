@@ -11,7 +11,6 @@ import Control.Monad (forever)
 import Control.Monad.Trans.Class (lift)
 import Control.Monad.Trans.Except (runExceptT, throwE)
 import Data.IORef (modifyIORef, newIORef, readIORef)
-import Data.Typeable (Typeable)
 import Data.Void (Void, absurd)
 import System.IO.Unsafe (unsafePerformIO)
 import System.Timeout (timeout)
@@ -20,7 +19,7 @@ import Test.Hspec
 import System.IO.Error (isUserError)
 #endif
 
-newtype ExceptionPred = ExceptionPred { getExceptionPred :: Maybe () } deriving (Show, Eq, Typeable)
+newtype ExceptionPred = ExceptionPred { getExceptionPred :: Maybe () } deriving (Show, Eq)
 
 instance Exception ExceptionPred
 

@@ -83,7 +83,7 @@ forwards = unsafePerformIO $ newIORef Map.empty
 
 -- I'd like to use TypeRep, but it doesn't have any instances in older versions
 newtype Forward = Forward (String, String, BS.ByteString) -- the type, the Show, the payload
-    deriving (Hashable,Typeable,Eq,NFData,Binary)
+    deriving (Hashable,Eq,NFData,Binary)
 
 mkForward :: (Typeable a, Show a, Binary a) => a -> Forward
 mkForward x = Forward (show $ typeOf x, show x, encode' x)
@@ -148,7 +148,7 @@ cacheAction (mkForward -> key) (action :: Action b) = do
     pure $ unForward res
 
 newtype With a = With a
-    deriving (Typeable, Binary, Show)
+    deriving (Binary, Show)
 
 -- | Like 'cacheAction', but also specify which information is captured by the closure of the 'Action'. If that
 --   information changes, the 'Action' will be rerun.
@@ -176,7 +176,7 @@ cache cmd = do
     cacheAction (Command $ toStandard name ++ " #" ++ upper (showHex (abs $ hash $ show args) "")) cmd
 
 newtype Command = Command String
-    deriving (Typeable, Binary)
+    deriving (Binary)
 
 instance Show Command where
     show (Command x) = "command " ++ x

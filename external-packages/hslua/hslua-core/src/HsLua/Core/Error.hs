@@ -46,7 +46,6 @@ import Control.Applicative (Alternative (..))
 import Control.Monad ((<$!>), void)
 import Data.ByteString (ByteString)
 import Data.Proxy (Proxy (Proxy))
-import Data.Typeable (Typeable)
 import Foreign.Marshal.Alloc (alloca)
 import Foreign.Ptr
 import HsLua.Core.Types (LuaE, liftLua)
@@ -91,7 +90,7 @@ class E.Exception e => LuaError e where
 
 -- | Default Lua error type. Exceptions raised by Lua-related operations.
 newtype Exception = Exception { exceptionMessage :: String}
-  deriving (Eq, Typeable)
+  deriving (Eq)
 
 instance Show Exception where
   show (Exception msg) = "Lua exception: " ++ msg

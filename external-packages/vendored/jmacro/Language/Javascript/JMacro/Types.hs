@@ -52,11 +52,11 @@ data JType = JTNum
            | JTImpossible
            | JTFree VarRef
            | JTForall [VarRef] JType
-             deriving (Eq, Ord, Read, Show, Typeable, Data)
+             deriving (Eq, Ord, Read, Show, Data)
 
 data Constraint = Sub JType
                 | Super JType
-                  deriving (Eq, Ord, Read, Show, Typeable, Data)
+                  deriving (Eq, Ord, Read, Show, Data)
 {-
                  | Choice Constraint Constraint
                  | GLB (Set JType)

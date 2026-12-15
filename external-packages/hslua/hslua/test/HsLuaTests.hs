@@ -18,7 +18,6 @@ import Prelude hiding (concat)
 
 import Control.Monad (void)
 import Data.ByteString (append)
-import Data.Data (Typeable)
 import Data.Either (isLeft)
 import HsLua as Lua
 import System.Mem (performMajorGC)
@@ -182,7 +181,7 @@ testOpen lib openfn = testCase ("open" ++ lib) $
 data CustomException =
     ExceptionWithNumber Lua.Number
   | ExceptionWithMessage String
-  deriving (Eq, Show, Typeable)
+  deriving (Eq, Show)
 
 instance Catch.Exception CustomException
 

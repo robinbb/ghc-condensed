@@ -47,7 +47,6 @@
 >                               , newEmptyMVar,tryPutMVar,takeMVar,tryTakeMVar )
 > import Control.Exception(bracket,bracket_,uninterruptibleMask_,onException,evaluate,mask_)
 > import Control.Monad(when)
-> import Data.Typeable(Typeable)
 > import Data.Word(Word)
 > 
  
@@ -60,7 +59,7 @@ The only MVars allocated are the three created be 'new'.  Their three roles are
 > data MS i = MS { avail :: !i             -- ^ This is the quantity available to be taken from the semaphore.
 >                , headWants :: !(Maybe i) -- ^ If there is waiter then this is Just the amount being waited for.
 >                }
->   deriving (Eq,Typeable)
+>   deriving (Eq)
 
 > -- | A 'MSemN' is a quantity semaphore, in which the available quantity may be signalled or
 > -- waited for in arbitrary amounts.
@@ -68,7 +67,7 @@ The only MVars allocated are the three created be 'new'.  Their three roles are
 >                      , queueWait :: !(MVar ()) -- ^ Used as FIFO queue for waiter, held by head of queue.
 >                      , headWait :: !(MVar ())  -- ^ The head of the waiter queue blocks on headWait.
 >                      }
->   deriving (Eq,Typeable)
+>   deriving (Eq)
 
 The data structure for 'MSemN' is slightly more complicated than the one in 'MSem'.  Here the
 quantityStore holds not just a value of type 'i' but also a 'Maybe i' called 'headWants'.

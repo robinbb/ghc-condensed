@@ -7,7 +7,6 @@ import Data.Bool (Bool(False, True))
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))
 
-import Data.Typeable
 import Text.HTML.TagSoup.Type
 import Text.HTML.TagSoup.Entity
 import Text.StringLike
@@ -43,7 +42,6 @@ data ParseOptions str = ParseOptions
     ,optEntityAttrib :: (str,Bool) -> (str,[Tag str]) -- ^ How to lookup an entity in an attribute (Bool = has ending @';'@?)
     ,optTagTextMerge :: Bool -- ^ Require no adjacent 'TagText' values (default=True,fast=False)
     }
-    deriving Typeable
 
 
 -- | A 'ParseOptions' structure using a custom function to lookup attributes. Any attribute

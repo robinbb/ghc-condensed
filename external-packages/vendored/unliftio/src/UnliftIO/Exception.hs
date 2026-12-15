@@ -578,7 +578,6 @@ stringException s = StringException s ()
 -- @since 0.1.0.0
 #if MIN_VERSION_base(4,9,0)
 data StringException = StringException String CallStack
-  deriving Typeable
 
 -- | @since 0.1.0.0
 instance Show StringException where
@@ -597,7 +596,6 @@ instance Show StringException where
           ]
 #else
 data StringException = StringException String ()
-  deriving Typeable
 
 -- | @since 0.1.0.0
 instance Show StringException where

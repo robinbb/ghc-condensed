@@ -64,9 +64,9 @@ readConfigFileWithEnv vars file = do
     pure $ Map.fromList $ map (UTF8.toString *** UTF8.toString) $ Map.toList mp
 
 
-newtype Config = Config String deriving (Show,Typeable,Eq,Hashable,Binary,NFData)
+newtype Config = Config String deriving (Show,Eq,Hashable,Binary,NFData)
 
-newtype ConfigKeys = ConfigKeys () deriving (Show,Typeable,Eq,Hashable,Binary,NFData)
+newtype ConfigKeys = ConfigKeys () deriving (Show,Eq,Hashable,Binary,NFData)
 
 type instance RuleResult Config = Maybe String
 type instance RuleResult ConfigKeys = [String]

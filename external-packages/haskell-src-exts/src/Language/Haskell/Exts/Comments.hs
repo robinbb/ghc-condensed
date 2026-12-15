@@ -63,11 +63,11 @@ import qualified Data.List.NonEmpty as NE
 
 -- | A Haskell comment. The 'Bool' is 'True' if the comment is multi-line, i.e. @{- -}@.
 data Comment = Comment Bool SrcSpan String
-  deriving (Eq,Show,Typeable,Data)
+  deriving (Eq,Show,Data)
 
 -- | An unknown pragma.
 data UnknownPragma = UnknownPragma SrcSpan String
-  deriving (Eq,Show,Typeable,Data)
+  deriving (Eq,Show,Data)
 
 
 -- | Associates an AST with Source Span Information

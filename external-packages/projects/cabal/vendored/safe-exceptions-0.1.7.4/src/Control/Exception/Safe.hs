@@ -203,7 +203,6 @@ throwString s = throwM (StringException s ())
 -- @since 0.1.5.0
 #if MIN_VERSION_base(4,9,0)
 data StringException = StringException String CallStack
-  deriving Typeable
 
 instance Show StringException where
     show (StringException s cs) = concat
@@ -221,7 +220,6 @@ instance Show StringException where
           ]
 #else
 data StringException = StringException String ()
-  deriving Typeable
 
 instance Show StringException where
     show (StringException s _) = "Control.Exception.Safe.throwString called with:\n\n" ++ s
@@ -533,7 +531,6 @@ ignoreExceptions thing = void thing `C.catch` (\(_ :: SomeException) -> pure ())
 --
 -- @since 0.1.0.0
 data SyncExceptionWrapper = forall e. Exception e => SyncExceptionWrapper e
-    deriving Typeable
 instance Show SyncExceptionWrapper where
     show (SyncExceptionWrapper e) = show e
 instance Exception SyncExceptionWrapper where
@@ -563,7 +560,6 @@ toSyncException e =
 --
 -- @since 0.1.0.0
 data AsyncExceptionWrapper = forall e. Exception e => AsyncExceptionWrapper e
-    deriving Typeable
 instance Show AsyncExceptionWrapper where
     show (AsyncExceptionWrapper e) = show e
 instance Exception AsyncExceptionWrapper where

@@ -27,15 +27,8 @@ ghcWarningsArgs = do
     mconcat
         [ stage0 ? mconcat
         [ libraryPackage       ? pure [ "-Wno-deprecated-flags" ]
-        , package terminfo     ? pure [ "-Wno-unused-imports", "-Wno-deriving-typeable"]
+        , package terminfo     ? pure [ "-Wno-unused-imports"]
         , package transformers ? pure [ "-Wno-unused-imports" ]
-        , package stm          ? pure [ "-Wno-deriving-typeable" ]
-        , package osString     ? pure [ "-Wno-deriving-typeable" ]
-        , package parsec       ? pure [ "-Wno-deriving-typeable" ]
-        , package cabal        ? pure [ "-Wno-deriving-typeable" ]
-        , package cabalSyntax  ? pure [ "-Wno-deriving-typeable" ]
-        , package time         ? pure [ "-Wno-deriving-typeable" ]
-        , package unix         ? pure [ "-Wno-deriving-typeable" ]
           ]
         , notStage0 ? mconcat
         [ libraryPackage       ? pure [ "-Wno-deprecated-flags" ]
@@ -50,26 +43,16 @@ ghcWarningsArgs = do
         , package haddockApi     ? pure [ "-Wno-deprecations" ]
         , package haskeline    ? pure [ "-Wno-deprecations"
                                       , "-Wno-redundant-constraints"
-                                      , "-Wno-simplifiable-class-constraints"
-                                      , "-Wno-deriving-typeable" ]
+                                      , "-Wno-simplifiable-class-constraints" ]
         , package primitive    ? pure [ "-Wno-deprecations" ]
         , package rts          ? pure [ "-Wcpp-undef" ]
-        , package text         ? pure [ "-Wno-deprecations"
-                                      , "-Wno-deriving-typeable" ]
-        , package terminfo     ? pure [ "-Wno-deriving-typeable" ]
-        , package stm          ? pure [ "-Wno-deriving-typeable" ]
-        , package osString     ? pure [ "-Wno-deriving-typeable" ]
-        , package parsec       ? pure [ "-Wno-deriving-typeable" ]
+        , package text         ? pure [ "-Wno-deprecations" ]
 
-        , package cabal        ? pure [ "-Wno-deriving-typeable" ]
 
-        , package cabalSyntax  ? pure [ "-Wno-deriving-typeable" ]
-        , package time         ? pure [ "-Wno-deriving-typeable" ]
         , package transformers ? pure [ "-Wno-redundant-constraints"
                                       , "-Wno-orphans" ]
-        , package unix         ? pure [ "-Wno-deprecations", "-Wno-deriving-typeable" ]
+        , package unix         ? pure [ "-Wno-deprecations" ]
         , package win32        ? pure [ "-Wno-trustworthy-safe"
                                       , "-Wno-deprecations" -- https://gitlab.haskell.org/ghc/ghc/-/issues/24240
-                                      , "-Wno-deriving-typeable"
                                       ]
         ] ]

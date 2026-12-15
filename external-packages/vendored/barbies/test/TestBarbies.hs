@@ -36,7 +36,6 @@ import Data.Functor.Barbie
 import Data.Distributive
 
 import Data.Kind(Type)
-import Data.Typeable
 import GHC.Generics
 import Test.Tasty.QuickCheck
 
@@ -47,8 +46,7 @@ import Test.Tasty.QuickCheck
 data Record0 (f :: Type -> Type)
   = Record0
   deriving
-    ( Generic, Typeable
-    , Eq, Show
+    ( Generic, Eq, Show
     )
 
 instance FunctorB Record0
@@ -62,7 +60,7 @@ instance Arbitrary (Record0 f) where arbitrary = pure Record0
 
 data Record1 f
   = Record1 { rec1_f1 :: f Int }
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 
 instance FunctorB Record1
@@ -80,7 +78,7 @@ instance AllBF Arbitrary f Record1 => Arbitrary (Record1 f) where
 
 data Record1S f
   = Record1S { rec1s_f1 :: !(f Int) }
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 
 instance FunctorB Record1S
@@ -103,7 +101,7 @@ data Record3 f
       , rec3_f3 :: f Char
       , rec3_m1 :: Maybe ()
       }
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 
 instance FunctorB Record3
@@ -124,7 +122,7 @@ data Record3S f
       , rec3s_f2 :: !(f Bool)
       , rec3s_f3 :: !(f Char)
       }
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 
 instance FunctorB Record3S
@@ -145,7 +143,7 @@ instance AllBF Arbitrary f Record3S => Arbitrary (Record3S f) where
 
 data Ignore1 (f :: Type -> Type)
   = Ignore1 { ign1_f1 :: Int }
-  deriving (Generic, Typeable, Eq, Show)
+  deriving (Generic, Eq, Show)
 
 instance FunctorB Ignore1
 instance TraversableB Ignore1
@@ -162,7 +160,7 @@ data Sum3 f
   = Sum3_0
   | Sum3_1 (f Int)
   | Sum3_2 (f Int) (f Bool)
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 instance FunctorB Sum3
 instance TraversableB Sum3
@@ -189,7 +187,7 @@ data CompositeRecord f
       , crec_F2 :: f Bool
       , crec_f4 :: Record1 f
       }
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 instance FunctorB CompositeRecord
 instance DistributiveB CompositeRecord
@@ -208,7 +206,7 @@ data SumRec f
   = SumRec_0
   | SumRec_1 (f Int)
   | SumRec_2 (f Int) (SumRec f)
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 instance FunctorB SumRec
 instance TraversableB SumRec
@@ -227,7 +225,7 @@ instance AllBF Arbitrary f SumRec => Arbitrary (SumRec f) where
 
 data InfRec f
   = InfRec { ir_1 :: f Int, ir_2 :: InfRec f }
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 instance FunctorB InfRec
 instance DistributiveB InfRec
@@ -249,7 +247,7 @@ data NestedF f
       , npf_3 :: Maybe (NestedF f)
       , npg_4 :: Maybe (f Int)
       }
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 instance FunctorB NestedF
 instance TraversableB NestedF
@@ -269,7 +267,7 @@ data Nested2F f
     { np2f_1 :: f Int
     , np2f_2 :: [Maybe (Nested2F f)]
     }
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 instance FunctorB Nested2F
 instance TraversableB Nested2F
@@ -287,7 +285,7 @@ instance Arbitrary (f Int) => Arbitrary (Nested2F f) where
 
 data ParB b (f :: Type -> Type)
   = ParB (b f)
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 instance FunctorB b => FunctorB (ParB b)
 instance DistributiveB b => DistributiveB (ParB b)
@@ -297,7 +295,7 @@ instance ConstraintsB b => ConstraintsB (ParB b)
 
 data ParBH h b (f :: Type -> Type)
   = ParBH (h (b f))
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 instance (Functor h, FunctorB b) => FunctorB (ParBH h b)
 instance (Distributive h, DistributiveB b) => DistributiveB (ParBH h b)
@@ -306,7 +304,7 @@ instance (Applicative h, ApplicativeB b) => ApplicativeB (ParBH h b)
 
 data ParX a f
   = ParX (f a) a
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 instance FunctorB (ParX a)
 instance TraversableB (ParX a)
@@ -326,7 +324,7 @@ data ParF g f
       { pf1 :: g Int
       , pf2 :: f Int
       }
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 instance FunctorB (ParF g)
 instance TraversableB (ParF g)
@@ -349,7 +347,7 @@ data HKB b
       { hkb1 :: b Maybe
       , khb2 :: b ([])
       }
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 instance FunctorB HKB
 instance TraversableB HKB

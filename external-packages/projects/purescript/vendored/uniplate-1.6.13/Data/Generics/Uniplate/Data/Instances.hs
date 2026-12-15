@@ -94,7 +94,7 @@ import qualified Data.IntSet as IntSet
 --   As a result of having no constructors, any calls to the methods 'toConstr' or 'gunfold'
 --   will raise an error.
 newtype Hide a = Hide {fromHide :: a}
-    deriving (Read,Ord,Eq,Typeable)
+    deriving (Read,Ord,Eq)
 
 instance Show a => Show (Hide a) where
     show (Hide a) = "Hide " ++ show a
@@ -130,7 +130,7 @@ tyHide = mkDataType "Data.Generics.Uniplate.Data.Instances.Hide" []
 --
 --   The 'Trigger' type is often used in conjunction with 'Invariant', which fixes the invariants.
 data Trigger a = Trigger {trigger :: Bool, fromTrigger :: a}
-    deriving (Read,Ord,Eq,Show,Typeable)
+    deriving (Read,Ord,Eq,Show)
 
 instance Functor Trigger where
     fmap f (Trigger a b) = Trigger a $ f b
@@ -164,7 +164,6 @@ tyTrigger = mkDataType "Data.Generics.Uniplate.Data.Instances.Trigger" [conTrigg
 --   value for all fields, regardless of which function is passed to 'fromConstrB'. If you only use
 --   'fromConstr' (as Uniplate does) then the 'gunfold' method is sufficient.
 data Invariant a = Invariant {invariant :: a -> a, fromInvariant :: a}
-    deriving Typeable
 
 instance Show a => Show (Invariant a) where
     show (Invariant _ x) = "Invariant " ++ show x
@@ -186,7 +185,7 @@ tyInvariant = mkDataType "Data.Generics.Uniplate.Data.Instances.Invariant" [conI
 -- | Invariant preserving version of @Map@ from the @containers@ packages, suitable for use with 'Uniplate'.
 --   Use 'toMap' to construct values, and 'fromMap' to deconstruct values.
 newtype Map k v = Map (Invariant (Trigger [k], Trigger [v], Hide (Map.Map k v)))
-    deriving (Data, Typeable)
+    deriving (Data)
 
 instance (Show k, Show v) => Show (Map k v) where; show = show . fromMap
 instance (Eq k, Eq v) => Eq (Map k v) where; a == b = fromMap a == fromMap b
@@ -212,7 +211,7 @@ toMap x = Map $ Invariant inv $ create x
 -- | Invariant preserving version of @Set@ from the @containers@ packages, suitable for use with 'Uniplate'.
 --   Use 'toSet' to construct values, and 'fromSet' to deconstruct values.
 newtype Set k = Set (Invariant (Trigger [k], Hide (Set.Set k)))
-    deriving (Data, Typeable)
+    deriving (Data)
 
 instance Show k => Show (Set k) where; show = show . fromSet
 instance Eq k => Eq (Set k) where; a == b = fromSet a == fromSet b
@@ -236,7 +235,7 @@ toSet x = Set $ Invariant inv $ create x
 -- | Invariant preserving version of @IntMap@ from the @containers@ packages, suitable for use with 'Uniplate'.
 --   Use 'toIntMap' to construct values, and 'fromIntMap' to deconstruct values.
 newtype IntMap v = IntMap (Invariant (Trigger [Int], Trigger [v], Hide (IntMap.IntMap v)))
-    deriving (Data, Typeable)
+    deriving (Data)
 
 instance Show v => Show (IntMap v) where; show = show . fromIntMap
 instance Eq v => Eq (IntMap v) where; a == b = fromIntMap a == fromIntMap b
@@ -262,7 +261,7 @@ toIntMap x = IntMap $ Invariant inv $ create x
 -- | Invariant preserving version of @IntSet@ from the @containers@ packages, suitable for use with 'Uniplate'.
 --   Use 'toIntSet' to construct values, and 'fromIntSet' to deconstruct values.
 newtype IntSet = IntSet (Invariant (Trigger [Int], Hide (IntSet.IntSet)))
-    deriving (Data, Typeable)
+    deriving (Data)
 
 instance Show IntSet where; show = show . fromIntSet
 instance Eq IntSet where; a == b = fromIntSet a == fromIntSet b

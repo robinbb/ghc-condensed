@@ -63,7 +63,6 @@ import GHC.Unit.Home
 
 import GHC.Data.Stream as Stream (collect, yield)
 
-import Data.Typeable
 import Data.Maybe
 import Control.Monad
 import Control.Applicative
@@ -103,7 +102,7 @@ unitTestUniqSupply = mkSplitUniqSupply StgTag
 
 
 newtype RegAllocTestException = RegAllocTestException String
-            deriving (Show, Typeable)
+            deriving (Show)
 
 instance Exception RegAllocTestException
 

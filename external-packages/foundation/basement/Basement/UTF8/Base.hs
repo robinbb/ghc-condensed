@@ -44,7 +44,7 @@ import           Basement.Compat.Semigroup (Semigroup)
 
 -- | Opaque packed array of characters in the UTF8 encoding
 newtype String = String (UArray Word8)
-    deriving (Typeable, Semigroup, Monoid, Eq, Ord)
+    deriving (Semigroup, Monoid, Eq, Ord)
 
 -- | Mutable String Buffer.
 --
@@ -52,7 +52,6 @@ newtype String = String (UArray Word8)
 -- doesn't really allow to change previously written
 -- character without potentially shifting bytes.
 newtype MutableString st = MutableString (MVec.MUArray Word8 st)
-    deriving (Typeable)
 
 instance Show String where
     show = show . sToList

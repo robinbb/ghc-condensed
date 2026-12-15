@@ -42,7 +42,6 @@ import Prelude (fromInteger, fromRational, negate)
 
 import Data.ByteString.Internal (ByteString(..), inlinePerformIO)
 
-import Data.Typeable    (Typeable)
 import Data.Data        (Data(..), mkNoRepType)
 #if MIN_VERSION_base(4,9,0)
 import Data.Semigroup   (Semigroup((<>)))
@@ -124,7 +123,6 @@ data ShortByteString = SBS ByteArray#
 #define _len   /* empty */
 #define LEN(x) /* empty */
 #endif
-    deriving Typeable
 
 -- The ByteArray# representation is always word sized and aligned but with a
 -- known byte length. Our representation choice for ShortByteString is to leave

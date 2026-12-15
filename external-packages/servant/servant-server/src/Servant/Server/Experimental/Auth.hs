@@ -18,8 +18,6 @@ import           Data.Kind
                  (Type)
 import           Data.Proxy
                  (Proxy (Proxy))
-import           Data.Typeable
-                 (Typeable)
 import           GHC.Generics
                  (Generic)
 import           Network.Wai
@@ -46,7 +44,7 @@ type family AuthServerData a :: Type
 -- NOTE: THIS API IS EXPERIMENTAL AND SUBJECT TO CHANGE
 newtype AuthHandler r usr = AuthHandler
   { unAuthHandler :: r -> Handler usr }
-  deriving (Functor, Generic, Typeable)
+  deriving (Functor, Generic)
 
 -- | NOTE: THIS API IS EXPERIMENTAL AND SUBJECT TO CHANGE
 mkAuthHandler :: (r -> Handler usr) -> AuthHandler r usr

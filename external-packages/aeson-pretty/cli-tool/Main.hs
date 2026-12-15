@@ -25,7 +25,7 @@ data Options = Opts { compact :: Bool
 #if __GLASGOW_HASKELL__ >= 912
     deriving (Data)
 #else
-    deriving (Data, Typeable)
+    deriving (Data)
 #endif
 
 opts :: Options

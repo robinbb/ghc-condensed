@@ -7,10 +7,9 @@ import Control.Monad (replicateM_)
 import Test.Hspec
 import Test.Hspec.QuickCheck
 import UnliftIO
-import Data.Typeable
 
 data Dummy = Dummy
-  deriving (Show, Typeable)
+  deriving (Show)
 instance Exception Dummy
 
 spec :: Spec

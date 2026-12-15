@@ -16,7 +16,7 @@ import Language.Haskell.TH.Syntax qualified as TH
 newtype UniversalTime = ModJulianDate
     { getModJulianDate :: Rational
     }
-    deriving (Eq, Ord, Typeable, Data, Generic, TH.Lift)
+    deriving (Eq, Ord, Data, Generic, TH.Lift)
 
 instance NFData UniversalTime where
     rnf (ModJulianDate a) = rnf a

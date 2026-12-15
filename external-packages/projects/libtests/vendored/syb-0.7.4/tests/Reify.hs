@@ -362,10 +362,10 @@ shallowTermBase =        Nothing
 
 
 -- Sample datatypes
-data T1 = T1a               deriving (Typeable, Data) -- just a constant
-data T2 = T2 T1             deriving (Typeable, Data) -- little detour
-data T3 = T3a T3 | T3b T2   deriving (Typeable, Data) -- recursive case
-data T4 = T4 T3 T3          deriving (Typeable, Data) -- sum matters
+data T1 = T1a               deriving (Data) -- just a constant
+data T2 = T2 T1             deriving (Data) -- little detour
+data T3 = T3a T3 | T3b T2   deriving (Data) -- recursive case
+data T4 = T4 T3 T3          deriving (Data) -- sum matters
 
 
 

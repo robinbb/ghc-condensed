@@ -161,7 +161,6 @@ import           Data.Text                    (Text, pack)
 import qualified Data.Text                    as T
 import           Data.Text.Encoding           (decodeUtf8With)
 import           Data.Text.Encoding.Error     (lenientDecode)
-import           Data.Typeable                (Typeable)
 import           Data.XML.Types               (Content (..), Event (..),
                                                ExternalID (..),
                                                Instruction (..), Name (..))
@@ -1075,7 +1074,7 @@ data XmlException = XmlException
                   | InvalidEntity String (Maybe Event)
                   | MissingAttribute String
                   | UnparsedAttributes [(Name, [Content])]
-    deriving (Show, Typeable)
+    deriving (Show)
 
 instance Exception XmlException where
 #if MIN_VERSION_base(4, 8, 0)

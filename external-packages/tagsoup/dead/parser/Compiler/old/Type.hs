@@ -14,15 +14,15 @@ libs = ["spaces","name"]
 type Program1 = [Stmt1]
 
 data Stmt1 = Stmt1 String String Exp1 -- name = body
-            deriving (Eq,Show,Typeable,Data)
+            deriving (Eq,Show,Data)
 
 data Exp1 = Choice1 [(Item1, Exp1)]
           | Seq1 String [Item1]
-           deriving (Eq,Show,Typeable,Data)
+           deriving (Eq,Show,Data)
 
 data Item1 = Literal1 String
            | Call1 String (Maybe Item1) (Maybe Int)
-             deriving (Eq,Show,Typeable,Data)
+             deriving (Eq,Show,Data)
 
 defaultAction = "$1"
 
@@ -32,16 +32,16 @@ type Program2 = [Stmt2]
 type RuleName = String
 
 data Stmt2 = Stmt2 RuleName Exp2
-             deriving (Eq,Show,Typeable,Data)
+             deriving (Eq,Show,Data)
 
 data Exp2 = Seq2 String [Item2]
           | Choice2 [(String,RuleName)] RuleName
-            deriving (Eq,Show,Typeable,Data)
+            deriving (Eq,Show,Data)
 
 data Item2 = Rule2 RuleName (Maybe Int)
            | Prim2 String String (Maybe Int)
            | Literal2 String
-             deriving (Eq,Show,Typeable,Data)
+             deriving (Eq,Show,Data)
 
 
 showProgram2 :: Program2 -> String

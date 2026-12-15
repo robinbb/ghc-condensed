@@ -49,7 +49,7 @@ op .? ops = case waitOpsNonEmpty ops of
       → WaitOps (WaitOpResult op1 :*: WaitOpResult op2)
 op1 .?. op2 = op1 .? WaitOp op2
 
-data NthException n e = NthException (Peano n) e deriving (Typeable, Show)
+data NthException n e = NthException (Peano n) e deriving (Show)
 
 instance (Typeable n, Exception e) ⇒ Exception (NthException n e)
 
@@ -83,8 +83,8 @@ instance WaitOp (WaitOps rs) where
 
 main = return ()
 
-data PZero deriving Typeable
-data PSucc p deriving Typeable
+data PZero
+data PSucc p
 
 data Peano n where
   PZero ∷ Peano PZero

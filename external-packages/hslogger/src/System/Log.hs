@@ -38,7 +38,7 @@ import Text.Show (Show)
 import Prelude (seq)
 
 import Control.DeepSeq (NFData(rnf))
-import Data.Data (Data, Typeable)
+import Data.Data (Data)
 import  GHC.Generics (Generic)
 
 {- | Priorities are used to define how important a log message is.
@@ -58,7 +58,7 @@ data Priority =
           | CRITICAL                -- ^ Severe situations
           | ALERT                   -- ^ Take immediate action
           | EMERGENCY               -- ^ System is unusable
-          deriving (Eq, Ord, Enum, Bounded, Show, Read, Data, Typeable, Generic)
+          deriving (Eq, Ord, Enum, Bounded, Show, Read, Data, Generic)
 
 -- | @since 1.3.1.0
 instance NFData Priority where rnf = (`seq` ())

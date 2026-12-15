@@ -12,20 +12,20 @@ import Data.Generics
 data Exp2 = EAbs2 String Exp2
           | EApp2 Exp2 Exp2
           | EVar2 String
-          deriving (Data,Typeable,Show)
+          deriving (Data,Show)
 
 data Stm = SDecl Typ Var
          | SAss  Var Exp
          | SBlock [Stm]
          | SReturn Exp
-         deriving (Data,Typeable,Show)
+         deriving (Data,Show)
 
 data Exp = EStm Stm
          | EAdd Exp Exp
          | EVar Var
          | EInt Int
-         deriving (Data,Typeable,Show)
+         deriving (Data,Show)
 
-data Var = V String deriving (Data,Typeable,Show)
+data Var = V String deriving (Data,Show)
 
-data Typ = T_int | T_float deriving (Data,Typeable,Show)
+data Typ = T_int | T_float deriving (Data,Show)

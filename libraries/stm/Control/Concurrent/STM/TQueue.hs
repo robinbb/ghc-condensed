@@ -59,7 +59,6 @@ import System.IO (IO)
 
 import GHC.Conc
 import Control.Monad (unless)
-import Data.Typeable (Typeable)
 import Prelude (error)
 
 -- | 'TQueue' is an abstract type representing an unbounded FIFO channel.
@@ -67,7 +66,6 @@ import Prelude (error)
 -- @since 2.4
 data TQueue a = TQueue {-# UNPACK #-} !(TVar [a])
                        {-# UNPACK #-} !(TVar [a])
-  deriving Typeable
 
 instance Eq (TQueue a) where
   TQueue a _ == TQueue b _ = a == b

@@ -16,13 +16,12 @@ import           Aws.Core
 import           Aws.Iam.Core
 import           Aws.Iam.Internal
 import           Data.Text          (Text)
-import           Data.Typeable
 
 -- | Deletes the specified group.
 --
 -- <http://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteGroup.html>
 data DeleteGroup = DeleteGroup Text
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance SignQuery DeleteGroup where
     type ServiceConfiguration DeleteGroup = IamConfiguration
@@ -30,7 +29,7 @@ instance SignQuery DeleteGroup where
         = iamAction "DeleteGroup" [("GroupName", groupName)]
 
 data DeleteGroupResponse = DeleteGroupResponse
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer DeleteGroup DeleteGroupResponse where
     type ResponseMetadata DeleteGroupResponse = IamMetadata

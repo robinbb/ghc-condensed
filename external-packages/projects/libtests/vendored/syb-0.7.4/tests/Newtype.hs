@@ -10,7 +10,7 @@ import Test.Tasty.HUnit
 
 import Data.Generics
 
-newtype T = MkT Int deriving( Typeable )
+newtype T = MkT Int
 
 tests = show (typeOf (undefined :: T)) @?= output
 

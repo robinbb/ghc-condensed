@@ -8,5 +8,5 @@ deriving instance Show Foo
 
 deriving instance {-# Overlappable #-} Eq Foo
 deriving instance {-# Overlapping  #-} Ord Foo
-deriving instance {-# Overlaps     #-} Typeable Foo
+deriving instance {-# Overlaps     #-} Read Foo
 deriving instance {-# Incoherent   #-} Data Foo

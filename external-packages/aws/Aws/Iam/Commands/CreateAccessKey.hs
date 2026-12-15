@@ -16,7 +16,6 @@ import           Control.Applicative
 import           Data.Text           (Text)
 import qualified Data.Text           as Text
 import           Data.Time
-import           Data.Typeable
 import           Prelude
 import           Text.XML.Cursor     (($//))
 
@@ -28,7 +27,7 @@ import           Text.XML.Cursor     (($//))
 --
 -- <http://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateAccessKey.html>
 data CreateAccessKey = CreateAccessKey (Maybe Text)
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance SignQuery CreateAccessKey where
     type ServiceConfiguration CreateAccessKey = IamConfiguration
@@ -52,11 +51,11 @@ data AccessKey
       , akUserName        :: Text
       -- ^ The user name for which this key is defined.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 data CreateAccessKeyResponse
     = CreateAccessKeyResponse AccessKey
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer CreateAccessKey CreateAccessKeyResponse where
     type ResponseMetadata CreateAccessKeyResponse = IamMetadata

@@ -22,7 +22,6 @@ p0 :: Typeable a => StaticPtr (a -> a)
 p0 = static (\x -> x)
 
 data T a = T { t_field :: a }
-  deriving Typeable
 
 class C1 a where
   method :: a -> Int

@@ -47,7 +47,6 @@ library
         ViewPatterns
     ghc-options:
         -Wall
-        -Wno-deriving-typeable
     c-sources: lib/cbits/HsTime.c
     build-depends:
         base >= 4.19 && < 5,

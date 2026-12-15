@@ -4,7 +4,6 @@ module Test.Tasty.HUnit.Steps (testCaseSteps) where
 import Control.Applicative
 import Control.Exception
 import Data.IORef
-import Data.Typeable (Typeable)
 import Prelude  -- Silence AMP import warnings
 import Test.Tasty.HUnit.Orig
 import Test.Tasty.Providers
@@ -12,7 +11,6 @@ import Test.Tasty.Runners (getTime)
 import Text.Printf (printf)
 
 newtype TestCaseSteps = TestCaseSteps ((String -> IO ()) -> Assertion)
-  deriving Typeable
 
 instance IsTest TestCaseSteps where
   run _ (TestCaseSteps assertionFn) yieldProgress = do

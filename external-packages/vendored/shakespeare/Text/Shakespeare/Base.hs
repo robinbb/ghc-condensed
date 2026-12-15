@@ -53,14 +53,13 @@ import Text.ParserCombinators.Parsec
 import Text.Parsec.Prim (Parsec)
 import Data.List (intercalate)
 import Data.Data (Data)
-import Data.Typeable (Typeable)
 import qualified Data.Text.Lazy as TL
 import qualified System.IO as SIO
 import qualified Data.Text.Lazy.IO as TIO
 import Control.Monad (when)
 
 newtype Ident = Ident String
-    deriving (Show, Eq, Read, Data, Typeable, Ord, Lift)
+    deriving (Show, Eq, Read, Data, Ord, Lift)
 
 type Scope = [(Ident, Exp)]
 
@@ -77,7 +76,7 @@ data Deref = DerefModulesIdent [String] Ident
            -- feature on compilers which support @OverloadedRecordDot@.
            --
            -- @since 2.1.0
-    deriving (Show, Eq, Read, Data, Typeable, Ord, Lift)
+    deriving (Show, Eq, Read, Data, Ord, Lift)
 
 derefParens, derefCurlyBrackets :: UserParser a Deref
 derefParens        = between (char '(') (char ')') parseDeref

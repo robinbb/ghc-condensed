@@ -35,7 +35,7 @@ import Prelude (Integral(mod), Num((+), (-)), error)
 
 import Data.Maybe (fromMaybe, mapMaybe)
 import Text.StringLike
-import Data.Data(Data, Typeable)
+import Data.Data(Data)
 
 -- | An HTML attribute @id=\"name\"@ generates @(\"id\",\"name\")@
 type Attribute str = (str,str)
@@ -76,7 +76,7 @@ data Tag str =
    | TagComment str               -- ^ A comment
    | TagWarning str               -- ^ Meta: A syntax error in the input file
    | TagPosition !Row !Column     -- ^ Meta: The position of a parsed element
-     deriving (Show, Eq, Ord, Data, Typeable)
+     deriving (Show, Eq, Ord, Data)
 
 instance Functor Tag where
     fmap f (TagOpen x y) = TagOpen (f x) [(f a, f b) | (a,b) <- y]

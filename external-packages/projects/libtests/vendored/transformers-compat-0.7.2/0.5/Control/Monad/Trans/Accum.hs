@@ -80,9 +80,6 @@ import Control.Monad.Signatures
 import Data.Monoid
 #endif
 
-#if !defined(HASKELL98) && __GLASGOW_HASKELL__ >= 708
-import Data.Typeable
-#endif
 
 #ifndef HASKELL98
 # ifdef GENERIC_DERIVING
@@ -266,9 +263,6 @@ instance (Monoid w, Functor m, MonadIO m) => MonadIO (AccumT w m) where
     liftIO = lift . liftIO
     {-# INLINE liftIO #-}
 
-#if !defined(HASKELL98) && __GLASGOW_HASKELL__ >= 708
-deriving instance Typeable AccumT
-#endif
 
 -- | @'look'@ is an action that fetches all the previously accumulated output.
 look :: (Monoid w, Monad m) => AccumT w m w

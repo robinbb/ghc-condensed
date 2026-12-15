@@ -20,7 +20,6 @@ import Barbies.Internal.TraversableB(TraversableB(..))
 
 import Data.Data (Data(..))
 import Data.Kind (Type)
-import Data.Typeable (Typeable)
 import GHC.Generics (Generic)
 
 ---------------------------------------------------
@@ -29,7 +28,7 @@ import GHC.Generics (Generic)
 
 -- | Uninhabited barbie type.
 data Void (f :: k -> Type)
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 instance Eq   (Void f) where
   (==) v = case v of
@@ -53,8 +52,7 @@ instance ConstraintsB Void
 data Unit (f :: k -> Type)
   = Unit
   deriving
-    ( Data, Generic, Typeable
-    , Eq, Ord, Read, Show
+    ( Data, Generic, Eq, Ord, Read, Show
     )
 
 instance Semigroup (Unit f) where

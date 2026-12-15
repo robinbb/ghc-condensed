@@ -17,7 +17,6 @@ import Data.Proxy
 import Data.Swagger
 import Data.Text (Text)
 import Data.Time (UTCTime (..), fromGregorian)
-import Data.Typeable (Typeable)
 import GHC.Generics
 import Servant
 import Servant.Swagger
@@ -45,11 +44,11 @@ data Todo = Todo
   , summary :: Text
   -- ^ Task summary.
   }
-  deriving (Generic, Show, Typeable)
+  deriving (Generic, Show)
 
 -- | A unique Todo entry ID.
 newtype TodoId = TodoId Int
-  deriving (FromHttpApiData, Generic, Show, ToJSON, Typeable)
+  deriving (FromHttpApiData, Generic, Show, ToJSON)
 
 instance ToJSON Todo
 

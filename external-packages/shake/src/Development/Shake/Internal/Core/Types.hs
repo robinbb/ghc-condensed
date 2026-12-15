@@ -69,7 +69,7 @@ import Prelude
 --   @'Development.Shake.Internal.Rules.File.need' [\"a\"] '>>' 'Development.Shake.Internal.Rules.File.need' [\"b\"]@
 --   is also equivalent to @'Development.Shake.Internal.Rules.File.need' [\"a\", \"b\"]@.
 newtype Action a = Action {fromAction :: RAW ([String],[Key]) [Value] Global Local a}
-    deriving (Functor, Applicative, Monad, MonadIO, Typeable, Semigroup, Monoid, MonadFail)
+    deriving (Functor, Applicative, Monad, MonadIO, Semigroup, Monoid, MonadFail)
 
 runAction :: Global -> Local -> Action a -> Capture (Either SomeException a)
 runAction g l (Action x) = runRAW (fromAction . build) g l x
@@ -123,14 +123,14 @@ instance NFData value => NFData (RunResult value) where
 ---------------------------------------------------------------------
 -- UTILITY TYPES
 
-newtype Step = Step Word32 deriving (Eq,Ord,Show,Storable,BinaryEx,NFData,Hashable,Typeable)
+newtype Step = Step Word32 deriving (Eq,Ord,Show,Storable,BinaryEx,NFData,Hashable)
 
 incStep (Step i) = Step $ i + 1
 
 
 -- To simplify journaling etc we smuggle the Step in the database, with a special StepKey
 newtype StepKey = StepKey ()
-    deriving (Show,Eq,Typeable,Hashable,Binary,BinaryEx,NFData)
+    deriving (Show,Eq,Hashable,Binary,BinaryEx,NFData)
 
 stepKey :: Key
 stepKey = newKey $ StepKey ()
@@ -138,7 +138,7 @@ stepKey = newKey $ StepKey ()
 
 -- To make sure profiling has a complete view of what was demanded and all top-level 'action'
 -- things we fake up a Root node representing everything that was demanded
-newtype Root = Root () deriving (Eq,Typeable,Hashable,Binary,BinaryEx,NFData)
+newtype Root = Root () deriving (Eq,Hashable,Binary,BinaryEx,NFData)
 
 instance Show Root where
     show (Root ()) = "Root"
@@ -408,7 +408,7 @@ data UserRule a
     | Priority Double (UserRule a) -- ^ Rules defined under 'priority'.
     | Alternative (UserRule a) -- ^ Rule defined under 'alternatives', matched in order.
     | Versioned Ver (UserRule a) -- ^ Rule defined under 'versioned', attaches a version.
-      deriving (Eq,Show,Functor,Typeable)
+      deriving (Eq,Show,Functor)
 
 data UserRuleVersioned a = UserRuleVersioned
     {userRuleVersioned :: Bool -- ^ Does Versioned exist anywhere within userRuleContents

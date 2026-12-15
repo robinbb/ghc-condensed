@@ -9,7 +9,7 @@ import qualified System.Console.CmdArgs.Explicit as Explicit
 import System.Console.CmdArgs.Test.Util
 
 
-data Flag = Verbose | Version | Name String | Output String | Arg String deriving (Show,Data,Typeable)
+data Flag = Verbose | Version | Name String | Output String | Arg String deriving (Show,Data)
 
 options :: [OptDescr Flag]
 options =

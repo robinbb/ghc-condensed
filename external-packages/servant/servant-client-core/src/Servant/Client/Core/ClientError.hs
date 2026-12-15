@@ -21,7 +21,7 @@ import qualified Data.ByteString              as BS
 import           Data.Text
                  (Text)
 import           Data.Typeable
-                 (Typeable, typeOf)
+                 (typeOf)
 import           GHC.Generics
                  (Generic)
 import           Network.HTTP.Media
@@ -51,7 +51,7 @@ data ClientError =
   | InvalidContentTypeHeader Response
   -- | There was a connection error, and no response was received
   | ConnectionError SomeException
-  deriving (Show, Generic, Typeable)
+  deriving (Show, Generic)
 
 instance Eq ClientError where
   FailureResponse req res     == FailureResponse req' res'     = req == req' && res == res'

@@ -33,7 +33,7 @@ import Prelude (Double, Floating(log), Fractional((/)), Num((*), (+), (-)),
 import Data.Aeson (FromJSON, ToJSON)
 import Data.Binary (Binary)
 import Data.Binary (put, get)
-import Data.Data (Data, Typeable)
+import Data.Data (Data)
 import GHC.Generics (Generic)
 import qualified Statistics.Distribution as D
 
@@ -48,7 +48,7 @@ data LinearTransform d = LinearTransform
     -- ^ Scale parameter.
   , linTransDistr    :: d
     -- ^ Distribution being transformed.
-  } deriving (Eq, Show, Read, Typeable, Data, Generic)
+  } deriving (Eq, Show, Read, Data, Generic)
 
 instance (FromJSON d) => FromJSON (LinearTransform d)
 instance (ToJSON d) => ToJSON (LinearTransform d)

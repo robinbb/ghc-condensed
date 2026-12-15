@@ -53,7 +53,6 @@ import           Basement.PrimType
 
 -- | A block of memory containing unpacked bytes representing values of type 'ty'
 data Block (ty :: Type) = Block ByteArray#
-    deriving (Typeable)
 
 unsafeBlockPtr :: Block ty -> Ptr ty
 unsafeBlockPtr (Block arrBa) = Ptr (byteArrayContents# arrBa)

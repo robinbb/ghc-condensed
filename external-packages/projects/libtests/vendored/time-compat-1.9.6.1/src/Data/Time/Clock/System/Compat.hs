@@ -18,7 +18,6 @@ import Data.Time.Clock.System
 import Control.DeepSeq (NFData (..))
 import Data.Int (Int64)
 import Data.Word (Word32)
-import Data.Typeable (Typeable)
 import Data.Data (Data)
 
 import Data.Time.Clock.TAI.Compat
@@ -31,7 +30,7 @@ import Data.Time.Compat
 data SystemTime = MkSystemTime
     { systemSeconds ::     {-# UNPACK #-} !Int64
     , systemNanoseconds :: {-# UNPACK #-} !Word32
-    } deriving (Eq,Ord,Show,Typeable,Data)
+    } deriving (Eq,Ord,Show,Data)
 
 instance NFData SystemTime where
     rnf a = a `seq` ()

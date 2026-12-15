@@ -86,7 +86,6 @@ import Data.Foldable
 import Data.Maybe (fromMaybe)
 import Data.Monoid (First(..))
 import Data.Text (Text)
-import Data.Typeable
 import Foreign hiding (void, throwIfNull, throwIfNeg, throwIfNeg_)
 import Foreign.C
 import GHC.Generics (Generic)
@@ -191,7 +190,7 @@ data WindowConfig = WindowConfig
   , windowResizable       :: Bool                  -- ^ Defaults to 'False'. Whether the window can be resized by the user. It is still possible to programatically change the size by changing 'windowSize'.
   , windowInitialSize     :: V2 CInt               -- ^ Defaults to @(800, 600)@. If you set 'windowHighDPI' flag, window size in screen coordinates may differ from the size in pixels. Use 'glGetDrawableSize' or 'SDL.Video.Vulkan.vkGetDrawableSize' to get size in pixels.
   , windowVisible         :: Bool                  -- ^ Defaults to 'True'.
-  } deriving (Eq, Generic, Ord, Read, Show, Typeable)
+  } deriving (Eq, Generic, Ord, Read, Show)
 
 -- | Configuration of additional graphics context that will be created for window.
 --
@@ -204,7 +203,7 @@ data WindowGraphicsContext
                                --
                                --     1. analogue of 'SDL.Video.Vulkan.vkLoadLibrary' 'Nothing' will be called automatically before first window creation;
                                --     2. analogue of 'SDL.Video.Vulkan.vkUnloadLibrary' will be called after last window destruction.
-  deriving (Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Eq, Generic, Ord, Read, Show)
 
 ctxIsOpenGL :: WindowGraphicsContext -> Bool
 ctxIsOpenGL (OpenGLContext _) = True
@@ -216,7 +215,7 @@ data WindowMode
   | Maximized
   | Minimized
   | Windowed
-  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show)
 
 instance ToNumber WindowMode Word32 where
   toNumber Fullscreen = Raw.SDL_WINDOW_FULLSCREEN
@@ -244,7 +243,7 @@ data WindowPosition
   = Centered
   | Wherever -- ^ Let the window mananger decide where it's best to place the window.
   | Absolute (Point V2 CInt)
-  deriving (Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Eq, Generic, Ord, Read, Show)
 
 -- | Destroy the given window. The 'Window' handler may not be used
 -- afterwards.
@@ -499,19 +498,19 @@ data Display = Display {
                  -- ^ Size of the desktop area represented by the display.
              , displayModes          :: [DisplayMode]
              }
-             deriving (Eq, Generic, Ord, Read, Show, Typeable)
+             deriving (Eq, Generic, Ord, Read, Show)
 
 data DisplayMode = DisplayMode {
                    displayModeFormat      :: PixelFormat
                  , displayModeSize        :: V2 CInt
                  , displayModeRefreshRate :: CInt -- ^ Display's refresh rate in hertz, or @0@ if unspecified.
                  }
-                 deriving (Eq, Generic, Ord, Read, Show, Typeable)
+                 deriving (Eq, Generic, Ord, Read, Show)
 
 data VideoDriver = VideoDriver {
                    videoDriverName :: String
                  }
-                 deriving (Data, Eq, Generic, Ord, Read, Show, Typeable)
+                 deriving (Data, Eq, Generic, Ord, Read, Show)
 
 -- | Throws 'SDLException' on failure.
 getDisplays :: MonadIO m => m [Display]
@@ -571,7 +570,7 @@ data MessageKind
   = Error
   | Warning
   | Information
-  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show)
 
 instance ToNumber MessageKind Word32 where
   toNumber Error = Raw.SDL_MESSAGEBOX_ERROR

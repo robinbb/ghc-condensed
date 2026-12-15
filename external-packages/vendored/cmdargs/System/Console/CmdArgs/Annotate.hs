@@ -42,7 +42,7 @@ import Prelude (asTypeOf, error, seq)
 
 import Control.Monad
 import Control.Monad.Trans.State
-import Data.Data(Data,Typeable)
+import Data.Data(Data)
 import Data.List
 import Data.Maybe
 import Data.IORef
@@ -219,7 +219,6 @@ data Annotate ann
     | AMany [Annotate ann]
     | AAtom Any
     | ACtor Any [Annotate ann]
-      deriving Typeable
       -- specifically DOES NOT derive Data, to avoid people accidentally including it
 
 
@@ -272,7 +271,7 @@ fieldIndex _ _ = Nothing
 
 
 
-data ExceptionInt = ExceptionInt Int deriving (Show, Typeable)
+data ExceptionInt = ExceptionInt Int deriving (Show)
 instance Exception ExceptionInt
 
 

@@ -13,32 +13,32 @@ data Expr = Val Int
           | Sub Expr Expr
           | Mul Expr Expr
           | Div Expr Expr
-          deriving (Eq,Show,Data,Typeable)
+          deriving (Eq,Show,Data)
 
 data Stm = SDecl Typ Var
          | SAss  Var Exp
          | SBlock [Stm]
          | SReturn Exp
-         deriving (Eq,Show,Data,Typeable)
+         deriving (Eq,Show,Data)
 
 data Exp = EStm Stm
          | EAdd Exp Exp
          | EVar Var
          | EInt Int
-         deriving (Eq,Show,Data,Typeable)
+         deriving (Eq,Show,Data)
 
 data Var = V String
-         deriving (Eq,Show,Data,Typeable)
+         deriving (Eq,Show,Data)
 
 data Typ = T_int | T_float
-         deriving (Eq,Show,Data,Typeable)
+         deriving (Eq,Show,Data)
 
-data Company = C [Dept] deriving (Eq,Show,Data,Typeable)
-data Dept = D String Employee [Unt] deriving (Eq,Show,Data,Typeable)
-data Unt = PU Employee | DU Dept deriving (Eq,Show,Data,Typeable)
-data Employee = E Person Salary deriving (Eq,Show,Data,Typeable)
-data Person = P String String deriving (Eq,Show,Data,Typeable)
-data Salary = S Integer deriving (Eq,Show,Data,Typeable)
+data Company = C [Dept] deriving (Eq,Show,Data)
+data Dept = D String Employee [Unt] deriving (Eq,Show,Data)
+data Unt = PU Employee | DU Dept deriving (Eq,Show,Data)
+data Employee = E Person Salary deriving (Eq,Show,Data)
+data Person = P String String deriving (Eq,Show,Data)
+data Salary = S Integer deriving (Eq,Show,Data)
 
 
 data Benchmark = Benchmark

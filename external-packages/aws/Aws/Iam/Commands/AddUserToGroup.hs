@@ -17,7 +17,6 @@ import           Aws.Core
 import           Aws.Iam.Core
 import           Aws.Iam.Internal
 import           Data.Text        (Text)
-import           Data.Typeable
 
 -- | Adds the specified user to the specified group.
 --
@@ -29,7 +28,7 @@ data AddUserToGroup
       , autgUserName  :: Text
       -- ^ The of the user to add.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance SignQuery AddUserToGroup where
     type ServiceConfiguration AddUserToGroup = IamConfiguration
@@ -40,7 +39,7 @@ instance SignQuery AddUserToGroup where
             ]
 
 data AddUserToGroupResponse = AddUserToGroupResponse
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer AddUserToGroup AddUserToGroupResponse where
     type ResponseMetadata AddUserToGroupResponse = IamMetadata

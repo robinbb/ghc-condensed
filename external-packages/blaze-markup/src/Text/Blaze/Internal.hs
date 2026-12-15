@@ -87,7 +87,6 @@ import qualified Data.Text              as T
 import qualified Data.Text.Encoding     as T
 import qualified Data.Text.Lazy         as LT
 import qualified Data.Text.Lazy.Builder as LTB
-import           Data.Typeable          (Typeable)
 import           GHC.Exts               (IsString (..))
 
 #if MIN_VERSION_base(4,9,0)
@@ -172,7 +171,6 @@ data MarkupM a
     | AddCustomAttribute ChoiceString ChoiceString (MarkupM a)
     -- | Empty HTML.
     | Empty a
-    deriving (Typeable)
 
 -- | Simplification of the 'MarkupM' datatype.
 --

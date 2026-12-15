@@ -6,8 +6,6 @@ import           Data.ByteString
                  (ByteString)
 import           Data.Kind
                  (Type)
-import           Data.Typeable
-                 (Typeable)
 import           GHC.TypeLits
                  (Symbol)
 
@@ -24,7 +22,6 @@ import           GHC.TypeLits
 -- the @Authorization@ header. Handshakes are not required, making it
 -- relatively efficient.
 data BasicAuth (realm :: Symbol) (userData :: Type)
-  deriving (Typeable)
 
 -- | A simple datatype to hold data required to decorate a request
 data BasicAuthData = BasicAuthData { basicAuthUsername :: !ByteString

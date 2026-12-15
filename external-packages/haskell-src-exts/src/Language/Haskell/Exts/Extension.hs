@@ -119,7 +119,7 @@ data Language =
 
   -- | An unknown language, identified by its name.
   | UnknownLanguage String
-  deriving (Show, Read, Eq, Ord, Data, Typeable)
+  deriving (Show, Read, Eq, Ord, Data)
 
 knownLanguages :: [Language]
 knownLanguages = [Haskell98, Haskell2010]
@@ -581,7 +581,7 @@ data KnownExtension =
 
   | BlockArguments
 
-  deriving (Show, Read, Eq, Ord, Enum, Bounded, Data, Typeable)
+  deriving (Show, Read, Eq, Ord, Enum, Bounded, Data)
 
 -- | Certain extensions imply other extensions, and this function
 --   makes the implication explicit. This also handles deprecated

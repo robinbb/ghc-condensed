@@ -52,7 +52,7 @@ import           Aws.S3
 
 
 newtype BucketOption = BucketOption Bucket
-                     deriving (Show, Eq, Ord, Typeable)
+                     deriving (Show, Eq, Ord)
 
 instance IsOption BucketOption where
   defaultValue = error "The --bucket flag is required"

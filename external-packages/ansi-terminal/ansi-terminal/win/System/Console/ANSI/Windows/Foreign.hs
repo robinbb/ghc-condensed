@@ -20,7 +20,6 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Exception ( Exception )
 import Data.Char ( chr )
-import Data.Typeable ( Typeable )
 import Data.Word ( Word32 )
 import Foreign.C.Types ( CWchar (..) )
 import Foreign.Marshal.Alloc ( alloca )
@@ -222,7 +221,7 @@ foreign import ccall unsafe "windows.h ReadConsoleInputW"
                     -> LPDWORD
                     -> IO BOOL
 
-data ConsoleException = ConsoleException !ErrCode deriving (Eq, Typeable)
+data ConsoleException = ConsoleException !ErrCode deriving (Eq)
 
 instance Show ConsoleException where
   show (ConsoleException 6) =

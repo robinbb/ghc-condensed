@@ -34,7 +34,6 @@ import qualified Data.Conduit as C
 import qualified Data.Conduit.Lift as C
 import qualified Data.Conduit.Internal as CI
 import qualified Data.Conduit.List as CL
-import Data.Typeable (Typeable)
 import Control.Exception (throw, evaluate)
 import Control.Monad.Trans.Resource (runResourceT)
 import Control.Monad.Trans.Maybe (MaybeT (MaybeT))
@@ -902,5 +901,5 @@ it' :: String -> IO () -> Spec
 it' = it
 
 data DummyError = DummyError
-    deriving (Show, Eq, Typeable)
+    deriving (Show, Eq)
 instance Catch.Exception DummyError

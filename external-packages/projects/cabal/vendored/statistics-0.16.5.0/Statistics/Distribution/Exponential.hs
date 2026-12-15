@@ -42,7 +42,7 @@ import Prelude (Double, Floating(exp, log), Fractional((/)),
 import Control.Applicative
 import Data.Aeson                      (FromJSON(..),ToJSON,Value(..),(.:))
 import Data.Binary                     (Binary, put, get)
-import Data.Data                       (Data, Typeable)
+import Data.Data                       (Data)
 import GHC.Generics                    (Generic)
 import Numeric.SpecFunctions           (log1p,expm1)
 import Numeric.MathFunctions.Constants (m_neg_inf)
@@ -56,7 +56,7 @@ import Statistics.Internal
 
 newtype ExponentialDistribution = ED {
       edLambda :: Double
-    } deriving (Eq, Typeable, Data, Generic)
+    } deriving (Eq, Data, Generic)
 
 instance Show ExponentialDistribution where
   showsPrec n (ED l) = defaultShow1 "exponential" l n

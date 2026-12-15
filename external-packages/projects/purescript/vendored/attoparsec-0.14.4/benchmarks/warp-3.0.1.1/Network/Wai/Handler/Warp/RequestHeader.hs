@@ -11,7 +11,6 @@ import Data.String (fromString)
 
 import Control.Exception (Exception, throwIO)
 import Control.Monad (when)
-import Data.Typeable (Typeable)
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Char8 as B (unpack, readInteger)
 import Data.ByteString.Internal (ByteString(..), memchr)
@@ -32,7 +31,7 @@ data InvalidRequest = NotEnoughLines [String]
                     | IncompleteHeaders
                     | ConnectionClosedByPeer
                     | OverLargeHeader
-                    deriving (Eq, Typeable, Show)
+                    deriving (Eq, Show)
 
 instance Exception InvalidRequest
 

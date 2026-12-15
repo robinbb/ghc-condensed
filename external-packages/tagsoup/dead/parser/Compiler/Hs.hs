@@ -11,7 +11,7 @@ import Data.Data
 type Program = [Func]
 
 data Func = Func String [String] Exp
-            deriving (Eq,Ord,Typeable,Data)
+            deriving (Eq,Ord,Data)
 
 data Exp = Case Exp [(Exp,Exp)]
          | Let [(Exp,Exp)] Exp
@@ -20,7 +20,7 @@ data Exp = Case Exp [(Exp,Exp)]
          | Var String
          | Con String
          | App Exp [Exp]
-           deriving (Eq,Ord,Typeable,Data)
+           deriving (Eq,Ord,Data)
 
 
 instance Show Func where

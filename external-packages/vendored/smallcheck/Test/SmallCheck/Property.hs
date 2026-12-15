@@ -42,7 +42,6 @@ import Data.Functor (fmap)
 import Data.Int (Int)
 import Data.Maybe (Maybe (Nothing, Just))
 import Data.Ord (Ord, (<=))
-import Data.Typeable (Typeable)
 import Prelude (Enum, (-))
 import Test.SmallCheck.Property.Result
 import Test.SmallCheck.Series
@@ -62,7 +61,6 @@ import Data.Type.Equality (type (~))
 --
 -- @since 1.0
 newtype Property m = Property { unProperty :: Reader (Env m) (PropertySeries m) }
-  deriving Typeable
 
 data PropertySeries m =
   PropertySeries

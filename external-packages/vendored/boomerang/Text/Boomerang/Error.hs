@@ -8,7 +8,7 @@ import qualified Data.List.NonEmpty as NE
 #if !MIN_VERSION_mtl(2,3,0)
 import Control.Monad.Error (Error(..))
 #endif
-import Data.Data (Data, Typeable)
+import Data.Data (Data)
 import Data.List (intercalate, sort, nub)
 import Text.Boomerang.Prim
 import Text.Boomerang.Pos
@@ -19,7 +19,7 @@ data ErrorMsg
     | UnExpect    String
     | Expect      String
     | Message     String
-      deriving (Eq, Ord, Read, Show, Typeable, Data)
+      deriving (Eq, Ord, Read, Show, Data)
 
 -- | extract the 'String' from an 'ErrorMsg'.
 -- Note: the resulting 'String' will not include any information about what constructor it came from.
@@ -32,7 +32,7 @@ messageString (Message s)        = s
 
 
 data ParserError pos = ParserError (Maybe pos) [ErrorMsg]
-    deriving (Eq, Ord, Typeable, Data)
+    deriving (Eq, Ord, Data)
 
 type instance Pos (ParserError p) = p
 

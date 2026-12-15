@@ -107,11 +107,11 @@ import           Web.FormUrlEncoded
                  (FromForm, ToForm, urlDecodeAsForm, urlEncodeAsForm)
 
 -- * Provided content types
-data JSON deriving Typeable
-data PlainText deriving Typeable
-data FormUrlEncoded deriving Typeable
-data OctetStream deriving Typeable
-data EventStream deriving Typeable
+data JSON
+data PlainText
+data FormUrlEncoded
+data OctetStream
+data EventStream
 
 -- * Accept class
 
@@ -160,7 +160,7 @@ instance Accept EventStream where
     contentType _ = "text" M.// "event-stream"
 
 newtype AcceptHeader = AcceptHeader BS.ByteString
-    deriving (Eq, Show, Read, Typeable, Generic)
+    deriving (Eq, Show, Read, Generic)
 
 -- * Render (serializing)
 

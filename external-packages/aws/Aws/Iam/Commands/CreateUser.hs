@@ -14,7 +14,6 @@ import           Aws.Iam.Core
 import           Aws.Iam.Internal
 import           Control.Applicative
 import           Data.Text           (Text)
-import           Data.Typeable
 import           Prelude
 
 -- | Creates a new user.
@@ -28,7 +27,7 @@ data CreateUser
       -- ^ Path under which the user will be created. Defaults to @/@ if
       -- omitted.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance SignQuery CreateUser where
     type ServiceConfiguration CreateUser = IamConfiguration
@@ -39,7 +38,7 @@ instance SignQuery CreateUser where
             ]
 
 data CreateUserResponse = CreateUserResponse User
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer CreateUser CreateUserResponse where
     type ResponseMetadata CreateUserResponse = IamMetadata

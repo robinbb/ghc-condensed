@@ -31,7 +31,6 @@ import Data.Monoid (Monoid(..))
 #if !(MIN_VERSION_base(4,11,0))
 import Data.Semigroup (Semigroup(..))
 #endif
-import Data.Typeable (Typeable)
 import System.Environment (lookupEnv)
 import System.IO (Handle, BufferMode(..), hReady, hSetBuffering, hGetChar, stdin)
 import System.Posix.IO (stdInput, stdOutput)
@@ -42,7 +41,7 @@ import System.Posix.Types (Fd(..))
 data VtyUnixConfigurationError =
     MissingTermEnvVar
     -- ^ The @TERM@ environment variable is not set.
-    deriving (Show, Eq, Typeable)
+    deriving (Show, Eq)
 
 instance Exception VtyUnixConfigurationError where
     displayException MissingTermEnvVar = "TERM environment variable not set"

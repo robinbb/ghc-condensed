@@ -49,7 +49,6 @@ import Text.Read (Read)
 import Text.Show (Show(show))
 import Data.Data (Data)
 import qualified Data.Text as T
-import Data.Typeable (Typeable)
 import GHC.Generics (Generic)
 import Text.Read (readMaybe)
 import Data.Aeson
@@ -160,7 +159,7 @@ data Extension =
     | Ext_xrefs_number        -- ^ Use xrefs with numbers
     | Ext_yaml_metadata_block -- ^ YAML metadata block
     | CustomExtension T.Text  -- ^ Custom extension
-    deriving (Show, Read, Eq, Ord, Data, Typeable, Generic)
+    deriving (Show, Read, Eq, Ord, Data, Generic)
 
 instance FromJSON Extension where
   parseJSON = withText "Extension" (pure . readExtension . T.unpack)
@@ -169,7 +168,7 @@ instance ToJSON Extension where
  toJSON = String . showExtension
 
 newtype Extensions = Extensions (Set.Set Extension)
-  deriving (Show, Read, Eq, Ord, Data, Typeable, Generic)
+  deriving (Show, Read, Eq, Ord, Data, Generic)
 
 instance Semigroup Extensions where
   (Extensions a) <> (Extensions b) = Extensions (a <> b)

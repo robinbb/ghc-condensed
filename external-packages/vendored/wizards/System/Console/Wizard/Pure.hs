@@ -20,7 +20,6 @@ import Prelude (error)
 import System.Console.Wizard
 import System.Console.Wizard.Internal 
 import Control.Monad.State.Lazy
-import Data.Typeable
 import Data.Sequence(Seq, (|>), (><), fromList, empty)
 import Control.Monad
 import Control.Exception
@@ -29,7 +28,7 @@ import Data.Foldable(toList)
 import qualified Data.List.NonEmpty as NE
 
 -- | Thrown if the wizard ever unexpectedly runs out of input.
-data UnexpectedEOI = UnexpectedEOI deriving (Show, Typeable)
+data UnexpectedEOI = UnexpectedEOI deriving (Show)
 instance Exception UnexpectedEOI
 
 -- | The pure backend is actually just a simple state monad, with the following state.

@@ -25,8 +25,6 @@ import           Control.Monad.Trans
 import qualified Data.ByteString                     as BS
 import           Data.ByteString.Base64
                  (decodeLenient)
-import           Data.Typeable
-                 (Typeable)
 import           Data.Word8
                  (isSpace, toLower, _colon)
 import           GHC.Generics
@@ -52,14 +50,14 @@ data BasicAuthResult usr
   | BadPassword
   | NoSuchUser
   | Authorized usr
-  deriving (Eq, Show, Read, Generic, Typeable, Functor)
+  deriving (Eq, Show, Read, Generic, Functor)
 
 -- | Datatype wrapping a function used to check authentication.
 newtype BasicAuthCheck usr = BasicAuthCheck
   { unBasicAuthCheck :: BasicAuthData
                      -> IO (BasicAuthResult usr)
   }
-  deriving (Generic, Typeable, Functor)
+  deriving (Generic, Functor)
 
 -- | Internal method to make a basic-auth challenge
 mkBAChallengerHdr :: BS.ByteString -> Header

@@ -17,7 +17,6 @@ import           Aws.Core
 import           Aws.Iam.Core
 import           Aws.Iam.Internal
 import           Data.Text        (Text)
-import           Data.Typeable
 
 -- | Adds a policy document with the specified name, associated with the
 -- specified group.
@@ -32,7 +31,7 @@ data PutGroupPolicy
       , pgpGroupName       :: Text
       -- ^ Name of the group with whom this policy is associated.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance SignQuery PutGroupPolicy where
     type ServiceConfiguration PutGroupPolicy = IamConfiguration
@@ -44,7 +43,7 @@ instance SignQuery PutGroupPolicy where
             ]
 
 data PutGroupPolicyResponse = PutGroupPolicyResponse
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer PutGroupPolicy PutGroupPolicyResponse where
     type ResponseMetadata PutGroupPolicyResponse = IamMetadata

@@ -25,7 +25,7 @@ type Fun = String
 type Prog = [Func]
 
 data Func = Func {funcName :: Fun, funcArgs :: [Var], funcBody :: Expr}
-            deriving (Data,Typeable,Show)
+            deriving (Data,Show)
 
 data Expr = ECon  Con
           | EFun  Fun
@@ -35,13 +35,13 @@ data Expr = ECon  Con
           | ECase I  Expr [(Patt,Expr)]
           | ELet  I [(Var,Expr)] Expr
           | ELam  I Var Expr -- not supported in many places!
-            deriving (Data,Typeable,Show,Eq,Ord)
+            deriving (Data,Show,Eq,Ord)
 
 
 data Patt = Patt Con [Var]
           | PattAny
           | PattLit Literal
-            deriving (Data,Typeable,Show,Eq,Ord)
+            deriving (Data,Show,Eq,Ord)
 
 pattVars (Patt _ vs) = vs
 pattVars _ = []
@@ -207,7 +207,7 @@ data Redex = RLet [(Var, Redex)] Redex
            | RCon Con [Var]
            | RCase Var [(Patt, Redex)]
            | RLit Literal
-             deriving (Data, Typeable, Show, Eq, Ord)
+             deriving (Data, Show, Eq, Ord)
 
 
 fromRedex :: Redex -> Expr

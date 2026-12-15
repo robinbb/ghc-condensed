@@ -160,7 +160,7 @@ prop_trees_have_decent_depth = testDistribution (len 6 2 2) $
 
 data One
   = One
-    deriving (Typeable, Data)
+    deriving (Data)
 
 prop_some_lazy_unit =
   forAll (functionTo (finiteTreeOf flat)) $ \(f :: () -> Tree Bool) ->

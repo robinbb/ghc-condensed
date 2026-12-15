@@ -94,7 +94,7 @@ data AlertType =
    | ImportantAlert
    | WarningAlert
    | CautionAlert
-  deriving (Show, Typeable, Eq, Ord)
+  deriving (Show, Eq, Ord)
 
 alertClass :: AlertType -> Text
 alertClass NoteAlert = "alert-note"

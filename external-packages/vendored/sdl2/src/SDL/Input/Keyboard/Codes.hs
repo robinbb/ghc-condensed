@@ -518,13 +518,12 @@ import Text.Show (Show)
 import GHC.Generics (Generic)
 import Data.Data (Data)
 import Data.Int
-import Data.Typeable
 import Data.Word
 import SDL.Internal.Numbered
 import qualified SDL.Raw.Enum as Raw
 
 newtype Scancode = Scancode { unwrapScancode :: Word32 }
-  deriving (Bounded, Data, Eq, Ord, Read, Generic, Show, Typeable)
+  deriving (Bounded, Data, Eq, Ord, Read, Generic, Show)
 
 pattern ScancodeUnknown = Scancode Raw.SDL_SCANCODE_UNKNOWN
 pattern ScancodeA = Scancode Raw.SDL_SCANCODE_A
@@ -775,7 +774,7 @@ instance ToNumber Scancode Word32 where
   toNumber = unwrapScancode
 
 newtype Keycode = Keycode { unwrapKeycode :: Int32 }
-  deriving (Bounded, Data, Eq, Ord, Read, Generic, Show, Typeable)
+  deriving (Bounded, Data, Eq, Ord, Read, Generic, Show)
 
 pattern KeycodeUnknown = Keycode Raw.SDLK_UNKNOWN
 pattern KeycodeReturn = Keycode Raw.SDLK_RETURN

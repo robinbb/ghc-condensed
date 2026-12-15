@@ -43,7 +43,7 @@ import           Data.Bifunctor.Assoc (Assoc (..))
 import           Data.Bifunctor.Swap  (Swap (..))
 import           Data.Binary          (Binary (..))
 import           Data.Bitraversable   (Bitraversable (..))
-import           Data.Data            (Data (..), Typeable)
+import           Data.Data            (Data (..))
 import           Data.Hashable        (Hashable(..))
 import           Data.Hashable.Lifted (Hashable1 (..), Hashable2 (..))
 import           GHC.Generics         (Generic, Generic1)
@@ -54,7 +54,7 @@ import Data.Functor.Classes
 
 -- | The strict choice type.
 data Either a b = Left !a | Right !b
-  deriving (Eq, Ord, Read, Show, Typeable, Data, Generic, Generic1)
+  deriving (Eq, Ord, Read, Show, Data, Generic, Generic1)
 
 toStrict :: L.Either a b -> Either a b
 toStrict (L.Left x)  = Left x

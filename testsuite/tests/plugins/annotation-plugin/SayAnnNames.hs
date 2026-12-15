@@ -4,7 +4,7 @@ import GHC.Plugins
 import Control.Monad (unless)
 import Data.Data
 
-data SomeAnn = SomeAnn deriving (Data, Typeable)
+data SomeAnn = SomeAnn deriving (Data)
 
 plugin :: Plugin
 plugin = defaultPlugin {

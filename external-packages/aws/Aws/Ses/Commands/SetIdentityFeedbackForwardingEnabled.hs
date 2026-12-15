@@ -14,7 +14,6 @@ import Text.Show (Show)
 
 import Data.Text (Text)
 import Data.Text.Encoding as T (encodeUtf8)
-import Data.Typeable
 import Aws.Core
 import Aws.Ses.Core
 
@@ -25,7 +24,7 @@ data SetIdentityFeedbackForwardingEnabled =
       { sffForwardingEnabled :: Bool
       , sffIdentity          :: Text
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 -- | ServiceConfiguration: 'SesConfiguration'
 instance SignQuery SetIdentityFeedbackForwardingEnabled where
@@ -39,7 +38,7 @@ instance SignQuery SetIdentityFeedbackForwardingEnabled where
 -- | The response sent back by SES after the
 -- 'SetIdentityFeedbackForwardingEnabled' command.
 data SetIdentityFeedbackForwardingEnabledResponse = SetIdentityFeedbackForwardingEnabledResponse
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer SetIdentityFeedbackForwardingEnabled SetIdentityFeedbackForwardingEnabledResponse where
     type ResponseMetadata SetIdentityFeedbackForwardingEnabledResponse = SesMetadata

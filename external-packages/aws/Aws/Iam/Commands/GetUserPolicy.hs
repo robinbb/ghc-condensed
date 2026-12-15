@@ -14,7 +14,6 @@ import           Control.Applicative
 import           Data.Text           (Text)
 import qualified Data.Text           as Text
 import qualified Data.Text.Encoding  as Text
-import           Data.Typeable
 import qualified Network.HTTP.Types  as HTTP
 import           Text.XML.Cursor     (($//))
 import           Prelude
@@ -29,7 +28,7 @@ data GetUserPolicy
       , gupUserName   :: Text
       -- ^ Name of the user with whom the policy is associated.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance SignQuery GetUserPolicy where
     type ServiceConfiguration GetUserPolicy = IamConfiguration
@@ -48,7 +47,7 @@ data GetUserPolicyResponse
       , guprUserName       :: Text
       -- ^ Name of the user with whom the policy is associated.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer GetUserPolicy GetUserPolicyResponse where
     type ResponseMetadata GetUserPolicyResponse = IamMetadata

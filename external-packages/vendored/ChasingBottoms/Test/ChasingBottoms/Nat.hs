@@ -31,7 +31,6 @@ import Prelude (Integer, Integral(divMod, quotRem, toInteger),
 
 import Test.QuickCheck
 import Data.Ratio ((%))
-import Data.Typeable
 
 default ()
 
@@ -42,7 +41,7 @@ default ()
 
 -- Could add 'G.Data' instance based on unary representation of
 -- natural numbers, but that would lead to inefficiencies.
-newtype Nat = Nat { nat2int :: Integer } deriving (Eq, Ord, Typeable)
+newtype Nat = Nat { nat2int :: Integer } deriving (Eq, Ord)
 
 -- | @'isSucc' 0 == 'False'@, for other total natural numbers it is 'True'.
 isSucc :: Nat -> Bool

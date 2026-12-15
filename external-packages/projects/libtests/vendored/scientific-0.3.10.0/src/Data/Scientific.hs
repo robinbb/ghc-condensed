@@ -137,7 +137,6 @@ import           Data.Int                     (Int8, Int16, Int32, Int64)
 import qualified Data.Map            as M     (Map, empty, insert, lookup)
 import           Data.Maybe                   (isJust)
 import           Data.Ratio                   ((%), numerator, denominator)
-import           Data.Typeable                (Typeable)
 import           Data.Word                    (Word8, Word16, Word32, Word64)
 import           Math.NumberTheory.Logarithms (integerLog10')
 import qualified Numeric                      (floatToDigits)
@@ -194,7 +193,7 @@ data Scientific = Scientific
 
     , base10Exponent :: {-# UNPACK #-} !Int
       -- ^ The base-10 exponent of a scientific number.
-    } deriving (Typeable, Data)
+    } deriving (Data)
 
 -- | @scientific c e@ constructs a scientific number which corresponds
 -- to the 'Fractional' number: @'fromInteger' c * 10 '^^' e@.

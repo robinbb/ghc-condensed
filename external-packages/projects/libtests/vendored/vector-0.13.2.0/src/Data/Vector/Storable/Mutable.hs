@@ -107,7 +107,6 @@ import Prelude
   , return, otherwise, error, undefined, max, div, quot, maxBound, show
   , (-), (*), (<), (>), (>=), (&&), (||), (.), ($), (++) )
 
-import Data.Typeable ( Typeable )
 
 import Data.Coerce
 import Unsafe.Coerce
@@ -132,7 +131,6 @@ unsafeCoerceMVector = unsafeCoerce
 -- | Mutable 'Storable'-based vectors.
 data MVector (s :: Type) a = MVector {-# UNPACK #-} !Int
                            {-# UNPACK #-} !(ForeignPtr a)
-        deriving ( Typeable )
 
 type IOVector = MVector RealWorld
 type STVector s = MVector s

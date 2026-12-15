@@ -27,7 +27,6 @@ import Data.Functor.Barbie
 import Barbies.Bare
 
 import Data.Kind(Type)
-import Data.Typeable
 import GHC.Generics
 import Test.Tasty.QuickCheck
 
@@ -37,7 +36,7 @@ import Test.Tasty.QuickCheck
 
 data Record1W t f
   = Record1W { rec1w_f1 :: Wear t f Int }
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 
 instance FunctorB (Record1W Bare)
@@ -61,7 +60,7 @@ instance AllBF Arbitrary f (Record1W Covered) => Arbitrary (Record1W Covered f) 
 
 data Record1WS t f
   = Record1WS { rec1ws_f1 :: !(Wear t f Int) }
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 
 instance FunctorB (Record1WS Bare)
@@ -88,7 +87,7 @@ data Record3W t f
       , rec3w_f2 :: Wear t f Bool
       , rec3w_f3 :: Wear t f Char
       }
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 
 instance FunctorB (Record3W Bare)
@@ -117,7 +116,7 @@ data Record3WS t f
       , rec3ws_f2 :: !(Wear t f Bool)
       , rec3ws_f3 :: !(Wear t f Char)
       }
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 
 instance FunctorB (Record3WS Bare)
@@ -146,7 +145,7 @@ data Sum3W t f
   = Sum3W_0
   | Sum3W_1 (Wear t f Int)
   | Sum3W_2 (Wear t f Int) (Wear t f Bool)
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 instance FunctorB (Sum3W Bare)
 instance FunctorB (Sum3W Covered)
@@ -181,7 +180,7 @@ data CompositeRecordW t f
       , crecw_f3 :: Record3W t f
       , crecw_f4 :: Record1W t f
       }
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 instance FunctorB (CompositeRecordW Bare)
 instance FunctorB (CompositeRecordW Covered)
@@ -206,7 +205,7 @@ data SumRecW t f
   = SumRecW_0
   | SumRecW_1 (Wear t f Int)
   | SumRecW_2 (Wear t f Int) (SumRecW t f)
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 instance FunctorB (SumRecW Bare)
 instance FunctorB (SumRecW Covered)
@@ -230,7 +229,7 @@ instance AllBF Arbitrary f (SumRecW Covered) => Arbitrary (SumRecW Covered f) wh
 
 data InfRecW t f
   = InfRecW { irw_1 :: Wear t f Int, irw_2 :: InfRecW t f }
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 
 instance FunctorB (InfRecW Bare)
@@ -257,7 +256,7 @@ data NestedFW t f
       , npfw_2 :: [Record3W t f]
       , npfw_4 :: Maybe (NestedFW t f)
       }
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 
 instance FunctorB (NestedFW Bare)
@@ -283,7 +282,7 @@ data Nested2FW t f
     { np2fw_1 :: Wear t f Int
     , np2fw_2 :: [Maybe (Nested2FW t f)]
     }
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 instance FunctorB (Nested2FW Bare)
 instance FunctorB (Nested2FW Covered)
@@ -307,7 +306,7 @@ instance Arbitrary (f Int) => Arbitrary (Nested2FW Covered f) where
 
 data ParBW b t (f :: Type -> Type)
   = ParBW (b t f)
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 instance FunctorB (b t) => FunctorB (ParBW b t)
 instance TraversableB (b t) => TraversableB (ParBW b t)
@@ -328,7 +327,7 @@ instance ConstraintsB (b t) => ConstraintsB (ParBW b t) where
 
 data ParBHW h b t (f :: Type -> Type)
   = ParBHW (h (b t f))
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 instance (Functor h, FunctorB (b t)) => FunctorB (ParBHW h b t)
 instance (Traversable h, TraversableB (b t)) => TraversableB (ParBHW h b t)
@@ -337,7 +336,7 @@ instance (Functor h, BareB b) => BareB (ParBHW h b)
 
 data ParXW a t f
   = ParXW (Wear t f a)
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 instance FunctorB (ParXW a Bare)
 instance FunctorB (ParXW a Covered)

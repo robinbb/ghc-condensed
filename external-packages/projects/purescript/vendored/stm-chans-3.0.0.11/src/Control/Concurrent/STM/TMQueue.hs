@@ -55,9 +55,6 @@ import Data.Functor (Functor(fmap), (<$>))
 import Control.Monad (Monad(return))
 import System.IO (IO)
 
-#if __GLASGOW_HASKELL__ < 912
-import Data.Typeable       (Typeable)
-#endif
 #if __GLASGOW_HASKELL__ < 710
 import Control.Applicative ((<$>))
 #endif
@@ -71,9 +68,6 @@ import Control.Concurrent.STM.TQueue -- N.B., GHC only
 data TMQueue a = TMQueue
     {-# UNPACK #-} !(TVar Bool)
     {-# UNPACK #-} !(TQueue a)
-#if __GLASGOW_HASKELL__ < 912
-    deriving Typeable
-#endif
 
 
 -- | Build and returns a new instance of @TMQueue@.

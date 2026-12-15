@@ -28,7 +28,6 @@ import Prelude (Fractional(fromRational, recip, (/)), Integer,
 
 import Data.Coerce
 import Data.Ratio
-import Data.Typeable (Typeable)
 import Foreign.Storable
 import GHC.Generics (Generic)
 
@@ -36,7 +35,7 @@ import System.Clock(TimeSpec(..), Clock, s2ns, normalize)
 import qualified System.Clock as C
 
 newtype Seconds = Seconds { toTimeSpec :: TimeSpec }
- deriving (Generic, Read, Show, Typeable, Eq, Ord, Storable, Bounded)
+ deriving (Generic, Read, Show, Eq, Ord, Storable, Bounded)
 
 instance Num Seconds where
   fromInteger n = Seconds $ TimeSpec (fromInteger n) 0

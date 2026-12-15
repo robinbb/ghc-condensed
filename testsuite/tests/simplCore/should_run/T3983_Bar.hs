@@ -6,12 +6,11 @@ import Control.Monad (Monad(return))
 import Data.String (String)
 import Text.Show (Show)
 import System.IO (IO)
-import Data.Dynamic
 import Control.Exception
 
 type Assertion = IO ()
 
-data X = X String deriving (Show, Typeable)
+data X = X String deriving (Show)
 
 instance Exception X
 

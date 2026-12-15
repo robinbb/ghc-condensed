@@ -46,7 +46,7 @@ import Prelude (Double, Floating(exp, log), Fractional((/)),
 import Control.Applicative
 import Data.Aeson            (FromJSON(..), ToJSON, Value(..), (.:))
 import Data.Binary           (Binary(..))
-import Data.Data             (Data, Typeable)
+import Data.Data             (Data)
 import GHC.Generics          (Generic)
 import Numeric.SpecFunctions           (choose,logChoose,incompleteBeta,log1p)
 import Numeric.MathFunctions.Constants (m_epsilon,m_tiny)
@@ -62,7 +62,7 @@ data BinomialDistribution = BD {
     -- ^ Number of trials.
     , bdProbability :: {-# UNPACK #-} !Double
     -- ^ Probability.
-    } deriving (Eq, Typeable, Data, Generic)
+    } deriving (Eq, Data, Generic)
 
 instance Show BinomialDistribution where
   showsPrec i (BD n p) = defaultShow2 "binomial" n p i

@@ -58,7 +58,6 @@ import qualified Database.Keys
 import qualified Utility.Lsof as Lsof
 #endif
 
-import Data.Typeable
 import qualified Data.ByteString.Lazy as L
 import qualified Control.Exception as E
 import Data.Time.Clock
@@ -86,7 +85,7 @@ needLsof = giveup $ unlines
 
 {- A special exception that can be thrown to pause or resume the watcher. -}
 data WatcherControl = PauseWatcher | ResumeWatcher
-        deriving (Show, Eq, Typeable)
+        deriving (Show, Eq)
 
 instance E.Exception WatcherControl
 

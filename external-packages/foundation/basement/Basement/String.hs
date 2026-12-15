@@ -867,7 +867,7 @@ data Encoding
     | UTF16
     | UTF32
     | ISO_8859_1
-    deriving (Typeable, Data, Eq, Ord, Show, Enum, Bounded)
+    deriving (Data, Eq, Ord, Show, Enum, Bounded)
 
 fromEncoderBytes :: ( Encoder.Encoding encoding
                     , PrimType (Encoder.Unit encoding)

@@ -14,7 +14,6 @@ import Text.Read (Read)
 import Text.Show (Show)
 
 import Data.Word
-import Data.Typeable
 
 data HNil      = HNil      deriving (Eq,Show,Read)
 data HCons e l = HCons e l deriving (Eq,Show,Read)
@@ -24,7 +23,7 @@ type e :*: l = HCons e l
         -- synonym gave rise to exponential behaviour
 
 --- list endian16
-newtype Tables = Tables [TableInfo] deriving (Show, Typeable)
+newtype Tables = Tables [TableInfo] deriving (Show)
 
 type TableInfo =
     AvgPot :*:
@@ -52,30 +51,30 @@ type TableInfo =
     LangID :*:
     HNil
 
-newtype TourType = TourType TourType_ deriving (Show, Typeable)
-newtype AvgPot = AvgPot Word64 deriving (Show, Typeable)
-newtype NumPlayers = NumPlayers Word16 deriving (Show, Typeable)
-newtype Waiting = Waiting Word16 deriving (Show, Typeable)
-newtype PlayersFlop = PlayersFlop Word8 deriving (Show, Typeable)
-newtype TableName = TableName String deriving (Show, Typeable)
-newtype TableID = TableID Word32 deriving (Show, Typeable)
-newtype OldTableID = OldTableID Word32 deriving (Show, Typeable)
-newtype GameType = GameType GameType_ deriving (Show, Typeable)
-newtype InfoMaxPlayers = InfoMaxPlayers Word16 deriving (Show, Typeable)
-newtype RealMoneyTable = RealMoneyTable Bool deriving (Show, Typeable)
-newtype LowBet = LowBet RealMoney_ deriving (Show, Typeable)
-newtype HighBet = HighBet RealMoney_ deriving (Show, Typeable)
-newtype MinStartMoney = MinStartMoney RealMoney_ deriving (Show, Typeable)
-newtype MaxStartMoney = MaxStartMoney RealMoney_ deriving (Show, Typeable)
-newtype GamesPerHour = GamesPerHour Word16 deriving (Show, Typeable)
-newtype TourID = TourID Word32 deriving (Show, Typeable)
-newtype BetType = BetType BetType_ deriving (Show, Typeable)
-newtype CantReturnLess = CantReturnLess Word32 deriving (Show, Typeable)
-newtype AffiliateID = AffiliateID [Word8] deriving (Show, Typeable)
-newtype NIsResurrecting = NIsResurrecting Word32 deriving (Show, Typeable)
-newtype MinutesForTimeout = MinutesForTimeout Word32 deriving (Show, Typeable)
-newtype SeatsToResurrect = SeatsToResurrect Word32 deriving (Show, Typeable)
-newtype LangID = LangID Word32 deriving (Show, Typeable)
+newtype TourType = TourType TourType_ deriving (Show)
+newtype AvgPot = AvgPot Word64 deriving (Show)
+newtype NumPlayers = NumPlayers Word16 deriving (Show)
+newtype Waiting = Waiting Word16 deriving (Show)
+newtype PlayersFlop = PlayersFlop Word8 deriving (Show)
+newtype TableName = TableName String deriving (Show)
+newtype TableID = TableID Word32 deriving (Show)
+newtype OldTableID = OldTableID Word32 deriving (Show)
+newtype GameType = GameType GameType_ deriving (Show)
+newtype InfoMaxPlayers = InfoMaxPlayers Word16 deriving (Show)
+newtype RealMoneyTable = RealMoneyTable Bool deriving (Show)
+newtype LowBet = LowBet RealMoney_ deriving (Show)
+newtype HighBet = HighBet RealMoney_ deriving (Show)
+newtype MinStartMoney = MinStartMoney RealMoney_ deriving (Show)
+newtype MaxStartMoney = MaxStartMoney RealMoney_ deriving (Show)
+newtype GamesPerHour = GamesPerHour Word16 deriving (Show)
+newtype TourID = TourID Word32 deriving (Show)
+newtype BetType = BetType BetType_ deriving (Show)
+newtype CantReturnLess = CantReturnLess Word32 deriving (Show)
+newtype AffiliateID = AffiliateID [Word8] deriving (Show)
+newtype NIsResurrecting = NIsResurrecting Word32 deriving (Show)
+newtype MinutesForTimeout = MinutesForTimeout Word32 deriving (Show)
+newtype SeatsToResurrect = SeatsToResurrect Word32 deriving (Show)
+newtype LangID = LangID Word32 deriving (Show)
 
 data GameType_
     = EmptyGame
@@ -91,7 +90,7 @@ data GameType_
     | OneToOne7CSHL
     | TeenPatti
     | OneToOneTeenPatti
-      deriving (Eq, Show, Typeable)
+      deriving (Eq, Show)
 
 type RealMoney_ = Word64
 
@@ -100,7 +99,7 @@ data TourType_
     | TourSingle
     | TourMulti
     | TourHeadsUpMulti
-    deriving (Enum, Eq, Show, Typeable)
+    deriving (Enum, Eq, Show)
 
 data BetType_
     = BetNone
@@ -110,5 +109,5 @@ data BetType_
     | BetBigRiver
     | BetTeenPatti
     | BetTeenPattiFixed
-    deriving (Enum, Eq, Show, Typeable)
+    deriving (Enum, Eq, Show)
 

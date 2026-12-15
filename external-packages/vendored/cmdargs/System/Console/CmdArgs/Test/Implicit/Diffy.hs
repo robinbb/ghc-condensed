@@ -7,7 +7,7 @@ import System.Console.CmdArgs.Test.Implicit.Util
 
 data Diffy = Create {src :: Maybe FilePath, out :: FilePath}
            | Diff {old :: FilePath, new :: FilePath, out :: FilePath}
-             deriving (Data,Typeable,Show,Eq)
+             deriving (Data,Show,Eq)
 
 outFlags x = x &= help "Output file" &= typFile
 

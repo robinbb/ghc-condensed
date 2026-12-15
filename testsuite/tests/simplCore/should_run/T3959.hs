@@ -6,11 +6,10 @@ import Text.Show (Show)
 import System.IO (IO, print)
 import Prelude (error)
 
-import Data.Dynamic
 import Control.Exception as E
 
 data Failure = Failure
-    deriving (Show, Typeable)
+    deriving (Show)
 
 instance Exception Failure
 

@@ -86,7 +86,6 @@ import Prelude hiding (
 import GHC.Exts
 import GHC.IO (IO(..))
 import Foreign
-import Data.Typeable
 import Data.Char
 import System.IO
 
@@ -135,7 +134,6 @@ comparePS (PS off1 len1 fp1) (PS off2 len2 fp2)
 instance Show PackedString where
     showsPrec p ps r = showsPrec p (unpack ps) r
 
-deriving instance Typeable PackedString
 
 -- -----------------------------------------------------------------------------
 -- Constructor functions

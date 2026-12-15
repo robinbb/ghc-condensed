@@ -17,7 +17,6 @@ import           Data.Monoid
 import qualified Data.Semigroup                 as Sem
 import qualified Data.Text                      as T
 import qualified Data.Text.Encoding             as T
-import           Data.Typeable
 import           Prelude
 import qualified Network.HTTP.Conduit           as HTTP
 import qualified Network.HTTP.Types             as HTTP
@@ -32,7 +31,7 @@ data SdbError
       , sdbErrorCode :: ErrorCode
       , sdbErrorMessage :: String
       }
-    deriving (Show, Typeable)
+    deriving (Show)
 
 instance C.Exception SdbError
 
@@ -41,7 +40,7 @@ data SdbMetadata
         requestId :: Maybe T.Text
       , boxUsage :: Maybe T.Text
       }
-    deriving (Show, Typeable)
+    deriving (Show)
 
 instance Loggable SdbMetadata where
     toLogText (SdbMetadata rid bu) = "SimpleDB: request ID=" `mappend`

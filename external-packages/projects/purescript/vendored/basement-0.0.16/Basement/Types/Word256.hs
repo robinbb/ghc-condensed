@@ -45,7 +45,7 @@ data Word256 = Word256 {-# UNPACK #-} !Word64
                        {-# UNPACK #-} !Word64
                        {-# UNPACK #-} !Word64
                        {-# UNPACK #-} !Word64
-    deriving (Eq, Typeable)
+    deriving (Eq)
 
 instance Show Word256 where
     show w = Prelude.show (toNatural w)

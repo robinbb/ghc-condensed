@@ -41,7 +41,7 @@ import Prelude (Double, Floating(exp, log), Fractional((/)),
 import Control.Applicative
 import Data.Aeson            (FromJSON(..), ToJSON, Value(..), (.:))
 import Data.Binary           (Binary(..))
-import Data.Data             (Data, Typeable)
+import Data.Data             (Data)
 import GHC.Generics          (Generic)
 import Numeric.SpecFunctions (
   incompleteBeta, invIncompleteBeta, logBeta, digamma, log1p)
@@ -56,7 +56,7 @@ data BetaDistribution = BD
    -- ^ Alpha shape parameter
  , bdBeta  :: {-# UNPACK #-} !Double
    -- ^ Beta shape parameter
- } deriving (Eq, Typeable, Data, Generic)
+ } deriving (Eq, Data, Generic)
 
 instance Show BetaDistribution where
   showsPrec n (BD a b) = defaultShow2 "improperBetaDistr" a b n

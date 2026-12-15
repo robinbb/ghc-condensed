@@ -34,7 +34,6 @@ import qualified Data.ByteString.Char8 as S
 import qualified Data.ByteString.Lazy.Char8 as L
 import Web.Authenticate.Internal
 import Data.Data (Data)
-import Data.Typeable (Typeable)
 import Data.Attoparsec.Lazy (parse)
 import qualified Data.Attoparsec.Lazy as AT
 import Data.Text (Text)
@@ -53,7 +52,7 @@ data Identifier = Identifier
     { identifier :: Text
     , extraData :: [(Text, Text)]
     }
-    deriving (Eq, Ord, Read, Show, Data, Typeable)
+    deriving (Eq, Ord, Read, Show, Data)
 
 -- | Attempt to log a user in.
 authenticate :: MonadIO m

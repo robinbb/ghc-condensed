@@ -106,7 +106,6 @@ import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Data (Data)
 import Data.Maybe (catMaybes)
 import Data.Text (Text)
-import Data.Typeable
 import Foreign hiding (throwIfNeg_)
 import Foreign.C
 import GHC.Generics (Generic)
@@ -132,7 +131,7 @@ data Event = Event
     -- ^ The time the event occurred.
   , eventPayload :: EventPayload
     -- ^ Data pertaining to this event.
-  } deriving (Eq, Ord, Generic, Show, Typeable)
+  } deriving (Eq, Ord, Generic, Show)
 
 type Timestamp = Word32
 
@@ -179,28 +178,28 @@ data EventPayload
   | DropEvent !DropEventData
   | ClipboardUpdateEvent
   | UnknownEvent !UnknownEventData
-  deriving (Eq, Ord, Generic, Show, Typeable)
+  deriving (Eq, Ord, Generic, Show)
 
 -- | A window has been shown.
 newtype WindowShownEventData =
   WindowShownEventData {windowShownEventWindow :: Window
                         -- ^ The associated 'Window'.
                        }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | A window has been hidden.
 newtype WindowHiddenEventData =
   WindowHiddenEventData {windowHiddenEventWindow :: Window
                          -- ^ The associated 'Window'.
                         }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | A part of a window has been exposed - where exposure means to become visible (for example, an overlapping window no longer overlaps with the window).
 newtype WindowExposedEventData =
   WindowExposedEventData {windowExposedEventWindow :: Window
                           -- ^ The associated 'Window'.
                          }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | A 'Window' has been moved.
 data WindowMovedEventData =
@@ -209,7 +208,7 @@ data WindowMovedEventData =
                        ,windowMovedEventPosition :: !(Point V2 Int32)
                         -- ^ The new position of the 'Window'.
                        }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | Window has been resized. This is event is always preceded by 'WindowSizeChangedEvent'.
 data WindowResizedEventData =
@@ -218,7 +217,7 @@ data WindowResizedEventData =
                          ,windowResizedEventSize :: !(V2 Int32)
                           -- ^ The new size of the 'Window'.
                          }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | The window size has changed, either as a result of an API call or through the system or user changing the window size; this event is followed by 'WindowResizedEvent' if the size was changed by an external event, i.e. the user or the window manager.
 data WindowSizeChangedEventData =
@@ -227,63 +226,63 @@ data WindowSizeChangedEventData =
                              ,windowSizeChangedEventSize :: !(V2 Int32)
                               -- ^ The new size of the 'Window'.
                              }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | The window has been minimized.
 newtype WindowMinimizedEventData =
   WindowMinimizedEventData {windowMinimizedEventWindow :: Window
                             -- ^ The associated 'Window'.
                            }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | The window has been maximized.
 newtype WindowMaximizedEventData =
   WindowMaximizedEventData {windowMaximizedEventWindow :: Window
                             -- ^ The associated 'Window'.
                            }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | The window has been restored to normal size and position.
 newtype WindowRestoredEventData =
   WindowRestoredEventData {windowRestoredEventWindow :: Window
                            -- ^ The associated 'Window'.
                           }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | The window has gained mouse focus.
 newtype WindowGainedMouseFocusEventData =
   WindowGainedMouseFocusEventData {windowGainedMouseFocusEventWindow :: Window
                                    -- ^ The associated 'Window'.
                                   }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | The window has lost mouse focus.
 newtype WindowLostMouseFocusEventData =
   WindowLostMouseFocusEventData {windowLostMouseFocusEventWindow :: Window
                                  -- ^ The associated 'Window'.
                                 }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | The window has gained keyboard focus.
 newtype WindowGainedKeyboardFocusEventData =
   WindowGainedKeyboardFocusEventData {windowGainedKeyboardFocusEventWindow :: Window
                                       -- ^ The associated 'Window'.
                                      }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | The window has lost keyboard focus.
 newtype WindowLostKeyboardFocusEventData =
   WindowLostKeyboardFocusEventData {windowLostKeyboardFocusEventWindow :: Window
                                     -- ^ The associated 'Window'.
                                    }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | The window manager requests that the window be closed.
 newtype WindowClosedEventData =
   WindowClosedEventData {windowClosedEventWindow :: Window
                          -- ^ The associated 'Window'.
                         }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | A keyboard key has been pressed or released.
 data KeyboardEventData =
@@ -296,7 +295,7 @@ data KeyboardEventData =
                     ,keyboardEventKeysym :: !Keysym
                      -- ^ A description of the key that this event pertains to.
                     }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | Keyboard text editing event information.
 data TextEditingEventData =
@@ -309,7 +308,7 @@ data TextEditingEventData =
                        ,textEditingEventLength :: !Int32
                         -- ^ The number of characters to edit from the start point.
                        }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | Keyboard text input event information.
 data TextInputEventData =
@@ -318,7 +317,7 @@ data TextInputEventData =
                      ,textInputEventText :: !Text
                       -- ^ The input text.
                      }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | A mouse or pointer device was moved.
 data MouseMotionEventData =
@@ -333,7 +332,7 @@ data MouseMotionEventData =
                        ,mouseMotionEventRelMotion :: !(V2 Int32)
                         -- ^ The relative mouse motion of the mouse.
                        }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | A mouse or pointer device button was pressed or released.
 data MouseButtonEventData =
@@ -350,7 +349,7 @@ data MouseButtonEventData =
                        ,mouseButtonEventPos :: !(Point V2 Int32)
                         -- ^ The coordinates of the mouse click.
                        }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | Mouse wheel event information.
 data MouseWheelEventData =
@@ -363,7 +362,7 @@ data MouseWheelEventData =
                       ,mouseWheelEventDirection :: !MouseScrollDirection
                        -- ^ The scroll direction mode.
                       }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | Joystick axis motion event information
 data JoyAxisEventData =
@@ -374,7 +373,7 @@ data JoyAxisEventData =
                    ,joyAxisEventValue :: !Int16
                     -- ^ The current position of the axis, ranging between -32768 and 32767.
                    }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | Joystick trackball motion event information.
 data JoyBallEventData =
@@ -385,7 +384,7 @@ data JoyBallEventData =
                    ,joyBallEventRelMotion :: !(V2 Int16)
                     -- ^ The relative motion of the trackball.
                    }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | Joystick hat position change event information
 data JoyHatEventData =
@@ -396,7 +395,7 @@ data JoyHatEventData =
                   ,joyHatEventValue :: !JoyHatPosition
                    -- ^ The new position of the hat.
                   }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | Joystick button event information.
 data JoyButtonEventData =
@@ -407,7 +406,7 @@ data JoyButtonEventData =
                      ,joyButtonEventState :: !JoyButtonState
                       -- ^ The state of the button.
                      }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | Joystick device event information.
 data JoyDeviceEventData =
@@ -416,7 +415,7 @@ data JoyDeviceEventData =
                      ,joyDeviceEventWhich :: !Raw.JoystickID
                       -- ^ The instance id of the joystick that reported the event.
                      }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | Game controller axis motion event information.
 data ControllerAxisEventData =
@@ -427,7 +426,7 @@ data ControllerAxisEventData =
                           ,controllerAxisEventValue :: !Int16
                            -- ^ The axis value ranging between -32768 and 32767.
                           }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | Game controller button event information
 data ControllerButtonEventData =
@@ -438,7 +437,7 @@ data ControllerButtonEventData =
                             ,controllerButtonEventState :: !ControllerButtonState
                              -- ^ The state of the button.
                             }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | Controller device event information
 data ControllerDeviceEventData =
@@ -447,7 +446,7 @@ data ControllerDeviceEventData =
                             ,controllerDeviceEventWhich :: !Raw.JoystickID
                              -- ^ The joystick device index for the ADDED event, instance id for the REMOVED or REMAPPED event
                             }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 data AudioDeviceEventData =
   AudioDeviceEventData {audioDeviceEventIsAddition :: !Bool
@@ -457,7 +456,7 @@ data AudioDeviceEventData =
                        ,audioDeviceEventIsCapture :: !Bool
                         -- ^ If the audio device is a capture device.
                        }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | Event data for application-defined events.
 data UserEventData =
@@ -472,12 +471,12 @@ data UserEventData =
                 ,userEventData2 :: !(Ptr ())
                  -- ^ User defined data pointer.
                 }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | A video driver dependent system event
 newtype SysWMEventData =
   SysWMEventData {sysWMEventMsg :: Raw.SysWMmsg}
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | Finger touch event information.
 data TouchFingerEventData =
@@ -492,7 +491,7 @@ data TouchFingerEventData =
                        ,touchFingerEventPressure :: !CFloat
                         -- ^ The quantity of the pressure applied, normalized between 0 and 1.
                        }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | Finger motion event information.
 data TouchFingerMotionEventData =
@@ -507,7 +506,7 @@ data TouchFingerMotionEventData =
                              ,touchFingerMotionEventPressure :: !CFloat
                               -- ^ The quantity of the pressure applied, normalized between 0 and 1.
                              }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | Multiple finger gesture event information
 data MultiGestureEventData =
@@ -522,7 +521,7 @@ data MultiGestureEventData =
                         ,multiGestureEventNumFingers :: !Word16
                          -- ^ The number of fingers used in this gesture.
                         }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | Complex gesture event information.
 data DollarGestureEventData =
@@ -537,24 +536,24 @@ data DollarGestureEventData =
                          ,dollarGestureEventPos :: !(Point V2 CFloat)
                           -- ^ The normalized center of the gesture.
                          }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | An event used to request a file open by the system
 newtype DropEventData =
   DropEventData {dropEventFile :: CString
                  -- ^ The file name.
                 }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | SDL reported an unknown event type.
 newtype UnknownEventData =
   UnknownEventData {unknownEventType :: Word32
                     -- ^ The unknown event code.
                    }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 data InputMotion = Released | Pressed
-  deriving (Bounded, Enum, Eq, Ord, Read, Data, Generic, Show, Typeable)
+  deriving (Bounded, Enum, Eq, Ord, Read, Data, Generic, Show)
 
 ccharStringToText :: [CChar] -> Text
 ccharStringToText = Text.decodeUtf8 . BSC8.pack . map castCCharToChar
@@ -849,7 +848,7 @@ data RegisteredEventData =
                       ,registeredEventData2 :: !(Ptr ())
                        -- ^ User defined data pointer.
                       }
-  deriving (Eq,Ord,Generic,Show,Typeable)
+  deriving (Eq,Ord,Generic,Show)
 
 -- | A registered event with no associated data.
 --
@@ -860,7 +859,7 @@ emptyRegisteredEvent = RegisteredEventData Nothing 0 nullPtr nullPtr
 
 -- | Possible results of an attempted push of an event to the queue.
 data EventPushResult = EventPushSuccess | EventPushFiltered | EventPushFailure Text
-  deriving (Data, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Data, Eq, Generic, Ord, Read, Show)
 
 -- | Register a new event type with SDL.
 --

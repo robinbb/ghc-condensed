@@ -14,7 +14,6 @@ import           Control.Applicative
 import           Data.Text           (Text)
 import qualified Data.Text           as Text
 import qualified Data.Text.Encoding  as Text
-import           Data.Typeable
 import qualified Network.HTTP.Types  as HTTP
 import           Text.XML.Cursor     (($//))
 import           Prelude
@@ -29,7 +28,7 @@ data GetGroupPolicy
       , ggpGroupName   :: Text
       -- ^ Name of the group with whom the policy is associated.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance SignQuery GetGroupPolicy where
     type ServiceConfiguration GetGroupPolicy = IamConfiguration
@@ -48,7 +47,7 @@ data GetGroupPolicyResponse
       , ggprGroupName       :: Text
       -- ^ Name of the group with whom the policy is associated.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer GetGroupPolicy GetGroupPolicyResponse where
     type ResponseMetadata GetGroupPolicyResponse = IamMetadata

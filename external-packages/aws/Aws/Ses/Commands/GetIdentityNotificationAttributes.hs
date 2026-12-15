@@ -11,7 +11,6 @@ import qualified Data.ByteString.Char8 as BS
 import Control.Applicative
 import Data.Text.Encoding as T (encodeUtf8)
 import Data.Text as T (toCaseFold)
-import Data.Typeable
 import Text.XML.Cursor (($//), ($/), (&|), laxElement)
 import Prelude
 
@@ -20,7 +19,7 @@ import Aws.Ses.Core
 
 -- | Get notification settings for the given identities.
 data GetIdentityNotificationAttributes = GetIdentityNotificationAttributes [Text]
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 -- | ServiceConfiguration: 'SesConfiguration'
 instance SignQuery GetIdentityNotificationAttributes where
@@ -36,13 +35,13 @@ data IdentityNotificationAttributes = IdentityNotificationAttributes
     , inComplaintTopic    :: Maybe Text
     , inForwardingEnabled :: Bool
     }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 -- | The response sent back by Amazon SES after a
 -- 'GetIdentityNotificationAttributes' command.
 data GetIdentityNotificationAttributesResponse =
     GetIdentityNotificationAttributesResponse [IdentityNotificationAttributes]
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer GetIdentityNotificationAttributes GetIdentityNotificationAttributesResponse where
     type ResponseMetadata GetIdentityNotificationAttributesResponse = SesMetadata

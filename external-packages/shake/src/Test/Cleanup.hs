@@ -14,7 +14,6 @@ import Text.Show (Show(show))
 import Prelude (Num((+)), error, undefined)
 
 import General.Cleanup
-import Data.Typeable
 import Control.Monad
 import Data.IORef
 import Control.Exception
@@ -60,5 +59,5 @@ main = testSimple $ do
 
 
 data Dummy = Dummy
-    deriving (Show, Typeable)
+    deriving (Show)
 instance Exception Dummy

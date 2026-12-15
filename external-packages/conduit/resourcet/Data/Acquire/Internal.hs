@@ -21,7 +21,6 @@ import Prelude (($!))
 import Control.Applicative (Applicative (..))
 import Control.Monad.IO.Unlift (MonadIO (..), MonadUnliftIO, withRunInIO)
 import qualified Control.Exception as E
-import Data.Typeable (Typeable)
 import Control.Monad (liftM, ap)
 import qualified Control.Monad.Catch as C ()
 
@@ -31,7 +30,7 @@ import qualified Control.Monad.Catch as C ()
 data ReleaseType = ReleaseEarly
                  | ReleaseNormal
                  | ReleaseExceptionWith E.SomeException
-    deriving (Show, Typeable)
+    deriving (Show)
 
 {-# COMPLETE ReleaseEarly, ReleaseNormal, ReleaseException #-}
 {-# DEPRECATED ReleaseException "Use `ReleaseExceptionWith`, which has the exception in the constructor. This pattern synonym hides the exception and can obscure problems." #-}
@@ -53,7 +52,6 @@ data Allocated a = Allocated !a !(ReleaseType -> IO ())
 --
 -- @since 1.1.0
 newtype Acquire a = Acquire ((forall b. IO b -> IO b) -> IO (Allocated a))
-    deriving Typeable
 
 instance Functor Acquire where
     fmap = liftM

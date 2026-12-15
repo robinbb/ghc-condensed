@@ -181,7 +181,6 @@ import Language.Haskell.TH.Syntax (Lift(..))
 import Data.Traversable (sequenceA)
 #endif
 
-import Data.Typeable (Typeable)
 #if MIN_VERSION_base(4,0,0)
 import Data.Data (Data)
 #else
@@ -212,9 +211,9 @@ data URI = URI
     , uriQuery      :: String           -- ^ @?query@
     , uriFragment   :: String           -- ^ @#frag@
 #if __GLASGOW_HASKELL__ >= 702
-    } deriving (Eq, Ord, Typeable, Data, Generic)
+    } deriving (Eq, Ord, Data, Generic)
 #else
-    } deriving (Eq, Ord, Typeable, Data)
+    } deriving (Eq, Ord, Data)
 #endif
 
 -- | Add a prefix to a string, unless it already has it.
@@ -261,9 +260,9 @@ data URIAuth = URIAuth
     , uriRegName    :: String           -- ^ @www.haskell.org@
     , uriPort       :: String           -- ^ @:42@
 #if __GLASGOW_HASKELL__ >= 702
-    } deriving (Eq, Ord, Show, Typeable, Data, Generic)
+    } deriving (Eq, Ord, Show, Data, Generic)
 #else
-    } deriving (Eq, Ord, Show, Typeable, Data)
+    } deriving (Eq, Ord, Show, Data)
 #endif
 
 instance NFData URIAuth where

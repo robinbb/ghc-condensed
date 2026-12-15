@@ -73,7 +73,6 @@ import Control.Monad.ST
 import Data.List
 import qualified Data.Map as Map
 import Data.Maybe
-import Data.Typeable
 import System.Environment
 import System.IO
 
@@ -196,7 +195,7 @@ data (Ord a) => Args a =
 -- when argument parsing fails.  The first argument is the usage
 -- message, the second the actual error message from the parser.
 data ParseArgsException = ParseArgsException String String
-     deriving (Eq, Typeable)
+     deriving (Eq)
 
 instance Exception ParseArgsException
 

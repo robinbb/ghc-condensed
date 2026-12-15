@@ -74,7 +74,6 @@ import Test.Tasty.Providers
 import Test.Tasty.HUnit.Orig
 import Test.Tasty.HUnit.Steps
 
-import Data.Typeable
 import Data.CallStack (HasCallStack)
 import Control.Exception
 
@@ -95,7 +94,6 @@ testCaseInfo name = singleTest name . TestCase
 -- In case of testCase, we simply make the result string empty, which makes
 -- tasty ignore it.
 newtype TestCase = TestCase (IO String)
-    deriving Typeable
 
 instance IsTest TestCase where
   run _ (TestCase assertion) _ = do

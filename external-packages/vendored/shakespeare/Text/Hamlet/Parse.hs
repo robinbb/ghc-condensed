@@ -51,7 +51,7 @@ import Language.Haskell.TH.Syntax hiding (Module)
 import qualified Data.List.NonEmpty as NE
 
 data Result v = Error String | Ok v
-    deriving (Show, Eq, Read, Data, Typeable)
+    deriving (Show, Eq, Read, Data)
 instance Monad Result where
     return = Ok
     Error s >>= _ = Error s
@@ -72,7 +72,7 @@ data Content = ContentRaw String
              | ContentEmbed Deref
              | ContentMsg Deref
              | ContentAttrs Deref
-    deriving (Show, Eq, Read, Data, Typeable)
+    deriving (Show, Eq, Read, Data)
 
 data Line = LineForall Deref Binding
           | LineIf Deref
@@ -479,7 +479,7 @@ data Doc = DocForall Deref Binding [Doc]
          | DocCase Deref [(Binding, [Doc])]
          | DocComponent (Maybe Binding) Deref [Doc]
          | DocContent Content
-    deriving (Show, Eq, Read, Data, Typeable)
+    deriving (Show, Eq, Read, Data)
 
 nestToDoc :: HamletSettings -> [Nest] -> Result [Doc]
 nestToDoc _set [] = Ok []
@@ -742,14 +742,14 @@ data Binding = BindVar Ident
              | BindTuple [Binding]
              | BindList [Binding]
              | BindRecord DataConstr [(Ident, Binding)] Bool
-    deriving (Eq, Show, Read, Data, Typeable)
+    deriving (Eq, Show, Read, Data)
 
 data DataConstr = DCQualified Module Ident
                 | DCUnqualified Ident
-    deriving (Eq, Show, Read, Data, Typeable)
+    deriving (Eq, Show, Read, Data)
 
 newtype Module = Module [String]
-    deriving (Eq, Show, Read, Data, Typeable)
+    deriving (Eq, Show, Read, Data)
 
 spaceTabs :: Parser String
 spaceTabs = many $ oneOf " \t"

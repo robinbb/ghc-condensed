@@ -47,7 +47,7 @@ data Flot
     | FlotSymbol
     | FlotThreshold
     | FlotTime
-    deriving (Eq,Ord,Show,Read,Bounded,Enum,Data,Typeable)
+    deriving (Eq,Ord,Show,Read,Bounded,Enum,Data)
 
 -- | A local file containing the minified Flot code for 'version'.
 file :: Flot -> IO FilePath

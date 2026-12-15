@@ -25,7 +25,6 @@ import Control.Exception
 import Control.Monad
 import Data.Bits
 import Data.IORef
-import Data.Typeable
 import Data.Word
 import GHC.Generics
 import System.Exit (exitFailure)
@@ -79,7 +78,7 @@ instance NFData SeqSet where
   {-# NOINLINE rnf #-}
 
 -- | Exception to be thrown for testing 'seq'/'rnf'
-data RnfEx = RnfEx deriving (Eq, Show, Typeable)
+data RnfEx = RnfEx deriving (Eq, Show)
 
 instance Exception RnfEx
 

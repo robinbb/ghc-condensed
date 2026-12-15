@@ -14,7 +14,6 @@ import           Aws.Iam.Core
 import           Aws.Iam.Internal
 import           Control.Applicative
 import           Data.Text           (Text)
-import           Data.Typeable
 import           Prelude
 
 -- | Creates a new group.
@@ -28,7 +27,7 @@ data CreateGroup
       -- ^ Path under which the group will be created. Defaults to @/@ if
       -- omitted.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance SignQuery CreateGroup where
     type ServiceConfiguration CreateGroup = IamConfiguration
@@ -39,7 +38,7 @@ instance SignQuery CreateGroup where
             ]
 
 data CreateGroupResponse = CreateGroupResponse Group
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer CreateGroup CreateGroupResponse where
     type ResponseMetadata CreateGroupResponse = IamMetadata

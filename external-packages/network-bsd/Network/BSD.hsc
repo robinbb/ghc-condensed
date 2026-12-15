@@ -136,7 +136,6 @@ import Foreign.Ptr (Ptr, nullPtr)
 import Foreign.Storable (Storable(..))
 import Foreign.Marshal.Array (allocaArray0, peekArray0)
 import Foreign.Marshal.Utils (with, fromBool)
-import Data.Typeable
 import System.IO.Error (ioeSetErrorString, mkIOError)
 import System.IO.Unsafe (unsafePerformIO)
 
@@ -173,7 +172,7 @@ data ServiceEntry  =
      serviceAliases  :: [N.ServiceName],  -- ^ aliases
      servicePort     :: N.PortNumber,     -- ^ Port Number
      serviceProtocol :: ProtocolName      -- ^ Protocol to use
-  } deriving (Show, Typeable)
+  } deriving (Show)
 
 -- | @since 2.8.1.0
 instance NFData ServiceEntry where
@@ -292,7 +291,7 @@ data ProtocolEntry =
      protoName    :: ProtocolName,      -- ^ Official name
      protoAliases :: [ProtocolName],    -- ^ aliases
      protoNumber  :: N.ProtocolNumber   -- ^ Protocol number
-  } deriving (Read, Show, Typeable)
+  } deriving (Read, Show)
 
 -- | @since 2.8.1.0
 instance NFData ProtocolEntry where
@@ -399,7 +398,7 @@ data HostEntry =
      hostAliases   :: [N.HostName],       -- ^ Alternative names of the host
      hostFamily    :: N.Family,           -- ^ Address type (currently @AF_INET@)
      hostAddresses :: [N.HostAddress]     -- ^ Set of network addresses for the host
-  } deriving (Read, Show, Typeable)
+  } deriving (Read, Show)
 
 -- | @since 2.8.1.0
 instance NFData HostEntry where
@@ -525,7 +524,7 @@ data NetworkEntry =
      networkAliases     :: [NetworkName], -- ^ aliases
      networkFamily      :: N.Family,      -- ^ Network address type
      networkAddress     :: NetworkAddr    -- ^ Network number
-   } deriving (Read, Show, Typeable)
+   } deriving (Read, Show)
 
 -- | @since 2.8.1.0
 instance NFData NetworkEntry where

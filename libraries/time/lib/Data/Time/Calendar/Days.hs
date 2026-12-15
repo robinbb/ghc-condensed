@@ -24,7 +24,7 @@ import Language.Haskell.TH.Syntax qualified as TH
 newtype Day = ModifiedJulianDay
     { toModifiedJulianDay :: Integer
     }
-    deriving (Eq, Ord, Typeable, Data, Generic, TH.Lift)
+    deriving (Eq, Ord, Data, Generic, TH.Lift)
 
 instance NFData Day where
     rnf (ModifiedJulianDay a) = rnf a

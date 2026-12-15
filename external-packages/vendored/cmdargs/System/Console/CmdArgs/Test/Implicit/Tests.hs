@@ -17,7 +17,7 @@ import Data.Ratio
 data Test1
     = Test1 {maybeInt :: Maybe Int, listDouble :: [Double], maybeStr :: Maybe String, float :: Float
             ,bool :: Bool, maybeBool :: Maybe Bool, listBool :: [Bool], int64 :: Int64}
-      deriving (Show,Eq,Data,Typeable)
+      deriving (Show,Eq,Data)
 
 def1 = Test1 def def def (def &= args) def def def def
 mode1 = cmdArgsMode def1
@@ -52,7 +52,7 @@ test1 = do
 -- from bug #230
 data Test2 = Cmd1 {bs :: [String]}
            | Cmd2 {bar :: Int}
-             deriving (Show, Eq, Data, Typeable)
+             deriving (Show, Eq, Data)
 
 mode2 = cmdArgsMode $ modes [Cmd1 [], Cmd2 42]
 
@@ -65,7 +65,7 @@ test2 = do
 
 -- various argument position
 data Test3 = Test3 {pos1_1 :: [Int], pos1_2 :: [String], pos1_rest :: [String]}
-             deriving (Show, Eq, Data, Typeable)
+             deriving (Show, Eq, Data)
 
 mode3 = cmdArgsMode $ Test3 (def &= argPos 1) (def &= argPos 2 &= opt "foo") (def &= args)
 
@@ -84,7 +84,7 @@ test3 = do
 
 -- from bug #222
 data Test4 = Test4 {test_4 :: [String]}
-             deriving (Show, Eq, Data, Typeable)
+             deriving (Show, Eq, Data)
 
 mode4 = cmdArgsMode $ Test4 (def &= opt "hello" &= args)
 
@@ -96,8 +96,8 @@ test4 = do
 
 
 -- from #292, automatic enumerations
-data ABC = Abacus | Arbitrary | B | C deriving (Eq,Show,Data,Typeable)
-data Test5 = Test5 {choice :: ABC} deriving (Eq,Show,Data,Typeable)
+data ABC = Abacus | Arbitrary | B | C deriving (Eq,Show,Data)
+data Test5 = Test5 {choice :: ABC} deriving (Eq,Show,Data)
 
 mode5 = cmdArgsMode $ Test5 B
 
@@ -112,7 +112,7 @@ test5 = do
     ["--choice=c","--choice=B"] === Test5 B
 
 -- tuple support
-data Test6 = Test6 {val1 :: (Int,Bool), val2 :: [(Int,(String,Double))]} deriving (Eq,Show,Data,Typeable)
+data Test6 = Test6 {val1 :: (Int,Bool), val2 :: [(Int,(String,Double))]} deriving (Eq,Show,Data)
 val6 = Test6 def def
 
 mode6 = cmdArgsMode val6
@@ -130,7 +130,7 @@ test6 = do
 data Test7 = Test71 {shared :: Int}
            | Test72 {unique :: Int, shared :: Int}
            | Test73 {unique :: Int, shared :: Int}
-             deriving (Eq,Show,Data,Typeable)
+             deriving (Eq,Show,Data)
 
 mode7 = cmdArgsMode $ modes [Test71{shared = def &= name "rename"}, Test72{unique=def}, Test73{}]
 
@@ -147,7 +147,7 @@ test7 = do
 data Test8 = Test8 {test8a :: Int, test8b :: Int, test8c :: Int}
            | Test81
            | Test82
-             deriving (Eq,Show,Data,Typeable)
+             deriving (Eq,Show,Data)
 
 mode8 = cmdArgsMode $ modes [Test8 1 (2 &= groupname "More flags") 3 &= groupname "Mode1", Test81, Test82 &= groupname "Mode2"]
 mode8_ = cmdArgsMode_ $ modes_ [record Test8{} [atom (1::Int), atom (2::Int) += groupname "More flags", atom (3::Int)] += groupname "Mode1"
@@ -161,10 +161,10 @@ test8 = do
     ["test8","--test8a=18"] === Test8 18 2 3
 
 -- bug from Sebastian Fischer, enums with multiple fields
-data XYZ = X | Y | Z deriving (Eq,Show,Data,Typeable)
+data XYZ = X | Y | Z deriving (Eq,Show,Data)
 data Test9 = Test91 {foo :: XYZ}
            | Test92 {foo :: XYZ}
-             deriving (Eq,Show,Data,Typeable)
+             deriving (Eq,Show,Data)
 
 mode9 = cmdArgsMode $ modes [Test91 {foo = enum [X &= help "pick X (default)", Y &= help "pick Y"]} &= auto, Test92{}]
 mode9_ = cmdArgsMode_ $ modes_ [record Test91{} [enum_ foo [atom X += help "pick X (default)", atom Y += help "pick Y"]] += auto, record Test92{} []]
@@ -183,7 +183,7 @@ test9 = do
 -- share common fields in the help message
 data Test10 = Test101 {food :: Int}
             | Test102 {food :: Int, bard :: Int}
-              deriving (Eq,Show,Data,Typeable)
+              deriving (Eq,Show,Data)
 
 mode10 = cmdArgsMode $ modes [Test101 def, Test102 def def]
 
@@ -195,7 +195,7 @@ test10 = do
 -- test for GHC over-optimising
 data Test11 = Test11A {test111 :: String}
             | Test11B {test111 :: String}
-              deriving (Eq,Show,Data,Typeable)
+              deriving (Eq,Show,Data)
 
 test11A = Test11A { test111 = def &= argPos 0 }
 test11B = Test11B { test111 = def &= argPos 0 }
@@ -213,7 +213,7 @@ test11 = do
 
 
 -- #351, check you can add name annotations to modes
-data Test12 = Test12A | Test12B deriving (Eq,Show,Data,Typeable)
+data Test12 = Test12A | Test12B deriving (Eq,Show,Data)
 
 mode12 = cmdArgsMode $ modes [Test12A &= name "check", Test12B]
 mode12_ = cmdArgsMode $ modes [Test12A &= name "check" &= explicit, Test12B]
@@ -237,7 +237,7 @@ test12 = do
 data Test13 = Test13A {foo13 :: Int, bar13 :: Either Int Int}
             | Test13B {foo13 :: Int}
             | Test13C {foo13 :: Int}
-              deriving (Eq,Show,Data,Typeable)
+              deriving (Eq,Show,Data)
 
 mode13 = cmdArgsMode $ modes [Test13A 1 (Left 1 &= ignore), Test13B 1 &= ignore, Test13C{}]
                        &= versionArg [summary "Version text here"]
@@ -254,7 +254,7 @@ test13 = do
     fails ["--numeric-version"]
 
 -- check a list becomes modes not an enum
-data Test14 = Test14A | Test14B | Test14C deriving (Eq,Show,Data,Typeable)
+data Test14 = Test14A | Test14B | Test14C deriving (Eq,Show,Data)
 
 mode14 = cmdArgsMode $ modes [Test14A, Test14B, Test14C]
 
@@ -265,7 +265,7 @@ test14 = do
     fails ["--test14a"]
 
 -- custom help flags
-data Test15 = Test15 {test15a :: Bool} deriving (Eq,Show,Data,Typeable)
+data Test15 = Test15 {test15a :: Bool} deriving (Eq,Show,Data)
 
 mode15 = cmdArgsMode $ Test15 (False &= name "help")
          &= helpArg [groupname "GROUP", name "h", name "nohelp", explicit, help "whatever\nstuff"] &= versionArg [ignore]
@@ -293,9 +293,9 @@ test15 = do
     isVerbosity ["--help","--silent"] Quiet
 
 -- check newtype support
-newtype MyInt = MyInt Int deriving (Eq,Show,Data,Typeable)
+newtype MyInt = MyInt Int deriving (Eq,Show,Data)
 
-data Test16 = Test16 {test16a :: MyInt, test16b :: [MyInt]} deriving (Eq,Show,Data,Typeable)
+data Test16 = Test16 {test16a :: MyInt, test16b :: [MyInt]} deriving (Eq,Show,Data)
 
 mode16 = cmdArgsMode $ Test16 (MyInt 12) [] &= summary "The Glorious Glasgow Haskell Compilation System, version 7.6.3"
 
@@ -309,7 +309,7 @@ test16 = do
 
 -- #552, @ directives not expanded after -- symbols
 -- not actually checked because this path doesn't go through processArgs
-data Test17 = Test17 {test17_ :: [String]} deriving (Eq,Show,Data,Typeable)
+data Test17 = Test17 {test17_ :: [String]} deriving (Eq,Show,Data)
 
 mode17 = cmdArgsMode $ Test17 ([] &= args) &= noAtExpand &= summary "bzip2 3.5-windows version"
 
@@ -321,8 +321,8 @@ test17 = do
     isVersion ["--numeric-version"] "3.5-windows"
 
 
-data Debuggable = This | That deriving (Eq,Show,Data,Typeable)
-data Test18 = Test18 {test18_ :: [Debuggable]} deriving (Eq,Show,Data,Typeable)
+data Debuggable = This | That deriving (Eq,Show,Data)
+data Test18 = Test18 {test18_ :: [Debuggable]} deriving (Eq,Show,Data)
 
 mode18 = cmdArgsMode $ Test18 $ enum [[] &= ignore, [This] &= name "debug-this", [That] &= name "debug-that"]
 
@@ -333,7 +333,7 @@ test18 = do
 
 -- #610, check performance for long lists (took ~20s before)
 
-data Test19 = Test19 {test19_ :: [String]} deriving (Eq,Show,Data,Typeable)
+data Test19 = Test19 {test19_ :: [String]} deriving (Eq,Show,Data)
 
 mode19 = cmdArgsMode $ Test19 ([] &= args)
 
@@ -345,8 +345,8 @@ test19 = do
 
 -- #615, newtype wrappers of lists/Maybe should accumulate properly
 
-newtype Test20A = Test20A [String] deriving (Eq,Show,Data,Typeable)
-data Test20 = Test20 {test20_ :: Test20A} deriving (Eq,Show,Data,Typeable)
+newtype Test20A = Test20A [String] deriving (Eq,Show,Data)
+data Test20 = Test20 {test20_ :: Test20A} deriving (Eq,Show,Data)
 
 mode20 = cmdArgsMode $ Test20 (Test20A [] &= args)
 
@@ -357,8 +357,8 @@ test20 = do
 
 -- #626, don't reverse values too much
 
-newtype Test21A = Test21A [String] deriving (Eq,Show,Data,Typeable)
-data Test21 = Test21 {test21A :: Test21A, test21B :: [String], test21C :: [Int]} deriving (Eq,Show,Data,Typeable)
+newtype Test21A = Test21A [String] deriving (Eq,Show,Data)
+data Test21 = Test21 {test21A :: Test21A, test21B :: [String], test21C :: [Int]} deriving (Eq,Show,Data)
 
 mode21 = cmdArgsMode $ Test21 (Test21A ["a","b","c"]) ["A","B","C"] [1,2,3]
 
@@ -368,7 +368,7 @@ test21 = do
 
 -- #10, don't break elm-server
 
-data Test22 = Test22 {port :: Int, runtime :: Maybe FilePath} deriving (Data,Typeable,Show,Eq)
+data Test22 = Test22 {port :: Int, runtime :: Maybe FilePath} deriving (Data,Show,Eq)
 
 mode22 = cmdArgsMode $ Test22
   { port = 8000 &= help "set the port of the server"
@@ -397,7 +397,7 @@ test22 = do
 
 -- # 24, doesn't work with Ratio
 
-data Test23 = Test23 {test23A :: Ratio Int} deriving (Show, Data, Typeable, Eq)
+data Test23 = Test23 {test23A :: Ratio Int} deriving (Show, Data, Eq)
 
 mode23 = cmdArgsMode $ Test23 {test23A = 4 % 7 }
 

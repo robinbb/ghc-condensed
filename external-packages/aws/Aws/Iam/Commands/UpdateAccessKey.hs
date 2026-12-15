@@ -13,7 +13,6 @@ import           Aws.Iam.Core
 import           Aws.Iam.Internal
 import           Control.Applicative
 import           Data.Text           (Text)
-import           Data.Typeable
 import           Prelude
 
 -- | Changes the status of the specified access key.
@@ -30,7 +29,7 @@ data UpdateAccessKey
       -- user will be determined based on the access key used to sign the
       -- request.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance SignQuery UpdateAccessKey where
     type ServiceConfiguration UpdateAccessKey = IamConfiguration
@@ -45,7 +44,7 @@ instance SignQuery UpdateAccessKey where
           showStatus _               = "Inactive"
 
 data UpdateAccessKeyResponse = UpdateAccessKeyResponse
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer UpdateAccessKey UpdateAccessKeyResponse where
     type ResponseMetadata UpdateAccessKeyResponse = IamMetadata

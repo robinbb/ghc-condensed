@@ -24,7 +24,6 @@ import qualified Data.Map.Strict as MapStrict
 #endif
 
 import Data.Data (Data)
-import Data.Typeable (Typeable)
 
 import Data.Functor.Contravariant (Contravariant((>$)))
 
@@ -34,7 +33,7 @@ data LRU key val = LRU {
     , last :: !(Maybe key) -- ^ the key of the least recently accessed entry
     , maxSize :: !(Maybe Integer) -- ^ the maximum size of the LRU cache
     , content :: !(Map key (LinkedVal key val)) -- ^ the backing 'Map'
-    } deriving (Eq, Data, Typeable, Functor)
+    } deriving (Eq, Data, Functor)
 
 instance (Ord key) => Traversable (LRU key) where
     traverse f l = fmap (fromList $ maxSize l) . go $ toList l
@@ -55,7 +54,7 @@ data LinkedVal key val = Link {
       value :: val -- ^ The actual value
     , prev :: !(Maybe key) -- ^ the key of the value before this one
     , next :: !(Maybe key) -- ^ the key of the value after this one
-    } deriving (Eq, Data, Typeable, Functor, Foldable, Traversable)
+    } deriving (Eq, Data, Functor, Foldable, Traversable)
 
 -- | Make an LRU.  If a size limit is specified, the LRU is guaranteed
 -- to not grow above the specified number of entries.

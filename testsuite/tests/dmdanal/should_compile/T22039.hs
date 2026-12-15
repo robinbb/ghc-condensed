@@ -23,7 +23,6 @@ import Unsafe.Coerce
 data Error
   = Error Int String
   | forall e . Exception e => SomeError Int e
-  deriving (Typeable)
 
 fromError :: Exception e => Error -> Maybe e
 fromError e@(Error _ _)   = cast e

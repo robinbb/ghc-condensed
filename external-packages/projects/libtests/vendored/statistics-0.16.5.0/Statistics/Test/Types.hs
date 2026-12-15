@@ -24,7 +24,7 @@ import Control.DeepSeq  (NFData(..))
 import Control.Monad    (liftM3)
 import Data.Aeson       (FromJSON, ToJSON)
 import Data.Binary      (Binary (..))
-import Data.Data (Typeable, Data)
+import Data.Data (Data)
 import GHC.Generics
 
 import Statistics.Types (PValue)
@@ -33,7 +33,7 @@ import Statistics.Types (PValue)
 -- | Result of hypothesis testing
 data TestResult = Significant    -- ^ Null hypothesis should be rejected
                 | NotSignificant -- ^ Data is compatible with hypothesis
-                  deriving (Eq,Ord,Show,Typeable,Data,Generic)
+                  deriving (Eq,Ord,Show,Data,Generic)
 
 instance Binary   TestResult where
   get = do
@@ -56,7 +56,7 @@ data Test distr = Test
   , testDistribution :: distr
     -- ^ Distribution of test statistics if null hypothesis is correct.
   }
-  deriving (Eq,Ord,Show,Typeable,Data,Generic,Functor)
+  deriving (Eq,Ord,Show,Data,Generic,Functor)
 
 instance (Binary   d) => Binary   (Test d) where
   get = liftM3 Test get get get
@@ -83,7 +83,7 @@ data PositionTest
     --   hypothesis is first sample is not larger than second.
   | BGreater
     -- ^ Test if second sample is larger than first.
-  deriving (Eq,Ord,Show,Typeable,Data,Generic)
+  deriving (Eq,Ord,Show,Data,Generic)
 
 instance Binary   PositionTest where
   get = do

@@ -124,7 +124,6 @@ import           Data.Data                      (Data(..),constrIndex, Constr,
                                                  mkConstr, DataType, mkDataType,
                                                  Fixity(Prefix))
 import           Data.Hashable                  (Hashable)
-import           Data.Typeable                  (Typeable)
 import qualified Data.List                      as List
 import           Data.Maybe                     (fromMaybe, isNothing)
 import           Data.Monoid                    (Monoid, mempty, mconcat)
@@ -174,7 +173,7 @@ import qualified PrimOps
 --
 -- @since 0.1
 newtype ShortText = ShortText ShortByteString
-                  deriving (Hashable,Monoid,NFData,Data.Semigroup.Semigroup,Typeable)
+                  deriving (Hashable,Monoid,NFData,Data.Semigroup.Semigroup)
 
 -- | It exposes a similar 'Data' instance abstraction as 'T.Text' (see
 -- discussion referenced there for more details), preserving the

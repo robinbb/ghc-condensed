@@ -7,4 +7,4 @@ import Text.Show (Show)
 import Data.Data
 
 data Foo = Foo Int
-  deriving (Show, Data, Typeable)
+  deriving (Show, Data)

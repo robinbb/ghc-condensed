@@ -8,14 +8,13 @@ import Text.Show (Show)
 
 import Control.Exception
 import Data.Word
-import Data.Typeable
 
 -- | This exception type is thrown whenever something went wrong during the
 --   encoding-process.
 data EncodingException
     = HasNoRepresentation Char  -- ^ Thrown if a specific character
                                 --   is not representable in an encoding.
-    deriving (Eq,Ord,Show,Read,Typeable)
+    deriving (Eq,Ord,Show,Read)
 
 instance Exception EncodingException
 
@@ -29,6 +28,6 @@ data DecodingException
     | OutOfRange                -- ^ the decoded value was out of the unicode range
     | IllegalRepresentation [Word8]     -- ^ The character sequence encodes a
                                         --   character, but is illegal.
-    deriving (Eq,Ord,Show,Read,Typeable)
+    deriving (Eq,Ord,Show,Read)
 
 instance Exception DecodingException

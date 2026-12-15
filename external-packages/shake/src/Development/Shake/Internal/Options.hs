@@ -50,7 +50,7 @@ data Rebuild
         --   has been built before. Useful if you have modified a file in some
         --   inconsequential way, such as only the comments or whitespace, and wish to avoid a rebuild.
 -}
-      deriving (Eq,Ord,Show,Read,Typeable,Data,Enum,Bounded)
+      deriving (Eq,Ord,Show,Read,Data,Enum,Bounded)
 
 
 -- | Which lint checks to perform, used by 'shakeLint'.
@@ -61,7 +61,7 @@ data Lint
     | LintFSATrace
         -- ^ Track which files are accessed by command line programs
         -- using <https://github.com/jacereda/fsatrace fsatrace>.
-      deriving (Eq,Ord,Show,Read,Typeable,Data,Enum,Bounded)
+      deriving (Eq,Ord,Show,Read,Data,Enum,Bounded)
 
 
 -- | How should you determine if a file has changed, used by 'shakeChange'. The most common values are
@@ -84,7 +84,7 @@ data Change
     | ChangeModtimeOrDigest
         -- ^ A file is rebuilt if either its modification time or its digest has changed. A @touch@ will force a rebuild,
         --   but even if a files modification time is reset afterwards, changes will also cause a rebuild.
-      deriving (Eq,Ord,Show,Read,Typeable,Data,Enum,Bounded)
+      deriving (Eq,Ord,Show,Read,Data,Enum,Bounded)
 
 
 -- | Information about the current state of the build, obtained by either passing a callback function
@@ -105,7 +105,7 @@ data Progress = Progress
     ,timeUnknown :: {-# UNPACK #-} !Double -- ^ Time spent building 'countUnknown' rules in previous runs.
     ,timeTodo :: {-# UNPACK #-} !(Double,Int) -- ^ Time spent building 'countTodo' rules in previous runs, plus the number which have no known time (have never been built before).
     }
-    deriving (Eq,Ord,Show,Read,Data,Typeable)
+    deriving (Eq,Ord,Show,Read,Data)
 
 instance Semigroup Progress where
     a <> b = Progress
@@ -234,7 +234,6 @@ data ShakeOptions = ShakeOptions
         --   Insert values using 'addShakeExtra' and retrieve them using 'getShakeExtra'.
         --   The correct way to use this field is to define a hidden newtype for the key, so that conflicts cannot occur.
     }
-    deriving Typeable
 
 -- | The default set of 'ShakeOptions'.
 shakeOptions :: ShakeOptions
@@ -296,7 +295,6 @@ instance Show ShakeOptions where
 
 -- | Internal type, copied from Hide in Uniplate
 newtype Hidden a = Hidden {fromHidden :: a}
-    deriving Typeable
 
 instance Show (Hidden a) where show _ = "<hidden>"
 
@@ -318,7 +316,7 @@ data Verbosity
     | Verbose -- ^ Print errors, warnings, full command lines when running a 'Development.Shake.command' or
               --   'Development.Shake.cmd' command and status messages when starting a rule.
     | Diagnostic -- ^ Print messages for virtually everything (mostly for debugging).
-      deriving (Eq,Ord,Show,Read,Typeable,Data,Enum,Bounded)
+      deriving (Eq,Ord,Show,Read,Data,Enum,Bounded)
 
 
 -- | Apply the 'shakeRebuild' flags to a file, determining the desired behaviour

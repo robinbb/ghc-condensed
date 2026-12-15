@@ -37,14 +37,13 @@ import System.IO (IO, print)
 import Prelude (Num((*)), (^))
 
 import Control.Concurrent
-import Data.Dynamic
 import qualified Control.Exception as E
 
 data Result a
   = Value a
   | NonTermination
   | Exception E.SomeException
-    deriving (Show, Typeable)
+    deriving (Show)
 
 -- | @'timeOut' n c@ runs @c@ for at most @n@ seconds (modulo
 -- scheduling issues).
@@ -96,7 +95,7 @@ timeOutMicro delay io = do
 -- raises @'AsyncException' 'ThreadKilled'@. We use the locally
 -- defined type 'Die' instead.
 
-data Die = Die deriving (Show, Typeable)
+data Die = Die deriving (Show)
 
 instance E.Exception Die
 

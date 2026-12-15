@@ -92,7 +92,6 @@ import Data.Text (Text)
 import qualified Data.Text as T
 import Data.Text.Encoding (decodeUtf8With, encodeUtf8)
 import Data.Text.Encoding.Error (lenientDecode)
-import Data.Typeable
 import qualified Data.Vector as V
 import Data.Void (Void)
 
@@ -129,7 +128,7 @@ data ParseException = NonScalarKey
                     | NonStringKeyAlias Y.AnchorName Value
                     | CyclicIncludes
                     | LoadSettingsException FilePath ParseException
-    deriving (Show, Typeable)
+    deriving (Show)
 
 instance Exception ParseException where
 #if MIN_VERSION_base(4, 8, 0)

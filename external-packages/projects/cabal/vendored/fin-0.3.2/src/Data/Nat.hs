@@ -37,7 +37,6 @@ import Prelude (Integral(quotRem, toInteger),
 import Control.DeepSeq (NFData (..))
 import Data.Data       (Data)
 import Data.Hashable   (Hashable (..))
-import Data.Typeable   (Typeable)
 import GHC.Exception   (ArithException (..), throw)
 import Numeric.Natural (Natural)
 
@@ -54,7 +53,7 @@ import qualified Test.QuickCheck     as QC
 --
 -- Better than GHC's built-in 'GHC.TypeLits.Nat' for some use cases.
 --
-data Nat = Z | S Nat deriving (Eq, Typeable, Data)
+data Nat = Z | S Nat deriving (Eq, Data)
 
 -- | 'Nat' is printed as 'Natural'.
 --

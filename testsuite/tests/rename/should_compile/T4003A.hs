@@ -6,9 +6,9 @@ import T4003B
 import Data.Data
 
 data MyId = MyId
-    deriving (Data, Typeable)
+    deriving (Data)
 
 data HsExpr id
   = HsOverLit (HsOverLit id)
   | HsBracketOut (HsExpr MyId)
-  deriving (Data, Typeable)
+  deriving (Data)

@@ -9,8 +9,6 @@ import           Data.Kind
                  (Type)
 import           Data.Proxy
                  (Proxy)
-import           Data.Typeable
-                 (Typeable)
 import           GHC.Generics
                  (Generic)
 import           GHC.TypeLits
@@ -26,13 +24,13 @@ import           Network.HTTP.Types.Method
 --
 -- >>> type Post204 contentTypes a = Verb 'POST 204 contentTypes a
 data Verb (method :: k1) (statusCode :: Nat) (contentTypes :: [Type]) (a :: Type)
-  deriving (Typeable, Generic)
+  deriving (Generic)
 
 -- | @NoContentVerb@ is a specific type to represent 'NoContent' responses.
 -- It does not require either a list of content types (because there's
 -- no content) or a status code (because it should always be 204).
 data NoContentVerb  (method :: k1)
-  deriving (Typeable, Generic)
+  deriving (Generic)
 
 -- * 200 responses
 --

@@ -20,7 +20,6 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 -- Libraries
 import Data.Data (Data)
-import Data.Typeable (Typeable)
 import Web.Authenticate.Internal
 import Data.Text (Text)
 
@@ -29,7 +28,7 @@ newtype Provider = Provider { providerURI :: Text } deriving (Eq,Show)
 
 -- | A valid OpenID identifier.
 newtype Identifier = Identifier { identifier :: Text }
-    deriving (Eq, Ord, Show, Read, Data, Typeable)
+    deriving (Eq, Ord, Show, Read, Data)
 
 data IdentType = OPIdent | ClaimedIdent
-    deriving (Eq, Ord, Show, Read, Data, Typeable)
+    deriving (Eq, Ord, Show, Read, Data)

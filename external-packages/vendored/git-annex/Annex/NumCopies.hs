@@ -58,7 +58,6 @@ import qualified Database.Keys
 
 import Control.Exception
 import qualified Control.Monad.Catch as MC
-import Data.Typeable
 import qualified Data.Set as S
 import qualified Data.Map as M
 
@@ -329,7 +328,7 @@ verifyEnoughCopiesToDrop nolocmsg key dropfrom removallock neednum needmin skip 
                         )
 
 data DropException = DropException SomeException
-        deriving (Typeable, Show)
+        deriving (Show)
 
 instance Exception DropException
 

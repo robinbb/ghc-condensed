@@ -31,7 +31,7 @@ import Basement.String.Encoding.Encoding
 data UTF16_Invalid
     = InvalidContinuation
     | InvalidUnicode Char
-  deriving (Show, Eq, Typeable)
+  deriving (Show, Eq)
 instance Exception UTF16_Invalid
 
 data UTF16 = UTF16

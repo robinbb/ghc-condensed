@@ -222,7 +222,7 @@ matchFlat a = PatternMatch { apply = coarbitrary a, more = Seq.empty }
 data Tree a
    = Branch (Tree a) (Tree a)
    | Leaf a
-     deriving (Show, Typeable, Data)
+     deriving (Show, Data)
 
 matchTree :: MakePM a -> MakePM (Tree a)
 matchTree match t = PatternMatch { apply = toVariant t, more = moreT t }

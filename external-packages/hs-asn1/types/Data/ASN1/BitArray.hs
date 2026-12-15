@@ -32,12 +32,11 @@ import Data.Word
 import Data.Maybe
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as B
-import Data.Typeable
 import Control.Exception (Exception, throw)
 
 -- | throwed in case of out of bounds in the bitarray.
 data BitArrayOutOfBound = BitArrayOutOfBound Word64
-    deriving (Show,Eq,Typeable)
+    deriving (Show,Eq)
 instance Exception BitArrayOutOfBound
 
 -- | represent a bitarray / bitmap

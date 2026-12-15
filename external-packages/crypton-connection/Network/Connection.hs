@@ -83,7 +83,6 @@ import qualified Network.Socket.ByteString as N
 
 import Data.Tuple (swap)
 import Data.Default
-import Data.Data
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Char8 as BC
@@ -100,13 +99,13 @@ type Manager = MVar (M.Map TLS.SessionID TLS.SessionData)
 
 -- | This is the exception raised if we reached the user specified limit for
 -- the line in ConnectionGetLine.
-data LineTooLong = LineTooLong deriving (Show,Typeable)
+data LineTooLong = LineTooLong deriving (Show)
 
 -- | Exception raised when there's no resolution for a specific host
-data HostNotResolved = HostNotResolved String deriving (Show,Typeable)
+data HostNotResolved = HostNotResolved String deriving (Show)
 
 -- | Exception raised when the connect failed
-data HostCannotConnect = HostCannotConnect String [E.IOException] deriving (Show,Typeable)
+data HostCannotConnect = HostCannotConnect String [E.IOException] deriving (Show)
 
 instance E.Exception LineTooLong
 instance E.Exception HostNotResolved

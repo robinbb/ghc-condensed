@@ -162,7 +162,6 @@ Library
         Haskell2010
     GHC-Options:
         -Wall
-        -Wno-deriving-typeable
         -optc=-Wno-unknown-warning-option
         -optc=-Wno-discarded-qualifiers
         -optc=-Wno-deprecated-declarations

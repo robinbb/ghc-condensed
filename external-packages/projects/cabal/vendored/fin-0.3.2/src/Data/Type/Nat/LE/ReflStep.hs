@@ -39,7 +39,6 @@ import Prelude (type (~))
 
 import Data.Boring   (Absurd (..), Boring (..))
 import Data.Type.Dec (Dec (..), Decidable (..), Neg)
-import Data.Typeable (Typeable)
 
 import qualified Control.Category as C
 
@@ -55,7 +54,6 @@ import           TrustworthyCompat
 data LEProof n m where
     LERefl :: LEProof n n
     LEStep :: LEProof n m -> LEProof n ('S m)
-  deriving (Typeable)
 
 deriving instance Show (LEProof n m)
 

@@ -112,7 +112,7 @@ data SocksAddress = SocksAddress !SocksHostAddress !PortNumber
 data SocksReply =
       SocksReplySuccess
     | SocksReplyError SocksError
-    deriving (Show,Eq,Ord,Data,Typeable)
+    deriving (Show,Eq,Ord,Data)
 
 -- | SOCKS error that can be received or sent
 data SocksError =
@@ -125,13 +125,13 @@ data SocksError =
     | SocksErrorCommandNotSupported
     | SocksErrorAddrTypeNotSupported
     | SocksErrorOther Word8
-    deriving (Show,Eq,Ord,Data,Typeable)
+    deriving (Show,Eq,Ord,Data)
 
 -- | Exception returned when using a SOCKS version that is not supported.
 --
 -- This package only implement version 5.
 data SocksVersionNotSupported = SocksVersionNotSupported
-    deriving (Show,Data,Typeable)
+    deriving (Show,Data)
 
 instance Exception SocksError
 instance Exception SocksVersionNotSupported

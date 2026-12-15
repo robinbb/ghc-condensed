@@ -13,7 +13,6 @@ import Text.Show (Show)
 import Control.Exception
 import Data.Data (Data)
 import Data.Text (Text)
-import Data.Typeable (Typeable)
 import GHC.Generics (Generic)
 
 -- | Error details about a failure to call an SDL routine. Almost all functions in this library have the
@@ -45,6 +44,6 @@ data SDLException
     ,sdlUnknownValue :: !String
      -- ^ The value that could not be set
     }
-  deriving (Data,Eq,Generic,Ord,Read,Show,Typeable)
+  deriving (Data,Eq,Generic,Ord,Read,Show)
 
 instance Exception SDLException

@@ -17,7 +17,6 @@ import           Aws.Core
 import           Aws.Iam.Core
 import           Aws.Iam.Internal
 import           Data.Text          (Text)
-import           Data.Typeable
 
 -- | Deletes the specified policy associated with the specified group.
 --
@@ -29,7 +28,7 @@ data DeleteGroupPolicy
       , dgpGroupName   :: Text
       -- ^ Name of the group with whom the policy is associated.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance SignQuery DeleteGroupPolicy where
     type ServiceConfiguration DeleteGroupPolicy = IamConfiguration
@@ -40,7 +39,7 @@ instance SignQuery DeleteGroupPolicy where
             ]
 
 data DeleteGroupPolicyResponse = DeleteGroupPolicyResponse
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer DeleteGroupPolicy DeleteGroupPolicyResponse where
     type ResponseMetadata DeleteGroupPolicyResponse = IamMetadata

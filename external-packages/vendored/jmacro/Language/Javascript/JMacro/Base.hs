@@ -76,7 +76,7 @@ x $$$ y = align (nest 2 $ x $+$ y)
   ADTs
 --------------------------------------------------------------------}
 
-newtype IdentSupply a = IS {runIdentSupply :: State [Ident] a} deriving Typeable
+newtype IdentSupply a = IS {runIdentSupply :: State [Ident] a}
 
 inIdentSupply :: (State [Ident] a -> State [Ident] b) -> IdentSupply a -> IdentSupply b
 inIdentSupply f x = IS $ f (runIdentSupply x)
@@ -137,7 +137,7 @@ data JStat = DeclStat   Ident (Maybe JLocalType)
            | LabelStat JsLabel JStat
            | BreakStat (Maybe JsLabel)
            | ContinueStat (Maybe JsLabel)
-             deriving (Eq, Ord, Show, Data, Typeable)
+             deriving (Eq, Ord, Show, Data)
 
 type JsLabel = String
 
@@ -167,7 +167,7 @@ data JExpr = ValExpr    JVal
            | UnsatExpr  (IdentSupply JExpr)
            | AntiExpr   String
            | TypeExpr   Bool JExpr JLocalType
-             deriving (Eq, Ord, Show, Data, Typeable)
+             deriving (Eq, Ord, Show, Data)
 
 -- | Values
 data JVal = JVar     Ident
@@ -179,9 +179,9 @@ data JVal = JVar     Ident
           | JHash    (M.Map String JExpr)
           | JFunc    [Ident] JStat
           | UnsatVal (IdentSupply JVal)
-            deriving (Eq, Ord, Show, Data, Typeable)
+            deriving (Eq, Ord, Show, Data)
 
-newtype SaneDouble = SaneDouble Double deriving (Data, Typeable, Fractional, Num)
+newtype SaneDouble = SaneDouble Double deriving (Data, Fractional, Num)
 
 instance Eq SaneDouble where
     (SaneDouble x) == (SaneDouble y) = x == y || (isNaN x && isNaN y)
@@ -195,7 +195,7 @@ instance Show SaneDouble where
     show (SaneDouble x) = show x
 
 -- | Identifiers
-newtype Ident = StrI String deriving (Eq, Ord, Show, Data, Typeable)
+newtype Ident = StrI String deriving (Eq, Ord, Show, Data)
 
 
 --deriving instance Typeable2 (StateT [Ident] Identity)

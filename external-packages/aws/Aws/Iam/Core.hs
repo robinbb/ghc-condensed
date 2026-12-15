@@ -46,7 +46,6 @@ import qualified Data.Semigroup                 as Sem
 import           Data.Text                      (Text)
 import qualified Data.Text                      as Text
 import           Data.Time
-import           Data.Typeable
 import qualified Network.HTTP.Conduit           as HTTP
 import qualified Network.HTTP.Types             as HTTP
 #if !MIN_VERSION_time(1,5,0)
@@ -61,7 +60,7 @@ data IamError
       , iamErrorCode    :: Text
       , iamErrorMessage :: Text
       }
-    deriving (Show, Typeable)
+    deriving (Show)
 
 instance Exception IamError
 
@@ -69,7 +68,7 @@ data IamMetadata
     = IamMetadata {
         requestId :: Maybe Text
       }
-    deriving (Show, Typeable)
+    deriving (Show)
 
 instance Loggable IamMetadata where
     toLogText (IamMetadata r) = "IAM: request ID=" Sem.<> fromMaybe "<none>" r
@@ -199,7 +198,7 @@ data User
       , userUserName   :: Text
       -- ^ Name of the user.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 -- | Parses the IAM @User@ data type.
 parseUser :: MonadThrow m => Cu.Cursor -> m User
@@ -231,7 +230,7 @@ data Group
       , groupGroupName   :: Text
       -- ^ Name of the group.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 -- | Parses the IAM @Group@ data type.
 parseGroup :: MonadThrow m => Cu.Cursor -> m Group
@@ -248,7 +247,7 @@ parseGroup cursor = do
 
 
 data AccessKeyStatus = AccessKeyActive | AccessKeyInactive
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 -- | The IAM @MFADevice@ data type.
 --
@@ -265,7 +264,7 @@ data MfaDevice = MfaDevice
                    -- ^ The user with whom the MFA device is
                    -- associated. Minimum length of 1. Maximum length
                    -- of 64.
-                 } deriving (Eq, Ord, Show, Typeable)
+                 } deriving (Eq, Ord, Show)
 
 -- | Parses the IAM @MFADevice@ data type.
 parseMfaDevice :: MonadThrow m => Cu.Cursor -> m MfaDevice

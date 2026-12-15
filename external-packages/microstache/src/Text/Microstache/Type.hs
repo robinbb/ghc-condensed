@@ -46,7 +46,6 @@ import Data.Map          (Map)
 import Data.Semigroup    (Semigroup (..))
 import Data.String       (IsString (..))
 import Data.Text         (Text)
-import Data.Typeable     (Typeable)
 import GHC.Generics
 import Text.Parsec       (ParseError)
 
@@ -68,7 +67,7 @@ data Template = Template
     -- ^ Collection of all templates that are available for interpolation
     -- (as partials). The top-level one is also contained here and the
     -- “focus” can be switched easily by modifying 'templateActual'.
-  } deriving (Eq, Ord, Show, Data, Typeable, Generic)
+  } deriving (Eq, Ord, Show, Data, Generic)
 
 instance Semigroup Template where
   (Template pname x) <> (Template _ y) = Template pname (Map.union x y)
@@ -83,7 +82,7 @@ data Node
   | InvertedSection Key [Node] -- ^ Inverted section
   | Partial         PName (Maybe Word)
     -- ^ Partial with indentation level ('Nothing' means it was inlined)
-  deriving (Eq, Ord, Show, Data, Typeable, Generic)
+  deriving (Eq, Ord, Show, Data, Generic)
 
 -- | Identifier for values to interpolate.
 --
@@ -94,7 +93,7 @@ data Node
 --     * @[text1, text2]@ — multiple keys represent dotted names.
 
 newtype Key = Key { unKey :: [Text] }
-  deriving (Eq, Ord, Show, Semigroup, Monoid, Data, Typeable, Generic)
+  deriving (Eq, Ord, Show, Semigroup, Monoid, Data, Generic)
 
 instance NFData Key
 
@@ -109,7 +108,7 @@ showKey (Key xs) = T.intercalate "." xs
 -- extension you can use just string literals to create values of this type.
 
 newtype PName = PName { unPName :: Text }
-  deriving (Eq, Ord, Show, Data, Typeable, Generic)
+  deriving (Eq, Ord, Show, Data, Generic)
 
 instance IsString PName where
   fromString = PName . T.pack
@@ -126,7 +125,7 @@ data MustacheException
     -- ^ A referenced value was not provided. The exception provides info
     -- about partial in which the issue happened 'PName' and name of the
     -- missing key 'Key'.
-  deriving (Eq, Show, Typeable, Generic)
+  deriving (Eq, Show, Generic)
 
 {-# DEPRECATED MustacheRenderException "Not thrown anymore, will be removed in the next major version of microstache" #-}
 
@@ -146,7 +145,7 @@ data MustacheWarning
     -- ^ The template contained a variable for which there was no data counterpart in the current context
   | MustacheDirectlyRenderedValue Key
     -- ^ A complex value such as an Object or Array was directly rendered into the template
-  deriving (Eq, Show, Typeable, Generic)
+  deriving (Eq, Show, Generic)
 
 -- | @since 1.0.1
 displayMustacheWarning :: MustacheWarning -> String

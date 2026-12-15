@@ -63,7 +63,6 @@ import Data.Char (toLower)
 import Data.Text (Text)
 import qualified Data.Set as Set
 import qualified Data.Text as T
-import Data.Typeable (Typeable)
 import GHC.Generics (Generic)
 import Skylighting (SyntaxMap, defaultSyntaxMap)
 import Text.DocTemplates (Context(..), Template)
@@ -90,7 +89,7 @@ data ReaderOptions = ReaderOptions{
        , readerStripComments         :: Bool -- ^ Strip HTML comments instead of parsing as raw HTML
                                              -- (only implemented in commonmark)
        , readerTypstInputs           :: [(Text, Text)] -- ^ parameters specified using --typst-input
-} deriving (Show, Read, Data, Typeable, Generic)
+} deriving (Show, Read, Data, Generic)
 
 instance HasSyntaxExtensions ReaderOptions where
   getExtensions opts = readerExtensions opts
@@ -121,7 +120,7 @@ defaultAbbrevs = Set.fromList
 -- Writer options
 --
 
-data EPUBVersion = EPUB2 | EPUB3 deriving (Eq, Show, Read, Data, Typeable, Generic)
+data EPUBVersion = EPUB2 | EPUB3 deriving (Eq, Show, Read, Data, Generic)
 
 data MathMethod = PlainMath
                 | WebTeX Text               -- url of TeX->image script.
@@ -129,7 +128,7 @@ data MathMethod = PlainMath
                 | MathML
                 | MathJax Text              -- url of MathJax.js
                 | KaTeX Text                -- url of KaTeX files
-                deriving (Show, Read, Eq, Data, Typeable, Generic)
+                deriving (Show, Read, Eq, Data, Generic)
 
 instance FromJSON MathMethod where
    parseJSON node =
@@ -174,7 +173,7 @@ instance ToJSON MathMethod where
 data CiteMethod = Citeproc                        -- use citeproc to render them
                   | Natbib                        -- output natbib cite commands
                   | Biblatex                      -- output biblatex cite commands
-                deriving (Show, Read, Eq, Data, Typeable, Generic)
+                deriving (Show, Read, Eq, Data, Generic)
 
 instance FromJSON CiteMethod where
   parseJSON v =
@@ -194,7 +193,7 @@ instance ToJSON CiteMethod where
 data ObfuscationMethod = NoObfuscation
                        | ReferenceObfuscation
                        | JavascriptObfuscation
-                       deriving (Show, Read, Eq, Data, Typeable, Generic)
+                       deriving (Show, Read, Eq, Data, Generic)
 
 instance FromJSON ObfuscationMethod where
   parseJSON v =
@@ -215,7 +214,7 @@ data HighlightMethod =
   | IdiomaticHighlighting
   | DefaultHighlighting
   | NoHighlighting
-  deriving (Show, Read, Eq, Data, Typeable, Generic)
+  deriving (Show, Read, Eq, Data, Generic)
 
 -- | String representation of the idiomatic highlighting option.
 pattern IdiomaticHighlightingString :: Text
@@ -253,13 +252,13 @@ data HTMLSlideVariant = S5Slides
                       | DZSlides
                       | RevealJsSlides
                       | NoSlides
-                      deriving (Show, Read, Eq, Data, Typeable, Generic)
+                      deriving (Show, Read, Eq, Data, Generic)
 
 -- | Options for accepting or rejecting MS Word track-changes.
 data TrackChanges = AcceptChanges
                   | RejectChanges
                   | AllChanges
-                  deriving (Show, Read, Eq, Data, Typeable, Generic)
+                  deriving (Show, Read, Eq, Data, Generic)
 
 -- update in doc/filters.md if this changes:
 instance FromJSON TrackChanges where
@@ -282,7 +281,7 @@ instance ToJSON TrackChanges where
 data WrapOption = WrapAuto        -- ^ Automatically wrap to width
                 | WrapNone        -- ^ No non-semantic newlines
                 | WrapPreserve    -- ^ Preserve wrapping of input source
-                deriving (Show, Read, Eq, Data, Typeable, Generic)
+                deriving (Show, Read, Eq, Data, Generic)
 
 instance FromJSON WrapOption where
   parseJSON v =
@@ -306,7 +305,7 @@ data TopLevelDivision = TopLevelPart      -- ^ Top-level headers become parts
                       | TopLevelSection   -- ^ Top-level headers become sections
                       | TopLevelDefault   -- ^ Top-level type is determined via
                                           --   heuristics
-                      deriving (Show, Read, Eq, Data, Typeable, Generic)
+                      deriving (Show, Read, Eq, Data, Generic)
 
 instance FromJSON TopLevelDivision where
   parseJSON v =
@@ -331,7 +330,7 @@ instance ToJSON TopLevelDivision where
 data ReferenceLocation = EndOfBlock    -- ^ End of block
                        | EndOfSection  -- ^ prior to next section header (or end of document)
                        | EndOfDocument -- ^ at end of document
-                       deriving (Show, Read, Eq, Data, Typeable, Generic)
+                       deriving (Show, Read, Eq, Data, Generic)
 
 instance FromJSON ReferenceLocation where
   parseJSON v =
@@ -352,7 +351,7 @@ instance ToJSON ReferenceLocation where
 -- | Positions for figure and table captions
 data CaptionPosition = CaptionAbove -- ^ above figure or table
                      | CaptionBelow -- ^ below figure or table
-                     deriving (Show, Read, Eq, Data, Typeable, Generic)
+                     deriving (Show, Read, Eq, Data, Generic)
 
 instance FromJSON CaptionPosition where
   parseJSON v =
@@ -407,7 +406,7 @@ data WriterOptions = WriterOptions
   , writerSyntaxMap         :: SyntaxMap
   , writerPreferAscii       :: Bool           -- ^ Prefer ASCII representations of characters when possible
   , writerLinkImages        :: Bool           -- ^ Use links rather than embedding ODT images
-  } deriving (Show, Data, Typeable, Generic)
+  } deriving (Show, Data, Generic)
 
 instance Default WriterOptions where
   def = WriterOptions { writerTemplate         = Nothing

@@ -45,7 +45,7 @@ import Prelude (Double, Floating(exp, log, (**)), Fractional((/)), Integer,
 import Control.Applicative
 import Data.Aeson                       (FromJSON(..), ToJSON, Value(..), (.:))
 import Data.Binary                      (Binary(..))
-import Data.Data                        (Data, Typeable)
+import Data.Data                        (Data)
 import GHC.Generics                     (Generic)
 import Numeric.SpecFunctions            (incompleteBeta, log1p)
 import Numeric.SpecFunctions.Extra      (logChooseFast)
@@ -77,7 +77,7 @@ data NegativeBinomialDistribution = NBD {
     -- ^ Number of successes until stop
     , nbdProbability :: {-# UNPACK #-} !Double
     -- ^ Success probability.
-    } deriving (Eq, Typeable, Data, Generic)
+    } deriving (Eq, Data, Generic)
 
 instance Show NegativeBinomialDistribution where
   showsPrec i (NBD r p) = defaultShow2 "negativeBinomial" r p i

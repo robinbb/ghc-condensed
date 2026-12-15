@@ -56,7 +56,6 @@ import Hedgehog.Internal.Report
 import Hedgehog.Internal.Seed as Seed
 
 data HP = HP T.TestName (Maybe PropertyName) Property
-  deriving (Typeable)
 
 -- | Create a 'T.TestTree' from a Hedgehog 'Property'.
 testProperty :: T.TestName -> Property -> T.TestTree
@@ -92,7 +91,6 @@ fromGroup group =
 
 -- | The replay token to use for replaying a previous test run
 newtype HedgehogReplay = HedgehogReplay (Maybe (Skip, Seed))
-  deriving (Typeable)
 
 instance IsOption HedgehogReplay where
   defaultValue = HedgehogReplay Nothing
@@ -105,7 +103,6 @@ instance IsOption HedgehogReplay where
 
 -- | If a test case fails, show a replay token for replaying tests
 newtype HedgehogShowReplay = HedgehogShowReplay Bool
-  deriving (Typeable)
 
 instance IsOption HedgehogShowReplay where
   defaultValue = HedgehogShowReplay True
@@ -115,7 +112,7 @@ instance IsOption HedgehogShowReplay where
 
 -- | The number of successful test cases required before Hedgehog will pass a test
 newtype HedgehogTestLimit = HedgehogTestLimit (Maybe TestLimit)
-  deriving (Eq, Ord, Show, Typeable)
+  deriving (Eq, Ord, Show)
 
 instance IsOption HedgehogTestLimit where
   defaultValue = HedgehogTestLimit Nothing
@@ -125,7 +122,7 @@ instance IsOption HedgehogTestLimit where
 
 -- | The number of discarded cases allowed before Hedgehog will fail a test
 newtype HedgehogDiscardLimit = HedgehogDiscardLimit (Maybe DiscardLimit)
-  deriving (Eq, Ord, Show, Typeable)
+  deriving (Eq, Ord, Show)
 
 instance IsOption HedgehogDiscardLimit where
   defaultValue = HedgehogDiscardLimit Nothing
@@ -135,7 +132,7 @@ instance IsOption HedgehogDiscardLimit where
 
 -- | The number of shrinks allowed before Hedgehog will fail a test
 newtype HedgehogShrinkLimit = HedgehogShrinkLimit (Maybe ShrinkLimit)
-  deriving (Eq, Ord, Show, Typeable)
+  deriving (Eq, Ord, Show)
 
 instance IsOption HedgehogShrinkLimit where
   defaultValue = HedgehogShrinkLimit Nothing
@@ -145,7 +142,7 @@ instance IsOption HedgehogShrinkLimit where
 
 -- | The number of times to re-run a test during shrinking
 newtype HedgehogShrinkRetries = HedgehogShrinkRetries (Maybe ShrinkRetries)
-  deriving (Eq, Ord, Show, Typeable)
+  deriving (Eq, Ord, Show)
 
 instance IsOption HedgehogShrinkRetries where
   defaultValue = HedgehogShrinkRetries Nothing

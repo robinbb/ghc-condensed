@@ -76,7 +76,6 @@ import Control.Monad.Catch (MonadThrow (..), MonadCatch (..), MonadMask (..))
 import Data.IntMap (IntMap)
 import qualified Data.IntMap as IntMap
 import qualified Data.IORef as I
-import Data.Typeable
 import Data.Acquire.Internal (ReleaseType (..))
 
 -- | A @Monad@ which allows for safe resource allocation. In theory, any monad
@@ -102,7 +101,6 @@ class MonadIO m => MonadResource m where
 --
 -- Since 0.3.0
 data ReleaseKey = ReleaseKey !(I.IORef ReleaseMap) !Int
-    deriving Typeable
 
 type RefCount = Word
 type NextKey = Int
@@ -193,7 +191,6 @@ transResourceT f (ResourceT mx) = ResourceT (\r -> f (mx r))
 -- Since 0.3.0
 newtype ResourceT m a = ResourceT { unResourceT :: I.IORef ReleaseMap -> m a }
 #if __GLASGOW_HASKELL__ >= 707
-        deriving Typeable
 #else
 instance Typeable1 m => Typeable1 (ResourceT m) where
     typeOf1 = goType undefined
@@ -215,7 +212,6 @@ instance Typeable1 m => Typeable1 (ResourceT m) where
 --
 -- Since 0.3.0
 data InvalidAccess = InvalidAccess { functionName :: String }
-    deriving Typeable
 
 instance Show InvalidAccess where
     show (InvalidAccess f) = concat
@@ -369,7 +365,7 @@ data ResourceCleanupException = ResourceCleanupException
   --
   -- @since 1.1.11
   }
-  deriving (Show, Typeable)
+  deriving (Show)
 instance Exception ResourceCleanupException
 
 -- | Clean up a release map, but throw a 'ResourceCleanupException' if

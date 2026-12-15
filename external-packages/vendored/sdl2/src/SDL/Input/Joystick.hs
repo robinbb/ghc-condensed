@@ -46,7 +46,6 @@ import Data.Data (Data)
 import Data.Int
 import Data.Text (Text)
 import Data.Traversable (for)
-import Data.Typeable
 import Data.Word
 import Foreign.C.Types
 import Foreign.Marshal.Alloc
@@ -70,11 +69,11 @@ import Control.Applicative
 data JoystickDevice = JoystickDevice
   { joystickDeviceName :: Text
   , joystickDeviceId :: CInt
-  } deriving (Eq, Generic, Read, Ord, Show, Typeable)
+  } deriving (Eq, Generic, Read, Ord, Show)
 
 -- | Identifies the state of a joystick button.
 data JoyButtonState = JoyButtonPressed | JoyButtonReleased
-  deriving (Data, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Data, Eq, Generic, Ord, Read, Show)
 
 instance FromNumber JoyButtonState Word8 where
   fromNumber n = case n of
@@ -191,7 +190,7 @@ data JoyHatPosition
   | HatRightDown -- ^ Right-down position
   | HatLeftUp    -- ^ Left-up position
   | HatLeftDown  -- ^ Left-down position
-  deriving (Data, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Data, Eq, Generic, Ord, Read, Show)
 
 instance FromNumber JoyHatPosition Word8 where
   fromNumber n = case n of
@@ -223,7 +222,7 @@ numHats (Joystick j) = liftIO $ throwIfNeg "SDL.Input.Joystick.numHats" "SDL_Joy
 
 -- | Identifies whether a joystick has been connected or disconnected.
 data JoyDeviceConnection = JoyDeviceAdded | JoyDeviceRemoved
-  deriving (Data, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Data, Eq, Generic, Ord, Read, Show)
 
 instance FromNumber JoyDeviceConnection Word32 where
   fromNumber n = case n of

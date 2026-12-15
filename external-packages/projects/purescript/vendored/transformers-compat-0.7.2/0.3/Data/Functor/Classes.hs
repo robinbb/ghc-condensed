@@ -822,14 +822,6 @@ instance (Show1 f, Show a) => Show (Reverse f a) where showsPrec = showsPrec1
 
 #ifndef HASKELL98
 # if __GLASGOW_HASKELL__ >= 708
-deriving instance Typeable Eq1
-deriving instance Typeable Eq2
-deriving instance Typeable Ord1
-deriving instance Typeable Ord2
-deriving instance Typeable Read1
-deriving instance Typeable Read2
-deriving instance Typeable Show1
-deriving instance Typeable Show2
 # endif
 #endif
 

@@ -54,7 +54,6 @@ import Prettyprinter
     concatWith, space, Doc, SimpleDocStream, annotate, defaultLayoutOptions,
     enclose, hcat, layoutSmart, line, unAnnotateS, pretty, group,
     removeTrailingWhitespace)
-import Data.Typeable (Typeable)
 import GHC.Generics (Generic)
 import Numeric (showHex)
 import System.IO (Handle, hIsTerminalDevice)
@@ -83,7 +82,7 @@ data CheckColorTty
   -- ^ Don't check if the output 'Handle' is a TTY device.  Determine whether to
   -- colorize the output based solely on the value of
   -- 'outputOptionsColorOptions'.
-  deriving (Eq, Generic, Show, Typeable)
+  deriving (Eq, Generic, Show)
 
 -- | Control how escaped and non-printable are output for strings.
 --
@@ -101,7 +100,7 @@ data StringOutputStyle
   -- ^ Replace non-printable characters with hexadecimal escape sequences.
   | DoNotEscapeNonPrintable
   -- ^ Output non-printable characters without modification.
-  deriving (Eq, Generic, Show, Typeable)
+  deriving (Eq, Generic, Show)
 
 -- | Data-type wrapping up all the options available when rendering the list
 -- of 'Output's.
@@ -160,7 +159,7 @@ data OutputOptions = OutputOptions
   --
   -- You can see that all the escape characters get output literally, including
   -- newline.
-  } deriving (Eq, Generic, Show, Typeable)
+  } deriving (Eq, Generic, Show)
 
 -- | Default values for 'OutputOptions' when printing to a console with a dark
 -- background.  'outputOptionsIndentAmount' is 4, and

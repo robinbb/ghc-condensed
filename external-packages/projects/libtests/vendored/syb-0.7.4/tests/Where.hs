@@ -79,8 +79,8 @@ import Control.Monad
 
 
 -- Two mutually recursive datatypes
-data T1 = T1a Int | T1b T2  deriving (Typeable, Data)
-data T2 = T2 T1             deriving (Typeable, Data)
+data T1 = T1a Int | T1b T2  deriving (Data)
+data T2 = T2 T1             deriving (Data)
 
 
 -- A rewrite step with identity as catch-all case

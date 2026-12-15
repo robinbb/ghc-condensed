@@ -183,7 +183,7 @@ nglistParserNoFixity f = fmap (NonGreedy . toListOf) . normalParserNoFixity f
 data PragmasAndModuleName l = PragmasAndModuleName l
     [ModulePragma l]
     (Maybe (ModuleName l))
-  deriving (Eq,Ord,Show,Typeable,Data)
+  deriving (Eq,Ord,Show,Data)
 
 instance Parseable (NonGreedy (PragmasAndModuleName SrcSpanInfo)) where
     parser _ = do
@@ -202,7 +202,7 @@ instance Parseable (NonGreedy (PragmasAndModuleName SrcSpanInfo)) where
 data PragmasAndModuleHead l = PragmasAndModuleHead l
     [ModulePragma l]
     (Maybe (ModuleHead l))
-  deriving (Eq,Ord,Show,Typeable,Data)
+  deriving (Eq,Ord,Show,Data)
 
 instance Parseable (NonGreedy (PragmasAndModuleHead SrcSpanInfo)) where
     parser _ = do
@@ -223,7 +223,7 @@ data ModuleHeadAndImports l = ModuleHeadAndImports l
     [ModulePragma l]
     (Maybe (ModuleHead l))
     [ImportDecl l]
-  deriving (Eq,Ord,Show,Typeable,Data)
+  deriving (Eq,Ord,Show,Data)
 
 instance Parseable (NonGreedy (ModuleHeadAndImports SrcSpanInfo)) where
     parser _ = do
@@ -244,7 +244,7 @@ instance Parseable (NonGreedy (ModuleHeadAndImports SrcSpanInfo)) where
 --
 --   (this example uses the simplified AST)
 newtype NonGreedy a = NonGreedy { unNonGreedy :: a }
-  deriving (Eq,Ord,Show,Typeable,Data)
+  deriving (Eq,Ord,Show,Data)
 
 instance Functor NonGreedy where
     fmap f (NonGreedy x) = NonGreedy (f x)
@@ -254,7 +254,7 @@ instance Functor NonGreedy where
 --   provided when the type is used as a list in the syntax, and the same
 --   delimiters are used in all of its usages. Some exceptions are made:
 data ListOf a = ListOf SrcSpanInfo [a]
-  deriving (Eq,Ord,Show,Typeable,Data,Functor)
+  deriving (Eq,Ord,Show,Data,Functor)
 
 unListOf :: ListOf a -> [a]
 unListOf (ListOf _ xs) = xs

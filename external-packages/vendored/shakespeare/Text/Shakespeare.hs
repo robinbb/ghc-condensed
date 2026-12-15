@@ -71,7 +71,6 @@ import Data.Time (UTCTime)
 import Data.IORef
 import qualified Data.Map as M
 import GHC.Generics (Generic)
-import Data.Typeable (Typeable)
 import Data.Data (Data)
 
 -- for pre conversion
@@ -393,7 +392,7 @@ shakespeareFile :: ShakespeareSettings -> FilePath -> Q Exp
 shakespeareFile r fp = readFileRecompileQ fp >>= shakespeareFromString r
 
 data VarType = VTPlain | VTUrl | VTUrlParam | VTMixin
-    deriving (Show, Eq, Ord, Enum, Bounded, Typeable, Data, Generic)
+    deriving (Show, Eq, Ord, Enum, Bounded, Data, Generic)
 
 getVars :: Content -> [(Deref, VarType)]
 getVars ContentRaw{} = []

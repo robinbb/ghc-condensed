@@ -119,12 +119,12 @@ data OAuth = OAuth { oauthServerName      :: String -- ^ Service name (default: 
                    -- ^ Optional authorization realm (default: @Nothing@)
                    , oauthVersion         :: OAuthVersion
                    -- ^ OAuth spec version (default: 'OAuth10a')
-                   } deriving (Show, Eq, Read, Data, Typeable)
+                   } deriving (Show, Eq, Read, Data)
 
 
 data OAuthVersion = OAuth10     -- ^ OAuth protocol ver 1.0 (no oauth_verifier; differs from RFC 5849).
                   | OAuth10a    -- ^ OAuth protocol ver 1.0a. This corresponds to community's 1.0a spec and RFC 5849.
-                    deriving (Show, Eq, Enum, Ord, Data, Typeable, Read)
+                    deriving (Show, Eq, Enum, Ord, Data, Read)
 
 
 -- | Default value for OAuth datatype.
@@ -154,11 +154,11 @@ data SignMethod = PLAINTEXT
                 | RSASHA1 PrivateKey
                 | RSASHA256 PrivateKey
                 | RSASHA512 PrivateKey
-                  deriving (Show, Eq, Read, Data, Typeable)
+                  deriving (Show, Eq, Read, Data)
 
 
 newtype OAuthException = OAuthException String
-                      deriving (Show, Eq, Data, Typeable)
+                      deriving (Show, Eq, Data)
 
 instance Exception OAuthException
 
@@ -217,7 +217,7 @@ defaultAccessTokenRequest oauth cred man = AccessTokenRequest
 -- | Data type for credential.
 newtype Credential = Credential -- we can easily change it back to "data" later if needed, right?
     { unCredential :: [(BS.ByteString, BS.ByteString)] }
-    deriving (Show, Eq, Ord, Read, Data, Typeable)
+    deriving (Show, Eq, Ord, Read, Data)
 
 
 -- | Convenient function to create 'Credential' with OAuth Token and Token Secret.

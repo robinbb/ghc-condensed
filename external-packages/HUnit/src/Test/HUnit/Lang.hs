@@ -29,7 +29,6 @@ import           Control.DeepSeq
 import           Control.Exception as E
 import           Control.Monad
 import           Data.List
-import           Data.Typeable
 import           Data.CallStack
 
 -- | When an assertion is evaluated, it will output a message if and only if the
@@ -39,12 +38,12 @@ import           Data.CallStack
 type Assertion = IO ()
 
 data HUnitFailure = HUnitFailure (Maybe SrcLoc) FailureReason
-    deriving (Eq, Show, Typeable)
+    deriving (Eq, Show)
 
 instance Exception HUnitFailure
 
 data FailureReason = Reason String | ExpectedButGot (Maybe String) String String
-    deriving (Eq, Show, Typeable)
+    deriving (Eq, Show)
 
 location :: HasCallStack_ Maybe SrcLoc
 location = case reverse callStack of

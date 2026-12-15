@@ -8,16 +8,16 @@ import Data.String (String)
 import Text.Show (Show)
 import Prelude (Double, undefined)
 
-import Data.Generics (Data, Typeable)
+import Data.Generics (Data)
 
 -- The organisational structure of a company
 
-data Company  = C [Dept]               deriving (Eq, Show, Typeable, Data)
-data Dept     = D Name Manager [Unit]  deriving (Eq, Show, Typeable, Data)
-data Unit     = PU Employee | DU Dept  deriving (Eq, Show, Typeable, Data)
-data Employee = E Person Salary        deriving (Eq, Show, Typeable, Data)
-data Person   = P Name Address         deriving (Eq, Show, Typeable, Data)
-data Salary   = S Double               deriving (Eq, Show, Typeable, Data)
+data Company  = C [Dept]               deriving (Eq, Show, Data)
+data Dept     = D Name Manager [Unit]  deriving (Eq, Show, Data)
+data Unit     = PU Employee | DU Dept  deriving (Eq, Show, Data)
+data Employee = E Person Salary        deriving (Eq, Show, Data)
+data Person   = P Name Address         deriving (Eq, Show, Data)
+data Salary   = S Double               deriving (Eq, Show, Data)
 type Manager  = Employee
 type Name     = String
 type Address  = String

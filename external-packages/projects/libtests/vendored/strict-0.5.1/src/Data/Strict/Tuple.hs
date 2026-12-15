@@ -47,7 +47,7 @@ import           Data.Bifunctor.Assoc (Assoc (..))
 import           Data.Bifunctor.Swap  (Swap (..))
 import           Data.Binary          (Binary (..))
 import           Data.Bitraversable   (Bitraversable (..))
-import           Data.Data            (Data (..), Typeable)
+import           Data.Data            (Data (..))
 import           Data.Hashable        (Hashable(..))
 import           Data.Hashable.Lifted (Hashable1 (..), Hashable2 (..))
 import           Data.Ix              (Ix (..))
@@ -65,7 +65,7 @@ infix 2 :!:
 
 -- | The type of strict pairs.
 data Pair a b = !a :!: !b
-  deriving (Eq, Ord, Read, Show, Typeable, Data, Generic, Bounded, Ix, Generic1)
+  deriving (Eq, Ord, Read, Show, Data, Generic, Bounded, Ix, Generic1)
 
 -- This gives a nicer syntax for the type but only works in GHC for now.
 type (:!:) = Pair

@@ -45,7 +45,7 @@ data Torrent
                 , tCreatedBy    :: Maybe ByteString
                 , tInfo         :: TorrentInfo
                 }
-        deriving (Show, Read, Typeable, Data)
+        deriving (Show, Read, Data)
 
 data TorrentInfo
         = SingleFile
@@ -59,14 +59,14 @@ data TorrentInfo
                 , tPieceLength :: Integer
                 , tPieces      :: ByteString
                 }
-        deriving (Show, Read, Typeable, Data)
+        deriving (Show, Read, Data)
 
 data TorrentFile
         = TorrentFile
                 { fileLength :: Integer
                 , filePath   :: [ByteString]
                 }
-        deriving (Show, Read, Typeable, Data)
+        deriving (Show, Read, Data)
 
 instance Binary Torrent where
         put = put . serializeTorrent

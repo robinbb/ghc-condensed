@@ -104,7 +104,6 @@ import           Data.Maybe                      (fromMaybe)
 import           Data.Text                       (Text)
 import qualified Data.Text                       as T
 import qualified Data.Text.Encoding              as T
-import           Data.Typeable
 import           System.Directory
 import           System.Exit
 import           System.FilePath.Posix
@@ -122,7 +121,6 @@ import           Heist.Internal.Types.HeistState
 import           Heist.Interpreted.Internal
 
 data PandocMissingException = PandocMissingException
-   deriving (Typeable)
 
 instance Show PandocMissingException where
     show PandocMissingException =
@@ -132,7 +130,6 @@ instance Exception PandocMissingException
 
 
 data MarkdownException = MarkdownException ByteString
-   deriving (Typeable)
 
 instance Show MarkdownException where
     show (MarkdownException e) =
@@ -142,7 +139,6 @@ instance Exception MarkdownException
 
 
 data NoMarkdownFileException = NoMarkdownFileException
-    deriving (Typeable)
 
 instance Show NoMarkdownFileException where
     show NoMarkdownFileException =

@@ -100,19 +100,19 @@ data Style = Any
            | Literal
            | Folded
            | PlainNoTag
-    deriving (Show, Read, Eq, Enum, Bounded, Ord, Data, Typeable)
+    deriving (Show, Read, Eq, Enum, Bounded, Ord, Data)
 
 -- | Style for sequences - e.g. block or flow
 -- 
 -- @since 0.9.0
 data SequenceStyle = AnySequence | BlockSequence | FlowSequence
-    deriving (Show, Eq, Enum, Bounded, Ord, Data, Typeable)
+    deriving (Show, Eq, Enum, Bounded, Ord, Data)
 
 -- | Style for mappings - e.g. block or flow
 -- 
 -- @since 0.9.0
 data MappingStyle = AnyMapping | BlockMapping | FlowMapping
-    deriving (Show, Eq, Enum, Bounded, Ord, Data, Typeable)
+    deriving (Show, Eq, Enum, Bounded, Ord, Data)
 
 data Tag = StrTag
          | FloatTag
@@ -124,7 +124,7 @@ data Tag = StrTag
          | MapTag
          | UriTag String
          | NoTag
-    deriving (Show, Eq, Read, Data, Typeable)
+    deriving (Show, Eq, Read, Data)
 
 tagSuppressed :: Tag -> Bool
 tagSuppressed (NoTag) = True
@@ -564,7 +564,7 @@ toEventRaw opts e f = allocaBytes eventSize $ \er -> do
     tagsImplicit evt = toImplicitParam $ formatOptionsRenderTags opts evt
 
 newtype ToEventRawException = ToEventRawException CInt
-    deriving (Show, Typeable)
+    deriving (Show)
 instance Exception ToEventRawException
 
 -- | Create a conduit that yields events from a bytestring.
@@ -846,5 +846,5 @@ data YamlMark = YamlMark { yamlIndex :: Int, yamlLine :: Int, yamlColumn :: Int 
 data YamlException = YamlException String
                    -- | problem, context, index, position line, position column
                    | YamlParseException { yamlProblem :: String, yamlContext :: String, yamlProblemMark :: YamlMark }
-    deriving (Show, Typeable)
+    deriving (Show)
 instance Exception YamlException

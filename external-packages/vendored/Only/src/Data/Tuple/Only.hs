@@ -13,7 +13,6 @@ import Text.Show (Show)
 
 import           Control.DeepSeq (NFData (rnf))
 import           Data.Data       (Data)
-import           Data.Typeable   (Typeable)
 import           GHC.Generics    (Generic)
 
 -- | The 1-tuple type or single-value "collection".
@@ -33,7 +32,7 @@ import           GHC.Generics    (Generic)
 --forM_ xs $ \\('Only' id) -> {- ... -}@
 --
 newtype Only a = Only { fromOnly :: a }
-               deriving (Eq, Ord, Read, Show, Generic, Functor, Data, Typeable)
+               deriving (Eq, Ord, Read, Show, Generic, Functor, Data)
 
 instance NFData a => NFData (Only a) where
     rnf = rnf . fromOnly

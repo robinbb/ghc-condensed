@@ -18,9 +18,8 @@ import Data.Encoding.Exception
 import Data.Encoding.ByteSource
 import Data.Encoding.ByteSink
 import Data.Char (ord,chr)
-import Data.Typeable
 
-data ISO88591 = ISO88591 deriving (Show,Eq,Typeable)
+data ISO88591 = ISO88591 deriving (Show,Eq)
 
 instance Encoding ISO88591 where
     encodeChar _ c

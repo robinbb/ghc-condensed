@@ -67,9 +67,6 @@ import Control.Monad
 import Data.Bits
 import Data.Maybe
 
-#ifndef NO_TYPEABLE
-import Data.Typeable (Typeable)
-#endif
 
 --------------------------------------------------------------------------
 -- quickCheck
@@ -100,9 +97,6 @@ data Args
     --   turns shrinking off.
   }
  deriving ( Show, Read
-#ifndef NO_TYPEABLE
-  , Typeable
-#endif
   )
 
 -- | Result represents the test result

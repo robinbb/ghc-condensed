@@ -55,7 +55,6 @@ import System.Locale (TimeLocale (..))
 -------------------------------------------------------------------------------
 
 #if MIN_VERSION_time(1,9,0) && !MIN_VERSION_time(1,9,2)
-deriving instance Typeable CalendarDiffDays
 deriving instance Data CalendarDiffDays
 #endif
 
@@ -68,7 +67,7 @@ data CalendarDiffDays = CalendarDiffDays
     Data
 #if __GLASGOW_HASKELL__ >= 802
 #endif
-    ,Typeable
+    
 #if __GLASGOW_HASKELL__ >= 802
 #endif
     )

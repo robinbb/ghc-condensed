@@ -82,7 +82,6 @@ import Prelude
   ( Ord, Monad, Bool, Ordering(..), Int, Maybe
   , compare, return, otherwise, error, (+), (-), (*), (<), (>), (>=), (&&), (||), ($) )
 
-import Data.Typeable ( Typeable )
 
 #include "vector.h"
 
@@ -96,7 +95,6 @@ data MVector s a = MVector { _offset :: {-# UNPACK #-} !Int
                            , _array  :: {-# UNPACK #-} !(MutableArray s a)
                            -- ^ Underlying array
                            }
-        deriving ( Typeable )
 
 type IOVector = MVector RealWorld
 type STVector s = MVector s

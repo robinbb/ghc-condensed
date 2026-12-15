@@ -45,7 +45,7 @@ import Text.ParserCombinators.ReadPrec
 -- regardless of whether a leap-second intervened.
 newtype NominalDiffTime
     = MkNominalDiffTime Pico
-    deriving (Eq, Ord, Typeable, Data, TH.Lift)
+    deriving (Eq, Ord, Data, TH.Lift)
 
 -- | convert from DiffTime
 pattern Nominal :: DiffTime -> NominalDiffTime

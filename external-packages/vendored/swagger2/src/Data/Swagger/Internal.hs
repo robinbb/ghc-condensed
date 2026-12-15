@@ -127,7 +127,7 @@ data Swagger = Swagger
 
     -- | Additional external documentation.
   , _swaggerExternalDocs :: Maybe ExternalDocs
-  } deriving (Eq, Show, Generic, Data, Typeable)
+  } deriving (Eq, Show, Generic, Data)
 
 -- | The object provides metadata about the API.
 -- The metadata can be used by the clients if needed,
@@ -152,7 +152,7 @@ data Info = Info
     -- | Provides the version of the application API
     -- (not to be confused with the specification version).
   , _infoVersion :: Text
-  } deriving (Eq, Show, Generic, Data, Typeable)
+  } deriving (Eq, Show, Generic, Data)
 
 -- | Contact information for the exposed API.
 data Contact = Contact
@@ -164,7 +164,7 @@ data Contact = Contact
 
     -- | The email address of the contact person/organization.
   , _contactEmail :: Maybe Text
-  } deriving (Eq, Show, Generic, Data, Typeable)
+  } deriving (Eq, Show, Generic, Data)
 
 -- | License information for the exposed API.
 data License = License
@@ -173,7 +173,7 @@ data License = License
 
     -- | A URL to the license used for the API.
   , _licenseUrl :: Maybe URL
-  } deriving (Eq, Show, Generic, Data, Typeable)
+  } deriving (Eq, Show, Generic, Data)
 
 instance IsString License where
   fromString s = License (fromString s) Nothing
@@ -182,7 +182,7 @@ instance IsString License where
 data Host = Host
   { _hostName :: HostName         -- ^ Host name.
   , _hostPort :: Maybe PortNumber -- ^ Optional port.
-  } deriving (Eq, Show, Generic, Typeable)
+  } deriving (Eq, Show, Generic)
 
 instance IsString Host where
   fromString s = Host s Nothing
@@ -206,7 +206,7 @@ data Scheme
   | Https
   | Ws
   | Wss
-  deriving (Eq, Show, Generic, Data, Typeable)
+  deriving (Eq, Show, Generic, Data)
 
 -- | Describes the operations available on a single path.
 -- A @'PathItem'@ may be empty, due to ACL constraints.
@@ -239,7 +239,7 @@ data PathItem = PathItem
     -- The list MUST NOT include duplicated parameters.
     -- A unique parameter is defined by a combination of a name and location.
   , _pathItemParameters :: [Referenced Param]
-  } deriving (Eq, Show, Generic, Data, Typeable)
+  } deriving (Eq, Show, Generic, Data)
 
 -- | Describes a single API operation on a path.
 data Operation = Operation
@@ -303,10 +303,10 @@ data Operation = Operation
     -- | Extensions to the Swagger schema's operations. These automatically get
     -- the @x-@ prefix required by the swagger specification.
   , _operationExtensions :: InsOrdHashMap Text Value
-  } deriving (Eq, Show, Generic, Data, Typeable)
+  } deriving (Eq, Show, Generic, Data)
 
 newtype MimeList = MimeList { getMimeList :: [MediaType] }
-  deriving (Eq, Show, Semigroup, Monoid, Typeable)
+  deriving (Eq, Show, Semigroup, Monoid)
 
 mimeListConstr :: Constr
 mimeListConstr = mkConstr mimeListDataType "MimeList" ["getMimeList"] Prefix
@@ -340,12 +340,12 @@ data Param = Param
 
     -- | Parameter schema.
   , _paramSchema :: ParamAnySchema
-  } deriving (Eq, Show, Generic, Data, Typeable)
+  } deriving (Eq, Show, Generic, Data)
 
 data ParamAnySchema
   = ParamBody (Referenced Schema)
   | ParamOther ParamOtherSchema
-  deriving (Eq, Show, Generic, Data, Typeable)
+  deriving (Eq, Show, Generic, Data)
 
 data ParamOtherSchema = ParamOtherSchema
   { -- | The location of the parameter.
@@ -358,7 +358,7 @@ data ParamOtherSchema = ParamOtherSchema
   , _paramOtherSchemaAllowEmptyValue :: Maybe Bool
 
   , _paramOtherSchemaParamSchema :: ParamSchema 'SwaggerKindParamOtherSchema
-  } deriving (Eq, Show, Generic, Typeable, Data)
+  } deriving (Eq, Show, Generic, Data)
 
 -- | Items for @'SwaggerArray'@ schemas.
 --
@@ -374,7 +374,6 @@ data SwaggerItems (t :: SwaggerKind *) where
   SwaggerItemsPrimitive :: Maybe (CollectionFormat k) -> ParamSchema k-> SwaggerItems k
   SwaggerItemsObject    :: Referenced Schema   -> SwaggerItems 'SwaggerKindSchema
   SwaggerItemsArray     :: [Referenced Schema] -> SwaggerItems 'SwaggerKindSchema
-  deriving (Typeable)
 
 deriving instance Eq (SwaggerItems t)
 deriving instance Show (SwaggerItems t)
@@ -447,7 +446,6 @@ data SwaggerType (t :: SwaggerKind *) where
   SwaggerFile     :: SwaggerType 'SwaggerKindParamOtherSchema
   SwaggerNull     :: SwaggerType 'SwaggerKindSchema
   SwaggerObject   :: SwaggerType 'SwaggerKindSchema
-  deriving (Typeable)
 
 deriving instance Eq (SwaggerType t)
 deriving instance Show (SwaggerType t)
@@ -504,7 +502,7 @@ data ParamLocation
     -- Form parameters have a different format based on the content-type used
     -- (for further details, consult <http://www.w3.org/TR/html401/interact/forms.html#h-17.13.4>).
   | ParamFormData
-  deriving (Eq, Show, Generic, Data, Typeable)
+  deriving (Eq, Show, Generic, Data)
 
 type Format = Text
 
@@ -522,7 +520,6 @@ data CollectionFormat (t :: SwaggerKind *) where
   -- instead of multiple values for a single instance @foo=bar&foo=baz@.
   -- This is valid only for parameters in @'ParamQuery'@ or @'ParamFormData'@.
   CollectionMulti :: CollectionFormat 'SwaggerKindParamOtherSchema
-  deriving (Typeable)
 
 deriving instance Eq (CollectionFormat t)
 deriving instance Show (CollectionFormat t)
@@ -565,14 +562,14 @@ data Schema = Schema
   , _schemaMinProperties :: Maybe Integer
 
   , _schemaParamSchema :: ParamSchema 'SwaggerKindSchema
-  } deriving (Eq, Show, Generic, Data, Typeable)
+  } deriving (Eq, Show, Generic, Data)
 
 -- | A @'Schema'@ with an optional name.
 -- This name can be used in references.
 data NamedSchema = NamedSchema
   { _namedSchemaName :: Maybe Text
   , _namedSchemaSchema :: Schema
-  } deriving (Eq, Show, Generic, Data, Typeable)
+  } deriving (Eq, Show, Generic, Data)
 
 -- | Regex pattern for @string@ type.
 type Pattern = Text
@@ -600,7 +597,7 @@ data ParamSchema (t :: SwaggerKind *) = ParamSchema
   , _paramSchemaUniqueItems :: Maybe Bool
   , _paramSchemaEnum :: Maybe [Value]
   , _paramSchemaMultipleOf :: Maybe Scientific
-  } deriving (Eq, Show, Generic, Typeable)
+  } deriving (Eq, Show, Generic)
 
 deriving instance (Typeable k, Data (Maybe (SwaggerType k)), Data (SwaggerItems k)) => Data (ParamSchema k)
 
@@ -630,7 +627,7 @@ data Xml = Xml
     -- Default value is @False@.
     -- The definition takes effect only when defined alongside type being array (outside the items).
   , _xmlWrapped :: Maybe Bool
-  } deriving (Eq, Show, Generic, Data, Typeable)
+  } deriving (Eq, Show, Generic, Data)
 
 -- | A container for the expected responses of an operation.
 -- The container maps a HTTP response code to the expected response.
@@ -645,7 +642,7 @@ data Responses = Responses
     -- | Any HTTP status code can be used as the property name (one property per HTTP status code).
     -- Describes the expected response for those HTTP status codes.
   , _responsesResponses :: InsOrdHashMap HttpStatusCode (Referenced Response)
-  } deriving (Eq, Show, Generic, Data, Typeable)
+  } deriving (Eq, Show, Generic, Data)
 
 type HttpStatusCode = Int
 
@@ -667,7 +664,7 @@ data Response = Response
 
     -- | An example of the response message.
   , _responseExamples :: Maybe Example
-  } deriving (Eq, Show, Generic, Data, Typeable)
+  } deriving (Eq, Show, Generic, Data)
 
 instance IsString Response where
   fromString s = Response (fromString s) Nothing mempty Nothing
@@ -679,10 +676,10 @@ data Header = Header
     _headerDescription :: Maybe Text
 
   , _headerParamSchema :: ParamSchema ('SwaggerKindNormal Header)
-  } deriving (Eq, Show, Generic, Data, Typeable)
+  } deriving (Eq, Show, Generic, Data)
 
 data Example = Example { getExample :: Map MediaType Value }
-  deriving (Eq, Show, Generic, Typeable)
+  deriving (Eq, Show, Generic)
 
 exampleConstr :: Constr
 exampleConstr = mkConstr exampleDataType "Example" ["getExample"] Prefix
@@ -701,7 +698,7 @@ instance Data Example where
 data ApiKeyLocation
   = ApiKeyQuery
   | ApiKeyHeader
-  deriving (Eq, Show, Generic, Data, Typeable)
+  deriving (Eq, Show, Generic, Data)
 
 data ApiKeyParams = ApiKeyParams
   { -- | The name of the header or query parameter to be used.
@@ -709,7 +706,7 @@ data ApiKeyParams = ApiKeyParams
 
     -- | The location of the API key.
   , _apiKeyIn :: ApiKeyLocation
-  } deriving (Eq, Show, Generic, Data, Typeable)
+  } deriving (Eq, Show, Generic, Data)
 
 -- | The authorization URL to be used for OAuth2 flow. This SHOULD be in the form of a URL.
 type AuthorizationURL = Text
@@ -722,7 +719,7 @@ data OAuth2Flow
   | OAuth2Password TokenURL
   | OAuth2Application TokenURL
   | OAuth2AccessCode AuthorizationURL TokenURL
-  deriving (Eq, Show, Generic, Data, Typeable)
+  deriving (Eq, Show, Generic, Data)
 
 data OAuth2Params = OAuth2Params
   { -- | The flow used by the OAuth2 security scheme.
@@ -730,13 +727,13 @@ data OAuth2Params = OAuth2Params
 
     -- | The available scopes for the OAuth2 security scheme.
   , _oauth2Scopes :: InsOrdHashMap Text Text
-  } deriving (Eq, Show, Generic, Data, Typeable)
+  } deriving (Eq, Show, Generic, Data)
 
 data SecuritySchemeType
   = SecuritySchemeBasic
   | SecuritySchemeApiKey ApiKeyParams
   | SecuritySchemeOAuth2 OAuth2Params
-  deriving (Eq, Show, Generic, Data, Typeable)
+  deriving (Eq, Show, Generic, Data)
 
 data SecurityScheme = SecurityScheme
   { -- | The type of the security scheme.
@@ -744,7 +741,7 @@ data SecurityScheme = SecurityScheme
 
     -- | A short description for security scheme.
   , _securitySchemeDescription :: Maybe Text
-  } deriving (Eq, Show, Generic, Data, Typeable)
+  } deriving (Eq, Show, Generic, Data)
 
 
 -- | merge scopes of two OAuth2 security schemes when their flows are identical.
@@ -760,14 +757,14 @@ mergeSecurityScheme s1 _ = s1
 
 newtype SecurityDefinitions
   = SecurityDefinitions (Definitions SecurityScheme)
-  deriving (Eq, Show, Generic, Data, Typeable)
+  deriving (Eq, Show, Generic, Data)
 
 -- | Lists the required security schemes to execute this operation.
 -- The object can have multiple security schemes declared in it which are all required
 -- (that is, there is a logical AND between the schemes).
 newtype SecurityRequirement = SecurityRequirement
   { getSecurityRequirement :: InsOrdHashMap Text [Text]
-  } deriving (Eq, Read, Show, Semigroup, Monoid, ToJSON, FromJSON, Data, Typeable)
+  } deriving (Eq, Read, Show, Semigroup, Monoid, ToJSON, FromJSON, Data)
 
 -- | Tag name.
 type TagName = Text
@@ -784,7 +781,7 @@ data Tag = Tag
 
     -- | Additional external documentation for this tag.
   , _tagExternalDocs :: Maybe ExternalDocs
-  } deriving (Eq, Ord, Show, Generic, Data, Typeable)
+  } deriving (Eq, Ord, Show, Generic, Data)
 
 instance Hashable Tag
 
@@ -799,29 +796,29 @@ data ExternalDocs = ExternalDocs
 
     -- | The URL for the target documentation.
   , _externalDocsUrl :: URL
-  } deriving (Eq, Ord, Show, Generic, Data, Typeable)
+  } deriving (Eq, Ord, Show, Generic, Data)
 
 instance Hashable ExternalDocs
 
 -- | A simple object to allow referencing other definitions in the specification.
 -- It can be used to reference parameters and responses that are defined at the top level for reuse.
 newtype Reference = Reference { getReference :: Text }
-  deriving (Eq, Show, Data, Typeable)
+  deriving (Eq, Show, Data)
 
 data Referenced a
   = Ref Reference
   | Inline a
-  deriving (Eq, Show, Functor, Data, Typeable)
+  deriving (Eq, Show, Functor, Data)
 
 instance IsString a => IsString (Referenced a) where
   fromString = Inline . fromString
 
-newtype URL = URL { getUrl :: Text } deriving (Eq, Ord, Show, Hashable, ToJSON, FromJSON, Data, Typeable)
+newtype URL = URL { getUrl :: Text } deriving (Eq, Ord, Show, Hashable, ToJSON, FromJSON, Data)
 
 data AdditionalProperties
   = AdditionalPropertiesAllowed Bool
   | AdditionalPropertiesSchema (Referenced Schema)
-  deriving (Eq, Show, Data, Typeable)
+  deriving (Eq, Show, Data)
 
 -------------------------------------------------------------------------------
 -- Generic instances

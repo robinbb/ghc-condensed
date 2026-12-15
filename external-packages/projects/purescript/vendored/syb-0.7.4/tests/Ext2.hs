@@ -20,7 +20,7 @@ import Data.Generics
 
 
 -- A type of lists
-data List a = Nil | Cons a (List a) deriving (Data, Typeable, Show, Eq)
+data List a = Nil | Cons a (List a) deriving (Data, Show, Eq)
 
 -- Example lists
 l1, l2 :: List Int
@@ -28,7 +28,7 @@ l1 = Cons 1 (Cons 2 Nil)
 l2 = Cons 0 l1
 
 -- A type of pairs
-data Pair a b = Pair1 a b | Pair2 a b deriving (Data, Typeable, Show, Eq)
+data Pair a b = Pair1 a b | Pair2 a b deriving (Data, Show, Eq)
 
 -- Example pairs
 p1, p2 :: Pair Int Char

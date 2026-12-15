@@ -54,7 +54,7 @@ import Control.Applicative
 import Control.Monad       (liftM)
 import Data.Aeson          (FromJSON(..), ToJSON, Value(..), (.:))
 import Data.Binary         (Binary(..))
-import Data.Data           (Data, Typeable)
+import Data.Data           (Data)
 import GHC.Generics        (Generic)
 import Numeric.MathFunctions.Constants (m_neg_inf)
 import Numeric.SpecFunctions           (log1p,expm1)
@@ -70,7 +70,7 @@ import Statistics.Internal
 -- | Distribution over [1..]
 newtype GeometricDistribution = GD {
       gdSuccess :: Double
-    } deriving (Eq, Typeable, Data, Generic)
+    } deriving (Eq, Data, Generic)
 
 instance Show GeometricDistribution where
   showsPrec i (GD x) = defaultShow1 "geometric" x i
@@ -172,7 +172,7 @@ errMsg x = "Statistics.Distribution.Geometric.geometric: probability must be in 
 -- | Distribution over [0..]
 newtype GeometricDistribution0 = GD0 {
       gdSuccess0 :: Double
-    } deriving (Eq, Typeable, Data, Generic)
+    } deriving (Eq, Data, Generic)
 
 instance Show GeometricDistribution0 where
   showsPrec i (GD0 x) = defaultShow1 "geometric0" x i

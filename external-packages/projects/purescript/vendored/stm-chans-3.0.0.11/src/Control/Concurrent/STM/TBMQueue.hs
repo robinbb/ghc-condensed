@@ -52,9 +52,6 @@ module Control.Concurrent.STM.TBMQueue
     ) where
 
 import Prelude             hiding (reads)
-#if __GLASGOW_HASKELL__ < 912
-import Data.Typeable       (Typeable)
-#endif
 #if __GLASGOW_HASKELL__ < 710
 import Control.Applicative ((<$>))
 #endif
@@ -70,9 +67,6 @@ data TBMQueue a = TBMQueue
     {-# UNPACK #-} !(TVar Int)
     {-# UNPACK #-} !(TVar Int)
     {-# UNPACK #-} !(TQueue a)
-#if __GLASGOW_HASKELL__ < 912
-    deriving (Typeable)
-#endif
 -- The components are:
 -- * Whether the queue has been closed.
 -- * How many free slots we /know/ we have available.

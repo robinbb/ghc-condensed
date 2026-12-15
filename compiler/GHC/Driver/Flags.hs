@@ -891,7 +891,6 @@ data WarningFlag =
    | Opt_WarnPartialTypeSignatures
    | Opt_WarnMissingExportedSignatures
    | Opt_WarnUntickedPromotedConstructors
-   | Opt_WarnDerivingTypeable
    | Opt_WarnDeferredTypeErrors
    | Opt_WarnDeferredOutOfScopeVariables
    | Opt_WarnNonCanonicalMonadInstances              -- ^ @since 8.0
@@ -956,7 +955,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnDeferredOutOfScopeVariables             -> "deferred-out-of-scope-variables" :| []
   Opt_WarnDeprecatedFlags                         -> "deprecated-flags" :| []
   Opt_WarnDerivingDefaults                        -> "deriving-defaults" :| []
-  Opt_WarnDerivingTypeable                        -> "deriving-typeable" :| []
   Opt_WarnDodgyForeignImports                     -> "dodgy-foreign-imports" :| []
   Opt_WarnRedundantConstraints                    -> "redundant-constraints" :| []
   Opt_WarnInlineRuleShadowing                     -> "inline-rule-shadowing" :| []
@@ -1173,8 +1171,7 @@ minusWallOpts
         Opt_WarnMissingSignatures,
         Opt_WarnOrphans,
         Opt_WarnMissingPatternSynonymSignatures,
-        Opt_WarnIncompleteExportWarnings,
-        Opt_WarnDerivingTypeable
+        Opt_WarnIncompleteExportWarnings
       ]
 
 -- | Things you get with @-Weverything@, i.e. *all* known warnings flags.

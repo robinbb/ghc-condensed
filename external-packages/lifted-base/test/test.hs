@@ -12,7 +12,6 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 #endif
 import Data.IORef
 import Data.Maybe
-import Data.Typeable (Typeable)
 
 -- from transformers-base:
 import Control.Monad.Base (liftBase)
@@ -82,7 +81,7 @@ ignore x =
     go _ = return ()
 
 data Exc = Exc
-    deriving (Show, Typeable)
+    deriving (Show)
 instance Exception Exc
 
 one :: Int

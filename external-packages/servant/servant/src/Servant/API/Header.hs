@@ -5,8 +5,6 @@ module Servant.API.Header (
 
 import           Data.Kind
                  (Type)
-import           Data.Typeable
-                 (Typeable)
 import           GHC.TypeLits
                  (Symbol)
 import           Servant.API.Modifiers
@@ -23,7 +21,6 @@ import           Servant.API.Modifiers
 type Header = Header' '[Optional, Strict]
 
 data Header' (mods :: [Type]) (sym :: Symbol) (a :: Type)
-    deriving Typeable
 
 -- $setup
 -- >>> import Servant.API

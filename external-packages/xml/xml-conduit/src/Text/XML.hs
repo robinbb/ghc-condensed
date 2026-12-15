@@ -83,7 +83,6 @@ import           Data.Set                     (Set)
 import qualified Data.Set                     as Set
 import           Data.Text                    (Text)
 import qualified Data.Text                    as T
-import           Data.Typeable                (Typeable)
 import           Data.XML.Types               (Doctype (..), ExternalID (..),
                                                Instruction (..),
                                                Miscellaneous (..), Name (..),
@@ -115,7 +114,7 @@ data Document = Document
     , documentRoot     :: Element
     , documentEpilogue :: [Miscellaneous]
     }
-  deriving (Show, Eq, Typeable, Data)
+  deriving (Show, Eq, Data)
 
 #if MIN_VERSION_containers(0, 4, 2)
 instance NFData Document where
@@ -127,7 +126,7 @@ data Node
     | NodeInstruction Instruction
     | NodeContent Text
     | NodeComment Text
-  deriving (Show, Eq, Ord, Typeable, Data)
+  deriving (Show, Eq, Ord, Data)
 
 #if MIN_VERSION_containers(0, 4, 2)
 instance NFData Node where
@@ -142,7 +141,7 @@ data Element = Element
     , elementAttributes :: Map.Map Name Text
     , elementNodes      :: [Node]
     }
-  deriving (Show, Eq, Ord, Typeable, Data)
+  deriving (Show, Eq, Ord, Data)
 
 #if MIN_VERSION_containers(0, 4, 2)
 instance NFData Element where
@@ -220,7 +219,6 @@ readFile ps fp = handle
     (runConduitRes $ CB.sourceFile fp .| sinkDoc ps)
 
 data XMLException = InvalidXMLFile FilePath SomeException
-    deriving Typeable
 
 instance Show XMLException where
     show (InvalidXMLFile fp e) = concat
@@ -265,7 +263,7 @@ fromEvents = do
     either (lift . throwM . UnresolvedEntityException) return $ fromXMLDocument d
 
 data UnresolvedEntityException = UnresolvedEntityException (Set Text)
-    deriving (Show, Typeable)
+    deriving (Show)
 instance Exception UnresolvedEntityException
 
 renderBytes :: PrimMonad m => D.RenderSettings -> Document -> ConduitT i ByteString m ()

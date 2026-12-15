@@ -325,7 +325,6 @@ import Data.Time.Clock.POSIX (POSIXTime, posixSecondsToUTCTime)
 import Data.Traversable
 import qualified Data.Text    as Text
 import qualified Data.Text.IO as Text
-import Data.Typeable (Typeable)
 import GHC.IO.Exception (IOErrorType(UnsupportedOperation))
 import Network.HostName (getHostName)
 import System.Clock (Clock(..), TimeSpec(..), getTime)
@@ -417,7 +416,7 @@ data ProcFailed = ProcFailed
     { procCommand   :: Text
     , procArguments :: [Text]
     , procExitCode  :: ExitCode
-    } deriving (Show, Typeable)
+    } deriving (Show)
 
 instance Exception ProcFailed
 
@@ -442,7 +441,7 @@ procs cmd args s = do
 data ShellFailed = ShellFailed
     { shellCommandLine :: Text
     , shellExitCode    :: ExitCode
-    } deriving (Show, Typeable)
+    } deriving (Show)
 
 instance Exception ShellFailed
 

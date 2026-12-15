@@ -41,7 +41,6 @@ import Control.Monad
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative ((<$>))
 #endif
-import Data.Typeable
 
 #if MIN_VERSION_base(4,5,0)
 import Foreign.C.Types (CInt(..))
@@ -60,11 +59,9 @@ import System.IO.Unsafe (unsafePerformIO)
 
 -- |@'RSAPubKey'@ is an opaque object that represents RSA public key.
 newtype RSAPubKey  = RSAPubKey (ForeignPtr RSA)
-    deriving Typeable
 
 -- |@'RSAKeyPair'@ is an opaque object that represents RSA keypair.
 newtype RSAKeyPair = RSAKeyPair (ForeignPtr RSA)
-    deriving Typeable
 
 -- RSAPubKey and RSAKeyPair are in fact the same type at the OpenSSL
 -- level, but we want to treat them differently for type-safety.

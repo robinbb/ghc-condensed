@@ -84,7 +84,6 @@ import Data.GADT.Show    (GShow (..))
 import Data.OrdP         (OrdP (..))
 import Data.Proxy        (Proxy (..))
 import Data.Type.Dec     (Dec (..))
-import Data.Typeable     (Typeable)
 import Numeric.Natural   (Natural)
 
 import qualified GHC.TypeLits as GHC
@@ -111,7 +110,6 @@ import TrustworthyCompat
 data SNat (n :: Nat) where
     SZ :: SNat 'Z
     SS :: SNatI n => SNat ('S n)
-  deriving (Typeable)
 
 deriving instance Show (SNat p)
 

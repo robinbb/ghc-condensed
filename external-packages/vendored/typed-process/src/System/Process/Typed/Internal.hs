@@ -29,7 +29,6 @@ import qualified Control.Exception as E
 import Control.Exception hiding (bracket, finally, handle)
 import Control.Monad (void)
 import qualified System.Process as P
-import Data.Typeable (Typeable)
 import System.IO (Handle, hClose, IOMode(ReadWriteMode), withBinaryFile)
 import Control.Concurrent.Async (async)
 import Control.Concurrent.STM (newEmptyTMVarIO, atomically, putTMVar, readTMVar, STM, tryPutTMVar, throwSTM)
@@ -622,7 +621,6 @@ data ExitCodeException = ExitCodeException
     , eceStdout :: L.ByteString
     , eceStderr :: L.ByteString
     }
-    deriving Typeable
 instance Exception ExitCodeException
 instance Show ExitCodeException where
     show ece = concat
@@ -649,7 +647,7 @@ instance Show ExitCodeException where
 --
 -- @since 0.1.0.0
 data ByteStringOutputException = ByteStringOutputException SomeException (ProcessConfig () () ())
-    deriving (Show, Typeable)
+    deriving (Show)
 instance Exception ByteStringOutputException
 
 bracket :: MonadUnliftIO m => IO a -> (a -> IO b) -> (a -> m c) -> m c

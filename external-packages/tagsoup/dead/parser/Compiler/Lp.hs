@@ -17,31 +17,31 @@ type RuleArg = String
 type Program = [Rule]
 
 data Rule = Rule {ruleName :: RuleName, ruleArgs :: [RuleArg], ruleBody :: Choice}
-            deriving (Eq,Ord,Typeable,Data)
+            deriving (Eq,Ord,Data)
 
 data Choice = Choice [(Bind Pat,Seq)]
             | NoChoice Seq
-              deriving (Eq,Ord,Typeable,Data)
+              deriving (Eq,Ord,Data)
 
 type Action = String
 
 data Seq = Seq [Bind Exp] Action
-           deriving (Eq,Ord,Typeable,Data)
+           deriving (Eq,Ord,Data)
 
 data Exp = Prim {expName :: String  , expArgs :: [Exp]}
          | Call {expName :: RuleName, expArgs :: [Exp]}
          | Lit  String
          | Var  RuleArg
-           deriving (Eq,Ord,Typeable,Data)
+           deriving (Eq,Ord,Data)
 
 data Pat = PVar RuleArg
          | PLit {fromPLit :: String}
          | PPrim String
          | PWildcard
-           deriving (Eq,Ord,Typeable,Data)
+           deriving (Eq,Ord,Data)
 
 data Bind a = Bind {bindVar :: Maybe String, bindBody :: a}
-              deriving (Eq,Ord,Typeable,Data)
+              deriving (Eq,Ord,Data)
 
 
 asLit (Lit x) = Just x

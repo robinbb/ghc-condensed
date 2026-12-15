@@ -49,7 +49,7 @@ import Prelude (Double, Floating(exp, log), Fractional((/)),
 import Control.Applicative
 import Data.Aeson           (FromJSON(..), ToJSON, Value(..), (.:))
 import Data.Binary          (Binary(..))
-import Data.Data            (Data, Typeable)
+import Data.Data            (Data)
 import GHC.Generics         (Generic)
 import Numeric.MathFunctions.Constants (m_epsilon,m_neg_inf)
 import Numeric.SpecFunctions (choose,logChoose)
@@ -62,7 +62,7 @@ data HypergeometricDistribution = HD {
       hdM :: {-# UNPACK #-} !Int
     , hdL :: {-# UNPACK #-} !Int
     , hdK :: {-# UNPACK #-} !Int
-    } deriving (Eq, Typeable, Data, Generic)
+    } deriving (Eq, Data, Generic)
 
 instance Show HypergeometricDistribution where
   showsPrec i (HD m l k) = defaultShow3 "hypergeometric" m l k i

@@ -27,7 +27,6 @@ toYearQuarter (YearQuarter y m) = (y, m)
 #else
 
 import Data.Data                       (Data)
-import Data.Typeable                   (Typeable)
 import Text.Read                       (Read (..))
 import Data.Fixed                      (mod', divMod')
 import Text.ParserCombinators.ReadPrec (lift)
@@ -45,7 +44,7 @@ import Data.Time.Calendar.DayPeriod
 import Data.Time.Calendar.Month.Compat
 
 -- | Quarters of each year. Each quarter corresponds to three months.
-data QuarterOfYear = Q1 | Q2 | Q3 | Q4 deriving (Eq, Ord, Data, Typeable, Read, Show, Ix, TH.Lift, Generic)
+data QuarterOfYear = Q1 | Q2 | Q3 | Q4 deriving (Eq, Ord, Data, Read, Show, Ix, TH.Lift, Generic)
 
 instance NFData QuarterOfYear where
     rnf Q1 = ()
@@ -75,7 +74,7 @@ instance Bounded QuarterOfYear where
 
 -- | An absolute count of year quarters.
 -- Number is equal to @(year * 6) + (quarterOfYear - 1)@.
-newtype Quarter = MkQuarter Integer deriving (Eq, Ord, Data, Typeable, TH.Lift, Generic)
+newtype Quarter = MkQuarter Integer deriving (Eq, Ord, Data, TH.Lift, Generic)
 
 instance NFData Quarter where
     rnf (MkQuarter m) = rnf m

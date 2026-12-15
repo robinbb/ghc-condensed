@@ -53,7 +53,6 @@ import qualified Data.ByteString.Lazy          as BL
 import qualified Data.Map                      as Map
 import qualified Data.Time                     as Time
 import qualified Data.Text                     as T (pack)
-import           Data.Typeable                 (Typeable)
 import           Hakyll.Core.Compiler
 import           Hakyll.Core.Compiler.Internal
 import           Hakyll.Core.Identifier
@@ -74,7 +73,7 @@ import           System.FilePath               (addExtension, takeExtension)
 
 --------------------------------------------------------------------------------
 newtype CSL = CSL {unCSL :: B.ByteString}
-    deriving (Binary, Show, Typeable)
+    deriving (Binary, Show)
 
 
 
@@ -91,7 +90,7 @@ cslCompiler = fmap (CSL . BL.toStrict) <$> getResourceLBS
 
 --------------------------------------------------------------------------------
 newtype Biblio = Biblio {unBiblio :: B.ByteString}
-    deriving (Binary, Show, Typeable)
+    deriving (Binary, Show)
 
 
 --------------------------------------------------------------------------------

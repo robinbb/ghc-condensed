@@ -478,8 +478,9 @@ The class ``Typeable`` is very special:
    ensures that the programmer cannot subvert the type system by writing
    bogus instances.
 
--  Derived instances of ``Typeable`` may be declared, but they are ignored,
-   and they may be reported as an error in a later version of the compiler.
+-  A derived instance of ``Typeable``, in a deriving clause or a standalone
+   declaration, is an error in this compiler (see :ref:`useless-typeable`):
+   every type has its instance already.
 
 -  The rules for solving ``Typeable`` constraints are as follows:
 

@@ -4,8 +4,6 @@ module Servant.API.Fragment (Fragment) where
 
 import           Data.Kind
                  (Type)
-import           Data.Typeable
-                 (Typeable)
 
 -- | Document the URI fragment in API. Useful in combination with 'Link'.
 --
@@ -14,7 +12,6 @@ import           Data.Typeable
 -- >>> -- /post#TRACKING
 -- >>> type MyApi = "post" :> Fragment Text :> Get '[JSON] Tracking
 data Fragment (a :: Type)
-    deriving Typeable
 
 -- $setup
 -- >>> import Servant.API

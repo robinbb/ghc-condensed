@@ -99,7 +99,6 @@ import qualified Basement.Compat.ExtList as List
 data Array a = Array {-# UNPACK #-} !(Offset a)
                      {-# UNPACK #-} !(CountOf a)
                                     (Array# a)
-    deriving (Typeable)
 
 instance Data ty => Data (Array ty) where
     dataTypeOf _ = arrayType
@@ -121,7 +120,6 @@ instance NormalForm a => NormalForm (Array a) where
 data MArray a st = MArray {-# UNPACK #-} !(Offset a)
                           {-# UNPACK #-} !(CountOf a)
                                          (MutableArray# st a)
-    deriving (Typeable)
 
 instance Functor Array where
     fmap = map

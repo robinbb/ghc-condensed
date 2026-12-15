@@ -2317,7 +2317,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnDeferredOutOfScopeVariables -> warnSpec x
   Opt_WarnDeprecatedFlags -> warnSpec x
   Opt_WarnDerivingDefaults -> warnSpec x
-  Opt_WarnDerivingTypeable -> warnSpec x
   Opt_WarnDodgyForeignImports -> warnSpec x
   Opt_WarnRedundantConstraints -> warnSpec x
   Opt_WarnInconsistentFlags -> warnSpec x

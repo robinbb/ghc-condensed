@@ -29,10 +29,9 @@ import qualified Basement.UArray as A (all, unsafeRecast)
 
 -- | Opaque packed array of characters in the ASCII encoding
 newtype AsciiString = AsciiString { toBytes :: UArray Char7 }
-    deriving (Typeable, Semigroup, Monoid, Eq, Ord)
+    deriving (Semigroup, Monoid, Eq, Ord)
 
 newtype MutableAsciiString st = MutableAsciiString (MUArray Char7 st)
-    deriving (Typeable)
 
 instance Show AsciiString where
     show = fmap Char7.toChar . toList

@@ -14,7 +14,6 @@ import           Aws.Iam.Core
 import           Aws.Iam.Internal
 import           Control.Applicative
 import           Data.Text           (Text)
-import           Data.Typeable
 import           Prelude
 import           Text.XML.Cursor     (laxElement, ($//), (&|))
 
@@ -33,7 +32,7 @@ data ListUsers
       -- ^ Used for paginating requests. Specifies the maximum number of items
       -- to return in the response. Defaults to 100.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance SignQuery ListUsers where
     type ServiceConfiguration ListUsers = IamConfiguration
@@ -53,7 +52,7 @@ data ListUsersResponse
       -- must be passed with the next request to continue listing from the
       -- last position.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer ListUsers ListUsersResponse where
     type ResponseMetadata ListUsersResponse = IamMetadata

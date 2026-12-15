@@ -41,7 +41,6 @@ import           System.FilePath     (normalise)
 
 --------------------------------------------------------------------------------
 import           Data.Binary         (Binary (..))
-import           Data.Typeable       (Typeable)
 import           GHC.Exts            (IsString, fromString)
 
 
@@ -113,7 +112,7 @@ Use 'setVersion' to set (or replace) the version of an identifier like @fromFile
 data Identifier = Identifier
     { identifierVersion :: Maybe String
     , identifierPath    :: String
-    } deriving (Eq, Ord, Typeable)
+    } deriving (Eq, Ord)
 
 
 --------------------------------------------------------------------------------

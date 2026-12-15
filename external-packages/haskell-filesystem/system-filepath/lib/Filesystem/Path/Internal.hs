@@ -21,7 +21,6 @@ import           Data.List (intersperse)
 import           Data.Ord (comparing)
 import qualified Data.Text as T
 import qualified Data.Text.Encoding as TE
-import           Data.Typeable (Typeable)
 import qualified Data.List.NonEmpty as NE
 
 -------------------------------------------------------------------------------
@@ -39,7 +38,7 @@ data Root
   | RootWindowsCurrentVolume
   | RootWindowsUnc String String Bool
   | RootWindowsDoubleQMark
-  deriving (Eq, Ord, Data, Typeable, Show)
+  deriving (Eq, Ord, Data, Show)
 
 data FilePath = FilePath
   { pathRoot :: Maybe Root
@@ -47,7 +46,7 @@ data FilePath = FilePath
   , pathBasename :: Maybe Basename
   , pathExtensions :: [Extension]
   }
-  deriving (Data, Typeable)
+  deriving (Data)
 
 instance Eq FilePath where
   x == y = compare x y == EQ

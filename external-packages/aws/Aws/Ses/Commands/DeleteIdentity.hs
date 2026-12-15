@@ -13,13 +13,12 @@ import Text.Show (Show)
 
 import Data.Text (Text)
 import Data.Text.Encoding as T (encodeUtf8)
-import Data.Typeable
 import Aws.Core
 import Aws.Ses.Core
 
 -- | Delete an email address or domain
 data DeleteIdentity  = DeleteIdentity Text
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 -- | ServiceConfiguration: 'SesConfiguration'
 instance SignQuery DeleteIdentity where
@@ -32,7 +31,7 @@ instance SignQuery DeleteIdentity where
 -- | The response sent back by Amazon SES after a
 -- 'DeleteIdentity' command.
 data DeleteIdentityResponse = DeleteIdentityResponse
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 
 instance ResponseConsumer DeleteIdentity DeleteIdentityResponse where

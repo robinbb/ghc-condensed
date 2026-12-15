@@ -54,7 +54,6 @@ import Control.Monad
 import Data.List
 #endif
 import Data.Time.Clock
-import Data.Typeable
 import Foreign
 import Foreign.C
 import OpenSSL.ASN1
@@ -82,7 +81,7 @@ data RevokedCertificate
         revSerialNumber   :: Integer
       , revRevocationDate :: UTCTime
       }
-    deriving (Show, Eq, Typeable)
+    deriving (Show, Eq)
 
 
 foreign import capi unsafe "openssl/x509.h X509_CRL_new"

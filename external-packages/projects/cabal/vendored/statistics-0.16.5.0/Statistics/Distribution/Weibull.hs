@@ -42,7 +42,7 @@ import Prelude (Double, Floating(exp, log, sqrt, (**)), Fractional((/)),
 import Control.Applicative
 import Data.Aeson            (FromJSON(..), ToJSON, Value(..), (.:))
 import Data.Binary           (Binary(..))
-import Data.Data             (Data, Typeable)
+import Data.Data             (Data)
 import GHC.Generics          (Generic)
 import Numeric.MathFunctions.Constants (m_eulerMascheroni)
 import Numeric.SpecFunctions (expm1, log1p, logGamma)
@@ -57,7 +57,7 @@ import Statistics.Internal
 data WeibullDistribution = WD {
       wdShape  :: {-# UNPACK #-} !Double
     , wdLambda :: {-# UNPACK #-} !Double
-    } deriving (Eq, Typeable, Data, Generic)
+    } deriving (Eq, Data, Generic)
 
 instance Show WeibullDistribution where
   showsPrec i (WD k l) = defaultShow2 "weibullDistr" k l i

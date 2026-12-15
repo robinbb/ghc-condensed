@@ -103,10 +103,8 @@ instance (PrimMonad prim, PrimType ty) => Alg.RandomAccess (Ptr ty) prim ty wher
 data UArray ty = UArray {-# UNPACK #-} !(Offset ty)
                         {-# UNPACK #-} !(CountOf ty)
                                        !(UArrayBackend ty)
-    deriving (Typeable)
 
 data UArrayBackend ty = UArrayBA !(Block ty) | UArrayAddr !(FinalPtr ty)
-    deriving (Typeable)
 
 instance Data ty => Data (UArray ty) where
     dataTypeOf _ = arrayType

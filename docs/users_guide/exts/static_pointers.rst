@@ -132,9 +132,7 @@ above limitations induce no loss of generality: ::
     g1 = static (\Dict -> show)
 
     data Rank2Wrapper f = R2W (forall s. f s)
-      deriving Typeable
     newtype Flip f a s = Flip { unFlip :: f s a }
-      deriving Typeable
 
     g2 :: Typeable a => StaticPtr (Rank2Wrapper (Flip ST a) -> a)
     g2 = static (\(R2W f) -> runST (unFlip f))

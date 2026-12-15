@@ -36,7 +36,7 @@ import qualified Data.List.NonEmpty as NE
 
 data Args = Die deriving (Eq,Enum,Bounded,Show)
 
-newtype BadBinary = BadBinary String deriving (NFData,Show,Eq,Hashable,Typeable)
+newtype BadBinary = BadBinary String deriving (NFData,Show,Eq,Hashable)
 type instance RuleResult BadBinary = BadBinary
 instance Binary BadBinary where
     put (BadBinary x) = put x

@@ -52,7 +52,7 @@ import           Data.Data
 
 data CipherError = GenError R.GenError
                  | KeyGenFailure
-        deriving (Show, Read, Eq, Ord, Data, Typeable)
+        deriving (Show, Read, Eq, Ord, Data)
 
 instance X.Exception CipherError
 

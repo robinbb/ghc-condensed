@@ -44,7 +44,6 @@ import           Data.Scientific       (Scientific)
 import qualified Data.Text             as T
 import           Data.Time
 import           Data.Time.Clock.POSIX
-import           Data.Typeable
 import qualified Data.Vector           as V
 import           GHC.Generics          (Generic)
 import           Prelude
@@ -73,7 +72,7 @@ convertToUTCTime = posixSecondsToUTCTime . fromInteger . round
 -- | The type of a key attribute that appears in the table key or as a
 -- key in one of the indices.
 data AttributeType = AttrString | AttrNumber | AttrBinary
-    deriving (Show, Read, Ord, Typeable, Eq, Enum, Bounded, Generic)
+    deriving (Show, Read, Ord, Eq, Enum, Bounded, Generic)
 
 instance A.ToJSON AttributeType where
     toJSON AttrString = A.String "S"
@@ -93,7 +92,7 @@ instance A.FromJSON AttributeType where
 data AttributeDefinition = AttributeDefinition {
       attributeName :: T.Text
     , attributeType :: AttributeType
-    } deriving (Eq,Read,Ord,Show,Typeable,Generic)
+    } deriving (Eq,Read,Ord,Show,Generic)
 
 instance A.ToJSON AttributeDefinition where
     toJSON = A.genericToJSON capitalizeOpt
@@ -105,7 +104,7 @@ instance A.FromJSON AttributeDefinition where
 -- and a range attribute name.
 data KeySchema = HashOnly T.Text
                | HashAndRange T.Text T.Text
-    deriving (Eq,Read,Show,Ord,Typeable,Generic)
+    deriving (Eq,Read,Show,Ord,Generic)
 
 
 instance A.ToJSON KeySchema where

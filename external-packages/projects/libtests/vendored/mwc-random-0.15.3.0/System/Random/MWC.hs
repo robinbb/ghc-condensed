@@ -181,7 +181,6 @@ import Control.Monad.ST        (ST,runST)
 import Data.Bits               ((.&.), (.|.), shiftL, shiftR, xor)
 import Data.Int                (Int8, Int16, Int32, Int64)
 import Data.IORef              (IORef, atomicModifyIORef, newIORef)
-import Data.Typeable           (Typeable)
 import Data.Vector.Generic     (Vector)
 import Data.Word
 import Data.Kind
@@ -463,7 +462,7 @@ initialize seed = do
 
 -- | An immutable snapshot of the state of a 'Gen'.
 newtype Seed = Seed (I.Vector Word32)
-  deriving (Eq, Show, Typeable)
+  deriving (Eq, Show)
 
 -- | Convert seed into vector.
 fromSeed :: Seed -> I.Vector Word32

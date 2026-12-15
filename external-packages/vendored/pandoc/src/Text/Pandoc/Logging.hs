@@ -49,7 +49,6 @@ import qualified Data.ByteString.Lazy as BL
 import Data.Data (Data, toConstr)
 import qualified Data.Text as Text
 import Data.Text (Text)
-import Data.Typeable (Typeable)
 import GHC.Generics (Generic)
 import Text.Pandoc.Definition
 import Text.Parsec.Pos
@@ -57,7 +56,7 @@ import Text.Pandoc.Shared (tshow)
 
 -- | Verbosity level.
 data Verbosity = ERROR | WARNING | INFO
-     deriving (Show, Read, Eq, Data, Enum, Ord, Bounded, Typeable, Generic)
+     deriving (Show, Read, Eq, Data, Enum, Ord, Bounded, Generic)
 
 instance ToJSON Verbosity where
   toJSON x = toJSON (show x)
@@ -125,7 +124,7 @@ data LogMessage =
   | UnsupportedCodePage Int
   | YamlWarning SourcePos Text
   | UnsupportedPdfStandard Text
-  deriving (Show, Eq, Data, Ord, Typeable, Generic)
+  deriving (Show, Eq, Data, Ord, Generic)
 
 instance ToJSON LogMessage where
   toJSON x = object $

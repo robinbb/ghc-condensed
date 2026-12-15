@@ -51,7 +51,6 @@ import           Control.Exception               (Exception, throwIO, try, throw
 import           Control.Monad.IO.Class          (MonadIO, liftIO)
 import           Data.Maybe                      (fromMaybe)
 import           Data.Streaming.Process.Internal
-import           Data.Typeable                   (Typeable)
 import           System.Exit                     (ExitCode (ExitSuccess))
 import           System.IO                       (Handle, hClose)
 import           System.Process
@@ -214,7 +213,6 @@ closeStreamingProcessHandle (StreamingProcessHandle _ _ f) = liftIO f
 --
 -- Since 0.1.7
 data ProcessExitedUnsuccessfully = ProcessExitedUnsuccessfully CreateProcess ExitCode
-    deriving Typeable
 instance Show ProcessExitedUnsuccessfully where
     show (ProcessExitedUnsuccessfully cp ec) = concat
         [ "Process exited with "

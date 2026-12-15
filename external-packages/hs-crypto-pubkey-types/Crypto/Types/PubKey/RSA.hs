@@ -41,7 +41,7 @@ data PublicKey = PublicKey
     { public_size :: Int      -- ^ size of key in bytes
     , public_n    :: Integer  -- ^ public p*q
     , public_e    :: Integer  -- ^ public exponant e
-    } deriving (Show,Read,Eq,Data,Typeable)
+    } deriving (Show,Read,Eq,Data)
 
 instance ASN1Object PublicKey where
     toASN1 pubKey = \xs -> Start Sequence
@@ -92,7 +92,7 @@ data PrivateKey = PrivateKey
     , private_dP   :: Integer   -- ^ d mod (p-1)
     , private_dQ   :: Integer   -- ^ d mod (q-1)
     , private_qinv :: Integer   -- ^ q^(-1) mod p
-    } deriving (Show,Read,Eq,Data,Typeable)
+    } deriving (Show,Read,Eq,Data)
 
 -- | get the size in bytes from a private key
 private_size = public_size . private_pub
@@ -161,7 +161,7 @@ instance ASN1Object PrivateKey where
 --
 -- note the RSA private key contains already an instance of public key for efficiency
 newtype KeyPair = KeyPair PrivateKey
-    deriving (Show,Read,Eq,Data,Typeable)
+    deriving (Show,Read,Eq,Data)
 
 instance ASN1Object KeyPair where
     toASN1 (KeyPair pkey) = toASN1 pkey

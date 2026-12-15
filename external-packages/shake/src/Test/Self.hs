@@ -20,8 +20,8 @@ import System.Info.Extra
 import Prelude (error)
 
 
-newtype GhcPkg = GhcPkg () deriving (Show,Typeable,Eq,Hashable,Binary,NFData)
-newtype GhcFlags = GhcFlags () deriving (Show,Typeable,Eq,Hashable,Binary,NFData)
+newtype GhcPkg = GhcPkg () deriving (Show,Eq,Hashable,Binary,NFData)
+newtype GhcFlags = GhcFlags () deriving (Show,Eq,Hashable,Binary,NFData)
 
 type instance RuleResult GhcPkg = [String]
 type instance RuleResult GhcFlags = [String]

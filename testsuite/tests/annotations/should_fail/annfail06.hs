@@ -8,9 +8,7 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import Annfail06_Help
 
 import Data.Data
-import Data.Typeable
 
-deriving instance Typeable InstancesInWrongModule
 
 instance Data InstancesInWrongModule where
     gfoldl  _ _ = undefined

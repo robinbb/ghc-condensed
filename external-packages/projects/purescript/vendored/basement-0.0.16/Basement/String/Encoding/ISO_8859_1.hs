@@ -34,7 +34,7 @@ aone = Offset 1
 
 data ISO_8859_1_Invalid
     = NotISO_8859_1 Char
-  deriving (Typeable, Show, Eq)
+  deriving (Show, Eq)
 instance Exception ISO_8859_1_Invalid
 
 data ISO_8859_1 = ISO_8859_1

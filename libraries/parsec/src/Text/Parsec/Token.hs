@@ -45,7 +45,6 @@ import Prelude (Double, Integer, Integral(toInteger),
                 Num(fromInteger, negate, (*), (+), (-)), seq)
 
 import Data.Char ( isAlpha, toLower, toUpper, isSpace, digitToInt )
-import Data.Typeable ( Typeable )
 import Data.List ( nub, sort )
 import Control.Monad.Identity (Identity)
 
@@ -120,7 +119,6 @@ data GenLanguageDef s u m
     caseSensitive  :: Bool
 
     }
-    deriving ( Typeable )
 
 -----------------------------------------------------------
 -- A first class module: TokenParser
@@ -328,7 +326,6 @@ data GenTokenParser s u m
 
         commaSep1        :: forall a . ParsecT s u m a -> ParsecT s u m [a]
     }
-    deriving ( Typeable )
 
 -----------------------------------------------------------
 -- Given a LanguageDef, create a token parser.

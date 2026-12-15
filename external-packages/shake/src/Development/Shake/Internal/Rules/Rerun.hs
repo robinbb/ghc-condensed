@@ -20,7 +20,7 @@ import General.Binary
 
 
 newtype AlwaysRerunQ = AlwaysRerunQ ()
-    deriving (Typeable,Eq,Hashable,Binary,BinaryEx,NFData)
+    deriving (Eq,Hashable,Binary,BinaryEx,NFData)
 instance Show AlwaysRerunQ where show _ = "alwaysRerun"
 
 type instance RuleResult AlwaysRerunQ = ()

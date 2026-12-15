@@ -28,18 +28,18 @@ import Data.Generics
 import Data.List
 import Prelude (error)
 
-data System     = S [Function]                     deriving (Typeable, Data)
+data System     = S [Function]                     deriving (Data)
 
-data Function   = F Name [Equation]                deriving (Typeable, Data)
+data Function   = F Name [Equation]                deriving (Data)
 
-data Equation   = E [Pattern] Expression System    deriving (Typeable, Data)
+data Equation   = E [Pattern] Expression System    deriving (Data)
 
 data Pattern    = PVar Name
-                | PTerm Name [Pattern]             deriving (Typeable, Data)
+                | PTerm Name [Pattern]             deriving (Data)
 
 data Expression = Var Name
                 | App Expression Expression
-                | Lambda Name Expression           deriving (Typeable, Data)
+                | Lambda Name Expression           deriving (Data)
 
 type Name       = String
 

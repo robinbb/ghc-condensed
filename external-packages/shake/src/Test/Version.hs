@@ -25,7 +25,7 @@ newtype Opts = Ver Int
 opts = [Option "" ["ver"] (ReqArg (fmap Ver . readEither) "INT") ""]
 
 newtype Oracle = Oracle ()
-    deriving (Show,Eq,Hashable,Binary,NFData,Typeable)
+    deriving (Show,Eq,Hashable,Binary,NFData)
 type instance RuleResult Oracle = Int
 
 main = testBuildArgs test opts $ \opts -> do

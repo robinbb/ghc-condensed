@@ -29,12 +29,10 @@ import           Data.Memory.PtrMethods
 import           Data.Memory.Internal.CompatPrim
 import           Data.Memory.Internal.Compat      (unsafeDoIO)
 import           Data.ByteArray.Types
-import           Data.Typeable
 
 
 -- | Simplest Byte Array
 data Bytes = Bytes (MutableByteArray# RealWorld)
-  deriving (Typeable)
 
 instance NFData Bytes where
     rnf b = b `seq` ()

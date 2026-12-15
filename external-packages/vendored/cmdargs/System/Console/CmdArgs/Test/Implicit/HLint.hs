@@ -21,7 +21,7 @@ data HLint = HLint
     ,cpp_include :: [FilePath]
     ,files :: [FilePath]
     }
-    deriving (Data,Typeable,Show,Eq)
+    deriving (Data,Show,Eq)
 
 hlint = HLint
     {report = def &= opt "report.html" &= typFile &= help "Generate a report in HTML"

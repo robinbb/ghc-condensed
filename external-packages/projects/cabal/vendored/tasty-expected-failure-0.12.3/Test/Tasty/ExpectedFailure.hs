@@ -21,7 +21,6 @@ import Test.Tasty.Providers
 import Test.Tasty.Providers.ConsoleFormat ( ResultDetailsPrinter(..) )
 #endif
 import Test.Tasty ( Timeout(..), askOption, localOption )
-import Data.Typeable
 import Data.Tagged
 import Data.Maybe
 import Data.Monoid
@@ -30,7 +29,6 @@ import Control.Concurrent.Timeout ( timeout )
 
 
 data WrappedTest t = WrappedTest Timeout (IO Result -> IO Result) t
-    deriving Typeable
 
 instance forall t. IsTest t => IsTest (WrappedTest t) where
     run opts (WrappedTest tmout wrap t) prog =

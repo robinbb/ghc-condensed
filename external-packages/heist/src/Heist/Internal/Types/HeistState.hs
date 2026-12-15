@@ -100,9 +100,6 @@ data DocumentFile = DocumentFile
     { dfDoc  :: X.Document
     , dfFile :: Maybe FilePath
     } deriving ( Eq, Show
-#if MIN_VERSION_base(4,7,0)
-               , Typeable
-#endif
                )
 
 
@@ -121,9 +118,6 @@ newtype RuntimeSplice m a = RuntimeSplice {
                , MonadIO
                , MonadState HeterogeneousEnvironment
                , MonadTrans
-#if MIN_VERSION_base(4,7,0)
-               , Typeable
-#endif
                )
 
 
@@ -154,9 +148,6 @@ data Chunk m = Pure !ByteString
                -- ^ output computed at run time
              | RuntimeAction !(RuntimeSplice m ())
                -- ^ runtime action used only for its side-effect
-#if MIN_VERSION_base(4,7,0)
-             deriving Typeable
-#endif
 
 instance Show (Chunk m) where
     show (Pure _) = "Pure"
@@ -219,7 +210,7 @@ data CompileException = forall e . Exception e => CompileException
     -- The list of splice errors.  The head of it has the context
     -- related to the exception.
     , exceptionContext :: [SpliceError]
-    } deriving ( Typeable )
+    }
 
 
 instance Show CompileException where
@@ -289,7 +280,7 @@ data HeistState m = HeistState {
     , _errorNotBound       :: Bool
     , _numNamespacedTags   :: Int
 #if MIN_VERSION_base(4,7,0)
-} deriving (Typeable)
+}
 #else
 }
 #endif
@@ -324,7 +315,7 @@ newtype HeistT n m a = HeistT {
               -> HeistState n
               -> m (a, HeistState n)
 #if MIN_VERSION_base(4,7,0)
-} deriving Typeable
+}
 #else
 }
 #endif

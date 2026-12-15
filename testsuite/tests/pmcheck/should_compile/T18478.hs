@@ -346,7 +346,6 @@ instance SingI  'TAddress where
 
 data Dict :: Constraint -> Type where
   Dict :: a => Dict a
-  deriving Typeable
 
 withDict :: HasDict c e => e -> (c => r) -> r
 withDict d r = case evidence d of
@@ -373,7 +372,6 @@ infixl 1 \\ -- required comment
 r \\ d = withDict d r
 infixr 9 :-
 newtype a :- b = Sub (a => Dict b)
-  deriving Typeable
 type role (:-) nominal nominal
 (***) :: (a :- b) -> (c :- d) -> (a, c) :- (b, d)
 f *** g = Sub $ Dict \\ f \\ g

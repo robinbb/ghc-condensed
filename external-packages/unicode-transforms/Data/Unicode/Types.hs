@@ -22,7 +22,6 @@ import Data.Eq (Eq)
 import Data.Enum (Enum)
 import Text.Show (Show)
 
-import           Data.Typeable (Typeable)
 
 -- |
 -- Normalization transforms Unicode text into an equivalent
@@ -98,4 +97,4 @@ data NormalizationMode
     | NFKD   -- ^ Compatibility decomposition.
     | NFC    -- ^ Canonical decomposition followed by canonical composition.
     | NFKC   -- ^ Compatibility decomposition followed by canonical composition.
-      deriving (Eq, Show, Enum, Typeable)
+      deriving (Eq, Show, Enum)

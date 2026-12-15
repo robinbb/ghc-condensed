@@ -29,7 +29,6 @@ import Prelude (Integral, fromIntegral)
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Bitmask (foldFlags)
 import Data.Data (Data)
-import Data.Typeable
 import Data.Word
 import Foreign.Marshal.Alloc
 import Foreign.Storable
@@ -50,7 +49,7 @@ data InitFlag
   | InitHaptic
   | InitGameController
   | InitEvents
-  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show)
 
 instance ToNumber InitFlag Word32 where
   toNumber InitTimer = Raw.SDL_INIT_TIMER

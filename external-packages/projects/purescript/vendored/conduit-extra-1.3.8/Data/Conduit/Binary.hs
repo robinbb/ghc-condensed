@@ -83,7 +83,6 @@ import Foreign.Ptr (plusPtr, castPtr)
 import Foreign.Storable (Storable, peek, sizeOf)
 import Control.Monad.Trans.Resource (MonadResource)
 import Control.Exception (Exception)
-import Data.Typeable (Typeable)
 import Foreign.Ptr (Ptr)
 #ifndef ALLOW_UNALIGNED_ACCESS
 import Foreign.Marshal (alloca, copyBytes)
@@ -423,5 +422,5 @@ sinkStorableHelper wrap failure = do
 {-# INLINE sinkStorableHelper #-}
 
 data SinkStorableException = SinkStorableInsufficientBytes
-    deriving (Show, Typeable)
+    deriving (Show)
 instance Exception SinkStorableException

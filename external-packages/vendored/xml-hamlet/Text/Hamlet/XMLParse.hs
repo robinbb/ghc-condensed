@@ -35,7 +35,7 @@ import Data.Data
 import Text.ParserCombinators.Parsec hiding (Line)
 
 data Result v = Error String | Ok v
-    deriving (Show, Eq, Read, Data, Typeable)
+    deriving (Show, Eq, Read, Data)
 instance Monad Result where
 #if !MIN_VERSION_base(4,8,0)
     return = pure
@@ -55,7 +55,7 @@ instance Applicative Result where
 data Content = ContentRaw String
              | ContentVar Deref
              | ContentEmbed Deref
-    deriving (Show, Eq, Read, Data, Typeable)
+    deriving (Show, Eq, Read, Data)
 
 data Line = LineForall Deref Binding
           | LineIf Deref
@@ -380,7 +380,7 @@ data Doc = DocForall Deref Binding [Doc]
          | DocTag String [(Maybe Deref, String, [Content])] [Deref] [Doc]
          | DocContent Content
          -- FIXME PIs
-    deriving (Show, Eq, Read, Data, Typeable)
+    deriving (Show, Eq, Read, Data)
 
 nestToDoc :: [Nest] -> Result [Doc]
 nestToDoc [] = Ok []
@@ -454,14 +454,14 @@ data Binding = BindVar Ident
              | BindTuple [Binding]
              | BindList [Binding]
              | BindRecord DataConstr [(Ident, Binding)] Bool
-    deriving (Eq, Show, Read, Data, Typeable)
+    deriving (Eq, Show, Read, Data)
 
 data DataConstr = DCQualified Module Ident
                 | DCUnqualified Ident
-    deriving (Eq, Show, Read, Data, Typeable)
+    deriving (Eq, Show, Read, Data)
 
 newtype Module = Module [String]
-    deriving (Eq, Show, Read, Data, Typeable)
+    deriving (Eq, Show, Read, Data)
 
 spaceTabs :: Parser String
 spaceTabs = many $ oneOf " \t"

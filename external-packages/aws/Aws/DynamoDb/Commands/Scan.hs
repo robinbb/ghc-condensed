@@ -40,7 +40,6 @@ import           Data.Aeson
 import           Data.Default
 import           Data.Maybe
 import qualified Data.Text           as T
-import           Data.Typeable
 import qualified Data.Vector         as V
 -------------------------------------------------------------------------------
 import           Aws.Core
@@ -69,7 +68,7 @@ data Scan = Scan {
     -- ^ Segment number, starting at 0, for parallel queries.
     , sTotalSegments  :: Int
     -- ^ Total number of parallel segments. 1 means sequential scan.
-    } deriving (Eq,Show,Read,Ord,Typeable)
+    } deriving (Eq,Show,Read,Ord)
 
 
 -- | Construct a minimal 'Scan' request.

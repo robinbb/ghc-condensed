@@ -59,7 +59,7 @@ import Prelude (Num((+), (-)))
 
 import           Control.Monad.RWS.Strict
 import           Data.Generics                  ( Data
-                                                , Typeable
+                                                
                                                 )
 import           Data.List.NonEmpty             ( NonEmpty(..) )
 import           GHC.Generics                   ( Generic )
@@ -74,41 +74,41 @@ import           Text.Pandoc.Walk               ( Walkable (..) )
 -- guarantees about the consistency of this data. Use 'toTable' to
 -- produce a 'Table' from a Pandoc 'B.Table'.
 data Table = Table B.Attr B.Caption [B.ColSpec] TableHead [TableBody] TableFoot
-  deriving (Eq, Ord, Read, Show, Typeable, Data, Generic)
+  deriving (Eq, Ord, Read, Show, Data, Generic)
 
 -- | An annotated table head, corresponding to a Pandoc 'B.TableHead'
 -- and the HTML @\<thead\>@ element.
 data TableHead = TableHead B.Attr [HeaderRow]
-  deriving (Eq, Ord, Read, Show, Typeable, Data, Generic)
+  deriving (Eq, Ord, Read, Show, Data, Generic)
 
 -- | An annotated table body, with an intermediate head and body,
 -- corresponding to a Pandoc 'B.TableBody' and the HTML @\<tbody\>@
 -- element.
 data TableBody = TableBody B.Attr B.RowHeadColumns [HeaderRow] [BodyRow]
-  deriving (Eq, Ord, Read, Show, Typeable, Data, Generic)
+  deriving (Eq, Ord, Read, Show, Data, Generic)
 
 -- | An annotated table foot, corresponding to a Pandoc 'B.TableFoot'
 -- and the HTML @\<tfoot\>@ element.
 data TableFoot = TableFoot B.Attr [HeaderRow]
-  deriving (Eq, Ord, Read, Show, Typeable, Data, Generic)
+  deriving (Eq, Ord, Read, Show, Data, Generic)
 
 -- | An annotated header row, corresponding to a Pandoc 'B.Row' and
 -- the HTML @\<tr\>@ element, and also recording the row number of the
 -- row. All the cells in a 'HeaderRow' are header (@\<th\>@) cells.
 data HeaderRow = HeaderRow B.Attr RowNumber [Cell]
-  deriving (Eq, Ord, Read, Show, Typeable, Data, Generic)
+  deriving (Eq, Ord, Read, Show, Data, Generic)
 
 -- | An annotated body row, corresponding to a Pandoc 'B.Row' and the
 -- HTML @\<tr\>@ element, and also recording its row number and
 -- separating the row head cells from the row body cells.
 data BodyRow = BodyRow B.Attr RowNumber RowHead RowBody
-  deriving (Eq, Ord, Read, Show, Typeable, Data, Generic)
+  deriving (Eq, Ord, Read, Show, Data, Generic)
 
 -- | The row number of a row. Note that rows are numbered continuously
 -- from zero from the start of the table, so the first row in a table
 -- body, for instance, may have a large 'RowNumber'.
 newtype RowNumber = RowNumber Int
-  deriving (Eq, Ord, Read, Show, Typeable, Data, Generic, Num, Enum)
+  deriving (Eq, Ord, Read, Show, Data, Generic, Num, Enum)
 
 -- | The head of a body row; the portion of the row lying in the stub
 -- of the 'TableBody'. Its cells correspond to HTML @\<th\>@ cells.
@@ -123,13 +123,13 @@ type RowBody = [Cell]
 -- 'ColNumber' and the 'B.ColSpec' data for the columns that the cell
 -- spans.
 data Cell = Cell (NonEmpty B.ColSpec) ColNumber B.Cell
-  deriving (Eq, Ord, Read, Show, Typeable, Data, Generic)
+  deriving (Eq, Ord, Read, Show, Data, Generic)
 
 -- | The column number of a cell, meaning the column number of the
 -- first column that the cell spans, if the table were laid on a
 -- grid. Columns are numbered starting from zero.
 newtype ColNumber = ColNumber Int
-  deriving (Eq, Ord, Read, Show, Typeable, Data, Generic, Num, Enum)
+  deriving (Eq, Ord, Read, Show, Data, Generic, Num, Enum)
 
 -- | Convert a Pandoc 'B.Table' to an annotated 'Table'. This function
 -- also performs the same normalization that the 'B.table' builder

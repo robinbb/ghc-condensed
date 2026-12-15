@@ -18,7 +18,7 @@ import Data.Generics
 import Data.Maybe
 
 -- Some datatype.
-data MyData = MyCons String deriving (Typeable, Data)
+data MyData = MyCons String deriving (Data)
 
 --
 -- Some function that performs type case.

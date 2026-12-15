@@ -41,7 +41,7 @@ data SrcLoc = SrcLoc
     , srcLine :: Int
     , srcColumn :: Int
     }
-  deriving (Eq,Ord,Typeable,Data,Generic)
+  deriving (Eq,Ord,Data,Generic)
 
 instance Show SrcLoc where
   showsPrec n (SrcLoc fn sl sc) =
@@ -59,7 +59,7 @@ data SrcSpan = SrcSpan
     , srcSpanEndLine     :: Int
     , srcSpanEndColumn   :: Int
     }
-  deriving (Eq,Ord,Typeable,Data,Generic)
+  deriving (Eq,Ord,Data,Generic)
 
 instance Show SrcSpan where
   showsPrec n (SrcSpan fn sl sc el ec) =
@@ -113,7 +113,7 @@ data SrcSpanInfo = SrcSpanInfo
 --    , explLayout     :: Bool
     , srcInfoPoints  :: [SrcSpan]    -- Marks the location of specific entities inside the span
     }
-  deriving (Eq,Ord,Typeable,Data,Generic)
+  deriving (Eq,Ord,Data,Generic)
 
 -- Identical output to the derived show instance for GHC 7.10 and earlier.
 instance Show SrcSpanInfo where

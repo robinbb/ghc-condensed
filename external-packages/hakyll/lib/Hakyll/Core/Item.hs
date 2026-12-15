@@ -11,7 +11,6 @@ module Hakyll.Core.Item
 
 --------------------------------------------------------------------------------
 import           Data.Binary                   (Binary (..))
-import           Data.Typeable                 (Typeable)
 import           Prelude                       hiding (foldr)
 
 
@@ -24,7 +23,7 @@ import           Hakyll.Core.Identifier
 data Item a = Item
     { itemIdentifier :: Identifier
     , itemBody       :: a
-    } deriving (Show, Typeable, Functor, Foldable, Traversable)
+    } deriving (Show, Functor, Foldable, Traversable)
 
 --------------------------------------------------------------------------------
 instance Binary a => Binary (Item a) where

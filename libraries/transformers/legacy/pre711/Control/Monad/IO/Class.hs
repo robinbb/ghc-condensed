@@ -27,10 +27,6 @@ import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))
 import Prelude (fromInteger, fromRational, negate)
 
-#if __GLASGOW_HASKELL__ >= 708
-
-import Data.Typeable
-#endif
 
 -- | Monads in which 'IO' computations may be embedded.
 -- Any monad built by applying a sequence of monad transformers to the
@@ -47,9 +43,6 @@ class (Monad m) => MonadIO m where
     -- | Lift a computation from the 'IO' monad.
     liftIO :: IO a -> m a
 
-#if __GLASGOW_HASKELL__ >= 708
-deriving instance Typeable MonadIO
-#endif
 
 instance MonadIO IO where
     liftIO = id

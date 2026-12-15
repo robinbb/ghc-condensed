@@ -13,13 +13,12 @@ import Text.Show (Show)
 
 import Data.Text (Text)
 import Data.Text.Encoding as T (encodeUtf8)
-import Data.Typeable
 import Aws.Core
 import Aws.Ses.Core
 
 -- | List email addresses and/or domains
 data VerifyEmailIdentity  = VerifyEmailIdentity Text
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 -- | ServiceConfiguration: 'SesConfiguration'
 instance SignQuery VerifyEmailIdentity where
@@ -32,7 +31,7 @@ instance SignQuery VerifyEmailIdentity where
 -- | The response sent back by Amazon SES after a
 -- 'VerifyEmailIdentity' command.
 data VerifyEmailIdentityResponse = VerifyEmailIdentityResponse
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 
 instance ResponseConsumer VerifyEmailIdentity VerifyEmailIdentityResponse where

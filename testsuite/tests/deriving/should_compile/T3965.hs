@@ -6,16 +6,16 @@ import Data.String (String)
 
 import Data.Data
 
-data T f e = Inl (f e) deriving (Data, Typeable, Eq)
+data T f e = Inl (f e) deriving (Data, Eq)
 
-newtype Expr f = In (f (Expr f)) deriving Typeable
+newtype Expr f = In (f (Expr f))
 
 deriving instance (Typeable a, Data (a (Expr a))) => Data (Expr a)
 
-data Var e = Var String deriving (Data, Eq, Typeable)
+data Var e = Var String deriving (Data, Eq)
 
 data Domain e g = Domain
     (Expr (T Var))
-    deriving (Data, Typeable)
+    deriving (Data)
 
 

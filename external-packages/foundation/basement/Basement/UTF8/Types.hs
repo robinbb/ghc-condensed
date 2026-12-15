@@ -63,6 +63,6 @@ data ValidationFailure = InvalidHeader
                        | InvalidContinuation
                        | MissingByte
                        | BuildingFailure
-                       deriving (Show,Eq,Typeable)
+                       deriving (Show,Eq)
 
 instance Exception ValidationFailure

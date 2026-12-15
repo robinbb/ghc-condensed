@@ -25,14 +25,13 @@ import Data.Encoding.Exception
 import Control.Throws
 import Data.Bits
 import Data.Char
-import Data.Typeable
 import Data.Word
 
 data UTF16
     = UTF16     -- ^ Decodes big and little endian, encodes big endian.
     | UTF16BE   -- ^ Big endian decoding and encoding, fails if the string isn\'t actually big endian.
     | UTF16LE   -- ^ Little endian decoding and encoding.
-      deriving (Eq,Show,Typeable)
+      deriving (Eq,Show)
 
 readBOM :: ByteSource m => m (Either Char UTF16)
 readBOM = do

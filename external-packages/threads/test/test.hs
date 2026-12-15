@@ -24,7 +24,6 @@ import Data.Functor       ( Functor(fmap), (<$>) )
 import Data.Int           ( Int )
 import Data.Maybe         ( Maybe, maybe )
 import Data.IORef         ( newIORef, readIORef, writeIORef )
-import Data.Typeable      ( Typeable )
 import System.Timeout     ( timeout )
 import System.IO          ( IO )
 import Text.Show          ( Show )
@@ -182,7 +181,7 @@ test_async_exception fork = assert $ do
   throwTo tid MyException
   waitForException MyException wait
 
-data MyException = MyException deriving (Show, Eq, Typeable)
+data MyException = MyException deriving (Show, Eq)
 instance Exception MyException
 
 test_killThread :: Fork () -> Assertion

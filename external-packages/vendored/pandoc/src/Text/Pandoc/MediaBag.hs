@@ -40,7 +40,6 @@ import Data.Char (toLower)
 import Data.Data (Data)
 import qualified Data.Map.Strict as M
 import Data.Maybe (fromMaybe, isNothing)
-import Data.Typeable (Typeable)
 import System.FilePath
 import qualified System.FilePath.Posix as Posix
 import qualified System.FilePath.Windows as Windows
@@ -57,14 +56,14 @@ data MediaItem =
   , mediaPath :: !FilePath
   , mediaContents :: BL.ByteString
     -- ^ Left lazy so that contents need not be forced at insert time.
-  } deriving (Eq, Ord, Show, Data, Typeable)
+  } deriving (Eq, Ord, Show, Data)
 
 -- | A container for a collection of binary resources, with names and
 -- mime types.  Note that a 'MediaBag' is a Monoid, so 'mempty'
 -- can be used for an empty 'MediaBag', and '<>' can be used to append
 -- two 'MediaBag's.
 newtype MediaBag = MediaBag (M.Map Text MediaItem)
-        deriving (Semigroup, Monoid, Data, Typeable)
+        deriving (Semigroup, Monoid, Data)
 
 instance Show MediaBag where
   show bag = "MediaBag " ++ show (mediaDirectory bag)

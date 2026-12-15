@@ -41,7 +41,6 @@ import Text.Show (Show(show))
 
 import Control.DeepSeq
 import Data.Coerce (coerce)
-import Data.Data
 import Data.Type.Coercion (Coercion(..), coerceWith)
 import Data.Word
 import Language.Haskell.TH.Syntax
@@ -66,7 +65,7 @@ import qualified Language.Haskell.TH.Syntax as TH
 
 -- | Commonly used windows string as wide character bytes.
 newtype WindowsString = WindowsString { getWindowsString :: BS.ShortByteString }
-  deriving (Eq, Ord, Semigroup, Monoid, Typeable, Generic, NFData)
+  deriving (Eq, Ord, Semigroup, Monoid, Generic, NFData)
 
 -- | Decodes as UCS-2.
 instance Show WindowsString where
@@ -93,7 +92,7 @@ instance Lift WindowsString where
 -- | Commonly used Posix string as uninterpreted @char[]@
 -- array.
 newtype PosixString = PosixString { getPosixString :: BS.ShortByteString }
-  deriving (Eq, Ord, Semigroup, Monoid, Typeable, Generic, NFData)
+  deriving (Eq, Ord, Semigroup, Monoid, Generic, NFData)
 
 -- | Prints the raw bytes without decoding.
 instance Show PosixString where
@@ -123,13 +122,13 @@ type PlatformString = PosixString
 #endif
 
 newtype WindowsChar = WindowsChar { getWindowsChar :: Word16 }
-  deriving (Eq, Ord, Typeable, Generic, NFData)
+  deriving (Eq, Ord, Generic, NFData)
 
 instance Show WindowsChar where
   show (WindowsChar wc) = show wc
 
 newtype PosixChar   = PosixChar { getPosixChar :: Word8 }
-  deriving (Eq, Ord, Typeable, Generic, NFData)
+  deriving (Eq, Ord, Generic, NFData)
 
 instance Show PosixChar where
   show (PosixChar pc) = show pc
@@ -167,7 +166,7 @@ type PlatformChar = PosixChar
 -- dealing with the internals isn't generally recommended, but supported
 -- in case you need to write platform specific code.
 newtype OsString = OsString { getOsString :: PlatformString }
-  deriving (Typeable, Generic, NFData)
+  deriving (Generic, NFData)
 
 -- | On windows, decodes as UCS-2. On unix prints the raw bytes without decoding.
 instance Show OsString where
@@ -216,7 +215,7 @@ instance Lift OsString where
 -- On Windows, this is restricted to two-octet codepoints 'Word16',
 -- on POSIX one-octet ('Word8').
 newtype OsChar = OsChar { getOsChar :: PlatformChar }
-  deriving (Typeable, Generic, NFData)
+  deriving (Generic, NFData)
 
 instance Show OsChar where
   show (OsChar pc) = show pc

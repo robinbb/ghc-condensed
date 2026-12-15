@@ -13,7 +13,7 @@ import Data.Generics
 
 -- A simple polymorphic datatype
 data MyDataType a = MyDataType a
-                  deriving (Typeable, Data)
+                  deriving (Data)
 
 
 -- Some terms and corresponding type representations

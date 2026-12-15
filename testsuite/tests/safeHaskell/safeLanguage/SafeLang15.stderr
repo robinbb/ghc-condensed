@@ -3,5 +3,5 @@ SafeLang15: Uncaught exception ghc-internal:GHC.Internal.Exception.ErrorCall:
 main: unexpected value
 
 HasCallStack backtrace:
-  error, called at SafeLang15.hs:34:64 in main:Main
+  error, called at SafeLang15.hs:32:64 in main:Main
 

@@ -6,7 +6,6 @@ import Test.QuickCheck.Arbitrary ()
 import Control.Exception.Lifted hiding (throwTo)
 import Prelude hiding (catch)
 import Data.IORef
-import Data.Typeable
 import Control.Concurrent (threadDelay)
 import Control.Concurrent.Async (async, cancelWith, waitCatch)
 import Control.Concurrent.MVar
@@ -116,7 +115,7 @@ type Trier = IO () -> IO (Either SomeException ())
 
 -- Dummy exception types used just for testing.
 data DummyException = DummyException
-    deriving (Show, Typeable)
+    deriving (Show)
 instance Exception DummyException
 
 -- A handler that fails the test if it catches the wrong type of exception.

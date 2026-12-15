@@ -150,7 +150,7 @@ data Flags
     | UsePredicate -- ^ Use &?> in preference to &%>
       deriving (Eq,Show)
 
-data UsePredicateYes = UsePredicateYes deriving Typeable
+data UsePredicateYes = UsePredicateYes
 
 (&?%>) :: [FilePattern] -> ([FilePath] -> Action ()) -> Rules ()
 deps &?%> act = do
@@ -353,7 +353,7 @@ pat PatAndPredicate p act = (\x -> if p ?== x then Just [x] else Nothing) &?> \c
 -- Some errors require multiple modules to replicate (e.g. #506), so put that here
 
 newtype BinarySentinel a = BinarySentinel ()
-    deriving (Eq,Show,NFData,Typeable,Hashable)
+    deriving (Eq,Show,NFData,Hashable)
 
 instance forall a . Typeable a => Binary (BinarySentinel a) where
     put (BinarySentinel ()) = put $ show (typeRep (Proxy :: Proxy a))
@@ -364,4 +364,4 @@ instance forall a . Typeable a => Binary (BinarySentinel a) where
             error $ "BinarySentinel failed, got " ++ show x ++ " but wanted " ++ show want
 
 newtype RandomType = RandomType (BinarySentinel ())
-    deriving (Eq,Show,NFData,Typeable,Hashable,Binary)
+    deriving (Eq,Show,NFData,Hashable,Binary)

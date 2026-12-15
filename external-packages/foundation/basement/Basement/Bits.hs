@@ -124,7 +124,7 @@ infixl 5 .|.
 -- | Bool set of 'n' bits.
 --
 newtype Bits (n :: Nat) = Bits { bitsToNatural :: Natural }
-  deriving (Show, Eq, Ord, Typeable)
+  deriving (Show, Eq, Ord)
 
 -- | convenient Type Constraint Alias fot 'Bits' functions
 type SizeValid n = (KnownNat n, 1 <= n)

@@ -24,7 +24,6 @@ import Text.Show (Show)
 import Control.Applicative
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Data (Data)
-import Data.Typeable
 import Foreign.C.Types
 import Foreign.Marshal.Alloc
 import Foreign.Marshal.Utils
@@ -60,7 +59,7 @@ data PowerState
     -- ^ The user is on a device connected to the mains.
   | UnknownPowerState
     -- ^ SDL could not determine the power for the device.
-  deriving (Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Eq, Generic, Ord, Read, Show)
 
 -- | Information on battery consumption for battery powered devices
 data BatteryState
@@ -70,11 +69,11 @@ data BatteryState
     -- ^ The battery is fully charged.
   | Charging
     -- ^ The device is plugged in and the battery is charging.
-  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show)
 
 -- | Information about how much charge a battery has.
 data Charge =
   Charge {chargeSecondsLeft :: Maybe CInt -- ^ How many seconds of battery life is left
          ,chargePercent :: Maybe CInt -- ^ The percentage of battery charged
          }
-  deriving (Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Eq, Generic, Ord, Read, Show)

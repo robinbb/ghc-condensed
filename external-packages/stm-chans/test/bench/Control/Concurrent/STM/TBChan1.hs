@@ -39,7 +39,6 @@ module Control.Concurrent.STM.TBChan1
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-import Data.Typeable     (Typeable)
 import Control.Monad.STM (STM, retry)
 import Control.Concurrent.STM.TVar.Compat
 import Control.Concurrent.STM.TChan.Compat -- N.B., GHC only
@@ -48,7 +47,6 @@ import Control.Concurrent.STM.TChan.Compat -- N.B., GHC only
 -- | @TBChan@ is an abstract type representing a bounded FIFO
 -- channel.
 data TBChan a = TBChan !(TVar Int) !(TChan a)
-    deriving (Typeable)
 
 
 -- | Build and returns a new instance of @TBChan@ with the given

@@ -9,7 +9,7 @@ import Data.Binary
 import BinaryDerive
 
 data Foo = Bar
-    deriving (Typeable, Data, Show, Eq)
+    deriving (Data, Show, Eq)
 
 instance Binary Main.Foo where
   put Bar = return ()
@@ -17,7 +17,7 @@ instance Binary Main.Foo where
 
 data Color = RGB Int Int Int
            | CMYK Int Int Int Int
-    deriving (Typeable, Data, Show, Eq)
+    deriving (Data, Show, Eq)
 
 instance Binary Main.Color where
   put (RGB a b c) = putWord8 0 >> put a >> put b >> put c
@@ -30,7 +30,7 @@ instance Binary Main.Color where
 
 data Computer = Laptop { weight :: Int }
               | Desktop { speed :: Int, memory :: Int }
-    deriving (Typeable, Data, Show, Eq)
+    deriving (Data, Show, Eq)
 
 instance Binary Main.Computer where
   put (Laptop a) = putWord8 0 >> put a
@@ -49,7 +49,7 @@ data Exp = ExpOr Exp Exp
          | ExpSub Exp Exp
          | ExpVar String
          | ExpInt Int
-    deriving (Typeable, Data, Show, Eq)
+    deriving (Data, Show, Eq)
 
 instance Binary Main.Exp where
   put (ExpOr a b) = putWord8 0 >> put a >> put b

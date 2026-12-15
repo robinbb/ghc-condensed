@@ -38,7 +38,6 @@ import           Data.Monoid
 import qualified Data.Semigroup                 as Sem
 import           Data.Text                      (Text)
 import qualified Data.Text.Encoding             as TE
-import           Data.Typeable
 import           Prelude
 import qualified Network.HTTP.Conduit           as HTTP
 import qualified Network.HTTP.Types             as HTTP
@@ -51,7 +50,7 @@ data SesError
       , sesErrorCode    :: Text
       , sesErrorMessage :: Text
       }
-    deriving (Show, Typeable)
+    deriving (Show)
 
 instance C.Exception SesError
 
@@ -59,7 +58,7 @@ data SesMetadata
     = SesMetadata {
         requestId :: Maybe Text
       }
-    deriving (Show, Typeable)
+    deriving (Show)
 
 instance Loggable SesMetadata where
     toLogText (SesMetadata rid) = "SES: request ID=" `mappend` fromMaybe "<none>" rid
@@ -164,7 +163,7 @@ instance SesAsQuery a => SesAsQuery (Maybe a) where
 
 -- | A raw e-mail.
 data RawMessage = RawMessage { rawMessageData :: B.ByteString }
-                deriving (Eq, Ord, Show, Typeable)
+                deriving (Eq, Ord, Show)
 
 instance SesAsQuery RawMessage where
     sesAsQuery = (:[]) . (,) "RawMessage.Data" . B64.encode . rawMessageData
@@ -176,7 +175,7 @@ data Destination =
       { destinationBccAddresses :: [EmailAddress]
       , destinationCcAddresses  :: [EmailAddress]
       , destinationToAddresses  :: [EmailAddress]
-      } deriving (Eq, Ord, Show, Typeable)
+      } deriving (Eq, Ord, Show)
 
 instance SesAsQuery Destination where
     sesAsQuery (Destination bcc cc to) = concat [ go (s "Bcc") bcc
@@ -204,7 +203,7 @@ type EmailAddress = Text
 
 -- | The sender's e-mail address.
 data Sender = Sender { senderAddress :: EmailAddress }
-              deriving (Eq, Ord, Show, Typeable)
+              deriving (Eq, Ord, Show)
 
 instance SesAsQuery Sender where
     sesAsQuery = (:[]) . (,) "Source" . TE.encodeUtf8 . senderAddress

@@ -135,7 +135,6 @@ import qualified Data.Text.Encoding       as T
 import qualified Data.Text.IO             as T
 import           Data.Time
 import qualified Data.Traversable         as Traversable
-import           Data.Typeable
 import           Data.Word
 import qualified Network.HTTP.Conduit     as HTTP
 import qualified Network.HTTP.Client.TLS  as HTTP
@@ -413,7 +412,7 @@ anonymousCredentials = do
 data Protocol
     = HTTP
     | HTTPS
-    deriving (Eq,Read,Show,Ord,Typeable)
+    deriving (Eq,Read,Show,Ord)
 
 -- | The default port to be used for a protocol if no specific port is specified.
 defaultPort :: Protocol -> Int
@@ -868,25 +867,25 @@ readHex2 _ = Nothing
 
 -- | An error that occurred during XML parsing / validation.
 newtype XmlException = XmlException { xmlErrorMessage :: String }
-    deriving (Show, Typeable)
+    deriving (Show)
 
 instance E.Exception XmlException
 
 -- | An error that occurred during header parsing / validation.
 newtype HeaderException = HeaderException { headerErrorMessage :: String }
-    deriving (Show, Typeable)
+    deriving (Show)
 
 instance E.Exception HeaderException
 
 -- | An error that occurred during form parsing / validation.
 newtype FormException = FormException { formErrorMesage :: String }
-    deriving (Show, Typeable)
+    deriving (Show)
 
 instance E.Exception FormException
 
 -- | No credentials were found and an invariant was violated.
 newtype NoCredentialsException = NoCredentialsException { noCredentialsErrorMessage :: String }
-    deriving (Show, Typeable)
+    deriving (Show)
 
 instance E.Exception NoCredentialsException
 

@@ -240,7 +240,6 @@ import Data.IORef (newIORef, writeIORef, readIORef, modifyIORef)
 import qualified Data.ByteString.Lazy as L
 import Network.HTTP.Types (statusCode)
 import GHC.Generics (Generic)
-import Data.Typeable (Typeable)
 import Control.Exception (bracket, catch, handle, throwIO)
 
 -- | A datatype holding information on redirected requests and the final response.
@@ -261,7 +260,7 @@ data HistoriedResponse body = HistoriedResponse
     --
     -- Since 0.4.1
     }
-    deriving (Functor, Data.Traversable.Traversable, Data.Foldable.Foldable, Show, Typeable, Generic)
+    deriving (Functor, Data.Traversable.Traversable, Data.Foldable.Foldable, Show, Generic)
 
 -- | A variant of @responseOpen@ which keeps a history of all redirects
 -- performed in the interim, together with the first 1024 bytes of their

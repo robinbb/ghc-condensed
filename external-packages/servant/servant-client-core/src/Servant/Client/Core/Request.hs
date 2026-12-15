@@ -42,8 +42,6 @@ import           Data.Text
                  (Text)
 import           Data.Text.Encoding
                  (encodeUtf8)
-import           Data.Typeable
-                 (Typeable)
 import           GHC.Generics
                  (Generic)
 import           Network.HTTP.Media
@@ -64,7 +62,7 @@ data RequestF body path = Request
   , requestHeaders     :: Seq.Seq Header
   , requestHttpVersion :: HttpVersion
   , requestMethod      :: Method
-  } deriving (Generic, Typeable, Eq, Functor, Foldable, Traversable)
+  } deriving (Generic, Eq, Functor, Foldable, Traversable)
 
 instance (Show a, Show b) =>
            Show (Servant.Client.Core.Request.RequestF a b) where
@@ -120,7 +118,7 @@ data RequestBody
   = RequestBodyLBS LBS.ByteString
   | RequestBodyBS BS.ByteString
   | RequestBodySource (SourceIO LBS.ByteString)
-  deriving (Generic, Typeable)
+  deriving (Generic)
 
 instance Show RequestBody where
     showsPrec d (RequestBodyLBS lbs) = showParen (d > 10)

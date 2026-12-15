@@ -17,7 +17,7 @@ import Control.Concurrent.STM (throwSTM)
 import Control.Exception (getMaskingState, MaskingState (Unmasked))
 
 data MyExc = MyExc
-  deriving (Show, Eq, Typeable)
+  deriving (Show, Eq)
 instance Exception MyExc
 
 spec :: Spec

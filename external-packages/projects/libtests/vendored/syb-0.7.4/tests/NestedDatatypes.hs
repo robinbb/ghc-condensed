@@ -17,12 +17,11 @@ undecidable instances.
 
 -}
 
-import Data.Dynamic
 import Data.Generics
 
 
 -- A nested datatype
-data Nest a = Box a | Wrap (Nest [a]) deriving Typeable
+data Nest a = Box a | Wrap (Nest [a])
 
 
 -- The Data instance for the nested datatype

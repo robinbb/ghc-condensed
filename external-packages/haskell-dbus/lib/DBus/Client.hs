@@ -179,7 +179,7 @@ import Data.Maybe
 import Data.Monoid
 import Data.String
 import qualified Data.Traversable as T
-import Data.Typeable (Typeable, Proxy(..))
+import Data.Typeable (Proxy(..))
 import Data.Unique
 import Data.Word (Word32)
 import Prelude hiding (foldl, foldr, concat)
@@ -197,7 +197,7 @@ data ClientError = ClientError
     { clientErrorMessage :: String
     , clientErrorFatal :: Bool
     }
-    deriving (Eq, Show, Typeable)
+    deriving (Eq, Show)
 
 instance Control.Exception.Exception ClientError
 
@@ -1088,7 +1088,7 @@ checkMatchRule rule msg = and
   pathPrefix = isPrefixOf `on` formatObjectPath
 
 data MethodExc = MethodExc ErrorName [Variant]
-    deriving (Show, Eq, Typeable)
+    deriving (Show, Eq)
 
 instance Control.Exception.Exception MethodExc
 

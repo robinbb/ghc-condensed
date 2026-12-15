@@ -21,10 +21,9 @@ import Control.Exception ( bracketOnError )
 import Data.Cache.LRU ( LRU )
 import qualified Data.Cache.LRU as LRU
 
-import Data.Typeable (Typeable)
 
 -- | The opaque wrapper type
-newtype AtomicLRU key val = C (MVar (LRU key val)) deriving Typeable
+newtype AtomicLRU key val = C (MVar (LRU key val))
 
 -- | Make a new AtomicLRU that will not grow beyond the optional
 -- maximum size, if specified.

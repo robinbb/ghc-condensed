@@ -28,7 +28,6 @@ import Prelude (error)
 import Text.Shakespeare.Base
 import Control.Monad (liftM, forM)
 import Control.Exception (Exception)
-import Data.Typeable (Typeable)
 import Text.Hamlet.Parse
 import Data.List (intercalate)
 import Text.Blaze.Html (Html)
@@ -63,7 +62,7 @@ newtype HamletRT = HamletRT [SimpleDoc]
 data HamletException = HamletParseException String
                      | HamletUnsupportedDocException Doc
                      | HamletRenderException String
-    deriving (Show, Typeable)
+    deriving (Show)
 instance Exception HamletException
 
 

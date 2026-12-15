@@ -40,7 +40,6 @@ import Prelude (Integer,
 
 import Data.Int
 import Data.Ratio
-import Data.Typeable (Typeable)
 import Foreign.C
 import Foreign.Ptr
 import Foreign.Storable
@@ -145,7 +144,7 @@ data Clock
   | RealtimeCoarse
 #endif
 
-  deriving (Eq, Enum, Generic, Read, Show, Typeable)
+  deriving (Eq, Enum, Generic, Read, Show)
 
 #if defined(_WIN32)
 foreign import ccall unsafe hs_clock_win32_gettime_monotonic :: Ptr TimeSpec -> IO ()
@@ -246,7 +245,7 @@ getRes clk = allocaAndPeek $! throwErrnoIfMinus1_ "clock_getres" . clock_getres 
 data TimeSpec = TimeSpec
   { sec  :: {-# UNPACK #-} !Int64 -- ^ seconds
   , nsec :: {-# UNPACK #-} !Int64 -- ^ nanoseconds
-  } deriving (Generic, Read, Show, Typeable)
+  } deriving (Generic, Read, Show)
 
 #if defined(_WIN32)
 instance Storable TimeSpec where

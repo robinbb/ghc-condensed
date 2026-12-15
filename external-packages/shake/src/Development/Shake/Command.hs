@@ -252,7 +252,7 @@ data FSATrace a
       FSAQuery a
     | -- | Touching a file
       FSATouch a
-      deriving (Show,Eq,Ord,Data,Typeable,Functor)
+      deriving (Show,Eq,Ord,Data,Functor)
 
 
 -- | Parse the 'FSATrace' entries, ignoring anything you don't understand.

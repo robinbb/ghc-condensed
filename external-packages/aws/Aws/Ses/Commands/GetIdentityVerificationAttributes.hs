@@ -11,7 +11,6 @@ import qualified Data.ByteString.Char8 as BS
 import Data.Maybe (listToMaybe)
 import Control.Applicative
 import Data.Text.Encoding as T (encodeUtf8)
-import Data.Typeable
 import Text.XML.Cursor (($//), ($/), (&|), laxElement)
 import Prelude
 
@@ -20,7 +19,7 @@ import Aws.Ses.Core
 
 -- | Get verification status for a list of email addresses and/or domains
 data GetIdentityVerificationAttributes = GetIdentityVerificationAttributes [Text]
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 
 -- | ServiceConfiguration: 'SesConfiguration'
@@ -36,14 +35,14 @@ data IdentityVerificationAttributes = IdentityVerificationAttributes
     , ivVerificationStatus :: Text
     , ivVerificationToken :: Maybe Text
     }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 
 -- | The response sent back by Amazon SES after a
 -- 'GetIdentityVerificationAttributes' command.
 data GetIdentityVerificationAttributesResponse =
     GetIdentityVerificationAttributesResponse [IdentityVerificationAttributes]
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 
 instance ResponseConsumer GetIdentityVerificationAttributes GetIdentityVerificationAttributesResponse where

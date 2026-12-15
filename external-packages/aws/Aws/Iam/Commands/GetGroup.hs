@@ -13,7 +13,6 @@ import           Aws.Iam.Core
 import           Aws.Iam.Internal
 import           Control.Applicative
 import           Data.Text           (Text)
-import           Data.Typeable
 import           Prelude
 
 -- | Retrieves information about the given user.
@@ -23,7 +22,7 @@ import           Prelude
 --
 -- <http://docs.aws.amazon.com/IAM/latest/APIReference/API_GetUser.html>
 data GetUser = GetUser (Maybe Text)
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance SignQuery GetUser where
     type ServiceConfiguration GetUser = IamConfiguration
@@ -31,7 +30,7 @@ instance SignQuery GetUser where
         = iamAction' "GetUser" [("UserName",) <$> user]
 
 data GetUserResponse = GetUserResponse User
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer GetUser GetUserResponse where
     type ResponseMetadata GetUserResponse = IamMetadata

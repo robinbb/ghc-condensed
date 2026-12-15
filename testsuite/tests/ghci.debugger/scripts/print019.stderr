@@ -4,10 +4,10 @@
       Use :print or :force to determine these types
       Relevant bindings include it :: a1 (bound at <interactive>:10:1)
       Potentially matching instances:
-        instance Show TyCon -- Defined in ‘GHC.Internal.Show’
-        instance Show a => Show (List1 a) -- Defined at Test.hs:12:12
-        ...plus 32 others
-        ...plus 14 instances involving out-of-scope types
+        instance Show a => Show (List1 a) -- Defined at Test.hs:10:12
+        instance Show a => Show (MkT a) -- Defined at Test.hs:16:13
+        ...plus 31 others
+        ...plus 13 instances involving out-of-scope types
         (use -fprint-potential-instances to see them all)
     • In a stmt of an interactive GHCi command: print it
 

@@ -16,10 +16,9 @@ import Prelude (Integer, abs, toInteger)
 
 import Prelude (Show(..),Eq,Ord,Enum,Num(..),Real(..),Integral(..),Integer,error,(<), (>), otherwise, toInteger)
 import Data.Bits
-import Data.Typeable
 
 newtype Natural = Natural Integer
-    deriving (Eq,Ord,Enum,Typeable,Bits)
+    deriving (Eq,Ord,Enum,Bits)
 
 instance Show Natural where
     show (Natural i) = show i

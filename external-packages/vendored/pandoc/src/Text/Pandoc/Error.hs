@@ -33,7 +33,6 @@ import System.IO (IO)
 import Prelude (IOError, undefined)
 
 import Control.Exception (Exception, displayException)
-import Data.Typeable (Typeable)
 import Data.Word (Word8)
 import Data.Text (Text)
 import qualified Data.Text as T
@@ -78,7 +77,7 @@ data PandocError = PandocIOError Text IOError
                  | PandocCiteprocError CiteprocError
                  | PandocBibliographyError Text Text
                  | PandocInputNotTextError Text
-                 deriving (Show, Typeable, Generic)
+                 deriving (Show, Generic)
 
 instance Exception PandocError
  where

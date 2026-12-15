@@ -52,7 +52,7 @@ import           Prelude
 newtype Point f a = P (f a)
   deriving ( Eq, Ord, Show, Read, Monad, Functor, Applicative, Foldable
            , Traversable, Fractional , Num, Ix, Storable, Generic, Generic1
-           , Typeable, Data
+           , Data
            )
 
 data instance U.Vector    (Point f a) =  V_P !(U.Vector    (f a))
@@ -104,7 +104,7 @@ instance U.Unbox (f a) => G.Vector U.Vector (Point f a) where
 -- >>> sum (V2 1 2)
 -- 3
 data V2 a = V2 !a !a
-  deriving (Eq, Ord, Show, Read, Data, Typeable, Generic, Generic1)
+  deriving (Eq, Ord, Show, Read, Data, Generic, Generic1)
 
 instance Functor V2 where
   fmap f (V2 a b) = V2 (f a) (f b)
@@ -284,7 +284,7 @@ instance Bounded a => Bounded (V2 a) where
 
 -- | A 3-dimensional vector
 data V3 a = V3 !a !a !a
-  deriving (Eq, Ord, Show, Read, Data, Typeable, Generic, Generic1)
+  deriving (Eq, Ord, Show, Read, Data, Generic, Generic1)
 
 instance Functor V3 where
   fmap f (V3 a b c) = V3 (f a) (f b) (f c)
@@ -477,7 +477,7 @@ instance Bounded a => Bounded (V3 a) where
 
 -- | A 4-dimensional vector.
 data V4 a = V4 !a !a !a !a
-  deriving (Eq, Ord, Show, Read, Data, Typeable, Generic, Generic1)
+  deriving (Eq, Ord, Show, Read, Data, Generic, Generic1)
 
 instance Functor V4 where
   fmap f (V4 a b c d) = V4 (f a) (f b) (f c) (f d)

@@ -44,7 +44,6 @@ module Control.Concurrent.STM.TBQueue (
   ) where
 
 import           Control.Monad   (unless)
-import           Data.Typeable   (Typeable)
 import           GHC.Conc        (STM, TVar, newTVar, newTVarIO, orElse,
                                   readTVar, retry, writeTVar)
 import           Numeric.Natural (Natural)
@@ -59,7 +58,6 @@ data TBQueue a
              {-# UNPACK #-} !(TVar Natural) -- CW:  write capacity
              {-# UNPACK #-} !(TVar [a])     -- W:   elements written (head is most recent)
                             !(Natural)      -- CAP: initial capacity
-  deriving Typeable
 
 instance Eq (TBQueue a) where
   TBQueue a _ _ _ _ == TBQueue b _ _ _ _ = a == b

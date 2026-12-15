@@ -33,7 +33,7 @@ type ByteLength = Int
 data BlockCipherError = InputTooLong String
                       | AuthenticationFailed String
                       | Other String
-  deriving (Eq, Ord, Show, Read, Data, Typeable)
+  deriving (Eq, Ord, Show, Read, Data)
 
 instance X.Exception BlockCipherError
 

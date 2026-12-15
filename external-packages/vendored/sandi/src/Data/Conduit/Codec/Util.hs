@@ -19,7 +19,6 @@ import Data.Function (($))
 import Control.Monad (Monad(return))
 import Text.Show (Show)
 
-import Data.Typeable (Typeable)
 import Control.Exception (Exception)
 import Data.ByteString as BS (ByteString, append, null)
 import Data.Conduit (ConduitT, await, yield)
@@ -34,7 +33,7 @@ type DecFunc = ByteString -> Either (ByteString, ByteString) (ByteString, ByteSt
 type DecFuncFinal = ByteString -> Maybe ByteString
 
 data CodecDecodeException = CodecDecodeException ByteString
-    deriving (Typeable, Show)
+    deriving (Show)
 
 instance Exception CodecDecodeException
 

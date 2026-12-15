@@ -96,7 +96,6 @@ import Data.List.NonEmpty  (NonEmpty (..))
 import Data.Monoid         (Monoid (..))
 import Data.Nat            (Nat (..))
 import Data.Semigroup      (Semigroup (..))
-import Data.Typeable       (Typeable)
 
 import SafeCompat (coerce)
 
@@ -153,7 +152,6 @@ infixr 5 :::
 data Vec (n :: Nat) a where
     VNil  :: Vec 'Z a
     (:::) :: a -> Vec n a -> Vec ('S n) a
-  deriving (Typeable)
 
 -------------------------------------------------------------------------------
 -- Instances

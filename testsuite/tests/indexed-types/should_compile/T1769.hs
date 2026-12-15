@@ -4,10 +4,8 @@ module T1769 where
 
 import Data.Eq (Eq)
 
-import Data.Typeable
 
 data family T a
-deriving instance Typeable T
 -- deriving instance Functor T
 
 data instance T [b] = T1 | T2 b

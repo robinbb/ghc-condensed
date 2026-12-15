@@ -26,9 +26,9 @@ import Data.Generics
 
 -- Sample datatypes
 data T1 = T1a Int | T1b Double
-        deriving (Show, Eq, Typeable, Data)
+        deriving (Show, Eq, Data)
 data T2 = T2a T1 T2 | T2b
-        deriving (Show, Eq, Typeable, Data)
+        deriving (Show, Eq, Data)
 
 -- Eliminate a constructor if feasible
 elim' :: (Data y, Data x) => Constr -> y -> Maybe x

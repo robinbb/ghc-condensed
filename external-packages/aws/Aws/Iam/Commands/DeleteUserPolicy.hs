@@ -17,7 +17,6 @@ import           Aws.Core
 import           Aws.Iam.Core
 import           Aws.Iam.Internal
 import           Data.Text          (Text)
-import           Data.Typeable
 
 -- | Deletes the specified policy associated with the specified user.
 --
@@ -29,7 +28,7 @@ data DeleteUserPolicy
       , dupUserName   :: Text
       -- ^ Name of the user with whom the policy is associated.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance SignQuery DeleteUserPolicy where
     type ServiceConfiguration DeleteUserPolicy = IamConfiguration
@@ -40,7 +39,7 @@ instance SignQuery DeleteUserPolicy where
             ]
 
 data DeleteUserPolicyResponse = DeleteUserPolicyResponse
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer DeleteUserPolicy DeleteUserPolicyResponse where
     type ResponseMetadata DeleteUserPolicyResponse = IamMetadata

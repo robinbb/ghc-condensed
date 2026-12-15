@@ -10,13 +10,12 @@ import Data.Text (Text)
 import Control.Applicative
 import Data.Maybe (maybeToList)
 import Data.Text.Encoding as T (encodeUtf8)
-import Data.Typeable
 import Prelude
 import Aws.Core
 import Aws.Ses.Core
 
 data NotificationType = Bounce | Complaint
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 -- | Change or remove the Amazon SNS notification topic to which notification
 -- of the given type are published.
@@ -29,7 +28,7 @@ data SetIdentityNotificationTopic =
       , sntSnsTopic         :: Maybe Text
       -- ^ @Just@ the ARN of the SNS topic or @Nothing@ to unset the topic.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 -- | ServiceConfiguration: 'SesConfiguration'
 instance SignQuery SetIdentityNotificationTopic where
@@ -47,7 +46,7 @@ instance SignQuery SetIdentityNotificationTopic where
 -- | The response sent back by SES after the 'SetIdentityNotificationTopic'
 -- command.
 data SetIdentityNotificationTopicResponse = SetIdentityNotificationTopicResponse
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer SetIdentityNotificationTopic SetIdentityNotificationTopicResponse where
     type ResponseMetadata SetIdentityNotificationTopicResponse = SesMetadata

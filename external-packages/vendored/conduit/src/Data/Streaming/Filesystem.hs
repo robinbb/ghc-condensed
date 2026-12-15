@@ -22,7 +22,6 @@ import Text.Read (Read)
 import Text.Show (Show)
 import System.IO (FilePath, IO)
 
-import Data.Typeable (Typeable)
 
 #if WINDOWS
 
@@ -32,7 +31,6 @@ import Data.IORef (IORef, newIORef, readIORef, writeIORef)
 import System.Directory (doesFileExist, doesDirectoryExist)
 
 data DirStream = DirStream !Win32.HANDLE !Win32.FindData !(IORef Bool)
-    deriving Typeable
 
 openDirStream :: FilePath -> IO DirStream
 openDirStream fp = do
@@ -108,4 +106,4 @@ data FileType
     | FTDirectory
     | FTDirectorySym -- ^ symlink to a directory
     | FTOther
-    deriving (Show, Read, Eq, Ord, Typeable)
+    deriving (Show, Read, Eq, Ord)

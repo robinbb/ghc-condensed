@@ -59,7 +59,6 @@ with combinator is used to safely and conveniently bracket operations.
 >                               , newMVar,newEmptyMVar,putMVar,takeMVar,tryTakeMVar)
 > import Control.Exception(bracket_,uninterruptibleMask_,mask_)
 > import Control.Monad(join)
-> import Data.Typeable(Typeable)
 > import Data.Word(Word)
 
 The import list shows that most of the power of MVar's will be exploited, and
@@ -116,7 +115,7 @@ reprents a single unit of value stored in the semaphore.
 >                    , queueWait :: !(MVar ()) -- ^ Used as FIFO queue for waiter, held by head of queue.  Never updated.
 >                    , headWait :: !(MVar ())  -- ^ The head of the waiter queue blocks on headWait. Never updated.
 >                    }
->   deriving (Eq,Typeable)
+>   deriving (Eq)
 >
 > -- |'new' allows positive, zero, and negative initial values.  The initial value is forced here to
 > -- better localize errors.

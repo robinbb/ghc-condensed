@@ -48,7 +48,6 @@ import           Data.Char (ord)
 import qualified Data.Text as T
 import qualified Data.Text.Encoding as TE
 import           Data.Word (Word8)
-import           Data.Typeable (Typeable)
 
 import Data.Conduit
 import qualified Data.Conduit.List as CL
@@ -215,7 +214,6 @@ data TextException = DecodeException Codec Word8
                    | LengthExceeded Int
                    | TextException Exc.SomeException
                    | NewDecodeException !T.Text !Int !B.ByteString
-    deriving Typeable
 instance Show TextException where
     show (DecodeException codec w) = concat
         [ "Error decoding legacy Data.Conduit.Text codec "

@@ -22,7 +22,6 @@ import           Aws.Core
 import           Aws.Iam.Core
 import           Aws.Iam.Internal
 import           Data.Text        (Text)
-import           Data.Typeable
 import           Text.XML.Cursor  (content, laxElement, ($//), (&/))
 
 -- | Lists the user policies associated with the specified user.
@@ -39,7 +38,7 @@ data ListUserPolicies
       -- ^ Used for paginating requests. Specifies the maximum number of items
       -- to return in the response. Defaults to 100.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance SignQuery ListUserPolicies where
     type ServiceConfiguration ListUserPolicies = IamConfiguration
@@ -59,7 +58,7 @@ data ListUserPoliciesResponse
       -- must be passed with the next request to continue listing from the
       -- last position.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer ListUserPolicies ListUserPoliciesResponse where
     type ResponseMetadata ListUserPoliciesResponse = IamMetadata

@@ -45,7 +45,6 @@ import Data.Yaml.Config
     )
 import System.Console.CmdArgs
     ( Data
-    , Typeable
     , args
     , cmdArgs
     , details
@@ -226,7 +225,7 @@ data Args = Args
     , argCryptoCurrencies :: [String]
     , argDryRun :: Bool
     }
-    deriving (Data, Typeable, Show, Eq)
+    deriving (Data, Show, Eq)
 
 
 argSpec :: Args

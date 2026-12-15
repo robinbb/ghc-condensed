@@ -44,7 +44,7 @@ data Chart
     ChartBundle
   | -- | @chart.js@ CSS, usually unnecessary. See <https://www.chartjs.org/docs/latest/getting-started/integration.html#content-security-policy here>.
     ChartCSS
-  deriving (Eq, Ord, Show, Read, Bounded, Enum, Data, Typeable)
+  deriving (Eq, Ord, Show, Read, Bounded, Enum, Data)
 
 -- | A local file containing the minified chart.js code for 'version'.
 file :: Chart -> IO FilePath

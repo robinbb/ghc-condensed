@@ -42,7 +42,6 @@ import Data.Bifunctor
 import Data.Foldable
 import Data.Functor.Classes
 import Data.Traversable as T
-import Data.Typeable (Typeable)
 import GHC.Generics (Generic)
 
 -- | This type class generalizes over encodings of Free Monads.
@@ -54,7 +53,7 @@ instance Functor f => MonadFree f (Free f) where
     free = evalFree (Pure . Left) (Pure . Right)
     wrap = Impure
 
-data Free f a = Impure (f (Free f a)) | Pure a deriving (Generic, Typeable)
+data Free f a = Impure (f (Free f a)) | Pure a deriving (Generic)
 
 instance (Eq1 f) => Eq1 (Free f) where
  liftEq (==) (Pure a) (Pure b) = a == b

@@ -299,27 +299,10 @@ instance (Monoid a) => Monoid (Identity a) where
 # ifndef HASKELL98
 -- Typeable instances
 #  if __GLASGOW_HASKELL__ >= 708 && __GLASGOW_HASKELL__ < 710
-deriving instance Typeable Backwards
-deriving instance Typeable ContT
-deriving instance Typeable IdentityT
-deriving instance Typeable Lift
-deriving instance Typeable MaybeT
-deriving instance Typeable MonadTrans
-deriving instance Typeable Lazy.RWST
-deriving instance Typeable Strict.RWST
-deriving instance Typeable ReaderT
-deriving instance Typeable Reverse
-deriving instance Typeable Lazy.StateT
-deriving instance Typeable Strict.StateT
 #   if !(1)
-deriving instance Typeable ErrorT
-deriving instance Typeable ListT
 #   endif
 
 #   if !(MIN_VERSION_base(4,9,0))
-deriving instance Typeable Compose
-deriving instance Typeable MonadIO
-deriving instance Typeable Product
 #   endif
 #  endif
 
@@ -328,7 +311,6 @@ deriving instance Typeable Product
 deriving instance Typeable1 Identity
 deriving instance Data a => Data (Identity a)
 #   if __GLASGOW_HASKELL__ >= 708
-deriving instance Typeable 'Identity
 #   endif
 #  endif
 
@@ -344,7 +326,6 @@ deriving instance (Data (f a), Data (g a), Typeable f, Typeable g, Typeable a)
 -- Typeable/Data instances for Sum
 -- These are also present in Data.Functor.Sum in transformers-compat, but only
 -- these are reachable if using @transformers-0.4.0.0@
-deriving instance Typeable Sum
 deriving instance (Data (f a), Data (g a), Typeable f, Typeable g, Typeable a)
                => Data (Sum (f :: * -> *) (g :: * -> *) (a :: *))
 #    endif
@@ -731,7 +712,6 @@ instance Constructor MCInR where
 -- taking further action on it.
 deriving instance (Data a, Data b) => Data (Constant a b)
 #   if __GLASGOW_HASKELL__ < 710
-deriving instance Typeable Constant
 #   endif
 #  endif
 

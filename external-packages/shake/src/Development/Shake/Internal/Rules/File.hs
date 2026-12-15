@@ -13,7 +13,6 @@ module Development.Shake.Internal.Rules.File(
 
 import Control.Monad.Extra
 import Control.Monad.IO.Class
-import Data.Typeable
 import Data.List
 import Data.Maybe
 import qualified Data.ByteString.Char8 as BS
@@ -52,18 +51,16 @@ type instance RuleResult FileQ = FileR
 
 -- | The unique key we use to index File rules, to avoid name clashes.
 newtype FileQ = FileQ {fromFileQ :: FileName}
-    deriving (Typeable,Eq,Hashable,Binary,BinaryEx,NFData)
+    deriving (Eq,Hashable,Binary,BinaryEx,NFData)
 
 -- | Raw information about a file.
 data FileA = FileA {-# UNPACK #-} !ModTime {-# UNPACK #-} !FileSize FileHash
-    deriving (Typeable)
 
 -- | Result of a File rule, may contain raw file information and whether the rule did run this build
 data FileR = FileR { answer :: !(Maybe FileA) -- ^ Raw information about the file built by this rule.
                                               --   Set to 'Nothing' for 'phony' files.
                    , useLint :: !Bool       -- ^ Should we lint the resulting file
                    }
-    deriving (Typeable)
 
 -- | The types of file rule that occur.
 data Mode
@@ -79,7 +76,6 @@ data Answer
 
 -- | The file rules we use, first is the name (as pretty as you can get).
 data FileRule = FileRule String (FilePath -> Maybe Mode)
-    deriving Typeable
 
 
 ---------------------------------------------------------------------
@@ -143,7 +139,7 @@ data EqualCost
     = EqualCheap -- ^ The equality check was cheap.
     | EqualExpensive -- ^ The equality check was expensive, as the results are not trivially equal.
     | NotEqual -- ^ The values are not equal.
-      deriving (Eq,Ord,Show,Read,Typeable,Enum,Bounded)
+      deriving (Eq,Ord,Show,Read,Enum,Bounded)
 
 fileStoredValue :: ShakeOptions -> FileQ -> IO (Maybe FileA)
 fileStoredValue ShakeOptions{shakeChange=c, shakeNeedDirectory=allowDir} (FileQ x) = do

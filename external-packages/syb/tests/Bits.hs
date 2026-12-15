@@ -66,7 +66,7 @@ import CompanyDatatypes
 
 
 -- | We need bits and bit streams.
-data Bit = Zero | One deriving (Show, Eq, Typeable, Data)
+data Bit = Zero | One deriving (Show, Eq, Data)
 type Bin = [Bit]
 
 

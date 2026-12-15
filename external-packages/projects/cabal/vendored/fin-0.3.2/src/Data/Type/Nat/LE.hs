@@ -51,7 +51,6 @@ import Prelude (type (~))
 
 import Data.Boring   (Boring (..), Absurd (..))
 import Data.Type.Dec (Dec (..), Decidable (..), Neg)
-import Data.Typeable (Typeable)
 
 import Data.Type.Nat
 import TrustworthyCompat
@@ -67,7 +66,6 @@ import TrustworthyCompat
 data LEProof n m where
     LEZero :: LEProof 'Z m
     LESucc :: LEProof n m -> LEProof ('S n) ('S m)
-  deriving (Typeable)
 
 deriving instance Show (LEProof n m)
 

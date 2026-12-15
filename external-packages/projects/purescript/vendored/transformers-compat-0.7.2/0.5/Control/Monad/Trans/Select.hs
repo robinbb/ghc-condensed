@@ -60,9 +60,6 @@ import Control.Monad
 import qualified Control.Monad.Fail as Fail
 import Data.Functor.Identity
 
-#if !defined(HASKELL98) && __GLASGOW_HASKELL__ >= 708
-import Data.Typeable
-#endif
 
 #ifndef HASKELL98
 # ifdef GENERIC_DERIVING
@@ -189,9 +186,6 @@ instance (MonadIO m) => MonadIO (SelectT r m) where
     liftIO = lift . liftIO
     {-# INLINE liftIO #-}
 
-#if !defined(HASKELL98) && __GLASGOW_HASKELL__ >= 708
-deriving instance Typeable SelectT
-#endif
 
 -- | Convert a selection computation to a continuation-passing computation.
 selectToContT :: (Monad m) => SelectT r m a -> ContT r m a

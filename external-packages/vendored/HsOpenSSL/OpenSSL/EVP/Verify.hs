@@ -21,7 +21,6 @@ import Prelude (fromIntegral)
 import qualified Data.ByteString.Char8 as B8
 import qualified Data.ByteString.Lazy.Char8 as L8
 import qualified Data.ByteString.Unsafe as B8
-import           Data.Typeable
 import           Foreign
 import           Foreign.C
 import           OpenSSL.EVP.Digest
@@ -32,7 +31,7 @@ import           OpenSSL.Utils
 -- |@'VerifyStatus'@ represents a result of verification.
 data VerifyStatus = VerifySuccess
                   | VerifyFailure
-                    deriving (Show, Eq, Typeable)
+                    deriving (Show, Eq)
 
 
 foreign import capi unsafe "openssl/evp.h EVP_VerifyFinal"

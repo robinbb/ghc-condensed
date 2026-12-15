@@ -30,7 +30,6 @@ import qualified Data.ByteString              as B
 import qualified Data.ByteString.Lazy         as BL
 import           Data.Conduit                 (ConduitM, await, leftover, yield)
 import qualified Data.Conduit.Binary          as CB
-import           Data.Typeable                (Typeable)
 
 cf :: MonadThrow m
    => (CE.CryptoError -> ChaChaException)
@@ -45,7 +44,7 @@ data ChaChaException
   | DecryptNonceException !CE.CryptoError
   | DecryptKeyException !CE.CryptoError
   | MismatchedAuth
-  deriving (Show, Typeable)
+  deriving (Show)
 instance Exception ChaChaException
 
 initialize

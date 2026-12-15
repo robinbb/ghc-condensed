@@ -66,7 +66,7 @@ import qualified Data.Vector          as V
 -- conversion errors.
 
 newtype ConversionError = ConversionError String
-  deriving (Eq, Data, Typeable, Ord, Read, Show)
+  deriving (Eq, Data, Ord, Read, Show)
 
 instance ShowErrorComponent ConversionError where
   showErrorComponent (ConversionError msg) =

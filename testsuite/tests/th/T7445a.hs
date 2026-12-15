@@ -13,7 +13,7 @@ import Language.Haskell.TH
 
 data Expr
     =  IntExpr Integer
-    deriving (Show, Typeable, Data)
+    deriving (Show, Data)
 
 foo :: ExpQ
 foo = dataToExpQ (const Nothing) (IntExpr 1)

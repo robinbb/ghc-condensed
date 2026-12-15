@@ -7,7 +7,6 @@ import           Control.Exception            (Exception, toException,
 import           Control.Monad.IO.Class       (liftIO)
 import qualified Data.ByteString.Char8        as S
 import qualified Data.ByteString.Lazy.Char8   as L
-import           Data.Typeable                (Typeable)
 import           Data.XML.Types
 import           Test.Hspec
 import           Test.HUnit                   hiding (Test)
@@ -730,7 +729,7 @@ cursorForceM = do
   Cu.forceM DummyEx [Nothing, Just (1 :: Int)] @?= Nothing
 
 data DummyEx = DummyEx
-    deriving (Show, Typeable)
+    deriving (Show)
 instance Exception DummyEx
 
 showEq :: (Show a, Show b) => Either a b -> Either a b -> Assertion

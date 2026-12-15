@@ -71,7 +71,7 @@ import GHC.Generics
 newtype Identity a = Identity { runIdentity :: a }
     deriving ( Eq, Ord
 #if __GLASGOW_HASKELL__ >= 700
-             , Data, Typeable
+             , Data
 #endif
 #if __GLASGOW_HASKELL__ >= 704
              , Generic

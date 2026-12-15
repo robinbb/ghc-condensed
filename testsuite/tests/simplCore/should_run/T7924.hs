@@ -10,10 +10,9 @@ import Text.Show (Show)
 import System.IO (print)
 import Control.Exception (throwIO, Exception)
 import Control.Monad (when)
-import Data.Typeable (Typeable)
 import qualified Data.List.NonEmpty as NE
 
-data Boom = Boom deriving (Show, Typeable)
+data Boom = Boom deriving (Show)
 instance Exception Boom
 
 main = do

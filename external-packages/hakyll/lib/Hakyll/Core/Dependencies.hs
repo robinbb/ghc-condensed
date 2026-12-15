@@ -42,7 +42,6 @@ import qualified Data.Map                       as M
 import           Data.Maybe                     (fromMaybe)
 import           Data.Set                       (Set)
 import qualified Data.Set                       as S
-import           Data.Typeable                  (Typeable)
 
 
 --------------------------------------------------------------------------------
@@ -54,7 +53,7 @@ import           Hakyll.Core.Identifier.Pattern
 data DependencySelector
     = PatternDependency Pattern (Set Identifier)
     | IdentifierDependency Identifier
-    deriving (Show, Typeable)
+    deriving (Show)
 
 --------------------------------------------------------------------------------
 instance Binary DependencySelector where
@@ -73,7 +72,7 @@ instance Binary DependencySelector where
 data Dependency
     = Dependency DependencyKind DependencySelector
     | AlwaysOutOfDate
-    deriving (Show, Typeable)
+    deriving (Show)
 
 
 --------------------------------------------------------------------------------

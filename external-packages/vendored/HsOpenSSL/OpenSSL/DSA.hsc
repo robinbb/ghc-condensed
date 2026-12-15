@@ -41,7 +41,6 @@ import Prelude (Integer, fromIntegral)
 #include "HsOpenSSL.h"
 import Control.Monad
 import qualified Data.ByteString as BS
-import Data.Typeable
 import Foreign.C.String (CString)
 #if MIN_VERSION_base(4,5,0)
 import Foreign.C.Types (CChar(..), CInt(..))
@@ -58,11 +57,9 @@ import System.IO.Unsafe (unsafePerformIO)
 
 -- | The type of a DSA public key, includes parameters p, q, g and public.
 newtype DSAPubKey = DSAPubKey (ForeignPtr DSA)
-    deriving Typeable
 
 -- | The type of a DSA keypair, includes parameters p, q, g, public and private.
 newtype DSAKeyPair = DSAKeyPair (ForeignPtr DSA)
-    deriving Typeable
 
 -- DSAPubKey and DSAKeyPair are in fact the same type at the OpenSSL
 -- level, but we want to treat them differently for type-safety.

@@ -39,7 +39,6 @@ module Data.HashMap.Monoidal
 import Prelude hiding (lookup, map)
 import Data.Maybe (fromMaybe)
 import Data.Data (Data)
-import Data.Typeable (Typeable)
 
 #if MIN_VERSION_base(4,7,0)
 import qualified GHC.Exts as Exts
@@ -71,7 +70,7 @@ import qualified Witherable
 -- | A 'HashMap' with monoidal accumulation
 newtype MonoidalHashMap k a = MonoidalHashMap { getMonoidalHashMap :: M.HashMap k a }
     deriving ( Show, Read, Functor, Eq, NFData
-             , Foldable, Traversable, Data, Typeable, Hashable, Align
+             , Foldable, Traversable, Data, Hashable, Align
 #if MIN_VERSION_base(4,9,0)
              , Eq1
 #endif

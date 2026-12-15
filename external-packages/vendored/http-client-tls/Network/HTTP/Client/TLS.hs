@@ -63,7 +63,6 @@ import qualified Crypto.Hash.MD5 as MD5
 import Control.Arrow ((***))
 import Data.Base16.Types (extractBase16)
 import Data.ByteString.Base16 (encodeBase16')
-import Data.Typeable (Typeable)
 import Control.Monad.Catch (MonadThrow, throwM)
 import qualified Data.Map as Map
 import qualified Data.Text as T
@@ -288,7 +287,7 @@ setGlobalManager = writeIORef globalManager
 -- @since 0.3.3
 data DigestAuthException
     = DigestAuthException Request (Response ()) DigestAuthExceptionDetails
-    deriving (Show, Typeable)
+    deriving (Show)
 instance Exception DigestAuthException where
 #if MIN_VERSION_base(4, 8, 0)
     displayException = displayDigestAuthException
@@ -328,7 +327,7 @@ data DigestAuthExceptionDetails
     | WWWAuthenticateIsNotDigest
     | MissingRealm
     | MissingNonce
-    deriving (Show, Read, Typeable, Eq, Ord)
+    deriving (Show, Read, Eq, Ord)
 
 -- | Apply digest authentication to this request.
 --

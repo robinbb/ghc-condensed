@@ -13,7 +13,6 @@ import           Aws.Iam.Core
 import           Aws.Iam.Internal
 import           Control.Applicative
 import           Data.Text           (Text)
-import           Data.Typeable
 import           Prelude
 
 -- | Deletes the access key associated with the specified user.
@@ -26,7 +25,7 @@ data DeleteAccessKey
       , dakUserName    :: Maybe Text
       -- ^ User name with which the access key is associated.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance SignQuery DeleteAccessKey where
     type ServiceConfiguration DeleteAccessKey = IamConfiguration
@@ -37,7 +36,7 @@ instance SignQuery DeleteAccessKey where
             ]
 
 data DeleteAccessKeyResponse = DeleteAccessKeyResponse
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer DeleteAccessKey DeleteAccessKeyResponse where
     type ResponseMetadata DeleteAccessKeyResponse = IamMetadata

@@ -9,7 +9,6 @@ import Data.Eq (Eq)
 import Data.Ord (Ord)
 import Text.Show (Show)
 import Prelude (Integral)
-import Data.Typeable
 
 #include <openssl/ssl.h>
 
@@ -181,7 +180,7 @@ data SSLOption
     | SSL_OP_ENABLE_MIDDLEBOX_COMPAT
     | SSL_OP_NO_RENEGOTIATION
     | SSL_OP_CRYPTOPRO_TLSEXT_BUG
-      deriving (Eq, Ord, Show, Typeable)
+      deriving (Eq, Ord, Show)
 
 optionToIntegral :: Integral a => SSLOption -> a
 optionToIntegral SSL_OP_MICROSOFT_SESS_ID_BUG                  = #const SSL_OP_MICROSOFT_SESS_ID_BUG

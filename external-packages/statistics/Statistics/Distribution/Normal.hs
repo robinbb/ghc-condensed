@@ -41,7 +41,7 @@ import Prelude (Double, Floating(exp, log, pi, sqrt), Fractional((/)),
 import Control.Applicative
 import Data.Aeson            (FromJSON(..), ToJSON, Value(..), (.:))
 import Data.Binary           (Binary(..))
-import Data.Data             (Data, Typeable)
+import Data.Data             (Data)
 import GHC.Generics          (Generic)
 import Numeric.MathFunctions.Constants (m_sqrt_2, m_sqrt_2_pi)
 import Numeric.SpecFunctions (erfc, invErfc)
@@ -59,7 +59,7 @@ data NormalDistribution = ND {
     , stdDev     :: {-# UNPACK #-} !Double
     , ndPdfDenom :: {-# UNPACK #-} !Double
     , ndCdfDenom :: {-# UNPACK #-} !Double
-    } deriving (Eq, Typeable, Data, Generic)
+    } deriving (Eq, Data, Generic)
 
 instance Show NormalDistribution where
   showsPrec i (ND m s _ _) = defaultShow2 "normalDistr" m s i

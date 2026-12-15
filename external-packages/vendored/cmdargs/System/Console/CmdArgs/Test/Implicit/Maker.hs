@@ -6,13 +6,13 @@ import System.Console.CmdArgs
 import System.Console.CmdArgs.Test.Implicit.Util
 
 data Method = Debug | Release | Profile
-              deriving (Data,Typeable,Show,Eq)
+              deriving (Data,Show,Eq)
 
 data Maker
     = Wipe
     | Test {threads :: Int, extra :: [String]}
     | Build {threads :: Int, method :: Method, files :: [FilePath]}
-      deriving (Data,Typeable,Show,Eq)
+      deriving (Data,Show,Eq)
 
 threadsMsg x = x &= help "Number of threads to use" &= name "j" &= typ "NUM"
 

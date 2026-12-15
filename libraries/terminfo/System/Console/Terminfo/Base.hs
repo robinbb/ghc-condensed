@@ -69,7 +69,6 @@ import System.Environment (getEnv)
 import System.IO.Unsafe (unsafePerformIO)
 import System.IO
 import Control.Exception
-import Data.Typeable
 
 
 data TERMINAL
@@ -112,7 +111,6 @@ setupTerm term =
                 fmap Terminal $ newForeignPtr del_curterm cterm
 
 data SetupTermError = SetupTermError String
-                        deriving Typeable
 
 instance Show SetupTermError where
     show (SetupTermError str) = "setupTerm: " ++ str

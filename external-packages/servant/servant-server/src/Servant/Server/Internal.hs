@@ -944,7 +944,7 @@ instance HasServer api ctx => HasServer (Description desc :> api) ctx where
   hoistServerWithContext _ pc nt s = hoistServerWithContext (Proxy :: Proxy api) pc nt s
 
 -- | Singleton type representing a server that serves an empty API.
-data EmptyServer = EmptyServer deriving (Typeable, Eq, Show, Bounded, Enum)
+data EmptyServer = EmptyServer deriving (Eq, Show, Bounded, Enum)
 
 -- | Server for `EmptyAPI`
 emptyServer :: ServerT EmptyAPI m

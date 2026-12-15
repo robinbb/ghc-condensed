@@ -11,7 +11,6 @@ import  qualified Data.ByteString.Char8 as BS
 import Data.Maybe (catMaybes)
 import Control.Applicative
 import Data.Text.Encoding as T (encodeUtf8)
-import Data.Typeable
 import Text.XML.Cursor (($//), (&/), laxElement)
 import Prelude
 
@@ -25,10 +24,10 @@ data ListIdentities =
       , liMaxItems :: Maybe Int -- valid range is 1..100
       , liNextToken :: Maybe Text
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 data IdentityType = EmailAddress | Domain
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 -- | ServiceConfiguration: 'SesConfiguration'
 instance SignQuery ListIdentities where
@@ -48,7 +47,7 @@ instance SignQuery ListIdentities where
 -- | The response sent back by Amazon SES after a
 -- 'ListIdentities' command.
 data ListIdentitiesResponse = ListIdentitiesResponse [Text]
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 
 instance ResponseConsumer ListIdentities ListIdentitiesResponse where

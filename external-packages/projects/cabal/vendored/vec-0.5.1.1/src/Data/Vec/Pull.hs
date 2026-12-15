@@ -68,7 +68,6 @@ import Data.Monoid         (Monoid (..))
 import Data.Nat            (Nat (..))
 import Data.Proxy          (Proxy (..))
 import Data.Semigroup      (Semigroup (..))
-import Data.Typeable       (Typeable)
 
 --- Instances
 import qualified Data.Foldable as I (Foldable (..))
@@ -112,7 +111,6 @@ import qualified Data.Type.Nat as N
 -- It on purpose doesn't have /bad/ (fusion-wise) instances, like 'Traversable'.
 -- Generally, there aren't functions which would be __bad consumers__ or __bad producers__.
 newtype Vec n a = Vec { unVec :: Fin n -> a }
-  deriving (Typeable)
 
 instance (Eq a, N.SNatI n) => Eq (Vec n a) where
     Vec v == Vec u = all (\i -> u i == v i) F.universe

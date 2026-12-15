@@ -3,8 +3,6 @@ module Servant.API.Capture (Capture, Capture', CaptureAll) where
 
 import           Data.Kind
                  (Type)
-import           Data.Typeable
-                 (Typeable)
 import           GHC.TypeLits
                  (Symbol)
 -- | Capture a value from the request path under a certain type @a@.
@@ -17,7 +15,6 @@ type Capture = Capture' '[] -- todo
 
 -- | 'Capture' which can be modified. For example with 'Description'.
 data Capture' (mods :: [Type]) (sym :: Symbol) (a :: Type)
-    deriving (Typeable)
 
 -- | Capture all remaining values from the request path under a certain type
 -- @a@.
@@ -27,7 +24,6 @@ data Capture' (mods :: [Type]) (sym :: Symbol) (a :: Type)
 -- >>>            -- GET /src/*
 -- >>> type MyAPI = "src" :> CaptureAll "segments" Text :> Get '[JSON] SourceFile
 data CaptureAll (sym :: Symbol) (a :: Type)
-    deriving (Typeable)
 
 -- $setup
 -- >>> import Servant.API

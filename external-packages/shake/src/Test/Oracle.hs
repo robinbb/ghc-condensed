@@ -36,11 +36,11 @@ type instance RuleResult () = String
 type instance RuleResult Bool = Bool -- test results don't have to be a boolean
 
 newtype FileLen = FileLen FilePath
-    deriving (Eq,Show,NFData,Typeable,Hashable,Binary)
+    deriving (Eq,Show,NFData,Hashable,Binary)
 type instance RuleResult FileLen = Int
 
 newtype RandomType = RandomType (BinarySentinel String)
-    deriving (Eq,Show,NFData,Typeable,Hashable,Binary)
+    deriving (Eq,Show,NFData,Hashable,Binary)
 
 type instance RuleResult RandomType = Int
 type instance RuleResult T.RandomType = Int

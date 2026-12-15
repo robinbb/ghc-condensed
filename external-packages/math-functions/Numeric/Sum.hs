@@ -65,7 +65,7 @@ import Prelude (Double, Num(abs, (+), (-)))
 import Control.Arrow ((***))
 import Control.DeepSeq (NFData(..))
 import Data.Bits (shiftR)
-import Data.Data (Typeable, Data)
+import Data.Data (Data)
 import Data.Semigroup               (Semigroup(..)) -- Needed for GHC <8.4
 import Data.Vector.Generic          (Vector(..))
 import Data.Vector.Generic.Mutable (MVector(..))
@@ -105,7 +105,7 @@ instance Summation Double where
 -- recommended.  In practice, 'KBNSum' is both 30% faster and more
 -- accurate.
 data KahanSum = KahanSum {-# UNPACK #-} !Double {-# UNPACK #-} !Double
-              deriving (Eq, Show, Typeable, Data)
+              deriving (Eq, Show, Data)
 
 instance U.Unbox KahanSum
 newtype instance U.MVector s KahanSum = MV_KahanSum (U.MVector s (Double, Double))
@@ -185,7 +185,7 @@ kahan (KahanSum sum _) = sum
 -- computationally costly than plain Kahan summation, but is /always/
 -- at least as accurate.
 data KBNSum = KBNSum {-# UNPACK #-} !Double {-# UNPACK #-} !Double
-            deriving (Eq, Show, Typeable, Data)
+            deriving (Eq, Show, Data)
 
 instance U.Unbox KBNSum
 newtype instance U.MVector s KBNSum = MV_KBNSum (U.MVector s (Double, Double))
@@ -273,7 +273,7 @@ kbn (KBNSum sum c) = sum + c
 data KB2Sum = KB2Sum {-# UNPACK #-} !Double
                      {-# UNPACK #-} !Double
                      {-# UNPACK #-} !Double
-            deriving (Eq, Show, Typeable, Data)
+            deriving (Eq, Show, Data)
 
 instance U.Unbox KB2Sum
 newtype instance U.MVector s KB2Sum = MV_KB2Sum (U.MVector s (Double, Double, Double))

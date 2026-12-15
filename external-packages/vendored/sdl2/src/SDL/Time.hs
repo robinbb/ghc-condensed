@@ -36,7 +36,6 @@ import Prelude (Fractional((/)), fromIntegral)
 
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Data (Data)
-import Data.Typeable
 import Data.Word
 import Foreign
 import GHC.Generics (Generic)
@@ -75,7 +74,7 @@ data RetriggerTimer
     -- ^ Retrigger the timer again in a given number of milliseconds.
   | Cancel
     -- ^ Cancel future invocations of this timer.
-  deriving (Data, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Data, Eq, Generic, Ord, Read, Show)
 
 -- | A 'TimerCallback' is called with the interval size of the callback. It can return information as to whether or not the timer should continue to exist.
 type TimerCallback = Word32 -> IO RetriggerTimer

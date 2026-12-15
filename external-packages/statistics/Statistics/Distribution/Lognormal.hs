@@ -41,7 +41,7 @@ import Prelude (Double, Floating(exp, log, logBase, sqrt), Fractional((/)),
 
 import Data.Aeson            (FromJSON, ToJSON)
 import Data.Binary           (Binary (..))
-import Data.Data             (Data, Typeable)
+import Data.Data             (Data)
 import GHC.Generics          (Generic)
 import Numeric.MathFunctions.Constants (m_huge, m_sqrt_2_pi)
 import Numeric.SpecFunctions (expm1, log1p)
@@ -54,7 +54,7 @@ import Statistics.Internal
 
 -- | The lognormal distribution.
 newtype LognormalDistribution = LND N.NormalDistribution
-    deriving (Eq, Typeable, Data, Generic)
+    deriving (Eq, Data, Generic)
 
 instance Show LognormalDistribution where
   showsPrec i (LND d) = defaultShow2 "lognormalDistr" m s i

@@ -30,13 +30,13 @@ import           Control.Monad (guard, void, when)
 import           Data.Attoparsec.ByteString.Char8
 import           Data.ByteString (ByteString)
 import qualified Data.ByteString.Char8 as BS
-import           Data.Data (Data, Typeable)
+import           Data.Data (Data)
 import           GHC.Generics (Generic)
 import qualified Text.Read as Read
 
 -- | Represents an email address.
 data EmailAddress = EmailAddress ByteString ByteString
-    deriving (Eq, Ord, Data, Typeable, Generic)
+    deriving (Eq, Ord, Data, Generic)
 
 -- | Creates an email address without validating it.
 --   You should only use this when reading data from

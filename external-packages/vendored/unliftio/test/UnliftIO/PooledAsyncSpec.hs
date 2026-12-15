@@ -13,7 +13,7 @@ import Data.Functor ((<$>))
 import UnliftIO
 
 data MyPooledException = PoolHellException
-                         deriving (Show, Typeable)
+                         deriving (Show)
 
 instance Exception MyPooledException
 

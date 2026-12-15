@@ -23,13 +23,13 @@ data Expr  =  IntExpr Integer
            |  AntiIntExpr String
            |  BinopExpr BinOp Expr Expr
            |  AntiExpr String
-    deriving(Typeable, Data)
+    deriving(Data)
 
 data BinOp  =  AddOp
             |  SubOp
             |  MulOp
             |  DivOp
-    deriving(Typeable, Data)
+    deriving(Data)
 
 eval :: Expr -> Integer
 eval (IntExpr n)        = n

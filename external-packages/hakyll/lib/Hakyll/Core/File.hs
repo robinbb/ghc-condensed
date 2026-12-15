@@ -26,7 +26,6 @@ import Prelude (error)
 
 --------------------------------------------------------------------------------
 import           Data.Binary                   (Binary (..))
-import           Data.Typeable                 (Typeable)
 #if MIN_VERSION_directory(1,2,6)
 import           System.Directory              (copyFileWithMetadata)
 #else
@@ -52,7 +51,7 @@ import           Hakyll.Core.Writable
 --------------------------------------------------------------------------------
 -- | This will copy any file directly by using a system call
 newtype CopyFile = CopyFile FilePath
-    deriving (Binary, Eq, Ord, Show, Typeable)
+    deriving (Binary, Eq, Ord, Show)
 
 
 --------------------------------------------------------------------------------
@@ -72,7 +71,6 @@ copyFileCompiler = do
 
 --------------------------------------------------------------------------------
 newtype TmpFile = TmpFile FilePath
-    deriving (Typeable)
 
 
 --------------------------------------------------------------------------------

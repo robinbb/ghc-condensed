@@ -59,7 +59,6 @@ import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Data (Data)
 import Data.Maybe (fromMaybe)
 import Data.StateVar
-import Data.Typeable
 import Foreign.C
 import GHC.Generics (Generic)
 import SDL.Exception
@@ -75,7 +74,7 @@ data AccelerometerJoystickOptions
   | AccelerometerIsJoystick
     -- ^ List real joysticks along with the accelerometer as if it were a 3 axis
     -- joystick (the default)
-  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show)
 
 -- | A hint that specifies how 3D acceleration is used to accelerate the SDL
 -- screen surface. By default SDL tries to make a best guess whether to use
@@ -88,7 +87,7 @@ data FramebufferAccelerationOptions
   | Enable3DOpenGLES -- ^ Enable 3D acceleration using OpenGLES
   | Enable3DOpenGLES2 -- ^ Enable 3D acceleration using OpenGLES2
   | Enable3DSoftware -- ^ Enable 3D acceleration using software rendering
-  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show)
 
 -- | A hint that specifies whether ctrl+click should generate a right-click event
 -- on Mac. By default holding ctrl while left clicking will not generate a right
@@ -96,14 +95,14 @@ data FramebufferAccelerationOptions
 data MacCTRLClickOptions
   = NoRightClick -- ^ Disable emulating right click
   | EmulateRightClick -- ^ Enable emulating right click
-  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show)
 
 -- | A hint that specifies whether relative mouse mode is implemented using mouse
 -- warping. By default SDL will use raw input for relative mouse mode
 data MouseModeWarpOptions
   = MouseRawInput -- ^ Relative mouse mode uses the raw input
   | MouseWarping -- ^ Relative mouse mode uses mouse warping
-  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show)
 
 -- | A hint that specifies which render driver to use. By default the first one
 -- in the list that is available on the current platform is chosen.
@@ -113,14 +112,14 @@ data RenderDrivers
   | OpenGLES
   | OpenGLES2
   | Software
-  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show)
 
 -- | A hint that specifies whether the OpenGL render driver uses shaders.
 -- By default shaders are used if OpenGL supports them.
 data RenderOpenGLShaderOptions
   = DisableShaders -- ^ Disable shaders
   | EnableShaders -- ^ Enable shaders, if they are available
-  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show)
 
 -- | A hint that specifies scaling quality. By default nearest pixel sampling is
 -- used.
@@ -128,7 +127,7 @@ data RenderScaleQuality
   = ScaleNearest -- ^ Nearest pixel sampling
   | ScaleLinear -- ^ linear filtering (supported by OpenGL and Direct3D)
   | ScaleBest -- ^ Anisotropic filtering (supported by Direct3D)
-  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show)
 
 -- | A hint that specifies whether sync to vertical refresh is enabled or
 -- disabled to avoid tearing. By default SDL uses the flag passed into calls
@@ -136,7 +135,7 @@ data RenderScaleQuality
 data RenderVSyncOptions
   = DisableVSync
   | EnableVSync
-  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show)
 
 -- | A hint that specifies which shader compiler to preload when using the Chrome
 -- ANGLE binaries. By default @d3dcompiler_46.dll@ will be used.
@@ -144,7 +143,7 @@ data VideoWinD3DCompilerOptions
   = D3DVistaOrLater -- ^ Use @d3dcompiler_46.dll@, best for Vista or later
   | D3DXPSupport -- ^ Use @d3dcompiler_43.dll@ for XP support
   | D3DNone -- ^ Do not load any library, useful if you compiled ANGLE from source and included the compiler in your binaries
-  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show)
 
 -- | The 'Hint' type exports a well-typed interface to SDL's concept of
 -- <https://wiki.libsdl.org/SDL2/CategoryHints hints>. This type has instances for
@@ -176,7 +175,7 @@ data HintPriority
   = DefaultPriority -- ^ Low priority, used for default values
   | NormalPriority -- ^ Medium priority
   | OverridePriority -- ^ High priority
-  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show)
 
 -- | Set the value of a hint, applying priority rules for when there is a
 -- conflict. Ordinarily, a hint will not be set if there is an existing override

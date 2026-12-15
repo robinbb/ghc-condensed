@@ -42,7 +42,6 @@ import Control.Monad (when, (<=<), liftM, liftM2, liftM3, liftM4)
 import qualified Control.Monad.Fail as Fail
 import Data.Traversable (mapM)
 import Data.Maybe (fromMaybe)
-import Data.Typeable
 import Data.Data hiding (Fixity)
 #if __GLASGOW_HASKELL__ < 710
 import Control.Applicative ((<$))
@@ -53,7 +52,7 @@ import qualified Data.List.NonEmpty as NE
 -- | Operator fixities are represented by their associativity
 --   (left, right or none) and their precedence (0-9).
 data Fixity = Fixity (Assoc ()) Int (QName ())
-  deriving (Eq,Ord,Show,Typeable,Data)
+  deriving (Eq,Ord,Show,Data)
 
 -- | All AST elements that may include expressions which in turn may
 --   need fixity tweaking will be instances of this class.

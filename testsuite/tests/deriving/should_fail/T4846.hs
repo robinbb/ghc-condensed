@@ -33,7 +33,7 @@ instance A Bool where
     mk = True
 
 newtype BOOL = BOOL Bool
-  deriving (Typeable, A)
+  deriving (A)
 
 instance B Bool
 deriving instance B BOOL   --dfunBB

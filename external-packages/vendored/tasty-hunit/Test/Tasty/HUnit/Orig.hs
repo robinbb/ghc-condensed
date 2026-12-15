@@ -16,7 +16,6 @@ import System.IO (IO)
 
 import qualified Control.Exception as E
 import Control.Monad
-import Data.Typeable (Typeable)
 import Data.CallStack
 
 -- Interfaces
@@ -141,7 +140,7 @@ instance (AssertionPredicable t) => AssertionPredicable (IO t)
 
 -- | Exception thrown by 'assertFailure' etc.
 data HUnitFailure = HUnitFailure (Maybe SrcLoc) String
-    deriving (Eq, Show, Typeable)
+    deriving (Eq, Show)
 instance E.Exception HUnitFailure where
   displayException (HUnitFailure mbloc s) = prependLocation mbloc s
 

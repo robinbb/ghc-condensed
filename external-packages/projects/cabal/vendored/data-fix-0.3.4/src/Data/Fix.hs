@@ -260,7 +260,6 @@ instance NFData1 f => NFData (Fix f) where
 
 #ifdef __GLASGOW_HASKELL__
 #if HAS_POLY_TYPEABLE
-deriving instance Typeable Fix
 deriving instance (Typeable f, Data (f (Fix f))) => Data (Fix f)
 #else
 instance Typeable1 f => Typeable (Fix f) where

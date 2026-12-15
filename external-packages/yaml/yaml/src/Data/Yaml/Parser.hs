@@ -40,7 +40,6 @@ import Data.Semigroup (Semigroup(..))
 import Data.Text (Text, pack, unpack)
 import Data.Text.Encoding (decodeUtf8)
 import Data.Text.Read (signed, decimal)
-import Data.Typeable (Typeable)
 
 import Text.Libyaml
 
@@ -163,7 +162,7 @@ data YamlParseException
     = UnexpectedEndOfEvents
     | UnexpectedEvent Event
     | FromYamlException Text
-    deriving (Show, Typeable)
+    deriving (Show)
 instance Exception YamlParseException
 
 sinkValue :: MonadThrow m => ConduitM Event o (WriterT AnchorMap m) YamlValue

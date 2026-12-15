@@ -34,7 +34,6 @@ import Prelude (Integer, Integral(toInteger), Num((+), (-)), ($!))
 
 import Control.Concurrent.STM
 import Control.Monad
-import Data.Typeable
 import Numeric.Natural
 
 -- | 'TSem' is a transactional semaphore.  It holds a certain number
@@ -52,7 +51,7 @@ import Numeric.Natural
 --
 -- @since 2.4.2
 newtype TSem = TSem (TVar Integer)
-  deriving (Eq, Typeable)
+  deriving (Eq)
 
 -- | Construct new 'TSem' with an initial counter value.
 --

@@ -48,7 +48,6 @@ import Prelude (fromIntegral)
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Bits
 import Data.Data (Data)
-import Data.Typeable
 import Data.Word
 import Foreign.C.String
 import Foreign.Marshal.Alloc
@@ -86,7 +85,7 @@ data KeyModifier = KeyModifier
   , keyModifierNumLock    :: Bool
   , keyModifierCapsLock   :: Bool
   , keyModifierAltGr      :: Bool
-  } deriving (Data, Eq, Ord, Read, Generic, Show, Typeable)
+  } deriving (Data, Eq, Ord, Read, Generic, Show)
 
 instance FromNumber KeyModifier Word32 where
   fromNumber m' = let m = m' in KeyModifier
@@ -163,7 +162,7 @@ data Keysym = Keysym
     -- ^ SDL's virtual key representation for this key
   , keysymModifier :: KeyModifier
     -- ^ A set of modifiers that were held at the time this data was generated
-  } deriving (Data, Eq, Generic, Ord, Read, Show, Typeable)
+  } deriving (Data, Eq, Generic, Ord, Read, Show)
 
 -- | Get a snapshot of the current state of the keyboard.
 --

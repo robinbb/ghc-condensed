@@ -12,8 +12,6 @@ data Foo = Bar
 
 data Baz = Quux
 
-deriving instance Typeable Baz  -- shouldn't error
-deriving instance Typeable Quux
 
 rep1 = typeRep (Proxy :: Proxy Bool)
 rep2 = typeRep (Proxy :: Proxy 'True)

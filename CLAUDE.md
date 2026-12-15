@@ -933,6 +933,44 @@ which leaves exactly the new format (T18172). extendedliterals01's
 suppression was "needed on 32bit": on a 32-bit target the literals it hid
 are errors now; this fork builds for x86_64.
 
+A derived Typeable instance is an error with no flag as well (2026-12-14,
+`DELETED-WARNINGS.md`): `Typeable` in a deriving clause, or a standalone
+`deriving instance Typeable T` (of a promoted constructor or a data family
+too), stops the module (GHC-90584), under `-w` too; GHC skipped it with a
+warning in `-Wall`, every type having had its instance since 7.10, and the
+instance is still skipped. The fix is textual: `_build-work/rewrite-dt.rb`
+(`scan`, `fix`, `--corpus` for the manifest paths and vendored copies)
+deletes the Typeable item of a deriving clause (the clause when alone), a
+standalone declaration whose derived class is Typeable (a context naming
+Typeable, as the compiler's own `deriving instance (Typeable p, ...) => Data
+...`, is left), and then the Typeable import the file no longer needs: an
+item, a declaration that listed Typeable alone, or a whole `import
+Data.Typeable`, `import Data.Data` or `import Data.Dynamic` none of whose
+exported names (read from base's sources) the code outside imports uses; a
+CPP conditional this edit left empty goes with its lines. A text tool that
+masks comments must keep `#` lines visible when it looks for an import's
+continuation lines, since a blanked CPP line reads as an indented
+continuation: the first run deleted `#endif` and the next `#if` with an
+import and moved async's `import Data.Bifunctor` into a dead branch, which
+only the tier build showed. `$S/shift-dt.rb` then moves `Base.hs:L:C`
+positions in the expected outputs of the same directory for the deleted
+lines, call stacks included. The sweep (122 sites in 59 test-root files) and
+the corpus typecheck scan (1,704 sites in 213 components) confirmed the text
+scan file for file, with no Template Haskell site; the deleting tool is the
+record (240 tree sites in 107 files, 3,276 corpus sites in 884). A test
+about Typeable deriving keeps its point without the clause (T7704, T8950,
+TypeableAuto: the automatic instances answer `typeRep`), the flag's own test
+is compile_fail with the error, and a pretty-printer test of OVERLAPS
+pragmas on standalone deriving derives `Read` instead (Ppr013). Hadrian's
+`hadrian/src/Settings/Warnings.hs` passes `-Wno-` flags to stage-1 packages
+in two stage lists (nine packages carried `-Wno-deriving-typeable`), and the
+`ghc -M` dependency step rejects an unknown flag before any module compiles,
+so a warning-flag removal greps `hadrian/src` as well as the cabal files and
+pragmas. Ruby traps met on the way: `String#sub` with a string replacement
+reads `\5` and `\0` as back-references (use the block form), `scan` with one
+capture group drops the other alternative's matches (group both), and a
+`sub` call clobbers `$1`.
+
 The `-fwarn-⟨wflag⟩` and `-fno-warn-⟨wflag⟩` spellings, `-Wnot` and twelve
 deprecated warning names are gone (2026-12-13, `DELETED-WARNINGS.md`): a
 flag is spelt `-W`, `-Wno-`, `-Werror=`, `-Wwarn=` or `-Wno-error=` only,

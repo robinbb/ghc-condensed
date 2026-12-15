@@ -40,7 +40,6 @@ import           Data.Aeson
 import           Data.Default
 import           Data.Maybe
 import qualified Data.Text           as T
-import           Data.Typeable
 import qualified Data.Vector         as V
 -------------------------------------------------------------------------------
 import           Aws.Core
@@ -60,7 +59,7 @@ data Slice = Slice {
     , sliceCond :: Maybe Condition
     -- ^ An optional condition specified on the range component, if
     -- present, of the primary key or index being used.
-    }  deriving (Eq,Show,Read,Ord,Typeable)
+    }  deriving (Eq,Show,Read,Ord)
 
 
 
@@ -84,7 +83,7 @@ data Query = Query {
     , qIndex         :: Maybe T.Text
     -- ^ Whether to use a secondary/global index
     , qConsistent    :: Bool
-    } deriving (Eq,Show,Read,Ord,Typeable)
+    } deriving (Eq,Show,Read,Ord)
 
 
 -------------------------------------------------------------------------------

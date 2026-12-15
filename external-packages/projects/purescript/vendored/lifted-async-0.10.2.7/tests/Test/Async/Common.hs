@@ -6,7 +6,6 @@ module Test.Async.Common
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-import Data.Typeable
 
 import Control.Exception.Lifted
 import Test.Tasty as X
@@ -17,6 +16,6 @@ value :: Int
 value = 42
 
 data TestException = TestException
-  deriving (Eq, Show, Typeable)
+  deriving (Eq, Show)
 
 instance Exception TestException

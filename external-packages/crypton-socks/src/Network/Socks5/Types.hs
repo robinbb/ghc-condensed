@@ -34,7 +34,7 @@ import Prelude (Integral(quotRem), error, fromIntegral)
 
 import           Control.Exception ( Exception )
 import           Data.ByteString ( ByteString )
-import           Data.Data ( Data, Typeable )
+import           Data.Data ( Data )
 import qualified Data.List as L
 import           Data.Word ( Word8 )
 import           Network.Socket ( HostAddress, HostAddress6, PortNumber )
@@ -139,7 +139,7 @@ data SocksReply =
     -- ^ The server reports that the request succeeded.
   | SocksReplyError SocksError
     -- ^ The server reports that the request did not succeed.
-  deriving (Eq, Data, Ord, Show, Typeable)
+  deriving (Eq, Data, Ord, Show)
 
 -- | Type representing SOCKS errors that can be part of a SOCKS reply.
 data SocksError =
@@ -161,14 +161,14 @@ data SocksError =
     -- ^ Address type not supported.
   | SocksErrorOther Word8
     -- ^ Other error. Unassigned in SOCKS Protocol Version 5.
-  deriving (Eq, Data, Ord, Show, Typeable)
+  deriving (Eq, Data, Ord, Show)
 
 -- | Type representing exceptions.
 data SocksVersionNotSupported =
     SocksVersionNotSupported
     -- ^ The SOCKS protocol version is not supported. This library only
     -- implements SOCKS Protocol Version 5.
-  deriving (Data, Show, Typeable)
+  deriving (Data, Show)
 
 instance Exception SocksError
 

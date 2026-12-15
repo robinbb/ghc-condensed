@@ -16,9 +16,8 @@ import Data.Encoding.Base
 import Data.Encoding.ByteSource
 import Data.Encoding.ByteSink
 import Data.Encoding.Exception
-import Data.Typeable
 
-data ASCII = ASCII deriving (Show,Eq,Typeable)
+data ASCII = ASCII deriving (Show,Eq)
 
 instance Encoding ASCII where
     decodeChar _ = do

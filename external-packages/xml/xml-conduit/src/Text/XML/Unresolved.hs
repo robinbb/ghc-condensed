@@ -53,7 +53,6 @@ import           Data.Maybe                   (isJust, mapMaybe)
 import           Data.Text                    (Text)
 import qualified Data.Text                    as T
 import qualified Data.Text.Lazy               as TL
-import           Data.Typeable                (Typeable)
 import           Data.XML.Types
 import           Prelude                      hiding (readFile, writeFile)
 import           System.IO.Unsafe             (unsafePerformIO)
@@ -94,7 +93,6 @@ data InvalidEventStream = ContentAfterRoot P.EventPos
                         | InvalidInlineDoctype P.EventPos
                         | MissingEndElement Name (Maybe P.EventPos)
                         | UnterminatedInlineDoctype
-    deriving Typeable
 instance Exception InvalidEventStream
 instance Show InvalidEventStream where
     show (ContentAfterRoot (pos, e)) = mShowPos pos ++ "Found content after root element: " ++ prettyShowE e

@@ -13,7 +13,6 @@ import Data.String (String)
 import Text.Show (Show(show))
 
 import GHC.Generics
-import Data.Typeable (Typeable)
 
 -------------------------------------------------------------------------------
 -- Generic class
@@ -119,7 +118,7 @@ data Foo0 = Foo0
     , foo0Field18 :: !(Maybe Bool)
     , foo0Field19 :: !Bool
     }
-  deriving (Eq, Ord, Show, Typeable, Generic)
+  deriving (Eq, Ord, Show, Generic)
 
 instance Bar Foo0
 instance Quu Foo0
@@ -146,7 +145,7 @@ data Foo1 = Foo1
     , foo1Field18 :: !(Maybe Bool)
     , foo1Field19 :: !Bool
     }
-  deriving (Eq, Ord, Show, Typeable, Generic)
+  deriving (Eq, Ord, Show, Generic)
 
 instance Bar Foo1
 instance Quu Foo1
@@ -173,7 +172,7 @@ data Foo2 = Foo2
     , foo2Field18 :: !(Maybe Bool)
     , foo2Field19 :: !Bool
     }
-  deriving (Eq, Ord, Show, Typeable, Generic)
+  deriving (Eq, Ord, Show, Generic)
 
 instance Bar Foo2
 instance Quu Foo2
@@ -200,7 +199,7 @@ data Foo3 = Foo3
     , foo3Field18 :: !(Maybe Bool)
     , foo3Field19 :: !Bool
     }
-  deriving (Eq, Ord, Show, Typeable, Generic)
+  deriving (Eq, Ord, Show, Generic)
 
 instance Bar Foo3
 instance Quu Foo3

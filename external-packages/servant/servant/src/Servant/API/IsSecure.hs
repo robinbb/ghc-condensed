@@ -9,8 +9,6 @@ import Data.Ord (Ord)
 import Text.Read (Read)
 import Text.Show (Show)
 
-import           Data.Typeable
-                 (Typeable)
 import           GHC.Generics
                  (Generic)
 
@@ -27,7 +25,7 @@ data IsSecure = Secure    -- ^ the connection to the server
                           --   is secure (HTTPS)
               | NotSecure -- ^ the connection to the server
                           --   is not secure (HTTP)
-  deriving (Eq, Show, Read, Generic, Ord, Typeable)
+  deriving (Eq, Show, Read, Generic, Ord)
 
 -- $issecure
 --

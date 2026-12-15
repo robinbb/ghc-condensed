@@ -64,7 +64,7 @@ import System.Posix.Files.ByteString
 
 -- A piece of file information, where 0 and 1 are special (see fileInfo* functions)
 newtype FileInfo a = FileInfo Word32
-    deriving (Typeable,Hashable,Binary,Storable,NFData)
+    deriving (Hashable,Binary,Storable,NFData)
 
 noFileHash :: FileHash
 noFileHash = FileInfo 1   -- Equal to nothing

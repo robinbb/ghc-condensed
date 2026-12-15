@@ -5,7 +5,6 @@ module T9583 where
 
 import Data.Binary      ( Binary(..) )
 import Data.Data        ( Data )
-import Data.Typeable    ( Typeable )  
 import GHC.Generics     ( Generic )
 
 data T = A
@@ -13,6 +12,6 @@ data T = A
        | C T
        | D T T
        | E T T
-  deriving (Data, Generic, Typeable)
+  deriving (Data, Generic)
 
 instance Binary T

@@ -46,7 +46,6 @@ import Prelude (error)
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Data (Data)
 import Data.StateVar
-import Data.Typeable
 import Foreign hiding (void, throwIfNull, throwIfNeg, throwIfNeg_)
 import Foreign.C.Types
 import GHC.Generics (Generic)
@@ -87,7 +86,7 @@ data OpenGLConfig = OpenGLConfig
   , glStencilPrecision   :: CInt    -- ^ Defaults to @8@.
   , glMultisampleSamples :: CInt    -- ^ Defaults to @1@.
   , glProfile            :: Profile -- ^ Defaults to 'Compatibility' 'Normal' @2 1@.
-  } deriving (Eq, Generic, Ord, Read, Show, Typeable)
+  } deriving (Eq, Generic, Ord, Read, Show)
 
 -- | The profile a driver should use when creating an OpenGL context.
 data Profile
@@ -97,7 +96,7 @@ data Profile
     -- ^ Use the compatibilty profile with a given major and minor version. The compatibility profile allows you to use deprecated functions such as immediate mode
   | ES Mode CInt CInt
     -- ^ Use an OpenGL profile for embedded systems
-  deriving (Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Eq, Generic, Ord, Read, Show)
 
 -- | The mode a driver should use when creating an OpenGL context.
 data Mode
@@ -105,11 +104,11 @@ data Mode
     -- ^ A normal profile with no special debugging support
   | Debug
     -- ^ Use a debug context, allowing the usage of extensions such as @GL_ARB_debug_output@
-  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show)
 
 -- | A created OpenGL context.
 newtype GLContext = GLContext Raw.GLContext
-  deriving (Eq, Typeable)
+  deriving (Eq)
 
 -- | Create a new OpenGL context and makes it the current context for the
 -- window.
@@ -161,7 +160,7 @@ data SwapInterval
   | SynchronizedUpdates
     -- ^ The buffer swap is synchronized with the vertical retrace
   | LateSwapTearing
-  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show)
 
 instance ToNumber SwapInterval CInt where
   toNumber ImmediateUpdates = 0

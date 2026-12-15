@@ -65,7 +65,7 @@ import Prelude (Double, Fractional((/)), Num(abs, (*), (+), (-)),
 
 import           Data.Binary            (Binary)
 import           Data.Aeson             (ToJSON,FromJSON)
-import           Data.Data              (Data,Typeable)
+import           Data.Data              (Data)
 import           Data.Default.Class
 import qualified Data.Foldable        as F
 import           Data.Vector.Generic ((!))
@@ -141,7 +141,7 @@ weightedAvg k q x
 --   meaning of parameters is described in [Hyndman1996] in section
 --   \"Piecewise linear functions\"
 data ContParam = ContParam {-# UNPACK #-} !Double {-# UNPACK #-} !Double
-  deriving (Show,Eq,Ord,Data,Typeable,Generic)
+  deriving (Show,Eq,Ord,Data,Generic)
 
 -- | We use 's' as default value which is same as R's default.
 instance Default ContParam where

@@ -19,7 +19,7 @@ data These a b
     = This a
     | That b
     | These a b
-  deriving (Eq, Ord, Show, Typeable)
+  deriving (Eq, Ord, Show)
 
 instance (NormalForm a, NormalForm b) => NormalForm (These a b) where
     toNormalForm (This a) = toNormalForm a

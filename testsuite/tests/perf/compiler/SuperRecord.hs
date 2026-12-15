@@ -27,7 +27,6 @@ import Text.Show (Show(show, showsPrec), showParen, showString)
 import Prelude (error, fromIntegral, ($!))
 
 import Data.Proxy
-import Data.Typeable
 import Data.Kind
 import GHC.Base ( IO(..) )
 import GHC.Exts
@@ -58,7 +57,7 @@ instance (Show t) =>
 -- a non-orphan 'IsLabel' instance
 data FldProxy (t :: Symbol)
     = FldProxy
-    deriving (Show, Read, Eq, Ord, Typeable)
+    deriving (Show, Read, Eq, Ord)
 
 instance l ~ l' => IsLabel (l :: Symbol) (FldProxy l') where
     fromLabel = FldProxy

@@ -65,7 +65,6 @@ import Data.Bool
 import Data.Data (Data)
 import Data.List (nub)
 import Data.StateVar
-import Data.Typeable
 import Data.Word
 import Foreign.C
 import Foreign.Marshal.Alloc
@@ -93,7 +92,7 @@ import Data.Monoid ((<>))
 data LocationMode
   = AbsoluteLocation
   | RelativeLocation
-  deriving (Bounded, Data, Eq, Enum, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Eq, Enum, Generic, Ord, Read, Show)
 
 -- | Sets the current relative mouse mode.
 --
@@ -113,7 +112,7 @@ getMouseLocationMode = do
 data ModalLocation
   = AbsoluteModalLocation (Point V2 CInt)
   | RelativeModalLocation (V2 CInt)
-  deriving (Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Eq, Generic, Ord, Read, Show)
 
 -- | Return proper mouse location depending on mouse mode
 getModalMouseLocation :: MonadIO m => m ModalLocation
@@ -134,7 +133,7 @@ data MouseButton
   | ButtonX1
   | ButtonX2
   | ButtonExtra !Int -- ^ An unknown mouse button.
-  deriving (Data, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Data, Eq, Generic, Ord, Read, Show)
 
 instance FromNumber MouseButton Word8 where
   fromNumber Raw.SDL_BUTTON_LEFT   = ButtonLeft
@@ -156,7 +155,7 @@ instance ToNumber MouseButton Word8 where
 data MouseDevice
   = Mouse !Int -- ^ An actual mouse. The number identifies which mouse.
   | Touch      -- ^ Some sort of touch device.
-  deriving (Data, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Data, Eq, Generic, Ord, Read, Show)
 
 instance FromNumber MouseDevice Word32 where
   fromNumber n' = case n' of
@@ -167,7 +166,7 @@ instance FromNumber MouseDevice Word32 where
 data MouseScrollDirection
   = ScrollNormal
   | ScrollFlipped
-  deriving (Bounded, Data, Eq, Enum, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Eq, Enum, Generic, Ord, Read, Show)
 
 instance FromNumber MouseScrollDirection Word32 where
   fromNumber n' = case n' of
@@ -182,7 +181,7 @@ data WarpMouseOrigin
     -- ^ Move the mouse pointer within whichever 'Window' currently has focus.
   | WarpGlobal
     -- ^ Move the mouse pointer in global screen space.
-  deriving (Data, Eq, Generic, Ord, Show, Typeable)
+  deriving (Data, Eq, Generic, Ord, Show)
 
 -- | Move the current location of a mouse pointer. The 'WarpMouseOrigin' specifies the origin for the given warp coordinates.
 warpMouse :: MonadIO m => WarpMouseOrigin -> Point V2 CInt -> m ()
@@ -232,7 +231,7 @@ getMouseButtons = liftIO $
     convert w b = w `testBit` fromIntegral (toNumber b - 1)
 
 newtype Cursor = Cursor { unwrapCursor :: Raw.Cursor }
-    deriving (Eq, Typeable)
+    deriving (Eq)
 
 data SystemCursor
   = SystemCursorArrow

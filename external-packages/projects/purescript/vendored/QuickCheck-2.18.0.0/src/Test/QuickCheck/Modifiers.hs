@@ -101,9 +101,6 @@ import Data.List
   )
 import Data.Ix (Ix)
 
-#ifndef NO_TYPEABLE
-import Data.Typeable (Typeable)
-#endif
 
 --------------------------------------------------------------------------
 -- | @Blind x@: as x, but x does not have to be in the 'Show' class.
@@ -111,9 +108,6 @@ newtype Blind a = Blind {getBlind :: a}
  deriving ( Eq, Ord
 #ifndef NO_NEWTYPE_DERIVING
           , Num, Integral, Real, Enum
-#endif
-#ifndef NO_TYPEABLE
-          , Typeable
 #endif
           )
 
@@ -135,9 +129,6 @@ newtype Fixed a = Fixed {getFixed :: a}
 #ifndef NO_NEWTYPE_DERIVING
           , Num, Integral, Real, Enum
 #endif
-#ifndef NO_TYPEABLE
-          , Typeable
-#endif
           )
 
 instance Functor Fixed where
@@ -152,9 +143,6 @@ instance Arbitrary a => Arbitrary (Fixed a) where
 -- | @Ordered xs@: guarantees that xs is ordered.
 newtype OrderedList a = Ordered {getOrdered :: [a]}
  deriving ( Eq, Ord, Show, Read
-#ifndef NO_TYPEABLE
-          , Typeable
-#endif
           )
 
 instance Functor OrderedList where
@@ -173,9 +161,6 @@ instance (Ord a, Arbitrary a) => Arbitrary (OrderedList a) where
 -- | @NonEmpty xs@: guarantees that xs is non-empty.
 newtype NonEmptyList a = NonEmpty {getNonEmpty :: [a]}
  deriving ( Eq, Ord, Show, Read
-#ifndef NO_TYPEABLE
-          , Typeable
-#endif
           )
 
 instance Functor NonEmptyList where
@@ -248,9 +233,6 @@ instance Arbitrary a => Arbitrary (InfiniteListInternalData a) where
 -- | @Sorted xs@: guarantees that xs is sorted.
 newtype SortedList a = Sorted {getSorted :: [a]}
  deriving ( Eq, Ord, Show, Read
-#ifndef NO_TYPEABLE
-          , Typeable
-#endif
           )
 
 instance Functor SortedList where
@@ -271,9 +253,6 @@ newtype Positive a = Positive {getPositive :: a}
 #ifndef NO_NEWTYPE_DERIVING
           , Enum
 #endif
-#ifndef NO_TYPEABLE
-          , Typeable
-#endif
           )
 
 instance Functor Positive where
@@ -290,9 +269,6 @@ newtype Negative a = Negative {getNegative :: a}
 #ifndef NO_NEWTYPE_DERIVING
           , Enum
 #endif
-#ifndef NO_TYPEABLE
-          , Typeable
-#endif
           )
 
 instance Functor Negative where
@@ -308,9 +284,6 @@ newtype NonZero a = NonZero {getNonZero :: a}
  deriving ( Eq, Ord, Show, Read
 #ifndef NO_NEWTYPE_DERIVING
           , Enum
-#endif
-#ifndef NO_TYPEABLE
-          , Typeable
 #endif
           )
 
@@ -329,9 +302,6 @@ newtype NonNegative a = NonNegative {getNonNegative :: a}
 #ifndef NO_NEWTYPE_DERIVING
           , Enum
 #endif
-#ifndef NO_TYPEABLE
-          , Typeable
-#endif
           )
 
 instance Functor NonNegative where
@@ -347,9 +317,6 @@ newtype NonPositive a = NonPositive {getNonPositive :: a}
  deriving ( Eq, Ord, Show, Read
 #ifndef NO_NEWTYPE_DERIVING
           , Enum
-#endif
-#ifndef NO_TYPEABLE
-          , Typeable
 #endif
           )
 
@@ -368,9 +335,6 @@ newtype Large a = Large {getLarge :: a}
 #ifndef NO_NEWTYPE_DERIVING
           , Num, Integral, Real, Enum, Ix
 #endif
-#ifndef NO_TYPEABLE
-          , Typeable
-#endif
           )
 
 instance Functor Large where
@@ -388,9 +352,6 @@ newtype Small a = Small {getSmall :: a}
 #ifndef NO_NEWTYPE_DERIVING
           , Num, Integral, Real, Enum, Ix
 #endif
-#ifndef NO_TYPEABLE
-          , Typeable
-#endif
           )
 
 instance Functor Small where
@@ -406,9 +367,6 @@ newtype Shrink2 a = Shrink2 {getShrink2 :: a}
  deriving ( Eq, Ord, Show, Read
 #ifndef NO_NEWTYPE_DERIVING
           , Num, Integral, Real, Enum
-#endif
-#ifndef NO_TYPEABLE
-          , Typeable
 #endif
           )
 
@@ -434,9 +392,6 @@ newtype NoShrink a = NoShrink {getNoShrink :: a}
  deriving ( Eq, Ord, Show, Read
 #ifndef NO_NEWTYPE_DERIVING
           , Num, Integral, Real, Enum, Ix
-#endif
-#ifndef NO_TYPEABLE
-          , Typeable
 #endif
           )
 
@@ -525,9 +480,6 @@ instance (Arbitrary a, ShrinkState s a) => Arbitrary (Shrinking s a) where
 -- | @ASCIIString@: generates an ASCII string.
 newtype ASCIIString = ASCIIString {getASCIIString :: String}
   deriving ( Eq, Ord, Show, Read
-#ifndef NO_TYPEABLE
-          , Typeable
-#endif
            )
 
 instance Arbitrary ASCIIString where
@@ -539,9 +491,6 @@ instance Arbitrary ASCIIString where
 -- The string will not contain surrogate pairs.
 newtype UnicodeString = UnicodeString {getUnicodeString :: String}
   deriving ( Eq, Ord, Show, Read
-#ifndef NO_TYPEABLE
-          , Typeable
-#endif
            )
 
 instance Arbitrary UnicodeString where
@@ -553,9 +502,6 @@ instance Arbitrary UnicodeString where
 -- The string will not contain surrogate pairs.
 newtype PrintableString = PrintableString {getPrintableString :: String}
   deriving ( Eq, Ord, Show, Read
-#ifndef NO_TYPEABLE
-          , Typeable
-#endif
            )
 
 instance Arbitrary PrintableString where

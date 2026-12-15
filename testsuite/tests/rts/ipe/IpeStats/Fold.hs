@@ -183,7 +183,6 @@ import Data.Complex
 import Control.Monad.Trans.Identity
 import qualified Data.Functor.Product as Functor
 import Data.Proxy
-import Data.Typeable
 import Data.Ix
 import Data.Foldable (traverse_)
 
@@ -582,7 +581,6 @@ newtype Tagged s b = Tagged { unTagged :: b } deriving
   ( Eq, Ord, Ix, Bounded
   , Generics.Generic
   , Generics.Generic1
-  , Typeable
   )
 
 -----------------------------------------------------------------------------

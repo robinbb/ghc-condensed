@@ -91,9 +91,6 @@ instance Data TyCon where
 
 
 ------------------------------------------------------------------------------
-#if __GLASGOW_HASKELL__ < 709
-deriving instance Typeable DataType
-#endif
 
 instance Data DataType where
   toConstr _   = error "toConstr"

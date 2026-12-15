@@ -16,13 +16,12 @@ import           Aws.Core
 import           Aws.Iam.Core
 import           Aws.Iam.Internal
 import           Data.Text          (Text)
-import           Data.Typeable
 
 -- | Deletes the specified user.
 --
 -- <http://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteUser.html>
 data DeleteUser = DeleteUser Text
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance SignQuery DeleteUser where
     type ServiceConfiguration DeleteUser = IamConfiguration
@@ -30,7 +29,7 @@ instance SignQuery DeleteUser where
         = iamAction "DeleteUser" [("UserName", userName)]
 
 data DeleteUserResponse = DeleteUserResponse
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer DeleteUser DeleteUserResponse where
     type ResponseMetadata DeleteUserResponse = IamMetadata

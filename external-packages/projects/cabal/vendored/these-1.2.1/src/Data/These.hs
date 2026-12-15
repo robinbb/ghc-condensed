@@ -38,7 +38,7 @@ import Data.Bifunctor.Assoc (Assoc (..))
 import Data.Bifunctor.Swap  (Swap (..))
 import Data.Binary          (Binary (..))
 import Data.Bitraversable   (Bitraversable (..))
-import Data.Data            (Data, Typeable)
+import Data.Data            (Data)
 import Data.Either          (partitionEithers)
 import Data.Foldable        (Foldable (..))
 import Data.Functor.Classes
@@ -76,7 +76,7 @@ import Prelude
 --   For zipping and unzipping of structures with 'These' values, see
 --   "Data.Align".
 data These a b = This a | That b | These a b
-  deriving (Eq, Ord, Read, Show, Typeable, Data, Generic, Generic1)
+  deriving (Eq, Ord, Read, Show, Data, Generic, Generic1)
 
 -------------------------------------------------------------------------------
 -- Eliminators

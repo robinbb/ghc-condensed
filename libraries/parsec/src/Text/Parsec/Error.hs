@@ -39,7 +39,6 @@ import Prelude (error)
 
 import Control.Exception ( Exception )
 import Data.List ( nub, sort )
-import Data.Typeable ( Typeable )
 import qualified Data.Monoid as Mon
 
 import Text.Parsec.Pos
@@ -75,7 +74,6 @@ data Message = SysUnExpect !String -- @ library generated unexpect
              | UnExpect    !String -- @ unexpected something
              | Expect      !String -- @ expecting something
              | Message     !String -- @ raw message
-    deriving ( Typeable )
 
 instance Enum Message where
     fromEnum (SysUnExpect _) = 0
@@ -113,7 +111,6 @@ messageString (Message     s) = s
 -- instance of the 'Show' and 'Eq' classes.
 
 data ParseError = ParseError !SourcePos [Message]
-    deriving ( Typeable )
 
 -- | Extracts the source position from the parse error
 

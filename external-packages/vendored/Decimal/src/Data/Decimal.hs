@@ -79,7 +79,6 @@ import Control.DeepSeq
 import Data.Char
 import Data.Ratio
 import Data.Word
-import Data.Typeable
 import Text.ParserCombinators.ReadP
 import qualified Data.List.NonEmpty as NE
 
@@ -95,7 +94,6 @@ import qualified Data.List.NonEmpty as NE
 data DecimalRaw i = Decimal {
       decimalPlaces :: !Word8,
       decimalMantissa :: !i}
-                                  deriving (Typeable)
 
 
 -- | Arbitrary precision decimal type.  Programs should do decimal

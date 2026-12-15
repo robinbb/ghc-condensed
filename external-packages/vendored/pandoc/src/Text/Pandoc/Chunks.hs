@@ -58,7 +58,6 @@ import GHC.Generics (Generic)
 import Text.HTML.TagSoup (Tag (TagOpen), fromAttrib, parseTags)
 import Data.Tree (Tree(..))
 import Data.Data (Data)
-import Data.Typeable (Typeable)
 import qualified Data.Set as Set
 import Control.Monad.State
 
@@ -287,7 +286,7 @@ resolvePathTemplate (PathTemplate templ) chunknum headingText ident secnum =
 -- @"section-1.2-introduction.html"@.
 newtype PathTemplate =
   PathTemplate { unPathTemplate :: Text }
-  deriving (Show, IsString, Data, Typeable, Generic, ToJSON, FromJSON)
+  deriving (Show, IsString, Data, Generic, ToJSON, FromJSON)
 
 -- | A part of a document (typically a chapter or section, or
 -- the part of a section before its subsections).

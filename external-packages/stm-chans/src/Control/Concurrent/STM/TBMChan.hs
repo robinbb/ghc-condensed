@@ -54,9 +54,6 @@ module Control.Concurrent.STM.TBMChan
     ) where
 
 import Prelude             hiding (reads)
-#if __GLASGOW_HASKELL__ < 912
-import Data.Typeable       (Typeable)
-#endif
 #if __GLASGOW_HASKELL__ < 710
 import Control.Applicative ((<$>))
 #endif
@@ -72,9 +69,6 @@ data TBMChan a = TBMChan
     {-# UNPACK #-} !(TVar Int)
     {-# UNPACK #-} !(TVar Int)
     {-# UNPACK #-} !(TChan a)
-#if __GLASGOW_HASKELL__ < 912
-    deriving (Typeable)
-#endif
 -- The components are:
 -- * Whether the channel has been closed.
 -- * How many free slots we /know/ we have available.

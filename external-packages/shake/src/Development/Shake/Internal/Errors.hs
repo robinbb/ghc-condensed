@@ -143,7 +143,6 @@ data ShakeException = ShakeException
     ,shakeExceptionStack :: [String]  -- ^ A description of the call stack, one entry per line.
     ,shakeExceptionInner :: SomeException -- ^ The underlying exception that was raised.
     }
-    deriving Typeable
 
 instance Exception ShakeException
 

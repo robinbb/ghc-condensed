@@ -144,7 +144,6 @@ import Data.Data (Data)
 import Data.Foldable
 import Data.StateVar
 import Data.Text (Text)
-import Data.Typeable
 import Data.Word
 import Foreign.C.String
 import Foreign.C.Types
@@ -305,7 +304,7 @@ data TextureAccess
     -- ^ changes frequently, can be locked
   | TextureAccessTarget
     -- ^ Can be used as a render target
-  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show)
 
 instance FromNumber TextureAccess CInt where
   fromNumber n' = case n' of
@@ -329,7 +328,7 @@ data TextureInfo = TextureInfo
     -- ^ The width of the texture
   , textureHeight      :: CInt
     -- ^ The height of the texture
-  } deriving (Eq, Generic, Ord, Read, Show, Typeable)
+  } deriving (Eq, Generic, Ord, Read, Show)
 
 -- | Query the attributes of a texture.
 --
@@ -430,7 +429,7 @@ loadBMP filePath = liftIO $
   withCString filePath $ Raw.loadBMP
 
 newtype SurfacePixelFormat = SurfacePixelFormat (Ptr Raw.PixelFormat)
-  deriving (Eq, Typeable)
+  deriving (Eq)
 
 -- It's possible we could use unsafePerformIO here, but I'm not
 -- sure. surface->{w,h} are immutable, but do we need to guarantee that pointers
@@ -452,7 +451,7 @@ surfaceFormat :: MonadIO m => Surface -> m SurfacePixelFormat
 surfaceFormat (Surface s _) = liftIO $ SurfacePixelFormat . Raw.surfaceFormat <$> peek s
 
 newtype Palette = Palette (Ptr Raw.Palette)
-  deriving (Eq, Typeable)
+  deriving (Eq)
 
 formatPalette :: MonadIO m => SurfacePixelFormat -> m (Maybe Palette)
 formatPalette (SurfacePixelFormat f) = liftIO $ wrap . Raw.pixelFormatPalette <$> peek f
@@ -579,7 +578,7 @@ data BlendMode
     -- dstRGB = srcRGB * dstRGB
     -- dstA = dstA
     --
-  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show)
 
 instance FromNumber BlendMode Word32 where
   fromNumber n = case n of
@@ -596,7 +595,7 @@ instance ToNumber BlendMode Word32 where
   toNumber BlendMod = Raw.SDL_BLENDMODE_MOD
 
 data Rectangle a = Rectangle (Point V2 a) (V2 a)
-  deriving (Eq, Functor, Generic, Ord, Read, Show, Typeable)
+  deriving (Eq, Functor, Generic, Ord, Read, Show)
 
 instance Storable a => Storable (Rectangle a) where
   sizeOf ~(Rectangle o s) = sizeOf o + sizeOf s
@@ -645,7 +644,6 @@ instance UV.Unbox a => GV.Vector UV.Vector (Rectangle a) where
 instance UV.Unbox a => UV.Unbox (Rectangle a)
 
 data Surface = Surface (Ptr Raw.Surface) (Maybe (MSV.IOVector Word8))
-  deriving (Typeable)
 
 unmanagedSurface :: Ptr Raw.Surface -> Surface
 unmanagedSurface s = Surface s Nothing
@@ -654,7 +652,7 @@ managedSurface :: MSV.IOVector Word8 -> Ptr Raw.Surface -> Surface
 managedSurface p s = Surface s (Just p)
 
 newtype Texture = Texture Raw.Texture
-  deriving (Eq, Typeable)
+  deriving (Eq)
 
 -- | Draw a rectangle outline on the current rendering target.
 --
@@ -1118,7 +1116,7 @@ data PixelFormat
   | YUY2
   | UYVY
   | YVYU
-  deriving (Data, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Data, Eq, Generic, Ord, Read, Show)
 
 instance FromNumber PixelFormat Word32 where
   fromNumber n' = case n' of
@@ -1209,7 +1207,7 @@ data RendererType
     -- ^ The renderer uses hardware acceleration and present is synchronized with the refresh rate
   | SoftwareRenderer
     -- ^ The renderer is a software fallback
-  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show)
 
 -- | The configuration data used when creating windows.
 data RendererConfig = RendererConfig
@@ -1217,7 +1215,7 @@ data RendererConfig = RendererConfig
     -- ^ The renderer's acceleration mode
   , rendererTargetTexture :: Bool
     -- ^ The renderer supports rendering to texture
-  } deriving (Data, Eq, Generic, Ord, Read, Show, Typeable)
+  } deriving (Data, Eq, Generic, Ord, Read, Show)
 
 instance FromNumber RendererConfig Word32 where
   fromNumber n = RendererConfig
@@ -1271,7 +1269,7 @@ data RendererInfo = RendererInfo
     -- ^ The maximum texture width
   , rendererInfoMaxTextureHeight  :: CInt
     -- ^ The maximum texture height
-  } deriving (Eq, Generic, Ord, Read, Show, Typeable)
+  } deriving (Eq, Generic, Ord, Read, Show)
 
 fromRawRendererInfo :: MonadIO m => Raw.RendererInfo -> m RendererInfo
 fromRawRendererInfo (Raw.RendererInfo name flgs ntf tfs mtw mth) = liftIO $ do
@@ -1347,7 +1345,7 @@ data ScaleMode
     -- ^ Linear scaling
   | ScaleModeBest
     -- ^ anisotropic filtering
-  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show)
 
 instance FromNumber ScaleMode Word32 where
   fromNumber n = case n of

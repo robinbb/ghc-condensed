@@ -6,9 +6,8 @@ import Prelude (fromInteger)
 
 import Data.Int (Int)
 
-import Data.Typeable
 
-data G = G Int deriving (Typeable)
+data G = G Int
 
 f :: Int
 f = 1

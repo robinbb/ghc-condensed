@@ -41,7 +41,7 @@ import           Basement.Numerical.Number
 -- | 128 bits Word
 data Word128 = Word128 {-# UNPACK #-} !Word64
                        {-# UNPACK #-} !Word64
-    deriving (Eq, Typeable)
+    deriving (Eq)
 
 instance Show Word128 where
     show w = Prelude.show (toNatural w)

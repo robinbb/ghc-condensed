@@ -18,8 +18,6 @@ import           Control.DeepSeq
 import qualified Data.ByteString      as BS
 import qualified Data.ByteString.Lazy as LBS
 import qualified Data.Sequence        as Seq
-import           Data.Typeable
-                 (Typeable)
 import           GHC.Generics
                  (Generic)
 import           Network.HTTP.Types
@@ -34,7 +32,7 @@ data ResponseF a = Response
   , responseHeaders     :: Seq.Seq Header
   , responseHttpVersion :: HttpVersion
   , responseBody        :: a
-  } deriving (Eq, Show, Generic, Typeable, Functor, Foldable, Traversable)
+  } deriving (Eq, Show, Generic, Functor, Foldable, Traversable)
 
 instance NFData a => NFData (ResponseF a) where
     rnf (Response sc hs hv body) =

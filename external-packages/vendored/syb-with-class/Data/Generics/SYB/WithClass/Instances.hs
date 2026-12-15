@@ -545,7 +545,6 @@ instance Sat (ctx TyCon) =>
 
 -- INSTANCE_TYPEABLE0(DataType,dataTypeTc,"DataType")
 #if MIN_VERSION_base(4,7,0)
-deriving instance Typeable DataType
 #else
 #ifndef __HADDOCK__
 $(deriveTypeable [''DataType])

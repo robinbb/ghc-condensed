@@ -19,7 +19,7 @@ import Development.Shake.Rule
 import Test.Type
 
 newtype Key = Key Int
-  deriving (Show, Eq, Hashable, Binary, NFData, Typeable)
+  deriving (Show, Eq, Hashable, Binary, NFData)
 
 type instance RuleResult Key = ()
 

@@ -22,7 +22,7 @@ import qualified Data.Map.Strict as Map
 import Data.Text (Text)
 import qualified Data.Text as T
 import Data.Typeable
-  ( Typeable,
+  ( 
   )
 import GHC.TypeLits
   ( Symbol,
@@ -39,7 +39,6 @@ import Web.Internal.HttpApiData (FromHttpApiData (..))
 -- >>> -- /books?author=<author name>&year=<book year>
 -- >>> type MyApi = "books" :> QueryString :> Get '[JSON] [Book]
 data QueryString
-  deriving (Typeable)
 
 -- | Extract an deep object from a query string.
 --
@@ -48,7 +47,6 @@ data QueryString
 -- >>> -- /books?filter[author][name]=<author name>&filter[year]=<book year>
 -- >>> type MyApi = "books" :> DeepQuery "filter" BookQuery :> Get '[JSON] [Book]
 data DeepQuery (sym :: Symbol) (a :: Type)
-  deriving (Typeable)
 
 -- $setup
 -- >>> :set -XOverloadedStrings

@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**44 warning flags deleted.**
+**45 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -755,6 +755,24 @@ flag it gives:
 - Lines: +247 −232, net +15 (shared with `-Woverflowed-literals`).
 - Notes: Measured with `build-warnings/sweep.rb` (14 sites in the testsuite)
   and `_build-work/scan-corpus-lits.rb` (none in 1,256 components).
+
+`-Wderiving-typeable`
+
+- Deleted: 2026-12-14.
+- Now: Error, no flag. `Typeable` in a deriving clause, or a standalone
+  `deriving instance Typeable T`, stops the module; every type has had its
+  instance since GHC 7.10 and the declaration did nothing.
+- Codes: `TcRnUselessTypeable`: GHC-90584, an error ("Typeable cannot be
+  derived: every type has a Typeable instance already").
+- Groups: `-Wall`.
+- Files: compiler 5, docs 4, libraries 42, library tests 1, hadrian 2,
+  testsuite 72, CLAUDE.md; corpus 887 and the manifest, `lib/strip.rb`.
+- Lines: +222 −331, net −109 (the deleted clauses, declarations and imports;
+  the manifest and corpus excluded).
+- Notes: `_build-work/rewrite-dt.rb` deletes the Typeable items and
+  standalone declarations by text, then the Typeable import they alone used
+  (an item, a declaration, or a whole import of Data.Typeable or Data.Data
+  no name of which the module uses).
 
 ## Changed defaults
 

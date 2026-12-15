@@ -23,7 +23,7 @@ import qualified GHC.Exts as Exts
 data OMap k v = OMap !(Map k (Tag, v)) !(Map Tag (k, v))
         deriving
                 ( Functor -- ^ @since 0.2
-                , Typeable -- ^ @since 0.2
+                 -- ^ @since 0.2
                 )
 
 -- | Values are produced in insertion order, not key order.

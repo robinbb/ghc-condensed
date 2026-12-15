@@ -33,7 +33,6 @@ import Numeric.Extra
 import Control.Monad.IO.Class
 import Control.Monad.Extra
 import Control.Exception.Extra
-import Data.Typeable
 import Data.Unique
 
 
@@ -59,7 +58,7 @@ sleep = loopM $ \s ->
 -- An internal type that is thrown as a dynamic exception to
 -- interrupt the running IO computation when the timeout has
 -- expired.
-newtype Timeout = Timeout Unique deriving (Eq,Typeable)
+newtype Timeout = Timeout Unique deriving (Eq)
 instance Show Timeout where show _ = "<<timeout>>"
 instance Exception Timeout
 

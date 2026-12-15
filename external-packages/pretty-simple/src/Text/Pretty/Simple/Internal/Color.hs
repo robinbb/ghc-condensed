@@ -29,7 +29,6 @@ import Text.Show (Show)
 import Control.Applicative
 #endif
 
-import Data.Typeable (Typeable)
 import GHC.Generics (Generic)
 import Prettyprinter.Render.Terminal
   (AnsiStyle, Intensity(Dull,Vivid), Color(..))
@@ -51,7 +50,7 @@ data ColorOptions = ColorOptions
   -- ^ A list of colors to use for rainbow parenthesis output.  Use
   -- '[]' if you don't want rainbow parenthesis.  Use just a single item if you
   -- want all the rainbow parenthesis to be colored the same.
-  } deriving (Eq, Generic, Show, Typeable)
+  } deriving (Eq, Generic, Show)
 
 -- | Default color options for use on a dark background.
 defaultColorOptionsDarkBg :: ColorOptions
@@ -113,7 +112,7 @@ data Style = Style
   , styleItalic :: Bool
   , styleUnderlined :: Bool
   }
-  deriving (Eq, Generic, Show, Typeable)
+  deriving (Eq, Generic, Show)
 
 color :: Intensity -> Color -> Style
 color i c = colorNull {styleColor = Just (c, i)}

@@ -35,7 +35,6 @@ f7 :: Typeable a => StaticPtr (a -> IO a)
 f7 = static (\x -> getLine >> return x)
 
 data T a = T { t_field :: a }
-  deriving Typeable
 
 class C a where
   method :: a -> Int

@@ -28,7 +28,7 @@ import Data.ASN1.Types
 data Params = Params
     { params_p :: Integer
     , params_g :: Integer
-    } deriving (Show,Read,Eq,Data,Typeable)
+    } deriving (Show,Read,Eq,Data)
 
 instance ASN1Object Params where
     toASN1 params = \xs -> Start Sequence

@@ -29,7 +29,6 @@ import Text.Show (Show)
 import Utility.Hash.HMAC
 import Utility.Gpg (KeyIds(..))
 
-import Data.Typeable
 import qualified Data.Map as M
 import Data.ByteString (ByteString)
 
@@ -39,7 +38,7 @@ data EncryptionMethod
         | PubKeyEncryption
         | SharedPubKeyEncryption
         | HybridEncryption
-        deriving (Typeable, Eq, Show)
+        deriving (Eq, Show)
 
 -- A base-64 encoded random value used for encryption.
 -- XXX ideally, this would be a locked memory region

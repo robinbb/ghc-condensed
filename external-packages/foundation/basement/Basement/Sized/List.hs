@@ -85,7 +85,7 @@ impossible = error "ListN: internal error: the impossible happened"
 
 -- | A Typed-level sized List equivalent to [a]
 newtype ListN (n :: Nat) a = ListN { unListN :: [a] }
-    deriving (Eq,Ord,Typeable,Generic)
+    deriving (Eq,Ord,Generic)
 
 instance Show a => Show (ListN n a) where
     show (ListN l) = show l

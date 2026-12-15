@@ -22,7 +22,6 @@ import qualified Control.Exception as C
 import Data.List
 import Data.Maybe
 import Data.Monoid
-import Data.Typeable
 import System.IO.Unsafe
 
 import Text.ParserCombinators.Parsec
@@ -257,7 +256,7 @@ chkStmp cs s snv = case parseSTMPNames cs s of
                          in (Nothing, if null nonms then Nothing else Just nonms,
                                       if null notmpls then Nothing else Just notmpls)
 
-data TmplException = NoAttrib String | NoTmpl String | ParseError String String deriving (Show, Typeable)
+data TmplException = NoAttrib String | NoTmpl String | ParseError String String deriving (Show)
 instance C.Exception TmplException
 
 -- | Generic render function for a StringTemplate of any type.

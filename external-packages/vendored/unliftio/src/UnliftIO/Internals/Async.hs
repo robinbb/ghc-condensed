@@ -35,7 +35,6 @@ import           Control.Exception        (Exception, SomeException)
 import           Control.Monad            (forever, liftM, unless, void, (>=>))
 import           Control.Monad.IO.Unlift
 import           Data.Foldable            (for_, traverse_)
-import           Data.Typeable            (Typeable)
 import           Data.IORef (IORef, readIORef, atomicWriteIORef, newIORef, atomicModifyIORef')
 import qualified UnliftIO.Exception       as UE
 
@@ -595,7 +594,7 @@ instance Applicative FlatApp where
 -- @since 0.2.9.0
 data ConcException
   = EmptyWithNoAlternative
-  deriving (Generic, Show, Typeable, Eq, Ord)
+  deriving (Generic, Show, Eq, Ord)
 instance E.Exception ConcException
 
 -- | Simple difference list, for nicer types below

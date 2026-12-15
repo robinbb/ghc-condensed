@@ -19,7 +19,6 @@ module Text.JSON.Types (
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-import Data.Typeable ( Typeable )
 import Data.String(IsString(..))
 
 --
@@ -50,11 +49,11 @@ data JSValue
     | JSString   JSString
     | JSArray    [JSValue]
     | JSObject   (JSObject JSValue)
-    deriving (Show, Read, Eq, Ord, Typeable)
+    deriving (Show, Read, Eq, Ord)
 
 -- | Strings can be represented a little more efficiently in JSON
 newtype JSString   = JSONString { fromJSString :: String }
-    deriving (Eq, Ord, Show, Read, Typeable)
+    deriving (Eq, Ord, Show, Read)
 
 -- | Turn a Haskell string into a JSON string.
 toJSString :: String -> JSString
@@ -69,7 +68,7 @@ instance IsString JSValue where
 
 -- | As can association lists
 newtype JSObject e = JSONObject { fromJSObject :: [(String, e)] }
-    deriving (Eq, Ord, Show, Read, Typeable )
+    deriving (Eq, Ord, Show, Read )
 
 -- | Make JSON object out of an association list.
 toJSObject :: [(String,a)] -> JSObject a

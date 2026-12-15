@@ -27,7 +27,7 @@ data NExpr  =  NVal  Int         -- a literal value
             |  NSub  NExpr  NExpr  -- subtraction
             |  NMul  NExpr  NExpr  -- multiplication
             |  NDiv  NExpr  NExpr  -- division
-            deriving (Show,Eq,Data,Typeable)
+            deriving (Show,Eq,Data)
 
 
 data DExpr
@@ -126,19 +126,19 @@ data NStm = NSDecl NTyp NVar
          | NSAss  NVar NExp
          | NSBlock [NStm]
          | NSReturn NExp
-         deriving (Data,Typeable,Show)
+         deriving (Data,Show)
 
 data NExp = NEStm NStm
          | NEAdd NExp NExp
          | NEVar NVar
          | NEInt Int
-         deriving (Data,Typeable,Show)
+         deriving (Data,Show)
 
 data NVar = NV String
-         deriving (Data,Typeable,Show)
+         deriving (Data,Show)
 
 data NTyp = NT_int | NT_float
-         deriving (Data,Typeable,Show)
+         deriving (Data,Show)
 
 
 data CStm; data CExp; data CVar; data CTyp
@@ -248,12 +248,12 @@ data Employee = E Person Salary deriving Show
 data Person = P String String deriving Show
 data Salary = S Integer deriving Show
 
-data NCompany = NC [NDept] deriving (Data,Typeable)
-data NDept = ND String NEmployee [NUnt] deriving (Data,Typeable)
-data NUnt = NPU NEmployee | NDU NDept deriving (Data,Typeable)
-data NEmployee = NE NPerson NSalary deriving (Data,Typeable)
-data NPerson = NP String String deriving (Data,Typeable)
-data NSalary = NS Integer deriving (Data,Typeable)
+data NCompany = NC [NDept] deriving (Data)
+data NDept = ND String NEmployee [NUnt] deriving (Data)
+data NUnt = NPU NEmployee | NDU NDept deriving (Data)
+data NEmployee = NE NPerson NSalary deriving (Data)
+data NPerson = NP String String deriving (Data)
+data NSalary = NS Integer deriving (Data)
 
 
 data CCompany; data CDept

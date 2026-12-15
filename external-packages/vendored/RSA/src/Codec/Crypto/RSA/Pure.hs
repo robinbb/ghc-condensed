@@ -71,7 +71,6 @@ import Data.ByteString.Lazy(ByteString)
 import qualified Data.ByteString.Lazy as BS
 import Data.Digest.Pure.SHA
 import Data.Int
-import Data.Typeable
 
 data RSAError = RSAError String
               | RSAKeySizeTooSmall
@@ -85,7 +84,7 @@ data RSAError = RSAError String
               | RSAIncorrectMsgSize
               | RSADecryptionError
               | RSAGenError GenError
- deriving (Eq, Show, Typeable)
+ deriving (Eq, Show)
 
 instance Exception RSAError
 

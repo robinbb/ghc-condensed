@@ -10,7 +10,6 @@ import Control.Monad.IO.Class (liftIO)
 import Control.Monad.IO.Peel (MonadPeelIO)
 import Data.IORef
 import Data.Maybe
-import Data.Typeable (Typeable)
 
 import Control.Monad.Trans.Identity
 import Control.Monad.Trans.List
@@ -59,7 +58,7 @@ ignore x =
     go _ = return ()
 
 data Exc = Exc
-    deriving (Show, Typeable)
+    deriving (Show)
 instance Exception Exc
 
 one :: Int

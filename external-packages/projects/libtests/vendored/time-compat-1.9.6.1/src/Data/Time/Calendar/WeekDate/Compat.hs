@@ -33,7 +33,6 @@ import Data.Time.Format
 
 #if !MIN_VERSION_time(1,11,0)
 import Data.Data (Data)
-import Data.Typeable (Typeable)
 import Data.Time.Calendar.Types
 import Data.Time.Calendar.Private
 import Data.Time.Calendar.OrdinalDate
@@ -46,7 +45,7 @@ data FirstWeekType
     -- ^ first week is the first whole week of the year
     | FirstMostWeek
     -- ^ first week is the first week with four days in the year
-    deriving (Eq, Typeable)
+    deriving (Eq)
 
 firstDayOfWeekCalendar :: FirstWeekType -> DayOfWeek -> Year -> Day
 firstDayOfWeekCalendar wt dow year = let
@@ -128,7 +127,7 @@ data DayOfWeek
     | Friday
     | Saturday
     | Sunday
-    deriving (Eq, Ord, Show, Read, Typeable, Data)
+    deriving (Eq, Ord, Show, Read, Data)
 
 instance NFData DayOfWeek where
     rnf !_ = ()

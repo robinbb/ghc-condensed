@@ -31,7 +31,6 @@ import Control.DeepSeq (NFData (..), NFData1 (..))
 import GHC.Generics (Generic1)
 
 import Data.Data     (Data)
-import Data.Typeable (Typeable)
 
 -------------------------------------------------------------------------------
 -- These1
@@ -41,7 +40,7 @@ data These1 f g a
     = This1 (f a)
     | That1 (g a)
     | These1 (f a) (g a)
-  deriving (Functor, Foldable, Traversable, Generic, Generic1, Typeable, Data)
+  deriving (Functor, Foldable, Traversable, Generic, Generic1, Data)
 
 -------------------------------------------------------------------------------
 -- Eq1

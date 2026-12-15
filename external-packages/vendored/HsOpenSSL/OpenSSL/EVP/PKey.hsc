@@ -111,7 +111,6 @@ withConcreteKeyPair pk f
 -- |This is an opaque type to hold an arbitrary public key in it. The
 -- actual key type can be safelly type-casted using 'toPublicKey'.
 data SomePublicKey = forall k. PublicKey k => SomePublicKey !k
-    deriving Typeable
 
 instance Eq SomePublicKey where
     (SomePublicKey a) == (SomePublicKey b)
@@ -134,7 +133,6 @@ instance PKey SomePublicKey where
 -- |This is an opaque type to hold an arbitrary keypair in it. The
 -- actual key type can be safelly type-casted using 'toKeyPair'.
 data SomeKeyPair = forall k. KeyPair k => SomeKeyPair !k
-    deriving Typeable
 
 instance Eq SomeKeyPair where
     (SomeKeyPair a) == (SomeKeyPair b)

@@ -1,4 +1,3 @@
-DerivingTypeable.hs:11:12: warning: [GHC-90584] [-Wderiving-typeable (in -Wall)]
-    • Deriving(Typeable) has no effect: all types now auto-derive Typeable
+DerivingTypeable.hs:11:12: error: [GHC-90584]
+    • Typeable cannot be derived: every type has a Typeable instance already
     • In the data type declaration for ‘Foo’
-

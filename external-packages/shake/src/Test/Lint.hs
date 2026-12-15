@@ -20,7 +20,7 @@ import System.Directory as IO
 import System.Info.Extra
 import Control.Monad.Extra
 
-newtype Zero = Zero () deriving (Eq, Show, NFData, Typeable, Hashable, Binary)
+newtype Zero = Zero () deriving (Eq, Show, NFData, Hashable, Binary)
 
 type instance RuleResult Zero = Zero
 

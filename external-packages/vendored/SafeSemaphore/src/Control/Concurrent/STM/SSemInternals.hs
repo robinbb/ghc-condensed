@@ -21,7 +21,6 @@ import Data.Eq (Eq)
 import Data.Int (Int)
 
 import Control.Concurrent.STM.TVar(TVar)
-import Data.Typeable(Typeable) -- Typeable(typeOf),TyCon,mkTyCon,mkTyConApp)
 
 #if __GLASGOW_HASKELL__ < 707
 #include "Typeable.h"
@@ -29,9 +28,6 @@ import Data.Typeable(Typeable) -- Typeable(typeOf),TyCon,mkTyCon,mkTyConApp)
 
 newtype SSem = SSem (TVar Int)
              deriving ( Eq
-#if __GLASGOW_HASKELL__ >= 707
-                      , Typeable
-#endif
                       )
 
 #if __GLASGOW_HASKELL__ < 707

@@ -60,7 +60,7 @@ import Control.Concurrent.Async (forConcurrently_)
 import Control.Monad (forM_, forM, replicateM, liftM2)
 import Control.Monad.Primitive (PrimMonad(..))
 import Data.Binary (Binary(..))
-import Data.Data (Data, Typeable)
+import Data.Data (Data)
 import Data.Vector.Algorithms.Intro (sort)
 import Data.Vector.Binary ()
 import Data.Vector.Generic (unsafeFreeze,unsafeThaw)
@@ -90,7 +90,7 @@ import qualified Data.List.NonEmpty as NE
 -- humble author's brain to go wrong.
 newtype Resample = Resample {
       fromResample :: U.Vector Double
-    } deriving (Eq, Read, Show, Typeable, Data, Generic)
+    } deriving (Eq, Read, Show, Data, Generic)
 
 instance FromJSON Resample
 instance ToJSON Resample
@@ -104,7 +104,7 @@ data Bootstrap v a = Bootstrap
   , resamples  :: v a
   }
   deriving (Eq, Read, Show , Generic, Functor, T.Foldable, T.Traversable
-           , Typeable, Data
+           , Data
            )
 
 instance (Binary a,   Binary   (v a)) => Binary   (Bootstrap v a) where

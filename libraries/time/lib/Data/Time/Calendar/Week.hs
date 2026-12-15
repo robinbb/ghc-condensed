@@ -29,7 +29,7 @@ data DayOfWeek
     | Friday
     | Saturday
     | Sunday
-    deriving (Eq, Ord, Ix, Show, Read, Typeable, Data, Generic, TH.Lift)
+    deriving (Eq, Ord, Ix, Show, Read, Data, Generic, TH.Lift)
 
 instance NFData DayOfWeek where
     rnf Monday = ()

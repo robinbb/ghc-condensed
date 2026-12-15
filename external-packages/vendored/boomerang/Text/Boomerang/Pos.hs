@@ -10,7 +10,7 @@ module Text.Boomerang.Pos
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-import Data.Data (Data, Typeable)
+import Data.Data (Data)
 
 -- | type synonym family that maps an error type to its position type
 type family Pos err :: *
@@ -28,7 +28,7 @@ data MajorMinorPos = MajorMinorPos
     { major :: Integer
     , minor :: Integer
     }
-    deriving (Eq, Ord, Typeable, Data)
+    deriving (Eq, Ord, Data)
 
 -- | increment major position by 'i', reset minor position to 0..
 -- if you wanted something else.. too bad.

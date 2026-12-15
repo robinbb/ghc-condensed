@@ -76,7 +76,7 @@ import Control.Monad                ((<=<), liftM2, liftM3)
 import Control.DeepSeq              (NFData(..))
 import Data.Aeson                   (FromJSON(..), ToJSON)
 import Data.Binary                  (Binary(..))
-import Data.Data                    (Data,Typeable)
+import Data.Data                    (Data)
 import Data.Maybe                   (fromMaybe)
 import Data.Vector.Unboxed          (Unbox)
 import Data.Vector.Unboxed.Deriving (derivingUnbox)
@@ -109,7 +109,7 @@ import Statistics.Distribution.Normal
 -- Prior to 0.14 confidence levels were passed to function as plain
 -- @Doubles@. Use 'mkCL' to convert them to @CL@.
 newtype CL a = CL a
-               deriving (Eq, Typeable, Data, Generic)
+               deriving (Eq, Data, Generic)
 
 instance Show a => Show (CL a) where
   showsPrec n (CL p) = defaultShow1 "mkCLFromSignificance" p n
@@ -214,7 +214,7 @@ cl99 = CL 0.01
 
 -- | Newtype wrapper for p-value.
 newtype PValue a = PValue a
-               deriving (Eq,Ord, Typeable, Data, Generic)
+               deriving (Eq,Ord, Data, Generic)
 
 instance Show a => Show (PValue a) where
   showsPrec n (PValue p) = defaultShow1 "mkPValue" p n
@@ -328,7 +328,7 @@ data Estimate e a = Estimate
     , estError           :: !(e a)
       -- ^ Confidence interval for estimate.
     } deriving (Eq, Read, Show, Generic
-               , Typeable, Data
+               , Data
                )
 
 instance (Binary   (e a), Binary   a) => Binary   (Estimate e a) where
@@ -348,7 +348,7 @@ instance (NFData   (e a), NFData   a) => NFData   (Estimate e a) where
 newtype NormalErr a = NormalErr
   { normalError :: a
   }
-  deriving (Eq, Read, Show, Typeable, Data, Generic)
+  deriving (Eq, Read, Show, Data, Generic)
 
 instance Binary   a => Binary   (NormalErr a) where
   get = fmap NormalErr get
@@ -371,7 +371,7 @@ data ConfInt a = ConfInt
   , confIntCL  :: !(CL Double)
     -- ^ Confidence level corresponding to given confidence interval.
   }
-  deriving (Read,Show,Eq,Typeable,Data,Generic)
+  deriving (Read,Show,Eq,Data,Generic)
 
 instance Binary   a => Binary   (ConfInt a) where
   get = liftM3 ConfInt get get get
@@ -460,7 +460,7 @@ data UpperLimit a = UpperLimit
       -- ^ Upper limit
     , ulConfidenceLevel :: !(CL Double)
       -- ^ Confidence level for which limit was calculated
-    } deriving (Eq, Read, Show, Typeable, Data, Generic)
+    } deriving (Eq, Read, Show, Data, Generic)
 
 
 instance Binary   a => Binary   (UpperLimit a) where
@@ -480,7 +480,7 @@ data LowerLimit a = LowerLimit {
     -- ^ Lower limit
   , llConfidenceLevel :: !(CL Double)
     -- ^ Confidence level for which limit was calculated
-  } deriving (Eq, Read, Show, Typeable, Data, Generic)
+  } deriving (Eq, Read, Show, Data, Generic)
 
 instance Binary   a => Binary   (LowerLimit a) where
   get = liftM2 LowerLimit get get

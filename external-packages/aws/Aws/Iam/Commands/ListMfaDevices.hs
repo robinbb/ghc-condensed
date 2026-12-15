@@ -12,7 +12,6 @@ import Aws.Iam.Core
 import Aws.Iam.Internal
 import Control.Applicative
 import Data.Text (Text)
-import Data.Typeable
 import Prelude
 import Text.XML.Cursor (laxElement, ($//), (&|))
 -- | Lists the MFA devices. If the request includes the user name,
@@ -37,7 +36,7 @@ data ListMfaDevices = ListMfaDevices
                         -- ^ Used for paginating requests. Specifies
                         -- the maximum number of items to return in
                         -- the response. Defaults to 100.
-                      } deriving (Eq, Ord, Show, Typeable)
+                      } deriving (Eq, Ord, Show)
 
 instance SignQuery ListMfaDevices where
   type ServiceConfiguration ListMfaDevices = IamConfiguration
@@ -58,7 +57,7 @@ data ListMfaDevicesResponse = ListMfaDevicesResponse
                                 -- must be passed with the next
                                 -- request to continue listing from
                                 -- the last position.
-                              } deriving (Eq, Ord, Show, Typeable)
+                              } deriving (Eq, Ord, Show)
 
 instance ResponseConsumer ListMfaDevices ListMfaDevicesResponse where
   type ResponseMetadata ListMfaDevicesResponse = IamMetadata

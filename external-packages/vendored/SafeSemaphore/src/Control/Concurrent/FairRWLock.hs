@@ -73,7 +73,6 @@ import Data.Map(Map)
 import qualified Data.Map as Map
 import Data.Set(Set)
 import qualified Data.Set as Set
-import Data.Typeable(Typeable)
 
 -- Try to make most impossible data states unrepresentable
 type TMap = Map ThreadId Int -- nonempty, all values > 0
@@ -108,7 +107,7 @@ data LockUser =
            , writerCount           -- re-entrant writer locks held by writerID, at least 1
            , readerCount :: !Int   -- re-entrant reader locks held by writerID, at least 0
            , queue :: LockQ }
-  deriving (Eq,Typeable)
+  deriving (Eq)
 
 
 -- | Opaque type of the fair RWLock.
@@ -117,12 +116,12 @@ newtype RWLock = RWL (MVar LockUser)
 -- | Exception type thrown or returned by this module.  \"Impossible\" conditions get the error thrown
 --  and usage problems get the error returned.
 data RWLockException = RWLockException ThreadId RWLockExceptionKind String
-  deriving (Show,Typeable)
+  deriving (Show)
 
 -- | Operation in which error arose, 
 data RWLockExceptionKind = RWLock'acquireWrite | RWLock'releaseWrite
                          | RWLock'acquireRead  | RWLock'releaseRead
-  deriving (Show,Typeable)
+  deriving (Show)
 
 instance Exception RWLockException
 

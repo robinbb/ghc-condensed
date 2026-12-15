@@ -87,7 +87,7 @@ import qualified Language.Haskell.TH.Syntax as TH
 
 -- | An absolute count of common calendar months.
 -- Number is equal to @(year * 12) + (monthOfYear - 1)@.
-newtype Month = MkMonth Integer deriving (Eq, Ord, Data, Typeable, TH.Lift)
+newtype Month = MkMonth Integer deriving (Eq, Ord, Data, TH.Lift)
 
 instance NFData Month where
     rnf (MkMonth m) = rnf m

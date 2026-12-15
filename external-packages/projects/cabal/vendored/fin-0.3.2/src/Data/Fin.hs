@@ -76,7 +76,6 @@ import Data.List.NonEmpty (NonEmpty (..))
 import Data.OrdP          (OrdP (..))
 import Data.Proxy         (Proxy (..))
 import Data.Type.Nat      (Nat (..))
-import Data.Typeable      (Typeable)
 import GHC.Exception      (ArithException (..), throw)
 import Numeric.Natural    (Natural)
 
@@ -107,7 +106,6 @@ import qualified Test.QuickCheck       as QC
 data Fin (n :: Nat) where
     FZ :: Fin ('S n)
     FS :: Fin n -> Fin ('S n)
-  deriving (Typeable)
 
 -------------------------------------------------------------------------------
 -- Instances

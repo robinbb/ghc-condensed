@@ -25,7 +25,6 @@ import Data.Either (Either)
 import GHC.IO (unsafePerformIO)
 import Control.DeepSeq (force, NFData (rnf))
 import Data.Bifunctor (first)
-import Data.Data (Typeable)
 import GHC.Show (Show (show))
 import Numeric (showHex)
 import Foreign.C (CStringLen)
@@ -340,7 +339,7 @@ data EncodingException =
     EncodingError String (Maybe Word8)
     -- ^ Could not decode a byte sequence because it was invalid under
     -- the given encoding, or ran out of input in mid-decode.
-    deriving (Eq, Typeable)
+    deriving (Eq)
 
 
 showEncodingException :: EncodingException -> String

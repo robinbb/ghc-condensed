@@ -5,8 +5,6 @@ module Servant.API.ReqBody (
 
 import           Data.Kind
                  (Type)
-import           Data.Typeable
-                 (Typeable)
 import           Servant.API.Modifiers
 
 -- | Extract the request body as a value of type @a@.
@@ -21,7 +19,6 @@ type ReqBody = ReqBody' '[Required, Strict]
 --
 -- /Note:/ 'ReqBody'' is always 'Required'.
 data ReqBody' (mods :: [Type]) (contentTypes :: [Type]) (a :: Type)
-    deriving (Typeable)
 
 -- $setup
 -- >>> import Servant.API

@@ -71,7 +71,6 @@ sinceMidnight = timeOfDayToTime
 -------------------------------------------------------------------------------
 
 #if MIN_VERSION_time(1,9,0) && !MIN_VERSION_time(1,9,2)
-deriving instance Typeable CalendarDiffTime
 deriving instance Data CalendarDiffTime
 #endif
 
@@ -82,8 +81,7 @@ data CalendarDiffTime = CalendarDiffTime
     , ctTime :: NominalDiffTime
     } deriving (Eq,
     Data
-    ,Typeable
-    , Generic
+    ,Generic
     , TH.Lift
     )
 

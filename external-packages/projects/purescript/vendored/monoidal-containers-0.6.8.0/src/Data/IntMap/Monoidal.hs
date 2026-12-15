@@ -129,7 +129,6 @@ import Data.Coerce (coerce)
 import Data.IntSet (IntSet)
 import Data.Foldable (Foldable)
 import Data.Data (Data)
-import Data.Typeable (Typeable)
 
 #if MIN_VERSION_base(4,7,0)
 import qualified GHC.Exts as IsList
@@ -157,7 +156,7 @@ newtype MonoidalIntMap a = MonoidalIntMap { getMonoidalIntMap :: M.IntMap a }
     deriving (Show, Read, Functor, Eq, Ord, NFData,
               Foldable, Traversable,
               FromJSON, ToJSON, FromJSON1, ToJSON1,
-              Data, Typeable, Align
+              Data, Align
 #if 1
 #if MIN_VERSION_semialign(1,4,0)
              , Unzip

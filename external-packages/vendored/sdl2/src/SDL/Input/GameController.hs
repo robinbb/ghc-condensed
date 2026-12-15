@@ -55,7 +55,6 @@ import Control.Monad.Trans.Maybe (runMaybeT)
 import Data.Data (Data)
 import Data.Int
 import Data.Text (Text)
-import Data.Typeable
 import Data.Word
 import Foreign.C (withCString)
 import Foreign.C.Types
@@ -85,7 +84,7 @@ data ControllerDevice = ControllerDevice
   { gameControllerDeviceName :: Text
   , gameControllerDeviceId :: JoystickIndex
   }
-  deriving (Eq, Generic, Read, Ord, Show, Typeable)
+  deriving (Eq, Generic, Read, Ord, Show)
 
 
 {- | Check if the given joystick is supported by the game controller interface.
@@ -241,7 +240,7 @@ data ControllerButton
   | ControllerButtonDpadDown
   | ControllerButtonDpadLeft
   | ControllerButtonDpadRight
-  deriving (Data, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Data, Eq, Generic, Ord, Read, Show)
 
 instance FromNumber ControllerButton Int32 where
   fromNumber n = case n of
@@ -286,7 +285,7 @@ data ControllerButtonState
   = ControllerButtonPressed
   | ControllerButtonReleased
   | ControllerButtonInvalidState
-  deriving (Data, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Data, Eq, Generic, Ord, Read, Show)
 
 instance FromNumber ControllerButtonState Word32 where
   fromNumber n = case n of
@@ -303,7 +302,7 @@ data ControllerAxis
   | ControllerAxisTriggerLeft
   | ControllerAxisTriggerRight
   | ControllerAxisMax
-  deriving (Data, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Data, Eq, Generic, Ord, Read, Show)
 
 instance ToNumber ControllerAxis Int32 where
   toNumber a = case a of
@@ -332,7 +331,7 @@ data ControllerDeviceConnection
   = ControllerDeviceAdded
   | ControllerDeviceRemoved
   | ControllerDeviceRemapped
-  deriving (Data, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Data, Eq, Generic, Ord, Read, Show)
 
 instance FromNumber ControllerDeviceConnection Word32 where
   fromNumber n = case n of

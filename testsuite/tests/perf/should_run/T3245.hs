@@ -53,4 +53,4 @@ main = do
   doTime $ count1 x
   doTime $ count1 x
 
-data T = MkT deriving Typeable
+data T = MkT

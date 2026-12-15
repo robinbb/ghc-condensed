@@ -10,14 +10,13 @@ import Data.Char (ord,chr)
 import Data.Map hiding (map,(!))
 import Data.Word
 import Prelude hiding (lookup)
-import Data.Typeable
 
 import Data.Encoding.Base
 import Data.Encoding.ByteSource
 import Data.Encoding.ByteSink
 import Data.Encoding.Exception
 
-data KOI8R = KOI8R deriving (Eq,Show,Typeable)
+data KOI8R = KOI8R deriving (Eq,Show)
 
 koi8rArr :: UArray Word8 Char
 koi8rArr = listArray (128,255) koi8rList

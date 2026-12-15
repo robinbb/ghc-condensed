@@ -54,7 +54,7 @@ import qualified Data.String
 import qualified Data.Text
 import           Data.Text (Text)
 import qualified Data.Text.Lazy
-import           Data.Typeable (Typeable, Proxy(..))
+import           Data.Typeable (Proxy(..))
 import qualified Data.Vector
 import           Data.Vector (Vector)
 import           Data.Word
@@ -240,7 +240,7 @@ parseAtom byte yes no = case byte of
 {-# INLINE parseAtom #-}
 
 data SigParseError = SigParseError
-    deriving (Show, Typeable)
+    deriving (Show)
 
 instance Exception SigParseError
 

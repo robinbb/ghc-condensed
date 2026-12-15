@@ -22,7 +22,6 @@ import Prelude
 import Data.Data (Data)
 import Data.Monoid (Monoid(..))
 import GHC.Generics (Generic)
-import Data.Typeable
 
 -- errorWithoutStackTrace
 
@@ -30,7 +29,7 @@ infixr 6 <>
 infixr 5 :|
 
 data ListNonEmpty a = a :| [a]
-  deriving ( Eq, Ord, Show, Read, Data, Typeable, Generic )
+  deriving ( Eq, Ord, Show, Read, Data, Generic )
 
 -- | The class of semigroups (types with an associative binary operation).
 --

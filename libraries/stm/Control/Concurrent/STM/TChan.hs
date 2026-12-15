@@ -56,14 +56,13 @@ import Prelude (error)
 #ifdef __GLASGOW_HASKELL__
 import GHC.Conc
 
-import Data.Typeable (Typeable)
 
 #define _UPK_(x) {-# UNPACK #-} !(x)
 
 -- | 'TChan' is an abstract type representing an unbounded FIFO channel.
 data TChan a = TChan _UPK_(TVar (TVarList a))
                      _UPK_(TVar (TVarList a))
-  deriving (Eq, Typeable)
+  deriving (Eq)
 
 type TVarList a = TVar (TList a)
 data TList a = TNil | TCons a _UPK_(TVarList a)

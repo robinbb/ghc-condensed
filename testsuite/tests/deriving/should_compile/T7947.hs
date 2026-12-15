@@ -7,8 +7,6 @@ import Data.Data
 import T7947a
 import qualified T7947b as B
 
-deriving instance Typeable A
-deriving instance Typeable B.B
 
 deriving instance Data A
 deriving instance Data B.B

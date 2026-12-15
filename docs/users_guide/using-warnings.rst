@@ -15,7 +15,7 @@ collection, or use ``-Wno-⟨wflag⟩`` to turn it off. Use ``-Werror`` to make
 all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to make a specific
 warning into an error. Reverse this with ``-Wwarn`` to make all warnings
 non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Twenty-six former warnings are plain errors in this compiler and have no
+Twenty-seven former warnings are plain errors in this compiler and have no
 flag: an unused import (see :ref:`unused imports <unused-imports>`), a dodgy
 import (see :ref:`dodgy imports <dodgy-imports>`), a dodgy export (see
 :ref:`dodgy exports <dodgy-exports>`), a duplicate export (see
@@ -46,13 +46,14 @@ used (see :ref:`unused record wildcards <unused-record-wildcards>`), a
 :ref:`tabs <tabs>`), an unrecognised pragma (see :ref:`unrecognised pragmas
 <unrecognised-pragmas>`), a misplaced file-header pragma (see
 :ref:`misplaced pragmas <misplaced-pragmas>`), a literal outside the range
-of its type (see :ref:`overflowed literals <overflowed-literals>`) and an
-empty enumeration (see :ref:`empty enumerations <empty-enumerations>`). A
-module that fails to compile still reports its warnings, beside the errors;
-GHC used to drop them. One warning keeps its flag but is an error unless
-told otherwise: :ghc-flag:`-Wunused-packages` is on and fatal by default,
-``-Wwarn=unused-packages`` (or a bare ``-Wwarn``) makes it a warning and
-``-Wno-unused-packages`` turns it off.
+of its type (see :ref:`overflowed literals <overflowed-literals>`), an empty
+enumeration (see :ref:`empty enumerations <empty-enumerations>`) and a
+derived ``Typeable`` instance (see :ref:`deriving Typeable
+<useless-typeable>`). A module that fails to compile still reports its
+warnings, beside the errors; GHC used to drop them. One warning keeps its
+flag but is an error unless told otherwise: :ghc-flag:`-Wunused-packages` is
+on and fatal by default, ``-Wwarn=unused-packages`` (or a bare ``-Wwarn``)
+makes it a warning and ``-Wno-unused-packages`` turns it off.
 
 
 Warning groups
@@ -144,7 +145,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Worphans`
         * :ghc-flag:`-Wtype-defaults`
         * :ghc-flag:`-Wincomplete-export-warnings`
-        * :ghc-flag:`-Wderiving-typeable`
 
 .. ghc-flag:: -Weverything
     :shortdesc: enable all warnings supported by GHC
@@ -1434,6 +1434,18 @@ An arithmetic sequence of integral or character literals whose bounds make
 it empty (``[5 .. 3]``, ``[1, 3 .. 0]``, ``['b' .. 'a']``) stops the module;
 a sequence with a bound that is not a literal is not checked.
 
+.. _useless-typeable:
+
+.. index::
+   single: Typeable, deriving
+
+A derived ``Typeable`` instance is an error in this compiler, not a warning,
+and there is no flag for it: ``-Wderiving-typeable`` and its forms no longer
+exist. ``Typeable`` in a deriving clause, or a standalone ``deriving
+instance Typeable T``, stops the module: every type has had its
+``Typeable`` instance since GHC 7.10, and the declaration did nothing.
+Delete it, and the ``Typeable`` import it alone used.
+
 .. ghc-flag:: -Wtype-defaults
     :shortdesc: warn when defaulting happens
     :type: dynamic
@@ -2032,20 +2044,6 @@ operator.
     :since: 8.8
 
     Does nothing.
-
-.. ghc-flag:: -Wderiving-typeable
-    :shortdesc: warn when Typeable is derived
-    :type: dynamic
-    :reverse: -Wno-deriving-typeable
-    :category:
-
-    :since: 7.10
-
-    This flag warns when ``Typeable`` is listed in a deriving clause
-    or derived with :extension:`StandaloneDeriving`.
-
-    Since GHC 7.10, ``Typeable`` is automatically derived for all types.
-    Thus, deriving ``Typeable`` yourself is redundant.
 
 .. ghc-flag:: -Wambiguous-fields
     :shortdesc: warn about ambiguous field selectors or updates

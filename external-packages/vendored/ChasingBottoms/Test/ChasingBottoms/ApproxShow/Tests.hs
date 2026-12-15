@@ -9,11 +9,11 @@ import Test.ChasingBottoms.ApproxShow
 import Test.ChasingBottoms.IsBottom
 import Data.Generics
 
-data T = L | B T T deriving (Typeable, Data)
+data T = L | B T T deriving (Data)
 
 left = B left L
 
-data Q a = Q a ::: a | Q deriving (Typeable, Data)
+data Q a = Q a ::: a | Q deriving (Data)
 
 pr n x template = do
   let s = approxShow n x

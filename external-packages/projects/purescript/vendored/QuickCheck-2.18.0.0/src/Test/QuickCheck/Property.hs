@@ -91,9 +91,6 @@ infixr 1 .||.
 
 -- | The type of properties.
 newtype Property = MkProperty { unProperty :: Gen Prop }
-#ifndef NO_TYPEABLE
-  deriving (Typeable)
-#endif
 
 -- | The class of properties, i.e., types which QuickCheck knows how to test.
 -- Typically a property will be a function returning 'Bool' or 'Property'.

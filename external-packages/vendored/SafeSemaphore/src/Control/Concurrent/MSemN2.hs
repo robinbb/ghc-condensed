@@ -47,7 +47,6 @@ import Control.Concurrent.MVar( MVar
 import Control.Exception(bracket,bracket_,uninterruptibleMask_,evaluate,mask_)
 import Control.Monad(when,void)
 import Data.Maybe(fromMaybe)
-import Data.Typeable(Typeable)
 import Data.Word(Word)
 
 {- 
@@ -63,7 +62,7 @@ The only MVars allocated are the three created be 'new'.  Their three roles are
 data MS i = MS { avail :: !i             -- ^ This is the quantity available to be taken from the semaphore.
                , headWants :: !(Maybe i) -- ^ If there is waiter then this is Just the amount being waited for.
                }
-  deriving (Eq,Typeable)
+  deriving (Eq)
 
 -- | A 'MSemN' is a quantity semaphore, in which the available quantity may be signalled or
 -- waited for in arbitrary amounts.
@@ -71,7 +70,7 @@ data MSemN i = MSemN { quantityStore :: !(MVar (MS i))  -- ^ Used to lock access
                      , queueWait :: !(MVar ()) -- ^ Used as FIFO queue for waiter, held by head of queue.
                      , headWait :: !(MVar i)  -- ^ The head of the waiter queue blocks on headWait.
                      }
-  deriving (Eq,Typeable)
+  deriving (Eq)
 
 -- |'new' allows positive, zero, and negative initial values.  The initial value is forced here to
 -- better localize errors.

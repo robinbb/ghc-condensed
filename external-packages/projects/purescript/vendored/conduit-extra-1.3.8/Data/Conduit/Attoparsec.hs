@@ -28,7 +28,6 @@ import           Control.Monad              (unless)
 import qualified Data.ByteString            as B
 import qualified Data.Text                  as T
 import qualified Data.Text.Internal         as TI
-import           Data.Typeable              (Typeable)
 import           Prelude                    hiding (lines)
 
 import qualified Data.Attoparsec.ByteString
@@ -43,7 +42,7 @@ data ParseError = ParseError
     , errorMessage  :: String
     , errorPosition :: Position
     } | DivergentParser
-    deriving (Show, Typeable)
+    deriving (Show)
 
 instance Exception ParseError
 

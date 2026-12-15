@@ -21,7 +21,6 @@ import qualified Control.Monad.Catch
 import           Control.Monad.IO.Class       (liftIO)
 import           Control.Monad.Trans.Resource
 import           Data.IORef
-import           Data.Typeable                (Typeable)
 import           Test.Hspec
 import           Data.Acquire
 
@@ -154,11 +153,11 @@ main = hspec $ do
         it "works" (runResourceT $ Control.Monad.Catch.bracket (return ()) (const (return ())) (const (return ())) :: IO ())
 
 data Dummy = Dummy
-    deriving (Show, Typeable)
+    deriving (Show)
 instance Exception Dummy
 
 data Dummy2 = Dummy2
-    deriving (Show, Typeable)
+    deriving (Show)
 instance Exception Dummy2
 
 -- Helpers needed due to lack of 'Eq' on 'ReleaseType'

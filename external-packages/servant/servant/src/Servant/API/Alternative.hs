@@ -24,8 +24,6 @@ import           Data.Bifunctor
                  (Bifunctor (..))
 import           Data.Bitraversable
                  (Bitraversable (..))
-import           Data.Typeable
-                 (Typeable)
 
 -- | Union of two APIs, first takes precedence in case of overlap.
 --
@@ -36,7 +34,7 @@ import           Data.Typeable
 --        :<|> "books" :> ReqBody '[JSON] Book :> Post '[JSON] () -- POST /books
 -- :}
 data a :<|> b = a :<|> b
-    deriving stock (Typeable, Eq, Show, Functor, Traversable, Foldable, Bounded)
+    deriving stock (Eq, Show, Functor, Traversable, Foldable, Bounded)
 infixr 3 :<|>
 
 instance (Semigroup a, Semigroup b) => Semigroup (a :<|> b) where

@@ -67,7 +67,6 @@ import Data.List.NonEmpty  (NonEmpty (..))
 import Data.Monoid         (Monoid (..))
 import Data.Semigroup      (Semigroup (..))
 import Data.Traversable    (Traversable (..))
-import Data.Typeable       (Typeable)
 
 import qualified Data.Foldable1 as F1
 
@@ -85,7 +84,7 @@ import Control.Monad.Zip   (MonadZip (..))
 -- | Solo is the singleton tuple data type.
 data Solo a = MkSolo { getSolo :: a }
   deriving
-    ( Eq,Ord,Bounded,Read,Typeable,Data
+    ( Eq,Ord,Bounded,Read,Data
     , Generic
     , Generic1
     )

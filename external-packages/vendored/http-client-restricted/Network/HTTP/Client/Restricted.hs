@@ -29,7 +29,6 @@ import qualified Network.Connection as NC
 import qualified Data.ByteString.UTF8 as BU
 import Data.Maybe
 import Data.Default
-import Data.Typeable
 import qualified Data.Semigroup as Sem
 import Data.Monoid
 import Control.Applicative
@@ -75,7 +74,7 @@ instance Sem.Semigroup Restriction where
 -- | Value indicating that a connection was restricted, and giving the
 -- reason why.
 data ConnectionRestricted = ConnectionRestricted String
-        deriving (Show, Typeable)
+        deriving (Show)
 
 instance Exception ConnectionRestricted
 

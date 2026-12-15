@@ -64,7 +64,6 @@ import Data.ByteString.Unsafe
 import Codec.Compression.Zlib (WindowBits(WindowBits), defaultWindowBits)
 import qualified Data.ByteString as S
 import Data.ByteString.Lazy.Internal (defaultChunkSize)
-import Data.Typeable (Typeable)
 import Control.Exception (Exception)
 import Control.Monad (when)
 import Data.IORef
@@ -107,7 +106,7 @@ newtype Deflate = Deflate ZStreamPair
 -- * #define Z_VERSION_ERROR (-6)
 
 data ZlibException = ZlibException Int
-    deriving (Show, Typeable)
+    deriving (Show)
 instance Exception ZlibException
 
 -- | Some constants for the error codes, used internally
@@ -231,7 +230,7 @@ type Popper = IO PopperRes
 data PopperRes = PRDone
                | PRNext !S.ByteString
                | PRError !ZlibException
-    deriving (Show, Typeable)
+    deriving (Show)
 
 -- | Ensure that the given @ByteString@ is not deallocated.
 keepAlive :: Maybe S.ByteString -> IO a -> IO a

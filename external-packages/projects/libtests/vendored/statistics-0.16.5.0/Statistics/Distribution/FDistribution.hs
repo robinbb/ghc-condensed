@@ -42,7 +42,7 @@ import Prelude (Double, Floating(exp, log), Fractional((/)),
 import Control.Applicative
 import Data.Aeson             (FromJSON(..), ToJSON, Value(..), (.:))
 import Data.Binary            (Binary(..))
-import Data.Data              (Data, Typeable)
+import Data.Data              (Data)
 import GHC.Generics           (Generic)
 import Numeric.SpecFunctions (
   logBeta, incompleteBeta, invIncompleteBeta, digamma)
@@ -58,7 +58,7 @@ data FDistribution = F { fDistributionNDF1 :: {-# UNPACK #-} !Double
                        , fDistributionNDF2 :: {-# UNPACK #-} !Double
                        , _pdfFactor        :: {-# UNPACK #-} !Double
                        }
-                   deriving (Eq, Typeable, Data, Generic)
+                   deriving (Eq, Data, Generic)
 
 instance Show FDistribution where
   showsPrec i (F n m _) = defaultShow2 "fDistributionReal" n m i

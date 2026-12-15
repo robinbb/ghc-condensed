@@ -501,7 +501,6 @@ common common-options
                     -Winvalid-haddock
 
   if impl(ghc >= 9.12)
-    ghc-options:    -Wno-deriving-typeable
 
   if os(windows)
     cpp-options:      -D_WINDOWS

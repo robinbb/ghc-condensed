@@ -18,14 +18,13 @@ import System.IO (IO)
 import Control.Exception
 import Control.Monad.Catch
 import Control.Monad.IO.Class
-import Data.Typeable
 import Foreign.C.String
 import Foreign.C.Types
 
 -- | Note: the 'CString' is only valid until the next SDL function call. If you
 -- need to preserve the error message, make a copy of it.
 newtype SDLError = SDLError CString
-  deriving (Eq, Show, Typeable)
+  deriving (Eq, Show)
 
 instance Exception SDLError
 

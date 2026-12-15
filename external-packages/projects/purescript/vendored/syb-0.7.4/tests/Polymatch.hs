@@ -41,8 +41,8 @@ unIDL (IDL mx _) = mx
 
 
 -- Two sample datatypes
-data A = A String deriving (Read, Show, Eq, Data, Typeable)
-data B = B String deriving (Read, Show, Eq, Data, Typeable)
+data A = A String deriving (Read, Show, Eq, Data)
+data B = B String deriving (Read, Show, Eq, Data)
 
 
 -- Mediate between two "left-equal" Either types

@@ -13,7 +13,6 @@ import Control.Monad (Monad(return))
 import Data.Eq (Eq((==)))
 import Text.Show (Show)
 
-import Data.Typeable
 
 import Data.Encoding.Base
 import Data.Encoding.Exception
@@ -25,7 +24,7 @@ import Data.Encoding.JISX0208
 
 import Control.Throws
 
-data ISO2022JP = ISO2022JP deriving (Eq,Show,Typeable)
+data ISO2022JP = ISO2022JP deriving (Eq,Show)
 
 instance Encoding ISO2022JP where
     encodeChar = encodeCharISO2022

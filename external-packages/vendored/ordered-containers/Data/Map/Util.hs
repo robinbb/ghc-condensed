@@ -22,7 +22,7 @@ import Data.Int (Int)
 import Text.Read (Read, ReadS, lex, readParen, reads)
 import Text.Show (Show, ShowS, showParen, showString, shows)
 
-import Data.Data (Data, Typeable)
+import Data.Data (Data)
 import Data.Map (Map)
 import qualified Data.Map as M
 
@@ -64,9 +64,8 @@ readsPrecList fromList d = readParen (d > 10) $ \r -> do
 --
 -- @since 0.2
 newtype Bias (dir :: IndexPreference) a = Bias { unbiased :: a }
-        deriving (Data, Eq, Foldable, Functor, Ord, Read, Show, Traversable, Typeable)
+        deriving (Data, Eq, Foldable, Functor, Ord, Read, Show, Traversable)
 -- | @since 0.2
 data IndexPreference = L | R
-        deriving Typeable
 type L = 'L
 type R = 'R

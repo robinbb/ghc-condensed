@@ -64,7 +64,6 @@ import Data.Functor                     ( fmap )
 import Data.Eq                          ( Eq )
 import Data.Ord                         ( (>=) )
 import Data.Int                         ( Int )
-import Data.Typeable                    ( Typeable )
 import Prelude                          ( ($!), (+), subtract )
 import System.IO                        ( IO )
 
@@ -108,7 +107,7 @@ More formally a @ThreadGroup@ has the following semantics:
 * 'waitN' blocks as long as the counter is greater or equal to the
    specified number.
 -}
-newtype ThreadGroup = ThreadGroup (TVar Int) deriving (Eq, Typeable)
+newtype ThreadGroup = ThreadGroup (TVar Int) deriving (Eq)
 
 -- | Create an empty group of threads.
 new :: IO ThreadGroup

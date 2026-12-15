@@ -9,7 +9,6 @@ import Control.Monad
 import Control.Monad.IO.Class
 import Data.Maybe
 import Data.List.Extra
-import Data.Typeable
 import General.Binary
 
 import Development.Shake.Internal.Core.Action
@@ -36,17 +35,16 @@ infix 1 &?>, &%>
 type instance RuleResult FilesQ = FilesA
 
 newtype FilesQ = FilesQ {fromFilesQ :: [FileQ]}
-    deriving (Typeable,Eq,Hashable,Binary,BinaryEx,NFData)
+    deriving (Eq,Hashable,Binary,BinaryEx,NFData)
 
 newtype FilesA = FilesA [FileA]
-    deriving (Typeable,BinaryEx,NFData)
+    deriving (BinaryEx,NFData)
 
 instance Show FilesA where show (FilesA xs) = unwords $ "Files" : map (drop 5 . show) xs
 
 instance Show FilesQ where show (FilesQ xs) = unwords $ map (wrapQuote . show) xs
 
 data FilesRule = FilesRule String (FilesQ -> Maybe (Action FilesA))
-    deriving Typeable
 
 data Result = Result Ver FilesA
 

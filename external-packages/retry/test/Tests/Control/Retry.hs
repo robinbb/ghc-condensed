@@ -50,7 +50,6 @@ import           Data.List
 import           Data.Maybe
 import           Data.Time.Clock
 import           Data.Time.LocalTime         ()
-import           Data.Typeable
 import           Hedgehog                    as HH
 import qualified Hedgehog.Gen                as Gen
 import qualified Hedgehog.Range              as Range
@@ -559,8 +558,8 @@ compareAdjacent f lst =
       (maybe (error "head: empty list") NE.head (NE.nonEmpty lst), [])
       (maybe (error "tail: empty list") NE.tail (NE.nonEmpty lst))
 
-data Custom1 = Custom1 deriving (Eq,Show,Read,Ord,Typeable)
-data Custom2 = Custom2 deriving (Eq,Show,Read,Ord,Typeable)
+data Custom1 = Custom1 deriving (Eq,Show,Read,Ord)
+data Custom2 = Custom2 deriving (Eq,Show,Read,Ord)
 
 
 instance Exception Custom1

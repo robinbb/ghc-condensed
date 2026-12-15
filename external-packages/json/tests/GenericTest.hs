@@ -6,27 +6,27 @@ import Data.Word
 import Data.Int
 
 data Foo = Foo { a :: Int, b :: Bool, c :: Baz } | None
-    deriving (Typeable, Data, Show, Eq)
+    deriving (Data, Show, Eq)
 
 data Baz = Baz Int
-    deriving (Typeable, Data, Show, Eq)
+    deriving (Data, Show, Eq)
 
 data Bar = Int :+: Int | Zero
-    deriving (Typeable, Data, Show, Eq)
+    deriving (Data, Show, Eq)
 
 newtype New a = New a
-    deriving (Typeable, Data, Show, Eq)
+    deriving (Data, Show, Eq)
 
 newtype Apples = Apples { noApples :: Int }
-    deriving (Typeable, Data, Show, Eq)
+    deriving (Data, Show, Eq)
 
 data Record = Record { x :: Int, y :: Double, z :: Float, s :: String, t :: (Bool, Int) }
-    deriving (Typeable, Data, Show, Eq)
+    deriving (Data, Show, Eq)
 
 rec = Record { x = 1, y = 2, z = 3.5, s = "hello", t = (True, 0) }
 
 data Tree a = Leaf | Node (Tree a) a (Tree a)
-    deriving (Typeable, Data, Show, Eq)
+    deriving (Data, Show, Eq)
 
 atree = build 4
   where build 0 = Leaf
@@ -34,7 +34,7 @@ atree = build 4
         build n = Node (build (n-1)) n (build (n-2))
 
 data Color = Red | Green | Blue
-    deriving (Typeable, Data, Show, Eq, Enum)
+    deriving (Data, Show, Eq, Enum)
 
 from (Ok x) = x
 from (Error s) = error s

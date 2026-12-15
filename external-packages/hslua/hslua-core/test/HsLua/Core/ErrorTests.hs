@@ -10,7 +10,6 @@ import Data.String (fromString)
 import Control.Applicative ((<|>), empty)
 import Control.Exception
 import Data.ByteString (ByteString)
-import Data.Typeable (Typeable)
 import Data.Either (isLeft)
 import HsLua.Core (Lua, failLua)
 import HsLua.Core.Error ( LuaError, changeErrorType, popErrorMessage
@@ -71,7 +70,7 @@ tests = testGroup "Error"
   ]
 
 newtype SampleException = SampleException ByteString
-  deriving (Eq, Typeable, Show)
+  deriving (Eq, Show)
 
 instance Exception SampleException
 

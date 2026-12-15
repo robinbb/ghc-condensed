@@ -4,8 +4,6 @@ module Servant.API.QueryParam (QueryFlag, QueryParam, QueryParam', QueryParams) 
 
 import           Data.Kind
                  (Type)
-import           Data.Typeable
-                 (Typeable)
 import           GHC.TypeLits
                  (Symbol)
 import           Servant.API.Modifiers
@@ -21,7 +19,6 @@ type QueryParam = QueryParam' '[Optional, Strict]
 
 -- | 'QueryParam' which can be 'Required', 'Lenient', or modified otherwise.
 data QueryParam' (mods :: [Type]) (sym :: Symbol) (a :: Type)
-    deriving Typeable
 
 -- | Lookup the values associated to the @sym@ query string parameter
 -- and try to extract it as a value of type @[a]@. This is typically
@@ -35,7 +32,6 @@ data QueryParam' (mods :: [Type]) (sym :: Symbol) (a :: Type)
 -- >>> -- /books?authors[]=<author1>&authors[]=<author2>&...
 -- >>> type MyApi = "books" :> QueryParams "authors" Text :> Get '[JSON] [Book]
 data QueryParams (sym :: Symbol) (a :: Type)
-    deriving Typeable
 
 -- | Lookup a potentially value-less query string parameter
 -- with boolean semantics. If the param @sym@ is there without any value,

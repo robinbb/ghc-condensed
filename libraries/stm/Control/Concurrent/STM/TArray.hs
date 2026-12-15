@@ -40,7 +40,6 @@ import Data.Ord (Ord((<=)))
 import System.IO (IO)
 
 import Control.Monad.STM (STM, atomically)
-import Data.Typeable (Typeable)
 #if defined(HAS_UNLIFTED_ARRAY)
 import Control.Concurrent.STM.TVar (readTVar, readTVarIO, writeTVar)
 import Data.Array.Base (safeRangeSize, MArray(..))
@@ -64,7 +63,6 @@ data TArray i e = TArray
     !i   -- upper bound
     !Int -- size
     (Array# (TVar# RealWorld e))
-    deriving (Typeable)
 
 instance (Eq i, Eq e) => Eq (TArray i e) where
     (TArray l1 u1 n1 arr1#) == (TArray l2 u2 n2 arr2#) =
@@ -105,7 +103,7 @@ instance MArray TArray e IO where
     unsafeWrite (TArray _ _ _ arr#) (I# i#) e = case indexArray# arr# i# of
         (# tvar# #) -> atomically $ writeTVar (TVar tvar#) e
 #else
-newtype TArray i e = TArray (Array i (TVar e)) deriving (Eq, Typeable)
+newtype TArray i e = TArray (Array i (TVar e)) deriving (Eq)
 
 instance MArray TArray e STM where
     getBounds (TArray a) = return (bounds a)

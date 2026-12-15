@@ -12,7 +12,7 @@ import SYBWC.Basics
 import Xml
 
 data YesNo = Yes | No
-    deriving (Eq, Show, Typeable)
+    deriving (Eq, Show)
 instance Sat (ctx YesNo) => Data ctx YesNo where
     toConstr _ Yes = yesConstr
     toConstr _ No  = noConstr
@@ -29,7 +29,7 @@ yesNoDataType :: DataType
 yesNoDataType = mkDataType "YesNo" [yesConstr, noConstr]
 
 newtype MyList a = MkMyList { unMyList :: [a] }
-    deriving (Show, Eq, Typeable)
+    deriving (Show, Eq)
 instance (Sat (ctx (MyList a)), Sat (ctx [a]), Data ctx a)
       => Data ctx (MyList a) where
     gfoldl _ f z x  = z MkMyList `f` unMyList x

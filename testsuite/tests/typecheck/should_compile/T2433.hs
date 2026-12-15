@@ -4,7 +4,5 @@
 
 module T2433 where
 
- import Data.Typeable(Typeable)
- import T2433_Help( T )
+ import T2433_Help ()
 
- deriving instance Typeable T

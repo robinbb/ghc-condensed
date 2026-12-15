@@ -35,7 +35,7 @@ data INotifyListener = INotifyListener { listenerINotify :: INo.INotify }
 
 type NativeManager = INotifyListener
 
-data EventVarietyMismatchException = EventVarietyMismatchException deriving (Show, Typeable)
+data EventVarietyMismatchException = EventVarietyMismatchException deriving (Show)
 instance Exception EventVarietyMismatchException
 
 

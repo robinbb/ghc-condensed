@@ -16,7 +16,6 @@ import           Aws.Core
 import           Aws.Ses.Core
 import           Data.Text          (Text)
 import           Data.Text.Encoding as T
-import           Data.Typeable
 
 -- | Change whether bounces and complaints for the given identity will be
 -- DKIM signed.
@@ -24,7 +23,7 @@ data SetIdentityDkimEnabled = SetIdentityDkimEnabled
       { sdDkimEnabled :: Bool
       , sdIdentity    :: Text
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 -- | ServiceConfiguration: 'SesConfiguration'
 instance SignQuery SetIdentityDkimEnabled where
@@ -37,7 +36,7 @@ instance SignQuery SetIdentityDkimEnabled where
 
 -- | The response sent back by SES after the 'SetIdentityDkimEnabled' command.
 data SetIdentityDkimEnabledResponse = SetIdentityDkimEnabledResponse
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer SetIdentityDkimEnabled SetIdentityDkimEnabledResponse where
     type ResponseMetadata SetIdentityDkimEnabledResponse = SesMetadata

@@ -792,7 +792,7 @@ instance Diagnostic TcRnMessage where
 
     TcRnUselessTypeable
       -> mkSimpleDecorated $
-           text "Deriving(Typeable) has no effect: all types now auto-derive Typeable"
+           text "Typeable cannot be derived: every type has a Typeable instance already"
 
     TcRnDerivingDefaults cls
       -> mkSimpleDecorated $ sep
@@ -2145,7 +2145,7 @@ instance Diagnostic TcRnMessage where
     TcRnStaticFormNotClosed{}
       -> ErrorWithoutFlag
     TcRnUselessTypeable
-      -> WarningWithFlag Opt_WarnDerivingTypeable
+      -> ErrorWithoutFlag
     TcRnDerivingDefaults{}
       -> WarningWithFlag Opt_WarnDerivingDefaults
     TcRnNonUnaryTypeclassConstraint{}

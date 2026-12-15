@@ -10,7 +10,6 @@ import qualified Data.ByteString.Char8 as BS
 import           Data.Text             (Text)
 import           Data.Text             as T (toCaseFold)
 import           Data.Text.Encoding    as T (encodeUtf8)
-import           Data.Typeable
 import           Text.XML.Cursor       (laxElement, ($/), ($//), (&/), (&|))
 import           Control.Applicative
 import           Prelude
@@ -20,7 +19,7 @@ import           Aws.Ses.Core
 
 -- | Get notification settings for the given identities.
 data GetIdentityDkimAttributes = GetIdentityDkimAttributes [Text]
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 -- | ServiceConfiguration: 'SesConfiguration'
 instance SignQuery GetIdentityDkimAttributes where
@@ -37,13 +36,13 @@ data IdentityDkimAttributes =
       , idDkimEnabled             :: Bool
       , idDkimTokens              :: [Text]
       , idDkimVerirficationStatus :: Text }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 -- | The response sent back by Amazon SES after a
 -- 'GetIdentityDkimAttributes' command.
 data GetIdentityDkimAttributesResponse =
     GetIdentityDkimAttributesResponse [IdentityDkimAttributes]
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer GetIdentityDkimAttributes GetIdentityDkimAttributesResponse where
     type ResponseMetadata GetIdentityDkimAttributesResponse = SesMetadata

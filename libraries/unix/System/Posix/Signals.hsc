@@ -468,7 +468,6 @@ data Handler = Default
                  -- ^ signal handler is automatically reset (via @SA_RESETHAND@)
              | CatchInfo (SignalInfo -> IO ())     -- ^ @since 2.7.0.0
              | CatchInfoOnce (SignalInfo -> IO ()) -- ^ @since 2.7.0.0
-  deriving (Typeable)
 
 -- | Information about a received signal (derived from @siginfo_t@).
 --

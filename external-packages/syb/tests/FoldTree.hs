@@ -42,7 +42,7 @@ import Data.Generics
 data Tree a w = Leaf a
               | Fork (Tree a w) (Tree a w)
               | WithWeight (Tree a w) w
-       deriving (Typeable, Data)
+       deriving (Data)
 
 
 -- A typical tree

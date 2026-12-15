@@ -50,13 +50,13 @@ data Endianness =
 
 -- | Little Endian value
 newtype LE a = LE { unLE :: a }
-  deriving (Show, Eq, Typeable, Bits)
+  deriving (Show, Eq, Bits)
 instance (ByteSwap a, Ord a) => Ord (LE a) where
     compare e1 e2 = compare (fromLE e1) (fromLE e2)
 
 -- | Big Endian value
 newtype BE a = BE { unBE :: a }
-  deriving (Show, Eq, Typeable, Bits)
+  deriving (Show, Eq, Bits)
 instance (ByteSwap a, Ord a) => Ord (BE a) where
     compare e1 e2 = compare (fromBE e1) (fromBE e2)
 

@@ -10,7 +10,6 @@ module Main where
 import Prelude hiding (catch)
 import Control.Exception ( Exception, SomeException, throwIO )
 import qualified Control.Exception as E ( mask, bracket, bracket_ )
-import Data.Typeable
 import Control.Monad (join)
 
 -- from criterion:
@@ -103,7 +102,7 @@ benchMask mask = exe $ mask $ \restore -> nop >> restore nop >> nop
 nop :: Monad m => m ()
 nop = return ()
 
-data E = E deriving (Show, Typeable)
+data E = E deriving (Show)
 
 instance Exception E
 

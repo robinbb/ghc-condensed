@@ -40,7 +40,7 @@ isAscii w = (w .&. 0x80) == 0
 data ASCII7_Invalid
     = ByteOutOfBound Word8
     | CharNotAscii   Char
-  deriving (Typeable, Show, Eq)
+  deriving (Show, Eq)
 instance Exception ASCII7_Invalid
 
 data ASCII7 = ASCII7

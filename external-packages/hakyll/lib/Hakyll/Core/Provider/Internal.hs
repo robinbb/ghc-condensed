@@ -44,7 +44,6 @@ import           Data.Maybe             (fromMaybe)
 import           Data.Set               (Set)
 import qualified Data.Set               as S
 import           Data.Time              (Day (..), UTCTime (..))
-import           Data.Typeable          (Typeable)
 import           System.Directory       (getModificationTime)
 import           System.FilePath        (addExtension, (</>))
 
@@ -67,7 +66,7 @@ import           Hakyll.Core.Util.File
 --------------------------------------------------------------------------------
 -- | Because UTCTime doesn't have a Binary instance...
 newtype BinaryTime = BinaryTime {unBinaryTime :: UTCTime}
-    deriving (Eq, NFData, Ord, Show, Typeable)
+    deriving (Eq, NFData, Ord, Show)
 
 
 --------------------------------------------------------------------------------
@@ -84,7 +83,7 @@ instance Binary BinaryTime where
 data ResourceInfo = ResourceInfo
     { resourceInfoModified :: BinaryTime
     , resourceInfoMetadata :: Maybe Identifier
-    } deriving (Show, Typeable)
+    } deriving (Show)
 
 
 --------------------------------------------------------------------------------

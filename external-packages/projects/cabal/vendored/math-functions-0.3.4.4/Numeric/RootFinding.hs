@@ -59,7 +59,7 @@ import Prelude (Double, Floating(sqrt), Fractional((/)),
 import Control.Applicative              (Alternative(..))
 import Control.Monad                    (MonadPlus(..), ap)
 import Control.DeepSeq                  (NFData(..))
-import Data.Data                        (Data, Typeable)
+import Data.Data                        (Data)
 import Data.Default.Class
 import GHC.Generics                     (Generic)
 import Numeric.MathFunctions.Comparison (within,eqRelErr)
@@ -81,7 +81,7 @@ data Root a
     -- error tolerance after the given number of iterations.
   | Root !a
     -- ^ A root was successfully found.
-  deriving (Eq, Read, Show, Typeable, Data, Foldable, Traversable, Functor, Generic)
+  deriving (Eq, Read, Show, Data, Foldable, Traversable, Functor, Generic)
 
 instance (NFData a) => NFData (Root a) where
     rnf NotBracketed = ()
@@ -131,7 +131,7 @@ data Tolerance
     --   considered approximately equal if \[ |a - b| < \delta \].
     --   Note that @AbsTol 0@ could be used to require to find
     --   approximation within machine precision.
-  deriving (Eq, Read, Show, Typeable, Data, Generic)
+  deriving (Eq, Read, Show, Data, Generic)
 
 -- | Check that two values are approximately equal. In addition to
 --   specification values are considered equal if they're within 1ulp
@@ -178,7 +178,7 @@ data RiddersParam = RiddersParam
     -- ^ Error tolerance for root approximation. Default is relative
     --   error 4·ε, where ε is machine precision.
   }
-  deriving (Eq, Read, Show, Typeable, Data, Generic)
+  deriving (Eq, Read, Show, Data, Generic)
 
 instance Default RiddersParam where
   def = RiddersParam
@@ -197,7 +197,7 @@ data RiddersStep
   -- ^ Root found
   | RiddersNoBracket
   -- ^ Root is not bracketed
-  deriving (Eq, Read, Show, Typeable, Data, Generic)
+  deriving (Eq, Read, Show, Data, Generic)
 
 instance NFData RiddersStep where
   rnf x = x `seq` ()
@@ -286,7 +286,7 @@ data NewtonParam = NewtonParam
     -- ^ Error tolerance for root approximation. Default is relative
     --   error 4·ε, where ε is machine precision
   }
-  deriving (Eq, Read, Show, Typeable, Data, Generic)
+  deriving (Eq, Read, Show, Data, Generic)
 
 instance Default NewtonParam where
   def = NewtonParam
@@ -305,7 +305,7 @@ data NewtonStep
   -- ^ Root is found
   | NewtonNoBracket
   -- ^ Root is not bracketed
-  deriving (Eq, Read, Show, Typeable, Data, Generic)
+  deriving (Eq, Read, Show, Data, Generic)
 
 instance NFData NewtonStep where
   rnf x = x `seq` ()

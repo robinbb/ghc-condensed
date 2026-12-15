@@ -582,7 +582,7 @@ newtype Tagged s b = Tagged { unTagged :: b } deriving
   ( Eq, Ord, Ix, Bounded
   , Generics.Generic
   , Generics.Generic1
-  , Typeable
+  
   )
 
 -----------------------------------------------------------------------------

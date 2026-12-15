@@ -49,7 +49,7 @@ import qualified Prelude             as L
 
 import           Control.DeepSeq      (NFData (..), NFData1 (..))
 import           Data.Binary          (Binary (..))
-import           Data.Data            (Data (..), Typeable)
+import           Data.Data            (Data (..))
 import           Data.Hashable        (Hashable(..))
 import           Data.Hashable.Lifted (Hashable1 (..))
 import           GHC.Generics         (Generic, Generic1)
@@ -58,7 +58,7 @@ import Data.Functor.Classes (Eq1 (..), Ord1 (..), Read1 (..), Show1 (..))
 
 -- | The type of strict optional values.
 data Maybe a = Nothing | Just !a
-  deriving (Eq, Ord, Read, Show, Typeable, Data, Generic, Generic1)
+  deriving (Eq, Ord, Read, Show, Data, Generic, Generic1)
 
 toStrict :: L.Maybe a -> Maybe a
 toStrict L.Nothing  = Nothing

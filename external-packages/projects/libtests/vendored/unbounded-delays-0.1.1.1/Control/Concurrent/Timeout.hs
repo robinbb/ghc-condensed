@@ -24,7 +24,6 @@ import Data.Eq                  ( Eq, (==) )
 import Data.Function            ( (.), const)
 import Data.Maybe               ( Maybe(Nothing, Just) )
 import Data.Ord                 ( (<) )
-import Data.Typeable            ( Typeable )
 import Data.Unique              ( Unique, newUnique )
 import Prelude                  ( Integer )
 import System.IO                ( IO )
@@ -56,7 +55,7 @@ package base-4.2.0.0.
 (c) The University of Glasgow 2007
 -}
 
-newtype Timeout = Timeout Unique deriving (Eq, Typeable)
+newtype Timeout = Timeout Unique deriving (Eq)
 
 instance Show Timeout where
     show _ = "<<timeout>>"

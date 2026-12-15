@@ -15,8 +15,6 @@ import           Control.Exception
                  (Exception)
 import qualified Data.ByteString.Char8 as BS
 import qualified Data.ByteString.Lazy  as LBS
-import           Data.Typeable
-                 (Typeable)
 import qualified Network.HTTP.Types    as HTTP
 import           Network.Wai
                  (Response, responseLBS)
@@ -27,7 +25,7 @@ data ServerError = ServerError
     , errBody         :: LBS.ByteString
     , errHeaders      :: [HTTP.Header]
     }
-  deriving (Show, Eq, Read, Typeable)
+  deriving (Show, Eq, Read)
 
 instance Exception ServerError
 

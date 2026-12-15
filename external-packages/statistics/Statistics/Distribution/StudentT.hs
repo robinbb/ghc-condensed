@@ -38,7 +38,7 @@ import Prelude (Double, Floating(exp, log, sqrt), Fractional((/)),
 import Control.Applicative
 import Data.Aeson          (FromJSON(..), ToJSON, Value(..), (.:))
 import Data.Binary         (Binary(..))
-import Data.Data           (Data, Typeable)
+import Data.Data           (Data)
 import GHC.Generics        (Generic)
 import Numeric.SpecFunctions (
   logBeta, incompleteBeta, invIncompleteBeta, digamma, log1p)
@@ -50,7 +50,7 @@ import Statistics.Internal
 
 -- | Student-T distribution
 newtype StudentT = StudentT { studentTndf :: Double }
-                   deriving (Eq, Typeable, Data, Generic)
+                   deriving (Eq, Data, Generic)
 
 instance Show StudentT where
   showsPrec i (StudentT ndf) = defaultShow1 "studentT" ndf i

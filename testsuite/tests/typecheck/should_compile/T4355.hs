@@ -35,7 +35,6 @@ transform' :: (Transformer t a, LayoutClass l a) => t -> EL l a -> EL l a
 transform' t (EL l det) = transform t l (\l' det' -> EL l' (det . det'))
 
 data Toggle (a :: Type) = forall t. (Transformer t a) => Toggle t
-    deriving (Typeable)
 
 instance (Typeable a) => Message (Toggle a)
 

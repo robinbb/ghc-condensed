@@ -24,11 +24,10 @@ import Data.Encoding.ByteSource
 import Data.Encoding.ByteSink
 import Data.Encoding.Exception
 
-import Data.Typeable
 
 data UTF8 = UTF8        -- ^ Very forgiving decoding mechanism, accepts everything that it can make any sense of.
           | UTF8Strict  -- ^ More strict decoding, doesn\'t accept sequences that have a too long representation and checks bits that aren\'t used in the decoding
-          deriving (Eq,Show,Typeable)
+          deriving (Eq,Show)
 
 instance Encoding UTF8 where
     encodeChar _ c

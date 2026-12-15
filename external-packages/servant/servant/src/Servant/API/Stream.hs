@@ -60,8 +60,6 @@ import           Data.List.NonEmpty
                  (NonEmpty (..))
 import           Data.Proxy
                  (Proxy)
-import           Data.Typeable
-                 (Typeable)
 import           GHC.Generics
                  (Generic)
 import           GHC.TypeLits
@@ -75,7 +73,7 @@ import           Servant.Types.SourceT
 -- Type synonyms are provided for standard methods.
 --
 data Stream (method :: k1) (status :: Nat) (framing :: Type) (contentType :: Type) (a :: Type)
-  deriving (Typeable, Generic)
+  deriving (Generic)
 
 type StreamGet  = Stream 'GET 200
 type StreamPost = Stream 'POST 200
@@ -84,7 +82,7 @@ type StreamPost = Stream 'POST 200
 type StreamBody = StreamBody' '[]
 
 data StreamBody' (mods :: [Type]) (framing :: Type) (contentType :: Type) (a :: Type)
-  deriving (Typeable, Generic)
+  deriving (Generic)
 
 -------------------------------------------------------------------------------
 -- Sources

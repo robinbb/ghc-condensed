@@ -88,14 +88,14 @@ data GenError =
         | NeedsInfiniteSeed     -- ^ This generator can not be
                                 -- instantiated or reseeded with a
                                 -- finite seed (ex: 'SystemRandom')
-  deriving (Eq, Ord, Show, Read, Data, Typeable)
+  deriving (Eq, Ord, Show, Read, Data)
 
 data ReseedInfo
     = InXBytes {-# UNPACK #-} !Word64   -- ^ Generator needs reseeded in X bytes
     | InXCalls {-# UNPACK #-} !Word64   -- ^ Generator needs reseeded in X calls
     | NotSoon                           -- ^ The bound is over 2^64 bytes or calls
     | Never                             -- ^ This generator never reseeds (ex: 'SystemRandom')
-  deriving (Eq, Ord, Show, Read, Data, Typeable)
+  deriving (Eq, Ord, Show, Read, Data)
 
 instance Exception GenError
 

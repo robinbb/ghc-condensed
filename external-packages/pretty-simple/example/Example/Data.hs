@@ -22,24 +22,23 @@ module Example.Data where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Data (Data)
-import Data.Typeable (Typeable)
 
 data Foo = Foo
   { foo1 :: Integer
   , foo2 :: [String]
   , foo3 :: Double
-  } deriving (Data, Eq, Read, Show, Typeable)
+  } deriving (Data, Eq, Read, Show)
 
 data Bar = Bar
   { bar1 :: Integer
   , bar2 :: [Foo]
   , bar3 :: Double
-  } deriving (Data, Eq, Read, Show, Typeable)
+  } deriving (Data, Eq, Read, Show)
 
 data Baz = Baz
   { baz1 :: Bar
   , baz2 :: [Baz]
-  } deriving (Data, Eq, Read, Show, Typeable)
+  } deriving (Data, Eq, Read, Show)
 
 foo :: Foo
 foo = Foo 3 fooList 3.3

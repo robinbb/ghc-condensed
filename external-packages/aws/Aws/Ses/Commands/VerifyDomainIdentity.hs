@@ -14,14 +14,13 @@ import Text.Show (Show)
 
 import Data.Text (Text)
 import Data.Text.Encoding as T (encodeUtf8)
-import Data.Typeable
 import Aws.Core
 import Aws.Ses.Core
 import Text.XML.Cursor (($//))
 
 -- | Verify ownership of a domain.
 data VerifyDomainIdentity  = VerifyDomainIdentity Text
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 -- | ServiceConfiguration: 'SesConfiguration'
 instance SignQuery VerifyDomainIdentity where
@@ -34,7 +33,7 @@ instance SignQuery VerifyDomainIdentity where
 -- | The response sent back by Amazon SES after a
 -- 'VerifyDomainIdentity' command.
 data VerifyDomainIdentityResponse = VerifyDomainIdentityResponse Text
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer VerifyDomainIdentity VerifyDomainIdentityResponse where
     type ResponseMetadata VerifyDomainIdentityResponse = SesMetadata

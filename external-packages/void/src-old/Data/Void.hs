@@ -64,7 +64,7 @@ data Void = Void !Void
 newtype Void = Void Void
 #endif
 #ifdef LANGUAGE_DeriveDataTypeable
-  deriving (Data, Typeable)
+  deriving (Data)
 #endif
 
 #ifdef LANGUAGE_DeriveGeneric

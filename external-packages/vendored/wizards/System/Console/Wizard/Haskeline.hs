@@ -18,12 +18,11 @@ import System.Console.Haskeline
 import Control.Monad.Trans
 import Control.Monad.Trans.Maybe
 import Control.Exception
-import Data.Typeable
 
 
 -- | The Haskeline back-end will throw this exception if EOF is encountered
 --   when it is not expected. Specifically, when actions such as 'getInputLine' return 'Nothing'.
-data UnexpectedEOF = UnexpectedEOF deriving (Show, Typeable)
+data UnexpectedEOF = UnexpectedEOF deriving (Show)
 instance Exception UnexpectedEOF
 
 -- | Haskeline supports all the following features completely. 

@@ -31,13 +31,13 @@ import           Basement.Monad
 -- * OOB_MemCopy: copying a vector
 -- * OOB_MemSet: initializing a mutable vector
 data OutOfBoundOperation = OOB_Read | OOB_Write | OOB_MemSet | OOB_MemCopy | OOB_Index
-    deriving (Show,Eq,Typeable)
+    deriving (Show,Eq)
 
 -- | Exception during an operation accessing the vector out of bound
 --
 -- Represent the type of operation, the index accessed, and the total length of the vector.
 data OutOfBound = OutOfBound OutOfBoundOperation Int Int
-    deriving (Show,Typeable)
+    deriving (Show)
 
 instance Exception OutOfBound
 
@@ -54,17 +54,17 @@ isOutOfBound (Offset ty) (CountOf sz) = ty < 0 || ty >= sz
 {-# INLINE isOutOfBound #-}
 
 newtype RecastSourceSize      = RecastSourceSize Int
-    deriving (Show,Eq,Typeable)
+    deriving (Show,Eq)
 newtype RecastDestinationSize = RecastDestinationSize Int
-    deriving (Show,Eq,Typeable)
+    deriving (Show,Eq)
 
 data InvalidRecast = InvalidRecast RecastSourceSize RecastDestinationSize
-    deriving (Show,Typeable)
+    deriving (Show)
 
 instance Exception InvalidRecast
 
 -- | Exception for using NonEmpty assertion with an empty collection
 data NonEmptyCollectionIsEmpty = NonEmptyCollectionIsEmpty
-    deriving (Show,Typeable)
+    deriving (Show)
 
 instance Exception NonEmptyCollectionIsEmpty

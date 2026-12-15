@@ -26,7 +26,6 @@ import Data.String
 import Data.Monoid
 #endif
 import Data.Maybe
-import Data.Typeable
 import Control.Exception
 
 import qualified Data.List.NonEmpty
@@ -55,7 +54,7 @@ import qualified Data.List.NonEmpty
 -- > Hello
 -- > World
 data NewlineForbidden = NewlineForbidden
-  deriving (Show, Typeable)
+  deriving (Show)
 
 instance Exception NewlineForbidden
 

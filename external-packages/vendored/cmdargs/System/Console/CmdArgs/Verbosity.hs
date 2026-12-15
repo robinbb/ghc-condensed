@@ -29,7 +29,7 @@ data Verbosity
     = Quiet  -- ^ Only output essential messages (typically errors)
     | Normal -- ^ Output normal messages (typically errors and warnings)
     | Loud   -- ^ Output lots of messages (typically errors, warnings and status updates)
-      deriving (Eq,Ord,Bounded,Enum,Show,Read,Data,Typeable)
+      deriving (Eq,Ord,Bounded,Enum,Show,Read,Data)
 
 
 {-# NOINLINE ref #-}

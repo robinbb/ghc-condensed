@@ -20,7 +20,7 @@ import Data.Data
 data TokenPosn = TokenPn !Int -- address (number of characters preceding the token)
                          !Int -- line number
                          !Int -- column
-        deriving (Eq,Show, Read, Data, Typeable)
+        deriving (Eq,Show, Read, Data)
 
 tokenPosnEmpty :: TokenPosn
 tokenPosnEmpty = TokenPn 0 0 0

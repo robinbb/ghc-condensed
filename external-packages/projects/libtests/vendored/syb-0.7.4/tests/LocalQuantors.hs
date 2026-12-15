@@ -9,7 +9,7 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Generics
 
-data Test = Test (GenericT) deriving Typeable
+data Test = Test (GenericT)
 
 instance Data Test
   where

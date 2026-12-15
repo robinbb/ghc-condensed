@@ -46,7 +46,6 @@ import qualified Data.Map as M
 import qualified GHC.Exts as Exts
 
 data OSet a = OSet !(Map a Tag) !(Map Tag a)
-        deriving Typeable -- ^ @since 0.2
 
 -- | Values appear in insertion order, not ascending order.
 instance Foldable OSet where foldMap f (OSet _ vs) = foldMap f vs

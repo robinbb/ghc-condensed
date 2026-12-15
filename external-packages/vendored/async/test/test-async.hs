@@ -12,7 +12,6 @@ import Control.Concurrent.Async.Warden
 import Control.Concurrent.Stream
 import Control.Exception
 import Data.IORef
-import Data.Typeable
 import Control.Concurrent
 import Control.Monad
 import Control.Applicative
@@ -83,7 +82,7 @@ tests = [
 
 value = 42 :: Int
 
-data TestException = TestException deriving (Eq,Show,Typeable)
+data TestException = TestException deriving (Eq,Show)
 instance Exception TestException
 
 async_waitCatch :: Assertion

@@ -4,7 +4,6 @@ module Web.Authenticate.Internal
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-import Data.Typeable (Typeable)
 import Control.Exception (Exception)
 
 data AuthenticateException =
@@ -12,5 +11,5 @@ data AuthenticateException =
     | NormalizationException String
     | DiscoveryException String
     | AuthenticationException String
-  deriving (Show, Typeable)
+  deriving (Show)
 instance Exception AuthenticateException

@@ -48,7 +48,7 @@ import Prelude (Floating(log), Fractional((/)), Num((+), (-)),
 import Control.Applicative (empty)
 import Data.Aeson   (FromJSON(..), ToJSON, Value(..), (.:))
 import Data.Binary  (Binary(..))
-import Data.Data    (Data, Typeable)
+import Data.Data    (Data)
 import System.Random.Stateful (uniformRM)
 import GHC.Generics (Generic)
 
@@ -63,7 +63,7 @@ data DiscreteUniform = U {
     -- ^ /a/, the lower bound of the support {a, ..., b}
     , rangeTo    :: {-# UNPACK #-} !Int
     -- ^ /b/, the upper bound of the support {a, ..., b}
-    } deriving (Eq, Typeable, Data, Generic)
+    } deriving (Eq, Data, Generic)
 
 instance Show DiscreteUniform where
   showsPrec i (U a b) = defaultShow2 "discreteUniformAB" a b i

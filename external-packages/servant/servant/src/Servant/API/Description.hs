@@ -17,8 +17,6 @@ import           Data.Kind
                  (Type)
 import           Data.Proxy
                  (Proxy (..))
-import           Data.Typeable
-                 (Typeable)
 import           GHC.TypeLits
                  (KnownSymbol, Symbol, symbolVal)
 
@@ -28,7 +26,6 @@ import           GHC.TypeLits
 --
 -- >>> type MyApi = Summary "Get book by ISBN." :> "books" :> Capture "isbn" Text :> Get '[JSON] Book
 data Summary (sym :: Symbol)
-    deriving (Typeable)
 
 -- | Add more verbose description for (part of) API.
 --
@@ -43,7 +40,6 @@ data Summary (sym :: Symbol)
 -- :> Get '[JSON] Book
 -- :}
 data Description (sym :: Symbol)
-    deriving (Typeable)
 
 -- | Fold list of modifiers to extract description as a type-level String.
 --

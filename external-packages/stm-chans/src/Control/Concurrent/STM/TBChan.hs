@@ -49,9 +49,6 @@ module Control.Concurrent.STM.TBChan
     ) where
 
 import Prelude           hiding (reads)
-#if __GLASGOW_HASKELL__ < 912
-import Data.Typeable     (Typeable)
-#endif
 import Control.Monad.STM (STM, retry)
 import Control.Concurrent.STM.TVar
 import Control.Concurrent.STM.TChan -- N.B., GHC only
@@ -63,9 +60,6 @@ data TBChan a = TBChan
     {-# UNPACK #-} !(TVar Int)
     {-# UNPACK #-} !(TVar Int)
     {-# UNPACK #-} !(TChan a)
-#if __GLASGOW_HASKELL__ < 912
-    deriving (Typeable)
-#endif
 -- The components are:
 -- * How many free slots we /know/ we have available.
 -- * How many slots have been freed up by successful reads since

@@ -37,7 +37,6 @@ import Text.Show (Show(show))
 import Prelude (Integral(mod), Num((+), (-)))
 
 import Data.Data (Data)
-import Data.Typeable (Typeable)
 
 -- < Source positions: a file name, a line and a column
 -- upper left is (1,1)
@@ -52,7 +51,7 @@ type Column     = Int
 -- 'Ord' class.
 
 data SourcePos  = SourcePos SourceName !Line !Column
-    deriving ( Eq, Ord, Data, Typeable)
+    deriving ( Eq, Ord, Data)
 
 -- | Create a new 'SourcePos' with the given source name,
 -- line number and column number.

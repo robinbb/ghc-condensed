@@ -139,7 +139,6 @@ data {-# CTYPE "openssl/ssl.h" "SSL_CTX" #-} SSLContext_
 data SSLContext = SSLContext { ctxMVar :: MVar (Ptr SSLContext_)
                              , ctxVfCb :: IORef (Maybe (FunPtr VerifyCb))
                              }
-                deriving Typeable
 
 data {-# CTYPE "openssl/ssl.h" "const SSL_METHOD" #-} SSLMethod_
 
@@ -288,7 +287,6 @@ data VerificationMode = VerifyNone
                         , vpClientOnce       :: Bool  -- ^ only request once per connection
                         , vpCallback         :: Maybe (Bool -> X509StoreCtx -> IO Bool) -- ^ optional callback
                         }
-                      deriving Typeable
 
 foreign import capi unsafe "openssl/ssl.h SSL_CTX_set_verify"
    _ssl_set_verify_mode :: Ptr SSLContext_ -> CInt -> FunPtr VerifyCb -> IO ()
@@ -428,7 +426,6 @@ data SSL = SSL { sslCtx    :: SSLContext
                , sslFd     :: Fd -- ^ Get the underlying socket Fd
                , sslSocket :: Maybe Socket -- ^ Get the socket underlying an SSL connection
                }
-           deriving Typeable
 
 foreign import capi unsafe "openssl/ssl.h SSL_new" _ssl_new :: Ptr SSLContext_ -> IO (Ptr SSL_)
 foreign import capi unsafe "openssl/ssl.h SSL_free" _ssl_free :: Ptr SSL_ -> IO ()
@@ -580,7 +577,7 @@ sslErrorString e = case e of
 data SSLResult a = SSLDone a  -- ^ operation finished successfully
                  | WantRead   -- ^ needs more data from the network
                  | WantWrite  -- ^ needs more outgoing buffer space
-                 deriving (Eq, Show, Functor, Foldable, Traversable, Typeable)
+                 deriving (Eq, Show, Functor, Foldable, Traversable)
 
 -- | Block until the operation is finished.
 sslBlock :: (SSL -> IO (SSLResult a)) -> SSL -> IO a
@@ -756,7 +753,7 @@ foreign import capi "openssl/ssl.h SSL_shutdown" _ssl_shutdown :: Ptr SSL_ -> IO
 
 data ShutdownType = Bidirectional  -- ^ wait for the peer to also shutdown
                   | Unidirectional  -- ^ only send our shutdown
-                  deriving (Eq, Show, Typeable)
+                  deriving (Eq, Show)
 
 -- | Cleanly shutdown an SSL connection. Note that SSL has a concept of a
 --   secure shutdown, which is distinct from just closing the TCP connection.
@@ -847,7 +844,6 @@ getVerifyResult ssl =
 -- | The root exception type for all SSL exceptions.
 data SomeSSLException
     = forall e. Exception e => SomeSSLException e
-      deriving Typeable
 
 instance Show SomeSSLException where
     show (SomeSSLException e) = show e
@@ -866,7 +862,7 @@ sslExceptionFromException x
 -- \"close notify\" alert.
 data ConnectionAbruptlyTerminated
     = ConnectionAbruptlyTerminated
-      deriving (Typeable, Show, Eq)
+      deriving (Show, Eq)
 
 instance Exception ConnectionAbruptlyTerminated where
     toException   = sslExceptionToException
@@ -876,7 +872,7 @@ instance Exception ConnectionAbruptlyTerminated where
 -- error.
 data ProtocolError
     = ProtocolError !String
-      deriving (Typeable, Show, Eq)
+      deriving (Show, Eq)
 
 instance Exception ProtocolError where
     toException   = sslExceptionToException

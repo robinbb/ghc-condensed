@@ -34,7 +34,7 @@ import Data.Bifoldable      (Bifoldable (..))
 import Data.Bifunctor       (Bifunctor (..))
 import Data.Binary          (Binary (..))
 import Data.Bitraversable   (Bitraversable (..))
-import Data.Data            (Data, Typeable)
+import Data.Data            (Data)
 import Data.Either          (partitionEithers)
 import Data.Foldable        (Foldable (..))
 import Data.Hashable        (Hashable (..))
@@ -65,7 +65,7 @@ import Data.Functor.Classes
 
 -- | The strict these type.
 data These a b = This !a | That !b | These !a !b
-  deriving (Eq, Ord, Read, Show, Typeable, Data, Generic, Generic1)
+  deriving (Eq, Ord, Read, Show, Data, Generic, Generic1)
 
 toStrict :: L.These a b -> These a b
 toStrict (L.This x)    = This x

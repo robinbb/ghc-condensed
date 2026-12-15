@@ -32,7 +32,6 @@ import Control.Throws
 import Data.Word
 import Data.List (unfoldr,partition,find)
 import Data.Char (ord,chr)
-import Data.Typeable
 import Control.Monad (when)
 import qualified Data.List.NonEmpty as NE
 
@@ -45,7 +44,7 @@ data BootString = BootString
         ,init_bias :: Int
         ,init_n    :: Int
         }
-        deriving (Show,Eq,Typeable)
+        deriving (Show,Eq)
 
 punycode :: BootString
 punycode = BootString

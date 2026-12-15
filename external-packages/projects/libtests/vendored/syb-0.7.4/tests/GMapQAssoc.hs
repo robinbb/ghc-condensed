@@ -46,7 +46,7 @@ gmapQ' f = unCONST . gfoldl f' z
 
 -- A trivial datatype used for this test case
 data IntTree = Leaf Int | Fork IntTree IntTree
-               deriving (Typeable, Data)
+               deriving (Data)
 
 
 -- Select int if faced with a leaf

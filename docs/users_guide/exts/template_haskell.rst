@@ -890,13 +890,13 @@ is used, but must be imported.
                |  AntiIntExpr String
                |  BinopExpr BinOp Expr Expr
                |  AntiExpr String
-        deriving(Show, Typeable, Data)
+        deriving(Show, Data)
 
     data BinOp  =  AddOp
                 |  SubOp
                 |  MulOp
                 |  DivOp
-        deriving(Show, Typeable, Data)
+        deriving(Show, Data)
 
     eval :: Expr -> Integer
     eval (IntExpr n)        = n

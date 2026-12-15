@@ -39,7 +39,7 @@ import Prelude (Double, Floating(exp, log), Fractional((/)),
 import Control.Applicative
 import Data.Aeson            (FromJSON(..), ToJSON, Value(..), (.:))
 import Data.Binary           (Binary(..))
-import Data.Data             (Data, Typeable)
+import Data.Data             (Data)
 import GHC.Generics          (Generic)
 import Numeric.SpecFunctions ( incompleteGamma,invIncompleteGamma,logGamma,digamma)
 import Numeric.MathFunctions.Constants (m_neg_inf)
@@ -55,7 +55,7 @@ newtype ChiSquared = ChiSquared
   { chiSquaredNDF :: Int
     -- ^ Get number of degrees of freedom
   }
-  deriving (Eq, Typeable, Data, Generic)
+  deriving (Eq, Data, Generic)
 
 instance Show ChiSquared where
   showsPrec i (ChiSquared n) = defaultShow1 "chiSquared" n i

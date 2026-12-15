@@ -825,6 +825,8 @@ tcStandaloneDerivInstType ctxt
        let (tvs, theta, cls, inst_tys) = tcSplitDFunTy dfun_ty
        pure (tvs, SupplyContext theta, cls, inst_tys)
 
+-- | A derived Typeable instance: an error with no flag (it was the
+-- -Wderiving-typeable warning); the instance is skipped as before.
 warnUselessTypeable :: TcM ()
 warnUselessTypeable = addDiagnosticTc TcRnUselessTypeable
 

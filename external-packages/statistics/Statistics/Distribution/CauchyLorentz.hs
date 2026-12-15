@@ -42,7 +42,7 @@ import Control.Applicative
 import Data.Aeson             (FromJSON(..), ToJSON, Value(..), (.:))
 import Data.Binary            (Binary(..))
 import Data.Maybe             (fromMaybe)
-import Data.Data              (Data, Typeable)
+import Data.Data              (Data)
 import GHC.Generics           (Generic)
 import qualified Statistics.Distribution as D
 import Statistics.Internal
@@ -58,7 +58,7 @@ data CauchyDistribution = CD {
     --   maximum (HWHM).
   , cauchyDistribScale  :: {-# UNPACK #-} !Double
   }
-  deriving (Eq, Typeable, Data, Generic)
+  deriving (Eq, Data, Generic)
 
 instance Show CauchyDistribution where
   showsPrec i (CD m s) = defaultShow2 "cauchyDistribution" m s i

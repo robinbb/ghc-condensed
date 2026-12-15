@@ -39,7 +39,7 @@ import Prelude (Double, Floating(log), Fractional((/)), Num((*), (+), (-)),
 import Control.Applicative
 import Data.Aeson             (FromJSON(..), ToJSON, Value(..), (.:))
 import Data.Binary            (Binary(..))
-import Data.Data              (Data, Typeable)
+import Data.Data              (Data)
 import System.Random.Stateful (uniformRM)
 import GHC.Generics           (Generic)
 
@@ -52,7 +52,7 @@ import Statistics.Internal
 data UniformDistribution = UniformDistribution {
       uniformA :: {-# UNPACK #-} !Double -- ^ Low boundary of distribution
     , uniformB :: {-# UNPACK #-} !Double -- ^ Upper boundary of distribution
-    } deriving (Eq, Typeable, Data, Generic)
+    } deriving (Eq, Data, Generic)
 
 instance Show UniformDistribution where
   showsPrec i (UniformDistribution a b) = defaultShow2 "uniformDistr" a b i

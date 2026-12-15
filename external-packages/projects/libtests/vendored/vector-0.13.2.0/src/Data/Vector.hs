@@ -202,7 +202,6 @@ import Prelude
   , compare, mempty, mappend, mconcat, return, showsPrec, fmap, otherwise, id, flip, const, (+), (-), (<), (<=), (>), (>=), (/=), (&&), (.), ($) )
 
 import Data.Functor.Classes (Eq1 (..), Ord1 (..), Read1 (..), Show1 (..))
-import Data.Typeable  ( Typeable )
 import Data.Data      ( Data(..) )
 import Text.Read      ( Read(..), readListPrecDefault )
 import Data.Semigroup ( Semigroup(..) )
@@ -218,7 +217,6 @@ import qualified GHC.Exts as Exts (IsList(..))
 data Vector a = Vector {-# UNPACK #-} !Int
                        {-# UNPACK #-} !Int
                        {-# UNPACK #-} !(Array a)
-        deriving ( Typeable )
 
 liftRnfV :: (a -> ()) -> Vector a -> ()
 liftRnfV elemRnf = foldl' (\_ -> elemRnf) ()

@@ -15,7 +15,7 @@ import Test.ChasingBottoms.SemanticOrd
 import Test.ChasingBottoms.Nat
 import Data.Generics
 
-data Tree = Lf | Br Tree Tree deriving (Typeable, Data)
+data Tree = Lf | Br Tree Tree deriving (Data)
 
 leftInfinite = Br leftInfinite Lf
 twoLevels    = Br (Br bottom bottom) Lf
@@ -23,7 +23,7 @@ threeLevels  = Br (Br (Br bottom bottom) Lf) Lf
 
 -- A nested type:
 data PerfectTree t = PL t | PB (PerfectTree (t, t))
-                     deriving (Show, Typeable, Data)
+                     deriving (Show, Data)
 
 pTree :: PerfectTree Int
 pTree = PB (PB (PL ((1, 2), (3, 4))))
@@ -67,12 +67,12 @@ approx_PT n | n == 0    = error "approx 0 == _|_"
             | otherwise = in_PT . map_PT (approx_PT (pred n)) . out_PT
 
 -- Some types with several parameters.
-data A a b = A0 a | A1 b deriving (Typeable, Data)
-data C a b = C0 (C a b) | C1 a b deriving (Typeable, Data)
+data A a b = A0 a | A1 b deriving (Data)
+data C a b = C0 (C a b) | C1 a b deriving (Data)
 
 -- Mutually recursive types:
-data G a = G1 a | G2 (H a) deriving (Typeable, Data)
-data H a = H1 (G a) | H2 a deriving (Typeable, Data)
+data G a = G1 a | G2 (H a) deriving (Data)
+data H a = H1 (G a) | H2 a deriving (Data)
 
 {-
 

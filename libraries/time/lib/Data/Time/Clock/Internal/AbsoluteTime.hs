@@ -19,7 +19,7 @@ import Language.Haskell.TH.Syntax qualified as TH
 -- | AbsoluteTime is TAI, time as measured by a clock.
 newtype AbsoluteTime
     = MkAbsoluteTime DiffTime
-    deriving (Eq, Ord, Typeable, Data, TH.Lift)
+    deriving (Eq, Ord, Data, TH.Lift)
 
 instance NFData AbsoluteTime where
     rnf (MkAbsoluteTime a) = rnf a

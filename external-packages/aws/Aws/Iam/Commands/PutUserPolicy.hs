@@ -17,7 +17,6 @@ import           Aws.Core
 import           Aws.Iam.Core
 import           Aws.Iam.Internal
 import           Data.Text        (Text)
-import           Data.Typeable
 
 -- | Adds a policy document with the specified name, associated with the
 -- specified user.
@@ -32,7 +31,7 @@ data PutUserPolicy
       , pupUserName       :: Text
       -- ^ Name of the user with whom this policy is associated.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance SignQuery PutUserPolicy where
     type ServiceConfiguration PutUserPolicy = IamConfiguration
@@ -44,7 +43,7 @@ instance SignQuery PutUserPolicy where
             ]
 
 data PutUserPolicyResponse = PutUserPolicyResponse
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer PutUserPolicy PutUserPolicyResponse where
     type ResponseMetadata PutUserPolicyResponse = IamMetadata

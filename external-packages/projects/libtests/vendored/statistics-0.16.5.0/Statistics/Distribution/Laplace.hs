@@ -45,7 +45,7 @@ import Prelude (Double, Floating(exp, log), Fractional((/)),
 import Control.Applicative
 import Data.Aeson           (FromJSON(..), ToJSON, Value(..), (.:))
 import Data.Binary          (Binary(..))
-import Data.Data            (Data, Typeable)
+import Data.Data            (Data)
 import GHC.Generics         (Generic)
 import qualified Data.Vector.Generic             as G
 import qualified Statistics.Distribution         as D
@@ -59,7 +59,7 @@ data LaplaceDistribution = LD {
     -- ^ Location.
     , ldScale    :: {-# UNPACK #-} !Double
     -- ^ Scale.
-    } deriving (Eq, Typeable, Data, Generic)
+    } deriving (Eq, Data, Generic)
 
 instance Show LaplaceDistribution where
   showsPrec i (LD l s) = defaultShow2 "laplace" l s i

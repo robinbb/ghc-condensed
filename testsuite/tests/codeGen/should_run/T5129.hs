@@ -11,14 +11,13 @@ import Text.Show (Show)
 import System.IO (IO)
 import Prelude (error)
 import Control.Exception as E
-import Data.Typeable
 
 throwIfNegative :: Int -> String
 throwIfNegative n | n < 0     = error "negative"
                   | otherwise = "no worries"
 {-# NOINLINE throwIfNegative #-}
 
-data HUnitFailure = HUnitFailure String deriving (Show,Typeable)
+data HUnitFailure = HUnitFailure String deriving (Show)
 instance Exception HUnitFailure
 
 assertFailure :: String -> a -- Not an IO function!

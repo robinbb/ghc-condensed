@@ -102,7 +102,6 @@ import           Data.Function       (on)
 import           Data.List           (sort)
 import qualified Data.Map            as M
 import           Data.Maybe          (fromMaybe)
-import           Data.Typeable
 
 #if __GLASGOW_HASKELL__ >= 708
 import qualified Data.BimapExt       as GHCExts
@@ -145,7 +144,7 @@ instance (Ord a, Ord b) => GHCExts.IsList (Bimap a b) where
 A 'Bimap' action failed.
 -}
 data BimapException = KeyNotFound String
-  deriving(Eq, Show, Typeable)
+  deriving(Eq, Show)
 
 instance Exception BimapException
 

@@ -124,7 +124,6 @@ class (Typeable e, Show e) => Exception e where
     fromException (SomeException e) = cast e
 
 data SomeException = forall e . Exception e => SomeException e
-    deriving Typeable
 
 instance Show SomeException where
     showsPrec p (SomeException e) = showsPrec p e
@@ -509,7 +508,6 @@ instance Exception E.ArrayException where
 ----
 
 data AssertionFailed = AssertionFailed String
-    deriving Typeable
 
 instance Exception AssertionFailed where
     toException (AssertionFailed str) = toException (E.AssertionFailed str)
@@ -533,7 +531,6 @@ instance Exception E.AsyncException where
 ----
 
 data BlockedOnDeadMVar = BlockedOnDeadMVar
-    deriving Typeable
 
 instance Exception BlockedOnDeadMVar where
     toException BlockedOnDeadMVar = toException (E.BlockedOnDeadMVar)
@@ -547,7 +544,6 @@ instance Show BlockedOnDeadMVar where
 ----
 
 data BlockedIndefinitely = BlockedIndefinitely
-    deriving Typeable
 
 instance Exception BlockedIndefinitely where
     toException BlockedIndefinitely = toException E.BlockedIndefinitely
@@ -562,7 +558,6 @@ instance Show BlockedIndefinitely where
 ----
 
 data NestedAtomically = NestedAtomically
-    deriving Typeable
 
 instance Exception NestedAtomically where
     toException NestedAtomically = toException E.NestedAtomically
@@ -577,7 +572,6 @@ instance Show NestedAtomically where
 ----
 
 data Deadlock = Deadlock
-    deriving Typeable
 
 instance Exception Deadlock where
     toException Deadlock = toException E.Deadlock
@@ -592,7 +586,6 @@ instance Show Deadlock where
 -----
 
 data ErrorCall = ErrorCall String
-    deriving Typeable
 
 instance Exception ErrorCall where
     toException (ErrorCall str) = toException (E.ErrorCall str)
@@ -627,7 +620,6 @@ instance Exception E.IOException where
 ----
 
 data NoMethodError = NoMethodError String
-    deriving Typeable
 
 instance Exception NoMethodError where
     toException (NoMethodError str) = toException (E.NoMethodError str)
@@ -642,7 +634,6 @@ instance Show NoMethodError where
 ----
 
 data NonTermination = NonTermination
-    deriving Typeable
 
 instance Exception NonTermination where
     toException NonTermination = toException E.NonTermination
@@ -657,7 +648,6 @@ instance Show NonTermination where
 ----
 
 data PatternMatchFail = PatternMatchFail String
-    deriving Typeable
 
 instance Exception PatternMatchFail where
     toException (PatternMatchFail str) = toException (E.PatternMatchFail str)
@@ -673,7 +663,6 @@ instance Show PatternMatchFail where
 ----
 
 data RecConError = RecConError String
-    deriving Typeable
 
 instance Exception RecConError where
     toException (RecConError str) = toException (E.RecConError str)
@@ -690,7 +679,6 @@ instance Show RecConError where
 ----
 
 data RecSelError = RecSelError String
-    deriving Typeable
 
 instance Exception RecSelError where
     toException (RecSelError str) = toException (E.RecSelError str)
@@ -705,7 +693,6 @@ instance Show RecSelError where
 ----
 
 data RecUpdError = RecUpdError String
-    deriving Typeable
 
 instance Exception RecUpdError where
     toException (RecUpdError str) = toException (E.RecUpdError str)

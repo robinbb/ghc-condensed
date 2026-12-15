@@ -1735,10 +1735,11 @@ data TcRnMessage where
   -}
   TcRnStaticFormNotClosed :: Name -> TcRnMessage
 
-  {-| TcRnUselessTypeable is a warning (controlled by -Wderiving-typeable) that
-      occurs when trying to derive an instance of the 'Typeable' class. Deriving
-      'Typeable' is no longer necessary (hence the \"useless\") as all types
-      automatically derive 'Typeable' in modern GHC versions.
+  {-| TcRnUselessTypeable is an error with no flag (it was the
+      -Wderiving-typeable warning) reported when a declaration derives an
+      instance of the 'Typeable' class, in a deriving clause or standalone.
+      Every type has its 'Typeable' instance since GHC 7.10, so the
+      declaration did nothing.
 
       Example(s): None.
 

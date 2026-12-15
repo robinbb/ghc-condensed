@@ -90,7 +90,6 @@ import Prelude (type (~), ($!))
 import Control.Concurrent.STM
 import Control.Monad.IO.Class
 import Data.IORef
-import Data.Typeable
 import Foreign.ForeignPtr
 import Foreign.Ptr
 import Foreign.Storable
@@ -126,7 +125,7 @@ import Data.Functor.Contravariant
 --
 -- should return @a@, regardless of @a@. In practice some 'StateVar's only
 -- permit a very limited range of value assignments, and do not report failure.
-data StateVar a = StateVar (IO a) (a -> IO ()) deriving Typeable
+data StateVar a = StateVar (IO a) (a -> IO ())
 
 #if MIN_VERSION_base(4,12,0)
 instance Contravariant SettableStateVar where
@@ -150,7 +149,6 @@ mapStateVar ba ab (StateVar ga sa) = StateVar (fmap ab ga) (sa . ba)
 -- | A concrete implementation of a write-only state variable, carrying an IO
 -- action to write the new value.
 newtype SettableStateVar a = SettableStateVar (a -> IO ())
-  deriving Typeable
 
 -- | Construct a 'SettableStateVar' from an IO action for writing.
 makeSettableStateVar

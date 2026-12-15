@@ -13,7 +13,6 @@ import           Aws.Iam.Core
 import           Aws.Iam.Internal
 import           Control.Applicative
 import           Data.Text           (Text)
-import           Data.Typeable
 import           Prelude
 
 -- | Updates the name and/or path of the specified user.
@@ -28,7 +27,7 @@ data UpdateUser
       , uuNewPath     :: Maybe Text
       -- ^ New path to which the user will be moved.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance SignQuery UpdateUser where
     type ServiceConfiguration UpdateUser = IamConfiguration
@@ -40,7 +39,7 @@ instance SignQuery UpdateUser where
             ]
 
 data UpdateUserResponse = UpdateUserResponse
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer UpdateUser UpdateUserResponse where
     type ResponseMetadata UpdateUserResponse = IamMetadata

@@ -5,7 +5,6 @@ import qualified Data.ByteString.Lazy as BS
 import qualified Data.ByteString as SBS
 import Data.Char
 import Data.Digest.Pure.SHA
-import Data.Typeable
 import Data.Word
 
 import Test.Framework(defaultMain)
@@ -135,10 +134,8 @@ encodeHmacTests name source hmacSha tests =
 data StandardTest = StandardTest (ByteString -> String)
                                  (String -> ByteString)
                                  [(String, String)]
-  deriving (Typeable)
 data HmacTest     = HmacTest (ByteString -> ByteString -> ByteString) 
                              [(String,String,String)]
-  deriving (Typeable)
 
 data StaticResult = StaticPass | StaticFail deriving (Eq)
 

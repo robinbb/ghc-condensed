@@ -20,7 +20,6 @@ import Control.Monad (fail, (>>=), (>>))
 import Prelude (fromInteger, fromRational, negate)
 
 import Control.Exception      ( Exception(..), throwIO )
-import Data.Typeable          ( Typeable )
 import Foreign.Ptr            ( Ptr, nullPtr )
 import Foreign.Marshal.Unsafe ( unsafeLocalState )
 
@@ -30,7 +29,6 @@ import Foreign.Marshal.Unsafe ( unsafeLocalState )
 data Unsupported = MissingLibrary  FilePath String
                  | MissingFunction String   String
                  | MissingValue    String   String
-                 deriving Typeable
 
 instance Show Unsupported where
   show (MissingLibrary  name reason)

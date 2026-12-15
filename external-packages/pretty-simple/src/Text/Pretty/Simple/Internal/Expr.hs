@@ -24,11 +24,10 @@ import Control.Applicative
 #endif
 
 import Data.Data (Data)
-import Data.Typeable (Typeable)
 import GHC.Generics (Generic)
 
 newtype CommaSeparated a = CommaSeparated { unCommaSeparated :: [a] }
-  deriving (Data, Eq, Generic, Show, Typeable)
+  deriving (Data, Eq, Generic, Show)
 
 data Expr
   = Brackets !(CommaSeparated [Expr])
@@ -43,4 +42,4 @@ data Expr
   -- at some stage, so we might as well cut out the middle man and store it
   -- directly like this.
   | Other !String
-  deriving (Data, Eq, Generic, Show, Typeable)
+  deriving (Data, Eq, Generic, Show)

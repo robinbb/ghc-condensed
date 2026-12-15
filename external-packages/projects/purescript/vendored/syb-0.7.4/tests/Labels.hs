@@ -15,13 +15,13 @@ import Data.Generics
 
 -- A datatype without labels
 data NoLabels = NoLabels Int Double
-              deriving (Typeable, Data)
+              deriving (Data)
 
 -- A datatype with labels
 data YesLabels = YesLabels { myint   :: Int
                            , myfloat :: Double
                            }
-               deriving (Typeable, Data)
+               deriving (Data)
 
 -- Test terms
 noLabels  = NoLabels  42 3.14

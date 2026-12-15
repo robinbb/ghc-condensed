@@ -15,9 +15,8 @@ import Data.Array.Unboxed
 import Data.Char (chr,ord)
 import Data.Map (Map,fromList,lookup,member)
 import Prelude hiding (lookup)
-import Data.Typeable
 
-data KOI8U = KOI8U deriving (Eq,Show,Typeable)
+data KOI8U = KOI8U deriving (Eq,Show)
 
 koi8uArr :: UArray Word8 Char
 koi8uArr = listArray (128,255) koi8uList

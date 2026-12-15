@@ -73,7 +73,6 @@ import           Data.Time.Compat             (Day, LocalTime,
                                                secondsToNominalDiffTime)
 import           Data.Time.Calendar.Month.Compat (Month)
 import           Data.Time.Calendar.Quarter.Compat (Quarter, QuarterOfYear (..))
-import           Data.Typeable                (Typeable)
 import qualified Data.UUID.Types              as UUID
 import           Data.Version                 (Version, parseVersion,
                                                showVersion)
@@ -880,7 +879,7 @@ instance FromHttpApiData UUID.UUID where
 --
 -- @since 0.3.5
 newtype LenientData a = LenientData { getLenientData :: Either Text a }
-    deriving (Eq, Ord, Show, Read, Typeable, Data, Functor, Foldable, Traversable)
+    deriving (Eq, Ord, Show, Read, Data, Functor, Foldable, Traversable)
 
 instance FromHttpApiData a => FromHttpApiData (LenientData a) where
     parseUrlPiece   = Right . LenientData . parseUrlPiece

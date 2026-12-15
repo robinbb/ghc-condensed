@@ -89,7 +89,6 @@ import Data.IORef (newIORef, writeIORef, readIORef)
 import Data.Int (Int8, Int16, Int32)
 import Data.Text (Text)
 import Data.Traversable (for)
-import Data.Typeable
 import Data.Word
 import Foreign.C.Types
 import Foreign.ForeignPtr
@@ -151,7 +150,7 @@ data OpenDeviceSpec = forall sampleType. OpenDeviceSpec
   , openDeviceName :: !(Maybe Text)
     -- ^ The name of the 'AudioDevice' that should be opened. If 'Nothing',
     -- any suitable 'AudioDevice' will be used.
-  } deriving (Typeable)
+  }
 
 -- | Attempt to open the closest matching 'AudioDevice', as specified by the
 -- given 'OpenDeviceSpec'.
@@ -246,7 +245,7 @@ closeAudioDevice (AudioDevice d) = Raw.closeAudioDevice d
 
 -- | An open audio device. These can be created via 'openAudioDevice' and should be closed with 'closeAudioDevice'
 newtype AudioDevice = AudioDevice (Raw.AudioDeviceID)
-  deriving (Eq, Typeable)
+  deriving (Eq)
 
 -- | Enumerate all 'AudioDevice's attached to this system, that can be used as
 -- specified by the given 'AudioDeviceUsage'. SDL cannot always guarantee
@@ -334,7 +333,7 @@ data Channels
   | Stereo -- ^ A traditional left/right stereo system
   | Quad
   | FivePointOne -- ^ 5.1 surround sound
-  deriving (Bounded,Data,Enum,Eq,Generic,Ord,Read,Show,Typeable)
+  deriving (Bounded,Data,Enum,Eq,Generic,Ord,Read,Show)
 
 -- | 'AudioSpec' is the concrete specification of how an 'AudioDevice' was
 -- sucessfully opened. Unlike 'OpenDeviceSpec', which specifies what you
@@ -355,13 +354,12 @@ data AudioSpec = forall sampleType. AudioSpec
   , audioSpecCallback :: AudioFormat sampleType -> MV.IOVector sampleType -> IO ()
     -- ^ The function to call when the audio device needs more data
   }
-  deriving (Typeable)
 
 -- | How you intend to use an 'AudioDevice'
 data AudioDeviceUsage
   = ForPlayback -- ^ The device will be used for sample playback.
   | ForCapture -- ^ The device will be used for sample capture.
-  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show)
 
 encodeUsage :: Num a => AudioDeviceUsage -> a
 encodeUsage usage =
@@ -375,7 +373,7 @@ data Changeable a
     -- ^ 'Mandate' this exact property value, and fail if a matching audio device cannot be found.
   | Desire !a
     -- ^ 'Desire' this property value, but allow other audio devices to be opened.
-  deriving (Data, Foldable, Functor, Eq, Generic, Read, Show, Traversable, Typeable)
+  deriving (Data, Foldable, Functor, Eq, Generic, Read, Show, Traversable)
 
 foldChangeable :: (a -> b) -> (a -> b) -> Changeable a -> b
 foldChangeable f _ (Mandate a) = f a
@@ -388,7 +386,7 @@ unpackChangeable = foldChangeable id id
 data LockState
   = Locked  -- ^ Lock the device, preventing the callback from producing data.
   | Unlocked -- ^ Unlock the device, resuming calls to the callback.
-  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show, Typeable)
+  deriving (Bounded, Data, Enum, Eq, Generic, Ord, Read, Show)
 
 -- | Lock an 'AudioDevice' such that its associated callback will not be called
 -- until the device is unlocked.
@@ -400,7 +398,7 @@ setAudioDeviceLocked (AudioDevice d) Unlocked = Raw.unlockAudioDevice d
 data PlaybackState
   = Pause -- ^ Pause the 'AudioDevice', which will stop producing/capturing audio.
   | Play -- ^ Resume the 'AudioDevice'.
-  deriving (Bounded, Enum, Eq, Ord, Read, Data, Generic, Show, Typeable)
+  deriving (Bounded, Enum, Eq, Ord, Read, Data, Generic, Show)
 
 -- | Change the playback state of an 'AudioDevice'.
 setAudioDevicePlaybackState :: MonadIO m => AudioDevice -> PlaybackState -> m ()
@@ -414,7 +412,7 @@ data AudioDeviceStatus
   = Playing -- ^ The 'AudioDevice' is playing.
   | Paused -- ^ The 'AudioDevice' is paused.
   | Stopped -- ^ The 'AudioDevice' is stopped.
-  deriving (Bounded, Enum, Eq, Ord, Read, Data, Generic, Show, Typeable)
+  deriving (Bounded, Enum, Eq, Ord, Read, Data, Generic, Show)
 
 -- | Query the state of an 'AudioDevice'.
 audioDeviceStatus :: MonadIO m => AudioDevice -> m AudioDeviceStatus
@@ -432,7 +430,7 @@ audioDeviceStatus (AudioDevice d) = liftIO $
 
 -- | An abstract description of an audio driver on the host machine.
 newtype AudioDriver = AudioDriver Text
-  deriving (Eq, Show, Typeable)
+  deriving (Eq, Show)
 
 -- | Get the human readable name of an 'AudioDriver'
 audioDriverName :: AudioDriver -> Text

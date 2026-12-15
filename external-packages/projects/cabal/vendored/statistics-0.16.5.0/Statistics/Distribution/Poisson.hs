@@ -46,7 +46,7 @@ import Prelude (Double, Floating(log), Num((*), (+), (-)),
 import Control.Applicative
 import Data.Aeson           (FromJSON(..), ToJSON, Value(..), (.:))
 import Data.Binary          (Binary(..))
-import Data.Data            (Data, Typeable)
+import Data.Data            (Data)
 import GHC.Generics         (Generic)
 
 import qualified System.Random.MWC.Distributions as MWC
@@ -62,7 +62,7 @@ import Statistics.Internal
 
 newtype PoissonDistribution = PD {
       poissonLambda :: Double
-    } deriving (Eq, Typeable, Data, Generic)
+    } deriving (Eq, Data, Generic)
 
 instance Show PoissonDistribution where
   showsPrec i (PD l) = defaultShow1 "poisson" l i

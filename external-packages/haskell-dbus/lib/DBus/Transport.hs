@@ -47,7 +47,6 @@ import qualified Data.Kind
 import qualified Data.Map as Map
 import           Data.Maybe (fromMaybe)
 import           Data.Monoid
-import           Data.Typeable (Typeable)
 import           Foreign.C (CInt, CUInt)
 import           Foreign.ForeignPtr (withForeignPtr)
 import           Foreign.Marshal.Array (peekArray)
@@ -69,7 +68,7 @@ data TransportError = TransportError
     { transportErrorMessage :: String
     , transportErrorAddress :: Maybe Address
     }
-    deriving (Eq, Show, Typeable)
+    deriving (Eq, Show)
 
 instance Exception TransportError
 

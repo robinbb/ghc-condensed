@@ -17,7 +17,6 @@ import           Aws.Core
 import           Aws.Iam.Core
 import           Aws.Iam.Internal
 import           Data.Text        (Text)
-import           Data.Typeable
 
 -- | Removes the specified user from the specified group.
 --
@@ -29,7 +28,7 @@ data RemoveUserFromGroup
       , rufgUserName  :: Text
       -- ^ The of the user to add.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance SignQuery RemoveUserFromGroup where
     type ServiceConfiguration RemoveUserFromGroup = IamConfiguration
@@ -40,7 +39,7 @@ instance SignQuery RemoveUserFromGroup where
             ]
 
 data RemoveUserFromGroupResponse = RemoveUserFromGroupResponse
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer RemoveUserFromGroup RemoveUserFromGroupResponse where
     type ResponseMetadata RemoveUserFromGroupResponse = IamMetadata

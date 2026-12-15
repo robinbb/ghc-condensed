@@ -71,7 +71,6 @@ import qualified Data.ByteString.Char8 as Char8
 import           Data.Char (ord)
 import           Data.IORef
 import           Data.List (isPrefixOf)
-import           Data.Typeable (Typeable)
 import qualified System.Posix.User
 import           Text.Printf (printf)
 
@@ -86,7 +85,7 @@ data SocketError = SocketError
     , socketErrorFatal :: Bool
     , socketErrorAddress :: Maybe Address
     }
-    deriving (Eq, Show, Typeable)
+    deriving (Eq, Show)
 
 instance Exception SocketError
 

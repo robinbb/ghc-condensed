@@ -69,7 +69,7 @@ import Test.ChasingBottoms.Nat
 data Tree a
    = Branch (Tree a) (Tree a)
    | Leaf a
-     deriving (Show, Typeable, Data)
+     deriving (Show, Data)
 
 ------------------------------------------------------------------------
 -- Basic generators

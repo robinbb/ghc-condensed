@@ -5,10 +5,9 @@ module Annfail03 where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Data
-import Data.Typeable
 
 data InModule = InModule
-              deriving (Typeable, Data)
+              deriving (Data)
 
 {-# ANN module InModule #-}
 

@@ -15,7 +15,7 @@ import Settings (flavour)
 import Oracles.Setting
 
 newtype DynGhcPrograms =
-  DynGhcPrograms Stage deriving (Show, Eq, Hashable, Binary, NFData, Typeable)
+  DynGhcPrograms Stage deriving (Show, Eq, Hashable, Binary, NFData)
 
 type instance RuleResult DynGhcPrograms = Bool
 

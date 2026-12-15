@@ -6,7 +6,6 @@ module Aws.Ses.Commands.SendRawEmail
 import Data.String (fromString)
 
 import Data.Text (Text)
-import Data.Typeable
 import Control.Applicative
 import qualified Data.ByteString.Char8 as BS
 import Text.XML.Cursor (($//))
@@ -23,7 +22,7 @@ data SendRawEmail =
       , srmRawMessage   :: RawMessage
       , srmSource       :: Maybe Sender
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 -- | ServiceConfiguration: 'SesConfiguration'
 instance SignQuery SendRawEmail where
@@ -43,7 +42,7 @@ instance SignQuery SendRawEmail where
 -- 'SendRawEmail' command.
 data SendRawEmailResponse =
     SendRawEmailResponse { srmrMessageId :: Text }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 
 instance ResponseConsumer SendRawEmail SendRawEmailResponse where

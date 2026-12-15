@@ -20,7 +20,6 @@ import Data.String (String)
 import Text.Show (Show)
 import Prelude (Integer)
 
-import Data.Typeable(Typeable)
 import Data.Data(Data)
 
 -- | A line is an Integer
@@ -30,7 +29,7 @@ type Line     = Integer
 data Content  = Elem Element
               | Text CData
               | CRef String
-                deriving (Show, Typeable, Data)
+                deriving (Show, Data)
 
 -- | XML elements
 data Element  = Element {
@@ -38,33 +37,33 @@ data Element  = Element {
                   elAttribs   :: [Attr],
                   elContent   :: [Content],
                   elLine      :: Maybe Line
-                } deriving (Show, Typeable, Data)
+                } deriving (Show, Data)
 
 -- | XML attributes
 data Attr     = Attr {
                   attrKey :: QName,
                   attrVal :: String
-                } deriving (Eq, Ord, Show, Typeable, Data)
+                } deriving (Eq, Ord, Show, Data)
 
 -- | XML CData
 data CData    = CData {
                   cdVerbatim  :: CDataKind,
                   cdData      :: String,
                   cdLine      :: Maybe Line
-                } deriving (Show, Typeable, Data)
+                } deriving (Show, Data)
 
 data CDataKind
  = CDataText      -- ^ Ordinary character data; pretty printer escapes &, < etc.
  | CDataVerbatim  -- ^ Unescaped character data; pretty printer embeds it in <![CDATA[..
  | CDataRaw       -- ^ As-is character data; pretty printer passes it along without any escaping or CDATA wrap-up.
-   deriving ( Eq, Show, Typeable, Data )
+   deriving ( Eq, Show, Data )
 
 -- | XML qualified names
 data QName    = QName {
                   qName   :: String,
                   qURI    :: Maybe String,
                   qPrefix :: Maybe String
-                } deriving (Show, Typeable, Data)
+                } deriving (Show, Data)
 
 
 instance Eq QName where

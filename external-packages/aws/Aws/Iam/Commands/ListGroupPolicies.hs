@@ -22,7 +22,6 @@ import           Aws.Core
 import           Aws.Iam.Core
 import           Aws.Iam.Internal
 import           Data.Text        (Text)
-import           Data.Typeable
 import           Text.XML.Cursor  (content, laxElement, ($//), (&/))
 
 -- | Lists the group policies associated with the specified group.
@@ -39,7 +38,7 @@ data ListGroupPolicies
       -- ^ Used for paginating requests. Specifies the maximum number of items
       -- to return in the response. Defaults to 100.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance SignQuery ListGroupPolicies where
     type ServiceConfiguration ListGroupPolicies = IamConfiguration
@@ -59,7 +58,7 @@ data ListGroupPoliciesResponse
       -- must be passed with the next request to continue listing from the
       -- last position.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer ListGroupPolicies ListGroupPoliciesResponse where
     type ResponseMetadata ListGroupPoliciesResponse = IamMetadata

@@ -148,8 +148,8 @@ instance Default t => Sat (DefaultD t) where
 -- dfun5
 instance Default a => Default [a] where
     defaultValue = []
-data Proposition = Proposition Expression deriving (Show, Typeable)
-data Expression = Conjunction [Expression] deriving (Show, Typeable)
+data Proposition = Proposition Expression deriving (Show)
+data Expression = Conjunction [Expression] deriving (Show)
 
 constr_Proposition :: Constr
 constr_Proposition = mkConstr dataType_Proposition "Proposition" [] Prefix

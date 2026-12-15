@@ -20,4 +20,3 @@ import           Hakyll.Core.Writable
 -- | An existential type, mostly for internal usage.
 data SomeItem = forall a.
     (Binary a, Typeable a, Writable a) => SomeItem (Item a)
-    deriving (Typeable)

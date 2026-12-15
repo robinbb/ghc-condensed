@@ -82,7 +82,6 @@ import System.IO (IO)
 import Control.Exception
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Char8 as B8
-import Data.Typeable (Typeable)
 import Data.Word (Word8)
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax
@@ -303,7 +302,7 @@ data GitHashException
   | GHEInvalidGitFile !String
   | GHEGitRunFailed !FilePath ![String] !ExitCode !String !String
   | GHEGitRunException !FilePath ![String] !IOException
-  deriving (Show, Eq, Typeable)
+  deriving (Show, Eq)
 instance Exception GitHashException
 
 -- | Load up the 'GitInfo' value at compile time for the given

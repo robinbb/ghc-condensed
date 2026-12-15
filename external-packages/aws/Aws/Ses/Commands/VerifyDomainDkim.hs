@@ -13,14 +13,13 @@ import Text.Show (Show)
 
 import Data.Text (Text)
 import Data.Text.Encoding as T (encodeUtf8)
-import Data.Typeable
 import Aws.Core
 import Aws.Ses.Core
 import Text.XML.Cursor (($//), laxElement, (&/))
 
 -- | Verify ownership of a domain.
 data VerifyDomainDkim  = VerifyDomainDkim Text
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 -- | ServiceConfiguration: 'SesConfiguration'
 instance SignQuery VerifyDomainDkim where
@@ -32,7 +31,7 @@ instance SignQuery VerifyDomainDkim where
 
 -- | The response sent back by Amazon SES after a 'VerifyDomainDkim' command.
 data VerifyDomainDkimResponse = VerifyDomainDkimResponse [Text]
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer VerifyDomainDkim VerifyDomainDkimResponse where
     type ResponseMetadata VerifyDomainDkimResponse = SesMetadata

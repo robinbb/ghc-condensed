@@ -16,7 +16,7 @@ module Foo where
  import Data.Data
 
  data Foo (a :: Type) = Foo
-    deriving (Data, Typeable)
+    deriving (Data)
 
  data T a = MkT (S a) deriving( Ord )
 

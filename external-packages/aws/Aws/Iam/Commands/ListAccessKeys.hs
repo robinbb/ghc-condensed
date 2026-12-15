@@ -14,7 +14,6 @@ import           Aws.Iam.Internal
 import           Control.Applicative
 import           Data.Text           (Text)
 import           Data.Time
-import           Data.Typeable
 import           Prelude
 import           Text.XML.Cursor     (laxElement, ($/), ($//), (&|))
 
@@ -33,7 +32,7 @@ data ListAccessKeys
       -- ^ Used for paginating requests. Specifies the maximum number of items
       -- to return in the response. Defaults to 100.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance SignQuery ListAccessKeys where
     type ServiceConfiguration ListAccessKeys = IamConfiguration
@@ -56,7 +55,7 @@ data AccessKeyMetadata
       , akmUserName    :: Maybe Text
       -- ^ Name of the user with whom the access key is associated.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 data ListAccessKeysResponse
     = ListAccessKeysResponse {
@@ -69,7 +68,7 @@ data ListAccessKeysResponse
       -- must be passed with the next request to continue listing from the
       -- last position.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer ListAccessKeys ListAccessKeysResponse where
     type ResponseMetadata ListAccessKeysResponse = IamMetadata

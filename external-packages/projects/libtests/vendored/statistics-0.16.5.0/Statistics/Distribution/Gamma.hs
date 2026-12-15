@@ -46,7 +46,7 @@ import Prelude (Double, Floating(log), Fractional((/)), Num((*), (+), (-)),
 import Control.Applicative
 import Data.Aeson           (FromJSON(..), ToJSON, Value(..), (.:))
 import Data.Binary          (Binary(..))
-import Data.Data            (Data, Typeable)
+import Data.Data            (Data)
 import GHC.Generics         (Generic)
 import Numeric.MathFunctions.Constants (m_pos_inf, m_NaN, m_neg_inf)
 import Numeric.SpecFunctions (incompleteGamma, invIncompleteGamma, logGamma, digamma)
@@ -62,7 +62,7 @@ import Statistics.Internal
 data GammaDistribution = GD {
       gdShape :: {-# UNPACK #-} !Double -- ^ Shape parameter, /k/.
     , gdScale :: {-# UNPACK #-} !Double -- ^ Scale parameter, &#977;.
-    } deriving (Eq, Typeable, Data, Generic)
+    } deriving (Eq, Data, Generic)
 
 instance Show GammaDistribution where
   showsPrec i (GD k theta) = defaultShow2 "improperGammaDistr" k theta i

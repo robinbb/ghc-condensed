@@ -92,7 +92,6 @@ import qualified Data.Text as T
 import           Control.DeepSeq (NFData(rnf))
 
 #if __GLASGOW_HASKELL__
-import           Data.Typeable (Typeable)
 import           Data.Data (Data)
 
 #if MIN_VERSION_base(4,4,0)
@@ -107,7 +106,7 @@ data Document = Document
         }
         deriving (Eq, Ord, Show
 #if __GLASGOW_HASKELL__
-        , Data, Typeable
+        , Data
 #if MIN_VERSION_base(4,4,0)
         , Generic
 #endif
@@ -124,7 +123,7 @@ data Prologue = Prologue
         }
         deriving (Eq, Ord, Show
 #if __GLASGOW_HASKELL__
-        , Data, Typeable
+        , Data
 #if MIN_VERSION_base(4,4,0)
         , Generic
 #endif
@@ -140,7 +139,7 @@ data Instruction = Instruction
         }
         deriving (Eq, Ord, Show
 #if __GLASGOW_HASKELL__
-        , Data, Typeable
+        , Data
 #if MIN_VERSION_base(4,4,0)
         , Generic
 #endif
@@ -155,7 +154,7 @@ data Miscellaneous
         | MiscComment Text
         deriving (Eq, Ord, Show
 #if __GLASGOW_HASKELL__
-        , Data, Typeable
+        , Data
 #if MIN_VERSION_base(4,4,0)
         , Generic
 #endif
@@ -173,7 +172,7 @@ data Node
         | NodeComment Text
         deriving (Eq, Ord, Show
 #if __GLASGOW_HASKELL__
-        , Data, Typeable
+        , Data
 #if MIN_VERSION_base(4,4,0)
         , Generic
 #endif
@@ -196,7 +195,7 @@ data Element = Element
         }
         deriving (Eq, Ord, Show
 #if __GLASGOW_HASKELL__
-        , Data, Typeable
+        , Data
 #if MIN_VERSION_base(4,4,0)
         , Generic
 #endif
@@ -211,7 +210,7 @@ data Content
         | ContentEntity Text -- ^ For pass-through parsing
         deriving (Eq, Ord, Show
 #if __GLASGOW_HASKELL__
-        , Data, Typeable
+        , Data
 #if MIN_VERSION_base(4,4,0)
         , Generic
 #endif
@@ -247,7 +246,7 @@ data Name = Name
         }
         deriving (Show
 #if __GLASGOW_HASKELL__
-        , Data, Typeable
+        , Data
 #if MIN_VERSION_base(4,4,0)
         , Generic
 #endif
@@ -282,7 +281,7 @@ data Doctype = Doctype
         }
         deriving (Eq, Ord, Show
 #if __GLASGOW_HASKELL__
-        , Data, Typeable
+        , Data
 #if MIN_VERSION_base(4,4,0)
         , Generic
 #endif
@@ -297,7 +296,7 @@ data ExternalID
         | PublicID Text Text
         deriving (Eq, Ord, Show
 #if __GLASGOW_HASKELL__
-        , Data, Typeable
+        , Data
 #if MIN_VERSION_base(4,4,0)
         , Generic
 #endif
@@ -333,7 +332,7 @@ data Event
         | EventCDATA Text
         deriving (Eq, Ord, Show
 #if __GLASGOW_HASKELL__
-        , Data, Typeable
+        , Data
 #if MIN_VERSION_base(4,4,0)
         , Generic
 #endif

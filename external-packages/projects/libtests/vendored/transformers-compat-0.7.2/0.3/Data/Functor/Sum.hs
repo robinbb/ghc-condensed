@@ -87,7 +87,6 @@ instance Constructor MCInR where
 # endif
 
 # if __GLASGOW_HASKELL__ >= 708
-deriving instance Typeable Sum
 deriving instance (Data (f a), Data (g a), Typeable f, Typeable g, Typeable a)
                => Data (Sum (f :: * -> *) (g :: * -> *) (a :: *))
 # endif

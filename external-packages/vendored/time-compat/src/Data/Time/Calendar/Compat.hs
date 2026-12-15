@@ -90,7 +90,6 @@ import Data.Time.Calendar.Quarter.Compat
 -------------------------------------------------------------------------------
 
 #if MIN_VERSION_time(1,9,0) && !MIN_VERSION_time(1,9,2)
-deriving instance Typeable CalendarDiffDays
 deriving instance Data CalendarDiffDays
 #endif
 
@@ -99,7 +98,7 @@ deriving instance Data CalendarDiffDays
 data CalendarDiffDays = CalendarDiffDays
     { cdMonths :: Integer
     , cdDays :: Integer
-    } deriving (Eq, Data, Typeable, Generic, TH.Lift)
+    } deriving (Eq, Data, Generic, TH.Lift)
 
 -- | Additive
 instance Semigroup CalendarDiffDays where

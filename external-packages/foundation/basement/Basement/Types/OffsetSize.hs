@@ -82,7 +82,7 @@ type Offset8 = Offset Word8
 -- considering that GHC/Haskell are mostly using this for offset.
 -- Trying to bring some sanity by a lightweight wrapping.
 newtype Offset ty = Offset Int
-    deriving (Show,Eq,Ord,Enum,Additive,Typeable,Integral,Prelude.Num)
+    deriving (Show,Eq,Ord,Enum,Additive,Integral,Prelude.Num)
 
 sentinel = Offset (-1)
 
@@ -173,7 +173,7 @@ offsetAsSize (Offset a) = CountOf a
 --
 -- Same caveats as 'Offset' apply here.
 newtype CountOf ty = CountOf Int
-    deriving (Show,Eq,Ord,Enum,Typeable,Integral)
+    deriving (Show,Eq,Ord,Enum,Integral)
 
 instance Prelude.Num (CountOf ty) where
     fromInteger a = CountOf (fromInteger a)

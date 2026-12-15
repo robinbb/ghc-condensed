@@ -54,16 +54,10 @@ deriving instance Ord DayOfWeek
 #endif
 
 #if MIN_VERSION_time(1,9,0) && !MIN_VERSION_time(1,10,0)
-#if __GLASGOW_HASKELL__ <710
-deriving instance Typeable DayOfWeek
-#endif
 deriving instance Data DayOfWeek
 #endif
 
 #if MIN_VERSION_time(1,8,0) && !MIN_VERSION_time(1,10,0)
-#if __GLASGOW_HASKELL__ <710
-deriving instance Typeable SystemTime
-#endif
 
 deriving instance Data SystemTime
 #endif

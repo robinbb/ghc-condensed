@@ -37,7 +37,6 @@ import           Control.Monad.Except                 (catchError)
 import           Data.Binary                          (Binary)
 import           Data.List                            (intercalate)
 import qualified Data.List.NonEmpty                   as NonEmpty
-import           Data.Typeable                        (Typeable)
 import           GHC.Exts                             (IsString (..))
 import           GHC.Generics                         (Generic)
 
@@ -58,7 +57,7 @@ import           Hakyll.Web.Template.Internal.Trim
 data Template = Template
     { tplElements :: [TemplateElement]
     , tplOrigin   :: FilePath  -- Only for error messages.
-    } deriving (Show, Eq, Generic, Binary, Typeable)
+    } deriving (Show, Eq, Generic, Binary)
 
 
 --------------------------------------------------------------------------------

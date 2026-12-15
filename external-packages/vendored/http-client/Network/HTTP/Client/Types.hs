@@ -65,7 +65,6 @@ import Text.Show (Show(show))
 import System.IO (IO)
 import Prelude (Num((+)), error, fromIntegral)
 
-import qualified Data.Typeable as T (Typeable)
 import Network.HTTP.Types
 import Control.Exception (Exception, SomeException, throwIO)
 import Data.Word (Word64)
@@ -110,10 +109,9 @@ data Connection = Connection
       -- (except closing) should fail with `ConnectionClosed` exception.
       -- It is allowed to close connection multiple times.
     }
-    deriving T.Typeable
 
 data StatusHeaders = StatusHeaders Status HttpVersion RequestHeaders RequestHeaders
-    deriving (Show, Eq, Ord, T.Typeable)
+    deriving (Show, Eq, Ord)
 
 -- | A newtype wrapper which is not exported from this library but is an
 -- instance of @Exception@. This allows @HttpExceptionContent@ to be thrown
@@ -124,7 +122,7 @@ data StatusHeaders = StatusHeaders Status HttpVersion RequestHeaders RequestHead
 newtype HttpExceptionContentWrapper = HttpExceptionContentWrapper
     { unHttpExceptionContentWrapper :: HttpExceptionContent
     }
-    deriving (Show, T.Typeable)
+    deriving (Show)
 instance Exception HttpExceptionContentWrapper
 
 throwHttp :: HttpExceptionContent -> IO a
@@ -147,7 +145,7 @@ data HttpException
     -- (second argument).
     --
     -- @since 0.5.0
-    deriving (Show, T.Typeable)
+    deriving (Show)
 instance Exception HttpException
 
 data HttpExceptionContent
@@ -268,7 +266,7 @@ data HttpExceptionContent
                    | InvalidProxySettings Text
                    -- ^ Proxy settings are not valid (Windows specific currently)
                    -- @since 0.5.7
-    deriving (Show, T.Typeable)
+    deriving (Show)
 
 -- Purposely not providing this instance, since we don't want users to
 -- accidentally try and catch these exceptions instead of HttpException
@@ -290,10 +288,10 @@ data Cookie = Cookie
   , cookie_secure_only :: Bool
   , cookie_http_only :: Bool
   }
-  deriving (Read, Show, T.Typeable)
+  deriving (Read, Show)
 
 newtype CookieJar = CJ { expose :: [Cookie] }
-  deriving (Read, Show, T.Typeable)
+  deriving (Read, Show)
 
 -- | Instead of '(==)'.
 --
@@ -371,7 +369,7 @@ data Proxy = Proxy
     { proxyHost :: S.ByteString -- ^ The host name of the HTTP proxy in URI format. IPv6 addresses in square brackets.
     , proxyPort :: Int -- ^ The port number of the HTTP proxy.
     }
-    deriving (Show, Read, Eq, Ord, T.Typeable)
+    deriving (Show, Read, Eq, Ord)
 
 -- | Define how to make secure connections using a proxy server.
 data ProxySecureMode =
@@ -380,7 +378,7 @@ data ProxySecureMode =
   | ProxySecureWithoutConnect
   -- ^ Send the request directly to the proxy with an https URL. This mode can be
   -- used to offload TLS handling to a trusted local proxy.
-  deriving (Show, Read, Eq, Ord, T.Typeable)
+  deriving (Show, Read, Eq, Ord)
 
 -- | When using one of the 'RequestBodyStream' \/ 'RequestBodyStreamChunked'
 -- constructors, you must ensure that the 'GivesPopper' can be called multiple
@@ -402,7 +400,6 @@ data RequestBody
     -- useful for making easier APIs (like @setRequestBodyFile@).
     --
     -- @since 0.4.28
-    deriving T.Typeable
 -- |
 --
 -- Since 0.4.12
@@ -664,7 +661,6 @@ data Request = Request
     --
     -- @since 0.7.16
     }
-    deriving T.Typeable
 
 -- | How to deal with timing out on retrieval of response headers.
 --
@@ -750,7 +746,7 @@ data Response body = Response
     --
     -- Since 0.7.16
     }
-    deriving (Show, T.Typeable, Functor, Data.Foldable.Foldable, Data.Traversable.Traversable)
+    deriving (Show, Functor, Data.Foldable.Foldable, Data.Traversable.Traversable)
 
 -- Purposely not providing this instance.  It used to use 'equivCookieJar'
 -- semantics before 0.7.0, but should, if anything, use 'equalCookieJar'
@@ -759,7 +755,6 @@ data Response body = Response
 -- instance Exception Eq
 
 newtype ResponseClose = ResponseClose { runResponseClose :: IO () }
-    deriving T.Typeable
 instance Show ResponseClose where
     show _ = "ResponseClose"
 
@@ -857,7 +852,6 @@ data ManagerSettings = ManagerSettings
     --
     -- @since 0.7.18
     }
-    deriving T.Typeable
 
 -- | How the HTTP proxy server settings should be discovered.
 --
@@ -865,7 +859,6 @@ data ManagerSettings = ManagerSettings
 newtype ProxyOverride = ProxyOverride
     { runProxyOverride :: Bool -> IO (Request -> Request)
     }
-    deriving T.Typeable
 
 -- | Keeps track of open connections for keep-alive.
 --
@@ -885,7 +878,6 @@ data Manager = Manager
     , mMaxHeaderLength :: Maybe MaxHeaderLength
     , mMaxNumberHeaders :: Maybe MaxNumberHeaders
     }
-    deriving T.Typeable
 
 class HasHttpManager a where
     getHttpManager :: a -> Manager
@@ -899,13 +891,12 @@ data ConnsMap
 data NonEmptyList a =
     One a UTCTime |
     Cons a Int UTCTime (NonEmptyList a)
-    deriving T.Typeable
 
 -- | Hostname or resolved host address.
 data ConnHost =
     HostName Text |
     HostAddress NS.HostAddress
-    deriving (Eq, Show, Ord, T.Typeable)
+    deriving (Eq, Show, Ord)
 
 -- | @ConnKey@ consists of a hostname, a port and a @Bool@
 -- specifying whether to use SSL.
@@ -924,7 +915,7 @@ data ConnKey
 
         -- ultimate port
         !Int
-    deriving (Eq, Show, Ord, T.Typeable)
+    deriving (Eq, Show, Ord)
 
 -- | Status of streaming a request body from a file.
 --
@@ -934,7 +925,7 @@ data StreamFileStatus = StreamFileStatus
     , readSoFar :: Int64
     , thisChunkSize :: Int
     }
-    deriving (Eq, Show, Ord, T.Typeable)
+    deriving (Eq, Show, Ord)
 
 -- | The maximum header size in bytes.
 --
@@ -942,7 +933,7 @@ data StreamFileStatus = StreamFileStatus
 newtype MaxHeaderLength = MaxHeaderLength
     { unMaxHeaderLength :: Int
     }
-    deriving (Eq, Show, Ord, Num, Enum, Bounded, T.Typeable)
+    deriving (Eq, Show, Ord, Num, Enum, Bounded)
 
 -- | The maximum number of header fields.
 --
@@ -950,4 +941,4 @@ newtype MaxHeaderLength = MaxHeaderLength
 newtype MaxNumberHeaders = MaxNumberHeaders
     { unMaxNumberHeaders :: Int
     }
-    deriving (Eq, Show, Ord, Num, Enum, Bounded, T.Typeable)
+    deriving (Eq, Show, Ord, Num, Enum, Bounded)

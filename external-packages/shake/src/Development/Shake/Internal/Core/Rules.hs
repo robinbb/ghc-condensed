@@ -151,7 +151,7 @@ getHelpSuffix opts rs = do
 data Target = Target
     {target :: !String
     ,documentation :: !(Maybe String)
-    } deriving (Eq,Ord,Show,Read,Data,Typeable)
+    } deriving (Eq,Ord,Show,Read,Data)
 
 data SRules list = SRules
     {actions :: !(list (Stack, Action ()))

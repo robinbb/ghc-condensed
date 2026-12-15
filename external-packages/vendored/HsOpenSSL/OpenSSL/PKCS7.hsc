@@ -36,7 +36,6 @@ import System.IO (IO)
 #include "HsOpenSSL.h"
 import           Data.List
 import           Data.Traversable
-import           Data.Typeable
 import           Foreign
 import           Foreign.C
 import           OpenSSL.BIO
@@ -72,7 +71,7 @@ data Pkcs7Flag = Pkcs7Text
                | Pkcs7NoSmimeCap
                | Pkcs7NoOldMimeType
                | Pkcs7CRLFEOL
-                 deriving (Show, Eq, Typeable)
+                 deriving (Show, Eq)
 
 flagToInt :: Pkcs7Flag -> CInt
 flagToInt Pkcs7Text          = #const PKCS7_TEXT
@@ -96,7 +95,7 @@ data Pkcs7VerifyStatus
                                         --   signature, and @Just content@
                                         --   if it wasn't.
     | Pkcs7VerifyFailure
-      deriving (Show, Eq, Typeable)
+      deriving (Show, Eq)
 
 
 flagListToInt :: [Pkcs7Flag] -> CInt

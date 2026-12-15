@@ -18,11 +18,3 @@ T3731.hs:132:23: error: [GHC-39999]
                       AlgRep (c : _) -> fromConstrB defaultProxy (defaultValueD dict) c
                       AlgRep [] -> error "defaultDefaultValue: Bad DataRep"
 
-T3731.hs:151:59: warning: [GHC-90584] [-Wderiving-typeable (in -Wall)]
-    • Deriving(Typeable) has no effect: all types now auto-derive Typeable
-    • In the data type declaration for ‘Proposition’
-
-T3731.hs:152:60: warning: [GHC-90584] [-Wderiving-typeable (in -Wall)]
-    • Deriving(Typeable) has no effect: all types now auto-derive Typeable
-    • In the data type declaration for ‘Expression’
-

@@ -41,8 +41,6 @@ import           Data.Kind
                  (Type)
 import qualified Data.List                 as L
 import           Data.Proxy
-import           Data.Typeable
-                 (Typeable)
 import           GHC.TypeLits
                  (KnownSymbol, Symbol, symbolVal)
 import qualified Network.HTTP.Types.Header as HTTP
@@ -72,7 +70,7 @@ data ResponseHeader (sym :: Symbol) a
     = Header a
     | MissingHeader
     | UndecodableHeader ByteString
-  deriving (Typeable, Eq, Show, Functor)
+  deriving (Eq, Show, Functor)
 
 instance NFData a => NFData (ResponseHeader sym a) where
     rnf MissingHeader          = ()

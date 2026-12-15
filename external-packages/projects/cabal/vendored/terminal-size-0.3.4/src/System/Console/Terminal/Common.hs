@@ -19,7 +19,7 @@ import Data.Eq (Eq)
 import Text.Read (Read)
 import Text.Show (Show)
 
-import Data.Data (Typeable, Data)
+import Data.Data (Data)
 
 #if __GLASGOW_HASKELL__ < 710
 import Data.Foldable (Foldable)
@@ -40,8 +40,7 @@ data Window a = Window
   { height :: !a
   , width  :: !a
   } deriving
-    ( Show, Eq, Read, Data, Typeable
-    , Foldable, Functor, Traversable
+    ( Show, Eq, Read, Data, Foldable, Functor, Traversable
 #ifdef LANGUAGE_DeriveGeneric
     , Generic
 #if __GLASGOW_HASKELL__ >= 706

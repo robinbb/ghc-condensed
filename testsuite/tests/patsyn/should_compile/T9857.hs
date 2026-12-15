@@ -51,7 +51,6 @@ import Prelude (Float, Floating(acos, acosh, asin, asinh, atan, atanh, cos,
 
 import Data.Bits
 import Data.Function (on)
-import Data.Typeable
 import Foreign.C.Types
 import Foreign.Storable
 import Text.Read
@@ -64,7 +63,7 @@ foreign import ccall unsafe "hs_floatToHalf" toHalf :: Float -> Half
 foreign import ccall unsafe "hs_halfToFloat" fromHalf :: Half -> Float
 {-# RULES "fromHalf" realToFrac = fromHalf #-}
 
-newtype {-# CTYPE "unsigned short" #-} Half = Half { getHalf :: CUShort } deriving (Storable, Typeable)
+newtype {-# CTYPE "unsigned short" #-} Half = Half { getHalf :: CUShort } deriving (Storable)
 
 instance Show Half where
   showsPrec d h = showsPrec d (fromHalf h)

@@ -43,7 +43,6 @@ module Control.Concurrent.STM.TBMChan1
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-import Data.Typeable       (Typeable)
 import Control.Applicative ((<$>))
 import Control.Monad.STM   (STM, retry)
 import Control.Concurrent.STM.TVar.Compat
@@ -53,7 +52,6 @@ import Control.Concurrent.STM.TChan.Compat -- N.B., GHC only
 -- | @TBMChan@ is an abstract type representing a bounded closeable
 -- FIFO channel.
 data TBMChan a = TBMChan !(TVar Bool) !(TVar Int) !(TChan a)
-    deriving Typeable
 
 
 -- | Build and returns a new instance of @TBMChan@ with the given

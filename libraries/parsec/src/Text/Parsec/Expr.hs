@@ -26,7 +26,6 @@ import Data.List (foldl, foldr, (++))
 import Data.Function (id, ($))
 import Control.Monad (Monad(return), MonadFail(fail))
 
-import Data.Typeable ( Typeable )
 
 import Text.Parsec.Prim
 import Text.Parsec.Combinator
@@ -41,7 +40,6 @@ import Text.Parsec.Combinator
 data Assoc                = AssocNone
                           | AssocLeft
                           | AssocRight
-   deriving ( Typeable )
 
 -- | This data type specifies operators that work on values of type @a@.
 -- An operator is either binary infix or unary prefix or postfix. A
@@ -50,7 +48,6 @@ data Assoc                = AssocNone
 data Operator s u m a   = Infix (ParsecT s u m (a -> a -> a)) Assoc
                         | Prefix (ParsecT s u m (a -> a))
                         | Postfix (ParsecT s u m (a -> a))
-    deriving ( Typeable )
 
 -- | An @OperatorTable s u m a@ is a list of @Operator s u m a@
 -- lists. The list is ordered in descending

@@ -19,13 +19,11 @@ import Prelude (Num((+)))
 import SafeLang15_A
 import Data.Typeable
 
-data H = H String deriving (Typeable, Show)
+data H = H String deriving (Show)
 
 data G = G Int deriving (Show)
 
-deriving instance Typeable G
 
-deriving instance Typeable P
 
 main = do
     let h = H "Hello World"

@@ -189,28 +189,28 @@ import qualified Data.List.NonEmpty as NE
 -- | Boolean values stored in DynamoDb. Only used in defining new
 -- 'DynVal' instances.
 newtype DynBool = DynBool { unDynBool :: Bool }
-    deriving (Eq,Show,Read,Ord,Typeable)
+    deriving (Eq,Show,Read,Ord)
 
 
 -------------------------------------------------------------------------------
 -- | Numeric values stored in DynamoDb. Only used in defining new
 -- 'DynVal' instances.
 newtype DynNumber = DynNumber { unDynNumber :: Scientific }
-    deriving (Eq,Show,Read,Ord,Typeable)
+    deriving (Eq,Show,Read,Ord)
 
 
 -------------------------------------------------------------------------------
 -- | String values stored in DynamoDb. Only used in defining new
 -- 'DynVal' instances.
 newtype DynString = DynString { unDynString :: T.Text }
-    deriving (Eq,Show,Read,Ord,Typeable)
+    deriving (Eq,Show,Read,Ord)
 
 
 -------------------------------------------------------------------------------
 -- | Binary values stored in DynamoDb. Only used in defining new
 -- 'DynVal' instances.
 newtype DynBinary = DynBinary { unDynBinary :: B.ByteString }
-    deriving (Eq,Show,Read,Ord,Typeable)
+    deriving (Eq,Show,Read,Ord)
 
 
 -------------------------------------------------------------------------------
@@ -457,7 +457,7 @@ fromTS i = UTCTime (ModifiedJulianDay days) diff
 -- 'Serialize' instance in there and 'DynVal' will know how to
 -- automatically handle conversions in binary form.
 newtype Bin a = Bin { getBin :: a }
-    deriving (Eq,Show,Read,Ord,Typeable,Enum)
+    deriving (Eq,Show,Read,Ord,Enum)
 
 
 instance (Ser.Serialize a) => DynVal (Bin a) where
@@ -513,7 +513,7 @@ data DValue
     -- ^ Composite data
     | DList (V.Vector DValue)
     | DMap (M.Map T.Text DValue)
-    deriving (Eq,Show,Read,Ord,Typeable)
+    deriving (Eq,Show,Read,Ord)
 
 
 instance IsString DValue where
@@ -525,7 +525,7 @@ instance IsString DValue where
 data PrimaryKey = PrimaryKey {
       pkHash  :: Attribute
     , pkRange :: Maybe Attribute
-    } deriving (Read,Show,Ord,Eq,Typeable)
+    } deriving (Read,Show,Ord,Eq)
 
 
 -------------------------------------------------------------------------------
@@ -569,7 +569,7 @@ instance FromJSON PrimaryKey where
 data Attribute = Attribute {
       attrName :: T.Text
     , attrVal  :: DValue
-    } deriving (Read,Show,Ord,Eq,Typeable)
+    } deriving (Read,Show,Ord,Eq)
 
 
 -- | Convert attribute to a tuple representation
@@ -715,7 +715,7 @@ data DdbErrCode
     | SerializationException
     -- ^ Raised by AWS when the request JSON is missing fields or is
     -- somehow malformed.
-    deriving (Read,Show,Eq,Typeable)
+    deriving (Read,Show,Eq)
 
 
 -------------------------------------------------------------------------------
@@ -740,7 +740,7 @@ data DdbLibraryError
     -- ^ A DynamoDB error code we do not know about.
     | JsonProtocolError Value T.Text
     -- ^ A JSON response we could not parse.
-    deriving (Show,Eq,Typeable)
+    deriving (Show,Eq)
 
 
 -- | Potential errors raised by DynamoDB
@@ -750,7 +750,7 @@ data DdbError = DdbError {
     -- server-side errors.
     , ddbErrCode    :: DdbErrCode
     , ddbErrMsg     :: T.Text
-    } deriving (Show,Eq,Typeable)
+    } deriving (Show,Eq)
 
 
 instance C.Exception DdbError
@@ -782,7 +782,7 @@ instance Monoid DdbResponse where
 data Region = Region {
       rUri  :: B.ByteString
     , rName :: B.ByteString
-    } deriving (Eq,Show,Read,Typeable)
+    } deriving (Eq,Show,Read)
 
 
 data DdbConfiguration qt = DdbConfiguration {
@@ -792,7 +792,7 @@ data DdbConfiguration qt = DdbConfiguration {
     -- ^ 'HTTP' or 'HTTPS'
     , ddbcPort     :: Maybe Int
     -- ^ Port override (mostly for local dev connection)
-    } deriving (Show,Typeable)
+    } deriving (Show)
 
 instance Default (DdbConfiguration NormalQuery) where
     def = DdbConfiguration ddbUsEast1 HTTPS Nothing
@@ -962,7 +962,7 @@ ddbResponseConsumer ref resp = do
 -- | Conditions used by mutation operations ('PutItem', 'UpdateItem',
 -- etc.). The default 'def' instance is empty (no condition).
 data Conditions = Conditions CondMerge [Condition]
-    deriving (Eq,Show,Read,Ord,Typeable)
+    deriving (Eq,Show,Read,Ord)
 
 instance Default Conditions where
     def = Conditions CondAnd []
@@ -995,7 +995,7 @@ rendCondOp CondOr = "OR"
 -------------------------------------------------------------------------------
 -- | How to merge multiple conditions.
 data CondMerge = CondAnd | CondOr
-    deriving (Eq,Show,Read,Ord,Typeable)
+    deriving (Eq,Show,Read,Ord)
 
 
 -- | A condition used by mutation operations ('PutItem', 'UpdateItem', etc.).
@@ -1004,7 +1004,7 @@ data Condition = Condition {
     -- ^ Attribute to use as the basis for this conditional
     , condOp   :: CondOp
     -- ^ Operation on the selected attribute
-    } deriving (Eq,Show,Read,Ord,Typeable)
+    } deriving (Eq,Show,Read,Ord)
 
 
 -------------------------------------------------------------------------------
@@ -1023,7 +1023,7 @@ data CondOp
     | Begins DValue
     | In [DValue]
     | Between DValue DValue
-    deriving (Eq,Show,Read,Ord,Typeable)
+    deriving (Eq,Show,Read,Ord)
 
 
 -------------------------------------------------------------------------------
@@ -1089,7 +1089,7 @@ data ConsumedCapacity = ConsumedCapacity {
     , capacityLocalIndex  :: [(T.Text, Int64)]
     , capacityTableUnits  :: Maybe Int64
     , capacityTable       :: T.Text
-    } deriving (Eq,Show,Read,Ord,Typeable)
+    } deriving (Eq,Show,Read,Ord)
 
 
 instance FromJSON ConsumedCapacity where
@@ -1104,7 +1104,7 @@ instance FromJSON ConsumedCapacity where
 
 
 data ReturnConsumption = RCIndexes | RCTotal | RCNone
-    deriving (Eq,Show,Read,Ord,Typeable)
+    deriving (Eq,Show,Read,Ord)
 
 instance ToJSON ReturnConsumption where
     toJSON RCIndexes = String "INDEXES"
@@ -1115,7 +1115,7 @@ instance Default ReturnConsumption where
     def = RCNone
 
 data ReturnItemCollectionMetrics = RICMSize | RICMNone
-    deriving (Eq,Show,Read,Ord,Typeable)
+    deriving (Eq,Show,Read,Ord)
 
 instance ToJSON ReturnItemCollectionMetrics where
     toJSON RICMSize = String "SIZE"
@@ -1128,7 +1128,7 @@ instance Default ReturnItemCollectionMetrics where
 data ItemCollectionMetrics = ItemCollectionMetrics {
       icmKey      :: (T.Text, DValue)
     , icmEstimate :: [Double]
-    } deriving (Eq,Show,Read,Ord,Typeable)
+    } deriving (Eq,Show,Read,Ord)
 
 
 instance FromJSON ItemCollectionMetrics where
@@ -1147,7 +1147,7 @@ data UpdateReturn
     | URUpdatedOld              -- ^ Return old values with a newer replacement
     | URAllNew                  -- ^ Return new values
     | URUpdatedNew              -- ^ Return new values that were replacements
-    deriving (Eq,Show,Read,Ord,Typeable)
+    deriving (Eq,Show,Read,Ord)
 
 
 instance ToJSON UpdateReturn where
@@ -1174,7 +1174,7 @@ data QuerySelect
     -- ^ Return index-projected attributes
     | SelectAll
     -- ^ Default. Return everything.
-    deriving (Eq,Show,Read,Ord,Typeable)
+    deriving (Eq,Show,Read,Ord)
 
 
 instance Default QuerySelect where def = SelectAll

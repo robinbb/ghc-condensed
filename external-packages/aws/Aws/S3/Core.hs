@@ -19,7 +19,6 @@ import           Data.Monoid
 import qualified Data.Semigroup                 as Sem
 import           Control.Applicative            ((<|>))
 import           Data.Time
-import           Data.Typeable
 import           Numeric                        (showHex)
 #if !MIN_VERSION_time(1,5,0)
 import           System.Locale
@@ -61,12 +60,12 @@ data S3SignPayloadMode
     = AlwaysUnsigned -- ^ Always use the "UNSIGNED-PAYLOAD" option.
     | SignWithEffort -- ^ Sign the payload when 'HTTP.RequestBody' is a on-memory one ('HTTP.RequestBodyLBS' or 'HTTP.RequestBodyBS'). Otherwise use the "UNSINGED-PAYLOAD" option.
     | AlwaysSigned   -- ^ Always sign the payload. Note: 'error' called when 'HTTP.RequestBody' is a streaming one.
-    deriving (Eq, Show, Read, Typeable)
+    deriving (Eq, Show, Read)
 
 data S3SignVersion
     = S3SignV2
     | S3SignV4 { _s3SignPayloadMode :: S3SignPayloadMode }
-    deriving (Eq, Show, Read, Typeable)
+    deriving (Eq, Show, Read)
 
 data S3Configuration qt
     = S3Configuration
@@ -162,7 +161,7 @@ data S3Error
       , s3ErrorEndpointRaw :: Maybe T.Text -- Error/Endpoint (i.e. correct bucket location)
       , s3ErrorEndpoint :: Maybe B.ByteString -- Error/Endpoint without the bucket prefix
       }
-    deriving (Show, Typeable)
+    deriving (Show)
 
 instance C.Exception S3Error
 
@@ -171,7 +170,7 @@ data S3Metadata
         s3MAmzId2 :: Maybe T.Text
       , s3MRequestId :: Maybe T.Text
       }
-    deriving (Show, Typeable)
+    deriving (Show)
 
 instance Sem.Semigroup S3Metadata where
     S3Metadata a1 r1 <> S3Metadata a2 r2 = S3Metadata (a1 `mplus` a2) (r1 `mplus` r2)

@@ -35,7 +35,6 @@ import           Control.Arrow           (left)
 import           Data.Binary             (Binary, get, getWord8, put, putWord8)
 import           Data.List               (intercalate)
 import           Data.Maybe              (isJust)
-import           Data.Typeable           (Typeable)
 import           GHC.Exts                (IsString (..))
 import qualified Text.Parsec             as P
 import qualified Text.Parsec.String      as P
@@ -47,7 +46,7 @@ import           Hakyll.Core.Util.Parser
 
 --------------------------------------------------------------------------------
 newtype TemplateKey = TemplateKey String
-    deriving (Binary, Show, Eq, Typeable)
+    deriving (Binary, Show, Eq)
 
 
 --------------------------------------------------------------------------------
@@ -69,7 +68,7 @@ data TemplateElement
     | Partial TemplateExpr
     | TrimL
     | TrimR
-    deriving (Show, Eq, Typeable)
+    deriving (Show, Eq)
 
 
 --------------------------------------------------------------------------------
@@ -101,7 +100,7 @@ data TemplateExpr
     = Ident TemplateKey
     | Call TemplateKey [TemplateExpr]
     | StringLiteral String
-    deriving (Eq, Typeable)
+    deriving (Eq)
 
 
 --------------------------------------------------------------------------------

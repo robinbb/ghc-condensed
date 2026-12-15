@@ -49,7 +49,6 @@ data FootnoteDef bl m =
   -- ^ number, label, labels of footnote references in the body
   -- (conservative approximation, used only for ordering the
   -- memoization pass in addFootnoteList), parser for contents
-  deriving Typeable
 
 instance Eq (FootnoteDef bl m) where
   FootnoteDef num1 lab1 _ _ == FootnoteDef num2 lab2 _ _
@@ -64,14 +63,12 @@ instance Ord (FootnoteDef bl m) where
 -- that each note body is parsed only once no matter how many times it
 -- is referenced.
 data FootnoteRendered bl = FootnoteRendered Int Text bl
-  deriving Typeable
 
 -- | Marker inserted into the reference map passed to a note body's
 -- parser while that note is being rendered.  A reference to an
 -- in-progress note is a cycle; pFootnoteRef treats it as unresolved,
 -- so it falls back to literal text instead of looping forever.
 data FootnoteInProgress = FootnoteInProgress
-  deriving Typeable
 
 footnoteSpec :: (Monad m, Typeable m, IsBlock il bl, IsInline il,
                  Typeable il, Typeable bl, HasFootnote il bl)

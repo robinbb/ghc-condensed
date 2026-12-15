@@ -13,7 +13,6 @@ import           Aws.Iam.Core
 import           Aws.Iam.Internal
 import           Control.Applicative
 import           Data.Text           (Text)
-import           Data.Typeable
 import           Prelude
 
 -- | Updates the name and/or path of the specified group.
@@ -28,7 +27,7 @@ data UpdateGroup
       , ugNewPath     :: Maybe Text
       -- ^ New path to which the group will be moved.
       }
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance SignQuery UpdateGroup where
     type ServiceConfiguration UpdateGroup = IamConfiguration
@@ -40,7 +39,7 @@ instance SignQuery UpdateGroup where
             ]
 
 data UpdateGroupResponse = UpdateGroupResponse
-    deriving (Eq, Ord, Show, Typeable)
+    deriving (Eq, Ord, Show)
 
 instance ResponseConsumer UpdateGroup UpdateGroupResponse where
     type ResponseMetadata UpdateGroupResponse = IamMetadata

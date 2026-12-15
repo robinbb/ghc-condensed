@@ -24,7 +24,7 @@ import Data.Typeable
 import Data.Maybe
 
 -- Some datatype.
-data MyTypeable = MyCons String deriving (Show, Typeable)
+data MyTypeable = MyCons String deriving (Show)
 
 --
 -- Some function that performs type case.
