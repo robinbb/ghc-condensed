@@ -201,7 +201,7 @@ addWatch inotify@(INotify _ fd em _ _) masks fp cb = do
     let mask = joinMasks (map eventVarietyToMask masks)
     wd <- withFilePath fp $ \fp_c ->
             throwErrnoIfMinus1 "addWatch" $
-              c_inotify_add_watch (fromIntegral fd) fp_c mask
+              c_inotify_add_watch fd fp_c mask
     let event = \e -> ignore_failure $ do
             case e of
               -- if the event is Ignored then we know for sure that
@@ -252,7 +252,7 @@ addWatch inotify@(INotify _ fd em _ _) masks fp cb = do
 removeWatch :: WatchDescriptor -> IO ()
 removeWatch (WatchDescriptor (INotify _ fd _ _ _) wd) = do
     _ <- throwErrnoIfMinus1 "removeWatch" $
-      c_inotify_rm_watch (fromIntegral fd) wd
+      c_inotify_rm_watch fd wd
     return ()
 
 rm_watch :: INotify -> WD -> IO ()

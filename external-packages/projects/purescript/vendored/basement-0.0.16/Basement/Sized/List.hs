@@ -96,7 +96,7 @@ instance NormalForm a => NormalForm (ListN n a) where
 -- | Try to create a ListN from a List, succeeding if the length is correct
 toListN :: forall (n :: Nat) a . (KnownNat n, NatWithinBound Int n) => [a] -> Maybe (ListN n a)
 toListN l
-    | expected == Prelude.fromIntegral (Prelude.length l) = Just (ListN l)
+    | expected == (Prelude.length l) = Just (ListN l)
     | otherwise                                           = Nothing
   where
     expected = natValInt (Proxy :: Proxy n)

@@ -1,6 +1,6 @@
 -- test conversion of funny numbers through Rational (#3676)
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger, negate, id)
 import Data.List (concat, map)
 import Data.Function (($), (.))
 import Control.Monad (mapM_)
@@ -24,11 +24,11 @@ main = mapM_ putStrLn $ concat $
    map (show . f2r) floats2
   ]
 
-d2d = realToFrac :: Double -> Double
+d2d = id :: Double -> Double
 d2f = realToFrac :: Double -> Float
 d2r = realToFrac :: Double -> Rational
 f2d = realToFrac :: Float -> Double
-f2f = realToFrac :: Float -> Float
+f2f = id :: Float -> Float
 f2r = realToFrac :: Float -> Rational
 
 doubles1 = [0/0, 1/0, -1/0, 0/(-1)] :: [Double]

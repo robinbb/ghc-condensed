@@ -275,7 +275,7 @@ newStyleRLE :: L.ByteString -> Int -> M.STVector s Word8
             -> HDRReader s Int
 newStyleRLE inputData initialIdx scanline = foldM inner initialIdx [0 .. 3]
   where dataAt idx
-            | fromIntegral idx >= maxInput = throwE $ "Read index out of bound (" ++ show idx ++ ")"
+            | idx >= maxInput = throwE $ "Read index out of bound (" ++ show idx ++ ")"
             | otherwise = pure $ L.index inputData (fromIntegral idx)
 
         maxOutput = M.length scanline

@@ -24,7 +24,6 @@ import Control.Monad (Monad((>>=)))
 import Data.Eq (Eq)
 import Data.String (String)
 import Text.Show (Show(show))
-import Prelude (fromIntegral)
 
 import Database.Persist.Class hiding (Key)
 import Database.Persist.Sql hiding (Key)
@@ -132,8 +131,8 @@ instance PersistFieldSql FileSize where
 
 -- Store EpochTime as an Int64, to allow selecting values in a range.
 instance PersistField EpochTime where
-        toPersistValue (CTime t) = toPersistValue (fromIntegral t :: Int64)
-        fromPersistValue v = CTime . fromIntegral <$> go
+        toPersistValue (CTime t) = toPersistValue (t :: Int64)
+        fromPersistValue v = CTime <$> go
           where
                 go :: Either T.Text Int64
                 go = fromPersistValue v

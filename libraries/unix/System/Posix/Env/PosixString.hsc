@@ -144,7 +144,7 @@ unsetEnv name = putEnv (name <> PosixString (B.pack "="))
 putEnv :: PosixString {- ^ "key=value" -} -> IO ()
 putEnv (PS sbs) = do
   buf <- mallocBytes (l+1)
-  copyToPtr sbs 0 buf (fromIntegral l)
+  copyToPtr sbs 0 buf l
   pokeByteOff buf l (0::Word8)
   throwErrnoIfMinus1_ "putenv" (c_putenv buf)
  where l = B.length sbs

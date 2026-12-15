@@ -395,7 +395,7 @@ localTimeParseE fmt timeString = loop ini fmtElems timeString
         setNsMask (shift, mask) val (TimeOfDay h mins seconds (NanoSeconds ns)) =
             let (nsD,keepL) = ns `divMod` s
                 (keepH,_)   = nsD `divMod` m
-                v           = ((keepH * m + fromIntegral val) * s) + keepL
+                v           = ((keepH * m + val) * s) + keepL
              in TimeOfDay h mins seconds (NanoSeconds v)
           where s = 10 ^ shift
                 m = 10 ^ mask

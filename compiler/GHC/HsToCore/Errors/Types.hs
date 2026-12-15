@@ -52,9 +52,9 @@ data DsMessage
     -}
   | DsEmptyEnumeration
 
-    {-| DsIdentitiesFound is a warning (controlled by the -Widentities flag) that is
-        emitted on uses of Prelude numeric conversions that are probably the identity
-        (and hence could be omitted).
+    {-| DsIdentitiesFound is an error with no flag (it was the -Widentities
+        warning) reported on a use of a Prelude numeric conversion at one type,
+        the identity; a RULE left-hand side and a SPECIALISE call are exempt.
 
         Example(s):
 

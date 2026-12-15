@@ -6,7 +6,7 @@ import Data.Int (Int)
 import Text.Show (shows)
 import System.IO (putStr)
 import Prelude (Double, Float, Fractional((/)), Integer,
-                Integral(div, toInteger),
+                Integral(div),
                 Num(abs, fromInteger, (*), (+), (-)), Real(toRational),
                 RealFloat(decodeFloat, encodeFloat, floatDigits, floatRadix,
                   floatRange, scaleFloat), RealFrac(ceiling, round),
@@ -49,7 +49,7 @@ fromRationalX :: (RealFloat a) => Rational -> a
 fromRationalX r =
         let
             h = ceiling (huge `asTypeOf` x)
-            b = toInteger (floatRadix x)
+            b = (floatRadix x)
             x = fromRat 0 r
             fromRat e0 r' =
                 let d = denominator r'

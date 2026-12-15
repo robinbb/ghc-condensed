@@ -291,7 +291,7 @@ instance Binary PngRawChunk where
 
     get = do
         size <- getWord32be
-        chunkSig <- getLazyByteString (fromIntegral $ L.length iHDRSignature)
+        chunkSig <- getLazyByteString (L.length iHDRSignature)
         imgData <- if size == 0
             then return L.empty
             else getLazyByteString (fromIntegral size)

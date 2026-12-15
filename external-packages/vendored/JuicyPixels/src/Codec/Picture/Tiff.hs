@@ -155,7 +155,7 @@ findIFDExt msg tag lst = do
                pure . ExifShorts . V.singleton $ fromIntegral ofs
       ImageFileDirectory
         { ifdCount = 1, ifdOffset = ofs, ifdType = TypeLong } ->
-               pure . ExifLongs  . V.singleton $ fromIntegral ofs
+               pure . ExifLongs  . V.singleton $ ofs
       ImageFileDirectory { ifdExtended = v } -> pure v
 
 
@@ -528,8 +528,8 @@ gatherStrips comp str nfo = runST $ do
                         (rowPerStrip * width * sampleCount)
 
   let mutableImage = MutableImage
-                   { mutableImageWidth = fromIntegral width
-                   , mutableImageHeight = fromIntegral height
+                   { mutableImageWidth = width
+                   , mutableImageHeight = height
                    , mutableImageData = outVec
                    }
 
@@ -609,8 +609,8 @@ ifdMultiShort endian tag v = tell . pure $ ImageFileDirectory
           (offset, extended)
                 | size > 2 = (0, ExifShorts $ V.map fromIntegral v)
                 | size == 2 =
-                    let v1 = fromIntegral $ V.head v
-                        v2 = fromIntegral $ v `V.unsafeIndex` 1
+                    let v1 = V.head v
+                        v2 = v `V.unsafeIndex` 1
                     in
                     case endian of
                       EndianLittle -> (v2 `unsafeShiftL` 16 .|. v1, ExifNone)
@@ -942,7 +942,7 @@ encodeTiff img = runPut $ putP rawPixelData hdr
             , tiffWidth              = width
             , tiffHeight             = height
             , tiffColorspace         = colorSpaceOfPixel (undefined :: px)
-            , tiffSampleCount        = fromIntegral sampleCount
+            , tiffSampleCount        = sampleCount
             , tiffRowPerStrip        = fromIntegral $ imageHeight img
             , tiffPlaneConfiguration = PlanarConfigContig
             , tiffSampleFormat       = sampleFormat (undefined :: px)

@@ -554,7 +554,7 @@ getMiscFlags = do
             <*> #{peek MISC_FLAGS, linkerMemBase} ptr
             <*> (toEnum . fromIntegral
                  <$> (#{peek MISC_FLAGS, ioManager} ptr :: IO Word32))
-            <*> (fromIntegral
+            <*> (id
                  <$> (#{peek MISC_FLAGS, numIoWorkerThreads} ptr :: IO Word32))
 
 getDebugFlags :: IO DebugFlags

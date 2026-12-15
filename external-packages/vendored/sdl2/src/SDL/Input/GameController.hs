@@ -110,7 +110,7 @@ mkControllerDevice' :: MonadIO m => JoystickIndex -> m ControllerDevice
 mkControllerDevice' i = do
   cstr <- liftIO $
     throwIfNull "SDL.Input.GameController.mkControllerDevice'" "SDL_GameControllerNameForIndex" $
-      Raw.gameControllerNameForIndex (fromIntegral i)
+      Raw.gameControllerNameForIndex i
   name <- liftIO $ Text.decodeUtf8 <$> BS.packCString cstr
   return (ControllerDevice name i)
 
@@ -122,7 +122,7 @@ controllerFromInstanceID :: MonadIO m => Raw.JoystickID -> m GameController
 controllerFromInstanceID i =
   fmap GameController $
     throwIfNull "SDL.Input.GameController.controllerFromInstanceID" "SDL_GameControllerFromInstanceID" $
-      Raw.gameControllerFromInstanceID (fromIntegral i)
+      Raw.gameControllerFromInstanceID i
 
 
 -- | Enumerate all connected Controllers, retrieving a description of each.
@@ -143,7 +143,7 @@ openController
 openController (ControllerDevice _ i) =
   fmap GameController $
     throwIfNull "SDL.Input.GameController.openController" "SDL_GameControllerOpen" $
-      Raw.gameControllerOpen (fromIntegral i)
+      Raw.gameControllerOpen i
 
 {- | Close a controller previously opened with 'openController'.
 

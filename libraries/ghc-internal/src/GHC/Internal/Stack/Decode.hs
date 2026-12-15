@@ -272,7 +272,7 @@ decodeLargeBitmap getterFun# stackSnapshot# index relativePayloadOffset = do
 
     usedBitmapWords :: Int -> Int
     usedBitmapWords 0 = 0
-    usedBitmapWords size = (size `div` fromIntegral wORD_SIZE_IN_BITS) + 1
+    usedBitmapWords size = (size `div` wORD_SIZE_IN_BITS) + 1
 
     bitmapWordsPointerness :: Word -> [Word] -> [Pointerness]
     bitmapWordsPointerness size _ | size <= 0 = []

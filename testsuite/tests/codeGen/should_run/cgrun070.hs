@@ -175,7 +175,7 @@ fill :: MByteArray s -> Int -> Int -> ST s ()
 fill marr off count = go 0
   where
     go i
-        | i >= fromIntegral count = return ()
+        | i >= count = return ()
         | otherwise = do writeWord8Array marr (off + i) (fromIntegral i)
                          go (i + 1)
 

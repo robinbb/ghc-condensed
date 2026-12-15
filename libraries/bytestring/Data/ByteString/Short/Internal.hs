@@ -1678,7 +1678,7 @@ packCStringLen (_, len) =
 useAsCString :: ShortByteString -> (CString -> IO a) -> IO a
 useAsCString sbs action =
   allocaBytes (l+1) $ \buf -> do
-      copyToPtr sbs 0 buf (fromIntegral l)
+      copyToPtr sbs 0 buf l
       pokeByteOff buf l (0::Word8)
       action buf
   where l = length sbs
@@ -1695,7 +1695,7 @@ useAsCString sbs action =
 useAsCStringLen :: ShortByteString -> (CStringLen -> IO a) -> IO a
 useAsCStringLen sbs action =
   allocaBytes l $ \buf -> do
-      copyToPtr sbs 0 buf (fromIntegral l)
+      copyToPtr sbs 0 buf l
       action (buf, l)
   where l = length sbs
 

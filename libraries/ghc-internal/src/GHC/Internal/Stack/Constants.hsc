@@ -128,7 +128,7 @@ byteOffsetToWordOffset = WordOffset . bytesToWords . fromInteger . toInteger
 bytesToWords :: Int -> Int
 bytesToWords b =
   if b `mod` bytesInWord == 0 then
-      fromIntegral $ b `div` bytesInWord
+      b `div` bytesInWord
     else
       error "Unexpected struct alignment!"
 

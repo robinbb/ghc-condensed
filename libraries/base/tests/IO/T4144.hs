@@ -92,7 +92,7 @@ readBS dev@(BSIODevice bs mPos) buff offset amount
    then readBS dev buff offset rem
    else B.unsafeUseAsCString bs $ \ptr ->
        do
-         memcpy buff (castPtr ptr) (fromIntegral amount)
+         memcpy buff (castPtr ptr) amount
          modifyMVar_ mPos (return . (+amount))
          return amount
 

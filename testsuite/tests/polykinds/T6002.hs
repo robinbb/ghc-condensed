@@ -82,7 +82,7 @@ instance Ord (Hidden Nat') where
   Hide (S m) `compare` Hide (S n) = Hide m `compare` Hide n
 
 instance Enum (Hidden Nat') where
-  toEnum = toEnum . fromIntegral
+  toEnum = toEnum
   fromEnum = fromIntegral
 
 instance Num (Hidden Nat') where

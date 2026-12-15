@@ -89,7 +89,7 @@ instance Command Connect where
   toRequest (Connect (SocksAddress ha port)) = SocksRequest
     { requestCommand = SocksCommandConnect
     , requestDstAddr = ha
-    , requestDstPort = fromIntegral port
+    , requestDstPort = port
     }
   fromRequest req
     | requestCommand req /= SocksCommandConnect = Nothing

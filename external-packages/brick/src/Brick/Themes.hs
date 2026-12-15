@@ -95,7 +95,7 @@ import Data.Monoid (Monoid(mappend, mempty))
 import Text.Read (Read)
 import Text.Show (Show(show))
 import System.IO (FilePath, IO)
-import Prelude (error, fromIntegral)
+import Prelude (error)
 
 import GHC.Generics (Generic)
 import Graphics.Vty hiding ((<|>))
@@ -357,7 +357,7 @@ loadCustomizations path t = do
             return $ Right $ applyCustomizations customDef (flip M.lookup customMap) t
 
 vtyColorName :: Color -> T.Text
-vtyColorName c@(Color240 n) = case color240CodeToRGB (fromIntegral n) of
+vtyColorName c@(Color240 n) = case color240CodeToRGB n of
     Just (r,g,b) -> T.pack (printf "#%02x%02x%02x" r g b)
     Nothing -> (error $ "Invalid color: " <> show c)
 vtyColorName c =

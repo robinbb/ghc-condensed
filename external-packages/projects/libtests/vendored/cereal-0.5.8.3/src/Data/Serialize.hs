@@ -627,7 +627,7 @@ instance (GSerializeGet a, GSerializeGet b) => GSerializeGet (a :*: b) where
 
 instance ( PutSum        a, PutSum        b
          , SumSize       a, SumSize       b) => GSerializePut (a :+: b) where
-    gPut | PUTSUM(Word8) | PUTSUM(Word16) | PUTSUM(Word32) | PUTSUM(Word64)
+    gPut | PUTSUM(Word8) | PUTSUM(Word16) | PUTSUM(Word32) | (size - 1) <= maxBound = putSum (0 :: Word64) size
          | otherwise = sizeError "encode" size
       where
         size = unTagged (sumSize :: Tagged (a :+: b) Word64)
@@ -635,7 +635,7 @@ instance ( PutSum        a, PutSum        b
 
 instance ( GetSum        a, GetSum        b
          , SumSize       a, SumSize       b) => GSerializeGet (a :+: b) where
-    gGet | GETSUM(Word8) | GETSUM(Word16) | GETSUM(Word32) | GETSUM(Word64)
+    gGet | GETSUM(Word8) | GETSUM(Word16) | GETSUM(Word32) | (size - 1) <= maxBound = (get :: Get Word64) >>= checkGetSum size
          | otherwise = sizeError "decode" size
       where
         size = unTagged (sumSize :: Tagged (a :+: b) Word64)

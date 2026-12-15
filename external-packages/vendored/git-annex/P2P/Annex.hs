@@ -5,7 +5,6 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-
 module P2P.Annex
         ( RunState(..)
         , mkRunState
@@ -20,7 +19,7 @@ import Data.Bool (Bool(False, True), otherwise)
 import Data.Function (($), (.))
 import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord((<)))
-import Prelude (Integral(toInteger), Num((+)))
+import Prelude (Num((+)))
 
 import Annex.Common
 import Annex.Content
@@ -210,7 +209,7 @@ runLocal runst remotelist runner a = case a of
 
                                 rightsize <- do
                                         sz <- liftIO $ getFileSize dest
-                                        return (toInteger sz == l + o)
+                                        return (sz == l + o)
                                         
                                 runner validitycheck >>= \case
                                         Right (Just Valid) -> case incrementalverifier of

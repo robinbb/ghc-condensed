@@ -11,7 +11,7 @@ import Prelude (fromInteger)
 import Data.Bool ((&&))
 import Data.Function (($))
 import System.IO (IO)
-import Prelude (Num((-)), fromIntegral)
+import Prelude (Num((-)))
 
 import Foreign.Marshal.Alloc (allocaBytes)
 import Foreign.Ptr (plusPtr)
@@ -36,12 +36,12 @@ writeBigLogStr fdref (LogStr len builder) = allocaBytes len $ \buf ->
     toBufIOWith buf len (write fdref) builder
 
 write :: IORef FD -> Buffer -> Int -> IO ()
-write fdref buf len' = loop buf (fromIntegral len')
+write fdref buf len' = loop buf len'
   where
     loop bf len = do
         written <- writeRawBufferPtr2FD fdref bf len
         when (0 <= written && written < len) $
-            loop (bf `plusPtr` fromIntegral written) (len - written)
+            loop (bf `plusPtr` written) (len - written)
 
 ----------------------------------------------------------------
 

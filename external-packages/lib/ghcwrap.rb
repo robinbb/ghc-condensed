@@ -170,7 +170,7 @@ module GhcWrap
         false
       end
 
-      HEALED = %w[66111 38856 93741 04924 53633 40910].freeze
+      HEALED = %w[66111 38856 93741 04924 53633 40910 04214].freeze
       5.times do
         status, err = run(#{real.inspect})
         exit(status.exitstatus || 1) if status.success?
@@ -191,6 +191,21 @@ module GhcWrap
           lines[i] = l
           File.write(f, lines.join)
           healed << "\#{flag} from \#{File.basename(f)}"
+        end
+        # an identity conversion (GHC-04214, an error in this compiler) in a
+        # generated module: alex's template writes `case fromIntegral c of`
+        # for every lexer, an identity when the lexer's alexGetByte yields
+        # an Int, so the call goes from the generated line
+        err.scan(/^(\\S+):(\\d+):\\d+(?:-\\d+)?: error: \\[GHC-04214\\]/).each do |path, line|
+          f = File.expand_path(path, Dir.pwd)
+          next unless generated?(f)
+          lines = File.readlines(f)
+          i = line.to_i - 1
+          l = lines[i]&.sub(/(?<![\\w'.])(?:fromIntegral|realToFrac|toInteger|toRational)\\s+(?=[A-Za-z_(])/, '')
+          next if l.nil? || l == lines[i]
+          lines[i] = l
+          File.write(f, lines.join)
+          healed << "an identity conversion from \#{File.basename(f)}"
         end
         # the wildcard alternative happy writes at the end of the token case,
         # redundant when the grammar's token patterns cover every token: a

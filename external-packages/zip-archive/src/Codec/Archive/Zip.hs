@@ -554,7 +554,7 @@ isEntrySymbolicLink entry = entryCMode entry .&. symbolicLinkMode == symbolicLin
 
 -- | Get the 'eExternalFileAttributes' of an 'Entry' as a 'CMode' a.k.a. 'FileMode'
 entryCMode :: Entry -> CMode
-entryCMode entry = CMode (fromIntegral $ shiftR (eExternalFileAttributes entry) 16)
+entryCMode entry = CMode (shiftR (eExternalFileAttributes entry) 16)
 #endif
 
 -- | Add the specified files to an 'Archive'.  If 'OptRecursive' is specified,
@@ -903,7 +903,7 @@ putArchive archive = do
 fileHeaderSize :: Entry -> Word32
 fileHeaderSize f =
   fromIntegral $ 4 + 2 + 2 + 2 + 2 + 2 + 2 + 4 + 4 + 4 + 2 + 2 + 2 + 2 + 2 + 4 + 4 +
-    fromIntegral (B.length $ encodePath $ normalizePath $ eRelativePath f) +
+    (B.length $ encodePath $ normalizePath $ eRelativePath f) +
     B.length (eExtraField f) + B.length (eFileComment f)
 
 -- Note: computed as Int64 (not Word32) so that putArchive can detect

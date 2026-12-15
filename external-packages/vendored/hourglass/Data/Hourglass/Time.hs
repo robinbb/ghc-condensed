@@ -42,7 +42,7 @@ module Data.Hourglass.Time
 import Prelude (fromInteger)
 
 import Data.Function (const, flip, id, ($))
-import Prelude (Num((-)), fromIntegral)
+import Prelude (Num((-)))
 
 import Data.Data ()
 import Data.Hourglass.Types
@@ -95,11 +95,11 @@ class Timeable t => Time t where
 #if (MIN_VERSION_base(4,5,0))
 instance Timeable CTime where
     timeGetElapsedP c         = ElapsedP (timeGetElapsed c) 0
-    timeGetElapsed  (CTime c) = Elapsed (Seconds $ fromIntegral c)
+    timeGetElapsed  (CTime c) = Elapsed (Seconds $ c)
     timeGetNanoSeconds _ = 0
 instance Time CTime where
     timeFromElapsedP (ElapsedP e _)       = timeFromElapsed e
-    timeFromElapsed (Elapsed (Seconds c)) = CTime (fromIntegral c)
+    timeFromElapsed (Elapsed (Seconds c)) = CTime c
 #endif
 
 instance Timeable Elapsed where

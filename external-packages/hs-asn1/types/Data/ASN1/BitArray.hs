@@ -87,4 +87,4 @@ bitArrayGetData (BitArray _ d) = d
 -- | number of bit to skip at the end (padding)
 toBitArray :: ByteString -> Int -> BitArray
 toBitArray l toSkip =
-    BitArray (fromIntegral (B.length l * 8 - fromIntegral toSkip)) l
+    BitArray (fromIntegral (B.length l * 8 - toSkip)) l

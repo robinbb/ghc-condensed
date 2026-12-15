@@ -768,7 +768,8 @@ JJQC 30-Nov-1997
 matchWrapper ctxt scrs (MG { mg_alts = L _ matches
                            , mg_ext = MatchGroupTc arg_tys rhs_ty origin
                            })
-  = do  { locn   <- getSrcSpanDs
+  = (if isGenerated origin then setGeneratedDs else id) $
+    do  { locn   <- getSrcSpanDs
         ; new_vars    <- case matches of
                            []    -> newSysLocalsDs arg_tys
                            (m:_) ->

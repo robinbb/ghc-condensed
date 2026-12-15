@@ -73,7 +73,7 @@ test name index read write val valBytes len = do
   expectedArrayBytes offset =
        replicate offset fillerByte
     ++ valBytes
-    ++ replicate (fromIntegral $ I# arrLen - len - offset) fillerByte
+    ++ replicate (I# arrLen - len - offset) fillerByte
 
   testAtOffset :: Int -> IO ()
   testAtOffset offset@(I# offset#) = runRW# (\s0 -> let

@@ -398,7 +398,7 @@ main = do
       , benchFE "int16Host"  $ fromIntegral >$< P.int16Host
       , benchFE "int32Host"  $ fromIntegral >$< P.int32Host
       , benchFE "int64Host"  $ fromIntegral >$< P.int64Host
-      , benchFE "intHost"    $ fromIntegral >$< P.intHost
+      , benchFE "intHost"    $ P.intHost
 
       , benchFE "word16Host" $ fromIntegral >$< P.word16Host
       , benchFE "word32Host" $ fromIntegral >$< P.word32Host
@@ -416,7 +416,7 @@ main = do
       , benchBE "int16Dec"    $ fromIntegral >$< P.int16Dec
       , benchBE "int32Dec"    $ fromIntegral >$< P.int32Dec
       , benchBE "int64Dec"    $ fromIntegral >$< P.int64Dec
-      , benchBE "intDec"      $ fromIntegral >$< P.intDec
+      , benchBE "intDec"      $ P.intDec
 
       , benchBE "word8Dec"    $ fromIntegral >$< P.word8Dec
       , benchBE "word16Dec"   $ fromIntegral >$< P.word16Dec
@@ -516,7 +516,7 @@ main = do
         , bgroup "foldr'" $ map (\s -> bench (show $ S.length s) $
             nf (S.foldr' (\x acc -> fromIntegral x + acc) (0 :: Int)) s) foldInputs
         , bgroup "foldr1'" $ map (\s -> bench (show $ S.length s) $
-            nf (S.foldr1' (\x  acc -> fromIntegral x + acc)) s) foldInputs
+            nf (S.foldr1' (\x  acc -> x + acc)) s) foldInputs
         , bgroup "unfoldrN" $ map (\s -> bench (show $ S.length s) $
             nf (S.unfoldrN (S.length s) (\a -> Just (a, a + 1))) 0) foldInputs
         , bgroup "mapAccumL" $ map (\s -> bench (show $ S.length s) $
@@ -536,7 +536,7 @@ main = do
         , bgroup "foldr'" $ map (\s -> bench (show $ L.length s) $
             nf (L.foldr' (\x acc -> fromIntegral x + acc) (0 :: Int)) s) foldInputsLazy
         , bgroup "foldr1'" $ map (\s -> bench (show $ L.length s) $
-            nf (L.foldr1' (\x  acc -> fromIntegral x + acc)) s) foldInputsLazy
+            nf (L.foldr1' (\x  acc -> x + acc)) s) foldInputsLazy
         , bgroup "mapAccumL" $ map (\s -> bench (show $ L.length s) $
             nf (L.mapAccumL (\acc x -> (acc + fromIntegral x, succ x)) (0 :: Int)) s) foldInputsLazy
         , bgroup "mapAccumR" $ map (\s -> bench (show $ L.length s) $

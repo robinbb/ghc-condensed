@@ -142,7 +142,7 @@ getNextIntJpg = go 0 where
       let !remaining = leftBits - n
           !mask = (1 `unsafeShiftL` n) - 1
           !finalV = fromIntegral v `unsafeShiftR` remaining
-      S.put $ BoolState (fromIntegral remaining - 1) v chain
+      S.put $ BoolState (remaining - 1) v chain
       return $ (finalV .&. mask) .|. acc
 
 
@@ -167,7 +167,7 @@ getNextBitsMSBFirst requested = go 0 requested where
     else do
       let !remaining = leftBits - n
           !mask = (1 `unsafeShiftL` remaining) - 1
-      S.put $ BoolState (fromIntegral remaining) (v .&. mask) chain
+      S.put $ BoolState remaining (v .&. mask) chain
       return $ (fromIntegral v `unsafeShiftR` remaining) .|. acc
 
 {-# INLINE getNextBitsLSBFirst #-}
@@ -301,7 +301,7 @@ writeBits' st d c = do
         serialize bitData bitCount currentWord count
             | bitCount + count == 8 = do
                      resetBitCount' st
-                     dumpByte (fromIntegral $ (currentWord `unsafeShiftL` bitCount) .|.
+                     dumpByte ((currentWord `unsafeShiftL` bitCount) .|.
                                                 fromIntegral cleanData)
 
             | bitCount + count < 8 =
@@ -338,7 +338,7 @@ writeBitsGif st d c = do
         serialize bitData bitCount currentWord count
             | bitCount + count == 8 = do
                      resetBitCount' st
-                     dumpByte (fromIntegral $ currentWord  .|.
+                     dumpByte (currentWord  .|.
                                                 (fromIntegral cleanData `unsafeShiftL` count))
 
             | bitCount + count < 8 =

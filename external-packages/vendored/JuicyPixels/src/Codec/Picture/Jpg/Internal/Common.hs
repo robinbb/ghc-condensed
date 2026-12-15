@@ -98,13 +98,13 @@ decodeRestartInterval = return (-1) {-  do
 decodeInt :: Int -> BoolReader s Int32
 decodeInt ssss = do
     signBit <- getNextBitJpg
-    let dataRange = 1 `unsafeShiftL` fromIntegral (ssss - 1)
+    let dataRange = 1 `unsafeShiftL` (ssss - 1)
         leftBitCount = ssss - 1
     -- First following bits store the sign of the coefficient, and counted in
     -- SSSS, so the bit count for the int, is ssss - 1
     if signBit
-       then (\w -> dataRange + fromIntegral w) <$> unpackInt leftBitCount
-       else (\w -> 1 - dataRange * 2 + fromIntegral w) <$> unpackInt leftBitCount
+       then (\w -> dataRange + w) <$> unpackInt leftBitCount
+       else (\w -> 1 - dataRange * 2 + w) <$> unpackInt leftBitCount
 
 decodeRrrrSsss :: HuffmanPackedTree -> BoolReader s (Int, Int)
 decodeRrrrSsss tree = do

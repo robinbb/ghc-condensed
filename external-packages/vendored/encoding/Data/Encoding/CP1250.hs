@@ -526,7 +526,6 @@ import Data.Map.Static
 import Control.Throws
 import Prelude hiding (lookup)
 
-
 data CP1250 = CP1250
   deriving (Show,Eq)
 
@@ -540,7 +539,7 @@ instance Encoding CP1250 where
     w <- fetchWord8
     return ()
     case decoding_array_CP1250!w of
-      Nothing -> throwException $ IllegalCharacter $ fromIntegral w
+      Nothing -> throwException $ IllegalCharacter $ w
       Just c -> return c
   encodeChar _ c = mapEncode c encoding_map_CP1250
   encodeable _ c = mapMember c encoding_map_CP1250

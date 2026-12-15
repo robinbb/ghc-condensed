@@ -13,7 +13,7 @@ import Data.List (map, take)
 import Data.Bool (Bool, otherwise)
 import Data.Ord (Ord(max, (>)))
 import Data.Int (Int)
-import Prelude (Double, Fractional((/)), Integer, Integral(toInteger),
+import Prelude (Double, Fractional((/)), Integer,
                 Num(fromInteger, (*), (+), (-)), RealFloat(encodeFloat))
 import Data.Complex -- 1.3
 import PortablePixmap
@@ -177,7 +177,7 @@ and points on a complex plain.
               (y + (((coerce t) * (y' - y)) / (fromInteger screenY))))
 
       coerce::Integer -> Double
-      coerce  s   = encodeFloat (toInteger s) 0
+      coerce  s   = encodeFloat s 0
 \end{code}
 
 The complex plain is initialised, and the mandelbrot set is calculated.

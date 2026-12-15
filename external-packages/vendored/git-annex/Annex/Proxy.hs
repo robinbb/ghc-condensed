@@ -327,7 +327,7 @@ proxySpecialRemote protoversion r ihdl ohdl owaitv oclosedv mexportdb = go
                 -- overwritten. When there is an offset, wait for
                 -- the file to get that large. Note that this is not used
                 -- when the size is 0.
-                waitforfile = tryNonAsync (fromIntegral <$> getFileSize f) >>= \case
+                waitforfile = tryNonAsync (getFileSize f) >>= \case
                         Right sz | sz > 0 && sz >= offset -> return ()
                         _ -> ifM (isEmptyMVar cancelv <&&> isEmptyMVar donev)
                                 ( do
@@ -362,7 +362,7 @@ proxySpecialRemote protoversion r ihdl ohdl owaitv oclosedv mexportdb = go
 #endif
 
         senddata (Offset offset) f = do
-                size <- fromIntegral <$> getFileSize f
+                size <- getFileSize f
                 sendlen offset size
                 F.withBinaryFile f ReadMode $ \h -> do
                         hSeek h AbsoluteSeek offset

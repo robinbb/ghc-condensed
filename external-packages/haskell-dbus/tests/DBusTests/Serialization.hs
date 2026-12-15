@@ -114,7 +114,7 @@ gen_UnixFd :: Gen Fd
 gen_UnixFd = do
     let maxWord32 = toInteger (maxBound :: Word32)
     let maxCInt = toInteger (maxBound :: CInt)
-    x <- choose (0, toInteger (min maxWord32 maxCInt))
+    x <- choose (0, (min maxWord32 maxCInt))
     return (fromInteger x)
 
 gen_Variant :: Gen Variant

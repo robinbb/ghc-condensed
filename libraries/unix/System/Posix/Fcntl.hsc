@@ -83,7 +83,7 @@ data Advice
 fileAdvise :: Fd -> FileOffset -> FileOffset -> Advice -> IO ()
 #if HAVE_POSIX_FADVISE
 fileAdvise fd off len adv = do
-  throwErrnoIfMinus1_ "fileAdvise" (c_posix_fadvise (fromIntegral fd) (fromIntegral off) (fromIntegral len) (packAdvice adv))
+  throwErrnoIfMinus1_ "fileAdvise" (c_posix_fadvise (fromIntegral fd) off len (packAdvice adv))
 
 foreign import capi safe "fcntl.h posix_fadvise"
   c_posix_fadvise :: CInt -> COff -> COff -> CInt -> IO CInt
@@ -110,7 +110,7 @@ fileAdvise _ _ _ _ = return ()
 fileAllocate :: Fd -> FileOffset -> FileOffset -> IO ()
 #if HAVE_POSIX_FALLOCATE
 fileAllocate fd off len = do
-  ret <- c_posix_fallocate (fromIntegral fd) (fromIntegral off) (fromIntegral len)
+  ret <- c_posix_fallocate (fromIntegral fd) off len
   if ret == 0
     then pure ()
     else ioError (errnoToIOError "fileAllocate" (Errno ret) Nothing Nothing)

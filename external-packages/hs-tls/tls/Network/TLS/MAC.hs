@@ -14,7 +14,7 @@ import Prelude (fromInteger)
 import Data.Function (($))
 import Data.Int (Int)
 import Text.Show (Show(show))
-import Prelude (Integral(div, mod), Num((+), (-)), error, fromIntegral)
+import Prelude (Integral(div, mod), Num((+), (-)), error)
 
 import Data.ByteArray (ByteArray, ByteArrayAccess)
 import qualified Data.ByteArray as BA
@@ -51,8 +51,8 @@ hmac alg secret msg = f $ BA.append opad (f $ BA.append ipad $ BA.convert msg)
 
     k' = BA.append kt pad
       where
-        kt = if BA.length secret > fromIntegral bl then f secret else secret
-        pad = BA.replicate (fromIntegral bl - BA.length kt) 0
+        kt = if BA.length secret > bl then f secret else secret
+        pad = BA.replicate (bl - BA.length kt) 0
 
 hmacIter
     :: HMAC -> Secret -> ByteString -> ByteString -> Int -> [Secret]
@@ -61,7 +61,7 @@ hmacIter f secret seed aprev len =
      in let out = f secret (BA.concat [an, BA.convert seed])
          in let digestsize = BA.length out
              in if digestsize >= len
-                    then [BA.take (fromIntegral len) out]
+                    then [BA.take len out]
                     else out : hmacIter f secret seed (BA.convert an) (len - digestsize)
 
 type PRF = Secret -> ByteString -> Int -> Secret

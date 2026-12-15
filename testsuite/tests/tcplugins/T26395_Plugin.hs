@@ -152,7 +152,7 @@ linearExprTy_maybe ty
            -> Just $
                 if n == 0
                 then mempty
-                else mapLinearExpr (fromIntegral n *) e
+                else mapLinearExpr (n *) e
            | otherwise
            -> Nothing
        | otherwise

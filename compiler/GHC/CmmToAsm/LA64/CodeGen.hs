@@ -1432,7 +1432,7 @@ getAmode :: Platform
 
 -- LD/ST: Immediate can be represented with 12bits
 getAmode platform w (CmmRegOff reg off)
-  | w <= W64, fitsInNbits 12 (fromIntegral off)
+  | w <= W64, fitsInNbits 12 off
   = return $ Amode (AddrRegImm reg' off') nilOL
     where reg' = getRegisterReg platform reg
           off' = ImmInt off

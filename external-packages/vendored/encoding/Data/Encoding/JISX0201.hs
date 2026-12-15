@@ -329,7 +329,6 @@ import Data.Map.Static
 import Control.Throws
 import Prelude hiding (lookup)
 
-
 data JISX0201 = JISX0201
   deriving (Show,Eq)
 
@@ -341,9 +340,9 @@ encoding_map_JISX0201 = LeafMap1 (StaticMap (StaticArray (1) (158) "\62\32\0\0\9
 instance Encoding JISX0201 where
   decodeChar _ = do
     w <- fetchWord8
-    (if w<32||w>223 then throwException $ IllegalCharacter $ fromIntegral w else return ())
+    (if w<32||w>223 then throwException $ IllegalCharacter $ w else return ())
     case decoding_array_JISX0201!w of
-      Nothing -> throwException $ IllegalCharacter $ fromIntegral w
+      Nothing -> throwException $ IllegalCharacter $ w
       Just c -> return c
   encodeChar _ c = mapEncode c encoding_map_JISX0201
   encodeable _ c = mapMember c encoding_map_JISX0201

@@ -876,7 +876,6 @@ data WarningFlag =
    | Opt_WarnDeprecatedFlags
    | Opt_WarnOrphans
    | Opt_WarnAutoOrphans
-   | Opt_WarnIdentities
    | Opt_WarnDodgyForeignImports
    | Opt_WarnUnsafe
    | Opt_WarnSafe
@@ -958,7 +957,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnDodgyForeignImports                     -> "dodgy-foreign-imports" :| []
   Opt_WarnRedundantConstraints                    -> "redundant-constraints" :| []
   Opt_WarnInlineRuleShadowing                     -> "inline-rule-shadowing" :| []
-  Opt_WarnIdentities                              -> "identities" :| []
   Opt_WarnMissingImportList                       -> "missing-import-lists" :| []
   Opt_WarnMissingExportList                       -> "missing-export-lists" :| []
   Opt_WarnMissingLocalSignatures                  -> "missing-local-signatures" :| []

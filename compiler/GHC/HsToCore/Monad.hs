@@ -39,6 +39,7 @@ module GHC.HsToCore.Monad (
 
         -- Tracking evidence variable coherence
         addUnspecables, getUnspecables, zapUnspecables,
+        setGeneratedDs, getGeneratedDs,
 
         -- Get COMPLETE sets of a TyCon
         dsGetCompleteMatches,
@@ -584,6 +585,7 @@ mkDsEnvs unit_env mod rdr_env type_env fam_inst_env tcm_plugins ptc msg_var
                            , dsl_loc         = real_span
                            , dsl_nablas      = Ldi initNablas
                            , dsl_unspecables = Just emptyVarSet
+                           , dsl_generated   = False
                            }
     in (gbl_env, lcl_env)
 
@@ -671,6 +673,14 @@ zapUnspecables = updLclEnv (\env -> env{ dsl_unspecables = Nothing })
 
 getUnspecables :: DsM (Maybe VarSet)
 getUnspecables = dsl_unspecables <$> getLclEnv
+
+-- | Mark the code being desugared as the compiler's own (a generated
+-- match group): the identity-conversion error is not reported in it.
+setGeneratedDs :: DsM a -> DsM a
+setGeneratedDs = updLclEnv (\env -> env { dsl_generated = True })
+
+getGeneratedDs :: DsM Bool
+getGeneratedDs = dsl_generated <$> getLclEnv
 
 getSrcSpanDs :: DsM SrcSpan
 getSrcSpanDs = do { env <- getLclEnv

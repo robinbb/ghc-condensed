@@ -285,7 +285,7 @@ decodeCertificate :: Get Handshake
 decodeCertificate = do
     certsRaw <-
         CertificateChainRaw
-            <$> (getWord24 >>= \len -> getList (fromIntegral len) getCertRaw)
+            <$> (getWord24 >>= \len -> getList len getCertRaw)
     case decodeCertificateChain certsRaw of
         Left (i, s) -> fail ("error certificate parsing " ++ show i ++ ":" ++ s)
         Right cc -> return $ Certificate $ CertificateChain_ cc

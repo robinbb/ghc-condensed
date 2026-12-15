@@ -185,9 +185,9 @@ prop_fail =
                   error ("fail position incorrect, expected " ++
                          show (findFailPosition max_len_input actions) ++
                          " but got " ++ show off)
-              | inp /= L.drop (fromIntegral off) lbs ->
+              | inp /= L.drop off lbs ->
                   error $ "remaining output incorrect, was: " ++ show inp ++
-                    ", should hav been: " ++ show (L.drop (fromIntegral off) lbs)
+                    ", should hav been: " ++ show (L.drop off lbs)
               | otherwise -> property True
         Right (_inp, _off, _value) -> label "test case without 'fail'" $ property True
 

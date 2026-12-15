@@ -114,7 +114,7 @@ optBool _ _ _ = Nothing
  -}
 optInt :: Op -> Integer -> Integer -> Maybe JVal
 optInt ZRightShiftOp n m = Just $
-  JInt (toInteger $ (n .&. 0xffffffff) `shiftR` fromInteger (m .&. 0x1f))
+  JInt ((n .&. 0xffffffff) `shiftR` fromInteger (m .&. 0x1f))
 optInt BOrOp n m = Just (truncOp (.|.) n m)
 optInt BAndOp n m = Just (truncOp (.&.) n m)
 optInt BXorOp n m = Just (truncOp (.^.) n m)

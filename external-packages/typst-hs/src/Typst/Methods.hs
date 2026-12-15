@@ -758,7 +758,7 @@ getMethod updateVal val fld = do
         "year" -> pure $ makeFunction $
           pure $ case toGregorian <$> mbdate of
                    Nothing -> VNone
-                   Just (y,_,_) -> VInteger (fromIntegral y)
+                   Just (y,_,_) -> VInteger y
         "month" -> pure $ makeFunction $
           pure $ case toGregorian <$> mbdate of
                    Nothing -> VNone

@@ -28,7 +28,7 @@ import Data.Int (Int)
 import Data.String (String)
 import Text.Show (Show(show))
 import Prelude (Integral(quotRem), Num((*), (+), (-)), error,
-                errorWithoutStackTrace, fromIntegral)
+                errorWithoutStackTrace)
 
 import GHC.Generics
 import Data.Ix
@@ -76,7 +76,6 @@ genumFromTo = genumFromTo' @StandardEnum
 -- See also 'gtoEnum'.
 genumFromThenTo :: (Generic a, GEnum StandardEnum (Rep a)) => a -> a -> a -> [a]
 genumFromThenTo = genumFromThenTo' @StandardEnum
-
 
 -- | Generic 'toEnum' generated with the 'FiniteEnum' option.
 --
@@ -383,7 +382,7 @@ instance (GEnum StandardEnum f, GEnum StandardEnum g) => GIx (f :+: g) where
       toE = gToEnum @StandardEnum
       i_x = gFromEnum @StandardEnum x
       i_y = gFromEnum @StandardEnum y
-  gUnsafeIndex (m, _) i = fromIntegral (i_i - i_m)
+  gUnsafeIndex (m, _) i = (i_i - i_m)
     where
       i_m = gFromEnum @StandardEnum m
       i_i = gFromEnum @StandardEnum i

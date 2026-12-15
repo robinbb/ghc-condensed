@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**45 warning flags deleted.**
+**46 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -773,6 +773,25 @@ flag it gives:
   standalone declarations by text, then the Typeable import they alone used
   (an item, a declaration, or a whole import of Data.Typeable or Data.Data
   no name of which the module uses).
+
+`-Widentities`
+
+- Deleted: 2026-12-14.
+- Now: Error, no flag. A call of `fromIntegral`, `realToFrac`, `toInteger`
+  or `toRational` at a type `T -> T` stops the module; the left-hand side of
+  a RULE and the call of a SPECIALISE pragma are exempt.
+- Codes: `DsIdentitiesFound`: GHC-04214, an error ("converts a type to
+  itself: omit it").
+- Groups: none (it was off by default and outside `-Wall`).
+- Files: compiler 19, libraries 34, utils 3, docs 1, testsuite 16, nofib 3,
+  CLAUDE.md; corpus 200 (153 modules of 55 packages, 45 cabal files,
+  strip.rb and ghcwrap.rb) and the manifest.
+- Lines: +242 −212, net +30.
+- Notes: The exemption reads the `Nothing` that `zapUnspecables` leaves in
+  `dsl_unspecables` on a RULE left-hand side and a SPECIALISE call, where
+  the two `unsetWOptM` of the flag were; a `dsl_generated` bit exempts
+  derived code. Platform-dependent identities (ghc-internal's FD.hs) are the
+  x86_64 ones.
 
 ## Changed defaults
 

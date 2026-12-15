@@ -353,7 +353,7 @@ instance Outputable ProtoBCO where
         $$ nest 3 (pprStgRhsShort shortStgPprOpts origin)
         $$ nest 3 (text "constructor: "  <+> ppr con)
         $$ nest 3 (text "sorted args: "  <+> ppr args)
-        $$ nest 3 (text "non-ptrs (packed) size: " <+> int (fromIntegral nonPtrsSize) <+> text "words")
+        $$ nest 3 (text "non-ptrs (packed) size: " <+> int nonPtrsSize <+> text "words")
    ppr (ProtoBCO { protoBCOName       = name
                  , protoBCOInstrs     = instrs
                  , protoBCOBitmap     = bitmap

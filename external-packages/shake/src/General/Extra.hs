@@ -30,7 +30,6 @@ import Prelude (fromInteger)
 import Data.Either (Either(Right), either)
 import Data.Bool (Bool(False, True), not, otherwise, (||))
 import Data.Function (const, ($), (.))
-import Data.Functor ((<$>))
 import Control.Applicative (Applicative(pure))
 import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord(compare, max, (<), (>=)), Ordering(GT))
@@ -38,7 +37,7 @@ import Data.Int (Int)
 import Data.String (String)
 import Text.Read (reads)
 import Text.Show (Show(show))
-import Prelude (Num((-)), RealFrac(round), error, fromIntegral, undefined,
+import Prelude (Num((-)), RealFrac(round), error, undefined,
                 ($!))
 
 import Control.Exception.Extra
@@ -69,7 +68,6 @@ import GHC.Conc(getNumProcessors)
 import GHC.Stack
 import qualified Data.List.NonEmpty as NE
 
-
 ---------------------------------------------------------------------
 -- Prelude
 
@@ -94,7 +92,6 @@ headErr = (maybe (error "head: empty list") NE.head . NE.nonEmpty)
 tailErr :: [a] -> [a]
 tailErr = (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)
 
-
 ---------------------------------------------------------------------
 -- Data.List
 
@@ -112,7 +109,6 @@ wrapBracket xs | any isSpace xs = "(" ++ xs ++ ")"
 -- | Alias for @wrapBracket . show@.
 showBracket :: Show a => a -> String
 showBracket = wrapBracket . show
-
 
 -- | Version of '!!' which is fast and returns 'Nothing' if the index is not present.
 fastAt :: [a] -> (Int -> Maybe a)
@@ -136,7 +132,6 @@ zipWithExact f = g
 zipExact :: Partial => [a] -> [b] -> [(a,b)]
 zipExact = zipWithExact (,)
 
-
 ---------------------------------------------------------------------
 -- System.Info
 
@@ -147,7 +142,7 @@ getProcessorCount = let res = unsafePerformIO act in pure res
     where
         act =
             if rtsSupportsBoundThreads then
-                fromIntegral <$> getNumProcessors
+                getNumProcessors
             else do
                 env <- lookupEnv "NUMBER_OF_PROCESSORS"
                 case env of
@@ -155,7 +150,6 @@ getProcessorCount = let res = unsafePerformIO act in pure res
                     _ -> do
                         src <- readFile' "/proc/cpuinfo" `catchIO` \_ -> pure ""
                         pure $! max 1 $ length [() | x <- lines src, "processor" `isPrefixOf` x]
-
 
 -- Can you find a GCC executable? return a Bool, and optionally something to add to $PATH to run it
 findGcc :: IO (Bool, Maybe FilePath)
@@ -172,8 +166,6 @@ findGcc = do
                 _ -> pure (False, Nothing)
         _ -> pure (isJust v, Nothing)
 
-
-
 ---------------------------------------------------------------------
 -- System.Random
 
@@ -182,7 +174,6 @@ randomElem xs = do
     when (null xs) $ fail "General.Extra.randomElem called with empty list, can't pick a random element"
     i <- randomRIO (0, length xs - 1)
     pure $ xs !! i
-
 
 ---------------------------------------------------------------------
 -- System.IO
@@ -195,13 +186,11 @@ usingLineBuffering cleanup = do
         void $ register cleanup $ hSetBuffering stdout out >> hSetBuffering stderr err
         hSetBuffering stdout LineBuffering >> hSetBuffering stderr LineBuffering
 
-
 ---------------------------------------------------------------------
 -- System.Time
 
 showDurationSecs :: Seconds -> String
 showDurationSecs = replace ".00s" "s" . showDuration . intToDouble . round
-
 
 ---------------------------------------------------------------------
 -- Control.Monad
@@ -218,7 +207,6 @@ forNothingM (x:xs) f = do
         Nothing -> pure Nothing
         Just v -> liftM (v:) `liftM` forNothingM xs f
 
-
 ---------------------------------------------------------------------
 -- Control.Concurrent
 
@@ -228,7 +216,6 @@ usingNumCapabilities cleanup new = when rtsSupportsBoundThreads $ do
     when (old /= new) $ do
         void $ register cleanup $ setNumCapabilities old
         setNumCapabilities new
-
 
 ---------------------------------------------------------------------
 -- Control.Exception
@@ -270,7 +257,6 @@ removeFile_ x =
             setPermissions x perms{readable = True, searchable = True, writable = True}
             removeFile x
 
-
 -- | Like @createDirectoryIfMissing True@ but faster, as it avoids
 --   any work in the common case the directory already exists.
 createDirectoryRecursive :: FilePath -> IO ()
@@ -278,13 +264,11 @@ createDirectoryRecursive dir = do
     x <- tryIO $ doesDirectoryExist dir
     when (x /= Right True) $ createDirectoryIfMissing True dir
 
-
 ---------------------------------------------------------------------
 -- Data.Either
 
 whenLeft :: Applicative m => Either a b -> (a -> m ()) -> m ()
 whenLeft x f = either f (const $ pure ()) x
-
 
 ---------------------------------------------------------------------
 -- Data.CallStack
@@ -297,7 +281,6 @@ callStackTop = withFrozenCallStack $ headDef "unknown location" callStackFull
 callStackFull :: Partial => [String]
 callStackFromException :: SomeException -> ([String], SomeException)
 
-
 -- | Invert 'prettyCallStack', which GHC pre-applies in certain cases
 parseCallStack = reverse . map trimStart . drop1 . lines
 
@@ -307,7 +290,6 @@ callStackFull = parseCallStack $ prettyCallStack $ popCallStack callStack
 callStackFromException e | Just (ErrorCallWithLocation msg loc) <- fromException e = (parseCallStack loc, toException $ ErrorCall msg)
 #endif
 callStackFromException e = ([], e)
-
 
 ---------------------------------------------------------------------
 -- Data.Version
@@ -319,7 +301,6 @@ newtype Ver = Ver Int
 
 makeVer :: String -> Ver
 makeVer = Ver . hash
-
 
 ---------------------------------------------------------------------
 -- Data.Typeable

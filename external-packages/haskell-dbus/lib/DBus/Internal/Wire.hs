@@ -444,7 +444,7 @@ marshalVector t x = do
 marshalStrictBytes :: ByteString -> Marshal ()
 marshalStrictBytes bytes = do
     let arrayLen = Lazy.length (Lazy.fromStrict bytes)
-    when (fromIntegral arrayLen > arrayMaximumLength) (throwError ("Marshaled array size (" ++ show arrayLen ++ " bytes) exceeds maximum limit of (" ++ show arrayMaximumLength ++ " bytes)."))
+    when (arrayLen > arrayMaximumLength) (throwError ("Marshaled array size (" ++ show arrayLen ++ " bytes) exceeds maximum limit of (" ++ show arrayMaximumLength ++ " bytes)."))
     marshalWord32 (fromIntegral arrayLen)
     appendS bytes
 

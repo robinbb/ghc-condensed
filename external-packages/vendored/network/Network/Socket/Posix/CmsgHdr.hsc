@@ -75,7 +75,7 @@ withCmsgs cmsgs0 action
 
 toCmsgHdr :: Cmsg -> Ptr CmsgHdr -> IO ()
 toCmsgHdr (Cmsg (CmsgId lvl typ) (PS fptr off len)) ctrlPtr = do
-    poke ctrlPtr $ CmsgHdr (fromIntegral $ c_cmsg_len (fromIntegral len)) lvl typ
+    poke ctrlPtr $ CmsgHdr (c_cmsg_len (fromIntegral len)) lvl typ
     withForeignPtr fptr $ \src0 -> do
         let src = src0 `plusPtr` off
         dst <- c_cmsg_data ctrlPtr
@@ -98,7 +98,7 @@ fromCmsgHdr ptr = do
     CmsgHdr len lvl typ <- peek ptr
     src <- c_cmsg_data ptr
     let siz = fromIntegral len - (src `minusPtr` ptr)
-    Cmsg (CmsgId lvl typ) <$> create (fromIntegral siz) (\dst -> copyBytes dst src siz)
+    Cmsg (CmsgId lvl typ) <$> create siz (\dst -> copyBytes dst src siz)
 
 foreign import ccall unsafe "cmsg_firsthdr"
   c_cmsg_firsthdr :: Ptr (MsgHdr sa) -> IO (Ptr CmsgHdr)

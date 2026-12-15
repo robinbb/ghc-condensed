@@ -122,7 +122,7 @@ cMacStar' k s = go (lcmac (B.replicate bSize 0)) s
        bSize = fromIntegral $ blockSizeBytes `for` k
        lcmac = cMacWithSubK' k (cMacSubk k)
        go s [] = s
-       go s [x] | (B.length x) >= bSize = lcmac $ zwp' x $ fst $ B.unfoldrN (B.length x) (xorend bSize) (fromIntegral $ B.length x,B.unpack s)
+       go s [x] | (B.length x) >= bSize = lcmac $ zwp' x $ fst $ B.unfoldrN (B.length x) (xorend bSize) (B.length x,B.unpack s)
                 | otherwise = lcmac $ zwp' (dblB s) (fst $ B.unfoldrN bSize cMacPad (B.unpack x,True,bSize))
        go s (x:xs) = go (zwp' (dblB s) (lcmac x)) xs 
 

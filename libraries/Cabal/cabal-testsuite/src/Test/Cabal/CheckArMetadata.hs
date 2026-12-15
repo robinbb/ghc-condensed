@@ -82,7 +82,7 @@ checkMetadata lbi dir = withBinaryFile path ReadMode $ \ h ->
                     [(n, s)] | all isSpace s -> return n
                     _ -> checkError (atOffset "Bad file size in header")
 
-                let nextHeader = offset + toInteger headerSize +
+                let nextHeader = offset + headerSize +
                         -- Odd objects are padded with an extra '\x0a'
                         if odd objSize then objSize + 1 else objSize
                 hSeek h AbsoluteSeek nextHeader

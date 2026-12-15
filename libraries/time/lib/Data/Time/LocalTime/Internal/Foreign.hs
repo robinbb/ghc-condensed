@@ -75,7 +75,7 @@ getTimeZoneCTime ctime =
 toCTime :: Int64 -> IO CTime
 toCTime t =
     let
-        ct = CTime (fromIntegral t)
+        ct = CTime t
         t' = case ct of CTime tt -> fromIntegral tt
     in
         if t' == t

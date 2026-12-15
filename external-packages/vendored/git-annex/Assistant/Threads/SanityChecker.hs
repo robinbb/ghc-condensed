@@ -245,7 +245,7 @@ checkLogSize n = do
                         df <- liftIO $ getDiskFree $ fromOsPath $ takeDirectory f
                         case df of
                                 Just free
-                                        | free < fromIntegral totalsize ->
+                                        | free < totalsize ->
                                                 checkLogSize (n + 1)
                                 _ -> noop
   where

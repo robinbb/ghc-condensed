@@ -210,7 +210,7 @@ getClosureDataFromHeapRepPrim getConDesc decodeCCS itbl heapRep pts = do
         rawHeapWords = [W# (indexWordArray# heapRep i) | I# i <- [0.. end] ]
             where
             nelems = I# (sizeofByteArray# heapRep) `div` wORD_SIZE
-            end = fromIntegral nelems - 1
+            end = nelems - 1
 
         -- Just the payload of rawHeapWords (no header).
         payloadWords :: [Word]

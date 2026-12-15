@@ -80,7 +80,7 @@ sendfileI out_fd in_fd poff bytes = do
               if errno == eAGAIN
                 then return (True, 0)
                 else throwErrno "Network.Socket.SendFile.Linux.sendfileI"
-      else return (False, fromIntegral sbytes)
+      else return (False, sbytes)
 
 safeMinus :: (Ord a, Num a, Show a) => a -> a -> a
 safeMinus x y
@@ -90,7 +90,7 @@ safeMinus x y
 
 -- max num of bytes in one send
 maxBytes :: Int64
-maxBytes = fromIntegral (maxBound :: (#type ssize_t))
+maxBytes = (maxBound :: (#type ssize_t))
 
 -- sendfile64 gives LFS support
 foreign import ccall unsafe "sendfile64" c_sendfile

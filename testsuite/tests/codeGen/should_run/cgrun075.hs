@@ -64,7 +64,7 @@ instance SlowPdep Word32 where
   slowPdep s m = fromIntegral (slowPdep64 (fromIntegral s) (fromIntegral m))
 
 instance SlowPdep Word64 where
-  slowPdep s m = fromIntegral (slowPdep64 (fromIntegral s) (fromIntegral m))
+  slowPdep s m = (slowPdep64 s m)
 
 slowPdep64 :: Word64 -> Word64 -> Word64
 slowPdep64 = slowPdep64' 0

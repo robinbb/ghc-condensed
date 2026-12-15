@@ -54,7 +54,7 @@ common extensions
 
 common ghc-options
   ghc-options:
-    -Wall -Wcompat -Widentities -Wpartial-fields -Wredundant-constraints
+    -Wall -Wcompat -Wpartial-fields -Wredundant-constraints
     -fhide-source-paths -fdicts-strict
     -Wno-unticked-promoted-constructors
     -Wunused-packages

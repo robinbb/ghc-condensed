@@ -525,7 +525,6 @@ import Data.Map.Static
 import Control.Throws
 import Prelude hiding (lookup)
 
-
 data ISO885913 = ISO885913
   deriving (Show,Eq)
 
@@ -539,7 +538,7 @@ instance Encoding ISO885913 where
     w <- fetchWord8
     return ()
     case decoding_array_ISO885913!w of
-      Nothing -> throwException $ IllegalCharacter $ fromIntegral w
+      Nothing -> throwException $ IllegalCharacter $ w
       Just c -> return c
   encodeChar _ c = mapEncode c encoding_map_ISO885913
   encodeable _ c = mapMember c encoding_map_ISO885913

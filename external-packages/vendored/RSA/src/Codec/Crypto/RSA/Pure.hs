@@ -364,7 +364,7 @@ rsaes_oaep_decrypt hash mgf k l c =
      em <- i2osp m_ip keySize                                      -- Step 2c
      let lHash = hash l                                            -- Step 3a
      let (y, seed_db) = BS.splitAt 1 em                            -- Step 3b
-         (maskedSeed, maskedDB) = BS.splitAt (fromIntegral hashLength) seed_db
+         (maskedSeed, maskedDB) = BS.splitAt hashLength seed_db
      seedMask <- mgf maskedDB hashLength                           -- Step 3c
      let seed     = maskedSeed `xorBS` seedMask                    -- Step 3d
      dbMask <- mgf seed (fromIntegral keySize - hashLength - 1)    -- Step 3e
@@ -408,7 +408,7 @@ rsaes_pkcs1_v1_5_encrypt g k m =
      let em = BS.concat [BS.singleton 0, BS.singleton 2, ps, BS.singleton 0, m]
      let m' = os2ip em
      c_i <- rsa_ep (public_n k) (public_e k) m'
-     res <- i2osp c_i (fromIntegral (public_size k))
+     res <- i2osp c_i (public_size k)
      return (res, g')
 
 -- |Implements RSAES-PKCS1-v1.5-Decrypt, for completeness and possible backward

@@ -76,7 +76,7 @@ systemGetElapsedP = allocaBytesAligned sofTimespec 8 $ \ptr -> do
   sofCLong = sizeOf (0 :: CLong)
   toElapsedP :: CTime -> CLong -> ElapsedP
   toElapsedP (CTime sec) nsec =
-    ElapsedP (Elapsed $ Seconds (fromIntegral sec)) (fromIntegral nsec)
+    ElapsedP (Elapsed $ Seconds sec) (fromIntegral nsec)
 
 -- | Return the current number of non-leap seconds elapsed since the Unix epoch.
 systemGetElapsed :: IO Elapsed
@@ -86,7 +86,7 @@ systemGetElapsed = allocaBytesAligned sofTimespec 8 $ \ptr -> do
  where
   sofTimespec = sizeOf (0 :: CTime) + sizeOf (0 :: CLong)
   toElapsed :: CTime -> Elapsed
-  toElapsed (CTime sec) = Elapsed $ Seconds (fromIntegral sec)
+  toElapsed (CTime sec) = Elapsed $ Seconds sec
 
 foreign import ccall unsafe "hourglass_clock_calendar"
   c_clock_get :: Ptr CLong -> IO ()

@@ -31,7 +31,7 @@ getCPUTime = allocaBytes (#const sizeof(struct tms)) $ \ p_tms -> do
     u_ticks  <- (#peek struct tms,tms_utime) p_tms :: IO CClock
     s_ticks  <- (#peek struct tms,tms_stime) p_tms :: IO CClock
     return (( (cClockToInteger u_ticks + cClockToInteger s_ticks) * 1_000_000_000_000)
-                        `div` fromIntegral clockTicks)
+                        `div` clockTicks)
 
 type CTms = ()
 foreign import ccall unsafe times :: Ptr CTms -> IO CClock

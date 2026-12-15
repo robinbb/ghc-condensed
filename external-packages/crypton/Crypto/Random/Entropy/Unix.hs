@@ -18,7 +18,6 @@ import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return, (>>), (>>=)))
 import Data.Int (Int)
 import Data.String (String)
-import Prelude (fromIntegral)
 
 import qualified Control.Exception as E
 import Crypto.Random.Entropy.Source
@@ -78,10 +77,10 @@ closeDev h = hClose h `E.catchIOError` \_ -> return ()
 
 gatherDevEntropy :: H -> Ptr Word8 -> Int -> IO Int
 gatherDevEntropy h ptr sz =
-    (fromIntegral `fmap` hGetBufSome h ptr (fromIntegral sz))
+    (hGetBufSome h ptr sz)
         `E.catchIOError` \_ -> return 0
 
 gatherDevEntropyNonBlock :: H -> Ptr Word8 -> Int -> IO Int
 gatherDevEntropyNonBlock h ptr sz =
-    (fromIntegral `fmap` hGetBufNonBlocking h ptr (fromIntegral sz))
+    (hGetBufNonBlocking h ptr sz)
         `E.catchIOError` \_ -> return 0

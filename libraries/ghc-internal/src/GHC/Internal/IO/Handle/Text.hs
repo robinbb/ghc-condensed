@@ -1004,7 +1004,7 @@ bufReadEmpty h_@Handle__{..}
         -- bytes_read includes so_far (content that was in the buffer)
         -- but that is already accounted for in the old offset, so don't
         -- count it twice.
-        let buf1 = bufferAddOffset (fromIntegral $ bytes_read - so_far) buf
+        let buf1 = bufferAddOffset (bytes_read - so_far) buf
         writeIORef haByteBuffer buf1
         debugIO ("bufReadEmpty1.1: " ++ summaryBuffer buf1 ++ " read:" ++ show bytes_read)
         return bytes_read

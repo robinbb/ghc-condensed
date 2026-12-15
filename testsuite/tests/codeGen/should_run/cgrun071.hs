@@ -51,9 +51,9 @@ slowPopcnt x = count' (bitSize x) x 0
                       (acc + if x .&. 1 == 1 then 1 else 0)
 
 test_popCnt = test popcnt slowPopcnt
-test_popCnt8 = test popcnt8 (slowPopcnt . fromIntegral . (mask 8 .&.))
-test_popCnt16 = test popcnt16 (slowPopcnt . fromIntegral . (mask 16 .&.))
-test_popCnt32 = test popcnt32 (slowPopcnt . fromIntegral . (mask 32 .&.))
+test_popCnt8 = test popcnt8 (slowPopcnt . (mask 8 .&.))
+test_popCnt16 = test popcnt16 (slowPopcnt . (mask 16 .&.))
+test_popCnt32 = test popcnt32 (slowPopcnt . (mask 32 .&.))
 test_popCnt64 = test popcnt64 (slowPopcnt . fromIntegral . (mask 64 .&.))
 
 mask n = (2 ^ n) - 1

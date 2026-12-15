@@ -193,7 +193,7 @@ partUtf8UnsafeAppend c@(PartialUtf8CodePoint word) bs =
     lenbs = B.length bs
     tryPush i w =
       if i < lenbs
-      then w + (fromIntegral (B.index bs i) `shiftL` fromIntegral (16 - 8 * (lenc + i)))
+      then w + (fromIntegral (B.index bs i) `shiftL` (16 - 8 * (lenc + i)))
       else w
 
 -- | Fold a 'PartialUtf8CodePoint'. This avoids recursion so it can unfold to straightline code.

@@ -21,7 +21,7 @@ import Data.Function (($))
 import Data.Functor (Functor(fmap))
 import Data.String (String)
 import System.IO (FilePath, IO)
-import Prelude (Integer, fromIntegral)
+import Prelude (Integer)
 
 #if defined(PORTABLE_SENDFILE)
 import Network.Socket.SendFile.Portable (sendFileMode, sendFile'', sendFileIterWith'', unsafeSendFile'', unsafeSendFileIterWith'')
@@ -134,7 +134,7 @@ withFd h f = withHandle_ "withFd" h $ \ Handle__{..} -> do
     Nothing -> ioError (ioeSetErrorString (mkIOError IllegalOperation
                                            "withFd" (Just h) Nothing)
                         "handle is not a file descriptor")
-    Just fd -> f (Fd (fromIntegral (FD.fdFD fd)))
+    Just fd -> f (Fd (FD.fdFD fd))
 #else
 withFd h f =
     withHandle_ "withFd" h $ \ h_ ->

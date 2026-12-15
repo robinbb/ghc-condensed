@@ -393,7 +393,7 @@ unsafeWithByteString (PS fptr off _) io = withForeignPtr fptr $
 -- "ABC"
 copy :: Buffer -> ByteString -> IO Buffer
 copy ptr (PS fp o l) = withForeignPtr fp $ \p -> do
-    copyBytes ptr (p `plusPtr` o) (fromIntegral l)
+    copyBytes ptr (p `plusPtr` o) l
     return $ ptr `plusPtr` l
 {-# INLINE copy #-}
 

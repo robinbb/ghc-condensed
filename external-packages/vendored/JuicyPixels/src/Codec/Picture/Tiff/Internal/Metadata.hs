@@ -77,7 +77,7 @@ makeIfd t (ExifLong v) = ImageFileDirectory
   { ifdIdentifier = t
   , ifdType = TypeLong
   , ifdCount = 1
-  , ifdOffset = fromIntegral v
+  , ifdOffset = v
   , ifdExtended = ExifNone
   }
 makeIfd t d@(ExifShorts v)

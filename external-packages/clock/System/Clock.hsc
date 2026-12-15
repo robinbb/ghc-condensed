@@ -263,14 +263,14 @@ instance Storable TimeSpec where
   sizeOf _ = #{size struct timespec}
   alignment _ = #{alignment struct timespec}
   poke ptr ts = do
-      let xs :: #{type time_t} = fromIntegral $ sec ts
-          xn :: #{type long} = fromIntegral $ nsec ts
+      let xs :: #{type time_t} = sec ts
+          xn :: #{type long} = nsec ts
       #{poke struct timespec, tv_sec} ptr (xs)
       #{poke struct timespec, tv_nsec} ptr (xn)
   peek ptr = do
       xs :: #{type time_t} <- #{peek struct timespec, tv_sec} ptr
       xn :: #{type long} <- #{peek struct timespec, tv_nsec} ptr
-      return $ TimeSpec (fromIntegral xs) (fromIntegral xn)
+      return $ TimeSpec xs xn
 #endif
 
 s2ns :: Num a => a

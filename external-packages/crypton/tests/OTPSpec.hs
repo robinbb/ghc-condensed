@@ -17,7 +17,7 @@ import Data.Function (($))
 import Data.Eq (Eq((==)))
 import Data.Int (Int)
 import Text.Show (Show(show))
-import Prelude (Integer, Integral(toInteger), Num(fromInteger, (*), (+)),
+import Prelude (Integer, Num(fromInteger, (*), (+)),
                 error)
 
 import Control.Exception (evaluate)
@@ -222,7 +222,7 @@ verifyTests =
     verifyAt :: Integer -> Bool
     verifyAt steps =
         totpVerify params otpKey now (totp params otpKey (at steps))
-    at steps = fromInteger (toInteger now + 30 * steps)
+    at steps = fromInteger (now + 30 * steps)
 
 spec :: Spec
 spec = do

@@ -91,7 +91,7 @@ encodeHandshake13' (KeyUpdate13 UpdateRequested) = runPut $ putWord8 1
 encodeHandshake13' (CompressedCertificate13 reqctx (CertificateChain_ cc) ess) = runPut $ do
     putWord16 1 -- zlib: fixme
     let bs = encodeCertificate13 reqctx cc ess
-    putWord24 $ fromIntegral $ B.length bs
+    putWord24 $ B.length bs
     putOpaque24 $ BL.toStrict $ compress $ BL.fromStrict bs
 
 encodeHandshakeHeader13 :: HandshakeType -> Int -> ByteString
@@ -195,14 +195,14 @@ decodeEncryptedExtensions13 =
 decodeCertificate13 :: Get Handshake13
 decodeCertificate13 = do
     reqctx <- getOpaque8
-    len <- fromIntegral <$> getWord24
+    len <- getWord24
     (certRaws, ess) <- unzip <$> getList len getCert
     case decodeCertificateChain $ CertificateChainRaw certRaws of
         Left (i, s) -> fail ("error certificate parsing " ++ show i ++ ":" ++ s)
         Right cc -> return $ Certificate13 reqctx (CertificateChain_ cc) ess
   where
     getCert = do
-        l <- fromIntegral <$> getWord24
+        l <- getWord24
         -- ASN.1Cert<1..2^24-1>: see decodeCertificate.
         when (l == 0) $ fail "empty certificate"
         cert <- getBytes l

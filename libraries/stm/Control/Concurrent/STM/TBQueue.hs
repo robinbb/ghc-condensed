@@ -241,4 +241,4 @@ isFullTBQueue (TBQueue rsize _read wsize _write _size) = do
 --
 -- @since 2.5.2.0
 capacityTBQueue :: TBQueue a -> Natural
-capacityTBQueue (TBQueue _ _ _ _ cap) = fromIntegral cap
+capacityTBQueue (TBQueue _ _ _ _ cap) = cap

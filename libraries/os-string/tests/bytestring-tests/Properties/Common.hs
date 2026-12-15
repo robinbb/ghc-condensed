@@ -422,7 +422,7 @@ tests =
    property $ \x -> fmap (first B.unpack) (B.unsnoc x) === unsnoc (B.unpack x))
 
   , ("drop" ,
-   property $ \n x -> B.unpack (B.drop n x) === drop (fromIntegral n) (B.unpack x))
+   property $ \n x -> B.unpack (B.drop n x) === drop n (B.unpack x))
   , ("drop 10" ,
    property $ \x -> B.unpack (B.drop 10 x) === drop 10 (B.unpack x))
   , ("dropWhile" ,
@@ -435,7 +435,7 @@ tests =
    property $ \x -> B.unpack (B.dropWhile isSpace x) === dropWhile isSpace (B.unpack x))
 
   , ("take" ,
-   property $ \n x -> B.unpack (B.take n x) === take (fromIntegral n) (B.unpack x))
+   property $ \n x -> B.unpack (B.take n x) === take n (B.unpack x))
   , ("take 10" ,
    property $ \x -> B.unpack (B.take 10 x) === take 10 (B.unpack x))
   , ("takeWhile" ,
@@ -458,13 +458,13 @@ tests =
    property $ \f x -> B.takeWhileEnd f x === B.reverse (B.takeWhile f (B.reverse x)))
 
   , ("length" ,
-   property $ \x -> numWord x === fromIntegral (length (B.unpack x)))
+   property $ \x -> numWord x === (length (B.unpack x)))
 #if defined(OSWORD) || defined(WIN) || defined(POSIX)
   , ("length abc" ,
    once $ B.length (B.pack [0xbb, 0x03]) == 2)
 #endif
   , ("count" ,
-   property $ \(toElem -> c) x -> B.count c x === fromIntegral (length (elemIndices c (B.unpack x))))
+   property $ \(toElem -> c) x -> B.count c x === (length (elemIndices c (B.unpack x))))
   , ("filter" ,
    property $ \f x -> B.unpack (B.filter f x) === filter f (B.unpack x))
   , ("filter compose" ,
@@ -479,20 +479,20 @@ tests =
   , ("find" ,
    property $ \f x -> B.find f x === find f (B.unpack x))
   , ("findIndex" ,
-   property $ \f x -> B.findIndex f x === fmap fromIntegral (findIndex f (B.unpack x)))
+   property $ \f x -> B.findIndex f x === (findIndex f (B.unpack x)))
   , ("findIndices" ,
-   property $ \f x -> B.findIndices f x === fmap fromIntegral (findIndices f (B.unpack x)))
+   property $ \f x -> B.findIndices f x === (findIndices f (B.unpack x)))
   , ("findIndices ==" ,
-   property $ \(toElem -> c) x -> B.findIndices (== c) x === fmap fromIntegral (findIndices (== c) (B.unpack x)))
+   property $ \(toElem -> c) x -> B.findIndices (== c) x === (findIndices (== c) (B.unpack x)))
 
   , ("elem" ,
    property $ \(toElem -> c) x -> B.elem c x === elem c (B.unpack x))
   , ("not elem" ,
    property $ \(toElem -> c) x -> not (B.elem c x) === notElem c (B.unpack x))
   , ("elemIndex" ,
-   property $ \(toElem -> c) x -> B.elemIndex c x === fmap fromIntegral (elemIndex c (B.unpack x)))
+   property $ \(toElem -> c) x -> B.elemIndex c x === (elemIndex c (B.unpack x)))
   , ("elemIndices" ,
-   property $ \(toElem -> c) x -> B.elemIndices c x === fmap fromIntegral (elemIndices c (B.unpack x)))
+   property $ \(toElem -> c) x -> B.elemIndices c x === (elemIndices c (B.unpack x)))
 
 
   , ("map" ,
@@ -500,7 +500,7 @@ tests =
   , ("map compose" ,
    property $ \f g x -> B.map (toElem . f) (B.map (toElem . g) x) === B.map (toElem . f . toElem . g) x)
   , ("replicate" ,
-   property $ \n (toElem -> c) -> B.unpack (B.replicate (fromIntegral n) c) === replicate n c)
+   property $ \n (toElem -> c) -> B.unpack (B.replicate n c) === replicate n c)
   , ("replicate 0" ,
    property $ \(toElem -> c) -> B.unpack (B.replicate 0 c) === replicate 0 c)
 
@@ -526,7 +526,7 @@ tests =
    property $ \f x -> let splits = B.splitWith f x; l1 = fromIntegral (length splits); l2 = numWord (B.filter f x) in
       (l1 == l2 || l1 == l2 + 1) && sum (map numWord splits) + l2 == numWord x)
   , ("splitAt" ,
-   property $ \n x -> (B.unpack *** B.unpack) (B.splitAt n x) === splitAt (fromIntegral n) (B.unpack x))
+   property $ \n x -> (B.unpack *** B.unpack) (B.splitAt n x) === splitAt n (B.unpack x))
 
   , ("head" ,
    property $ \x -> not (B.null x) ==> B.head x == (maybe (error "head: empty list") NE.head . NE.nonEmpty) (B.unpack x))
@@ -584,17 +584,17 @@ tests =
    property $ \x -> not (B.null x) ==> B.foldr1 max x == B.foldr max minBound x)
 
   , ("index" ,
-   property $ \(NonNegative n) x -> fromIntegral n < numWord x ==> B.index x (fromIntegral n) == B.unpack x !! n)
+   property $ \(NonNegative n) x -> n < numWord x ==> B.index x n == B.unpack x !! n)
   , ("indexMaybe" ,
-   property $ \(NonNegative n) x -> fromIntegral n < numWord x ==> B.indexMaybe x (fromIntegral n) == Just (B.unpack x !! n))
+   property $ \(NonNegative n) x -> n < numWord x ==> B.indexMaybe x n == Just (B.unpack x !! n))
   , ("indexMaybe Nothing" ,
-   property $ \n x -> (n :: Int) < 0 || fromIntegral n >= numWord x ==> B.indexMaybe x (fromIntegral n) == Nothing)
+   property $ \n x -> (n :: Int) < 0 || n >= numWord x ==> B.indexMaybe x n == Nothing)
   , ("!?" ,
-   property $ \n x -> B.indexMaybe x (fromIntegral (n :: Int)) === x B.!? (fromIntegral n))
+   property $ \n x -> B.indexMaybe x (n :: Int) === x B.!? n)
 
   , ("unfoldrN" ,
    property $ \n f (toElem -> c) -> B.unpack (fst (B.unfoldrN n (fmap (first toElem) . f) c)) ===
-      take (fromIntegral n) (unfoldr (fmap (first toElem) . f) c))
+      take n (unfoldr (fmap (first toElem) . f) c))
   , ("unfoldrN replicate" ,
    property $ \n (toElem -> c) -> fst (B.unfoldrN n (\t -> Just (t, t)) c) === B.replicate n c)
   , ("unfoldr" ,

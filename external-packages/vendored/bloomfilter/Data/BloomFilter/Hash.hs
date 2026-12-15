@@ -259,7 +259,7 @@ with val f  =
 
 alignedHash2 :: Ptr a -> CSize -> Word64 -> IO Word64
 alignedHash2 ptr bytes salt =
-    with (fromIntegral salt) $ \sp -> do
+    with salt $ \sp -> do
       let p1 = castPtr sp
           p2 = castPtr sp `plusPtr` 4
       doubleHash ptr bytes p1 p2
@@ -374,7 +374,7 @@ unsafeAdjustCStringLen (PS fp o l) d action
 
 hashChunks :: LB.ByteString -> Word64 -> IO Word64
 hashChunks s salt = do
-    with (fromIntegral salt) $ \sp -> do
+    with salt $ \sp -> do
       let p1 = castPtr sp
           p2 = castPtr sp `plusPtr` 4
       allocaArray 3 $ \st -> do

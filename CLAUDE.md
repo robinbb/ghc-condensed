@@ -971,6 +971,30 @@ reads `\5` and `\0` as back-references (use the block form), `scan` with one
 capture group drops the other alternative's matches (group both), and a
 `sub` call clobbers `$1`.
 
+An identity conversion is an error with no flag as well (2026-12-14,
+`DELETED-WARNINGS.md`): `fromIntegral`, `realToFrac`, `toInteger` or
+`toRational` at a type `T -> T` stops the module (GHC-04214), under `-w`
+too, except on a RULE left-hand side or in a SPECIALISE call (the `Nothing`
+that `zapUnspecables` leaves in `dsl_unspecables`, where the two
+`unsetWOptM` of the flag were) and in compiler-generated code (a
+`dsl_generated` bit `matchWrapper` sets for a match group of `Generated`
+origin: a newtype-derived `Integral` calls `toInteger` at its representation
+type). The flag was outside `-Wall`, so nothing had measured it: a Hadrian
+build into `_build-measure` with `"*.*.ghc.hs.opts += -Widentities"` is the
+tree's record (62 sites), the sweep the test roots' (50) and a wrapper-root
+corpus build the corpus's (294 in 159 files; the typecheck scan saw 267).
+`_build-work/rewrite-id.rb` rewrites a site list by shape (`f x`, `f (e)`,
+`f $ e`, `f <$> e`, `f >$< p`, `f >>> g`, `f . g`, `g . f`, `g . f $ e`,
+`fmap f e`, `map f xs`, `map f . g`, a bare `f` to `id` with `id` added to
+an explicit Prelude import; a composition's `. f` goes before a following
+operator is considered, a mapping with the conversion and the operator after
+them, each the tier runs' lesson) and drops an import item the file no
+longer uses; a CPP macro instantiated at several types (binary's
+`PUTSUM(Word64)`) and a generator template serving several types (alex's
+`case fromIntegral c of`, an identity only for a lexer whose `alexGetByte`
+yields `Int`) are written out by hand or healed in the generated module by
+the corpus wrapper.
+
 The `-fwarn-⟨wflag⟩` and `-fno-warn-⟨wflag⟩` spellings, `-Wnot` and twelve
 deprecated warning names are gone (2026-12-13, `DELETED-WARNINGS.md`): a
 flag is spelt `-W`, `-Wno-`, `-Werror=`, `-Wwarn=` or `-Wno-error=` only,

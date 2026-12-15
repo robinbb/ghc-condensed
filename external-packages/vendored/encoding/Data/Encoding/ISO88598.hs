@@ -453,7 +453,6 @@ import Data.Map.Static
 import Control.Throws
 import Prelude hiding (lookup)
 
-
 data ISO88598 = ISO88598
   deriving (Show,Eq)
 
@@ -465,9 +464,9 @@ encoding_map_ISO88598 = LeafMap1 (StaticMap (StaticArray (1) (220) "\127\0\0\0\6
 instance Encoding ISO88598 where
   decodeChar _ = do
     w <- fetchWord8
-    (if w>254 then throwException $ IllegalCharacter $ fromIntegral w else return ())
+    (if w>254 then throwException $ IllegalCharacter $ w else return ())
     case decoding_array_ISO88598!w of
-      Nothing -> throwException $ IllegalCharacter $ fromIntegral w
+      Nothing -> throwException $ IllegalCharacter $ w
       Just c -> return c
   encodeChar _ c = mapEncode c encoding_map_ISO88598
   encodeable _ c = mapMember c encoding_map_ISO88598

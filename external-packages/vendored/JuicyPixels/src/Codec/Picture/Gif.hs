@@ -732,7 +732,7 @@ gifAnimationApplyer (globalWidth, globalHeight) globalPalette backgroundImage
     pixeler x y
       | isPixelInLocalImage x y && code /= transparent = val where
           code = fromIntegral $ pixelAt decoded (x - left) (y - top)
-          val = pixelAt thisPalette (fromIntegral code) 0
+          val = pixelAt thisPalette code 0
     pixeler x y = pixelAt oldImage x y
 
 decodeFirstGifImage :: GifFile -> Either String (PalettedImage, Metadatas)

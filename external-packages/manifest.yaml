@@ -191,6 +191,9 @@ packages:
     2 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used); the cabal, libtests,
     purescript copies carry the same edit.
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type; the cabal, libtests, purescript copies carry the same edit.
 
 - name: base-compat
   version: 0.15.0
@@ -485,6 +488,9 @@ packages:
     2 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used); the cabal, purescript
     copies carry the same edit.
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type; the cabal, purescript copies carry the same edit.
   reason: >-
     the property Seconds truncate is Nano truncate is falsified by -1.000000000,
     a boundary case of the test itself; nothing in it touches what this compiler
@@ -1794,6 +1800,9 @@ packages:
     Later hunk: the `pattern` namespace specifier of an import or export
     list is a parse error in this compiler, so 79 such items in 16 modules
     say `data` instead; the purescript copy carries the same edit.
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type; the purescript copy carries the same edit.
 
 - name: lifted-async
   version: 0.11.0
@@ -1935,6 +1944,9 @@ packages:
   tests: true
   patched: >-
     deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the test-suite 'spec' loses HUnit, which no module of it imports
+    Later hunk: an identity conversion is an error in this compiler, so 4
+    modules lose their fromIntegral, realToFrac, toInteger or toRational
+    calls at one type; the cabal, purescript copies carry the same edit.
 - name: network-bsd
   version: 2.8.1.0
   tier: 1
@@ -1953,6 +1965,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: network-uri
   version: 2.6.4.2
   tier: 1
@@ -1974,6 +1989,9 @@ packages:
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used); the cabal, libtests,
     purescript copies carry the same edit.
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type; the cabal, libtests, purescript copies carry the same edit.
 - name: nothunks
   version: 0.3.2
   tier: 1
@@ -2546,6 +2564,9 @@ packages:
   patched: >-
     a dodgy import is an error in this compiler, so Socket(..) is imported
     as Socket in Portable.hs, the type being abstract
+    Later hunk: an identity conversion is an error in this compiler, so 2
+    modules lose their fromIntegral, realToFrac, toInteger or toRational
+    calls at one type.
 - name: shake
   version: 0.19.9
   tier: 1
@@ -2635,6 +2656,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     24 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: an identity conversion is an error in this compiler, so 2
+    modules lose their fromIntegral, realToFrac, toInteger or toRational
+    calls at one type.
 
 - name: shakespeare
   version: 2.2.0
@@ -2764,6 +2788,9 @@ packages:
     compiler, so 278 such statements in 8 modules discard the result
     explicitly, 264 under void, 14 with the underscore form of their
     combinator (skipMany 10, skipMany1 3, mapM_ 1), the imports adjusted.
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 
 - name: shelly
   version: 1.12.1.1
@@ -3462,6 +3489,9 @@ packages:
     list is a parse error in this compiler, so 4 such items in 2 modules say
     `data` instead; the cabal, libtests, purescript copies carry the same
     edit.
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: utf8-string
   version: 1.0.2
   tier: 1
@@ -3812,6 +3842,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: asn1-parse
   version: 0.9.5
   tier: 2
@@ -3838,6 +3871,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: attoparsec-aeson
   version: 2.2.2.1
   tier: 2
@@ -4009,6 +4045,9 @@ packages:
     22 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used); the purescript copy carries
     the same edit.
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type; the purescript copy carries the same edit.
 
 - name: bimap
   version: 0.5.0
@@ -4093,6 +4132,9 @@ packages:
     error in this compiler, so the 2 dead definitions of src/Brick/Forms.hs,
     src/Brick/Widgets/Menu.hs join the export lists;
     src/Brick/Widgets/MenuBar.hs exports an abstract type's constructors.
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 
 - name: bsb-http-chunked
   version: 0.0.0.4
@@ -4440,6 +4482,9 @@ packages:
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used); the purescript copy carries
     the same edit.
+    Later hunk: an identity conversion is an error in this compiler, so 2
+    modules lose their fromIntegral, realToFrac, toInteger or toRational
+    calls at one type; the purescript copy carries the same edit.
 - name: cereal
   version: 0.5.8.3
   tier: 2
@@ -4459,6 +4504,9 @@ packages:
     tail, init or last, so their uses are written with Data.List.NonEmpty
     through nonEmpty, the error written out, and the flags go with the
     category (also its copies under projects/*/vendored/).
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type; the libtests copy carries the same edit.
 - name: cgi
   version: 3001.5.2.0
   tier: 2
@@ -4756,6 +4804,9 @@ packages:
     compiler, so the matches of src/Data/Ini/Config/Bidir.hs get an error
     alternative.
     Later hunk: an unused package is an error in this compiler, so the library loses unordered-containers, which no module of it imports
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: control-monad-free
   version: 0.6.2
   tier: 2
@@ -4871,6 +4922,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     3 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 
 - name: crypto-pubkey-types
   version: 0.4.3
@@ -4896,6 +4950,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     5 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 
 - name: cryptohash-md5
   version: 0.11.101.0
@@ -4911,6 +4968,9 @@ packages:
     this compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: crypton
   version: 2.2.6
   tier: 2
@@ -4946,6 +5006,9 @@ packages:
     -Wno-unused-top-binds pragma or flag of
     tests/BlockCipher/CamelliaSpec.hs goes and its four dead test vectors
     join its export list.
+    Later hunk: an identity conversion is an error in this compiler, so 2
+    modules lose their fromIntegral, realToFrac, toInteger or toRational
+    calls at one type.
 
 - name: crypton-asn1-encoding
   version: 0.10.0
@@ -4961,6 +5024,9 @@ packages:
     this compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: crypton-asn1-parse
   version: 0.10.0
   tier: 2
@@ -4983,6 +5049,10 @@ packages:
     git: https://github.com/mpilgrem/crypton-asn1.git
     tag: crypton-asn1-types-v0.4.1
   tests: false
+  patched: >-
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: crypton-connection
   version: 0.4.6
   tier: 2
@@ -5021,6 +5091,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: crypton-x509
   version: 1.10.1
   tier: 2
@@ -5124,6 +5197,9 @@ packages:
     Crypto/PubKey/ECC/P256.hs join the export list; the
     -Wno-unused-top-binds pragma or flag of tests/KAT_Camellia.hs goes; the
     copies under projects/*/vendored/ carry the same edit.
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type; the purescript copy carries the same edit.
 
 - name: cryptostore
   version: 0.6.0.0
@@ -5239,6 +5315,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: digest
   version: 0.0.2.1
   tier: 2
@@ -5459,6 +5538,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     56 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: an identity conversion is an error in this compiler, so 41
+    modules lose their fromIntegral, realToFrac, toInteger or toRational
+    calls at one type.
 - name: entropy
   version: 0.4.1.11
   tier: 2
@@ -5474,6 +5556,9 @@ packages:
     Later hunk: a do statement that discards a value is an error in this
     compiler, so 1 such statement in 1 module discards the result
     explicitly, 1 bound to a wildcard (_ <- e), the imports adjusted.
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
   note: >-
     custom Setup probes rdrand/getrandom/getentropy (all detected) and injects
     -D flags through the program db; in builds run with the driver environment
@@ -5519,6 +5604,10 @@ packages:
     sdist: fast-logger-3.2.9
   note: no tag for 3.2.9 in https://github.com/kazu-yamamoto/logger.git
   tests: true
+  patched: >-
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type; the purescript copy carries the same edit.
 - name: fastcgi
   version: 3001.0.2.5
   tier: 2
@@ -5594,6 +5683,9 @@ packages:
     Later hunk: an unexported top-level definition that nothing uses is an
     error in this compiler, so the -Wno-unused-top-binds pragma or flag of
     test/lens-surgery.hs goes.
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 
 - name: generics-sop
   version: 0.5.1.4
@@ -5975,6 +6067,9 @@ packages:
     module of it imports Later hunk: this compiler's base has no head, tail,
     init or last, so their uses are written with Data.List.NonEmpty through
     nonEmpty, the error written out, and the flags go with the category.
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: hledger
   version: 1.52.4
   tier: 2
@@ -6226,6 +6321,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     3 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: an identity conversion is an error in this compiler, so 3
+    modules lose their fromIntegral, realToFrac, toInteger or toRational
+    calls at one type.
 - name: hpke
   version: 0.4.0
   tier: 2
@@ -6393,6 +6491,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     8 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: HStringTemplate
   version: 0.8.8
   tier: 2
@@ -6612,6 +6713,9 @@ packages:
     this compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the -Wno-x-partial flags go with the category.
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: iconv
   version: 0.4.1.3
   tier: 2
@@ -6763,6 +6867,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     2 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 
 - name: json
   version: '0.11'
@@ -6808,6 +6915,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: an identity conversion is an error in this compiler, so 12
+    modules lose their fromIntegral, realToFrac, toInteger or toRational
+    calls at one type.
 - name: jwt
   version: 0.12.0
   tier: 2
@@ -7313,6 +7423,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: network-control
   version: 0.1.7
   tier: 2
@@ -7845,6 +7958,10 @@ packages:
     sdist: recv-0.1.3
   note: no source repository listed
   tests: false
+  patched: >-
+    Later hunk: an identity conversion is an error in this compiler, so 2
+    modules lose their fromIntegral, realToFrac, toInteger or toRational
+    calls at one type.
 - name: reform
   version: 0.2.7.6
   tier: 2
@@ -7976,6 +8093,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: safe-exceptions
   version: 0.1.7.4
   tier: 2
@@ -8013,6 +8133,9 @@ packages:
     spaces, since this compiler rejects a prefix or tight infix dot outside
     OverloadedRecordDot
     Later hunk: a record selector applied where it may fail is an error in this compiler, so Data.SafeCopy.SafeCopy's _code is written out as _code' with an error alternative for ConstructorCount, and the four sites use it
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: sdl2
   version: 2.5.6.1
   tier: 2
@@ -8036,6 +8159,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     19 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: semigroups
   version: 0.20.1
   tier: 2
@@ -8225,6 +8351,9 @@ packages:
     Later hunk: an unrecognised pragma is an error in this compiler and the
     hugs-era CFILES pragma is one now, so src/Crypto/Skein/Internal.hsc
     loses it.
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: skylighting
   version: 0.15.0.1
   tier: 2
@@ -8640,6 +8769,10 @@ packages:
     git: https://github.com/nikita-volkov/text-builder.git
     tag: 1.0.0.5
   tests: false
+  patched: >-
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: text-builder-core
   version: 0.1.1.3
   tier: 2
@@ -8728,6 +8861,10 @@ packages:
     git: https://github.com/mpilgrem/time-hourglass.git
     tag: time-hourglass-v0.3.0
   tests: false
+  patched: >-
+    Later hunk: an identity conversion is an error in this compiler, so 3
+    modules lose their fromIntegral, realToFrac, toInteger or toRational
+    calls at one type.
 - name: time-locale-compat
   version: 0.1.1.5
   tier: 2
@@ -8790,6 +8927,9 @@ packages:
     Later hunk: a do statement that discards a value is an error in this
     compiler, so 2 such statements in 1 module discard the result
     explicitly, 2 under void, the imports adjusted.
+    Later hunk: an identity conversion is an error in this compiler, so 3
+    modules lose their fromIntegral, realToFrac, toInteger or toRational
+    calls at one type.
 - name: toml-parser
   version: 2.0.2.0
   tier: 2
@@ -8860,6 +9000,9 @@ packages:
     compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: an identity conversion is an error in this compiler, so 2
+    modules lose their fromIntegral, realToFrac, toInteger or toRational
+    calls at one type.
 - name: typst-symbols
   version: '0.3'
   tier: 2
@@ -9003,6 +9146,10 @@ packages:
     git: https://github.com/kazu-yamamoto/unix-time.git
     tag: v0.6.0
   tests: true
+  patched: >-
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type; the purescript copy carries the same edit.
 - name: unliftio
   version: 0.2.25.1
   tier: 2
@@ -9712,6 +9859,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: aws
   version: 0.25.3
   tier: 3
@@ -9788,6 +9938,9 @@ packages:
     this compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: cheapskate
   version: 0.1.1.2
   tier: 3
@@ -9861,6 +10014,9 @@ packages:
     this compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: crypton-conduit
   version: 0.3.1
   tier: 3
@@ -9924,6 +10080,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     4 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: an identity conversion is an error in this compiler, so 2
+    modules lose their fromIntegral, realToFrac, toInteger or toRational
+    calls at one type.
 - name: dense-linear-algebra
   version: 0.1.0.0
   tier: 3
@@ -10088,6 +10247,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     4 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: an identity conversion is an error in this compiler, so 4
+    modules lose their fromIntegral, realToFrac, toInteger or toRational
+    calls at one type.
 - name: git-lfs
   version: 1.2.5
   tier: 3
@@ -10262,6 +10424,9 @@ packages:
     Database/Persist/Sqlite.hs joins the export list; the
     -Wno-unused-top-binds pragma or flag of
     test/Database/Persist/Sqlite/CompositeSpec.hs, test/main.hs goes.
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 
 - name: purescript
   version: 0.15.16
@@ -10495,6 +10660,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: an identity conversion is an error in this compiler, so 1
+    module loses its fromIntegral, realToFrac, toInteger or toRational calls
+    at one type.
 - name: statistics
   version: 0.16.5.0
   tier: 3

@@ -19,7 +19,7 @@ import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return, (>>), (>>=)))
 import Data.Int (Int)
 import Data.String (String)
-import Prelude (error, fromIntegral)
+import Prelude (error)
 
 import Foreign.Ptr
 import Data.Word (Word8)
@@ -75,10 +75,10 @@ closeDev h = hClose h
 
 gatherDevEntropy :: H -> Ptr Word8 -> Int -> IO Int
 gatherDevEntropy h ptr sz =
-     (fromIntegral `fmap` hGetBufSome h ptr (fromIntegral sz))
+     (hGetBufSome h ptr sz)
     `E.catch` \(_ :: IOException) -> return 0
 
 gatherDevEntropyNonBlock :: H -> Ptr Word8 -> Int -> IO Int
 gatherDevEntropyNonBlock h ptr sz =
-     (fromIntegral `fmap` hGetBufNonBlocking h ptr (fromIntegral sz))
+     (hGetBufNonBlocking h ptr sz)
     `E.catch` \(_ :: IOException) -> return 0

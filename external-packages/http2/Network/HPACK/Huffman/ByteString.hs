@@ -42,7 +42,7 @@ unpack4bits (PS fptr off len) = unsafeDupablePerformIO $
 copy :: Ptr Word8 -> ByteString -> IO ()
 copy dst (PS fptr off len) = withForeignPtr fptr $ \ptr -> do
     let beg = ptr `plusPtr` off
-    memcpy dst beg (fromIntegral len)
+    memcpy dst beg len
 
 foreign import ccall unsafe "string.h memcpy"
     c_memcpy

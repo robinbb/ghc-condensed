@@ -72,7 +72,7 @@ common extensions
 
 common ghc-options
   ghc-options:
-    -Wall -Wcompat -Widentities
+    -Wall -Wcompat
     -Wredundant-constraints
     -fhide-source-paths -fshow-hole-constraints
     -Wno-unticked-promoted-constructors

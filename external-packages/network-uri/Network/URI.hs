@@ -139,7 +139,7 @@ import Control.Monad ((>>=), (>>))
 import qualified Data.List.NonEmpty as NE
 import Prelude (fromInteger, maybe, error)
 
-import Data.List (break, concat, concatMap, drop, elem, map,
+import Data.List (break, concat, concatMap, drop, elem,
                   null, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
@@ -1037,7 +1037,7 @@ escapeURIChar p c
 -- by Eric Mertens, BSD3
 -- Returns [Int] for use with showIntAtBase
 utf8EncodeChar :: Char -> [Int]
-utf8EncodeChar = map fromIntegral . go . ord
+utf8EncodeChar = go . ord
  where
   go oc
    | oc <= 0x7f       = [oc]

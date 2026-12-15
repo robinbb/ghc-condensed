@@ -64,7 +64,7 @@ instance SlowPext Word32 where
   slowPext s m = fromIntegral (slowPext64 (fromIntegral s) (fromIntegral m))
 
 instance SlowPext Word64 where
-  slowPext s m = fromIntegral (slowPext64 (fromIntegral s) (fromIntegral m))
+  slowPext s m = (slowPext64 s m)
 
 slowPext64 :: Word64 -> Word64 -> Word64
 slowPext64 = slowPext64' 0 0 0

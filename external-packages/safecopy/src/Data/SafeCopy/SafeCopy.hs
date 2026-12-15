@@ -181,7 +181,7 @@ type SafeCopy' a = SafeCopy a
 -- the fields and then run them in order.o
 instance (GPutFields a p, p ~ DatatypeInfo) => GPutCopy (M1 C c a) p where
     gputCopy p (M1 x) =
-      (when (_size p >= 2) (putWord8 (fromIntegral (_code' p)))) *>
+      (when (_size p >= 2) (putWord8 (_code' p))) *>
         -- This is how I tried it first, and it works well but the
         -- result is not the same as deriveSafeCopy.
         -- mconcat (fmap join (gputFields p x))

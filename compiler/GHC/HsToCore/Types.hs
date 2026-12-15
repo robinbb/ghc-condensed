@@ -11,7 +11,7 @@ module GHC.HsToCore.Types (
         DsMetaEnv, DsMetaVal(..), CompleteMatches
     ) where
 
-import GHC.Prelude (Int)
+import GHC.Prelude (Int, Bool)
 
 import Data.IORef
 
@@ -125,6 +125,11 @@ data DsLclEnv
   -- ^ See Note [Desugaring non-canonical evidence]
   -- This field collects all un-specialisable evidence variables in scope.
   -- Nothing <=> don't collect this info (used for the LHS of Rules)
+
+  , dsl_generated :: Bool
+  -- ^ The code being desugared is the compiler's own (a generated match
+  -- group, a derived instance's among them), where an identity conversion
+  -- is not reported; see `ds_app` in GHC.HsToCore.Expr
   }
 
 -- Inside [| |] brackets, the desugarer looks

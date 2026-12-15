@@ -208,7 +208,7 @@ unsafePackCString cstr = do
 unsafePackCStringLen :: CStringLen -> IO ByteString
 unsafePackCStringLen (ptr,len) = do
     fp <- newForeignPtr_ (castPtr ptr)
-    return $! BS fp (fromIntegral len)
+    return $! BS fp len
 
 -- | /O(n)/ Build a 'ByteString' from a malloced 'CString'. This value will
 -- have a @free(3)@ finalizer associated to it.

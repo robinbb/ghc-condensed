@@ -15,7 +15,7 @@ collection, or use ``-Wno-⟨wflag⟩`` to turn it off. Use ``-Werror`` to make
 all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to make a specific
 warning into an error. Reverse this with ``-Wwarn`` to make all warnings
 non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Twenty-seven former warnings are plain errors in this compiler and have no
+Twenty-eight former warnings are plain errors in this compiler and have no
 flag: an unused import (see :ref:`unused imports <unused-imports>`), a dodgy
 import (see :ref:`dodgy imports <dodgy-imports>`), a dodgy export (see
 :ref:`dodgy exports <dodgy-exports>`), a duplicate export (see
@@ -47,13 +47,14 @@ used (see :ref:`unused record wildcards <unused-record-wildcards>`), a
 <unrecognised-pragmas>`), a misplaced file-header pragma (see
 :ref:`misplaced pragmas <misplaced-pragmas>`), a literal outside the range
 of its type (see :ref:`overflowed literals <overflowed-literals>`), an empty
-enumeration (see :ref:`empty enumerations <empty-enumerations>`) and a
-derived ``Typeable`` instance (see :ref:`deriving Typeable
-<useless-typeable>`). A module that fails to compile still reports its
-warnings, beside the errors; GHC used to drop them. One warning keeps its
-flag but is an error unless told otherwise: :ghc-flag:`-Wunused-packages` is
-on and fatal by default, ``-Wwarn=unused-packages`` (or a bare ``-Wwarn``)
-makes it a warning and ``-Wno-unused-packages`` turns it off.
+enumeration (see :ref:`empty enumerations <empty-enumerations>`), a derived
+``Typeable`` instance (see :ref:`deriving Typeable <useless-typeable>`) and
+an identity conversion (see :ref:`identities <identities>`). A module that
+fails to compile still reports its warnings, beside the errors; GHC used to
+drop them. One warning keeps its flag but is an error unless told otherwise:
+:ghc-flag:`-Wunused-packages` is on and fatal by default,
+``-Wwarn=unused-packages`` (or a bare ``-Wwarn``) makes it a warning and
+``-Wno-unused-packages`` turns it off.
 
 
 Warning groups
@@ -775,20 +776,6 @@ item, or as a class and as its associated type (``C(..), T(..)``), is
 still accepted, as GHC accepted it: see ``Note [Exporting duplicate
 declarations]`` in ``GHC.Tc.Gen.Export``.
 
-.. ghc-flag:: -Widentities
-    :shortdesc: warn about uses of Prelude numeric conversions that are probably
-        the identity (and hence could be omitted)
-    :type: dynamic
-    :reverse: -Wno-identities
-    :category:
-
-    :since: 7.2
-
-    Causes the compiler to emit a warning when a Prelude numeric
-    conversion converts a type ``T`` to the same type ``T``; such calls are
-    probably no-ops and can be omitted. The functions checked for are:
-    ``toInteger``, ``toRational``, ``fromIntegral``, and ``realToFrac``.
-
 .. ghc-flag:: -Wimplicit-lift
     :shortdesc: warn about implicit ``lift`` in Template Haskell quotes
     :type: dynamic
@@ -1445,6 +1432,20 @@ exist. ``Typeable`` in a deriving clause, or a standalone ``deriving
 instance Typeable T``, stops the module: every type has had its
 ``Typeable`` instance since GHC 7.10, and the declaration did nothing.
 Delete it, and the ``Typeable`` import it alone used.
+
+.. _identities:
+
+.. index::
+   single: identity conversions, error
+
+An identity conversion is an error in this compiler, not a warning, and
+there is no flag for it: ``-Widentities`` and its forms no longer exist. A
+call of ``fromIntegral``, ``realToFrac``, ``toInteger`` or ``toRational`` at
+a type ``T -> T`` converts nothing and stops the module; omit the call. The
+left-hand side of a ``RULES`` pragma and the call of a ``SPECIALISE`` pragma
+are exempt, since their purpose is to optimise such a conversion, and so is
+the code the compiler generates for a derived instance (a newtype-derived
+``Integral`` calls ``toInteger`` at its representation type).
 
 .. ghc-flag:: -Wtype-defaults
     :shortdesc: warn when defaulting happens

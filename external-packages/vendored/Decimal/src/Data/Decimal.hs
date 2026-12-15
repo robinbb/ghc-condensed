@@ -164,7 +164,7 @@ decimalConvert (Decimal e n) =
 -- If the value ends in @5@ then it is rounded to the nearest even value (Banker's Rounding)
 roundTo :: (Integral i) => Word8 -> DecimalRaw i -> DecimalRaw i
 roundTo d (Decimal _ 0) = Decimal d 0
-roundTo d (Decimal e n) = Decimal d $ fromIntegral n1
+roundTo d (Decimal e n) = Decimal d $ n1
     where
       n1 = case compare d e of
              LT -> n `divRound` divisor
@@ -255,11 +255,11 @@ instance (Integral i) => Ord (DecimalRaw i) where
 instance (Integral i) => Num (DecimalRaw i) where
     (Decimal _ 0) + d = d
     d + (Decimal _ 0) = d
-    d1 + d2 = Decimal e $ fromIntegral (n1 + n2)
+    d1 + d2 = Decimal e $ (n1 + n2)
         where (e, n1, n2) = roundMax d1 d2
     (Decimal _ 0) - (Decimal e n) = Decimal e (-n)
     d - (Decimal _ 0) = d
-    d1 - d2 = Decimal e $ fromIntegral (n1 - n2)
+    d1 - d2 = Decimal e $ (n1 - n2)
         where (e, n1, n2) = roundMax d1 d2
     (Decimal _ 0) * _ = 0
     _ * (Decimal _ 0) = 0

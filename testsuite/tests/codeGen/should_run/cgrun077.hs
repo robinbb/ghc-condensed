@@ -71,15 +71,15 @@ tzcnt_slow :: Int -> Word -> Word
 tzcnt_slow size x = fromIntegral $ min size $ length $ takeWhile (== False) $ map (testBit x) [0 .. size - 1]
 
 test_lzCnt = test "lzcnt" lzcnt (lzcnt_slow (8 * SIZEOF_HSWORD))
-test_lzCnt8 = test "lzcnt8" lzcnt8 (lzcnt_slow 8 . fromIntegral . (mask 8 .&.))
-test_lzCnt16 = test "lzcnt16" lzcnt16 (lzcnt_slow 16 . fromIntegral . (mask 16 .&.))
-test_lzCnt32 = test "lzcnt32" lzcnt32 (lzcnt_slow 32 . fromIntegral . (mask 32 .&.))
+test_lzCnt8 = test "lzcnt8" lzcnt8 (lzcnt_slow 8 . (mask 8 .&.))
+test_lzCnt16 = test "lzcnt16" lzcnt16 (lzcnt_slow 16 . (mask 16 .&.))
+test_lzCnt32 = test "lzcnt32" lzcnt32 (lzcnt_slow 32 . (mask 32 .&.))
 test_lzCnt64 = test "lzcnt64" lzcnt64 (lzcnt_slow 64 . fromIntegral . (mask 64 .&.))
 
 test_tzCnt = test "tzcnt" tzcnt (tzcnt_slow (8 * SIZEOF_HSWORD))
-test_tzCnt8 = test "tzcnt8" tzcnt8 (tzcnt_slow 8 . fromIntegral . (mask 8 .&.))
-test_tzCnt16 = test "tzcnt16" tzcnt16 (tzcnt_slow 16 . fromIntegral . (mask 16 .&.))
-test_tzCnt32 = test "tzcnt32" tzcnt32 (tzcnt_slow 32 . fromIntegral . (mask 32 .&.))
+test_tzCnt8 = test "tzcnt8" tzcnt8 (tzcnt_slow 8 . (mask 8 .&.))
+test_tzCnt16 = test "tzcnt16" tzcnt16 (tzcnt_slow 16 . (mask 16 .&.))
+test_tzCnt32 = test "tzcnt32" tzcnt32 (tzcnt_slow 32 . (mask 32 .&.))
 test_tzCnt64 = test "tzcnt64" tzcnt64 (tzcnt_slow 64 . fromIntegral . (mask 64 .&.))
 
 mask n = (2 ^ n) - 1

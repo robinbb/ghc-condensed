@@ -375,7 +375,7 @@ recvBufMsgOv _ov s bufsizs clen flags = do
             sockaddr <- peekSocketAddress addrPtr `catchIOError` \_ -> getPeerName s
             hdr <- peek msgHdrPtr
             cmsgs <- parseCmsgs msgHdrPtr
-            let flags' = MsgFlag $ fromIntegral $ msgFlags hdr
+            let flags' = MsgFlag $ msgFlags hdr
             return (sockaddr, len, cmsgs, flags')
 
 #if !defined(mingw32_HOST_OS)

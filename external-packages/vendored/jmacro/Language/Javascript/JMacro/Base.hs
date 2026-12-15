@@ -687,7 +687,7 @@ instance (ToJExpr a, ToJExpr b, ToJExpr c, ToJExpr d, ToJExpr e, ToJExpr f) => T
     toJExpr (a,b,c,d,e,f) = ValExpr . JList $ [toJExpr a, toJExpr b, toJExpr c, toJExpr d, toJExpr e, toJExpr f]
 
 instance Num JExpr where
-    fromInteger = ValExpr . JInt . fromIntegral
+    fromInteger = ValExpr . JInt
     x + y = InfixExpr "+" x y
     x - y = InfixExpr "-" x y
     x * y = InfixExpr "*" x y

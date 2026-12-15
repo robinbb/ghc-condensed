@@ -18,7 +18,6 @@ import Control.Monad (Monad(return))
 import Data.Ord (Ord((<), (>=)))
 import Data.Int (Int)
 import System.IO (IO)
-import Prelude (fromIntegral)
 
 import qualified Data.ByteString as BS
 import Data.ByteString.Internal (ByteString (..))
@@ -120,6 +119,6 @@ mallocBS size = do
 --   This function returns the point where the next copy should start.
 copy :: Buffer -> ByteString -> IO Buffer
 copy ptr (PS fp o l) = withForeignPtr fp $ \p -> do
-    copyBytes ptr (p `plusPtr` o) (fromIntegral l)
+    copyBytes ptr (p `plusPtr` o) l
     return $ ptr `plusPtr` l
 {-# INLINE copy #-}

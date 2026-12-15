@@ -99,7 +99,7 @@ prefixedBinary = mappend "0b" . binary
 -- "77777416700"
 {-# INLINE octal #-}
 octal :: (FiniteBits a, Integral a) => a -> TextBuilder
-octal = customFixedNumeralSystem 3 (Codepoints.octalDigit . fromIntegral)
+octal = customFixedNumeralSystem 3 (Codepoints.octalDigit)
 
 -- |
 -- Same as 'octal', but with the \"0o\" prefix.
@@ -134,7 +134,7 @@ prefixedOctal = mappend "0o" . octal
 -- "fffe1dc0"
 {-# INLINE hexadecimal #-}
 hexadecimal :: (FiniteBits a, Integral a) => a -> TextBuilder
-hexadecimal = customFixedNumeralSystem 4 (Codepoints.hexDigit . fromIntegral)
+hexadecimal = customFixedNumeralSystem 4 (Codepoints.hexDigit)
 
 -- |
 -- Same as 'hexadecimal', but with the \"0x\" prefix.

@@ -113,7 +113,7 @@ instance ASN1Object PrivateKey where
                           : IntVal (private_q privKey)
                           : IntVal (private_dP privKey)
                           : IntVal (private_dQ privKey)
-                          : IntVal (fromIntegral $ private_qinv privKey)
+                          : IntVal (private_qinv privKey)
                           : End Sequence
                           : xs
     fromASN1 (Start Sequence

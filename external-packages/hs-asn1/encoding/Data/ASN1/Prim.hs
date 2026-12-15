@@ -59,7 +59,7 @@ import Data.Int (Int)
 import Data.String (String)
 import Text.Show (Show(show))
 import Prelude (Double, Fractional((/)), Integer,
-                Integral(div, divMod, mod, toInteger),
+                Integral(div, divMod, mod),
                 Num(negate, (*), (+), (-)),
                 RealFloat(decodeFloat, encodeFloat, isNaN), error,
                 fromIntegral, ($!))
@@ -127,7 +127,7 @@ encodePrimitiveData (OctetString b)     = putString b
 encodePrimitiveData Null                = B.empty
 encodePrimitiveData (OID oidv)          = putOID oidv
 encodePrimitiveData (Real d)            = putDouble d
-encodePrimitiveData (Enumerated i)      = putInteger $ fromIntegral i
+encodePrimitiveData (Enumerated i)      = putInteger $ i
 encodePrimitiveData (ASN1String cs)     = getCharacterStringRawData cs
 encodePrimitiveData (ASN1Time ty ti tz) = putTime ty ti tz
 encodePrimitiveData (Other _ _ b)       = b
@@ -213,7 +213,6 @@ decodePrimitive (ASN1Header Universal 0x1d _ _) p  = getCharacterString Characte
 decodePrimitive (ASN1Header Universal 0x1e _ _) p  = getCharacterString BMP p
 decodePrimitive (ASN1Header tc        tag  _ _) p  = Right $ Other tc tag p
 
-
 getBoolean :: Bool -> ByteString -> Either ASN1Error ASN1
 getBoolean isDer s =
     if B.length s == 1
@@ -280,7 +279,7 @@ getDoubleRaw s@(B.unsafeHead -> h)
           exponent = exp' - fromIntegral scaleFactor
           -- whatever is leftover is the mantissa, unsigned
           (_, mantissa) = uintOfBytes $ B.unsafeDrop (1 + fromIntegral expLength) s
-      Right $! encodeFloat (mkSigned $ toInteger mantissa) (fromIntegral exponent)
+      Right $! encodeFloat (mkSigned $ mantissa) (fromIntegral exponent)
 
 getExponentLength :: Int -> Word8 -> ByteString -> Either ASN1Error Word8
 getExponentLength len h s =

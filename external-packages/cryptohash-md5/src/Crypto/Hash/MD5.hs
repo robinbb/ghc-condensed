@@ -131,7 +131,7 @@ create' l f = do
     return $! x `seq` bs `seq` (bs,x)
 
 copyCtx :: Ptr Ctx -> Ptr Ctx -> IO ()
-copyCtx dst src = memcpy (castPtr dst) (castPtr src) (fromIntegral sizeCtx)
+copyCtx dst src = memcpy (castPtr dst) (castPtr src) sizeCtx
 
 withCtxCopy :: Ctx -> (Ptr Ctx -> IO ()) -> IO Ctx
 withCtxCopy (Ctx ctxB) f = Ctx `fmap` createCtx

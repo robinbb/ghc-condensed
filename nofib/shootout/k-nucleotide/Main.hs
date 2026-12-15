@@ -272,7 +272,7 @@ entryMatches :: Hashtable -> Entry -> Ptr Word8 -> IO Bool
 {-# INLINE entryMatches #-}
 entryMatches !ht !entry !key = do
     let eKey = keyOf entry
-    c <- memcmp key eKey (fromIntegral $ keySize ht)
+    c <- memcmp key eKey (keySize ht)
     if c == 0
         then return True
         else do

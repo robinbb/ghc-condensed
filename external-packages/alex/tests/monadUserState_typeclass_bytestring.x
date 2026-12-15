@@ -61,7 +61,7 @@ tokpred _ _ _ _ = True
 
 idtoken :: Read s => Int -> AlexInput -> Int64 -> Alex (Token s)
 idtoken n (_, _, s, _) len =
-  return (Id n (read ("\"" ++ Lazy.unpack (Lazy.take (fromIntegral len) s) ++
+  return (Id n (read ("\"" ++ Lazy.unpack (Lazy.take len s) ++
                       "\"")))
 
 data Token s = Id Int s | EOF deriving Eq

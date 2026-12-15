@@ -48,7 +48,6 @@ common common-options
   ghc-options:         -Wall
                        -Wnoncanonical-monad-instances
                        -Wcpp-undef
-                       -Widentities
                        -Wpartial-fields
                        -Wmissing-export-lists
                        -Wmissing-signatures

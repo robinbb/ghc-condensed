@@ -1,6 +1,4 @@
-{-# OPTIONS -Widentities #-}
-
--- Test warnings about identities
+-- Test the identity-conversion error
 
 module T4488 where
 

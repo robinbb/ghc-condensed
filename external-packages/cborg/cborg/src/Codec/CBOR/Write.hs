@@ -260,7 +260,7 @@ word64MP =
     condB (<= 0xff)       (fromIntegral >$< withConstHeader 24 P.word8) $
     condB (<= 0xffff)     (fromIntegral >$< withConstHeader 25 P.word16BE) $
     condB (<= 0xffffffff) (fromIntegral >$< withConstHeader 26 P.word32BE) $
-                          (fromIntegral >$< withConstHeader 27 P.word64BE)
+                          (withConstHeader 27 P.word64BE)
 
 {-
 From RFC 7049:
@@ -279,7 +279,7 @@ negInt64MP =
     condB (<= 0xff)       (fromIntegral >$< withConstHeader 0x38 P.word8) $
     condB (<= 0xffff)     (fromIntegral >$< withConstHeader 0x39 P.word16BE) $
     condB (<= 0xffffffff) (fromIntegral >$< withConstHeader 0x3a P.word32BE) $
-                          (fromIntegral >$< withConstHeader 0x3b P.word64BE)
+                          (withConstHeader 0x3b P.word64BE)
 
 {-
    Major types 0 and 1 are designed in such a way that they can be
@@ -539,7 +539,7 @@ tag64MP =
     condB (<= 0xff)       (fromIntegral >$< withConstHeader 0xd8 P.word8) $
     condB (<= 0xffff)     (fromIntegral >$< withConstHeader 0xd9 P.word16BE) $
     condB (<= 0xffffffff) (fromIntegral >$< withConstHeader 0xda P.word32BE) $
-                          (fromIntegral >$< withConstHeader 0xdb P.word64BE)
+                          (withConstHeader 0xdb P.word64BE)
 
 {-
    Major type 7:  floating-point numbers and simple data types that need

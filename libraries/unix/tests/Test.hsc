@@ -15,7 +15,7 @@ import Data.Function (($), (.))
 import Data.Eq (Eq((/=)))
 import Data.Ord (Ord(max, (<=), (>=)))
 import Data.String (String)
-import Prelude (Num((-)), fromIntegral)
+import Prelude (Num((-)))
 
 import Control.Applicative
 import Control.Concurrent
@@ -153,7 +153,7 @@ processGroup002 = testCase "processGroup002" $ do
   -- be a leader
   _ <- createProcessGroupFor pid
   pgid2 <- getProcessGroupID
-  pid @?= fromIntegral pgid2
+  pid @?= pgid2
   -- and join the parent again
   setProcessGroupIDOf pid ppgid
   pgid3 <- getProcessGroupID

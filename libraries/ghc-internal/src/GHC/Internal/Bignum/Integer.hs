@@ -1642,14 +1642,14 @@ call to `intToWord`, which is a no-op when compiled into machine code. Nowadays
 need N^2 pragmas to cover every case and it wouldn't cover user defined numeric
 types which don't belong to base.
 
-- `-Widentities` enables a warning to detect useless conversions via
-fromIntegral (since 0656c72a8f):
+- an identity conversion via fromIntegral is an error in this compiler
+  (GHC's `-Widentities` warning, since 0656c72a8f):
 
   > fromIntegral (1 :: Int) :: Int
 
-  <interactive>:3:21: warning: [-Widentities]
+  <interactive>:3:21: error: [GHC-04214]
       Call of fromIntegral :: Int -> Int
-        can probably be omitted
+        converts a type to itself: omit it
 
 
 - many rules were added (e.g. in e0c787c10f) to perform float-in transformations

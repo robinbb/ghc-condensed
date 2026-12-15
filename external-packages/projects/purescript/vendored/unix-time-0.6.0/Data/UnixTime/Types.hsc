@@ -104,11 +104,11 @@ instance Storable UnixTime where
 instance Binary UnixTime where
         -- Seconds are always encoded as Int64 to be portable.
         put (UnixTime (CTime sec) msec) = do
-            put (fromIntegral sec :: Int64)
+            put (sec :: Int64)
             put msec
         get = do
             sec <- get :: Get Int64
-            UnixTime (CTime (fromIntegral sec)) <$> get
+            UnixTime (CTime sec) <$> get
 #endif
 
 -- |

@@ -989,7 +989,6 @@ dsSpec poly_rhs (SpecPragE { spe_fn_nm = poly_nm
                            , spe_call  = the_call })
   -- SpecPragE case: See Note [Handling new-form SPECIALISE pragmas] in GHC.Tc.Gen.Sig
   = do { ds_call <- unsetGOptM Opt_EnableRewriteRules $ -- Note [Desugaring RULE left hand sides]
-                    unsetWOptM Opt_WarnIdentities     $
                     zapUnspecables $
                     dsLExpr the_call
        ; dsSpec_help poly_nm poly_id poly_rhs spec_inl bndrs ds_call }

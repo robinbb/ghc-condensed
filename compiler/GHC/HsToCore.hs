@@ -438,7 +438,6 @@ dsRule (L loc (HsRule { rd_name = name
                  -- Note [Free tyvars on rule LHS] in GHC.Tc.Zonk.Type
 
         ; lhs' <- unsetGOptM Opt_EnableRewriteRules $
-                  unsetWOptM Opt_WarnIdentities     $
                   zapUnspecables                    $
                   dsLExpr lhs   -- Note [Desugaring RULE left hand sides]
 
@@ -536,8 +535,9 @@ switching off EnableRewriteRules.  See GHC.HsToCore.Expr.dsExplicitList.
 
 That keeps the desugaring of list comprehensions simple too.
 
-Nor do we want to warn of conversion identities on the LHS;
-the rule is precisely to optimise them:
+Nor do we report conversion identities on the LHS, an error elsewhere
+(GHC.HsToCore.Expr reads the Nothing that `zapUnspecables` leaves in
+`dsl_unspecables` as "on a LHS"); the rule is precisely to optimise them:
   {-# RULES "fromRational/id" fromRational = id :: Rational -> Rational #-}
 
 Finally, the `zapUnspecables` is to implement (NC1) of

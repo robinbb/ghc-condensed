@@ -457,7 +457,7 @@ prop_getRemainingLazyByteString lbs = property $
     Done unused pos value ->
       and [ value == lbs
           , B.null unused
-          , fromIntegral pos == L.length lbs
+          , pos == L.length lbs
           ]
     _ -> False
 

@@ -8,7 +8,6 @@ import Data.List (map)
 import Control.Monad (Monad(return))
 import Data.String (String)
 import System.IO (IO)
-import Prelude (fromIntegral)
 
 import Data.Word
 import Foreign
@@ -31,4 +30,4 @@ pokeSockAddr p (SockAddrUnix path) = do
 foreign import ccall unsafe "string.h" memset :: Ptr a -> CInt -> CSize -> IO ()
 
 zeroMemory :: Ptr a -> CSize -> IO ()
-zeroMemory dest nbytes = memset dest 0 (fromIntegral nbytes)
+zeroMemory dest nbytes = memset dest 0 nbytes

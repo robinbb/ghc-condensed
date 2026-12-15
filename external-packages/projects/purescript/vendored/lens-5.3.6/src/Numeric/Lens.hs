@@ -64,7 +64,7 @@ import Numeric (readInt, showIntAtBase)
 -- through unmodified when re-extracted.
 integral :: (Integral a, Integral b) => Prism Integer Integer a b
 integral = prism toInteger $ \ i -> let a = fromInteger i in
-  if toInteger a == i
+  if a == i
   then Right a
   else Left i
 

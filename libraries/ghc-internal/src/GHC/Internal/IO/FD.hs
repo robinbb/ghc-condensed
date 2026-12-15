@@ -2,8 +2,6 @@
 {-# LANGUAGE CPP
            , BangPatterns
   #-}
-{-# OPTIONS_GHC -Wno-identities #-}
--- Whether there are identities depends on the platform
 {-# OPTIONS_HADDOCK not-home #-}
 -----------------------------------------------------------------------------
 -- |

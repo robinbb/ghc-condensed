@@ -170,12 +170,12 @@ readElfHeader logger bs = runGetOrThrow getHeader bs `catchIO` \_ -> do
           (2,1) -> return . Just $ ElfHeader
                            getWord16le
                            getWord32le
-                           (fmap fromIntegral getWord64le) 8
+                           (getWord64le) 8
           -- ELF 64, big endian
           (2,2) -> return . Just $ ElfHeader
                            getWord16be
                            getWord32be
-                           (fmap fromIntegral getWord64be) 8
+                           (getWord64be) 8
           _     -> fail "Invalid ELF header"
 
 
@@ -224,7 +224,7 @@ readElfSectionTable logger hdr bs = action `catchIO` \_ -> do
       let
         offSize0 = fromIntegral $ sectionTableOffset secTable + 8
                                   + 3 * fromIntegral (wordSize hdr)
-        offLink0 = fromIntegral $ offSize0 + fromIntegral (wordSize hdr)
+        offLink0 = offSize0 + fromIntegral (wordSize hdr)
 
       entryCount'     <- if sectionEntryCount secTable /= 0
                           then return (sectionEntryCount secTable)
@@ -281,7 +281,7 @@ readElfSectionByIndex logger hdr secTable i bs = action `catchIO` \_ -> do
       runGetOrThrow getLazyByteStringNul bs'
 
     action = do
-      (nameIndex,bs') <- getEntryByIndex (fromIntegral i)
+      (nameIndex,bs') <- getEntryByIndex i
       name            <- getEntryName (fromIntegral nameIndex)
       return (Just $ Section name bs')
 

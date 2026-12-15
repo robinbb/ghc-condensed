@@ -1535,7 +1535,7 @@ foreign import ccall unsafe "string.h" memset :: Ptr a -> CInt -> CSize -> IO ()
 
 -- | Zero a structure.
 zeroMemory :: Ptr a -> CSize -> IO ()
-zeroMemory dest nbytes = memset dest 0 (fromIntegral nbytes)
+zeroMemory dest nbytes = memset dest 0 nbytes
 
 
 ------------------------------------------------------------------------

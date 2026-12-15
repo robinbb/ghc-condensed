@@ -142,7 +142,7 @@ pngFiltering unpacker beginZeroes (imgWidth, imgHeight) str initialIdx = do
 
     folder thisLine otherLine (0 :: Int) initialIdx
 
-    where stride = fromIntegral beginZeroes
+    where stride = beginZeroes
           lastIdx = beginZeroes + imgWidth - 1
 
           -- The filter implementation are... well non-idiomatic
@@ -415,7 +415,7 @@ deinterlacer (PngIHdr { width = w, height = h, colourType  = imgKind
 generateGreyscalePalette :: Word8 -> PngPalette
 generateGreyscalePalette bits = Palette' (maxValue+1) vec
     where maxValue = 2 ^ bits - 1
-          vec = V.fromListN ((fromIntegral maxValue + 1) * 3) $ concat pixels
+          vec = V.fromListN ((maxValue + 1) * 3) $ concat pixels
           pixels = [[i, i, i] | n <- [0 .. maxValue]
                               , let i = fromIntegral $ n * (255 `div` maxValue)]
 

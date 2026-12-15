@@ -649,7 +649,7 @@ sslIOInner loc f ptr nbytes ssl
       withSSL ssl      $ \sslPtr ->
       do n <- f sslPtr (castPtr ptr) $ fromIntegral nbytes
          if n > 0 then
-             return $ SSLDone $ fromIntegral n
+             return $ SSLDone $ n
            else
              do err <- _ssl_get_error sslPtr n
                 case err of

@@ -34,7 +34,6 @@ common default-extensions
 
 common compile-options
   ghc-options: -Wall
-               -Widentities
   default-language: GHC2021
 
 executable ucd2haskell

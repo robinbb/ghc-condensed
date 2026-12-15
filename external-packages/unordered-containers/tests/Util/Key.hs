@@ -74,7 +74,7 @@ arbitraryHash = do
 
 -- | Mask out most bits to produce more collisions
 moreCollisions :: Int -> Int
-moreCollisions w = fromIntegral (w .&. moreCollisionsMask)
+moreCollisions w = (w .&. moreCollisionsMask)
 
 -- | Bitmask for @moreCollisions@
 moreCollisionsMask :: Int

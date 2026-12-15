@@ -314,7 +314,7 @@ instance BinaryParam (Endianness, Int, ImageFileDirectory) ExifData where
       fetcher ImageFileDirectory { ifdType = TypeShort, ifdCount = count } | count > 2 =
           align ifd $ ExifShorts <$> getVec count getE
       fetcher ImageFileDirectory { ifdType = TypeLong, ifdCount = 1 } =
-          pure . ExifLong . fromIntegral $ ifdOffset ifd
+          pure . ExifLong $ ifdOffset ifd
       fetcher ImageFileDirectory { ifdType = TypeLong, ifdCount = count } | count > 1 =
           align ifd $ ExifLongs <$> getVec count getE
       fetcher _ = pure ExifNone

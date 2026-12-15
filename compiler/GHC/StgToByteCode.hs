@@ -2027,7 +2027,7 @@ generateCCall d0 s p (CCallSpec target _ safety) result_ty args
                  (push_fo, _) <- pushAtom d p aa
                  -- The ptr points at the header.  Advance it over the
                  -- header and then pretend this is an Addr#.
-                 let code = push_fo `snocOL` SWIZZLE 0 (fromIntegral hdr_sz)
+                 let code = push_fo `snocOL` SWIZZLE 0 hdr_sz
                  return ((code, NVRep AddrRep) : rest)
          pargs d (aa:az) =  do (code_a, sz_a) <- pushAtom d p aa
                                rest <- pargs (d + sz_a) az
@@ -2551,15 +2551,15 @@ mkMultiBranch maybe_ncons raw_ways = do
          notd_ways = sortBy (comparing fst) not_defaults
 
          testLT (DiscrI i) fail_label = TESTLT_I i fail_label
-         testLT (DiscrI8 i) fail_label = TESTLT_I8 (fromIntegral i) fail_label
-         testLT (DiscrI16 i) fail_label = TESTLT_I16 (fromIntegral i) fail_label
-         testLT (DiscrI32 i) fail_label = TESTLT_I32 (fromIntegral i) fail_label
-         testLT (DiscrI64 i) fail_label = TESTLT_I64 (fromIntegral i) fail_label
+         testLT (DiscrI8 i) fail_label = TESTLT_I8 i fail_label
+         testLT (DiscrI16 i) fail_label = TESTLT_I16 i fail_label
+         testLT (DiscrI32 i) fail_label = TESTLT_I32 i fail_label
+         testLT (DiscrI64 i) fail_label = TESTLT_I64 i fail_label
          testLT (DiscrW i) fail_label = TESTLT_W i fail_label
-         testLT (DiscrW8 i) fail_label = TESTLT_W8 (fromIntegral i) fail_label
-         testLT (DiscrW16 i) fail_label = TESTLT_W16 (fromIntegral i) fail_label
-         testLT (DiscrW32 i) fail_label = TESTLT_W32 (fromIntegral i) fail_label
-         testLT (DiscrW64 i) fail_label = TESTLT_W64 (fromIntegral i) fail_label
+         testLT (DiscrW8 i) fail_label = TESTLT_W8 i fail_label
+         testLT (DiscrW16 i) fail_label = TESTLT_W16 i fail_label
+         testLT (DiscrW32 i) fail_label = TESTLT_W32 i fail_label
+         testLT (DiscrW64 i) fail_label = TESTLT_W64 i fail_label
          testLT (DiscrF i) fail_label = TESTLT_F i fail_label
          testLT (DiscrD i) fail_label = TESTLT_D i fail_label
          testLT (DiscrP i) fail_label = TESTLT_P i fail_label
@@ -2567,14 +2567,14 @@ mkMultiBranch maybe_ncons raw_ways = do
 
          testEQ (DiscrI i) fail_label = TESTEQ_I i fail_label
          testEQ (DiscrI8 i) fail_label = TESTEQ_I8 (fromIntegral i) fail_label
-         testEQ (DiscrI16 i) fail_label = TESTEQ_I16 (fromIntegral i) fail_label
-         testEQ (DiscrI32 i) fail_label = TESTEQ_I32 (fromIntegral i) fail_label
-         testEQ (DiscrI64 i) fail_label = TESTEQ_I64 (fromIntegral i) fail_label
+         testEQ (DiscrI16 i) fail_label = TESTEQ_I16 i fail_label
+         testEQ (DiscrI32 i) fail_label = TESTEQ_I32 i fail_label
+         testEQ (DiscrI64 i) fail_label = TESTEQ_I64 i fail_label
          testEQ (DiscrW i) fail_label = TESTEQ_W i fail_label
-         testEQ (DiscrW8 i) fail_label = TESTEQ_W8 (fromIntegral i) fail_label
-         testEQ (DiscrW16 i) fail_label = TESTEQ_W16 (fromIntegral i) fail_label
-         testEQ (DiscrW32 i) fail_label = TESTEQ_W32 (fromIntegral i) fail_label
-         testEQ (DiscrW64 i) fail_label = TESTEQ_W64 (fromIntegral i) fail_label
+         testEQ (DiscrW8 i) fail_label = TESTEQ_W8 i fail_label
+         testEQ (DiscrW16 i) fail_label = TESTEQ_W16 i fail_label
+         testEQ (DiscrW32 i) fail_label = TESTEQ_W32 i fail_label
+         testEQ (DiscrW64 i) fail_label = TESTEQ_W64 i fail_label
          testEQ (DiscrF i) fail_label = TESTEQ_F i fail_label
          testEQ (DiscrD i) fail_label = TESTEQ_D i fail_label
          testEQ (DiscrP i) fail_label = TESTEQ_P i fail_label
@@ -2710,7 +2710,7 @@ mkSlideW !n !ws
     | ws == 0
     = nilOL
     | otherwise
-    = unitOL (SLIDE n $ fromIntegral ws)
+    = unitOL (SLIDE n $ ws)
 
 
 

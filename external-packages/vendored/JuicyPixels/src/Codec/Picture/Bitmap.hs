@@ -398,7 +398,7 @@ instance BmpEncodable Pixel8 where
     bitsPerPixel _ = 8
     bmpEncode (Image {imageWidth = w, imageHeight = h, imageData = arr}) =
       forM_ [h - 1, h - 2 .. 0] $ \l -> putVector $ runST $ encodeLine l
-        where stride = fromIntegral $ linePadding 8 w
+        where stride = linePadding 8 w
               putVector vec = putByteString $ blitVector vec 0 lineWidth
               lineWidth = w + stride
 
@@ -453,7 +453,7 @@ instance BmpEncodable PixelRGB8 where
     bmpEncode (Image {imageWidth = w, imageHeight = h, imageData = arr}) =
        forM_ [h - 1, h - 2 .. 0] $ \l -> putVector $ runST $ putLine l
         where
-          stride = fromIntegral . linePadding 24 $ w
+          stride = linePadding 24 $ w
 
           putVector vec = putByteString $ blitVector vec 0 (w * 3 + stride)
 
@@ -990,8 +990,8 @@ encodeBitmapWithPaletteAndMetadata metas pal@(BmpPalette palette) img =
   runPut $ put hdr >> put info >> putPalette pal >> bmpEncode img
                    >> putICCProfile colorProfileData
 
-    where imgWidth = fromIntegral $ imageWidth img
-          imgHeight = fromIntegral $ imageHeight img
+    where imgWidth = imageWidth img
+          imgHeight = imageHeight img
           (dpiX, dpiY) = extractDpiOfMetadata metas
           cs = Met.lookup Met.ColorSpace metas
           colorType = case cs of

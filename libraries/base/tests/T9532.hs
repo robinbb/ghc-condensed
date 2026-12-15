@@ -46,7 +46,7 @@ main = do
         checkCLZ (fromIntegral w64 :: Word8)
         checkCLZ (fromIntegral w64 :: Word16)
         checkCLZ (fromIntegral w64 :: Word32)
-        checkCLZ (fromIntegral w64 :: Word64)
+        checkCLZ (w64 :: Word64)
 
         checkCLZ (fromIntegral w64 :: Int)
         checkCLZ (fromIntegral w64 :: Int8)
@@ -58,7 +58,7 @@ main = do
         checkCTZ (fromIntegral w64 :: Word8)
         checkCTZ (fromIntegral w64 :: Word16)
         checkCTZ (fromIntegral w64 :: Word32)
-        checkCTZ (fromIntegral w64 :: Word64)
+        checkCTZ (w64 :: Word64)
 
         checkCTZ (fromIntegral w64 :: Int)
         checkCTZ (fromIntegral w64 :: Int8)

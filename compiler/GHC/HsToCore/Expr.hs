@@ -753,13 +753,19 @@ ds_app_var (L loc fun_id) hs_args core_args
            _ -> ds_app_finish fun_id core_args }
 
   -----------------------
-  -- Warn about identities for (fromInteger :: Integer -> Integer) etc
+  -- An identity conversion, (fromInteger :: Integer -> Integer) etc, is an
+  -- error with no flag (it was the -Widentities warning), except on the
+  -- left-hand side of a RULE or in a SPECIALISE call, whose point is to
+  -- optimise it: there dsl_unspecables is Nothing (see zapUnspecables).
   -- They all have a type like:  forall <tvs>. <cxt> => arg_ty -> res_ty
   | getUnique fun_id `elem` numericConversionKeys
   , let (conv_ty, _) = apply_invis_args fun_id core_args
   , Just (arg_ty, res_ty) <- splitVisibleFunTy_maybe conv_ty
-  = do { dflags <- getDynFlags
-       ; when (wopt Opt_WarnIdentities dflags
+  = do { mb_unspecables <- getUnspecables
+       ; generated <- getGeneratedDs
+       ; let on_lhs = case mb_unspecables of { Nothing -> True; Just _ -> False }
+       ; when (not on_lhs                 -- not on a RULE LHS or SPECIALISE call
+               && not generated           -- nor in a derived instance's code
                && arg_ty `eqType` res_ty)  $
          -- So we are converting  ty -> ty
          diagnosticDs (DsIdentitiesFound fun_id conv_ty)

@@ -395,14 +395,14 @@ tests =
 #endif
 
   , testProperty "length" $
-    \x -> B.length x === fromIntegral (length (B.unpack x))
+    \x -> B.length x === (length (B.unpack x))
   , testProperty "count" $
-    \(toElem -> c) x -> B.count c x === fromIntegral (length (List.elemIndices c (B.unpack x)))
+    \(toElem -> c) x -> B.count c x === (length (List.elemIndices c (B.unpack x)))
   -- for long strings, the multiplier is non-round (and not power of 2)
   -- to ensure non-trivial prefix or suffix of the string is handled outside any possible SIMD-based loop,
   -- which typically handles chunks of 16 or 32 or 64 etc bytes.
   , testProperty "count (long strings)" $
-    \(toElem -> c) x (Positive n) -> B.count c x * fromIntegral n === B.count c (B.concat $ replicate n x)
+    \(toElem -> c) x (Positive n) -> B.count c x * n === B.count c (B.concat $ replicate n x)
   , testProperty "filter" $
     \f x -> B.unpack (B.filter f x) === filter f (B.unpack x)
   , testProperty "filter compose" $
@@ -417,15 +417,15 @@ tests =
   , testProperty "find" $
     \f x -> B.find f x === find f (B.unpack x)
   , testProperty "findIndex" $
-    \f x -> B.findIndex f x === fmap fromIntegral (List.findIndex f (B.unpack x))
+    \f x -> B.findIndex f x === (List.findIndex f (B.unpack x))
 #ifndef BYTESTRING_SHORT
   , testProperty "findIndexEnd" $
-    \f x -> B.findIndexEnd f x === fmap fromIntegral (findIndexEnd f (B.unpack x))
+    \f x -> B.findIndexEnd f x === (findIndexEnd f (B.unpack x))
 #endif
   , testProperty "findIndices" $
-    \f x -> B.findIndices f x === fmap fromIntegral (List.findIndices f (B.unpack x))
+    \f x -> B.findIndices f x === (List.findIndices f (B.unpack x))
   , testProperty "findIndices ==" $
-    \(toElem -> c) x -> B.findIndices (== c) x === fmap fromIntegral (List.findIndices (== c) (B.unpack x))
+    \(toElem -> c) x -> B.findIndices (== c) x === (List.findIndices (== c) (B.unpack x))
 
   , testProperty "elem" $
     \(toElem -> c) x -> B.elem c x === elem c (B.unpack x)
@@ -434,13 +434,13 @@ tests =
     \(toElem -> c) x -> B.notElem c x === notElem c (B.unpack x)
 #endif
   , testProperty "elemIndex" $
-    \(toElem -> c) x -> B.elemIndex c x === fmap fromIntegral (List.elemIndex c (B.unpack x))
+    \(toElem -> c) x -> B.elemIndex c x === (List.elemIndex c (B.unpack x))
 #ifndef BYTESTRING_SHORT
   , testProperty "elemIndexEnd" $
-    \(toElem -> c) x -> B.elemIndexEnd c x === fmap fromIntegral (elemIndexEnd c (B.unpack x))
+    \(toElem -> c) x -> B.elemIndexEnd c x === (elemIndexEnd c (B.unpack x))
 #endif
   , testProperty "elemIndices" $
-    \(toElem -> c) x -> B.elemIndices c x === fmap fromIntegral (List.elemIndices c (B.unpack x))
+    \(toElem -> c) x -> B.elemIndices c x === (List.elemIndices c (B.unpack x))
 
   , testProperty "isPrefixOf" $
     \x y -> B.isPrefixOf x y === List.isPrefixOf (B.unpack x) (B.unpack y)
@@ -460,7 +460,7 @@ tests =
   , testProperty "map compose" $
     \f g x -> B.map (toElem . f) (B.map (toElem . g) x) === B.map (toElem . f . toElem . g) x
   , testProperty "replicate" $
-    \n (toElem -> c) -> B.unpack (B.replicate (fromIntegral n) c) === replicate n c
+    \n (toElem -> c) -> B.unpack (B.replicate n c) === replicate n c
   , testProperty "replicate 0" $
     \(toElem -> c) -> B.unpack (B.replicate 0 c) === replicate 0 c
 
@@ -670,7 +670,7 @@ tests =
 #ifndef BYTESTRING_LAZY
   , testProperty "unfoldrN" $
     \n f (toElem -> c) -> B.unpack (fst (B.unfoldrN n (fmap (first toElem) . f) c)) ===
-      take (fromIntegral n) (List.unfoldr (fmap (first toElem) . f) c)
+      take n (List.unfoldr (fmap (first toElem) . f) c)
   , testProperty "unfoldrN replicate" $
     \n (toElem -> c) -> fst (B.unfoldrN n (\t -> Just (t, t)) c) === B.replicate n c
   , testProperty "unfoldr" $

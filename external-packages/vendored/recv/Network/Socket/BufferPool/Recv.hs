@@ -15,13 +15,12 @@ import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Right))
 import Data.Bool (otherwise)
 import Data.Function (($), (.))
-import Data.Functor ((<$>))
 import Control.Monad (Monad(return))
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord((<=), (>=)))
 import Data.Int (Int)
 import System.IO (IO)
-import Prelude (Num((-)), error, fromIntegral)
+import Prelude (Num((-)), error)
 
 import qualified Data.ByteString as BS
 import Data.ByteString.Internal (ByteString (..), unsafeCreate)
@@ -51,7 +50,7 @@ receiveNoWait sock pool = tryWithBufferPool pool $ \ptr size ->
     -- Both EAGAIN and real errors map to a negative result, deferring
     -- to the blocking path so errors surface there with their errno
     -- intact.
-    fromIntegral <$> recvBufNoWait sock ptr size
+    recvBufNoWait sock ptr size
 
 -- | Like 'receive' but the caller can give up on it: whichever settles
 --   first decides, 'Left' when the 'STM' action fires, 'Right' when data

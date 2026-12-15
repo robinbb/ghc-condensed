@@ -17,7 +17,7 @@ import Data.Function (($))
 import Control.Monad (Monad(return))
 import Data.Ord (Ord(max, (<=), (>)))
 import Data.Int (Int)
-import Prelude (Double, Fractional((/)), Integer, Integral(quot, toInteger),
+import Prelude (Double, Fractional((/)), Integer, Integral(quot),
                 Num(fromInteger, (*), (+), (-)), RealFloat(encodeFloat),
                 ($!))
 import Data.Complex -- 1.3
@@ -132,7 +132,6 @@ diverge cmplx radius =  magnitude cmplx > radius
 The mandelbrot set can be trivially parallelised by ``mapping''
 the @whenDiverge@ function over a complex plain of values.
 
-
 \begin{code}
 parallelMandel:: [[Complex Double]] -> Int -> Double -> [Int]
 parallelMandel mat limit radius
@@ -198,7 +197,7 @@ and points on a complex plain.
               (y + (((coerce t) * (y' - y)) / (fromInteger screenY))))
 
       coerce::Integer -> Double
-      coerce  s   = encodeFloat (toInteger s) 0
+      coerce  s   = encodeFloat s 0
 \end{code}
 
 The complex plain is initialised, and the mandelbrot set is calculated.
@@ -216,10 +215,8 @@ The complex plain is initialised, and the mandelbrot set is calculated.
 
       radius = (max (x'-x) (y'-y)) / 2.0
 
-
       prettyRGB::Int -> (Int,Int,Int)
       prettyRGB s = let t = (lIMIT - s) in (s,t,t)
-
 
 data AList a = ANil | ASing a | Append (AList a) (AList a) | AList [a]
 

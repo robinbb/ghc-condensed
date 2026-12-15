@@ -169,7 +169,7 @@ decodeRefineAc params _ block eobrun
 
               (  r, _) -> do
                   val <- getBitVal
-                  idx' <- updateCoeffs (fromIntegral r) idx
+                  idx' <- updateCoeffs r idx
                   when (idx' <= maxIndex) $
                        lift $ (block `MS.unsafeWrite` idx') val
                   unpack $ idx' + 1

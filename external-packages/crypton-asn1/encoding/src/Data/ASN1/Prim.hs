@@ -123,7 +123,7 @@ encodePrimitiveData (OctetString b)     = putString b
 encodePrimitiveData Null                = B.empty
 encodePrimitiveData (OID oidv)          = putOID oidv
 encodePrimitiveData (Real d)            = putDouble d
-encodePrimitiveData (Enumerated i)      = putInteger $ fromIntegral i
+encodePrimitiveData (Enumerated i)      = putInteger $ i
 encodePrimitiveData (ASN1String cs)     = getCharacterStringRawData cs
 encodePrimitiveData (ASN1Time ty ti tz) = putTime ty ti tz
 encodePrimitiveData (Other _ _ b)       = b
@@ -285,7 +285,7 @@ getDoubleRaw s@(B.unsafeHead -> h)
           exponent = exp' - fromIntegral scaleFactor
           -- whatever is leftover is the mantissa, unsigned
           (_, mantissa) = uintOfBytes $ B.unsafeDrop (1 + fromIntegral expLength) s
-      Right $! encodeFloat (mkSigned $ toInteger mantissa) (fromIntegral exponent)
+      Right $! encodeFloat (mkSigned $ mantissa) (fromIntegral exponent)
 
 getExponentLength :: Int -> Word8 -> ByteString -> Either ASN1Error Word8
 getExponentLength len h s =

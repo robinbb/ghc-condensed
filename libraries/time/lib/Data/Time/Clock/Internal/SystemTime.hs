@@ -92,7 +92,7 @@ getTAISystemTime = Nothing
 #elif defined(HAVE_CLOCK_GETTIME) && !defined(__MHS__)
 -- Use hi-res clock_gettime
 timespecToSystemTime :: CTimespec -> SystemTime
-timespecToSystemTime (MkCTimespec (CTime s) (CLong ns)) = (MkSystemTime (fromIntegral s) (fromIntegral ns))
+timespecToSystemTime (MkCTimespec (CTime s) (CLong ns)) = (MkSystemTime s (fromIntegral ns))
 
 timespecToDiffTime :: CTimespec -> DiffTime
 timespecToDiffTime (MkCTimespec (CTime s) ns) = (fromIntegral s) + (fromIntegral ns) * 1E-9

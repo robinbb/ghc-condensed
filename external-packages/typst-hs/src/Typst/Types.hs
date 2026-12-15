@@ -348,7 +348,7 @@ instance FromVal RE where
 instance FromVal Integer where
   fromVal val =
     case val of
-      VInteger x -> pure $ fromIntegral x
+      VInteger x -> pure $ x
       VFloat x -> pure $ floor x
       VRatio x -> pure $ floor x
       VBoolean x -> pure $ if x then 1 else 0

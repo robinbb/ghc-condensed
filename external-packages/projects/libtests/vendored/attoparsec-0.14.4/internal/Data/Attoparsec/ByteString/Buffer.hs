@@ -119,7 +119,7 @@ append (Buf fp0 off0 len0 cap0 gen0) !fp1 !off1 !len1 =
           poke (castPtr ptr0) newgen
           memcpy (ptr0 `plusPtr` (off0+len0))
                  (ptr1 `plusPtr` off1)
-                 (fromIntegral len1)
+                 len1
           return (Buf fp0 off0 newlen cap0 newgen)
         else do
           let newcap = newlen * 2
@@ -128,9 +128,9 @@ append (Buf fp0 off0 len0 cap0 gen0) !fp1 !off1 !len1 =
             let ptr    = ptr_ `plusPtr` genSize
                 newgen = 1 :: Int
             poke (castPtr ptr_) newgen
-            memcpy ptr (ptr0 `plusPtr` off0) (fromIntegral len0)
+            memcpy ptr (ptr0 `plusPtr` off0) len0
             memcpy (ptr `plusPtr` len0) (ptr1 `plusPtr` off1)
-                   (fromIntegral len1)
+                   len1
             return (Buf fp genSize newlen newcap newgen)
 
 length :: Buffer -> Int

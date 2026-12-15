@@ -1497,7 +1497,7 @@ isPrefixOf (BS x1 l1) (BS x2 l2)
     | l2 < l1   = False
     | otherwise = accursedUnutterablePerformIO $ unsafeWithForeignPtr x1 $ \p1 ->
         unsafeWithForeignPtr x2 $ \p2 -> do
-            i <- memcmp p1 p2 (fromIntegral l1)
+            i <- memcmp p1 p2 l1
             return $! i == 0
 
 -- | /O(n)/ The 'stripPrefix' function takes two ByteStrings and returns 'Just'
@@ -1525,7 +1525,7 @@ isSuffixOf (BS x1 l1) (BS x2 l2)
     | l2 < l1   = False
     | otherwise = accursedUnutterablePerformIO $ unsafeWithForeignPtr x1 $ \p1 ->
         unsafeWithForeignPtr x2 $ \p2 -> do
-            i <- memcmp p1 (p2 `plusPtr` (l2 - l1)) (fromIntegral l1)
+            i <- memcmp p1 (p2 `plusPtr` (l2 - l1)) l1
             return $! i == 0
 
 -- | /O(n)/ The 'stripSuffix' function takes two ByteStrings and returns 'Just'
@@ -1752,7 +1752,7 @@ sort (BS input l)
         go i   !ptr = do n <- peekElemOff arr i
                          when (n /= 0) $
                            fillBytes ptr (fromIntegral @Int @Word8 i) n
-                         go (i + 1) (ptr `plusPtr` fromIntegral n)
+                         go (i + 1) (ptr `plusPtr` n)
     unsafeWithForeignPtr p (go 0)
   where
     -- Count the number of occurrences of each byte.

@@ -52,7 +52,7 @@ send s lbs = do
                 loop
                     cs
                     (q `plusPtr` sizeOf (IOVec nullPtr 0))
-                    (k + fromIntegral len)
+                    (k + len)
                     (niovs + 1)
             | otherwise = f niovs
         loop _ _ _ niovs = f niovs

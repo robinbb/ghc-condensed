@@ -340,7 +340,7 @@ foreign import  CALLCONV unsafe  "getprotobyname"
 getProtocolByNumber :: N.ProtocolNumber -> IO ProtocolEntry
 getProtocolByNumber num = withLock $ do
  throwNoSuchThingIfNull "Network.BSD.getProtocolByNumber" ("no such protocol number: " ++ show num)
-   $ c_getprotobynumber (fromIntegral num)
+   $ c_getprotobynumber num
  >>= peek
 
 foreign import CALLCONV unsafe  "getprotobynumber"
@@ -545,7 +545,7 @@ instance Storable NetworkEntry where
         return (NetworkEntry {
                         networkName      = n_name,
                         networkAliases   = n_aliases,
-                        networkFamily    = N.unpackFamily (fromIntegral (n_addrtype :: CInt)),
+                        networkFamily    = N.unpackFamily (n_addrtype :: CInt),
                         networkAddress   = n_net
                 })
 

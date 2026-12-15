@@ -89,14 +89,14 @@ instance Binary a => GBinaryGet (K1 i a) where
 
 instance ( GSumPut  a, GSumPut  b
          , SumSize    a, SumSize    b) => GBinaryPut (a :+: b) where
-    gput | PUTSUM(Word8) | PUTSUM(Word16) | PUTSUM(Word32) | PUTSUM(Word64)
+    gput | PUTSUM(Word8) | PUTSUM(Word16) | PUTSUM(Word32) | (size - 1) <= maxBound = putSum (0 :: Word64) size
          | otherwise = sizeError "encode" size
       where
         size = unTagged (sumSize :: Tagged (a :+: b) Word64)
 
 instance ( GSumGet  a, GSumGet  b
          , SumSize    a, SumSize    b) => GBinaryGet (a :+: b) where
-    gget | GETSUM(Word8) | GETSUM(Word16) | GETSUM(Word32) | GETSUM(Word64)
+    gget | GETSUM(Word8) | GETSUM(Word16) | GETSUM(Word32) | (size - 1) <= maxBound = (get :: Get Word64) >>= checkGetSum size
          | otherwise = sizeError "decode" size
       where
         size = unTagged (sumSize :: Tagged (a :+: b) Word64)

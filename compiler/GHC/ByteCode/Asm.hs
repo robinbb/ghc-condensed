@@ -370,7 +370,7 @@ mkBitmapArray :: Word -> [StgWord] -> UArray Int Word
 -- of a BCO object.
 mkBitmapArray bsize bitmap
   = Array.listArray (0, length bitmap) $
-      fromIntegral bsize : map (fromInteger . fromStgWord) bitmap
+      bsize : map (fromInteger . fromStgWord) bitmap
 
 
 data Operand

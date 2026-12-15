@@ -572,7 +572,7 @@ mkJumpInstr id = [TAIL36 (OpReg W64 tmpReg) (TBlock (id))]
 mkStackAllocInstr :: Platform -> Int -> [Instr]
 mkStackAllocInstr _platform n
   | n == 0 = []
-  | n > 0 && fitsInNbits 12 (fromIntegral n) =
+  | n > 0 && fitsInNbits 12 n =
       [ ANN (text "Alloc stack") $ SUB sp sp (OpImm (ImmInt n)) ]
   | n > 0 =
      [
@@ -585,7 +585,7 @@ mkStackAllocInstr _platform n = pprPanic "mkStackAllocInstr" (int n)
 mkStackDeallocInstr :: Platform -> Int -> [Instr]
 mkStackDeallocInstr _platform  n
   | n == 0 = []
-  | n > 0 && fitsInNbits 12 (fromIntegral n) =
+  | n > 0 && fitsInNbits 12 n =
       [ ANN (text "Dealloc stack") $ ADD sp sp (OpImm (ImmInt n)) ]
   | n > 0 =
      [

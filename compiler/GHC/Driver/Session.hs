@@ -2321,7 +2321,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnRedundantConstraints -> warnSpec x
   Opt_WarnInconsistentFlags -> warnSpec x
   Opt_WarnInlineRuleShadowing -> warnSpec x
-  Opt_WarnIdentities -> warnSpec x
   Opt_WarnMissingImportList -> warnSpec x
   Opt_WarnMissingExportList -> warnSpec x
   Opt_WarnMissingLocalSignatures -> warnSpec x

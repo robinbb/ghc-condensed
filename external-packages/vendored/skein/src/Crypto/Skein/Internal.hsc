@@ -61,7 +61,6 @@ import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return), MonadFail(fail))
 import Data.Eq (Eq((==)))
 import System.IO (IO)
-import Prelude (fromIntegral)
 
 -- from base
 import Foreign
@@ -105,30 +104,30 @@ instance Storable Skein256Ctx where
     alignment _ = 16
     peek ptr =
         fmap S256Ctx $ BI.create size256Ctx $ \bptr ->
-            BI.memcpy bptr (castPtr ptr) (fromIntegral size256Ctx)
+            BI.memcpy bptr (castPtr ptr) size256Ctx
     poke ptr (S256Ctx bs) =
         BU.unsafeUseAsCString bs $ \bs_ptr ->
-            BI.memcpy (castPtr ptr) (castPtr bs_ptr) (fromIntegral size256Ctx)
+            BI.memcpy (castPtr ptr) (castPtr bs_ptr) size256Ctx
 
 instance Storable Skein512Ctx where
     sizeOf    _ = size512Ctx
     alignment _ = 16
     peek ptr =
         fmap S512Ctx $ BI.create size512Ctx $ \bptr ->
-            BI.memcpy bptr (castPtr ptr) (fromIntegral size512Ctx)
+            BI.memcpy bptr (castPtr ptr) size512Ctx
     poke ptr (S512Ctx bs) =
         BU.unsafeUseAsCString bs $ \bs_ptr ->
-            BI.memcpy (castPtr ptr) (castPtr bs_ptr) (fromIntegral size512Ctx)
+            BI.memcpy (castPtr ptr) (castPtr bs_ptr) size512Ctx
 
 instance Storable Skein1024Ctx where
     sizeOf    _ = size1024Ctx
     alignment _ = 16
     peek ptr =
         fmap S1024Ctx $ BI.create size1024Ctx $ \bptr ->
-            BI.memcpy bptr (castPtr ptr) (fromIntegral size1024Ctx)
+            BI.memcpy bptr (castPtr ptr) size1024Ctx
     poke ptr (S1024Ctx bs) =
         BU.unsafeUseAsCString bs $ \bs_ptr ->
-            BI.memcpy (castPtr ptr) (castPtr bs_ptr) (fromIntegral size1024Ctx)
+            BI.memcpy (castPtr ptr) (castPtr bs_ptr) size1024Ctx
 
 foreign import ccall unsafe "skein.h Skein_256_Init" skein256Init  :: Ptr Skein256Ctx  -> CSize -> IO CInt
 foreign import ccall unsafe "skein.h Skein_512_Init" skein512Init  :: Ptr Skein512Ctx  -> CSize -> IO CInt
@@ -153,7 +152,6 @@ foreign import ccall unsafe "skein.h Skein1024_Final_Pad" skein1024FinalPad :: P
 foreign import ccall unsafe "skein.h Skein_256_Output" skein256Output  :: Ptr Skein256Ctx  -> Ptr Word8 -> IO CInt
 foreign import ccall unsafe "skein.h Skein_512_Output" skein512Output  :: Ptr Skein512Ctx  -> Ptr Word8 -> IO CInt
 foreign import ccall unsafe "skein.h Skein1024_Output" skein1024Output :: Ptr Skein1024Ctx -> Ptr Word8 -> IO CInt
-
 
 -- | Pass to @InitExt@ to get sequential processing.
 sKEIN_SEQUENTIAL :: Word64

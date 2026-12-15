@@ -5,7 +5,7 @@ import Data.Function (($))
 import Data.String (String)
 import Data.Monoid (Monoid(mconcat))
 import System.IO (IO, putStrLn)
-import Prelude (fromIntegral)
+import Prelude (fromIntegral, id)
 
 import GHC.Int
 import GHC.Word
@@ -42,7 +42,7 @@ main = do
 ---------------------------------------------------------------
 
 word64_to_word64:: Word64 -> Word64
-word64_to_word64 = fromIntegral
+word64_to_word64 = id
 
 word64_to_word32:: Word64 -> Word32
 word64_to_word32 = fromIntegral
@@ -99,7 +99,7 @@ word32_to_word64:: Word32 -> Word64
 word32_to_word64 = fromIntegral
 
 word32_to_word32:: Word32 -> Word32
-word32_to_word32 = fromIntegral
+word32_to_word32 = id
 
 word32_to_word16:: Word32 -> Word16
 word32_to_word16 = fromIntegral
@@ -156,7 +156,7 @@ word16_to_word32:: Word16 -> Word32
 word16_to_word32 = fromIntegral
 
 word16_to_word16:: Word16 -> Word16
-word16_to_word16 = fromIntegral
+word16_to_word16 = id
 
 word16_to_word8:: Word16 -> Word8
 word16_to_word8 = fromIntegral
@@ -213,7 +213,7 @@ word8_to_word16:: Word8 -> Word16
 word8_to_word16 = fromIntegral
 
 word8_to_word8:: Word8 -> Word8
-word8_to_word8 = fromIntegral
+word8_to_word8 = id
 
 word8_to_int64:: Word8 -> Int64
 word8_to_int64 = fromIntegral
@@ -270,7 +270,7 @@ int64_to_word8:: Int64 -> Word8
 int64_to_word8 = fromIntegral
 
 int64_to_int64:: Int64 -> Int64
-int64_to_int64 = fromIntegral
+int64_to_int64 = id
 
 int64_to_int32:: Int64 -> Int32
 int64_to_int32 = fromIntegral
@@ -327,7 +327,7 @@ int32_to_int64:: Int32 -> Int64
 int32_to_int64 = fromIntegral
 
 int32_to_int32:: Int32 -> Int32
-int32_to_int32 = fromIntegral
+int32_to_int32 = id
 
 int32_to_int16:: Int32 -> Int16
 int32_to_int16 = fromIntegral
@@ -384,7 +384,7 @@ int16_to_int32:: Int16 -> Int32
 int16_to_int32 = fromIntegral
 
 int16_to_int16:: Int16 -> Int16
-int16_to_int16 = fromIntegral
+int16_to_int16 = id
 
 int16_to_int8:: Int16 -> Int8
 int16_to_int8 = fromIntegral
@@ -441,7 +441,7 @@ int8_to_int16:: Int8 -> Int16
 int8_to_int16 = fromIntegral
 
 int8_to_int8:: Int8 -> Int8
-int8_to_int8 = fromIntegral
+int8_to_int8 = id
 
 int8_to_cchar:: Int8 -> CChar
 int8_to_cchar = fromIntegral
@@ -498,7 +498,7 @@ cchar_to_int8:: CChar -> Int8
 cchar_to_int8 = fromIntegral
 
 cchar_to_cchar:: CChar -> CChar
-cchar_to_cchar = fromIntegral
+cchar_to_cchar = id
 
 cchar_to_cushort:: CChar -> CUShort
 cchar_to_cushort = fromIntegral
@@ -555,7 +555,7 @@ cushort_to_cchar:: CUShort -> CChar
 cushort_to_cchar = fromIntegral
 
 cushort_to_cushort:: CUShort -> CUShort
-cushort_to_cushort = fromIntegral
+cushort_to_cushort = id
 
 cushort_to_cuint:: CUShort -> CUInt
 cushort_to_cuint = fromIntegral
@@ -612,7 +612,7 @@ cuint_to_cushort:: CUInt -> CUShort
 cuint_to_cushort = fromIntegral
 
 cuint_to_cuint:: CUInt -> CUInt
-cuint_to_cuint = fromIntegral
+cuint_to_cuint = id
 
 cuint_to_culong:: CUInt -> CULong
 cuint_to_culong = fromIntegral
@@ -669,7 +669,7 @@ culong_to_cuint:: CULong -> CUInt
 culong_to_cuint = fromIntegral
 
 culong_to_culong:: CULong -> CULong
-culong_to_culong = fromIntegral
+culong_to_culong = id
 
 culong_to_cullong:: CULong -> CULLong
 culong_to_cullong = fromIntegral
@@ -726,7 +726,7 @@ cullong_to_culong:: CULLong -> CULong
 cullong_to_culong = fromIntegral
 
 cullong_to_cullong:: CULLong -> CULLong
-cullong_to_cullong = fromIntegral
+cullong_to_cullong = id
 
 cullong_to_cschar:: CULLong -> CSChar
 cullong_to_cschar = fromIntegral
@@ -783,7 +783,7 @@ cschar_to_cullong:: CSChar -> CULLong
 cschar_to_cullong = fromIntegral
 
 cschar_to_cschar:: CSChar -> CSChar
-cschar_to_cschar = fromIntegral
+cschar_to_cschar = id
 
 cschar_to_cshort:: CSChar -> CShort
 cschar_to_cshort = fromIntegral
@@ -840,7 +840,7 @@ cshort_to_cschar:: CShort -> CSChar
 cshort_to_cschar = fromIntegral
 
 cshort_to_cshort:: CShort -> CShort
-cshort_to_cshort = fromIntegral
+cshort_to_cshort = id
 
 cshort_to_cint:: CShort -> CInt
 cshort_to_cint = fromIntegral
@@ -897,7 +897,7 @@ cint_to_cshort:: CInt -> CShort
 cint_to_cshort = fromIntegral
 
 cint_to_cint:: CInt -> CInt
-cint_to_cint = fromIntegral
+cint_to_cint = id
 
 cint_to_clong:: CInt -> CLong
 cint_to_clong = fromIntegral
@@ -954,7 +954,7 @@ clong_to_cint:: CLong -> CInt
 clong_to_cint = fromIntegral
 
 clong_to_clong:: CLong -> CLong
-clong_to_clong = fromIntegral
+clong_to_clong = id
 
 clong_to_cllong:: CLong -> CLLong
 clong_to_cllong = fromIntegral
@@ -1011,5 +1011,5 @@ cllong_to_clong:: CLLong -> CLong
 cllong_to_clong = fromIntegral
 
 cllong_to_cllong:: CLLong -> CLLong
-cllong_to_cllong = fromIntegral
+cllong_to_cllong = id
 

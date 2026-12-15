@@ -30,7 +30,7 @@ instance Diagnostic DsMessage where
     DsIdentitiesFound conv_fn type_of_conv
       -> mkSimpleDecorated $
            vcat [ text "Call of" <+> ppr conv_fn <+> dcolon <+> ppr type_of_conv
-                , nest 2 $ text "can probably be omitted"
+                , nest 2 $ text "converts a type to itself: omit it"
                 ]
     DsOverflowedLiterals i tc bounds _possiblyUsingNegativeLiterals
       -> let msg = case bounds of
@@ -241,7 +241,7 @@ instance Diagnostic DsMessage where
   diagnosticReason = \case
     DsUnknownMessage m          -> diagnosticReason m
     DsEmptyEnumeration          -> ErrorWithoutFlag
-    DsIdentitiesFound{}         -> WarningWithFlag Opt_WarnIdentities
+    DsIdentitiesFound{}         -> ErrorWithoutFlag
     DsOverflowedLiterals{}      -> ErrorWithoutFlag
     DsRedundantBangPatterns{}   -> WarningWithFlag Opt_WarnRedundantBangPatterns
     DsOverlappingPatterns{}     -> ErrorWithoutFlag

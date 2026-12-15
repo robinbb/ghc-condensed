@@ -59,7 +59,6 @@ common common-options
 
   ghc-options:         -Wall
                        -Wcompat
-                       -Widentities
                        +RTS -A8m -RTS
   if impl(ghc >= 8.0)
     ghc-options:       -Wredundant-constraints

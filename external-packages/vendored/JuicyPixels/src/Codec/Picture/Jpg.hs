@@ -48,7 +48,6 @@ import Control.Applicative( pure, (<$>) )
 
 import Control.Applicative( (<|>) )
 
-import Control.Arrow( (>>>) )
 import Control.Monad( when, forM_ )
 import Control.Monad.ST( ST, runST )
 import Control.Monad.Trans( lift )
@@ -369,7 +368,7 @@ jpgMachineStep (JpgScanBlob hdr raw_data) = do
                          { dcHuffmanTree = dcTree
                          , acHuffmanTree = acTree
                          , componentIndex = comp
-                         , restartInterval = fromIntegral restart
+                         , restartInterval = restart
                          , componentWidth = xSampling
                          , componentHeight = ySampling
                          , subSampling = componentSubSampling
@@ -485,7 +484,7 @@ decodeImage frame quants lst outImage = do
             (subX, subY) = subSampling comp
         dc <- lift $ dcArray `M.unsafeRead` compIdx
         (dcCoeff, block) <-
-              decompressMacroBlock dcTree acTree qTable zigZagArray $ fromIntegral dc
+              decompressMacroBlock dcTree acTree qTable zigZagArray $ dc
         lift $ (dcArray `M.unsafeWrite` compIdx) dcCoeff
         let verticalLimited = y == imageMcuHeight - 1
         if (x == imageMcuWidth - 1) || verticalLimited then
@@ -705,15 +704,15 @@ serializeMacroBlock :: BoolWriteStateRef s
                     -> MutableMacroBlock s Int32
                     -> ST s ()
 serializeMacroBlock !st !dcCode !acCode !blk =
- (blk `M.unsafeRead` 0) >>= (fromIntegral >>> encodeDc) >> writeAcs (0, 1) >> return ()
+ (blk `M.unsafeRead` 0) >>= (encodeDc) >> writeAcs (0, 1) >> return ()
   where writeAcs acc@(_, 63) =
-            (blk `M.unsafeRead` 63) >>= (fromIntegral >>> encodeAcCoefs acc) >> return ()
+            (blk `M.unsafeRead` 63) >>= (encodeAcCoefs acc) >> return ()
         writeAcs acc@(_, i ) =
-            (blk `M.unsafeRead`  i) >>= (fromIntegral >>> encodeAcCoefs acc) >>= writeAcs
+            (blk `M.unsafeRead`  i) >>= (encodeAcCoefs acc) >>= writeAcs
 
         encodeDc n = writeBits' st (fromIntegral code) (fromIntegral bitCount)
                         >> when (ssss /= 0) (encodeInt st ssss n)
-            where ssss = powerOf $ fromIntegral n
+            where ssss = powerOf $ n
                   (bitCount, code) = dcCode `V.unsafeIndex` fromIntegral ssss
 
         encodeAc 0         0 = writeBits' st (fromIntegral code) $ fromIntegral bitCount
@@ -725,7 +724,7 @@ serializeMacroBlock !st !dcCode !acCode !blk =
         encodeAc zeroCount n =
           writeBits' st (fromIntegral code) (fromIntegral bitCount) >> encodeInt st ssss n
             where rrrr = zeroCount `unsafeShiftL` 4
-                  ssss = powerOf $ fromIntegral n
+                  ssss = powerOf $ n
                   rrrrssss = rrrr .|. ssss
                   (bitCount, code) = acCode `V.unsafeIndex` fromIntegral rrrrssss
 

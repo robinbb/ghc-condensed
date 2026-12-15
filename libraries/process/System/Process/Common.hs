@@ -52,7 +52,6 @@ import Data.Eq (Eq)
 import Data.String (String)
 import Text.Show (Show(show))
 import System.IO (FilePath, IO)
-import Prelude (fromIntegral)
 
 import Control.Concurrent
 import Control.Exception
@@ -190,7 +189,6 @@ data CmdSpec
       --
   deriving (Show, Eq)
 
-
 -- | construct a `ShellCommand` from a string literal
 --
 -- @since 1.2.1.0
@@ -304,7 +302,7 @@ pfdToHandle pfd mode =
 rawFdToHandle :: FD -> IOMode -> IO Handle
 rawFdToHandle fd mode = do
   let filepath = "fd:" ++ show fd
-  (fD,fd_type) <- FD.mkFD (fromIntegral fd) mode
+  (fD,fd_type) <- FD.mkFD fd mode
                        (Just (Stream,0,0)) -- avoid calling fstat()
                        False {-is_socket-}
                        False {-non-blocking-}
@@ -315,7 +313,6 @@ rawFdToHandle fd mode = do
   let enc = localeEncoding
 #endif
   mkHandleFromFD fD' fd_type filepath mode False {-is_socket-} (Just enc)
-
 
 #if defined(mingw32_HOST_OS) && !defined(__IO_MANAGER_WINIO__)
 type HANDLE = Ptr ()

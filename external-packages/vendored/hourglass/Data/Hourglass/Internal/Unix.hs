@@ -64,7 +64,7 @@ systemGetElapsedP = allocaBytesAligned sofTimespec 8 $ \ptr -> do
         sofCLong = sizeOf (0 :: CLong)
 #if (MIN_VERSION_base(4,5,0))
         toElapsedP :: CTime -> CLong -> ElapsedP
-        toElapsedP (CTime sec) nsec = ElapsedP (Elapsed $ Seconds (fromIntegral sec)) (fromIntegral nsec)
+        toElapsedP (CTime sec) nsec = ElapsedP (Elapsed $ Seconds sec) (fromIntegral nsec)
 #else
         toElapsedP :: CLong -> CLong -> ElapsedP
         toElapsedP sec         nsec = ElapsedP (Elapsed $ Seconds (fromIntegral sec)) (fromIntegral nsec)
@@ -78,7 +78,7 @@ systemGetElapsed = allocaBytesAligned sofTimespec 8 $ \ptr -> do
   where sofTimespec = sizeOf (0 :: CTime) + sizeOf (0 :: CLong)
 #if (MIN_VERSION_base(4,5,0))
         toElapsed :: CTime -> Elapsed
-        toElapsed (CTime sec) = Elapsed $ Seconds (fromIntegral sec)
+        toElapsed (CTime sec) = Elapsed $ Seconds sec
 #else
         toElapsed :: CLong -> Elapsed
         toElapsed sec         = Elapsed $ Seconds (fromIntegral sec)

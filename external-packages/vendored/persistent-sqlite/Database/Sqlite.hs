@@ -377,7 +377,7 @@ unsafeUseAsCStringLenNoNull
 unsafeUseAsCStringLenNoNull bs cb
     | BS.null bs = cb (intPtrToPtr 1) 0
     | otherwise = BSU.unsafeUseAsCStringLen bs $ \(ptr, len) ->
-        cb ptr (fromIntegral len)
+        cb ptr len
 
 foreign import ccall "sqlite3_bind_blob"
   bindBlobC :: Ptr () -> Int -> Ptr () -> Int -> Ptr () -> IO Int
@@ -514,7 +514,7 @@ columnBlob (Statement statement) columnIndex = do
   BSI.create size (\resultPtr -> do
                      dataPtr <- columnBlobC statement columnIndex
                      if dataPtr /= nullPtr
-                        then BSI.memcpy resultPtr (castPtr dataPtr) (fromIntegral size)
+                        then BSI.memcpy resultPtr (castPtr dataPtr) size
                         else return ())
 
 foreign import ccall "sqlite3_column_int64"

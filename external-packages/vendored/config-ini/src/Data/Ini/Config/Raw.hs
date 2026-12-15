@@ -43,7 +43,6 @@ import Data.String (String)
 import Data.Semigroup (Semigroup((<>)))
 import Data.Monoid (Monoid(mempty))
 import Text.Show (Show)
-import Prelude (fromIntegral)
 
 import Control.Monad (void)
 import qualified Data.Foldable as F
@@ -244,7 +243,7 @@ pPair leading = do
     )
 
 getCurrentLine :: Parser Int
-getCurrentLine = (fromIntegral . unPos . sourceLine) `fmap` getSourcePos
+getCurrentLine = (unPos . sourceLine) `fmap` getSourcePos
 
 -- | Serialize an INI file to text, complete with any comments which
 -- appear in the INI structure, and retaining the aesthetic details
