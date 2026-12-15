@@ -29,8 +29,8 @@ data DsMessage
   -- | Simply wraps a generic 'Diagnostic' message.
   = DsUnknownMessage (UnknownDiagnosticFor DsMessage)
 
-    {-| DsEmptyEnumeration is a warning (controlled by the -Wempty-enumerations flag) that is
-        emitted if an enumeration is empty.
+    {-| DsEmptyEnumeration is an error with no flag (it was the
+        -Wempty-enumerations warning), reported if an enumeration is empty.
 
         Example(s):
 
@@ -75,6 +75,8 @@ data DsMessage
   | DsIdentitiesFound !Id   -- The conversion function
                       !Type -- The type of conversion
 
+  -- A literal outside the range of its type: an error with no flag (it
+  -- was the -Woverflowed-literals warning).
   | DsOverflowedLiterals !Integer
                          !Name
                          !(Maybe (MinBound, MaxBound))

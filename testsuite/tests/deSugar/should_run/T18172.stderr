@@ -1,37 +1,37 @@
-<interactive>:2:3: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:2:3: error: [GHC-97441]
     Literal -1 is out of the Word8 range 0..255
 
-<interactive>:3:2: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:3:2: error: [GHC-97441]
     Literal 256 is out of the Word8 range 0..255
 
-<interactive>:6:3: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:6:3: error: [GHC-97441]
     Literal -2 is out of the Word8 range 0..255
 
-<interactive>:7:2: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:7:2: error: [GHC-97441]
     Literal 257 is out of the Word8 range 0..255
 
-<interactive>:9:3: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:9:3: error: [GHC-97441]
     Literal -3 is out of the Word8 range 0..255
 
-<interactive>:10:2: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:10:2: error: [GHC-97441]
     Literal 258 is out of the Word8 range 0..255
 
-<interactive>:12:11: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:12:11: error: [GHC-97441]
     Literal -4 is out of the Word8 range 0..255
 
-<interactive>:13:10: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:13:10: error: [GHC-97441]
     Literal 259 is out of the Word8 range 0..255
 
-<interactive>:15:7: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:15:7: error: [GHC-97441]
     Literal 260 is out of the Word8 range 0..255
 
-<interactive>:16:13: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:16:13: error: [GHC-97441]
     Literal 261 is out of the Word8 range 0..255
 
-<interactive>:17:3: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:17:3: error: [GHC-97441]
     Literal 262 is out of the Word8 range 0..255
 
-<interactive>:17:8: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:17:8: error: [GHC-97441]
     Literal 65536 is out of the Word16 range 0..65535
 
 <interactive>:19:1: error: [GHC-83865]
@@ -46,7 +46,7 @@
     • In the expression: [100 .. 263] :: [Word8]
       In an equation for ‘it’: it = [100 .. 263] :: [Word8]
 
-<interactive>:23:12: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:23:12: error: [GHC-97441]
     Literal 264 is out of the Word8 range 0..255
 
 <interactive>:25:1: error: [GHC-87543]

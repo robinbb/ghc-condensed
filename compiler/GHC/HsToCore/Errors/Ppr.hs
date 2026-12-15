@@ -240,9 +240,9 @@ instance Diagnostic DsMessage where
 
   diagnosticReason = \case
     DsUnknownMessage m          -> diagnosticReason m
-    DsEmptyEnumeration          -> WarningWithFlag Opt_WarnEmptyEnumerations
+    DsEmptyEnumeration          -> ErrorWithoutFlag
     DsIdentitiesFound{}         -> WarningWithFlag Opt_WarnIdentities
-    DsOverflowedLiterals{}      -> WarningWithFlag Opt_WarnOverflowedLiterals
+    DsOverflowedLiterals{}      -> ErrorWithoutFlag
     DsRedundantBangPatterns{}   -> WarningWithFlag Opt_WarnRedundantBangPatterns
     DsOverlappingPatterns{}     -> ErrorWithoutFlag
     DsInaccessibleRhs{}         -> ErrorWithoutFlag

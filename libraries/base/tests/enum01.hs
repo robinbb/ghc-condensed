@@ -216,12 +216,8 @@ testEnumChar = do
      -- [x..y] aka enumFromTo
   printTest ((take 7 (['a' .. 'e'])))
   printTest ((take 4 (['a' .. 'a'])))
-  printTest ((take 7 (['b' .. 'a'])))
-  printTest ((take 7 (['e' .. 'a'])))
   -- printTest ((take 7 (['\250' .. '\255'])))
   do{ putStr ( "    " ++ "(take 7 (['\\250' .. '\\255']))" ++ " = " ) ; print (take 7 (['\250' .. '\255'])) }
-  -- printTest ((take 7 (['\5' .. '\0'])))
-  do{ putStr ( "    " ++ "(take 7 (['\\5' .. '\\0']))" ++ " = " ) ; print (take 7 (['\5' .. '\0'])) }
 
      -- [x,y..z] aka enumFromThenTo
   printTest ((take 7 ['f','e' .. 'b']))
@@ -230,7 +226,6 @@ testEnumChar = do
   printTest ((take 7 ['b','c' .. 'b']))
   printTest ((take 7 ['c','b' .. 'c']))
   printTest ((take 7 ['c','b' .. 'b']))
-  printTest ((take 7 ['c','d' .. 'b']))
   -- printTest ((take 7 ['\251', '\252' .. maxBound]))
   do{ putStr ( "    " ++ "(take 7 ['\\251', '\\252' .. maxBound])" ++ " = " ) ; print (take 7 ['\251', '\252' .. maxBound]) }
   -- printTest ((take 7 ['\5', '\4' .. minBound]))

@@ -1,0 +1,6 @@
+T9533b.hs:8:8: error: [GHC-97441]
+    Literal 18446744073709551617 is out of the Int range -2147483648..2147483647
+
+T9533b.hs:11:14: error: [GHC-97441]
+    Literal 18446744073709551617 is out of the Int range -2147483648..2147483647
+

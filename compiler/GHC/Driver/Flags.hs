@@ -866,8 +866,6 @@ codeGenFlags = EnumSet.fromList
 data WarningFlag =
 -- See Note [Updating flag description in the User's Guide] in GHC.Driver.Session
      Opt_WarnRedundantConstraints
-   | Opt_WarnOverflowedLiterals
-   | Opt_WarnEmptyEnumerations
    | Opt_WarnMissingImportList
    | Opt_WarnMissingSignatures
    | Opt_WarnMissingLocalSignatures
@@ -960,7 +958,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnDerivingDefaults                        -> "deriving-defaults" :| []
   Opt_WarnDerivingTypeable                        -> "deriving-typeable" :| []
   Opt_WarnDodgyForeignImports                     -> "dodgy-foreign-imports" :| []
-  Opt_WarnEmptyEnumerations                       -> "empty-enumerations" :| []
   Opt_WarnRedundantConstraints                    -> "redundant-constraints" :| []
   Opt_WarnInlineRuleShadowing                     -> "inline-rule-shadowing" :| []
   Opt_WarnIdentities                              -> "identities" :| []
@@ -975,7 +972,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnNonCanonicalMonadInstances              -> "noncanonical-monad-instances" :| []
   Opt_WarnNonCanonicalMonoidInstances             -> "noncanonical-monoid-instances" :| []
   Opt_WarnOrphans                                 -> "orphans" :| []
-  Opt_WarnOverflowedLiterals                      -> "overflowed-literals" :| []
   Opt_WarnMissedSpecs                             -> "missed-specialisations" :| ["missed-specializations"]
   Opt_WarnAllMissedSpecs                          -> "all-missed-specialisations" :| ["all-missed-specializations"]
   Opt_WarnSafe                                    -> "safe" :| []
@@ -1128,8 +1124,6 @@ standardWarnings -- see Note [Documenting warning flags]
         Opt_WarnDeferredOutOfScopeVariables,
         Opt_WarnPartialTypeSignatures,
         Opt_WarnDerivingDefaults,
-        Opt_WarnOverflowedLiterals,
-        Opt_WarnEmptyEnumerations,
         Opt_WarnAmbiguousFields,
         Opt_WarnUnsupportedCallingConventions,
         Opt_WarnDodgyForeignImports,

@@ -80,10 +80,10 @@ main = do
     putStrLn "Int8X16#"
     let
       !i8_1 = packInt8X16#
-        (# 1#Int8, 2#Int8, -5#Int8, 128#Int8
-        ,  1#Int8, 2#Int8, -5#Int8, 128#Int8
-        ,  1#Int8, 2#Int8, -5#Int8, 128#Int8
-        ,  1#Int8, 2#Int8, -5#Int8, 128#Int8
+        (# 1#Int8, 2#Int8, -5#Int8, -128#Int8
+        ,  1#Int8, 2#Int8, -5#Int8, -128#Int8
+        ,  1#Int8, 2#Int8, -5#Int8, -128#Int8
+        ,  1#Int8, 2#Int8, -5#Int8, -128#Int8
         #)
       !i8_2 = packInt8X16#
         (# 0#Int8, 2#Int8, 5#Int8, 32#Int8

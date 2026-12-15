@@ -1,9 +1,9 @@
 
-T7881.hs:11:6: warning: [GHC-10190] [-Wempty-enumerations (in -Wdefault)]
+T7881.hs:11:6: error: [GHC-10190]
     Enumeration is empty
 
-T7881.hs:29:6: warning: [GHC-10190] [-Wempty-enumerations (in -Wdefault)]
+T7881.hs:29:6: error: [GHC-10190]
     Enumeration is empty
 
-T7881.hs:35:6: warning: [GHC-10190] [-Wempty-enumerations (in -Wdefault)]
+T7881.hs:35:6: error: [GHC-10190]
     Enumeration is empty

@@ -11,11 +11,11 @@ test('T9178', [], multimod_compile, ['T9178', '-Wall'])
 test('T9230', normal, compile_fail, ['-fdiagnostics-show-caret'])
 
 test('T10908', normal, compile, [''])
-test('T10930', normal, compile, [''])
-test('T10930b', normal, compile, [''])
+test('T10930', normal, compile_fail, [''])
+test('T10930b', normal, compile_fail, [''])
 test('T11077', normal, compile, ['-Wmissing-exported-signatures'])
-test('T13256', normal, compile, [''])
-test('T15460', normal, compile, [''])
+test('T13256', normal, compile_fail, [''])
+test('T15460', normal, compile_fail, [''])
 test('PluralS', normal, compile, [''])
 
 # T12574 Test that suggest current flag over deprecated
@@ -30,7 +30,7 @@ test('MissingMod', normal, multimod_compile, ['MissingMod', '-Wmissing-home-modu
 test('T16551', [extra_files(['T16551/'])], multimod_compile, ['T16551/A.hs T16551/B.hs', '-Wmissing-home-modules'])
 
 
-test('Overflow', expect_broken_for(16543, ['hpc']), compile, [''])
+test('Overflow', expect_broken_for(16543, ['hpc']), compile_fail, [''])
 
 test('UnusedPackages', [ normalise_version('bytestring')
                        , normalise_version('base')
@@ -43,7 +43,7 @@ test('T23212', [normalise_version('ghc-prim')
                ], multimod_compile,
     ['T23212', '-v0 -package=ghc-prim -Werror -Wunused-packages'])
 
-test('T18402', normal, compile, [''])
+test('T18402', normal, compile_fail, [''])
 
 test('T19564a', normal, compile, [''])
 test('T19564b', normal, compile, [''])

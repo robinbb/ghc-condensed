@@ -36,9 +36,8 @@ The primitive numeric types allowed are:
 - ``Word#``
 
 All types permit any positive and negative Haskell integer lexeme. Defining a
-literal with a value that can't fit in its requested type will emit an overflow
-warning by default, the same as boxed numeric literals (see
-:ghc-flag:`-Woverflowed-literals`).
+literal with a value that can't fit in its requested type is an error, the
+same as for boxed numeric literals (see :ref:`overflowed-literals`).
 
 As with :extension:`MagicHash`, this extension does not bring anything into
 scope, nor change any semantics. The syntax only applies to numeric literals.

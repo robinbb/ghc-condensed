@@ -47,7 +47,7 @@ main = do
     print (W8#  (c_f_word8  (int8ToWord8#   (intToInt8# 255#))))
     print (W16# (c_f_word16 (int16ToWord16# (intToInt16# 65535#))))
     print (W32# (c_f_word32 (int32ToWord32# (intToInt32# 4294967295#))))
-    print (W64# (c_f_word64 (int64ToWord64# (intToInt64# 18446744073709551615#))))
+    print (W64# (c_f_word64 (int64ToWord64# (intToInt64# -1#))))
 
     print (F# (c_f_float 3.0#))
     print (D# (c_f_double 909.0## 909.0##))

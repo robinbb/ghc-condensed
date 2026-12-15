@@ -4,10 +4,6 @@
 {-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE UnboxedTuples         #-}
 
---Reproducer uses 64bit literals in reverseWord.
---It's ok to truncate those in x86
-{-# OPTIONS_GHC -Wno-overflowed-literals #-}
-
 module Bug (reverseInPlace, Bit(..), UVector(..), ByteArray(..)) where
 
 import Control.Monad ((>>=), (>>))

@@ -1,5 +1,4 @@
 {-# LANGUAGE MagicHash, ExtendedLiterals #-}
-{-# OPTIONS_GHC -Wno-overflowed-literals #-}
 
 module Ex where
 

@@ -2,12 +2,13 @@ module Main where
 
 import Data.Eq ((==))
 import Control.Monad ((>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool(False, True))
 import Data.Word (Word)
 import System.IO (print, putStrLn)
 import Prelude (Num((+)))
+import Prelude (Bounded(maxBound))
 
 f :: Word -> Bool
 f n = case n+1 of
@@ -17,4 +18,4 @@ f n = case n+1 of
 
 main = do
    putStrLn "Word: wrap (0-1)"
-   print (f (-1))
+   print (f maxBound)

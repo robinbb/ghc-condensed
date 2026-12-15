@@ -1,9 +1,6 @@
 {-# LANGUAGE MagicHash, ExtendedLiterals #-}
 {-# LANGUAGE UnboxedSums, UnboxedTuples #-}
 
--- needed on 32bit
-{-# OPTIONS_GHC -Wno-overflowed-literals #-}
-
 module Ex where
 
 import Prelude (fromInteger)

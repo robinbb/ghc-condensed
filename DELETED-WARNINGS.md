@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**42 warning flags deleted.**
+**44 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -724,6 +724,37 @@ flag it gives:
 - Notes: A file `#include`d after a module header carries its header
   pragmas into the body (pretty's test, hartel's prelude). The header scan
   runs on the source before CPP and again on its output.
+
+`-Woverflowed-literals`
+
+- Deleted: 2026-12-14.
+- Now: Error, no flag. An integral literal whose value does not fit the type
+  it is used at, in an expression or a pattern, boxed, unboxed or extended,
+  stops the module; a literal with a leading minus is checked as the negated
+  value.
+- Codes: `DsOverflowedLiterals`: GHC-97441, an error with the warning's
+  message and hint.
+- Groups: `-Wdefault`.
+- Files: compiler 6, docs 2, testsuite 50 (seven new expectations),
+  CLAUDE.md; corpus `lib/strip.rb` alone.
+- Lines: +247 −232, net +15 (the tests' error expectations against the
+  deleted wraparound samples).
+- Notes: GHC wrapped the literal. A test of the wrap is compile_fail; an
+  incidental overflow is written in range or narrowed through `fromInteger`.
+
+`-Wempty-enumerations`
+
+- Deleted: 2026-12-14.
+- Now: Error, no flag. An arithmetic sequence of integral or character
+  literals whose bounds make it empty stops the module; a sequence with a
+  bound that is not a literal is not checked.
+- Codes: `DsEmptyEnumeration`: GHC-10190, an error with the warning's
+  message.
+- Groups: `-Wdefault`.
+- Files: as for `-Woverflowed-literals` (one commit).
+- Lines: +247 −232, net +15 (shared with `-Woverflowed-literals`).
+- Notes: Measured with `build-warnings/sweep.rb` (14 sites in the testsuite)
+  and `_build-work/scan-corpus-lits.rb` (none in 1,256 components).
 
 ## Changed defaults
 

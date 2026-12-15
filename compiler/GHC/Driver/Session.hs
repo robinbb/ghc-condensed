@@ -2319,7 +2319,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnDerivingDefaults -> warnSpec x
   Opt_WarnDerivingTypeable -> warnSpec x
   Opt_WarnDodgyForeignImports -> warnSpec x
-  Opt_WarnEmptyEnumerations -> warnSpec x
   Opt_WarnRedundantConstraints -> warnSpec x
   Opt_WarnInconsistentFlags -> warnSpec x
   Opt_WarnInlineRuleShadowing -> warnSpec x
@@ -2335,7 +2334,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnNonCanonicalMonadInstances -> warnSpec x
   Opt_WarnNonCanonicalMonoidInstances -> warnSpec x
   Opt_WarnOrphans -> warnSpec x
-  Opt_WarnOverflowedLiterals -> warnSpec x
   Opt_WarnMissedSpecs -> warnSpec x
   Opt_WarnAllMissedSpecs -> warnSpec x
   Opt_WarnSafe -> warnSpec' x setWarnSafe

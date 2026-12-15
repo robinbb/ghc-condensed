@@ -1096,8 +1096,7 @@ dsArithSeq expr (From from)
   = App <$> dsExpr expr <*> dsLExpr from
 dsArithSeq expr (FromTo from to)
   = do fam_envs <- dsGetFamInstEnvs
-       dflags <- getDynFlags
-       warnAboutEmptyEnumerations fam_envs dflags from Nothing to
+       warnAboutEmptyEnumerations fam_envs from Nothing to
        expr' <- dsExpr expr
        from' <- dsLExpr from
        to'   <- dsLExpr to
@@ -1106,8 +1105,7 @@ dsArithSeq expr (FromThen from thn)
   = mkApps <$> dsExpr expr <*> mapM dsLExpr [from, thn]
 dsArithSeq expr (FromThenTo from thn to)
   = do fam_envs <- dsGetFamInstEnvs
-       dflags <- getDynFlags
-       warnAboutEmptyEnumerations fam_envs dflags from (Just thn) to
+       warnAboutEmptyEnumerations fam_envs from (Just thn) to
        expr' <- dsExpr expr
        from' <- dsLExpr from
        thn'  <- dsLExpr thn

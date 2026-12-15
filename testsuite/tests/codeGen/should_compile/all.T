@@ -114,7 +114,7 @@ test('T18397', normal, compile, ['-O0'])
 
 test('T15570',
    when(unregisterised(), skip),
-   compile, ['-Wno-overflowed-literals'])
+   compile, [''])
    # skipped with CmmToC because it generates a warning:
    #   warning: integer constant is so large that it is unsigned
 

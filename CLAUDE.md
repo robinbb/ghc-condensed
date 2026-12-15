@@ -908,6 +908,31 @@ under `ignore_stderr`, showed only in the run (the rerun finds the three
 names only in haskell-src-exts's own lexer tables and happy's benchmark
 grammar).
 
+An overflowed literal and an empty enumeration are errors with no flag as
+well (2026-12-14, `DELETED-WARNINGS.md`): an integral literal that does not
+fit the type it is used at, boxed, unboxed or extended, in an expression or
+a pattern (GHC-97441; a literal with a leading minus is checked as the
+negated value, so `-128 :: Int8` passes), and an arithmetic sequence of
+integral or character literals whose bounds make it empty (GHC-10190; a
+bound that is not a literal is not checked), under `-w` too; GHC wrapped the
+literal and built the empty list. The fix is the wrapped value written out
+(`-128#Int8` for `128#Int8`, the minimum `Int` as `-0x8000000000000000`, a
+negative hex for an unsigned spelling of a negative `Int`), `maxBound`, or a
+run-time conversion (`fromInteger 2316287658 :: Word8` in T5785, whose point
+is the narrowing), and a test of the wrap itself is compile_fail with the
+error (T9533, T9533b, T10246, extendedliterals02), with `-ws-32` and
+`-ws-64` variants wherever the message names the `Int` or `Word` range. Both
+flags were in `-Wdefault`, so the build log is the tree's record (no site)
+and the corpus had no suppression; `build-warnings/sweep.rb --flag
+overflowed-literals --flag empty-enumerations --code 97441 --code 10190`
+found 70 sites in 23 testsuite files and `_build-work/scan-corpus-lits.rb`
+none in 1,256 components. A GHCi test's expectation is regenerated before
+the build by running its script through the previous compiler with
+`-Werror=` for the flags and deleting the `[-W..., Werror=...]` brackets,
+which leaves exactly the new format (T18172). extendedliterals01's
+suppression was "needed on 32bit": on a 32-bit target the literals it hid
+are errors now; this fork builds for x86_64.
+
 The `-fwarn-⟨wflag⟩` and `-fno-warn-⟨wflag⟩` spellings, `-Wnot` and twelve
 deprecated warning names are gone (2026-12-13, `DELETED-WARNINGS.md`): a
 flag is spelt `-W`, `-Wno-`, `-Werror=`, `-Wwarn=` or `-Wno-error=` only,

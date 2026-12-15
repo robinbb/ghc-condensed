@@ -1,7 +1,7 @@
 
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
 import Control.Monad ((>>))
-import Prelude (fromInteger)
+import Prelude (fromInteger, negate)
 import Data.List ((++))
 import Data.Function (($))
 import Text.Show (Show(show))
@@ -15,8 +15,8 @@ main = do f 5 6
           f 0xFD94E3B7FE36FB18 49
           f 0xFD94E3B7FE36FB18 0xFC1D8A3BFB29FC6A
           g 5 6
-          g 0xFD94E3B7FE36FB18 49
-          g 0xFD94E3B7FE36FB18 0xFC1D8A3BFB29FC6A
+          g (-0x26b1c4801c904e8) 49
+          g (-0x26b1c4801c904e8) (-0x3e275c404d60396)
 
 f :: Word -> Word -> IO ()
 f wx@(W# x) wy@(W# y)

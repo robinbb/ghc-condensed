@@ -15,7 +15,7 @@ collection, or use ``-Wno-⟨wflag⟩`` to turn it off. Use ``-Werror`` to make
 all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to make a specific
 warning into an error. Reverse this with ``-Wwarn`` to make all warnings
 non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Twenty-four former warnings are plain errors in this compiler and have no
+Twenty-six former warnings are plain errors in this compiler and have no
 flag: an unused import (see :ref:`unused imports <unused-imports>`), a dodgy
 import (see :ref:`dodgy imports <dodgy-imports>`), a dodgy export (see
 :ref:`dodgy exports <dodgy-exports>`), a duplicate export (see
@@ -44,11 +44,13 @@ used (see :ref:`unused record wildcards <unused-record-wildcards>`), a
 <unused-do-bind>`), one that discards an action of its own monad (see
 :ref:`wrong do bindings <wrong-do-bind>`), a tab character in code (see
 :ref:`tabs <tabs>`), an unrecognised pragma (see :ref:`unrecognised pragmas
-<unrecognised-pragmas>`) and a misplaced file-header pragma (see
-:ref:`misplaced pragmas <misplaced-pragmas>`). A module that fails to
-compile still reports its warnings, beside the errors; GHC used to drop
-them. One warning keeps its flag but is an error unless told otherwise:
-:ghc-flag:`-Wunused-packages` is on and fatal by default,
+<unrecognised-pragmas>`), a misplaced file-header pragma (see
+:ref:`misplaced pragmas <misplaced-pragmas>`), a literal outside the range
+of its type (see :ref:`overflowed literals <overflowed-literals>`) and an
+empty enumeration (see :ref:`empty enumerations <empty-enumerations>`). A
+module that fails to compile still reports its warnings, beside the errors;
+GHC used to drop them. One warning keeps its flag but is an error unless
+told otherwise: :ghc-flag:`-Wunused-packages` is on and fatal by default,
 ``-Wwarn=unused-packages`` (or a bare ``-Wwarn``) makes it a warning and
 ``-Wno-unused-packages`` turns it off.
 
@@ -77,8 +79,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wdeprecations`
         * :ghc-flag:`-Wdeprecated-flags`
         * :ghc-flag:`-Wderiving-defaults`
-        * :ghc-flag:`-Woverflowed-literals`
-        * :ghc-flag:`-Wempty-enumerations`
         * :ghc-flag:`-Wsimplifiable-class-constraints`
         * :ghc-flag:`-Wtyped-holes`
         * :ghc-flag:`-Wdeferred-type-errors`
@@ -688,28 +688,6 @@ cases are:
 -  An ``import`` statement that hides an entity the module does not
    export (see :ref:`hiding-unexported`), or names a constructor, field or
    method that the hidden type or class does not have.
-
-.. ghc-flag:: -Woverflowed-literals
-    :shortdesc: warn about literals that will overflow their type
-    :type: dynamic
-    :reverse: -Wno-overflowed-literals
-    :category:
-
-    :since: 7.8
-
-    Causes a warning to be emitted if a literal will overflow, e.g.
-    ``300 :: Word8``.
-
-.. ghc-flag:: -Wempty-enumerations
-    :shortdesc: warn about enumerations that are empty
-    :type: dynamic
-    :reverse: -Wno-empty-enumerations
-    :category:
-
-    :since: 7.8
-
-    Causes a warning to be emitted if an enumeration is empty, e.g.
-    ``[5 .. 3]``.
 
 .. ghc-flag:: -Wderiving-defaults
     :shortdesc: warn about default deriving when using both
@@ -1429,6 +1407,32 @@ exist. A ``LANGUAGE``, ``OPTIONS_GHC`` or ``OPTIONS_HADDOCK`` pragma in the
 body of the module, after the ``module`` keyword or the first import, stops
 the module before it is parsed, with the hint to move the pragma into the
 header; such a pragma never had any effect there.
+
+.. _overflowed-literals:
+
+.. index::
+   single: literals, overflowed
+
+A literal outside the range of its type is an error in this compiler, not a
+warning, and there is no flag for it: ``-Woverflowed-literals`` and its
+``-Wno-``, ``-Werror=`` and ``-Wwarn=`` forms no longer exist. An integral
+literal, boxed, unboxed or extended, whose value does not fit the type it is
+used at (``300 :: Word8``, ``-1 :: Word``, ``128#Int8``), in an expression
+or a pattern, stops the module; GHC used to wrap it. A literal written with
+a leading minus is checked as the negated value, so ``-128 :: Int8`` is
+accepted. Write the wrapped value, or convert at run time with
+``fromInteger`` or ``fromIntegral``.
+
+.. _empty-enumerations:
+
+.. index::
+   single: enumerations, empty
+
+An empty enumeration is an error in this compiler, not a warning, and there
+is no flag for it: ``-Wempty-enumerations`` and its forms no longer exist.
+An arithmetic sequence of integral or character literals whose bounds make
+it empty (``[5 .. 3]``, ``[1, 3 .. 0]``, ``['b' .. 'a']``) stops the module;
+a sequence with a bound that is not a literal is not checked.
 
 .. ghc-flag:: -Wtype-defaults
     :shortdesc: warn when defaulting happens
