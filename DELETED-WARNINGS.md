@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**40 warning flags deleted.**
+**42 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -690,6 +690,40 @@ flag it gives:
   columns, so `_build-work/detab.rb` replaces each reported tab with spaces
   up to that column and nothing else moves; 141,243 tabs in 907 corpus
   files, 132,509 of them git-annex's.
+
+`-Wunrecognised-pragmas`
+
+- Deleted: 2026-12-14.
+- Now: Error, no flag. A `{-# NAME ... #-}` whose name the lexer does not
+  know stops the module; `HLINT` is accepted silently, and the hugs-era
+  set GHC ignored (`OPTIONS_HUGS`, `CFILES`, ...) is unrecognised like any
+  other.
+- Codes: `PsWarnUnrecognisedPragma`, renamed `PsErrUnrecognisedPragma`:
+  GHC-42044, an error with the warning's message and suggestion.
+- Groups: `-Wdefault`.
+- Files: compiler 11, docs 2, testsuite 16, libraries 4, library tests 1,
+  nofib 1, utils 1, `.gitlab` 1, CLAUDE.md; corpus 22 and the manifest,
+  `lib/strip.rb`.
+- Lines: +184 −146, net +38 (the tests' error expectations and the header
+  comments).
+- Notes: The lexer reports the pragma and skips it as a comment, so the
+  parse goes on. `_build-work/scan-pragma-names.rb` lists every pragma name
+  of the tree and corpus by text; a CPP macro looks like a pragma to it.
+
+`-Wmisplaced-pragmas`
+
+- Deleted: 2026-12-14.
+- Now: Error, no flag. A `LANGUAGE`, `OPTIONS_GHC` or `OPTIONS_HADDOCK`
+  pragma after the module header stops the module before it is parsed, with
+  the hint to move it into the header.
+- Codes: `PsWarnMisplacedPragma`, renamed `PsErrMisplacedPragma`:
+  GHC-28007, an error with the warning's message and hint.
+- Groups: `-Wdefault`.
+- Files: as for `-Wunrecognised-pragmas` (one commit).
+- Lines: +184 −146, net +38 (shared with `-Wunrecognised-pragmas`).
+- Notes: A file `#include`d after a module header carries its header
+  pragmas into the body (pretty's test, hartel's prelude). The header scan
+  runs on the source before CPP and again on its output.
 
 ## Changed defaults
 

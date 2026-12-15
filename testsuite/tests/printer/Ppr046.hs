@@ -28,8 +28,7 @@ foreign import prim unsafe "a\x62" a :: IO Int
 
 {-# INLINe strictStream #-}
 strictStream (Bitstream l v)
-    = {-# CORe "Strict Bitstream stre\x61m" #-}
-      S.concatMap stream (GV.stream v)
+    = S.concatMap stream (GV.stream v)
       `S.sized`
       Exact l
 

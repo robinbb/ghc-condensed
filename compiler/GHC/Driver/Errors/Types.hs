@@ -132,7 +132,7 @@ data DriverMessage where
   DriverUnknownMessage :: UnknownDiagnosticFor DriverMessage -> DriverMessage
 
   -- | A parse error in parsing a Haskell file header during dependency
-  -- analysis
+  -- analysis, or the header scan's error for a misplaced file-header pragma
   DriverPsHeaderMessage :: !PsMessage -> DriverMessage
 
   {-| DriverMissingHomeModules is a warning (controlled with -Wmissing-home-modules) that

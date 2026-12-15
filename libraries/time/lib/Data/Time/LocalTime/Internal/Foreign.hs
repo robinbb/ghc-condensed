@@ -53,7 +53,6 @@ fromCTime :: CTime -> Int64
 fromCTime (CTime tt) = fromIntegral tt
 
 #else
-{-# CFILES cbits/HsTime.c #-}
 foreign import ccall unsafe "HsTime.h get_current_timezone_seconds"
     get_current_timezone_seconds ::
         CTime -> Ptr CInt -> Ptr CString -> IO CLong

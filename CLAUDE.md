@@ -866,6 +866,48 @@ wrappers regenerated, and alex's `-fno-warn-tabs` pragma is deleted by
 Hadrian's table instead of respelt. `manifest-tabs.rb` writes the manifest
 notes from the scan.
 
+An unrecognised pragma and a misplaced file-header pragma are errors with no
+flag as well (2026-12-14, `DELETED-WARNINGS.md`): a `{-# NAME ... #-}` whose
+name the lexer does not know (GHC-42044, with a suggestion when a known name
+is close; the lexer reports it and skips it as a comment, so the parse goes
+on, but the header pass, which lexes the file up to its first declaration,
+throws what it meets, so a module's pragmas before that point are reported
+first and alone) and a `LANGUAGE`, `OPTIONS_GHC` or `OPTIONS_HADDOCK` pragma
+after the module header (GHC-28007, from the header scan in
+GHC.Parser.Header, whose messages the pipeline passes through
+`printOrThrowDiagnostics`, so the module stops before parsing and a later
+error never shows: T20385A/B; `preprocess` wraps a thrown parser message in
+`DriverPsHeaderMessage`, having panicked on any but a header parse error)
+stop the module, under `-w` too. `HLINT` is the one pragma of another tool
+accepted silently (`ignoredPrags` in the lexer); the hugs-era set GHC
+ignored there (`OPTIONS_HUGS`, `OPTIONS_NHC98`, `OPTIONS_JHC`,
+`OPTIONS_YHC`, `OPTIONS_CATCH`, `OPTIONS_DERIVE`, `CFILES`, `CONTRACT`) is
+unrecognised like any other name, so bytestring, time and skein lose their
+`CFILES` pragmas (Win32's stay). Measured with `build-warnings/sweep.rb
+--flag unrecognised-pragmas --flag misplaced-pragmas --code 42044 --code
+28007` (14 sites in 11 files of the test roots),
+`_build-work/scan-corpus-pragmas.rb` (1,256 components, 6 sites in 3) and
+`_build-work/scan-pragma-names.rb`, a text pass over every `{-# NAME` of the
+tree and corpus, whose unknown names outside comments were CPP macros
+(vector's `INLINE_FUSED`), HLINT (34 in 30 files) and the hugs set; every
+`-Wno-unrecognised-pragmas` in the tree and corpus hid HLINT pragmas (the
+compiler's own and hpc's went too, since the 9.14 bootstrap compiles them at
+stage 0 and warns), and a generator can write the suppression
+(unicode-data's ucd2haskell wrote it into every module it generates). A file
+`#include`d after a module header carries its own header pragmas into the
+body: pretty's test includes the library source (its pragmas sit under
+`#ifndef TESTING` now) and hartel's prelude Fast2haskell.hs began with an
+`OPTIONS` pragma, misplaced in every includer and ignored (deleted).
+pragma001/002's `-w` canary is a rule that may never fire
+(`-Winline-rule-shadowing`, in `-Wdefault`), since the
+simplifiable-class-constraint warning is silent under GHC2024's
+MonoLocalBinds. The sweep never parses a makefile test's source, and the
+text scan's first run had listed GHC's retired `CORE`, `GENERATED` and
+`INCLUDE` as known names, so Ppr046's `CORe` pragma, warned about for years
+under `ignore_stderr`, showed only in the run (the rerun finds the three
+names only in haskell-src-exts's own lexer tables and happy's benchmark
+grammar).
+
 The `-fwarn-⟨wflag⟩` and `-fno-warn-⟨wflag⟩` spellings, `-Wnot` and twelve
 deprecated warning names are gone (2026-12-13, `DELETED-WARNINGS.md`): a
 flag is spelt `-W`, `-Wno-`, `-Werror=`, `-Wwarn=` or `-Wno-error=` only,

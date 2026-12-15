@@ -97,7 +97,6 @@ genCorePropertiesModule moduleName isProp = Fold step initial done
     header imports exports = unlinesBB
         [ apacheLicense 2020 moduleName
         , "{-# OPTIONS_HADDOCK hide #-}"
-        , "{-# OPTIONS_GHC -Wno-unrecognised-pragmas #-}"
         , "{-# HLINT ignore \"Use camelCase\" #-}"
         , ""
         , "module " <> moduleName

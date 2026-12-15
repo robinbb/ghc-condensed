@@ -18,7 +18,6 @@ Most of the code for reading rules files and csv files is in this module.
 {-# LANGUAGE OverloadedStrings    #-}
 {-# LANGUAGE RecordWildCards      #-}
 {-# LANGUAGE ViewPatterns         #-}
-{-# OPTIONS_GHC -Wno-unrecognised-pragmas #-}
 {-# LANGUAGE TupleSections #-}
 
 --- ** exports

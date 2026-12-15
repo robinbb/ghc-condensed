@@ -1,5 +1,3 @@
-{-# OPTIONS -fglasgow-exts #-}
-
 import Prelude;
 import GHC.Prim;
 import Data.Complex;

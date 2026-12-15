@@ -879,8 +879,6 @@ data WarningFlag =
    | Opt_WarnOrphans
    | Opt_WarnAutoOrphans
    | Opt_WarnIdentities
-   | Opt_WarnUnrecognisedPragmas
-   | Opt_WarnMisplacedPragmas
    | Opt_WarnDodgyForeignImports
    | Opt_WarnUnsafe
    | Opt_WarnSafe
@@ -987,8 +985,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnTypeDefaults                            -> "type-defaults" :| []
   Opt_WarnTypedHoles                              -> "typed-holes" :| []
   Opt_WarnPartialTypeSignatures                   -> "partial-type-signatures" :| []
-  Opt_WarnUnrecognisedPragmas                     -> "unrecognised-pragmas" :| []
-  Opt_WarnMisplacedPragmas                        -> "misplaced-pragmas" :| []
   Opt_WarnUnsafe                                  -> "unsafe" :| []
   Opt_WarnUnsupportedCallingConventions           -> "unsupported-calling-conventions" :| []
   Opt_WarnUnsupportedLlvmVersion                  -> "unsupported-llvm-version" :| []
@@ -1131,8 +1127,6 @@ standardWarnings -- see Note [Documenting warning flags]
         Opt_WarnTypedHoles,
         Opt_WarnDeferredOutOfScopeVariables,
         Opt_WarnPartialTypeSignatures,
-        Opt_WarnUnrecognisedPragmas,
-        Opt_WarnMisplacedPragmas,
         Opt_WarnDerivingDefaults,
         Opt_WarnOverflowedLiterals,
         Opt_WarnEmptyEnumerations,

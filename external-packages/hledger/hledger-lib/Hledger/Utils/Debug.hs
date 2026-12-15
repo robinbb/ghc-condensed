@@ -122,7 +122,6 @@ It's not yet possible to select debug output by topic; that would be useful.
 -- ,plogAtIO
 
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-unrecognised-pragmas #-}
 
 module Hledger.Utils.Debug (
 

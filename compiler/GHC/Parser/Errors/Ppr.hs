@@ -95,10 +95,10 @@ instance Diagnostic PsMessage where
            OperatorWhitespaceOccurrence_Prefix -> mk_msg "prefix"
            OperatorWhitespaceOccurrence_Suffix -> mk_msg "suffix"
            OperatorWhitespaceOccurrence_TightInfix -> mk_msg "tight infix"
-    PsWarnUnrecognisedPragma prag _
+    PsErrUnrecognisedPragma prag _
       -> mkSimpleDecorated $ text "Unrecognised pragma"
                           <> if null prag then empty else text ":" <+> text prag
-    PsWarnMisplacedPragma prag
+    PsErrMisplacedPragma prag
       -> mkSimpleDecorated $ text "Misplaced" <+> pprFileHeaderPragmaType prag <+> text "pragma"
     PsWarnImportPreQualified _iqp_on
       -> mkSimpleDecorated $
@@ -496,8 +496,8 @@ instance Diagnostic PsMessage where
     PsWarnOperatorWhitespace{}                    -> WarningWithFlag Opt_WarnOperatorWhitespace
     PsWarnHaddockInvalidPos                       -> WarningWithFlag Opt_WarnInvalidHaddock
     PsWarnHaddockIgnoreMulti                      -> WarningWithFlag Opt_WarnInvalidHaddock
-    PsWarnUnrecognisedPragma{}                    -> WarningWithFlag Opt_WarnUnrecognisedPragmas
-    PsWarnMisplacedPragma{}                       -> WarningWithFlag Opt_WarnMisplacedPragmas
+    PsErrUnrecognisedPragma{}                     -> ErrorWithoutFlag
+    PsErrMisplacedPragma{}                        -> ErrorWithoutFlag
     PsWarnImportPreQualified{}                    -> WarningWithFlag Opt_WarnPrepositiveQualifiedModule
     PsWarnViewPatternSignatures{}                 -> WarningWithFlag Opt_WarnViewPatternSignatures
     PsErrLexer{}                                  -> ErrorWithoutFlag
@@ -600,13 +600,13 @@ instance Diagnostic PsMessage where
     PsWarnOperatorWhitespace sym occ              -> [SuggestUseWhitespaceAround (unpackFS sym) occ]
     PsWarnHaddockInvalidPos                       -> noHints
     PsWarnHaddockIgnoreMulti                      -> noHints
-    PsWarnUnrecognisedPragma ""  _                -> noHints
-    PsWarnUnrecognisedPragma p   avail            ->
+    PsErrUnrecognisedPragma ""  _                 -> noHints
+    PsErrUnrecognisedPragma p   avail             ->
       let suggestions = fuzzyMatch p avail
        in if null suggestions
           then noHints
           else [SuggestCorrectPragmaName suggestions]
-    PsWarnMisplacedPragma{}                       -> [SuggestPlacePragmaInHeader]
+    PsErrMisplacedPragma{}                        -> [SuggestPlacePragmaInHeader]
     PsWarnImportPreQualified iqp_on | iqp_on     -> [ SuggestQualifiedAfterModuleName ]
                                     | otherwise  -> [ SuggestQualifiedAfterModuleName
                                                     , suggestExtension LangExt.ImportQualifiedPost

@@ -1,0 +1,3 @@
+
+read067.hs:2:1: error: [GHC-42044]
+    Unrecognised pragma: OPTIONS_HUGS

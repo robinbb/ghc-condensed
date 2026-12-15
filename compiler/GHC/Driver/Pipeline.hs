@@ -173,8 +173,10 @@ preprocess hsc_env input_fn mb_input_buf mb_phase =
     to_driver_message = \case
       GhcDriverMessage msg
         -> Just msg
-      GhcPsMessage (PsHeaderMessage msg)
-        -> Just (DriverPsHeaderMessage (PsHeaderMessage msg))
+      -- a header parse error, or the header scan's error for a misplaced
+      -- file-header pragma (an error with no flag in this compiler)
+      GhcPsMessage msg
+        -> Just (DriverPsHeaderMessage msg)
       _ -> Nothing
 
     pipe_env = mkPipeEnv StopPreprocess input_fn mb_phase (Temporary TFL_GhcSession)

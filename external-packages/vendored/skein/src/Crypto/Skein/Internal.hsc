@@ -1,7 +1,3 @@
-{-# CFILES
-      c_impl/reference/skein.c
-      c_impl/reference/skein_block.c #-}
-
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Crypto.Skein.Internal

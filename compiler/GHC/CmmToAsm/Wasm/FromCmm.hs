@@ -5,9 +5,7 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# OPTIONS_GHC -Wno-unrecognised-pragmas #-}
 
-{-# HLINT ignore "Use camelCase" #-}
 module GHC.CmmToAsm.Wasm.FromCmm
   ( alignmentFromWordType,
     globalInfoFromCmmGlobalReg,

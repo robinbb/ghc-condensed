@@ -21,8 +21,14 @@
 
 {-# OPTIONS_GHC -w #-}
 
-module Pragma001 () where
+module Pragma001 (f) where
 
--- This will make a warning if the pragma isn't picked up
+-- This will make a warning (a rule that may never fire, since f might
+-- inline first) if the pragma isn't picked up
 
-{-# NOT_A_PRAGMA #-}
+import Prelude (Int)
+
+f :: Int -> Int
+f x = x
+{-# INLINE f #-}
+{-# RULES "f/id" forall x. f x = x #-}

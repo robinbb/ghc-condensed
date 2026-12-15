@@ -376,7 +376,7 @@ $unigraphic / { isSmartQuote } { smart_quote_error }
   "{-#" $whitechar* $pragmachar+ / { known_pragma oneWordPrags }
                                  { dispatch_pragmas oneWordPrags }
 
-  -- We ignore all these pragmas, but don't generate a warning for them
+  -- The pragma of another tool, ignored without an error
   "{-#" $whitechar* $pragmachar+ / { known_pragma ignoredPrags }
                                  { dispatch_pragmas ignoredPrags }
 
@@ -400,12 +400,12 @@ $unigraphic / { isSmartQuote } { smart_quote_error }
 -- This code would eagerly accept and hence discard, e.g., "LANGUAGE MagicHash".
 --  "{-#" $whitechar* $pragmachar+
 --        $whitechar+ $pragmachar+
---        { warn_unknown_prag twoWordPrags }
+--        { unknown_prag twoWordPrags }
 
   "{-#" $whitechar* $pragmachar+
-        { warn_unknown_prag (Map.unions [ oneWordPrags, fileHeaderPrags, ignoredPrags, linePrags ]) }
+        { unknown_prag (Map.unions [ oneWordPrags, fileHeaderPrags, ignoredPrags, linePrags ]) }
 
-  "{-#" { warn_unknown_prag Map.empty }
+  "{-#" { unknown_prag Map.empty }
 }
 
 -- '0' state: ordinary lexemes
@@ -2975,12 +2975,10 @@ fileHeaderPrags = Map.fromList([("options", lex_string_prag IToptions_prag),
                                  ("options_haddock", lex_string_prag_comment ITdocOptions),
                                  ("language", token ITlanguage_prag)])
 
-ignoredPrags = Map.fromList (map ignored pragmas)
-               where ignored opt = (opt, nested_comment)
-                     impls = ["hugs", "nhc98", "jhc", "yhc", "catch", "derive"]
-                     options_pragmas = map ("options_" ++) impls
-                     -- CFILES is a hugs-only thing.
-                     pragmas = options_pragmas ++ ["cfiles", "contract"]
+-- The one pragma of another tool this compiler ignores without a word;
+-- the hugs-era set GHC ignored (OPTIONS_HUGS, CFILES, ...) is an error
+-- like any other unrecognised pragma.
+ignoredPrags = Map.fromList [("hlint", nested_comment)]
 
 oneWordPrags = Map.fromList [
      ("rules", rulePrag),
@@ -3048,13 +3046,15 @@ clean_pragma prag = canon_ws (map toLower (unprefix prag))
                                               _ -> prag'
                           canon_ws s = unwords (map canonical (words s))
 
-warn_unknown_prag :: Map String Action -> Action
-warn_unknown_prag prags span buf len buf2 = do
+-- an unrecognised pragma is an error with no flag; the lexer reports it
+-- and skips it as a comment, so that the parse goes on
+unknown_prag :: Map String Action -> Action
+unknown_prag prags span buf len buf2 = do
   let uppercase    = map toUpper
-      unknown_prag = uppercase (clean_pragma (lexemeToString buf len))
+      prag_name    = uppercase (clean_pragma (lexemeToString buf len))
       suggestions  = map uppercase (Map.keys prags)
-  addPsMessage (RealSrcSpan (psRealSpan span) Strict.Nothing) $
-    PsWarnUnrecognisedPragma unknown_prag suggestions
+  addError $ mkPlainErrorMsgEnvelope (RealSrcSpan (psRealSpan span) Strict.Nothing) $
+    PsErrUnrecognisedPragma prag_name suggestions
   nested_comment span buf len buf2
 
 {-

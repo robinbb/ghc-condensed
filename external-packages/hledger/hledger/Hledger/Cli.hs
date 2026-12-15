@@ -72,7 +72,6 @@ If not, see <https://www.gnu.org/licenses/>.
 
 -}
 
-{-# OPTIONS_GHC -Wno-unrecognised-pragmas #-}
 {-# HLINT ignore "Unused LANGUAGE pragma" #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MultiWayIf #-}

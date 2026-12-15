@@ -10,11 +10,13 @@ GHC supports several pragmas, or instructions to the compiler placed in
 the source code. Pragmas don't normally affect the meaning of the
 program, but they might affect the efficiency of the generated code.
 
-Pragmas all take the form ``{-# word ... #-}`` where ⟨word⟩ indicates
-the type of pragma, and is followed optionally by information specific
-to that type of pragma. Case is ignored in ⟨word⟩. The various values
-for ⟨word⟩ that GHC understands are described in the following sections;
-any pragma encountered with an unrecognised ⟨word⟩ is ignored.
+Pragmas all take the form ``{-# word ... #-}`` where ⟨word⟩ indicates the
+type of pragma, and is followed optionally by information specific to that
+type of pragma. Case is ignored in ⟨word⟩. The various values for ⟨word⟩
+that GHC understands are described in the following sections; a pragma with
+an unrecognised ⟨word⟩ is an error in this compiler (see :ref:`unrecognised
+pragmas <unrecognised-pragmas>`), except an ``HLINT`` pragma, which is
+ignored.
 
 Certain pragmas are *file-header pragmas*:
 

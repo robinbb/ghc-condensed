@@ -1,4 +1,4 @@
-T12002.hs:5:1: warning: [GHC-28007] [-Wmisplaced-pragmas (in -Wdefault)]
+T12002.hs:5:1: error: [GHC-28007]
     Misplaced LANGUAGE pragma
     Suggested fix:
       Perhaps you meant to place it in the module header?

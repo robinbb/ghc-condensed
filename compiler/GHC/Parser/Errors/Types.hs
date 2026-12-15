@@ -94,10 +94,14 @@ data PsMessage
    -}
    | PsWarnTab !Word -- ^ Number of other occurrences other than the first one
 
-   -- | Unrecognised pragma. First field is the actual pragma name which
-   -- might be empty. Second field is the set of valid candidate pragmas.
-   | PsWarnUnrecognisedPragma !String ![String]
-   | PsWarnMisplacedPragma !FileHeaderPragmaType
+   -- | Unrecognised pragma, an error with no flag (the former
+   -- -Wunrecognised-pragmas warning). First field is the actual pragma name
+   -- which might be empty. Second field is the set of valid candidate
+   -- pragmas.
+   | PsErrUnrecognisedPragma !String ![String]
+   -- | A file-header pragma in the module body, an error with no flag (the
+   -- former -Wmisplaced-pragmas warning).
+   | PsErrMisplacedPragma !FileHeaderPragmaType
 
    -- | Invalid Haddock comment position
    | PsWarnHaddockInvalidPos

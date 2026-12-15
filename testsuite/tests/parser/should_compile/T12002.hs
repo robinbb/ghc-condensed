@@ -1,5 +1,5 @@
--- Test that the misplaced LANGUAGE pragma results in a warning but doesn't
--- cause the program to be rejected.
+-- A misplaced LANGUAGE pragma is an error in this compiler, with the hint
+-- to move it into the module header.
 module T12002 where
 
 {-# LANGUAGE OverloadedStrings #-}

@@ -1,8 +1,9 @@
 
 {-# OPTIONS_HUGS --some-hugs-flag #-}
 
--- We should ignore the above pragma, as we recognise that it is
--- hugs-specific. We shouldn't even warn about it.
+-- GHC ignored the above pragma as hugs-specific. The hugs-era set
+-- (OPTIONS_HUGS, OPTIONS_NHC98, CFILES, DERIVE and the like) is gone, so it
+-- is an unrecognised pragma like any other, an error in this compiler.
 
 module Test where
 

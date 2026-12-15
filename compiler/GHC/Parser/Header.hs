@@ -182,7 +182,7 @@ getOptionsFromFile opts sec supported filename
               (openBinaryFile filename ReadMode)
               (hClose)
               (\handle -> do
-                  (warns, opts) <- fmap (getOptions' opts sec supported)
+                  (warns, opts) <- fmap (getOptions' sec supported)
                                (lazyGetToks opts' filename handle)
                   seqList opts
                     $ seqList (bagToList $ getMessages warns)
@@ -262,18 +262,17 @@ getOptions :: ParserOpts
            -> FilePath     -- ^ Source filename.  Used for location info.
            -> (Messages PsMessage,[Located String]) -- ^ warnings and parsed options.
 getOptions opts sec supported buf filename
-    = getOptions' opts sec supported (getToks opts filename buf)
+    = getOptions' sec supported (getToks opts filename buf)
 
 -- The token parser is written manually because Happy can't
 -- return a partial result when it encounters a lexer error.
 -- We want to extract options before the buffer is passed through
 -- CPP, so we can't use the same trick as 'parseHeaderImports'.
-getOptions' :: ParserOpts
-            -> SourceErrorContext
+getOptions' :: SourceErrorContext
             -> [String]
             -> [Located Token]      -- Input buffer
             -> (Messages PsMessage,[Located String])     -- Options.
-getOptions' opts sec supported toks
+getOptions' sec supported toks
     = parseToks toks
     where
           parseToks (open:close:xs)
@@ -313,17 +312,16 @@ getOptions' opts sec supported toks
           parseLanguage []
               = panic "getOptions'.parseLanguage(2) went past eof token"
 
-          -- Warn for all the misplaced pragmas
+          -- An error for every misplaced pragma
           mkMessage :: Located Token -> Maybe (Messages PsMessage)
           mkMessage (L loc token)
             | IToptions_prag _ <- token
-            = Just (singleMessage $ mkPlainMsgEnvelope diag_opts loc (PsWarnMisplacedPragma OptionsPrag))
+            = Just (singleMessage $ mkPlainErrorMsgEnvelope loc (PsErrMisplacedPragma OptionsPrag))
             | ITdocOptions _ _ <- token
-            = Just (singleMessage $ mkPlainMsgEnvelope diag_opts loc (PsWarnMisplacedPragma DocOptionsPrag))
+            = Just (singleMessage $ mkPlainErrorMsgEnvelope loc (PsErrMisplacedPragma DocOptionsPrag))
             | ITlanguage_prag <- token
-            = Just (singleMessage $ mkPlainMsgEnvelope diag_opts loc (PsWarnMisplacedPragma LanguagePrag))
+            = Just (singleMessage $ mkPlainErrorMsgEnvelope loc (PsErrMisplacedPragma LanguagePrag))
             | otherwise = Nothing
-            where diag_opts = pDiagOpts opts
 
           isComment :: Token -> Bool
           isComment c =

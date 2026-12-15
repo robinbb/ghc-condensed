@@ -15,7 +15,7 @@ collection, or use ``-Wno-⟨wflag⟩`` to turn it off. Use ``-Werror`` to make
 all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to make a specific
 warning into an error. Reverse this with ``-Wwarn`` to make all warnings
 non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Twenty-two former warnings are plain errors in this compiler and have no
+Twenty-four former warnings are plain errors in this compiler and have no
 flag: an unused import (see :ref:`unused imports <unused-imports>`), a dodgy
 import (see :ref:`dodgy imports <dodgy-imports>`), a dodgy export (see
 :ref:`dodgy exports <dodgy-exports>`), a duplicate export (see
@@ -42,12 +42,15 @@ wildcard that binds no variable (see :ref:`redundant record wildcards
 used (see :ref:`unused record wildcards <unused-record-wildcards>`), a
 ``do`` statement that discards a value (see :ref:`unused do bindings
 <unused-do-bind>`), one that discards an action of its own monad (see
-:ref:`wrong do bindings <wrong-do-bind>`) and a tab character in code (see
-:ref:`tabs <tabs>`). A module that fails to compile still reports its
-warnings, beside the errors; GHC used to drop them. One warning keeps its
-flag but is an error unless told otherwise: :ghc-flag:`-Wunused-packages` is
-on and fatal by default, ``-Wwarn=unused-packages`` (or a bare ``-Wwarn``)
-makes it a warning and ``-Wno-unused-packages`` turns it off.
+:ref:`wrong do bindings <wrong-do-bind>`), a tab character in code (see
+:ref:`tabs <tabs>`), an unrecognised pragma (see :ref:`unrecognised pragmas
+<unrecognised-pragmas>`) and a misplaced file-header pragma (see
+:ref:`misplaced pragmas <misplaced-pragmas>`). A module that fails to
+compile still reports its warnings, beside the errors; GHC used to drop
+them. One warning keeps its flag but is an error unless told otherwise:
+:ghc-flag:`-Wunused-packages` is on and fatal by default,
+``-Wwarn=unused-packages`` (or a bare ``-Wwarn``) makes it a warning and
+``-Wno-unused-packages`` turns it off.
 
 
 Warning groups
@@ -73,7 +76,6 @@ as ``-Wno-...`` for every individual warning in the group.
 
         * :ghc-flag:`-Wdeprecations`
         * :ghc-flag:`-Wdeprecated-flags`
-        * :ghc-flag:`-Wunrecognised-pragmas`
         * :ghc-flag:`-Wderiving-defaults`
         * :ghc-flag:`-Woverflowed-literals`
         * :ghc-flag:`-Wempty-enumerations`
@@ -371,35 +373,6 @@ custom warning category (``-Wx-...``) is always recognised.
 
     When a name or package is not found in scope, make suggestions for
     the name or package you might have meant instead.
-
-.. ghc-flag:: -Wunrecognised-pragmas
-    :shortdesc: warn about uses of pragmas that GHC doesn't recognise
-    :type: dynamic
-    :reverse: -Wno-unrecognised-pragmas
-    :category:
-
-    :since: 6.10
-
-    :default: on
-
-    Causes a warning to be emitted when a pragma that GHC doesn't
-    recognise is used. As well as pragmas that GHC itself uses, GHC also
-    recognises pragmas known to be used by other tools, e.g.
-    ``OPTIONS_HUGS`` and ``DERIVE``.
-
-.. ghc-flag:: -Wmisplaced-pragmas
-    :shortdesc: warn about uses of file header pragmas in the module body
-    :type: dynamic
-    :reverse: -Wno-misplaced-pragmas
-    :category:
-
-    :since: 9.4
-
-    :default: on
-
-    Warn when a pragma that should only appear in the header of a module,
-    such as a `LANGUAGE` or `OPTIONS_GHC` pragma, appears in the body of
-    the module instead.
 
 .. ghc-flag:: -Wdeprecated-pragmas
     :shortdesc: warn about deprecated pragmas
@@ -1428,6 +1401,34 @@ others ("and in N further locations"). A tab inside a comment, a string or
 a character literal is not code and is accepted; a tab in layout was read
 as advancing to the next multiple of eight columns, so spaces up to that
 column change nothing but the character.
+
+.. _unrecognised-pragmas:
+
+.. index::
+   single: pragmas, unrecognised
+
+An unrecognised pragma is an error in this compiler, not a warning, and
+there is no flag for it: ``-Wunrecognised-pragmas`` and its ``-Wno-``,
+``-Werror=`` and ``-Wwarn=`` forms no longer exist. A ``{-# NAME ... #-}``
+whose ⟨NAME⟩ GHC does not know stops the module, with a suggestion when a
+known pragma's name is close; the lexer skips the pragma as a comment after
+reporting it, so the parse goes on. The one pragma of another tool accepted
+silently is ``HLINT``. The hugs-era pragmas GHC used to ignore
+(``OPTIONS_HUGS``, ``OPTIONS_NHC98``, ``OPTIONS_JHC``, ``OPTIONS_YHC``,
+``OPTIONS_CATCH``, ``OPTIONS_DERIVE``, ``CFILES`` and ``CONTRACT``) are
+unrecognised like any other name.
+
+.. _misplaced-pragmas:
+
+.. index::
+   single: pragmas, misplaced
+
+A misplaced file-header pragma is an error in this compiler, not a warning,
+and there is no flag for it: ``-Wmisplaced-pragmas`` and its forms no longer
+exist. A ``LANGUAGE``, ``OPTIONS_GHC`` or ``OPTIONS_HADDOCK`` pragma in the
+body of the module, after the ``module`` keyword or the first import, stops
+the module before it is parsed, with the hint to move the pragma into the
+header; such a pragma never had any effect there.
 
 .. ghc-flag:: -Wtype-defaults
     :shortdesc: warn when defaulting happens

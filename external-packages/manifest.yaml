@@ -1788,6 +1788,9 @@ packages:
     compiler, so the matches of test/Test.hs get an error alternative; the
     cabal file loses -Wincomplete-uni-patterns, a flag this compiler lacks.
     Later hunk: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports
+    Later hunk: an unrecognised pragma is an error in this compiler, HLINT's
+    excepted, which is what the flag hid here, so 2 modules lose
+    -Wno-unrecognised-pragmas, a flag this compiler lacks.
 - name: lua
   version: 2.3.4
   tier: 1
@@ -5291,6 +5294,9 @@ packages:
   tests: false
   patched: >-
     deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses monad-control, which no module of it imports
+    Later hunk: an unrecognised pragma is an error in this compiler, HLINT's
+    excepted, which is what the flag hid here, so 1 module loses
+    -Wno-unrecognised-pragmas, a flag this compiler lacks.
 - name: generic-data
   version: 1.1.0.2
   tier: 2
@@ -5733,6 +5739,9 @@ packages:
     underscore form of their combinator (skipMany 1), the imports adjusted;
     the cabal file loses -Wno-unused-do-bind, a flag this compiler lacks; 1
     module loses the -Wno-unused-do-bind pragma.
+    Later hunk: an unrecognised pragma is an error in this compiler, HLINT's
+    excepted, which is what the flag hid here, so 1 module loses
+    -Wno-unrecognised-pragmas, a flag this compiler lacks.
 
 - name: hledger-flow
   version: 0.18.0
@@ -5834,6 +5843,9 @@ packages:
     explicitly, 72 under void, 2 bound to a wildcard (_ <- e), 3 with the
     underscore form of their combinator (skipMany 3), the imports adjusted;
     the cabal file loses -Wno-unused-do-bind, a flag this compiler lacks.
+    Later hunk: an unrecognised pragma is an error in this compiler, HLINT's
+    excepted, which is what the flag hid here, so 4 modules lose
+    -Wno-unrecognised-pragmas, a flag this compiler lacks.
 - name: hledger-stockquotes
   version: 0.1.3.2
   tier: 2
@@ -7786,6 +7798,9 @@ packages:
     this compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the -Wno-x-partial flags go with the category.
+    Later hunk: an unrecognised pragma is an error in this compiler and the
+    hugs-era CFILES pragma is one now, so src/Crypto/Skein/Internal.hsc
+    loses it.
 - name: skylighting
   version: 0.15.0.1
   tier: 2
@@ -8109,6 +8124,10 @@ packages:
     it under projects/*/vendored/: this compiler's base has no head, tail,
     init or last, so their uses are written with Data.List.NonEmpty through
     nonEmpty, the error written out, and the flags go with the category.
+    Later hunk: an unrecognised pragma is an error in this compiler, HLINT's
+    excepted, which is what the flag hid here, so 4 modules lose
+    -Wno-unrecognised-pragmas, a flag this compiler lacks; the cabal copy
+    carries the same edit.
 - name: tasty-hedgehog
   version: 1.4.0.2
   tier: 2
@@ -8332,6 +8351,9 @@ packages:
     this compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: an unrecognised pragma is an error in this compiler, HLINT's
+    excepted, which is what the flag hid here, so 1 module loses
+    -Wno-unrecognised-pragmas, a flag this compiler lacks.
 - name: traverse-with-class
   version: 1.0.1.1
   tier: 2
@@ -8431,6 +8453,11 @@ packages:
     Later hunk: the `pattern` namespace specifier of an import or export
     list is a parse error in this compiler, so 37 such items in 1 module say
     `data` instead.
+    Later hunk: an unrecognised pragma is an error in this compiler, HLINT's
+    excepted, which is what the flag hid here, so 2 modules lose
+    -Wno-unrecognised-pragmas, a flag this compiler lacks; ucd2haskell no
+    longer writes that flag into the modules it generates
+    (exe/UCD2Haskell/Modules/Properties.hs).
 - name: unicode-transforms
   version: 0.4.0.1
   tier: 2

@@ -1,8 +1,13 @@
+-- The header pragmas are not for the test build, which #includes this
+-- file into PrettyTestVersion.hs after its module header: a file-header
+-- pragma in the module body is an error in this compiler.
+#ifndef TESTING
 {-# OPTIONS_HADDOCK not-home #-}
 {-# LANGUAGE BangPatterns #-}
 #if __GLASGOW_HASKELL__ >= 701
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE DeriveGeneric #-}
+#endif
 #endif
 
 -----------------------------------------------------------------------------
