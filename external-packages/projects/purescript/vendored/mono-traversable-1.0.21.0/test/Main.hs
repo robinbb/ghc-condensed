@@ -6,9 +6,8 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
 
 import Data.MonoTraversable
 import Data.Containers
@@ -23,7 +22,6 @@ import Test.Hspec
 import Test.Hspec.QuickCheck
 import Test.HUnit ((@?=))
 import Test.QuickCheck hiding (NonEmptyList(..))
-import Test.QuickCheck.Function (data Fn)
 import qualified Test.QuickCheck.Modifiers as QCM
 
 import Data.Text (Text)
@@ -358,7 +356,10 @@ main = hspec $ do
         test "List" ([5 :: Int])
 
     describe "Containers" $ do
-        let test typ dummy xlookup xinsert xdelete = describe typ $ do
+        let test :: (IsMap m, Eq m, Show m, ContainerKey m ~ Int, MapValue m ~ Int)
+                 => String -> m -> (Int -> m -> Maybe Int) -> (Int -> Int -> m -> m)
+                 -> (Int -> m -> m) -> Spec
+            test typ dummy xlookup xinsert xdelete = describe typ $ do
                 prop "difference" $ \(DuplPairs xs) (DuplPairs ys) ->
                     let m1 = mapFromList xs `difference` mapFromList ys
                         m2 = mapFromListAs (xs `difference` ys) dummy
@@ -502,10 +503,13 @@ main = hspec $ do
                 prop "replaceSeq old new === ointercalate new . splitSeq old" $
                     -- replace random subsequence with random new sequence
                     \list new -> forAll (sublistOf list) $ \old ->
-                    let [seq', old', new'] = map (`fromListAs` dummy) [list, old, new]
+                    let seq' = fromListAs list dummy
+                        old' = fromListAs old dummy
+                        new' = fromListAs new dummy
                     in replaceSeq old' new' seq' @?= ointercalate new' (splitSeq old' seq')
                 prop "replaceSeq old old === id" $ \list -> forAll (sublistOf list) $ \old ->
-                    let [seq', old'] = map (`fromListAs` dummy) [list, old]
+                    let seq' = fromListAs list dummy
+                        old' = fromListAs old dummy
                     in replaceSeq old' old' seq' @?= seq'
 #endif
         test "List" ([] :: [Int])

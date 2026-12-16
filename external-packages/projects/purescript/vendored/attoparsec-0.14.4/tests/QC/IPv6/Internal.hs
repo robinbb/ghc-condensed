@@ -304,12 +304,12 @@ ipv4Addr = do
 
 doubleColon :: Parser IPv6AddrToken
 doubleColon = do
-    string "::"
+    _ <- string "::"
     return DoubleColon
 
 colon :: Parser IPv6AddrToken
 colon = do
-    string ":"
+    _ <- string ":"
     return Colon
 
 ipv6AddrFullChunk :: Parser String

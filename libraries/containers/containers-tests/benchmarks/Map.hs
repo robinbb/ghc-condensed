@@ -2,18 +2,16 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
-import Control.Applicative (Const(Const, getConst), pure)
+import Control.Applicative (Const(Const, getConst))
 import Control.DeepSeq (rnf)
 import Control.Exception (evaluate)
 import Test.Tasty.Bench (bench, bgroup, defaultMain, whnf, nf)
 import Data.Functor.Identity (Identity(..))
-import Data.List (foldl')
 import qualified Data.Map as M
 import qualified Data.Map.Strict as MS
 import qualified Data.Set as Set
 import Data.Map (alterF)
 import Data.Maybe (fromMaybe)
-import Data.Functor ((<$))
 import Data.Coerce
 #if __GLASGOW_HASKELL__ < 908
 import Data.Tuple.Solo
@@ -21,7 +19,7 @@ import Data.Tuple.Solo
 import Data.Tuple
 #endif
   (Solo(MkSolo), getSolo)
-import System.Random (StdGen, mkStdGen, random, randoms)
+import System.Random (StdGen, mkStdGen, randoms)
 import Prelude hiding (lookup)
 
 import Utils.Fold (foldBenchmarks, foldWithKeyBenchmarks)
@@ -155,6 +153,7 @@ main = do
         , bench "mapKeysWith:desc" $ whnf (M.mapKeysWith (+) (negate . (`div` 2))) m
         ]
   where
+    bound :: Int
     bound = 2^14
     elems = shuffle elems_distinct_asc
     elems_even = zip evens evens
@@ -170,7 +169,7 @@ main = do
     odds = shuffle [1,3..bound]
     values = [1..bound]
     sumkv k v1 v2 = k + v1 + v2
-    consPair k v xs = (k, v) : xs
+    keys_random :: [Int]
     keys_random = take bound (randoms gen)
 
 add3 :: Int -> Int -> Int -> Int

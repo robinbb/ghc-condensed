@@ -8,6 +8,7 @@ import Data.Function (const, ($))
 import Control.Monad (Monad(return))
 import Data.Eq (Eq((==)))
 import System.IO (IO)
+import Prelude (error)
 import Test.Hspec
 import Network.Connection
 import Network.HTTP.Client
@@ -19,7 +20,8 @@ import qualified Network.TLS as TLS
 
 main :: IO ()
 main = hspec $ do
-    let tlsSettings = def
+    let tlsSettings = case def of
+          s@TLSSettingsSimple{} -> s
     -- Since the release of v2.0.0 of the `tls` package , the default value of
     -- the `supportedExtendedMainSecret` parameter `is `RequireEMS`, this means
     -- that all the connections to a server not supporting TLS1.2+EMS will fail.
@@ -28,6 +30,7 @@ main = hspec $ do
 #if MIN_VERSION_crypton_connection(0,4,0)
             {settingClientSupported = def {TLS.supportedExtendedMainSecret = TLS.AllowEMS}}
 #endif
+          _ -> error "default TLSSettings is not TLSSettingsSimple"
 
     let tlsManagerSettings = mkManagerSettings tlsSettings Nothing
 
@@ -75,11 +78,13 @@ main = hspec $ do
     -- https://github.com/snoyberg/http-client/issues/289
     it "accepts TLS settings" $ do
         let
-          tlsSettings' = tlsSettings
-            { settingDisableCertificateValidation = True
-            , settingDisableSession = False
-            , settingUseServerName = False
-            }
+          tlsSettings' = case tlsSettings of
+            s@TLSSettingsSimple{} -> s
+              { settingDisableCertificateValidation = True
+              , settingDisableSession = False
+              , settingUseServerName = False
+              }
+            _ -> error "TLSSettings is not TLSSettingsSimple"
           socketSettings = Nothing
           managerSettings = mkManagerSettings tlsSettings' socketSettings
         manager <- newTlsManagerWith managerSettings

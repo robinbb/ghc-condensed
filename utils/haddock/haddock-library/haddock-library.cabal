@@ -106,6 +106,7 @@ test-suite spec
 test-suite fixtures
   import: extensions
   import: ghc-options
+  build-depends: text         ^>= 1.2.3.0 || ^>= 2.0 || ^>= 2.1
   type:             exitcode-stdio-1.0
   main-is:          Fixtures.hs
   hs-source-dirs:   fixtures

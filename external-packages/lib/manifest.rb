@@ -35,8 +35,11 @@
 #               are solved and built in their own cabal project, with the
 #               exact dependency versions recorded in that project's
 #               cabal.project.freeze, instead of in the tier projects.
-#     expected: ok | build-failure | test-failure | flaky | unsolvable
-#               (flaky: the test suite passes or fails nondeterministically)
+#     expected: ok | build-failure | test-build-failure | test-failure |
+#               flaky | unsolvable (test-build-failure: a test suite
+#               does not compile; test-failure and flaky: it compiles and
+#               fails, always or nondeterministically, so neither covers a
+#               test suite that stops compiling)
 #     reason:   free text; required when expected is not ok, or when a
 #               root's tests are not run
 
@@ -44,7 +47,7 @@ require 'yaml'
 
 class Manifest
   FILE = File.expand_path('../manifest.yaml', __dir__)
-  EXPECTED = %w[ok build-failure test-failure flaky unsolvable].freeze
+  EXPECTED = %w[ok build-failure test-build-failure test-failure flaky unsolvable].freeze
 
   attr_reader :packages
   attr_accessor :index_state

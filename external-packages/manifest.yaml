@@ -210,6 +210,10 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 1
     module loses its fromIntegral, realToFrac, toInteger or toRational calls
     at one type; the cabal, libtests, purescript copies carry the same edit.
+    Later hunk: a do statement that discards a value is an error in this
+    compiler, so the two `string` statements of the test suite's
+    QC.IPv6.Internal discard their results with `_ <-`, the package's style;
+    the cabal, libtests and purescript copies carry the same edit.
 
 - name: base-compat
   version: 0.15.0
@@ -594,7 +598,7 @@ packages:
   version: '0'
   tier: 1
   role: root
-  expected: build-failure
+  expected: ok
   path: projects/libtests/containers-tests
   project: libtests
   source:
@@ -604,10 +608,7 @@ packages:
     deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the test-suite 'listutils-properties' loses ChasingBottoms, which no module of it imports; array leaves the common stanza deps (moves into library, benchmark 'graph-benchmarks', test-suite 'seq-properties', test-suite 'graph-properties', which import it); template-haskell-lift leaves the common stanza deps (moves into library, test-suite 'seq-properties', which import it); deepseq leaves the common stanza deps (moves into library, benchmark 'intmap-benchmarks', benchmark 'intset-benchmarks', benchmark 'map-benchmarks', benchmark 'tree-benchmarks', benchmark 'sequence-benchmarks', benchmark 'set-benchmarks', benchmark 'graph-benchmarks', benchmark 'listutils-benchmarks', benchmark 'lookupge-intmap', benchmark 'lookupge-map', test-suite 'seq-properties', which import it); QuickCheck leaves the common stanza test-deps (moves into test-suite 'map-lazy-properties', test-suite 'map-strict-properties', test-suite 'set-properties', test-suite 'intmap-lazy-properties', test-suite 'intmap-strict-properties', test-suite 'seq-properties', test-suite 'tree-properties', test-suite 'map-strictness-properties', test-suite 'intmap-strictness-properties', test-suite 'set-strictness-properties', test-suite 'intset-strictness-properties', test-suite 'listutils-properties', which import it); quickcheck-classes-base leaves the common stanza test-deps (moves into test-suite 'map-lazy-properties', test-suite 'map-strict-properties', test-suite 'set-properties', test-suite 'intmap-lazy-properties', test-suite 'intmap-strict-properties', test-suite 'intset-properties', test-suite 'seq-properties', test-suite 'tree-properties', which import it); transformers leaves the common stanza test-deps (moves into test-suite 'map-lazy-properties', test-suite 'map-strict-properties', test-suite 'set-properties', test-suite 'intmap-lazy-properties', test-suite 'intmap-strict-properties', test-suite 'seq-properties', which import it); tasty-hunit leaves the common stanza test-deps (moves into test-suite 'map-lazy-properties', test-suite 'map-strict-properties', test-suite 'set-properties', test-suite 'intmap-lazy-properties', test-suite 'intmap-strict-properties', test-suite 'intset-properties', test-suite 'seq-properties', test-suite 'tree-properties', test-suite 'graph-properties', which import it); tasty-bench leaves the common stanza benchmark-deps (moves into benchmark 'intmap-benchmarks', benchmark 'intset-benchmarks', benchmark 'map-benchmarks', benchmark 'tree-benchmarks', benchmark 'sequence-benchmarks', benchmark 'set-benchmarks', benchmark 'graph-benchmarks', benchmark 'listutils-benchmarks', benchmark 'lookupge-intmap', benchmark 'lookupge-map', which import it)
   benchmarks: true
   note: in-tree test package, linked by intree.rb
-  reason: >-
-    transient, phase 0 state: it compiles containers' sources with -Werror=unused-imports,
-    and the collected listed imports are redundant while the implicit Prelude
-    remains; clears in phase 1
+    their listed imports; none of it is from the latest removal
 - name: contravariant
   version: 1.5.6
   tier: 1
@@ -1010,11 +1011,11 @@ packages:
   note: >-
     cabal test suites of the in-tree haddock-library (wrapper written by intree.rb)
   reason: >-
-    two causes: its fixtures suite passes a String where the in-tree haddock-library
-    takes Text (the test is out of step with the library it ships with); and,
-    transient from the phase 0 state, its spec suite compiles the library sources
-    with -Werror=unused-imports while the collected imports are redundant under
-    the implicit Prelude
+    the spec suite passes (219 examples); the fixtures suite passes 13 of 17,
+    and its four failures, list-blocks1, table1, table4 and table5, are
+    upstream's: GHC's 51f38f3aef (2026-11-04), which this tree carries since
+    2026-12-15, made both suites compile again after the move to Text and
+    names those four as pre-existing failures it does not address
 - name: happstack-lite
   version: 7.3.8
   tier: 1
@@ -3366,7 +3367,7 @@ packages:
   version: 0.1.7
   tier: 1
   role: root
-  expected: test-failure
+  expected: test-build-failure
   path: th-compat
   source:
     git: https://github.com/haskell-compat/th-compat.git
@@ -4589,10 +4590,17 @@ packages:
     against the cabal built here (test_exec), as cabal-validate runs them: --builddir
     is the package's own build directory, where its setup helper lives
   reason: >-
-    17 of its 612 integration tests fail (595 pass, 17 skipped): the seven Backpack
-    tests, the seven SetupHooks tests, MultiRepl/ReexportedModule, NewBuild/CmdClean/CleanSourceRepositoryPackage
-    and postCheckoutCommand; not yet triaged against this GHC and the in-tree
-    Cabal (phase 0 report, section 10)
+    on 2026-11-28 17 of its 612 integration tests failed (595 passed, 17
+    skipped): the seven Backpack tests, the seven SetupHooks tests,
+    MultiRepl/ReexportedModule, NewBuild/CmdClean/CleanSourceRepositoryPackage
+    and postCheckoutCommand, not yet triaged against this GHC and the in-tree
+    Cabal (phase 0 report, section 10). From 2026-11-30 the corpus ghc
+    wrapper closed GHC's stdin, so every GHCi session the harness drives died
+    and the run crashed within seconds; with stdin restored (2026-12-15) 248
+    tests fail, nearly all fixture packages compiled at test time that break
+    a flagless error of this compiler added since (unused imports, do
+    statements discarding a value, unused bindings, unused packages); the
+    fixtures are the next work item
 - name: Cabal-tree-diff
   version: 3.16.0.0
   tier: 2
@@ -6909,6 +6917,9 @@ packages:
     Network.HTTP.Client.TLS that are used at more than one type, or passed
     where a polymorphic argument is expected, take signatures, with a forall
     on the enclosing signature where theirs mention its type variables.
+    Later hunk: a record update that may fail is an error in this compiler,
+    so the test suite's two updates of a TLSSettings match TLSSettingsSimple
+    first, with an error alternative.
   reason: >-
     its examples fetch badssl.com hosts, which intermittently drop the TLS handshake
     (Error_EOF, connection reset by peer); on 2026-11-24 two then one example
@@ -7658,7 +7669,7 @@ packages:
   version: 1.0.21.0
   tier: 2
   role: root
-  expected: test-failure
+  expected: ok
   path: vendored/mono-traversable
   source:
     sdist: mono-traversable-1.0.21.0
@@ -7689,12 +7700,15 @@ packages:
     constraints is an error in this compiler, so the five `ointercalate`
     rules of Data.MonoTraversable, which GHC dropped, are deleted; the
     purescript copy carries the same edit.
-  reason: >-
-    test/Main.hs binds its Containers helper test with let and no signature and
-    applies it at Map, IntMap and HashMap; this compiler infers it monomorphic
-    at Map Int Int, even under NoMonoLocalBinds and under a partial signature,
-    so some constraint on the map type is not being quantified; whether upstream
-    GHC 10.1 agrees is not yet known
+    Later hunk: a local binding without a type signature is generalised only
+    when every free variable it mentions is closed in this compiler
+    (MonoLocalBinds is hard-coded on), and test/Main.hs's Containers helper
+    `test`, applied at Map, IntMap and HashMap, was not generalised before
+    either, so it takes a signature (`IsMap m` with Int keys and values);
+    the module then typechecks whole for the first time here, so the imports
+    it no longer needs go and its two list pattern bindings of the Replacing
+    tests, which can fail, become one binding per name; the purescript copy
+    carries the same edit.
 - name: mtl-compat
   version: 0.2.2
   tier: 2

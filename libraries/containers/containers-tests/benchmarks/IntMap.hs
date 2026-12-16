@@ -5,7 +5,6 @@ module Main where
 import Control.DeepSeq (rnf)
 import Control.Exception (evaluate)
 import Test.Tasty.Bench (bench, bgroup, defaultMain, whnf)
-import Data.List (foldl')
 import qualified Data.IntMap as M
 import qualified Data.IntMap.Strict as MS
 import qualified Data.IntSet as S
@@ -138,6 +137,7 @@ main = do
         ]
 
     --------------------------------------------------------
+    bound :: Int
     !bound = 2^14
     keys = [1..bound]
     keys' = fmap (+ 1000000) keys
@@ -148,8 +148,6 @@ main = do
     keys_random2 = take bound (randoms gen2)
     evens = shuffle [2,4..bound]
     --------------------------------------------------------
-    sum k v1 v2 = k + v1 + v2
-    consPair k v xs = (k, v) : xs
 
 ------------------------------------------------------------
 add3 :: Int -> Int -> Int -> Int

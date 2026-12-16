@@ -53,6 +53,12 @@ or an annotation, as a corpus patch or an in-tree edit, never a
 reconsideration. The pattern-match checker never approximates (decided
 2026-12-09): a match over `-fmax-pmcheck-models` is an error, not a
 throttled check, and the default limit is 10,000, measured the same day.
+- No commit while any test has gone from working to broken, unless the
+  user explicitly permits that commit (2026-12-15). Before every commit,
+  compare each test's state with the previous commit's, the corpus's
+  included: a known-failure row must fail for its recorded reason, so read
+  the test log of every expected-failure root, not only `check.rb`'s
+  verdict.
 
 ## Layout facts
 
@@ -234,6 +240,17 @@ regenerate the parser and lexer for the same check.
   of 2026-12-13 and found by the same day's deprecated-flags run): read each
   project's `build finished` line, whose `N failed` counts it, and rerun
   `--only <root>` for a blocked root to see the error.
+- A test suite that does not compile is NOBUILD in `check.rb`, which only
+  `expected: test-build-failure` covers; `test-failure` and `flaky` mean it
+  compiles and then fails (2026-12-15). Before, those entries also covered
+  a suite that stopped compiling, and hid three such breaks: bytestring's
+  tests (an identity rewrite valid in one CPP configuration only),
+  attoparsec's and http-client-tls's (do-bind and record-update errors in
+  test code), and containers-tests and haddock-library-tests had never
+  compiled here at all. The corpus `ghc` wrapper must pass stdin through:
+  from 2026-11-30 it closed it, every GHCi session cabal-testsuite's
+  harness drives died at once, and the crash read as that root's known
+  test failure for two weeks.
 - `dist/` grows by one directory per compiler build. `check.rb --clean`
   removes the other compilers' dists but then runs a tier; to clean alone,
   recompute the digest (SHA-256 of `stage1/bin/ghc`, the `libHSghc` shared

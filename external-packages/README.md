@@ -158,10 +158,14 @@ haddock-library 1.11.0 for pandoc while the tree ships 1.12.0).
   Prelude imports (see "Fetching the corpus"); the per-instance pragmas a
   package then needs, found by building it and reading the overlap errors,
   are edited in as a deliberate exception. Packages that do not build or
-  whose tests fail are kept, with `expected: build-failure`, `test-failure`,
-  `flaky` or `unsolvable` and the cause in the manifest. The driver reports
-  them as known and fails only on unexpected results, including a known
-  failure that starts passing, so that the manifest gets updated.
+  whose tests fail are kept, with `expected: build-failure`,
+  `test-build-failure`, `test-failure`, `flaky` or `unsolvable` and the
+  cause in the manifest. The driver reports them as known and fails only on
+  unexpected results, including a known failure that starts passing, so
+  that the manifest gets updated. A test suite that does not compile is
+  NOBUILD, which only `test-build-failure` covers: `test-failure` and
+  `flaky` describe a suite that compiles and then fails, and once covered a
+  suite that stopped compiling, which hid three such breaks (2026-12-15).
 - **System libraries.** `flake.nix` adds zlib, SDL2, OpenSSL, fcgi and
   libmagic to the shell for the packages that need them.
 

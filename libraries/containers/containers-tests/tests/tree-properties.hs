@@ -1,37 +1,32 @@
 {-# LANGUAGE CPP #-}
 
-import Control.Monad (fail, (>>))
-import Prelude (fromInteger, fromRational)
-import Data.List (all, and, concat, concatMap, elem, filter, foldl, foldl',
-                  foldl1, foldr, foldr1, iterate, length, map, maximum,
-                  notElem, null, replicate, splitAt, sum, take, takeWhile,
-                  zip, zip3, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Tuple (fst, uncurry)
-import Data.Bool (Bool(False, True), not, (&&))
-import Data.Char (Char)
-import Data.Function (flip, id, ($), (.))
-import Data.Semigroup (Semigroup)
-import Data.Monoid (Monoid)
-import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+import Data.List (concat, concatMap, foldl',
+                  foldl1, foldr, foldr1, length, map, maximum,
+                  reverse, sum, take,
+                  (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (snd)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Data.Functor (Functor(fmap), (<$>))
 import Control.Monad (Monad(return, (>>=)))
-import Control.Applicative (Applicative(pure, (<*), (<*>)))
-import Data.Foldable (Foldable(foldMap))
-import Data.Traversable (Traversable(sequenceA, traverse))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, (<), (<=), (>)))
-import Data.Bounded (Bounded(maxBound))
-import Data.Enum (Enum(toEnum))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Foldable (Foldable(foldMap, minimum, product))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
 import Data.Int (Int)
-import Data.String (String)
-import Text.Show (Show(show))
+import Text.Show (Show)
 import System.IO (IO)
-import Prelude (Floating(sqrt), Integral(div, mod),
-                Num(negate, (*), (+), (-)), RealFrac(floor), error, even,
-                fromIntegral, seq, (^))
+import Prelude (Integral(mod),
+                Num((*), (+), (-)), error,
+                seq)
 import Data.Tree as T
 
-import Control.Applicative (Const(Const, getConst), pure, (<$>), (<*>), liftA2)
+import Control.Applicative (liftA2)
 
 import Test.Tasty
 import Test.Tasty.HUnit
@@ -43,7 +38,7 @@ import Test.ChasingBottoms.IsBottom (isBottom)
 import Control.Monad.Fix (MonadFix (..))
 import Control.Monad (ap)
 import Data.Coerce (coerce)
-import Data.Foldable (fold, foldl', toList)
+import Data.Foldable (fold, toList)
 import qualified Data.Foldable as Foldable
 import qualified Data.List as List
 import Data.List.NonEmpty (NonEmpty (..))

@@ -59,7 +59,6 @@ module GhcWrap
       # compilation fails with nothing but unused-import errors, removed
       # warning flags or happy's unreachable wildcard alternative in alex- or
       # happy-generated modules, heals those files and runs it again.
-      require 'open3'
       PRAGMA = /^\\{-#\\s*LANGUAGE\\s+NoRebindableSyntax\\s*#-\\}[ \\t]*\\n/
       words = ARGV.flat_map do |a|
         if a.start_with?('@') && File.file?(a[1..])
@@ -84,16 +83,18 @@ module GhcWrap
       end
 
       # Run the compiler, passing its output through and keeping its stderr.
+      # Its stdin and stdout are the wrapper's own: GHCi reads its commands
+      # from stdin (cabal-testsuite's harness drives ghc --interactive
+      # through a pipe), and a closed stdin ended every such session at
+      # once, from 2026-11-30 until 2026-12-15.
       def run(real)
         err = +''
-        status = nil
-        Open3.popen3(real, *ARGV) do |i, o, e, w|
-          i.close
-          t1 = Thread.new { IO.copy_stream(o, $stdout) }
-          t2 = Thread.new { e.each_line { |l| err << l; $stderr.write(l) } }
-          t1.join; t2.join
-          status = w.value
-        end
+        r, w = IO.pipe
+        pid = Process.spawn(real, *ARGV, err: w)
+        w.close
+        r.each_line { |l| err << l; $stderr.write(l) }
+        r.close
+        _, status = Process.wait2(pid)
         [status, err]
       end
 

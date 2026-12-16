@@ -326,6 +326,23 @@ roots.select { |e| e['project'] }.group_by { |e| e['project'] }.each do |proj, p
 end
 
 # ---- tests ----------------------------------------------------------------
+# A failed test run is NOBUILD, not FAIL, when cabal reports the root
+# package itself failing to build (a component of several), or when the
+# log holds no test result at all (a single component's compile error,
+# which cabal prints without that line; a harness that dies before its
+# summary counts the same, which flags rather than hides it). Only
+# `expected: test-build-failure` covers NOBUILD, so a test suite that
+# stops compiling is never hidden behind a test-failure or flaky entry
+# recorded for a failure at run time. A fixture's own "Failed to build"
+# in a harness's output names another package.
+TEST_RESULT = /^(Test suite \S+: (PASS|FAIL)|\d+ tests, |\d+ out of \d+ tests)/
+def test_outcome(log, name)
+  text = File.read(log, encoding: 'UTF-8', invalid: :replace)
+  return 'NOBUILD' if text =~ /^Failed to build (?:\S+ from )?#{Regexp.escape(name)}-[0-9]/
+
+  text =~ TEST_RESULT ? 'FAIL' : 'NOBUILD'
+end
+
 test_status = {}
 test_secs = {}
 if opts[:tests]
@@ -368,7 +385,7 @@ if opts[:tests]
       cmd = common + ['run', "#{name}:exe:#{spec['exe']}", '--'] + (spec['args'] || []).map(&expand)
       ok, secs = stream(cmd, log, echo: /^(Test suite .* (passed|failed)|Failed|Error|[0-9]+ out of [0-9]+ tests)/,
                         env: env, chdir: cwd)
-      test_status[name] = ok ? 'pass' : 'FAIL'
+      test_status[name] = ok ? 'pass' : test_outcome(log, name)
       test_secs[name] = secs
       next
     end
@@ -380,7 +397,7 @@ if opts[:tests]
       cmd << name
       ok, secs = stream(cmd, log, echo: /^(Test suite .* (passed|failed)|Failed|Error)/, env: env)
       total += secs
-      status = 'FAIL' unless ok
+      status = test_outcome(log, name) unless ok || status == 'NOBUILD'
     end
     test_status[name] = status
     test_secs[name] = total
@@ -398,6 +415,9 @@ manifest.packages.select { |e| e['tier'] <= opts[:tier] }.sort_by { |e| [e['tier
   verdict =
     if b == 'FAIL' && exp != 'build-failure' then 'UNEXPECTED build failure'
     elsif b == 'ok' && exp == 'build-failure' then 'unexpected build success'
+    elsif t == 'NOBUILD' && exp != 'test-build-failure' then 'UNEXPECTED test build failure'
+    elsif exp == 'test-build-failure' && %w[pass FAIL].include?(t) then 'unexpected test build success'
+    elsif t == 'NOBUILD' then 'known'
     elsif exp == 'flaky' && t != '-' then 'known flaky'
     elsif t == 'FAIL' && exp != 'test-failure' then 'UNEXPECTED test failure'
     elsif t == 'pass' && exp == 'test-failure' then 'unexpected test success'
