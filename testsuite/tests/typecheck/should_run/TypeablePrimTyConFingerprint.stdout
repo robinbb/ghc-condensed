@@ -1,0 +1,5 @@
+Int: GHC.Internal.Types, same fingerprint True
+RuntimeRep: GHC.Internal.Types, same fingerprint True
+Int#: GHC.Internal.Types, same fingerprint True
+TYPE: GHC.Internal.Types, same fingerprint True
+FUN: GHC.Internal.Types, same fingerprint True

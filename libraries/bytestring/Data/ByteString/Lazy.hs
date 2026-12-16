@@ -995,9 +995,13 @@ break f = break'
 breakEnd :: (Word8 -> Bool) -> ByteString -> (ByteString, ByteString)
 breakEnd  f = go []
   where go acc (Chunk c cs)
-            | f (S.last c) = List.foldl (flip $ BF.first . Chunk) (go [] cs) (c : acc)
+            | f (S.last c) = List.foldl (flip consFirst) (go [] cs) (c : acc)
             | otherwise = go (c : acc) cs
         go acc Empty = dropEndBytes acc
+        -- Lazy in the pair, so that the rest of the string is not
+        -- forced: base 4.23's Bifunctor instance for pairs is strict
+        -- (CLC proposal 339)
+        consFirst x ~(y, y') = (Chunk x y, y')
         dropEndBytes [] = (Empty, Empty)
         dropEndBytes (x : xs) =
             case S.breakEnd f x of

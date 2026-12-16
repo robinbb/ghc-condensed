@@ -26,7 +26,7 @@ import GHC.Tc.Utils.TcType
 
 import GHC.Iface.Env( newGlobalBinder )
 
-import GHC.Builtin.Modules( gHC_TYPES, gHC_PRIM )
+import GHC.Builtin.Modules( gHC_TYPES )
 import GHC.Builtin.KnownOccs
 import GHC.Builtin.KnownKeys (trTyConTyConKey)
 import GHC.Builtin.WiredIn.Prim ( primTyCons )
@@ -503,17 +503,19 @@ mkTypeRepTodoBinds todos
 mkPrimTypeableTodos :: Module -> Id -> TcM (TcGblEnv, [TypeRepTodo])
 mkPrimTypeableTodos mod this_mod_id
   | mod == gHC_TYPES
-  = do { -- Build Module binding for GHC.Prim
-         (gbl_env',  ghc_prim_module_id) <- mkModIdBindings mod "tr$ModuleGHCPrim"
-
-         -- Build TypeRepTodos for types in GHC.Prim
-       ; todo2 <- todoForTyCons gHC_PRIM ghc_prim_module_id
+  = do { -- Build TypeRepTodos for types in GHC.Prim. Their representations
+         -- name GHC.Types as their module (T22510), so their fingerprints
+         -- are computed from GHC.Types too: a TyCon rebuilt from its names,
+         -- as Data.Binary's instance for TypeRep does, must get its
+         -- fingerprint back
+         todo2 <- todoForTyCons gHC_TYPES this_mod_id
                                 ghcPrimTypeableTyCons
 
        ; todo3 <- todoForTyCons gHC_TYPES this_mod_id
                                 ghcTypesTypeableTyCons
 
-       ; return ( gbl_env' , [todo2, todo3])
+       ; gbl_env <- getGblEnv
+       ; return ( gbl_env , [todo2, todo3])
        }
 
   | otherwise -- No-op

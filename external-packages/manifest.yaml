@@ -321,7 +321,7 @@ packages:
   version: 0.8.9.3
   tier: 1
   role: root
-  expected: test-failure
+  expected: ok
   path: projects/libtests/binary-tests
   project: libtests
   source:
@@ -332,11 +332,6 @@ packages:
   note: >-
     cabal test suites and benchmarks of the in-tree binary (wrapper written by
     intree.rb)
-  reason: >-
-    the qc suite's TypeRep round trip fails on `() -> ()`: getSomeTypeRep rejects
-    FUN's argument of kind Type where it expects TYPE (BoxedRep Lifted); binary's
-    TypeRep instance against this GHC's representation of (->), apparently not
-    a fork effect, see the phase 0 report, section 10
 - name: blaze-builder
   version: 0.4.4.1
   tier: 1
@@ -417,7 +412,7 @@ packages:
   version: 0.12.2.0
   tier: 1
   role: root
-  expected: test-failure
+  expected: ok
   path: projects/libtests/bytestring-tests
   project: libtests
   source:
@@ -428,10 +423,6 @@ packages:
   note: >-
     cabal test suites and benchmarks of the in-tree bytestring (wrapper written
     by intree.rb)
-  reason: >-
-    the breakEnd lazy and spanEnd lazy properties of the lazy Word8 and Char suites
-    fail (a lazy sub-expression was unexpectedly evaluated); whether this compiler
-    or the test is at fault is open, see the phase 0 report, section 10
 - name: call-stack
   version: 0.4.0
   tier: 1
