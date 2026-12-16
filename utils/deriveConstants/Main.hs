@@ -64,7 +64,8 @@ import System.Directory (renameFile)
 
 main :: IO ()
 main = do opts <- parseArgs
-          let getOption descr opt = case opt opts of
+          let getOption :: String -> (Options -> Maybe a) -> IO a
+              getOption descr opt = case opt opts of
                                     Just x -> return x
                                     Nothing -> die ("No " ++ descr ++ " given")
           mode <- getOption "mode" o_mode

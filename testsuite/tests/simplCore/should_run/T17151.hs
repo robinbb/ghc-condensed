@@ -1,4 +1,3 @@
-{-# LANGUAGE MonoLocalBinds #-}
 module Main where
 
 import Control.Monad ((>>))

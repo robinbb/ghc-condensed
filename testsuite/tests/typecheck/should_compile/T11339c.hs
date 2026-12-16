@@ -1,4 +1,3 @@
-{-# LANGUAGE MonoLocalBinds #-}
 
 module T11339c where
 

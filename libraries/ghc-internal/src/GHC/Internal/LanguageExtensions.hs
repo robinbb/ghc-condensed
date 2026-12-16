@@ -34,7 +34,6 @@ data Extension
    = Cpp
    | UndecidableInstances
    | UndecidableSuperClasses
-   | MonoLocalBinds
    | ExtendedDefaultRules     -- Use GHC's extended rules for defaulting
    | NamedDefaults
    | ForeignFunctionInterface

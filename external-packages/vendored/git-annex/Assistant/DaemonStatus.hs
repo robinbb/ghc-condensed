@@ -10,6 +10,7 @@
 module Assistant.DaemonStatus where
 
 import Prelude (fromInteger)
+import Data.String (String)
 
 import Data.Either (Either(Right))
 import Data.Bool (Bool(False, True), not, otherwise, (||))
@@ -159,6 +160,7 @@ readDaemonStatusFile file = parse <$> newDaemonStatus <*> readFileString (toOsPa
                 | otherwise = status -- unparsable line
           where
                 (key, value) = separate (== ':') line
+                parseval :: (String -> Maybe v) -> (v -> DaemonStatus) -> DaemonStatus
                 parseval parser a = maybe status a (parser value)
 
 {- Checks if a time stamp was made after the daemon was lastRunning.

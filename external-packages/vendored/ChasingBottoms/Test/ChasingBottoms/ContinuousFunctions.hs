@@ -309,7 +309,8 @@ getMatches pms = do
   (_, pms') <- partition' 9 pms
   -- Use pattern matches with probability 0.33.
   (use, keep) <- partition' 2 pms'
-  let transform = compose $ fmap (\pm -> apply pm) use
+  let transform :: Gen a -> Gen a
+      transform = compose $ fmap (\pm -> apply pm) use
       further = concat $ fmap more use
   if Seq.null further then
     return (GenT transform, keep)

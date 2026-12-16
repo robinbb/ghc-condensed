@@ -195,6 +195,7 @@ sendServerHello13 sparams ctx clientKeyShare (usedCipher, usedHash, rtt0) (early
                     mcs -> return mcs
             mcs -> return mcs
 
+    sendServerHello :: Monoid b => KeyShareEntry -> PacketFlightM b ()
     sendServerHello keyShare = do
         let keyShareExt = toExtensionRaw $ KeyShareServerHello keyShare
             versionExt = toExtensionRaw $ SupportedVersionsServerHello TLS13
@@ -242,6 +243,8 @@ sendServerHello13 sparams ctx clientKeyShare (usedCipher, usedHash, rtt0) (early
                             }
                 loadPacket13 ctx $ Handshake13 [ServerHello13 sh] []
 
+    sendCertAndVerify :: Monoid b => (CertificateChain, PrivKey) ->
+                         SignatureScheme -> Bool -> PacketFlightM b ()
     sendCertAndVerify cred@(certChain, _) hashSig zlib = do
         storePrivInfoServer ctx cred
         when (serverWantClientCert sparams) $ do
@@ -261,6 +264,8 @@ sendServerHello13 sparams ctx clientKeyShare (usedCipher, usedHash, rtt0) (early
         vrfy <- makeCertVerify ctx pubkey hashSig hChSc
         loadPacket13 ctx $ Handshake13 [vrfy] []
 
+    sendExtensions :: Monoid b => Bool -> Maybe ExtensionRaw ->
+                      Maybe ExtensionRaw -> PacketFlightM b ()
     sendExtensions rtt0OK alpnExt recodeSizeLimitExt = do
         msni <- liftIO $ usingState_ ctx getClientSNI
         let sniExt = case msni of

@@ -126,9 +126,12 @@ chunkedTransferEncoding :: Builder -> Builder
 chunkedTransferEncoding innerBuilder =
     builder transferEncodingStep
   where
+    transferEncodingStep :: forall a. (BufferRange -> IO (BuildSignal a)) ->
+                            BuildStep a
     transferEncodingStep k =
         go (runBuilder innerBuilder)
       where
+        go :: BuildStep a1 -> BuildStep a
         go innerStep !(BufferRange op ope)
           -- FIXME: Assert that outRemaining < maxBound :: Word32
           | outRemaining < minimalBufferSize =
@@ -154,10 +157,13 @@ chunkedTransferEncoding innerBuilder =
                         mkSignal (opInner' `plusPtr` crlfLength)
 
                   -- prepare handlers
+                  doneH :: Ptr Word8 -> p -> IO (BuildSignal a)
                   doneH opInner' _ = wrapChunk opInner' $ \op' -> do
                                          let !br' = BufferRange op' ope
                                          k br'
 
+                  fullH :: Ptr Word8 -> Int -> BuildStep a1 ->
+                           IO (BuildSignal a)
                   fullH opInner' minRequiredSize nextInnerStep =
                       wrapChunk opInner' $ \op' ->
                         return $! bufferFull
@@ -165,6 +171,8 @@ chunkedTransferEncoding innerBuilder =
                           op'
                           (go nextInnerStep)
 
+                  insertChunkH :: Ptr Word8 -> S.ByteString ->
+                                  BuildStep a1 -> IO (BuildSignal a)
                   insertChunkH opInner' bs nextInnerStep
                     | S.null bs =                         -- flush
                         wrapChunk opInner' $ \op' ->
@@ -190,6 +198,7 @@ chunkedTransferEncoding innerBuilder =
             -- than 1 byte to guarantee progress the larger sizes will be
             -- hopefully provided by the driver or requested by the wrapped
             -- builders.
+            minimalChunkSize :: Num n => n
             minimalChunkSize  = 1
 
             -- overhead computation which is when (re)sizing the output buffer.
@@ -197,6 +206,7 @@ chunkedTransferEncoding innerBuilder =
             -- - at the beginning of the chunk for the chunk length followed by CRLF
             -- - at the end of the chunk for the terminating CRLF and
             --   the chunk header (see above) of the next chunk.
+            crlfLength :: Num n => n
             crlfLength = 2
             maxBeforeBufferOverhead = maxWord32HexLength + crlfLength
             maxAfterBufferOverhead  = crlfLength + maxWord32HexLength + crlfLength

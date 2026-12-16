@@ -196,7 +196,7 @@ parsePalette :: PngRawChunk -> Either String PngPalette
 parsePalette plte
  | chunkLength plte `mod` 3 /= 0 = Left "Invalid palette size"
  | otherwise = Palette' pixelCount . V.fromListN (3 * pixelCount) <$> pixels
-    where pixelUnpacker = replicateM (fromIntegral pixelCount * 3) get
+    where pixelUnpacker = replicateM (pixelCount * 3) get
           pixelCount = fromIntegral $ chunkLength plte `div` 3
           pixels = runGet pixelUnpacker (chunkData plte)
 

@@ -1,5 +1,4 @@
 {-# LANGUAGE UndecidableInstances #-}
-{-# OPTIONS -Wno-simplifiable-class-constraints #-}
 
 module WWRec where
 

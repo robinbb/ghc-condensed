@@ -75,6 +75,7 @@ build numJobs pkg_descr pbci = do
     clbi = buildCLBI pbci
     isIndef = componentIsIndefinite clbi
     mbWorkDir = mbWorkDirLBI lbi
+    i :: SymbolicPathX allowAbsolute Pkg to -> FilePath
     i = interpretSymbolicPathLBI lbi -- See Note [Symbolic paths] in Distribution.Utils.Path
 
   -- Create a few directories for building the component

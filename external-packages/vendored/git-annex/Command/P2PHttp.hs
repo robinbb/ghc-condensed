@@ -233,7 +233,7 @@ runServer o mst = go `finally` serverShutdownCleanup mst
                                                         Warp.runTLSSocket tlssettings settings sock app
                         _ -> giveup "You must use both --certfile and --privatekeyfile options to enable HTTPS."
         port = maybe
-                (fromIntegral defaultP2PHttpProtocolPort)
+                defaultP2PHttpProtocolPort
                 fromIntegral
                 (portOption o)
         host = maybe

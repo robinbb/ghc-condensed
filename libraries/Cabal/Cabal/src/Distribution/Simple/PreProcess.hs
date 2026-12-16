@@ -344,6 +344,7 @@ preprocessFile mbWorkDir searchLoc buildLoc forSDist baseFile verbosity builtinS
             (psrcLoc, getSymbolicPath $ psrcRelFile)
             (buildLoc, srcStem <.> "hs")
   where
+    i :: SymbolicPathX allowAbsolute Pkg to -> FilePath
     i = interpretSymbolicPath mbWorkDir -- See Note [Symbolic paths] in Distribution.Utils.Path
     buildAsSrcLoc :: SymbolicPath Pkg (Dir Source)
     buildAsSrcLoc = coerceSymbolicPath buildLoc
@@ -353,6 +354,10 @@ preprocessFile mbWorkDir searchLoc buildLoc forSDist baseFile verbosity builtinS
     -- then we need to copy the hs-boot file there too. This should probably be
     -- done another way. Possibly we should also be looking for .lhs-boot
     -- files, but I think that preprocessors only produce .hs files.
+    runPreProcessorWithHsBootHack :: PreProcessor ->
+                                     (SymbolicPathX allowAbsolute1 Pkg to1, FilePath) ->
+                                     (SymbolicPathX allowAbsolute2 Pkg to2, FilePath) ->
+                                     IO ()
     runPreProcessorWithHsBootHack
       pp
       (inBaseDir, inRelativeFile)

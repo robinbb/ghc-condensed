@@ -1,4 +1,3 @@
-{-# LANGUAGE MonoLocalBinds    #-}
 
 {-# OPTIONS_GHC -Wno-orphans #-}
 

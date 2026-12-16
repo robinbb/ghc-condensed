@@ -26,7 +26,6 @@ docs:
        language:
          Nothing
        language extensions:
-         MonoLocalBinds
          ForeignFunctionInterface
          BangPatterns
          NamedFieldPuns

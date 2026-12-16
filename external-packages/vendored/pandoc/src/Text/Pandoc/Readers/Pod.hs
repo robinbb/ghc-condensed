@@ -299,9 +299,11 @@ link = do
       dest <- linkDest whitespace (char '>') ">"
       void (char '>')
       return (mconcat <$> name, dest)
+    expandedLinkArg :: PandocMonad m => ParsecT Sources PodState m (Maybe Inlines, PodLinkDestination)
     expandedLinkArg = do
       openLen <- length <$> many1 (char '<')
-      let closeStr = textStr (T.pack $ replicate openLen '>')
+      let closeStr :: (Stream s m Char, UpdateSourcePos s Char) => ParsecT s u m T.Text
+          closeStr = textStr (T.pack $ replicate openLen '>')
       let close :: PandocMonad m => PodParser m T.Text
           close = skipMany1 spaceChar *> closeStr
       let sp = try $ many1 spaceChar *> notFollowedBy closeStr $> B.space

@@ -33,7 +33,7 @@ import Data.Int (Int)
 import Data.String (String)
 import Data.Monoid (Monoid(mconcat))
 import Text.Show (Show(show))
-import Prelude (Num((*), (+), (-)), fromIntegral)
+import Prelude (Num((*), (+), (-)))
 
 import ShellCheck.Interface
 import ShellCheck.Fixer
@@ -132,7 +132,7 @@ makeDiff name contents fix = do
 computeDiff :: String -> Fix -> [Diff String]
 computeDiff contents fix =
     let old = lines contents
-        array = listArray (1, fromIntegral $ (length old)) old
+        array = listArray (1, length old) old
         new = applyFix fix array
     in getDiff old new
 

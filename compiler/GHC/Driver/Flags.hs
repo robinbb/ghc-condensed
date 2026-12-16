@@ -96,7 +96,6 @@ extensionName = \case
   LangExt.Cpp -> "CPP"
   LangExt.UndecidableInstances -> "UndecidableInstances"
   LangExt.UndecidableSuperClasses -> "UndecidableSuperClasses"
-  LangExt.MonoLocalBinds -> "MonoLocalBinds"
   LangExt.ExtendedDefaultRules -> "ExtendedDefaultRules"     -- Use GHC's extended rules for defaulting
   LangExt.NamedDefaults -> "NamedDefaults"
   LangExt.ForeignFunctionInterface -> "ForeignFunctionInterface"
@@ -199,8 +198,6 @@ impliedXFlags
     , (LangExt.DerivingVia, On LangExt.DerivingStrategies)
 
     , (LangExt.GADTs,            On LangExt.GADTSyntax)
-    , (LangExt.GADTs,            On LangExt.MonoLocalBinds)
-    , (LangExt.TypeFamilies,     On LangExt.MonoLocalBinds)
 
     , (LangExt.JavaScriptFFI, On LangExt.InterruptibleFFI)
 
@@ -214,9 +211,6 @@ impliedXFlags
     -- Historically only UnboxedTuples was required for unboxed sums to work.
     -- To avoid breaking code, we make UnboxedTuples imply UnboxedSums.
     , (LangExt.UnboxedTuples, On LangExt.UnboxedSums)
-
-    -- See (NVP3) in Note [Non-variable pattern bindings aren't linear] in GHC.Tc.Gen.Bind
-    , (LangExt.LinearTypes, On LangExt.MonoLocalBinds)
 
     , (LangExt.LinearTypes, On LangExt.Modifiers)
   ]
@@ -893,7 +887,6 @@ data WarningFlag =
    | Opt_WarnNonCanonicalMonadInstances              -- ^ @since 8.0
    | Opt_WarnNonCanonicalMonoidInstances             -- ^ @since 8.0
    | Opt_WarnMissingPatternSynonymSignatures         -- ^ @since 8.0
-   | Opt_WarnSimplifiableClassConstraints            -- ^ @since 8.2
    | Opt_WarnCPPUndef                                -- ^ @since 8.2
    | Opt_WarnMissingHomeModules                      -- ^ @since 8.2
    | Opt_WarnPartialFields                           -- ^ @since 8.4
@@ -913,7 +906,6 @@ data WarningFlag =
    | Opt_WarnMissingPolyKindSignatures               -- ^ @since 9.8
    | Opt_WarnMissingExportedPatternSynonymSignatures -- ^ @since 9.2
    | Opt_WarnUnicodeBidirectionalFormatCharacters    -- ^ @since 9.0.2
-   | Opt_WarnGADTMonoLocalBinds                      -- ^ @since 9.4
    | Opt_WarnTypeEqualityOutOfScope                  -- ^ @since 9.4
    | Opt_WarnTypeEqualityRequiresOperators           -- ^ @since 9.4
    | Opt_WarnTermVariableCapture                     -- ^ @since 9.8
@@ -978,7 +970,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnRedundantBangPatterns                   -> "redundant-bang-patterns" :| []
   Opt_WarnMissingPatternSynonymSignatures         -> "missing-pattern-synonym-signatures" :| []
   Opt_WarnMissingDerivingStrategies               -> "missing-deriving-strategies" :| []
-  Opt_WarnSimplifiableClassConstraints            -> "simplifiable-class-constraints" :| []
   Opt_WarnMissingHomeModules                      -> "missing-home-modules" :| []
   Opt_WarnSpaceAfterBang                          -> "missing-space-after-bang" :| []
   Opt_WarnPartialFields                           -> "partial-fields" :| []
@@ -989,7 +980,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnImplicitLift                            -> "implicit-lift" :| []
   Opt_WarnMissingExportedPatternSynonymSignatures -> "missing-exported-pattern-synonym-signatures" :| []
   Opt_WarnUnicodeBidirectionalFormatCharacters    -> "unicode-bidirectional-format-characters" :| []
-  Opt_WarnGADTMonoLocalBinds                      -> "gadt-mono-local-binds" :| []
   Opt_WarnTypeEqualityOutOfScope                  -> "type-equality-out-of-scope" :| []
   Opt_WarnTypeEqualityRequiresOperators           -> "type-equality-requires-operators" :| []
   Opt_WarnMissingRoleAnnotations                  -> "missing-role-annotations" :| []
@@ -1113,12 +1103,10 @@ standardWarnings -- see Note [Documenting warning flags]
         Opt_WarnDodgyForeignImports,
         Opt_WarnUnsupportedLlvmVersion,
         Opt_WarnMissedExtraSharedLib,
-        Opt_WarnSimplifiableClassConstraints,
         Opt_WarnSpaceAfterBang,
         Opt_WarnNonCanonicalMonadInstances,
         Opt_WarnNonCanonicalMonoidInstances,
         Opt_WarnUnicodeBidirectionalFormatCharacters,
-        Opt_WarnGADTMonoLocalBinds,
         Opt_WarnBadlyLevelledTypes,
         Opt_WarnTypeEqualityRequiresOperators,
         Opt_WarnInconsistentFlags,

@@ -29,7 +29,7 @@ module Data.Text.Internal.Lazy.Fusion
 import Prelude hiding (length)
 import Data.Bits (shiftL)
 import qualified Data.Text.Internal.Fusion.Common as S
-import Control.Monad.ST (runST)
+import Control.Monad.ST (runST, ST)
 import Data.Text.Internal.Fusion.Types
 import Data.Text.Internal.Fusion.Size (isEmpty, unknownSize)
 import Data.Text.Internal.Lazy
@@ -85,7 +85,7 @@ unstreamChunks ::
   HasCallStack =>
 #endif
   Int -> Stream Char -> Text
-unstreamChunks !chunkSize (Stream next s0 len0)
+unstreamChunks !chunkSize (Stream next (s0 :: s) len0)
   | isEmpty len0 = Empty
   | otherwise    = outer s0
   where
@@ -96,8 +96,10 @@ unstreamChunks !chunkSize (Stream next s0 len0)
                 Yield x s' -> runST $ do
                                 a <- A.new unknownLength
                                 unsafeWrite a 0 x >>= inner a unknownLength s'
-                    where unknownLength = 4
+                    where unknownLength :: Num a => a
+                          unknownLength = 4
       where
+        inner :: A.MArray s1 -> Int -> s -> Int -> ST s1 Text
         inner marr !len s !i
             | i + 3 >= chunkSize = finish marr i s
             | i + 3 >= len       = {-# SCC "unstreamChunks/resize" #-} do
@@ -112,6 +114,7 @@ unstreamChunks !chunkSize (Stream next s0 len0)
                   Skip s'     -> inner marr len s' i
                   Yield x s'  -> do d <- unsafeWrite marr i x
                                     inner marr len s' (i+d)
+        finish :: A.MArray s1 -> Int -> s -> ST s1 Text
         finish marr len s' = do
           A.shrinkM marr len
           arr <- A.unsafeFreeze marr

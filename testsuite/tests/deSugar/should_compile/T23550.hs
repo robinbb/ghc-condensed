@@ -1,10 +1,9 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE UndecidableInstances #-}
 
--- We didn't need -XMonoLocalBinds to trigger #T23550. But it is sufficient. And
--- since it is the simpler case, to avoid confusing the issue, the test uses
--- -XMonoLocalBinds.
-{-# LANGUAGE MonoLocalBinds #-}
+-- We didn't need MonoLocalBinds to trigger #T23550. But it is sufficient, and
+-- it is the simpler case: local bindings are never generalised here (the
+-- former MonoLocalBinds, hard-coded on).
 
 module T23550 where
 

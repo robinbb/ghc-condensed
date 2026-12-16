@@ -1,4 +1,3 @@
-{-# LANGUAGE MonoLocalBinds #-}
 module T11698 where
 
 import Data.Eq ((==))

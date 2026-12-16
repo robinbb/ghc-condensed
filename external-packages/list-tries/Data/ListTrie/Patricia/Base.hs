@@ -719,6 +719,8 @@ genericIntersectionWith :: forall a b c k map st trie.
                         -> trie map k c
 genericIntersectionWith seeq = go0
  where
+   go0 :: (Alt st z, Boolable (st z))
+       => (st x -> st y -> st z) -> trie map k x -> trie map k y -> trie map k z
    go0 valIsect trl trr =
       let (vl,prel,ml) = tParts trl
           (vr,prer,mr) = tParts trr
@@ -733,10 +735,16 @@ genericIntersectionWith seeq = go0
                          (go (flip valIsect) ml vr mr (DL.fromList prer))
                          remainder
 
+   mapIntersect :: (Alt st z, Boolable (st z))
+                => (st x -> st y -> st z)
+                -> CMap trie map k x -> CMap trie map k y -> CMap trie map k z
    mapIntersect valIsect =
       Map.filter (not . null) .:
          Map.intersectionWith (go0 valIsect)
 
+   mk :: (Alt st z, Boolable (st z))
+      => (st x -> st y -> st z) -> st x -> st y -> [k]
+      -> CMap trie map k x -> CMap trie map k y -> trie map k z
    mk valIsect v v' p m m' =
       let vi = valIsect v v'
        in vi `seeq` (tryCompress . mkTrie vi p $ mapIntersect valIsect m m')
@@ -851,6 +859,9 @@ genericIntersectionWithKey :: forall a b c k map st trie.
                            -> trie map k c
 genericIntersectionWithKey seeq = main DL.empty
  where
+   main :: (Alt st z, Boolable (st z))
+        => DList k -> ((x -> y -> z) -> st x -> st y -> st z) -> ([k] -> x -> y -> z)
+        -> trie map k x -> trie map k y -> trie map k z
    main k valIsect j trl trr =
       let (vl,prel,ml) = tParts trl
           (vr,prer,mr) = tParts trr
@@ -865,12 +876,19 @@ genericIntersectionWithKey seeq = main DL.empty
                          (go k (flop valIsect) (flip . j) ml vr mr prer')
                          remainder
 
+   mk :: (Alt st z, Boolable (st z))
+      => DList k -> ((x -> y -> z) -> st x -> st y -> st z) -> ([k] -> x -> y -> z)
+      -> st x -> st y -> [k] -> CMap trie map k x -> CMap trie map k y -> trie map k z
    mk k valIsect j v v' p m m' =
       let k' = k `DL.append` DL.fromList p
           vi = valIsect (j $ DL.toList k') v v'
        in vi `seeq` (tryCompress . mkTrie vi p $
                                     mapIntersect k' valIsect j m m')
 
+   mapIntersect :: (Alt st z, Boolable (st z))
+                => DList k -> ((x -> y -> z) -> st x -> st y -> st z)
+                -> ([k] -> x -> y -> z)
+                -> CMap trie map k x -> CMap trie map k y -> CMap trie map k z
    mapIntersect k valIsect j =
       Map.filter (not . null) .:
          Map.intersectionWithKey (\x -> main (k `DL.snoc` x) valIsect j)

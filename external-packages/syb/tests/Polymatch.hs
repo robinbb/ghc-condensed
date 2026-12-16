@@ -26,6 +26,7 @@ data Kid  = forall k. Typeable k => Kid k
 fromConstrL :: Data a => Kids -> Constr -> Maybe a
 fromConstrL l = unIDL . gunfold k z
  where
+  z :: p -> IDL p
   z c = IDL (Just c) l
   k (IDL Nothing _) = IDL Nothing undefined
   k (IDL (Just f) (Kid x:l)) = IDL f' l

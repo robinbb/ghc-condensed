@@ -222,6 +222,7 @@ for select bs0 handle = go (0::Int) ("", bs0) >> return ()
     go idx (pfx, BenchGroup desc bs) =
       foldM go idx [(addPrefix pfx desc, b) | b <- bs]
 
+    shouldRun :: String -> (a -> Benchmark) -> Bool
     shouldRun pfx mkbench =
       any (select . addPrefix pfx) . benchNames . mkbench $ fakeEnvironment
 

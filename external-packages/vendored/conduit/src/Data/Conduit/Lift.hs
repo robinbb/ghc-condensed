@@ -428,7 +428,7 @@ rwsLC k = do
 --
 -- Since 1.0.11
 runRWSLC
-  :: (Monad m, Monoid w) =>
+  :: forall m w r s i o res. (Monad m, Monoid w) =>
      r
      -> s
      -> ConduitT i o (RWSL.RWST r w s m) res
@@ -436,6 +436,8 @@ runRWSLC
 runRWSLC r s0 = thread toRes run (s0, mempty)
   where
     toRes a (s, w) = (a, s, w)
+    run :: (Monad m, Monoid b) => RWSL.RWST r b a1 m a2 -> (a1, b) ->
+           m (a2, (a1, b))
     run m (s, w) = do
         (res, s', w') <- RWSL.runRWST m r s
         return (res, (s', w `mappend` w'))
@@ -487,7 +489,7 @@ rwsC k = do
 --
 -- Since 1.0.11
 runRWSC
-  :: (Monad m, Monoid w) =>
+  :: forall m w r s i o res. (Monad m, Monoid w) =>
      r
      -> s
      -> ConduitT i o (RWSS.RWST r w s m) res
@@ -495,6 +497,8 @@ runRWSC
 runRWSC r s0 = thread toRes run (s0, mempty)
   where
     toRes a (s, w) = (a, s, w)
+    run :: (Monad m, Monoid b) => RWSS.RWST r b a1 m a2 -> (a1, b) ->
+           m (a2, (a1, b))
     run m (s, w) = do
         (res, s', w') <- RWSS.runRWST m r s
         return (res, (s', w `mappend` w'))

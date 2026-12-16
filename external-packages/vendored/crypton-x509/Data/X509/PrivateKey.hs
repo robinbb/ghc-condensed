@@ -65,6 +65,7 @@ import qualified Crypto.PubKey.Ed25519 as Ed25519
 import qualified Crypto.PubKey.Ed448 as Ed448
 import qualified Crypto.PubKey.MLDSA as MLDSA
 import qualified Crypto.PubKey.RSA as RSA
+import Data.Char (Char)
 
 -- | Elliptic Curve Private Key
 --
@@ -482,7 +483,7 @@ newcurveFromASN1 _ =
 -- both, the expanded key must be what the seed expands to.  Which of the
 -- three it was is kept, so that 'mldsaToASN1' writes back what was read.
 mldsaFromASN1
-    :: MLDSA.MLDSA p
+    :: forall p proxy. MLDSA.MLDSA p
     => proxy p
     -> (PrivKeyMLDSA p -> PrivKey)
     -> String
@@ -499,10 +500,16 @@ mldsaFromASN1 p con name inner = case inner of
             else err "seed and expandedKey do not match"
     _ -> err "unexpected inner format"
   where
+    err :: [Char] ->
+           Either [Char] b
     err s = Left (name ++ ".SigningKey.fromASN1: " ++ s)
+    fromSeed :: ByteArrayAccess p1 => MLDSAKeyForm -> p1 ->
+                Either [Char] (PrivKeyMLDSA p)
     fromSeed form seed = case privkeyMLDSAFromSeed p form seed of
         CryptoPassed k -> Right k
         CryptoFailed e -> err ("invalid seed: " ++ show e)
+    fromExpanded :: (MLDSA.MLDSA p1, ByteArrayAccess p2) => p2 ->
+                    Either [Char] (MLDSA.SigningKey p1)
     fromExpanded expanded = case MLDSA.signingKey expanded of
         CryptoPassed sk -> Right sk
         CryptoFailed e -> err ("invalid expandedKey: " ++ show e)

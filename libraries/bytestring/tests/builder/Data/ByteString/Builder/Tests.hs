@@ -471,6 +471,7 @@ ensureFree :: Int -> Builder
 ensureFree minFree =
     BI.builder step
   where
+    step :: BI.BuildStep r -> BI.BuildStep r
     step k br@(BI.BufferRange op ope)
       | ope `minusPtr` op < minFree = return $ BI.bufferFull minFree op next
       | otherwise                   = k br

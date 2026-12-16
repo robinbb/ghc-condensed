@@ -300,6 +300,8 @@ kxVerify (PubKeyEC key) (ECDSAParams alg) msg sigBS =
         join $
             withPubKeyEC key verifyProxy verifyClassic Nothing
   where
+    verifyProxy :: ECDSA.EllipticCurveECDSA curve => proxy curve ->
+                   ECDSA.Point curve -> Maybe Bool
     verifyProxy prx pubkey = do
         rs <- decodeSignatureRS sigBS
         signature <- maybeCryptoError $ ECDSA.signatureFromIntegers prx rs
@@ -418,11 +420,14 @@ kxSign (PrivKeyEC pk) (PubKeyEC _) (ECDSAParams hashAlg) msg =
         encodeASN1'
             DER
             [Start Sequence, IntVal r, IntVal s, End Sequence]
+    doSign :: (MonadRandom m, ECDSA.EllipticCurveECDSA curve) => proxy curve ->
+              ECDSA.Scalar curve -> m (Either KxError (Integer, Integer))
     doSign prx privkey = do
         msig <- ecdsaSignHash prx hashAlg privkey msg
         return $ case msig of
             Nothing -> Left KxUnsupported
             Just sign -> Right (ECDSA.signatureToIntegers prx sign)
+    unsupported :: Monad m => m (Either KxError b)
     unsupported = return $ Left KxUnsupported
 kxSign (PrivKeyEd25519 pk) (PubKeyEd25519 pub) Ed25519Params msg =
     return $ Right $ convert $ Ed25519.sign pk pub msg

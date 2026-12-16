@@ -51,6 +51,7 @@ instance Semigroup Executable where
       , buildInfo = combine buildInfo
       }
     where
+      combine :: Monoid t => (Executable -> t) -> t
       combine field = field a `mappend` field b
 
 emptyExecutable :: Executable

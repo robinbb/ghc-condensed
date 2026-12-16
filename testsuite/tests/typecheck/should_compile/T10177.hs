@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-simplifiable-class-constraints #-}
     -- This test deliberately uses a simplifiable class constraint
 
 module T10177 where

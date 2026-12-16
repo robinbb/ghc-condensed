@@ -90,7 +90,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wdeprecations`
         * :ghc-flag:`-Wdeprecated-flags`
         * :ghc-flag:`-Wderiving-defaults`
-        * :ghc-flag:`-Wsimplifiable-class-constraints`
         * :ghc-flag:`-Wtyped-holes`
         * :ghc-flag:`-Wdeferred-type-errors`
         * :ghc-flag:`-Wpartial-type-signatures`
@@ -100,7 +99,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wmissed-extra-shared-lib`
         * :ghc-flag:`-Wambiguous-fields`
         * :ghc-flag:`-Wunicode-bidirectional-format-characters`
-        * :ghc-flag:`-Wgadt-mono-local-binds`
         * :ghc-flag:`-Wtype-equality-requires-operators`
         * :ghc-flag:`-Wtype-equality-out-of-scope`
         * :ghc-flag:`-Wbadly-levelled-types`
@@ -1330,30 +1328,22 @@ The ``Just Refl`` case in ``step2`` is inaccessible, because in order for
 since we're passing ``Foo1`` and ``Foo2`` here, it follows that ``t ~
 Char``, and ``u ~ Int``, and thus ``t ~ u`` cannot hold.
 
-.. ghc-flag:: -Wsimplifiable-class-constraints
-    :shortdesc: Warn about class constraints in a type signature that can
-        be simplified using a top-level instance declaration.
-    :type: dynamic
-    :reverse: -Wno-simplifiable-class-constraints
-    :category:
+.. _simplifiable-class-constraints:
 
-    :since: 8.2
-    :default: on
+.. index::
+   single: simplifiable class constraints
 
-    .. index::
-       single: simplifiable class constraints, warning
+A class constraint in a type signature that a top-level instance could
+simplify is accepted without a warning: ::
 
-    Warn about class constraints in a type signature that can be simplified
-    using a top-level instance declaration.  For example: ::
+   f :: Eq [a] => a -> a
 
-       f :: Eq [a] => a -> a
-
-    Here the ``Eq [a]`` in the signature overlaps with the top-level
-    instance for ``Eq [a]``.  GHC goes to some efforts to use the former,
-    but if it should use the latter, it would then have an
-    insoluble ``Eq a`` constraint.  Best avoided by instead writing: ::
-
-       f :: Eq a => a -> a
+GHC warned about it (``-Wsimplifiable-class-constraints``, on by default)
+only when local bindings could be generalised, since the instance might then
+be used for a local binding's constraint before the given one. Here a local
+binding is generalised only when its free variables are closed
+(:ref:`mono-local-binds`), so the flag and its forms no longer exist.
+``Eq a`` remains the simpler signature.
 
 .. _tabs:
 
@@ -2065,32 +2055,17 @@ operator.
     category of the `Unicode Bidirectional Character Type Listing
     <https://www.unicode.org/reports/tr9/#Bidirectional_Character_Types>`_
 
-.. ghc-flag:: -Wgadt-mono-local-binds
-    :shortdesc: warn when pattern matching on a GADT without MonoLocalBinds
-    :type: dynamic
-    :reverse: -Wno-gadt-mono-local-binds
+.. _gadt-mono-local-binds:
 
-    :since: 9.4.1
+.. index::
+   single: GADT, pattern matching and let-generalisation
 
-    This warning is triggered on pattern matching involving GADTs,
-    if :extension:`MonoLocalBinds` is disabled.
-    Type inference can be fragile in this case.
-
-    See the `OutsideIn(X) <https://www.microsoft.com/en-us/research/publication/outsideinx-modular-type-inference-with-local-assumptions/>`__
-    paper (section 4.2) and :ref:`mono-local-binds` for more details.
-
-    To resolve this warning, you can enable :extension:`MonoLocalBinds`
-    or an extension implying it (:extension:`GADTs` or
-    :extension:`TypeFamilies`).
-
-    The warning is also triggered when matching on GADT-like
-    pattern synonyms (i.e. pattern synonyms containing equalities in provided
-    constraints).
-
-    In previous versions of GHC (9.2 and below), it was an error
-    to pattern match on a GADT if neither :extension:`GADTs`
-    nor :extension:`TypeFamilies` were enabled.
-
+Pattern matching on a GADT, or on a pattern synonym whose provided context
+holds an equality, never warns. GHC warned (``-Wgadt-mono-local-binds``, on
+by default) when local bindings could be generalised, which made type
+inference for such a match fragile; here a local binding is generalised only
+when its free variables are closed (:ref:`mono-local-binds`), so the flag and
+its forms no longer exist.
 .. ghc-flag:: -Wtype-equality-out-of-scope
     :shortdesc: warn when type equality ``a ~ b`` is used despite being out of scope
     :type: dynamic

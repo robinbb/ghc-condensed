@@ -91,6 +91,7 @@ optDesc pprefs style _reachability opt =
 cmdDesc :: ParserPrefs -> Parser a -> [(Maybe String, Chunk Doc)]
 cmdDesc pprefs = mapParser desc
   where
+    desc :: p -> Option a -> (Maybe String, Chunk Doc)
     desc _ opt =
       case optMain opt of
         CmdReader gn cmds ->
@@ -119,6 +120,7 @@ briefDesc' showOptional pprefs =
     . mFilterOptional
     . treeMapParser optDesc'
   where
+    mFilterOptional :: OptTree a -> OptTree a
     mFilterOptional
       | showOptional =
         id
@@ -129,6 +131,7 @@ briefDesc' showOptional pprefs =
         descHidden = False,
         descGlobal = False
       }
+    optDesc' :: ArgumentReachability -> Option a -> (Chunk Doc, Parenthetic)
     optDesc' reach opt =
       let
         (_, a, b) =

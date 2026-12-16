@@ -193,6 +193,7 @@ import Distribution.Simple.PackageIndex (InstalledPackageIndex)
 import qualified Distribution.Simple.PackageIndex as PackageIndex
 import Distribution.Simple.Program (ProgramDb)
 import Distribution.Simple.Register (defaultRegisterOptions, registerPackage)
+import Distribution.Simple.Command (CommandUI)
 import Distribution.Simple.Setup
   ( BenchmarkFlags (..)
   , BuildFlags (..)
@@ -2072,6 +2073,9 @@ installUnpackedPackage
             when logFileExists $ removeFile logFileName
             return (Just logFileName)
 
+      setup
+        :: CommandUI flags -> (flags -> CommonSetupFlags) -> (Version -> IO flags)
+        -> Maybe FilePath -> IO ()
       setup cmd getCommonFlags flags mLogPath =
         Exception.bracket
           (traverse (\path -> openFile path AppendMode) mLogPath)

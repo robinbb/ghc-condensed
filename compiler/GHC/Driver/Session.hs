@@ -2348,7 +2348,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnRedundantBangPatterns -> warnSpec x
   Opt_WarnMissingPatternSynonymSignatures -> warnSpec x
   Opt_WarnMissingDerivingStrategies -> warnSpec x
-  Opt_WarnSimplifiableClassConstraints -> warnSpec x
   Opt_WarnMissingHomeModules -> warnSpec x
   Opt_WarnSpaceAfterBang
     -> depWarnSpec x "bang patterns can no longer be written with a space"
@@ -2360,7 +2359,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnImplicitLift -> warnSpec x
   Opt_WarnMissingExportedPatternSynonymSignatures -> warnSpec x
   Opt_WarnUnicodeBidirectionalFormatCharacters -> warnSpec x
-  Opt_WarnGADTMonoLocalBinds -> warnSpec x
   Opt_WarnTypeEqualityOutOfScope -> warnSpec x
   Opt_WarnTypeEqualityRequiresOperators -> warnSpec x
   Opt_WarnTermVariableCapture -> warnSpec x

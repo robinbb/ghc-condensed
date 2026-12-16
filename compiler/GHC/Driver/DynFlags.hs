@@ -1417,7 +1417,6 @@ languageExtensions (Just GHC2024)
     = languageExtensions (Just GHC2021) ++
       [LangExt.DerivingStrategies,
        LangExt.GADTs,
-       LangExt.MonoLocalBinds,
        LangExt.RoleAnnotations]
 
 ways :: DynFlags -> Ways

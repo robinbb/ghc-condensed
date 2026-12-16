@@ -41,8 +41,7 @@ ghcWarningsArgs = do
         , package ghc          ? pure [ "-Wcpp-undef" ]
         , package haddockApi     ? pure [ "-Wno-deprecations" ]
         , package haskeline    ? pure [ "-Wno-deprecations"
-                                      , "-Wno-redundant-constraints"
-                                      , "-Wno-simplifiable-class-constraints" ]
+                                      , "-Wno-redundant-constraints" ]
         , package primitive    ? pure [ "-Wno-deprecations" ]
         , package rts          ? pure [ "-Wcpp-undef" ]
         , package text         ? pure [ "-Wno-deprecations" ]

@@ -1,4 +1,4 @@
-{-# LANGUAGE MonoLocalBinds, GADTs, TypeFamilies #-}
+{-# LANGUAGE GADTs, TypeFamilies #-}
 
 module Foo where
 

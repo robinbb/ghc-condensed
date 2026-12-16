@@ -137,6 +137,7 @@ markupPackage
 markupPackage verbosity HPCMarkupInfo{pathsToLibsArtifacts, libsModulesToInclude} lbi testDistPref pkg_descr suites = do
   let tixFiles = map (tixFilePath testDistPref way) testNames
       mbWorkDir = mbWorkDirLBI lbi
+      i :: SymbolicPathX allowAbsolute Pkg to -> FilePath
       i = interpretSymbolicPathLBI lbi -- See Note [Symbolic paths] in Distribution.Utils.Path
   tixFilesExist <- traverse (doesFileExist . i) tixFiles
   when (and tixFilesExist) $ do

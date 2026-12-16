@@ -542,6 +542,7 @@ buildOrReplLib mReplFlags verbosity numJobs _pkg_descr lbi lib clbi = do
       mbWorkDir = mbWorkDirLBI lbi
 
       -- See Note [Symbolic paths] in Distribution.Utils.Path
+      i :: SymbolicPathX allowAbsolute Pkg to -> FilePath
       i = interpretSymbolicPathLBI lbi
       u :: SymbolicPathX allowAbs Pkg to -> FilePath
       u = getSymbolicPath
@@ -1272,10 +1273,13 @@ gbuild verbosity numJobs pkg_descr lbi bm clbi = do
 
   -- the name that GHC really uses (e.g., with .exe on Windows for executables)
   let targetName = gbuildTargetName lbi bm
+      targetDir :: SymbolicPathX 'AllowAbsolute Pkg c3
       targetDir = buildDir lbi </> makeRelativePathEx (gbuildName bm)
+      tmpDir :: SymbolicPathX 'AllowAbsolute Pkg c3
       tmpDir = targetDir </> makeRelativePathEx (gbuildName bm ++ "-tmp")
 
       -- See Note [Symbolic paths] in Distribution.Utils.Path
+      i :: SymbolicPathX allowAbsolute Pkg to -> FilePath
       i = interpretSymbolicPath mbWorkDir
 
   createDirectoryIfMissingVerbose verbosity True $ i targetDir
@@ -1570,7 +1574,8 @@ gbuild verbosity numJobs pkg_descr lbi bm clbi = do
       info verbosity "Linking..."
       -- Work around old GHCs not relinking in this
       -- situation, see #3294
-      let target = targetDir </> makeRelativePathEx targetName
+      let target :: SymbolicPathX 'AllowAbsolute Pkg c3
+          target = targetDir </> makeRelativePathEx targetName
       when (compilerVersion comp < mkVersion [7, 7]) $ do
         let targetPath = i target
         e <- doesFileExist targetPath
@@ -1614,6 +1619,7 @@ gbuild verbosity numJobs pkg_descr lbi bm clbi = do
       -- @flibBuildName@.
       info verbosity "Linking..."
       let buildName = flibBuildName lbi flib
+          buildFile :: SymbolicPathX 'AllowAbsolute Pkg c3
           buildFile = targetDir </> makeRelativePathEx buildName
       runGhcProg linkOpts{ghcOptOutputFile = toFlag buildFile}
       renameFile (i buildFile) (i targetDir </> targetName)

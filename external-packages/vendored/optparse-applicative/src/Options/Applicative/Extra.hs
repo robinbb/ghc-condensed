@@ -223,6 +223,7 @@ parserFailure pprefs pinfo msg ctx0 = ParserFailure $ \progn ->
         else
           mempty
 
+    usage_help :: String -> [String] -> ParserInfo a -> ParserHelp
     usage_help progn names i = case msg of
       InfoMsg _
         -> mempty

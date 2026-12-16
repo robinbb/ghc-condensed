@@ -1,5 +1,4 @@
-{-# LANGUAGE UndecidableInstances,
-             MonoLocalBinds #-}
+{-# LANGUAGE UndecidableInstances #-}
 
 -- |
 -- Module      :  Test.ChasingBottoms.SemanticOrd

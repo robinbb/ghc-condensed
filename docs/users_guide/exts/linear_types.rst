@@ -5,9 +5,8 @@ Linear types
 
 .. extension:: LinearTypes
     :shortdesc: Allow writing of linear arrow types.
-        Implies :extension:`MonoLocalBinds` and :extension:`Modifiers`.
+        Implies :extension:`Modifiers`.
 
-    :implies: :extension:`MonoLocalBinds`
     :implies: :extension:`Modifiers`
 
     :since: 9.0.1
@@ -138,7 +137,8 @@ as follows:
 - In all other cases, including function bindings ``let f x1...xn = rhs``,
   the multiplicity is inferred from the term.
 
-When ``-XMonoLocalBinds`` is off, the following also holds:
+For a local binding that is generalised because all its free variables
+have closed types (see :ref:`mono-local-binds`), the following also holds:
 
 - Multiplicity-annotated non-variable pattern-bindings (such as
   ``let %1 !(x,y) = rhs``) are never generalised.

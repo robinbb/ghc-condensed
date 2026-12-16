@@ -53,7 +53,7 @@ T7453.hs:22:15: error: [GHC-25897]
                   where
                       aux = const v
     • Relevant bindings include
-        aux :: forall {b}. b -> p (bound at T7453.hs:23:21)
+        aux :: () -> p (bound at T7453.hs:23:21)
         z :: () -> t1 (bound at T7453.hs:22:11)
         v :: p (bound at T7453.hs:20:7)
         cast2 :: p -> t (bound at T7453.hs:20:1)
@@ -81,7 +81,7 @@ T7453.hs:28:15: error: [GHC-25897]
                   where
                       _aux = const v
     • Relevant bindings include
-        _aux :: forall {b}. b -> p (bound at T7453.hs:29:21)
+        _aux :: b0 -> p (bound at T7453.hs:29:21)
         z :: t1 (bound at T7453.hs:28:11)
         v :: p (bound at T7453.hs:26:7)
         cast3 :: p -> t (bound at T7453.hs:26:1)

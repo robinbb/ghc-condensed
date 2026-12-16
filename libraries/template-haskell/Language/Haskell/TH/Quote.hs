@@ -75,6 +75,7 @@ namedDefaultQuasiQuoter name = QuasiQuoter
   , quoteDec = f "creating declarations."
   }
   where
+    f :: MonadFail m => String -> p -> m a
     f m _ = fail $ "The " ++ name ++ " quasiquoter is not for " ++ m
 
 -- | A 'QuasiQuoter' that fails with a helpful error message in every

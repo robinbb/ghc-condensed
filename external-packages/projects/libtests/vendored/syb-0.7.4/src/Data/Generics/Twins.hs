@@ -83,14 +83,16 @@ Applying the same scheme we obtain an accumulating gfoldl.
 -- | gfoldl with accumulation
 --
 -- @since 0.1.0.0
-gfoldlAccum :: Data d
+gfoldlAccum :: forall d a c. Data d
             => (forall e r. Data e => a -> c (e -> r) -> e -> (a, c r))
             -> (forall g. a -> g -> (a, c g))
             -> a -> d -> (a, c d)
 
 gfoldlAccum k z a0 d = unA (gfoldl k' z' d) a0
  where
+  k' :: forall e r. Data e => A a c (e -> r) -> e -> A a c r
   k' c y = A (\a -> let (a', c') = unA c a in k a' c' y)
+  z' :: forall g. g -> A a c g
   z' f   = A (\a -> z a f)
 
 
@@ -101,15 +103,17 @@ newtype A a c d = A { unA :: a -> (a, c d) }
 -- | gmapT with accumulation
 --
 -- @since 0.1.0.0
-gmapAccumT :: Data d
+gmapAccumT :: forall d a. Data d
            => (forall e. Data e => a -> e -> (a,e))
            -> a -> d -> (a, d)
 gmapAccumT f a0 d0 = let (a1, d1) = gfoldlAccum k z a0 d0
                      in (a1, runIdentity d1)
  where
+  k :: forall e r. Data e => a -> Identity (e -> r) -> e -> (a, Identity r)
   k a (Identity c) d =
     let (a',d') = f a d
     in (a', Identity (c d'))
+  z :: forall g. a -> g -> (a, Identity g)
   z a x = (a, Identity x)
 
 
@@ -134,20 +138,22 @@ gmapAccumA f a0 d0 = gfoldlAccum k z a0 d0
 -- | gmapM with accumulation
 --
 -- @since 0.1.0.0
-gmapAccumM :: (Data d, Monad m)
+gmapAccumM :: forall d m a. (Data d, Monad m)
            => (forall e. Data e => a -> e -> (a, m e))
            -> a -> d -> (a, m d)
 gmapAccumM f = gfoldlAccum k z
  where
+  k :: forall e r. Data e => a -> m (e -> r) -> e -> (a, m r)
   k a c d = let (a',d') = f a d
              in (a', d' >>= \d'' -> c >>= \c' -> return (c' d''))
+  z :: forall g. a -> g -> (a, m g)
   z a x = (a, return x)
 
 
 -- | gmapQl with accumulation
 --
 -- @since 0.1.0.0
-gmapAccumQl :: Data d
+gmapAccumQl :: forall r r' d a. Data d
             => (r -> r' -> r)
             -> r
             -> (forall e. Data e => a -> e -> (a,r'))
@@ -155,16 +161,18 @@ gmapAccumQl :: Data d
 gmapAccumQl o r0 f a0 d0 = let (a1, r1) = gfoldlAccum k z a0 d0
                            in (a1, getConst r1)
  where
+  k :: forall e g. Data e => a -> Const r (e -> g) -> e -> (a, Const r g)
   k a (Const c) d =
     let (a', r) = f a d
     in (a', Const (c `o` r))
+  z :: forall g. a -> g -> (a, Const r g)
   z a _ = (a, Const r0)
 
 
 -- | gmapQr with accumulation
 --
 -- @since 0.1.0.0
-gmapAccumQr :: Data d
+gmapAccumQr :: forall r r' d a. Data d
             => (r' -> r -> r)
             -> r
             -> (forall e. Data e => a -> e -> (a,r'))
@@ -172,8 +180,10 @@ gmapAccumQr :: Data d
 gmapAccumQr o r0 f a0 d0 = let (a1, l) = gfoldlAccum k z a0 d0
                            in (a1, unQr l r0)
  where
+  k :: forall e g. Data e => a -> Qr r (e -> g) -> e -> (a, Qr r g)
   k a (Qr c) d = let (a',r') = f a d
                   in (a', Qr (\r -> c (r' `o` r)))
+  z :: forall g. a -> g -> (a, Qr r g)
   z a _ = (a, Qr id)
 
 

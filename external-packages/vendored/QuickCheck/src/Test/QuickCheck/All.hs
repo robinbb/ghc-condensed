@@ -76,7 +76,8 @@ type Error = forall a. String -> a
 monomorphic :: Name -> ExpQ
 monomorphic t = do
   ty0 <- fmap infoType (reify t)
-  let err msg = error $ msg ++ ": " ++ pprint ty0
+  let err :: Error
+      err msg = error $ msg ++ ": " ++ pprint ty0
   (polys, _, ty) <- deconstructType err ty0
   case polys of
     [] -> return (expName t)

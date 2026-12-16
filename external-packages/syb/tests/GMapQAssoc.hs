@@ -37,13 +37,15 @@ import Data.Generics
 
 -- The plain constant type constructor
 newtype CONST x y = CONST x
+unCONST :: CONST x y -> x
 unCONST (CONST x) = x
 
 
 -- A variation on the gmapQ combinator using CONST and not Q
-gmapQ' :: Data a => (forall a. Data a => a -> u) -> a -> [u]
+gmapQ' :: forall u a. Data a => (forall a. Data a => a -> u) -> a -> [u]
 gmapQ' f = unCONST . gfoldl f' z
   where
+    f' :: Data p => CONST [u] y1 -> p -> CONST [u] y2
     f' r a = CONST (f a : unCONST r)
     z  = const (CONST [])
 

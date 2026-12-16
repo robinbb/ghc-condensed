@@ -162,6 +162,7 @@ copyPackage verbosity pkg_descr lbi distPref copydest = do
       , haddockdir = interfacePref
       } = absoluteInstallCommandDirs pkg_descr lbi (localUnitId lbi) copydest
     mbWorkDir = mbWorkDirLBI lbi
+    i :: SymbolicPathX allowAbsolute Pkg to -> FilePath
     i = interpretSymbolicPath mbWorkDir -- See Note [Symbolic paths] in Distribution.Utils.Path
 
   -- Install (package-global) data files

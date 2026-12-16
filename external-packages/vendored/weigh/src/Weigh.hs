@@ -335,7 +335,9 @@ weighDispatch :: Maybe String -- ^ The content of then env variable WEIGH_CASE.
 weighDispatch args cases =
   case args of
     Just var -> do
-      let (label:fp:_) = read var
+      let (label, fp) = case read var :: [String] of
+            (l:p:_) -> (l, p)
+            _ -> error "weighDispatch: WEIGH_CASE needs a label and a path"
       let !_ = force fp
       case glookup label (force cases) of
         Nothing -> error "No such case!"

@@ -362,7 +362,8 @@ applyGCStatistics (Just endPostGC) (Just endPreGC) (Just start) m = m {
   , measMutatorCpuSeconds  = diff endPostGC gcStatsMutatorCpuSeconds
   , measGcWallSeconds      = diff endPreGC  gcStatsGcWallSeconds
   , measGcCpuSeconds       = diff endPreGC  gcStatsGcCpuSeconds
-  } where diff a f = f a - f start
+  } where diff :: Num t => GCStatistics -> (GCStatistics -> t) -> t
+          diff a f = f a - f start
 applyGCStatistics _ _ _ m = m
 
 -- | Convert a number of seconds to a string.  The string will consist

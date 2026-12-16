@@ -1258,20 +1258,6 @@ data TcRnMessage where
   -}
   TcRnForAllRankErr :: !Rank -> !Type -> TcRnMessage
 
-  {-| TcRnSimplifiableConstraint is a warning triggered by the occurrence of
-      a simplifiable constraint in a context, when MonoLocalBinds is not enabled.
-
-      Examples(s):
-        simplifiableEq :: Eq (a, a) => a -> a -> Bool
-        simplifiableEq = undefined
-
-      Test cases:
-        - indexed-types/should_compile/T15322
-        - partial-sigs/should_compile/SomethingShowable
-        - typecheck/should_compile/T13526
-  -}
-  TcRnSimplifiableConstraint :: !PredType -> !InstanceWhat -> TcRnMessage
-
   {-| TcRnArityMismatch is an error that occurs when a type constructor is supplied with
       fewer arguments than required.
 
@@ -1922,15 +1908,6 @@ data TcRnMessage where
       Test cases: T3265, tcfail173
   -}
   TcRnIllegalTypeOperatorDecl :: !RdrName -> TcRnMessage
-
-  {-| TcRnGADTMonoLocalBinds is a warning controlled by -Wgadt-mono-local-binds
-      that occurs when pattern matching on a GADT when -XMonoLocalBinds is off.
-
-      Example(s): None
-
-      Test cases: T20485, T20485a
-  -}
-  TcRnGADTMonoLocalBinds :: TcRnMessage
 
   {-| The TcRnNotInScope constructor is used for various not-in-scope errors.
       See 'NotInScopeError' for more details. -}

@@ -78,7 +78,9 @@ unsafeDeepFreezeArrayArray :: forall s e
                            -> ST s (ArrayArray (ByteArray e))
 unsafeDeepFreezeArrayArray marrs@(MutableArrayArray marrs#)
   = do { let n = I# (sizeofMutableArrayArray# marrs#)
-             marrs_halfFrozen = MutableArrayArray marrs#  -- :: MutableArrayArray s (ByteArray e)
+             -- used at ByteArray e here and at ByteArray s by freezeSubArray
+             marrs_halfFrozen :: MutableArrayArray s x
+             marrs_halfFrozen = MutableArrayArray marrs#
        ; mapM_ (freezeSubArray marrs_halfFrozen) [0..n - 1]
        ; unsafeFreezeArrayArray marrs_halfFrozen
        }

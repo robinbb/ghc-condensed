@@ -50,6 +50,7 @@ addHooks' r starthook stophook = r'
                 , checkPresent = wrapper . checkPresent r
                 }
           where
+                wrapper :: Annex a -> Annex a
                 wrapper = runHooks r' starthook stophook
 
 runHooks :: Remote -> Maybe String -> Maybe String -> Annex a -> Annex a

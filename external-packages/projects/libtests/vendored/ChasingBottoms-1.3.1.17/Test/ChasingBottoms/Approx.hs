@@ -103,6 +103,7 @@ approxGen' n
   | otherwise = \x ->
      let d = dataTypeOf x
          n' = pred n
+         fun :: Data p => p -> p
          fun childTerm = if dataTypeOf childTerm === d then
                            approxGen' n' childTerm
                           else

@@ -102,6 +102,7 @@ compose0 :: Any -> CtorName -> Any
 compose0 x c | either (const False) (== c) $ try1 $ ctor x = x
 compose0 (Any x) c = Any $ fromConstrB err y `asTypeOf` x
     where y = case readConstr (D.dataTypeOf x) c of { Just y -> y; _ -> error "compose0: unexpected value" }
+          err :: b
           err = error $ "Data.Generics.Any: Undefined field inside compose0, " ++ c ++ " :: " ++ show (Any x)
 
 
@@ -116,6 +117,7 @@ recompose (Any x) cs | null s = Any $ res `asTypeOf` x
                          put $ maybe (error "tail: empty list") NE.tail (NE.nonEmpty cs)
                          return $ fromAny $ maybe (error "head: empty list") NE.head (NE.nonEmpty cs)
 
+          err :: b
           err = error $ "Data.Generics.Any.recompose: Incorrect number of children to recompose, " ++
                         ctor (Any x) ++ " :: " ++ show (Any x) ++ ", expected " ++ show (arity $ Any x) ++
                         ", got " ++ show (length cs)

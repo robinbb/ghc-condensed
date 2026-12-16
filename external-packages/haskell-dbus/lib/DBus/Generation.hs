@@ -239,6 +239,7 @@ generateClientMethod GenerationParams
     fromVariantOutputNames <- buildOutputNames
     finalOutputNames <- buildOutputNames
     let variantListExp = map makeToVariantApp methodArgNames
+        mapOrHead' :: (t -> b) -> [t] -> ([b] -> b) -> b
         mapOrHead' = mapOrHead outputLength
         fromVariantExp = mapOrHead' makeFromVariantApp fromVariantOutputNames mkTupE
         finalResultTuple = mapOrHead' VarE finalOutputNames mkTupE
@@ -439,7 +440,8 @@ generateSignal GenerationParams
                      , M.signalBody = []
                      }
                  |]
-    let mapOrHead' = mapOrHead argCount
+    let mapOrHead' :: (t -> b) -> [t] -> ([b] -> b) -> b
+        mapOrHead' = mapOrHead argCount
         fromVariantExp = mapOrHead' makeFromVariantApp fromVariantOutputNames mkTupE
         maybeExtractionPattern = mapOrHead' makeJustPattern toHandlerOutputNames TupP
         applyToName toApply n = AppE toApply $ VarE n

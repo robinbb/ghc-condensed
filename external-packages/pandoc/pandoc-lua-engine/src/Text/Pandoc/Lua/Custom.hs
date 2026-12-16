@@ -162,7 +162,8 @@ writerField = "Pandoc Writer function"
 inLua :: (PandocMonad m, MonadIO m)
   => GCManagedState -> LuaE PandocError a -> m a
 inLua st luaAction = do
-  let inLua' = liftIO . withGCManagedState @PandocError st
+  let inLua' :: MonadIO m => LuaE PandocError a -> m a
+      inLua' = liftIO . withGCManagedState @PandocError st
   result <- inLua' luaAction
   cstate <- inLua' (unPandocLua PandocMonad.getCommonState)
   PandocMonad.putCommonState cstate

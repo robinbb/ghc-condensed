@@ -7,7 +7,6 @@
 
 #endif
 
-{-# OPTIONS_GHC -Wno-simplifiable-class-constraints #-}
 module Barbies.Bi
   ( -- * Functor
     -- | A bifunctor is simultaneously a 'FunctorT' and a 'FunctorB'.

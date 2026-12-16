@@ -1,4 +1,4 @@
-{-# LANGUAGE MonoLocalBinds, OverloadedStrings #-}
+{-# LANGUAGE OverloadedStrings #-}
 {-# OPTIONS -fsolve-constant-dicts #-}
 
 module T14434 where

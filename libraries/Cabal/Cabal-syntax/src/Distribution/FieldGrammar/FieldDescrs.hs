@@ -61,44 +61,37 @@ instance FieldGrammar ParsecPretty FieldDescrs where
     where
       blur (SP f g) = SP (f . aview l) (cloneLens l g)
 
-  booleanFieldDef fn l _def = singletonF fn f g
+  booleanFieldDef fn l _def = singletonF fn f (\s -> cloneLens l (const P.parsec) s)
     where
       f s = Disp.text (show (aview l s))
-      g s = cloneLens l (const P.parsec) s
 
   -- Note: eta expansion is needed for RankNTypes type-checking to work.
 
-  uniqueFieldAla fn _pack l = singletonF fn f g
+  uniqueFieldAla fn _pack l = singletonF fn f (\s -> cloneLens l (const (unpack' _pack <$> P.parsec)) s)
     where
       f s = pretty (pack' _pack (aview l s))
-      g s = cloneLens l (const (unpack' _pack <$> P.parsec)) s
 
-  optionalFieldAla fn _pack l = singletonF fn f g
+  optionalFieldAla fn _pack l = singletonF fn f (\s -> cloneLens l (const (Just . unpack' _pack <$> P.parsec)) s)
     where
       f s = maybe mempty (pretty . pack' _pack) (aview l s)
-      g s = cloneLens l (const (Just . unpack' _pack <$> P.parsec)) s
 
-  optionalFieldDefAla fn _pack l _def = singletonF fn f g
+  optionalFieldDefAla fn _pack l _def = singletonF fn f (\s -> cloneLens l (const (unpack' _pack <$> P.parsec)) s)
     where
       f s = pretty (pack' _pack (aview l s))
-      g s = cloneLens l (const (unpack' _pack <$> P.parsec)) s
 
-  freeTextField fn l = singletonF fn f g
+  freeTextField fn l = singletonF fn f (\s -> cloneLens l (const (Just <$> parsecFreeText)) s)
     where
       f s = maybe mempty showFreeText (aview l s)
-      g s = cloneLens l (const (Just <$> parsecFreeText)) s
 
-  freeTextFieldDef fn l = singletonF fn f g
+  freeTextFieldDef fn l = singletonF fn f (\s -> cloneLens l (const parsecFreeText) s)
     where
       f s = showFreeText (aview l s)
-      g s = cloneLens l (const parsecFreeText) s
 
   freeTextFieldDefST = defaultFreeTextFieldDefST
 
-  monoidalFieldAla fn _pack l = singletonF fn f g
+  monoidalFieldAla fn _pack l = singletonF fn f (\s -> cloneLens l (\x -> mappend x . unpack' _pack <$> P.parsec) s)
     where
       f s = pretty (pack' _pack (aview l s))
-      g s = cloneLens l (\x -> mappend x . unpack' _pack <$> P.parsec) s
 
   prefixedFields _fnPfx _l = F mempty
   knownField _ = pure ()

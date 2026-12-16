@@ -149,8 +149,10 @@ instance Semigroup ForeignLib where
       , foreignLibModDefFile = combine foreignLibModDefFile
       }
     where
+      combine :: Monoid t => (ForeignLib -> t) -> t
       combine field = field a `mappend` field b
       -- chooseLast: the second field overrides the first, unless it is Nothing
+      chooseLast :: (ForeignLib -> Maybe t) -> Maybe t
       chooseLast field = getLast (Last (field a) <> Last (field b))
 
 instance Monoid ForeignLib where

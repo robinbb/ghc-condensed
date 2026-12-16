@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wno-redundant-constraints -Wno-simplifiable-class-constraints #-}
+{-# OPTIONS_GHC -Wno-redundant-constraints #-}
 
 -- trac #1406: Constraint doesn't reduce in the presence of quantified
 --             type variables

@@ -1,4 +1,3 @@
-{-# LANGUAGE MonoLocalBinds          #-}
 {-# LANGUAGE QuantifiedConstraints   #-}
 {-# LANGUAGE UndecidableInstances    #-}
 {-# LANGUAGE UndecidableSuperClasses #-}

@@ -99,7 +99,6 @@ docs:
        language:
          Just GHC2021
        language extensions:
-         MonoLocalBinds
          ForeignFunctionInterface
          BangPatterns
          TypeFamilies

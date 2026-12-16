@@ -396,7 +396,7 @@ interleave ms = IterT $ do
 --   in the list.
 --
 --   Equivalent to @'void' '.' 'interleave'@.
-interleave_ :: (Monad m) => [IterT m a] -> IterT m ()
+interleave_ :: forall m a. (Monad m) => [IterT m a] -> IterT m ()
 interleave_ [] = return ()
 interleave_ xs = IterT $ liftM (Right . interleave_ . rights) $ mapM runIterT xs
 {-# INLINE interleave_ #-}
@@ -419,6 +419,7 @@ instance (Monad m, Semigroup a, Monoid a) => Monoid (IterT m a) where
       compact (r@(Right _):xs) = r:(compact xs)
       compact (   Left a  :xs)  = compact' a xs
 
+      compact' :: a -> [Either a b] -> [Either a b]
       compact' a []               = [Left a]
       compact' a (r@(Right _):xs) = (Left a):(r:(compact xs))
       compact' a (  (Left a'):xs) = compact' (a `mappend` a') xs

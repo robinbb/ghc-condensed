@@ -833,6 +833,7 @@ clean pkg_descr flags = do
       verbosity = fromFlag (setupVerbosity common)
       distPref = fromFlagOrDefault defaultDistPref $ setupDistPref common
       mbWorkDir = flagToMaybe $ setupWorkingDir common
+      i :: SymbolicPathX allowAbsolute Pkg to -> FilePath
       i = interpretSymbolicPath mbWorkDir -- See Note [Symbolic paths] in Distribution.Utils.Path
       distPath = i distPref
   notice verbosity "cleaning..."

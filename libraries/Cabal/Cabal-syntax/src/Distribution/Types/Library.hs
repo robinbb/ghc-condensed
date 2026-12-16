@@ -73,6 +73,7 @@ instance Semigroup Library where
       , libBuildInfo = combine libBuildInfo
       }
     where
+      combine :: Monoid t => (Library -> t) -> t
       combine field = field a `mappend` field b
 
 -- | Get all the module names from the library (exposed and internal modules)

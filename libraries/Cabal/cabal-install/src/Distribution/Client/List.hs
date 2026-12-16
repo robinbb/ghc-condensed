@@ -499,6 +499,8 @@ showPackageDetailedInfo pkginfo =
         )
       $+$ text ""
   where
+    entry :: [Char] -> (PackageDisplayInfo -> t) ->
+             (t -> Maybe (Maybe String)) -> (t -> Doc) -> Doc
     entry fname field cond format = case cond (field pkginfo) of
       Nothing -> label <+> format (field pkginfo)
       Just Nothing -> mempty
@@ -513,15 +515,20 @@ showPackageDetailedInfo pkginfo =
     hide = Just Nothing
     replace msg = Just (Just msg)
 
+    alwaysShow :: b -> Maybe a
     alwaysShow = const normal
+    hideIfNull :: Foldable t => t a1 -> Maybe (Maybe a2)
     hideIfNull v = if null v then hide else normal
     showIfInstalled v
       | not isInstalled = hide
       | null v = replace "[ Not installed ]"
       | otherwise = normal
+    altText :: (t -> Bool) -> p -> t -> Maybe (Maybe p)
     altText nul msg v = if nul v then replace msg else normal
+    orNotSpecified :: Foldable t => t a -> Maybe (Maybe String)
     orNotSpecified = altText null "[ Not specified ]"
 
+    commaSep :: (a -> Doc) -> [a] -> Doc
     commaSep f = Disp.fsep . Disp.punctuate (Disp.char ',') . map f
     dispFlag = text . unFlagName . flagName
     dispYesNo True = text "Yes"

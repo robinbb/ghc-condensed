@@ -645,6 +645,7 @@ stateIsSlowEqual a b =
     && check sFunctionTargets
     && check sIsReachable
   where
+    check :: Eq t => (InternalState -> t) -> Bool
     check f = f a == f b
 
 -- Check if two VersionedMaps are trivially equal

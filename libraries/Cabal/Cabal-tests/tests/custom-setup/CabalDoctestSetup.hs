@@ -79,6 +79,7 @@ module CabalDoctestSetup (
     ) where
 
 import Control.Monad ((>>), (>>=))
+import Distribution.ModuleName (ModuleName)
 import Prelude (fromInteger)
 
 import Data.List (all, concat, concatMap, elem, filter, lookup, map,
@@ -409,7 +410,9 @@ generateBuildModule testSuiteName flags pkg lbi = do
 
     -- Next, for each component (library or executable), we get to Build_doctests
     -- the sets of flags needed to run doctest on that component.
-    let getBuildDoctests withCompLBI mbCompName compExposedModules compMainIs compBuildInfo =
+    let getBuildDoctests :: (PackageDescription -> LocalBuildInfo -> (t -> ComponentLocalBuildInfo -> IO ()) -> b)
+                         -> (t -> Name) -> (t -> [ModuleName]) -> (t -> Maybe FilePath) -> (t -> BuildInfo) -> b
+        getBuildDoctests withCompLBI mbCompName compExposedModules compMainIs compBuildInfo =
          withCompLBI pkg lbi $ \comp compCfg -> do
            let compBI = compBuildInfo comp
 

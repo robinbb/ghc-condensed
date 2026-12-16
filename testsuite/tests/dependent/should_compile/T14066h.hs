@@ -1,4 +1,3 @@
-{-# LANGUAGE MonoLocalBinds #-}
 
 module T14066h where
 

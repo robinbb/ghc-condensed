@@ -1,4 +1,3 @@
-{-# LANGUAGE MonoLocalBinds #-}
 {-# LANGUAGE PartialTypeSignatures #-}
 
 module MonoLocalBinds where

@@ -76,7 +76,7 @@ toCTime :: Int64 -> IO CTime
 toCTime t =
     let
         ct = CTime t
-        t' = case ct of CTime tt -> fromIntegral tt
+        t' = case ct of CTime tt -> tt
     in
         if t' == t
             then return ct

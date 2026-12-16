@@ -78,7 +78,7 @@ stop ch = do
 {- To handle a restartable process, any IO exception thrown by the send and
  - receive actions are assumed to mean communication with the process
  - failed, and the failed action is re-run with a new process. -}
-query :: (MonadIO m, MonadCatch m) => CoProcessHandle -> (Handle -> m a) -> (Handle -> m b) -> m b
+query :: forall m a b. (MonadIO m, MonadCatch m) => CoProcessHandle -> (Handle -> m a) -> (Handle -> m b) -> m b
 query ch sender receiver = do
         s <- liftIO $ readMVar ch
         restartable s (sender $ coProcessTo s) $ const $
@@ -86,6 +86,7 @@ query ch sender receiver = do
                         restartable s (receiver $ coProcessFrom s)
                                 return
   where
+        restartable :: CoProcessState -> m x -> (x -> m b) -> m b
         restartable s a cont
                 | coProcessNumRestarts (coProcessSpec s) > 0 =
                         maybe restart cont =<< catchMaybeIO a

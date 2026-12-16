@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**52 warning flags deleted.**
+**54 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -894,6 +894,33 @@ flag it gives:
 - Notes: Measured with the sweep (15 test sites), the corpus scan (basement,
   unordered-containers) and a clean rebuild of stage 1, which found six tree
   sites a warm measurement root had skipped; the fix drops the flag.
+
+`-Wsimplifiable-class-constraints`
+
+- Deleted: 2026-12-15.
+- Now: Gone. A class constraint in a signature that a top-level instance
+  could simplify (`Eq [a] => ...`) is accepted silently; GHC checked it only
+  under NoMonoLocalBinds, which went in the same commit.
+- Codes: GHC-62412, `TcRnSimplifiableConstraint`, retired (`Outdated`).
+- Groups: `-Wdefault`.
+- Files: as for `MonoLocalBinds` in `DELETED-EXTENSIONS.md` (one commit).
+- Lines: as for `MonoLocalBinds`.
+- Notes: The check returned at once under MonoLocalBinds, now hard-coded
+  on; its test T13526 went, and T15322 and SomethingShowable keep their
+  points without the warning.
+
+`-Wgadt-mono-local-binds`
+
+- Deleted: 2026-12-15.
+- Now: Gone. A match on a GADT, or on a pattern synonym whose provided
+  context holds an equality, never warns; GHC warned only under
+  NoMonoLocalBinds.
+- Codes: GHC-58008, `TcRnGADTMonoLocalBinds`, retired (`Outdated`).
+- Groups: `-Wdefault`.
+- Files: as for `MonoLocalBinds` in `DELETED-EXTENSIONS.md` (one commit).
+- Lines: as for `MonoLocalBinds`.
+- Notes: `warnMonoLocalBinds` in GHC.Tc.Gen.Pat went with its two calls;
+  its tests T20485 and T20485a went.
 
 ## Changed defaults
 

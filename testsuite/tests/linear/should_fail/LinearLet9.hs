@@ -1,5 +1,4 @@
 {-# LANGUAGE LinearTypes #-}
-{-# LANGUAGE NoMonoLocalBinds #-}
 
 module LinearLet where
 
@@ -14,9 +13,9 @@ import GHC.Types
 k :: a -> (a, Bool)
 k x = let %1 !(f, b) = ((\y -> y), b) in (f x, b)
 
--- i could, in principled, be desugared linearly. Because it doesn't, in fact,
--- have polymorphic variables. But it's still inferred as an AbsBinds. It looks
--- difficult to avoid, but equally difficult to specify.
+-- i is desugared linearly: its binding mentions the lambda-bound x, so it is
+-- not generalised and gets no AbsBinds (a local binding is generalised only
+-- when its free variables are closed).
 i :: (a, b) %1 -> (b, a)
 i x = let !(y, z) = x in (z, y)
 

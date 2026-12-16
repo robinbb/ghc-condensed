@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeData #-}
-{-# LANGUAGE MonoLocalBinds #-}
 module TDVector where
 
 import Data.Functor (Functor(fmap))

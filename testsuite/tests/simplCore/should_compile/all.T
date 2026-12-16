@@ -358,7 +358,7 @@ test('T18589', normal, compile, ['-dcore-lint -O'])
 test('T18603', normal, compile, ['-dcore-lint -O'])
 
 # T18649 should /not/ generate a specialisation rule
-test('T18649', normal, compile, ['-O -ddump-rules -Wno-simplifiable-class-constraints'])
+test('T18649', normal, compile, ['-O -ddump-rules'])
 
 test('T18747A', normal, compile, [''])
 test('T18747B', normal, compile, [''])
@@ -523,7 +523,7 @@ test('DsSpecPragmas', normal, compile, ['-O -ddump-rules'])
 
 # The -ddump-simpl of T22404 should have no let-bindings
 test('T22404', [only_ways(['optasm']), check_errmsg(r'let') ], compile, ['-ddump-simpl -dsuppress-uniques'])
-test('T23864', js_broken(23864), compile, ['-O -dcore-lint -package ghc -Wno-gadt-mono-local-binds'])
+test('T23864', js_broken(23864), compile, ['-O -dcore-lint -package ghc'])
 test('T23938', [extra_files(['T23938A.hs'])], multimod_compile, ['T23938', '-O -v0'])
 test('T23922a', normal, compile, ['-O'])
 test('T23952', [extra_files(['T23952a.hs'])], multimod_compile, ['T23952', '-v0 -O'])

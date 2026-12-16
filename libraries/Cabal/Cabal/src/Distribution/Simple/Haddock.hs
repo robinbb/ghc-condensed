@@ -270,6 +270,7 @@ haddock_setupHooks
               , haddockQuickJump = Flag True
               }
         pkg_url = "/package/$pkg-$version"
+        flag :: (HaddockFlags -> Flag b) -> b
         flag f = fromFlag $ f flags
 
         tmpFileOpts =
@@ -1510,6 +1511,7 @@ hscolour'
       verbosity = fromFlag $ setupVerbosity common
       distPref = fromFlag $ setupDistPref common
       mbWorkDir = mbWorkDirLBI lbi
+      i :: SymbolicPathX allowAbsolute Pkg to -> FilePath
       i = interpretSymbolicPathLBI lbi -- See Note [Symbolic paths] in Distribution.Utils.Path
       u :: SymbolicPath Pkg to -> FilePath
       u = interpretSymbolicPathCWD
@@ -1544,7 +1546,8 @@ hscolour'
           let
             doExe com = case (compToExe com) of
               Just exe -> do
-                let outputDir =
+                let outputDir :: SymbolicPathX 'AllowAbsolute Pkg c3
+                    outputDir =
                       hscolourPref haddockTarget distPref pkg_descr
                         </> makeRelativePathEx (unUnqualComponentName (exeName exe) </> "src")
                 runHsColour hscolourProg outputDir =<< getExeSourceFiles verbosity lbi exe clbi
@@ -1553,10 +1556,12 @@ hscolour'
                 return ()
           case comp of
             CLib lib -> do
-              let outputDir = hscolourPref haddockTarget distPref pkg_descr </> makeRelativePathEx "src"
+              let outputDir :: SymbolicPathX 'AllowAbsolute Pkg c3
+                  outputDir = hscolourPref haddockTarget distPref pkg_descr </> makeRelativePathEx "src"
               runHsColour hscolourProg outputDir =<< getLibSourceFiles verbosity lbi lib clbi
             CFLib flib -> do
-              let outputDir =
+              let outputDir :: SymbolicPathX 'AllowAbsolute Pkg c3
+                  outputDir =
                     hscolourPref haddockTarget distPref pkg_descr
                       </> makeRelativePathEx
                         ( unUnqualComponentName (foreignLibName flib)

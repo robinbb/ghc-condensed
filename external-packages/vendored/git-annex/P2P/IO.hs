@@ -345,6 +345,7 @@ runNet runst conn runner f = case f of
         -- This is only used for running Net actions when relaying,
         -- so it's ok to use runNetProto, despite it not supporting
         -- all Proto actions.
+        runnerio :: RunProto IO
         runnerio = runNetProto runst conn
         versiontvar = case runst of
                 Serving _ _ tv -> tv

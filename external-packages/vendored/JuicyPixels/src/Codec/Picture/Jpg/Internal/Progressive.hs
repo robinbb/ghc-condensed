@@ -333,6 +333,8 @@ progressiveUnpack (maxiW, maxiH) frame quants lst = do
         imageMcuWidth =  (imageBlockWidth + (maxiW - 1)) `div` maxiW
         imageMcuHeight = (imageBlockHeight + (maxiH - 1)) `div` maxiH
 
+        allocateWorkingBlocks :: (Int, JpgComponent) ->
+                                 ST s (ComponentData s)
         allocateWorkingBlocks (ix, comp) = do
             let blockCount = hSample * vSample * imageMcuWidth * 2
             blocks <- V.replicateM blockCount createEmptyMutableMacroBlock

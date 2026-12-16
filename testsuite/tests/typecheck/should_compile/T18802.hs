@@ -1,4 +1,3 @@
-{-# LANGUAGE MonoLocalBinds #-}
 
 module T18802 where
 

@@ -3,6 +3,7 @@
 module TagSoup.Benchmark where
 
 import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Text.StringLike (StringLike)
 import Data.Function (const, ($), (.))
 import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord(max, min, (<), (<=), (>)))
@@ -65,6 +66,7 @@ benchWith (str,bs,lbs) bench = do
         row [a,b,c] = do
             let header = intercalate "," [g a "pos", g b "warn", g c "merge"]
                 g b x = (if b then ' ' else '!') : x
+                f :: (NFData t, StringLike t) => (Integer -> t) -> IO [String]
                 f x = bench $ \i -> rnf $ parseTagsOptions parseOptions{optTagPosition=a,optTagWarning=b,optTagTextMerge=c} $ x i
             c1 <- f str
             c2 <- f bs

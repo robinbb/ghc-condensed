@@ -474,6 +474,8 @@ encodeUtf8BuilderEscaped be =
   where
     bound = max 4 $ BP.sizeBound be
 
+    mkBuildstep :: Text -> (B.BufferRange -> IO (B.BuildSignal a)) ->
+                   B.BufferRange -> IO (B.BuildSignal a)
     mkBuildstep (Text arr off len) !k =
         outerLoop off
       where

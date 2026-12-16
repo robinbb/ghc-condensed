@@ -182,7 +182,8 @@ firstRun o = do
         d <- newAssistantData st dstatus
         urlrenderer <- newUrlRenderer
         v <- newEmptyMVar
-        let callback a = Just $ a v
+        let callback :: (MVar String -> t) -> Maybe t
+            callback a = Just $ a v
         runAssistant d $ do
                 startNamedThread urlrenderer $
                         webAppThread d urlrenderer True Nothing

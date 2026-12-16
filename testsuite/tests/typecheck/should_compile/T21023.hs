@@ -1,4 +1,3 @@
-{-# LANGUAGE MonoLocalBinds #-}
 
 module T21023( f ) where
      import Prelude (fromInteger)

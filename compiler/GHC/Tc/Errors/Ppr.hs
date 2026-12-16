@@ -467,12 +467,6 @@ instance Diagnostic TcRnMessage where
                 2 (text "type:" <+> quotes (ppr ty))
            , hang (text "where the body of the forall has this kind:")
                 2 (quotes (pprKind kind)) ]
-    TcRnSimplifiableConstraint pred what
-      -> mkSimpleDecorated $ vcat
-           [ hang (text "The constraint" <+> quotes (pprType pred) <+> text "matches")
-                2 (ppr what)
-           , hang (text "This makes type inference for inner bindings fragile;")
-                2 (text "either use MonoLocalBinds, or simplify it using the instance") ]
     TcRnArityMismatch thing thing_arity nb_args
       -> mkSimpleDecorated $
            hsep [ text "The" <+> what, quotes (ppr $ getName thing), text "should have"
@@ -841,10 +835,6 @@ instance Diagnostic TcRnMessage where
     TcRnIllegalTypeOperatorDecl name
       -> mkSimpleDecorated $
         text "Illegal declaration of a type or class operator" <+> quotes (ppr name)
-    TcRnGADTMonoLocalBinds
-      -> mkSimpleDecorated $
-            fsep [ text "Pattern matching on GADTs without MonoLocalBinds"
-                 , text "is fragile." ]
     TcRnIncorrectNameSpace name _in_th_tick
       -> mkSimpleDecorated $
            text "The" <+> what <+> text "does not live in" <+> other_ns
@@ -2065,8 +2055,6 @@ instance Diagnostic TcRnMessage where
       -> ErrorWithoutFlag
     TcRnForAllEscapeError{}
       -> ErrorWithoutFlag
-    TcRnSimplifiableConstraint{}
-      -> WarningWithFlag Opt_WarnSimplifiableClassConstraints
     TcRnArityMismatch{}
       -> ErrorWithoutFlag
     TcRnIllegalInstance rea
@@ -2189,8 +2177,6 @@ instance Diagnostic TcRnMessage where
       -> ErrorWithoutFlag
     TcRnIllegalTypeOperatorDecl {}
       -> ErrorWithoutFlag
-    TcRnGADTMonoLocalBinds {}
-      -> WarningWithFlag Opt_WarnGADTMonoLocalBinds
     TcRnIncorrectNameSpace {}
       -> ErrorWithoutFlag
     TcRnNotInScope {}
@@ -2701,8 +2687,6 @@ instance Diagnostic TcRnMessage where
            MonoTypeSynArg     -> [suggestExtension LangExt.LiberalTypeSynonyms]
            MonoTypeConstraint -> [suggestExtension LangExt.QuantifiedConstraints]
            _                  -> noHints
-    TcRnSimplifiableConstraint{}
-      -> noHints
     TcRnArityMismatch{}
       -> noHints
     TcRnIllegalInstance rea
@@ -2807,8 +2791,6 @@ instance Diagnostic TcRnMessage where
       -> [suggestExtension LangExt.TypeOperators]
     TcRnIllegalTypeOperatorDecl {}
       -> [suggestExtension LangExt.TypeOperators]
-    TcRnGADTMonoLocalBinds {}
-      -> [suggestAnyExtension [LangExt.GADTs, LangExt.TypeFamilies]]
     TcRnIncorrectNameSpace nm is_th_use
       | is_th_use
       -> [SuggestAppropriateTHTick (nameNameSpace nm)]

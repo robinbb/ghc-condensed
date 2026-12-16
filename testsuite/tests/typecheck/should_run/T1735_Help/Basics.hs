@@ -1,6 +1,5 @@
 {-# LANGUAGE UndecidableInstances,
-    EmptyDataDecls, CPP,
-    NoMonoLocalBinds #-}
+    EmptyDataDecls, CPP #-}
 
 {-
 
@@ -97,10 +96,11 @@ type GenericT ctx = forall a. Data ctx a => a -> a
 
 -- Generic map for transformations
 
-gmapT :: Proxy ctx -> GenericT ctx -> GenericT ctx
+gmapT :: forall ctx. Proxy ctx -> GenericT ctx -> GenericT ctx
 
 gmapT ctx f x = unID (gfoldl ctx k ID x)
   where
+    k :: Data ctx b => ID (b -> c) -> b -> ID c
     k (ID g) y = ID (g (f y))
 
 
@@ -117,9 +117,10 @@ type GenericM m ctx = forall a. Data ctx a => a -> m a
 
 -- Generic map for monadic transformations
 
-gmapM :: Monad m => Proxy ctx -> GenericM m ctx -> GenericM m ctx
+gmapM :: forall m ctx. Monad m => Proxy ctx -> GenericM m ctx -> GenericM m ctx
 gmapM ctx f = gfoldl ctx k return
-    where k c x = do c' <- c
+    where k :: Data ctx b => m (b -> c) -> b -> m c
+          k c x = do c' <- c
                      x' <- f x
                      return (c' x')
 
@@ -136,7 +137,7 @@ type GenericQ ctx r = forall a. Data ctx a => a -> r
 gmapQ :: Proxy ctx -> GenericQ ctx r -> GenericQ ctx [r]
 gmapQ ctx f = gmapQr ctx (:) [] f
 
-gmapQr :: Data ctx a
+gmapQr :: forall ctx a r' r. Data ctx a
        => Proxy ctx
        -> (r' -> r -> r)
        -> r
@@ -145,6 +146,7 @@ gmapQr :: Data ctx a
        -> r
 gmapQr ctx o r f x = unQr (gfoldl ctx k (const (Qr id)) x) r
   where
+    k :: Data ctx b => Qr r (b -> c) -> b -> Qr r c
     k (Qr g) y = Qr (\s -> g (f y `o` s))
 
 -- The type constructor used in definition of gmapQr
@@ -165,26 +167,28 @@ fromConstr :: Data ctx a => Proxy ctx -> Constr -> a
 fromConstr ctx = fromConstrB ctx undefined
 
 -- | Build a term and use a generic function for subterms
-fromConstrB :: Data ctx a
+fromConstrB :: forall ctx a. Data ctx a
             => Proxy ctx
             -> (forall b. Data ctx b => b)
             -> Constr
             -> a
 fromConstrB ctx f = unID . gunfold ctx k z
  where
+  k :: Data ctx b => ID (b -> r) -> ID r
   k c = ID (unID c f)
   z = ID
 
 
 
 -- | Monadic variation on \"fromConstrB\"
-fromConstrM :: (Monad m, Data ctx a)
+fromConstrM :: forall m ctx a. (Monad m, Data ctx a)
             => Proxy ctx
             -> (forall b. Data ctx b => m b)
             -> Constr
             -> m a
 fromConstrM ctx f = gunfold ctx k z
  where
+  k :: Data ctx b => m (b -> r) -> m r
   k c = do { c' <- c; b <- f; return (c' b) }
   z = return
 

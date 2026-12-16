@@ -39,8 +39,10 @@ execMatch :: Uncons text => Regex -> Position -> Char -> text -> [MatchArray]
 execMatch (Regex { regex_dfa = DFA {d_dt=dtIn} })
           offsetIn _prevIn inputIn = S.runST goNext where
 
+  test :: Uncons p => WhichTest -> Index -> p -> Bool
   test wt off input = test_singleline wt off '\n' input
 
+  goNext :: S.ST s [MatchArray]
   goNext = {-# SCC "goNext" #-} do
     winQ <- newSTRef Nothing
     let next dt offset input = {-# SCC "goNext.next" #-}

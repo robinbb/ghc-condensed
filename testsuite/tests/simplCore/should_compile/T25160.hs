@@ -1,4 +1,3 @@
-{-# LANGUAGE MonoLocalBinds #-}
 {-# OPTIONS_GHC -fno-specialise-incoherents #-}
 module T25160 where
 

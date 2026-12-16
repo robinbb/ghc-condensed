@@ -64,6 +64,7 @@ import Data.Text.Internal.Fusion.Size
 import qualified Data.Text.Internal as I
 import qualified Data.Text.Internal.Encoding.Utf8 as U8
 import GHC.Stack (HasCallStack)
+import Control.Monad.ST (ST)
 
 default(Int)
 
@@ -206,12 +207,13 @@ reverse ::
   HasCallStack =>
 #endif
   Stream Char -> Text
-reverse (Stream next s len0)
+reverse (Stream next (s :: s) len0)
     | isEmpty len0 = I.empty
     | otherwise    = I.text arr off' len'
   where
     len0' = upperBound 4 (larger len0 4)
     (arr, (off', len')) = A.run2 (A.new len0' >>= loop s (len0'-1) len0')
+    loop :: s -> Int -> Int -> A.MArray s1 -> ST s1 (A.MArray s1, (Int, Int))
     loop !s0 !i !len marr =
         case next s0 of
           Done -> return (marr, (j, len-j))
@@ -303,11 +305,12 @@ mapAccumL ::
 #if defined(ASSERTS)
   HasCallStack =>
 #endif
-  (a -> Char -> (a,Char)) -> a -> Stream Char -> (a, Text)
-mapAccumL f z0 (Stream next0 s0 len) = (nz, I.text na 0 nl)
+  forall a. (a -> Char -> (a,Char)) -> a -> Stream Char -> (a, Text)
+mapAccumL f z0 (Stream next0 (s0 :: s) len) = (nz, I.text na 0 nl)
   where
     (na,(nz,nl)) = A.run2 (A.new mlen >>= \arr -> outer arr mlen z0 s0 0)
       where mlen = upperBound 4 len
+    outer :: A.MArray s1 -> Int -> a -> s -> Int -> ST s1 (A.MArray s1, (a, Int))
     outer arr top = loop
       where
         loop !z !s !i =

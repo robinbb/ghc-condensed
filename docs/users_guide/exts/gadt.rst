@@ -6,7 +6,7 @@ Generalised Algebraic Data Types (GADTs)
 .. extension:: GADTs
     :shortdesc: Allow definition of generalised algebraic data types.
 
-    :implies: :extension:`MonoLocalBinds`, :extension:`GADTSyntax`
+    :implies: :extension:`GADTSyntax`
     :since: 6.8.1
     :status: Included in :extension:`GHC2024`
 
@@ -69,7 +69,7 @@ that implemented in GHC.
 
 The rest of this section outlines the extensions to GHC that support
 GADTs. The extension is enabled with :extension:`GADTs`. The :extension:`GADTs` extension
-also sets :extension:`GADTSyntax` and :extension:`MonoLocalBinds`.
+also sets :extension:`GADTSyntax`.
 
 -  A GADT can only be declared using GADT-style syntax
    (:ref:`gadt-style`); the old Haskell 98 syntax for data declarations

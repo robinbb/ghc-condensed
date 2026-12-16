@@ -1,4 +1,4 @@
-{-# LANGUAGE LinearTypes, NoMonoLocalBinds #-}
+{-# LANGUAGE LinearTypes #-}
 {-# LANGUAGE UndecidableInstances,
     EmptyDataDecls, CPP #-}
 
@@ -18,13 +18,14 @@ class Data ctx a where
 
 newtype ID x = ID { unID :: x }
 
-fromConstrB :: Data ctx a
+fromConstrB :: forall ctx a. Data ctx a
             => Proxy ctx
             -> (forall b. Data ctx b => b)
             -> Constr
             -> a
 fromConstrB ctx f = unID . gunfold ctx k z
  where
+  k :: Data ctx b => ID (b -> r) -> ID r
   k c = ID (unID c f)
   z = ID
 

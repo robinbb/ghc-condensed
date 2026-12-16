@@ -1,4 +1,3 @@
-{-# LANGUAGE MonoLocalBinds #-}
 module T13555 where
 
 import Data.Maybe (Maybe)

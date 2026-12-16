@@ -70,7 +70,8 @@ pokeItbl a0 itbl = do
   (#poke StgInfoTable, type) a0 (toHalfWord (fromEnum (tipe itbl)))
   (#poke StgInfoTable, srt) a0 (srtlen itbl)
 #if defined(TABLES_NEXT_TO_CODE)
-  let code_offset = a0 `plusPtr` (#offset StgInfoTable, code)
+  let code_offset :: Ptr b
+      code_offset = a0 `plusPtr` (#offset StgInfoTable, code)
   case code itbl of
     Nothing -> return ()
     Just (Left xs) -> pokeArray code_offset xs

@@ -46,6 +46,7 @@ parseStatusHeaders mhl mnh conn timeout' onEarlyHintHeaders cont
     | Just k <- cont = getStatusExpectContinue k
     | otherwise      = getStatus
   where
+    withTimeout :: IO c -> IO c
     withTimeout = case timeout' of
         Nothing -> id
         Just  t -> timeout t >=> maybe (throwHttp ResponseTimeout) return

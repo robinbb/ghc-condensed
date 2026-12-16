@@ -144,7 +144,7 @@ mkEncodeTable alphabet@(PS afp _ _) =
     case table of PS fp _ _ -> ET afp (castForeignPtr fp)
 #endif
   where
-    ix    = fromIntegral . B.index alphabet
+    ix    = B.index alphabet
     table = B.pack $ concat $ [ [ix j, ix k] | j <- [0..63], k <- [0..63] ]
 
 -- | Decode a base64-encoded string.  This function strictly follows

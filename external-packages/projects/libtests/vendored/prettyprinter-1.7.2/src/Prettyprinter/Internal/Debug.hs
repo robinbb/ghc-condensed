@@ -72,7 +72,7 @@ diag :: Doc ann -> Diag ann
 diag = diag' [10] [Doc.defaultPageWidth] [10]
 
 diag'
-    :: [Int]
+    :: forall ann. [Int]
        -- ^ Cursor positions for the 'Column' constructor
     -> [PageWidth]
        -- ^ For 'WithPageWidth'

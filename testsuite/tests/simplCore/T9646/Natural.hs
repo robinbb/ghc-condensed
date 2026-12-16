@@ -18,6 +18,7 @@ timesNatural (Natural !n1 !arr1) (Natural !n2 !arr2) =
         narr <- unsafeFreezeWordArray marr
         return $! Natural len narr
   where
+    preLoop :: PrimMonad m => MutableWordArray m -> m Int
     preLoop marr = do
         x <- indexWordArrayM arr1 0
         y <- indexWordArrayM arr2 0
@@ -25,6 +26,8 @@ timesNatural (Natural !n1 !arr1) (Natural !n2 !arr2) =
         writeWordArray marr 0 prod
         outerLoop1 1 marr 0 cry
 
+    outerLoop1 :: PrimMonad m => Int -> MutableWordArray m -> Word ->
+                  Word -> m Int
     outerLoop1 !nx !marr !carryhi !carrylo
         | nx < n2 = do
             (cryhi, crylo, sum) <- innerLoop1xi nx 0 0 carryhi carrylo
@@ -32,6 +35,8 @@ timesNatural (Natural !n1 !arr1) (Natural !n2 !arr2) =
             outerLoop1 (nx + 1) marr cryhi crylo
         | otherwise = outerLoop1a nx marr carryhi carrylo
 
+    outerLoop1a :: PrimMonad m => Int -> MutableWordArray m -> Word ->
+                   Word -> m Int
     outerLoop1a !nx !marr !carryhi !carrylo
         | nx < n1 - 1 = do
             (cryhi, crylo, sum) <- innerLoop1yi nx 0 0 carryhi carrylo
@@ -39,6 +44,8 @@ timesNatural (Natural !n1 !arr1) (Natural !n2 !arr2) =
             outerLoop1a (nx + 1) marr cryhi crylo
         | otherwise = outerLoop2 nx marr carryhi carrylo
 
+    innerLoop1xi :: Monad m => Int -> Int -> Word -> Word -> Word ->
+                    m (Word, Word, Word)
     innerLoop1xi !xi !yi !carryhi !carrylo !sum
         | xi >= 0 = do
             x <- indexWordArrayM arr1 xi
@@ -50,6 +57,8 @@ timesNatural (Natural !n1 !arr1) (Natural !n2 !arr2) =
             innerLoop1xi (xi - 1) (yi + 1) cryhi crylo sum1
         | otherwise = return $! (carryhi, carrylo, sum)
 
+    innerLoop1yi :: Monad m => Int -> Int -> Word -> Word -> Word ->
+                    m (Word, Word, Word)
     innerLoop1yi !xi !yi !carryhi !carrylo !sum
         | yi < n2 = do
             x <- indexWordArrayM arr1 xi
@@ -61,6 +70,8 @@ timesNatural (Natural !n1 !arr1) (Natural !n2 !arr2) =
             innerLoop1yi (xi - 1) (yi + 1) cryhi crylo sum1
         | otherwise = return $! (carryhi, carrylo, sum)
 
+    outerLoop2 :: PrimMonad m => Int -> MutableWordArray m -> Word ->
+                  Word -> m Int
     outerLoop2 !nx !marr !carryhi !carrylo
         | nx < n1 + n2 - 1 = do
             (cryhi, crylo, sum)
@@ -72,6 +83,8 @@ timesNatural (Natural !n1 !arr1) (Natural !n2 !arr2) =
             return $! nx + 1
         | otherwise = return $! nx
 
+    innerLoop2 :: Monad m => Int -> Int -> Word -> Word -> Word ->
+                  m (Word, Word, Word)
     innerLoop2 !xi !yi !carryhi !carrylo !sum
         | yi < n2 = do
             x <- indexWordArrayM arr1 xi

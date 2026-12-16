@@ -602,7 +602,9 @@ strokeConstructor =
     mbJoin <- getNamed "join"
     mbMiterLimit <- getNamed "miter-limit"
     -- A named argument overrides the base field; auto or none resets it.
-    let override get f mb = case mb of
+    let override :: Applicative f => (Stroke -> Maybe a) -> (Val -> f a) ->
+                    Maybe Val -> f (Maybe a)
+        override get f mb = case mb of
           Nothing -> pure (get base)
           Just VAuto -> pure Nothing
           Just VNone -> pure Nothing
@@ -819,7 +821,8 @@ getFileOrBytes = do
 -- @(paint: red, thickness: 2pt)@.
 strokeFromDict :: MonadFail m => OM.OMap Identifier Val -> m Stroke
 strokeFromDict m = do
-  let field k f = case OM.lookup k m of
+  let field :: Applicative f => Identifier -> (Val -> f a) -> f (Maybe a)
+      field k f = case OM.lookup k m of
         Nothing -> pure Nothing
         Just VAuto -> pure Nothing
         Just VNone -> pure Nothing

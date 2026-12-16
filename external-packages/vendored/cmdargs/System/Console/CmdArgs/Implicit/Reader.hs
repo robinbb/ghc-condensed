@@ -27,6 +27,8 @@ import Data.Word
 import Data.List
 import Data.Maybe
 import qualified Data.List.NonEmpty as NE
+import Text.Read (Read)
+import Data.Data (Data)
 
 
 data Reader = Reader
@@ -72,6 +74,8 @@ reader_ x | res:_ <- catMaybes
     ] = Just res
     where
         ty = typeOf x
+        f :: (Data a, Read a) => String ->
+             a -> Maybe Reader
         f hlp t | typeOf (Any t) /= ty = Nothing
                 | otherwise = Just $ Reader hlp False 1 id $ const $ \s -> case reads s of
             [(x,"")] -> Right $ Any $ x `asTypeOf` t

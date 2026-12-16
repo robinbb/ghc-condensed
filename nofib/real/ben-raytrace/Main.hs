@@ -1,7 +1,6 @@
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE NoMonoLocalBinds #-}
 
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))

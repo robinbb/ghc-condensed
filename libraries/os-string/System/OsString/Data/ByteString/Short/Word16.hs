@@ -398,6 +398,7 @@ replicate w c
     -- can't use setByteArray here, because we write UTF-16LE
     | otherwise = create (w * 2) (`go` 0)
   where
+    go :: MBA s -> Int -> ST s ()
     go mba ix
       | ix < 0 || ix >= w * 2 = pure ()
       | otherwise = writeWord16Array mba ix c >> go mba (ix + 2)

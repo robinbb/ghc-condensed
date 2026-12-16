@@ -63,7 +63,8 @@ import Numeric (readInt, showIntAtBase)
 -- Embedding through the t'Prism' only succeeds if the 'Integer' would pass
 -- through unmodified when re-extracted.
 integral :: (Integral a, Integral b) => Prism Integer Integer a b
-integral = prism toInteger $ \ i -> let a = fromInteger i in
+integral = prism toInteger $ \ i -> let a :: Num a => a
+                                        a = fromInteger i in
   if a == i
   then Right a
   else Left i

@@ -171,14 +171,16 @@ while i < n
   end
   if (m = l.match(/\A\s*([A-Za-z-]+)\s*:(.*)\z/)) && l !~ /\A\s*(if|else)\b/
     name = m[1].downcase
-    val = +m[2]
+    # a comment ends its own line only: cabal-install lists its modules
+    # after one
+    val = +m[2].sub(/--.*\z/, '')
     ind = l[/\A\s*/].size
     j = i + 1
     while j < n && (seg[j].strip.empty? || seg[j][/\A\s*/].size > ind) && seg[j] !~ /\A\s*(if|else)\b/
-      val << ' ' << seg[j].strip
+      val << ' ' << seg[j].sub(/--.*\z/, '').strip
       j += 1
     end
-    fields[name] << val.gsub(/--.*\z/, '').strip
+    fields[name] << val.strip
     i = j
   else
     i += 1
@@ -188,8 +190,11 @@ words = ->(k) { fields[k].flat_map { |v| v.split(/[\s,]+/) }.map { |w| w.delete(
 srcdirs = words.call('hs-source-dirs')
 srcdirs = ['.'] if srcdirs.empty?
 exts = (words.call('default-extensions') + words.call('extensions')).map { |e| "-X#{e}" }
-lang = words.call('default-language').first
-exts << "-X#{lang}" if lang
+# Cabal compiles a component without a default-language as Haskell98
+# (fromMaybe Haskell98 in Distribution.Simple.GHC.Internal); the compiler's
+# own default is GHC2024, whose MonoLocalBinds would be wrong here
+lang = words.call('default-language').first || 'Haskell98'
+exts << "-X#{lang}"
 exts += words.call('ghc-options').select { |o| o.start_with?('-X') }
 cpp = words.call('cpp-options').map { |o| "-optP#{o}" }
 incs = words.call('include-dirs').map { |d| "-I#{File.join(src, d)}" }

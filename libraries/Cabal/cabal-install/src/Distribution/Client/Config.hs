@@ -240,7 +240,8 @@ import Text.PrettyPrint
   ( ($+$)
   )
 import qualified Text.PrettyPrint as Disp
-  ( empty
+  ( Doc
+  , empty
   , render
   , text
   )
@@ -475,7 +476,9 @@ instance Semigroup SavedConfig where
           , setupKeepTempFiles = combine setupKeepTempFiles
           }
         where
+          lastNonEmpty :: (CommonSetupFlags -> [x]) -> [x]
           lastNonEmpty = lastNonEmpty' which
+          combine :: (CommonSetupFlags -> Flag x) -> Flag x
           combine = combine' which
 
       combinedSavedConfigureFlags =
@@ -1772,6 +1775,9 @@ showConfigWithComments comment vals =
         installDirsFields
         (fmap field mcomment)
         (field vals)
+    configFlagsSection
+      :: String -> [FieldDescr [(String, x)]] -> (ConfigFlags -> [(String, x)])
+      -> Disp.Doc
     configFlagsSection name fields field =
       ppSection
         name

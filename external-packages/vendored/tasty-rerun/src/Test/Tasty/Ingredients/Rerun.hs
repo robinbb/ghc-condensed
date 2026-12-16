@@ -309,7 +309,10 @@ rerunningTests ingredients =
     :: IntMap.IntMap (STM.TVar Tasty.Status)
     -> Tasty.TreeFold (Tasty.Traversal (Functor.Compose (State.StateT Int IO) (Const (Map.Map [String] TestResult))))
   observeResults statusMap =
-    let foldSingle _ name _ = Tasty.Traversal $ Functor.Compose $ do
+    let foldSingle :: (State.MonadTrans t, State.MonadState IntMap.Key (t IO)) => p1 ->
+                      a -> p2 ->
+                      Tasty.Traversal (Functor.Compose (t IO) (Const (Map.Map [a] TestResult)))
+        foldSingle _ name _ = Tasty.Traversal $ Functor.Compose $ do
           i <- State.get
 
           status <- lift $ STM.atomically $ do

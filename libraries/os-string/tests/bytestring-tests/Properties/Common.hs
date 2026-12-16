@@ -523,7 +523,7 @@ tests =
   , ("splitWith empty" ,
    property $ \f -> B.splitWith f B.empty === [])
   , ("splitWith length" ,
-   property $ \f x -> let splits = B.splitWith f x; l1 = fromIntegral (length splits); l2 = numWord (B.filter f x) in
+   property $ \f x -> let splits = B.splitWith f x; l1 = (length splits); l2 = numWord (B.filter f x) in
       (l1 == l2 || l1 == l2 + 1) && sum (map numWord splits) + l2 == numWord x)
   , ("splitAt" ,
    property $ \n x -> (B.unpack *** B.unpack) (B.splitAt n x) === splitAt n (B.unpack x))

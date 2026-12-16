@@ -1,4 +1,4 @@
-{-# LANGUAGE MonoLocalBinds, PatternSynonyms, ViewPatterns, TypeAbstractions #-}
+{-# LANGUAGE PatternSynonyms, ViewPatterns, TypeAbstractions #-}
 
 module T21501 where
 

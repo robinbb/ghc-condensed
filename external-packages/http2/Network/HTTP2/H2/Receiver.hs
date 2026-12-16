@@ -729,7 +729,8 @@ stream
                     streamId
                     "actual body length is not the same as content-length"
         -- The end goes in with the half-close: see 'halfClosedRemoteWith'.
-        let deliver
+        let deliver :: STM a -> IO a
+            deliver
                 | endOfStream =
                     halfClosedRemoteWith ctx strm . (<* writeTQueue q (Right (mempty, True)))
                 | otherwise = atomically

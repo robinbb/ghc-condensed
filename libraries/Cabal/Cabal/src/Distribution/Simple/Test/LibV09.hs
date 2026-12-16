@@ -202,6 +202,7 @@ runTest pkg_descr lbi clbi hpcMarkupInfo flags suite = do
 
   return suiteLog
   where
+    i :: SymbolicPathX allowAbsolute Pkg to -> FilePath
     i = LBI.interpretSymbolicPathLBI lbi
     common = testCommonFlags flags
     testName' = unUnqualComponentName $ PD.testName suite

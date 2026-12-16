@@ -55,6 +55,7 @@ instance Semigroup TestSuite where
       , testCodeGenerators = combine testCodeGenerators
       }
     where
+      combine :: Monoid t => (TestSuite -> t) -> t
       combine field = field a `mappend` field b
 
 emptyTestSuite :: TestSuite

@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE MonoLocalBinds #-}
 {-# LANGUAGE UndecidableSuperClasses #-}
 
 module T20043 where

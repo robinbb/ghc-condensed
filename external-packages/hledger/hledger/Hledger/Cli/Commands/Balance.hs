@@ -729,6 +729,9 @@ multiBalanceReportAsSpreadsheetParts fmt opts@ReportOpts{..} (PeriodicReport col
         then []
         else addRowSpanHeader (accountCell totalRowHeadingSpreadsheet) $
                 rowAsText Total simpleDateSpanCell tr
+    rowAsText ::
+        RowClass -> (DateSpan -> Ods.Cell Ods.NumLines Text) ->
+        PeriodicReportRow a MixedAmount -> [[Ods.Cell Ods.NumLines Text]]
     rowAsText rc dsCell =
         map (map (fmap wbToText)) .
         multiBalanceRowAsCellBuilders fmt opts colspans rc dsCell
@@ -1048,6 +1051,7 @@ budgetReportAsTable ropts@ReportOpts{..} (PeriodicReport spans items totrow) =
               | transpose_ = drop (length texts) widths
               | otherwise = widths
 
+            maybetranspose :: [[x]] -> [[x]]
             maybetranspose
               | transpose_ = transpose
               | otherwise  = id

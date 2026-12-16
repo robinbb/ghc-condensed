@@ -623,6 +623,7 @@ inplaceInstalledPackageInfo inplaceDir distPref pkg abi_hash lib lbi clbi =
     clbi
     installDirs
   where
+    i :: SymbolicPathX allowAbsolute Pkg to -> FilePath
     i = interpretSymbolicPathAbsolute inplaceDir -- See Note [Symbolic paths] in Distribution.Utils.Path
     adjustRelativeIncludeDirs = concatMap $ \d ->
       [ i $ makeRelativePathEx d -- local include-dir

@@ -233,8 +233,9 @@ cutoff n m
 
 {-# SPECIALIZE cutoffI :: (Functor f) => Int -> F f a -> F f (Maybe a) #-}
 {-# SPECIALIZE cutoffI :: (Functor f) => Integer -> F f a -> F f (Maybe a) #-}
-cutoffI :: (Functor f, Integral n) => n -> F f a -> F f (Maybe a)
+cutoffI :: forall f n a. (Functor f, Integral n) => n -> F f a -> F f (Maybe a)
 cutoffI n m = F m' where
+    m' :: (Maybe a -> t) -> (f t -> t) -> t
     m' kp kf = runF m kpn kfn n where
         kpn a i
             | i <= 0 = kp Nothing

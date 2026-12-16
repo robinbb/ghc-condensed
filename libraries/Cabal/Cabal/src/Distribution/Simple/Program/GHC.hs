@@ -996,8 +996,11 @@ renderGhcOptions comp _platform@(Platform _arch os) opts
     u = interpretSymbolicPathCWD
     implInfo = getImplInfo comp
     isOSX = os == OSX
+    flag :: (GhcOptions -> Flag a) -> [a]
     flag flg = flagToList (flg opts)
+    flags :: (GhcOptions -> NubListR a) -> [a]
     flags flg = fromNubListR . flg $ opts
+    flagBool :: (GhcOptions -> Flag Bool) -> Bool
     flagBool flg = fromFlagOrDefault False (flg opts)
 
 verbosityOpts :: Verbosity -> [String]

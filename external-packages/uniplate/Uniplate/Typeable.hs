@@ -1,5 +1,5 @@
 {-# LANGUAGE CPP, UndecidableInstances #-}
-{-# OPTIONS_GHC -Wno-orphans -Wno-simplifiable-class-constraints #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 module Uniplate.Typeable where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Generics.Uniplate.Typeable

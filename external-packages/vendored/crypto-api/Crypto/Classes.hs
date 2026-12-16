@@ -378,7 +378,7 @@ modeSiv k1 k2 xs m
                 . ctrLazy k2 (IV . sivMask . B.concat . L.toChunks $ iv)
                 $ m
   where
-       bSizeb = fromIntegral $ blockSize `for` k1
+       bSizeb = blockSize `for` k1
        iv = cMacStar k1 $ xs ++ [m]
 
 
@@ -393,7 +393,7 @@ modeUnSiv k1 k2 xs c | length xs > bSizeb - 1 = Nothing
                  | otherwise = Just dm
   where
        bSize = fromIntegral $ blockSizeBytes `for` k1
-       bSizeb = fromIntegral $ blockSize `for` k1
+       bSizeb = blockSize `for` k1
        (iv,m) = L.splitAt (fromIntegral bSize) c
        dm = fst $ modeUnCtr incIV k2 (IV $ sivMask $ B.concat $ L.toChunks iv) m
 
@@ -405,7 +405,7 @@ modeSiv' :: BlockCipher k => k -> k -> [B.ByteString] -> B.ByteString -> Maybe B
 modeSiv' k1 k2 xs m | length xs > bSizeb - 1 = Nothing
                 | otherwise = Just $ B.append iv $ fst $ Crypto.Classes.ctr k2 (IV $ sivMask iv) m
   where
-       bSizeb = fromIntegral $ blockSize `for` k1
+       bSizeb = blockSize `for` k1
        iv = cMacStar' k1 $ xs ++ [m]
 
 -- |SIV (Synthetic IV) for strict bytestrings First argument is the
@@ -418,8 +418,8 @@ modeUnSiv' k1 k2 xs c | length xs > bSizeb - 1 = Nothing
                   | iv /= (cMacStar' k1 $ xs ++ [dm]) = Nothing
                   | otherwise = Just dm
   where
-       bSize = fromIntegral $ blockSizeBytes `for` k1
-       bSizeb = fromIntegral $ blockSize `for` k1
+       bSize = blockSizeBytes `for` k1
+       bSizeb = blockSize `for` k1
        (iv,m) = B.splitAt bSize c
        dm = fst $ Crypto.Classes.unCtr k2 (IV $ sivMask iv) m
 

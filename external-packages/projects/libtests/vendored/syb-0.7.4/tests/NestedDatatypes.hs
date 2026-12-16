@@ -1,4 +1,3 @@
-{-# LANGUAGE MonoLocalBinds       #-}
 {-# LANGUAGE UndecidableInstances #-}
 
 module NestedDatatypes () where

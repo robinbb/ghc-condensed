@@ -465,6 +465,8 @@ testUnavailable runannex mkr mkk =
                                 <$> tryNonAsync (a k (AssociatedFile Nothing) dest)
         ]
   where
+        check :: (AssertionPredicable t, Show a) => (Either String a -> t) ->
+                 TestName -> (Remote -> Key -> Annex a) -> TestTree
         check checkval desc a = testCase desc $ 
                 join $ runannex $ mkr >>= \case
                         Just r -> do

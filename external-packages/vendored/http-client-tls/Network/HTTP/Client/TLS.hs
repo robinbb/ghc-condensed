@@ -350,7 +350,8 @@ applyDigestAuth :: (MonadIO m, MonadThrow n)
                 -> m (n Request)
 applyDigestAuth user pass req0 man = liftIO $ do
     res <- httpNoBody req man
-    let throw' = throwM . DigestAuthException req res
+    let throw' :: MonadThrow m => DigestAuthExceptionDetails -> m a
+        throw' = throwM . DigestAuthException req res
     return $ do
         unless (responseStatus res == status401)
             $ throw' UnexpectedStatusCode

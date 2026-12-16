@@ -121,4 +121,5 @@ parse s = bundle $ go [] $ lines s
 
         splitnull = splitc '\0'
 
+        parsefail :: b
         parsefail = giveup $ "failed to parse lsof output: " ++ show s

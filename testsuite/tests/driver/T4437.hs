@@ -114,5 +114,6 @@ expectedCabalOnlyExtensions = ["Generics",
                                "TypeSynonymInstances",
                                "ListTuplePuns",
                                "ImplicitPrelude",
-                               "ImpredicativeTypes"
+                               "ImpredicativeTypes",
+                               "MonoLocalBinds"
                               ]

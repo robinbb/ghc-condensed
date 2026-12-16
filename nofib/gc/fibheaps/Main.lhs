@@ -50,7 +50,6 @@ first understand binomial queues.  See, for example, David King's
 "Functional Binomial Queues" from the last Glasgow workshop.
 
 > -- partain
->{-# LANGUAGE NoMonoLocalBinds #-}
 >module Main (main, degree) where
 >import Prelude (fromInteger)
 >import Data.List (foldl, foldr, iterate, map, take, zipWith, (++))
@@ -218,11 +217,15 @@ in the same pattern as the bits of n-1.  Since we know that the
 highest order bit of n-1 is one, we know that there is a tree in
 the highest slot of the array.
 
+>    getMin :: Ord a => STArray s Int (MyMaybe (Tree a))
+>           -> ST s (TaggedTree a, Forest a)
 >    getMin a =
 >        readArray a d >>= \e ->
 >        case e of
 >          Zero  -> error "must be One" -- since array is filled as bits of n-1
 >          One t -> getMin' a d t EmptyBag 0
+>    getMin' :: Ord a => STArray s Int (MyMaybe (Tree a)) -> Int -> Tree a
+>            -> Forest a -> Int -> ST s (TaggedTree a, Forest a)
 >    getMin' a mini mint b i =
 >        if i >= d then
 >          return ((mini, mint),b)

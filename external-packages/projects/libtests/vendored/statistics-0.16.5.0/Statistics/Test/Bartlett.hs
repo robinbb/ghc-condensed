@@ -72,7 +72,7 @@ bartlettTest groups
     -- Sample sizes for each group
     ni  = map (fromIntegral . VG.length) groups
     -- Total number of observations across all groups
-    n_tot = sum $ fromIntegral . VG.length <$> groups
+    n_tot = sum $ VG.length <$> groups
     -- Variance estimates
     groupVariances = toVar <$> groups
     sumWeightedVars = sum [ (n - 1) * v | Var{sampleN=n, var=v} <- groupVariances ]

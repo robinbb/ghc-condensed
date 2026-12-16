@@ -27,7 +27,6 @@ Hledger.Read.Common, to avoid import cycles.
 --- ** language
 
 {-# LANGUAGE NamedFieldPuns      #-}
-{-# LANGUAGE NoMonoLocalBinds    #-}
 {-# LANGUAGE OverloadedStrings   #-}
 {-# LANGUAGE PackageImports      #-}
 {-# LANGUAGE MultiWayIf #-}
@@ -317,12 +316,13 @@ directivep iopts = (do
 -- Input options are required since they may affect parsing (of timeclock files, specifically).
 -- include's argument is a file path or glob pattern (see findMatchedFiles for details),
 -- optionally with a file type prefix. Relative paths are relative to the current file.
-includedirectivep :: MonadIO m => InputOpts -> ErroringJournalParser m ()
+includedirectivep :: forall n. MonadIO n => InputOpts -> ErroringJournalParser n ()
 includedirectivep iopts = do
   -- save the position at start of include directive, for error messages
   eoff <- getOffset
   pos <- getSourcePos
-  let errorNoArg = customFailure $ parseErrorAt eoff "include needs a file path or glob pattern argument"
+  let errorNoArg :: ErroringJournalParser n x
+      errorNoArg = customFailure $ parseErrorAt eoff "include needs a file path or glob pattern argument"
 
   -- parse the directive
   void (string "include")

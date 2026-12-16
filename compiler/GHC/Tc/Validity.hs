@@ -22,7 +22,7 @@ import GHC.Data.Maybe
 -- friends:
 import GHC.Tc.Utils.Unify    ( tcSubTypeAmbiguity )
 import GHC.Tc.Solver         ( simplifyAmbiguityCheck )
-import GHC.Tc.Instance.Class ( matchGlobalInst, ClsInstResult(..), AssocInstInfo(..) )
+import GHC.Tc.Instance.Class ( AssocInstInfo(..) )
 import GHC.Tc.Instance.FunDeps
 import GHC.Tc.Instance.Family
 import GHC.Tc.Types.Origin
@@ -1108,7 +1108,7 @@ check_pred_help under_syn env dflags ctxt pred
   = case classifyPredType pred of
       ClassPred cls tys
         | isCTupleClass cls   -> check_tuple_pred under_syn env dflags ctxt pred tys
-        | otherwise           -> check_class_pred env dflags ctxt pred cls tys
+        | otherwise           -> check_class_pred env ctxt pred cls tys
 
       EqPred _ _ _      -> pprPanic "check_pred_help" (ppr pred)
               -- EqPreds, such as (t1 ~# t2) or (t1 ~R# t2), don't even have kind Constraint
@@ -1166,9 +1166,9 @@ e.g.   module A where
 -}
 
 -------------------------
-check_class_pred :: TidyEnv -> DynFlags -> UserTypeCtxt
+check_class_pred :: TidyEnv -> UserTypeCtxt
                  -> PredType -> Class -> [TcType] -> TcM ()
-check_class_pred env dflags ctxt pred cls tys
+check_class_pred env ctxt pred cls tys
   | isEqualityClass cls  -- (~) and (~~) and Coercible are classified as classes,
                          -- but here we want to treat them as equalities
   = -- Equational constraints are valid in all contexts, so just do nothing
@@ -1181,69 +1181,10 @@ check_class_pred env dflags ctxt pred cls tys
        ; checkTcM (okIPCtxt ctxt) (env, TcRnIllegalImplicitParam (tidyType env pred)) }
 
   | otherwise     -- Includes Coercible
-  = do { check_arity
-       ; checkSimplifiableClassConstraint env dflags ctxt cls tys }
+  = check_arity
   where
     check_arity = checkTc (tys `lengthIs` classArity cls)
                           (tyConArityErr (classTyCon cls) tys)
-
-checkSimplifiableClassConstraint :: TidyEnv -> DynFlags -> UserTypeCtxt
-                                 -> Class -> [TcType] -> TcM ()
--- See Note [Simplifiable given constraints]
-checkSimplifiableClassConstraint env dflags _ctxt cls tys
-  | not (wopt Opt_WarnSimplifiableClassConstraints dflags)
-  = return ()
-  | xopt LangExt.MonoLocalBinds dflags
-  = return ()
-
-  | cls `hasKey` coercibleTyConKey
-  = return ()   -- Oddly, we treat (Coercible t1 t2) as unconditionally OK
-                -- matchGlobalInst will reply "yes" because we can reduce
-                -- (Coercible a b) to (a ~R# b)
-
-  | otherwise
-  = do { result <- matchGlobalInst dflags False cls tys Nothing
-       ; case result of
-           OneInst { cir_what = what }
-              -> addDiagnosticTc (TcRnSimplifiableConstraint pred what)
-           _  -> return () }
-  where
-    pred = tidyType env (mkClassPred cls tys)
-
-{- Note [Simplifiable given constraints]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-A type signature like
-   f :: Eq [(a,b)] => a -> b
-is very fragile, for reasons described at length in GHC.Tc.Solver.Dict
-Note [Instance and Given overlap].  As that Note discusses, for the
-most part the clever stuff in GHC.Tc.Solver.Dict means that we don't use a
-top-level instance if a local Given might fire, so there is no
-fragility. But if we /infer/ the type of a local let-binding, things
-can go wrong (#11948 is an example, discussed in the Note).
-
-So this warning is switched on only if we have NoMonoLocalBinds; in
-that case the warning discourages users from writing simplifiable
-class constraints.
-
-The warning only fires if the constraint in the signature
-matches the top-level instances in only one way, and with no
-unifiers -- that is, under the same circumstances that
-GHC.Tc.Instance.Class.matchInstEnv fires an interaction with the top
-level instances.  For example (#13526), consider
-
-  instance {-# OVERLAPPABLE #-} Eq (T a) where ...
-  instance                   Eq (T Char) where ..
-  f :: Eq (T a) => ...
-
-We don't want to complain about this, even though the context
-(Eq (T a)) matches an instance, because the user may be
-deliberately deferring the choice so that the Eq (T Char)
-has a chance to fire when 'f' is called.  And the fragility
-only matters when there's a risk that the instance might
-fire instead of the local 'given'; and there is no such
-risk in this case.  Just use the same rules as for instance
-firing!
--}
 
 -------------------------
 okIPCtxt :: UserTypeCtxt -> Bool

@@ -1,12 +1,9 @@
-{-# LANGUAGE TypeFamilies, NoMonoLocalBinds #-}
--- The NoMonoLocalBinds is crucial to making inference fail
--- See #11948 comment:2
+{-# LANGUAGE TypeFamilies #-}
+-- Inference failed under NoMonoLocalBinds (#11948 comment:2); a local binding
+-- is never generalised here, so the module is accepted.
 
 module T11948 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
 import Prelude (error)
 
 type family F b

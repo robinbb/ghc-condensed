@@ -188,6 +188,9 @@ verifySignature' (SignatureALG_IntrinsicHash pubkeyALG) pubkey cdata signature
     doVerify (PubKeyMLDSA87 key) = mldsa key
     doVerify _ = SignatureFailed SignatureUnimplemented
 
+    eddsa :: (t1 -> ByteString -> t2 -> Bool) ->
+             (ByteString -> CryptoFailable t2) -> t1 ->
+             SignatureVerification
     eddsa verify toSig key =
         case toSig signature of
             CryptoPassed sig

@@ -175,6 +175,10 @@ getSafestNumMinCopies' afile k fs = do
         
         -- Avoid calling stillassociated on every file; just make sure
         -- that the one with the highest value is still associated.
+        findmax
+                :: Ord v
+                => ((NumCopies, MinCopies) -> v)
+                -> [((NumCopies, MinCopies), OsPath)] -> Annex v -> Annex v
         findmax _ [] fallback = fallback
         findmax getv l fallback = do
                 let n = maximum (map (getv . fst) l)

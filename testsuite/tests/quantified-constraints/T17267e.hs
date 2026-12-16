@@ -1,5 +1,4 @@
 {-# LANGUAGE QuantifiedConstraints #-}
-{-# LANGUAGE MonoLocalBinds #-}
 
 module Main where
 

@@ -120,6 +120,7 @@ parseReq opts
         mk (unmergedpath:[]) = UnmergedReq { rPath = unmergedpath }
         mk _ = badopts
 
+        badopts :: b
         badopts = giveup $ "Unexpected input: " ++ unwords (restOptions opts)
 
 {- Check if either file is a symlink to a git-annex object,

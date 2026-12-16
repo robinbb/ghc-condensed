@@ -1,5 +1,4 @@
 {-# LANGUAGE
-  MonoLocalBinds,
   FunctionalDependencies #-}
 
 -- reduced version of

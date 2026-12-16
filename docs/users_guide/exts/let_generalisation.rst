@@ -3,33 +3,25 @@
 Let-generalisation
 ------------------
 
-.. extension:: MonoLocalBinds
-    :shortdesc: Do not generalise types of local bindings.
-
-    :implied by: :extension:`TypeFamilies`, :extension:`GADTs`
-    :since: 6.12.1
-    :status: Included in :extension:`GHC2024`
-
-    Infer less polymorphic types for local bindings by default.
-
-An ML-style language usually generalises the type of any let-bound or where-bound variable, so that it is as polymorphic as possible. With the extension :extension:`MonoLocalBinds` GHC implements a slightly more conservative policy, for reasons descibed in Section 4.2 of `OutsideIn(X): Modular type inference with local assumptions <https://www.microsoft.com/en-us/research/publication/outsideinx-modular-type-inference-with-local-assumptions/>`__,
+An ML-style language usually generalises the type of any let-bound or where-bound variable, so that it is as polymorphic as possible. GHC implements a slightly more conservative policy, for reasons descibed in Section 4.2 of `OutsideIn(X): Modular type inference with local assumptions <https://www.microsoft.com/en-us/research/publication/outsideinx-modular-type-inference-with-local-assumptions/>`__,
 and a `related blog post
 <https://www.haskell.org/ghc/blog/20100930-LetGeneralisationInGhc7.html>`__.
 
-The extension :extension:`MonoLocalBinds` is implied by :extension:`TypeFamilies`
-and :extension:`GADTs`. You can switch it off again with
-:extension:`NoMonoLocalBinds <MonoLocalBinds>` but type inference becomes
-less predictable if you do so. (Read the paper!)
+The policy was the ``MonoLocalBinds`` extension, part of
+:extension:`GHC2024` and implied by :extension:`TypeFamilies` and
+:extension:`GADTs`. This compiler applies it always and has no flag to switch
+it off: generalising local bindings made type inference less predictable.
+(Read the paper!)
 
-To a first approximation, with :extension:`MonoLocalBinds` *top-level bindings are
+To a first approximation, *top-level bindings are
 generalised, but local (i.e. nested) bindings are not*. The idea is
 that, at top level, the type environment has no free type variables,
 and so the difficulties described in these papers do not arise. But
 GHC implements a slightly more complicated rule because,
 for stylistic reasons, programmers sometimes write local bindings that make no use of local variables, so the binding could equally well be top-level.  It seems reasonable to generalise these.
 
-So here are the exact rules used by MonoLocalBinds.
-With MonoLocalBinds, a binding group will be *generalised* if and only if
+So here are the exact rules. A binding group will be *generalised* if and
+only if
 
 *   It is a top-level binding group, or
 *   Each of its free variables (excluding the variables bound by the group itself) is *closed* (see next bullet), or

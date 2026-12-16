@@ -215,11 +215,8 @@ consider: ::
            let ?x = 5     in
            y
 
-Without :extension:`MonoLocalBinds` the binding for ``y`` is generalised,
-so the type of ``y`` is ``(?x::Int) => Int``, the occurrence of ``y`` in
-the body of the ``let`` sees the inner binding of ``?x``, and ``(f 9)``
-returns ``14``. With :extension:`MonoLocalBinds`, which is part of
-:extension:`GHC2024`, the binding mentions the lambda-bound ``v`` and so
-is not generalised: ``y`` has type ``Int``, captures the outer binding of
-``?x``, and ``(f 9)`` returns ``9``. A type signature on ``y`` fixes the
-choice either way.
+The binding for ``y`` mentions the lambda-bound ``v`` and so is not
+generalised: ``y`` has type ``Int``, captures the outer binding of ``?x``,
+and ``(f 9)`` returns ``9``. With the signature ``y :: (?x::Int) => Int``
+the occurrence of ``y`` in the body of the ``let`` sees the inner binding
+of ``?x`` instead, and ``(f 9)`` returns ``14``.

@@ -44,6 +44,7 @@ import Network.TLS.Struct
 import Network.TLS.Struct13
 import Network.TLS.Types
 import Network.TLS.X509
+import Data.Monoid (Monoid)
 
 ----------------------------------------------------------------
 ----------------------------------------------------------------
@@ -399,8 +400,11 @@ sendClientFlight13 cparams ctx usedHash (ClientTrafficSecret baseKey) = do
         modifyTLS13State ctx $
             \st -> st{tls13stSentClientCert = True}
   where
+    loadClientData13 :: Monoid b => CertificateChain ->
+                        Maybe CertReqContext -> Bool -> PacketFlightM b ()
     loadClientData13 chain (Just token) certComp = do
         let (CertificateChain certs) = chain
+            certExts :: [[a]]
             certExts = replicate (length certs) []
             cHashSigs = filter isHashSignatureValid13 $ supportedHashSignatures $ ctxSupported ctx
         let certtag = if certComp then CompressedCertificate13 else Certificate13

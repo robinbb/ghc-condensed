@@ -138,7 +138,7 @@ generateKeyPair :: CryptoRandomGen g =>
                    g -> Int ->
                    Either RSAError (PublicKey, PrivateKey, g)
 generateKeyPair g sizeBits = do
-  let keyLength = fromIntegral (sizeBits `div` 8)
+  let keyLength = (sizeBits `div` 8)
   (p, q, g') <- generatePQ g keyLength
   let n          = p * q
       phi        = (p - 1) * (q - 1)
@@ -713,6 +713,9 @@ millerRabin g n k
               | otherwise     -> checkWitnesses g'' s d x c (s - 1)
   -- s times, where n-1 = 2^s*d, check to see if the given number is a
   -- witness of something not being prime.
+  checkWitnesses :: (Eq t1, Num t1, CryptoRandomGen t2) => t2 -> Integer ->
+                    Integer -> Integer -> Int -> t1 ->
+                    Either RSAError (Bool, t2)
   checkWitnesses g'' _ _ _ _  0  = Right (False, g'')
   checkWitnesses g'' s d x c1 c2 =
     case (x * x) `mod` n of

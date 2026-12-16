@@ -36,6 +36,7 @@ module Remote.Helper.Special (
 ) where
 
 import Data.String (fromString)
+import Types.StallDetection (BwRate)
 
 import Data.Tuple (snd)
 import Data.Bool (Bool(True), not, otherwise, (&&))
@@ -263,6 +264,9 @@ specialRemote' cfg c storer retriever remover checkpresent baser = encr
         uploadbwlimit = remoteAnnexBwLimitUpload (gitconfig baser)
                 <|> remoteAnnexBwLimit (gitconfig baser)
 
+        displayprogress
+                :: Maybe BwRate -> MeterUpdate -> Key -> Maybe OsPath
+                -> (MeterUpdate -> Annex b) -> Annex b
         displayprogress bwlimit p k srcfile a
                 | displayProgress cfg = do
                         metered (Just p) (KeySizer k (pure srcfile)) bwlimit (const a)

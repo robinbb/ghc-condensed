@@ -326,6 +326,7 @@ writePersistBuildConfig mbWorkDir distPref lbi = do
   writeFileAtomic (i $ localBuildInfoFile distPref) $
     BLC8.unlines [showHeader pkgId, structuredEncode lbi]
   where
+    i :: SymbolicPathX allowAbsolute Pkg to -> FilePath
     i = interpretSymbolicPath mbWorkDir -- See Note [Symbolic paths] in Distribution.Utils.Path
     pkgId = localPackage lbi
 
@@ -2564,6 +2565,7 @@ checkForeignDeps pkg lbi verbosity =
           then extraLibsStatic
           else extraLibs
 
+    ifBuildsWith :: [[Char]] -> [ProgArg] -> IO b -> IO b -> IO b
     ifBuildsWith headers args success failure = do
       checkDuplicateHeaders
       ok <- builds (makeProgram headers) args
@@ -2638,6 +2640,7 @@ checkForeignDeps pkg lbi verbosity =
     baseDir = packageRoot common
 
     -- See Note [Symbolic paths] in Distribution.Utils.Path
+    i :: SymbolicPathX allowAbsolute Pkg to -> FilePath
     i = interpretSymbolicPathLBI lbi
     mbWorkDir = mbWorkDirLBI lbi
 
@@ -2717,6 +2720,7 @@ checkForeignDeps pkg lbi verbosity =
         ["#include \"" ++ hdr ++ "\"" | hdr <- hdrs]
           ++ ["int main(int argc, char** argv) { return 0; }"]
 
+    collectField :: (BuildInfo -> [b]) -> [b]
     collectField f = concatMap f allBi
     allBi = enabledBuildInfos pkg (componentEnabledSpec lbi)
     deps = PackageIndex.topologicalOrder (installedPkgs lbi)

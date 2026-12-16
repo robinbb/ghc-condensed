@@ -108,7 +108,7 @@ toExtension e = case e of
   Exts.RebindableSyntax           -> Nothing
   Exts.ExplicitForAll             -> Nothing
   Exts.DatatypeContexts           -> Nothing
-  Exts.MonoLocalBinds             -> Just TH.MonoLocalBinds
+  Exts.MonoLocalBinds             -> Nothing
   Exts.DeriveFunctor              -> Just TH.DeriveFunctor
   Exts.DeriveGeneric              -> Just TH.DeriveGeneric
   Exts.DeriveTraversable          -> Just TH.DeriveTraversable
@@ -195,7 +195,6 @@ fromExtension e = case e of
 #if !MIN_VERSION_template_haskell(2,18,0)
   TH.MonoPatBinds                      -> Just Exts.MonoPatBinds
 #endif
-  TH.MonoLocalBinds                    -> Just Exts.MonoLocalBinds
   TH.ExtendedDefaultRules              -> Just Exts.ExtendedDefaultRules
   TH.ForeignFunctionInterface          -> Just Exts.ForeignFunctionInterface
   TH.UnliftedFFITypes                  -> Just Exts.UnliftedFFITypes

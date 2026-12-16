@@ -134,7 +134,6 @@ module Language.Haskell.TH where
     = Cpp
     | UndecidableInstances
     | UndecidableSuperClasses
-    | MonoLocalBinds
     | ExtendedDefaultRules
     | NamedDefaults
     | ForeignFunctionInterface
@@ -691,7 +690,6 @@ module Language.Haskell.TH.LanguageExtensions where
     = Cpp
     | UndecidableInstances
     | UndecidableSuperClasses
-    | MonoLocalBinds
     | ExtendedDefaultRules
     | NamedDefaults
     | ForeignFunctionInterface
@@ -1382,7 +1380,6 @@ module Language.Haskell.TH.Syntax where
     = Cpp
     | UndecidableInstances
     | UndecidableSuperClasses
-    | MonoLocalBinds
     | ExtendedDefaultRules
     | NamedDefaults
     | ForeignFunctionInterface

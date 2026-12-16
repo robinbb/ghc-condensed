@@ -51,6 +51,7 @@ instance Semigroup Benchmark where
       , benchmarkBuildInfo = combine benchmarkBuildInfo
       }
     where
+      combine :: Monoid t => (Benchmark -> t) -> t
       combine field = field a `mappend` field b
 
 emptyBenchmark :: Benchmark

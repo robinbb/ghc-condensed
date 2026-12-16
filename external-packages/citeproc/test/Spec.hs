@@ -53,6 +53,7 @@ import Text.Printf (printf)
 #if !MIN_VERSION_base(4,11,0)
 import Data.Semigroup
 #endif
+import Data.ByteString (StrictByteString)
 
 data CiteprocTest a =
   CiteprocTest
@@ -279,7 +280,8 @@ loadTestCase :: FilePath -> IO (CiteprocTest (CslJson Text))
 loadTestCase fp = do
   sections <- splitSections <$> B.readFile fp
   let cslBs = fromMaybe mempty $ lookup "csl" sections
-  let fromJSON field x =
+  let fromJSON :: A.FromJSON b => String -> StrictByteString -> b
+      fromJSON field x =
               case A.eitherDecode (L.fromStrict x) of
                      Left e  -> error $ "JSON decoding error " <>
                                  " in " <> fp <> " (" <>

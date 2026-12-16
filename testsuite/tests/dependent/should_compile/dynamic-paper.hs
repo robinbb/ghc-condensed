@@ -9,7 +9,6 @@ Stephanie Weirich, Richard Eisenberg, and Dimitrios Vytiniotis, 2016. -}
              UndecidableInstances,
              MagicHash #-}
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
-{-# OPTIONS_GHC -Wno-simplifiable-class-constraints #-}
   -- Because we define a local Typeable class and have
   --   instance Data.Typeable.Typeable a => Typeable a
 

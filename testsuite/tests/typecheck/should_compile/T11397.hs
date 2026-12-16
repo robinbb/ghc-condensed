@@ -44,7 +44,7 @@ switchL :: b -> (a -> Pointer a -> b) -> Pointer a -> b
 switchL = undefined
 
 inverseFrequencyModulationChunk ::
-   (Num t, Ord t) =>
+   forall t s v. (Num t, Ord t) =>
    (s -> Maybe (t,s)) -> (t,s) -> Vector v -> (VectorLazy v, Maybe (t,s))
 inverseFrequencyModulationChunk nextC (phase,cst0) chunk =
    let {-
@@ -54,6 +54,8 @@ inverseFrequencyModulationChunk nextC (phase,cst0) chunk =
           t ->
           (s, Pointer v) -> r
        -}
+       switch :: (Maybe (t, s) -> t1) -> ((t, b) -> (s, Pointer b) -> t1) ->
+                 t -> (s, Pointer b) -> t1
        switch l r t (cp0,xp0) =
           maybe
              (l Nothing)
@@ -69,6 +71,8 @@ inverseFrequencyModulationChunk nextC (phase,cst0) chunk =
           (t,v) -> (s, Pointer v) ->
           Either (Maybe (t,s)) (v, ((t,v), (s, Pointer v)))
        -}
+       go :: (t, b) -> (s, Pointer b) ->
+             Either (Maybe (t, s)) (b, ((t, b), (s, Pointer b)))
        go (c,x) cxp =
           if c<1
             then switch Left go c cxp

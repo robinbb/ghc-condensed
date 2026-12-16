@@ -546,7 +546,7 @@ allow the constraint to be solved in a different way.  This latter
 restriction is principally to make the constraint-solver complete.
 (Interested folk can read ``Note [Instance and Given overlap]`` in ``GHC.Tc.Solver.Dict``.)
 It is easy to avoid: in a type signature avoid a constraint that
-matches a top-level instance.  The flag :ghc-flag:`-Wsimplifiable-class-constraints` warns about such signatures.
+matches a top-level instance (see :ref:`simplifiable-class-constraints`).
 
 .. warning::
     Overlapping instances must be used with care. They can give

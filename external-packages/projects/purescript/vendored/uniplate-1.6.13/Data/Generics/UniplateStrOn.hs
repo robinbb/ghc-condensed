@@ -39,9 +39,10 @@ type BiplateType from to = from -> (Str to, Str to -> from)
 
 -- ** Queries
 
-universeOn :: Uniplate to => BiplateType from to -> from -> [to]
+universeOn :: forall from to. Uniplate to => BiplateType from to -> from -> [to]
 universeOn biplate x = builder f
     where
+        f :: (to -> t -> t) -> t -> t
         f cons nil = g cons nil (fst $ biplate x) nil
         g _ _ Zero res = res
         g cons nil (One x) res = x `cons` g cons nil (fst $ uniplate x) res
@@ -50,9 +51,10 @@ universeOn biplate x = builder f
 
 -- | Return the children of a type. If @to == from@ then it returns the
 -- original element (in contrast to 'children')
-childrenOn :: Uniplate to => BiplateType from to -> from -> [to]
+childrenOn :: forall from to. Uniplate to => BiplateType from to -> from -> [to]
 childrenOn biplate x = builder f
     where
+        f :: (to -> t -> t) -> t -> t
         f cons nil = g cons nil (fst $ biplate x) nil
         g _ _ Zero res = res
         g cons _ (One x) res = x `cons` res

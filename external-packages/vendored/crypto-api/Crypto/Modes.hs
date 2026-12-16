@@ -75,7 +75,7 @@ cMacPad (x:xs, b, n) =  Just (x,(xs, b, n-1))
 cMacWithSubK :: BlockCipher k => k -> (IV k, IV k) -> L.ByteString -> L.ByteString
 cMacWithSubK k (IV k1, IV k2) l = L.fromChunks $ [go (chunkFor k t) $ B.replicate bSize1 0]
   where
-       bSize1 = fromIntegral $ blockSizeBytes `for` k
+       bSize1 = blockSizeBytes `for` k
        bSize2 = fromIntegral $ blockSizeBytes `for` k
        (t,e) = L.splitAt (((L.length l-1)`div` bSize2)*bSize2) l
        pe =  fst $ B.unfoldrN (bSize1) cMacPad (L.unpack e,True,bSize1)
@@ -92,8 +92,8 @@ cMac k = cMacWithSubK k (cMacSubk k)
 cMacWithSubK' :: BlockCipher k => k -> (IV k, IV k) -> B.ByteString -> B.ByteString
 cMacWithSubK' k (IV k1, IV k2) b = go (chunkFor' k t) $ B.replicate bSize1 0
   where
-       bSize1 = fromIntegral $ blockSizeBytes `for` k
-       bSize2 = fromIntegral $ blockSizeBytes `for` k
+       bSize1 = blockSizeBytes `for` k
+       bSize2 = blockSizeBytes `for` k
        (t,e) = B.splitAt (((B.length b-1)`div` bSize2)*bSize2) b
        pe =  fst $ B.unfoldrN (bSize1) cMacPad (B.unpack e,True,bSize1)
        fe | bSize2 == B.length e = zwp' k1 pe
@@ -119,7 +119,7 @@ cMacStar k l = go (lcmac (L.replicate bSize 0)) l
 cMacStar' :: BlockCipher k => k -> [B.ByteString] -> B.ByteString
 cMacStar' k s = go (lcmac (B.replicate bSize 0)) s
   where
-       bSize = fromIntegral $ blockSizeBytes `for` k
+       bSize = blockSizeBytes `for` k
        lcmac = cMacWithSubK' k (cMacSubk k)
        go s [] = s
        go s [x] | (B.length x) >= bSize = lcmac $ zwp' x $ fst $ B.unfoldrN (B.length x) (xorend bSize) (B.length x,B.unpack s)

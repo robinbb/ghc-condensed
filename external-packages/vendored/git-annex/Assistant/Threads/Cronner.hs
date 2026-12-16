@@ -87,7 +87,9 @@ cronnerThread urlrenderer = namedThreadUnchecked "Cronner" $ do
                 let addedamap = M.fromList $ map fst started
                 let addednmap = M.fromList $ catMaybes $ map snd started
 
-                let removefiltered = M.filterWithKey (\k _ -> S.member k removedactivities)
+                let removefiltered :: M.Map ScheduledActivity a ->
+                                      M.Map ScheduledActivity a
+                    removefiltered = M.filterWithKey (\k _ -> S.member k removedactivities)
                 let amap' = M.difference (M.union addedamap amap) (removefiltered amap)
                 let nmap' = M.difference (M.union addednmap nmap) (removefiltered nmap)
                 modifyDaemonStatus_ $ \s -> s { connectRemoteNotifiers = M.fromListWith (++) (M.elems nmap') }
@@ -217,6 +219,7 @@ runActivity' urlrenderer (ScheduledRemoteFsck u s d) = dispatch =<< liftAnnex (r
 			 - avoids running a long duration fsck in the
 			 - Annex monad. -}
                         go rmt =<< liftAnnex (mkfscker (annexFsckParams d))
+        go :: Remote.RemoteA Annex -> IO a -> Assistant ()
         go rmt annexfscker = do
                 repo <- liftAnnex $ Remote.getRepo rmt
                 fsckresults <- showFscking urlrenderer (Just rmt) $ tryNonAsync $ do

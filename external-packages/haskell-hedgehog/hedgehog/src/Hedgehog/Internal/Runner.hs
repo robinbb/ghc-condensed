@@ -342,6 +342,7 @@ checkReport cfg size0 seed0 test0 updateUI = do
               node <-
                 runTreeT . evalGenT size s0 . runTestT $ unPropertyT test
               let
+                mkReport :: a -> Report a
                 mkReport =
                   Report (tests + 1) discards coverage0 seed0
               mkReport <$> skipToShrink shrinkPath (updateUI . mkReport) node
@@ -354,6 +355,7 @@ checkReport cfg size0 seed0 test0 updateUI = do
 
                 Just (Left _, _) ->
                   let
+                    mkReport :: a -> Report a
                     mkReport =
                       Report (tests + 1) discards coverage0 seed0
                   in

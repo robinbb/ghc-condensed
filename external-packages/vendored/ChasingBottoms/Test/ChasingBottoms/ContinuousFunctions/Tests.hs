@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, MonoLocalBinds, NamedFieldPuns #-}
+{-# LANGUAGE CPP, NamedFieldPuns #-}
 
 -- TODO: Tests passed even though for finiteTreeOf and finiteListOf
 -- transform was only applied once at the top-level!

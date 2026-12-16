@@ -30,7 +30,7 @@ module Data.Primitive.Types
 
 import Data.Function (($))
 import System.IO (IO)
-import Prelude (errorWithoutStackTrace, fromIntegral, undefined)
+import Prelude (Num, errorWithoutStackTrace, fromIntegral, undefined)
 
 import Control.Monad.Primitive
 import Data.Primitive.MachDeps
@@ -300,7 +300,9 @@ instance Prim (ty) where {                                        \
                         { (# s1#, x# #) -> (# s1#, ctr x# #) }    \
 ; writeByteArray# arr# i# (ctr x#) s# = wr_arr arr# i# x# s#      \
 ; setByteArray# arr# i# n# (ctr x#) s#                            \
-    = let { i = fromIntegral (I# i#)                              \
+    = let { i :: Num t => t                                       \
+          ; i = fromIntegral (I# i#)                              \
+          ; n :: Num t => t                                       \
           ; n = fromIntegral (I# n#)                              \
           } in                                                    \
       case unsafeCoerce# (internal (set_arr arr# i n x#)) s# of   \
@@ -311,7 +313,9 @@ instance Prim (ty) where {                                        \
                         { (# s1#, x# #) -> (# s1#, ctr x# #) }    \
 ; writeOffAddr# addr# i# (ctr x#) s# = wr_addr addr# i# x# s#     \
 ; setOffAddr# addr# i# n# (ctr x#) s#                             \
-    = let { i = fromIntegral (I# i#)                              \
+    = let { i :: Num t => t                                       \
+          ; i = fromIntegral (I# i#)                              \
+          ; n :: Num t => t                                       \
           ; n = fromIntegral (I# n#)                              \
           } in                                                    \
       case unsafeCoerce# (internal (set_addr addr# i n x#)) s# of \

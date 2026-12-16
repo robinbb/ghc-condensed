@@ -120,9 +120,11 @@ webAppThread assistantdata urlrenderer noannex cannotrun postfirstrun listenhost
                 writeHtmlShim "Starting webapp..." url htmlshim
                 maybe noop (\a -> a url htmlshim) onstartup
 
+        getAnnex :: Annex (Maybe a) -> IO (Maybe a)
         getAnnex a
                 | noannex = pure Nothing
                 | otherwise = getAnnex' a
+        getAnnex' :: Annex a -> IO a
         getAnnex' = runThreadState (threadState assistantdata)
 
 myUrl :: Maybe TLS.TLSSettings -> WebApp -> SockAddr -> Url

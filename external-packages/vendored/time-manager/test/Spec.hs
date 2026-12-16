@@ -204,7 +204,8 @@ main = hspec $ do
 
         it "cancel/pause works as expected" $ do
             m <- mkTestManager
-            let killUnless f = do
+            let killUnless :: (Handle -> IO a) -> IO ()
+                killUnless f = do
                     hndl <- registerKillThread m (pure ())
                     _ <- f hndl
                     waitLong

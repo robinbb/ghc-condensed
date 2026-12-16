@@ -1,4 +1,3 @@
-{-# LANGUAGE MonoLocalBinds #-}
 {-# OPTIONS_GHC -fno-specialise-incoherents #-}
 import Control.Monad ((>>))
 import Data.Function (($))

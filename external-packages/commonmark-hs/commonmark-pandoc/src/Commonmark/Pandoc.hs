@@ -2,7 +2,6 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE OverloadedStrings          #-}
 {-# LANGUAGE UndecidableInstances       #-}
-{-# LANGUAGE MonoLocalBinds             #-}
 
 module Commonmark.Pandoc
   ( Cm(..)

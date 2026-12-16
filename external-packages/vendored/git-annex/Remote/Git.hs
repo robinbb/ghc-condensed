@@ -409,6 +409,7 @@ tryGitConfigRead gc autoinit r hasuuid
                 setremote setRemoteIgnore True
                 setremote setRemoteIgnoreAuto True
         
+        setremote :: (Git.Repo -> v -> Annex ()) -> v -> Annex ()
         setremote setter v = case Git.remoteName r of
                 Nothing -> noop
                 Just _ -> setter r v

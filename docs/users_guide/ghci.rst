@@ -3351,9 +3351,9 @@ that option apply to loaded modules too. For example
 
 .. code-block:: none
 
-    :seti -XMonoLocalBinds
+    :seti -XOverloadedStrings
 
-It would be undesirable if :extension:`MonoLocalBinds` were to apply to loaded
+It would be undesirable if :extension:`OverloadedStrings` were to apply to loaded
 modules too: that might cause a compilation error, but more commonly it
 will cause extra recompilation, because GHC will think that it needs to
 recompile the module because the flags have changed.

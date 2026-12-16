@@ -490,7 +490,9 @@ pandocToEPUB version opts doc = do
   epubSubdir <- gets stEpubSubdir
   let epub3 = version == EPUB3
 
-  let writeHtml o = fmap (UTF8.fromTextLazy . TL.fromStrict) .
+  let writeHtml :: PandocMonad m => WriterOptions -> Pandoc ->
+                   m B8.ByteString
+      writeHtml o = fmap (UTF8.fromTextLazy . TL.fromStrict) .
                       writeHtmlStringForEPUB version o
   metadata <- getEPUBMetadata opts meta
 

@@ -47,6 +47,7 @@ module Distribution.Extra.Doctest (
     ) where
 
 import Control.Monad ((>>), (>>=))
+import Distribution.ModuleName (ModuleName)
 import Prelude (fromInteger)
 
 import Data.List (all, concat, concatMap, elem, filter, lookup, map,
@@ -175,7 +176,8 @@ import Distribution.Simple.LocalBuildInfo
 import Distribution.Simple.Setup
        (HaddockFlags, haddockCommonFlags)
 import Distribution.Utils.Path
-       (FileOrDir(..), SymbolicPath, interpretSymbolicPathAbsolute, makeRelativePathEx, makeSymbolicPath)
+       (FileOrDir(..), RelativePath, Source, SymbolicPath, interpretSymbolicPathAbsolute, makeRelativePathEx,
+        makeSymbolicPath)
 import qualified Distribution.Utils.Path as SymPath ((</>))
 #else
 import Distribution.Simple.Compiler
@@ -437,7 +439,15 @@ generateBuildModule testSuiteName flags pkg lbi = do
 
     -- Next, for each component (library or executable), we get to Build_doctests
     -- the sets of flags needed to run doctest on that component.
-    let getBuildDoctests withCompLBI mbCompName compExposedModules compMainIs compBuildInfo =
+#if MIN_VERSION_Cabal(3,14,0)
+    let getBuildDoctests :: (PackageDescription -> LocalBuildInfo -> (t -> ComponentLocalBuildInfo -> IO ()) -> b)
+                         -> (t -> Name) -> (t -> [ModuleName]) -> (t -> Maybe (RelativePath Source File))
+                         -> (t -> BuildInfo) -> b
+#else
+    let getBuildDoctests :: (PackageDescription -> LocalBuildInfo -> (t -> ComponentLocalBuildInfo -> IO ()) -> b)
+                         -> (t -> Name) -> (t -> [ModuleName]) -> (t -> Maybe FilePath) -> (t -> BuildInfo) -> b
+#endif
+        getBuildDoctests withCompLBI mbCompName compExposedModules compMainIs compBuildInfo =
          withCompLBI pkg lbi $ \comp compCfg -> do
            let compBI = compBuildInfo comp
 

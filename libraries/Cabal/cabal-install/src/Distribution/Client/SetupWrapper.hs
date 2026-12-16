@@ -720,6 +720,7 @@ getExternalSetupMethod verbosity options pkg bt = do
   where
     mbWorkDir = useWorkingDir options
     -- See Note [Symbolic paths] in Distribution.Utils.Path
+    i :: SymbolicPathX allowAbsolute Pkg to -> FilePath
     i = interpretSymbolicPath mbWorkDir
     setupDir = useDistPref options Cabal.Path.</> makeRelativePathEx "setup"
     setupVersionFile = setupDir Cabal.Path.</> makeRelativePathEx ("setup" <.> "version")

@@ -90,6 +90,7 @@ run cconf@ClientConfig{..} conf client = do
                     False
                     "Haskell!" -- 8 bytes
             }
+    clientCore :: Context -> Request -> (Response -> IO c) -> IO c
     clientCore ctx req processResponse = counted ctx $ do
         (strm, moutobj) <- makeStream ctx scheme authority req
         case moutobj of

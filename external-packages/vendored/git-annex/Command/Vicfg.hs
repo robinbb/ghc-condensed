@@ -160,6 +160,7 @@ diffCfg curcfg newcfg = Cfg
         , cfgMaxSizeMap = diff cfgMaxSizeMap
         }
   where
+        diff :: (Ord k, Eq a) => (Cfg -> M.Map k a) -> M.Map k a
         diff f = M.differenceWith (\x y -> if x == y then Nothing else Just x)
                 (f newcfg) (f curcfg)
 

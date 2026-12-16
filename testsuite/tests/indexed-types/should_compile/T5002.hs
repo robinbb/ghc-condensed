@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wno-redundant-constraints -Wno-simplifiable-class-constraints #-}
+{-# OPTIONS_GHC -Wno-redundant-constraints #-}
 {-# LANGUAGE TypeFamilies, UndecidableInstances #-} module Main where
 
 import Data.Function (const, id, ($), (.))

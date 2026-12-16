@@ -180,6 +180,7 @@ wipeMetadata verbosity path = do
   unless exists $ wipeError "Temporary file disappeared"
   withBinaryFile path ReadWriteMode $ \h -> hFileSize h >>= wipeArchive h
   where
+    wipeError :: String -> IO x
     wipeError msg =
       dieWithLocation' verbosity path Nothing $
         "Distribution.Simple.Program.Ar.wipeMetadata: " ++ msg

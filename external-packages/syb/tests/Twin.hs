@@ -48,13 +48,15 @@ gApplyQ qs t = reverse (snd (gfoldlQ k z t))
 
 newtype R r x = R { unR :: r }
 
-gfoldlQ :: (r -> GenericQ r)
+gfoldlQ :: forall r. (r -> GenericQ r)
         -> r
         -> GenericQ r
 
 gfoldlQ k z t = unR (gfoldl k' z' t)
     where
+      z' :: p -> R r x
       z' _ = R z
+      k' :: Data p => R r x1 -> p -> R r x2
       k' (R r) c = R (k r c)
 
 -----------------------------------------------------------------------------

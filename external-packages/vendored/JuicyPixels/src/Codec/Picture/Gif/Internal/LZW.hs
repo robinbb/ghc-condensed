@@ -98,7 +98,7 @@ data TiffVariant =
     deriving Eq
 
 -- | Gif image constraint from spec-gif89a, code size max : 12 bits.
-lzw :: TiffVariant -> Int -> Int -> Int -> M.STVector s Word8
+lzw :: forall s. TiffVariant -> Int -> Int -> Int -> M.STVector s Word8
     -> BoolReader s ()
 lzw variant nMaxBitKeySize initialKeySize initialWriteIdx outVec = do
     -- Allocate buffer of maximum size.
@@ -107,10 +107,14 @@ lzw variant nMaxBitKeySize initialKeySize initialWriteIdx outVec = do
     lzwSizeTable <- lift $ M.replicate tableEntryCount 0
     lift $ lzwSizeTable `M.set` 1
 
-    let firstVal code = do
+    let firstVal :: (Monad (t (ST s)), MonadTrans t) => Int ->
+                    t (ST s) Word8
+        firstVal code = do
             dataOffset <- lzwOffsetTable ..!!!.. code
             lzwData ..!!!.. dataOffset
 
+        writeString :: (Monad (t (ST s)), MonadTrans t) => Int -> Int ->
+                       t (ST s) Int
         writeString at code = do
             dataOffset <- lzwOffsetTable ..!!!.. code
             dataSize   <- lzwSizeTable   ..!!!.. code
@@ -120,6 +124,8 @@ lzw variant nMaxBitKeySize initialKeySize initialWriteIdx outVec = do
 
             return dataSize
 
+        addString :: (Monad (t (ST s)), MonadTrans t) => Int -> Int ->
+                     Int -> Word8 -> t (ST s) Int
         addString pos at code val = do
             dataOffset <- lzwOffsetTable ..!!!.. code
             dataSize   <- lzwSizeTable   ..!!!.. code
@@ -193,6 +199,8 @@ lzw variant nMaxBitKeySize initialKeySize initialWriteIdx outVec = do
 
         firstFreeIndex = endOfInfo + 1
 
+        resetArray :: (MonadTrans t, Storable e, Num e) =>
+                      M.STVector s e -> t (ST s) (M.STVector s e)
         resetArray a = lift $ rangeSetter initialElementCount a
 
         updateCodeSize codeSize writeIdx

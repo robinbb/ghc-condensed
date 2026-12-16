@@ -394,6 +394,7 @@ mkP2PHttpServerState getservermode updaterepos proxyconnectionpoolsize clusterco
                                         proxyConnection proxyconnectionpoolsize relv connparams runner proxypool conn ready
                                 Nothing -> checkcanproxy runnertype annexstate annexread myproxies proxypool relv connparams ready
           where
+                runner :: Annex a -> IO (Either SomeException a)
                 runner = annexActionRunner runnertype workerpool annexstate annexread
 
         checkcanproxy runnertype annexstate annexread myproxies proxypool relv connparams ready =
@@ -414,8 +415,11 @@ mkP2PHttpServerState getservermode updaterepos proxyconnectionpoolsize clusterco
                         Left ex -> return $ Left $
                                 ConnectionFailed $ show ex
           where
+                runner :: Annex a -> IO (Either SomeException a)
                 runner = annexActionRunner runnertype workerpool annexstate annexread
                 bypass = P2P.Bypass $ S.fromList $ connectionBypass connparams
+                proxyconnection :: Show a => IO (Either a ProxyConnection) ->
+                                   IO (Either ConnectionProblem P2PConnectionPair)
                 proxyconnection openconn = openconn >>= \case
                         Right conn -> proxyConnection proxyconnectionpoolsize
                                 relv connparams runner proxypool conn ready
@@ -577,12 +581,15 @@ proxyConnection proxyconnectionpoolsize relv connparams runner proxypool proxyco
                 , closeP2PConnection = releaseconn False
                 }
   where
+        protoerrhandler :: (t -> Annex ()) -> Annex (Either a t) -> Annex ()
         protoerrhandler cont a = a >>= \case
                 Left _ -> proxyConnectionCloser proxyconn
                 Right v -> cont v
         
+        proxydone :: Monad m => m ()
         proxydone = return ()
         
+        requestcomplete :: Monad m => () -> m ()
         requestcomplete () = return ()
         
         closeproxyconnection = void . runner . proxyConnectionCloser

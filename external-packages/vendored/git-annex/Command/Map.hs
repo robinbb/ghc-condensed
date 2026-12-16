@@ -10,6 +10,8 @@
 module Command.Map where
 
 import Data.String (fromString)
+import System.IO (FilePath)
+import Control.Monad.IO.Class (MonadIO)
 import Prelude (fromInteger)
 
 import Data.Either (Either(Left, Right), either)
@@ -210,6 +212,7 @@ same a b
         | neither Git.repoIsUrl = matching Git.repoPath
         | otherwise = False
   where
+        matching :: Eq t => (Git.Repo -> t) -> Bool
         matching t = t a == t b
         both t = t a && t b
         neither t = not (t a) && not (t b)
@@ -243,6 +246,8 @@ tryScan r
                 Nothing -> return $ Just r
         | otherwise = liftIO $ safely $ Git.Config.read r
   where
+        pipedconfig :: MonadIO m => Git.Config.ConfigStyle -> FilePath ->
+                       [CommandParam] -> m (Maybe Git.Repo)
         pipedconfig st pcmd params = liftIO $ safely $
                 withCreateProcess p (pipedconfig' st p)
           where
@@ -334,6 +339,7 @@ outputJSONMap rs trustmap umap =
         mkuuid NoUUID = Nothing
         mkuuid u = Just $ packString $ fromUUID u
         
+        filterdead :: (t -> Git.Repo) -> [t] -> [t]
         filterdead f = filter
                 (\i -> M.lookup (getUncachedUUID (f i)) trustmap /= Just DeadTrusted)
 

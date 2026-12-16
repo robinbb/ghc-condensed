@@ -186,6 +186,7 @@ outputGeneric choice = concat
       ]
   ]
   where
+    select :: p -> p -> p
     select a b = case choice of
       TH -> a
       G -> b

@@ -80,7 +80,8 @@ httpConfigKeys nonurlspecifickey@(ConfigKey key) urltomatch c =
                 in if httpprefix `isPrefixOf` sk && keysuffix `isSuffixOf` sk && k /= nonurlspecifickey
                         then do
                                 u <- extracturlfromkey sk
-                                let same f = f u == f urltomatch
+                                let same :: Eq t => (URI -> t) -> Bool
+                                    same f = f u == f urltomatch
                                 if same uriScheme
                                         && (same (uriRegName <$$> uriAuthority)
                                                 || subdomainwildcardmatch u)

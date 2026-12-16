@@ -292,7 +292,7 @@ foldDecompressStream input output end err = fold
 --
 -- > toChunks = foldDecompressStreamWithInput (:) [] throw
 --
-foldDecompressStreamWithInput :: (S.ByteString -> a -> a)
+foldDecompressStreamWithInput :: forall a. (S.ByteString -> a -> a)
                               -> (L.ByteString -> a)
                               -> (DecompressError -> a)
                               -> (forall s. DecompressStream (ST s))
@@ -301,6 +301,7 @@ foldDecompressStreamWithInput :: (S.ByteString -> a -> a)
 foldDecompressStreamWithInput chunk end err = \s lbs ->
     runST (fold s (toLimitedChunks lbs))
   where
+    fold :: Monad m => DecompressStream m -> [S.ByteString] -> m a
     fold (DecompressInputRequired next) [] =
       next S.empty >>= \strm -> fold strm []
 
@@ -435,7 +436,7 @@ foldCompressStream input output end = fold
 --
 -- > toChunks = foldCompressStreamWithInput (:) []
 --
-foldCompressStreamWithInput :: (S.ByteString -> a -> a)
+foldCompressStreamWithInput :: forall a. (S.ByteString -> a -> a)
                             -> a
                             -> (forall s. CompressStream (ST s))
                             -> L.ByteString
@@ -443,6 +444,7 @@ foldCompressStreamWithInput :: (S.ByteString -> a -> a)
 foldCompressStreamWithInput chunk end = \s lbs ->
     runST (fold s (toLimitedChunks lbs))
   where
+    fold :: Monad m => CompressStream m -> [S.ByteString] -> m a
     fold (CompressInputRequired next) [] =
       next S.empty >>= \strm -> fold strm []
 

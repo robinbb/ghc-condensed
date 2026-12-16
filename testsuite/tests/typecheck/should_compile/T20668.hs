@@ -1,6 +1,4 @@
-{-# LANGUAGE TypeFamilies, NoMonoLocalBinds #-}
-  -- The NoMonoLocalBinds is needed because of #21023
-  -- If you are here after #21023 is fixed, consider removing the NoMonoLocalBinds.
+{-# LANGUAGE TypeFamilies #-}
 
 module T20668 where
 

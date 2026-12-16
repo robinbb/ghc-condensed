@@ -494,6 +494,8 @@ reportPercent ropts report@(PeriodicReport spans rows totalrow)
   | percent_ ropts = PeriodicReport spans (map percentRow rows) (percentRow totalrow)
   | otherwise      = report
   where
+    percentRow :: PeriodicReportRow a MixedAmount ->
+                  PeriodicReportRow a MixedAmount
     percentRow (PeriodicReportRow name rowvals rowtotal rowavg) =
       PeriodicReportRow name
         (zipWith perdivide rowvals $ prrAmounts totalrow)

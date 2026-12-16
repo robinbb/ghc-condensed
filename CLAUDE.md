@@ -1117,6 +1117,44 @@ array fields, the compiler's FastMutInt); the declarations of wired-in types
 are ignored for the wired-in definitions (Note [Declarations for wired-in
 things]), so Integer's `IS !Int#` is never checked and stays.
 
+MonoLocalBinds is hard-coded on (2026-12-15, `DELETED-EXTENSIONS.md`): a
+local binding without a signature is generalised only when every free
+variable it mentions is closed, and `-Wsimplifiable-class-constraints` and
+`-Wgadt-mono-local-binds`, which fired only without it, went in every
+spelling. A local binding used at two types, or passed where a rank-2
+argument is expected (SYB's gfoldl and gunfold helpers, bytestring's
+`builder` steps), takes a signature, whose type `-Wmissing-local-signatures`
+reports with `-XNoMonoLocalBinds` (`_build-work/mlb-fix.rb`, `--tree` with
+`--src DIR` for a test program; `mlb-fix-all.rb` over a scan); a variable of
+the enclosing signature needs a top-level forall there, which then captures
+every where-bound signature reusing the name (rename the outer one:
+hledger's `n`), and a variable GHC prints as `a0` or `p0` is unsolved, never
+a binder. A monomorphic local can turn a `fromIntegral` into an identity, an
+error (time, ShellCheck). The measurement had three blind spots: a
+NoMonoLocalBinds pragma overrides `-XMonoLocalBinds` on the command line, so
+its module is measured only after the strip; Hadrian's keep-going stops at a
+package's first failing modules, so a deep package (Cabal took sixteen
+rounds) is measured by a one-shot typecheck of every module against the live
+root's interfaces (`_build-work/oneshot-mlb.rb CMDLINE SRC HIDIR OUT`, the
+command line copied from a failed compile in the log, `SIGS=1` for the
+inferred types); and `typecheck.rb` read a component without
+`default-language` as the fork's GHC2024, where Cabal takes Haskell98
+(fixed). A fix in one corpus copy goes to every copy whose original is
+identical (`_build-work/sync-copies.rb`). Tests whose point needed a
+generalised local binding go (MutRec, T6078, T11339d) or become compile
+tests (T11948). The tier runs then found, in four rounds, what the scan
+could not reach: identities a monomorphic local creates in nine packages,
+primitive's derivePrim macro (its local sizes take `Num t => t`), sites the
+scan showed under codes filtered as the tool's noise (a 76037 or 04214 on a
+line the fixer edited is real), and packages behind a failing module. A deep
+package is fixed layer by layer with `typecheck.rb ... -fkeep-going` under
+the new compiler for the errors and `TYPECHECK_GHC=` the measurement root's
+stage-2 compiler with `-XNoMonoLocalBinds -Wmissing-local-signatures` for
+the inferred types (its stage-1 compiler has no interpreter for Template
+Haskell); `typecheck.rb` now ends a cabal field's comment at its own line,
+where cutting the joined field at its first `--` had read cabal-install's
+module list as one module.
+
 The `-fwarn-⟨wflag⟩` and `-fno-warn-⟨wflag⟩` spellings, `-Wnot` and twelve
 deprecated warning names are gone (2026-12-13, `DELETED-WARNINGS.md`): a
 flag is spelt `-W`, `-Wno-`, `-Werror=`, `-Wwarn=` or `-Wno-error=` only,

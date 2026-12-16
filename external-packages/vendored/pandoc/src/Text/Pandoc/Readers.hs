@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE MonoLocalBinds      #-}
 {-# LANGUAGE TupleSections       #-}
 {- |
    Module      : Text.Pandoc.Readers

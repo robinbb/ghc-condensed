@@ -85,7 +85,6 @@ Similarly, language extensions can be controlled (either enabled or disabled):
      * :extension:`GADTSyntax`
      * :extension:`GeneralisedNewtypeDeriving`
      * :extension:`ImportQualifiedPost`
-     * :extension:`MonoLocalBinds`
      * :extension:`NamedFieldPuns`
      * :extension:`NamedWildCards`
      * :extension:`PatternGuards`

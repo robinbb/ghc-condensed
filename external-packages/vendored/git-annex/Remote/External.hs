@@ -1110,6 +1110,7 @@ startExternal' external = do
                                 , "requested extensions that this version of git-annex does not support:"
                                 ] ++ exrest
 
+        unusable :: String -> Annex a
         unusable msg = do
                 warning (UnquotedString msg)
                 giveup ("unable to use external special remote " ++ externalcmd)

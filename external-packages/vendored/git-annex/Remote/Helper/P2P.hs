@@ -101,7 +101,8 @@ lock :: WithConn a c -> ProtoConnRunner c -> UUID -> Key -> (VerifiedCopy -> Ann
 lock withconn connrunner u k callback = withconn $ \conn -> do
         starttime <- liftIO getPOSIXTime
         connv <- liftIO $ newMVar conn
-        let runproto d p = do
+        let runproto :: r -> P2P.Proto r -> Annex r
+            runproto d p = do
                 c <- liftIO $ takeMVar connv
                 (c', mr) <- connrunner p c
                 liftIO $ putMVar connv c'

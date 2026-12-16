@@ -75,6 +75,7 @@ execMatch (Regex { regex_dfa = (DFA {d_id=didIn,d_dt=dtIn})
     let obtainNext = join (readSTRef storeNext)
     return obtainNext
 
+  goNext :: STRef s (S.ST s [MatchArray]) -> S.ST s [MatchArray]
   goNext storeNext = {-# SCC "goNext" #-} do
     (SScratch s1In s2In winQ) <- newScratch b_index
     set s1In startState offsetIn

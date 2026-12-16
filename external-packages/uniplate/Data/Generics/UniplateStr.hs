@@ -76,9 +76,10 @@ uniplateList x = (c, b . d)
 -- This method is often combined with a list comprehension, for example:
 --
 -- > vals x = [i | Val i <- universe x]
-universe :: Uniplate on => on -> [on]
+universe :: forall on. Uniplate on => on -> [on]
 universe x = builder f
     where
+        f :: (on -> t -> t) -> t -> t
         f cons nil = g cons nil (One x) nil
         g _ _ Zero res = res
         g cons nil (One x) res = x `cons` g cons nil (fst $ uniplate x) res
@@ -89,9 +90,10 @@ universe x = builder f
 -- | Get the direct children of a node. Usually using 'universe' is more appropriate.
 --
 -- @children = fst . 'uniplate'@
-children :: Uniplate on => on -> [on]
+children :: forall on. Uniplate on => on -> [on]
 children x = builder f
     where
+        f :: (on -> t -> t) -> t -> t
         f cons nil = g cons nil (fst $ uniplate x) nil
         g _ _ Zero res = res
         g cons _ (One x) res = x `cons` res

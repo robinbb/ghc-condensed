@@ -551,6 +551,7 @@ primBounded w x =
     -- 'step' to assume that at least 'sizeBound w' free space is available.
     ensureFree (I.sizeBound w) `mappend` builder step
   where
+    step :: (BufferRange -> IO b) -> BufferRange -> IO b
     step k (BufferRange op ope) = do
         op' <- runB w x op
         let !br' = BufferRange op' ope
@@ -584,10 +585,11 @@ primBounded w x =
 --
 -- because it moves several variables out of the inner loop.
 {-# INLINE primMapListBounded #-}
-primMapListBounded :: BoundedPrim a -> [a] -> Builder
+primMapListBounded :: forall a. BoundedPrim a -> [a] -> Builder
 primMapListBounded w xs0 =
     builder $ step xs0
   where
+    step :: [a] -> (BufferRange -> IO (BuildSignal a1)) -> BuildStep a1
     step xs1 k (BufferRange op0 ope0) =
         go xs1 op0
       where
@@ -605,10 +607,12 @@ primMapListBounded w xs0 =
 -- | Create a 'Builder' that encodes a sequence generated from a seed value
 -- using a 'BoundedPrim' for each sequence element.
 {-# INLINE primUnfoldrBounded #-}
-primUnfoldrBounded :: BoundedPrim b -> (a -> Maybe (b, a)) -> a -> Builder
+primUnfoldrBounded :: forall a b. BoundedPrim b -> (a -> Maybe (b, a)) -> a -> Builder
 primUnfoldrBounded w f x0 =
     builder $ fillWith x0
   where
+    fillWith :: a -> (BufferRange -> IO (BuildSignal a1)) -> BufferRange ->
+                IO (BuildSignal a1)
     fillWith x k (BufferRange op0 ope0) =
         go (f x) op0
       where
@@ -635,6 +639,8 @@ primMapByteStringBounded w =
     \bs -> builder $ step bs
   where
     bound = I.sizeBound w
+    step :: S.ByteString -> (BufferRange -> IO (BuildSignal a)) ->
+            BufferRange -> IO (BuildSignal a)
     step (S.BS ifp isize) !k =
         goBS (unsafeForeignPtrToPtr ifp)
       where

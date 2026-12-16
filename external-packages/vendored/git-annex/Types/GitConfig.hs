@@ -359,11 +359,13 @@ extractGitConfig configsource r = GitConfig
         getlist k = map fromConfigValue $ Git.Config.getList k r
         getwords k = fromMaybe [] $ words <$> getmaybe k
 
+        configurable :: a -> Maybe a -> GlobalConfigurable a
         configurable d Nothing = DefaultConfig d
         configurable _ (Just v) = case configsource of
                 FromGitConfig -> HasGitConfig v
                 FromGlobalConfig -> HasGlobalConfig v
         
+        configurablemaybe :: Maybe a -> GlobalConfigurable (Maybe a)
         configurablemaybe Nothing = DefaultConfig Nothing
         configurablemaybe (Just v) = case configsource of
                 FromGitConfig -> HasGitConfig (Just v)
@@ -391,6 +393,7 @@ mergeGitConfig gitconfig repoglobals = gitconfig
         , annexAddUnlocked = merge annexAddUnlocked
         }
   where
+        merge :: (GitConfig -> GlobalConfigurable a) -> GlobalConfigurable a
         merge f = case f gitconfig of
                 HasGitConfig v -> HasGitConfig v
                 DefaultConfig d -> case f repoglobals of

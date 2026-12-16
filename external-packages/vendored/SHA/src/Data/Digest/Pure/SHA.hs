@@ -1145,8 +1145,8 @@ hmac f bl k m = f (BS.append opad (bytestringDigest (f (BS.append ipad m))))
    where
     kt  = if kn > bn then bytestringDigest (f k) else k
     pad = BS.replicate (bn - ktn) 0
-    kn  = fromIntegral (BS.length k)
-    ktn = fromIntegral (BS.length kt)
+    kn  = (BS.length k)
+    ktn = (BS.length kt)
     bn  = fromIntegral bl
 
 -- --------------------------------------------------------------------------

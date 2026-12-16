@@ -246,6 +246,7 @@ fromWrite :: Write -> Builder
 fromWrite (Write maxSize wio) =
     builder step
   where
+    step :: (BufferRange -> IO (BuildSignal a)) -> BuildStep a
     step k (BufferRange op ope)
       | op `plusPtr` maxSize <= ope = do
           op' <- runPoke wio op
@@ -260,6 +261,7 @@ fromWriteSingleton write =
   where
     mkBuilder x = builder step
       where
+        step :: (BufferRange -> IO (BuildSignal a)) -> BuildStep a
         step k (BufferRange op ope)
           | op `plusPtr` maxSize <= ope = do
               op' <- runPoke wio op
@@ -271,12 +273,13 @@ fromWriteSingleton write =
 
 
 -- | Construct a 'Builder' writing a list of data one element at a time.
-fromWriteList :: (a -> Write) -> [a] -> Builder
+fromWriteList :: forall a. (a -> Write) -> [a] -> Builder
 fromWriteList write =
     makeBuilder
   where
     makeBuilder xs0 = builder $ step xs0
       where
+        step :: [a] -> (BufferRange -> IO (BuildSignal a1)) -> BuildStep a1
         step xs1 k !(BufferRange op0 ope0) = go xs1 op0
           where
             go [] !op = do

@@ -13,7 +13,7 @@
 
 module Test.Cabal.CheckArMetadata (checkMetadata) where
 
-import Data.String (fromString)
+import Data.String (String, fromString)
 import Prelude (fromInteger)
 
 import Data.List (all, (++))
@@ -41,6 +41,7 @@ checkMetadata lbi dir = withBinaryFile path ReadMode $ \ h ->
   where
     path = dir </> "lib" ++ getHSLibraryName (localUnitId lbi) ++ ".a"
 
+    checkError :: String -> IO x
     checkError msg = assertFailure (
         "PackageTests.DeterministicAr.checkMetadata: " ++ msg ++
         " in " ++ path) >> undefined

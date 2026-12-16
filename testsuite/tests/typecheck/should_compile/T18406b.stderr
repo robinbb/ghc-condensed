@@ -46,13 +46,7 @@ AbsBinds [] []
    Binds: foo x _y
             = blah x
             where
-                AbsBinds [] []
-                  {Exports: [blah <= blah
-                               wrap: <>]
-                   Exported types: blah :: a -> a
-                                   [LclId]
-                   Binds: blah z = [x, z] `seq` op z
-                   Evidence: [EvBinds{[W] $dC = $dC}]}
+                blah z = [x, z] `seq` op z
    Evidence: [EvBinds{}]}
 
 

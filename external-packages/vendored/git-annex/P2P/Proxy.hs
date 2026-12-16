@@ -10,6 +10,8 @@
 module P2P.Proxy where
 
 import Prelude (fromInteger)
+import Prelude (Integer)
+import Control.Monad.IO.Class (MonadIO)
 
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True), otherwise, (||))
@@ -256,7 +258,7 @@ proxy proxydone proxyparams othermsg protoerrhandler = do
 
 {- Handles proxying a single request between the client and remote. -}
 proxyRequest 
-        :: Annex r
+        :: forall r. Annex r
         -> ProxyParams
         -> (() -> Annex r) -- ^ called once the request has been handled
         -> Message
@@ -331,6 +333,7 @@ proxyRequest proxydone proxyparams requestcomplete requestmessage protoerrhandle
                 AUTH _ _ -> protoerr
                 VERSION _ -> protoerr
   where
+        client :: MonadIO m => Proto a -> m (Either ProtoFailure a)
         client = liftIO . runNetProto clientrunst clientconn
         
         ClientSide clientrunst clientconn = proxyClientSide proxyparams
@@ -349,12 +352,15 @@ proxyRequest proxydone proxyparams requestcomplete requestmessage protoerrhandle
                                 client $ net $ sendMessage resp
         
         -- Send a message to the endpoint and get back its response.
+        getresponse :: (Proto (Maybe Message) -> Annex (Either ProtoFailure (Maybe t))) ->
+                       Message -> (t -> Annex r) -> Annex r
         getresponse endpoint message handleresp =
                 protoerrhandler (withresp handleresp) $ 
                         endpoint $ net $ do
                                 sendMessage message
                                 receiveMessage
 
+        withresp :: (t -> Annex r) -> Maybe t -> Annex r
         withresp a (Just resp) = a resp
         -- Whichever of the remote or client the message was read from 
         -- hung up.
@@ -362,6 +368,9 @@ proxyRequest proxydone proxyparams requestcomplete requestmessage protoerrhandle
 
         -- Read a message from one party, send it to the other,
         -- and then pass the message to the continuation.
+        relayonemessage :: (Proto (Maybe Message) -> Annex (Either ProtoFailure (Maybe Message))) ->
+                           (Proto () -> Annex (Either ProtoFailure t)) ->
+                           (Message -> t -> Annex r) -> Annex r
         relayonemessage from to cont =
                 flip protoerrhandler (from $ net receiveMessage) $
                         withresp $ \message ->
@@ -506,6 +515,7 @@ proxyRequest proxydone proxyparams requestcomplete requestmessage protoerrhandle
         handlePUT remotesides k message = 
                 handlePutMulti remotesides k message
 
+        withDATA :: (Len -> Message -> t) -> (Message -> t) -> Message -> t
         withDATA a _ message@(DATA len) = a len message
         withDATA _ a message = a message
         
@@ -577,6 +587,8 @@ proxyRequest proxydone proxyparams requestcomplete requestmessage protoerrhandle
                                                 withDATA (relayPUTMulti minoffset l' k)
                                                         (handlePutMulti_DATA_PRESENT l' k)
 
+        relayPUTMulti :: Integer -> [(RemoteSide, Integer)] -> Key -> Len ->
+                         p -> Annex r
         relayPUTMulti minoffset remotes k (Len datalen) _ = do
                 -- Tell each remote how much data to expect, depending
                 -- on the remote's offset.
@@ -630,6 +642,8 @@ proxyRequest proxydone proxyparams requestcomplete requestmessage protoerrhandle
                 sent [] = proxydone
                 sent rs = relayDATAFinishMulti k (map fst rs)
         
+        runRemoteSideOrSkipFailed :: RemoteSide -> Proto a ->
+                                     Annex (Maybe a)
         runRemoteSideOrSkipFailed remoteside a =
                 runRemoteSide remoteside a >>= \case
                         Right v -> return (Just v)
@@ -643,6 +657,10 @@ proxyRequest proxydone proxyparams requestcomplete requestmessage protoerrhandle
                 protoerrhandler (\() -> receive) $
                         x $ net $ sendMessage message
 
+        relayDATACore :: Len ->
+                         (Proto L.ByteString -> Annex (Either ProtoFailure L.ByteString)) ->
+                         (Proto () -> Annex (Either ProtoFailure t)) ->
+                         (t -> Annex r) -> Annex r
         relayDATACore len x y a = protoerrhandler send $
                         x $ net $ receiveBytes len nullMeterUpdate
           where
@@ -687,6 +705,8 @@ proxyRequest proxydone proxyparams requestcomplete requestmessage protoerrhandle
                                                         | proxyClientProtocolVersion proxyparams < ProtocolVersion 2 -> SUCCESS
                                                         | otherwise -> SUCCESS_PLUS us
         
+        handlePutMulti_DATA_PRESENT :: [(RemoteSide, b)] -> Key ->
+                                       Message -> Annex r
         handlePutMulti_DATA_PRESENT remotes k DATA_PRESENT = do
                 storeduuids <- forMC (proxyConcurrencyConfig proxyparams) remotes $ \(remoteside, _) -> do
                         resp <- runRemoteSideOrSkipFailed remoteside $ do

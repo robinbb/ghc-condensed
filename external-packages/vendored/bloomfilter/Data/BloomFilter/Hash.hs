@@ -171,7 +171,7 @@ cheapHashes k v = go 0
           h1 = fromIntegral (h `unsafeShiftR` 32)
           h2 = fromIntegral h
           h = hashSalt64 0x9150a946c4a8966e v
-          j = fromIntegral k
+          j = k
 
 instance Hashable () where
     hashIO32 _ salt = return salt
@@ -248,7 +248,7 @@ alignedHash :: Ptr a -> CSize -> Word32 -> IO Word32
 alignedHash ptr bytes salt
     | bytes .&. 3 == 0 = hashWord (castPtr ptr) (div4 bytes) salt'
     | otherwise        = hashLittle ptr bytes salt'
-  where salt' = fromIntegral salt
+  where salt' = salt
 
 -- Inlined from Foreign.Marshal.Utils, for performance reasons.
 with :: Storable a => a -> (Ptr a -> IO b) -> IO b

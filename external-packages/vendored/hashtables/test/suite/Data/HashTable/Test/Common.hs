@@ -13,6 +13,7 @@ module Data.HashTable.Test.Common
 #if !MIN_VERSION_base(4,8,0)
 import           Control.Applicative                  (pure, (<$>))
 #endif
+import           Control.Monad.ST                     (ST)
 import           Control.Applicative                  ((<|>))
 import           Control.Monad                        (foldM_, when)
 import qualified Control.Monad                        as Monad
@@ -516,9 +517,10 @@ dedupe l = go0 $ sort l
 
 ------------------------------------------------------------------------------
 -- assumption: list is sorted.
-remove :: (Ord k, Eq k) => k -> [(k,v)] -> [(k,v)]
+remove :: forall k v. (Ord k, Eq k) => k -> [(k,v)] -> [(k,v)]
 remove m l = go id l
   where
+    go :: ([(k, b)] -> t) -> [(k, b)] -> t
     go !dl [] = dl []
     go !dl ll@((k,v):xs) =
         case compare k m of
@@ -533,6 +535,7 @@ shuffleVector rng v = if V.null v then v else V.modify go v
   where
     !n = V.length v
 
+    go :: MV.MVector p a -> ST p ()
     go mv = f (n-1)
       where
         -- note: inclusive

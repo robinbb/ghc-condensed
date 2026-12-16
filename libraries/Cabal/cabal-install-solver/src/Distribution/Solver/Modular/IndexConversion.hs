@@ -232,6 +232,8 @@ convGPD os arch cinfo constraints strfl solveExes pn
               , compIsBuildable = IsBuildable $ testCondition (buildable . libBuildInfo) lib /= Just False
               }
 
+        testCondition :: (a -> Bool) -> CondTree ConfVar [Dependency] a ->
+                         Maybe Bool
         testCondition = testConditionForComponent os arch cinfo constraints
 
         isPrivate LibraryVisibilityPrivate = True

@@ -184,6 +184,7 @@ searchArg prefs arg =
       _ -> mzero
 
   where
+    cmdMatches :: [([Char], b)] -> [b]
     cmdMatches cs
       | prefDisambiguate prefs = snd <$> filter (isPrefixOf arg . fst) cs
       | otherwise = maybeToList (lookup arg cs)

@@ -1,6 +1,5 @@
 {-# LANGUAGE FunctionalDependencies     #-}
 {-# LANGUAGE OverloadedStrings          #-}
-{-# LANGUAGE MonoLocalBinds             #-}
 {-# LANGUAGE UndecidableInstances       #-}
 
 module Commonmark.Types

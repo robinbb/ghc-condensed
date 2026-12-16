@@ -231,9 +231,11 @@ optParser mode desc = SyncOptions
                 parseUnrelatedHistoriesOption
         <*> pure mode
   where
+        whenmode :: Applicative f => [OperationMode] -> p -> f p -> f p
         whenmode m v a
                 | mode `elem` m = pure v
                 | otherwise = a
+        unlessmode :: Applicative f => [OperationMode] -> p -> f p -> f p
         unlessmode m v a
                 | mode `elem` m = a
                 | otherwise = pure v

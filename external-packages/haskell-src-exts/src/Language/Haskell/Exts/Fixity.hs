@@ -212,13 +212,17 @@ instance AppFixity Module where
             getMmn _ = Nothing
     applyFixities fixs (XmlPage l mn os xn xas mexp cs) =
         liftM3 (XmlPage l mn os xn) (fix xas) (fix mexp) (fix cs)
-      where fix xs = mapM (applyFixities fixs) xs
+      where fix :: (Traversable t, AppFixity ast, MonadFail m) => t (ast SrcSpanInfo) ->
+                   m (t (ast SrcSpanInfo))
+            fix xs = mapM (applyFixities fixs) xs
     applyFixities fixs (XmlHybrid l mmh prs imp decls xn xas mexp cs) =
         liftM4 (flip (XmlHybrid l mmh prs imp) xn) (appFixDecls mmn fixs decls)
                 (fixe xas) (fixe mexp) (fixe cs)
       where mmn = getMmn mmh
             getMmn (Just (ModuleHead _ n _ _)) = Just n
             getMmn _ = Nothing
+            fixe :: (Traversable t, AppFixity ast, MonadFail m) => t (ast SrcSpanInfo) ->
+                    m (t (ast SrcSpanInfo))
             fixe xs = let extraFixs = getFixities mmn decls
                        in mapM (applyFixities (fixs++extraFixs)) xs
 
@@ -229,12 +233,16 @@ instance AppFixity Decl where
         SpliceDecl l spl        -> liftM (SpliceDecl l) $ fix spl
         FunBind l matches       -> liftM (FunBind l) $ mapM fix matches
         PatBind l p rhs bs      ->
-         let extraFix x = applyFixities (fixs ++ maybe [] getBindFixities bs) x
+         let extraFix :: (AppFixity ast, MonadFail m) => ast SrcSpanInfo ->
+                         m (ast SrcSpanInfo)
+             extraFix x = applyFixities (fixs ++ maybe [] getBindFixities bs) x
           in liftM3 (PatBind l) (extraFix p) (extraFix rhs) (mapM extraFix bs)
         AnnPragma l ann'         -> liftM (AnnPragma l) $ fix ann'
         PatSyn l p1 p2 dir -> liftM (PatSyn l p1 p2) (fix dir)
         _                       -> return decl
-      where fix x = applyFixities fixs x
+      where fix :: (AppFixity ast, MonadFail m) => ast SrcSpanInfo ->
+                   m (ast SrcSpanInfo)
+            fix x = applyFixities fixs x
 
 instance AppFixity PatternSynDirection where
   applyFixities fixs dir = case dir of
@@ -292,18 +300,24 @@ instance AppFixity Match where
     applyFixities fixs match = case match of
         Match l n ps rhs bs -> liftM3 (Match l n) (mapM (fix bs) ps) (fix bs rhs) (mapM (fix bs) bs)
         InfixMatch l a n ps rhs bs -> liftM4 (flip (InfixMatch l) n) (fix bs a) (mapM (fix bs) ps) (fix bs rhs) (mapM (fix bs) bs)
-      where fix bs x = applyFixities fixs' x
+      where fix :: (AppFixity ast, MonadFail m) => Maybe (Binds l) ->
+                   ast SrcSpanInfo -> m (ast SrcSpanInfo)
+            fix bs x = applyFixities fixs' x
              where fixs' = fixs ++ maybe [] getBindFixities bs
 
 instance AppFixity Rhs where
     applyFixities fixs rhs = case rhs of
         UnGuardedRhs l e      -> liftM (UnGuardedRhs l) $ fix e
         GuardedRhss l grhss   -> liftM (GuardedRhss l) $ mapM fix grhss
-      where fix x = applyFixities fixs x
+      where fix :: (AppFixity ast, MonadFail m) => ast SrcSpanInfo ->
+                   m (ast SrcSpanInfo)
+            fix x = applyFixities fixs x
 
 instance AppFixity GuardedRhs where
     applyFixities fixs (GuardedRhs l stmts e) = liftM2 (GuardedRhs l) (mapM fix stmts) $ fix e
-      where fix x = applyFixities fixs x
+      where fix :: (AppFixity ast, MonadFail m) => ast SrcSpanInfo ->
+                   m (ast SrcSpanInfo)
+            fix x = applyFixities fixs x
 
 instance AppFixity PatField where
     applyFixities fixs (PFieldPat l n p) = liftM (PFieldPat l n) $ applyFixities fixs p
@@ -319,7 +333,9 @@ instance AppFixity RPat where
         RPAs l n rp           -> liftM (RPAs l n) $ fix rp
         RPParen l rp          -> liftM (RPParen l) $ fix rp
         RPPat l p             -> liftM (RPPat l) $ fix p
-      where fix x = applyFixities fixs x
+      where fix :: (AppFixity ast, MonadFail m) => ast SrcSpanInfo ->
+                   m (ast SrcSpanInfo)
+            fix x = applyFixities fixs x
 
 instance AppFixity PXAttr where
     applyFixities fixs (PXAttr l n p) = liftM (PXAttr l n) $ applyFixities fixs p
@@ -330,7 +346,9 @@ instance AppFixity Stmt where
         Qualifier l e         -> liftM (Qualifier l) $ fix e
         LetStmt l bs          -> liftM (LetStmt l) $ fix bs    -- special behavior
         RecStmt l stmts       -> liftM (RecStmt l) $ mapM fix stmts
-      where fix x = applyFixities fixs x
+      where fix :: (AppFixity ast, MonadFail m) => ast SrcSpanInfo ->
+                   m (ast SrcSpanInfo)
+            fix x = applyFixities fixs x
 
 instance AppFixity Binds where
     applyFixities fixs bs = case bs of
@@ -348,7 +366,9 @@ instance AppFixity FieldUpdate where
 
 instance AppFixity Alt where
     applyFixities fixs (Alt l p galts bs) = liftM3 (Alt l) (fix p) (fix galts) (mapM fix bs)
-      where fix x = applyFixities fixs x
+      where fix :: (AppFixity ast, MonadFail m) => ast SrcSpanInfo ->
+                   m (ast SrcSpanInfo)
+            fix x = applyFixities fixs x
 
 instance AppFixity QualStmt where
     applyFixities fixs qstmt = case qstmt of
@@ -358,7 +378,9 @@ instance AppFixity QualStmt where
         GroupBy      l e      -> liftM (GroupBy l) (fix e)
         GroupUsing   l e      -> liftM (GroupUsing l) (fix e)
         GroupByUsing l e1 e2  -> liftM2 (GroupByUsing l) (fix e1) (fix e2)
-      where fix x = applyFixities fixs x
+      where fix :: (AppFixity ast, MonadFail m) => ast SrcSpanInfo ->
+                   m (ast SrcSpanInfo)
+            fix x = applyFixities fixs x
 
 instance AppFixity Bracket where
     applyFixities fixs br = case br of
@@ -366,7 +388,9 @@ instance AppFixity Bracket where
         PatBracket l p    -> liftM (PatBracket l) $ fix p
         DeclBracket l ds  -> liftM (DeclBracket l) $ mapM fix ds
         _                 -> return br
-      where fix x = applyFixities fixs x
+      where fix :: (AppFixity ast, MonadFail m) => ast SrcSpanInfo ->
+                   m (ast SrcSpanInfo)
+            fix x = applyFixities fixs x
 
 instance AppFixity Splice where
     applyFixities fixs (ParenSplice l e) = liftM (ParenSplice l) $ applyFixities fixs e
@@ -387,7 +411,9 @@ leafFix fixs e' = case e' of
     NegApp l e                -> liftM (NegApp l) $ fix e
     Lambda l pats e           -> liftM2 (Lambda l) (mapM fix pats) $ fix e
     Let l bs e                ->
-        let extraFix x = applyFixities (fixs ++ getBindFixities bs) x
+        let extraFix :: (AppFixity ast, MonadFail m) => ast SrcSpanInfo ->
+                        m (ast SrcSpanInfo)
+            extraFix x = applyFixities (fixs ++ getBindFixities bs) x
          in liftM2 (Let l) (extraFix bs) $ extraFix e
     If l e a b                -> liftM3 (If l) (fix e) (fix a) (fix b)
     MultiIf l alts            -> liftM (MultiIf l) (mapM fix alts)
@@ -426,6 +452,8 @@ leafFix fixs e' = case e' of
 
     _                         -> return e'
   where
+    fix :: (AppFixity ast, MonadFail m) => ast SrcSpanInfo ->
+           m (ast SrcSpanInfo)
     fix x = applyFixities fixs x
 
 leafFixP :: Fail.MonadFail m => [Fixity] -> Pat SrcSpanInfo -> m (Pat SrcSpanInfo)
@@ -447,4 +475,6 @@ leafFixP fixs p' = case p' of
         PXRPats l rps           -> liftM (PXRPats l) $ mapM fix rps
         PBangPat l p            -> liftM (PBangPat l) $ fix p
         _                       -> return p'
-      where fix x = applyFixities fixs x
+      where fix :: (AppFixity ast, MonadFail m) => ast SrcSpanInfo ->
+                   m (ast SrcSpanInfo)
+            fix x = applyFixities fixs x

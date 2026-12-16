@@ -1,6 +1,5 @@
 {-# OPTIONS_GHC -fspecialize-aggressively -fexpose-all-unfoldings #-}
-{-# LANGUAGE UndecidableInstances,
-             MonoLocalBinds #-}
+{-# LANGUAGE UndecidableInstances #-}
 module T23024a where
 
 import Prelude (fromInteger)

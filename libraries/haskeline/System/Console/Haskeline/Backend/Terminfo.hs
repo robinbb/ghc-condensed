@@ -133,6 +133,7 @@ evalDraw :: forall m . (MonadReader Layout m, CommandMonad m) => Terminal -> Act
 evalDraw term actions = EvalTerm eval liftE
   where
     liftE = Draw . lift . lift . lift . lift
+    eval :: Draw m a -> PosixT m a
     eval = evalStateT' initTermPos
                             . evalStateT' initTermRows
                             . runReaderT' term

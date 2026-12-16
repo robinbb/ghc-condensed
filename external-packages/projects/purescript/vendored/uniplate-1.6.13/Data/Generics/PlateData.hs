@@ -75,11 +75,11 @@ collect_generate_self oracle x = res
                        Miss -> (Zero, \_ -> x)
 
 
-collect_generate :: (Data on, Data with, Typeable on, Typeable with) =>
+collect_generate :: forall on with. (Data on, Data with, Typeable on, Typeable with) =>
                     (forall a . Typeable a => a -> Answer with) -> on -> CC with on
 collect_generate oracle item = fromC $ gfoldl combine create item
     where
-        -- forall a b . Data a => C with (a -> b) -> a -> C with b
+        combine :: forall a b . Data a => C with (a -> b) -> a -> C with b
         combine (C (c,g)) x = case collect_generate_self oracle x of
                                   (c2, g2) -> C (Two c c2, \case (Two c' c2') -> g c' (g2 c2')
                                                                  _ -> error "combine: unexpected value")

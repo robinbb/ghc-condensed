@@ -60,8 +60,10 @@ chainGen addr r u rc gc rs = do
         c <- parsedRemoteConfig remote rc
         connpool <- mkConnectionPool
         cst <- remoteCost gc c veryExpensiveRemoteCost
-        let protorunner = runProto u addr connpool
-        let withconn = withConnection u addr connpool
+        let protorunner :: P2P.Proto a -> Annex (Maybe a)
+            protorunner = runProto u addr connpool
+        let withconn :: (Connection -> Annex (Connection, a)) -> Annex a
+            withconn = withConnection u addr connpool
         let this = Remote 
                 { uuid = u
                 , cost = cst

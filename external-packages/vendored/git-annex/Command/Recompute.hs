@@ -10,6 +10,7 @@
 module Command.Recompute where
 
 import Data.String (fromString)
+import Data.String (String)
 
 import Data.Either (Either(Left))
 import Data.Bool (Bool(False, True), otherwise, (&&))
@@ -154,7 +155,9 @@ perform o r file origkey origstate = do
                         result tmpdir ts
 
         checkbehaviorchange program state = do
-                let check s w a b = forM_ (M.keys (w a)) $ \f ->
+                let check :: String -> (t -> M.Map OsPath a) -> t -> t ->
+                             Annex ()
+                    check s w a b = forM_ (M.keys (w a)) $ \f ->
                         unless (M.member f (w b)) $
                                 Remote.Compute.computationBehaviorChangeError program s f
                 

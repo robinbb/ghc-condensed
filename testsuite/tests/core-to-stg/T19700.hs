@@ -54,13 +54,14 @@ length :: Array a -> Int
 length ary = I# (sizeofSmallArray# (unArray ary))
 {-# INLINE length #-}
 
-map' :: (a -> b) -> Array a -> Array b
+map' :: forall a b. (a -> b) -> Array a -> Array b
 map' f = \ ary ->
     let !n = length ary
     in run $ do
         mary <- new_ n
         go ary mary 0 n
   where
+    go :: Array a -> MArray s b -> Int -> Int -> ST s (MArray s b)
     go ary mary i n
         | i >= n    = return mary
         | otherwise = do

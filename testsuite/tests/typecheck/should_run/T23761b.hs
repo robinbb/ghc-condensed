@@ -1,6 +1,5 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
 {-# LANGUAGE ImplicitParams #-}
-{-# LANGUAGE MonoLocalBinds #-}
 {-# LANGUAGE UndecidableSuperClasses #-}
 
 module Main where

@@ -511,7 +511,7 @@ rnBind _ bind@(PatBind { pat_lhs = pat
               fvs'    = filterNameSet (nameIsLocalOrFrom mod) all_fvs
                 -- Keep locally-defined Names
                 -- As well as dependency analysis, we need these for the
-                -- MonoLocalBinds test in GHC.Tc.Gen.Bind.decideGeneralisationPlan
+                -- closed-binding test in GHC.Tc.Gen.Bind.decideGeneralisationPlan
               bndrs = collectPatBinders CollNoDictBinders pat
               bind' = bind { pat_rhs  = grhss'
                            , pat_ext = fvs' }
@@ -541,7 +541,7 @@ rnBind sig_fn bind@(FunBind { fun_id = name
         ; let fvs' = filterNameSet (nameIsLocalOrFrom mod) rhs_fvs
                 -- Keep locally-defined Names
                 -- As well as dependency analysis, we need these for the
-                -- MonoLocalBinds test in GHC.Tc.Gen.Bind.decideGeneralisationPlan
+                -- closed-binding test in GHC.Tc.Gen.Bind.decideGeneralisationPlan
 
         ; fvs' `seq` -- See Note [Free-variable space leak]
           return (bind { fun_matches = matches'
@@ -829,7 +829,7 @@ rnPatSynBind sig_fn bind@(PSB { psb_id = L l name
               fvs' = filterNameSet (nameIsLocalOrFrom mod) fvs
                 -- Keep locally-defined Names
                 -- As well as dependency analysis, we need these for the
-                -- MonoLocalBinds test in GHC.Tc.Gen.Bind.decideGeneralisationPlan
+                -- closed-binding test in GHC.Tc.Gen.Bind.decideGeneralisationPlan
 
               bind' = bind{ psb_args = details'
                           , psb_def = pat'

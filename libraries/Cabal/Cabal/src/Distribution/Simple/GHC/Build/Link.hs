@@ -587,7 +587,8 @@ linkFLib flib bi lbi linkerOpts (way, buildOpts) targetDir runGhcProg = do
   let buildName = flibBuildName lbi flib
   let outFile = targetDir </> makeRelativePathEx buildName
   runGhcProg linkOpts{ghcOptOutputFile = toFlag outFile}
-  let i = interpretSymbolicPathLBI lbi
+  let i :: SymbolicPathX allowAbsolute Pkg to -> FilePath
+      i = interpretSymbolicPathLBI lbi
   renameFile (i outFile) (i targetDir </> flibTargetName lbi flib)
 
 -- | Calculate the RPATHs for the component we are building.

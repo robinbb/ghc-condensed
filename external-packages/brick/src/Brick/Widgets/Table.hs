@@ -297,22 +297,30 @@ addBorders r = do
         vBorderHeight = contentHeight + if drawRowBorders cfg
                                         then max (length rowHeights - 1) 0
                                         else 0
+        horizBorder :: Widget n
         horizBorder = hLimit hBorderLength hBorder
+        vertBorder :: Widget n
         vertBorder = vLimit vBorderHeight vBorder
 
+        leftBorder :: Widget n
         leftBorder =
             vBox [topLeftCorner, vertBorder, bottomLeftCorner]
+        rightBorder :: Widget n
         rightBorder =
             vBox [topRightCorner, vertBorder, bottomRightCorner]
 
+        maybeWrap :: (BorderConfiguration -> Bool) -> (a -> a) -> a -> a
         maybeWrap check f =
             if check cfg then f else id
+        addSurroundingBorder :: Widget n -> Widget n
         addSurroundingBorder b =
             leftBorder <+> (horizBorder <=> b <=> horizBorder) <+> rightBorder
+        addRowBorders :: [Widget n] -> [Widget n]
         addRowBorders =
             intersperse horizBorder
 
         rowsWithColumnBorders = (\(h, row) -> hBox $ maybeColumnBorders h row) <$> zip rowHeights rows
+        maybeColumnBorders :: Int -> [Widget n] -> [Widget n]
         maybeColumnBorders height = maybeIntersperse cfg drawColumnBorders (vLimit height vBorder)
         body = vBox $
                maybeWrap drawRowBorders addRowBorders rowsWithColumnBorders

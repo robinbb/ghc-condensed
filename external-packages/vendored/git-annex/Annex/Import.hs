@@ -706,6 +706,7 @@ importKeys remote importtreeconfig importcontent thirdpartypopulated importablec
         -- a little bit of disk space. Individual file downloads
         -- while downloading take too long for this optimisation
         -- to be safe to do.
+        prepclock :: Annex a -> Annex a
         prepclock a
                 | importcontent = a
                 | otherwise = reuseVectorClockWhile a

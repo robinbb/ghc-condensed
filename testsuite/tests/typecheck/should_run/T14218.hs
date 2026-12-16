@@ -1,7 +1,6 @@
 {-# LANGUAGE ConstraintKinds #-}       -- For 'C'
  -- For nullary 'Trivial' class
 {-# LANGUAGE ImplicitParams #-}
-{-# OPTIONS_GHC -Wno-simplifiable-class-constraints #-}
 module Main where
 
 import Control.Monad ((>>))

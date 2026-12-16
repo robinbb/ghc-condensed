@@ -24,7 +24,6 @@ import {-# SOURCE #-} GHC.Tc.TyCl.PatSyn ( tcPatSynDecl, tcPatSynBuilderBind )
 
 import GHC.Types.Tickish (CoreTickish, GenTickish (..))
 import GHC.Types.CostCentre (mkUserCC, mkDeclCCFlavour)
-import GHC.Driver.DynFlags
 import GHC.Driver.Env( HscEnv(..), hsc_HUE, mainModIs, getMainOcc )
 import GHC.Data.FastString
 import GHC.Hs
@@ -80,7 +79,6 @@ import GHC.Utils.Outputable as Outputable
 import GHC.Utils.Panic
 import GHC.Builtin.KnownKeys( ipClassKey, ioTyConKey )
 import GHC.Types.Unique.Set
-import qualified GHC.LanguageExtensions as LangExt
 
 import GHC.Data.Bag
 import GHC.Data.Graph.Directed
@@ -475,8 +473,7 @@ tcPolyBinds top_lvl sig_fn prag_fn rec_group rec_tc closed bind_list
 
     { traceTc "------------------------------------------------" Outputable.empty
     ; traceTc "Bindings for {" (ppr binder_names)
-    ; dflags   <- getDynFlags
-    ; let plan = decideGeneralisationPlan dflags top_lvl closed sig_fn bind_list
+    ; let plan = decideGeneralisationPlan top_lvl closed sig_fn bind_list
     ; traceTc "Generalisation plan" (ppr plan)
     ; result@(_, scaled_poly_ids) <- case plan of
          NoGen              -> tcPolyNoGen rec_tc prag_fn sig_fn bind_list
@@ -692,10 +689,10 @@ To address this we to do a few things
   non-variable PatBind, then the multiplicity of the binding is inferred to be
   Many. We do this by calling manyIfPats in tcPolyInfer. This is a little
   infelicitous: sometimes the typechecker infers an AbsBind where it didn't need
-  to. This may cause some programs to be spuriously rejected, when
-  NoMonoLocalBinds is on.
-- (NVP3) LinearLet implies MonoLocalBinds to avoid the AbsBind case altogether.
-- (NVP4) Wrinkle: even when other conditions (including MonoLocalBinds), GHC
+  to.
+- (NVP3) A local binding is never generalised unless it is closed (the former
+  MonoLocalBinds, hard-coded on), which avoids the AbsBind case for most lets.
+- (NVP4) Wrinkle: even so GHC
   will generalise some binders, namely so-called closed binding groups. We need
   to make sure that the test for (NVP1) has priority over the test for closed
   binders.
@@ -1098,7 +1095,7 @@ warnMissingSignatures id
 If /any/ of the signatures in the group is a partial type signature
    f :: _ -> Int
 then we *always* use the InferGen plan, and hence tcPolyInfer.
-We do this even for a local binding with -XMonoLocalBinds, when
+We do this even for a local binding, for which
 we normally use NoGen.
 
 Reasons:
@@ -1747,11 +1744,11 @@ instance Outputable GeneralisationPlan where
   ppr (CheckGen _ s) = text "CheckGen" <+> ppr s
 
 decideGeneralisationPlan
-   :: DynFlags -> TopLevelFlag
+   :: TopLevelFlag
    -> ClosedTypeId   -- True <=> all the free vars have closed types
    -> TcSigFun
    -> [LHsBind GhcRn] -> GeneralisationPlan
-decideGeneralisationPlan dflags top_lvl closed_type sig_fn lbinds
+decideGeneralisationPlan top_lvl closed_type sig_fn lbinds
   | Just (bind, sig) <- one_funbind_with_sig = CheckGen bind sig
   | generalise_binds                         = InferGen
   | otherwise                                = NoGen
@@ -1771,13 +1768,16 @@ decideGeneralisationPlan dflags top_lvl closed_type sig_fn lbinds
 
       | closed_type = True
         -- The `closed_type` means that all of the group's
-        -- free vars have ClosedTypeId=True; so we can ignore
-        -- -XMonoLocalBinds, and generalise anyway.
+        -- free vars have ClosedTypeId=True; so we can
+        -- generalise a local binding anyway.
 
       | has_partial_sigs = True
         -- See Note [Partial type signatures and generalisation]
 
-      | otherwise = not (xopt LangExt.MonoLocalBinds dflags)
+      | otherwise = False
+        -- A local binding is not generalised (the former
+        -- MonoLocalBinds, hard-coded on): see the user's guide,
+        -- section "Let-generalisation".
 
     -- With OutsideIn, all nested bindings are monomorphic
     -- except a single function binding with a complete signature
@@ -1847,6 +1847,6 @@ that is not ClosedTypeId. So we'd be tempted to use NoGen. But that leads to
 which is plain stupid.
 
 NoGen is good when we have call sites, but not at top level, where the
-function may be exported.  And it's easier to grok "MonoLocalBinds" as
+function may be exported.  And it's easier to grok the rule as
 applying to, well, local bindings.
 -}

@@ -42,8 +42,8 @@ monthAndDayToDayOfYear :: Bool -> MonthOfYear -> DayOfMonth -> DayOfYear
 monthAndDayToDayOfYear isLeap month day = (div (367 * month'' - 362) 12) + k + day'
   where
     month' = clip 1 12 month
-    day' = fromIntegral (clip 1 (monthLength' isLeap month') day)
-    month'' = fromIntegral month'
+    day' = clip 1 (monthLength' isLeap month') day
+    month'' = month'
     k =
         if month' <= 2
             then 0

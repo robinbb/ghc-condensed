@@ -19,7 +19,8 @@ import Data.Bool (Bool(False, True), otherwise)
 import Data.Function (($), (.))
 import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord((<)))
-import Prelude (Num((+)))
+import Prelude (Integer, Num((+)))
+import Types.StallDetection (StallDetection)
 
 import Annex.Common
 import Annex.Content
@@ -189,6 +190,12 @@ runLocal runst remotelist runner a = case a of
         GetLocalCurrentTime next ->
                 runner . next =<< liftIO getPOSIXTime
   where
+        transfer
+                :: (UUID -> Key -> AssociatedFile -> Maybe StallDetection
+                    -> (Integer -> TransferInfo -> TransferInfo -> Annex Bool)
+                    -> (MeterUpdate -> Annex v) -> NotifyWitness -> Annex v)
+                -> Key -> AssociatedFile -> Maybe StallDetection
+                -> (MeterUpdate -> Annex v) -> Annex v
         transfer mk k af sd ta = case runst of
                 -- Update transfer logs when serving.
                 -- Using noRetry because we're the sender.

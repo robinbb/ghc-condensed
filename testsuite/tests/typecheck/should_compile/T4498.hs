@@ -1,4 +1,4 @@
-{-# LANGUAGE BangPatterns, NoMonoLocalBinds #-}
+{-# LANGUAGE BangPatterns #-}
 
 module T4498 where
 

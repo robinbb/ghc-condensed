@@ -63,7 +63,7 @@ packStatus status = unsafeCreate 3 $ \p -> do
   where
     toW8 :: Int -> Word8
     toW8 n = _0 + fromIntegral n
-    !s = fromIntegral $ H.statusCode status
+    !s = H.statusCode status
     (!q0, !r0) = s `divMod` 10
     (!q1, !r1) = q0 `divMod` 10
     !r2 = q1 `mod` 10

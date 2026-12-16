@@ -80,7 +80,10 @@ performProxy clientuuid servermode r = do
                 let closer = do
                         closeRemoteSide remoteside
                         p2pDone
-                let errhandler = p2pErrHandler (closeRemoteSide remoteside)
+                let errhandler :: (a -> CommandPerform) ->
+                                  Annex (Either ProtoFailure a) ->
+                                  CommandPerform
+                    errhandler = p2pErrHandler (closeRemoteSide remoteside)
                 proxystate <- liftIO mkProxyState
                 let proxyparams = ProxyParams
                         { proxyMethods = mkProxyMethods

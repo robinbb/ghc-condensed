@@ -2,8 +2,7 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 {-# LANGUAGE 
         GADTs,
-        TypeOperators,
-        NoMonoLocalBinds
+        TypeOperators
  #-}
 {-# OPTIONS_GHC -O2 -w #-}
 {-

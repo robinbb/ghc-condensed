@@ -80,7 +80,8 @@ dispatch' subcommandname args fuzzy cmds allargs allcmds fields getgitrepo progn
                         performCommandAction True cmd seek $
                                 quiesce $ cmdnocommit cmd
         go (Left norepo) = do
-                let ingitrepo = \a -> a =<< Git.Config.global
+                let ingitrepo :: (Maybe Git.Repo -> IO b) -> IO b
+                    ingitrepo = \a -> a =<< Git.Config.global
                 -- Parse command line with full cmdparser first,
                 -- so that help can be displayed for bad parses
                 -- even when not run in a repo.
@@ -95,6 +96,9 @@ dispatch' subcommandname args fuzzy cmds allargs allcmds fields getgitrepo progn
                                         O.handleParseResult
                                 a
 
+        parsewith :: Monad f => Bool -> (Command -> Parser v) ->
+                     ((Maybe Git.Repo -> IO ()) -> f ()) ->
+                     (ParserResult (Command, v, AnnexSetter) -> f b) -> f b
         parsewith secondrun getparser ingitrepo handleresult =
                 case parseCmd progname progdesc allargs allcmds getparser of
                         O.Failure _ -> do

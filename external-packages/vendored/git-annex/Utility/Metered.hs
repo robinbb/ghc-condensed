@@ -544,7 +544,7 @@ bandwidthMeter mtotalsize (MeterState (BytesProcessed old) before) (MeterState (
                 Nothing -> amount
         rate = roughSize' committeeUnits True 0 bytespersecond ++ "/s"
         bytespersecond
-                | duration == 0 = fromIntegral transferred
+                | duration == 0 = transferred
                 | otherwise = floor $ fromIntegral transferred / duration
         transferred = max 0 (new - old)
         duration = max 0 (now - before)

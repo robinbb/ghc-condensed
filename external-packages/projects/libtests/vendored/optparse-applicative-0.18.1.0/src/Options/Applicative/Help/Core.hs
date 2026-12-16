@@ -92,6 +92,7 @@ optDesc pprefs style _reachability opt =
 cmdDesc :: ParserPrefs -> Parser a -> [(Maybe String, Chunk Doc)]
 cmdDesc pprefs = mapParser desc
   where
+    desc :: p -> Option a -> (Maybe String, Chunk Doc)
     desc _ opt =
       case optMain opt of
         CmdReader gn cmds ->
@@ -195,6 +196,8 @@ globalDesc = optionsDesc True
 optionsDesc :: Bool -> ParserPrefs -> Parser a -> Chunk Doc
 optionsDesc global pprefs = tabulate (prefTabulateFill pprefs) . catMaybes . mapParser doc
   where
+    doc :: (Monad m, Alternative m) => ArgumentReachability -> Option a ->
+           m (Doc, Doc)
     doc info opt = do
       guard . not . isEmpty $ n
       guard . not . isEmpty $ h

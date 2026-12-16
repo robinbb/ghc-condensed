@@ -20,12 +20,15 @@ import Foreign.C
 
 import System.CPUTime
 import Numeric
+import Data.Char (Char)
 
 memBench :: Int -> IO ()
 memBench mb = do
   let bytes = mb * 2^20
   allocaBytes bytes $ \ptr -> do
-    let bench label test = do
+    let bench :: Num t => [Char] ->
+                 (Ptr b -> t -> IO a) -> IO ()
+        bench label test = do
           seconds <- time $ test (castPtr ptr) (fromIntegral bytes)
           let throughput = fromIntegral mb / seconds
           putStrLn $ show mb ++ "MB of " ++ label

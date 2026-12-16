@@ -144,6 +144,7 @@ prop_truncated format =
   -- as truncated.
   where
     comp   = compress format defaultCompressParams
+    decomp :: DecompressStream (ST s)
     decomp = decompressST format defaultDecompressParams
     truncated :: (forall s. DecompressStream (ST s)) -> BL.ByteString -> Bool
     truncated = foldDecompressStreamWithInput (\_ r -> r) (\_ -> False)

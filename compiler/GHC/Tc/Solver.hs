@@ -1258,7 +1258,7 @@ cases apply and simplify only then, but collecting this information is bothersom
 and simplifying redundantly causes no real harm. Note that this code path
 happens only for definitions
   * without a type signature
-  * when -XMonoLocalBinds does not apply
+  * that are top-level or closed (a local binding is generalised only then)
   * with unsolved constraints
 and so the performance cost will be small.
 
@@ -1726,7 +1726,8 @@ For /nested/ bindings, a monomorphic type like `f :: alpha[0] -> Int` is fine,
 because we can see all the call sites of `f`, and they will probably fix
 `alpha`.  In contrast, we can't see all of (or perhaps any of) the calls of
 top-level (exported) functions, reducing the worries about "spooky action at a
-distance".  This also moves in the direction of `MonoLocalBinds`, which we like.
+distance".  This is also the reason local bindings are not generalised (the
+former MonoLocalBinds, hard-coded on).
 
 Note [Do not quantify over constraints that determine a variable]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

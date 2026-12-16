@@ -1,4 +1,3 @@
-{-# LANGUAGE MonoLocalBinds #-}
 module T7268 where
 
 import Data.Bool (Bool)

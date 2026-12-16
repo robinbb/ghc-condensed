@@ -1,5 +1,4 @@
 {-# LANGUAGE LinearTypes #-}
-{-# LANGUAGE NoMonoLocalBinds #-}
 
 module LinearLet where
 
@@ -10,9 +9,9 @@ import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))
 import Data.Int (Int)
 
--- Tests behaviour of linear lets in presence of -XNoMonoLocalBinds. These are a
--- little bit of a corner case, as it's recommended to use -XMonoLocalBinds with
--- -XLinearTypes (indeed LinearTypes implies MonoLocalBinds).
+-- Tests behaviour of linear lets that are generalised: a local binding is
+-- generalised only when its free variables are closed, as the where-bound `f`
+-- of `g` below is.
 
 -- Because the multiplicity annotation on the let, `y` is given a monomorphic
 -- type. Otherwise it would run afoul of Note [Non-variable pattern bindings aren't linear] in GHC.Tc.Gen.Bind

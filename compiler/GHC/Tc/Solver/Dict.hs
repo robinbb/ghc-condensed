@@ -1066,15 +1066,17 @@ Other notes:
        g :: forall a. Q [a] => [a] -> Int
        g x = let v = wob x
              in v
-  and suppose we have -XNoMonoLocalBinds, so that we attempt to find the most
+  and suppose we attempted, as GHC did under NoMonoLocalBinds, to find the most
   general type for 'v'.  When generalising v's type we'll simplify its
   Q [alpha] constraint, but we don't have Q [a] in the 'givens', so we
   will use the instance declaration after all. #11948 was a case
-  in point.
+  in point. This compiler never generalises 'v': a local binding is
+  generalised only when its free variables have closed types (the former
+  MonoLocalBinds, hard-coded on), and 'v' mentions the lambda-bound 'x'.
+  GHC's warning about simplifiable class givens in a signature
+  (-Wsimplifiable-class-constraints) went with that choice.
 
-All of this is disgustingly delicate, so to discourage people from writing
-simplifiable class givens, we warn about signatures that contain them;
-see GHC.Tc.Validity Note [Simplifiable given constraints].
+All of this is disgustingly delicate.
 
 
 Note [Local instances and incoherence]

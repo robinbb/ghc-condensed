@@ -139,7 +139,8 @@ build needDeps phonys rules pools out build@Build{..} = do
                 description <- liftIO $ fmap BS.unpack $ askVar env $ BS.pack "description"
                 pool <- liftIO $ askVar env $ BS.pack "pool"
 
-                let withPool act = case Map.lookup pool pools of
+                let withPool :: Action a -> Action a
+                    withPool act = case Map.lookup pool pools of
                         _ | BS.null pool -> act
                         Nothing -> liftIO $ errorIO $ "Ninja pool named " ++ BS.unpack pool ++ " not found, required to build " ++ BS.unpack (BS.unwords out)
                         Just r -> withResource r 1 act

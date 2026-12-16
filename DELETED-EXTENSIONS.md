@@ -1,6 +1,6 @@
 # Deleted language extensions
 
-**57 language extensions deleted.**
+**58 language extensions deleted.**
 
 This fork deletes language extensions rather than deprecating them: the flag
 disappears from the compiler, its behaviour is hard-coded, and the tests,
@@ -353,6 +353,18 @@ The entries below are alphabetical. For each extension it gives:
 - Notes: List, tuple and sum syntax in a type always denotes the type
   constructors and a tick the data constructors; the prefix names `List`,
   `Tuple2`, `Sum2#` of proposal 475 stay. No corpus package used the flag.
+
+`MonoLocalBinds`
+
+- Category: Types.
+- Hard-coded: On.
+- Editions: GHC2024.
+- Lines: +476 −738, net −262.
+- Stability: Uncategorized; the user's guide lists it as included in
+  GHC2024.
+- Notes: A local binding without a signature is generalised only when every
+  free variable it mentions is closed; top-level bindings always are.
+  GHC2024's choice, and what GADTs, TypeFamilies and LinearTypes implied.
 
 `MonomorphismRestriction`
 

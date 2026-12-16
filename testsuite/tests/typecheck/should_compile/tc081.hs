@@ -11,6 +11,7 @@ import Prelude (Num((+)))
 
 f x = (x+1, x<3, g True, g 'c')
         where
+        g :: a -> [a]
         g y = if x>2 then [] else [y]
 {-
 Here the type-check of g will yield an LIE with an Ord dict

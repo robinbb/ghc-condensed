@@ -40,7 +40,7 @@ data Mac = HmacSha1 | HmacSha224 | HmacSha256 | HmacSha384 | HmacSha512
         deriving (Eq)
 
 calcMac
-        :: (HashDigest -> t) -- ^ applied to MAC'ed message
+        :: forall t. (HashDigest -> t) -- ^ applied to MAC'ed message
         -> Mac               -- ^ MAC
         -> S.ByteString      -- ^ secret key
         -> S.ByteString      -- ^ message
@@ -60,6 +60,7 @@ calcMac f mac = case mac of
                 auth <- macFinal maccer
                 return (f (HashDigest auth))
 #else
+        use :: HashAlgorithm a => a -> S.ByteString -> S.ByteString -> t
         use alg k m = f (hashDigest (hmacGetDigest (hmacWitnessAlg alg k m)))
 
         hmacWitnessAlg :: HashAlgorithm a => a -> S.ByteString -> S.ByteString -> HMAC a
