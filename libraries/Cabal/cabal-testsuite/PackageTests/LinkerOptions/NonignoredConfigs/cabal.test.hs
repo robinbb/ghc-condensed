@@ -36,9 +36,6 @@ import Data.List (isPrefixOf, tails)
 
 data Linking = Static | Dynamic deriving (Eq, Ord, Show)
 
-links :: [Linking]
-links = [Static, Dynamic]
-
 linkConfigFlags :: Linking -> [String]
 linkConfigFlags Static  =
     [
@@ -80,8 +77,8 @@ main = cabalTest $ do
             acc x
             return $ \future -> acc future >> do
                 let
-                    ((thisIdx,   thisLinking),   thisHashedIpid)   = x
-                    ((futureIdx, futureLinking), futureHashedIpid) = future
+                    ((_thisIdx,   thisLinking),   thisHashedIpid)   = x
+                    ((_futureIdx, futureLinking), futureHashedIpid) = future
                 when ((thisHashedIpid == futureHashedIpid) /= (thisLinking == futureLinking)) $ do
                     assertFailure . unlines $
                         if thisLinking /= futureLinking

@@ -1,4 +1,6 @@
 module Generated (foo) where
 
+import Prelude (String)
+
 foo :: String
 foo = "Real module, ship to production"

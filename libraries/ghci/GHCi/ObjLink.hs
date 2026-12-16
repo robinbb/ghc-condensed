@@ -252,11 +252,15 @@ resolveObjs = do
    r <- c_resolveObjs
    return (r /= 0)
 
+-- | Load the libraries in list order, dependencies first, as the caller
+-- passes them: the dynamic linker resolves a library's DT_NEEDED entries
+-- against the libraries already loaded, and an inplace unit's library has
+-- no runpath to its dependencies' directories (Cabal's test T5634).
 loadDLLs :: [String] -> IO (Either String [Ptr LoadedDLL])
-loadDLLs = foldrM load_one $ Right []
+loadDLLs = fmap (fmap reverse) . foldlM load_one (Right [])
   where
-    load_one _ err@(Left _) = pure err
-    load_one p (Right dlls) = do
+    load_one err@(Left _) _ = pure err
+    load_one (Right dlls) p = do
       r <- loadDLL p
       pure $ case r of
         Left err -> Left err

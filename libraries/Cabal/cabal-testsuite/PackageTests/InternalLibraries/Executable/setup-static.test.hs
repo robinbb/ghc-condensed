@@ -2,20 +2,15 @@
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
-import Control.Monad.IO.Class
-import Control.Monad
 import Distribution.System (buildPlatform)
-import Distribution.Package
 import Distribution.Simple.Configure
 import Distribution.Simple.BuildPaths
 import Distribution.Simple.LocalBuildInfo
-import Distribution.Simple.InstallDirs
 import Distribution.Simple.Compiler
 import Distribution.Types.TargetInfo
 import Distribution.Types.LocalBuildInfo
 import Distribution.Types.UnqualComponentName
 #if MIN_VERSION_Cabal(3,11,0)
-import Distribution.Utils.Path (makeSymbolicPath)
 #endif
 
 import System.Directory
@@ -42,7 +37,7 @@ main = setupAndCabalTest $ do
             let pkg_descr = localPkgDescr lbi
                 compiler_id = compilerId (compiler lbi)
                 cname = CLibName $ LSubLibName $ mkUnqualComponentName "foo-internal"
-                [target] = componentNameTargets' pkg_descr lbi cname
+                target = case componentNameTargets' pkg_descr lbi cname of { [t] -> t; _ -> error "expected one target" }
                 uid = componentUnitId (targetCLBI target)
                 InstallDirs{libdir=dir,dynlibdir=dyndir} =
                   absoluteComponentInstallDirs pkg_descr lbi uid NoCopyDest

@@ -1,6 +1,5 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
-import System.Directory
 
 main = cabalTest $ do
     cwd <- fmap testCurrentDir getTestEnv

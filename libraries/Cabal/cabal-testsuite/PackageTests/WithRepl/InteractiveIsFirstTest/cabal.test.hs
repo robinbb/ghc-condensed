@@ -1,9 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
 import Data.String (fromString)
 import Prelude  -- prelude-imports: no dump; list the names by hand
-import Distribution.Simple.Program
-import Distribution.Simple.Program.GHC
-import Distribution.Simple.Utils
 import Test.Cabal.Prelude
 
 -- On windows this test passed but then fails in CI with
@@ -33,7 +30,7 @@ mkTest name act = do
   skipIfCIAndWindows 11026
   cabalTest' name $ recordMode DoNotRecord $ do
     -- Build the executable
-    cabal' "v2-build" ["test-exe"]
+    void $ cabal' "v2-build" ["test-exe"]
     -- Get the path to the built executable
     withPlan $ do
       exePath <- planExePath "cabal-with-repl-exe" "test-exe"

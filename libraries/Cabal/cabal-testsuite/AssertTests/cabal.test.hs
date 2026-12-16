@@ -1,7 +1,6 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 import Data.List (isInfixOf)
-import System.Directory
 import System.Exit
 
 mkResult :: String -> Result

@@ -1,11 +1,8 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 
-import Control.Monad
-import Distribution.Version
 import Distribution.Simple.LocalBuildInfo
 import Distribution.Package
-import Distribution.Types.Dependency
 import Distribution.PackageDescription
 import Language.Haskell.Extension (Language(..))
 import Distribution.Utils.Path
@@ -21,7 +18,7 @@ main = setupTest $ do
         =<< setup' "configure" []
     lbi <- getLocalBuildInfoM
 
-    let Just gotLib = library (localPkgDescr lbi)
+    let gotLib = case library (localPkgDescr lbi) of { Just l -> l; Nothing -> error "no library" }
         bi = libBuildInfo gotLib
     assertEqual "defaultLanguage" (Just Haskell2010) (defaultLanguage bi)
     forM_ (targetBuildDepends bi) $ \(Dependency pn vr _) ->

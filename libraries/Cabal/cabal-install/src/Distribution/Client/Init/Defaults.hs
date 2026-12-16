@@ -170,6 +170,8 @@ myLibHs =
   unlines
     [ "module MyLib (someFunc) where"
     , ""
+    , "import Prelude"
+    , ""
     , "someFunc :: IO ()"
     , "someFunc = putStrLn \"someFunc\""
     ]
@@ -177,6 +179,8 @@ myLibHs =
 myExeHs :: [String]
 myExeHs =
   [ "module Main (main) where"
+  , ""
+  , "import Prelude"
   , ""
   , "main :: IO ()"
   , "main = putStrLn \"Hello, Haskell!\""
@@ -186,6 +190,7 @@ myLibExeHs :: [String]
 myLibExeHs =
   [ "module Main (main) where"
   , ""
+  , "import Prelude"
   , "import qualified MyLib (someFunc)"
   , ""
   , "main :: IO ()"
@@ -199,6 +204,8 @@ myTestHs :: String
 myTestHs =
   unlines
     [ "module Main (main) where"
+    , ""
+    , "import Prelude"
     , ""
     , "main :: IO ()"
     , "main = putStrLn \"Test suite not yet implemented.\""

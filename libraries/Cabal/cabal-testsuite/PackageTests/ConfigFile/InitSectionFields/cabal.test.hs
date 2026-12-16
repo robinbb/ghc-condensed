@@ -11,7 +11,9 @@ main = cabalTest $ do
     confContents <- liftIO $ readFile conf
     let ls = lines confContents
         sections = groupBy ((==) `on` (== "")) ls
-        [initLs] = filter ((== "init") . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) sections
+        initLs = case filter ((== "init") . (maybe (error "head: empty list") NE.head . NE.nonEmpty)) sections of
+          [x] -> x
+          _ -> error "expected one init section"
         init = unlines initLs
     assertInitSectionContainsField init "quiet"
     assertInitSectionContainsField init "no-comments"

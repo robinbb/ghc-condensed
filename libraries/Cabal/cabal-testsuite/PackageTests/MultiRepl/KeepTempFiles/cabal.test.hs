@@ -4,7 +4,7 @@ import Test.Cabal.Prelude
 main = do
   cabalTest' "yes" $ do
     skipUnlessGhcVersion ">= 9.4"
-    cabal' "clean" []
+    void $ cabal' "clean" []
     res <-
       cabalWithStdin
         "v2-repl"
@@ -19,7 +19,7 @@ main = do
 
   cabalTest' "no" $ do
     skipUnlessGhcVersion ">= 9.4"
-    cabal' "clean" []
+    void $ cabal' "clean" []
     res <-
       cabalWithStdin
         "v2-repl"

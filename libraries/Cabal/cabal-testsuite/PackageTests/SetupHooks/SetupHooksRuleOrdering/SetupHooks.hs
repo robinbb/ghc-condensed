@@ -8,14 +8,12 @@ import Data.String (fromString)
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-import Distribution.Simple.LocalBuildInfo (interpretSymbolicPathLBI)
 import Distribution.Simple.SetupHooks
 import Distribution.Simple.Utils ( rewriteFileEx, warn )
 import Distribution.Utils.Path
 
-import Data.Foldable ( for_ )
+import Control.Monad.Fix ( mfix )
 import qualified Data.List.NonEmpty as NE ( NonEmpty(..) )
-import Data.Traversable ( for )
 
 setupHooks :: SetupHooks
 setupHooks =
@@ -34,7 +32,7 @@ setupHooks =
 --
 -- and check that we run them in dependency order, i.e. r2, r1, r3.
 preBuildRules :: PreBuildComponentInputs -> RulesM ()
-preBuildRules (PreBuildComponentInputs { buildingWhat = what, localBuildInfo = lbi, targetInfo = tgt }) = mdo
+preBuildRules (PreBuildComponentInputs { buildingWhat = what, localBuildInfo = lbi, targetInfo = tgt }) = do
   let verbosity = buildingWhatVerbosity what
       clbi = targetCLBI tgt
       autogenDir = autogenComponentModulesDir lbi clbi
@@ -44,7 +42,7 @@ preBuildRules (PreBuildComponentInputs { buildingWhat = what, localBuildInfo = l
           warn verb $ "Running rule: " ++ inMod ++ " --> " ++ outMod
           let loc = getSymbolicPath dir </> outMod <.> "hs"
           rewriteFileEx verb loc $
-            "module " ++ outMod ++ " where { import " ++ inMod ++ " }"
+            "module " ++ outMod ++ " where { import " ++ inMod ++ " () }"
         )
 
       actionArg inMod outMod =
@@ -58,7 +56,9 @@ preBuildRules (PreBuildComponentInputs { buildingWhat = what, localBuildInfo = l
   -- B --> C
   -- A --> B
   -- C --> D
-  r1 <- registerRule "r1" $ mkRule (mkAction (actionArg "B" "C")) (RuleDependency $ RuleOutput r2 0) "C"
-  r2 <- registerRule "r2" $ mkRule (mkAction (actionArg "A" "B")) (FileDependency $ Location sameDirectory (makeRelativePathEx "A.hs")) "B"
-  r3 <- registerRule "r3" $ mkRule (mkAction (actionArg "C" "D")) (RuleDependency $ RuleOutput r1 0) "D"
+  _ <- mfix $ \ r2 -> do
+    r1 <- registerRule "r1" $ mkRule (mkAction (actionArg "B" "C")) (RuleDependency $ RuleOutput r2 0) "C"
+    r2' <- registerRule "r2" $ mkRule (mkAction (actionArg "A" "B")) (FileDependency $ Location sameDirectory (makeRelativePathEx "A.hs")) "B"
+    _ <- registerRule "r3" $ mkRule (mkAction (actionArg "C" "D")) (RuleDependency $ RuleOutput r1 0) "D"
+    return r2'
   return ()

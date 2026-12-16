@@ -10,7 +10,7 @@ main = do
   testWithByteString "allow-older" ["--allow-older"]
   where
   testWithByteString label extraArgs = cabalTest' label $ do
-    cabal' "clean" []
+    void $ cabal' "clean" []
     res <- cabalWithStdin
         "repl"
         ("-v2" : "--build-depends" : "bytestring" : extraArgs)

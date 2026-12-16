@@ -1,6 +1,5 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
-import Data.List (subsequences)
 
 allOutputFormats =
   [ ["--output-format", "json"]

@@ -1,6 +1,6 @@
 {-# LANGUAGE RoleAnnotations #-}
-import Prelude  -- prelude-imports: no dump; list the names by hand
 signature Data.Map where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 type role Map nominal representational
 data Map k a
 instance Functor (Map k)

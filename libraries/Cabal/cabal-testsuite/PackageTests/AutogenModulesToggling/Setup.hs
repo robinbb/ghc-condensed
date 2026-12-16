@@ -9,17 +9,15 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import Distribution.Simple
 import Distribution.Simple.LocalBuildInfo
 import Distribution.Simple.PreProcess
-import Distribution.Simple.Program
 import Distribution.Types.BuildInfo
-import Distribution.Verbosity
 
 import System.Directory
 
 ppHGen :: BuildInfo -> LocalBuildInfo -> ComponentLocalBuildInfo -> PreProcessor
-ppHGen _bi lbi _clbi = PreProcessor
+ppHGen _bi _lbi _clbi = PreProcessor
   { platformIndependent = True
   , ppOrdering          = unsorted
-  , runPreProcessor     = mkSimplePreProcessor $ \inFile outFile verbosity ->
+  , runPreProcessor     = mkSimplePreProcessor $ \inFile outFile _verbosity ->
       copyFile inFile outFile
   }
 

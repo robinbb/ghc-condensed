@@ -1,6 +1,6 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.Process
-import Distribution.System (OS(Windows,Linux,OSX), buildOS)
+import Distribution.System (OS(Windows, OSX), buildOS)
 import Test.Cabal.Prelude
 
 main = cabalTest $ do
@@ -16,7 +16,7 @@ main = cabalTest $ do
       --
       -- NB: runM is not suitable as it mixes stdout and stderr
       -- r2 <- runM "nroff" ["-man", "/dev/stdin"] $ Just $ resultOutput r
-      (ec, _output, errors) <- liftIO $
+      (_ec, _output, errors) <- liftIO $
         readProcessWithExitCode "nroff" ["-man", "/dev/stdin"] $ resultOutput r
       unless (null errors) $
         assertFailure $ unlines

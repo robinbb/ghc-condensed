@@ -16,8 +16,6 @@ import Distribution.Simple.Program.Builtin
 import Distribution.Simple.Program.Types
 import Distribution.System
 import Distribution.Verbosity
-import Distribution.Version
-import System.Directory
 
 import Test.Cabal.Prelude
 
@@ -27,11 +25,11 @@ import Test.Cabal.Prelude
 main = setupAndCabalTest . recordMode DoNotRecord $ do
   -- Foreign libraries don't work with GHC 7.6 and earlier
   skipUnlessGhcVersion ">= 7.8"
-  ghc94 <- isGhcVersion ">= 9.4.1"
+  _ghc94 <- isGhcVersion ">= 9.4.1"
   withPackageDb $ do
         setup_install []
         setup "copy" [] -- regression test #4156
-        dist_dir <- fmap testDistDir getTestEnv
+        _dist_dir <- fmap testDistDir getTestEnv
         lbi <- getLocalBuildInfoM
         let installDirs = absoluteInstallDirs (localPkgDescr lbi) lbi NoCopyDest
 

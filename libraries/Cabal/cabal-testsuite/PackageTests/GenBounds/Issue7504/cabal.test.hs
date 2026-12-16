@@ -1,5 +1,4 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
-import System.Directory (setCurrentDirectory)
 import Test.Cabal.Prelude
 
 main = cabalTest $ recordMode DoNotRecord $ do

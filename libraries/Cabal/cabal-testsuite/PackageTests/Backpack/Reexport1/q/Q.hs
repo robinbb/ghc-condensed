@@ -1,3 +1,3 @@
 module Q where
-import Prelude  -- prelude-imports: no dump; list the names by hand
-import Map
+import Prelude ()
+import Map ()

@@ -2,5 +2,7 @@
 build-depends: base
 -}
 
+import Prelude
+
 main :: IO ()
 main = putStrLn "Hello World"

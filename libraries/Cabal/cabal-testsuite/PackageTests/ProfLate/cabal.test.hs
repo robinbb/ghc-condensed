@@ -4,7 +4,7 @@ import Test.Cabal.Prelude
 main = do
     cabalTest $ do
         skipUnlessGhcVersion ">= 9.4"
-        cabal' "clean" []
+        void $ cabal' "clean" []
         res <- cabal' "build" ["-v2", "profLate", "--enable-profiling", "--profiling-detail=late"]
         assertOutputContains "-fprof-late" res
 

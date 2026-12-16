@@ -30,6 +30,8 @@ main = cabalTest $ do
       writeFile (r ++ "/src/Internal.hs")
         " module Internal where;\
 
+        \ import Prelude (IO, pure);\
+
         \ data Unused = Unused;\
 
         \ b :: IO (); \

@@ -4,7 +4,6 @@ import qualified Data.ByteString.Char8 as BS8
 
 main = setupAndCabalTest $ do
     env <- getTestEnv
-    let mode = testRecordMode env
 
     setup_build []
     let autogenDir = testDistDir env </> "build" </> "autogen"

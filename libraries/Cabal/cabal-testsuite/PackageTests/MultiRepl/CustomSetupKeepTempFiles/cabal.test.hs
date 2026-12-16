@@ -5,7 +5,7 @@ main = do
   cabalTest' "yes" $ do
     skipUnlessAnyCabalVersion ">= 3.11"
     skipUnlessGhcVersion ">= 9.4"
-    cabal' "clean" []
+    void $ cabal' "clean" []
     res <-
       cabalWithStdin
         "v2-repl"
@@ -21,7 +21,7 @@ main = do
   cabalTest' "no" $ do
     skipUnlessAnyCabalVersion ">= 3.11"
     skipUnlessGhcVersion ">= 9.4"
-    cabal' "clean" []
+    void $ cabal' "clean" []
     res <-
       cabalWithStdin
         "v2-repl"

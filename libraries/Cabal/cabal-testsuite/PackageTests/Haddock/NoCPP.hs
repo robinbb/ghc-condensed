@@ -1,6 +1,4 @@
-module NoCPP (Haystack) where
-
-import Prelude  -- prelude-imports: no dump; list the names by hand
+module NoCPP (Haystack(..), stringGap) where
 
 -- | For hiding needles.
 data Haystack = Haystack

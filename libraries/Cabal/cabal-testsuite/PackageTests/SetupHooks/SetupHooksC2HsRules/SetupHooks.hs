@@ -12,16 +12,13 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Distribution.Compat.Binary
 import Distribution.ModuleName
-import Distribution.Simple.LocalBuildInfo (interpretSymbolicPathLBI)
 import Distribution.Simple.SetupHooks
 import Distribution.Simple.Utils
 import Distribution.Utils.Path
 
-import Data.Foldable ( for_ )
+import Control.Monad.Fix ( mfix )
 import Data.List ( isPrefixOf )
 import qualified Data.List.NonEmpty as NE ( NonEmpty(..) )
-import Data.String
-import Data.Traversable ( for )
 import GHC.Generics
 
 import qualified Data.Map as Map
@@ -36,37 +33,19 @@ setupHooks =
     }
 
 preBuildRules :: PreBuildComponentInputs -> RulesM ()
-preBuildRules (PreBuildComponentInputs { buildingWhat = what, localBuildInfo = lbi, targetInfo = tgt }) = mdo
+preBuildRules inputs = do
+  _ <- mfix (preBuildRulesFrom inputs)
+  return ()
+
+-- | The rules, given the identifiers they are registered under: the
+-- dependency computation of each rule looks up the rules of the modules
+-- it imports, so 'preBuildRules' ties the knot with 'mfix'.
+preBuildRulesFrom :: PreBuildComponentInputs -> Map.Map ModuleName RuleId -> RulesM (Map.Map ModuleName RuleId)
+preBuildRulesFrom (PreBuildComponentInputs { buildingWhat = what, localBuildInfo = lbi, targetInfo = tgt }) modToRuleId = do
   let verbosity = buildingWhatVerbosity what
       clbi = targetCLBI tgt
       autogenDir = autogenComponentModulesDir lbi clbi
       buildDir = componentBuildDir lbi clbi
-
-      computeC2HsDepsAction (C2HsDepsInput {..}) = do
-        importLine : _srcLines <- lines <$> readFile (getSymbolicPath $ inDir </> moduleNameSymbolicPath modNm <.> "myChs")
-        let imports :: [ModuleName]
-            imports
-              | "imports:" `isPrefixOf` importLine
-              = map fromString $ words $ drop 8 importLine
-              | otherwise
-              = error "Malformed MyChs file: first line should start with 'imports:'"
-        warn verbosity $ "Computed C2Hs dependencies of " ++ modName modNm ++ ".myChs: "
-                      ++ modNames imports
-        return $
-          ( [ RuleDependency $ RuleOutput rId 1
-            | imp <- imports
-            , let rId = ruleIds Map.! imp ]
-          , imports )
-
-      runC2HsAction (C2HsInput {..}) importModNms = do
-        let modPath = moduleNameSymbolicPath modNm
-        warn verbosity $ "Running C2Hs on " ++ modName modNm ++ ".myChs.\n C2Hs dependencies: " ++ modNames importModNms
-        _importLine : srcLines <- lines <$> readFile (getSymbolicPath $ inDir </> modPath <.> "myChs")
-
-        rewriteFileEx verbosity (getSymbolicPath $ hsDir </> modPath <.> "hs") $
-          unlines $ ("module " ++ modName modNm ++ " where\n") :
-            (map ( ( "import " ++ ) . modName ) importModNms ++ srcLines)
-        rewriteFileEx verbosity (getSymbolicPath $ chiDir </> unsafeCoerceSymbolicPath modPath <.> "myChi") ""
 
       mkRule modNm =
         dynamicRule (static Dict)
@@ -85,9 +64,39 @@ preBuildRules (PreBuildComponentInputs { buildingWhat = what, localBuildInfo = l
                           | (ix, modNm) <- [ (0, "C"), (1, "A1"), (2, "B"), (3, "A2") ] ]
     -- NB: the extra indices are to ensure the traversal happens in a particular order,
     -- which ensures we correctly re-order rules to execute them in dependency order.
-  modToRuleId <- fmap (Map.mapKeys snd) $ flip Map.traverseWithKey mods $ \ (i, modNm) () ->
+  fmap (Map.mapKeys snd) $ flip Map.traverseWithKey mods $ \ (i, modNm) () ->
     registerRule ("C2Hs " <> fromString (show i ++ " " ++ modName modNm)) $ mkRule modNm
-  return ()
+
+-- | The dependency computation of a module's rule (top level, since a
+-- static form may only name top-level bindings)
+computeC2HsDepsAction :: C2HsDepsInput -> IO ([Dependency], [ModuleName])
+computeC2HsDepsAction (C2HsDepsInput {..}) = do
+  importLine : _srcLines <- lines <$> readFile (getSymbolicPath $ inDir </> moduleNameSymbolicPath modNm <.> "myChs")
+  let imports :: [ModuleName]
+      imports
+        | "imports:" `isPrefixOf` importLine
+        = map fromString $ words $ drop 8 importLine
+        | otherwise
+        = error "Malformed MyChs file: first line should start with 'imports:'"
+  warn verbosity $ "Computed C2Hs dependencies of " ++ modName modNm ++ ".myChs: "
+                ++ modNames imports
+  return $
+    ( [ RuleDependency $ RuleOutput rId 1
+      | imp <- imports
+      , let rId = ruleIds Map.! imp ]
+    , imports )
+
+-- | The rule's command: writes the module and its interface file
+runC2HsAction :: C2HsInput -> [ModuleName] -> IO ()
+runC2HsAction (C2HsInput {..}) importModNms = do
+  let modPath = moduleNameSymbolicPath modNm
+  warn verbosity $ "Running C2Hs on " ++ modName modNm ++ ".myChs.\n C2Hs dependencies: " ++ modNames importModNms
+  _importLine : srcLines <- lines <$> readFile (getSymbolicPath $ inDir </> modPath <.> "myChs")
+
+  rewriteFileEx verbosity (getSymbolicPath $ hsDir </> modPath <.> "hs") $
+    unlines $ ("module " ++ modName modNm ++ " where\n") :
+      (map ( ( "import " ++ ) . modName ) importModNms ++ srcLines)
+  rewriteFileEx verbosity (getSymbolicPath $ chiDir </> unsafeCoerceSymbolicPath modPath <.> "myChi") ""
 
 -- | Input to C2Hs dependency computation
 data C2HsDepsInput

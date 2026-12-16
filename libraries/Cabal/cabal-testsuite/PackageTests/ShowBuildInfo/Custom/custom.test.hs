@@ -14,7 +14,9 @@ main = setupTest $ do
     let buildInfoFp = testDistDir env </> "build-info.json"
     buildInfo <- decodeBuildInfoFile buildInfoFp
     assertCommonBuildInfo buildInfo
-    let [libBI, exeBI] = components buildInfo
+    let (libBI, exeBI) = case components buildInfo of
+          [l, e] -> (l, e)
+          _ -> error "expected a library and an executable"
 
     assertComponentPure libBI defCompAssertion
       { modules = ["MyLib"]

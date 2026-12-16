@@ -1,7 +1,5 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
-import Control.Monad.IO.Class
-import Data.Char
 import System.Directory
 
 -- Test for 'cabal v2-freeze' with only a single library dependency.
@@ -18,8 +16,8 @@ main =
       cabal' "v2-build" ["--dry-run"] >>= assertUsesLatestDependency
 
       -- should not create freeze file with --dry-run or --only-download flags
-      cabal' "v2-freeze" ["--dry-run"]
-      cabal' "v2-freeze" ["--only-download"]
+      void $ cabal' "v2-freeze" ["--dry-run"]
+      void $ cabal' "v2-freeze" ["--only-download"]
       shouldNotExist freezeFile
 
       -- Freeze a dependency on the older version.

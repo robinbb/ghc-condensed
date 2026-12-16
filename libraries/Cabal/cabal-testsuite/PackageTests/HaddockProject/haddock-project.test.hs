@@ -1,6 +1,6 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
-import System.Directory (doesFileExist, removeDirectory)
+import System.Directory (doesFileExist)
 
 main = cabalTest . withRepo "repo" $ do
     skipUnlessGhcVersion ">= 9.4.0"

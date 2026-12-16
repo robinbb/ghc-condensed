@@ -4499,7 +4499,7 @@ packages:
     loses -Wincomplete-uni-patterns; the private rere-0.2.0.2 copy's
     src/RERE/CFG.hs get an error alternative; the private resolv-0.2.0.3
     copy's src-test/Tests1.hs get an error alternative.
-    Later hunk: an unused package is an error in this compiler, so the the private ed25519-0.0.5.0 copy's library loses ghc-prim, which no module of it imports.
+    Later hunk: an unused package is an error in this compiler, so the private ed25519-0.0.5.0 copy's library loses ghc-prim, which no module of it imports.
     Later hunk: the unused-top-binds rewrite of 2026-12-13 appended the private
     rere-0.2.0.2 copy's dead LaTeX macros to the export list of
     src/RERE/LaTeX.hs with a leading comma after a CPP branch whose last item
@@ -4508,6 +4508,10 @@ packages:
     Later hunk: -Wtrustworthy-safe is on by default in this compiler, so the
     private rere-0.2.0.2 copy's module marked Trustworthy that it infers
     Safe is marked Safe.
+    Later hunk: an unexported top-level definition that nothing uses is an
+    error in this compiler, so the 4 dead definitions of src/RERE/LaTeX.hs
+    join the export list; src/RERE/CharSet.hs exports an abstract type's
+    constructors; the copies under projects/*/vendored/ carry the same edit.
   flags: "-git-rev"
   note: >-
     git-rev off: the fork's Cabal is not a git checkout of its own; semaphore-compat
@@ -4519,10 +4523,6 @@ packages:
     test solve a real project against Hackage with this base (4.23), and the only
     async that fits is the unrelated async-1.4 of 2009, so the fixture's import
     fails; the other 29 of its tests and the unit, mem-use and long suites pass
-    Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 4 dead definitions of src/RERE/LaTeX.hs
-    join the export list; src/RERE/CharSet.hs exports an abstract type's
-    constructors; the copies under projects/*/vendored/ carry the same edit.
 
 - name: cabal-install-solver
   version: 3.16.1.0
@@ -4590,17 +4590,13 @@ packages:
     against the cabal built here (test_exec), as cabal-validate runs them: --builddir
     is the package's own build directory, where its setup helper lives
   reason: >-
-    on 2026-11-28 17 of its 612 integration tests failed (595 passed, 17
-    skipped): the seven Backpack tests, the seven SetupHooks tests,
-    MultiRepl/ReexportedModule, NewBuild/CmdClean/CleanSourceRepositoryPackage
-    and postCheckoutCommand, not yet triaged against this GHC and the in-tree
-    Cabal (phase 0 report, section 10). From 2026-11-30 the corpus ghc
-    wrapper closed GHC's stdin, so every GHCi session the harness drives died
-    and the run crashed within seconds; with stdin restored (2026-12-15) 248
-    tests fail, nearly all fixture packages compiled at test time that break
-    a flagless error of this compiler added since (unused imports, do
-    statements discarding a value, unused bindings, unused packages); the
-    fixtures are the next work item
+    2 of its 612 integration tests fail and 17 are skipped (2026-12-16; both
+    failed on 2026-11-28 among 17): Backpack/Indef2 and
+    MultiRepl/ReexportedModule, whose libraries depend on no base and so
+    cannot load the implicitly imported GHC.Essentials, upstream GHC's
+    behaviour; the three ProjectImport tests that import a stackage.org
+    cabal.config fail while that site is down
+
 - name: Cabal-tree-diff
   version: 3.16.0.0
   tier: 2

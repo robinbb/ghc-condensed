@@ -1,4 +1,5 @@
 imports: B
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 quux :: Double
 quux = bar + 11

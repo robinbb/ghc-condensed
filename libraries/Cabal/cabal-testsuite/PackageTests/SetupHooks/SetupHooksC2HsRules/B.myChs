@@ -1,4 +1,5 @@
 imports: A1 A2
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 bar :: Double
 bar = foo1 + foo2

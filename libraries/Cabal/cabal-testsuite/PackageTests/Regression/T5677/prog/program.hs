@@ -1,7 +1,8 @@
 module Main (main) where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude ()
 
 import qualified Prog
+import Sig ()
 
 main = Prog.main

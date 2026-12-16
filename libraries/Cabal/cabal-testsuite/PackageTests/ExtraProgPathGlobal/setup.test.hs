@@ -9,7 +9,6 @@ import System.Directory
 main = cabalTest $ do
     env <- getTestEnv
     let
-      testDir = testCurrentDir env
       tmpDir  = testTmpDir     env
       -- Scripts is where we put a bad pkg-config
       scripts = tmpDir </> "scripts"

@@ -1,7 +1,6 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 
-import Control.Applicative ((<$>))
 import System.Directory ( createDirectoryIfMissing )
 import qualified Data.ByteString.Char8 as BS
 

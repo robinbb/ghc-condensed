@@ -33,12 +33,12 @@ main = do
     liftIO $ removeFile runFile `catchNoExist` return ()
 
     log "about to v2-build"
-    cabal_raw_action ["v2-build", "exe"] (\_ -> return ())
+    void $ cabal_raw_action ["v2-build", "exe"] (\_ -> return ())
     log "about to v2-run"
     r <- fails $ cabal_raw_action ["v2-run", "exe"] $ \cabalHandle -> do
       -- wait for "cabal run" to have started "exe"
       logIO "about to wait for file"
-      waitFile total runFile
+      void $ waitFile total runFile
       -- then kill "cabal run"
       logIO "about to terminate cabal"
       Process.terminateProcess cabalHandle

@@ -1,5 +1,6 @@
 {-# OPTIONS_GHC -F -pgmF build-tool-exe #-}
 
+import Prelude
 import BuildToolLibrary (buildToolLibraryVersion)
 
 main = do

@@ -3,7 +3,6 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Data.List.NonEmpty as NE
 import Test.Cabal.Prelude
 
-import Control.Monad.IO.Class
 import Distribution.ModuleName hiding (main)
 import Distribution.Simple.LocalBuildInfo
 import Distribution.PackageDescription
@@ -22,7 +21,7 @@ main = setupAndCabalTest $ do
 
         -- Now check that all the correct modules were parsed.
         lbi <- getLocalBuildInfoM
-        let Just gotLibrary = library (localPkgDescr lbi)
+        let gotLibrary = case library (localPkgDescr lbi) of { Just l -> l; Nothing -> error "no library" }
         let gotExecutable = (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ executables (localPkgDescr lbi)
         let gotTestSuite  = (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ testSuites  (localPkgDescr lbi)
         let gotBenchmark  = (maybe (error "head: empty list") NE.head . NE.nonEmpty) $ benchmarks  (localPkgDescr lbi)

@@ -1,7 +1,6 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 import Data.IORef
-import Control.Monad.IO.Class
 import Control.Exception (ErrorCall)
 
 import qualified Control.Monad.Catch as Catch

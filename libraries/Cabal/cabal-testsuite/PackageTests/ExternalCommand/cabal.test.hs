@@ -1,23 +1,14 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 import qualified System.Process as Process
-import Control.Concurrent (threadDelay)
-import System.Directory (removeFile)
-import Control.Exception (catch, throwIO)
-import System.IO.Error (isDoesNotExistError)
-import qualified Data.Time.Clock as Time
-import qualified Data.Time.Format as Time
-import Data.Maybe
-import System.Environment
-import System.FilePath
 
 main = do
   cabalTest $ do
-    res <- cabalWithStdin "v2-build" ["all"] ""
+    _res <- cabalWithStdin "v2-build" ["all"] ""
     exe_path <- withPlan $ planExePath "setup-test" "cabal-aaaa"
     addToPath (takeDirectory exe_path) $ do
       -- Test that the thing works at all
-      res <- cabal_raw_action ["aaaa"] (\h -> () <$ Process.waitForProcess h)
+      _res <- cabal_raw_action ["aaaa"] (\h -> () <$ Process.waitForProcess h)
 
       -- Test that the extra arguments are passed on
       res <- cabal_raw_action ["aaaa", "--foobaz"] (\h -> () <$ Process.waitForProcess h)

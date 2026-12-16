@@ -267,6 +267,7 @@ simpleTestStub :: ModuleName -> String
 simpleTestStub m =
   unlines
     [ "module Main ( main ) where"
+    , "import Prelude ( IO )"
     , "import Distribution.Simple.Test.LibV09 ( stubMain )"
     , "import " ++ show (pretty m) ++ " ( tests )"
     , "main :: IO ()"

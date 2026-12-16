@@ -3,7 +3,7 @@ module Test where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Distribution.TestSuite
-import Child
+import Child ()
 
 tests :: IO [Test]
 tests = return $ [Test $ TestInstance

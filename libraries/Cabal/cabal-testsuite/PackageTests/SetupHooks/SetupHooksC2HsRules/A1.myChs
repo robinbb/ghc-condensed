@@ -1,5 +1,6 @@
 imports:
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import X
 foo1 :: Double
 foo1 = x

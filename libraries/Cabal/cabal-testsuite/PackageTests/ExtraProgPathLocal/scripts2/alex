@@ -1,4 +1,4 @@
 #! /usr/bin/env bash
 
 echo "I am the alex you are looking for"
-echo "module Main where main = print ()" > $3
+echo "module Main where import Prelude; main = print ()" > $3

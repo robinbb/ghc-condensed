@@ -30,7 +30,7 @@ main = do
                   [x] -> (read :: String -> [BuildWay]) x
                   -- Unless there are none, when we don't built the executable for example
                   [] -> []
-                  xs -> error "Unexpected number of log lines"
+                  _xs -> error "Unexpected number of log lines"
 
               way = (library_ways, executable_ways)
 
@@ -52,7 +52,7 @@ main = do
         let run_test args expected =  do
               setup "configure" args
               res <- setup' "build" []
-              analyse_result expected res
+              void $ analyse_result expected res
               setup "clean" []
 
 

@@ -251,6 +251,28 @@ regenerate the parser and lexer for the same check.
   from 2026-11-30 it closed it, every GHCi session cabal-testsuite's
   harness drives died at once, and the crash read as that root's known
   test failure for two weeks.
+- cabal-testsuite's fixtures and `.test.hs` drivers are compiled by this
+  compiler at test time (the drivers in GHCi sessions), so every flagless
+  error reaches them, and they are no tree file the build or the sweep sees:
+  the harness is the measurement (`check.rb --tier 2 --only
+  cabal-install,cabal-testsuite`, about two minutes; cabal-install builds
+  the `cabal` it runs). `_build-work/cts-sites.rb` maps a run's errors back
+  to the fixture files, `cts-fix.rb` fixes the mechanical shapes and
+  `cts-unused-pkgs.rb` the unused packages. An unused import of a fixture's
+  own module, or a package's only import, is trimmed to an empty import,
+  never deleted: `import M ()` keeps the module graph and the package use a
+  test may be about (MonitorCabalFiles' `import P` was the failure its
+  broken cabal file must show), as `--home-empty` does for the testsuite; an
+  unused import of a library module goes. A dependency that only fills a
+  Backpack signature keeps `-Wno-unused-packages` in its stanza, the
+  bkpcabal08 precedent. A golden output can record a source line
+  (SetupHooks' `rulesSrcLoc`), so an inserted import moves it. A fixture
+  that clones a git repository needs one whose cabal file names no removed
+  extension, since the solver rejects such a package even when nothing
+  builds it (postCheckoutCommand and CleanSourceRepositoryPackage clone
+  ekmett/void). A harness run can leave a GHCi server behind that grows
+  without bound (49 GB on 2026-12-15, which stopped a tier run): check
+  `pgrep -x ghc` after each run.
 - `dist/` grows by one directory per compiler build. `check.rb --clean`
   removes the other compilers' dists but then runs a tier; to clean alone,
   recompute the digest (SHA-256 of `stage1/bin/ghc`, the `libHSghc` shared

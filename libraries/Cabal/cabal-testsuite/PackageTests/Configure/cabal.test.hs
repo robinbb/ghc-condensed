@@ -1,10 +1,8 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
-import Control.Monad.IO.Class
 import Data.Maybe
 import System.Directory
 import System.Environment
-import Data.List (isSuffixOf)
 
 -- Test for 'build-type: Configure' example from the setup manual.
 main = cabalTest $ do

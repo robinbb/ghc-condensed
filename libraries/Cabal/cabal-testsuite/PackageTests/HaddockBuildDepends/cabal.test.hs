@@ -5,7 +5,7 @@ import Test.Cabal.Prelude
 main = cabalTest . withRepo "repo" $ do
     cabal "build" ["--enable-documentation"]
 
-    env <- getTestEnv
+    _env <- getTestEnv
 
     -- Check properties of executable component
     libDir <- findDependencyInStore "exe"

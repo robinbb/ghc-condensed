@@ -1055,10 +1055,15 @@ lookupModulePackage pkgs imp =
   case lookupModuleWithSuggestions' pkgs (moduleNameProvidersMap pkgs) scope mn mfs of
     LookupFound _ (orig_unit, origin) ->
       case origin of
-        ModOrigin {fromOrigUnit, fromExposedReexport} ->
+        ModOrigin {fromOrigUnit, fromExposedReexport, fromPackageFlag} ->
           case fromOrigUnit of
             -- Just True means, the import is available from its original location
             Just True ->
+              pure [orig_unit]
+            -- A binding a package flag renamed (-package-id P (M as N), a
+            -- Backpack mixin) has no original-location origin: the flag's
+            -- unit provides it, so that unit is used
+            _ | fromPackageFlag ->
               pure [orig_unit]
             -- Otherwise, it must be available from a reexport
             _ -> pure fromExposedReexport

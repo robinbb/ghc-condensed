@@ -1,6 +1,7 @@
 {-# LANGUAGE CPP #-}
 import Prelude  -- prelude-imports: no dump; list the names by hand
-import C
+import System.Directory ()
+import C ()
 #ifdef VERSION_filepath
 #error "Should not see macro from library"
 #endif

@@ -3,13 +3,8 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Data.List.NonEmpty as NE
 import Test.Cabal.Prelude
 
-import Distribution.Version
 import Distribution.Simple.LocalBuildInfo
-import Distribution.Package
 import Distribution.PackageDescription
-import Distribution.Types.UnqualComponentName
-import Control.Monad.IO.Class
-import Distribution.Simple.Configure
 import Distribution.Utils.Path
 
 main = setupAndCabalTest $ do

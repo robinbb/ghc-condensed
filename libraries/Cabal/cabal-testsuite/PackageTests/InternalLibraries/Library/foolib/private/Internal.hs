@@ -1,6 +1,6 @@
 module Internal where
-{-# NOINLINE internal #-}
 import Prelude  -- prelude-imports: no dump; list the names by hand
+{-# NOINLINE internal #-}
 
 internal :: Int
 internal = 23

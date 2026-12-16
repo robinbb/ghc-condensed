@@ -1,10 +1,4 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
-import Data.List (isPrefixOf, sort)
-import Distribution.Simple.Glob
-import Distribution.Simple.Glob.Internal
-import Distribution.Simple.Utils
-import Distribution.Verbosity
-import System.Directory
 import Test.Cabal.Prelude
 
 -- Test that "cabal haddock" preserves temporary files

@@ -3,7 +3,7 @@ packages: .
 source-repository-package
     type: git
 -- A Sample repo to test post-checkout-command
-    location: https://github.com/haskell/bytestring
+    location: https://github.com/ekmett/void
     post-checkout-command: true
-    tag: 0.10.9.0
+    tag: v0.7.4
 -- https://en.wikipedia.org/wiki/True_and_false_(commands)

@@ -1,5 +1,5 @@
 module Control.Concurrent.Async (
-    Async,
+    Async(..),
     async
   ) where
 

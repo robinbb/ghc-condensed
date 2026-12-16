@@ -7,7 +7,6 @@ import Data.String (fromString)
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-import Distribution.Simple.LocalBuildInfo (interpretSymbolicPathLBI)
 import Distribution.Simple.SetupHooks
 import Distribution.Utils.Path (makeRelativePathEx)
 
@@ -26,6 +25,7 @@ missingResRules :: PreBuildComponentInputs -> RulesM ()
 missingResRules (PreBuildComponentInputs { localBuildInfo = lbi, targetInfo = tgt }) = do
   let clbi = targetCLBI tgt
       autogenDir = autogenComponentModulesDir lbi clbi
+      action :: Command () (IO ())
       action = mkCommand (static Dict) (static (\ _ -> return ())) ()
   registerRule_ "r" $
     staticRule action

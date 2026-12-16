@@ -1,6 +1,5 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
-import Data.Function ((&))
 import Data.List (isInfixOf)
 
 main = cabalTest . flakyIfCI 10927. recordMode RecordMarked $ do

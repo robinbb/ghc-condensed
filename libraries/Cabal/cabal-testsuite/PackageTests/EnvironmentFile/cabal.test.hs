@@ -1,6 +1,5 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
-import System.FilePath
 main = cabalTest $ recordMode DoNotRecord $ do
     env <- getTestEnv
     let cur_dir = testCurrentDir env

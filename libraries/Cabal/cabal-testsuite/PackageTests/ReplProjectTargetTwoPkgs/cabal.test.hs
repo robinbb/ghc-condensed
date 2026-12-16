@@ -29,7 +29,7 @@ main = cabalTest . recordMode RecordMarked $ do
     >>= flip (assertOn isInfixOf multilineNeedleHaystack) reverseProject . normalizePathSeparators
 
   log "checking repl command with an 'empty.project' with no packages"
-  emptyProject <- fails $ cabalWithStdin "repl" [ "--project-file=empty.project" ] ""
+  _emptyProject <- fails $ cabalWithStdin "repl" [ "--project-file=empty.project" ] ""
 
   log "checking repl command with a missing 'missing.project'"
   missing <- fails $ cabalWithStdin "repl" [ "--project-file=missing.project" ] ""

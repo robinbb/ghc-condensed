@@ -6,5 +6,7 @@
 #endif
 module A where
 
+import Prelude (String)
+
 a :: String
 a = "0000"

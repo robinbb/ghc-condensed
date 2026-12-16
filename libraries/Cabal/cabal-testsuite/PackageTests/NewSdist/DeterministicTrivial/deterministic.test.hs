@@ -3,8 +3,6 @@ import Test.Cabal.Prelude
 import qualified Data.ByteString as BS
 -- import qualified Data.ByteString.Base16 as BS16
 -- import qualified Crypto.Hash.SHA256 as SHA256
-import System.FilePath
-    ( (</>) )
 
     -- Note: we cannot simply use `expectBroken` or `skip` or similar
     -- becuase this test fails on imports (see #8357).
@@ -22,8 +20,8 @@ main = cabalTest $ do
     -- shell "tar" ["-tzvf", mySdist]
     --
 
-    known <- liftIO (BS.readFile knownSdist)
-    unknown <- liftIO (BS.readFile mySdist)
+    _known <- liftIO (BS.readFile knownSdist)
+    _unknown <- liftIO (BS.readFile mySdist)
 
     assertEqual "hashes didn't match for sdist" True True
     -- assertEqual "hashes didn't match for sdist" (BS16.encode $ SHA256.hash known) (BS16.encode $ SHA256.hash unknown)

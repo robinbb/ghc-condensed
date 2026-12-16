@@ -8,7 +8,6 @@ import Data.String (fromString)
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-import Distribution.Simple.LocalBuildInfo (interpretSymbolicPathLBI)
 import Distribution.Simple.SetupHooks
 import Distribution.Utils.Path (makeRelativePathEx)
 

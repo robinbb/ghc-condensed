@@ -1,8 +1,5 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
-import Test.Cabal.OutputNormalizer
-import Data.Function ((&))
-import Data.Functor ((<&>))
 import Data.List (isInfixOf)
 
 main = cabalTest . withRepo "repo" . recordMode RecordMarked $ do
@@ -165,7 +162,7 @@ main = cabalTest . withRepo "repo" . recordMode RecordMarked $ do
   -- We don't check and don't error or warn on the same config being imported
   -- via many different paths.
   log "checking if we detect when the same config is imported via many different paths (we don't)"
-  yopping <- cabal' "v2-build" [ "--project-file=yops-0.project" ]
+  _yopping <- cabal' "v2-build" [ "--project-file=yops-0.project" ]
 
   log "checking bad conditional"
   badIf <- fails $ cabal' "v2-build" [ "--project-file=bad-conditional.project" ]
