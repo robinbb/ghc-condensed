@@ -118,7 +118,7 @@ flag it gives:
 - Files: compiler 5, libraries 1, utils 2, testsuite 162, docs 2,
   CLAUDE.md; corpus 14.
 - Lines: +847 −1092, net −245.
-- Notes: Delete the binder (`_build-work/rewrite-uf.rb`), or use it: `k ->
+- Notes: Delete the binder (`tools/rewrite-uf.rb`), or use it: `k ->
   t` for a kind's `forall (a :: k) -> t`, a `Proxy a` argument for a term's
   required one. A kind signature cannot declare an invisible phantom
   parameter; the head's `@a` does.
@@ -687,7 +687,7 @@ flag it gives:
   hadrian 1, CLAUDE.md; corpus 958 and the manifest, `lib/strip.rb`.
 - Lines: +14,608 −14,606, net +2 (the tab tests' expectations).
 - Notes: A tab in layout was read as advancing to the next multiple of eight
-  columns, so `_build-work/detab.rb` replaces each reported tab with spaces
+  columns, so `tools/detab.rb` replaces each reported tab with spaces
   up to that column and nothing else moves; 141,243 tabs in 907 corpus
   files, 132,509 of them git-annex's.
 
@@ -707,7 +707,7 @@ flag it gives:
 - Lines: +184 −146, net +38 (the tests' error expectations and the header
   comments).
 - Notes: The lexer reports the pragma and skips it as a comment, so the
-  parse goes on. `_build-work/scan-pragma-names.rb` lists every pragma name
+  parse goes on. `tools/scan-pragma-names.rb` lists every pragma name
   of the tree and corpus by text; a CPP macro looks like a pragma to it.
 
 `-Wmisplaced-pragmas`
@@ -754,7 +754,7 @@ flag it gives:
 - Files: as for `-Woverflowed-literals` (one commit).
 - Lines: +247 −232, net +15 (shared with `-Woverflowed-literals`).
 - Notes: Measured with `build-warnings/sweep.rb` (14 sites in the testsuite)
-  and `_build-work/scan-corpus-lits.rb` (none in 1,256 components).
+  and `tools/scan-corpus-lits.rb` (none in 1,256 components).
 
 `-Wderiving-typeable`
 
@@ -769,7 +769,7 @@ flag it gives:
   testsuite 72, CLAUDE.md; corpus 887 and the manifest, `lib/strip.rb`.
 - Lines: +222 −331, net −109 (the deleted clauses, declarations and imports;
   the manifest and corpus excluded).
-- Notes: `_build-work/rewrite-dt.rb` deletes the Typeable items and
+- Notes: `tools/rewrite-dt.rb` deletes the Typeable items and
   standalone declarations by text, then the Typeable import they alone used
   (an item, a declaration, or a whole import of Data.Typeable or Data.Data
   no name of which the module uses).

@@ -78,6 +78,7 @@ whitespace:
 				libraries/unix\
 				libraries/xhtml\
 				nofib\
+				tools\
 				external-packages/projects\
 			--ignore-files\
 				libraries/base/GHC/IO/Encoding/CodePage/Table.hs\

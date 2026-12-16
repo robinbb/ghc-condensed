@@ -62,6 +62,12 @@ throttled check, and the default limit is 10,000, measured the same day.
 
 ## Layout facts
 
+- `tools/` holds the scripts of the measurements and rewrites (the site
+  scanners, the fixers, the wrapper roots, `hie-sites/`, `xp-text-fix/`);
+  they write their outputs into `_build-work/`, which is ignored and which
+  `git clean -xdf` removes. They lived in `_build-work/` until 2026-12-16,
+  so earlier commit messages cite them there. `TODO.md` is tracked since the
+  same day.
 - The 28 library submodules, nofib, `utils/hpc` and `utils/hsc2hs` are
   absorbed into the tree as plain directories; only `gmp-tarballs` and
   `libffi-clib` remain submodules. Absorbing another directory means
@@ -256,7 +262,7 @@ regenerate the parser and lexer for the same check.
   error reaches them, and they are no tree file the build or the sweep sees:
   the harness is the measurement (`check.rb --tier 2 --only
   cabal-install,cabal-testsuite`, about two minutes; cabal-install builds
-  the `cabal` it runs). `_build-work/cts-sites.rb` maps a run's errors back
+  the `cabal` it runs). `tools/cts-sites.rb` maps a run's errors back
   to the fixture files, `cts-fix.rb` fixes the mechanical shapes and
   `cts-unused-pkgs.rb` the unused packages. An unused import of a fixture's
   own module, or a package's only import, is trimmed to an empty import,
@@ -451,7 +457,7 @@ class declared in the same file gets it as a default, an imported class's
 instance gets the binding, and a binder must be visible, so the method joins
 the import item that names the class (`Eq((==))`; GHC-54721 otherwise)
 unless another import lists it, since a name listed twice is a redundant
-import. `_build-work/fill-mm.rb` did that from the sweep's outputs (232
+import. `tools/fill-mm.rb` did that from the sweep's outputs (232
 sites in 115 files of the test roots) and from a direct typecheck of the
 corpus modules the strip touched (17 in 6 files; `typecheck.rb` needs the
 plan, which a `check.rb --only` run leaves covering that package alone). The
@@ -515,7 +521,7 @@ quote's binders are reported at the quote, spliced code's at the splice
 or `_name` where the name documents or a test's expectation names it;
 `x@p` loses its `x@`, a pun `C { x }` becomes `C { x = _ }`, and an
 operator binder (`f (+) x`) is used or renamed, since it cannot take an
-underscore. `_build-work/rewrite-um.rb` does the first four from a site
+underscore. `tools/rewrite-um.rb` does the first four from a site
 list (`path<TAB>line<TAB>col[<TAB>name]`), right to left within a line,
 and verifies the name: the code is GHC-40910 for the top-level, imported
 and type-pattern provenances too, so a site list without names put 70 of
@@ -538,7 +544,7 @@ unused. Measured with `build-warnings/sweep.rb --flag unused-matches
 --code 40910` (9,641 sites in the test roots; the old happy outputs of
 nofib/gc/happy, HappyTest, T20261, T5631 and joao-circular carry LINE
 pragmas into a template, so their sites come from copies with the
-pragmas blanked), `_build-work/scan-corpus-um.rb` over every corpus
+pragmas blanked), `tools/scan-corpus-um.rb` over every corpus
 component (3,065, a third in parsers generated at build time) and the
 generated parsers of the compiler and hpc typechecked through copies
 with their `-w` dropped (667, all but five the generator's); haddock's
@@ -574,7 +580,7 @@ the line that opens a `do`, `let`, `where` or `of` block with the block's
 first item after it moves the block's column by the change in length
 (`xs` to `_`, `x` to `_x`, `x@` dropped), and the continuation lines at
 the old column then parse as something else (stm046, stm048, T14066;
-web-routes in the corpus); `_build-work/layout-shift-um.rb` finds such
+web-routes in the corpus); `tools/layout-shift-um.rb` finds such
 lines in the diff against HEAD and moves the block. 113 tests accepted
 cosmetic diffs (`_x` in a message, a shifted column, a source listing),
 and the hypsrc refs of the two haddock fixtures edited.
@@ -613,7 +619,7 @@ declaration head (`data T a`) stay exempt, since dropping one changes the
 kind. A visible binder (`forall a ->`) is reported too, and a type
 variable has no underscore form, since a wildcard binder is rejected in a
 forall telescope. The fix is to delete the binder
-(`_build-work/rewrite-uf.rb` from a site list
+(`tools/rewrite-uf.rb` from a site list
 `path<TAB>line<TAB>col<TAB>name`; a telescope left empty goes with its
 dot, a visible one is listed for a hand edit), or to use it: in a kind,
 `forall (a :: k) -> t` becomes
@@ -701,8 +707,8 @@ programs), the testsuite with `EXTRA_HC_OPTS=-Werror=unused-top-binds`
 (which Hadrian's RunTest reads; a `-w` in a test's flags hides the run's
 sites, nofib's, and the diffs show the error without the `error:` word), a
 corpus build through a wrapper root appending `-Wwarn -Wunused-top-binds`
-with tests (`_build-work/make-wrap-root-utb.rb`, `utb-sites.rb`: 685 sites
-in 91 files) and `_build-work/scan-corpus-utb.rb` for the modules a pragma
+with tests (`tools/make-wrap-root-utb.rb`, `utb-sites.rb`: 685 sites
+in 91 files) and `tools/scan-corpus-utb.rb` for the modules a pragma
 or `-w` hid, then the edited tree verified under the same harness to zero
 before the compiler changed. The fix by shape: a module with an export list
 exports the dead names on the list's closing line (a type exported
@@ -711,7 +717,7 @@ headerless run test loses the dead declaration group, a headerless test with
 an expected stderr underscores it, and a fixture whose point is an
 unexported name uses it from an instance body (the module-system tests,
 T25901's helpers), never from a deriving clause or an underscored binding;
-`_build-work/rewrite-utb.rb` did the mechanical shapes, blind to a header
+`rewrite-utb.rb` (not kept) did the mechanical shapes, blind to a header
 inside a block comment (dsrun006, nucleic2), to an `#include`d prelude
 reported through its includers (hartel's Fast2haskell.hs must not be edited)
 and to a closing line after a CPP branch whose last item ends in a comma,
@@ -780,7 +786,7 @@ a test of the wildcard binders' exemption from the unused-match check
 keeps one binder used and another unused (T4404). Measured with
 `build-warnings/sweep.rb` (43 sites in 17 files of the test roots; 89 of
 the 90 files with a wildcard typechecked, the last uses its binders) and
-`_build-work/scan-corpus-rw.rb` over every corpus component (3 sites,
+`tools/scan-corpus-rw.rb` over every corpus component (3 sites,
 shake's), and the five GHCi scripts with a wildcard were run by hand.
 
 A `do` statement that discards a value is an error with no flag as well
@@ -805,7 +811,7 @@ hTell001's helpers, rebindable2's `test_do`, whose `f;` is the test's use of
 chain or a multi-line statement) where the file at HEAD, else its package,
 already uses `void`, with `void` joining an import of Control.Monad or
 Data.Functor the module has, and `_ <- e` where the file or package writes
-discards that way or `void` is out of reach. `_build-work/revisit-db.rb`
+discards that way or `void` is out of reach. `tools/revisit-db.rb`
 does that from the diff against HEAD (`inventory` classifies and decides,
 `apply` rewrites, `unmap` undoes a rename), `sig-db.rb` the signatures and
 `fix-imports-db.rb` the import consequences from a typecheck round: a bind
@@ -818,7 +824,7 @@ FileLock), and a re-exporting module may leave a name out (pandoc's Org
 parsing module has `skipMany1` but not `skipMany`). Measured with
 `build-warnings/sweep.rb --flag unused-do-bind --flag wrong-do-bind --code
 81995 --code 08838` (331 sites in 176 files of the test roots) and
-`_build-work/scan-corpus-db.rb` (1,562 sites in 186 files of 47 components;
+`tools/scan-corpus-db.rb` (1,562 sites in 186 files of 47 components;
 a `-Wno-` pragma file is reported through the tool's mirror copy, whose path
 the resolver must map back, and `typecheck.rb` prints each error's first
 line only, so its "not in scope" names nothing), haddock's three packages,
@@ -877,11 +883,11 @@ project compiles through symlinks, included. `rewrite-pns.rb scan` finds the
 sites by text (the module's export list and each import declaration's item
 list, comments, strings and `#` lines masked; a site inside a subordinate
 list is listed for a hand edit, being a parse error already), which the
-sweep and `_build-work/scan-corpus-pns.rb` (typecheck.rb with the flag
+sweep and `tools/scan-corpus-pns.rb` (typecheck.rb with the flag
 forced) confirmed site for site; the sweep passes a makefile_test's target
 name as a flag, so it never parses those files (Ppr017, Test13163,
 PprExportWarn, Ppr021), and only the text scan sees them.
-`_build-work/manifest-pns.rb` writes the manifest notes. Haddock's LaTeX
+`tools/manifest-pns.rb` writes the manifest notes. Haddock's LaTeX
 backend prints a module's export list from the exported entities, a pattern
 synonym as `pattern X` whatever keyword the source used, so no reference
 changes (a prediction to the contrary failed haddockLatexTest); the HTML
@@ -892,7 +898,7 @@ A tab character in code is an error with no flag as well (2026-12-14,
 counts the rest (GHC-94817, the former `-Wtabs`, which was on by default); a
 tab inside a comment, a string or a character literal (a string gap and a
 multiline literal included) is not code and stays. The fix is
-`_build-work/detab.rb` (`scan` lists, `fix` expands): a tab in layout was
+`tools/detab.rb` (`scan` lists, `fix` expands): a tab in layout was
 read as advancing to the next multiple of eight columns (`advanceSrcLoc`),
 so spaces up to that column change neither the layout nor any reported
 column, and the tool masks comments, strings and `#` lines and takes the
@@ -938,8 +944,8 @@ unrecognised like any other name, so bytestring, time and skein lose their
 `CFILES` pragmas (Win32's stay). Measured with `build-warnings/sweep.rb
 --flag unrecognised-pragmas --flag misplaced-pragmas --code 42044 --code
 28007` (14 sites in 11 files of the test roots),
-`_build-work/scan-corpus-pragmas.rb` (1,256 components, 6 sites in 3) and
-`_build-work/scan-pragma-names.rb`, a text pass over every `{-# NAME` of the
+`tools/scan-corpus-pragmas.rb` (1,256 components, 6 sites in 3) and
+`tools/scan-pragma-names.rb`, a text pass over every `{-# NAME` of the
 tree and corpus, whose unknown names outside comments were CPP macros
 (vector's `INLINE_FUSED`), HLINT (34 in 30 files) and the hugs set; every
 `-Wno-unrecognised-pragmas` in the tree and corpus hid HLINT pragmas (the
@@ -977,7 +983,7 @@ error (T9533, T9533b, T10246, extendedliterals02), with `-ws-32` and
 flags were in `-Wdefault`, so the build log is the tree's record (no site)
 and the corpus had no suppression; `build-warnings/sweep.rb --flag
 overflowed-literals --flag empty-enumerations --code 97441 --code 10190`
-found 70 sites in 23 testsuite files and `_build-work/scan-corpus-lits.rb`
+found 70 sites in 23 testsuite files and `tools/scan-corpus-lits.rb`
 none in 1,256 components. A GHCi test's expectation is regenerated before
 the build by running its script through the previous compiler with
 `-Werror=` for the flags and deleting the `[-W..., Werror=...]` brackets,
@@ -990,7 +996,7 @@ A derived Typeable instance is an error with no flag as well (2026-12-14,
 `deriving instance Typeable T` (of a promoted constructor or a data family
 too), stops the module (GHC-90584), under `-w` too; GHC skipped it with a
 warning in `-Wall`, every type having had its instance since 7.10, and the
-instance is still skipped. The fix is textual: `_build-work/rewrite-dt.rb`
+instance is still skipped. The fix is textual: `tools/rewrite-dt.rb`
 (`scan`, `fix`, `--corpus` for the manifest paths and vendored copies)
 deletes the Typeable item of a deriving clause (the clause when alone), a
 standalone declaration whose derived class is Typeable (a context naming
@@ -1035,7 +1041,7 @@ type). The flag was outside `-Wall`, so nothing had measured it: a Hadrian
 build into `_build-measure` with `"*.*.ghc.hs.opts += -Widentities"` is the
 tree's record (62 sites), the sweep the test roots' (50) and a wrapper-root
 corpus build the corpus's (294 in 159 files; the typecheck scan saw 267).
-`_build-work/rewrite-id.rb` rewrites a site list by shape (`f x`, `f (e)`,
+`tools/rewrite-id.rb` rewrites a site list by shape (`f x`, `f (e)`,
 `f $ e`, `f <$> e`, `f >$< p`, `f >>> g`, `f . g`, `g . f`, `g . f $ e`,
 `fmap f e`, `map f xs`, `map f . g`, a bare `f` to `id` with `id` added to
 an explicit Prelude import; a composition's `. f` goes before a following
@@ -1061,7 +1067,7 @@ accepted in every such position (a data or newtype instance head, a
 GADT-style head, a kind annotation: `(_ :: _)`), or `_name` for a variable
 an explicit `forall` binds, since a wildcard cannot be a telescope binder
 and the binder occurs twice (telescope and pattern, or telescope and a
-binder's kind): `_build-work/rewrite-utp.rb` does both from a site list
+binder's kind): `tools/rewrite-utp.rb` does both from a site list
 (`path<TAB>line<TAB>col<TAB>name`), reading the left-hand side forward to
 its `=`, `where` or `::`, and logs each replacement for `shift-utp.rb`,
 which moves the columns an expected output names after it on the same line.
@@ -1085,7 +1091,7 @@ message wraps onto its next line, which hid servant's `description` and
 bootstrap compiler, whose check does not report a variable nested in a
 pattern (`XRec (GhcPass p) a = XRecGhc a` passes GHC 9.14.1), so only
 haddock's typecheck pass of a test run reads them with the fork's compiler,
-stopping at the first failing module: `_build-work/scan-tf-text.rb` scans
+stopping at the first failing module: `tools/scan-tf-text.rb` scans
 `compiler/` and `ghc/` by text for such variables (168 sites in 13 files,
 nearly all `(GhcPass p)` extension-point instances of GHC.Hs), and the
 haddock command of a failed run, rerun from the repo root with
@@ -1176,7 +1182,7 @@ variable it mentions is closed, and `-Wsimplifiable-class-constraints` and
 spelling. A local binding used at two types, or passed where a rank-2
 argument is expected (SYB's gfoldl and gunfold helpers, bytestring's
 `builder` steps), takes a signature, whose type `-Wmissing-local-signatures`
-reports with `-XNoMonoLocalBinds` (`_build-work/mlb-fix.rb`, `--tree` with
+reports with `-XNoMonoLocalBinds` (`tools/mlb-fix.rb`, `--tree` with
 `--src DIR` for a test program; `mlb-fix-all.rb` over a scan); a variable of
 the enclosing signature needs a top-level forall there, which then captures
 every where-bound signature reusing the name (rename the outer one:
@@ -1187,12 +1193,12 @@ NoMonoLocalBinds pragma overrides `-XMonoLocalBinds` on the command line, so
 its module is measured only after the strip; Hadrian's keep-going stops at a
 package's first failing modules, so a deep package (Cabal took sixteen
 rounds) is measured by a one-shot typecheck of every module against the live
-root's interfaces (`_build-work/oneshot-mlb.rb CMDLINE SRC HIDIR OUT`, the
+root's interfaces (`tools/oneshot-mlb.rb CMDLINE SRC HIDIR OUT`, the
 command line copied from a failed compile in the log, `SIGS=1` for the
 inferred types); and `typecheck.rb` read a component without
 `default-language` as the fork's GHC2024, where Cabal takes Haskell98
 (fixed). A fix in one corpus copy goes to every copy whose original is
-identical (`_build-work/sync-copies.rb`). Tests whose point needed a
+identical (`tools/sync-copies.rb`). Tests whose point needed a
 generalised local binding go (MutRec, T6078, T11339d) or become compile
 tests (T11948). The tier runs then found, in four rounds, what the scan
 could not reach: identities a monomorphic local creates in nine packages,
@@ -1329,19 +1335,19 @@ GB). A module whose need is sane carries an `OPTIONS_GHC
 100,000, purescript's Entailment 50,000, pandoc's Docx reader 20,000. The
 measurement is a one-shot typecheck of every compiler module with the stage0
 compiler of the failed build and Hadrian's flags
-(`_build-work/scan-compiler-pmc.rb`, `bucket-pmc.rb` for the limit each
+(`tools/scan-compiler-pmc.rb`, `bucket-pmc.rb` for the limit each
 needs, `scan-alloc-pmc.rb` for the cost), `build-warnings/sweep.rb` with
 that compiler, and `external-packages/typecheck.rb` over every corpus
-component with `TYPECHECK_GHC` set to it (`_build-work/scan-corpus-pmc.rb`;
+component with `TYPECHECK_GHC` set to it (`tools/scan-corpus-pmc.rb`;
 the tool reads a component's `common` stanzas now, purescript's
 default-extensions being in one); the tier runs still found the four corpus
 packages that scan had missed (a tool failure, a false pass, a `common`
 stanza, a package blocked behind another), so a typecheck scan is a first
 pass, not the record. A restructuring of the native code generator or of a
 folding-rule table is verified against HEAD's compiler, built in the live
-root with `compiler/` stashed (`_build-work/build-head.rb`, 12 minutes; its
+root with `compiler/` stashed (`tools/build-head.rb`, 12 minutes; its
 binary and libHSghc snapshotted, the root rebuilt afterwards):
-`_build-work/asm-diff.rb` compiles the SIMD tests under two instruction sets
+`tools/asm-diff.rb` compiles the SIMD tests under two instruction sets
 and 100 compiler modules at -O2 to assembly with both compilers, the limit
 pinned, and compares byte for byte, with the compiler's allocation per
 compilation (the X86 and ConstantFold rewrites of 2026-12-09: 288 files
@@ -1421,7 +1427,7 @@ corpus, where the flag was in `-Wall` and the tier logs of cabal's
 parallel builds carry no warnings, is measured by a build through a
 wrapper root whose `ghc` appends `-Wwarn -Wincomplete-record-selectors`
 and writes each invocation's cwd and stderr to a file
-(`_build-work/make-wrap-root-irs.rb`, `irs-sites.rb`: 142 sites in 39
+(`tools/make-wrap-root-irs.rb`, `irs-sites.rb`: 142 sites in 39
 files, 16 packages and their copies). A typechecker error stops the
 desugarer, so a test with both kinds of site is split (T24891, T24891a).
 `typecheck.rb` evaluates a cabal `flag(..)` condition from the plan now
@@ -1456,13 +1462,13 @@ GHC.Tc.Module's `it` binding); the compiler's Var setters match `Id {}` or
 pragmas, found by grep (20 modules: 14 of the compiler with 23 sites in 11
 of them, the other three stale; haddock's four, check-exact's and
 ghc-internal's IntTable stale) and typechecked one-shot with the pragma
-dropped and the flag forced (`_build-work/scan-iru.rb`, the stage0 compiler
+dropped and the flag forced (`tools/scan-iru.rb`, the stage0 compiler
 and Hadrian's flags; `oneshot-iru.rb` chains modules whose interfaces
 changed through a private copy of the build's, which the home-unit cheap
 check cannot do for a DsMessage of the copy against the package's);
 `build-warnings/sweep.rb --flag incomplete-record-updates --code 62161` for
 the test roots (20 sites in 11 files, filtered on "In a record update", the
-code being shared); `_build-work/scan-corpus-iru.rb`, which runs
+code being shared); `tools/scan-corpus-iru.rb`, which runs
 `external-packages/typecheck.rb` over every component of the corpus with the
 flag forced (15 sites in 4 packages; about 50 components the tool cannot
 typecheck hide theirs, so the tier runs are the record); the testsuite run
@@ -1489,10 +1495,10 @@ the list non-empty, and `import qualified Data.List.NonEmpty as NE` after
 the module's first import, since the last may sit under CPP. The sites were
 found from HIE files, which name the function and the argument's span:
 `build-warnings/sweep.rb --hie` for the test roots,
-`_build-work/scan-hie-compiler.rb` (one-shot, Hadrian's flags) for the
-compiler, `_build-work/scan-hie-corpus.rb` (`typecheck.rb` with
+`tools/scan-hie-compiler.rb` (one-shot, Hadrian's flags) for the
+compiler, `tools/scan-hie-corpus.rb` (`typecheck.rb` with
 `-fwrite-ide-info`, over `bench:` components too) for the corpus;
-`_build-work/hie-sites/` lists them (`hie-sites`, `collect.rb`) and rewrites
+`tools/hie-sites/` lists them (`hie-sites`, `collect.rb`) and rewrites
 them (`rewrite.rb`: nested sites innermost first, a layout block a keyword
 after the site opens re-indented, the names the replacement needs added to
 the Prelude import list). The blind spots, each edited by hand: a module
@@ -1535,7 +1541,7 @@ and a table string must spell the generated text's backslashes doubled
 manifest's own notes name the flags. The corpus's HIE scan covered only the
 components `typecheck.rb` could typecheck, and the tier runs then failed in
 test suites, benchmarks, Setup scripts and happy grammars that import the
-four by name: `_build-work/xp-text-fix/scan-corpus-imports.rb` finds the
+four by name: `tools/xp-text-fix/scan-corpus-imports.rb` finds the
 import items and hiding entries of the list modules over the corpus text
 (each is an error of its own) and the bare uses in modules importing Prelude
 whole, `fix-xp-corpus.rb` drops the items and entries and rewrites each bare
