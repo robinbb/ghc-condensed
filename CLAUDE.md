@@ -296,8 +296,9 @@ regenerate the parser and lexer for the same check.
   test. A harness run can leave a GHCi server behind that grows without
   bound (49 GB on 2026-12-15, which stopped a tier run; 27 GB on 2026-12-16,
   which held tier 2 at its 3,600 s bound, and a rerun was clean): check
-  `pgrep -x ghc` after each run, and record the server's `/proc/PID/cwd`
-  and open files before killing it, to find the test, still unknown.
+  `pgrep -x ghc` after each run. Seven runs did not reproduce it. The
+  harness never changes a server's directory, so to name the test run it
+  without `--hide-successes`: the hung one has no result line.
 - `dist/` grows by one directory per compiler build. `check.rb --clean`
   removes the other compilers' dists but then runs a tier; to clean alone,
   recompute the digest (SHA-256 of `stage1/bin/ghc`, the `libHSghc` shared

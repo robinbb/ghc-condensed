@@ -6,13 +6,16 @@ Tests that fail now and did not fail on the fork's first test run (taken as
 the fork point's state), or whose cause is open. Addressed one at a time,
 first; the cabal-testsuite items join its pending repair commit.
 
-- Open (2026-12-16): a cabal-testsuite GHCi server (`ghc --interactive`
-  with the cabal-testsuite package) can grow without bound and hold the
-  harness: 49 GB on 2026-12-15, 27 GB after 45 minutes in the clean-build
-  run of 2026-12-16, which stopped tier 2 at its 3,600 s bound. A rerun was
-  clean, as was tier 3's run of the same harness. The test is unknown:
-  find it (the server's cwd and open files, or the harness's per-test
-  timing over repeated runs) and fix or delete it.
+- Closed, not reproduced (2026-12-16): a cabal-testsuite GHCi server (`ghc
+  --interactive` with the cabal-testsuite package) can grow without bound
+  and hold the harness: 49 GB on 2026-12-15 (an orphan of a killed run),
+  27 GB after 45 minutes in the clean-build run of 2026-12-16, which
+  stopped tier 2 at its 3,600 s bound. Seven harness runs as check.rb runs
+  it (the corpus ghc first on PATH, stdin an open pipe), with every result
+  shown, all ended in about 150 s with the two known failures, no server
+  above 2 GB; closed at the user's word. The harness never changes a
+  server's directory, so its cwd names nothing: drop `--hide-successes`
+  and the hung test is the one without a result line.
 - Done (2026-12-16): the tests that need an external site, found by
   running tiers 1 to 3 in a loopback-only network namespace against the
   online run, are gone or not run (the user's choices): cabal-testsuite's
