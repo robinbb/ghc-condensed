@@ -294,6 +294,15 @@ regenerate the parser and lexer for the same check.
   (`no-implicit-prelude.txt`; the RebindableSyntax ones, which get no
   block, also in `rebindable-syntax.txt`), since the tool cannot tell them
   apart afterwards; only a pragma or cabal field counts, not a comment.
+  The pass edits every Haskell file under a package path, so a file a test
+  reads as text gets the imports too: pandoc's org reader tests include
+  `test/command/6466-*.hs` and `3510-src.hs` by line range, and failed from
+  2026-11-30 until those were restored (2026-12-16). The audit that day
+  compared the files the pass edited with the `.hi` files of the dist's
+  build trees and with the module paths the cabal files allow: of the 370
+  edited files no component compiles, all but pandoc's five are examples,
+  benchmarks, tools and dead code, which need the imports if they are ever
+  built.
 - Strip only the manifest package paths plus `projects/*/vendored/*`, as
   `add.rb` does. `Strip.tree` over the whole directory rewrites unbuilt
   sibling packages and parser fixtures. After a strip, grep the bare name
