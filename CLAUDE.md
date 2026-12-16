@@ -148,10 +148,15 @@ hadrian/build test ... --test-accept --only="T1 T2"
 ruby external-packages/check.rb --tier N --build-root _build-lateccs
 ```
 
-- A clean build takes about 20 minutes on this 28-core machine, the
-  testsuite about 10. Hadrian exits 1 on any unexpected failure. Use
-  `--keep-going` after a typechecker change so every independent failure
-  shows in one pass.
+- A clean build (`git clean -xdf`, `./boot && configure_ghc`, the build)
+  took 1,168 s on this 28-core machine on 2026-12-16: 11 s to boot and
+  configure, 1,157 s to build. The testsuite took 593 s (11,781 expected
+  passes, 107 expected failures, 36 fragile, nothing unexpected), and the
+  corpus tiers on the fresh dist 724 s, 960 s and 1,443 s with no unexpected
+  result; tier 2 is a rerun on the warm dist after a cabal-testsuite hang
+  (below), its fresh builds took 631 s. These are the reference for later
+  runs. Hadrian exits 1 on any unexpected failure. Use `--keep-going` after
+  a typechecker change so every independent failure shows in one pass.
 - Spell `--skip-test=` out: `--skip=` is ambiguous with `--skip-perf` and
   `--skip-depends`. Pass `--build-root` consistently; the flavour is cached
   per root and the wrong one is silently reused. Pass `--summary` too:
@@ -184,11 +189,12 @@ ruby external-packages/check.rb --tier N --build-root _build-lateccs
   (Test/Command.hs), both total now. Done 2026-12-14 for 9.12.2 to 9.14.1.
 - Warnings: compare the log of a plain build, never of a `test` run
   (haddock's typecheck-only pass adds about 76 selector warnings). When
-  stage 0 rebuilt, up to 15 pre-existing stage-0 sites appear above the
-  baseline: report them as pre-existing and move on. The 54 cpp `error:`
-  lines about `HAVE_LIBZSTD` redefinition are in every log. Refresh the
-  baseline with `warnings.rb extract` only when a change is meant to alter
-  it, and say so in the commit.
+  stage 0 rebuilt, pre-existing stage-0 sites appear above the baseline, 70
+  in 32 entries after a clean build (2026-12-16): report them as
+  pre-existing and move on. The 54 cpp `error:` lines about `HAVE_LIBZSTD`
+  redefinition are in every log. Refresh the baseline with `warnings.rb
+  extract` only when a change is meant to alter it, and say so in the
+  commit.
 - The testsuite comparison collapses all whitespace before comparing, so the
   `diff -uw` it prints never fails on blank lines or re-wrapping: look for
   shifted line numbers and real text. `--test-accept --only=...` rewrites
@@ -239,9 +245,10 @@ regenerate the parser and lexer for the same check.
   a fresh dist, one step at a time, nothing else running. `--all` builds the
   tier 3 project alone, so its timings compare with nothing.
 - Report the tier 1 to 3 build and test timings against the previous
-  fresh-dist run, recorded in the last removal commit's message. A figure
-  far off means a step did not run as expected. Test steps on a fresh dist
-  are slower than on a warm one because each `cabal test` reconfigures.
+  fresh-dist run, recorded in the clean-build item of "Building and testing"
+  (2026-12-16) or in a later removal commit's message, whichever is newer. A
+  figure far off means a step did not run as expected. Test steps on a fresh
+  dist are slower than on a warm one because each `cabal test` reconfigures.
 - Known failures are recorded in `manifest.yaml` (`expected:`). A "Failed to
   build X ... during the configure step" with no compile error is a cabal
   parallel-reconfigure race: rerun with `--only X` before believing it.
@@ -287,8 +294,10 @@ regenerate the parser and lexer for the same check.
   UntrimmedImport), and in cabal-install's own suites the unit tests' git
   clone of zlib and integration-tests2's `cabal update` and haddock-project
   test. A harness run can leave a GHCi server behind that grows without
-  bound (49 GB on 2026-12-15, which stopped a tier run): check `pgrep -x
-  ghc` after each run.
+  bound (49 GB on 2026-12-15, which stopped a tier run; 27 GB on 2026-12-16,
+  which held tier 2 at its 3,600 s bound, and a rerun was clean): check
+  `pgrep -x ghc` after each run, and record the server's `/proc/PID/cwd`
+  and open files before killing it, to find the test, still unknown.
 - `dist/` grows by one directory per compiler build. `check.rb --clean`
   removes the other compilers' dists but then runs a tier; to clean alone,
   recompute the digest (SHA-256 of `stage1/bin/ghc`, the `libHSghc` shared
