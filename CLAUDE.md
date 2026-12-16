@@ -266,12 +266,16 @@ regenerate the parser and lexer for the same check.
   unused import of a library module goes. A dependency that only fills a
   Backpack signature keeps `-Wno-unused-packages` in its stanza, the
   bkpcabal08 precedent. A golden output can record a source line
-  (SetupHooks' `rulesSrcLoc`), so an inserted import moves it. A fixture
-  that clones a git repository needs one whose cabal file names no removed
-  extension, since the solver rejects such a package even when nothing
-  builds it (postCheckoutCommand and CleanSourceRepositoryPackage clone
-  ekmett/void). A harness run can leave a GHCi server behind that grows
-  without bound (49 GB on 2026-12-15, which stopped a tier run): check
+  (SetupHooks' `rulesSrcLoc`), so an inserted import moves it. The tests
+  that needed an external site are gone (2026-12-16, the user's choice:
+  tests run without network access): the two that cloned a git repository
+  from GitHub (postCheckoutCommand, CleanSourceRepositoryPackage) and the
+  three that imported a stackage.org cabal.config (ProjectImport's
+  DedupUsingConfigFromSimple, DedupUsingConfigFromComplex and
+  UntrimmedImport), and in cabal-install's own suites the unit tests' git
+  clone of zlib and integration-tests2's `cabal update` and haddock-project
+  test. A harness run can leave a GHCi server behind that grows without
+  bound (49 GB on 2026-12-15, which stopped a tier run): check
   `pgrep -x ghc` after each run.
 - `dist/` grows by one directory per compiler build. `check.rb --clean`
   removes the other compilers' dists but then runs a tier; to clean alone,

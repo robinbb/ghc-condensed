@@ -394,7 +394,9 @@ if opts[:tests]
       puts "testing #{name}#{args ? " (#{args})" : ''}; log: #{log}"
       cmd = entry_common[name] + ['test', '--test-show-details=direct']
       cmd << "--test-options=#{args}" if args
-      cmd << name
+      # `test_suites` names the suites to run where a package's others
+      # need the network (http-client's spec); by default all of them.
+      cmd.concat(e['test_suites'] ? e['test_suites'].map { |s| "#{name}:test:#{s}" } : [name])
       ok, secs = stream(cmd, log, echo: /^(Test suite .* (passed|failed)|Failed|Error)/, env: env)
       total += secs
       status = test_outcome(log, name) unless ok || status == 'NOBUILD'

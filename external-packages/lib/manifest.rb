@@ -20,6 +20,8 @@
 #               values may use the placeholders of test_exec (optional)
 #     test_runs: argument strings for the test executable, one cabal test
 #               run each, when a subset of its tests is wanted (optional)
+#     test_suites: the names of the test suites to run, when the others
+#               need the network (optional; all of them by default)
 #     test_exec: { exe: NAME, args: [...], cwd: DIR } when the package's
 #               tests are run by one of its executables rather than a
 #               test suite (cabal-testsuite); args and env values may use

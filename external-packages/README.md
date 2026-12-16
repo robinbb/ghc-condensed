@@ -109,6 +109,21 @@ haddock-library 1.11.0 for pandoc while the tree ships 1.12.0).
   entry and requires all to pass. shake's harness runs one named test
   per invocation and its full suite takes minutes (three of them in
   random testing alone), so shake runs a core subset.
+- **No network.** The tests run without network access (decided
+  2026-12-16): a test that needs an external site fails whenever the
+  site does, which says nothing about this compiler. A package's
+  `test_suites:` field names the suites to run when its others need the
+  network (http-client runs `spec-nonet`, not `spec`, which fetches
+  httpbin.org), and `tests: build` builds a suite without running it
+  (http-client-tls, whose suite fetches httpbin.org and badssl.com). To
+  check, run the tiers in a network namespace with loopback only, mapped
+  back to the caller's uid: `unshare -rn sh -c 'ip link set lo up; exec
+  unshare -U --map-user=UID --map-group=GID nix develop --offline
+  --command ruby external-packages/check.rb --tier N ...'`; dbus's TCP
+  transport tests then fail on getaddrinfo's AI_ADDRCONFIG for
+  localhost, which needs a configured non-loopback interface, so add a
+  dummy one (`ip link add dummy0 type dummy`, with an address) to tell
+  that apart.
 - **Flags.** When a package's automatic cabal flag is keyed on a bound
   that `allow-newer` relaxes (path chooses its os-string branch by
   `filepath < 1.5`), the manifest's `flags:` field forces the right

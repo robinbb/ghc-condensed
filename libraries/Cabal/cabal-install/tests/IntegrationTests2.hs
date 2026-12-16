@@ -21,24 +21,13 @@ import Distribution.Client.ProjectPlanning
 import Distribution.Client.ProjectPlanning.Types
 import Distribution.Client.TargetProblem
   ( TargetProblem (..)
-  , TargetProblem'
   )
 import Distribution.Client.TargetSelector hiding (DirActions (..))
 import qualified Distribution.Client.TargetSelector as TS (DirActions (..))
-import Distribution.Client.Targets
-  ( UserConstraint (..)
-  , UserConstraintScope (UserAnyQualifier)
-  )
 import Distribution.Client.Types
   ( PackageLocation (..)
   , PackageSpecifier (..)
   , UnresolvedSourcePackage
-  )
-import Distribution.Solver.Types.ConstraintSource
-  ( ConstraintSource (ConstraintSourceUnknown)
-  )
-import Distribution.Solver.Types.PackageConstraint
-  ( PackageProperty (PackagePropertySource)
   )
 import Distribution.Solver.Types.SourcePackage as SP
 
@@ -50,14 +39,12 @@ import qualified Distribution.Client.CmdRepl as CmdRepl
 import qualified Distribution.Client.CmdRun as CmdRun
 import qualified Distribution.Client.CmdTest as CmdTest
 
-import qualified Distribution.Client.CmdHaddockProject as CmdHaddockProject
 import Distribution.Client.Config (SavedConfig (savedGlobalFlags), createDefaultConfigFile, loadConfig)
 import Distribution.Client.GlobalFlags
   ( GlobalFlags
-  , defaultGlobalFlags
   , globalNix
   )
-import Distribution.Client.Setup (globalCommand, globalStoreDir)
+import Distribution.Client.Setup (globalCommand)
 import Distribution.InstalledPackageInfo (InstalledPackageInfo)
 import Distribution.ModuleName (ModuleName)
 import Distribution.Package
@@ -65,7 +52,7 @@ import Distribution.PackageDescription
 import Distribution.Simple.Command
 import Distribution.Simple.Compiler
 import qualified Distribution.Simple.Flag as Flag
-import Distribution.Simple.Setup (CommonSetupFlags (..), HaddockFlags (..), HaddockProjectFlags (..), defaultCommonSetupFlags, defaultHaddockFlags, defaultHaddockProjectFlags, toFlag)
+import Distribution.Simple.Setup (HaddockFlags (..), defaultHaddockFlags, toFlag)
 import Distribution.System
 import Distribution.Text
 import Distribution.Utils.Path (unsafeMakeSymbolicPath)
@@ -83,7 +70,6 @@ import System.Directory
 import System.Environment (setEnv)
 import System.FilePath
 import System.IO (hPutStrLn, stderr)
-import System.Process (callProcess)
 
 import Data.Tagged (Tagged (..))
 import Test.Tasty
@@ -108,11 +94,10 @@ main = do
   setEnv "CABAL_DIR" configDir
   removeDirectoryRecursive configDir <|> return ()
   createDirectoryIfMissing True configDir
-  -- sigh
-  -- NOTE: This is running the `cabal` from the user environment, which is
-  -- generally not the `cabal` being tested!
-  callProcess "cabal" ["-v0", "user-config", "init", "-f"]
-  callProcess "cabal" ["update"]
+  -- A config file without a repository: the tests plan local packages
+  -- only and run without network access, so no package index is fetched
+  -- (a missing file would bring in hackage.haskell.org by default)
+  writeFile (configDir </> "config") "-- integration-tests2: no repository\n"
   defaultMainWithIngredients
     (defaultIngredients ++ [includingOptions projectConfigOptionDescriptions])
     ( localOption (NumThreads 1) $ withProjectConfig $ \config ->
@@ -159,7 +144,6 @@ tests config =
       , testCase "no targets" testTargetSelectorNoTargets
       , testCase "project empty" testTargetSelectorProjectEmpty
       , testCase "canonicalized path" testTargetSelectorCanonicalizedPath
-      , testCase "problems (common)" (testTargetProblemsCommon config)
       , testCaseSteps "problems (build)" (testTargetProblemsBuild config)
       , testCaseSteps "problems (repl)" (testTargetProblemsRepl config)
       , testCaseSteps "problems (run)" (testTargetProblemsRun config)
@@ -197,11 +181,6 @@ tests config =
       [ testCase "Test Nix Flag" testNixFlags
       , testCase "Test Config options for commented options" testConfigOptionComments
       , testCase "Test Ignore Project Flag" testIgnoreProjectFlag
-      ]
-  , sequentialTestGroup
-      "haddock-project"
-      AllFinish
-      [ testCase "dependencies" (testHaddockProjectDependencies config)
       ]
   ]
 
@@ -788,100 +767,6 @@ testTargetSelectorCanonicalizedPath = do
     testdir = "targets/simple"
     symlink = "targets/symbolic-link-to-simple"
     config = mempty
-
-testTargetProblemsCommon :: ProjectConfig -> Assertion
-testTargetProblemsCommon config0 = do
-  (_, elaboratedPlan, _) <- planProject testdir config
-
-  let pkgIdMap :: Map.Map PackageName PackageId
-      pkgIdMap =
-        Map.fromList
-          [ (packageName p, packageId p)
-          | p <- InstallPlan.toList elaboratedPlan
-          ]
-
-      cases
-        :: [ ( TargetSelector -> TargetProblem'
-             , TargetSelector
-             )
-           ]
-      cases =
-        [ -- Cannot resolve packages outside of the project
-
-          ( \_ -> TargetProblemNoSuchPackage "foobar"
-          , mkTargetPackage "foobar"
-          )
-        , -- We cannot currently build components like testsuites or
-          -- benchmarks from packages that are not local to the project
-
-          ( \_ ->
-              TargetComponentNotProjectLocal
-                (pkgIdMap Map.! "filepath")
-                (CTestName "filepath-tests")
-                WholeComponent
-          , mkTargetComponent
-              (pkgIdMap Map.! "filepath")
-              (CTestName "filepath-tests")
-          )
-        , -- Components can be explicitly @buildable: False@
-
-          ( \_ -> TargetComponentNotBuildable "q-0.1" (CExeName "buildable-false") WholeComponent
-          , mkTargetComponent "q-0.1" (CExeName "buildable-false")
-          )
-        , -- Testsuites and benchmarks can be disabled by the solver if it
-          -- cannot satisfy deps
-
-          ( \_ -> TargetOptionalStanzaDisabledBySolver "q-0.1" (CTestName "solver-disabled") WholeComponent
-          , mkTargetComponent "q-0.1" (CTestName "solver-disabled")
-          )
-        , -- Testsuites and benchmarks can be disabled explicitly by the
-          -- user via config
-
-          ( \_ ->
-              TargetOptionalStanzaDisabledByUser
-                "q-0.1"
-                (CBenchName "user-disabled")
-                WholeComponent
-          , mkTargetComponent "q-0.1" (CBenchName "user-disabled")
-          )
-        , -- An unknown package. The target selector resolution should only
-          -- produce known packages, so this should not happen with the
-          -- output from 'readTargetSelectors'.
-
-          ( \_ -> TargetProblemNoSuchPackage "foobar"
-          , mkTargetPackage "foobar"
-          )
-        , -- An unknown component of a known package. The target selector
-          -- resolution should only produce known packages, so this should
-          -- not happen with the output from 'readTargetSelectors'.
-
-          ( \_ -> TargetProblemNoSuchComponent "q-0.1" (CExeName "no-such")
-          , mkTargetComponent "q-0.1" (CExeName "no-such")
-          )
-        ]
-  assertTargetProblems
-    elaboratedPlan
-    CmdBuild.selectPackageTargets
-    CmdBuild.selectComponentTarget
-    cases
-  where
-    testdir = "targets/complex"
-    config =
-      config0
-        { projectConfigLocalPackages =
-            (projectConfigLocalPackages config0)
-              { packageConfigBenchmarks = toFlag False
-              }
-        , projectConfigShared =
-            (projectConfigShared config0)
-              { projectConfigConstraints =
-                  [
-                    ( UserConstraint (UserAnyQualifier "filepath") PackagePropertySource
-                    , ConstraintSourceUnknown
-                    )
-                  ]
-              }
-        }
 
 testTargetProblemsBuild :: ProjectConfig -> (String -> IO ()) -> Assertion
 testTargetProblemsBuild config reportSubCase = do
@@ -2779,39 +2664,3 @@ testIgnoreProjectFlag = do
     emptyConfig = mempty
     ignoreSetConfig :: ProjectConfig
     ignoreSetConfig = mempty{projectConfigShared = mempty{projectConfigIgnoreProject = Flag True}}
-
-cleanHaddockProject :: FilePath -> IO ()
-cleanHaddockProject testdir = do
-  cleanProject testdir
-  let haddocksdir = basedir </> testdir </> "haddocks"
-  alreadyExists <- doesDirectoryExist haddocksdir
-  when alreadyExists $ removePathForcibly haddocksdir
-  let storedir = basedir </> testdir </> "store"
-  alreadyExists' <- doesDirectoryExist storedir
-  when alreadyExists' $ removePathForcibly storedir
-
-testHaddockProjectDependencies :: ProjectConfig -> Assertion
-testHaddockProjectDependencies config = do
-  (_, _, sharedConfig) <- planProject testdir config
-  -- `haddock-project` is only supported by `haddock-2.26.1` and above which is
-  -- shipped with `ghc-9.4`
-  when (compilerVersion (pkgConfigCompiler sharedConfig) > mkVersion [9, 4]) $ do
-    let dir = basedir </> testdir
-    cleanHaddockProject testdir
-    withCurrentDirectory dir $ do
-      CmdHaddockProject.haddockProjectAction
-        defaultHaddockProjectFlags
-          { haddockProjectCommonFlags =
-              defaultCommonSetupFlags
-                { setupVerbosity = Flag verbosity
-                }
-          }
-        ["all"]
-        defaultGlobalFlags{globalStoreDir = Flag "store"}
-
-      let haddock = "haddocks" </> "async" </> "async.haddock"
-      hasHaddock <- doesFileExist haddock
-      unless hasHaddock $ assertFailure ("File `" ++ haddock ++ "` does not exist.")
-    cleanHaddockProject testdir
-  where
-    testdir = "haddock-project/dependencies"

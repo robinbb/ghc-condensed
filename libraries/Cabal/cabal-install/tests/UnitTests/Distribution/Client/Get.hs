@@ -3,14 +3,13 @@ module UnitTests.Distribution.Client.Get (tests) where
 
 import Prelude (fromInteger)
 
-import Data.List (elem, lines, map, reverse, take, words, (++))
+import Data.List (reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False, True))
 import Data.Function (($))
-import Data.String (String)
 import Text.Show (Show(show))
-import System.IO (IO, readFile, writeFile)
+import System.IO (IO, writeFile)
 import Prelude (undefined)
 
 import Distribution.Client.Get
@@ -28,12 +27,10 @@ import Data.Typeable
 import System.Directory
 import System.Exit
 import System.FilePath
-import System.IO.Error
 
 import Test.Tasty
 import Test.Tasty.HUnit
 import Test.Utils.TempTestDir (withTestDir)
-import UnitTests.Options (RunNetworkTests (..))
 
 tests :: [TestTree]
 tests =
@@ -48,15 +45,7 @@ tests =
       , testCase "repo destination exists" testRepoDestinationExists
       , testCase "git fetch failure" testGitFetchFailed
       ]
-  , askOption $ \(RunNetworkTests doRunNetTests) ->
-      testGroup "forkPackages, network tests" $
-        includeTestsIf doRunNetTests $
-          [ testCase "git clone" testNetworkGitClone
-          ]
   ]
-  where
-    includeTestsIf True xs = xs
-    includeTestsIf False _ = []
 
 verbosity :: Verbosity
 verbosity = Verbosity.silent -- for debugging try verbose
@@ -212,51 +201,6 @@ testGitFetchFailed =
         clonePackagesFromSourceRepo verbosity tmpdir Nothing [] pkgrepos
     e1 @?= ClonePackageFailedWithExitCode pkgidfoo repo' "git" (ExitFailure 128)
 
-testNetworkGitClone :: Assertion
-testNetworkGitClone =
-  withTestDir verbosity "repos" $ \tmpdir -> do
-    let repo1 =
-          (emptySourceRepo RepoHead)
-            { repoType = Just (KnownRepoType Git)
-            , repoLocation = Just "https://github.com/haskell/zlib.git"
-            }
-    clonePackagesFromSourceRepo
-      verbosity
-      tmpdir
-      Nothing
-      []
-      [(mkpkgid "zlib1", [repo1])]
-    assertFileContains (tmpdir </> "zlib1/zlib/zlib.cabal") ["name:", "zlib"]
-
-    let repo2 =
-          (emptySourceRepo RepoHead)
-            { repoType = Just (KnownRepoType Git)
-            , repoLocation = Just (tmpdir </> "zlib1")
-            }
-    clonePackagesFromSourceRepo
-      verbosity
-      tmpdir
-      Nothing
-      []
-      [(mkpkgid "zlib2", [repo2])]
-    assertFileContains (tmpdir </> "zlib2/zlib/zlib.cabal") ["name:", "zlib"]
-
-    let repo3 =
-          (emptySourceRepo RepoHead)
-            { repoType = Just (KnownRepoType Git)
-            , repoLocation = Just (tmpdir </> "zlib1")
-            , repoTag = Just "0.5.0.0"
-            }
-    clonePackagesFromSourceRepo
-      verbosity
-      tmpdir
-      Nothing
-      []
-      [(mkpkgid "zlib3", [repo3])]
-    assertFileContains (tmpdir </> "zlib3/zlib.cabal") ["version:", "0.5.0.0"]
-  where
-    mkpkgid nm = PackageIdentifier (mkPackageName nm) (mkVersion [])
-
 -- ------------------------------------------------------------
 
 -- * HUnit utils
@@ -272,19 +216,3 @@ assertException action = do
       assertFailure $
         "expected exception of type "
           ++ show (typeOf (undefined :: e))
-
--- | Expect that one line in a file matches exactly the given words (i.e. at
--- least insensitive to whitespace)
-assertFileContains :: HasCallStack => FilePath -> [String] -> Assertion
-assertFileContains file expected = do
-  c <-
-    readFile file `catch` \e ->
-      if isDoesNotExistError e
-        then assertFailure $ "expected a file to exist: " ++ file
-        else throwIO e
-  unless (expected `elem` map words (lines c)) $
-    assertFailure $
-      "expected the file "
-        ++ file
-        ++ " to contain "
-        ++ show (take 100 expected)
