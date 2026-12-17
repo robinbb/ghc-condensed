@@ -94,17 +94,6 @@ redundant or ambiguous code (the unused-code family is done). The flags
 on by default leave the tree clean, so their work is the testsuite and the
 corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 
-- `-Wambiguous-fields` and `-Wderiving-defaults`, one commit, errors with
-  no flag (in progress 2026-12-17). An update `x { f = e }` of a field
-  several types in scope have, resolved only by the type pushed in or by a
-  signature on `x` (the type-directed disambiguation GHC deprecated,
-  proposal 366), stops the module (GHC-02256); the fix is a qualified
-  field (`x { M.f = e }`, the current module's own name included) or a
-  field set only one type has. A newtype's deriving clause with no
-  strategy for a class stock deriving cannot handle, under both
-  DeriveAnyClass and GeneralizedNewtypeDeriving, stops the module
-  (GHC-20042); GHC picked DeriveAnyClass. The fix is a
-  strategy (`deriving anyclass`, `deriving newtype`). Both on by default.
 - `-Wnoncanonical-monad-instances` and `-Wnoncanonical-monoid-instances`:
   a `return`, `(>>)` or `mappend` defined other than as `pure`, `(*>)` or
   `(<>)`, a second definition that can disagree with the first. On by
@@ -184,6 +173,12 @@ corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
   them behind Downsweep's pragma) and six of haddock's fixture comments
   became plain, eleven flag tests are compile_fail, and 29 corpus cabal
   files lose the flag.
+- `-Wambiguous-fields` and `-Wderiving-defaults` landed 2026-12-17 as
+  fe543786ce: an update only its type disambiguates and a deriving clause
+  leaving the choice between DeriveAnyClass and GeneralizedNewtypeDeriving
+  to GHC are errors with no flag; no tree or corpus site, 13 test sites (three run tests
+  rewritten, T5462Yes2 given strategies, T15839a/b deleted). Module
+  qualification separates only fields of different modules.
 
 ## Won't Do
 
