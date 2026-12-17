@@ -89,14 +89,7 @@ commit.
 Each item is done as a removal commit in the shape of the previous ones and
 Moved from this list to the Done section below when it lands.
 
-- When `-haddock` is on, `-Winvalid-haddock` is an error with no flag:
-  documentation comments (`-- |`, `-- ^`, `{-| -}`) are always collected, and
-  one in a position where it attaches to nothing (inside an expression, on a
-  `where`-bound binding) or a second one on an entity that already has one
-  stops the module instead of being discarded silently (GHC-94458 and
-  GHC-05641; `PsWarnHaddockInvalidPos`, `PsWarnHaddockIgnoreMulti`). The fix is
-  `--` for a comment that was never documentation, or moving the comment to the
-  thing it documents.
+None open (2026-12-17).
 
 ## Done
 
@@ -148,6 +141,12 @@ Moved from this list to the Done section below when it lands.
   names went from 1,256 tree and 755 corpus files, five flag-off tests
   went, five moved to TypeData or RoleAnnotations, and a cabal-testsuite
   fixture whose `other-extensions` field is its point names another one.
+- `-Winvalid-haddock` landed 2026-12-17 as 0958611db6: under `-haddock` a
+  documentation comment that attaches to nothing, or a second one for an
+  entity, is an error with no flag; 41 library and compiler sites (15 of
+  them behind Downsweep's pragma) and six of haddock's fixture comments
+  became plain, eleven flag tests are compile_fail, and 29 corpus cabal
+  files lose the flag.
 
 ## Won't Do
 
