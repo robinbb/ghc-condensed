@@ -989,9 +989,8 @@ See related Note [Wildcards in visible kind application] in GHC.Tc.Gen.HsType
 
 Note [Unused type variables in family instances]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-An unused type variable in a type-family instance is an error with no
-flag (it was the -Wunused-type-patterns warning). A type variable is
-considered used (i.e. cannot be turned into a wildcard) when
+An unused type variable in a type-family instance is an error. A type
+variable is considered used (i.e. cannot be turned into a wildcard) when
 
  * it occurs on the RHS of the family instance
    e.g.   type instance F a b = a    -- a is used on the RHS

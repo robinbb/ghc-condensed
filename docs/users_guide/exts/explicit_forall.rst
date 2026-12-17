@@ -32,8 +32,8 @@ Notes:
   :ref:`formal-instance-syntax` for more information.
 
 - A type variable in an explicit ``forall`` statement that is otherwise
-  unused is an error, with no flag to control it (see
-  :ref:`unused foralls <unused-foralls>`). For instance: ::
+  unused is an error (see :ref:`unused foralls <unused-foralls>`). For
+  instance: ::
 
     g :: forall a b. (b -> b)
 

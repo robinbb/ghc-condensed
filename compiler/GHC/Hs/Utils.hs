@@ -383,7 +383,7 @@ mkGroupByUsingStmt :: AnnTransStmt -> [ExprLStmt GhcPs] -> LHsExpr GhcPs
 
 -- The four statements below share this constructor application (an
 -- update of an empty statement's fields would be a record update that
--- may fail, an error in this compiler).
+-- may fail, an error).
 mkTransStmt :: AnnTransStmt -> TransForm -> [ExprLStmt GhcPs] -> LHsExpr GhcPs
             -> Maybe (LHsExpr GhcPs) -> StmtLR GhcPs GhcPs (LHsExpr GhcPs)
 mkTransStmt anns form ss u by = TransStmt { trS_ext = anns
@@ -1688,7 +1688,7 @@ and the implicit binders function will return
 This information is then used:
 
   - in the calls to GHC.Rename.Utils.checkUnusedRecordWildcard, to report
-    an error (no flag, in this fork) when a record wildcard binds no new
+    an error when a record wildcard binds no new
     variables (redundant record wildcard) or none of the bound variables are
     used (unused record wildcard).
   - in GHC.Rename.Utils.deprecateUsedRecordWildcard, to emit a warning

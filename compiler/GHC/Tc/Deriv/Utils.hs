@@ -823,8 +823,8 @@ record selectors or not. Therefore, we do not to issue a
 "Defined but not used: ‘bar’" warning for this module, since removing `bar`
 changes the program's behavior. This is the reason behind the [Name] part of
 the return type of `hasStockDeriving`—it tracks all of the record selector
-`Name`s for which the unused-top-level-binding error (an error with no
-flag in this compiler) should be suppressed.
+`Name`s for which the unused-top-level-binding error should be
+suppressed.
 
 Currently, the only three stock derived classes that require this are Read,
 Show, and Generic, as their derived code all depend on the record selectors

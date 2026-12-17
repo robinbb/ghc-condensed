@@ -1,20 +1,29 @@
 
-T17357.hs:26:1: warning: [-Woverlapping-patterns (in -Wdefault)]
+T17357.hs:26:1: error: [GHC-94210]
     Pattern match has inaccessible right hand side
     In an equation for ‘f’: f F True = ...
 
-T17357.hs:27:1: warning: [-Woverlapping-patterns (in -Wdefault)]
-    Pattern match has inaccessible right hand side
+T17357.hs:27:1: error: [GHC-53633]
+    Pattern match is redundant
     In an equation for ‘f’: f !_ True = ...
 
-T17357.hs:34:1: warning: [-Woverlapping-patterns (in -Wdefault)]
+T17357.hs:34:1: error: [GHC-94210]
     Pattern match has inaccessible right hand side
     In an equation for ‘f2’: f2 SF True = ...
 
-T17357.hs:35:1: warning: [-Woverlapping-patterns (in -Wdefault)]
-    Pattern match has inaccessible right hand side
+T17357.hs:35:1: error: [GHC-53633]
+    Pattern match is redundant
     In an equation for ‘f2’: f2 !_ True = ...
 
-T17357.hs:46:1: warning: [-Woverlapping-patterns (in -Wdefault)]
+T17357.hs:45:1: error: [GHC-53633]
+    Pattern match is redundant
+    In an equation for ‘f3’: f3 F = ...
+
+T17357.hs:46:1: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘f3’: f3 !_ = ...
+
+T17357.hs:55:1: error: [GHC-53633]
+    Pattern match is redundant
+    In an equation for ‘g’: g T = ...
+

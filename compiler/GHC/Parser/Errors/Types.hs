@@ -79,8 +79,8 @@ data PsMessage
    -}
    | PsWarnBidirectionalFormatChars (NonEmpty (PsLoc, Char, String))
 
-   {-| PsWarnTab is an error with no flag (the former -Wtabs warning) that
-       occurs when tabulations (tabs) are found in the code of a file; the
+   {-| PsWarnTab is an error that occurs when tabulations (tabs) are found
+       in the code of a file; the
        lexer counts them and reports the first.
 
        Test case(s): parser/should_fail/T12610
@@ -93,30 +93,26 @@ data PsMessage
    -}
    | PsWarnTab !Word -- ^ Number of other occurrences other than the first one
 
-   -- | Unrecognised pragma, an error with no flag (the former
-   -- -Wunrecognised-pragmas warning). First field is the actual pragma name
+   -- | Unrecognised pragma, an error. First field is the actual pragma name
    -- which might be empty. Second field is the set of valid candidate
    -- pragmas.
    | PsErrUnrecognisedPragma !String ![String]
-   -- | A file-header pragma in the module body, an error with no flag (the
-   -- former -Wmisplaced-pragmas warning).
+   -- | A file-header pragma in the module body, an error.
    | PsErrMisplacedPragma !FileHeaderPragmaType
 
    -- | A Haddock comment in a position where it documents nothing, an
-   -- error with no flag when -haddock is on (the former -Winvalid-haddock
-   -- warning).
+   -- error when -haddock is on.
    | PsErrHaddockInvalidPos
 
-   -- | A second Haddock comment for the same entity, an error with no flag
-   -- when -haddock is on (the former -Winvalid-haddock warning).
+   -- | A second Haddock comment for the same entity, an error when
+   -- -haddock is on.
    | PsErrHaddockIgnoreMulti
 
    -- | Pre qualified import with 'WarnPrepositiveQualifiedModule' enabled
    | PsWarnImportPreQualified !Bool -- is 'ImportQualifiedPost' enabled?
 
    -- | An operator spelling that some extension reads as syntax: a prefix
-   -- @$@, @$$@ or @%@, a prefix or tight infix @.@. An error with no flag in
-   -- this compiler; the former -Woperator-whitespace-ext-conflict.
+   -- @$@, @$$@ or @%@, a prefix or tight infix @.@. An error.
    | PsErrOperatorWhitespaceExtConflict !OperatorWhitespaceSymbol
 
    | PsWarnOperatorWhitespace !FastString !OperatorWhitespaceOccurrence

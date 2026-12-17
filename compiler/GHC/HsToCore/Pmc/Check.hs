@@ -306,7 +306,7 @@ are a superset of those represented by its two refinements {x≁True} and
 {x~True,y≁True}. But it is imprecise: the second clause is not detected as
 redundant, as it again covers the same non-empty subset of {}, and @f@ is
 reported as non-exhaustive with @f _ _@ missing, a superset of the actual
-missing matches. Here both reports are errors with no flag, so a spurious one
+missing matches. Here both reports are errors, so a spurious one
 would stop a module and a missed one would pass it. This compiler therefore
 reports nothing from such a check: 'throttle' still continues with the old
 set, marking the result 'Approximate', only so that the work until the match

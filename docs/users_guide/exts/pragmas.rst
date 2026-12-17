@@ -14,9 +14,8 @@ Pragmas all take the form ``{-# word ... #-}`` where ⟨word⟩ indicates the
 type of pragma, and is followed optionally by information specific to that
 type of pragma. Case is ignored in ⟨word⟩. The various values for ⟨word⟩
 that GHC understands are described in the following sections; a pragma with
-an unrecognised ⟨word⟩ is an error in this compiler (see :ref:`unrecognised
-pragmas <unrecognised-pragmas>`), except an ``HLINT`` pragma, which is
-ignored.
+an unrecognised ⟨word⟩ is an error (see :ref:`unrecognised pragmas
+<unrecognised-pragmas>`), except an ``HLINT`` pragma, which is ignored.
 
 Certain pragmas are *file-header pragmas*:
 
@@ -293,7 +292,7 @@ If no ``MINIMAL`` pragma is given in the class declaration, it is just as if
 a pragma ``{-# MINIMAL op1, op2, ..., opn #-}`` was given, where the
 ``opi`` are the methods that lack a default method in the class
 declaration. An instance that leaves out a method the pragma requires is
-an error in this compiler (see :ref:`missing methods <missing-methods>`).
+an error (see :ref:`missing methods <missing-methods>`).
 
 .. _inline-noinline-pragma:
 

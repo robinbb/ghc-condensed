@@ -1,5 +1,5 @@
--- #3263.  An ignored monadic binding is an error (GHC-81995, the former
--- -Wunused-do-bind warning, hard-coded on).
+-- #3263.  An ignored monadic binding is an error (GHC-81995): a body
+-- statement of a do block that discards a non-() result.
 
 module T3263 where
 

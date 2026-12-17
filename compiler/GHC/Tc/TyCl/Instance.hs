@@ -1976,9 +1976,9 @@ typechecker as a last resort.
 
 Note [Avoid inaccessible-code errors when deriving]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Inaccessible code is an error with no flag in this compiler (see
-TcRnInaccessibleCode), and derived instances for GADTs produce it by
-construction. Consider the following example (adapted from #8128):
+Inaccessible code is an error (see TcRnInaccessibleCode), and derived
+instances for GADTs produce it by construction. Consider the following
+example (adapted from #8128):
 
   data T a where
     MkT1 :: Int -> T Int
@@ -2346,8 +2346,7 @@ mkDefMethBind loc dfun_id clas sel_id dm_name dm_spec
 ----------------------
 
 -- | An instance that leaves out a method of the class's minimal complete
--- definition is an error with no flag (the warning of -Wmissing-methods,
--- a flag this fork deletes). See Note [Instances that cannot be used].
+-- definition is an error. See Note [Instances that cannot be used].
 reportUnsatisfiedMinimalDefinition :: ClassMinimalDef -> TcM ()
 reportUnsatisfiedMinimalDefinition mindef
   = addErrTc (TcRnUnsatisfiedMinimalDef mindef)
@@ -2363,9 +2362,8 @@ unusableCtxtPred pred
 Note [Instances that cannot be used]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 An instance that leaves out a method of the class's minimal complete
-definition, or an associated type with no default, is an error with no
-flag in this fork (the warning of -Wmissing-methods, a flag it deletes;
-see checkMinimalDefinition in tcMethods and errMissingAT in
+definition, or an associated type with no default, is an error (see
+checkMinimalDefinition in tcMethods and errMissingAT in
 GHC.Tc.TyCl.Class). Two kinds of instance are exempt from both checks:
 one whose context has an Unsatisfiable constraint, whose methods are
 "unsatisfiable @msg" (see Note [Implementation of Unsatisfiable

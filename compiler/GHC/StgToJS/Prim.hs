@@ -1253,7 +1253,7 @@ unhandledPrimop op rs as = pure $ PrimInline $ mconcat
 
 -- | The implementations above take the result and argument lists of a
 -- primop as list patterns of the lengths the primop's type fixes, so
--- a match that can fail, an error in this compiler, is applied through
+-- a match that can fail, an error, is applied through
 -- the combinator for its arities, which panics on any other lengths
 -- (a bug in the primop's type or in the code generator). @rMaN@ takes
 -- M results and N arguments; @rsaN@ passes the result list whole.

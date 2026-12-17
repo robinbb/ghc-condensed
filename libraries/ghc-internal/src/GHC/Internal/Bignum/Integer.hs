@@ -1642,8 +1642,7 @@ call to `intToWord`, which is a no-op when compiled into machine code. Nowadays
 need N^2 pragmas to cover every case and it wouldn't cover user defined numeric
 types which don't belong to base.
 
-- an identity conversion via fromIntegral is an error in this compiler
-  (GHC's `-Widentities` warning, since 0656c72a8f):
+- an identity conversion via fromIntegral is an error:
 
   > fromIntegral (1 :: Int) :: Int
 

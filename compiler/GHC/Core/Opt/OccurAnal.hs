@@ -1570,7 +1570,7 @@ mk_loop_breaker bndr
     occ'      = IAmALoopBreaker { occ_rules_only = False, occ_tail = tail_info }
                 -- strongLoopBreaker with the tail-call info (an update of
                 -- the constant would be a record update that may fail,
-                -- an error in this compiler)
+                -- an error)
     tail_info = tailCallInfo (idOccInfo bndr)
 
 mk_non_loop_breaker :: VarSet -> Id -> Id

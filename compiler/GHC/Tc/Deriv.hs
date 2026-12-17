@@ -824,8 +824,7 @@ tcStandaloneDerivInstType ctxt
        let (tvs, theta, cls, inst_tys) = tcSplitDFunTy dfun_ty
        pure (tvs, SupplyContext theta, cls, inst_tys)
 
--- | A derived Typeable instance: an error with no flag (it was the
--- -Wderiving-typeable warning); the instance is skipped as before.
+-- | A derived Typeable instance: an error; the instance is skipped.
 warnUselessTypeable :: TcM ()
 warnUselessTypeable = addDiagnosticTc TcRnUselessTypeable
 
@@ -2117,7 +2116,7 @@ doDerivInstErrorChecks1 mechanism =
             not_in_scope dc  = isNothing (lookupGRE_Name rdr_env dc)
 
         -- Make sure to also mark the data constructors as used so that GHC won't
-        -- mistakenly emit -Wunused-imports warnings about them.
+        -- mistakenly report unused imports of them.
         lift $ addUsedDataCons rdr_env rep_tc
 
         unless (not hidden_data_cons) $

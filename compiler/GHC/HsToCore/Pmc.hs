@@ -236,11 +236,9 @@ runtime:
     T1 -> error "no record field sel"
     T2 f -> f
 
-As such, such a potential crash is an error in this compiler, with no flag
-(GHC reported it as a warning under -Wincomplete-record-selectors, a flag
-this compiler lacks), and we utilise the pattern-match coverage checker for
-precise results, because there are many uses of selectors for partial fields
-which are in fact dynamically safe.
+As such, such a potential crash is an error, and we utilise the
+pattern-match coverage checker for precise results, because there are many
+uses of selectors for partial fields which are in fact dynamically safe.
 
 Pmc can detect two very common safe uses for which we will not report:
 

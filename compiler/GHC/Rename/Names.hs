@@ -1297,7 +1297,6 @@ filterImports hsc_env iface decl_spec (Just (want_hiding, import_items))
         where
 
             -- Importing T(..) when no children are brought in scope is an error
-            -- in this fork, which has no -Wdodgy-imports (DELETED-WARNINGS.md)
             warning_msg (DodgyImport reason) =
               pure (TcRnDodgyImports reason)
             warning_msg MissingImportList =
@@ -1978,8 +1977,8 @@ type ImportDeclUsage
      , [Name]              -- What is imported but *not* used
      , [NamespaceSpecifier GhcRn] )  -- Unused wildcards
 
--- ghc-condensed: TcRnUnusedImport is an error with no flag, so every
--- unused import reported here fails the module.
+-- TcRnUnusedImport is an error, so every unused import reported here fails
+-- the module.
 warnUnusedImportDecls :: TcGblEnv -> HscSource -> RnM ()
 warnUnusedImportDecls gbl_env hsc_src
   = do { uses <- readMutVar (tcg_used_gres gbl_env)

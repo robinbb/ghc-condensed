@@ -1737,10 +1737,9 @@ warnOperatorWhitespace opws span s =
       (PsWarnOperatorWhitespace s opws')
 
 -- An operator spelling that some extension reads as syntax (a prefix $, $$
--- or %, a prefix or tight infix .) is an error without that extension: the
--- former -Woperator-whitespace-ext-conflict warning, hard-coded. The token
--- is still returned, so that parsing goes on and every site in the module
--- is reported at once.
+-- or %, a prefix or tight infix .) is an error without that extension. The
+-- token is still returned, so that parsing goes on and every site in the
+-- module is reported at once.
 errExtConflict :: PsSpan -> OperatorWhitespaceSymbol -> Token -> P Token
 errExtConflict span sym tok = do
   addError (mkPlainErrorMsgEnvelope (mkSrcSpanPs span) (PsErrOperatorWhitespaceExtConflict sym))
@@ -2795,7 +2794,7 @@ getPsMessages p =
   let es = errors p
       -- we add the tabulation error on the fly because
       -- we count the number of occurrences of tab characters; a tab in
-      -- code is an error with no flag in this compiler
+      -- code is an error
       es' = case tab_first p of
         Strict.Nothing -> es
         Strict.Just tf ->
@@ -3044,7 +3043,7 @@ clean_pragma prag = canon_ws (map toLower (unprefix prag))
                                               _ -> prag'
                           canon_ws s = unwords (map canonical (words s))
 
--- an unrecognised pragma is an error with no flag; the lexer reports it
+-- an unrecognised pragma is an error; the lexer reports it
 -- and skips it as a comment, so that the parse goes on
 unknown_prag :: Map String Action -> Action
 unknown_prag prags span buf len buf2 = do

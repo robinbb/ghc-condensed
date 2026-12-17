@@ -429,7 +429,7 @@ addTickLHsBind (L pos (pat@(PatBind { pat_lhs = lhs
     let ext' = ext { patBindRHSTicks = rhs_ticks
                    , patBindVarsTicks = patvar_tickss }
     -- pat, matched above, not pat': a record update that may fail is an
-    -- error in this compiler
+    -- error
     return $ L pos $ pat { pat_rhs = rhs', pat_ext = ext' }
 
 -- Only internal stuff, not from source, uses VarBind, so we ignore it.

@@ -88,7 +88,7 @@ $alpha     = [$small $large]
 
 {
 -- The position, then the remaining input. Positional: a field nothing
--- selects is an error in this compiler. No left context is used, so the
+-- selects is an error. No left context is used, so the
 -- previous input character is not tracked and alexInputPrevChar is not
 -- defined.
 data AlexInput = AlexInput !RealSrcLoc !ByteString

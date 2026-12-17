@@ -50,8 +50,8 @@ mkPmId ty = getUniqueM >>= \unique ->
 {-# NOINLINE mkPmId #-} -- We'll CPR deeply, that should be enough
 
 -- | Check whether the redundancy checker should run (redundancy only). It
--- always does, since a redundant clause is an error with no flag (it was
--- the -Woverlapping-patterns warning), except for record updates.
+-- always does, since a redundant clause is an error, except for record
+-- updates.
 overlapping :: HsMatchContext fn -> Bool
 -- See Note [Inaccessible warnings for record updates]
 overlapping RecUpd = False
@@ -62,10 +62,8 @@ redundantBang :: DynFlags -> Bool
 redundantBang dflags = wopt Opt_WarnRedundantBangPatterns dflags
 
 -- | Check whether the exhaustiveness checker should run for a context
--- (exhaustiveness only). It always does where GHC checked at all: a
--- non-exhaustive match is an error with no flag in every such context
--- (the former -Wincomplete-patterns, -Wincomplete-uni-patterns and
--- -Wincomplete-record-updates warnings).
+-- (exhaustiveness only): a non-exhaustive match is an error in every such
+-- context.
 exhaustive :: HsMatchContext fn -> Bool
 exhaustive FunRhs{}           = True
 exhaustive CaseAlt            = True

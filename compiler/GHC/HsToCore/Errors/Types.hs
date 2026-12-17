@@ -28,8 +28,7 @@ data DsMessage
   -- | Simply wraps a generic 'Diagnostic' message.
   = DsUnknownMessage (UnknownDiagnosticFor DsMessage)
 
-    {-| DsEmptyEnumeration is an error with no flag (it was the
-        -Wempty-enumerations warning), reported if an enumeration is empty.
+    {-| DsEmptyEnumeration is an error reported if an enumeration is empty.
 
         Example(s):
 
@@ -51,9 +50,9 @@ data DsMessage
     -}
   | DsEmptyEnumeration
 
-    {-| DsIdentitiesFound is an error with no flag (it was the -Widentities
-        warning) reported on a use of a Prelude numeric conversion at one type,
-        the identity; a RULE left-hand side and a SPECIALISE call are exempt.
+    {-| DsIdentitiesFound is an error reported on a use of a Prelude numeric
+        conversion at one type, the identity; a RULE left-hand side and a
+        SPECIALISE call are exempt.
 
         Example(s):
 
@@ -74,8 +73,7 @@ data DsMessage
   | DsIdentitiesFound !Id   -- The conversion function
                       !Type -- The type of conversion
 
-  -- A literal outside the range of its type: an error with no flag (it
-  -- was the -Woverflowed-literals warning).
+  -- A literal outside the range of its type: an error.
   | DsOverflowedLiterals !Integer
                          !Name
                          !(Maybe (MinBound, MaxBound))
@@ -85,20 +83,17 @@ data DsMessage
   -- 'SrcInfo' gives us an 'SDoc' to begin with.
   | DsRedundantBangPatterns !HsMatchContextRn !SDoc
 
-  -- A clause that earlier clauses make unreachable: an error with no flag
-  -- (it was the -Woverlapping-patterns warning).
+  -- A clause that earlier clauses make unreachable: an error.
   -- FIXME(adn) Use a proper type instead of 'SDoc', but unfortunately
   -- 'SrcInfo' gives us an 'SDoc' to begin with.
   | DsOverlappingPatterns !HsMatchContextRn !SDoc
 
-  -- A right-hand side the checker proves inaccessible: an error with no
-  -- flag (it was the -Woverlapping-patterns warning too).
+  -- A right-hand side the checker proves inaccessible: an error.
   -- FIXME(adn) Use a proper type instead of 'SDoc'
   | DsInaccessibleRhs !HsMatchContextRn !SDoc
 
   -- The check of a match needed more models than -fmax-pmcheck-models
-  -- allows: an error with no flag that stops desugaring (GHC continued
-  -- with an unrefined model set and warned).
+  -- allows: an error that stops desugaring.
   | DsMaxPmCheckModelsReached !MaxPmCheckModels
 
   | DsNonExhaustivePatterns !HsMatchContextRn
@@ -108,7 +103,7 @@ data DsMessage
 
   | DsTopLevelBindsNotAllowed !BindsType !(HsBindLR GhcTc GhcTc)
 
-    {-| DsUselessSpecialisePragma is an error, with no flag, for a SPECIALISE
+    {-| DsUselessSpecialisePragma is an error for a SPECIALISE
         pragma that GHC cannot act on: one for a class method selector, or one
         for a NOINLINE function, whose specialisation inherits the NOINLINE.
         A pragma that specialises no dictionary away is accepted silently: the
@@ -149,13 +144,11 @@ data DsMessage
   | DsCannotMixPolyAndUnliftedBindings !(HsBindLR GhcTc GhcTc)
 
   -- | A body statement of a @do@ block discarding a value of the same
-  --   monad, @do { return (return 3); blah }@: an error with no flag
-  --   (the former -Wwrong-do-bind warning, hard-coded on).
+  --   monad, @do { return (return 3); blah }@: an error.
   | DsWrongDoBind !(LHsExpr GhcTc) !Type
 
   -- | A body statement of a @do@ block discarding a value of a type
-  --   other than @()@: an error with no flag (the former -Wunused-do-bind
-  --   warning, hard-coded on).
+  --   other than @()@: an error.
   | DsUnusedDoBind !(LHsExpr GhcTc) !Type
 
   | DsRecBindsNotAllowedForUnliftedTys ![LHsBindLR GhcTc GhcTc]
@@ -166,12 +159,11 @@ data DsMessage
                                 !RuleName -- the \"bad\" rule
                                 !Var
 
-  {-| DsIncompleteRecordSelector is an error (no flag) reported when we are not
+  {-| DsIncompleteRecordSelector is an error reported when we are not
       certain whether a record selector application will be successful: the
       selector's data type does not have that field in all its constructors,
       and the pattern-match checker cannot rule those constructors out at the
-      application. GHC reported it as a warning under
-      -Wincomplete-record-selectors, a flag this compiler lacks.
+      application.
 
       Example(s):
       data T = T1 | T2 {x :: Bool}

@@ -1499,7 +1499,7 @@ data Implication
 
       ic_warn_inaccessible :: Bool,
                                  -- True <=> we should report inaccessible code
-                                 -- (an error with no flag in this compiler)
+                                 -- (an error)
                                  -- Note [Avoid inaccessible-code errors when deriving]
                                  -- in GHC.Tc.TyCl.Instance
 

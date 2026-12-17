@@ -85,7 +85,7 @@ doFreeSimplTick _ sc = sc
 doSimplTick history_size tick
     sc@(SimplCount { ticks = tks, details = dts, n_log = nl, log1 = l1 })
   -- Updates of sc, matched above, not of an intermediate count: a record
-  -- update that may fail is an error in this compiler
+  -- update that may fail is an error
   | nl >= history_size = sc { ticks = tks', details = dts', n_log = 1, log1 = [tick], log2 = l1 }
   | otherwise          = sc { ticks = tks', details = dts', n_log = nl+1, log1 = tick : l1 }
   where
@@ -107,7 +107,7 @@ plusSimplCount sc1@(SimplCount { ticks = tks1, details = dts1 })
         -- A hackish way of getting recent log info (the fields of the
         -- count chosen, read from sc1 and sc2, which are matched: a
         -- record update of a chosen count would be an update that may
-        -- fail, an error in this compiler)
+        -- fail, an error)
     (nl, l1, l2)
       | null (log1 sc2) = (n_log sc1, log1 sc1, log2 sc1)    -- Nothing at all in sc2
       | null (log2 sc2) = (n_log sc2, log1 sc2, log1 sc1)

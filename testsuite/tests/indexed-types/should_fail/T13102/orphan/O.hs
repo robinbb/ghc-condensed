@@ -1,7 +1,7 @@
 
 module O where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude (Bool, Int)
 
 import F
 

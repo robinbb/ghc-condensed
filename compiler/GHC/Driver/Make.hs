@@ -1424,8 +1424,7 @@ modNodeMapUnionWith f (ModNodeMap m) (ModNodeMap n) = ModNodeMap (M.unionWith f 
 warnUnnecessarySourceImports :: GhcMonad m => [SCC ModuleNodeInfo] -> m ()
 warnUnnecessarySourceImports sccs = do
   diag_opts <- initDiagOpts <$> getDynFlags
-  -- ghc-condensed: no -Wunused-imports gates this any more; the warning
-  -- has no flag (see DriverUnnecessarySourceImports).
+  -- See DriverUnnecessarySourceImports.
   let check ms =
          let mods_in_this_cycle = map moduleNodeInfoModuleName ms in
          -- NB: source imports can only refer to the current package,

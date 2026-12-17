@@ -2,7 +2,7 @@
 module T25901_imp_unused_3 where
 
 -- The goal of this test case is to test the interaction between
--- the -Wunused-imports warning and namespace-specified wildcard
+-- the unused-import check and namespace-specified wildcard
 -- imports `type ..` and `data ..`.
 --
 -- It was initially written with the following import decls:
@@ -11,7 +11,7 @@ module T25901_imp_unused_3 where
 --   import qualified T25901_helper_3 as DM ( data MkD1, data .., data MkD2 )
 --
 -- However, they had to be split into multiple decls to work around #26527,
--- an issue that prevents -Wunused-imports from firing (unrelated to wildcards).
+-- an issue that prevents the unused-import check from firing (unrelated to wildcards).
 --
 -- TODO: Combine the import decls once #26527 is fixed.
 

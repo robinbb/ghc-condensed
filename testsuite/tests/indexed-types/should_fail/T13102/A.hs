@@ -1,8 +1,10 @@
 module A where
 
-import Prelude (fromInteger)
+import Prelude (Int, fromInteger)
+import Data.Bits (bitSize)
 
-import O
+import O ()
 
-x _ = 1 -- Generate a silly warning, so we know A was really compiled
-x _ = 2 -- (and thus the reason B fails is that the bug is fixed)
+x = bitSize (0 :: Int) -- Generate a silly warning, so we know A was really
+                       -- compiled (and thus the reason B fails is that the
+                       -- bug is fixed)

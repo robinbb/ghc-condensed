@@ -922,7 +922,7 @@ bindHsQTyVars doc mb_assoc body_kv_occs hsq_bndrs thing_inside
          bindLHsTyVarBndrs doc NoWarnUnusedForalls mb_assoc hs_tv_bndrs $ \ rn_bndrs ->
            -- This is the only call site for bindLHsTyVarBndrs where we pass
            -- NoWarnUnusedForalls, which suppresses the unused-forall error.
-           -- See Note [Suppress -Wunused-foralls when binding LHsQTyVars].
+           -- See Note [Unused foralls when binding LHsQTyVars].
     do { rn_bndrs <- traverse rnLHsTyVarBndrVisFlag rn_bndrs
        ; let -- The SrcSpan that rnImplicitTvOccs will attach to each Name will
              -- span the entire declaration to which the LHsQTyVars belongs,
@@ -1069,14 +1069,14 @@ So tvs is {k,a} and kvs is {k}.
 
 NB: we do this only at the binding site of 'tvs'.
 
-Note [Suppress -Wunused-foralls when binding LHsQTyVars]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Note [Unused foralls when binding LHsQTyVars]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 The WarnUnusedForalls flag controls whether bindLHsTyVarBndrs should report
 explicit type variable binders that go unused (e.g., the `a` in
-`forall a. Int`). Such a binder is an error with no flag in this compiler
-(TcRnUnusedQuantifiedTypeVar; -Wunused-foralls is deleted), since unused
-type variables can usually be deleted without any repercussions. There is one
-exception to this rule, however: binding LHsQTyVars. Consider this example:
+`forall a. Int`). Such a binder is an error (TcRnUnusedQuantifiedTypeVar),
+since unused type variables can usually be deleted without any
+repercussions. There is one exception to this rule, however: binding
+LHsQTyVars. Consider this example:
 
   data Proxy a = Proxy
 
@@ -1183,10 +1183,10 @@ checkForAllTelescopeWildcardBndrs doc tvbs = mapM_ report_err wc_bndr_locs
     wc_bndr_locs :: [SrcSpan]
     wc_bndr_locs = [locA l | L l (HsTvb _ _ HsBndrWildCard{} _) <- tvbs ]
 
--- | Should GHC report a quantified type variable that goes unused (an error
--- with no flag)? Usually, the answer is \"yes\", but in the particular case
--- of binding 'LHsQTyVars', we do not.
--- See @Note [Suppress -Wunused-foralls when binding LHsQTyVars]@.
+-- | Should GHC report a quantified type variable that goes unused (an
+-- error)? Usually, the answer is \"yes\", but in the particular case of
+-- binding 'LHsQTyVars', we do not.
+-- See @Note [Unused foralls when binding LHsQTyVars]@.
 data WarnUnusedForalls
   = WarnUnusedForalls
   | NoWarnUnusedForalls

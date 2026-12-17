@@ -1,7 +1,7 @@
 -- Check that unused imports are reported correctly in the presence of
 -- duplicate record fields
 
--- (an unused import is an error with no flag; the ambiguous updates that
+-- (an unused import is an error; the ambiguous updates that
 -- followed the import errors here are overloadedrecfldsfail06b's)
 
 import Control.Monad ((>>))

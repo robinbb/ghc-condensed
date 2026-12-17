@@ -403,9 +403,9 @@ data TcRnMessage where
                               -- for other users of the GHC API.)
                            -> TcRnMessage
 
-  {-| TcRnInaccessibleCode is an error with no flag (it was the -Winaccessible-code
-      warning) that is emitted when the RHS of a pattern match is inaccessible,
-      because the constraint solver has detected a contradiction. Derived
+  {-| TcRnInaccessibleCode is an error that is emitted when the RHS of a
+      pattern match is inaccessible, because the constraint solver has
+      detected a contradiction. Derived
       instances are exempt; see Note [Avoid inaccessible-code errors when deriving]
       in GHC.Tc.TyCl.Instance.
 
@@ -422,9 +422,9 @@ data TcRnMessage where
   TcRnInaccessibleCode :: Implication          -- ^ The implication containing a contradiction.
                        -> SolverReportWithCtxt -- ^ The contradiction.
                        -> TcRnMessage
-  {-| TcRnInaccessibleCoAxBranch is an error with no flag (it was the
-      -Winaccessible-code warning) that is emitted when a closed type family has a
-      branch which is inaccessible due to a more general, prior branch.
+  {-| TcRnInaccessibleCoAxBranch is an error that is emitted when a closed
+      type family has a branch which is inaccessible due to a more general,
+      prior branch.
 
       Example:
         type family F a where
@@ -463,9 +463,8 @@ data TcRnMessage where
   -}
   TcRnImplicitLift :: Name -> ![HsCtxt] -> TcRnMessage
 
-  {-| TcRnUnusedPatternBinds is an error (upstream a warning, controlled with
-      -Wunused-pattern-binds) that occurs if a pattern binding binds no
-      variables at all, unless it is a lone wild-card pattern, a banged
+  {-| TcRnUnusedPatternBinds is an error that occurs if a pattern binding
+      binds no variables at all, unless it is a lone wild-card pattern, a banged
       pattern, or any pattern but a lazy one under Strict, which bangs it.
 
      Example:
@@ -478,9 +477,8 @@ data TcRnMessage where
   -}
   TcRnUnusedPatternBinds :: HsBind GhcRn -> TcRnMessage
 
-  {-| TcRnUnusedQuantifiedTypeVar is an error, with no flag (this fork deleted
-      -Wunused-foralls), that occurs if there are unused quantified type
-      variables.
+  {-| TcRnUnusedQuantifiedTypeVar is an error that occurs if there are
+      unused quantified type variables.
 
       Examples:
         f :: forall a. Int -> Char
@@ -493,14 +491,13 @@ data TcRnMessage where
     -> TcRnMessage
 
   {-| TcRnDodgyImports is a group of errors about import items that cannot
-      mean what they say. In this fork they are errors with no flag (there is
-      no -Wdodgy-imports): a module with such an import does not compile.
+      mean what they say: a module with such an import does not compile.
 
       See 'DodgyImportsReason' for the different cases.
   -}
   TcRnDodgyImports :: !DodgyImportsReason -> TcRnMessage
-  {-| TcRnDodgyExports is a group of errors with no flag (the warnings of
-      -Wdodgy-exports, a flag this fork deletes).
+  {-| TcRnDodgyExports is a group of errors about export items that cannot
+      mean what they say.
 
       See 'DodgyExportsReason' for the different cases.
   -}
@@ -1383,7 +1380,7 @@ data TcRnMessage where
                           -> NE.NonEmpty CoAxBranch -- ^ the family equations
                           -> TcRnMessage
 
-  {-| TcRnBangOnUnliftedType is an error, with no flag, that
+  {-| TcRnBangOnUnliftedType is an error that
       occurs when a strictness annotation is applied to an unlifted type.
 
       Example(s):
@@ -1394,7 +1391,7 @@ data TcRnMessage where
   -}
   TcRnBangOnUnliftedType :: !Type -> TcRnMessage
 
-  {-| TcRnLazyBangOnUnliftedType is an error, with no flag, that
+  {-| TcRnLazyBangOnUnliftedType is an error that
       occurs when a lazy annotation is applied to an unlifted type.
 
       Example(s):
@@ -1470,9 +1467,8 @@ data TcRnMessage where
   -}
   TcRnPatSynBundledWithWrongType :: Type -> Type -> TcRnMessage
 
-  {-| TcRnDupeModuleExport is an error with no flag (a warning of
-      @-Wduplicate-exports@, a flag this fork deletes) that
-      occurs when a module appears more than once in an export list.
+  {-| TcRnDupeModuleExport is an error that occurs when a module appears more
+      than once in an export list.
 
       Example(s):
         module Foo (module Bar, module Bar) where
@@ -1483,9 +1479,8 @@ data TcRnMessage where
   -}
   TcRnDupeModuleExport :: ModuleName -> TcRnMessage
 
-  {-| TcRnDupeWildcardExport is an error with no flag (a warning of
-      @-Wduplicate-exports@, a flag this fork deletes) that
-      occurs when a namespace-specified wildcard @type ..@ or @data ..@ appears
+  {-| TcRnDupeWildcardExport is an error that occurs when a
+      namespace-specified wildcard @type ..@ or @data ..@ appears
       more than once in an export list.
 
       Example(s):
@@ -1525,9 +1520,8 @@ data TcRnMessage where
   -}
   TcRnExportHiddenDefault :: IE GhcPs -> TcRnMessage
 
-  {-| TcRnDuplicateExport is an error with no flag (a warning of
-      -Wduplicate-exports, a flag this fork deletes) that occurs
-      when an identifier appears in an export list more than once.
+  {-| TcRnDuplicateExport is an error that occurs when an identifier appears
+      in an export list more than once.
 
       Example(s): None
 
@@ -1540,9 +1534,8 @@ data TcRnMessage where
   -}
   TcRnDuplicateExport :: GlobalRdrElt -> IE GhcPs -> IE GhcPs -> TcRnMessage
 
-  {-| TcRnDuplicateNamedDefaultExport is an error with no flag (a warning of
-      -Wduplicate-exports, a flag this fork deletes)
-      that occurs when a named default declaration appears in an export list
+  {-| TcRnDuplicateNamedDefaultExport is an error that occurs when a named
+      default declaration appears in an export list
       more than once.
 
   -}
@@ -1641,9 +1634,8 @@ data TcRnMessage where
     -> TyCon -- ^ Record type
     -> TcRnMessage
 
-  {-| TcRnMissingFields is an error with no flag (the warning of
-      -Wmissing-fields, a flag this fork deletes) that occurs when the
-      initialisation of a record is missing one or more (lazy) fields.
+  {-| TcRnMissingFields is an error that occurs when the initialisation of a
+      record is missing one or more (lazy) fields.
 
       Example(s):
       data Rec = Rec { a :: Int, b :: String, c :: Bool }
@@ -1723,9 +1715,8 @@ data TcRnMessage where
   -}
   TcRnStaticFormNotClosed :: Name -> TcRnMessage
 
-  {-| TcRnUselessTypeable is an error with no flag (it was the
-      -Wderiving-typeable warning) reported when a declaration derives an
-      instance of the 'Typeable' class, in a deriving clause or standalone.
+  {-| TcRnUselessTypeable is an error reported when a declaration derives
+      an instance of the 'Typeable' class, in a deriving clause or standalone.
       Every type has its 'Typeable' instance since GHC 7.10, so the
       declaration did nothing.
 
@@ -2677,8 +2668,7 @@ data TcRnMessage where
     :: NE.NonEmpty (IdP GhcRn) -- ^ List of binders
     -> TcRnMessage
 
-  {- | TcRnUnsatisfiedMinimalDef is an error with no flag (the warning of
-       -Wmissing-methods, a flag this fork deletes) that occurs when a class
+  {- | TcRnUnsatisfiedMinimalDef is an error that occurs when a class
        instance is missing methods that are required by the minimal
        definition, unless its context has an Unsatisfiable or a TypeError
        constraint (see Note [Instances that cannot be used] in
@@ -3103,7 +3093,7 @@ data TcRnMessage where
     -> HsExpr GhcRn -- ^ Bad expression
     -> TcRnMessage
 
-  {-| TcRnRuleLhsEqualities is an error, with no flag, that is triggered by
+  {-| TcRnRuleLhsEqualities is an error that is triggered by
       a RULE whose LHS contains equality constraints
       (of a certain form, such as @F a ~ b@ for a type family @F@).
 
@@ -3384,12 +3374,10 @@ data TcRnMessage where
   TcRnPartialFieldSelector :: !FieldLabel -- ^ The selector
                            -> TcRnMessage
 
-  {-| TcRnHasFieldResolvedIncomplete is an error (no flag) reported when a HasField
+  {-| TcRnHasFieldResolvedIncomplete is an error reported when a HasField
       constraint is resolved for a record field for which a `getField @"field"`
       application might not be successful: the parent data type of that record
-      field does not have that field in all its constructors. GHC reported it
-      as a warning under -Wincomplete-record-selectors, a flag this compiler
-      lacks.
+      field does not have that field in all its constructors.
 
       Example(s):
       data T = T1 | T2 {x :: Bool}
@@ -3668,9 +3656,8 @@ data TcRnMessage where
   TcRnImportLookup :: !ImportLookupReason -- ^ Details about the error
                    -> TcRnMessage
 
-  {-| TcRnUnusedImport is a group of errors about unused imports. In this
-      fork they are errors with no flag (there is no -Wunused-imports):
-      a module with an unused import does not compile.
+  {-| TcRnUnusedImport is a group of errors about unused imports: a module
+      with an unused import does not compile.
   -}
   TcRnUnusedImport :: !(ImportDecl GhcRn) -- ^ The import
                    -> !UnusedImportReason -- ^ Details about the error
@@ -3717,19 +3704,17 @@ data TcRnMessage where
   -}
   TcRnNestedForallsContexts :: !NestedForallsContextsIn -> TcRnMessage
 
-  {-| TcRnRedundantRecordWildcard is an error, with no flag (this fork deleted
-    -Wredundant-record-wildcards), indicating that a pattern uses a record
-    wildcard that binds no variable: all of the record's fields are bound
-    explicitly, or the constructor has no fields.
+  {-| TcRnRedundantRecordWildcard is an error indicating that a pattern uses
+    a record wildcard that binds no variable: all of the record's fields are
+    bound explicitly, or the constructor has no fields.
 
     Test cases:
       T15957_Fail, NullaryRecordWildcard, GADTNullaryRecordWildcard
   -}
   TcRnRedundantRecordWildcard :: TcRnMessage
 
-  {-| TcRnUnusedRecordWildcard is an error, with no flag (this fork deleted
-    -Wunused-record-wildcards), indicating that a pattern uses a record
-    wildcard while none of the fields bound by it are used.
+  {-| TcRnUnusedRecordWildcard is an error indicating that a pattern uses a
+    record wildcard while none of the fields bound by it are used.
 
     Test cases:
       T15957_Fail
@@ -4695,8 +4680,7 @@ data InvalidAssoc
 -- | The reason that an associated family instance was invalid.
 data InvalidAssocInstance
   -- | A class instance is missing its expected associated type/data instance:
-  -- an error with no flag (the warning of -Wmissing-methods, a flag this
-  -- fork deletes), unless the instance context has an Unsatisfiable or a
+  -- an error, unless the instance context has an Unsatisfiable or a
   -- TypeError constraint (see Note [Instances that cannot be used] in
   -- GHC.Tc.TyCl.Instance).
   --
@@ -6123,7 +6107,7 @@ instance Outputable HsTyVarBndrExistentialFlag where
 type TySynCycleTyCons =
   [Either TyCon (LTyClDecl GhcRn)]
 
--- | The kinds of dodgy import, each an error with no flag in this fork.
+-- | The kinds of dodgy import, each an error.
 data DodgyImportsReason =
   {-| An import of the form 'T(..)' or 'f(..)' does not actually import anything beside
       'T'/'f' itself.
@@ -6134,8 +6118,7 @@ data DodgyImportsReason =
   DodgyImportsEmptyParent !(IE GhcPs) !(NamespaceSpecifier GhcPs) !GlobalRdrElt
   |
   {-| A 'hiding' clause contains something that would be reported as an error in a
-    regular import. Upstream relaxes it to a warning; this fork reports the
-    same error.
+    regular import, and is the same error.
 
     Test cases:
       DodgyImports_hiding
@@ -6143,8 +6126,7 @@ data DodgyImportsReason =
   DodgyImportsHiding !ImportLookupReason
   deriving (Generic)
 
--- | Different types of errors for dodgy exports (the warnings of
--- -Wdodgy-exports, a flag this fork deletes).
+-- | Different types of errors for dodgy exports.
 data DodgyExportsReason =
   {-| An export of the form 'T(..)' for a type constructor 'T' does not actually export anything
       beside 'T' itself.

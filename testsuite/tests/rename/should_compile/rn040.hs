@@ -5,7 +5,7 @@ import Control.Monad ((>>=))
 import Control.Monad (Monad(return))
 import System.IO (getContents)
 
--- !!! should report the unused pattern variables (an error with no flag)
+-- !!! should report the unused pattern variables (an error)
 x :: [()]
 x = [ () | y <- [] ]
 

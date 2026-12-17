@@ -1073,8 +1073,6 @@ Other notes:
   in point. This compiler never generalises 'v': a local binding is
   generalised only when its free variables have closed types (the former
   MonoLocalBinds, hard-coded on), and 'v' mentions the lambda-bound 'x'.
-  GHC's warning about simplifiable class givens in a signature
-  (-Wsimplifiable-class-constraints) went with that choice.
 
 All of this is disgustingly delicate.
 

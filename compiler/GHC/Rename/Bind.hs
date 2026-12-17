@@ -611,9 +611,8 @@ isOkNoBindPattern strict (L _ pat) =
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Generally, we reject pattern bindings like
   Just _ = e
-because they don't do anything!  (Upstream GHC warns, under
--Wunused-pattern-binds; this compiler makes it an error with no flag.)
-But we have four exceptions:
+because they don't do anything!  It is an error.  But we have four
+exceptions:
 
 (1) A wildcard pattern
        _ = rhs

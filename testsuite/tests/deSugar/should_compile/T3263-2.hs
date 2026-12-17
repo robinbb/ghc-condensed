@@ -1,5 +1,5 @@
 -- #3263.  A monadic binding that discards a monadic result is an error
--- (GHC-08838, the former -Wwrong-do-bind warning, hard-coded on); one that
+-- (GHC-08838); one that
 -- discards any other non-() result is GHC-81995 (t3).
 
 module T3263 where

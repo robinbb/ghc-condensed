@@ -168,8 +168,7 @@ data DriverMessage where
   -}
   DriverUnusedPackages :: UnitId -> [(UnitId, PackageName, Version, PackageArg)] -> DriverMessage
 
-  {-| DriverUnnecessarySourceImports (a warning no flag controls, since this
-      fork has no -Wunused-imports) occurs if there
+  {-| DriverUnnecessarySourceImports is a warning that occurs if there
       are {-# SOURCE #-} imports which are not necessary. See 'warnUnnecessarySourceImports'
       in 'GHC.Driver.Make'.
 
@@ -384,8 +383,7 @@ data DriverMessage where
 
   DriverPackageTrustIgnored :: DriverMessage
 
-  -- | A @-W@ flag the compiler does not know. An error with no flag in this
-  -- compiler, the former -Wunrecognised-warning-flags warning.
+  -- | A @-W@ flag the compiler does not know. An error.
   DriverUnrecognisedFlag :: String -> DriverMessage
 
   DriverDeprecatedFlag :: String -> String -> DriverMessage

@@ -820,8 +820,7 @@ Wrinkles:
     g X2 = 12#
     g v = dataToTag# v
 
-  QUESTION: Which constructors count as unused (an error with no flag
-  in this compiler)?
+  QUESTION: Which constructors count as unused (an error)?
 
   The X1 and X4 constructors are used only in the solving of a
   `DataToTag X` constraint in the second equation for `g`.  But if
@@ -1271,7 +1270,7 @@ matchHasField dflags short_cut clas tys mb_ct_loc
      try_user_instances = matchInstEnv dflags short_cut clas tys
 
 checkIncompleteRecSel :: DynFlags -> Id -> CtLoc -> TcM ()
--- Report an incomplete record selector: an error with no flag
+-- Report an incomplete record selector: an error
 -- See (IRS6) in Note [Detecting incomplete record selectors] in GHC.HsToCore.Pmc
 checkIncompleteRecSel dflags sel_id ct_loc
   | not $ isHasFieldOrigin (ctLocOrigin ct_loc)

@@ -479,7 +479,7 @@ The class ``Typeable`` is very special:
    bogus instances.
 
 -  A derived instance of ``Typeable``, in a deriving clause or a standalone
-   declaration, is an error in this compiler (see :ref:`useless-typeable`):
+   declaration, is an error (see :ref:`useless-typeable`):
    every type has its instance already.
 
 -  The rules for solving ``Typeable`` constraints are as follows:

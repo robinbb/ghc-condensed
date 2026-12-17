@@ -1189,7 +1189,7 @@ tcTyVarDetails (TyVar {})                            = vanillaSkolemTvUnk
 tcTyVarDetails var = pprPanic "tcTyVarDetails" (ppr var <+> dcolon <+> pprKind (tyVarKind var))
 
 -- The setters below match the constructor that has the field: a record
--- update that may fail is an error in this compiler, and the match makes
+-- update that may fail is an error, and the match makes
 -- each update total (another constructor is a panic, which the update's
 -- failure was at runtime).
 setTcTyVarDetails :: TyVar -> TcTyVarDetails -> TyVar

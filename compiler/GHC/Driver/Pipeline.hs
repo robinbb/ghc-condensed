@@ -174,7 +174,7 @@ preprocess hsc_env input_fn mb_input_buf mb_phase =
       GhcDriverMessage msg
         -> Just msg
       -- a header parse error, or the header scan's error for a misplaced
-      -- file-header pragma (an error with no flag in this compiler)
+      -- file-header pragma (an error)
       GhcPsMessage msg
         -> Just (DriverPsHeaderMessage msg)
       _ -> Nothing

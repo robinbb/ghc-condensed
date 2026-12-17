@@ -1,7 +1,8 @@
 
-A.hs:8:1: warning: [-Woverlapping-patterns (in -Wdefault)]
-    Pattern match is redundant
-    In an equation for ‘x’: x _ = ...
+A.hs:8:5: warning: [GHC-68441] [-Wdeprecations]
+    In the use of ‘bitSize’
+    (imported from Data.Bits, but defined in GHC.Internal.Bits):
+    Deprecated: "Use 'bitSizeMaybe' or 'finiteBitSize' instead"
 
 B.hs:10:5: error:
     • Couldn't match type ‘F Int’ with ‘Bool’

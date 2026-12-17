@@ -991,8 +991,8 @@ Its implementation consists of the following:
 
        due to the (Unsatisfiable Msg) constraint in the instance context.
 
-     We also switch off the missing-methods check (an error with no flag in
-     this fork) in this situation, as for a TypeError constraint; see
+     We also switch off the missing-methods check (an error) in this
+     situation, as for a TypeError constraint; see
      "checkMinimalDefinition" in GHC.Tc.TyCl.Instance.tcMethods and
      Note [Instances that cannot be used] there.
 

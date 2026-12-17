@@ -1617,9 +1617,7 @@ getRuleQuantCts wc
 Up until version 9.12 (inclusive), GHC would happily quantify over certain Wanted
 equalities in the LHS of a RULE. This was incorrect behaviour that led to a RULE
 that would never fire, so GHC 9.14 and above no longer allow such RULES.
-GHC 9.14 emitted a warning (-Wrule-lhs-equalities) and dropped the rule, to
-ease migration, planning an error from 9.18; this compiler reports the error
-now, TcRnRuleLhsEqualities, with no flag, naming the equalities (NB: it is not
+The error, TcRnRuleLhsEqualities, names the equalities (NB: it is not
 reported when the RHS constraints are insoluble; in that case we simply report
 those constraints as errors instead).
 

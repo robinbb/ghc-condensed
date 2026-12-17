@@ -144,8 +144,7 @@ ds_val_bind _ (NonRecursive, hsbinds) body
 
     else dsUnliftedBind bind body
         -- An unbanged binding that looks lazy, e.g. let I# y = x in ...,
-        -- is matched strictly like a banged one, and nothing reports it:
-        -- this fork has no -Wunbanged-strict-patterns.
+        -- is matched strictly like a banged one, and nothing reports it.
   where
     is_polymorphic (XHsBindsLR (AbsBinds { abs_tvs = tvs, abs_ev_vars = evs }))
                      = not (null tvs && null evs)
@@ -753,9 +752,9 @@ ds_app_var (L loc fun_id) hs_args core_args
 
   -----------------------
   -- An identity conversion, (fromInteger :: Integer -> Integer) etc, is an
-  -- error with no flag (it was the -Widentities warning), except on the
-  -- left-hand side of a RULE or in a SPECIALISE call, whose point is to
-  -- optimise it: there dsl_unspecables is Nothing (see zapUnspecables).
+  -- error, except on the left-hand side of a RULE or in a SPECIALISE call,
+  -- whose point is to optimise it: there dsl_unspecables is Nothing (see
+  -- zapUnspecables).
   -- They all have a type like:  forall <tvs>. <cxt> => arg_ty -> res_ty
   | getUnique fun_id `elem` numericConversionKeys
   , let (conv_ty, _) = apply_invis_args fun_id core_args
@@ -874,8 +873,7 @@ ds_app_rec_sel sel_id fun_id core_args
   | RecSelId{ sel_cons = rec_sel_info } <- idDetails sel_id
   , RSI { rsi_undef = cons_wo_field } <- rec_sel_info
   = do { -- A record selector that is not present in all of the parent data
-         -- type's constructors is an error (no flag; GHC's
-         -- -Wincomplete-record-selectors) unless the pattern-match checker
+         -- type's constructors is an error unless the pattern-match checker
          -- proves the application safe; an unsaturated selector is always
          -- reported. For example:
          --         data T = T1 | T2 {s :: Bool}
@@ -1217,8 +1215,7 @@ Other places that requires from the same treatment:
 -}
 
 -- Report a value discarded by a body statement of a `do` block (#3263).
--- An error with no flag: the former -Wunused-do-bind and -Wwrong-do-bind
--- warnings, hard-coded on.
+-- It is an error.
 warnDiscardedDoBindings :: LHsExpr GhcTc -> Type -> Type -> DsM ()
 warnDiscardedDoBindings rhs@(L rhs_loc _) m_ty elt_ty
   = putSrcSpanDsA rhs_loc $

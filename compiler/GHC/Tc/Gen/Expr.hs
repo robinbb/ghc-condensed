@@ -1115,8 +1115,8 @@ Wrinkle [Disambiguating fields]
   being updated.
 
   As mentioned in Note [Type-directed record disambiguation], we sometimes use
-  type-directed disambiguation, although an update that needs it is an error
-  in this compiler, as GHC proposal #366 intends
+  type-directed disambiguation, although an update that needs it is an
+  error, as GHC proposal #366 intends
   https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0366-no-ambiguous-field-access.rst.
 
 
@@ -1724,8 +1724,7 @@ checkMissingFields con_like rbinds arg_tys
         -- Illegal if any arg is strict
         addErrTc (TcRnMissingStrictFields con_like [])
     else
-        -- A lazy field is missing as well: an error with no flag (GHC's
-        -- -Wmissing-fields warning, which this fork deletes)
+        -- A lazy field is missing as well: an error
         when (notNull field_strs) $
           addErrTc (TcRnMissingFields con_like [])
 
@@ -1736,9 +1735,8 @@ checkMissingFields con_like rbinds arg_tys
         -- we can't substitute it with (error "Missing field f")
         addErrTc (TcRnMissingStrictFields con_like fs)
 
-    -- Omitting a lazy field is an error with no flag as well (GHC's
-    -- -Wmissing-fields warning, which this fork deletes), so the
-    -- desugarer's (error "Missing field f") is never built.
+    -- Omitting a lazy field is an error as well, so the desugarer's
+    -- (error "Missing field f") is never built.
     unless (null missing_ns_fields) $ do
         fs <- liftZonkM $ zonk_fields missing_ns_fields
         addErrTc (TcRnMissingFields con_like fs)

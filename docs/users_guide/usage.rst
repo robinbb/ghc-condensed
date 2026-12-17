@@ -4,6 +4,7 @@ Using GHC
 .. toctree::
     using
     using-warnings
+    rejected-code
     using-optimisation
     using-concurrent
     flags

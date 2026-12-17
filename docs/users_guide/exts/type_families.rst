@@ -152,8 +152,8 @@ which are not already in scope must be bound by the ``forall``: ::
     data instance forall k (a :: k). F a = FOtherwise  -- accepted
 
 A type variable that is mentioned in the patterns on the left hand side but
-not used on the right hand side is an error in this compiler, with no flag
-(see :ref:`unused-type-patterns`). Variables that occur multiple times on
+not used on the right hand side is an error (see
+:ref:`unused-type-patterns`). Variables that occur multiple times on
 the left hand side are considered used. An unused variable is replaced by a
 wildcard or prefixed with an underscore. Type variables starting with an
 underscore (``_x``) are otherwise treated as ordinary type variables.

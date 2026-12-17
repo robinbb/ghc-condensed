@@ -176,9 +176,17 @@ corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 - `-Wambiguous-fields` and `-Wderiving-defaults` landed 2026-12-17 as
   fe543786ce: an update only its type disambiguates and a deriving clause
   leaving the choice between DeriveAnyClass and GeneralizedNewtypeDeriving
-  to GHC are errors with no flag; no tree or corpus site, 13 test sites (three run tests
-  rewritten, T5462Yes2 given strategies, T15839a/b deleted). Module
-  qualification separates only fields of different modules.
+  to GHC are errors with no flag; no tree or corpus site, 13 test sites
+  (three run tests rewritten, T5462Yes2 given strategies, T15839a/b
+  deleted). Module qualification separates only fields of different
+  modules. The history of both went from the compiler and the docs in
+  49e9d34559.
+- The warning history of every always-on error went from the compiler's
+  comments, the users' guide and the test comments on 2026-12-17: the
+  former-warnings list and its descriptions left using-warnings.rst for a
+  new page, rejected-code.rst, that describes the errors as language rules;
+  T12099 (the `-fwarn-` spellings) went, and T13102's orphan package,
+  broken since 2026-11-30 behind expect_broken, builds again.
 
 ## Won't Do
 

@@ -2095,8 +2095,7 @@ flagW =
 
 -- | This is where we handle unrecognised warning flags. If the flag is valid as
 -- an extended warning category, we call the supplied action. Otherwise, report
--- an error: in this compiler an unrecognised warning flag has no flag of its
--- own (the former -Wunrecognised-warning-flags) and stops the compilation.
+-- an error, which stops the compilation.
 -- See #11429 for context.
 -- See Note [Warning categories] in GHC.Unit.Module.Warnings.
 customOrUnrecognisedWarning :: String -> (WarningCategory -> DynP ()) -> Flag (CmdLineP DynFlags)

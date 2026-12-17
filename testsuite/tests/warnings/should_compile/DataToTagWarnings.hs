@@ -19,4 +19,4 @@ g X2 = 12#
 g v = dataToTag# v
   -- Although the DataToTag constraint here checks that X1 and X4 are in scope,
   -- this check would be unnecessary if they were just removed.
-  -- So this *should* result in -Wunused-top-binds warnings for X1 and X4.
+  -- So this *should* result in unused-binding errors for X1 and X4.

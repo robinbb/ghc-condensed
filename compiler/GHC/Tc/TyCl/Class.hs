@@ -593,8 +593,7 @@ substATBndrs = mapAccumL substATBndr
         tc_tv' = updateTyVarKind (substTy subst) tc_tv
 
 -- | An instance that leaves out an associated type with no default is an
--- error with no flag (the warning of -Wmissing-methods, a flag this fork
--- deletes); see Note [Instances that cannot be used] in GHC.Tc.TyCl.Instance.
+-- error; see Note [Instances that cannot be used] in GHC.Tc.TyCl.Instance.
 errMissingAT :: Name -> TcM ()
 errMissingAT name
   = do { hsc_src <- fmap tcg_src getGblEnv

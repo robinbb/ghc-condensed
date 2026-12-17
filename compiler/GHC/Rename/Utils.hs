@@ -373,8 +373,8 @@ warnUnusedTopBinds gres
 
 
 -- | Reports a record wildcard that binds no variable, or none that is
--- used: errors with no flag in this fork (see 'TcRnRedundantRecordWildcard'
--- and 'TcRnUnusedRecordWildcard').
+-- used: errors (see 'TcRnRedundantRecordWildcard' and
+-- 'TcRnUnusedRecordWildcard').
 checkUnusedRecordWildcard :: SrcSpan
                           -> FreeNames
                           -> Maybe [ImplicitFieldBinders]

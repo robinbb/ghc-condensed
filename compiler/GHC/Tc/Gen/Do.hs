@@ -324,9 +324,8 @@ The `fail`-block wrapping is done by `GHC.Tc.Gen.Do.mk_failable_expr`.
 Part 2. Report discarded body statement results
 -----------------------------------------------
 If the `do`-blocks' body statement is an expression that returns a
-value that is not of type `()`, the discarded value is an error with no
-flag (the former -Wunused-do-bind and -Wwrong-do-bind warnings,
-hard-coded on; see testcases T3263-1.hs and T3263-2.hs).
+value that is not of type `()`, the discarded value is an error (see
+testcases T3263-1.hs and T3263-2.hs).
 
 For example the `do`-block
 

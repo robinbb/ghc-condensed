@@ -419,7 +419,7 @@ certainlyWillInline opts fn_info rhs'
         -- INLINABLE functions come via this path
         --    See Note [certainlyWillInline: INLINABLE]
     -- The unfolding is passed and matched, so its update below is total
-    -- (a record update that may fail is an error in this compiler)
+    -- (a record update that may fail is an error)
     do_cunf unf@(CoreUnfolding {}) size args src' tmpl'
       | arityInfo fn_info > 0  -- See Note [certainlyWillInline: be careful of thunks]
       , not (isDeadEndSig (dmdSigInfo fn_info))

@@ -807,9 +807,8 @@ The restrictions are:
 
   3. Unlifted binds may not be recursive. Checked in second clause of ds_val_bind.
 
-An unlifted bind need not be banged: it is matched strictly either way. GHC asked
-for the bang with -Wunbanged-strict-patterns (its restriction 2, checked in the
-first clause of ds_val_bind); this fork has neither the flag nor the check.
+An unlifted bind need not be banged: it is matched strictly either way, and
+nothing reports the missing bang.
 
 Note [Desugaring new-form SPECIALISE pragmas]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

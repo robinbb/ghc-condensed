@@ -60,8 +60,8 @@ motivations stand behind the explicit import here:
 import Prelude as X hiding ((<>), Applicative(..), Foldable(..), unzip)
 #else
 -- The bootstrap compiler's base still has the partial list functions, which
--- no module of this compiler may see (DELETED-WARNINGS.md); this base has
--- none, and hiding a name a module does not export is an error here.
+-- no module of this compiler may see; this base has none, and hiding a name
+-- a module does not export is an error here.
 import Prelude as X hiding ((<>), Applicative(..), Foldable(..), head, tail, init, last, unzip)
 #endif
 import Control.Applicative (Applicative(..))

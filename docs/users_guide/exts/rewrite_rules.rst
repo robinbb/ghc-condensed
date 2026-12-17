@@ -287,9 +287,9 @@ been a better chance that ``f``\'s :pragma:`RULES` might fire.
 
 The way to get predictable behaviour is to use a :pragma:`NOINLINE` pragma, or an
 ``INLINE[⟨phase⟩]`` pragma, on ``f``, to ensure that it is not inlined until
-its :pragma:`RULES` have had a chance to fire. This compiler requires it: a
-rule whose function might inline first is an error with no flag (see
-:ref:`inline rule shadowing <inline-rule-shadowing>`).
+its :pragma:`RULES` have had a chance to fire. A rule whose function might
+inline first is an error (see :ref:`inline rule shadowing
+<inline-rule-shadowing>`).
 
 All of this applies similarly to :pragma:`INLINABLE` (also accepted as
 ``INLINABLE``; see :ref:`inline-noinline-pragma`). As with

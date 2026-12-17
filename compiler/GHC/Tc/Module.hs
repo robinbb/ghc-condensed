@@ -2341,7 +2341,7 @@ tcUserStmt (L loc (BodyStmt _ expr _ _))
                                           , fun_ext     = fvs }
                           -- mkTopFunBind with the fvs (an update of its
                           -- result would be a record update that may
-                          -- fail, an error in this compiler)
+                          -- fail, an error)
               -- Care here!  In GHCi the expression might have
               -- free variables, and they in turn may have free type variables
               -- (if we are at a breakpoint, say).  We must put those free vars
@@ -2487,9 +2487,8 @@ tcUserStmt rdr_stmt@(L loc _)
            rnStmts (HsDoStmt GhciStmtCtxt) rnExpr [rdr_stmt] $ \bndrs -> do
              fix_env <- getFixityEnv
              -- The statement's binders go into the interactive context, so
-             -- they count as used: an unused local binding is an error
-             -- with no flag (DELETED-WARNINGS.md), and `let x = e` at the
-             -- prompt must not be one.
+             -- they count as used: an unused local binding is an error,
+             -- and `let x = e` at the prompt must not be one.
              return (fix_env, mkFNs bndrs)
             -- Don't try to typecheck if the renamer fails!
        ; traceRn "tcRnStmt" (vcat [ppr rdr_stmt, ppr rn_stmt, ppr fvs])

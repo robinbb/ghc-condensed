@@ -594,7 +594,7 @@ match on class methods in RULE lhs's.   See #10595.  Control.Arrow had
                           (arr f) . (arr g) = arr (f . g) #-}
 
 and similar, which elicited exactly these warnings and risked never
-firing; both checks are errors with no flag in this compiler, and those
+firing; both checks are errors, and those
 rules are gone.  The other built-in rules, those of primitive operations
 and wired-in functions (GHC.Core.Opt.ConstantFold), rewrite a constant
 shape, such as a literal argument, so they cannot pre-empt a rule whose
