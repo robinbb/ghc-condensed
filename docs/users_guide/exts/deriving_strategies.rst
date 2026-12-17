@@ -23,11 +23,9 @@ Consider the following example ::
 
 One could either pick the ``DeriveAnyClass`` approach to deriving ``C`` or the
 ``GeneralizedNewtypeDeriving`` approach to deriving ``C``, both of which would
-be equally as valid. GHC defaulted to favoring ``DeriveAnyClass`` in such a
-dispute, which left users unable to use both language extensions in a single
-module; in this compiler the dispute is an error (see :ref:`deriving-defaults`).
+be equally as valid, so such a deriving clause is an error.
 
-To make this more robust, GHC has a notion of deriving strategies, which allow
+To resolve the dispute, GHC has a notion of deriving strategies, which allow
 the user to explicitly request which approach to use when deriving an instance.
 To enable this feature, one must enable the :extension:`DerivingStrategies`
 language extension. A deriving strategy can be specified in a deriving
@@ -90,7 +88,12 @@ In that case, GHC chooses the strategy as follows:
    2. When :extension:`GeneralizedNewtypeDeriving` is enabled and we are
       deriving for a newtype, then use ``newtype``.
 
-   If both rules apply to a deriving clause, the clause is an error (see
-   :ref:`deriving-defaults`): state the desired deriving strategy.
+   If both rules apply to a deriving clause, the clause is an error: state
+   the desired deriving strategy. ::
+
+       class C a
+       newtype T a = MkT a deriving C            -- error
+       newtype U a = MkU a deriving anyclass C   -- accepted
+       newtype V a = MkV a deriving newtype C    -- accepted
 
 

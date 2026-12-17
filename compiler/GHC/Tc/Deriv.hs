@@ -1740,9 +1740,8 @@ mkNewTypeEqn newtype_strat dit@(DerivInstTys { dit_cls_tys     = cls_tys
                -- DeriveAnyClass
                CanDeriveAnyClass -> do
                  -- If both DeriveAnyClass and GeneralizedNewtypeDeriving are
-                 -- enabled, the user must choose: GHC defaulted to
-                 -- DeriveAnyClass with a warning, and this compiler reports an
-                 -- error, deriving with DeriveAnyClass only to go on checking.
+                 -- enabled, the user must choose: an error, deriving with
+                 -- DeriveAnyClass only to go on checking.
                  -- See Note [Deriving strategies]
                  when (newtype_deriving && deriveAnyClass) $
                    lift $ addDiagnosticTc
@@ -2308,10 +2307,9 @@ determine which strategy it will actually use. The algorithm is quite long,
 so it lives in the Haskell wiki at
 https://gitlab.haskell.org/ghc/ghc/wikis/commentary/compiler/deriving-strategies
 ("The deriving strategy resolution algorithm" section). One step of it is
-an error in this compiler: a newtype deriving a class that stock deriving
-cannot handle, under both DeriveAnyClass and GeneralizedNewtypeDeriving and
-with no strategy, which GHC derived with DeriveAnyClass and a warning
-(TcRnDerivingDefaults).
+an error: a newtype deriving a class that stock deriving cannot handle,
+under both DeriveAnyClass and GeneralizedNewtypeDeriving and with no
+strategy (TcRnDerivingDefaults).
 
 Internally, GHC uses the DerivStrategy datatype to denote a user-requested
 deriving strategy, and it uses the DerivSpecMechanism datatype to denote what

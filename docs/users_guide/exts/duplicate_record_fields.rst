@@ -23,8 +23,23 @@ value binding may not have the same name.  For that, use
 :extension:`NoFieldSelectors`.
 
 Selector names have to be entirely unambiguous (under the usual name resolution rules),
-while for record updates, there must be at most one datatype that has all the field names being updated;
-the type of the update does not choose between datatypes (see :ref:`ambiguous-fields`).
+while for record updates, there must be at most one datatype that has all the field names being updated.
+The type of the update does not choose between datatypes, whether it is the
+type the update is checked against or a signature on the record
+expression: ::
+
+    data S = MkS { x :: Int }
+    data T = MkT { x :: Int, y :: Int }
+
+    f :: T -> T
+    f t = t { x = 3 }             -- error: S and T both have x
+    g t = (t :: T) { x = 3 }      -- error
+    h t = t { x = 3, y = y t }    -- accepted: only T has both fields
+    k (MkT { y = n }) = MkT { x = 3, y = n }   -- accepted
+
+Qualifying the field by its module chooses when the types come from
+different modules; otherwise update a field only one of the types has as
+well, or build the value with a constructor.
 
 Import and export of record fields
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

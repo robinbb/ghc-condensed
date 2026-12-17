@@ -1183,12 +1183,11 @@ Note [Type-directed record disambiguation]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Error notice:
   An update that needs the type-directed disambiguation described in this
-  Note is an error with no flag in this compiler (TcRnAmbiguousRecordUpdate,
-  the former -Wambiguous-fields warning); the mechanism still picks the
-  parent, so that the update typechecks with no knock-on errors. In GHC the
-  mechanism is deprecated, as per GHC proposal #366 (https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0366-no-ambiguous-field-access.rst).
-  The removal of type-directed disambiguation for record updates is tracked
-  in GHC ticket #19461, but progress towards this goal has stalled.
+  Note is an error (TcRnAmbiguousRecordUpdate), as GHC proposal #366
+  (https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0366-no-ambiguous-field-access.rst)
+  asks; the mechanism still picks the parent, so that the update typechecks
+  with no knock-on errors. Removing the mechanism itself is GHC ticket
+  #19461, which has stalled.
 
   Why? There are several suggested replacement mechanisms, such as:
     1. using module qualification to disambiguate,

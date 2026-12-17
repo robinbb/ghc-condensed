@@ -47,7 +47,7 @@ Note the following details
 
 - In case you try to derive some
   class on a newtype, and :extension:`GeneralizedNewtypeDeriving` is also on,
-  :extension:`DeriveAnyClass` takes precedence.
+  the deriving clause must state its strategy (see :ref:`deriving-strategies`).
 
 - The instance context is determined by the type signatures of the derived
   class's methods. For instance, if the class is: ::

@@ -1618,9 +1618,9 @@ data TcRnMessage where
     -> IE GhcPs     -- ^ Export decl of second export
     -> TcRnMessage
 
-  {-| TcRnAmbiguousRecordUpdate is an error with no flag (the former
-      -Wambiguous-fields warning), which occurs when a user relies on the
-      type-directed disambiguation mechanism to disambiguate a record update.
+  {-| TcRnAmbiguousRecordUpdate is an error that occurs when more than one
+      type in scope has every field a record update names, so that only the
+      type of the update could choose between them.
 
       Example(s):
 
@@ -1628,9 +1628,13 @@ data TcRnMessage where
         data Address = MkAddress { personId :: Int, address :: String }
         bad1 x = x { personId = 4 } :: Person -- ambiguous
         bad2 (x :: Person) = x { personId = 4 } -- ambiguous
-        good x = (x :: Person) { personId = 4 } -- not ambiguous
+        bad3 x = (x :: Person) { personId = 4 } -- ambiguous
+        good x = x { personId = 4, name = name x } -- only Person has 'name'
 
      Test cases: overloadedrecflds/should_fail/overloadedrecfldsfail06
+                 overloadedrecflds/should_fail/overloadedrecfldsfail06b
+                 overloadedrecflds/should_fail/overloadedrecfldsfail01c
+                 overloadedrecflds/should_fail/T21946
   -}
   TcRnAmbiguousRecordUpdate
     :: HsExpr GhcRn -- ^ Field update
@@ -1731,10 +1735,10 @@ data TcRnMessage where
   -}
   TcRnUselessTypeable :: TcRnMessage
 
-  {-| TcRnDerivingDefaults is an error with no flag (the former
-      -Wderiving-defaults warning) that occurs when both 'DeriveAnyClass' and
-      'GeneralizedNewtypeDeriving' are enabled and a newtype's deriving clause
-      names a class with no deriving strategy, so that either would apply.
+  {-| TcRnDerivingDefaults is an error that occurs when both 'DeriveAnyClass'
+      and 'GeneralizedNewtypeDeriving' are enabled and a newtype's deriving
+      clause names a class with no deriving strategy, so that either would
+      apply.
 
       Example(s): None.
 

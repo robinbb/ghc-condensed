@@ -15,7 +15,7 @@ collection, or use ``-Wno-⟨wflag⟩`` to turn it off. Use ``-Werror`` to make
 all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to make a specific
 warning into an error. Reverse this with ``-Wwarn`` to make all warnings
 non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Thirty-seven former warnings are plain errors in this compiler and have no
+Thirty-five former warnings are plain errors in this compiler and have no
 flag: an unused import (see :ref:`unused imports <unused-imports>`), a dodgy
 import (see :ref:`dodgy imports <dodgy-imports>`), a dodgy export (see
 :ref:`dodgy exports <dodgy-exports>`), a duplicate export (see
@@ -58,13 +58,9 @@ left-hand side needs equalities (see :ref:`rule equalities
 :ref:`useless specialisations <useless-specialisations>`), an UNPACK pragma
 GHC cannot honour (see :ref:`unusable UNPACK pragmas
 <unusable-unpack-pragmas>`), a strictness flag on an unlifted field (see
-:ref:`redundant strictness flags <redundant-strictness-flags>`), under
+:ref:`redundant strictness flags <redundant-strictness-flags>`) and, under
 :ghc-flag:`-haddock`, a documentation comment that documents nothing (see
-:ref:`invalid Haddock comments <invalid-haddock>`), a record update that
-only its type disambiguates (see :ref:`ambiguous fields
-<ambiguous-fields>`) and a deriving clause that leaves the choice between
-DeriveAnyClass and GeneralizedNewtypeDeriving to GHC (see :ref:`deriving
-defaults <deriving-defaults>`). A module
+:ref:`invalid Haddock comments <invalid-haddock>`). A module
 that fails to compile still reports its warnings, beside the errors; GHC
 used to drop them. One warning keeps its flag but is an error unless told
 otherwise: :ghc-flag:`-Wunused-packages` is on and fatal by default,
@@ -693,26 +689,6 @@ cases are:
 -  An ``import`` statement that hides an entity the module does not
    export (see :ref:`hiding-unexported`), or names a constructor, field or
    method that the hidden type or class does not have.
-
-.. _deriving-defaults:
-
-.. index::
-   single: deriving strategies, defaults
-
-A deriving clause that leaves the choice between
-:extension:`DeriveAnyClass` and :extension:`GeneralizedNewtypeDeriving` to
-GHC is an error in this compiler, not a warning, and there is no flag for
-it: ``-Wderiving-defaults`` and its ``-Wno-``, ``-Werror=`` and ``-Wwarn=``
-forms no longer exist. When both extensions are on, a newtype that derives
-a class stock deriving cannot handle, with no deriving strategy, stops the
-module; GHC used to pick DeriveAnyClass. ::
-
-    class C a
-    newtype T a = MkT a deriving C            -- error
-    newtype U a = MkU a deriving anyclass C   -- accepted
-    newtype V a = MkV a deriving newtype C    -- accepted
-
-Write the strategy (:ref:`deriving-strategies`).
 
 .. ghc-flag:: -Wredundant-constraints
     :shortdesc: Have the compiler warn about redundant constraints in type
@@ -2031,33 +2007,6 @@ operator.
     :since: 8.8
 
     Does nothing.
-
-.. _ambiguous-fields:
-
-.. index::
-   single: record update, ambiguous
-
-A record update that only its type disambiguates is an error in this
-compiler, not a warning, and there is no flag for it: ``-Wambiguous-fields``
-and its ``-Wno-``, ``-Werror=`` and ``-Wwarn=`` forms no longer exist. When
-more than one type in scope has every field an update names
-(:ref:`duplicate-record-fields`), GHC chose one by the type the update is
-checked against or by a signature on the record expression, a mechanism the
-proposal `DuplicateRecordFields without ambiguous field access
-<https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0366-no-ambiguous-field-access.rst>`_
-deprecates; such an update stops the module. ::
-
-    data S = MkS { x :: Int }
-    data T = MkT { x :: Int, y :: Int }
-
-    f :: T -> T
-    f t = t { x = 3 }             -- error
-    g t = t { x = 3, y = y t }    -- accepted: only T has both fields
-    h (MkT { y = n }) = MkT { x = 3, y = n }   -- accepted
-
-Qualify the field by its module when the types come from different modules,
-update a field only one of the types has as well, or build the value with a
-constructor.
 
 .. ghc-flag:: -Wunicode-bidirectional-format-characters
     :shortdesc: warn about the usage of unicode bidirectional layout override characters
