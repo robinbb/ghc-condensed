@@ -1115,8 +1115,8 @@ Wrinkle [Disambiguating fields]
   being updated.
 
   As mentioned in Note [Type-directed record disambiguation], we sometimes use
-  type-directed disambiguation, although this mechanism is deprecated and
-  scheduled for removal via the implementation of GHC proposal #366
+  type-directed disambiguation, although an update that needs it is an error
+  in this compiler, as GHC proposal #366 intends
   https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0366-no-ambiguous-field-access.rst.
 
 
@@ -1181,9 +1181,12 @@ Wrinkle [Using IdSig]
 
 Note [Type-directed record disambiguation]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Deprecation notice:
-  The type-directed disambiguation mechanism for record updates described in
-  this Note is deprecated, as per GHC proposal #366 (https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0366-no-ambiguous-field-access.rst).
+Error notice:
+  An update that needs the type-directed disambiguation described in this
+  Note is an error with no flag in this compiler (TcRnAmbiguousRecordUpdate,
+  the former -Wambiguous-fields warning); the mechanism still picks the
+  parent, so that the update typechecks with no knock-on errors. In GHC the
+  mechanism is deprecated, as per GHC proposal #366 (https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0366-no-ambiguous-field-access.rst).
   The removal of type-directed disambiguation for record updates is tracked
   in GHC ticket #19461, but progress towards this goal has stalled.
 
@@ -1213,7 +1216,7 @@ function identifyParentLabels, which picks a parent for the record update
 using the following additional mechanisms:
 
   (a) Use the type being pushed in, if it is already a TyConApp. The
-      following are valid updates at type `R`:
+      following updates are at type `R`:
 
         g :: R -> R
         g x = x { fld1 = 3 }
@@ -1221,7 +1224,7 @@ using the following additional mechanisms:
         g' x = x { fld1 = 3 } :: R
 
   (b) Use the type signature of the record expression, if it exists and
-      is a TyConApp. Thus this is valid update at type `R`:
+      is a TyConApp. Thus this update is at type `R`:
 
         h x = (x :: R) { fld1 = 3 }
 
@@ -1521,8 +1524,8 @@ disambiguateRecordBinds :: LHsExpr GhcRn -> TcRhoType
 disambiguateRecordBinds record_expr record_rho possible_parents rbnds res_ty
   = do { fam_inst_envs <- tcGetFamInstEnvs
          -- Identify a single parent, using type-directed disambiguation
-         -- if necessary. (Note that type-directed disambiguation of
-         -- record field updates is is scheduled for removal, as per
+         -- if necessary. (Note that an update that needs type-directed
+         -- disambiguation is an error, as per
          -- Note [Type-directed record disambiguation].)
        ; TcRecUpdParent
            { tcRecUpdLabels = lbls
@@ -1630,9 +1633,8 @@ disambiguateRecordBinds record_expr record_rho possible_parents rbnds res_ty
                , hfbPun = hfbPun upd
                } }
 
-    -- The type-directed disambiguation mechanism is scheduled for removal,
+    -- An update that relies on type-directed disambiguation is an error,
     -- as per Note [Type-directed record disambiguation].
-    -- So we emit a warning whenever the user relies on it.
     reportAmbiguousUpdate :: NE.NonEmpty (HsRecUpdParent GhcRn)
                           -> TyCon -> TcM ()
     reportAmbiguousUpdate parents parent_type =

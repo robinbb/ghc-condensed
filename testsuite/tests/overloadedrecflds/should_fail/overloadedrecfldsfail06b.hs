@@ -2,9 +2,7 @@
 -- duplicate record fields: every import here is used, so the typechecker
 -- is reached (an unused import is an error that stops the module before
 -- it), and each update follows a match on its constructor, so the
--- desugarer reports no non-exhaustive update beside the warnings
-
-{-# OPTIONS_GHC -Werror #-}
+-- desugarer reports no non-exhaustive update beside the errors
 
 import Control.Monad ((>>))
 import Prelude (fromInteger)

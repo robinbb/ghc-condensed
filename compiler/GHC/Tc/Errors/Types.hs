@@ -1618,10 +1618,9 @@ data TcRnMessage where
     -> IE GhcPs     -- ^ Export decl of second export
     -> TcRnMessage
 
-  {-| TcRnAmbiguousRecordUpdate is a warning, controlled by -Wambiguous-fields,
-      which occurs when a user relies on the type-directed disambiguation
-      mechanism to disambiguate a record update. This will not be supported in
-      future releases.
+  {-| TcRnAmbiguousRecordUpdate is an error with no flag (the former
+      -Wambiguous-fields warning), which occurs when a user relies on the
+      type-directed disambiguation mechanism to disambiguate a record update.
 
       Example(s):
 
@@ -1732,15 +1731,14 @@ data TcRnMessage where
   -}
   TcRnUselessTypeable :: TcRnMessage
 
-  {-| TcRnDerivingDefaults is a warning (controlled by -Wderiving-defaults) that
-      occurs when both 'DeriveAnyClass' and 'GeneralizedNewtypeDeriving' are
-      enabled, and therefore GHC defaults to 'DeriveAnyClass', which might not
-      be what the user wants.
+  {-| TcRnDerivingDefaults is an error with no flag (the former
+      -Wderiving-defaults warning) that occurs when both 'DeriveAnyClass' and
+      'GeneralizedNewtypeDeriving' are enabled and a newtype's deriving clause
+      names a class with no deriving strategy, so that either would apply.
 
       Example(s): None.
 
-     Test cases: typecheck/should_compile/T15839a
-                 deriving/should_compile/T16179
+     Test cases: deriving/should_fail/T16179
   -}
   TcRnDerivingDefaults :: !Class -> TcRnMessage
 

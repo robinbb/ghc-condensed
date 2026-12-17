@@ -17,7 +17,7 @@ f MkS{foo} = MkT{foo}
 
 g MkT{..} = MkS{..}
 
-h e = let foo = 6 in e { foo } :: S
+h MkS{} = let foo = 6 in MkS { foo }
 
 main = do print a
           print b

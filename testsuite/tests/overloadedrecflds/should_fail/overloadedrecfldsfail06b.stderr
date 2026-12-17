@@ -1,7 +1,7 @@
 [1 of 3] Compiling OverloadedRecFldsFail06_A ( OverloadedRecFldsFail06_A.hs, OverloadedRecFldsFail06_A.o )
 [2 of 3] Compiling Main             ( overloadedrecfldsfail06b.hs, overloadedrecfldsfail06b.o )
-overloadedrecfldsfail06b.hs:19:45: error: [GHC-02256] [-Wambiguous-fields (in -Wdefault), Werror=ambiguous-fields]
+overloadedrecfldsfail06b.hs:17:45: error: [GHC-02256]
     Ambiguous record update with parent type constructor ‘U’.
-    This type-directed disambiguation mechanism will not be supported in future releases of GHC.
-    Consider disambiguating using module qualification instead.
+    More than one type in scope has the field, and the type of an update does not choose between them.
+    Qualify the field by its defining module, update a field only one of the types has, or build the value with a constructor.
 

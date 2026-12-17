@@ -6,8 +6,8 @@ overloadedrecfldsfail01c.hs:14:10: error: [GHC-33238]
       In an equation for ‘upd3’:
           upd3 r = r {w = True, x = 3, y = True} :: U
 
-overloadedrecfldsfail01c.hs:14:14: warning: [GHC-02256] [-Wambiguous-fields (in -Wdefault)]
+overloadedrecfldsfail01c.hs:14:14: error: [GHC-02256]
     Ambiguous record update with parent type constructor ‘U’.
-    This type-directed disambiguation mechanism will not be supported in future releases of GHC.
-    Consider disambiguating using module qualification instead.
+    More than one type in scope has the field, and the type of an update does not choose between them.
+    Qualify the field by its defining module, update a field only one of the types has, or build the value with a constructor.
 

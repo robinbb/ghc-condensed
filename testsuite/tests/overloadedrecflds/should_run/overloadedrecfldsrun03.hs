@@ -21,7 +21,7 @@ data instance G Bool = MkGBool { bar :: Bool }
 x = MkFBool { bar = False, baz = True }
 
 y :: F Bool
-y = x { bar = True }
+y = x { bar = True, baz = baz x } -- only F Bool has baz
 
 get_bar MkFBool{bar=bar} = bar
 

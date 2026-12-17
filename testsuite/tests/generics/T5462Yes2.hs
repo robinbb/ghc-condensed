@@ -22,12 +22,13 @@ class C2 a where
   c22 :: a -> Int
   c22 = c21
 
-newtype D = D Int deriving C1
+newtype D = D Int deriving anyclass C1
 
 instance C1 Int where c1 _ = 2
 
 newtype F a = F1 [a]
-  deriving (Show, Eq, Generic, Generic1, GFunctor)
+  deriving (Show, Eq, Generic, Generic1)
+  deriving anyclass GFunctor
 
 data G = G1 deriving (C1)
 data H = H1 deriving (C2)

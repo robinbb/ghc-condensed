@@ -2309,14 +2309,12 @@ wWarningFlagsDeps :: [(Deprecation, FlagSpec WarningFlag)]
 wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
 -- See Note [Updating flag description in the User's Guide]
 -- See Note [Supporting CLI completion]
-  Opt_WarnAmbiguousFields -> warnSpec x
   Opt_WarnAutoOrphans -> depWarnSpec x "it has no effect"
   Opt_WarnCPPUndef -> warnSpec x
   Opt_WarnBadlyLevelledTypes -> warnSpec x
   Opt_WarnDeferredTypeErrors -> warnSpec x
   Opt_WarnDeferredOutOfScopeVariables -> warnSpec x
   Opt_WarnDeprecatedFlags -> warnSpec x
-  Opt_WarnDerivingDefaults -> warnSpec x
   Opt_WarnDodgyForeignImports -> warnSpec x
   Opt_WarnRedundantConstraints -> warnSpec x
   Opt_WarnInconsistentFlags -> warnSpec x

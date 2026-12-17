@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**55 warning flags deleted.**
+**57 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -941,6 +941,39 @@ flag it gives:
 - Notes: Hadrian compiles every stage-1 library with `-haddock`; a fresh
   measurement root with the flag appended found 26 sites, Downsweep's pragma
   hid 15. A plain `--` can expose the doc lines the comment had absorbed.
+
+`-Wambiguous-fields`
+
+- Deleted: 2026-12-17.
+- Now: Error, no flag. A record update whose fields more than one type in
+  scope has, which GHC resolved by the type the update is checked against
+  or by a signature on the record expression (deprecated by proposal 366),
+  stops the module.
+- Codes: `TcRnAmbiguousRecordUpdate`: GHC-02256, an error whose message
+  names the three fixes in place of GHC's deprecation notice.
+- Groups: `-Wdefault`.
+- Files: compiler 6, docs 3, testsuite 18, tools 1, CLAUDE.md; corpus
+  `lib/strip.rb` alone.
+- Lines: +217 −158, net +59 (the corpus scan tool, the CLAUDE.md
+  paragraph, the error descriptions in the users' guide).
+- Notes: Module qualification fixes it only for types from different
+  modules; for one module's types, update a field only one type has or
+  build with the constructor. Sites: 9 in the testsuite, none in the corpus.
+
+`-Wderiving-defaults`
+
+- Deleted: 2026-12-17.
+- Now: Error, no flag. Under both DeriveAnyClass and
+  GeneralizedNewtypeDeriving, a newtype deriving a class stock deriving
+  cannot handle, with no strategy, stops the module; GHC picked
+  DeriveAnyClass.
+- Codes: `TcRnDerivingDefaults`: GHC-20042, an error that says which
+  strategies to write; the DerivingStrategies hint is gone.
+- Groups: `-Wdefault`.
+- Files: as for `-Wambiguous-fields` (one commit).
+- Lines: as for `-Wambiguous-fields`.
+- Notes: T16179 is compile_fail; T15839a (its duplicate) and T15839b (the
+  `-Wno-` form) went. No tree or corpus site.
 
 ## Changed defaults
 

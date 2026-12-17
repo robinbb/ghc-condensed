@@ -703,9 +703,11 @@ instance Diagnostic TcRnMessage where
     TcRnAmbiguousRecordUpdate _rupd tc
       -> mkSimpleDecorated $
           vcat [ text "Ambiguous record update with parent" <+> what <> dot
-               , hsep [ text "This type-directed disambiguation mechanism"
-                      , text "will not be supported in future releases of GHC." ]
-               , text "Consider disambiguating using module qualification instead."
+               , hsep [ text "More than one type in scope has the field, and"
+                      , text "the type of an update does not choose between them." ]
+               , hsep [ text "Qualify the field by its defining module,"
+                      , text "update a field only one of the types has,"
+                      , text "or build the value with a constructor." ]
                ]
         where
           what :: SDoc
@@ -790,9 +792,11 @@ instance Diagnostic TcRnMessage where
     TcRnDerivingDefaults cls
       -> mkSimpleDecorated $ sep
                      [ text "Both DeriveAnyClass and"
-                       <+> text "GeneralizedNewtypeDeriving are enabled"
-                     , text "Defaulting to the DeriveAnyClass strategy"
-                       <+> text "for instantiating" <+> ppr cls
+                       <+> text "GeneralizedNewtypeDeriving are enabled,"
+                     , text "and no deriving strategy chooses between them"
+                       <+> text "for" <+> quotes (ppr cls) <> dot
+                     , text "Write" <+> quotes (text "deriving anyclass")
+                       <+> text "or" <+> quotes (text "deriving newtype") <> dot
                      ]
     TcRnNonUnaryTypeclassConstraint ctxt ct
       -> mkSimpleDecorated $
@@ -2103,7 +2107,7 @@ instance Diagnostic TcRnMessage where
     TcRnConflictingExports{}
       -> ErrorWithoutFlag
     TcRnAmbiguousRecordUpdate{}
-      -> WarningWithFlag Opt_WarnAmbiguousFields
+      -> ErrorWithoutFlag
     TcRnMissingFields{}
       -> ErrorWithoutFlag
     TcRnFieldUpdateInvalidType{}
@@ -2119,7 +2123,7 @@ instance Diagnostic TcRnMessage where
     TcRnUselessTypeable
       -> ErrorWithoutFlag
     TcRnDerivingDefaults{}
-      -> WarningWithFlag Opt_WarnDerivingDefaults
+      -> ErrorWithoutFlag
     TcRnNonUnaryTypeclassConstraint{}
       -> ErrorWithoutFlag
     TcRnPartialTypeSignatures{}
@@ -2748,7 +2752,7 @@ instance Diagnostic TcRnMessage where
     TcRnUselessTypeable
       -> noHints
     TcRnDerivingDefaults{}
-      -> [useDerivingStrategies]
+      -> noHints
     TcRnNonUnaryTypeclassConstraint{}
       -> noHints
     TcRnPartialTypeSignatures suggestParSig _
@@ -3533,10 +3537,6 @@ missingSignatureWarningFlags (MissingPatSynSig {}) exported
     [ Opt_WarnMissingExportedPatternSynonymSignatures | IsExported  == exported ]
 missingSignatureWarningFlags (MissingTyConKindSig ty_con) _
   = Opt_WarnMissingKindSignatures :| [Opt_WarnMissingPolyKindSignatures | isForAllTy_invis_ty (tyConKind ty_con) ]
-
-useDerivingStrategies :: GhcHint
-useDerivingStrategies =
-  useExtensionInOrderTo (text "to pick a different strategy") LangExt.DerivingStrategies
 
 useGND :: GhcHint
 useGND = let info = text "for GHC's" <+> text "newtype-deriving extension"

@@ -23,7 +23,8 @@ value binding may not have the same name.  For that, use
 :extension:`NoFieldSelectors`.
 
 Selector names have to be entirely unambiguous (under the usual name resolution rules),
-while for record updates, there must be at most one datatype that has all the field names being updated.
+while for record updates, there must be at most one datatype that has all the field names being updated;
+the type of the update does not choose between datatypes (see :ref:`ambiguous-fields`).
 
 Import and export of record fields
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

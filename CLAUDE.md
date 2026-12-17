@@ -1606,6 +1606,24 @@ fixture): re-scan after every rewrite, by parsing one-shot (`ghc -c
 then fails). A `-- *` or `-- $` in prose is reflowed or indented
 (`--   *`), since only `-- ` followed by the symbol is a doc comment.
 
+A record update that only its type disambiguates, and a deriving clause
+that leaves the choice between DeriveAnyClass and
+GeneralizedNewtypeDeriving to GHC, are errors with no flag as well
+(2026-12-17, `DELETED-WARNINGS.md`): GHC-02256, an update whose field set
+more than one type in scope has, which GHC resolved by the type pushed in
+or a signature on the record expression (the mechanism still picks the
+type, so no knock-on error follows), and GHC-20042, a newtype deriving a
+class stock deriving cannot handle with no strategy, under both
+extensions, GHC2021 and GHC2024 turning GeneralizedNewtypeDeriving on, so
+DeriveAnyClass alone is enough. Module qualification separates fields of
+different modules only; for one module's types the fix is a field only
+one type has (`x { f = 3, g = g x }`) or a constructor (`h (R { g = y }) =
+R { f = 3, g = y }`). The error stops the module in the typechecker, so a
+test that also showed unused imports loses them (overloadedrecfldsfail06).
+Both were default-on, so the tree had no site; the sweep found 12 in the
+test roots, the run one more behind a sibling module (T5462Yes2), and
+`tools/scan-corpus-af.rb` none in 1,256 corpus components.
+
 An unused package is an error by default (`-Wunused-packages`, kept as a
 flag: `-Wwarn=unused-packages` makes it a warning, `-Wno-` turns it off;
 `DELETED-WARNINGS.md`, "Changed defaults"): a `-package` or `-package-id`

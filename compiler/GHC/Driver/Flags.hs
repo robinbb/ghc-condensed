@@ -888,9 +888,7 @@ data WarningFlag =
    | Opt_WarnUnusedPackages                          -- ^ @since 8.10
    | Opt_WarnInferredSafeImports                     -- ^ @since 8.10
    | Opt_WarnMissingSafeHaskellMode                  -- ^ @since 8.10
-   | Opt_WarnDerivingDefaults
    | Opt_WarnOperatorWhitespace                      -- ^ @since 9.2
-   | Opt_WarnAmbiguousFields                         -- ^ @since 9.2
    | Opt_WarnImplicitLift                            -- ^ @since 9.2
    | Opt_WarnMissingKindSignatures                   -- ^ @since 9.2
    | Opt_WarnMissingPolyKindSignatures               -- ^ @since 9.8
@@ -922,14 +920,12 @@ data WarningFlag =
 -- the "preferred one" that will be displayed in warning messages.
 warnFlagNames :: WarningFlag -> NonEmpty String
 warnFlagNames wflag = case wflag of
-  Opt_WarnAmbiguousFields                         -> "ambiguous-fields" :| []
   Opt_WarnAutoOrphans                             -> "auto-orphans" :| []
   Opt_WarnTermVariableCapture                     -> "term-variable-capture" :| []
   Opt_WarnCPPUndef                                -> "cpp-undef" :| []
   Opt_WarnDeferredTypeErrors                      -> "deferred-type-errors" :| []
   Opt_WarnDeferredOutOfScopeVariables             -> "deferred-out-of-scope-variables" :| []
   Opt_WarnDeprecatedFlags                         -> "deprecated-flags" :| []
-  Opt_WarnDerivingDefaults                        -> "deriving-defaults" :| []
   Opt_WarnDodgyForeignImports                     -> "dodgy-foreign-imports" :| []
   Opt_WarnRedundantConstraints                    -> "redundant-constraints" :| []
   Opt_WarnMissingImportList                       -> "missing-import-lists" :| []
@@ -1086,8 +1082,6 @@ standardWarnings -- see Note [Documenting warning flags]
         Opt_WarnTypedHoles,
         Opt_WarnDeferredOutOfScopeVariables,
         Opt_WarnPartialTypeSignatures,
-        Opt_WarnDerivingDefaults,
-        Opt_WarnAmbiguousFields,
         Opt_WarnUnsupportedCallingConventions,
         Opt_WarnDodgyForeignImports,
         Opt_WarnUnsupportedLlvmVersion,

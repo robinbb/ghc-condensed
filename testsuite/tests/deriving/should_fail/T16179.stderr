@@ -1,0 +1,5 @@
+T16179.hs:7:30: error: [GHC-20042]
+    • Both DeriveAnyClass and GeneralizedNewtypeDeriving are enabled,
+      and no deriving strategy chooses between them for ‘C’.
+      Write ‘deriving anyclass’ or ‘deriving newtype’.
+    • In the newtype declaration for ‘T’
