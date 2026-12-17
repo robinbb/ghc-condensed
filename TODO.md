@@ -89,11 +89,6 @@ commit.
 Each item is done as a removal commit in the shape of the previous ones and
 Moved from this list to the Done section below when it lands.
 
-- `TypeFamilies`: hard-code on. It is in no edition today, so 163 corpus
-  packages and 1,598 testsuite files name it; type family declarations and
-  instances, associated types and data families are always available, the
-  strip drops the pragma, and a test of the flag being off goes.
-  `TypeFamilyDependencies` stays a separate flag unless measured.
 - `GADTs` and `GADTSyntax`: hard-code both on (GADTSyntax is in GHC2021,
   GADTs in GHC2024): the constructor-signature declaration form and the type
   refinement on matching are always available, existential and
@@ -150,6 +145,10 @@ Moved from this list to the Done section below when it lands.
   identities, dropped; the scan's blind spots (NoMonoLocalBinds pragmas,
   keep-going stopping per package, typecheck.rb's GHC2024 default) cost
   four tier rounds.
+- `TypeFamilies` landed 2026-12-16 as 48d570d8c7: hard-coded on, no
+  measurement needed since everything it implied was already on; the
+  pragma went from 1,892 tree files and 1,254 corpus files, two flag-off
+  tests went, and TypeFamilyDependencies stays a flag that implies nothing.
 
 ## Won't Do
 
