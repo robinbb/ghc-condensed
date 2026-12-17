@@ -497,7 +497,6 @@ common common-options
                     -fhide-source-paths
                     -Wmissing-export-lists
                     -Wunused-packages
-                    -Winvalid-haddock
 
   if impl(ghc >= 9.12)
 

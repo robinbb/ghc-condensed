@@ -334,7 +334,7 @@ pprLit i (RationalL rat)
         withoutFactor p n
           | (n', 0) <- divMod n p = withoutFactor p n'
           | otherwise = n
-        -- | Expects the argument 0 <= x < 1
+        -- Expects the argument 0 <= x < 1
         decimals :: Rational -> Doc
         decimals x
           | x == 0 = empty

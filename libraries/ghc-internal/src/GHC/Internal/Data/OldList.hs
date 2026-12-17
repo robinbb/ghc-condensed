@@ -1534,7 +1534,7 @@ permutations :: [a] -> [[a]]
 -- https://github.com/ucsd-progsys/liquidhaskell/blob/b86fb5b/tests/ple/pos/Permutations.hs
 permutations xs0 = xs0 : perms xs0 []
   where
-    -- | @perms ts is@ is equivalent to
+    -- @perms ts is@ is equivalent to
     --
     -- > concat
     -- >   [ interleave {(ts!!n)} {(drop (n+1) ts)} xs []

@@ -795,10 +795,10 @@ bcc g = concatMap bicomps forest
       [Node (v : curw []) (donew []) | (_, curw, donew) <- map collect tws]
 
     -- Returns a triple of
-    -- * lowpoint of v
-    -- * difference list of vertices in v's component
-    -- * difference list of trees of components, whose root components are
-    --   adjacent to v's component
+    --   * lowpoint of v
+    --   * difference list of vertices in v's component
+    --   * difference list of trees of components, whose root components are
+    --     adjacent to v's component
     collect :: Tree Vertex
             -> (Int, [Vertex] -> [Vertex], [Tree [Vertex]] -> [Tree [Vertex]])
     collect (Node v tws) = (lowv, (v:) . curv, donev)

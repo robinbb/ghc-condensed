@@ -18,7 +18,7 @@ module Haddock1 (
         -- ** A subsection
    ) where
 
--- | Haddock before imports
+-- Haddock before imports
 import Data.List
 
 -- | Haddock before decl

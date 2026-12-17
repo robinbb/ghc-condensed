@@ -61,16 +61,16 @@ class Assoc a where
 
 -- | Doc for: instance Assoc X
 instance Assoc X where
-  -- | Doc for: data AssocD X = AssocX
-  data AssocD X = AssocX -- ^ Doc for: AssocX
-  -- | Doc for: type AssocT X = Foo X
+  -- Doc for: data AssocD X = AssocX
+  data AssocD X = AssocX -- Doc for: AssocX
+  -- Doc for: type AssocT X = Foo X
   type AssocT X = Foo X
 
 -- | Doc for: instance Assoc Y
 instance Assoc Y where
-  -- | Doc for: data AssocD Y = AssocY
-  data AssocD Y = AssocY -- ^ Doc for: AssocY
-  -- | Doc for: type AssocT Y = Bat Y
+  -- Doc for: data AssocD Y = AssocY
+  data AssocD Y = AssocY -- Doc for: AssocY
+  -- Doc for: type AssocT Y = Bat Y
   type AssocT Y = Bat Y
 
 -- | Doc for: type family Bar b

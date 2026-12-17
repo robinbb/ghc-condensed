@@ -44,12 +44,14 @@ instance Diagnostic PsMessage where
     PsHeaderMessage m
       -> psHeaderMessageDiagnostic m
 
-    PsWarnHaddockInvalidPos
-       -> mkSimpleDecorated $ text "A Haddock comment cannot appear in this position and will be ignored."
-    PsWarnHaddockIgnoreMulti
+    PsErrHaddockInvalidPos
+       -> mkSimpleDecorated $
+            text "A Haddock comment cannot appear in this position." $$
+            text "Make it an ordinary comment, or move it to what it documents."
+    PsErrHaddockIgnoreMulti
        -> mkSimpleDecorated $
             text "Multiple Haddock comments for a single entity are not allowed." $$
-            text "The extraneous comment will be ignored."
+            text "Make the extra one an ordinary comment, or merge the two."
     PsWarnBidirectionalFormatChars ((loc,_,desc) :| xs)
       -> mkSimpleDecorated $
             text "A unicode bidirectional formatting character" <+> parens (text desc)
@@ -491,8 +493,8 @@ instance Diagnostic PsMessage where
     PsWarnTab{}                                   -> ErrorWithoutFlag
     PsErrOperatorWhitespaceExtConflict{}          -> ErrorWithoutFlag
     PsWarnOperatorWhitespace{}                    -> WarningWithFlag Opt_WarnOperatorWhitespace
-    PsWarnHaddockInvalidPos                       -> WarningWithFlag Opt_WarnInvalidHaddock
-    PsWarnHaddockIgnoreMulti                      -> WarningWithFlag Opt_WarnInvalidHaddock
+    PsErrHaddockInvalidPos                        -> ErrorWithoutFlag
+    PsErrHaddockIgnoreMulti                       -> ErrorWithoutFlag
     PsErrUnrecognisedPragma{}                     -> ErrorWithoutFlag
     PsErrMisplacedPragma{}                        -> ErrorWithoutFlag
     PsWarnImportPreQualified{}                    -> WarningWithFlag Opt_WarnPrepositiveQualifiedModule
@@ -594,8 +596,8 @@ instance Diagnostic PsMessage where
                                                   -> [SuggestUseWhitespaceAround "." OperatorWhitespaceOccurrence_TightInfix]
     PsErrOperatorWhitespaceExtConflict sym        -> [SuggestUseWhitespaceAfter sym]
     PsWarnOperatorWhitespace sym occ              -> [SuggestUseWhitespaceAround (unpackFS sym) occ]
-    PsWarnHaddockInvalidPos                       -> noHints
-    PsWarnHaddockIgnoreMulti                      -> noHints
+    PsErrHaddockInvalidPos                        -> noHints
+    PsErrHaddockIgnoreMulti                       -> noHints
     PsErrUnrecognisedPragma ""  _                 -> noHints
     PsErrUnrecognisedPragma p   avail             ->
       let suggestions = fuzzyMatch p avail

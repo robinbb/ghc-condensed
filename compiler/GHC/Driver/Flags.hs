@@ -889,7 +889,6 @@ data WarningFlag =
    | Opt_WarnInferredSafeImports                     -- ^ @since 8.10
    | Opt_WarnMissingSafeHaskellMode                  -- ^ @since 8.10
    | Opt_WarnDerivingDefaults
-   | Opt_WarnInvalidHaddock                          -- ^ @since 9.0
    | Opt_WarnOperatorWhitespace                      -- ^ @since 9.2
    | Opt_WarnAmbiguousFields                         -- ^ @since 9.2
    | Opt_WarnImplicitLift                            -- ^ @since 9.2
@@ -966,7 +965,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnPartialFields                           -> "partial-fields" :| []
   Opt_WarnPrepositiveQualifiedModule              -> "prepositive-qualified-module" :| []
   Opt_WarnUnusedPackages                          -> "unused-packages" :| []
-  Opt_WarnInvalidHaddock                          -> "invalid-haddock" :| []
   Opt_WarnOperatorWhitespace                      -> "operator-whitespace" :| []
   Opt_WarnImplicitLift                            -> "implicit-lift" :| []
   Opt_WarnMissingExportedPatternSynonymSignatures -> "missing-exported-pattern-synonym-signatures" :| []

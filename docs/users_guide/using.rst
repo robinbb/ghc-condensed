@@ -1899,10 +1899,9 @@ Haddock
     By default, GHC ignores Haddock comments (``-- | ...`` and ``-- ^ ...``)
     and does not check that they're associated with a valid term, such as a
     top-level type-signature.  With this flag GHC will parse Haddock comments
-    and include them in the interface file it produces.
-
-    Consider using :ghc-flag:`-Winvalid-haddock` to be informed about discarded
-    documentation comments.
+    and include them in the interface file it produces. A Haddock comment
+    that documents nothing, or a second one for the same entity, is then an
+    error (see :ref:`invalid Haddock comments <invalid-haddock>`).
 
 Miscellaneous flags
 -------------------

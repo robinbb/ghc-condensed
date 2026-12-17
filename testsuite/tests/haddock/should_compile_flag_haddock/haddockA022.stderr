@@ -11,12 +11,15 @@ main
       _test3 = 2
 
 
-haddockA022.hs:7:5: warning: [GHC-94458] [-Winvalid-haddock]
-    A Haddock comment cannot appear in this position and will be ignored.
+haddockA022.hs:7:5: error: [GHC-94458]
+    A Haddock comment cannot appear in this position.
+    Make it an ordinary comment, or move it to what it documents.
 
-haddockA022.hs:9:5: warning: [GHC-94458] [-Winvalid-haddock]
-    A Haddock comment cannot appear in this position and will be ignored.
+haddockA022.hs:9:5: error: [GHC-94458]
+    A Haddock comment cannot appear in this position.
+    Make it an ordinary comment, or move it to what it documents.
 
-haddockA022.hs:13:5: warning: [GHC-94458] [-Winvalid-haddock]
-    A Haddock comment cannot appear in this position and will be ignored.
+haddockA022.hs:13:5: error: [GHC-94458]
+    A Haddock comment cannot appear in this position.
+    Make it an ordinary comment, or move it to what it documents.
 

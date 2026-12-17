@@ -75,9 +75,6 @@ module GHC.Internal.Data.Monoid (
         Ap(..)
   ) where
 
--- $setup
--- >>> import Data.Int
-
 -- Push down the module in the dependency hierarchy.
 
 import GHC.Internal.Base hiding( Any )
@@ -89,6 +86,9 @@ import GHC.Internal.Show
 import GHC.Internal.Stack.Types as Rebindable
 import GHC.Internal.Control.Monad.Fail (MonadFail)
 import GHC.Internal.Data.Semigroup.Internal
+
+-- $setup
+-- >>> import Data.Int
 
 -- $MaybeExamples
 -- To implement @find@ or @findLast@ on any 'Data.Foldable.Foldable':

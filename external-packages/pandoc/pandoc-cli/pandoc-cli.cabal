@@ -50,7 +50,6 @@ common common-options
                     -Wmissing-signatures
                     -fhide-source-paths
                     -Wunused-packages
-                    -Winvalid-haddock
 
   if os(windows)
     cpp-options:      -D_WINDOWS

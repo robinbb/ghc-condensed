@@ -4,8 +4,6 @@
 {-# LANGUAGE BlockArguments #-}
 {-# LANGUAGE ViewPatterns #-}
 
-{-# OPTIONS_GHC -Wno-invalid-haddock #-}
-
 -- | See Note [The ModuleGraph]
 module GHC.Driver.Downsweep
   ( downsweep
@@ -949,71 +947,71 @@ checkHomeUnitsClosed unit_env
                      ]
   where
 
-  -- | The 'UnitId' and 'HomeUnitEnv' of each home unit.
+  -- The 'UnitId' and 'HomeUnitEnv' of each home unit.
   home_unit_data :: [(UnitId, HomeUnitEnv)]
   home_unit_data = HUG.unitEnv_assocs (ue_home_unit_graph unit_env)
 
-  -- | The 'UnitId's of all home units.
+  -- The 'UnitId's of all home units.
   home_units :: UniqSet UnitId
   home_units = mkUniqSet (map fst home_unit_data)
 
-  -- | All offending dependencies. A dependency of a unit /u/ on a unit /v/ is
-  --   offending exactly if /u/ is an external unit reachable from a home unit
-  --   and /v/ is a home unit. Each such dependency is represented in this list
-  --   by the pair of the 'UnitId' of /u/ and the 'UnitId' of /v/.
+  -- All offending dependencies. A dependency of a unit /u/ on a unit /v/ is
+  -- offending exactly if /u/ is an external unit reachable from a home unit
+  -- and /v/ is a home unit. Each such dependency is represented in this list
+  -- by the pair of the 'UnitId' of /u/ and the 'UnitId' of /v/.
   offenders :: [(UnitId, UnitId)]
   offenders
     = evalState (collect (map (homeUnitEnv_units . snd) home_unit_data))
                 emptyUniqMap
     where
 
-    -- | Collects offending dependencies.
+    -- Collects offending dependencies.
     collect :: [UnitState]
-               -- ^ The 'UnitState's of the home units from which to traverse
-               --   the dependency graph.
+               -- The 'UnitState's of the home units from which to traverse
+               -- the dependency graph.
             -> State (UniqMap UnitId (Set UnitAbiHash)) [(UnitId, UnitId)]
-               -- ^ A stateful computation that collects offending dependencies
-               --   that have not yet been found. It uses its state, which is an
-               --   efficent representation of a set of 'GlobalUnitKey's, to
-               --   keep track of which units have already been considered as
-               --   sources of offending dependencies.
+               -- A stateful computation that collects offending dependencies
+               -- that have not yet been found. It uses its state, which is an
+               -- efficent representation of a set of 'GlobalUnitKey's, to
+               -- keep track of which units have already been considered as
+               -- sources of offending dependencies.
     collect = concatMapM $ \ unit_state ->
               collect_for_home_unit
                 (unitInfoMap unit_state)
                 (map (toUnitId . fst) $ explicitUnits $ unit_state)
       where
 
-      -- | Collects offending dependencies that are reachable from a particular
-      --   home unit.
+      -- Collects offending dependencies that are reachable from a particular
+      -- home unit.
       collect_for_home_unit
         :: UnitInfoMap
-           -- ^ The 'UnitInfoMap' of the home unit.
+           -- The 'UnitInfoMap' of the home unit.
         -> [UnitId]
-           -- ^ The 'UnitId's of the units from which to traverse the dependency
-           --   graph.
+           -- The 'UnitId's of the units from which to traverse the dependency
+           -- graph.
         -> State (UniqMap UnitId (Set UnitAbiHash)) [(UnitId, UnitId)]
-           -- ^ A stateful computation that collects offending dependencies that
-           --   have not yet been found. It uses its state, which is an efficent
-           --   representation of a set of 'GlobalUnitKey's, to keep track of
-           --   which units have already been considered as sources of offending
-           --   dependencies.
+           -- A stateful computation that collects offending dependencies that
+           -- have not yet been found. It uses its state, which is an efficent
+           -- representation of a set of 'GlobalUnitKey's, to keep track of
+           -- which units have already been considered as sources of offending
+           -- dependencies.
       collect_for_home_unit _ []
         = return []
       collect_for_home_unit unit_info_map (current_unit : remaining_units) = do
         let
 
-          -- | The 'UnitInfo' of the current unit.
+          -- The 'UnitInfo' of the current unit.
           unit_info :: UnitInfo
           unit_info
             = fromMaybe (pprPanic unit_not_found_msg (ppr current_unit)) $
               lookupUniqMap unit_info_map current_unit
             where
 
-            -- | The message that says that a unit was not found.
+            -- The message that says that a unit was not found.
             unit_not_found_msg :: String
             unit_not_found_msg = "Unit not found during closure property check"
 
-          -- | The ABI hash of the current unit.
+          -- The ABI hash of the current unit.
           unit_abi_hash :: UnitAbiHash
           unit_abi_hash = unitAbiHash unit_info
 
@@ -1028,11 +1026,11 @@ checkHomeUnitsClosed unit_env
                                                    (Set.singleton unit_abi_hash)
             let
 
-              -- | The 'UnitId's of the units that the current unit depends on.
+              -- The 'UnitId's of the units that the current unit depends on.
               needed_units :: [UnitId]
               needed_units = unitDepends unit_info
 
-              -- | The offending dependencies of the current unit.
+              -- The offending dependencies of the current unit.
               current_offenders :: [(UnitId, UnitId)]
               current_offenders
                 | current_unit `elementOfUniqSet` home_units

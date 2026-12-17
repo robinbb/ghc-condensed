@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**54 warning flags deleted.**
+**55 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -921,6 +921,26 @@ flag it gives:
 - Lines: as for `MonoLocalBinds`.
 - Notes: `warnMonoLocalBinds` in GHC.Tc.Gen.Pat went with its two calls;
   its tests T20485 and T20485a went.
+
+`-Winvalid-haddock`
+
+- Deleted: 2026-12-17.
+- Now: Error, no flag, under `-haddock`: a documentation comment that
+  attaches to nothing (in an expression, on a `where`-bound binding, before
+  the imports, in an instance body), or a second one for an entity, stops
+  the module; GHC discarded it. Without `-haddock` nothing is checked.
+- Codes: `PsWarnHaddockInvalidPos` and `PsWarnHaddockIgnoreMulti`, renamed
+  `PsErrHaddockInvalidPos` and `PsErrHaddockIgnoreMulti`: GHC-94458 and
+  GHC-05641, errors with a line saying what to do.
+- Groups: none (off by default).
+- Files: compiler 7, docs 2, libraries 12, utils 2, testsuite 13, tools 3,
+  CLAUDE.md, `hadrian/`; corpus 29 cabal files and the manifest,
+  `lib/strip.rb`.
+- Lines: +432 −233, net +199 (the scan, rewrite and manifest tools, the
+  errors' second line in the tests' expectations, the CLAUDE.md paragraph).
+- Notes: Hadrian compiles every stage-1 library with `-haddock`; a fresh
+  measurement root with the flag appended found 26 sites, Downsweep's pragma
+  hid 15. A plain `--` can expose the doc lines the comment had absorbed.
 
 ## Changed defaults
 

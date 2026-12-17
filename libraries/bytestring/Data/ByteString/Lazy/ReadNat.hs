@@ -151,28 +151,28 @@ _readDecimal =
         let !n = combine acc cnt ns
          in (n, rest)
 
-    -- | Merge least-significant word with reduction of of little-endian tail.
+    -- Merge least-significant word with reduction of of little-endian tail.
     --
     -- The input is:
     --
-    -- * Least significant digits as a 'Word' (LSW)
-    -- * The number of digits that went into the LSW
-    -- * All the remaining digit groups ('safeLog' digits each),
-    --   in little-endian order
+    --   * Least significant digits as a 'Word' (LSW)
+    --   * The number of digits that went into the LSW
+    --   * All the remaining digit groups ('safeLog' digits each),
+    --     in little-endian order
     --
     -- The result is obtained by pairwise recursive combining of all the
     -- full size digit groups, followed by multiplication by @10^cnt@ and
     -- addition of the LSW.
-    combine :: Word      -- ^ value of LSW
-            -> Int       -- ^ count of digits in LSW
-            -> [Natural] -- ^ tail elements (base @10^'safeLog'@)
+    combine :: Word      -- value of LSW
+            -> Int       -- count of digits in LSW
+            -> [Natural] -- tail elements (base @10^'safeLog'@)
             -> Natural
     {-# INLINE combine #-}
     combine !acc !_   [] = wordToNatural acc
     combine !acc !cnt ns =
         wordToNatural (10^cnt) * combine1 safeBase ns + wordToNatural acc
 
-    -- | Recursive reduction of little-endian sequence of 'Natural'-valued
+    -- Recursive reduction of little-endian sequence of 'Natural'-valued
     -- /digits/ in base @base@ (a power of 10).  The base is squared after
     -- each round.  This shows better asymptotic performance than one word
     -- at a time multiply-add folds.  See:
@@ -182,7 +182,7 @@ _readDecimal =
     combine1 _    [n] = n
     combine1 base ns  = combine1 (base * base) (combine2 base ns)
 
-    -- | One round pairwise merge of numbers in base @base@.
+    -- One round pairwise merge of numbers in base @base@.
     combine2 :: Natural -> [Natural] -> [Natural]
     combine2 base (n:m:ns) = let !t = m * base + n in t : combine2 base ns
     combine2 _    ns       = ns

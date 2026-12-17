@@ -15,7 +15,7 @@ collection, or use ``-Wno-⟨wflag⟩`` to turn it off. Use ``-Werror`` to make
 all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to make a specific
 warning into an error. Reverse this with ``-Wwarn`` to make all warnings
 non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Thirty-four former warnings are plain errors in this compiler and have no
+Thirty-five former warnings are plain errors in this compiler and have no
 flag: an unused import (see :ref:`unused imports <unused-imports>`), a dodgy
 import (see :ref:`dodgy imports <dodgy-imports>`), a dodgy export (see
 :ref:`dodgy exports <dodgy-exports>`), a duplicate export (see
@@ -57,8 +57,10 @@ left-hand side needs equalities (see :ref:`rule equalities
 <rule-lhs-equalities>`), a SPECIALISE pragma GHC cannot act on (see
 :ref:`useless specialisations <useless-specialisations>`), an UNPACK pragma
 GHC cannot honour (see :ref:`unusable UNPACK pragmas
-<unusable-unpack-pragmas>`) and a strictness flag on an unlifted field (see
-:ref:`redundant strictness flags <redundant-strictness-flags>`). A module
+<unusable-unpack-pragmas>`), a strictness flag on an unlifted field (see
+:ref:`redundant strictness flags <redundant-strictness-flags>`) and, under
+:ghc-flag:`-haddock`, a documentation comment that documents nothing (see
+:ref:`invalid Haddock comments <invalid-haddock>`). A module
 that fails to compile still reports its warnings, beside the errors; GHC
 used to drop them. One warning keeps its flag but is an error unless told
 otherwise: :ghc-flag:`-Wunused-packages` is on and fatal by default,
@@ -1940,25 +1942,28 @@ competing: ``intToInt8# (int8ToInt# x) = x`` is accepted although
     silently disabled if it's enabled (see :ghc-ticket:`21110`).
 
 
-.. ghc-flag:: -Winvalid-haddock
-    :shortdesc: warn when a Haddock comment occurs in an invalid position
-    :type: dynamic
-    :reverse: -Wno-invalid-haddock
-    :category:
+.. _invalid-haddock:
 
-    :since: 9.0
+.. index::
+   single: Haddock comments, invalid
 
-    When the ``-haddock`` option is enabled, GHC collects documentation
-    comments and associates them with declarations, function arguments, data
-    constructors, and other syntactic elements. Documentation comments in
-    invalid positions are discarded::
+A misplaced documentation comment is an error in this compiler, not a
+warning, when :ghc-flag:`-haddock` is on, and there is no flag for it:
+``-Winvalid-haddock`` and its ``-Wno-``, ``-Werror=`` and ``-Wwarn=`` forms
+no longer exist. With :ghc-flag:`-haddock`, GHC collects documentation
+comments (``-- |``, ``-- ^``, ``-- *``, ``-- $``, ``{-| -}``) and attaches
+them to declarations, function arguments, data constructors and other
+syntactic elements. A documentation comment in a position where it attaches
+to nothing stops the module, and so does a second one for an entity that
+already has one; GHC used to discard them::
 
-        myValue =
-          -- | Invalid (discarded) comment in an expression
-          2 + 2
+    myValue =
+      -- | Invalid comment in an expression
+      2 + 2
 
-    This warning informs you about discarded documentation comments.
-    It has no effect when :ghc-flag:`-haddock` is disabled.
+Make such a comment an ordinary one (``--``), or move it to what it
+documents. Without :ghc-flag:`-haddock` documentation comments are ordinary
+comments and are never checked.
 
 .. _operator-whitespace-ext-conflict:
 

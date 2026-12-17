@@ -1444,6 +1444,8 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: hslua-aeson
   version: 2.3.2
   tier: 1
@@ -1457,6 +1459,8 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: hslua-classes
   version: 2.3.2
   tier: 1
@@ -1474,6 +1478,8 @@ packages:
     error written out, and the -Wno-x-partial flags go with the category.
     Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
     compiler lacks.
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: hslua-core
   version: 2.3.2.1
   tier: 1
@@ -1492,6 +1498,8 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     2 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: hslua-marshalling
   version: 2.3.2
   tier: 1
@@ -1507,6 +1515,8 @@ packages:
     lacks
     Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
     compiler lacks.
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: hslua-objectorientation
   version: 2.5.0
   tier: 1
@@ -1522,6 +1532,8 @@ packages:
     lacks
     Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
     compiler lacks.
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: hslua-packaging
   version: 2.4.1
   tier: 1
@@ -1535,6 +1547,8 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: hslua-typing
   version: 0.2.0
   tier: 1
@@ -1550,6 +1564,8 @@ packages:
     lacks
     Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
     compiler lacks.
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: hspec
   version: 2.11.18
   tier: 1
@@ -1983,6 +1999,8 @@ packages:
     Later hunk: the `pattern` namespace specifier of an import or export
     list is a parse error in this compiler, so 110 such items in 2 modules
     say `data` instead.
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: megaparsec
   version: 9.8.3
   tier: 1
@@ -2003,6 +2021,8 @@ packages:
     compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: the cabal files lose -Winvalid-haddock, a flag this compiler
+    lacks.
   tests: false
 - name: monad-control
   version: 1.0.3.1
@@ -3167,6 +3187,8 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: tasty-hunit
   version: 0.10.2
   tier: 1
@@ -5050,6 +5072,8 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: cookie
   version: 0.5.1
   tier: 2
@@ -6029,6 +6053,8 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: hackage-security
   version: 0.6.4.0
   tier: 2
@@ -6639,6 +6665,8 @@ packages:
     Later hunk: the `pattern` namespace specifier of an import or export
     list is a parse error in this compiler, so 1 such item in 1 module says
     `data` instead.
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: hslua-list
   version: 1.1.4
   tier: 2
@@ -6652,6 +6680,8 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: hslua-module-doclayout
   version: 1.2.1.1
   tier: 2
@@ -6678,6 +6708,8 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: hslua-module-system
   version: 1.3.0
   tier: 2
@@ -6691,6 +6723,8 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: hslua-module-text
   version: 1.2.0
   tier: 2
@@ -6704,6 +6738,8 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: hslua-module-version
   version: 1.2.0.1
   tier: 2
@@ -6717,6 +6753,8 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: hslua-module-zip
   version: 1.2.1
   tier: 2
@@ -6730,6 +6768,8 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: hslua-repl
   version: 0.1.2
   tier: 2
@@ -6746,6 +6786,8 @@ packages:
     Later hunk: the `pattern` namespace specifier of an import or export
     list is a parse error in this compiler, so 1 such item in 1 module says
     `data` instead.
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: HsOpenSSL
   version: 0.11.7.11
   tier: 2
@@ -7132,6 +7174,8 @@ packages:
     the where-bound parser generalised without the monomorphism restriction,
     which this compiler no longer has. Later hunk: the cabal file loses
     -Wincomplete-uni-patterns, a flag this compiler lacks
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: jmacro
   version: 0.6.18
   tier: 2
@@ -7312,6 +7356,8 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: lrucache
   version: 1.2.0.1
   tier: 2
@@ -7944,6 +7990,8 @@ packages:
     more than one type, or passed where a polymorphic argument is expected,
     take signatures, with a forall on the enclosing signature where theirs
     mention its type variables.
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: pandoc-cli
   version: '3.13'
   tier: 2
@@ -7959,6 +8007,8 @@ packages:
     lacks
     Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
     compiler lacks.
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: pandoc-lua-engine
   version: 0.5.4.2
   tier: 2
@@ -7985,6 +8035,8 @@ packages:
     Text.Pandoc.Lua.Custom that are used at more than one type, or passed
     where a polymorphic argument is expected, take signatures, with a forall
     on the enclosing signature where theirs mention its type variables.
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: pandoc-lua-marshal
   version: 0.3.2.1
   tier: 2
@@ -8014,6 +8066,8 @@ packages:
     lacks
     Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
     compiler lacks.
+    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
+    lacks.
 - name: pandoc-types
   version: 1.23.1.2
   tier: 2

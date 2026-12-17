@@ -73,9 +73,9 @@ data MetaHandlers = MetaHandlers {
     , mReport  :: Bool -> String -> IO ()
 
     -- | See 'recover'.
-    , mRecover :: forall a. Q a -- ^ the error handler
-            -> Q a -- ^ action which may fail
-            -> IO a -- ^ Recover from the monadic 'fail'
+    , mRecover :: forall a. Q a -- the error handler
+            -> Q a -- action which may fail
+            -> IO a -- Recover from the monadic 'fail'
 
     ------- Inspect the type-checker's environment -------
     -- | True <=> type namespace, False <=> value namespace. See 'lookupName'.

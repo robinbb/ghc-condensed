@@ -59,6 +59,7 @@ import {-# SOURCE #-} GHC.Parser (parseIdentifier)
 import GHC.Parser.Lexer
 import GHC.Parser.HaddockLex
 import GHC.Parser.Errors.Types
+import GHC.Utils.Error ( mkPlainErrorMsgEnvelope )
 import GHC.Utils.Misc ( filterOut, (<&&>))
 import qualified GHC.Data.Strict as Strict
 
@@ -165,7 +166,8 @@ we have to use 'flattenBindsAndSigs' to traverse it in the correct order.
 -- | Add Haddock documentation accumulated in the parser state
 -- to a parsed HsModule.
 --
--- Reports badly positioned comments when -Winvalid-haddock is enabled.
+-- Reports a badly positioned comment, and a second comment for an entity,
+-- as an error.
 addHaddockToModule :: Located (HsModule GhcPs) -> P (Located (HsModule GhcPs))
 addHaddockToModule lmod = do
   pState <- getPState
@@ -180,9 +182,9 @@ addHaddockToModule lmod = do
 
 reportHdkWarning :: HdkWarn -> P ()
 reportHdkWarning (HdkWarnInvalidComment (L l _)) =
-  addPsMessage (mkSrcSpanPs l) PsWarnHaddockInvalidPos
+  addError $ mkPlainErrorMsgEnvelope (mkSrcSpanPs l) PsErrHaddockInvalidPos
 reportHdkWarning (HdkWarnExtraComment (L l _)) =
-  addPsMessage l PsWarnHaddockIgnoreMulti
+  addError $ mkPlainErrorMsgEnvelope l PsErrHaddockIgnoreMulti
 
 collectHdkWarnings :: HdkSt -> [HdkWarn]
 collectHdkWarnings HdkSt{ hdk_st_pending, hdk_st_warnings } =
@@ -1137,9 +1139,8 @@ extendHdkA l' (HdkA l m) = HdkA (getBufSpan l' <> l) m
 
 -- The state of 'HdkM' contains a list of pending Haddock comments. We go
 -- over the AST, looking up these comments using 'takeHdkComments' and removing
--- them from the state. The remaining, un-removed ones are ignored with a
--- warning (-Winvalid-haddock). Also, using a state means we never use the same
--- Haddock twice.
+-- them from the state. The remaining, un-removed ones are reported as
+-- errors. Also, using a state means we never use the same Haddock twice.
 --
 -- See Note [Adding Haddock comments to the syntax tree].
 newtype HdkM a = HdkM { unHdkM :: LocRange -> HdkSt -> (a, HdkSt) }

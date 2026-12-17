@@ -207,7 +207,7 @@ string' =
     -- characters, so the first character parser can't have the @"(["@
     -- restriction.)
   where
-    -- | Parse a single logical character, either raw or escaped. Don't accept
+    -- Parse a single logical character, either raw or escaped. Don't accept
     -- escaped characters from the argument string.
     rawOrEscChar :: [Char] -> Parser Char
     rawOrEscChar restrictedEscapes = try $ Parsec.noneOf specialChar >>= \case

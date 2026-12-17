@@ -1720,8 +1720,8 @@ repEachMiddle midxs lenys
     lift_fill23 !tl !tr f a = (lft', fill', rght')
       where
         -- We use a strict pattern match on the recursive call.  This means
-        -- that we build the 2-3 trees from the *bottom up* instead of from the
-        -- *top down*. We do it this way for two reasons:
+        -- that we build the 2-3 trees from the *bottom up* instead of from
+        -- the *top down*. We do it this way for two reasons:
         --
         -- 1. The trees are never very deep, so we don't get much locality
         -- benefit from building them lazily.
@@ -1880,8 +1880,8 @@ x <| Seq xs     =  Seq (Elem x `consTree` xs)
 consTree        :: Sized a => a -> FingerTree a -> FingerTree a
 consTree a EmptyT       = Single a
 consTree a (Single b)   = deep (One a) EmptyT (One b)
--- As described in the paper, we force the middle of a tree
--- *before* consing onto it; this preserves the amortized
+-- As described in the paper, we force the middle of a
+-- tree *before* consing onto it; this preserves the amortized
 -- bounds but prevents repeated consing from building up
 -- gigantic suspensions.
 consTree a (Deep s (Four b c d e) m sf) = m `seq`
@@ -1904,8 +1904,8 @@ snoc' (Seq xs) x = Seq (xs `snocTree'` Elem x)
 consTree'        :: Sized a => a -> FingerTree a -> FingerTree a
 consTree' a EmptyT       = Single a
 consTree' a (Single b)   = deep (One a) EmptyT (One b)
--- As described in the paper, we force the middle of a tree
--- *before* consing onto it; this preserves the amortized
+-- As described in the paper, we force the middle of a
+-- tree *before* consing onto it; this preserves the amortized
 -- bounds but prevents repeated consing from building up
 -- gigantic suspensions.
 consTree' a (Deep s (Four b c d e) m sf) =

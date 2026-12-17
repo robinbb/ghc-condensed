@@ -1,16 +1,16 @@
 
-haddockExtraDocs.hs:9:5: warning: [GHC-05641] [-Winvalid-haddock]
+haddockExtraDocs.hs:9:5: error: [GHC-05641]
     Multiple Haddock comments for a single entity are not allowed.
-    The extraneous comment will be ignored.
+    Make the extra one an ordinary comment, or merge the two.
 
-haddockExtraDocs.hs:15:5: warning: [GHC-05641] [-Winvalid-haddock]
+haddockExtraDocs.hs:15:5: error: [GHC-05641]
     Multiple Haddock comments for a single entity are not allowed.
-    The extraneous comment will be ignored.
+    Make the extra one an ordinary comment, or merge the two.
 
-haddockExtraDocs.hs:20:3: warning: [GHC-05641] [-Winvalid-haddock]
+haddockExtraDocs.hs:20:3: error: [GHC-05641]
     Multiple Haddock comments for a single entity are not allowed.
-    The extraneous comment will be ignored.
+    Make the extra one an ordinary comment, or merge the two.
 
-haddockExtraDocs.hs:25:3: warning: [GHC-05641] [-Winvalid-haddock]
+haddockExtraDocs.hs:25:3: error: [GHC-05641]
     Multiple Haddock comments for a single entity are not allowed.
-    The extraneous comment will be ignored.
+    Make the extra one an ordinary comment, or merge the two.

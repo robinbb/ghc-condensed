@@ -3285,21 +3285,27 @@
         [])))))]))
 
 
-T17544.hs:20:1: warning: [GHC-94458] [-Winvalid-haddock]
-    A Haddock comment cannot appear in this position and will be ignored.
+T17544.hs:20:1: error: [GHC-94458]
+    A Haddock comment cannot appear in this position.
+    Make it an ordinary comment, or move it to what it documents.
 
-T17544.hs:27:6: warning: [GHC-94458] [-Winvalid-haddock]
-    A Haddock comment cannot appear in this position and will be ignored.
+T17544.hs:27:6: error: [GHC-94458]
+    A Haddock comment cannot appear in this position.
+    Make it an ordinary comment, or move it to what it documents.
 
-T17544.hs:33:5: warning: [GHC-94458] [-Winvalid-haddock]
-    A Haddock comment cannot appear in this position and will be ignored.
+T17544.hs:33:5: error: [GHC-94458]
+    A Haddock comment cannot appear in this position.
+    Make it an ordinary comment, or move it to what it documents.
 
-T17544.hs:39:4: warning: [GHC-94458] [-Winvalid-haddock]
-    A Haddock comment cannot appear in this position and will be ignored.
+T17544.hs:39:4: error: [GHC-94458]
+    A Haddock comment cannot appear in this position.
+    Make it an ordinary comment, or move it to what it documents.
 
-T17544.hs:45:3: warning: [GHC-94458] [-Winvalid-haddock]
-    A Haddock comment cannot appear in this position and will be ignored.
+T17544.hs:45:3: error: [GHC-94458]
+    A Haddock comment cannot appear in this position.
+    Make it an ordinary comment, or move it to what it documents.
 
-T17544.hs:51:2: warning: [GHC-94458] [-Winvalid-haddock]
-    A Haddock comment cannot appear in this position and will be ignored.
+T17544.hs:51:2: error: [GHC-94458]
+    A Haddock comment cannot appear in this position.
+    Make it an ordinary comment, or move it to what it documents.
 

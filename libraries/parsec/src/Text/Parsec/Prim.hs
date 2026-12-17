@@ -202,7 +202,7 @@ data State s u = State {
 --
 -- @since 3.1.12
 instance Semigroup.Semigroup a => Semigroup.Semigroup (ParsecT s u m a) where
-    -- | Combines two parsers like '*>', '>>' and @do {...;...}@
+    -- Combines two parsers like '*>', '>>' and @do {...;...}@
     --  /but/ also combines their results with (<>) instead of
     --  discarding the first.
     (<>)     = Applicative.liftA2 (Semigroup.<>)
@@ -217,11 +217,11 @@ instance Semigroup.Semigroup a => Semigroup.Semigroup (ParsecT s u m a) where
 instance ( Monoid.Monoid a
          , Semigroup.Semigroup (ParsecT s u m a)
          ) => Monoid.Monoid (ParsecT s u m a) where
-    -- | A parser that always succeeds, consumes no input, and
+    -- A parser that always succeeds, consumes no input, and
     --  returns the underlying 'Monoid''s 'mempty' value
     mempty = Applicative.pure Monoid.mempty
 
-    -- | See 'ParsecT''s 'Semigroup.<>' implementation
+    -- See 'ParsecT''s 'Semigroup.<>' implementation
     mappend = (Semigroup.<>)
 
     mconcat = Functor.fmap Monoid.mconcat . sequence

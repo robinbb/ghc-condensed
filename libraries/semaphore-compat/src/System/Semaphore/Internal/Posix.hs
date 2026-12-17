@@ -111,7 +111,7 @@ create_sem sem_nm init_toks = do
   mb_res <- try @IOException $ mask_ $ do
     socketPath <- getSemaphoreSocketPath sem_nm
     listenFd <- listenDomainSocket socketPath
-    -- ^^ creates the socket file, unlink it too on failure.
+    -- The line above creates the socket file; unlink it too on failure.
     let cleanupListen = do
           void $ try @IOException $ closeFd listenFd
           void $ try @IOException $ removeLink socketPath

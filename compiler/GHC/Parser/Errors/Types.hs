@@ -102,11 +102,14 @@ data PsMessage
    -- former -Wmisplaced-pragmas warning).
    | PsErrMisplacedPragma !FileHeaderPragmaType
 
-   -- | Invalid Haddock comment position
-   | PsWarnHaddockInvalidPos
+   -- | A Haddock comment in a position where it documents nothing, an
+   -- error with no flag when -haddock is on (the former -Winvalid-haddock
+   -- warning).
+   | PsErrHaddockInvalidPos
 
-   -- | Multiple Haddock comment for the same entity
-   | PsWarnHaddockIgnoreMulti
+   -- | A second Haddock comment for the same entity, an error with no flag
+   -- when -haddock is on (the former -Winvalid-haddock warning).
+   | PsErrHaddockIgnoreMulti
 
    -- | Pre qualified import with 'WarnPrepositiveQualifiedModule' enabled
    | PsWarnImportPreQualified !Bool -- is 'ImportQualifiedPost' enabled?

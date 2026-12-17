@@ -1586,6 +1586,26 @@ inserted after a file's first import can land inside a CPP branch
 (bytestring's test template): it goes after the unconditional `import
 Prelude`.
 
+A misplaced documentation comment is an error with no flag under `-haddock`
+(2026-12-17, `DELETED-WARNINGS.md`): a `-- |`, `-- ^`, `-- *`, `-- $` or
+`{-| -}` that attaches to nothing (in an expression, on a `where`-bound
+binding, before the imports, in an instance body) is GHC-94458, and a
+second one for an entity GHC-05641, reported by the parser's Haddock pass,
+so a module with one shows nothing else. Without `-haddock` the comments
+are ordinary and nothing is checked; Hadrian compiles every stage-1
+library with `-haddock` and the haddock tool always sets it, so the
+libraries, haddock's fixtures and the testsuite's `-haddock` tests are the
+sites, and a fresh measurement root with `*.*.ghc.hs.opts +=
+-Winvalid-haddock` was the tree's record (a warm root recompiles nothing).
+The fix is a plain `--`, which can expose what the doc comment had
+absorbed: a line comment block continues over the following comment lines,
+so its `-- *` bullets become section headings and a `-- |` on the next line
+a comment of its own (bytestring's ReadNat, haddock's TypeFamilies
+fixture): re-scan after every rewrite, by parsing one-shot (`ghc -c
+-fno-code -haddock`; the parser's diagnostics print even when renaming
+then fails). A `-- *` or `-- $` in prose is reflowed or indented
+(`--   *`), since only `-- ` followed by the symbol is a doc comment.
+
 An unused package is an error by default (`-Wunused-packages`, kept as a
 flag: `-Wwarn=unused-packages` makes it a warning, `-Wno-` turns it off;
 `DELETED-WARNINGS.md`, "Changed defaults"): a `-package` or `-package-id`

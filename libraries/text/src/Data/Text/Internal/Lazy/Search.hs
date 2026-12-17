@@ -98,7 +98,7 @@ indices needle
                   skp' | c == z    = nlen - g - 2
                        | otherwise = skp
 
-    -- | Check whether an attempt to index into the haystack at the
+    -- Check whether an attempt to index into the haystack at the
     -- given offset would fail.
     lackingHay :: Int -> T.Text -> Text -> Bool
     lackingHay q (T.Text _ _ l) ps = l < q && case ps of

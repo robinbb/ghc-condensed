@@ -47,7 +47,6 @@ common common-options
     ghc-options:         -Wunused-packages
 
   if impl(ghc >= 9.0)
-    ghc-options:         -Winvalid-haddock
 
 library
   import:              common-options

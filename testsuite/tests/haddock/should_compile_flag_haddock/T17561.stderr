@@ -4,6 +4,7 @@ import Control.Monad ( Monad(return) )
 main = return ()
 
 
-T17561.hs:1:1: warning: [GHC-94458] [-Winvalid-haddock]
-    A Haddock comment cannot appear in this position and will be ignored.
+T17561.hs:1:1: error: [GHC-94458]
+    A Haddock comment cannot appear in this position.
+    Make it an ordinary comment, or move it to what it documents.
 

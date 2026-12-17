@@ -2322,7 +2322,7 @@ mergeA
     subdoubleton k1 k2 (Just y1) (Just y2) = link k1 (Tip k1 y1) k2 (Tip k2 y2)
     {-# INLINE subdoubleton #-}
 
-    -- | A variant of 'link_' which makes sure to execute side-effects
+    -- A variant of 'link_' which makes sure to execute side-effects
     -- in the right order.
     linkA
         :: Applicative f

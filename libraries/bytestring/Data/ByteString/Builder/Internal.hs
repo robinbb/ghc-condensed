@@ -650,7 +650,7 @@ hPut h p = do
         next <- wantWritableHandle "hPut" h fillHandle_
         next
       where
-        -- | We need to return an inner IO action that is executed outside
+        -- We need to return an inner IO action that is executed outside
         -- the lock taken on the Handle for two reasons:
         --
         --   1. GHC.IO.Handle.Internals mentions in "Note [async]" that
