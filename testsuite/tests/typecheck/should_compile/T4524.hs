@@ -1,7 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 {-# LANGUAGE 
-        GADTs,
         TypeOperators
  #-}
 {-# OPTIONS_GHC -O2 -w #-}

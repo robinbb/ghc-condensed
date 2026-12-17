@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs, ExistentialQuantification #-}
 {-# OPTIONS_GHC -O #-}
 
 -- #2587

@@ -4,7 +4,7 @@
 --
 -- * Most pure functions defined the string types
 --
-{-# LANGUAGE BangPatterns, CPP, GADTs, MagicHash #-}
+{-# LANGUAGE BangPatterns, CPP, MagicHash #-}
 {-# LANGUAGE DeriveGeneric, RecordWildCards #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Benchmarks.Pure

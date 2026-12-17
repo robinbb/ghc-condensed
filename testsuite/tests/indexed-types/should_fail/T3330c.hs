@@ -1,4 +1,4 @@
-{-# LANGUAGE EmptyDataDecls, TypeOperators, GADTs #-}
+{-# LANGUAGE EmptyDataDecls, TypeOperators #-}
 
 module T3330c where
 

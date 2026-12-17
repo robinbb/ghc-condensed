@@ -1,5 +1,4 @@
 {-# LANGUAGE EmptyDataDecls     #-}
-{-# LANGUAGE GADTs              #-}
 {-# LANGUAGE OverloadedStrings  #-}
 {-# LANGUAGE RecordWildCards    #-}
 {-# LANGUAGE StandaloneDeriving #-}

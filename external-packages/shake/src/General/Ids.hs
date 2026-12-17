@@ -1,4 +1,4 @@
-{-# LANGUAGE RecordWildCards, BangPatterns, GADTs, UnboxedTuples #-}
+{-# LANGUAGE RecordWildCards, BangPatterns, UnboxedTuples #-}
 
 -- Note that argument order is more like IORef than Map, because its mutable
 module General.Ids(

@@ -1,5 +1,4 @@
 -- Case for long-range info and GADTs caught with PMC
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE PatternSynonyms #-}
 module DsIncompleteRecSel2 where
 

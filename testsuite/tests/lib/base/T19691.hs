@@ -1,6 +1,5 @@
 {-# Language DerivingStrategies       #-}
 {-# Language TypeApplications         #-}
-{-# Language GADTs                    #-}
 
 import Control.Monad ((>>))
 import Data.Maybe (Maybe(Just))

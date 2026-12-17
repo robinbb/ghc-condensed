@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE GADTs #-}
 
 import Data.Eq ((==))
 import Control.Monad ((>>=), (>>))

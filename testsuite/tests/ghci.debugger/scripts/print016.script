@@ -1,6 +1,6 @@
 -- Type reconstruction with newtypes involved, more gruesome. 
 
-:set -XExistentialQuantification -XGeneralizedNewtypeDeriving
+:set -XGeneralizedNewtypeDeriving
 :l Test
 let a = map MkT [1::Integer .. 2]
 :p a

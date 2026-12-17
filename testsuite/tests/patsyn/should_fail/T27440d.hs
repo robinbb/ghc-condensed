@@ -1,4 +1,4 @@
-{-# LANGUAGE ExistentialQuantification, PatternSynonyms, TypeAbstractions #-}
+{-# LANGUAGE PatternSynonyms, TypeAbstractions #-}
 module T27440d where
 
 import Data.Eq ((==))

@@ -1,4 +1,4 @@
-{-# LANGUAGE BangPatterns, GADTs, OverloadedStrings,
+{-# LANGUAGE BangPatterns, OverloadedStrings,
     RecordWildCards #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 -- |

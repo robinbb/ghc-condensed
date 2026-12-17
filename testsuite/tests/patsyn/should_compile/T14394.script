@@ -1,5 +1,5 @@
 :set -XHaskell2010
-:set -XPatternSynonyms -XGADTs -XViewPatterns
+:set -XPatternSynonyms -XViewPatterns
 
 import Data.Type.Equality
 

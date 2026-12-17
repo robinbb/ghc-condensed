@@ -1,7 +1,6 @@
 {-# OPTIONS_GHC -fdefer-type-errors #-}
     -- This line is crucial to the bug
 
-{-# Language GADTs #-}
 
 module T14607 where
 

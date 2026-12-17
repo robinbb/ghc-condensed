@@ -1,4 +1,4 @@
-{-# LANGUAGE UndecidableSuperClasses, FunctionalDependencies, GADTs #-}
+{-# LANGUAGE UndecidableSuperClasses, FunctionalDependencies #-}
 
 module T21909b where
 

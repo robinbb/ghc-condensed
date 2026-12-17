@@ -3,7 +3,7 @@
 {-# LANGUAGE MagicHash, UnboxedTuples,
              RoleAnnotations, CPP, TypeOperators,
              NegativeLiterals,
-             TypeApplications, GADTs,
+             TypeApplications,
              UndecidableInstances, UnboxedSums,
              BangPatterns, UnliftedFFITypes #-}
 -- NegativeLiterals: see Note [Fixity of (->)]

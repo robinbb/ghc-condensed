@@ -42,8 +42,6 @@ library
         BangPatterns
         CPP
         DeriveGeneric
-        ExistentialQuantification
-        GADTs
         GeneralizedNewtypeDeriving
         MagicHash
         RecordWildCards

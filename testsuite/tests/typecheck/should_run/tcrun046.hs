@@ -1,4 +1,4 @@
-{-# LANGUAGE ConstraintKinds, GADTs #-}
+{-# LANGUAGE ConstraintKinds #-}
 
 module Main where
 

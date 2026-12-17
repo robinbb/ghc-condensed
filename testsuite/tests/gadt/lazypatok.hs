@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 -- It's not clear whether this one should succeed or fail,
 -- Arguably it should succeed because the type refinement on

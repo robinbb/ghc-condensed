@@ -1,4 +1,4 @@
-{-# LANGUAGE ConstraintKinds, GADTs #-}
+{-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE TypeOperators #-}
 module CatEntail where
 import Prelude hiding (id, (.))

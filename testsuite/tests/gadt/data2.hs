@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs, ExistentialQuantification #-}
 
 -- #289
 

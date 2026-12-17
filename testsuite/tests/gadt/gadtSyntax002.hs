@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTSyntax #-}
 
 module GADTSyntax002 where
 

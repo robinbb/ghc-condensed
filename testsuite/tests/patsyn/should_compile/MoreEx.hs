@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, PatternSynonyms #-}
+{-# LANGUAGE PatternSynonyms #-}
 
 -- Tests that for unidirectional pattern synonyms
 -- the pattern synonym can be more existential

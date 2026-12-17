@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module T17541b where
 

@@ -5,7 +5,6 @@ Stephanie Weirich, Richard Eisenberg, and Dimitrios Vytiniotis, 2016. -}
 -- so will give "simplifier ticks exhausted", at least with -O
 
 {-#  LANGUAGE TypeOperators,
-             GADTs,
              UndecidableInstances,
              MagicHash #-}
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}

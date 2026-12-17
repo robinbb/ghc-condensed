@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, AllowAmbiguousTypes #-}
+{-# LANGUAGE AllowAmbiguousTypes #-}
 
 module T7328 where
 

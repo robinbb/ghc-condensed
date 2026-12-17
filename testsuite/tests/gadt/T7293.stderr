@@ -1,5 +1,5 @@
 
-T7293.hs:29:5: error: [GHC-40564]
+T7293.hs:28:5: error: [GHC-40564]
     • Inaccessible code in
         a pattern with constructor: Nil :: forall a. Vec a Zero,
         in an equation for ‘nth’

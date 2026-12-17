@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module T12088mm3 where
 

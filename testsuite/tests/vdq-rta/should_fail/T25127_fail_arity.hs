@@ -1,4 +1,4 @@
-{-# LANGUAGE RequiredTypeArguments, GADTs #-}
+{-# LANGUAGE RequiredTypeArguments #-}
 
 module T25127_fail_arity where
 

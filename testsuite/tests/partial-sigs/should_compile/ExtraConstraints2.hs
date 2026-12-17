@@ -1,5 +1,4 @@
 {-# LANGUAGE PartialTypeSignatures #-}
-{-# LANGUAGE GADTs #-}
 module ExtraConstraints2 where
 
 import Data.String (String)

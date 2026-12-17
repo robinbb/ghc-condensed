@@ -1,4 +1,4 @@
-{-# LANGUAGE UnboxedTuples, MagicHash, GADTs #-}
+{-# LANGUAGE UnboxedTuples, MagicHash #-}
 
 module Main where
 

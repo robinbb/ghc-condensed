@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -fforce-recomp #-}
-{-# LANGUAGE GADTs, ViewPatterns, TypeOperators, PatternSynonyms #-}
+{-# LANGUAGE ViewPatterns, TypeOperators, PatternSynonyms #-}
 module Lib where
 
 import Data.Bool (Bool(False, True))

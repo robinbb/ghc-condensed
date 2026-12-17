@@ -1,4 +1,4 @@
-{-# LANGUAGE PatternSynonyms, GADTs #-}
+{-# LANGUAGE PatternSynonyms #-}
 module T13441a where
 
 import Data.Eq (Eq)

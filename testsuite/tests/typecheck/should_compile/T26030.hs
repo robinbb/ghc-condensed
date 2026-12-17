@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 -- This program was rejected by GHC 9.12 due to a bug with
 -- unification in QuickLook.

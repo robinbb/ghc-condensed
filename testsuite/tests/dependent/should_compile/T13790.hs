@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE TemplateHaskell #-}
 module T13790 where
 

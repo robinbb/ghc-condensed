@@ -7,7 +7,6 @@
 --     -fprint-explicit-foralls      yes/no
 
 :set -XPatternSynonyms
-:set -XGADTs
 
 data Ex         where MkEx       :: a -> Ex
 data ExProv     where MkExProv   :: (Show a) => a -> ExProv

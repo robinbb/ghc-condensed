@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module T18920 where
 
 import Control.Monad (Monad)

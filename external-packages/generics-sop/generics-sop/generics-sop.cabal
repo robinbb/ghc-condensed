@@ -75,7 +75,6 @@ library
   ghc-options:         -Wall
   default-extensions:  CPP
                        TypeOperators
-                       GADTs
                        ConstraintKinds
                        DeriveFunctor
                        DeriveFoldable
@@ -106,7 +105,6 @@ test-suite generics-sop-examples
                        EmptyCase
                        TemplateHaskell
                        ConstraintKinds
-                       GADTs
                        DefaultSignatures
                        FunctionalDependencies
 

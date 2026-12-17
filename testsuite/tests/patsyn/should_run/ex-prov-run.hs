@@ -1,6 +1,6 @@
 -- Pattern synonyms
 
-{-# LANGUAGE PatternSynonyms, GADTs #-}
+{-# LANGUAGE PatternSynonyms #-}
 module Main where
 
 import Control.Monad ((>>))

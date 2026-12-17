@@ -1400,8 +1400,6 @@ languageExtensions (Just GHC2021)
        LangExt.DeriveTraversable,
        LangExt.EmptyCase,
        LangExt.EmptyDataDeriving,
-       LangExt.ExistentialQuantification,
-       LangExt.GADTSyntax,
        LangExt.GeneralizedNewtypeDeriving,
        LangExt.ImportQualifiedPost,
        LangExt.NamedFieldPuns,
@@ -1416,7 +1414,6 @@ languageExtensions (Just GHC2021)
 languageExtensions (Just GHC2024)
     = languageExtensions (Just GHC2021) ++
       [LangExt.DerivingStrategies,
-       LangExt.GADTs,
        LangExt.RoleAnnotations]
 
 ways :: DynFlags -> Ways

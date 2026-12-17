@@ -1,4 +1,3 @@
-{-# LANGUAGE ExistentialQuantification #-}
 
 -- |
 -- Module      : Crypto.Cipher.Types.AEAD

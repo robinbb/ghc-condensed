@@ -1,4 +1,4 @@
-{-# LANGUAGE DeriveFunctor, GADTs, StandaloneDeriving #-}
+{-# LANGUAGE DeriveFunctor, StandaloneDeriving #-}
 module T8678 where
 
 import Data.Functor (Functor)

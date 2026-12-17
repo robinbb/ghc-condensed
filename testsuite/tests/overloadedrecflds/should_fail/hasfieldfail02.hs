@@ -1,4 +1,4 @@
-{-# LANGUAGE ExistentialQuantification, MagicHash,
+{-# LANGUAGE MagicHash,
              TypeApplications #-}
 
 module HasFieldFail02 where

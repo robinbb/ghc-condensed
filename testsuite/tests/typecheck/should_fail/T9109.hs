@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module T9109 where
 

@@ -1,4 +1,3 @@
-{-# language GADTs #-}
 {-# language ConstraintKinds #-}
 {-# LANGUAGE TypeAbstractions #-}
 {-# language TypeOperators #-}

@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, ConstraintKinds,
+{-# LANGUAGE ConstraintKinds,
              TypeOperators,
              UndecidableInstances #-}
 module T7786 where

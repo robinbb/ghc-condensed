@@ -1,4 +1,4 @@
-{-# LANGUAGE ViewPatterns, GADTs #-}
+{-# LANGUAGE ViewPatterns #-}
 
 module ExPat where
 

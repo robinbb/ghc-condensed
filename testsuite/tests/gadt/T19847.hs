@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, PatternSynonyms, ViewPatterns, TypeAbstractions #-}
+{-# LANGUAGE PatternSynonyms, ViewPatterns, TypeAbstractions #-}
 
 module T19847 where
 

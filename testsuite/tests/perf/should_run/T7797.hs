@@ -1,4 +1,3 @@
-{-# LANGUAGE ExistentialQuantification #-}
 module Main where
 
 import Data.Eq ((==))

@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs      #-}
 module T16347 where
 
 import Data.Kind

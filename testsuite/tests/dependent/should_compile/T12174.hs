@@ -1,4 +1,3 @@
-{-# LANGUAGE ExistentialQuantification #-}
 module T12174 where
 
 data V a

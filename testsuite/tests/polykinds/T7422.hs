@@ -1,4 +1,4 @@
-{-# LANGUAGE StandaloneDeriving, DeriveGeneric, GADTs#-}
+{-# LANGUAGE StandaloneDeriving, DeriveGeneric#-}
 
 module T7422 where
 

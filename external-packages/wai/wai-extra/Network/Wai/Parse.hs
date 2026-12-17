@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ExistentialQuantification #-}
 {-# LANGUAGE PatternGuards #-}
 -- NOTE: All the 'writeIORef's don't need to be "atomic", because their usage
 -- is on 'IORef's that are created inside 'parsePiecesEx' and don't get forked.

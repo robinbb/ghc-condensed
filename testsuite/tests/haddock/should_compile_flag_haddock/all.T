@@ -37,7 +37,7 @@ test('haddockA027', normal, compile, ['-haddock -Winvalid-haddock -ddump-parsed'
 test('haddockA028', normal, compile, ['-haddock -Winvalid-haddock -ddump-parsed -XTypeOperators'])
 test('haddockA029', normal, compile, ['-haddock -Winvalid-haddock -ddump-parsed'])
 test('haddockA030', normal, compile, ['-haddock -Winvalid-haddock -ddump-parsed'])
-test('haddockA031', normal, compile, ['-haddock -Winvalid-haddock -ddump-parsed -XExistentialQuantification'])
+test('haddockA031', normal, compile, ['-haddock -Winvalid-haddock -ddump-parsed'])
 test('haddockA032', normal, compile, ['-haddock -Winvalid-haddock -ddump-parsed'])
 test('haddockA035', normal, compile, ['-haddock -Winvalid-haddock -ddump-parsed'])
 test('haddockA036', normal, compile, ['-haddock -Winvalid-haddock -ddump-parsed'])

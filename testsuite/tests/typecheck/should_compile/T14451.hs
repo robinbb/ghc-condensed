@@ -1,4 +1,4 @@
-{-# Language TypeOperators, TypeOperators, ConstraintKinds, GADTs, AllowAmbiguousTypes, UndecidableInstances #-}
+{-# Language TypeOperators, TypeOperators, ConstraintKinds, AllowAmbiguousTypes, UndecidableInstances #-}
 module T14451 where
 
 import Data.Kind

@@ -1,4 +1,4 @@
-:set -XGADTs -XExistentialQuantification -XGeneralizedNewtypeDeriving
+:set -XGeneralizedNewtypeDeriving
 :l GADT
 :a Test
 :m +Main

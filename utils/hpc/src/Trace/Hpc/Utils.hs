@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTSyntax #-}
 
 -- |
 -- Module             : Trace.Hpc.Utils

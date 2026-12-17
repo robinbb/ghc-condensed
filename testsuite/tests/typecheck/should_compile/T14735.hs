@@ -2,7 +2,6 @@
 {-# Language QuantifiedConstraints #-}
 {-# Language StandaloneDeriving #-}
 {-# Language TypeOperators #-}
-{-# Language GADTs #-}
 {-# Language UndecidableInstances #-}
 {-# Language ConstraintKinds #-}
 

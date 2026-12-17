@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE TypeOperators, UndecidableInstances #-}
 module T7230 where
 

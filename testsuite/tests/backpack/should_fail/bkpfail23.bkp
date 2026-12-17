@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE GADTs, TypeOperators, RoleAnnotations #-}
+{-# LANGUAGE TypeOperators, RoleAnnotations #-}
 unit p where
     signature H where
         type role F phantom

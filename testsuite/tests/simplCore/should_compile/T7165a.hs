@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module T7165a where
 

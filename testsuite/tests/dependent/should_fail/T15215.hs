@@ -1,5 +1,4 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE GADTs #-}
 module T15215 where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

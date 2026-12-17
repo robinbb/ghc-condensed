@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module BadTelescope2 where
 

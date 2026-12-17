@@ -1,4 +1,3 @@
-{-# LANGUAGE ExistentialQuantification #-}
 
 -- NB: No deep subsumption
 

@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -fforce-recomp #-}
-{-# LANGUAGE GADTs, PatternSynonyms #-}
+{-# LANGUAGE PatternSynonyms #-}
 module Lib where
 
 data family T a

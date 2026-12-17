@@ -1,5 +1,4 @@
-{-# Language ConstraintKinds, QuantifiedConstraints,
-             GADTs #-}
+{-# Language ConstraintKinds, QuantifiedConstraints #-}
 
 module T15625a where
 

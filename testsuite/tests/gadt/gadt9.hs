@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 -- This one requires careful handling in
 -- GHC.Tc.Utils.Unify.unifyTyConApp, to preserve rigidity.

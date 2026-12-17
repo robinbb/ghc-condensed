@@ -1,6 +1,5 @@
 {-# LANGUAGE MagicHash,
-             UnliftedDatatypes, PatternSynonyms, ViewPatterns,
-             GADTs #-}
+             UnliftedDatatypes, PatternSynonyms, ViewPatterns #-}
 
 module T20423b where
 

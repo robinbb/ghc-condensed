@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TypeData #-}
+{-# LANGUAGE TypeData #-}
 module Main where
 
 import Data.Function (id, ($))

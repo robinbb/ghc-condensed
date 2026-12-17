@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, UndecidableInstances, OverloadedStrings, StandaloneDeriving, GADTs
+{-# LANGUAGE CPP, UndecidableInstances, OverloadedStrings, StandaloneDeriving
            , GeneralizedNewtypeDeriving #-}
 
 -----------------------------------------------------------------------------

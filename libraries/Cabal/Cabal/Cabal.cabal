@@ -388,7 +388,6 @@ library
     DeriveFunctor
     DeriveGeneric
     DeriveTraversable
-    ExistentialQuantification
     GeneralizedNewtypeDeriving
     ImplicitParams
     OverloadedStrings

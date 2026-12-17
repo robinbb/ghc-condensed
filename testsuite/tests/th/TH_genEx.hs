@@ -1,4 +1,4 @@
-{-# OPTIONS -ddump-splices -XExistentialQuantification #-}
+{-# OPTIONS -ddump-splices #-}
 {-# LANGUAGE TemplateHaskell #-}
 
 module TH_genEx where

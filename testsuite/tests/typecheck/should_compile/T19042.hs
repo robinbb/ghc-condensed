@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs               #-}
 {-# LANGUAGE TypeOperators       #-}
 module T19042 where
 

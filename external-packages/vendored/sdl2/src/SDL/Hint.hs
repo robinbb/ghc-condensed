@@ -1,5 +1,4 @@
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE GADTs #-}
 
 module SDL.Hint (
   -- * Getting and setting hints

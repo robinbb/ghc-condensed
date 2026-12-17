@@ -1,5 +1,4 @@
 --------------------------------------------------------------------------------
-{-# LANGUAGE ExistentialQuantification #-}
 module Hakyll.Core.Item.SomeItem
     ( SomeItem (..)
     ) where

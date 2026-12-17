@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module TcFail225 where
 

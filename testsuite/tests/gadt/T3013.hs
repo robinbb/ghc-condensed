@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 -- #3013.
 -- This isn't strictly a GADT test, but it uses GADT syntax
 

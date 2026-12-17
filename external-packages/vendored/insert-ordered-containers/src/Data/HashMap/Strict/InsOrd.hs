@@ -1,7 +1,6 @@
 {-# LANGUAGE DeriveFoldable        #-}
 {-# LANGUAGE DeriveFunctor         #-}
 {-# LANGUAGE DeriveTraversable     #-}
-{-# LANGUAGE GADTs                 #-}
 {-# LANGUAGE Trustworthy           #-}
 -- | 'InsOrdHashMap' is like 'HashMap', but it folds and traverses in insertion order.
 --

@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs                 #-}
 {-# LANGUAGE QuantifiedConstraints #-}
 
 module T25029 where

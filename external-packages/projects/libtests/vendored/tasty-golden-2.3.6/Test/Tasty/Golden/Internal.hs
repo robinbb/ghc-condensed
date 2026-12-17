@@ -1,5 +1,4 @@
-{-# LANGUAGE ExistentialQuantification,
-    GeneralizedNewtypeDeriving, CPP #-}
+{-# LANGUAGE GeneralizedNewtypeDeriving, CPP #-}
 module Test.Tasty.Golden.Internal where
 
 import Control.Monad ((>>), (>>=))

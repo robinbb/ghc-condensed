@@ -2,7 +2,6 @@
 {-# LANGUAGE ConstraintKinds     #-}
 {-# LANGUAGE DefaultSignatures   #-}
 {-# LANGUAGE EmptyCase           #-}
-{-# LANGUAGE GADTs               #-}
 {-# LANGUAGE TypeOperators       #-}
 -- | A 'ToExpr' class.
 module Data.TreeDiff.Class (

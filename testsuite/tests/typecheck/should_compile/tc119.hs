@@ -1,5 +1,4 @@
-{-# LANGUAGE FunctionalDependencies,
-             ExistentialQuantification #-}
+{-# LANGUAGE FunctionalDependencies #-}
 
 -- !!! Functional dependencies and existentials
 

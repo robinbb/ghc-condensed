@@ -1,5 +1,5 @@
 {-# LANGUAGE TypeOperators,
-             GADTs, PartialTypeSignatures #-}
+             PartialTypeSignatures #-}
 
 module T13035 where
 

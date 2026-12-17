@@ -1,4 +1,4 @@
-{-# LANGUAGE ConstraintKinds, GADTs #-}
+{-# LANGUAGE ConstraintKinds #-}
 module T8644 where
 
 data Dict c where Dict :: c => Dict c

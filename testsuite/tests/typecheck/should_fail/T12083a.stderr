@@ -1,11 +1,3 @@
-T12083a.hs:13:26: error: [GHC-25709]
-    • Data constructor ‘ExistentiallyLost’ has existential type variables, a context, or a specialised result type
-        ExistentiallyLost :: forall u. TC u => u -> ExistentiallyLost
-    • In the definition of data constructor ‘ExistentiallyLost’
-      In the data type declaration for ‘ExistentiallyLost’
-    Suggested fix:
-      Enable any of the following extensions: ‘ExistentialQuantification’ or ‘GADTs’
-
 T12083a.hs:15:9: warning: [GHC-58520] [-Wtype-equality-requires-operators (in -Wdefault)]
     The use of ‘~’ without TypeOperators
     will become an error in a future GHC release.

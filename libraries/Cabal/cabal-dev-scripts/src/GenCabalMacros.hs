@@ -1,5 +1,4 @@
 {-# LANGUAGE DeriveGeneric       #-}
-{-# LANGUAGE GADTs               #-}
 {-# LANGUAGE TemplateHaskell     #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Main (main) where

@@ -1,6 +1,5 @@
 -- | Core types and definitions
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE ExistentialQuantification #-}
 {-# LANGUAGE ImplicitParams #-}
 {-# LANGUAGE TypeApplications #-}
 module Test.Tasty.Core

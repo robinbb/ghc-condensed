@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module T8970 where
 

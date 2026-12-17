@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 import Data.Bool (Bool(True))
 import System.IO (IO, print)

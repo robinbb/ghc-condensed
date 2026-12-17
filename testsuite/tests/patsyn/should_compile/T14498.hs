@@ -1,4 +1,4 @@
-{-# Language PatternSynonyms, ViewPatterns, GADTs, ConstraintKinds #-}
+{-# Language PatternSynonyms, ViewPatterns, ConstraintKinds #-}
 
 module T14498 where
 

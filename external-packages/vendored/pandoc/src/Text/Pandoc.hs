@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs               #-}
 {- |
    Module      : Text.Pandoc
    Copyright   : Copyright (C) 2006-2024 John MacFarlane

@@ -1,4 +1,4 @@
-{-# LANGUAGE ImplicitParams, GADTs #-}
+{-# LANGUAGE ImplicitParams #-}
 module Main where
 
 import Control.Monad ((>>))

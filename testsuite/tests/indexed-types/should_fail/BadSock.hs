@@ -1,7 +1,6 @@
 -- From the GHC users mailing list, 3/9/14
 
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE GADTs #-}
 module BadSock where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

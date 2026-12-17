@@ -1,6 +1,5 @@
 
 {-# LANGUAGE TemplateHaskell,
-             GADTs,
              GeneralizedNewtypeDeriving,
              UndecidableInstances, CPP #-}
 

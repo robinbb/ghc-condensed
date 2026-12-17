@@ -1,4 +1,4 @@
-{-# LANGUAGE GeneralizedNewtypeDeriving, ViewPatterns, GADTs, OverloadedStrings #-}
+{-# LANGUAGE GeneralizedNewtypeDeriving, ViewPatterns, OverloadedStrings #-}
 -- The pattern-match checker needs about 100,000 models for writeExp, whose
 -- equations match string literals (expanded per character) under nested
 -- constructors. A match over -fmax-pmcheck-models is an error in this

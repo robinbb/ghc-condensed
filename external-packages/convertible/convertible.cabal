@@ -64,7 +64,6 @@ library
                    Data.Convertible.Instances.Time
 
   Default-Extensions:
-              ExistentialQuantification,
               UndecidableInstances 
   Other-Extensions: CPP
 
@@ -76,7 +75,6 @@ test-suite runtests
    Hs-Source-Dirs: testsrc
    GHC-Options: -Wall -Wno-orphans -Wcpp-undef -Wpartial-fields -Wredundant-constraints -Winvalid-haddock -Wunused-packages
    Default-Extensions:
-               ExistentialQuantification,
                UndecidableInstances,
                CPP
    Other-Modules: TestNum, TestTime, TestMap

@@ -1,5 +1,4 @@
 {-# LANGUAGE DoAndIfThenElse #-}
-{-# LANGUAGE GADTs #-}
 
 module Command.REPL (command) where
 

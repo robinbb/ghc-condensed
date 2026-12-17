@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module T11237 where
 
 import qualified Data.Kind

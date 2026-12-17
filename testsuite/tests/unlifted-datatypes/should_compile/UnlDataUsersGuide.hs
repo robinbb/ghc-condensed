@@ -1,5 +1,4 @@
 {-# LANGUAGE UnliftedDatatypes #-}
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE ConstraintKinds #-}

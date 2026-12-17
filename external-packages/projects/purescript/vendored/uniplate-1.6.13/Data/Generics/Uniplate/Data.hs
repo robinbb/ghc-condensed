@@ -1,4 +1,4 @@
-{-# LANGUAGE ExistentialQuantification, CPP,
+{-# LANGUAGE CPP,
     UndecidableInstances #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 

@@ -1,4 +1,4 @@
-{-# LANGUAGE PatternSynonyms, TypeOperators, GADTs #-}
+{-# LANGUAGE PatternSynonyms, TypeOperators #-}
 
 module ClassOperator where
 

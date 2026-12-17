@@ -449,8 +449,8 @@ Consider the type ::
 This datatype ``G`` is GADT-like in both its kind and its type. Suppose you
 have ``g :: G a``, where ``a :: k``. Then pattern matching to discover that
 ``g`` is in fact ``GMaybe`` tells you both that ``k ~ (Type -> Type)`` and
-``a ~ Maybe``. Pattern-matching on ``G`` requires no extension beyond
-:extension:`GADTs`. That this works is actually a straightforward extension
+``a ~ Maybe``. Pattern-matching on ``G`` requires no extension. That
+this works is actually a straightforward extension
 of regular GADTs and a consequence of the fact that kinds and types are the
 same.
 
@@ -807,7 +807,7 @@ Datatype return kinds
 ---------------------
 
 We can give the kind of a datatype written in GADT-syntax (see
-:extension:`GADTSyntax`). For example::
+:ref:`gadt-style`). For example::
 
   data T :: Type -> Type where ...
 

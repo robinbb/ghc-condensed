@@ -1,5 +1,4 @@
-{-# LANGUAGE GADTs,
-             UndecidableInstances #-}
+{-# LANGUAGE UndecidableInstances #-}
 
 module T14066a where
 

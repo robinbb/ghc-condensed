@@ -1,6 +1,5 @@
 {-# OPTIONS_GHC -fforce-recomp #-}
 {-# LANGUAGE EmptyCase #-}
-{-# LANGUAGE GADTs #-}
 
 module Bug where
 

@@ -3888,11 +3888,7 @@ that 'a' must have that kind, and to bring 'k' into scope.
 
 dataDeclChecks :: Name -> DataDefnCons (LConDecl GhcRn) -> TcM Bool
 dataDeclChecks tc_name cons
-  = do { -- Check that we don't use GADT syntax in H98 world
-       ;  gadtSyntax_ok <- xoptM LangExt.GADTSyntax
-       ; let gadt_syntax = anyLConIsGadt cons
-       ; unless (gadtSyntax_ok || not gadt_syntax) $
-         addErrTc (TcRnGADTsDisabled tc_name)
+  = do { let gadt_syntax = anyLConIsGadt cons
 
          -- Check that there's at least one condecl,
          -- or else we're reading an hs-boot file, or -XEmptyDataDecls
@@ -4890,11 +4886,7 @@ checkValidTyCon tc
                ; traceTc "cvtc2" (ppr tc)
 
                ; dflags          <- getDynFlags
-               ; existential_ok  <- xoptM LangExt.ExistentialQuantification
-               ; gadt_ok         <- xoptM LangExt.GADTs
-               ; let ex_ok = existential_ok || gadt_ok
-                     -- Data cons can have existential context
-               ; mapM_ (checkValidDataCon dflags ex_ok tc) data_cons
+               ; mapM_ (checkValidDataCon dflags tc) data_cons
                ; mapM_ (checkPartialRecordField data_cons) (tyConFieldLabels tc)
 
                ; warn_implicit_strictness <- woptM Opt_WarnImplicitFieldStrictness
@@ -5009,8 +5001,8 @@ checkFieldCompat fld con1 con2 res1 res2 fty1 fty2
     mb_subst2 = tcMatchTyX (expectJust mb_subst1) fty1 fty2
 
 -------------------------------
-checkValidDataCon :: DynFlags -> Bool -> TyCon -> DataCon -> TcM ()
-checkValidDataCon dflags existential_ok tc con
+checkValidDataCon :: DynFlags -> TyCon -> DataCon -> TcM ()
+checkValidDataCon dflags tc con
   = setSrcSpan con_loc $
     addErrCtxt (DataConDefCtxt (NE.singleton (L (noAnnSrcSpan con_loc) con_name))) $
     do  { let tc_tvs      = tyConTyVars tc
@@ -5078,10 +5070,6 @@ checkValidDataCon dflags existential_ok tc con
 
           -- Check all argument types for validity
         ; checkValidType ctxt (dataConWrapperType con)
-
-          -- Check that existentials are allowed if they are used
-        ; unless (existential_ok || isVanillaDataCon con) $
-                  addErrTc (TcRnExistentialQuantificationDisabled con)
 
           -- Check that the only constraints in signatures of constructors
           -- in a "type data" declaration are equality constraints.

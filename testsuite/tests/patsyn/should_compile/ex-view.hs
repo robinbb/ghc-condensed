@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
-{-# LANGUAGE PatternSynonyms, GADTs, ViewPatterns #-}
+{-# LANGUAGE PatternSynonyms, ViewPatterns #-}
 
 -- Pattern synonyms
 

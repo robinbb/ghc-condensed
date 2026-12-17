@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE PatternSynonyms #-}
 module Bar (data PointerExpr, TypeRepr(..), Expr(..)) where
 

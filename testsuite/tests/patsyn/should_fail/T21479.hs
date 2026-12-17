@@ -1,6 +1,5 @@
 {-# Language PatternSynonyms #-}
 {-# Language ViewPatterns #-}
-{-# Language GADTs #-}
 
 module T21479 where
 

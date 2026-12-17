@@ -59,7 +59,6 @@ are generated for each datatype definition:
    an existential variable to escape, the corresponding ``HasField`` constraint
    will not be solved.  For example, ::
 
-     {-# LANGUAGE ExistentialQuantification #-}
      data Exists t = forall x . MkExists { unExists :: t x }
 
    does not give rise to a selector ``unExists :: Exists t -> t x`` and we will not
@@ -78,7 +77,6 @@ are generated for each datatype definition:
 -  A record GADT may have a restricted type for a selector function, which may lead
    to additional unification when solving ``HasField`` constraints.  For example, ::
 
-     {-# LANGUAGE GADTs #-}
      data Gadt t where
        MkGadt :: { unGadt :: Maybe v } -> Gadt [v]
 

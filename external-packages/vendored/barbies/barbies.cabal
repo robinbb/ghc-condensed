@@ -87,7 +87,6 @@ library
     , DeriveTraversable
     , DeriveGeneric
     , EmptyCase
-    , GADTSyntax
     , StandaloneDeriving
     , TypeApplications
     , TypeOperators

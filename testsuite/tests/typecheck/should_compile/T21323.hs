@@ -1,5 +1,4 @@
 {-# Language ConstraintKinds          #-}
-{-# Language GADTs                    #-}
 {-# Language QuantifiedConstraints    #-}
 {-# Language TypeApplications         #-}
 

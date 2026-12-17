@@ -118,7 +118,6 @@ library
   other-extensions:
     BangPatterns
     CPP
-    GADTs
     MagicHash
     QuantifiedConstraints
     Trustworthy

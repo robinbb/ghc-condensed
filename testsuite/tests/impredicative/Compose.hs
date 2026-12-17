@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wno-deprecated-flags -XEmptyDataDecls -XGADTs #-}
+{-# OPTIONS_GHC -Wno-deprecated-flags -XEmptyDataDecls #-}
 
 -- #1118
 

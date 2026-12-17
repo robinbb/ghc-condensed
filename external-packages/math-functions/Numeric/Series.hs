@@ -1,5 +1,4 @@
 {-# LANGUAGE BangPatterns              #-}
-{-# LANGUAGE ExistentialQuantification #-}
 -- |
 -- Module    : Numeric.Series
 -- Copyright : (c) 2016 Alexey Khudyakov

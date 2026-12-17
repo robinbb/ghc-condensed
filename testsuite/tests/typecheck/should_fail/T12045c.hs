@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeApplications, GADTs
+{-# LANGUAGE TypeApplications
  #-}
 
 module T12045c where

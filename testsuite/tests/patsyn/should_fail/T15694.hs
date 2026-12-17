@@ -1,4 +1,4 @@
-{-# Language PatternSynonyms, TypeOperators, GADTs #-}
+{-# Language PatternSynonyms, TypeOperators #-}
 
 module T15694 where
 

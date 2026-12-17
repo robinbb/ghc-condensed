@@ -16,7 +16,6 @@ The following will compile in the new GHC 7.4.1 release. We require
 the following GHC extensions:
 -}
 
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE StandaloneDeriving #-}
 module Main where
 

@@ -78,11 +78,8 @@ Similarly, language extensions can be controlled (either enabled or disabled):
      * :extension:`EmptyCase`
      * :extension:`EmptyDataDecls`
      * :extension:`EmptyDataDeriving`
-     * :extension:`ExistentialQuantification`
      * :extension:`FieldSelectors`
      * :extension:`ForeignFunctionInterface`
-     * :extension:`GADTs`
-     * :extension:`GADTSyntax`
      * :extension:`GeneralisedNewtypeDeriving`
      * :extension:`ImportQualifiedPost`
      * :extension:`NamedFieldPuns`
@@ -103,10 +100,6 @@ Similarly, language extensions can be controlled (either enabled or disabled):
     See :extension:`GHC2024` for general comments about ``GHC20xx`` language
     editions.
 
-    Also note that while :extension:`GADTs` is not part of
-    :extension:`GHC2021`, the combination of :extension:`GADTSyntax` and
-    :extension:`ExistentialQuantification` is enough to define and use GADTs.
-
     The ``GHC2021`` language edition includes the following extensions:
 
     .. hlist::
@@ -122,10 +115,8 @@ Similarly, language extensions can be controlled (either enabled or disabled):
      * :extension:`EmptyCase`
      * :extension:`EmptyDataDecls`
      * :extension:`EmptyDataDeriving`
-     * :extension:`ExistentialQuantification`
      * :extension:`FieldSelectors`
      * :extension:`ForeignFunctionInterface`
-     * :extension:`GADTSyntax`
      * :extension:`GeneralisedNewtypeDeriving`
      * :extension:`ImportQualifiedPost`
      * :extension:`NamedFieldPuns`

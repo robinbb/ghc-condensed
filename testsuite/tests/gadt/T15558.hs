@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module T15558 where
 
 import Data.Bool (Bool)

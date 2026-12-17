@@ -15,7 +15,6 @@
 -----------------------------------------------------------------------------
 
 -- This is plain comment, ignored by Haddock.
-{-# LANGUAGE GADTs #-}
 module Test (
 
         -- Section headings are introduced with '-- *':

@@ -1,4 +1,4 @@
-{-# LANGUAGE ExistientialQuantification #-}
+{-# LANGUAGE RoleAnotations #-}
 -- tests for mis-spelled LANGUAGE pragma error message
 
 module ShouldFail where

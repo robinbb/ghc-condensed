@@ -1,5 +1,4 @@
 {-# LANGUAGE LinearTypes #-}
-{-# LANGUAGE GADTs #-}
 module ShouldCompile where
 
 import GHC.Types

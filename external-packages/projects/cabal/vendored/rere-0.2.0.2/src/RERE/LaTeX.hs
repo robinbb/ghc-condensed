@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP                 #-}
-{-# LANGUAGE GADTs               #-}
 {-# LANGUAGE OverloadedStrings   #-}
 #ifndef RERE_NO_CFG
 {-# LANGUAGE Trustworthy       #-}

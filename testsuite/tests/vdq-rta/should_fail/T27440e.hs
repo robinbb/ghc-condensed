@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, RequiredTypeArguments, PatternSynonyms, TypeAbstractions #-}
+{-# LANGUAGE RequiredTypeArguments, PatternSynonyms, TypeAbstractions #-}
 module T27440e where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

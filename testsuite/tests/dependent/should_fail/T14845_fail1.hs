@@ -1,4 +1,4 @@
-{-# Language GADTs, ConstraintKinds #-}
+{-# Language ConstraintKinds #-}
 module T14845_fail1 where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

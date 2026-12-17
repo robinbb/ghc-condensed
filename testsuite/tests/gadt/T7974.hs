@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module T7974 where
 
 import Prelude (type (~))

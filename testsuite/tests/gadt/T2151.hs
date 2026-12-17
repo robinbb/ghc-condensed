@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module T2151 where
 import Prelude (error)

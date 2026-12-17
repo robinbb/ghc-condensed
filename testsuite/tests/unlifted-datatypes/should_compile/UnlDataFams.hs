@@ -1,5 +1,4 @@
 {-# LANGUAGE UnliftedDatatypes #-}
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE TypeApplications #-}
 
 module UnlDataFams where

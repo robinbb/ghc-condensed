@@ -1,5 +1,4 @@
 {-# LANGUAGE DeriveFunctor #-}
-{-# LANGUAGE GADTs #-}
 
 module LabelMatch where
 

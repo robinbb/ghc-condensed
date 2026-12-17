@@ -1,6 +1,6 @@
 {-# LANGUAGE TypeOperators,
              TemplateHaskell,
-             UndecidableInstances, GADTs, DefaultSignatures #-}
+             UndecidableInstances, DefaultSignatures #-}
 
 -----------------------------------------------------------------------------
 -- |

@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, AllowAmbiguousTypes #-}
+{-# LANGUAGE AllowAmbiguousTypes #-}
 module T8392a where
 
 import Data.Bool (Bool)

@@ -1,5 +1,5 @@
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE GADTs, ConstraintKinds #-}
+{-# LANGUAGE ConstraintKinds #-}
 module Mid where
 
 import Prelude (fromInteger)

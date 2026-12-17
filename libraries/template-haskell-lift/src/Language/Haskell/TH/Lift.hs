@@ -2,7 +2,6 @@
 {-# LANGUAGE TemplateHaskellQuotes #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE MagicHash #-}
 
 module Language.Haskell.TH.Lift

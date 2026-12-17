@@ -1,4 +1,3 @@
-{-# Language GADTs            #-}
 {-# Language TypeApplications #-}
 
 {-# Options_GHC -dcore-lint #-}

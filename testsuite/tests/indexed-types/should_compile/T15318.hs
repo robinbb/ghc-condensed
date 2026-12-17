@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module T15138 where
 
 import Data.Either (Either)

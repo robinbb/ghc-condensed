@@ -1,4 +1,4 @@
-{-# LANGUAGE MagicHash, UnboxedTuples, ExistentialQuantification #-}
+{-# LANGUAGE MagicHash, UnboxedTuples #-}
  -- SPEC2
 
 -- | Internal module, do not import or use.

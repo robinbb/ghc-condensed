@@ -118,7 +118,6 @@ That being said, with the appropriate use of wrapper datatypes, the
 above limitations induce no loss of generality: ::
 
     {-# LANGUAGE ConstraintKinds           #-}
-    {-# LANGUAGE ExistentialQuantification #-}
     {-# LANGUAGE StandaloneDeriving        #-}
     {-# LANGUAGE StaticPointers            #-}
 

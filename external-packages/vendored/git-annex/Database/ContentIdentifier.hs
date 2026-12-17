@@ -6,7 +6,7 @@
  -}
 
 {-# LANGUAGE QuasiQuotes, TypeOperators, TemplateHaskell #-}
-{-# LANGUAGE OverloadedStrings, GADTs, EmptyDataDecls #-}
+{-# LANGUAGE OverloadedStrings, EmptyDataDecls #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE DerivingStrategies #-}

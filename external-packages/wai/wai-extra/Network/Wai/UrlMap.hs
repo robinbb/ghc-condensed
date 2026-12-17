@@ -1,4 +1,3 @@
-{-# LANGUAGE ExistentialQuantification #-}
 
 -- | This module gives you a way to mount applications under sub-URIs.
 -- For example:

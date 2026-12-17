@@ -563,7 +563,7 @@ Here, we have `MkT :: forall {k} (a :: k) (b :: *) (c :: *). b -> c -> T a b`,
 where k, a, and b are universal and c is existential. (The inferred variable k
 isn't available for TypeApplications, hence why it's in braces.) This is a
 perfectly reasonable order to use, as the syntax of H98-style datatypes
-(+ ExistentialQuantification) suggests it.
+with existential quantification suggests it.
 
 Things become more complicated when GADT syntax enters the picture. Consider
 this example:

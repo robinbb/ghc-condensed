@@ -1,4 +1,4 @@
-{-# LANGUAGE FunctionalDependencies, GADTs #-}
+{-# LANGUAGE FunctionalDependencies #-}
 
 module FDsFromGivens2 where
 

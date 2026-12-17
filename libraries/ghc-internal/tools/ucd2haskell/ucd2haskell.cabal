@@ -25,7 +25,6 @@ common default-extensions
   default-extensions:
       DeriveGeneric
       DeriveAnyClass
-      ExistentialQuantification
       LambdaCase
       OverloadedStrings
       OverloadedRecordDot

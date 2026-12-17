@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE TemplateHaskell #-}
 
 #if __GLASGOW_HASKELL__ >= 800 && __GLASGOW_HASKELL__ < 806

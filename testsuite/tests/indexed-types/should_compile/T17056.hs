@@ -6,7 +6,6 @@
 {-# OPTIONS_GHC -O #-}
 
 {-# LANGUAGE AllowAmbiguousTypes #-}
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE TypeOperators #-}
 module Bug where

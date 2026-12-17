@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module ShouldSucceed5 where 
 

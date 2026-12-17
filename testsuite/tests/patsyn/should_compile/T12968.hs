@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, PatternSynonyms,
+{-# LANGUAGE PatternSynonyms,
       ViewPatterns #-}
 
 module T12968 where

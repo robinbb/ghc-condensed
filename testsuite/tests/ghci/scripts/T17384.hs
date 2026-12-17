@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module T17384 where
 
 import Data.Maybe (Maybe)

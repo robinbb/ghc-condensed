@@ -353,8 +353,6 @@ instance Diagnostic PsMessage where
     PsErrMalformedTyOrClDecl ty
       -> mkSimpleDecorated $
            text "Malformed head of type or class declaration:" <+> ppr ty
-    PsErrIllegalWhereInDataDecl
-      -> mkSimpleDecorated $ text "Illegal keyword 'where' in data declaration"
     PsErrIllegalDataTypeContext c
       -> mkSimpleDecorated $
            text "Illegal datatype context:"
@@ -562,7 +560,6 @@ instance Diagnostic PsMessage where
     PsErrLetInFunAppExpr{}                        -> ErrorWithoutFlag
     PsErrIfInFunAppExpr{}                         -> ErrorWithoutFlag
     PsErrMalformedTyOrClDecl{}                    -> ErrorWithoutFlag
-    PsErrIllegalWhereInDataDecl                   -> ErrorWithoutFlag
     PsErrIllegalDataTypeContext{}                 -> ErrorWithoutFlag
     PsErrPrimStringInvalidChar                    -> ErrorWithoutFlag
     PsErrSuffixAT                                 -> ErrorWithoutFlag
@@ -684,7 +681,6 @@ instance Diagnostic PsMessage where
     PsErrLetInFunAppExpr{}                        -> suggestParensAndBlockArgs
     PsErrIfInFunAppExpr{}                         -> suggestParensAndBlockArgs
     PsErrMalformedTyOrClDecl{}                    -> noHints
-    PsErrIllegalWhereInDataDecl                   -> [useExtensionInOrderTo "to enable syntax: data T where" LangExt.GADTSyntax]
     PsErrIllegalDataTypeContext{}                 -> noHints
     PsErrPrimStringInvalidChar                    -> noHints
     PsErrSuffixAT                                 -> noHints
@@ -747,7 +743,7 @@ psHeaderMessageDiagnostic = \case
          vcat [ text "Cannot parse LANGUAGE pragma"
               , text "Expecting comma-separated list of language options,"
               , text "each starting with a capital letter"
-              , nest 2 (text "E.g. {-# LANGUAGE TemplateHaskell, GADTs #-}") ]
+              , nest 2 (text "E.g. {-# LANGUAGE TemplateHaskell, TypeData #-}") ]
   PsErrUnsupportedExt unsup _
     -> mkSimpleDecorated $ text "Unsupported extension: " <> text unsup
   PsErrParseOptionsPragma str

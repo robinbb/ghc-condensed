@@ -1,5 +1,5 @@
 
-{-# LANGUAGE GADTs, NamedWildCards, PartialTypeSignatures #-}
+{-# LANGUAGE NamedWildCards, PartialTypeSignatures #-}
 
 module SpecPragmas where
 

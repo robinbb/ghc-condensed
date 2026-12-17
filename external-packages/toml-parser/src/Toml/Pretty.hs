@@ -1,4 +1,4 @@
-{-# Language OverloadedStrings, GADTs #-}
+{-# Language OverloadedStrings #-}
 {-|
 Module      : Toml.Pretty
 Description : Human-readable representations for error messages

@@ -1,5 +1,4 @@
 {-# LANGUAGE EmptyCase           #-}
-{-# LANGUAGE GADTs               #-}
 {-# LANGUAGE TypeOperators       #-}
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 -- | Additions to "Data.Type.Bool".

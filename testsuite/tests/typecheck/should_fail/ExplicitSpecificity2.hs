@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeApplications, GADTs #-}
+{-# LANGUAGE TypeApplications #-}
 
 module ExplicitSpecificity2 where
 

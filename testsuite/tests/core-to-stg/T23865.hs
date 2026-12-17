@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module T23865 where
 
 import Data.Function (id)

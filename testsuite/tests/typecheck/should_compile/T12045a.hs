@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TypeApplications,
+{-# LANGUAGE TypeApplications,
     ConstraintKinds #-}
 
 module T12045a where

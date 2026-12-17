@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module T17648 where
 

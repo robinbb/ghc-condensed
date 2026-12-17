@@ -2,7 +2,6 @@
 {-# LANGUAGE DeriveFoldable              #-}
 {-# LANGUAGE DeriveTraversable           #-}
 {-# LANGUAGE EmptyDataDecls              #-}
-{-# LANGUAGE ExistentialQuantification   #-}
 {-# LANGUAGE ForeignFunctionInterface    #-}
 {-# LANGUAGE CApiFFI                     #-}
 {-# LANGUAGE NamedFieldPuns              #-}

@@ -1,4 +1,3 @@
-{-# LANGUAGE ExistentialQuantification #-}
 
 -- |
 -- Module      :  Control.Applicative.Permutations

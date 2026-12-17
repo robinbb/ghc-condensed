@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module T22849 where
 

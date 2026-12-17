@@ -1,5 +1,4 @@
 {-# LANGUAGE EmptyCase            #-}
-{-# LANGUAGE GADTs                #-}
 {-# LANGUAGE PatternSynonyms      #-}
 {-# LANGUAGE StandaloneDeriving   #-}
 {-# LANGUAGE Trustworthy          #-}

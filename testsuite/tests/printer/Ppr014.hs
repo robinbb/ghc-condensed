@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE RecordWildCards #-}
 
 -- from https://ocharles.org.uk/blog/guest-posts/2014-12-19-existential-quantification.html

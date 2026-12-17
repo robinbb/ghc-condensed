@@ -1,6 +1,5 @@
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE GADTs #-}
 {-# OPTIONS_HADDOCK not-home #-}
 
 

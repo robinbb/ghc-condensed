@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 -- From Yann Regis-Gianas at INRIA
 

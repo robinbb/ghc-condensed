@@ -1,5 +1,4 @@
 {-# LANGUAGE LazyFieldAnnotations #-}
-{-# LANGUAGE GADTs #-}
 
 -- | LazyFieldAnnotations accepts the prefix ~ annotation in every
 -- constructor-field position.

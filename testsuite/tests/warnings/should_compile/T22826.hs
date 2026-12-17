@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -Wmissing-poly-kind-signatures #-}
-{-# LANGUAGE GADTs #-}
 -- without standalone kind signatures: warnings
 module T22826 where
 

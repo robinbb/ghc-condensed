@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, UndecidableSuperClasses, UndecidableInstances #-}
+{-# LANGUAGE UndecidableSuperClasses, UndecidableInstances #-}
 
 module T11520 where
 

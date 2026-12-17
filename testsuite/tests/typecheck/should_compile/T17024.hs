@@ -1,4 +1,4 @@
-{-# language FunctionalDependencies, GADTs, TypeOperators , UndecidableInstances, PartialTypeSignatures #-}
+{-# language FunctionalDependencies, TypeOperators , UndecidableInstances, PartialTypeSignatures #-}
 
 module T17024 where
 

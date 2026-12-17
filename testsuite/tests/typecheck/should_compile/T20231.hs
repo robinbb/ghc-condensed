@@ -1,5 +1,4 @@
 {-# LANGUAGE
-    GADTs,
     QuantifiedConstraints #-}
 
 module T20231 where

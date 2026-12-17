@@ -1,5 +1,4 @@
 {-# Language TypeApplications #-}
-{-# Language GADTs            #-}
 
 module T15807a where
 import Data.Kind

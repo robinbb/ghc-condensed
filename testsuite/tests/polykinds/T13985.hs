@@ -1,4 +1,3 @@
-{-# LANGUAGE ExistentialQuantification #-}
 module T13985 where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

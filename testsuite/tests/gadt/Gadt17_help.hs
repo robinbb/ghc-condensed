@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 {-# OPTIONS_GHC -O -Wno-redundant-constraints #-}
 
 module Gadt17_help (

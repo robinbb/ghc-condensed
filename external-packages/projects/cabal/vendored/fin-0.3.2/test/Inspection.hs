@@ -1,5 +1,4 @@
 {-# LANGUAGE DeriveGeneric       #-}
-{-# LANGUAGE GADTs               #-}
 {-# LANGUAGE TemplateHaskell     #-}
 {-# LANGUAGE TypeOperators       #-}
 {-# OPTIONS_GHC -O -fplugin Test.Inspection.Plugin #-}

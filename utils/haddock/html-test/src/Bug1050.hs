@@ -1,5 +1,4 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE GADTs #-}
 module Bug1050 where
 
 import Data.Kind

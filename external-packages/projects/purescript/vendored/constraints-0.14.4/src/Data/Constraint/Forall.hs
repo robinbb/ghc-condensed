@@ -6,7 +6,6 @@
 {-# LANGUAGE UndecidableSuperClasses #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE QuantifiedConstraints #-}
-{-# LANGUAGE GADTs #-}
 
 -- |
 -- Copyright   :  (C) 2011-2021 Edward Kmett,

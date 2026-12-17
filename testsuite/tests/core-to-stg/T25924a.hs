@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TypeApplications, AllowAmbiguousTypes #-}
+{-# LANGUAGE TypeApplications, AllowAmbiguousTypes #-}
 module Main where
 
 import Prelude (fromInteger)

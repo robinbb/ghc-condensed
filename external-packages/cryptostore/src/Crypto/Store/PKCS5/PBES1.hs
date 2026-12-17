@@ -8,7 +8,6 @@
 -- Password-Based Encryption Schemes
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE GADTs #-}
 module Crypto.Store.PKCS5.PBES1
     ( PBEParameter(..)
     , Key

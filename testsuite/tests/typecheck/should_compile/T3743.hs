@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
-{-# LANGUAGE ImplicitParams, GADTs #-}
+{-# LANGUAGE ImplicitParams #-}
 
 module T3743 where
 

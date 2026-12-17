@@ -1,6 +1,5 @@
 --------------------------------------------------------------------------------
 -- | A store for storing and retreiving items
-{-# LANGUAGE ExistentialQuantification #-}
 module Hakyll.Core.Store
     ( Store
     , Result (..)

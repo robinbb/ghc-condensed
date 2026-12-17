@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, UnliftedDatatypes #-}
+{-# LANGUAGE UnliftedDatatypes #-}
 module T23549a where
 
 import Data.Bool (Bool)

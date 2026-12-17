@@ -1,4 +1,4 @@
-{-# LANGUAGE ExistentialQuantification, ConstraintKinds, GADTs #-}
+{-# LANGUAGE ConstraintKinds #-}
 
 module General.TypeMap(
     Map, empty, singleton, insert, map, lookup, unionWith, toList, size

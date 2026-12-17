@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTSyntax #-}
 {-# LANGUAGE ViewPatterns #-}
 {-# OPTIONS_GHC -Wno-type-defaults #-}
 

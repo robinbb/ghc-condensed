@@ -1,6 +1,5 @@
 {-# LANGUAGE LinearTypes #-}
 {-# LANGUAGE UnicodeSyntax #-}
-{-# LANGUAGE GADTs #-}
 module Linear1 where
 
 

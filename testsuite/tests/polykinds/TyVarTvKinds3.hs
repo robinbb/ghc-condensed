@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module TyVarTvKinds3 where
 

@@ -64,7 +64,6 @@ common base
     DerivingStrategies
     EmptyDataDecls
     FunctionalDependencies
-    GADTs
     GeneralizedNewtypeDeriving
     LiberalTypeSynonyms
     MagicHash

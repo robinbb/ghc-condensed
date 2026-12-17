@@ -1,4 +1,4 @@
-{-# LANGUAGE LinearTypes, GADTs #-}
+{-# LANGUAGE LinearTypes #-}
 
 module LinearRole where -- #18799
 

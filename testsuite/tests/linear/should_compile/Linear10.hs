@@ -1,6 +1,5 @@
 {-# LANGUAGE LinearTypes #-}
 {-# LANGUAGE UnicodeSyntax #-}
-{-# LANGUAGE GADTs #-}
 module Linear10 where
 
 data Unrestricted a where Unrestricted :: a -> Unrestricted a

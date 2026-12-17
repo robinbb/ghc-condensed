@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module T18791 where
 
 import Data.Int (Int)

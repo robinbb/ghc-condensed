@@ -151,7 +151,6 @@ library
   other-extensions:
     BangPatterns
     CPP
-    GADTs
     MagicHash
     Trustworthy
     TypeOperators

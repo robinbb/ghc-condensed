@@ -2,7 +2,6 @@
 -- or things can go wrong. This was the case in this example.
 -- This code is extracted from containers' sequence-benchmarks and the gauge
 -- package.
-{-# language ExistentialQuantification #-}
 
 module T17724 where
 

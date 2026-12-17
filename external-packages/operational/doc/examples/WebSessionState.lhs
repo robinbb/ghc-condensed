@@ -8,7 +8,6 @@
     http://www.informatik.uni-freiburg.de/~thiemann/WASH/draft.pdf
 
 ------------------------------------------------------------------------------}
-{-# LANGUAGE GADTs #-}
 module WebSessionState where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

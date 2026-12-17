@@ -191,7 +191,6 @@ with ``ty``. However, in certain circumstances, GHC will hold off from eagerly
 unifying ``alpha := ty`` in order to preserve the ability to infer principal
 types. For example: ::
 
-  {-# LANGUAGE GADTs #-}
   data T a where
     MkT :: T Bool
   h x = case x of { MkT -> True }

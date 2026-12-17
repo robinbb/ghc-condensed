@@ -121,8 +121,6 @@ extensionName = \case
   LangExt.RecordWildCards -> "RecordWildCards"
   LangExt.NamedFieldPuns -> "NamedFieldPuns"
   LangExt.ViewPatterns -> "ViewPatterns"
-  LangExt.GADTs -> "GADTs"
-  LangExt.GADTSyntax -> "GADTSyntax"
   LangExt.DoAndIfThenElse -> "DoAndIfThenElse"
   LangExt.BlockArguments -> "BlockArguments"
   LangExt.ConstraintKinds -> "ConstraintKinds"
@@ -142,7 +140,6 @@ extensionName = \case
   LangExt.DerivingVia -> "DerivingVia"              -- Derive through equal representation
   LangExt.FunctionalDependencies -> "FunctionalDependencies"
   LangExt.UnicodeSyntax -> "UnicodeSyntax"
-  LangExt.ExistentialQuantification -> "ExistentialQuantification"
   LangExt.MagicHash -> "MagicHash"
   LangExt.EmptyDataDecls -> "EmptyDataDecls"
   LangExt.RoleAnnotations -> "RoleAnnotations"
@@ -193,8 +190,6 @@ impliedXFlags :: [(LangExt.Extension, OnOff LangExt.Extension)]
 impliedXFlags
 -- See Note [Updating flag description in the User's Guide]
   = [ (LangExt.DerivingVia, On LangExt.DerivingStrategies)
-
-    , (LangExt.GADTs,            On LangExt.GADTSyntax)
 
     , (LangExt.JavaScriptFFI, On LangExt.InterruptibleFFI)
 
@@ -248,7 +243,6 @@ glasgowExtsFlags = [
            , LangExt.DeriveGeneric
            , LangExt.DeriveTraversable
            , LangExt.EmptyDataDecls
-           , LangExt.ExistentialQuantification
            , LangExt.ForeignFunctionInterface
            , LangExt.FunctionalDependencies
            , LangExt.GeneralizedNewtypeDeriving

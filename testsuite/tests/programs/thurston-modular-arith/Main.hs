@@ -1,4 +1,4 @@
-{-# LANGUAGE UndecidableInstances, ExistentialQuantification #-}
+{-# LANGUAGE UndecidableInstances #-}
 
 --      Modular arithmetic, due to Dale Thurston
 

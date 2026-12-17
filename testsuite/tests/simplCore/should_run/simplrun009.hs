@@ -1,4 +1,3 @@
-{-# LANGUAGE ExistentialQuantification #-}
 
 -- This test is really meant for human looking; do a -ddump-simpl.
 

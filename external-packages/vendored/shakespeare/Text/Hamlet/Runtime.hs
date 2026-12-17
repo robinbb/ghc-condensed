@@ -1,5 +1,4 @@
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE GADTs #-}
 -- | Module for parsing and rendering Hamlet templates at runtime, not compile
 -- time. This uses the same Hamlet parsing as compile-time Hamlet, but has some
 -- limitations, such as:

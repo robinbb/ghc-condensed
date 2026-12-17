@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TypeOperators  #-}
+{-# LANGUAGE TypeOperators  #-}
 
 module T10806 where
 

@@ -1,7 +1,6 @@
 {-# LANGUAGE Trustworthy          #-}
 {-# LANGUAGE CPP                  #-}
 {-# LANGUAGE BangPatterns         #-}
-{-# LANGUAGE GADTs                #-}
 -- Whether there are identities depends on the platform
 {-# OPTIONS_HADDOCK hide #-}
 

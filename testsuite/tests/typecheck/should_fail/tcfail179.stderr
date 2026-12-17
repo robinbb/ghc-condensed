@@ -1,4 +1,4 @@
-tcfail179.hs:16:41: error: [GHC-25897]
+tcfail179.hs:15:41: error: [GHC-25897]
     • Couldn't match type ‘x’ with ‘s’
       Expected: x -> s
         Actual: x -> x
@@ -6,17 +6,17 @@ tcfail179.hs:16:41: error: [GHC-25897]
         a pattern with constructor:
           T :: forall s x. (s -> (x -> s) -> (x, s, Int)) -> T s,
         in a case alternative
-        at tcfail179.hs:16:14-16
+        at tcfail179.hs:15:14-16
       ‘s’ is a rigid type variable bound by
         the type signature for:
           run :: forall s. T s -> Int
-        at tcfail179.hs:14:1-17
+        at tcfail179.hs:13:1-17
     • In the second argument of ‘g’, namely ‘id’
       In the expression: g x id
       In a pattern binding: (x, _, b) = g x id
     • Relevant bindings include
-        x :: s (bound at tcfail179.hs:16:26)
-        g :: s -> (x -> s) -> (x, s, Int) (bound at tcfail179.hs:16:16)
-        ts :: T s (bound at tcfail179.hs:15:5)
-        run :: T s -> Int (bound at tcfail179.hs:15:1)
+        x :: s (bound at tcfail179.hs:15:26)
+        g :: s -> (x -> s) -> (x, s, Int) (bound at tcfail179.hs:15:16)
+        ts :: T s (bound at tcfail179.hs:14:5)
+        run :: T s -> Int (bound at tcfail179.hs:14:1)
 

@@ -1,6 +1,5 @@
 {-# LANGUAGE LinearTypes #-}
 {-# LANGUAGE UnicodeSyntax #-}
-{-# LANGUAGE GADTs #-}
 module Linear12 where
 
 type N a = a ⊸ ()

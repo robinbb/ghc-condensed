@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module PMC005 where
 

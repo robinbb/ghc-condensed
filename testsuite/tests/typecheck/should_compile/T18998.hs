@@ -1,4 +1,4 @@
-{-# LANGUAGE LinearTypes, GADTs #-}
+{-# LANGUAGE LinearTypes #-}
 
 -- this caused a TcLevel assertion failure
 

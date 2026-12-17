@@ -146,7 +146,6 @@ library
 
   other-extensions:
     CPP
-    GADTs
     TypeOperators
 
   if impl(ghc >=9.0)

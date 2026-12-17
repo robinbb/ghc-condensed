@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs                     #-}
 {-# LANGUAGE TypeFamilyDependencies    #-}
 {-# LANGUAGE TypeOperators             #-}
 {-# LANGUAGE TypeAbstractions          #-}

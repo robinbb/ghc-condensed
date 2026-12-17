@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, LinearTypes, TypeApplications #-}
+{-# LANGUAGE LinearTypes, TypeApplications #-}
 module MultConstructor where
 
 import GHC.Types

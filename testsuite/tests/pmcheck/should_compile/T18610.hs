@@ -1,6 +1,5 @@
 {-# OPTIONS_GHC -fforce-recomp #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE BangPatterns #-}
 
 module T18610 where

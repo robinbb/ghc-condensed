@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, UnliftedNewtypes #-}
+{-# LANGUAGE UnliftedNewtypes #-}
 
 module UnliftedNewtypesLPFamily where
 

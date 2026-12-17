@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module T7053a where
 

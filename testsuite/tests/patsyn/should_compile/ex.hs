@@ -1,7 +1,7 @@
 -- Pattern synonyms
 -- Existentially-quantified type variables
 
-{-# LANGUAGE GADTs, PatternSynonyms #-}
+{-# LANGUAGE PatternSynonyms #-}
 module ShouldCompile where
 
 import Data.Bool (Bool)

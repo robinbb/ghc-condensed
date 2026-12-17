@@ -2,7 +2,6 @@
 -- class, remove the definition of liftA2 here, and import
 -- liftA2 separately from Control.Applicative.
 {-# LANGUAGE DeriveTraversable #-}
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE StandaloneDeriving #-}
 
 

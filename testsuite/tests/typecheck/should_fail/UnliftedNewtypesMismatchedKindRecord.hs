@@ -1,4 +1,3 @@
-{-# language GADTSyntax #-}
 {-# language MagicHash #-}
 {-# language UnliftedNewtypes #-}
 

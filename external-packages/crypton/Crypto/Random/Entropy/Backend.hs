@@ -6,7 +6,6 @@
 -- Portability : good
 --
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ExistentialQuantification #-}
 module Crypto.Random.Entropy.Backend
     ( EntropyBackend
     , supportedBackends

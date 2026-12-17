@@ -1,7 +1,5 @@
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE TypeAbstractions #-}
-{-# LANGUAGE GADTs #-}
-{-# LANGUAGE ExistentialQuantification #-}
 {-# OPTIONS_GHC -Werror=name-shadowing #-}
 
 module Main where

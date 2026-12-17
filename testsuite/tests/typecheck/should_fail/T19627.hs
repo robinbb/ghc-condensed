@@ -4,7 +4,6 @@
 {-# language EmptyCase #-}
 {-# language ImportQualifiedPost #-}
 {-# language FunctionalDependencies #-}
-{-# language GADTs #-}
 {-# language LinearTypes #-}
 {-# language QuantifiedConstraints #-}
 {-# language RoleAnnotations #-}

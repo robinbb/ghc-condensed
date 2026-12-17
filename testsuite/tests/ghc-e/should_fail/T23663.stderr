@@ -1,5 +1,5 @@
 <interactive>: error: [GHCi-15670]
-    Unrecognised flag: -XGADTS
-    Suggested fix: did you mean -XGADTs
+    Unrecognised flag: -XTypeDatA
+    Suggested fix: did you mean one of: -XTypeData -XNoTypeData
 
 1

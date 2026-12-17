@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE BangPatterns #-}
 
 {- # OPTIONS_GHC -Werror #-}

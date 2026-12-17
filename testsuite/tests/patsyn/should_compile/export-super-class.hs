@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE ViewPatterns #-}
 
 module Foo ( A(P) ) where

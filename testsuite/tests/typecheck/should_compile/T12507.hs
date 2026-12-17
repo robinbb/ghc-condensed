@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, ConstraintKinds, ImplicitParams #-}
+{-# LANGUAGE ConstraintKinds, ImplicitParams #-}
 
 module T12507 where
 

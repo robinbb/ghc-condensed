@@ -1,6 +1,5 @@
 
 
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE MagicHash #-}
 
 module T17536b where

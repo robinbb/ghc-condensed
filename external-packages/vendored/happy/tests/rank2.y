@@ -1,5 +1,4 @@
 {
-{-# LANGUAGE GADTs #-}
 module Main where
 
 import Control.Monad (fail)

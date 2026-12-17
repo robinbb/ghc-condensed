@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -fforce-recomp #-}
-{-# LANGUAGE BangPatterns, GADTs, EmptyCase #-}
+{-# LANGUAGE BangPatterns, EmptyCase #-}
 
 -- | All examples from https://arxiv.org/abs/1702.02281
 module GarrigueLeNormand where

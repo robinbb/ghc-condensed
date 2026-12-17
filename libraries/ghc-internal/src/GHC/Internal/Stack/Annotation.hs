@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module GHC.Internal.Stack.Annotation where
 
 import GHC.Internal.Base

@@ -1,4 +1,4 @@
-{-# LANGUAGE StandaloneDeriving, GADTs, GeneralizedNewtypeDeriving #-}
+{-# LANGUAGE StandaloneDeriving, GeneralizedNewtypeDeriving #-}
 
 module Main where
 

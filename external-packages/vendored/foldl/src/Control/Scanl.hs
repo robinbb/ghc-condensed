@@ -30,7 +30,6 @@
 -}
 
 {-# LANGUAGE CPP                       #-}
-{-# LANGUAGE ExistentialQuantification #-}
 {-# LANGUAGE TupleSections             #-}
 
 module Control.Scanl (

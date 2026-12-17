@@ -1,5 +1,4 @@
-{-# LANGUAGE GADTs
-           , TypeApplications
+{-# LANGUAGE TypeApplications
   #-}
 
 import Control.Monad ((>>))

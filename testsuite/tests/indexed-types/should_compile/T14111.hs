@@ -1,7 +1,6 @@
 {-# LANGUAGE MagicHash, UnboxedSums #-}
 -- 
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE GADTs#-}
 {-# LANGUAGE UnboxedTuples #-}
 
 module T14111 where

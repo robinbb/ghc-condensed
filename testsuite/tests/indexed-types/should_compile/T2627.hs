@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, EmptyDataDecls #-}
+{-# LANGUAGE EmptyDataDecls #-}
 
 module T2627 where
 

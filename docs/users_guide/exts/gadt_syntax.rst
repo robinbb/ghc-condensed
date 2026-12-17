@@ -3,18 +3,7 @@
 Declaring data types with explicit constructor signatures
 ---------------------------------------------------------
 
-.. extension:: GADTSyntax
-    :shortdesc: Allow generalised algebraic data type syntax.
-
-    :implied by: :extension:`GADTs`
-    :since: 7.2.1
-
-    :status: Included in :extension:`GHC2024`, :extension:`GHC2021`
-
-    Allow the use of GADT syntax in data type definitions (but not GADTs
-    themselves; for this see :extension:`GADTs`)
-
-When the ``GADTSyntax`` extension is enabled, GHC allows you to declare
+GHC allows you to declare
 an algebraic data type by giving the type signatures of constructors
 explicitly. For example: ::
 
@@ -110,7 +99,7 @@ declarations, GHC's behaviour is much more useful, as well as much more
 intuitive.
 
 Note that the restrictions of :ref:`existential-restrictions` are still
-in place; for example, a newtype declared with ``GADTSyntax`` cannot
+in place; for example, a newtype declared in GADT syntax cannot
 use existential quantification.
 
 .. _formal-gadt-syntax:

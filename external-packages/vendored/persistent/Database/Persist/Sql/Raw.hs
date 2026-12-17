@@ -194,7 +194,7 @@ getStmtConn conn sql = do
 --
 -- > {-# LANGUAGE EmptyDataDecls             #-}
 -- > 
--- > {-# LANGUAGE GADTs                      #-}
+-- > 
 -- > {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 -- > 
 -- > {-# LANGUAGE OverloadedStrings          #-}

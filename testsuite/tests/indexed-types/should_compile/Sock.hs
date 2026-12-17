@@ -1,7 +1,6 @@
 -- From the GHC users mailing list, 3/9/14
 
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE GADTs #-}
 module Sock where
 
 import System.IO (IO)

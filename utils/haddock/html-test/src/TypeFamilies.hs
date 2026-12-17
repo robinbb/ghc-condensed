@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE UndecidableInstances, TypeOperators, GADTs #-}
+{-# LANGUAGE UndecidableInstances, TypeOperators #-}
 
 -- | Doc for: module TypeFamilies
 module TypeFamilies where

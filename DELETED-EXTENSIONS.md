@@ -1,6 +1,6 @@
 # Deleted language extensions
 
-**59 language extensions deleted.**
+**62 language extensions deleted.**
 
 This fork deletes language extensions rather than deprecating them: the flag
 disappears from the compiler, its behaviour is hard-coded, and the tests,
@@ -193,6 +193,17 @@ The entries below are alphabetical. For each extension it gives:
   export the shared fields together; a bare selector of a shared name is
   ambiguous. Record-heavy code already relies on it.
 
+`ExistentialQuantification`
+
+- Category: Types.
+- Hard-coded: On.
+- Editions: GHC2021, GHC2024.
+- Lines: +1783 −2929, net −1146 (shared with GADTs and GADTSyntax).
+- Stability: Stable.
+- Notes: A data constructor may always have existential type variables and
+  a context, in Haskell 98 syntax as in GADT syntax. With GADTs always on,
+  the extension switched nothing on.
+
 `ExplicitForAll`
 
 - Category: Type Signatures.
@@ -252,6 +263,30 @@ The entries below are alphabetical. For each extension it gives:
   well as `C (T a b)`; the termination rules still apply. Stable, in both
   editions and, with TypeSynonymInstances, named by 246 of the 542 corpus
   packages.
+
+`GADTs`
+
+- Category: Types.
+- Hard-coded: On.
+- Editions: GHC2024.
+- Lines: +1783 −2929, net −1146 (shared with GADTSyntax and
+  ExistentialQuantification).
+- Stability: Uncategorized; the user's guide lists it as included in
+  GHC2024.
+- Notes: A constructor's result type may refine the type's parameters, and
+  matching on it refines types. GHC2024's choice; MonoLocalBinds, which it
+  implied, is already always on.
+
+`GADTSyntax`
+
+- Category: Syntax.
+- Hard-coded: On.
+- Editions: GHC2021, GHC2024; also implied by GADTs.
+- Lines: +1783 −2929, net −1146 (shared with GADTs and
+  ExistentialQuantification).
+- Stability: Stable.
+- Notes: A data type may always be declared by its constructors' type
+  signatures, `data T a where`, and with no constructors at all.
 
 `HexFloatLiterals`
 

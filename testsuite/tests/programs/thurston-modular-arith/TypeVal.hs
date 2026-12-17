@@ -1,5 +1,5 @@
 {-# LANGUAGE FunctionalDependencies,
-             UndecidableInstances, ExistentialQuantification #-}
+             UndecidableInstances #-}
 
 -- TypeVal.hs: dependent types, here we come!
 module TypeVal where

@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module T11004 where
 

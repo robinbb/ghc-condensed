@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TupleSections, GeneralizedNewtypeDeriving #-}
+{-# LANGUAGE TupleSections, GeneralizedNewtypeDeriving #-}
 
 module Development.Shake.Internal.Core.Monad(
     RAW, Capture, runRAW,

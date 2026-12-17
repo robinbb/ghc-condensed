@@ -47,7 +47,6 @@ common extensions
     DerivingVia
     EmptyDataDecls
     FunctionalDependencies
-    GADTs
     GeneralizedNewtypeDeriving
     NamedFieldPuns
     OverloadedLabels

@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 -- | Types and functions used to build test certificates.
 module Certificate (

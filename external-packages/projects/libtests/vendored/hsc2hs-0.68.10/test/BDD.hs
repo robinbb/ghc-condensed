@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DeriveFunctor #-}
-{-# LANGUAGE GADTs #-}
 module BDD where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

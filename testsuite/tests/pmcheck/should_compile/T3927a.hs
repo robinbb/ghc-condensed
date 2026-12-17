@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module T3927a where
 

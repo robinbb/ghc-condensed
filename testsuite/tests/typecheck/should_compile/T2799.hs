@@ -1,4 +1,3 @@
-{-# OPTIONS -XGADTs #-}
 
 module RepAux (
   toSpineRl

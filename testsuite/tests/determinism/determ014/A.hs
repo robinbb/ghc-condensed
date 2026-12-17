@@ -1,5 +1,4 @@
-{-# LANGUAGE GADTs
-  , TypeOperators
+{-# LANGUAGE TypeOperators
   #-}
 {-# OPTIONS_GHC -O #-}
   -- The bug is in GHC.Core.Opt.Simplify.Utils.abstractFloats, so we need -O to trigger it

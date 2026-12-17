@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -fforce-recomp #-}
-{-# LANGUAGE GADTs #-}
 
 module T18572 where
 

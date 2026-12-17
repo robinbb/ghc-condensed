@@ -3,7 +3,6 @@
 -- Join points let us do this by pulling the case from sumS into the loop in
 -- filterS.
 
-{-# LANGUAGE GADTs #-}
 
 module Main (main) where
 

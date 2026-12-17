@@ -1,4 +1,4 @@
-{-# LANGUAGE ConstraintKinds, TypeOperators, GADTs #-}
+{-# LANGUAGE ConstraintKinds, TypeOperators #-}
 module Reproducer where
 
 import Data.Int (Int)

@@ -48,7 +48,6 @@ library
   ghc-options:         -Wall
   default-extensions:  CPP
                        TypeOperators
-                       GADTs
                        ConstraintKinds
                        DeriveFunctor
                        DeriveFoldable

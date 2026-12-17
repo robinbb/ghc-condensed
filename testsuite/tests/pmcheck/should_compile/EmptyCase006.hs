@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, EmptyCase #-}
+{-# LANGUAGE EmptyCase #-}
 
 -- Check interaction between Newtypes and GADTs
 module EmptyCase006 where

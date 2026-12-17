@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -Wmissing-kind-signatures #-}
-{-# LANGUAGE GADTs #-}
 -- with kind signatures: no warnings
 module T19564b where
 

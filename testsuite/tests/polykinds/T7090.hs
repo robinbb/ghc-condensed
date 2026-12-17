@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
-{-# LANGUAGE GADTs, ConstraintKinds, 
+{-# LANGUAGE ConstraintKinds, 
     TypeOperators #-}
 
 module T7090 where

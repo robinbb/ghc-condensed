@@ -2,7 +2,6 @@
 {-# LANGUAGE UndecidableInstances    #-}
 {-# LANGUAGE TypeApplications        #-}
 {-# LANGUAGE AllowAmbiguousTypes     #-}
-{-# LANGUAGE GADTs                   #-}
 
 module Data.List.Unrolled where
 

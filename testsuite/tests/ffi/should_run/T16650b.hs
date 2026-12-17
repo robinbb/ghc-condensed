@@ -1,4 +1,3 @@
-{-# language GADTSyntax #-}
 {-# language UnliftedFFITypes #-}
 {-# language ForeignFunctionInterface #-}
 {-# language MagicHash #-}

@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeApplications, GADTs, FunctionalDependencies #-}
+{-# LANGUAGE TypeApplications, FunctionalDependencies #-}
 
 module T23408 where
 

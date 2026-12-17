@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeApplications, TypeAbstractions, TypeOperators, GADTs #-}
+{-# LANGUAGE TypeApplications, TypeAbstractions, TypeOperators #-}
 
 module SAKS_030 where
 

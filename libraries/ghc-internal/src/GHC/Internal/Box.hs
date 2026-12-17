@@ -1,6 +1,5 @@
 {-# LANGUAGE Trustworthy #-}
 
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE RoleAnnotations #-}
 {-# LANGUAGE TypeApplications #-}

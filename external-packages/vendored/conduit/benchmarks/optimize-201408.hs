@@ -1,5 +1,4 @@
 {-# LANGUAGE BangPatterns              #-}
-{-# LANGUAGE ExistentialQuantification #-}
 {-# LANGUAGE TupleSections             #-}
 -- Collection of three benchmarks: a simple integral sum, monte carlo analysis,
 -- and sliding vector.

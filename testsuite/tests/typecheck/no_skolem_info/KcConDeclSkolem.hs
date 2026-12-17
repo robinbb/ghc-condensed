@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module KcConDeclSkolem where
 

@@ -1,4 +1,4 @@
-{-# LANGUAGE ExistentialQuantification, PatternSynonyms, TypeAbstractions #-}
+{-# LANGUAGE PatternSynonyms, TypeAbstractions #-}
 module T27440c where
 
 import Text.Show (Show)

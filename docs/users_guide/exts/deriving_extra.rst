@@ -200,8 +200,8 @@ fail to compile:
 #. A data type has no type parameters (e.g., ``data Nothing = Nothing``).
 
 #. A data type's last type variable is used in an
-   :extension:`ExistentialQuantification` constraint, or is refined in a GADT. For
-   example, ::
+   existential constraint (:ref:`existential-quantification`), or is
+   refined in a GADT. For example, ::
 
        data T a b where
            T4 :: Ord b => b -> T a b

@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TypeOperators, UnicodeSyntax #-}
+{-# LANGUAGE TypeOperators, UnicodeSyntax #-}
 
 module Foo where
 

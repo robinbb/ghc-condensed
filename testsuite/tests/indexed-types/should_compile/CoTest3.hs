@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 -- This test uses the PushC rule of the System FC operational semantics
 -- Written by Tom Schrijvers

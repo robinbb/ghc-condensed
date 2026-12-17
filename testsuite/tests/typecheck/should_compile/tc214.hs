@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wno-deprecated-flags -XGADTs #-}
+{-# OPTIONS_GHC -Wno-deprecated-flags #-}
 
 -- This program sent GHC 6.6 into a loop, because the fixpointing
 -- of the substitution in type refinement got its in-scope-set

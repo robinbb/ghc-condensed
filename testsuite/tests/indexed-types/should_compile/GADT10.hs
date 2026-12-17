@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module GADT10 where
 

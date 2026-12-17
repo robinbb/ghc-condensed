@@ -1,5 +1,5 @@
-{-# Language ExistentialQuantification #-}
-{-# LAnguage GADTs #-}
+{-# Language TypeData #-}
+{-# LAnguage RoleAnnotations #-}
 
 import Data.Kind (Type)
 

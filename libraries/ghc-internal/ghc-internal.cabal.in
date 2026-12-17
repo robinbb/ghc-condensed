@@ -75,9 +75,7 @@ Library
         CPP
         ConstraintKinds
         DeriveGeneric
-        ExistentialQuantification
         FunctionalDependencies
-        GADTs
         GeneralizedNewtypeDeriving
         MagicHash
         NegativeLiterals

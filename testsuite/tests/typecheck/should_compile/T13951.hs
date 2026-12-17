@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, Trustworthy #-}
+{-# LANGUAGE Trustworthy #-}
 module Control.Monad.Skeleton.Internal where
 
 import Prelude (type (~))

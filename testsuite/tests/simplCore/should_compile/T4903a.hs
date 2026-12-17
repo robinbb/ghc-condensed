@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeOperators         #-}
-{-# LANGUAGE GADTs                 #-}
 
 module T4903a where
 

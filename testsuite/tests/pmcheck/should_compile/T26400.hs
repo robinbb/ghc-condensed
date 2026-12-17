@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE UnliftedDatatypes #-}
 
 module T26400 where

@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 {-# OPTIONS_GHC -O #-}
 
 -- This one showed up a bug that required type refinement in GHC.IfaceToCore

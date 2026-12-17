@@ -1,5 +1,4 @@
 
-{-# LANGUAGE GADTSyntax #-}
 
 module T20873c where
 

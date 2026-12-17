@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP                   #-}
-{-# LANGUAGE GADTs                 #-}
 {-# LANGUAGE Safe                  #-}
 {-# LANGUAGE UndecidableInstances  #-}
 -- | A variant of "Data.Vec.Lazy" with functions written using 'N.SNatI'.

@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module T3440 where
 

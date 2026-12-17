@@ -1,4 +1,4 @@
-{-# LANGUAGE TemplateHaskell, GADTs, PatternSynonyms #-}
+{-# LANGUAGE TemplateHaskell, PatternSynonyms #-}
 
 module T8761 where
 

@@ -41,7 +41,6 @@ library
 
   other-extensions:
     CPP
-    GADTs
     UndecidableInstances
 
 

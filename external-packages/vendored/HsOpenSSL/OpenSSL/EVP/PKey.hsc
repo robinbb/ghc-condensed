@@ -1,4 +1,3 @@
-{-# LANGUAGE ExistentialQuantification #-}
 {-# LANGUAGE ForeignFunctionInterface  #-}
 {-# LANGUAGE CApiFFI                   #-}
 {-# OPTIONS_GHC -Wno-orphans      #-}

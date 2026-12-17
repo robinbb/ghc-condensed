@@ -1,4 +1,4 @@
-{-# LANGUAGE UnicodeSyntax, GADTs,
+{-# LANGUAGE UnicodeSyntax,
              TypeOperators #-}
 {-# OPTIONS_GHC -Wno-unticked-promoted-constructors #-}
 

@@ -1,5 +1,4 @@
 {-# Language ConstraintKinds          #-}
-{-# Language GADTs                    #-}
 {-# Language TypeOperators            #-}
 module T18828 where
 

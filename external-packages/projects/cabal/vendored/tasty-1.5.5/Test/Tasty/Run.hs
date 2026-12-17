@@ -1,6 +1,5 @@
 -- | Running tests
-{-# LANGUAGE ExistentialQuantification,
-             CPP,
+{-# LANGUAGE CPP,
              RecordWildCards, NamedFieldPuns #-}
 module Test.Tasty.Run
   ( Status(..)

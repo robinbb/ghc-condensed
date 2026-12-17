@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 -- | Subsumption checking
 module Language.PureScript.TypeChecker.Subsumption

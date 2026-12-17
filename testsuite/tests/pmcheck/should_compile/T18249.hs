@@ -3,7 +3,6 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UnliftedNewtypes #-}
-{-# LANGUAGE GADTs #-}
 module T18249 where
 
 import Prelude (fromInteger)

@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, MagicHash #-}
+{-# LANGUAGE MagicHash #-}
 
 module T12729 where
 

@@ -1,8 +1,8 @@
-T18610.hs:18:3: error: [GHC-53633]
+T18610.hs:17:3: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: (True, False) -> ...
 
-T18610.hs:27:7: error: [GHC-62161]
+T18610.hs:26:7: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative:
         Patterns of type ‘(Bool, Bool)’ not matched: _

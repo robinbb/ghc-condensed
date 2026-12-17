@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module T8368 where
 

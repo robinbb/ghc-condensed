@@ -39,7 +39,7 @@ toExtension e = case e of
   Exts.Rank2Types                 -> Nothing
   Exts.RankNTypes                 -> Nothing
   Exts.PolymorphicComponents      -> Nothing
-  Exts.ExistentialQuantification  -> Just TH.ExistentialQuantification
+  Exts.ExistentialQuantification  -> Nothing
   Exts.ScopedTypeVariables        -> Nothing
   Exts.PatternSignatures          -> Nothing
   Exts.ImplicitParams             -> Just TH.ImplicitParams
@@ -79,7 +79,7 @@ toExtension e = case e of
 #endif
   Exts.DisambiguateRecordFields   -> Nothing
   Exts.OverloadedStrings          -> Just TH.OverloadedStrings
-  Exts.GADTs                      -> Just TH.GADTs
+  Exts.GADTs                      -> Nothing
   Exts.MonoPatBinds               ->
 #if !MIN_VERSION_template_haskell(2,18,0)
     Just TH.MonoPatBinds
@@ -226,8 +226,6 @@ fromExtension e = case e of
   TH.RecordPuns                        -> Just Exts.RecordPuns
 #endif
   TH.ViewPatterns                      -> Just Exts.ViewPatterns
-  TH.GADTs                             -> Just Exts.GADTs
-  TH.GADTSyntax                        -> Nothing
   TH.DoAndIfThenElse                   -> Just Exts.DoAndIfThenElse
   TH.ConstraintKinds                   -> Just Exts.ConstraintKinds
   TH.StandaloneDeriving                -> Just Exts.StandaloneDeriving
@@ -241,7 +239,6 @@ fromExtension e = case e of
   TH.DerivingStrategies                -> Just Exts.DerivingStrategies
   TH.FunctionalDependencies            -> Just Exts.FunctionalDependencies
   TH.UnicodeSyntax                     -> Just Exts.UnicodeSyntax
-  TH.ExistentialQuantification         -> Just Exts.ExistentialQuantification
   TH.MagicHash                         -> Just Exts.MagicHash
   TH.EmptyDataDecls                    -> Just Exts.EmptyDataDecls
   TH.RoleAnnotations                   -> Just Exts.RoleAnnotations

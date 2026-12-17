@@ -116,7 +116,6 @@ test-suite test-main
     CPP
     DefaultSignatures
     DerivingStrategies
-    ExistentialQuantification
     GeneralizedNewtypeDeriving
     RecordWildCards
     StandaloneDeriving

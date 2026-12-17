@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP
-           , ExistentialQuantification
  #-}
 
 #if MIN_VERSION_base(4,3,0)

@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP                    #-}
 {-# LANGUAGE ConstraintKinds        #-}
-{-# LANGUAGE GADTs                  #-}
 {-# LANGUAGE OverloadedStrings      #-}
 {-# LANGUAGE TypeOperators          #-}
 {-# LANGUAGE UndecidableInstances   #-}

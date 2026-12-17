@@ -1,6 +1,5 @@
 
 {-# LANGUAGE UnliftedDatatypes #-}
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE TypeApplications #-}
 
 module RepPolyUnliftedDatatype2 where

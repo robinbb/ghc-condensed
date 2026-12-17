@@ -1,7 +1,6 @@
 {-# OPTIONS_GHC -Wall                  #-}
 {-# LANGUAGE DeriveFunctor              #-}
 {-# LANGUAGE FunctionalDependencies     #-}
-{-# LANGUAGE GADTs                      #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE PackageImports             #-}
 {-# LANGUAGE TemplateHaskell            #-}

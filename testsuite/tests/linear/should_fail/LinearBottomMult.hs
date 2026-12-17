@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, LinearTypes, EmptyCase #-}
+{-# LANGUAGE LinearTypes, EmptyCase #-}
 module LinearBottomMult where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module T22238 where
 

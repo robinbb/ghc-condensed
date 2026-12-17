@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TypeOperators,
+{-# LANGUAGE TypeOperators,
              TypeFamilyDependencies, EmptyCase,
              UndecidableInstances #-}
 

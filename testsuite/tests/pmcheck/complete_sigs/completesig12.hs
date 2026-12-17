@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, PatternSynonyms #-}
+{-# LANGUAGE PatternSynonyms #-}
 {-# OPTIONS_GHC -Wall #-}
 module Completesig11 where
 import Prelude (fromInteger)

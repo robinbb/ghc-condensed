@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module T10562 where
 
 import Data.Eq (Eq((==)))

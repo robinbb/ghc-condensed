@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 -- !!! deriving for GADTs which declare Haskell98 data types.
 -- bug reported as https://gitlab.haskell.org/ghc/ghc/issues/902

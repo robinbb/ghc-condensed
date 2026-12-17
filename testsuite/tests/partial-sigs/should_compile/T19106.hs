@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, PartialTypeSignatures #-}
+{-# LANGUAGE PartialTypeSignatures #-}
 {-# OPTIONS_GHC -Wno-partial-type-signatures #-}
 
 module T19106 where

@@ -1,5 +1,4 @@
  {-# LANGUAGE DeriveFunctor #-}
- {-# LANGUAGE GADTs #-}
 
 module T12163 where
 

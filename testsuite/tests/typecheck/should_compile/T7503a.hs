@@ -1,4 +1,3 @@
-{-# LANGUAGE ExistentialQuantification, GADTs #-}
 module T7503a where
     import Data.Kind
 

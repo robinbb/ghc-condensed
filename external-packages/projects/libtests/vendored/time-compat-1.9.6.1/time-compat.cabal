@@ -129,7 +129,6 @@ test-suite main
   hs-source-dirs:     test/main
   default-extensions:
     CPP
-    ExistentialQuantification
     StandaloneDeriving
     TupleSections
     UndecidableInstances

@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, StandaloneDeriving, TypeOperators #-}
+{-# LANGUAGE StandaloneDeriving, TypeOperators #-}
 
 module T10348 where
 

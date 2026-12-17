@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, Strict, TypeApplications
+{-# LANGUAGE Strict, TypeApplications
              #-}
 
 import Control.Monad ((>>=))

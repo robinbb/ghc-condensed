@@ -1,6 +1,5 @@
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE ViewPatterns #-}
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE FunctionalDependencies #-} module Main where
 
 import Data.Bool (Bool(True))

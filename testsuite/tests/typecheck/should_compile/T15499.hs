@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module T15499 (ADT(..), foo)
 where
 

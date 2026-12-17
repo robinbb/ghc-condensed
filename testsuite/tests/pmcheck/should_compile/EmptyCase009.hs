@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, EmptyCase #-}
+{-# LANGUAGE EmptyCase #-}
 
 -- Arrow Kind, Newtypes, GADTs, DataFamilies
 module EmptyCase009 where

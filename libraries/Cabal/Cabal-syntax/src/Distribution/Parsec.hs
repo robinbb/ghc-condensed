@@ -1,5 +1,4 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE GADTs #-}
 
 module Distribution.Parsec
   ( Parsec (..)

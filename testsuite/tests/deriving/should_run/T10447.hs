@@ -1,4 +1,4 @@
-{-# LANGUAGE DeriveFoldable, GADTs, StandaloneDeriving #-}
+{-# LANGUAGE DeriveFoldable, StandaloneDeriving #-}
 module Main where
 
 import Control.Monad ((>>))

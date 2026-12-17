@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module InstanceWarnings where
 import Data.Bool (Bool)
 import Data.Char (Char)

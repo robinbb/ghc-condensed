@@ -8,7 +8,6 @@
     http://okmij.org/ftp/papers/LogicT.pdf
     
 ------------------------------------------------------------------------------}
-{-# LANGUAGE GADTs #-}
 module LogicT (LogicT, msplit, observe, bagOfN, interleave) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

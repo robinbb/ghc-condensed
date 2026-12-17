@@ -76,7 +76,6 @@ Library
         Default-Language:       Haskell2010
         Default-Extensions:     CPP
                                 PatternGuards
-                                ExistentialQuantification
                                 TypeOperators
                                 FunctionalDependencies
                                   -- workaround https://github.com/haskell/cabal/issues/4443
@@ -118,7 +117,6 @@ Test-Suite test-framework-tests
         Default-Language:       Haskell2010
         Default-Extensions:     CPP
                                 PatternGuards
-                                ExistentialQuantification
                                 TypeOperators
                                 FunctionalDependencies
 

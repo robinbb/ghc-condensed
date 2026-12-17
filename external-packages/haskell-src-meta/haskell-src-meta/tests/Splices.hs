@@ -3,7 +3,6 @@
 #if __GLASGOW_HASKELL__ >= 904
 {-# LANGUAGE TypeOperators         #-}
 #endif
-{-# LANGUAGE GADTs                 #-}
 {-# LANGUAGE TemplateHaskell       #-}
 {-# LANGUAGE TypeApplications      #-}
 

@@ -107,8 +107,6 @@ Library
   Other-Extensions: 
         BangPatterns
         CPP
-        ExistentialQuantification
-        GADTs
         MagicHash
         StandaloneDeriving
 

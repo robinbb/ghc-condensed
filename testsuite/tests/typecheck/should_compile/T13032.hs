@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -ddump-ds -dsuppress-uniques #-}
-{-# LANGUAGE GADTs #-}
 
 module T13032 where
 

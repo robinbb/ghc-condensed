@@ -1,4 +1,4 @@
-TcIncompleteRecSel.hs:17:5: error: [GHC-86894]
+TcIncompleteRecSel.hs:16:5: error: [GHC-86894]
     Selecting the record field ‘x’ may fail for the following constructors:
       T2
 

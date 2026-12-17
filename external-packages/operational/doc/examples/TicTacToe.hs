@@ -13,7 +13,6 @@
     http://www.haskell.org/pipermail/haskell-cafe/2010-April/076216.html
 
 ------------------------------------------------------------------------------}
-{-# LANGUAGE GADTs #-}
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Monad

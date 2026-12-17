@@ -1,7 +1,7 @@
 -- Based on https://github.com/idris-lang/Idris-dev/blob/v0.9.10/libs/effects/Effects.idr
 
 {-# LANGUAGE TypeOperators,
-             TypeApplications, GADTs, AllowAmbiguousTypes #-}
+             TypeApplications, AllowAmbiguousTypes #-}
 
 module T12442 where
 

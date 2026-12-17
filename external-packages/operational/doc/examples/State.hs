@@ -5,7 +5,6 @@
     State monad and monad transformer
     
 ------------------------------------------------------------------------------}
-{-# LANGUAGE GADTs #-}
 module State where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

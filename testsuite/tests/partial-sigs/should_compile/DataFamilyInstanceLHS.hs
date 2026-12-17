@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module DataFamilyInstanceLHS where
 -- Test case from #10586
 

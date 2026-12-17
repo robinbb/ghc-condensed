@@ -1,4 +1,4 @@
-{-# LANGUAGE UndecidableInstances, TemplateHaskell, QuasiQuotes, GADTs #-}
+{-# LANGUAGE UndecidableInstances, TemplateHaskell, QuasiQuotes #-}
 
 -----------------------------------------------------------------------------
 {- |

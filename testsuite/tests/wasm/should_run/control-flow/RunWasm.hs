@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE ExistentialQuantification #-}
 
 module RunWasm
   ( evalWasm

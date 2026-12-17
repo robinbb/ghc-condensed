@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module T16312 where
 
 import Data.Function (($), (.))

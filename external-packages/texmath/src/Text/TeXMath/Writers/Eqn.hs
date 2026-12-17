@@ -1,4 +1,4 @@
-{-# LANGUAGE GeneralizedNewtypeDeriving, ViewPatterns, GADTs, OverloadedStrings #-}
+{-# LANGUAGE GeneralizedNewtypeDeriving, ViewPatterns, OverloadedStrings #-}
 {-
 Copyright (C) 2016-2023 John MacFarlane <jgm@berkeley.edu>
 

@@ -1,7 +1,6 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE EmptyCase #-}
-{-# LANGUAGE GADTs #-}
 module T14846 where
 
 import Data.Eq ((==))

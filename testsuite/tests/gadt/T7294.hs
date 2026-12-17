@@ -1,6 +1,5 @@
 {-# OPTIONS_GHC -fdefer-type-errors #-}
-{-# LANGUAGE GADTs,
-             TypeOperators #-}
+{-# LANGUAGE TypeOperators #-}
 
 module T7294 where
 

@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, BlockArguments, GADTs #-}
+{-# LANGUAGE CPP, BlockArguments #-}
 
 module ICU.CharSpec
     ( spec

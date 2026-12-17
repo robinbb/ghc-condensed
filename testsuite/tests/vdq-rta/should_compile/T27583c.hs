@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, RequiredTypeArguments, PatternSynonyms #-}
+{-# LANGUAGE RequiredTypeArguments, PatternSynonyms #-}
 module T27583c where
 
 import Data.Int (Int)

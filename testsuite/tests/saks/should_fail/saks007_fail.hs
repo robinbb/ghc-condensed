@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 -- See also: saks007.hs
 module SAKS_007_fail where

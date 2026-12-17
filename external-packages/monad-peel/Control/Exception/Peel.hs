@@ -1,4 +1,3 @@
-{-# LANGUAGE ExistentialQuantification #-}
 
 {- |
 Module      :  Control.Exception.Peel

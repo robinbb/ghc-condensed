@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 {-# OPTIONS_GHC -funbox-strict-fields #-}
 
 -- Tests record selectors with unboxed fields for GADTs

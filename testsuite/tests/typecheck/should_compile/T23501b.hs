@@ -1,5 +1,5 @@
 
-{-# LANGUAGE GADTs, TypeApplications,
+{-# LANGUAGE TypeApplications,
              TypeAbstractions #-}
 
 -- Derived from T18986a by replacing tyvar binders with wildcards

@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, StandaloneDeriving #-}
+{-# LANGUAGE StandaloneDeriving #-}
 
 module T4528 where
 

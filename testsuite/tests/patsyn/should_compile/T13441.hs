@@ -1,5 +1,5 @@
 {-# LANGUAGE PatternSynonyms,
-             GADTs, TypeOperators, TypeFamilyDependencies #-}
+             TypeOperators, TypeFamilyDependencies #-}
 
 module T13441 where
 

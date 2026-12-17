@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 import Data.Maybe (Maybe)
 import Data.Bool (Bool(False, True))

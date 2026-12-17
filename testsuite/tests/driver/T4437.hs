@@ -116,5 +116,8 @@ expectedCabalOnlyExtensions = ["Generics",
                                "ImplicitPrelude",
                                "ImpredicativeTypes",
                                "MonoLocalBinds",
-                               "TypeFamilies"
+                               "TypeFamilies",
+                               "GADTs",
+                               "GADTSyntax",
+                               "ExistentialQuantification"
                               ]

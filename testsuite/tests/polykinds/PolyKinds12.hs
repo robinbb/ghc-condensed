@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module PolyKinds12 where
 

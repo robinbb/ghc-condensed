@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -fshow-hole-constraints #-}
-{-# LANGUAGE GADTs, TypeOperators #-}
+{-# LANGUAGE TypeOperators #-}
 module HoleConstraintsNested where
 import Data.Eq (Eq)
 import Data.Ord (Ord)

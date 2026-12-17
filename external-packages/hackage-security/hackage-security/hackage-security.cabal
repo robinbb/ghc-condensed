@@ -137,7 +137,6 @@ library
   default-language:    Haskell2010
   default-extensions:  DefaultSignatures
                        DeriveFunctor
-                       GADTs
                        GeneralizedNewtypeDeriving
                        NamedFieldPuns
                        PatternSynonyms
@@ -201,7 +200,6 @@ test-suite TestSuite
 
   hs-source-dirs:      tests
   default-language:    Haskell2010
-  default-extensions: GADTs
-                       RecordWildCards
+  default-extensions: RecordWildCards
 
   ghc-options:         -Wall

@@ -1,6 +1,6 @@
 -- More GADT goodness
 
-:set -XGADTs -XGeneralizedNewtypeDeriving
+:set -XGeneralizedNewtypeDeriving
 :l GADT
 :a Test
 :m +Main

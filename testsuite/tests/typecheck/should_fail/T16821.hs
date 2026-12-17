@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE UnliftedNewtypes #-}
 module T16821 where
 

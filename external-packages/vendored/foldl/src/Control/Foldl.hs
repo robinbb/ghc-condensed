@@ -39,7 +39,6 @@
 -}
 
 {-# LANGUAGE BangPatterns              #-}
-{-# LANGUAGE ExistentialQuantification #-}
 {-# LANGUAGE Trustworthy               #-}
 
 module Control.Foldl (

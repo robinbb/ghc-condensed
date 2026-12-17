@@ -1,5 +1,4 @@
-{-# LANGUAGE ExistentialQuantification,
-             GADTs, TypeOperators #-}
+{-# LANGUAGE TypeOperators #-}
 module T10432 where
 
 import Prelude (undefined)

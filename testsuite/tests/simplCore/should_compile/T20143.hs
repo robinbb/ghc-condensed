@@ -1,4 +1,4 @@
-{-# LANGUAGE ViewPatterns, GADTs #-}
+{-# LANGUAGE ViewPatterns #-}
 
 module T30243( getUL ) where
 

@@ -1,16 +1,16 @@
-T26686.hs:31:13: error: [GHC-17335]
+T26686.hs:30:13: error: [GHC-17335]
     Selecting the record field ‘ta’ may fail for the following constructors:
       TB
 
-T26686.hs:33:13: error: [GHC-17335]
+T26686.hs:32:13: error: [GHC-17335]
     Selecting the record field ‘ta’ may fail for the following constructors:
       TB
 
-T26686.hs:35:13: error: [GHC-17335]
+T26686.hs:34:13: error: [GHC-17335]
     Selecting the record field ‘ta’ may fail for the following constructors:
       TB
 
-T26686.hs:37:13: error: [GHC-17335]
+T26686.hs:36:13: error: [GHC-17335]
     Selecting the record field ‘ta’ may fail for the following constructors:
       TB
 

@@ -1,6 +1,5 @@
 -- Test handling of extra fields in the representation due to existentials.
 
-:set -XGADTs
 :l GADT
 
 let e = Exist (1 :: Int)

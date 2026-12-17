@@ -1,6 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE GADTs,
-             ConstraintKinds, QuantifiedConstraints, TypeOperators,
+{-# LANGUAGE ConstraintKinds, QuantifiedConstraints, TypeOperators,
              UndecidableInstances #-}
 
 module T15359a where

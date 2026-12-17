@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, EmptyDataDecls #-}
+{-# LANGUAGE EmptyDataDecls #-}
 
 -- This wrongly fails with
 -- 

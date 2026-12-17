@@ -1306,8 +1306,6 @@ defer the error, and ``considerAccessible`` does not silence it.
 
 Take, for example, the following program ::
 
-    {-# LANGUAGE GADTs #-}
-
     data Foo a where
      Foo1 :: Foo Char
      Foo2 :: Foo Int

@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, ConstraintKinds #-}
+{-# LANGUAGE ConstraintKinds #-}
 
 module T12593 where
 

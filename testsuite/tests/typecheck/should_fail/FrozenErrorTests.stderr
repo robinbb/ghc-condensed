@@ -1,4 +1,4 @@
-FrozenErrorTests.hs:21:12: error: [GHC-40564]
+FrozenErrorTests.hs:20:12: error: [GHC-40564]
     • Inaccessible code in
         a pattern with constructor: MkT3 :: forall a. (a ~ Bool) => T a,
         in a case alternative
@@ -7,30 +7,30 @@ FrozenErrorTests.hs:21:12: error: [GHC-40564]
       In a case alternative: MkT3 -> ()
       In the expression: case x of MkT3 -> ()
 
-FrozenErrorTests.hs:35:9: error: [GHC-25897]
+FrozenErrorTests.hs:34:9: error: [GHC-25897]
     • Couldn't match type ‘a’ with ‘[a]’ arising from a use of ‘goo1’
       ‘a’ is a rigid type variable bound by
         the inferred type of test1 :: a
-        at FrozenErrorTests.hs:35:1-28
+        at FrozenErrorTests.hs:34:1-28
     • In the expression: goo1 False undefined
       In an equation for ‘test1’: test1 = goo1 False undefined
     • Relevant bindings include
-        test1 :: a (bound at FrozenErrorTests.hs:35:1)
+        test1 :: a (bound at FrozenErrorTests.hs:34:1)
 
-FrozenErrorTests.hs:38:15: error: [GHC-18872]
+FrozenErrorTests.hs:37:15: error: [GHC-18872]
     • Couldn't match type ‘Int’ with ‘[Int]’
         arising from a use of ‘goo1’
     • In the first argument of ‘goo2’, namely ‘(goo1 False undefined)’
       In the expression: goo2 (goo1 False undefined)
       In an equation for ‘test2’: test2 = goo2 (goo1 False undefined)
 
-FrozenErrorTests.hs:39:9: error: [GHC-18872]
+FrozenErrorTests.hs:38:9: error: [GHC-18872]
     • Couldn't match type ‘Int’ with ‘[Int]’
         arising from a use of ‘goo1’
     • In the expression: goo1 False (goo2 undefined)
       In an equation for ‘test3’: test3 = goo1 False (goo2 undefined)
 
-FrozenErrorTests.hs:54:15: error: [GHC-18872]
+FrozenErrorTests.hs:53:15: error: [GHC-18872]
     • Couldn't match type: T2 c c
                      with: M (T2 (T2 c c) c)
         arising from a use of ‘goo3’
@@ -38,14 +38,14 @@ FrozenErrorTests.hs:54:15: error: [GHC-18872]
       In the expression: goo4 (goo3 False undefined)
       In an equation for ‘test4’: test4 = goo4 (goo3 False undefined)
     • Relevant bindings include
-        test4 :: T2 (T2 c c) c (bound at FrozenErrorTests.hs:54:1)
+        test4 :: T2 (T2 c c) c (bound at FrozenErrorTests.hs:53:1)
 
-FrozenErrorTests.hs:55:9: error: [GHC-18872]
+FrozenErrorTests.hs:54:9: error: [GHC-18872]
     • Couldn't match type: T2 c c
                      with: M (T2 (T2 c c) c)
         arising from a use of ‘goo3’
     • In the expression: goo3 False (goo4 undefined)
       In an equation for ‘test5’: test5 = goo3 False (goo4 undefined)
     • Relevant bindings include
-        test5 :: T2 (T2 c c) c (bound at FrozenErrorTests.hs:55:1)
+        test5 :: T2 (T2 c c) c (bound at FrozenErrorTests.hs:54:1)
 

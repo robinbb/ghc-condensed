@@ -1,5 +1,4 @@
-{-# language GADTs,
-  ConstraintKinds, UndecidableInstances,
+{-# language ConstraintKinds, UndecidableInstances,
   FunctionalDependencies, UndecidableSuperClasses #-}
 
 module T11480a where

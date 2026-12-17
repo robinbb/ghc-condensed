@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs, ExistentialQuantification #-}
 
 module T16221 where
 

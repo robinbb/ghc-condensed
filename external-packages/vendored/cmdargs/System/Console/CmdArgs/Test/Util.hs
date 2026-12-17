@@ -1,4 +1,3 @@
-{-# LANGUAGE ExistentialQuantification #-}
 
 module System.Console.CmdArgs.Test.Util where
 

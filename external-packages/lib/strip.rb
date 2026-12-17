@@ -24,9 +24,10 @@ module Strip
     AlternativeLayoutRule AlternativeLayoutRuleTransitional ApplicativeDo
     Arrows AutoDeriveTypeable BinaryLiterals ConstrainedClassMethods CUSKs
     DataKinds DatatypeContexts DeepSubsumption DeriveDataTypeable
-    DisambiguateRecordFields DoRec DuplicateRecordFields ExplicitForAll
-    ExplicitLevelImports ExplicitNamespaces FlexibleContexts
-    FlexibleInstances HexFloatLiterals ImplicitPrelude
+    DisambiguateRecordFields DoRec DuplicateRecordFields
+    ExistentialQuantification ExplicitForAll ExplicitLevelImports
+    ExplicitNamespaces FlexibleContexts FlexibleInstances GADTs GADTSyntax
+    HexFloatLiterals ImplicitPrelude
     ImplicitStagePersistence ImpredicativeTypes IncoherentInstances
     InstanceSigs KindSignatures
     LambdaCase ListTuplePuns MonoLocalBinds MonomorphismRestriction

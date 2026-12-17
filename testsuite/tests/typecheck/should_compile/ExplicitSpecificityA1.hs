@@ -1,8 +1,5 @@
-{-# LANGUAGE GADTs
-           , TypeApplications
+{-# LANGUAGE TypeApplications
            , PatternSynonyms
-           , ExistentialQuantification
-           , ExistentialQuantification
 #-}
 
 module ExplicitSpecificityA1 where

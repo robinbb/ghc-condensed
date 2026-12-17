@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, PatternSynonyms #-}
+{-# LANGUAGE PatternSynonyms #-}
 module ShouldCompile where
 
 import Data.Maybe (Maybe(Just))

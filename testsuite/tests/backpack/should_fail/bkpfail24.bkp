@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 unit p where
     signature H1 where
         data T

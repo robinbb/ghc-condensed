@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, RequiredTypeArguments, PatternSynonyms, TypeAbstractions #-}
+{-# LANGUAGE RequiredTypeArguments, PatternSynonyms, TypeAbstractions #-}
 module T27583g where
 
 data T a b c where

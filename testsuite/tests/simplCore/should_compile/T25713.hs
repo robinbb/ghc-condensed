@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs               #-}
 {-# LANGUAGE StandaloneDeriving  #-}
 {-# LANGUAGE TypeOperators       #-}
 {-# LANGUAGE TypeApplications    #-}

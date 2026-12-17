@@ -1,4 +1,4 @@
-{-# LANGUAGE RoleAnnotations, StandaloneDeriving, UndecidableInstances, GADTs #-}
+{-# LANGUAGE RoleAnnotations, StandaloneDeriving, UndecidableInstances #-}
 
 import Control.Monad ((>>))
 import Prelude (fromInteger)

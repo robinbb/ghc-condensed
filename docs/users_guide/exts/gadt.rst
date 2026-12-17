@@ -3,15 +3,6 @@
 Generalised Algebraic Data Types (GADTs)
 ----------------------------------------
 
-.. extension:: GADTs
-    :shortdesc: Allow definition of generalised algebraic data types.
-
-    :implies: :extension:`GADTSyntax`
-    :since: 6.8.1
-    :status: Included in :extension:`GHC2024`
-
-    Allow use of Generalised Algebraic Data Types (GADTs).
-
 Generalised Algebraic Data Types generalise ordinary algebraic data
 types by allowing constructors to have richer return types. Here is an
 example: ::
@@ -68,8 +59,8 @@ has a number of examples. Note that papers may use different notation to
 that implemented in GHC.
 
 The rest of this section outlines the extensions to GHC that support
-GADTs. The extension is enabled with :extension:`GADTs`. The :extension:`GADTs` extension
-also sets :extension:`GADTSyntax`.
+GADTs. They are always available: the ``GADTs`` extension that enabled
+them is gone from this compiler.
 
 -  A GADT can only be declared using GADT-style syntax
    (:ref:`gadt-style`); the old Haskell 98 syntax for data declarations
@@ -93,9 +84,8 @@ also sets :extension:`GADTSyntax`.
          -- essentially the same as:
          -- MkG :: Int -> Int -> G Int
 
-   Note that, even though :extension:`GADTs` technically does not imply
-   :extension:`ExistentialQuantification`, enabling :extension:`GADTs`
-   does also enable the syntax for existential quantification: ::
+   The Haskell 98 syntax for existential quantification declares such a
+   constructor too: ::
 
         data SomeShow = forall a. Show a => SomeShow a
 

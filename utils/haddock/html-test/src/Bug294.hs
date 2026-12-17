@@ -1,5 +1,4 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE GADTs #-}
 -- This tests that we are able to extract record selectors for
 -- associated types when the type itself is not exported. Making this
 -- bug exhibit is very simple: simply mention a record field defined

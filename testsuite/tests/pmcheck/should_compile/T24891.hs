@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, OverloadedRecordDot #-}
+{-# LANGUAGE OverloadedRecordDot #-}
 
 module T24891 where
 

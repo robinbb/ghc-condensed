@@ -1,6 +1,5 @@
 {-#OPTIONS_GHC -Wpartial-fields #-}
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE GADTs #-}
 
 
 module T7196 where

@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedStrings, ExistentialQuantification #-}
+{-# LANGUAGE OverloadedStrings #-}
 -- | A futures implementation that integrates with shelly
 --
 -- > jobs 5 (\job -> background job (sleep 2) >> background job (sleep 1))

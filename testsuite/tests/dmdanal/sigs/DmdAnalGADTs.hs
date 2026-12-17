@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module DmdAnalGADTs where
 
 import Prelude (fromInteger)

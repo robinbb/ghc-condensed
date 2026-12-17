@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module T15743e where
 

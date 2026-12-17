@@ -1,4 +1,3 @@
-{-# LANGUAGE ExistentialQuantification #-}
 
 {- |
 Module      : Time.Time

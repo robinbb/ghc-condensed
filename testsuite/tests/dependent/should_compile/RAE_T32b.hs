@@ -1,4 +1,4 @@
-{-# LANGUAGE TemplateHaskell, GADTs,
+{-# LANGUAGE TemplateHaskell,
              TypeOperators #-}
 
 module RAE_T32b where

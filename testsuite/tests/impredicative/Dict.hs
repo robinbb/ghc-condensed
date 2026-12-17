@@ -1,7 +1,6 @@
 -- This used to produce Core Lint errors
 
 {-# Language ConstraintKinds       #-}
-{-# Language GADTs                 #-}
 {-# Language QuantifiedConstraints #-}
 {-# Language TypeOperators         #-}
 {-# Language UndecidableInstances  #-}

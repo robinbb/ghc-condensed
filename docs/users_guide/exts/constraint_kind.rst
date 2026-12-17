@@ -40,8 +40,7 @@ The following things have kind ``Constraint``:
    ``type Foo (f :: Type -> Constraint) = forall b. f b => b -> b``
    is allowed.
 
-Note, however, that type families and the :extension:`GADTs` extension
-also allow the manipulation of things with kind ``Constraint``, without necessarily
+Note, however, that type families and GADTs also allow the manipulation of things with kind ``Constraint``, without necessarily
 requiring the :extension:`ConstraintKinds` extension: ::
 
     -- With -XNoConstraintKinds
@@ -50,7 +49,7 @@ requiring the :extension:`ConstraintKinds` extension: ::
       T Int    = Num
       T Double = Floating
 
-    -- With -XGADTs -XNoConstraintKinds
+    -- With -XNoConstraintKinds
     type Dict :: Constraint -> Type
     data Dict c where
       MkDict :: c => Dict c

@@ -7,7 +7,6 @@
 --
 -- Symmetric cipher basic types
 --
-{-# LANGUAGE ExistentialQuantification #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module Crypto.Cipher.Types.Base
     ( KeySizeSpecifier(..)

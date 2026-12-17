@@ -1,5 +1,4 @@
-{-# Language DerivingStrategies, TypeApplications,
-    GADTs #-}
+{-# Language DerivingStrategies, TypeApplications #-}
 
 module T14154 where
 

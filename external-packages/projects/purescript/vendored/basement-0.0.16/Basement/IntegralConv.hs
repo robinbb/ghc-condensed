@@ -2,7 +2,6 @@
 {-# LANGUAGE MagicHash             #-}
 {-# LANGUAGE DefaultSignatures     #-}
 {-# LANGUAGE UnboxedTuples         #-}
-{-# LANGUAGE GADTs                 #-}
 {-# LANGUAGE TypeOperators         #-}
 module Basement.IntegralConv
     ( IntegralDownsize(..)

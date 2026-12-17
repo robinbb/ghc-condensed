@@ -34,7 +34,6 @@ extra-doc-files:  ChangeLog.md
 Library
         Default-Language:       Haskell2010
         Other-Extensions:       CPP
-                                ExistentialQuantification
                                 TypeOperators
 
 

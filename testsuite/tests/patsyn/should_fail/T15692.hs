@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# OPTIONS_GHC -fdefer-type-errors #-}
 module T15692 where

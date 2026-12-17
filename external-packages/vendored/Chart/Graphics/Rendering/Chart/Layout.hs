@@ -20,7 +20,6 @@
 --
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE ExistentialQuantification #-}
 
 module Graphics.Rendering.Chart.Layout
   ( -- * Types

@@ -1,20 +1,20 @@
-T18249.hs:15:8: error: [GHC-53633]
+T18249.hs:14:8: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘f’: f !_ | False = ...
 
-T18249.hs:26:4: warning: [GHC-38520] [-Wredundant-bang-patterns]
+T18249.hs:25:4: warning: [GHC-38520] [-Wredundant-bang-patterns]
     Pattern match has redundant bang
     In an equation for ‘g’: g _ = ...
 
-T18249.hs:30:16: error: [GHC-53633]
+T18249.hs:29:16: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘h’: h (# _, _ #) | False = ...
 
-T18249.hs:34:13: error: [GHC-94210]
+T18249.hs:33:13: error: [GHC-94210]
     Pattern match has inaccessible right hand side
     In an equation for ‘i’: i !_ | False = ...
 
-T18249.hs:35:13: error: [GHC-53633]
+T18249.hs:34:13: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘i’: i (I# !_) | False = ...
 

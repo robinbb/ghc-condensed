@@ -1,4 +1,4 @@
-{-# LANGUAGE PatternSynonyms, GADTs #-}
+{-# LANGUAGE PatternSynonyms #-}
 import Data.Eq (Eq)
 import Data.Int (Int)
 import Prelude (Num)

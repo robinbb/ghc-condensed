@@ -2,7 +2,7 @@
 
 --
 {-# LANGUAGE ExtendedDefaultRules #-}
-{-# LANGUAGE OverloadedStrings, ExistentialQuantification #-}
+{-# LANGUAGE OverloadedStrings #-}
 module HtmlBenchmarks where
 
 import Data.String (fromString)

@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP                     #-}
 {-# LANGUAGE DefaultSignatures       #-}
 {-# LANGUAGE DerivingStrategies      #-}
-{-# LANGUAGE GADTs                   #-}
 {-# LANGUAGE TypeOperators           #-}
 {-# LANGUAGE UndecidableInstances    #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}

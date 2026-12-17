@@ -1,4 +1,4 @@
-T14066a.hs:18:3: error: [GHC-28129]
+T14066a.hs:17:3: error: [GHC-28129]
     Type family instance equation is overlapped:
-      Bar _ _ = Bool -- Defined at T14066a.hs:18:3
+      Bar _ _ = Bool -- Defined at T14066a.hs:17:3
 

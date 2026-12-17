@@ -1,7 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE GADTs #-}
 
 module ConstructorPatternExport (
     data FooCons

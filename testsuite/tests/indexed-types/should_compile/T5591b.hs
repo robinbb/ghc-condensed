@@ -1,5 +1,4 @@
-{-# LANGUAGE FunctionalDependencies, 
-    GADTs #-}
+{-# LANGUAGE FunctionalDependencies #-}
 module T5591b where
 
 import Control.Monad (Monad)

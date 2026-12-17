@@ -1,5 +1,4 @@
-{-# LANGUAGE ExistentialQuantification
-           , Safe
+{-# LANGUAGE Safe
   #-}
 {-# OPTIONS_HADDOCK not-home #-}
 

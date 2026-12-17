@@ -1,5 +1,4 @@
-{-# LANGUAGE GADTs,
-             FunctionalDependencies #-}
+{-# LANGUAGE FunctionalDependencies #-}
 
 -- Program from Josef Svenningsson
 

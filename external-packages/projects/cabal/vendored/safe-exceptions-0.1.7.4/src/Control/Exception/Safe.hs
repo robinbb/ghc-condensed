@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ExistentialQuantification #-}
 {-# LANGUAGE ImplicitParams #-}
 -- | Please see the README.md file in the safe-exceptions repo for
 -- information on how to use this module. Relevant links:

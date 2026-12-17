@@ -1,7 +1,6 @@
 {-# LANGUAGE
     QuantifiedConstraints
   , TypeOperators
-  , GADTs
   , ConstraintKinds
   , UndecidableInstances
 #-}

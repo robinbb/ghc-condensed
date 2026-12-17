@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module T5217 where
 import Data.Char (Char)

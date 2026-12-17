@@ -76,7 +76,6 @@ common common-settings
     default-extensions: ConstraintKinds
                         DeriveFunctor
                         DeriveGeneric
-                        GADTs
                         GeneralizedNewtypeDeriving
                         TupleSections
                         TypeApplications

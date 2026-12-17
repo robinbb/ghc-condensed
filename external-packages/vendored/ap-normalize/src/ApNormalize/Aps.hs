@@ -1,5 +1,3 @@
-{-# LANGUAGE
-  GADTs #-}
 
 -- |
 -- The definition of 'Aps'.

@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module T20278 where
 
 import Prelude (fromInteger)

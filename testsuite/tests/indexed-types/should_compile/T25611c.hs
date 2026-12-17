@@ -1,7 +1,6 @@
 {-# LANGUAGE UnliftedNewtypes #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
-{-# LANGUAGE GADTs #-}
 
 module T25611c where
 

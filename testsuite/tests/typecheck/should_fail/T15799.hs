@@ -1,7 +1,6 @@
 {-# Language CPP               #-}
 {-# Language PatternSynonyms   #-}
 {-# Language TypeOperators     #-}
-{-# Language GADTs             #-}
 {-# Language TypeApplications  #-}
 
 module T15799 where

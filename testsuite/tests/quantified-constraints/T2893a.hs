@@ -1,6 +1,4 @@
-{-# LANGUAGE
-    GADTs
-  , QuantifiedConstraints #-}
+{-# LANGUAGE QuantifiedConstraints #-}
 
 module T2893a where
 

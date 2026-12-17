@@ -1,4 +1,3 @@
-{-# Language GADTs #-}
 module Fam where
 
 import Data.Eq (Eq)

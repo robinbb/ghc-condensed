@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, NamedWildCards #-}
+{-# LANGUAGE NamedWildCards #-}
 module NamedWildcardInDataFamilyInstanceLHS where
 
 data MyKind = A | B

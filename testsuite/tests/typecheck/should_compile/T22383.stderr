@@ -1,8 +1,8 @@
-T22383.hs:18:22: error: [GHC-54180]
+T22383.hs:17:22: error: [GHC-54180]
     Unused quantified type variable ‘(f :: Type -> Type)’
     In the definition of data constructor ‘FromType’
 
-T22383.hs:62:23: error: [GHC-54180]
+T22383.hs:61:23: error: [GHC-54180]
     Unused quantified type variable ‘(b :: Type)’
     In the definition of data constructor ‘FromType2’
 

@@ -1,5 +1,4 @@
-{-# LANGUAGE GADTs
-           , EmptyCase #-}
+{-# LANGUAGE EmptyCase #-}
 
 -- Newtypes, kind polymorphism, promoted data types, GADTs, DataFamilies
 module EmptyCase010 where

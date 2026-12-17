@@ -6,7 +6,6 @@
 {-# LANGUAGE AllowAmbiguousTypes             #-}
 {-# LANGUAGE CPP                             #-}
 {-# LANGUAGE DeriveGeneric                   #-}
-{-# LANGUAGE ExistentialQuantification       #-}
 {-# LANGUAGE TypeApplications                #-}
 {-# LANGUAGE TemplateHaskell                 #-}
 {-# LANGUAGE OverloadedLabels                #-}

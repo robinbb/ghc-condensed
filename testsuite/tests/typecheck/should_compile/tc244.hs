@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 -- Tests record update in the presence of
 -- existentials, GADTs, type families

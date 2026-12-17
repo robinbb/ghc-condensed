@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 {-# OPTIONS_GHC -Wall #-}
 module Hooks.PhasePlugin (plugin) where
 

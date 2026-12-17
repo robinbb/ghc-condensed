@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module Foo where
 
 import Data.Kind (Type)

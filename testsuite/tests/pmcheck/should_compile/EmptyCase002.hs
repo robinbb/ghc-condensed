@@ -1,5 +1,4 @@
 {-# LANGUAGE EmptyCase          #-}
-{-# LANGUAGE GADTs            #-}
 
 -- Check some newtypes, in combination with GADTs and TypeFamilies
 module EmptyCase002 where

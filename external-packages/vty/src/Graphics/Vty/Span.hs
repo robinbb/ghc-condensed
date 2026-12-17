@@ -1,5 +1,4 @@
 -- Copyright Corey O'Connor
-{-# LANGUAGE GADTs #-}
 -- | A picture is translated into a sequences of state changes and
 -- character spans. The attribute is applied to all following spans,
 -- including spans of the next row. The nth element of the sequence

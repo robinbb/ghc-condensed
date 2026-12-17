@@ -1,5 +1,4 @@
-{-# language GADTs,
-             TypeOperators, ConstraintKinds #-}
+{-# language TypeOperators, ConstraintKinds #-}
 
 module T12369 where
 

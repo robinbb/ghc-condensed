@@ -11,36 +11,71 @@
      (EpTok
       (EpaSpan { <no location info> }))
      (EpTok
-      (EpaSpan { T17544_kw.hs:6:1-6 }))
+      (EpaSpan { T17544_kw.hs:5:1-6 }))
      (EpTok
-      (EpaSpan { T17544_kw.hs:11:12-16 }))
+      (EpaSpan { T17544_kw.hs:10:12-16 }))
      ((,,)
-      (EpTok (EpaSpan { T17544_kw.hs:8:13 }))
-      (EpTok (EpaSpan { T17544_kw.hs:11:10 }))
+      (EpTok (EpaSpan { T17544_kw.hs:7:13 }))
+      (EpTok (EpaSpan { T17544_kw.hs:10:10 }))
       [])
      []
      []
      (Just
       ((,)
-       { T17544_kw.hs:23:1 }
-       { T17544_kw.hs:22:18 })))
+       { T17544_kw.hs:22:1 }
+       { T17544_kw.hs:21:18 })))
     (EpaCommentsBalanced
      []
      []))
    (EpVirtualBraces
-    (EpaSpan { T17544_kw.hs:13:1 }))
+    (EpaSpan { T17544_kw.hs:12:1 }))
    (Nothing)
    (Nothing))
   (Just
    (L
     (EpAnn
-     (EpaSpan { T17544_kw.hs:8:3-11 })
+     (EpaSpan { T17544_kw.hs:7:3-11 })
      []
      (EpaComments
       []))
     {HsModuleName: T17544_kw}))
   (Just
    [(L
+     (EpAnn
+      (EpaSpan { T17544_kw.hs:8:3-9 })
+      [(AddCommaAnn
+        (EpTok
+         (EpaSpan { T17544_kw.hs:8:10 })))]
+      (EpaComments
+       []))
+     (IEThingAll
+      (IEThingAllExt
+       (Nothing)
+       (EpTok (EpaSpan { T17544_kw.hs:8:6 }))
+       (EpTok
+        (EpaSpan { T17544_kw.hs:8:7-8 }))
+       (EpTok (EpaSpan { T17544_kw.hs:8:9 })))
+      (NoNamespaceSpecifier
+       (NoExtField))
+      (L
+       (EpAnn
+        (EpaSpan { T17544_kw.hs:8:3-5 })
+        []
+        (EpaComments
+         []))
+       (IEName
+        (NoExtField)
+        (L
+         (EpAnn
+          (EpaSpan { T17544_kw.hs:8:3-5 })
+          (NameAnnTrailing
+           [])
+          (EpaComments
+           []))
+         (Unqual
+          {OccName: Foo}))))
+      (Nothing)))
+   ,(L
      (EpAnn
       (EpaSpan { T17544_kw.hs:9:3-9 })
       [(AddCommaAnn
@@ -73,14 +108,12 @@
           (EpaComments
            []))
          (Unqual
-          {OccName: Foo}))))
+          {OccName: Bar}))))
       (Nothing)))
    ,(L
      (EpAnn
       (EpaSpan { T17544_kw.hs:10:3-9 })
-      [(AddCommaAnn
-        (EpTok
-         (EpaSpan { T17544_kw.hs:10:10 })))]
+      []
       (EpaComments
        []))
      (IEThingAll
@@ -108,45 +141,12 @@
           (EpaComments
            []))
          (Unqual
-          {OccName: Bar}))))
-      (Nothing)))
-   ,(L
-     (EpAnn
-      (EpaSpan { T17544_kw.hs:11:3-9 })
-      []
-      (EpaComments
-       []))
-     (IEThingAll
-      (IEThingAllExt
-       (Nothing)
-       (EpTok (EpaSpan { T17544_kw.hs:11:6 }))
-       (EpTok
-        (EpaSpan { T17544_kw.hs:11:7-8 }))
-       (EpTok (EpaSpan { T17544_kw.hs:11:9 })))
-      (NoNamespaceSpecifier
-       (NoExtField))
-      (L
-       (EpAnn
-        (EpaSpan { T17544_kw.hs:11:3-5 })
-        []
-        (EpaComments
-         []))
-       (IEName
-        (NoExtField)
-        (L
-         (EpAnn
-          (EpaSpan { T17544_kw.hs:11:3-5 })
-          (NameAnnTrailing
-           [])
-          (EpaComments
-           []))
-         (Unqual
           {OccName: Cls}))))
       (Nothing)))])
   []
   [(L
     (EpAnn
-     (EpaSpan { T17544_kw.hs:(13,1)-(14,20) })
+     (EpaSpan { T17544_kw.hs:(12,1)-(13,20) })
      []
      (EpaComments
       []))
@@ -157,7 +157,7 @@
       []
       (L
        (EpAnn
-        (EpaSpan { T17544_kw.hs:13:6-8 })
+        (EpaSpan { T17544_kw.hs:12:6-8 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -177,13 +177,13 @@
         (EpTok
          (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T17544_kw.hs:13:1-4 }))
+         (EpaSpan { T17544_kw.hs:12:1-4 }))
         (EpTok (EpaSpan { <no location info> }))
         (EpUniTok
          (EpaSpan { <no location info> })
          (NormalSyntax))
         (EpTok
-         (EpaSpan { T17544_kw.hs:14:3-7 }))
+         (EpaSpan { T17544_kw.hs:13:3-7 }))
         (EpTok (EpaSpan { <no location info> }))
         (EpTok (EpaSpan { <no location info> }))
         (EpTok
@@ -194,7 +194,7 @@
         (False)
         [(L
           (EpAnn
-           (EpaSpan { T17544_kw.hs:14:9-20 })
+           (EpaSpan { T17544_kw.hs:13:9-20 })
            []
            (EpaComments
             []))
@@ -203,13 +203,13 @@
             []
             []
             (EpUniTok
-             (EpaSpan { T17544_kw.hs:14:15-16 })
+             (EpaSpan { T17544_kw.hs:13:15-16 })
              (NormalSyntax)))
            []
            (:|
             (L
              (EpAnn
-              (EpaSpan { T17544_kw.hs:14:9-13 })
+              (EpaSpan { T17544_kw.hs:13:9-13 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -219,7 +219,7 @@
             [])
            (L
             (EpAnn
-             (EpaSpan { T17544_kw.hs:14:18-20 })
+             (EpaSpan { T17544_kw.hs:13:18-20 })
              []
              (EpaComments
               []))
@@ -232,7 +232,7 @@
             [])
            (L
             (EpAnn
-             (EpaSpan { T17544_kw.hs:14:18-20 })
+             (EpaSpan { T17544_kw.hs:13:18-20 })
              []
              (EpaComments
               []))
@@ -242,7 +242,7 @@
              (NotPromoted)
              (L
               (EpAnn
-               (EpaSpan { T17544_kw.hs:14:18-20 })
+               (EpaSpan { T17544_kw.hs:13:18-20 })
                (NameAnnTrailing
                 [])
                (EpaComments
@@ -253,7 +253,7 @@
        []))))
   ,(L
     (EpAnn
-     (EpaSpan { T17544_kw.hs:(16,1)-(17,26) })
+     (EpaSpan { T17544_kw.hs:(15,1)-(16,26) })
      []
      (EpaComments
       []))
@@ -264,7 +264,7 @@
       []
       (L
        (EpAnn
-        (EpaSpan { T17544_kw.hs:16:9-11 })
+        (EpaSpan { T17544_kw.hs:15:9-11 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -282,7 +282,7 @@
         (EpTok
          (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T17544_kw.hs:16:1-7 }))
+         (EpaSpan { T17544_kw.hs:15:1-7 }))
         (EpTok
          (EpaSpan { <no location info> }))
         (EpTok (EpaSpan { <no location info> }))
@@ -290,7 +290,7 @@
          (EpaSpan { <no location info> })
          (NormalSyntax))
         (EpTok
-         (EpaSpan { T17544_kw.hs:17:3-7 }))
+         (EpaSpan { T17544_kw.hs:16:3-7 }))
         (EpTok (EpaSpan { <no location info> }))
         (EpTok (EpaSpan { <no location info> }))
         (EpTok
@@ -300,7 +300,7 @@
        (NewTypeCon
         (L
          (EpAnn
-          (EpaSpan { T17544_kw.hs:17:9-26 })
+          (EpaSpan { T17544_kw.hs:16:9-26 })
           []
           (EpaComments
            []))
@@ -309,13 +309,13 @@
            []
            []
            (EpUniTok
-            (EpaSpan { T17544_kw.hs:17:15-16 })
+            (EpaSpan { T17544_kw.hs:16:15-16 })
             (NormalSyntax)))
           []
           (:|
            (L
             (EpAnn
-             (EpaSpan { T17544_kw.hs:17:9-13 })
+             (EpaSpan { T17544_kw.hs:16:9-13 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -325,7 +325,7 @@
            [])
           (L
            (EpAnn
-            (EpaSpan { T17544_kw.hs:17:18-26 })
+            (EpaSpan { T17544_kw.hs:16:18-26 })
             []
             (EpaComments
              []))
@@ -351,24 +351,24 @@
               (HsStandardArr
                (EpArrow
                 (EpUniTok
-                 (EpaSpan { T17544_kw.hs:17:21-22 })
+                 (EpaSpan { T17544_kw.hs:16:21-22 })
                  (NormalSyntax)))))
              (L
               (EpAnn
-               (EpaSpan { T17544_kw.hs:17:18-19 })
+               (EpaSpan { T17544_kw.hs:16:18-19 })
                []
                (EpaComments
                 []))
               (HsTupleTy
                (AnnParens
-                (EpTok (EpaSpan { T17544_kw.hs:17:18 }))
-                (EpTok (EpaSpan { T17544_kw.hs:17:19 })))
+                (EpTok (EpaSpan { T17544_kw.hs:16:18 }))
+                (EpTok (EpaSpan { T17544_kw.hs:16:19 })))
                (HsBoxedOrConstraintTuple)
                []))
              (Nothing))])
           (L
            (EpAnn
-            (EpaSpan { T17544_kw.hs:17:24-26 })
+            (EpaSpan { T17544_kw.hs:16:24-26 })
             []
             (EpaComments
              []))
@@ -378,7 +378,7 @@
             (NotPromoted)
             (L
              (EpAnn
-              (EpaSpan { T17544_kw.hs:17:24-26 })
+              (EpaSpan { T17544_kw.hs:16:24-26 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -389,7 +389,7 @@
        []))))
   ,(L
     (EpAnn
-     (EpaSpan { T17544_kw.hs:(19,1)-(22,18) })
+     (EpaSpan { T17544_kw.hs:(18,1)-(21,18) })
      []
      (EpaComments
       []))
@@ -399,23 +399,23 @@
       ((,)
        (AnnClassDecl
         (EpTok
-         (EpaSpan { T17544_kw.hs:19:1-5 }))
+         (EpaSpan { T17544_kw.hs:18:1-5 }))
         []
         []
         (EpTok
          (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T17544_kw.hs:21:3-7 }))
+         (EpaSpan { T17544_kw.hs:20:3-7 }))
         (EpTok (EpaSpan { <no location info> }))
         (EpTok (EpaSpan { <no location info> }))
         [])
        (EpVirtualBraces
-        (EpaSpan { T17544_kw.hs:22:5 })))
+        (EpaSpan { T17544_kw.hs:21:5 })))
       []
       (Nothing)
       (L
        (EpAnn
-        (EpaSpan { T17544_kw.hs:19:7-9 })
+        (EpaSpan { T17544_kw.hs:18:7-9 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -426,7 +426,7 @@
        (NoExtField)
        [(L
          (EpAnn
-          (EpaSpan { T17544_kw.hs:19:11 })
+          (EpaSpan { T17544_kw.hs:18:11 })
           []
           (EpaComments
            []))
@@ -445,7 +445,7 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { T17544_kw.hs:19:11 })
+             (EpaSpan { T17544_kw.hs:18:11 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -458,7 +458,7 @@
       []
       [(L
         (EpAnn
-         (EpaSpan { T17544_kw.hs:22:5-18 })
+         (EpaSpan { T17544_kw.hs:21:5-18 })
          []
          (EpaComments
           []))
@@ -467,14 +467,14 @@
          (ClassOpSig
           (AnnSig
            (EpUniTok
-            (EpaSpan { T17544_kw.hs:22:15-16 })
+            (EpaSpan { T17544_kw.hs:21:15-16 })
             (NormalSyntax))
            (Nothing)
            (Nothing))
           (False)
           [(L
             (EpAnn
-             (EpaSpan { T17544_kw.hs:22:5-13 })
+             (EpaSpan { T17544_kw.hs:21:5-13 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -483,7 +483,7 @@
              {OccName: clsmethod}))]
           (L
            (EpAnn
-            (EpaSpan { T17544_kw.hs:22:18 })
+            (EpaSpan { T17544_kw.hs:21:18 })
             []
             (EpaComments
              []))
@@ -493,7 +493,7 @@
              (NoExtField))
             (L
              (EpAnn
-              (EpaSpan { T17544_kw.hs:22:18 })
+              (EpaSpan { T17544_kw.hs:21:18 })
               []
               (EpaComments
                []))
@@ -503,7 +503,7 @@
               (NotPromoted)
               (L
                (EpAnn
-                (EpaSpan { T17544_kw.hs:22:18 })
+                (EpaSpan { T17544_kw.hs:21:18 })
                 (NameAnnTrailing
                  [])
                 (EpaComments
@@ -512,15 +512,15 @@
                 {OccName: a})))))))))])))]))
 
 
-T17544_kw.hs:7:3: warning: [GHC-94458] [-Winvalid-haddock]
+T17544_kw.hs:6:3: warning: [GHC-94458] [-Winvalid-haddock]
     A Haddock comment cannot appear in this position and will be ignored.
 
-T17544_kw.hs:13:10: warning: [GHC-94458] [-Winvalid-haddock]
+T17544_kw.hs:12:10: warning: [GHC-94458] [-Winvalid-haddock]
     A Haddock comment cannot appear in this position and will be ignored.
 
-T17544_kw.hs:16:13: warning: [GHC-94458] [-Winvalid-haddock]
+T17544_kw.hs:15:13: warning: [GHC-94458] [-Winvalid-haddock]
     A Haddock comment cannot appear in this position and will be ignored.
 
-T17544_kw.hs:20:5: warning: [GHC-94458] [-Winvalid-haddock]
+T17544_kw.hs:19:5: warning: [GHC-94458] [-Winvalid-haddock]
     A Haddock comment cannot appear in this position and will be ignored.
 

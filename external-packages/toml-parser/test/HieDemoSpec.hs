@@ -1,4 +1,4 @@
-{-# Language GADTs, OverloadedStrings #-}
+{-# Language OverloadedStrings #-}
 {-|
 Module      : HieDemoSpec
 Description : Exercise various components of FromValue on a life-sized example

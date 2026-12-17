@@ -1,5 +1,4 @@
 {-# language MagicHash #-}
-{-# language GADTSyntax #-}
 {-# language UnliftedNewtypes #-}
 
 module UnliftedNewtypesMismatchedKind where

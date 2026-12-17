@@ -1,4 +1,4 @@
-{-# LANGUAGE BangPatterns, GADTs, ExistentialQuantification #-}
+{-# LANGUAGE BangPatterns #-}
 {-# OPTIONS_GHC -cpp #-}
 
 module Main where

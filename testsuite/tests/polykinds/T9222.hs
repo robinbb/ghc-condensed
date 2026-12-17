@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TypeOperators #-}
+{-# LANGUAGE TypeOperators #-}
 module T9222 where
 
 import Prelude (type (~))

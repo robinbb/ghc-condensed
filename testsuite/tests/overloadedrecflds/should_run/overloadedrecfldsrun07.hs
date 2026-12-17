@@ -1,5 +1,4 @@
-{-# LANGUAGE GADTs
-           , OverloadedLabels
+{-# LANGUAGE OverloadedLabels
            , TypeApplications
            , TypeOperators
            , UndecidableInstances

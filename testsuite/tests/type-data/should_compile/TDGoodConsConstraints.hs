@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeData #-}
-{-# LANGUAGE GADTs #-}
 module TDGoodConsConstraints where
 
 import Data.Int (Int)

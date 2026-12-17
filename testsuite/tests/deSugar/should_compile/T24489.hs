@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module A where
 
 import Data.Bool (Bool)

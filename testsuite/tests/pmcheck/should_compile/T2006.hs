@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module T2006 where
 

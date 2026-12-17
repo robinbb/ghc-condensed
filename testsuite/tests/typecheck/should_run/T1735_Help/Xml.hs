@@ -1,5 +1,4 @@
 {-# LANGUAGE TemplateHaskell,
-             GADTs,
              PatternGuards,
              UndecidableInstances, CPP #-}
 

@@ -3,7 +3,6 @@
 -- ------------------------------------------------------ --
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE TypeOperators #-}
 
 -- |

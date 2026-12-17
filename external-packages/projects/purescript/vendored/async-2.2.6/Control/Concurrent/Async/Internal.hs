@@ -1,5 +1,4 @@
-{-# LANGUAGE CPP, MagicHash, UnboxedTuples,
-    ExistentialQuantification #-}
+{-# LANGUAGE CPP, MagicHash, UnboxedTuples #-}
 #if __GLASGOW_HASKELL__ >= 701
 {-# LANGUAGE Trustworthy #-}
 #endif

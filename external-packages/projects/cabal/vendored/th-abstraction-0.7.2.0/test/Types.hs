@@ -1,4 +1,4 @@
-{-# Language CPP, TemplateHaskell, GADTs, TypeOperators, ConstraintKinds #-}
+{-# Language CPP, TemplateHaskell, TypeOperators, ConstraintKinds #-}
 
 #if __GLASGOW_HASKELL__ < 806
 #endif

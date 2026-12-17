@@ -34,12 +34,6 @@ T16270.hs:24:8: error: [GHC-75254]
     Suggested fix:
       Perhaps you intended to use the ‘DoAndIfThenElse’ extension
 
-T16270.hs:26:10: error: [GHC-36952]
-    Illegal keyword 'where' in data declaration
-    Suggested fix:
-      Use the ‘GADTSyntax’ extension (implied by ‘GADTs’)
-      to enable syntax: data T where
-
 T16270.hs:28:12: error: [GHC-79767]
     Illegal bang-pattern or strict binding
     !i

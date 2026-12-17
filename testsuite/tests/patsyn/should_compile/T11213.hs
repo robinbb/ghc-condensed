@@ -1,4 +1,4 @@
-{-# LANGUAGE PatternSynonyms, GADTs #-}
+{-# LANGUAGE PatternSynonyms #-}
 {-# OPTIONS_GHC -Wmissing-pattern-synonym-signatures #-}
 
 {-

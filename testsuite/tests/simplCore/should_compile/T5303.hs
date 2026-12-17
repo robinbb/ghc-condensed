@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module T5303( showContextSeries , Tree(..), FL(..), apply, TreeState(..)) where
 
 import Data.Tuple (snd)

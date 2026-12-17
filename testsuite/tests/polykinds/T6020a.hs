@@ -1,7 +1,7 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 {-# LANGUAGE FunctionalDependencies,
               UndecidableInstances,
-              ConstraintKinds, GADTs #-}
+              ConstraintKinds #-}
 
 module T6020a where
 

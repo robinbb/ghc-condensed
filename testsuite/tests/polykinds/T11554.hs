@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TypeApplications #-}
+{-# LANGUAGE TypeApplications #-}
 
 module T11554 where
 

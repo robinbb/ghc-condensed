@@ -1,5 +1,4 @@
-{-# LANGUAGE OverloadedStrings,
-             ExistentialQuantification #-}
+{-# LANGUAGE OverloadedStrings #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 
 -- | A module for shell-like programming in Haskell.

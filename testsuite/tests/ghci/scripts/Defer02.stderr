@@ -1,4 +1,4 @@
-Defer01.hs:20:40: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+Defer01.hs:19:40: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match type ‘Char’ with ‘[Char]’
       Expected: String
         Actual: Char
@@ -6,59 +6,59 @@ Defer01.hs:20:40: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
       In the second argument of ‘(>>)’, namely ‘putStr ','’
       In the expression: putStr "Hello World" >> putStr ','
 
-Defer01.hs:23:5: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+Defer01.hs:22:5: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type ‘Int’ with actual type ‘Char’
     • In the expression: 'p'
       In an equation for ‘a’: a = 'p'
 
-Defer01.hs:27:9: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
+Defer01.hs:26:9: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
     • No instance for ‘Eq B’ arising from a use of ‘==’
     • In the expression: x == x
       In an equation for ‘b’: b x = x == x
 
-Defer01.hs:37:5: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
+Defer01.hs:36:5: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
     • No instance for ‘GHC.Internal.Num.Num (a -> a)’
         arising from the literal ‘1’
       (maybe you haven't applied a function to enough arguments?)
     • In the expression: 1
       In an equation for ‘d’: d = 1
 
-Defer01.hs:40:5: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+Defer01.hs:39:5: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type ‘Char -> t’ with actual type ‘Char’
     • The function ‘e’ is applied to one visible argument,
         but its type ‘Char’ has none
       In the expression: e 'q'
       In an equation for ‘f’: f = e 'q'
-    • Relevant bindings include f :: t (bound at Defer01.hs:40:1)
+    • Relevant bindings include f :: t (bound at Defer01.hs:39:1)
 
-Defer01.hs:43:8: warning: [GHC-25897] [-Wdeferred-type-errors (in -Wdefault)]
+Defer01.hs:42:8: warning: [GHC-25897] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type ‘Char’ with actual type ‘a’
       ‘a’ is a rigid type variable bound by
         the type signature for:
           h :: forall a. a -> (Char, Char)
-        at Defer01.hs:42:1-21
+        at Defer01.hs:41:1-21
     • In the expression: x
       In the expression: (x, 'c')
       In an equation for ‘h’: h x = (x, 'c')
     • Relevant bindings include
-        x :: a (bound at Defer01.hs:43:3)
-        h :: a -> (Char, Char) (bound at Defer01.hs:43:1)
+        x :: a (bound at Defer01.hs:42:3)
+        h :: a -> (Char, Char) (bound at Defer01.hs:42:1)
 
-Defer01.hs:48:16: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+Defer01.hs:47:16: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type ‘Bool’ with actual type ‘T p’
     • In the first argument of ‘not’, namely ‘(K a)’
       In the first argument of ‘seq’, namely ‘(not (K a))’
       In the expression: seq (not (K a)) ()
     • Relevant bindings include
-        a :: p (bound at Defer01.hs:48:3)
-        i :: p -> () (bound at Defer01.hs:48:1)
+        a :: p (bound at Defer01.hs:47:3)
+        i :: p -> () (bound at Defer01.hs:47:1)
 
-Defer01.hs:52:5: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
+Defer01.hs:51:5: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
     • No instance for ‘MyClass a0’ arising from a use of ‘myOp’
     • In the expression: myOp 23
       In an equation for ‘j’: j = myOp 23
 
-Defer01.hs:52:10: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
+Defer01.hs:51:10: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
     • Ambiguous type variable ‘a0’ arising from the literal ‘23’
       prevents the constraint ‘(GHC.Internal.Num.Num
                                   a0)’ from being solved.
@@ -71,14 +71,14 @@ Defer01.hs:52:10: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
       In the expression: myOp 23
       In an equation for ‘j’: j = myOp 23
 
-Defer01.hs:59:5: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+Defer01.hs:58:5: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type: IO ()
                   with actual type: Char -> ()
     • Probable cause: ‘(>>)’ is applied to too few arguments
       In the expression: putChar >> putChar 'p'
       In an equation for ‘l’: l = putChar >> putChar 'p'
 
-Defer01.hs:59:16: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+Defer01.hs:58:16: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type: Char -> ()
                   with actual type: IO ()
     • Possible cause: ‘putChar’ is applied to too many arguments
@@ -86,7 +86,7 @@ Defer01.hs:59:16: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
       In the expression: putChar >> putChar 'p'
       In an equation for ‘l’: l = putChar >> putChar 'p'
 
-*** Exception: Defer01.hs:20:40: error: [GHC-83865]
+*** Exception: Defer01.hs:19:40: error: [GHC-83865]
     • Couldn't match type ‘Char’ with ‘[Char]’
       Expected: String
         Actual: Char
@@ -98,7 +98,7 @@ Defer01.hs:59:16: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
 HasCallStack backtrace:
   throw, called at libraries/ghc-internal/src/GHC/Internal/Control/Exception/Base.hs:438:30 in ghc-internal:GHC.Internal.Control.Exception.Base
 
-*** Exception: Defer01.hs:23:5: error: [GHC-83865]
+*** Exception: Defer01.hs:22:5: error: [GHC-83865]
     • Couldn't match expected type ‘Int’ with actual type ‘Char’
     • In the expression: 'p'
       In an equation for ‘a’: a = 'p'
@@ -107,7 +107,7 @@ HasCallStack backtrace:
 HasCallStack backtrace:
   throw, called at libraries/ghc-internal/src/GHC/Internal/Control/Exception/Base.hs:438:30 in ghc-internal:GHC.Internal.Control.Exception.Base
 
-*** Exception: Defer01.hs:27:9: error: [GHC-39999]
+*** Exception: Defer01.hs:26:9: error: [GHC-39999]
     • No instance for ‘Eq B’ arising from a use of ‘==’
     • In the expression: x == x
       In an equation for ‘b’: b x = x == x
@@ -124,7 +124,7 @@ HasCallStack backtrace:
       In the first argument of ‘print’, namely ‘(c (C2 True))’
       In the expression: print (c (C2 True))
 
-*** Exception: Defer01.hs:37:5: error: [GHC-39999]
+*** Exception: Defer01.hs:36:5: error: [GHC-39999]
     • No instance for ‘GHC.Internal.Num.Num (a -> a)’
         arising from the literal ‘1’
       (maybe you haven't applied a function to enough arguments?)
@@ -135,49 +135,49 @@ HasCallStack backtrace:
 HasCallStack backtrace:
   throw, called at libraries/ghc-internal/src/GHC/Internal/Control/Exception/Base.hs:438:30 in ghc-internal:GHC.Internal.Control.Exception.Base
 
-*** Exception: Defer01.hs:40:5: error: [GHC-83865]
+*** Exception: Defer01.hs:39:5: error: [GHC-83865]
     • Couldn't match expected type ‘Char -> t’ with actual type ‘Char’
     • The function ‘e’ is applied to one visible argument,
         but its type ‘Char’ has none
       In the expression: e 'q'
       In an equation for ‘f’: f = e 'q'
-    • Relevant bindings include f :: t (bound at Defer01.hs:40:1)
+    • Relevant bindings include f :: t (bound at Defer01.hs:39:1)
 (deferred type error)
 
 HasCallStack backtrace:
   throw, called at libraries/ghc-internal/src/GHC/Internal/Control/Exception/Base.hs:438:30 in ghc-internal:GHC.Internal.Control.Exception.Base
 
-*** Exception: Defer01.hs:43:8: error: [GHC-25897]
+*** Exception: Defer01.hs:42:8: error: [GHC-25897]
     • Couldn't match expected type ‘Char’ with actual type ‘a’
       ‘a’ is a rigid type variable bound by
         the type signature for:
           h :: forall a. a -> (Char, Char)
-        at Defer01.hs:42:1-21
+        at Defer01.hs:41:1-21
     • In the expression: x
       In the expression: (x, 'c')
       In an equation for ‘h’: h x = (x, 'c')
     • Relevant bindings include
-        x :: a (bound at Defer01.hs:43:3)
-        h :: a -> (Char, Char) (bound at Defer01.hs:43:1)
+        x :: a (bound at Defer01.hs:42:3)
+        h :: a -> (Char, Char) (bound at Defer01.hs:42:1)
 (deferred type error)
 
 HasCallStack backtrace:
   throw, called at libraries/ghc-internal/src/GHC/Internal/Control/Exception/Base.hs:438:30 in ghc-internal:GHC.Internal.Control.Exception.Base
 
-*** Exception: Defer01.hs:48:16: error: [GHC-83865]
+*** Exception: Defer01.hs:47:16: error: [GHC-83865]
     • Couldn't match expected type ‘Bool’ with actual type ‘T p’
     • In the first argument of ‘not’, namely ‘(K a)’
       In the first argument of ‘seq’, namely ‘(not (K a))’
       In the expression: seq (not (K a)) ()
     • Relevant bindings include
-        a :: p (bound at Defer01.hs:48:3)
-        i :: p -> () (bound at Defer01.hs:48:1)
+        a :: p (bound at Defer01.hs:47:3)
+        i :: p -> () (bound at Defer01.hs:47:1)
 (deferred type error)
 
 HasCallStack backtrace:
   throw, called at libraries/ghc-internal/src/GHC/Internal/Control/Exception/Base.hs:438:30 in ghc-internal:GHC.Internal.Control.Exception.Base
 
-*** Exception: Defer01.hs:52:5: error: [GHC-39999]
+*** Exception: Defer01.hs:51:5: error: [GHC-39999]
     • No instance for ‘MyClass a0’ arising from a use of ‘myOp’
     • In the expression: myOp 23
       In an equation for ‘j’: j = myOp 23
@@ -192,7 +192,7 @@ HasCallStack backtrace:
       In the expression: print (k 2)
       In an equation for ‘it’: it = print (k 2)
 
-*** Exception: Defer01.hs:59:16: error: [GHC-83865]
+*** Exception: Defer01.hs:58:16: error: [GHC-83865]
     • Couldn't match expected type: Char -> ()
                   with actual type: IO ()
     • Possible cause: ‘putChar’ is applied to too many arguments
@@ -203,3 +203,4 @@ HasCallStack backtrace:
 
 HasCallStack backtrace:
   throw, called at libraries/ghc-internal/src/GHC/Internal/Control/Exception/Base.hs:438:30 in ghc-internal:GHC.Internal.Control.Exception.Base
+

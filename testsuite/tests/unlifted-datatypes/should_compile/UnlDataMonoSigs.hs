@@ -1,5 +1,4 @@
 {-# LANGUAGE UnliftedDatatypes #-}
-{-# LANGUAGE GADTSyntax #-}
 
 module UnlDataMonoSigs where
 

@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
-{-# LANGUAGE GADTs #-}
 
 -- This module is full of orphans, unfortunately
 module GHCi.TH.Binary () where

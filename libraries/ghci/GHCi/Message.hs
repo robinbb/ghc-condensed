@@ -1,5 +1,5 @@
-{-# LANGUAGE GADTs, DeriveGeneric, StandaloneDeriving,
-    GeneralizedNewtypeDeriving, ExistentialQuantification, RecordWildCards,
+{-# LANGUAGE DeriveGeneric, StandaloneDeriving,
+    GeneralizedNewtypeDeriving, RecordWildCards,
     CPP, NamedFieldPuns #-}
 {-# OPTIONS_GHC -Wno-name-shadowing -Wno-orphans #-}
 

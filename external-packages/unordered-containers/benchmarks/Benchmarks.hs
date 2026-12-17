@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP             #-}
 {-# LANGUAGE DeriveAnyClass  #-}
 {-# LANGUAGE DeriveGeneric   #-}
-{-# LANGUAGE GADTs           #-}
 {-# LANGUAGE PackageImports  #-}
 {-# LANGUAGE RecordWildCards #-}
 

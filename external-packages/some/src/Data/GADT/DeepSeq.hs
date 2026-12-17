@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs                    #-}
 {-# LANGUAGE Safe                     #-}
 {-# LANGUAGE TypeOperators            #-}
 module Data.GADT.DeepSeq (

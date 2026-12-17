@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TypeOperators #-}
+{-# LANGUAGE TypeOperators #-}
 module Foo where
 
 import Prelude (type (~))

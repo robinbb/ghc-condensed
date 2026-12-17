@@ -13,7 +13,6 @@ type unification.
 -}
 
 {-# LANGUAGE TypeOperators, TypeApplications,
-             GADTs,
              NamedWildCards, PartialTypeSignatures #-}
 {-# OPTIONS_GHC -Wno-partial-type-signatures #-}
 

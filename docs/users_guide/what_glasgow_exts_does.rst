@@ -5,7 +5,6 @@
  * :extension:`DeriveGeneric`
  * :extension:`DeriveTraversable`
  * :extension:`EmptyDataDecls`
- * :extension:`ExistentialQuantification`
  * :extension:`ForeignFunctionInterface`
  * :extension:`FunctionalDependencies`
  * :extension:`GeneralizedNewtypeDeriving`

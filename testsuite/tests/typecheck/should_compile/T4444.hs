@@ -2,7 +2,7 @@
 -- #4444: We shouldn't warn about SPECIALISE INLINE pragmas on
 --        non-overloaded functions
 
-{-# LANGUAGE GADTs, MagicHash #-}
+{-# LANGUAGE MagicHash #-}
 module Q where
 
 import GHC.Exts

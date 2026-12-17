@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module TF_GADT where
 

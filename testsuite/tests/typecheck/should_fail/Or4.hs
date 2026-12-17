@@ -1,4 +1,4 @@
-{-# LANGUAGE OrPatterns, GADTs #-}
+{-# LANGUAGE OrPatterns #-}
 
 module Main where
 

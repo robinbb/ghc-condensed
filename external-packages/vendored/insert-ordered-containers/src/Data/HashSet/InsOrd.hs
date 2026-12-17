@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs                 #-}
 {-# LANGUAGE Trustworthy           #-}
 -- | 'InsOrdHashSet' is like 'HashSet', but it folds in insertion order.
 --

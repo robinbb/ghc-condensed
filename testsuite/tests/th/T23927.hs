@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TemplateHaskell #-}
+{-# LANGUAGE TemplateHaskell #-}
 
 import Data.Function ((.))
 import Control.Monad (Monad((>>=)))

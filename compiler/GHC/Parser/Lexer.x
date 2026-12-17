@@ -2546,7 +2546,6 @@ data ExtBits
   | BlockArgumentsBit
   | DoAndIfThenElseBit
   | MultiWayIfBit
-  | GadtSyntaxBit
   | ImportQualifiedPostBit
   | ModifiersBit
   | LinearTypesBit
@@ -2611,7 +2610,6 @@ mkParserOpts extensionFlags diag_opts
       .|. BlockArgumentsBit           `xoptBit` LangExt.BlockArguments
       .|. DoAndIfThenElseBit          `xoptBit` LangExt.DoAndIfThenElse
       .|. MultiWayIfBit               `xoptBit` LangExt.MultiWayIf
-      .|. GadtSyntaxBit               `xoptBit` LangExt.GADTSyntax
       .|. ImportQualifiedPostBit      `xoptBit` LangExt.ImportQualifiedPost
       .|. ModifiersBit                `xoptBit` LangExt.Modifiers
       .|. LinearTypesBit              `xoptBit` LangExt.LinearTypes

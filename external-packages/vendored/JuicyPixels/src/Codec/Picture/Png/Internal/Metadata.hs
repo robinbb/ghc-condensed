@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE OverloadedStrings #-}
 module Codec.Picture.Png.Internal.Metadata( extractMetadatas
                                  , encodeMetadatas

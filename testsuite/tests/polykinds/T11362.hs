@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module T11362 where
 -- this file when compiled with -dunique-increment=-1 made GHC crash

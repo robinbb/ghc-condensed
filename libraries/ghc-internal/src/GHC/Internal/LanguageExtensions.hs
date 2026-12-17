@@ -59,8 +59,6 @@ data Extension
    | NamedFieldPuns
    | ViewPatterns
    | OrPatterns
-   | GADTs
-   | GADTSyntax
    | DoAndIfThenElse
    | BlockArguments
    | ConstraintKinds
@@ -82,7 +80,6 @@ data Extension
 
    | FunctionalDependencies
    | UnicodeSyntax
-   | ExistentialQuantification
    | MagicHash
    | EmptyDataDecls
    | RoleAnnotations

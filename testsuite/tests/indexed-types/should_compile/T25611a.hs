@@ -1,5 +1,4 @@
-{-# language GADTs,
-             TypeOperators, ConstraintKinds, UnliftedNewtypes #-}
+{-# language TypeOperators, ConstraintKinds, UnliftedNewtypes #-}
 
 module T25611a where
 

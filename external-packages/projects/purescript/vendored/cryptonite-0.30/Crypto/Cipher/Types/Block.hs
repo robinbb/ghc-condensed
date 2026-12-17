@@ -7,7 +7,6 @@
 --
 -- Block cipher basic types
 --
-{-# LANGUAGE ExistentialQuantification #-}
 {-# LANGUAGE ViewPatterns #-}
 module Crypto.Cipher.Types.Block
     (

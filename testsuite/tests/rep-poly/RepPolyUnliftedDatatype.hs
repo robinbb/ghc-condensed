@@ -1,6 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
 
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE UnliftedDatatypes #-}
 
 module RepPolyUnliftedDatatype where

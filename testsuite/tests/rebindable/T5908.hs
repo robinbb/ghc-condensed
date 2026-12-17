@@ -1,7 +1,5 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 {-# OPTIONS_GHC -Wno-name-shadowing #-}
-{-# LANGUAGE GADTs
- #-}
 module T5908
        ( Writer
        , runWriter

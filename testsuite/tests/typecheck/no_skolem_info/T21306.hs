@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs               #-}
 
 module Bug where
 

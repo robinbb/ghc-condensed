@@ -1,6 +1,5 @@
 -- Test -fdefer-type-errors
 -- Should compile and run
-{-# LANGUAGE GADTs #-}
 {-# OPTIONS_GHC -fdefer-type-errors #-}
 
 module Main where

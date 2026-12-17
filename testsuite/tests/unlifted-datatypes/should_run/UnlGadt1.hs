@@ -1,5 +1,4 @@
 {-# LANGUAGE UnliftedDatatypes #-}
-{-# LANGUAGE GADTs #-}
 
 import Control.Monad ((>>))
 import Prelude (fromInteger)

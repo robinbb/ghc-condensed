@@ -5,7 +5,6 @@
     List Monad Transformer
 
 ------------------------------------------------------------------------------}
-{-# LANGUAGE GADTs #-}
 module ListT where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

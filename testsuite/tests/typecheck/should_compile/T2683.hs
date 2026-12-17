@@ -1,6 +1,5 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
-{-# LANGUAGE ExistentialQuantification,
-             FunctionalDependencies #-}
+{-# LANGUAGE FunctionalDependencies #-}
 
 module Q where
 

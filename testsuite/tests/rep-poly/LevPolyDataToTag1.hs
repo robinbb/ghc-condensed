@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, MagicHash, UnliftedDatatypes #-}
+{-# LANGUAGE MagicHash, UnliftedDatatypes #-}
 
 module LevPolyDataToTag where
 

@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module Test10309 where
 
 data H1 a b where

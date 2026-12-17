@@ -1,7 +1,5 @@
 {-# LANGUAGE DefaultSignatures #-}
-{-# LANGUAGE ExistentialQuantification #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE GADTs #-}
 {-# OPTIONS_HADDOCK not-home #-}
 
 {-# OPTIONS_GHC -fdefines-known-key-names #-}

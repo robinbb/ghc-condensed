@@ -9,7 +9,6 @@
 -- arbitrary conversion between different time representation
 --
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ExistentialQuantification #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module Data.Hourglass.Time
     (

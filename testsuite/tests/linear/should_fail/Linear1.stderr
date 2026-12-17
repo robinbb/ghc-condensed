@@ -1,9 +1,9 @@
-Linear1.hs:13:14: error: [GHC-18872]
+Linear1.hs:12:14: error: [GHC-18872]
     • Couldn't match type ‘Many’ with ‘One’
         arising from multiplicity of ‘x’
     • In an equation for ‘incorrectDup’: incorrectDup x = (x, x)
 
-Linear1.hs:17:15: error: [GHC-18872]
+Linear1.hs:16:15: error: [GHC-18872]
     • Couldn't match type ‘Many’ with ‘One’
         arising from multiplicity of ‘_x’
     • In an equation for ‘incorrectDrop’: incorrectDrop _x = ()

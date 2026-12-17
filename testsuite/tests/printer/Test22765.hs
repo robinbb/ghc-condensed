@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeData #-}
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE TemplateHaskell #-}
 
 module Test22765 where

@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, ConstraintKinds #-}
+{-# LANGUAGE ConstraintKinds #-}
 module T11821a where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Proxy

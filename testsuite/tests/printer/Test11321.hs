@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeOperators
-           , GADTs
            , UndecidableInstances
   #-}
 module Test11321 where

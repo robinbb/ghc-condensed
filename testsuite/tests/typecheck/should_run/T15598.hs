@@ -1,6 +1,3 @@
-{-# LANGUAGE
-    GADTSyntax
-#-}
 
 import Prelude hiding ((>>=))
 

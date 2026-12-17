@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module T12087 where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

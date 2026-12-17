@@ -303,9 +303,6 @@ data PsMessage
    -- | Malformed head of type or class declaration
    | PsErrMalformedTyOrClDecl !(LHsType GhcPs)
 
-   -- | Illegal 'where' keyword in data declaration
-   | PsErrIllegalWhereInDataDecl
-
    -- | Illegal datatype context
    | PsErrIllegalDataTypeContext !(LHsContext GhcPs)
 

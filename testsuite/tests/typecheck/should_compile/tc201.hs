@@ -1,5 +1,4 @@
-{-# LANGUAGE FunctionalDependencies,
-             ExistentialQuantification #-}
+{-# LANGUAGE FunctionalDependencies #-}
 
 {-      Email 30 Jan 2006
 

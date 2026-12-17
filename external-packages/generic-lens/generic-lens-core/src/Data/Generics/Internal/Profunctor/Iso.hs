@@ -1,6 +1,5 @@
 {-# OPTIONS_HADDOCK hide #-}
 {-# LANGUAGE TupleSections #-}
-{-# LANGUAGE GADTs                     #-}
 {-# LANGUAGE TypeFamilyDependencies    #-}
 {-# LANGUAGE TypeOperators             #-}
 

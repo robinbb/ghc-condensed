@@ -1,4 +1,4 @@
-GADTNullaryRecordRecordWildcard.hs:9:6: error: [GHC-15932]
+GADTNullaryRecordRecordWildcard.hs:8:6: error: [GHC-15932]
     Record wildcard does not bind any new variables
     Suggested fix: Omit the ‘..’
 

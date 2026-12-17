@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TypeOperators #-}
+{-# LANGUAGE TypeOperators #-}
 {-# OPTIONS_GHC -Wunticked-promoted-constructors #-}
 
 module RaeBlogPost where

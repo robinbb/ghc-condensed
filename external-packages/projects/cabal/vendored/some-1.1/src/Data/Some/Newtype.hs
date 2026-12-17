@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs                    #-}
 {-# LANGUAGE PatternSynonyms          #-}
 {-# LANGUAGE RoleAnnotations          #-}
 {-# LANGUAGE Trustworthy              #-}

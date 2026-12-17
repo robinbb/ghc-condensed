@@ -314,7 +314,7 @@ createSqlPoolWithConfig mkConn config = do
 --
 -- === __Example usage__
 --
--- > {-# LANGUAGE GADTs #-}
+-- > 
 -- > 
 -- > {-# LANGUAGE OverloadedStrings #-}
 -- > 

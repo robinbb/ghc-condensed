@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, GADTs, StandaloneDeriving, UndecidableInstances #-}
+{-# LANGUAGE CPP, StandaloneDeriving, UndecidableInstances #-}
 
 module T7354 where
 

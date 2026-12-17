@@ -1,4 +1,4 @@
-{-# Language GADTs #-} -- Only uses Existentials
+ -- Only uses Existentials
 module T16501 where
 
 import Data.Bool (Bool(True))

@@ -30,7 +30,6 @@ This is useful in particular to bind existential type variables associated with
 a GADT data constructor as in the following example::
 
     {-# LANGUAGE AllowAmbiguousTypes #-}
-    {-# LANGUAGE GADTs #-}
     {-# LANGUAGE TypeApplications #-}
     import Data.Proxy
 

@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, ExistentialQuantification #-}
+{-# LANGUAGE CPP #-}
 module Options.Applicative.Types (
   ParseError(..),
   ParserInfo(..),

@@ -41,7 +41,6 @@ common extensions
     DerivingStrategies
     DerivingVia
     FunctionalDependencies
-    GADTs
     GeneralizedNewtypeDeriving
     NamedFieldPuns
     OverloadedLabels

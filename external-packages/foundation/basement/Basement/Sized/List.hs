@@ -9,9 +9,7 @@
 --
 -- Using this module is limited to GHC 7.10 and above.
 --
-{-# LANGUAGE GADTs                     #-}
 {-# LANGUAGE TypeOperators             #-}
-{-# LANGUAGE ExistentialQuantification #-}
 {-# LANGUAGE UndecidableInstances      #-}
 {-# LANGUAGE AllowAmbiguousTypes       #-}
 {-# LANGUAGE DeriveGeneric             #-}

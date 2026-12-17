@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module SAKS_Fail011 where
 

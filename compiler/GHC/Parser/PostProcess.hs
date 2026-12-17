@@ -64,7 +64,6 @@ module GHC.Parser.PostProcess (
         ruleBndrsOrDef,
         checkRuleTyVarBndrNames,
         mkSpecSig,
-        checkEmptyGADTs,
         addFatalError, hintBangPat,
         mkBangTy,
         UnpackednessPragma(..),
@@ -1088,17 +1087,6 @@ mkSpecSig inl_prag activation_anns m_rule_binds expr m_sigtypes_ascr
           sigtype_list = fromOL sigtype_ol
           sigs_loc =
             getHasLoc colon_ann `combineSrcSpans` getHasLoc (NE.last (expectNonEmpty sigtype_list))
-
--- | Check if the gadt_constrlist is empty. Only raise parse error for
--- `data T where` to avoid affecting existing error message, see #8258.
-checkEmptyGADTs :: Located ((EpToken "where", EpToken "{", EpToken "}"), [LConDecl GhcPs])
-                -> P (Located ((EpToken "where", EpToken "{", EpToken "}"), [LConDecl GhcPs]))
-checkEmptyGADTs gadts@(L span (_, []))           -- Empty GADT declaration.
-    = do gadtSyntax <- getBit GadtSyntaxBit   -- GADTs implies GADTSyntax
-         unless gadtSyntax $ addError $ mkPlainErrorMsgEnvelope span $
-                                          PsErrIllegalWhereInDataDecl
-         return gadts
-checkEmptyGADTs gadts = return gadts              -- Ordinary GADT declaration.
 
 checkTyClHdr :: Bool               -- True  <=> class header
                                    -- False <=> type header

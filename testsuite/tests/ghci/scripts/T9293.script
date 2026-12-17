@@ -1,24 +1,24 @@
 :set -XHaskell2010
 
-putStrLn "Should fail, GADTs is not enabled"
-data T a where C :: T Int
+putStrLn "Should fail, TypeData is not enabled"
+type data T = C
 
-:set -XGADTs
+:set -XTypeData
 
-putStrLn "Should work, GADTs is in force from :set"
+putStrLn "Should work, TypeData is in force from :set"
 :load ghci057.hs
 
-:unset -XGADTs
+:unset -XTypeData
 
-putStrLn "Should fail, GADTs is now disabled"
+putStrLn "Should fail, TypeData is now disabled"
 :load ghci057.hs
 
-:seti -XGADTs
+:seti -XTypeData
 
-putStrLn "Should fail, GADTs is only enabled at the prompt"
+putStrLn "Should fail, TypeData is only enabled at the prompt"
 :load ghci057.hs
 
 -- Should work
-data T a where C :: T Int
-:t C
+type data T = C
+:k C
 

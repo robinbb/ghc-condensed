@@ -848,8 +848,7 @@ Library
   default-extensions:
     OverloadedStrings,
     TupleSections,
-    PatternGuards,
-    ExistentialQuantification
+    PatternGuards 
 
   ghc-options:         -Wall -Wno-orphans
 

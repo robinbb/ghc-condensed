@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, RecordWildCards, MagicHash, CPP,
+{-# LANGUAGE RecordWildCards, MagicHash, CPP,
     UnboxedTuples, UnliftedFFITypes #-}
 {-# OPTIONS_GHC -Wno-name-shadowing #-}
 

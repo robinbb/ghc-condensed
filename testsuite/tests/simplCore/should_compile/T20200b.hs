@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs                  #-}
 module T20200b where
 
 import Data.Bool (Bool)

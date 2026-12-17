@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP                 #-}
-{-# LANGUAGE GADTs               #-}
 {-# LANGUAGE OverloadedStrings   #-}
 module Main (main, jsonRE, jsonRE', jsonNames, jsonCFG, jsonDerp, derp) where
 

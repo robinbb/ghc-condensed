@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module T26400b where
 

@@ -119,7 +119,6 @@ library
     CPP
     ConstraintKinds
     DefaultSignatures
-    GADTs
     TypeOperators
 
   hs-source-dirs:   src

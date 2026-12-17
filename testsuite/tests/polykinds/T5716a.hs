@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs                      #-}
 
 module T5716a where
 

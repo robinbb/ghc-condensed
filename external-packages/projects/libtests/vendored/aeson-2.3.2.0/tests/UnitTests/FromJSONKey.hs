@@ -1,4 +1,4 @@
-{-# LANGUAGE DerivingVia, GADTs, GeneralizedNewtypeDeriving, OverloadedStrings #-}
+{-# LANGUAGE DerivingVia, GeneralizedNewtypeDeriving, OverloadedStrings #-}
 module UnitTests.FromJSONKey (fromJSONKeyTests) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

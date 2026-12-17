@@ -2,7 +2,6 @@
 {-# LANGUAGE UndecidableSuperClasses #-}
 {-# LANGUAGE TypeOperators         #-}
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE GADTs           #-}
 
 module T7594 where
 

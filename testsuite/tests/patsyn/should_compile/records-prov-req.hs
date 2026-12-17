@@ -1,4 +1,4 @@
-{-# LANGUAGE PatternSynonyms, ViewPatterns, GADTs,
+{-# LANGUAGE PatternSynonyms, ViewPatterns,
  StandaloneDeriving #-}
 module ShouldCompile where
 

@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE ExistentialQuantification, PatternSynonyms, TypeOperators #-}
+{-# LANGUAGE PatternSynonyms, TypeOperators #-}
 
 -- | Testing some pattern synonyms
 module PatternSyns where

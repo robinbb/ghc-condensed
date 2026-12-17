@@ -3,7 +3,7 @@ MkT :: a %1 -> T a
 type T :: Type -> Type
 data T a where
   MkT :: a %1 -> a -> T a
-  	-- Defined at <interactive>:6:1
+  	-- Defined at <interactive>:5:1
 MkT
   :: forall a b m n r.
      a %1 -> b %1 -> m %1 -> n %1 -> r %1 -> T a b m n r

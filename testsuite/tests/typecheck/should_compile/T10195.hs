@@ -1,6 +1,5 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
-{-# LANGUAGE GADTs,
-             ConstraintKinds #-}
+{-# LANGUAGE ConstraintKinds #-}
 
 module T10195 where
 

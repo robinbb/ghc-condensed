@@ -1,4 +1,3 @@
-{-# LANGUAGE ExistentialQuantification #-}
 module Data.Encoding.Base where
 
 import Control.Monad ((>>=))

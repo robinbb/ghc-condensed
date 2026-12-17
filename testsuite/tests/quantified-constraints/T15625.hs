@@ -1,4 +1,4 @@
-{-# Language GADTs, QuantifiedConstraints #-}
+{-# Language QuantifiedConstraints #-}
 
 module T15625 where
 

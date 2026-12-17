@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 -- Test for #1396
 -- Panics in GHC 6.6.1

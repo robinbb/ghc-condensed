@@ -1,4 +1,4 @@
-{-# LANGUAGE StandaloneDeriving, TypeOperators, GADTs #-}
+{-# LANGUAGE StandaloneDeriving, TypeOperators #-}
 
 module T11611 where
 

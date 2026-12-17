@@ -1,4 +1,4 @@
-{-# LANGUAGE ExistentialQuantification, UndecidableInstances #-}
+{-# LANGUAGE UndecidableInstances #-}
 
 -- Tests context reduction for existentials
 

@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, EmptyCase #-}
+{-# LANGUAGE EmptyCase #-}
 
 -- Check some GADTs
 module EmptyCase004 where

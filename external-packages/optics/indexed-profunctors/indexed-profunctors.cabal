@@ -40,7 +40,6 @@ common language
                         DeriveTraversable
                         EmptyCase
                         FunctionalDependencies
-                        GADTs
                         GeneralizedNewtypeDeriving
                         OverloadedLabels
                         PatternSynonyms

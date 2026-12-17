@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs #-} -- Remove this line and the code compiles.
+ -- Remove this line and the code compiles.
 
 module T11700 where
 

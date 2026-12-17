@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -O -fforce-recomp #-}
-{-# LANGUAGE GADTs #-}
 
 module T18982 where
 

@@ -1,4 +1,4 @@
-{-# LANGUAGE ExistentialQuantification,ImplicitParams #-}
+{-# LANGUAGE ImplicitParams #-}
 module Test.Tester where
 
 import Data.Encoding

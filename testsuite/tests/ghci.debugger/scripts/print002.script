@@ -1,6 +1,6 @@
 -- printing of Showables
 
-:set -XExistentialQuantification -XGeneralizedNewtypeDeriving
+:set -XGeneralizedNewtypeDeriving
 let f = Just (1.2::Float)
 f
 :p f

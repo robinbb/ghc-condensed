@@ -1,4 +1,4 @@
-{-# LANGUAGE PatternSynonyms, ExistentialQuantification #-}
+{-# LANGUAGE PatternSynonyms #-}
 module ExQuant where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

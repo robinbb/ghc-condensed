@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module UnitTests.Distribution.Simple.Utils
     ( tests
     ) where

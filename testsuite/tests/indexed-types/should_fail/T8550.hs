@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, UndecidableInstances #-}
+{-# LANGUAGE UndecidableInstances #-}
 
 module T8550 where
 

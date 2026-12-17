@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module T26582 where
 

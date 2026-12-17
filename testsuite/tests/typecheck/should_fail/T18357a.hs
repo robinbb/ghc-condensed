@@ -1,4 +1,4 @@
-{-# LANGUAGE UnliftedNewtypes, GADTs #-}
+{-# LANGUAGE UnliftedNewtypes #-}
 
 module T18357a where
 

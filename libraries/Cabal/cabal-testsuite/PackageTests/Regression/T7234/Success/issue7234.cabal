@@ -11,5 +11,5 @@ build-type:    Simple
 library
   build-depends:    base <5
   -- this extension is in virtually all GHCs, but there should be a warning
-  other-extensions: GADTs
+  other-extensions: StandaloneDeriving
   exposed-modules:  M

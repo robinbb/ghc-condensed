@@ -1,4 +1,4 @@
-T25672.hs:16:7: error: [GHC-40091]
+T25672.hs:15:7: error: [GHC-40091]
     • Unusable UNPACK pragma on the first argument of ‘WrapIntOrWord’
     • In the definition of data constructor ‘WrapIntOrWord’
       In the data type declaration for ‘WrapIntOrWord’

@@ -1329,6 +1329,9 @@ packages:
     Later hunk: template-haskell has no `TypeFamilies` constructor in this
     compiler, so Extensions.hs maps haskell-src-exts's to `Nothing` and
     drops the reverse mapping.
+    Later hunk: nor `GADTs`, `GADTSyntax` or `ExistentialQuantification`,
+    so Extensions.hs maps haskell-src-exts's `GADTs` and
+    `ExistentialQuantification` to `Nothing` and drops the reverse mappings.
 - name: heaps
   version: 0.4.1
   tier: 1
@@ -8199,6 +8202,8 @@ packages:
     Later hunk: template-haskell has no `TypeFamilies` constructor in this
     compiler, which always accepts type families, so mkPersistWith no
     longer requires the extension.
+    Later hunk: nor `GADTs` or `ExistentialQuantification`, which this
+    compiler always accepts, so mkPersistWith no longer requires either.
 
 - name: persistent-template
   version: 2.12.0.0

@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, PatternSynonyms #-}
+{-# LANGUAGE PatternSynonyms #-}
 
 module T10997a where
 

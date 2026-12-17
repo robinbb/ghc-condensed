@@ -1,5 +1,4 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE ExistentialQuantification #-}
 module RnFail055 where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

@@ -6,7 +6,6 @@
 -- Portability : unknown
 --
 --
-{-# LANGUAGE ExistentialQuantification #-}
 {-# LANGUAGE RecordWildCards #-}
 module Crypto.Store.CMS.Digested
     ( DigestedData(..)

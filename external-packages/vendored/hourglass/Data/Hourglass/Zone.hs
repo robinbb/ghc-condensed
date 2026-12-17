@@ -7,7 +7,6 @@
 --
 -- Timezone utility
 --
-{-# LANGUAGE ExistentialQuantification #-}
 module Data.Hourglass.Zone
     ( Timezone(..)
     , UTC(..)

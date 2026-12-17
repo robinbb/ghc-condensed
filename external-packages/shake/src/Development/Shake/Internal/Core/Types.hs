@@ -1,5 +1,5 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving, ViewPatterns #-}
-{-# LANGUAGE ExistentialQuantification, DeriveFunctor, RecordWildCards #-}
+{-# LANGUAGE DeriveFunctor, RecordWildCards #-}
 
 module Development.Shake.Internal.Core.Types(
     BuiltinRun, BuiltinLint, BuiltinIdentity,

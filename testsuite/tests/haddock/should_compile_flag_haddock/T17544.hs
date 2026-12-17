@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTSyntax #-}
 
 module T17544 where
 

@@ -1,4 +1,4 @@
-{-# LANGUAGE ViewPatterns, ExistentialQuantification #-}
+{-# LANGUAGE ViewPatterns #-}
 
 -- None of these should give incomplete-pattern warnings
 

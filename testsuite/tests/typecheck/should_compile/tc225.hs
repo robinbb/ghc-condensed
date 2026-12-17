@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 -- Newtype in GADT syntax
 

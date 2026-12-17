@@ -1,5 +1,4 @@
 {-# language ForeignFunctionInterface #-}
-{-# language GADTSyntax #-}
 {-# language MagicHash #-}
 {-# language UnboxedTuples #-}
 {-# language UnliftedFFITypes #-}

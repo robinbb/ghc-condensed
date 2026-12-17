@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 -- Tests record syntax for GADTs
 

@@ -251,7 +251,6 @@ library
   other-extensions:
     BangPatterns
     CPP
-    ExistentialQuantification
     ForeignFunctionInterface
     GeneralizedNewtypeDeriving
     MagicHash

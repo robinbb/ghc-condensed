@@ -1,4 +1,4 @@
-{-# LANGUAGE StrictData, GADTs #-}
+{-# LANGUAGE StrictData #-}
 
 -- | Tests the StrictData LANGUAGE pragma.
 module Main where

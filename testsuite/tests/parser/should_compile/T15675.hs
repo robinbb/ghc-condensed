@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeOperators, ExistentialQuantification #-}
+{-# LANGUAGE TypeOperators #-}
 
 module T15675 where
 

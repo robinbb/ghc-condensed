@@ -2,7 +2,6 @@
 {-# LANGUAGE TupleSections       #-}
 {-# LANGUAGE DeriveFunctor       #-}
 {-# LANGUAGE DeriveGeneric       #-}
-{-# LANGUAGE GADTs               #-}
 {-# LANGUAGE StandaloneDeriving  #-}
 module UnliftIO.Internals.Async where
 

@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE BangPatterns #-}
 -- | This module is meant as a replacement for Data.Conduit.List.
 -- That module follows a naming scheme which was originally inspired

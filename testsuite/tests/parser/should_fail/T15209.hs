@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TypeOperators #-}
+{-# LANGUAGE TypeOperators #-}
 module T15209 where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

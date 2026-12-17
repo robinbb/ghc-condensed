@@ -94,7 +94,7 @@ module Crypto.Tutorial
 --
 -- > {-# LANGUAGE OverloadedStrings #-}
 -- > 
--- > {-# LANGUAGE GADTs #-}
+-- > 
 -- >
 -- > import           Crypto.Cipher.AES (AES256)
 -- > import           Crypto.Cipher.Types (BlockCipher(..), Cipher(..), nullIV, KeySizeSpecifier(..), IV, makeIV)

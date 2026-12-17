@@ -20,7 +20,6 @@
 
 --------------------------------------------------------------------------------
 {-# LANGUAGE CPP                       #-}
-{-# LANGUAGE ExistentialQuantification #-}
 module Hakyll.Web.Template.Context
     ( ContextField (..)
     , Context (..)

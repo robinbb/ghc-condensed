@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, UnboxedTuples #-}
+{-# LANGUAGE UnboxedTuples #-}
 module T26107 where
 
 import Data.Kind

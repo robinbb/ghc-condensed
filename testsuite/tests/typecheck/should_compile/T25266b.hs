@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module T25266b where
 

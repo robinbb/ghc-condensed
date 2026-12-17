@@ -1,4 +1,3 @@
-{-# LANGUAGE ExistentialQuantification #-}
 -----------------------------------------------------------------------------
 -- |
 -- Copyright   :  (C) 2018 Brian Mckenna

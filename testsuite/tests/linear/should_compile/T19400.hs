@@ -1,4 +1,4 @@
-{-# LANGUAGE ExistentialQuantification, LinearTypes #-}
+{-# LANGUAGE LinearTypes #-}
 
 module T19400 where
 

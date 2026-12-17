@@ -1,4 +1,3 @@
-{-# LANGUAGE ExistentialQuantification #-}
 module T10856 where
 
 import Text.Show (Show)

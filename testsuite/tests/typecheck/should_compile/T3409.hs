@@ -1,4 +1,3 @@
-{-# LANGUAGE  ExistentialQuantification #-}
 
 -- Tests a nasty case where 'exprType' or 'coreAltsType' can
 -- return a type that mentions an out-of-scope type variable

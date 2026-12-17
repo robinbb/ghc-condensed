@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module Data.Functor.Contravariant.Rift where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module Gadt23_AST where
 

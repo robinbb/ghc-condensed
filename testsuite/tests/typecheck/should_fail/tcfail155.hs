@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 -- Data type returns the wrong type
 

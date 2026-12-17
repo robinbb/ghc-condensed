@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 -- Triggered a desugaring bug in earlier version
 

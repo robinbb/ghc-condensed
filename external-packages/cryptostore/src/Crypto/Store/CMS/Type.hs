@@ -6,8 +6,6 @@
 -- Portability : unknown
 --
 -- CMS content information type.
-{-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE GADTs #-}
 module Crypto.Store.CMS.Type
     ( ContentType(..)
     , Encap(..)

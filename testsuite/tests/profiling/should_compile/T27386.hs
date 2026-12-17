@@ -1,5 +1,4 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE ExistentialQuantification #-}
 
 module T27386 ( resVar ) where
 

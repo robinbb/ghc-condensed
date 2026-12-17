@@ -1,4 +1,3 @@
-{-# LANGUAGE ExistentialQuantification #-}
 -- | A key's 'Show' instance is what a log, a crash report and a test
 -- failure all reach for, and none of those is a place to put a private
 -- key.  So the types that hold one do not print it, and the module below

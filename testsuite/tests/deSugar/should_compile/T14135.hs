@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE GADTs #-}
 module T14135 where
 
 import Data.Int (Int)

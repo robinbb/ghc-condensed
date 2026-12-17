@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 import Control.Monad (fail, (>>=), (>>))
 import Data.Maybe (Maybe)

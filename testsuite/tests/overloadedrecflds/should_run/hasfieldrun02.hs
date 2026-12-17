@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedLabels,
-             ExistentialQuantification,
              TypeApplications #-} module Main where
 
 import Control.Monad ((>>))

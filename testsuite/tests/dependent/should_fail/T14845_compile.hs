@@ -1,4 +1,4 @@
-{-# Language GADTs, ConstraintKinds #-}
+{-# Language ConstraintKinds #-}
 {-# Language TypeOperators #-}
 module T14845 where
 

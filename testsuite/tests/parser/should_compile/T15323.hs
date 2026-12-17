@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs      #-}
 module T15323 where
 
 import Data.Eq (Eq)

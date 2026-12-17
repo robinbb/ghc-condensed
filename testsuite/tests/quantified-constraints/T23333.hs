@@ -1,5 +1,4 @@
 {-# LANGUAGE QuantifiedConstraints #-}
-{-# LANGUAGE GADTs #-}
 module T23333 where
 
 import Data.Bool (Bool, not)

@@ -1,5 +1,4 @@
 
-{-# LANGUAGE GADTSyntax #-}
 
 module GadtSyntax001 where
 

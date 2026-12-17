@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs               #-}
 {-# LANGUAGE OverloadedLists     #-}
 
 module Data.Swagger.Schema.Generator where

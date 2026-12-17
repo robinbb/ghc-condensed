@@ -1,4 +1,4 @@
-{-# LANGUAGE ExistentialQuantification, GADTs, TypeOperators #-}
+{-# LANGUAGE TypeOperators #-}
 {-  # LANGUAGE UndecidableInstances #-}
 module T15552 where
 

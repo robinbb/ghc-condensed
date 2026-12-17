@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE GADTs #-}
 #if __GLASGOW_HASKELL__ >= 907
 {-# LANGUAGE TypeAbstractions #-}
 #endif

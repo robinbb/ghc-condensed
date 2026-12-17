@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TypeOperators,
+{-# LANGUAGE TypeOperators,
              TypeApplications #-}
 
 module DumpRenamedAst where

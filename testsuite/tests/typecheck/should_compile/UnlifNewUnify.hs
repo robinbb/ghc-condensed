@@ -2,7 +2,6 @@
 {-# Language QuantifiedConstraints #-}
 {-# Language TypeApplications      #-}
 {-# Language TypeOperators         #-}
-{-# Language GADTs                 #-}
 {-# Language UndecidableInstances  #-}
 {-# LANGUAGE UnliftedNewtypes      #-}
 

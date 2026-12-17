@@ -1,5 +1,4 @@
 {-# LANGUAGE EmptyCase #-}
-{-# LANGUAGE GADTs #-}
 {-# OPTIONS_GHC -Wall #-}
 module T14813 where
 

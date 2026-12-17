@@ -1,6 +1,5 @@
 -- Test handling of extra fields in the representation due to dictionaries
 
-:set -XGADTs
 :l GADT
 
 let d = DictN (1 :: Int)

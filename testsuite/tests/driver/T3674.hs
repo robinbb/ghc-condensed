@@ -2,4 +2,4 @@
 
 module Test3674 where
 
-data Foo a where MkFoo :: Foo a
+type data Foo = MkFoo

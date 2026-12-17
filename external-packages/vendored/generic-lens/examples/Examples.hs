@@ -1,6 +1,5 @@
 {-# LANGUAGE AllowAmbiguousTypes          #-}
 {-# LANGUAGE DeriveGeneric                #-}
-{-# LANGUAGE GADTs                        #-}
 {-# LANGUAGE OverloadedLabels             #-}
 {-# LANGUAGE PartialTypeSignatures        #-}
 {-# LANGUAGE TypeApplications             #-}

@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 -- Test for GADTs and implication constraints
 

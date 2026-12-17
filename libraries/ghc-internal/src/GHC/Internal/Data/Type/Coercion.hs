@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeOperators       #-}
-{-# LANGUAGE GADTs               #-}
 {-# LANGUAGE StandaloneDeriving  #-}
 
 -----------------------------------------------------------------------------

@@ -1,5 +1,3 @@
-{-# LANGUAGE ExistentialQuantification
-  #-}
 
 module Test where
 

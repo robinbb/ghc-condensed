@@ -1,6 +1,5 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
-{-# LANGUAGE UndecidableInstances,
-             ExistentialQuantification #-}
+{-# LANGUAGE UndecidableInstances #-}
 
 -- module Formula where
 module Main where

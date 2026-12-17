@@ -6,8 +6,6 @@
 -- Portability : unknown
 --
 -- Cryptographic Message Syntax algorithms
-{-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE StandaloneDeriving #-}

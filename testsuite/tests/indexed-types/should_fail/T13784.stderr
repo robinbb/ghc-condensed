@@ -1,4 +1,4 @@
-T13784.hs:31:1: error: [GHC-08585]
+T13784.hs:30:1: error: [GHC-08585]
     • No explicit associated type or default declaration for ‘Divide’
     • In the instance declaration for ‘Divideable a (a : as)’
 

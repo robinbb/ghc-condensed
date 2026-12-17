@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE EmptyDataDecls, GADTs #-}
+{-# LANGUAGE EmptyDataDecls #-}
 
 module T4484 where
 

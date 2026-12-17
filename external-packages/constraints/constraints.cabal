@@ -46,8 +46,7 @@ library
     FunctionalDependencies,
     StandaloneDeriving,
     ConstraintKinds,
-    TypeOperators,
-    GADTs
+    TypeOperators 
 
   build-depends:
     , base           >= 4.12  && < 5

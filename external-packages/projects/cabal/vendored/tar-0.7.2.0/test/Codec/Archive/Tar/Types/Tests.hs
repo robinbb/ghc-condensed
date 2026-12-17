@@ -8,7 +8,6 @@
 -- License     :  BSD3
 --
 -----------------------------------------------------------------------------
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE TypeOperators #-}
 

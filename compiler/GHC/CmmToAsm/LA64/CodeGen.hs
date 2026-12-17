@@ -1,4 +1,3 @@
-{-# language GADTs #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE MultiWayIf #-}
 module GHC.CmmToAsm.LA64.CodeGen (

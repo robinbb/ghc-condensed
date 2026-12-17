@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TypeApplications,
+{-# LANGUAGE TypeApplications,
              TypeAbstractions #-}
 
 module T18986b where

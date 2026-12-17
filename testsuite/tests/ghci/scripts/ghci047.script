@@ -1,6 +1,5 @@
 --Testing GADTs, type families as well as a ton of crazy type stuff
 :set -Wno-redundant-constraints
-:set -XGADTs
 :set -XFunctionalDependencies
 :set -XUndecidableInstances
 data A

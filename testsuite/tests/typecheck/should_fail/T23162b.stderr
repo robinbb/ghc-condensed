@@ -1,4 +1,4 @@
-T23162b.hs:33:35: error: [GHC-83865]
+T23162b.hs:32:35: error: [GHC-83865]
     • Couldn't match expected type: LV a0 Bool
                   with actual type: LV a0 GHC.Internal.Types.Char
       The type variable ‘a0’ is ambiguous
@@ -7,9 +7,9 @@ T23162b.hs:33:35: error: [GHC-83865]
       In the first argument of ‘bar’, namely
         ‘(\ y -> eq (foo y True) (foo y 'c'))’
     • Relevant bindings include
-        y :: Proxy a0 (bound at T23162b.hs:33:14)
+        y :: Proxy a0 (bound at T23162b.hs:32:14)
 
-T23162b.hs:37:36: error: [GHC-83865]
+T23162b.hs:36:36: error: [GHC-83865]
     • Couldn't match expected type: LV a1 Bool
                   with actual type: Int -> LV a1 GHC.Internal.Types.Char
       The type variable ‘a1’ is ambiguous
@@ -20,5 +20,5 @@ T23162b.hs:37:36: error: [GHC-83865]
         ‘(\ (_z :: Int) -> foo y 'c')’
       In the expression: eq (foo y True) (\ (_z :: Int) -> foo y 'c')
     • Relevant bindings include
-        y :: Proxy a1 (bound at T23162b.hs:37:14)
+        y :: Proxy a1 (bound at T23162b.hs:36:14)
 

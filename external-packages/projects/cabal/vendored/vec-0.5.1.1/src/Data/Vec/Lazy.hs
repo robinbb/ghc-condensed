@@ -2,7 +2,6 @@
 {-# LANGUAGE CPP                    #-}
 {-# LANGUAGE EmptyCase              #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE GADTs                  #-}
 {-# LANGUAGE Safe                   #-}
 {-# LANGUAGE StandaloneDeriving     #-}
 {-# LANGUAGE UndecidableInstances   #-}

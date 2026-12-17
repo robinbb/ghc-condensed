@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ExistentialQuantification #-}
 module KAT_AFIS (tests) where
 
 import Data.String (fromString)

@@ -212,7 +212,6 @@ benchmark loading-benchmark
     ConstraintKinds
     DefaultSignatures
     EmptyDataDecls
-    GADTs
     OverloadedStrings
     PatternGuards
     StandaloneDeriving

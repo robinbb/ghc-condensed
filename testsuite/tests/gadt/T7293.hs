@@ -1,5 +1,4 @@
-{-# LANGUAGE GADTs,
-             TypeOperators #-}
+{-# LANGUAGE TypeOperators #-}
 
 module T7294 where
 

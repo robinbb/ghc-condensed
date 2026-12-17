@@ -1,4 +1,4 @@
-{-# LANGUAGE PatternGuards, ExistentialQuantification #-}
+{-# LANGUAGE PatternGuards #-}
 {-# OPTIONS_GHC -O0 #-}
 
 -- | This module captures annotations on a value, and builds a 'Capture' value.

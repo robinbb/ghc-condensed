@@ -1,5 +1,4 @@
-{-# LANGUAGE GADTs,
-             TypeOperators #-}
+{-# LANGUAGE TypeOperators #-}
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 
 module Super where

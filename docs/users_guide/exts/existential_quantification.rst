@@ -3,22 +3,15 @@
 Existentially quantified data constructors
 ------------------------------------------
 
-.. extension:: ExistentialQuantification
-    :shortdesc: Allow existentially quantified type variables in types.
-
-    :since: 6.8.1
-    :status: Included in :extension:`GHC2024`, :extension:`GHC2021`
-
-    Allow existentially quantified type variables in types.
-
 The idea of using existential quantification in data type declarations
 was suggested by Perry, and implemented in Hope+ (Nigel Perry, *The
 Implementation of Practical Functional Programming Languages*, PhD
 Thesis, University of London, 1991). It was later formalised by Laufer
 and Odersky (*Polymorphic type inference and abstract data types*,
 TOPLAS, 16(5), pp. 1411-1430, 1994). It's been in Lennart Augustsson's
-``hbc`` Haskell compiler for several years, and proved very useful.
-Here's the idea. Consider the declaration: ::
+``hbc`` Haskell compiler for several years, and proved very useful. In
+this compiler it is always available: the ``ExistentialQuantification``
+extension that enabled it is gone. Here's the idea. Consider the declaration: ::
 
       data Foo = forall a. MkFoo a (a -> Bool)
                | Nil

@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, RoleAnnotations #-}
+{-# LANGUAGE RoleAnnotations #-}
 
 module Roles11 where
 

@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 -- Test a couple of trivial things:
 --      explicit layout

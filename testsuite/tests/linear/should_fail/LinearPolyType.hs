@@ -1,5 +1,5 @@
 -- Source: https://github.com/ghc-proposals/ghc-proposals/pull/111#issuecomment-438125526
-{-# LANGUAGE LinearTypes, GADTs #-}
+{-# LANGUAGE LinearTypes #-}
 module LinearPolyType where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

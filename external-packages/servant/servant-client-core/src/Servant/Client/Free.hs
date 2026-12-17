@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs               #-}
 module Servant.Client.Free (
     client,
     ClientF (..),

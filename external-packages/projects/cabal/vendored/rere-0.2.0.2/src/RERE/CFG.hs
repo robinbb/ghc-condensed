@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP                 #-}
-{-# LANGUAGE GADTs               #-}
 {-# LANGUAGE Safe                #-}
 -- | Context free grammars, where
 -- each production is a regular-expression.

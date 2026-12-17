@@ -1,4 +1,4 @@
-{-# LANGUAGE LinearTypes, TypeOperators, GADTs,
+{-# LANGUAGE LinearTypes, TypeOperators,
              ConstraintKinds, TypeApplications #-}
 
 module T18998b where

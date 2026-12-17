@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTSyntax, ExistentialQuantification #-}
 
 -- This one should be rejected.
 -- See Note [Tracking Given equalities] in GHC.Tc.Solver.InertSet

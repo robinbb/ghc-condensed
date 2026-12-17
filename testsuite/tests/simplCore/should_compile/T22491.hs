@@ -1,5 +1,4 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE TypeOperators #-}
 module T22491 (heapster_add_block_hints, Index(..), CFG(..), Block(..), HeapsterEnv(..), PermEnv(..)) where

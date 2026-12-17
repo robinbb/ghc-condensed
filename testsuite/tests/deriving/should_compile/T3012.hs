@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, StandaloneDeriving #-}
+{-# LANGUAGE StandaloneDeriving #-}
 
 module T3012 where
 

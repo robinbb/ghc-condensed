@@ -3512,26 +3512,6 @@ data TcRnMessage where
                                 -> !Type -- ^ The parent type
                                 -> TcRnMessage
 
-  {-| TcRnGADTsDisabled is an error indicating that a GADT was declared
-    while the extension GADTs was disabled.
-
-    Test cases:
-      ghci057, T9293
-  -}
-  TcRnGADTsDisabled :: !Name -- ^ The name of the GADT
-                    -> TcRnMessage
-
-  {-| TcRnExistentialQuantificationDisabled is an error indicating that
-    a data constructor was declared with existential features while the
-    extension ExistentialQuantification was disabled.
-
-    Test cases:
-      ghci057, T9293, gadtSyntaxFail001, gadtSyntaxFail002, gadtSyntaxFail003,
-      prog006, rnfail053, T12083a
-  -}
-  TcRnExistentialQuantificationDisabled :: !DataCon -- ^ The constructor
-                                        -> TcRnMessage
-
   {-| TcRnMultipleConForNewtype is an error indicating that a newtype was
     declared with multiple constructors.
     This error is caught by the parser.

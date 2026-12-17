@@ -1,6 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
-{-# LANGUAGE ExistentialQuantification, FunctionalDependencies, PatternGuards #-}
+{-# LANGUAGE FunctionalDependencies, PatternGuards #-}
 
 module T4355 where
 

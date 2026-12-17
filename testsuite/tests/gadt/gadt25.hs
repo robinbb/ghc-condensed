@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 -- From the ghc-users mailing list
 

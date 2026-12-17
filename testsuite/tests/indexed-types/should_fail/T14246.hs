@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TypeOperators, AllowAmbiguousTypes, UndecidableInstances #-}
+{-# LANGUAGE TypeOperators, AllowAmbiguousTypes, UndecidableInstances #-}
 
 module T14246 where
 

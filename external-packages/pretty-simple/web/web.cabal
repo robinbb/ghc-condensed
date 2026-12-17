@@ -38,7 +38,6 @@ executable web
         BlockArguments
         DeriveGeneric
         EmptyCase
-        GADTs
         OverloadedLabels
         OverloadedStrings
         RecordWildCards

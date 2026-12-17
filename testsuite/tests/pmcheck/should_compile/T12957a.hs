@@ -1,5 +1,4 @@
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE GADTs #-}
 
 -- The original test case for #12957
 

@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TemplateHaskell #-}
+{-# LANGUAGE TemplateHaskell #-}
 module T13642 where
 
 import Control.Monad (Monad((>>=)))

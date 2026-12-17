@@ -1,4 +1,4 @@
-{-# LANGUAGE EmptyCase, GADTs #-}
+{-# LANGUAGE EmptyCase #-}
 
 module T13990 where
 

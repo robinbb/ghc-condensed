@@ -17,7 +17,6 @@
 
 {-# LANGUAGE
   EmptyCase,
-  GADTs,
   TypeApplications,
   TypeOperators,
   UndecidableInstances,

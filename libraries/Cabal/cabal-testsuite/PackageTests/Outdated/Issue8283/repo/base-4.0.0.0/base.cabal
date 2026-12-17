@@ -57,7 +57,7 @@ Library {
             GHC.Weak,
             GHC.Word,
             System.Timeout
-        extensions: MagicHash, ExistentialQuantification,
+        extensions: MagicHash,
                     UnboxedTuples,
                     ForeignFunctionInterface, UnliftedFFITypes,
                     GeneralizedNewtypeDeriving,

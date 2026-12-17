@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE TypeOperators, GADTs, EmptyCase #-}
+{-# LANGUAGE TypeOperators, EmptyCase #-}
 module T2431 where
 
 import Data.Bool (Bool)

@@ -1,4 +1,4 @@
-{-# Language PatternSynonyms, GADTs,
+{-# Language PatternSynonyms,
              TypeOperators #-}
 
 {-# Options_GHC -fdefer-type-errors #-}

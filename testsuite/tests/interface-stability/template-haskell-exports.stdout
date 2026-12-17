@@ -159,8 +159,6 @@ module Language.Haskell.TH where
     | NamedFieldPuns
     | ViewPatterns
     | OrPatterns
-    | GADTs
-    | GADTSyntax
     | DoAndIfThenElse
     | BlockArguments
     | ConstraintKinds
@@ -180,7 +178,6 @@ module Language.Haskell.TH where
     | DerivingVia
     | FunctionalDependencies
     | UnicodeSyntax
-    | ExistentialQuantification
     | MagicHash
     | EmptyDataDecls
     | RoleAnnotations
@@ -714,8 +711,6 @@ module Language.Haskell.TH.LanguageExtensions where
     | NamedFieldPuns
     | ViewPatterns
     | OrPatterns
-    | GADTs
-    | GADTSyntax
     | DoAndIfThenElse
     | BlockArguments
     | ConstraintKinds
@@ -735,7 +730,6 @@ module Language.Haskell.TH.LanguageExtensions where
     | DerivingVia
     | FunctionalDependencies
     | UnicodeSyntax
-    | ExistentialQuantification
     | MagicHash
     | EmptyDataDecls
     | RoleAnnotations
@@ -1403,8 +1397,6 @@ module Language.Haskell.TH.Syntax where
     | NamedFieldPuns
     | ViewPatterns
     | OrPatterns
-    | GADTs
-    | GADTSyntax
     | DoAndIfThenElse
     | BlockArguments
     | ConstraintKinds
@@ -1424,7 +1416,6 @@ module Language.Haskell.TH.Syntax where
     | DerivingVia
     | FunctionalDependencies
     | UnicodeSyntax
-    | ExistentialQuantification
     | MagicHash
     | EmptyDataDecls
     | RoleAnnotations

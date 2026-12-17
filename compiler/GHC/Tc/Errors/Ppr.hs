@@ -1619,12 +1619,6 @@ instance Diagnostic TcRnMessage where
          2 (text "instead of an instance of its parent type" <+> quotes (ppr res_ty_tmpl))
       where
         actual_res_ty = dataConOrigResTy data_con
-    TcRnGADTsDisabled tc_name -> mkSimpleDecorated $
-      text "Illegal generalised algebraic data declaration for" <+> quotes (ppr tc_name)
-    TcRnExistentialQuantificationDisabled con -> mkSimpleDecorated $
-        hang (text "Data constructor" <+> quotes (ppr con) <+>
-              text "has existential type variables, a context, or a specialised result type")
-           2 (ppr con <+> dcolon <+> ppr (dataConWrapperType con))
     TcRnMultipleConForNewtype tycon n -> mkSimpleDecorated $
       sep [text "A newtype must have exactly one constructor,",
            nest 2 $ text "but" <+> quotes (ppr tycon) <+> text "has" <+> speakN n]
@@ -2402,10 +2396,6 @@ instance Diagnostic TcRnMessage where
       -> ErrorWithoutFlag
     TcRnDataConParentTypeMismatch{}
       -> ErrorWithoutFlag
-    TcRnGADTsDisabled{}
-      -> ErrorWithoutFlag
-    TcRnExistentialQuantificationDisabled{}
-      -> ErrorWithoutFlag
     TcRnMultipleConForNewtype{}
       -> ErrorWithoutFlag
     TcRnEmptyDataDeclsDisabled{}
@@ -3037,10 +3027,6 @@ instance Diagnostic TcRnMessage where
       -> [suggestExtension LangExt.FunctionalDependencies]
     TcRnDataConParentTypeMismatch{}
       -> noHints
-    TcRnGADTsDisabled{}
-      -> [suggestExtension LangExt.GADTs]
-    TcRnExistentialQuantificationDisabled{}
-      -> [suggestAnyExtension [LangExt.ExistentialQuantification, LangExt.GADTs]]
     TcRnMultipleConForNewtype{}
       -> noHints
     TcRnEmptyDataDeclsDisabled{}

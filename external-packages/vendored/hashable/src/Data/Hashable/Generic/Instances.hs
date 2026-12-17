@@ -1,6 +1,5 @@
 {-# LANGUAGE BangPatterns,
-             TypeOperators,
-             GADTs #-}
+             TypeOperators #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 {-# LANGUAGE Safe #-}
 

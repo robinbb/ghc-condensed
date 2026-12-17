@@ -3,7 +3,6 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances      #-}
-{-# LANGUAGE GADTs                     #-}
 {-# LANGUAGE TypeApplications          #-}
 
 

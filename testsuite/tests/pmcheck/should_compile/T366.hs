@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -XGADTs #-}
 
 module T366 where
 

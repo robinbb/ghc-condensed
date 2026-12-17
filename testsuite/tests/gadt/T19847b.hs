@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeAbstractions, GADTs #-}
+{-# LANGUAGE TypeAbstractions #-}
 
 module T19847b where
 

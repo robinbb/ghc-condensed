@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedStrings, GADTs, TypeAbstractions #-}
+{-# LANGUAGE OverloadedStrings, TypeAbstractions #-}
 module Main (main) where
 
 import Control.Monad ((>>=))

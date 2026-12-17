@@ -1,4 +1,4 @@
-{-# LANGUAGE ConstraintKinds, GADTs, AllowAmbiguousTypes #-}
+{-# LANGUAGE ConstraintKinds, AllowAmbiguousTypes #-}
 
 module T17372 where
 

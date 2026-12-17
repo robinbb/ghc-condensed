@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module T15050 where
 import Data.Int (Int)
 import Prelude (type (~))

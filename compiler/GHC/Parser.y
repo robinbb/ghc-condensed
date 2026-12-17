@@ -2479,14 +2479,12 @@ And both become a HsTyVar ("Zero", DataName) after the renamer.
 gadt_constrlist :: { Located ((EpToken "where", EpToken "{", EpToken "}")
                           ,[LConDecl GhcPs]) } -- Returned in order
 
-        : 'where' '{'        gadt_constrs '}'    {% checkEmptyGADTs $
-                                                      L (comb2 $1 $4)
+        : 'where' '{'        gadt_constrs '}'    { L (comb2 $1 $4)
                                                         ((epTok $1
                                                          ,epTok $2
                                                          ,epTok $4)
                                                         , unLoc $3) }
-        | 'where' vocurly    gadt_constrs close  {% checkEmptyGADTs $
-                                                      L (comb2 $1 $3)
+        | 'where' vocurly    gadt_constrs close  { L (comb2 $1 $3)
                                                         ((epTok $1, noEpTok, noEpTok)
                                                         , unLoc $3) }
         | {- empty -}                            { noLoc (noAnn,[]) }

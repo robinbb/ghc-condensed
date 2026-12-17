@@ -1,6 +1,5 @@
 {-# LANGUAGE DeriveGeneric       #-}
 {-# LANGUAGE StandaloneDeriving  #-}
-{-# LANGUAGE GADTs               #-}
 
 module CannotDoRep0_2 where
 

@@ -1,4 +1,4 @@
-{-# LANGUAGE BangPatterns, CPP, GADTs, OverloadedStrings,
+{-# LANGUAGE BangPatterns, CPP, OverloadedStrings,
     RecordWildCards #-}
 -- |
 -- Module      :  Data.Attoparsec.ByteString.Internal

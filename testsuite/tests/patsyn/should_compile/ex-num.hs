@@ -1,6 +1,6 @@
 -- Pattern synonyms
 
-{-# LANGUAGE PatternSynonyms, GADTs #-}
+{-# LANGUAGE PatternSynonyms #-}
 module ShouldCompile where
 
 import Data.Eq ((==))

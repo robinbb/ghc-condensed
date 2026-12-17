@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 
 module Opt where
 import Control.Arrow

@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, RequiredTypeArguments, PatternSynonyms #-}
+{-# LANGUAGE RequiredTypeArguments, PatternSynonyms #-}
 
 module T27586c where
 

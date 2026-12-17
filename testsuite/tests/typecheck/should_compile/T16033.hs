@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module T16033 where
 
 f    :: (forall x. x -> forall y. y -> c) -> ()

@@ -1,4 +1,4 @@
-T15558.hs:14:15: error: [GHC-40564]
+T15558.hs:13:15: error: [GHC-40564]
     • Inaccessible code in
         a type expected by the context:
           (a ~ Bool) => ()

@@ -1,4 +1,4 @@
-{-# LANGUAGE BangPatterns, ExistentialQuantification #-}
+{-# LANGUAGE BangPatterns #-}
 -- |
 -- Module      : Data.Text.Internal.Fusion.Types
 -- Copyright   : (c) Tom Harper 2008-2009,

@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, RecordWildCards, GADTs #-}
+{-# LANGUAGE CPP, RecordWildCards #-}
 module GHCi.Server
   ( MessageHook
   , CustomMessageHandler

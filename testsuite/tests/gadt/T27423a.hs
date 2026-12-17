@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 {-# LANGUAGE RequiredTypeArguments #-}
 module T27423a where
 

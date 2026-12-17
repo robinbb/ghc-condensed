@@ -1,40 +1,21 @@
-<interactive>:4:1: error: [GHC-23894]
-    • Illegal generalised algebraic data declaration for ‘T’
-    • In the data type declaration for ‘T’
+<interactive>:4:1: error: [GHC-15013]
+    Illegal type-level data declaration
     Suggested fix:
-      Perhaps you intended to use the ‘GADTs’ extension
-      You may enable this language extension in GHCi with: :set -XGADTs
+      Perhaps you intended to use the ‘TypeData’ extension
+      You may enable this language extension in GHCi with:
+        :set -XTypeData
 
-<interactive>:4:16: error: [GHC-25709]
-    • Data constructor ‘C’ has existential type variables, a context, or a specialised result type
-        C :: T Int
-    • In the definition of data constructor ‘C’
-      In the data type declaration for ‘T’
+ghci057.hs:3:1: error: [GHC-15013]
+    Illegal type-level data declaration
     Suggested fix:
-      Enable any of the following extensions: ‘ExistentialQuantification’ or ‘GADTs’
-      You may enable these language extensions in GHCi with:
-        :set -XExistentialQuantification
-        :set -XGADTs
+      Perhaps you intended to use the ‘TypeData’ extension
+      You may enable this language extension in GHCi with:
+        :set -XTypeData
 
-ghci057.hs:5:3: error: [GHC-25709]
-    • Data constructor ‘C’ has existential type variables, a context, or a specialised result type
-        C :: T Int
-    • In the definition of data constructor ‘C’
-      In the data type declaration for ‘T’
+ghci057.hs:3:1: error: [GHC-15013]
+    Illegal type-level data declaration
     Suggested fix:
-      Enable any of the following extensions: ‘ExistentialQuantification’ or ‘GADTs’
-      You may enable these language extensions in GHCi with:
-        :set -XExistentialQuantification
-        :set -XGADTs
-
-ghci057.hs:5:3: error: [GHC-25709]
-    • Data constructor ‘C’ has existential type variables, a context, or a specialised result type
-        C :: T Int
-    • In the definition of data constructor ‘C’
-      In the data type declaration for ‘T’
-    Suggested fix:
-      Enable any of the following extensions: ‘ExistentialQuantification’ or ‘GADTs’
-      You may enable these language extensions in GHCi with:
-        :set -XExistentialQuantification
-        :set -XGADTs
+      Perhaps you intended to use the ‘TypeData’ extension
+      You may enable this language extension in GHCi with:
+        :set -XTypeData
 

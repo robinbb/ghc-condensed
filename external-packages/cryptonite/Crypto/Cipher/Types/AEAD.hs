@@ -7,7 +7,6 @@
 --
 -- AEAD cipher basic types
 --
-{-# LANGUAGE ExistentialQuantification #-}
 module Crypto.Cipher.Types.AEAD where
 
 import Data.Maybe (Maybe(Just, Nothing))

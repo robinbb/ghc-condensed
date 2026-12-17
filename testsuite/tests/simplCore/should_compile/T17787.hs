@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module T17787 where
 
 data T a where

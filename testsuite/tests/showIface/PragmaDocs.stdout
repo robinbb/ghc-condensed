@@ -29,8 +29,6 @@ docs:
          ForeignFunctionInterface
          BangPatterns
          NamedFieldPuns
-         GADTs
-         GADTSyntax
          DoAndIfThenElse
          ConstraintKinds
          StandaloneDeriving
@@ -40,7 +38,6 @@ docs:
          DeriveGeneric
          DeriveLift
          DerivingStrategies
-         ExistentialQuantification
          EmptyDataDecls
          RoleAnnotations
          GeneralizedNewtypeDeriving

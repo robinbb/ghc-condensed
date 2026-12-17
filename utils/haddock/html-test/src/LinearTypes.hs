@@ -1,6 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE LinearTypes #-}
-{-# LANGUAGE GADTs #-}
 module LinearTypes where
 
 import Prelude

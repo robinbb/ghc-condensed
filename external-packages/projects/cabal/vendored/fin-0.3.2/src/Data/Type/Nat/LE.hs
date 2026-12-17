@@ -1,5 +1,4 @@
 {-# LANGUAGE EmptyCase             #-}
-{-# LANGUAGE GADTs                 #-}
 {-# LANGUAGE Safe                  #-}
 {-# LANGUAGE StandaloneDeriving    #-}
 {-# LANGUAGE TypeOperators         #-}
