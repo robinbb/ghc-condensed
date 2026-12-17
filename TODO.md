@@ -89,12 +89,6 @@ commit.
 Each item is done as a removal commit in the shape of the previous ones and
 Moved from this list to the Done section below when it lands.
 
-- `GADTs` and `GADTSyntax`: hard-code both on (GADTSyntax is in GHC2021,
-  GADTs in GHC2024): the constructor-signature declaration form and the type
-  refinement on matching are always available, existential and
-  constraint-carrying constructors need no flag, and a test of either flag
-  being off (the "Enable the GADTs extension" errors) goes or becomes a
-  plain test of the feature; 122 corpus packages name GADTs.
 - When `-haddock` is on, `-Winvalid-haddock` is an error with no flag:
   documentation comments (`-- |`, `-- ^`, `{-| -}`) are always collected, and
   one in a position where it attaches to nothing (inside an expression, on a
@@ -149,6 +143,11 @@ Moved from this list to the Done section below when it lands.
   measurement needed since everything it implied was already on; the
   pragma went from 1,892 tree files and 1,254 corpus files, two flag-off
   tests went, and TypeFamilyDependencies stays a flag that implies nothing.
+- `GADTs` and `GADTSyntax` landed 2026-12-16 as 15982cccb1, hard-coded on
+  with ExistentialQuantification, whose one check GADTs satisfied: the
+  names went from 1,256 tree and 755 corpus files, five flag-off tests
+  went, five moved to TypeData or RoleAnnotations, and a cabal-testsuite
+  fixture whose `other-extensions` field is its point names another one.
 
 ## Won't Do
 
