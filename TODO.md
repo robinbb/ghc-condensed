@@ -89,7 +89,44 @@ commit.
 Each item is done as a removal commit in the shape of the previous ones and
 Moved from this list to the Done section below when it lands.
 
-None open (2026-12-17).
+Candidates listed 2026-12-17 from the 62 warning flags left, as finders of
+redundant or ambiguous code (the unused-code family is done). The flags
+on by default leave the tree clean, so their work is the testsuite and the
+corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
+
+- `-Wambiguous-fields` and `-Wderiving-defaults`, one commit, errors with
+  no flag (in progress 2026-12-17). An update `x { f = e }` of a field
+  several types in scope have, resolved only by the type pushed in or by a
+  signature on `x` (the type-directed disambiguation GHC deprecated,
+  proposal 366), stops the module (GHC-02256); the fix is a qualified
+  field (`x { M.f = e }`, the current module's own name included) or a
+  field set only one type has. A newtype's deriving clause with no
+  strategy for a class stock deriving cannot handle, under both
+  DeriveAnyClass and GeneralizedNewtypeDeriving, stops the module
+  (GHC-20042); GHC picked DeriveAnyClass. The fix is a
+  strategy (`deriving anyclass`, `deriving newtype`). Both on by default.
+- `-Wnoncanonical-monad-instances` and `-Wnoncanonical-monoid-instances`:
+  a `return`, `(>>)` or `mappend` defined other than as `pure`, `(*>)` or
+  `(<>)`, a second definition that can disagree with the first. On by
+  default; the fix deletes the definition (the class default is the
+  canonical one).
+- `-Wview-pattern-signatures`: `f (g -> p :: t)`, which proposal 281
+  reparses; the fix is parentheses. On by default.
+- `-Wunrecognised-modifiers` and `-Wdeprecated-pragmas`: a modifier of an
+  unexpected kind (`a %True -> a`), and a SPECIALISE pragma with several
+  comma-separated signatures; the pair of the pragma errors. On by
+  default.
+- `-Wincomplete-export-warnings` (a name deprecated through some export
+  paths only), `-Wimplicit-rhs-quantification` (a type synonym's
+  right-hand side quantifying a variable its head does not bind, on by
+  default) and `-Wunticked-promoted-constructors` (a promoted constructor
+  written without its tick): measure first.
+- `-Wterm-variable-capture`: an implicitly quantified type variable named
+  like a term variable in scope, which RequiredTypeArguments reads as the
+  term; 137 tree and 1,257 corpus sites on 2026-12-03.
+- `-Wname-shadowing` (in `-Wall`): a binding that hides another of the
+  same name; the largest ambiguity finder left, unmeasured, likely the
+  biggest rewrite of the set.
 
 ## Done
 
