@@ -1,6 +1,5 @@
 -- default method, hs-boot
 {-# LANGUAGE AllowAmbiguousTypes #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeApplications #-}
 unit common where
   module Class where

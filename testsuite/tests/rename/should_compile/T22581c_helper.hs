@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeData, TypeFamilies #-}
+{-# LANGUAGE TypeData #-}
 
 module T22581c_helper (K(T), C((#), Tf, Df)) where
 

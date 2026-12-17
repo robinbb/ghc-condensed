@@ -1,4 +1,4 @@
-{-# LANGUAGE BangPatterns, CPP, TypeFamilies,
+{-# LANGUAGE BangPatterns, CPP,
     GADTs #-}
 #if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE Trustworthy #-} -- Imports internal modules

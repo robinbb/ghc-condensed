@@ -1,4 +1,4 @@
-{-# LANGUAGE ImplicitParams, TypeFamilies #-}
+{-# LANGUAGE ImplicitParams #-}
 module T3540 where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

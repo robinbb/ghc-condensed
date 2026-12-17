@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module VisFlag3 where
 

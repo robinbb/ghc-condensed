@@ -1,5 +1,4 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE TypeFamilies               #-}
 module Servant.Server.Internal.DelayedIO where
 
 import Control.Monad ((>>=))

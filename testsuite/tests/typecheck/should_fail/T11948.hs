@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 -- Inference failed under NoMonoLocalBinds (#11948 comment:2); a local binding
 -- is never generalised here, so the module is accepted.
 

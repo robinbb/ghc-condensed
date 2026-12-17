@@ -141,7 +141,6 @@ library
                        RecordWildCards
                        StandaloneDeriving
                        TupleSections
-                       TypeFamilies
                        TypeOperators
                        ViewPatterns
   other-extensions:

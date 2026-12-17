@@ -1,6 +1,5 @@
 {-# LANGUAGE UnboxedSums #-}
 {-# LANGUAGE UnboxedTuples #-}
-{-# LANGUAGE TypeFamilies #-}
 module KindSigs where
 
 import Data.Maybe (Maybe)

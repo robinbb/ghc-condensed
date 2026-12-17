@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeApplications, TypeFamilies #-}
+{-# LANGUAGE TypeApplications #-}
 
 module RepPolyArgument where
 

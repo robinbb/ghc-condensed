@@ -1,5 +1,5 @@
 {-# LANGUAGE GADTs, TypeOperators,
-             TypeFamilies, TypeApplications #-}
+             TypeApplications #-}
 
 module DumpRenamedAst where
 import Data.Either (Either)

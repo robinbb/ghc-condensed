@@ -1,4 +1,4 @@
-T15243.hs:(8,2)-(14,7): Splicing declarations
+T15243.hs:(7,2)-(13,7): Splicing declarations
     [d| type F :: k -> k
         
         type family F a where

@@ -1,5 +1,4 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE TypeFamilies #-}
 module Bug466 where
 
 import Prelude

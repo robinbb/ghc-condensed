@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module ControlMonadClassesState where
 
 import Data.Bool (Bool(False, True))

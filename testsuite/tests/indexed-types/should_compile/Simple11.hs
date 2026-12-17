@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module Simple11 where
 

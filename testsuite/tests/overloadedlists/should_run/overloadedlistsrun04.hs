@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedLists, TypeFamilies #-}
+{-# LANGUAGE OverloadedLists #-}
 
 import Data.Eq ((==))
 import Control.Monad ((>>))

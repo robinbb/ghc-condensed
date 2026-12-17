@@ -1,5 +1,5 @@
 
-{-# LANGUAGE TypeFamilies, GHCForeignImportPrim, MagicHash,
+{-# LANGUAGE GHCForeignImportPrim, MagicHash,
              UnliftedFFITypes #-}
 
 module Cc015 where

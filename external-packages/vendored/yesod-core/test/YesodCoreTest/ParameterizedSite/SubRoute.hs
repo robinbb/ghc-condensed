@@ -1,5 +1,5 @@
 {-# LANGUAGE
-    TypeFamilies, QuasiQuotes, TemplateHaskell
+    QuasiQuotes, TemplateHaskell
   , OverloadedStrings, StandaloneDeriving
   , ViewPatterns, UndecidableInstances, ConstraintKinds
   #-}

@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, GADTs #-}
+{-# LANGUAGE GADTs #-}
 
 module Dep3 where
 

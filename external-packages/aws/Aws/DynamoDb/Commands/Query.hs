@@ -1,5 +1,4 @@
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE TypeFamilies    #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Aws.DynamoDb.Commands.Query

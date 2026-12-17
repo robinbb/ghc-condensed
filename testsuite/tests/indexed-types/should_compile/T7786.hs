@@ -1,6 +1,6 @@
 {-# LANGUAGE GADTs, ConstraintKinds,
              TypeOperators,
-             TypeFamilies, UndecidableInstances #-}
+             UndecidableInstances #-}
 module T7786 where
 
 import Control.Monad (fail, (>>=))

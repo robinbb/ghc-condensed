@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 -- | Control version of Types that is not imported
 -- All these declarations should show up in the output
 module Spec.TypesUnused.TypesUnused where

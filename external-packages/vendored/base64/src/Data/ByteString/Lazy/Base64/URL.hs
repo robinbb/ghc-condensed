@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE TypeFamilies #-}
 -- |
 -- Module       : Data.ByteString.Lazy.Base64.URL
 -- Copyright    : (c) 2019-2026 Emily Pillmore

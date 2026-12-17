@@ -1,4 +1,4 @@
-{-# LANGUAGE UndecidableInstances, TypeFamilies #-}
+{-# LANGUAGE UndecidableInstances #-}
 
 module T21302 where
 

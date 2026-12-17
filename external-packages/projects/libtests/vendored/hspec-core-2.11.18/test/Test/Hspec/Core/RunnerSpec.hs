@@ -1,6 +1,5 @@
 {-# OPTIONS_GHC -Wno-deprecations #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE ConstraintKinds #-}
 module Test.Hspec.Core.RunnerSpec (spec) where
 

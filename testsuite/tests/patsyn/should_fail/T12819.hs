@@ -1,4 +1,4 @@
-{-# LANGUAGE PatternSynonyms, ViewPatterns, TypeFamilies #-}
+{-# LANGUAGE PatternSynonyms, ViewPatterns #-}
 
 module T12819 where
 

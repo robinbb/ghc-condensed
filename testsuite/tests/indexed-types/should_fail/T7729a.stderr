@@ -1,11 +1,11 @@
-T7729a.hs:31:3: warning: [GHC-22705] [-Wnoncanonical-monad-instances (in -Wdefault)]
+T7729a.hs:30:3: warning: [GHC-22705] [-Wnoncanonical-monad-instances (in -Wdefault)]
     Noncanonical ‘pure = return’ definition detected
     in the instance declaration for ‘Applicative (Rand m)’.
     Suggested fix:
       Move definition from ‘return’ to ‘pure’
       See also: https://gitlab.haskell.org/ghc/ghc/-/wikis/proposal/monad-of-no-return
 
-T7729a.hs:35:3: warning: [GHC-22705] [-Wnoncanonical-monad-instances (in -Wdefault)]
+T7729a.hs:34:3: warning: [GHC-22705] [-Wnoncanonical-monad-instances (in -Wdefault)]
     Noncanonical ‘return’ definition detected
     in the instance declaration for ‘Monad (Rand m)’.
     ‘return’ will eventually be removed in favour of ‘pure’
@@ -13,7 +13,7 @@ T7729a.hs:35:3: warning: [GHC-22705] [-Wnoncanonical-monad-instances (in -Wdefau
       Either remove definition for ‘return’ (recommended) or define as ‘return = pure’
       See also: https://gitlab.haskell.org/ghc/ghc/-/wikis/proposal/monad-of-no-return
 
-T7729a.hs:43:25: error: [GHC-83865]
+T7729a.hs:42:25: error: [GHC-83865]
     • Couldn't match type: BasePrimMonad m
                      with: t0 (BasePrimMonad m)
       Expected: BasePrimMonad (Rand m) a
@@ -22,7 +22,7 @@ T7729a.hs:43:25: error: [GHC-83865]
       In the expression: liftPrim (lift x)
       In an equation for ‘liftPrim’: liftPrim x = liftPrim (lift x)
     • Relevant bindings include
-        x :: BasePrimMonad (Rand m) a (bound at T7729a.hs:43:12)
+        x :: BasePrimMonad (Rand m) a (bound at T7729a.hs:42:12)
         liftPrim :: BasePrimMonad (Rand m) a -> Rand m a
-          (bound at T7729a.hs:43:3)
+          (bound at T7729a.hs:42:3)
 

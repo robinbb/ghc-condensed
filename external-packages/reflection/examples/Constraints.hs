@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, TypeOperators, ConstraintKinds, UndecidableInstances, CPP #-}
+{-# LANGUAGE TypeOperators, ConstraintKinds, UndecidableInstances, CPP #-}
 module Constraints where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

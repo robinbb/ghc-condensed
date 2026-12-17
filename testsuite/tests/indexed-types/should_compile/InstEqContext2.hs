@@ -1,6 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
-{-# LANGUAGE TypeFamilies, TypeOperators, EmptyDataDecls #-}
+{-# LANGUAGE TypeOperators, EmptyDataDecls #-}
 
 module InstEqContext2  where 
 

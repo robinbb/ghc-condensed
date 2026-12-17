@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeOperators, TypeFamilies,
+{-# LANGUAGE TypeOperators,
              ConstraintKinds #-}
 
 module T11249 where

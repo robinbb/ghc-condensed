@@ -19,8 +19,7 @@
 
 -- | Module "Trampoline" defines the pipe computations and their basic building blocks.
 
-{-# LANGUAGE TypeFamilies,
-             UndecidableInstances
+{-# LANGUAGE UndecidableInstances
  #-}
 
 {-   Somewhere we get:

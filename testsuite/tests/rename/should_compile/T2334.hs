@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies,EmptyDataDecls #-}
+{-# LANGUAGE EmptyDataDecls #-}
 module Test where
 
 import Prelude (type (~))

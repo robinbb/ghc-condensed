@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, StandaloneDeriving, GADTs #-}
+{-# LANGUAGE StandaloneDeriving, GADTs #-}
 module Main where
 
 import Control.Monad ((>>))

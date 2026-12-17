@@ -1,4 +1,4 @@
-{-# LANGUAGE TupleSections,TypeFamilies #-}
+{-# LANGUAGE TupleSections #-}
 {-# LANGUAGE PatternGuards #-}
 module AnnotationTuple (foo) where
 

@@ -812,7 +812,7 @@ We can give the kind of a datatype written in GADT-syntax (see
   data T :: Type -> Type where ...
 
 There are a number of restrictions around these *return kinds*. The text below
-considers :extension:`UnliftedNewtypes` and data families (enabled by :extension:`TypeFamilies`).
+considers :extension:`UnliftedNewtypes` and data families.
 The discussion also assumes familiarity with :ref:`representation polymorphism <runtime-rep>`.
 
 1. ``data`` and ``data instance`` declarations must have return kinds that

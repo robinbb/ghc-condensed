@@ -1,4 +1,4 @@
-{-# LANGUAGE MagicHash, UnboxedTuples, TypeFamilies,
+{-# LANGUAGE MagicHash, UnboxedTuples,
   FunctionalDependencies,
   UndecidableInstances #-}
 module T14185 where

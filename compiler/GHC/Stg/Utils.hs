@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, TypeFamilies #-}
+{-# LANGUAGE CPP #-}
 
 module GHC.Stg.Utils
     ( mkStgAltTypeFromStgAlts

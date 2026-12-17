@@ -1,5 +1,4 @@
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE TypeFamilies #-}
 module T13780a where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

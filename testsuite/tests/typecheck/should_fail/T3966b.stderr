@@ -1,14 +1,14 @@
-T3966b.hs:8:10: error: [GHC-40091]
+T3966b.hs:7:10: error: [GHC-40091]
     • Unusable UNPACK pragma on the first argument of ‘MkT’
     • In the definition of data constructor ‘MkT’
       In the data type declaration for ‘T’
 
-T3966b.hs:11:3: error: [GHC-40091]
+T3966b.hs:10:3: error: [GHC-40091]
     • Unusable UNPACK pragma on the first argument of ‘MkG’
     • In the definition of data constructor ‘MkG’
       In the data type declaration for ‘G’
 
-T3966b.hs:14:12: error: [GHC-40091]
+T3966b.hs:13:12: error: [GHC-40091]
     • Unusable UNPACK pragma on the first argument of ‘MkR’
     • In the definition of data constructor ‘MkR’
       In the data type declaration for ‘R’

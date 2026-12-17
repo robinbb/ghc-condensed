@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE TypeFamilies, TypeOperators, EmptyDataDecls #-}
+{-# LANGUAGE TypeOperators, EmptyDataDecls #-}
 
 module T4174 where
 

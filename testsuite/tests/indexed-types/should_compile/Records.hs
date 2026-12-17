@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 -- See #1204
 

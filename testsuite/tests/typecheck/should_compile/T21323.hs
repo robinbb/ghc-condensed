@@ -2,7 +2,6 @@
 {-# Language GADTs                    #-}
 {-# Language QuantifiedConstraints    #-}
 {-# Language TypeApplications         #-}
-{-# Language TypeFamilies             #-}
 
 module T21323 where
 

@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TypeFamilies #-} -- Remove this line and the code compiles.
+{-# LANGUAGE GADTs #-} -- Remove this line and the code compiles.
 
 module T11700 where
 

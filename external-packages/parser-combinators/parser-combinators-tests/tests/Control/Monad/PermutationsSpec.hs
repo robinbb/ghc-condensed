@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module Control.Monad.PermutationsSpec (spec) where
 

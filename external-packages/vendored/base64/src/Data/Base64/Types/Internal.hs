@@ -1,4 +1,3 @@
-{-# language TypeFamilies #-}
 -- |
 -- Module       : Data.ByteString.Base64.Types.Internal
 -- Copyright    : (c) 2019-2026 Emily Pillmore

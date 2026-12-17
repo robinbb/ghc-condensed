@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, LiberalTypeSynonyms #-}
+{-# LANGUAGE LiberalTypeSynonyms #-}
                            -- ^ crucial for exercising the code paths to be
                            --   tested here
 

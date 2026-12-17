@@ -20,7 +20,6 @@ any unsafe features. Therefore, we mark the module as trustworthy.
 #endif
 
 -- For the IsList and IsString instances
-{-# LANGUAGE TypeFamilies #-}
 
 -----------------------------------------------------------------------------
 

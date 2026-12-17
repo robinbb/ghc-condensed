@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 {-# OPTIONS_GHC -O -fno-worker-wrapper -funfolding-creation-threshold=50 #-}
 {-# OPTIONS_GHC -dno-typeable-binds -fexpose-overloaded-unfoldings #-}
 

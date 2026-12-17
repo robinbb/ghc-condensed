@@ -1,4 +1,4 @@
-{-# LANGUAGE PartialTypeSignatures, TypeFamilies, NamedWildCards, ConstraintKinds #-}
+{-# LANGUAGE PartialTypeSignatures, NamedWildCards, ConstraintKinds #-}
 module NamedWildcardsNotInMonotype where
 
 import Data.Eq ((==))

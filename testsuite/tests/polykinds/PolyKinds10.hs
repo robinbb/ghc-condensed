@@ -1,6 +1,5 @@
 {-# LANGUAGE TypeOperators              #-}
 {-# LANGUAGE GADTs                      #-}
-{-# LANGUAGE TypeFamilies               #-}
 
 module Main where
 

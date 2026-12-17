@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, ConstraintKinds #-}
+{-# LANGUAGE ConstraintKinds #-}
 {-# OPTIONS_GHC -Wmissing-signatures #-}  -- Report f's inferred type
 
 module T8889 where

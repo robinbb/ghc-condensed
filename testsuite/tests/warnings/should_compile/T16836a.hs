@@ -1,6 +1,5 @@
 {-# OPTIONS_GHC -Wimplicit-field-strictness #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 module T16836a where
 

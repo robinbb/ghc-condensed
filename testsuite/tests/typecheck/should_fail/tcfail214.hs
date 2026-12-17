@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, ConstraintKinds #-}
+{-# LANGUAGE ConstraintKinds #-}
 module ShouldFail where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

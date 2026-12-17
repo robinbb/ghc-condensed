@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeOperators, TypeFamilies #-}
+{-# LANGUAGE TypeOperators #-}
 module TcTypeNatSimple where
 import Data.Function (id)
 import GHC.TypeLits

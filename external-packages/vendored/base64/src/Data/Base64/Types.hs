@@ -1,4 +1,3 @@
-{-# language TypeFamilies #-}
 {-# language UndecidableInstances #-}
 -- |
 -- Module       : Data.ByteString.Base64.Types

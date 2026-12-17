@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T16326_TH where
 
 import Control.Monad ((>>), (>>=))

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module OverloadedRecFlds10_C (F(..)) where
 
 import Data.Char (Char)

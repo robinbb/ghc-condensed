@@ -1,4 +1,4 @@
-{-# language ConstraintKinds, TypeFamilies,
+{-# language ConstraintKinds,
     UndecidableInstances, DeriveFunctor #-}
 
 module T13320 where

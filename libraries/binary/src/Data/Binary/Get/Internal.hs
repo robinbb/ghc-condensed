@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, MagicHash, BangPatterns, TypeFamilies #-}
+{-# LANGUAGE CPP, MagicHash, BangPatterns #-}
 
 -- CPP C style pre-precessing, the #if defined lines
 -- MagicHash the (# unboxing #), also needs GHC.primitives

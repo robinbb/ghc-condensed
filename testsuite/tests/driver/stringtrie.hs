@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 
 import Prelude (fromInteger)
 import Data.List (foldl, length, map, reverse, take, unlines, (++))

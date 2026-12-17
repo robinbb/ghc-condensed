@@ -1,5 +1,4 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE TypeFamilies #-}
 
 -- Unification yielding a coercion under a forall
 

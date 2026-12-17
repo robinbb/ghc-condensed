@@ -4,7 +4,6 @@
 
 -}
 
-{-# LANGUAGE TypeFamilies #-}
 
 -- | Typechecking annotations
 module GHC.Tc.Gen.Annotation ( tcAnnotations ) where

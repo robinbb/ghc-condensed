@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, TypeOperators #-}
+{-# LANGUAGE TypeOperators #-}
 module T10704a where
 
 import Data.Either (Either)

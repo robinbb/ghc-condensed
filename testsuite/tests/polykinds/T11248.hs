@@ -1,7 +1,7 @@
 {-# OPTIONS_GHC -O #-}
   -- #11248, comment:6 showed that this tests failed with -O
 
-{-# LANGUAGE TypeOperators, TypeFamilies,
+{-# LANGUAGE TypeOperators,
              ConstraintKinds #-}
 
 module T11248 where

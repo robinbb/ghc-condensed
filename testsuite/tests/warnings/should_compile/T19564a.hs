@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -Wmissing-kind-signatures #-}
-{-# LANGUAGE GADTs, TypeFamilies #-}
+{-# LANGUAGE GADTs #-}
 -- without standalone kind signatures: warnings
 module T19564a where
 

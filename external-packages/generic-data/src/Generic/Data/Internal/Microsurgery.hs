@@ -1,6 +1,5 @@
 {-# LANGUAGE
     AllowAmbiguousTypes,
-    TypeFamilies,
     TypeOperators,
     UndecidableInstances #-}
 

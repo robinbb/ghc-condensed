@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 unit f where
     module F where
         type family F a

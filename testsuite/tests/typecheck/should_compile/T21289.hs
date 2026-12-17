@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T21289 where
 
 import Data.Bool (Bool(False, True))

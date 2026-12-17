@@ -1,7 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-} -- the module name is a lie!!!
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE ViewPatterns #-}
 {-# LANGUAGE TypeOperators #-}
 

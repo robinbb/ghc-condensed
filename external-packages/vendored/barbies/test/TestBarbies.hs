@@ -1,5 +1,4 @@
 {-# LANGUAGE DeriveAnyClass       #-}
-{-# LANGUAGE TypeFamilies         #-}
 {-# LANGUAGE UndecidableInstances #-}
 module TestBarbies
   ( Barbies.Void

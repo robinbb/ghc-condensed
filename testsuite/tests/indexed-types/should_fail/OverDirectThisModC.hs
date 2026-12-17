@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 -- Tests that we check family instance consistency between
 -- type family instances defined in the currently compiled module
 -- and the direct imports.

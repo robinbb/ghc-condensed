@@ -6,7 +6,6 @@
 
 {-# OPTIONS_GHC -freduction-depth=400 #-}
 
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE TypeOperators #-}
 

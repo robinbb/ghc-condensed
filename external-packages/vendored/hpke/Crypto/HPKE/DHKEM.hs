@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 -- | DHKEM as an instance of @crypton@'s 'KEM' class.
 --

@@ -1,4 +1,4 @@
-{-# language TemplateHaskell, ViewPatterns, OverloadedStrings, TypeFamilies #-}
+{-# language TemplateHaskell, ViewPatterns, OverloadedStrings #-}
 
 -- | @Hierarchy@ split fragment focused on the @AdminR@ parent. Shows the
 -- finer-grained helpers — @mkRenderRouteInstanceOpts@ /

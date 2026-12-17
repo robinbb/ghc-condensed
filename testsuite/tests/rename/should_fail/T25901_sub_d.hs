@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T25901_sub_d where
 

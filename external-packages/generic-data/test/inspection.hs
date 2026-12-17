@@ -12,7 +12,7 @@
     TemplateHaskell
     #-}
 
-{-# LANGUAGE TypeOperators, TypeFamilies #-}
+{-# LANGUAGE TypeOperators #-}
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Applicative (liftA2)

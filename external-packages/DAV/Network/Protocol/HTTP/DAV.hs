@@ -19,7 +19,7 @@
 {-# LANGUAGE OverloadedStrings, ConstraintKinds,
              QuasiQuotes, GeneralizedNewtypeDeriving,
              UndecidableInstances,
-             TypeFamilies, CPP #-}
+             CPP #-}
 
 module Network.Protocol.HTTP.DAV (
     DAVT(..)

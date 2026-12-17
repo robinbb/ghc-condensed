@@ -1,4 +1,4 @@
-T15874.hs:12:26: error: [GHC-54180]
+T15874.hs:11:26: error: [GHC-54180]
     Unused quantified type variable ‘(var :: Var)’
     In the declaration for type synonym ‘Varianced’
 

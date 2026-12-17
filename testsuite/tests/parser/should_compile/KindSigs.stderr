@@ -11,9 +11,9 @@
      (EpTok
       (EpaSpan { <no location info> }))
      (EpTok
-      (EpaSpan { KindSigs.hs:4:1-6 }))
+      (EpaSpan { KindSigs.hs:3:1-6 }))
      (EpTok
-      (EpaSpan { KindSigs.hs:4:17-21 }))
+      (EpaSpan { KindSigs.hs:3:17-21 }))
      ((,,)
       (EpTok (EpaSpan { <no location info> }))
       (EpTok (EpaSpan { <no location info> }))
@@ -22,19 +22,19 @@
      []
      (Just
       ((,)
-       { KindSigs.hs:38:1 }
-       { KindSigs.hs:37:8-11 })))
+       { KindSigs.hs:37:1 }
+       { KindSigs.hs:36:8-11 })))
     (EpaCommentsBalanced
      []
      []))
    (EpVirtualBraces
-    (EpaSpan { KindSigs.hs:6:1 }))
+    (EpaSpan { KindSigs.hs:5:1 }))
    (Nothing)
    (Nothing))
   (Just
    (L
     (EpAnn
-     (EpaSpan { KindSigs.hs:4:8-15 })
+     (EpaSpan { KindSigs.hs:3:8-15 })
      []
      (EpaComments
       []))
@@ -42,7 +42,72 @@
   (Nothing)
   [(L
     (EpAnn
-     (EpaSpan { KindSigs.hs:6:1-25 })
+     (EpaSpan { KindSigs.hs:5:1-25 })
+     []
+     (EpaComments
+      []))
+    (ImportDecl
+     (XImportDeclPass
+      (EpAnnImportDecl
+       (EpTok
+        (EpaSpan { KindSigs.hs:5:1-6 }))
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       ((,,,)
+        (EpTok
+         (EpaSpan { <no location info> }))
+        (EpTok (EpaSpan { KindSigs.hs:5:19 }))
+        (EpTok (EpaSpan { KindSigs.hs:5:25 }))
+        []))
+      (NoSourceText)
+      (UserWrittenImport))
+     (L
+      (EpAnn
+       (EpaSpan { KindSigs.hs:5:8-17 })
+       []
+       (EpaComments
+        []))
+      {HsModuleName: Data.Maybe})
+     (NoRawPkgQual)
+     (NotBoot)
+     (False)
+     (NotQualified)
+     (Nothing)
+     (Just
+      ((,)
+       (Exactly)
+       [(L
+         (EpAnn
+          (EpaSpan { KindSigs.hs:5:20-24 })
+          []
+          (EpaComments
+           []))
+         (IEThingAbs
+          (Nothing)
+          (L
+           (EpAnn
+            (EpaSpan { KindSigs.hs:5:20-24 })
+            []
+            (EpaComments
+             []))
+           (IEName
+            (NoExtField)
+            (L
+             (EpAnn
+              (EpaSpan { KindSigs.hs:5:20-24 })
+              (NameAnnTrailing
+               [])
+              (EpaComments
+               []))
+             (Unqual
+              {OccName: Maybe}))))
+          (Nothing)))]))))
+  ,(L
+    (EpAnn
+     (EpaSpan { KindSigs.hs:6:1-36 })
      []
      (EpaComments
       []))
@@ -59,18 +124,18 @@
        ((,,,)
         (EpTok
          (EpaSpan { <no location info> }))
-        (EpTok (EpaSpan { KindSigs.hs:6:19 }))
-        (EpTok (EpaSpan { KindSigs.hs:6:25 }))
+        (EpTok (EpaSpan { KindSigs.hs:6:18 }))
+        (EpTok (EpaSpan { KindSigs.hs:6:36 }))
         []))
       (NoSourceText)
       (UserWrittenImport))
      (L
       (EpAnn
-       (EpaSpan { KindSigs.hs:6:8-17 })
+       (EpaSpan { KindSigs.hs:6:8-16 })
        []
        (EpaComments
         []))
-      {HsModuleName: Data.Maybe})
+      {HsModuleName: Data.Bool})
      (NoRawPkgQual)
      (NotBoot)
      (False)
@@ -81,15 +146,23 @@
        (Exactly)
        [(L
          (EpAnn
-          (EpaSpan { KindSigs.hs:6:20-24 })
+          (EpaSpan { KindSigs.hs:6:19-35 })
           []
           (EpaComments
            []))
-         (IEThingAbs
-          (Nothing)
+         (IEThingWith
+          ((,)
+           (Nothing)
+           ((,,,)
+            (EpTok (EpaSpan { KindSigs.hs:6:23 }))
+            (EpTok
+             (EpaSpan { <no location info> }))
+            (EpTok
+             (EpaSpan { <no location info> }))
+            (EpTok (EpaSpan { KindSigs.hs:6:35 }))))
           (L
            (EpAnn
-            (EpaSpan { KindSigs.hs:6:20-24 })
+            (EpaSpan { KindSigs.hs:6:19-22 })
             []
             (EpaComments
              []))
@@ -97,17 +170,54 @@
             (NoExtField)
             (L
              (EpAnn
-              (EpaSpan { KindSigs.hs:6:20-24 })
+              (EpaSpan { KindSigs.hs:6:19-22 })
               (NameAnnTrailing
                [])
               (EpaComments
                []))
              (Unqual
-              {OccName: Maybe}))))
+              {OccName: Bool}))))
+          (NoIEWildcard)
+          [(L
+            (EpAnn
+             (EpaSpan { KindSigs.hs:6:24-28 })
+             [(AddCommaAnn
+               (EpTok
+                (EpaSpan { KindSigs.hs:6:29 })))]
+             (EpaComments
+              []))
+            (IEName
+             (NoExtField)
+             (L
+              (EpAnn
+               (EpaSpan { KindSigs.hs:6:24-28 })
+               (NameAnnTrailing
+                [])
+               (EpaComments
+                []))
+              (Unqual
+               {OccName: False}))))
+          ,(L
+            (EpAnn
+             (EpaSpan { KindSigs.hs:6:31-34 })
+             []
+             (EpaComments
+              []))
+            (IEName
+             (NoExtField)
+             (L
+              (EpAnn
+               (EpaSpan { KindSigs.hs:6:31-34 })
+               (NameAnnTrailing
+                [])
+               (EpaComments
+                []))
+              (Unqual
+               {OccName: True}))))]
           (Nothing)))]))))
   ,(L
     (EpAnn
-     (EpaSpan { KindSigs.hs:7:1-36 })
+     (EpaSpan { KindSigs.hs:7:1-21 })
      []
      (EpaComments
       []))
@@ -124,124 +234,14 @@
        ((,,,)
         (EpTok
          (EpaSpan { <no location info> }))
-        (EpTok (EpaSpan { KindSigs.hs:7:18 }))
-        (EpTok (EpaSpan { KindSigs.hs:7:36 }))
+        (EpTok (EpaSpan { KindSigs.hs:7:17 }))
+        (EpTok (EpaSpan { KindSigs.hs:7:21 }))
         []))
       (NoSourceText)
       (UserWrittenImport))
      (L
       (EpAnn
-       (EpaSpan { KindSigs.hs:7:8-16 })
-       []
-       (EpaComments
-        []))
-      {HsModuleName: Data.Bool})
-     (NoRawPkgQual)
-     (NotBoot)
-     (False)
-     (NotQualified)
-     (Nothing)
-     (Just
-      ((,)
-       (Exactly)
-       [(L
-         (EpAnn
-          (EpaSpan { KindSigs.hs:7:19-35 })
-          []
-          (EpaComments
-           []))
-         (IEThingWith
-          ((,)
-           (Nothing)
-           ((,,,)
-            (EpTok (EpaSpan { KindSigs.hs:7:23 }))
-            (EpTok
-             (EpaSpan { <no location info> }))
-            (EpTok
-             (EpaSpan { <no location info> }))
-            (EpTok (EpaSpan { KindSigs.hs:7:35 }))))
-          (L
-           (EpAnn
-            (EpaSpan { KindSigs.hs:7:19-22 })
-            []
-            (EpaComments
-             []))
-           (IEName
-            (NoExtField)
-            (L
-             (EpAnn
-              (EpaSpan { KindSigs.hs:7:19-22 })
-              (NameAnnTrailing
-               [])
-              (EpaComments
-               []))
-             (Unqual
-              {OccName: Bool}))))
-          (NoIEWildcard)
-          [(L
-            (EpAnn
-             (EpaSpan { KindSigs.hs:7:24-28 })
-             [(AddCommaAnn
-               (EpTok
-                (EpaSpan { KindSigs.hs:7:29 })))]
-             (EpaComments
-              []))
-            (IEName
-             (NoExtField)
-             (L
-              (EpAnn
-               (EpaSpan { KindSigs.hs:7:24-28 })
-               (NameAnnTrailing
-                [])
-               (EpaComments
-                []))
-              (Unqual
-               {OccName: False}))))
-          ,(L
-            (EpAnn
-             (EpaSpan { KindSigs.hs:7:31-34 })
-             []
-             (EpaComments
-              []))
-            (IEName
-             (NoExtField)
-             (L
-              (EpAnn
-               (EpaSpan { KindSigs.hs:7:31-34 })
-               (NameAnnTrailing
-                [])
-               (EpaComments
-                []))
-              (Unqual
-               {OccName: True}))))]
-          (Nothing)))]))))
-  ,(L
-    (EpAnn
-     (EpaSpan { KindSigs.hs:8:1-21 })
-     []
-     (EpaComments
-      []))
-    (ImportDecl
-     (XImportDeclPass
-      (EpAnnImportDecl
-       (EpTok
-        (EpaSpan { KindSigs.hs:8:1-6 }))
-       (Nothing)
-       (Nothing)
-       (Nothing)
-       (Nothing)
-       (Nothing)
-       ((,,,)
-        (EpTok
-         (EpaSpan { <no location info> }))
-        (EpTok (EpaSpan { KindSigs.hs:8:17 }))
-        (EpTok (EpaSpan { KindSigs.hs:8:21 }))
-        []))
-      (NoSourceText)
-      (UserWrittenImport))
-     (L
-      (EpAnn
-       (EpaSpan { KindSigs.hs:8:8-15 })
+       (EpaSpan { KindSigs.hs:7:8-15 })
        []
        (EpaComments
         []))
@@ -256,7 +256,7 @@
        (Exactly)
        [(L
          (EpAnn
-          (EpaSpan { KindSigs.hs:8:18-20 })
+          (EpaSpan { KindSigs.hs:7:18-20 })
           []
           (EpaComments
            []))
@@ -264,7 +264,7 @@
           (Nothing)
           (L
            (EpAnn
-            (EpaSpan { KindSigs.hs:8:18-20 })
+            (EpaSpan { KindSigs.hs:7:18-20 })
             []
             (EpaComments
              []))
@@ -272,7 +272,7 @@
             (NoExtField)
             (L
              (EpAnn
-              (EpaSpan { KindSigs.hs:8:18-20 })
+              (EpaSpan { KindSigs.hs:7:18-20 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -282,7 +282,7 @@
           (Nothing)))]))))
   ,(L
     (EpAnn
-     (EpaSpan { KindSigs.hs:10:1-16 })
+     (EpaSpan { KindSigs.hs:9:1-16 })
      []
      (EpaComments
       []))
@@ -290,7 +290,7 @@
      (XImportDeclPass
       (EpAnnImportDecl
        (EpTok
-        (EpaSpan { KindSigs.hs:10:1-6 }))
+        (EpaSpan { KindSigs.hs:9:1-6 }))
        (Nothing)
        (Nothing)
        (Nothing)
@@ -306,7 +306,7 @@
       (UserWrittenImport))
      (L
       (EpAnn
-       (EpaSpan { KindSigs.hs:10:8-16 })
+       (EpaSpan { KindSigs.hs:9:8-16 })
        []
        (EpaComments
         []))
@@ -319,7 +319,7 @@
      (Nothing)))]
   [(L
     (EpAnn
-     (EpaSpan { KindSigs.hs:(13,1)-(14,21) })
+     (EpaSpan { KindSigs.hs:(12,1)-(13,21) })
      []
      (EpaComments
       []))
@@ -332,11 +332,11 @@
         []
         []
         (EpTok
-         (EpaSpan { KindSigs.hs:13:1-4 }))
+         (EpaSpan { KindSigs.hs:12:1-4 }))
         (EpTok
          (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { KindSigs.hs:13:6-11 }))
+         (EpaSpan { KindSigs.hs:12:6-11 }))
         (EpUniTok
          (EpaSpan { <no location info> })
          (NormalSyntax))
@@ -345,7 +345,7 @@
         (EpTok
          (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { KindSigs.hs:13:19-23 }))
+         (EpaSpan { KindSigs.hs:12:19-23 }))
         (EpTok (EpaSpan { <no location info> }))
         (EpTok
          (EpaSpan { <no location info> }))
@@ -355,7 +355,7 @@
         (Just
          [(L
            (EpAnn
-            (EpaSpan { KindSigs.hs:14:3-21 })
+            (EpaSpan { KindSigs.hs:13:3-21 })
             []
             (EpaComments
              []))
@@ -364,10 +364,10 @@
              []
              []
              (EpTok
-              (EpaSpan { KindSigs.hs:14:9 })))
+              (EpaSpan { KindSigs.hs:13:9 })))
             (L
              (EpAnn
-              (EpaSpan { KindSigs.hs:14:3-5 })
+              (EpaSpan { KindSigs.hs:13:3-5 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -380,7 +380,7 @@
               (NoExtField)
               (L
                (EpAnn
-                (EpaSpan { KindSigs.hs:14:7 })
+                (EpaSpan { KindSigs.hs:13:7 })
                 []
                 (EpaComments
                  []))
@@ -388,7 +388,7 @@
                 (HoleVar
                  (L
                   (EpAnn
-                   (EpaSpan { KindSigs.hs:14:7 })
+                   (EpaSpan { KindSigs.hs:13:7 })
                    (NameAnnTrailing
                     [])
                    (EpaComments
@@ -398,17 +398,17 @@
             (Prefix)
             (L
              (EpAnn
-              (EpaSpan { KindSigs.hs:14:11-21 })
+              (EpaSpan { KindSigs.hs:13:11-21 })
               []
               (EpaComments
                []))
              (HsKindSig
               (EpUniTok
-               (EpaSpan { KindSigs.hs:14:15-16 })
+               (EpaSpan { KindSigs.hs:13:15-16 })
                (NormalSyntax))
               (L
                (EpAnn
-                (EpaSpan { KindSigs.hs:14:11-13 })
+                (EpaSpan { KindSigs.hs:13:11-13 })
                 []
                 (EpaComments
                  []))
@@ -418,7 +418,7 @@
                 (NotPromoted)
                 (L
                  (EpAnn
-                  (EpaSpan { KindSigs.hs:14:11-13 })
+                  (EpaSpan { KindSigs.hs:13:11-13 })
                   (NameAnnTrailing
                    [])
                   (EpaComments
@@ -427,7 +427,7 @@
                   {OccName: Int}))))
               (L
                (EpAnn
-                (EpaSpan { KindSigs.hs:14:18-21 })
+                (EpaSpan { KindSigs.hs:13:18-21 })
                 []
                 (EpaComments
                  []))
@@ -437,7 +437,7 @@
                 (NotPromoted)
                 (L
                  (EpAnn
-                  (EpaSpan { KindSigs.hs:14:18-21 })
+                  (EpaSpan { KindSigs.hs:13:18-21 })
                   (NameAnnTrailing
                    [])
                   (EpaComments
@@ -447,7 +447,7 @@
        (TopLevel)
        (L
         (EpAnn
-         (EpaSpan { KindSigs.hs:13:13-15 })
+         (EpaSpan { KindSigs.hs:12:13-15 })
          (NameAnnTrailing
           [])
          (EpaComments
@@ -458,7 +458,7 @@
         (NoExtField)
         [(L
           (EpAnn
-           (EpaSpan { KindSigs.hs:13:17 })
+           (EpaSpan { KindSigs.hs:12:17 })
            []
            (EpaComments
             []))
@@ -477,7 +477,7 @@
             (NoExtField)
             (L
              (EpAnn
-              (EpaSpan { KindSigs.hs:13:17 })
+              (EpaSpan { KindSigs.hs:12:17 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -498,7 +498,222 @@
        (Nothing)))))
   ,(L
     (EpAnn
-     (EpaSpan { KindSigs.hs:17:1-51 })
+     (EpaSpan { KindSigs.hs:16:1-51 })
+     []
+     (EpaComments
+      []))
+    (TyClD
+     (NoExtField)
+     (SynDecl
+      (AnnSynDecl
+       []
+       []
+       (EpTok
+        (EpaSpan { KindSigs.hs:16:1-4 }))
+       (EpTok
+        (EpaSpan { KindSigs.hs:16:12 })))
+      (L
+       (EpAnn
+        (EpaSpan { KindSigs.hs:16:6-8 })
+        (NameAnnTrailing
+         [])
+        (EpaComments
+         []))
+       (Unqual
+        {OccName: Bar}))
+      (HsQTvs
+       (NoExtField)
+       [(L
+         (EpAnn
+          (EpaSpan { KindSigs.hs:16:10 })
+          []
+          (EpaComments
+           []))
+         (HsTvb
+          (AnnTyVarBndr
+           []
+           []
+           (EpTok
+            (EpaSpan { <no location info> }))
+           (EpUniTok
+            (EpaSpan { <no location info> })
+            (NormalSyntax)))
+          (HsBndrRequired
+           (NoExtField))
+          (HsBndrVar
+           (NoExtField)
+           (L
+            (EpAnn
+             (EpaSpan { KindSigs.hs:16:10 })
+             (NameAnnTrailing
+              [])
+             (EpaComments
+              []))
+            (Unqual
+             {OccName: a})))
+          (HsBndrNoKind
+           (NoExtField))))])
+      (Prefix)
+      (L
+       (EpAnn
+        (EpaSpan { KindSigs.hs:16:14-51 })
+        []
+        (EpaComments
+         []))
+       (HsTupleTy
+        (AnnParens
+         (EpTok (EpaSpan { KindSigs.hs:16:14 }))
+         (EpTok (EpaSpan { KindSigs.hs:16:51 })))
+        (HsBoxedOrConstraintTuple)
+        [(L
+          (EpAnn
+           (EpaSpan { KindSigs.hs:16:16-26 })
+           [(AddCommaAnn
+             (EpTok
+              (EpaSpan { KindSigs.hs:16:27 })))]
+           (EpaComments
+            []))
+          (HsKindSig
+           (EpUniTok
+            (EpaSpan { KindSigs.hs:16:20-21 })
+            (NormalSyntax))
+           (L
+            (EpAnn
+             (EpaSpan { KindSigs.hs:16:16-18 })
+             []
+             (EpaComments
+              []))
+            (HsTyVar
+             (EpTok
+              (EpaSpan { <no location info> }))
+             (NotPromoted)
+             (L
+              (EpAnn
+               (EpaSpan { KindSigs.hs:16:16-18 })
+               (NameAnnTrailing
+                [])
+               (EpaComments
+                []))
+              (Unqual
+               {OccName: Int}))))
+           (L
+            (EpAnn
+             (EpaSpan { KindSigs.hs:16:23-26 })
+             []
+             (EpaComments
+              []))
+            (HsTyVar
+             (EpTok
+              (EpaSpan { <no location info> }))
+             (NotPromoted)
+             (L
+              (EpAnn
+               (EpaSpan { KindSigs.hs:16:23-26 })
+               (NameAnnTrailing
+                [])
+               (EpaComments
+                []))
+              (Unqual
+               {OccName: Type}))))))
+        ,(L
+          (EpAnn
+           (EpaSpan { KindSigs.hs:16:29-32 })
+           [(AddCommaAnn
+             (EpTok
+              (EpaSpan { KindSigs.hs:16:33 })))]
+           (EpaComments
+            []))
+          (HsTyVar
+           (EpTok
+            (EpaSpan { <no location info> }))
+           (NotPromoted)
+           (L
+            (EpAnn
+             (EpaSpan { KindSigs.hs:16:29-32 })
+             (NameAnnTrailing
+              [])
+             (EpaComments
+              []))
+            (Unqual
+             {OccName: Bool}))))
+        ,(L
+          (EpAnn
+           (EpaSpan { KindSigs.hs:16:35-49 })
+           []
+           (EpaComments
+            []))
+          (HsKindSig
+           (EpUniTok
+            (EpaSpan { KindSigs.hs:16:43-44 })
+            (NormalSyntax))
+           (L
+            (EpAnn
+             (EpaSpan { KindSigs.hs:16:35-41 })
+             []
+             (EpaComments
+              []))
+            (HsAppTy
+             (NoExtField)
+             (L
+              (EpAnn
+               (EpaSpan { KindSigs.hs:16:35-39 })
+               []
+               (EpaComments
+                []))
+              (HsTyVar
+               (EpTok
+                (EpaSpan { <no location info> }))
+               (NotPromoted)
+               (L
+                (EpAnn
+                 (EpaSpan { KindSigs.hs:16:35-39 })
+                 (NameAnnTrailing
+                  [])
+                 (EpaComments
+                  []))
+                (Unqual
+                 {OccName: Maybe}))))
+             (L
+              (EpAnn
+               (EpaSpan { KindSigs.hs:16:41 })
+               []
+               (EpaComments
+                []))
+              (HsTyVar
+               (EpTok
+                (EpaSpan { <no location info> }))
+               (NotPromoted)
+               (L
+                (EpAnn
+                 (EpaSpan { KindSigs.hs:16:41 })
+                 (NameAnnTrailing
+                  [])
+                 (EpaComments
+                  []))
+                (Unqual
+                 {OccName: a}))))))
+           (L
+            (EpAnn
+             (EpaSpan { KindSigs.hs:16:46-49 })
+             []
+             (EpaComments
+              []))
+            (HsTyVar
+             (EpTok
+              (EpaSpan { <no location info> }))
+             (NotPromoted)
+             (L
+              (EpAnn
+               (EpaSpan { KindSigs.hs:16:46-49 })
+               (NameAnnTrailing
+                [])
+               (EpaComments
+                []))
+              (Unqual
+               {OccName: Type}))))))])))))
+  ,(L
+    (EpAnn
+     (EpaSpan { KindSigs.hs:17:1-54 })
      []
      (EpaComments
       []))
@@ -511,225 +726,10 @@
        (EpTok
         (EpaSpan { KindSigs.hs:17:1-4 }))
        (EpTok
-        (EpaSpan { KindSigs.hs:17:12 })))
+        (EpaSpan { KindSigs.hs:17:13 })))
       (L
        (EpAnn
-        (EpaSpan { KindSigs.hs:17:6-8 })
-        (NameAnnTrailing
-         [])
-        (EpaComments
-         []))
-       (Unqual
-        {OccName: Bar}))
-      (HsQTvs
-       (NoExtField)
-       [(L
-         (EpAnn
-          (EpaSpan { KindSigs.hs:17:10 })
-          []
-          (EpaComments
-           []))
-         (HsTvb
-          (AnnTyVarBndr
-           []
-           []
-           (EpTok
-            (EpaSpan { <no location info> }))
-           (EpUniTok
-            (EpaSpan { <no location info> })
-            (NormalSyntax)))
-          (HsBndrRequired
-           (NoExtField))
-          (HsBndrVar
-           (NoExtField)
-           (L
-            (EpAnn
-             (EpaSpan { KindSigs.hs:17:10 })
-             (NameAnnTrailing
-              [])
-             (EpaComments
-              []))
-            (Unqual
-             {OccName: a})))
-          (HsBndrNoKind
-           (NoExtField))))])
-      (Prefix)
-      (L
-       (EpAnn
-        (EpaSpan { KindSigs.hs:17:14-51 })
-        []
-        (EpaComments
-         []))
-       (HsTupleTy
-        (AnnParens
-         (EpTok (EpaSpan { KindSigs.hs:17:14 }))
-         (EpTok (EpaSpan { KindSigs.hs:17:51 })))
-        (HsBoxedOrConstraintTuple)
-        [(L
-          (EpAnn
-           (EpaSpan { KindSigs.hs:17:16-26 })
-           [(AddCommaAnn
-             (EpTok
-              (EpaSpan { KindSigs.hs:17:27 })))]
-           (EpaComments
-            []))
-          (HsKindSig
-           (EpUniTok
-            (EpaSpan { KindSigs.hs:17:20-21 })
-            (NormalSyntax))
-           (L
-            (EpAnn
-             (EpaSpan { KindSigs.hs:17:16-18 })
-             []
-             (EpaComments
-              []))
-            (HsTyVar
-             (EpTok
-              (EpaSpan { <no location info> }))
-             (NotPromoted)
-             (L
-              (EpAnn
-               (EpaSpan { KindSigs.hs:17:16-18 })
-               (NameAnnTrailing
-                [])
-               (EpaComments
-                []))
-              (Unqual
-               {OccName: Int}))))
-           (L
-            (EpAnn
-             (EpaSpan { KindSigs.hs:17:23-26 })
-             []
-             (EpaComments
-              []))
-            (HsTyVar
-             (EpTok
-              (EpaSpan { <no location info> }))
-             (NotPromoted)
-             (L
-              (EpAnn
-               (EpaSpan { KindSigs.hs:17:23-26 })
-               (NameAnnTrailing
-                [])
-               (EpaComments
-                []))
-              (Unqual
-               {OccName: Type}))))))
-        ,(L
-          (EpAnn
-           (EpaSpan { KindSigs.hs:17:29-32 })
-           [(AddCommaAnn
-             (EpTok
-              (EpaSpan { KindSigs.hs:17:33 })))]
-           (EpaComments
-            []))
-          (HsTyVar
-           (EpTok
-            (EpaSpan { <no location info> }))
-           (NotPromoted)
-           (L
-            (EpAnn
-             (EpaSpan { KindSigs.hs:17:29-32 })
-             (NameAnnTrailing
-              [])
-             (EpaComments
-              []))
-            (Unqual
-             {OccName: Bool}))))
-        ,(L
-          (EpAnn
-           (EpaSpan { KindSigs.hs:17:35-49 })
-           []
-           (EpaComments
-            []))
-          (HsKindSig
-           (EpUniTok
-            (EpaSpan { KindSigs.hs:17:43-44 })
-            (NormalSyntax))
-           (L
-            (EpAnn
-             (EpaSpan { KindSigs.hs:17:35-41 })
-             []
-             (EpaComments
-              []))
-            (HsAppTy
-             (NoExtField)
-             (L
-              (EpAnn
-               (EpaSpan { KindSigs.hs:17:35-39 })
-               []
-               (EpaComments
-                []))
-              (HsTyVar
-               (EpTok
-                (EpaSpan { <no location info> }))
-               (NotPromoted)
-               (L
-                (EpAnn
-                 (EpaSpan { KindSigs.hs:17:35-39 })
-                 (NameAnnTrailing
-                  [])
-                 (EpaComments
-                  []))
-                (Unqual
-                 {OccName: Maybe}))))
-             (L
-              (EpAnn
-               (EpaSpan { KindSigs.hs:17:41 })
-               []
-               (EpaComments
-                []))
-              (HsTyVar
-               (EpTok
-                (EpaSpan { <no location info> }))
-               (NotPromoted)
-               (L
-                (EpAnn
-                 (EpaSpan { KindSigs.hs:17:41 })
-                 (NameAnnTrailing
-                  [])
-                 (EpaComments
-                  []))
-                (Unqual
-                 {OccName: a}))))))
-           (L
-            (EpAnn
-             (EpaSpan { KindSigs.hs:17:46-49 })
-             []
-             (EpaComments
-              []))
-            (HsTyVar
-             (EpTok
-              (EpaSpan { <no location info> }))
-             (NotPromoted)
-             (L
-              (EpAnn
-               (EpaSpan { KindSigs.hs:17:46-49 })
-               (NameAnnTrailing
-                [])
-               (EpaComments
-                []))
-              (Unqual
-               {OccName: Type}))))))])))))
-  ,(L
-    (EpAnn
-     (EpaSpan { KindSigs.hs:18:1-54 })
-     []
-     (EpaComments
-      []))
-    (TyClD
-     (NoExtField)
-     (SynDecl
-      (AnnSynDecl
-       []
-       []
-       (EpTok
-        (EpaSpan { KindSigs.hs:18:1-4 }))
-       (EpTok
-        (EpaSpan { KindSigs.hs:18:13 })))
-      (L
-       (EpAnn
-        (EpaSpan { KindSigs.hs:18:6-9 })
+        (EpaSpan { KindSigs.hs:17:6-9 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -740,7 +740,7 @@
        (NoExtField)
        [(L
          (EpAnn
-          (EpaSpan { KindSigs.hs:18:11 })
+          (EpaSpan { KindSigs.hs:17:11 })
           []
           (EpaComments
            []))
@@ -759,7 +759,7 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { KindSigs.hs:18:11 })
+             (EpaSpan { KindSigs.hs:17:11 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -771,32 +771,32 @@
       (Prefix)
       (L
        (EpAnn
-        (EpaSpan { KindSigs.hs:18:15-54 })
+        (EpaSpan { KindSigs.hs:17:15-54 })
         []
         (EpaComments
          []))
        (HsTupleTy
         (AnnParensHash
          (EpTok
-          (EpaSpan { KindSigs.hs:18:15-16 }))
+          (EpaSpan { KindSigs.hs:17:15-16 }))
          (EpTok
-          (EpaSpan { KindSigs.hs:18:53-54 })))
+          (EpaSpan { KindSigs.hs:17:53-54 })))
         (HsUnboxedTuple)
         [(L
           (EpAnn
-           (EpaSpan { KindSigs.hs:18:18-28 })
+           (EpaSpan { KindSigs.hs:17:18-28 })
            [(AddCommaAnn
              (EpTok
-              (EpaSpan { KindSigs.hs:18:29 })))]
+              (EpaSpan { KindSigs.hs:17:29 })))]
            (EpaComments
             []))
           (HsKindSig
            (EpUniTok
-            (EpaSpan { KindSigs.hs:18:22-23 })
+            (EpaSpan { KindSigs.hs:17:22-23 })
             (NormalSyntax))
            (L
             (EpAnn
-             (EpaSpan { KindSigs.hs:18:18-20 })
+             (EpaSpan { KindSigs.hs:17:18-20 })
              []
              (EpaComments
               []))
@@ -806,7 +806,7 @@
              (NotPromoted)
              (L
               (EpAnn
-               (EpaSpan { KindSigs.hs:18:18-20 })
+               (EpaSpan { KindSigs.hs:17:18-20 })
                (NameAnnTrailing
                 [])
                (EpaComments
@@ -815,7 +815,7 @@
                {OccName: Int}))))
            (L
             (EpAnn
-             (EpaSpan { KindSigs.hs:18:25-28 })
+             (EpaSpan { KindSigs.hs:17:25-28 })
              []
              (EpaComments
               []))
@@ -825,7 +825,7 @@
              (NotPromoted)
              (L
               (EpAnn
-               (EpaSpan { KindSigs.hs:18:25-28 })
+               (EpaSpan { KindSigs.hs:17:25-28 })
                (NameAnnTrailing
                 [])
                (EpaComments
@@ -834,10 +834,10 @@
                {OccName: Type}))))))
         ,(L
           (EpAnn
-           (EpaSpan { KindSigs.hs:18:31-34 })
+           (EpaSpan { KindSigs.hs:17:31-34 })
            [(AddCommaAnn
              (EpTok
-              (EpaSpan { KindSigs.hs:18:35 })))]
+              (EpaSpan { KindSigs.hs:17:35 })))]
            (EpaComments
             []))
           (HsTyVar
@@ -846,7 +846,7 @@
            (NotPromoted)
            (L
             (EpAnn
-             (EpaSpan { KindSigs.hs:18:31-34 })
+             (EpaSpan { KindSigs.hs:17:31-34 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -855,17 +855,17 @@
              {OccName: Bool}))))
         ,(L
           (EpAnn
-           (EpaSpan { KindSigs.hs:18:37-51 })
+           (EpaSpan { KindSigs.hs:17:37-51 })
            []
            (EpaComments
             []))
           (HsKindSig
            (EpUniTok
-            (EpaSpan { KindSigs.hs:18:45-46 })
+            (EpaSpan { KindSigs.hs:17:45-46 })
             (NormalSyntax))
            (L
             (EpAnn
-             (EpaSpan { KindSigs.hs:18:37-43 })
+             (EpaSpan { KindSigs.hs:17:37-43 })
              []
              (EpaComments
               []))
@@ -873,7 +873,7 @@
              (NoExtField)
              (L
               (EpAnn
-               (EpaSpan { KindSigs.hs:18:37-41 })
+               (EpaSpan { KindSigs.hs:17:37-41 })
                []
                (EpaComments
                 []))
@@ -883,7 +883,7 @@
                (NotPromoted)
                (L
                 (EpAnn
-                 (EpaSpan { KindSigs.hs:18:37-41 })
+                 (EpaSpan { KindSigs.hs:17:37-41 })
                  (NameAnnTrailing
                   [])
                  (EpaComments
@@ -892,7 +892,7 @@
                  {OccName: Maybe}))))
              (L
               (EpAnn
-               (EpaSpan { KindSigs.hs:18:43 })
+               (EpaSpan { KindSigs.hs:17:43 })
                []
                (EpaComments
                 []))
@@ -902,7 +902,7 @@
                (NotPromoted)
                (L
                 (EpAnn
-                 (EpaSpan { KindSigs.hs:18:43 })
+                 (EpaSpan { KindSigs.hs:17:43 })
                  (NameAnnTrailing
                   [])
                  (EpaComments
@@ -911,7 +911,7 @@
                  {OccName: a}))))))
            (L
             (EpAnn
-             (EpaSpan { KindSigs.hs:18:48-51 })
+             (EpaSpan { KindSigs.hs:17:48-51 })
              []
              (EpaComments
               []))
@@ -921,7 +921,7 @@
              (NotPromoted)
              (L
               (EpAnn
-               (EpaSpan { KindSigs.hs:18:48-51 })
+               (EpaSpan { KindSigs.hs:17:48-51 })
                (NameAnnTrailing
                 [])
                (EpaComments
@@ -930,7 +930,7 @@
                {OccName: Type}))))))])))))
   ,(L
     (EpAnn
-     (EpaSpan { KindSigs.hs:21:1-26 })
+     (EpaSpan { KindSigs.hs:20:1-26 })
      []
      (EpaComments
       []))
@@ -941,12 +941,12 @@
        []
        []
        (EpTok
-        (EpaSpan { KindSigs.hs:21:1-4 }))
+        (EpaSpan { KindSigs.hs:20:1-4 }))
        (EpTok
-        (EpaSpan { KindSigs.hs:21:10 })))
+        (EpaSpan { KindSigs.hs:20:10 })))
       (L
        (EpAnn
-        (EpaSpan { KindSigs.hs:21:6-8 })
+        (EpaSpan { KindSigs.hs:20:6-8 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -959,29 +959,29 @@
       (Prefix)
       (L
        (EpAnn
-        (EpaSpan { KindSigs.hs:21:12-26 })
+        (EpaSpan { KindSigs.hs:20:12-26 })
         []
         (EpaComments
          []))
        (HsListTy
         ((,)
          (EpTok
-          (EpaSpan { KindSigs.hs:21:12 }))
+          (EpaSpan { KindSigs.hs:20:12 }))
          (EpTok
-          (EpaSpan { KindSigs.hs:21:26 })))
+          (EpaSpan { KindSigs.hs:20:26 })))
         (L
          (EpAnn
-          (EpaSpan { KindSigs.hs:21:14-24 })
+          (EpaSpan { KindSigs.hs:20:14-24 })
           []
           (EpaComments
            []))
          (HsKindSig
           (EpUniTok
-           (EpaSpan { KindSigs.hs:21:18-19 })
+           (EpaSpan { KindSigs.hs:20:18-19 })
            (NormalSyntax))
           (L
            (EpAnn
-            (EpaSpan { KindSigs.hs:21:14-16 })
+            (EpaSpan { KindSigs.hs:20:14-16 })
             []
             (EpaComments
              []))
@@ -991,7 +991,7 @@
             (NotPromoted)
             (L
              (EpAnn
-              (EpaSpan { KindSigs.hs:21:14-16 })
+              (EpaSpan { KindSigs.hs:20:14-16 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -1000,7 +1000,7 @@
               {OccName: Int}))))
           (L
            (EpAnn
-            (EpaSpan { KindSigs.hs:21:21-24 })
+            (EpaSpan { KindSigs.hs:20:21-24 })
             []
             (EpaComments
              []))
@@ -1010,7 +1010,7 @@
             (NotPromoted)
             (L
              (EpAnn
-              (EpaSpan { KindSigs.hs:21:21-24 })
+              (EpaSpan { KindSigs.hs:20:21-24 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -1019,7 +1019,7 @@
               {OccName: Type})))))))))))
   ,(L
     (EpAnn
-     (EpaSpan { KindSigs.hs:24:1-44 })
+     (EpaSpan { KindSigs.hs:23:1-44 })
      []
      (EpaComments
       []))
@@ -1028,14 +1028,14 @@
      (TypeSig
       (AnnSig
        (EpUniTok
-        (EpaSpan { KindSigs.hs:24:5-6 })
+        (EpaSpan { KindSigs.hs:23:5-6 })
         (NormalSyntax))
        (Nothing)
        (Nothing))
       []
       [(L
         (EpAnn
-         (EpaSpan { KindSigs.hs:24:1-3 })
+         (EpaSpan { KindSigs.hs:23:1-3 })
          (NameAnnTrailing
           [])
          (EpaComments
@@ -1046,7 +1046,7 @@
        (NoExtField)
        (L
         (EpAnn
-         (EpaSpan { KindSigs.hs:24:8-44 })
+         (EpaSpan { KindSigs.hs:23:8-44 })
          []
          (EpaComments
           []))
@@ -1056,7 +1056,7 @@
           (NoExtField))
          (L
           (EpAnn
-           (EpaSpan { KindSigs.hs:24:8-44 })
+           (EpaSpan { KindSigs.hs:23:8-44 })
            []
            (EpaComments
             []))
@@ -1068,31 +1068,31 @@
             (HsStandardArr
              (EpArrow
               (EpUniTok
-               (EpaSpan { KindSigs.hs:24:22-23 })
+               (EpaSpan { KindSigs.hs:23:22-23 })
                (NormalSyntax)))))
            (L
             (EpAnn
-             (EpaSpan { KindSigs.hs:24:8-20 })
+             (EpaSpan { KindSigs.hs:23:8-20 })
              []
              (EpaComments
               []))
             (HsParTy
              ((,)
-              (EpTok (EpaSpan { KindSigs.hs:24:8 }))
-              (EpTok (EpaSpan { KindSigs.hs:24:20 })))
+              (EpTok (EpaSpan { KindSigs.hs:23:8 }))
+              (EpTok (EpaSpan { KindSigs.hs:23:20 })))
              (L
               (EpAnn
-               (EpaSpan { KindSigs.hs:24:9-19 })
+               (EpaSpan { KindSigs.hs:23:9-19 })
                []
                (EpaComments
                 []))
               (HsKindSig
                (EpUniTok
-                (EpaSpan { KindSigs.hs:24:13-14 })
+                (EpaSpan { KindSigs.hs:23:13-14 })
                 (NormalSyntax))
                (L
                 (EpAnn
-                 (EpaSpan { KindSigs.hs:24:9-11 })
+                 (EpaSpan { KindSigs.hs:23:9-11 })
                  []
                  (EpaComments
                   []))
@@ -1102,7 +1102,7 @@
                  (NotPromoted)
                  (L
                   (EpAnn
-                   (EpaSpan { KindSigs.hs:24:9-11 })
+                   (EpaSpan { KindSigs.hs:23:9-11 })
                    (NameAnnTrailing
                     [])
                    (EpaComments
@@ -1111,7 +1111,7 @@
                    {OccName: Int}))))
                (L
                 (EpAnn
-                 (EpaSpan { KindSigs.hs:24:16-19 })
+                 (EpaSpan { KindSigs.hs:23:16-19 })
                  []
                  (EpaComments
                   []))
@@ -1121,7 +1121,7 @@
                  (NotPromoted)
                  (L
                   (EpAnn
-                   (EpaSpan { KindSigs.hs:24:16-19 })
+                   (EpaSpan { KindSigs.hs:23:16-19 })
                    (NameAnnTrailing
                     [])
                    (EpaComments
@@ -1130,7 +1130,7 @@
                    {OccName: Type}))))))))
            (L
             (EpAnn
-             (EpaSpan { KindSigs.hs:24:25-44 })
+             (EpaSpan { KindSigs.hs:23:25-44 })
              []
              (EpaComments
               []))
@@ -1142,11 +1142,11 @@
               (HsStandardArr
                (EpArrow
                 (EpUniTok
-                 (EpaSpan { KindSigs.hs:24:30-31 })
+                 (EpaSpan { KindSigs.hs:23:30-31 })
                  (NormalSyntax)))))
              (L
               (EpAnn
-               (EpaSpan { KindSigs.hs:24:25-28 })
+               (EpaSpan { KindSigs.hs:23:25-28 })
                []
                (EpaComments
                 []))
@@ -1156,7 +1156,7 @@
                (NotPromoted)
                (L
                 (EpAnn
-                 (EpaSpan { KindSigs.hs:24:25-28 })
+                 (EpaSpan { KindSigs.hs:23:25-28 })
                  (NameAnnTrailing
                   [])
                  (EpaComments
@@ -1165,39 +1165,39 @@
                  {OccName: Bool}))))
              (L
               (EpAnn
-               (EpaSpan { KindSigs.hs:24:33-44 })
+               (EpaSpan { KindSigs.hs:23:33-44 })
                []
                (EpaComments
                 []))
               (HsParTy
                ((,)
-                (EpTok (EpaSpan { KindSigs.hs:24:33 }))
-                (EpTok (EpaSpan { KindSigs.hs:24:44 })))
+                (EpTok (EpaSpan { KindSigs.hs:23:33 }))
+                (EpTok (EpaSpan { KindSigs.hs:23:44 })))
                (L
                 (EpAnn
-                 (EpaSpan { KindSigs.hs:24:34-43 })
+                 (EpaSpan { KindSigs.hs:23:34-43 })
                  []
                  (EpaComments
                   []))
                 (HsKindSig
                  (EpUniTok
-                  (EpaSpan { KindSigs.hs:24:37-38 })
+                  (EpaSpan { KindSigs.hs:23:37-38 })
                   (NormalSyntax))
                  (L
                   (EpAnn
-                   (EpaSpan { KindSigs.hs:24:34-35 })
+                   (EpaSpan { KindSigs.hs:23:34-35 })
                    []
                    (EpaComments
                     []))
                   (HsTupleTy
                    (AnnParens
-                    (EpTok (EpaSpan { KindSigs.hs:24:34 }))
-                    (EpTok (EpaSpan { KindSigs.hs:24:35 })))
+                    (EpTok (EpaSpan { KindSigs.hs:23:34 }))
+                    (EpTok (EpaSpan { KindSigs.hs:23:35 })))
                    (HsBoxedOrConstraintTuple)
                    []))
                  (L
                   (EpAnn
-                   (EpaSpan { KindSigs.hs:24:40-43 })
+                   (EpaSpan { KindSigs.hs:23:40-43 })
                    []
                    (EpaComments
                     []))
@@ -1207,7 +1207,7 @@
                    (NotPromoted)
                    (L
                     (EpAnn
-                     (EpaSpan { KindSigs.hs:24:40-43 })
+                     (EpaSpan { KindSigs.hs:23:40-43 })
                      (NameAnnTrailing
                       [])
                      (EpaComments
@@ -1216,7 +1216,7 @@
                      {OccName: Type}))))))))))))))))))
   ,(L
     (EpAnn
-     (EpaSpan { KindSigs.hs:25:1-12 })
+     (EpaSpan { KindSigs.hs:24:1-12 })
      []
      (EpaComments
       []))
@@ -1226,7 +1226,7 @@
       (NoExtField)
       (L
        (EpAnn
-        (EpaSpan { KindSigs.hs:25:1-3 })
+        (EpaSpan { KindSigs.hs:24:1-3 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -1242,13 +1242,13 @@
          []))
        (L
         (EpAnn
-         (EpaSpan { KindSigs.hs:25:1-12 })
+         (EpaSpan { KindSigs.hs:24:1-12 })
          []
          (EpaComments
           []))
         [(L
           (EpAnn
-           (EpaSpan { KindSigs.hs:25:1-12 })
+           (EpaSpan { KindSigs.hs:24:1-12 })
            []
            (EpaComments
             []))
@@ -1257,7 +1257,7 @@
            (FunRhs
             (L
              (EpAnn
-              (EpaSpan { KindSigs.hs:25:1-3 })
+              (EpaSpan { KindSigs.hs:24:1-3 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -1273,13 +1273,13 @@
              []))
            (L
             (EpAnn
-             (EpaSpan { KindSigs.hs:25:5-7 })
+             (EpaSpan { KindSigs.hs:24:5-7 })
              []
              (EpaComments
               []))
             [(L
               (EpAnn
-               (EpaSpan { KindSigs.hs:25:5 })
+               (EpaSpan { KindSigs.hs:24:5 })
                []
                (EpaComments
                 []))
@@ -1287,7 +1287,7 @@
                (NoExtField)))
             ,(L
               (EpAnn
-               (EpaSpan { KindSigs.hs:25:7 })
+               (EpaSpan { KindSigs.hs:24:7 })
                []
                (EpaComments
                 []))
@@ -1299,24 +1299,24 @@
             (:|
              (L
               (EpAnn
-               (EpaSpan { KindSigs.hs:25:9-12 })
+               (EpaSpan { KindSigs.hs:24:9-12 })
                (NoEpAnns)
                (EpaComments
                 []))
               (GRHS
                (EpAnn
-                (EpaSpan { KindSigs.hs:25:9-12 })
+                (EpaSpan { KindSigs.hs:24:9-12 })
                 (GrhsAnn
                  (Nothing)
                  (Left
                   (EpTok
-                   (EpaSpan { KindSigs.hs:25:9 }))))
+                   (EpaSpan { KindSigs.hs:24:9 }))))
                 (EpaComments
                  []))
                []
                (L
                 (EpAnn
-                 (EpaSpan { KindSigs.hs:25:11-12 })
+                 (EpaSpan { KindSigs.hs:24:11-12 })
                  []
                  (EpaComments
                   []))
@@ -1324,11 +1324,11 @@
                  (NoExtField)
                  (L
                   (EpAnn
-                   (EpaSpan { KindSigs.hs:25:11-12 })
+                   (EpaSpan { KindSigs.hs:24:11-12 })
                    (NameAnnOnly
                     (NameParens
-                     (EpTok (EpaSpan { KindSigs.hs:25:11 }))
-                     (EpTok (EpaSpan { KindSigs.hs:25:12 })))
+                     (EpTok (EpaSpan { KindSigs.hs:24:11 }))
+                     (EpTok (EpaSpan { KindSigs.hs:24:12 })))
                     [])
                    (EpaComments
                     []))
@@ -1340,7 +1340,7 @@
              (NoExtField)))))])))))
   ,(L
     (EpAnn
-     (EpaSpan { KindSigs.hs:28:1-29 })
+     (EpaSpan { KindSigs.hs:27:1-29 })
      []
      (EpaComments
       []))
@@ -1351,12 +1351,12 @@
        []
        []
        (EpTok
-        (EpaSpan { KindSigs.hs:28:1-4 }))
+        (EpaSpan { KindSigs.hs:27:1-4 }))
        (EpTok
-        (EpaSpan { KindSigs.hs:28:11 })))
+        (EpaSpan { KindSigs.hs:27:11 })))
       (L
        (EpAnn
-        (EpaSpan { KindSigs.hs:28:6-9 })
+        (EpaSpan { KindSigs.hs:27:6-9 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -1369,23 +1369,117 @@
       (Prefix)
       (L
        (EpAnn
-        (EpaSpan { KindSigs.hs:28:13-29 })
+        (EpaSpan { KindSigs.hs:27:13-29 })
         []
         (EpaComments
          []))
        (HsExplicitListTy
         ((,,)
          (EpTok
-          (EpaSpan { KindSigs.hs:28:13 }))
+          (EpaSpan { KindSigs.hs:27:13 }))
          (EpTok
-          (EpaSpan { KindSigs.hs:28:14 }))
+          (EpaSpan { KindSigs.hs:27:14 }))
          (EpTok
-          (EpaSpan { KindSigs.hs:28:29 })))
+          (EpaSpan { KindSigs.hs:27:29 })))
         (IsPromoted)
         [(L
           (EpAnn
-           (EpaSpan { KindSigs.hs:28:16-27 })
+           (EpaSpan { KindSigs.hs:27:16-27 })
            []
+           (EpaComments
+            []))
+          (HsKindSig
+           (EpUniTok
+            (EpaSpan { KindSigs.hs:27:21-22 })
+            (NormalSyntax))
+           (L
+            (EpAnn
+             (EpaSpan { KindSigs.hs:27:16-19 })
+             []
+             (EpaComments
+              []))
+            (HsTyVar
+             (EpTok
+              (EpaSpan { <no location info> }))
+             (NotPromoted)
+             (L
+              (EpAnn
+               (EpaSpan { KindSigs.hs:27:16-19 })
+               (NameAnnTrailing
+                [])
+               (EpaComments
+                []))
+              (Unqual
+               {OccName: True}))))
+           (L
+            (EpAnn
+             (EpaSpan { KindSigs.hs:27:24-27 })
+             []
+             (EpaComments
+              []))
+            (HsTyVar
+             (EpTok
+              (EpaSpan { <no location info> }))
+             (NotPromoted)
+             (L
+              (EpAnn
+               (EpaSpan { KindSigs.hs:27:24-27 })
+               (NameAnnTrailing
+                [])
+               (EpaComments
+                []))
+              (Unqual
+               {OccName: Bool}))))))])))))
+  ,(L
+    (EpAnn
+     (EpaSpan { KindSigs.hs:28:1-45 })
+     []
+     (EpaComments
+      []))
+    (TyClD
+     (NoExtField)
+     (SynDecl
+      (AnnSynDecl
+       []
+       []
+       (EpTok
+        (EpaSpan { KindSigs.hs:28:1-4 }))
+       (EpTok
+        (EpaSpan { KindSigs.hs:28:12 })))
+      (L
+       (EpAnn
+        (EpaSpan { KindSigs.hs:28:6-10 })
+        (NameAnnTrailing
+         [])
+        (EpaComments
+         []))
+       (Unqual
+        {OccName: Quux'}))
+      (HsQTvs
+       (NoExtField)
+       [])
+      (Prefix)
+      (L
+       (EpAnn
+        (EpaSpan { KindSigs.hs:28:14-45 })
+        []
+        (EpaComments
+         []))
+       (HsExplicitListTy
+        ((,,)
+         (EpTok
+          (EpaSpan { <no location info> }))
+         (EpTok
+          (EpaSpan { KindSigs.hs:28:14 }))
+         (EpTok
+          (EpaSpan { KindSigs.hs:28:45 })))
+        (NotPromoted)
+        [(L
+          (EpAnn
+           (EpaSpan { KindSigs.hs:28:16-27 })
+           [(AddCommaAnn
+             (EpTok
+              (EpaSpan { KindSigs.hs:28:28 })))]
            (EpaComments
             []))
           (HsKindSig
@@ -1429,10 +1523,58 @@
                (EpaComments
                 []))
               (Unqual
+               {OccName: Bool}))))))
+        ,(L
+          (EpAnn
+           (EpaSpan { KindSigs.hs:28:30-42 })
+           []
+           (EpaComments
+            []))
+          (HsKindSig
+           (EpUniTok
+            (EpaSpan { KindSigs.hs:28:36-37 })
+            (NormalSyntax))
+           (L
+            (EpAnn
+             (EpaSpan { KindSigs.hs:28:30-34 })
+             []
+             (EpaComments
+              []))
+            (HsTyVar
+             (EpTok
+              (EpaSpan { <no location info> }))
+             (NotPromoted)
+             (L
+              (EpAnn
+               (EpaSpan { KindSigs.hs:28:30-34 })
+               (NameAnnTrailing
+                [])
+               (EpaComments
+                []))
+              (Unqual
+               {OccName: False}))))
+           (L
+            (EpAnn
+             (EpaSpan { KindSigs.hs:28:39-42 })
+             []
+             (EpaComments
+              []))
+            (HsTyVar
+             (EpTok
+              (EpaSpan { <no location info> }))
+             (NotPromoted)
+             (L
+              (EpAnn
+               (EpaSpan { KindSigs.hs:28:39-42 })
+               (NameAnnTrailing
+                [])
+               (EpaComments
+                []))
+              (Unqual
                {OccName: Bool}))))))])))))
   ,(L
     (EpAnn
-     (EpaSpan { KindSigs.hs:29:1-45 })
+     (EpaSpan { KindSigs.hs:29:1-44 })
      []
      (EpaComments
       []))
@@ -1445,152 +1587,10 @@
        (EpTok
         (EpaSpan { KindSigs.hs:29:1-4 }))
        (EpTok
-        (EpaSpan { KindSigs.hs:29:12 })))
+        (EpaSpan { KindSigs.hs:29:14 })))
       (L
        (EpAnn
         (EpaSpan { KindSigs.hs:29:6-10 })
-        (NameAnnTrailing
-         [])
-        (EpaComments
-         []))
-       (Unqual
-        {OccName: Quux'}))
-      (HsQTvs
-       (NoExtField)
-       [])
-      (Prefix)
-      (L
-       (EpAnn
-        (EpaSpan { KindSigs.hs:29:14-45 })
-        []
-        (EpaComments
-         []))
-       (HsExplicitListTy
-        ((,,)
-         (EpTok
-          (EpaSpan { <no location info> }))
-         (EpTok
-          (EpaSpan { KindSigs.hs:29:14 }))
-         (EpTok
-          (EpaSpan { KindSigs.hs:29:45 })))
-        (NotPromoted)
-        [(L
-          (EpAnn
-           (EpaSpan { KindSigs.hs:29:16-27 })
-           [(AddCommaAnn
-             (EpTok
-              (EpaSpan { KindSigs.hs:29:28 })))]
-           (EpaComments
-            []))
-          (HsKindSig
-           (EpUniTok
-            (EpaSpan { KindSigs.hs:29:21-22 })
-            (NormalSyntax))
-           (L
-            (EpAnn
-             (EpaSpan { KindSigs.hs:29:16-19 })
-             []
-             (EpaComments
-              []))
-            (HsTyVar
-             (EpTok
-              (EpaSpan { <no location info> }))
-             (NotPromoted)
-             (L
-              (EpAnn
-               (EpaSpan { KindSigs.hs:29:16-19 })
-               (NameAnnTrailing
-                [])
-               (EpaComments
-                []))
-              (Unqual
-               {OccName: True}))))
-           (L
-            (EpAnn
-             (EpaSpan { KindSigs.hs:29:24-27 })
-             []
-             (EpaComments
-              []))
-            (HsTyVar
-             (EpTok
-              (EpaSpan { <no location info> }))
-             (NotPromoted)
-             (L
-              (EpAnn
-               (EpaSpan { KindSigs.hs:29:24-27 })
-               (NameAnnTrailing
-                [])
-               (EpaComments
-                []))
-              (Unqual
-               {OccName: Bool}))))))
-        ,(L
-          (EpAnn
-           (EpaSpan { KindSigs.hs:29:30-42 })
-           []
-           (EpaComments
-            []))
-          (HsKindSig
-           (EpUniTok
-            (EpaSpan { KindSigs.hs:29:36-37 })
-            (NormalSyntax))
-           (L
-            (EpAnn
-             (EpaSpan { KindSigs.hs:29:30-34 })
-             []
-             (EpaComments
-              []))
-            (HsTyVar
-             (EpTok
-              (EpaSpan { <no location info> }))
-             (NotPromoted)
-             (L
-              (EpAnn
-               (EpaSpan { KindSigs.hs:29:30-34 })
-               (NameAnnTrailing
-                [])
-               (EpaComments
-                []))
-              (Unqual
-               {OccName: False}))))
-           (L
-            (EpAnn
-             (EpaSpan { KindSigs.hs:29:39-42 })
-             []
-             (EpaComments
-              []))
-            (HsTyVar
-             (EpTok
-              (EpaSpan { <no location info> }))
-             (NotPromoted)
-             (L
-              (EpAnn
-               (EpaSpan { KindSigs.hs:29:39-42 })
-               (NameAnnTrailing
-                [])
-               (EpaComments
-                []))
-              (Unqual
-               {OccName: Bool}))))))])))))
-  ,(L
-    (EpAnn
-     (EpaSpan { KindSigs.hs:30:1-44 })
-     []
-     (EpaComments
-      []))
-    (TyClD
-     (NoExtField)
-     (SynDecl
-      (AnnSynDecl
-       []
-       []
-       (EpTok
-        (EpaSpan { KindSigs.hs:30:1-4 }))
-       (EpTok
-        (EpaSpan { KindSigs.hs:30:14 })))
-      (L
-       (EpAnn
-        (EpaSpan { KindSigs.hs:30:6-10 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -1601,7 +1601,7 @@
        (NoExtField)
        [(L
          (EpAnn
-          (EpaSpan { KindSigs.hs:30:12 })
+          (EpaSpan { KindSigs.hs:29:12 })
           []
           (EpaComments
            []))
@@ -1620,7 +1620,7 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { KindSigs.hs:30:12 })
+             (EpaSpan { KindSigs.hs:29:12 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -1632,33 +1632,33 @@
       (Prefix)
       (L
        (EpAnn
-        (EpaSpan { KindSigs.hs:30:16-44 })
+        (EpaSpan { KindSigs.hs:29:16-44 })
         []
         (EpaComments
          []))
        (HsExplicitTupleTy
         ((,)
          (EpTok
-          (EpaSpan { KindSigs.hs:30:16 }))
+          (EpaSpan { KindSigs.hs:29:16 }))
          (AnnParens
-          (EpTok (EpaSpan { KindSigs.hs:30:17 }))
-          (EpTok (EpaSpan { KindSigs.hs:30:44 }))))
+          (EpTok (EpaSpan { KindSigs.hs:29:17 }))
+          (EpTok (EpaSpan { KindSigs.hs:29:44 }))))
         (IsPromoted)
         [(L
           (EpAnn
-           (EpaSpan { KindSigs.hs:30:19-39 })
+           (EpaSpan { KindSigs.hs:29:19-39 })
            [(AddCommaAnn
              (EpTok
-              (EpaSpan { KindSigs.hs:30:40 })))]
+              (EpaSpan { KindSigs.hs:29:40 })))]
            (EpaComments
             []))
           (HsKindSig
            (EpUniTok
-            (EpaSpan { KindSigs.hs:30:31-32 })
+            (EpaSpan { KindSigs.hs:29:31-32 })
             (NormalSyntax))
            (L
             (EpAnn
-             (EpaSpan { KindSigs.hs:30:19-29 })
+             (EpaSpan { KindSigs.hs:29:19-29 })
              []
              (EpaComments
               []))
@@ -1667,16 +1667,16 @@
               (EpTok
                (EpaSpan { <no location info> }))
               (EpTok
-               (EpaSpan { KindSigs.hs:30:19 }))
+               (EpaSpan { KindSigs.hs:29:19 }))
               (EpTok
-               (EpaSpan { KindSigs.hs:30:29 })))
+               (EpaSpan { KindSigs.hs:29:29 })))
              (NotPromoted)
              [(L
                (EpAnn
-                (EpaSpan { KindSigs.hs:30:20-22 })
+                (EpaSpan { KindSigs.hs:29:20-22 })
                 [(AddCommaAnn
                   (EpTok
-                   (EpaSpan { KindSigs.hs:30:23 })))]
+                   (EpaSpan { KindSigs.hs:29:23 })))]
                 (EpaComments
                  []))
                (HsTyVar
@@ -1685,7 +1685,7 @@
                 (NotPromoted)
                 (L
                  (EpAnn
-                  (EpaSpan { KindSigs.hs:30:20-22 })
+                  (EpaSpan { KindSigs.hs:29:20-22 })
                   (NameAnnTrailing
                    [])
                   (EpaComments
@@ -1694,7 +1694,7 @@
                   {OccName: Int}))))
              ,(L
                (EpAnn
-                (EpaSpan { KindSigs.hs:30:25-28 })
+                (EpaSpan { KindSigs.hs:29:25-28 })
                 []
                 (EpaComments
                  []))
@@ -1704,7 +1704,7 @@
                 (NotPromoted)
                 (L
                  (EpAnn
-                  (EpaSpan { KindSigs.hs:30:25-28 })
+                  (EpaSpan { KindSigs.hs:29:25-28 })
                   (NameAnnTrailing
                    [])
                   (EpaComments
@@ -1713,19 +1713,19 @@
                   {OccName: Bool}))))]))
            (L
             (EpAnn
-             (EpaSpan { KindSigs.hs:30:34-39 })
+             (EpaSpan { KindSigs.hs:29:34-39 })
              []
              (EpaComments
               []))
             (HsListTy
              ((,)
               (EpTok
-               (EpaSpan { KindSigs.hs:30:34 }))
+               (EpaSpan { KindSigs.hs:29:34 }))
               (EpTok
-               (EpaSpan { KindSigs.hs:30:39 })))
+               (EpaSpan { KindSigs.hs:29:39 })))
              (L
               (EpAnn
-               (EpaSpan { KindSigs.hs:30:35-38 })
+               (EpaSpan { KindSigs.hs:29:35-38 })
                []
                (EpaComments
                 []))
@@ -1735,7 +1735,7 @@
                (NotPromoted)
                (L
                 (EpAnn
-                 (EpaSpan { KindSigs.hs:30:35-38 })
+                 (EpaSpan { KindSigs.hs:29:35-38 })
                  (NameAnnTrailing
                   [])
                  (EpaComments
@@ -1744,7 +1744,7 @@
                  {OccName: Type}))))))))
         ,(L
           (EpAnn
-           (EpaSpan { KindSigs.hs:30:42 })
+           (EpaSpan { KindSigs.hs:29:42 })
            []
            (EpaComments
             []))
@@ -1754,7 +1754,7 @@
            (NotPromoted)
            (L
             (EpAnn
-             (EpaSpan { KindSigs.hs:30:42 })
+             (EpaSpan { KindSigs.hs:29:42 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -1763,7 +1763,7 @@
              {OccName: b}))))])))))
   ,(L
     (EpAnn
-     (EpaSpan { KindSigs.hs:33:1-31 })
+     (EpaSpan { KindSigs.hs:32:1-31 })
      []
      (EpaComments
       []))
@@ -1774,12 +1774,12 @@
        []
        []
        (EpTok
-        (EpaSpan { KindSigs.hs:33:1-4 }))
+        (EpaSpan { KindSigs.hs:32:1-4 }))
        (EpTok
-        (EpaSpan { KindSigs.hs:33:19 })))
+        (EpaSpan { KindSigs.hs:32:19 })))
       (L
        (EpAnn
-        (EpaSpan { KindSigs.hs:33:6-17 })
+        (EpaSpan { KindSigs.hs:32:6-17 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -1792,17 +1792,17 @@
       (Prefix)
       (L
        (EpAnn
-        (EpaSpan { KindSigs.hs:33:21-31 })
+        (EpaSpan { KindSigs.hs:32:21-31 })
         []
         (EpaComments
          []))
        (HsKindSig
         (EpUniTok
-         (EpaSpan { KindSigs.hs:33:25-26 })
+         (EpaSpan { KindSigs.hs:32:25-26 })
          (NormalSyntax))
         (L
          (EpAnn
-          (EpaSpan { KindSigs.hs:33:21-23 })
+          (EpaSpan { KindSigs.hs:32:21-23 })
           []
           (EpaComments
            []))
@@ -1812,7 +1812,7 @@
           (NotPromoted)
           (L
            (EpAnn
-            (EpaSpan { KindSigs.hs:33:21-23 })
+            (EpaSpan { KindSigs.hs:32:21-23 })
             (NameAnnTrailing
              [])
             (EpaComments
@@ -1821,7 +1821,7 @@
             {OccName: Int}))))
         (L
          (EpAnn
-          (EpaSpan { KindSigs.hs:33:28-31 })
+          (EpaSpan { KindSigs.hs:32:28-31 })
           []
           (EpaComments
            []))
@@ -1831,7 +1831,7 @@
           (NotPromoted)
           (L
            (EpAnn
-            (EpaSpan { KindSigs.hs:33:28-31 })
+            (EpaSpan { KindSigs.hs:32:28-31 })
             (NameAnnTrailing
              [])
             (EpaComments
@@ -1840,7 +1840,7 @@
             {OccName: Type})))))))))
   ,(L
     (EpAnn
-     (EpaSpan { KindSigs.hs:36:1-22 })
+     (EpaSpan { KindSigs.hs:35:1-22 })
      []
      (EpaComments
       []))
@@ -1849,14 +1849,14 @@
      (TypeSig
       (AnnSig
        (EpUniTok
-        (EpaSpan { KindSigs.hs:36:6-7 })
+        (EpaSpan { KindSigs.hs:35:6-7 })
         (NormalSyntax))
        (Nothing)
        (Nothing))
       []
       [(L
         (EpAnn
-         (EpaSpan { KindSigs.hs:36:1-4 })
+         (EpaSpan { KindSigs.hs:35:1-4 })
          (NameAnnTrailing
           [])
          (EpaComments
@@ -1867,7 +1867,7 @@
        (NoExtField)
        (L
         (EpAnn
-         (EpaSpan { KindSigs.hs:36:9-22 })
+         (EpaSpan { KindSigs.hs:35:9-22 })
          []
          (EpaComments
           []))
@@ -1877,27 +1877,27 @@
           (NoExtField))
          (L
           (EpAnn
-           (EpaSpan { KindSigs.hs:36:9-22 })
+           (EpaSpan { KindSigs.hs:35:9-22 })
            []
            (EpaComments
             []))
           (HsParTy
            ((,)
-            (EpTok (EpaSpan { KindSigs.hs:36:9 }))
-            (EpTok (EpaSpan { KindSigs.hs:36:22 })))
+            (EpTok (EpaSpan { KindSigs.hs:35:9 }))
+            (EpTok (EpaSpan { KindSigs.hs:35:22 })))
            (L
             (EpAnn
-             (EpaSpan { KindSigs.hs:36:10-21 })
+             (EpaSpan { KindSigs.hs:35:10-21 })
              []
              (EpaComments
               []))
             (HsKindSig
              (EpUniTok
-              (EpaSpan { KindSigs.hs:36:15-16 })
+              (EpaSpan { KindSigs.hs:35:15-16 })
               (NormalSyntax))
              (L
               (EpAnn
-               (EpaSpan { KindSigs.hs:36:10-13 })
+               (EpaSpan { KindSigs.hs:35:10-13 })
                []
                (EpaComments
                 []))
@@ -1907,7 +1907,7 @@
                (NotPromoted)
                (L
                 (EpAnn
-                 (EpaSpan { KindSigs.hs:36:10-13 })
+                 (EpaSpan { KindSigs.hs:35:10-13 })
                  (NameAnnTrailing
                   [])
                  (EpaComments
@@ -1916,7 +1916,7 @@
                  {OccName: Bool}))))
              (L
               (EpAnn
-               (EpaSpan { KindSigs.hs:36:18-21 })
+               (EpaSpan { KindSigs.hs:35:18-21 })
                []
                (EpaComments
                 []))
@@ -1926,7 +1926,7 @@
                (NotPromoted)
                (L
                 (EpAnn
-                 (EpaSpan { KindSigs.hs:36:18-21 })
+                 (EpaSpan { KindSigs.hs:35:18-21 })
                  (NameAnnTrailing
                   [])
                  (EpaComments
@@ -1935,7 +1935,7 @@
                  {OccName: Type}))))))))))))))
   ,(L
     (EpAnn
-     (EpaSpan { KindSigs.hs:37:1-11 })
+     (EpaSpan { KindSigs.hs:36:1-11 })
      []
      (EpaComments
       []))
@@ -1945,7 +1945,7 @@
       (NoExtField)
       (L
        (EpAnn
-        (EpaSpan { KindSigs.hs:37:1-4 })
+        (EpaSpan { KindSigs.hs:36:1-4 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -1961,13 +1961,13 @@
          []))
        (L
         (EpAnn
-         (EpaSpan { KindSigs.hs:37:1-11 })
+         (EpaSpan { KindSigs.hs:36:1-11 })
          []
          (EpaComments
           []))
         [(L
           (EpAnn
-           (EpaSpan { KindSigs.hs:37:1-11 })
+           (EpaSpan { KindSigs.hs:36:1-11 })
            []
            (EpaComments
             []))
@@ -1976,7 +1976,7 @@
            (FunRhs
             (L
              (EpAnn
-              (EpaSpan { KindSigs.hs:37:1-4 })
+              (EpaSpan { KindSigs.hs:36:1-4 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -2003,24 +2003,24 @@
             (:|
              (L
               (EpAnn
-               (EpaSpan { KindSigs.hs:37:6-11 })
+               (EpaSpan { KindSigs.hs:36:6-11 })
                (NoEpAnns)
                (EpaComments
                 []))
               (GRHS
                (EpAnn
-                (EpaSpan { KindSigs.hs:37:6-11 })
+                (EpaSpan { KindSigs.hs:36:6-11 })
                 (GrhsAnn
                  (Nothing)
                  (Left
                   (EpTok
-                   (EpaSpan { KindSigs.hs:37:6 }))))
+                   (EpaSpan { KindSigs.hs:36:6 }))))
                 (EpaComments
                  []))
                []
                (L
                 (EpAnn
-                 (EpaSpan { KindSigs.hs:37:8-11 })
+                 (EpaSpan { KindSigs.hs:36:8-11 })
                  []
                  (EpaComments
                   []))
@@ -2028,7 +2028,7 @@
                  (NoExtField)
                  (L
                   (EpAnn
-                   (EpaSpan { KindSigs.hs:37:8-11 })
+                   (EpaSpan { KindSigs.hs:36:8-11 })
                    (NameAnnTrailing
                     [])
                    (EpaComments

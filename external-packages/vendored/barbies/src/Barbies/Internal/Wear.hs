@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies         #-}
 {-# LANGUAGE UndecidableInstances #-}
 module Barbies.Internal.Wear
   ( Wear, Bare, Covered, WearTwo

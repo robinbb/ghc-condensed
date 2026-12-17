@@ -9,8 +9,7 @@
 These are basically the constructs from Many,
 reimplemented in Haskell for our purposes. -}
 
-{-# LANGUAGE GADTs, StandaloneDeriving,
-             TypeFamilies #-}
+{-# LANGUAGE GADTs, StandaloneDeriving #-}
 module TypeMachinery where
 
 import Data.Bool (Bool(False, True))

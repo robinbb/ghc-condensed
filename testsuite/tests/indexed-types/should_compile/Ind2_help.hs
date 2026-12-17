@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module Ind2_help where
 

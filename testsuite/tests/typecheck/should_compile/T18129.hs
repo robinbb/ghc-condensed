@@ -1,6 +1,5 @@
 {-# LANGUAGE AllowAmbiguousTypes     #-}
 {-# LANGUAGE GADTs                   #-}
-{-# LANGUAGE TypeFamilies            #-}
 {-# LANGUAGE ConstraintKinds         #-}
 {-# LANGUAGE TypeOperators           #-}
 {-# LANGUAGE UndecidableInstances    #-}

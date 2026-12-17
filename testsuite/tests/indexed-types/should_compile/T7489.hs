@@ -1,4 +1,4 @@
-{-# LANGUAGE EmptyDataDecls, GADTs, TypeFamilies #-}
+{-# LANGUAGE EmptyDataDecls, GADTs #-}
 
 module T7489 where
 

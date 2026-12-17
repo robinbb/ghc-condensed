@@ -1,6 +1,5 @@
 {-# LANGUAGE ConstraintKinds,
              GADTs,
-             TypeFamilies,
              TypeOperators #-}
 module T13025a where
 

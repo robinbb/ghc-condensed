@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, FunctionalDependencies, GADTs #-}
+{-# LANGUAGE FunctionalDependencies, GADTs #-}
 
 module ExtraTcsUntch where
 

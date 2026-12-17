@@ -2,7 +2,6 @@
 
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE TypeFamilies #-}
 module BadSock where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

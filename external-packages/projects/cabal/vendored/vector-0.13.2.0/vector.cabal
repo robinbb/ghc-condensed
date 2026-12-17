@@ -111,7 +111,7 @@ Library
         GADTs
         MagicHash
         StandaloneDeriving
-        TypeFamilies
+
 
   Exposed-Modules:
         Data.Vector.Internal.Check
@@ -204,7 +204,6 @@ common tests-common
 
   default-extensions: 
               PatternGuards,
-              TypeFamilies,
               TemplateHaskell
 
 test-suite vector-tests-O0

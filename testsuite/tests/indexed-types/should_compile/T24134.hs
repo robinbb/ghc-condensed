@@ -1,5 +1,4 @@
 {-# LANGUAGE GHC2021 #-}
-{-# LANGUAGE TypeFamilies #-}
 
 module M where
 import Data.Int (Int)

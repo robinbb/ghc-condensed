@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE EmptyDataDecls, TypeFamilies, TypeOperators #-}
+{-# LANGUAGE EmptyDataDecls, TypeOperators #-}
 module Overflow where
 import Control.Monad ((>>=))
 import Data.Either (Either(Left, Right))

@@ -1,4 +1,4 @@
-{-# LANGUAGE PartialTypeSignatures, TypeFamilies #-}
+{-# LANGUAGE PartialTypeSignatures #-}
 module EqualityConstraint where
 
 import Data.Bool (Bool(False, True))

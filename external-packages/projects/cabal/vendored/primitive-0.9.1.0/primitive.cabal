@@ -38,7 +38,7 @@ Library
         TypeOperators
   Other-Extensions: 
         BangPatterns, CPP,
-        MagicHash, TypeFamilies, UnboxedTuples, UnliftedFFITypes
+        MagicHash, UnboxedTuples, UnliftedFFITypes
 
   Exposed-Modules:
         Control.Monad.Primitive

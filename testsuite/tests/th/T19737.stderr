@@ -1,4 +1,4 @@
-T19737.hs:(17,2)-(21,9): Splicing declarations
+T19737.hs:(16,2)-(20,9): Splicing declarations
     pure
       [TySynInstD
          (TySynEqn Nothing (ConT ''T `AppT` ConT ''Char) (ConT ''Char)),

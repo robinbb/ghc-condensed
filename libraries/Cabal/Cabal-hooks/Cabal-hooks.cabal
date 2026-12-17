@@ -54,6 +54,5 @@ library
     RecordWildCards
     StandaloneDeriving
     Trustworthy
-    TypeFamilies
     TypeOperators
     UndecidableInstances

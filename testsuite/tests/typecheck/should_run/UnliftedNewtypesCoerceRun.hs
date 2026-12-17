@@ -3,7 +3,6 @@
 {-# LANGUAGE UnliftedNewtypes #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UnboxedSums #-}
-{-# LANGUAGE TypeFamilies #-}
 
 import System.IO (print)
 import GHC.Exts (Int#)

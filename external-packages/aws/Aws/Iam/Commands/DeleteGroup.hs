@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies          #-}
 module Aws.Iam.Commands.DeleteGroup
     ( DeleteGroup(..)
     , DeleteGroupResponse(..)

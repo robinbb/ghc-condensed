@@ -1,7 +1,6 @@
 {-# LANGUAGE GHC2021 #-}
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE DerivingStrategies #-}
-{-# LANGUAGE TypeFamilies #-}
 
 module GHC25266 where
 

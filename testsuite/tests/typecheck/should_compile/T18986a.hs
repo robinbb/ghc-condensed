@@ -1,5 +1,5 @@
 {-# LANGUAGE GADTs, TypeApplications,
-             TypeAbstractions, TypeFamilies #-}
+             TypeAbstractions #-}
 
 module T18986a where
 

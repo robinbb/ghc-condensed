@@ -21,7 +21,6 @@ same check everywhere else.
 #endif
 
 -- For the IsList and IsString instances
-{-# LANGUAGE TypeFamilies #-}
 
 -- CPP: GHC >= 7.8 for pattern synonyms, Safe Haskell, view patterns
 #if __GLASGOW_HASKELL__ >= 708

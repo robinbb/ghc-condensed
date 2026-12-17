@@ -1,4 +1,3 @@
-{-# Language TypeFamilies          #-}
 {-# Language ConstraintKinds       #-}
 {-# Language QuantifiedConstraints #-}
 {-# Language UndecidableInstances  #-}

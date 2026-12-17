@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeData #-}
-{-# LANGUAGE TypeFamilies #-}
 module TDExistential where
 
 import Data.Kind (Type)

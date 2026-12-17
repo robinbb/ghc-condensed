@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T7082 where
 
 import Data.Maybe (Maybe(Nothing))

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T15428 where
 
 data Flurmp

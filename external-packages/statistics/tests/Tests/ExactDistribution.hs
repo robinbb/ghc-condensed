@@ -1,6 +1,5 @@
 {-# LANGUAGE BangPatterns        #-}
 {-# LANGUAGE TypeApplications    #-}
-{-# LANGUAGE TypeFamilies        #-}
 -- |
 -- Module    : Tests.ExactDistribution
 -- Copyright : (c) 2022 Lorenz Minder

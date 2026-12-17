@@ -1,5 +1,4 @@
 {-# LANGUAGE UnliftedNewtypes #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE TypeApplications #-}
 

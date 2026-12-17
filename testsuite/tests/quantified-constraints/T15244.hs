@@ -1,4 +1,4 @@
-{-# LANGUAGE QuantifiedConstraints, TypeFamilies #-}
+{-# LANGUAGE QuantifiedConstraints #-}
 
 module T15244 where
 import Data.Bool (Bool)

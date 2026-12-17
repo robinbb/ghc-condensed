@@ -1,12 +1,12 @@
 
-UnusedTyVarWarnings.hs:11:5: error: [GHC-40910]
+UnusedTyVarWarnings.hs:10:5: error: [GHC-40910]
     Defined but not used on the right hand side: type variable ‘b’
 
-UnusedTyVarWarnings.hs:14:18: error: [GHC-40910]
+UnusedTyVarWarnings.hs:13:18: error: [GHC-40910]
     Defined but not used on the right hand side: type variable ‘b’
 
-UnusedTyVarWarnings.hs:30:5: error: [GHC-40910]
+UnusedTyVarWarnings.hs:29:5: error: [GHC-40910]
     Defined but not used on the right hand side: type variable ‘a’
 
-UnusedTyVarWarnings.hs:36:17: error: [GHC-40910]
+UnusedTyVarWarnings.hs:35:17: error: [GHC-40910]
     Defined but not used on the right hand side: type variable ‘b’

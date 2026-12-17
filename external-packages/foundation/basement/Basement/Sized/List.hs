@@ -11,7 +11,6 @@
 --
 {-# LANGUAGE GADTs                     #-}
 {-# LANGUAGE TypeOperators             #-}
-{-# LANGUAGE TypeFamilies              #-}
 {-# LANGUAGE ExistentialQuantification #-}
 {-# LANGUAGE UndecidableInstances      #-}
 {-# LANGUAGE AllowAmbiguousTypes       #-}

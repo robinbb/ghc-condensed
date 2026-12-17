@@ -4,7 +4,6 @@
 -}
 
 
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE MonadComprehensions #-}
 
 -- | The deriving code for the Functor, Foldable, and Traversable classes

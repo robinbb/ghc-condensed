@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T24279 where
 
 import GHC.Exts

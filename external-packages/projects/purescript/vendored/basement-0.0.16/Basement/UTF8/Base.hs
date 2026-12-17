@@ -9,7 +9,6 @@
 {-# LANGUAGE BangPatterns               #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash                  #-}
-{-# LANGUAGE TypeFamilies               #-}
 {-# LANGUAGE CPP                        #-}
 module Basement.UTF8.Base
     where

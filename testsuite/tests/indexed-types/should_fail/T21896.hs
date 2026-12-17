@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, TypeFamilyDependencies #-}
+{-# LANGUAGE TypeFamilyDependencies #-}
 module Bug where
 
 data T = Foo | Bar

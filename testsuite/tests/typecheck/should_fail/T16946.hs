@@ -1,4 +1,4 @@
-{-# LANGUAGE AllowAmbiguousTypes, TypeFamilies, FunctionalDependencies #-}
+{-# LANGUAGE AllowAmbiguousTypes, FunctionalDependencies #-}
 module T16946 where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

@@ -1,5 +1,4 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE TypeFamilies #-}
 module DeprecatedTypeFamily where
 
 import Data.Kind (Type)

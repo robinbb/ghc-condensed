@@ -1,5 +1,4 @@
 
-{-# LANGUAGE TypeFamilies #-}
 
 module T26154_A where
 

@@ -1,7 +1,6 @@
 {-# language TemplateHaskell #-}
 {-# language ViewPatterns #-}
 {-# language OverloadedStrings #-}
-{-# language TypeFamilies #-}
 
 -- | @Hierarchy@ split fragment focused on the @Nest3@ parent. Demonstrates
 -- @mkYesodDataOpts@ with @setFocusOnNestedRoute "Nest3"@ emitting just that

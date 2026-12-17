@@ -1,5 +1,4 @@
-{-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE MagicHash, TypeFamilies, UnboxedTuples #-}
+{-# LANGUAGE MagicHash, UnboxedTuples #-}
 module RdrNames where
 
 import Data.Kind (Type)

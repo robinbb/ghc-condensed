@@ -1,5 +1,5 @@
-Main.hs:12:15: error: [GHC-34447]
+Main.hs:11:15: error: [GHC-34447]
     Conflicting family instance declarations:
-      A (_, Y) = Bool -- Defined at Main.hs:12:15
+      A (_, Y) = Bool -- Defined at Main.hs:11:15
       A (B.X, _) = () -- Defined in module B
 

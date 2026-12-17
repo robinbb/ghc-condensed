@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module Proposal229f_instances where
 

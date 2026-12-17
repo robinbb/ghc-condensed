@@ -5,7 +5,6 @@
 
 -}
 
-{-# LANGUAGE TypeFamilies #-}
 
 
 -- | Generating derived instance declarations

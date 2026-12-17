@@ -1,5 +1,5 @@
 {-# LANGUAGE UndecidableInstances
-           , TypeFamilies #-}
+ #-}
 
 {-# OPTIONS_GHC -Wall #-}
 

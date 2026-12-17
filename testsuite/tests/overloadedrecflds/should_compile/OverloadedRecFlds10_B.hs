@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module OverloadedRecFlds10_B (F(..)) where
 
 import Data.Bool (Bool)

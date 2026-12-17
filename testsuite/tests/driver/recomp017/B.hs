@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module B where
 import Data.Function (id)
 import A

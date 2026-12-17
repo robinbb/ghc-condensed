@@ -1,4 +1,4 @@
-{-# LANGUAGE UnicodeSyntax, TypeFamilies #-}
+{-# LANGUAGE UnicodeSyntax #-}
 module T5595 where
 
 import Control.Monad (Monad)

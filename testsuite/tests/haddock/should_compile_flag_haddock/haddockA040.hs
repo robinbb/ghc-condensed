@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module CommentsDataInstanceDeriving where
 

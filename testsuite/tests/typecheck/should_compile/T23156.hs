@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, PartialTypeSignatures #-}
+{-# LANGUAGE PartialTypeSignatures #-}
 {-# OPTIONS_GHC -fdefer-type-errors #-}
 module T23156 where
 

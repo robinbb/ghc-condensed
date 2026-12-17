@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T13981C where
 import Data.Bool (Bool)
 import {-# SOURCE #-} T13981A

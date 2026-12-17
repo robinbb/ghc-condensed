@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeOperators, TypeFamilies, ConstraintKinds, EmptyDataDecls #-}
+{-# LANGUAGE TypeOperators, ConstraintKinds, EmptyDataDecls #-}
 
 module T19250 where
 

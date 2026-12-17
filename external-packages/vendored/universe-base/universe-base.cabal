@@ -54,7 +54,7 @@ library
     BangPatterns
     DefaultSignatures
     GADTs
-    TypeFamilies
+
 
   build-depends:
       base          >=4.12    && <4.23

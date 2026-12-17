@@ -7,7 +7,6 @@ Options common to most hledger reports.
 {-# LANGUAGE OverloadedStrings     #-}
 {-# LANGUAGE RecordWildCards       #-}
 {-# LANGUAGE TemplateHaskell       #-}
-{-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE TypeOperators #-}
 
 module Hledger.Reports.ReportOptions (

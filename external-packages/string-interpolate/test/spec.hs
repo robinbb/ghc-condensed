@@ -7,7 +7,6 @@
 {-# LANGUAGE QuasiQuotes                #-}
 {-# LANGUAGE TemplateHaskell            #-}
 {-# LANGUAGE TypeApplications           #-}
-{-# LANGUAGE TypeFamilies               #-}
 
 import Data.String (fromString)
 import Prelude  -- prelude-imports: no dump; list the names by hand

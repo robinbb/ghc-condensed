@@ -45,7 +45,7 @@ library
     CPP
     FunctionalDependencies
     Trustworthy
-    TypeFamilies
+
 
   ghc-options:
     -Wall

@@ -1,7 +1,6 @@
 -- Reproducer for T17334
 {-# LANGUAGE BangPatterns          #-}
 {-# LANGUAGE MagicHash             #-}
-{-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE UnboxedTuples         #-}
 
 module Bug (reverseInPlace, Bit(..), UVector(..), ByteArray(..)) where

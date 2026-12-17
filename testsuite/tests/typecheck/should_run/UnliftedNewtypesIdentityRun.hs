@@ -3,7 +3,6 @@
 {-# LANGUAGE UnliftedNewtypes #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UnboxedSums #-}
-{-# LANGUAGE TypeFamilies #-}
 
 import Control.Monad ((>>))
 import Prelude (fromInteger)

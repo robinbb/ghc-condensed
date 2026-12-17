@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module Bug where
 
 import Data.Either (Either(Left))

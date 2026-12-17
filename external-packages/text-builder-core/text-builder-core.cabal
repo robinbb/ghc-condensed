@@ -48,7 +48,6 @@ common base
     TemplateHaskell
     TupleSections
     TypeApplications
-    TypeFamilies
     TypeOperators
     UnboxedTuples
     ViewPatterns

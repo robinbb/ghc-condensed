@@ -45,7 +45,6 @@ common extensions
     RecordWildCards
     TupleSections
     TypeApplications
-    TypeFamilies
     TypeOperators
     UndecidableInstances
     ViewPatterns

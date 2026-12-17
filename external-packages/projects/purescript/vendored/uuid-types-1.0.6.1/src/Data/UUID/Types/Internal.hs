@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP                #-}
-{-# LANGUAGE TypeFamilies       #-}
 {-# LANGUAGE ViewPatterns       #-}
 {-# LANGUAGE Unsafe             #-}
 {-# LANGUAGE DeriveLift         #-}

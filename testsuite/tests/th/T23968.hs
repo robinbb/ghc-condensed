@@ -1,4 +1,4 @@
-{-# LANGUAGE Haskell2010, TemplateHaskell, TypeFamilies, TypeOperators #-}
+{-# LANGUAGE Haskell2010, TemplateHaskell, TypeOperators #-}
 
 import Data.Function ((.))
 import Control.Monad (Monad((>>=)))

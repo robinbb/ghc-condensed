@@ -7,6 +7,6 @@ COERCION AXIOMS
       DF (Proxy _1) = T15852.R:DFProxyProxy k1 k2 _1 j
 FAMILY INSTANCES
   data instance forall {k1} {k2} {j :: k1}.
-                  DF (Proxy _) -- Defined at T15852.hs:8:15
+                  DF (Proxy _) -- Defined at T15852.hs:7:15
 Dependent modules: []
 Dependent packages: [base-4.23.0.0]

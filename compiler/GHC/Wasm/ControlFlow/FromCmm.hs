@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module GHC.Wasm.ControlFlow.FromCmm
   ( structuredControl

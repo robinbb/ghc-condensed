@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T15740a where
 

@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
-{-# LANGUAGE ConstraintKinds, GADTs, TypeFamilies, TypeOperators #-}
+{-# LANGUAGE ConstraintKinds, GADTs, TypeOperators #-}
 
 module T9747 where
 import Prelude (fromInteger, fromRational)

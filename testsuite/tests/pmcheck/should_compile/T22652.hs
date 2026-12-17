@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, GADTs #-}
+{-# LANGUAGE GADTs #-}
 {-# OPTIONS_GHC -Werror #-}
 
 module T22652 where

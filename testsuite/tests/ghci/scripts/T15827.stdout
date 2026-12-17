@@ -1,14 +1,14 @@
 type F1 :: forall k. k -> Type
 type family F1 a
-  	-- Defined at T15827.hs:7:1
+  	-- Defined at T15827.hs:6:1
 type instance forall _k (a :: _k). F1 a = Proxy a
-  	-- Defined at T15827.hs:8:36
+  	-- Defined at T15827.hs:7:36
 type F2 :: forall k. k -> Type
 type family F2 a where
   forall _k (a :: _k). F2 a = Proxy a
-  	-- Defined at T15827.hs:10:1
+  	-- Defined at T15827.hs:9:1
 type D :: forall k. k -> Type
 data family D a
-  	-- Defined at T15827.hs:13:1
+  	-- Defined at T15827.hs:12:1
 data instance forall _k (a :: _k). D a = MkD (Proxy a)
-  	-- Defined at T15827.hs:14:36
+  	-- Defined at T15827.hs:13:36

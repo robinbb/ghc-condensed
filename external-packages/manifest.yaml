@@ -1326,6 +1326,9 @@ packages:
     Later hunk: template-haskell has no `MonoLocalBinds` constructor in this
     compiler, so Extensions.hs maps haskell-src-exts's to `Nothing` and
     drops the reverse mapping.
+    Later hunk: template-haskell has no `TypeFamilies` constructor in this
+    compiler, so Extensions.hs maps haskell-src-exts's to `Nothing` and
+    drops the reverse mapping.
 - name: heaps
   version: 0.4.1
   tier: 1
@@ -3754,6 +3757,8 @@ packages:
     Later hunk: the `pattern` namespace specifier of an import or export
     list is a parse error in this compiler, so 3 such items in 1 module say
     `data` instead.
+    Later hunk: the TypesUnused expectation carries the positions its
+    fixture's declarations moved to when the TypeFamilies pragma went.
 
 - name: wherefrom-compat
   version: 0.2.0.0
@@ -7842,7 +7847,10 @@ packages:
     deliberate exception to the no-modification rule: Optics.TH.Internal.Utils
     no longer lists FlexibleInstances among the extensions that LabelOptic instances
     and field optics require, since template-haskell lost the constructor with
-    this compiler
+    this compiler. Later hunk: nor DataKinds, MultiParamTypeClasses, or
+    TypeFamilies and GADTs among those LabelOptic instances require: the
+    constructors are gone and the extensions always on (no root depends on
+    optics-th, so this module is not built by any tier).
 - name: optional-args
   version: 1.0.2
   tier: 2
@@ -8188,6 +8196,9 @@ packages:
     error in this compiler, so the TestDefaultKeyCol group of
     test/Database/Persist/THSpec.hs drops its FieldDef{..} let, whose
     fields nothing used.
+    Later hunk: template-haskell has no `TypeFamilies` constructor in this
+    compiler, which always accepts type families, so mkPersistWith no
+    longer requires the extension.
 
 - name: persistent-template
   version: 2.12.0.0

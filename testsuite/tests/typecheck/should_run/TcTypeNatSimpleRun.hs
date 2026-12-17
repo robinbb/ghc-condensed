@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeOperators, TypeFamilies #-}
+{-# LANGUAGE TypeOperators #-}
 module Main(main) where
 import Data.Eq (Eq((==)))
 import Text.Show (Show(show))

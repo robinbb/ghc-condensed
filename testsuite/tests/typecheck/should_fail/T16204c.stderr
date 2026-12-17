@@ -1,4 +1,4 @@
-T16204c.hs:19:8: error: [GHC-83865]
+T16204c.hs:18:8: error: [GHC-83865]
     • Expected kind ‘Rep’, but ‘a’ has kind ‘Type’
     • In the first argument of ‘id’, namely ‘sTo’
       In the expression: id sTo

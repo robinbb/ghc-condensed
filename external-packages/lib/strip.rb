@@ -36,7 +36,7 @@ module Strip
     ParallelArrays ParallelListComp PatternSignatures PolyKinds QualifiedDo
     QualifiedStrings RankNTypes RebindableSyntax RecursiveDo RelaxedPolyRec
     ScopedTypeVariables StandaloneKindSignatures StarIsType
-    TraditionalRecordSyntax TypeInType TypeSynonymInstances
+    TraditionalRecordSyntax TypeFamilies TypeInType TypeSynonymInstances
   ].freeze
 
   # Deprecated aliases this compiler has removed, with the name it still

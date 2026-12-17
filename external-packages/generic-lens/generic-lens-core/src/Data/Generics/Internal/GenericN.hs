@@ -1,5 +1,4 @@
 {-# OPTIONS_HADDOCK hide          #-}
-{-# LANGUAGE TypeFamilies         #-}
 {-# LANGUAGE TypeOperators        #-}
 {-# LANGUAGE UndecidableInstances #-}
 

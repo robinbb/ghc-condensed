@@ -1,5 +1,5 @@
 
-T15552a.hs:26:9: error: [GHC-22979]
+T15552a.hs:25:9: error: [GHC-22979]
     • Illegal nested use of type family ‘FirstEntryOfVal’
         in the arguments of the type-family application ‘GetEntryOfVal
                                                            (FirstEntryOfVal v kvs)’
@@ -8,7 +8,7 @@ T15552a.hs:26:9: error: [GHC-22979]
     Suggested fix:
       Perhaps you intended to use the ‘UndecidableInstances’ extension
 
-T15552a.hs:26:9: error: [GHC-22979]
+T15552a.hs:25:9: error: [GHC-22979]
     • Illegal nested use of type family ‘FirstEntryOfVal’
         in the arguments of the type-family application ‘EntryOfValKey
                                                            (FirstEntryOfVal v kvs)’
@@ -17,7 +17,7 @@ T15552a.hs:26:9: error: [GHC-22979]
     Suggested fix:
       Perhaps you intended to use the ‘UndecidableInstances’ extension
 
-T15552a.hs:26:9: error: [GHC-22979]
+T15552a.hs:25:9: error: [GHC-22979]
     • Illegal nested use of type family ‘FirstEntryOfVal’
         in the arguments of the type-family application ‘EntryOfValKey
                                                            (FirstEntryOfVal v kvs)’

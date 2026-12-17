@@ -1,5 +1,5 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE TypeFamilies, TypeOperators, ConstraintKinds #-}
+{-# LANGUAGE TypeOperators, ConstraintKinds #-}
 
 module Development.Shake.Internal.Rules.Oracle(
     addOracle, addOracleCache, addOracleHash,

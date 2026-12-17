@@ -9,7 +9,6 @@
 #endif
 
 #ifndef HASKELL98
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 # ifdef MTL
 {-# LANGUAGE UndecidableInstances #-}

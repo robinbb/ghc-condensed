@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 -- a duplicate export is an error: an associated type exported through
 -- its class and on its own is not one (#2436)

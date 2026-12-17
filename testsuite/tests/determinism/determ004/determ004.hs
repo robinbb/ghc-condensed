@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeOperators
-           , TypeFamilies
            , GADTs
            , UndecidableInstances
   #-}

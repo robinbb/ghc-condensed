@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, GADTs, CPP #-}
+{-# LANGUAGE GADTs, CPP #-}
 module Data.Acid.Abstract
     ( AcidState(..)
     , scheduleUpdate

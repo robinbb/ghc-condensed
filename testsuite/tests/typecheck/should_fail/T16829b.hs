@@ -1,6 +1,5 @@
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE TypeFamilies #-}
 module T16829b where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

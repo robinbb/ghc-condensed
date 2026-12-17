@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP                    #-}
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE MultiWayIf             #-}
-{-# LANGUAGE TypeFamilies           #-}
 
 {-# OPTIONS_GHC -Wno-orphans #-}
 

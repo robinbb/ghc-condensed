@@ -1,4 +1,4 @@
-{-# LANGUAGE EmptyCase, EmptyDataDecls, TypeFamilies #-}
+{-# LANGUAGE EmptyCase, EmptyDataDecls #-}
 
 module T13468 where
 

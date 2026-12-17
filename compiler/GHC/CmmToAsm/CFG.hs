@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies               #-}
 --
 -- Copyright (c) 2018 Andreas Klebinger
 --

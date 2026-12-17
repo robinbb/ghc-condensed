@@ -1,5 +1,4 @@
-{-# LANGUAGE GADTs,
-              TypeFamilies #-}
+{-# LANGUAGE GADTs #-}
 
 module T7020 where
 

@@ -1,7 +1,6 @@
 {-# LANGUAGE GADTs                    #-}
 {-# LANGUAGE StandaloneDeriving       #-}
 {-# LANGUAGE Trustworthy              #-}
-{-# LANGUAGE TypeFamilies             #-}
 {-# LANGUAGE TypeOperators            #-}
 {-# LANGUAGE UndecidableInstances     #-}
 

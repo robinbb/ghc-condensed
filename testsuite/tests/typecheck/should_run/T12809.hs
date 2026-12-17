@@ -1,5 +1,5 @@
 {-# LANGUAGE MagicHash, UnboxedTuples,
-             TypeFamilies, GADTs #-}
+             GADTs #-}
 
 module Main where
 

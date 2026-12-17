@@ -1,6 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 module T16356_Fail3 where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

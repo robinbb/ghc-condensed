@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, ExistentialQuantification #-}
+{-# LANGUAGE ExistentialQuantification #-}
 
 module T7156 where
 

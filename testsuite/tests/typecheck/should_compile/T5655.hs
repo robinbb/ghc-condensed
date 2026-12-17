@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, GADTs, ConstraintKinds #-}
+{-# LANGUAGE GADTs, ConstraintKinds #-}
 module T5655 where
 
 import Prelude (fromInteger)

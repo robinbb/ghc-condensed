@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies       #-}
 {-# LANGUAGE DeriveGeneric      #-}
 {-# LANGUAGE StandaloneDeriving #-}
 

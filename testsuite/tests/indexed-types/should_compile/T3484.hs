@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -Wall -Wno-redundant-constraints #-}
-{-# LANGUAGE GADTs, TypeFamilies #-}
+{-# LANGUAGE GADTs #-}
 
 module Absurd where
 

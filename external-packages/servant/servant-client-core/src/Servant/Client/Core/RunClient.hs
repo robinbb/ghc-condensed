@@ -1,6 +1,5 @@
 {-# LANGUAGE DeriveFunctor         #-}
 {-# LANGUAGE OverloadedStrings     #-}
-{-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE TypeOperators         #-}
 -- | Types for possible backends to run client-side `Request` queries
 module Servant.Client.Core.RunClient (

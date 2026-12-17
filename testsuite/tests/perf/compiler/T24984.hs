@@ -2,7 +2,6 @@
 -- which (because of the lack of sharing in constraints) eventually
 -- build an exponentiallyy-sized coercion.
 
-{-# LANGUAGE TypeFamilies #-}
 -- Impredicative instantiation is vital to trigger the perf problem
 module Standalone where
 

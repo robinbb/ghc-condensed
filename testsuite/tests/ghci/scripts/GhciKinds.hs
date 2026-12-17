@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module GhciKinds where
 
 import Data.Maybe (Maybe)

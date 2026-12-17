@@ -1,4 +1,4 @@
-{-# LANGUAGE GeneralizedNewtypeDeriving, TypeFamilies #-}
+{-# LANGUAGE GeneralizedNewtypeDeriving #-}
 
 -- | A module for parsing and using config files in a Shake build system. Config files
 --   consist of variable bindings, for example:

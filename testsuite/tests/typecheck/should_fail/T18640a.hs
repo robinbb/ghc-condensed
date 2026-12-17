@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeAbstractions #-}
-{-# LANGUAGE TypeFamilies #-}
 
 module T18640a where
 

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 class C a where
     type T (n :: a)

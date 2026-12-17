@@ -5,7 +5,6 @@
 {-# OPTIONS_GHC -fexpose-all-unfoldings #-}
 
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE TypeFamilies             #-}
 {-# LANGUAGE UnliftedFFITypes         #-}
 
 #include "bytestring-cpp-macros.h"

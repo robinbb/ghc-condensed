@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeAbstractions #-}
 module T23514b where
 

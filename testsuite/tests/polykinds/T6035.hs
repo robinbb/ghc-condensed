@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, GADTs,  TypeOperators
+{-# LANGUAGE GADTs,  TypeOperators
   #-}
 
 module T6035 where

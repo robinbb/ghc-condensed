@@ -1,6 +1,5 @@
 
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE TypeFamilies #-}
 
 module T11715b where
 

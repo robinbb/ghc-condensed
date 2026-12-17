@@ -1,5 +1,5 @@
 {-# Language ViewPatterns, PatternSynonyms, TypeOperators,
-             TypeFamilies, GADTs #-}
+             GADTs #-}
 
 module T14552 where
 

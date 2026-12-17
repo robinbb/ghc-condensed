@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TypeFamilies, TypeOperators, UndecidableInstances #-}
+{-# LANGUAGE GADTs, TypeOperators, UndecidableInstances #-}
 {-# OPTIONS_GHC -fenable-rewrite-rules -Wno-orphans #-}
 ----------------------------------------------------------------------
 -- |

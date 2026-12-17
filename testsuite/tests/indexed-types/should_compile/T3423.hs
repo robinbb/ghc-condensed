@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, UndecidableInstances, StandaloneDeriving #-}
+{-# LANGUAGE UndecidableInstances, StandaloneDeriving #-}
 
 module T3423 where
 

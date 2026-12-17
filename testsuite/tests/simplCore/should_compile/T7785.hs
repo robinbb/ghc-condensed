@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, ConstraintKinds #-}
+{-# LANGUAGE ConstraintKinds #-}
 
 module Foo( shared, foo, bar) where
 import Prelude (fromInteger)

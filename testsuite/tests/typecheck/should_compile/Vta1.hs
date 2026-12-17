@@ -1,5 +1,4 @@
-{-# LANGUAGE TypeApplications,
-             TypeFamilies #-}
+{-# LANGUAGE TypeApplications #-}
 -- tests about visible type application
 
 module Vta1 where

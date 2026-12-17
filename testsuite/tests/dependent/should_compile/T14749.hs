@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TypeOperators, TypeFamilies, TypeFamilyDependencies #-}
+{-# LANGUAGE GADTs, TypeOperators, TypeFamilyDependencies #-}
 
 module T14749 where
 

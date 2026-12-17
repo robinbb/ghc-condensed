@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TypeFamilies, ConstraintKinds #-}
+{-# LANGUAGE GADTs, ConstraintKinds #-}
 
 module Main (main, T(..), F(..)) where
 

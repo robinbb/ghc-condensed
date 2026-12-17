@@ -1,4 +1,4 @@
-{-# LANGUAGE AllowAmbiguousTypes, TypeOperators, TypeFamilies #-}
+{-# LANGUAGE AllowAmbiguousTypes, TypeOperators #-}
 {-# OPTIONS_GHC -fplugin DefaultLifted -Wtype-defaults #-}
 
 -- Tests defaulting plugins

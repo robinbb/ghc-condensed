@@ -1,5 +1,4 @@
 
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE CPP #-}
 module Codec.Picture.VectorByteConversion( blitVector
                                          , toByteString

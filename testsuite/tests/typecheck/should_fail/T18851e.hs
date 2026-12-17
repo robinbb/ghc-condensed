@@ -1,5 +1,5 @@
 {-# LANGUAGE FunctionalDependencies, UndecidableInstances,
-             TypeFamilies, TypeApplications,
+             TypeApplications,
              AllowAmbiguousTypes, ExtendedDefaultRules #-}
 
 module T18851e where

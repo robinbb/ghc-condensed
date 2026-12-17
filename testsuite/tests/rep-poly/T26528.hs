@@ -1,4 +1,4 @@
-{-# LANGUAGE GHC2024, TypeFamilies #-}
+{-# LANGUAGE GHC2024 #-}
 
 module T26528 where
 

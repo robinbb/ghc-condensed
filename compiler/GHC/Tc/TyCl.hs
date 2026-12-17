@@ -6,7 +6,6 @@
 
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MultiWayIf #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE ViewPatterns #-}
 
 -- | Typecheck type and class declarations
@@ -3297,7 +3296,6 @@ tcFamDecl1 parent (FamilyDecl { fdInfo = fam_info
   | DataFamily _ <- fam_info
   = bindTyClTyVarsAndZonk tc_name $ \ kind tc_bndrs nb_eta res_kind -> do
   { traceTc "tcFamDecl1 data family:" (ppr tc_name)
-  ; checkFamFlag tc_name
 
   -- Check that the result kind is OK
   -- We allow things like
@@ -3323,7 +3321,6 @@ tcFamDecl1 parent (FamilyDecl { fdInfo = fam_info
   | OpenTypeFamily _ <- fam_info
   = bindTyClTyVarsAndZonk tc_name $ \ kind tc_bndrs _nb_eta res_kind -> do
   { traceTc "tcFamDecl1 open type family:" (ppr tc_name)
-  ; checkFamFlag tc_name
   ; inj' <- tcInjectivity tc_bndrs inj
   ; checkResultSigFlag tc_name sig  -- check after injectivity for better errors
   ; let tycon = mkFamilyTyCon tc_name kind tc_bndrs 0 res_kind
@@ -3342,7 +3339,6 @@ tcFamDecl1 parent (FamilyDecl { fdInfo = fam_info
                do { inj' <- tcInjectivity tc_bndrs inj
                   ; return (inj', kind, tc_bndrs, res_kind) }
 
-       ; checkFamFlag tc_name -- make sure we have -XTypeFamilies
        ; checkResultSigFlag tc_name sig
 
          -- If Nothing, this is an abstract family in a hs-boot file;
@@ -5394,14 +5390,6 @@ checkValidClass cls
           -- Now do an ambiguity check on the default type signature.
           checkValidType ctxt (mkDefaultMethodType cls sel_id dm_spec)
     check_dm _ _ _ _ _ = return ()
-
-checkFamFlag :: Name -> TcM ()
--- Check that we don't use families without -XTypeFamilies
--- The parser won't even parse them, but I suppose a GHC API
--- client might have a go!
-checkFamFlag tc_name
-  = do { idx_tys <- xoptM LangExt.TypeFamilies
-       ; unless idx_tys $ addErrTc (TcRnTyFamsDisabled (TyFamsDisabledFamily tc_name)) }
 
 checkResultSigFlag :: Name -> FamilyResultSig GhcRn -> TcM ()
 checkResultSigFlag tc_name (TyVarSig _ tvb)

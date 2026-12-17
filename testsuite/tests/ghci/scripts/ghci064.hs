@@ -1,5 +1,4 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE TypeFamilies #-}
 import Data.List (concatMap)
 import Data.Bool (Bool)
 import Data.Int (Int)

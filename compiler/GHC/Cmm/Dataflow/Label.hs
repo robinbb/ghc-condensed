@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module GHC.Cmm.Dataflow.Label
     ( Label(..)

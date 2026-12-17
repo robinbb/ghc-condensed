@@ -1,4 +1,4 @@
-T4179.hs:32:16: error: [GHC-18872]
+T4179.hs:31:16: error: [GHC-18872]
     • Couldn't match type: A3 (x (A2 (FCon x) -> A3 (FCon x)))
                      with: A3 (FCon x)
         arising from a type equality
@@ -13,5 +13,5 @@ T4179.hs:32:16: error: [GHC-18872]
       In an equation for ‘fCon’: fCon = foldDoC op
     • Relevant bindings include
         fCon :: Con x -> A2 (FCon x) -> A3 (FCon x)
-          (bound at T4179.hs:32:1)
+          (bound at T4179.hs:31:1)
 

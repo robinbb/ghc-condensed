@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, AllowAmbiguousTypes #-}
+{-# LANGUAGE AllowAmbiguousTypes #-}
 
 module T27828b where
 

@@ -43,7 +43,7 @@ library
     CPP
     GADTs
     UndecidableInstances
-    TypeFamilies
+
 
   build-depends:
     adjunctions         >= 4.2     && < 5,

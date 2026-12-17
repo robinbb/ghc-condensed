@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeData #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE TemplateHaskell #-}
 

@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, GADTs, EmptyDataDecls #-}
+{-# LANGUAGE GADTs, EmptyDataDecls #-}
 {-# LANGUAGE UndecidableInstances #-}
 
 module SlowComp where

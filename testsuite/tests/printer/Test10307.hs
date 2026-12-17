@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module Test10307 where
 
 import Data.Kind (Type)

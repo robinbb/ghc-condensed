@@ -1,4 +1,4 @@
-{-# LANGUAGE AllowAmbiguousTypes, TypeFamilies, TypeOperators #-}
+{-# LANGUAGE AllowAmbiguousTypes, TypeOperators #-}
 
 import Prelude (fromInteger)
 import Data.Maybe (Maybe(Just, Nothing))

@@ -2,7 +2,6 @@
 {-# LANGUAGE CPP                   #-}
 {-# LANGUAGE PackageImports        #-}
 {-# LANGUAGE Strict                #-}
-{-# LANGUAGE TypeFamilies          #-}
 
 module Data.String.Interpolate.Conversion.ByteStringSink
   ()

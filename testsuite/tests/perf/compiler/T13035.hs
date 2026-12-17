@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeOperators, TypeFamilies,
+{-# LANGUAGE TypeOperators,
              GADTs, PartialTypeSignatures #-}
 
 module T13035 where

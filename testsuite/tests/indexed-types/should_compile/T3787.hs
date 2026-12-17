@@ -16,8 +16,7 @@
 
 -- | Module "Trampoline" defines the trampoline computations and their basic building blocks.
 
-{-# LANGUAGE TypeFamilies,
-             UndecidableInstances
+{-# LANGUAGE UndecidableInstances
  #-}
 
 module T3787 where

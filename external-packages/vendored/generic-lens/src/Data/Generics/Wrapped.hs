@@ -3,7 +3,6 @@
 {-# LANGUAGE TypeApplications #-}
 {-# language ConstraintKinds #-}
 {-# language FunctionalDependencies #-}
-{-# language TypeFamilies #-}
 {-# language TypeOperators #-}
 {-# language UndecidableInstances #-}
 

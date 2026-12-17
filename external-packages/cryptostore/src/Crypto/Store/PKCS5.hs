@@ -7,7 +7,6 @@
 --
 -- Password-Based Cryptography, aka PKCS #5.
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE TypeFamilies #-}
 module Crypto.Store.PKCS5
     ( ProtectionPassword
     , emptyNotTerminated

@@ -1,6 +1,5 @@
 {-# LANGUAGE ViewPatterns        #-}
 {-# LANGUAGE MultiWayIf          #-}
-{-# LANGUAGE TypeFamilies        #-}
 -- The pattern-match checker needs about 20000 models for coreExprAsPmLit: its case over
 -- collectArgs has alternatives with several guards, which multiply the
 -- uncovered set.

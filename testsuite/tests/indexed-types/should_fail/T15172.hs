@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, ConstraintKinds #-}
+{-# LANGUAGE ConstraintKinds #-}
 module ShouldFail where
 
 import Data.Bool (Bool)

@@ -6,7 +6,6 @@
 -- Portability : portable
 --
 -- compat friendly version of IsList
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE CPP #-}
 module Basement.Compat.IsList
     ( IsList(..)

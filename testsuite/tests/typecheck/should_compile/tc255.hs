@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, ConstraintKinds, UndecidableInstances #-}
+{-# LANGUAGE ConstraintKinds, UndecidableInstances #-}
 module Ctx where
 
 import Data.String (String)

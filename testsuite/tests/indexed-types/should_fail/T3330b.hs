@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 -- Bizarrely this made 6.10 loop
 

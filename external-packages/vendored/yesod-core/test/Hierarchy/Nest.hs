@@ -1,7 +1,6 @@
 {-# language TemplateHaskell #-}
 {-# language ViewPatterns #-}
 {-# language OverloadedStrings #-}
-{-# language TypeFamilies #-}
 
 -- | @Hierarchy@ split fragment focused on the top-level nested parent @NestR@
 -- (which itself contains @Nest2@\/@Nest3@). Uses the canonical

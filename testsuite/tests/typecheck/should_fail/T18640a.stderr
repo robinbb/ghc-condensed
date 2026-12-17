@@ -1,8 +1,8 @@
-T18640a.hs:10:21: error: [GHC-54180]
+T18640a.hs:9:21: error: [GHC-54180]
     Unused quantified type variable ‘b’
     In the standalone kind signature for ‘F2’
 
-T18640a.hs:11:29: error: [GHC-54180]
+T18640a.hs:10:29: error: [GHC-54180]
     Unused quantified type variable ‘b’
     In the declaration for type family ‘F2’
 

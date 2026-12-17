@@ -1,4 +1,4 @@
-{-# LANGUAGE PatternSynonyms, TypeFamilies #-}
+{-# LANGUAGE PatternSynonyms #-}
 module T11039 where
 
 import Data.Eq ((==))

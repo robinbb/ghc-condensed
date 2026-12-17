@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T1897b where
 

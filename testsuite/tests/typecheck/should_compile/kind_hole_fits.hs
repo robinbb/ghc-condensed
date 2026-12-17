@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeOperators, TypeFamilies,
+{-# LANGUAGE TypeOperators,
              UndecidableInstances, ConstraintKinds #-}
 module KindSubstitutions where
 

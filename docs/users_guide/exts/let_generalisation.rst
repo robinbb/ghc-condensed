@@ -8,7 +8,7 @@ and a `related blog post
 <https://www.haskell.org/ghc/blog/20100930-LetGeneralisationInGhc7.html>`__.
 
 The policy was the ``MonoLocalBinds`` extension, part of
-:extension:`GHC2024` and implied by :extension:`TypeFamilies` and
+:extension:`GHC2024` and implied by ``TypeFamilies`` and
 :extension:`GADTs`. This compiler applies it always and has no flag to switch
 it off: generalising local bindings made type inference less predictable.
 (Read the paper!)

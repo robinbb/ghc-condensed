@@ -33,8 +33,6 @@ Library
 
         Other-Extensions:
                           TemplateHaskell,
-                          TypeFamilies,
-                          TypeFamilies,
                           TypeOperators 
 
 source-repository head

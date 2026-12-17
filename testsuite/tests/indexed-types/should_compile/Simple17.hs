@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module Simple17 where
 
 import Data.Int (Int)

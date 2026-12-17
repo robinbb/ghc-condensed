@@ -1,5 +1,5 @@
 -- Should AllowAmbiguousTypes really be needed here?
-{-# LANGUAGE TypeFamilies, GeneralizedNewtypeDeriving, AllowAmbiguousTypes #-}
+{-# LANGUAGE GeneralizedNewtypeDeriving, AllowAmbiguousTypes #-}
 module T11347 where
 
 import Data.Eq ((==))

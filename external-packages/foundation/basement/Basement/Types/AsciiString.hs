@@ -11,7 +11,6 @@
 {-# LANGUAGE BangPatterns               #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash                  #-}
-{-# LANGUAGE TypeFamilies               #-}
 module Basement.Types.AsciiString
     ( AsciiString(..)
     , MutableAsciiString(..)

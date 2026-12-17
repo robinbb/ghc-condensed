@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies             #-}
 
 module GHC.Tc.Utils.Backpack (
     findExtraSigImports,

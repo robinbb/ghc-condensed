@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T7804 where
 

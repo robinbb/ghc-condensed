@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE TypeFamilies #-}
 module Foo (A(P,Q)) where
 
 import Text.Show (Show)

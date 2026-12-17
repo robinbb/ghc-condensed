@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module Class3 where
 

@@ -3,14 +3,6 @@
 Type families
 =============
 
-.. extension:: TypeFamilies
-    :shortdesc: Allow definition of type families.
-
-    :implied by: :extension:`TypeFamilyDependencies`
-    :since: 6.8.1
-
-    Allow use and definition of indexed type and data families.
-
 Indexed type families form an extension to facilitate type-level
 programming. Type families are a generalisation of associated data types
 [AssocDataTypes2005]_ and associated type synonyms
@@ -40,8 +32,8 @@ synonym families, and closed type synonym families. They are the indexed
 family variants of algebraic data types and type synonyms, respectively.
 The instances of data families can be data types and newtypes.
 
-Type families are enabled by the language extension :extension:`TypeFamilies`. Additional
-information on the use of type families in GHC is available on `the
+Type families are always available: the ``TypeFamilies`` extension that
+enabled them is gone from this compiler. Additional information on the use of type families in GHC is available on `the
 Haskell wiki page on type
 families <https://www.haskell.org/haskellwiki/GHC/Indexed_types>`__.
 
@@ -1160,8 +1152,6 @@ Injective type families
 .. extension:: TypeFamilyDependencies
     :shortdesc: Allow injectivity annotations on type families.
 
-    :implies: :extension:`TypeFamilies`
-
     :since: 8.0.1
 
     Allow functional dependency annotations on type families. This allows one to
@@ -1187,7 +1177,7 @@ will be possible to infer ``t`` at call sites from the type of the argument: ::
     type family Id a = r | r -> a
 
 Injective type families are enabled with ``-XTypeFamilyDependencies`` language
-extension.  This extension implies ``-XTypeFamilies``.
+extension.
 
 For full details on injective type families refer to the Haskell Symposium
 2015 paper `Injective type families for

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 -- | Configuration options for Lift the lambda lifter.
 module GHC.Stg.Lift.Config (

@@ -52,7 +52,6 @@ Library
   Default-Extensions: FunctionalDependencies,
                         UndecidableInstances,
                         GeneralizedNewtypeDeriving,
-                        TypeFamilies,
                         TypeOperators,
                         CPP
 

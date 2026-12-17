@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, TypeAbstractions #-}
+{-# LANGUAGE TypeAbstractions #-}
 module T23512b where
 import GHC.Types
 

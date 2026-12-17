@@ -1,7 +1,6 @@
 {-# LANGUAGE FunctionalDependencies  #-}
 {-# LANGUAGE GADTs                   #-}
 {-# LANGUAGE PatternSynonyms         #-}
-{-# LANGUAGE TypeFamilies            #-}
 {-# LANGUAGE TypeOperators           #-}
 module T15517a (sfrom') where
 

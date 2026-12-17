@@ -1,5 +1,4 @@
-{-# LANGUAGE GADTs, TypeOperators,
-             TypeFamilies #-}
+{-# LANGUAGE GADTs, TypeOperators #-}
 
 module Bug where
 

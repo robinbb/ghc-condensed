@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
  -- To permit: type instance XLet 'InferTaggedBinders = XLet 'SomePass
 

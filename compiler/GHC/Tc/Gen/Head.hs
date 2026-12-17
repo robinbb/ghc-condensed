@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies         #-}
 {-# LANGUAGE UndecidableInstances #-} -- Wrinkle in Note [Trees That Grow]
 {-# LANGUAGE ViewPatterns         #-}
 {-# LANGUAGE MultiWayIf #-}
@@ -856,7 +855,7 @@ commentary.
   abstractions whose binder did not have a fixed runtime representation,
   in particular in conjunction with -XUnliftedNewtypes. For example (#17201):
 
-    {-# LANGUAGE TypeFamilies, UnliftedNewtypes #-}
+    {-# LANGUAGE UnliftedNewtypes #-}
 
     type N :: TYPE r -> TYPE r
     newtype N a = MkN a

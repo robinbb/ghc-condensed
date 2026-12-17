@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies              #-}
 {-# LANGUAGE ExtendedDefaultRules      #-}
 
 module T12797 where

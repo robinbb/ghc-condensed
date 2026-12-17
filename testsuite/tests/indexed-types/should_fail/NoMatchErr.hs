@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 -- Type error message looks like
 --      TF.hs:12:11:

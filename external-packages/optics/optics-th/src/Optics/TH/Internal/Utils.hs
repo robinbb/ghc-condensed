@@ -140,10 +140,7 @@ requireExtensions what extLists = do
 
 requireExtensionsForLabels :: Q ()
 requireExtensionsForLabels = requireExtensions "LabelOptic instances"
-  [ [DataKinds]
-  , [MultiParamTypeClasses]
-  , [TypeFamilies, GADTs]
-  , [UndecidableInstances]
+  [ [UndecidableInstances]
   ]
 
 requireExtensionsForFields :: Q ()

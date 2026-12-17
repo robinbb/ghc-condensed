@@ -1,4 +1,4 @@
-{-# LANGUAGE UndecidableInstances, TypeFamilies #-}
+{-# LANGUAGE UndecidableInstances #-}
 
 {-  In -ddump-simpl output we do not want to see
          case == @(F Int) lvl2_sQO eta_B0 eta_B0 of {

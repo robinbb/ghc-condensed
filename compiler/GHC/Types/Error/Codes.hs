@@ -717,8 +717,8 @@ type family GhcDiagnosticCode c = n | n -> c where
   GhcDiagnosticCode "ConstrainedClassMethodsDisabled"               = Outdated 25079
 
   -- TcRnTyFamsDisabled/TyFamsDisabledReason
-  GhcDiagnosticCode "TyFamsDisabledFamily"                          = 39191
-  GhcDiagnosticCode "TyFamsDisabledInstance"                        = 06206
+  GhcDiagnosticCode "TyFamsDisabledFamily"                          = Outdated 39191
+  GhcDiagnosticCode "TyFamsDisabledInstance"                        = Outdated 06206
   GhcDiagnosticCode "TcRnPrecedenceParsingError"                    = 88747
   GhcDiagnosticCode "TcRnSectionPrecedenceError"                    = 46878
 
@@ -1092,7 +1092,6 @@ type family ConRecursInto con where
   ConRecursInto "TcRnBadFieldAnnotation"   = 'Just BadFieldAnnotationReason
   ConRecursInto "TcRnRoleValidationFailed" = 'Just RoleValidationFailedReason
   ConRecursInto "TcRnClassExtensionDisabled" = 'Just DisabledClassExtension
-  ConRecursInto "TcRnTyFamsDisabled"       = 'Just TyFamsDisabledReason
   ConRecursInto "TcRnDodgyImports"         = 'Just DodgyImportsReason
   ConRecursInto "TcRnDodgyExports"         = 'Just DodgyExportsReason
   ConRecursInto "DodgyImportsHiding"       = 'Just ImportLookupReason

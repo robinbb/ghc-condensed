@@ -1,5 +1,4 @@
-{-# LANGUAGE TypeOperators, UndecidableSuperClasses,
-TypeFamilies #-}
+{-# LANGUAGE TypeOperators, UndecidableSuperClasses #-}
 
 module T11754 where
 

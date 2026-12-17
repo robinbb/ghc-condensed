@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module ATLoop_help where
 
 import Data.Int (Int)

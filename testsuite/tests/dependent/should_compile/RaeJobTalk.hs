@@ -1,7 +1,7 @@
 {- Copyright (c) 2016 Richard Eisenberg
  -}
 
-{-# LANGUAGE TypeOperators, TypeFamilies, TypeApplications, AllowAmbiguousTypes,
+{-# LANGUAGE TypeOperators, TypeApplications, AllowAmbiguousTypes,
              GADTs, TypeFamilyDependencies,
              ConstraintKinds, UndecidableInstances,
              FunctionalDependencies,

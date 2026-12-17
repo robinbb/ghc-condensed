@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, TemplateHaskell #-}
+{-# LANGUAGE TemplateHaskell #-}
 
 -- Based on singleton-gadts
 module T12088sg1 where

@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, StandaloneDeriving #-}
+{-# LANGUAGE StandaloneDeriving #-}
 
 module ShouldCompile where
 

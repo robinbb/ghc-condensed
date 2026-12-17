@@ -1,6 +1,5 @@
 -- | Functions and GHC-specific instances for docstrings.
 {-# LANGUAGE StandaloneDeriving #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 -- Binary HsDocString

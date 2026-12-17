@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module HsBootFam_aux where
 

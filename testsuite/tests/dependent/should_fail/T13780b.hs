@@ -1,5 +1,4 @@
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE TypeFamilies #-}
 module T13780b where
 
 import Data.Bool (Bool(False, True))

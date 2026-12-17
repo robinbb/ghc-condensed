@@ -4,7 +4,6 @@
 -- By Shachaf Ben-Kiki, Ørjan Johansen and Nathan van Doorn
 
 {-# LANGUAGE Safe #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE ConstraintKinds #-}
 
 module T9858a where

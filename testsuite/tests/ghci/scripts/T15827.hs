@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T15827 where
 
 import Data.Kind

@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, EmptyCase #-}
+{-# LANGUAGE EmptyCase #-}
 {-# LANGUAGE UndecidableInstances #-}
 
 -- Check some DataFamilies, warning appearance and other stuff

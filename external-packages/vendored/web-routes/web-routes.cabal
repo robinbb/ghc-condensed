@@ -45,7 +45,6 @@ Library
 
         Other-Extensions: CPP,
                           GeneralizedNewtypeDeriving,
-                          TypeFamilies,
                           TupleSections,
                           UndecidableInstances
 

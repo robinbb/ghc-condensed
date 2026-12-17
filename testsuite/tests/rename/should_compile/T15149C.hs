@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T15149C where
 import Text.Show (Show)
 import Prelude (Double)

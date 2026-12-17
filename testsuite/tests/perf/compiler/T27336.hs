@@ -1,5 +1,5 @@
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE TypeFamilies, TypeOperators, UndecidableInstances #-}
+{-# LANGUAGE TypeOperators, UndecidableInstances #-}
 
 -- Reduced reproducer from https://github.com/kleinreact/clash-crypto-etfr
 

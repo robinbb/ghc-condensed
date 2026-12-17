@@ -1,5 +1,4 @@
 {-# Language TypeApplications    #-}
-{-# Language TypeFamilies        #-}
 {-# Language AllowAmbiguousTypes #-}
 module T15942 where
 

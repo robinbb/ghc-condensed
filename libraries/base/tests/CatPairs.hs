@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module CatPairs where
 
 import Prelude hiding (id, (.))

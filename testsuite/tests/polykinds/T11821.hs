@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TypeFamilies, UndecidableInstances #-}
+{-# LANGUAGE GADTs, UndecidableInstances #-}
 module NotInScope where
 
 import Prelude (type (~))

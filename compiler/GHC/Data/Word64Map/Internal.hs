@@ -1,5 +1,4 @@
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE TypeFamilies #-}
 
 {-# OPTIONS_HADDOCK not-home #-}
 -- Speeds up otherwise unoptimized ghcs by 5-25% (#27814)

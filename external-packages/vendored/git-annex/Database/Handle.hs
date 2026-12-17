@@ -5,7 +5,7 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE TypeFamilies, TypeOperators #-}
+{-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE OverloadedStrings, CPP #-}
 
 module Database.Handle (

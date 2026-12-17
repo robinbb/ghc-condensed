@@ -1,6 +1,6 @@
 {-# language Haskell2010
            , AllowAmbiguousTypes
-           , TypeFamilies #-}
+ #-}
 
 module T20855b where
 

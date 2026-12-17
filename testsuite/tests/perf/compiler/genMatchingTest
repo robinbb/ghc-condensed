@@ -9,7 +9,6 @@ for i in $(seq -w 1 $DEFS); do
   echo "data T$i a = T$i a deriving Show" >> Defs.hs;
 done
 
-echo "{-# LANGUAGE TypeFamilies #-}" > Match.hs
 echo "{-# LANGUAGE StandaloneDeriving #-}" >> Match.hs
 echo "{-# LANGUAGE EmptyDataDecls #-}" >> Match.hs
 echo "module Match where" >> Match.hs

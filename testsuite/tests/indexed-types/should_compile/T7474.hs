@@ -1,5 +1,5 @@
 
-{-# LANGUAGE TypeFamilies, GADTs #-}
+{-# LANGUAGE GADTs #-}
 
 module T7474 where
 

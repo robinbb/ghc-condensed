@@ -1,5 +1,5 @@
 {-# LANGUAGE TypeOperators,
-             TypeFamilies, GADTs, StandaloneDeriving #-}
+             GADTs, StandaloneDeriving #-}
 
 module SplitWD where
 

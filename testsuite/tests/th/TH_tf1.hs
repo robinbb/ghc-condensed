@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module TH_tf1 where
 

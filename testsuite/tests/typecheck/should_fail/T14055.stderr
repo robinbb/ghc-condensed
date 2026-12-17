@@ -1,4 +1,4 @@
-T14055.hs:6:18: error: [GHC-83865]
+T14055.hs:5:18: error: [GHC-83865]
     • Expected kind ‘() -> X’, but ‘t -> ()’ has kind ‘Type’
     • In the first argument of ‘RollX’, namely ‘(t -> ())’
       In the type ‘RollX (t -> ())’

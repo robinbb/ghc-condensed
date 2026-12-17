@@ -5,7 +5,6 @@
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE DeriveFunctor #-}
 {-# LANGUAGE UnicodeSyntax #-}
-{-# LANGUAGE TypeFamilies #-}
 
 module Main where
 

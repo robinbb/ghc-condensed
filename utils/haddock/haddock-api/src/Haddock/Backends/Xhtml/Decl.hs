@@ -1,6 +1,5 @@
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE TransformListComp #-}
-{-# LANGUAGE TypeFamilies #-}
 
 -----------------------------------------------------------------------------
 

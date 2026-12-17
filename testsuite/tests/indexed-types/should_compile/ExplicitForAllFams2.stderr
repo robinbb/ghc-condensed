@@ -1,12 +1,12 @@
-ExplicitForAllFams2.hs:37:10: error: [GHC-40910]
+ExplicitForAllFams2.hs:36:10: error: [GHC-40910]
     Defined but not used on the right hand side: type variable ‘t’
 
-ExplicitForAllFams2.hs:38:10: error: [GHC-40910]
+ExplicitForAllFams2.hs:37:10: error: [GHC-40910]
     Defined but not used on the right hand side: type variable ‘a’
 
-ExplicitForAllFams2.hs:41:6: error: [GHC-40910]
+ExplicitForAllFams2.hs:40:6: error: [GHC-40910]
     Defined but not used on the right hand side: type variable ‘t’
 
-ExplicitForAllFams2.hs:42:6: error: [GHC-40910]
+ExplicitForAllFams2.hs:41:6: error: [GHC-40910]
     Defined but not used on the right hand side: type variable ‘a’
 

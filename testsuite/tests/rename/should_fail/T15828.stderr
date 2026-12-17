@@ -1,4 +1,4 @@
-T15828.hs:11:3: error: [GHC-95424]
+T15828.hs:10:3: error: [GHC-95424]
     • Type indexes must match class instance head
       Expected: T (Maybe a) _
         Actual: T (Maybe _a) b

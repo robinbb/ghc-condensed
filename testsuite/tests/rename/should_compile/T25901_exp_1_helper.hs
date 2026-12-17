@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, TypeData #-}
+{-# LANGUAGE TypeData #-}
 
 module T25901_exp_1_helper
     ( type ..     -- exports C, D, T, K, K1

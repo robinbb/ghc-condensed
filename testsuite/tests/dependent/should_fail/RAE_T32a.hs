@@ -1,5 +1,5 @@
 {-# LANGUAGE TemplateHaskell, TypeOperators,
-             TypeFamilies, GADTs #-}
+             GADTs #-}
 
 module RAE_T32a where
 

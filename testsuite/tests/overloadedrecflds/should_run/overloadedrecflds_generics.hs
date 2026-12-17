@@ -7,7 +7,6 @@
 
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE TypeFamilies #-}
 
 import Control.Monad ((>>))
 import Prelude (fromInteger)

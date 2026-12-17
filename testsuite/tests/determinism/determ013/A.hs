@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, TypeOperators,
+{-# LANGUAGE TypeOperators,
              UndecidableInstances #-}
 
 module T9063 where

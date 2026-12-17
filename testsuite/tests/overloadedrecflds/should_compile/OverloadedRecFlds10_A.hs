@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module OverloadedRecFlds10_A where
 
 import Data.Int (Int)

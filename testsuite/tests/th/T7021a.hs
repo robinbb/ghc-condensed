@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
-{-# LANGUAGE ConstraintKinds, TemplateHaskell, TypeFamilies #-}
+{-# LANGUAGE ConstraintKinds, TemplateHaskell #-}
 
 module T7021a where
 

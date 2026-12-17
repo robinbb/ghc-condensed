@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
-{-# LANGUAGE TypeFamilies #-}
 
 -- This used to fail because of the silent-superclass
 -- mechanism, but now it succeeds as it should

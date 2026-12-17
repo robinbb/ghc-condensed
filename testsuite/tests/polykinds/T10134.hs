@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeOperators, ConstraintKinds, TypeFamilies #-}
+{-# LANGUAGE TypeOperators, ConstraintKinds #-}
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 
 module T10134 where

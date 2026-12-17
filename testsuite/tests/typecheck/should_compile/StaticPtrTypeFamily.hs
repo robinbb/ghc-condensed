@@ -1,5 +1,4 @@
 {-# LANGUAGE StaticPointers      #-}
-{-# LANGUAGE TypeFamilies        #-}
 
 module StaticPtrTypeFamily where
 

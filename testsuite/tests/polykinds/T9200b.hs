@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T9200b where
 

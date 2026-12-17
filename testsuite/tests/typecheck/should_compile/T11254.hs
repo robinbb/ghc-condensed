@@ -1,5 +1,4 @@
 -- /tmp/panic.hs
-{-# LANGUAGE TypeFamilies            #-}
 {-# LANGUAGE UndecidableSuperClasses #-}
 {-# OPTIONS_GHC -fdefer-type-errors #-}
 

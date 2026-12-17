@@ -1,4 +1,4 @@
-{-# LANGUAGE PatternSynonyms, TypeFamilies #-}
+{-# LANGUAGE PatternSynonyms #-}
 module T11039a where
 
 import Prelude (type (~))

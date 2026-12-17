@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, OverloadedStrings #-}
+{-# LANGUAGE OverloadedStrings #-}
 {- |
 Support for using Reform with the Haskell Web Framework Happstack. <http://happstack.com/>
 -}

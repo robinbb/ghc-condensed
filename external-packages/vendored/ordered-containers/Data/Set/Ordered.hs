@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE TypeFamilies #-}
 
 -- | An 'OSet' behaves much like a 'Set', with mostly the same asymptotics, but
 -- also remembers the order that values were inserted. All operations whose

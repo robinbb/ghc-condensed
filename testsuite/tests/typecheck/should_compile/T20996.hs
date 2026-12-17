@@ -1,7 +1,6 @@
 {-# language EmptyCase #-}
 {-# language QuantifiedConstraints #-}
 {-# language TypeApplications #-}
-{-# language TypeFamilies #-}
 {-# language TypeOperators #-}
 {-# language UndecidableInstances #-}
 module T20996 (Generic1 (..), Rep1) where

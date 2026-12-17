@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 -- Test #2944
 
 module T2944 where

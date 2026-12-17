@@ -1,7 +1,6 @@
 {-# OPTIONS_GHC -fforce-recomp #-}
 {-# LANGUAGE EmptyCase #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE TypeFamilies #-}
 
 module Bug where
 

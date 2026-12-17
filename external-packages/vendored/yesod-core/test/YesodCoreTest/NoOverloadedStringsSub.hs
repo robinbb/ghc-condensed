@@ -1,7 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-} -- hah, the test should be renamed...
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE ViewPatterns #-}
 
 -- Not actually a problem, we're now requiring overloaded strings, we just need

@@ -3,7 +3,6 @@
 #ifdef __GLASGOW_HASKELL__
 {-# LANGUAGE DeriveLift #-}
 {-# LANGUAGE StandaloneDeriving #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE Trustworthy #-}
 #endif
 

@@ -1,16 +1,16 @@
-T4272.hs:23:18: error: [GHC-25897]
+T4272.hs:22:18: error: [GHC-25897]
     • Couldn't match expected type ‘TermFamily a a’
                   with actual type ‘a’
       ‘a’ is a rigid type variable bound by
         the type signature for:
           laws :: forall a b. TermLike a => TermFamily a a -> b
-        at T4272.hs:22:1-53
+        at T4272.hs:21:1-53
     • In the second argument of ‘prune’, namely
         ‘(terms (undefined :: TermFamily a a))’
       In the expression: prune t (terms (undefined :: TermFamily a a))
       In an equation for ‘laws’:
           laws t = prune t (terms (undefined :: TermFamily a a))
     • Relevant bindings include
-        t :: TermFamily a a (bound at T4272.hs:23:6)
-        laws :: TermFamily a a -> b (bound at T4272.hs:23:1)
+        t :: TermFamily a a (bound at T4272.hs:22:6)
+        laws :: TermFamily a a -> b (bound at T4272.hs:22:1)
 

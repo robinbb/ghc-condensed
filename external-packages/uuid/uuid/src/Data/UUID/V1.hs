@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -fno-cse #-}
-{-# LANGUAGE TypeFamilies #-}
 
 {- |
 Module      : Data.UUID.V1

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T13662 (run, Value(..)) where
 
 import Data.Function (id)

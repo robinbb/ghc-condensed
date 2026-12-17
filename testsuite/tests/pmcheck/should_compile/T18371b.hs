@@ -1,6 +1,5 @@
 {-# OPTIONS_GHC -fforce-recomp #-}
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE TypeFamilies #-}
 module Lib where
 
 type family T

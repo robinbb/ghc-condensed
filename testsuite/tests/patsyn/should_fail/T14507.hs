@@ -1,6 +1,6 @@
 {-# Language PatternSynonyms, ViewPatterns, GADTs, ConstraintKinds,
              TypeOperators,
-             TypeApplications, TypeFamilies, TypeFamilyDependencies,
+             TypeApplications, TypeFamilyDependencies,
              TypeAbstractions #-}
 
 module T14507 where

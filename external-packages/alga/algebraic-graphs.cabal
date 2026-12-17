@@ -80,7 +80,6 @@ common common-settings
                         GeneralizedNewtypeDeriving
                         TupleSections
                         TypeApplications
-                        TypeFamilies
                         TypeOperators
     other-extensions:   CPP
                         OverloadedStrings

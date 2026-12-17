@@ -1,6 +1,5 @@
 -- test reifyInstances
 
-{-# LANGUAGE TypeFamilies #-}
 module TH_reifyInstances where
 
 import Control.Monad ((>>), (>>=))

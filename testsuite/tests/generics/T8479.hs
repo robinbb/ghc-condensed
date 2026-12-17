@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -Wall #-}
-{-# Language TypeFamilies #-}
 {-# Language DeriveGeneric #-}
 
 module T8479 where

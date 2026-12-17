@@ -1,5 +1,4 @@
 {-# LANGUAGE GADTs                      #-}
-{-# LANGUAGE TypeFamilies               #-}
 
 module T5716 where
 

@@ -1,4 +1,3 @@
-{-# Language TypeFamilies #-}
 module T16448 where
 import Data.Kind
 type family Knd (h :: k) :: Type

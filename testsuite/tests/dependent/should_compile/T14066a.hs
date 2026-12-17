@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, GADTs,
+{-# LANGUAGE GADTs,
              UndecidableInstances #-}
 
 module T14066a where

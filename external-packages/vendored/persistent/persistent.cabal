@@ -57,7 +57,7 @@ library
 
   default-extensions:
     OverloadedStrings
-    TypeFamilies
+
 
   exposed-modules:
     Database.Persist
@@ -147,7 +147,6 @@ test-suite test
   ghc-options:        -Wall
   default-extensions:
     OverloadedStrings
-    TypeFamilies
     TypeOperators
 
   other-modules:

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T7729a where
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))

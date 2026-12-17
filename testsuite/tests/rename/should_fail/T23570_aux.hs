@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T23570_aux where
 

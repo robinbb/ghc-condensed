@@ -1,6 +1,5 @@
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE TypeAbstractions #-}
-{-# LANGUAGE TypeFamilies #-}
 module T16356_Compile1 where
 
 import Data.Kind (Type)

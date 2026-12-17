@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 import Data.Kind (Type)
 

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies        #-}
 module Data.PSQ.Class.Tests
     ( tests
     ) where

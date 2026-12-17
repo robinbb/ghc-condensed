@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP                        #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE TypeFamilies               #-}
 module Servant.Client.Internal.HttpClient.Streaming (
     module Servant.Client.Internal.HttpClient.Streaming,
     ClientEnv (..),

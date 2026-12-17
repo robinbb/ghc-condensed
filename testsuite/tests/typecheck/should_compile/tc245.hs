@@ -1,6 +1,6 @@
 -- Test for trac #2937
 
-{-# LANGUAGE GADTs, TypeFamilies #-}
+{-# LANGUAGE GADTs #-}
 
 module Tc245 where
 

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module Unboxed (Vec, MVec, Unbox) where
 
 import Data.Data (Data(..), Constr, DataType, Fixity(..), mkConstr, mkDataType)

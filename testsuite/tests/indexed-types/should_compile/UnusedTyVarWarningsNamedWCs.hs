@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, NamedWildCards #-}
+{-# LANGUAGE NamedWildCards #-}
 
 -- See #10982
 

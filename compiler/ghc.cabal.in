@@ -169,7 +169,6 @@ Library
         MagicHash
         RecordWildCards
         Trustworthy
-        TypeFamilies
         UnboxedTuples
         UndecidableInstances
 

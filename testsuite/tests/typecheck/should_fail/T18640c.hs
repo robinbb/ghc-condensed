@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T18640c where
 

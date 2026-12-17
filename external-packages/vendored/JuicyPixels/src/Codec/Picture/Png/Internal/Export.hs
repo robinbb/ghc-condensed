@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP #-}
 
 
-{-# LANGUAGE TypeFamilies #-}
 
 -- | Module implementing a basic png export, no filtering is applyed, but
 -- export at least valid images.

@@ -1,10 +1,10 @@
 OverIndirectThisModD.hs:1:1: error: [GHC-34447]
     Conflicting family instance declarations:
       D [Int] [_] = Int -- Defined in module OverIndirectThisModB
-      D [_] [Int] = Char -- Defined at OverIndirectThisModD.hs:14:15
+      D [_] [Int] = Char -- Defined at OverIndirectThisModD.hs:13:15
 
 OverIndirectThisModD.hs:1:1: error: [GHC-34447]
     Conflicting family instance declarations:
       C [Int] [_] -- Defined in module OverIndirectThisModB
-      C [_] [Int] -- Defined at OverIndirectThisModD.hs:12:15
+      C [_] [Int] -- Defined at OverIndirectThisModD.hs:11:15
 

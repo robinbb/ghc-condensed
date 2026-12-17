@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeOperators, TypeFamilies #-}
+{-# LANGUAGE TypeOperators #-}
 module TcTypeNatSimple where
 import Data.Bool (Bool(False, True))
 import Data.Function (id)

@@ -1,4 +1,3 @@
-{-# Language TypeFamilies     #-}
 {-# Language TypeApplications #-}
 
 module T15793 where

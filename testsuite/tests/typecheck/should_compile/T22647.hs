@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeApplications, TypeFamilies #-}
+{-# LANGUAGE TypeApplications #-}
 
 module T22647 where
 

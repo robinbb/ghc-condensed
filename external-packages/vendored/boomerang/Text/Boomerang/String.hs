@@ -1,5 +1,5 @@
 -- | a 'Boomerang' library for working with a 'String'
-{-# LANGUAGE TemplateHaskell, TypeFamilies, TypeOperators #-}
+{-# LANGUAGE TemplateHaskell, TypeOperators #-}
 module Text.Boomerang.String
     (
     -- * Types

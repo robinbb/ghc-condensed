@@ -8,7 +8,6 @@
 {-# LANGUAGE TemplateHaskellQuotes #-}
 #endif
 
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
 
 {-# OPTIONS_GHC -fno-cse #-}

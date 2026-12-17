@@ -1,4 +1,4 @@
-{-# language TemplateHaskell, OverloadedStrings, ViewPatterns, TypeFamilies #-}
+{-# language TemplateHaskell, OverloadedStrings, ViewPatterns #-}
 
 -- | @Hierarchy@ split fragment focused on the @Nest2@ parent. Emits @Nest2@'s
 -- render\/attrs\/parse instances against the shared @hierarchyResourcesWithType@.

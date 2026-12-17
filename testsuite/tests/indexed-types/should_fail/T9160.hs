@@ -1,4 +1,4 @@
-{-# LANGUAGE TemplateHaskell, TypeFamilies #-}
+{-# LANGUAGE TemplateHaskell #-}
 
 module T9160 where
 import Prelude  -- prelude-imports: no dump; list the names by hand

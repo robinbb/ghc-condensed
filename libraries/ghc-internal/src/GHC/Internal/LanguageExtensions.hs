@@ -52,7 +52,6 @@ data Extension
    | UnliftedNewtypes
    | UnliftedDatatypes
    | BangPatterns
-   | TypeFamilies
    | TypeFamilyDependencies
    | OverloadedStrings
    | OverloadedLists

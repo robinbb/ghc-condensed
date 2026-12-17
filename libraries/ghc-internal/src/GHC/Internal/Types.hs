@@ -1,6 +1,6 @@
 {-# LANGUAGE Trustworthy #-}  -- So that we can import in into Safe modules
                               -- like GHC.Internal.System.Mem.StableName
-{-# LANGUAGE MagicHash, TypeFamilies, UnboxedTuples,
+{-# LANGUAGE MagicHash, UnboxedTuples,
              RoleAnnotations, CPP, TypeOperators,
              NegativeLiterals,
              TypeApplications, GADTs,

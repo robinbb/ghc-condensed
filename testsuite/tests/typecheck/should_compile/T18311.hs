@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, RecordWildCards #-}
+{-# LANGUAGE RecordWildCards #-}
 
 module T18311 where
 

@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, GADTs, GeneralizedNewtypeDeriving #-}
+{-# LANGUAGE GADTs, GeneralizedNewtypeDeriving #-}
 
 module T14045b where
 

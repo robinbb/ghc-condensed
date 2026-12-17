@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -O2 -fforce-recomp #-}
-{-# LANGUAGE TypeFamilies #-}
 
 -- | Serves as a unit test for isRecDataCon.
 -- See Note [CPR for recursive data constructors] for similar examples.

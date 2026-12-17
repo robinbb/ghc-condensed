@@ -64,7 +64,7 @@ toExtension e = case e of
   Exts.HereDocuments              -> Nothing
   Exts.MagicHash                  -> Just TH.MagicHash
   Exts.BinaryLiterals             -> Nothing
-  Exts.TypeFamilies               -> Just TH.TypeFamilies
+  Exts.TypeFamilies               -> Nothing
   Exts.StandaloneDeriving         -> Just TH.StandaloneDeriving
   Exts.UnicodeSyntax              -> Just TH.UnicodeSyntax
   Exts.UnliftedFFITypes           -> Just TH.UnliftedFFITypes
@@ -210,7 +210,6 @@ fromExtension e = case e of
   TH.UnboxedTuples                     -> Just Exts.UnboxedTuples
   TH.UnboxedSums                       -> Just Exts.UnboxedSums
   TH.BangPatterns                      -> Just Exts.BangPatterns
-  TH.TypeFamilies                      -> Just Exts.TypeFamilies
   TH.TypeFamilyDependencies            -> Just Exts.TypeFamilyDependencies
   TH.OverloadedStrings                 -> Just Exts.OverloadedStrings
   TH.OverloadedLists                   -> Nothing

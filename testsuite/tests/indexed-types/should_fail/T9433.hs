@@ -1,6 +1,3 @@
-{-# LANGUAGE
-     TypeFamilies
-   #-}
 
 module T9433 where
 

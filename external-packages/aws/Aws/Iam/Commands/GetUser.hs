@@ -1,5 +1,4 @@
 {-# LANGUAGE TupleSections         #-}
-{-# LANGUAGE TypeFamilies          #-}
 module Aws.Iam.Commands.GetUser
     ( GetUser(..)
     , GetUserResponse(..)

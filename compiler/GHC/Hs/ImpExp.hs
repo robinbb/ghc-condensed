@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -Wno-orphans      #-} -- Outputable and IEWrappedName
-{-# LANGUAGE TypeFamilies         #-}
 {-# LANGUAGE UndecidableInstances #-} -- Wrinkle in Note [Trees That Grow]
                                       -- in module Language.Haskell.Syntax.Extension
 {-# LANGUAGE MultiWayIf           #-}

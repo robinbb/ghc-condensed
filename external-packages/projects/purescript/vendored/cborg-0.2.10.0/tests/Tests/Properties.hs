@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP                  #-}
-{-# LANGUAGE TypeFamilies         #-}
 {-# LANGUAGE DefaultSignatures    #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 

@@ -1,5 +1,4 @@
-{-# Language TypeFamilies,
-             MagicHash #-}
+{-# Language MagicHash #-}
 
 module Main where
 

@@ -1,6 +1,5 @@
 {-# Language PatternSynonyms #-}
 {-# Language TemplateHaskell #-}
-{-# Language TypeFamilies #-}
 {-# Language TypeOperators #-}
 
 module Main where

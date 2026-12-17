@@ -1,5 +1,4 @@
 {-# LANGUAGE GADTs                #-}
-{-# LANGUAGE TypeFamilies         #-}
 {-# LANGUAGE UndecidableInstances #-}
 
 module T17301 where

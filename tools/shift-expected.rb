@@ -11,7 +11,7 @@
 ROOT = '/home/anon/repos/robinbb/ghc-condensed'
 Dir.chdir(ROOT)
 roots = ['testsuite/tests'] + Dir.glob('libraries/*/tests')
-changed = `git diff --name-only -- #{roots.join(' ')}`.split("\n").select { |f| f =~ /\.(hs|lhs|hsc)\z/ }
+changed = `git diff --name-only -- #{roots.join(' ')}`.split("\n").select { |f| f =~ /\.(hs|lhs|hsc|hs-boot|hsig|bkp)\z/ && File.exist?(f) }
 changed = ARGV unless ARGV.empty? # only these sources
 total = 0
 changed.each do |src|
@@ -37,7 +37,7 @@ changed.each do |src|
   end
   base = File.basename(src)
   dir = File.dirname(src)
-  Dir.glob(File.join(dir, '*.{stderr,stdout}')).each do |exp|
+  Dir.glob(File.join(dir, '*.{stderr,stdout}{,-*}')).each do |exp|
     s = File.read(exp)
     next unless s.include?(base)
     lines = s.lines

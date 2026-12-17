@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedLists, TypeFamilies #-}
+{-# LANGUAGE OverloadedLists #-}
 
 import Control.Monad ((>>))
 import System.IO (print)

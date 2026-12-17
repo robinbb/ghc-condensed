@@ -1,5 +1,4 @@
 {-# LANGUAGE LiberalTypeSynonyms #-}
-{-# LANGUAGE TypeFamilies #-}
 module T15057 where
 
 import Data.Int (Int)

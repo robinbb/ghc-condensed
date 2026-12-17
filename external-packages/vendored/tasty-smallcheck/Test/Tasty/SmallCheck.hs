@@ -1,5 +1,5 @@
 -- | This module allows to use SmallCheck properties in tasty.
-{-# LANGUAGE TypeOperators, TypeFamilies,
+{-# LANGUAGE TypeOperators,
              GeneralizedNewtypeDeriving #-}
 module Test.Tasty.SmallCheck
   ( testProperty

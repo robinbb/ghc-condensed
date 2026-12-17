@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T8227a where
 
 import Prelude (Double)

@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeAbstractions #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
 module Bug where
 

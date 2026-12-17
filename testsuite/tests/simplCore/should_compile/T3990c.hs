@@ -1,6 +1,5 @@
     -- The warning is disabled, but this should not affect unpacking
 
-{-# LANGUAGE TypeFamilies #-}
 module T3990c where
 
 import Prelude (fromInteger)

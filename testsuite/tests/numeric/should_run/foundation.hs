@@ -12,7 +12,6 @@
 
 {-# LANGUAGE OverloadedStrings   #-}
 {-# LANGUAGE TypeAbstractions #-}
-{-# LANGUAGE TypeFamilies        #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE RecordWildCards #-}

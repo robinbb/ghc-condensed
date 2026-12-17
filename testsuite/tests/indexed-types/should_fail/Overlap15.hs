@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 -- In an ideal world, this would work. But, GHC doesn't implement
 -- a full infinite-type unifier, so it can't figure out that F b [b] Bool

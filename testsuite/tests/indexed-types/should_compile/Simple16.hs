@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 -- submitted by g9ks157k@acme.softbase.org as #1713
 module TypeFamilyBug where
 

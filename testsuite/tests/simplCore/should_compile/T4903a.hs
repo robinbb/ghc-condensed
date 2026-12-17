@@ -1,6 +1,5 @@
 {-# LANGUAGE TypeOperators         #-}
 {-# LANGUAGE GADTs                 #-}
-{-# LANGUAGE TypeFamilies          #-}
 
 module T4903a where
 

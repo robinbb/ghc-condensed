@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module ClassDefaultInHsBootA2 where
 
 import Data.Int (Int)

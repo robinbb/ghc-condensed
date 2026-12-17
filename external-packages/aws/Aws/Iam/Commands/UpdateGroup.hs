@@ -1,6 +1,5 @@
 {-# LANGUAGE RecordWildCards       #-}
 {-# LANGUAGE TupleSections         #-}
-{-# LANGUAGE TypeFamilies          #-}
 module Aws.Iam.Commands.UpdateGroup
     ( UpdateGroup(..)
     , UpdateGroupResponse(..)

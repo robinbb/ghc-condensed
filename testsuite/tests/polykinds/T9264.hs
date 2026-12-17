@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T9264 where
 
 import Data.Int (Int)

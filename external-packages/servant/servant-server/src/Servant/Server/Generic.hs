@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies           #-}
 {-# LANGUAGE TypeOperators          #-}
 
 -- | @since 0.14.1

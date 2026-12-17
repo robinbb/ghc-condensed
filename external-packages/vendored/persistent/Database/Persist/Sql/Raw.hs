@@ -200,7 +200,7 @@ getStmtConn conn sql = do
 -- > {-# LANGUAGE OverloadedStrings          #-}
 -- > {-# LANGUAGE QuasiQuotes                #-}
 -- > {-# LANGUAGE TemplateHaskell            #-}
--- > {-# LANGUAGE TypeFamilies               #-}
+-- > 
 -- >
 -- > import           Control.Monad.IO.Class  (liftIO)
 -- > import           Control.Monad.Logger    (runStderrLoggingT)

@@ -1,18 +1,18 @@
-ExplicitForAllFams3.hs:8:30: error: [GHC-76037]
+ExplicitForAllFams3.hs:7:30: error: [GHC-76037]
     Not in scope: type variable ‘b’
 
-ExplicitForAllFams3.hs:11:35: error: [GHC-76037]
+ExplicitForAllFams3.hs:10:35: error: [GHC-76037]
     Not in scope: type variable ‘b’
 
-ExplicitForAllFams3.hs:14:35: error: [GHC-76037]
+ExplicitForAllFams3.hs:13:35: error: [GHC-76037]
     Not in scope: type variable ‘b’
 
-ExplicitForAllFams3.hs:17:38: error: [GHC-76037]
+ExplicitForAllFams3.hs:16:38: error: [GHC-76037]
+    Not in scope: type variable ‘b’
+
+ExplicitForAllFams3.hs:22:36: error: [GHC-76037]
     Not in scope: type variable ‘b’
 
 ExplicitForAllFams3.hs:23:36: error: [GHC-76037]
-    Not in scope: type variable ‘b’
-
-ExplicitForAllFams3.hs:24:36: error: [GHC-76037]
     Not in scope: type variable ‘b’
 

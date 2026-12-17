@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T25991a_helper (C(..)) where
 

@@ -1,6 +1,6 @@
 {-# LANGUAGE RecordWildCards, PatternGuards #-}
 {-# LANGUAGE ConstraintKinds, TupleSections, ViewPatterns #-}
-{-# LANGUAGE TypeFamilies, NamedFieldPuns #-}
+{-# LANGUAGE NamedFieldPuns #-}
 
 module Development.Shake.Internal.Core.Run(
     RunState,

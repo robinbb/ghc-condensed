@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T12488e
   ( C (data A)
   , D (data (+++))

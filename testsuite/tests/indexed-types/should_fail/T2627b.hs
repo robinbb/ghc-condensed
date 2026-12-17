@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TypeFamilies, EmptyDataDecls #-}
+{-# LANGUAGE GADTs, EmptyDataDecls #-}
 
 module T2627b where
 

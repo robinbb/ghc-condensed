@@ -3,7 +3,7 @@
 -- because the branch is inaccessible.  
 -- In GHC 7.0 and earlier, we did get a patError in the output program.
 
-{-# LANGUAGE TypeFamilies, GADTs #-}
+{-# LANGUAGE GADTs #-}
 module NoMatch where
 
 import Data.Int (Int)

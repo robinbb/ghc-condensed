@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, GADTs, UndecidableInstances #-}
+{-# LANGUAGE GADTs, UndecidableInstances #-}
 
 module T8550 where
 

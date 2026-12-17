@@ -1,4 +1,4 @@
-{-# LANGUAGE EmptyDataDecls, TypeFamilies #-}
+{-# LANGUAGE EmptyDataDecls #-}
 module T22717c() where
 
 import Data.Int (Int)

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module B (A, X) where
 import A
 data X

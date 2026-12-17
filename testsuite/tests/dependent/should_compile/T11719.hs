@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, TypeOperators,
+{-# LANGUAGE TypeOperators,
              UndecidableInstances #-}
 
 module T11719 where

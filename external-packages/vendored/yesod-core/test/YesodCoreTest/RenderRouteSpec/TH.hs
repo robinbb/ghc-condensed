@@ -1,7 +1,6 @@
 {-# language TemplateHaskell #-}
 {-# language TypeApplications #-}
 {-# language OverloadedStrings #-}
-{-# language TypeFamilies #-}
 {-# language ViewPatterns #-}
 
 -- | Compile-time companion to "YesodCoreTest.RenderRouteSpec": reuses that

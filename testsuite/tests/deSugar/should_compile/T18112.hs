@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T18112 where
 
 import Data.Bool (Bool)

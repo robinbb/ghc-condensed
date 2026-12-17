@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module B where
 
 class Entity v where

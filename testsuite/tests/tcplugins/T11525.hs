@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeOperators, TypeFamilies,
+{-# LANGUAGE TypeOperators,
              ConstraintKinds #-}
 {-# OPTIONS_GHC -fplugin T11525_Plugin #-}
 module T11525 where

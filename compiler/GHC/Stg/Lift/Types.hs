@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE CPP #-}
 
 -- This module declares some basic types used by GHC.Stg.Lift

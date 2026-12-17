@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T8018 where
 

@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, PartialTypeSignatures #-}
+{-# LANGUAGE PartialTypeSignatures #-}
 
 -- In #12033 this was called HaskellBug.hs
 

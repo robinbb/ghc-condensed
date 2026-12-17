@@ -8,7 +8,6 @@
 Haskell. [WDP 94/11])
 -}
 
-{-# LANGUAGE TypeFamilies #-}
 
 module GHC.Types.Id.Info (
         -- * The IdDetails type

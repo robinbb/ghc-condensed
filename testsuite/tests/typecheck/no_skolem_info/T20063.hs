@@ -1,6 +1,5 @@
 {-# LANGUAGE GADTs                    #-}
 {-# LANGUAGE TypeApplications         #-}
-{-# LANGUAGE TypeFamilies             #-}
 {-# LANGUAGE TypeOperators            #-}
 
 module Bug where

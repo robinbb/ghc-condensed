@@ -106,7 +106,6 @@ common defaults
     OverloadedRecordDot
     OverloadedStrings
     TupleSections
-    TypeFamilies
     ViewPatterns
   build-depends:
     -- NOTE: Please do not edit these version constraints manually. They are

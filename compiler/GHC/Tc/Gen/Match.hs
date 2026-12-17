@@ -1,5 +1,4 @@
 {-# LANGUAGE RecordWildCards  #-}
-{-# LANGUAGE TypeFamilies     #-}
 {-# LANGUAGE MonadComprehensions  #-}
 {-# LANGUAGE PartialTypeSignatures #-}
 

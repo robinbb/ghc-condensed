@@ -1,5 +1,4 @@
 {-# LANGUAGE DerivingVia                #-}
-{-# LANGUAGE TypeFamilies               #-}
 
 {- | This module implements 'addHaddockToModule', which inserts Haddock
     comments accumulated during parsing into the AST (#17544).

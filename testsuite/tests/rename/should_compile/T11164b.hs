@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T11164b where
 
 import Data.Int (Int)

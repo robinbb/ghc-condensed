@@ -1,5 +1,4 @@
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE TypeFamilies #-}
 module Bug where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

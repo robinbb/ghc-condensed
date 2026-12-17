@@ -10,7 +10,6 @@
 {-# LANGUAGE CPP                   #-}
 {-# LANGUAGE PackageImports        #-}
 {-# LANGUAGE Strict                #-}
-{-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE TypeOperators         #-}
 {-# LANGUAGE UndecidableInstances  #-}
 

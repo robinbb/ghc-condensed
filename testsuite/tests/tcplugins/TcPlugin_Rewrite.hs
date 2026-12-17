@@ -2,7 +2,7 @@
 {-# OPTIONS_GHC -fplugin RewritePlugin #-}
 
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE TypeFamilies, TypeOperators #-}
+{-# LANGUAGE TypeOperators #-}
 
 module TcPlugin_Rewrite where
 

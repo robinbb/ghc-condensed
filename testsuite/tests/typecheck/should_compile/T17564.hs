@@ -1,5 +1,4 @@
-{-# LANGUAGE QuantifiedConstraints,
-             TypeFamilies #-}
+{-# LANGUAGE QuantifiedConstraints #-}
 
 module T17564 where
 

@@ -1,4 +1,3 @@
-{-# language TypeFamilies #-}
 {-# language GADTs #-}
 {-# language ConstraintKinds #-}
 {-# LANGUAGE TypeAbstractions #-}

@@ -1,5 +1,4 @@
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE TypeFamilies #-}
 
 {-# OPTIONS_GHC -fdefines-known-key-names #-}
     -- Defines toList, fromList etc

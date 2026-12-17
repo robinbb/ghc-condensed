@@ -1,5 +1,4 @@
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE TypeFamilies #-}
 module T14230 where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T12088i where
 

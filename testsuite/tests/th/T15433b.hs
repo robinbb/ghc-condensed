@@ -1,4 +1,4 @@
-{-# LANGUAGE TemplateHaskell, TypeApplications, TypeAbstractions, TypeFamilies, PartialTypeSignatures #-}
+{-# LANGUAGE TemplateHaskell, TypeApplications, TypeAbstractions, PartialTypeSignatures #-}
 
 {-# OPTIONS_GHC -Wno-partial-type-signatures #-}
 

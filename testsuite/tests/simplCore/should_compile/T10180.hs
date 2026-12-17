@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeOperators, TypeFamilies, GADTs, EmptyCase #-}
+{-# LANGUAGE TypeOperators, GADTs, EmptyCase #-}
 module T10180 where
 
 import Data.Bool (Bool)

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T5770 where
 

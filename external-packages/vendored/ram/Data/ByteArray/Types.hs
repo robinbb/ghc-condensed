@@ -7,7 +7,6 @@
 --
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE TypeFamilies  #-}
 {-# LANGUAGE UndecidableInstances #-}
 module Data.ByteArray.Types
     ( ByteArrayAccess(..)

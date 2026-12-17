@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies#-}
 
 module T3220 where
 

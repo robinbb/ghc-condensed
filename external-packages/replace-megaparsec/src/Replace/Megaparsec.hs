@@ -81,7 +81,6 @@
 -- that possible without adding new typeclasses.
 
 
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE TypeOperators #-}

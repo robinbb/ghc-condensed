@@ -2,7 +2,6 @@
 {-# LANGUAGE TupleSections #-}
 {-# LANGUAGE ViewPatterns #-}
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE TypeFamilies #-}
 -- | These are stream fusion versions of some of the functions in
 -- "Data.Conduit.Combinators".  Many functions don't have stream
 -- versions here because instead they have @RULES@ which inline a

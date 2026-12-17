@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, QuasiQuotes, TemplateHaskell, OverloadedStrings #-}
+{-# LANGUAGE QuasiQuotes, TemplateHaskell, OverloadedStrings #-}
 import Data.String (fromString)
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Yesod.Core

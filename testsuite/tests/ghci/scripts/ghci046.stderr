@@ -1,5 +1,5 @@
 
-<interactive>:7:15: error: [GHC-34447]
+<interactive>:6:15: error: [GHC-34447]
     Conflicting family instance declarations:
-      AND HTrue HTrue = HTrue -- Defined at <interactive>:7:15
-      AND HTrue HTrue = HFalse -- Defined at <interactive>:20:15
+      AND HTrue HTrue = HTrue -- Defined at <interactive>:6:15
+      AND HTrue HTrue = HFalse -- Defined at <interactive>:19:15

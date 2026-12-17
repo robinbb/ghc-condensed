@@ -1,4 +1,4 @@
-{-# LANGUAGE UnicodeSyntax, MagicHash, TypeFamilies #-}
+{-# LANGUAGE UnicodeSyntax, MagicHash #-}
 
 -- from Conal Elliott
 -- Actually, this *should* work. But I want to put it in the testsuite

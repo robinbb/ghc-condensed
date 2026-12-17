@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module Kinds where
 
 import GHC.Types

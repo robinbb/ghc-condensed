@@ -114,7 +114,6 @@ extensionName = \case
   LangExt.UnliftedNewtypes -> "UnliftedNewtypes"
   LangExt.UnliftedDatatypes -> "UnliftedDatatypes"
   LangExt.BangPatterns -> "BangPatterns"
-  LangExt.TypeFamilies -> "TypeFamilies"
   LangExt.TypeFamilyDependencies -> "TypeFamilyDependencies"
   LangExt.OverloadedStrings -> "OverloadedStrings"
   LangExt.OverloadedLists -> "OverloadedLists"
@@ -193,9 +192,7 @@ extensionNames ext = extensionName ext : extensionAlternateNames ext
 impliedXFlags :: [(LangExt.Extension, OnOff LangExt.Extension)]
 impliedXFlags
 -- See Note [Updating flag description in the User's Guide]
-  = [ (LangExt.TypeFamilyDependencies,    On LangExt.TypeFamilies)
-
-    , (LangExt.DerivingVia, On LangExt.DerivingStrategies)
+  = [ (LangExt.DerivingVia, On LangExt.DerivingStrategies)
 
     , (LangExt.GADTs,            On LangExt.GADTSyntax)
 

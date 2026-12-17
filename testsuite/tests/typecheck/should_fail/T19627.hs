@@ -12,7 +12,6 @@
 {-# language StrictData #-}
 {-# language TupleSections #-}
 {-# language TypeApplications #-}
-{-# language TypeFamilies #-}
 {-# language TypeFamilyDependencies #-}
 {-# language TypeOperators #-}
 {-# language UndecidableInstances #-}

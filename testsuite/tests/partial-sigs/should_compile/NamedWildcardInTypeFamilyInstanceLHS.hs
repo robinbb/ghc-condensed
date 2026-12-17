@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE TypeFamilies, NamedWildCards #-}
+{-# LANGUAGE NamedWildCards #-}
 module NamedWildcardInTypeFamilyInstanceLHS where
 
 import Data.Int (Int)

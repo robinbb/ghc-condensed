@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module ControlMonadPrimitive (PrimMonad(..)) where
 
 import Control.Monad (Monad)

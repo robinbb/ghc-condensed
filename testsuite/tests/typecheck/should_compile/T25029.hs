@@ -1,6 +1,5 @@
 {-# LANGUAGE GADTs                 #-}
 {-# LANGUAGE QuantifiedConstraints #-}
-{-# LANGUAGE TypeFamilies          #-}
 
 module T25029 where
 

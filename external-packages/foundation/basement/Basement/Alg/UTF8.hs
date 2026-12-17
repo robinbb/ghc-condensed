@@ -1,6 +1,5 @@
 {-# LANGUAGE BangPatterns               #-}
 {-# LANGUAGE MagicHash                  #-}
-{-# LANGUAGE TypeFamilies               #-}
 {-# LANGUAGE CPP                        #-}
 module Basement.Alg.UTF8
     ( nextAscii

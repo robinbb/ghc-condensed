@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T18172 where
 
 import Text.Show (Show)

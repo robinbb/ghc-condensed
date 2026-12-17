@@ -3,7 +3,6 @@
 -- report-specific renderers like renderBalanceReportItem.
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE TypeFamilies      #-}
 
 module Hledger.Data.StringFormat (
           parseStringFormat

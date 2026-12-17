@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeOperators, ViewPatterns #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE GADTs #-}
 
 module T12785b where

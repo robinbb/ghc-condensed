@@ -30,7 +30,6 @@
 -- registry value rather than anything a primitive knows, so the instances
 -- live beside the registry in the @hpke@ package.
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE TypeFamilies #-}
 
 module Crypto.KEM (
     KEM (..),

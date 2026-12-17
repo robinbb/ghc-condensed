@@ -1,6 +1,5 @@
 {-# LANGUAGE GADTs                 #-}
 {-# LANGUAGE Safe                  #-}
-{-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE TypeOperators         #-}
 {-# LANGUAGE UndecidableInstances  #-}
 module Data.Type.Nat.LT (

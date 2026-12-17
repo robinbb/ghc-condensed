@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 {-# OPTIONS_GHC -O -fpolymorphic-specialisation #-}
 
 module Foo where

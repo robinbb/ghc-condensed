@@ -3,7 +3,6 @@
 {-# LANGUAGE DeriveTraversable     #-}
 {-# LANGUAGE GADTs                 #-}
 {-# LANGUAGE Trustworthy           #-}
-{-# LANGUAGE TypeFamilies          #-}
 -- | 'InsOrdHashMap' is like 'HashMap', but it folds and traverses in insertion order.
 --
 -- This module interface mimics "Data.HashMap.Strict", with some additions.

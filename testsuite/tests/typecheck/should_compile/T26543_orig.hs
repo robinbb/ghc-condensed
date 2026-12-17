@@ -1,7 +1,7 @@
 -- This test is from the Description of #26543
 
 {-# LANGUAGE GHC2024, TypeAbstractions, AllowAmbiguousTypes,
-                      TypeFamilies, UndecidableInstances #-}
+                      UndecidableInstances #-}
 module T26543_orig where
 
 import Data.Kind

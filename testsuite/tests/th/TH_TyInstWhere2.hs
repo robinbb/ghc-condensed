@@ -1,4 +1,4 @@
-{-# LANGUAGE TemplateHaskell, TypeFamilies, TypeApplications #-}
+{-# LANGUAGE TemplateHaskell, TypeApplications #-}
 
 module TH_TyInstWhere2 where
 

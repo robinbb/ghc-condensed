@@ -1,6 +1,5 @@
 {-# LANGUAGE GHC2021 #-}
 {-# LANGUAGE TypeAbstractions #-}
-{-# LANGUAGE TypeFamilies #-}
 module Bug where
 
 import Data.Bool (Bool(True))

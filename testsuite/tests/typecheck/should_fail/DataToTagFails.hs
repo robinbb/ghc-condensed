@@ -1,4 +1,4 @@
-{-# LANGUAGE GHC2021, MagicHash, TypeFamilies, TypeData #-}
+{-# LANGUAGE GHC2021, MagicHash, TypeData #-}
 
 module DataToTagFails where
 

@@ -1,5 +1,4 @@
-{-# LANGUAGE TypeFamilies,
-             AllowAmbiguousTypes #-}
+{-# LANGUAGE AllowAmbiguousTypes #-}
 module T7278 where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

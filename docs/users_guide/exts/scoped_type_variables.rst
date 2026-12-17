@@ -283,8 +283,7 @@ over their *bodies*. For example: ::
         m :: [a] -> [a]
         m x = map (*2) x
 
-Similarly, they scope over associated type families
-(:extension:`TypeFamilies`): ::
+Similarly, they scope over associated type families: ::
 
       class E a where
         type T a

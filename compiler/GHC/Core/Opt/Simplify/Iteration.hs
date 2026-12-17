@@ -5,7 +5,6 @@
 -}
 
 
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE MultiWayIf #-}
 
 module GHC.Core.Opt.Simplify.Iteration ( simplTopBinds, simplExpr, simplImpRules ) where

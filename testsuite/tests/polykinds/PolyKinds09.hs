@@ -1,5 +1,4 @@
 {-# LANGUAGE DefaultSignatures          #-}
-{-# LANGUAGE TypeFamilies               #-}
 {-# LANGUAGE GADTs                      #-}
 
 module Main where

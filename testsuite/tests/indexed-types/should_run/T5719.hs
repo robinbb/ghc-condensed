@@ -1,4 +1,4 @@
-{-# LANGUAGE ConstraintKinds, TypeFamilies #-}
+{-# LANGUAGE ConstraintKinds #-}
 module Main where
 
 import GHC.Exts (Constraint)

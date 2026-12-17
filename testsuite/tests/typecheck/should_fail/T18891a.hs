@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, UnliftedNewtypes, TypeFamilies #-}
+{-# LANGUAGE GADTs, UnliftedNewtypes #-}
 
 module T18891 where
 

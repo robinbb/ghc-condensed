@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module GHC.Parser.Types
    ( SumOrTuple(..)

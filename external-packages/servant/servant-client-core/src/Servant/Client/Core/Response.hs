@@ -1,6 +1,5 @@
 {-# LANGUAGE DeriveGeneric         #-}
 {-# LANGUAGE DeriveTraversable     #-}
-{-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE NamedFieldPuns #-}
 
 module Servant.Client.Core.Response (

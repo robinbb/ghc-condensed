@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TypeOperators, TypeFamilies
+{-# LANGUAGE GADTs, TypeOperators
              , TypeApplications #-}
 
 module DumpParsedAst where

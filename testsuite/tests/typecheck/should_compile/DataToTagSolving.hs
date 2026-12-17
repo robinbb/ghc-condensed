@@ -1,4 +1,4 @@
-{-# LANGUAGE MagicHash, PartialTypeSignatures, TypeFamilies #-}
+{-# LANGUAGE MagicHash, PartialTypeSignatures #-}
 module DataToTagSolving where
 
 import Data.Maybe (Maybe(Just, Nothing))

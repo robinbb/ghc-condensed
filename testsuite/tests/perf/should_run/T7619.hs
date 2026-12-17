@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module Main where
 import Data.Eq ((==))
 import Prelude (fromInteger)

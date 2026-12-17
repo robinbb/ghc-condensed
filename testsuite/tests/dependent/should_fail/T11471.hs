@@ -1,4 +1,4 @@
-{-# LANGUAGE MagicHash, TypeFamilies, AllowAmbiguousTypes #-}
+{-# LANGUAGE MagicHash, AllowAmbiguousTypes #-}
 
 module T11471 where
 

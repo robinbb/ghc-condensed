@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T13092b_2 where
 

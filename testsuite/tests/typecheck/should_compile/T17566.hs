@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T17566 where
 
 import Data.Proxy

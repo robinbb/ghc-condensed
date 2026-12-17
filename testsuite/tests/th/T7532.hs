@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -ddump-rn -ddump-splices #-}
-{-# LANGUAGE TemplateHaskell, TypeFamilies #-}
+{-# LANGUAGE TemplateHaskell #-}
 module T7532 where
 
 import Data.Bool (Bool)

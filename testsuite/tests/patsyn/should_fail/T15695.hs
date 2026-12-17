@@ -1,5 +1,5 @@
 {-# Language PatternSynonyms, GADTs,
-             TypeOperators, TypeFamilies #-}
+             TypeOperators #-}
 
 {-# Options_GHC -fdefer-type-errors #-}
 

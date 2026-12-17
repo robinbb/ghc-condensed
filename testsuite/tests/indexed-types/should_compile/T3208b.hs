@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 -- This should fail
 

@@ -1,5 +1,4 @@
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE TypeFamilies #-}
 
 -- Eq instances for WarningTxt, InWarningCategory
 {-# OPTIONS_GHC -Wno-orphans #-}

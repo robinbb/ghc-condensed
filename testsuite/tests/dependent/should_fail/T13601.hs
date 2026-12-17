@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 import Control.Monad (fail, (>>=), (>>))
 import Prelude (fromInteger, fromRational, negate)

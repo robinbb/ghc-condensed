@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 -- | The purpose of this module is to allow you to capture all exceptions
 -- originating from within the enclosed computation, while still reacting

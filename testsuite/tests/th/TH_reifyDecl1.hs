@@ -1,6 +1,6 @@
 -- test reification of data declarations
 
-{-# LANGUAGE TypeFamilies, TypeApplications #-}
+{-# LANGUAGE TypeApplications #-}
 module TH_reifyDecl1 where
 
 import Control.Monad ((>>), (>>=))

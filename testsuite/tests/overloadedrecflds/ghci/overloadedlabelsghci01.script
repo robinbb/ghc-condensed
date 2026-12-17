@@ -2,7 +2,6 @@
 import GHC.OverloadedLabels (fromLabel)
 :t #x
 :m + GHC.OverloadedLabels
-:seti -XTypeFamilies
 instance IsLabel x [Char] where fromLabel = "hello"
 instance {-# OVERLAPS #-} (s ~ [Char]) => IsLabel x (s -> [Char]) where fromLabel = (++ " world")
 #x :: String

@@ -12,7 +12,6 @@ therefore, is almost nothing but re-exporting.
 {-# OPTIONS_GHC -Wno-orphans    #-} -- Outputable
 {-# LANGUAGE UndecidableInstances #-} -- Wrinkle in Note [Trees That Grow]
                                       -- in module Language.Haskell.Syntax.Extension
-{-# LANGUAGE TypeFamilies #-}
 
 module GHC.Hs (
         module Language.Haskell.Syntax,

@@ -1,5 +1,4 @@
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# OPTIONS_GHC -O1 #-}
 module T14680 where
 

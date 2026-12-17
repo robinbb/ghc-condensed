@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, GeneralizedNewtypeDeriving,
+{-# LANGUAGE GeneralizedNewtypeDeriving,
              FunctionalDependencies #-}
 
 -- tests axiom roles

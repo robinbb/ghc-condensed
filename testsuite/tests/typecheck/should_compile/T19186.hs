@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, UndecidableSuperClasses #-}
+{-# LANGUAGE UndecidableSuperClasses #-}
 
 module T19186 where
 

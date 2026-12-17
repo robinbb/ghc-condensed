@@ -218,7 +218,6 @@ benchmark loading-benchmark
     StandaloneDeriving
     TemplateHaskell
     TupleSections
-    TypeFamilies
     TypeOperators
   ghc-options:
     -O2

@@ -5,7 +5,6 @@
 -}
 
 
-{-# LANGUAGE TypeFamilies #-}
 
 -- | Typechecking instance declarations
 module GHC.Tc.TyCl.Instance
@@ -643,12 +642,9 @@ tcTyFamInstDecl mb_clsinfo (L loc decl@(TyFamInstDecl { tfid_eqn = eqn }))
 tcFamInstDeclChecks :: AssocInstInfo -> TypeOrData -> TyCon -> TcM ()
 -- Used for both type and data families
 tcFamInstDeclChecks mb_clsinfo ty_or_data fam_tc
-  = do { -- Type family instances require -XTypeFamilies
-         -- and can't (currently) be in an hs-boot file
+  = do { -- Type family instances can't (currently) be in an hs-boot file
        ; traceTc "tcFamInstDecl" (ppr fam_tc)
-       ; type_families <- xoptM LangExt.TypeFamilies
        ; hs_src        <- tcHscSource   -- Are we compiling an hs-boot file?
-       ; checkTc type_families (TcRnTyFamsDisabled (TyFamsDisabledInstance fam_tc))
        ; case hs_src of
            HsBootOrSig boot_or_sig ->
              addErrTc $ TcRnIllegalHsBootOrSigDecl boot_or_sig (BootFamInst fam_tc)

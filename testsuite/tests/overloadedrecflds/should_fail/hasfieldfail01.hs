@@ -1,4 +1,4 @@
-{-# LANGUAGE MagicHash, TypeFamilies, TypeApplications #-}
+{-# LANGUAGE MagicHash, TypeApplications #-}
 
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))

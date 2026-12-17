@@ -1,5 +1,4 @@
 {-# LANGUAGE ExistentialQuantification, GADTs, TypeOperators #-}
-{-# LANGUAGE TypeFamilies #-}
 module T15552 where
 
 import Data.Kind

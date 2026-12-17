@@ -4,7 +4,6 @@
 Extracting imported and top-level names in scope
 -}
 
-{-# LANGUAGE TypeFamilies #-}
 
 module GHC.Rename.Names (
         rnImports, getLocalNonValBinders, newRecordFieldLabel,

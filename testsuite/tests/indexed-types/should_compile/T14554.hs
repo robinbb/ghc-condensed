@@ -1,4 +1,4 @@
-{-# Language UndecidableInstances, TypeOperators, TypeFamilies,
+{-# Language UndecidableInstances, TypeOperators,
              GADTs #-}
 
 module T14554 where

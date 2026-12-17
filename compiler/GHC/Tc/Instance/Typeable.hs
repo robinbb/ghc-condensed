@@ -5,7 +5,6 @@
 
 
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE TypeFamilies #-}
 
 module GHC.Tc.Instance.Typeable (
   mkTypeableBinds

@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies #-} -- needed for type equality on old GHC
+ -- needed for type equality on old GHC
 {-|
 Module      : Toml.Schema.ToValue
 Description : Automation for converting application values to TOML.

@@ -1,5 +1,4 @@
 {-# LANGUAGE DeriveFunctor         #-}
-{-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE UndecidableInstances  #-}
 module Servant.Server.Internal.RouteResult where
 

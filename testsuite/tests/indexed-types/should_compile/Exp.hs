@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module Exp (C(type T), foo, S)
 where

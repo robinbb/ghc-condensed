@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE TypeFamilies #-}
 module Main where
 
 import Data.Eq ((==))
@@ -49,7 +48,7 @@ type TypeSynonymFoo = Int
 data RecordFoo = RecordFoo { recordFoo :: Int }
 
 points :: [(Int,Int)]
-points = [(28,1), (30,9), (32,1), (34,6), (36,6), (38,7), (40,2), (42,9), (44,13), (45,13), (47,6), (49,30)]
+points = [(27,1), (29,9), (31,1), (33,6), (35,6), (37,7), (39,2), (41,9), (43,13), (44,13), (46,6), (48,30)]
 
 getIdentifierEntityInfo :: HieFile -> Identifier -> S.Set EntityInfo
 getIdentifierEntityInfo hf (Right ident) = M.findWithDefault S.empty ident (hie_entity_infos hf)

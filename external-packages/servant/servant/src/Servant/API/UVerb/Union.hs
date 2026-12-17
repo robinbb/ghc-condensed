@@ -1,7 +1,6 @@
 {-# LANGUAGE ConstraintKinds #-}
 
 
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
 

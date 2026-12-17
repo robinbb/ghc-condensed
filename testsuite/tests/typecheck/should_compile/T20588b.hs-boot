@@ -1,5 +1,4 @@
 
-{-# LANGUAGE TypeFamilies #-}
 
 module T20588b where
 

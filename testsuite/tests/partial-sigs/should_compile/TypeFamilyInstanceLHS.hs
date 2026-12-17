@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module TypeFamilyInstanceLHS where
 
 import Data.Bool (Bool)

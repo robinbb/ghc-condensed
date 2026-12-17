@@ -1,7 +1,6 @@
 {-# LANGUAGE
     DeriveGeneric,
     TypeApplications,
-    TypeFamilies,
     TypeOperators #-}
 
 {-# OPTIONS_GHC -Wno-name-shadowing #-}

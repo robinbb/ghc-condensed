@@ -1,5 +1,4 @@
 {-# language DerivingVia #-}
-{-# language TypeFamilies #-}
 
 module T21087b_aux where
 

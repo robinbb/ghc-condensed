@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE RecordWildCards       #-}
 module Aws.Iam.Commands.ListMfaDevices
        ( ListMfaDevices(..)

@@ -1,5 +1,5 @@
 {-# LANGUAGE TypeOperators,
-             GADTs, ConstraintKinds, TypeFamilies #-}
+             GADTs, ConstraintKinds #-}
 module T8705 where
 
 import Data.Maybe (Maybe(Just))

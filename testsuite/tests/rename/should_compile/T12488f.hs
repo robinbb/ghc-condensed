@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T12488f
   ( C ( type (+++),   -- associated type (symbolic name)

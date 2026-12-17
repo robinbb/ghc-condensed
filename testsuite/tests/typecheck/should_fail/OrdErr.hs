@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module OrdErr where
 
 import Data.Eq ((==))

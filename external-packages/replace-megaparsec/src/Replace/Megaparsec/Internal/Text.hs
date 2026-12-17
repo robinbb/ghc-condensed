@@ -12,7 +12,6 @@
 --
 -- Names in this module may change without a major version increment.
 
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 
 module Replace.Megaparsec.Internal.Text

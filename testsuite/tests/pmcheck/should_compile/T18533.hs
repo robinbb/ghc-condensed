@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -fforce-recomp #-}
-{-# LANGUAGE GADTs, TypeFamilies, BangPatterns #-}
+{-# LANGUAGE GADTs, BangPatterns #-}
 
 module T18533 where
 

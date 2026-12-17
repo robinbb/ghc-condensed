@@ -6,7 +6,6 @@
 --
 
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE TypeFamilies #-}
 module Test where
 
 import Data.Eq ((==))

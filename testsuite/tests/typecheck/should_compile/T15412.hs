@@ -1,4 +1,4 @@
-{-# Language TypeFamilies, UndecidableInstances #-}
+{-# Language UndecidableInstances #-}
 
 module T15412 where
 

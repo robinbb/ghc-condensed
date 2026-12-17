@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module ControlMonadClassesReader where
 
 import Control.Monad (Monad)

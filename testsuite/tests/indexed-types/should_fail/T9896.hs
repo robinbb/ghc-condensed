@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T9896 where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

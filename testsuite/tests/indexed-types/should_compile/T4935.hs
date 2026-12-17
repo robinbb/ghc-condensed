@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T4935 where
 
 import Data.Function (($))

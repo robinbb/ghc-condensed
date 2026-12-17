@@ -1,4 +1,4 @@
-{-# LANGUAGE MagicHash, TypeFamilies #-}
+{-# LANGUAGE MagicHash #-}
 module DataToTagFamilyScrut where
 
 import Data.Bool (Bool)

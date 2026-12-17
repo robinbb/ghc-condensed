@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP                 #-}
 {-# LANGUAGE MagicHash           #-}
-{-# LANGUAGE TypeFamilies        #-}
 
 -- |
 -- Module      : Codec.CBOR.ByteArray

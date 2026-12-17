@@ -318,7 +318,7 @@ createSqlPoolWithConfig mkConn config = do
 -- > 
 -- > {-# LANGUAGE OverloadedStrings #-}
 -- > 
--- > {-# LANGUAGE TypeFamilies#-}
+-- > 
 -- > {-# LANGUAGE TemplateHaskell#-}
 -- > {-# LANGUAGE QuasiQuotes#-}
 -- > {-# LANGUAGE GeneralizedNewtypeDeriving #-}

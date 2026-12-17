@@ -9,7 +9,6 @@
 -- directly.
 {-# LANGUAGE BangPatterns               #-}
 {-# LANGUAGE MagicHash                  #-}
-{-# LANGUAGE TypeFamilies               #-}
 {-# LANGUAGE CPP                        #-}
 module Basement.UTF8.Helper
     where

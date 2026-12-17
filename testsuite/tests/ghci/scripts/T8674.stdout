@@ -1,6 +1,6 @@
 type Sing :: forall k. k -> Type
 data family Sing a
-  	-- Defined at T8674.hs:6:1
+  	-- Defined at T8674.hs:5:1
 data instance forall _ (_1 :: [_]). Sing _1 = SNil
-  	-- Defined at T8674.hs:7:15
-data instance Sing Bool = SBool 	-- Defined at T8674.hs:8:15
+  	-- Defined at T8674.hs:6:15
+data instance Sing Bool = SBool 	-- Defined at T8674.hs:7:15

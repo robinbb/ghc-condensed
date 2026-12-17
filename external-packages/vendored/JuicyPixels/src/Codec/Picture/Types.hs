@@ -9,7 +9,6 @@
 
 
 
-{-# LANGUAGE TypeFamilies           #-}
 
 {-# LANGUAGE UndecidableInstances   #-}
 -- Defined types are used to store all of those __Juicy Pixels__

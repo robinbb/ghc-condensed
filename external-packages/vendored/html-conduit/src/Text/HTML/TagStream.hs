@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings, TupleSections, ViewPatterns #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE CPP #-}
 module Text.HTML.TagStream

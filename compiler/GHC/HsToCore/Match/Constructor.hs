@@ -1,5 +1,4 @@
 
-{-# LANGUAGE TypeFamilies #-}
 
 {-# OPTIONS_GHC -Wno-x-data-list-nonempty-unzip #-}
 

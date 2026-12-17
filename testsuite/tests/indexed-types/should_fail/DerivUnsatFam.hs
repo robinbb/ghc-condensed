@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, StandaloneDeriving #-}
+{-# LANGUAGE StandaloneDeriving #-}
 
 -- Crashed 6.12
 

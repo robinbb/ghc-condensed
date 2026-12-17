@@ -87,7 +87,6 @@ Library
         Safe
         StandaloneDeriving
         Trustworthy
-        TypeFamilies
         TypeOperators
         UnboxedTuples
         UndecidableInstances

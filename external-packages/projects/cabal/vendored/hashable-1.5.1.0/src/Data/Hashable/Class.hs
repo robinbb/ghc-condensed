@@ -9,7 +9,6 @@
 {-# LANGUAGE QuantifiedConstraints      #-}
 {-# LANGUAGE StandaloneDeriving         #-}
 {-# LANGUAGE Trustworthy                #-}
-{-# LANGUAGE TypeFamilies               #-}
 {-# LANGUAGE UnliftedFFITypes           #-}
 {-# OPTIONS_GHC -Wno-deprecations #-}
 

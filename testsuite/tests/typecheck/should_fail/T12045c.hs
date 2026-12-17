@@ -1,5 +1,5 @@
 {-# LANGUAGE TypeApplications, GADTs
-             , TypeFamilies #-}
+ #-}
 
 module T12045c where
 import Prelude  -- prelude-imports: no dump; list the names by hand

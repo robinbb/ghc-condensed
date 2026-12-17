@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, GADTs, EmptyDataDecls, TypeOperators #-}
+{-# LANGUAGE GADTs, EmptyDataDecls, TypeOperators #-}
 
 module Test where
 

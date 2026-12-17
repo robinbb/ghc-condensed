@@ -27,7 +27,6 @@
 --     ---------------+--------+-----------+-------------+
 --
 {-# LANGUAGE ForeignFunctionInterface #-}
-{-# LANGUAGE TypeFamilies #-}
 module Crypto.Hash.Blake2
     ( Blake2s(..)
     , Blake2sp(..)

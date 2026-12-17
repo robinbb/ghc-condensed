@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE Unsafe       #-}
 
 {-# OPTIONS_HADDOCK hide #-}

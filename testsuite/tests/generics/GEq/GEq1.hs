@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeOperators, DeriveGeneric, TypeFamilies,
+{-# LANGUAGE TypeOperators, DeriveGeneric,
              MagicHash #-}
 
 module Main where

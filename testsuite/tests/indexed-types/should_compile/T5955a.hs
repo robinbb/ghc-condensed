@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T5955a where
 

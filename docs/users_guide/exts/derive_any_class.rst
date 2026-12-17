@@ -127,7 +127,7 @@ Note the following details
 - :extension:`DeriveAnyClass` can be used to fill in default instances for
   associated type families: ::
 
-    {-# LANGUAGE DeriveAnyClass, TypeFamilies #-}
+    {-# LANGUAGE DeriveAnyClass #-}
 
     class Sizable a where
       type Size a

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 -- A very bogus program (multiple errors) but
 -- sent GHC 6.12 into a loop

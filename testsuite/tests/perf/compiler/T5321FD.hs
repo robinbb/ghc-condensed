@@ -1,7 +1,7 @@
 {-# OPTIONS_GHC -freduction-depth=1000 #-} 
 {-# LANGUAGE 
      FunctionalDependencies,
-     TypeOperators, UndecidableInstances, TypeFamilies #-} 
+     TypeOperators, UndecidableInstances #-} 
 module T5321FD where
 
 import Prelude (fromInteger)

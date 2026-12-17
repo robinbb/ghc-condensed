@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T8470 where
 
 import Control.Monad ((>>))

@@ -1,5 +1,5 @@
 {-# LANGUAGE UnicodeSyntax, GADTs,
-             TypeOperators, TypeFamilies #-}
+             TypeOperators #-}
 {-# OPTIONS_GHC -Wno-unticked-promoted-constructors #-}
 
 module TypeLevelVec where

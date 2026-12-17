@@ -1,4 +1,3 @@
-:set -XTypeFamilies
 data family Foo a
 data instance Foo Int = FooInt Int
 :kind! Foo Int

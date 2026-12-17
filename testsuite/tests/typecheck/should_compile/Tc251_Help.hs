@@ -1,5 +1,4 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE TypeFamilies #-}
 module Tc251_Help where
 
 import Data.Maybe (Maybe)

@@ -1,5 +1,4 @@
 {-# LANGUAGE AllowAmbiguousTypes  #-}
-{-# LANGUAGE TypeFamilies         #-}
 module Barbies.Generics.Constraints
   ( GAll
   , X, Y

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module Text.Boomerang.Pos
     ( Pos
     , InitialPosition(..)

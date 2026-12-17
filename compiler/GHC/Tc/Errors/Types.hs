@@ -101,7 +101,6 @@ module GHC.Tc.Errors.Types (
   , SuperclassCycleDetail(..)
   , RoleValidationFailedReason(..)
   , DisabledClassExtension(..)
-  , TyFamsDisabledReason(..)
   , BadInvisPatReason(..)
   , BadEmptyCaseReason(..)
   , HsTypeOrSigType(..)
@@ -3432,15 +3431,6 @@ data TcRnMessage where
                          -> !Type -- ^ The type of the default signature
                          -> TcRnMessage
 
-  {-| TcRnTyFamsDisabled is an error indicating that a type family or instance
-    was declared while the extension TypeFamilies was disabled.
-
-    Test cases:
-      TyFamsDisabled
-  -}
-  TcRnTyFamsDisabled :: !TyFamsDisabledReason -- ^ The name of the family or instance
-                     -> TcRnMessage
-
   {-| TcRnBadTyConTelescope is an error caused by an ill-scoped 'TyCon' kind,
      due to type variables being out of dependency order.
 
@@ -6114,11 +6104,6 @@ data DisabledClassExtension where
     readFail041
   -}
   FunDepsDisabled :: DisabledClassExtension
-  deriving (Generic)
-
-data TyFamsDisabledReason
-  = TyFamsDisabledFamily !Name
-  | TyFamsDisabledInstance !TyCon
   deriving (Generic)
 
 -- | Why was an invisible pattern `@p` rejected?

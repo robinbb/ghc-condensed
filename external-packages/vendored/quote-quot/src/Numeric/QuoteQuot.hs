@@ -14,7 +14,6 @@
 {-# LANGUAGE LexicalNegation #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE TemplateHaskellQuotes #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UnboxedTuples #-}
 {- HLINT ignore "Redundant lambda" -}
 

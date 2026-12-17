@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, ConstraintKinds  #-}
+{-# LANGUAGE ConstraintKinds  #-}
 
 module Foo where
 

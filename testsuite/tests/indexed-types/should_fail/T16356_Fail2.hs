@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 module T16356_Fail2 where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

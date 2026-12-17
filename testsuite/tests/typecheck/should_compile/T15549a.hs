@@ -1,5 +1,4 @@
 {-# LANGUAGE EmptyCase #-}
-{-# LANGUAGE TypeFamilies #-}
 module T15549a where
 
 import Data.Proxy

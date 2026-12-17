@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T8979 where
 
 import Data.Char (Char)

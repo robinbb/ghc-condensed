@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeData, TypeFamilies #-}
+{-# LANGUAGE TypeData #-}
 module Main where
 
 import Data.Maybe (Maybe(Just))

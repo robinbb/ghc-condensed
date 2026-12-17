@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, GADTs, EmptyCase #-}
+{-# LANGUAGE GADTs, EmptyCase #-}
 
 -- Check interaction between Newtypes and DataFamilies
 module EmptyCase008 where

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module DerivingInferredTyArg where
 
 import Data.Functor.Const

@@ -1,5 +1,4 @@
 
-{-# LANGUAGE TypeFamilies #-}
 
 module Cc015 where
 

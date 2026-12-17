@@ -1,5 +1,4 @@
 {-# Language GADTs        #-}
-{-# Language TypeFamilies #-}
 
 module T16410 where
 

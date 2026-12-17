@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternGuards #-}
-{-# LANGUAGE TypeFamilies #-}
 
 module Yesod.Core.Internal.LiteApp where
 

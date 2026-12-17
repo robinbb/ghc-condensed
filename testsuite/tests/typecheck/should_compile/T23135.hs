@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, TypeFamilyDependencies #-}
+{-# LANGUAGE TypeFamilyDependencies #-}
 module T23135 where
 
 import Data.Kind

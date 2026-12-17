@@ -1,18 +1,18 @@
-T16356_Compile2.hs:9:11: error: [GHC-40910]
+T16356_Compile2.hs:8:11: error: [GHC-40910]
     Defined but not used on the right hand side: type variable ‘a’
 
-T16356_Compile2.hs:9:11: error: [GHC-40910]
+T16356_Compile2.hs:8:11: error: [GHC-40910]
     Defined but not used on the right hand side: type variable ‘j’
 
-T16356_Compile2.hs:12:15: error: [GHC-40910]
+T16356_Compile2.hs:11:15: error: [GHC-40910]
     Defined but not used on the right hand side: type variable ‘j’
 
-T16356_Compile2.hs:12:18: error: [GHC-40910]
+T16356_Compile2.hs:11:18: error: [GHC-40910]
     Defined but not used on the right hand side: type variable ‘a’
 
-T16356_Compile2.hs:15:15: error: [GHC-40910]
+T16356_Compile2.hs:14:15: error: [GHC-40910]
     Defined but not used on the right hand side: type variable ‘j’
 
-T16356_Compile2.hs:15:18: error: [GHC-40910]
+T16356_Compile2.hs:14:18: error: [GHC-40910]
     Defined but not used on the right hand side: type variable ‘a’
 

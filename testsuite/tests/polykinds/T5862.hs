@@ -1,5 +1,4 @@
-{-# LANGUAGE TypeFamilies,
-             GADTs #-}
+{-# LANGUAGE GADTs #-}
 
 module T5862 where
 

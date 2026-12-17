@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies #-}
+
 
 module T14904 where
 

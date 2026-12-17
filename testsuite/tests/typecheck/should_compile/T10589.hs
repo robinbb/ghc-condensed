@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T10589 where
 

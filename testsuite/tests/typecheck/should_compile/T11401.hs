@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T11401 where
 
 import System.IO (IO)

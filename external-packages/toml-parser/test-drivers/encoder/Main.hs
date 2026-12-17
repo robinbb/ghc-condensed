@@ -1,4 +1,4 @@
-{-# Language OverloadedStrings, TypeOperators, TypeFamilies #-}
+{-# Language OverloadedStrings, TypeOperators #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 {-|
 Module      : Main

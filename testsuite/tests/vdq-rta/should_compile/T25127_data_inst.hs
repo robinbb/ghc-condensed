@@ -1,5 +1,4 @@
 {-# LANGUAGE RequiredTypeArguments #-}
-{-# LANGUAGE TypeFamilies #-}
 module T25127_data_inst where
 
 import Prelude (fromInteger)

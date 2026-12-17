@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies,TemplateHaskell #-}
+{-# LANGUAGE TemplateHaskell #-}
 module Bug where
 
 import Control.Monad ((>>), (>>=))

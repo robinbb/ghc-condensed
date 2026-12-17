@@ -1,6 +1,5 @@
 {-#OPTIONS_GHC -Wpartial-fields #-}
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE GADTs #-}
 
 

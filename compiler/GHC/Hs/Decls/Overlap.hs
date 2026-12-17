@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-} -- XOverlapMode, XXOverlapMode
 {-# OPTIONS_GHC -Wno-orphans #-} -- XOverlapMode, XXOverlapMode
 

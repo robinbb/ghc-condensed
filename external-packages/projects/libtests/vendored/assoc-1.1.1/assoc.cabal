@@ -54,4 +54,3 @@ library
     Data.Bifunctor.Assoc
     Data.Bifunctor.Swap
 
-  other-extensions: TypeFamilies

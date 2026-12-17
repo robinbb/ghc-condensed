@@ -2,7 +2,6 @@
 {-# LANGUAGE DefaultSignatures       #-}
 {-# LANGUAGE DerivingStrategies      #-}
 {-# LANGUAGE GADTs                   #-}
-{-# LANGUAGE TypeFamilies            #-}
 {-# LANGUAGE TypeOperators           #-}
 {-# LANGUAGE UndecidableInstances    #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}

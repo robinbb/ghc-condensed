@@ -1,8 +1,6 @@
 {-# LANGUAGE
     GADTs,
-    QuantifiedConstraints,
-    TypeFamilies
-  #-}
+    QuantifiedConstraints #-}
 
 module T20231 where
 

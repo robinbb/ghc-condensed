@@ -1,4 +1,4 @@
 
-tc265.hs:11:3: error: [GHC-28129]
+tc265.hs:10:3: error: [GHC-28129]
     Type family instance equation is overlapped:
-      F (T Int) = Bool -- Defined at tc265.hs:11:3
+      F (T Int) = Bool -- Defined at tc265.hs:10:3

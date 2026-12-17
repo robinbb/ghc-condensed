@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, UndecidableInstances, AllowAmbiguousTypes #-}
+{-# LANGUAGE UndecidableInstances, AllowAmbiguousTypes #-}
 
 module T8392 where
 

@@ -1,6 +1,5 @@
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE TypeFamilies,
-             TypeOperators #-}
+{-# LANGUAGE TypeOperators #-}
 
 module T13784 where
 

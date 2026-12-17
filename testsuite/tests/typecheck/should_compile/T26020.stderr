@@ -1,4 +1,4 @@
-T26020.hs:15:16: error: [GHC-54180]
+T26020.hs:14:16: error: [GHC-54180]
     Unused quantified type variable ‘x’
     In the type signature for ‘coT’
 

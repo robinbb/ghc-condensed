@@ -1,5 +1,4 @@
-{-# LANGUAGE FunctionalDependencies,
-             TypeFamilies #-}
+{-# LANGUAGE FunctionalDependencies #-}
 
 module T8391 where
 

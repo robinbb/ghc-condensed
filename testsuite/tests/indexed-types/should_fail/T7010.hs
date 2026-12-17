@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T7010 where
 

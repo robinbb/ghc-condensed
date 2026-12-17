@@ -1,4 +1,4 @@
-T15942.hs:11:18: error: [GHC-54180]
+T15942.hs:10:18: error: [GHC-54180]
     Unused quantified type variable ‘(b :: Bool)’
     In the declaration for type synonym ‘G1’
 

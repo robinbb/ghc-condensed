@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE GADTs, TypeOperators, TypeFamilies #-}
+{-# LANGUAGE GADTs, TypeOperators #-}
 module T5591a where
 
 

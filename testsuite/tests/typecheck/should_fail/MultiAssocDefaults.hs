@@ -1,4 +1,3 @@
-{-# language TypeFamilies #-}
 
 module MultiAssocDefaults where
 

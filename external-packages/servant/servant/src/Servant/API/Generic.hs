@@ -1,5 +1,4 @@
 {-# LANGUAGE ConstraintKinds  #-}
-{-# LANGUAGE TypeFamilies     #-}
 {-# LANGUAGE TypeOperators    #-}
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 -- | Define servant servers from record types. Generics for the win.

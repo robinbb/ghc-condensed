@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module DodgyA(C(..), X(..)) where
 

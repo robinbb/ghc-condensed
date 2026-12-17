@@ -1,7 +1,6 @@
 -- https://gitlab.haskell.org/ghc/ghc/-/issues/19865
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE TypeFamilies #-}
 
 {-# OPTIONS_GHC -Wredundant-constraints #-}
 

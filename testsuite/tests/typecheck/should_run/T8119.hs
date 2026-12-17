@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 import Data.Function (id)
 import Data.Int (Int)
 import Prelude (type (~))

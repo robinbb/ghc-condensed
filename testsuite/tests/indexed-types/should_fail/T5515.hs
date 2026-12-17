@@ -1,4 +1,4 @@
-{-# LANGUAGE ConstraintKinds, TypeFamilies,
+{-# LANGUAGE ConstraintKinds,
      UndecidableInstances #-}
 module T5515 where
 

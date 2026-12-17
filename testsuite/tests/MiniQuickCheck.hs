@@ -2,7 +2,6 @@
 {-# LANGUAGE GeneralisedNewtypeDeriving #-}
 {-# LANGUAGE RecordWildCards            #-}
 {-# LANGUAGE TypeApplications           #-}
-{-# LANGUAGE TypeFamilies               #-}
 
 -- | A minimal QuickCheck-like property testing framework for use in the GHC
 -- test suite.

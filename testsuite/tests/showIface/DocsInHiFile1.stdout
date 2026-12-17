@@ -101,7 +101,6 @@ docs:
        language extensions:
          ForeignFunctionInterface
          BangPatterns
-         TypeFamilies
          NamedFieldPuns
          GADTSyntax
          DoAndIfThenElse

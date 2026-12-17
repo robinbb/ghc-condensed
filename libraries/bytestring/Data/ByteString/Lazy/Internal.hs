@@ -3,7 +3,6 @@
 
 {-# OPTIONS_HADDOCK not-home #-}
 
-{-# LANGUAGE TypeFamilies #-}
 
 -- |
 -- Module      : Data.ByteString.Lazy.Internal

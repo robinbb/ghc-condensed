@@ -10,7 +10,6 @@
 --
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
 module Crypto.Hash.SHAKE
     (  SHAKE128 (..), SHAKE256 (..), HashSHAKE (..)

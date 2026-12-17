@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module Overlap13 where
 

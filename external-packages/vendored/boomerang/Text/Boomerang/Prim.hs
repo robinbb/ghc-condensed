@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeOperators, TypeFamilies #-}
+{-# LANGUAGE TypeOperators #-}
 module Text.Boomerang.Prim
     ( -- * Types
     Parser(..), Boomerang(..), PrinterParser, (.~)

@@ -1,4 +1,4 @@
-{-# Language TypeApplications, TypeOperators, TypeFamilies #-}
+{-# Language TypeApplications, TypeOperators #-}
 
 module T19094 where
 

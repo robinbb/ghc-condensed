@@ -1,16 +1,16 @@
-T23734.hs:9:22: error: [GHC-54180]
+T23734.hs:8:22: error: [GHC-54180]
     Unused quantified type variable ‘_a’
     In the declaration for type synonym ‘F’
 
-T23734.hs:12:10: error: [GHC-54180]
+T23734.hs:11:10: error: [GHC-54180]
     Unused quantified type variable ‘_b’
     In the declaration for type synonym ‘G’
 
-T23734.hs:16:15: error: [GHC-54180]
+T23734.hs:15:15: error: [GHC-54180]
     Unused quantified type variable ‘_c’
     In the declaration for type synonym ‘H’
 
-T23734.hs:19:22: error: [GHC-54180]
+T23734.hs:18:22: error: [GHC-54180]
     Unused quantified type variable ‘(_d :: Type)’
     In the data type declaration for ‘D’
 

@@ -3,7 +3,6 @@
 {-# LANGUAGE DeriveFunctor      #-}
 {-# LANGUAGE DeriveGeneric      #-}
 {-# LANGUAGE DeriveTraversable  #-}
-{-# LANGUAGE TypeFamilies       #-}
 
 -- |
 -- Module    : Statistics.Resampling

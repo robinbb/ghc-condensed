@@ -60,7 +60,6 @@ library
   other-extensions:
     BangPatterns
     CPP
-    TypeFamilies
     DeriveGeneric
 
   ghc-options:          -Wall -O2
@@ -126,7 +125,6 @@ benchmark math-functions-bench
     BangPatterns
     CPP
     TemplateHaskell
-    TypeFamilies
     DeriveGeneric
   ghc-options:          -Wall -O2
   hs-source-dirs:       bench

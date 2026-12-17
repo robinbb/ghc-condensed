@@ -48,7 +48,6 @@ common extensions
     StrictData
     TupleSections
     TypeApplications
-    TypeFamilies
     TypeOperators
     UndecidableInstances
     ViewPatterns

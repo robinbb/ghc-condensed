@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module AssocTyDef03 where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

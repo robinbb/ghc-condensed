@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, UndecidableInstances,
+{-# LANGUAGE UndecidableInstances,
              FunctionalDependencies #-}
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 

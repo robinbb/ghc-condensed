@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module Stuff where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

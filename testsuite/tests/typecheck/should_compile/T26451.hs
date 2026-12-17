@@ -1,4 +1,4 @@
-{-# LANGUAGE ImplicitParams, TypeFamilies, FunctionalDependencies #-}
+{-# LANGUAGE ImplicitParams, FunctionalDependencies #-}
 
 module T26451 where
 

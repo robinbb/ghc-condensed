@@ -1,6 +1,5 @@
 
 {-# LANGUAGE DefaultSignatures #-}
-{-# LANGUAGE TypeFamilies #-}
 
 module T17723a (C(..)) where
 

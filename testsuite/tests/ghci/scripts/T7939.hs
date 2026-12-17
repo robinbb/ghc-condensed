@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, TypeOperators #-}
+{-# LANGUAGE TypeOperators #-}
 module T7939 where
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))

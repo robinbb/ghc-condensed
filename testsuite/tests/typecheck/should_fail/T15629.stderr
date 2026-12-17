@@ -1,13 +1,13 @@
-T15629.hs:29:32: error: [GHC-25897]
+T15629.hs:28:32: error: [GHC-25897]
     • Couldn't match kind ‘z’ with ‘ab’
       Expected kind ‘F x ab ~> F x ab’,
         but ‘Comp (F1Sym :: x ~> F x z) F2Sym’ has kind ‘F x ab ~> F x z’
       ‘z’ is a rigid type variable bound by
         the type signature for ‘_g’
-        at T15629.hs:29:18
+        at T15629.hs:28:18
       ‘ab’ is a rigid type variable bound by
         the type signature for ‘_g’
-        at T15629.hs:29:20-21
+        at T15629.hs:28:20-21
     • In the first argument of ‘Proxy’, namely
         ‘((Comp (F1Sym :: x ~> F x z) F2Sym) :: F x ab ~> F x ab)’
       In the type signature:

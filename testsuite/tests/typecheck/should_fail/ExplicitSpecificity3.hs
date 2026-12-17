@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module ExplicitSpecificity3 where
 

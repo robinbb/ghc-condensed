@@ -1,5 +1,4 @@
 
-{-# LANGUAGE TypeFamilies #-}
 
 module T25949_aux
   ( Opaque, OutOfScope

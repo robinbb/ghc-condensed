@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module Distribution.Solver.Modular.Cycles (
     detectCyclesPhase
   ) where

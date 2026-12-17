@@ -2,7 +2,6 @@
 --
 
 {-# LANGUAGE CPP                        #-}
-{-# LANGUAGE TypeFamilies               #-}
 
 module GHC.Stg.EnforceEpt.Rewrite (rewriteTopBinds, rewriteOpApp)
 where

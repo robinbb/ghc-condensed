@@ -91,7 +91,7 @@ main = testBuild (notCI . defaultTest) $ do
         let (imports,rest) = partition ("import " `isPrefixOf`) $ showCode src
         writeFileChanged out $ unlines $
             ["{-# LANGUAGE ExtendedDefaultRules, GeneralizedNewtypeDeriving #-}"
-            ,"{-# LANGUAGE ConstraintKinds, TypeFamilies #-}"
+            ,"{-# LANGUAGE ConstraintKinds #-}"
             ,"{-# OPTIONS_GHC -w #-}"
             ,"module " ++ takeBaseName out ++ "() where"
             ,"import Control.Applicative"

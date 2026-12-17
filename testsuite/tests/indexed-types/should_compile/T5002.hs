@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
-{-# LANGUAGE TypeFamilies, UndecidableInstances #-} module Main where
+{-# LANGUAGE UndecidableInstances #-} module Main where
 
 import Data.Function (const, id, ($), (.))
 import Data.Eq (Eq((==)))

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T19495 where
 -- This test is a copy of T16391b, but run with -ddump-tc-trace

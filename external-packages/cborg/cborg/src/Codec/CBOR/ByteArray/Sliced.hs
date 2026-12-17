@@ -1,7 +1,6 @@
 {-# LANGUAGE BangPatterns        #-}
 {-# LANGUAGE MagicHash           #-}
 {-# LANGUAGE CPP                 #-}
-{-# LANGUAGE TypeFamilies        #-}
 
 -- |
 -- Module      : Codec.CBOR.ByteArray.Sliced

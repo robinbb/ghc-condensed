@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE TypeFamilies #-}
 ------------------------------------------------------------------------------
 -- |
 -- Module      :  Control.Lens.Reified

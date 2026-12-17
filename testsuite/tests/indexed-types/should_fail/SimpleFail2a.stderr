@@ -1,12 +1,12 @@
-SimpleFail2a.hs:15:3: error: [GHC-95424]
+SimpleFail2a.hs:14:3: error: [GHC-95424]
     • Type indexes must match class instance head
       Expected: Sd Int
         Actual: Sd _a
     • In the associated data family instance declaration for ‘Sd’
       In the instance declaration for ‘C Int’
 
-SimpleFail2a.hs:15:11: error: [GHC-34447]
+SimpleFail2a.hs:14:11: error: [GHC-34447]
     Conflicting family instance declarations:
-      Sd _a -- Defined at SimpleFail2a.hs:15:11
-      Sd Int -- Defined at SimpleFail2a.hs:16:11
+      Sd _a -- Defined at SimpleFail2a.hs:14:11
+      Sd Int -- Defined at SimpleFail2a.hs:15:11
 

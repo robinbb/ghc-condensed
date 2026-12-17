@@ -1,5 +1,3 @@
-{-# LANGUAGE
-        TypeFamilies #-}
 
 -- See #4178
 

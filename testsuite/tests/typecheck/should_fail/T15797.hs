@@ -1,4 +1,3 @@
-{-# Language    TypeFamilies        #-}
 {-# Language    TypeApplications    #-}
 {-# Language    TypeOperators       #-}
 {-# Language    GADTs               #-}

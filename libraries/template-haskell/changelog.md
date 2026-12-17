@@ -17,8 +17,8 @@
     `TraditionalRecordSyntax`, `MonomorphismRestriction`,
     `FlexibleContexts`, `FlexibleInstances`, `TypeSynonymInstances`,
     `ExplicitLevelImports`, `ImplicitStagePersistence`, `ListTuplePuns`,
-    `ImplicitPrelude`, `RebindableSyntax`, `ImpredicativeTypes` and
-    `MonoLocalBinds` constructors of `Extension`.
+    `ImplicitPrelude`, `RebindableSyntax`, `ImpredicativeTypes`,
+    `MonoLocalBinds` and `TypeFamilies` constructors of `Extension`.
     GHC no longer has those extensions: there is one layout rule, every type
     has a `Typeable` instance, a data type declaration never has a context
     (a `DataD` or `NewtypeD` with one is refused), class methods may always
@@ -73,7 +73,8 @@
     constructors, a tick the data constructors, and a polymorphic function
     is instantiated at a polymorphic type as readily as at a monomorphic
     one, by Quick Look, and a local binding without a type signature is
-    generalised only when its free variables have closed types.
+    generalised only when its free variables have closed types, and type
+    families, data families and associated types may always be declared.
 
   * Remove the `MDoE` constructor of `Exp`, the `RecS` constructor of `Stmt`
     and the `mdoE` and `recS` functions of `Language.Haskell.TH.Lib`. With

@@ -1,6 +1,5 @@
 
 {-# LANGUAGE UnliftedDatatypes #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE TypeApplications #-}
 

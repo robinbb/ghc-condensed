@@ -1,6 +1,5 @@
 {-# OPTIONS_GHC -O0 #-}
 {-# LANGUAGE DeriveAnyClass       #-}
-{-# LANGUAGE TypeFamilies         #-}
 {-# LANGUAGE UndecidableInstances #-}
 module TestBarbiesW
   ( Record1W(..)

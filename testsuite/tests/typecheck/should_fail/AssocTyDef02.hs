@@ -1,5 +1,4 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE TypeFamilies #-}
 module AssocTyDef02 where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

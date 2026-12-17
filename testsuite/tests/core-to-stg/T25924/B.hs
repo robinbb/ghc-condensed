@@ -1,4 +1,4 @@
-{-# LANGUAGE AllowAmbiguousTypes, TypeFamilies, QuantifiedConstraints, TypeAbstractions #-}
+{-# LANGUAGE AllowAmbiguousTypes, QuantifiedConstraints, TypeAbstractions #-}
 module B where
 
 import Data.Function (id, ($))

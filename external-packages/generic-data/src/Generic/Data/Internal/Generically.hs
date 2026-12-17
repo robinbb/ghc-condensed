@@ -1,6 +1,5 @@
 {-# LANGUAGE
   CPP,
-  TypeFamilies,
   UndecidableInstances,
   UndecidableSuperClasses #-}
 {-# OPTIONS_GHC -Wno-noncanonical-monoid-instances #-}

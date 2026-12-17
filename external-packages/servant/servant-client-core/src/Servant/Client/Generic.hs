@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -Wno-orphans  #-}
-{-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE TypeOperators         #-}
 
 module  Servant.Client.Generic (

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 -- See Note [Language.Haskell.Syntax.* Hierarchy] for why not GHC.Hs.*
 module Language.Haskell.Syntax.Expr where

@@ -15,7 +15,6 @@ files should contain 10 checkpoints each.
 
 -}
 {-# LANGUAGE TemplateHaskell    #-}
-{-# LANGUAGE TypeFamilies       #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module CheckpointCutsEvent (main) where
 

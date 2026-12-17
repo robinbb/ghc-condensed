@@ -5,7 +5,6 @@
 -}
 
 
-{-# LANGUAGE TypeFamilies #-}
 
 -- | Typechecking class declarations
 module GHC.Tc.TyCl.Class

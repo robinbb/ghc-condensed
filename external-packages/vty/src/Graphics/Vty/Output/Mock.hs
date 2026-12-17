@@ -1,5 +1,4 @@
 -- Copyright Corey O'Connor
-{-# LANGUAGE TypeFamilies #-}
 -- | This provides a mock terminal implementation that is nice for
 -- testing. This transforms the output operations to visible characters
 -- which is useful for testing.

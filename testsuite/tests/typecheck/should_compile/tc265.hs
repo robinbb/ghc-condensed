@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module Tc265 where
 

@@ -1,5 +1,5 @@
 {-# Language TypeApplications,
-             TypeOperators, TypeFamilies #-}
+             TypeOperators #-}
 
 module T19093 where
 

@@ -1,6 +1,5 @@
 {-# LANGUAGE
              MagicHash,
-             TypeFamilies,
              FunctionalDependencies,
              TypeFamilyDependencies #-}
 module T17541 where

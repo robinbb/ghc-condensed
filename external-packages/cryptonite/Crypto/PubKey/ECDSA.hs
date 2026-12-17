@@ -17,7 +17,6 @@
 -- Signature verification should be safe for all curves.
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE StandaloneDeriving #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
 module Crypto.PubKey.ECDSA
     ( EllipticCurveECDSA (..)

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 unit p where
     module M where
         import Data.Kind (Type)

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE CPP #-}
 
 -- We export this type from this module instead of GHC.Stg.EnforceEpt.Types

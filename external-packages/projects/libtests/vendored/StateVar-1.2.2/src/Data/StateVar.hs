@@ -3,7 +3,6 @@
 #if USE_DEFAULT_SIGNATURES
 {-# LANGUAGE DefaultSignatures #-}
 #endif
-{-# LANGUAGE TypeFamilies #-}
 -- Foreign.ForeignPtr is unsafe before GHC-7.10
 #if __GLASGOW_HASKELL__ >= 704 && MIN_VERSION_base(4,8,0)
 {-# LANGUAGE Safe #-}

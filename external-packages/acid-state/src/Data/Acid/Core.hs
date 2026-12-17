@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, GADTs, TypeFamilies,
+{-# LANGUAGE CPP, GADTs,
              BangPatterns,
              DefaultSignatures #-}
 -----------------------------------------------------------------------------

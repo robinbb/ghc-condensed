@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T6018Cfail where
 

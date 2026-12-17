@@ -1,5 +1,4 @@
 {-# LANGUAGE DeriveTraversable          #-}
-{-# LANGUAGE TypeFamilies               #-}
 {-# LANGUAGE PatternSynonyms            #-}
 module Telomare.Possible where
 

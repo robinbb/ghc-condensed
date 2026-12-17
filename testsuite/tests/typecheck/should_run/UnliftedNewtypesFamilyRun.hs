@@ -1,7 +1,6 @@
 {-# LANGUAGE GADTSyntax #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnliftedNewtypes #-}
-{-# LANGUAGE TypeFamilies #-}
 
 import Control.Monad ((>>))
 import Prelude (fromInteger)

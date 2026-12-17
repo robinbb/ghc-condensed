@@ -18,7 +18,6 @@ Some of these might belong in Hledger.Read.JournalReader or Hledger.Read.
 {-# LANGUAGE OverloadedStrings   #-}
 {-# LANGUAGE RecordWildCards     #-}
 {-# LANGUAGE TupleSections       #-}
-{-# LANGUAGE TypeFamilies        #-}
 {-# HLINT ignore "Functor law" #-}
 
 --- ** exports

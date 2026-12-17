@@ -1,5 +1,4 @@
 {-# LANGUAGE GADTs
-           , TypeFamilies
            , TypeApplications
   #-}
 

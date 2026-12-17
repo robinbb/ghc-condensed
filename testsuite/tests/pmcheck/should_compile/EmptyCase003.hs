@@ -1,5 +1,5 @@
 {-# LANGUAGE EmptyCase              #-}
-{-# LANGUAGE TypeFamilies, UndecidableInstances #-}
+{-# LANGUAGE UndecidableInstances #-}
 
 -- Check some type families and type synonyms
 module EmptyCase003 where

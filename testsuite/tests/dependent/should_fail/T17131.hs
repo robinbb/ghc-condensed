@@ -1,4 +1,4 @@
-{-# LANGUAGE MagicHash, UnboxedTuples, TypeFamilies, TypeOperators #-}
+{-# LANGUAGE MagicHash, UnboxedTuples, TypeOperators #-}
 
 module T17131 where
 

@@ -1,4 +1,4 @@
-{-# LANGUAGE DeriveFunctor, StandaloneDeriving, TypeFamilies, GeneralizedNewtypeDeriving #-}
+{-# LANGUAGE DeriveFunctor, StandaloneDeriving, GeneralizedNewtypeDeriving #-}
 module T4185 where
 
 import Prelude (fromInteger)

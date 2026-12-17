@@ -1,5 +1,5 @@
 {-# LANGUAGE TemplateHaskell
-             , TypeApplications, TypeFamilies  #-}
+             , TypeApplications  #-}
 
 module T12045TH1 where
 import Data.Maybe (Maybe)

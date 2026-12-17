@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 
 module T24084_A (Foo (..)) where

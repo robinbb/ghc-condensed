@@ -312,7 +312,7 @@ pathToName f = routeName
 -- Here is a small example yesod program using this generator.  Try toggling
 -- the development argument to @mkEmbeddedStatic@.
 --
--- >{-# LANGUAGE TemplateHaskell, QuasiQuotes, TypeFamilies #-}
+-- >{-# LANGUAGE TemplateHaskell, QuasiQuotes #-}
 -- >module Main where
 -- >
 -- >import Yesod

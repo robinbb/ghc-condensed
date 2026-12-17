@@ -18,7 +18,6 @@
 --
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE OverloadedStrings          #-}
-{-# LANGUAGE TypeFamilies               #-}
 module Crypto.PubKey.EdDSA
     ( SecretKey
     , PublicKey

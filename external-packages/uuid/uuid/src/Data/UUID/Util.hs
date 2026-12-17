@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module Data.UUID.Util (
     UnpackedUUID(..)
   , unpack, pack

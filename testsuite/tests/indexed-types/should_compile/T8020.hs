@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T8020 where
 

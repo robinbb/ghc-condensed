@@ -6,7 +6,6 @@
 
 
 {-# LANGUAGE MultiWayIf #-}
-{-# LANGUAGE TypeFamilies #-}
 
 
 -- | Handles @deriving@ clauses on @data@ declarations.

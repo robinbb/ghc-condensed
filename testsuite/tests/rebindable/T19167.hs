@@ -1,5 +1,5 @@
 {-# LANGUAGE TypeApplications, OverloadedStrings,
-             OverloadedLists, TypeFamilies #-}
+             OverloadedLists #-}
 
 module Bug where
 

@@ -1,6 +1,6 @@
 {-# LANGUAGE BangPatterns, CPP,
     MagicHash,
-    TypeFamilies, UnboxedTuples, TypeOperators
+    UnboxedTuples, TypeOperators
     #-}
 -- |
 -- Module    : System.Random.MWC

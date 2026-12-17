@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, FunctionalDependencies #-}
+{-# LANGUAGE FunctionalDependencies #-}
 module T4254 where
 
 import Data.Bool (Bool)

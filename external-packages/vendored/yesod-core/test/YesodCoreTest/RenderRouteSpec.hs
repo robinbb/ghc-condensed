@@ -2,7 +2,6 @@
 {-# language TemplateHaskell #-}
 {-# language TypeApplications #-}
 {-# language OverloadedStrings #-}
-{-# language TypeFamilies #-}
 {-# language ViewPatterns #-}
 
 -- | Behavioural @renderRoute@ spec built from a hand-constructed

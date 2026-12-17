@@ -1,5 +1,5 @@
 {-# LANGUAGE UndecidableInstances,
-             TypeFamilies, FunctionalDependencies #-}
+             FunctionalDependencies #-}
 
 module T10778 where
 

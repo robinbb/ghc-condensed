@@ -1,4 +1,4 @@
-{-# LANGUAGE ConstraintKinds, TypeFamilies, UndecidableInstances #-}
+{-# LANGUAGE ConstraintKinds, UndecidableInstances #-}
 
 module AltPrelude where
 

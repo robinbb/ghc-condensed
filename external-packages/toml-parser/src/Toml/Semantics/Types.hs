@@ -1,4 +1,4 @@
-{-# Language PatternSynonyms, DeriveTraversable, TypeFamilies #-}
+{-# Language PatternSynonyms, DeriveTraversable #-}
 {-|
 Module      : Toml.Semantics.Types
 Description : Semantic TOML values

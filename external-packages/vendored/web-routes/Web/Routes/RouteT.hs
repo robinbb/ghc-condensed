@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, TypeFamilies, UndecidableInstances #-}
+{-# LANGUAGE CPP, UndecidableInstances #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Web.Route.RouteT

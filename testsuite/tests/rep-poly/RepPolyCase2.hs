@@ -1,7 +1,6 @@
 {-# LANGUAGE EmptyCase #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 
 module RepPolyCase2 where
 

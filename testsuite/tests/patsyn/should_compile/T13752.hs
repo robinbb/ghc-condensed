@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, ConstraintKinds, PatternSynonyms #-}
+{-# LANGUAGE ConstraintKinds, PatternSynonyms #-}
 
 module T13752 where
 

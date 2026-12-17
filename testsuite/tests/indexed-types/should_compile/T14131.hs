@@ -1,5 +1,4 @@
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE TypeFamilies #-}
 module T14131 where
 
 import Data.Maybe (Maybe(Nothing))

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T26020a_help where
 

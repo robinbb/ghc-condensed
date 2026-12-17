@@ -45,7 +45,7 @@ library
   other-extensions:
     CPP
     FunctionalDependencies
-    TypeFamilies
+
 
   hs-source-dirs: src
   ghc-options: -Wall

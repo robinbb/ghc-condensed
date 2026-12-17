@@ -1,6 +1,5 @@
 {-# LANGUAGE
     DeriveGeneric,
-    TypeFamilies,
     UndecidableInstances #-}
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

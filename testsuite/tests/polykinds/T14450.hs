@@ -1,5 +1,5 @@
 {-# Language TypeOperators, TypeOperators,
-             ConstraintKinds, TypeFamilies, GADTs,
+             ConstraintKinds, GADTs,
              AllowAmbiguousTypes #-}
 
 module T14450 where

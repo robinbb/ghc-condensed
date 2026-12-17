@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 {-# OPTIONS_GHC -Wredundant-constraints #-}
 

@@ -1,6 +1,5 @@
 {-# LANGUAGE GADTs                 #-}
 {-# LANGUAGE Trustworthy           #-}
-{-# LANGUAGE TypeFamilies          #-}
 -- | 'InsOrdHashSet' is like 'HashSet', but it folds in insertion order.
 --
 -- This module interface mimics "Data.HashSet", with some additions.

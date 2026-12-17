@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -Wall #-}
-{-# LANGUAGE TypeFamilies #-}
 
 module T8913 where
 

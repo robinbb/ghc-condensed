@@ -260,7 +260,6 @@ library
     Safe
     TemplateHaskellQuotes
     Trustworthy
-    TypeFamilies
     UnboxedTuples
     UnliftedFFITypes
 

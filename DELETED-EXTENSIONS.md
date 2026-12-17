@@ -1,6 +1,6 @@
 # Deleted language extensions
 
-**58 language extensions deleted.**
+**59 language extensions deleted.**
 
 This fork deletes language extensions rather than deprecating them: the flag
 disappears from the compiler, its behaviour is hard-coded, and the tests,
@@ -644,6 +644,17 @@ The entries below are alphabetical. For each extension it gives:
 - Notes: Record syntax (`C {f = x}` in declarations, construction, update
   and patterns) is always accepted. Stable and in every edition; none of
   the 542 corpus packages turned it off.
+
+`TypeFamilies`
+
+- Category: Types.
+- Hard-coded: On.
+- Editions: none.
+- Lines: +1855 −3331, net −1476.
+- Stability: Uncategorized; the user's guide gives no stability status.
+- Notes: Type and data families and associated types may always be
+  declared. Every program accepted without the flag means the same with
+  it, since MonoLocalBinds, KindSignatures and ExplicitNamespaces are on.
 
 `TypeInType`
 

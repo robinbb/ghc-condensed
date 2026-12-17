@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module AssocTyDef01 where
 
 import Data.Int (Int)

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module Test19821 where
 
 type family F a b  = r | r -> a b where

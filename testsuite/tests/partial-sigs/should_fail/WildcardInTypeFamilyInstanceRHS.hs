@@ -1,4 +1,4 @@
-{-# LANGUAGE PartialTypeSignatures, TypeFamilies #-}
+{-# LANGUAGE PartialTypeSignatures #-}
 module WildcardInTypeFamilyInstanceRHS where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

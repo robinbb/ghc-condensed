@@ -2,7 +2,6 @@
 
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE TypeFamilies #-}
 module Sock where
 
 import System.IO (IO)

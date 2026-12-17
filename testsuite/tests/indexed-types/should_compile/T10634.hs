@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T10634 where
 
 import Prelude (fromInteger)

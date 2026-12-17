@@ -21,7 +21,6 @@ arrow) have a very restricted syntax. They can only be:
    ``?x::Int`` (with the :extension:`ImplicitParams` extension)
 
 -  :ref:`Equality constraints <equality-constraints>`, e.g. ``a ~ Int``
-   (with the :extension:`TypeFamilies` or :extension:`GADTs` extensions)
 
 With the :extension:`ConstraintKinds` extension, GHC becomes more liberal in what it
 accepts as constraints in your program. To be precise, with this flag
@@ -41,11 +40,11 @@ The following things have kind ``Constraint``:
    ``type Foo (f :: Type -> Constraint) = forall b. f b => b -> b``
    is allowed.
 
-Note, however, that the :extension:`TypeFamilies` and :extension:`GADTs` extensions
+Note, however, that type families and the :extension:`GADTs` extension
 also allow the manipulation of things with kind ``Constraint``, without necessarily
 requiring the :extension:`ConstraintKinds` extension: ::
 
-    -- With -XTypeFamilies -XNoConstraintKinds
+    -- With -XNoConstraintKinds
     type T :: Type -> (Type -> Constraint)
     type family T a where
       T Int    = Num

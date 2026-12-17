@@ -8,7 +8,6 @@
 -- CMS content information type.
 {-# LANGUAGE ExistentialQuantification #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE TypeFamilies #-}
 module Crypto.Store.CMS.Type
     ( ContentType(..)
     , Encap(..)

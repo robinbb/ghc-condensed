@@ -1,5 +1,4 @@
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE TypeFamilies #-}
 
 -- | Tests that 'createCheckpointAndClose' does not write a checkpoint
 -- identical to one this process has already made durable.

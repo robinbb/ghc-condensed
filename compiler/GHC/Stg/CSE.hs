@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 {-|
 Note [CSE for Stg]

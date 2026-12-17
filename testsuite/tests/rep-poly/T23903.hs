@@ -1,4 +1,4 @@
-{-# LANGUAGE GHC2021, AllowAmbiguousTypes, MagicHash, TypeFamilies #-}
+{-# LANGUAGE GHC2021, AllowAmbiguousTypes, MagicHash #-}
 module T23903 where
 
 import Data.Eq ((==))

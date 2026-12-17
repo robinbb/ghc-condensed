@@ -1,7 +1,6 @@
 -- (c) The University of Glasgow 2006
 {-# LANGUAGE UndecidableInstances #-} -- Wrinkle in Note [Trees That Grow]
                                       -- in module Language.Haskell.Syntax.Extension
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE MultiWayIf #-}
 
 module GHC.Tc.Utils.Env(

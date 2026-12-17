@@ -5,7 +5,6 @@
 -}
 
 
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE ViewPatterns #-}
 
 -- | Typechecking @foreign@ declarations

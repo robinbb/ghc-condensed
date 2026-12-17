@@ -1,6 +1,5 @@
 {-# LANGUAGE DeriveAnyClass        #-}
 {-# LANGUAGE DerivingVia           #-}
-{-# LANGUAGE TypeFamilies          #-}
 module Bug where
 
 import Data.Maybe (Maybe)

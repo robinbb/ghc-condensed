@@ -1,5 +1,4 @@
 {-# LANGUAGE GHC2024 #-}
-{-# LANGUAGE TypeFamilies #-}
 module Bug (f) where
 
 import Data.Kind (Type)

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 -- | NOTE: the .stdout file for this test is a placeholder
 module Spec.TypeFamilies.TypeFamilies where
 

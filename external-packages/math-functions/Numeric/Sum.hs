@@ -1,5 +1,4 @@
-{-# LANGUAGE BangPatterns,
-    TypeFamilies #-}
+{-# LANGUAGE BangPatterns #-}
 {-# OPTIONS_GHC -Wno-name-shadowing #-}
 -- |
 -- Module    : Numeric.Sum

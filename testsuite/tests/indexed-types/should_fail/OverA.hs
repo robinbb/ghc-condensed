@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module OverA (C, D)
 where

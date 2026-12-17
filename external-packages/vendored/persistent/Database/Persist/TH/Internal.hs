@@ -959,8 +959,7 @@ mkPersistWith mps preexistingEntities ents' = do
                 allEnts
     ents <- filterM shouldGenerateCode newEnts
     requireExtensions
-        [ [TypeFamilies]
-        , [GADTs, ExistentialQuantification]
+        [ [GADTs, ExistentialQuantification]
         , [DerivingStrategies]
         , [GeneralizedNewtypeDeriving]
         , [StandaloneDeriving]

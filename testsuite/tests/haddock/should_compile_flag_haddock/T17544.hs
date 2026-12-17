@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, GADTSyntax #-}
+{-# LANGUAGE GADTSyntax #-}
 
 module T17544 where
 

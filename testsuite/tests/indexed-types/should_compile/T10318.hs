@@ -1,5 +1,4 @@
-{-# LANGUAGE TypeFamilies,
-             UndecidableSuperClasses #-}
+{-# LANGUAGE UndecidableSuperClasses #-}
 
 module T10318 where
 

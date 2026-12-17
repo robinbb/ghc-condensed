@@ -1,5 +1,4 @@
 {-# LANGUAGE UnboxedSums #-}
-{-# LANGUAGE TypeFamilies #-}
 
 module T26532 where
 

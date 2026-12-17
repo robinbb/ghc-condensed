@@ -1,4 +1,4 @@
 
-T9085.hs:10:3: error: [GHC-28129]
+T9085.hs:9:3: error: [GHC-28129]
     Type family instance equation is overlapped:
-      F Bool = Bool -- Defined at T9085.hs:10:3
+      F Bool = Bool -- Defined at T9085.hs:9:3

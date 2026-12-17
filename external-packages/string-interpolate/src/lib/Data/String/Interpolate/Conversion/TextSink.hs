@@ -1,7 +1,6 @@
 {-# OPTIONS -Wno-orphans           #-}
 {-# LANGUAGE CPP                   #-}
 {-# LANGUAGE Strict                #-}
-{-# LANGUAGE TypeFamilies          #-}
 
 module Data.String.Interpolate.Conversion.TextSink
   ()

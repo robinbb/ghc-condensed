@@ -6,7 +6,6 @@
 -- Portability : unknown
 --
 -- CMS and ASN.1 utilities
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
 module Crypto.Store.CMS.Util
     (

@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, TypeFamilyDependencies, TypeAbstractions, FunctionalDependencies, AllowAmbiguousTypes #-}
+{-# LANGUAGE TypeFamilyDependencies, TypeAbstractions, FunctionalDependencies, AllowAmbiguousTypes #-}
 module T24459 where
 
 import Prelude (Int, Bool)

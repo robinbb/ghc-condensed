@@ -1,5 +1,4 @@
 {-# LANGUAGE TemplateHaskell    #-}
-{-# LANGUAGE TypeFamilies       #-}
 
 -- With optimizations enabled, serializing the checkpoint can happen too quickly
 {-# OPTIONS_GHC -O0 #-}

@@ -1,5 +1,4 @@
 {-# LANGUAGE Unsafe #-}
-{-# LANGUAGE TypeFamilies #-}
 
 {-# OPTIONS_HADDOCK not-home #-}
 

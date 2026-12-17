@@ -1,4 +1,3 @@
-{-# Language TypeFamilies #-}
 {-|
 Module      : Toml.Schema.FromValue
 Description : Automation for converting TOML values to application values.

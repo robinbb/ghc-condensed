@@ -2,7 +2,6 @@
 
 
 
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TupleSections #-}
 
 -- | Main module for image import/export into various image formats.

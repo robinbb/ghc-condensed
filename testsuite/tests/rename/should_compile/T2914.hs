@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, RecordWildCards #-}
+{-# LANGUAGE RecordWildCards #-}
 module AssocWildCards where
 
 import Data.Int (Int)

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T7536 where
 

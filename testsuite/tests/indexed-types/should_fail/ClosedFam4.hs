@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module ClosedFam4 where
 

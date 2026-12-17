@@ -1,5 +1,5 @@
 {-# LANGUAGE UndecidableInstances,
-             TypeFamilies, FunctionalDependencies #-}
+             FunctionalDependencies #-}
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 
 module T10564 where

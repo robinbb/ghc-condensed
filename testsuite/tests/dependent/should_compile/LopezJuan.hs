@@ -14,7 +14,7 @@ type unification.
 
 {-# LANGUAGE TypeOperators, TypeApplications,
              GADTs,
-             TypeFamilies, NamedWildCards, PartialTypeSignatures #-}
+             NamedWildCards, PartialTypeSignatures #-}
 {-# OPTIONS_GHC -Wno-partial-type-signatures #-}
 
 module LopezJuan where

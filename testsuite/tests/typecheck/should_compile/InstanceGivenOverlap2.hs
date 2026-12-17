@@ -1,5 +1,4 @@
 {-# LANGUAGE AllowAmbiguousTypes, TypeApplications,
-             TypeFamilies,
              PartialTypeSignatures #-}
 {-# OPTIONS_GHC -Wno-partial-type-signatures #-}
 

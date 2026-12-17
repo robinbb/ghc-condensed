@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module SAKS_Fail021 where
 

@@ -1,5 +1,4 @@
-{-# LANGUAGE TypeFamilies,
-             GeneralizedNewtypeDeriving #-}
+{-# LANGUAGE GeneralizedNewtypeDeriving #-}
 
 module T7148a where
 

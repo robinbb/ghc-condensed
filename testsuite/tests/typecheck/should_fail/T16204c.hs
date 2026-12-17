@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T16204c where
 
 import Data.Eq ((==))

@@ -239,7 +239,6 @@ docs:
          TemplateHaskell
          TemplateHaskellQuotes
          BangPatterns
-         TypeFamilies
          NamedFieldPuns
          GADTSyntax
          DoAndIfThenElse

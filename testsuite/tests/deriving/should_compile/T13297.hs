@@ -1,4 +1,4 @@
-{-# Language TypeFamilies, StandaloneDeriving, GeneralizedNewtypeDeriving, UndecidableInstances #-}
+{-# Language StandaloneDeriving, GeneralizedNewtypeDeriving, UndecidableInstances #-}
 module T13297 where
 
 import Data.Functor (Functor)

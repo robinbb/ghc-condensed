@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeOperators, TypeFamilies
+{-# LANGUAGE TypeOperators
              , TypeApplications #-}
 
 module DumpParsedAst where

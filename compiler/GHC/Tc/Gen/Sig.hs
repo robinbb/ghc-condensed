@@ -5,7 +5,6 @@
 -}
 
 
-{-# LANGUAGE TypeFamilies #-}
 
 module GHC.Tc.Gen.Sig(
        TcSigInfo(..), TcIdSig(..), TcSigFun,

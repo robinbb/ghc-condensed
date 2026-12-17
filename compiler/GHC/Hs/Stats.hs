@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 -- |
 -- Statistics for per-module compilations

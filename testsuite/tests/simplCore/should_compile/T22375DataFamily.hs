@@ -1,4 +1,4 @@
-{-# LANGUAGE GHC2021, TypeFamilies #-}
+{-# LANGUAGE GHC2021 #-}
 
 module T22375DataFamily where
 

@@ -8,7 +8,6 @@
 -- Elliptic Curve Cryptography
 --
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE TypeFamilies #-}
 module Crypto.ECC
     ( Curve_P256R1(..)
     , Curve_P384R1(..)

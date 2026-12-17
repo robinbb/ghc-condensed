@@ -1,5 +1,4 @@
-{-# LANGUAGE TypeFamilies,
-             TypeApplications, TypeAbstractions, TypeOperators, GADTs #-}
+{-# LANGUAGE TypeApplications, TypeAbstractions, TypeOperators, GADTs #-}
 
 module SAKS_030 where
 

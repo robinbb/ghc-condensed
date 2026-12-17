@@ -1,4 +1,4 @@
-{-# LANGUAGE MagicHash, TypeFamilies #-}
+{-# LANGUAGE MagicHash #-}
 
 module T7643 where
 

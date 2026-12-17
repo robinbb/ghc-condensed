@@ -1,5 +1,4 @@
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE TypeFamilies #-}
 module T14048b where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

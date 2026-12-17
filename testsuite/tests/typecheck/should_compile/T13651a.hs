@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE TypeFamilies, TypeFamilyDependencies, TypeOperators #-}
+{-# LANGUAGE TypeFamilyDependencies, TypeOperators #-}
 module T13651 where
 
 import Prelude (undefined, type (~))

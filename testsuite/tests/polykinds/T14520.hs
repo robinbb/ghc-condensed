@@ -1,4 +1,4 @@
-{-# Language TypeFamilies, TypeOperators, AllowAmbiguousTypes #-}
+{-# Language TypeOperators, AllowAmbiguousTypes #-}
 
 module T14520 where
 

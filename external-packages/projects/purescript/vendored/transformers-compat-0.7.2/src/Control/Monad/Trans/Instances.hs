@@ -3,7 +3,6 @@
 #ifndef HASKELL98
 {-# LANGUAGE EmptyDataDecls #-}
 {-# LANGUAGE StandaloneDeriving #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 
 # if __GLASGOW_HASKELL__ >= 702

@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, TypeOperators, GADTs #-}
+{-# LANGUAGE TypeOperators, GADTs #-}
 module T7967 where
 
 import Data.Eq ((==))

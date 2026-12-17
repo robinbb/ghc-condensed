@@ -2,7 +2,6 @@
 {-# Language PatternSynonyms   #-}
 {-# Language TypeOperators     #-}
 {-# Language GADTs             #-}
-{-# Language TypeFamilies      #-}
 {-# Language TypeApplications  #-}
 
 module T15799 where

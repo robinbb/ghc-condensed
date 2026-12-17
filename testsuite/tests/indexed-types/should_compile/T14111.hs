@@ -1,5 +1,4 @@
 {-# LANGUAGE MagicHash, UnboxedSums #-}
-{-# LANGUAGE TypeFamilies #-}
 -- 
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE GADTs#-}

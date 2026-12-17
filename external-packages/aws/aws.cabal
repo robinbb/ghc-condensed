@@ -167,7 +167,6 @@ Library
   Default-Language: Haskell2010
   Default-Extensions:
         RecordWildCards,
-        TypeFamilies,
         FunctionalDependencies,
         DeriveFunctor,
         OverloadedStrings,

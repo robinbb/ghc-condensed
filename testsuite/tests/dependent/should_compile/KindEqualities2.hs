@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, TypeFamilies,
+{-# LANGUAGE GADTs,
              TemplateHaskell, UndecidableInstances #-}
 
 module KindEqualities2 where

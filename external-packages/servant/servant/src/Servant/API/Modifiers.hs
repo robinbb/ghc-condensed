@@ -1,5 +1,4 @@
 
-{-# LANGUAGE TypeFamilies        #-}
 {-# LANGUAGE TypeOperators       #-}
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 module Servant.API.Modifiers (

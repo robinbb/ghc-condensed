@@ -2,7 +2,6 @@
 {-# LANGUAGE DeriveFoldable     #-}
 {-# LANGUAGE DeriveGeneric      #-}
 {-# LANGUAGE DeriveTraversable  #-}
-{-# LANGUAGE TypeFamilies       #-}
 -- |
 -- Module    : Numeric.RootFinding
 -- Copyright : (c) 2011 Bryan O'Sullivan, 2018 Alexey Khudyakov

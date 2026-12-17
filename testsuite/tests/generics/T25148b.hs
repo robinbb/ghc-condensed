@@ -1,6 +1,5 @@
 {-# LANGUAGE DeriveAnyClass #-}
 {-# LANGUAGE DerivingStrategies #-}
-{-# LANGUAGE TypeFamilies #-}
 module T25148b where
 
 import Data.Semigroup (Semigroup((<>)))

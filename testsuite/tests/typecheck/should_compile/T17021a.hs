@@ -1,5 +1,4 @@
-{-# LANGUAGE TypeFamilies,
-             UnliftedNewtypes #-}
+{-# LANGUAGE UnliftedNewtypes #-}
 
 module T17021a where
 

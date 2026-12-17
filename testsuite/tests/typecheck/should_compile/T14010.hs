@@ -1,5 +1,4 @@
-{-# LANGUAGE TypeFamilies,
-             UndecidableSuperClasses, TypeOperators,
+{-# LANGUAGE UndecidableSuperClasses, TypeOperators,
              UndecidableInstances #-}
 module Monolith where
 

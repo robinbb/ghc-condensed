@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -XTypeFamilies #-}
 
 module ShouldCompile where
 

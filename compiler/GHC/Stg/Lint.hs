@@ -91,7 +91,6 @@ be ill-typed in Core.  But it must still be well-kinded!
 
 -}
 
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE PatternSynonyms #-}
 
 module GHC.Stg.Lint ( lintStgTopBindings ) where

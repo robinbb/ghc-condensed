@@ -11,5 +11,5 @@ type C.C1 :: forall {k}. k -> Constraint
 class C.C1 a where
   type C.F :: forall {k}. k -> Type
   data family C.F a
-  	-- Defined at T5417a.hs:7:5
-data instance C.F (B1 a) = B2 a 	-- Defined at T5417.hs:9:10
+  	-- Defined at T5417a.hs:6:5
+data instance C.F (B1 a) = B2 a 	-- Defined at T5417.hs:8:10

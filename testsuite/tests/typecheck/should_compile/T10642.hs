@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T10642 where
 
 import Data.Coerce

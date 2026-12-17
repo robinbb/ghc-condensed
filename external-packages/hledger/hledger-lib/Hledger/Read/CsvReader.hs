@@ -10,7 +10,6 @@ This also reads a rules file to help interpret the CSV data.
 
 --- ** language
 {-# LANGUAGE OverloadedStrings    #-}
-{-# LANGUAGE TypeFamilies         #-}
 
 --- ** exports
 module Hledger.Read.CsvReader (

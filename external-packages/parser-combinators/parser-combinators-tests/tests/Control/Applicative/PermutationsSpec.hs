@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module Control.Applicative.PermutationsSpec (spec) where
 

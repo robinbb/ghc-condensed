@@ -1,4 +1,3 @@
- {-# OPTIONS -XTypeFamilies #-}
 
 module T7282 where
 

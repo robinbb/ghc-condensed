@@ -1,5 +1,4 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE TypeFamilies #-}
 
 module T21010 ( CBind(..) ) where
 import Prelude (undefined)

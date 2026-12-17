@@ -1,4 +1,4 @@
-{-# Language TypeOperators, GADTs, TypeFamilies #-}
+{-# Language TypeOperators, GADTs #-}
 
 module T15664 where
 

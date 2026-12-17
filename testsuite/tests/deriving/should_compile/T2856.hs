@@ -1,5 +1,5 @@
 {-# OPTIONS -Wno-redundant-constraints #-}
-{-# LANGUAGE TypeFamilies, GeneralizedNewtypeDeriving, StandaloneDeriving #-}
+{-# LANGUAGE GeneralizedNewtypeDeriving, StandaloneDeriving #-}
 
 -- Test #2856
 

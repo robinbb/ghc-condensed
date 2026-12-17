@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, TypeFamilies, FunctionalDependencies,
+{-# LANGUAGE CPP, FunctionalDependencies,
       UndecidableInstances,
       GeneralizedNewtypeDeriving #-}
 -----------------------------------------------------------------------------

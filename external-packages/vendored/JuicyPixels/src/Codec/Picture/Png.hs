@@ -2,7 +2,6 @@
 
 {-# LANGUAGE BangPatterns #-}
 
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TupleSections #-}
 {-# LANGUAGE CPP #-}
 -- | Module used for loading & writing \'Portable Network Graphics\' (PNG)

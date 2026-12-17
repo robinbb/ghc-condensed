@@ -1,7 +1,6 @@
 {-# LANGUAGE AllowAmbiguousTypes, FunctionalDependencies, TypeApplications #-}
 {-# LANGUAGE OverloadedRecordDot, OverloadedRecordUpdate #-}
 {-# LANGUAGE RecordWildCards, NamedFieldPuns #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Prelude

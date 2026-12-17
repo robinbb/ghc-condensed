@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedLists #-}
-{-# LANGUAGE TypeFamilies #-}
 module Spec.OverloadedLists.OverloadedLists where
 
 import Data.List (foldr)

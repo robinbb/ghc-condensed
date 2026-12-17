@@ -1,4 +1,4 @@
-{-# LANGUAGE EmptyDataDecls, TypeFamilies, TemplateHaskell #-}
+{-# LANGUAGE EmptyDataDecls, TemplateHaskell #-}
 module Main where
 
 import Control.Monad ((>>=))

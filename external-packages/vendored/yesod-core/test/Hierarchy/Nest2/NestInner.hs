@@ -1,6 +1,5 @@
 {-# language TemplateHaskell #-}
 {-# language ViewPatterns, OverloadedStrings #-}
-{-# language TypeFamilies #-}
 
 -- | @Hierarchy@ split fragment focused on the deepest nested parent
 -- @NestInner@ (under @NestR@ > @Nest2@). Emits its render\/attrs\/parse

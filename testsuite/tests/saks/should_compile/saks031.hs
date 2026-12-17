@@ -1,5 +1,5 @@
 {-# LANGUAGE UnliftedNewtypes #-}
-{-# LANGUAGE TypeFamilies, MagicHash #-}
+{-# LANGUAGE MagicHash #-}
 
 module SAKS_031 where
 

@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE AllowAmbiguousTypes #-}
-{-# LANGUAGE TypeFamilies #-}
 module InitTails (initTailsBenchmarks) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

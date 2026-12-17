@@ -1,5 +1,5 @@
 -- | An Error handling scheme that can be used with 'Boomerang'
-{-# LANGUAGE CPP, TypeFamilies #-}
+{-# LANGUAGE CPP #-}
 module Text.Boomerang.Error where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

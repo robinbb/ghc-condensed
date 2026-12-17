@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 import Data.Bool (Bool)
 import Data.Function (id)

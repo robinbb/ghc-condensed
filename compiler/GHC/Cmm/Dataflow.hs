@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 --
 -- Copyright (c) 2010, João Dias, Simon Marlow, Simon Peyton Jones,

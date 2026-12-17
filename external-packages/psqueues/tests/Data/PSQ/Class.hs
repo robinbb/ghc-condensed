@@ -1,6 +1,5 @@
 -- | Generic class with properties and methods that are available for all
 -- different implementations ('IntPSQ', 'OrdPSQ' and 'HashPSQ').
-{-# LANGUAGE TypeFamilies        #-}
 module Data.PSQ.Class
     ( PSQ (..)
     ) where

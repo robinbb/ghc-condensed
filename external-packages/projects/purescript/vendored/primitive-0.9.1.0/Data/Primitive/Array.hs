@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP, MagicHash, UnboxedTuples, BangPatterns #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TemplateHaskellQuotes #-}
 
 -- |

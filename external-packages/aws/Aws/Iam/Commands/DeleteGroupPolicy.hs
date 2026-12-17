@@ -1,5 +1,4 @@
 {-# LANGUAGE RecordWildCards       #-}
-{-# LANGUAGE TypeFamilies          #-}
 module Aws.Iam.Commands.DeleteGroupPolicy
     ( DeleteGroupPolicy(..)
     , DeleteGroupPolicyResponse(..)

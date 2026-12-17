@@ -3,7 +3,6 @@
 {-# LANGUAGE EmptyDataDecls             #-}
 {-# LANGUAGE DeriveTraversable          #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE TypeFamilies               #-}
 -- This module uses GND
 {-# LANGUAGE Trustworthy #-}
 

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 -- Important: no AllowAmbiguousTypes
 
 module CEqCanOccursCheck where

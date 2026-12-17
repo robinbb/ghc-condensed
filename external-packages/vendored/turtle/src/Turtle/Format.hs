@@ -38,7 +38,6 @@
 "I take 2 arguments"
 -}
 
-{-# LANGUAGE TypeFamilies #-}
 
 module Turtle.Format (
     -- * Format

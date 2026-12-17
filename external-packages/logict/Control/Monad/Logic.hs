@@ -20,7 +20,6 @@
 
 {-# LANGUAGE CPP                   #-}
 {-# LANGUAGE DeriveTraversable     #-}
-{-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE Trustworthy           #-}
 {-# LANGUAGE UndecidableInstances  #-}
 

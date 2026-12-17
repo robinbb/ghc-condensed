@@ -5,7 +5,6 @@
 {-# LANGUAGE GADTs                  #-}
 {-# LANGUAGE Safe                   #-}
 {-# LANGUAGE StandaloneDeriving     #-}
-{-# LANGUAGE TypeFamilies           #-}
 {-# LANGUAGE UndecidableInstances   #-}
 -- | Lazy (in elements and spine) length-indexed list: 'Vec'.
 module Data.Vec.Lazy (

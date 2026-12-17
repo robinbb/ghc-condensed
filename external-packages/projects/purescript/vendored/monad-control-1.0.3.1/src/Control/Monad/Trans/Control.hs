@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP
-           , TypeFamilies
            , FunctionalDependencies
            , UndecidableInstances
  #-}

@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, EmptyDataDecls #-}
+{-# LANGUAGE EmptyDataDecls #-}
 
 module T2639 where
 

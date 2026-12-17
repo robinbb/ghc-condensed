@@ -1,40 +1,40 @@
 
-T20602.hs:12:6: warning: [GHC-30606] [-Wredundant-constraints]
+T20602.hs:11:6: warning: [GHC-30606] [-Wredundant-constraints]
     Redundant constraint: Ord a
     In the type signature for:
          f :: forall a. (Eq a, Ord a) => a -> Bool
 
-T20602.hs:15:6: warning: [GHC-30606] [-Wredundant-constraints]
+T20602.hs:14:6: warning: [GHC-30606] [-Wredundant-constraints]
     Redundant constraint: Eq a
     In the type signature for:
          g :: forall a. (Eq a, Ord a) => a -> Bool
 
-T20602.hs:18:6: warning: [GHC-30606] [-Wredundant-constraints]
+T20602.hs:17:6: warning: [GHC-30606] [-Wredundant-constraints]
     Redundant constraint: Eq a
     In the type signature for:
          h :: forall a. (Eq a, Ord a) => a -> Bool
 
-T20602.hs:21:6: warning: [GHC-30606] [-Wredundant-constraints]
+T20602.hs:20:6: warning: [GHC-30606] [-Wredundant-constraints]
     Redundant constraint: Eq b
     In the type signature for:
          j :: forall a b. (Eq a, a ~ b, Eq b) => a -> Bool
 
-T20602.hs:24:6: warning: [GHC-30606] [-Wredundant-constraints]
+T20602.hs:23:6: warning: [GHC-30606] [-Wredundant-constraints]
     Redundant constraints: (Eq a, a ~ b, Eq b)
     In the type signature for:
          k :: forall a b. (Eq a, a ~ b, Eq b) => a -> Bool
 
-T20602.hs:27:6: warning: [GHC-30606] [-Wredundant-constraints]
+T20602.hs:26:6: warning: [GHC-30606] [-Wredundant-constraints]
     Redundant constraints: (Eq a, Ord a)
     In the type signature for:
          l :: forall a. (Eq a, Ord a) => a -> Bool
 
-T20602.hs:30:6: warning: [GHC-30606] [-Wredundant-constraints]
+T20602.hs:29:6: warning: [GHC-30606] [-Wredundant-constraints]
     Redundant constraint: a ~ b
     In the type signature for:
          m :: forall a b. (a ~ b) => a -> a
 
-T20602.hs:33:6: warning: [GHC-30606] [-Wredundant-constraints]
+T20602.hs:32:6: warning: [GHC-30606] [-Wredundant-constraints]
     Redundant constraint: b ~ a
     In the type signature for:
          n :: forall a b. (Eq a, b ~ a) => a -> Bool

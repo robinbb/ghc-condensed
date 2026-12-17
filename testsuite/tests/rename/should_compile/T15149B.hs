@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T15149B where
 import Data.Int (Int)
 import Text.Show (Show)

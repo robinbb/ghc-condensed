@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeAbstractions #-}
 
 module Data.Array.Nested.Internal where

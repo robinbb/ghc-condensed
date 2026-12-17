@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeOperators, Safe, TypeFamilies #-}
+{-# LANGUAGE TypeOperators, Safe #-}
 
 module Main where
 

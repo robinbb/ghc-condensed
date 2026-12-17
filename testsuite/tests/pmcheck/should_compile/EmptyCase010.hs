@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, GADTs
+{-# LANGUAGE GADTs
            , EmptyCase #-}
 
 -- Newtypes, kind polymorphism, promoted data types, GADTs, DataFamilies

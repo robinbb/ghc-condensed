@@ -1,4 +1,4 @@
-{-# LANGUAGE TemplateHaskell, TypeOperators, TypeFamilies #-}
+{-# LANGUAGE TemplateHaskell, TypeOperators #-}
 
 module T15362 where
 

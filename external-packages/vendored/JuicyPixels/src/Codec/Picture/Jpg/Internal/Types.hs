@@ -1,7 +1,6 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE DeriveGeneric #-}
 
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE CPP #-}
 
 -- | A good explanation of the JPEG format, including diagrams, is given at:

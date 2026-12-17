@@ -1,4 +1,4 @@
-T8227.hs:30:45: error: [GHC-83865]
+T8227.hs:29:45: error: [GHC-83865]
     • Couldn't match expected type: Scalar (V (Scalar (V a)))
                   with actual type: Scalar (V a)
       Note: ‘Scalar’ is a non-injective type family.
@@ -7,8 +7,8 @@ T8227.hs:30:45: error: [GHC-83865]
       In an equation for ‘absoluteToParam’:
           absoluteToParam eps _seg = arcLengthToParam eps eps
     • Relevant bindings include
-        _seg :: a (bound at T8227.hs:30:21)
-        eps :: Scalar (V a) (bound at T8227.hs:30:17)
+        _seg :: a (bound at T8227.hs:29:21)
+        eps :: Scalar (V a) (bound at T8227.hs:29:17)
         absoluteToParam :: Scalar (V a) -> a -> Scalar (V a)
-          (bound at T8227.hs:30:1)
+          (bound at T8227.hs:29:1)
 

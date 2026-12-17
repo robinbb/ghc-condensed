@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module UnsatPMWarnings where
 

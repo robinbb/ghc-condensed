@@ -5,7 +5,6 @@
 -}
 
 
-{-# LANGUAGE TypeFamilies #-}
 
 module GHC.Stg.Pipeline
   ( StgPipelineOpts (..)

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module DataFamDeriv where
 
 import Data.Eq (Eq)

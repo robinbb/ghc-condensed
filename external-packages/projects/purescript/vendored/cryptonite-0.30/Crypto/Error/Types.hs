@@ -7,7 +7,6 @@
 --
 -- Cryptographic Error enumeration and handling
 --
-{-# LANGUAGE TypeFamilies       #-}
 module Crypto.Error.Types
     ( CryptoError(..)
     , CryptoFailable(..)

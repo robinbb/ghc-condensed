@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 {-
 Orphan 'Binary' and 'Outputable' instances for the following types:
 

@@ -48,7 +48,6 @@ common language
                         PatternSynonyms
                         TupleSections
                         TypeApplications
-                        TypeFamilies
                         TypeOperators
                         ViewPatterns
 

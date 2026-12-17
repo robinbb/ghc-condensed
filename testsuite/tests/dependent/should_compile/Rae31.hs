@@ -1,5 +1,4 @@
-{-# LANGUAGE TemplateHaskell, TypeOperators,
-             TypeFamilies #-}
+{-# LANGUAGE TemplateHaskell, TypeOperators #-}
 
 module A where
 

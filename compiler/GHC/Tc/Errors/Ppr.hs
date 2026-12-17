@@ -2,7 +2,6 @@
 {-# LANGUAGE MultiWayIf #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE ViewPatterns #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 {-# OPTIONS_GHC -Wno-orphans #-} -- instance Diagnostic TcRnMessage
@@ -1560,12 +1559,6 @@ instance Diagnostic TcRnMessage where
          2 (ppr dm_ty)
       $$ (text "does not match its corresponding"
           <+> text "non-default type signature")
-    TcRnTyFamsDisabled reason -> mkSimpleDecorated $
-      text "Illegal family" <+> text sort <+> text "for" <+> quotes name
-      where
-        (sort, name) = case reason of
-          TyFamsDisabledFamily n -> ("declaration", ppr n)
-          TyFamsDisabledInstance n -> ("instance", ppr n)
     TcRnBadTyConTelescope tc -> mkSimpleDecorated $
       vcat [ hang (text "The kind of" <+> quotes (ppr tc) <+> text "is ill-scoped")
                 2 pp_tc_kind
@@ -2395,8 +2388,6 @@ instance Diagnostic TcRnMessage where
       -> ErrorWithoutFlag
     TcRnDefaultSigMismatch{}
       -> ErrorWithoutFlag
-    TcRnTyFamsDisabled{}
-      -> ErrorWithoutFlag
     TcRnBadTyConTelescope {}
       -> ErrorWithoutFlag
     TcRnTyFamResultDisabled{}
@@ -3032,8 +3023,6 @@ instance Diagnostic TcRnMessage where
       -> [suggestExtension LangExt.UndecidableSuperClasses]
     TcRnDefaultSigMismatch{}
       -> noHints
-    TcRnTyFamsDisabled{}
-      -> [suggestExtension LangExt.TypeFamilies]
     TcRnBadTyConTelescope{}
       -> noHints
     TcRnTyFamResultDisabled{}

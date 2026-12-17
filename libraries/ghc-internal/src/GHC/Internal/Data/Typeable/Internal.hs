@@ -11,7 +11,6 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE LinearTypes #-}
 
 {-# OPTIONS_GHC -fdefines-known-key-names #-}

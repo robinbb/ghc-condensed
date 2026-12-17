@@ -1,6 +1,5 @@
 {-# LANGUAGE PatternGuards #-}
 {-# LANGUAGE ViewPatterns     #-}
-{-# LANGUAGE TypeFamilies     #-}
 module Main where
 
 import Control.Monad (fail, (>>=), (>>))

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 module T19773b where
 import T19773a
 

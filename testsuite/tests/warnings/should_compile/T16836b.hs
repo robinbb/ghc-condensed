@@ -1,6 +1,5 @@
 {-# OPTIONS_GHC -Wimplicit-field-strictness #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeData #-}
 {-# LANGUAGE EmptyDataDecls #-}
 {-# LANGUAGE LazyFieldAnnotations #-}

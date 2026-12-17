@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T12488b
   ( T ( data A,       -- data constructor (alphanumeric name)

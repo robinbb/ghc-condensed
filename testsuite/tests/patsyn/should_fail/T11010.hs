@@ -1,4 +1,4 @@
-{-# LANGUAGE PatternSynonyms, ExistentialQuantification, GADTSyntax, TypeFamilies #-}
+{-# LANGUAGE PatternSynonyms, ExistentialQuantification, GADTSyntax #-}
 
 module T11010 where
 

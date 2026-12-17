@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 {-# OPTIONS_GHC -fdefer-out-of-scope-variables #-}
 
 module T12170a where

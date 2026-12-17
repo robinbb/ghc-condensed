@@ -1,7 +1,6 @@
 
 
 
-{-# LANGUAGE TypeFamilies #-}
 
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE TupleSections #-}

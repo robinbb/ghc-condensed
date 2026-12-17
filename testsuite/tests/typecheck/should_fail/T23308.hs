@@ -1,4 +1,4 @@
-{-# LANGUAGE UnliftedNewtypes, TypeFamilies #-}
+{-# LANGUAGE UnliftedNewtypes #-}
 
 module T23308 where
 

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 module T4056 where
 import Prelude (undefined)

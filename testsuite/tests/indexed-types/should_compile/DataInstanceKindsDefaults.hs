@@ -1,4 +1,4 @@
-{-# language GADTs, TypeFamilies,
+{-# language GADTs,
              TypeOperators, ConstraintKinds #-}
 
 module DataInstanceKindsDefaults where

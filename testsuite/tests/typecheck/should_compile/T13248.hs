@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, TypeFamilyDependencies, UndecidableInstances #-}
+{-# LANGUAGE TypeFamilyDependencies, UndecidableInstances #-}
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 type family Foo a = r | r -> a where

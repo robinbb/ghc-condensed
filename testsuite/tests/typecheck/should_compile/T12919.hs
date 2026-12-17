@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, GADTs, ConstraintKinds, TypeOperators #-}
+{-# LANGUAGE GADTs, ConstraintKinds, TypeOperators #-}
 
 module T12919 where
 

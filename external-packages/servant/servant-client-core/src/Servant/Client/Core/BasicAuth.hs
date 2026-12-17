@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings    #-}
-{-# LANGUAGE TypeFamilies         #-}
 
 -- | Basic Authentication for clients
 module Servant.Client.Core.BasicAuth (

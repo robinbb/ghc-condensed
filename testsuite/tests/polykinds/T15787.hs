@@ -1,6 +1,5 @@
 {-# Language TypeApplications #-}
 {-# Language GADTs            #-}
-{-# Language TypeFamilies     #-}
 
 module T15787 where
 

@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies #-}
 
 newtype X = RollX (() -> X)
 

@@ -46,7 +46,6 @@ common language
                         NoFieldSelectors
                         OverloadedRecordDot
                         OverloadedStrings
-                        TypeFamilies
                         UndecidableInstances
 
 library

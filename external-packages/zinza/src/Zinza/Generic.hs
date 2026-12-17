@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies        #-}
 {-# LANGUAGE TypeOperators       #-}
 module Zinza.Generic (
     Zinza (..),

@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, LiberalTypeSynonyms #-}
+{-# LANGUAGE LiberalTypeSynonyms #-}
 
 module T2157 where
 

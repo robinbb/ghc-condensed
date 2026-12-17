@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies       #-}
 {-# LANGUAGE DeriveFunctor      #-}
 
 module T11148 where

@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeOperators, TypeFamilies,
+{-# LANGUAGE TypeOperators,
              TemplateHaskell,
              UndecidableInstances, GADTs, DefaultSignatures #-}
 

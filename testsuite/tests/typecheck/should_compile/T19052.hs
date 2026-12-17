@@ -1,4 +1,4 @@
-{-# LANGUAGE AllowAmbiguousTypes, TypeApplications, TypeFamilies, TypeOperators, UndecidableInstances #-}
+{-# LANGUAGE AllowAmbiguousTypes, TypeApplications, TypeOperators, UndecidableInstances #-}
 module Overlap where
 
 import Prelude (fromInteger)

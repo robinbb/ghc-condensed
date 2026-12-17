@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeFamilies         #-}
 module Barbies.Generics.Applicative
   ( GApplicative(..)
   )

@@ -1,4 +1,3 @@
-:seti -XTypeFamilies
 import Data.Kind
 data P k :: k -> Type
 type family F a

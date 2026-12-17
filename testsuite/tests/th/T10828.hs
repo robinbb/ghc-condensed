@@ -1,5 +1,4 @@
-{-# LANGUAGE TemplateHaskell, GADTs,
-             TypeFamilies #-}
+{-# LANGUAGE TemplateHaskell, GADTs #-}
 
 module T10828 where
 

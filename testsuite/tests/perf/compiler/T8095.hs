@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -freduction-depth=1000 #-}
-{-# LANGUAGE TypeOperators,TypeFamilies,UndecidableInstances #-}
+{-# LANGUAGE TypeOperators,UndecidableInstances #-}
 -- Subject to Note [Sensitivity to unique increment] in T12545.hs with spread of 1.7%
 import Text.Read (Read)
 import Text.Show (Show)

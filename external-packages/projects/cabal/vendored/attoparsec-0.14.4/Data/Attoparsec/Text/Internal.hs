@@ -1,5 +1,5 @@
 {-# LANGUAGE BangPatterns, GADTs, OverloadedStrings,
-    RecordWildCards, TypeFamilies #-}
+    RecordWildCards #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 -- |
 -- Module      :  Data.Attoparsec.Text.Internal
