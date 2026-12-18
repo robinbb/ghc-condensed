@@ -1,0 +1,5 @@
+resolver: lts-22.44
+packages:
+- .
+- simple-example
+- multiple-components-example
