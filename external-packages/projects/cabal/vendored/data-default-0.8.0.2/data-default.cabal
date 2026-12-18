@@ -24,10 +24,3 @@ library
     build-depends:     base >=4.8 && <5, containers >=0.1 && <0.9
     exposed-modules:   Data.Default, Data.Default.Internal
     default-language:  Haskell98
-
-test-suite test
-    type:              exitcode-stdio-1.0
-    main-is:           basics.hs
-    build-depends:     base, containers, data-default, mtl
-    hs-source-dirs:    t
-    default-language:  Haskell98

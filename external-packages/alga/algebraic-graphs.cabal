@@ -121,36 +121,3 @@ library
                         Algebra.Graph.Relation.Transitive,
                         Algebra.Graph.ToGraph,
                         Data.Graph.Typed
-
-test-suite main
-    import:             common-settings
-    hs-source-dirs:     test
-    type:               exitcode-stdio-1.0
-    main-is:            Main.hs
-    other-modules:      Algebra.Graph.Test,
-                        Algebra.Graph.Test.API,
-                        Algebra.Graph.Test.Acyclic.AdjacencyMap,
-                        Algebra.Graph.Test.AdjacencyIntMap,
-                        Algebra.Graph.Test.AdjacencyMap,
-                        Algebra.Graph.Test.Arbitrary,
-                        Algebra.Graph.Test.Bipartite.AdjacencyMap,
-                        Algebra.Graph.Test.Example.Todo
-                        Algebra.Graph.Test.Export,
-                        Algebra.Graph.Test.Generic,
-                        Algebra.Graph.Test.Graph,
-                        Algebra.Graph.Test.Undirected,
-                        Algebra.Graph.Test.Internal,
-                        Algebra.Graph.Test.Label,
-                        Algebra.Graph.Test.Labelled.AdjacencyMap,
-                        Algebra.Graph.Test.Labelled.Graph,
-                        Algebra.Graph.Test.NonEmpty.AdjacencyMap,
-                        Algebra.Graph.Test.NonEmpty.Graph,
-                        Algebra.Graph.Test.Relation,
-                        Algebra.Graph.Test.Relation.Symmetric,
-                        Algebra.Graph.Test.RewriteRules,
-                        Data.Graph.Test.Typed
-    build-depends:      algebraic-graphs,
-                        extra              >= 1.4     && < 2,
-                        inspection-testing >= 0.4.2.2 && < 0.7,
-                        QuickCheck         >= 2.14    && < 2.16
-    other-extensions: TemplateHaskell

@@ -6,7 +6,6 @@
 # sources are the absorption commit; the fork's edits are the next.
 git DAV 920cc2b7dda5a28e796b5c087b6ba8d0ee1dbfd5 DAV/1.3.4
 git Diff 0e94a65616f6429495863d743181cfe01a192aad 2.0.1
-git HTTP c5196c805fdde99c0c3d48d12575b5c1a4825b92 4000.5.0
 git HUnit f28ba094f18504579fa29efe247af3a31108cd3c 1.6.2.0
 git OneTuple 4fe671d2977a8bdb4fbf0369cd0bd264a93fb8c2 v0.4.3
 git Shelly.hs 7c73e6ee707bffb640d86c26ed6555c5bd64b7a3 v1.12.1.1
@@ -18,7 +17,6 @@ git aeson-pretty 99f454ba022a94c88f1bd397e1761e1e6af47746 v0.8.11
 git alex 4ab49324fe591f05bdedbf62bfef2dc7295ade8f v3.5.4.2
 git alga d4e43fb42db05413459fb2df493361d5a666588a v0.8
 git ansi-terminal e12e15f95d81e60cec016513a7be1fe408e4316e v1.1.5
-git ansi-wl-pprint 86d107018515293068810c57f140e69fd5de1b16 v1.1.1
 git appar 65f7639510ef24f54d24d10151d3f29126b7eb19 v0.1.8
 git asciidoc-hs b25f3f5242a4bff5b0b9d8a1ec2462893ac96b93 0.1.1.1
 git assoc f1eb64e34caa328344934d9cd3320a4afd8449b7 v1.1.1
@@ -46,7 +44,6 @@ git cassava 3c3e2d0ab04399c8f68f8498b018e0078091aa59 v0.5.4.1
 git cassava-megaparsec 0311a30fd73b13871f604357d9348fbb23c5b152 2.1.1
 git cborg af8d40a7203a333741b1bda33da4067762003e03 cborg-0.2.10.0
 git character-ps edaa756059d0ec390c7c44c741cd94b9e4f5903b v0.1
-git charset 3689287889c2bf30062e7674770aefad318747c2 v0.3.12
 git citeproc ccc46ddaa84bb7e0b79f5689935df9dbdac4f3c9 0.14.2
 git clock dd4fcc6a4aaa4fa9916747eb7449b0bfc58f8490 0.8.4
 git code-page a5aee0987cf273fb54794b6a356d061342f5eb75 0.2.1
@@ -56,7 +53,6 @@ git conduit 8211635608dbebd987f8472f0f32eab93cb387c8 resourcet-1.3.0
 git constraints 93bfdf7f8f29b378cbcde22dcd403871219ca27c v0.14.4
 git contravariant f5cc667461e4976f462b7e2f3777ef6ff7a74f8e v1.5.6
 git control-monad-free 0f270e09670f3f1f3c2e2882d5b9db55ea0a6c8a 0.6.2
-git convertible 73d086fd6934609b85b14d45ec906b3e673ee86f convertible-1.1.1.1
 git criterion 0869f1ec60ef52cce79e8d6ff162ee6072e8b13b criterion-measurement-0.2.5.0
 git crypto-token 7839d43c885bbf3b76860070250431ae8a9d77b1 v0.2.1
 git cryptohash-md5 16a1cb0c5fc2cd8abf205acd21abb2162edd622c v0.11.101.0
@@ -67,17 +63,13 @@ git crypton-connection 1f791044f5bd6c332f348eabaae89af56a10a857 v0.4.6
 git crypton-pem b025588fda5cd64b0cd74989f646ee3bab34395e v0.3.0
 git crypton-socks 32626334271bf3b42ac2bc3c97aad8ece74628fa v0.6.2
 git cryptonite 7dfaf914e6d25181e2aef42e742e6e4efacd700a cryptonite-v0.30
-git cryptostore 6d18ad3451ecd480089eb489c83bc3894cc249a2 cryptostore-0.6.0.0
 git data-default 001b203d5e84cd7748d7a8a306e2dba0701d29b2 v0.8.0.2
 git data-fix c3f59d90f670f1a39d69116ab0147b0dce967c9d v0.3.4
-git data-lens-light 00f0f94350cc783bfc38858d07f9aa47f16a5db4 v0.1.2.4
 git dec 90335ce9bed68ca708eab44258459664d2787995 v0.0.6
-git directory-tree bfd31a37ba4af34ed25b2e55865db8c30b175510 0.12.1
 git disk-free-space 2146e2d53ea08c207a7842dc31eaa5d325caa555 v0.1.0.1
 git distributive a3a83d2572946cdcbca9f4fd07ecbf8398656b0a v0.6.3
 git djoths 9be19f9eca84209936f29d1b9b4715be04aabc7f 0.1.4.3
 git doclayout 6a7890acba8605c925db1d5edba90422a356ef0a 0.6
-git docopt.hs 47516acafeae3e1fdc447716e6ea05c2b918ff3a v0.7.0.8
 git doctemplates a6b217b01a3c6de0767105868cfdb9e79014811c 0.11.1
 git edit-distance 66f7c95329ca4d03a08a37d962ef33bdf2af379c v0.2.2.1
 git either 2688bd67dbd372f9a37a86a15866682da93f1dc3 v5.0.3
@@ -94,10 +86,8 @@ git free bb6bc476bf94b0094875b8a3f3275ad6e80fc82e v5.2
 git generic-data 2e2a33359344ecffece134995968b8b3bc076fcd 1.1.0.2
 git generic-deriving 1e1993a47d12b326d72ec313a8d3f91d53d6f279 1.14.7
 git generic-lens 93e921156783173762d91c1e398c089eecf7849f 2.3.0.0
-git generic-random 6aa25d2afe5c85891c52c941b95f9c38f40b2099 1.5.0.1
 git generically ef13dc7f527fd97c27a3881096747fa325601550 v0.1.1
 git generics-sop cf02a9cd23117b0620ed6ff1eb274ce5b7ce93e4 generics-sop-0.5.1.4
-git ghc-paths f9054786cdadcdf23f7b50d0bb02e0ca278793f4 0.1.0.12
 git gitrev 450a7abf444260e95791649489705e54650c0232 1.3.1
 git glob bda7f00e8915fc48b854dffafb50c5281f350ae3 0.10.2
 git gridtables 98f6773c0b14d8ccc355d51965694b7051700f74 v0.1.1.1
@@ -110,11 +100,9 @@ git haskell-dbus efac27b148d0c04f650f664deafaa7014a38db97 v1.4.3
 git haskell-filesystem f9f32955ce620b73373032df249083a9f4fe9234 system-fileio/0.3.16.5,system-filepath/0.4.14.1
 git haskell-hedgehog 947e0806579778fb2e28d62afb30d6e61214244c 1.7
 git haskell-lexer 3fa63b7e9f90a396ddb9c9e4818c748546b6b692 1.2.1
-git haskell-src 6810f86ebe8f50e6994ee6586f5048f3c639fc67 v1.0.4.2
 git haskell-src-exts bf2917aa8b3352d614fe2417ad497286605bc17e 1.24.0
 git haskell-src-meta 87d71ea737ac9f69ea7c34e661e5636427d65994 0.8.16
 git heaps a336e92079b20115661d9084ca5def57bfcda27f v0.4.1
-git heist 5ef9fcfcad8b94ec5220e8fc9a0d061ea75f333e 1.1.1.2
 git hinotify 87d6fd65e4d652579ac95c470d67d8907c6b5475 0.4.2
 git hledger 33fa849e7ae841968bd21c427094c4fb4a4ec38d 1.52.4,hledger-1.52.4,hledger-lib-1.52.4,hledger-ui-1.52.4,hledger-web-1.52.4
 git hledger-flow 8e0f68de29815d8c0768f411f798d181932dce52 v0.18.0
@@ -126,7 +114,6 @@ git hs-byteable f9c44c5fc22ecbbfbb0c3556def29d3d69200fb8 v0.1.1
 git hs-certificate ed8af1e0faeb1332f15a02f02c7f4acfee76bc0e x509-v1.7.7
 git hs-crypto-pubkey-types d44c4bdec59f53edaea74d3345d336cceafa8363 crypto-pubkey-types-v0.4.3
 git hs-memory eb30e3fc724a6247c4138e87729fb343fcfbb32e memory-v0.18.0
-git hs-pem a9b37d4808e5ef1ea60821ac072ba1ddeacaae4d pem-v0.2.4
 git hs-tls 19098df10ca11986a127780261b235bfd4c4d793 tls-2.5.1
 git hsc2hs cff121fe3afd90990bbff025e06ff2437076fd09 v0.68.10
 git hslogger 6297d52de25774cee740d54bc1d98d9bce6ca334 v1.3.2.0
@@ -147,11 +134,9 @@ git invariant-functors de1c8c968478d61454609844526d597e5990d68b 0.6.5
 git iproute e7dfdc34122ea1427414659dc2b762346a6a1e79 v1.8.0
 git ipynb 87276c7380207bcd8ac9a13c62bfd873f93905c1 0.2
 git isocline d55a58139badbe83d61c5d89954fa5bddcabe6d7 v1.1.0
-git ixset-typed 6c624eaf556796f8db569c751a52aa62156d5f3b ixset-typed-0.6
 git js-dgtable 155414f7eef34d430eec4fee192137af2217af20 v0.5.2
 git js-flot 046c7a1da3f589ab7d235b93f82071c66bdcdb1e v0.8.3
 git js-jquery 5f1023775b40bec763ed83932f5b2ce39f91e31c v3.7.1
-git json f3160244106c6c031e6e4e01d079a047f56ea1cb json-0.11
 git kan-extensions f455d0d6bec741be8243b4ce73cbe830b1eb4704 v5.2.8
 git lens b0a77f7c92acc3038b592a67242ca716d3636c6a v5.3.6
 git lifted-async c9de416af7166e63b9626379aeeedbeeb4f9ba81 v0.11.0
@@ -160,7 +145,6 @@ git linear 1b24c4d449e0253985671086b405468200c700a2 v1.23.3
 git list-tries c1a0a5b8979a0e188e1759eb4ab4d2647ca3e265 0.6.7.1
 git logict 22227efc382a852d1bcedfc86c46412b640a6b84 0.8.2.0
 git lrucache 14992f1361cffb25652f4420f94438931f064890 1.2.0.1
-git map-syntax acebcf0a83ee639e1a0c49850b9c85821d53f621 0.3
 git math-functions 0e3634caf3447713f2e8206ddfbd8fb97018f4cc 0.3.4.4
 git megaparsec 7a40f5d1b13ab4ff4736676566f6adf458aae8a4 9.8.3
 git microlens 7d509d465c54dba45b182f9c60452b3b3aa71d1a microlens-0.5.0.0,microlens-contra-0.1.0.4,microlens-ghc-0.4.15.2,microlens-mtl-0.2.2.1,microlens-platform-0.4.4.2,microlens-pro-0.2.0.5,microlens-th-0.4.3.18
@@ -168,7 +152,6 @@ git microstache 8ae8257a655140976755e58dc2fc3c5792f8bcd0 v1.0.3.1
 git mime-mail c7bdfc22b2abd8054ca0bb1350032fea773278ad mime-mail-0.5.2
 git missingh c9b8db87432eb35c580f06c6e6645a7070ba0946 v1.6.0.3
 git modern-uri f366bf7701b361949849f1401ab5c02048b8bcaa 0.3.6.1
-git monad-peel 1435ac19bb8a02bea309d012d3c906a2f5b9e093 0.3
 git mtl-compat 60c10ad7b99b4660dcf35d948b1577f6c6eef2b8 0.2.2
 git multipart 934d90bcbae434b839de1fbe8c746e3aae2510de 0.2.1
 git mwc-random 68676ac6d94a0958974ceb6b88fe87dedd11e02b 0.15.3.0
@@ -176,12 +159,10 @@ git network-bsd 2167eca412fa488f7b2622fcd61af1238153dae7 v2.8.1.0
 git network-info 82118349466e52ae12df26378d065443b9ff8ead 0.2.1
 git network-run 1f5b2a4aa181b5bc5a2fd30fd4b2b518a9608178 v0.8.0
 git network-uri 4a95974352f70e849e7e618c2562b03da6feb4b3 v2.6.4.2
-git operational 7f78867a79657803d72bc2395cb741a5d5a4f938 v0.2.4.2
 git optics d3f507217bb828ec97d3ead69b0b4319941c0ec5 optics-core-0.4.2
 git pandoc 30b135468435dc4fbccfc2694508fa8e3e9ddc33 3.13,pandoc-cli-3.13,pandoc-lua-engine-0.5.4.2,pandoc-server-0.1.4.2
 git pandoc-lua-marshal 23e1d7b706133d6435d6f29b39cd72e4598a2884 0.3.2.1
 git pandoc-types b2cbcefc4547296f47b8120740997a9c021d756f 1.23.1.2
-git parseargs be1acab1da4f358d4b96f4b6e0aa8691f0c399ce v0.2.0.9
 git parser-combinators 29b758a0ecf59e1286ca837a52607124325688d5 1.3.1
 git path-io 6b11c01f20fc2a596c85887ac8fd4efc73086586 1.8.2
 git path-pieces 992e532976e8493dcdff77a7c7bda1b646414e49 path-pieces/0.2.1
@@ -202,7 +183,6 @@ git regex-base 69cc278ef93fb4467f70c6de202abfe2f03a0e0f v0.94.0.3
 git regex-compat 0fbcf6f2bffd7990d0c3b69935f1ee15fd7110af v0.95.2.2
 git regex-posix f8c31453b1d25a808527480210022065a4caf36d v0.96.0.2
 git regex-tdfa 58330dcf9c9807d7e363da27f6ff0896c5ad1693 v1.3.2.7
-git replace-megaparsec 489e7b6d070b5a3f55b3bafd9d0b7f9401f883b0 v1.5.0.1
 git req 947fa382e206b16d7a964f736c99ac65f5a9f27d 3.13.4
 git retry 524f206096c088a82674798b27b133c8c63e3182 0.9.3.1
 git safe 748a635ed38582385a91c86a8847701f5ced63fd v0.3.21
@@ -210,9 +190,7 @@ git safe-exceptions ecd362734e87eed88f03737f1bdc25ba88cb546b safe-exceptions-0.1
 git safecopy c510aca38ebdffe07b5bd10f9a638a471b2e190e v0.10.4.3
 git scientific dde2e4db204f6419dc3b93d56c0d8e3816172557 v0.3.10.0
 git semigroupoids 79429864138f4fa030846a6f97328b1b6da8aa1b v6.0.2
-git semigroups f326766eda226146bc570e830b0c2398ed43dcfc v0.20.1
 git servant e07e92abd62641fc0f199a33e5131de273140cb0 servant-0.20.3.0,servant-client-0.20.3.0,servant-client-core-0.20.3.0,servant-server-0.20.3.0
-git setenv 7136f5c070ce3d6e3617487b4c5fe8d76725610b 0.1.1.3
 git shake 02594b855981856ebc97d4b3813976a6f9b760d3 v0.19.9
 git shellcheck aac0823e6b58f8a499e856e93738082691cbf212 v0.11.0
 git show-combinators fb10b0712316e0376eef4305cf081c0fd03990bf 0.2.0.0
@@ -220,12 +198,10 @@ git silently 63fc943348cadf8a2f0a3cd10b0ee34103641810 v1.2.5.4
 git simple-sendfile f9cbffeda863008098d227ca7e17382f6165a209 v0.2.33
 git skylighting 46edbe59f348e1908f903722fa8933915d9177b1 0.15.0.1
 git some 4b9cc200a35a6ddb2b2227b99c5670a0a82aaa58 v1.1
-git sourcemap c694435ecb12c5cdaa84605bd644d733813502ff v0.1.7
 git splitmix 419c763825d6e0dceb266ef64e9cbcb7e07a481f v0.1.3.2
 git statistics 9045465fd16c13a7573270fd5ddf7c496df4e7a1 0.16.5.0
 git stm-chans 2a280230ef6c9e1c3c41f21418084fcb1b921233 v3.0.0.11
 git streaming-commons ca45d29704d1da3e4246ab5b8b377477a8319632 v0.2.3.1
-git string-interpolate 4bdaf32a795c95624e964cc8f82709949d4c6f17 v1.0.0.0
 git syb 29b3b6062f58a30f5d65848d0ee4e89d64d71b43 syb-0.7.4
 git tabular 5ebee5e54c72220618e584607e6f5db7a70b9529 0.2.2.8
 git tagsoup 909becd3d1d15b1c83134195b22c7b91dfeccf28 v0.14.8
@@ -253,7 +229,6 @@ git toml-parser 7f66445c303bc3c136391a6f6a5a3f72f97ed8c4 toml-parser-2.0.2.0
 git toml-reader 28654caa5a6cfd6c77739838dad9dd0bc0354b3f v0.3.0.0
 git transformers-base f2746cc4f8a2964b7884a70ac1534cd5433e1fe9 v0.4.6.1
 git transformers-compat 6fe07cbb7bf347f4775b13e4350789d607a0cb9b v0.8
-git traverse-with-class 1c804ccc5b3007dff08281dbf95b3abe0ae158f4 v1.0.1.1
 git typst-hs 6622147bd377483cb7ad96d7bdbe07f52485cd0f 0.12.1
 git typst-symbols f5f817f2ee6884b38912e654a7ae22e015cee8f5 0.3
 git unbounded-delays a8a3890b066a22e77e083f6df0e2bdf4a4fbb0c1 0.1.1.1
@@ -271,7 +246,6 @@ git vector d9d0d46623fdecce7652f59caa4a28849292a0e7 vector-0.13.2.0
 git vector-algorithms 57e00a866815d0b8317f4cac6f2936408cf569ff v0.9.1.0
 git vector-binary-instances 78bae30fc62810221c62dd5a298a5fcbbbaf454b 0.2.5.2
 git vector-th-unbox 1e6722b93310d709b0fe63f4ba0ab8ba0d95ae03 v0.2.2
-git void b6da47be25adb2e0c0e1199c11c3295e3ffc8cc8 v0.7.4
 git vty b9fb6af24e3dba266cb0f72584f84aa602e4de1e 6.7
 git vty-unix ae462773bd0bf59c7349800a58b4c80c2a326381 0.5.0.0
 git wai 14de3d6757d33a83ba7adff3bef43132a401ad61 warp-tls/3.4.18
@@ -286,7 +260,6 @@ git xml c9f95e31b0a512ee1a34aa6ca823c2fc7352e8a5 xml-conduit/1.10.1.0
 git xmlhtml 0ef1cee33218e421b0872ee754549415c3c66200 0.2.5.4
 git yaml f97976898272104103b304c35e6216a601dc6296 yaml-0.11.11.2
 git yamlet bce5aa2394519826baa22aaba81c9329f9ba2588 yamlet-1.0.0.1,yamlet-aeson-1.0.0.1
-git zinza 8412ada8d657460b300e9afed93558c4367cd748 v0.2.1
 git zip-archive 82c896d93d17e55b296c336718451378405252a6 0.5
 git zlib ec52fd38c7b4ff64834d218411e9d7cce61427a9 0.7.1.1
 sdist projects/cabal/vendored/Diff-0.5 Diff-0.5 revision 1
@@ -489,7 +462,6 @@ sdist projects/libtests/vendored/syb-0.7.4 syb-0.7.4 revision 0
 sdist projects/libtests/vendored/tagged-0.8.11 tagged-0.8.11 revision 0
 sdist projects/libtests/vendored/tasty-1.5.5 tasty-1.5.5 revision 0
 sdist projects/libtests/vendored/tasty-bench-0.5.1 tasty-bench-0.5.1 revision 0
-sdist projects/libtests/vendored/tasty-expected-failure-0.12.3 tasty-expected-failure-0.12.3 revision 0
 sdist projects/libtests/vendored/tasty-golden-2.3.6 tasty-golden-2.3.6 revision 0
 sdist projects/libtests/vendored/tasty-hunit-0.10.2 tasty-hunit-0.10.2 revision 0
 sdist projects/libtests/vendored/tasty-quickcheck-0.11.1 tasty-quickcheck-0.11.1 revision 7
@@ -507,7 +479,6 @@ sdist projects/libtests/vendored/time-compat-1.9.6.1 time-compat-1.9.6.1 revisio
 sdist projects/libtests/vendored/transformers-compat-0.7.2 transformers-compat-0.7.2 revision 0
 sdist projects/libtests/vendored/tree-diff-0.4.1 tree-diff-0.4.1 revision 1
 sdist projects/libtests/vendored/typed-process-0.2.13.0 typed-process-0.2.13.0 revision 0
-sdist projects/libtests/vendored/unbounded-delays-0.1.1.1 unbounded-delays-0.1.1.1 revision 0
 sdist projects/libtests/vendored/unliftio-core-0.2.1.0 unliftio-core-0.2.1.0 revision 4
 sdist projects/libtests/vendored/unordered-containers-0.2.21 unordered-containers-0.2.21 revision 2
 sdist projects/libtests/vendored/utf8-string-1.0.2 utf8-string-1.0.2 revision 0
@@ -626,8 +597,6 @@ sdist projects/purescript/vendored/stringsearch-0.3.6.6 stringsearch-0.3.6.6 rev
 sdist projects/purescript/vendored/syb-0.7.4 syb-0.7.4 revision 0
 sdist projects/purescript/vendored/tagged-0.8.11 tagged-0.8.11 revision 0
 sdist projects/purescript/vendored/tagsoup-0.14.8 tagsoup-0.14.8 revision 0
-sdist projects/purescript/vendored/tasty-1.5.5 tasty-1.5.5 revision 0
-sdist projects/purescript/vendored/terminal-size-0.3.4 terminal-size-0.3.4 revision 1
 sdist projects/purescript/vendored/text-iso8601-0.1.1.2 text-iso8601-0.1.1.2 revision 0
 sdist projects/purescript/vendored/text-short-0.1.6.1 text-short-0.1.6.1 revision 0
 sdist projects/purescript/vendored/th-abstraction-0.7.2.0 th-abstraction-0.7.2.0 revision 0
@@ -647,15 +616,11 @@ sdist projects/purescript/vendored/uuid-types-1.0.6.1 uuid-types-1.0.6.1 revisio
 sdist projects/purescript/vendored/vector-0.13.2.0 vector-0.13.2.0 revision 5
 sdist projects/purescript/vendored/vector-algorithms-0.9.1.0 vector-algorithms-0.9.1.0 revision 1
 sdist projects/purescript/vendored/vector-stream-0.1.0.1 vector-stream-0.1.0.1 revision 4
-sdist projects/purescript/vendored/void-0.7.4 void-0.7.4 revision 1
 sdist projects/purescript/vendored/witherable-0.5 witherable-0.5 revision 2
 sdist projects/purescript/vendored/xss-sanitize-0.3.7.2 xss-sanitize-0.3.7.2 revision 1
 sdist projects/purescript/vendored/zlib-0.7.1.1 zlib-0.7.1.1 revision 1
-sdist vendored/Chart Chart-1.9.5 revision 3
 sdist vendored/ChasingBottoms ChasingBottoms-1.3.1.17 revision 1
-sdist vendored/Crypto Crypto-4.2.5.2 revision 0
 sdist vendored/Decimal Decimal-0.5.2 revision 0
-sdist vendored/HStringTemplate HStringTemplate-0.8.8 revision 10
 sdist vendored/HsOpenSSL HsOpenSSL-0.11.7.11 revision 0
 sdist vendored/IfElse IfElse-0.85 revision 0
 sdist vendored/JuicyPixels JuicyPixels-3.3.9 revision 1
@@ -675,7 +640,6 @@ sdist vendored/base64-bytestring base64-bytestring-1.2.1.0 revision 1
 sdist vendored/bimap bimap-0.5.0 revision 0
 sdist vendored/blake3 blake3-0.3.1 revision 0
 sdist vendored/bloomfilter bloomfilter-2.0.1.3 revision 0
-sdist vendored/boomerang boomerang-1.4.9.4 revision 0
 sdist vendored/byteorder byteorder-1.0.4 revision 0
 sdist vendored/case-insensitive case-insensitive-1.2.2.0 revision 0
 sdist vendored/cereal cereal-0.5.8.3 revision 0
@@ -699,7 +663,6 @@ sdist vendored/data-clist data-clist-0.2 revision 1
 sdist vendored/data-default-class data-default-class-0.2.0.0 revision 0
 sdist vendored/dense-linear-algebra dense-linear-algebra-0.1.0.0 revision 0
 sdist vendored/digest digest-0.0.2.1 revision 0
-sdist vendored/directory-ospath-streaming directory-ospath-streaming-0.3 revision 1
 sdist vendored/dlist dlist-1.0 revision 2
 sdist vendored/easy-file easy-file-0.2.6 revision 0
 sdist vendored/encoding encoding-0.10.3 revision 0
@@ -714,12 +677,10 @@ sdist vendored/filepath-bytestring filepath-bytestring-1.5.2.0.5 revision 0
 sdist vendored/foldl foldl-1.4.18 revision 2
 sdist vendored/fsnotify fsnotify-0.4.4.0 revision 0
 sdist vendored/generic-lens generic-lens-2.3.0.0 revision 0
-sdist vendored/ghc-hs-meta ghc-hs-meta-0.1.5.0 revision 0
 sdist vendored/git-annex git-annex-10.20261026 revision 0
 sdist vendored/git-lfs git-lfs-1.2.5 revision 0
 sdist vendored/githash githash-0.1.7.0 revision 0
 sdist vendored/haddock-library haddock-library-1.11.0 revision 6
-sdist vendored/happstack happstack-7.0.2 revision 0
 sdist vendored/happstack-fastcgi happstack-fastcgi-0.1.5 revision 0
 sdist vendored/happstack-hamlet happstack-hamlet-7.0.4 revision 0
 sdist vendored/happstack-jmacro happstack-jmacro-7.0.12.6 revision 0
@@ -728,37 +689,28 @@ sdist vendored/happstack-server happstack-server-7.9.5 revision 0
 sdist vendored/happstack-server-tls happstack-server-tls-7.2.1.7 revision 0
 sdist vendored/happy happy-2.2 revision 0
 sdist vendored/happy-lib happy-lib-2.2 revision 0
-sdist vendored/harp harp-0.4.3.6 revision 0
 sdist vendored/hashable hashable-1.5.1.0 revision 0
 sdist vendored/hashtables hashtables-1.4.2 revision 0
 sdist vendored/hjsmin hjsmin-0.2.1 revision 0
 sdist vendored/hledger-ui hledger-ui-1.52.4 revision 1
-sdist vendored/hostname hostname-1.0 revision 0
 sdist vendored/hourglass hourglass-0.2.12 revision 1
 sdist vendored/hpke hpke-0.4.0 revision 0
-sdist vendored/hscolour hscolour-1.25 revision 0
 sdist vendored/hslua-module-zip hslua-module-zip-1.2.1 revision 1
-sdist vendored/hsx2hs hsx2hs-0.14.1.11 revision 0
 sdist vendored/html html-1.0.1.2 revision 0
 sdist vendored/html-conduit html-conduit-1.3.2.2 revision 0
 sdist vendored/http-client http-client-0.7.19 revision 0
 sdist vendored/http-client-restricted http-client-restricted-0.1.1 revision 0
 sdist vendored/http-client-tls http-client-tls-0.4.0 revision 0
 sdist vendored/http-conduit http-conduit-2.3.9.1 revision 1
-sdist vendored/iconv iconv-0.4.1.3 revision 1
-sdist vendored/insert-ordered-containers insert-ordered-containers-0.3.0.1 revision 2
-sdist vendored/interpolatedstring-perl6 interpolatedstring-perl6-1.0.2 revision 0
 sdist vendored/jira-wiki-markup jira-wiki-markup-1.5.1 revision 1
 sdist vendored/jmacro jmacro-0.6.18 revision 0
 sdist vendored/js-chart js-chart-2.9.4.1 revision 0
-sdist vendored/jwt jwt-0.12.0 revision 0
 sdist vendored/language-javascript language-javascript-0.7.1.0 revision 0
 sdist vendored/libyaml libyaml-0.1.4 revision 0
 sdist vendored/libyaml-clib libyaml-clib-0.2.5 revision 0
 sdist vendored/lift-type lift-type-0.1.2.0 revision 0
 sdist vendored/lucid lucid-2.11.20260427 revision 0
 sdist vendored/magic magic-1.1 revision 0
-sdist vendored/managed managed-1.0.11 revision 0
 sdist vendored/mime-types mime-types-0.1.2.2 revision 0
 sdist vendored/mmorph mmorph-1.2.2 revision 2
 sdist vendored/monad-control monad-control-1.0.3.1 revision 0
@@ -772,7 +724,6 @@ sdist vendored/network-control network-control-0.1.7 revision 0
 sdist vendored/nothunks nothunks-0.3.2 revision 0
 sdist vendored/old-locale old-locale-1.0.0.7 revision 2
 sdist vendored/old-time old-time-1.1.1.0 revision 0
-sdist vendored/optional-args optional-args-1.0.2 revision 2
 sdist vendored/optparse-applicative optparse-applicative-0.19.0.0 revision 1
 sdist vendored/ordered-containers ordered-containers-0.2.5 revision 0
 sdist vendored/pandoc pandoc-3.13 revision 0
@@ -782,21 +733,16 @@ sdist vendored/persistent persistent-2.18.1.0 revision 0
 sdist vendored/persistent-sqlite persistent-sqlite-2.13.3.1 revision 0
 sdist vendored/pretty-show pretty-show-1.10 revision 0
 sdist vendored/primitive primitive-0.9.1.0 revision 1
-sdist vendored/pureMD5 pureMD5-2.1.4 revision 0
 sdist vendored/quickcheck-classes-base quickcheck-classes-base-0.6.2.0 revision 1
 sdist vendored/quote-quot quote-quot-0.2.2.0 revision 0
 sdist vendored/ram ram-0.22.1 revision 0
 sdist vendored/random random-1.3.1 revision 0
 sdist vendored/recv recv-0.1.3 revision 0
-sdist vendored/reform reform-0.2.7.6 revision 0
-sdist vendored/reform-happstack reform-happstack-0.2.5.8 revision 0
 sdist vendored/sandi sandi-0.5 revision 1
 sdist vendored/sdl2 sdl2-2.5.6.1 revision 0
 sdist vendored/sendfile sendfile-0.7.11.6 revision 0
 sdist vendored/serialise serialise-0.2.6.1 revision 5
-sdist vendored/servant-swagger servant-swagger-1.2.3 revision 3
 sdist vendored/shakespeare shakespeare-2.2.0 revision 0
-sdist vendored/simple-reflect simple-reflect-0.3.3 revision 0
 sdist vendored/singleton-bool singleton-bool-0.1.8 revision 2
 sdist vendored/skein skein-1.0.9.4 revision 0
 sdist vendored/skylighting skylighting-0.15.0.1 revision 0
@@ -804,20 +750,14 @@ sdist vendored/smallcheck smallcheck-1.2.2 revision 0
 sdist vendored/socks socks-0.6.1 revision 0
 sdist vendored/split split-0.2.5.1 revision 0
 sdist vendored/strict strict-0.5.1 revision 1
-sdist vendored/string-qq string-qq-0.0.6 revision 0
 sdist vendored/stringsearch stringsearch-0.3.6.6 revision 2
-sdist vendored/swagger2 swagger2-2.9.1 revision 0
-sdist vendored/syb-with-class syb-with-class-0.6.1.14 revision 0
 sdist vendored/tagged tagged-0.9 revision 0
-sdist vendored/tar tar-0.7.2.0 revision 0
 sdist vendored/tasty tasty-1.5.5 revision 0
-sdist vendored/tasty-bench tasty-bench-0.5.1 revision 0
 sdist vendored/tasty-hunit tasty-hunit-0.10.2 revision 0
 sdist vendored/tasty-hunit-compat tasty-hunit-compat-0.2.0.1 revision 0
 sdist vendored/tasty-quickcheck tasty-quickcheck-0.11.1 revision 7
 sdist vendored/tasty-rerun tasty-rerun-1.1.20 revision 4
 sdist vendored/tasty-smallcheck tasty-smallcheck-0.8.2 revision 1
-sdist vendored/test-framework test-framework-0.8.2.3 revision 1
 sdist vendored/text-ansi text-ansi-0.3.0.1 revision 3
 sdist vendored/text-builder-linear text-builder-linear-0.1.4 revision 0
 sdist vendored/text-conversions text-conversions-0.3.1.1 revision 0
@@ -827,21 +767,13 @@ sdist vendored/time-manager time-manager-0.5.2 revision 0
 sdist vendored/timeit timeit-2.0 revision 2
 sdist vendored/tls-session-manager tls-session-manager-0.1.2 revision 0
 sdist vendored/torrent torrent-10000.1.3 revision 0
-sdist vendored/turtle turtle-1.6.2 revision 3
 sdist vendored/typed-process typed-process-0.2.13.0 revision 0
 sdist vendored/uglymemo uglymemo-0.1.0.1 revision 0
-sdist vendored/universe-base universe-base-1.1.4 revision 3
 sdist vendored/unliftio unliftio-0.2.25.1 revision 0
 sdist vendored/unliftio-core unliftio-core-0.2.1.0 revision 4
-sdist vendored/userid userid-0.1.3.8 revision 0
-sdist vendored/utility-ht utility-ht-0.0.17.2 revision 0
 sdist vendored/vty-crossplatform vty-crossplatform-0.5.0.0 revision 0
 sdist vendored/wai-logger wai-logger-2.5.1 revision 0
 sdist vendored/web-routes web-routes-0.27.16 revision 0
-sdist vendored/web-routes-boomerang web-routes-boomerang-0.28.4.5 revision 0
-sdist vendored/web-routes-happstack web-routes-happstack-0.23.12.4 revision 0
-sdist vendored/web-routes-th web-routes-th-0.22.8.3 revision 0
-sdist vendored/weigh weigh-0.0.18 revision 0
 sdist vendored/witherable witherable-0.5 revision 2
 sdist vendored/wizards wizards-1.0.3 revision 3
 sdist vendored/wl-pprint-annotated wl-pprint-annotated-0.1.0.2 revision 0

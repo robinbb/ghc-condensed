@@ -43,17 +43,3 @@ library
 
     if !os(windows)
         build-depends: unix
-
-test-suite test-x509-store
-    type:             exitcode-stdio-1.0
-    main-is:          Tests.hs
-    hs-source-dirs:   Tests
-    default-language: Haskell2010
-    ghc-options:      -Wall
-    build-depends:
-        base >=3 && <5,
-        bytestring,
-        tasty,
-        tasty-hunit,
-        crypton-x509,
-        crypton-x509-store

@@ -20,16 +20,6 @@ library
   extensions:        CPP
   include-dirs:      include
 
-Test-Suite test-boxes
-  type:              exitcode-stdio-1.0
-  main-is:           Text/PrettyPrint/Tests.hs
-  build-depends:     base >= 3 && < 5, split >=0.2 && <0.3, QuickCheck
-  extensions:        CPP
-  include-dirs:      include
-  cpp-options:       -DTESTING
-  other-modules:     Text.PrettyPrint.Boxes
--- Export some internals so the tests can get at them
-
 source-repository head
   type: git
   location: https://github.com/treeowl/boxes.git

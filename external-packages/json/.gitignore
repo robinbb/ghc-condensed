@@ -1,5 +1,0 @@
-/dist
-/dist-newstyle
-.ghc.environment.*
-/tests/.ghc
-/tests/.hpc

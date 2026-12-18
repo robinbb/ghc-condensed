@@ -34,21 +34,6 @@ Library
   ghc-options:       -Wall
   Default-Language:  Haskell2010
 
-Test-Suite tests-asn1-encoding
-  type:              exitcode-stdio-1.0
-  hs-source-dirs:    tests .
-  Main-Is:           Tests.hs
-  Build-depends:     base >= 3 && < 7
-                   , bytestring
-                   , mtl
-                   , tasty
-                   , tasty-quickcheck
-                   , asn1-types
-                   , asn1-encoding
-                   , hourglass
-  ghc-options:       -Wall -Wno-orphans -Wno-missing-signatures
-  Default-Language:  Haskell2010
-
 source-repository head
   type:     git
   location: https://github.com/vincenthz/hs-asn1

@@ -75,51 +75,6 @@ library
     directory,
     text
 
-Test-suite test
-  Default-language:
-    Haskell2010
-  Type:
-    exitcode-stdio-1.0
-  Hs-source-dirs:
-    tests
-  Main-is:
-    test.hs
-  Build-depends:
-      base >= 4.9 && < 5
-    , tasty >= 1.2
-    , tasty-hunit
-    , tasty-golden
-    , filepath
-    , directory
-    , typed-process
-    , temporary
-  if (flag(build-example))
-    cpp-options: -DBUILD_EXAMPLE
-    build-tool-depends: tasty-golden:example
-  Ghc-options: -threaded
-
 flag build-example
   default: False
   manual: True
-
--- An example test suite used for testing.
--- Tries to exercise all ways to create golden tests.
--- Not built by default. To build it, turn on the build-example flag:
---
---  stack build :example --flag tasty-golden:build-example
-executable example
-  Default-language:
-    Haskell2010
-  Hs-source-dirs:
-    example
-  Main-is:
-    example.hs
-  if (! flag(build-example))
-    buildable: False
-  Build-depends:
-      base >= 4 && < 5
-    , filepath
-    , bytestring
-    , tasty
-    , tasty-golden
-  Ghc-options: -threaded

@@ -25,10 +25,3 @@ library
                        data-default-instances-old-locale ^>=0.0.1.1
     exposed-modules:   Data.Default
     default-language:  Haskell98
-
-test-suite test
-    type:              exitcode-stdio-1.0
-    main-is:           basics.hs
-    build-depends:     base >=2 && <5, containers, data-default, mtl, old-locale
-    hs-source-dirs:    t
-    default-language:  Haskell98

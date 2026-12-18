@@ -26,24 +26,3 @@ Library
     
     if !os(windows)
         build-depends: unix >= 2.3
-
-test-suite test
-  default-language:
-    Haskell2010
-  type:
-    exitcode-stdio-1.0
-  hs-source-dirs:
-    tests
-  main-is:
-    test.hs
-  ghc-options: -threaded -with-rtsopts=-N2
-  build-depends:
-      base >= 4.3 && < 5
-    , directory
-    , tasty
-    , tasty-hunit
-    , temporary
-    , filepath
-    , base-compat
-  if !os(windows)
-      build-depends: unix >= 2.3

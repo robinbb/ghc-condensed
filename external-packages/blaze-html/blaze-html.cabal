@@ -71,39 +71,6 @@ Library
     bytestring    >= 0.9  && < 0.13,
     text          >= 0.10 && < 2.2
 
-Test-suite blaze-html-tests
-  Type:             exitcode-stdio-1.0
-  Hs-source-dirs:   src tests
-  Main-is:          TestSuite.hs
-  Ghc-options:      -Wall
-  Default-language: Haskell98
-
-  Other-modules:
-    Text.Blaze.Html
-    Text.Blaze.Html.Renderer.String
-    Text.Blaze.Html.Renderer.Text
-    Text.Blaze.Html.Renderer.Utf8
-    Text.Blaze.Html.Tests
-    Text.Blaze.Html.Tests.Util
-    Text.Blaze.Html5
-    Text.Blaze.Html5.Attributes
-    Util.Sanitize
-    Util.Tests
-
-  Build-depends:
-    HUnit                      >= 1.2 && < 1.7,
-    QuickCheck                 >= 2.4 && < 2.15,
-    containers                 >= 0.3 && < 0.7,
-    test-framework             >= 0.4 && < 0.9,
-    test-framework-hunit       >= 0.3 && < 0.4,
-    test-framework-quickcheck2 >= 0.3 && < 0.4,
-    -- Copied from regular dependencies...
-    base          >= 4    && < 5,
-    blaze-builder >= 0.3  && < 0.5,
-    blaze-markup  >= 0.8  && < 0.9,
-    bytestring    >= 0.9  && < 0.13,
-    text          >= 0.10 && < 2.2
-
 Source-repository head
   Type:     git
   Location: http://github.com/jaspervdj/blaze-html.git

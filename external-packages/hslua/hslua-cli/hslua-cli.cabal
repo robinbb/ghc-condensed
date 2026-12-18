@@ -62,14 +62,3 @@ library
     build-depends:     unix              >= 2.7    && < 2.9
   if os(windows)
     cpp-options:         -D_WINDOWS
-
-executable hslua
-  import:              common-options
-  hs-source-dirs:      app
-  main-is:             hslua.hs
-  ghc-options:         -rtsopts -with-rtsopts=-A8m -threaded
-  if flag(executable)
-    buildable:           True
-    build-depends:       hslua-cli
-  else
-   buildable:            False

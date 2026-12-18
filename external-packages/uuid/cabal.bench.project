@@ -1,4 +1,0 @@
--- separate package for benchmarks
--- this way we can build criterion
-packages:   uuid-bench
-benchmarks: True

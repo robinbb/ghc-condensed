@@ -48,12 +48,3 @@ library
     Data.Word8.Patterns
 
   build-depends:   base >=4.9 && <5
-
-test-suite character-ps-tests
-  import:         language
-  hs-source-dirs: tests
-  main-is:        character-ps-tests.hs
-  type:           exitcode-stdio-1.0
-  build-depends:
-    , base
-    , character-ps

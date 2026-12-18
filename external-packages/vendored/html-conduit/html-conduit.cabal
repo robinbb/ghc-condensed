@@ -30,21 +30,6 @@ Library
                      , attoparsec
                      , conduit-extra
 
-test-suite test
-    default-language:    Haskell2010
-    type: exitcode-stdio-1.0
-    main-is: main.hs
-    hs-source-dirs: test
-    build-depends:          base
-                          , hspec >= 1.3
-                          , HUnit
-                          , xml-conduit
-                          , html-conduit
-                          , bytestring
-                          , containers
-                          , text
-                          , deepseq
-
 source-repository head
   type: git
   location: git://github.com/snoyberg/xml.conduit

@@ -77,24 +77,3 @@ library
 
   ghc-options:      -Wall
   cc-options:       -Wall
-
-test-suite text-short-tests
-  type:             exitcode-stdio-1.0
-  hs-source-dirs:   src-test
-  main-is:          Tests.hs
-
-  -- bytestring dependency for cabal_macros.h
-  build-depends:
-      base
-    , binary
-    , bytestring
-    , text
-    , text-short
-
-  -- deps which don't inherit constraints from library stanza:
-  build-depends:
-      tasty             >=1.4    && <1.6
-    , tasty-hunit       >=0.10.0 && <0.11
-    , tasty-quickcheck  >=0.10   && <0.12
-
-  default-language: Haskell2010

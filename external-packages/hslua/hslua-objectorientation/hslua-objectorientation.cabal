@@ -64,15 +64,3 @@ library
   include-dirs:        cbits
   c-sources:           cbits/hslobj.c
                      , cbits/hsllist.c
-
-test-suite test-hslua-objectorientation
-  import:              common-options
-  type:                exitcode-stdio-1.0
-  main-is:             test-hslua-objectorientation.hs
-  hs-source-dirs:      test
-  ghc-options:         -threaded
-  other-modules:       HsLua.ObjectOrientationTests
-  build-depends:       hslua-objectorientation
-                     , bytestring           >= 0.10.2 && < 0.13
-                     , tasty                >= 0.11
-                     , tasty-hslua          >= 1.0

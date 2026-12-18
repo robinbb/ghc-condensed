@@ -107,47 +107,6 @@ test-suite test
     else
       build-depends:     unix
 
-benchmark count-chars
-    default-language: Haskell2010
-    type: exitcode-stdio-1.0
-    hs-source-dirs: bench
-    build-depends:  base
-                  , gauge
-                  , bytestring
-                  , text
-                  , streaming-commons
-    main-is:        count-chars.hs
-    ghc-options:    -Wall -O2
-
-benchmark decode-memory-usage
-    default-language: Haskell2010
-    type: exitcode-stdio-1.0
-    hs-source-dirs: bench
-    build-depends:  base
-                  , bytestring
-                  , text
-                  , streaming-commons
-    main-is:        decode-memory-usage.hs
-    ghc-options:    -Wall -O2 -with-rtsopts=-s
-
-benchmark builder-to-bytestring-io
-    default-language: Haskell2010
-    type: exitcode-stdio-1.0
-    hs-source-dirs: bench
-    main-is:        builder-to-bytestring-io.hs
-    ghc-options:    -Wall -O2
-    build-depends:  base
-                  , bytestring >= 0.10.2
-                  , gauge
-                  , deepseq
-                  , streaming-commons
-
-    if flag(use-bytestring-builder)
-      build-depends:     bytestring < 0.10.2.0
-                       , bytestring-builder
-    else
-      build-depends:     bytestring >= 0.10.2.0
-
 source-repository head
   type:     git
   location: git://github.com/fpco/streaming-commons.git

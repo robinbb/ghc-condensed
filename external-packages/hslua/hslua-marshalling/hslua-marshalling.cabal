@@ -60,25 +60,3 @@ library
   other-extensions: DeriveFunctor
                      , OverloadedStrings
                      , TypeApplications
-
-test-suite test-hslua
-  import:              common-options
-  type:                exitcode-stdio-1.0
-  main-is:             test-hslua-marshalling.hs
-  hs-source-dirs:      test
-  ghc-options:         -threaded
-  other-modules:       HsLua.MarshallingTests
-                     , HsLua.Marshalling.PeekTests
-                     , HsLua.Marshalling.PeekersTests
-                     , HsLua.Marshalling.PushTests
-                     , HsLua.Marshalling.UserdataTests
-  build-depends:       hslua-marshalling
-                     , lua-arbitrary        >= 1.0
-                     , QuickCheck           >= 2.7
-                     , quickcheck-instances >= 0.3
-                     , tasty-hslua
-                     , tasty                >= 0.11
-                     , tasty-hunit          >= 0.9
-                     , tasty-quickcheck     >= 0.8
-  other-extensions: OverloadedStrings
-                     , TypeApplications

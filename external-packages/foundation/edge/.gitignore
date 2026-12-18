@@ -1,7 +1,0 @@
-*.o
-*.hi
-*.tix
-*.mix
-.stack-work
-exts
-dist

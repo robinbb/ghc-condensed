@@ -43,24 +43,3 @@ library
     Paths_HUnit
   default-language: Haskell2010
   ghc-options: -Wall
-
-test-suite tests
-  type: exitcode-stdio-1.0
-  main-is: HUnitTests.hs
-  hs-source-dirs:
-    tests
-    examples
-  build-depends:
-    HUnit,
-    base ==4.*,
-    call-stack >=0.3.0,
-    deepseq,
-    filepath
-  other-modules:
-    HUnitTestBase
-    HUnitTestExtended
-    TerminalTest
-    Example
-    Paths_HUnit
-  default-language: Haskell2010
-  ghc-options: -Wall

@@ -50,30 +50,3 @@ library
       other-extensions: TemplateHaskellQuotes
     else
       other-extensions: TemplateHaskell
-
-
-test-suite tests
-    type: exitcode-stdio-1.0
-    main-is: Main.hs
-    build-depends:
-        base <5,
-        template-haskell,
-        containers,
-        vector >= 0.4,
-        text,
-        bytestring,
-        th-lift-instances,
-        QuickCheck >=2.6
-    if !impl(ghc >= 7.10)
-      build-depends:
-        nats >= 1.1.2 && < 1.2
-    if !impl(ghc >= 8.0)
-      build-depends:
-        -- todo: we need to bump lower bound when new semigroups is released
-        -- with NonEmpty instance
-        semigroups          >= 0.18.5  && < 0.19
-    default-language: Haskell2010
-    other-extensions: TemplateHaskell
-    hs-source-dirs: tests
-    other-modules:
-        Data

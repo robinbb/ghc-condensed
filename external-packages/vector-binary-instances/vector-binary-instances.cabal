@@ -50,32 +50,6 @@ Library
     binary >= 0.5 && < 0.11
   Default-Language: Haskell2010
 
-Benchmark benchmarks
-  Type:           exitcode-stdio-1.0
-  Main-is:        Benchmarks.hs
-  Build-depends:
-    base >= 4.7,
-    vector-binary-instances,
-    vector,
-    bytestring,
-    binary,
-    tasty-bench,
-    deepseq
-  hs-source-dirs: benchmarks
-  Default-Language: Haskell2010
-
-Test-Suite tests
-  Type:           exitcode-stdio-1.0
-  Main-is:        test/Main.hs
-  Build-depends:
-    base,
-    vector-binary-instances,
-    vector,
-    binary,
-    tasty,
-    tasty-quickcheck
-  Default-Language: Haskell2010
-
 source-repository head
   type:     git
   location: https://github.com/bos/vector-binary-instances

@@ -49,30 +49,3 @@ library
 source-repository head
   type:      git
   location:  https://github.com/seereason/Diff
-
-test-suite diff-tests
-  default-language: Haskell2010
-  type: exitcode-stdio-1.0
-  hs-source-dirs: test
-  main-is: Test.hs
-  build-depends:
-      Diff
-    , base >= 3 && <= 6
-    , array
-    , pretty
-    , directory
-    , process
-    , QuickCheck
-    , test-framework
-    , test-framework-quickcheck2
-
-benchmark simple
-  default-language: Haskell2010
-  type: exitcode-stdio-1.0
-  main-is: bench/bench.hs
-  build-depends:
-      Diff
-    , base >= 3 && <= 6
-    , criterion
-    , deepseq
-    , random

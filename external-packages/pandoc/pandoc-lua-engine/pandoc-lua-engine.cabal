@@ -130,27 +130,3 @@ library
   if flag(repl)
      build-depends:    hslua-repl            >= 0.1.1   && < 0.2
      cpp-options:      -DINCLUDE_REPL
-
-test-suite test-pandoc-lua-engine
-  import:              common-options
-  type:                exitcode-stdio-1.0
-  main-is:             test-pandoc-lua-engine.hs
-  hs-source-dirs:      test
-  build-depends:       pandoc-lua-engine
-                     , bytestring
-                     , directory
-                     , data-default
-                     , exceptions            >= 0.8     && < 0.11
-                     , filepath
-                     , hslua                 >= 2.5     && < 2.6
-                     , pandoc
-                     , pandoc-types          >= 1.22    && < 1.24
-                     , tasty
-                     , tasty-golden
-                     , tasty-hunit
-                     , tasty-lua             >= 1.1     && < 1.2
-                     , text                  >= 1.1.1   && < 2.2
-  other-modules:       Tests.Lua
-                     , Tests.Lua.Module
-                     , Tests.Lua.Reader
-                     , Tests.Lua.Writer

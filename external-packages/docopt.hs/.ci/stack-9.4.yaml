@@ -1,3 +1,0 @@
-resolver: lts-21.14
-ghc-options:
-  "$locals": -Werror -Wall -Wcompat -Wno-name-shadowing

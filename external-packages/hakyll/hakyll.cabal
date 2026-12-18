@@ -339,22 +339,3 @@ Executable hakyll-init
     base      >= 4.12 && < 5,
     directory >= 1.0  && < 1.4,
     filepath  >= 1.0  && < 1.6
-
-Executable hakyll-website
-  Main-is:          site.hs
-  Ghc-options:      -Wall -threaded
-  Hs-source-dirs:   web
-  Default-language: Haskell2010
-
-  If flag(buildWebsite)
-    Buildable: True
-  Else
-    Buildable: False
-
-  Build-depends:
-    hakyll,
-    base      >= 4.12  && < 5,
-    directory >= 1.0   && < 1.4,
-    filepath  >= 1.0   && < 1.6,
-    pandoc    >= 2.11  && < 2.20 || >= 3.0 && < 3.10,
-    pandoc-types >= 1.22 && < 1.24

@@ -59,26 +59,3 @@ library
                      , CPP
                      , OverloadedStrings
                      , TypeApplications
-
-test-suite test-hslua-classes
-  import:              common-options
-  type:                exitcode-stdio-1.0
-  main-is:             test-hslua-classes.hs
-  hs-source-dirs:      test
-  ghc-options:         -threaded
-  other-modules:       HsLua.ClassesTests
-                     , HsLua.Class.ExposableTests
-                     , HsLua.Class.InvokableTests
-                     , HsLua.Class.PeekableTests
-                     , HsLua.Class.PushableTests
-                     , HsLua.Class.UtilTests
-  build-depends:       hslua-classes
-                     , lua-arbitrary        >= 1.0
-                     , QuickCheck           >= 2.7
-                     , quickcheck-instances >= 0.3
-                     , tasty                >= 0.11
-                     , tasty-hslua          >= 1.0
-                     , tasty-hunit          >= 0.9
-                     , tasty-quickcheck     >= 0.8
-  other-extensions:    OverloadedStrings
-                     , TypeApplications

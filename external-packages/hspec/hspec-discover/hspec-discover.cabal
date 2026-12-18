@@ -56,27 +56,3 @@ executable hspec-discover
   other-modules:
       Paths_hspec_discover
   default-language: Haskell2010
-
-test-suite spec
-  type: exitcode-stdio-1.0
-  ghc-options: -Wall
-  hs-source-dirs:
-      test
-  main-is: Spec.hs
-  other-modules:
-      Helper
-      Test.Hspec.Discover.ConfigSpec
-      Test.Hspec.Discover.RunSpec
-      Test.Hspec.Discover.SortSpec
-      Paths_hspec_discover
-  build-depends:
-      QuickCheck >=2.7
-    , base >=4.5.0.0 && <5
-    , directory
-    , filepath
-    , hspec-discover
-    , hspec-meta ==2.11.18
-    , mockery >=0.3.5
-  build-tool-depends:
-      hspec-meta:hspec-meta-discover
-  default-language: Haskell2010

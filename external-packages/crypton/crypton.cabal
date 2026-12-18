@@ -1139,19 +1139,3 @@ test-suite test-forkprocess-unthreaded
             bytestring,
             crypton,
             unix
-
-benchmark bench-crypton
-    type:             exitcode-stdio-1.0
-    main-is:          Bench.hs
-    hs-source-dirs:   benchs
-    other-modules:    Number.F2m
-    default-language: Haskell2010
-    ghc-options:      -Wall -Wno-missing-signatures
-    build-depends:
-        base >=4.13 && <5,
-        bytestring,
-        crypton,
-        deepseq,
-        ram,
-        random,
-        tasty-bench

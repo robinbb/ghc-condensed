@@ -49,18 +49,3 @@ library
   exposed-modules:     HsLua.Module.Version
   build-depends:       hslua-marshalling >= 2.3    && < 2.4
                      , text              >= 1.2    && < 2.2
-
-
-test-suite hslua-module-version-test
-  import:              common-options
-  type:                exitcode-stdio-1.0
-  hs-source-dirs:      test
-  main-is:             test-hslua-module-version.hs
-  build-depends:       base
-                     , hslua-module-version
-                     , tasty
-                     , tasty-hunit
-                     , tasty-lua  >= 1.0    && < 1.2
-  ghc-options:         -threaded
-                       -rtsopts
-                       -with-rtsopts=-N

@@ -42,25 +42,3 @@ library
         iproute >=1.2.2,
         ram,
         time-hourglass
-
-test-suite test-x509-validation
-    type:             exitcode-stdio-1.0
-    main-is:          Tests.hs
-    hs-source-dirs:   Tests
-    other-modules:    Certificate
-    default-language: Haskell2010
-    ghc-options:      -Wall
-    build-depends:
-        base >=3 && <5,
-        bytestring,
-        crypton,
-        crypton-asn1-encoding,
-        crypton-asn1-types,
-        crypton-x509,
-        crypton-x509-store,
-        crypton-x509-validation,
-        data-default,
-        ram,
-        tasty,
-        tasty-hunit,
-        time-hourglass

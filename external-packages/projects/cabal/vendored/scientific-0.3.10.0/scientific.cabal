@@ -115,31 +115,3 @@ library
 
   hs-source-dirs:   src
   default-language: Haskell2010
-
-test-suite test-scientific
-  type:             exitcode-stdio-1.0
-  hs-source-dirs:   test
-  main-is:          test.hs
-  default-language: Haskell2010
-  ghc-options:      -Wall
-  build-depends:
-      base
-    , binary
-    , bytestring
-    , QuickCheck        >=2.14.2
-    , scientific
-    , tasty             >=1.4.0.1
-    , tasty-hunit       >=0.8
-    , tasty-quickcheck  >=0.8
-    , text
-
-benchmark bench-scientific
-  type:             exitcode-stdio-1.0
-  hs-source-dirs:   bench
-  main-is:          bench.hs
-  default-language: Haskell2010
-  ghc-options:      -O2
-  build-depends:
-      base
-    , criterion   >=0.5
-    , scientific

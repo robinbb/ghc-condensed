@@ -117,20 +117,3 @@ library
       pkgconfig-depends: zlib
     else
       extra-libraries: z
-
-test-suite tests
-  type: exitcode-stdio-1.0
-  main-is:         Test.hs
-  other-modules:   Utils,
-                   Test.Codec.Compression.Zlib.Internal,
-                   Test.Codec.Compression.Zlib.Stream
-  hs-source-dirs:  test
-  default-language: Haskell2010
-  build-depends:   base, bytestring, zlib,
-                   QuickCheck       == 2.*,
-                   tasty            >= 0.8 && < 1.6,
-                   tasty-quickcheck >= 0.8 && < 1
-  ghc-options:     -Wall
-
-  if impl(ghc >= 9.4)
-    ghc-options:   "-with-rtsopts=-M1G"

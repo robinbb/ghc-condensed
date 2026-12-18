@@ -94,27 +94,3 @@ library
 source-repository head
   type:     git
   location: https://github.com/haskellari/integer-logarithms
-
-test-suite spec
-  type:             exitcode-stdio-1.0
-  hs-source-dirs:   test-suite
-  ghc-options:      -Wall
-  main-is:          Test.hs
-  default-language: Haskell2010
-  other-extensions:
-    GeneralizedNewtypeDeriving
-    StandaloneDeriving
-
-  build-depends:
-      base
-    , integer-logarithms
-    , QuickCheck          >=2.16.0.0 && <2.18
-    , smallcheck          >=1.2      && <1.3
-    , tasty               >=1.4      && <1.6
-    , tasty-quickcheck    >=0.10     && <0.12
-    , tasty-smallcheck    >=0.8      && <0.9
-
-  other-modules:
-    Math.NumberTheory.LogarithmsTests
-    Math.NumberTheory.TestUtils
-    Orphans

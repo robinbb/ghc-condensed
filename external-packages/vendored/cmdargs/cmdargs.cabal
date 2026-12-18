@@ -93,27 +93,3 @@ library
         System.Console.CmdArgs.Implicit.Reform
         System.Console.CmdArgs.Implicit.Type
         System.Console.CmdArgs.Implicit.UI
-
-executable cmdargs
-    default-language: Haskell2010
-    main-is: Main.hs
-    other-extensions: TemplateHaskell
-    build-depends:
-        base, transformers, filepath, process, template-haskell
-    if flag(testprog) && flag(quotation)
-        buildable: True
-    else
-        buildable: False
-
-    other-modules:
-        System.Console.CmdArgs.Test.All
-        System.Console.CmdArgs.Test.Explicit
-        System.Console.CmdArgs.Test.GetOpt
-        System.Console.CmdArgs.Test.Implicit
-        System.Console.CmdArgs.Test.Implicit.Diffy
-        System.Console.CmdArgs.Test.Implicit.HLint
-        System.Console.CmdArgs.Test.Implicit.Maker
-        System.Console.CmdArgs.Test.Implicit.Tests
-        System.Console.CmdArgs.Test.Implicit.Util
-        System.Console.CmdArgs.Test.SplitJoin
-        System.Console.CmdArgs.Test.Util

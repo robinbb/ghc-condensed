@@ -30,17 +30,6 @@ library
                      , math-functions          >= 0.1.7                     
                      , vector                  >= 0.10
 
-test-suite spec
-  default-language:    Haskell2010
-  ghc-options:         -Wall
-  type:                exitcode-stdio-1.0
-  hs-source-dirs:      test
-  main-is:             LibSpec.hs
-  build-depends:       base
-                     , dense-linear-algebra
-                     , hspec
-                     , QuickCheck
-
 source-repository head
   type:     git
   location: https://github.com/bos/statistics

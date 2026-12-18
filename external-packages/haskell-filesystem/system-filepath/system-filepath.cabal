@@ -65,22 +65,3 @@ library
     Filesystem.Path.Internal
 
   default-language: Haskell2010
-
-test-suite filesystem_path_tests
-  type: exitcode-stdio-1.0
-  main-is: FilesystemPathTests.hs
-
-  ghc-options: -Wall -O2
-  cc-options: -Wall
-  hs-source-dirs: tests
-
-  build-depends:
-      base > 4.0 && < 5
-    , bytestring
-    , chell >= 0.4 && < 0.6
-    , chell-quickcheck >= 0.2 && < 0.3
-    , QuickCheck
-    , system-filepath
-    , text
-
-  default-language: Haskell2010

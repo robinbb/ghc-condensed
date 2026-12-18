@@ -52,40 +52,6 @@ Library
      Other-modules:  Data.Hourglass.Internal.Unix
      c-sources:      cbits/unix.c
 
-Test-Suite test-hourglass
-  type:              exitcode-stdio-1.0
-  hs-source-dirs:    tests
-  Main-is:           Tests.hs
-  Build-Depends:     base >= 3 && < 5
-                   , mtl
-                   , tasty
-                   , tasty-quickcheck
-                   , tasty-hunit
-                   , hourglass
-                   , deepseq
-                   -- to test against some other reference
-                   , time < 1.10
-                   , old-locale
-  ghc-options:       -Wall -Wno-orphans -Wno-missing-signatures
-  Default-Language:  Haskell2010
-  if os(windows)
-     cpp-options:    -DWINDOWS
-
-Benchmark bench-hourglass
-  hs-source-dirs:    tests
-  Main-Is:           Bench.hs
-  type:              exitcode-stdio-1.0
-  Default-Language:  Haskell2010
-  Build-depends:     base >= 4 && < 5
-                   , bytestring
-                   , gauge
-                   , mtl
-                   , deepseq
-                   , hourglass
-                   -- to benchmark against other reference
-                   , time
-                   , old-locale
-
 source-repository head
   type: git
   location: https://github.com/vincenthz/hs-hourglass

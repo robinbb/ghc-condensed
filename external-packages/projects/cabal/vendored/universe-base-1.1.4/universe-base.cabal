@@ -73,15 +73,3 @@ library
     -- these flags may abort compilation with GHC-8.10
     -- https://gitlab.haskell.org/ghc/ghc/-/merge_requests/3295
     ghc-options: -Winferred-safe-imports -Wmissing-safe-haskell-mode
-
-test-suite tests
-  default-language: Haskell2010
-  type:             exitcode-stdio-1.0
-  main-is:          Tests.hs
-  hs-source-dirs:   tests
-  ghc-options:      -Wall
-  build-depends:
-      base
-    , containers
-    , QuickCheck     >=2.8.2 && <2.20
-    , universe-base

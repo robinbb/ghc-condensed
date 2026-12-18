@@ -42,23 +42,3 @@ library
     , base64-bytestring <2
     , bytestring <1
     , text <3
-
-test-suite text-conversions-test-suite
-  import: common
-  type: exitcode-stdio-1.0
-
-  hs-source-dirs: test
-  main-is: Main.hs
-  other-modules:
-    Data.Text.ConversionsSpec
-
-  ghc-options: -rtsopts -threaded -with-rtsopts=-N
-
-  build-depends:
-    , base
-    , bytestring
-    , hspec
-    , text
-    , text-conversions
-  build-tool-depends:
-    hspec-discover:hspec-discover

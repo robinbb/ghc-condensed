@@ -1,6 +1,0 @@
-packages: .
-tests: true
-
-package some
-  ghc-options: -Wall
-  -- flags: -newtype-unsafe

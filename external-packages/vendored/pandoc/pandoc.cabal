@@ -938,17 +938,3 @@ test-suite test-pandoc
                   Tests.Writers.AnnotatedTable
                   Tests.Writers.BBCode
                   Tests.Writers.Txt2Tags
-
-benchmark benchmark-pandoc
-  import:          common-executable
-  type:            exitcode-stdio-1.0
-  main-is:         benchmark-pandoc.hs
-  hs-source-dirs:  benchmark
-  build-depends:   bytestring,
-                   tasty-bench >= 0.4     && <= 0.6,
-                   mtl         >= 2.2     && < 2.4,
-                   text        >= 2.0     && < 2.2,
-                   temporary,
-                   deepseq
-  -- we increase heap size to avoid benchmarking garbage collection:
-  ghc-options:     -rtsopts -with-rtsopts=-A8m -threaded

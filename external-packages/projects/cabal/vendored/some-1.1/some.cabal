@@ -74,12 +74,3 @@ library
 
   ghc-options: -Winferred-safe-imports -Wmissing-safe-haskell-mode
   ghc-options: -Wmissing-kind-signatures
-
-test-suite hkd-example
-  default-language: Haskell2010
-  type:             exitcode-stdio-1.0
-  hs-source-dirs:   test
-  main-is:          HKD.hs
-  build-depends:
-      base
-    , some

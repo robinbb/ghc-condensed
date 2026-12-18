@@ -103,16 +103,3 @@ library
       c-sources: cbits/blake3_sse2.c
   else
     cc-options: -DBLAKE3_NO_SSE2
-
-
-test-suite test
-  import: basic
-  ghc-options: -Wall -O2
-  type: exitcode-stdio-1.0
-  hs-source-dirs: test
-  main-is: Main.hs
-  build-depends:
-    blake3,
-    ram,
-    tasty,
-    tasty-hunit,

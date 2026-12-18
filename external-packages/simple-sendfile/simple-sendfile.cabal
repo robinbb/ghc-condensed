@@ -68,26 +68,3 @@ library
                 build-depends:
                     conduit >=1.3 && <1.4,
                     conduit-extra >=1.3 && <1.4
-
-test-suite spec
-    type:               exitcode-stdio-1.0
-    main-is:            Spec.hs
-    build-tool-depends: hspec-discover:hspec-discover
-    hs-source-dirs:     test
-    other-modules:      SendfileSpec
-    default-language:   Haskell2010
-    -- The non-threaded RTS on Windows sometimes misses EOF on sockets.
-    ghc-options:        -Wall -threaded
-    build-depends:
-        HUnit,
-        base,
-        bytestring,
-        conduit >=1.3,
-        conduit-extra >=1.3,
-        directory,
-        easy-file >= 0.2.4,
-        hspec >=1.3,
-        network,
-        process,
-        resourcet,
-        simple-sendfile

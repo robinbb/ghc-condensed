@@ -28,24 +28,6 @@ library
                      Yesod.Persist.Core
     ghc-options:     -Wall
 
-test-suite test
-    default-language: Haskell2010
-    type: exitcode-stdio-1.0
-    main-is: Spec.hs
-    hs-source-dirs: test
-    other-modules: Yesod.PersistSpec
-    build-tool-depends: hspec-discover:hspec-discover
-    build-depends: base
-                 , hspec
-                 , wai-extra
-                 , yesod-core
-                 , persistent-sqlite >= 2.8
-                 , yesod-persistent
-                 , conduit
-                 , blaze-builder
-                 , persistent
-                 , text
-
 source-repository head
   type:     git
   location: https://github.com/yesodweb/yesod

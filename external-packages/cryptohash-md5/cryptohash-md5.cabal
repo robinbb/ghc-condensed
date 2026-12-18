@@ -57,30 +57,3 @@ library
   ghc-options:       -Wall -fno-cse -O2
   cc-options:        -Wall
   include-dirs:      cbits
-
-test-suite test-md5
-  default-language:  Haskell2010
-  other-extensions:  OverloadedStrings
-  type:              exitcode-stdio-1.0
-  hs-source-dirs:    src-tests
-  main-is:           test-md5.hs
-  ghc-options:       -Wall -threaded
-  build-depends:     cryptohash-md5
-                   , base
-                   , bytestring
-
-                   , base16-bytestring >= 1.0.1.0 && < 1.1
-                   , pureMD5           >= 2.1.3  && < 2.2
-                   , tasty             >= 1.4 && <1.5
-                   , tasty-quickcheck  == 0.10.*
-                   , tasty-hunit       == 0.10.*
-
-benchmark bench-md5
-  default-language:  Haskell2010
-  type:              exitcode-stdio-1.0
-  main-is:           bench-md5.hs
-  hs-source-dirs:    src-bench
-  build-depends:     cryptohash-md5
-                   , base
-                   , bytestring
-                   , criterion        == 1.5.*

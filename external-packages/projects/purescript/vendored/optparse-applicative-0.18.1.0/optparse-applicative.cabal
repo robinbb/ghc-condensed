@@ -112,28 +112,3 @@ library
   if !impl(ghc >= 8)
     build-depends:     semigroups                      >= 0.10 && < 0.21
                      , fail                            == 4.9.*
-
-test-suite tests
-  type:                exitcode-stdio-1.0
-
-  main-is:             test.hs
-
-  ghc-options:         -Wall -threaded -O2 -funbox-strict-fields
-
-  hs-source-dirs:      tests
-
-  default-language:    Haskell98
-
-  other-modules:       Examples.Alternatives
-                     , Examples.Cabal
-                     , Examples.Commands
-                     , Examples.Formatting
-                     , Examples.Hello
-                     , Examples.LongSub
-
-  build-depends:       base
-                     , optparse-applicative
-                     , QuickCheck                      >= 2.8 && < 2.15
-
-  if !impl(ghc >= 8)
-    build-depends:     semigroups

@@ -63,30 +63,3 @@ library
     hs-source-dirs:   src
     default-language: Haskell2010
     ghc-options:      -Wall
-
-test-suite nothunks-test
-    type:             exitcode-stdio-1.0
-    main-is:          Main.hs
-    other-modules:    Test.NoThunks.Class
-
-    build-depends:    base
-
-                      -- Self dependency
-                    , nothunks
-
-                      -- Dependencies shared with the lib
-                    , containers
-                    , stm
-
-                      -- Whatever is bundled with ghc
-                    , ghc-prim
-
-                      -- Additional dependencies
-                    , hedgehog       >= 1.1 && < 1.8
-                    , random         >= 1.1 && < 1.4
-                    , tasty          >= 1.3 && < 1.6
-                    , tasty-hedgehog >= 1.1 && < 1.5
-
-    hs-source-dirs:   test
-    default-language: Haskell2010
-    ghc-options:      -Wall

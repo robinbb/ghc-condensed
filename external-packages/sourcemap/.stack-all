@@ -1,3 +1,0 @@
-[versions]
-# lts-2 (7.8.4) untested, probably builds
-oldest = lts-4

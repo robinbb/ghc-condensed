@@ -70,22 +70,6 @@ Library
   else
     Build-depends:   unix
 
-Executable zip-archive
-  if flag(executable)
-    Buildable:       True
-  else
-    Buildable:       False
-  Main-is:           Main.hs
-  Hs-Source-Dirs:    .
-  Build-Depends:     base >= 4.11 && < 5,
-                     directory >= 1.1,
-                     bytestring >= 0.9.0,
-                     zip-archive
-  Other-Modules:     Paths_zip_archive
-  Autogen-Modules:   Paths_zip_archive
-  Ghc-Options:       -Wall
-  Default-Language:  Haskell2010
-
 Test-Suite test-zip-archive
   Type:           exitcode-stdio-1.0
   Main-Is:        test-zip-archive.hs

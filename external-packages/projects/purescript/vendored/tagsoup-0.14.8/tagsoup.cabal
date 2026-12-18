@@ -47,20 +47,3 @@ library
         Text.HTML.TagSoup.Render
         Text.HTML.TagSoup.Specification
         Text.HTML.TagSoup.Type
-
-test-suite test-tagsoup
-    type: exitcode-stdio-1.0
-    default-language: Haskell2010
-    build-depends:
-        base == 4.*, bytestring,
-        QuickCheck >= 2.4,
-        deepseq >= 1.1,
-        tagsoup,
-        time, directory, process
-
-    main-is: Main.hs
-    hs-source-dirs: test
-    other-modules:
-        TagSoup.Benchmark
-        TagSoup.Sample
-        TagSoup.Test

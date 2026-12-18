@@ -66,30 +66,3 @@ test-suite test
                    hspec,
                    text,
                    mtl
-
-benchmark bench
-  default-language: Haskell2010
-  type:             exitcode-stdio-1.0
-  hs-source-dirs:   benchmarks
-  main-is:          Main.hs
-  other-modules:    HtmlBenchmarks
-  build-depends:    base,
-                    deepseq,
-                    criterion,
-                    blaze-builder,
-                    text,
-                    bytestring,
-                    lucid
-  ghc-options:      -O2
-
-benchmark bench-io
-  default-language: Haskell2010
-  type:             exitcode-stdio-1.0
-  hs-source-dirs:   benchmarks
-  main-is:          IO.hs
-  build-depends:    base,
-                    criterion,
-                    transformers,
-                    text,
-                    lucid
-  ghc-options:      -O2

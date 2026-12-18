@@ -60,32 +60,6 @@ library
 
   ghc-options:      -Wall
 
-test-suite test
-  default-language: Haskell2010
-  type:             exitcode-stdio-1.0
-  main-is:          main.hs
-  hs-source-dirs:   test
-  other-modules:    PRGSpec
-  build-depends:
-      base
-    , bytestring
-    , clientsession
-    , containers
-    , cookie
-    , hspec
-    , html-conduit
-    , http-types
-    , HUnit
-    , text
-    , unliftio
-    , unliftio-core
-    , wai
-    , wai-extra
-    , xml-conduit
-    , yesod-core
-    , yesod-form     >=1.6
-    , yesod-test
-
 source-repository head
   type:     git
   location: https://github.com/yesodweb/yesod.git

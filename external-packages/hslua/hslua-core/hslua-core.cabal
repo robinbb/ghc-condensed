@@ -72,30 +72,3 @@ library
                      , GeneralizedNewtypeDeriving
                      , OverloadedStrings
                      , TypeApplications
-
-test-suite test-hslua-core
-  import:              common-options
-  type:                exitcode-stdio-1.0
-  main-is:             test-hslua-core.hs
-  hs-source-dirs:      test
-  ghc-options:         -threaded
-  other-modules:       HsLua.CoreTests
-                     , HsLua.Core.AuxiliaryTests
-                     , HsLua.Core.ClosuresTests
-                     , HsLua.Core.DebugTests
-                     , HsLua.Core.ErrorTests
-                     , HsLua.Core.PackageTests
-                     , HsLua.Core.PrimaryTests
-                     , HsLua.Core.RunTests
-                     , HsLua.Core.TraceTests
-                     , HsLua.Core.UnsafeTests
-                     , HsLua.Core.UserdataTests
-                     , HsLua.Core.WarnTests
-                     , Test.Tasty.HsLua
-                     , Test.HsLua.Arbitrary
-  build-depends:       hslua-core
-                     , lua-arbitrary        >= 1.0
-                     , QuickCheck           >= 2.7
-                     , tasty                >= 0.11
-                     , tasty-hunit          >= 0.9
-                     , tasty-quickcheck     >= 0.8

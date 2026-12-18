@@ -123,22 +123,6 @@ packages:
     git: https://github.com/UnkindPartition/ansi-terminal.git
     tag: v1.1.5
   tests: false
-- name: ansi-wl-pprint
-  version: 1.1.1
-  tier: 1
-  role: dep
-  expected: ok
-  path: ansi-wl-pprint
-  source:
-    git: https://github.com/ekmett/ansi-wl-pprint.git
-    tag: v1.1.1
-  tests: false
-  patched: >-
-    Later hunk: -Wtrustworthy-safe is on by default in this compiler, so the
-    module marked Trustworthy that it infers Safe is marked Safe (Safe also
-    makes the instances safe-overlap ones, which the tier runs check); the
-    libtests copy carries the same edit.
-
 - name: assoc
   version: 1.1.1
   tier: 1
@@ -964,30 +948,6 @@ packages:
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 7 modules have wildcards for theirs.
 
-- name: generic-random
-  version: 1.5.0.1
-  tier: 1
-  role: dep
-  expected: ok
-  path: generic-random
-  source:
-    git: https://github.com/lysxia/generic-random.git
-    tag: 1.5.0.1
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: the pattern bindings of
-    uniformWeight in uniform and in the (:|) instance are annotated, since without
-    the monomorphism restriction, which this compiler no longer has, they generalise
-    and the weights are ambiguous
-    Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the -Wno-unused-top-binds pragma or flag of
-    examples/generic-random-examples.cabal goes.
-    Later hunk: an unused type variable of a family instance is an error in
-    this compiler, so 1 module has a wildcard for its.
-    Later hunk: a binding that shadows another is an error in this compiler,
-    so 1 module renames its inner bindings; the libtests copy carries the
-    same edit.
-
 - name: generically
   version: 0.1.1
   tier: 1
@@ -1386,16 +1346,6 @@ packages:
     git: https://github.com/ekmett/heaps.git
     tag: v0.4.1
   tests: false
-- name: hostname
-  version: '1.0'
-  tier: 1
-  role: dep
-  expected: ok
-  path: vendored/hostname
-  source:
-    sdist: hostname-1.0
-  note: no source repository listed
-  tests: false
 - name: hpc-bin
   version: '0.69'
   tier: 1
@@ -1722,19 +1672,6 @@ packages:
     git: https://github.com/hspec/hspec-expectations.git
     tag: 0.8.4
   tests: false
-- name: hsx2hs
-  version: 0.14.1.11
-  tier: 1
-  role: dep
-  expected: ok
-  path: vendored/hsx2hs
-  source:
-    sdist: hsx2hs-0.14.1.11
-  note: no tag for 0.14.1.11 in https://github.com/seereason/hsx2hs.git
-  tests: false
-  patched: >-
-    an unused pattern variable is an error in this compiler, so Transform
-    writes the pattern variables nothing uses as wildcards
 - name: html
   version: 1.0.1.2
   tier: 1
@@ -3054,20 +2991,6 @@ packages:
     longer has Later hunk: this compiler's base has no head, tail, init or
     last, so their uses are written with Data.List.NonEmpty through
     nonEmpty, the error written out, and the flags go with the category.
-- name: simple-reflect
-  version: 0.3.3
-  tier: 1
-  role: dep
-  expected: ok
-  path: vendored/simple-reflect
-  source:
-    sdist: simple-reflect-0.3.3
-  note: test dependency of lens
-  tests: false
-  patched: >-
-    a pattern binding or a lambda whose pattern can fail is an error in this
-    compiler, so the matches of Debug/SimpleReflect/Vars.hs get an error
-    alternative
 - name: smallcheck
   version: 1.2.2
   tier: 1
@@ -3243,21 +3166,6 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings; the cabal, libtests copies carry
     the same edit.
-- name: tasty-bench
-  version: 0.5.1
-  tier: 1
-  role: dep
-  expected: ok
-  path: vendored/tasty-bench
-  source:
-    sdist: tasty-bench-0.5.1
-  note: no tag for 0.5.1 in https://github.com/Bodigrim/tasty-bench.git
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: two where-bound numbers
-    in the SVG writer are annotated Int, since without the monomorphism restriction,
-    which this compiler no longer has, they generalise and the printf arguments
-    are ambiguous
 - name: tasty-golden
   version: 2.3.6
   tier: 1
@@ -3376,23 +3284,6 @@ packages:
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used); the cabal, libtests,
     purescript copies carry the same edit.
-- name: test-framework
-  version: 0.8.2.3
-  tier: 1
-  role: dep
-  expected: ok
-  path: vendored/test-framework
-  source:
-    sdist: test-framework-0.8.2.3
-  note: no tag for 0.8.2.3 in https://github.com/haskell/test-framework.git
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: a do block in
-    runImprovingIO is indented one step further, since this compiler has no
-    NondecreasingIndentation Later hunk: copies of it under
-    projects/*/vendored/: this compiler's base has no head, tail, init or
-    last, so their uses are written with Data.List.NonEmpty through
-    nonEmpty, the error written out, and the flags go with the category.
 - name: text-iso8601
   version: 0.2.0.0
   tier: 1
@@ -4183,23 +4074,6 @@ packages:
     git: https://github.com/haskell/aeson.git
     tag: v2.3.2.0
   tests: false
-- name: authenticate
-  version: 1.3.5.2
-  tier: 2
-  role: dep
-  expected: ok
-  path: authenticate/authenticate
-  source:
-    git: https://github.com/yesodweb/authenticate.git
-    tag: authenticate-1.3.5.2
-  tests: false
-  patched: >-
-    this compiler's base has no head, tail, init or last, so their uses are
-    written with Data.List.NonEmpty through nonEmpty, the error written out,
-    and the flags go with the category.
-    Later hunk: a derived Typeable instance is an error in this compiler, so
-    3 modules lose the Typeable of their deriving clauses and standalone
-    declarations (and the import it alone used).
 - name: authenticate-oauth
   version: '1.7'
   tier: 2
@@ -4404,23 +4278,6 @@ packages:
     the where-bound words of its counting loops the type Word, since they generalised
     into Bits ambiguity without the monomorphism restriction, which this compiler
     no longer has
-- name: boomerang
-  version: 1.4.9.4
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/boomerang
-  source:
-    sdist: boomerang-1.4.9.4
-  note: no tag for 1.4.9.4 in https://github.com/Happstack/boomerang.git
-  tests: false
-  patched: >-
-    this compiler's base has no head, tail, init or last, so their uses are
-    written with Data.List.NonEmpty through nonEmpty, the error written out,
-    and the -Wno-x-partial flags go with the category.
-    Later hunk: a derived Typeable instance is an error in this compiler, so
-    2 modules lose the Typeable of their deriving clauses and standalone
-    declarations (and the import it alone used).
 - name: brick
   version: '3.0'
   tier: 2
@@ -4848,33 +4705,6 @@ packages:
     this compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
-- name: charset
-  version: 0.3.12
-  tier: 2
-  role: dep
-  expected: ok
-  path: charset
-  source:
-    git: https://github.com/ekmett/charset.git
-    tag: v0.3.12
-  tests: false
-- name: Chart
-  version: 1.9.5
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/Chart
-  source:
-    sdist: Chart-1.9.5
-  note: no tag for 1.9.5 in https://github.com/timbod7/haskell-chart.git
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: the 26 tight or prefix
-    dots (f.g, (.f)) of 8 files take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot Later hunk: this
-    compiler's base has no head, tail, init or last, so their uses are
-    written with Data.List.NonEmpty through nonEmpty, the error written out,
-    and the -Wno-x-partial flags go with the category.
 - name: citeproc
   version: 0.14.2
   tier: 2
@@ -5187,21 +5017,6 @@ packages:
     declarations (and the import it alone used).
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
-- name: convertible
-  version: 1.1.1.1
-  tier: 2
-  role: dep
-  expected: ok
-  path: convertible
-  source:
-    git: https://github.com/hdbc/convertible.git
-    tag: convertible-1.1.1.1
-  tests: false
-  patched: >-
-    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
-    lacks
-    Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
-    lacks.
 - name: cookie
   version: 0.5.1
   tier: 2
@@ -5230,38 +5045,6 @@ packages:
     where a polymorphic argument is expected, take signatures, with a forall
     on the enclosing signature where theirs mention its type variables; the
     libtests copy carries the same edit.
-- name: Crypto
-  version: 4.2.5.2
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/Crypto
-  source:
-    sdist: Crypto-4.2.5.2
-  note: no source repository listed
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: the one tight or
-    prefix dot (f.g, (.f)) of one file takes spaces, since this compiler
-    rejects a prefix or tight infix dot outside OverloadedRecordDot Later
-    hunk: an instance that leaves out a method is an error in this compiler,
-    so Codec.Encryption.DESAux's Num and Bits, Data.Digest.MD5Aux's Num and
-    Data.LargeWord's Num, Bits, Integral, Real and Enum instances get the
-    methods they left out, each an error call, and the cabal file loses
-    -fno-warn-missing-methods Later hunk: this compiler's base has no head,
-    tail, init or last, so their uses are written with Data.List.NonEmpty
-    through nonEmpty, the error written out, and the flags go with the
-    category.
-    Later hunk: an unused pattern variable is an error in this compiler, so
-    BlowfishAux, Utils, LargeWord write the pattern variables nothing uses
-    as wildcards
-    Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 2 dead definitions of
-    src/Codec/Encryption/DESAux.hs, src/Codec/Encryption/RSA/NumberTheory.hs
-    join the export lists.
-    Later hunk: a binding that shadows another is an error in this compiler,
-    so 1 module renames its inner bindings.
-
 - name: crypto-api
   version: 0.13.3
   tier: 2
@@ -5605,20 +5388,6 @@ packages:
     so 3 modules rename their inner bindings; the purescript copy carries
     the same edit.
 
-- name: cryptostore
-  version: 0.6.0.0
-  tier: 2
-  role: dep
-  expected: ok
-  path: cryptostore
-  source:
-    git: https://codeberg.org/ocheron/cryptostore.git
-    tag: cryptostore-0.6.0.0
-  tests: false
-  patched: >-
-    a pattern binding or a lambda whose pattern can fail is an error in this
-    compiler, so the matches of tests/CMS/Tests.hs, tests/PKCS8/Tests.hs,
-    tests/X509/Tests.hs get an error alternative
 - name: css-text
   version: 0.1.3.0
   tier: 2
@@ -5680,16 +5449,6 @@ packages:
   patched: >-
     adds base to build-depends: GHC 10.1 implicitly imports the known-names module
     GHC.Essentials from base, so a package with no base dependency no longer compiles
-- name: data-lens-light
-  version: 0.1.2.4
-  tier: 2
-  role: dep
-  expected: ok
-  path: data-lens-light
-  source:
-    git: https://github.com/feuerbach/data-lens-light.git
-    tag: v0.1.2.4
-  tests: false
 - name: dec
   version: 0.0.6
   tier: 2
@@ -5734,33 +5493,6 @@ packages:
     sdist: digest-0.0.2.1
   note: vendored on request
   tests: false
-- name: directory-ospath-streaming
-  version: '0.3'
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/directory-ospath-streaming
-  source:
-    sdist: directory-ospath-streaming-0.3
-  note: no tag for 0.3 in https://github.com/sergv/directory-ospath-streaming.git
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: openDirStream tied its knot
-    with mdo, and this compiler has no recursive do-notation; it uses mfix
-- name: directory-tree
-  version: 0.12.1
-  tier: 2
-  role: dep
-  expected: ok
-  path: directory-tree
-  source:
-    git: https://github.com/jberryman/directory-tree.git
-    tag: 0.12.1
-  tests: false
-  patched: >-
-    this compiler's base has no head, tail, init or last, so their uses are
-    written with Data.List.NonEmpty through nonEmpty, the error written out,
-    and the flags go with the category.
 - name: djot
   version: 0.1.4.3
   tier: 2
@@ -5795,25 +5527,6 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     2 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
-- name: docopt
-  version: 0.7.0.8
-  tier: 2
-  role: dep
-  expected: ok
-  path: docopt.hs
-  source:
-    git: https://github.com/docopt/docopt.hs.git
-    tag: v0.7.0.8
-  tests: false
-  patched: >-
-    this compiler's base has no head, tail, init or last, so their uses are
-    written with Data.List.NonEmpty through nonEmpty, the error written out,
-    and the flags go with the category.
-    Later hunk: a do statement that discards a value is an error in this
-    compiler, so 17 such statements in 2 modules discard the result
-    explicitly, 17 bound to a wildcard (_ <- e), the imports adjusted.
-    Later hunk: a binding that shadows another is an error in this compiler,
-    so 3 modules rename their inner bindings.
 - name: doctemplates
   version: 0.11.1
   tier: 2
@@ -6121,29 +5834,6 @@ packages:
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 1 module has a wildcard for its.
 
-- name: ghc-hs-meta
-  version: 0.1.5.0
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/ghc-hs-meta
-  source:
-    sdist: ghc-hs-meta-0.1.5.0
-  note: no tag for 0.1.5.0 in https://github.com/zacwood9/ghc-hs-meta.git
-  tests: false
-  patched: >-
-    A binding that shadows another is an error in this compiler and
-    -Wno-name-shadowing is gone with the flag, so 1 file drops it.
-- name: ghc-paths
-  version: 0.1.0.12
-  tier: 2
-  role: dep
-  expected: ok
-  path: ghc-paths
-  source:
-    git: https://github.com/simonmar/ghc-paths.git
-    tag: 0.1.0.12
-  tests: false
 - name: githash
   version: 0.1.7.0
   tier: 2
@@ -6207,28 +5897,6 @@ packages:
     lacks
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
-- name: hackage-security
-  version: 0.6.4.0
-  tier: 2
-  role: dep
-  expected: ok
-  path: hackage-security/hackage-security
-  source:
-    git: https://github.com/haskell/hackage-security.git
-    tag: hackage-security/v0.6.4.0
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: the exception type variable
-    of unthrow is given kind Type, since PolyKinds is always on in this compiler
-    and the coercion through Wrap needs a Type
-    Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the -Wno-unused-top-binds pragma or flag of
-    src/Hackage/Security/Util/Checked.hs goes; the copies under
-    projects/*/vendored/ carry the same edit.
-    Later hunk: the `pattern` namespace specifier of an import or export
-    list is a parse error in this compiler, so 3 such items in 1 module say
-    `data` instead; the cabal copy carries the same edit.
-
 - name: haddock-library
   version: 1.11.0
   tier: 2
@@ -6287,19 +5955,6 @@ packages:
     Later hunk: the `pattern` namespace specifier of an import or export
     list is a parse error in this compiler, so 22 such items in 2 modules
     say `data` instead; the purescript copy carries the same edit.
-- name: happstack
-  version: 7.0.2
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/happstack
-  source:
-    sdist: happstack-7.0.2
-  note: 'not a git repository: http://hub.darcs.net/stepcut/happstack'
-  tests: false
-  patched: >-
-    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
-    compiler lacks.
 - name: happstack-fastcgi
   version: 0.1.5
   tier: 2
@@ -6376,16 +6031,6 @@ packages:
     compiler, so 2 such statements in 1 module discard the result
     explicitly, 2 bound to a wildcard (_ <- e), the imports adjusted; the
     cabal file loses -Wno-unused-do-bind, a flag this compiler lacks.
-- name: harp
-  version: 0.4.3.6
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/harp
-  source:
-    sdist: harp-0.4.3.6
-  note: no tag for 0.4.3.6 in https://github.com/seereason/harp.git
-  tests: false
 - name: hashtables
   version: 1.4.2
   tier: 2
@@ -6418,20 +6063,6 @@ packages:
     passed where a polymorphic argument is expected, take signatures, with a
     forall on the enclosing signature where theirs mention its type
     variables.
-- name: haskell-src
-  version: 1.0.4.2
-  tier: 2
-  role: dep
-  expected: ok
-  path: haskell-src
-  source:
-    git: https://github.com/haskell-pkg-janitors/haskell-src.git
-    tag: v1.0.4.2
-  tests: false
-  patched: >-
-    a pattern binding or a lambda whose pattern can fail is an error in this
-    compiler, so the matches of Language/Haskell/ParseMonad.hs get an error
-    alternative
 - name: hedgehog
   version: '1.7'
   tier: 2
@@ -6470,25 +6101,6 @@ packages:
     Hedgehog.Internal.Runner that are used at more than one type, or passed
     where a polymorphic argument is expected, take signatures, with a forall
     on the enclosing signature where theirs mention its type variables.
-- name: heist
-  version: 1.1.1.2
-  tier: 2
-  role: dep
-  expected: ok
-  path: heist
-  source:
-    git: https://github.com/snapframework/heist.git
-    tag: 1.1.1.2
-  tests: false
-  patched: >-
-    this compiler's base has no head, tail, init or last, so their uses are
-    written with Data.List.NonEmpty through nonEmpty, the error written out,
-    and the -Wno-x-partial flags go with the category.
-    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
-    compiler lacks.
-    Later hunk: a derived Typeable instance is an error in this compiler, so
-    2 modules lose the Typeable of their deriving clauses and standalone
-    declarations (and the import it alone used).
 - name: hinotify
   version: 0.4.2
   tier: 2
@@ -6794,27 +6406,6 @@ packages:
     sdist: hpke-0.4.0
   note: no source repository listed
   tests: false
-- name: hscolour
-  version: '1.25'
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/hscolour
-  source:
-    sdist: hscolour-1.25
-  note: no tag for 1.25 in https://code.haskell.org/~malcolm/hscolour.git
-  tests: false
-  patched: >-
-    this compiler's base has no head, tail, init or last, so their uses are
-    written with Data.List.NonEmpty through nonEmpty, the error written out,
-    and the flags go with the category.
-    Later hunk: an unused pattern variable is an error in this compiler, so
-    Classify, General write the pattern variables nothing uses as wildcards
-    Later hunk: a tab character in code is an error in this compiler, so 33
-    tabs in 6 modules are spaces up to the next tab stop, as the lexer read
-    them; tabs in comments and strings stay.
-    Later hunk: a binding that shadows another is an error in this compiler,
-    so 1 module renames its inner bindings.
 - name: hslua-cli
   version: 1.4.4
   tier: 2
@@ -6974,26 +6565,6 @@ packages:
     at one type.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
-- name: HStringTemplate
-  version: 0.8.8
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/HStringTemplate
-  source:
-    sdist: HStringTemplate-0.8.8
-  note: 'not a git repository: http://hub.darcs.net/sterlingclover/hstringtemplate'
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: the 2 tight or prefix
-    dots (f.g, (.f)) of 2 files take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot Later hunk: this
-    compiler's base has no head, tail, init or last, so their uses are
-    written with Data.List.NonEmpty through nonEmpty, the error written out,
-    and the -Wno-x-partial flags go with the category.
-    Later hunk: a derived Typeable instance is an error in this compiler, so
-    1 module loses the Typeable of its deriving clauses and standalone
-    declarations (and the import it alone used).
 - name: html-conduit
   version: 1.3.2.2
   tier: 2
@@ -7012,34 +6583,6 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
 
-- name: HTTP
-  version: 4000.5.0
-  tier: 2
-  role: dep
-  expected: ok
-  path: HTTP
-  source:
-    git: https://github.com/haskell/HTTP.git
-    tag: 4000.5.0
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: the let-bound code
-    point of twoBytes in Network.HTTP.Utils is annotated Int, since without
-    the monomorphism restriction, which this compiler no longer has, it
-    generalises over Bits and its comparison is ambiguous. Later hunk: the 7
-    tight or prefix dots (f.g, (.f)) of 5 files take spaces, since this
-    compiler rejects a prefix or tight infix dot outside OverloadedRecordDot
-    Later hunk: a record selector applied where it may fail is an error in
-    this compiler, so Network.TCP's connection fields (connHandle,
-    connBuffer, connInput, connCloseEOF) and Network.HTTP.Auth's auNonce are
-    written out as primed total functions with an error alternative for the
-    other constructor, and the sites use them (the cabal project's copy)
-    Later hunk: a record update that may fail is an error in this compiler,
-    so the four connection updates of Network.TCP match the open connection
-    first (the cabal project's copy). Later hunk: this compiler's base has
-    no head, tail, init or last, so their uses are written with
-    Data.List.NonEmpty through nonEmpty, the error written out, and the
-    flags go with the category (also its copies under projects/*/vendored/).
 - name: http-api-data
   version: '0.7'
   tier: 2
@@ -7227,20 +6770,6 @@ packages:
     more than one type, or passed where a polymorphic argument is expected,
     take signatures, with a forall on the enclosing signature where theirs
     mention its type variables.
-- name: iconv
-  version: 0.4.1.3
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/iconv
-  source:
-    sdist: iconv-0.4.1.3
-  note: no tag for 0.4.1.3 in https://code.haskell.org/iconv.git
-  tests: false
-  patched: >-
-    this compiler's base has no head, tail, init or last, so their uses are
-    written with Data.List.NonEmpty through nonEmpty, the error written out,
-    and the -Wno-x-partial flags go with the category.
 - name: indexed-profunctors
   version: 0.1.1.1
   tier: 1
@@ -7250,26 +6779,6 @@ packages:
   source:
     git: https://github.com/well-typed/optics.git
     tag: optics-core-0.4.2
-  tests: false
-- name: insert-ordered-containers
-  version: 0.3.0.1
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/insert-ordered-containers
-  source:
-    sdist: insert-ordered-containers-0.3.0.1
-  note: no tag for 0.3.0.1 in https://github.com/erikd/insert-ordered-containers.git
-  tests: false
-- name: interpolatedstring-perl6
-  version: 1.0.2
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/interpolatedstring-perl6
-  source:
-    sdist: interpolatedstring-perl6-1.0.2
-  note: no tag for 1.0.2 in https://github.com/audreyt/interpolatedstring-perl6.git
   tests: false
 - name: iproute
   version: 1.8.0
@@ -7319,19 +6828,6 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
 
-- name: ixset-typed
-  version: '0.6'
-  tier: 2
-  role: dep
-  expected: ok
-  path: ixset-typed
-  source:
-    git: https://github.com/well-typed/ixset-typed.git
-    tag: ixset-typed-0.6
-  tests: false
-  patched: >-
-    Later hunk: an unused type variable of a family instance is an error in
-    this compiler, so 1 module has a wildcard for its.
 - name: jira-wiki-markup
   version: 1.5.1
   tier: 2
@@ -7391,26 +6887,6 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 2 modules rename their inner bindings.
 
-- name: json
-  version: '0.11'
-  tier: 2
-  role: dep
-  expected: ok
-  path: json
-  source:
-    git: https://github.com/GaloisInc/json.git
-    tag: json-0.11
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: the one tight or
-    prefix dot (f.g, (.f)) of one file takes spaces, since this compiler
-    rejects a prefix or tight infix dot outside OverloadedRecordDot Later
-    hunk: this compiler's base has no head, tail, init or last, so their
-    uses are written with Data.List.NonEmpty through nonEmpty, the error
-    written out, and the flags go with the category.
-    Later hunk: a derived Typeable instance is an error in this compiler, so
-    2 modules lose the Typeable of their deriving clauses and standalone
-    declarations (and the import it alone used).
 - name: JuicyPixels
   version: 3.3.9
   tier: 2
@@ -7449,21 +6925,6 @@ packages:
     identity, an error here, is dropped too.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
-- name: jwt
-  version: 0.12.0
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/jwt
-  source:
-    sdist: jwt-0.12.0
-  note: no tag for 0.12.0 in https://github.com/puffnfresh/haskell-jwt.git
-  tests: false
-  patched: >-
-    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
-    compiler lacks.
-    Later hunk: a binding that shadows another is an error in this compiler
-    and -Wno-name-shadowing is gone with the flag, so 1 file drops it.
 - name: libyaml
   version: 0.1.4
   tier: 2
@@ -7589,29 +7050,6 @@ packages:
     Later hunk: 1 module loses the -Wno-unused-do-bind pragma.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
-- name: managed
-  version: 1.0.11
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/managed
-  source:
-    sdist: managed-1.0.11
-  note: no tag for 1.0.11 in https://github.com/Gabriella439/managed.git
-  tests: false
-- name: map-syntax
-  version: '0.3'
-  tier: 2
-  role: dep
-  expected: ok
-  path: map-syntax
-  source:
-    git: https://github.com/mightybyte/map-syntax.git
-    tag: '0.3'
-  tests: false
-  patched: >-
-    Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
-    compiler lacks.
 - name: math-functions
   version: 0.3.4.4
   tier: 2
@@ -7754,19 +7192,6 @@ packages:
     head, tail, init or last, so their uses are written with
     Data.List.NonEmpty through nonEmpty, the error written out, and the
     flags go with the category.
-- name: mime-mail
-  version: 0.5.2
-  tier: 2
-  role: dep
-  expected: ok
-  path: mime-mail/mime-mail
-  source:
-    git: https://github.com/snoyberg/mime-mail.git
-    tag: mime-mail-0.5.2
-  tests: false
-  patched: >-
-    an unused pattern variable is an error in this compiler, so Mime writes
-    the pattern variables nothing uses as wildcards
 - name: mime-types
   version: 0.1.2.2
   tier: 2
@@ -7882,23 +7307,6 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 2 modules rename their inner bindings; the purescript copy carries
     the same edit.
-- name: monad-peel
-  version: '0.3'
-  tier: 2
-  role: dep
-  expected: ok
-  path: monad-peel
-  source:
-    git: https://github.com/l29ah/monad-peel.git
-    tag: '0.3'
-  tests: false
-  patched: >-
-    this compiler's base has no head, tail, init or last, so their uses are
-    written with Data.List.NonEmpty through nonEmpty, the error written out,
-    and the -Wno-x-partial flags go with the category.
-    Later hunk: a derived Typeable instance is an error in this compiler, so
-    1 module loses the Typeable of its deriving clauses and standalone
-    declarations (and the import it alone used).
 - name: mono-traversable
   version: 1.0.21.0
   tier: 2
@@ -8039,73 +7447,6 @@ packages:
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used); the libtests copy carries
     the same edit.
-- name: operational
-  version: 0.2.4.2
-  tier: 2
-  role: dep
-  expected: ok
-  path: operational
-  source:
-    git: https://github.com/HeinrichApfelmus/operational.git
-    tag: v0.2.4.2
-  tests: false
-- name: optics-core
-  version: 0.4.2
-  tier: 2
-  role: dep
-  expected: ok
-  path: optics/optics-core
-  source:
-    git: https://github.com/well-typed/optics.git
-    tag: optics-core-0.4.2
-  tests: false
-  patched: >-
-    Later hunk: the `pattern` namespace specifier of an import or export
-    list is a parse error in this compiler, so 4 such items in 3 modules say
-    `data` instead.
-- name: optics-extra
-  version: 0.4.2.1
-  tier: 2
-  role: dep
-  expected: ok
-  path: optics/optics-extra
-  source:
-    git: https://github.com/well-typed/optics.git
-    tag: optics-core-0.4.2
-  tests: false
-  patched: >-
-    Later hunk: the `pattern` namespace specifier of an import or export
-    list is a parse error in this compiler, so 12 such items in 8 modules
-    say `data` instead.
-- name: optics-th
-  version: 0.4.1
-  tier: 2
-  role: dep
-  expected: ok
-  path: optics/optics-th
-  source:
-    git: https://github.com/well-typed/optics.git
-    tag: optics-core-0.4.2
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: Optics.TH.Internal.Utils
-    no longer lists FlexibleInstances among the extensions that LabelOptic instances
-    and field optics require, since template-haskell lost the constructor with
-    this compiler. Later hunk: nor DataKinds, MultiParamTypeClasses, or
-    TypeFamilies and GADTs among those LabelOptic instances require: the
-    constructors are gone and the extensions always on (no root depends on
-    optics-th, so this module is not built by any tier).
-- name: optional-args
-  version: 1.0.2
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/optional-args
-  source:
-    sdist: optional-args-1.0.2
-  note: >-
-    no tag for 1.0.2 in https://github.com/Gabriella439/Haskell-Optional-Args-Library.git
-  tests: false
 - name: ordered-containers
   version: 0.2.5
   tier: 2
@@ -8285,23 +7626,6 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     2 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
-- name: parseargs
-  version: 0.2.0.9
-  tier: 2
-  role: dep
-  expected: ok
-  path: parseargs
-  source:
-    git: https://github.com/BartMassey/parseargs.git
-    tag: v0.2.0.9
-  tests: false
-  patched: >-
-    this compiler's base has no head, tail, init or last, so their uses are
-    written with Data.List.NonEmpty through nonEmpty, the error written out,
-    and the -Wno-x-partial flags go with the category.
-    Later hunk: a derived Typeable instance is an error in this compiler, so
-    1 module loses the Typeable of its deriving clauses and standalone
-    declarations (and the import it alone used).
 - name: path
   version: 0.9.6
   tier: 2
@@ -8362,16 +7686,6 @@ packages:
     alternative
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
-- name: pem
-  version: 0.2.4
-  tier: 2
-  role: dep
-  expected: ok
-  path: hs-pem
-  source:
-    git: https://github.com/vincenthz/hs-pem.git
-    tag: pem-v0.2.4
-  tests: false
 - name: persistent
   version: 2.18.1.0
   tier: 2
@@ -8488,16 +7802,6 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     4 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
-- name: prettyprinter-compat-ansi-wl-pprint
-  version: 1.1.1
-  tier: 2
-  role: dep
-  expected: ok
-  path: prettyprinter/prettyprinter-compat-ansi-wl-pprint
-  source:
-    git: https://github.com/quchen/prettyprinter.git
-    tag: ansi-terminal-v1.1.4
-  tests: false
 - name: psqueues
   version: 0.2.8.3
   tier: 2
@@ -8511,16 +7815,6 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: tests/Data/PSQ/Class.hs
     writes Type for * in the kinds of the PSQ class, since StarIsType is off
-- name: pureMD5
-  version: 2.1.4
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/pureMD5
-  source:
-    sdist: pureMD5-2.1.4
-  note: no tag for 2.1.4 in https://github.com/TomMD/pureMD5.git
-  tests: false
 - name: quote-quot
   version: 0.2.2.0
   tier: 2
@@ -8574,30 +7868,6 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 2
     modules lose their fromIntegral, realToFrac, toInteger or toRational
     calls at one type.
-- name: reform
-  version: 0.2.7.6
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/reform
-  source:
-    sdist: reform-0.2.7.6
-  note: no tag for 0.2.7.6 in https://github.com/Happstack/reform.git
-  tests: false
-  patched: >-
-    this compiler's base has no head, tail, init or last, so their uses are
-    written with Data.List.NonEmpty through nonEmpty, the error written out,
-    and the -Wno-x-partial flags go with the category.
-- name: reform-happstack
-  version: 0.2.5.8
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/reform-happstack
-  source:
-    sdist: reform-happstack-0.2.5.8
-  note: no tag for 0.2.5.8 in https://github.com/Happstack/reform-happstack.git
-  tests: false
 - name: regex-compat
   version: 0.95.2.2
   tier: 2
@@ -8611,21 +7881,6 @@ packages:
   patched: >-
     A binding that shadows another is an error in this compiler, so 1 module
     renames its inner bindings.
-- name: replace-megaparsec
-  version: 1.5.0.1
-  tier: 2
-  role: dep
-  expected: ok
-  path: replace-megaparsec
-  source:
-    git: https://github.com/jamesdbrock/replace-megaparsec.git
-    tag: v1.5.0.1
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: the 4 tight or prefix
-    dots (f.g, (.f)) of 3 files take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot.
-    Later hunk: an unused package is an error in this compiler, so the library loses parser-combinators, which no module of it imports
 - name: req
   version: 3.13.4
   tier: 2
@@ -8791,16 +8046,6 @@ packages:
     at one type.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
-- name: semigroups
-  version: 0.20.1
-  tier: 2
-  role: dep
-  expected: ok
-  path: semigroups
-  source:
-    git: https://github.com/ekmett/semigroups.git
-    tag: v0.20.1
-  tests: false
 - name: serialise
   version: 0.2.6.1
   tier: 2
@@ -8886,32 +8131,6 @@ packages:
     declarations (and the import it alone used).
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 1 module has a wildcard for its.
-- name: servant-swagger
-  version: 1.2.3
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/servant-swagger
-  source:
-    sdist: servant-swagger-1.2.3
-  note: 'not a git repository: https://github.com/haskell-servant/servant.git'
-  tests: false
-  patched: >-
-    Later hunk: a derived Typeable instance is an error in this compiler, so
-    1 module loses the Typeable of its deriving clauses and standalone
-    declarations (and the import it alone used).
-- name: setenv
-  version: 0.1.1.3
-  tier: 2
-  role: dep
-  expected: ok
-  path: setenv
-  source:
-    git: https://github.com/sol/setenv.git
-    tag: 0.1.1.3
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses unix, which no module of it imports
 - name: SHA
   version: 1.6.4.4
   tier: 2
@@ -9116,20 +8335,6 @@ packages:
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 1 module has a wildcard for its.
 
-- name: sourcemap
-  version: 0.1.7
-  tier: 2
-  role: dep
-  expected: ok
-  path: sourcemap
-  source:
-    git: https://github.com/juhp/sourcemap.git
-    tag: v0.1.7
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: the one tight or
-    prefix dot (f.g, (.f)) of one file takes spaces, since this compiler
-    rejects a prefix or tight infix dot outside OverloadedRecordDot
 - name: split
   version: 0.2.5.1
   tier: 2
@@ -9201,34 +8406,6 @@ packages:
     declarations (and the import it alone used); the purescript copy carries
     the same edit.
 
-- name: string-interpolate
-  version: 1.0.0.0
-  tier: 2
-  role: dep
-  expected: ok
-  path: string-interpolate
-  source:
-    git: https://www.gitlab.com/williamyaoh/string-interpolate.git
-    tag: v1.0.0.0
-  tests: false
-  patched: >-
-    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
-    lacks
-    Later hunk: a tab character in code is an error in this compiler, so 7
-    tabs in 1 module are spaces up to the next tab stop, as the lexer read
-    them; tabs in comments and strings stay.
-    Later hunk: a binding that shadows another is an error in this compiler,
-    so 1 module renames its inner bindings.
-- name: string-qq
-  version: 0.0.6
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/string-qq
-  source:
-    sdist: string-qq-0.0.6
-  note: no tag for 0.0.6 in https://github.com/audreyt/string-qq.git
-  tests: false
 - name: stringsearch
   version: 0.3.6.6
   tier: 2
@@ -9247,43 +8424,6 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 2 modules rename their inner bindings; the purescript copy carries
     the same edit.
-- name: swagger2
-  version: 2.9.1
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/swagger2
-  source:
-    sdist: swagger2-2.9.1
-  note: no tag for 2.9.1 in https://github.com/GetShopTV/swagger2.git
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: the 53 tight or prefix
-    dots (f.g, (.f)) of 6 files take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot Later hunk: this
-    compiler's base has no head, tail, init or last, so their uses are
-    written with Data.List.NonEmpty through nonEmpty, the error written out,
-    and the -Wno-x-partial flags go with the category.
-    Later hunk: a derived Typeable instance is an error in this compiler, so
-    1 module loses the Typeable of its deriving clauses and standalone
-    declarations (and the import it alone used).
-- name: syb-with-class
-  version: 0.6.1.14
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/syb-with-class
-  source:
-    sdist: syb-with-class-0.6.1.14
-  note: no tag for 0.6.1.14 in https://github.com/Happstack/syb-with-class.git
-  tests: false
-  patched: >-
-    this compiler's base has no head, tail, init or last, so their uses are
-    written with Data.List.NonEmpty through nonEmpty, the error written out,
-    and the -Wno-x-partial flags go with the category.
-    Later hunk: a derived Typeable instance is an error in this compiler, so
-    1 module loses the Typeable of its deriving clauses and standalone
-    declarations (and the import it alone used).
 - name: tabular
   version: 0.2.2.8
   tier: 2
@@ -9343,34 +8483,6 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 6 modules rename their inner bindings; the purescript copy carries
     the same edit.
-- name: tar
-  version: 0.7.2.0
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/tar
-  source:
-    sdist: tar-0.7.2.0
-  note: no tag for 0.7.2.0 in https://github.com/haskell/tar.git
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: the three where-bound
-    arrays of the string table's finalise are annotated, since without the
-    monomorphism restriction, which this compiler no longer has, their array
-    types generalise and are ambiguous. Later hunk: a pattern binding or a
-    lambda whose pattern can fail is an error in this compiler, so the
-    matches of Codec/Archive/Tar/Index/StringTable.hs get an error
-    alternative; the cabal copy carries the same edit Later hunk: copies of
-    it under projects/*/vendored/: this compiler's base has no head, tail,
-    init or last, so their uses are written with Data.List.NonEmpty through
-    nonEmpty, the error written out, and the flags go with the category.
-    Later hunk: an unrecognised pragma is an error in this compiler, HLINT's
-    excepted, which is what the flag hid here, so 4 modules lose
-    -Wno-unrecognised-pragmas, a flag this compiler lacks; the cabal copy
-    carries the same edit.
-    Later hunk: a binding that shadows another is an error in this compiler,
-    so 1 module renames its inner bindings; the cabal copy carries the same
-    edit.
 - name: tasty-hedgehog
   version: 1.4.0.2
   tier: 2
@@ -9634,39 +8746,6 @@ packages:
     Later hunk: an unrecognised pragma is an error in this compiler, HLINT's
     excepted, which is what the flag hid here, so 1 module loses
     -Wno-unrecognised-pragmas, a flag this compiler lacks.
-- name: traverse-with-class
-  version: 1.0.1.1
-  tier: 2
-  role: dep
-  expected: ok
-  path: traverse-with-class
-  source:
-    git: https://github.com/feuerbach/traverse-with-class.git
-    tag: v1.0.1.1
-  tests: false
-- name: turtle
-  version: 1.6.2
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/turtle
-  source:
-    sdist: turtle-1.6.2
-  note: no tag for 1.6.2 in https://github.com/Gabriella439/turtle.git
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: an instance that
-    leaves out a method is an error in this compiler, so the Num instances
-    of Turtle.Pattern and Turtle.Shell get abs, signum and negate as error
-    calls and the two modules lose their -fno-warn-missing-methods pragma
-    Later hunk: this compiler's base has no head, tail, init or last, so
-    their uses are written with Data.List.NonEmpty through nonEmpty, the
-    error written out, and the -Wno-x-partial flags go with the category.
-    Later hunk: a derived Typeable instance is an error in this compiler, so
-    2 modules lose the Typeable of their deriving clauses and standalone
-    declarations (and the import it alone used).
-    Later hunk: a binding that shadows another is an error in this compiler
-    and -Wno-name-shadowing is gone with the flag, so 1 file drops it.
 - name: typst
   version: 0.12.1
   tier: 2
@@ -9821,31 +8900,6 @@ packages:
     so 14 modules rename their inner bindings; the purescript copy carries
     the same edit.
 
-- name: universe-base
-  version: 1.1.4
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/universe-base
-  source:
-    sdist: universe-base-1.1.4
-  note: no tag for 1.1.4 in https://github.com/dmwit/universe.git
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: the where-bound
-    monoUniverse of four instances is annotated with the instance's key
-    type, since without the monomorphism restriction, which this compiler no
-    longer has, it generalises and is ambiguous Later hunk: this compiler's
-    base has no head, tail, init or last, so their uses are written with
-    Data.List.NonEmpty through nonEmpty, the error written out, and the
-    flags go with the category (also its copies under
-    projects/*/vendored/).
-    Later hunk: an unused pattern variable is an error in this compiler, so
-    Helpers writes the pattern variables nothing uses as wildcards; the
-    cabal copy carries the same edit
-    Later hunk: a binding that shadows another is an error in this compiler,
-    so 1 module renames its inner bindings; the cabal copy carries the same
-    edit.
 - name: unix-time
   version: 0.6.0
   tier: 2
@@ -9883,41 +8937,6 @@ packages:
   reason: >-
     the hspec-discover preprocessor is expected on PATH and not declared as a
     build tool, so cabal does not provide it
-- name: userid
-  version: 0.1.3.8
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/userid
-  source:
-    sdist: userid-0.1.3.8
-  note: no tag for 0.1.3.8 in https://github.com/Happstack/userid.git
-  tests: false
-  patched: >-
-    Later hunk: a derived Typeable instance is an error in this compiler, so
-    1 module loses the Typeable of its deriving clauses and standalone
-    declarations (and the import it alone used).
-- name: utility-ht
-  version: 0.0.17.2
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/utility-ht
-  source:
-    sdist: utility-ht-0.0.17.2
-  note: no tag for 0.0.17.2 in https://code.haskell.org/~thielema/utility.git
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: the one tight or
-    prefix dot (f.g, (.f)) of one file takes spaces, since this compiler
-    rejects a prefix or tight infix dot outside OverloadedRecordDot. Later
-    hunk: a pattern binding or a lambda whose pattern can fail is an error
-    in this compiler, so the matches of src/Data/List/HT/Private.hs get an
-    error alternative Later hunk: this compiler's base has no head, tail,
-    init or last, so their uses are written with Data.List.NonEmpty through
-    nonEmpty, the error written out, and the flags go with the category.
-    Later hunk: a binding that shadows another is an error in this compiler,
-    so 1 module renames its inner bindings.
 - name: vault
   version: 0.3.2.0
   tier: 2
@@ -9972,20 +8991,6 @@ packages:
     git: https://github.com/tsurucapital/vector-th-unbox.git
     tag: v0.2.2
   tests: false
-- name: void
-  version: 0.7.4
-  tier: 2
-  role: dep
-  expected: ok
-  path: void
-  source:
-    git: https://github.com/ekmett/void.git
-    tag: v0.7.4
-  tests: false
-  patched: >-
-    Later hunk: a derived Typeable instance is an error in this compiler, so
-    1 module loses the Typeable of its deriving clauses and standalone
-    declarations (and the import it alone used).
 - name: vty
   version: '6.7'
   tier: 2
@@ -10150,67 +9155,6 @@ packages:
     PathInfo writes the pattern variables nothing uses as wildcards
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
-- name: web-routes-boomerang
-  version: 0.28.4.5
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/web-routes-boomerang
-  source:
-    sdist: web-routes-boomerang-0.28.4.5
-  note: no tag for 0.28.4.5 in https://github.com/happstack/web-routes-boomerang.git
-  tests: false
-  patched: >-
-    this compiler's base has no head, tail, init or last, so their uses are
-    written with Data.List.NonEmpty through nonEmpty, the error written out,
-    and the -Wno-x-partial flags go with the category.
-- name: web-routes-happstack
-  version: 0.23.12.4
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/web-routes-happstack
-  source:
-    sdist: web-routes-happstack-0.23.12.4
-  note: >-
-    no tag for 0.23.12.4 in https://github.com/Happstack/web-routes-happstack.git
-  tests: false
-- name: web-routes-th
-  version: 0.22.8.3
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/web-routes-th
-  source:
-    sdist: web-routes-th-0.22.8.3
-  note: no tag for 0.22.8.3 in https://github.com/happstack/web-routes-th.git
-  tests: false
-  patched: >-
-    an unused pattern variable is an error in this compiler, so TH writes
-    the pattern variables nothing uses as wildcards
-    Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 5 dead definitions of Web/Routes/TH.hs
-    join the export list.
-
-- name: weigh
-  version: 0.0.18
-  tier: 2
-  role: dep
-  expected: ok
-  path: vendored/weigh
-  source:
-    sdist: weigh-0.0.18
-  note: no source repository listed
-  tests: false
-  patched: >-
-    this compiler's base has no head, tail, init or last, so their uses are
-    written with Data.List.NonEmpty through nonEmpty, the error written out,
-    and the -Wno-x-partial flags go with the category.
-    Later hunk: a local pattern binding is generalised only when its free
-    variables are closed in this compiler (MonoLocalBinds is hard-coded on),
-    so Weigh's binding of the WEIGH_CASE label and path, whose element type
-    it no longer generalises, becomes a case on `[String]` with an error
-    alternative.
 - name: wizards
   version: 1.0.3
   tier: 2
@@ -10312,30 +9256,6 @@ packages:
     hunk: this compiler's base has no head, tail, init or last, so their
     uses are written with Data.List.NonEmpty through nonEmpty, the error
     written out, and the flags go with the category.
-- name: x509-store
-  version: 1.6.9
-  tier: 2
-  role: dep
-  expected: ok
-  path: hs-certificate/x509-store
-  source:
-    git: https://github.com/vincenthz/hs-certificate.git
-    tag: x509-v1.7.7
-  tests: false
-- name: x509-validation
-  version: 1.6.12
-  tier: 2
-  role: dep
-  expected: ok
-  path: hs-certificate/x509-validation
-  source:
-    git: https://github.com/vincenthz/hs-certificate.git
-    tag: x509-v1.7.7
-  tests: false
-  patched: >-
-    this compiler's base has no head, tail, init or last, so their uses are
-    written with Data.List.NonEmpty through nonEmpty, the error written out,
-    and the -Wno-x-partial flags go with the category.
 - name: xdg-basedir
   version: 0.2.2
   tier: 2
@@ -10568,23 +9488,6 @@ packages:
     deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses xml-types, which no module of it imports.
     Later hunk: an unused pattern variable is an error in this compiler, so
     Test writes the pattern variables nothing uses as wildcards
-- name: zinza
-  version: 0.2.1
-  tier: 2
-  role: dep
-  expected: ok
-  path: zinza
-  source:
-    git: https://github.com/phadej/zinza.git
-    tag: v0.2.1
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: the type variable of simpleConfig
-    is given kind Type, since PolyKinds is always on in this compiler and Typeable
-    of a poly-kinded variable is rejected.
-    Later hunk: the one tight or prefix dot (f.g, (.f)) of one file takes
-    spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
 - name: zip-archive
   version: '0.5'
   tier: 2

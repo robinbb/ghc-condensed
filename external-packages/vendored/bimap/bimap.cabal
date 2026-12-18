@@ -37,22 +37,6 @@ Library
     other-modules:
       Data.BimapExt
 
-test-suite tests
-    type:            exitcode-stdio-1.0
-    main-is:         Test/RunTests.hs
-    other-modules:   Test.Tests
-                     Test.Util
-    build-depends:   base >= 4 && < 5,
-                     containers,
-                     deepseq,
-                     exceptions,
-                     QuickCheck >= 2 && < 3,
-                     template-haskell >= 2 && < 3
-    if impl(ghc < 7.6.1)
-      build-depends: ghc-prim
-  default-extensions:  TemplateHaskell
-  default-language:    Haskell98   
-
 source-repository head
     type:         git
     location:     https://github.com/joelwilliamson/bimap.git

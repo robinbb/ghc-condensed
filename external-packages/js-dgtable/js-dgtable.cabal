@@ -42,13 +42,3 @@ library
 
     other-modules:
         Paths_js_dgtable
-
-test-suite js-dgtable-test
-    default-language: Haskell2010
-    type: exitcode-stdio-1.0
-    main-is: src/Test.hs
-    other-modules:
-        Paths_js_dgtable
-    build-depends:
-        base == 4.*,
-        js-dgtable

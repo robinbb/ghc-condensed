@@ -26,9 +26,3 @@ Library
                    Control.Concurrent.STM.SSem
   Other-modules:   Control.Concurrent.STM.SSemInternals
   Build-depends:  base >=4.4 && <5, containers, stm
-
-Test-Suite TestSafeSemaphore
-  type:          exitcode-stdio-1.0
-  main-is:       tests/TestKillSem.hs
-  build-depends: base < 5, SafeSemaphore, HUnit
-

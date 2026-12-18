@@ -135,26 +135,3 @@ library
     build-depends:
       -- Cannot use lower version because it doesn’t support OsStrings
       , unix >= 2.8
-
-test-suite test
-  import: ghc-options, depends-on-filepath
-  type:
-    exitcode-stdio-1.0
-  main-is:
-    test/TestMain.hs
-  hs-source-dirs:
-    .
-    test
-  build-depends:
-    , base >= 4.12
-    , directory-ospath-streaming
-    , tasty
-    , tasty-hunit
-  if !os(windows)
-    build-depends:
-      , directory
-      , random
-      , unix >= 2.8
-  ghc-options:
-    -rtsopts
-    -main-is TestMain

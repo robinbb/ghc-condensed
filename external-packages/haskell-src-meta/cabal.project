@@ -1,3 +1,0 @@
-packages: */*.cabal
-package haskell-src-meta
-  ghc-options: -Wall -Wcompat -Werror

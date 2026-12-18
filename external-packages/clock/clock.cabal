@@ -116,16 +116,3 @@ test-suite test
       , tasty >= 0.10
       , tasty-quickcheck
       , clock
-
-benchmark benchmarks
-    default-language: Haskell2010
-    type:
-      exitcode-stdio-1.0
-    hs-source-dirs:
-      bench
-    main-is:
-      benchmarks.hs
-    build-depends:
-        base
-      , criterion
-      , clock

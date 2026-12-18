@@ -57,14 +57,3 @@ library
                      , bytestring        >= 0.10   && < 0.13
                      , isocline          >= 1.0    && < 1.1
                      , lua               >= 2.3    && < 2.4
-
-executable luarepl
-  import:              common-options
-  hs-source-dirs:      app
-  main-is:             luarepl.hs
-  ghc-options:         -rtsopts -with-rtsopts=-A8m -threaded
-  if flag(executable)
-    buildable:           True
-    build-depends:       hslua-repl
-  else
-   buildable:            False

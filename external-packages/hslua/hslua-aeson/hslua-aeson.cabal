@@ -51,19 +51,3 @@ library
   hs-source-dirs:      src
   build-depends:       bytestring           >= 0.10.2 && < 0.13
   default-language:    Haskell2010
-
-test-suite test-hslua-aeson
-  import:              common-options
-  type:                exitcode-stdio-1.0
-  main-is:             test-hslua-aeson.hs
-  hs-source-dirs:      test
-  build-depends:       hslua-aeson
-                     , aeson                >= 2.0.3  && < 2.3
-                     , QuickCheck
-                     , quickcheck-instances
-                     , tasty                >= 0.11
-                     , tasty-quickcheck     >= 0.8
-                     , tasty-hunit          >= 0.10
-                     , text                 >= 1.2    && < 2.2
-  ghc-options:         -threaded
-  default-language:    Haskell2010

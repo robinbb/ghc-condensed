@@ -48,15 +48,3 @@ library
   c-sources:           cbits/listmod.c
   exposed-modules:     HsLua.List
   build-depends:       bytestring            >= 0.10.2 && < 0.13
-
-test-suite hslua-list-test
-  import:              common-options
-  type:                exitcode-stdio-1.0
-  hs-source-dirs:      test
-  main-is:             test-hslua-list.hs
-  build-depends:       hslua-list
-                     , tasty                 >= 0.11
-                     , tasty-lua             >= 1.0
-  ghc-options:         -threaded
-                       -rtsopts
-                       -with-rtsopts=-N

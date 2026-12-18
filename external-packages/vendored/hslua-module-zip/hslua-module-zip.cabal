@@ -57,17 +57,3 @@ library
                      , text              >= 1.2    && < 2.2
                      , time              >= 1.5    && < 1.16
                      , zip-archive       >= 0.4    && < 0.6
-
-test-suite hslua-module-zip-test
-  import:              common-options
-  type:                exitcode-stdio-1.0
-  hs-source-dirs:      test
-  main-is:             test-hslua-module-zip.hs
-  build-depends:       hslua-module-zip
-                     , hslua-module-system
-                     , tasty
-                     , tasty-hunit
-                     , tasty-lua         >= 1.0    && < 1.2
-  ghc-options:         -threaded
-                       -rtsopts
-                       -with-rtsopts=-N

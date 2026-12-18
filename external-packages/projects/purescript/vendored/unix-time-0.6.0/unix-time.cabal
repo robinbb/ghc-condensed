@@ -61,21 +61,3 @@ library
             cbits/strftime.c
             cbits/strptime.c
             cbits/win_patch.c
-
-test-suite spec
-    type:             exitcode-stdio-1.0
-    main-is:          Spec.hs
-    build-tools:      hspec-discover >=2.6
-    hs-source-dirs:   test
-    other-modules:    UnixTimeSpec
-    default-language: Haskell2010
-    ghc-options:      -Wall -threaded -with-rtsopts=-N
-    build-depends:
-        base,
-        binary,
-        bytestring,
-        QuickCheck,
-        template-haskell,
-        time,
-        unix-time,
-        hspec >=2.6

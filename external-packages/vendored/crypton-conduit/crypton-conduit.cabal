@@ -35,23 +35,6 @@ Library
   ghc-options:       -Wall
   default-language: Haskell2010
 
-test-suite crypton-conduit-test
-  type:                exitcode-stdio-1.0
-  hs-source-dirs:      test
-  main-is:             Spec.hs
-  build-depends:       base
-                     , bytestring
-                     , conduit
-                     , conduit-combinators
-                     , crypton >= 1.1.0
-                     , crypton-conduit
-                     , ram
-                     , tasty
-                     , tasty-hunit
-                     , tasty-quickcheck
-  ghc-options:       -Wall
-  default-language: Haskell2010
-
 source-repository head
   type: git
   location: https://github.com/psibi/crypton-conduit

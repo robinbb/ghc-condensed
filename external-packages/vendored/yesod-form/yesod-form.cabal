@@ -71,17 +71,6 @@ library
                      -- FIXME Yesod.Helpers.Crud
     ghc-options:     -Wall
 
-test-suite test
-    default-language: Haskell2010
-    type: exitcode-stdio-1.0
-    main-is: main.hs
-    hs-source-dirs: test
-    build-depends:          base
-                          , yesod-form
-                          , time
-                          , hspec
-                          , text
-
 source-repository head
   type:     git
   location: https://github.com/yesodweb/yesod

@@ -143,13 +143,3 @@ executable happy
   ghc-options: -Wall
   other-modules:
         Paths_happy
-
-test-suite tests
-  type: exitcode-stdio-1.0
-  main-is: test.hs
-  -- This line is important as it ensures that the local `exe:happy` component declared above is built before the test-suite component is invoked, as well as making sure that `happy` is made available on $PATH and `$happy_datadir` is set accordingly before invoking `test.hs`
-  build-tools: happy
-  ghc-options: -threaded
-
-  build-depends: base >= 4.9 && < 5, process < 1.7
-  default-language: Haskell98

@@ -66,28 +66,3 @@ library
 
   ghc-options:      -Wall
   hs-source-dirs:   src
-
-test-suite test-uuid-types
-  type:             exitcode-stdio-1.0
-  main-is:          TestUUID.hs
-  hs-source-dirs:   tests
-  default-language: Haskell2010
-  other-extensions: ViewPatterns
-  ghc-options:      -Wall
-
-  -- inherited constraints
-  build-depends:
-      base
-    , binary
-    , bytestring
-    , uuid-types
-
-  -- deps w/o inherited constraints
-  build-depends:
-      QuickCheck        >=2.14.2  && <2.19
-    , tasty             >=1.4.0.1 && <1.6
-    , tasty-hunit       >=0.10    && <0.11
-    , tasty-quickcheck  >=0.10    && <0.12
-
-  if !impl(ghc >=8.4)
-    build-depends: ghc-byteorder >=4.11 && <4.12

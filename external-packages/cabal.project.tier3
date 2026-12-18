@@ -3,7 +3,6 @@
 packages:
   DAV
   Diff
-  HTTP
   HUnit
   OneTuple
   Shelly.hs
@@ -18,12 +17,10 @@ packages:
   alga
   ansi-terminal/ansi-terminal
   ansi-terminal/ansi-terminal-types
-  ansi-wl-pprint
   appar
   asciidoc-hs
   assoc
   attoparsec
-  authenticate/authenticate
   authenticate/authenticate-oauth
   aws
   base-compat/base-compat
@@ -48,7 +45,6 @@ packages:
   cassava-megaparsec
   cborg/cborg
   character-ps
-  charset
   citeproc
   clock
   code-page
@@ -60,7 +56,6 @@ packages:
   constraints
   contravariant
   control-monad-free
-  convertible
   criterion
   criterion/criterion-measurement
   crypto-token
@@ -74,17 +69,13 @@ packages:
   crypton-pem
   crypton-socks
   cryptonite
-  cryptostore
   data-default
   data-fix
-  data-lens-light
   dec
-  directory-tree
   disk-free-space
   distributive
   djoths
   doclayout
-  docopt.hs
   doctemplates
   edit-distance
   either
@@ -101,15 +92,12 @@ packages:
   generic-data
   generic-deriving
   generic-lens/generic-lens-core
-  generic-random
   generically
   generics-sop/generics-sop
   generics-sop/sop-core
-  ghc-paths
   gitrev
   glob
   gridtables
-  hackage-security/hackage-security
   hakyll
   half
   happstack-static-routing
@@ -118,11 +106,9 @@ packages:
   haskell-filesystem/system-filepath
   haskell-hedgehog/hedgehog
   haskell-lexer
-  haskell-src
   haskell-src-exts
   haskell-src-meta/haskell-src-meta
   heaps
-  heist
   hinotify
   hledger-flow
   hledger-iadd
@@ -135,11 +121,8 @@ packages:
   hs-asn1/parse
   hs-asn1/types
   hs-byteable
-  hs-certificate/x509-store
-  hs-certificate/x509-validation
   hs-crypto-pubkey-types
   hs-memory
-  hs-pem
   hs-tls/ech-config
   hs-tls/tls
   hsc2hs
@@ -182,11 +165,9 @@ packages:
   iproute
   ipynb
   isocline
-  ixset-typed
   js-dgtable
   js-flot
   js-jquery
-  json
   kan-extensions
   lens
   lifted-async
@@ -195,7 +176,6 @@ packages:
   list-tries
   logict
   lrucache
-  map-syntax
   math-functions
   megaparsec
   microlens/microlens
@@ -204,10 +184,8 @@ packages:
   microlens/microlens-platform
   microlens/microlens-th
   microstache
-  mime-mail/mime-mail
   missingh
   modern-uri
-  monad-peel
   mtl-compat
   multipart
   mwc-random
@@ -215,17 +193,12 @@ packages:
   network-info
   network-run
   network-uri
-  operational
   optics/indexed-profunctors
-  optics/optics-core
-  optics/optics-extra
-  optics/optics-th
   pandoc-lua-marshal
   pandoc-types
   pandoc/pandoc-cli
   pandoc/pandoc-lua-engine
   pandoc/pandoc-server
-  parseargs
   parser-combinators
   path-io
   path-pieces
@@ -234,7 +207,6 @@ packages:
   pretty-simple
   prettyprinter/prettyprinter
   prettyprinter/prettyprinter-ansi-terminal
-  prettyprinter/prettyprinter-compat-ansi-wl-pprint
   profunctors
   psqueues
   qc-instances
@@ -246,7 +218,6 @@ packages:
   regex-compat
   regex-posix
   regex-tdfa
-  replace-megaparsec
   req
   retry
   safe
@@ -254,12 +225,10 @@ packages:
   safecopy
   scientific
   semigroupoids
-  semigroups
   servant/servant
   servant/servant-client
   servant/servant-client-core
   servant/servant-server
-  setenv
   shake
   shellcheck
   show-combinators
@@ -272,12 +241,10 @@ packages:
   skylighting/skylighting-format-latex
   skylighting/skylighting-format-typst
   some
-  sourcemap
   splitmix
   statistics
   stm-chans
   streaming-commons
-  string-interpolate
   syb
   tabular
   tagsoup
@@ -306,7 +273,6 @@ packages:
   toml-reader
   transformers-base
   transformers-compat
-  traverse-with-class
   typst-hs
   typst-symbols
   unbounded-delays
@@ -326,11 +292,8 @@ packages:
   vector-th-unbox
   vector/vector
   vector/vector-stream
-  vendored/Chart
   vendored/ChasingBottoms
-  vendored/Crypto
   vendored/Decimal
-  vendored/HStringTemplate
   vendored/HsOpenSSL
   vendored/IfElse
   vendored/JuicyPixels
@@ -350,7 +313,6 @@ packages:
   vendored/bimap
   vendored/blake3
   vendored/bloomfilter
-  vendored/boomerang
   vendored/byteorder
   vendored/case-insensitive
   vendored/cereal
@@ -374,7 +336,6 @@ packages:
   vendored/data-default-class
   vendored/dense-linear-algebra
   vendored/digest
-  vendored/directory-ospath-streaming
   vendored/dlist
   vendored/easy-file
   vendored/encoding
@@ -389,12 +350,10 @@ packages:
   vendored/foldl
   vendored/fsnotify
   vendored/generic-lens
-  vendored/ghc-hs-meta
   vendored/git-annex
   vendored/git-lfs
   vendored/githash
   vendored/haddock-library
-  vendored/happstack
   vendored/happstack-fastcgi
   vendored/happstack-hamlet
   vendored/happstack-jmacro
@@ -403,37 +362,28 @@ packages:
   vendored/happstack-server-tls
   vendored/happy
   vendored/happy-lib
-  vendored/harp
   vendored/hashable
   vendored/hashtables
   vendored/hjsmin
   vendored/hledger-ui
-  vendored/hostname
   vendored/hourglass
   vendored/hpke
-  vendored/hscolour
   vendored/hslua-module-zip
-  vendored/hsx2hs
   vendored/html
   vendored/html-conduit
   vendored/http-client
   vendored/http-client-restricted
   vendored/http-client-tls
   vendored/http-conduit
-  vendored/iconv
-  vendored/insert-ordered-containers
-  vendored/interpolatedstring-perl6
   vendored/jira-wiki-markup
   vendored/jmacro
   vendored/js-chart
-  vendored/jwt
   vendored/language-javascript
   vendored/libyaml
   vendored/libyaml-clib
   vendored/lift-type
   vendored/lucid
   vendored/magic
-  vendored/managed
   vendored/mime-types
   vendored/mmorph
   vendored/monad-control
@@ -447,7 +397,6 @@ packages:
   vendored/nothunks
   vendored/old-locale
   vendored/old-time
-  vendored/optional-args
   vendored/optparse-applicative
   vendored/ordered-containers
   vendored/pandoc
@@ -457,21 +406,16 @@ packages:
   vendored/persistent-sqlite
   vendored/pretty-show
   vendored/primitive
-  vendored/pureMD5
   vendored/quickcheck-classes-base
   vendored/quote-quot
   vendored/ram
   vendored/random
   vendored/recv
-  vendored/reform
-  vendored/reform-happstack
   vendored/sandi
   vendored/sdl2
   vendored/sendfile
   vendored/serialise
-  vendored/servant-swagger
   vendored/shakespeare
-  vendored/simple-reflect
   vendored/singleton-bool
   vendored/skein
   vendored/skylighting
@@ -479,20 +423,14 @@ packages:
   vendored/socks
   vendored/split
   vendored/strict
-  vendored/string-qq
   vendored/stringsearch
-  vendored/swagger2
-  vendored/syb-with-class
   vendored/tagged
-  vendored/tar
   vendored/tasty
-  vendored/tasty-bench
   vendored/tasty-hunit
   vendored/tasty-hunit-compat
   vendored/tasty-quickcheck
   vendored/tasty-rerun
   vendored/tasty-smallcheck
-  vendored/test-framework
   vendored/text-ansi
   vendored/text-builder-linear
   vendored/text-conversions
@@ -502,21 +440,13 @@ packages:
   vendored/timeit
   vendored/tls-session-manager
   vendored/torrent
-  vendored/turtle
   vendored/typed-process
   vendored/uglymemo
-  vendored/universe-base
   vendored/unliftio
   vendored/unliftio-core
-  vendored/userid
-  vendored/utility-ht
   vendored/vty-crossplatform
   vendored/wai-logger
   vendored/web-routes
-  vendored/web-routes-boomerang
-  vendored/web-routes-happstack
-  vendored/web-routes-th
-  vendored/weigh
   vendored/witherable
   vendored/wizards
   vendored/wl-pprint-annotated
@@ -532,7 +462,6 @@ packages:
   vendored/yesod-persistent
   vendored/yesod-static
   vendored/yesod-test
-  void
   vty
   vty-unix
   wai-cors
@@ -552,7 +481,6 @@ packages:
   yaml/yaml
   yamlet
   yamlet/yamlet-aeson
-  zinza
   zip-archive
   zlib/zlib
 

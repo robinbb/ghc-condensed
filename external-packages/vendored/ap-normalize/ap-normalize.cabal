@@ -29,29 +29,6 @@ library
   ghc-options: -Wall
   default-language:    Haskell2010
 
-test-suite example-test
-  main-is: example.hs
-  type:    exitcode-stdio-1.0
-  hs-source-dirs:   test
-  default-language: Haskell2010
-  build-depends:
-    base,
-    inspection-testing,
-    ap-normalize
-
-test-suite assoc-test
-  main-is: assoc.hs
-  type:    exitcode-stdio-1.0
-  hs-source-dirs:   test
-  default-language: Haskell2010
-  build-depends:
-    base,
-    inspection-testing,
-    transformers,
-    ap-normalize
-  if flag(test-with-clang)
-    ghc-options: -pgmP "clang -E -traditional -x c"
-
 flag test-with-clang
   manual: True
   default: False

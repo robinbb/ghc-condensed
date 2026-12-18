@@ -80,37 +80,6 @@ Library
         Data.IntPSQ.Internal
         Data.OrdPSQ.Internal
 
-Benchmark psqueues-benchmarks
-    Default-language: Haskell2010
-    Ghc-options:      -Wall
-    Hs-source-dirs:   src benchmarks
-    Main-is:          Main.hs
-    Type:             exitcode-stdio-1.0
-
-    Other-modules:
-        BenchmarkTypes
-        Data.BitUtil
-        Data.HashPSQ
-        Data.HashPSQ.Benchmark
-        Data.HashPSQ.Internal
-        Data.IntPSQ
-        Data.IntPSQ.Benchmark
-        Data.IntPSQ.Internal
-        Data.OrdPSQ
-        Data.OrdPSQ.Benchmark
-        Data.OrdPSQ.Internal
-        Data.PSQueue.Benchmark
-
-    Build-depends:
-          criterion            >= 0.8
-        , PSQueue              >= 1.1
-        , random               >= 1.0
-
-        , base
-        , deepseq
-        , hashable
-        , psqueues
-
 Test-suite psqueues-tests
     Cpp-options:      -DTESTING -DSTRICT
     Default-language: Haskell2010

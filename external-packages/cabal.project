@@ -12,7 +12,6 @@ packages:
   alga
   ansi-terminal/ansi-terminal
   ansi-terminal/ansi-terminal-types
-  ansi-wl-pprint
   assoc
   attoparsec
   base-compat/base-compat
@@ -36,7 +35,6 @@ packages:
   free
   generic-deriving
   generic-lens/generic-lens-core
-  generic-random
   generically
   glob
   happstack-static-routing
@@ -136,8 +134,6 @@ packages:
   vendored/happy
   vendored/happy-lib
   vendored/hashable
-  vendored/hostname
-  vendored/hsx2hs
   vendored/html
   vendored/monad-control
   vendored/network
@@ -152,17 +148,14 @@ packages:
   vendored/random
   vendored/sendfile
   vendored/shakespeare
-  vendored/simple-reflect
   vendored/smallcheck
   vendored/strict
   vendored/tagged
   vendored/tasty
-  vendored/tasty-bench
   vendored/tasty-hunit
   vendored/tasty-hunit-compat
   vendored/tasty-quickcheck
   vendored/tasty-smallcheck
-  vendored/test-framework
   vendored/time-compat
   vendored/typed-process
   vendored/unliftio-core

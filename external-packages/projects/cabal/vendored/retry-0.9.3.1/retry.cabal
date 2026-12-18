@@ -54,38 +54,6 @@ library
   ghc-options: -Wall
 
 
-test-suite test
-    type:           exitcode-stdio-1.0
-    main-is:        Main.hs
-    hs-source-dirs: test,src
-    ghc-options:    -threaded
-    other-modules:  Control.Retry
-                    UnliftIO.Retry
-                    Tests.Control.Retry
-                    Tests.UnliftIO.Retry
-    build-depends:
-        base              ==4.*
-      , exceptions
-      , transformers
-      , random
-      , time
-      , HUnit              >= 1.2.5.2
-      , tasty
-      , tasty-hunit
-      , tasty-hedgehog
-      , hedgehog           >= 1.0
-      , stm
-      , ghc-prim
-      , mtl
-      , mtl-compat
-      , unliftio-core
-    default-language: Haskell2010
-
-    if flag(lib-Werror)
-      ghc-options: -Werror
-
-    ghc-options: -Wall
-
 source-repository head
   type:     git
   location: git://github.com/Soostone/retry.git

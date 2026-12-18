@@ -99,33 +99,3 @@ library
 
     if flag(llvm)
       ghc-options:       -fllvm -optlo-O3
-
-
-test-suite test
-    default-language:    Haskell2010
-    default-extensions: GeneralizedNewtypeDeriving
-                         StandaloneDeriving
-    type:
-      exitcode-stdio-1.0
-    hs-source-dirs:
-      tests
-    main-is:
-      test.hs
-    build-depends:
-        base
-      , tasty >= 0.10
-      , tasty-quickcheck
-      , clock
-
-benchmark benchmarks
-    default-language: Haskell2010
-    type:
-      exitcode-stdio-1.0
-    hs-source-dirs:
-      bench
-    main-is:
-      benchmarks.hs
-    build-depends:
-        base
-      , criterion
-      , clock

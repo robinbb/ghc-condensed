@@ -1,5 +1,0 @@
-int main() {
-{% for license in licenses %}
-  printf("{{license.con}}\n");
-{% endfor %}
-}

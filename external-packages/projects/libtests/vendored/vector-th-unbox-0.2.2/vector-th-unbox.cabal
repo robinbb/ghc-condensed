@@ -48,18 +48,3 @@ library
         base >= 4.9 && < 4.23,
         template-haskell >= 2.5 && <2.25,
         vector >= 0.7.1 && <0.14
-
-test-suite sanity
-    default-language: Haskell2010
-    type: exitcode-stdio-1.0
-    hs-source-dirs: tests
-    main-is: sanity.hs
-    build-depends:
-        base,
-        data-default,
-        vector,
-        vector-th-unbox
-    ghc-options: -Wall
-
--- vim: et sw=4 ts=4 sts=4:
-

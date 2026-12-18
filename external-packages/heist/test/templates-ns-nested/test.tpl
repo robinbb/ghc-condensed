@@ -1,1 +1,0 @@
-<div><h:foo/></div>

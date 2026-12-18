@@ -99,21 +99,3 @@ test-suite test-hslua
                      , text                     >= 1.2    && < 2.2
   other-extensions: OverloadedStrings
                      , TypeApplications
-
-executable hslua
-  import:              common-options
-  hs-source-dirs:      app
-  main-is:             hslua.hs
-  ghc-options:         -rtsopts -with-rtsopts=-A8m -threaded
-  if flag(executable)
-    buildable:           True
-    build-depends:       hslua-cli
-                       , hslua-core
-                       , hslua-packaging
-                       , hslua-module-path
-                       , hslua-module-system
-                       , hslua-module-text
-                       , hslua-module-version
-                       , hslua-module-zip
-  else
-   buildable:            False

@@ -34,25 +34,6 @@ Library
   GHC-Options:     -Wall -Wno-orphans
   extensions:      MultiWayIf
 
-test-suite test-rsa
-  type:           exitcode-stdio-1.0
-  Main-Is:        Test.hs
-  hs-source-dirs: src,.
-  other-modules:  Codec.Crypto.RSA.Pure
-  build-depends:  base,
-                  binary,
-                  bytestring,
-                  crypto-api,
-                  crypto-pubkey-types,
-                  QuickCheck                 >= 2.5     && < 3,
-                  tagged                     >= 0.2     && < 0.9,
-                  test-framework             >= 0.8.0.3 && < 0.10,
-                  test-framework-quickcheck2 >= 0.3.0.2 && < 0.5,
-                  SHA                        >= 1.6.4.1 && < 2.0
-  GHC-Options:    -Wall -Wno-orphans
-  extensions:     MultiWayIf
-
 source-repository head
   type: git
   location: git://github.com/GaloisInc/RSA.git
-

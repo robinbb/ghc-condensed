@@ -66,14 +66,3 @@ Library
 
         Ghc-Options:            -Wall
         Default-Language:       Haskell2010
-
-Executable ansi-terminal-example
-        Hs-Source-Dirs:         app
-        Main-Is:                Example.hs
-        Build-Depends:          base >= 4.8.0.0 && < 5
-                              , ansi-terminal
-                              , colour
-        Ghc-Options:            -Wall
-        if !flag(example)
-            Buildable:          False
-        Default-Language:       Haskell2010

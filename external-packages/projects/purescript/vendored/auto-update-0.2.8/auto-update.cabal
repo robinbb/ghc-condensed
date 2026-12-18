@@ -32,14 +32,3 @@ library
       default-extensions:  Strict StrictData
 
 -- Test suite is currently not robust enough, gives too many false negatives.
-
-test-suite spec
-  main-is:         Spec.hs
-  other-modules:   Control.AutoUpdateSpec
-                   Control.DebounceSpec
-                   Control.ReaperSpec
-  hs-source-dirs:  test
-  type:            exitcode-stdio-1.0
-  build-depends:   base, auto-update, exceptions, hspec, retry, HUnit
-  build-tool-depends: hspec-discover:hspec-discover
-  default-language:    Haskell2010

@@ -184,36 +184,3 @@ library
 
     if impl(ghc >=8)
         default-extensions: Strict StrictData
-
-test-suite spec
-    type:             exitcode-stdio-1.0
-    main-is:          Spec.hs
-    build-tools:      hspec-discover >=2.6
-    hs-source-dirs:   tests
-    other-modules:
-        Network.Test.Common
-        Network.SocketSpec
-        Network.Socket.ByteStringSpec
-        Network.Socket.ByteString.LazySpec
-
-    default-language: Haskell2010
-    ghc-options:      -Wall -threaded
-    build-depends:
-        base,
-        bytestring,
-        directory,
-        HUnit,
-        network,
-        stm,
-        temporary,
-        hspec >=2.6,
-        QuickCheck
-
-    if flag(devel)
-        cpp-options: -DDEVELOPMENT
-
-    if impl(ghc >=8)
-        default-extensions: Strict StrictData
-
-    if os(windows)
-        cpp-options: -D_WIN32

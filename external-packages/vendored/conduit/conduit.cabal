@@ -117,33 +117,6 @@ test-suite conduit-test
 --     main-is:        utf8-memory-usage.hs
 --     ghc-options:    -Wall -O2 -with-rtsopts=-s
 
-benchmark optimize-201408
-    default-language:    Haskell2010
-    type: exitcode-stdio-1.0
-    hs-source-dirs: benchmarks
-    build-depends:  base
-                  , conduit
-                  , vector
-                  , deepseq
-                  , containers
-                  , transformers
-                  , hspec
-                  , mwc-random
-                  , gauge
-    main-is:        optimize-201408.hs
-    ghc-options:    -Wall -O2 -rtsopts
-
-benchmark unfused
-    default-language:    Haskell2010
-    type: exitcode-stdio-1.0
-    hs-source-dirs: benchmarks
-    build-depends:  base
-                  , conduit
-                  , gauge
-                  , transformers
-    main-is:        unfused.hs
-    ghc-options:    -Wall -O2 -rtsopts
-
 source-repository head
   type:     git
   location: git://github.com/snoyberg/conduit.git

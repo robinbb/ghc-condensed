@@ -57,18 +57,6 @@ library
   build-tool-depends: happy:happy
   build-tools: happy
 
-executable ppsh
-  main-is: ppsh.hs
-  other-modules: Paths_pretty_show
-
-  hs-source-dirs: bin
-  build-depends:
-    base          >= 4.5  &&  < 5,
-    pretty-show
-  ghc-options: -Wall
-
 source-repository head
   type:     git
   location: https://github.com/yav/pretty-show.git
-
-

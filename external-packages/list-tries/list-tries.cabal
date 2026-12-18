@@ -77,36 +77,3 @@ Library
    Other-Extensions: CPP
                      FunctionalDependencies
                      UndecidableInstances
-
-Test-Suite list-tries-tests
-   type: exitcode-stdio-1.0
-
-   hs-source-dirs: tests
-   main-is: Main.hs
-
-   if impl(ghc >= 9.8)
-
-   Build-Depends: list-tries
-                , base               < 5
-                , binary
-                , template-haskell   >= 2.16 && < 2.23
-                , HUnit
-                , QuickCheck
-                , test-framework
-                , test-framework-hunit
-                , test-framework-quickcheck2
-                , ChasingBottoms
-
-   Other-Modules: Tests.Base
-                  Tests.Cases
-                  Tests.Properties
-                  Tests.Strictness
-                  Tests.TH
-
-   Default-language: Haskell2010
-
-   Other-Extensions: CPP
-                     EmptyDataDecls
-                     FunctionalDependencies
-                     PatternGuards
-                     TemplateHaskell

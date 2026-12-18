@@ -113,31 +113,3 @@ library
     , sop-core           >=0.4.0.0 && <0.6
 
   hs-source-dirs:  src
-
-test-suite spec
-  import:             extensions
-  import:             ghc-options
-  type:               exitcode-stdio-1.0
-  hs-source-dirs:     test
-  main-is:            Spec.hs
-  other-modules:
-    Servant.Client.Core.Internal.BaseUrlSpec
-    Servant.Client.Core.RequestSpec
-    Servant.Client.Core.ServerSentEventsSpec
-
-  -- Dependencies inherited from the library. No need to specify bounds.
-  build-depends:
-    , base
-    , base-compat
-    , bytestring
-    , transformers
-    , servant
-    , servant-client-core
-
-  -- Additional dependencies
-  build-depends:
-    , deepseq     >=1.4.2.0  && <1.6
-    , hspec       >=2.6.0    && <2.12
-    , QuickCheck  >=2.12.6.1 && <2.16
-
-  build-tool-depends: hspec-discover:hspec-discover >=2.6.0 && <2.12

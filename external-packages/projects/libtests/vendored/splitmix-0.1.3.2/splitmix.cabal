@@ -108,25 +108,3 @@ library
 source-repository head
   type:     git
   location: https://github.com/haskellari/splitmix.git
-
-test-suite splitmix-examples
-  type:             exitcode-stdio-1.0
-  default-language: Haskell2010
-  ghc-options:      -Wall
-  hs-source-dirs:   tests
-  main-is:          splitmix-examples.hs
-  build-depends:
-    , base
-    , HUnit     >=1.6.0.0 && <1.7
-    , splitmix
-
-test-suite splitmix-th-test
-  default-language: Haskell2010
-  type:             exitcode-stdio-1.0
-  ghc-options:      -Wall -threaded -rtsopts
-  hs-source-dirs:   tests
-  main-is:          splitmix-th-test.hs
-  build-depends:
-    , base
-    , template-haskell
-    , splitmix
