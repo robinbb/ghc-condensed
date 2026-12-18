@@ -15,7 +15,6 @@ Author:              Max Bolingbroke
 Maintainer:          Mike Pilgrem <public@pilgrem.com>, Roman Cheplyaka <roma@ro-che.info>
 Homepage:            https://github.com/UnkindPartition/ansi-terminal
 Build-Type:          Simple
-                        README.md
 
 Source-repository head
   type:     git

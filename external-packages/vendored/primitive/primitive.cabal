@@ -14,8 +14,9 @@ Category:       Data
 Synopsis:       Primitive memory-related operations
 Build-Type:     Simple
 Description:    This package provides various primitive memory-related operations.
-                    test/*.hs
-                    test/LICENSE
+Extra-Source-Files:
+    test/*.hs
+    test/LICENSE
 
 Tested-With:
   GHC == 8.2.2

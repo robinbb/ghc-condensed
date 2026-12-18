@@ -37,15 +37,16 @@ tested-with:     GHC == 8.0.2
                , GHC == 9.10.2
                , GHC == 9.12.2
                , GHC == 9.14.1
-                    README.md
-                    -- extra headers
-                    cbits-extra/hs-zlib.h
-                    -- test data files
-                    test/data/bad-crc.gz test/data/custom-dict.zlib
-                    test/data/custom-dict.zlib-dict test/data/hello.gz
-                    test/data/not-gzip test/data/two-files.gz
-                    -- demo programs:
-                    examples/gzip.hs examples/gunzip.hs
+extra-source-files:
+    cbits-extra/hs-zlib.h
+    test/data/bad-crc.gz
+    test/data/custom-dict.zlib
+    test/data/custom-dict.zlib-dict
+    test/data/hello.gz
+    test/data/not-gzip
+    test/data/two-files.gz
+    examples/gzip.hs
+    examples/gunzip.hs
 
 source-repository head
   type: git

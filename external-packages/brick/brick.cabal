@@ -46,10 +46,6 @@ tested-with:         GHC == 9.0.2
                       || == 9.10.3
                       || == 9.12.2
                       || == 9.14.1
-                     docs/guide.rst,
-                     docs/snake-demo.gif,
-                     CHANGELOG.md,
-                     programs/custom_keys.ini
 
 Source-Repository head
   type:     git

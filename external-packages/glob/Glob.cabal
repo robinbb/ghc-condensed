@@ -15,8 +15,8 @@ License:      BSD3
 License-File: LICENSE.txt
 
 Build-Type: Simple
-                    CREDITS.txt
-                    README.txt
+Extra-Source-Files:
+    CREDITS.txt
 
 Source-Repository head
   Type: git

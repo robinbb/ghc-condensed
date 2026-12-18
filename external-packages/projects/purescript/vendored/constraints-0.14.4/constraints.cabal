@@ -30,7 +30,6 @@ tested-with:
   GHC == 8.10.7
   GHC == 8.8.4
   GHC == 8.6.5
-                  , CHANGELOG.markdown
 
 source-repository head
   type: git

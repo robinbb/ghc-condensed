@@ -34,7 +34,6 @@ tested-with:
   GHC == 8.4
   GHC == 8.2
   GHC == 8.0
-                        Changelog.md
 
 source-repository head
   type:                 git

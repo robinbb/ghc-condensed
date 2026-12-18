@@ -4,7 +4,7 @@
 # nothing); the test expects no output.
 test('nofib_real_cacheprof',
      [only_ways(['normal']),
-      extra_files(['Arch_x86.hs', 'Generics.hs', 'Main.hs', 'cacheprof.faststdin']),
+      extra_files(['Arch_x86.hs', 'Generics.hs', 'Main.hs', 'cacheprof.faststdin', 'runtime_files/']),
       set_stdin('cacheprof.faststdin')],
      multimod_compile_and_run,
      ['Main', '-O2 -w -rtsopts'])
