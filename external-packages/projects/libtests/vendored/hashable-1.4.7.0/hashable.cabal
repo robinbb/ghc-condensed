@@ -111,10 +111,9 @@ library
   -- using bundled version on older GHCs.
   build-depends: os-string >=2.0.2
 
-    -- we also ensure that we can get filepath-1.5 only with GHC-9.2
-    -- therefore there is else-branch with stricter upper bound.
+  -- we also ensure that we can get filepath-1.5 only with GHC-9.2
+  -- therefore there is else-branch with stricter upper bound.
 
-  else
 
 
 
@@ -122,13 +121,6 @@ library
   build-depends: ghc-bignum >=1.0 && <1.4
 
 
-  else
-    if flag(integer-gmp)
-      build-depends: integer-gmp >=0.4 && <1.1
-
-    else
-      -- this is needed for the automatic flag to be well-balanced
-      build-depends: integer-simple
 
   if (flag(random-initial-seed))
     cpp-options: -DHASHABLE_RANDOM_SEED=1

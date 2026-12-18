@@ -100,9 +100,6 @@ library
     else
       c-sources: cbits-unix/init.c
 
-    else
-      cpp-options:   -DSPLITMIX_INIT_COMPAT=1
-      build-depends: time >=1.2.0.3 && <1.16
 
 source-repository head
   type:     git

@@ -96,12 +96,6 @@ library
   if flag(integer-simple)
     build-depends: invalid-cabal-flag-settings <0
 
-  else
-    if flag(integer-simple)
-      build-depends: integer-simple
-
-    else
-      build-depends: integer-gmp
 
 
   -- these flags may abort compilation with GHC-8.10

@@ -62,14 +62,6 @@ library
   if !flag(integer-gmp)
     build-depends: invalid-cabal-flag-settings <0
 
-  else
-    build-depends: base <4.15
-
-    if flag(integer-gmp)
-      build-depends: integer-gmp <1.1
-
-    else
-      build-depends: integer-simple
 
   exposed-modules:
     Math.NumberTheory.Logarithms
