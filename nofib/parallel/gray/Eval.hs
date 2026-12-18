@@ -53,7 +53,6 @@ instance Applicative Pure where
 
 instance Monad Pure where
     Pure x >>= k = k x
-    return       = Pure
 
 instance MonadFail Pure where
     fail s       = error s

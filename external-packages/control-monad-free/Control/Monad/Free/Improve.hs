@@ -33,11 +33,10 @@ instance Functor (C mu) where
 --  fmap f (C m) = C (m . (.f))
 
 instance Monad (C mu) where
-  return a = C (\h -> h a)
   C p >>= k = C (\h -> p (\a -> case k a of C q -> q h))
 
 instance Applicative (C mu) where
-  pure = return
+  pure a = C (\h -> h a)
   (<*>) = ap
 
 instance Functor f => MonadFree f (C (Free f)) where

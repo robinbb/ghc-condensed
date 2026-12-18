@@ -11,7 +11,7 @@ module Zinza.Expr (
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)))
+import Control.Monad (Monad((>>=)))
 import Control.Applicative (Applicative(pure, (<*>)))
 import Data.Foldable (Foldable)
 import Data.Traversable (Traversable)
@@ -52,14 +52,12 @@ instance TraversableWithLoc Expr where
 
 -- | 'Monad' instance gives substitution.
 instance Monad Expr where
-    return = EVar . L zeroLoc
-
     EVar (L _ x)           >>= k = k x
     EField (L l expr) var  >>= k = EField (L l (expr >>= k)) var
     EApp (L lx x) (L ly y) >>= k = EApp (L lx (x >>= k)) (L ly (y >>= k))
 
 instance Applicative Expr where
-    pure = return
+    pure = EVar . L zeroLoc
     (<*>) = ap
 
 -------------------------------------------------------------------------------

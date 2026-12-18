@@ -93,7 +93,7 @@ library
       time                  >= 1.4     && < 1.6,
       old-locale
 
-  ghc-options: -Wcompat -Wnoncanonical-monad-instances
+  ghc-options: -Wcompat
 
 --------------------------------------------------------------------------------
 -- Tests

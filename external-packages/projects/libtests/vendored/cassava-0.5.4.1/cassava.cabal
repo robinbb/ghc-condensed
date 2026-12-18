@@ -110,7 +110,6 @@ Library
     -Wall
     -- https://ghc.haskell.org/trac/ghc/wiki/Migration/8.0#Recommendationsforforward-compatibility
     -Wcompat
-    -Wnoncanonical-monad-instances
 
 
   ghc-options: -Wcpp-undef

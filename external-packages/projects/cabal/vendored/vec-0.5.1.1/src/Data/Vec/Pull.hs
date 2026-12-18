@@ -144,7 +144,6 @@ instance Applicative (Vec n) where
 instance Monad (Vec n) where
     return = pure
     (>>=)  = bind
-    _ >> x = x
 
 #ifdef MIN_VERSION_distributive
 instance Distributive (Vec n) where

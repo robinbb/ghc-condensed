@@ -12,7 +12,7 @@ import Prelude (fromInteger)
 
 import Data.Function (const, ($))
 import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)))
+import Control.Monad (Monad((>>), (>>=)))
 import Control.Applicative (Applicative(pure, (<*>)))
 import Data.Int (Int)
 import Prelude (Num((-)))
@@ -53,10 +53,8 @@ instance Applicative (VS s) where
   {-# inline (<*>) #-}
 
 instance Monad (VS s) where
-  return a = VS $ \pure' _ _ _ -> pure' a
   VS ma >>= f = VS $ \pure'' bind get put ->
     ma pure'' bind get put `bind` \a -> runVS (f a) pure'' bind get put
-  {-# inline return #-}
 
 vmodify :: (s -> s) -> VS s ()
 vmodify f = VS $ \_ bind get put ->

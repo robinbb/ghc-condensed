@@ -30,7 +30,7 @@ import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False), otherwise, (&&))
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
 import Control.Applicative (Applicative(pure, (<*>)))
 import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord)
@@ -178,17 +178,13 @@ instance Functor Perhaps where
   fmap = liftM
 
 instance Applicative Perhaps where
-  pure  = return
+  pure  = Succeeded
   (<*>) = ap
 
 instance  Monad Perhaps where
     (Succeeded x) >>= k =  k x
     Failed   >>= _      =  Failed
     Unknown  >>= _      =  Unknown
-    Failed   >> _       =  Failed
-    (Succeeded _) >> k  =  k
-    Unknown  >> k       =  k
-    return              =  Succeeded
 
 instance MonadFail Perhaps where
     fail _              =  Unknown

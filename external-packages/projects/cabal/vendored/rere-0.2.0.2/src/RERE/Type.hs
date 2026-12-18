@@ -96,8 +96,6 @@ instance Applicative RE where
     (<*>) = ap
 
 instance Monad RE where
-    return = Var
-
     Null       >>= _ = Null
     Full       >>= _ = Full
     Eps        >>= _ = Eps

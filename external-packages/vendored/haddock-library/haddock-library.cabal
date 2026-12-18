@@ -51,7 +51,7 @@ common lib-defaults
     , parsec       ^>= 3.1.13.0
 
   ghc-options: -funbox-strict-fields -Wall
-  ghc-options: -Wcompat -Wnoncanonical-monad-instances
+  ghc-options: -Wcompat
 
 library
   import: lib-defaults

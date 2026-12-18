@@ -60,7 +60,6 @@ instance Applicative ParseASN1 where
                     Left err      -> Left err
                     Right (a, s3) -> Right (f a, s3)
 instance Monad ParseASN1 where
-    return a    = pure a
     (>>=) m1 m2 = P $ \s ->
         case runP m1 s of
             Left err      -> Left err

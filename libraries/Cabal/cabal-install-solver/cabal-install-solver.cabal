@@ -37,7 +37,7 @@ library
   hs-source-dirs:   src
   hs-source-dirs:   src-assertion
   ghc-options:
-    -Wall -Wcompat -Wnoncanonical-monad-instances
+    -Wall -Wcompat
 
   exposed-modules:
     Distribution.Client.Utils.Assertion

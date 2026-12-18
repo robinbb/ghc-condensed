@@ -53,7 +53,6 @@ import qualified Data.List.NonEmpty as NE
 data Result v = Error String | Ok v
     deriving (Show, Eq, Read, Data)
 instance Monad Result where
-    return = Ok
     Error s >>= _ = Error s
     Ok v >>= f = f v
 instance MonadFail Result where
@@ -61,7 +60,7 @@ instance MonadFail Result where
 instance Functor Result where
     fmap = liftM
 instance Applicative Result where
-    pure = return
+    pure = Ok
     (<*>) = ap
 
 data Content = ContentRaw String

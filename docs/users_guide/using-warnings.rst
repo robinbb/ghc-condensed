@@ -58,7 +58,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wtype-equality-out-of-scope`
         * :ghc-flag:`-Wbadly-levelled-types`
         * :ghc-flag:`-Winconsistent-flags`
-        * :ghc-flag:`-Wnoncanonical-monad-instances`
         * :ghc-flag:`-Wimplicit-rhs-quantification`
         * :ghc-flag:`-Wunused-packages`
         * :ghc-flag:`-Wtrustworthy-safe`
@@ -445,35 +444,6 @@ always recognised.
     ``DEPRECATED pragma``, or a ``WARNING`` pragma with the ``deprecated``
     category, is used. See :ref:`warning-deprecated-pragma` for more details on
     the pragmas.
-
-.. ghc-flag:: -Wnoncanonical-monad-instances
-    :shortdesc: warn when ``Applicative`` or ``Monad`` instances have
-        noncanonical definitions of ``return``, ``pure``, ``(>>)``,
-        or ``(*>)``.
-        See flag description in :ref:`options-sanity` for more details.
-    :type: dynamic
-    :reverse: -Wno-noncanonical-monad-instances
-    :category:
-
-    :since: 8.0
-
-    :default: on
-
-    Warn if noncanonical ``Applicative`` or ``Monad`` instances
-    declarations are detected.
-
-    When this warning is enabled, the following conditions are verified:
-
-    In ``Monad`` instances declarations warn if any of the following
-    conditions does not hold:
-
-     * If ``return`` is defined it must be canonical (i.e. ``return = pure``).
-     * If ``(>>)`` is defined it must be canonical (i.e. ``(>>) = (*>)``).
-
-    Moreover, in ``Applicative`` instance declarations:
-
-     * Warn if ``pure`` is defined backwards (i.e. ``pure = return``).
-     * Warn if ``(*>)`` is defined backwards (i.e. ``(*>) = (>>)``).
 
 .. ghc-flag:: -Wdeprecated-flags
     :shortdesc: warn about uses of commandline flags that are deprecated

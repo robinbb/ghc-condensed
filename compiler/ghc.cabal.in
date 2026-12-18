@@ -152,7 +152,6 @@ Library
 
     -- Hadrian further set some warnings in its Settings.Warnings module.
     GHC-Options: -Wall
-                 -Wnoncanonical-monad-instances
 
     if flag(internal-interpreter)
         CPP-Options: -DHAVE_INTERNAL_INTERPRETER

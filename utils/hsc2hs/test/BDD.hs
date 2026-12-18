@@ -43,12 +43,10 @@ tell1 :: TestTree -> TestM ()
 tell1 t = TestM $ \ts -> return (t : ts, ())
 
 instance Applicative TestM where
-    pure = return
+    pure x = TestM $ \xs -> return (xs, x)
     (<*>) = ap
 
 instance Monad TestM where
-    return x = TestM $ \xs -> return (xs, x)
-
     m >>= k = TestM $ \xs -> do
         (ys, x) <- unTestM m xs
         unTestM (k x) ys

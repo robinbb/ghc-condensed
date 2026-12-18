@@ -92,7 +92,8 @@ module Strip
                         gadt-mono-local-binds invalid-haddock
                         ambiguous-fields deriving-defaults
                         name-shadowing
-                        noncanonical-monoid-instances].freeze
+                        noncanonical-monoid-instances
+                        noncanonical-monad-instances].freeze
   REMOVED_WARNING_FLAG = /\s*-(?:W(?:no-|error=|warn=|no-error=)?|f(?:no-)?warn-)(?:#{REMOVED_WARNINGS.join('|')})\b/
   # The spellings gone on 2026-12-13: the old -fwarn-/-fno-warn- form of
   # every flag, -Wnot, and the alias -Wwarnings-deprecations, rewritten to

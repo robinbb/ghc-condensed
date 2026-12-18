@@ -41,7 +41,7 @@ common ghc-options
     -fhide-source-paths -fshow-hole-constraints
     -Wno-unticked-promoted-constructors
     -fdicts-strict -Wunused-packages -funbox-strict-fields
-    -Wnoncanonical-monad-instances -Wmissing-home-modules
+    -Wmissing-home-modules
 
   build-depends:
     , base         >= 4.10     && < 4.24

@@ -11,7 +11,7 @@ import Prelude (fromInteger)
 
 import Data.Function (($))
 import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>), (>>=)))
+import Control.Monad (Monad((>>), (>>=)))
 import Control.Applicative (Applicative(pure, (<*>)))
 import Data.Int (Int)
 import Prelude (Num((+), (-)))
@@ -45,10 +45,8 @@ instance Applicative (VSM s) where
   {-# inline (<*>) #-}
 
 instance Monad (VSM s) where
-  return a = VSM $ \_ _ -> pure a
   VSM ma >>= f = VSM $ \get put ->
     ma get put >>= \a -> runVSM (f a) get put
-  {-# inline return #-}
 
 vmmodify :: (s -> s) -> VSM s ()
 vmmodify f = VSM $ \get put ->

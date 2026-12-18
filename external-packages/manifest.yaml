@@ -26,6 +26,12 @@ packages:
     Data.Functor.Contravariant.Rep, on the class method `index`, are
     deleted, and the cabal file's -Wno-inline-rule-shadowing with them; the
     cabal, purescript copies carry the same edit.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler, so 1 module makes its instances canonical: a return or
+    (>>) deleted, its body moved into pure or (*>) where that was defined
+    through it, or Applicative derived beside a derived Monad; the cabal,
+    purescript copies carry the same edit.
 
 - name: aeson
   version: 2.3.2.0
@@ -393,6 +399,12 @@ packages:
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used); the purescript copy carries
     the same edit.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler, so 1 module makes its instances canonical: a return or
+    (>>) deleted, its body moved into pure or (*>) where that was defined
+    through it, or Applicative derived beside a derived Monad; the
+    purescript copy carries the same edit.
 - name: boring
   version: 0.2.2.1
   tier: 1
@@ -725,6 +737,11 @@ packages:
     list is a parse error in this compiler, so 2 such items in 1 module say
     `data` instead; the cabal, libtests, purescript copies carry the same
     edit.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it; the cabal, libtests, purescript copies carry
+    the same edit.
 - name: enclosed-exceptions
   version: 1.0.3
   tier: 1
@@ -889,6 +906,12 @@ packages:
     take signatures, with a forall on the enclosing signature where theirs
     mention its type variables; the cabal, purescript copies carry the same
     edit.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler, so 1 module makes its instances canonical: a return or
+    (>>) deleted, its body moved into pure or (*>) where that was defined
+    through it, or Applicative derived beside a derived Monad; the cabal,
+    purescript copies carry the same edit.
 - name: generic-deriving
   version: 1.14.7
   tier: 1
@@ -1281,6 +1304,11 @@ packages:
     variables.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 4 modules rename their inner bindings.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler, so 2 modules make their instances canonical: a return
+    or (>>) deleted, its body moved into pure or (*>) where that was defined
+    through it, or Applicative derived beside a derived Monad.
 - name: haskell-src-meta
   version: 0.8.16
   tier: 1
@@ -1440,6 +1468,10 @@ packages:
     declarations (and the import it alone used).
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: hslua-aeson
   version: 2.3.2
   tier: 1
@@ -1455,6 +1487,10 @@ packages:
     lacks
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: hslua-classes
   version: 2.3.2
   tier: 1
@@ -1474,6 +1510,10 @@ packages:
     compiler lacks.
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: hslua-core
   version: 2.3.2.1
   tier: 1
@@ -1494,6 +1534,10 @@ packages:
     declarations (and the import it alone used).
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: hslua-marshalling
   version: 2.3.2
   tier: 1
@@ -1511,6 +1555,10 @@ packages:
     compiler lacks.
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: hslua-objectorientation
   version: 2.5.0
   tier: 1
@@ -1528,6 +1576,10 @@ packages:
     compiler lacks.
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: hslua-packaging
   version: 2.4.1
   tier: 1
@@ -1543,6 +1595,10 @@ packages:
     lacks
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: hslua-typing
   version: 0.2.0
   tier: 1
@@ -1560,6 +1616,10 @@ packages:
     compiler lacks.
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: hspec
   version: 2.11.18
   tier: 1
@@ -1840,6 +1900,12 @@ packages:
     module marked Trustworthy that it infers Safe is marked Safe (Safe also
     makes the instances safe-overlap ones, which the tier runs check); the
     purescript copy carries the same edit.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler, so 1 module makes its instances canonical: a return or
+    (>>) deleted, its body moved into pure or (*>) where that was defined
+    through it, or Applicative derived beside a derived Monad; the
+    purescript copy carries the same edit.
 
 - name: lens
   version: 5.3.6
@@ -1993,6 +2059,10 @@ packages:
     say `data` instead.
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: megaparsec
   version: 9.8.3
   tier: 1
@@ -2190,6 +2260,12 @@ packages:
     variables; the cabal, libtests, purescript copies carry the same edit.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler, so 1 module makes its instances canonical: a return or
+    (>>) deleted, its body moved into pure or (*>) where that was defined
+    through it, or Applicative derived beside a derived Monad; the cabal,
+    libtests, purescript copies carry the same edit.
 - name: os-string-tests
   version: 2.0.8
   tier: 1
@@ -2898,6 +2974,11 @@ packages:
     declarations (and the import it alone used).
     Later hunk: a binding that shadows another is an error in this compiler,
     so 5 modules rename their inner bindings.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler, so 1 module makes its instances canonical: a return or
+    (>>) deleted, its body moved into pure or (*>) where that was defined
+    through it, or Applicative derived beside a derived Monad.
 
 - name: ShellCheck
   version: 0.11.0
@@ -3207,6 +3288,10 @@ packages:
     lacks
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: tasty-hunit
   version: 0.10.2
   tier: 1
@@ -3550,6 +3635,11 @@ packages:
   patched: >-
     the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
     lacks
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler, so 1 module makes its instances canonical: a return or
+    (>>) deleted, its body moved into pure or (*>) where that was defined
+    through it, or Applicative derived beside a derived Monad.
   reason: test suite needs skeletest, whose dependency closure (recover-rtti, sop-core) is outside the corpus
 - name: transformers-base
   version: 0.4.6.1
@@ -3901,6 +3991,11 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 7 modules rename their inner bindings; -Wno-name-shadowing is gone
     with the flag, so 1 file drops it.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler, so 1 module makes its instances canonical: a return or
+    (>>) deleted, its body moved into pure or (*>) where that was defined
+    through it, or Applicative derived beside a derived Monad.
 - name: aeson-pretty
   version: 0.8.11
   tier: 2
@@ -4010,6 +4105,11 @@ packages:
     this compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler, so 1 module makes its instances canonical: a return or
+    (>>) deleted, its body moved into pure or (*>) where that was defined
+    through it, or Applicative derived beside a derived Monad.
 - name: asciidoc
   version: 0.1.1.1
   tier: 2
@@ -4051,6 +4151,11 @@ packages:
     at one type.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler, so 1 module makes its instances canonical: a return or
+    (>>) deleted, its body moved into pure or (*>) where that was defined
+    through it, or Applicative derived beside a derived Monad.
 - name: asn1-parse
   version: 0.9.5
   tier: 2
@@ -4063,6 +4168,11 @@ packages:
   tests: false
   patched: >-
     deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses bytestring, which no module of it imports
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler, so 1 module makes its instances canonical: a return or
+    (>>) deleted, its body moved into pure or (*>) where that was defined
+    through it, or Applicative derived beside a derived Monad.
 - name: asn1-types
   version: 0.3.4
   tier: 2
@@ -4645,6 +4755,10 @@ packages:
     error in this compiler, so the -Wno-unused-top-binds pragma or flag of
     tests/UnitTests.hs goes; the copies under projects/*/vendored/ carry the
     same edit.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it; the libtests copy carries the same edit.
 
 - name: cassava-megaparsec
   version: 2.1.1
@@ -4666,6 +4780,10 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: cborg
   version: 0.2.10.0
   tier: 2
@@ -4685,6 +4803,12 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 2
     modules lose their fromIntegral, realToFrac, toInteger or toRational
     calls at one type; the purescript copy carries the same edit.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler, so 1 module makes its instances canonical: a return or
+    (>>) deleted, its body moved into pure or (*>) where that was defined
+    through it, or Applicative derived beside a derived Monad; the
+    purescript copy carries the same edit.
 - name: cereal
   version: 0.5.8.3
   tier: 2
@@ -5036,6 +5160,11 @@ packages:
     declarations (and the import it alone used).
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler, so 2 modules make their instances canonical: a return
+    or (>>) deleted, its body moved into pure or (*>) where that was defined
+    through it, or Applicative derived beside a derived Monad.
 - name: cookie
   version: 0.5.1
   tier: 2
@@ -5939,6 +6068,11 @@ packages:
     flags go with the category.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler, so 1 module makes its instances canonical: a return or
+    (>>) deleted, its body moved into pure or (*>) where that was defined
+    through it, or Applicative derived beside a derived Monad.
 - name: hakyll
   version: 4.17.0.0
   tier: 2
@@ -6449,6 +6583,10 @@ packages:
     `data` instead.
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: hslua-list
   version: 1.1.4
   tier: 2
@@ -6464,6 +6602,10 @@ packages:
     lacks
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: hslua-module-doclayout
   version: 1.2.1.1
   tier: 2
@@ -6492,6 +6634,10 @@ packages:
     lacks
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: hslua-module-system
   version: 1.3.0
   tier: 2
@@ -6507,6 +6653,10 @@ packages:
     lacks
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: hslua-module-text
   version: 1.2.0
   tier: 2
@@ -6522,6 +6672,10 @@ packages:
     lacks
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: hslua-module-version
   version: 1.2.0.1
   tier: 2
@@ -6537,6 +6691,10 @@ packages:
     lacks
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: hslua-module-zip
   version: 1.2.1
   tier: 2
@@ -6552,6 +6710,10 @@ packages:
     lacks
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: hslua-repl
   version: 0.1.2
   tier: 2
@@ -6570,6 +6732,10 @@ packages:
     `data` instead.
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: HsOpenSSL
   version: 0.11.7.11
   tier: 2
@@ -6914,6 +7080,11 @@ packages:
     Later hunk: a Monoid instance's mappend other than (<>) is an error in
     this compiler, so 1 module deletes its mappend definitions, the
     Semigroup instance's (<>) being the same operation.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler, so 1 module makes its instances canonical: a return or
+    (>>) deleted, its body moved into pure or (*>) where that was defined
+    through it, or Applicative derived beside a derived Monad.
 
 - name: JuicyPixels
   version: 3.3.9
@@ -7030,6 +7201,10 @@ packages:
     lacks
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: lrucache
   version: 1.2.0.1
   tier: 2
@@ -7558,6 +7733,10 @@ packages:
     lacks.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: pandoc-cli
   version: '3.13'
   tier: 2
@@ -7575,6 +7754,10 @@ packages:
     compiler lacks.
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: pandoc-lua-engine
   version: 0.5.4.2
   tier: 2
@@ -7603,6 +7786,10 @@ packages:
     on the enclosing signature where theirs mention its type variables.
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: pandoc-lua-marshal
   version: 0.3.2.1
   tier: 2
@@ -7634,6 +7821,10 @@ packages:
     compiler lacks.
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: pandoc-types
   version: 1.23.1.2
   tier: 2
@@ -7680,6 +7871,10 @@ packages:
     declarations (and the import it alone used).
     Later hunk: a binding that shadows another is an error in this compiler
     and -Wno-name-shadowing is gone with the flag, so 2 files drop it.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler and -Wnoncanonical-monad-instances is gone with the
+    flag, so 1 file drops it.
 - name: path-io
   version: 1.8.2
   tier: 2
@@ -8110,6 +8305,12 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings; the purescript copy carries the
     same edit.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler, so 1 module makes its instances canonical: a return or
+    (>>) deleted, its body moved into pure or (*>) where that was defined
+    through it, or Applicative derived beside a derived Monad; the
+    purescript copy carries the same edit.
 
 - name: servant
   version: 0.20.3.0
@@ -9183,6 +9384,11 @@ packages:
     PathInfo writes the pattern variables nothing uses as wildcards
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler, so 1 module makes its instances canonical: a return or
+    (>>) deleted, its body moved into pure or (*>) where that was defined
+    through it, or Applicative derived beside a derived Monad.
 - name: wizards
   version: 1.0.3
   tier: 2
@@ -9593,6 +9799,11 @@ packages:
   tests: false
   patched: >-
     deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers-compat, which no module of it imports
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler, so 1 module makes its instances canonical: a return or
+    (>>) deleted, its body moved into pure or (*>) where that was defined
+    through it, or Applicative derived beside a derived Monad.
 - name: blake3
   version: 0.3.1
   tier: 3
@@ -9652,6 +9863,11 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler, so 1 module makes its instances canonical: a return or
+    (>>) deleted, its body moved into pure or (*>) where that was defined
+    through it, or Applicative derived beside a derived Monad.
   note: >-
     the fork purescript pins in its cabal.project; the Hackage release is unmaintained
 - name: code-page
@@ -10402,6 +10618,11 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 1
     module loses its fromIntegral, realToFrac, toInteger or toRational calls
     at one type.
+    Later hunk: a Monad instance's return other than pure or (>>) other than
+    (*>), and an Applicative pure or (*>) defined through them, are errors
+    in this compiler, so 1 module makes its instances canonical: a return or
+    (>>) deleted, its body moved into pure or (*>) where that was defined
+    through it, or Applicative derived beside a derived Monad.
 - name: statistics
   version: 0.16.5.0
   tier: 3

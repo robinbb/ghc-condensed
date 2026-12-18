@@ -59,7 +59,7 @@ library
   default-language:    Haskell98
 
   -- See https://ghc.haskell.org/trac/ghc/wiki/Migration/8.0#base-4.9.0.0
-  ghc-options:  -Wno-redundant-constraints -Wcompat -Wnoncanonical-monad-instances
+  ghc-options:  -Wno-redundant-constraints -Wcompat
 
   exposed-modules:     Options.Applicative
                      , Options.Applicative.Arrows

@@ -35,7 +35,6 @@ common common-options
                        -Wcpp-undef
                        -Wmissing-export-lists
                        -Wmissing-signatures
-                       -Wnoncanonical-monad-instances
                        -Wpartial-fields
                        -Wredundant-constraints
                        -fhide-source-paths

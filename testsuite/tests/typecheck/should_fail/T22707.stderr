@@ -19,12 +19,3 @@ T22707.hs:17:59: error: [GHC-25897]
         c :: Cont (i2 -> o) i1 a (bound at T22707.hs:17:4)
         t1 :: Cont (i2 -> o) i1 a -> Cont o i2 (a -> i1)
           (bound at T22707.hs:17:1)
-
-T22707.hs:63:3: warning: [GHC-22705] [-Wnoncanonical-monad-instances (in -Wdefault)]
-    Noncanonical ‘return’ definition detected
-    in the instance declaration for ‘Monad (Cont p p)’.
-    ‘return’ will eventually be removed in favour of ‘pure’
-    Suggested fix:
-      Either remove definition for ‘return’ (recommended) or define as ‘return = pure’
-      See also: https://gitlab.haskell.org/ghc/ghc/-/wikis/proposal/monad-of-no-return
-

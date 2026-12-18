@@ -33,7 +33,6 @@ library
     -- Enable warnings about potential future incompatibilities
     ghc-options:
       -Wcompat
-      -Wnoncanonical-monad-instances
 
     Exposed-modules:
                     Text.XHtml,

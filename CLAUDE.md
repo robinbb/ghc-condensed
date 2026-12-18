@@ -1698,24 +1698,34 @@ shadows Prelude's). RebindableSyntax being on, a local `(>>=)` or `(-)` for `do`
 literal desugaring now collides with the imported one: hide the import or
 use a class (NegativeLiterals' levity-polymorphic `Minus`).
 
-A noncanonical Monoid instance is an error with no flag (2026-12-18,
-`DELETED-WARNINGS.md`): a `mappend` other than `mappend = (<>)` (any
-qualifier, but not eta-expanded: `mappend x y = x <> y` is reported) and a
-`(<>)` defined through `mappend` (GHC-50928), under `-w` too. GHC's check
-for the Semigroup side matched only the alias `(<>) = mappend`; the fork's
-`isEtaAliasMG` in GHC.Rename.Module also catches `x <> y = mappend x y` and
-`` x <> y = x `mappend` y ``, since with the only `mappend` allowed such a
-`(<>)` calls itself. The Monad side, `-Wnoncanonical-monad-instances`, is
-still a flag and keeps GHC's alias-only check, so its `pure x = return x`
-(simpl017) is not reported and loops once `return` goes. The fix is to
-delete `mappend`, the Semigroup instance's `(<>)` being the same operation
-in every site found (a `mappend` defined through the components' `mappend`
-equals a `(<>)` through theirs only when theirs are canonical, which the
-error now guarantees). Measured with the sweep (3 sites in 2 test files,
-T13758 behind a pragma, WarnNoncanonical) and `tools/scan-corpus-nc.rb` (20
-definitions in 10 packages and their copies, among them generic-data's
-compatibility pragma and semialign's `ghc-options`), and a text scan of both
-for what neither typechecks; the compiler and libraries had none.
+A noncanonical Monoid, Applicative or Monad instance is an error with no
+flag (2026-12-18, `DELETED-WARNINGS.md`, the two noncanonical flags): a
+`mappend` other than `mappend = (<>)`, a `return` other than `return = pure`
+and a `(>>)` other than `(>>) = (*>)` (any qualifier, but not eta-expanded:
+`mappend x y = x <> y` is reported), and a `(<>)`, `pure` or `(*>)` defined
+through `mappend`, `return` or `(>>)` (GHC-50928, GHC-22705), under `-w`
+too. GHC's check of the superclass side matched only the alias (`pure =
+return`); the fork's `isEtaAliasMG` in GHC.Rename.Module also catches the
+eta-expansion, prefix or infix (`pure x = return x`, `x <> y = mappend x y`,
+`a *> b = a >> b`), since with the only subclass definition allowed such a
+method calls itself, a loop GHC compiled silently (simpl017's `pure x =
+return x`). The fix: delete a duplicate; where the superclass side was
+defined through it, move the body there first (`pure = return` beside a real
+`return`, a specialised `(>>)` beside no `(*>)`); beside a derived Monad
+with a hand-written `pure = return` Applicative, derive Applicative too
+(acid-state, jmacro). A `(>>)` that disagrees with `(*>)` (T4524's `Unknown
+>> k = k`) is deleted, `(*>)` being the operation. A should_fail test whose
+own error is the typechecker's is made canonical, since the renamer's error
+pre-empts it. Measured with the sweep (both flags forced: 25 monad sites in
+13 test files, 8 in 6 nofib files, 3 monoid in 2), `tools/scan-corpus-nc.rb`
+(32 monad and 20 monoid definitions in the corpus and its copies) and a text
+scan of instance bodies for what neither typechecks (the eta forms, GHCi
+scripts; hsc2hs's BDD.hs, which only libtests compiles); the compiler and
+libraries had none, the monad flag being on for every stage-1 package. The
+flag was also set positively, in Hadrian's `Warnings.hs`, 13 in-tree cabal
+files and 52 corpus ones (50 by the strip, two libtests wrappers by
+`intree.rb`), each an unrecognised flag now; Cabal-tests' parser fixtures
+and zinza's template fixtures keep it as data.
 
 An unused package is an error by default (`-Wunused-packages`, kept as a
 flag: `-Wwarn=unused-packages` makes it a warning, `-Wno-` turns it off;

@@ -103,4 +103,4 @@ library
     cpp-options:          -DHAVE_GHC_BIGNUM
     build-depends: ghc-bignum >= 1.0 && < 2.0
 
-  ghc-options: -Wcompat -Wnoncanonical-monad-instances
+  ghc-options: -Wcompat

@@ -29,3 +29,4 @@ test('WarningCategory7', [extra_files(['WarningCategory1.hs', 'WarningCategory1_
 test('WarningCategoryInvalid', normal, compile_fail, [''])
 test('SpecEMultipleTys', normal, compile_fail, [''])
 test('NoncanonicalMonoid', normal, compile_fail, [''])
+test('NoncanonicalMonad', normal, compile_fail, [''])

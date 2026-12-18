@@ -35,7 +35,6 @@ common language
   if flag(dev)
     ghc-options:      -Wcompat
                       -Werror
-                      -Wnoncanonical-monad-instances
 
   default-language:  Haskell2010
 

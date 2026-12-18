@@ -84,15 +84,6 @@ redundant or ambiguous code (the unused-code family is done). The flags
 on by default leave the tree clean, so their work is the testsuite and the
 corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 
-- `-Wnoncanonical-monad-instances`: a `return` or `(>>)` defined other
-  than as `pure` or `(*>)`, a second definition that can disagree with the
-  first. On by default. Measured 2026-12-18 with the flag forced: 65 sites
-  in 40 files (tree 0, testsuite 25, nofib 8, corpus 32). The fix deletes
-  a duplicate, but moves the body when the Applicative side is `pure =
-  return` or `(*>)` is missing beside a specialised `(>>)`; GHC's check
-  sees only the alias `pure = return`, so simpl017's `pure x = return x`
-  loops if `return` is deleted (extend the check as the monoid removal's
-  `isEtaAliasMG` did). T4524 and T22707 define disagreeing pairs.
 - `-Wview-pattern-signatures`: `f (g -> p :: t)`, which proposal 281
   reparses; the fix is parentheses. On by default.
 - `-Wunrecognised-modifiers` and `-Wdeprecated-pragmas`: a modifier of an
@@ -110,6 +101,12 @@ corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 
 ## Done
 
+- `-Wnoncanonical-monoid-instances` landed 2026-12-18 as 500185296f and
+  `-Wnoncanonical-monad-instances` after it, both untested at the user's
+  choice: a noncanonical `mappend`, `return` or `(>>)`, and a `(<>)`,
+  `pure` or `(*>)` defined through one, are errors with no flag; the
+  fork's `isEtaAliasMG` also catches the eta-expanded backwards forms,
+  which loop. The testsuite and the corpus tiers are still to run for both.
 - The cabal-testsuite hang landed 2026-12-18 as 7a39d6aaa8: GHCi's
   recursive exception handler re-reported a failed write on the same
   broken stderr forever; the harness stops its GHCi servers with SIGINT

@@ -64,14 +64,13 @@ data Reply a
     | Error String
 
 instance Applicative BParser where
-    pure = return
+    pure val = BParser $ Ok val
     (<*>) = ap
 
 instance Monad BParser where
     (BParser p) >>= f = BParser $ \b -> case p b of
                                           Ok a b' -> runB (f a) b'
                                           Error str -> Error str
-    return val = BParser $ Ok val
 instance Fail.MonadFail BParser where
     fail str = BParser $ \_ -> Error str
 

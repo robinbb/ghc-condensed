@@ -48,7 +48,6 @@ common warnings
     ghc-options:
       -Wall
       -Wcompat
-      -Wnoncanonical-monad-instances
       -Wno-unticked-promoted-constructors
 
 common base-dep

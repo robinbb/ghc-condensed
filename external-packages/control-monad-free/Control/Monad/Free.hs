@@ -87,7 +87,6 @@ instance Traversable f => Traversable (Free f) where
     traverse f (Impure a) = Impure <$> traverse (traverse f) a
 
 instance Functor f => Monad (Free f) where
-    return          = Pure
     Pure a    >>= f = f a
     Impure fa >>= f = Impure (fmap (>>= f) fa)
 
@@ -152,7 +151,6 @@ instance (Functor f, Functor a, Monad a) => Applicative (FreeT f a) where
     (<*>) = ap
 
 instance (Functor f, Monad m) => Monad (FreeT f m) where
-    return = FreeT . return . Left
     m >>= f = FreeT $ unFreeT m >>= \r ->
         case r of
              Left  x  -> unFreeT $ f x

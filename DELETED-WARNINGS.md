@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**59 warning flags deleted.**
+**60 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -1009,8 +1009,26 @@ flag it gives:
 - Lines: +365 −97, net +268 (three measurement tools, the new test, the
   CLAUDE.md paragraph and the error's description in the users' guide).
 - Notes: The eta-expanded `(<>)` is the fork's addition (`isEtaAliasMG`);
-  `mappend x y = x <> y` is still reported. The monad flag stays, with
-  GHC's alias-only check.
+  `mappend x y = x <> y` is still reported. The monad flag followed the
+  same day, with the same check.
+
+`-Wnoncanonical-monad-instances`
+
+- Deleted: 2026-12-18.
+- Now: Error, no flag. A Monad instance's `return` other than `return =
+  pure` or `(>>)` other than `(>>) = (*>)`, and an Applicative instance's
+  `pure` or `(*>)` defined through `return` or `(>>)` (the alias or its
+  eta-expansion), stop the module.
+- Codes: `TcRnNonCanonicalDefinition` (`NonCanonicalMonad`): GHC-22705,
+  an error.
+- Groups: `-Wdefault`.
+- Files: testsuite 24, libraries 8, compiler 6, nofib 6, utils 4, docs 2,
+  tools 2, ghc 1, hadrian 1, CLAUDE.md, TODO.md; corpus 74 (20 sources, 52
+  cabal files, `manifest.yaml`, `lib/strip.rb`).
+- Lines: +362 −316, net +46.
+- Notes: The flag was set positively in Hadrian and many cabal files, each
+  an unrecognised flag now. A should_fail test is made canonical, since
+  the renamer's error would pre-empt its own.
 
 ## Changed defaults
 

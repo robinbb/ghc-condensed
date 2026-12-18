@@ -41,15 +41,13 @@ instance Applicative (CS s) where
   CS mf <*> CS ma = CS $ \pure'' get put ->
     mf (\f -> ma (pure'' . f) get put) get put
   {-# inline (<*>) #-}
+  CS ma *> CS mb = CS $ \pure1 get put -> ma (\_ -> mb pure1 get put) get put
+  {-# inline (*>) #-}
 
 instance Monad (CS s) where
-  return a = CS $ \pure' _ _ -> pure' a
-  {-# inline return #-}
   CS ma >>= f = CS $ \pure'' get put ->
     ma (\a -> runCS (f a) pure'' get put) get put
   {-# inline (>>=) #-}
-  CS ma >> CS mb = CS $ \pure1 get put -> ma (\_ -> mb pure1 get put) get put
-  {-# inline (>>) #-}
 
 cmodify :: (s -> s) -> CS s ()
 cmodify f = CS $ \pure' get put ->

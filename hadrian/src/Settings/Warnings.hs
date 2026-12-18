@@ -11,8 +11,7 @@ import Packages
 defaultGhcWarningsArgs :: Args
 defaultGhcWarningsArgs = do
    mconcat
-    [ notStage0 ? arg "-Wnoncanonical-monad-instances"
-    , notM (staged (buildFlag CcLlvmBackend)) ? arg "-optc-Wno-error=inline"
+    [ notM (staged (buildFlag CcLlvmBackend)) ? arg "-optc-Wno-error=inline"
     , staged (buildFlag CcLlvmBackend) ? arg "-optc-Wno-unknown-pragmas"
       -- Cabal can seemingly produce filepaths with incorrect case on filesystems
       -- with case-insensitive names. Ignore such issues for now as they seem benign.

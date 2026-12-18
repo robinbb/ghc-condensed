@@ -113,12 +113,10 @@ instance Fail.MonadFail Parser where
   fail e = Parser $ \st -> Left $ ParseError (position st) e
 
 instance Monad Parser where
-  return x = Parser $ \st -> Right (st, x)
   p >>= g = Parser $ \st ->
     case evalParser p st of
          Left e        -> Left e
          Right (st',x) -> evalParser (g x) st'
-  {-# INLINE return #-}
   {-# INLINE (>>=) #-}
 
 instance MonadPlus Parser where

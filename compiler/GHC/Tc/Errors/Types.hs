@@ -3826,16 +3826,15 @@ data TcRnMessage where
                              -- ^ The locations of the duplicates
                           -> TcRnMessage
 
-  {-| TcRnNonCanonicalDefinition reports an instance that defines a method
+  {-| TcRnNonCanonicalDefinition is an error: an instance defines a method
     in a way that deviates from its default implementation, the method of a
-    superclass: @return@ other than @pure@ or @(>>)@ other than @(*>)@ (a
-    warning, -Wnoncanonical-monad-instances), @mappend@ other than @(<>)@
-    (an error), or the superclass method defined backwards through the
-    subclass one (@pure = return@, @(*>) = (>>)@; @(<>) = mappend@ or its
-    eta-expansion, an error).
+    superclass: @return@ other than @pure@, @(>>)@ other than @(*>)@ or
+    @mappend@ other than @(<>)@, or the superclass method defined backwards
+    through the subclass one (@pure = return@, @(*>) = (>>)@, @(<>) =
+    mappend@, or an eta-expansion of these).
 
     Test cases:
-      WarnNoncanonical, NoncanonicalMonoid
+      NoncanonicalMonad, NoncanonicalMonoid
   -}
   TcRnNonCanonicalDefinition :: !NonCanonicalDefinition -- ^ Specifics
                              -> !(LHsSigType GhcRn) -- ^ The instance type
@@ -6263,12 +6262,12 @@ data NonCanonical_Monoid =
   -- | @mappend@ was defined as something other than @(<>)@.
   NonCanonical_Mappend
 
--- | Possible cases for the -Wnoncanonical-monad-instances.
+-- | Possible cases of a non-canonical Applicative or Monad instance.
 data NonCanonical_Monad =
-  -- | @pure = return@ was defined.
+  -- | @pure = return@, or its eta-expansion, was defined.
   NonCanonical_Pure
   |
-  -- | @(*>) = (>>)@ was defined.
+  -- | @(*>) = (>>)@, or its eta-expansion, was defined.
   NonCanonical_ThenA
   |
   -- | @return@ was defined as something other than @pure@.

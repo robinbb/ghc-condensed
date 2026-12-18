@@ -122,11 +122,7 @@ instance Show TCState where
 tcStateEmpty :: TCState
 tcStateEmpty = TCS [M.empty] M.empty [S.empty] S.empty 0 []
 
-newtype TMonad a = TMonad (ExceptT String (State TCState) a) deriving (Functor, Monad, MonadState TCState, MonadError String)
-
-instance Applicative TMonad where
-    pure = return
-    (<*>) = ap
+newtype TMonad a = TMonad (ExceptT String (State TCState) a) deriving (Functor, Applicative, Monad, MonadState TCState, MonadError String)
 
 class JTypeCheck a where
     typecheck :: a -> TMonad JType

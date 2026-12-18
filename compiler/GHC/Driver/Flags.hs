@@ -874,7 +874,6 @@ data WarningFlag =
    | Opt_WarnUntickedPromotedConstructors
    | Opt_WarnDeferredTypeErrors
    | Opt_WarnDeferredOutOfScopeVariables
-   | Opt_WarnNonCanonicalMonadInstances              -- ^ @since 8.0
    | Opt_WarnMissingPatternSynonymSignatures         -- ^ @since 8.0
    | Opt_WarnCPPUndef                                -- ^ @since 8.2
    | Opt_WarnMissingHomeModules                      -- ^ @since 8.2
@@ -933,7 +932,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnMissingKindSignatures                   -> "missing-kind-signatures" :| []
   Opt_WarnMissingPolyKindSignatures               -> "missing-poly-kind-signatures" :| []
   Opt_WarnMissingExportedSignatures               -> "missing-exported-signatures" :| []
-  Opt_WarnNonCanonicalMonadInstances              -> "noncanonical-monad-instances" :| []
   Opt_WarnOrphans                                 -> "orphans" :| []
   Opt_WarnMissedSpecs                             -> "missed-specialisations" :| ["missed-specializations"]
   Opt_WarnAllMissedSpecs                          -> "all-missed-specialisations" :| ["all-missed-specializations"]
@@ -1083,7 +1081,6 @@ standardWarnings -- see Note [Documenting warning flags]
         Opt_WarnUnsupportedLlvmVersion,
         Opt_WarnMissedExtraSharedLib,
         Opt_WarnSpaceAfterBang,
-        Opt_WarnNonCanonicalMonadInstances,
         Opt_WarnUnicodeBidirectionalFormatCharacters,
         Opt_WarnBadlyLevelledTypes,
         Opt_WarnTypeEqualityRequiresOperators,

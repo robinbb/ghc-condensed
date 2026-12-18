@@ -346,10 +346,10 @@ instance Functor (Lex r) where
 instance Applicative (Lex r) where
     pure a = Lex $ \k -> k a
     (<*>) = ap
+    Lex v *> Lex w = Lex $ \k -> v (\_ -> w k)
 
 instance Monad (Lex r) where
     Lex v >>= f = Lex $ \k -> v (\a -> runL (f a) k)
-    Lex v >> Lex w = Lex $ \k -> v (\_ -> w k)
 
 instance Fail.MonadFail (Lex r) where
     fail s = Lex $ \_ -> fail s

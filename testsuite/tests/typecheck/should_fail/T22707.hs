@@ -56,11 +56,10 @@ evalCont c = (runCont c)id
 instance Functor (Cont p p) where
   fmap = error "fmap: not implemented"
 instance Applicative (Cont p p) where
-  pure = error "pure: not implemented"
+  pure a = Cont ($ a)
   (<*>) = error "<*>: not implemented"
 
 instance Monad (Cont p p) where
-  return a = Cont ($ a)
   (>>=) = (>>==)
 
 class PMonad m where

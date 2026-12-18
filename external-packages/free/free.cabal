@@ -99,7 +99,7 @@ library
     Control.Monad.Trans.Free.Church
     Control.Monad.Trans.Iter
 
-  ghc-options: -Wall -Wcompat -Wnoncanonical-monad-instances
+  ghc-options: -Wall -Wcompat
 
 
   -- these flags may abort compilation with GHC-8.10

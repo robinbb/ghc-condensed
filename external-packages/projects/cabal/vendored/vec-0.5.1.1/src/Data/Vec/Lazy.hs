@@ -223,7 +223,6 @@ instance N.SNatI n => Applicative (Vec n) where
 instance N.SNatI n => Monad (Vec n) where
     return = pure
     (>>=)  = bind
-    _ >> x = x
 
 #ifdef MIN_VERSION_distributive
 instance N.SNatI n => Distributive (Vec n) where

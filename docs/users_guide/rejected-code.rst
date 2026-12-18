@@ -567,6 +567,30 @@ For example: ::
       mempty = S 0
       mappend (S a) (S b) = S (a + b)   -- rejected: delete it
 
+.. _noncanonical-monad-instances:
+
+.. index::
+   single: noncanonical Monad instances
+   single: Monad, return
+
+A ``Monad`` instance whose ``return`` is anything but ``pure``, or whose
+``(>>)`` is anything but ``(*>)``, is an error, and so is an
+``Applicative`` instance whose ``pure`` is defined through ``return``
+(``pure = return``, ``pure x = return x``) or whose ``(*>)`` is defined
+through ``(>>)`` (``(*>) = (>>)``, ``a *> b = a >> b``). Each pair is one
+operation, which the ``Applicative`` instance defines. Move the body of
+``return`` into ``pure`` and that of a ``(>>)`` into ``(*>)``, and leave
+``return`` and ``(>>)`` out of the ``Monad`` instance, which gives them
+the class defaults ``return = pure`` and ``(>>) = (*>)``. For example: ::
+
+    instance Applicative P where
+      pure x = P (\s -> (x, s))         -- was: pure = return
+      (<*>) = ap
+
+    instance Monad P where
+      P m >>= k = P (\s -> let (a, s') = m s in runP (k a) s')
+      -- return x = P (\s -> (x, s))    -- rejected: moved into pure
+
 Declarations
 ============
 

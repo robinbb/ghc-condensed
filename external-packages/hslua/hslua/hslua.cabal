@@ -43,7 +43,6 @@ common common-options
   ghc-options:         -Wall
                        -Wcpp-undef
                        -Werror=missing-home-modules
-                       -Wnoncanonical-monad-instances
                        -Wpartial-fields
                        -Wredundant-constraints
                        -fhide-source-paths

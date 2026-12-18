@@ -91,11 +91,10 @@ instance Functor (TCMT m) where
   fmap = liftM
 
 instance Applicative (TCMT m) where
-  pure  = return
+  pure  = undefined
   (<*>) = ap
 
 instance Monad (TCMT m) where
-    return = undefined
     (>>=) = undefined
 
 instance Monad m => MonadIO (TCMT m) where

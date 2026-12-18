@@ -95,7 +95,7 @@ library
 
   ghc-options:      -Wall
   ghc-options:
-    -Wcompat -Wnoncanonical-monad-instances -Wno-trustworthy-safe
+    -Wcompat -Wno-trustworthy-safe
 
 -- these flags may abort compilation with GHC-8.10
 -- https://gitlab.haskell.org/ghc/ghc/-/merge_requests/3295
@@ -130,7 +130,7 @@ test-suite parsec-tests
   ghc-options:      -Wall
 
   ghc-options:
-    -Wcompat -Wnoncanonical-monad-instances
+    -Wcompat
 
 
 test-suite parsec-issue127

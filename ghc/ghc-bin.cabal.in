@@ -56,7 +56,6 @@ Executable ghc
         Build-Depends: unix   >= 2.7 && < 2.9
 
     GHC-Options: -Wall
-                 -Wnoncanonical-monad-instances
                  -rtsopts=all
                  "-with-rtsopts=-K512M -H -I5 -T"
 

@@ -50,7 +50,7 @@ library
     -fno-ignore-asserts
     -Wno-unticked-promoted-constructors
 
-  ghc-options: -Wcompat -Wnoncanonical-monad-instances
+  ghc-options: -Wcompat
 
   build-tool-depends: alex:alex
 
