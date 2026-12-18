@@ -230,6 +230,27 @@ names, the former patches, the Prelude import rewriting). A later edit to
 a package is an ordinary commit, like an edit to an absorbed library, and
 a fresh clone of this repository needs no fetch.
 
+Only what the corpus builds and tests is kept (pruned 2026-12-18). In a
+copy of the tree whose tracked files had their access times reset, a
+clean build, the testsuite and tiers 1 to 3 on a fresh dist ran; the
+dist's build directories named the components built, and a file none of
+them read went, licences and other platforms' files aside: package
+directories nothing builds (72 dependencies no root needed any more,
+siblings and examples of multi-package clones, unused vendored copies),
+the test-suite, benchmark and executable stanzas never built under the
+corpus's flags with the files only they use, unread code and documents
+(READMEs and changelogs too, which only a cabal file list names), the
+file-list entries left matching nothing, and the CPP and cabal
+conditions and automatic version flags no compiler or pinned version at
+or above the current ones can take. Two traps of that measurement: a
+desktop indexer reads document files when their attributes change, and
+under relatime a later real read then leaves no mark (exclude the copy
+from indexing; `~/repos` carries a `.trackerignore`); and a solved plan
+lists every local package, built or not. Nothing removes a dependency
+whose last dependent goes, so check the build directories after
+dropping a root. `add.rb --fetch` brings a new package whole; prune it
+the same way.
+
 `add.rb --fetch` still materialises what a new manifest entry lacks: it
 clones or vendors the missing directories, strips the removed extensions
 and gives every module it fetched its Prelude imports: this compiler

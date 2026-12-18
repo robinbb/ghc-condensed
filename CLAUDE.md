@@ -296,9 +296,13 @@ regenerate the parser and lexer for the same check.
   test. A harness run can leave a GHCi server behind that grows without
   bound (49 GB on 2026-12-15, which stopped a tier run; 27 GB on 2026-12-16,
   which held tier 2 at its 3,600 s bound, and a rerun was clean): check
-  `pgrep -x ghc` after each run. Seven runs did not reproduce it. The
-  harness never changes a server's directory, so to name the test run it
-  without `--hide-successes`: the hung one has no result line.
+  `pgrep -x ghc` while a tier runs cabal-testsuite, not only after.
+  Seven runs did not reproduce it; on 2026-12-18 both cabal-testsuite runs
+  of a fresh build did (30 GB in 36 minutes, 13 GB in 15), each after
+  MultiRepl/ReexportedModule's known failure: the orphan is the test
+  driver's interpreter, reparented to the user's systemd, holding the
+  harness's output pipe; it ignores SIGTERM, and `kill -KILL` lets the
+  harness finish within seconds (TODO.md, "Resolve reproducible hang").
 - `dist/` grows by one directory per compiler build. `check.rb --clean`
   removes the other compilers' dists but then runs a tier; to clean alone,
   recompute the digest (SHA-256 of `stage1/bin/ghc`, the `libHSghc` shared
@@ -307,9 +311,12 @@ regenerate the parser and lexer for the same check.
 - The package sources are in the tree since 2026-11-30 (a pristine commit,
   then the fork's edits; `external-packages/upstream.txt` records each
   directory's origin), so `rg` and `git grep` see them and a change to a
-  package is an ordinary commit. Some directories are unbuilt siblings in
-  multi-package clones (`pandoc/`, `cborg/serialise`,
-  `foundation/foundation`): hits there mean nothing.
+  package is an ordinary commit. The corpus holds only what its build
+  and tests use (pruned 2026-12-18 from an access-time measurement:
+  unbuilt packages, stanzas, examples, documents and the CPP branches no
+  supported compiler takes; `external-packages/README.md`, "What is
+  committed"), so a grep hit is live code, and a newly fetched package
+  arrives whole until it is pruned the same way.
 - `add.rb --fetch` ends by rewriting the imports of what it fetched: the
   Prelude preamble and the block of rebindable names (`imports.rb insert`,
   `insert --supplement`, a `check.rb --all --no-tests
