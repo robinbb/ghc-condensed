@@ -154,9 +154,10 @@ ruby external-packages/check.rb --tier N --build-root _build-lateccs
   passes, 107 expected failures, 36 fragile, nothing unexpected), and the
   corpus tiers on the fresh dist 724 s, 960 s and 1,443 s with no unexpected
   result; tier 2 is a rerun on the warm dist after a cabal-testsuite hang
-  (below), its fresh builds took 631 s. These are the reference for later
-  runs. Hadrian exits 1 on any unexpected failure. Use `--keep-going` after
-  a typechecker change so every independent failure shows in one pass.
+  (below, fixed 2026-12-18), its fresh builds took 631 s. These are the
+  reference for later runs. Hadrian exits 1 on any unexpected failure. Use
+  `--keep-going` after a typechecker change so every independent failure
+  shows in one pass.
 - Spell `--skip-test=` out: `--skip=` is ambiguous with `--skip-perf` and
   `--skip-depends`. Pass `--build-root` consistently; the flavour is cached
   per root and the wrong one is silently reused. Pass `--summary` too:
@@ -293,16 +294,17 @@ regenerate the parser and lexer for the same check.
   DedupUsingConfigFromSimple, DedupUsingConfigFromComplex and
   UntrimmedImport), and in cabal-install's own suites the unit tests' git
   clone of zlib and integration-tests2's `cabal update` and haddock-project
-  test. A harness run can leave a GHCi server behind that grows without
-  bound (49 GB on 2026-12-15, which stopped a tier run; 27 GB on 2026-12-16,
-  which held tier 2 at its 3,600 s bound, and a rerun was clean): check
-  `pgrep -x ghc` while a tier runs cabal-testsuite, not only after.
-  Seven runs did not reproduce it; on 2026-12-18 both cabal-testsuite runs
-  of a fresh build did (30 GB in 36 minutes, 13 GB in 15), each after
-  MultiRepl/ReexportedModule's known failure: the orphan is the test
-  driver's interpreter, reparented to the user's systemd, holding the
-  harness's output pipe; it ignores SIGTERM, and `kill -KILL` lets the
-  harness finish within seconds (TODO.md, "Resolve reproducible hang").
+  test. The harness stops each test's `ghc --interactive` server with
+  SIGINT to the process group, which GHCi swallows; a process between
+  them that dies of it leaves GHCi's stderr a pipe without a reader, and
+  GHCi re-reported each failed write forever, an orphan holding the
+  harness's output pipe that grew without bound (49, 27, 30 and 13 GB
+  between 2026-12-15 and 2026-12-18) and ignored SIGTERM. Fixed in GHCi's
+  exception handler, which writes once and exits 1 on EPIPE (test
+  GhciBrokenStderr), and the corpus wrapper execs the compiler for
+  `--interactive` (7a39d6aaa8). A test row's log in `dist/*/logs` is
+  overwritten by the next run of that root: read the tier's console log
+  before rerunning, as it names a configure-step race.
 - `dist/` grows by one directory per compiler build. `check.rb --clean`
   removes the other compilers' dists but then runs a tier; to clean alone,
   recompute the digest (SHA-256 of `stage1/bin/ghc`, the `libHSghc` shared

@@ -6,34 +6,6 @@ Tests that fail now and did not fail on the fork's first test run (taken as
 the fork point's state), or whose cause is open. Addressed one at a time,
 first; the cabal-testsuite items join its pending repair commit.
 
-- Resolve reproducible hang (reopened 2026-12-18): a cabal-testsuite GHCi
-  process grows without bound and holds the harness. History: 49 GB on
-  2026-12-15 (an orphan of a killed run), 27 GB after 45 minutes in the
-  clean-build run of 2026-12-16, which stopped tier 2 at its 3,600 s
-  bound; seven harness runs that day did not reproduce it and it was
-  closed. On 2026-12-18 it happened in both cabal-testsuite runs of the
-  atime measurement (a copy of HEAD 2b26192c6e, fresh build root and dist,
-  compiler 10.1.20261218): tier 2's process reached 30 GB in 36 minutes
-  and held the tier to its bound (the tier's remaining tests never ran),
-  tier 3's 13 GB in 15 minutes. Findings: the process is the test
-  driver's interpreter, not a cabal repl (`ghc -i -hide-all-packages
-  -no-user-package-db -package-db ~/.local/state/cabal/store/ghc-10.1.*`,
-  the arguments runghc passes), reparented to the user's systemd, about
-  95 percent CPU, cwd `libraries/Cabal/cabal-testsuite`; it ignores
-  SIGTERM and dies on SIGKILL, after which the harness finishes within
-  seconds, so the harness was waiting on the orphan, which still holds its
-  output pipe. Both times the test was MultiRepl/ReexportedModule, whose
-  known failure (the GHC.Essentials item below) throws from
-  `assertOutputContains` after `Leaving GHCi.`; the log shows the whole
-  exception (`*** Exception: expected: Ok, two`, `While handling
-  ...ErrorCall`, the backtrace), then the driver's interpreter spins.
-  Suspect the uncaught-exception path of the driver's session (exception
-  context or backtrace rendering looping, or a finaliser) rather than the
-  repl under test; Indef2, the other known failure, fails in `Setup` and
-  does not hang. The record line no longer marks the hung test: it is
-  written once the orphan dies. Workaround until fixed: after a tier
-  that runs cabal-testsuite, `pgrep -x ghc` and kill the orphan with
-  `kill -KILL`; consider a watchdog in check.rb.
 - Done (2026-12-16): the tests that need an external site, found by
   running tiers 1 to 3 in a loopback-only network namespace against the
   online run, are gone or not run (the user's choices): cabal-testsuite's
@@ -134,6 +106,13 @@ corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 
 ## Done
 
+- The cabal-testsuite hang landed 2026-12-18 as 7a39d6aaa8: GHCi's
+  recursive exception handler re-reported a failed write on the same
+  broken stderr forever; the harness stops its GHCi servers with SIGINT
+  to the process group, which killed the corpus wrapper in between and
+  left GHCi's stderr without a reader. GHCi now writes once and exits 1
+  (test GhciBrokenStderr; GHC 9.14.1 loops too), and the wrapper execs
+  the compiler for `--interactive`.
 - Dead-code pruning landed 2026-12-18 (ed5ccc6c6d to 584d015879): what
   an access-time measurement showed nothing builds or tests, in the
   corpus (unbuilt packages, stanzas, examples, documents), the tree (CI,
