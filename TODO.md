@@ -134,6 +134,19 @@ corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 
 ## Done
 
+- Dead-code pruning landed 2026-12-18 (ed5ccc6c6d to 584d015879): what
+  an access-time measurement showed nothing builds or tests, in the
+  corpus (unbuilt packages, stanzas, examples, documents), the tree (CI,
+  release scripts but binary-dist's, transformers' legacy/, Simple
+  Setup scripts) and nofib (harnesses, other modes, untested programs),
+  then the CPP and cabal conditions, automatic version flags and macros
+  no supported compiler or pinned version can take. Verified: clean
+  build 1,162 s, testsuite 11,771 expected passes and 107 expected
+  failures with cacheprof restored, tiers on a fresh dist 696, 1,535 and
+  1,381 s, the known failures each for its recorded reason. The runs
+  found files used but not read (opened, globbed, listed, embedded
+  while the indexer hid the read): restored, with the rules in the
+  commits.
 - `-Wtabs` landed 2026-12-14 as a39229d096: a tab in code is an error
   with no flag, the reported tabs became spaces up to the next tab stop
   and tabs in comments and strings stay; 907 corpus files, 346 test-root
