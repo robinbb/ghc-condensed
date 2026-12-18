@@ -65,22 +65,13 @@ flag templateHaskell
   Default: True
   Manual: True
 
-flag old-random
-  Description: Build against a pre-1.2.0 version of the random package.
-  Default: False
-  Manual: False
-
 library
   Hs-source-dirs: src
   Build-depends: base >=4.14 && <5, containers
   Default-language: Haskell2010
 
   -- New vs old random.
-  if flag(old-random)
-    Build-depends: random >= 1.0.0.3 && < 1.2.0
-    cpp-options: -DOLD_RANDOM
-  else
-    Build-depends: random >= 1.2.0 && < 1.4
+  Build-depends: random >= 1.2.0 && < 1.4
 
   -- We always use splitmix directly rather than going through StdGen
   -- (it's somewhat more efficient).

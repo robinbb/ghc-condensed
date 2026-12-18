@@ -23,10 +23,6 @@ source-repository head
     type:         git
     location:     https://github.com/haskell/fgl.git
 
-flag containers042
-    manual:  False
-    default: True
-
 library
     default-language: Haskell98
 
@@ -67,11 +63,8 @@ library
                     , transformers
                     , array
 
-    if flag(containers042)
-        build-depends:    containers >= 0.4.2
-                        , deepseq >= 1.1.0.0 && < 1.6
-    else
-        build-depends:    containers < 0.4.2
+    build-depends:    containers >= 0.4.2
+                    , deepseq >= 1.1.0.0 && < 1.6
 
 
     ghc-options:      -Wall

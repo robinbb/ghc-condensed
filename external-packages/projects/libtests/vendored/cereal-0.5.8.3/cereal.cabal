@@ -23,25 +23,13 @@ source-repository head
   type:     git
   location: git://github.com/GaloisInc/cereal.git
 
-flag bytestring-builder
-  description:
-    Decides whether to use an older version of bytestring along with bytestring-builder or just a newer version of bytestring.
-    .
-    This flag normally toggles automatically but you can use `-fbytestring-builder` or `-f-bytestring-builder` to explicitly change it.
-  default: False
-  manual: False
-
 library
         default-language:       Haskell2010
 
         build-depends:          base >= 4.4 && < 5, containers, array
 
 
-        if flag(bytestring-builder)
-          build-depends:        bytestring >= 0.9    && < 0.10.4,
-                                bytestring-builder >= 0.10.4 && < 1
-        else
-          build-depends:        bytestring >= 0.10.4 && < 1
+        build-depends:        bytestring >= 0.10.4 && < 1
 
         hs-source-dirs:         src
 

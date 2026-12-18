@@ -21,14 +21,6 @@ source-repository head
   type:     git
   location: https://github.com/cheecheeo/haskell-cgi.git
 
-flag xhtml-library-needs-text
-  description: xhtml 3000.3.x introduced a dependency on text
-  manual: False
-
-flag install-examples
-  default:     False
-  description: compile (and install) the example programs
-
 library
   exposed-modules:  Network.CGI
                     Network.CGI.Cookie
@@ -45,8 +37,5 @@ library
                   , network-uri == 2.6.*
                   , parsec      >= 2.0 && < 3.2
                   , time        >= 1.5 && < 1.17
-  if flag(xhtml-library-needs-text)
-    build-depends:  xhtml       >= 3000.3 && < 3000.5, text
-  else
-    build-depends:  xhtml       >= 3000 && < 3000.3
+  build-depends:  xhtml       >= 3000.3 && < 3000.5, text
   default-language: Haskell2010

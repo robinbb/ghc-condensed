@@ -51,12 +51,6 @@ Source-Repository head
     Type: git
     Location: https://github.com/haskell-cryptography/HsOpenSSL.git
 
-Flag fast-bignum
-    Description:
-        Enable fast moving of bignums between OpenSSL and GMP (GHC and OpenSSL version < 1.1.0 only).
-    Default:
-        False
-
 Flag homebrew-openssl
     Description:
         Use Homebrew version of OpenSSL (macOS only).
@@ -86,12 +80,6 @@ Library
 
     Build-Tools: hsc2hs >= 0.67
 
-    if flag(fast-bignum)
-        -- only new integer-gmp 1.0.0 is supported
-        -- and it only works in OpenSSL version < 1.1.0 where BIGNUM
-        -- wasn't opaque structure.
-        CPP-Options: -DFAST_BIGNUM
-        Build-Depends: integer-gmp >= 1.0.0 && < 1.1.0
 
     if os(darwin) && flag(homebrew-openssl)
         if arch(aarch64)

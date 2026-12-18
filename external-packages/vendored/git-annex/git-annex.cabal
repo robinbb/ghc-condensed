@@ -194,9 +194,6 @@ Flag TastyTap
   Description: Use tasty-tap to support git-annex test TAP output
   Default: True
 
-Flag Memory
-  Description: Build with memory rather than ram
-
 source-repository head
   type: git
   location: https://git.joeyh.name/git/git-annex.git/
@@ -315,12 +312,9 @@ Executable git-annex
      crypton,
      tls
 
-  if flag(Memory)
-    Build-Depends: memory, crypton (< 1.1.0)
-  else
-    -- Utility.IPAddress, Utility.AuthToken and Utility.Hash.Types import
-    -- from "memory" unconditionally, so this branch needs it too.
-    Build-Depends: ram, memory, crypton (>= 1.1.0)
+  -- Utility.IPAddress, Utility.AuthToken and Utility.Hash.Types import
+  -- from "memory" unconditionally, so this branch needs it too.
+  Build-Depends: ram, memory, crypton (>= 1.1.0)
 
   -- Fully optimize for production.
   if flag(Production)

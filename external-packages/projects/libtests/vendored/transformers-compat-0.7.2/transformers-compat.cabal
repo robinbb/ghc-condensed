@@ -48,16 +48,6 @@ source-repository head
   type: git
   location: git://github.com/ekmett/transformers-compat.git
 
-flag two
-  default: False
-  description: Use transformers 0.2. This will be selected by cabal picking the appropriate version.
-  manual: False
-
-flag three
-  default: False
-  manual: False
-  description: Use transformers 0.3. This will be selected by cabal picking the appropriate version.
-
 flag four
   default: False
   manual: False
@@ -118,17 +108,7 @@ library
     -- See https://github.com/ekmett/transformers-compat/issues/35
   else
 
-  if flag(three)
-    hs-source-dirs: 0.3 0.5
-    if flag(mtl)
-      build-depends: mtl >= 2.1 && < 2.2
-  else
 
-  if flag(two)
-    hs-source-dirs: 0.2 0.3 0.5
-    if flag(mtl)
-      build-depends: mtl >= 2.0 && < 2.1
-  else
 
   -- other flags
   hs-source-dirs: generics
@@ -141,20 +121,9 @@ library
   if !flag(mtl) && !flag(generic-deriving)
     cpp-options: -DHASKELL98
 
-  if flag(two)
-    exposed-modules:
-      Control.Applicative.Backwards
-      Control.Applicative.Lift
-      Data.Functor.Reverse
 
-  if flag(two) || flag(three)
-    exposed-modules:
-      Control.Monad.Trans.Except
-      Control.Monad.Signatures
-      Data.Functor.Classes
-      Data.Functor.Sum
 
-  if flag(two) || flag(three) || flag(four) || flag(five)
+  if flag(four) || flag(five)
     exposed-modules:
       Control.Monad.Trans.Accum
       Control.Monad.Trans.Select

@@ -20,10 +20,6 @@ category:            Web
 build-type:          Simple
 cabal-version:       >=1.8
 
-flag mtl-compat
-  description: Get Control.Monad.Except from the mtl-compat package
-  default: False
-
 library
   exposed-modules:  Network.Protocol.HTTP.DAV
   other-modules:    Network.Protocol.HTTP.DAV.TH
@@ -43,10 +39,7 @@ library
                      , utf8-string
                      , xml-conduit >= 1.0
                      , xml-hamlet >= 0.4
-  if flag(mtl-compat)
-    build-depends: mtl >= 2.1 && < 2.2.1, mtl-compat
-  else
-    build-depends: mtl >= 2.2.1
+  build-depends: mtl >= 2.2.1
 
 source-repository head
   type:     git

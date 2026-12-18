@@ -18,10 +18,6 @@ extra-source-files:
     cbits/*.c
     test/LICENSE.gz
 
-flag use-bytestring-builder
-  description: Use bytestring-builder package
-  default: False
-
 library
   default-language: Haskell2010
   exposed-modules:     Data.Streaming.ByteString.Builder
@@ -60,11 +56,7 @@ library
   else
     build-depends:     unix
 
-  if flag(use-bytestring-builder)
-    build-depends:     bytestring < 0.10.2.0
-                     , bytestring-builder
-  else
-    build-depends:     bytestring >= 0.10.2.0
+  build-depends:     bytestring >= 0.10.2.0
 
 source-repository head
   type:     git

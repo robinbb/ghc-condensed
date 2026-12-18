@@ -53,11 +53,6 @@ extra-source-files:
   examples/test2.hs
   examples/test3.hs
 
-flag network--GE-3_0_0
-  description: [network](http://hackage.haskell.org/package/network) ≥ 3.0.0
-  default: True
-  manual: False
-
 source-repository head
   type: git
   location: https://github.com/haskell-hvr/missingh.git
@@ -135,11 +130,8 @@ library
     , regex-compat        >= 0.95.1  && < 0.96
     , time                >= 1.4     && < 2
 
-  if flag(network--GE-3_0_0)
-    build-depends: network-bsd >= 2.8.1 && <2.9,
-                   network >= 3.0 && <3.3
-  else
-    build-depends: network >= 2.6.3.1 && <2.9
+  build-depends: network-bsd >= 2.8.1 && <2.9,
+                 network >= 3.0 && <3.3
 
   if !os(windows)
     build-depends: unix   >= 2.5.1.0 && < 2.9
