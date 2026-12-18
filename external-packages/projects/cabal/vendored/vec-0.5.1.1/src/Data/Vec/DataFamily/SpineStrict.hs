@@ -306,7 +306,6 @@ instance (Semigroup a, N.SNatI n) => Semigroup (Vec n a) where
 
 instance (Monoid a, N.SNatI n) => Monoid (Vec n a) where
     mempty = pure mempty
-    mappend = zipWith mappend
 
 #ifdef MIN_VERSION_semigroupoids
 instance N.SNatI n => Apply (Vec n) where

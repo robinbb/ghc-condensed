@@ -2462,6 +2462,10 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings; the libtests copy carries the
     same edit.
+    Later hunk: a Monoid instance's mappend other than (<>) is an error in
+    this compiler, so 1 module deletes its mappend definitions, the
+    Semigroup instance's (<>) being the same operation; the libtests copy
+    carries the same edit.
 
 - name: quickcheck-instances
   version: '0.4'
@@ -2690,6 +2694,11 @@ packages:
     3 modules marked Trustworthy that it infers Safe are marked Safe (Safe
     also makes the instances safe-overlap ones, which the tier runs check);
     the cabal, libtests, purescript copies carry the same edit.
+    Later hunk: a Monoid instance's mappend other than (<>) is an error in
+    this compiler, so 1 module deletes its mappend definitions, the
+    Semigroup instance's (<>) being the same operation;
+    -Wno-noncanonical-monoid-instances is gone with the flag, so 1 file
+    drops it; the cabal, libtests, purescript copies carry the same edit.
 
 - name: semigroupoids
   version: 6.0.2
@@ -3067,6 +3076,10 @@ packages:
     4 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used); the cabal, libtests,
     purescript copies carry the same edit.
+    Later hunk: a Monoid instance's mappend other than (<>) is an error in
+    this compiler, so 1 module deletes its mappend definitions, the
+    Semigroup instance's (<>) being the same operation; the cabal, libtests,
+    purescript copies carry the same edit.
 - name: syb
   version: 0.7.4
   tier: 1
@@ -3137,6 +3150,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: a Monoid instance's mappend other than (<>) is an error in
+    this compiler, so 1 module deletes its mappend definitions, the
+    Semigroup instance's (<>) being the same operation.
 - name: tagged
   version: '0.9'
   tier: 1
@@ -4938,6 +4954,9 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings; the purescript copy carries the
     same edit.
+    Later hunk: a Monoid instance's mappend other than (<>) is an error in
+    this compiler, so 1 module deletes its mappend definitions, the
+    Semigroup instance's (<>) being the same operation.
 - name: conduit-extra
   version: 1.3.8
   tier: 2
@@ -5813,6 +5832,9 @@ packages:
     this compiler, so 5 modules have wildcards for theirs.
     Later hunk: a binding that shadows another is an error in this compiler
     and -Wno-name-shadowing is gone with the flag, so 1 file drops it.
+    Later hunk: a Monoid instance's mappend other than (<>) is an error in
+    this compiler, so 1 module deletes its mappend definitions, the
+    Semigroup instance's (<>) being the same operation.
 
 - name: generics-sop
   version: 0.5.1.4
@@ -6396,6 +6418,9 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 3
     modules lose their fromIntegral, realToFrac, toInteger or toRational
     calls at one type.
+    Later hunk: a Monoid instance's mappend other than (<>) is an error in
+    this compiler, so 1 module deletes its mappend definitions, the
+    Semigroup instance's (<>) being the same operation.
 - name: hpke
   version: 0.4.0
   tier: 2
@@ -6886,6 +6911,9 @@ packages:
     at one type.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 2 modules rename their inner bindings.
+    Later hunk: a Monoid instance's mappend other than (<>) is an error in
+    this compiler, so 1 module deletes its mappend definitions, the
+    Semigroup instance's (<>) being the same operation.
 
 - name: JuicyPixels
   version: 3.3.9
@@ -9214,6 +9242,10 @@ packages:
     git: https://github.com/ivan-m/wl-pprint-text.git
     tag: 1.2.0.2
   tests: false
+  patched: >-
+    A Monoid instance's mappend other than (<>) is an error in this
+    compiler, so 1 module deletes its mappend definitions, the Semigroup
+    instance's (<>) being the same operation.
 - name: word-wrap
   version: '0.5'
   tier: 2

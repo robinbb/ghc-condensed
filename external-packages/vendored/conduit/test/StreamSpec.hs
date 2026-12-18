@@ -464,7 +464,6 @@ instance Prelude.Num a => Semigroup (Sum a) where
   Sum x <> Sum y = Sum $ x Prelude.+ y
 instance Prelude.Num a => Monoid (Sum a) where
   mempty = Sum 0
-  mappend (Sum x) (Sum y) = Sum $ x Prelude.+ y
 
 preventFusion :: a -> a
 preventFusion = id

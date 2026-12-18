@@ -1,27 +1,11 @@
 module WarnNoncanonical where
 
-import Prelude (fromInteger)
-
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return, (>>), (>>=)))
 import Control.Applicative (Applicative(liftA2, pure, (*>)))
-import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
-import Prelude (Num((+)), undefined)
+import Prelude (undefined)
 
-import qualified Data.Semigroup as Semi
-
--- -Wnoncanonical-monoid-instances
-newtype S = S Int
-
-instance Semi.Semigroup S where
-  (<>) = mappend
-
-instance Monoid S where
-  S a `mappend` S b = S (a+b)
-  mempty = S 0
-
+-- -Wnoncanonical-monad-instances
 newtype M a = M a
 
 instance Functor M where

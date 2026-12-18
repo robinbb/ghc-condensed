@@ -226,7 +226,7 @@ typecheck them against the built compiler's `ghc` package:
 
 ```
 _build-lateccs/stage1/bin/ghc --make -fno-code -package ghc -XGHC2024 \
-    -Wall -Wno-name-shadowing \
+    -Wall \
     -i<dir> -Icompiler -Irts/include \
     -I_build-lateccs/stage1/compiler/build \
     -I_build-lateccs/stage1/rts/build/include <dir>/*.hs
@@ -1697,6 +1697,25 @@ for a local `log` and a `<-` rebinding a name; the harness's own `log`
 shadows Prelude's). RebindableSyntax being on, a local `(>>=)` or `(-)` for `do` or
 literal desugaring now collides with the imported one: hide the import or
 use a class (NegativeLiterals' levity-polymorphic `Minus`).
+
+A noncanonical Monoid instance is an error with no flag (2026-12-18,
+`DELETED-WARNINGS.md`): a `mappend` other than `mappend = (<>)` (any
+qualifier, but not eta-expanded: `mappend x y = x <> y` is reported) and a
+`(<>)` defined through `mappend` (GHC-50928), under `-w` too. GHC's check
+for the Semigroup side matched only the alias `(<>) = mappend`; the fork's
+`isEtaAliasMG` in GHC.Rename.Module also catches `x <> y = mappend x y` and
+`` x <> y = x `mappend` y ``, since with the only `mappend` allowed such a
+`(<>)` calls itself. The Monad side, `-Wnoncanonical-monad-instances`, is
+still a flag and keeps GHC's alias-only check, so its `pure x = return x`
+(simpl017) is not reported and loops once `return` goes. The fix is to
+delete `mappend`, the Semigroup instance's `(<>)` being the same operation
+in every site found (a `mappend` defined through the components' `mappend`
+equals a `(<>)` through theirs only when theirs are canonical, which the
+error now guarantees). Measured with the sweep (3 sites in 2 test files,
+T13758 behind a pragma, WarnNoncanonical) and `tools/scan-corpus-nc.rb` (20
+definitions in 10 packages and their copies, among them generic-data's
+compatibility pragma and semialign's `ghc-options`), and a text scan of both
+for what neither typechecks; the compiler and libraries had none.
 
 An unused package is an error by default (`-Wunused-packages`, kept as a
 flag: `-Wwarn=unused-packages` makes it a warning, `-Wno-` turns it off;

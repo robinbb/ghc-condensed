@@ -90,7 +90,6 @@ instance (Applicative f, Semigroup a) => Semigroup (GApply f a) where
 
 instance (Applicative f, Monoid a) => Monoid (GApply f a) where
   mempty = GApply $ pure mempty
-  mappend (GApply x) (GApply y) = GApply $ liftA2 (MD.<>) x y
 
 instance (Eq1 f, Eq a) => Eq (GApply f a) where
   GApply a == GApply b = eq1 a b

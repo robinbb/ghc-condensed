@@ -2325,7 +2325,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnMissingPolyKindSignatures -> warnSpec x
   Opt_WarnMissingExportedSignatures -> warnSpec x
   Opt_WarnNonCanonicalMonadInstances -> warnSpec x
-  Opt_WarnNonCanonicalMonoidInstances -> warnSpec x
   Opt_WarnOrphans -> warnSpec x
   Opt_WarnMissedSpecs -> warnSpec x
   Opt_WarnAllMissedSpecs -> warnSpec x

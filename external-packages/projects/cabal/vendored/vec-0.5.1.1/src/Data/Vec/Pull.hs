@@ -163,7 +163,6 @@ instance Semigroup a => Semigroup (Vec n a) where
 
 instance Monoid a => Monoid (Vec n a) where
     mempty = Vec mempty
-    Vec a `mappend` Vec b = Vec (mappend a b)
 
 #ifdef MIN_VERSION_semigroupoids
 instance Apply (Vec n) where

@@ -57,7 +57,6 @@ Executable ghc
 
     GHC-Options: -Wall
                  -Wnoncanonical-monad-instances
-                 -Wnoncanonical-monoid-instances
                  -rtsopts=all
                  "-with-rtsopts=-K512M -H -I5 -T"
 

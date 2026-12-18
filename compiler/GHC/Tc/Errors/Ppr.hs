@@ -2477,7 +2477,7 @@ instance Diagnostic TcRnMessage where
     TcRnBindingNameConflict{}
       -> ErrorWithoutFlag
     TcRnNonCanonicalDefinition (NonCanonicalMonoid _) _
-      -> WarningWithFlag Opt_WarnNonCanonicalMonoidInstances
+      -> ErrorWithoutFlag
     TcRnNonCanonicalDefinition (NonCanonicalMonad _) _
       -> WarningWithFlag Opt_WarnNonCanonicalMonadInstances
     TcRnDefaultedExceptionContext{}
@@ -6257,7 +6257,7 @@ pprNonCanonicalDefinition inst_ty = \case
     NonCanonical_Sappend ->
       msg1 "(<>)" "mappend"
     NonCanonical_Mappend ->
-      msg2 "mappend" "(<>)"
+      msg3 "mappend" "(<>)"
   NonCanonicalMonad sub -> case sub of
     NonCanonical_Pure ->
       msg1 "pure" "return"
@@ -6285,6 +6285,16 @@ pprNonCanonicalDefinition inst_ty = \case
           , quotes (text lhs) <+>
             text "will eventually be removed in favour of" <+>
             quotes (text rhs)
+          ]
+
+    msg3 :: String -> String -> SDoc
+    msg3 lhs rhs =
+      vcat [ text "Noncanonical" <+>
+            quotes (text lhs) <+>
+            text "definition detected"
+          , inst
+          , quotes (text lhs) <+> text "must be" <+> quotes (text rhs) <+>
+            text "or left out"
           ]
 
     inst = instDeclCtxt1 inst_ty

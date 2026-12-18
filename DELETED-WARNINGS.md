@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**58 warning flags deleted.**
+**59 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -993,6 +993,24 @@ flag it gives:
 - Notes: `tools/hie-rename/` renames from HIE files; HIE omits some
   operands (backtick and left sections, record-update targets), which
   `unrecorded.rb` lists. In a CPP file a lone prime stops macro expansion.
+
+`-Wnoncanonical-monoid-instances`
+
+- Deleted: 2026-12-18.
+- Now: Error, no flag. A Monoid instance's `mappend` other than `mappend =
+  (<>)`, and a Semigroup instance's `(<>)` defined through `mappend`
+  (`(<>) = mappend` or its eta-expansion), stop the module.
+- Codes: `TcRnNonCanonicalDefinition` (`NonCanonicalMonoid`): GHC-50928,
+  an error.
+- Groups: `-Wdefault`.
+- Files: compiler 6, testsuite 6, tools 3, docs 2, ghc 1, CLAUDE.md,
+  TODO.md; corpus 25 (19 sources, 4 cabal files, `manifest.yaml`,
+  `lib/strip.rb`).
+- Lines: +365 −97, net +268 (three measurement tools, the new test, the
+  CLAUDE.md paragraph and the error's description in the users' guide).
+- Notes: The eta-expanded `(<>)` is the fork's addition (`isEtaAliasMG`);
+  `mappend x y = x <> y` is still reported. The monad flag stays, with
+  GHC's alias-only check.
 
 ## Changed defaults
 

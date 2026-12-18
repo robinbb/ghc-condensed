@@ -2,7 +2,6 @@
   CPP,
   UndecidableInstances,
   UndecidableSuperClasses #-}
-{-# OPTIONS_GHC -Wno-noncanonical-monoid-instances #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 
 -- | Newtypes with instances implemented using generic combinators.
@@ -32,7 +31,7 @@ import Data.Bounded (Bounded(maxBound, minBound))
 import Data.Enum (Enum(enumFrom, enumFromThen, enumFromThenTo, enumFromTo,
                     fromEnum, toEnum))
 import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
+import Data.Monoid (Monoid(mempty))
 import Text.Show (Show(showsPrec))
 
 import GHC.Generics
@@ -193,4 +192,3 @@ instance (AssertNoSum Semigroup a, Generic a, Semigroup (Rep a ())) => Semigroup
 
 instance (AssertNoSum Semigroup a, Generic a, Monoid (Rep a ())) => Monoid (GenericProduct a) where
   mempty = gmempty
-  mappend = gmappend'

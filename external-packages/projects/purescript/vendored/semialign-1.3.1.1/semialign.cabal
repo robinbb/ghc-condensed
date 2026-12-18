@@ -46,8 +46,6 @@ library
   default-language: Haskell2010
   ghc-options:      -Wall -Wno-trustworthy-safe
 
-  ghc-options: -Wno-noncanonical-monoid-instances
-
   hs-source-dirs:   src
   exposed-modules:
     Data.Align

@@ -3826,14 +3826,16 @@ data TcRnMessage where
                              -- ^ The locations of the duplicates
                           -> TcRnMessage
 
-  {-| TcRnNonCanonicalDefinition is a warning indicating that an instance
-    defines an implementation for a method that should not be defined in a way
-    that deviates from its default implementation, for example because it has
-    been scheduled to be absorbed into another method, like @pure@ making
-    @return@ obsolete.
+  {-| TcRnNonCanonicalDefinition reports an instance that defines a method
+    in a way that deviates from its default implementation, the method of a
+    superclass: @return@ other than @pure@ or @(>>)@ other than @(*>)@ (a
+    warning, -Wnoncanonical-monad-instances), @mappend@ other than @(<>)@
+    (an error), or the superclass method defined backwards through the
+    subclass one (@pure = return@, @(*>) = (>>)@; @(<>) = mappend@ or its
+    eta-expansion, an error).
 
     Test cases:
-      WCompatWarningsOn, WCompatWarningsOff, WCompatWarningsOnOff
+      WarnNoncanonical, NoncanonicalMonoid
   -}
   TcRnNonCanonicalDefinition :: !NonCanonicalDefinition -- ^ Specifics
                              -> !(LHsSigType GhcRn) -- ^ The instance type
@@ -6253,9 +6255,9 @@ data NonCanonicalDefinition =
   NonCanonicalMonad NonCanonical_Monad
   deriving (Generic)
 
--- | Possible cases for the -Wnoncanonical-monoid-instances.
+-- | Possible cases of a non-canonical Semigroup or Monoid instance.
 data NonCanonical_Monoid =
-  -- | @(<>) = mappend@ was defined.
+  -- | @(<>) = mappend@, or its eta-expansion, was defined.
   NonCanonical_Sappend
   |
   -- | @mappend@ was defined as something other than @(<>)@.

@@ -544,6 +544,29 @@ name a method without a default draws a warning on the class declaration
 (GHC-13511), and a call to such a method raises ``NoMethodError`` at run
 time.
 
+.. _noncanonical-monoid-instances:
+
+.. index::
+   single: noncanonical Monoid instances
+   single: Monoid, mappend
+
+A ``Monoid`` instance whose ``mappend`` is anything but ``(<>)`` is an
+error, and so is a ``Semigroup`` instance whose ``(<>)`` is defined through
+``mappend``: ``(<>) = mappend``, ``x <> y = mappend x y`` or ``x <> y = x
+`mappend` y``. ``mappend`` and ``(<>)`` are the same operation, which the
+``Semigroup`` instance defines; a second definition could disagree with
+it, and a ``(<>)`` defined through the only ``mappend`` allowed would call
+itself. Leave ``mappend`` out of the ``Monoid`` instance, which gives it
+the class default ``mappend = (<>)``, and define the operation as ``(<>)``.
+For example: ::
+
+    instance Semigroup S where
+      S a <> S b = S (a + b)
+
+    instance Monoid S where
+      mempty = S 0
+      mappend (S a) (S b) = S (a + b)   -- rejected: delete it
+
 Declarations
 ============
 

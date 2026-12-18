@@ -469,7 +469,8 @@ rnSrcInstDecl (ClsInstD { cid_inst = cid })
        ; traceRn "rnSrcIstDecl end }" empty
        ; return (ClsInstD { cid_d_ext = noExtField, cid_inst = cid' }, fvs) }
 
--- | Warn about non-canonical typeclass instance declarations
+-- | Check for non-canonical typeclass instance declarations: a warning
+-- for Monad and Applicative, an error with no flag for Monoid and Semigroup
 --
 -- A "non-canonical" instance definition can occur for instances of a
 -- class which redundantly defines an operation its superclass
@@ -486,8 +487,7 @@ checkCanonicalInstances cls poly_ty mbinds = do
     whenWOptM Opt_WarnNonCanonicalMonadInstances
         $ checkCanonicalMonadInstances
 
-    whenWOptM Opt_WarnNonCanonicalMonoidInstances
-        $ checkCanonicalMonoidInstances
+    checkCanonicalMonoidInstances
 
   where
     -- Warn about unsound/non-canonical 'Applicative'/'Monad' instance
@@ -536,9 +536,8 @@ checkCanonicalInstances cls poly_ty mbinds = do
 
       | otherwise = return ()
 
-    -- Check whether Monoid(mappend) is defined in terms of
-    -- Semigroup((<>)) (and not the other way round). Specifically,
-    -- the following conditions are verified:
+    -- Reject a Monoid(mappend) that is not Semigroup((<>)), an error
+    -- with no flag. Specifically:
     --
     -- In 'Monoid' instances declarations:
     --
@@ -547,7 +546,10 @@ checkCanonicalInstances cls poly_ty mbinds = do
     --
     -- In 'Semigroup' instance declarations:
     --
-    --  * Warn if '(<>)' is defined backwards (i.e. @(<>) = mappend@).
+    --  * '(<>)' must not be defined through 'mappend', as
+    --    @(<>) = mappend@ or @x <> y = mappend x y@ (or with
+    --    @x `mappend` y@): with the only 'mappend' a Monoid
+    --    instance may define, it would call itself.
     --
     checkCanonicalMonoidInstances
       | cls `hasKnownKey`semigroupClassKey =
@@ -557,6 +559,7 @@ checkCanonicalInstances cls poly_ty mbinds = do
                           , fun_matches = mg }
                       | name `hasKnownKey` sappendClassOpKey
                       , isAliasMG mg mappendClassOpKey
+                        || isEtaAliasMG mg mappendClassOpKey
                       -> addWarnNonCanonicalMonoid NonCanonical_Sappend
 
                   _ -> return ()
@@ -584,6 +587,29 @@ checkCanonicalInstances cls poly_ty mbinds = do
         , HsVar _ (L _ rhsName)  <- unLoc body
         = getName rhsName `hasKnownKey` key
     isAliasMG _ _ = False
+
+    -- test whether MatchGroup represents a binary method defined as the
+    -- application of rhsName to its two arguments in order, prefix
+    -- (`f x y = rhs x y`) or infix (`x `f` y = x `rhs` y`)
+    isEtaAliasMG :: MatchGroup GhcRn (LHsExpr GhcRn) -> KnownKey -> Bool
+    isEtaAliasMG (MG {mg_alts = (L _ [L _ (Match { m_pats = L _ [p1, p2]
+                                                 , m_grhss = grhss })])}) key
+        | GRHSs _ (L _ (GRHS _ [] body) :| []) lbinds <- grhss
+        , EmptyLocalBinds _ <- lbinds
+        , VarPat _ (L _ x) <- unLoc p1
+        , VarPat _ (L _ y) <- unLoc p2
+        , Just (f, a, b) <- binaryCall (unLoc body)
+        = getName f `hasKnownKey` key && getName a == x && getName b == y
+      where
+        binaryCall (HsApp _ (L _ (HsApp _ (L _ (HsVar _ (L _ f)))
+                                        (L _ (HsVar _ (L _ a)))))
+                            (L _ (HsVar _ (L _ b))))
+          = Just (f, a, b)
+        binaryCall (OpApp _ (L _ (HsVar _ (L _ a))) (L _ (HsVar _ (L _ f)))
+                            (L _ (HsVar _ (L _ b))))
+          = Just (f, a, b)
+        binaryCall _ = Nothing
+    isEtaAliasMG _ _ = False
 
     addWarnNonCanonicalMonoid reason =
       addWarnNonCanonicalDefinition (NonCanonicalMonoid reason)

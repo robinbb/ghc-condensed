@@ -84,11 +84,15 @@ redundant or ambiguous code (the unused-code family is done). The flags
 on by default leave the tree clean, so their work is the testsuite and the
 corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 
-- `-Wnoncanonical-monad-instances` and `-Wnoncanonical-monoid-instances`:
-  a `return`, `(>>)` or `mappend` defined other than as `pure`, `(*>)` or
-  `(<>)`, a second definition that can disagree with the first. On by
-  default; the fix deletes the definition (the class default is the
-  canonical one).
+- `-Wnoncanonical-monad-instances`: a `return` or `(>>)` defined other
+  than as `pure` or `(*>)`, a second definition that can disagree with the
+  first. On by default. Measured 2026-12-18 with the flag forced: 65 sites
+  in 40 files (tree 0, testsuite 25, nofib 8, corpus 32). The fix deletes
+  a duplicate, but moves the body when the Applicative side is `pure =
+  return` or `(*>)` is missing beside a specialised `(>>)`; GHC's check
+  sees only the alias `pure = return`, so simpl017's `pure x = return x`
+  loops if `return` is deleted (extend the check as the monoid removal's
+  `isEtaAliasMG` did). T4524 and T22707 define disagreeing pairs.
 - `-Wview-pattern-signatures`: `f (g -> p :: t)`, which proposal 281
   reparses; the fix is parentheses. On by default.
 - `-Wunrecognised-modifiers` and `-Wdeprecated-pragmas`: a modifier of an

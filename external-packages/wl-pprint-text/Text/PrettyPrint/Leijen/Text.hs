@@ -777,7 +777,6 @@ instance Semigroup Doc where
 
 instance Monoid Doc where
     mempty  = empty
-    mappend = beside
 
 -- | The data type @SimpleDoc@ represents rendered documents and is
 --   used by the display functions.

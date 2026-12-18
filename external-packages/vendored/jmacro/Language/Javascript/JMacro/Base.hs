@@ -147,7 +147,6 @@ instance Semigroup JStat where
 
 instance Monoid JStat where
     mempty = BlockStat []
-    mappend x y = x <> y
 
 
 -- TODO: annotate expressions with type

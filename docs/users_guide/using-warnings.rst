@@ -58,7 +58,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wtype-equality-out-of-scope`
         * :ghc-flag:`-Wbadly-levelled-types`
         * :ghc-flag:`-Winconsistent-flags`
-        * :ghc-flag:`-Wnoncanonical-monoid-instances`
         * :ghc-flag:`-Wnoncanonical-monad-instances`
         * :ghc-flag:`-Wimplicit-rhs-quantification`
         * :ghc-flag:`-Wunused-packages`
@@ -475,33 +474,6 @@ always recognised.
 
      * Warn if ``pure`` is defined backwards (i.e. ``pure = return``).
      * Warn if ``(*>)`` is defined backwards (i.e. ``(*>) = (>>)``).
-
-.. ghc-flag:: -Wnoncanonical-monoid-instances
-    :shortdesc: warn when ``Semigroup`` or ``Monoid`` instances have
-        noncanonical definitions of ``(<>)`` or ``mappend``.
-        See flag description in :ref:`options-sanity` for more details.
-    :type: dynamic
-    :reverse: -Wno-noncanonical-monoid-instances
-    :category:
-
-    :since: 8.0
-
-    :default: on
-
-    Warn if noncanonical ``Semigroup`` or ``Monoid`` instances
-    declarations are detected.
-
-    When this warning is enabled, the following conditions are verified:
-
-    In ``Monoid`` instances declarations warn if any of the following
-    conditions does not hold:
-
-     * If ``mappend`` is defined it must be canonical
-       (i.e. ``mappend = (Data.Semigroup.<>)``).
-
-    Moreover, in ``Semigroup`` instance declarations:
-
-     * Warn if ``(<>)`` is defined backwards (i.e. ``(<>) = mappend``).
 
 .. ghc-flag:: -Wdeprecated-flags
     :shortdesc: warn about uses of commandline flags that are deprecated
