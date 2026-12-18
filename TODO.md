@@ -113,9 +113,6 @@ corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 - `-Wterm-variable-capture`: an implicitly quantified type variable named
   like a term variable in scope, which RequiredTypeArguments reads as the
   term; 137 tree and 1,257 corpus sites on 2026-12-03.
-- `-Wname-shadowing` (in `-Wall`): a binding that hides another of the
-  same name; the largest ambiguity finder left, unmeasured, likely the
-  biggest rewrite of the set.
 
 ## Done
 
@@ -187,6 +184,11 @@ corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
   new page, rejected-code.rst, that describes the errors as language rules;
   T12099 (the `-fwarn-` spellings) went, and T13102's orphan package,
   broken since 2026-11-30 behind expect_broken, builds again.
+- `-Wname-shadowing` landed 2026-12-17 as aabff40246: a binding that
+  shadows a local binding, a top-level definition or an unqualified import
+  is an error with no flag (prompt statements at GHCi and derived code
+  exempt); about 5,900 tree, 2,300 test-root and 4,000 corpus bindings
+  renamed from HIE files (`tools/hie-rename/`), the inner one always.
 
 ## Won't Do
 
